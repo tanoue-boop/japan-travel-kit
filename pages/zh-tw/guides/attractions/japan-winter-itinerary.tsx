@@ -829,10 +829,21 @@ const faqItems = [
   },
 ];
 
-const TITLE = "日本冬季行程 2026–27：7天・10天（雪景溫泉滑雪）";
-const H1 = "日本冬季行程 2026–27：7 天・10 天路線（雪景、溫泉、滑雪）";
+// C01 (29 Nov 2026): title leads with 「日本冬季行程 2026」 and the day counts, and the snow
+// season for Hokkaido / Tohoku / Nagano goes into the first paragraph and its own H2.
+const TITLE = "日本冬季行程 2026：7天・10天＋北海道・東北・長野雪季";
+const H1 = "日本冬季行程 2026–27：7 天・10 天路線＋北海道・東北・長野雪季";
 const DESC =
-  "日本冬季行程：7 天走東京、金澤、京都，10 天加白馬滑雪。附過年休息清單、嵯峨野小火車停駛日期與 JR Pass 是否划算。";
+  "日本冬季行程：7 天走東京、金澤、京都，10 天加白馬滑雪。雪季二世谷 11/28、白馬 12/1、安比 12/5 開滑到 5/5，附過年休息清單。";
+
+/** 雪季：各雪場官網 2026–27 年營業期間（2026 年 11 月 29 日查核）。第一列就是答案。 */
+const SNOW_CHECKED = "2026-11-29";
+const snowSeasonRows = [
+  { area: "答案：11 月底到 5 月初", resort: "北海道、長野、東北三地都滑到 2027 年 5 月 5 日", open: "最早 11 月 28 日開滑", peak: "12 月下旬到 2、3 月", url: "" },
+  { area: "北海道", resort: "二世谷 Niseko United（安努普利、Grand HIRAFU）", open: "2026 年 11 月 28 日–2027 年 5 月 5 日", peak: "旺季 12 月 24 日–2 月 28 日", url: "https://www.niseko.ne.jp/en/lift/" },
+  { area: "長野", resort: "白馬八方尾根 Hakuba Happo-one", open: "2026 年 12 月 1 日–2027 年 5 月 5 日", peak: "旺季 12 月 19 日–3 月 22 日", url: "https://www.happo-one.jp/en/ticket/" },
+  { area: "東北（岩手）", resort: "安比高原 APPI", open: "2026 年 12 月 5 日–2027 年 5 月 5 日（季票有效期間）", peak: "—", url: "https://www.appi.co.jp/snow-mountain-resort/ticket/" },
+];
 
 /** 一張表看完 12 天；第一列就是答案。 */
 const glanceRows = [
@@ -891,7 +902,49 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
         {/* R15 (27 Nov 2026): answer first — the 7- and 10-day routes and the winter closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>日本冬季行程</strong>最推薦 <strong>7 天</strong>：東京 3 晚、金澤 2 晚、京都 1 晚；<strong>10 天</strong>則在前往金澤途中加 2 晚白馬滑雪。三個日期決定行程：<strong>白川鄉點燈只在 2027 年 1 月 11、17、24、31 日</strong>，<strong>京都嵯峨野觀光小火車 2026 年 12 月 29 日最後營運，2027 年 3 月 1 日才恢復</strong>，<strong>GALA 湯澤 2026 年 12 月 19 日開滑</strong>（12 月 12 日起僅觀光營業）。過年期間銀行 12 月 31 日至 1 月 3 日休息，但神社、新幹線和滑雪場照常。Last checked：2026年11月27日，以各表下方的官方頁面為準。
+<strong>日本冬季行程</strong>最推薦 <strong>7 天</strong>：東京 3 晚、金澤 2 晚、京都 1 晚；<strong>10 天</strong>則在前往金澤途中加 2 晚白馬滑雪。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>開滑、長野白馬八方尾根 <strong>12 月 1 日</strong>、東北岩手安比高原 <strong>12 月 5 日</strong>，三處都營業到 <strong>2027 年 5 月 5 日</strong>（各雪場官網，2026年11月29日查核）。三個日期決定行程：<strong>白川鄉點燈只在 2027 年 1 月 11、17、24、31 日</strong>，<strong>京都嵯峨野觀光小火車 2026 年 12 月 29 日最後營運，2027 年 3 月 1 日才恢復</strong>，<strong>GALA 湯澤 2026 年 12 月 19 日開滑</strong>（12 月 12 日起僅觀光營業）。過年期間銀行 12 月 31 日至 1 月 3 日休息，但神社、新幹線和滑雪場照常。Last checked：2026年11月27日，以各表下方的官方頁面為準。
+</p>
+        </section>
+
+        {/* C01 (29 Nov 2026): snow season by region, as a question H2 with the answer first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>雪季</span>
+          <h2 className={styles.sectionTitle}>北海道、東北、長野什麼時候有雪可以滑？</h2>
+          <p className={styles.bodyText}>
+2026–27 年雪季從 11 月 28 日的北海道二世谷開始，長野白馬八方尾根 12 月 1 日、東北安比高原 12 月 5 日跟進，三處都營業到 2027 年 5 月 5 日。各雪場的旺季是 12 月下旬到 2、3 月（二世谷 12 月 24 日–2 月 28 日、八方尾根 12 月 19 日–3 月 22 日），日本氣象廳平年值的札幌月降雪為 12 月 113 公分、1 月 137 公分、2 月 116 公分。
+</p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["地區", "雪場", "2026–27 營業期間", "旺季"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {snowSeasonRows.map((row) => (
+                    <tr key={row.area}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.area}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.resort}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.peak}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+Last checked: {SNOW_CHECKED} —{" "}
+            {snowSeasonRows.filter((r) => r.url).map((r, i) => (
+              <span key={r.url}>
+                {i > 0 ? "、" : ""}
+                <a href={r.url} target="_blank" rel="noopener">{r.resort.split("（")[0]}</a>
+              </span>
+            ))}
+            。降雪量為日本氣象廳 1991–2020 年平年值（查核日：{CHECKED}）。
 </p>
         </section>
 

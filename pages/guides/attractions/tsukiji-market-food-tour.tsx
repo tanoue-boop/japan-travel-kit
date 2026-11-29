@@ -403,8 +403,8 @@ export default function TsukijiMarketFoodTourPage({ updated }: { updated: PageUp
             <Link href="/guides/attractions/tokyo-night-food-tour">Tokyo night food tour guide</Link>; to
             set Tsukiji against the Asakusa and Shibuya day walks, see the{" "}
             <Link href="/guides/attractions/tokyo-food-tour">Tokyo food tour</Link> comparison; and if you want to cook rather than eat,{" "}
-            <Link href="/guides/attractions/tokyo-cooking-class">Tokyo cooking classes</Link> covers the
-            sushi and ramen formats. The three are a morning, an evening and an afternoon, and they do
+            <Link href="/guides/attractions/tokyo-cooking-class">Tokyo cooking classes for beginners</Link> covers the
+            sushi (1.5 hours) and sushi-and-ramen (2.5 to 3 hours) formats. The three are a morning, an evening and an afternoon, and they do
             not overlap.
           </p>
         </section>

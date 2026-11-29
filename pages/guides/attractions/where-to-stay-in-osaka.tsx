@@ -648,8 +648,8 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
             those four trains is reserved, so there is nothing to book and no departure to make; our{" "}
             <Link href="/guides/attractions/nara-day-trip">Nara day trip guide</Link> has the walking order
             inside the park, and our{" "}
-            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour comparison</Link>{" "}
-            covers the coach alternative if you would rather pair the two in one day.
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour from Osaka</Link>{" "}
+            (about 9 hours by coach) covers the alternative if you would rather pair the two in one day.
           </p>
         </section>
 

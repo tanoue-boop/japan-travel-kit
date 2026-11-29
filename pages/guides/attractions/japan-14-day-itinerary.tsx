@@ -2057,7 +2057,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
               See Klook eSIM options →
             </KlookLink>{" "}
             Our{" "}
-            <Link href="/guides/esim/japan-esim-2-weeks">eSIM for two weeks in Japan guide</Link>{" "}
+            <Link href="/guides/esim/japan-esim-2-weeks">Japan eSIM for 2 weeks</Link> guide{" "}
             ranks the plans at exactly this trip length, and our{" "}
             <Link href="/guides/esim/best-esim-japan">best eSIM for Japan guide</Link> compares the
             providers in full.

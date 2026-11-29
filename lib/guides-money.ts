@@ -101,7 +101,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/tokyo-trip-cost",
     badge: "Guide",
-    title: "Trip to Tokyo Cost (2026): Per Day, 5-Day and 7-Day Totals",
+    title: "Tokyo Trip Cost 2026: Per Day by Budget Style, 5 and 7-Day Totals",
     desc: "About ¥19,500–¥21,400 per person per day at the 2025 average for room, food and transport plus one deck, on the Tokyo government's own visitor survey, with saving and top-end tiers, 3, 5 and 7-day totals and the fixed airport and ticket costs.",
     group: "planning",
     city: "tokyo",

@@ -47,11 +47,15 @@ const planLabel = (p?: EsimPlanRow) => (p ? `${p.name} — ${formatUsd(p.priceUs
 // Title and H1 share one string so Google has no reason to swap in the badge row or the slug.
 // Nov 21 C01: 0% CTR at position 7.9 after the 14 Nov rewrite, so the title now leads with the
 // searcher's words ("14-Day Japan eSIM") and the cheapest plan that lasts the trip, from the feed.
-const TITLE = `14-Day Japan eSIM 2026: 10GB from ${bestValue ? formatUsd(bestValue.priceUsd) : "$12"}, 5 Plans Compared`;
+// Nov 29 C01: still 0% at 7.2 (73 impressions). Top results are single-plan pages ("Japan 10GB
+// 15 days"); the title now uses the query's own words ("Japan eSIM for 2 Weeks") and the cheapest
+// plan that lasts 14 days. The feed is in US dollars, so the figure is in dollars, not yen.
+const unlimited14 = fitsTrip.find((p) => p.unlimited);
+const TITLE = `Japan eSIM for 2 Weeks: Cheapest 14-Day Plans from ${bestValue ? formatUsd(bestValue.priceUsd) : "$12"}`;
 // The figure comes from the daily feed, so the description cannot outlive the plan it names.
-const DESC = `14-day Japan eSIM: 2 weeks uses 4–9 GB, so 10 GB covers most trips. Cheapest 10 GB valid all 14 days: ${
-  bestValue ? `${bestValue.provider} ${formatUsd(bestValue.priceUsd)}` : "see below"
-}. Many plans expire on day 7.`;
+const DESC = `Japan eSIM for 2 weeks: the cheapest 10 GB plan valid all 14 days is ${
+  bestValue ? `${bestValue.provider} ${formatUsd(bestValue.priceUsd)}` : "listed below"
+}${unlimited14 ? `, unlimited from ${formatUsd(unlimited14.priceUsd)}` : ""}. 2 weeks uses 4–9 GB; many plans expire on day 7.`;
 
 const dataTable = [
   { usageType: "Light",             perDay: "~300MB", total: "~4.2GB"  },
@@ -69,7 +73,7 @@ const faqItems = [
     a: "Yes, for the majority of travellers. Most tourists on a 2-week trip use under 8–9GB even with active social media use. 10GB provides a comfortable buffer without overpaying. If you download offline maps and use hotel WiFi for streaming, you may finish with data to spare.",
   },
   {
-    q: "What is the best eSIM for a 2-week Japan trip?",
+    q: "What is the cheapest eSIM for a 2-week Japan trip?",
     a: `${planLabel(bestValue)} from ${bestValue?.provider ?? "eSIM Go"} is the cheapest plan that carries ${TARGET_GB} GB past day 14 without expiring. Airalo's equivalent is ${planLabel(airaloPick)}, which costs more but adds 24/7 live chat. Check the validity, not just the allowance: ${tooShort} plans in the current catalogue have 10 GB or more but run out before a 14-day trip ends.`,
   },
   {
@@ -268,7 +272,14 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
         {/* Plans that actually last 14 days */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Validity filter</span>
-          <h2 className={styles.sectionTitle}>Every Plan That Covers a Full 14 Days</h2>
+          <h2 className={styles.sectionTitle}>What Is the Cheapest eSIM for 2 Weeks in Japan?</h2>
+          <p className={styles.bodyText}>
+            <strong>
+              {bestValue ? `${bestValue.provider}'s ${bestValue.name} at ${formatUsd(bestValue.priceUsd)}` : "The first plan in the table below"}
+            </strong>{" "}
+            is the cheapest plan with {TARGET_GB} GB that stays valid for all {TRIP_DAYS} days
+            {unlimited14 ? `; the cheapest unlimited plan long enough is ${unlimited14.provider}'s ${unlimited14.name} at ${formatUsd(unlimited14.priceUsd)}` : ""}.
+          </p>
           <p className={styles.bodyText}>
             This is the whole catalogue filtered down to plans with at least {TARGET_GB} GB of
             usable data <em>and</em> at least {TRIP_DAYS} days of validity, cheapest first. Daily-capped
@@ -299,7 +310,16 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Read straight from our daily price feed, checked {pricesCheckedAt}. For the unfiltered
+            Last checked: {pricesCheckedAt}, on each provider&apos;s own Japan page (
+            {Array.from(new Set(fitsTrip.slice(0, 8).map((p) => p.providerId))).map((id, i) => (
+              <span key={id}>
+                {i > 0 ? ", " : ""}
+                <a href={getProvider(id).sourceUrl} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)" }}>
+                  {getProvider(id).sourceUrl.replace(/[?#].*$/, "").replace(/^https?:\/\/(www\.)?/, "")}
+                </a>
+              </span>
+            ))}
+            ) by the daily price feed. For the unfiltered
             list of every plan sorted by price per GB, see{" "}
             <Link href="/guides/esim/japan-esim-data-plans" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Japan eSIM data plans compared

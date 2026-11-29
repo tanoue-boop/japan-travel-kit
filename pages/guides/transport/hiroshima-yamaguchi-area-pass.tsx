@@ -163,7 +163,7 @@ export default function HiroshimaYamaguchiAreaPassPage({ updated }: { updated: P
           <Link href="/guides/attractions/hiroshima-2-day-itinerary" style={linkStyle}>Hiroshima 2 day itinerary</Link>, the{" "}
           <Link href="/guides/attractions/hiroshima-miyajima-day-trip" style={linkStyle}>Hiroshima and Miyajima day trip</Link>{" "}
           and the{" "}
-          <Link href="/guides/attractions/hiroshima-peace-memorial-tours" style={linkStyle}>Peace Memorial tours guide</Link>. For the
+          <Link href="/guides/attractions/hiroshima-peace-memorial-tours" style={linkStyle}>Hiroshima Peace Memorial tours</Link> guide. For the
           Hakata end, see the{" "}
           <Link href="/guides/attractions/fukuoka-2-day-itinerary" style={linkStyle}>Fukuoka 2 day itinerary</Link>. Getting to
           Hiroshima from Tokyo or Osaka first? Compare{" "}

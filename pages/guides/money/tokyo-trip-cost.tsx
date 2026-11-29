@@ -263,11 +263,14 @@ const faqItems = [
 // H1 starts with the same words and adds the week total, so both numbers are on the page top.
 const WEEK_LOW = yen(round100(MID_LOW * 7));
 const WEEK_HIGH = yen(round100(MID_HIGH * 7));
-const TITLE = `Tokyo Trip Cost 2026: 1 Week from ${yen(round100(MID_LOW))} per Day`;
-const H1 = `Tokyo Trip Cost 2026: 1 Week from ${yen(round100(MID_LOW))} per Day, ${WEEK_LOW}–${WEEK_HIGH} Total`;
+// Nov 29 C01: still 0% at 7.7 (80 impressions). The top results quote one dollar range per travel
+// style; the title now opens with the per-day yen figure and promises the three styles, and the
+// first paragraph gives all three daily budgets before the week totals.
+const TITLE = `Tokyo Trip Cost 2026: ${yen(round100(MID_LOW))}/Day, 3 Budget Styles Compared`;
+const H1 = `Tokyo Trip Cost 2026: ${yen(round100(MID_LOW))}–${yen(round100(MID_HIGH))} per Day, ${WEEK_LOW}–${WEEK_HIGH} a Week`;
 const DESCRIPTION =
-  `Tokyo trip cost 2026: a week is about ${WEEK_LOW}–${WEEK_HIGH} per person (${yen(round100(MID_LOW))}–${yen(round100(MID_HIGH))} a day, ` +
-  `room included), on Tokyo's 2025 visitor survey.`;
+  `Tokyo trip cost 2026 per person per day: about ${yen(round10(SAVE_DAY))} plus the room on a budget, ${yen(round100(MID_LOW))}–${yen(round100(MID_HIGH))} standard, ` +
+  `from ${yen(round100(TOP_DAY_LOW))} top end; a week ${WEEK_LOW}–${WEEK_HIGH}.`;
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -398,12 +401,11 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>A week in Tokyo costs about {WEEK_LOW}–{WEEK_HIGH} per person</strong> at a standard level,
-              room included, before flights and shopping. That is a{" "}
-              <strong>Tokyo trip cost of about {yen(round100(MID_LOW))}–{yen(round100(MID_HIGH))} per person per
-              day</strong> at a standard level, room included, excluding flights and shopping. On a tight budget it is
-              about <strong>{yen(round10(SAVE_DAY))} a day plus the room</strong>, and at the top end from about{" "}
-              <strong>{yen(round100(TOP_DAY_LOW))} a day</strong>, room included. At the standard level, 3 days is about{" "}
+              <strong>A Tokyo trip costs about {yen(round100(MID_LOW))}–{yen(round100(MID_HIGH))} per person per
+              day</strong> at a standard level, about <strong>{yen(round10(SAVE_DAY))} a day plus the room</strong>{" "}
+              on a tight budget, and from about <strong>{yen(round100(TOP_DAY_LOW))} a day</strong> at the top end,
+              before flights and shopping. <strong>A week in Tokyo costs about {WEEK_LOW}–{WEEK_HIGH} per
+              person</strong> at the standard level, room included. At the standard level, 3 days is about{" "}
               {yen(round100(MID_LOW * 3))}–{yen(round100(MID_HIGH * 3))}, 5 days about{" "}
               {yen(round100(MID_LOW * 5))}–{yen(round100(MID_HIGH * 5))} and 7 days about{" "}
               {yen(round100(MID_LOW * 7))}–{yen(round100(MID_HIGH * 7))}. The standard day is a {yen(AVG_ROOM)} room,{" "}
@@ -465,11 +467,11 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
         {/* Per-day table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Per day, by category</span>
-          <h2 className={styles.sectionTitle}>How Much Does a Trip to Tokyo Cost?</h2>
+          <h2 className={styles.sectionTitle}>How Much Does a Trip to Tokyo Cost per Day?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            About <strong>{yen(round10(AVG_CORE))} per person per night</strong> on the room, food and transport
-            alone, if you spend what the average foreign visitor spent in Tokyo in 2025. Three tiers, per person,
-            per day:
+            <strong>About {yen(round100(MID_LOW))}–{yen(round100(MID_HIGH))} per person per day</strong> at the
+            standard level, room included: {yen(round10(AVG_CORE))} of room, food and transport (what the average
+            foreign visitor spent per night in Tokyo in 2025) plus one paid deck. Three tiers, per person, per day:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

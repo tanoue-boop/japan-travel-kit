@@ -11,6 +11,7 @@ import { moneyCategory } from "../../lib/guides-money";
 import { attractionsCategory } from "../../lib/guides-attractions";
 import { groupedArticles, type GuideCategory } from "../../lib/guide-hub";
 import { itemListJsonLd } from "../../lib/structured-data";
+import { cheapestWithGb, formatUsd, pricesCheckedLabel } from "../../lib/esim-prices";
 
 /** Category cards up top, then the full index below — same grouping the hubs use. */
 const categories: { category: GuideCategory; blurb: string }[] = [
@@ -37,9 +38,14 @@ const totalGuides = categories.reduce((n, c) => n + c.category.articles.length, 
 // A single string: JSX children inside <title> render as "All <!-- -->173<!-- --> Guides".
 // Site name first: the page's largest query is the navigational "japan-travel-kit.com", and the
 // home page (/) leads with "Japan Travel Kit | Tickets, Tours…", so the two titles still differ after it.
-const TITLE = "Japan Travel Kit: Japan Travel Guides for 2026";
+// Nov 29 C01: 238 impressions at 5.6 and 0% CTR, 149 of them the navigational query; the three topics
+// people land here for (eSIM, rail passes, tickets) now follow the site name.
+const TITLE = "Japan Travel Kit: Japan Travel Guides, eSIM, Passes, Tickets";
+// The Simbye figure comes from the daily eSIM feed (data/esim-prices.json), so it cannot go stale.
+const SIMBYE_10 = cheapestWithGb("simbye", 10);
+const SIMBYE_10_LABEL = SIMBYE_10 ? formatUsd(SIMBYE_10.priceUsd) : "";
 const DESC =
-  "Japan Travel Kit's guide index: every Japan travel guide for 2026 in four topics — eSIM, money, transport and attraction tickets to book before you fly.";
+  `Japan Travel Kit's index of all Japan travel guides for 2026: the best eSIM for Japan (Simbye 10 GB${SIMBYE_10_LABEL ? ` from ${SIMBYE_10_LABEL}` : ""}), rail passes, money and sight tickets.`;
 
 // Questions this page is reached for (GSC, Oct–Nov 2026), answered in one or two sentences each
 // and linked to the guide that carries the detail.
@@ -50,7 +56,7 @@ const faqItems = [
   },
   {
     q: "What is the best eSIM for Japan?",
-    a: "For most trips, Simbye: it has the lowest list price for 10 GB of the six eSIMs compared in the best eSIM for Japan guide. Sakura Mobile is the only one of the six that comes with a Japanese phone number.",
+    a: `For most trips, Simbye: ${SIMBYE_10_LABEL ? `its 10 GB plan is ${SIMBYE_10_LABEL}, ` : ""}the lowest list price for 10 GB of the six eSIMs compared in the best eSIM for Japan guide. Sakura Mobile is the only one of the six that comes with a Japanese phone number.`,
   },
   {
     q: "What is the best pocket WiFi for Japan, or is an eSIM better?",
@@ -135,7 +141,7 @@ export default function GuidesIndexPage() {
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Travel Guides</p>
-          <h1 className={styles.heroTitle}>Japan Travel Guides 2026: eSIM, Money, Transport and Tickets</h1>
+          <h1 className={styles.heroTitle}>Japan Travel Kit Guides 2026: eSIM, Rail Passes, Money and Tickets</h1>
           <div className={styles.heroRule} />
           <p className={styles.heroDesc}>
             Japan Travel Kit has {totalGuides} Japan travel guides for 2026, and all of them sit in four topics below: <Link href="/guides/esim" style={{ color: "inherit", textDecoration: "underline" }}>eSIM</Link>,{" "}
@@ -143,7 +149,7 @@ export default function GuidesIndexPage() {
             <Link href="/guides/transport" style={{ color: "inherit", textDecoration: "underline" }}>transport</Link> and{" "}
             <Link href="/guides/attractions" style={{ color: "inherit", textDecoration: "underline" }}>tickets and things to do</Link>.
             The short answers: Simbye is the{" "}
-            <Link href="/guides/esim/best-esim-japan" style={{ color: "inherit", textDecoration: "underline" }}>eSIM for most trips</Link>, carry{" "}
+            <Link href="/guides/esim/best-esim-japan" style={{ color: "inherit", textDecoration: "underline" }}>best eSIM for Japan</Link> for most trips, carry{" "}
             <Link href="/guides/money/cash-vs-card-japan" style={{ color: "inherit", textDecoration: "underline" }}>¥10,000–¥20,000 in cash a day</Link>, and
             book teamLab, SHIBUYA SKY and Universal Studios tickets before you fly.
           </p>
@@ -151,6 +157,16 @@ export default function GuidesIndexPage() {
       </section>
 
       <div className={styles.content}>
+        {/* Nov 29 C01: the answer-first body paragraph (the hero line above is the intro). */}
+        <p className={styles.catDesc} style={{ display: "block", marginBottom: "1.5rem" }}>
+          Japan Travel Kit (japan-travel-kit.com) lists all {totalGuides} of its Japan travel guides on this page,
+          grouped into four topics: eSIM, transport and rail passes, money, and attraction tickets. The{" "}
+          <Link href="/guides/esim/best-esim-japan" style={{ textDecoration: "underline" }}>best eSIM for Japan</Link>{" "}
+          for most trips is Simbye{SIMBYE_10_LABEL ? `, with 10 GB for ${SIMBYE_10_LABEL}` : ""}, and the{" "}
+          <Link href="/guides/transport/jr-pass-guide" style={{ textDecoration: "underline" }}>JR Pass</Link> costs
+          ¥53,000 for 7 days through an overseas agent, or ¥50,000 bought on the official japanrailpass.net site.
+        </p>
+
         {/* A29 (27 Nov 2026): one paid entry per purpose above the topic list — this hub sent
             0 affiliate_click in GA4 for 20–26 Nov. Set in lib/next-step.ts. */}
         <NextStepCards />
@@ -182,9 +198,11 @@ export default function GuidesIndexPage() {
           </p>
           <h2 className={styles.sectionTitle}>What Is the Best eSIM for Japan?</h2>
           <p className={styles.catDesc} style={{ display: "block", marginBottom: "1.5rem" }}>
-            For most trips, Simbye: it has the lowest list price for 10 GB of the six eSIMs compared in the{" "}
+            For most trips, Simbye: {SIMBYE_10_LABEL ? <>its 10 GB plan is {SIMBYE_10_LABEL}, </> : null}the lowest list
+            price for 10 GB of the six eSIMs compared in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ textDecoration: "underline" }}>best eSIM for Japan</Link>{" "}
-            guide. Sakura Mobile is the only one of the six that comes with a Japanese phone number.
+            guide. Sakura Mobile is the only one of the six that comes with a Japanese phone number. Prices from each
+            provider&apos;s site, checked {pricesCheckedLabel()}.
           </p>
           <h2 className={styles.sectionTitle}>What Is the Best Pocket WiFi for Japan, or Is an eSIM Better?</h2>
           <p className={styles.catDesc} style={{ display: "block", marginBottom: "1.5rem" }}>

@@ -90,8 +90,8 @@ const tourRows = [
   { title: hiroshimaPeaceHalfDayTour.title, url: hiroshimaPeaceHalfDayTour.url, hours: "5 hours", type: "Group, English and Japanese" },
 ];
 
-/** Official re-read for the 18 Nov 2026 pass: hpmmuseum.jp page_id=47 and hiroshimacastle.jp. */
-const TODAY = checkedLabel("2026-11-18");
+/** Official re-read on 29 Nov 2026 (unchanged from 18 Nov): hpmmuseum.jp page_id=47 and hiroshimacastle.jp. */
+const TODAY = checkedLabel("2026-11-29");
 
 /** The advance-booking table. First row is the answer. */
 const bookingRows = [
@@ -142,10 +142,6 @@ const faqItems = [
     q: "What time does the Peace Memorial Museum open and close?",
     a: `It opens at 7:30 all year. It closes at 19:00 from March to July and September to November, at 18:00 from December to February, and at 20:00 in August, or 21:00 on 5 and 6 August. Last entry is 30 minutes before closing. It is closed on 30 and 31 December and in mid-February. Read ${TODAY}.`,
   },
-  {
-    q: "Do I need a guide for the Hiroshima Peace Memorial Park?",
-    a: "No. The park is open to walk, and the museum has labels and a ¥500 audio guide. A guide helps if you want history explained and questions answered. Free volunteer park tours run on set dates, but are not offered from July to September.",
-  },
 ];
 
 const relatedLinks = [
@@ -157,10 +153,11 @@ const relatedLinks = [
   { href: "/guides/attractions/kansai-area-pass", title: "Kansai Area Pass" },
 ];
 
-const TITLE = "Hiroshima Peace Memorial Tours 2026: Advance Booking";
+// 29 Nov 2026 (C01): ¥200 and "what to book" first; the advance-booking question is the landing query.
+const TITLE = "Hiroshima Peace Memorial Tours: ¥200 Museum & What to Book";
 const H1 = "Hiroshima Peace Memorial Tours";
 const DESCRIPTION =
-  "Hiroshima Peace Memorial tours: the ¥200 museum needs booking only for early and late slots; the castle keep closed March 2026. Tours on Klook.";
+  "Hiroshima Peace Memorial tours: the ¥200 museum needs advance booking only for 7:30–8:30 and evening slots; the park and Dome are free. Tours: 2–5 hours.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -237,7 +234,7 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>{H1} (2026): Guides, Booking and Museum Hours</h1>
+          <h1 className={styles.heroTitle}>{H1} (2026): ¥200 Museum, Advance Booking &amp; Hours</h1>
           <p className={styles.heroSubtitle}>
             How to visit the Peace Memorial Park, the Atomic Bomb Dome and the museum, with or without a guide.
           </p>
@@ -264,12 +261,12 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Hiroshima Peace Memorial tours</strong> cover the Peace Memorial Park, the Atomic Bomb
-            Dome and usually the museum, and guided tours on Klook run from <strong>2 to 5 hours</strong>.
-            The museum costs <strong>¥200 for adults</strong>, opens at 7:30, and needs an advance online
-            reservation <strong>only for its 7:30–8:30 and evening slots</strong>; Hiroshima Castle&apos;s main
-            keep has been closed since March 2026, so there is no castle ticket to book. Read on hpmmuseum.jp
-            and hiroshimacastle.jp on {TODAY}.
+            <strong>The Hiroshima Peace Memorial Museum costs ¥200 for adults, opens at 7:30, and needs an
+            advance online reservation only for its 7:30–8:30 and evening slots (16:30–17:30 from December to
+            February).</strong> In regular hours the ticket is sold at the museum, the Peace Memorial Park and
+            the Atomic Bomb Dome are free with no booking, and guided Hiroshima Peace Memorial tours on Klook run
+            from <strong>2 to 5 hours</strong>. Hiroshima Castle&apos;s main keep has been closed since March
+            2026, so there is no castle ticket to book. Read on hpmmuseum.jp and hiroshimacastle.jp on {TODAY}.
           </p>
           <h2 className={styles.sectionTitle}>Which Hiroshima Memorial Sites Require Advance Booking?</h2>
           <p className={styles.bodyText}>
@@ -311,7 +308,7 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-18. Official sources:{" "}
+            Last checked: 2026-11-29. Official sources:{" "}
             <a href="https://hpmmuseum.jp/modules/info/index.php?action=PageView&page_id=47&lang=eng" target="_blank" rel="noopener noreferrer" style={LINK}>hpmmuseum.jp (Hours and Admission)</a>{" "}
             and{" "}
             <a href="https://hiroshimacastle.jp/" target="_blank" rel="noopener noreferrer" style={LINK}>hiroshimacastle.jp</a>.
@@ -467,7 +464,7 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Visitor", "Admission", `Group rate (read ${CHECKED})`].map((h) => (
+                    {["Visitor", "Admission", `Group rate (read ${TODAY})`].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -484,6 +481,10 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-29 on{" "}
+            <a href="https://hpmmuseum.jp/modules/info/index.php?action=PageView&page_id=47&lang=eng" target="_blank" rel="noopener noreferrer" style={LINK}>hpmmuseum.jp (Hours and Admission)</a>.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={hiroshimaPeaceMuseumTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check the museum ticket on Klook →
@@ -510,7 +511,7 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Season", "Open", `Online reservation only (read ${CHECKED})`].map((h) => (
+                    {["Season", "Open", `Online reservation only (read ${TODAY})`].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -528,8 +529,9 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Closed 30 and 31 December, and from 15 to 20 February 2027 for an exhibition change. From
-            hpmmuseum.jp, read {CHECKED}.
+            Closed 30 and 31 December, and from 15 to 20 February 2027 for an exhibition change (closure
+            dates read {CHECKED}). Last checked: 2026-11-29 on{" "}
+            <a href="https://hpmmuseum.jp/modules/info/index.php?action=PageView&page_id=47&lang=eng" target="_blank" rel="noopener noreferrer" style={LINK}>hpmmuseum.jp (Hours and Admission)</a>.
           </p>
         </section>
 

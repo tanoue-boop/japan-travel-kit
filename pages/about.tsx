@@ -5,9 +5,12 @@ import PartnerPick, { PartnerTextLink } from "../components/PartnerPick";
 import { klookEsim } from "../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../lib/page-dates";
 
-const TITLE = "About Japan Travel Kit – Independent Japan Trip Guides";
+// Nov 29 C01: 186 impressions at 3.5 and 0% CTR; the main query is "japan-travel-kit.com alternatives"
+// (60 at 1.7). The title says who runs the site and how prices are checked, the two things a
+// searcher weighing alternatives wants to know (task wording "Who Writes It" did not fit in 60).
+const TITLE = "About Japan Travel Kit: Who Runs It & How Prices Are Checked";
 const DESC =
-  "Japan Travel Kit (japan-travel-kit.com) is an independent Japan trip guide site run by mjo Inc. in Tokyo. Prices come from official sites with check dates.";
+  "Japan Travel Kit is run by mjo Inc. in Tokyo. Every price is read off the operator's official site and dated; eSIM prices are re-checked daily.";
 
 /**
  * The site's hubs and five most-read guides, linked from the top so a reader who searched
@@ -158,19 +161,19 @@ export default function AboutPage({ updated }: { updated: PageUpdated }) {
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <span className={styles.eyebrow}>About</span>
-          <h1 className={styles.title}>About Japan Travel Kit – Independent Japan Trip Guides</h1>
+          <h1 className={styles.title}>About Japan Travel Kit: Who Runs It and How Prices Are Checked</h1>
         </div>
       </section>
 
       <div className={styles.body}>
         <div className={styles.highlight}>
           <p className={styles.text}>
-            <strong>In short:</strong> Japan Travel Kit (japan-travel-kit.com) is an independent English-language
-            site of Japan trip guides covering <strong>4 topics</strong> — eSIMs, transport, money and attraction
-            tickets — for first-time visitors. It is run by <strong>mjo Inc.</strong>, a company based in Tokyo, and
-            earns its money from affiliate commission on some links (mostly Klook and eSIM providers) at no extra
-            cost to you, with no paid placements. Every price is read off the operator&apos;s official site and
-            printed with the date it was checked; eSIM prices are re-fetched <strong>daily</strong>.
+            <strong>In short:</strong> Japan Travel Kit (japan-travel-kit.com) is run by <strong>mjo Inc.</strong>{" "}
+            in Tokyo, reads every price off the operator&apos;s official site and prints it with the date it was
+            checked (eSIM prices <strong>daily</strong>), and this page was last updated on {updated.label}. The
+            site covers <strong>4 topics</strong> — eSIMs, transport, money and attraction tickets — for
+            first-time visitors, and earns affiliate commission on some links (mostly Klook and eSIM providers) at
+            no extra cost to you, with no paid placements.
           </p>
         </div>
 
@@ -235,6 +238,19 @@ export default function AboutPage({ updated }: { updated: PageUpdated }) {
             and{" "}
             <Link href="/guides/transport" style={{ color: "var(--text)", fontWeight: 600 }}>transport</Link>{" "}
             guides, each with the operator&apos;s site and the date it was read.
+          </p>
+        </section>
+
+        {/* Nov 29 C01: the page's top query ("japan-travel-kit.com alternatives"), answered in two sentences. */}
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>What are the alternatives to japan-travel-kit.com?</h2>
+          <p className={styles.text}>
+            For the official figure itself, go to the operator — the venue, JR or the pass issuer — which is where
+            this site reads its prices; for general Japan travel information, the Japan National Tourism
+            Organization&apos;s site, <a href="https://www.japan.travel/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", fontWeight: 600 }}>japan.travel</a>,
+            is the official source. Japan Travel Kit&apos;s role is to put those official figures side by side, each
+            with the date it was read, on one{" "}
+            <Link href="/guides" style={{ color: "var(--text)", fontWeight: 600 }}>Japan Travel Kit guides</Link> index.
           </p>
         </section>
 

@@ -757,8 +757,8 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             not the food, which you could find, but the rooms. By day, a{" "}
             <Link href="/guides/attractions/tokyo-food-tour" style={linkStyle}>Tokyo food tour</Link> of Tsukiji
             Outer Market or Asakusa takes about 2 to 3 hours and suits all ages. If you would rather take something home, a{" "}
-            <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>cooking class</Link> runs a
-            couple of hours in English and sends you away able to repeat the dish.
+            <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>Tokyo cooking class for beginners</Link> runs
+            1.5 to 3 hours in English and sends you away able to repeat the dish.
           </p>
         </section>
 

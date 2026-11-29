@@ -16,10 +16,11 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 
 // Tour contents and durations are as the Klook listings describe them, checked 19 Oct 2026.
-// Todai-ji fees and Great Buddha Hall hours re-read on todaiji.or.jp/en/information/haikan/ on 18 Nov 2026.
+// Todai-ji fees and Great Buddha Hall hours re-read on todaiji.or.jp/en/information/haikan/ on 29 Nov 2026
+// (unchanged from 18 Nov; the page showed 8:00–17:00 for 29 Nov).
 const CHECKED = "19 October 2026";
-const TODAIJI_CHECKED = "18 November 2026";
-const TODAIJI_CHECKED_ISO = "2026-11-18";
+const TODAIJI_CHECKED = "29 November 2026";
+const TODAIJI_CHECKED_ISO = "2026-11-29";
 const TODAIJI_URL = "https://www.todaiji.or.jp/en/information/haikan/";
 
 const tourRows = [
@@ -135,11 +136,7 @@ const faqItems = [
   },
   {
     q: "How much is admission to Todai-ji in Nara?",
-    a: `The Great Buddha Hall (Daibutsuden) is ¥800 for an adult and ¥400 for ages 6–12. A combined pass covering the Daibutsuden and the Todaiji Museum is ¥1,200 for an adult and ¥600 for ages 6–12. Nara Park itself, including the deer, is free to walk through. Prices read off Todai-ji's official site on ${TODAIJI_CHECKED}.`,
-  },
-  {
-    q: "What are Todai-ji's opening hours?",
-    a: `The Great Buddha Hall is open 7:30–17:30 from April to October and 8:00–17:00 from November to March, so a winter tour needs to reach Nara before 17:00. Checked on Todai-ji's official site on ${TODAIJI_CHECKED}.`,
+    a: `The Great Buddha Hall (Daibutsuden) is ¥800 for an adult and ¥400 for ages 6–12, open 7:30–17:30 from April to October and 8:00–17:00 from November to March. A combined pass covering the Daibutsuden and the Todaiji Museum is ¥1,200 for an adult and ¥600 for ages 6–12. Nara Park itself, including the deer, is free to walk through. Read off Todai-ji's official site on ${TODAIJI_CHECKED}.`,
   },
   {
     q: "Are temple entry fees included in these tours?",
@@ -153,9 +150,12 @@ export const getStaticProps = () => ({
 
 // Positioning (10 Nov 2026): this page compares guided tours. Doing Nara alone by train is
 // /guides/attractions/nara-day-trip — keep the two titles and openings apart.
-const TITLE = "Kyoto and Nara Day Tour from Osaka (2026): 4 Tours Compared";
+// 29 Nov 2026 (C01): the task asked for "Price & Route" in the title, but tour prices are not
+// printed on this page (Klook answers automated reads with 403), so the title leads with the
+// day length instead.
+const TITLE = "Kyoto and Nara Day Tour from Osaka (2026): 9 Hours & Route";
 const DESC =
-  "Kyoto and Nara day tour from Osaka: about 9 hours, Nara Park, Fushimi Inari and Arashiyama or Kiyomizu-dera. Todai-ji is ¥800. Compare 4 tours on Klook.";
+  "Kyoto and Nara day tour from Osaka: about 9 hours via Arashiyama or Kiyomizu-dera, Nara Park and Fushimi Inari. Todai-ji is ¥800 (8:00–17:00 in winter).";
 
 export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -245,7 +245,7 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Kyoto and Nara Day Tour from Osaka (2026): <br />Four Guided Tours Compared
+            Kyoto and Nara Day Tour from Osaka (2026): <br />9-Hour Route, Stops &amp; Entry Fees
           </h1>
           <p className={styles.heroSubtitle}>
             Four guided coach tours that do Kyoto and Nara in one day from Osaka, compared. A typical one leaves central Osaka in the morning, takes in Arashiyama or
@@ -272,17 +272,28 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
           </p>
         </div>
 
-        {/* Opening answer (18 Nov 2026). */}
+        {/* Opening answer (18 Nov 2026; route and winter hours added 29 Nov). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              A Kyoto and Nara day tour from Osaka fits both cities into one day of about 9 hours: one Klook
-              listing gives 8 hr 55 min to 9 hr 05 min, leaving central Osaka in the morning.
+              A Kyoto and Nara day tour from Osaka fits both cities into one day of about 9 hours: the Klook
+              Arashiyama, Kinkaku-ji and Nara Todai-ji tour is listed at 8 hr 55 min to 9 hr 05 min, leaving
+              central Osaka in the morning.
             </strong>{" "}
-            A typical route takes in Arashiyama or Kiyomizu-dera, the free deer park in Nara and Fushimi Inari,
-            and Todai-ji&apos;s Great Buddha Hall costs ¥800 for an adult if the tour goes inside. Of the four
-            tours compared here, pick the Arashiyama, Kinkaku-ji and Nara Todai-ji itinerary unless the Sagano
-            railway or Uji matters more to you.
+            The route runs Arashiyama or Kiyomizu-dera in Kyoto, the free deer park in Nara, and usually ends at
+            Fushimi Inari. Todai-ji&apos;s Great Buddha Hall costs ¥800 for an adult if the tour goes inside and
+            is open 8:00–17:00 from November to March. Tour prices change by date on Klook, so open a listing
+            for the price on yours.
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <h2 className={styles.sectionTitle}>What Route Does a Kyoto and Nara Day Tour from Osaka Take?</h2>
+          <p className={styles.bodyText}>
+            Osaka in the morning, a Kyoto stop (Arashiyama and Kinkaku-ji, or Kiyomizu-dera), Nara Park and
+            Todai-ji, then Fushimi Inari on the way back. Of the four tours compared here, the Arashiyama,
+            Kinkaku-ji and Nara Todai-ji itinerary is the only one that goes inside the Great Buddha Hall; pick
+            the Sagano railway or Uji tour only if those stops matter more to you.
           </p>
         </section>
 

@@ -284,8 +284,8 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             Osaka is the best base in Kansai for days out.{" "}
             <Link href="/guides/attractions/nara-day-trip" style={linkStyle}>Nara</Link> is barely an hour away
             for the free deer park and Todai-ji&apos;s ¥800 Great Buddha Hall. Most guided{" "}
-            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>Kyoto and Nara day tours</Link>{" "}
-            depart from here, which saves the Kyoto hotel premium in peak season. And{" "}
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>Kyoto and Nara day tours from Osaka</Link>{" "}
+            (about 9 hours) depart from here, which saves the Kyoto hotel premium in peak season. And{" "}
             <Link href="/guides/attractions/hiroshima-miyajima-day-trip" style={linkStyle}>Hiroshima and Miyajima</Link>{" "}
             is about 90 minutes by shinkansen — a long day, but a single one. Doing the Kyoto, Nara and
             Himeji days yourself on JR, the{" "}

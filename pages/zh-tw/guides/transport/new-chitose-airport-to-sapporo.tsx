@@ -261,7 +261,11 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
               <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
                 冬季札幌到二世古（英文）
               </Link>
-              ，有從機場出發的滑雪巴士。
+              ，有從機場出發的滑雪巴士。把北海道排進全國冬季旅程，可參考
+              <Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>
+                日本冬季行程
+              </Link>
+              （7 天・10 天路線，二世谷 2026 年 11 月 28 日開滑）。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TRANSFERS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

@@ -553,8 +553,9 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>What to book for Day 1.</strong> Nothing is required. If you want the history explained,
             a guided walk of the park and museum is the one thing worth booking; our{" "}
-            <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Hiroshima Peace Memorial tour guide</Link>{" "}
-            compares the options, from 2 to 5 hours. Hiroshima Castle&apos;s keep closed to visitors on 22 March
+            <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Hiroshima Peace Memorial tours and advance booking</Link>{" "}
+            guide compares the options, from 2 to 5 hours, and shows that only the ¥200 museum&apos;s early and
+            evening slots need a reservation. Hiroshima Castle&apos;s keep closed to visitors on 22 March
             2026, so the private city walk that lists the castle now means the grounds and the outside of the
             keep.
           </p>

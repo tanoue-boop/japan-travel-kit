@@ -606,7 +606,7 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Lift prices near Tokyo for 2026-27: <Link href="/guides/attractions/fujiten-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Fujiten</Link> ¥5,800 a day on weekdays, <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Karuizawa Prince Hotel Ski Resort</Link> ¥8,000 now and ¥10,000 from 19 December, and <Link href="/guides/attractions/naeba-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Naeba</Link> ¥9,800, for adults.
+            Lift prices near Tokyo for 2026-27: <Link href="/guides/attractions/fujiten-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Fujiten</Link> ¥5,800 a day on weekdays, <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Karuizawa Prince Hotel Ski Resort</Link> ¥8,000 now and ¥10,000 from 19 December, and <Link href="/guides/attractions/naeba-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Naeba</Link> ¥9,800, for adults. Karuizawa Prince is next to Karuizawa Station, so the slopes and the outlet fit into one <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>Karuizawa day trip from Tokyo</Link>: about an hour on the Hokuriku Shinkansen, ¥5,930 one way.
           </p>
         </section>
         <EsimCtaBottom />

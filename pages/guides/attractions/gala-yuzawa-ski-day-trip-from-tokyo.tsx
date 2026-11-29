@@ -1312,7 +1312,10 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             trip worth pricing alongside it is the{" "}
             <Link href="/guides/attractions/jigokudani-snow-monkey-tour">snow monkey tour to Jigokudani</Link>:
             GALA on the Joetsu Shinkansen and Nagano on the Hokuriku Shinkansen are both on the JR EAST
-            PASS, which changes the sums if you do both. After a ski day, get back to the city in time for
+            PASS, which changes the sums if you do both. The shorter snow day is a{" "}
+            <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo">Karuizawa day trip from Tokyo</Link>:
+            about an hour on the Hokuriku Shinkansen at ¥5,930 one way, with a ski resort next to the
+            station. After a ski day, get back to the city in time for
             one of the{" "}
             <Link href="/guides/attractions/tokyo-illumination-tours">Tokyo winter illuminations</Link>,
             which only need an evening.

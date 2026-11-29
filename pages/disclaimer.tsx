@@ -68,7 +68,9 @@ export default function DisclaimerPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>1. Affiliate Disclosure</h2>
           <p className={styles.text}>
-            Japan Travel Kit (<strong>japan-travel-kit.com</strong>) is a participant in several affiliate marketing programs. This means that when you click on certain links on this website and make a purchase or sign up for a service, we may receive a referral commission from the merchant — at <strong>no additional cost to you</strong>.
+            Japan Travel Kit (<strong>japan-travel-kit.com</strong>) is a participant in several affiliate marketing programs. This means that when you click on certain links on this website and make a purchase or sign up for a service, we may receive a referral commission from the merchant — at <strong>no additional cost to you</strong>. Who runs the site and how its prices are checked is set out in{" "}
+            <Link href="/about">About Japan Travel Kit</Link>, and every guide is listed on the{" "}
+            <Link href="/guides">Japan travel guides</Link> index.
           </p>
           <p className={styles.text}>
             This disclosure is provided in accordance with the U.S. Federal Trade Commission (FTC) guidelines on endorsements and testimonials (16 CFR Part 255) and similar regulations in other countries.

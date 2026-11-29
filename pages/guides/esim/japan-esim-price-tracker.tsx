@@ -454,7 +454,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
             {unlPerDayTop ? `${unlPerDayTop.provider} ${unlPerDayTop.plan} (${usd(perDay(unlPerDayTop))} a day)` : "—"}. The
             plans for a{" "}
             <Link href="/guides/esim/japan-esim-10-days" className={tools.inlineLink}>10-day Japan eSIM</Link> and a{" "}
-            <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>2-week Japan eSIM</Link> are compared
+            <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>Japan eSIM for 2 weeks</Link> are compared
             one by one on their own pages.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>

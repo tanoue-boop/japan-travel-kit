@@ -41,7 +41,9 @@ export default function PrivacyPolicyPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>1. Who We Are</h2>
           <p className={styles.text}>
-            Japan Travel Kit (<strong>japan-travel-kit.com</strong>) is an independent travel information website providing practical guides for foreign visitors to Japan. We are operated as an individual publisher based in Japan.
+            Japan Travel Kit (<strong>japan-travel-kit.com</strong>) is an independent travel information website providing practical{" "}
+            <Link href="/guides">Japan travel guides</Link> for foreign visitors to Japan (see{" "}
+            <Link href="/about">About Japan Travel Kit</Link> for how prices are checked). We are operated as an individual publisher based in Japan.
           </p>
           <p className={styles.text}>
             For privacy-related inquiries, please contact us at: <strong>info@japan-travel-kit.com</strong>

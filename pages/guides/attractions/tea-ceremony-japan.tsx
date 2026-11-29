@@ -590,7 +590,7 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
             Wazuka and grinding matcha on a stone mill, see our{" "}
             <Link href="/guides/attractions/japan-matcha-experiences" style={linkStyle}>matcha experiences guide</Link>;
             to make food rather than tea, a{" "}
-            <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>Tokyo cooking class</Link>{" "}
+            <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>Tokyo cooking class for beginners</Link>{" "}
             teaches sushi in about 1.5 hours. For the rest of the city, see{" "}
             <Link href="/guides/attractions/things-to-do-tokyo" style={linkStyle}>things to do in Tokyo</Link>.
           </p>

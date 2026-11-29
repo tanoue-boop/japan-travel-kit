@@ -643,7 +643,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             left out of it because there is no link on this site to buy it through, and daily-capped plans are measured
             on cap × trip days rather than their headline total. Planning a fortnight?{" "}
             <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>
-              Best Japan eSIM for 2 weeks →
+              Japan eSIM for 2 weeks: the cheapest 14-day plans →
             </Link>
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>

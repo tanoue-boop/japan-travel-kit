@@ -584,7 +584,11 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
             行駛到 2026 年 12 月 29 日，之後<strong>2026 年 12 月 30 日至 2027 年 2 月 28 日停駛</strong>。營運公司 2026 年日曆將 12 月 30、31 日標為冬季停駛日，2027 年的營運時刻表未列出 3 月 1 日以前的班次。營運公司沒有另外公告 2027 年 1、2 月的情況，因此這段停駛期間是根據兩份營運日曆整理。{CHECKED}查核。
           </p>
           <p className={styles.bodyText}>
-            冬天的嵐山依然值得一去。
+            停駛期間的京都怎麼排進整趟冬天旅程，請看
+            <Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>
+              日本冬季行程
+            </Link>
+            （7 天：東京 3 晚、金澤 2 晚、京都 1 晚）。冬天的嵐山依然值得一去。
             <Link href="/guides/attractions/arashiyama-bamboo-forest-tour" style={linkStyle}>
               嵐山竹林（英文）
             </Link>

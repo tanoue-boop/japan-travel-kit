@@ -100,7 +100,12 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
               on weekdays and 10:00–22:00 on weekends and holidays. Stone saunas: 10:00 to 5:00 (last entry 4:00).
               Spa World is right by exit 5 of Dobutsuen-mae Station (Midosuji and Sakaisuji lines) and the east exit
               of JR Shin-Imamiya Station.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Hours page</a>.
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Hours page</a>. On a winter
+              evening, the outdoor teamLab exhibition at Nagai is four stops south on the same Midosuji Line, open
+              18:00–21:30 until 31 January 2027: see{" "}
+              <Link href="/guides/attractions/teamlab-botanical-garden-osaka-tickets" style={linkStyle}>
+                teamLab Botanical Garden Osaka tickets
+              </Link>.
             </p>
           ),
           ctas: [{ href: spaWorldTicket.url, label: "Book Spa World on Klook →" }],

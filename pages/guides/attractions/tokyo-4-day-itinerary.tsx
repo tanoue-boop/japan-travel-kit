@@ -644,7 +644,7 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
           <SimpleTable head={["Item", "Cost (per person)", "Basis"]} rows={costRows.map((r) => [r.item, r.cost, r.note])} />
           <p className={styles.bodyText} style={note}>
             Last checked: survey figures and the standard day {COST_CHECKED}, from the{" "}
-            <Link href="/guides/money/tokyo-trip-cost">Tokyo trip cost guide</Link> (Tokyo Metropolitan
+            <Link href="/guides/money/tokyo-trip-cost">Tokyo trip cost per day</Link> guide (Tokyo Metropolitan
             Government,{" "}
             <a href="https://www.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer">metro.tokyo.lg.jp</a>
             ); admissions {checkedLabel(PRICES.tokyoSkytree.checked)} (

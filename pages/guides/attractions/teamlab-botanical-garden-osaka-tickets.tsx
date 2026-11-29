@@ -65,9 +65,15 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * changes and cancellation until 21:00, and "re-entry is not permitted". The
  * earlier "no limit on how long you stay" line is not on today's FAQ, so it was
  * removed. October-only hours and past closures were dropped from the tables.
+ *
+ * Re-checked 29 Nov 2026 (CTR pass): the exhibition page's __NEXT_DATA__ and the FAQ
+ * page were read again — ticketAdmissions segments (1800 / 500, isFeeFluctuation),
+ * hours, closed days, access, the rain answer, three date changes until 21:00 and
+ * "re-entry is not permitted" are all unchanged from 18 Nov. Title and H1 now lead
+ * with the official name, the adult price and the winter hours.
  */
-const CHECKED = checkedLabel("2026-11-18");
-const LAST_CHECKED = "2026-11-18";
+const CHECKED = checkedLabel("2026-11-29");
+const LAST_CHECKED = "2026-11-29";
 const OFFICIAL_URL = "https://www.teamlab.art/e/botanicalgarden/";
 
 const TEAMLAB_URL = teamlabBotanicalGardenOsakaTicket.url;
@@ -178,18 +184,14 @@ const faqItems = [
     a: `Yes — teamLab's official FAQ states the venue will be open even if it rains, though it may close or close temporarily depending on conditions. If a storm warning, heavy-rain warning or thunder advisory is in effect, opening can be delayed or the garden can close. Checked ${LAST_CHECKED}.`,
   },
   {
-    q: "How do I get to teamLab Botanical Garden Osaka?",
-    a: `Nagai Station on the Osaka Metro Midosuji Line, then 10 minutes on foot from Exit 3, on teamLab's official access notes checked ${LAST_CHECKED}; JR Hanwa Line Nagai Station is 12 minutes from its East Exit. The exhibition is inside Nagai Botanical Garden at 1-23 Nagaikoen, Higashisumiyoshi-ku, and the Midosuji Line runs there from Namba with no change.`,
-  },
-  {
     q: "Do you need to book teamLab Botanical Garden Osaka in advance?",
     a: "Not strictly — the venue sells same-day tickets on site — but booking ahead is ¥200 cheaper per adult and ¥100 per child, and teamLab's own page warns that on-site tickets may sell out. A ticket bought on the official site can also have its date changed up to three times until 21:00 on the admission day, so booking early costs very little flexibility.",
   },
 ];
 
-const TITLE = "teamLab Botanical Garden Osaka Tickets 2026: Price & Hours";
+const TITLE = "teamLab Botanical Garden Osaka: ¥1,800 Tickets, 18:00–21:30";
 const DESCRIPTION =
-  "teamLab Botanical Garden Osaka tickets: adult ¥1,800, ages 6–15 ¥500; open 18:00–21:30 in winter, closed 1–8 Feb 2027. Book on Klook or the official site.";
+  "teamLab Botanical Garden Osaka tickets: adult ¥1,800, ages 6–15 ¥500 (dynamic, +¥200 at the gate). Open 18:00–21:30 to 31 Jan 2027; closed 1–8 Feb 2027.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/teamlab-botanical-garden-osaka-tickets") },
@@ -293,7 +295,7 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            teamLab Botanical Garden Osaka Tickets (2026): <br />Price, Hours and the Rain Rule
+            teamLab Botanical Garden Osaka Tickets: ¥1,800, <br />Winter Hours 18:00–21:30 (2026)
           </h1>
           <p className={styles.heroSubtitle}>
             Tickets are ¥1,800 for an adult and ¥500 for ages 6–15 when bought in advance, and the garden is open
@@ -324,12 +326,12 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Botanical Garden Osaka tickets</strong> are <strong>¥1,800</strong> for an adult
-            aged 16 or over and <strong>¥500</strong> for a child aged 6 to 15 (dynamic pricing; ¥200 / ¥100
-            more at the gate). The outdoor night exhibition is open <strong>18:00–21:30, last entry 20:30</strong>,
-            right through winter from 9 November 2026 to 31 January 2027, then 18:30–21:30 from 9 February
-            2027 — closed 14 December, 18 January and <strong>1–8 February 2027</strong>. Figures from
-            teamLab&apos;s official page, checked {LAST_CHECKED}.
+            <strong>teamLab Botanical Garden Osaka</strong> is open <strong>18:00–21:30 (last entry 20:30)</strong>{" "}
+            every winter evening from 9 November 2026 to 31 January 2027, and an adult ticket costs{" "}
+            <strong>¥1,800</strong> (ages 6–15 <strong>¥500</strong>; dynamic pricing, ¥200 / ¥100 more at the
+            gate). From 9 February 2027 it opens at 18:30, and it is closed on 14 December 2026, 18 January
+            2027 and <strong>1–8 February 2027</strong>. Figures from teamLab&apos;s official page, checked{" "}
+            {LAST_CHECKED}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

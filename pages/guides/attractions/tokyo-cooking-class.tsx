@@ -22,9 +22,11 @@ const CHECKED = "19 October 2026";
 // listing on LIVE JAPAN (livejapan.com, ac0122869): klook.com itself answers automated reads with 403.
 const TERMS_CHECKED = "10 November 2026";
 
-const TITLE = "Tokyo Cooking Class 2026: Beginner Sushi-Making & Ramen";
+// 29 Nov 2026 (C01): title leads with "for beginners" and the 90-minute class length, the two
+// things the landing queries ask. No price range: Klook still answers automated reads with 403.
+const TITLE = "Tokyo Cooking Classes for Beginners 2026: Sushi in 90 Min";
 const DESC =
-  "Tokyo cooking classes suit beginners: a sushi-making class runs 1.5 hours, sushi and ramen combos 2.5–3 hours, often in English. Book on Klook.";
+  "Tokyo cooking classes for beginners: a sushi-making class runs 1.5 hours in English, a sushi and ramen combo 2.5–3 hours. Where to book each one.";
 
 const typeRows = [
   {
@@ -212,7 +214,7 @@ export default function TokyoCookingClassPage({ updated }: { updated: PageUpdate
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tokyo Cooking Class (2026): <br />Beginner Sushi-Making &amp; Ramen
+            Tokyo Cooking Classes for Beginners (2026): <br />Sushi in 90 Minutes, Sushi + Ramen in 2.5–3 Hours
           </h1>
           <p className={styles.heroSubtitle}>
             Most Tokyo cooking classes are built for beginners: you cook from scratch with a local instructor,
@@ -239,17 +241,17 @@ export default function TokyoCookingClassPage({ updated }: { updated: PageUpdate
           </p>
         </div>
 
-        {/* Opening answer (18 Nov 2026): the landing queries in one paragraph. */}
+        {/* Opening answer (18 Nov 2026; reworded 29 Nov): the three landing queries in one paragraph. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              A Tokyo cooking class is built for beginners: the Shinbashi sushi-making class compared here runs
+              Tokyo cooking classes are built for beginners: the Tokyo Sushi Making Experience in Shinbashi runs
               1 hour 30 minutes as a join-in group with English-speaking staff, and a sushi-and-ramen combo runs
               2.5 to 3 hours.
             </strong>{" "}
             You learn to season sushi rice and shape maki, nigiri or temari sushi, then eat what you made. The
             sushi-making class is booked on Klook, where the listing shows instant confirmation and no
-            cancellation.
+            cancellation; the price for your date is on the listing.
           </p>
         </section>
 

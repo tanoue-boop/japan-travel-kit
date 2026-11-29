@@ -587,7 +587,10 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             and the <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise guide</Link>.
             Drivers with a 1949 Geneva International Driving Permit can add an{" "}
             <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour after dark: about an hour
-            past the Dotonbori signs and through Namba, from ¥7,000 per person.
+            past the Dotonbori signs and through Namba, from ¥7,000 per person. From November to January
+            the other after-dark choice is teamLab&apos;s outdoor night exhibition at Nagai, straight down the
+            Midosuji Line from Namba and open 18:00–21:30 to 31 January 2027 (¥1,800 for an adult): see{" "}
+            <Link href="/guides/attractions/teamlab-botanical-garden-osaka-tickets">teamLab Botanical Garden Osaka tickets</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

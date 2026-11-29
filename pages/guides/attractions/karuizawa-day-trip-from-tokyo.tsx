@@ -35,11 +35,20 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * - The outlet: karuizawa-psp.jp, plus Nagano Prefecture's "some 220 shops".
  * - Ski season: princehotels.co.jp's own 2026-27 season dates.
  *
- * No yen fare appears for the shinkansen, deliberately. JR East's own site answers automated
- * reads with HTTP 403 across the whole domain, so there was no official figure to verify, and
- * rule one on this site is that an unverified number does not get written. The page says so in
- * the open rather than borrowing a figure from an aggregator.
+ * Shinkansen fare, added 29 Nov 2026 (CTR pass, task-jtk-20261129-C01). Until then no yen
+ * fare appeared, because JR East's site answered automated reads with 403. The figure now
+ * comes from JR East's own documents, read 29 Nov 2026 (same method as tokyo-wide-pass):
+ *   - eki-net Shinkansen e-ticket table, reserved ordinary seat, regular season
+ *     (www.eki-net.com/top/e-ticket/pdf/hokuriku_normal.pdf, table 1-6): Tokyo–Karuizawa
+ *     limited express charge ¥3,180 (child ¥1,590), ±¥200 in peak / off-peak. Its basic-fare
+ *     column (¥2,640) still predates the 14 March 2026 revision.
+ *   - JR East's 2026 fare-revision pamphlet (jreast.co.jp/2026unchin-kaitei/assets/pdf/
+ *     pamphlet.pdf, p18 trunk-line table): 141–160 km band ¥2,640 → ¥2,750.
+ *   So one way ¥5,930 (¥2,750 + ¥3,180), return ¥11,860 — the same figure tokyo-wide-pass
+ *   carries. Journey time stays on the tourism-association / Nagano Prefecture figures
+ *   (60–75 minutes); the title's "1 hour" is Nagano Prefecture's 60 minutes.
  *
+
  * No Klook price appears either, for the usual reason — Klook answers automated reads of its
  * product pages with HTTP 403.
  */
@@ -47,12 +56,16 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 /** Everything dated below was read off those operators' own sites on this date. */
 const CHECKED_ISO = "2026-10-22";
 const CHECKED = checkedLabel(CHECKED_ISO);
+/** Shinkansen fare re-read off JR East's eki-net table and fare-revision pamphlet. */
+const FARE_CHECKED = "2026-11-29";
+const FARE_URL = "https://www.eki-net.com/top/e-ticket/pdf/hokuriku_normal.pdf";
+const FARE_REVISION_URL = "https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/pamphlet.pdf";
 
 const routeRows = [
   {
     route: "Hokuriku Shinkansen, Tokyo Station → Karuizawa",
     time: "About 1 hr 15 min on the tourism association's own access page; Nagano Prefecture's tourism site says 60 minutes",
-    fare: "No figure printed here — see the note below the table",
+    fare: "¥5,930 one way, ¥11,860 return (e-ticket, reserved seat, regular season)",
     notes: "Asama and Hakutaka services, direct with no transfer. The fastest trains skip the Takasaki-area stops",
   },
   {
@@ -205,7 +218,7 @@ const faqItems = [
   },
   {
     q: "How long does the shinkansen take from Tokyo to Karuizawa, and what does it cost?",
-    a: `The official figures put it at 60 to 75 minutes direct, with no transfer: the Karuizawa Tourism Association says about 1 hour 15 minutes from Tokyo Station, Nagano Prefecture's tourism database says 60 minutes. Services are the Asama and the Hakutaka, and tickets are sold in four classes — non-reserved ordinary, reserved ordinary, reserved Green Car and reserved Gran Class. No yen fare is printed here: the official sources checked do not give one in a form that can be confirmed, and a gap is better than a figure copied from an aggregator. Check it at a ticket machine, at a JR window or on the operator's own booking site. All read on ${CHECKED}.`,
+    a: `About 1 hour and ¥5,930 one way. Nagano Prefecture's tourism database gives 60 minutes and the Karuizawa Tourism Association about 1 hour 15 minutes from Tokyo Station, direct on the Asama or Hakutaka with no transfer. JR East's eki-net e-ticket table and its 2026 fare revision put a reserved ordinary seat at ¥5,930 one way in the regular season (¥2,750 fare + ¥3,180 limited express charge), ¥11,860 return, with the charge ¥200 higher in peak season and ¥200 lower off-peak. Fare checked ${FARE_CHECKED}; journey times ${CHECKED}.`,
   },
   {
     q: "Is there a cheaper way to get to Karuizawa than the shinkansen?",
@@ -216,16 +229,16 @@ const faqItems = [
     a: `Five places carry a day, on three different bus axes. Kyu-Karuizawa Ginza is a 750 m street of bakeries, cafés, souvenir shops and restaurants, about five minutes by bus from the station. Karuizawa Prince Shopping Plaza is an outlet of some 220 shops set around a pond and lawns, on the south side of the station and needing no bus. Shiraito Falls is 3 m high and 70 m wide, fed by groundwater falling in hundreds of white strands, about 23 minutes out by bus. Kumoba Pond — Swan Lake — has a 1 km path round it and is at its best in the fresh-green and autumn-leaf seasons. Harunire Terrace, in the Hoshino area, is nine buildings holding 16 shops and restaurants. Descriptions and access from the Karuizawa Tourist Association, karuizawa-psp.jp and Nagano Prefecture's tourism site, read on ${CHECKED}.`,
   },
   {
+    q: "When is the best time of year for a Karuizawa day trip?",
+    a: `Autumn first, then winter, then high summer. Karuizawa sits high enough that Nagano Prefecture's own tourism material describes it as cool even in summer and long famous as a retreat from the heat — which also means its autumn arrives earlier than Tokyo's. Kumoba Pond is the set piece, and you can measure the demand by the response: the tourism association publishes notices each autumn about road restrictions around the pond and runs a return shuttle bus between Karuizawa Station and Rokuhontsuji/Kumoba Pond. Winter brings skiing unusually early — the Karuizawa Prince Hotel Ski Resort's own site gives its 2026-27 season as 31 October 2026 to 31 March 2027 for the Ski Centre and East areas, and 19 December 2026 to 22 March 2027 for the West area, across 14 courses — and the association also runs seasonal evening light-ups at Shiraito Falls in midwinter and midsummer. Dates change every year, so check the association and the resort for yours. Read on ${CHECKED}.`,
+  },
+  {
     q: "How do you get around Karuizawa without a car?",
     a: `By local bus, and the association has done the work for you: it publishes a one-day bus course that runs Karuizawa Station → Shiraito Falls (09:20, arriving 09:43) → Kyu-Karuizawa for the Shaw Memorial Chapel and the Ginza street (19 minutes plus an 8-minute walk) → Kumoba Pond (14:04, arriving 14:20, about 30 minutes there) → Harunire Terrace (15 minutes on, about an hour there) → back to Karuizawa Station (15:55, arriving 16:10). Two operators are involved, Kusakaru Kotsu out to the falls and Seibu Bus around the old resort, which is exactly why improvising goes wrong. Read on ${CHECKED} — confirm the current timetable before you build a day on those departures.`,
   },
   {
     q: "Can you do the outlet and Shiraito Falls on the same day?",
     a: "Independently, it is the hardest combination on the list, and that is the honest case for a coach tour. The outlet is at Karuizawa Station, the falls are about 23 minutes out of town on a different operator's route, and the old resort area is a third direction again — so doing all three means three bus legs with waits between them. The Klook day tours that pair Shiraito Falls, Kumoba Pond and the Prince Shopping Plaza exist because that is the day most visitors want and the one the local timetables fight hardest.",
-  },
-  {
-    q: "When is the best time of year for a Karuizawa day trip?",
-    a: `Autumn first, then winter, then high summer. Karuizawa sits high enough that Nagano Prefecture's own tourism material describes it as cool even in summer and long famous as a retreat from the heat — which also means its autumn arrives earlier than Tokyo's. Kumoba Pond is the set piece, and you can measure the demand by the response: the tourism association publishes notices each autumn about road restrictions around the pond and runs a return shuttle bus between Karuizawa Station and Rokuhontsuji/Kumoba Pond. Winter brings skiing unusually early — the Karuizawa Prince Hotel Ski Resort's own site gives its 2026-27 season as 31 October 2026 to 31 March 2027 for the Ski Centre and East areas, and 19 December 2026 to 22 March 2027 for the West area, across 14 courses — and the association also runs seasonal evening light-ups at Shiraito Falls in midwinter and midsummer. Dates change every year, so check the association and the resort for yours. Read on ${CHECKED}.`,
   },
   {
     q: "Do you need to book a Karuizawa day trip in advance?",
@@ -253,9 +266,9 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/karuizawa-day-trip-from-tokyo") },
 });
 
-const TITLE = "Karuizawa Day Trip From Tokyo (2026): Times and Tour vs DIY";
+const TITLE = "Tokyo to Karuizawa: 1 Hour by Shinkansen, ¥5,930 – Day Trip";
 const DESC =
-  "A Karuizawa day trip from Tokyo: 60 to 75 minutes on the Hokuriku Shinkansen, or 3 hr 20 min by Seibu highway bus for ¥2,600 — plus what fits in a day.";
+  "Karuizawa day trip from Tokyo: about 1 hour on the Hokuriku Shinkansen, ¥5,930 one way (e-ticket, reserved), or ¥2,600 by bus. Outlet, falls, pond, ski.";
 
 export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -280,7 +293,9 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              // FAQPage carries the first five questions only (the landing questions); the
+              // rest stay on the page.
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -345,7 +360,7 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Karuizawa Day Trip From Tokyo (2026): <br />Shinkansen Times, the Five Stops and Tour vs DIY
+            Karuizawa Day Trip From Tokyo (2026): <br />1 Hour by Shinkansen, ¥5,930 One Way
           </h1>
           <p className={styles.heroSubtitle}>
             An hour or so up the Hokuriku Shinkansen for an outlet mall, an old shopping street, a
@@ -370,6 +385,19 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
             <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
           </p>
         </div>
+
+        {/* Lead paragraph — the whole answer, before anything else on the page. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            A <strong>Karuizawa day trip from Tokyo</strong> takes <strong>about 1 hour</strong> each way on
+            the Hokuriku Shinkansen from Tokyo Station (60 minutes on Nagano Prefecture&apos;s tourism site,
+            about 1 hour 15 minutes on the Karuizawa Tourism Association&apos;s), and a reserved e-ticket costs{" "}
+            <strong>¥5,930 one way, ¥11,860 return</strong> in the regular season (JR East, checked{" "}
+            {FARE_CHECKED}). The outlet mall is at the station, and in winter{" "}
+            <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket">Karuizawa Prince Hotel Ski Resort</Link>{" "}
+            next to it has been open since 31 October 2026, so skiing fits into the same day.
+          </p>
+        </section>
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
@@ -454,7 +482,12 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
         {/* Routes */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do You Get From Tokyo to Karuizawa?</h2>
+          <h2 className={styles.sectionTitle}>How Long Is the Shinkansen From Tokyo to Karuizawa, and How Much?</h2>
+          <p className={styles.bodyText}>
+            About 1 hour direct on the Hokuriku Shinkansen (Asama or Hakutaka), at ¥5,930 one way for a
+            reserved e-ticket in the regular season. The Seibu highway bus is cheaper but takes about 3 hours
+            20 minutes.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -478,16 +511,21 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {FARE_CHECKED} (shinkansen fare) —{" "}
+            <a href={FARE_URL} target="_blank" rel="noopener">JR East eki-net e-ticket fare table (Hokuriku Shinkansen)</a>{" "}
+            and{" "}
+            <a href={FARE_REVISION_URL} target="_blank" rel="noopener">JR East 2026 fare revision</a>.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Shinkansen journey times from the Karuizawa Tourism Association&apos;s access page and
             Nagano Prefecture&apos;s tourism database; bus distance, duration and fares from Seibu
-            Bus&apos;s own Chikuma Line page. All read on {CHECKED} and subject to change.{" "}
-            <strong>On the shinkansen fare:</strong> no yen figure is printed here, because the official
-            sources checked do not give one in a form that can be confirmed — and an unconfirmed
-            figure does not go on this site.
+            Bus&apos;s own Chikuma Line page, read on {CHECKED}.{" "}
+            <strong>On the shinkansen fare:</strong> ¥5,930 is the ¥2,750 basic fare after JR East&apos;s
+            14 March 2026 revision plus the ¥3,180 limited express charge for a reserved ordinary seat; the
+            charge is ¥200 higher in peak season and ¥200 lower off-peak.
             Tickets are sold in four classes (non-reserved ordinary, reserved ordinary, reserved Green
-            Car and reserved Gran Class); check the fare at a machine, a JR window or the
-            operator&apos;s own booking site. Our{" "}
+            Car and reserved Gran Class). Our{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
               JR Pass guide
             </Link>{" "}

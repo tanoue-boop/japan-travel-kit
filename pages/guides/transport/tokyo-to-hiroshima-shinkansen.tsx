@@ -1095,8 +1095,8 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             stands in water — and that is the part a guided day plans for you. Our{" "}
             <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link> puts
             these legs in order over two days, and the{" "}
-            <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Peace Memorial tour guide</Link>{" "}
-            compares the guided visits to the park.
+            <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Hiroshima Peace Memorial tours</Link>{" "}
+            guide compares the guided visits to the park and which sites need advance booking.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hiroshimaMiyajimaFerryDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

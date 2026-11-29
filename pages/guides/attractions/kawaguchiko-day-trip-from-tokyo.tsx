@@ -1093,7 +1093,7 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Karuizawa Day Trip From Tokyo (2026): Shinkansen Times and the Five Stops</p>
+                <p className={styles.relatedTitle}>Karuizawa Day Trip From Tokyo (2026): 1 Hour by Shinkansen, ¥5,930 One Way</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -726,7 +726,7 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>How Much Does a Week in Tokyo Cost?</h2>
           <p className={styles.bodyText}>
             About {WEEK_COST} per person for 7 days and 7 nights at a standard level, from the{" "}
-            <Link href="/guides/money/tokyo-trip-cost">Tokyo trip cost guide</Link>, which works from the Tokyo
+            <Link href="/guides/money/tokyo-trip-cost">Tokyo trip cost per day</Link> guide, which works from the Tokyo
             Metropolitan Government&apos;s visitor survey (read {COST_CHECKED}). On top of that come the day
             trips: the Hakone Freepass ({PRICES.hakoneFreepass.adult}) plus the Romancecar surcharge (
             {ROMANCECAR_SURCHARGE} each way), the NIKKO PASS ({NIKKO_PASS_WHA}) and Toshogu (
