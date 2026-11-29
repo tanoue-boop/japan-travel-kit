@@ -784,7 +784,17 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
               </Link>{" "}
               is ¥35,000 for 5 consecutive days or ¥50,000 for 10 (JR East, checked 2026-11-17).
             </p>
+            {/* P01 (29 Nov 2026): the Kawaguchiko day tour (Klook 6.5% band) leads the row; the pass button stays, second. */}
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
+              <KlookLink
+                href={kawaguchikoYamanakakoBusTour.url}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className={styles.verdictBtn}
+                style={{ flex: "1 1 200px" }}
+              >
+                Kawaguchiko Day Tour from Tokyo →
+              </KlookLink>
               <KlookLink
                 href={jrTokyoWidePass.url}
                 target="_blank"
@@ -793,15 +803,6 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
                 style={{ flex: "1 1 200px" }}
               >
                 JR Tokyo Wide Pass on Klook →
-              </KlookLink>
-              <KlookLink
-                href={kawaguchikoYamanakakoBusTour.url}
-                target="_blank"
-                rel="sponsored nofollow noopener"
-                className={styles.verdictBtn}
-                style={{ flex: "1 1 200px" }}
-              >
-                Kawaguchiko Day Tour Instead →
               </KlookLink>
               <KlookLink
                 href={nikkoCulturalDayTourUrl}

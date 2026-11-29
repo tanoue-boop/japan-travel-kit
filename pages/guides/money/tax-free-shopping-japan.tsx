@@ -2,6 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
+import KlookLink from "../../../components/KlookLink";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
@@ -688,6 +689,16 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
                 <p className={styles.verdictStatLabel}>Where you claim it</p>
                 <p className={styles.verdictStatValue}>The airport, before bag drop, within 90 days</p>
               </div>
+            </div>
+            {/* P01 (29 Nov 2026): the first booking button on the page — the shopping-day tour (Klook 6.5% band). */}
+            <p className={styles.bodyText} style={{ marginTop: "1rem", marginBottom: "0.5rem" }}>
+              Planning a whole shopping day in Tokyo? A chartered car with four stops you pick from a list
+              that includes Isetan Shinjuku, Takashimaya and LAOX keeps the bags off the trains.
+            </p>
+            <div className={styles.pickCtaRow}>
+              <KlookLink href={tokyoPrivateShoppingTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                Tokyo private shopping day on Klook →
+              </KlookLink>
             </div>
           </div>
         </div>

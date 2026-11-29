@@ -11,7 +11,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   hokurikuArchPass,
   jrTokyoWidePass,
-  jrKansaiAreaPass,
+  jrKansaiAreaPass3276,
   jrKansaiMiniPass,
   jrKansaiWideAreaPass,
   jrPassTripPrep,
@@ -551,14 +551,15 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             Golden Route alone. Prices from japanrailpass.net and smart-ex.jp, checked {TODAY}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            {/* P01 (29 Nov 2026): the Kansai Area Pass (Klook 5% band) leads; the JR Pass and shinkansen buttons (2%) stay below it. */}
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kansai only? JR Kansai Area Pass →
+            </KlookLink>
             <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               JR Pass on Klook →
             </KlookLink>
             <KlookLink href={shinkansenTokyoKyoto.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Pass not worth it? Tokyo → Kyoto tickets →
-            </KlookLink>
-            <KlookLink href={jrKansaiAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Kansai Area Pass →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
@@ -1195,7 +1196,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             operator&apos;s prices, which is why they are not reprinted here.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={jrKansaiAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check the Kansai Area Pass on Klook →
             </KlookLink>
             <KlookLink href={jrKansaiMiniPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -1269,7 +1270,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Buy the JAPAN RAIL PASS on Klook →
             </KlookLink>
-            <KlookLink href={jrKansaiAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Or a Kansai Area Pass instead →
             </KlookLink>
           </div>
