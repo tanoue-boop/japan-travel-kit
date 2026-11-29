@@ -338,7 +338,8 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Comparing ski tours and lessons rather than the ride? See{" "}
               <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link>; lift prices are in{" "}
-              <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift ticket</Link>.
+              <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift ticket</Link>; which village to book is in{" "}
+              <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={nisekoResortShuttleBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

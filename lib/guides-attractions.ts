@@ -1162,6 +1162,24 @@ export const attractionArticles: GuideArticle[] = [
     city: "kyoto",
   },
   {
+    // Added 29 Nov 2026 (task jtk-20261129-02).
+    href: "/guides/attractions/where-to-stay-in-sapporo",
+    badge: "Where to stay",
+    title: "Where to Stay in Sapporo: Odori vs Station vs Susukino",
+    desc: "Odori or Sapporo Station for a first trip (JR from New Chitose in 37 minutes, ¥1,230), Susukino for nightlife, Odori for the 4–11 February 2027 Snow Festival, and Otaru 35 minutes away by JR.",
+    group: "cities",
+    city: "other",
+  },
+  {
+    // Added 29 Nov 2026 (task jtk-20261129-02).
+    href: "/guides/attractions/where-to-stay-in-niseko",
+    badge: "Where to stay",
+    title: "Where to Stay in Niseko 2026-27: Hirafu, Village or Kutchan",
+    desc: "Grand Hirafu for lifts and dinner on foot, Niseko Village and Annupuri for quieter ski-in hotels, Kutchan town for budget and rail — with the ¥6,000 airport ski bus times to each.",
+    group: "cities",
+    city: "other",
+  },
+  {
     // Added 27 Nov 2026 (task jtk-20261127-A35); figures from ghibli-museum.jp that day.
     href: "/guides/attractions/ghibli-museum-tickets",
     badge: "Tickets",

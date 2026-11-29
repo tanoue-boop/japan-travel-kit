@@ -499,6 +499,11 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
               and book the hotel first. Times and fares read on JR Hokkaido&apos;s site, the zoo&apos;s site and the
               festival&apos;s site {OWN}.
             </p>
+            <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
+              Choosing the base for all three days? <Link href="/guides/attractions/where-to-stay-in-sapporo">Where to stay
+              in Sapporo</Link> compares Odori, Sapporo Station and Susukino on the subway, the airport train and the
+              festival sites.
+            </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={asahiyamaWinterBluePondTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Asahiyama &amp; Blue Pond Tour →

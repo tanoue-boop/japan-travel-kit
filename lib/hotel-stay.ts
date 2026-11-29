@@ -423,6 +423,34 @@ export const HOTEL_AREAS = {
     },
     path: "destination/p50291802-susukino/3-hotel/",
   },
+  // New 29 Nov 2026 (task jtk-20261129-02): Klook's "Best hotels near Odori Park" search,
+  // confirmed as a live, search-indexed Klook page that day.
+  odori: {
+    name: { en: "Odori", ko: "오도리", "zh-tw": "大通", "zh-cn": "大通", th: "โอโดริ" },
+    station: { en: "Odori Station", ko: "오도리역", "zh-tw": "大通站", "zh-cn": "大通站", th: "สถานีโอโดริ" },
+    feature: {
+      en: "Odori Park is the Snow Festival's main site; three subway lines meet at Odori Station, one stop from Sapporo Station.",
+      ko: "오도리 공원은 눈축제 메인 회장이며, 오도리역에 지하철 3개 노선이 모이고 삿포로역에서 한 정거장입니다.",
+      "zh-tw": "大通公園是雪祭主會場，大通站有三條地鐵線交會，離札幌站一站。",
+      "zh-cn": "大通公园是雪节主会场，大通站有三条地铁线交汇，离札幌站一站。",
+      th: "สวนโอโดริคือสถานที่หลักของเทศกาลหิมะ สถานีโอโดริมีรถไฟใต้ดิน 3 สายมาบรรจบ ห่างจากสถานีซัปโปโรหนึ่งสถานี",
+    },
+    path: "destination/p50163570-odori-park/3-hotel/",
+  },
+  // New 29 Nov 2026 (task jtk-20261129-02): Klook's "Best hotels near Niseko Tokyu Grand
+  // Hirafu" search, confirmed as a live, search-indexed Klook page that day.
+  hirafu: {
+    name: { en: "Grand Hirafu", ko: "그랜드 히라후", "zh-tw": "比羅夫（Grand Hirafu）", "zh-cn": "比罗夫（Grand Hirafu）", th: "แกรนด์ฮิราฟุ" },
+    station: { en: "Hirafu Welcome Center (bus)", ko: "히라후 웰컴센터(버스)", "zh-tw": "比羅夫遊客中心（巴士）", "zh-cn": "比罗夫游客中心（巴士）", th: "Hirafu Welcome Center (รถบัส)" },
+    feature: {
+      en: "The village at the foot of Niseko Tokyu Grand Hirafu: lodgings metres from the lifts, and the airport ski bus stops here.",
+      ko: "니세코 도큐 그랜드 히라후 기슭의 마을. 리프트 바로 옆에 숙소가 있고 공항 스키버스가 정차합니다.",
+      "zh-tw": "Niseko Tokyu Grand Hirafu 山腳的村落：住宿離纜車只有幾步，機場滑雪巴士也停靠這裡。",
+      "zh-cn": "Niseko Tokyu Grand Hirafu 山脚的村落：住宿离缆车只有几步，机场滑雪巴士也停靠这里。",
+      th: "หมู่บ้านที่ตีนลาน Niseko Tokyu Grand Hirafu ที่พักห่างลิฟต์ไม่กี่เมตร และรถบัสสกีจากสนามบินจอดที่นี่",
+    },
+    path: "destination/p50049425-niseko-mt-resort-grand-hirafu-ski-resort/3-hotel/",
+  },
   niseko: {
     name: { en: "Niseko", ko: "니세코", "zh-tw": "二世谷", "zh-cn": "二世谷", th: "นิเซโกะ" },
     station: { en: "Kutchan Station / Hirafu", ko: "굿찬역・히라후", "zh-tw": "俱知安站・比羅夫", "zh-cn": "俱知安站・比罗夫", th: "สถานีคุตจัง / ฮิราฟุ" },
@@ -616,6 +644,8 @@ export const HOTEL_AREA_MAP: Record<HotelAreaKey, string> = {
   higashiChaya: "Higashi Chaya District, Kanazawa, Japan",
   sapporoStation: "Sapporo Station, Sapporo, Japan",
   susukino: "Susukino, Sapporo, Japan",
+  odori: "Odori Park, Sapporo, Japan",
+  hirafu: "Hirafu, Niseko, Japan",
   niseko: "Hirafu, Niseko, Japan",
   hakuba: "Hakuba, Nagano, Japan",
   nozawa: "Nozawa Onsen, Nagano, Japan",
@@ -665,6 +695,8 @@ export const HOTEL_AREA_TRIPCOM: Record<HotelAreaKey, TripcomCity> = {
   higashiChaya: "kanazawa",
   sapporoStation: "sapporo",
   susukino: "sapporo",
+  odori: "sapporo",
+  hirafu: "kutchan",
   niseko: "kutchan",
   hakuba: "hakuba",
   nozawa: "nozawaonsen",
@@ -741,10 +773,12 @@ export const HOTEL_CITIES = {
   sapporo: {
     name: { en: "Sapporo", ko: "삿포로", "zh-tw": "札幌", "zh-cn": "札幌", th: "ซัปโปโร" },
     areas: ["sapporoStation", "susukino"],
+    guide: "/guides/attractions/where-to-stay-in-sapporo",
   },
   niseko: {
     name: { en: "Niseko", ko: "니세코", "zh-tw": "二世谷", "zh-cn": "二世谷", th: "นิเซโกะ" },
     areas: ["niseko", "sapporoStation"],
+    guide: "/guides/attractions/where-to-stay-in-niseko",
   },
   hakuba: {
     name: { en: "Hakuba", ko: "하쿠바", "zh-tw": "白馬", "zh-cn": "白马", th: "ฮาคุบะ" },
@@ -783,4 +817,6 @@ export const WHERE_TO_STAY_GUIDES: { city: HotelCityKey; href: string }[] = [
   { city: "tokyo", href: "/guides/attractions/where-to-stay-in-tokyo" },
   { city: "kyoto", href: "/guides/attractions/where-to-stay-in-kyoto" },
   { city: "osaka", href: "/guides/attractions/where-to-stay-in-osaka" },
+  { city: "sapporo", href: "/guides/attractions/where-to-stay-in-sapporo" },
+  { city: "niseko", href: "/guides/attractions/where-to-stay-in-niseko" },
 ];

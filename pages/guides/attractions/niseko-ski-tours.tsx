@@ -640,6 +640,8 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             The 2026–27 bus times, operating dates and the no-booking Chuo Bus from Sapporo are laid out in{" "}
             <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko in winter</Link>; the first
             leg into the city is <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>.
+            Which village to sleep in — Hirafu, Niseko Village, Annupuri or Kutchan — is in{" "}
+            <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nisekoResortShuttleBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

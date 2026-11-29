@@ -450,6 +450,10 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
           intro="The train ends at Sapporo Station and the bus stops at Susukino, Odori and the station. Availability and price change by date, so each area links to Klook's hotel search."
           areas={newChitoseSapporoStayAreas}
         />
+        <p className={styles.bodyText}>
+          Still choosing the area? <Link href="/guides/attractions/where-to-stay-in-sapporo">Where to stay in Sapporo</Link>{" "}
+          compares Odori, Sapporo Station and Susukino on the airport train, the bus stops and the Snow Festival sites.
+        </p>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Next</span>

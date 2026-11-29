@@ -480,6 +480,10 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             and any day tour by about 31 December. Dates and admission from the organising committee&apos;s
             site, read on {TODAY}.
           </p>
+          <p className={styles.bodyText}>
+            For the hotel, <Link href="/guides/attractions/where-to-stay-in-sapporo">where to stay in Sapporo for the Snow
+            Festival</Link> puts Odori, Susukino and Sapporo Station next to the three sites.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

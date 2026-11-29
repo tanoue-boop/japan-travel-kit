@@ -1282,6 +1282,12 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
           intro="Four searches for a two-base week, plus the two swaps. Which rooms are left and at what price is a per-date question on an island with a hard February peak, so each base links into Klook's own hotel search for it — and the why line on each one is the transport argument from the tables above rather than a view."
           areas={hokkaidoSevenDayStayAreas}
         />
+        <p className={styles.bodyText}>
+          For the Sapporo nights, <Link href="/guides/attractions/where-to-stay-in-sapporo">where to stay in Sapporo</Link>{" "}
+          compares Odori, Sapporo Station and Susukino area by area; for a ski swap,{" "}
+          <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link> does the same for
+          Hirafu, Niseko Village, Annupuri and Kutchan.
+        </p>
 
         <p className={styles.bodyText} style={{ marginTop: "-1.5rem", marginBottom: "3rem" }}>
           One timing note that applies to all four. The February week this island is busiest in is a set of

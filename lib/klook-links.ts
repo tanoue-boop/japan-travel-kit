@@ -12940,3 +12940,76 @@ export const osakaOneDaySameDayCards: KlookSameDayCard[] = [
     why: "The QR tickets, the Tsutenkaku slot and the subway map are all on your phone.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Where to stay in Sapporo / Niseko, added 29 Nov 2026 (task-jtk-20261129-02).
+//
+// Neither page is in data/klook-adids.json pages (no spare ids left), so every link
+// falls back to ?aid=119070. Two hotel searches are new and were confirmed as live,
+// search-indexed Klook pages on 29 Nov 2026 (lib/hotel-stay.ts: odori, hirafu); every
+// other product reuses a constant above. No Klook price appears on either page.
+// ---------------------------------------------------------------------------
+
+/** "Book before you land" for where-to-stay-in-sapporo: 6.5% hotels and tours, 20% data, 5% transfer. */
+export const whereToStaySapporoTripPrep: KlookTripPrepItem[] = [
+  {
+    label: "Hotels near Odori Park",
+    ctaLabel: "Check Odori hotels →",
+    url: klookLink("https://www.klook.com/en-US/destination/p50163570-odori-park/3-hotel/"),
+    why: "Odori Park is the Snow Festival's main site, and Odori Station is one subway stop from Sapporo Station.",
+  },
+  {
+    label: otaruSnowParkDayTour.title,
+    ctaLabel: "Check the Otaru winter day tour →",
+    url: otaruSnowParkDayTour.url,
+    why: "A winter day out of a Sapporo hotel: the Otaru canal, Shiroi Koibito Park and a snow-play stop in one coach booking.",
+  },
+  {
+    label: asahiyamaZooWinterDayTour.title,
+    ctaLabel: "Check the Asahiyama Zoo winter tour →",
+    url: asahiyamaZooWinterDayTour.url,
+    why: "The winter-only zoo day from Sapporo, in the season the penguins walk in the snow.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Subway exits, the festival site maps and the hotel's check-in message all arrive on your phone the moment you land.",
+  },
+  {
+    label: newChitoseAirportTransfers.title,
+    ctaLabel: "Check New Chitose transfers →",
+    url: newChitoseAirportTransfers.url,
+    why: "A car priced per vehicle to the hotel door — the one for ski bags, a family, or a landing after the last train at 23:21.",
+  },
+];
+
+/** "Book before you fly" for where-to-stay-in-niseko: 6.5% hotels and rental, 20% data, 5% transfers. */
+export const whereToStayNisekoTripPrep: KlookTripPrepItem[] = [
+  {
+    label: "Hotels in Grand Hirafu",
+    ctaLabel: "Check Grand Hirafu hotels →",
+    url: klookLink("https://www.klook.com/en-US/destination/p50049425-niseko-mt-resort-grand-hirafu-ski-resort/3-hotel/"),
+    why: "The village at the foot of the Hirafu lifts, and the last stop of the airport ski bus.",
+  },
+  {
+    label: nisekoSkiSnowboardRental.title,
+    ctaLabel: "Check Niseko rental →",
+    url: nisekoSkiSnowboardRental.url,
+    why: "Skis or a board, boots and outerwear reserved before you fly and collected in Hirafu; Niseko United advises booking rental ahead in peak periods.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Bus confirmations, lift and snow notices and the Niseko United Shuttle times all reach you on your phone between December and March.",
+  },
+  {
+    label: nisekoResortShuttleBus.title,
+    ctaLabel: "Check the Niseko shuttle →",
+    url: nisekoResortShuttleBus.url,
+    why: "A booked coach seat from New Chitose or Sapporo with ski equipment and one piece of luggage per person in the trunk.",
+  },
+  {
+    label: hokkaidoPrivateCarCharterNiseko.title,
+    ctaLabel: "Check the private car →",
+    url: hokkaidoPrivateCarCharterNiseko.url,
+    why: "A 7- to 14-seater on your own departure time, door to door to a Hirafu, Village or Annupuri lodging.",
+  },
+];
