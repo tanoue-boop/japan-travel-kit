@@ -749,7 +749,11 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/attractions/japan-attraction-ticket-prices">
               Japan attraction ticket prices
             </Link>{" "}
-            page.
+            page, and{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#tokyo-sightseeing-day-cost">
+              how much a day of sightseeing in Tokyo costs
+            </Link>{" "}
+            in admissions — about ¥2,500 for a free-leaning day and ¥7,000–¥8,200 with paid highlights — is worked out there too.
           </p>
           <p className={styles.bodyText}>
             Travel insurance is the one line this budget leaves out. A week on SafetyWing Essential was US$15.68 at

@@ -386,7 +386,10 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
             Kinkaku-ji is {KINKAKU.adult}, Ginkaku-ji {GINKAKU.adult} (doubled on 1 April 2026), Kodai-ji{" "}
             {KODAI.adult} and Nijo Castle {NIJO.adult} — read on {checkedLabel(GINKAKU.checked)}. Every one, with
             the child rates and the source page, is in our{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>Japan attraction ticket prices table</Link>.
+            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>Japan attraction ticket prices</Link> table,
+            whose{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#kyoto-ticket-prices" style={linkStyle}>Kyoto attraction ticket prices</Link>{" "}
+            section also links the Kyoto Railway Museum, Toei Studio Park and Nijo Castle ticket pages.
             The few Japan tickets that do sell out — Ghibli, Tokyo Disney, USJ, teamLab — are listed with their
             sale dates in{" "}
             <Link href="/guides/attractions" style={linkStyle}>Japan attraction tickets: what to book in advance</Link>.

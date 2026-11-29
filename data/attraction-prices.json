@@ -106,7 +106,7 @@
       "revised": null,
       "source": "tokyotower.co.jp",
       "sourceUrl": "https://www.tokyotower.co.jp/fee/",
-      "checked": "2026-11-11",
+      "checked": "2026-11-29",
       "klook": {
         "label": "Klook: Tokyo Tower Main Observatory ticket",
         "ref": "tokyoTowerTicket"
@@ -466,9 +466,9 @@
       "sameDay": null,
       "hours": null,
       "revised": null,
-      "source": "official teamLab Planets ticket store (teamlabplanets.dmm.com)",
-      "sourceUrl": "https://teamlabplanets.dmm.com/en",
-      "checked": "2026-11-11",
+      "source": "teamlab.art",
+      "sourceUrl": "https://www.teamlab.art/e/planets/",
+      "checked": "2026-11-29",
       "klook": {
         "label": "Klook: teamLab Planets Toyosu ticket",
         "ref": "teamlabPlanetsTicketUrl"
@@ -502,23 +502,21 @@
       "childAges": "ages 4–12; free under 4",
       "atDoor": null,
       "pricing": "variable",
-      "booking": "Required",
-      "bookingNote": "Timed slot or a Flexible Pass, and buying on site costs ¥200 more per adult ticket.",
-      "sameDay": null,
+      "booking": "Advised",
+      "bookingNote": "Timed slot or a Flexible Pass, priced by date; buying on site costs ¥200 more per ticket.",
+      "sameDay": "Limited",
       "hours": null,
       "revised": null,
       "source": "teamlab.art",
-      "sourceUrl": "https://www.teamlab.art/e/tokyo/",
-      "checked": "2026-10-09",
+      "sourceUrl": "https://www.teamlab.art/e/borderless-azabudai/",
+      "checked": "2026-11-29",
       "klook": {
         "label": "Klook: teamLab Borderless admission ticket",
         "ref": "teamlabBorderlessTicketUrl"
       },
       "history": [],
-      "note": "teamlab.art builds its prices in the browser, so the figures could not be re-read on 11 November 2026; this is the reading of 9 October 2026.",
       "unverified": [
-        "adult/child/atDoor/hours/bookingNote/sameDay: every official teamlab.art page (EN, JP, FAQ) renders client-side and returned only the page title; ticket.teamlab.art did not resolve. Search snippets showed figures but were not used",
-        "booking: 'Required' carried over from the existing record, not re-read"
+        "atDoor/hours: not re-read on 29 Nov 2026; adult, child, the on-site surcharge and on-site sales were read from teamlab.art/e/borderless-azabudai/ that day"
       ],
       "extraSources": [
         "https://www.teamlab.art/e/borderless-azabudai/",
@@ -2280,16 +2278,16 @@
       "area": "Okinawa",
       "city": null,
       "group": "heritage",
-      "href": "/guides/attractions/okinawa-day-tours",
-      "adult": "¥400",
-      "adultMinYen": 400,
-      "adultMaxYen": 400,
-      "child": "¥160",
-      "childAges": "elementary and junior high; ¥300 high school; under 6 free",
+      "href": "/guides/attractions/shuri-castle-tickets",
+      "adult": "¥1,000",
+      "adultMinYen": 1000,
+      "adultMaxYen": 1000,
+      "child": "¥370",
+      "childAges": "elementary and junior high; ¥760 high school; under 6 free",
       "atDoor": null,
       "pricing": "fixed",
       "booking": "Not needed",
-      "bookingNote": "Same-day tickets are sold at the Kofukumon ticket booth and online, with e-tickets recommended for smoother entry; the whole park closes 22 Nov 2026 and the paid area opens at 12:00 on 23 Nov 2026.",
+      "bookingNote": "Same-day tickets are sold at the Kofukumon ticket booth and online. One price with or without the rebuilt Seiden; seeing inside the Seiden needs the dated 'admission with Seiden reservation' ticket, at no extra charge.",
       "sameDay": "Yes",
       "hours": "08:30–19:00 Apr–Nov (last entry 18:30); 08:30–18:00 Dec–Mar (last entry 17:30)",
       "revised": {
@@ -2298,12 +2296,18 @@
       },
       "source": "oki-park.jp",
       "sourceUrl": "https://oki-park.jp/shurijo/info/14/",
-      "checked": "2026-11-11",
+      "checked": "2026-11-29",
       "klook": {
         "label": "Klook: Shuri Castle walking tour",
         "ref": "shuriCastlePeaceWalkingTour"
       },
-      "history": [],
+      "history": [
+        {
+          "checked": "2026-11-11",
+          "adult": "¥400",
+          "child": "¥160"
+        }
+      ],
       "extraSources": [
         "https://oki-park.jp/shurijo/info/15/"
       ]

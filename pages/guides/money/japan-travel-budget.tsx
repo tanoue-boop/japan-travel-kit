@@ -1150,7 +1150,19 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--red)", fontWeight: 600 }}>
               Japan attraction ticket prices
             </Link>{" "}
-            table.
+            table, which sorts every admission by city —{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#tokyo-ticket-prices" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tokyo
+            </Link>
+            ,{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#osaka-ticket-prices" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Osaka
+            </Link>{" "}
+            and{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#kyoto-ticket-prices" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kyoto
+            </Link>{" "}
+            — with whether each sells tickets on the day.
           </p>
         </section>
 

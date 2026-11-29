@@ -11,7 +11,6 @@ import { ORGANIZATION_ID, SITE_NAME, SITE_URL, articleJsonLd } from "../../../li
 import {
   attractionPrices,
   checkedLabel,
-  pricesInGroup,
   priceRows,
   priceSummary,
   PRICE_CSV_PATH,
@@ -51,6 +50,10 @@ import {
   whereToStayTokyoAreas,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { ghibliMuseumTicket } from "../../../lib/klook-links-a35";
+import { A35_TICKET_ROUTES } from "../../../lib/a35-ticket-pages";
+import { attractionArticles } from "../../../lib/guides-attractions";
+import { transportArticles } from "../../../lib/guides-transport";
 
 /**
  * Japan attraction ticket prices — the site's official-price database, laid out to be
@@ -75,10 +78,14 @@ const REVISED_2026 = S.revisedIn(2026).sort((a, b) => (a.revisedOn! < b.revisedO
 const WITH_HISTORY = priceRows.filter((r) => r.previousChecked);
 const AS_OF = d(S.lastChecked);
 
-const TITLE = "Japan Attraction Ticket Prices 2026: Disney, teamLab & More";
-const H1 = `Japan Attraction Ticket Prices 2026: ${ROW_COUNT} Official Prices and What to Book Ahead`;
+// R03 (29 Nov 2026): count, year and "Compared" up front for "japan attraction ticket prices";
+// the ranking pages for that query are reseller "from" lists, so the official figure and the
+// book-ahead call per city are what this page answers that they do not.
+const TICKET_COUNT_ROUNDED = `${Math.floor(ROW_COUNT / 10) * 10}+`;
+const TITLE = `Japan Attraction Ticket Prices 2026: ${TICKET_COUNT_ROUNDED} Tickets Compared`;
+const H1 = `Japan Attraction Ticket Prices 2026: ${ROW_COUNT} Tickets Compared by City`;
 const DESC =
-  "Japan attraction ticket prices 2026: Disney ¥8,900–¥12,400, teamLab from ¥3,400, Shibuya Sky ¥2,700, Ghibli Park ¥3,300. What sells out, and what to book.";
+  "Japan attraction ticket prices 2026 by city: Tokyo Tower ¥1,500, Shibuya Sky ¥2,700, teamLab from ¥3,400, Disney ¥8,900–¥12,400 — and which to book ahead.";
 
 /**
  * The headline tickets, added 18 Nov 2026 (task-jtk-20261118-03) for the question
@@ -97,8 +104,16 @@ const DESC =
  * because USJ prices by date. Sale-opening times are from the guides that read them:
  * Disney 18 Nov, Ghibli Park 26 Oct, Ghibli Museum 11 Nov, USJ 27 Oct, teamLab
  * Borderless and Shibuya Sky in their own guides.
+ *
+ * Re-read 29 Nov 2026 (task-jtk-20261129-R03) by node fetch on the operators' own pages:
+ * tokyotower.co.jp/fee/ (Main Deck ¥1,500), en.tokyo-skytree.jp/ticket/ (Floor 350 from
+ * JPY 1,800), teamlab.art/e/planets/ (from JPY 3,800) and /e/borderless-azabudai/ (JPY 3,400,
+ * +200 yen on site), ghibli-park.jp/en/ticket/ (3,300 / 3,800 yen) and
+ * ghibli-museum.jp/en/tickets/ (JPY 1,000); Shibuya Sky's ¥2,700 / ¥3,400 web and ¥3,000 /
+ * ¥3,700 counter through the shibuya-scramble-square.com search index; the Disney range is
+ * the one the ko Disney guide read off the official calendar the same day (af3807e).
  */
-const MAJOR_CHECKED = "2026-11-18";
+const MAJOR_CHECKED = "2026-11-29";
 const MAJOR_ROWS = [
   {
     name: "Tokyo Disneyland / DisneySea",
@@ -134,13 +149,13 @@ const MAJOR_ROWS = [
   },
   {
     name: "Ghibli Museum, Mitaka",
-    href: "/guides/attractions/japan-first-time-itinerary",
+    href: "/guides/attractions/ghibli-museum-tickets",
     ticket: "Date and entry-time ticket",
     adult: "¥1,000",
     gate: "No — nothing sold at the museum",
     sellOut: "Overseas visitors buy on Lawson Ticket; the next month opens on the 10th at 10:00 JST.",
-    klookUrl: null,
-    klookLabel: null,
+    klookUrl: ghibliMuseumTicket.url,
+    klookLabel: "Ghibli Museum ticket",
   },
   {
     name: "teamLab Planets TOKYO",
@@ -328,7 +343,7 @@ const TOUR_ROWS = [
   {
     title: kyotoNaraKiyomizuTour.title,
     covers:
-      "Kiyomizu-dera, Fushimi Inari and Nara Park on one coach day from Osaka or Kyoto. Nara Park and the deer are free either way; the ¥800 Great Buddha Hall fee at Todai-ji is the one in the table above that listings differ on, so read the inclusions before you book.",
+      "Kiyomizu-dera, Fushimi Inari and Nara Park on one coach day from Osaka or Kyoto. Nara Park and the deer are free either way; the ¥800 Great Buddha Hall fee at Todai-ji is the one in the Osaka table above that listings differ on, so read the inclusions before you book.",
     url: kyotoNaraKiyomizuTour.url,
     cta: "Check the Kyoto–Nara day →",
   },
@@ -342,7 +357,7 @@ const TOUR_ROWS = [
   {
     title: "Nikko cultural day tour from Tokyo",
     covers:
-      "Toshogu Shrine, Kegon Falls and Lake Chuzenji in a single day. Toshogu's own ¥1,600 adult admission is in the temple and shrine table above; the Irohazaka bus climb is the part a tour removes.",
+      "Toshogu Shrine, Kegon Falls and Lake Chuzenji in a single day. Toshogu's own ¥1,600 adult admission is in the Tokyo table above; the Irohazaka bus climb is the part a tour removes.",
     url: nikkoCulturalDayTourUrl,
     cta: "Check the Nikko day →",
   },
@@ -386,6 +401,97 @@ const BEFORE_BOOKING = [
   },
 ];
 
+/**
+ * The full table by city (R03, 29 Nov 2026) instead of by type: a reader prices the city they are
+ * in. Rows come from data/attraction-prices.json by its `area`; under each city sit the
+ * one-product ticket pages published 27–28 Nov (lib/a35-ticket-pages.ts), by the city their hub
+ * entry carries.
+ */
+type CityKey = "tokyo" | "osaka" | "kyoto" | "other";
+const CITY_TABLES: { key: CityKey; label: string; h2: string; areas: string[] | null }[] = [
+  {
+    key: "tokyo",
+    label: "Tokyo",
+    h2: "Tokyo attraction ticket prices (with Hakone, Kamakura, Nikko and Fuji)",
+    areas: ["Tokyo", "Chiba", "Kanagawa", "Tochigi", "Yamanashi", "Yamanashi / Shizuoka"],
+  },
+  { key: "osaka", label: "Osaka", h2: "Osaka attraction ticket prices (with Kobe, Himeji and Nara)", areas: ["Osaka", "Hyogo", "Nara"] },
+  { key: "kyoto", label: "Kyoto", h2: "Kyoto attraction ticket prices", areas: ["Kyoto"] },
+  { key: "other", label: "Rest of Japan", h2: "Attraction ticket prices in the rest of Japan", areas: null },
+];
+const NAMED_AREAS = CITY_TABLES.flatMap((c) => c.areas ?? []);
+const BOOKING_ORDER: Record<string, number> = { Required: 0, Advised: 1, "Not needed": 2 };
+
+function cityRows(city: (typeof CITY_TABLES)[number]): AttractionPrice[] {
+  return attractionPrices
+    .filter((p) => (city.areas ? city.areas.includes(p.area) : !NAMED_AREAS.includes(p.area)))
+    .sort(
+      (a, b) =>
+        (BOOKING_ORDER[a.booking] ?? 3) - (BOOKING_ORDER[b.booking] ?? 3) ||
+        GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group),
+    );
+}
+
+/** The one-product page for a row whose own link goes to an itinerary or day-trip guide. */
+const ROW_TICKET_PAGE: Record<string, string> = {
+  ghibliMuseum: "/guides/attractions/ghibli-museum-tickets",
+  sunshineAquarium: "/guides/attractions/sunshine-aquarium-tickets",
+  sumidaAquarium: "/guides/attractions/sumida-aquarium-tickets",
+  tokyoNationalMuseum: "/guides/attractions/tokyo-national-museum-tickets",
+  hakoneOpenAirMuseum: "/guides/attractions/hakone-open-air-museum-tickets",
+  kyotoRailwayMuseum: "/guides/attractions/kyoto-railway-museum-tickets",
+  toeiKyotoStudioPark: "/guides/attractions/toei-kyoto-studio-park-tickets",
+  shiroiKoibitoPark: "/guides/attractions/shiroi-koibito-park-tickets",
+  nijoCastle: "/guides/attractions/nijo-castle-tickets",
+  kenrokuen: "/guides/attractions/kenrokuen-garden-tickets",
+  kumamotoCastle: "/guides/attractions/kumamoto-castle-tickets",
+  asahiyamaZoo: "/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
+  mtFujiPass: "/guides/transport/mt-fuji-pass",
+};
+const rowGuide = (p: AttractionPrice) => ROW_TICKET_PAGE[p.id] ?? p.href;
+
+const A35_ARTICLES = (() => {
+  const byHref = new Map([...attractionArticles, ...transportArticles].map((a) => [a.href, a]));
+  return A35_TICKET_ROUTES.map((href) => byHref.get(href)).filter((a): a is NonNullable<typeof a> => Boolean(a));
+})();
+const LINKED_FROM_ROWS = new Set(attractionPrices.map(rowGuide).filter(Boolean));
+const shortTitle = (title: string) => title.split(/ 20\d\d|:| \(/)[0].trim();
+function a35ForCity(key: CityKey) {
+  return A35_ARTICLES.filter((a) => (key === "other" ? !["tokyo", "osaka", "kyoto"].includes(a.city) : a.city === key)).filter(
+    (a) => !LINKED_FROM_ROWS.has(a.href),
+  );
+}
+const A35_EXTRA_COUNT = CITY_TABLES.reduce((n, c) => n + a35ForCity(c.key).length, 0);
+
+/**
+ * "How much does a day of sightseeing in Tokyo cost?" — admissions plus a 24-hour subway ticket,
+ * from the rows of the Tokyo table. Tokyo Tower, Skytree, teamLab, Shibuya Sky and Disney were
+ * re-read 29 Nov 2026; the others carry the date in their table row. Food, hotel and the train to
+ * Maihama are left out on purpose: none of them is an admission.
+ */
+const TOKYO_DAYS = [
+  {
+    day: "Free-leaning day",
+    plan: "Tokyo Metropolitan Government deck (free), Shinjuku Gyoen ¥500, Tokyo National Museum ¥1,000, 24-hour Tokyo Subway Ticket ¥1,000",
+    total: "¥2,500",
+  },
+  {
+    day: "Towers and aquarium",
+    plan: "Tokyo Skytree from ¥1,800, Sumida Aquarium ¥2,700, Tokyo Tower ¥1,500, 24-hour subway ¥1,000",
+    total: "from ¥7,000",
+  },
+  {
+    day: "teamLab and Shibuya Sky",
+    plan: "teamLab Planets from ¥3,800, Shibuya Sky ¥2,700 before 15:00 (¥3,400 for a sunset slot), 24-hour subway ¥1,000",
+    total: "from ¥7,500 (¥8,200 with sunset)",
+  },
+  {
+    day: "Tokyo Disney day",
+    plan: "1-Day Passport for Tokyo Disneyland or DisneySea, priced by date",
+    total: "¥8,900–¥12,400 (ticket only)",
+  },
+];
+
 /** "¥300–¥1,000 (median ¥500)" for one table group, from the lowest adult price of each paid row. */
 function groupRange(group: PriceGroup): string {
   const mins = priceRows.filter((r) => r.group === group && r.adultMinYen).map((r) => r.adultMinYen as number);
@@ -398,7 +504,15 @@ function groupRange(group: PriceGroup): string {
 const faqItems = [
   {
     q: "How much do attraction tickets cost in Japan?",
-    a: `The headline tickets run from ¥1,500 to ¥12,400 for an adult: Tokyo Tower ¥1,500, Tokyo Skytree from ¥1,800, Shibuya Sky ¥2,700 online before 15:00, Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400 and teamLab Planets from ¥3,800, and a Tokyo Disneyland or DisneySea 1-Day Passport ¥8,900–¥12,400 by date (official sites, checked 18 November 2026); Universal Studios Japan prices its Studio Pass by date and publishes no fixed figure. Across the ${S.paidCount} paid attractions in the full table on this page, the median lowest adult ticket is ${yen(S.medianAdultYen)}, read off each operator's own site (most recently on ${AS_OF}). The cheapest is ${names(S.cheapestPaid)} at ${yen(S.minPaidYen)}; the highest starting price is ${names(S.dearest)} at ${yen(S.maxPaidYen)}${S.dearest[0]?.pricing === "variable" ? " and up, priced by date" : ""}. By type: ${GROUP_ORDER.map((g) => `${PRICE_GROUP_LABELS[g].label.toLowerCase()} ${groupRange(g)}`).join("; ")}. ${S.freeCount} attractions here charge nothing at all, and many public museums, zoos, gardens and castles let children in free.`,
+    a: `The headline tickets run from ¥1,500 to ¥12,400 for an adult: Tokyo Tower ¥1,500, Tokyo Skytree from ¥1,800, Shibuya Sky ¥2,700 online before 15:00, Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400 and teamLab Planets from ¥3,800, and a Tokyo Disneyland or DisneySea 1-Day Passport ¥8,900–¥12,400 by date (official sites, checked ${checkedLabel(MAJOR_CHECKED)}); Universal Studios Japan prices its Studio Pass by date and publishes no fixed figure. Across the ${S.paidCount} paid attractions in the full table on this page, the median lowest adult ticket is ${yen(S.medianAdultYen)}, read off each operator's own site (most recently on ${AS_OF}). The cheapest is ${names(S.cheapestPaid)} at ${yen(S.minPaidYen)}; the highest starting price is ${names(S.dearest)} at ${yen(S.maxPaidYen)}${S.dearest[0]?.pricing === "variable" ? " and up, priced by date" : ""}. By type: ${GROUP_ORDER.map((g) => `${PRICE_GROUP_LABELS[g].label.toLowerCase()} ${groupRange(g)}`).join("; ")}. ${S.freeCount} attractions here charge nothing at all, and many public museums, zoos, gardens and castles let children in free.`,
+  },
+  {
+    q: "Which Japan attractions need advance tickets?",
+    a: "Five of the best-known need a ticket bought before you arrive: Tokyo Disneyland and DisneySea, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets, which sell date- or time-specified tickets only. teamLab Borderless is worth booking once your dates are fixed — tickets bought on site cost ¥200 more — and Shibuya Sky needs booking only for a sunset slot; Tokyo Skytree is ¥500 cheaper booked ahead. Tokyo Tower, and most temples, castles, gardens and museums, are walk-up at the same price.",
+  },
+  {
+    q: "How much does a day of sightseeing in Tokyo cost?",
+    a: "Admissions plus a ¥1,000 24-hour Tokyo Subway Ticket come to about ¥2,500 for a free-leaning day (the Tokyo Metropolitan Government deck, Shinjuku Gyoen ¥500, the Tokyo National Museum ¥1,000) and from ¥7,000 to ¥8,200 for a day with paid highlights such as teamLab Planets (from ¥3,800) and Shibuya Sky (¥2,700, or ¥3,400 for sunset). A Tokyo Disney day is ¥8,900–¥12,400 for the 1-Day Passport alone. Food, hotel and the train to Maihama are not included.",
   },
   {
     q: "Which Japan attractions sell out?",
@@ -434,12 +548,13 @@ const faqItems = [
   },
 ];
 
-/** FAQPage carries the four questions this page is built to answer; the visible list keeps all of them. */
+/** FAQPage carries the five questions this page is built to answer; the visible list keeps all of them. */
 const FAQ_SCHEMA_QS = new Set([
   "How much do attraction tickets cost in Japan?",
-  "Which Japan attractions sell out?",
+  "Which Japan attractions need advance tickets?",
+  "How much does a day of sightseeing in Tokyo cost?",
   "Is it cheaper to buy attraction tickets online?",
-  "Do I need to book Japan attraction tickets in advance?",
+  "Is it cheaper to buy a pass or individual attraction tickets in Japan?",
 ]);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -449,11 +564,12 @@ const muted = { display: "block", fontSize: "0.75rem", color: "var(--text-muted)
 /** One table row. Null fields print as a blank cell — never a guess. */
 function PriceRow({ price }: { price: AttractionPrice }) {
   const row = priceRows.find((r) => r.id === price.id)!;
+  const guide = rowGuide(price);
   return (
     <tr>
       <td className={styles.tdProvider}>
-        {price.href ? (
-          <Link href={price.href} style={{ color: "var(--text)", fontWeight: 600 }}>
+        {guide ? (
+          <Link href={guide} style={{ color: "var(--text)", fontWeight: 600 }}>
             {price.name}
           </Link>
         ) : (
@@ -473,8 +589,10 @@ function PriceRow({ price }: { price: AttractionPrice }) {
         {price.childAges && <span style={muted}>{price.childAges}</span>}
       </td>
       <td style={{ fontSize: "0.86rem" }}>
+        {price.sameDay ? <strong>{price.sameDay}</strong> : <span style={{ color: "var(--text-muted)" }}>Not published</span>}
+      </td>
+      <td style={{ fontSize: "0.86rem" }}>
         <strong>{price.booking}</strong>
-        {price.sameDay && <span style={muted}>Same-day tickets: {price.sameDay}</span>}
         {price.bookingNote && <span style={{ ...muted, fontSize: "0.78rem" }}>{price.bookingNote}</span>}
       </td>
       <td style={{ fontSize: "0.8rem" }}>{price.hours ?? ""}</td>
@@ -496,8 +614,8 @@ function PriceRow({ price }: { price: AttractionPrice }) {
         {price.note && <span style={muted}>{price.note}</span>}
       </td>
       <td style={{ fontSize: "0.8rem" }}>
-        {price.href && (
-          <Link href={price.href} style={{ color: "var(--text)", fontWeight: 600, display: "block" }}>
+        {guide && (
+          <Link href={guide} style={{ color: "var(--text)", fontWeight: 600, display: "block" }}>
             Our guide →
           </Link>
         )}
@@ -527,7 +645,7 @@ function PassComparison() {
       <span className={styles.sectionLabel}>Pass or single tickets</span>
       <h2 className={styles.sectionTitle}>Should I buy a city pass instead of single tickets?</h2>
       <p className={styles.bodyText}>
-        Only when the pass replaces things you were going to pay for anyway — and for three of the four above, two
+        Only when the pass replaces things you were going to pay for anyway — and for three of the four below, two
         admissions or five short subway rides in one day is the whole of the test. A pass bought for a light day, or
         for a day built around something it does not cover, costs more than the tickets it replaced.
       </p>
@@ -592,7 +710,7 @@ function DayTours() {
       <span className={styles.sectionLabel}>Tour or tickets</span>
       <h2 className={styles.sectionTitle}>Is a day tour cheaper than buying tickets yourself?</h2>
       <p className={styles.bodyText}>
-        On the admissions alone, no — and that is the wrong comparison. The gate fees in the table above run from ¥300 to
+        On the admissions alone, no — and that is the wrong comparison. The temple, shrine and castle gate fees in the city tables above run from ¥300 to
         ¥2,500, so no guided day undercuts them. What a day tour replaces is everything around them: the coach seat
         out of Tokyo, the ferry or the mountain bus, and the ordering of a day that otherwise needs four changes and
         a timetable.
@@ -600,7 +718,7 @@ function DayTours() {
       <p className={styles.bodyText}>
         So the thing to read on a listing is its inclusions, not its price. Tours differ on whether a temple
         admission is inside the booking or collected on the day — the ¥800 Great Buddha Hall fee at Todai-ji is the
-        clearest example in the table above — and on whether the paid legs of a route, like the ¥2,000 Hakone
+        clearest example in the city tables above — and on whether the paid legs of a route, like the ¥2,000 Hakone
         ropeway and the ¥1,200 Lake Ashi cruise, are covered. A tour that includes those is doing more than driving
         you there.
       </p>
@@ -750,15 +868,17 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
       </section>
 
       <div className={styles.content}>
-        {/* Answer first (task-jtk-20261118-03): the headline prices and the pre-book call, in the first paragraph. */}
+        {/* Answer first (task-jtk-20261118-03, R03 29 Nov): price range, then what must be booked ahead, in the first paragraph. */}
         <p className={styles.bodyText} style={{ fontSize: "1.02rem" }}>
-          Japan&apos;s best-known attraction tickets cost ¥1,500 to ¥12,400 for an adult: Tokyo Tower ¥1,500, Tokyo
-          Skytree from ¥1,800, Shibuya Sky ¥2,700 (¥3,400 from 15:00), Ghibli Park ¥3,300 on a weekday, teamLab
-          Borderless from ¥3,400, teamLab Planets from ¥3,800 and a Tokyo Disneyland or DisneySea 1-Day Passport
-          ¥8,900–¥12,400 by date, on each operator&apos;s own site on {checkedLabel(MAJOR_CHECKED)}. Book Tokyo Disney,
-          Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets before you fly — all five sell
-          date-specified tickets only, and four of them sell nothing at the gate — and Shibuya Sky only if you want the sunset slot; Tokyo Tower and
-          Skytree can be bought on the day. For what these add up to across a whole trip, see the{" "}
+          Japan&apos;s best-known attraction tickets cost ¥1,500 to ¥12,400 for an adult in 2026, from Tokyo Tower
+          (¥1,500) to a Tokyo Disneyland or DisneySea 1-Day Passport (¥8,900–¥12,400 by date), on each operator&apos;s
+          own site on {checkedLabel(MAJOR_CHECKED)}; Tokyo Skytree is from ¥1,800, Shibuya Sky ¥2,700 (¥3,400 from 15:00),
+          Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400 and teamLab Planets from ¥3,800. Tokyo Disney,
+          Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets must be booked before you fly,
+          because all five sell date-specified tickets only; teamLab Borderless and Shibuya Sky&apos;s sunset slots are
+          worth booking as soon as your dates are fixed, and Tokyo Tower and Skytree can be bought on the day. The{" "}
+          {ROW_COUNT} official prices are compared by city below — Tokyo, Osaka, Kyoto and the rest of Japan — with{" "}
+          {A35_EXTRA_COUNT} more single-ticket pages linked under each city. For what these add up to across a whole trip, see the{" "}
           <Link href="/guides/money/japan-travel-budget" className={tools.inlineLink}>Japan travel budget</Link> and{" "}
           <Link href="/guides/money/tokyo-trip-cost" className={tools.inlineLink}>Tokyo trip cost</Link> guides.
         </p>
@@ -850,16 +970,27 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
           </p>
         </section>
 
+        {/* R03 (29 Nov 2026): moved up to sit directly under the ticket table — the tickets above pay 2%, so the
+            same-day block carries the hotel and the Fuji day tour (6.5%), the subway and Osaka passes (5%) and Klook eSIM (20%). */}
+        <KlookTripPrep
+          label="Book on the same day"
+          heading="What to Book on the Same Day as Your Tickets"
+          intro="The tickets above fix your dates. These are the other parts of the same days that can be booked online before you fly:"
+          items={attractionPricesSameTripPrep}
+          headingLevel={3}
+        />
+
         {/* A29 (27 Nov 2026): the next step right under the answer — this page sent 0 affiliate_click
             in GA4 for 20–26 Nov. Cards per path in lib/next-step.ts. */}
         <NextStepCards />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Book ahead or not</span>
-          <h2 className={styles.sectionTitle}>Do I need to book Japan attraction tickets in advance?</h2>
+          <h2 className={styles.sectionTitle}>Which Japan attractions need advance tickets?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            For the theme parks, Ghibli and teamLab Planets, yes — before you fly. For the observation decks, only for a
-            sunset slot or to skip a counter fee, and for most temples, castles and museums, no.
+            Tokyo Disney, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets do — book them
+            before you fly. For the observation decks it is only for a sunset slot or to skip a counter fee, and most
+            temples, castles and museums are walk-up.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -900,13 +1031,60 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
           </p>
         </section>
 
-        <KlookTripPrep
-          label="Book on the same trip"
-          heading="What to Book on the Same Trip as Your Tickets"
-          intro="Most attraction tickets are one part of the trip. These are the other parts that can be booked online before you fly, for the same dates:"
-          items={attractionPricesSameTripPrep}
-          headingLevel={3}
-        />
+        {/* R03 (29 Nov 2026): the Tokyo day-cost question, from rows of the Tokyo table below. */}
+        <section id="tokyo-sightseeing-day-cost" className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>A day in Tokyo</span>
+          <h2 className={styles.sectionTitle}>How much does a day of sightseeing in Tokyo cost?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            About ¥2,500 to ¥8,200 a person in admissions and a 24-hour subway ticket, depending on how many paid
+            highlights you fit in; a Tokyo Disney day is ¥8,900–¥12,400 for the 1-Day Passport alone. Food and the hotel
+            come on top — the{" "}
+            <Link href="/guides/money/tokyo-trip-cost" className={tools.inlineLink}>Tokyo trip cost</Link> guide adds them up.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Day", "Tickets (adult, official)", "Admissions + subway"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={3} style={{ fontSize: "0.9rem", background: "var(--paper-alt, #f6f5f2)" }}>
+                      <strong>Bottom line: budget ¥2,500 for a free-leaning day and ¥7,000–¥8,200 for a day of paid highlights.</strong>{" "}
+                      The 24-hour Tokyo Subway Ticket (¥1,000) covers every Tokyo Metro and Toei line between them.
+                    </td>
+                  </tr>
+                  {TOKYO_DAYS.map((row) => (
+                    <tr key={row.day}>
+                      <td className={styles.tdProvider}>{row.day}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.plan}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.9rem" }}>{row.total}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {MAJOR_CHECKED}</strong> for Tokyo Tower, Tokyo Skytree, teamLab, Shibuya Sky and Tokyo
+            Disney (official pages linked under the ticket table above); the Tokyo Metropolitan Government deck, Shinjuku
+            Gyoen, the Tokyo National Museum, Sumida Aquarium and the Tokyo Subway Ticket carry their own check date and
+            official link in the Tokyo table below. For the whole trip, see the{" "}
+            <Link href="/guides/money/japan-travel-budget" className={tools.inlineLink}>Japan travel budget</Link>.{" "}
+            <KlookLink
+              href={tokyoSubwayTicket.url}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              style={{ color: "var(--accent)", fontWeight: 600 }}
+            >
+              Tokyo Subway Ticket on Klook →
+            </KlookLink>
+          </p>
+        </section>
 
         {/* Quick answer */}
         <div className={styles.verdictBox}>
@@ -1078,30 +1256,52 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
           </p>
         </section>
 
-        {/* The table, by group */}
-        {GROUP_ORDER.map((group) => {
-          const rows = pricesInGroup(group);
+        {/* The table, by city (R03, 29 Nov 2026) */}
+        {CITY_TABLES.map((city) => {
+          const rows = cityRows(city);
           if (!rows.length) return null;
-          const meta = PRICE_GROUP_LABELS[group];
+          const paid = rows.filter((r) => r.adultMinYen).map((r) => r.adultMinYen as number);
+          const must = rows.filter((r) => r.booking === "Required");
+          const free = rows.filter((r) => r.adultMinYen === 0 || r.adult === "Free");
+          const more = a35ForCity(city.key);
+          const mustList = must.map((p) => p.name).join("; ");
+          const cheapest = rows.filter((r) => r.adultMinYen === Math.min(...paid));
+          const walkUp = rows.filter((r) => r.sameDay === "Yes").length;
           return (
-            <Fragment key={group}>
-              <section className={styles.comparisonSection}>
-                <span className={styles.sectionLabel}>{rows.length} attractions</span>
-                <h2 className={styles.sectionTitle}>{meta.label}</h2>
+            <Fragment key={city.key}>
+              <section id={`${city.key}-ticket-prices`} className={styles.comparisonSection}>
+                <span className={styles.sectionLabel}>{city.label} · {rows.length} tickets</span>
+                <h2 className={styles.sectionTitle}>{city.h2}</h2>
                 <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-                  {meta.desc} Lowest adult price {groupRange(group)}.
+                  {rows.length} official prices{paid.length ? `, from ${yen(Math.min(...paid))} to ${yen(Math.max(...paid))} for the lowest adult ticket` : ""}
+                  {free.length ? `, ${free.length} free` : ""}.{" "}
+                  {must.length
+                    ? `Book ${mustList} before you arrive — ${must.length === 1 ? "it sells" : "they sell"} date- or time-specified tickets only.`
+                    : "Nothing here has to be booked before you arrive."}
+                  {city.key === "osaka" && " Universal Studios Japan, which prices by date and sells date-specified tickets only, is in the ticket table at the top of the page."}
                 </p>
                 <div className={styles.tableWrap}>
                   <div className={styles.tableScroll}>
                     <table className={styles.table}>
                       <thead>
                         <tr>
-                          {["Attraction", "Adult", "Child", "Advance booking", "Hours", "Checked / source", "Links"].map((h) => (
+                          {["Attraction", "Adult (official)", "Child", "Ticket on the day?", "Book ahead?", "Hours", "Checked / source", "Links"].map((h) => (
                             <th key={h}>{h}</th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
+                        <tr>
+                          <td colSpan={8} style={{ fontSize: "0.9rem", background: "var(--paper-alt, #f6f5f2)" }}>
+                            <strong>
+                              Bottom line for {city.label}:{" "}
+                              {must.length ? `${must.length} must be booked ahead` : "nothing must be booked ahead"}, {walkUp} sell
+                              same-day tickets
+                            </strong>
+                            {cheapest.length > 0 && `; the cheapest paid entry is ${names(cheapest)} at ${yen(cheapest[0].adultMinYen)}`}.
+                            Must-book rows come first.
+                          </td>
+                        </tr>
                         {rows.map((price) => (
                           <PriceRow key={price.id} price={price} />
                         ))}
@@ -1109,12 +1309,44 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
                     </table>
                   </div>
                 </div>
+                {more.length > 0 && (
+                  <>
+                    <p className={styles.bodyText} style={{ margin: "1.25rem 0 0.5rem", fontWeight: 600 }}>
+                      More {city.key === "other" ? "tickets and passes around Japan" : `${city.label} tickets and passes`}, each with its own page:
+                    </p>
+                    <ul
+                      style={{
+                        listStyle: "none",
+                        padding: 0,
+                        margin: 0,
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                        gap: "0.5rem 1.25rem",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      {more.map((a) => (
+                        <li key={a.href}>
+                          <Link href={a.href} style={{ color: "var(--text)", fontWeight: 600 }}>
+                            {shortTitle(a.title)}
+                          </Link>
+                          <span style={muted}>{a.desc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
+                      Prices on these pages were read on each operator&apos;s own site on 27–28 November 2026; every page
+                      links its official source.
+                    </p>
+                  </>
+                )}
               </section>
-              {group === "passes" && <PassComparison />}
-              {group === "heritage" && <DayTours />}
             </Fragment>
           );
         })}
+
+        <PassComparison />
+        <DayTours />
 
         <p className={styles.bodyText} style={{ fontSize: "0.85rem" }}>
           <strong>Last checked: {AS_OF}.</strong> {PRICE_UPDATE_POLICY} When an operator changes a price between checks,

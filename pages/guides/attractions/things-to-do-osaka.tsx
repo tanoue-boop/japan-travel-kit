@@ -225,8 +225,10 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             depending on the date, against {priceById("osakaCastle").adult} for Osaka Castle&apos;s main tower and{" "}
             {priceById("abenoHarukas").adult} for the Harukas 300 deck booked online. Those and the rest of Kansai —
             Himeji Castle, Nara, Kobe — are in our{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>Japan attraction ticket prices table</Link>,
-            each with the date it was read; the{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>Japan attraction ticket prices</Link> table,
+            each with the date it was read, and the{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#osaka-ticket-prices" style={linkStyle}>Osaka attraction ticket prices</Link>{" "}
+            table there says which can be bought on the day and which must be booked ahead; the{" "}
             <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>Himeji Castle day trip from Osaka</Link>{" "}
             is about an hour each way on the JR Special Rapid, for ¥2,500 admission. When Universal Studios Japan and the other timed tickets go on sale is
             in{" "}

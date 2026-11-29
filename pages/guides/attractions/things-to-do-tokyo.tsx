@@ -427,9 +427,13 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             This page covers Tokyo only. For Kyoto, Osaka and child rates, our{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              Japan attraction ticket prices table
+              Japan attraction ticket prices
             </Link>{" "}
-            lists the official figures nationwide, and{" "}
+            table lists the official figures nationwide — its{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices#tokyo-ticket-prices" style={linkStyle}>
+              Tokyo attraction ticket prices
+            </Link>{" "}
+            table adds the aquariums, museums and Hakone and Kamakura day-trip gates with their own ticket pages — and{" "}
             <Link href="/guides/attractions" style={linkStyle}>Japan attraction tickets: what to book in advance</Link>{" "}
             gives the date each timed ticket goes on sale, Tokyo Disney and the Ghibli Museum included. To pick one, see{" "}
             <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>the best observation deck in Tokyo</Link>.
