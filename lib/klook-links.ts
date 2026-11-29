@@ -12860,3 +12860,83 @@ export const nisekoTransferTripPrep: KlookTripPrepItem[] = [
     why: "A 7- to 14-seater on your own departure time — the transfer that suits a group with board bags or a flight outside the bus times.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Osaka 1 day itinerary, added 29 Nov 2026 (task-jtk-20261129-01).
+//
+// No new Klook listing: every product reuses a constant above (Dotonbori daytime food
+// walk 103864, Shinsekai night food tour 89990, the Naniwa sightseeing boat 176566, Akiba
+// Kart 8590, the Osaka Amazing Pass 82312, the HARUKA 18400, the Rapi:t 599, the Namba
+// hotel search and the eSIM). The page has no ad id (spare is empty), so links fall back
+// to ?aid=119070 until one is added to data/klook-adids.json. No price appears.
+// ---------------------------------------------------------------------------
+
+/** Before-the-day block: 6.5% food walk, cruise and street kart, 5% pass and airport trains, 20% data. */
+export const osakaOneDayTripPrep: KlookTripPrepItem[] = [
+  {
+    label: dotonboriDaytimeFoodTour.title,
+    ctaLabel: "Check the Dotonbori food walk →",
+    url: dotonboriDaytimeFoodTour.url,
+    why: "Listed at 11:00–14:00, which is the lunch slot of the south route between Osaka Castle and Shinsekai.",
+    guide: { href: "/guides/attractions/osaka-food-tour", label: "Compare the food tours →" },
+  },
+  {
+    label: dotonboriNaniwaSightseeingBoat.title,
+    ctaLabel: "Check the Dotonbori boat →",
+    url: dotonboriNaniwaSightseeingBoat.url,
+    why: "A 30-minute ride past the Glico sign. The Tombori boat is the one the Amazing Pass covers instead, and its evening slots sell out.",
+    guide: { href: "/guides/attractions/dotonbori-river-cruise", label: "Which Dotonbori cruise? →" },
+  },
+  {
+    label: akibaKartOsakaGoKart.title,
+    ctaLabel: "Check the Osaka street kart →",
+    url: akibaKartOsakaGoKart.url,
+    why: "A guided drive past Dotonbori and Namba; it needs a Japanese licence, a SOFA licence or an International Driving Permit.",
+    guide: { href: "/guides/attractions/osaka-go-kart", label: "Licence rules →" },
+  },
+  {
+    ...tripPrepProducts.osakaPass,
+    why: "¥3,500 for the day: subway and buses plus free entry to the castle, the Umeda deck before 15:00, Tsutenkaku and the Tombori boat.",
+    guide: { href: "/guides/attractions/osaka-attractions-pass", label: "Does it pay? →" },
+  },
+  {
+    ...tripPrepProducts.rapit,
+    why: "Kansai Airport to Namba in a minimum of 34 minutes, all seats reserved — the start of the south route.",
+  },
+  {
+    ...tripPrepProducts.haruka,
+    why: "Kansai Airport to Tennoji or Osaka Station with no change — the start of the north route.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "The Amazing Pass is a smartphone QR, and so are the Tsutenkaku time slot and the Rapi:t seat.",
+  },
+];
+
+/** Under the 2% tickets (Osaka Castle, Umeda Sky, Kaiyukan): 6.5% tour and hotel, 5% pass, 20% data. */
+export const osakaOneDaySameDayCards: KlookSameDayCard[] = [
+  {
+    label: shinsekaiNightFoodTour.title,
+    kind: "Evening tour",
+    ctaLabel: "Check the Shinsekai night food tour →",
+    url: shinsekaiNightFoodTour.url,
+    why: "Listed at 17:30–20:30, which is where the south route ends: kushikatsu under Tsutenkaku.",
+  },
+  {
+    label: "Hotels in Namba",
+    kind: "Hotel",
+    ctaLabel: "Check Namba hotels on Klook →",
+    url: osakaStayAreas[1].url,
+    why: "Dotonbori and Shinsekai run late; a bed in Namba is a walk back, and the Rapi:t to the airport leaves from Namba.",
+  },
+  {
+    ...tripPrepProducts.osakaPass,
+    kind: "Pass",
+    why: "On the same day as the castle or the Umeda deck, the pass makes both admissions free and covers the subway between them.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "Data",
+    why: "The QR tickets, the Tsutenkaku slot and the subway map are all on your phone.",
+  },
+];

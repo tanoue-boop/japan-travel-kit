@@ -552,7 +552,9 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
             the ¥820 pass from either base beats paying per ride.
           </p>
           <p className={styles.bodyText}>
-            How many nights you have changes the answer less than you would expect. On a short stay, our{" "}
+            How many nights you have changes the answer less than you would expect. With a single night, the{" "}
+            <Link href="/guides/attractions/osaka-1-day-itinerary">one day in Osaka</Link> plan starts in Namba for the
+            castle–Dotonbori–Shinsekai route or in Umeda for the Umeda Sky–Tenma route. On a short stay, our{" "}
             <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link> keeps both
             evenings in Minami, which is the case for Namba or Shinsaibashi; the{" "}
             <Link href="/guides/attractions/osaka-3-day-itinerary">Osaka 3 day itinerary</Link> adds a USJ

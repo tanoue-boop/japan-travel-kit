@@ -175,7 +175,8 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             The exception is the reason most people come. Universal Studios Japan is not on the pass, and
             neither is the Kaiyukan aquarium — the two most expensive things in the city. So the sensible shape
             for an Osaka trip is one pass day for the city and one unpassed day for whichever blockbuster you
-            came for.
+            came for. With only <Link href="/guides/attractions/osaka-1-day-itinerary" style={linkStyle}>one day in Osaka</Link>,
+            the pass day is the one to keep: the castle, Dotonbori and Shinsekai on a timed route.
           </p>
         </section>
 

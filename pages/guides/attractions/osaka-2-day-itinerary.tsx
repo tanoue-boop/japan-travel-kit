@@ -563,7 +563,10 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Still choosing a hotel? Our guide to{" "}
               <Link href="/guides/attractions/where-to-stay-in-osaka">where to stay in Osaka</Link>{" "}
-              compares Namba, a walk from Day 1&apos;s Dotonbori, with Umeda, by Day 2&apos;s rooftop.
+              compares Namba, a walk from Day 1&apos;s Dotonbori, with Umeda, by Day 2&apos;s rooftop. Only one day,
+              or a long layover at Kansai Airport? The{" "}
+              <Link href="/guides/attractions/osaka-1-day-itinerary">Osaka 1 day itinerary</Link> fits the castle,
+              Dotonbori and Shinsekai into a single day.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={osakaCastleUmedaTonboriDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

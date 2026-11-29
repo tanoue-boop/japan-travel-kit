@@ -556,7 +556,8 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             Ebisu Tower wheel after dinner. Four of the five are free with the pass, worth ¥6,700 at regular fees — ¥7,520
             with a day of subway rides — against a {PASS_1_DAY} pass. The clock times and the time at each stop are the
             official site&apos;s own suggested route; the order follows the pass&apos;s limits, with the Umeda Sky Building
-            free only until 15:00.
+            free only until 15:00. Two shorter one-day routes, priced the same way and timed from a Kansai Airport
+            landing, are in our <Link href="/guides/attractions/osaka-1-day-itinerary">one day in Osaka</Link> guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

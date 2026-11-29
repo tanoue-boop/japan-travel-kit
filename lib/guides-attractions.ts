@@ -561,6 +561,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/osaka-1-day-itinerary",
+    badge: "Itinerary",
+    title: "One Day in Osaka: 1 Day Itinerary, 2 Routes & Costs",
+    desc: "Two timed one-day routes without USJ — Osaka Castle to Dotonbori and Shinsekai, or Umeda Sky to Tenma and the castle — with the ¥820 Enjoy Eco Card, whether the ¥3,500 Amazing Pass pays, and what fits after landing at Kansai Airport.",
+    group: "cities",
+    city: "osaka",
+  },
+  {
     href: "/guides/attractions/osaka-2-day-itinerary",
     badge: "Itinerary",
     title: "Osaka 2 Day Itinerary (2026): Day by Day, and What to Book",

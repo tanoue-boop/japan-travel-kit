@@ -536,7 +536,8 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Only two days? See the{" "}
-              <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link>. Want Kyoto
+              <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link>; only one, the{" "}
+              <Link href="/guides/attractions/osaka-1-day-itinerary">Osaka 1 day itinerary</Link>. Want Kyoto
               in the same three days? See the{" "}
               <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary">Osaka Kyoto 3 day itinerary</Link>.
               Five days with Nara or Himeji and Kobe? See the <Link href="/guides/attractions/kansai-5-day-itinerary">Kansai 5 day itinerary</Link>.
