@@ -306,6 +306,16 @@ const checklistRows = [
   { item: "USJ, if Day 8 is a park day", when: "Before you arrive", detail: "The gate stopped selling tickets in May 2025" },
   { item: "Airport transfer", when: "A few days ahead", detail: "The one queue you cannot plan around after a long flight" },
   { item: "eSIM", when: "Before you fly", detail: "Every timed ticket arrives as a QR code" },
+  {
+    item: "Travel insurance",
+    when: "When you book the hotels, if you want cancellation cover; otherwise before you fly",
+    detail: (
+      <>
+        Not required for entry, but JNTO strongly recommends it: without it a visitor may be charged the full
+        hospital bill. See our <Link href="/guides/money/japan-travel-insurance">Japan travel insurance</Link> guide
+      </>
+    ),
+  },
 ];
 
 const faqItems = [

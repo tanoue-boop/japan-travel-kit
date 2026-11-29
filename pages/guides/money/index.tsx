@@ -159,7 +159,7 @@ const goalRows: GoalRow[] = [
   },
   {
     goal: "Do I need travel insurance?",
-    answer: "Not for entry; JNTO cites a ¥10,000,000 hospital case",
+    answer: "Not for entry; without it you pay the full hospital bill (JNTO cites ¥10,000,000)",
     guide: <Link href="/guides/money/japan-travel-insurance" style={L}>Japan travel insurance</Link>,
   },
   {

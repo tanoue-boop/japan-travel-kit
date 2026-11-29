@@ -1593,6 +1593,13 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             goes situation by situation, from restaurant service charges and the izakaya otoshi to the ryokan
             kokorozuke, on JNTO&apos;s own pages.
           </p>
+          <p className={styles.bodyText}>
+            The cost no budget can absorb is a hospital bill without cover: JNTO says a visitor without travel
+            insurance may be charged the full amount, and its two published cases came to ¥7.5 million and ¥10
+            million. Whether Japan requires a policy, and what one costs, is in our{" "}
+            <Link href="/guides/money/japan-travel-insurance" style={{ color: "var(--red)", fontWeight: 600 }}>Japan travel insurance</Link>{" "}
+            guide.
+          </p>
         </section>
 
         <EsimCtaBottom />
