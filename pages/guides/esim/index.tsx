@@ -370,8 +370,8 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
               </p>
               <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
                 Prices read off each provider&apos;s own site on {pricesChecked}. Klook prices change by date, so open
-                its listing for yours. The screen-by-screen setup for iPhone and Android is in{" "}
-                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to set up an eSIM for Japan</Link>;
+                its listing for yours. Every step, screen by screen for iPhone and Android, is in{" "}
+                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM in Japan</Link>;
                 every provider side by side is in the{" "}
                 <Link href="/guides/esim/best-esim-japan" style={inline}>best eSIM for Japan</Link> comparison.
               </p>
@@ -381,7 +381,10 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
             <section className={styles.comparisonSection} style={{ marginBottom: "2rem" }}>
               <span className={styles.sectionLabel}>4 steps</span>
               <h2 className={styles.sectionTitle}>How do I get an eSIM in Japan?</h2>
-              <p className={styles.bodyText}>{faqItems[0].a}</p>
+              <p className={styles.bodyText}>
+                {faqItems[0].a} The full walkthrough, screen by screen, is in{" "}
+                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM in Japan</Link>.
+              </p>
               <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
                 <div className={styles.tableScroll}>
                   <table className={styles.table}>

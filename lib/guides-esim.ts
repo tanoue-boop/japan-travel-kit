@@ -198,7 +198,7 @@ export const esimArticles: GuideArticle[] = [
     href: "/guides/esim/does-esim-work-in-japan",
     badge: "Guide",
     title: "Does eSIM Work in Japan? Yes — Networks, Bands & Phone Check",
-    desc: "Yes — travel eSIMs run on docomo, KDDI (au) and SoftBank. Each carrier's LTE and 5G bands, the iPhone, Pixel and Galaxy models that take an eSIM, and how to check your phone is unlocked.",
+    desc: "Yes — docomo, au (KDDI), SoftBank and Rakuten all sell eSIM, and travel eSIMs ride docomo or SoftBank. Key LTE and 5G bands, the iPhone, Pixel and Galaxy models that take an eSIM, and how to check your phone is unlocked.",
     group: "setup",
     city: "other",
   },

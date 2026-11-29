@@ -1603,7 +1603,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             and your plan has to match how you travel rather than how long you are away — a 30-day plan with
             5 GB on it is the wrong purchase for a fortnight of video calls.{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" className={tools.inlineLink}>
-              Does Japan have eSIM that works on your phone? Networks, bands and checks →
+              Does eSIM work in Japan on your phone? Networks, bands and checks →
             </Link>
           </p>
         </section>
@@ -1785,7 +1785,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <li>
               <span className={styles.proIcon}>▸</span>
               <Link href="/guides/esim/does-esim-work-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                Will an eSIM work in Japan at all?
+                Does eSIM work in Japan at all?
               </Link>{" "}
               — the three checks on your handset to make before you buy anything.
             </li>
