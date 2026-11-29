@@ -5,8 +5,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/jr-pass-guide",
     badge: "Guide",
-    title: "JR Pass Price 2026: New Prices From Oct 1 & Is It Worth It?",
-    desc: "¥53,000 for 7 days, ¥84,000 for 14 and ¥105,000 for 21 since the 1 October 2026 price rise, still ¥50,000 / ¥80,000 / ¥100,000 on the official JR site. A Tokyo–Kyoto return is ¥27,300 on smartEX, so the pass pays only for two long returns in a week.",
+    title: "JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table",
+    desc: "¥53,000 for 7 days, ¥84,000 for 14 and ¥105,000 for 21 since the 1 October 2026 revision (Green ¥74,000 / ¥116,000 / ¥147,000, child about half), still ¥50,000 / ¥80,000 / ¥100,000 on the official JR site. Tokyo → Kyoto → Osaka → Hiroshima → Tokyo is ¥43,160 in single fares, short of the 7-day pass.",
     group: "passes",
     city: "other",
   },

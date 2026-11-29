@@ -2000,7 +2000,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             (japanrailpass.net, checked {PASS_CHECKED}) &mdash; and it would replace only the train
             rows above, which come to {fmtYen(F.tokyoKyoto + KANSAI_HIROSHIMA_PASS)}, not the passes,
             admissions and private railways. Our{" "}
-            <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link> has a calculator for
+            <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> guide has the full 2026 price table (¥53,000 for 7 days) and a calculator for
             other routes. The full list of tickets on the plan, with child prices, is in the{" "}
             <a href="#ticket-prices" style={{ color: "var(--accent)", fontWeight: 600 }}>dated price table</a>{" "}
             further down.
@@ -2550,9 +2550,9 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             without a supplementary ticket issued only to pass holders &mdash; so a pass would put you
             on the slower Hikari for the one leg it is meant to pay for. Our{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
-              JR Pass guide
+              JR Pass price
             </Link>{" "}
-            works the break-even properly, and a regional pass is often the better answer &mdash; our{" "}
+            guide works the break-even properly, and a regional pass is often the better answer &mdash; our{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               Kansai Area Pass guide
             </Link>{" "}
@@ -3078,7 +3078,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Guide 2026: Prices, Is It Worth It and How to Buy</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

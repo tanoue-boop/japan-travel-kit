@@ -5,6 +5,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import JrPassCalculator from "../../../components/JrPassCalculator";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import KlookLink from "../../../components/KlookLink";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
@@ -14,6 +15,7 @@ import {
   jrKansaiAreaPass3276,
   jrKansaiMiniPass,
   jrKansaiWideAreaPass,
+  jrPassSameDayCards,
   jrPassTripPrep,
   jrPassWholeJapan,
   shinkansenTokyoKyoto,
@@ -87,8 +89,8 @@ const PASS_CHECKED = checkedLabel("2026-10-26");
  * pre-revision prices as what the official website still charges. The "before" column is JNTO's
  * record of the announcement, labelled as such in the table footnote.
  */
-// First read 30 Oct 2026; re-read unchanged on 12 Nov and 19 Nov 2026 (R04), the date shown.
-const PRICE_CHECKED = checkedLabel("2026-11-19");
+// First read 30 Oct 2026; re-read unchanged on 12 Nov, 19 Nov (R04) and 29 Nov 2026 (R07), the date shown.
+const PRICE_CHECKED = checkedLabel("2026-11-29");
 
 /**
  * 12 Nov 2026 (task-jtk-20261112-R05, rank fix for "jr pass price" / "jr rail pass price").
@@ -150,7 +152,30 @@ const PRICE_CHECKED = checkedLabel("2026-11-19");
  * railway, so they were not an operator's figures. data/jr-fares.json (13970 / 14400 / 19080,
  * "reference values") is still read by the calculator and ten other pages and is left alone.
  */
-const TODAY_ISO = "2026-11-19";
+/**
+ * 29 Nov 2026 (task-jtk-20261129-R07, rank fix 4: the page is now the price page only).
+ * Title and H1 lead with the 7-day price; the first paragraph gives all twelve prices
+ * (7/14/21 days × Ordinary/Green × adult/child) and the 1 October 2026 revision date; the
+ * price table is the first table on the page, then the old-vs-new table, then "Where is the
+ * JR Pass cheapest to buy?" as its own H2, then "Is the JR Pass worth it at the new price?"
+ * as one-way fare sums along whole routes. Read on 29 November 2026:
+ *   japanrailpass.net/en/purchase/price/      both tables unchanged from 19 Nov (figures above)
+ *   japanrailpass.net/en/use/special-ticket/  NOZOMI MIZUHO Ticket prices unchanged
+ *   japan.travel (JNTO, 20 Apr 2026)          1 Oct 2026 revision; official site keeps the old
+ *                                             prices "for a limited time", details "to be announced"
+ *   smart-ex.jp service_fares_reserved.pdf    "As of April 1, 2025", Hikari/Kodama/Sakura table,
+ *                                             reserved, regular season: Tokyo–Kyoto ¥13,650,
+ *                                             Tokyo–Shin-Osaka ¥14,200, Tokyo–Hiroshima ¥18,710,
+ *                                             Kyoto–Hiroshima ¥11,100, Shin-Osaka–Hiroshima ¥10,220
+ *   westjr.co.jp HOKURIKU One-way Ticket      Kyoto City – Kanazawa ¥6,500 (child ¥3,250)
+ * Carried with their own dates: Tokyo–Kanazawa ¥14,400 (JR West e5489, 11 Nov) and Kyoto–Osaka
+ * ¥580 on JR (JR West fare PDF, read 23 Nov for the 10-day itinerary).
+ * data/jr-fares.json was compared with smartEX and left unchanged: its 14400 / 19080 / 10420 /
+ * 11400 are the station-window Hikari/Sakura fares (smartEX is ¥200–¥370 less), a different
+ * official channel rather than a wrong figure, and tokyo-kyoto 13970 is smartEX's own Nozomi
+ * price. The table on this page uses smartEX throughout.
+ */
+const TODAY_ISO = "2026-11-29";
 const TODAY = checkedLabel(TODAY_ISO);
 
 function LastChecked({ date = TODAY_ISO, sources }: { date?: string; sources: { label: string; href: string }[] }) {
@@ -177,26 +202,64 @@ const PASS_7 = 53000;
  * Official one-way fares used in the break-even table: smartEX reserved Ordinary, Hikari/Kodama/
  * Sakura table, regular season (read TODAY), and JR West's Kagayaki e-ticket fare for Kanazawa.
  */
-const F = { kyoto: 13650, osaka: 14200, hiroshima: 18710, kanazawa: 14400 };
-const GOLDEN = F.kyoto + F.osaka;
+const F = {
+  kyoto: 13650,
+  osaka: 14200,
+  hiroshima: 18710,
+  kyotoHiroshima: 11100,
+  osakaHiroshima: 10220,
+  kanazawa: 14400,
+  kanazawaKyoto: 6500,
+  kyotoOsaka: 580,
+};
+const PASS_7_ONLINE = 50000;
+const GOLDEN = F.kyoto + F.kyotoOsaka + F.osaka;
 
-const breakEvenRows = [
-  { trip: "Tokyo ⇄ Kyoto (Hikari, smartEX)", fares: F.kyoto * 2, calc: `${yen(F.kyoto)} × 2` },
-  { trip: "Tokyo ⇄ Osaka (Shin-Osaka, Hikari, smartEX)", fares: F.osaka * 2, calc: `${yen(F.osaka)} × 2` },
-  { trip: "Golden Route: Tokyo → Kyoto, Shin-Osaka → Tokyo", fares: GOLDEN, calc: `${yen(F.kyoto)} + ${yen(F.osaka)}` },
-  { trip: "Tokyo ⇄ Hiroshima (Hikari + Sakura, smartEX)", fares: F.hiroshima * 2, calc: `${yen(F.hiroshima)} × 2` },
-  { trip: "Tokyo ⇄ Kanazawa (Kagayaki e-ticket)", fares: F.kanazawa * 2, calc: `${yen(F.kanazawa)} × 2` },
-  { trip: "Tokyo ⇄ Kyoto and Tokyo ⇄ Kanazawa in one week", fares: F.kyoto * 2 + F.kanazawa * 2, calc: "the two returns above" },
-  { trip: "Tokyo ⇄ Hiroshima and Tokyo ⇄ Kanazawa in one week", fares: F.hiroshima * 2 + F.kanazawa * 2, calc: "the two returns above" },
+/** Whole routes in one week, one-way fares summed (29 Nov 2026, R07). */
+const routeRows = [
+  {
+    trip: "Tokyo → Kyoto → Osaka → Tokyo (Golden Route)",
+    calc: `${yen(F.kyoto)} + ${yen(F.kyotoOsaka)} + ${yen(F.osaka)}`,
+    fares: GOLDEN,
+  },
+  {
+    trip: "Tokyo → Kyoto → Osaka → Hiroshima → Tokyo",
+    calc: `${yen(F.kyoto)} + ${yen(F.kyotoOsaka)} + ${yen(F.osakaHiroshima)} + ${yen(F.hiroshima)}`,
+    fares: F.kyoto + F.kyotoOsaka + F.osakaHiroshima + F.hiroshima,
+  },
+  {
+    trip: "Tokyo → Kanazawa → Kyoto → Tokyo",
+    calc: `${yen(F.kanazawa)} + ${yen(F.kanazawaKyoto)} + ${yen(F.kyoto)}`,
+    fares: F.kanazawa + F.kanazawaKyoto + F.kyoto,
+  },
+  {
+    trip: "Tokyo → Kanazawa → Kyoto → Hiroshima → Tokyo",
+    calc: `${yen(F.kanazawa)} + ${yen(F.kanazawaKyoto)} + ${yen(F.kyotoHiroshima)} + ${yen(F.hiroshima)}`,
+    fares: F.kanazawa + F.kanazawaKyoto + F.kyotoHiroshima + F.hiroshima,
+  },
+  {
+    trip: "Tokyo ⇄ Hiroshima and Tokyo ⇄ Kanazawa in one week",
+    calc: `${yen(F.hiroshima)} × 2 + ${yen(F.kanazawa)} × 2`,
+    fares: F.hiroshima * 2 + F.kanazawa * 2,
+  },
 ].map((r) => {
   const diff = r.fares - PASS_7;
+  const diffOnline = r.fares - PASS_7_ONLINE;
   return {
     ...r,
     vs: diff >= 0 ? `${yen(diff)} more than the pass` : `${yen(-diff)} less than the pass`,
-    verdict: diff >= 10000 ? "Buy the pass" : diff >= 0 ? "Borderline: pass by a little" : "Buy single tickets",
-    win: diff >= 0,
+    vsOnline: diffOnline >= 0 ? `${yen(diffOnline)} more` : `${yen(-diffOnline)} less`,
+    verdict:
+      diff >= 0
+        ? "Buy the pass"
+        : diffOnline >= 0
+          ? `Pass only at the ${yen(PASS_7_ONLINE)} official-site price, by ${yen(diffOnline)}`
+          : "Buy single tickets",
+    win: diffOnline >= 0,
   };
 });
+const LOOP_HIROSHIMA = routeRows[1].fares;
+const BIG_LOOP = routeRows[3].fares;
 
 /** The two long returns that clear the pass, used in the answer text. */
 const TWO_RETURNS = F.hiroshima * 2 + F.kanazawa * 2;
@@ -399,36 +462,34 @@ const tips = [
 const faqItems: { q: string; a: string; links?: { href: string; label: string }[] }[] = [
   {
     q: "How much is the JR Pass in 2026?",
-    a: `The adult Ordinary JR Pass costs ¥53,000 for 7 days, ¥84,000 for 14 days and ¥105,000 for 21 days from a JR-designated agency abroad, the prices in force since 1 October 2026; the Green Car pass is ¥74,000, ¥116,000 and ¥147,000, and children aged 6 to 11 pay about half. The JR Group's own website still sells the same passes for ¥50,000, ¥80,000 and ¥100,000 (Green ¥70,000, ¥110,000 and ¥140,000) and publishes no end date for that. Read on japanrailpass.net, ${TODAY}.`,
+    a: `The adult Ordinary JR Pass costs ¥53,000 for 7 days, ¥84,000 for 14 days and ¥105,000 for 21 days from a JR-designated agency abroad, the prices in force since 1 October 2026 (up from ¥50,000, ¥80,000 and ¥100,000); the Green Car pass is ¥74,000, ¥116,000 and ¥147,000, and children aged 6 to 11 pay about half. The JR Group's own website still sells the same passes for ¥50,000, ¥80,000 and ¥100,000 (Green ¥70,000, ¥110,000 and ¥140,000) and publishes no end date for that. Read on japanrailpass.net, ${TODAY}.`,
   },
   {
-    q: "Did the JR Pass price go up in October 2026?",
-    a: `Yes, by ¥3,000 to ¥7,000. The JR Group announced on 9 April 2026 that the 7-day Ordinary pass would go from ¥50,000 to ¥53,000, the 14-day from ¥80,000 to ¥84,000 and the 21-day from ¥100,000 to ¥105,000 on 1 October 2026, local time where you buy (JNTO). Agencies abroad now charge the new prices; the official website still charges the old ones "for a limited time", with no end date published. The price on the day you pay online, or the day an Exchange Order is issued, is the one that applies, so an Exchange Order bought before 1 October keeps its price — but it must still be exchanged within three months of issue.`,
+    q: "How much is the JR Pass for children?",
+    a: `A child JR Pass costs ¥27,000 for 7 days, ¥42,000 for 14 days and ¥53,000 for 21 days in an Ordinary car from a JR-designated agency (Green Car ¥37,000, ¥58,000 and ¥74,000), and ¥25,000, ¥40,000 and ¥50,000 on the official website (Green ¥35,000, ¥55,000 and ¥70,000). The JR Group counts children as aged 6 to 11 at the time of use; 12 and over pay the adult price, though a child who is 11 on the payment or Exchange Order issue date keeps the child price. Read on japanrailpass.net, ${TODAY}.`,
   },
   {
-    q: "Is the JR Pass worth it for Tokyo–Kyoto–Osaka?",
-    a: `No. Tokyo to Kyoto on the Hikari is ${yen(F.kyoto)} one way and Shin-Osaka to Tokyo ${yen(F.osaka)} on smartEX (reserved, regular season), so the whole Golden Route is ${yen(GOLDEN)} in shinkansen fares, ${yen(PASS_7 - GOLDEN)} less than a ¥53,000 7-day pass and ${yen(50000 - GOLDEN)} less than the ¥50,000 official-site price. A 7-day pass pays off only when the covered JR fares in that week pass its price, for example Tokyo ⇄ Hiroshima plus Tokyo ⇄ Kanazawa at ${yen(TWO_RETURNS)}.`,
+    q: "How much is the Green Car JR Pass?",
+    a: `The Green Car JR Pass costs ¥74,000 for 7 days, ¥116,000 for 14 days and ¥147,000 for 21 days from a JR-designated agency since 1 October 2026, ¥21,000 to ¥42,000 more than the Ordinary pass, and ¥70,000, ¥110,000 and ¥140,000 on the JR Group's own website. Child Green passes are ¥37,000, ¥58,000 and ¥74,000 (agency) or ¥35,000, ¥55,000 and ¥70,000 (official site). Read ${TODAY}.`,
+  },
+  {
+    q: "Do you pay extra for the Nozomi with a JR Pass?",
+    a: `Yes. The pass does not cover the Nozomi or Mizuho; a pass holder buys a NOZOMI MIZUHO Ticket for each ride, ¥4,180 Tokyo–Nagoya, ¥4,960 Tokyo–Kyoto or Tokyo–Shin-Osaka, ¥6,500 Tokyo–Hiroshima and ¥4,960 Shin-Osaka–Hakata, the same price for reserved, non-reserved and Green seats. It is sold only in Japan, from one month before the day of travel. The Hikari, Kodama and Sakura on the same lines need nothing extra. Read on japanrailpass.net, ${TODAY}.`,
   },
   {
     q: "Where is the cheapest place to buy a JR Pass?",
     a: `The JR Group's own website, japanrailpass.net: ¥50,000 for the 7-day Ordinary pass against ¥53,000 as an Exchange Order from a JR-designated agency abroad, ¥3,000 to ¥7,000 less across the range. The JR Group lists no sales at stations in Japan, only pick-up and exchange. A reseller such as Klook sets its own price by date and currency, so compare its yen total with ¥50,000. Whichever you choose, the price is the one shown on the day you pay. Read ${TODAY}.`,
-  },
-  {
-    q: "What are cheaper alternatives to the JR Pass?",
-    a: `Single shinkansen tickets for one or two long trips (Tokyo ⇄ Kyoto is ${yen(F.kyoto * 2)} on smartEX), or a regional pass if the trip stays in one area: on JR's own prices, the JR Tokyo Wide Pass is ¥16,000 for 3 days, the WEST QR Kansai Area Pass ¥2,700 to ¥6,700 for 1 to 4 days, the Kansai WIDE Area Pass ¥12,000 for 5 days, the Hokuriku Arch Pass ¥35,000 for 7 days and the JR East Pass ¥35,000 for 5 days. Check that the cheaper pass reaches the places you are going.`,
     links: [
-      { href: "/guides/transport/shinkansen-guide", label: "How to buy shinkansen tickets" },
       { href: "/guides/transport/tokyo-wide-pass", label: "JR Tokyo Wide Pass" },
       { href: "/guides/attractions/kansai-area-pass", label: "Kansai Area Pass" },
-      { href: "/guides/transport/hokuriku-arch-pass", label: "Hokuriku Arch Pass" },
       { href: "/guides/transport/jr-east-pass", label: "JR East Pass" },
     ],
   },
 ];
 
-const TITLE = "JR Pass Price 2026: New Prices From Oct 1 & Is It Worth It?";
+const TITLE = "JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table";
 const DESC =
-  "JR Pass price 2026: ¥53,000 for 7 days since 1 Oct (was ¥50,000), still ¥50,000 on the official site. Break-even by route, where to buy, alternatives.";
+  "JR Pass price 2026: ¥53,000 for 7 days, ¥84,000 for 14 and ¥105,000 for 21 since 1 Oct; Green, child and official-site prices (¥50,000) in one table.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/transport/jr-pass-guide") } });
 
@@ -515,14 +576,14 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            JR Pass Price 2026: New Prices From 1 October <br />and Is It Worth It?
+            JR Pass Price 2026: ¥53,000 (7 Days) <br />– Full Price Table
           </h1>
           <p className={styles.heroSubtitle}>
-            What the October 2026 price rise changed, where the old price is still on sale, and which routes
-            still earn the pass back.
+            Every JAPAN RAIL PASS price after the 1 October 2026 revision — 7, 14 and 21 days, Ordinary and
+            Green, adult and child — and where the old price is still on sale.
           </p>
           <div className={styles.heroBadges}>
-            {["Price Rise, 1 Oct 2026", "Break-Even Table", "Where to Buy"].map((t) => (
+            {["7, 14 & 21 Days", "Adult & Child", "Old vs New Price"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -533,22 +594,21 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
 
       <div className={styles.content}>
         {/*
-          Answer first (rewritten 19 Nov 2026, R04): the first body paragraph states the change —
-          new prices, the old ones, what happens to an Exchange Order bought earlier — and the
-          Golden Route sum, in that order.
+          Answer first (rewritten 29 Nov 2026, R07): the first sentence gives all twelve prices and
+          the revision date; the second the official-site price; the third the route sum.
         */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              The JR Pass price went up on 1 October 2026: an adult Ordinary pass now costs ¥53,000 for 7 days,
-              ¥84,000 for 14 days and ¥105,000 for 21 days from a JR-designated agency, ¥3,000 to ¥5,000 more
-              than before (Green Car ¥74,000, ¥116,000 and ¥147,000).
+              Since the price revision of 1 October 2026, the JR Pass costs ¥53,000 for 7 days, ¥84,000 for 14
+              days and ¥105,000 for 21 days in an Ordinary car (child ¥27,000, ¥42,000 and ¥53,000), and ¥74,000,
+              ¥116,000 and ¥147,000 in the Green Car (child ¥37,000, ¥58,000 and ¥74,000), bought from a
+              JR-designated agency.
             </strong>{" "}
-            The JR Group&apos;s own website still sells the same passes at the old ¥50,000, ¥80,000 and
-            ¥100,000 and has published no end date, and an Exchange Order issued before 1 October keeps the
-            price paid as long as it is exchanged within three months of issue. A Tokyo → Kyoto → Osaka →
-            Tokyo trip costs {yen(GOLDEN)} in Hikari fares on smartEX, so the 7-day pass does not pay for the
-            Golden Route alone. Prices from japanrailpass.net and smart-ex.jp, checked {TODAY}.
+            The JR Group&apos;s own website still sells every pass at the pre-revision price, ¥50,000 for the
+            7-day Ordinary, and has published no end date for it. A Tokyo → Kyoto → Osaka → Hiroshima → Tokyo
+            loop costs {yen(LOOP_HIROSHIMA)} in smartEX Hikari and Sakura fares, so the 7-day pass does not pay
+            for it at either price. Prices from japanrailpass.net and smart-ex.jp, checked {TODAY}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
             {/* P01 (29 Nov 2026): the Kansai Area Pass (Klook 5% band) leads; the JR Pass and shinkansen buttons (2%) stay below it. */}
@@ -586,60 +646,10 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           </p>
         </div>
 
-        {/* Quick Answer Box */}
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>The Honest Answer</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <p className={styles.verdictText}>
-              <strong>
-                From 1 October 2026 the adult Ordinary JR Pass costs ¥53,000 for 7 days, ¥84,000 for 14 days
-                and ¥105,000 for 21 days
-              </strong>{" "}
-              as an Exchange Order from an overseas agency — the channel every reseller sells through. The JR
-              Group&apos;s own site is still charging the pre-revision ¥50,000 / ¥80,000 / ¥100,000, read on{" "}
-              {TODAY}. A Tokyo ⇄ Kyoto round trip alone does not come close to earning either price
-              back ({yen(F.kyoto * 2)} on the Hikari via smartEX against ¥53,000); a week with two long
-              returns — Tokyo ⇄ Hiroshima and Tokyo ⇄ Kanazawa, {yen(TWO_RETURNS)} — does.
-            </p>
-            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>7-day price, agency</p>
-                <p className={styles.verdictStatValue}>¥53,000 (Ordinary, adult)</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>7-day price, official site</p>
-                <p className={styles.verdictStatValue}>¥50,000 — old price, no end date given</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Worth it if</p>
-                <p className={styles.verdictStatValue}>Several long-distance legs in 7 days</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Not worth it if</p>
-                <p className={styles.verdictStatValue}>Tokyo only, Kansai only, or Golden Route</p>
-              </div>
-            </div>
-            <p className={styles.verdictText}>
-              <strong>Bottom line:</strong> for the typical first-timer doing Tokyo, Kyoto and Osaka, the JR
-              Pass costs <em>more</em> than buying tickets individually, and ¥3,000 more than it did in
-              September. Check your own route in the break-even table and the calculator below before you
-              decide.
-            </p>
-            <a href="#jr-pass-calculator" className={styles.verdictBtn}>
-              Run the numbers for my route ↓
-            </a>
-          </div>
-        </div>
-
         {/*
-          How much is the JR Pass — the question this page is read for, answered before anything
-          else and before the calculator, with both channels' prices and the before/after table.
-          Added 30 Oct 2026 with the price revision.
+          The "Honest Answer" box was removed on 29 Nov 2026 (R07): the first paragraph now answers
+          the price, and the price table below is the first table on the page.
         */}
-        <EsimCtaTop />
-
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The price</span>
           <h2 className={styles.sectionTitle}>How much is the JR Pass in 2026?</h2>
@@ -671,8 +681,8 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
                   <tr>
                     <td className={styles.tdProvider}>Answer</td>
                     <td colSpan={4} style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
-                      Cheapest JR Pass: 7-day Ordinary, ¥50,000 on the official site or ¥53,000 from an agency. It
-                      pays off only if your JR fares in that week top the price.
+                      JR Pass price: 7-day Ordinary, adult, ¥53,000 from an agency (child ¥27,000) — ¥50,000 on
+                      the JR Group&apos;s official site.
                     </td>
                   </tr>
                   {priceGrid.map((p) => (
@@ -699,6 +709,23 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
               { label: "JNTO: 2026 price increase", href: "https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/" },
             ]}
           />
+          {/* R07 (29 Nov 2026): the regional passes (Klook 5%) beside the JR Pass (2%), directly under the price table. */}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kansai only? JR Kansai Area Pass →
+            </KlookLink>
+            <KlookLink href={jrTokyoWidePass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo day trips? JR Tokyo Wide Pass →
+            </KlookLink>
+            <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JAPAN RAIL PASS on Klook →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Klook sells the nationwide pass at its own price by date and currency, so compare its yen total
+            with the table above. Klook links pay us a commission at no extra cost to you.
+          </p>
+          <KlookSameDayCards heading="Book With Your JR Pass" cards={jrPassSameDayCards} />
 
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
             Did the JR Pass price go up in October 2026?
@@ -780,14 +807,20 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             local time where you buy.
           </p>
 
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
-            Where is the cheapest place to buy a JR Pass?
-          </h3>
+        </section>
+
+        {/* R07 (29 Nov 2026): official site vs agency vs reseller vs Japan, as its own H2. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Where to buy</span>
+          <h2 className={styles.sectionTitle}>Where is the JR Pass cheapest to buy?</h2>
           <p className={styles.bodyText}>
             <strong>
-              The JR Group&apos;s own website, japanrailpass.net: it is cheaper than a JR-designated agency by
-              ¥3,000 on the 7-day pass and up to ¥7,000 on a 21-day Green.
+              The JR Pass is cheapest on the JR Group&apos;s own website, japanrailpass.net, at ¥50,000 for the
+              7-day Ordinary pass: ¥3,000 less than a JR-designated agency abroad, and up to ¥7,000 less on a
+              21-day Green.
             </strong>{" "}
+            A reseller such as Klook sets its own price, and stations in Japan are listed for pick-up and
+            exchange only.{" "}
             Both prices are the JR Group&apos;s, published side by side on the same page. What a reseller sells
             you instead is its own checkout — your currency, your payment method, its support if something goes
             wrong, and in Klook&apos;s case the regional passes and the shinkansen seats in the same basket.
@@ -862,6 +895,108 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           </p>
         </section>
 
+        <EsimCtaTop />
+
+        {/* Worth it — rebuilt 29 Nov 2026 (R07) as whole routes, one-way smartEX / JR West fares summed. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Worth it?</span>
+          <h2 className={styles.sectionTitle}>Is the JR Pass worth it at the new price?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>Not for the usual first trip: Tokyo → Kyoto → Osaka → Hiroshima → Tokyo costs{" "}
+            {yen(LOOP_HIROSHIMA)} in one-way fares, {yen(PASS_7 - LOOP_HIROSHIMA)} less than the ¥53,000 7-day
+            pass.</strong> A week pays off only with more long legs than that: the Tokyo → Kanazawa → Kyoto →
+            Hiroshima → Tokyo loop ({yen(BIG_LOOP)}) clears the ¥50,000 official-site price but not ¥53,000, and
+            two long returns from Tokyo, to Hiroshima and Kanazawa ({yen(TWO_RETURNS)}), clear both.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route in one week", "One-way fares added up", "Against ¥53,000 (agency)", "Against ¥50,000 (official site)", "Verdict"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Answer</td>
+                    <td colSpan={4} style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
+                      Tokyo, Kyoto, Osaka and Hiroshima in one direction: buy single tickets ({yen(LOOP_HIROSHIMA)}).
+                      The 7-day pass pays only for two or more long returns in the week.
+                    </td>
+                  </tr>
+                  {routeRows.map((row) => (
+                    <tr key={row.trip}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.trip}</td>
+                      <td style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
+                        {yen(row.fares)}
+                        <span style={{ display: "block", fontWeight: 400, color: "var(--text-faint)", fontSize: "0.78rem" }}>
+                          {row.calc}
+                        </span>
+                      </td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.vs}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.vsOnline}</td>
+                      <td style={{ fontSize: "0.86rem", fontWeight: 700, color: row.win ? "var(--accent)" : "var(--text)" }}>
+                        {row.verdict}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <LastChecked
+            sources={[
+              { label: "smartEX reserved-seat prices (JR Central, PDF)", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
+              { label: "HOKURIKU One-way Ticket (JR West)", href: "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/" },
+              { label: "JAPAN RAIL PASS prices", href: "https://japanrailpass.net/en/purchase/price/" },
+            ]}
+          />
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            One adult, one way, regular season, reserved Ordinary seat. Tokyo–Kyoto {yen(F.kyoto)}, Tokyo–Shin-Osaka{" "}
+            {yen(F.osaka)}, Tokyo–Hiroshima {yen(F.hiroshima)}, Kyoto–Hiroshima {yen(F.kyotoHiroshima)} and
+            Shin-Osaka–Hiroshima {yen(F.osakaHiroshima)} are smartEX prices for a trip made only on Hikari,
+            Kodama or Sakura trains (the list is dated &ldquo;As of April 1, 2025&rdquo; and was read {TODAY});
+            smartEX adds ¥200 in the peak season and ¥400 in the super-peak season, double that on a trip that
+            runs across from the Tokaido onto the Sanyo line, such as Tokyo–Hiroshima. Kanazawa → Kyoto{" "}
+            {yen(F.kanazawaKyoto)} is JR West&apos;s HOKURIKU One-way Ticket for visitors (Hokuriku Shinkansen and
+            Thunderbird via Tsuruga), read {TODAY}. Tokyo–Kanazawa {yen(F.kanazawa)} is JR West&apos;s Kagayaki
+            e-ticket fare, read {checkedLabel("2026-11-11")} for our{" "}
+            <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa guide</Link>, and Kyoto → Osaka{" "}
+            {yen(F.kyotoOsaka)} is the JR local fare from JR West&apos;s fare table, read {checkedLabel("2026-11-23")}.
+            Our <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima shinkansen guide</Link>{" "}
+            has the Nozomi fare for that trip. For ten days, our{" "}
+            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> adds those
+            hops in: Tokyo, Kyoto and Osaka with a Hiroshima and Miyajima day trip come to ¥40,630 in JR
+            fares, and the Kanazawa version to ¥23,380 &mdash; both short of the ¥53,000 7-day pass.
+          </p>
+          <p className={styles.bodyText}>
+            The table answers the price question only. For how those legs fit into a real trip, day by day, see
+            the <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link>, the{" "}
+            <Link href="/guides/attractions/japan-14-day-itinerary">14-day itinerary</Link> and the{" "}
+            <Link href="/guides/attractions/japan-3-week-itinerary">3-week itinerary</Link>, each of which says
+            whether its route earns the pass back; for a single Tokyo–Osaka trip, the{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka shinkansen guide</Link> has
+            every fare and train. On a 14-day pass the bar is ¥84,000 and on a 21-day pass ¥105,000.
+          </p>
+          <p className={styles.bodyText}>
+            If the sums say no, a regional pass is usually the answer, and each has its own worth-it page: the{" "}
+            <Link href="/guides/attractions/kansai-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai Area Pass</Link>{" "}
+            for Kyoto, Osaka and Nara, the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR Tokyo Wide Pass</Link>{" "}
+            for Kanto day trips and the{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR East Pass</Link>{" "}
+            for Tohoku, Niigata and Nagano. To try your own legs, use the{" "}
+            <a href="#jr-pass-calculator" style={{ color: "var(--red)", fontWeight: 600 }}>JR Pass calculator</a> below.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Route clears ¥53,000? JR Pass on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
         {/* What Is the JR Pass? */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Overview</span>
@@ -888,90 +1023,6 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             pass never covers them, so they can&apos;t count toward break-even.
           </p>
           <JrPassCalculator />
-        </section>
-
-        {/* Worth it — rebuilt 12 Nov 2026 (R05) on operator fares only. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>Is the JR Pass worth it for Tokyo–Kyoto–Osaka?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>No: the whole Tokyo → Kyoto → Osaka → Tokyo route costs {yen(GOLDEN)} in Hikari fares on
-            smartEX, {yen(PASS_7 - GOLDEN)} less than a ¥53,000 7-day pass.</strong> The pass pays off only when the JR fares you would otherwise
-            buy in one week pass ¥53,000 (¥50,000 if you buy on the official site), which in practice means two
-            long returns from Tokyo, such as Hiroshima and Kanazawa.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Trip in one week", "Fares without a pass", "Against a ¥53,000 7-day pass", "Verdict"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>Answer</td>
-                    <td colSpan={3} style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
-                      Buy the 7-day pass only for two or more long returns in a week (e.g. Hiroshima + Kanazawa,
-                      {" "}{yen(TWO_RETURNS)}). Tokyo, Kyoto and Osaka alone: buy single tickets.
-                    </td>
-                  </tr>
-                  {breakEvenRows.map((row) => (
-                    <tr key={row.trip}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.trip}</td>
-                      <td style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
-                        {yen(row.fares)}
-                        <span style={{ display: "block", fontWeight: 400, color: "var(--text-faint)", fontSize: "0.78rem" }}>
-                          {row.calc}
-                        </span>
-                      </td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.vs}</td>
-                      <td style={{ fontSize: "0.86rem", fontWeight: 700, color: row.win ? "var(--accent)" : "var(--text)" }}>
-                        {row.verdict}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <LastChecked
-            sources={[
-              { label: "smartEX reserved-seat prices (JR Central, PDF)", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
-              { label: "JAPAN RAIL PASS prices", href: "https://japanrailpass.net/en/purchase/price/" },
-            ]}
-          />
-          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            One adult, one way, regular season, reserved Ordinary seat. Tokyo–Kyoto {yen(F.kyoto)}, Tokyo–Shin-Osaka{" "}
-            {yen(F.osaka)} and Tokyo–Hiroshima {yen(F.hiroshima)} are smartEX prices for a trip made only on
-            Hikari, Kodama or Sakura trains (the list is dated &ldquo;As of April 1, 2025&rdquo; and was read{" "}
-            {TODAY}); smartEX adds ¥200 in the peak season and ¥400 in the super-peak season, double that on a
-            trip that runs across from the Tokaido onto the Sanyo line, such as Tokyo–Hiroshima. Our{" "}
-            <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima shinkansen guide</Link>{" "}
-            has the Nozomi fare for that trip. Tokyo–Kanazawa ¥14,400 is JR
-            West&apos;s Kagayaki e-ticket fare, read {checkedLabel("2026-11-11")} for our{" "}
-            <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa guide</Link>. The local JR hop
-            between Kyoto and Osaka is not included. For ten days, our{" "}
-            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> adds those
-            hops in: Tokyo, Kyoto and Osaka with a Hiroshima and Miyajima day trip come to ¥40,630 in JR
-            fares, and the Kanazawa version to ¥23,380 &mdash; both short of the ¥53,000 7-day pass.
-          </p>
-          <p className={styles.bodyText}>
-            The table answers the price question only. For how those legs fit into a real trip, day by day, see
-            the <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link>, the{" "}
-            <Link href="/guides/attractions/japan-14-day-itinerary">14-day itinerary</Link> and the{" "}
-            <Link href="/guides/attractions/japan-3-week-itinerary">3-week itinerary</Link>, each of which says
-            whether its route earns the pass back; for a single Tokyo–Osaka trip, the{" "}
-            <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka shinkansen guide</Link> has
-            every fare and train. On a 14-day pass the bar is ¥84,000 and on a 21-day pass ¥105,000.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Route clears ¥53,000? JR Pass on Klook →
-            </KlookLink>
-          </div>
         </section>
 
         {/* Nozomi — the supplement the pass does not include. */}

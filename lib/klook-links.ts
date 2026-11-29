@@ -3272,6 +3272,33 @@ export const jrPassTripPrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * Same-day block under the JR Pass price table (29 Nov 2026, task R07). The JR Pass
+ * itself is Klook's 2% band, so the block beside it carries the 6.5% hotel, the 5%
+ * regional pass and the 20% eSIM. Same listings as jrPassTripPrep and the page's
+ * Kansai Area Pass button; no prices.
+ */
+export const jrPassSameDayCards: KlookSameDayCard[] = [
+  {
+    ...tripPrepProducts.hotelTokyoStation,
+    kind: "Hotel",
+    why: "The Tokaido and Tohoku shinkansen start under Tokyo Station, so the first and last nights of a pass week are easiest here.",
+  },
+  {
+    label: jrKansaiAreaPass3276.title,
+    kind: "Regional pass",
+    why: "If the week is mostly Kyoto, Osaka and Nara, this JR West pass covers the HARUKA and the local lines for a fraction of the nationwide price.",
+    ctaLabel: "See the Kansai Area Pass on Klook →",
+    url: jrKansaiAreaPass3276.url,
+    guide: { href: "/guides/attractions/kansai-area-pass", label: "Kansai Area Pass guide" },
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "Seat reservations, timetables and JR delay notices are all online; data from the airport onward keeps the pass usable.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Two days in Osaka and a Kobe day trip, added 27 Oct 2026 for
 // osaka-2-day-itinerary and kobe-day-trip-from-osaka.

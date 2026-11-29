@@ -564,7 +564,7 @@ const legs: Leg[] = [
             this route is that a trip of Tokyo, one Fuji night, Kyoto and Osaka does not earn a
             whole-country pass. Fares and train types for this leg are in our{" "}
             <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link>, and the
-            break-even in our <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link>.
+            break-even in our <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> table.
           </>
         ),
         picks: [
@@ -1754,7 +1754,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
             comparison in our{" "}
             <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link>. The full
             break-even arithmetic for passes of every length is in our{" "}
-            <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link>, and our{" "}
+            <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> guide, and our{" "}
             <Link href="/guides/transport/shinkansen-guide">shinkansen guide</Link> covers seat types
             and the oversized-baggage rules that matter when you are moving house for a fortnight.
             Four days shorter, the three routes in our{" "}
@@ -2470,7 +2470,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Guide (2026): Is the Japan Rail Pass Worth It?</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

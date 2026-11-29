@@ -976,7 +976,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Guide 2026: Is It Worth It for Your Japan Trip?</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

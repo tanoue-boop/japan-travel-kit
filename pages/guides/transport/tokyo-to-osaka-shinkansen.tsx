@@ -911,7 +911,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
               { href: "/guides/transport/tokyo-to-kyoto", title: "Tokyo to Kyoto (2026): Cheapest & Fastest Ways to Get There" },
               { href: "/guides/transport/kyoto-to-tokyo-shinkansen", title: "Kyoto to Tokyo Shinkansen" },
               { href: "/guides/transport/tokyo-to-nagoya-shinkansen", title: "Tokyo to Nagoya Shinkansen: Times, Fares, JR Pass" },
-              { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: New Prices From Oct 1 & Is It Worth It?" },
+              { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table" },
             ].map((card) => (
               <Link key={card.href} href={card.href} className={styles.relatedCard}>
                 <div className={styles.relatedIcon}>

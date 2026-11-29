@@ -938,7 +938,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             &ldquo;the same prices apply to Green Car tickets, reserved seat tickets in an ordinary car and
             non-reserved seat tickets in an ordinary car&rdquo;. For Tokyo–Hiroshima that ticket is{" "}
             <strong>{NOZOMI_SUPPLEMENT}</strong>. Our{" "}
-            <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link> has the break-even calculator
+            <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> guide has every 2026 price (¥53,000 for 7 days from an agency) and the break-even calculator
             for your own legs, and our{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa guide</Link> covers the other
             long leg that usually decides it.
@@ -1242,7 +1242,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Guide 2026: Prices, Is It Worth It and How to Buy</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
