@@ -796,6 +796,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Osaka Amazing Pass 2026: ราคา คุ้มไหม",
     thLabel: "Osaka Amazing Pass",
   },
+  // Added 2026-11-29 (task jtk-20261129-TR03): Tokyo to Kawaguchiko day trip (Klook 7 days 15
+  // clicks, 30 days 29; winter is when Fuji is clearest). Titles lead with each market's phrase
+  // for the day trip: 가와구치코 당일치기 (kr.trip.com, livejapan.com/ko, gltjp.com/ko),
+  // 河口湖一日遊 (livejapan.com/zh-tw, gltjp.com/zh-hant), 河口湖一日游 (livejapan.com/zh-cn,
+  // bring-you.info/zh-hans) and คาวากุจิโกะ เช้าเย็นกลับ (gltjp.com/th, livejapan.com/th).
+  {
+    en: "/guides/attractions/kawaguchiko-day-trip-from-tokyo",
+    zhTw: "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo",
+    zhTitle: "河口湖一日遊 2026：東京到河口湖交通，巴士、富士回遊或一日遊行程",
+    zhLabel: "河口湖一日遊",
+    zhCn: "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo",
+    zhCnTitle: "河口湖一日游 2026：东京到河口湖怎么去，巴士、富士回游还是跟团",
+    zhCnLabel: "河口湖一日游",
+    ko: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo",
+    koTitle: "가와구치코 당일치기 2026: 가는 법, 버스·기차·투어",
+    koLabel: "가와구치코 당일치기",
+    th: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo",
+    thTitle: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ",
+    thLabel: "เที่ยวคาวากุจิโกะเช้าเย็นกลับ",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

@@ -100,6 +100,7 @@ const groups: CnHubGroup[] = [
     desc: "安排一整天的近郊游时，重点是选择路线，而不是门票。",
     routes: [
       "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo",
+      "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo",
       "/zh-cn/guides/attractions/hakone-free-pass",
       "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
       "/zh-cn/guides/attractions/kansai-area-pass",
@@ -162,6 +163,8 @@ const BLURBS: Record<string, string> = {
     "现在一律网上购票，超级任天堂世界需要在指定时段入场。Studio Pass 的不同票种，以及快速通行证 4／7／8 该如何选择。",
   "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo":
     "对比四种行程：只游览富士山还是同时前往箱根、Subaru Line 五合目是什么，以及全天行程需要多长时间。",
+  "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo":
+    "河口湖一日游（东京出发）：Busta 新宿高速巴士 ¥2,200、约 1 小时 45 分钟，特急富士回游 ¥4,200、1 小时 53 分钟，以及东京站、涩谷与羽田的巴士。附工作日按时间排的一天行程、忠灵塔、大石公园、富士山全景缆车、游湖船与忍野八海的票价，周游巴士一日券 ¥1,500 是否划算，以及冬季日落时间与缆车停运日。",
   "/zh-cn/guides/attractions/hakone-free-pass":
     "新宿出发 2 日券 ¥7,100，包含小田急线往返和箱根内 8 种交通工具。一天绕完一圈就划算，浪漫特快另计。",
   "/zh-cn/guides/attractions/sagano-romantic-train-tickets":

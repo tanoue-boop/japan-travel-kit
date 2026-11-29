@@ -166,6 +166,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "整天出城的行程，要選的是哪一條路線，而不是哪一張票。",
         routes: [
           "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo",
+          "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/zh-tw/guides/attractions/hakone-free-pass",
           "/zh-tw/guides/attractions/sagano-romantic-train-tickets",
           "/zh-tw/guides/attractions/kansai-area-pass",
@@ -240,6 +241,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000，玩到第 5 項就回本。21 項設施中 13 項有身高限制。",
       "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo":
         "四種行程比較：只去富士山，還是加上箱根、五合目是什麼，以及一天要多久。",
+      "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo":
+        "Busta新宿高速巴士 ¥2,200、約 1 小時 45 分，特急富士回遊 ¥4,200、1 小時 53 分。附依時間排的一天行程、忠靈塔與大石公園等 5 個景點，以及冬季日落時間。",
       "/zh-tw/guides/attractions/hakone-free-pass":
         "新宿出發 2 日券 ¥7,100，一天繞完箱根一圈就划算。浪漫特快另計，以及電子票與實體票怎麼選。",
       "/zh-tw/guides/attractions/kansai-area-pass":
@@ -343,6 +346,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "安排一整天的郊外游时，要比较的是行程路线，而不是门票。",
         routes: [
           "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo",
+          "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/zh-cn/guides/attractions/hakone-free-pass",
           "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
           "/zh-cn/guides/attractions/kansai-area-pass",
@@ -417,6 +421,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000，玩到第 5 项就回本。21 项设施中 13 项有身高限制。",
       "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo":
         "四种行程比较：富士山周边游还是加箱根、五合目是什么，以及行程总时长。",
+      "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo":
+        "Busta 新宿高速巴士 ¥2,200、约 1 小时 45 分钟，特急富士回游 ¥4,200、1 小时 53 分钟。附按时间排的一天行程、忠灵塔与大石公园等 5 个景点，以及冬季日落时间。",
       "/zh-cn/guides/attractions/hakone-free-pass":
         "新宿出发 2 日券 ¥7,100，一天绕完箱根一圈就划算。浪漫特快另计，以及电子票和纸质票怎么选。",
       "/zh-cn/guides/attractions/kansai-area-pass":
@@ -509,6 +515,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/osaka-castle-tickets",
           "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/ko/guides/attractions/osaka-attractions-pass",
+          "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/ko/guides/attractions/fuji-q-highland-tickets",
           "/ko/guides/attractions/hiroshima-peace-memorial-tours",
         ],
@@ -587,6 +594,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "천수각 입장료는 성인 ¥1,200, 9:00~18:00 운영하고 입장 마감은 17:30입니다. 고자부네 놀잇배 등 성 안의 유료 시설 5곳은 합계 ¥5,200이고, 오사카 주유패스로는 모두 무료입니다.",
       "/ko/guides/attractions/osaka-attractions-pass":
         "1일권 ¥3,500, 2일권 ¥5,000이며 시내 전철과 버스를 무제한으로 타고 약 40곳에 한 번씩 무료로 입장할 수 있습니다. 하루 입장료 합계가 ¥2,680을 넘으면 이득이고 USJ와 가이유칸은 포함되지 않습니다.",
+      "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo":
+        "바스타 신주쿠 고속버스는 ¥2,200·약 1시간 45분, 후지카이유 특급은 ¥4,200·1시간 53분입니다. 시간대별 하루 일정, 추레이토 파고다와 오이시 공원 등 5곳, 겨울 일몰 시간도 정리했습니다.",
       "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets":
         "성인 입장료는 날짜에 따라 ¥2,700~3,200이고, 시간 지정 전자 티켓은 약 30일 전부터 판매합니다. 2026년 6월 재입장 종료, 주유패스 적용 안 됨, 덴포잔 대관람차와 산타마리아호도 정리했습니다.",
       "/ko/guides/attractions/fuji-q-highland-tickets":
@@ -668,6 +677,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/osaka-castle-tickets",
           "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/th/guides/attractions/osaka-attractions-pass",
+          "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/th/guides/attractions/fuji-q-highland-tickets",
           "/th/guides/attractions/hiroshima-peace-memorial-tours",
         ],
@@ -744,6 +754,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "หอหลักผู้ใหญ่ ¥1,200 เปิด 9:00–18:00 น. เข้าได้ถึง 17:30 น. ในเขตปราสาทมีจุดเสียเงินรวม 5 แห่ง รวม ¥5,200 และเข้าฟรีทั้งหมดด้วย Osaka Amazing Pass",
       "/th/guides/attractions/osaka-attractions-pass":
         "1 วัน ¥3,500 และ 2 วัน ¥5,000 นั่งรถไฟและรถบัสในเมืองได้ไม่จำกัดเที่ยว เข้าชมฟรีราว 40 แห่ง แห่งละครั้ง คุ้มเมื่อค่าเข้าชมในวันนั้นเกิน ¥2,680 ใช้กับ USJ และไคยูคังไม่ได้ พร้อมแผนเที่ยว 1 วันและ 2 วัน",
+      "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo":
+        "รถบัสจาก Busta Shinjuku ¥2,200 ประมาณ 1 ชม. 45 นาที รถไฟฟูจิไคยู ¥4,200 ใช้เวลา 1 ชม. 53 นาที พร้อมแผนเที่ยวตามเวลา 5 จุดเด่นอย่างเจดีย์ชูเรโตะและสวนโออิชิ และเวลาพระอาทิตย์ตกในฤดูหนาว",
       "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets":
         "ผู้ใหญ่ ¥2,700–3,200 ตามวันที่ ตั๋วออนไลน์ระบุรอบเปิดขายล่วงหน้าประมาณ 30 วัน ยกเลิกการกลับเข้าชมซ้ำตั้งแต่มิถุนายน 2026 ใช้ Osaka Amazing Pass ไม่ได้ พร้อมชิงช้าสวรรค์และเรือซานตามาเรียที่เท็มโปซัน",
       "/th/guides/attractions/fuji-q-highland-tickets":

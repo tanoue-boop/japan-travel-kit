@@ -310,6 +310,13 @@ const SEARCH_TERMS = {
     ko: "오사카 주유패스",
     th: "Osaka Amazing Pass",
   },
+  // Added 2026-11-29 (TR03): each market's phrase for the Kawaguchiko day trip.
+  "/guides/attractions/kawaguchiko-day-trip-from-tokyo": {
+    "zh-tw": "河口湖一日遊",
+    "zh-cn": "河口湖一日游",
+    ko: "가와구치코 당일치기",
+    th: "คาวากุจิโกะ เช้าเย็นกลับ",
+  },
 };
 
 /** Klook's own locale path each edition must link. */
