@@ -476,6 +476,10 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/money/revolut-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
               Revolut in Japan
             </Link>
+            , and which of the two free allowances goes further at a 7-Eleven ATM is in{" "}
+            <Link href="/guides/money/wise-vs-revolut-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Wise vs Revolut in Japan
+            </Link>
             . Figures checked {CHECKED}.
           </p>
           <p className={styles.bodyText}>

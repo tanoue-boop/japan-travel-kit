@@ -2370,6 +2370,34 @@ export const wiseVsRevolutTripPrep: KlookTripPrepItem[] = [
 ];
 
 /**
+ * Wise vs Revolut — "Pay before you land" directly under the comparison table (task
+ * jtk-20261129-03): Klook eSIM (20%), airport access and the Tokyo Subway Ticket (5%), a
+ * Tokyo day tour (6.5%). Existing tracking links only; the page's own aff_adid applies.
+ */
+export const wiseVsRevolutPayBeforeLand: KlookTripPrepItem[] = [
+  {
+    ...tripPrepProducts.esim,
+    why: "Both cards are run from an app — the Wise balance, the Revolut allowance screen and the card freeze button all need data from the arrivals gate.",
+  },
+  {
+    ...tripPrepProducts.naritaExpress,
+    why: "Landing at Narita: the first fare of the trip, paid on your card ahead of time instead of with yen from the airport ATM.",
+  },
+  {
+    ...tripPrepProducts.haruka,
+    why: "Landing at Kansai Airport: the JR train to Kyoto, Shin-Osaka and Tennoji, settled before you fly so more of the free ATM allowance is left for cash-only places.",
+  },
+  {
+    ...tripPrepProducts.subway,
+    why: "Unlimited Tokyo Metro and Toei rides for 24, 48 or 72 hours as one card payment, so on Revolut Standard there is one exchange to time rather than a run of fares.",
+  },
+  {
+    ...tripPrepProducts.fujiHakoneTour,
+    why: "A day tour is one of the larger single spends of a Tokyo trip; booked on a weekday, it stays clear of Revolut's weekend markup, and on Wise the terms are the same any day.",
+  },
+];
+
+/**
  * Shibuya Sky — added 25 Oct 2026, and the reason is the commission band. The
  * SHIBUYA SKY ticket itself is a 2% "special activity" on Klook, so the site's
  * most-read page had no route into any other band. This block sits after the

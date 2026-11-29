@@ -501,7 +501,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
             </p>
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
               Weighing it against Revolut? See our{" "}
-              <Link href="/guides/money/wise-vs-revolut-japan" style={{ fontWeight: 600 }}>Wise vs Revolut for Japan</Link>{" "}
+              <Link href="/guides/money/wise-vs-revolut-japan" style={{ fontWeight: 600 }}>Wise vs Revolut in Japan</Link>{" "}
               comparison.
             </p>
           </div>

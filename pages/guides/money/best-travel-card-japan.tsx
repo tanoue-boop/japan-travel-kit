@@ -519,7 +519,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             and{" "}
             <Link href="/guides/money/revolut-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Revolut in Japan</Link>{" "}
             guides (the Revolut one sets out the free ATM allowance on each plan), or{" "}
-            <Link href="/guides/money/wise-vs-revolut-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise vs Revolut for Japan</Link>{" "}
+            <Link href="/guides/money/wise-vs-revolut-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise vs Revolut in Japan</Link>{" "}
             for the two side by side. For the transit IC cards that pay train and bus fares (Suica, PASMO, ICOCA), see{" "}
             <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--red)", fontWeight: 600 }}>IC cards in Japan</Link>.
             How the card sits next to cash, ATMs and tax-free shopping is set out in our{" "}

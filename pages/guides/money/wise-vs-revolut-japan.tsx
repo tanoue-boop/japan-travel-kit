@@ -5,7 +5,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
-import { klookEsim, wiseVsRevolutTripPrep } from "../../../lib/klook-links";
+import { klookEsim, wiseVsRevolutTripPrep, wiseVsRevolutPayBeforeLand } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_PRICING_URL } from "../../../lib/wise-links";
@@ -33,8 +33,18 @@ const APPLE_TRANSIT_URL = "https://support.apple.com/en-us/120474";
  * Every revolut.com and help.revolut.com page answers an automated read with HTTP 403,
  * so Revolut's figures are from those pages' search-index entries on the same date, as
  * on the Revolut guide, and the page says so where they appear.
+ *
+ * Re-read 29 Nov 2026 (task jtk-20261129-03): wise.com/{gb,us,de,jp}/pricing/card-fees
+ * and wise.com/{gb,us}/pricing (unchanged: 250 GBP/USD/EUR or 25,000 JPY free, then
+ * 2.69% / 1.95 USD + 1.95% / ¥100 + 1.75%; conversion from 0.24% / 0.23%), Revolut's
+ * help-centre search-index entries (unchanged: £200 or 5 withdrawals then 2%, ¥25,000
+ * on a Japan account, ¥300,000 weekday exchange then 0.5%, 1% at weekends on Standard)
+ * and sevenbank.co.jp/intlcard/service.html (Visa and Mastercard 00:00–24:00, ¥100,000
+ * per withdrawal, ¥30,000 on the magnetic stripe, a currency choice at step 7).
  */
-const CHECKED = "5 November 2026";
+const CHECKED = "29 November 2026";
+const CHECKED_ISO = "2026-11-29";
+const SEVEN_BANK_SERVICE_URL = "https://www.sevenbank.co.jp/intlcard/service.html";
 
 const TITLE = "Wise vs Revolut Japan 2026: Which Card Wins?";
 const DESCRIPTION =
@@ -43,6 +53,11 @@ const DESCRIPTION =
 const ATM_OPERATOR_FEE = "Separate. Japan Post Bank says ¥220 may apply; Seven Bank publishes no amount.";
 
 const compareRows = [
+  {
+    feature: "Verdict for Japan",
+    wise: "Better for card payments and weekend spending: one rate and fee every day",
+    revolut: "Better for heavy ATM cash (2% above the allowance) and weekday exchange inside its limit",
+  },
   {
     feature: "Monthly fee",
     wise: "None",
@@ -118,35 +133,23 @@ const chooseRevolut = [
 const faqItems = [
   {
     q: "Is Wise or Revolut better for Japan?",
-    a: `Wise is the simpler pick for card payments and exchange: mid-market rate every day, a conversion fee from 0.24%, no monthly fee and no weekend surcharge listed. Revolut suits heavy cash users, because it charges 2% above the free ATM allowance against 2.69% on a UK or Eurozone Wise card and paid plans raise the allowance. Revolut Standard can also beat Wise on exchange if you convert Monday to Friday inside its monthly limit. Checked ${CHECKED}.`,
+    a: `Wise is the better pick for card payments and exchange: mid-market rate every day, a conversion fee from 0.24%, no monthly fee and no weekend surcharge listed. Revolut suits heavy cash users, because it charges 2% above the free ATM allowance against 2.69% on a UK or Eurozone Wise card and paid plans raise the allowance. Revolut Standard can also beat Wise on exchange if you convert Monday to Friday inside its monthly limit. Checked ${CHECKED}.`,
+  },
+  {
+    q: "Which card has lower ATM fees in Japan?",
+    a: `Wise for smaller monthly totals, Revolut for larger ones. On UK figures, Wise is free to 250 GBP a month, then 2.69% of the excess; Revolut Standard is free to £200 or 5 withdrawals, then 2%, and Premium (£400) or Metal (£800) raise that allowance. On a Japan-registered account both start at ¥25,000, with Wise at ¥100 + 1.75% of the excess and Revolut at 2%. A US Wise card pays 1.95 USD + 1.95% per withdrawal after 250 USD. Checked ${CHECKED}.`,
+  },
+  {
+    q: "Can I use Wise or Revolut at 7-Eleven ATMs?",
+    a: `Yes. Seven Bank, which runs the ATMs in 7-Eleven stores, accepts Visa and Mastercard cards issued abroad from 00:00 to 24:00, up to ¥100,000 per withdrawal (¥30,000 if the magnetic stripe is read). Seven Bank's own fee is separate from either card's free allowance. When the machine asks which currency to bill in, choosing yen leaves the conversion to Wise or Revolut. Checked ${CHECKED}.`,
   },
   {
     q: "Does Revolut really charge more on weekends?",
     a: `On Standard and Plus, yes. Revolut adds 1% on Standard and 0.5% on Plus to exchanges between 5pm Friday and 6pm Sunday US Eastern Time, which in Japan runs from Saturday morning to Monday morning. Premium, Metal and Ultra add nothing. Wise's pricing pages list no weekend fee. If you move money into yen on a weekday, weekend spending draws on that balance and no exchange takes place. Checked ${CHECKED}.`,
   },
   {
-    q: "Which is cheaper for ATM withdrawals in Japan?",
-    a: `It depends on how much you take out and where your account is registered. On UK figures, Wise is free to 250 GBP a month, then 2.69% of the excess; Revolut Standard is free to £200 or 5 withdrawals, then 2%. Wise is cheaper for smaller totals and Revolut for larger ones, and Premium (£400) or Metal (£800) raise Revolut's allowance further. On a Japan-registered account both start at ¥25,000, with Wise at ¥100 + 1.75% of the excess and Revolut at 2%. A US Wise card pays 1.95 USD + 1.95% per withdrawal after 250 USD. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Does Wise limit the number of free ATM withdrawals?",
-    a: `Wise's card-fee pages set the free allowance by amount, for example 250 GBP or 25,000 JPY a month, and list no withdrawal count. Revolut's UK Standard allowance does have one: £200 or 5 withdrawals, whichever comes first. Checked ${CHECKED}.`,
-  },
-  {
     q: "Do Japanese ATMs charge a fee on top of Wise or Revolut?",
     a: `They can, and neither card's free allowance covers it. Japan Post Bank says an ATM usage fee of ¥220 including tax per use may apply to certain cards issued abroad. Seven Bank says its fee differs by card brand and publishes no amount on its overseas-card page. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Can I use Wise or Revolut with Suica or Apple Pay in Japan?",
-    a: `Apple Pay, yes: Wise lists it for cards issued in the UK, US, Japan, Australia and several other countries, and Revolut lists Japan among its Apple Pay countries. Suica is less certain. Wise's Australian Suica guide says you can use Apple Pay to top up a digital Suica but warns not every card will work, and the sources checked show no Revolut statement either way. Apple does not name eligible cards, so keep yen cash for a station ticket machine. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Do I need both Wise and Revolut for Japan?",
-    a: "No, one is enough for most trips, but two cards from different providers give you a backup if one is declined or blocked, and let you use each one's free ATM allowance. Seven Bank ATMs in 7-Eleven list Visa and Mastercard, so try those first with either card.",
-  },
-  {
-    q: "Do I still need cash if I have Wise or Revolut?",
-    a: "Yes. Japan is still partly cash-based — many small restaurants, izakayas, temples, shrines, and market stalls accept cash only. Use your card for hotels, chain stores, and convenience stores, and keep ¥10,000–¥20,000 in cash for everywhere else. Withdraw yen from a 7-Eleven or Japan Post ATM on arrival.",
   },
 ];
 
@@ -254,15 +257,13 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
       <div className={styles.content}>
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
-          <strong>For card payments and exchange in Japan, Wise is the simpler pick:</strong> it converts at the
-          mid-market rate with a fee from 0.24% and lists no weekend surcharge, while Revolut Standard adds 1% at
-          weekends (though nothing extra Monday to Friday inside its monthly limit).{" "}
-          <strong>If you will take out a lot of cash, Revolut is cheaper:</strong> it charges 2% above the allowance
-          against Wise&apos;s 2.69%, and paid plans raise the limit. Free ATM withdrawals are{" "}
-          <strong>Wise 250 GBP, USD or EUR a month</strong> with no withdrawal count listed (¥25,000 on a Japan-issued
-          card), and <strong>Revolut £200 or 5 withdrawals on UK Standard, £400 on Premium and £800 on Metal</strong>{" "}
-          (¥25,000, ¥50,000 and ¥100,000 on a Japan account). On both, the Japanese ATM&apos;s own fee is separate.
-          Figures checked {CHECKED}.
+          <strong>Wise is the better card for paying in Japan:</strong> it converts at the mid-market rate with a fee
+          from 0.24% on every day of the week, while Revolut Standard adds 1% to exchanges at weekends.{" "}
+          <strong>Revolut is cheaper if you take out a lot of cash:</strong> Wise gives 250 GBP, USD or EUR of free
+          ATM withdrawals a month and then charges 2.69% (UK and Eurozone cards), while Revolut Standard gives £200 or
+          5 withdrawals and then charges 2%, with ¥25,000 free on either card when the account is registered in Japan.
+          On both, the Japanese ATM&apos;s own fee is separate; figures checked {CHECKED} on Wise&apos;s and
+          Revolut&apos;s own fee pages.
         </p>
 
         {/* Disclaimer */}
@@ -363,7 +364,23 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
             Its figures were read from those pages&apos; search-index entries on{" "}
             {CHECKED}, not from the live pages, so check them on Revolut&apos;s site. Plus adds 0.5% at weekends; Premium, Metal and Ultra add nothing.
           </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {CHECKED_ISO} ·{" "}
+            <a href="https://wise.com/gb/pricing/card-fees" target="_blank" rel="noopener noreferrer nofollow">wise.com/gb/pricing/card-fees</a> ·{" "}
+            <a href={REVOLUT_JP_PLANS_URL} target="_blank" rel="noopener noreferrer nofollow">revolut.com/en-JP/our-pricing-plans</a>
+          </p>
         </section>
+
+        {/* jtk-20261129-03: the Klook route under the comparison table — the site's most-clicked page
+            sent readers on to Wise and Revolut only. eSIM 20%, airport access and the subway ticket 5%,
+            a Tokyo day tour 6.5%. Wise and Revolut CTAs above and below are unchanged. */}
+        <KlookTripPrep
+          label="Pay before you land"
+          heading="What Can You Pay For on Either Card Before You Fly?"
+          intro="Whichever card wins for you, these are booked on Klook in your own currency before the trip, on a weekday if you are on Revolut Standard, so none of them uses your free ATM allowance or lands in Revolut's weekend window. Pick the airport line for the airport you land at:"
+          items={wiseVsRevolutPayBeforeLand}
+          headingLevel={3}
+        />
 
         {/* A29 (27 Nov 2026): the next step right under the answer — this page sent 0 affiliate_click
             in GA4 for 20–26 Nov. Cards per path in lib/next-step.ts. */}
@@ -372,7 +389,7 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
         {/* ATM table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ATMs</span>
-          <h2 className={styles.sectionTitle}>Which is cheaper for ATM withdrawals in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Which card has lower ATM fees in Japan?</h2>
           <p className={styles.bodyText}>
             Wise for smaller monthly totals on the free plans, Revolut for larger ones. On UK figures Wise gives you £50
             more free, but charges 2.69% above that against Revolut&apos;s 2%, and a paid Revolut plan moves the free limit
@@ -430,6 +447,32 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
             <a href={REVOLUT_JP_CASH_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ fontWeight: 600 }}>Japan</a>{" "}
             cash withdrawal pages, read from search-index entries. All on {CHECKED}. Accounts in other countries have their
             own schedules, and Wise changed its ATM structure on 1 May 2026, so older guides may quote different figures.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {CHECKED_ISO} ·{" "}
+            <a href="https://wise.com/gb/pricing/card-fees" target="_blank" rel="noopener noreferrer nofollow">wise.com/gb/pricing/card-fees</a> ·{" "}
+            <a href={REVOLUT_UK_CASH_URL} target="_blank" rel="noopener noreferrer nofollow">help.revolut.com cash withdrawal limits and fees</a>
+          </p>
+        </section>
+
+        {/* 7-Eleven ATMs */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>7-Eleven</span>
+          <h2 className={styles.sectionTitle}>Can I use Wise/Revolut at 7-Eleven ATMs?</h2>
+          <p className={styles.bodyText}>
+            Yes. Seven Bank, which runs the ATMs in 7-Eleven stores, accepts Visa and Mastercard cards issued abroad
+            from 00:00 to 24:00, so a Wise or Revolut card on either network works there.
+          </p>
+          <p className={styles.bodyText}>
+            A card issued abroad can take out up to ¥100,000 per withdrawal at a Seven Bank ATM, or ¥30,000 if the
+            magnetic stripe is read instead of the chip. During the withdrawal the machine asks which currency to bill
+            in: your home currency, fixed at the ATM, or yen, converted later by your card. Choosing yen leaves the
+            conversion to Wise or Revolut, inside the terms in the tables above. Seven Bank&apos;s own fee is separate from
+            either card&apos;s free allowance and differs by card brand; it is shown on screen before you confirm.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {CHECKED_ISO} ·{" "}
+            <a href={SEVEN_BANK_SERVICE_URL} target="_blank" rel="noopener noreferrer nofollow">sevenbank.co.jp/intlcard/service.html</a>
           </p>
         </section>
 
