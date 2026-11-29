@@ -756,6 +756,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินนิวชิโตเสะ ไปซัปโปโร 2026",
     thLabel: "สนามบินนิวชิโตเสะ ไปซัปโปโร",
   },
+  // Added 2026-11-29 (task jtk-20261129-TR01): Hiroshima Peace Memorial tours (Klook: two
+  // Peace Memorial Museum admissions on the morning of 29 Nov). Titles lead with the park's name
+  // as each market searches it: 히로시마 평화기념공원 (gltjp.com/ko, japan.travel/ko),
+  // 廣島和平紀念公園 / 广岛和平纪念公园 (Taiwan / Hong Kong and Simplified results) and
+  // สวนอนุสรณ์สันติภาพฮิโรชิม่า (ana.co.jp/th).
+  {
+    en: "/guides/attractions/hiroshima-peace-memorial-tours",
+    zhTw: "/zh-tw/guides/attractions/hiroshima-peace-memorial-tours",
+    zhTitle: "廣島和平紀念公園導覽與一日遊 2026：資料館門票 ¥200",
+    zhLabel: "廣島和平紀念公園導覽",
+    zhCn: "/zh-cn/guides/attractions/hiroshima-peace-memorial-tours",
+    zhCnTitle: "广岛和平纪念公园导览 2026：和平纪念资料馆门票 ¥200",
+    zhCnLabel: "广岛和平纪念公园导览",
+    ko: "/ko/guides/attractions/hiroshima-peace-memorial-tours",
+    koTitle: "히로시마 평화기념공원 투어 2026: 입장료 ¥200",
+    koLabel: "히로시마 평화기념공원 투어",
+    th: "/th/guides/attractions/hiroshima-peace-memorial-tours",
+    thTitle: "ทัวร์สวนอนุสรณ์สันติภาพฮิโรชิม่า 2026: ¥200",
+    thLabel: "ทัวร์สวนอนุสรณ์สันติภาพฮิโรชิม่า",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

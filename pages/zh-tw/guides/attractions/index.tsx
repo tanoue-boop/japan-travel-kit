@@ -79,6 +79,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/osaka-castle-tickets",
       "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets",
       "/zh-tw/guides/attractions/fuji-q-highland-tickets",
+      "/zh-tw/guides/attractions/hiroshima-peace-memorial-tours",
     ],
   },
   {
@@ -129,6 +130,8 @@ const groups: ZhHubGroup[] = [
 
 /** Short Chinese blurb per page — one line on what it answers. */
 const BLURBS: Record<string, string> = {
+  "/zh-tw/guides/attractions/hiroshima-peace-memorial-tours":
+    "廣島和平紀念公園導覽：和平紀念資料館成人 ¥200、高中生 ¥100、國中生以下免費，7:30 開館，只有 7:30–8:30 與傍晚時段需事先線上購票；公園與原爆圓頂館免費。Klook 導覽行程 2–5 小時，以及導覽與自行參觀的比較、帶孩子參觀與宮島一日遊。",
   "/zh-tw/guides/attractions/fuji-q-highland-tickets":
     "富士急樂園門票：免費入園，一日券成人依日期 ¥6,000–7,900、國高中生 ¥5,500–7,400、國小學生 ¥4,400–5,100，大型雲霄飛車每次 ¥2,000，搭 4 項以上買一日券較划算。另有新宿出發含來回巴士的 Super Toku-Q Pack（成人 ¥11,100）、優先券與 12 月的營業時間。",
   "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets":

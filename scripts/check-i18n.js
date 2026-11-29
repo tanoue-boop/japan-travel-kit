@@ -294,6 +294,14 @@ const SEARCH_TERMS = {
     ko: "신치토세 공항 삿포로 가는 법",
     th: "สนามบินนิวชิโตเสะ ไปซัปโปโร",
   },
+  // Added 2026-11-29 (TR01): the park's name as Korean, Taiwan / Hong Kong, Simplified Chinese
+  // and Thai results write it.
+  "/guides/attractions/hiroshima-peace-memorial-tours": {
+    "zh-tw": "廣島和平紀念公園",
+    "zh-cn": "广岛和平纪念公园",
+    ko: "히로시마 평화기념공원 투어",
+    th: "สวนอนุสรณ์สันติภาพฮิโรชิม่า",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

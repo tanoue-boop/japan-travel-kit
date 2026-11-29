@@ -78,6 +78,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/osaka-castle-tickets",
       "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets",
       "/zh-cn/guides/attractions/fuji-q-highland-tickets",
+      "/zh-cn/guides/attractions/hiroshima-peace-memorial-tours",
     ],
   },
   {
@@ -128,6 +129,8 @@ const groups: CnHubGroup[] = [
 
 /** Short Chinese blurb per page — one line on what it answers. */
 const BLURBS: Record<string, string> = {
+  "/zh-cn/guides/attractions/hiroshima-peace-memorial-tours":
+    "广岛和平纪念公园导览：和平纪念资料馆成人 ¥200、高中生 ¥100、初中生及以下免费，7:30 开馆，只有 7:30–8:30 和傍晚时段需要提前在线购票；公园和原爆圆顶馆免费。Klook 导览团 2–5 小时，以及导览团与自行参观的比较、带孩子参观与宫岛一日游。",
   "/zh-cn/guides/attractions/fuji-q-highland-tickets":
     "富士急乐园门票：免费入园，一日通票成人按日期 ¥6,000–7,900、初高中生 ¥5,500–7,400、小学生 ¥4,400–5,100，大型过山车每次 ¥2,000，玩 4 项以上买一日通票更划算。另有新宿出发含往返巴士的 Super Toku-Q Pack（成人 ¥11,100）、优先券与 12 月的营业时间。",
   "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets":
