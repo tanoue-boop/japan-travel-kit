@@ -1147,7 +1147,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Set Up an eSIM in Japan (Step-by-Step)</p>
+                <p className={styles.relatedTitle}>How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

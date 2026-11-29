@@ -173,8 +173,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/how-to-set-up-esim-japan",
     badge: "Guide",
-    title: "How to Set Up an eSIM in Japan (Step-by-Step)",
-    desc: "Install your Japan eSIM before you fly and have 4G the moment you land. Step-by-step for iPhone, Android, iPad and Android tablets — plus a full troubleshooting section.",
+    title: "How to Get an eSIM for Japan: Buy, Install & Activate in 5 Steps",
+    desc: "Buy it online before you fly, install it from the QR code on Wi-Fi, then turn on data roaming for it when you land. iPhone and Android side by side, plus roaming and APN fixes.",
     group: "setup",
     city: "other",
   },

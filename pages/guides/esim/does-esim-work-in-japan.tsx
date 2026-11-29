@@ -971,9 +971,9 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             number keeps ringing throughout. Apple supports one physical SIM plus one eSIM from
             iPhone XS onwards and two eSIMs from iPhone 13 onwards; Google lists eSIM on every
             Pixel from Pixel 4 and two eSIMs at once from Pixel 7 (checked {BANDS_CHECKED}).
-            Step-by-step screens for both platforms are in{" "}
+            Buying, installing and switching it on, in 5 steps for both platforms, is in{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how to set up an eSIM in Japan
+              how to get an eSIM for Japan
             </Link>.
           </p>
 
@@ -1207,7 +1207,7 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Set Up an eSIM in Japan (Step-by-Step)</p>
+                <p className={styles.relatedTitle}>How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

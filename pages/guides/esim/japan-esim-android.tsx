@@ -398,10 +398,11 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Sony Xperia, Motorola and most other Android makers follow the Pixel path with the
-            same labels. OnePlus puts it under Settings → Mobile network instead. Full
-            walkthroughs for every device, including tablets and iOS, are in{" "}
+            same labels. OnePlus puts it under Settings → Mobile network instead. These are the
+            Android screens in detail; the whole flow in 5 steps — buy, install, switch on with data
+            roaming — is in{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how to set up an eSIM in Japan
+              how to get an eSIM for Japan
             </Link>
             . On an iPhone instead, the screens and the plans that install from an iOS app are in{" "}
             <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>
@@ -548,7 +549,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
               Japan eSIM on iPhone (2026): Setup Steps &amp; Best eSIM
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/how-to-set-up-esim-japan">
-              How to Set Up an eSIM in Japan (Step-by-Step)
+              How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/sakura-mobile-review">
               Sakura Mobile Review 2026: Prices, Plans &amp; Is It Worth It?

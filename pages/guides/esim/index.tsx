@@ -382,8 +382,9 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
               <span className={styles.sectionLabel}>4 steps</span>
               <h2 className={styles.sectionTitle}>How do I get an eSIM in Japan?</h2>
               <p className={styles.bodyText}>
-                {faqItems[0].a} The full walkthrough, screen by screen, is in{" "}
-                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM in Japan</Link>.
+                Buy it online, install it from the QR code on Wi-Fi and switch it on with data roaming when you land.
+                Each step for iPhone and Android, with the times and the mistakes to avoid, is in{" "}
+                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM for Japan: buy, install &amp; activate in 5 steps</Link>.
               </p>
               <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
                 <div className={styles.tableScroll}>

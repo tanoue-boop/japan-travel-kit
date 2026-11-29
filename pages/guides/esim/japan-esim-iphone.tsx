@@ -515,10 +515,10 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
             Install it at home on Wi-Fi, do nothing on the plane, and switch Cellular Data to the
             Japan line after you land, with Data Roaming on for that line only. The table gives
             the iOS screen names in order, as Apple Support words them (checked {STEPS_CHECKED}).
-            These are the iPhone-only steps; for the setup on any phone and what to do when it
-            fails, use{" "}
+            These are the iPhone screens in detail; for the whole flow on any phone — buy, install,
+            switch on with data roaming — and what to do when it fails, use{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how to set up an eSIM in Japan (any phone)
+              how to get an eSIM for Japan
             </Link>
             , and on a Pixel or Galaxy the{" "}
             <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
@@ -1176,7 +1176,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Set Up an eSIM in Japan (Step-by-Step)</p>
+                <p className={styles.relatedTitle}>How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -1539,7 +1539,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           </p>
           <p className={styles.bodyText}>
             Counters close in the evening and an eSIM bought at home has no opening hours, so the quicker route is
-            to install one of the six above over your own WiFi before the flight and switch it on when you land.
+            to install one of the six above over your own WiFi before the flight and switch it on when you land;
+            the 5 steps are in{" "}
+            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM for Japan</Link>.
             Terminal-by-terminal counters and hours are in{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>Japan airport SIM cards and eSIM</Link>.
           </p>
@@ -1949,7 +1951,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Set Up an eSIM in Japan (Step-by-Step)</p>
+                <p className={styles.relatedTitle}>How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

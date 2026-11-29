@@ -7,43 +7,90 @@ import { esimProviders, priceFromLabel, unlimitedFromLabel, type EsimProviderId 
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import BookingEsimCard from "../../../components/BookingEsimCard";
 
 // Prices and affiliate links come from data/esim-prices.json (refreshed daily).
 const link = (id: EsimProviderId) => esimProviders.find((p) => p.id === id)?.affiliateUrl ?? "#";
 
 // One string each, so the built <title>, og/twitter tags and Article headline cannot drift apart.
-const TITLE = "How to Set Up an eSIM for Japan 2026: iPhone & Android Steps";
-const H1 = "How to Set Up an eSIM for Japan: iPhone & Android Steps";
+// 29 Nov 2026 (jtk-20261129-I01): rebuilt as the page for "how to get an eSIM for/in Japan" (the
+// buy → install → switch-on flow, 5 steps). Screen-by-screen detail lives on japan-esim-iphone and
+// japan-esim-android; the /guides/esim hub keeps prices and the airport-vs-pre-buy choice.
+// Title is 60 characters with no site-name suffix; the H1 carries the full step wording.
+const TITLE = "How to Get an eSIM for Japan: Buy, Install & Activate (2026)";
+const H1 = "How to Get an eSIM for Japan (2026): Buy, Install & Activate in 5 Steps";
 const DESCRIPTION =
-  "How to set up an eSIM for Japan in 4 steps on iPhone or Android: install it on Wi-Fi before you fly, switch it on when you land. Fixes and a Simbye deal.";
+  "How to get an eSIM for Japan in 5 steps: buy it online before you fly, install it from the QR code on Wi-Fi, then turn on data roaming for it as you land.";
 
-/** iPhone vs Pixel setup, from Apple and Google support pages read on SETUP_CHECKED. First row is the answer. */
-const SETUP_CHECKED = "2026-11-17";
+/**
+ * The 5 steps, from Apple's and Google's support pages and Simbye's install guide, all read on
+ * SETUP_CHECKED. The first row is the answer. Times are the ones Simbye's guide gives.
+ */
+const SETUP_CHECKED = "2026-11-29";
 const setupRows = [
   {
     step: "The answer",
-    iphone: "Install at home on Wi-Fi before you fly; turn the line on and choose it for data when you land",
-    android: "Same: install before you fly, then set it as the mobile data SIM in Japan",
+    iphone: "Buy online before you fly → install from the QR code on Wi-Fi → when you land, turn the line on with Data Roaming on",
+    android: "Same three moves: buy, install on Wi-Fi, then switch the eSIM on with Roaming on after landing",
+    time: "About 2 minutes at home, about 30 seconds after landing",
   },
   {
-    step: "Which phones",
-    iphone: "iPhone XS, XS Max, XR or later",
-    android: "Pixel 3a or later can run a SIM card and an eSIM together; 2 eSIMs at once on Pixel 7 or later if the carrier allows",
+    step: "1. Check your phone, then buy",
+    iphone: "iPhone XS, XS Max, XR or later; Settings → General → About shows “No SIM Restrictions” next to Carrier Lock. Buy a Japan eSIM online",
+    android: "Pixel 3a or later runs a SIM card and an eSIM together; ask your home carrier if the phone is locked. Buy a Japan eSIM online",
+    time: "Any day before you fly",
   },
   {
-    step: "Check it is unlocked",
-    iphone: "Settings → General → About: Carrier Lock shows “No SIM Restrictions”",
-    android: "Ask your home carrier whether eSIM and dual SIM work on your phone",
+    step: "2. Install it on Wi-Fi",
+    iphone: "Camera app → scan the QR code → tap Cellular Plan Detected → Continue → Add Cellular Plan (or tap the provider's link on iOS 17.4 or later)",
+    android: "Settings → Network & internet → SIMs → Add SIM → Set up an eSIM, then follow the provider's steps",
+    time: "About 2 minutes, on Wi-Fi",
   },
   {
-    step: "Add the eSIM",
-    iphone: "Scan the QR code with the Camera app → tap Cellular Plan Detected → Continue → Add Cellular Plan",
-    android: "Settings → Network & internet → SIMs → Add SIM → Set up an eSIM",
+    step: "3. Label it and leave it off",
+    iphone: "Name the line “Japan” or “Travel”. “No Service” at home is normal: the eSIM only connects in Japan",
+    android: "Same: leave the new eSIM switched off until you land",
+    time: "—",
   },
   {
-    step: "In Japan: use it for data",
-    iphone: "Settings → Cellular → Cellular Data → pick the Japan line",
-    android: "Settings → Network & internet → SIMs → Mobile data → pick the Japan SIM",
+    step: "4. Land: turn the line on",
+    iphone: "Tap Turn On Travel eSIM if the notification appears, or Settings → Cellular → the Japan line → Turn On This Line",
+    android: "Settings → Network & internet → SIMs → the Japan eSIM → turn on Use SIM",
+    time: "After landing",
+  },
+  {
+    step: "5. Data Roaming on, data line set",
+    iphone: "Turn on Data Roaming for the Japan line only; Settings → Cellular → Cellular Data → the Japan line",
+    android: "Turn on Mobile data and Roaming for the Japan eSIM and pick it under Mobile data",
+    time: "About 30 seconds",
+  },
+];
+
+/** Mistakes after landing, from Simbye's install guide and Apple's travel eSIM page (SETUP_CHECKED). First row is the most common one. */
+const mistakeRows = [
+  {
+    mistake: "Data Roaming left off on the Japan eSIM line",
+    fix: "Turn Data Roaming on for that line only. Your phone counts the Japanese network a travel eSIM joins as roaming; Simbye says this costs nothing extra on its prepaid plans",
+  },
+  {
+    mistake: "The Japan line is installed but not turned on",
+    fix: "iPhone: Settings → Cellular → the line → Turn On This Line. Android: SIMs → the eSIM → Use SIM",
+  },
+  {
+    mistake: "Data still goes through the home SIM",
+    fix: "Pick the Japan line under Cellular Data (iPhone) or Mobile data (Android), and turn Allow Cellular Data Switching off",
+  },
+  {
+    mistake: "Data roaming left on for the home SIM",
+    fix: "Turn it off on the home line: Apple warns you might still incur roaming fees from your home eSIM",
+  },
+  {
+    mistake: "Testing it before you leave home",
+    fix: "The eSIM only connects in Japan, so “No Service” at home is expected. Install at home, switch on after landing",
+  },
+  {
+    mistake: "Data works but is slow or will not start (APN)",
+    fix: "Most Japan eSIMs set the APN by themselves; if not, enter the APN from your provider's setup guide (Sakura Mobile: plus.4g)",
   },
 ];
 
@@ -52,33 +99,6 @@ const beforeYouStart = [
   "Unlocked phone (not carrier-locked)",
   "WiFi connection",
   "QR code from your eSIM provider",
-];
-
-const androidSteps = [
-  {
-    title: "Go to Settings → Network & Internet",
-    desc: "Open Settings and tap 'Network & Internet'. On Samsung devices this may be listed as 'Connections'.",
-  },
-  {
-    title: "Tap \"SIMs\" or \"Mobile Network\"",
-    desc: "Find the SIM or Mobile Network section. The exact label varies by manufacturer and Android version.",
-  },
-  {
-    title: "Tap \"Add eSIM\" or \"Download a SIM\"",
-    desc: "Look for an option to add or download a new SIM. On Google Pixel it reads 'Download a SIM'; on Samsung it reads 'Add mobile plan'.",
-  },
-  {
-    title: "Scan the QR code",
-    desc: "Select 'Scan QR code' and point your camera at the QR code from your provider. Confirm the details when prompted.",
-  },
-  {
-    title: "Label it \"Japan eSIM\"",
-    desc: "Name the new profile 'Japan eSIM' so it's easy to identify when switching between plans.",
-  },
-  {
-    title: "Keep it OFF until you land",
-    desc: "Toggle the Japan eSIM plan off for now. Switch it on after landing to start your data plan from day one.",
-  },
 ];
 
 const iphoneModels = [
@@ -117,21 +137,6 @@ const androidTabletModels = [
   { model: "Galaxy Tab S6 and earlier",              esim: "✗ No" },
 ];
 
-const samsungSteps = [
-  { title: "Go to Settings → Connections → SIM Manager", desc: "On Samsung Galaxy phones and tablets, eSIM settings live under Connections, then SIM Manager. The exact path may vary slightly between One UI versions." },
-  { title: "Tap 'Add mobile plan' or 'Add eSIM'", desc: "Select the option to add a new eSIM profile. Your device will prompt you to scan a QR code." },
-  { title: "Scan the QR code", desc: "Select 'Scan QR code' and scan the code provided by your eSIM provider. Hold your camera up to the QR code on another device or printout." },
-  { title: "Confirm the plan", desc: "Review the plan details and confirm the download. This takes 1–2 minutes." },
-  { title: "Switch to the eSIM in Japan", desc: "Keep the profile off until you land. Then open SIM Manager and toggle to your Japan eSIM profile." },
-];
-
-const pixelSteps = [
-  { title: "Go to Settings → Network & internet → SIMs", desc: "On Google Pixel phones and the Pixel Tablet, eSIM settings are found under Network & internet in the main Settings menu." },
-  { title: "Tap '+' or 'Add eSIM'", desc: "Select 'Add eSIM' or 'Download a SIM instead?' at the top of the SIMs screen." },
-  { title: "Scan your QR code", desc: "Point the camera at your eSIM provider's QR code and wait for the download to complete. The profile installs automatically." },
-  { title: "Activate on arrival", desc: "In Japan, go to Settings → SIMs and activate your Japan eSIM profile. You should see network bars within a few seconds." },
-];
-
 const ipadSteps = [
   {
     title: "Go to Settings → Cellular",
@@ -168,14 +173,6 @@ const dualSimTips = [
     title: "Turn off data roaming on your home SIM",
     desc: "To be safe, go to Settings → Cellular → [Your Home SIM] and turn off \"Data Roaming\". This prevents accidental roaming charges if your home SIM tries to connect.",
   },
-];
-
-const causeRows = [
-  { problem: "No signal at all", cause: "eSIM not activated" },
-  { problem: "Signal but no data", cause: "Wrong data line selected" },
-  { problem: "Slow speeds", cause: "APN settings wrong" },
-  { problem: "eSIM disappeared", cause: "Phone restarted, needs re-enabling" },
-  { problem: '"No service" message', cause: "Carrier-locked phone" },
 ];
 
 const apnRows = [
@@ -253,80 +250,28 @@ const esimRecommend = [
   { label: "Long stay",      name: "Sakura Mobile", detail: `From ${priceFromLabel("sakura")}`,          href: link("sakura") },
 ];
 
-// The first five match the searches that reach this page and are the ones sent as FAQPage
-// structured data (Apple and Google support pages, checked 17 Nov 2026).
+// Five questions, all sent as FAQPage structured data. Apple and Google support pages and
+// Simbye's install guide, checked 29 Nov 2026; airport listings as read for japan-airport-sim-cards.
 const faqItems = [
   {
-    q: "How do I set up an eSIM for Japan on iPhone?",
-    a: "On iPhone XS or later, connect to Wi-Fi, open the Camera app and scan the QR code from your eSIM provider, tap the Cellular Plan Detected notification, then tap Continue and Add Cellular Plan. With no QR code, go to Settings → Cellular → Add Cellular Plan → Enter Details Manually, or tap the provider's link on iOS 17.4 or later. Name the line \"Japan\" and, after landing, choose it under Settings → Cellular → Cellular Data (Apple Support, checked 17 Nov 2026).",
+    q: "How do I get an eSIM for Japan?",
+    a: "Buy a Japan eSIM online before you fly, install it from the QR code on Wi-Fi at home, and when you land turn the line on and switch on Data Roaming for that line only. Simbye's install guide puts the install at about 2 minutes and the switch-on at about 30 seconds. The phone must take an eSIM (iPhone XS or later; Pixel 3a or later for a SIM card plus an eSIM) and be carrier-unlocked (Apple, Google and Simbye, checked 29 Nov 2026).",
+  },
+  {
+    q: "Should I buy my Japan eSIM before I fly or at the airport?",
+    a: "Before you fly. The Narita, Haneda and Kansai airport listings cover physical SIM cards and pocket Wi-Fi rentals rather than eSIMs, and counters keep opening hours; an eSIM bought online has none. If you land without one, you can still buy a travel eSIM online and install it over airport Wi-Fi (airport listings checked 20 Nov 2026).",
+  },
+  {
+    q: "Do I need to turn on data roaming for a Japan eSIM?",
+    a: "Yes, on the Japan eSIM line only. Your phone counts the Japanese network a travel eSIM joins as roaming, so with Data Roaming off it shows signal but no internet; Simbye says turning it on costs nothing extra on its prepaid plans. Leave data roaming off on your home SIM: Apple warns you might still incur roaming fees from your home eSIM.",
   },
   {
     q: "When should I install my Japan eSIM — before I fly or after I land?",
-    a: "Install it before you fly, at home on Wi-Fi: Apple requires a Wi-Fi network or hotspot to activate an eSIM. Keep the line off, then turn it on and make it your data line when you land. On iOS 26 and later, a Turn On Travel eSIM notification can appear on arrival to do this for you. Check your provider's validity rule first: a few plans start counting days when you install, not when you arrive.",
+    a: "Install it before you fly, at home on Wi-Fi: Apple requires a Wi-Fi network or hotspot to activate an eSIM. Keep the line off, then turn it on and make it your data line when you land. Check your provider's validity rule first: a few plans start counting days when you install, not when you arrive.",
   },
   {
-    q: "How long does it take to set up an eSIM for Japan?",
-    a: "A few minutes at home: 4 steps — check the phone is unlocked, scan the QR code on Wi-Fi, keep the line off, and switch it on for data when you land. The arrival step is one switch in Settings → Cellular → Cellular Data (iPhone) or Settings → Network & internet → SIMs → Mobile data (Pixel).",
-  },
-  {
-    q: "How do I set up an eSIM for Japan on Android?",
-    a: "On a Google Pixel, open Settings → Network & internet → SIMs → Add SIM → Set up an eSIM and follow the provider's instructions; in Japan, set it under SIMs → Mobile data. Pixel 3a and later can run a SIM card and an eSIM together, and Pixel 7 and later can run 2 eSIMs if the carrier allows (Google Pixel Help, checked 17 Nov 2026). Other brands, Samsung included, name the menus differently; their steps are on this page.",
-  },
-  {
-    q: "Does my iPhone support eSIM for Japan?",
-    a: "Apple lists iPhone XS, iPhone XS Max, iPhone XR and later. The iPhone must also be carrier-unlocked: go to Settings → General → About, and \"No SIM Restrictions\" next to Carrier Lock means it is. iPhones sold in mainland China are the exception — there Apple lists only iPhone 18 Pro, iPhone 18 Pro Max, iPhone Duo, iPhone 17e and iPhone Air as supporting eSIM (Apple Support, checked 17 Nov 2026).",
-  },
-  {
-    q: "Will setting up eSIM delete my current SIM?",
-    a: "No. Installing a Japan eSIM adds a second profile alongside your existing SIM. Your home SIM and number remain completely intact. You can switch between them at any time in Settings.",
-  },
-  {
-    q: "Can I use two eSIMs at once?",
-    a: "Yes, on supported models. Apple says supported iPhone models can have two eSIMs active at the same time — one for your home number and one for Japan — and an iPhone with a SIM tray can use a physical SIM and an eSIM together. Google lists Pixel 7 and later for 2 eSIM profiles at once, if the carrier allows it (both checked 17 Nov 2026).",
-  },
-  {
-    q: "What if my QR code expires?",
-    a: "Some providers set a deadline for installing an unused eSIM; the plan's terms say how long. If yours runs out before you travel, contact the provider and ask for a new QR code or activation code.",
-  },
-  {
-    q: "Can I use eSIM on a carrier-locked phone?",
-    a: "Usually no. Carrier-locked phones typically block eSIM from other providers. You'll need to contact your carrier to unlock your phone before using a Japan eSIM. Most carriers will unlock your phone if your contract is paid up or if you've owned the device for a set period. iPhone 14 and later models sold in the US are eSIM-only and SIM-unlocked by default.",
-  },
-  {
-    q: "How do I switch between SIMs on iPhone?",
-    a: "Go to Settings → Cellular → Cellular Data, then select which SIM to use for data. For calls, go to Settings → Cellular → Default Voice Line. On iPhone 13 and later, you can also manage dual SIM settings directly from the Cellular screen. You can switch at any time — no restart needed.",
-  },
-  {
-    q: "Will my APN settings configure automatically on Android?",
-    a: "In most cases, yes. When you activate your Japan eSIM on Android, the correct APN settings are pushed automatically by the network. If data doesn't work after activation, check the manual APN settings provided by your eSIM provider — Sakura Mobile, for example, uses 'plus.4g'.",
-  },
-  {
-    q: "Can I use eSIM on my iPad in Japan?",
-    a: "Yes — but only on cellular-capable iPad models. iPad Pro (3rd generation and later, 2018+), iPad Air (3rd gen+, 2019+), iPad mini (5th gen+, 2019+), and iPad (7th gen+, 2019+) all support eSIM when purchased in the cellular configuration. Wi-Fi-only iPads have no cellular hardware and cannot use an eSIM regardless of model or software version.",
-  },
-  {
-    q: "How do I check if my Android tablet supports eSIM?",
-    a: "Go to Settings on your tablet. On Samsung Galaxy Tab, navigate to Connections → SIM Manager — if you see an 'Add eSIM' or 'Add mobile plan' option, your device supports eSIM. On Google Pixel Tablet, go to Settings → Network & Internet → SIMs. If 'Add eSIM' or 'Download a SIM instead' appears, the device is eSIM-compatible. The Galaxy Tab S8 and S9 series support eSIM; Tab S7 LTE, Tab S6 and earlier generally do not.",
-  },
-  {
-    q: "Can I share my phone's eSIM with my tablet?",
-    a: "Not directly — each device needs its own eSIM profile and profiles cannot be transferred between devices. However, you can use your phone as a Personal Hotspot (tethering) to share its data connection with your tablet over Wi-Fi or Bluetooth. This works with any Japan eSIM. The downside is that it uses your phone's battery and data allowance. If you're using both devices heavily, two separate eSIM plans may be more practical.",
-  },
-  {
-    q: "Why is my Japan eSIM not connecting?",
-    a: "The most common reasons are: (1) the eSIM is installed but not activated — open your provider's app and check the plan status; (2) your phone is still trying to use your home SIM for data — go to Settings → Cellular and switch the data line to your Japan eSIM; (3) your APN settings are wrong — most major providers auto-configure APN, but Sakura Mobile requires manual entry of 'plus.4g'; (4) your phone is carrier-locked — check with your home carrier if you're unsure.",
-  },
-  {
-    q: "Why does my eSIM show signal but no data?",
-    a: "Signal bars but no data is almost always a data line configuration issue. Your phone has registered on the network (hence signal) but is still routing data through your home SIM instead of the Japan eSIM. Fix: go to Settings → Cellular (iPhone) or Settings → Network & Internet → SIMs (Android) and manually set your Japan eSIM as the active data line. On iPhone, also check that 'Allow Cellular Data Switching' is enabled.",
-  },
-  {
-    q: "Can I get a refund if my eSIM doesn't work?",
-    a: "Refund policies vary by provider. Airalo offers refunds for unused plans if the eSIM never connected — contact their 24/7 live chat. Holafly similarly offers refunds for non-functional eSIMs. eSIM Go handles refund requests via email. Always try the troubleshooting steps first, as most issues are configuration problems rather than faulty eSIMs. If support confirms the eSIM is defective, providers will typically refund or replace.",
-  },
-  {
-    q: "What should I do if my eSIM stops working mid-trip?",
-    a: "First, try the quick fix checklist: toggle airplane mode, restart your phone, and verify the data line is set correctly. If that doesn't work, check your data balance in the provider's app — you may have run out. If you still have data and the connection is dead, contact your provider's support immediately. Airalo's 24/7 live chat is the fastest option. If you need internet urgently, most convenience stores (7-Eleven, FamilyMart, Lawson) offer free WiFi as a temporary solution.",
+    q: "Does my phone support an eSIM for Japan?",
+    a: "Apple lists iPhone XS, iPhone XS Max, iPhone XR and later, and Google says Pixel 3a and later can use a SIM card and an eSIM together (2 eSIMs at once on Pixel 7 and later if the carrier allows). The phone must also be carrier-unlocked: on iPhone, Settings → General → About shows \"No SIM Restrictions\" next to Carrier Lock (checked 29 Nov 2026).",
   },
 ];
 
@@ -353,8 +298,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              // Visible FAQ keeps every question; the structured data carries the five that match searches.
-              mainEntity: faqItems.slice(0, 5).map((item) => ({
+              mainEntity: faqItems.map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -389,7 +333,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>How to Set Up eSIM in Japan</span>
+          <span className={styles.breadCurrent}>How to Get an eSIM for Japan</span>
         </div>
       </div>
 
@@ -403,10 +347,10 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             {H1}
           </h1>
           <p className={styles.heroSubtitle}>
-            Four steps and a few minutes on Wi-Fi. Install it before you fly, switch it on when your plane lands.
+            Buy it before you fly, install it from the QR code on Wi-Fi, switch it on with data roaming when you land.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "iPhone, Android & Tablets", "Troubleshooting Included"].map((t) => (
+            {[`Updated ${updated.label}`, "iPhone & Android", "Roaming & APN fixes"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -419,14 +363,24 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
 
         <EsimPageAnswer route="/guides/esim/how-to-set-up-esim-japan" />
 
-        {/* Q: How do you set up an eSIM for Japan on iPhone and Android? */}
+        {/* First body paragraph: the answer with its numbers, before the step table. */}
+        <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
+          <p className={styles.bodyText}>
+            To <strong>get an eSIM for Japan</strong>, buy one online before you fly, install it from the QR code on
+            Wi-Fi at home, and when you land turn the line on and switch on Data Roaming for that line only.
+            Simbye&apos;s install guide puts the install at about 2 minutes and the switch-on after landing at about
+            30 seconds. Your phone needs to be an eSIM model (iPhone XS or later; Pixel 3a or later) and
+            carrier-unlocked, and the 5 steps below are the same on iPhone and Android.
+          </p>
+        </section>
+
+        {/* Q: How do you get an eSIM for Japan? — 5 steps, iPhone and Android side by side */}
         <section className={styles.comparisonSection} id="setup-at-a-glance">
-          <span className={styles.sectionLabel}>iPhone vs Android</span>
-          <h2 className={styles.sectionTitle}>How Do You Set Up an eSIM for Japan on iPhone and Android?</h2>
+          <span className={styles.sectionLabel}>5 steps</span>
+          <h2 className={styles.sectionTitle}>How Do You Get an eSIM for Japan in 5 Steps?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The same way on both: add the eSIM at home while you are on Wi-Fi, then make it the data line
-            after landing. Apple requires a Wi-Fi network or hotspot to activate an eSIM, so do not leave the
-            install for the arrivals hall.
+            Do steps 1–3 at home and steps 4–5 after landing. Apple requires a Wi-Fi network or hotspot to activate
+            an eSIM, so the install belongs on your home Wi-Fi, not in the arrivals hall.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -436,6 +390,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
                     <th>Step</th>
                     <th>iPhone</th>
                     <th>Android (Google Pixel)</th>
+                    <th>Time</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -444,6 +399,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
                       <td className={styles.tdProvider}>{r.step}</td>
                       <td>{r.iphone}</td>
                       <td>{r.android}</td>
+                      <td>{r.time}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -454,8 +410,36 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             Last checked: {SETUP_CHECKED} —{" "}
             <a href="https://support.apple.com/en-us/118669" target="_blank" rel="noopener noreferrer">Apple: Set up eSIM on iPhone</a>,{" "}
             <a href="https://support.apple.com/en-us/118227" target="_blank" rel="noopener noreferrer">Apple: Use eSIM while traveling internationally</a>,{" "}
-            <a href="https://support.google.com/pixelphone/answer/9449293" target="_blank" rel="noopener noreferrer">Google: Use dual SIMs on Pixel</a>.
-            Samsung and other Android brands name the menus differently; their steps are further down.
+            <a href="https://support.google.com/pixelphone/answer/9449293" target="_blank" rel="noopener noreferrer">Google: Use dual SIMs on Pixel</a>,{" "}
+            <a href="https://simbye.com/pages/how-it-works" target="_blank" rel="noopener noreferrer">Simbye: Install your eSIM</a> (times).
+            The iPhone screens one by one are in{" "}
+            <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>the Japan eSIM on iPhone setup guide</Link>;
+            Galaxy and Pixel menus are in{" "}
+            <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>the Japan eSIM on Android guide</Link>.
+          </p>
+        </section>
+
+        {/* Directly after step 1 (buy): Klook eSIM 20%, Simbye 25% */}
+        <BookingEsimCard lead="Step 1: buy your Japan eSIM before you fly" />
+
+        {/* Q: Buying at the airport instead */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Airport or before you fly</span>
+          <h2 className={styles.sectionTitle}>Can You Get an eSIM at the Airport in Japan Instead?</h2>
+          <p className={styles.bodyText}>
+            Mostly not over the counter: the Narita, Haneda and Kansai airport listings cover physical SIM cards and
+            pocket Wi-Fi rentals, and the counters keep opening hours (airport listings checked 20 Nov 2026). If you
+            land without an eSIM, you can still buy one online and install it over the airport Wi-Fi, then carry on
+            from step 3.
+          </p>
+          <p className={styles.bodyText}>
+            Counter by counter, with hours for each terminal, the options are in{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan airport SIM cards and eSIM
+            </Link>
+            . If your phone cannot take an eSIM at all, a physical SIM card or a{" "}
+            <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>pocket Wi-Fi</Link>{" "}
+            is the route.
           </p>
         </section>
 
@@ -463,10 +447,47 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
 
         <EsimCtaTop />
 
+        {/* Q: Common mistakes after landing (roaming, APN) */}
+        <section className={styles.comparisonSection} id="common-mistakes">
+          <span className={styles.sectionLabel}>Common mistakes</span>
+          <h2 className={styles.sectionTitle}>Why Does My Japan eSIM Show Signal but No Data?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Usually because Data Roaming is still off on the Japan eSIM line: Simbye&apos;s iPhone guide calls it the
+            step travellers miss most often. The other five causes below each take one switch to fix.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Mistake</th>
+                    <th>Fix</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {mistakeRows.map((r) => (
+                    <tr key={r.mistake}>
+                      <td className={styles.tdProvider}>{r.mistake}</td>
+                      <td>{r.fix}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+            Last checked: {SETUP_CHECKED} —{" "}
+            <a href="https://simbye.com/blogs/blog/how-to-install-and-activate-esim-on-iphone-step-guide-2025" target="_blank" rel="noopener noreferrer">Simbye: Install eSIM on iPhone</a>,{" "}
+            <a href="https://simbye.com/pages/how-it-works" target="_blank" rel="noopener noreferrer">Simbye: Install your eSIM</a>,{" "}
+            <a href="https://support.apple.com/en-us/118227" target="_blank" rel="noopener noreferrer">Apple: Use eSIM while traveling internationally</a>.
+            The longer fixes are further down this page.
+          </p>
+        </section>
+
         {/* Before You Start */}
         <section className={styles.prosConsSection}>
           <span className={styles.sectionLabel}>Checklist</span>
-          <h2 className={styles.sectionTitle}>Before You Start</h2>
+          <h2 className={styles.sectionTitle}>What Do You Need Before You Start?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Make sure you have all four of the following before you begin:
           </p>
@@ -523,91 +544,34 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
           ))}
         </section>
 
-        {/* iPhone Setup — summarised; the full walkthrough lives in japan-esim-iphone */}
+        {/* Device screens — this page is the whole flow; each device page has the screen-by-screen detail. */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>iOS</span>
-          <h2 className={styles.sectionTitle}>How to Set Up eSIM on iPhone</h2>
+          <span className={styles.sectionLabel}>iPhone &amp; Android</span>
+          <h2 className={styles.sectionTitle}>Where Are the eSIM Settings on iPhone and Android?</h2>
           <p className={styles.bodyText}>
-            On any iPhone XS or later: <strong>Settings → Cellular → Add eSIM → Use QR Code</strong>,
-            scan the code from your provider, label the plan &ldquo;Japan&rdquo;, and leave it
-            switched off until you land. Airalo customers can skip Settings entirely and install
-            from the Airalo iOS app.
+            On iPhone they are under <strong>Settings → Cellular</strong>; on a Google Pixel under{" "}
+            <strong>Settings → Network &amp; internet → SIMs</strong>; on a Samsung Galaxy under{" "}
+            <strong>Settings → Connections → SIM manager</strong>, with Data roaming in Connections → Mobile
+            networks (Apple, Google and Simbye, checked {SETUP_CHECKED}). The 5 steps above are the whole flow.
           </p>
           <p className={styles.bodyText}>
-            This page is the setup for any phone and what to do when it fails. The iPhone-only
-            steps — which models take an eSIM, which Japan eSIM to buy for an iPhone, and the iOS
-            screens before you fly and after you land (including Data Roaming on the travel line)
-            — are in{" "}
+            The screens one by one, with the iPhone models that take two eSIMs and the Data Roaming switch for the
+            travel line, are in{" "}
             <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Japan eSIM on iPhone: setup steps →
+              Japan eSIM on iPhone: setup steps
             </Link>
+            . The Galaxy and Pixel menus, and which Android phones take an eSIM, are in{" "}
+            <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan eSIM on Android: Galaxy and Pixel steps
+            </Link>
+            . A cellular iPad or Android tablet follows the same flow; its screens are below.
           </p>
         </section>
 
-        {/* Android Setup */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>Android</span>
-          <h2 className={styles.sectionTitle}>How to Set Up eSIM on Android</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Still choosing a plan? The{" "}
-            <Link href="/guides/esim/japan-esim-android">Japan eSIM for Android guide</Link> lists which
-            Pixel and Galaxy models take an eSIM and the cheapest plans that install on them.
-          </p>
-          <div className={styles.stepsList}>
-            {androidSteps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Samsung Galaxy Setup */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>Samsung Galaxy (phone &amp; Galaxy Tab)</span>
-          <h2 className={styles.sectionTitle}>Samsung Galaxy: Step-by-Step</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Samsung&apos;s One UI labels the menus differently from stock Android. These steps apply to
-            Galaxy S20 and later phones and to eSIM-capable Galaxy Tab models (Tab S8 / S9 series).
-          </p>
-          <div className={styles.stepsList}>
-            {samsungSteps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Google Pixel Setup */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>Google Pixel (phone &amp; Pixel Tablet)</span>
-          <h2 className={styles.sectionTitle}>Google Pixel: Step-by-Step</h2>
-          <div className={styles.stepsList}>
-            {pixelSteps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* iPad Setup */}
+{/* iPad Setup */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>iPad</span>
-          <h2 className={styles.sectionTitle}>How to Set Up eSIM on iPad</h2>
+          <h2 className={styles.sectionTitle}>How Do You Set Up an eSIM on iPad?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The process is almost identical to iPhone. A cellular iPad with a Japan eSIM makes an
             excellent navigation and translation device — the larger screen is much easier for reading
@@ -630,15 +594,15 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* Android Tablet Setup */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Android tablets</span>
-          <h2 className={styles.sectionTitle}>How to Set Up eSIM on an Android Tablet</h2>
+          <h2 className={styles.sectionTitle}>How Do You Set Up an eSIM on an Android Tablet?</h2>
           <p className={styles.bodyText}>
             eSIM profiles are device-specific, so your tablet needs its own plan (or a hotspot from
             your phone — providers word their hotspot allowances differently, and our{" "}
             <Link href="/guides/esim/japan-esim-business">eSIM for a business trip to Japan</Link> guide
-            compares them for a tethered laptop). On a <strong>Samsung Galaxy Tab</strong>, follow the Samsung steps above:
-            Settings → Connections → SIM Manager → Add eSIM, scan the QR code, then keep the profile
-            off until you land. On a <strong>Google Pixel Tablet</strong>, follow the Pixel steps:
-            Settings → Network &amp; internet → SIMs → Add eSIM.
+            compares them for a tethered laptop). On a <strong>Samsung Galaxy Tab</strong>, add it under
+            Settings → Connections → SIM manager, scan the QR code, then keep the profile off until you
+            land. On a <strong>Google Pixel Tablet</strong>, use Settings → Network &amp; internet → SIMs. The
+            Galaxy and Pixel screens are in the Android guide linked above.
           </p>
           <p className={styles.bodyText}>
             Tablets bought from a mobile carrier (T-Mobile, Verizon, EE and so on) may be carrier-locked
@@ -655,7 +619,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* Dual SIM tips */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Dual SIM</span>
-          <h2 className={styles.sectionTitle}>Using Your Home SIM and Japan eSIM Together</h2>
+          <h2 className={styles.sectionTitle}>Can You Use Your Home SIM and a Japan eSIM Together?</h2>
           <div className={styles.stepsList}>
             {dualSimTips.map((tip, i) => (
               <div key={i} className={styles.stepCard}>
@@ -672,21 +636,12 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* When to Activate */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Activation</span>
-          <h2 className={styles.sectionTitle}>When to Activate</h2>
+          <h2 className={styles.sectionTitle}>When Should You Turn the Japan eSIM On?</h2>
           <p className={styles.bodyText}>
-            The best time to activate your Japan eSIM is right after your plane lands — not before.
-            As soon as the crew announces you can disable flight mode, switch it off
-            and go to Settings → Cellular and enable your Japan eSIM profile.
-          </p>
-          <p className={styles.bodyText}>
-            Within a few seconds you&apos;ll see your carrier name (Docomo, SoftBank, or au) appear in
-            the status bar and your data connection will be live. You&apos;ll have 4G before you
-            reach baggage claim — no airport SIM vending machines required. (If your phone cannot
-            take an eSIM, our{" "}
-            <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Japan airport SIM card guide
-            </Link>{" "}
-            lists the counters and their hours at Narita, Haneda and Kansai.)
+            Right after your plane lands, not before: the eSIM only connects in Japan. Turn the line on,
+            switch on Data Roaming for it and pick it for mobile data; Simbye&apos;s guide puts this at about
+            30 seconds. On Simbye the validity days only start at this point, which is one more reason to
+            leave the line off until you arrive.
           </p>
           <p className={styles.bodyText}>
             If you want to keep your home SIM active for calls and texts, leave it enabled alongside
@@ -698,7 +653,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* Troubleshooting */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Troubleshooting</span>
-          <h2 className={styles.sectionTitle}>Troubleshooting Common Issues</h2>
+          <h2 className={styles.sectionTitle}>What Should You Try First If the eSIM Will Not Connect?</h2>
           <div className={styles.stepsList}>
             {troubleshootItems.map((item, i) => (
               <div key={i} className={styles.stepCard}>
@@ -709,36 +664,6 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* Diagnosis table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>eSIM not working?</span>
-          <h2 className={styles.sectionTitle}>Diagnose the Problem</h2>
-          <p className={styles.bodyText}>
-            If the quick fixes above didn&apos;t solve it, use this table to identify your problem based on
-            what you&apos;re seeing, then work through the matching fix below:
-          </p>
-          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>What You See</th>
-                    <th>Likely Cause</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {causeRows.map((row) => (
-                    <tr key={row.problem}>
-                      <td className={styles.ftFeature}>{row.problem}</td>
-                      <td className={styles.ftSim}>{row.cause}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
           </div>
         </section>
 
@@ -763,7 +688,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* Fix 4: APN */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Fix 4</span>
-          <h2 className={styles.sectionTitle}>Fix 4: APN Settings</h2>
+          <h2 className={styles.sectionTitle}>Fix 4: Which APN Settings Do Japan eSIMs Use?</h2>
           <p className={styles.bodyText}>
             Most major Japan eSIM providers auto-configure APN settings during installation.
             However, if your data isn&apos;t working and everything else looks correct, it&apos;s worth
@@ -804,7 +729,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* Fix 5: Carrier-Locked Phone */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Fix 5</span>
-          <h2 className={styles.sectionTitle}>Fix 5: Carrier-Locked Phone</h2>
+          <h2 className={styles.sectionTitle}>Fix 5: What If Your Phone Is Carrier-Locked?</h2>
           <p className={styles.bodyText}>
             If your phone shows &ldquo;No Service&rdquo; or &ldquo;SIM Not Supported&rdquo; despite the eSIM being
             properly installed and activated, your device may be carrier-locked. This means
@@ -849,7 +774,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* Contact support */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Escalation</span>
-          <h2 className={styles.sectionTitle}>Still Not Working? Contact Support</h2>
+          <h2 className={styles.sectionTitle}>Still Not Working? Who Do You Contact?</h2>
           <p className={styles.bodyText}>
             If none of the fixes above work, contact your provider. Most issues are configuration
             problems rather than faulty eSIMs, but support can reissue a profile or refund a plan
@@ -928,9 +853,9 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Read our full comparison →
             </Link>{" "}
-            This page is the setup screens; buying it, and whether to buy at the airport instead, is in{" "}
+            Prices by trip type, and buying at the airport against buying before you fly, are side by side in the{" "}
             <Link href="/guides/esim" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how to get an eSIM for Japan
+              Japan eSIM guide
             </Link>.
           </p>
         </section>
