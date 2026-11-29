@@ -338,7 +338,7 @@ export default function KoTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             도보 10분, 유리카모메 신토요스역에서 도보 3분입니다. 같은 도쿄 일정에 일몰 시간대의 전망대를 넣는다면{" "}
             <Link href="/ko/guides/attractions/shibuya-sky-tickets" style={LINK}>시부야 스카이 예약</Link>도 입장 2주 전 0시에
             열리는 시간 지정권이라 팀랩과 함께 미리 잡아 두는 편이 좋습니다. 디즈니랜드·디즈니씨도 날짜 지정이고 현장 판매가 없으니{" "}
-            <Link href="/ko/guides/attractions/tokyo-disney-tickets" style={LINK}>도쿄 디즈니 티켓</Link> 가이드도 확인하세요.
+            <Link href="/ko/guides/attractions/tokyo-disney-tickets" style={LINK}>디즈니씨 티켓</Link> 가격(날짜마다 다름)과 예매 방법도 확인하세요.
           </p>
         </section>
 

@@ -1095,6 +1095,14 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </Link>
             에서 확인하세요.
           </p>
+          <p className={styles.bodyText}>
+            같은 여행에 도쿄의 테마파크도 넣는다면, 도쿄 디즈니랜드·디즈니씨는 USJ와 달리 2데이 패스포트가 없고 날짜마다 가격이
+            다른 1데이 패스포트(어른 ¥8,900~12,400)를 파크별로 사야 합니다. 날짜별 가격과 예매 방법은{" "}
+            <Link href="/ko/guides/attractions/tokyo-disney-tickets" style={linkStyle}>
+              도쿄 디즈니랜드 티켓
+            </Link>{" "}
+            가이드에 정리했습니다.
+          </p>
         </section>
 
         <KlookTripPrep
