@@ -1623,8 +1623,8 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/attractions/tokyo-3-day-itinerary">Tokyo 3 day itinerary</Link> is the
             first five days of this plan compressed into three. With ten days rather than fourteen, our{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link>{" "}
-            keeps Tokyo, Hakone, Kyoto, Nara and Osaka on three hotel bases and drops the mountain
-            night and Hiroshima. The city round-ups for{" "}
+            keeps Tokyo, Hakone, Kyoto, Nara and Osaka on three hotel bases, turns Hiroshima into a
+            shinkansen day trip from Osaka and drops the mountain night. The city round-ups for{" "}
             <Link href="/guides/attractions/things-to-do-tokyo">Tokyo</Link>,{" "}
             <Link href="/guides/attractions/things-to-do-kyoto">Kyoto</Link> and{" "}
             <Link href="/guides/attractions/things-to-do-osaka">Osaka</Link> each list what to book
@@ -1757,6 +1757,9 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link>, and our{" "}
             <Link href="/guides/transport/shinkansen-guide">shinkansen guide</Link> covers seat types
             and the oversized-baggage rules that matter when you are moving house for a fortnight.
+            Four days shorter, the three routes in our{" "}
+            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> (plus
+            Hiroshima, Kanazawa or Takayama) each come in under the ¥53,000 7-day pass on single fares.
           </p>
           <p className={styles.bodyText}>
             <strong>What actually sells out, and what you can change.</strong> Shinkansen seats rarely

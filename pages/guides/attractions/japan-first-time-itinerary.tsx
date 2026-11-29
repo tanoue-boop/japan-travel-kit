@@ -701,7 +701,9 @@ export default function JapanFirstTimeItineraryPage({ updated }: { updated: Page
             short. Our <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link> runs the break-even for
             your own route, and our{" "}
             <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka shinkansen guide</Link> has
-            every fare for the line.
+            every fare for the line. Even with a Hiroshima and Miyajima day added, the pass still does not
+            pay: our <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> sums
+            the JR legs of that route and of the Kanazawa and Takayama versions against the ¥53,000 7-day pass.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoKyoto.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -790,7 +792,7 @@ export default function JapanFirstTimeItineraryPage({ updated }: { updated: Page
             {[
               { href: "/guides/attractions/japan-5-day-itinerary", title: "Japan 5 Day Itinerary: Tokyo and Kyoto, Day by Day (2026)" },
               { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "Tokyo Kyoto Osaka Itinerary (2026): 7 Days in Japan, Day by Day" },
-              { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka & Hakone (2026)" },
+              { href: "/guides/attractions/japan-10-day-itinerary", title: "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
               { href: "/guides/attractions/japan-3-week-itinerary", title: "Japan 3 Week Itinerary (2026): 21 Days, JR Pass & Bookings" },
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },

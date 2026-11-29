@@ -303,7 +303,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
-  { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka & Hakone (2026)" },
+  { href: "/guides/attractions/japan-10-day-itinerary", title: "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math" },
   { href: "/guides/attractions/japan-first-time-itinerary", title: "Japan First-Time Itinerary" },
   { href: "/guides/transport/jr-pass-guide", title: "JR Pass Guide: Prices After October 2026 and the Break-Even" },
   { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen" },
@@ -476,7 +476,9 @@ export default function Japan3WeekItineraryPage({ updated }: { updated: PageUpda
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Only two weeks? See the{" "}
               <Link href="/guides/attractions/japan-14-day-itinerary">Japan 14 day itinerary for 2 weeks in Japan</Link>. Ten days?
-              See the <Link href="/guides/attractions/japan-10-day-itinerary">Japan 10-day itinerary</Link>.
+              Our <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> keeps
+              one of this route&apos;s three detours &mdash; Hiroshima, Kanazawa or Takayama and Shirakawa-go
+              &mdash; as Routes A, B and C, each with its JR fares added up against the 7-day pass.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={japanThreeWeekStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

@@ -953,7 +953,10 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             has the Nozomi fare for that trip. Tokyo–Kanazawa ¥14,400 is JR
             West&apos;s Kagayaki e-ticket fare, read {checkedLabel("2026-11-11")} for our{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa guide</Link>. The local JR hop
-            between Kyoto and Osaka is not included.
+            between Kyoto and Osaka is not included. For ten days, our{" "}
+            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> adds those
+            hops in: Tokyo, Kyoto and Osaka with a Hiroshima and Miyajima day trip come to ¥40,630 in JR
+            fares, and the Kanazawa version to ¥23,380 &mdash; both short of the ¥53,000 7-day pass.
           </p>
           <p className={styles.bodyText}>
             The table answers the price question only. For how those legs fit into a real trip, day by day, see

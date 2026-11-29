@@ -762,7 +762,9 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima shinkansen guide</Link>{" "}
             have the full fare tables, and the{" "}
             <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai Hiroshima Area Pass</Link>{" "}
-            page works out when the pass pays.
+            page works out when the pass pays. On a shorter trip, Route A of our{" "}
+            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> does Hiroshima
+            and Miyajima as one day out of Osaka on that pass.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoHiroshima.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -949,7 +951,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
               { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "Tokyo to Hiroshima Bullet Train: Shinkansen Time & Price" },
               { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "Osaka to Hiroshima Shinkansen (2026): Time and Price" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
-              { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka & Hakone (2026)" },
+              { href: "/guides/attractions/japan-10-day-itinerary", title: "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className={styles.relatedCard}>

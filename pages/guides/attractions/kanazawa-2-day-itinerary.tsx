@@ -699,7 +699,9 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             booking with a guide, and is the easier choice in snow. If you want Takayama properly, end the day there
             and stay the night — our{" "}
             <Link href="/guides/attractions/japan-3-week-itinerary">Japan 3-week itinerary</Link> routes Kanazawa →
-            Shirakawa-go → Takayama that way.
+            Shirakawa-go → Takayama that way. With ten days in all, Route B of our{" "}
+            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> fits these two
+            Kanazawa nights between Tokyo and Kyoto, taking the Hokuriku Shinkansen in and the change at Tsuruga out.
           </p>
         </section>
 
