@@ -33,6 +33,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
+import EsimSixCompare, { sixCompareFacts, tenGbWeek } from "../../../components/EsimSixCompare";
 
 /**
  * Rank pass, 29 Oct 2026.
@@ -82,6 +83,15 @@ import EsimVerdictBox from "../../../components/EsimVerdictBox";
  * phone number, long stay), the comparison table priced for a 7-day and a 15-day trip, the
  * Klook eSIM / Simbye / Sakura Mobile buttons directly under it, and the five FAQPage questions
  * the task set. Intent split kept: cheapest-esim-japan = price only; this page = overall pick.
+ *
+ * Rank pass, 29 Nov 2026 (jtk-20261129-R06), third try with a different lever. 239 impressions,
+ * 3 clicks, average 15.9 over 30 Oct – 26 Nov; "best esim for japan" itself lands on /guides
+ * (2.0) and best-esim-japan-reddit (8.86), not here. So: title and H1 "Best eSIM for Japan 2026:
+ * 6 Plans Compared by Price"; an opening answer in numbers (10 GB / 7 days from the cheapest,
+ * unlimited for 10 days, Sakura for a number); the shared EsimSixCompare table right under it
+ * (same size for all six, network, tethering, number) with Simbye and Klook eSIM buttons below;
+ * the same buttons under "Which eSIM should you buy for Japan?". Split with the Reddit page:
+ * this one = price and spec comparison, that one = traveller opinion, linked both ways.
  */
 
 // "Price From" / "Cheapest Plan" in the quick comparison come from data/esim-prices.json,
@@ -109,10 +119,16 @@ const SPECS_CHECKED = "29 Oct 2026";
 // "6" is the count actually compared: Simbye, Airalo, Holafly, eSIM Go, Sakura Mobile, Klook.
 // A31 (27 Nov 2026): the title opens with the answer and a number — the cheapest Japan plan on
 // the daily feed (Simbye 1 GB / 7 days, US$1.99 on its partner feed read 27 Nov 2026) — for CTR.
-const TITLE = `Best Japan eSIM 2026: Cheapest Plans from ${siteCheapestFrom()} Compared`;
-const DESCRIPTION = `Best eSIM Japan 2026, a Japan eSIM comparison of 6 providers: Simbye ${
-  cheapestAtLeastGb("simbye", 10) ? formatUsd(cheapestAtLeastGb("simbye", 10)!.priceUsd) : ""
-} for 10 GB, Airalo for unlimited, Sakura Mobile with a phone number.`;
+// R06 (29 Nov 2026): "best esim for japan" lands on /guides and best-esim-japan-reddit, not here, so
+// this page takes the price-and-spec side of the query — six plans at the same size — and the
+// Reddit page keeps the "what travellers say" side. 51 characters, so no brand suffix.
+const TITLE = "Best eSIM for Japan 2026: 6 Plans Compared by Price";
+const SIX = sixCompareFacts();
+const SIX_WEEK = SIX.week;
+const SIX_UNL = SIX.unlimited;
+const DESCRIPTION = `Six Japan eSIMs at 10 GB for 7 days: ${SIX_WEEK.slice(0, 3)
+  .map((r) => `${r.name.replace(/ \(.*\)$/, "")} ${formatUsd(r.plan.priceUsd)}`)
+  .join(", ")}. Unlimited for 10 days, network, tethering and phone number compared.`;
 const OG_TITLE = TITLE;
 
 /** The day the phone-number, network and hotspot terms in the comparison table were re-read. */
@@ -649,7 +665,15 @@ const FAQ_SCHEMA_COUNT = 5;
 const faqItems = [
   {
     q: "What is the best eSIM for Japan in 2026?",
-    a: `For most trips, Simbye: ${providerTripLabel("simbye", 7)} covers a 7-day trip and ${providerTripLabel("simbye", 15)} a 15-day trip, the lowest of the six providers compared here (prices checked ${pricesCheckedAt}), on NTT docomo, KDDI/au, SoftBank and Rakuten Mobile with tethering allowed. If you need a Japanese phone number, the only choice is Sakura Mobile's Voice + Data eSIM. For unlimited data with a tethered laptop, Airalo's unlimited plan runs at full speed to 3 GB a day and states no limit on tethering.`,
+    a: `For most trips, Simbye: ${planLabel(tenGbWeek("simbye"))} is the lowest 10 GB price for a 7-day trip of the six providers compared here (prices checked 2026-11-29), on NTT docomo, KDDI/au, SoftBank and Rakuten Mobile with tethering allowed. If you need a Japanese phone number, the only choice is Sakura Mobile's Voice + Data eSIM. For unlimited data with a tethered laptop, Airalo's unlimited plan runs at full speed to 3 GB a day and states no limit on tethering.`,
+  },
+  {
+    q: "How much is a 10 GB eSIM for Japan for a week?",
+    a: `${SIX_WEEK.map((r) => `${r.name} ${planLabel(r.plan)}`).join(", ")}, cheapest first (prices from each provider's own site, checked 2026-11-29). Sakura Mobile's figure is its 3 GB-a-day plan, counted as 3 GB × 7 days; Holafly sells unlimited only. Klook eSIM's per-plan price changes by date, so open the listing for yours.`,
+  },
+  {
+    q: "What is the cheapest unlimited eSIM for Japan for 10 days?",
+    a: `${SIX_UNL[0].name} at ${planLabel(SIX_UNL[0].plan)}, then ${SIX_UNL.slice(1).map((r) => `${r.name} ${planLabel(r.plan)}`).join(", ")} (checked 2026-11-29). Every unlimited plan has a published fair-use line: Simbye 2 GB a day at full speed then 1 Mbps, Airalo 3 GB a day then 1 Mbps, eSIM Go Premium Unlimited 60 GB over 10 days at full speed.`,
   },
   {
     q: "Which Japan eSIM comes with a phone number?",
@@ -923,11 +947,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             Prices checked {pricesCheckedAt}
           </p>
           <h1 className={styles.heroTitle}>
-            Best Japan eSIM 2026: <br />Cheapest Plans from {siteCheapestFrom()} Compared
+            Best eSIM for Japan 2026: <br />6 Plans Compared by Price
           </h1>
           <p className={styles.heroSubtitle}>
-            A Japan eSIM comparison of 7-day and 15-day prices, data, network, phone number and
-            tethering, and which one to pick for your trip.
+            Six Japan eSIMs priced at the same size — 10 GB for 7 days and unlimited for 10 days — with
+            the network, tethering and phone number beside each price.
           </p>
           <div className={styles.heroBadges}>
             {["Prices checked daily", "6 Providers Compared", "Independent Review"].map((t) => (
@@ -953,7 +977,21 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* The one conclusion box (A31), then the answer by use with each price and date. */}
         <EsimVerdictBox route="/guides/esim/best-esim-japan" />
 
-        {/* The answer first: one sentence per use, with the price and the date in it. */}
+        {/* R06: the answer in numbers first, then the six plans at the same size right under it. */}
+        <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
+          <p className={styles.bodyText}>
+            As of November 2026, the six Japan eSIMs compared here start at{" "}
+            <strong>{formatUsd(SIX_WEEK[0].plan.priceUsd)} for 10 GB over 7 days</strong> ({SIX_WEEK[0].name},{" "}
+            {SIX_WEEK[0].plan.name}), against {formatUsd(SIX_WEEK[1].plan.priceUsd)} on {SIX_WEEK[1].name} and{" "}
+            {formatUsd(SIX_WEEK[2].plan.priceUsd)} on {SIX_WEEK[2].name}. For unlimited data over 10 days the lowest
+            is <strong>{SIX_UNL[0].name}&apos;s {formatUsd(SIX_UNL[0].plan.priceUsd)}</strong> ({SIX_UNL[0].plan.name}),
+            and if you need a Japanese phone number, <strong>Sakura Mobile</strong> is the only one of the six that
+            sells one.
+          </p>
+        </section>
+
+        <EsimSixCompare pageTag="best-esim-japan" />
+
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>Cheapest:</strong> the best eSIM for Japan on price is <strong>Simbye</strong>, whose{" "}
@@ -990,9 +1028,10 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* Japan eSIM comparison — the conclusion in the first row, a button on every row. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Japan eSIM comparison</span>
-          <h2 className={styles.sectionTitle}>Japan eSIM comparison: 6 providers side by side</h2>
+          <h2 className={styles.sectionTitle}>How much is a Japan eSIM for a 7-day or 15-day trip?</h2>
           <p className={styles.bodyText}>
-            Simbye is the pick for most trips on price at both 7 and 15 days; the other five rows are there for one reason each — a
+            At a gigabyte a day, Simbye is the lowest at both lengths: {providerTripLabel("simbye", 7)} for 7 days and{" "}
+            {providerTripLabel("simbye", 15)} for 15. The other five rows are there for one reason each — a
             Klook basket, unrestricted tethering, very large allowances, a Japanese number, or unlimited only.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
@@ -1061,7 +1100,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
               for how each provider&apos;s price has moved day by day, the{" "}
               <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM price tracker</Link>{" "}
               (nine more providers included); for what travellers recommend, the{" "}
-              <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best eSIM for Japan reddit</Link> page; and for every
+              <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best eSIM for Japan Reddit</Link> page; and for every
               eSIM and SIM guide on this site, the{" "}
               <Link href="/guides/esim" className={tools.inlineLink}>how to get an eSIM for Japan</Link> (the 4 steps from checking your phone to switching the line on, and every eSIM guide on this site).
             </span>
@@ -1086,11 +1125,23 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* Q: Which eSIM is best for Japan? — the use-case table, then the pick-by-itinerary table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>How to choose</span>
-          <h2 className={styles.sectionTitle}>What is the best eSIM for Japan in 2026?</h2>
+          <h2 className={styles.sectionTitle}>Which eSIM should you buy for Japan?</h2>
           <p className={styles.bodyText}>
-            Simbye for most trips, because it has the lowest 7-day and 15-day price of the six; Sakura Mobile if you need a
-            Japanese phone number; Airalo if a laptop or a family shares one unlimited hotspot. Pick by use:
+            Simbye for most trips, because it has the lowest 10 GB / 7-day price of the six; Klook eSIM if your
+            tickets are already in a Klook basket; Sakura Mobile if you need a Japanese phone number; Airalo if a
+            laptop or a family shares one unlimited hotspot.
           </p>
+          <div className={styles.pickTarget} style={{ marginTop: "0.75rem", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+            <span className={styles.pickTargetLabel}>Buy now:</span>
+            <span>
+              Lowest 10 GB / 7-day price —{" "}
+              <CompareCtaLink cta={{ kind: "provider", esimId: "simbye" as EsimProviderId, label: "Get Simbye eSIM →" }} />
+            </span>
+            <span>
+              Booking tickets on Klook — <CompareCtaLink cta={{ kind: "klook" }} />
+            </span>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>Pick by use:</p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

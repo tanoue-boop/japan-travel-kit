@@ -490,6 +490,12 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
             The price difference is meaningful: Airalo&apos;s 10 GB plan at {AIRALO_10} versus Holafly&apos;s
             {" "}{HOLAFLY_10}. Unless you reliably hit 10GB+, Airalo wins on value every time.
           </p>
+          <p className={styles.verdictText}>
+            Neither is the lowest price for 10 GB over a week: the{" "}
+            <Link href="/guides/esim/best-esim-japan">best eSIM for Japan</Link> comparison sets Airalo and
+            Holafly against Simbye, Klook eSIM, eSIM Go and Sakura Mobile at the same size, with network,
+            tethering and phone number.
+          </p>
           <div className={styles.pickCtaRow}>
             <a
               href="https://airalo.pxf.io/c/7213504/1268485/15608"

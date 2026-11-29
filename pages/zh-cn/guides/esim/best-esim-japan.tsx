@@ -38,6 +38,9 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
+import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
+
+const SIX = sixCompareFacts();
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 
 /**
@@ -586,6 +589,20 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <EsimVerdictBox route={ROUTE} locale="zh-cn" />
 
         {/* The answer first: one sentence per use, with the price and the date in it (14 Nov 2026). */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>
+              截至 2026 年 11 月，本页比较的 6 款日本 eSIM，10 GB／7 天最低是 {SIX.week[0].name} 的{" "}
+              {formatUsd(SIX.week[0].plan.priceUsd)}（{planName(SIX.week[0].plan.name)}）。
+            </strong>
+            其次是 {SIX.week[1].name} {formatUsd(SIX.week[1].plan.priceUsd)}、{SIX.week[2].name} {formatUsd(SIX.week[2].plan.priceUsd)}；
+            无限流量 10 天最便宜的是 {SIX.unlimited[0].name} 的 {formatUsd(SIX.unlimited[0].plan.priceUsd)}，需要日本电话号码则 6 款中只有 Sakura Mobile 提供。
+          </p>
+        </section>
+
+        {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
+        <EsimSixCompare locale="zh-cn" pageTag="zh-cn-best-esim-japan" formatPlan={planName} />
+
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>日本eSIM推荐</strong>：多数行程选 <strong>Simbye</strong>，它的 <strong>{planLabel(SHORT_TRIP_PLAN)}</strong>{" "}

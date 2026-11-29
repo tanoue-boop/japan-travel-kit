@@ -42,6 +42,9 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
+import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
+
+const SIX = sixCompareFacts();
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 
 /**
@@ -592,6 +595,20 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <EsimVerdictBox route={ROUTE} locale="th" />
 
         {/* The answer first: one sentence per use, with the price and the date in it (14 Nov 2026). */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>
+              ณ เดือนพฤศจิกายน 2026 eSIM ญี่ปุ่น 6 เจ้าที่เทียบในหน้านี้ แพ็ก 10 GB / 7 วัน เริ่มที่ {SIX.week[0].name}{" "}
+              {formatUsd(SIX.week[0].plan.priceUsd)} ({planName(SIX.week[0].plan.name)})
+            </strong>{" "}
+            รองลงมาคือ {SIX.week[1].name} {formatUsd(SIX.week[1].plan.priceUsd)} และ {SIX.week[2].name} {formatUsd(SIX.week[2].plan.priceUsd)}
+            ส่วนแพ็กไม่จำกัด 10 วันที่ถูกที่สุดคือ {SIX.unlimited[0].name} {formatUsd(SIX.unlimited[0].plan.priceUsd)} และถ้าต้องการเบอร์โทรญี่ปุ่น ใน 6 เจ้ามีเพียง Sakura Mobile
+          </p>
+        </section>
+
+        {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
+        <EsimSixCompare locale="th" pageTag="th-best-esim-japan" formatPlan={planName} />
+
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>eSIM ญี่ปุ่น</strong>ที่เหมาะกับทริปส่วนใหญ่คือ <strong>Simbye</strong>: แพ็ก{" "}

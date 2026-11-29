@@ -653,9 +653,10 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
             </Link>{" "}
             guide runs the same sizing for two weeks, and the{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              best Japan eSIM ranking
+              best eSIM for Japan
             </Link>{" "}
-            compares every provider on network, tethering and price.
+            comparison prices six providers at the same size (10 GB / 7 days, unlimited / 10 days) with
+            network, tethering and phone number.
           </p>
         </section>
 

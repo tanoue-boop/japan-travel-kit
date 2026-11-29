@@ -5,8 +5,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/best-esim-japan",
     badge: "Comparison",
-    title: "Best eSIM for Japan 2026: Picks by Trip, Network and Data",
-    desc: "Simbye, Airalo, eSIM Go, Sakura Mobile and Klook compared on price, data and the carrier each plan rides — with a pick for each kind of trip.",
+    title: "Best eSIM for Japan 2026: 6 Plans Compared by Price",
+    desc: "Simbye, Klook eSIM, eSIM Go, Airalo, Sakura Mobile and Holafly priced at 10 GB / 7 days and unlimited / 10 days, with network, tethering and phone number.",
     group: "compare",
     city: "other",
   },
@@ -253,7 +253,7 @@ export const esimCategory: GuideCategory = {
   ],
   startHere: "/guides/esim/best-esim-japan",
   startHereWhy:
-    "The five providers worth considering, side by side on price, data and coverage, with a pick for each kind of trip. Start here, then use the groups below for your specific case.",
+    "The best eSIM for Japan: six providers side by side at the same size (10 GB / 7 days, unlimited / 10 days), with network, tethering and phone number. Start here, then use the groups below for your specific case.",
   groups: [
     {
       key: "compare",

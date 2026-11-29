@@ -42,6 +42,9 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
+import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
+
+const SIX = sixCompareFacts();
 
 /**
  * Korean edition of /guides/esim/best-esim-japan. Mirrors the English page block by
@@ -606,14 +609,18 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              일본 이심 추천 1순위는 Simbye로, 10 GB 요금제가 {tenGb("simbye")}이며 정가를 비교한 5개 업체 중 가장
-              저렴합니다.
+              2026년 11월 기준, 일본 eSIM 6곳의 10GB / 7일 가격은 {SIX.week[0].name}의{" "}
+              {formatUsd(SIX.week[0].plan.priceUsd)}({planName(SIX.week[0].plan.name)})부터입니다.
             </strong>{" "}
-            Simbye는 NTT docomo, KDDI/au, SoftBank, Rakuten Mobile 4개 통신망 중 이용 가능한 망에 자동으로
-            연결되고 테더링도 허용됩니다. 일본 전화번호가 필요하다면 6곳 중 음성+데이터 eSIM을 파는 곳은 Sakura
-            Mobile뿐입니다. 가격 확인일 {pricesCheckedAt}, 페이지 업데이트 {updatedLabel}.
+            그다음은 {SIX.week[1].name} {formatUsd(SIX.week[1].plan.priceUsd)}, {SIX.week[2].name}{" "}
+            {formatUsd(SIX.week[2].plan.priceUsd)}입니다. 무제한 10일은 {SIX.unlimited[0].name}의{" "}
+            {formatUsd(SIX.unlimited[0].plan.priceUsd)}가 가장 싸고, 일본 전화번호가 필요하다면 6곳 중 Sakura
+            Mobile만 판매합니다. 가격 확인일 {pricesCheckedAt}, 페이지 업데이트 {updatedLabel}.
           </p>
         </section>
+
+        {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
+        <EsimSixCompare locale="ko" pageTag="ko-best-esim-japan" formatPlan={planName} />
 
         <EsimUseCaseTable copy={esimPicksCopy["ko"]} checkedLabel={pricesCheckedAt} formatPlan={planName} klookLocale="ko" />
 
