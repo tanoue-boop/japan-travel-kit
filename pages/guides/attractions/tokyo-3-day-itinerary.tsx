@@ -604,8 +604,9 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/teamlab-borderless-tickets">teamLab Borderless tickets</Link>{" "}
             for its timed-entry booking steps. Skytree is
             worth booking for a different reason: the same-day counter adds a service fee per ticket, so
-            buying ahead is cheaper rather than safer — the detail is in our{" "}
-            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets guide</Link>.
+            buying ahead is cheaper rather than safer: ¥2,200 online on a weekday for the 350 m deck, ¥2,700
+            at the counter. Weekend and New Year dates are on the{" "}
+            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> page.
             Day 2 is also the day for a{" "}
             <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link>: the kimono
             sessions are in Asakusa, and one private-room session is in Toyosu near teamLab Planets.

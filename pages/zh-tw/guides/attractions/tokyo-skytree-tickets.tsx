@@ -27,6 +27,7 @@ import { GygCompareButton } from "../../../../components/GygCompare";
 import { gygTokyoSkytree } from "../../../../lib/gyg-links";
 import {
   skytreeTicket,
+  skytreeFastTicket,
   skytreeAquariumCombo,
   fujiHakoneDayTour,
   tokyoSightseeingBusTour,
@@ -36,6 +37,23 @@ import {
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { PRICES } from "../../../../lib/attraction-prices";
+import {
+  CROWD_HOURS,
+  GALLERIA_ADD_ON,
+  HOURS_ON_CHECK,
+  ON_SITE_FEE,
+  PEAK,
+  SHOULDER,
+  SKYTREE_CONGESTION_URL,
+  SKYTREE_FAQ_URL,
+  SKYTREE_PRICES_CHECKED,
+  SKYTREE_TIMELINE_URL,
+  SKYTREE_WEB_TICKET_URL,
+  WEEKDAY,
+  WEEKDAY_LOW,
+  WEEKEND,
+  yen,
+} from "../../../../lib/skytree-prices";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
@@ -49,41 +67,101 @@ const ROUTE = "/zh-tw/guides/attractions/tokyo-skytree-tickets";
 // weekend / on-the-day price table, 350 vs 450 table, Skytree vs Shibuya Sky vs Tokyo Tower
 // table, five-question FAQPage. Figures are the English page's (en.tokyo-skytree.jp/ticket/,
 // /open-hours/day_hours/ and tokyotower.co.jp/fee/, read 19 Nov 2026).
-const TITLE = "東京晴空塔門票價格 2026：350 vs 450 公尺比較與購票";
-const DESC =
-  "東京晴空塔門票價格：2026年11月19日官網確認，350公尺天望甲板 ¥1,800起，350＋450公尺套票線上 ¥3,000起，現場購票每張加 ¥500。";
+// R05 (2026-11-29): re-synced with the English rewrite — real weekday / weekend / peak prices
+// from the official web-ticket calendar (lib/skytree-prices.ts, shared with the English page),
+// date-band table, Fast Skytree Ticket section (none on sale, no priority admission), official
+// crowd-forecast table, Skytree vs Tokyo Tower price table, second Klook button
+// (skytreeFastTicket), rickshaw same-day card, FAQPage reset to the English five questions.
+// Hours for 29 Nov 2026 (9:00–22:00, last 21:00, sunset 16:27); Tokyo Tower read 29 Nov 2026.
+const TITLE = "東京晴空塔門票價格2026｜350與450比較・Fast Ticket";
+const DESC = `晴空塔門票2026：350公尺平日${yen(WEEKDAY.deck)}／假日${yen(WEEKEND.deck)}，350＋450聯票${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}，現場加${yen(ON_SITE_FEE)}，目前無Fast Ticket。`;
 
 const LOCALE = "zh-tw" as const;
 const P = PRICES.tokyoSkytree;
 const CHECKED = dateLabel(P.checked, LOCALE);
-const ADULT = priceLabel(P.adult, LOCALE);
-const CHILD = priceLabel(P.child, LOCALE);
 const FREE = priceLabel("Free", LOCALE);
 const SHIBUYA_SKY_CHECKED = dateLabel(PRICES.shibuyaSky.checked, LOCALE);
 const SHIBUYA_SKY_ADULT = priceLabel(PRICES.shibuyaSky.adult, LOCALE);
 
 const SKYTREE_URL = klookFor(skytreeTicket.url, LOCALE);
+const SKYTREE_FAST_URL = klookFor(skytreeFastTicket.url, LOCALE);
 const SKYTREE_TICKET_URL = "https://en.tokyo-skytree.jp/ticket/";
 const SKYTREE_HOURS_URL = "https://en.tokyo-skytree.jp/open-hours/day_hours/";
 const TOKYO_TOWER_FEE_URL = "https://www.tokyotower.co.jp/fee/";
 
+const plusFee = (n: number) => yen(n + ON_SITE_FEE);
+
+// R05: real per-date figures from the official web-ticket calendar, as on the English page.
 const priceRows = [
-  { ticket: "結論：350＋450 公尺聯票線上購買，成人", weekday: "¥3,000 起", weekend: "¥3,000 起", sameDay: "當日票價＋¥500" },
-  { ticket: "天望甲板（350 公尺）— 成人（15 歲以上）", weekday: ADULT, weekend: ADULT, sameDay: "當日票價＋¥500" },
-  { ticket: "天望甲板（350 公尺）— 兒童（6～14 歲）", weekday: CHILD, weekend: CHILD, sameDay: "當日票價＋¥500" },
-  { ticket: "350 公尺＋450 公尺聯票 — 兒童（6～14 歲）", weekday: "¥1,500 起", weekend: "¥1,500 起", sameDay: "當日票價＋¥500" },
-  { ticket: "現場加購天望迴廊（450 公尺）— 成人", weekday: "不單獨販售", weekend: "不單獨販售", sameDay: "¥1,400（無服務費）" },
-  { ticket: "現場加購天望迴廊（450 公尺）— 兒童", weekday: "不單獨販售", weekend: "不單獨販售", sameDay: "¥700（無服務費）" },
+  {
+    ticket: "結論：350＋450 公尺聯票線上購買，成人",
+    weekday: `${yen(WEEKDAY.combo)}（部分日期 ${yen(WEEKDAY_LOW.combo)}）`,
+    weekend: yen(WEEKEND.combo),
+    sameDay: `平日 ${plusFee(WEEKDAY.combo)}／週末 ${plusFee(WEEKEND.combo)}`,
+  },
+  {
+    ticket: "天望甲板（350 公尺）— 成人（15 歲以上）",
+    weekday: `${yen(WEEKDAY.deck)}（部分日期 ${yen(WEEKDAY_LOW.deck)}）`,
+    weekend: yen(WEEKEND.deck),
+    sameDay: `平日 ${plusFee(WEEKDAY.deck)}／週末 ${plusFee(WEEKEND.deck)}`,
+  },
+  {
+    ticket: "天望甲板（350 公尺）— 兒童（6～14 歲）",
+    weekday: `${yen(WEEKDAY.deckChild)}（${yen(WEEKDAY_LOW.deckChild)}）`,
+    weekend: yen(WEEKEND.deckChild),
+    sameDay: `${plusFee(WEEKDAY.deckChild)}／${plusFee(WEEKEND.deckChild)}`,
+  },
+  {
+    ticket: "350 公尺＋450 公尺聯票 — 兒童（6～14 歲）",
+    weekday: `${yen(WEEKDAY.comboChild)}（${yen(WEEKDAY_LOW.comboChild)}）`,
+    weekend: yen(WEEKEND.comboChild),
+    sameDay: `${plusFee(WEEKDAY.comboChild)}／${plusFee(WEEKEND.comboChild)}`,
+  },
+  {
+    ticket: "旺季日期（12/26～1/3、1/9～1/10）— 成人",
+    weekday: `${yen(PEAK.deck)}（350 公尺）／${yen(PEAK.combo)}（聯票）`,
+    weekend: `${yen(PEAK.deck)}／${yen(PEAK.combo)}`,
+    sameDay: `${plusFee(PEAK.deck)}／${plusFee(PEAK.combo)}`,
+  },
+  { ticket: "現場加購天望迴廊（450 公尺）— 成人", weekday: "不單獨販售", weekend: "不單獨販售", sameDay: `${yen(GALLERIA_ADD_ON.adult)}（無服務費）` },
+  { ticket: "現場加購天望迴廊（450 公尺）— 兒童", weekday: "不單獨販售", weekend: "不單獨販售", sameDay: `${yen(GALLERIA_ADD_ON.child)}（無服務費）` },
   { ticket: "5 歲以下", weekday: FREE, weekend: FREE, sameDay: FREE },
+];
+
+// Date bands, 29 Nov 2026 – 31 Jan 2027, official web-ticket calendar read 29 Nov 2026.
+const dateRows = [
+  { dates: "結論：平日最便宜", deck: `${yen(WEEKDAY_LOW.deck)}～${yen(WEEKDAY.deck)}`, combo: `${yen(WEEKDAY_LOW.combo)}～${yen(WEEKDAY.combo)}` },
+  { dates: "大部分平日（週一～週五）", deck: yen(WEEKDAY.deck), combo: yen(WEEKDAY.combo) },
+  { dates: "12 月 9 日、16 日，1 月 7 日、12 日", deck: yen(WEEKDAY_LOW.deck), combo: yen(WEEKDAY_LOW.combo) },
+  { dates: "週六、週日、12 月 25 日、1 月 11 日", deck: yen(WEEKEND.deck), combo: yen(WEEKEND.combo) },
+  { dates: "12 月 23～24 日、1 月 4～6 日", deck: yen(SHOULDER.deck), combo: yen(SHOULDER.combo) },
+  { dates: "12 月 26 日～1 月 3 日、1 月 9～10 日", deck: yen(PEAK.deck), combo: yen(PEAK.combo) },
+  { dates: "2027 年 2 月", deck: "尚未開賣（11 月 29 日）", combo: "尚未開賣（11 月 29 日）" },
 ];
 
 const floorRows = [
   { item: "結論", deck: "看景色就夠了", galleria: "想登得更高才值得；請買聯票" },
   { item: "高度", deck: "340、345、350 樓層", galleria: "445、450 樓層；最高點 451.2 公尺（Sorakara Point）" },
   { item: "怎麼進去", deck: "所有門票都包含", galleria: "從 350 樓層搭天望迴廊專用電梯；須先有天望甲板門票" },
-  { item: "成人票價", deck: "¥1,800 起", galleria: "線上聯票多 ¥1,200（¥3,000 起），或當天加購 ¥1,400" },
-  { item: "人潮與售罄", deck: "現場可買時段依當天而定；可能需要排隊", galleria: "當天加購可能因人數限制暫停販售；聯票已保留入場" },
-  { item: "當天服務費", deck: "櫃檯與售票機每張加 ¥500", galleria: "加購不收服務費" },
+  {
+    item: "成人票價（線上）",
+    deck: `平日 ${yen(WEEKDAY.deck)}／週末 ${yen(WEEKEND.deck)}`,
+    galleria: `聯票多 ${yen(WEEKDAY.combo - WEEKDAY.deck)}（${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}），或當天加購 ${yen(GALLERIA_ADD_ON.adult)}`,
+  },
+  { item: "景色", deck: "360 度玻璃展望台俯瞰東京", galleria: "從 445 公尺爬升到 450 公尺的傾斜玻璃迴廊；不可再入場" },
+  { item: "人潮與售罄", deck: "依官方人潮預測，每天 17:00–19:00 最擁擠", galleria: "當天加購可能因人數限制暫停販售；聯票已保留入場" },
+  { item: "當天服務費", deck: `櫃檯與售票機每張加 ${yen(ON_SITE_FEE)}`, galleria: "加購不收服務費" },
+];
+
+// R05: Skytree vs Tokyo Tower, price for price — the English page's vsTowerRows (Tokyo Tower
+// from tokyotower.co.jp/fee/, read 29 Nov 2026).
+const vsTowerRows = [
+  { item: "結論", skytree: "較高，平日貴 ¥700", tower: "較便宜、開得較晚、不必預約" },
+  { item: "下層展望台，成人", skytree: `平日 ${yen(WEEKDAY.deck)}／週末 ${yen(WEEKEND.deck)}（350 公尺）`, tower: "Main Deck（150 公尺）¥1,500，不分日期" },
+  { item: "上下兩層，成人", skytree: `${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}（350 公尺＋450 公尺）`, tower: "Top Deck Tour（150 公尺＋250 公尺）網路 ¥3,300／櫃檯 ¥3,500" },
+  { item: "當天購買", skytree: `每張加 ${yen(ON_SITE_FEE)}`, tower: "Main Deck 同價；Top Deck 櫃檯加 ¥200" },
+  { item: "兒童", skytree: `${yen(WEEKDAY.deckChild)}／${yen(WEEKEND.deckChild)}（6～14 歲）；5 歲以下免費`, tower: "¥900（國小、國中生），4 歲起 ¥600" },
+  { item: "最後入場", skytree: `${HOURS_ON_CHECK.last}（2026 年 11 月 29 日；依日期而定）`, tower: "Main Deck 22:30，Top Deck Tour 22:15" },
 ];
 
 const towerRows = [
@@ -95,9 +173,9 @@ const towerRows = [
   },
   {
     deck: "東京晴空塔（350 公尺／450 公尺）",
-    price: "¥1,800 起（350 公尺）；¥3,000 起（350＋450 公尺）；當天另加 ¥500",
-    hours: "10:00–22:00，最後入場 21:00（2026年11月19日；依日期而異）",
-    sunset: "室內、隔著玻璃；2026年11月19日日落 16:31",
+    price: `${yen(WEEKDAY.deck)}／${yen(WEEKEND.deck)}（350 公尺，平日／週末）；${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}（350＋450 公尺）；當天另加 ${yen(ON_SITE_FEE)}`,
+    hours: `${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}，最後入場 ${HOURS_ON_CHECK.last}（2026 年 11 月 29 日；依日期而異）`,
+    sunset: `室內、隔著玻璃；2026 年 11 月 29 日日落 ${HOURS_ON_CHECK.sunset}`,
   },
   {
     deck: "SHIBUYA SKY（229 公尺屋頂）",
@@ -113,21 +191,22 @@ const towerRows = [
   },
 ];
 
-// Same rows as the English guide's visitRows, read off en.tokyo-skytree.jp on 10 Nov 2026.
+// Same rows as the English guide's visitRows (en.tokyo-skytree.jp, 10 Nov 2026; hours and
+// crowd row updated 29 Nov 2026).
 const visitRows = [
-  { item: "營業時間（2026 年 11 月 10 日）", detail: "10:00–22:00，最後入場 21:00。營業時間按日期公布，可能未經通知變更；最後入場一律為關門前 1 小時。" },
+  { item: "營業時間（2026 年 11 月 29 日）", detail: "9:00–22:00（延長營業），最後入場 21:00；11 月 10 日與 19 日為 10:00–22:00。營業時間按日期公布，可能未經通知變更；最後入場一律為關門前 1 小時。" },
   { item: "更改日期或時段", detail: "不行。須取消後重新購買；聯票與 350 公尺門票之間互換也一樣。" },
   { item: "取消手續費（官方線上票）", detail: "參觀日 31 天前以前 0%，30 天前起至入場時間 20%，入場時間後 100%。購買後 59 分鐘內取消免手續費。" },
-  { item: "當天現場購票", detail: "4 樓售票櫃檯與售票機，每張加 ¥500。可買到的時段依當天而定，可能需要排隊。" },
+  { item: "當天現場購票", detail: `4 樓售票櫃檯與售票機，每張加 ${yen(ON_SITE_FEE)}。可買到的時段依當天而定，可能需要排隊。` },
   { item: "天望迴廊（450 公尺）", detail: "445–450 公尺，最高點 451.2 公尺（Sorakara Point）。由 350 公尺搭天望迴廊專用電梯上去；當天加購可能因人數限制暫停販售。" },
-  { item: "人較少的時段", detail: "平日下午、早上剛開門、關門前的晚間時段（依官方擁擠預測頁）。" },
+  { item: "人少與人多的時段", detail: "21:00 以及週二至週四的 10:00 最空；每天 17:00–19:00 最擁擠，週末則從 11:00 起就人多——依官方人潮預測頁（2026 年 11 月 29 日）。" },
   { item: "最近車站", detail: "東京晴空塔站（東武晴空塔線）、押上站（半藏門線等）。從淺草約 5 分鐘，從東京站約 20 分鐘。" },
 ];
 
 const whoFor = [
   {
     title: "只買 350 公尺就夠了，如果…",
-    desc: `如果只是想欣賞東京全景，就不需要加購。350 公尺是三層樓的主展望台，光是在這裡，就能將整片關東平原盡收眼底。成人 ${ADULT}，以每公尺的票價來算，是東京主要付費展望台中最便宜的一座。`,
+    desc: `如果只是想欣賞東京全景，就不需要加購。350 公尺是三層樓的主展望台，光是在這裡，就能將整片關東平原盡收眼底。成人線上購票，大部分平日 ${yen(WEEKDAY.deck)}、週末 ${yen(WEEKEND.deck)}。`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2l3 7h-6l3-7z" />
@@ -138,7 +217,7 @@ const whoFor = [
   },
   {
     title: "加買 450 公尺，如果…",
-    desc: "你特別想登上更高處。450 公尺是 Tembo Galleria（天望迴廊），沿著玻璃牆面向上延伸的空中迴廊，通往塔內最高的參觀樓層。線上聯票 ¥3,000 起；當天在 350 公尺票上加購，要再付 ¥1,400。",
+    desc: `你特別想登上更高處。450 公尺是 Tembo Galleria（天望迴廊），沿著玻璃牆面向上延伸的空中迴廊，通往塔內最高的參觀樓層。線上聯票平日 ${yen(WEEKDAY.combo)}、週末 ${yen(WEEKEND.combo)}；當天在 350 公尺票上加購，要再付 ${yen(GALLERIA_ADD_ON.adult)}。`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 20l8-16 8 16" />
@@ -148,7 +227,7 @@ const whoFor = [
   },
   {
     title: "選晚一點的時段，如果…",
-    desc: "比起遠方的地平線，你更想看夜景。在查核當天，展望台營業到 22:00，最後入場 21:00；白天時段售罄後，晚間時段通常還有空位。",
+    desc: "比起遠方的地平線，你更想看夜景。2026 年 11 月 29 日展望台營業到 22:00，最後入場 21:00；官方人潮預測把平日 21:00 這個時段列為一天中最空的時段。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -160,11 +239,11 @@ const whoFor = [
 const steps = [
   {
     title: "訂票前先決定只買 350 公尺還是買聯票",
-    desc: "想登上 450 公尺，就在線上購買聯票（成人 ¥3,000 起），比當天在 350 公尺票上加購（多 ¥1,400）便宜。只要有一點可能想上天望迴廊，就一開始買聯票。",
+    desc: `線上聯票裡的 450 公尺只多 ¥1,200（平日 ${yen(WEEKDAY.combo)} 對 ${yen(WEEKDAY.deck)}），比當天在 350 公尺票上加購的 ${yen(GALLERIA_ADD_ON.adult)} 便宜。只要有一點可能想上天望迴廊，就一開始買聯票。`,
   },
   {
     title: "線上訂指定日期的票",
-    desc: `官方網站販售指定日期的門票，票價為上述「起」價，實際金額可能更高。當天在 4 樓售票櫃檯或售票機購票，每張票需額外支付 ¥500 服務費——這就是提前購票最直接的好處。查核日 ${CHECKED}。`,
+    desc: `官方購票網站按日期定價：大部分平日 ${yen(WEEKDAY.deck)}／${yen(WEEKDAY.combo)}，週末 ${yen(WEEKEND.deck)}／${yen(WEEKEND.combo)}，新年期間 ${yen(PEAK.deck)}／${yen(PEAK.combo)}。當天在 4 樓售票櫃檯或售票機購票，每張票需額外支付 ${yen(ON_SITE_FEE)} 服務費——這就是提前購票最直接的好處。查核日 2026 年 11 月 29 日。`,
   },
   {
     title: "如果使用海外發行的信用卡，就透過售票平台購票",
@@ -172,47 +251,55 @@ const steps = [
   },
   {
     title: "查詢造訪當天的營業時間，不要只看一般時間",
-    desc: "晴空塔的營業時間依日期公布，官網也明確註明「營業時間可能未經公告即變更」，最後入場是閉館前一小時。在查核當天，展望台的時間是 10:00–22:00，最後入場 21:00。",
+    desc: `晴空塔的營業時間依日期公布，官網也明確註明「營業時間可能未經公告即變更」，最後入場是閉館前一小時。2026 年 11 月 29 日展望台的時間是 ${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}（延長營業），最後入場 ${HOURS_ON_CHECK.last}。`,
   },
 ];
 
-// The five questions in FAQPage (R02, as on the English page). The older answers stay on the
+// The five questions in FAQPage (R05, as on the English page). The older answers stay on the
 // page under 更多問題 but are not in the structured data.
 const faqItems: FaqItem[] = [
   {
-    q: "東京晴空塔門票多少錢？",
-    a: `東京晴空塔門票：天望甲板（350 公尺）成人（15 歲以上）${ADULT}、6～14 歲兒童 ${CHILD}；加上天望迴廊（450 公尺）的聯票成人 ¥3,000 起、兒童 ¥1,500 起，皆為線上指定日期與時段購買。當天在塔內購票每張加 ¥500。5 歲以下免費。這些都是「起」價：官網沒有另列平日與假日票價表，造訪日期的金額在結帳時顯示。官方網站查核日 ${CHECKED}。`,
+    q: "2026 年東京晴空塔門票多少錢？",
+    a: `依官方購票網站 2026 年 12 月與 2027 年 1 月的日期票價，成人線上購票在大部分平日為天望甲板（350 公尺）${yen(WEEKDAY.deck)}、天望甲板＋天望迴廊（450 公尺）聯票 ${yen(WEEKDAY.combo)}，週末為 ${yen(WEEKEND.deck)}／${yen(WEEKEND.combo)}。少數平日為 ${yen(WEEKDAY_LOW.deck)}／${yen(WEEKDAY_LOW.combo)}，12 月 26 日～1 月 3 日為 ${yen(PEAK.deck)}／${yen(PEAK.combo)}。6～14 歲兒童半價，5 歲以下免費。當天在塔內購票每張加 ${yen(ON_SITE_FEE)}。查核日 2026 年 11 月 29 日。`,
   },
   {
     q: "450 公尺天望迴廊值得去嗎？",
-    a: `如果登塔的目的就是想站得更高，就值得：它多了一段 445–450 公尺的傾斜玻璃空中迴廊，最高點 451.2 公尺，線上聯票只比單買天望甲板多 ¥1,200（成人 ¥3,000 起 vs ¥1,800 起）。如果重點是景色，350 公尺的天望甲板就已足夠。拿不定主意就買聯票：當天加購 450 公尺要 ¥1,400，而且官網表示這項販售可能因人數限制暫停。查核日 ${CHECKED}。`,
+    a: `如果登塔的目的就是想站得更高，就值得：它多了一段 445–450 公尺的傾斜玻璃空中迴廊，最高點 451.2 公尺，線上聯票只比單買天望甲板多 ¥1,200（成人平日 ${yen(WEEKDAY.combo)} 對 ${yen(WEEKDAY.deck)}）。如果重點是景色，350 公尺的天望甲板就已足夠。拿不定主意就買聯票：當天加購 450 公尺要 ${yen(GALLERIA_ADD_ON.adult)}，而且官網表示這項販售可能因人數限制暫停。查核日 2026 年 11 月 29 日。`,
   },
   {
     q: "東京晴空塔門票需要提前預訂嗎？",
-    a: `需要。當天在 4 樓售票櫃檯或售票機購票，每張票加收 ¥500 服務費——一家四口合計就是 ¥2,000——而官網也說明當天能買到的時段依當天而定。線上訂指定日期與時段的門票，可同時省掉服務費與櫃檯排隊。請注意更改規定：官方門票無法更改，只能取消；參觀日 31 天前以前取消免費，30 天前起收 20%。查核日 ${CHECKED}。`,
+    a: `需要。當天在 4 樓售票櫃檯或售票機購票，每張票加收 ${yen(ON_SITE_FEE)} 服務費——一家四口合計就是 ¥2,000——而官網也說明當天能買到的時段依當天而定。線上訂指定日期與時段的門票，可同時省掉服務費與櫃檯排隊。請注意更改規定：官方門票無法更改，只能取消；參觀日 31 天前以前取消免費，30 天前起收 20%。查核日 2026 年 11 月 29 日。`,
   },
   {
     q: "什麼時間去東京晴空塔最好？",
-    a: `想要人少，選平日下午或早上第一個時段；想看夜景，選關門前的一兩個小時——這是官方人潮預測頁面列出的三個時段。${CHECKED} 展望台營業 10:00–22:00，最後入場 21:00，日落時間是 16:31，所以 16:00 的時段剛好能看到天色變化。營業時間按日期公布，請查詢造訪當天的時間。`,
+    a: `官方人潮預測把每天 17:00–19:00 列為最擁擠的時段，週末則從 11:00 起就人多；最空的是 21:00，以及週二至週四的 10:00。想看天色變化又避開尖峰，就選平日 16:00 的時段——2026 年 11 月 29 日日落是 ${HOURS_ON_CHECK.sunset}——或 20:00 以後去看夜景。營業時間按日期公布（11 月 29 日為 ${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}，最後入場 ${HOURS_ON_CHECK.last}），請查詢造訪當天的時間。`,
   },
   {
-    q: "東京晴空塔和澀谷SKY 該選哪一個？",
-    a: `要高度與視野範圍選晴空塔——350 公尺與 450 公尺的室內玻璃展望台，成人 ¥1,800 起。要在澀谷十字路口上方 229 公尺的露天屋頂看夕陽選 SHIBUYA SKY，線上 ${SHIBUYA_SKY_ADULT}，依入場時間而定。第一次造訪、天氣晴朗只選一個的話，晴空塔的全景更遼闊；想拍出大家一眼就認得的澀谷景色，就選澀谷SKY。晴空塔票價查核日 ${CHECKED}；澀谷SKY ${SHIBUYA_SKY_CHECKED}。`,
+    q: "東京晴空塔有 Fast Skytree Ticket 或優先入場嗎？",
+    a: `沒有。官方 FAQ 寫明「We do not offer priority admission」（不提供優先入場），官方沿革頁也註明 2015 年 2 月 19 日起針對外國旅客推出的 Fast Skytree Ticket 目前已無法購買。Klook 仍以「Fast Ticket」名稱販售 350 公尺＋450 公尺門票，請把它當作一般聯票。想少排隊，就線上訂指定時段的門票，可以避開 4 樓售票隊伍與 ${yen(ON_SITE_FEE)} 服務費。查核日 2026 年 11 月 29 日。`,
   },
 ];
 
 const moreQuestions: FaqItem[] = [
+  {
+    q: "東京晴空塔和澀谷SKY 該選哪一個？",
+    a: `要高度與視野範圍選晴空塔——350 公尺與 450 公尺的室內玻璃展望台，成人平日 ${yen(WEEKDAY.deck)}。要在澀谷十字路口上方 229 公尺的露天屋頂看夕陽選 SHIBUYA SKY，線上 ${SHIBUYA_SKY_ADULT}，依入場時間而定。第一次造訪、天氣晴朗只選一個的話，晴空塔的全景更遼闊；想拍出大家一眼就認得的澀谷景色，就選澀谷SKY。晴空塔票價查核日 2026 年 11 月 29 日；澀谷SKY ${SHIBUYA_SKY_CHECKED}。`,
+  },
+  {
+    q: "東京晴空塔比東京鐵塔貴嗎？",
+    a: `是的。東京鐵塔 Main Deck（150 公尺）成人不分日期 ¥1,500；晴空塔天望甲板（350 公尺）線上購票大部分平日 ${yen(WEEKDAY.deck)}、週末 ${yen(WEEKEND.deck)}。兩座塔的上層展望台方面，東京鐵塔 Top Deck Tour 網路 ¥3,300，晴空塔聯票 ${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}。查核日 2026 年 11 月 29 日。`,
+  },
   {
     q: "350 公尺和 450 公尺差在哪裡？",
     a: "350 公尺的 Tembo Deck（天望甲板）是主要觀景區，共分為三層，所有門票都包含。450 公尺是 Tembo Galleria（天望迴廊），沿著玻璃牆面向上延伸的空中迴廊，通往塔內最高的參觀樓層。不能只買 450 公尺的門票：必須先持有 350 公尺的門票，可以在線上購買聯票，或在現場售票機加購（成人 ¥1,400）。",
   },
   {
     q: "450 公尺的票可以線上買嗎？",
-    a: `不能單買。官方網站只把 450 公尺放在聯票裡賣；如果已購買 350 公尺門票，到現場才決定加購 450 公尺，就在館內售票機加購，成人 ¥1,400、6～14 歲兒童 ¥700。在線上購買聯票比較划算——成人 ¥3,000 起，分兩次買則是 ¥1,800 再加 ¥1,400。查核日 ${CHECKED}。`,
+    a: `不能單買。官方網站只把 450 公尺放在聯票裡賣；如果已購買 350 公尺門票，到現場才決定加購 450 公尺，就在館內售票機加購，成人 ¥1,400、6～14 歲兒童 ¥700。在線上購買聯票比較划算——成人平日 ${yen(WEEKDAY.combo)}，分兩次買則是 ${yen(WEEKDAY.deck)} 再加 ¥1,400。查核日 ${CHECKED}。`,
   },
   {
     q: "東京晴空塔的營業時間是？",
-    a: `東京晴空塔的營業時間依日期公布，並非全年固定，官網也註明「營業時間可能未經公告即變更」，最後入場是閉館前一小時。在查核當天，展望台的時間是 10:00–22:00，最後入場 21:00。如果打算在這裡待到晚上，請先查詢造訪當天的營業時間。查核日 ${CHECKED}。`,
+    a: `東京晴空塔的營業時間依日期公布，並非全年固定，官網也註明「營業時間可能未經公告即變更」，最後入場是閉館前一小時。2026 年 11 月 29 日展望台的時間是 9:00–22:00（延長營業），最後入場 21:00。如果打算在這裡待到晚上，請先查詢造訪當天的營業時間。查核日 ${CHECKED}。`,
   },
   {
     q: "在東京晴空塔看得到富士山嗎？",
@@ -260,15 +347,19 @@ const tripPrepItems = [
   }),
 ];
 
-// P01 (14 Nov 2026): the same-day cards under the main CTA, as on the English page — an Asakusa
-// guided walk (6.5%), an Asakusa kimono rental (6.5%) and the Tokyo Subway Ticket (5%). The pass
-// reuses the label below; the Around-the-tower block drops it so it is not listed twice.
-const sameDayCards: KlookSameDayCard[] = [
+// P01 (14 Nov 2026) / R05 (29 Nov 2026): the same-day cards under the main CTA, as on the
+// English page. Translated in the array's index order; rendered in the English order
+// [1, 4, 2, 0, 3] — kimono, rickshaw, subway pass, walking tour, cruise — with the eSIM card
+// directly after. The pass reuses the label below; the Around-the-tower block drops it so it
+// is not listed twice.
+const sameDayCardsByIndex: KlookSameDayCard[] = [
   withKlookLocale(skytreeSameDayCards[0], "zh-tw", {"kind":"導覽","label":"淺草、淺草寺半日徒步導覽","ctaLabel":"查看淺草步行導覽 →","why":"由英語導遊帶你走訪雷門、仲見世商店街與淺草寺；從晴空塔搭淺草線兩站就到。"}),
   withKlookLocale(skytreeSameDayCards[1], "zh-tw", {"kind":"和服","label":"和服租借＋髮型設計（愛和服 淺草1號店）","ctaLabel":"查看淺草和服租借 →","why":"租借 6 小時，含髮型設計，店家位於淺草，從晴空塔搭車只要兩站。"}),
   { ...withKlookLocale(skytreeSameDayCards[2], "zh-tw"), label: tripPrepItems[3].label, ctaLabel: tripPrepItems[3].ctaLabel, kind: "票券", why: "押上站有半藏門線與都營淺草線，24／48／72 小時票就能往返晴空塔與淺草。" },
   withKlookLocale(skytreeSameDayCards[3], "zh-tw", {"kind":"遊船","label":"淺草－台場 東京水邊線遊船","ctaLabel":"查看隅田川遊船 →","why":"從晴空塔對岸的淺草出發，沿隅田川一路開到台場——參觀完展望台後可以接著安排的行程。"}),
+  withKlookLocale(skytreeSameDayCards[4], "zh-tw", {"kind":"導覽","label":"淺草人力車（えびす屋）","ctaLabel":"查看淺草人力車 →","why":"從雷門出發、繞經淺草寺，30 分鐘到 2 小時；從晴空塔搭淺草線兩站就到。"}),
 ];
+const sameDayCards: KlookSameDayCard[] = [1, 4, 2, 0, 3].map((i) => sameDayCardsByIndex[i]);
 const aroundTowerItems = tripPrepItems.filter((item) => !sameDayCards.some((card) => card.url === item.url));
 
 const tourPicks = [
@@ -287,6 +378,8 @@ const tourPicks = [
 ];
 
 const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "東京晴空塔門票" }];
+
+const CROWD_DAYS = ["時段", "週一", "週二", "週三", "週四", "週五", "週六", "週日／假日"];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -320,15 +413,14 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新於 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            東京晴空塔門票價格 2026： <br />350 vs 450 公尺比較與購票
+            東京晴空塔門票價格2026｜ <br />350與450比較・Fast Ticket
           </h1>
           <p className={styles.heroSubtitle}>
-            東京晴空塔門票：350 公尺天望甲板成人 ¥1,800 起，加上 450 公尺天望迴廊的聯票 ¥3,000 起（官網查核日
-            {CHECKED}；票價依日期而異，實際價格可能更高）。線上購買指定日期與時段的門票，可省下在現場櫃檯或售票機購票時每張 ¥500
-            的服務費，而現場能買到的時段依當天而定——想要的時段，尤其是傍晚，最好先訂。
+            官方日期行事曆上的平日與週末票價、350 公尺天望甲板與 450 公尺天望迴廊的比較、Fast Skytree Ticket
+            現在的狀況，以及官方人潮預測中最擁擠的時段。
           </p>
           <div className={styles.heroBadges}>
-            {[`更新於 ${updatedLabel}`, "官方票價", "350 公尺 vs 450 公尺"].map((t) => (
+            {["官方日期票價", "350 公尺 vs 450 公尺", "人潮預測"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -340,12 +432,19 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
       <div className={styles.content}>
         <Disclosure />
 
-        {/* R02: the answer in the first body paragraph, ahead of the boxes */}
+        {/* R05: the answer in the first body paragraph, ahead of the boxes */}
         <p className={styles.bodyText}>
-          東京晴空塔門票：天望甲板（350 公尺）成人 ¥1,800 起，天望甲板＋天望迴廊（450 公尺）聯票 ¥3,000 起，
-          皆為在官方網站線上指定日期與時段購買（查核日 {CHECKED}）；6～14 歲兒童分別為 ¥900 起與 ¥1,500 起。
-          當天在塔內購票，每張票須在造訪日期的票價之外加收 ¥500；官網沒有另列平日與假日票價表，造訪日期的金額在結帳時顯示。
-          如果有可能想登上 450 公尺的空中迴廊，就線上買聯票：當天加購要多付 ¥1,400，而且這項販售可能因人數限制暫停。
+          東京晴空塔成人門票在官網線上指定日期與時段購買，天望甲板（350 公尺）平日 {yen(WEEKDAY.deck)}、週末{" "}
+          {yen(WEEKEND.deck)}，天望甲板＋天望迴廊（450 公尺）聯票 {yen(WEEKDAY.combo)}／{yen(WEEKEND.combo)}
+          （依官方購票網站 2026 年 12 月與 2027 年 1 月的日期票價，2026 年 11 月 29 日查核）。同一張票當天在塔內購買要多付{" "}
+          {yen(ON_SITE_FEE)}——350 公尺為 {plusFee(WEEKDAY.deck)}／{plusFee(WEEKEND.deck)}，聯票為{" "}
+          {plusFee(WEEKDAY.combo)}／{plusFee(WEEKEND.combo)}。目前已沒有 Fast Skytree Ticket 或優先入場，
+          線上訂指定時段的門票就是最快的入場方式。
+        </p>
+        <p className={styles.bodyText}>
+          還不確定要不要選晴空塔？
+          <Link href="/guides/attractions/tokyo-observation-decks">澀谷SKY 與晴空塔比較（英文）</Link>
+          把它和澀谷SKY 的露天屋頂、東京鐵塔與新宿的免費展望台並排比較。
         </p>
 
         {/* Quick Answer Box */}
@@ -356,37 +455,41 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>350 公尺（成人）</p>
-                <p className={styles.verdictStatValue}>¥1,800 起</p>
+                <p className={styles.verdictStatLabel}>350 公尺，成人，平日／週末</p>
+                <p className={styles.verdictStatValue}>{yen(WEEKDAY.deck)}／{yen(WEEKEND.deck)}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>350 公尺＋450 公尺聯票</p>
-                <p className={styles.verdictStatValue}>¥3,000 起</p>
+                <p className={styles.verdictStatLabel}>350＋450 公尺聯票</p>
+                <p className={styles.verdictStatValue}>{yen(WEEKDAY.combo)}／{yen(WEEKEND.combo)}</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>當天購票</p>
-                <p className={styles.verdictStatValue}>每張需額外支付 ¥500</p>
+                <p className={styles.verdictStatValue}>每張加 {yen(ON_SITE_FEE)}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>5 歲以下</p>
-                <p className={styles.verdictStatValue}>{FREE}</p>
+                <p className={styles.verdictStatLabel}>優先入場／Fast Ticket</p>
+                <p className={styles.verdictStatValue}>未提供</p>
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>結論：</strong>線上訂指定日期的票。晴空塔在當天售票櫃檯每張票收 ¥500 服務費，
+              <strong>結論：</strong>線上訂指定日期的票。晴空塔在當天售票櫃檯每張票收 {yen(ON_SITE_FEE)} 服務費，
               因此提前訂票可省下官方明確標示的費用。只要你有可能想登上 450 公尺的天望迴廊，
-              一開始就買聯票——之後到現場再加購要多付 ¥1,400。票價資料取自官方網站，查核日 {CHECKED}。
+              一開始就買聯票——之後到現場再加購要 {yen(GALLERIA_ADD_ON.adult)}，而不是 ¥1,200。票價取自官方日期行事曆，2026 年 11 月 29 日查核。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SKYTREE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 在 Klook 查看東京晴空塔門票 →
+              </KlookLink>
+              <KlookLink href={SKYTREE_FAST_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                Klook 的 350＋450 公尺「Fast Ticket」商品 →
               </KlookLink>
               <GygCompareButton slug="zh-tw-tokyo-skytree-tickets" listing={gygTokyoSkytree} />
             </div>
           </div>
         </div>
 
-        {/* P01: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTA. */}
+        {/* R05: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTAs; the
+            20% eSIM card follows. */}
         <KlookSameDayCards heading="晴空塔同一天還能預訂什麼？" cards={sameDayCards} />
 
         <BookingEsimCard />
@@ -415,8 +518,8 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>票價</span>
           <h2 className={styles.sectionTitle}>2026 年東京晴空塔門票多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            成人 350 公尺天望甲板 ¥1,800 起、加上 450 公尺天望迴廊的聯票 ¥3,000 起；6～14 歲兒童分別為 ¥900 起與
-            ¥1,500 起。在塔內現場購票每張加 ¥500。
+            成人天望甲板（350 公尺）大部分平日 {yen(WEEKDAY.deck)}、週末 {yen(WEEKEND.deck)}，加上天望迴廊（450 公尺）的聯票{" "}
+            {yen(WEEKDAY.combo)}／{yen(WEEKEND.combo)}；6～14 歲兒童半價。在塔內購票每張加 {yen(ON_SITE_FEE)}。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -442,20 +545,55 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：{P.checked} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>。
-            官方頁面列的是「起」價，沒有另列平日與假日票價表，所以兩欄都是同一個起價；結帳時顯示的造訪日期金額才是實際票價。
-            ¥500 現場服務費按每張票計算，4 樓售票櫃檯與售票機都適用；天望迴廊加購票不收服務費。
+            最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">官方購票網站（日期行事曆）</a>{" "}
+            與 <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>。票價適用於
+            2026 年 11 月 29 日～2027 年 1 月 31 日；門票頁列的是「¥1,800 起／¥3,000 起」，但這段期間沒有任何日期是這個價格。
+            {yen(ON_SITE_FEE)} 現場服務費按每張票計算，4 樓售票櫃檯與售票機都適用；天望迴廊加購票不收服務費。
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            造訪日期的晴空塔門票多少錢（2026 年 12 月～2027 年 1 月）？
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            平日最便宜：大部分平日 350 公尺為 {yen(WEEKDAY.deck)}，其中四天為 {yen(WEEKDAY_LOW.deck)}；12 月 26 日～1 月 3 日則為{" "}
+            {yen(PEAK.deck)}。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["日期", "天望甲板（350 公尺），成人", "350＋450 公尺聯票，成人"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dateRows.map((row, i) => (
+                    <tr key={row.dates} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.deck}</td>
+                      <td className={styles.tdPrice}>{row.combo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_WEB_TICKET_URL}</a>。
+            線上指定日期與時段購買；6～14 歲兒童為成人半價。2027 年 2 月的日期在 11 月 29 日尚未開賣。
           </p>
         </section>
 
         {/* Which ticket */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>哪一種票</span>
-          <h2 className={styles.sectionTitle}>450 公尺天望迴廊值得比 350 公尺多花錢嗎？</h2>
+          <h2 className={styles.sectionTitle}>350 vs 450：天望迴廊值得嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            只有特別想登上更高的地方，才值得多花這筆錢。成人聯票比只買 350 公尺多 ¥1,200（¥3,000 起 vs ¥1,800 起），
-            從 350 公尺再往上到 445–450 公尺的玻璃迴廊，最高點 451.2 公尺。如果拿不定主意，就在線上購買聯票——當天再加購
-            450 公尺要 ¥1,400，而且官網表示人多時可能暫停販售。
+            只有特別想登上更高的地方，才值得多花這筆錢。不論哪一天，成人聯票都比只買天望甲板多 ¥1,200（平日{" "}
+            {yen(WEEKDAY.combo)} 對 {yen(WEEKDAY.deck)}），從 350 公尺再往上到 445–450 公尺的玻璃迴廊，最高點 451.2 公尺。
+            如果拿不定主意，就在線上購買聯票——當天再加購 450 公尺要 {yen(GALLERIA_ADD_ON.adult)}，而且官網表示這項販售可能因人數限制暫停。
           </p>
           <div className={styles.tableWrap} style={{ marginBottom: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -480,8 +618,10 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginBottom: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：{P.checked} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>
-            （票價、加購與人數限制說明）；樓層高度取自官方天望迴廊樓層介紹頁（2026年11月10日資料）。
+            最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>
+            （加購與人數限制說明）、官方購票網站日期行事曆（票價）、官方天望迴廊樓層介紹頁（高度、不可再入場）與{" "}
+            <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>
+            （人潮）。官網沒有公布兩個展望台的參觀所需時間。
           </p>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
@@ -520,21 +660,42 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
         {/* At the door */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>當天</span>
-          <h2 className={styles.sectionTitle}>東京晴空塔門票可以現場買嗎？</h2>
+          <h2 className={styles.sectionTitle}>東京晴空塔門票需要提前預訂嗎？</h2>
           <p className={styles.bodyText}>
-            可以，在 4 樓售票櫃檯與售票機買，但每張比線上貴 ¥500；官網也說明當天能買到的時段依當天而定，
-            購票可能要排隊。450 公尺天望迴廊加購票在 350 公尺天望甲板內的售票機販售、不收服務費，但人多時可能暫停販售。
+            需要：同一張票在塔內購買要多付 {yen(ON_SITE_FEE)}——平日 350 公尺是 {plusFee(WEEKDAY.deck)} 而不是{" "}
+            {yen(WEEKDAY.deck)}——而且官網說明當天能買到的時段依當天而定，4 樓售票櫃檯與售票機可能要排隊。
+            450 公尺天望迴廊加購票在天望甲板內的售票機販售、不收服務費，但天望迴廊人數已滿時可能暫停販售。
+          </p>
+        </section>
+
+        {/* R05: Fast Skytree Ticket */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Fast Ticket</span>
+          <h2 className={styles.sectionTitle}>需要買 Fast Skytree Ticket（優先入場）嗎？</h2>
+          <p className={styles.bodyText}>
+            不需要——因為根本買不到。官方 FAQ 對「是否提供優先入場？」的回答是「We do not offer priority
+            admission」（不提供優先入場），官方沿革頁也註明 2015 年 2 月 19 日起針對外國旅客販售的 Fast Skytree
+            Ticket 目前已無法購買。Klook 仍沿用舊的「Fast Ticket」商品名稱販售 350 公尺＋450 公尺門票；請把它當作聯票，
+            並在商品頁確認包含的內容。
+          </p>
+          <p className={styles.bodyText}>
+            真正能省時間的是指定時段門票本身：線上預訂，就能避開 4 樓的購票隊伍與 {yen(ON_SITE_FEE)} 服務費。
+            但它避不開展望台上的人潮——官方預測每天 17:00 到 19:00 最擁擠，週末則從 15:00 起——所以選哪個時段，比選哪種票更重要。
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_FAQ_URL} target="_blank" rel="noopener">{SKYTREE_FAQ_URL}</a>{" "}
+            與 <a href={SKYTREE_TIMELINE_URL} target="_blank" rel="noopener">{SKYTREE_TIMELINE_URL}</a>。
           </p>
         </section>
 
         {/* Best time */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>時段</span>
-          <h2 className={styles.sectionTitle}>什麼時候去東京晴空塔最好？</h2>
+          <h2 className={styles.sectionTitle}>什麼時間去東京晴空塔最好？</h2>
           <p className={styles.bodyText}>
-            想要人少，選平日下午或早上第一個時段；想看夜景，選關門前的一兩個小時。這是官方人潮預測頁面列出的三個時段，
-            並提醒新年、黃金週與春假期間人更多。日落時間隨季節改變——官方每日營業時間頁顯示 {CHECKED} 的日落是 16:31——傍晚時段請對照造訪當天的日落時間。
-            想把晴空塔排進東京行程，可以看{" "}
+            官方人潮預測中最空的時段是 21:00，以及週二至週四的 10:00；最擁擠的是每天 17:00–19:00，日落與傍晚的時段都在這時候額滿。
+            平日 16:00 的時段可以在尖峰前看到天色變化——官方每日營業時間頁顯示 2026 年 11 月 29 日的日落是{" "}
+            {HOURS_ON_CHECK.sunset}——週末則從 11:00 起就比較擁擠。想把晴空塔排進東京行程，可以看{" "}
             <Link href="/zh-tw/guides/attractions/things-to-do-tokyo">東京必做清單</Link>{" "}
             裡還有哪些需要預約時段的景點。
           </p>
@@ -562,6 +723,86 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
               </table>
             </div>
           </div>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            東京晴空塔什麼時候最擁擠？
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            每天 17:00 到 19:00：官方預測在週五至週日把這段時間列為最高等級，週一至週四則是次高等級。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {CROWD_DAYS.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700 }}>
+                    <td className={styles.tdProvider}>結論</td>
+                    <td colSpan={7} style={{ fontSize: "0.88rem" }}>
+                      21:00 與 10:00（週二～週四）最空；17:00–19:00 最擁擠；週末從 11:00 起人多
+                    </td>
+                  </tr>
+                  {CROWD_HOURS.map((row) => (
+                    <tr key={row.hour}>
+                      <td className={styles.tdProvider}>{row.hour}</td>
+                      {row.levels.map((lv, i) => (
+                        <td key={i} style={{ fontSize: "0.88rem", fontWeight: lv >= 5 ? 700 : undefined }}>{lv}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>。
+            官方等級分為 1（推薦）、2、3、5、7（擁擠），依過去的擁擠狀況製作；官方也指出新年、黃金週與春假期間人更多。
+          </p>
+        </section>
+
+        {/* R05: Skytree vs Tokyo Tower, price only */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>價格比較</span>
+          <h2 className={styles.sectionTitle}>東京晴空塔和東京鐵塔哪個便宜？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            東京鐵塔：Main Deck ¥1,500，比晴空塔平日的 350 公尺天望甲板（{yen(WEEKDAY.deck)}）便宜 {yen(WEEKDAY.deck - 1500)}，
+            比週末（{yen(WEEKEND.deck)}）便宜 {yen(WEEKEND.deck - 1500)}。晴空塔的高度則是兩倍以上——350 公尺對 150 公尺。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "東京晴空塔", "東京鐵塔"].map((h) => (
+                      <th key={h || "item"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {vsTowerRows.map((row, i) => (
+                    <tr key={row.item} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.skytree}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.tower}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">晴空塔官方購票網站日期行事曆</a>{" "}
+            與 <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>。連免費的都廳展望室與澀谷SKY
+            一起比較，請看
+            <Link href="/guides/attractions/tokyo-observation-decks">東京展望台比較（英文）</Link>；
+            東京鐵塔本身的門票，請看
+            <Link href="/guides/attractions/tokyo-tower-tickets">東京鐵塔門票指南（英文）</Link>。
+          </p>
         </section>
 
         {/* vs other decks */}
@@ -569,7 +810,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>東京晴空塔、澀谷SKY、東京鐵塔：該買哪一張票？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            晴空塔是「高度」的選擇，350 公尺天望甲板 ¥1,800 起。如果真正想在俯瞰澀谷十字路口的露天觀景台欣賞夕陽，
+            晴空塔是「高度」的選擇，350 公尺天望甲板平日 {yen(WEEKDAY.deck)}。如果真正想在俯瞰澀谷十字路口的露天觀景台欣賞夕陽，
             <Link href="/zh-tw/guides/attractions/shibuya-sky-tickets">澀谷SKY 門票</Link>
             更值得；如果想要最便宜的付費展望台、最晚的入場時間，
             <Link href="/guides/attractions/tokyo-tower-tickets">東京鐵塔門票（英文）</Link>
@@ -608,8 +849,8 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：晴空塔 {P.checked} — <a href={SKYTREE_HOURS_URL} target="_blank" rel="noopener">{SKYTREE_HOURS_URL}</a>；
-            東京鐵塔 2026-11-19 — <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>；
+            最後確認：晴空塔 {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_HOURS_URL} target="_blank" rel="noopener">{SKYTREE_HOURS_URL}</a>；
+            東京鐵塔 {SKYTREE_PRICES_CHECKED} — <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>；
             SHIBUYA SKY 票價 {PRICES.shibuyaSky.checked} —{" "}
             <a href={PRICES.shibuyaSky.sourceUrl} target="_blank" rel="noopener">{PRICES.shibuyaSky.sourceUrl}</a>
             （營業時間取自 gotokyo.org，2026年11月14日）。
@@ -695,7 +936,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>提前線上訂票，省下現場購票服務費</h2>
             <p className={styles.ctaBannerDesc}>
-              當天購票每人要另加 ¥500 服務費。線上預訂指定日期的門票，既能省下這筆費用，也不用在現場排隊購票——
+              當天購票每人要另加 {yen(ON_SITE_FEE)} 服務費。線上預訂指定日期的門票，既能省下這筆費用，也不用在現場排隊購票——
               而 Klook 的結帳介面有中文，用海外發行的信用卡也能付款。
             </p>
             <div className={styles.pickCtaRow}>

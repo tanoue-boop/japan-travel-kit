@@ -484,9 +484,9 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             This page is for choosing. Once you have picked, the{" "}
             <Link href="/guides/attractions/tokyo-skytree-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Tokyo Skytree tickets guide
-            </Link>
-            , the{" "}
+              Tokyo Skytree tickets
+            </Link>{" "}
+            guide, the{" "}
             <Link href="/guides/attractions/shibuya-sky-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
               Shibuya Sky tickets
             </Link>{" "}
@@ -787,11 +787,12 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             Skytree sits in Oshiage, near Asakusa, so it pairs neatly with a day exploring old Tokyo. It is
             generally easier to book than Shibuya Sky, but the same-day counter adds a ¥500 service fee, so
-            buying online still saves money as well as time — our{" "}
+            buying online still saves money as well as time. The official date calendar prices the 350 m deck at
+            ¥2,200 on most weekdays and ¥2,800 at weekends in December 2026 and January 2027 — the{" "}
             <Link href="/guides/attractions/tokyo-skytree-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Tokyo Skytree tickets guide
+              Tokyo Skytree tickets
             </Link>{" "}
-            has the full tier table.
+            page has every date band and the 350 vs 450 comparison.
           </p>
         </section>
 

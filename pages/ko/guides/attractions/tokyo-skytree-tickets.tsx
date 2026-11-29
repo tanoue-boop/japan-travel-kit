@@ -23,6 +23,7 @@ import { GygCompareButton } from "../../../../components/GygCompare";
 import { gygTokyoSkytree } from "../../../../lib/gyg-links";
 import {
   skytreeTicket,
+  skytreeFastTicket,
   skytreeAquariumCombo,
   fujiHakoneDayTour,
   tokyoSightseeingBusTour,
@@ -36,19 +37,38 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import {
+  CROWD_HOURS,
+  GALLERIA_ADD_ON,
+  HOURS_ON_CHECK,
+  ON_SITE_FEE,
+  PEAK,
+  SHOULDER,
+  SKYTREE_CONGESTION_URL,
+  SKYTREE_FAQ_URL,
+  SKYTREE_PRICES_CHECKED,
+  SKYTREE_TIMELINE_URL,
+  SKYTREE_WEB_TICKET_URL,
+  WEEKDAY,
+  WEEKDAY_LOW,
+  WEEKEND,
+  yen,
+} from "../../../../lib/skytree-prices";
 
 // Mirrors the English guide (/guides/attractions/tokyo-skytree-tickets) block for block as of
 // 2026-11-01, re-synced 2026-11-10 (answer-first opening, question headings, hours and
-// cancellation table, three FAQs), and again 2026-11-19 (R02: answer paragraph, weekday/weekend
-// price table, 350 vs 450 table, Skytree vs Shibuya Sky vs Tokyo Tower table, five-question FAQPage).
-// Every figure comes from that page or lib/attraction-prices.ts.
+// cancellation table, three FAQs), again 2026-11-19 (R02: answer paragraph, weekday/weekend
+// price table, 350 vs 450 table, Skytree vs Shibuya Sky vs Tokyo Tower table, five-question FAQPage),
+// and 2026-11-29 (R05: per-date prices from the official web-ticket calendar, date-band table,
+// Fast Skytree Ticket section, crowd forecast table, Skytree vs Tokyo Tower price table, rickshaw
+// card). Every figure comes from that page, lib/skytree-prices.ts or lib/attraction-prices.ts.
 
 const ROUTE = "/ko/guides/attractions/tokyo-skytree-tickets";
 // H1 renders this same string: Google had replaced the old title with the breadcrumb
 // run-on "일본 여행 준비 가이드도쿄 스카이트리 티켓".
-const TITLE = "도쿄 스카이트리 티켓 가격 2026: 350m와 450m 비교";
+const TITLE = "도쿄 스카이트리 티켓 2026｜350 vs 450·패스트 티켓";
 const DESC =
-  "스카이트리 티켓, 2026년 11월 19일 공식 확인: 350m ¥1,800부터, 350+450m 콤보 온라인 ¥3,000부터, 현장 +¥500";
+  "스카이트리 티켓: 350m 평일 ¥2,200·주말 ¥2,800, 350+450m ¥3,400·¥4,000, 현장 +¥500, 패스트 티켓 없음";
 
 const P = PRICES.tokyoSkytree;
 const CHECKED = dateLabel(P.checked, "ko");
@@ -99,7 +119,12 @@ const sameDayCards: KlookSameDayCard[] = [
   withKlookLocale(skytreeSameDayCards[1], "ko", {"kind":"기모노","label":"기모노 대여＋헤어 스타일링(아이와후쿠 아사쿠사 1호점)","ctaLabel":"아사쿠사 기모노 대여 보기 →","why":"헤어 스타일링이 포함된 6시간 대여로, 매장은 타워에서 두 정거장 떨어진 아사쿠사에 있습니다."}),
   { ...withKlookLocale(skytreeSameDayCards[2], "ko"), label: tripPrepItems[3].label, ctaLabel: tripPrepItems[3].ctaLabel, kind: "패스", why: "오시아게역에는 한조몬선과 도에이 아사쿠사선이 지나므로 24/48/72시간 티켓으로 타워와 아사쿠사를 오갈 수 있습니다." },
   withKlookLocale(skytreeSameDayCards[3], "ko", {"kind":"크루즈","label":"아사쿠사–오다이바 크루즈(도쿄 미즈베 라인)","ctaLabel":"스미다강 크루즈 보기 →","why":"타워 건너편 강변에 있는 아사쿠사에서 출발해 스미다강을 따라 오다이바까지 갑니다. 전망대 관람 후 다음 목적지로 이동할 때 이용할 수 있습니다."}),
+  withKlookLocale(skytreeSameDayCards[4], "ko", {"kind":"투어","label":"아사쿠사 인력거 투어(에비스야)","ctaLabel":"아사쿠사 인력거 보기 →","why":"가미나리몬에서 센소지 주변을 30분~2시간 동안 인력거로 돕니다. 타워에서 아사쿠사선으로 두 정거장입니다."}),
 ];
+// R05: rendered in the English page's order — kimono, rickshaw, subway pass, walking tour, cruise.
+const sameDayOrdered = [1, 4, 2, 0, 3].map((i) => sameDayCards[i]);
+const FAST_TICKET_URL = klookFor(skytreeFastTicket.url, "ko");
+const plusFee = (n: number) => yen(n + ON_SITE_FEE);
 const aroundTowerItems = tripPrepItems.filter((item) => !sameDayCards.some((card) => card.url === item.url));
 
 const tourPicks = [
@@ -117,31 +142,78 @@ const tourPicks = [
   }),
 ];
 
-const SAME_DAY = "방문일 가격＋¥500";
 const NOT_SOLD_ALONE = "단독 판매 없음";
+const LOW = (n: number) => `(일부 날짜 ${yen(n)})`;
 
+// R05: real weekday / weekend figures from the official web-ticket calendar, as on the English page.
 const priceRows = [
   {
     ticket: "결론: 콤보(350m＋450m) 온라인, 성인",
-    weekday: "¥3,000부터",
-    weekend: "¥3,000부터",
-    sameDay: SAME_DAY,
+    weekday: `${yen(WEEKDAY.combo)} ${LOW(WEEKDAY_LOW.combo)}`,
+    weekend: yen(WEEKEND.combo),
+    sameDay: `평일 ${plusFee(WEEKDAY.combo)}／주말 ${plusFee(WEEKEND.combo)}`,
   },
-  { ticket: "덴보 데크(350m) — 성인(만 15세 이상)", weekday: ADULT, weekend: ADULT, sameDay: SAME_DAY },
-  { ticket: "덴보 데크(350m) — 어린이(만 6~14세)", weekday: CHILD, weekend: CHILD, sameDay: SAME_DAY },
-  { ticket: "콤보 350m＋450m — 어린이(만 6~14세)", weekday: "¥1,500부터", weekend: "¥1,500부터", sameDay: SAME_DAY },
-  { ticket: "덴보 회랑(450m) 현장 추가 — 성인", weekday: NOT_SOLD_ALONE, weekend: NOT_SOLD_ALONE, sameDay: "¥1,400(수수료 없음)" },
-  { ticket: "덴보 회랑(450m) 현장 추가 — 어린이", weekday: NOT_SOLD_ALONE, weekend: NOT_SOLD_ALONE, sameDay: "¥700(수수료 없음)" },
+  {
+    ticket: "덴보 데크(350m) — 성인(만 15세 이상)",
+    weekday: `${yen(WEEKDAY.deck)} ${LOW(WEEKDAY_LOW.deck)}`,
+    weekend: yen(WEEKEND.deck),
+    sameDay: `평일 ${plusFee(WEEKDAY.deck)}／주말 ${plusFee(WEEKEND.deck)}`,
+  },
+  {
+    ticket: "덴보 데크(350m) — 어린이(만 6~14세)",
+    weekday: `${yen(WEEKDAY.deckChild)} (${yen(WEEKDAY_LOW.deckChild)})`,
+    weekend: yen(WEEKEND.deckChild),
+    sameDay: `${plusFee(WEEKDAY.deckChild)}／${plusFee(WEEKEND.deckChild)}`,
+  },
+  {
+    ticket: "콤보 350m＋450m — 어린이(만 6~14세)",
+    weekday: `${yen(WEEKDAY.comboChild)} (${yen(WEEKDAY_LOW.comboChild)})`,
+    weekend: yen(WEEKEND.comboChild),
+    sameDay: `${plusFee(WEEKDAY.comboChild)}／${plusFee(WEEKEND.comboChild)}`,
+  },
+  {
+    ticket: "성수기(12월 26일~1월 3일, 1월 9~10일) — 성인",
+    weekday: `${yen(PEAK.deck)}(350m)／${yen(PEAK.combo)}(콤보)`,
+    weekend: `${yen(PEAK.deck)}／${yen(PEAK.combo)}`,
+    sameDay: `${plusFee(PEAK.deck)}／${plusFee(PEAK.combo)}`,
+  },
+  { ticket: "덴보 회랑(450m) 현장 추가 — 성인", weekday: NOT_SOLD_ALONE, weekend: NOT_SOLD_ALONE, sameDay: `${yen(GALLERIA_ADD_ON.adult)}(수수료 없음)` },
+  { ticket: "덴보 회랑(450m) 현장 추가 — 어린이", weekday: NOT_SOLD_ALONE, weekend: NOT_SOLD_ALONE, sameDay: `${yen(GALLERIA_ADD_ON.child)}(수수료 없음)` },
   { ticket: "만 5세 이하", weekday: "무료", weekend: "무료", sameDay: "무료" },
+];
+
+const dateRows = [
+  { dates: "결론: 가장 저렴한 날은 평일", deck: `${yen(WEEKDAY_LOW.deck)}~${yen(WEEKDAY.deck)}`, combo: `${yen(WEEKDAY_LOW.combo)}~${yen(WEEKDAY.combo)}` },
+  { dates: "대부분의 평일(월~금)", deck: yen(WEEKDAY.deck), combo: yen(WEEKDAY.combo) },
+  { dates: "12월 9일·16일, 1월 7일·12일", deck: yen(WEEKDAY_LOW.deck), combo: yen(WEEKDAY_LOW.combo) },
+  { dates: "토·일요일, 12월 25일, 1월 11일", deck: yen(WEEKEND.deck), combo: yen(WEEKEND.combo) },
+  { dates: "12월 23~24일, 1월 4~6일", deck: yen(SHOULDER.deck), combo: yen(SHOULDER.combo) },
+  { dates: "12월 26일~1월 3일, 1월 9~10일", deck: yen(PEAK.deck), combo: yen(PEAK.combo) },
+  { dates: "2027년 2월", deck: "아직 판매 전(11월 29일 기준)", combo: "아직 판매 전(11월 29일 기준)" },
 ];
 
 const floorRows = [
   { item: "결론", deck: "전망을 감상하기에 충분", galleria: "더 높이 오르는 것이 목적이라면 가치 있음. 콤보로 구매" },
   { item: "높이", deck: "플로어 340, 345, 350", galleria: "플로어 445와 450. 최고 지점 451.2m(소라카라 포인트)" },
   { item: "입장 방법", deck: "모든 입장권에 포함", galleria: "플로어 350에서 덴보 셔틀로 이동. 먼저 덴보 데크 입장권이 필요" },
-  { item: "성인 요금", deck: "¥1,800부터", galleria: "온라인 콤보로 ¥1,200 추가(¥3,000부터), 당일 추가 시 ¥1,400" },
-  { item: "혼잡과 매진", deck: "현장 구매 가능 시간대는 날마다 다르며 줄이 있을 수 있음", galleria: "당일 추가 판매는 혼잡 시 중단될 수 있음. 콤보 티켓은 입장이 보장됨" },
-  { item: "당일 수수료", deck: "매표소와 발권기에서 1장당 ¥500 추가", galleria: "추가권에는 수수료 없음" },
+  {
+    item: "성인 요금(온라인)",
+    deck: `평일 ${yen(WEEKDAY.deck)}／주말 ${yen(WEEKEND.deck)}`,
+    galleria: `콤보로 ${yen(WEEKDAY.combo - WEEKDAY.deck)} 추가(${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}), 당일 추가 시 ${yen(GALLERIA_ADD_ON.adult)}`,
+  },
+  { item: "전망", deck: "360도 유리창 전망대에서 도쿄 전체를 조망", galleria: "445m에서 450m까지 이어지는 경사진 유리 튜브. 재입장 불가" },
+  { item: "혼잡과 매진", deck: "공식 혼잡 예측상 매일 17:00~19:00가 가장 붐빔", galleria: "당일 추가 판매는 혼잡 시 중단될 수 있음. 콤보 티켓은 입장이 보장됨" },
+  { item: "당일 수수료", deck: `매표소와 발권기에서 1장당 ${yen(ON_SITE_FEE)} 추가`, galleria: "추가권에는 수수료 없음" },
+];
+
+// R05: Skytree vs Tokyo Tower, price for price (Tokyo Tower from tokyotower.co.jp/fee/, 29 Nov 2026).
+const vsTowerRows = [
+  { item: "결론", skytree: "더 높지만 평일 기준 ¥700 비쌈", tower: "더 저렴하고 늦게까지 열며 예약 불필요" },
+  { item: "아래층 전망대, 성인", skytree: `평일 ${yen(WEEKDAY.deck)}／주말 ${yen(WEEKEND.deck)}(350m)`, tower: "메인 데크(150m) ¥1,500, 요일 무관" },
+  { item: "두 전망대, 성인", skytree: `${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}(350m＋450m)`, tower: "톱 데크 투어(150m＋250m) 웹 ¥3,300／창구 ¥3,500" },
+  { item: "당일 현장 구매", skytree: `1장당 ${yen(ON_SITE_FEE)} 추가`, tower: "메인 데크는 같은 가격, 톱 데크는 창구에서 ¥200 추가" },
+  { item: "어린이", skytree: `${yen(WEEKDAY.deckChild)}／${yen(WEEKEND.deckChild)}(만 6~14세), 만 5세 이하 무료`, tower: "¥900(초·중학생), 만 4세부터 ¥600" },
+  { item: "마지막 입장", skytree: `${HOURS_ON_CHECK.last}(2026년 11월 29일, 날짜별로 다름)`, tower: "메인 데크 22:30, 톱 데크 투어 22:15" },
 ];
 
 const towerRows = [
@@ -153,9 +225,9 @@ const towerRows = [
   },
   {
     deck: "도쿄 스카이트리(350m／450m)",
-    price: "¥1,800부터(350m), ¥3,000부터(350m＋450m), 당일 ¥500 추가",
-    hours: "10:00–22:00, 마지막 입장 21:00(2026년 11월 19일, 날짜별로 다름)",
-    sunset: "실내에서 유리창 너머로 감상. 2026년 11월 19일 일몰 16:31",
+    price: `평일 ${yen(WEEKDAY.deck)}／주말 ${yen(WEEKEND.deck)}(350m), ${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}(350m＋450m), 당일 ¥500 추가`,
+    hours: `${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}, 마지막 입장 ${HOURS_ON_CHECK.last}(2026년 11월 29일, 날짜별로 다름)`,
+    sunset: `실내에서 유리창 너머로 감상. 2026년 11월 29일 일몰 ${HOURS_ON_CHECK.sunset}`,
   },
   {
     deck: "시부야 스카이(229m 루프톱)",
@@ -173,19 +245,19 @@ const towerRows = [
 
 // Same rows as the English guide's visitRows, read off en.tokyo-skytree.jp on 10 Nov 2026.
 const visitRows = [
-  { item: "운영 시간(2026년 11월 10일)", detail: "10:00–22:00, 마지막 입장 21:00. 운영 시간은 날짜별로 정해지며 사전 공지 없이 변경될 수 있고, 마지막 입장은 항상 폐관 1시간 전입니다." },
+  { item: "운영 시간(2026년 11월 29일)", detail: "9:00–22:00(연장 운영), 마지막 입장 21:00. 11월 10일·19일은 10:00–22:00. 운영 시간은 날짜별로 정해지며 사전 공지 없이 변경될 수 있고, 마지막 입장은 항상 폐관 1시간 전입니다." },
   { item: "날짜와 시간 변경", detail: "불가합니다. 취소 후 다시 구매해야 하며, 콤보와 덴보 데크 입장권 사이의 변경도 같습니다." },
   { item: "취소 수수료(공식 온라인 입장권)", detail: "방문 31일 전까지 0%, 30일 전부터 입장 시각까지 20%, 입장 시각 이후 100%. 구매 후 59분 이내 취소는 수수료 없음." },
   { item: "당일 현장 구매", detail: "4층 창구와 발권기, 1장당 ¥500 추가. 구매 가능한 시간대는 날마다 다르고 줄이 있을 수 있습니다." },
   { item: "덴보 회랑(450m)", detail: "445–450m, 최고 지점 451.2m(소라카라 포인트). 플로어 350에서 덴보 셔틀로 이동. 당일 추가 판매는 혼잡 시 중단될 수 있습니다." },
-  { item: "비교적 한산한 시간", detail: "평일 오후, 아침 개장 직후, 폐관 전 늦은 시간(공식 혼잡 예측 페이지 기준)." },
+  { item: "한산한 시간과 붐비는 시간", detail: "가장 한산한 시간은 21:00와 화~목요일 10:00, 가장 붐비는 시간은 매일 17:00~19:00이고 주말은 11:00부터 붐빕니다(공식 혼잡 예측 페이지, 2026년 11월 29일)." },
   { item: "가까운 역", detail: "도쿄 스카이트리역(도부 스카이트리라인), 오시아게역(한조몬선 등). 아사쿠사에서 약 5분, 도쿄역에서 약 20분." },
 ];
 
 const whoFor = [
   {
     title: "플로어 350만으로 충분한 경우",
-    desc: `추가 요금 없이 기본 전망만 즐기려는 경우입니다. 플로어 350은 3개 층으로 이루어진 메인 전망대이고, 이곳에서도 간토 평야 전체를 내려다볼 수 있습니다. 성인 ${ADULT}로, 도쿄의 주요 유료 전망대 중 높이 1m당 입장료가 가장 저렴합니다.`,
+    desc: `추가 요금 없이 기본 전망만 즐기려는 경우입니다. 플로어 350은 3개 층으로 이루어진 메인 전망대이고, 이곳에서도 간토 평야 전체를 내려다볼 수 있습니다. 온라인 예매 시 성인은 대부분의 평일 ${yen(WEEKDAY.deck)}, 주말 ${yen(WEEKEND.deck)}입니다.`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2l3 7h-6l3-7z" />
@@ -196,7 +268,7 @@ const whoFor = [
   },
   {
     title: "플로어 450을 추가할 경우",
-    desc: "더 높은 곳에 오르는 것 자체가 여행의 목적인 경우입니다. 플로어 450은 덴보 회랑으로, 타워에서 올라갈 수 있는 가장 높은 지점까지 나선형으로 이어지는 유리 전망 회랑입니다. 온라인 콤보는 ¥3,000부터이고, 당일 추가하면 플로어 350 입장권에 ¥1,400이 더 붙습니다.",
+    desc: `더 높은 곳에 오르는 것 자체가 여행의 목적인 경우입니다. 플로어 450은 덴보 회랑으로, 타워에서 올라갈 수 있는 가장 높은 지점까지 나선형으로 이어지는 유리 전망 회랑입니다. 온라인 콤보는 평일 ${yen(WEEKDAY.combo)}, 주말 ${yen(WEEKEND.combo)}이고, 당일 추가하면 플로어 350 입장권에 ¥1,400이 더 붙습니다.`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 20l8-16 8 16" />
@@ -206,7 +278,7 @@ const whoFor = [
   },
   {
     title: "늦은 시간대를 고를 경우",
-    desc: "멀리 펼쳐진 풍경보다 야경을 보고 싶은 경우입니다. 확인한 날짜 기준으로 전망대는 22:00까지 운영했고 마지막 입장은 21:00이었습니다. 낮 시간대가 매진된 뒤에도 늦은 시간대에는 자리가 남아 있는 경우가 많습니다.",
+    desc: "멀리 펼쳐진 풍경보다 야경을 보고 싶은 경우입니다. 2026년 11월 29일 전망대는 22:00까지 운영했고 마지막 입장은 21:00이었으며, 공식 혼잡 예측은 평일 21:00대를 하루 중 가장 한산한 시간으로 봅니다.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -218,59 +290,67 @@ const whoFor = [
 const steps = [
   {
     title: "예매 전에 플로어 350 단독 티켓과 콤보 티켓 중 하나를 선택합니다",
-    desc: "플로어 450은 온라인 콤보(성인 ¥3,000부터)로 사는 방법이, 당일 플로어 350 입장권에 추가로 사는 방법(¥1,400 추가)보다 저렴합니다. 유리 회랑에 올라갈 가능성이 조금이라도 있으면 처음부터 콤보로 사세요.",
+    desc: `플로어 450은 온라인 콤보로 사면 ¥1,200만 더 들고(평일 ${yen(WEEKDAY.combo)} vs ${yen(WEEKDAY.deck)}), 당일 플로어 350 입장권에 추가하면 ¥1,400이 듭니다. 유리 회랑에 올라갈 가능성이 조금이라도 있으면 처음부터 콤보로 사세요.`,
   },
   {
     title: "날짜 지정 입장권을 온라인으로 예매합니다",
-    desc: `공식 사이트는 위의 '부터' 가격으로 날짜 지정 입장권을 판매하며, 실제 날짜의 금액은 더 높을 수 있습니다. 당일 4층 매표소나 발권기에서 사면 1장당 ¥500의 서비스 수수료가 붙습니다. 미리 예매해야 하는 가장 분명한 이유입니다. 확인일 ${CHECKED}.`,
+    desc: `공식 웹 티켓 사이트는 날짜별로 가격을 정합니다. 대부분의 평일 ${yen(WEEKDAY.deck)}／${yen(WEEKDAY.combo)}, 주말 ${yen(WEEKEND.deck)}／${yen(WEEKEND.combo)}, 연말연시 ${yen(PEAK.deck)}／${yen(PEAK.combo)}입니다. 당일 4층 매표소나 발권기에서 사면 1장당 ¥500의 서비스 수수료가 붙습니다. 미리 예매해야 하는 가장 분명한 이유입니다. 확인일 2026년 11월 29일.`,
   },
   {
     title: "해외 발급 카드라면 제휴 판매처를 이용합니다",
-    desc: "클룩은 같은 시간 지정 입장권을 한국어 결제 화면과 전자 티켓으로 판매합니다. 일본 명소 공식 사이트에서 많은 방문객이 겪는 카드와 언어 문제를 피할 수 있고, 같은 상품 페이지에 플로어 450 콤보도 있습니다.",
+    desc: "클룩은 시간 지정 입장권을 한국어 결제 화면과 전자 티켓으로 판매합니다. 일본 명소 공식 사이트에서 많은 방문객이 겪는 카드와 언어 문제를 피할 수 있고, 같은 상품 페이지에 플로어 450 콤보도 있습니다.",
   },
   {
     title: "일반적인 운영 시간이 아닌 방문 날짜의 운영 시간을 확인합니다",
-    desc: "스카이트리는 날짜별 달력을 공개하고 '운영 시간은 사전 공지 없이 변경될 수 있다'고 분명히 적고 있으며, 마지막 입장은 폐관 1시간 전입니다. 확인한 날짜 기준으로 전망대는 10:00–22:00, 마지막 입장은 21:00이었습니다.",
+    desc: `스카이트리는 날짜별 달력을 공개하고 '운영 시간은 사전 공지 없이 변경될 수 있다'고 분명히 적고 있으며, 마지막 입장은 폐관 1시간 전입니다. 2026년 11월 29일 전망대는 ${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}(연장 운영), 마지막 입장은 ${HOURS_ON_CHECK.last}이었습니다.`,
   },
 ];
 
-// The five questions in FAQPage (task-jtk-20261119-R02), as on the English page. The older
+// The five questions in FAQPage (task-jtk-20261129-R05), as on the English page. The older
 // answers stay on the page under "더 많은 질문" but are not in the structured data.
 const faqItems: FaqItem[] = [
   {
-    q: "도쿄 스카이트리 티켓은 얼마인가요?",
-    a: `도쿄 스카이트리 티켓은 덴보 데크(350m)가 성인(만 15세 이상) ¥1,800부터, 만 6~14세 어린이 ¥900부터이고, 덴보 회랑(450m)과의 콤보는 ¥3,000부터／¥1,500부터입니다(온라인 날짜·시간 지정 예매 기준). 방문 당일 현장에서 구매하면 1장당 ¥500이 더 붙습니다. 만 5세 이하는 무료입니다. 모두 '부터' 가격이며, 공식 사이트에는 평일과 주말을 나눈 별도 요금표가 없고 방문일의 금액은 결제 화면에 표시됩니다. 공식 사이트 확인일 ${CHECKED}.`,
+    q: "2026년 도쿄 스카이트리 티켓은 얼마인가요?",
+    a: `온라인 예매 기준 도쿄 스카이트리 성인 티켓은 대부분의 평일 덴보 데크(350m) ${yen(WEEKDAY.deck)}, 덴보 데크＋덴보 회랑(450m) 콤보 ${yen(WEEKDAY.combo)}이고, 주말은 ${yen(WEEKEND.deck)}／${yen(WEEKEND.combo)}입니다(공식 웹 티켓 달력, 2026년 12월~2027년 1월). 일부 평일은 ${yen(WEEKDAY_LOW.deck)}／${yen(WEEKDAY_LOW.combo)}, 12월 26일~1월 3일은 ${yen(PEAK.deck)}／${yen(PEAK.combo)}입니다. 만 6~14세 어린이는 절반, 만 5세 이하는 무료이며, 당일 현장에서 사면 1장당 ¥500이 더 붙습니다. 확인일 2026년 11월 29일.`,
   },
   {
     q: "450m 덴보 회랑은 갈 만한 가치가 있나요?",
-    a: `더 높은 곳에 올라가는 것 자체가 목적이라면 가치가 있습니다. 445–450m 높이의 경사진 유리 회랑을 이용할 수 있으며 최고 지점은 451.2m이고, 온라인 콤보 기준 덴보 데크 단독보다 ¥1,200 더 듭니다(성인 ¥3,000부터 vs ¥1,800부터). 전망이 목적이라면 350m 전망대로 충분합니다. 망설여진다면 콤보를 사세요. 당일 450m를 추가하면 ¥1,400이고, 공식 사이트는 혼잡 시 이 판매를 중단할 수 있다고 안내합니다. 확인일 ${CHECKED}.`,
+    a: `더 높은 곳에 올라가는 것 자체가 목적이라면 가치가 있습니다. 445–450m 높이의 경사진 유리 회랑을 이용할 수 있으며 최고 지점은 451.2m이고, 온라인 콤보 기준 덴보 데크 단독보다 ¥1,200 더 듭니다(성인 평일 ${yen(WEEKDAY.combo)} vs ${yen(WEEKDAY.deck)}). 전망이 목적이라면 350m 전망대로 충분합니다. 망설여진다면 콤보를 사세요. 당일 450m를 추가하면 ¥1,400이고, 공식 사이트는 혼잡 시 이 판매를 중단할 수 있다고 안내합니다. 확인일 2026년 11월 29일.`,
   },
   {
     q: "도쿄 스카이트리 티켓은 미리 예매해야 하나요?",
-    a: `네. 당일 4층 매표소나 발권기에서 사면 1장당 ¥500의 서비스 수수료가 붙고(4인 가족이면 ¥2,000), 공식 사이트에 따르면 당일 구매 가능한 시간대는 날마다 다릅니다. 날짜·시간 지정 입장권을 온라인으로 예매하면 수수료도 매표소 줄도 피할 수 있습니다. 변경 규정에 주의하세요. 공식 입장권은 변경할 수 없고 취소만 가능하며, 방문 31일 전까지는 무료, 30일 전부터는 20%입니다. 확인일 ${CHECKED}.`,
+    a: `네. 당일 4층 매표소나 발권기에서 사면 1장당 ¥500의 서비스 수수료가 붙고(4인 가족이면 ¥2,000), 공식 사이트에 따르면 당일 구매 가능한 시간대는 날마다 다릅니다. 날짜·시간 지정 입장권을 온라인으로 예매하면 수수료도 매표소 줄도 피할 수 있습니다. 변경 규정에 주의하세요. 공식 입장권은 변경할 수 없고 취소만 가능하며, 방문 31일 전까지는 무료, 30일 전부터는 20%입니다. 확인일 2026년 11월 29일.`,
   },
   {
     q: "도쿄 스카이트리는 몇 시에 가는 게 가장 좋나요?",
-    a: `한산한 전망대를 원하면 평일 오후나 아침 첫 시간대, 야경을 원하면 폐장 전 한두 시간이 좋습니다. 공식 혼잡도 예측 페이지가 안내하는 세 가지 시간대입니다. ${CHECKED}에는 전망대가 10:00–22:00 운영, 마지막 입장 21:00이었고 일몰은 16:31이었으므로, 16:00 시간대에 입장하면 해가 지면서 풍경이 달라지는 모습을 볼 수 있습니다. 운영 시간은 날짜별로 정해지므로 방문일의 달력을 확인하세요.`,
+    a: `공식 혼잡 예측에서 가장 붐비는 시간은 매일 17:00~19:00이고 주말은 11:00부터 붐비며, 가장 한산한 시간은 21:00와 화~목요일 10:00입니다. 붐비는 시간을 피하면서 해 질 녘 풍경을 보려면 평일 16:00 시간대(2026년 11월 29일 일몰 ${HOURS_ON_CHECK.sunset}), 야경은 20:00 이후가 좋습니다. 운영 시간은 날짜별로 정해지므로(11월 29일 ${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}, 마지막 입장 ${HOURS_ON_CHECK.last}) 방문일을 확인하세요.`,
   },
   {
-    q: "도쿄 스카이트리와 시부야 스카이 중 어디가 좋나요?",
-    a: `높이와 탁 트인 전망을 원한다면 스카이트리입니다. 350m와 450m 전망대가 유리창 너머 실내에 있고, 성인 ¥1,800부터입니다. 스크램블 교차로 위 229m 야외 루프톱에서 보는 일몰은 시부야 스카이로, 입장 시간에 따라 온라인 ${SHIBUYA_SKY_ADULT}입니다. 맑은 날 처음 방문할 전망대 한 곳을 고른다면 더 넓은 전경은 스카이트리, 누구나 장소를 알아볼 만한 사진을 원한다면 시부야 스카이입니다. 스카이트리 요금 확인일 ${CHECKED}, 시부야 스카이 ${SHIBUYA_SKY_CHECKED}.`,
+    q: "패스트 스카이트리 티켓이나 우선 입장이 있나요?",
+    a: `없습니다. 공식 FAQ는 "우선 입장은 제공하지 않는다(We do not offer priority admission)"고 답하며, 공식 연혁 페이지는 2015년 2월 19일 외국인 방문객 전용으로 판매를 시작한 Fast Skytree Ticket이 현재 판매되지 않는다고 적고 있습니다. 클룩에는 'Fast Ticket'이라는 이름의 350m＋450m 상품이 남아 있지만 일반 콤보 티켓으로 보면 됩니다. 줄을 줄이는 방법은 온라인 시간 지정 예매로, 4층 매표소 줄과 ¥500 수수료를 피할 수 있습니다. 확인일 2026년 11월 29일.`,
   },
 ];
 
 const moreQuestions: FaqItem[] = [
+  {
+    q: "도쿄 스카이트리와 시부야 스카이 중 어디가 좋나요?",
+    a: `높이와 탁 트인 전망을 원한다면 스카이트리입니다. 350m와 450m 전망대가 유리창 너머 실내에 있고, 성인 평일 ${yen(WEEKDAY.deck)}입니다. 스크램블 교차로 위 229m 야외 루프톱에서 보는 일몰은 시부야 스카이로, 입장 시간에 따라 온라인 ${SHIBUYA_SKY_ADULT}입니다. 맑은 날 처음 방문할 전망대 한 곳을 고른다면 더 넓은 전경은 스카이트리, 누구나 장소를 알아볼 만한 사진을 원한다면 시부야 스카이입니다. 스카이트리 요금 확인일 2026년 11월 29일, 시부야 스카이 ${SHIBUYA_SKY_CHECKED}.`,
+  },
+  {
+    q: "도쿄 스카이트리가 도쿄 타워보다 비싼가요?",
+    a: `네. 도쿄 타워 메인 데크(150m)는 요일과 관계없이 성인 ¥1,500이고, 스카이트리 덴보 데크(350m)는 온라인 기준 대부분의 평일 ${yen(WEEKDAY.deck)}, 주말 ${yen(WEEKEND.deck)}입니다. 위쪽 전망대까지 포함하면 도쿄 타워 톱 데크 투어가 웹 ¥3,300, 스카이트리 콤보가 ${yen(WEEKDAY.combo)}／${yen(WEEKEND.combo)}입니다. 확인일 2026년 11월 29일.`,
+  },
   {
     q: "플로어 350과 플로어 450의 차이는 무엇인가요?",
     a: "플로어 350은 덴보 데크로, 3개 층으로 이루어진 메인 전망 공간이고 모든 입장권에 포함됩니다. 플로어 450은 덴보 회랑으로, 타워에서 올라갈 수 있는 가장 높은 지점까지 나선형으로 이어지는 유리벽 전망 회랑입니다. 플로어 450만 따로 방문할 수는 없습니다. 먼저 플로어 350 입장권이 있어야 하고, 온라인 콤보로 묶거나 현장 발권기에서 추가(성인 ¥1,400)해야 합니다.",
   },
   {
     q: "플로어 450 입장권을 온라인으로 살 수 있나요?",
-    a: `단독 입장권으로는 살 수 없습니다. 공식 사이트는 플로어 450을 콤보 티켓으로만 판매합니다. 플로어 350 입장권으로 도착한 뒤 마음이 바뀌면 현장 발권기에서 성인 ¥1,400, 만 6~14세 어린이 ¥700에 플로어 450을 추가합니다. 온라인 콤보 티켓으로 구매하는 편이 더 저렴합니다. 성인 기준 ¥3,000부터인 반면, 두 번에 나눠 구매하면 ¥1,800에 ¥1,400을 더하게 됩니다. 확인일 ${CHECKED}.`,
+    a: `단독 입장권으로는 살 수 없습니다. 공식 사이트는 플로어 450을 콤보 티켓으로만 판매합니다. 플로어 350 입장권으로 도착한 뒤 마음이 바뀌면 현장 발권기에서 성인 ¥1,400, 만 6~14세 어린이 ¥700에 플로어 450을 추가합니다. 온라인 콤보 티켓으로 구매하는 편이 더 저렴합니다. 성인 평일 기준 콤보는 ${yen(WEEKDAY.combo)}인 반면, 두 번에 나눠 구매하면 ${yen(WEEKDAY.deck)}에 ¥1,400을 더하게 됩니다. 확인일 ${CHECKED}.`,
   },
   {
     q: "도쿄 스카이트리 운영 시간은 어떻게 되나요?",
-    a: `스카이트리 운영 시간은 고정되어 있지 않고 날짜별로 정해지며, 공식 사이트는 '운영 시간은 사전 공지 없이 변경될 수 있다'는 점과 마지막 입장이 폐관 1시간 전이라는 점을 적어 두었습니다. 확인한 날짜 기준으로 전망대는 10:00–22:00, 마지막 입장은 21:00이었습니다. 저녁 일정을 여기에 맞춰 짜기 전에 방문 날짜의 운영 시간을 달력에서 확인하세요. 확인일 ${CHECKED}.`,
+    a: `스카이트리 운영 시간은 고정되어 있지 않고 날짜별로 정해지며, 공식 사이트는 '운영 시간은 사전 공지 없이 변경될 수 있다'는 점과 마지막 입장이 폐관 1시간 전이라는 점을 적어 두었습니다. 2026년 11월 29일 전망대는 9:00–22:00(연장 운영), 마지막 입장은 21:00이었습니다. 저녁 일정을 여기에 맞춰 짜기 전에 방문 날짜의 운영 시간을 달력에서 확인하세요. 확인일 ${CHECKED}.`,
   },
   {
     q: "도쿄 스카이트리에서 후지산이 보이나요?",
@@ -329,14 +409,11 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            도쿄 스카이트리 입장권은 덴보 데크(天望デッキ, 350m)가 성인 ¥1,800부터, 덴보 회랑(天望回廊,
-            450m)과의 콤보가 ¥3,000부터입니다(공식 사이트 {CHECKED} 확인, 날짜에 따라 요금이 더 높을 수 있음).
-            온라인으로 날짜와 시간을 지정해 예매하면 현장 매표소나 발권기에서 부과되는 1장당 ¥500의 수수료를 내지 않아도
-            되고, 현장에서 구매할 수 있는 시간대는 날짜마다 다르므로 원하는 시간대, 특히 저녁 시간대는 미리
-            예매하세요.
+            공식 날짜별 달력의 평일·주말 요금, 350m 덴보 데크(天望デッキ)와 450m 덴보 회랑(天望回廊) 비교, 패스트
+            스카이트리 티켓의 현재 상황, 공식 혼잡 예측에서 가장 붐비는 시간대를 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "공식 요금", "350m와 450m 비교"].map((t) => (
+            {["공식 날짜별 요금", "350m와 450m 비교", "혼잡 예측"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -348,13 +425,13 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
       <div className={styles.content}>
         <Disclosure />
 
-        {/* R02: the answer in the first body paragraph, ahead of the boxes */}
+        {/* R05: the answer in the first body paragraph, ahead of the boxes */}
         <p className={styles.bodyText}>
-          도쿄 스카이트리 티켓은 공식 사이트에서 날짜와 시간을 지정해 온라인으로 예매하면 덴보 데크(350m)가 성인
-          ¥1,800부터, 덴보 데크＋덴보 회랑(450m) 콤보가 ¥3,000부터이며(확인일 {CHECKED}), 만 6~14세 어린이는
-          각각 ¥900부터, ¥1,500부터입니다. 방문 당일 현장에서 구매하면 방문일 가격에 1장당 ¥500이 추가되고, 공식
-          사이트에는 평일과 주말을 나눈 별도 요금표가 없으며 방문일의 금액은 결제 화면에 표시됩니다. 450m 유리 회랑까지 올라갈 계획이라면 온라인으로 콤보를 사세요. 당일 추가 구매 시 ¥1,400이 들고, 혼잡 시 그 판매가
-          중단될 수 있습니다.
+          도쿄 스카이트리 성인 티켓을 날짜·시간 지정으로 온라인 예매하면 덴보 데크(350m)는 평일 {yen(WEEKDAY.deck)}, 주말{" "}
+          {yen(WEEKEND.deck)}이고, 덴보 데크＋덴보 회랑(450m) 콤보는 {yen(WEEKDAY.combo)}／{yen(WEEKEND.combo)}입니다(공식
+          웹 티켓 달력, 2026년 12월~2027년 1월, 2026년 11월 29일 확인). 같은 티켓을 당일 현장에서 사면 ¥500이 더 붙어
+          350m는 {plusFee(WEEKDAY.deck)}／{plusFee(WEEKEND.deck)}, 콤보는 {plusFee(WEEKDAY.combo)}／{plusFee(WEEKEND.combo)}입니다.
+          패스트 스카이트리 티켓이나 우선 입장은 현재 없으므로, 온라인 시간 지정 티켓이 가장 빠르게 입장하는 방법입니다.
         </p>
 
         <div className={styles.verdictBox}>
@@ -364,39 +441,42 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>플로어 350(성인)</p>
-                <p className={styles.verdictStatValue}>¥1,800부터</p>
+                <p className={styles.verdictStatLabel}>350m 성인, 평일／주말</p>
+                <p className={styles.verdictStatValue}>{yen(WEEKDAY.deck)}／{yen(WEEKEND.deck)}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>350+450 콤보</p>
-                <p className={styles.verdictStatValue}>¥3,000부터</p>
+                <p className={styles.verdictStatLabel}>350+450m 콤보</p>
+                <p className={styles.verdictStatValue}>{yen(WEEKDAY.combo)}／{yen(WEEKEND.combo)}</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>당일 현장 구매</p>
                 <p className={styles.verdictStatValue}>1장당 ¥500 추가</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>만 5세 이하</p>
-                <p className={styles.verdictStatValue}>무료</p>
+                <p className={styles.verdictStatLabel}>우선 입장／패스트 티켓</p>
+                <p className={styles.verdictStatValue}>없음</p>
               </div>
             </div>
             <p className={styles.verdictText}>
               <strong>요약:</strong> 날짜와 시간을 지정하는 입장권을 온라인으로 예매하세요. 스카이트리는 당일 매표소에서
               1장당 ¥500의 서비스 수수료를 받으므로, 미리 예매하면 해당 수수료만큼 확실히 저렴합니다.
-              플로어 450의 유리 회랑까지 올라갈 계획이라면 처음부터 콤보로 사세요. 당일 현장에서 추가 구매하면
-              ¥1,400이 더 듭니다. 가격은 공식 사이트 기준이며 확인일은 {CHECKED}입니다.
+              플로어 450의 유리 회랑까지 올라갈 계획이라면 처음부터 콤보로 사세요. 당일 현장에서 추가하면 ¥1,200이
+              아니라 ¥1,400이 듭니다. 가격은 공식 날짜별 달력 기준이며 확인일은 2026년 11월 29일입니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 클룩에서 도쿄 스카이트리 티켓 확인 →
+              </KlookLink>
+              <KlookLink href={FAST_TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                클룩 350m＋450m &lsquo;Fast Ticket&rsquo; 상품 보기 →
               </KlookLink>
               <GygCompareButton slug={GYG_SLUG} listing={gygTokyoSkytree} />
             </div>
           </div>
         </div>
 
-        {/* P01: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTA. */}
-        <KlookSameDayCards heading="스카이트리와 같은 날 예약해 두면 좋은 것" cards={sameDayCards} />
+        {/* R05: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTAs; eSIM (20%) follows. */}
+        <KlookSameDayCards heading="스카이트리와 같은 날 예약해 두면 좋은 것" cards={sameDayOrdered} />
 
         <BookingEsimCard />
 
@@ -423,8 +503,9 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>2026년 도쿄 스카이트리 입장권 가격은 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            성인은 덴보 데크(350m) ¥1,800부터, 덴보 회랑(450m)을 더한 콤보 ¥3,000부터이고, 만 6~14세
-            어린이는 각각 ¥900부터, ¥1,500부터입니다. 현장에서 사면 1장당 ¥500이 더 붙습니다.
+            성인은 덴보 데크(350m)가 대부분의 평일 {yen(WEEKDAY.deck)}, 주말 {yen(WEEKEND.deck)}이고, 덴보 회랑(450m)을
+            더한 콤보는 {yen(WEEKDAY.combo)}／{yen(WEEKEND.combo)}입니다. 만 6~14세 어린이는 절반이며, 현장에서 사면
+            1장당 ¥500이 더 붙습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -450,19 +531,54 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: {P.checked} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>.
-            공식 페이지는 &lsquo;부터&rsquo; 가격만 표기하고 평일과 주말을 나눈 별도 요금표를 공개하지 않으므로,
-            두 열에는 같은 시작 가격을 적었습니다. 결제 화면에 표시되는 방문일의 금액이 적용됩니다. ¥500 현장
-            서비스 수수료는 4층 매표소와 발권기에서 1장마다 붙고, 덴보 회랑 추가권에는 붙지 않습니다.
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">공식 웹 티켓 사이트(날짜별 달력)</a>,{" "}
+            <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>. 2026년 11월 29일~2027년
+            1월 31일 요금입니다. 티켓 안내 페이지는 &lsquo;¥1,800부터／¥3,000부터&rsquo;로 표기하지만 이 기간에 그 가격인
+            날짜는 없었습니다. ¥500 현장 서비스 수수료는 4층 매표소와 발권기에서 1장마다 붙고, 덴보 회랑 추가권에는 붙지 않습니다.
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            방문 날짜별 스카이트리 티켓 가격은 얼마인가요(2026년 12월~2027년 1월)?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            평일이 가장 저렴합니다. 350m 전망대는 대부분의 평일 {yen(WEEKDAY.deck)}, 4일은 {yen(WEEKDAY_LOW.deck)}이고,
+            12월 26일~1월 3일은 {yen(PEAK.deck)}입니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["날짜", "덴보 데크(350m), 성인", "콤보 350m＋450m, 성인"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dateRows.map((row, i) => (
+                    <tr key={row.dates} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.deck}</td>
+                      <td className={styles.tdPrice}>{row.combo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_WEB_TICKET_URL}</a>.
+            온라인 날짜·시간 지정 기준, 어린이(만 6~14세)는 성인의 절반입니다. 2027년 2월 날짜는 11월 29일 기준 아직
+            판매 전이었습니다.
           </p>
         </section>
 
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>입장권 선택</span>
-          <h2 className={styles.sectionTitle}>450m 덴보 회랑은 350m 전망대보다 돈을 더 낼 가치가 있나요?</h2>
+          <h2 className={styles.sectionTitle}>350 vs 450: 덴보 회랑은 돈을 더 낼 가치가 있나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            더 높은 곳에 올라가는 것 자체가 목적일 때만 가치가 있습니다. 콤보는 성인 기준 덴보 데크 단독보다 ¥1,200 비싸고(¥3,000부터
-            vs ¥1,800부터), 350m에서 445–450m의 유리 회랑으로 올라가며 최고 지점은 451.2m입니다. 고민된다면 온라인 콤보 티켓을 구매하세요. 당일 450m를 추가하면 ¥1,400이고, 공식 사이트는 혼잡 시 판매를 중단할 수
+            더 높은 곳에 올라가는 것 자체가 목적일 때만 가치가 있습니다. 콤보는 어느 날짜든 성인 기준 덴보 데크 단독보다 ¥1,200 비싸고(평일{" "}
+            {yen(WEEKDAY.combo)} vs {yen(WEEKDAY.deck)}), 350m에서 445–450m의 유리 회랑으로 올라가며 최고 지점은 451.2m입니다. 고민된다면 온라인 콤보 티켓을 구매하세요. 당일 450m를 추가하면 ¥1,400이고, 공식 사이트는 혼잡 시 판매를 중단할 수
             있다고 안내합니다.
           </p>
           <div className={styles.tableWrap} style={{ marginBottom: "1rem" }}>
@@ -488,8 +604,10 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginBottom: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: {P.checked} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>{" "}
-            (요금, 추가권, 혼잡 시 안내). 층 높이는 공식 덴보 회랑 층 안내 페이지 기준(2026년 11월 10일).
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>{" "}
+            (추가권, 혼잡 시 안내), 공식 웹 티켓 달력(요금), 공식 덴보 회랑 층 안내 페이지(높이, 재입장),{" "}
+            <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>(혼잡). 공식 사이트는
+            두 전망대의 관람 소요 시간을 공개하지 않습니다.
           </p>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
@@ -526,22 +644,43 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>당일</span>
-          <h2 className={styles.sectionTitle}>도쿄 스카이트리 입장권을 현장에서 살 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄 스카이트리 티켓은 미리 예매해야 하나요?</h2>
           <p className={styles.bodyText}>
-            네, 4층 매표소와 발권기에서 살 수 있지만 온라인보다 1장당 ¥500 비싸고, 공식 사이트에 따르면 당일 살 수
-            있는 시간대는 날마다 다르며 구매 줄이 있을 수 있습니다. 덴보 회랑 추가권은 덴보 데크 안의 발권기에서
-            수수료 없이 팔지만, 혼잡 시 판매가 중단될 수 있습니다.
+            네. 같은 티켓도 현장에서는 ¥500 비싸고(평일 350m 기준 {yen(WEEKDAY.deck)} 대신 {plusFee(WEEKDAY.deck)}), 공식
+            사이트에 따르면 당일 살 수 있는 시간대는 날마다 다르며 4층 매표소와 발권기에 줄이 있을 수 있습니다. 덴보
+            회랑 추가권은 덴보 데크 안의 발권기에서 수수료 없이 팔지만, 혼잡 시 판매가 중단될 수 있습니다.
+          </p>
+        </section>
+
+        {/* R05: Fast Skytree Ticket */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>패스트 티켓</span>
+          <h2 className={styles.sectionTitle}>패스트 스카이트리 티켓(우선 입장)이 필요한가요?</h2>
+          <p className={styles.bodyText}>
+            필요 없고, 살 수도 없습니다. 공식 FAQ는 &ldquo;우선 입장 옵션이 있나요?&rdquo;라는 질문에 &ldquo;우선 입장은
+            제공하지 않는다(We do not offer priority admission)&rdquo;고 답하고, 공식 연혁 페이지는 2015년 2월 19일부터
+            외국인 방문객에게 판매한 Fast Skytree Ticket이 현재 판매되지 않는다고 적고 있습니다. 클룩에는 예전 이름인
+            &lsquo;Fast Ticket&rsquo;으로 350m＋450m 티켓이 남아 있으니, 콤보 티켓으로 보고 포함 내용은 상품 페이지에서 확인하세요.
+          </p>
+          <p className={styles.bodyText}>
+            시간을 줄여 주는 것은 시간 지정 티켓 자체입니다. 온라인으로 예매하면 4층 매표소 줄과 ¥500 수수료를 피할 수
+            있습니다. 다만 전망대 위의 혼잡은 피할 수 없고, 공식 예측은 매일 17:00~19:00, 주말은 15:00부터를 가장
+            붐비는 시간으로 봅니다. 티켓 종류보다 입장 시간대 선택이 더 중요합니다.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_FAQ_URL} target="_blank" rel="noopener">{SKYTREE_FAQ_URL}</a>,{" "}
+            <a href={SKYTREE_TIMELINE_URL} target="_blank" rel="noopener">{SKYTREE_TIMELINE_URL}</a>.
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>시간대</span>
-          <h2 className={styles.sectionTitle}>도쿄 스카이트리는 언제 가는 게 가장 좋나요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄 스카이트리는 몇 시에 가는 게 가장 좋나요?</h2>
           <p className={styles.bodyText}>
-            한산한 전망대를 원하면 평일 오후나 아침 첫 시간대, 야경을 원하면 폐장 전 한두 시간이 좋습니다. 공식
-            혼잡도 예측 페이지에서 안내하는 세 가지 시간대이며, 연말연시, 골든위크, 봄방학은 더 붐빈다고 안내합니다.
-            일몰 시간은 계절에 따라 달라지며, 공식 일별 운영 시간 페이지 기준 {CHECKED}의 일몰은 16:31이었습니다.
-            저녁 입장 시간대는 방문일의 일몰 시각에 맞추세요. 짧은 일정이라면{" "}
+            공식 혼잡 예측에서 가장 한산한 시간은 21:00와 화~목요일 10:00이고, 가장 붐비는 시간은 해 질 녘과 이른 저녁
+            시간대가 차는 매일 17:00~19:00입니다. 평일 16:00 시간대는 혼잡이 정점에 이르기 전에 해 질 녘 풍경을 볼 수
+            있고(공식 일별 운영 시간 페이지 기준 2026년 11월 29일 일몰 {HOURS_ON_CHECK.sunset}), 주말은 11:00부터
+            붐빕니다. 짧은 일정이라면{" "}
             <Link href="/guides/attractions/tokyo-2-day-itinerary">도쿄 2일 일정(영어)</Link>이 같은 날 아사쿠사와
             묶는 동선을 보여 줍니다.
           </p>
@@ -569,13 +708,94 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
               </table>
             </div>
           </div>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            도쿄 스카이트리는 언제 가장 붐비나요?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            매일 17:00~19:00입니다. 공식 예측은 이 시간대를 금~일요일에는 최고 단계, 월~목요일에는 그 아래 단계로 봅니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["시간", "월", "화", "수", "목", "금", "토", "일·공휴일"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700 }}>
+                    <td className={styles.tdProvider}>결론</td>
+                    <td colSpan={7} style={{ fontSize: "0.88rem" }}>
+                      가장 한산: 21:00, 10:00(화~목). 가장 붐빔: 17:00~19:00. 주말은 11:00부터 붐빔
+                    </td>
+                  </tr>
+                  {CROWD_HOURS.map((row) => (
+                    <tr key={row.hour}>
+                      <td className={styles.tdProvider}>{row.hour}</td>
+                      {row.levels.map((lv, i) => (
+                        <td key={i} style={{ fontSize: "0.88rem", fontWeight: lv >= 5 ? 700 : undefined }}>{lv}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>.
+            공식 단계는 1(추천), 2, 3, 5, 7(혼잡)이며 과거 혼잡 데이터를 바탕으로 합니다. 연말연시, 골든위크, 봄방학은
+            더 붐빈다고 안내합니다.
+          </p>
+        </section>
+
+        {/* R05: Skytree vs Tokyo Tower, price only */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>가격 비교</span>
+          <h2 className={styles.sectionTitle}>도쿄 스카이트리와 도쿄 타워, 어디가 더 저렴한가요?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            도쿄 타워입니다. 메인 데크 ¥1,500은 스카이트리 350m 전망대보다 평일 {yen(WEEKDAY.deck - 1500)}(
+            {yen(WEEKDAY.deck)}), 주말 {yen(WEEKEND.deck - 1500)}({yen(WEEKEND.deck)}) 저렴합니다. 높이는 스카이트리가
+            350m로 150m의 두 배가 넘습니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "도쿄 스카이트리", "도쿄 타워"].map((h) => (
+                      <th key={h || "item"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {vsTowerRows.map((row, i) => (
+                    <tr key={row.item} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.skytree}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.tower}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">스카이트리 공식 웹 티켓 달력</a>,{" "}
+            <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>. 무료 도청 전망대와
+            시부야 스카이까지 비교하려면{" "}
+            <Link href="/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교(영어)</Link>, 도쿄 타워 티켓은{" "}
+            <Link href="/guides/attractions/tokyo-tower-tickets">도쿄 타워 티켓(영어)</Link>을 참고하세요.
+          </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>도쿄 스카이트리, 시부야 스카이, 도쿄 타워 중 어느 티켓을 살까요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            높이를 원한다면 스카이트리로, 350m 전망대가 ¥1,800부터입니다. 스크램블 교차로가 내려다보이는 야외 전망대에서 일몰을 보고 싶다면{" "}
+            높이를 원한다면 스카이트리로, 350m 전망대가 평일 {yen(WEEKDAY.deck)}입니다. 스크램블 교차로가 내려다보이는 야외 전망대에서 일몰을 보고 싶다면{" "}
             시부야 스카이가 더 나은 선택이고(<Link href="/ko/guides/attractions/shibuya-sky-tickets">시부야 스카이 예약</Link>은 입장 2주 전 0시에 열리며 일몰 시간대가 먼저 매진됩니다),
             가장 저렴한 유료 전망대와 가장 늦은 시간까지 입장하고 싶다면{" "}
             <Link href="/guides/attractions/tokyo-tower-tickets">도쿄 타워 티켓(영어)</Link>이 ¥1,500부터입니다.
@@ -615,7 +835,7 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             최종 확인: 스카이트리 {P.checked} — <a href={SKYTREE_HOURS_URL} target="_blank" rel="noopener">{SKYTREE_HOURS_URL}</a>;
-            도쿄 타워 2026-11-19 — <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>;
+            도쿄 타워 {SKYTREE_PRICES_CHECKED} —<a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>;
             시부야 스카이 요금 {PRICES.shibuyaSky.checked} —{" "}
             <a href={PRICES.shibuyaSky.sourceUrl} target="_blank" rel="noopener">{PRICES.shibuyaSky.sourceUrl}</a>{" "}
             (운영 시간은 gotokyo.org 기준, 2026년 11월 14일).

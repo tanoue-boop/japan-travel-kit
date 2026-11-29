@@ -673,9 +673,11 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             (official prices, checked {SKY_CHECKED}). Sunset always falls in the later band, and those slots
             are what sell out. See our guide to{" "}
             <Link href="/guides/attractions/shibuya-sky-tickets" style={linkStyle}>Shibuya Sky tickets</Link>.{" "}
-            <strong>Tokyo Skytree</strong> is the altitude option, {PRICES.tokyoSkytree.adult} for Floor 350 —{" "}
-            <Link href="/guides/attractions/tokyo-skytree-tickets" style={linkStyle}>our guide</Link> explains
-            why adding Floor 450 up front is cheaper than adding it on site.
+            <strong>Tokyo Skytree</strong> is the altitude option, {PRICES.tokyoSkytree.adult} for Floor 350 on the
+            ticket page and ¥2,200 on most weekdays and ¥2,800 at weekends on the official date calendar for December and
+            January. The{" "}
+            <Link href="/guides/attractions/tokyo-skytree-tickets" style={linkStyle}>Tokyo Skytree tickets</Link>{" "}
+            guide explains why adding Floor 450 up front is cheaper than adding it on site.
           </p>
           <p className={styles.bodyText}>
             Before paying for any of them, read our{" "}

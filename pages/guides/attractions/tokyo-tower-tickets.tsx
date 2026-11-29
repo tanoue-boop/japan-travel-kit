@@ -559,8 +559,10 @@ export default function TokyoTowerTicketsPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Skytree is better for height — decks at 350 m and 450 m — and Tokyo Tower is better for price,
             late hours and the landmark itself. Tokyo Tower has the cheapest paid ticket of the three big
-            decks and the latest closing time; for the details on the others, see the{" "}
-            <Link href="/guides/attractions/tokyo-skytree-tickets" style={linkStyle}>Tokyo Skytree tickets guide</Link>{" "}
+            decks and the latest closing time: the ¥1,500 Main Deck against ¥2,200 on a weekday and ¥2,800 at
+            weekends for Skytree&apos;s 350 m deck (official date calendar, Dec 2026 – Jan 2027). For the details
+            on the others, see{" "}
+            <Link href="/guides/attractions/tokyo-skytree-tickets" style={linkStyle}>Tokyo Skytree tickets</Link>{" "}
             and the{" "}
             <Link href="/guides/attractions/shibuya-sky-tickets" style={linkStyle}>Shibuya Sky tickets guide</Link>.
           </p>

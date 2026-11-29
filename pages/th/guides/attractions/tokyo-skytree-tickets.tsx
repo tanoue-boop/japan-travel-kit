@@ -23,6 +23,7 @@ import { GygCompareButton } from "../../../../components/GygCompare";
 import { gygTokyoSkytree } from "../../../../lib/gyg-links";
 import {
   skytreeTicket,
+  skytreeFastTicket,
   skytreeAquariumCombo,
   fujiHakoneDayTour,
   tokyoSightseeingBusTour,
@@ -32,28 +33,55 @@ import {
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { PRICES } from "../../../../lib/attraction-prices";
+import {
+  CROWD_HOURS,
+  GALLERIA_ADD_ON,
+  HOURS_ON_CHECK,
+  ON_SITE_FEE,
+  PEAK,
+  SHOULDER,
+  SKYTREE_CONGESTION_URL,
+  SKYTREE_FAQ_URL,
+  SKYTREE_PRICES_CHECKED,
+  SKYTREE_TIMELINE_URL,
+  SKYTREE_WEB_TICKET_URL,
+  WEEKDAY,
+  WEEKDAY_LOW,
+  WEEKEND,
+  yen,
+} from "../../../../lib/skytree-prices";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
-import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
+import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 // Mirrors the English guide (/guides/attractions/tokyo-skytree-tickets) block for block as of
 // 2026-11-01, re-synced 2026-11-10 (answer-first opening, question headings, hours and
-// cancellation table, three FAQs). Every figure comes from that page or lib/attraction-prices.ts.
+// cancellation table, three FAQs). Every figure comes from that page, lib/attraction-prices.ts
+// or lib/skytree-prices.ts.
 
 // R02 (19 Nov 2026): re-synced with the English rewrite — answer-first paragraph, weekday /
 // weekend / on-the-day price table, 350 vs 450 table, Skytree vs Shibuya Sky vs Tokyo Tower
 // table with official URLs, five FAQs in FAQPage and the rest under "more questions".
 
+// R05 (29 Nov 2026): re-synced with the English rewrite — real weekday / weekend prices from the
+// official web-ticket calendar (lib/skytree-prices.ts) instead of "from", the Dec 2026 – Jan 2027
+// date-band table, the Fast Skytree Ticket section and Klook's "Fast Ticket" (350 m + 450 m)
+// button, the official crowd-forecast table, Skytree vs Tokyo Tower prices, the rickshaw
+// same-day card and the 29 Nov hours (9:00–22:00, last 21:00, sunset 16:27). Tokyo Tower
+// re-read 29 Nov 2026.
+
 const ROUTE = "/th/guides/attractions/tokyo-skytree-tickets";
-const TITLE = "ตั๋ว Tokyo Skytree ราคา 2026 350/450";
+// 45 characters; keeps the check-i18n term "ตั๋ว Tokyo Skytree".
+// 35 by check-meta-length's count; "2026" stays in the H1 only.
+const TITLE = "ตั๋ว Tokyo Skytree ราคา 350/450 ตั๋วด่วน";
+// 77 characters.
 const DESC =
-  "ทางการ 19 พ.ย. 2026: 350ม. เริ่ม ¥1,800 คอมโบ+450ม. ออนไลน์ ¥3,000 หน้างาน +¥500";
+  "350ม. ¥2,200/¥2,800 คอมโบ+450ม. ¥3,400/¥4,000 หน้างาน +¥500 ไม่มี Fast Ticket";
 
 const P = PRICES.tokyoSkytree;
 const CHECKED = dateLabel(P.checked, "th");
-const ADULT = priceLabel(P.adult, "th");
-const CHILD = priceLabel(P.child, "th");
+const PRICES_CHECKED = dateLabel(SKYTREE_PRICES_CHECKED, "th");
 
 const SKYTREE_TICKET_URL = "https://en.tokyo-skytree.jp/ticket/";
 const SKYTREE_HOURS_URL = "https://en.tokyo-skytree.jp/open-hours/day_hours/";
@@ -61,7 +89,10 @@ const TOKYO_TOWER_FEE_URL = "https://www.tokyotower.co.jp/fee/";
 const SHIBUYA_SKY_CHECKED = dateLabel(PRICES.shibuyaSky.checked, "th");
 
 const TICKET_URL = klookFor(skytreeTicket.url, "th");
+const FAST_TICKET_URL = klookFor(skytreeFastTicket.url, "th");
 const GYG_SLUG = "th-tokyo-skytree-tickets";
+
+const plusFee = (n: number) => yen(n + ON_SITE_FEE);
 
 const tripPrepItems = [
   withKlookLocale(skytreeTripPrep[0], "th", {
@@ -90,7 +121,9 @@ const tripPrepItems = [
 // guided walk (6.5%), an Asakusa kimono rental (6.5%) and the Tokyo Subway Ticket (5%). The pass
 // reuses the label below; the Around-the-tower block drops it so it is not listed twice.
 // R02 (19 Nov 2026): fourth card, the Asakusa–Odaiba Tokyo Mizube Line cruise, as in lib/klook-links.ts.
-const sameDayCards: KlookSameDayCard[] = [
+// R05 (29 Nov 2026): fifth card (index 4), the Asakusa rickshaw. Translated by index, then rendered
+// in the English order: kimono, rickshaw, subway pass, walking tour, cruise.
+const sameDayCardsByIndex: KlookSameDayCard[] = [
   withKlookLocale(skytreeSameDayCards[0], "th", {"kind":"ทัวร์","label":"ทัวร์เดินเที่ยวอาซากุสะและวัดเซ็นโซจิครึ่งวัน","ctaLabel":"ดูทัวร์เดินอาซากุสะ →","why":"เดินชมคามินาริมง ถนนนากามิเสะ และวัดเซ็นโซจิกับไกด์ภาษาอังกฤษ อยู่ห่างจาก Tokyo Skytree สองสถานีบนสายอาซากุสะ"}),
   withKlookLocale(skytreeSameDayCards[1], "th", {"kind":"กิโมโน","label":"เช่ากิโมโนพร้อมทำผม (Aiwafuku อาซากุสะ สาขา 1)","ctaLabel":"ดูร้านเช่ากิโมโนอาซากุสะ →","why":"เช่า 6 ชั่วโมงรวมทำผม ร้านอยู่ที่อาซากุสะ ห่างจาก Tokyo Skytree สองสถานี"}),
   { ...withKlookLocale(skytreeSameDayCards[2], "th"), label: tripPrepItems[3].label, ctaLabel: tripPrepItems[3].ctaLabel, kind: "พาส", why: "โอชิอาเกะอยู่บนสายฮันโซมงและโทเออาซากุสะ ตั๋ว 24/48/72 ชั่วโมงจึงใช้เดินทางไปได้ทั้ง Tokyo Skytree และอาซากุสะ" },
@@ -100,7 +133,14 @@ const sameDayCards: KlookSameDayCard[] = [
     ctaLabel: "ดูเรือล่องแม่น้ำสุมิดะ →",
     why: "ออกจากอาซากุสะบริเวณริมแม่น้ำฝั่งตรงข้ามหอ แล่นไปตามแม่น้ำสุมิดะจนถึงโอไดบะ เป็นเส้นทางเที่ยวต่อหลังขึ้นจุดชมวิว",
   }),
+  withKlookLocale(skytreeSameDayCards[4], "th", {
+    kind: "ทัวร์",
+    label: "นั่งรถลากอาซากุสะ (Ebisuya)",
+    ctaLabel: "ดูรถลากอาซากุสะ →",
+    why: "นั่งรถลากจากประตูคามินาริมงผ่านวัดเซ็นโซจิ 30 นาทีถึง 2 ชั่วโมง ห่างจาก Tokyo Skytree สองสถานีบนสายอาซากุสะ",
+  }),
 ];
+const sameDayCards = [1, 4, 2, 0, 3].map((i) => sameDayCardsByIndex[i]);
 const aroundTowerItems = tripPrepItems.filter((item) => !sameDayCards.some((card) => card.url === item.url));
 
 const tourPicks = [
@@ -118,31 +158,79 @@ const tourPicks = [
   }),
 ];
 
-const SAME_DAY = "ราคาของวันที่คุณไป + ¥500";
 const NOT_SOLD = "ไม่ขายแยก";
 
+// R05: real weekday / weekend figures from the official web-ticket calendar, as on the English page.
 const priceRows = [
   {
     ticket: "สรุป: คอมโบ (350 ม. + 450 ม.) ออนไลน์ ผู้ใหญ่",
-    weekday: "เริ่มต้น ¥3,000",
-    weekend: "เริ่มต้น ¥3,000",
-    sameDay: SAME_DAY,
+    weekday: `${yen(WEEKDAY.combo)} (บางวัน ${yen(WEEKDAY_LOW.combo)})`,
+    weekend: yen(WEEKEND.combo),
+    sameDay: `วันธรรมดา ${plusFee(WEEKDAY.combo)} / วันหยุด ${plusFee(WEEKEND.combo)}`,
   },
-  { ticket: "Tembo Deck (350 ม.) — ผู้ใหญ่ (15 ปีขึ้นไป)", weekday: ADULT, weekend: ADULT, sameDay: SAME_DAY },
-  { ticket: "Tembo Deck (350 ม.) — เด็ก (6–14 ปี)", weekday: CHILD, weekend: CHILD, sameDay: SAME_DAY },
-  { ticket: "คอมโบ 350 ม. + 450 ม. — เด็ก (6–14 ปี)", weekday: "เริ่มต้น ¥1,500", weekend: "เริ่มต้น ¥1,500", sameDay: SAME_DAY },
-  { ticket: "Tembo Galleria (450 ม.) เพิ่มที่หน้างาน — ผู้ใหญ่", weekday: NOT_SOLD, weekend: NOT_SOLD, sameDay: "¥1,400 (ไม่มีค่าธรรมเนียม)" },
-  { ticket: "Tembo Galleria (450 ม.) เพิ่มที่หน้างาน — เด็ก", weekday: NOT_SOLD, weekend: NOT_SOLD, sameDay: "¥700 (ไม่มีค่าธรรมเนียม)" },
+  {
+    ticket: "Tembo Deck (350 ม.) — ผู้ใหญ่ (15 ปีขึ้นไป)",
+    weekday: `${yen(WEEKDAY.deck)} (บางวัน ${yen(WEEKDAY_LOW.deck)})`,
+    weekend: yen(WEEKEND.deck),
+    sameDay: `วันธรรมดา ${plusFee(WEEKDAY.deck)} / วันหยุด ${plusFee(WEEKEND.deck)}`,
+  },
+  {
+    ticket: "Tembo Deck (350 ม.) — เด็ก (6–14 ปี)",
+    weekday: `${yen(WEEKDAY.deckChild)} (${yen(WEEKDAY_LOW.deckChild)})`,
+    weekend: yen(WEEKEND.deckChild),
+    sameDay: `${plusFee(WEEKDAY.deckChild)} / ${plusFee(WEEKEND.deckChild)}`,
+  },
+  {
+    ticket: "คอมโบ 350 ม. + 450 ม. — เด็ก (6–14 ปี)",
+    weekday: `${yen(WEEKDAY.comboChild)} (${yen(WEEKDAY_LOW.comboChild)})`,
+    weekend: yen(WEEKEND.comboChild),
+    sameDay: `${plusFee(WEEKDAY.comboChild)} / ${plusFee(WEEKEND.comboChild)}`,
+  },
+  {
+    ticket: "วันพีค (26 ธ.ค. – 3 ม.ค., 9–10 ม.ค.) — ผู้ใหญ่",
+    weekday: `${yen(PEAK.deck)} (350 ม.) / ${yen(PEAK.combo)} (คอมโบ)`,
+    weekend: `${yen(PEAK.deck)} / ${yen(PEAK.combo)}`,
+    sameDay: `${plusFee(PEAK.deck)} / ${plusFee(PEAK.combo)}`,
+  },
+  { ticket: "Tembo Galleria (450 ม.) เพิ่มที่หน้างาน — ผู้ใหญ่", weekday: NOT_SOLD, weekend: NOT_SOLD, sameDay: `${yen(GALLERIA_ADD_ON.adult)} (ไม่มีค่าธรรมเนียม)` },
+  { ticket: "Tembo Galleria (450 ม.) เพิ่มที่หน้างาน — เด็ก", weekday: NOT_SOLD, weekend: NOT_SOLD, sameDay: `${yen(GALLERIA_ADD_ON.child)} (ไม่มีค่าธรรมเนียม)` },
   { ticket: "อายุไม่เกิน 5 ปี", weekday: "ฟรี", weekend: "ฟรี", sameDay: "ฟรี" },
+];
+
+// Date bands, 29 Nov 2026 – 31 Jan 2027, official web-ticket calendar read 29 Nov 2026.
+const dateRows = [
+  { dates: "สรุป: วันธรรมดาถูกที่สุด", deck: `${yen(WEEKDAY_LOW.deck)}–${yen(WEEKDAY.deck)}`, combo: `${yen(WEEKDAY_LOW.combo)}–${yen(WEEKDAY.combo)}` },
+  { dates: "วันธรรมดาส่วนใหญ่ (จันทร์–ศุกร์)", deck: yen(WEEKDAY.deck), combo: yen(WEEKDAY.combo) },
+  { dates: "9 และ 16 ธ.ค., 7 และ 12 ม.ค.", deck: yen(WEEKDAY_LOW.deck), combo: yen(WEEKDAY_LOW.combo) },
+  { dates: "เสาร์ อาทิตย์ 25 ธ.ค. และ 11 ม.ค.", deck: yen(WEEKEND.deck), combo: yen(WEEKEND.combo) },
+  { dates: "23–24 ธ.ค., 4–6 ม.ค.", deck: yen(SHOULDER.deck), combo: yen(SHOULDER.combo) },
+  { dates: "26 ธ.ค. – 3 ม.ค., 9–10 ม.ค.", deck: yen(PEAK.deck), combo: yen(PEAK.combo) },
+  { dates: "กุมภาพันธ์ 2027", deck: "ยังไม่เปิดขาย (29 พ.ย.)", combo: "ยังไม่เปิดขาย (29 พ.ย.)" },
 ];
 
 const floorRows = [
   { item: "สรุป", deck: "เพียงพอสำหรับชมวิว", galleria: "คุ้มถ้าความสูงคือเป้าหมาย ให้ซื้อเป็นคอมโบ" },
   { item: "ความสูง", deck: "ชั้น 340, 345 และ 350", galleria: "ชั้น 445 และ 450 จุดสูงสุด 451.2 ม. (Sorakara Point)" },
   { item: "วิธีขึ้น", deck: "รวมอยู่ในตั๋วทุกใบ", galleria: "ขึ้น Tembo Shuttle จากชั้น 350 ต้องมีตั๋ว Tembo Deck ก่อน" },
-  { item: "ราคาผู้ใหญ่", deck: "เริ่มต้น ¥1,800", galleria: "+¥1,200 ในคอมโบออนไลน์ (เริ่มต้น ¥3,000) หรือ +¥1,400 เมื่อเพิ่มในวันเข้าชม" },
-  { item: "ความหนาแน่นและการขายหมด", deck: "รอบเวลาหน้างานขึ้นอยู่กับแต่ละวัน และอาจต้องต่อคิว", galleria: "การขายเพิ่มในวันนั้นอาจหยุดชั่วคราวเมื่อคนเต็ม คอมโบรับประกันสิทธิ์เข้าไว้แล้ว" },
-  { item: "ค่าธรรมเนียมในวันเข้าชม", deck: "+¥500 ต่อใบ ที่เคาน์เตอร์และเครื่องขายตั๋ว", galleria: "ตั๋วเพิ่มไม่มีค่าธรรมเนียม" },
+  {
+    item: "ราคาผู้ใหญ่ (ออนไลน์)",
+    deck: `วันธรรมดา ${yen(WEEKDAY.deck)} / วันหยุด ${yen(WEEKEND.deck)}`,
+    galleria: `+${yen(WEEKDAY.combo - WEEKDAY.deck)} ในคอมโบ (${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)}) หรือ +${yen(GALLERIA_ADD_ON.adult)} เมื่อเพิ่มในวันเข้าชม`,
+  },
+  { item: "วิว", deck: "จุดชมวิวกระจกรอบทิศ 360 องศาเหนือโตเกียว", galleria: "ทางเดินกระจกลาดเอียงจาก 445 ม. ขึ้นไปถึง 450 ม. กลับเข้าซ้ำไม่ได้" },
+  { item: "ความหนาแน่นและการขายหมด", deck: "คนมากที่สุดช่วง 17:00–19:00 ทุกวัน ตามหน้าคาดการณ์ทางการ", galleria: "การขายเพิ่มในวันนั้นอาจหยุดชั่วคราวเมื่อคนเต็ม คอมโบรับประกันสิทธิ์เข้าไว้แล้ว" },
+  { item: "ค่าธรรมเนียมในวันเข้าชม", deck: `+${yen(ON_SITE_FEE)} ต่อใบ ที่เคาน์เตอร์และเครื่องขายตั๋ว`, galleria: "ตั๋วเพิ่มไม่มีค่าธรรมเนียม" },
+];
+
+// R05: Skytree vs Tokyo Tower, price for price. Tokyo Tower from tokyotower.co.jp/fee/, read
+// 29 Nov 2026 (Main Deck ¥1,500, Top Deck Tour ¥3,300 web / ¥3,500 counter), as on the English page.
+const vsTowerRows = [
+  { item: "สรุป", skytree: `สูงกว่า แพงกว่า ${yen(WEEKDAY.deck - 1500)} ในวันธรรมดา`, tower: "ถูกกว่า เปิดดึกกว่า ไม่ต้องจอง" },
+  { item: "จุดชมวิวชั้นล่าง ผู้ใหญ่", skytree: `วันธรรมดา ${yen(WEEKDAY.deck)} / วันหยุด ${yen(WEEKEND.deck)} (350 ม.)`, tower: "Main Deck ¥1,500 (150 ม.) ทุกวัน" },
+  { item: "ทั้งสองชั้น ผู้ใหญ่", skytree: `${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)} (350 ม. + 450 ม.)`, tower: "Top Deck Tour ¥3,300 บนเว็บ / ¥3,500 ที่เคาน์เตอร์ (150 ม. + 250 ม.)" },
+  { item: "ซื้อในวันเข้าชม", skytree: `+${yen(ON_SITE_FEE)} ต่อใบ`, tower: "Main Deck ราคาเท่าเดิม Top Deck +¥200 ที่เคาน์เตอร์" },
+  { item: "เด็ก", skytree: `${yen(WEEKDAY.deckChild)} / ${yen(WEEKEND.deckChild)} (6–14 ปี) อายุไม่เกิน 5 ปีฟรี`, tower: "¥900 (ประถมและมัธยมต้น) ¥600 ตั้งแต่อายุ 4 ปี" },
+  { item: "รับเข้าครั้งสุดท้าย", skytree: `${HOURS_ON_CHECK.last} (29 พ.ย. 2026 กำหนดเป็นรายวัน)`, tower: "Main Deck 22:30, Top Deck Tour 22:15" },
 ];
 
 const towerRows = [
@@ -154,9 +242,9 @@ const towerRows = [
   },
   {
     deck: "Tokyo Skytree (350 ม. / 450 ม.)",
-    price: "เริ่มต้น ¥1,800 (350 ม.) เริ่มต้น ¥3,000 (350 ม. + 450 ม.) +¥500 ในวันเข้าชม",
-    hours: "10:00–22:00 รับเข้าครั้งสุดท้าย 21:00 (19 พ.ย. 2026 เปลี่ยนตามวัน)",
-    sunset: "ในอาคารหลังกระจก พระอาทิตย์ตก 16:31 วันที่ 19 พ.ย. 2026",
+    price: `${yen(WEEKDAY.deck)} / ${yen(WEEKEND.deck)} (350 ม. วันธรรมดา / วันหยุด) ${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)} (350 ม. + 450 ม.) +¥500 ในวันเข้าชม`,
+    hours: `${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close} รับเข้าครั้งสุดท้าย ${HOURS_ON_CHECK.last} (29 พ.ย. 2026 เปลี่ยนตามวัน)`,
+    sunset: `ในอาคารหลังกระจก พระอาทิตย์ตก ${HOURS_ON_CHECK.sunset} วันที่ 29 พ.ย. 2026`,
   },
   {
     deck: "SHIBUYA SKY (ดาดฟ้า 229 ม.)",
@@ -172,21 +260,21 @@ const towerRows = [
   },
 ];
 
-// Same rows as the English guide's visitRows, read off en.tokyo-skytree.jp on 10 Nov 2026.
+// Same rows as the English guide's visitRows (hours and crowd rows re-read 29 Nov 2026).
 const visitRows = [
-  { item: "เวลาเปิด (10 พ.ย. 2026)", detail: "10:00–22:00 รับเข้าครั้งสุดท้าย 21:00 เวลาเปิดกำหนดเป็นรายวันและอาจเปลี่ยนโดยไม่แจ้งล่วงหน้า รับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิดเสมอ" },
+  { item: "เวลาเปิด (29 พ.ย. 2026)", detail: "9:00–22:00 (ขยายเวลาเปิด) รับเข้าครั้งสุดท้าย 21:00 ส่วนวันที่ 10 และ 19 พ.ย. เปิด 10:00–22:00 เวลาเปิดกำหนดเป็นรายวันและ \"อาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า\" รับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิดเสมอ" },
   { item: "เปลี่ยนวันหรือเวลา", detail: "ทำไม่ได้ ต้องยกเลิกแล้วซื้อใหม่ การเปลี่ยนระหว่างคอมโบกับตั๋ว Tembo Deck ก็เช่นกัน" },
   { item: "ค่ายกเลิก (ตั๋วออนไลน์ทางการ)", detail: "0% ถึง 31 วันก่อนเข้าชม 20% ตั้งแต่ 30 วันก่อนจนถึงเวลาเข้า 100% หลังเวลาเข้า ยกเลิกภายใน 59 นาทีหลังซื้อไม่มีค่าธรรมเนียม" },
-  { item: "ซื้อในวันเข้าชม", detail: "เคาน์เตอร์ชั้น 4 และเครื่องขายตั๋ว บวก ¥500 ต่อใบ รอบเวลาที่ซื้อได้จะแตกต่างกันในแต่ละวัน และอาจต้องต่อคิว" },
+  { item: "ซื้อในวันเข้าชม", detail: "เคาน์เตอร์ชั้น 4 และเครื่องขายตั๋ว บวก ¥500 ต่อใบ รอบเวลาที่ซื้อได้ \"ขึ้นอยู่กับแต่ละวัน\" และอาจต้องต่อคิว" },
   { item: "Tembo Galleria (450 ม.)", detail: "445–450 ม. จุดสูงสุด 451.2 ม. (Sorakara Point) ขึ้นด้วย Tembo Shuttle จากชั้น 350 การขายเพิ่มในวันนั้นอาจหยุดชั่วคราวเมื่อคนเต็ม" },
-  { item: "ช่วงที่คนน้อยกว่า", detail: "บ่ายวันธรรมดา ช่วงเปิดตอนเช้า และช่วงดึกก่อนปิด (ตามหน้าคาดการณ์ความหนาแน่นทางการ)" },
+  { item: "ช่วงที่คนน้อยและคนมาก", detail: "คนน้อยที่สุดช่วง 21:00 และช่วง 10:00 ของวันอังคารถึงพฤหัสบดี คนมากที่สุดช่วง 17:00–19:00 ทุกวัน และวันเสาร์–อาทิตย์คนมากตั้งแต่ 11:00 ตามหน้าคาดการณ์ความหนาแน่นทางการ (29 พ.ย. 2026)" },
   { item: "สถานีใกล้ที่สุด", detail: "สถานี Tokyo Skytree (สาย Tobu Skytree) และสถานีโอชิอาเกะ (สายฮันโซมง ฯลฯ) จากอาซากุสะราว 5 นาที จากสถานีโตเกียวราว 20 นาที" },
 ];
 
 const whoFor = [
   {
     title: "ชั้น 350 อย่างเดียวก็พอ ถ้า…",
-    desc: `หากต้องการชมวิวเป็นหลัก ไม่จำเป็นต้องขึ้นชั้น 450 ชั้น 350 คือจุดชมวิวหลักที่มี 3 ชั้น และมองเห็นที่ราบคันโตทั้งผืนอยู่แล้ว ตั๋วผู้ใหญ่ ${ADULT} หากคำนวณราคาต่อความสูง 1 เมตร ถือว่าถูกที่สุดในบรรดาจุดชมวิวแบบเสียเงินหลัก ๆ ของโตเกียว`,
+    desc: `หากต้องการชมวิวเป็นหลัก ไม่จำเป็นต้องขึ้นชั้น 450 ชั้น 350 คือจุดชมวิวหลักที่มี 3 ชั้น และมองเห็นที่ราบคันโตทั้งผืนอยู่แล้ว ตั๋วผู้ใหญ่ที่จองออนไลน์ราคา ${yen(WEEKDAY.deck)} ในวันธรรมดาส่วนใหญ่ และ ${yen(WEEKEND.deck)} ในวันเสาร์–อาทิตย์`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2l3 7h-6l3-7z" />
@@ -197,7 +285,7 @@ const whoFor = [
   },
   {
     title: "เพิ่มชั้น 450 ถ้า…",
-    desc: "คุณต้องการขึ้นไปยังจุดที่สูงที่สุด ชั้น 450 คือ Tembo Galleria ทางเดินกระจกลาดเอียงที่วนขึ้นไปถึงจุดสูงสุดที่เข้าถึงได้ของหอ บัตรคอมโบ (ชั้น 350 + 450) ราคาออนไลน์เริ่มต้น ¥3,000 ถ้าซื้อเพิ่มในวันเข้าชม จะต้องจ่ายเพิ่มจากตั๋ว 350 ม. อีก ¥1,400",
+    desc: `คุณต้องการขึ้นไปยังจุดที่สูงที่สุด ชั้น 450 คือ Tembo Galleria ทางเดินกระจกลาดเอียงที่วนขึ้นไปถึงจุดสูงสุดที่เข้าถึงได้ของหอ คอมโบออนไลน์ราคา ${yen(WEEKDAY.combo)} ในวันธรรมดา และ ${yen(WEEKEND.combo)} ในวันเสาร์–อาทิตย์ ถ้าซื้อเพิ่มในวันเข้าชม จะต้องจ่ายเพิ่มจากตั๋ว 350 ม. อีก ¥1,400`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 20l8-16 8 16" />
@@ -207,7 +295,7 @@ const whoFor = [
   },
   {
     title: "เลือกรอบค่ำ ถ้า…",
-    desc: "คุณอยากชมวิวยามค่ำคืนมากกว่าวิวเส้นขอบฟ้าไกล ๆ ณ วันที่ตรวจสอบ จุดชมวิวเปิดถึง 22:00 และเข้าชมรอบสุดท้ายได้ถึง 21:00 เมื่อรอบกลางวันเต็มแล้ว รอบค่ำเป็นรอบที่ยังมีที่ว่างให้จอง",
+    desc: "คุณอยากชมวิวยามค่ำคืนมากกว่าวิวเส้นขอบฟ้าไกล ๆ วันที่ 29 พ.ย. 2026 จุดชมวิวเปิดถึง 22:00 และรับเข้าครั้งสุดท้าย 21:00 และหน้าคาดการณ์ความหนาแน่นทางการให้ช่วง 21:00 ของวันธรรมดาเป็นช่วงที่คนน้อยที่สุดของวัน",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -219,11 +307,11 @@ const whoFor = [
 const steps = [
   {
     title: "ก่อนจอง ให้เลือกว่าจะซื้อตั๋ว 350 ม. หรือตั๋วคอมโบ",
-    desc: "ชั้น 450 ซื้อเป็นคอมโบออนไลน์ (ผู้ใหญ่เริ่มต้น ¥3,000) ถูกกว่าไปซื้อเพิ่มในวันนั้นบนตั๋วชั้น 350 (บวก ¥1,400) ถ้ามีโอกาสที่คุณจะอยากขึ้นทางเดินกระจก ให้ซื้อคอมโบตั้งแต่แรก",
+    desc: `ชั้น 450 ในคอมโบออนไลน์แพงกว่าตั๋ว 350 ม. เพียง ¥1,200 (วันธรรมดา ${yen(WEEKDAY.combo)} เทียบกับ ${yen(WEEKDAY.deck)}) น้อยกว่า ¥1,400 ที่ต้องจ่ายเมื่อเพิ่มในวันเข้าชมบนตั๋วชั้น 350 ถ้ามีโอกาสที่คุณจะอยากขึ้นทางเดินกระจก ให้ซื้อคอมโบตั้งแต่แรก`,
   },
   {
     title: "จองตั๋วแบบระบุวันทางออนไลน์",
-    desc: `เว็บไซต์ทางการขายตั๋วระบุวันตามราคา "เริ่มต้น" ข้างบน และราคาจริงในวันที่คุณไปอาจสูงกว่านั้น ซื้อในวันเข้าชมที่เคาน์เตอร์ชั้น 4 หรือเครื่องขายตั๋วจะบวกค่าธรรมเนียม ¥500 ต่อตั๋วหนึ่งใบ ซึ่งเป็นเหตุผลที่ชัดที่สุดของการจองล่วงหน้า วันที่ตรวจสอบ ${CHECKED}`,
+    desc: `เว็บไซต์ตั๋วออนไลน์ทางการกำหนดราคาเป็นรายวัน: ${yen(WEEKDAY.deck)} / ${yen(WEEKDAY.combo)} ในวันธรรมดาส่วนใหญ่ ${yen(WEEKEND.deck)} / ${yen(WEEKEND.combo)} ในวันเสาร์–อาทิตย์ และ ${yen(PEAK.deck)} / ${yen(PEAK.combo)} ช่วงปีใหม่ ซื้อในวันเข้าชมที่เคาน์เตอร์ชั้น 4 หรือเครื่องขายตั๋วจะบวกค่าธรรมเนียม ¥500 ต่อตั๋วหนึ่งใบ ซึ่งเป็นเหตุผลที่ชัดที่สุดของการจองล่วงหน้า วันที่ตรวจสอบ ${PRICES_CHECKED}`,
   },
   {
     title: "ถ้าใช้บัตรชำระเงินที่ออกในต่างประเทศ ให้ซื้อผ่านตัวแทนจำหน่าย",
@@ -231,47 +319,55 @@ const steps = [
   },
   {
     title: "เช็กเวลาเปิดของวันที่คุณไป ไม่ใช่เวลาเปิดทั่วไป",
-    desc: `Skytree ประกาศเวลาเปิดเป็นรายวัน และระบุชัดว่า "เวลาเปิดอาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า" โดยรับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิด ในวันที่ตรวจสอบ จุดชมวิวเปิด 10:00–22:00 และรับเข้าครั้งสุดท้าย 21:00`,
+    desc: `Skytree ประกาศเวลาเปิดเป็นรายวัน และระบุชัดว่า "เวลาเปิดอาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า" โดยรับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิด วันที่ 29 พ.ย. 2026 จุดชมวิวเปิด ${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close} (ขยายเวลาเปิด) และรับเข้าครั้งสุดท้าย ${HOURS_ON_CHECK.last}`,
   },
 ];
 
-// The five questions in FAQPage (task-jtk-20261119-R02), as on the English page. The older
+// The five questions in FAQPage (task-jtk-20261129-R05), as on the English page. The older
 // answers stay on the page under "คำถามเพิ่มเติม" but are not in the structured data.
 const faqItems: FaqItem[] = [
   {
-    q: "ตั๋วโตเกียวสกายทรีราคาเท่าไร?",
-    a: `ตั๋ว Tokyo Skytree สำหรับ Tembo Deck (350 ม.) ผู้ใหญ่ (15 ปีขึ้นไป) เริ่มต้น ¥1,800 และเด็กอายุ 6–14 ปี เริ่มต้น ¥900 ส่วนคอมโบที่รวม Tembo Galleria (450 ม.) เริ่มต้น ¥3,000 / ¥1,500 เมื่อจองออนไลน์แบบระบุวันและเวลา ซื้อในวันเข้าชมที่หอจะบวก ¥500 ต่อใบ เด็กอายุไม่เกิน 5 ปีเข้าฟรี ทั้งหมดเป็นราคา "เริ่มต้น" เว็บไซต์ทางการไม่ได้แยกตารางราคาวันธรรมดากับวันหยุด ราคาของวันที่คุณไปจะแสดงตอนชำระเงิน ตรวจสอบจากเว็บไซต์ทางการเมื่อ ${CHECKED}`,
+    q: "ตั๋ว Tokyo Skytree ปี 2026 ราคาเท่าไร?",
+    a: `ตั๋ว Tokyo Skytree ผู้ใหญ่ที่จองออนไลน์ราคา ${yen(WEEKDAY.deck)} สำหรับ Tembo Deck (350 ม.) และ ${yen(WEEKDAY.combo)} สำหรับคอมโบ Tembo Deck + Tembo Galleria (450 ม.) ในวันธรรมดาส่วนใหญ่ และ ${yen(WEEKEND.deck)} / ${yen(WEEKEND.combo)} ในวันเสาร์–อาทิตย์ ตามปฏิทินตั๋วออนไลน์ทางการของเดือนธันวาคม 2026 และมกราคม 2027 วันธรรมดาบางวันราคา ${yen(WEEKDAY_LOW.deck)} / ${yen(WEEKDAY_LOW.combo)} และช่วง 26 ธ.ค. – 3 ม.ค. ราคา ${yen(PEAK.deck)} / ${yen(PEAK.combo)} เด็กอายุ 6–14 ปีจ่ายครึ่งราคา อายุไม่เกิน 5 ปีเข้าฟรี ซื้อในวันเข้าชมที่หอจะบวก ¥500 ต่อใบ วันที่ตรวจสอบ ${PRICES_CHECKED}`,
   },
   {
     q: "Tembo Galleria 450 ม. คุ้มไหม?",
-    a: `คุ้มถ้าความสูงคือเหตุผลที่คุณขึ้นไป ชั้นนี้เพิ่มทางเดินกระจกลาดเอียงที่ 445–450 ม. จุดสูงสุด 451.2 ม. โดยแพงกว่า Tembo Deck อย่างเดียว ¥1,200 ในคอมโบออนไลน์ (ผู้ใหญ่เริ่มต้น ¥3,000 เทียบกับเริ่มต้น ¥1,800) ถ้าต้องการชมวิวเป็นหลัก จุดชมวิวที่ความสูง 350 ม. ก็เพียงพอแล้ว ถ้ายังลังเล ให้ซื้อคอมโบ เพราะเพิ่ม 450 ม. ในวันเข้าชมราคา ¥1,400 และเว็บไซต์ทางการแจ้งว่าการขายนั้นอาจหยุดชั่วคราวเมื่อคนเต็ม วันที่ตรวจสอบ ${CHECKED}`,
+    a: `คุ้มถ้าความสูงคือเหตุผลที่คุณขึ้นไป ชั้นนี้เพิ่มทางเดินกระจกลาดเอียงที่ 445–450 ม. จุดสูงสุด 451.2 ม. โดยแพงกว่า Tembo Deck อย่างเดียว ¥1,200 ในคอมโบออนไลน์ (ผู้ใหญ่วันธรรมดา ${yen(WEEKDAY.combo)} เทียบกับ ${yen(WEEKDAY.deck)}) ถ้าต้องการชมวิวเป็นหลัก จุดชมวิว 350 ม. ก็เพียงพอแล้ว ถ้ายังลังเล ให้ซื้อคอมโบ เพราะเพิ่ม 450 ม. ในวันเข้าชมราคา ¥1,400 และเว็บไซต์ทางการแจ้งว่าการขายนั้นอาจหยุดชั่วคราวเมื่อคนเต็ม วันที่ตรวจสอบ ${PRICES_CHECKED}`,
   },
   {
-    q: "ควรจองตั๋วโตเกียวสกายทรีล่วงหน้าไหม?",
-    a: `ควร ซื้อในวันเข้าชมที่เคาน์เตอร์ชั้น 4 หรือเครื่องขายตั๋วจะบวกค่าธรรมเนียม ¥500 ต่อใบ ครอบครัวสี่คนคือ ¥2,000 และเว็บไซต์ทางการระบุว่ารอบเวลาที่ซื้อได้ในวันนั้นขึ้นอยู่กับแต่ละวัน ตั๋วระบุวันและเวลาที่จองออนไลน์ไม่ต้องเสียค่าธรรมเนียมและไม่ต้องต่อคิวที่เคาน์เตอร์ ข้อควรรู้เรื่องการเปลี่ยน: ตั๋วทางการเปลี่ยนไม่ได้ ทำได้เพียงยกเลิก ยกเลิกฟรีถึง 31 วันก่อนเข้าชม และเสีย 20% ตั้งแต่ 30 วันก่อน วันที่ตรวจสอบ ${CHECKED}`,
+    q: "ควรจองตั๋ว Tokyo Skytree ล่วงหน้าไหม?",
+    a: `ควร ซื้อในวันเข้าชมที่เคาน์เตอร์ชั้น 4 หรือเครื่องขายตั๋วจะบวกค่าธรรมเนียม ¥500 ต่อใบ ครอบครัวสี่คนคือ ¥2,000 และเว็บไซต์ทางการระบุว่ารอบเวลาที่ซื้อได้ในวันนั้นขึ้นอยู่กับแต่ละวัน ตั๋วระบุวันและเวลาที่จองออนไลน์ไม่ต้องเสียค่าธรรมเนียมและไม่ต้องต่อคิวที่เคาน์เตอร์ ข้อควรรู้เรื่องการเปลี่ยน: ตั๋วทางการเปลี่ยนไม่ได้ ทำได้เพียงยกเลิก ยกเลิกฟรีถึง 31 วันก่อนเข้าชม และเสีย 20% ตั้งแต่ 30 วันก่อน วันที่ตรวจสอบ ${PRICES_CHECKED}`,
   },
   {
-    q: "ไปโตเกียวสกายทรีกี่โมงดีที่สุด?",
-    a: `ถ้าอยากได้จุดชมวิวที่คนน้อย ไปบ่ายวันธรรมดาหรือรอบแรกของช่วงเช้า ถ้าอยากชมวิวกลางคืน ไปหนึ่งถึงสองชั่วโมงก่อนปิด ซึ่งเป็นสามช่วงที่หน้าคาดการณ์ความหนาแน่นทางการแนะนำ วันที่ ${CHECKED} จุดชมวิวเปิด 10:00–22:00 รับเข้าครั้งสุดท้าย 21:00 และพระอาทิตย์ตก 16:31 รอบ 16:00 จึงทันช่วงแสงเปลี่ยน เวลาเปิดกำหนดเป็นรายวัน ควรเช็กปฏิทินของวันที่คุณไป`,
+    q: "ไป Tokyo Skytree กี่โมงดีที่สุด?",
+    a: `หน้าคาดการณ์ความหนาแน่นทางการให้ช่วง 17:00–19:00 เป็นช่วงที่คนมากที่สุดทุกวัน และวันเสาร์–อาทิตย์คนมากตั้งแต่ 11:00 ช่วงที่คนน้อยที่สุดคือ 21:00 และช่วง 10:00 ของวันอังคารถึงพฤหัสบดี ถ้าอยากเห็นแสงเปลี่ยนโดยไม่เจอช่วงพีค ให้เลือกรอบ 16:00 ของวันธรรมดา (วันที่ 29 พ.ย. 2026 พระอาทิตย์ตก ${HOURS_ON_CHECK.sunset}) หรือไปหลัง 20:00 เพื่อชมวิวกลางคืน เวลาเปิดกำหนดเป็นรายวัน (29 พ.ย. เปิด ${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close} รับเข้าครั้งสุดท้าย ${HOURS_ON_CHECK.last}) จึงควรเช็กของวันที่คุณไป`,
   },
   {
-    q: "โตเกียวสกายทรีหรือ Shibuya Sky?",
-    a: `เลือก Skytree ถ้าต้องการความสูงและระยะการมองเห็น จุดชมวิว 350 ม. และ 450 ม. อยู่ในอาคารหลังกระจก ผู้ใหญ่เริ่มต้น ¥1,800 เลือก SHIBUYA SKY ถ้าต้องการดาดฟ้ากลางแจ้งสูง 229 ม. เหนือแยกชิบูยะตอนพระอาทิตย์ตก ราคาออนไลน์ ${PRICES.shibuyaSky.adult} ตามเวลาเข้า หากต้องเลือกเพียงแห่งเดียวสำหรับการเที่ยวครั้งแรกในวันที่อากาศแจ่มใส Skytree ให้วิวพาโนรามาที่กว้างกว่า ส่วนภาพวิวที่ผู้คนจดจำได้คือ Shibuya Sky ราคา Skytree ตรวจสอบ ${CHECKED} ราคา Shibuya Sky ตรวจสอบ ${SHIBUYA_SKY_CHECKED}`,
+    q: "มี Fast Skytree Ticket หรือตั๋วเข้าก่อนไหม?",
+    a: `ไม่มี คำถามที่พบบ่อยบนเว็บไซต์ทางการระบุว่า "We do not offer priority admission" (ไม่มีบริการเข้าชมก่อน) และหน้าประวัติทางการระบุว่า Fast Skytree Ticket ที่เริ่มขายให้นักท่องเที่ยวต่างชาติเมื่อ 19 กุมภาพันธ์ 2015 ปัจจุบันไม่เปิดขายแล้ว Klook ยังมีตั๋ว 350 ม. + 450 ม. ที่ใช้ชื่อ "Fast Ticket" อยู่ ให้ถือว่าเป็นตั๋วคอมโบธรรมดา วิธีไม่ต้องต่อคิวคือจองตั๋วระบุเวลาทางออนไลน์ ซึ่งไม่ต้องต่อคิวซื้อตั๋วที่ชั้น 4 และไม่เสียค่าธรรมเนียม ¥500 วันที่ตรวจสอบ ${PRICES_CHECKED}`,
   },
 ];
 
 const moreQuestions: FaqItem[] = [
+  {
+    q: "Tokyo Skytree หรือ Shibuya Sky?",
+    a: `เลือก Skytree ถ้าต้องการความสูงและระยะการมองเห็น จุดชมวิว 350 ม. และ 450 ม. อยู่ในอาคารหลังกระจก ผู้ใหญ่วันธรรมดา ${yen(WEEKDAY.deck)} เลือก SHIBUYA SKY ถ้าต้องการดาดฟ้ากลางแจ้งสูง 229 ม. เหนือแยกชิบูยะตอนพระอาทิตย์ตก ราคาออนไลน์ ${PRICES.shibuyaSky.adult} ตามเวลาเข้า หากต้องเลือกเพียงแห่งเดียวสำหรับการเที่ยวครั้งแรกในวันที่อากาศแจ่มใส Skytree ให้วิวพาโนรามาที่กว้างกว่า ส่วนภาพวิวที่ผู้คนจดจำได้คือ Shibuya Sky ราคา Skytree ตรวจสอบ ${PRICES_CHECKED} ราคา Shibuya Sky ตรวจสอบ ${SHIBUYA_SKY_CHECKED}`,
+  },
+  {
+    q: "Tokyo Skytree แพงกว่า Tokyo Tower ไหม?",
+    a: `แพงกว่า Main Deck (150 ม.) ของ Tokyo Tower ราคา ¥1,500 สำหรับผู้ใหญ่ทุกวัน ส่วน Tembo Deck (350 ม.) ของ Skytree ราคาออนไลน์ ${yen(WEEKDAY.deck)} ในวันธรรมดาส่วนใหญ่ และ ${yen(WEEKEND.deck)} ในวันเสาร์–อาทิตย์ ถ้าขึ้นทั้งสองชั้น Top Deck Tour ของ Tokyo Tower ราคา ¥3,300 บนเว็บ และคอมโบของ Skytree ราคา ${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)} วันที่ตรวจสอบ ${PRICES_CHECKED}`,
+  },
   {
     q: "ชั้น 350 กับชั้น 450 ต่างกันอย่างไร?",
     a: "Tembo Deck อยู่ที่ความสูง 350 ม. เป็นจุดชมวิวหลักที่มี 3 ชั้น และเป็นชั้นที่ตั๋วทุกใบรวมไว้ ชั้น 450 คือ Tembo Galleria ทางเดินผนังกระจกลาดเอียงที่วนขึ้นไปถึงจุดสูงสุดที่เข้าถึงได้ของหอ ชั้น 450 ซื้อตั๋วขึ้นเฉพาะส่วนนี้ไม่ได้ ต้องมีตั๋วชั้น 350 ก่อน ไม่ว่าจะซื้อเป็นคอมโบออนไลน์ หรือเพิ่มที่เครื่องขายตั๋วหน้างานในราคา ¥1,400 (ผู้ใหญ่)",
   },
   {
     q: "ซื้อตั๋วชั้น 450 ออนไลน์ได้ไหม?",
-    a: `ซื้อเป็นตั๋วเดี่ยวไม่ได้ เว็บไซต์ทางการขายชั้น 450 เฉพาะในตั๋วคอมโบ ถ้าคุณมาพร้อมตั๋วชั้น 350 แล้วเปลี่ยนใจ ให้เพิ่มชั้น 450 ที่เครื่องขายตั๋วหน้างานในราคา ¥1,400 (ผู้ใหญ่) หรือ ¥700 (เด็ก 6–14 ปี) การซื้อคอมโบออนไลน์ถูกกว่า คือผู้ใหญ่เริ่มต้น ¥3,000 เทียบกับ ¥1,800 บวก ¥1,400 เมื่อแยกซื้อสองครั้ง วันที่ตรวจสอบ ${CHECKED}`,
+    a: `ซื้อเป็นตั๋วเดี่ยวไม่ได้ เว็บไซต์ทางการขายชั้น 450 เฉพาะในตั๋วคอมโบ ถ้าคุณมาพร้อมตั๋วชั้น 350 แล้วเปลี่ยนใจ ให้เพิ่มชั้น 450 ที่เครื่องขายตั๋วหน้างานในราคา ¥1,400 (ผู้ใหญ่) หรือ ¥700 (เด็ก 6–14 ปี) การซื้อคอมโบออนไลน์ถูกกว่า คือผู้ใหญ่วันธรรมดา ${yen(WEEKDAY.combo)} เทียบกับ ${yen(WEEKDAY.deck)} บวก ¥1,400 เมื่อแยกซื้อสองครั้ง วันที่ตรวจสอบ ${CHECKED}`,
   },
   {
     q: "Tokyo Skytree เปิดกี่โมง?",
-    a: `เวลาเปิดของ Skytree กำหนดเป็นรายวัน ไม่ได้ตายตัวตลอดปี และเว็บไซต์ทางการระบุว่า "เวลาเปิดอาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า" และรับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิด ในวันที่ตรวจสอบ จุดชมวิวเปิด 10:00–22:00 และรับเข้าครั้งสุดท้าย 21:00 ควรเช็กปฏิทินของวันที่คุณไปก่อนวางแผนช่วงเย็นไว้ที่นี่ วันที่ตรวจสอบ ${CHECKED}`,
+    a: `เวลาเปิดของ Skytree กำหนดเป็นรายวัน ไม่ได้ตายตัวตลอดปี และเว็บไซต์ทางการระบุว่า "เวลาเปิดอาจเปลี่ยนแปลงโดยไม่แจ้งล่วงหน้า" และรับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิด วันที่ 29 พ.ย. 2026 จุดชมวิวเปิด 9:00–22:00 (ขยายเวลาเปิด) และรับเข้าครั้งสุดท้าย 21:00 ควรเช็กปฏิทินของวันที่คุณไปก่อนวางแผนช่วงเย็นไว้ที่นี่ วันที่ตรวจสอบ ${CHECKED}`,
   },
   {
     q: "มองเห็นภูเขาไฟฟูจิจาก Tokyo Skytree ไหม?",
@@ -294,6 +390,8 @@ const moreQuestions: FaqItem[] = [
     a: `อาจหยุดขายชั่วคราวได้ ตั๋วเพิ่ม Tembo Galleria ขายที่เครื่องขายตั๋วภายใน Tembo Deck ในวันเข้าชม และเว็บไซต์ทางการแจ้งว่าอาจต้องหยุดขายเพราะจำกัดจำนวนคน ตั๋วคอมโบที่ซื้อออนไลน์รวมสิทธิ์ขึ้น 450 ม. ไว้ในรอบเวลาที่จองแล้ว วันที่ตรวจสอบ ${CHECKED}`,
   },
 ];
+
+const CROWD_DAYS = ["จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส.", "อา. / วันหยุด"];
 
 const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ตั๋ว Tokyo Skytree" }];
 
@@ -328,16 +426,11 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            ตั๋ว Tokyo Skytree ราคา 2026 <br />350/450
+            ตั๋ว Tokyo Skytree 2026 <br />ราคา 350/450 ตั๋วด่วน
           </h1>
-          <p className={styles.heroSubtitle}>
-            ตั๋วเข้าชม Tembo Deck (350 ม.) ของ Tokyo Skytree สำหรับผู้ใหญ่ เริ่มต้นที่ ¥1,800 และคอมโบรวม Tembo Galleria (450 ม.)
-            เริ่มต้น ¥3,000 (เว็บไซต์ทางการ ตรวจสอบ {CHECKED} ราคากำหนดเป็นรายวัน ราคาจริงในวันที่คุณไปอาจสูงกว่า)
-            ตั๋วออนไลน์แบบระบุวันและเวลาไม่ต้องเสียค่าธรรมเนียม ¥500 ต่อใบ ซึ่งจะเรียกเก็บเฉพาะเมื่อซื้อที่เคาน์เตอร์หรือเครื่องขายตั๋วหน้างาน
-            และรอบเวลาที่ซื้อหน้างานได้จะแตกต่างกันในแต่ละวัน จึงควรจองรอบที่ต้องการไว้ก่อน โดยเฉพาะรอบเย็น
-          </p>
+          <p className={styles.heroSubtitle}>ราคาวันธรรมดาและวันหยุดจากปฏิทินราคาทางการ จุดชมวิว 350 ม. เทียบกับ Tembo Galleria 450 ม. สิ่งที่เกิดขึ้นกับ Fast Skytree Ticket และช่วงเวลาที่หน้าคาดการณ์ความหนาแน่นทางการระบุว่าคนมากที่สุด</p>
           <div className={styles.heroBadges}>
-            {[`อัปเดต ${updatedLabel}`, "ราคาจากเว็บไซต์ทางการ", "350 ม. vs 450 ม."].map((t) => (
+            {["ราคาตามวันจากเว็บไซต์ทางการ", "350 ม. vs 450 ม.", "คาดการณ์ความหนาแน่น"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -349,14 +442,8 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
       <div className={styles.content}>
         <Disclosure />
 
-        {/* R02: the answer in the first body paragraph, ahead of the boxes */}
-        <p className={styles.bodyText}>
-          ตั๋วโตเกียวสกายทรีสำหรับ Tembo Deck (350 ม.) ผู้ใหญ่เริ่มต้น ¥1,800 และคอมโบ Tembo Deck + Tembo Galleria
-          (450 ม.) เริ่มต้น ¥3,000 เมื่อจองออนไลน์แบบระบุวันและเวลาบนเว็บไซต์ทางการ (ตรวจสอบ {CHECKED}) เด็กอายุ 6–14 ปี
-          เริ่มต้น ¥900 หรือเริ่มต้น ¥1,500 ซื้อในวันเข้าชมที่หอจะเป็นราคาของวันนั้นบวก ¥500 ต่อใบ และเว็บไซต์ทางการไม่ได้แยกตาราง
-          ราคาวันธรรมดากับวันหยุด ราคาของวันที่คุณไปจะแสดงตอนชำระเงิน ถ้าคิดว่าอาจอยากขึ้นไปชมทางเดินกระจกที่ความสูง 450 ม. ให้ซื้อบัตรคอมโบออนไลน์
-          เพราะเพิ่มในวันเข้าชมต้องจ่ายอีก ¥1,400 และการขายนั้นอาจหยุดชั่วคราวเมื่อคนเต็ม
-        </p>
+        {/* R05: the answer in the first body paragraph, ahead of the boxes */}
+        <p className={styles.bodyText}>ตั๋ว Tokyo Skytree ผู้ใหญ่ที่จองออนไลน์แบบระบุวันและเวลา ราคา {yen(WEEKDAY.deck)} ในวันธรรมดา และ {yen(WEEKEND.deck)} ในวันเสาร์–อาทิตย์ สำหรับ Tembo Deck (350 ม.) ส่วนคอมโบ Tembo Deck + Tembo Galleria (450 ม.) ราคา {yen(WEEKDAY.combo)} / {yen(WEEKEND.combo)} ตามปฏิทินตั๋วออนไลน์ทางการของเดือนธันวาคม 2026 และมกราคม 2027 (ตรวจสอบ {PRICES_CHECKED}) ตั๋วเดียวกันถ้าซื้อในวันเข้าชมที่หอจะแพงขึ้น ¥500 คือ {plusFee(WEEKDAY.deck)} / {plusFee(WEEKEND.deck)} สำหรับจุดชมวิว 350 ม. และ {plusFee(WEEKDAY.combo)} / {plusFee(WEEKEND.combo)} สำหรับคอมโบ ปัจจุบันไม่มี Fast Skytree Ticket หรือตั๋วเข้าก่อนแล้ว ตั๋วออนไลน์แบบระบุเวลาจึงเป็นวิธีเข้าได้เร็วที่สุด</p>
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -365,38 +452,37 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>ชั้น 350 (ผู้ใหญ่)</p>
-                <p className={styles.verdictStatValue}>เริ่มต้น ¥1,800</p>
+                <p className={styles.verdictStatLabel}>350 ม. ผู้ใหญ่ วันธรรมดา / วันหยุด</p>
+                <p className={styles.verdictStatValue}>{yen(WEEKDAY.deck)} / {yen(WEEKEND.deck)}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>คอมโบ 350＋450</p>
-                <p className={styles.verdictStatValue}>เริ่มต้น ¥3,000</p>
+                <p className={styles.verdictStatLabel}>คอมโบ 350 + 450 ม.</p>
+                <p className={styles.verdictStatValue}>{yen(WEEKDAY.combo)} / {yen(WEEKEND.combo)}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>ซื้อหน้างานในวันเข้าชม</p>
-                <p className={styles.verdictStatValue}>มีค่าธรรมเนียมเพิ่ม ¥500 ต่อใบ</p>
+                <p className={styles.verdictStatLabel}>ซื้อในวันเข้าชม</p>
+                <p className={styles.verdictStatValue}>+¥500 ต่อใบ</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>อายุไม่เกิน 5 ปี</p>
-                <p className={styles.verdictStatValue}>ฟรี</p>
+                <p className={styles.verdictStatLabel}>ตั๋วเข้าก่อน / Fast Ticket</p>
+                <p className={styles.verdictStatValue}>ไม่มีให้บริการ</p>
               </div>
             </div>
-            <p className={styles.verdictText}>
-              <strong>สรุป:</strong> จองตั๋วแบบระบุวันทางออนไลน์ เพราะ Tokyo Skytree เก็บค่าธรรมเนียม ¥500 ต่อใบ
-              เมื่อซื้อที่เคาน์เตอร์ในวันเข้าชม การจองล่วงหน้าจึงถูกกว่าแน่นอนตามจำนวนเงินที่ประกาศไว้
-              ถ้ามีโอกาสที่คุณจะอยากขึ้นทางเดินกระจกชั้น 450 ให้ซื้อคอมโบตั้งแต่แรก เพราะไปเพิ่มที่หน้างาน
-              ภายหลังจะแพงขึ้น ¥1,400 ราคาจากเว็บไซต์ทางการ วันที่ตรวจสอบ {CHECKED}
-            </p>
+            <p className={styles.verdictText}><strong>สรุป:</strong> จองตั๋วแบบระบุวันทางออนไลน์ เพราะ Tokyo Skytree เก็บค่าธรรมเนียม ¥500 ต่อใบเมื่อซื้อที่เคาน์เตอร์ในวันเข้าชม การจองล่วงหน้าจึงถูกกว่าตามจำนวนเงินที่ประกาศไว้ ไม่ใช่เรื่องดวง ถ้ามีโอกาสที่คุณจะอยากขึ้นทางเดินกระจกชั้น 450 ให้ซื้อคอมโบตั้งแต่แรก เพราะไปเพิ่มที่หน้างานภายหลังต้องจ่าย ¥1,400 แทนที่จะเป็น ¥1,200 ราคาจากปฏิทินราคาทางการ ตรวจสอบ {PRICES_CHECKED}</p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 เช็กตั๋ว Tokyo Skytree บน Klook →
+              </KlookLink>
+              <KlookLink href={FAST_TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                ตั๋ว 350 ม. + 450 ม. ชื่อ &ldquo;Fast Ticket&rdquo; บน Klook →
               </KlookLink>
               <GygCompareButton slug={GYG_SLUG} listing={gygTokyoSkytree} />
             </div>
           </div>
         </div>
 
-        {/* P01: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTA. */}
+        {/* R05: the 6.5% / 5% bookings of the same day, directly under the 2% ticket CTAs; the
+            20% eSIM card follows. */}
         <KlookSameDayCards heading="ไป Skytree แล้วควรจองกิจกรรมอะไรเพิ่มในวันเดียวกัน?" cards={sameDayCards} />
 
         <BookingEsimCard />
@@ -421,10 +507,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>ตั๋ว Tokyo Skytree ปี 2026 ราคาเท่าไร?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ผู้ใหญ่เริ่มต้น ¥1,800 สำหรับ Tembo Deck (350 ม.) และเริ่มต้น ¥3,000 สำหรับคอมโบที่รวม Tembo Galleria
-            (450 ม.) เด็กอายุ 6–14 ปีเริ่มต้น ¥900 และ ¥1,500 ตามลำดับ ซื้อที่เคาน์เตอร์หรือเครื่องขายตั๋วหน้างานต้องจ่ายเพิ่ม ¥500 ต่อใบ
-          </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>ผู้ใหญ่จ่าย {yen(WEEKDAY.deck)} ในวันธรรมดาส่วนใหญ่ และ {yen(WEEKEND.deck)} ในวันเสาร์–อาทิตย์ สำหรับ Tembo Deck (350 ม.) และ {yen(WEEKDAY.combo)} / {yen(WEEKEND.combo)} สำหรับคอมโบที่รวม Tembo Galleria (450 ม.) เด็กอายุ 6–14 ปีจ่ายครึ่งราคา ซื้อที่หอต้องจ่ายเพิ่ม ¥500 ต่อใบ</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -449,21 +532,47 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: {P.checked} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>{" "}
-            หน้าทางการระบุราคา &ldquo;เริ่มต้น&rdquo; และไม่ได้แยกตารางราคาวันธรรมดากับวันหยุด ทั้งสองคอลัมน์จึงแสดงตัวเลข
-            เริ่มต้นเดียวกัน ราคาที่ใช้จริงคือราคาที่แสดงสำหรับวันที่คุณเลือกตอนชำระเงิน ค่าธรรมเนียม ¥500 สำหรับการซื้อหน้างาน
-            คิดต่อตั๋วหนึ่งใบ ทั้งที่เคาน์เตอร์ชั้น 4 และเครื่องขายตั๋ว ส่วนตั๋วเพิ่ม Tembo Galleria ไม่มีค่าธรรมเนียม
+            ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">เว็บไซต์ตั๋วออนไลน์ทางการ (ปฏิทินราคารายวัน)</a>{" "}
+            และ <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>{" "}
+            ราคาเป็นของช่วง 29 พ.ย. 2026 – 31 ม.ค. 2027 หน้าตั๋วระบุ &ldquo;เริ่มต้น ¥1,800 / เริ่มต้น ¥3,000&rdquo; แต่ไม่มีวันใดในช่วงนี้ที่ขายราคานั้น ค่าธรรมเนียม ¥500 สำหรับการซื้อหน้างานคิดต่อตั๋วหนึ่งใบ ทั้งที่เคาน์เตอร์ชั้น 4 และเครื่องขายตั๋ว ส่วนตั๋วเพิ่ม Tembo Galleria ไม่มีค่าธรรมเนียม
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            ตั๋ว Skytree วันที่คุณไปราคาเท่าไร (ธ.ค. 2026 – ม.ค. 2027)?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>วันธรรมดาถูกที่สุด จุดชมวิว 350 ม. ราคา {yen(WEEKDAY.deck)} ในวันธรรมดาส่วนใหญ่ และ {yen(WEEKDAY_LOW.deck)} ในสี่วัน เทียบกับ {yen(PEAK.deck)} ช่วง 26 ธันวาคมถึง 3 มกราคม</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["วันที่", "Tembo Deck (350 ม.) ผู้ใหญ่", "คอมโบ 350 ม. + 450 ม. ผู้ใหญ่"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dateRows.map((row, i) => (
+                    <tr key={row.dates} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.deck}</td>
+                      <td className={styles.tdPrice}>{row.combo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_WEB_TICKET_URL}</a>{" "}
+            ราคาออนไลน์แบบระบุวันและเวลา เด็ก (6–14 ปี) ครึ่งราคาผู้ใหญ่ ตั๋วเดือนกุมภาพันธ์ 2027 ยังไม่เปิดขาย ณ วันที่ 29 พ.ย.
           </p>
         </section>
 
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>ตั๋วแบบไหน</span>
-          <h2 className={styles.sectionTitle}>Tembo Galleria 450 ม. คุ้มกว่าจุดชมวิว 350 ม. ไหม?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            คุ้มค่าเฉพาะเมื่อคุณต้องการขึ้นไปยังจุดที่สูงที่สุด คอมโบแพงกว่า Tembo Deck อย่างเดียว ¥1,200 สำหรับผู้ใหญ่ (เริ่มต้น
-            ¥3,000 เทียบกับเริ่มต้น ¥1,800) และพาคุณจาก 350 ม. ขึ้นไปทางเดินกระจกที่ 445–450 ม. จุดสูงสุด 451.2 ม.
-            ถ้ายังลังเล ให้ซื้อคอมโบออนไลน์ เพราะเพิ่ม 450 ม. ในวันนั้นราคา ¥1,400 และเว็บไซต์ทางการแจ้งว่าอาจหยุดขายเมื่อคนเต็ม
-          </p>
+          <h2 className={styles.sectionTitle}>350 vs 450: Tembo Galleria คุ้มไหม?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>คุ้มเฉพาะเมื่อความสูงคือเป้าหมาย คอมโบแพงกว่า Tembo Deck อย่างเดียว ¥1,200 สำหรับผู้ใหญ่ทุกวัน ({yen(WEEKDAY.combo)} เทียบกับ {yen(WEEKDAY.deck)} ในวันธรรมดา) และพาคุณจาก 350 ม. ขึ้นไปทางเดินกระจกที่ 445–450 ม. จุดสูงสุด 451.2 ม. ถ้ายังลังเล ให้ซื้อคอมโบออนไลน์ เพราะเพิ่ม 450 ม. ในวันนั้นราคา ¥1,400 และเว็บไซต์ทางการแจ้งว่าอาจหยุดขายเมื่อคนเต็ม</p>
           <div className={styles.tableWrap} style={{ marginBottom: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -487,8 +596,10 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginBottom: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: {P.checked} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>{" "}
-            (ราคา ตั๋วเพิ่ม และหมายเหตุเรื่องจำนวนคน) ความสูงของชั้นจากหน้าผังชั้น Tembo Galleria ทางการ ข้อมูลวันที่ 10 พ.ย. 2026
+            ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>{" "}
+            (ตั๋วเพิ่มและหมายเหตุเรื่องจำนวนคน) ปฏิทินตั๋วออนไลน์ทางการ (ราคา) หน้าผังชั้น Tembo Galleria ทางการ (ความสูง การกลับเข้าซ้ำ) และ{" "}
+            <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>{" "}
+            (ความหนาแน่น) เว็บไซต์ทางการไม่ได้ระบุระยะเวลาชมของทั้งสองชั้น
           </p>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
@@ -523,23 +634,27 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>วันเข้าชม</span>
-          <h2 className={styles.sectionTitle}>ซื้อตั๋ว Tokyo Skytree หน้างานได้ไหม?</h2>
-          <p className={styles.bodyText}>
-            ได้ ที่เคาน์เตอร์ชั้น 4 และเครื่องขายตั๋ว แต่แพงกว่าออนไลน์ใบละ ¥500 เว็บไซต์ทางการระบุว่ารอบเวลาที่เปิดขายหน้างาน
-            จะแตกต่างกันในแต่ละวัน และอาจต้องต่อคิวซื้อ ตั๋วเพิ่ม Tembo Galleria ขายที่เครื่องภายใน Tembo Deck โดยไม่มีค่าธรรมเนียม
-            แต่อาจหยุดขายเมื่อคนเต็ม
+          <h2 className={styles.sectionTitle}>ควรจองตั๋ว Tokyo Skytree ล่วงหน้าไหม?</h2>
+          <p className={styles.bodyText}>ควร ตั๋วเดียวกันซื้อที่หอแพงกว่า ¥500 คือ {plusFee(WEEKDAY.deck)} แทน {yen(WEEKDAY.deck)} สำหรับจุดชมวิว 350 ม. ในวันธรรมดา และเว็บไซต์ทางการระบุว่ารอบเวลาที่ซื้อได้ในวันนั้นขึ้นอยู่กับแต่ละวัน และอาจต้องต่อคิวที่เคาน์เตอร์ชั้น 4 และเครื่องขายตั๋ว ตั๋วเพิ่ม Tembo Galleria ขายที่เครื่องภายใน Tembo Deck โดยไม่มีค่าธรรมเนียม แต่อาจหยุดขายเมื่อ Galleria คนเต็ม</p>
+        </section>
+
+        {/* R05: Fast Skytree Ticket */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ตั๋วด่วน</span>
+          <h2 className={styles.sectionTitle}>ต้องใช้ Fast Skytree Ticket (ตั๋วเข้าก่อน) ไหม?</h2>
+          <p className={styles.bodyText}>ไม่ต้อง เพราะไม่มีให้ซื้อแล้ว คำถามที่พบบ่อยบนเว็บไซต์ทางการตอบคำถาม &ldquo;Are priority admission options available?&rdquo; ว่า &ldquo;We do not offer priority admission&rdquo; (ไม่มีบริการเข้าชมก่อน) และหน้าประวัติทางการระบุว่า Fast Skytree Ticket ที่ขายให้นักท่องเที่ยวต่างชาติตั้งแต่ 19 กุมภาพันธ์ 2015 ปัจจุบันไม่เปิดขายแล้ว Klook ยังขายตั๋ว 350 ม. + 450 ม. ภายใต้ชื่อสินค้าเดิม &ldquo;Fast Ticket&rdquo; ให้ถือว่าเป็นตั๋วคอมโบ และเช็กในหน้าสินค้าว่ารวมอะไรบ้าง</p>
+          <p className={styles.bodyText}>สิ่งที่ช่วยประหยัดเวลาจริงคือตั๋วระบุเวลา เมื่อจองออนไลน์จะไม่ต้องต่อคิวซื้อตั๋วที่ชั้น 4 และไม่เสียค่าธรรมเนียม ¥500 แต่ไม่ได้ช่วยเลี่ยงคนที่อยู่ข้างบน ซึ่งหน้าคาดการณ์ทางการระบุว่าหนาแน่นที่สุดช่วง 17:00–19:00 ทุกวัน และในวันเสาร์–อาทิตย์ตั้งแต่ 15:00 รอบเวลาที่เลือกจึงสำคัญกว่าประเภทตั๋ว</p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_FAQ_URL} target="_blank" rel="noopener">{SKYTREE_FAQ_URL}</a>{" "}
+            และ <a href={SKYTREE_TIMELINE_URL} target="_blank" rel="noopener">{SKYTREE_TIMELINE_URL}</a>
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>ช่วงเวลา</span>
-          <h2 className={styles.sectionTitle}>ควรไป Tokyo Skytree ช่วงเวลาไหนดีที่สุด?</h2>
+          <h2 className={styles.sectionTitle}>ไป Tokyo Skytree กี่โมงดีที่สุด?</h2>
           <p className={styles.bodyText}>
-            ถ้าอยากชมวิวในช่วงที่คนไม่พลุกพล่าน ไปบ่ายวันธรรมดาหรือช่วงเปิดตอนเช้า ถ้าอยากชมวิวยามค่ำคืน ให้ไปก่อนเวลาปิดหนึ่งถึงสองชั่วโมง
-            ทั้งสามช่วงเป็นช่วงที่หน้าคาดการณ์ความหนาแน่นบนเว็บไซต์ทางการแนะนำ และระบุว่าช่วงปีใหม่ โกลเดนวีก และปิดเทอมฤดูใบไม้ผลิ
-            จะคนมากกว่า เวลาพระอาทิตย์ตกเปลี่ยนไปตลอดปี หน้าเวลาเปิดรายวันทางการระบุ 16:31 ในวันที่ {CHECKED}
-            จึงควรเลือกรอบเย็นให้ตรงกับเวลาพระอาทิตย์ตกของวันที่ไป
-            ถ้าอยู่โตเกียวเพียงไม่กี่วัน{" "}
+            ช่วงที่คนน้อยที่สุดตามหน้าคาดการณ์ความหนาแน่นทางการคือ 21:00 และช่วง 10:00 ของวันอังคารถึงพฤหัสบดี ช่วงที่คนมากที่สุดคือ 17:00–19:00 ทุกวัน ซึ่งเป็นรอบพระอาทิตย์ตกและหัวค่ำ รอบ 16:00 ของวันธรรมดาทันช่วงแสงเปลี่ยนก่อนถึงช่วงพีค (หน้าเวลาเปิดรายวันทางการระบุว่าพระอาทิตย์ตก {HOURS_ON_CHECK.sunset} ในวันที่ 29 พ.ย. 2026) และวันเสาร์–อาทิตย์คนมากตั้งแต่ 11:00 ถ้าอยู่โตเกียวเพียงไม่กี่วัน{" "}
             <Link href="/guides/attractions/tokyo-2-day-itinerary">แผนเที่ยวโตเกียว 2 วัน (ภาษาอังกฤษ)</Link>{" "}
             ของเราจัดให้เที่ยว Skytree และอาซากุสะในวันเดียวกัน
           </p>
@@ -567,14 +682,88 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
               </table>
             </div>
           </div>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            Tokyo Skytree คนเยอะที่สุดช่วงไหน?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>ช่วง 17:00–19:00 ทุกวัน หน้าคาดการณ์ทางการให้ช่วงนี้อยู่ระดับสูงสุดในวันศุกร์ถึงอาทิตย์ และระดับรองลงมาในวันจันทร์ถึงพฤหัสบดี</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["เวลา", ...CROWD_DAYS].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700 }}>
+                    <td className={styles.tdProvider}>สรุป</td>
+                    <td colSpan={7} style={{ fontSize: "0.88rem" }}>
+                      คนน้อยที่สุดช่วง 21:00 และ 10:00 (อังคาร–พฤหัสบดี) คนมากที่สุด 17:00–19:00 วันเสาร์–อาทิตย์คนมากตั้งแต่ 11:00
+                    </td>
+                  </tr>
+                  {CROWD_HOURS.map((row) => (
+                    <tr key={row.hour}>
+                      <td className={styles.tdProvider}>{row.hour}</td>
+                      {row.levels.map((lv, i) => (
+                        <td key={i} style={{ fontSize: "0.88rem", fontWeight: lv >= 5 ? 700 : undefined }}>{lv}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>{" "}
+            ระดับของหน้าทางการคือ 1 (แนะนำ), 2, 3, 5, 7 (หนาแน่น) คำนวณจากความหนาแน่นในอดีต และระบุว่าช่วงปีใหม่ โกลเดนวีก และปิดเทอมฤดูใบไม้ผลิจะคนมากกว่า
+          </p>
+        </section>
+
+        {/* R05: Skytree vs Tokyo Tower, price only */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เทียบราคา</span>
+          <h2 className={styles.sectionTitle}>Tokyo Skytree vs Tokyo Tower: ที่ไหนถูกกว่า?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>Tokyo Tower ถูกกว่า Main Deck ราคา ¥1,500 ถูกกว่าจุดชมวิว 350 ม. ของ Skytree {yen(WEEKDAY.deck - 1500)} ในวันธรรมดา ({yen(WEEKDAY.deck)}) และ {yen(WEEKEND.deck - 1500)} ในวันเสาร์–อาทิตย์ ({yen(WEEKEND.deck)}) แต่ Skytree สูงกว่าเกินสองเท่า คือ 350 ม. เทียบกับ 150 ม.</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "Tokyo Skytree", "Tokyo Tower"].map((h) => (
+                      <th key={h || "item"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {vsTowerRows.map((row, i) => (
+                    <tr key={row.item} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.skytree}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.tower}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">ปฏิทินตั๋วออนไลน์ทางการของ Skytree</a>{" "}
+            และ <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>{" "}
+            ถ้าต้องการเทียบกับจุดชมวิวฟรีที่ศาลาว่าการและ Shibuya Sky ด้วย ดู{" "}
+            <Link href="/guides/attractions/tokyo-observation-decks">เปรียบเทียบจุดชมวิวในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            ส่วนตั๋วของ Tokyo Tower ดู{" "}
+            <Link href="/guides/attractions/tokyo-tower-tickets">คู่มือตั๋ว Tokyo Tower (ภาษาอังกฤษ)</Link>
+          </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เทียบกัน</span>
           <h2 className={styles.sectionTitle}>Tokyo Skytree, Shibuya Sky หรือ Tokyo Tower: ควรซื้อตั๋วไหน?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Skytree คือตัวเลือกเรื่องความสูง จุดชมวิว 350 ม. เริ่มต้น ¥1,800 ถ้าสิ่งที่คุณอยากได้จริง ๆ คือพระอาทิตย์ตกแบบกลางแจ้ง
-            เหนือแยกชิบูยะ{" "}
+            Skytree คือตัวเลือกเรื่องความสูง จุดชมวิว 350 ม. ราคา {yen(WEEKDAY.deck)} ในวันธรรมดา ถ้าสิ่งที่คุณอยากได้จริง ๆ คือพระอาทิตย์ตกแบบกลางแจ้งเหนือแยกชิบูยะ{" "}
             <Link href="/th/guides/attractions/shibuya-sky-tickets">ตั๋ว Shibuya Sky</Link>{" "}
             คุ้มกว่า ถ้าอยากได้จุดชมวิวแบบเสียเงินที่ถูกที่สุดและเข้าได้ดึกที่สุด{" "}
             <Link href="/guides/attractions/tokyo-tower-tickets">ตั๋ว Tokyo Tower (ภาษาอังกฤษ)</Link>{" "}
@@ -613,8 +802,8 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: Skytree {P.checked} — <a href={SKYTREE_HOURS_URL} target="_blank" rel="noopener">{SKYTREE_HOURS_URL}</a>;
-            Tokyo Tower 2026-11-19 — <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>;
+            ตรวจสอบล่าสุด: Skytree {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_HOURS_URL} target="_blank" rel="noopener">{SKYTREE_HOURS_URL}</a>;
+            Tokyo Tower {SKYTREE_PRICES_CHECKED} — <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>;
             ราคา SHIBUYA SKY {PRICES.shibuyaSky.checked} —{" "}
             <a href={PRICES.shibuyaSky.sourceUrl} target="_blank" rel="noopener">{PRICES.shibuyaSky.sourceUrl}</a>{" "}
             (เวลาเปิดจาก gotokyo.org วันที่ 14 พ.ย. 2026)
@@ -700,10 +889,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>จองออนไลน์ล่วงหน้า เพื่อไม่ต้องเสียค่าธรรมเนียมเพิ่มที่เคาน์เตอร์</h2>
-            <p className={styles.ctaBannerDesc}>
-              ตั๋วที่ซื้อในวันเข้าชมมีค่าธรรมเนียม ¥500 ต่อคน ตั๋วแบบระบุวันที่จองออนไลน์ไม่ต้องเสียค่าธรรมเนียมและไม่ต้องต่อคิว
-              และ Klook ให้ชำระเงินผ่านหน้าภาษาไทยด้วยบัตรต่างประเทศได้
-            </p>
+            <p className={styles.ctaBannerDesc}>ตั๋วที่ซื้อในวันเข้าชมมีค่าธรรมเนียม ¥500 ต่อใบ ตั๋วแบบระบุวันที่จองออนไลน์ไม่ต้องเสียค่าธรรมเนียมและไม่ต้องต่อคิว และ Klook ให้ชำระเงินผ่านหน้าภาษาไทยด้วยบัตรต่างประเทศได้</p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
                 ดูตั๋ว Tokyo Skytree บน Klook →

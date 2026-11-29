@@ -643,8 +643,9 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
             the Asakusa sessions that dress you in their own kimono;{" "}
             Tokyo Skytree is across the
             river and stays open long after the kimono is back (book{" "}
-            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> online — the
-            counter adds ¥500 a ticket); the Samurai Ninja Museum in
+            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> online — ¥2,200
+            for the 350 m deck on most weekdays, and the counter adds ¥500 a ticket; a 16:00 weekday slot
+            misses the 17:00–19:00 peak on the official crowd forecast); the Samurai Ninja Museum in
             Nishi-Asakusa is the other indoor hour nearby, and our{" "}
             <Link href="/guides/attractions/samurai-ninja-experience-tokyo">samurai and ninja experience in Tokyo</Link>{" "}
             guide compares its sessions by length and minimum age; once the kimono is back, an Asakusa

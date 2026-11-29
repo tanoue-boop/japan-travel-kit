@@ -503,6 +503,26 @@ export const skytreeTicket: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/activity/41352-tokyo-skytree/"),
 };
 
+/**
+ * Klook 15238, added R05 (29 Nov 2026). Klook still names it "Tembo Deck and Tembo Galleria
+ * Fast Ticket" (for international customers) in its listing, but the official site says the
+ * Fast Skytree Ticket is no longer sold and that there is no priority admission
+ * (en.tokyo-skytree.jp/about/timeline/, /inquiry/faq/), so the pages present it as a
+ * 350 m + 450 m ticket and not as a queue skip.
+ */
+export const skytreeFastTicket: KlookTour = {
+  title: "TOKYO SKYTREE Tembo Deck + Tembo Galleria ticket (Klook's \"Fast Ticket\" listing)",
+  desc: "Klook's 350 m + 450 m listing for international customers; the official site offers no priority admission",
+  url: klookLink("https://www.klook.com/en-US/activity/15238-skytree-tembo-deck-tembo-galleria-fast-ticket-tokyo/"),
+};
+
+/** Klook 1033, added R05 (29 Nov 2026): Ebisuya's Asakusa rickshaw, 30 minutes to 2 hours. */
+export const asakusaRickshawTour: KlookTour = {
+  title: "Asakusa rickshaw tour (Ebisuya)",
+  desc: "A rickshaw ride from Kaminarimon past Senso-ji, from 30 minutes to 2 hours",
+  url: klookLink("https://www.klook.com/en-US/activity/1033-asakusa-rickshaw-tour-tokyo/"),
+};
+
 export const skytreeAquariumCombo: KlookTour = {
   title: "Tokyo Skytree + Sumida Aquarium combo ticket",
   desc: "The observation deck bundled with the aquarium in the same Solamachi complex at the tower's base",
@@ -5991,6 +6011,14 @@ export const skytreeSameDayCards: KlookSameDayCard[] = [
     ctaLabel: "Check the Sumida River cruise →",
     url: asakusaOdaibaMizubeCruise.url,
     why: "Leaves from Asakusa, the riverbank across from the tower, and runs down the Sumida River to Odaiba — the way on after the deck.",
+  },
+  // Index 4 (added R05, 29 Nov 2026).
+  {
+    label: asakusaRickshawTour.title,
+    kind: "Tour",
+    ctaLabel: "Check the Asakusa rickshaw →",
+    url: asakusaRickshawTour.url,
+    why: "A rickshaw from Kaminarimon past Senso-ji, 30 minutes to 2 hours, two stops from the tower on the Asakusa Line.",
   },
 ];
 
