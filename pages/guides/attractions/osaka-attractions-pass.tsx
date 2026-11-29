@@ -19,6 +19,7 @@ import {
 import { PRICES } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // CTA links — Klook affiliate redirects (tracking links, both listings confirmed live
 // 19 Oct 2026). The pass link is shared with the ticket price table.
@@ -270,6 +271,7 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/osaka-attractions-pass" />
+        {hreflangLinks("/guides/attractions/osaka-attractions-pass")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/osaka-attractions-pass" />

@@ -78,6 +78,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/umeda-sky-building-tickets",
       "/zh-tw/guides/attractions/osaka-castle-tickets",
       "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets",
+      "/zh-tw/guides/attractions/osaka-attractions-pass",
       "/zh-tw/guides/attractions/fuji-q-highland-tickets",
       "/zh-tw/guides/attractions/hiroshima-peace-memorial-tours",
     ],
@@ -134,6 +135,8 @@ const BLURBS: Record<string, string> = {
     "廣島和平紀念公園導覽：和平紀念資料館成人 ¥200、高中生 ¥100、國中生以下免費，7:30 開館，只有 7:30–8:30 與傍晚時段需事先線上購票；公園與原爆圓頂館免費。Klook 導覽行程 2–5 小時，以及導覽與自行參觀的比較、帶孩子參觀與宮島一日遊。",
   "/zh-tw/guides/attractions/fuji-q-highland-tickets":
     "富士急樂園門票：免費入園，一日券成人依日期 ¥6,000–7,900、國高中生 ¥5,500–7,400、國小學生 ¥4,400–5,100，大型雲霄飛車每次 ¥2,000，搭 4 項以上買一日券較划算。另有新宿出發含來回巴士的 Super Toku-Q Pack（成人 ¥11,100）、優先券與 12 月的營業時間。",
+  "/zh-tw/guides/attractions/osaka-attractions-pass":
+    "大阪周遊卡（Osaka Amazing Pass）：1 日 ¥3,500、2 日 ¥5,000，所有年齡同價，大阪地鐵、市營巴士與市區內的阪急、阪神、京阪、近鐵、南海無限搭乘，官方名單上 41 處景點各免費入場一次。當天門票合計超過 ¥2,680 才划算，官方 1 日行程原價 ¥7,520、2 日行程 ¥13,640；不含環球影城、海遊館與 JR，以及伊丹機場版與關西機場 28 小時版。",
   "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets":
     "大阪海遊館門票：成人依日期 ¥2,700–3,200、國小與國中學生 ¥1,400–1,650、3 歲以上 ¥700–800，電子票約 30 天前開賣並指定入場時段。再入館已於 2026 年 6 月 15 日停止，大阪周遊卡不適用，以及聖瑪麗亞號、天保山大摩天輪與 Captain Line 渡輪。",
   "/zh-tw/guides/attractions/osaka-castle-tickets":

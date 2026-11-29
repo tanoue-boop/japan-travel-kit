@@ -77,6 +77,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/umeda-sky-building-tickets",
       "/zh-cn/guides/attractions/osaka-castle-tickets",
       "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets",
+      "/zh-cn/guides/attractions/osaka-attractions-pass",
       "/zh-cn/guides/attractions/fuji-q-highland-tickets",
       "/zh-cn/guides/attractions/hiroshima-peace-memorial-tours",
     ],
@@ -133,6 +134,8 @@ const BLURBS: Record<string, string> = {
     "广岛和平纪念公园导览：和平纪念资料馆成人 ¥200、高中生 ¥100、初中生及以下免费，7:30 开馆，只有 7:30–8:30 和傍晚时段需要提前在线购票；公园和原爆圆顶馆免费。Klook 导览团 2–5 小时，以及导览团与自行参观的比较、带孩子参观与宫岛一日游。",
   "/zh-cn/guides/attractions/fuji-q-highland-tickets":
     "富士急乐园门票：免费入园，一日通票成人按日期 ¥6,000–7,900、初高中生 ¥5,500–7,400、小学生 ¥4,400–5,100，大型过山车每次 ¥2,000，玩 4 项以上买一日通票更划算。另有新宿出发含往返巴士的 Super Toku-Q Pack（成人 ¥11,100）、优先券与 12 月的营业时间。",
+  "/zh-cn/guides/attractions/osaka-attractions-pass":
+    "大阪周游卡（Osaka Amazing Pass）：1 日 ¥3,500、2 日 ¥5,000，所有年龄同价，大阪地铁、市营巴士与市内的阪急、阪神、京阪、近铁、南海无限次乘坐，官方名单上 41 处景点各免费入场一次。当天门票合计超过 ¥2,680 才划算，官方 1 日行程原价 ¥7,520、2 日行程 ¥13,640；不含环球影城、海游馆与 JR，以及伊丹机场版与关西机场 28 小时版。",
   "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets":
     "大阪海游馆门票：成人按日期 ¥2,700–3,200、小学生与初中生 ¥1,400–1,650、3 岁以上 ¥700–800，电子票约 30 天前开售并指定入场时段。再入馆已于 2026 年 6 月 15 日停止，大阪周游卡不适用，以及圣玛丽亚号、天保山大摩天轮与 Captain Line 渡轮。",
   "/zh-cn/guides/attractions/osaka-castle-tickets":

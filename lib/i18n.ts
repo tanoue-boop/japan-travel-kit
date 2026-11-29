@@ -776,6 +776,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์สวนอนุสรณ์สันติภาพฮิโรชิม่า 2026: ¥200",
     thLabel: "ทัวร์สวนอนุสรณ์สันติภาพฮิโรชิม่า",
   },
+  // Added 2026-11-29 (task jtk-20261129-TR02): Osaka Amazing Pass (rewritten 28 Nov, Klook 7 days
+  // 5 clicks). Titles lead with the pass's name as each market searches it: 오사카 주유패스
+  // (brunch, tripstore.kr, kr.trip.com, fun-japan.jp/ko), 大阪周遊卡 (livejapan, hk.trip.com,
+  // fun-japan.jp/tw), 大阪周游卡 (enjoy-osaka-kyoto-kobe.com/zh-Hans, bring-you.info/zh-hans) and
+  // the Latin "Osaka Amazing Pass" with ราคา / คุ้มไหม (nomadotravel.app/th, todolist-japan.com/th).
+  {
+    en: "/guides/attractions/osaka-attractions-pass",
+    zhTw: "/zh-tw/guides/attractions/osaka-attractions-pass",
+    zhTitle: "大阪周遊卡 2026：價格、1 日／2 日行程與是否划算",
+    zhLabel: "大阪周遊卡",
+    zhCn: "/zh-cn/guides/attractions/osaka-attractions-pass",
+    zhCnTitle: "大阪周游卡 2026：价格、行程与是否划算",
+    zhCnLabel: "大阪周游卡",
+    ko: "/ko/guides/attractions/osaka-attractions-pass",
+    koTitle: "오사카 주유패스 2026: 가격, 1일·2일 코스, 살 만할까",
+    koLabel: "오사카 주유패스",
+    th: "/th/guides/attractions/osaka-attractions-pass",
+    thTitle: "Osaka Amazing Pass 2026: ราคา คุ้มไหม",
+    thLabel: "Osaka Amazing Pass",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

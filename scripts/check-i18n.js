@@ -302,6 +302,14 @@ const SEARCH_TERMS = {
     ko: "히로시마 평화기념공원 투어",
     th: "สวนอนุสรณ์สันติภาพฮิโรชิม่า",
   },
+  // Added 2026-11-29 (TR02): the pass's name as Korean, Taiwan / Hong Kong, Simplified Chinese and
+  // Thai results write it (Thai results keep the Latin name).
+  "/guides/attractions/osaka-attractions-pass": {
+    "zh-tw": "大阪周遊卡",
+    "zh-cn": "大阪周游卡",
+    ko: "오사카 주유패스",
+    th: "Osaka Amazing Pass",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

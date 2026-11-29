@@ -1,0 +1,665 @@
+import type { ReactNode } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import styles from "../../../../styles/BestEsimJapan.module.css";
+import { seoTags } from "../../../../components/IntlSeo";
+import {
+  KLOOK_REL,
+  Breadcrumb,
+  Disclosure,
+  FaqList,
+  Related,
+  TRAIL_BASE,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  type Crumb,
+  type FaqItem,
+} from "../../../../components/IntlChrome";
+import KlookLink from "../../../../components/KlookLink";
+import KlookTourPicks from "../../../../components/KlookTourPicks";
+import KlookTripPrep from "../../../../components/KlookTripPrep";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
+import {
+  kyotoNaraArashiyamaTour,
+  kyotoHighlightBusTour,
+  osakaAmazingPassUrl,
+  osakaAmazingPassTripPrep,
+  dotonboriDaytimeFoodTour,
+  hotelKintetsuUniversalCityKlook,
+  parkFrontHotelUsjKlook,
+  type KlookTripPrepItem,
+} from "../../../../lib/klook-links";
+import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
+import { PRICES } from "../../../../lib/attraction-prices";
+import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
+import { articleJsonLd } from "../../../../lib/structured-data";
+import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
+import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+
+// Mirrors the English page (/guides/attractions/osaka-attractions-pass) section by section as of
+// 2026-11-29 (task-jtk-20261129-TR02): same sections, tables, FAQ and Klook CTAs in the same
+// places and order. Every figure, date and source is the English page's (osaka-amazing-pass.com
+// info / howto_about_1day / faq / service_free / modelcourse, Osaka Metro, the 1 Nov 2024
+// web.archive.org copy of info.html); nothing is added.
+// Title term: 大阪周遊卡 — the name Taiwan / Hong Kong results use for the Osaka Amazing Pass
+// (livejapan.com/zh-tw, hk.trip.com, fun-japan.jp/tw and /hk, osaka-info.jp/experience/tw), and
+// the name the existing zh-tw pages (dotonbori-river-cruise, osaka-castle-tickets,
+// umeda-sky-building-tickets, osaka-aquarium-kaiyukan-tickets) already use. Facility names
+// follow those pages.
+// Klook ad id: the spare list in data/klook-adids.json was empty on 29 Nov 2026, so this page
+// publishes on the ?aid=119070 fallback (no ad id assigned yet).
+// Body text is kept on one line per paragraph: a JSX line break inside Chinese text renders as a space.
+
+const LOCALE = "zh-tw" as const;
+const ROUTE = "/zh-tw/guides/attractions/osaka-attractions-pass";
+const TITLE = "大阪周遊卡 2026：價格、1 日／2 日行程與是否划算";
+const H1 = "大阪周遊卡 2026：價格、1 日與 2 日行程，以及是否划算";
+const DESC =
+  "大阪周遊卡 2026：1 日券 ¥3,500、2 日券 ¥5,000。官方 1 日行程原價合計 ¥7,520，2 日行程 ¥13,640。";
+
+// The 1-day price is owned by lib/attraction-prices.ts, shared with the English page.
+const PASS_1_DAY = priceLabel(PRICES.osakaAmazingPass.adult, LOCALE);
+const PASS_2_DAY = "¥5,000";
+const CHECKED_ISO = "2026-11-28";
+const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
+const METRO_CHECKED = dateLabel("2026-11-19", LOCALE);
+const FARE_CHECKED = dateLabel("2026-11-04", LOCALE);
+const VENUES_CHECKED = dateLabel("2026-11-09", LOCALE);
+const HEP_RECHECKED = dateLabel("2026-11-19", LOCALE);
+
+const PASS_URL = klookFor(osakaAmazingPassUrl, LOCALE);
+const KAIYUKAN_URL = klookFor(
+  "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1304901&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F598-osaka-aquarium-kaiyukan-japan%2F",
+  LOCALE,
+);
+
+const INFO_URL = "https://osaka-amazing-pass.com/en/info.html";
+const VERSION_URL = "https://osaka-amazing-pass.com/en/howto_about_1day.html";
+const LIST_URL = "https://osaka-amazing-pass.com/en/service_free.html";
+const COURSE_URL = "https://osaka-amazing-pass.com/en/modelcourse.html";
+const ARCHIVE_URL = "https://web.archive.org/web/20241101000000/https://osaka-amazing-pass.com/en/info.html";
+const ECO_URL = "https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php";
+
+const LINK = { color: "var(--red)", fontWeight: 600 } as const;
+const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+
+const priceRows: ReactNode[][] = [
+  ["大阪周遊卡 1 日券", "¥3,500", "1 天，3:00 至隔天凌晨 2:59", "2026 年 3 月 25 日至 2027 年 3 月 31 日販售"],
+  ["大阪周遊卡 2 日券", "¥5,000", "連續 2 天", "2026 年 3 月 25 日至 2027 年 3 月 31 日販售"],
+  ["伊丹機場（ITM）周遊卡，1 日券／2 日券", "¥3,800／¥5,400", "同上", "另含從大阪機場出發的大阪單軌電車與北大阪急行；不能在關西機場使用"],
+  ["關西機場（KIX）周遊卡，28 小時", "¥5,300", "首次使用起 28 小時", "2026 年 10 月 1 日起販售；另含一趟南海電鐵，僅限關西機場 → 難波"],
+];
+
+/** Regular adult fees as printed on the pass's own attraction list, re-read 28 Nov 2026. */
+const facilityRows: ReactNode[][] = [
+  ["總覽：2026 年清單共 41 項", "每項 ¥250–¥3,300", "✓ 每項免費入場一次", "每項每天一次（2 日券為兩天合計一次）。清單上沒有日本環球影城與海遊館"],
+  ["大阪城天守閣（天守閣博物館）", "¥1,200", "✓ 免費", "含豐臣石垣館"],
+  ["大阪城御座船（護城河）", "¥1,800", "✓ 免費", "10:00–16:30；須在櫃檯換票"],
+  ["大阪城西之丸庭園", "¥300", "✓ 免費", "11 月至 2 月 9:00–16:30，3 月至 10 月 9:00–17:00；週一休園"],
+  ["梅田藍天大廈空中庭園展望台", "¥2,000", "✓ 15:00 前免費", "15:00 起改為 9 折優惠"],
+  ["HEP FIVE 摩天輪", "¥1,000", "✓ 免費", "HEP FIVE 標示 11:00–23:00，最後搭乘 22:45"],
+  ["道頓堀遊船（とんぼりリバークルーズ）", "¥2,000", "✓ 免費", "11:00–21:00 每 30 分鐘一班；須換取指定時段乘船券"],
+  ["通天閣展望台", "¥1,500", "✓ 免費", "9:00–21:45；須指定入場時段"],
+  ["四天王寺", "¥800", "✓ 免費", "中心伽藍 ¥500 + 庭園 ¥300"],
+  ["天王寺動物園", "¥800", "✓ 免費", "週一休園"],
+  ["天保山大摩天輪", "¥1,000", "✓ 免費", "在海遊館旁，海遊館不在周遊卡清單上"],
+  ["聖瑪麗亞號白天航程", "¥1,800", "✓ 免費", "11:00–16:00 每小時一班；1 月 12 日至 2 月 5 日停航"],
+  ["Captain Line 渡輪（海遊館一側 ↔ 日本環球影城一側）", "來回 ¥1,700", "✓ 免費", "9:30–20:00；須在上船前換票"],
+  ["咲洲 Cosmo Tower 展望台（Sakishima Cosmo Tower）", "¥1,200", "✓ 免費", "11:00–22:00；週一休館"],
+  ["大阪水上巴士 Aqua-Liner", "¥2,000", "✓ 免費", "約 10:00–16:30 每小時一班；3 月 25 日至 4 月 10 日不適用"],
+  ["WONDER CRUISE（道頓堀）", "¥2,000", "✓ 免費", "16:10–21:30；線上購票者優先"],
+  ["海洋堂 Figure Museum（MIRAIZA OSAKA-JO 內）", "¥1,000", "✓ 免費", "9:30–17:30，位於大阪城公園內"],
+  ["大阪歷史博物館", "¥600", "✓ 免費", "僅限常設展；週二休館"],
+  ["大阪市立自然史博物館與長居植物園", "¥300", "✓ 免費", "一次費用即可參觀兩處；11 月至 2 月 9:30–16:30；週一休館"],
+  ["日本環球影城", "—", "✗ 不含", "須另購自己的影城門票（Studio Pass）"],
+  ["大阪海遊館", "—", "✗ 不含", "須另購門票，票價依日期而定"],
+];
+
+/** What a day costs without the pass: admissions plus a weekday Enjoy Eco Card (¥820). */
+const breakEvenRows: ReactNode[][] = [
+  ["基本原則", "門票合計超過 ¥2,680", "¥2,680+", "¥3,500+", "搭地鐵的一天就划算"],
+  ["大阪城、梅田藍天大廈（15:00 前）、道頓堀遊船", "¥1,200 + ¥2,000 + ¥2,000", "¥5,200", "¥6,020", "周遊卡省 ¥2,520"],
+  ["大阪城、梅田藍天大廈、HEP FIVE 摩天輪", "¥1,200 + ¥2,000 + ¥1,000", "¥4,200", "¥5,020", "周遊卡省 ¥1,520"],
+  ["天守閣、御座船、西之丸庭園", "¥1,200 + ¥1,800 + ¥300", "¥3,300", "¥4,120", "周遊卡省 ¥620"],
+  ["通天閣、四天王寺、天王寺動物園", "¥1,500 + ¥800 + ¥800", "¥3,100", "¥3,920", "周遊卡省 ¥420"],
+  ["只參觀天守閣，之後購物", "¥1,200", "¥1,200", "¥2,020", "不用買：周遊卡多花 ¥1,480"],
+];
+
+/** 1-day vs 2-day, with the verdict as the first row. */
+const passVsRows: ReactNode[][] = [
+  ["結論", "一天觀光、門票合計超過 ¥2,680 時購買", "只有兩天都有收費景點時才買：第二天門票超過 ¥680，就比 1 日券加 ¥820 的 Enjoy Eco Card 便宜"],
+  ["價格", "¥3,500", "¥5,000（每天 ¥2,500）"],
+  ["交通", "大阪地鐵、市區巴士（部分路線除外）、New Tram，以及主要在大阪市內的阪急、阪神、京阪、近鐵與南海沿線", "相同，連續兩天"],
+  ["景點", "約 40 處免費，每處一次", "約 40 處免費，兩天合計每處一次"],
+  ["有效期間", "1 天，3:00 至隔天凌晨 2:59", "連續 2 天"],
+  ["開始使用期限", "購買後 3 個月內，且在 2027 年 3 月 31 日前", "購買後 3 個月內，且在 2027 年 3 月 31 日前"],
+];
+
+/**
+ * A timed 1-day route: the official "Ultimate Osaka Route" (osaka-amazing-pass.com/en/modelcourse.html).
+ * Clock times and time at each stop are the site's; fees are the regular adult fees on service_free.html.
+ */
+const planRows: ReactNode[][] = [
+  ["當天合計", "4 處免費入場 + 地鐵", "9:30–20:00", "¥6,700 + ¥820 Enjoy Eco Card", "¥7,520", "與 ¥3,500 的周遊卡相比：省 ¥4,020"],
+  ["9:30–10:30", "梅田藍天大廈空中庭園展望台", "1 小時", "¥2,000", "¥2,000", "從梅田站（M16）前往。只有 15:00 前免費，所以排在第一站"],
+  ["13:00–14:15", "大阪城天守閣（天守閣博物館）", "1 小時 15 分鐘", "¥1,200", "¥3,200", "先在梅田吃午餐，再搭地鐵到谷町四丁目站（C18）。最後入場 17:30"],
+  ["15:00–16:20", "通天閣展望台", "1 小時 20 分鐘", "¥1,500", "¥4,700", "搭地鐵到動物園前站（K19）。在通天閣指定入場時段"],
+  ["17:00–17:30", "道頓堀遊船", "30 分鐘", "¥2,000", "¥6,700", "搭地鐵到難波站（M20）。白天先用周遊卡換取指定時段乘船券：傍晚的班次會售罄"],
+  ["19:00–20:00", "唐吉訶德道頓堀店摩天輪「えびすタワー」（Ebisu Tower）", "1 小時", "非免費：折抵 ¥100", "¥6,700", "晚餐吃串炸之後。屬於優惠項目，不是免費入場"],
+];
+
+/**
+ * Day 2 of a 2-day pass: the official "Osaka City View Enjoyment Route" (modelcourse.html), with
+ * the HEP FIVE wheel added in the evening.
+ */
+const planDay2Rows: ReactNode[][] = [
+  ["2 天合計", "第 1 天 ¥7,520 + 第 2 天 ¥6,120", "連續 2 天", "門票 ¥12,000 + 2 × ¥820", "¥13,640", "與 ¥5,000 的 2 日券相比：省 ¥8,640"],
+  ["9:50–10:50", "長居植物園與大阪市立自然史博物館", "1 小時", "¥300", "¥300", "從梅田到長居站（M26）。一次費用即可參觀兩處；週一休館"],
+  ["13:00–13:50", "聖瑪麗亞號白天航程", "50 分鐘", "¥1,800", "¥2,100", "先在天保山吃午餐；大阪港站（C11）。在登船處出示 QR Code"],
+  ["14:10–14:30", "天保山大摩天輪", "20 分鐘", "¥1,000", "¥3,100", "在海遊館旁，海遊館不在周遊卡清單上"],
+  ["15:20–16:50", "咲洲 Cosmo Tower 展望台", "1 小時 30 分鐘", "¥1,200", "¥4,300", "大阪港站 → Cosmosquare 站（C10）。週一休館"],
+  ["傍晚", "梅田的 HEP FIVE 摩天輪", "—", "¥1,000", "¥5,300", "官方路線之外另外加入；最後搭乘 22:45"],
+  ["第 2 天合計", "5 處免費入場 + 地鐵", "9:50–傍晚", "¥5,300 + ¥820 Enjoy Eco Card", "¥6,120", "避開週一：長居與 Cosmo Tower 休館"],
+];
+
+const compareRows: ReactNode[][] = [
+  ["結論", "一天觀光、門票超過 ¥2,680（2 個主要景點）時最划算", "只有第二天門票也超過 ¥680 時才買", "只搭車時最便宜：搭地鐵 4 次以上、收費景點少", "搭 1–3 次時最便宜"],
+  ["價格", "¥3,500", "¥5,000", "平日 ¥820，週末與假日 ¥620", "每次搭乘按區間付費（3–7 公里 ¥240）"],
+  ["可搭乘", "大阪地鐵、市區巴士、New Tram，以及主要在大阪市內的阪急、阪神、京阪、近鐵與南海沿線", "相同，連續兩天", "大阪地鐵與市區巴士", "所有路線，包括 JR"],
+  ["景點門票", "約 40 處免費", "約 40 處免費，兩天中任一天使用", "部分設施有折扣", "無"],
+  ["兒童", "沒有兒童票；所有年齡同價", "沒有兒童票", "¥310", "兒童 IC 卡票價"],
+  ["適合", "一天觀光、有 3 個以上收費景點", "兩天都在市區、都有收費景點", "以搭車為主、收費景點少的一天", "一天只搭兩三次"],
+];
+
+const whoFor = [
+  {
+    title: "適合購買，如果…",
+    desc: `您當天在清單上的門票合計超過 ¥2,680，再加上景點之間的地鐵——15:00 前的梅田藍天大廈與道頓堀遊船（各 ¥2,000）兩處就已超過。以 ${PASS_1_DAY} 來說，只參觀一次 ¥1,200 的大阪城並不夠。`,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 6L9 17l-5-5" />
+      </svg>
+    ),
+  },
+  {
+    title: "不用買，如果…",
+    desc: "您在大阪的行程以日本環球影城與海遊館為主——兩者都不在周遊卡上——或當天只有一兩個收費景點。買 ¥820 的 Enjoy Eco Card，或只搭幾次車時用 ICOCA，花費較少。",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M15 9l-6 6M9 9l6 6" />
+      </svg>
+    ),
+  },
+  {
+    title: "1 日券還是 2 日券",
+    desc: `2 日券 ${PASS_2_DAY}，比 1 日券多 ¥1,500。和 1 日券加第二天 ¥820 的 Enjoy Eco Card（¥4,320）相比，只要第二天的收費門票超過 ¥680，2 日券就比較便宜——參觀一次通天閣就超過。價格於${CHECKED}查核。`,
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="17" rx="2" />
+        <line x1="3" y1="9" x2="21" y2="9" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+      </svg>
+    ),
+  },
+];
+
+const steps = [
+  {
+    title: "以信用卡線上購買",
+    desc: "官方周遊卡透過 SURUTTO QRtto 線上販售，唯一的售票櫃檯在關西旅遊資訊服務中心（Kansai Tourist Information Center）。只接受信用卡付款，無法使用金融卡（debit card）付款，每次購買最多 4 張。尚未使用且仍在效期內的周遊卡可免手續費退款；使用後則無法退款。也可以透過 Klook 購買。",
+  },
+  {
+    title: "使用智慧型手機，不能用截圖",
+    desc: "這是電子票券，沒有紙本票。您需要可連網、附相機的智慧型手機或平板，官方網站說明截圖與列印的票券都不能使用——必須出示即時顯示的 QR Code。",
+  },
+  {
+    title: "觀光當天 3:00 以後按下「開始使用」（Start Using）",
+    desc: "周遊卡的一天是從 3:00 到隔天凌晨 2:59。在午夜到 2:59 之間開始使用，會在 3:00 失效，所以不要在深夜回程途中啟用。必須在購買後 3 個月內，且在 2027 年 3 月 31 日前開始使用。",
+  },
+  {
+    title: "在驗票閘門、下巴士時與各景點掃描 QR Code",
+    desc: "在驗票閘門、下巴士時以及每個景點出示 QR Code。沒有 QR Code 閘門的車站，請出示給站務人員。對號座的特急列車須另購車票。",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  {
+    q: "2026 年大阪周遊卡划算嗎？",
+    a: `門票合計超過 ¥2,680 的一天就划算。2026 年度的周遊卡 1 日券 ${PASS_1_DAY}、2 日券 ${PASS_2_DAY}，與 2025 年相同。官方的 1 日路線（梅田藍天大廈、大阪城、通天閣、道頓堀遊船）原價合計 ¥6,700，加上 ¥820 的 Enjoy Eco Card 為 ¥7,520，因此周遊卡省 ¥4,020；只參觀大阪城（¥1,200）則不划算。${CHECKED}於 osaka-amazing-pass.com 查核。`,
+  },
+  {
+    q: "2026 年大阪周遊卡包含哪些設施？",
+    a: `大阪地鐵、市區巴士（部分路線除外）、New Tram，以及主要在大阪市內的阪急、阪神、京阪、近鐵與南海電車不限次數搭乘，另外官方清單上的 41 處設施（${CHECKED}）各可免費入場一次，包括大阪城天守閣（¥1,200）、15:00 前的梅田藍天大廈展望台（¥2,000）、通天閣（¥1,500）、道頓堀遊船（¥2,000）、聖瑪麗亞號（¥1,800）與 HEP FIVE 摩天輪（¥1,000）。JR、日本環球影城、海遊館、對號座的特急列車與特別展不包含在內。`,
+  },
+  {
+    q: "大阪周遊卡與大阪地鐵一日券：哪一種比較便宜？",
+    a: `只搭車的話，選大阪地鐵一日券（Enjoy Eco Card，平日 ¥820、週末 ¥620）；當天門票合計平日超過 ¥2,680、週末超過 ¥2,880 時，選 ${PASS_1_DAY} 的大阪周遊卡。大阪周遊卡也包含市內的私鐵，Enjoy Eco Card 則不包含。`,
+  },
+  {
+    q: "大阪周遊卡要買 1 日券還是 2 日券？",
+    a: `完整觀光一天，買 1 日券（${PASS_1_DAY}）；只有兩天都有收費景點時，才買 2 日券（${PASS_2_DAY}，連續兩天）。第二天門票超過 ¥680 時，2 日券就比 1 日券加第二天 ¥820 的 Enjoy Eco Card 便宜。含 9 處免費景點的 2 日路線，原價合計 ¥13,640，2 日券為 ${PASS_2_DAY}。如果第二天去日本環球影城或海遊館，請買 1 日券。`,
+  },
+  {
+    q: "大阪周遊卡包含海遊館嗎？",
+    a: `不包含。大阪海遊館不在周遊卡上，須另購門票，票價依日期而定；日本環球影城也不在周遊卡上。海遊館旁有三項設施在官方清單上：天保山大摩天輪（¥1,000）、聖瑪麗亞號白天航程（¥1,800），以及前往日本環球影城一側的 Captain Line 渡輪（來回 ¥1,700）。${CHECKED}查核。`,
+  },
+];
+
+/** Traditional Chinese copy per English trip-prep item, in the English order. */
+const TRIP_PREP_ZH: Partial<KlookTripPrepItem>[] = [
+  {
+    label: "大阪道頓堀白天美食導覽",
+    ctaLabel: "查看美食導覽 →",
+    why: "時間為 11:00 至 14:00，地點在道頓堀，從道頓堀遊船碼頭步行即可抵達，適合排在上午參觀大阪城之後、搭船之前。",
+  },
+  {
+    label: "京都與奈良一日遊：嵯峨野小火車、奈良公園與伏見稻荷",
+    ctaLabel: "查看京都與奈良一日遊 →",
+    why: "周遊卡只能用到大阪市的範圍，京都與奈良那一天需要另外預訂——這個行程從大阪出發。",
+  },
+  {
+    label: "難波飯店",
+    ctaLabel: "在 Klook 查看難波飯店 →",
+    why: "位於御堂筋線上，步行可到道頓堀，也是前往關西機場的南海電鐵起點站——周遊卡的一天可以從飯店門口開始、在門口結束。",
+  },
+  {
+    label: "南海特急 Rapi:t 車票",
+    ctaLabel: "查看 Rapi:t 車票 →",
+    why: "一般的周遊卡無法搭到關西機場。Rapi:t 從機場開往難波，即使是機場周遊卡，對號座也須另外付費。",
+  },
+  {
+    label: "JR 關西機場特快 HARUKA 車票",
+    ctaLabel: "查看 HARUKA 車票 →",
+    why: "從關西機場前往天王寺、大阪與新大阪的 JR 路線。JR 不在周遊卡適用的路線清單上。",
+  },
+];
+
+const tripPrepItems: KlookTripPrepItem[] = osakaAmazingPassTripPrep.map((item, i) =>
+  withKlookLocale(item, LOCALE, TRIP_PREP_ZH[i] ?? {}),
+);
+
+const topPicks = [
+  withKlookLocale(dotonboriDaytimeFoodTour, LOCALE, {
+    title: "大阪道頓堀白天美食導覽",
+    desc: "11:00 至 14:00、2 至 10 人的 3 小時併團步行導覽，包含串炸、章魚燒、居酒屋季節午餐套餐與在地甜點",
+  }),
+  withKlookLocale(hotelKintetsuUniversalCityKlook, LOCALE, {
+    title: "Hotel Kintetsu Universal City（USJ 官方飯店）",
+    desc: "環球城站旁的官方飯店，商品頁標示門前設有機場巴士站",
+  }),
+  withKlookLocale(parkFrontHotelUsjKlook, LOCALE, {
+    title: "The Park Front Hotel at Universal Studios Japan（USJ 官方飯店）",
+    desc: "位於環球城、正對影城入口廣場的官方飯店",
+  }),
+];
+
+const dayOutPicks = [
+  withKlookLocale(kyotoNaraArashiyamaTour, LOCALE, {
+    title: "京都與奈良一日遊：嵯峨野小火車、奈良公園與伏見稻荷",
+    desc: "從大阪出發，走訪嵐山、嵯峨野觀光小火車、奈良公園與伏見稻荷的千本鳥居",
+  }),
+  withKlookLocale(kyotoHighlightBusTour, LOCALE, {
+    title: "京都精華巴士一日遊",
+    desc: "由導遊帶領，一天內走訪清水寺、金閣寺、伏見稻荷與嵐山竹林",
+  }),
+];
+
+const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "大阪周遊卡" }];
+
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
+
+function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+  return (
+    <div className={styles.tableWrap}>
+      <div className={styles.tableScroll}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              {head.map((h, i) => (
+                <th key={h || `blank-${i}`}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {row.map((cell, c) => (
+                  <td key={c} className={c === 0 ? styles.tdProvider : undefined} style={c === 0 ? undefined : { fontSize: "0.88rem" }}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function SourceNote({ children }: { children: ReactNode }) {
+  return (
+    <p className={styles.bodyText} style={noteStyle}>
+      {children}
+    </p>
+  );
+}
+
+function PassCta() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
+      <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 220px" }}>
+        在 Klook 查看大阪周遊卡 →
+      </KlookLink>
+    </div>
+  );
+}
+
+export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: PageUpdated }) {
+  const updatedLabel = monthLabel(updated.iso, LOCALE);
+  const planHead = ["時間", "景點", "停留時間", "成人原價", "累計", "交通與注意事項"];
+
+  return (
+    <>
+      <Head>
+        {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: articleJsonLd({ route: ROUTE, headline: TITLE, description: DESC, updated, inLanguage: JSONLD_LANG["zh-tw"] }),
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(trail, ROUTE) }} />
+      </Head>
+
+      <Breadcrumb trail={trail} />
+
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <p className={styles.eyebrow}>{updatedLabel}更新</p>
+          <h1 className={styles.heroTitle}>{H1}</h1>
+          <p className={styles.heroSubtitle}>
+            1 日券 {PASS_1_DAY}、2 日券 {PASS_2_DAY}：市內電車與巴士不限次數搭乘，另有約 40 處景點免費入場。當天門票合計超過 ¥2,680 就划算——但日本環球影城與海遊館不包含在內。
+          </p>
+          <div className={styles.heroBadges}>
+            {[`${updatedLabel}更新`, "官方票價", "1 日與 2 日行程"].map((t) => (
+              <span key={t} className={styles.heroBadge}>
+                <span className={styles.heroBadgeCheck}>✓</span> {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.content}>
+        <Disclosure />
+
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>快速結論</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <p className={styles.verdictText} style={{ marginTop: 0 }}>
+              <strong>2026 年大阪周遊卡（Osaka Amazing Pass）1 日券 {PASS_1_DAY}、連續 2 天的 2 日券 {PASS_2_DAY}</strong>（官方網站，{CHECKED}查核）。官方的 1 日路線——梅田藍天大廈、大阪城、通天閣與道頓堀遊船——以原價加平日地鐵一日券計算為 ¥7,520，周遊卡是 {PASS_1_DAY}；含 9 處免費景點的 2 日路線為 ¥13,640，2 日券是 {PASS_2_DAY}。當天門票合計超過 ¥2,680 就划算，但不包含日本環球影城與海遊館。
+            </p>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>1 日券</p>
+                <p className={styles.verdictStatValue}>{PASS_1_DAY}</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>2 日券</p>
+                <p className={styles.verdictStatValue}>{PASS_2_DAY}</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>不包含</p>
+                <p className={styles.verdictStatValue}>日本環球影城與海遊館</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>票券形式</p>
+                <p className={styles.verdictStatValue}>僅限電子票券</p>
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
+              <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
+                大阪周遊卡 →
+              </KlookLink>
+              <KlookLink href={KAIYUKAN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
+                海遊館門票 →
+              </KlookLink>
+            </div>
+          </div>
+        </div>
+
+        <KlookTourPicks
+          heading="周遊卡不包含的部分：餐點與日本環球影城旁的住宿"
+          intro="周遊卡包含交通與景點門票，不包含餐點，也不包含去日本環球影城的那一天。道頓堀美食導覽可解決道頓堀遊船碼頭附近的一餐；住在環球城的飯店，另外安排的日本環球影城那天就能從影城門口出發。請打開商品頁查看您出發日期的最新價格。"
+          tours={topPicks}
+        />
+
+        <EsimCtaTop />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>票價</span>
+          <h2 className={styles.sectionTitle}>2026 年大阪周遊卡多少錢？</h2>
+          <p className={styles.bodyText}>
+            1 日券 {PASS_1_DAY}、連續 2 天的 2 日券 {PASS_2_DAY}，販售期間為 2026 年 3 月 25 日至 2027 年 3 月 31 日。所有年齡同一價格：沒有販售兒童票。
+          </p>
+          <Table head={["種類", "價格", "有效期間", "注意事項"]} rows={priceRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。{CHECKED}依 <a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/info.html</a> 與官方票種說明頁面確認。2024 年度的周遊卡（2024 年 6 月 17 日至 2025 年 3 月 31 日販售）為 ¥3,300／¥5,500，見同一官方頁面的 <a href={ARCHIVE_URL} target="_blank" rel="noopener noreferrer">2024 年 11 月 1 日存檔頁面</a>；仍寫 ¥2,500 的舊攻略資訊更舊。
+          </SourceNote>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>划算嗎？</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡划算嗎？</h2>
+          <p className={styles.bodyText}>
+            門票合計超過 ¥2,680 的一天就划算；只參觀一次 ¥1,200 的大阪城則不划算。漲價發生在 2025 年度——1 日券從 ¥3,300 漲到 ¥3,500，2 日券則從 ¥5,500 降到 ¥5,000——2026 年度維持這兩個價格，所以 {PASS_1_DAY} 的周遊卡每天要比 2024 年多用 ¥200 才划算。
+          </p>
+          <p className={styles.bodyText}>
+            下表計算不用周遊卡時每一天的花費：門票原價加上搭地鐵用的平日 Enjoy Eco Card（¥820）。合計超過 {PASS_1_DAY} 時，周遊卡就比較便宜。
+          </p>
+          <Table head={["當天行程", "門票原價", "門票合計", "不用周遊卡（+ ¥820）", `與 ${PASS_1_DAY} 相比`]} rows={breakEvenRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。門票為周遊卡官方設施清單上的成人原價（<a href={LIST_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/service_free.html</a>，{CHECKED}確認）；梅田藍天大廈、通天閣與 HEP FIVE 的金額於{VENUES_CHECKED}與各設施官方網站一致，HEP FIVE 的 ¥1,000 也於{HEP_RECHECKED}再次確認。Enjoy Eco Card 價格來自大阪地鐵，{METRO_CHECKED}。週末 Enjoy Eco Card 為 ¥620，每一列的差額會縮小 ¥200。
+          </SourceNote>
+          <PassCta />
+          <p className={styles.bodyText}>
+            有兩個細節會影響計算。梅田藍天大廈只有 15:00 前免費——之後周遊卡只有 9 折——所以請排在上午；開放時間請見<Link href="/zh-tw/guides/attractions/umeda-sky-building-tickets" style={LINK}>梅田藍天大廈門票攻略</Link>。另外，只去大阪城並不划算：天守閣、御座船與庭園合計 ¥3,300，要再加上地鐵才會超過周遊卡價格——各項票價請見<Link href="/zh-tw/guides/attractions/osaka-castle-tickets" style={LINK}>大阪城天守閣門票攻略</Link>。
+          </p>
+          <div className={styles.whoForGrid} style={{ marginTop: "1.5rem" }}>
+            {whoFor.map((item) => (
+              <div key={item.title} className={styles.whoForCard}>
+                <div className={styles.whoForIcon}>{item.icon}</div>
+                <p className={styles.whoForTitle}>{item.title}</p>
+                <p className={styles.whoForDesc}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>1 日行程</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡 1 日、2 日行程怎麼安排？</h2>
+          <p className={styles.bodyText}>
+            <strong>1 天：原價 ¥7,520，周遊卡 {PASS_1_DAY}；2 天：原價 ¥13,640，周遊卡 {PASS_2_DAY}。</strong>以下兩條路線都依照官方網站的建議行程，逐站以成人原價加上搭地鐵用的平日 Enjoy Eco Card 計算。
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            大阪周遊卡 1 日行程：用 {PASS_1_DAY} 走完原價 ¥7,520 的景點與交通
+          </h3>
+          <p className={styles.bodyText}>
+            9:30 梅田藍天大廈、午餐後大阪城、15:00 通天閣、17:00 道頓堀遊船，晚餐後搭えびすタワー摩天輪。五處中有四處可用周遊卡免費入場，原價合計 ¥6,700——加上一天的地鐵為 ¥7,520——周遊卡是 {PASS_1_DAY}。時刻與每一站的停留時間都是官方網站自己的建議路線；順序配合周遊卡的限制安排，梅田藍天大廈只有 15:00 前免費。另外兩條較短、以相同方式計算、從關西機場抵達開始安排的 1 日路線，請見<Link href="/guides/attractions/osaka-1-day-itinerary" hrefLang="en">大阪一日遊行程（英文）</Link>。
+          </p>
+          <Table head={planHead} rows={planRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。時刻來自官方建議路線 <a href={COURSE_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/modelcourse.html</a>（「See, Ride, and Eat!! The Ultimate Osaka Route」），其中えびすタワー摩天輪列為折抵 ¥100 的優惠項目，不是免費入場；門票來自官方設施清單 <a href={LIST_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/service_free.html</a>；Enjoy Eco Card ¥820（平日）來自<a href={ECO_URL} target="_blank" rel="noopener noreferrer">大阪地鐵</a>。碼頭位置與指定時段換票方式請見<Link href="/zh-tw/guides/attractions/dotonbori-river-cruise" style={LINK}>道頓堀遊船攻略</Link>。
+          </SourceNote>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
+            大阪周遊卡 2 日行程：用 {PASS_2_DAY} 走完原價 ¥13,640 的景點與交通
+          </h3>
+          <p className={styles.bodyText}>
+            第 1 天就是上面的路線；第 2 天前往港灣區。每個景點兩天合計只能免費一次，所以第 2 天安排不同的景點：上午長居植物園，午餐後聖瑪麗亞號與天保山大摩天輪，15:20 咲洲 Cosmo Tower，天黑後梅田的 HEP FIVE 摩天輪——門票 ¥5,300，加上地鐵為 ¥6,120。請避開週一，長居與 Cosmo Tower 休館。
+          </p>
+          <Table head={planHead} rows={planDay2Rows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。第 2 天的時刻來自官方「Osaka City View Enjoyment Route」（<a href={COURSE_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/modelcourse.html</a>），以 HEP FIVE 摩天輪取代該路線的うめきた溫泉（屬於優惠項目，不是免費入場）；門票、開放時間與休館日來自 <a href={LIST_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/service_free.html</a>。聖瑪麗亞號 1 月 12 日至 2 月 5 日停航。
+          </SourceNote>
+          <PassCta />
+        </section>
+
+        <KlookTripPrep
+          label="同一天"
+          heading="同一天還要預訂什麼？"
+          intro="周遊卡包含市內電車與約 40 處景點門票。以下是同一天周遊卡不包含的部分：美食導覽、京都與奈良那一天、難波的飯店，以及機場列車。"
+          items={tripPrepItems}
+        />
+
+        <BookingEsimCard lead="一整天都要出示周遊卡的 QR Code？抵達日本前先準備好行動數據。" />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>包含與不包含</span>
+          <h2 className={styles.sectionTitle}>2026 年大阪周遊卡包含哪些設施？</h2>
+          <p className={styles.bodyText}>
+            2026 年官方清單上的 41 處設施各可免費入場一次（{CHECKED}查核），另外大阪地鐵、市區巴士（部分路線除外）、New Tram（南港港城線），以及主要在大阪市內的阪急、阪神、京阪、近鐵與南海電車不限次數搭乘。下表列出多數行程會用到的收費景點；JR、日本環球影城與海遊館不包含在內。
+          </p>
+          <Table head={["景點", "成人原價", "使用周遊卡", "條件"]} rows={facilityRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。門票與條件來自官方設施清單 <a href={LIST_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/service_free.html</a>。清單在一年中會變動，請依您的日期確認。
+          </SourceNote>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>比較</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡買 1 日券、2 日券，還是不買？</h2>
+          <p className={styles.bodyText}>
+            完整觀光一天買 1 日券，只有兩天都有收費景點時才買 2 日券，以搭車為主的日子用 Enjoy Eco Card 或 ICOCA。第二天的收費門票超過 ¥680 時，2 日券就比 1 日券加 ¥820 的 Enjoy Eco Card 便宜。
+          </p>
+          <Table head={["", "大阪周遊卡 1 日券", "大阪周遊卡 2 日券"]} rows={passVsRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。<a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/info.html</a> 與<a href={VERSION_URL} target="_blank" rel="noopener noreferrer">1 日券／2 日券說明頁面</a>。
+          </SourceNote>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>與地鐵一日券比較</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡與大阪地鐵一日券：哪一種比較便宜？</h2>
+          <p className={styles.bodyText}>
+            只搭車的話，選大阪地鐵一日券（Enjoy Eco Card）：平日 ¥820（週末 ¥620），搭到第 4 次 ¥240 的地鐵就划算。當天門票合計平日超過 ¥2,680（週末超過 ¥2,880）時，{PASS_1_DAY} 的大阪周遊卡比較便宜，而且也包含市內的私鐵。只搭一到三次的話，用 ICOCA 按區間付費即可。
+          </p>
+          <Table head={["", "大阪周遊卡 1 日券", "大阪周遊卡 2 日券", "Enjoy Eco Card", "ICOCA（IC 卡）"]} rows={compareRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。大阪周遊卡的資料來自 <a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com</a>；Enjoy Eco Card 來自<a href={ECO_URL} target="_blank" rel="noopener noreferrer">大阪地鐵</a>（{METRO_CHECKED}）；¥240 的車資來自大阪地鐵，{FARE_CHECKED}。完整比較請見<Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={LINK}>大阪地鐵一日券與 Enjoy Eco Card 攻略（英文）</Link>。
+          </SourceNote>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>機場周遊卡</span>
+          <h2 className={styles.sectionTitle}>搭飛機抵達，該買哪一種大阪周遊卡？</h2>
+          <p className={styles.bodyText}>
+            <strong>伊丹機場（ITM）周遊卡，¥3,800／¥5,400：</strong>一般周遊卡再加上從大阪機場到萬博紀念公園站的大阪單軌電車與北大阪急行，並增加萬博紀念公園（Expo&apos;70 Commemorative Park）。適合搭國內線抵達伊丹機場的旅客；不能在關西機場使用。
+          </p>
+          <p className={styles.bodyText}>
+            <strong>關西機場（KIX）28 小時周遊卡，¥5,300：</strong>2026 年 10 月 1 日起販售，首次使用起 28 小時有效，另含一趟從關西機場站到難波的南海電鐵——不含回程。Rapi:t 等對號座特急仍須另購車票。適合下午抵達、隔天在市內完整觀光一天的行程；深夜抵達的話，28 小時會在您用到之前就結束。機場列車的比較請見<Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={LINK}>HARUKA 與南海 Rapi:t 比較攻略（英文）</Link>。{CHECKED}查核。
+          </p>
+          <p className={styles.bodyText}>
+            周遊卡不包含 JR。搭 JR 去京都、奈良或姬路一日遊，以及從機場搭 HARUKA，可搭配 JR 西日本的區域周遊券<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={LINK}>JR關西地區鐵路周遊券</Link>。
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>使用時間</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡應該幾點開始使用？</h2>
+          <p className={styles.bodyText}>
+            在觀光當天早上、3:00 以後開始使用。周遊卡的一天是從 3:00 到隔天凌晨 2:59，在午夜到 2:59 之間開始使用的周遊卡會在 3:00 失效——所以不要在深夜回程途中啟用。
+          </p>
+          <p className={styles.bodyText}>
+            太晚開始使用也會多花錢。御座船 16:30 結束，西之丸庭園 11 月至 2 月 16:30 閉園（3 月起 17:00），梅田藍天大廈只有 15:00 前免費，所以中午才開始使用的周遊卡，會錯過讓它划算的景點。晚上還能去的——從太左衛門橋碼頭出發的<Link href="/zh-tw/guides/attractions/dotonbori-river-cruise" style={LINK}>道頓堀遊船</Link>到 21:00、通天閣到 21:45、HEP FIVE 摩天輪到 22:45——請留到最後。時間來自官方設施清單與各設施，{CHECKED}。<Link href="/guides/attractions/osaka-2-day-itinerary" hrefLang="en" style={LINK}>大阪兩天行程（英文）</Link>依這個順序安排景點。
+          </p>
+        </section>
+
+        <section className={styles.installSection}>
+          <span className={styles.sectionLabel}>購買步驟</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡在哪裡買？</h2>
+          <p className={styles.bodyText}>
+            以信用卡線上購買：官方的 SURUTTO QRtto 網站或 Klook，唯一的售票櫃檯是關西旅遊資訊服務中心。周遊卡是手機上的電子票券，請在使用日之前購買，於使用當天早上開始使用。
+          </p>
+          <div className={styles.stepsList}>
+            {steps.map((step, i) => (
+              <div key={i} className={styles.stepCard}>
+                <span className={styles.stepNum}>{i + 1}</span>
+                <div className={styles.stepBody}>
+                  <p className={styles.stepTitle}>{step.title}</p>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <SourceNote>購買與使用規定來自官方網站與常見問題，{CHECKED}確認。Klook 的價格依日期而不同，請在商品頁查看您日期的價格。</SourceNote>
+          <PassCta />
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>周遊卡不包含</span>
+          <h2 className={styles.sectionTitle}>哪些景點不包含在內？</h2>
+          <p className={styles.bodyText}>
+            日本環球影城與大阪海遊館是周遊卡沒有的兩大景點——請另外購票，並各自安排一天。海遊館依日期日曆販售自己的門票；隔壁的天保山大摩天輪，以及連接海遊館一側與日本環球影城一側的 Captain Line 渡輪，則包含在周遊卡內。
+          </p>
+          <p className={styles.bodyText}>
+            清單上有些設施休館或只在特定季節開放。{CHECKED}的官方清單顯示：大阪生活今昔館（大阪市立住まいのミュージアム）2026 年 9 月 1 日至 2027 年 1 月 5 日休館，國立國際美術館 2026 年 11 月 4 日至 2027 年 3 月 31 日不適用，OSAKA WHEEL（僅限伊丹機場周遊卡）因維修停止營運、尚未公布重新開放日期，大川櫻花遊船只在 3 月 24 日至 4 月 12 日航行。特別展、對號座特急列車、機場利木津巴士，以及適用範圍外的交通，都須另外付費。
+          </p>
+          <p className={styles.bodyText}>
+            主題樂園請見<Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={LINK}>日本環球影城門票與快速通關攻略</Link>；水族館請見<Link href="/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={LINK}>大阪海遊館門票攻略</Link>。<Link href="/guides/attractions/things-to-do-osaka" hrefLang="en" style={LINK}>大阪景點總整理（英文）</Link>把旅程分成周遊卡的日子與日本環球影城或海遊館的日子，<Link href="/zh-tw/guides/attractions" style={LINK}>日本景點門票攻略</Link>則整理其他城市。
+          </p>
+        </section>
+
+        <EsimCtaBottom />
+
+        <FaqList items={faqItems} heading="大阪周遊卡常見問題" />
+
+        <KlookTourPicks
+          heading="從同一個住宿地點出發的一日遊"
+          intro="大阪是關西住宿最便宜的地方，適合作為京都與奈良一日遊的出發地。請打開商品頁查看您出發日期的最新價格。"
+          tours={dayOutPicks}
+        />
+
+        <Related
+          items={[
+            { href: "/guides/attractions/osaka-3-day-itinerary", title: "大阪三天行程（2026）：逐日安排與要預訂的項目（英文）" },
+            { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：逐日安排與要預訂的項目（英文）" },
+            { href: "/zh-tw/guides/attractions/dotonbori-river-cruise", title: "道頓堀遊船 2026：¥2,000、約20分鐘、班次時刻" },
+            { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
+            { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈門票 2026：票價、營業時間與日落" },
+            { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海遊館門票 2026：票價、入場時段與最佳時間" },
+            { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "日本環球影城快速通關 2026：價格與種類比較" },
+            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 與南海 Rapi:t 比較（2026）：關西機場出發的最佳列車（英文）" },
+            { href: "/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券與 Enjoy Eco Card（2026）：該買哪一種？（英文）" },
+            { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點總整理（2026）：周遊卡划算與不划算的地方（英文）" },
+            { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發，東大寺門票（英文）" },
+            { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、IC 卡與周遊券（英文）" },
+          ]}
+        />
+
+        <div className={styles.ctaBanner}>
+          <div className={styles.ctaBannerInner}>
+            <h2 className={styles.ctaBannerTitle}>安排在大阪使用周遊卡的一天？</h2>
+            <p className={styles.ctaBannerDesc}>
+              大阪周遊卡包含市內電車與約 40 處景點門票。海遊館不包含在內，請另外購買門票。
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+              <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                查看大阪周遊卡 →
+              </KlookLink>
+              <KlookLink href={KAIYUKAN_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                查看海遊館門票 →
+              </KlookLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
