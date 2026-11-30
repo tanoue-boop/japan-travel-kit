@@ -1743,7 +1743,9 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             has the train and the canal town. If you would rather give Hokkaido the whole trip than a
             swap inside this one, our{" "}
             <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link> is
-            the week that stays on the island.
+            the week that stays on the island, and the{" "}
+            <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link> is
+            the shorter version, with Asahiyama Zoo or two nights skiing in Niseko.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={newChitoseSapporoSharedTransfer.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -1047,7 +1047,10 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             size means spending the week on trains. Four nights in Sapporo and two in Furano gets you
             everything below with no rushed morning, and the two optional swaps in the table are the only
             ones worth making. With only three nights, keep the one Sapporo hotel and follow our{" "}
-            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> instead.
+            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> instead; with five
+            days between December and February, the{" "}
+            <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link> keeps
+            one Sapporo hotel for Asahiyama Zoo or swaps two nights for Niseko.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

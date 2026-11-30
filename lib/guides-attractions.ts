@@ -497,6 +497,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/hokkaido-5-day-winter-itinerary",
+    badge: "Itinerary",
+    title: "5-Day Hokkaido Winter Itinerary (2026-27): 2 Routes & Costs",
+    desc: "Five winter days from a Sapporo hotel: Otaru and Asahiyama Zoo with Biei (¥14,940 of JR, ¥12,230 with the Sapporo-Furano Area Pass), or Otaru and two nights skiing in Niseko — timed days, sunset times and the Snow Festival dates.",
+    group: "cities",
+    city: "other",
+  },
+  {
     href: "/guides/attractions/kyushu-5-day-itinerary",
     badge: "Itinerary",
     title: "Kyushu 5 Day Itinerary (2026): Fukuoka, Beppu, Kumamoto and Takachiho",

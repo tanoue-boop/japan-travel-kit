@@ -532,7 +532,9 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             City first, the easy day trip second, the long day trip last. Only Day 3 needs a booking. This page keeps
             one hotel in Sapporo for all three nights; for a week with a second base in Furano, see our{" "}
-            <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7-day itinerary</Link>.
+            <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7-day itinerary</Link>; with two more
+            winter days, the <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link>{" "}
+            adds Asahiyama Zoo and Biei, or two nights skiing in Niseko.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

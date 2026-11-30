@@ -13073,3 +13073,98 @@ export const whereToStayNisekoTripPrep: KlookTripPrepItem[] = [
     why: "A 7- to 14-seater on your own departure time, door to door to a Hirafu, Village or Annupuri lodging.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Hokkaido 5-day winter itinerary, added 30 Nov 2026 (task-jtk-20261130-01).
+//
+// No new Klook listing: every product reuses a constant above (Asahiyama Zoo winter day
+// trip 164281, Asahiyama + Blue Pond light-up 77621, Otaru + Shiroi Koibito 98528, the New
+// Chitose transfer page, the Niseko shuttle 82391, the Grand Hirafu lift pass + bus 98450,
+// Niseko rental 126937, the Sapporo-Furano Area Pass 71864, the Sapporo Station and Niseko
+// hotel searches and the eSIM). The page is not in data/klook-adids.json pages (spare is
+// empty), so links fall back to ?aid=119070. No Klook price appears.
+// ---------------------------------------------------------------------------
+
+/** Before-you-fly block: 6.5% tours, ski and hotels, 20% data, 5% transfers and pass. */
+export const hokkaidoWinterFiveDayTripPrep: KlookTripPrepItem[] = [
+  {
+    label: asahiyamaWinterBluePondTour.title,
+    ctaLabel: "Check the Asahiyama + Blue Pond tour →",
+    url: asahiyamaWinterBluePondTour.url,
+    why: "Route A's Day 4 in one booking: the zoo admission and the coach from Sapporo, ending at the Blue Pond after dark — the part of Biei the train does not reach.",
+    guide: { href: "/guides/attractions/asahiyama-zoo-day-trip-from-sapporo", label: "Train or tour? →" },
+  },
+  {
+    label: otaruSnowParkDayTour.title,
+    ctaLabel: "Check the Otaru winter day tour →",
+    url: otaruSnowParkDayTour.url,
+    why: "Day 3 as a coach day instead of the ¥800 train: the Otaru canal, Shiroi Koibito Park and a snow-play stop.",
+  },
+  {
+    label: nisekoSkiSnowboardRental.title,
+    ctaLabel: "Check Niseko rental →",
+    url: nisekoSkiSnowboardRental.url,
+    why: "Route B's skis or board, boots and outerwear reserved before you fly and collected in Hirafu, so nothing travels on the ski bus.",
+    guide: { href: "/guides/attractions/niseko-lift-ticket", label: "Lift prices →" },
+  },
+  {
+    label: "Hotels around Sapporo Station",
+    ctaLabel: "Check Sapporo Station hotels →",
+    url: japanWinterStayAreas[6].url,
+    why: "Both routes start here: the Rapid Airport, the Lilac and Kamui to Asahikawa and the Niseko ski bus all leave from this station.",
+    guide: { href: "/guides/attractions/where-to-stay-in-sapporo", label: "Which Sapporo area? →" },
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Seat reservations, bus confirmations and the snow-delay notices for the Niseko buses all arrive on your phone.",
+  },
+  {
+    label: newChitoseAirportTransfers.title,
+    ctaLabel: "Check New Chitose transfers →",
+    url: newChitoseAirportTransfers.url,
+    why: "A car priced per vehicle to the hotel door — for ski bags, a family, or a landing after the last train.",
+  },
+  {
+    label: nisekoResortShuttleBus.title,
+    ctaLabel: "Check the Niseko shuttle →",
+    url: nisekoResortShuttleBus.url,
+    why: "Route B's Sapporo → Niseko and Niseko → New Chitose legs as booked coach seats, with ski equipment and one bag per person.",
+  },
+  {
+    label: sapporoFuranoAreaPass.title,
+    ctaLabel: "Check the Sapporo-Furano Area Pass →",
+    url: sapporoFuranoAreaPass.url,
+    why: "¥11,000 for 4 days bought ahead; on Route A it covers the airport train, Otaru and the Asahikawa return — ¥13,710 at normal fares.",
+    guide: { href: "/guides/transport/sapporo-furano-area-pass", label: "Does it pay? →" },
+  },
+];
+
+/** Under the pass and lift sections: 6.5% tour, ski package and hotel, 20% data. */
+export const hokkaidoWinterFiveDaySameDayCards: KlookSameDayCard[] = [
+  {
+    label: asahiyamaZooWinterDayTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the Asahiyama winter day trip →",
+    url: asahiyamaZooWinterDayTour.url,
+    why: "The zoo and the Biei hills from Sapporo in one day — Route A's Day 4 without the train and the zoo bus.",
+  },
+  {
+    label: nisekoHirafuLiftPassBusTour.title,
+    kind: "Ski day",
+    ctaLabel: "Check the Hirafu lift pass + bus →",
+    url: nisekoHirafuLiftPassBusTour.url,
+    why: "Skiing without moving hotel: the coach from Sapporo and a 6-hour Grand Hirafu lift pass in one booking.",
+  },
+  {
+    label: "Hotels in Niseko",
+    kind: "Hotel",
+    ctaLabel: "Check Niseko hotels →",
+    url: japanWinterStayAreas[7].url,
+    why: "Route B's two nights: the ski bus drops at named Niseko hotels and stops, so the bed decides the stop.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "Data",
+    why: "Lift, bus and snow notices reach you on the phone between December and March.",
+  },
+];
