@@ -666,7 +666,9 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
             comparison; plans for a{" "}
             <Link href="/guides/esim/japan-esim-10-days" className={tools.inlineLink}>10-day Japan eSIM</Link> and a{" "}
             <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>Japan eSIM for 2 weeks</Link> are compared
-            one by one on their own pages.
+            one by one on their own pages. Holafly sells unlimited plans only, with 1 GB of hotspot data per day
+            purchased; its prices by trip length, networks and limits are in the{" "}
+            <Link href="/guides/esim/holafly-japan-review" className={tools.inlineLink}>Holafly Japan review</Link>.
           </p>
         </section>
 

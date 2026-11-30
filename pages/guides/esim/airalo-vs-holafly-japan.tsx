@@ -246,7 +246,7 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
                 Get Airalo →
               </a>
               <Link href={HOLAFLY_REVIEW} className={styles.pickCtaInternal}>
-                Read our Holafly review →
+                Holafly Japan review →
               </Link>
             </div>
           </div>
@@ -467,7 +467,7 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
               Get Airalo Japan eSIM →
             </a>
             <Link href={HOLAFLY_REVIEW} className={styles.pickCtaInternal}>
-              Read our Holafly review →
+              Holafly Japan review →
             </Link>
           </div>
         </section>
@@ -483,7 +483,9 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.verdictText}>
             Choose Holafly only if you genuinely need unlimited data — heavy streamers, digital
-            nomads, or anyone sharing their phone&apos;s hotspot throughout the day. For everyone else,
+            nomads, or anyone sharing their phone&apos;s hotspot throughout the day (Holafly&apos;s hotspot is 1 GB per
+            day purchased — prices by trip length and the networks are in the{" "}
+            <Link href={HOLAFLY_REVIEW}>Holafly Japan review</Link>). For everyone else,
             Airalo&apos;s 3GB or 10GB plan will cover the trip at a fraction of Holafly&apos;s price.
           </p>
           <p className={styles.verdictText}>
@@ -506,7 +508,7 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
               Get Airalo Japan eSIM →
             </a>
             <Link href={HOLAFLY_REVIEW} className={styles.pickCtaInternal}>
-              Read our Holafly review →
+              Holafly Japan review →
             </Link>
           </div>
         </section>
