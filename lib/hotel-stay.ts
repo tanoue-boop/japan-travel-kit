@@ -783,6 +783,7 @@ export const HOTEL_CITIES = {
   hakuba: {
     name: { en: "Hakuba", ko: "하쿠바", "zh-tw": "白馬", "zh-cn": "白马", th: "ฮาคุบะ" },
     areas: ["hakuba", "nagano"],
+    guide: "/guides/attractions/where-to-stay-in-hakuba",
   },
   nozawa: {
     name: { en: "Nozawa Onsen", ko: "노자와 온천", "zh-tw": "野澤溫泉", "zh-cn": "野泽温泉", th: "โนซาวะออนเซ็น" },
@@ -819,4 +820,5 @@ export const WHERE_TO_STAY_GUIDES: { city: HotelCityKey; href: string }[] = [
   { city: "osaka", href: "/guides/attractions/where-to-stay-in-osaka" },
   { city: "sapporo", href: "/guides/attractions/where-to-stay-in-sapporo" },
   { city: "niseko", href: "/guides/attractions/where-to-stay-in-niseko" },
+  { city: "hakuba", href: "/guides/attractions/where-to-stay-in-hakuba" },
 ];

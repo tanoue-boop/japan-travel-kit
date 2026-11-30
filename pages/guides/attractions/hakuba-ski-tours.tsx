@@ -469,7 +469,8 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
             <strong>Shinkansen to Nagano, then the Alpico bus</strong> — {SHINKANSEN_TIME} and{" "}
             {BUS_TIME}, ¥11,750 one way for the two. The direct Shinjuku bus is about ¥5,000 cheaper and
             about two hours slower. Hakuba Valley also lists the limited express Azusa from Shinjuku at as
-            little as 3 hours 40 minutes.
+            little as 3 hours 40 minutes. Every way from <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to
+            Hakuba</Link>, with the winter fares and which buses take skis, is in its own guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -659,7 +660,8 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Stay at least two nights</strong> if you are skiing more than once: close to three
             hours each way is a lot for a single day. The day tour is for one taste of Hakuba from a Tokyo
-            hotel.
+            hotel. Which village to sleep in — Happo, Wadano, Echoland or Goryu — is in{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>.
           </p>
           <div className={styles.whoForGrid}>
             <div className={styles.whoForCard}>

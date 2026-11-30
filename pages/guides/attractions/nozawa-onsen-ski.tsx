@@ -696,7 +696,9 @@ export default function NozawaOnsenSkiPage({ updated }: { updated: PageUpdated }
             The <Link href="/guides/attractions/jigokudani-snow-monkey-tour">Jigokudani snow monkey tour</Link>{" "}
             is the classic rest day from northern Nagano. For a second resort, the{" "}
             <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link> guide covers the valley
-            reached by bus from Nagano, one stop back towards Tokyo on the shinkansen. To fit both into one
+            reached by bus from Nagano, one stop back towards Tokyo on the shinkansen; the{" "}
+            <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link> guide has that bus and the direct
+            options from Shinjuku. To fit both into one
             trip, the <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link>{" "}
             lays out 7- and 10-day plans with the nights in each place. For a whole winter
             route, see the <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>,

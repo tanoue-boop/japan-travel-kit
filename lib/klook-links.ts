@@ -13168,3 +13168,71 @@ export const hokkaidoWinterFiveDaySameDayCards: KlookSameDayCard[] = [
     why: "Lift, bus and snow notices reach you on the phone between December and March.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// where-to-stay-in-hakuba and tokyo-to-hakuba, added 30 Nov 2026 (task-jtk-20261130-02).
+//
+// Neither page is in data/klook-adids.json pages (no spare ids left), so every link
+// falls back to ?aid=119070. Every product reuses a constant above (Hakuba hotel search
+// p50304245, rental 116262, Nagano ⇔ Hakuba bus 236446, airport coach 97862, Tokyo ⇔
+// Hakuba express bus 17960, Tokyo → Nagano route page). No Klook price.
+// ---------------------------------------------------------------------------
+
+/** "Book before you fly" for where-to-stay-in-hakuba: 6.5% hotels and rental, 5% transfers, 20% data. */
+export const whereToStayHakubaTripPrep: KlookTripPrepItem[] = [
+  {
+    label: "Hotels in Hakuba",
+    ctaLabel: "Check Hakuba hotels →",
+    url: hakubaHotelsUrl,
+    why: "One search for the whole valley — Happo, Wadano, Echoland and the Goryu side; the area you pick decides which free resort shuttle stops near your door.",
+  },
+  {
+    label: hakubaSkiSnowboardRental.title,
+    ctaLabel: "Reserve Hakuba rental →",
+    url: hakubaSkiSnowboardRental.url,
+    why: "Priced by the number of ski days, one to seven, and reserved before you fly rather than queued for on the first morning.",
+  },
+  {
+    label: naganoHakubaShuttleBus.title,
+    ctaLabel: "Check the Nagano–Hakuba bus →",
+    url: naganoHakubaShuttleBus.url,
+    why: "The leg after the shinkansen, with ski and snowboard storage; Alpico's winter buses from Nagano run on reservation.",
+  },
+  {
+    label: hakubaAirportShuttleBus.title,
+    ctaLabel: "Check the airport coach →",
+    url: hakubaAirportShuttleBus.url,
+    why: "Narita or Haneda straight to the main Hakuba resorts, with ski equipment and one piece of luggage per person included.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Shuttle times, lift status and the bus booking all live on your phone between December and March.",
+  },
+];
+
+/** Same-day block under the Tokyo → Nagano shinkansen link (2%): 6.5% hotel, 5% transfers and bags, 20% data. */
+export const tokyoHakubaSameDayPrep: KlookTripPrepItem[] = [
+  {
+    label: naganoHakubaShuttleBus.title,
+    ctaLabel: "Book the Nagano–Hakuba bus →",
+    url: naganoHakubaShuttleBus.url,
+    why: "The shinkansen stops at Nagano; this is the 70-minute leg to Hakuba, and Alpico's winter buses run on reservation.",
+  },
+  {
+    label: "Hotels in Hakuba",
+    ctaLabel: "Check Hakuba hotels →",
+    url: hakubaHotelsUrl,
+    why: "The bus calls at Hakuba Goryu, Hakuba Station and the Happo bus terminal; book the bed first so you know which stop is yours.",
+  },
+  {
+    label: hakubaAirportShuttleBus.title,
+    ctaLabel: "Check the airport coach →",
+    url: hakubaAirportShuttleBus.url,
+    why: "If you land the same day, a coach from Narita or Haneda to the resorts replaces the train and the bus, ski bag included.",
+  },
+  luggageDeliveryCards.hakuba,
+  {
+    ...tripPrepProducts.esim,
+    why: "The seat, the bus booking and the shuttle times are all checked on a phone between Tokyo Station and the slopes.",
+  },
+];

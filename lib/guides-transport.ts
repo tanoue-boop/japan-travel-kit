@@ -282,6 +282,15 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 30 Nov 2026 (task jtk-20261130-02).
+    href: "/guides/transport/tokyo-to-hakuba",
+    badge: "Guide",
+    title: "Tokyo to Hakuba 2026-27: Shinkansen, Bus or Azusa Train",
+    desc: "Shinkansen to Nagano (about 80 min, ¥8,250) plus the reservation-only ¥3,500 Alpico bus, the 5h13m direct bus from Shinjuku, the Azusa, and which ones take skis.",
+    group: "passes",
+    city: "other",
+  },
+  {
     href: "/guides/transport/tokyo-to-hiroshima-shinkansen",
     badge: "Guide",
     title: "Tokyo to Hiroshima Shinkansen: Times, Fares, JR Pass",

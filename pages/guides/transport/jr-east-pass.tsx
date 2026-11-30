@@ -597,6 +597,9 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             Only part of the way. JR East operates the Hokuriku Shinkansen from Tokyo to <strong>Joetsumyoko</strong>,
             and that is the section on the pass — enough for <strong>Karuizawa</strong> and <strong>Nagano</strong>.
             From Joetsumyoko on to Toyama and <strong>Kanazawa</strong> the line belongs to JR West and is not covered.
+            For the ski valley beyond Nagano, <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link>{" "}
+            shows what the pass covers (the shinkansen to Nagano, or the Azusa to Hakuba Station) and what it does not
+            (the Alpico bus).
           </p>
           <p className={styles.bodyText}>
             For Kanazawa, the{" "}

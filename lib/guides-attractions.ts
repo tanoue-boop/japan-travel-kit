@@ -1188,6 +1188,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 30 Nov 2026 (task jtk-20261130-02).
+    href: "/guides/attractions/where-to-stay-in-hakuba",
+    badge: "Where to stay",
+    title: "Where to Stay in Hakuba 2026-27: Happo, Echoland or Goryu",
+    desc: "Happo for the buses and the free Happo-one loop shuttle, Wadano on Happo-one's Sakka side, Echoland for evenings (¥500 après-ski shuttle) and Goryu / Hakuba47 for two linked resorts.",
+    group: "cities",
+    city: "other",
+  },
+  {
     // Added 27 Nov 2026 (task jtk-20261127-A35); figures from ghibli-museum.jp that day.
     href: "/guides/attractions/ghibli-museum-tickets",
     badge: "Tickets",

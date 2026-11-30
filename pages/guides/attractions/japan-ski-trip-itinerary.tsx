@@ -540,7 +540,10 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             Each resort in detail: <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>,{" "}
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link>,{" "}
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link> and the{" "}
-            <Link href="/guides/attractions/sapporo-ski-day-trip">Sapporo ski day trip</Link>.
+            <Link href="/guides/attractions/sapporo-ski-day-trip">Sapporo ski day trip</Link>. For Day 2 of the
+            Hakuba plans, <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link> compares the
+            shinkansen and bus with the direct bus and the Azusa, and{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link> picks the village.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hakubaHotelsUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
