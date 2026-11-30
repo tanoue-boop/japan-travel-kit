@@ -26,11 +26,11 @@ import {
   klookEsim,
   luggageDeliveryCards,
   osakaAmazingPass,
-  osakaArrivalShinkansenPrep,
   shinkansenTokyoOsaka,
   tokyoOsakaArrivalPrep,
   tokyoOsakaArrivalStayAreas,
   tokyoOsakaFareTablePrep,
+  tokyoOsakaSameDayPrep,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -45,17 +45,21 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Title term: ชินคันเซ็น โตเกียว โอซาก้า — the route as Thai results write it (ekitan.com/th
 // "อัตราค่าโดยสารและวิธีการจองตั๋วรถไฟชินคันเซ็น…", nomadotravel.app/th "โตเกียวไปโอซาก้า: เทียบชินคันเซ็น").
 // Thai paragraphs are kept on one JSX line each so no line break turns into a space mid-phrase.
+// 2026-11-30 (task jtk-20261130-R05): re-synced with the English page — lead "โนโซมิ 2 ชม. 27 นาที,
+// ¥14,720", EX Hayatoku row (¥12,490 / ¥12,980), booking table with ticket / change / oversized-bag
+// columns, shinkansen vs night bus vs flight table, Mt Fuji as its own H2, same-day block under the
+// first Klook button. Sources and dates are the English page's.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/tokyo-to-osaka-shinkansen";
 const TITLE = "ชินคันเซ็น โตเกียว โอซาก้า 2026: ราคา";
 const H1 = "ชินคันเซ็น โตเกียว โอซาก้า 2026: ราคา เวลาเดินทาง และวิธีจองตั๋ว";
 const DESC =
-  "ชินคันเซ็น โตเกียว โอซาก้า: โนโซมิที่นั่งจอง ¥14,720 ไม่จอง ¥13,870 เร็วสุด 2 ชม. 21 นาที";
+  "ชินคันเซ็น โตเกียว โอซาก้า โนโซมิ 2 ชม. 27 นาที จอง ¥14,720 ไม่จอง ¥13,870 จองไว ¥12,490";
 
-const OWN_ISO = "2026-11-21";
+const OWN_ISO = "2026-11-30";
 const OWN = dateLabel(OWN_ISO, LOCALE);
-const EARLIER = dateLabel("2026-11-04", LOCALE);
+const EARLIER = dateLabel("2026-11-21", LOCALE);
 
 const WINDOW_NOZOMI = "¥14,720";
 const WINDOW_HIKARI = "¥14,400";
@@ -65,6 +69,8 @@ const NON_RESERVED = "¥13,870";
 const NOZOMI_TICKET = "¥4,960";
 const JR_PASS_ONLINE = "¥50,000";
 const JR_PASS_ORDER = "¥53,000";
+const HAYATOKU7 = "¥12,490";
+const HAYATOKU21 = "¥12,980";
 
 const SHINKANSEN_URL = klookFor(shinkansenTokyoOsaka.url, LOCALE);
 const JR_PASS_URL = klookFor(jrPassWholeJapan.url, LOCALE);
@@ -77,7 +83,6 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
 /** Only the periods still ahead on the date this page was checked. */
 const nozomiAllReservedPeriods = [
-  "21–23 พฤศจิกายน 2026",
   "25 ธันวาคม 2026 – 5 มกราคม 2027",
   "9–11 มกราคม 2027",
   "20–22 มีนาคม 2027",
@@ -86,11 +91,19 @@ const nozomiAllReservedPeriods = [
 const fareRows = [
   {
     train: "โนโซมิ (Nozomi): เร็วที่สุด ขบวนที่ควรจอง",
-    time: "เร็วสุด 2 ชม. 21 นาที ปกติ 2 ชม. 27 นาที",
+    time: "ปกติ 2 ชม. 27 นาที เร็วสุด 2 ชม. 21 นาที",
     nonReserved: NON_RESERVED,
     reserved: `${WINDOW_NOZOMI} (smartEX ${SMART_NOZOMI})`,
     green: "¥19,590 (smartEX ¥19,390)",
     pass: `ไม่ได้ ต้องซื้อตั๋ว ${NOZOMI_TICKET} เพิ่ม`,
+  },
+  {
+    train: "จองล่วงหน้าใน smartEX: ที่นั่งราคาถูกที่สุด",
+    time: "ขบวนเดียวกับด้านบน",
+    nonReserved: "—",
+    reserved: `ฮิคาริ/โคดามะ ${HAYATOKU7} (EX Hayatoku 7 จองล่วงหน้า 7 วันขึ้นไป) · โนโซมิ ${HAYATOKU21} (EX Hayatoku 21 จองล่วงหน้า 21 วันขึ้นไป)`,
+    green: "—",
+    pass: "ไม่ได้ (เป็นตั๋วแยก)",
   },
   {
     train: "ฮิคาริ (Hikari): ขบวนที่ใช้ JR Pass ได้",
@@ -113,20 +126,20 @@ const fareRows = [
 const frequencyRows = [
   {
     item: "โนโซมิ โตเกียว → ชินโอซาก้า",
-    value: "160 ขบวน 2 ชม. 21 นาที – 2 ชม. 30 นาที",
-    detail: "โนโซมิทุกขบวนที่ออกจากโตเกียวและวิ่งถึงชินโอซาก้าในวันที่ 21 พ.ย. 2026 เวลาเดินทางปกติ (ค่ามัธยฐาน) 2 ชม. 27 นาที ไม่ต้องเปลี่ยนขบวน",
+    value: "103 ขบวน 2 ชม. 21 นาที – 2 ชม. 30 นาที",
+    detail: "โนโซมิทุกขบวนที่ออกจากโตเกียวและวิ่งถึงชินโอซาก้าในวันจันทร์ที่ 30 พ.ย. 2026 เวลาเดินทางปกติ (ค่ามัธยฐาน) 2 ชม. 27 นาที ไม่ต้องเปลี่ยนขบวน",
     source: "ข้อมูลตารางเดินรถของ JR Central",
   },
   {
     item: "โนโซมิขบวนแรกและขบวนสุดท้าย",
     value: "06:00 และ 21:24 น.",
-    detail: "เวลาออกจากโตเกียววันที่ 21 พ.ย. 2026 ตารางเดินรถวันหยุดจะเปลี่ยนเวลาขบวนสุดท้าย จึงควรตรวจสอบวันที่คุณเดินทาง",
+    detail: "เวลาออกจากโตเกียววันที่ 30 พ.ย. 2026 ตารางเดินรถวันเสาร์อาทิตย์และวันหยุดมีขบวนมากขึ้นและเวลาขบวนสุดท้ายต่างออกไป จึงควรตรวจสอบวันที่คุณเดินทาง",
     source: "ข้อมูลตารางเดินรถของ JR Central",
   },
   {
     item: "ฮิคาริและโคดามะ",
     value: "28 และ 11 ขบวน",
-    detail: "ในวันเดียวกัน ฮิคาริใช้เวลา 2 ชม. 48 นาที ถึง 3 ชม. 6 นาที และโคดามะ 3 ชม. 42 นาที ถึง 3 ชม. 54 นาที ซึ่งเป็นขบวนที่ใช้ JR Pass ได้",
+    detail: "ในวันที่ 30 พ.ย. 2026 ฮิคาริใช้เวลา 2 ชม. 48 นาที ถึง 3 ชม. 6 นาที และโคดามะ 3 ชม. 42 นาที ถึง 3 ชม. 54 นาที ซึ่งเป็นขบวนที่ใช้ JR Pass ได้",
     source: "ข้อมูลตารางเดินรถของ JR Central",
   },
   {
@@ -168,77 +181,74 @@ const passRows = [
 const bookingRows = [
   {
     route: "smartEX (เว็บไซต์และแอปของ JR): ตัวเลือกหลัก",
-    price: `โนโซมิที่นั่งแบบจอง ${SMART_NOZOMI} ลด ¥200 ทุกที่นั่งแบบจอง`,
-    when: "ตั้งแต่ 5:30 น. 1 ปีก่อนวันเดินทาง จนถึง 4 นาทีก่อนรถออก ที่นั่งจะยืนยันหลัง 8:00 น. 1 เดือนล่วงหน้า",
-    cancel: "เปลี่ยนได้ฟรีไม่จำกัดครั้ง จนถึง 4 นาทีก่อนรถออก และภายใน 3 เดือนหลังซื้อ คืนเงินมีค่าธรรมเนียม ¥320",
-  },
-  {
-    route: "หน้าเส้นทางรถไฟโตเกียว → โอซาก้าของ Klook",
-    price: "แสดงตามวันที่ตอนชำระเงิน",
-    when: "เลือกวันที่ ขบวน และประเภทที่นั่ง: ไม่จอง จอง หรือกรีนคาร์",
-    cancel: "ตามเงื่อนไขของ Klook ที่แสดงก่อนชำระเงิน",
+    price: `โนโซมิที่นั่งแบบจอง ${SMART_NOZOMI} (ลด ¥200 ทุกที่นั่งแบบจอง) EX Hayatoku เริ่ม ${HAYATOKU7}`,
+    ticket: "ไม่ต้องรับตั๋ว: ผ่านประตูตรวจตั๋วด้วยตั๋ว QR ในโทรศัพท์หรือบัตร IC ที่ผูกไว้",
+    cancel: "เปลี่ยนได้ฟรีไม่จำกัดครั้ง จนถึง 4 นาทีก่อนรถออก และภายใน 3 เดือนหลังซื้อ คืนเงินมีค่าธรรมเนียม ¥320 EX Hayatoku 21 เปลี่ยนไม่ได้ (ต้องคืนเงินแล้วจองใหม่)",
+    bag: "ได้: เลือก \"Seat with oversized baggage area\" ตอนจอง",
   },
   {
     route: "เครื่องขายตั๋วหรือห้องจำหน่ายตั๋วที่สถานี",
     price: `ราคาที่สถานี: โนโซมิ ${WINDOW_NOZOMI} ฮิคาริที่นั่งแบบจอง ${WINDOW_HIKARI}`,
-    when: "ซื้อในวันเดินทางที่สถานีโตเกียว หรือที่นั่งแบบจองตั้งแต่ 10:00 น. 1 เดือนก่อนขบวนออกจากสถานีต้นทาง",
-    cancel: `สอบถามที่ห้องจำหน่ายตั๋ว ที่นี่ยังเป็นที่ที่ผู้ถือ JR Pass ซื้อตั๋วโนโซมิ ${NOZOMI_TICKET}`,
+    ticket: "ได้ตั๋วกระดาษทันทีที่สถานีโตเกียวหรือสถานี JR",
+    cancel: `ที่ห้องจำหน่ายตั๋ว JR ที่นี่ยังเป็นที่ที่ผู้ถือ JR Pass ซื้อตั๋วโนโซมิ ${NOZOMI_TICKET}`,
+    bag: "ได้: ขอกับพนักงาน หรือเลือกที่เครื่องขายตั๋วที่นั่งแบบจอง",
+  },
+  {
+    route: "ตั๋วอิเล็กทรอนิกส์ Klook (หน้าเส้นทางรถไฟโตเกียว → โอซาก้า)",
+    price: "แสดงตามวันที่ตอนชำระเงิน",
+    ticket: "QR code ทางอีเมล หน้าเส้นทางของ Klook ระบุว่าช่วงโตเกียว–โอซาก้าขึ้นรถได้โดยไม่ต้องรับตั๋ว",
+    cancel: "ตามเงื่อนไขของ Klook ที่แสดงก่อนชำระเงิน",
+    bag: "หน้าเส้นทางของ Klook ไม่ได้ระบุ ที่นั่งนี้ให้จองใน smartEX หรือที่สถานี",
   },
   {
     route: "JR Pass (ตู้ธรรมดา 7 วัน)",
     price: `ออนไลน์ ${JR_PASS_ONLINE} ตัวแทนในต่างประเทศ ${JR_PASS_ORDER} โนโซมิจ่ายเพิ่ม ${NOZOMI_TICKET} ต่อเที่ยว`,
-    when: "จองที่นั่งฮิคาริและโคดามะด้วยพาสได้ฟรี ตั๋วโนโซมิขายที่สถานี JR ในญี่ปุ่นตั้งแต่ 1 เดือนก่อนวันเดินทาง",
+    ticket: "ใช้ตัวพาสเอง จองที่นั่งฮิคาริและโคดามะได้ฟรีที่สถานีหรือออนไลน์",
     cancel: "คุ้มค่าเฉพาะเมื่อใน 7 วันเดียวกันมีฮิโรชิมะ คานาซาวะ หรือโทโฮคุด้วย ดูตาราง JR Pass ด้านบน",
+    bag: "ได้: ที่ห้องจำหน่ายตั๋ว หรือใน JAPAN RAIL PASS Reservation",
   },
 ];
 
 const altRows = [
   {
-    option: "ชินคันเซ็น ที่นั่งแบบไม่จอง",
-    time: "2 ชม. 21 นาที ถึง 3 ชม. 54 นาที ตามขบวน",
-    cost: `${NON_RESERVED} ราคาเดียวกันทุกวันตลอดปี`,
-    verdict: "ที่นั่งชินคันเซ็นที่ถูกที่สุด เลือกที่นั่งไม่ได้ ไม่มีที่นั่งสำหรับสัมภาระขนาดใหญ่ และช่วงไฮซีซันโนโซมิไม่มีตู้ที่นั่งแบบไม่จอง",
-    source: `ตารางราคา smart-ex.jp, ${OWN}`,
-  },
-  {
-    option: "ชินคันเซ็น ที่นั่งแบบจองใน smartEX",
-    time: "เร็วสุด 2 ชม. 21 นาที",
-    cost: `ฮิคาริ ${SMART_HIKARI} โนโซมิ ${SMART_NOZOMI}`,
-    verdict: "ถูกกว่าราคาที่สถานี ¥200 ทุกที่นั่งแบบจอง smartEX ยังขายตั๋วจองล่วงหน้าราคาพิเศษที่มีจำนวนจำกัด ราคาดูได้ที่ smart-ex.jp",
+    option: "ชินคันเซ็น (โนโซมิ): เร็วที่สุดจากใจกลางเมืองถึงใจกลางเมือง",
+    time: "ปกติ 2 ชม. 27 นาที เร็วสุด 2 ชม. 21 นาที",
+    cost: `ที่นั่งแบบจอง ${WINDOW_NOZOMI} ไม่จอง ${NON_RESERVED} จองล่วงหน้า 7 วันเริ่ม ${HAYATOKU7} (ฮิคาริ/โคดามะ)`,
+    centre: "สถานีโตเกียว → ชินโอซาก้าตรง แล้วนั่งสายมิโดสุจิอีก 2 สถานีถึงอุเมดะ",
     source: `smart-ex.jp และ JR Central, ${OWN}`,
   },
   {
-    option: "รถบัสทางด่วนกลางคืน",
-    time: "ประมาณ 8 ถึง 9 ชั่วโมง",
-    cost: "ต่างกันตามวันที่ บริษัท และที่นั่ง ดูที่หน้ารายการ",
-    verdict: "ค่าโดยสารต่ำที่สุด และประหยัดค่าโรงแรม 1 คืนถ้านอนบนรถบัสได้ ไม่เหมาะกับกระเป๋าเดินทางใบใหญ่",
-    source: `kosokubus.com (เว็บไซต์จอง ไม่ใช่บริษัทผู้ให้บริการ), ${EARLIER}`,
+    option: "รถบัสกลางคืนของ JR (Dream)",
+    time: "ข้ามคืนประมาณ 8 ชม. 30 นาที (สถานีโตเกียว 21:30 → สถานีโอซาก้า 5:59)",
+    cost: "4 ที่นั่งต่อแถว ¥3,300–¥12,500 (Seishun Eco Dream) 3 ที่นั่งต่อแถว ¥5,000–¥14,500 (Gran Dream) ตามวันที่",
+    centre: "ทางออก Yaesu South ของสถานีโตเกียว หรือ Busta Shinjuku → อาคารผู้โดยสารรถบัสทางด่วน JR สถานีโอซาก้า ประหยัดค่าโรงแรม 1 คืน",
+    source: `ตารางค่าโดยสาร West JR Bus, ${OWN} ตารางเวลา JR Bus Kanto (ปรับเมื่อเมษายน 2025)`,
   },
   {
     option: "เครื่องบิน ฮาเนดะ → อิตามิ หรือคันไซ",
-    time: "ไม่ได้ระบุ",
-    cost: "ต่างกันตามวันที่และสายการบิน",
-    verdict: "หน้าเว็บทางการของ ANA และ JAL ไม่ได้ระบุเวลาบิน จึงไม่ได้ใส่ตัวเลขไว้ เมื่อเปรียบเทียบให้รวมการเดินทางไปและกลับจากสนามบินทั้งสองฝั่งด้วย",
-    source: `ana.co.jp และ jal.co.jp, ${EARLIER}`,
+    time: "หน้าเส้นทางของ ANA ไม่ได้ระบุเวลาบิน",
+    cost: "หน้าค่าโดยสารของ ANA แสดงไปกลับเริ่ม ¥18,824 (วันที่ในเดือนมกราคม 2027) ต่างกันตามวันที่",
+    centre: "ต้องบวกรถไฟไปฮาเนดะ เวลาเช็กอินที่สนามบิน และรถบัสหรือรถไฟจากอิตามิหรือคันไซเข้าเมืองโอซาก้า",
+    source: `ana.co.jp, ${OWN}`,
   },
 ];
 
 const faqItems: FaqItem[] = [
   {
     q: "ชินคันเซ็นโตเกียวไปโอซาก้าราคาเท่าไร?",
-    a: `โนโซมิที่นั่งแบบจองตู้ธรรมดาเที่ยวเดียว ${WINDOW_NOZOMI} ที่สถานี หรือ ${SMART_NOZOMI} ใน smartEX ของ JR ส่วนฮิคาริและโคดามะที่นั่งแบบจอง ${WINDOW_HIKARI} (smartEX ${SMART_HIKARI}) และที่นั่งแบบไม่จองของทุกขบวนราคา ${NON_RESERVED} ทั้งหมดนี้เป็นราคาผู้ใหญ่ 1 คนในช่วงปกติ ที่นั่งแบบจองแพงขึ้น ¥200 ในช่วงไฮซีซัน ¥400 ในช่วงไฮซีซันสูงสุด และถูกลง ¥200 ในช่วงโลว์ซีซัน กรีนคาร์ของโนโซมิราคา ¥19,590 (smartEX ¥19,390) ตรวจสอบจากหน้าเว็บทางการของ JR Central และ smartEX เมื่อ ${OWN}`,
+    a: `โนโซมิที่นั่งแบบจองตู้ธรรมดาเที่ยวเดียว ${WINDOW_NOZOMI} ที่สถานี หรือ ${SMART_NOZOMI} ใน smartEX ของ JR ส่วนฮิคาริและโคดามะที่นั่งแบบจอง ${WINDOW_HIKARI} (smartEX ${SMART_HIKARI}) และที่นั่งแบบไม่จองของทุกขบวนราคา ${NON_RESERVED} ค่าโดยสารทางการที่ถูกที่สุดคือ EX Hayatoku 7 ใน smartEX: ฮิคาริและโคดามะที่จองล่วงหน้า 7 วันขึ้นไปราคา ${HAYATOKU7} (โนโซมิใช้ EX Hayatoku 21 ราคา ${HAYATOKU21}) ที่นั่งมีจำนวนจำกัดและไม่ขายในวันที่ยกเว้นช่วงคนแน่น ที่นั่งแบบจองทั่วไปเป็นราคาช่วงปกติ แพงขึ้น ¥200 ในช่วงไฮซีซัน ¥400 ในช่วงไฮซีซันสูงสุด และถูกลง ¥200 ในช่วงโลว์ซีซัน ตรวจสอบจากหน้าเว็บทางการของ smartEX และ JR Central เมื่อ ${OWN}`,
   },
   {
     q: "ชินคันเซ็นโตเกียวไปโอซาก้าใช้เวลากี่ชั่วโมง?",
-    a: `จากสถานีโตเกียวถึงชินโอซาก้า โนโซมิเร็วสุด 2 ชั่วโมง 21 นาที และปกติ 2 ชั่วโมง 27 นาที ไม่ต้องเปลี่ยนขบวน ข้อมูลตารางเดินรถของ JR Central แสดงว่าในวันที่ 21 พ.ย. 2026 มีโนโซมิวิ่งเส้นทางนี้ 160 ขบวน ขบวนแรก 06:00 น. ขบวนสุดท้าย 21:24 น. ฮิคาริใช้เวลา 2 ชม. 48 นาที ถึง 3 ชม. 6 นาที และโคดามะที่จอดทุกสถานีใช้เวลา 3 ชม. 42 นาที ถึง 3 ชม. 54 นาที ตรวจสอบเมื่อ ${OWN}`,
+    a: `จากสถานีโตเกียวถึงชินโอซาก้า โนโซมิปกติ 2 ชั่วโมง 27 นาที และเร็วสุด 2 ชั่วโมง 21 นาที ไม่ต้องเปลี่ยนขบวน ข้อมูลตารางเดินรถของ JR Central แสดงว่าในวันจันทร์ที่ 30 พ.ย. 2026 มีโนโซมิวิ่งเส้นทางนี้ 103 ขบวน ขบวนแรก 06:00 น. ขบวนสุดท้าย 21:24 น. ฮิคาริใช้เวลา 2 ชม. 48 นาที ถึง 3 ชม. 6 นาที และโคดามะที่จอดทุกสถานีใช้เวลา 3 ชม. 42 นาที ถึง 3 ชม. 54 นาที ตรวจสอบเมื่อ ${OWN}`,
   },
   {
     q: "ชินคันเซ็นโตเกียวไปโอซาก้าต้องจองล่วงหน้าไหม?",
-    a: `ส่วนใหญ่ไม่ต้อง แต่บางวันต้องจอง วันปกติมีสูงสุด 18 ขบวนต่อชั่วโมง ตั๋วที่นั่งแบบไม่จอง (${NON_RESERVED}) จึงใช้ได้ ช่วงต่อไปนี้โนโซมิเป็นที่นั่งแบบจองทุกตู้: ${nozomiAllReservedPeriods.join(", ")} ในช่วงนั้นฮิคาริและโคดามะยังมีตู้ที่นั่งแบบไม่จอง แต่ JR เตือนว่าอาจแออัดมาก ควรจองเสมอถ้ามีกระเป๋าขนาด 161 ถึง 250 ซม. (ถ้าขึ้นรถโดยไม่มีที่นั่งสำหรับสัมภาระขนาดใหญ่ต้องจ่าย ¥1,000) มีเวลาต่อรถที่ต้องตรงเวลา หรืออยากได้ที่นั่งฝั่งภูเขาไฟฟูจิ ตรวจสอบจากเว็บไซต์ JR Central เมื่อ ${OWN}`,
+    a: `ส่วนใหญ่ไม่ต้อง แต่บางวันต้องจอง วันปกติมีสูงสุด 18 ขบวนต่อชั่วโมง ตั๋วที่นั่งแบบไม่จอง (${NON_RESERVED}) จึงใช้ได้ ช่วงต่อไปนี้โนโซมิเป็นที่นั่งแบบจองทุกตู้: ${nozomiAllReservedPeriods.join(", ")} ในช่วงนั้นฮิคาริและโคดามะยังมีตู้ที่นั่งแบบไม่จอง แต่ JR เตือนว่าอาจแออัดมาก ควรจองเสมอถ้ามีกระเป๋าขนาด 161 ถึง 250 ซม. (ถ้าขึ้นรถโดยไม่มีที่นั่งสำหรับสัมภาระขนาดใหญ่ต้องจ่าย ¥1,000) มีเวลาต่อรถที่ต้องตรงเวลา หรืออยากได้ที่นั่งฝั่งภูเขาไฟฟูจิ ช่วงที่โนโซมิเป็นที่นั่งแบบจองทุกตู้ตรวจสอบจากเว็บไซต์ JR Central เมื่อ ${EARLIER} และกฎสัมภาระเมื่อ ${OWN}`,
   },
   {
-    q: "ไปแค่โตเกียว–โอซาก้า JR Pass คุ้มไหม?",
-    a: `ไม่คุ้มค่า โนโซมิที่นั่งแบบจองใน smartEX 2 ใบราคา ¥29,040 ขณะที่ JR Pass ตู้ธรรมดา 7 วันราคา ${JR_PASS_ONLINE} ออนไลน์ หรือ ${JR_PASS_ORDER} จากตัวแทนในต่างประเทศ (ราคาตั้งแต่ 1 ตุลาคม 2026) และพาสใช้กับโนโซมิไม่ได้ถ้าไม่ซื้อตั๋ว ${NOZOMI_TICKET} ทุกเที่ยว ซึ่งขายเฉพาะที่สถานี JR ในญี่ปุ่น พาสเริ่มคุ้มค่าเมื่อสัปดาห์เดียวกันไปถึงฮิโรชิมะ คานาซาวะ หรือโทโฮคุ ตรวจสอบจาก japanrailpass.net เมื่อ ${OWN}`,
+    q: "JR Pass คุ้มไหมสำหรับเดินทางโตเกียวไปโอซาก้า?",
+    a: `ถ้าไปแค่โตเกียว–โอซาก้า ไม่คุ้มค่า โนโซมิที่นั่งแบบจองใน smartEX 2 ใบราคา ¥29,040 ขณะที่ JR Pass ตู้ธรรมดา 7 วันราคา ${JR_PASS_ONLINE} ออนไลน์ หรือ ${JR_PASS_ORDER} จากตัวแทนในต่างประเทศ (ราคาตั้งแต่ 1 ตุลาคม 2026) และพาสใช้กับโนโซมิไม่ได้ถ้าไม่ซื้อตั๋ว ${NOZOMI_TICKET} ทุกเที่ยว ซึ่งขายเฉพาะที่สถานี JR ในญี่ปุ่น พาสเริ่มคุ้มค่าเมื่อสัปดาห์เดียวกันไปถึงฮิโรชิมะ คานาซาวะ หรือโทโฮคุ ตรวจสอบจาก japanrailpass.net เมื่อ ${OWN}`,
   },
   {
     q: "นั่งฝั่งไหนจึงเห็นภูเขาไฟฟูจิจากโตเกียวไปโอซาก้า?",
@@ -247,20 +257,25 @@ const faqItems: FaqItem[] = [
 ];
 
 const topPrep = [
-  withKlookLocale(osakaArrivalShinkansenPrep[0], LOCALE, {
+  withKlookLocale(tokyoOsakaSameDayPrep[0], LOCALE, {
     label: "โรงแรมย่านอุเมดะและสถานีโอซาก้า",
     ctaLabel: "ดูโรงแรมใกล้สถานีโอซาก้าบน Klook →",
-    why: "อุเมดะอยู่ห่างจากชินโอซาก้าเพียง 2 สถานีบนสายมิโดสุจิ จากชานชาลาไปถึงห้องพักได้ในเวลาไม่นาน",
+    why: "อุเมดะอยู่ห่างจากชินโอซาก้าเพียง 2 สถานีบนสายมิโดสุจิ จากชานชาลาไปถึงห้องพักได้ในเวลาไม่นาน จองห้องพักคืนเดียวกับที่นั่งรถไฟ",
   }),
-  withKlookLocale(osakaArrivalShinkansenPrep[1], LOCALE, {
+  withKlookLocale(tokyoOsakaSameDayPrep[1], LOCALE, {
     label: "Osaka Amazing Pass (1 วัน / 2 วัน)",
     ctaLabel: "ดู Osaka Amazing Pass →",
     why: "ใช้รถไฟใต้ดิน Osaka Metro และรถเมล์ในเมืองได้ทันทีที่ออกจากชินโอซาก้า และใช้เข้าปราสาทโอซาก้ากับล่องเรือได้ในวันเดียวกัน",
   }),
-  withKlookLocale(osakaArrivalShinkansenPrep[2], LOCALE, {
-    label: "ตั๋วอิเล็กทรอนิกส์ Universal Studios Japan",
-    ctaLabel: "ดูตั๋ว USJ →",
-    why: "ถ้าไปโอซาก้าเพื่อ USJ: ตั๋วอิเล็กทรอนิกส์ระบุวันที่ สแกน QR code เข้าสวนได้ทันที ไม่ต้องต่อคิวซื้อตั๋วที่ประตู",
+  withKlookLocale(tokyoOsakaSameDayPrep[2], LOCALE, {
+    label: "ส่งกระเป๋าภายในวันเดียว (โรงแรมในเขตโตเกียว → โรงแรมในเขตโอซาก้า)",
+    ctaLabel: "ดูบริการส่งกระเป๋าภายในวันเดียว →",
+    why: "บนชินคันเซ็นสายโทไกโด กระเป๋าขนาด 161 ถึง 250 ซม. ต้องใช้ที่นั่งสำหรับสัมภาระขนาดใหญ่ ถ้าส่งจากโรงแรม กระเป๋าจะไปรอคุณที่โอซาก้า ตรวจสอบในหน้ารายการว่าโรงแรมทั้งสองแห่งอยู่ในพื้นที่บริการ",
+  }),
+  withKlookLocale(tokyoOsakaSameDayPrep[3], LOCALE, {
+    label: "Klook eSIM ญี่ปุ่น",
+    ctaLabel: "ดู Klook eSIM →",
+    why: "ตั๋ว QR ของ smartEX การเปลี่ยนที่นั่ง และประกาศรถล่าช้าล้วนส่งมาที่โทรศัพท์ จึงต้องมีอินเทอร์เน็ตมือถือก่อนถึงสถานีโตเกียว",
   }),
 ];
 
@@ -438,7 +453,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>ชินคันเซ็น โตเกียว โอซาก้า</strong> ขบวนที่เร็วที่สุดคือโนโซมิ ใช้เวลา <strong>2 ชั่วโมง 21 นาที</strong> จากสถานีโตเกียวถึงชินโอซาก้า (ขบวนปกติ 2 ชั่วโมง 27 นาที) และในวันที่ 21 พฤศจิกายน 2026 มีโนโซมิวิ่งเส้นทางนี้ 160 ขบวน โนโซมิที่นั่งแบบจองราคาเที่ยวเดียว <strong>{WINDOW_NOZOMI}</strong> ที่สถานี หรือ {SMART_NOZOMI} ใน smartEX ของ JR ส่วนที่นั่งแบบไม่จองทุกขบวนราคา <strong>{NON_RESERVED}</strong> JR Pass ใช้กับฮิคาริได้ (ที่นั่งแบบจอง {WINDOW_HIKARI} ประมาณ 3 ชั่วโมง) แต่ใช้กับโนโซมิไม่ได้ถ้าไม่ซื้อตั๋ว {NOZOMI_TICKET} ดังนั้นถ้าไปกลับรอบเดียว ซื้อตั๋วเที่ยวเดียว 2 ใบจะถูกกว่า ราคาและเวลาเดินทางตรวจสอบจากหน้าเว็บทางการของ JR Central และ smartEX เมื่อ {OWN}
+            <strong>ชินคันเซ็น โตเกียว โอซาก้า</strong> โนโซมิใช้เวลา <strong>2 ชั่วโมง 27 นาที</strong> จากสถานีโตเกียวถึงชินโอซาก้า ที่นั่งแบบจองราคาเที่ยวเดียว <strong>{WINDOW_NOZOMI}</strong> ({SMART_NOZOMI} ใน smartEX ของ JR) และขบวนที่เร็วที่สุดใช้เวลา 2 ชั่วโมง 21 นาที ตั๋วทางการที่ถูกที่สุดคือ EX Hayatoku 7 ใน smartEX: ฮิคาริและโคดามะที่จองล่วงหน้า 7 วันขึ้นไปราคา <strong>{HAYATOKU7}</strong> (โนโซมิใช้ EX Hayatoku 21 ราคา {HAYATOKU21}) ที่นั่งแบบไม่จองทุกขบวนราคา {NON_RESERVED} JR Pass ใช้กับฮิคาริได้ แต่ใช้กับโนโซมิไม่ได้ถ้าไม่ซื้อตั๋ว {NOZOMI_TICKET} ดังนั้นถ้าไปกลับรอบเดียว ซื้อตั๋วเที่ยวเดียวจะถูกกว่า
           </p>
         </section>
 
@@ -453,12 +468,12 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
                 <p className={styles.verdictStatValue}>{WINDOW_NOZOMI} หรือ {SMART_NOZOMI} ใน smartEX</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>เวลาเร็วที่สุด</p>
-                <p className={styles.verdictStatValue}>2 ชม. 21 นาที ไม่ต้องเปลี่ยนขบวน</p>
+                <p className={styles.verdictStatLabel}>เวลาเดินทางโนโซมิ</p>
+                <p className={styles.verdictStatValue}>ปกติ 2 ชม. 27 นาที เร็วสุด 2 ชม. 21 นาที</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>ที่นั่งถูกที่สุด</p>
-                <p className={styles.verdictStatValue}>ที่นั่งแบบไม่จอง {NON_RESERVED}</p>
+                <p className={styles.verdictStatValue}>จองล่วงหน้า 7 วัน {HAYATOKU7} ไม่จอง {NON_RESERVED}</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>ใช้ JR Pass กับโนโซมิ</p>
@@ -478,9 +493,9 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <KlookTripPrep
           headingLevel={3}
-          label="จองพร้อมตั๋วรถไฟ"
-          heading="สิ่งที่ควรจองในโอซาก้าพร้อมที่นั่งรถไฟ"
-          intro="โนโซมิสิ้นสุดที่ชินโอซาก้า ที่พัก พาสในเมือง และตั๋วสวนสนุก เป็นส่วนของทริปเดียวกันที่ตัดสินใจได้ง่ายที่สุดตอนที่หน้าจองตั๋วรถไฟยังเปิดอยู่"
+          label="จองในวันเดียวกัน"
+          heading="สิ่งที่ควรจองในวันเดียวกับที่จองที่นั่ง"
+          intro="โนโซมิสิ้นสุดที่ชินโอซาก้า ที่พักย่านอุเมดะ พาสในเมือง กระเป๋าที่ส่งล่วงหน้า และอินเทอร์เน็ตมือถือสำหรับตั๋ว QR เป็นส่วนของทริปเดียวกันที่ตัดสินใจได้ง่ายที่สุดตอนที่หน้าจองตั๋วรถไฟยังเปิดอยู่"
           items={topPrep}
         />
 
@@ -492,7 +507,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>ชินคันเซ็นโตเกียวไปโอซาก้าราคาเท่าไร?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            โนโซมิที่นั่งแบบจองเที่ยวเดียว {WINDOW_NOZOMI} หรือ {SMART_NOZOMI} ใน smartEX สำหรับผู้ใหญ่ 1 คนในช่วงปกติ ที่นั่งแบบไม่จองราคา {NON_RESERVED} ทั้ง 3 ขบวนและไม่เปลี่ยนตามฤดูกาล ส่วนที่นั่งแบบจองแพงขึ้น ¥200 ในช่วงไฮซีซัน ¥400 ในช่วงไฮซีซันสูงสุด และถูกลง ¥200 ในช่วงโลว์ซีซัน
+            โนโซมิที่นั่งแบบจองเที่ยวเดียว {WINDOW_NOZOMI} หรือ {SMART_NOZOMI} ใน smartEX สำหรับผู้ใหญ่ 1 คนในช่วงปกติ และถ้าจองล่วงหน้าใน smartEX ราคาถูกที่สุดคือ {HAYATOKU7} ที่นั่งแบบไม่จองราคา {NON_RESERVED} ทั้ง 3 ขบวนและไม่เปลี่ยนตามฤดูกาล ส่วนที่นั่งแบบจองทั่วไปแพงขึ้น ¥200 ในช่วงไฮซีซัน ¥400 ในช่วงไฮซีซันสูงสุด และถูกลง ¥200 ในช่วงโลว์ซีซัน ส่วน EX Hayatoku ราคาเท่ากันทุกวันที่เปิดขาย
           </p>
           <Table
             head={["ขบวน", "โตเกียว → ชินโอซาก้า", "ที่นั่งแบบไม่จอง", "ที่นั่งแบบจอง (สถานี / smartEX)", "กรีนคาร์", "ใช้ JR Pass ได้ไหม"]}
@@ -501,14 +516,17 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <LastChecked
             date={OWN_ISO}
             sources={[
+              { label: "ชินคันเซ็นสายโทไกโดของ JR Central", href: "https://global.jr-central.co.jp/en/" },
               { label: "ประกาศของ JR Central และ JR West 16 ต.ค. 2026 (ราคาที่สถานี)", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
               { label: "ราคาที่นั่งแบบจอง smartEX (PDF)", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
               { label: "บริการ smartEX", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "EX Hayatoku 7", href: "https://smart-ex.jp/en/product/hayatoku7/" },
+              { label: "EX Hayatoku 21", href: "https://smart-ex.jp/en/product/hayatoku21/" },
               { label: "ข้อมูลการเดินรถของ JR Central", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            เวลาเดินทางคือขบวนที่เร็วที่สุดและช้าที่สุดจากโตเกียวถึงชินโอซาก้าในวันที่ 21 พ.ย. 2026 จากข้อมูลตารางเดินรถของ JR Central ราคาที่สถานีของฮิคาริและกรีนคาร์คำนวณจากตารางค่าธรรมเนียมในประกาศของ JR Central และแต่ละรายการแพงกว่าราคา smartEX ¥200 หน้านี้ไม่ได้ใส่ราคาของ Klook เพราะราคาเปลี่ยนตามวันที่
+            เวลาเดินทางคือขบวนที่เร็วที่สุดและช้าที่สุดจากโตเกียวถึงชินโอซาก้าในวันที่ 30 พ.ย. 2026 จากข้อมูลตารางเดินรถของ JR Central ราคาที่สถานีของฮิคาริและกรีนคาร์คำนวณจากตารางค่าธรรมเนียมในประกาศของ JR Central และแต่ละรายการแพงกว่าราคา smartEX ¥200 EX Hayatoku มีที่นั่งจำนวนจำกัดในแต่ละขบวน เปิดขาย 1 เดือนล่วงหน้า และไม่ขายในวันที่ยกเว้นช่วงคนแน่น (โกลเดนวีก โอบ้ง และช่วงปีใหม่) หน้านี้ไม่ได้ใส่ราคาของ Klook เพราะราคาเปลี่ยนตามวันที่
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -529,7 +547,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>เวลา</span>
           <h2 className={styles.sectionTitle}>ชินคันเซ็นโตเกียวไปโอซาก้าใช้เวลากี่ชั่วโมง?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            โนโซมิขบวนที่เร็วที่สุด 2 ชั่วโมง 21 นาที ขบวนปกติ 2 ชั่วโมง 27 นาที ไม่ต้องเปลี่ยนขบวน ฮิคาริใช้เวลา 2 ชม. 48 นาที ถึง 3 ชม. 6 นาที และโคดามะ 3 ชม. 42 นาที ถึง 3 ชม. 54 นาที เพราะจอดหลายสถานีกว่า โนโซมิที่ไปชินโอซาก้าออกจากโตเกียวตั้งแต่ 06:00 ถึง 21:24 น.
+            โนโซมิขบวนปกติ 2 ชั่วโมง 27 นาที ขบวนที่เร็วที่สุด 2 ชั่วโมง 21 นาที ไม่ต้องเปลี่ยนขบวน ฮิคาริใช้เวลา 2 ชม. 48 นาที ถึง 3 ชม. 6 นาที และโคดามะ 3 ชม. 42 นาที ถึง 3 ชม. 54 นาที เพราะจอดหลายสถานีกว่า โนโซมิที่ไปชินโอซาก้าออกจากโตเกียวตั้งแต่ 06:00 ถึง 21:24 น.
           </p>
           <Table
             head={["รายการ", "ตัวเลข", "หมายความว่า", "แหล่งข้อมูล"]}
@@ -538,18 +556,18 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <LastChecked
             date={OWN_ISO}
             sources={[
-              { label: "ข้อมูลการเดินรถของ JR Central (ตารางวันที่ 21 พ.ย. 2026)", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
+              { label: "ข้อมูลการเดินรถของ JR Central (ตารางวันที่ 30 พ.ย. 2026)", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
               { label: "ชินคันเซ็นสายโทไกโดของ JR Central", href: "https://global.jr-central.co.jp/en/" },
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            จำนวนขบวนเป็นข้อมูลของวันเสาร์ 1 วัน ตารางวันธรรมดาและวันหยุดต่างกัน ฝั่งที่เห็นภูเขาไฟฟูจิ กฎสัมภาระ และภาพรวมของระบบอยู่ใน <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>ไกด์ชินคันเซ็นสำหรับมือใหม่ (ภาษาอังกฤษ)</Link>
+            จำนวนขบวนเป็นข้อมูลของวันจันทร์ 1 วัน ข้อมูลชุดเดียวกันแสดงว่าวันเสาร์ที่ 21 พ.ย. 2026 มีโนโซมิ 160 ขบวน วันเสาร์อาทิตย์และวันหยุดจึงมีขบวนมากกว่า กฎสัมภาระและภาพรวมของระบบอยู่ใน <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>ไกด์ชินคันเซ็นสำหรับมือใหม่ (ภาษาอังกฤษ)</Link>
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>JR Pass</span>
-          <h2 className={styles.sectionTitle}>ไปแค่โตเกียว–โอซาก้า JR Pass คุ้มไหม?</h2>
+          <h2 className={styles.sectionTitle}>JR Pass คุ้มไหมสำหรับเดินทางโตเกียวไปโอซาก้า?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ไม่คุ้มค่าสำหรับไปกลับรอบเดียว: โนโซมิที่นั่งแบบจองใน smartEX 2 ใบราคา ¥29,040 ส่วนพาส 7 วันที่ถูกที่สุดราคา {JR_PASS_ONLINE} พาสใช้กับฮิคาริและโคดามะได้ แต่นั่งโนโซมิทุกเที่ยวต้องซื้อตั๋ว {NOZOMI_TICKET} แยก ซึ่งขายเฉพาะที่สถานี JR ในญี่ปุ่น ตั้งแต่ 1 เดือนก่อนวันเดินทาง
           </p>
@@ -578,22 +596,27 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>ทางเลือกที่ถูกกว่า</span>
-          <h2 className={styles.sectionTitle}>มีวิธีเดินทางจากโตเกียวไปโอซาก้าที่ถูกกว่านี้ไหม?</h2>
+          <span className={styles.sectionLabel}>ชินคันเซ็น vs เครื่องบิน vs รถบัสกลางคืน</span>
+          <h2 className={styles.sectionTitle}>จากโตเกียวไปโอซาก้า ชินคันเซ็น เครื่องบิน หรือรถบัสกลางคืน แบบไหนดีกว่า?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            สำหรับชินคันเซ็น ที่นั่งแบบไม่จองราคา {NON_RESERVED} เป็นค่าโดยสารปกติที่ถูกที่สุด และ smartEX ลด ¥200 ทุกที่นั่งแบบจอง ถ้าต้องการถูกกว่านั้น รถบัสทางด่วนกลางคืนเป็นทางเลือกราคาประหยัด ใช้เวลาประมาณ 8 ถึง 9 ชั่วโมง
+            สำหรับทริปส่วนใหญ่คือชินคันเซ็น: จากสถานีโตเกียวถึงชินโอซาก้า 2 ชั่วโมง 27 นาที และไม่ต้องเดินทางไปสนามบินทั้งสองฝั่ง วิธีที่ถูกที่สุดคือรถบัสกลางคืนของ JR เริ่ม ¥3,300 ใช้เวลาประมาณ 8 ชั่วโมง 30 นาที ส่วนเครื่องบินต้องบวกการเดินทางไปฮาเนดะและจากอิตามิหรือคันไซทั้งสองฝั่ง
           </p>
           <Table
-            head={["ทางเลือก", "เวลา", "ค่าใช้จ่าย", "ความเห็น", "แหล่งข้อมูลและวันที่ตรวจสอบ"]}
-            rows={altRows.map((r) => [r.option, r.time, r.cost, r.verdict, r.source])}
+            head={["ทางเลือก", "เวลา", "ค่าใช้จ่าย (ผู้ใหญ่ 1 คน เที่ยวเดียว)", "จากใจกลางเมืองถึงใจกลางเมือง", "แหล่งข้อมูลและวันที่ตรวจสอบ"]}
+            rows={altRows.map((r) => [r.option, r.time, r.cost, r.centre, r.source])}
           />
           <LastChecked
             date={OWN_ISO}
             sources={[
-              { label: "ราคาที่นั่งแบบไม่จอง smartEX (PDF)", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf" },
               { label: "บริการ smartEX", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "ค่าโดยสารโตเกียว ⇔ โอซาก้าของ West JR Bus", href: "https://timetable.nishinihonjrbus.co.jp/faretable/1-2-N.html" },
+              { label: "ตารางเวลารถบัส Dream ของ JR Bus Kanto (PDF)", href: "https://www.jrbuskanto.co.jp/wp-content/uploads/e9_1.pdf" },
+              { label: "เที่ยวบินโตเกียว → โอซาก้าของ ANA", href: "https://www.ana.co.jp/en-jp/flights-from-tokyo-to-osaka" },
             ]}
           />
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ค่าโดยสารรถบัสกำหนดตามวันที่โดยบริษัทผู้ให้บริการ เวลารถบัสคือเที่ยวที่เร็วที่สุดจากสถานีโตเกียว → สถานีโอซาก้าในตารางเวลาของ JR Bus Kanto ราคาของ ANA เป็นค่าโดยสารไปกลับที่หน้าเว็บแสดงว่าพบภายใน 48 ชั่วโมงที่ผ่านมา ไม่ใช่ราคาที่รับประกัน
+          </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             จะแวะเกียวโตระหว่างทางไหม? <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>โตเกียวไปเกียวโต (ภาษาอังกฤษ)</Link> เทียบรถบัสกับรถไฟสำหรับช่วงนั้น และ <Link href="/th/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>ไกด์ชินคันเซ็น เกียวโต โตเกียว</Link> อธิบายขากลับ สำหรับเส้นทางอื่น ตาราง <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>วิธีซื้อตั๋วชินคันเซ็น (ภาษาอังกฤษ)</Link> เทียบ smartEX สถานี Klook และ JR Pass พร้อมกฎที่นั่งสำหรับสัมภาระขนาดใหญ่
           </p>
@@ -610,19 +633,21 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>ตั๋ว</span>
           <h2 className={styles.sectionTitle}>จองตั๋วชินคันเซ็นโตเกียวไปโอซาก้าอย่างไร?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ใช้ smartEX ถ้าต้องการราคาที่นั่งแบบจองที่ต่ำที่สุดและเปลี่ยนได้ฟรี ใช้ Klook ถ้าอยากเลือกขบวนและประเภทที่นั่งพร้อมจองส่วนอื่นของทริปในการชำระเงินครั้งเดียว ซื้อที่สถานีถ้าอยู่ในญี่ปุ่นแล้วและเดินทางวันนั้น และใช้ JR Pass เฉพาะเมื่อสัปดาห์เดียวกันไปไกลกว่าโอซาก้ามาก
+            ใช้ smartEX ถ้าต้องการราคาที่นั่งแบบจองที่ต่ำที่สุด เปลี่ยนได้ฟรี และตั๋ว QR ที่ไม่ต้องไปรับ ซื้อที่สถานีถ้าอยู่ในญี่ปุ่นแล้วและเดินทางวันนั้น และใช้ Klook ถ้าอยากชำระเงินพร้อมการจองอื่นของทริปในครั้งเดียว smartEX เปิดขายตั้งแต่ 5:30 น. 1 ปีก่อนวันเดินทาง จนถึง 4 นาทีก่อนรถออก และที่นั่งจะยืนยันหลัง 8:00 น. 1 เดือนล่วงหน้า
           </p>
           <Table
-            head={["ช่องทาง", "ราคา", "จองได้เมื่อไร", "การเปลี่ยนและคืนเงิน"]}
-            rows={bookingRows.map((r) => [r.route, r.price, r.when, r.cancel])}
+            head={["ช่องทาง", "ราคา", "ตั๋วและการรับตั๋ว", "การเปลี่ยนและคืนเงิน", "ที่นั่งสำหรับสัมภาระขนาดใหญ่"]}
+            rows={bookingRows.map((r) => [r.route, r.price, r.ticket, r.cancel, r.bag])}
           />
           <LastChecked
             date={OWN_ISO}
             sources={[
               { label: "บริการ smartEX", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "สัมภาระขนาดใหญ่ใน smartEX", href: "https://smart-ex.jp/en/entraining/oversized-baggage/" },
+              { label: "สัมภาระขนาดใหญ่ของ JR Central", href: "https://global.jr-central.co.jp/en/info/oversized-baggage/" },
               { label: "ประกาศของ JR Central และ JR West (ราคาที่สถานี)", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
               { label: "ตั๋ว NOZOMI/MIZUHO ใน japanrailpass.net", href: "https://japanrailpass.net/en/use/special-ticket/" },
-              { label: "เงื่อนไขของ Klook แสดงตอนชำระเงิน" },
+              { label: "หน้าเส้นทางรถไฟโตเกียว → โอซาก้าของ Klook (เงื่อนไขแสดงตอนชำระเงิน)" },
             ]}
           />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -635,7 +660,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ชินคันเซ็นโตเกียวไปโอซาก้าต้องจองล่วงหน้าไหม?
           </h3>
           <p className={styles.bodyText}>
-            วันปกติไม่ต้อง แต่ต้องจองในวันต่อไปนี้: โนโซมิเป็นที่นั่งแบบจองทุกตู้ จึงไม่มีตั๋วโนโซมิที่นั่งแบบไม่จองสำหรับซื้อวันเดินทาง และที่นั่งในขบวนช่วงเช้าจะถูกจองเต็มก่อน ฮิคาริและโคดามะยังมีตู้ที่นั่งแบบไม่จอง แต่ JR เตือนว่าอาจแออัดมาก ตรวจสอบจากเว็บไซต์ JR Central เมื่อ {OWN}
+            วันปกติไม่ต้อง แต่ต้องจองในวันต่อไปนี้: โนโซมิเป็นที่นั่งแบบจองทุกตู้ จึงไม่มีตั๋วโนโซมิที่นั่งแบบไม่จองสำหรับซื้อวันเดินทาง และที่นั่งในขบวนช่วงเช้าจะถูกจองเต็มก่อน ฮิคาริและโคดามะยังมีตู้ที่นั่งแบบไม่จอง แต่ JR เตือนว่าอาจแออัดมาก ตรวจสอบจากเว็บไซต์ JR Central เมื่อ {EARLIER}
           </p>
           <ul className={styles.pickList}>
             {nozomiAllReservedPeriods.map((period) => (
@@ -656,12 +681,13 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
               ส่งกระเป๋าโตเกียว → โอซาก้าภายในวันเดียว →
             </KlookLink>
           </div>
+        </section>
 
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
-            นั่งฝั่งไหนจึงเห็นภูเขาไฟฟูจิจากโตเกียวไปโอซาก้า?
-          </h3>
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ที่นั่งชมภูเขาไฟฟูจิ</span>
+          <h2 className={styles.sectionTitle}>นั่งฝั่งไหนจึงเห็นภูเขาไฟฟูจิจากโตเกียวไปโอซาก้า?</h2>
           <p className={styles.bodyText}>
-            ฝั่งขวาเมื่อเดินทางไปทางตะวันตก: <strong>ที่นั่ง E</strong> ในตู้ธรรมดา หรือ <strong>ที่นั่ง D</strong> ในกรีนคาร์ ซึ่งเป็นที่นั่งที่คู่มือของ JR Central ระบุไว้ เลือกได้จากผังที่นั่งใน smartEX หรือขอที่ห้องจำหน่ายตั๋ว การมองเห็นขึ้นอยู่กับสภาพอากาศ และ JR Central ระบุว่าอาจมองไม่เห็นภูเขา ตรวจสอบจาก <a href="https://global.jr-central.co.jp/en/goldenroute/shinkansen/" target="_blank" rel="noopener noreferrer">Shinkansen Perfect Guide ของ JR Central</a> เมื่อ {OWN}
+            ฝั่งขวาเมื่อเดินทางไปทางตะวันตก: <strong>ที่นั่ง E</strong> ในตู้ธรรมดา หรือ <strong>ที่นั่ง D</strong> ในกรีนคาร์ ซึ่งเป็นที่นั่งที่คู่มือของ JR Central ระบุไว้ เลือกได้จากผังที่นั่งใน smartEX หรือขอที่ห้องจำหน่ายตั๋ว การมองเห็นขึ้นอยู่กับสภาพอากาศ และ JR Central ระบุว่าอาจมองไม่เห็นภูเขา ตรวจสอบจาก <a href="https://global.jr-central.co.jp/en/goldenroute/shinkansen/" target="_blank" rel="noopener noreferrer">Shinkansen Perfect Guide ของ JR Central</a> เมื่อ {EARLIER}
           </p>
         </section>
 
@@ -669,7 +695,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>การปรับราคา</span>
           <h2 className={styles.sectionTitle}>ราคาชินคันเซ็นโตเกียวไปโอซาก้าจะขึ้นไหม?</h2>
           <p className={styles.bodyText}>
-            ขึ้น ตั้งแต่ปี 2027 JR Central และ JR West ประกาศเมื่อ 16 ตุลาคม 2026 ว่าโนโซมิที่นั่งแบบจองจะขึ้นราคาสำหรับ<strong>ตั๋วที่ซื้อตั้งแต่ 1 กรกฎาคม 2027</strong> ทำให้โตเกียว–ชินโอซาก้าเปลี่ยนจาก {WINDOW_NOZOMI} เป็น <strong>¥15,420</strong> กรีนคาร์เปลี่ยนจาก ¥19,590 เป็น <strong>¥23,290</strong> สำหรับการเดินทางตั้งแต่ 15 ธันวาคม 2027 ค่าที่นั่งแบบไม่จองไม่เปลี่ยน และทริปที่จองก่อนวันดังกล่าวไม่ได้รับผลกระทบ ประกาศนี้ระบุเฉพาะราคาที่สถานี ไม่มีราคา smartEX ตรวจสอบเมื่อ {OWN}
+            ขึ้น ตั้งแต่ปี 2027 JR Central และ JR West ประกาศเมื่อ 16 ตุลาคม 2026 ว่าโนโซมิที่นั่งแบบจองจะขึ้นราคาสำหรับ<strong>ตั๋วที่ซื้อตั้งแต่ 1 กรกฎาคม 2027</strong> ทำให้โตเกียว–ชินโอซาก้าเปลี่ยนจาก {WINDOW_NOZOMI} เป็น <strong>¥15,420</strong> กรีนคาร์เปลี่ยนจาก ¥19,590 เป็น <strong>¥23,290</strong> สำหรับการเดินทางตั้งแต่ 15 ธันวาคม 2027 ค่าที่นั่งแบบไม่จองไม่เปลี่ยน และทริปที่จองก่อนวันดังกล่าวไม่ได้รับผลกระทบ ประกาศนี้ระบุเฉพาะราคาที่สถานี ไม่มีราคา smartEX ตรวจสอบเมื่อ {EARLIER}
           </p>
         </section>
 

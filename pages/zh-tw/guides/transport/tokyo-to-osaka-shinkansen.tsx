@@ -26,11 +26,11 @@ import {
   klookEsim,
   luggageDeliveryCards,
   osakaAmazingPass,
-  osakaArrivalShinkansenPrep,
   shinkansenTokyoOsaka,
   tokyoOsakaArrivalPrep,
   tokyoOsakaArrivalStayAreas,
   tokyoOsakaFareTablePrep,
+  tokyoOsakaSameDayPrep,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -44,17 +44,21 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // order. Every fare, time, date and source is the English page's; nothing is added.
 // Title term: 東京到大阪新幹線 — the route as Taiwan / Hong Kong results write it (ekitan.com/zh-tw
 // "大阪至東京新幹線票價及訂票方式" and its Tokyo → Osaka counterpart, japan-bullettrain.com/zh-tw).
+// 2026-11-30 (task jtk-20261130-R05): re-synced with the English page — lead "希望號 2 小時 27 分,
+// ¥14,720", EX Hayatoku row (¥12,490 / ¥12,980), booking table with ticket / change / oversized-bag
+// columns, shinkansen vs night bus vs flight table, Mt Fuji as its own H2, same-day block under the
+// first Klook button. Sources and dates are the English page's.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen";
 const TITLE = "東京到大阪新幹線 2026：票價、車程時間與購票方式";
 const H1 = "東京到大阪新幹線 2026：票價、車程時間與購票方式";
 const DESC =
-  "東京到大阪新幹線票價：希望號指定席 ¥14,720、自由席 ¥13,870，最快 2 小時 21 分。smartEX、Klook、JR Pass 比較。";
+  "東京到大阪新幹線希望號約 2 小時 27 分，指定席 ¥14,720、自由席 ¥13,870，早鳥票 ¥12,490 起。購票方式與 JR Pass 比較。";
 
-const OWN_ISO = "2026-11-21";
+const OWN_ISO = "2026-11-30";
 const OWN = dateLabel(OWN_ISO, LOCALE);
-const EARLIER = dateLabel("2026-11-04", LOCALE);
+const EARLIER = dateLabel("2026-11-21", LOCALE);
 
 const WINDOW_NOZOMI = "¥14,720";
 const WINDOW_HIKARI = "¥14,400";
@@ -64,6 +68,8 @@ const NON_RESERVED = "¥13,870";
 const NOZOMI_TICKET = "¥4,960";
 const JR_PASS_ONLINE = "¥50,000";
 const JR_PASS_ORDER = "¥53,000";
+const HAYATOKU7 = "¥12,490";
+const HAYATOKU21 = "¥12,980";
 
 const SHINKANSEN_URL = klookFor(shinkansenTokyoOsaka.url, LOCALE);
 const JR_PASS_URL = klookFor(jrPassWholeJapan.url, LOCALE);
@@ -76,7 +82,6 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
 /** Only the periods still ahead on the date this page was checked. */
 const nozomiAllReservedPeriods = [
-  "2026 年 11 月 21–23 日",
   "2026 年 12 月 25 日–2027 年 1 月 5 日",
   "2027 年 1 月 9–11 日",
   "2027 年 3 月 20–22 日",
@@ -85,11 +90,19 @@ const nozomiAllReservedPeriods = [
 const fareRows = [
   {
     train: "希望號：最快，建議預訂這一種",
-    time: "最快 2 小時 21 分，一般 2 小時 27 分",
+    time: "一般 2 小時 27 分，最快 2 小時 21 分",
     nonReserved: NON_RESERVED,
     reserved: `${WINDOW_NOZOMI}（smartEX ${SMART_NOZOMI}）`,
     green: "¥19,590（smartEX ¥19,390）",
     pass: `不可，需另購 ${NOZOMI_TICKET} 車票`,
+  },
+  {
+    train: "smartEX 早鳥票：最便宜的座位",
+    time: "與上方相同的列車",
+    nonReserved: "—",
+    reserved: `光號・回聲號 ${HAYATOKU7}（EX 早特 7，7 天前預訂）・希望號 ${HAYATOKU21}（EX 早特 21，21 天前預訂）`,
+    green: "—",
+    pass: "不可（另外購票）",
   },
   {
     train: "光號：JR Pass 可搭的列車",
@@ -112,20 +125,20 @@ const fareRows = [
 const frequencyRows = [
   {
     item: "希望號，東京 → 新大阪",
-    value: "160 班，2 小時 21 分至 2 小時 30 分",
-    detail: "2026 年 11 月 21 日從東京出發、開到新大阪的所有希望號；一般（中位數）車程 2 小時 27 分，不用轉車",
+    value: "103 班，2 小時 21 分至 2 小時 30 分",
+    detail: "2026 年 11 月 30 日（週一）從東京出發、開到新大阪的所有希望號；一般（中位數）車程 2 小時 27 分，不用轉車",
     source: "JR東海時刻表資料",
   },
   {
     item: "希望號首班車與末班車",
     value: "06:00 與 21:24",
-    detail: "2026 年 11 月 21 日的東京出發時間。假日時刻表的末班車時間會變動，請查看您搭乘日期的時刻表",
+    detail: "2026 年 11 月 30 日的東京出發時間。週末與假日時刻表班次較多，末班車時間也會變動，請查看您搭乘日期的時刻表",
     source: "JR東海時刻表資料",
   },
   {
     item: "光號與回聲號",
     value: "28 班與 11 班",
-    detail: "同一天光號 2 小時 48 分至 3 小時 06 分，回聲號 3 小時 42 分至 3 小時 54 分，是 JR Pass 可搭乘的列車",
+    detail: "2026 年 11 月 30 日光號 2 小時 48 分至 3 小時 06 分，回聲號 3 小時 42 分至 3 小時 54 分，是 JR Pass 可搭乘的列車",
     source: "JR東海時刻表資料",
   },
   {
@@ -167,77 +180,74 @@ const passRows = [
 const bookingRows = [
   {
     route: "smartEX（JR 官方網站與 App）：首選",
-    price: `希望號指定席 ${SMART_NOZOMI}，所有指定席便宜 ¥200`,
-    when: "從乘車日 1 年前的 5:30 起，到發車前 4 分鐘。座位在 1 個月前的 8:00 後確定",
-    cancel: "購買後 3 個月內、發車前 4 分鐘前可免費變更，次數不限。退票手續費 ¥320",
-  },
-  {
-    route: "Klook 東京 → 大阪鐵路頁面",
-    price: "結帳時依日期顯示",
-    when: "選擇日期、車次與座位等級：自由席、指定席或綠色車廂",
-    cancel: "依 Klook 自己的規定，付款前會顯示",
+    price: `希望號指定席 ${SMART_NOZOMI}（所有指定席便宜 ¥200），EX 早特 ${HAYATOKU7} 起`,
+    ticket: "不必取票：用手機上的 QR 車票或綁定的 IC 卡直接過閘門",
+    cancel: "購買後 3 個月內、發車前 4 分鐘前可免費變更，次數不限。退票手續費 ¥320。EX 早特 21 不能變更（需退票後重訂）",
+    bag: "可以：訂位時選擇「Seat with oversized baggage area」",
   },
   {
     route: "車站售票機或售票櫃檯",
     price: `車站價格：希望號 ${WINDOW_NOZOMI}，光號指定席 ${WINDOW_HIKARI}`,
-    when: "在東京車站當天購買，或從列車自起站發車前 1 個月的 10:00 起購買指定席",
-    cancel: `請向售票櫃檯洽詢。JR Pass 持有人也是在這裡購買 ${NOZOMI_TICKET} 的希望號車票`,
+    ticket: "在東京車站或 JR 車站當場取得紙本車票",
+    cancel: `在 JR 售票櫃檯辦理。JR Pass 持有人也是在這裡購買 ${NOZOMI_TICKET} 的希望號車票`,
+    bag: "可以：向站務員要求，或在指定席售票機選擇",
+  },
+  {
+    route: "Klook 電子票（東京 → 大阪鐵路頁面）",
+    price: "結帳時依日期顯示",
+    ticket: "以電子郵件寄送 QR Code。Klook 路線頁面說明東京–大阪區段不必取票即可直接上車",
+    cancel: "依 Klook 自己的規定，付款前會顯示",
+    bag: "Klook 路線頁面沒有說明。這種座位請在 smartEX 或車站預訂",
   },
   {
     route: "JR Pass（7 日普通車）",
     price: `線上 ${JR_PASS_ONLINE}，海外旅行社 ${JR_PASS_ORDER}；希望號每次另付 ${NOZOMI_TICKET}`,
-    when: "持周遊卡可免費劃光號與回聲號座位；希望號車票從乘車 1 個月前起在日本的 JR 車站販售",
+    ticket: "周遊卡本身。光號與回聲號的座位可在車站或線上免費劃位",
     cancel: "只有同樣 7 天內還要去廣島、金澤或東北才划算，請參考上方的 JR Pass 表格",
+    bag: "可以：在售票櫃檯或 JAPAN RAIL PASS Reservation 劃位",
   },
 ];
 
 const altRows = [
   {
-    option: "新幹線自由席",
-    time: "依車種 2 小時 21 分至 3 小時 54 分",
-    cost: `${NON_RESERVED}，全年同價`,
-    verdict: "最便宜的新幹線座位。不能選位，沒有超大件行李座位，旺季時希望號沒有自由席車廂。",
-    source: `smart-ex.jp 票價表，${OWN}`,
-  },
-  {
-    option: "smartEX 新幹線指定席",
-    time: "最快 2 小時 21 分",
-    cost: `光號 ${SMART_HIKARI}，希望號 ${SMART_NOZOMI}`,
-    verdict: "每個指定席都比車站價格便宜 ¥200。smartEX 也販售名額有限的早鳥票，價格以 smart-ex.jp 為準。",
+    option: "新幹線（希望號）：市中心之間最快",
+    time: "一般 2 小時 27 分，最快 2 小時 21 分",
+    cost: `指定席 ${WINDOW_NOZOMI}，自由席 ${NON_RESERVED}，7 天前預訂的早鳥票 ${HAYATOKU7} 起（光號・回聲號）`,
+    centre: "東京車站直達新大阪，再搭御堂筋線兩站就到梅田",
     source: `smart-ex.jp 與 JR東海，${OWN}`,
   },
   {
-    option: "夜間高速巴士",
-    time: "約 8 至 9 小時",
-    cost: "依日期、業者與座位而異，請查看商品頁",
-    verdict: "票價最低，能在車上睡的話還能省一晚住宿。不適合帶大行李箱。",
-    source: `kosokubus.com（訂票網站，不是營運業者），${EARLIER}`,
+    option: "JR 夜間高速巴士（Dream 號）",
+    time: "夜間約 8 小時 30 分（東京車站 21:30 → 大阪車站 5:59）",
+    cost: "4 排座 ¥3,300–¥12,500（青春 Eco Dream），3 排座 ¥5,000–¥14,500（Grandream），依日期而異",
+    centre: "東京車站八重洲南口或 Busta 新宿 → 大阪車站 JR 高速巴士總站。可省一晚住宿",
+    source: `西日本 JR 巴士票價表，${OWN}；JR 巴士關東時刻表（2025 年 4 月修訂）`,
   },
   {
     option: "飛機，羽田 → 伊丹或關西",
-    time: "不列出",
-    cost: "依日期與航空公司而異",
-    verdict: "ANA 與 JAL 官方網頁沒有公布飛行時間，因此不列出。比較時請加上兩端往返機場的交通。",
-    source: `ana.co.jp 與 jal.co.jp，${EARLIER}`,
+    time: "ANA 航線頁面沒有公布飛行時間",
+    cost: "ANA 票價頁面顯示來回 ¥18,824 起（2027 年 1 月的日期），依日期而異",
+    centre: "需加上前往羽田的電車、機場報到，以及從伊丹或關西到大阪市區的巴士或電車",
+    source: `ana.co.jp，${OWN}`,
   },
 ];
 
 const faqItems: FaqItem[] = [
   {
     q: "東京到大阪新幹線票價多少？",
-    a: `希望號普通車指定席在車站購買單程 ${WINDOW_NOZOMI}，在 JR 的 smartEX 購買 ${SMART_NOZOMI}。光號與回聲號指定席 ${WINDOW_HIKARI}（smartEX ${SMART_HIKARI}），任何車種的自由席都是 ${NON_RESERVED}。以上是大人 1 位、平常期的價格；指定席在旺季貴 ¥200、最旺季貴 ¥400，離峰期便宜 ¥200。希望號綠色車廂 ¥19,590（smartEX ¥19,390）。於 ${OWN} 在 JR東海與 smartEX 官方網頁查核。`,
+    a: `希望號普通車指定席在車站購買單程 ${WINDOW_NOZOMI}，在 JR 的 smartEX 購買 ${SMART_NOZOMI}。光號與回聲號指定席 ${WINDOW_HIKARI}（smartEX ${SMART_HIKARI}），任何車種的自由席都是 ${NON_RESERVED}。最便宜的官方票價是 smartEX 的 EX 早特 7：7 天前預訂的光號・回聲號 ${HAYATOKU7}（希望號為 EX 早特 21，${HAYATOKU21}）。座位數量有限，旺季排除日不販售。一般指定席以平常期計算，旺季貴 ¥200、最旺季貴 ¥400，離峰期便宜 ¥200。於 ${OWN} 在 smartEX 與 JR東海官方網頁查核。`,
   },
   {
     q: "東京到大阪新幹線要多久？",
-    a: `從東京車站到新大阪，希望號最快 2 小時 21 分，一般 2 小時 27 分，不用轉車。JR東海的時刻表資料顯示，2026 年 11 月 21 日共有 160 班希望號行駛這段路線，首班車 06:00，末班車 21:24。光號需 2 小時 48 分至 3 小時 06 分，每站皆停的回聲號需 3 小時 42 分至 3 小時 54 分。${OWN} 查核。`,
+    a: `從東京車站到新大阪，希望號一般 2 小時 27 分，最快 2 小時 21 分，不用轉車。JR東海的時刻表資料顯示，2026 年 11 月 30 日（週一）共有 103 班希望號行駛這段路線，首班車 06:00，末班車 21:24。光號需 2 小時 48 分至 3 小時 06 分，每站皆停的回聲號需 3 小時 42 分至 3 小時 54 分。${OWN} 查核。`,
   },
   {
     q: "東京到大阪新幹線需要先劃位嗎？",
-    a: `通常不需要，但有些日期需要。平常日每小時最多 18 班，自由席車票（${NON_RESERVED}）就夠用。以下期間希望號全車都是指定席：${nozomiAllReservedPeriods.join("；")}。這些期間光號與回聲號仍有自由席車廂，但 JR 提醒可能非常擁擠。三邊合計 161 至 250 公分的行李（沒有劃超大件行李座位就上車需付 ¥1,000）、有固定的轉乘行程，或想坐看得到富士山的座位時，一定要先劃位。於 ${OWN} 在 JR東海網站查核。`,
+    a: `通常不需要，但有些日期需要。平常日每小時最多 18 班，自由席車票（${NON_RESERVED}）就夠用。以下期間希望號全車都是指定席：${nozomiAllReservedPeriods.join("；")}。這些期間光號與回聲號仍有自由席車廂，但 JR 提醒可能非常擁擠。三邊合計 161 至 250 公分的行李（沒有劃超大件行李座位就上車需付 ¥1,000）、有固定的轉乘行程，或想坐看得到富士山的座位時，一定要先劃位。全車指定席期間於 ${EARLIER}、行李規定於 ${OWN} 在 JR東海網站查核。`,
   },
   {
-    q: "只去東京–大阪，買 JR Pass 划算嗎？",
-    a: `不划算。smartEX 希望號指定席兩張 ¥29,040，7 日普通車周遊卡線上購買 ${JR_PASS_ONLINE}，海外旅行社 ${JR_PASS_ORDER}（2026 年 10 月 1 日起的價格）。而且周遊卡搭希望號每次都要另購 ${NOZOMI_TICKET} 的車票，只在日本的 JR 車站販售。同一週還要去廣島、金澤或東北，才開始划算。於 ${OWN} 在 japanrailpass.net 查核。`,
+    q: "東京到大阪買 JR Pass 划算嗎？",
+    a: `只去東京–大阪的話並不划算。smartEX 希望號指定席兩張 ¥29,040，7 日普通車周遊卡線上購買 ${JR_PASS_ONLINE}，海外旅行社 ${JR_PASS_ORDER}（2026 年 10 月 1 日起的價格）。而且周遊卡搭希望號每次都要另購 ${NOZOMI_TICKET} 的車票，只在日本的 JR 車站販售。同一週還要去廣島、金澤或東北，才開始划算。於 ${OWN} 在 japanrailpass.net 查核。`,
   },
   {
     q: "東京到大阪坐哪一側看得到富士山？",
@@ -246,20 +256,25 @@ const faqItems: FaqItem[] = [
 ];
 
 const topPrep = [
-  withKlookLocale(osakaArrivalShinkansenPrep[0], LOCALE, {
+  withKlookLocale(tokyoOsakaSameDayPrep[0], LOCALE, {
     label: "梅田、大阪車站周邊飯店",
     ctaLabel: "在 Klook 查看大阪車站周邊飯店 →",
-    why: "梅田距新大阪只有御堂筋線兩站，下了月台很快就到飯店。",
+    why: "梅田距新大阪只有御堂筋線兩站，下了月台很快就到飯店。請訂和座位同一天晚上的房間。",
   }),
-  withKlookLocale(osakaArrivalShinkansenPrep[1], LOCALE, {
+  withKlookLocale(tokyoOsakaSameDayPrep[1], LOCALE, {
     label: "大阪周遊卡（1 日／2 日）",
     ctaLabel: "查看大阪周遊卡 →",
     why: "從走出新大阪那一刻起就能搭大阪地鐵與市營巴士，同一天也能用來參觀大阪城與搭乘遊船。",
   }),
-  withKlookLocale(osakaArrivalShinkansenPrep[2], LOCALE, {
-    label: "日本環球影城電子門票",
-    ctaLabel: "查看環球影城門票 →",
-    why: "如果去大阪就是為了環球影城：指定日期的電子門票可掃 QR Code 直接入園，不必在入口排隊買票。",
+  withKlookLocale(tokyoOsakaSameDayPrep[2], LOCALE, {
+    label: "當日行李配送（東京地區飯店 → 大阪地區飯店）",
+    ctaLabel: "查看當日行李配送 →",
+    why: "在東海道新幹線上，三邊合計 161 至 250 公分的行李需要超大件行李座位。從飯店寄出的話，行李箱會在大阪等您。請在商品頁確認兩間飯店都在服務範圍內。",
+  }),
+  withKlookLocale(tokyoOsakaSameDayPrep[3], LOCALE, {
+    label: "Klook 日本 eSIM",
+    ctaLabel: "查看 Klook eSIM →",
+    why: "smartEX 的 QR 車票、座位變更與誤點通知都會傳到手機上，抵達東京車站前就需要行動數據。",
   }),
 ];
 
@@ -439,11 +454,10 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            最快的<strong>東京到大阪新幹線</strong>是希望號，從東京車站到新大阪需 <strong>2 小時 21 分</strong>（一般班次 2 小時
-            27 分），2026 年 11 月 21 日共有 160 班希望號行駛這段路線。希望號指定席在車站購買單程 <strong>{WINDOW_NOZOMI}</strong>，在
-            JR 的 smartEX 購買 {SMART_NOZOMI}；任何車種的自由席都是 <strong>{NON_RESERVED}</strong>。JR Pass 可搭光號（指定席{" "}
-            {WINDOW_HIKARI}，約 3 小時），但搭希望號要另購 {NOZOMI_TICKET} 的車票，所以只來回一趟的話，買兩張單程票比較便宜。票價與車程於{" "}
-            {OWN} 在 JR東海與 smartEX 官方網頁查核。
+            <strong>東京到大阪新幹線</strong>希望號從東京車站到新大阪需 <strong>2 小時 27 分</strong>，指定席單程{" "}
+            <strong>{WINDOW_NOZOMI}</strong>（JR 的 smartEX {SMART_NOZOMI}），最快的班次 2 小時 21 分。最便宜的官方車票是 smartEX 的 EX
+            早特 7：7 天前預訂的光號・回聲號 <strong>{HAYATOKU7}</strong>（希望號為 EX 早特 21，{HAYATOKU21}）。任何車種的自由席都是{" "}
+            {NON_RESERVED}。JR Pass 可搭光號，但搭希望號要另購 {NOZOMI_TICKET} 的車票，所以只來回一趟的話，買單程票比較便宜。
           </p>
         </section>
 
@@ -458,12 +472,12 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
                 <p className={styles.verdictStatValue}>{WINDOW_NOZOMI}，smartEX {SMART_NOZOMI}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>最快車程</p>
-                <p className={styles.verdictStatValue}>2 小時 21 分，不用轉車</p>
+                <p className={styles.verdictStatLabel}>希望號車程</p>
+                <p className={styles.verdictStatValue}>一般 2 小時 27 分，最快 2 小時 21 分</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>最便宜的座位</p>
-                <p className={styles.verdictStatValue}>自由席 {NON_RESERVED}</p>
+                <p className={styles.verdictStatValue}>7 天前預訂 {HAYATOKU7}，自由席 {NON_RESERVED}</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>持 JR Pass 搭希望號</p>
@@ -484,9 +498,9 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
 
         <KlookTripPrep
           headingLevel={3}
-          label="和新幹線一起安排"
-          heading="訂座位時一起安排的大阪行程"
-          intro="希望號的終點是新大阪。住宿、市區周遊卡與樂園門票，趁訂票頁面還開著時一起決定最方便。"
+          label="同一天預訂"
+          heading="和座位同一天訂好的項目"
+          intro="希望號的終點是新大阪。梅田的住宿、市區周遊卡、先寄出的行李箱，以及 QR 車票要用的行動數據，趁訂票頁面還開著時一起決定最方便。"
           items={topPrep}
         />
 
@@ -498,8 +512,8 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>票價</span>
           <h2 className={styles.sectionTitle}>東京到大阪新幹線票價多少？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            希望號指定席單程 {WINDOW_NOZOMI}，smartEX {SMART_NOZOMI}（大人 1 位、平常期）。三種車的自由席都是 {NON_RESERVED}，不隨季節變動；指定席在旺季貴
-            ¥200、最旺季貴 ¥400，離峰期便宜 ¥200。
+            希望號指定席單程 {WINDOW_NOZOMI}，smartEX {SMART_NOZOMI}（大人 1 位、平常期），smartEX 早鳥票最便宜 {HAYATOKU7}。三種車的自由席都是{" "}
+            {NON_RESERVED}，不隨季節變動；一般指定席在旺季貴 ¥200、最旺季貴 ¥400，離峰期便宜 ¥200，EX 早特則在有販售的日子都是同一價格。
           </p>
           <Table
             head={["車種", "東京 → 新大阪", "自由席", "指定席（車站／smartEX）", "綠色車廂", "可用 JR Pass？"]}
@@ -508,15 +522,19 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           <LastChecked
             date={OWN_ISO}
             sources={[
+              { label: "JR東海 東海道新幹線", href: "https://global.jr-central.co.jp/en/" },
               { label: "JR東海與 JR西日本新聞稿，2026 年 10 月 16 日（車站票價）", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
               { label: "smartEX 指定席票價（PDF）", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
               { label: "smartEX 服務說明", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "EX 早特 7", href: "https://smart-ex.jp/en/product/hayatoku7/" },
+              { label: "EX 早特 21", href: "https://smart-ex.jp/en/product/hayatoku21/" },
               { label: "JR東海列車資訊", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            車程是 JR東海時刻表資料中，2026 年 11 月 21 日東京到新大阪最快與最慢的班次。光號與綠色車廂的車站價格是依 JR東海新聞稿的費用表計算，各比
-            smartEX 價格高 ¥200。Klook 的價格依日期變動，因此本頁不列出。
+            車程是 JR東海時刻表資料中，2026 年 11 月 30 日東京到新大阪最快與最慢的班次。光號與綠色車廂的車站價格是依 JR東海新聞稿的費用表計算，各比
+            smartEX 價格高 ¥200。EX 早特每班車的座位數量有限，從 1 個月前開始販售，旺季排除日（黃金週、盂蘭盆節、年末年初）不販售。Klook
+            的價格依日期變動，因此本頁不列出。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -537,7 +555,7 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>車程</span>
           <h2 className={styles.sectionTitle}>東京到大阪新幹線要多久？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            最快的希望號 2 小時 21 分，一般希望號 2 小時 27 分，不用轉車。光號停靠站較多，需 2 小時 48 分至 3 小時 06 分，回聲號需 3 小時 42 分至 3 小時 54
+            一般希望號 2 小時 27 分，最快的希望號 2 小時 21 分，不用轉車。光號停靠站較多，需 2 小時 48 分至 3 小時 06 分，回聲號需 3 小時 42 分至 3 小時 54
             分；開往新大阪的希望號從東京出發的時間為 06:00 至 21:24。
           </p>
           <Table
@@ -547,12 +565,12 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           <LastChecked
             date={OWN_ISO}
             sources={[
-              { label: "JR東海列車資訊（2026 年 11 月 21 日時刻表）", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
+              { label: "JR東海列車資訊（2026 年 11 月 30 日時刻表）", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
               { label: "JR東海 東海道新幹線", href: "https://global.jr-central.co.jp/en/" },
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            班次數為某個星期六的資料，平日與假日時刻表不同。看得到富士山的一側、行李規定與新幹線整體介紹，請見{" "}
+            班次數為某個星期一的資料。同一份資料中，2026 年 11 月 21 日（週六）希望號有 160 班，所以週末與假日班次較多。行李規定與新幹線整體介紹，請見{" "}
             <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>
               新幹線新手指南（英文）
             </Link>
@@ -562,7 +580,7 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>JR Pass</span>
-          <h2 className={styles.sectionTitle}>只去東京–大阪，買 JR Pass 划算嗎？</h2>
+          <h2 className={styles.sectionTitle}>東京到大阪買 JR Pass 划算嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             只來回一趟並不划算：smartEX 希望號指定席兩張 ¥29,040，最便宜的 7 日周遊卡是 {JR_PASS_ONLINE}。周遊卡可搭光號與回聲號，但每次搭希望號都要另購{" "}
             {NOZOMI_TICKET} 的車票，而且只在日本的 JR 車站販售，乘車 1 個月前開始發售。
@@ -600,22 +618,29 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>更便宜的方式</span>
-          <h2 className={styles.sectionTitle}>東京到大阪有更便宜的交通方式嗎？</h2>
+          <span className={styles.sectionLabel}>新幹線 vs 飛機 vs 夜間巴士</span>
+          <h2 className={styles.sectionTitle}>東京到大阪該搭新幹線、飛機還是夜間巴士？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            新幹線之中，{NON_RESERVED} 的自由席是最便宜的一般票價，smartEX 的所有指定席便宜 ¥200。比這更便宜的是夜間高速巴士，約需 8 至 9 小時。
+            大多數行程選新幹線：從東京車站到新大阪 2 小時 27 分，兩端都不必往返機場。最便宜的是 ¥3,300 起、約 8 小時 30 分的 JR
+            夜間巴士；搭飛機則兩端都要加上前往羽田與從伊丹或關西出發的交通。
           </p>
           <Table
-            head={["選項", "時間", "費用", "評估", "資料來源與查核日"]}
-            rows={altRows.map((r) => [r.option, r.time, r.cost, r.verdict, r.source])}
+            head={["選項", "時間", "費用（大人 1 位、單程）", "市中心到市中心", "資料來源與查核日"]}
+            rows={altRows.map((r) => [r.option, r.time, r.cost, r.centre, r.source])}
           />
           <LastChecked
             date={OWN_ISO}
             sources={[
-              { label: "smartEX 自由席票價（PDF）", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf" },
               { label: "smartEX 服務說明", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "西日本 JR 巴士 東京 ⇔ 大阪票價", href: "https://timetable.nishinihonjrbus.co.jp/faretable/1-2-N.html" },
+              { label: "JR 巴士關東 Dream 號時刻表（PDF）", href: "https://www.jrbuskanto.co.jp/wp-content/uploads/e9_1.pdf" },
+              { label: "ANA 東京 → 大阪航班", href: "https://www.ana.co.jp/en-jp/flights-from-tokyo-to-osaka" },
             ]}
           />
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            巴士票價由營運業者依日期訂定。巴士時間是 JR 巴士關東時刻表中東京車站 → 大阪車站最早的班次組合。ANA
+            的金額是頁面上顯示、過去 48 小時內查到的來回票價，並非保證價格。
+          </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             途中想在京都停留嗎？
             <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
@@ -653,20 +678,22 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           <span className={styles.sectionLabel}>購票</span>
           <h2 className={styles.sectionTitle}>東京到大阪新幹線怎麼訂票？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            想要最低的指定席價格與免費變更，用 smartEX；想和其他行程一起結帳、自己選車次與座位等級，用 Klook；已經在日本、當天出發，到車站購買；同一週會去比大阪遠得多的地方，才考慮
-            JR Pass。
+            想要最低的指定席價格、免費變更與不必取票的 QR 車票，用 smartEX；已經在日本、當天出發，到車站購買；想和其他行程一次結帳，用
+            Klook。smartEX 從乘車日 1 年前的 5:30 起販售到發車前 4 分鐘，座位在 1 個月前的 8:00 後確定。
           </p>
           <Table
-            head={["購票管道", "價格", "何時可以購票", "變更與退票"]}
-            rows={bookingRows.map((r) => [r.route, r.price, r.when, r.cancel])}
+            head={["購票管道", "價格", "車票與取票", "變更與退票", "超大件行李座位"]}
+            rows={bookingRows.map((r) => [r.route, r.price, r.ticket, r.cancel, r.bag])}
           />
           <LastChecked
             date={OWN_ISO}
             sources={[
               { label: "smartEX 服務說明", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "smartEX 超大件行李", href: "https://smart-ex.jp/en/entraining/oversized-baggage/" },
+              { label: "JR東海 超大件行李", href: "https://global.jr-central.co.jp/en/info/oversized-baggage/" },
               { label: "JR東海與 JR西日本新聞稿（車站票價）", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
               { label: "japanrailpass.net 希望號與瑞穗號車票", href: "https://japanrailpass.net/en/use/special-ticket/" },
-              { label: "Klook 的規定顯示在結帳頁面" },
+              { label: "Klook 東京 → 大阪鐵路頁面（規定顯示在結帳頁面）" },
             ]}
           />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -680,7 +707,7 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           </h3>
           <p className={styles.bodyText}>
             平常日不需要，但以下日期需要：這些期間希望號全車都是指定席，沒有當天購買的希望號自由席車票，早上的班次最先售罄。光號與回聲號仍有自由席車廂，但 JR
-            提醒可能非常擁擠。於 {OWN} 在 JR東海網站查核。
+            提醒可能非常擁擠。於 {EARLIER} 在 JR東海網站查核。
           </p>
           <ul className={styles.pickList}>
             {nozomiAllReservedPeriods.map((period) => (
@@ -711,12 +738,14 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
             </KlookLink>
           </div>
 
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
-            東京到大阪坐哪一側看得到富士山？
-          </h3>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>富士山座位</span>
+          <h2 className={styles.sectionTitle}>東京到大阪坐哪一側看得到富士山？</h2>
           <p className={styles.bodyText}>
             往西行駛時的右側：普通車選 <strong>E 座</strong>，綠色車廂選 <strong>D 座</strong>，這是 JR東海官方指南指定的座位。可在 smartEX
-            的座位圖上選擇，或在售票櫃檯指定；能否看到要看天氣，JR東海也提醒可能看不到富士山。於 {OWN} 在
+            的座位圖上選擇，或在售票櫃檯指定；能否看到要看天氣，JR東海也提醒可能看不到富士山。於 {EARLIER} 在
             <a href="https://global.jr-central.co.jp/en/goldenroute/shinkansen/" target="_blank" rel="noopener noreferrer">
               JR東海 Shinkansen Perfect Guide
             </a>
@@ -730,7 +759,7 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           <p className={styles.bodyText}>
             會，從 2027 年起。JR東海與 JR西日本於 2026 年 10 月 16 日宣布，<strong>2027 年 7 月 1 日起購買的車票</strong>，希望號指定席價格上調，東京到新大阪從{" "}
             {WINDOW_NOZOMI} 調為 <strong>¥15,420</strong>。綠色車廂自 2027 年 12 月 15 日起搭乘的車票，從 ¥19,590 調為 <strong>¥23,290</strong>。自由席費用不變，在這些日期前購票的行程不受影響。新聞稿只列出車站價格，沒有
-            smartEX 價格。{OWN} 查核。
+            smartEX 價格。{EARLIER} 查核。
           </p>
         </section>
 

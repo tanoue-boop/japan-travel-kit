@@ -10452,6 +10452,32 @@ export const tokyoOsakaFareTablePrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * Directly under the Tokyo → Osaka shinkansen button (task jtk-20261130-R05): the four
+ * things booked the same day as the seat — a room in Umeda, the city pass, the case sent
+ * hotel to hotel, and data for the QR ticket.
+ */
+export const tokyoOsakaSameDayPrep: KlookTripPrepItem[] = [
+  {
+    ...tripPrepProducts.hotelOsakaUmeda,
+    why: "Umeda is two Midosuji Line stops from Shin-Osaka, so the room is a short ride from the platform. Book it for the same night as the seat.",
+  },
+  {
+    ...tripPrepProducts.osakaPass,
+    why: "Osaka Metro and city buses from the moment you leave Shin-Osaka, plus the castle and the river cruises on the same day.",
+  },
+  {
+    label: "Same-day luggage delivery, Tokyo-area hotel → Osaka-area hotel",
+    ctaLabel: "Check same-day luggage delivery →",
+    url: kantoKansaiLuggageDelivery.url,
+    why: "Bags of 161 to 250 cm need an oversized-baggage seat on the Tokaido Shinkansen. Sent from the hotel instead, the case meets you in Osaka. Check that both hotels are covered on the listing.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "A smartEX QR ticket, a seat change and any delay notice all arrive on your phone, so it needs data before you reach Tokyo Station.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Okinawa 3 day itinerary, added 14 Nov 2026 (task-jtk-20261114-01).
 //

@@ -505,7 +505,9 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/tokyo-5-day-itinerary" style={linkStyle}>Tokyo 5-day itinerary</Link>;
             if you have nine, our{" "}
             <Link href="/guides/attractions/japan-first-time-itinerary" style={linkStyle}>first-time Japan itinerary</Link>{" "}
-            adds Osaka and two day trips.
+            adds Osaka and two day trips. Ending in Osaka instead of Kyoto? The{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>Tokyo to Osaka Shinkansen</Link>{" "}
+            guide has the Nozomi, Hikari and Kodama fares, the early-booking prices and the Mt Fuji seat.
           </p>
         </section>
 

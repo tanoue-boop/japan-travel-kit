@@ -399,8 +399,9 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
             Adult, one way, regular season. Source: {SMARTEX_SOURCE}.
           </p>
           <p className={styles.bodyText}>
-            Tickets from a station window cost a little more. On Tokyo–Shin-Osaka, JR gives ¥14,720 for a
-            reserved Nozomi seat against ¥14,520 on smartEX, so allow about ¥200 extra for Kyoto. JR does not
+            Tickets from a station window cost a little more. On the{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka Shinkansen</Link>, JR gives
+            ¥14,720 for a reserved Nozomi seat against ¥14,520 on smartEX, so allow about ¥200 extra for Kyoto. JR does not
             publish a Tokyo–Kyoto window fare in a readable table, so none is printed here.
           </p>
           <p className={styles.bodyText}>

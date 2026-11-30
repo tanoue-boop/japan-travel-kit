@@ -406,7 +406,8 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
             site or app (English, credit card, QR-ticket boarding, from one year ahead to 4 minutes before
             departure), at a JR ticket office or machine at the station, or on <strong>Klook</strong> before you
             fly. On smartEX a reserved Nozomi seat from Tokyo costs <strong>¥13,970 to Kyoto</strong> (about 2h 15m),{" "}
-            <strong>¥14,520 to Shin-Osaka</strong> (2h 21m) and <strong>¥19,560 to Hiroshima</strong> (3h 47m on
+            <strong>¥14,520 to Shin-Osaka</strong> (2h 21m at the fastest on the{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka Shinkansen</Link>) and <strong>¥19,560 to Hiroshima</strong> (3h 47m on
             the fastest{" "}
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima bullet train</Link>, JR
             Central timetable, 27 Nov 2026). The

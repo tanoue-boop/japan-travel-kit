@@ -20,7 +20,7 @@ import {
   osakaAmazingPass,
   shinkansenTokyoOsaka,
   tokyoOsakaArrivalPrep,
-  osakaArrivalShinkansenPrep,
+  tokyoOsakaSameDayPrep,
   tokyoOsakaArrivalStayAreas,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
@@ -79,10 +79,34 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *    oversized-baggage seat, ¥1,000 without one; Mt Fuji seat E (Ordinary) / D (Green),
  *    from JR Central's guides through the global.jr-central.co.jp search index.
  * Klook's "2h 14m" and "345 direct trains" figures are gone: JR's own data contradicts them.
+ *
+ * 30 Nov 2026 (task-jtk-20261130-R05): lead now opens "The Nozomi takes 2h 27m and costs
+ * ¥14,720 reserved"; booking table with ticket/pickup, changes and oversized-bag columns;
+ * shinkansen vs night bus vs flight table; same-day block under the Klook button. Re-read
+ * that day:
+ *  - smartEX reserved / green / non_reserved PDFs ("As of April 1, 2025"): unchanged
+ *    (¥14,520 / ¥19,390 Nozomi, ¥14,200 / ¥19,070 Hikari-Kodama, ¥13,870 non-reserved);
+ *  - smart-ex.jp/en/product/hayatoku21/ and hayatoku7/ price PDFs (from 13 Mar / 27 Feb
+ *    2026): Tokyo–Shin-Osaka EX Hayatoku 21 (Nozomi) ¥12,980, EX Hayatoku 7 (Hikari or
+ *    Kodama) ¥12,490; limited seats, not on busy-period exclusion days. EX Hayatoku 1 has
+ *    no Tokyo–Shin-Osaka section;
+ *  - traininfo.jr-central.co.jp JSON for Mon 30 Nov 2026: 103 Nozomi Tokyo → Shin-Osaka,
+ *    141–150 min (median 147), 06:00–21:24; 28 Hikari 168–186 min; 11 Kodama 222–234 min;
+ *  - japanrailpass.net price and special-ticket pages: unchanged (¥50,000 / ¥53,000, ¥4,960);
+ *  - smart-ex.jp/en/entraining/oversized-baggage/ and global.jr-central.co.jp oversized
+ *    baggage page: seat reservable on smartEX, ticket office and reserved-seat machines;
+ *  - timetable.nishinihonjrbus.co.jp faretable 1-2-N (current fares): Grand Dream 3-row
+ *    ¥5,000–14,500, Seishun Eco Dream 4-row ¥3,300–12,500, Tokyo/Shinjuku ⇔ Osaka; times
+ *    from JR Bus Kanto's Dream timetable PDF (2025-04 revision): Tokyo Sta 21:30 → Osaka
+ *    Sta 5:59 is the earliest pair (8h29m);
+ *  - ana.co.jp/en-jp/flights-from-tokyo-to-osaka: round trips "from JPY18,824" (Jan 2027
+ *    dates, seen fares). No flight time is published there, so none is printed;
+ *  - Klook's Tokyo → Osaka rail page, through the klook.com search index: QR code by email,
+ *    boards directly on the Tokyo–Osaka route.
  */
 
-const OWN = checkedLabel("2026-11-21");
-const EARLIER = checkedLabel("2026-11-04");
+const OWN = checkedLabel("2026-11-30");
+const EARLIER = checkedLabel("2026-11-21");
 
 const tokyoOsaka = fares.segments.find((s) => s.id === "tokyo-shin-osaka")!;
 const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
@@ -95,10 +119,11 @@ const NON_RESERVED = "¥13,870";
 const NOZOMI_TICKET = "¥4,960";
 const JR_PASS_ONLINE = "¥50,000";
 const JR_PASS_ORDER = "¥53,000";
+const HAYATOKU7 = "¥12,490"; // EX Hayatoku 7, Hikari / Kodama, Tokyo–Shin-Osaka
+const HAYATOKU21 = "¥12,980"; // EX Hayatoku 21, Nozomi, Tokyo–Shin-Osaka
 
 /** Only the periods still ahead on the date this page was checked. */
 const nozomiAllReservedPeriods = [
-  "21 – 23 November 2026",
   "25 December 2026 – 5 January 2027",
   "9 – 11 January 2027",
   "20 – 22 March 2027",
@@ -108,11 +133,19 @@ const nozomiAllReservedPeriods = [
 const fareRows = [
   {
     train: "Nozomi — fastest, the one to book",
-    time: "2h 21m fastest, 2h 27m typical",
+    time: "2h 27m typical, 2h 21m fastest",
     nonReserved: NON_RESERVED,
     reserved: `${WINDOW_NOZOMI} (${SMART_NOZOMI} smartEX)`,
     green: "¥19,590 (¥19,390 smartEX)",
     pass: `No, needs the ${NOZOMI_TICKET} ticket`,
+  },
+  {
+    train: "smartEX early booking — the cheapest seat",
+    time: "Same trains as above",
+    nonReserved: "—",
+    reserved: `${HAYATOKU7} Hikari / Kodama (EX Hayatoku 7, 7+ days ahead) · ${HAYATOKU21} Nozomi (EX Hayatoku 21, 21+ days ahead)`,
+    green: "—",
+    pass: "No (separate ticket)",
   },
   {
     train: "Hikari — the JR Pass train",
@@ -135,20 +168,20 @@ const fareRows = [
 const frequencyRows = [
   {
     item: "Nozomi, Tokyo → Shin-Osaka",
-    value: "160 trains, 2h 21m – 2h 30m",
-    detail: "Every Nozomi from Tokyo that reaches Shin-Osaka on 21 Nov 2026; the typical (median) run is 2h 27m, with no transfer",
+    value: "103 trains, 2h 21m – 2h 30m",
+    detail: "Every Nozomi from Tokyo that reaches Shin-Osaka on Monday 30 Nov 2026; the typical (median) run is 2h 27m, with no transfer",
     source: "JR Central timetable data",
   },
   {
     item: "First and last Nozomi",
     value: "06:00 and 21:24",
-    detail: "Tokyo departures on 21 Nov 2026. Holiday timetables move the last trains, so check your own date",
+    detail: "Tokyo departures on 30 Nov 2026. Weekend and holiday timetables add trains and move the last ones, so check your own date",
     source: "JR Central timetable data",
   },
   {
     item: "Hikari and Kodama",
     value: "28 and 11 trains",
-    detail: "Hikari 2h 48m to 3h 06m, Kodama 3h 42m to 3h 54m on the same date — the trains a JR Pass covers",
+    detail: "Hikari 2h 48m to 3h 06m, Kodama 3h 42m to 3h 54m on 30 Nov 2026 — the trains a JR Pass covers",
     source: "JR Central timetable data",
   },
   {
@@ -192,87 +225,85 @@ const passRows = [
 const bookingRows = [
   {
     route: "smartEX (JR's own site or app) — the default",
-    price: `${SMART_NOZOMI} Nozomi reserved, ¥200 off every reserved seat`,
-    when: "From 5:30 one year before boarding to 4 minutes before departure. Seats are confirmed after 8:00 one month ahead",
-    cancel: "Free changes, as often as you like, to 4 minutes before departure and within 3 months of purchase. Refunds cost ¥320",
-  },
-  {
-    route: "Klook's Tokyo → Osaka rail page",
-    price: "Shown by date at checkout",
-    when: "Pick the date, train and seat class: non-reserved, reserved or Green Car",
-    cancel: "Klook's own terms, shown before you pay",
+    price: `${SMART_NOZOMI} Nozomi reserved (¥200 off every reserved seat); EX Hayatoku from ${HAYATOKU7}`,
+    ticket: "No pickup: a QR ticket on your phone, or a linked IC card, opens the gate",
+    cancel: "Free, as often as you like, to 4 minutes before departure (within 3 months of purchase); refund ¥320. EX Hayatoku 21 cannot be changed, only refunded and rebooked",
+    bag: "Yes: choose \"Seat with oversized baggage area\" when you book",
   },
   {
     route: "Station machine or ticket office",
     price: `Window price: ${WINDOW_NOZOMI} Nozomi, ${WINDOW_HIKARI} Hikari reserved`,
-    when: "On the day at Tokyo Station, or reserved seats from 10:00 one month before the train leaves its first station",
-    cancel: `Ask at the ticket office. Also where a JR Pass holder buys the ${NOZOMI_TICKET} Nozomi ticket`,
+    ticket: "Paper ticket on the spot, at Tokyo Station or any JR station",
+    cancel: `At a JR ticket office. Also where a JR Pass holder buys the ${NOZOMI_TICKET} Nozomi ticket`,
+    bag: "Yes: tell the staff, or pick it on a reserved-seat machine",
+  },
+  {
+    route: "Klook e-ticket (Tokyo → Osaka rail page)",
+    price: "Shown by date at checkout",
+    ticket: "QR code by email; Klook's route page says it boards directly on Tokyo–Osaka with no ticket pickup",
+    cancel: "Klook's own terms, shown before you pay",
+    bag: "Not stated on Klook's route page; book that seat on smartEX or at the station",
   },
   {
     route: "JR Pass (7-day Ordinary)",
     price: `${JR_PASS_ONLINE} online, ${JR_PASS_ORDER} from an overseas agency; Nozomi ${NOZOMI_TICKET} extra per ride`,
-    when: "Hikari and Kodama seats are reserved free with the pass; the Nozomi ticket is sold at JR stations in Japan from one month before boarding",
+    ticket: "The pass itself; Hikari and Kodama seats reserved free at stations or online",
     cancel: "Only pays if the same 7 days add Hiroshima, Kanazawa or Tohoku — see the JR Pass table above",
+    bag: "Yes: ask at the ticket office, or on JAPAN RAIL PASS Reservation",
   },
 ];
 
+/** Shinkansen vs night bus vs flight: the answer row first. */
 const altRows = [
   {
-    option: "Shinkansen, non-reserved",
-    time: "2h 21m to 3h 54m, by train",
-    cost: `${NON_RESERVED}, the same on every day of the year`,
-    verdict: "The cheapest shinkansen seat. No seat choice, no oversized-bag seats, and no Nozomi non-reserved cars in the peak periods.",
-    source: `smart-ex.jp price table, ${OWN}`,
-  },
-  {
-    option: "Shinkansen, reserved on smartEX",
-    time: "2h 21m fastest",
-    cost: `${SMART_HIKARI} Hikari, ${SMART_NOZOMI} Nozomi`,
-    verdict: "¥200 under the window price on every reserved seat. smartEX also sells limited-seat early-booking fares, priced on smart-ex.jp.",
+    option: "Shinkansen (Nozomi) — fastest door to door",
+    time: "2h 27m typical, 2h 21m fastest",
+    cost: `${WINDOW_NOZOMI} reserved, ${NON_RESERVED} non-reserved, from ${HAYATOKU7} booked 7+ days ahead (Hikari / Kodama)`,
+    centre: "Tokyo Station → Shin-Osaka direct, then two Midosuji Line stops to Umeda",
     source: `smart-ex.jp and JR Central, ${OWN}`,
   },
   {
-    option: "Overnight highway bus",
-    time: "About 8 to 9 hours",
-    cost: "Varies by date, operator and seat; check the listing",
-    verdict: "The lowest fares, and it saves a hotel night if you can sleep on a coach. A bad fit with large cases.",
-    source: `kosokubus.com, a booking site rather than an operator, ${EARLIER}`,
+    option: "Overnight JR highway bus (Dream)",
+    time: "About 8h 30m overnight (Tokyo Sta 21:30 → Osaka Sta 5:59)",
+    cost: "¥3,300–¥12,500 4-row (Seishun Eco Dream), ¥5,000–¥14,500 3-row (Grand Dream), by date",
+    centre: "Tokyo Station Yaesu South Exit or Busta Shinjuku → Osaka Station JR Highway Bus Terminal; saves a hotel night",
+    source: `West Japan JR Bus fare table, ${OWN}; JR Bus Kanto timetable (Apr 2025 revision)`,
   },
   {
-    option: "Flight, Haneda to Itami or Kansai",
-    time: "No figure printed",
-    cost: "Varies by date and airline",
-    verdict: "ANA's and JAL's own pages give no published flight time, so none is printed. Add airport transfers at both ends before comparing.",
-    source: `ana.co.jp and jal.co.jp, ${EARLIER}`,
+    option: "Flight, Haneda → Itami or Kansai",
+    time: "Flight time not published on ANA's route page",
+    cost: "Round trips from ¥18,824 seen on ANA's fare page (January 2027 dates); varies by date",
+    centre: "Add the train to Haneda, airport check-in and the bus or train from Itami or Kansai into Osaka",
+    source: `ana.co.jp, ${OWN}`,
   },
 ];
 
 const faqItems = [
   {
-    q: "How much is the shinkansen from Tokyo to Osaka?",
-    a: `${WINDOW_NOZOMI} one way for a reserved Ordinary seat on the Nozomi at the station window, or ${SMART_NOZOMI} on JR's smartEX. The Hikari and Kodama are ${WINDOW_HIKARI} reserved (${SMART_HIKARI} on smartEX), and a non-reserved seat on any of them is ${NON_RESERVED}. Those are one adult in the regular season: reserved seats cost ¥200 more on peak dates, ¥400 more in the top season and ¥200 less off-peak. Green Car is ¥19,590 on the Nozomi (¥19,390 on smartEX). Checked on JR Central's and smartEX's own pages, ${OWN}.`,
+    q: "How much is the Shinkansen from Tokyo to Osaka?",
+    a: `${WINDOW_NOZOMI} one way for a reserved Ordinary seat on the Nozomi at the station window, or ${SMART_NOZOMI} on JR's smartEX. The Hikari and Kodama are ${WINDOW_HIKARI} reserved (${SMART_HIKARI} on smartEX), and a non-reserved seat on any of them is ${NON_RESERVED}. The cheapest official fare is smartEX's EX Hayatoku 7 at ${HAYATOKU7} on a Hikari or Kodama booked at least 7 days ahead (EX Hayatoku 21 on the Nozomi is ${HAYATOKU21}), with limited seats and no sales on busy-period exclusion days. Regular reserved prices are for the regular season: ¥200 more on peak dates, ¥400 more in the top season and ¥200 less off-peak. Checked on smartEX's and JR Central's own pages, ${OWN}.`,
   },
   {
-    q: "How long is the bullet train from Tokyo to Osaka?",
-    a: `2 hours 21 minutes at the fastest and 2 hours 27 minutes on a typical Nozomi from Tokyo Station to Shin-Osaka, with no transfer: 160 Nozomi made the run on 21 Nov 2026 in JR Central's own timetable data, the first at 06:00 and the last at 21:24. The Hikari takes 2h 48m to 3h 06m and the all-stops Kodama 3h 42m to 3h 54m. Checked ${OWN}.`,
+    q: "How long is the Shinkansen from Tokyo to Osaka?",
+    a: `2 hours 27 minutes on a typical Nozomi from Tokyo Station to Shin-Osaka and 2 hours 21 minutes at the fastest, with no transfer: 103 Nozomi made the run on Monday 30 Nov 2026 in JR Central's own timetable data, the first at 06:00 and the last at 21:24. The Hikari takes 2h 48m to 3h 06m and the all-stops Kodama 3h 42m to 3h 54m. Checked ${OWN}.`,
   },
   {
-    q: "Do I need to reserve the shinkansen from Tokyo to Osaka?",
-    a: `Usually no, and on some dates yes. On an ordinary day a non-reserved ticket (${NON_RESERVED}) works because trains run up to 18 an hour. In these periods every Nozomi car is reserved: ${nozomiAllReservedPeriods.join("; ")}. The Hikari and Kodama keep non-reserved cars then, though JR warns they may be overcrowded. Always reserve for a bag of 161 to 250 cm (¥1,000 if you board without an oversized-baggage seat), a fixed connection or the Mt Fuji seat. Checked on JR Central's site, ${OWN}.`,
+    q: "Do I need to reserve the Shinkansen from Tokyo to Osaka?",
+    a: `Usually no, and on some dates yes. On an ordinary day a non-reserved ticket (${NON_RESERVED}) works because trains run up to 18 an hour. In these periods every Nozomi car is reserved: ${nozomiAllReservedPeriods.join("; ")}. The Hikari and Kodama keep non-reserved cars then, though JR warns they may be overcrowded. Always reserve for a bag of 161 to 250 cm (¥1,000 if you board without an oversized-baggage seat), a fixed connection or the Mt Fuji seat. All-reserved periods checked on JR Central's site, ${EARLIER}; baggage rule ${OWN}.`,
   },
   {
-    q: "Is the JR Pass worth it for Tokyo to Osaka only?",
-    a: `No. Two reserved Nozomi seats on smartEX are ¥29,040, against ${JR_PASS_ONLINE} for a 7-day Ordinary pass online or ${JR_PASS_ORDER} from an overseas agency (prices since 1 October 2026). The pass also does not cover the Nozomi without a ${NOZOMI_TICKET} ticket per ride, sold only at JR stations in Japan. It starts to pay when the same week reaches Hiroshima, Kanazawa or Tohoku. Checked on japanrailpass.net, ${OWN}.`,
+    q: "Is the JR Pass worth it for Tokyo to Osaka?",
+    a: `No, not for Tokyo to Osaka alone. Two reserved Nozomi seats on smartEX are ¥29,040, against ${JR_PASS_ONLINE} for a 7-day Ordinary pass online or ${JR_PASS_ORDER} from an overseas agency (prices since 1 October 2026). The pass also does not cover the Nozomi without a ${NOZOMI_TICKET} ticket per ride, sold only at JR stations in Japan. It starts to pay when the same week reaches Hiroshima, Kanazawa or Tohoku. Checked on japanrailpass.net, ${OWN}.`,
   },
   {
-    q: "Which side to sit to see Mt Fuji from Tokyo to Osaka?",
+    q: "Which side to sit on to see Mt Fuji from Tokyo to Osaka?",
     a: "The right-hand side going west: Seat E in an Ordinary car, or Seat D in the Green Car, which are the seats JR Central's own guides name. Non-reserved cars cannot guarantee either, so reserve the seat, and JR Central notes the mountain may not be visible, depending on the weather. Checked on global.jr-central.co.jp, 21 Nov 2026.",
   },
 ];
 
 const TITLE = "Tokyo to Osaka Shinkansen 2026: Price, Time & How to Book";
 const DESCRIPTION =
-  "Shinkansen Tokyo to Osaka price: ¥14,720 reserved Nozomi, ¥13,870 non-reserved. The bullet train takes 2h21m. smartEX, Klook or JR Pass: how to book.";
+  "Tokyo to Osaka Shinkansen: the Nozomi takes 2h27m and costs ¥14,720 reserved, ¥13,870 non-reserved, from ¥12,490 early. How to book, JR Pass, Fuji side.";
 const ROUTE = "/guides/transport/tokyo-to-osaka-shinkansen";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -410,14 +441,13 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
         {/* Lead paragraph: the whole answer, before anything else. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The fastest <strong>Tokyo to Osaka Shinkansen</strong>, the Nozomi, takes{" "}
-            <strong>2 hours 21 minutes</strong> from Tokyo Station to Shin-Osaka (2 hours 27 minutes on a typical
-            one), and 160 Nozomi made the run on 21 November 2026. A reserved Nozomi seat costs{" "}
-            <strong>{WINDOW_NOZOMI}</strong> one way at the station or {SMART_NOZOMI} on JR&apos;s own smartEX,
-            and a non-reserved seat on any train is <strong>{NON_RESERVED}</strong>. A JR Pass covers the Hikari
-            ({WINDOW_HIKARI} reserved, about 3 hours) but not the Nozomi without a {NOZOMI_TICKET} ticket, so
-            for one return trip two single tickets are cheaper. Fares and times checked on JR Central&apos;s and
-            smartEX&apos;s own pages, {OWN}.
+            The <strong>Tokyo to Osaka Shinkansen</strong> Nozomi takes <strong>2 hours 27 minutes</strong>{" "}
+            from Tokyo Station to Shin-Osaka and costs <strong>{WINDOW_NOZOMI}</strong> one way for a reserved
+            seat ({SMART_NOZOMI} on JR&apos;s smartEX), and the fastest run is 2 hours 21 minutes. The cheapest
+            official ticket is smartEX&apos;s EX Hayatoku 7 at <strong>{HAYATOKU7}</strong> on a Hikari or
+            Kodama booked at least 7 days ahead ({HAYATOKU21} for a Nozomi on EX Hayatoku 21), and a
+            non-reserved seat on any train is {NON_RESERVED}. A JR Pass covers the Hikari but not the Nozomi
+            without a {NOZOMI_TICKET} ticket, so for one return trip single tickets are cheaper.
           </p>
         </section>
 
@@ -433,12 +463,12 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>{WINDOW_NOZOMI}, or {SMART_NOZOMI} on smartEX</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Fastest time</p>
-                <p className={styles.verdictStatValue}>2h 21m, no transfer</p>
+                <p className={styles.verdictStatLabel}>Time on the Nozomi</p>
+                <p className={styles.verdictStatValue}>2h 27m typical, 2h 21m fastest</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Cheapest seat</p>
-                <p className={styles.verdictStatValue}>{NON_RESERVED} non-reserved</p>
+                <p className={styles.verdictStatValue}>{HAYATOKU7} booked 7+ days ahead, {NON_RESERVED} non-reserved</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>JR Pass on the Nozomi</p>
@@ -460,10 +490,10 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
 
         <KlookTripPrep
           headingLevel={3}
-          label="Book with the train"
-          heading="What to Book in Osaka With Your Seat"
-          intro="The Nozomi ends at Shin-Osaka. The bed, the city pass and a park date are the parts of the same trip that are easiest to settle while the train is open in the next tab."
-          items={osakaArrivalShinkansenPrep}
+          label="Book the same day"
+          heading="What to Book the Same Day as Your Seat"
+          intro="The Nozomi ends at Shin-Osaka. A room in Umeda, the city pass, the case sent ahead and data for the QR ticket are the parts of the same day that are easiest to settle while the train is open in the next tab."
+          items={tokyoOsakaSameDayPrep}
         />
 
         <BookingEsimCard />
@@ -476,9 +506,10 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>How Much Is the Shinkansen From Tokyo to Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             {WINDOW_NOZOMI} one way for a reserved Nozomi seat, or {SMART_NOZOMI} on smartEX, for one adult in
-            the regular season. Non-reserved is {NON_RESERVED} on all three trains and does not change with the
-            season; reserved seats cost ¥200 more on peak dates, ¥400 more in the top season and ¥200 less
-            off-peak.
+            the regular season, and {HAYATOKU7} at the cheapest with smartEX early booking. Non-reserved is{" "}
+            {NON_RESERVED} on all three trains and does not change with the season; regular reserved seats cost
+            ¥200 more on peak dates, ¥400 more in the top season and ¥200 less off-peak, while EX Hayatoku is the
+            same price on every day it is sold.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -506,19 +537,23 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             </div>
           </div>
           <LastChecked
-            date="2026-11-21"
+            date="2026-11-30"
             sources={[
+              { label: "JR Central Tokaido Shinkansen", href: "https://global.jr-central.co.jp/en/" },
               { label: "JR Central / JR West release, 16 Oct 2026 (window fares)", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
               { label: "smartEX reserved-seat prices (PDF)", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" },
               { label: "smartEX Service", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "EX Hayatoku 7", href: "https://smart-ex.jp/en/product/hayatoku7/" },
+              { label: "EX Hayatoku 21", href: "https://smart-ex.jp/en/product/hayatoku21/" },
               { label: "JR Central train information", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Times are the fastest and slowest runs from Tokyo to Shin-Osaka on 21 Nov 2026 in JR Central&apos;s
+            Times are the fastest and slowest runs from Tokyo to Shin-Osaka on 30 Nov 2026 in JR Central&apos;s
             timetable data. The Hikari and Green window prices are worked from the charge tables in JR
-            Central&apos;s release, and each is ¥200 above its smartEX price. No Klook price appears here,
-            because Klook&apos;s prices change by date.
+            Central&apos;s release, and each is ¥200 above its smartEX price. EX Hayatoku seats are limited on
+            each train, sold from one month ahead, and not sold on busy-period exclusion days (Golden Week, Obon,
+            New Year). No Klook price appears here, because Klook&apos;s prices change by date.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoOsaka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -538,9 +573,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
         {/* Time */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Time</span>
-          <h2 className={styles.sectionTitle}>How Long Is the Bullet Train From Tokyo to Osaka?</h2>
+          <h2 className={styles.sectionTitle}>How Long Is the Shinkansen From Tokyo to Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            2 hours 21 minutes on the fastest Nozomi and 2 hours 27 minutes on a typical one, with no transfer.
+            2 hours 27 minutes on a typical Nozomi and 2 hours 21 minutes on the fastest one, with no transfer.
             The Hikari takes 2h 48m to 3h 06m and the Kodama 3h 42m to 3h 54m, because they stop more often,
             and the Nozomi to Shin-Osaka leave Tokyo from 06:00 to 21:24.
           </p>
@@ -568,14 +603,14 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             </div>
           </div>
           <LastChecked
-            date="2026-11-21"
+            date="2026-11-30"
             sources={[
-              { label: "JR Central train information (timetable for 21 Nov 2026)", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
+              { label: "JR Central train information (timetable for 30 Nov 2026)", href: "https://traininfo.jr-central.co.jp/shinkansen/sp/en/" },
               { label: "JR Central Tokaido Shinkansen", href: "https://global.jr-central.co.jp/en/" },
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Train counts are for one Saturday; weekday and holiday timetables differ. The Mt Fuji side, the luggage rule and the system as a whole are in
+            Train counts are for one Monday; on Saturday 21 Nov 2026 the same data had 160 Nozomi, so weekend and holiday timetables run more. The luggage rule and the system as a whole are in
             our <Link href="/guides/transport/shinkansen-guide">shinkansen guide for first-timers</Link>.
           </p>
         </section>
@@ -583,7 +618,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
         {/* JR Pass */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>JR Pass</span>
-          <h2 className={styles.sectionTitle}>Is the JR Pass Worth It for Tokyo to Osaka Only?</h2>
+          <h2 className={styles.sectionTitle}>Is the JR Pass Worth It for Tokyo to Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Not for one return trip: two reserved Nozomi seats are ¥29,040 on smartEX and the cheapest 7-day pass
             is {JR_PASS_ONLINE}. The pass covers the Hikari and Kodama, but every Nozomi ride needs a separate{" "}
@@ -612,7 +647,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             </div>
           </div>
           <LastChecked
-            date="2026-11-21"
+            date="2026-11-30"
             sources={[
               { label: "japanrailpass.net prices", href: "https://japanrailpass.net/en/purchase/price/" },
               { label: "japanrailpass.net NOZOMI/MIZUHO ticket", href: "https://japanrailpass.net/en/use/special-ticket/" },
@@ -638,19 +673,19 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
 
         {/* Cheaper */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Cheaper options</span>
-          <h2 className={styles.sectionTitle}>Is There a Cheaper Train From Tokyo to Osaka?</h2>
+          <span className={styles.sectionLabel}>Shinkansen vs flight vs night bus</span>
+          <h2 className={styles.sectionTitle}>Is the Shinkansen, a Flight or the Night Bus Best From Tokyo to Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            On the shinkansen, a non-reserved seat at {NON_RESERVED} is the cheapest regular fare, and smartEX
-            takes ¥200 off any reserved seat. Below that, the overnight highway bus is the low-cost way, at about
-            8 to 9 hours.
+            The Shinkansen, for most trips: 2 hours 27 minutes from Tokyo Station to Shin-Osaka with no airport at
+            either end. The overnight JR bus is the low-cost way, from ¥3,300 for about 8½ hours, and a flight
+            adds the trip out to Haneda and in from Itami or Kansai at the two ends.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Option", "Time", "Cost", "Verdict", "Source & date checked"].map((h) => (
+                    {["Option", "Time", "Cost (one adult, one way)", "City centre to city centre", "Source & date checked"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -661,7 +696,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.option}</td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.time}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.cost}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.verdict}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.centre}</td>
                       <td style={{ fontSize: "0.82rem" }}>{row.source}</td>
                     </tr>
                   ))}
@@ -670,12 +705,19 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             </div>
           </div>
           <LastChecked
-            date="2026-11-21"
+            date="2026-11-30"
             sources={[
-              { label: "smartEX non-reserved prices (PDF)", href: "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf" },
               { label: "smartEX Service", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "West Japan JR Bus fares, Tokyo ⇔ Osaka", href: "https://timetable.nishinihonjrbus.co.jp/faretable/1-2-N.html" },
+              { label: "JR Bus Kanto Dream timetable (PDF)", href: "https://www.jrbuskanto.co.jp/wp-content/uploads/e9_1.pdf" },
+              { label: "ANA flights from Tokyo to Osaka", href: "https://www.ana.co.jp/en-jp/flights-from-tokyo-to-osaka" },
             ]}
           />
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Bus fares change by date and are set by the operator; the bus times are the earliest Tokyo Station →
+            Osaka Station pair on JR Bus Kanto&apos;s timetable. ANA&apos;s figure is a round-trip fare its page
+            reports as seen in the last 48 hours, not a guaranteed price.
+          </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Stopping in Kyoto on the way? The{" "}
             <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link> compares the bus and the
@@ -706,18 +748,19 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
         {/* Booking */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Tickets</span>
-          <h2 className={styles.sectionTitle}>How Do You Book the Tokyo to Osaka Shinkansen?</h2>
+          <h2 className={styles.sectionTitle}>How to Book the Shinkansen From Tokyo to Osaka</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            smartEX for the lowest reserved price and free changes; Klook if you would rather pick the train and
-            seat class in one checkout with the rest of the trip; the station if you are already in Japan and
-            travelling today; the JR Pass only when the same week goes well beyond Osaka.
+            Book on smartEX for the lowest reserved price, free changes and a QR ticket with no pickup; use the
+            station if you are already in Japan and travelling today; use Klook if you want the seat in one
+            checkout with the rest of the trip. smartEX sells from 5:30 one year before boarding to 4 minutes
+            before departure, with seats confirmed after 8:00 one month ahead.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Where", "Price", "When you can book", "Changes and refunds"].map((h) => (
+                    {["Where", "Price", "Ticket and pickup", "Changes and refunds", "Oversized-bag seat"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -727,8 +770,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
                     <tr key={row.route}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.route}</td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.price}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.when}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.ticket}</td>
                       <td style={{ fontSize: "0.86rem" }}>{row.cancel}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.bag}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -736,12 +780,14 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             </div>
           </div>
           <LastChecked
-            date="2026-11-21"
+            date="2026-11-30"
             sources={[
               { label: "smartEX Service", href: "https://smart-ex.jp/en/product/plan/service/" },
+              { label: "smartEX oversized baggage", href: "https://smart-ex.jp/en/entraining/oversized-baggage/" },
+              { label: "JR Central oversized baggage", href: "https://global.jr-central.co.jp/en/info/oversized-baggage/" },
               { label: "JR Central / JR West release (window fares)", href: "https://jr-central.co.jp/news/release/_pdf/000046069.pdf" },
               { label: "japanrailpass.net NOZOMI/MIZUHO ticket", href: "https://japanrailpass.net/en/use/special-ticket/" },
-              { label: "Klook's terms are shown at its checkout" },
+              { label: "Klook Tokyo → Osaka rail page (terms shown at checkout)" },
             ]}
           />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -756,7 +802,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             Not on an ordinary day, but yes on these dates: every Nozomi car is reserved, so a walk-up Nozomi
             non-reserved ticket does not exist and seats on the morning trains go first. The Hikari and Kodama keep non-reserved cars, though JR warns they may be
-            overcrowded. Checked on JR Central&apos;s site, {OWN}.
+            overcrowded. Checked on JR Central&apos;s site, {EARLIER}.
           </p>
           <ul className={styles.pickList}>
             {nozomiAllReservedPeriods.map((period) => (
@@ -792,9 +838,12 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             </KlookLink>
           </div>
 
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
-            Which Side Should You Sit On to See Mt Fuji From Tokyo to Osaka?
-          </h3>
+        </section>
+
+        {/* Mt Fuji */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Mt Fuji seat</span>
+          <h2 className={styles.sectionTitle}>Which Side to Sit On to See Mt Fuji From Tokyo to Osaka?</h2>
           <p className={styles.bodyText}>
             The right-hand side going west: <strong>Seat E</strong> in an Ordinary car or <strong>Seat D</strong>{" "}
             in the Green Car, the seats JR Central&apos;s own guides name. Pick it on the smartEX seat map or ask
@@ -803,7 +852,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             <a href="https://global.jr-central.co.jp/en/goldenroute/shinkansen/" target="_blank" rel="noopener noreferrer">
               JR Central&apos;s Shinkansen Perfect Guide
             </a>
-            , {OWN}.
+            , {EARLIER}.
           </p>
         </section>
 
@@ -816,7 +865,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             rises for <strong>tickets bought from 1 July 2027</strong>, taking Tokyo to Shin-Osaka from{" "}
             {WINDOW_NOZOMI} to <strong>¥15,420</strong>. Green Car goes from ¥19,590 to <strong>¥23,290</strong>{" "}
             for boarding from 15 December 2027. The non-reserved charge is not changing, and a trip booked before
-            those dates is unaffected. The release gives window prices, not smartEX ones. Checked {OWN}.
+            those dates is unaffected. The release gives window prices, not smartEX ones. Checked {EARLIER}.
           </p>
         </section>
 

@@ -370,7 +370,11 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
               This is the Osaka day without Universal Studios — for the park, see{" "}
               <Link href="/guides/attractions/usj-tickets-express-pass">USJ tickets and Express Pass</Link>. With a night
               or two more, use the <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link> or
-              the <Link href="/guides/attractions/osaka-3-day-itinerary">Osaka 3 day itinerary</Link>.
+              the <Link href="/guides/attractions/osaka-3-day-itinerary">Osaka 3 day itinerary</Link>. Coming in from
+              Tokyo for the day? The{" "}
+              <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka Shinkansen</Link> guide has the
+              Nozomi fares and times; an early train puts you in Umeda, two Midosuji Line stops from Shin-Osaka, for
+              the start of either route.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={dotonboriDaytimeFoodTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
