@@ -35,24 +35,34 @@ const TEA_CEREMONY_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_ad
 // Yen figures come only from each venue's own site, read on CHECKED: The Okura Tokyo, Hotel
 // Chinzanso Tokyo (whose 7–12 guest price is now ¥155,000) and Maikoya Asakusa. Klook prices are
 // never quoted; Klook rows repeat the duration and inclusions in each listing's search-indexed text.
-const CHECKED = "22 November 2026";
-const CHECKED_ISO = "2026-11-22";
-const CHECKED_SHORT = "22 Nov 2026";
+//
+// 30 Nov 2026 (R01, Bing): title and H1 match "japanese tea ceremony tokyo". Two garden tea houses
+// (Hama-rikyu Nakajima no Ochaya, Rikugien Fukiage-chaya) join the table as the "traditional tea
+// room" rows; tokyo-park.or.jp gives their hours and the ¥300 garden admission but no current matcha
+// price (the old ¥720/¥510 page is 404 and its last archive is 2019), so no tea price is quoted.
+// Kyu-Shiba-rikyu lists no tea service, so it is not in the table.
+const CHECKED = "30 November 2026";
+const CHECKED_ISO = "2026-11-30";
+const CHECKED_SHORT = "30 Nov 2026";
 
 const OKURA_URL = "https://theokuratokyo.jp/experiences-and-activities/tea-ceremony/";
 const MAIKOYA_TOKYO_URL = "https://mai-ko.com/tour/tea-ceremony-and-kimono-experience-tokyo/";
 const CHINZANSO_URL = "https://hotel-chinzanso-tokyo.com/garden/activity/";
+const HAMARIKYU_URL = "https://www.tokyo-park.or.jp/park/hama-rikyu/facility/";
+const RIKUGIEN_URL = "https://www.tokyo-park.or.jp/park/rikugien/facility/";
 
-const TITLE = "Tea Ceremony in Tokyo (2026): 8 Places, Prices & How to Book";
+const TITLE = "Japanese Tea Ceremony in Tokyo (2026): Prices, Where to Book";
 const DESCRIPTION =
-  "Tea ceremony Tokyo: 8 places for a Japanese tea ceremony experience in Asakusa, Shibuya, Meguro and hotels, 40–90 min, ¥5,000 at The Okura. Book here.";
+  "Japanese tea ceremony in Tokyo: 10 experiences compared, from ¥3,000 at The Okura to kimono classes and garden tea houses. 40–90 min, English hosts.";
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 };
 
 type TokyoRow = {
   area: string;
   venue: string;
-  format: string;
+  kind: string;
+  kimono: string;
+  english: string;
   time: string;
   price: string;
   booking: string;
@@ -60,21 +70,26 @@ type TokyoRow = {
 };
 
 // Row 1 is the verdict: the one Tokyo session on Klook that includes the kimono, states an
-// English-speaking guide and states free cancellation.
+// English-speaking guide and states free cancellation. "Kind" separates the experience classes
+// from the traditional tea rooms (hotel tea houses) and the garden tea houses that only serve matcha.
 const tokyoRows: TokyoRow[] = [
   {
     area: "Asakusa",
     venue: "First time? Pick this: Maikoya Asakusa, near Senso-ji",
-    format: "Kimono included",
-    time: "About 90 min (ceremony starts ~30 min after dressing)",
+    kind: "Experience class in a tea room",
+    kimono: "Included, back by 18:00",
+    english: "Yes, shared group in English",
+    time: "About 90 min with dressing",
     price: "By date, shown in the calendar",
-    booking: "Klook or official calendar; free cancellation 24 h ahead on Klook; kimono back by 18:00",
+    booking: "Klook or official calendar; free cancellation 24 h ahead on Klook",
     book: { label: "Check on Klook →", href: asakusaKimonoTeaCeremony.url, klook: true },
   },
   {
     area: "Asakusa",
     venue: "Table-style ceremony near Senso-ji and Skytree",
-    format: "Kimono included, seated at tables",
+    kind: "Experience class, seated at tables",
+    kimono: "Included",
+    english: "See listing",
     time: "About 90 min",
     price: "By date on Klook",
     booking: "Klook time slot",
@@ -83,7 +98,9 @@ const tokyoRows: TokyoRow[] = [
   {
     area: "Shibuya",
     venue: "Cha An",
-    format: "Hands-on, no kimono",
+    kind: "Experience class with a tea master",
+    kimono: "No",
+    english: "See listing",
     time: "40–50 min",
     price: "By date on Klook",
     booking: "Klook time slot",
@@ -92,25 +109,31 @@ const tokyoRows: TokyoRow[] = [
   {
     area: "Meguro",
     venue: "Aeru, two stops from Shibuya",
-    format: "Hands-on, no kimono",
+    kind: "Experience class (Omotesenke host)",
+    kimono: "No",
+    english: "Yes, English-speaking host",
     time: "45 min",
     price: "By date on Klook",
-    booking: "Klook time slot; English-speaking host",
+    booking: "Klook time slot",
     book: { label: "Check on Klook →", href: tokyoCasualTeaCeremony.url, klook: true },
   },
   {
     area: "Toyosu",
     venue: "Private room near teamLab Planets",
-    format: "Hands-on, Urasenke instructor",
+    kind: "Experience class (Urasenke instructor)",
+    kimono: "No",
+    english: "Yes",
     time: "Shown on the listing",
     price: "By date on Klook",
-    booking: "Klook time slot; in English",
+    booking: "Klook time slot",
     book: { label: "Check on Klook →", href: tokyoMatchaTeaCeremonyExpert.url, klook: true },
   },
   {
     area: "Tokyo (see listing)",
     venue: "Matcha and kimono workshop",
-    format: "Kimono included",
+    kind: "Experience class with a lecture",
+    kimono: "Included",
+    english: "See listing",
     time: "1 hr 30 min",
     price: "By date on Klook",
     booking: "Klook time slot; no refund if 10+ min late",
@@ -119,7 +142,9 @@ const tokyoRows: TokyoRow[] = [
   {
     area: "Toranomon",
     venue: "The Okura Tokyo, Chosho-an",
-    format: "Hotel tea room",
+    kind: "Traditional hotel tea room",
+    kimono: "No",
+    english: "Not stated",
     time: "About 60 min (or 30 min, bowl and sweet only)",
     price: "¥5,000 per person, 2+ guests (30 min: ¥3,000)",
     booking: "Hotel, 7+ days ahead; Tue, Thu, Sat 12:00, 13:30, 15:00",
@@ -128,11 +153,35 @@ const tokyoRows: TokyoRow[] = [
   {
     area: "Bunkyo (Mejiro)",
     venue: "Hotel Chinzanso Tokyo",
-    format: "Hotel tea room, private group",
+    kind: "Traditional tea houses in the hotel garden, private",
+    kimono: "No",
+    english: "English, Chinese or Japanese",
     time: "About 1 hour",
     price: "¥90,000 per group of 1–3",
     booking: "Hotel, 10+ days ahead; weekdays 13:00–17:00",
     book: { label: "Hotel activities page →", href: CHINZANSO_URL, klook: false },
+  },
+  {
+    area: "Shiodome (Hama-rikyu)",
+    venue: "Nakajima no Ochaya, on the island in Hama-rikyu Gardens",
+    kind: "Garden tea house: matcha served, no class",
+    kimono: "No",
+    english: "Free English garden guide Sat, Sun, 2nd/4th Mon 11:00 (paused in summer)",
+    time: "As long as you like; 9:00–16:45 (last order 16:30)",
+    price: "Garden ¥300; matcha priced at the tea house",
+    booking: "No class to book; open daily except New Year",
+    book: { label: "Official garden page →", href: HAMARIKYU_URL, klook: false },
+  },
+  {
+    area: "Komagome (Rikugien)",
+    venue: "Fukiage-chaya, by the pond in Rikugien",
+    kind: "Garden tea house: matcha and a fresh sweet, no class",
+    kimono: "No",
+    english: "Not stated",
+    time: "As long as you like; 9:00–16:45 (last order 16:30)",
+    price: "Garden ¥300; matcha set priced at the tea house",
+    booking: "No class to book; closed 29 Dec–1 Jan",
+    book: { label: "Official garden page →", href: RIKUGIEN_URL, klook: false },
   },
 ];
 
@@ -142,6 +191,7 @@ const tokyoPriceRows = [
   { venue: "Hotel Chinzanso Tokyo (Bunkyo)", session: "About 1 hour, private, price per group", price: "¥90,000 for 1–3; ¥120,000 for 4–6; ¥155,000 for 7–12", note: "Tax and service included; weekdays; book 10+ days ahead" },
   { venue: "Maikoya Asakusa", session: "About 90 minutes with kimono", price: "Varies by date", note: "Per-person price shown in the booking calendar, tax included" },
   { venue: "Klook sessions (Asakusa, Shibuya, Meguro, Toyosu)", session: "40 minutes to 1 hr 30 min", price: "Shown on each listing", note: "Prices change by date" },
+  { venue: "Hama-rikyu and Rikugien garden tea houses", session: "Matcha (Rikugien: with a fresh sweet), no class", price: "Garden admission ¥300 (65+: ¥150), plus the tea set", note: "Tea-set price is posted at the tea house, not on the park pages" },
 ];
 
 const tokyoTimeRows = [
@@ -172,19 +222,19 @@ const steps = [
 
 const faqItems = [
   {
-    q: "Where can I do a tea ceremony in Tokyo?",
-    a: `In Asakusa, where Maikoya and a table-style tea room near Senso-ji run kimono-and-ceremony sessions; in Shibuya at Cha An; in Meguro, two stops from Shibuya; in Toyosu near teamLab Planets; and in the hotel tea rooms of The Okura Tokyo in Toranomon and Hotel Chinzanso Tokyo in Bunkyo. For a first visit, Maikoya Asakusa includes the kimono and an English-speaking guide. Checked ${CHECKED}.`,
+    q: "Where can I do a traditional Japanese tea ceremony in Tokyo?",
+    a: `In a traditional tea room at The Okura Tokyo (Toranomon) or in the garden tea houses of Hotel Chinzanso Tokyo (Bunkyo), both booked ahead; as a beginner class in Asakusa, Shibuya, Meguro or Toyosu; or, for matcha without a class, at the garden tea houses of Hama-rikyu and Rikugien. For a first visit, Maikoya Asakusa includes the kimono and runs the session in English. Checked ${CHECKED}.`,
   },
   {
     q: "How much is a tea ceremony in Tokyo?",
-    a: `The Okura Tokyo charges ¥5,000 per person for about 60 minutes (minimum two guests, tax and service included) and ¥3,000 for a 30-minute bowl and sweet, booked by phone. Hotel Chinzanso Tokyo charges per group, from ¥90,000 for one to three guests. Maikoya and the Klook sessions price by date in their booking calendars. Checked ${CHECKED}.`,
+    a: `The Okura Tokyo charges ¥5,000 per person for about 60 minutes (minimum two guests, tax and service included) and ¥3,000 for a 30-minute bowl and sweet, booked by phone. Hotel Chinzanso Tokyo charges per group, from ¥90,000 for one to three guests. Maikoya and the Klook sessions price by date in their booking calendars, and the Hama-rikyu and Rikugien tea houses cost the ¥300 garden admission plus the tea set. Checked ${CHECKED}.`,
   },
   {
-    q: "Do I need to wear a kimono for a tea ceremony?",
-    a: `No. A kimono is never required: modest clothes and socks are enough, because shoes come off on tatami. If you want one, the Asakusa sessions include it, and Maikoya lets you keep it on until 18:00. For Shibuya, Meguro or a hotel tea room, rent one in Asakusa first. Checked ${CHECKED}.`,
+    q: "Do you need to book a tea ceremony in Tokyo?",
+    a: `Yes, for every class: Klook and Maikoya sell time slots by date, The Okura Tokyo asks for 7 days' notice and Hotel Chinzanso Tokyo 10 days. Only the garden tea houses at Hama-rikyu and Rikugien need no booking, because they serve matcha during opening hours, 9:00 to 16:45, without a class. Checked ${CHECKED}.`,
   },
   {
-    q: "How long does a Japanese tea ceremony experience take?",
+    q: "How long is a Japanese tea ceremony?",
     a: `40 to 60 minutes for the ceremony alone in Tokyo — Cha An in Shibuya lists 40 to 50 minutes, the Meguro session 45 and The Okura Tokyo about 60 — and about 90 minutes with a kimono, because dressing comes first. At Maikoya Asakusa the ceremony starts about 30 minutes after your booked time. Checked ${CHECKED}.`,
   },
   {
@@ -214,7 +264,9 @@ function LastChecked() {
       Last checked: {CHECKED_ISO}. Official pages:{" "}
       <a href={OKURA_URL} target="_blank" rel="noopener" style={linkStyle}>The Okura Tokyo tea ceremony</a>,{" "}
       <a href={CHINZANSO_URL} target="_blank" rel="noopener" style={linkStyle}>Hotel Chinzanso Tokyo activities</a>,{" "}
-      <a href={MAIKOYA_TOKYO_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya Asakusa</a>.
+      <a href={MAIKOYA_TOKYO_URL} target="_blank" rel="noopener" style={linkStyle}>Maikoya Asakusa</a>,{" "}
+      <a href={HAMARIKYU_URL} target="_blank" rel="noopener" style={linkStyle}>Hama-rikyu Gardens</a>,{" "}
+      <a href={RIKUGIEN_URL} target="_blank" rel="noopener" style={linkStyle}>Rikugien</a>.
     </>
   );
 }
@@ -302,14 +354,15 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tea Ceremony in Tokyo (2026): <br />8 Places, Prices &amp; How to Book
+            Japanese Tea Ceremony in Tokyo (2026): <br />Prices, Where to Book
           </h1>
           <p className={styles.heroSubtitle}>
-            Where to book a Japanese tea ceremony experience in Tokyo — Asakusa, Shibuya, Meguro, Toyosu and two
-            hotel tea rooms — with how long each takes, what it costs and which include a kimono.
+            Ten places for a Japanese tea ceremony in Tokyo — beginner classes in Asakusa, Shibuya, Meguro and
+            Toyosu, two hotel tea rooms and two garden tea houses — with how long each takes, what it costs and
+            which include a kimono or an English host.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "8 Tokyo places", "Official prices"].map((t) => (
+            {[`Updated ${updated.label}`, "10 places compared", "Official prices"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -331,11 +384,11 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
         {/* The answer */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A Japanese tea ceremony experience in Tokyo takes 40 to 90 minutes, and where a venue publishes a
-            per-person price it is ¥3,000 to ¥5,000 (The Okura Tokyo). The 8 places to book one are in Asakusa
-            (kimono included, about 90 minutes), Shibuya and Meguro (40 to 50 minutes), Toyosu, and the hotel tea
-            rooms of The Okura Tokyo and Hotel Chinzanso Tokyo. Every one is by reservation: a time slot on Klook
-            or Maikoya&apos;s calendar, or 7 to 10 days&apos; notice at the hotels. Checked {CHECKED}.
+            A Japanese tea ceremony in Tokyo costs ¥3,000 to ¥5,000 per person at The Okura Tokyo, the one venue
+            that publishes a per-person price, and takes 40 to 90 minutes, or about 90 with a kimono. Every class
+            must be booked ahead, as a time slot on Klook or Maikoya&apos;s calendar or with 7 to 10 days&apos;
+            notice at the hotel tea rooms. Maikoya Asakusa runs its sessions in English, and the Meguro and
+            Toyosu classes state an English-speaking host. Checked {CHECKED}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
             <KlookLink href={asakusaKimonoTeaCeremony.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -356,7 +409,7 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Where in Tokyo</p>
-                <p className={styles.verdictStatValue}>Asakusa, Shibuya, Meguro, Toyosu, 2 hotels</p>
+                <p className={styles.verdictStatValue}>Asakusa, Shibuya, Meguro, Toyosu, 2 hotels, 2 gardens</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Length</p>
@@ -388,22 +441,22 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
 
         <EsimCtaTop />
 
-        {/* The 8 places */}
+        {/* The 10 places */}
         <section className={styles.comparisonSection} id="tokyo-places">
-          <span className={styles.sectionLabel}>8 places</span>
-          <h2 className={styles.sectionTitle}>Where can I do a tea ceremony in Tokyo?</h2>
+          <span className={styles.sectionLabel}>10 places</span>
+          <h2 className={styles.sectionTitle}>Where can I do a traditional Japanese tea ceremony in Tokyo?</h2>
           <p className={styles.bodyText}>
-            In Asakusa for a ceremony in kimono, in Shibuya or Meguro for a short session without one, in Toyosu
-            near teamLab Planets, and at The Okura Tokyo or Hotel Chinzanso for a hotel tea room. If it is your
-            first, book Maikoya Asakusa: it includes the kimono, states an English-speaking guide and allows free
-            cancellation up to 24 hours ahead.
+            In the traditional tea rooms of The Okura Tokyo and Hotel Chinzanso, booked ahead, or in a beginner
+            class in Asakusa, Shibuya, Meguro or Toyosu; the garden tea houses of Hama-rikyu and Rikugien serve
+            matcha without a class. If it is your first, book Maikoya Asakusa: it includes the kimono, runs in
+            English and allows free cancellation up to 24 hours ahead on Klook.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Area", "Place", "Type", "How long", "Price guide", "How to book", "Book"].map((h) => (
+                    {["Area", "Place", "Tea room or class", "Kimono", "English", "How long", "Price guide", "How to book", "Book"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -413,7 +466,9 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
                     <tr key={row.venue}>
                       <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.area}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.venue}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.format}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.kind}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.kimono}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.english}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.booking}</td>
@@ -496,6 +551,31 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
           </div>
         </section>
 
+        {/* Booking */}
+        <section className={styles.bodySection} id="tokyo-booking">
+          <span className={styles.sectionLabel}>Booking</span>
+          <h2 className={styles.sectionTitle}>Do you need to book a tea ceremony in Tokyo?</h2>
+          <p className={styles.bodyText}>
+            Yes, every tea ceremony class in Tokyo is booked ahead: Klook and Maikoya sell time slots by date,
+            The Okura Tokyo needs 7 days&apos; notice and Hotel Chinzanso Tokyo 10 days. Only the garden tea
+            houses at Hama-rikyu and Rikugien take no booking, because they serve matcha from 9:00 to 16:45
+            (last order 16:30) rather than run a class. Checked {CHECKED}.
+          </p>
+          <p className={styles.bodyText}>
+            The Okura Tokyo runs its 60-minute session on Tuesdays, Thursdays and Saturdays at 12:00, 13:30 and
+            15:00, so a week-long trip has three possible days. The Klook classes sell slots by date, with the
+            price for your date shown before you pay.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={asakusaKimonoTeaCeremony.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check dates for the Asakusa kimono ceremony →
+            </KlookLink>
+            <KlookLink href={tokyoCasualTeaCeremony.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check dates for the Meguro session →
+            </KlookLink>
+          </div>
+        </section>
+
         {/* Kimono */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Kimono</span>
@@ -526,7 +606,7 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
         {/* Duration */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Time</span>
-          <h2 className={styles.sectionTitle}>How long does a Japanese tea ceremony experience take?</h2>
+          <h2 className={styles.sectionTitle}>How long is a Japanese tea ceremony?</h2>
           <p className={styles.bodyText}>
             40 to 60 minutes for the ceremony alone, and about 90 minutes with a kimono, because dressing takes the
             first half hour. The shortest in Tokyo is Cha An in Shibuya at 40 to 50 minutes.

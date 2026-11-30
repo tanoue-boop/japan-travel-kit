@@ -6896,6 +6896,12 @@ export const teaCeremonyTokyoSameDayPrep: KlookTripPrepItem[] = [
     why: "Most of the kimono-and-ceremony sessions are in Asakusa, so a bed a few stops away makes a morning slot easy.",
   },
   {
+    label: tokyoSubwayTicket.title,
+    ctaLabel: "Check the Tokyo Subway Ticket →",
+    url: tokyoSubwayTicket.url,
+    why: "Asakusa, Shibuya, Toranomon and the Hama-rikyu side of Shiodome are all on Tokyo Metro or Toei lines, so one 24-hour pass covers a ceremony and the sights around it.",
+  },
+  {
     ...tripPrepProducts.esim,
     why: "Tea rooms sit on upper floors and back streets, and you will want a working map to reach a booked slot on time.",
   },

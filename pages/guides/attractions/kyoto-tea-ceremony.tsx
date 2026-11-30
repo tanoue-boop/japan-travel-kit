@@ -212,7 +212,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/tea-ceremony-japan", title: "Tea Ceremony in Tokyo (2026): 8 Places, Prices & How to Book" },
+  { href: "/guides/attractions/tea-ceremony-japan", title: "Japanese Tea Ceremony in Tokyo (2026): Prices, Where to Book" },
   { href: "/guides/attractions/japan-matcha-experiences", title: "Matcha Experiences in Japan: Uji, Kyoto and Tokyo" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kyoto Kimono Rental: Shop Prices Compared" },
   { href: "/guides/attractions/gion-night-walking-tour", title: "Gion Night Walking Tour" },
