@@ -156,9 +156,11 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
           <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go winter light-up</Link>{" "}
           guide covers the bus side trip the pass does not include. Getting there from Tokyo is in{" "}
           <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa</Link>; from Osaka, compare the{" "}
-          <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>{" "}
-          and the{" "}
-          <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>.
+          <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
+          {" "}This pass is for riding around inside Hokuriku; to travel Tokyo ⇄ Osaka by way of Hokuriku, the{" "}
+          <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> (¥35,000, 7
+          days) adds the Hokuriku Shinkansen to Tokyo, the Thunderbird to Kyoto and Osaka, and the Narita, Haneda
+          and Kansai Airport trains.
           {" "}In Kanazawa, <Link href="/guides/attractions/kenrokuen-garden-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kenrokuen</Link> costs ¥320 for adults and ¥100 for ages 6–17.
         </p>
       }
@@ -187,7 +189,7 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
       related={[
         { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
-        { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026" },
+        { href: "/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?" },
         { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "Kanazawa 2 Day Itinerary" },
       ]}
       banner={{

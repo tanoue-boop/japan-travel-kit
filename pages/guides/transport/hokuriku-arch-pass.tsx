@@ -64,17 +64,30 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * metropolitan area, the Chuo Line and the Oito Line. JR East's pass page was read
  * through a jreast.co.jp-restricted search index (same price).
  *
- * Deliberately absent: the regular Kanazawa–Kyoto fare, Kyoto–Osaka and the
- * peak-season Hokuriku prices, none of which could be read from an operator.
- * The page says so where the sums would otherwise include them. The rounded
- * reference values in data/jr-fares.json are not operator figures and are not
- * used here. No Klook price appears.
+ * Re-read on 30 November 2026 (Rank R02, third round), all by node fetch: JR West's pass
+ * page (the global/en/ticket/hokuriku-arch-pass/ address redirects to it; ¥35,000 /
+ * ¥17,500, HARUKA and THUNDERBIRD named, Hokuriku Shinkansen Tsuruga⇔Tokyo), JR East's
+ * pass page (now readable directly; ¥35,000 / ¥17,500 and its own "approximately 38,000
+ * yen" Narita → Kanazawa → Nagano → Narita example), the HOKURIKU One-way (¥6,500 /
+ * ¥8,000) and HARUKA One-way (¥1,900 / ¥2,700) pages, and the e5489 page (¥14,400
+ * Kanazawa–Tokyo, ¥8,970 Kanazawa–Nagano, ¥16,380 Tsuruga–Tokyo, normal season). Both
+ * operators print the name as "Hokuriku Arch Pass" — no "Tokyo-Osaka" prefix — so the
+ * title leads with that. Kyoto–Osaka / Kyoto–Shin-Osaka ¥580 is JR West's special fare
+ * (press PDF 240515_00_press_keihanshin_unchin.pdf, 別紙4), read 27 Nov 2026 for
+ * kansai-area-pass. Nozomi Shin-Osaka–Tokyo ¥14,720 at the window is from
+ * tokyo-to-osaka-shinkansen (JR Central / JR West release, read 21 Nov 2026).
+ *
+ * Deliberately absent: the regular Kanazawa–Kyoto fare and the peak-season Hokuriku
+ * prices, neither of which could be read from an operator. The rounded reference
+ * values in data/jr-fares.json (Tokyo–Kanazawa 14,380, Kanazawa–Kyoto 8,420) are not
+ * operator figures and are not used here; its Kyoto–Osaka 580 and JR Pass
+ * 50,000 / 53,000 agree with the operator figures. No Klook price appears.
  * ---------------------------------------------------------------------------
  */
 
 const CHECKED = checkedLabel("2026-11-04");
-/** Re-check of the JR West pass, HOKURIKU and HARUKA pages and JR East's press release. */
-const RECHECKED_ISO = "2026-11-22";
+/** Re-check of the JR West and JR East pass pages, HOKURIKU, HARUKA and e5489 pages. */
+const RECHECKED_ISO = "2026-11-30";
 const RECHECKED = checkedLabel(RECHECKED_ISO);
 const WEST_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/";
 const WEST_ETICKET_URL = "https://www.westjr.co.jp/global/en/howto/guide/emco/";
@@ -93,9 +106,9 @@ const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 const ADULT = "¥35,000";
 const CHILD = "¥17,500";
 
-const TITLE = "JR Hokuriku Arch Pass 2026: Price, Coverage, Is It Worth It?";
+const TITLE = "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?";
 const DESCRIPTION =
-  "Hokuriku Arch Pass price: ¥35,000 adult, ¥17,500 child for 7 days (up from ¥30,000 in March 2026). Tokyo–Kanazawa–Osaka coverage and when it pays.";
+  "Hokuriku Arch Pass: ¥35,000 adult, ¥17,500 child, 7 days, Tokyo–Kanazawa–Osaka by shinkansen and Thunderbird. Break-even vs single tickets and the JR Pass.";
 
 /** Table 1 — the price, by where you buy it, and who may hold it. Row 1 is the answer. */
 const priceRows = [
@@ -242,72 +255,102 @@ const fareRows = [
   {
     journey: "Tokyo → Kanazawa, reserved Ordinary",
     fare: "¥14,400",
-    source: `JR West e5489 Shinkansen e-Ticket, ${CHECKED}`,
-    note: "Normal season, for purchases from 14 March 2026. JR West states that peak, busy and off-peak prices differ.",
+    source: `JR West e5489 Shinkansen e-Ticket, ${RECHECKED}`,
+    note: "Normal season, for purchases from 14 March 2026. JR West states that peak, busy and off-peak prices differ. ¥16,380 to Tsuruga.",
   },
   {
     journey: "Kanazawa ⇄ Nagano, reserved Ordinary",
     fare: "¥8,970",
-    source: `JR West e5489 Shinkansen e-Ticket, ${CHECKED}`,
+    source: `JR West e5489 Shinkansen e-Ticket, ${RECHECKED}`,
     note: "Normal season. Used only in the side-trip row below.",
   },
   {
     journey: "Kanazawa → Kyoto, HOKURIKU One-way Ticket",
     fare: "¥6,500",
-    source: `JR West, ${CHECKED}`,
+    source: `JR West, ${RECHECKED}`,
     note: "A visitor discount ticket covering the shinkansen to Tsuruga and the Thunderbird. ¥8,000 to Osaka. JR West's page dates its prices to February 2025. The regular fare is not listed here.",
+  },
+  {
+    journey: "Kyoto → Osaka (or Shin-Osaka), JR",
+    fare: "¥580",
+    source: `JR West fare table (press PDF), ${checkedLabel("2026-11-27")}`,
+    note: "A JR West special fare, in force from 1 April 2025, the same to Osaka and to Shin-Osaka.",
   },
   {
     journey: "Osaka → Kansai Airport, HARUKA One-way Ticket",
     fare: "¥1,900",
-    source: `JR West, ${CHECKED}`,
-    note: `A visitor discount ticket, ¥2,700 from Kyoto. JR West's page says the price changed for tickets sold from 1 November 2026 and prints this figure, re-read ${RECHECKED}.`,
+    source: `JR West, ${RECHECKED}`,
+    note: "A visitor discount ticket, ¥2,700 from Kyoto. JR West's page says the price changed for tickets sold from 1 November 2026 and prints this figure.",
   },
   {
-    journey: "Kyoto → Osaka",
-    fare: "Not counted",
-    source: "No operator figure read",
-    note: "Left out of the sums. It is a short local hop on either side of the calculation.",
+    journey: "Shin-Osaka → Tokyo, reserved Nozomi",
+    fare: "¥14,720",
+    source: `JR Central / JR West, ${checkedLabel("2026-11-21")}`,
+    note: "The window price. The Tokaido Shinkansen is not on the Arch Pass, so a loop back to Tokyo pays this on top of the pass. Used only in the loop row.",
   },
 ];
 
-/** Table 4 — the break-even, against ¥35,000. */
+const ARCH = 35000;
+const JRP = 50000;
+const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
+/** Arch Pass verdict against a single-ticket total (extra = tickets the pass still needs). */
+const archVerdict = (singles: number, extra = 0) => {
+  const cost = ARCH + extra;
+  return cost < singles ? `✓ ${yen(singles - cost)} saved` : cost === singles ? "◐ Even" : `✗ ${yen(cost - singles)} more`;
+};
+const jrpVerdict = (singles: number) =>
+  JRP < singles ? `✓ ${yen(singles - JRP)} saved` : `✗ ${yen(JRP - singles)} more`;
+
+/** Table 4 — the break-even, against ¥35,000 and the ¥50,000 JR Pass. Row 1 is the answer. */
 const scenarioRows = [
   {
-    plan: "The answer",
-    sum: "A straight Tokyo → Kanazawa → Kyoto → Osaka → Kansai Airport run",
-    total: "¥22,800–¥25,940",
-    verdict: "✗ Buy single tickets",
+    plan: "The answer: a typical Tokyo → Kanazawa → Kyoto → Osaka trip",
+    sum: "Every route below that has no long side trip",
+    total: "¥23,380–¥36,200",
+    arch: "✗ Buy single tickets",
+    jrp: "✗ Buy single tickets",
   },
   {
-    plan: "Tokyo → Kanazawa → Kyoto, Osaka → Kansai Airport (no Tokyo airport train)",
-    sum: "¥14,400 + ¥6,500 + ¥1,900",
-    total: "¥22,800",
-    verdict: "✗ ¥12,200 short",
+    plan: "Tokyo → Kanazawa → Kyoto → Osaka → Kansai Airport (no Tokyo airport train)",
+    sum: "¥14,400 + ¥6,500 + ¥580 + ¥1,900",
+    total: yen(23380),
+    arch: archVerdict(23380),
+    jrp: jrpVerdict(23380),
   },
   {
-    plan: "Narita in, Tokyo → Kanazawa → Kyoto → Osaka, Kansai Airport out",
-    sum: "¥3,140 + ¥14,400 + ¥6,500 + ¥1,900",
-    total: "¥25,940",
-    verdict: "✗ ¥9,060 short",
+    plan: "The same route, Narita in on the N'EX",
+    sum: "¥3,140 + ¥23,380",
+    total: yen(26520),
+    arch: archVerdict(26520),
+    jrp: jrpVerdict(26520),
   },
   {
-    plan: "The same route, Haneda in",
-    sum: "¥520 + ¥14,400 + ¥6,500 + ¥1,900",
-    total: "¥23,320",
-    verdict: "✗ ¥11,680 short",
+    plan: "Loop: Tokyo → Kanazawa → Kyoto → Shin-Osaka → Tokyo (Nozomi back)",
+    sum: "¥14,400 + ¥6,500 + ¥580 + ¥14,720",
+    total: yen(36200),
+    arch: `${archVerdict(36200, 14720)} (the Nozomi is extra)`,
+    jrp: jrpVerdict(36200),
   },
   {
     plan: "Narita in, Tokyo → Kanazawa and back, Narita out",
     sum: "¥5,200 + ¥14,400 + ¥14,400",
-    total: "¥34,000",
-    verdict: "✗ ¥1,000 short",
+    total: yen(34000),
+    arch: archVerdict(34000),
+    jrp: jrpVerdict(34000),
   },
   {
-    plan: "The Narita-to-Kansai route plus a Kanazawa ⇄ Nagano day",
-    sum: "¥25,940 + ¥8,970 + ¥8,970",
-    total: "¥43,880",
-    verdict: "✓ ¥8,880 saved",
+    plan: "JR East's own example: Narita → Kanazawa → Nagano → Narita",
+    sum: "JR East's figure, \"approximately 38,000 yen\"",
+    total: "about ¥38,000",
+    arch: "✓ about ¥3,000 saved",
+    jrp: "✗ about ¥12,000 more",
+  },
+  {
+    plan: "Narita in, Kanazawa → Kyoto → Osaka → Kansai Airport, plus a Kanazawa ⇄ Nagano return",
+    sum: "¥26,520 + ¥8,970 + ¥8,970",
+    total: yen(44460),
+    arch: archVerdict(44460),
+    jrp: jrpVerdict(44460),
   },
 ];
 
@@ -316,12 +359,17 @@ const worthRows = [
   {
     plan: "A straight run from Tokyo through Kanazawa to Kansai",
     verdict: "✗ Buy tickets",
-    why: "On every fare confirmed with an operator, single tickets come to about ¥26,000 against ¥35,000. The missing Kyoto–Osaka hop and the regular Kanazawa–Kyoto fare do not plausibly bridge ¥9,060.",
+    why: "On operator fares, single tickets come to ¥23,380, or ¥26,520 from Narita, against ¥35,000. The visitor discount ticket for Kanazawa–Kyoto keeps the singles low; the regular fare would not plausibly bridge ¥8,480.",
   },
   {
     plan: "That run with side trips on the Hokuriku Shinkansen",
     verdict: "✓ Can pay",
-    why: "Long extra legs are what close the gap. One Kanazawa ⇄ Nagano return turns a ¥9,060 shortfall into an ¥8,880 saving.",
+    why: "Long extra legs are what close the gap. One Kanazawa ⇄ Nagano return turns an ¥8,480 shortfall into a ¥9,460 saving.",
+  },
+  {
+    plan: "A loop back to Tokyo from Osaka",
+    verdict: "✗ Buy tickets",
+    why: "The pass does not cover the Tokaido Shinkansen home, so the Nozomi (¥14,720) is paid on top. Singles for the loop are ¥36,200; the pass plus that Nozomi is ¥49,720.",
   },
   {
     plan: "Tokyo ⇄ Kanazawa and back, arriving at Narita",
@@ -448,23 +496,23 @@ const buySteps = [
 const faqItems = [
   {
     q: "How much is the Hokuriku Arch Pass?",
-    a: `${ADULT} for an adult aged 12 or over and ${CHILD} for a child aged 6 to 11, for seven consecutive days, the only length sold. It rose from ¥30,000 and ¥15,000 for passes sold from 14 March 2026, when JR East also widened the area to the Tokyo metropolitan area, the Chuo Line and the Oito Line. The price is the same through an overseas agency, JR-WEST Online Train Reservation, JR-EAST Train Reservation or a travel agency in Japan, and JR West sets it by the date you buy. Up to two children aged 1 to 5 travel free with each pass holder. Re-read on westjr.co.jp on ${RECHECKED}.`,
-  },
-  {
-    q: "What does the Hokuriku Arch Pass cover?",
-    a: "Reserved seats on the Hokuriku Shinkansen between Tokyo and Tsuruga, the Thunderbird to Kyoto and Osaka, the Haruka to Kansai Airport, the Narita Express, the Tokyo Monorail to Haneda, and JR local and rapid trains in the map area, plus three short private-line segments around Kanazawa, Toyama and Fukui. The Tokaido Shinkansen (Tokyo–Shin-Osaka) and the Sanyo Shinkansen are excluded, and Green Car or GranClass seats need extra tickets.",
-  },
-  {
-    q: "Is the Hokuriku Arch Pass worth it vs the JR Pass?",
-    a: `Against the JR Pass, yes for a Tokyo–Kanazawa–Osaka week: ${ADULT} against ¥50,000 for a 7-day JR Pass online or ¥53,000 from an overseas agency, so ¥15,000 to ¥18,000 less. The JR Pass only earns the extra if the same week uses the Tokaido or Sanyo Shinkansen. Against single tickets, not for a straight run: Tokyo to Kanazawa (¥14,400), Kanazawa to Kyoto (¥6,500) and Osaka to Kansai Airport (¥1,900) total ¥22,800, or ¥25,940 with the N'EX from Narita. It pays with long side trips: one Kanazawa to Nagano return adds ¥17,940 and leaves you ¥8,880 ahead. Normal-season fares from JR West, read ${CHECKED}.`,
-  },
-  {
-    q: "Can I book seats with the Hokuriku Arch Pass e-ticket?",
-    a: `Yes, after you exchange it in Japan. The E-TICKET from an overseas agency is an exchange order: scan its QR code or enter the Exchange Order No. at a green ticket-vending machine at a pick-up station, with a passport that has an IC chip, and the pass is issued. Then reserve each seat at a ticket machine or ticket office before boarding. JR West offers online seat reservations only for passes bought through JR-WEST ONLINE TRAIN RESERVATION, and the start date cannot be changed once the pass is issued. Read on westjr.co.jp, ${RECHECKED}.`,
+    a: `${ADULT} for an adult aged 12 or over and ${CHILD} for a child aged 6 to 11, for seven consecutive days, the only length sold. It rose from ¥30,000 and ¥15,000 for passes sold from 14 March 2026. The price is the same through an overseas agency, JR-WEST Online Train Reservation, JR-EAST Train Reservation or a travel agency in Japan, and up to two children aged 1 to 5 travel free with each pass holder. Read on westjr.co.jp and jreast.co.jp on ${RECHECKED}.`,
   },
   {
     q: "Where can I buy the Hokuriku Arch Pass?",
     a: "From an overseas travel agency (an exchange order or E-TICKET, which is what Klook sells), JR-WEST Online Train Reservation, JR-EAST Train Reservation or a travel agency in Japan. You always collect the pass in Japan with your original passport. JR-WEST Online opens one month before boarding, and an exchange order must be exchanged within 3 months of issue.",
+  },
+  {
+    q: "Do I need seat reservations with the Hokuriku Arch Pass?",
+    a: `Yes for reserved seats, and they are included at no extra charge. JR West covers reserved seats on the Hokuriku Shinkansen (Tsuruga–Tokyo) and on limited expresses such as the Haruka and Thunderbird, and asks you to book before boarding at a ticket machine or ticket office. The Kagayaki has no non-reserved car, so book it first. Online seat booking is offered only for passes bought through JR-WEST ONLINE TRAIN RESERVATION. Read on westjr.co.jp, ${RECHECKED}.`,
+  },
+  {
+    q: "Does the Hokuriku Arch Pass cover the Thunderbird?",
+    a: "Yes. JR West names the Limited Express Thunderbird among the pass's reserved-seat trains. From Kanazawa you ride the Hokuriku Shinkansen to Tsuruga and change to the Thunderbird for Kyoto and Osaka, both on the pass. The Tokaido Shinkansen between Tokyo and Shin-Osaka is not covered.",
+  },
+  {
+    q: "Does the Hokuriku Arch Pass cover Narita and Kansai Airport trains?",
+    a: "Yes. JR East's conditions cover the Narita Express between Narita Airport and Tokyo, JR West names the Haruka to Kansai Airport, and the Tokyo Monorail to Haneda is also included. That is why the usual shape is flying into Tokyo and out of Kansai, or the reverse.",
   },
 ];
 
@@ -547,7 +595,7 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            JR Hokuriku Arch Pass 2026: <br />Price, Coverage &amp; Is It Worth It?
+            Hokuriku Arch Pass 2026: <br />¥35,000 Price &amp; Is It Worth It?
           </h1>
           <p className={styles.heroSubtitle}>
             Seven days of JR trains between Tokyo and Osaka by way of Kanazawa. Here is what it costs, which trains it
@@ -599,20 +647,26 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>JR Hokuriku Arch Pass</strong> costs <strong>{ADULT}</strong> for an adult and{" "}
+              The <strong>Hokuriku Arch Pass</strong> costs <strong>{ADULT}</strong> for an adult and{" "}
               <strong>{CHILD}</strong> for a child aged 6 to 11 for <strong>7 consecutive days</strong>, the same
-              price online, from an overseas agency or in Japan, up from ¥30,000 and ¥15,000 for passes sold from 14
-              March 2026. It covers <strong>Tokyo → Kanazawa → Tsuruga</strong> on the Hokuriku Shinkansen and{" "}
-              <strong>Tsuruga → Kyoto → Osaka</strong> on the Thunderbird, plus the Haruka, the Narita Express and
-              the Tokyo Monorail, but not the Tokaido Shinkansen (Nozomi, Hikari, Kodama) or the Sanyo Shinkansen.
-              On a straight Tokyo → Kanazawa → Kyoto → Osaka → Kansai Airport run, single tickets come to ¥22,800
-              (¥25,940 from Narita), so the pass pays only with long side trips.
+              price from JR West, JR East, an overseas agency or a travel agency in Japan. It covers the{" "}
+              <strong>Hokuriku Shinkansen from Tokyo through Kanazawa to Tsuruga</strong> and the{" "}
+              <strong>Thunderbird from Tsuruga to Kyoto and Osaka</strong>, plus the Narita Express, the Tokyo
+              Monorail to Haneda and the Haruka to Kansai Airport, but not the Tokaido or Sanyo Shinkansen. A
+              straight Tokyo → Kanazawa → Kyoto → Osaka → Kansai Airport run costs ¥23,380 on single tickets
+              (¥26,520 from Narita), so the pass pays only with long side trips, such as a Kanazawa ⇄ Nagano
+              return.
             </p>
             <p className={styles.verdictText}>
-              It is ¥15,000 to ¥18,000 cheaper than a 7-day JR Pass (¥50,000 online or ¥53,000 from an agency; see
-              the <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> guide for the October 2026
-              rise), and until 5 May 2027 it also unlocks JR East&apos;s holder discounts at sights in Toyama,
-              Ishikawa and Fukui. Read off JR West&apos;s and JR East&apos;s pages on {RECHECKED}.
+              It is a Tokyo ⇄ Osaka pass by way of Hokuriku; to ride around inside the region instead, the{" "}
+              <Link href="/guides/transport/hokuriku-area-pass">JR Hokuriku Area Pass</Link> (Toyama, Ishikawa and
+              Fukui only) and the{" "}
+              <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (Kansai to
+              Kanazawa and Toyama, no Tokyo) are the cheaper JR West passes. It is ¥15,000 to ¥18,000 cheaper than a
+              7-day JR Pass (¥50,000 online or ¥53,000 from an agency; see the{" "}
+              <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> guide), and until 5 May 2027 it also
+              unlocks JR East&apos;s holder discounts at sights in Toyama, Ishikawa and Fukui. Read off JR
+              West&apos;s and JR East&apos;s pages on {RECHECKED}.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink
@@ -684,6 +738,21 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
               Hokuriku Arch Pass on Klook (exchange order) →
             </KlookLink>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>Book on the same day:</strong> the pass covers the trains only. The Kanazawa night and the
+            Shirakawa-go day sell out by date, and mobile data is what you book seats with on the way.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            <KlookLink href={shirakawagoTakayamaKanazawaDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Kanazawa–Shirakawa-go Day Tour →
+            </KlookLink>
+            <KlookLink href={kanazawaHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Kanazawa Hotels →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              {klookEsim.ctaLabel}
+            </KlookLink>
+          </div>
         </section>
 
         {/* Coverage */}
@@ -732,13 +801,13 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
         {/* Worth it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>Is the Hokuriku Arch Pass Worth It vs Single Tickets?</h2>
+          <h2 className={styles.sectionTitle}>Is the Hokuriku Arch Pass Worth It?</h2>
           <p className={styles.bodyText}>
             Only with more riding than a single run gives you: Tokyo → Kanazawa → Kyoto → Osaka → Kansai Airport is
-            ¥22,800 on single tickets against {ADULT}. The table adds the fares for the classic route, using
-            only figures an operator prints. Two of them are visitor discount tickets, because those are the published
-            figures available, so a full-fare version of the sum would run a little higher. Kyoto to Osaka is left
-            out, and so are peak-season shinkansen prices.
+            ¥23,380 on single tickets against {ADULT}, and the 7-day JR Pass at ¥50,000 loses on every typical route
+            too. The tables add the fares for the classic routes, using only figures an operator prints. Two of them
+            are visitor discount tickets, because those are the published figures available, so a full-fare version
+            of the sum would run a little higher. Peak-season shinkansen prices are left out.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -768,7 +837,7 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Trip", "The sum", "Single tickets", `Against ${ADULT}`].map((h) => (
+                    {["Trip", "The sum", "Single tickets", `Arch Pass (${ADULT})`, "JR Pass 7 days (¥50,000)"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -779,7 +848,8 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
                       <td className={styles.tdProvider}>{row.plan}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.sum}</td>
                       <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.total}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.verdict}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.arch}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.jrp}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -809,8 +879,11 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {RECHECKED_ISO} for the pass, HOKURIKU One-way and HARUKA One-way prices on westjr.co.jp;
-            Tokyo–Kanazawa and Kanazawa–Nagano from JR West&apos;s e5489 e-ticket page, {CHECKED}. Pass:{" "}
+            Last checked: {RECHECKED_ISO} for the pass, HOKURIKU One-way and HARUKA One-way prices on westjr.co.jp,
+            Tokyo–Kanazawa and Kanazawa–Nagano on JR West&apos;s e5489 e-ticket page, and JR East&apos;s
+            &quot;approximately 38,000 yen&quot; example on its pass page. Kyoto–Osaka ¥580 from JR West&apos;s fare
+            table (27 November 2026), the Nozomi ¥14,720 from JR Central and JR West (21 November 2026), the JR Pass
+            ¥50,000 official-site price. Pass:{" "}
             <a href={WEST_URL} target="_blank" rel="noopener noreferrer">{WEST_URL}</a> and{" "}
             <a href={EAST_URL} target="_blank" rel="noopener noreferrer">{EAST_URL}</a>.
           </p>

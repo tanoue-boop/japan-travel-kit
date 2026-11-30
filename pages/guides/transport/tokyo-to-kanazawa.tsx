@@ -645,6 +645,8 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
             <strong>HOKURIKU One-way Ticket</strong> covers both trains — &ldquo;Limited Express THUNDERBIRD &amp;
             Hokuriku Shinkansen&rdquo;, with the shinkansen part valid &ldquo;Between Tsuruga and Toyama&rdquo; — at{" "}
             <strong>¥6,500</strong> adult from Kyoto city and <strong>¥8,000</strong> from Osaka city (read {FIRST}).
+            The shinkansen to Tsuruga and the Thunderbird are both on the{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> as well.
           </p>
           <p className={styles.bodyText}>
             Coming back to Tokyo the same way you came? Buy singles. Leaving Japan from Kansai instead? That loop

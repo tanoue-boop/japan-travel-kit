@@ -702,6 +702,9 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             Shirakawa-go → Takayama that way. With ten days in all, Route B of our{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> fits these two
             Kanazawa nights between Tokyo and Kyoto, taking the Hokuriku Shinkansen in and the change at Tsuruga out.
+            Both of those trains are on the{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link>, which pays only if the
+            week adds long side trips.
           </p>
         </section>
 
@@ -899,7 +902,7 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
               { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour: Which Departure to Book" },
               { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawago Winter Light Up 2027: Dates, Tickets & Tours" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
-              { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: Price, Coverage, Is It Worth It?" },
+              { href: "/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)" },
               { href: "/guides/attractions/japan-3-week-itinerary", title: "Japan 3 Week Itinerary: 21 Days, Day by Day" },
               { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },

@@ -961,7 +961,8 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             smartEX adds ¥200 in the peak season and ¥400 in the super-peak season, double that on a trip that
             runs across from the Tokaido onto the Sanyo line, such as Tokyo–Hiroshima. Kanazawa → Kyoto{" "}
             {yen(F.kanazawaKyoto)} is JR West&apos;s HOKURIKU One-way Ticket for visitors (Hokuriku Shinkansen and
-            Thunderbird via Tsuruga), read {TODAY}. Tokyo–Kanazawa {yen(F.kanazawa)} is JR West&apos;s Kagayaki
+            Thunderbird via Tsuruga), read {TODAY}; both trains are also on the{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link>. Tokyo–Kanazawa {yen(F.kanazawa)} is JR West&apos;s Kagayaki
             e-ticket fare, read {checkedLabel("2026-11-11")} for our{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa guide</Link>, and Kyoto → Osaka{" "}
             {yen(F.kyotoOsaka)} is the JR local fare from JR West&apos;s fare table, read {checkedLabel("2026-11-23")}.

@@ -179,9 +179,10 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           covers the side trip into the mountains. On the Kansai side, the{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>Kansai 5 day itinerary</Link>{" "}
           shows how a week splits between Kyoto, Osaka and a longer trip. Coming from Tokyo instead? Read{" "}
-          <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa</Link>{" "}
-          and the{" "}
-          <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>.
+          <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa</Link>. This
+          pass is a Kansai–Hokuriku round trip with no Tokyo; to travel Tokyo ⇄ Osaka by way of Hokuriku, the{" "}
+          <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> (¥35,000, 7
+          days) adds the Hokuriku Shinkansen to Tokyo and the Narita and Haneda trains.
         </p>
       }
       faq={[
@@ -209,7 +210,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
       related={[
         { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
-        { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026" },
+        { href: "/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR West All Area Pass 2026: Price, Coverage & How to Buy" },
       ]}
       banner={{
