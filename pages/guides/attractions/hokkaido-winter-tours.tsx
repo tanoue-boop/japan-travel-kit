@@ -703,7 +703,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary (2027): Winter, Otaru & Asahiyama" },
+              { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru & Ski" },
               { href: "/guides/attractions/furano-biei-tour", title: "Furano & Biei Day Tour from Sapporo: Winter Light-Ups" },
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo (2027)" },
               { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours (2027): 4–11 Feb" },

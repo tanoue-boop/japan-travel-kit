@@ -121,8 +121,8 @@ export default function ShirakawaGoBusPage({ updated }: { updated: PageUpdated }
           For the rest of the trip, see the{" "}
           <Link href="/guides/attractions/takayama-shirakawago-tour" style={linkStyle}>Takayama and Shirakawa-go
           tour</Link> guide, the{" "}
-          <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go winter
-          light-up</Link>, the{" "}
+          <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go light-up
+          2027</Link> guide, the{" "}
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" style={linkStyle}>Kanazawa 2-day itinerary</Link>{" "}
           and the{" "}
           <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku Area

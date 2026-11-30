@@ -448,7 +448,7 @@ export default function WhereToStayInSapporoPage({ updated }: { updated: PageUpd
             Last checked: 2026-11-29 — {ext(JR_FARE_URL, "JR Hokkaido fares")} and {ext(JR_AIRPORT_URL, "airport line")}.
             The 35-minute run is JR Hokkaido&apos;s winter model route and the Snow Light Path dates are the Otaru
             Tourism Association&apos;s, as carried on our <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo
-            3 day itinerary</Link>.
+            3-day itinerary</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={OTARU_HOTELS} {...kBtn} className={styles.pickCta}>

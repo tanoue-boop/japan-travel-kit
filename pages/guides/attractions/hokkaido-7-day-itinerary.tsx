@@ -1046,7 +1046,8 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             treating it like a Honshu week and changing hotel every two nights — which on an island this
             size means spending the week on trains. Four nights in Sapporo and two in Furano gets you
             everything below with no rushed morning, and the two optional swaps in the table are the only
-            ones worth making.
+            ones worth making. With only three nights, keep the one Sapporo hotel and follow our{" "}
+            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> instead.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1377,7 +1378,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sapporo 3 Day Itinerary (2027): Winter, Otaru &amp; Asahiyama</p>
+                <p className={styles.relatedTitle}>Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru &amp; Ski</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

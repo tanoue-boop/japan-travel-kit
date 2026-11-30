@@ -460,7 +460,7 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
           <h2 className={styles.sectionTitle}>What Comes After the Airport?</h2>
           <p className={styles.bodyText}>
             Three days in the city are laid out in the{" "}
-            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3 day itinerary</Link>, and a week around
+            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link>, and a week around
             the island in the <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7 day itinerary</Link>.
             For a ski day from a Sapporo hotel, see the{" "}
             <Link href="/guides/attractions/sapporo-ski-day-trip">Sapporo ski day trip</Link>; to send cases ahead

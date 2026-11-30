@@ -49,7 +49,7 @@ const H1 = "ชิราคาวาโกะ ไลท์อัพ 2027: วั
 const DESC =
   "ชิราคาวาโกะ ไลท์อัพ 2027 มี 4 คืน 11–31 ม.ค. ต้องจองล่วงหน้า เทียบทัวร์ชมไฟประดับจากนาโกย่า";
 
-const OWN = dateLabel("2026-11-16", LOCALE);
+const OWN = dateLabel("2026-11-30", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -292,7 +292,7 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -368,7 +368,7 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
             <strong>11 มกราคม (วันจันทร์ วันหยุดนักขัตฤกษ์) 17, 24 และ 31 มกราคม 2027</strong> ทุกคืนเวลา 17:30–19:30 น. ที่หมู่บ้านโอกิมาจิ งานครั้งที่ 41 จัดขึ้นตามวันดังกล่าวทั้งหมด สมาคมอาจยกเลิกงานคืนใดคืนหนึ่งหากคลื่นอากาศหนาวที่ปกคลุมทั่วประเทศทำให้การเดินทางติดขัดอย่างหนัก รูปแบบการจองสิทธิ์เข้าหมู่บ้านจะเป็นตัวกำหนดว่าคุณขึ้นไปยังจุดชมวิวได้หรือไม่:
           </p>
           <Table
-            head={["วิธีจองสิทธิ์เข้างาน", "ขึ้นจุดชมวิวได้หรือไม่", "สถานะ (16 พ.ย. 2026)", "จองที่ไหน"]}
+            head={["วิธีจองสิทธิ์เข้างาน", "ขึ้นจุดชมวิวได้หรือไม่", "สถานะ (30 พ.ย. 2026)", "จองที่ไหน"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>

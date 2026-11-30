@@ -51,6 +51,12 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *       Kanazawa–Takayama 2h15m, ¥4,200; reserved seating, sales one month ahead; last
  *       Shirakawa-go departures 17:30 to Kanazawa and to Takayama
  *
+ * Re-read 30 Nov 2026 (task-jtk-20261130-I01): events/441/ unchanged (four dates, complete
+ *   advance reservation + entry tickets, stays by lottery not first come, parking sale 2 on
+ *   1 Dec 2026 13:00 at ¥7,000 / ¥10,000, agency plans linked 2 Dec 13:00); events/459/ now
+ *   returns an empty page; nouhibus.co.jp and hokutetsu.co.jp light-up pages unchanged (prices,
+ *   times, sale dates). Title moved to "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours".
+ *
  * Carried with its date: Nohi Bus's notice of a Takayama–Shirakawa-go fare of ¥2,900 from
  * 1 Dec 2026 (takayama-shirakawago-tour, read 6 Nov 2026).
  * Klook: 80951 and 79800 confirmed in the www.klook.com index on 16 Nov 2026. No Klook price.
@@ -59,7 +65,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 const ROUTE = "/guides/attractions/shirakawago-winter-light-up";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const OWN = checkedLabel("2026-11-16");
+const OWN = checkedLabel("2026-11-30");
 const NOHI_FARE_READ = checkedLabel("2026-11-06");
 
 /** Table 1: dates and the five ways in. First row is the answer. */
@@ -73,7 +79,7 @@ const wayRows = [
   {
     way: "Stay overnight in the village",
     deck: "Yes",
-    status: "Lottery closed 31 Oct; winners told 10 Nov. Declined rooms re-offered first come on 26 Nov 2026, 13:00",
+    status: "Lottery (not first come) closed 31 Oct; winners told 10 Nov. Declined rooms were re-offered first come from 26 Nov 2026, 13:00",
     book: "Tourist association website",
   },
   {
@@ -145,7 +151,7 @@ const stayRows = [
   {
     base: "A farmhouse inn (minshuku) in Shirakawa-go",
     why: "The only stay that includes the observation-deck ticket and the village after the coaches leave",
-    watch: "Light-up nights are by lottery (closed); cancelled rooms re-offered first come on 26 Nov 2026, 13:00",
+    watch: "Light-up nights are by lottery (closed); cancelled rooms were re-offered first come from 26 Nov 2026, 13:00",
   },
   {
     base: "Nagoya",
@@ -189,9 +195,9 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Shirakawago Winter Light Up 2027: Dates, Tickets & Tours";
+const TITLE = "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours";
 const DESCRIPTION =
-  "Shirakawago Winter Light Up: the Shirakawa-go light up 2027 is 11, 17, 24 & 31 Jan, reservation only. Compare each Shirakawago light up tour from Nagoya.";
+  "Shirakawa-go light-up 2027: 11, 17, 24 & 31 Jan, 17:30–19:30, advance reservation only, no tickets on the day. The 5 ways in, and tours from Nagoya.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -223,7 +229,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -247,7 +253,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Shirakawago Winter Light Up", item: URL },
+                { "@type": "ListItem", position: 4, name: "Shirakawa-go Light-Up 2027", item: URL },
               ],
             }),
           }}
@@ -269,7 +275,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Shirakawago Winter Light Up</span>
+          <span className={styles.breadCurrent}>Shirakawa-go Light-Up 2027</span>
         </div>
       </div>
 
@@ -278,7 +284,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Shirakawago Winter Light Up 2027: <br />Dates, Reservations and Light-Up Tours
+            Shirakawa-go Light-Up 2027: <br />Dates, Reservation and Light-Up Tours
           </h1>
           <p className={styles.heroSubtitle}>
             Four January evenings, reservation only. Every way in, the buses that bring you back the same night, and
@@ -330,12 +336,14 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>Shirakawago winter light up</strong> is on <strong>four evenings: 11, 17, 24 and 31 January
-              2027, from 17:30 to 19:30</strong>, and entry is by advance reservation only — no tickets are sold on the
-              day. Cars need a reserved parking space (the second sale opens <strong>1 December 2026 at 13:00</strong>),
-              and the last route buses leave the village at 17:30, before the lights end. A light-up bus tour from{" "}
-              <strong>Nagoya, Takayama or Kanazawa</strong> is the most reliable way in and back. Rules read on the
-              Shirakawa-go Tourist Association&apos;s site {OWN}.
+              The <strong>Shirakawa-go light-up 2027</strong> is on <strong>four evenings — 11, 17, 24 and 31 January,
+              17:30 to 19:30</strong> — and entry is by complete advance reservation with an entry ticket; no tickets are
+              sold on the day. The five ways in are a village stay (allocated by lottery, now closed), reserved parking
+              for a car or taxi (second sale <strong>1 December 2026, 13:00, ¥7,000 per car</strong>), a route-bus
+              light-up tour, or a travel agency&apos;s bus tour (plans linked <strong>2 December 2026, 13:00</strong>).
+              The last route buses leave the village at 17:30, before the lights end, so a light-up bus tour from{" "}
+              <strong>Nagoya, Takayama or Kanazawa</strong> is the most reliable way in and back (Shirakawa-go Tourist
+              Association, read {OWN}).
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={shirakawagoWinterLightUpTakayamaNagoyaBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -365,7 +373,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Way in", "Observation deck?", "Status (16 Nov 2026)", "Where to book"].map((h) => (
+                    {["Way in", "Observation deck?", "Status (30 Nov 2026)", "Where to book"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>

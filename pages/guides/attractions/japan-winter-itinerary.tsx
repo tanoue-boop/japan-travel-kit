@@ -1618,8 +1618,10 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             For one thing on this itinerary the answer is not &ldquo;advisable&rdquo; but
             &ldquo;otherwise you cannot go&rdquo;. The Shirakawa-go light-up is run on four evenings a
             year under a complete advance-reservation system, and the association&apos;s own notice says
-            in plain terms that entry tickets are not sold on the day. Everything else on this list is
-            a matter of degree.
+            in plain terms that entry tickets are not sold on the day. The five ways in and the
+            light-up buses from Takayama, Kanazawa and Nagoya are in our{" "}
+            <Link href="/guides/attractions/shirakawago-winter-light-up">Shirakawa-go light-up 2027</Link>{" "}
+            guide. Everything else on this list is a matter of degree.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1700,8 +1702,10 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             Shirakawa-go light-up. What the festival requires instead is a bed and a flight, both of
             which go months ahead. Our{" "}
             <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival tours guide</Link>{" "}
-            has the sites and the tours in full. This version keeps the Tokyo days and swaps the
-            Hokuriku leg out.
+            has the sites and the tours in full, and our{" "}
+            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link>{" "}
+            lays the festival week out as the city, Otaru and a ski day from one hotel. This version
+            keeps the Tokyo days and swaps the Hokuriku leg out.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1897,7 +1901,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Shirakawago Winter Light Up 2027: Dates, Tickets &amp; Tours</p>
+                <p className={styles.relatedTitle}>Shirakawa-go Light-Up 2027: Dates, Reservation &amp; Tours</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

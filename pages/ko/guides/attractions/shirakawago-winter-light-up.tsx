@@ -50,7 +50,7 @@ const H1 = "시라카와고 라이트업 2027: 날짜, 예약 방법, 야간 조
 const DESC =
   "시라카와고 라이트업 2027은 1월 11, 17, 24, 31일 4일뿐이며 사전 예약제입니다. 나고야 출발 투어와 버스를 비교합니다.";
 
-const OWN = dateLabel("2026-11-16", LOCALE);
+const OWN = dateLabel("2026-11-30", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -293,7 +293,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -380,7 +380,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
             달라집니다.
           </p>
           <Table
-            head={["입장 방법", "전망대 이용 여부", "현황(2026년 11월 16일)", "예약처"]}
+            head={["입장 방법", "전망대 이용 여부", "현황(2026년 11월 30일)", "예약처"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>

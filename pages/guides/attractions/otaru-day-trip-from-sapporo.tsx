@@ -1015,7 +1015,7 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sapporo 3 Day Itinerary (2027): Winter, Otaru &amp; Asahiyama</p>
+                <p className={styles.relatedTitle}>Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru &amp; Ski</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

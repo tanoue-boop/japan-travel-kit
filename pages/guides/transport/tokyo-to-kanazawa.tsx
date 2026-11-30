@@ -756,7 +756,7 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Shirakawago Winter Light Up 2027: Dates, Tickets &amp; Tours</p>
+                <p className={styles.relatedTitle}>Shirakawa-go Light-Up 2027: Dates, Reservation &amp; Tours</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

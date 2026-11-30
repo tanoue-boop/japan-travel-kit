@@ -49,7 +49,7 @@ const H1 = "白川鄉點燈 2027：日期、預約方式與合掌村點燈行程
 const DESC =
   "白川鄉點燈 2027 只有 1 月 11、17、24、31 日四個晚上，採完全預約制。比較名古屋出發的白川鄉合掌村點燈行程與高山、金澤點燈巴士。";
 
-const OWN = dateLabel("2026-11-16", LOCALE);
+const OWN = dateLabel("2026-11-30", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -292,7 +292,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -368,7 +368,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
             <strong>2027 年 1 月 11 日（星期一，國定假日）、17、24、31 日</strong>，每晚 17：30 到 19：30，在荻町舉行。第 41 屆點燈活動僅在上述日期舉行；若全國性寒流可能導致交通嚴重中斷，協會可能取消當晚活動。能否前往展望台，取決於您選擇的參加方式：
           </p>
           <Table
-            head={["參加方式", "可前往展望台？", "預約狀況（2026 年 11 月 16 日）", "預訂管道"]}
+            head={["參加方式", "可前往展望台？", "預約狀況（2026 年 11 月 30 日）", "預訂管道"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>

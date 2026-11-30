@@ -892,7 +892,7 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
             is one run through Kanazawa. Either way, the night in Kanazawa and the Shirakawa-go day are not on the
             pass, and both sell by date, so check prices, seats left and the cancellation terms on the listing once
             your dates are firm. For the four reservation-only light-up evenings in January 2027, see our{" "}
-            <Link href="/guides/attractions/shirakawago-winter-light-up">Shirakawa-go light-up guide</Link> first.
+            <Link href="/guides/attractions/shirakawago-winter-light-up">Shirakawa-go light-up 2027 guide</Link> first.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <KlookLink href={hokurikuArchPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

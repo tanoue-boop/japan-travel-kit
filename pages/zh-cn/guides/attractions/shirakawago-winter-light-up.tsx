@@ -49,7 +49,7 @@ const H1 = "白川乡点灯 2027：日期、预约方式与合掌村夜间亮灯
 const DESC =
   "白川乡点灯 2027 只有 1 月 11、17、24、31 日四个晚上，完全预约制。比较名古屋出发的白川乡合掌村夜间亮灯行程，以及高山、金泽的亮灯巴士。";
 
-const OWN = dateLabel("2026-11-16", LOCALE);
+const OWN = dateLabel("2026-11-30", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -292,7 +292,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -368,7 +368,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
             <strong>2027 年 1 月 11 日（星期一，日本法定节假日）、17、24、31 日</strong>，每晚 17:30 到 19:30，在荻町举行。第 41 届夜间亮灯活动仅在上述日期举行；如果全国性强寒潮天气可能造成交通严重中断，协会可能取消当晚活动。能否进入观景台，取决于所选择的参加方式：
           </p>
           <Table
-            head={["参加方式", "可上观景台？", "预约情况（2026 年 11 月 16 日）", "预订渠道"]}
+            head={["参加方式", "可上观景台？", "预约情况（2026 年 11 月 30 日）", "预订渠道"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>

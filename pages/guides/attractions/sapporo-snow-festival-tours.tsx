@@ -932,7 +932,10 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             Stay on Hokkaido first. Our{" "}
             <Link href="/guides/attractions/otaru-day-trip-from-sapporo">Otaru day trip from Sapporo</Link>{" "}
-            is the easy add, because its Snow Light Path overlaps most of the festival. If you have
+            is the easy add, because its Snow Light Path overlaps most of the festival. With three
+            nights, our{" "}
+            <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> puts
+            the festival sites on Day 1, Otaru on Day 2 and Asahiyama Zoo or a ski day on Day 3. If you have
             a full week, our{" "}
             <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7 day itinerary</Link> puts the
             festival inside a route that reaches Asahikawa and Furano, and if a day on the snow matters more
@@ -1021,7 +1024,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sapporo 3 Day Itinerary (2027): Winter, Otaru &amp; Asahiyama</p>
+                <p className={styles.relatedTitle}>Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru &amp; Ski</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

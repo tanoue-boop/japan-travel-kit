@@ -71,6 +71,15 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * on foot from JR Otaru Station (otaru-day-trip-from-sapporo, 1 Nov 2026); JMA 1991–2020
  * February normals for Sapporo, mean max 0.4°C, mean min −6.2°C (28 Oct 2026).
  *
+ * Re-read 30 Nov 2026 (task-jtk-20261130-I01), all unchanged: snowfes.com/news/948.html (77th
+ * festival 4 (Thu) – 11 (Thu, holiday) Feb 2027, Odori West 1–11, Tsudome, Susukino South 4–6;
+ * Sapporo Snow Sports Park 12–14 Feb 2027 at the Premist Dome as a linked event), JR Hokkaido
+ * regular tickets (¥1,230 / ¥800 / ¥5,440 / ¥680; Sapporo–Furano Area Pass ¥11,000), winter03
+ * (1hr 25min, 40 min bus, 37 min), Asahiyama Zoo fees (¥1,000, junior-high and under free) and the
+ * winter notice (11 Nov 2026 – 7 Apr 2027, closed 30 Dec – 1 Jan, penguin walk announced on SNS).
+ * Title narrowed to "Sapporo 3-day" so it no longer reads like hokkaido-7-day-itinerary,
+ * hokkaido-winter-tours, sapporo-ski-day-trip or otaru-day-trip-from-sapporo.
+ *
  * Not printed: Jozankei bus times, Nijo Market hours, the zoo's summer hours, and any
  * Klook price.
  */
@@ -78,7 +87,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 const ROUTE = "/guides/attractions/sapporo-3-day-itinerary";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const OWN = checkedLabel("2026-11-16");
+const OWN = checkedLabel("2026-11-30");
 const FEST_FAQ = checkedLabel("2026-11-06");
 const BIEI = checkedLabel("2026-11-15");
 const SUBWAY = checkedLabel("2026-10-30");
@@ -288,16 +297,16 @@ const faqItems = [
     a: `Yes, for the city and two days out. Day 1 is Odori, Nijo Market and Susukino; Day 2 is Otaru, 35 minutes away by JR for ${OTARU_FARE}; Day 3 is Asahiyama Zoo and the Biei Blue Pond by coach tour, or a ski day. For Furano, Hakodate or a second base, see the Hokkaido 7-day itinerary. Fares read on JR Hokkaido's site ${OWN}.`,
   },
   {
+    q: "When is the Sapporo Snow Festival 2027?",
+    a: `4 to 11 February 2027, the 77th edition, at Odori Park (West 1 to West 11), Susukino and Tsudome. The organisers announced the dates and will add details as they are fixed (snowfes.com, read ${OWN}). Entry to every site is free, and a linked Sapporo Snow Sports Park follows on 12–14 February at the Premist Dome.`,
+  },
+  {
     q: "Is Otaru worth a day trip from Sapporo?",
     a: `Yes. It is 35 minutes on the JR Rapid Airport for ${OTARU_FARE} each way, nothing needs booking, and the canal is about a 10-minute walk from the station. In February the Snow Light Path runs 6–13 Feb 2027, so stay into the evening that week.`,
   },
   {
     q: "Can you do Asahiyama Zoo and Biei in one day from Sapporo?",
     a: `Yes, on a coach tour of about 10 hours. By train it is hard in winter: Sapporo to Asahikawa is 1h25m (${ASAHIKAWA_FARE}), the zoo is a further 40 minutes by bus and closes its gate at 15:00, and the Blue Pond is lit after dark well beyond Biei Station.`,
-  },
-  {
-    q: "When is the Sapporo Snow Festival 2027?",
-    a: `4 to 11 February 2027, the 77th edition, at Odori Park (West 1 to West 11), Susukino and Tsudome. The organisers announced the dates and will add details as they are fixed (snowfes.com, read ${OWN}). Entry to every site is free.`,
   },
   {
     q: "Where should I stay in Sapporo for 3 days?",
@@ -321,9 +330,9 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Sapporo 3 Day Itinerary (2027): Winter, Otaru & Asahiyama";
+const TITLE = "Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru & Ski";
 const DESCRIPTION =
-  "Sapporo 3 day itinerary: the city, Otaru (35 min by JR), then Asahiyama Zoo or skiing. 3 days in Sapporo: a Sapporo itinerary winter plan and what to book.";
+  "Sapporo 3-day itinerary for winter: Snow Festival 4–11 Feb 2027, Otaru 35 min by JR for ¥800, then Asahiyama Zoo or a ski day, all from one Sapporo hotel.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -383,7 +392,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -407,7 +416,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Sapporo 3 Day Itinerary", item: URL },
+                { "@type": "ListItem", position: 4, name: "Sapporo 3-Day Itinerary", item: URL },
               ],
             }),
           }}
@@ -429,7 +438,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Sapporo 3 Day Itinerary</span>
+          <span className={styles.breadCurrent}>Sapporo 3-Day Itinerary</span>
         </div>
       </div>
 
@@ -438,7 +447,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Sapporo 3 Day Itinerary (2027): <br />3 Days in Sapporo, Winter Edition
+            Sapporo 3-Day Itinerary (Winter 2026-27): <br />Snow Festival, Otaru &amp; Ski
           </h1>
           <p className={styles.heroSubtitle}>
             One hotel, three days: the city, the canal town, and the zoo where penguins walk in the snow — with the
@@ -490,14 +499,13 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              A <strong>Sapporo 3 day itinerary</strong> is the city on Day 1, Otaru on Day 2 and Asahikawa on Day 3.
-              On <strong>Day 1</strong>, take the Rapid Airport in (37 minutes, {AIRPORT_FARE}) and walk Odori Park,
-              Nijo Market and Susukino. On <strong>Day 2</strong>, go to <strong>Otaru, 35 minutes by JR for{" "}
-              {OTARU_FARE}</strong>, for the canal and Sakaimachi. On <strong>Day 3</strong>, take a coach tour of about
-              10 hours to <strong>Asahiyama Zoo and the Biei Blue Pond light-up</strong>, or spend the day skiing near
-              the city. In winter, time the trip for the <strong>Sapporo Snow Festival, 4–11 February 2027</strong>,
-              and book the hotel first. Times and fares read on JR Hokkaido&apos;s site, the zoo&apos;s site and the
-              festival&apos;s site {OWN}.
+              The <strong>Sapporo Snow Festival 2027 runs 4–11 February</strong> (the 77th, free at Odori, Susukino
+              and Tsudome), so a winter <strong>Sapporo 3-day itinerary</strong> is best planned around that week from
+              one hotel near Sapporo Station. Day 1 is the city — Odori Park, Nijo Market and Susukino, 37 minutes and{" "}
+              {AIRPORT_FARE} from New Chitose by the Rapid Airport; Day 2 is <strong>Otaru, 35 minutes by JR for{" "}
+              {OTARU_FARE}</strong>; Day 3 is a ski day near the city or a coach tour of about 10 hours to{" "}
+              <strong>Asahiyama Zoo and the Biei Blue Pond</strong>. Dates, times and fares read on the festival&apos;s,
+              JR Hokkaido&apos;s and the zoo&apos;s own sites {OWN}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Choosing the base for all three days? <Link href="/guides/attractions/where-to-stay-in-sapporo">Where to stay

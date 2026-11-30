@@ -806,7 +806,8 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             includes an observation-deck ticket. Read on{" "}
             <a href="https://shirakawa-go.gr.jp/events/441/" target="_blank" rel="noopener">shirakawa-go.gr.jp</a> and{" "}
             <a href="https://www.hokutetsu.co.jp/news/shirakawago-lightup2027/" target="_blank" rel="noopener">hokutetsu.co.jp</a>,{" "}
-            {OWN}.
+            {OWN}. The five ways in, and the Takayama and Nagoya light-up buses, are compared in our{" "}
+            <Link href="/guides/attractions/shirakawago-winter-light-up">Shirakawa-go light-up 2027</Link> guide.
           </p>
         </section>
 
@@ -900,7 +901,7 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour: Which Departure to Book" },
-              { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawago Winter Light Up 2027: Dates, Tickets & Tours" },
+              { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
               { href: "/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)" },
