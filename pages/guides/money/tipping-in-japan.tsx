@@ -328,7 +328,9 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             Whether that bill is paid by card or in yen is the other question at the till, and our{" "}
             <Link href="/guides/money/cash-vs-card-japan" style={linkStyle}>cash vs card in Japan</Link> guide sets
-            out, place by place, what each one takes.
+            out, place by place, what each one takes; which card to pay with so the bill carries no foreign
+            transaction fee is in our{" "}
+            <Link href="/guides/money/best-travel-card-japan" style={linkStyle}>best travel card for Japan</Link> guide.
           </p>
         </section>
 

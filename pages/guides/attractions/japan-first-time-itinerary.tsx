@@ -169,7 +169,9 @@ const days: Day[] = [
       <>
         Spend the morning in Asakusa, leave the bags at your hotel, then ride west in the afternoon. The
         train is about 2 hours on a Nozomi on JR Central&apos;s own figure, at ¥13,970 on smartEX. Seat E
-        is the Mt Fuji side. A case over 160 cm needs a seat with a baggage area, reserved in advance.
+        is the Mt Fuji side. A case over 160 cm needs a seat with a baggage area, reserved in advance. First
+        time on the bullet train? Our <Link href="/guides/transport/shinkansen-guide">Shinkansen guide</Link> covers
+        how to buy, reserve and board.
       </>
     ),
     stops: [

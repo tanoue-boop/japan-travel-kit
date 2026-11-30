@@ -52,10 +52,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets";
-const TITLE = "오사카 가이유칸 입장권 2026: 요금, 예매, 추천 시간";
-const H1 = "오사카 가이유칸 입장권 2026: 요금과 방문하기 좋은 시간";
+// C01 (30 Nov 2026): official name and price band lead, as on the English page.
+const TITLE = "오사카 가이유칸 입장권 2026: ¥2,700~¥3,200·혼잡";
+const H1 = "오사카 가이유칸 입장권 2026: ¥2,700~¥3,200, 혼잡 시간과 사전 예매";
 const DESC =
-  "가이유칸 입장권 성인 ¥2,700~3,200(날짜별), 초·중학생 ¥1,400~1,650. 30일 전부터 시간 지정 예매, 재입장 불가.";
+  "오사카 가이유칸 입장권 성인 ¥2,700~¥3,200(날짜별), 초·중학생 ¥1,400~¥1,650. 붐비는 날과 사전 예매 필요 여부.";
 
 const CHECKED_ISO = "2026-11-19";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -528,7 +529,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
               미만은 무료입니다
             </strong>
             . 수족관의 변동 요금제에 따라 날짜마다 요금이 정해지므로 붐비는 날일수록 범위의 위쪽 요금이 됩니다(kaiyukan.com,{" "}
-            {CHECKED} 확인). 날짜와 시간을 지정해 입장하며, 예매가 필수는 아니지만 매표소는 당일 입장권만 판매하고 원하는
+            2026-11-30 확인). 가이유칸은 혼잡 예보를 공개하지 않지만, 성인 ¥3,200인 날은 15:00 이후만 온라인 예약할 수 있고
+            ¥3,500인 날은 예약을 받지 않아 가장 붐비는 날을 알 수 있습니다. 날짜와 시간을 지정해 입장하며, 예매가 필수는 아니지만 매표소는 당일 입장권만 판매하고 원하는
             시간이 남아 있지 않을 수 있으므로, 약 30일 전부터 판매하는 공식 전자 티켓을 사는 것이 안전합니다. 가이유칸은
             오사카 메트로 주오선 오사카코역 1번 출구에서 걸어서 약 5분이고, 수족관은 일방통행 관람 경로를 한 바퀴 도는 데
             90~120분이 걸린다고 안내합니다.

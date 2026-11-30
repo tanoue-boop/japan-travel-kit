@@ -59,8 +59,10 @@ const ADULT = priceLabel(P.adult, LOCALE);
 const CHILD = priceLabel(P.child, LOCALE);
 
 const ROUTE = "/zh-cn/guides/attractions/teamlab-planets-tickets";
-const TITLE = "teamLab Planets 门票 2026：丰洲官网票价与入场时段";
-const DESC = `teamLab Planets 门票官网价：成人 ${ADULT}，需指定日期与入场时段，现场不售票；水深可达膝盖。可在 Klook 预约时段。`;
+// C01 (30 Nov 2026): the official store's Dec–Jan range leads, as on the English page.
+const TITLE = "teamLab Planets 门票官方价 ¥3,600～¥5,800";
+const DESC = "teamLab Planets 门票官方价：成人 ¥3,600～¥5,800（按日期与时段），4～12 岁 ¥1,500，现场不售票，附 Klook 比较。";
+const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 // 2026-11-13（task-jtk-20261113-C01）：用 teamLab 的镜像页 art.team-lab.cn/en/e/planets 重新查阅，
 // 票价、开放时间、闭馆日与「水深可达成人膝盖」均未变动。详见英文版。
 const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
@@ -250,7 +252,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            teamLab Planets 门票 2026： <br />丰洲官网票价、入场时段与预约方式
+            teamLab Planets 门票 2026： <br />官方价 ¥3,600～¥5,800、官方售票网站与 Klook
           </h1>
           <p className={styles.heroSubtitle}>
             丰洲 teamLab Planets 的门票多少钱、什么时候开放、怎么预约，以及从新丰洲站或丰洲站怎么走。
@@ -270,8 +272,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Planets 门票</strong>在官方售票网站的价格是成人 <strong>¥3,800 起</strong>、初中生和高中生
-            ¥2,800、4～12 岁 <strong>¥1,500</strong>，3 岁及以下免费。每张票都要指定日期与入场时间，美术馆现场不售票；
+            <strong>teamLab Planets 门票</strong>在官方售票网站的日历上，2026 年 12 月至 2027 年 1 月成人为 <strong>¥3,600～¥5,800</strong>（按日期与入场时间，平日周末不分）、初中生和高中生 ¥2,800、4～12 岁 <strong>¥1,500</strong>，3 岁及以下免费。官方售票网站是 <strong>{STORE_URL}</strong>，Klook 是官方列出的销售渠道之一。每张票都要指定日期与入场时间，美术馆现场不售票；
             官方未公布参观时长，建议馆内预留 <strong>1.5～2 小时</strong>，再加上官方售票网站提醒的 30～60 分钟入场等候。
             全程赤脚，涉水作品的水深可达<strong>成人膝盖</strong>，请穿短裤或裤腿可以卷到膝盖以上的长裤。
           </p>
@@ -289,6 +290,15 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           把两者并排列出；想把 teamLab 和其他东京必去景点排进同一趟行程，请看{" "}
           <Link href="/zh-cn/guides/attractions/things-to-do-tokyo">东京必去景点与门票价格</Link>。
         </p>
+
+        {/* C01 (30 Nov 2026): same question H2 as the English page. */}
+        <section className={styles.bodySection}>
+          <h2 className={styles.sectionTitle}>Klook 比 teamLab 官方售票网站便宜吗？</h2>
+          <p className={styles.bodyText}>不一定。官方售票网站成人 ¥3,600～¥5,800（按日期与时段），Klook 的 teamLab Planets 门票 US$22.59 起，同样按日期变动；请用同一天、同一入场时间比较两边。</p>
+          <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
+          </p>
+        </section>
 
         <EsimCtaTop />
 

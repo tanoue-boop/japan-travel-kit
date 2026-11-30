@@ -392,9 +392,13 @@ const moreFaqItems = [
   },
 ];
 
-const TITLE = "Sagano Romantic Train Tickets 2026: When to Book & Seats";
+// C01 (30 Nov 2026): the winter closure and the 2027 train lead the title — the top results (Klook,
+// Headout, AAA) are listings that state neither. Re-read the same day: the operator's 25 Nov 2026
+// release (news/6056) — new train debuts 1 Mar 2027, current cars' last service 29 Dec 2026.
+const TITLE = "Sagano Romantic Train 2026: Winter Closure & Tickets";
 const DESCRIPTION =
-  "When to book the Sagano Romantic Train: seats open at 00:00 JST one month ahead, ¥880 one way. Nov–Dec 2026 running days, winter closure and links.";
+  "Sagano Romantic Train: ¥880 until the last run on 29 Dec 2026, closed 30 Dec–28 Feb, then a new train from 1 Mar 2027 at ¥1,500 with the seat fee.";
+const RELEASE_1125_URL = "https://www.sagano-kanko.co.jp/news/6056/";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/sagano-romantic-train-tickets") },
@@ -488,7 +492,7 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Sagano Romantic Train Tickets 2026: <br />When to Book, Seats and Running Days
+            Sagano Romantic Train 2026: <br />Winter Closure, Tickets &amp; the New Train From March 2027
           </h1>
           <p className={styles.heroSubtitle}>
             Kyoto&apos;s torokko train up the Hozugawa gorge. Seats open a month ahead, the current cars
@@ -516,6 +520,13 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
 
         {/* Answer-first: the first body paragraph, ahead of the Quick Answer box. */}
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>The Sagano Romantic Train runs until 29 December 2026, is closed from 30 December 2026 to 28
+            February 2027, and restarts on 1 March 2027 with a new train</strong>, when a {SEAT_FEE_ADULT} seat fee
+            takes an adult seat from {ADULT} to {ADULT_2027}. The operator&apos;s 25 November 2026 release confirms
+            the current cars&apos; last service on 29 December and the new train&apos;s debut on 1 March (re-read 30
+            November 2026).
+          </p>
           <p className={styles.bodyText}>
             <strong>When to book the Sagano Romantic Train:</strong> tickets go on sale on the operator&apos;s
             website at <strong>00:00 Japan time one month before you ride</strong>, so 29 December 2026, the
@@ -871,6 +882,10 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
             {" "}and its 2026 calendar. The release does not say how deck places are sold, whether standing
             tickets continue, or what group fares will be from March 2027. The operator&apos;s new-train page
             lists a further release as coming soon, so check its site before you plan around those.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30 · {RELEASE_1125_URL} (current cars retire after 29 December 2026; new train
+            from 1 March 2027) · https://www.sagano-kanko.co.jp/news/5535/
           </p>
         </section>
 

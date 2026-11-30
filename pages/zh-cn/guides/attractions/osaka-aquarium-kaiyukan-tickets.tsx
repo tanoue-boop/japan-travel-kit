@@ -51,10 +51,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets";
-const TITLE = "大阪海游馆门票 2026：票价、入场时段与最佳时间";
-const H1 = "大阪海游馆门票 2026：票价与最佳参观时间";
+// C01 (30 Nov 2026): official name and price band lead, as on the English page.
+const TITLE = "大阪海游馆门票 2026：¥2,700–¥3,200 与人流时段";
+const H1 = "大阪海游馆门票 2026：¥2,700–¥3,200、人流时段与是否需提前购票";
 const DESC =
-  "海游馆门票成人按日期 ¥2,700–3,200、中小学生 ¥1,400–1,650。电子票约 30 天前开售并指定时段，不能再入馆。";
+  "大阪海游馆门票成人按日期 ¥2,700–¥3,200（¥3,500 的日子不接受预约）、中小学生 ¥1,400–¥1,650。哪天最拥挤、是否需要提前购票。";
 
 const CHECKED_ISO = "2026-11-19";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -521,7 +522,7 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>大阪海游馆门票成人 ¥2,700–¥3,200、小学生与初中生 ¥1,400–¥1,650、3 岁以上幼儿 ¥700–¥800，未满 3 岁免费</strong>。票价按水族馆的浮动票价制逐日设定，越拥挤的日子越接近区间上限（kaiyukan.com，{CHECKED} 确认）。入馆需指定日期和时段：不一定要预约，但售票处只卖当日票，也可能没有你想要的时段，所以大约 30 天前开售的官方电子票最稳妥。海游馆距大阪地铁中央线大阪港站 1 号出口步行约 5 分钟，水族馆表示单向参观路线走一圈约 90–120 分钟。
+            <strong>大阪海游馆门票成人 ¥2,700–¥3,200、小学生与初中生 ¥1,400–¥1,650、3 岁以上幼儿 ¥700–¥800，未满 3 岁免费</strong>。票价按水族馆的浮动票价制逐日设定，越拥挤的日子越接近区间上限（kaiyukan.com，2026-11-30 确认）。海游馆未公布人流预测，但最拥挤的日子可从预约规则看出：成人 ¥3,200 的日子只能预约 15:00 以后的时段，¥3,500 的日子不接受预约。入馆需指定日期和时段：不一定要预约，但售票处只卖当日票，也可能没有你想要的时段，所以大约 30 天前开售的官方电子票最稳妥。海游馆距大阪地铁中央线大阪港站 1 号出口步行约 5 分钟，水族馆表示单向参观路线走一圈约 90–120 分钟。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

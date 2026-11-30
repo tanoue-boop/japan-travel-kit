@@ -98,7 +98,9 @@ export default function KyotoRailwayMuseumTicketsPage({ updated }: { updated: Pa
               10:00 to 17:00, with no entry after 16:30. It closes every Wednesday and from 30 December to 1 January,
               but opens on public holidays and in the spring (25 March – 7 April) and summer (21 July – 31 August)
               breaks. The museum is in Umekoji Park, a short walk from Umekoji-Kyotonishi Station on the JR Sagano
-              Line, one stop from Kyoto.
+              Line, one stop from Kyoto. The same line runs on to Saga-Arashiyama for the torokko train — its winter
+              closure and the new train from March 2027 are in our{" "}
+              <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets</Link> guide.
             </p>
           ),
           ctas: [{ href: kyotoRailwayMuseumTicket.url, label: "Book the Kyoto Railway Museum on Klook →" }],

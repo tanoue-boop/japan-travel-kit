@@ -676,7 +676,10 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             If a physical SIM is the answer, our{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>airport SIM card guide</Link>{" "}
-            lists the counters and vending machines at Narita, Haneda and Kansai, with hours.
+            lists the counters and vending machines at Narita, Haneda and Kansai, with hours. Studying for longer
+            than 93 days? The{" "}
+            <Link href="/guides/esim/japan-sim-card-for-students" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan SIM card for students</Link>{" "}
+            guide covers the resident monthly plan you sign once your residence card has an address.
           </p>
         </section>
 

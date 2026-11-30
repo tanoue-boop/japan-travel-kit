@@ -356,7 +356,12 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               pocket WiFi Japan
             </Link>{" "}
-            guide compares rental prices per day, company by company, with the total for 5, 7 and 14 days.
+            guide compares rental prices per day, company by company, with the total for 5, 7 and 14 days, and
+            our{" "}
+            <Link href="/guides/esim/japan-esim-data-plans" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan eSIM data plans
+            </Link>{" "}
+            guide works out how many GB a day the eSIM side needs.
           </p>
           <div className={styles.picksList}>
             {pocketWifis.map((item) => {

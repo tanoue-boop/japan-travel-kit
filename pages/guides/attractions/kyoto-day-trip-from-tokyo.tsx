@@ -276,7 +276,12 @@ export default function KyotoDayTripFromTokyoPage({ updated }: { updated: PageUp
             about <strong>2 hours 10 minutes</strong> each way, a return in a reserved Ordinary seat on smartEX
             is <strong>{RETURN}</strong> in regular season ({ONE_WAY} each way), and you get about{" "}
             <strong>6–8 hours</strong> in Kyoto. That is enough for Fushimi Inari, Kiyomizu-dera and Gion, but
-            not for Arashiyama and Kinkaku-ji as well. Fare and times read on {CHECKED}.
+            not for Arashiyama and Kinkaku-ji as well. Fare and times read on {CHECKED}. With a night in Kyoto,
+            Arashiyama&apos;s torokko ride fits the second morning — the{" "}
+            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets</Link> guide
+            has the winter closure and when seats open. If it is your first bullet train, the{" "}
+            <Link href="/guides/transport/shinkansen-guide">Shinkansen guide</Link> walks through buying, reserving
+            and boarding.
           </p>
         </section>
 

@@ -375,9 +375,12 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/osaka-aquarium-kaiyukan-tickets") },
 });
 
-const TITLE = "Osaka Aquarium Kaiyukan Tickets 2026: Price, Best Time to Go";
+// C01 (30 Nov 2026): the official name and price band lead (Bing 59 impressions at 5.1 with no click; the
+// top results are reseller listings). /info/group/ and /info/ticket/ re-read the same day: bands
+// unchanged, ¥3,200 dates bookable from 15:00 only, ¥3,500 dates not bookable, window same-day only.
+const TITLE = "Osaka Aquarium Kaiyukan 2026: ¥2,700–¥3,200 Tickets, Crowds";
 const DESC =
-  "Kaiyukan tickets 2026: Osaka Aquarium adults ¥2,700–3,200 by date, kids ¥1,400–1,650, age 3+ ¥700–800. Timed e-tickets 30 days ahead; Osakako 5 min.";
+  "Osaka Aquarium Kaiyukan tickets: adults ¥2,700–¥3,200 by date (¥3,500 days walk-in only), kids ¥1,400–¥1,650. When it is busy and whether to book ahead.";
 
 export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -467,7 +470,7 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Osaka Aquarium Kaiyukan Tickets 2026: <br />Price &amp; Best Time to Go
+            Osaka Aquarium Kaiyukan 2026: <br />¥2,700–¥3,200 Tickets, Crowds &amp; Booking Ahead
           </h1>
           <p className={styles.heroSubtitle}>
             Kaiyukan tickets by age, the official signals on when it is busy, how long one lap takes,
@@ -500,10 +503,12 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
             <strong>Osaka Aquarium Kaiyukan tickets cost ¥2,700–¥3,200 for an adult, ¥1,400–¥1,650
             for an elementary or junior-high child and ¥700–¥800 for an infant aged 3 and over, and
             under-3s go free</strong> — the price is set per date under the aquarium&apos;s dynamic
-            pricing, so busier dates sit at the top of the band (kaiyukan.com, checked {CHECKED}).
-            Entry is by date and time: booking is not compulsory, but the window sells same-day tickets
-            only and may not have your time, so the official e-ticket, on sale from about 30 days
-            before, is the safe route. Kaiyukan is about a 5-minute walk from Exit 1 of Osakako Station
+            pricing, so busier dates sit at the top of the band (kaiyukan.com, re-read 30 November 2026).
+            Kaiyukan publishes no crowd forecast, but its busiest dates show in the booking rules: on
+            ¥3,200 adult dates online booking opens only from 15:00, and on ¥3,500 dates no booking is
+            taken at all. Entry is by date and time: booking is not compulsory, but the window sells
+            same-day tickets only and may not have your time, so the official e-ticket, on sale from
+            about 30 days before, is the safe route. Kaiyukan is about a 5-minute walk from Exit 1 of Osakako Station
             on the Osaka Metro Chuo Line, and the aquarium puts one lap of its one-way route at 90–120
             minutes.
           </p>
@@ -642,7 +647,7 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-23 — <a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>{" "}
+            Last checked: 2026-11-30 — <a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>{" "}
             (price bands and booking notes); {CHECKED_ISO} — <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>{" "}
             (dynamic pricing, price calendar, disability rule) and{" "}
             <a href={OFFICIAL.santaMaria} target="_blank" rel="noopener">suijo-bus.osaka/intro/santamaria/</a> (set ticket).

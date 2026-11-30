@@ -261,7 +261,11 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
               <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
                 겨울철 삿포로에서 니세코 가는 법(영어)
               </Link>
-              에서 공항 출발 스키 버스를 확인하세요.
+              에서 공항 출발 스키 버스를 확인하세요. 개장일과 리프트권은{" "}
+              <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>
+                삿포로 니세코 스키장
+              </Link>{" "}
+              안내에 있습니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TRANSFERS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -351,7 +355,11 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
             <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
               니세코 이동편(영어)
             </Link>
-            도 같은 공항에서 출발합니다.
+            도 같은 공항에서 출발합니다.{" "}
+            <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>
+              니세코 스키장 개장일
+            </Link>
+            은 2026년 11월 28일입니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TRANSFERS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

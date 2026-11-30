@@ -47,10 +47,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/sagano-romantic-train-tickets";
 const SLUG = "sagano-romantic-train-tickets";
-const TITLE = "嵯峨野小火車 2026：購票時間、座位與行駛日期";
-const H1 = "嵯峨野小火車（嵐山小火車）2026：購票時間、座位與行駛日期";
+// C01 (30 Nov 2026): winter closure and the 2027 train lead, as on the English page.
+const TITLE = "嵯峨野小火車 2026：冬季停駛與車票";
+const H1 = "嵯峨野小火車（嵐山小火車）2026：冬季停駛、車票與 2027 年 3 月新列車";
 const DESC =
-  "嵯峨野小火車於乘車日 1 個月前的日本時間 00:00 開放線上購票，單程 ¥880。整理 2026 年 11、12 月行駛日期、冬季停駛與 2027 年新列車。";
+  "嵯峨野小火車 12 月 29 日前單程 ¥880，12 月 30 日至 2 月 28 日停駛，2027 年 3 月 1 日起新列車座位 ¥1,500。";
 
 const LAST_CHECKED = "2026-11-16";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
@@ -396,6 +397,9 @@ export default function ZhTwSaganoRomanticTrainTicketsPage({ updated }: { update
         <Disclosure />
 
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>嵯峨野小火車行駛至 2026 年 12 月 29 日，2026 年 12 月 30 日至 2027 年 2 月 28 日停駛，2027 年 3 月 1 日起以新列車恢復行駛。</strong>屆時加收 {SEAT_FEE_ADULT} 座位費，成人座位由 {ADULT} 變為 {ADULT_2027}。營運公司 2026 年 11 月 25 日的新聞稿確認現有列車於 12 月 29 日最後營運、新列車 3 月 1 日首航（2026-11-30 確認，https://www.sagano-kanko.co.jp/news/6056/）。
+          </p>
           <p className={styles.bodyText}>
             <strong>嵯峨野小火車（嵯峨野觀光小火車／Sagano Romantic Train）的購票時間如下：</strong>營運公司嵯峨野觀光鐵道的官網在<strong>乘車日 1 個月前的日本時間 00:00</strong> 開賣，所以現有列車最後行駛日（2026 年 12 月 29 日）的車票，於 11 月 29 日 00:00 開賣。根據營運公司資訊，賞楓期約為<strong>11 月中旬至 12 月上旬</strong>，若要在這段期間搭乘，請於開賣當天 00:00 購票：營運公司並未公布車票多快售罄，網路預售票售罄後，只能到車站售票櫃檯購買當日票或限量站票。票價為單程成人 <strong>{ADULT}</strong>、兒童 <strong>{CHILD}</strong>，<strong>2026 年 12 月 30 日至 2027 年 2 月 28 日停駛</strong>；<strong>2027 年 3 月 1 日</strong>起改用新列車營運，另收 {SEAT_FEE_ADULT} 座位費，含座位的票價為 <strong>{ADULT_2027}</strong>，並改為 <strong>30 天前</strong>開賣。以上官方資料於 {CHECKED}確認。
           </p>

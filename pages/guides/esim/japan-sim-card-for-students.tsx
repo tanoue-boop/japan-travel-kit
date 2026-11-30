@@ -94,7 +94,9 @@ import { EsimCtaTop } from "../../../components/EsimCta";
 /** The date every figure and rule on this page was read off its own source. */
 const CHECKED = "30 Oct 2026";
 /** The two starting prices quoted in the hero, re-read on sakuramobile.jp/monthly/price/ for task jtk-20261110-C01. */
-const RECHECKED = "14 Nov 2026";
+// 30 Nov 2026 (task-jtk-20261130-C01): re-read — Voice + Data 5 GB 2,980 JPY (3,278 tax incl.), Data Only
+// 5 GB 2,480 JPY (2,728), activation 5,500 JPY, student coupon 1,100 JPY off: unchanged.
+const RECHECKED = "30 Nov 2026";
 
 /** Sakura Mobile's own affiliate link — the same one the review page uses. */
 const SAKURA_AFFILIATE = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -261,8 +263,10 @@ const faqItems = [
     a: `Two resident monthly plans, each in seven tiers from 5 GB to 100 GB: Voice + Data from ${VOICE_FROM}/month (¥3,278 tax incl.) with a 070, 080 or 090 number, and Data Only from ${DATA_FROM}/month (¥2,728 tax incl.). The 15 GB tier is ¥3,480 with a number or ¥2,980 without. Both carry a ${ACTIVATION} activation fee, ${STUDENT_OFF} less (${ACTIVATION_AFTER}) with the coupon code "studentdiscount", and run month to month with no lock-in. Sakura Mobile states that no Japanese bank account is needed and any international credit or debit card is accepted. Read on sakuramobile.jp on ${RECHECKED}.`,
   },
   {
-    q: "Do I need a residence card to get a SIM in Japan on a student visa?",
-    a: `For a resident monthly plan, in practice yes — for a travel product, no. Sakura Mobile's application page accepts three documents: a Residence Card or a My Number Card, each valid and showing your current address, for an eSIM QR by email or a SIM by delivery; or a passport, where you collect at an airport counter or its Shinjuku office. Its resident plan guide adds the detail that catches people out — the card "must be registered with your current address", and the card handed over at immigration has a blank address field until the ward office prints one on it. A travel eSIM needs nothing at all: Sakura Mobile's own data-only travel eSIM states no ID verification is required, and no tourist eSIM compared here asks for a document either. Read on ${CHECKED}.`,
+    // C01 (30 Nov 2026): the question in the landing query's words ("student visa").
+    q: "Can I get a SIM card in Japan on a student visa?",
+    a: `Yes. On a student visa you can sign a resident monthly plan once your residence card shows your registered address — Sakura Mobile from ${DATA_FROM}/month data only or ${VOICE_FROM} with a Japanese number (re-read ${RECHECKED}) — and before that a travel eSIM needs no document at all. For the resident plan the card is needed in practice; for a travel product it is not.`
+      + ` Sakura Mobile's application page accepts three documents: a Residence Card or a My Number Card, each valid and showing your current address, for an eSIM QR by email or a SIM by delivery; or a passport, where you collect at an airport counter or its Shinjuku office. Its resident plan guide adds the detail that catches people out — the card "must be registered with your current address", and the card handed over at immigration has a blank address field until the ward office prints one on it. A travel eSIM needs nothing at all: Sakura Mobile's own data-only travel eSIM states no ID verification is required, and no tourist eSIM compared here asks for a document either. Read on ${CHECKED}.`,
   },
   {
     q: "Can students get a Japanese SIM without a bank account?",
@@ -301,10 +305,12 @@ const faqItems = [
 // Nov 21 C01: 0% CTR at position 8.1 after the 14 Nov rewrite. Title and H1 now open on the
 // full search phrase ("International Students") and carry the monthly floor price; the H1 adds
 // the documents, which is the other half of what these searches are asking.
-const TITLE = `Japan SIM Card for International Students: From ${DATA_FROM}/mo`;
-const H1 = `Japan SIM Card for International Students (2026): From ${DATA_FROM}/Month, Residence Card, No Bank Account`;
+// C01 (30 Nov 2026): "Monthly Plans from ¥…" — the top results (GoGoNihon, KCP, Sakura Mobile's own blog)
+// carry no price in the title; the landing queries are student visa / student esim / sakura mobile plans.
+const TITLE = `Japan SIM Card for Students 2026: Monthly Plans from ${DATA_FROM}`;
+const H1 = `Japan SIM Card for Students 2026: Monthly Plans From ${DATA_FROM}, Student Visa and Residence Card`;
 const DESCRIPTION =
-  `Japan SIM card for international students: from ${DATA_FROM}/mo (${VOICE_FROM} with a number). Needs a residence card showing your address; no bank account required.`;
+  `Japan SIM card for students: Sakura Mobile monthly plans from ${DATA_FROM} (${VOICE_FROM} with a number). On a student visa you need a residence card with your address.`;
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/esim/japan-sim-card-for-students") },
@@ -606,6 +612,21 @@ export default function JapanSimCardForStudentsPage({ updated }: { updated: Page
             60 GB one, which is ¥6,980 against ¥3,480 and roughly ¥21,000 across six months — enough that our{" "}
             <Link href="/guides/esim/japan-home-internet-for-foreigners">home internet guide for foreigners</Link>{" "}
             is worth reading before you pick a tier rather than after. Tiers and prices read {CHECKED}.
+          </p>
+        </section>
+
+        {/* C01 (30 Nov 2026): the landing query "student visa" as its own question H2. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Student visa</span>
+          <h2 className={styles.sectionTitle}>Can I get a SIM card in Japan on a student visa?</h2>
+          <p className={styles.bodyText}>
+            Yes: on a student visa you can sign Sakura Mobile&apos;s monthly plan from <strong>{DATA_FROM}</strong>{" "}
+            (data only) or <strong>{VOICE_FROM}</strong> with a Japanese number once your residence card shows
+            your registered address, and until then a travel eSIM needs no ID at all. The activation fee is{" "}
+            {ACTIVATION}, or {ACTIVATION_AFTER} with the student coupon.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30 · https://www.sakuramobile.jp/monthly/price/
           </p>
         </section>
 

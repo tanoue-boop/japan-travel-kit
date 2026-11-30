@@ -124,7 +124,9 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
           <Link href="/guides/attractions/osaka-2-day-itinerary" style={linkStyle}>Osaka 2-day itinerary</Link>. For an
           onsen town rather than a city spa, see the{" "}
           <Link href="/guides/attractions/arima-onsen-taiko-no-yu" style={linkStyle}>Taiko no Yu</Link> guide.
-          {" "}For a family morning before the baths, <Link href="/guides/attractions/kids-plaza-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kids Plaza Osaka</Link> opens at 9:30 (¥1,500 for adults).
+          {" "}For a family morning before the baths, <Link href="/guides/attractions/kids-plaza-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kids Plaza Osaka</Link> opens at 9:30 (¥1,500 for adults). For another indoor half-day in Osaka, the{" "}
+          <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Osaka Aquarium Kaiyukan tickets</Link>{" "}
+          guide has the ¥2,700–¥3,200 adult band by date.
           {" "}For a second bathhouse, <Link href="/guides/attractions/solaniwa-onsen-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Solaniwa Onsen</Link> at Osaka Bay Tower is ¥2,310–3,630 for adults by date, ¥1,980 after 5 p.m. on A and B days.
         </p>
       }

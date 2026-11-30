@@ -36,13 +36,21 @@ const JP_CHECKED = "22 November 2026";
  * AI-mode questions "top-rated multi-currency cards for expats / students / freelancers in
  * Japan?", which are about a card issued to someone living in Japan rather than to a visitor.
  */
-const wiseJapanRows = [
-  { item: "Answer: Wise card for a Japan address", value: "1,200 JPY to order, no subscription", note: "The multi-currency card with published Japan-resident fees" },
-  { item: "Paying abroad or in another currency", value: "No overseas transaction fee (海外事務手数料)", note: "A conversion fee applies when money changes currency" },
-  { item: "ATM withdrawals up to 25,000 JPY a month", value: "Free", note: "The ATM operator may add its own fee" },
-  { item: "ATM withdrawals above 25,000 JPY a month", value: "100 JPY + 1.75% of the excess", note: "Resets on the 1st of each month" },
-  { item: "Replacement card", value: "640 JPY", note: "Expired cards are replaced free" },
+/**
+ * 30 Nov 2026 (task-jtk-20261130-C01): Revolut's Japan Standard plan added next to Wise. revolut.com
+ * answers an automated read with a challenge page (HTTP 403), so its figures were read from Revolut's
+ * own pages in the search index: revolut.com/en-JP/legal/standard-fees/ (ATM ¥25,000 a month free,
+ * then 2%) and help.revolut.com/en-JP (exchange 0.5% above ¥300,000 a rolling month, 1% at weekends).
+ * The Wise column was re-read on wise.com/jp/pricing/card-fees the same day (unchanged).
+ */
+const japanResidentRows = [
+  { item: "Answer: the card to open with a Japan address", wise: "Wise: 1,200 JPY to order, no subscription", revolut: "Revolut Standard: free plan" },
+  { item: "Paying abroad or in another currency", wise: "No overseas transaction fee (海外事務手数料); a conversion fee applies", revolut: "No extra fee up to 300,000 JPY of exchanges a rolling month, 0.5% above; 1% at weekends" },
+  { item: "Free ATM cash a month", wise: "25,000 JPY", revolut: "25,000 JPY" },
+  { item: "ATM cash above the free amount", wise: "100 JPY + 1.75% of the excess", revolut: "2% of the amount withdrawn" },
+  { item: "The ATM operator’s own fee", wise: "May apply on top", revolut: "May apply on top" },
 ];
+const REVOLUT_JP_FEES_URL = "https://www.revolut.com/en-JP/legal/standard-fees/";
 
 /** "2026-11-10" -> "10 November 2026": a full visible date, matching dateModified. */
 function fullDate(iso: string): string {
@@ -315,6 +323,10 @@ const howToUseSteps = [
 
 const faqItems = [
   {
+    q: "What are the top-rated multi-currency cards for expats and students in Japan?",
+    a: "For someone with a Japanese address, Wise and Revolut both publish Japan-resident fees and both give 25,000 JPY of free ATM cash a month. Wise's Japanese card costs 1,200 JPY with no overseas transaction fee and charges 100 JPY + 1.75% above the allowance; Revolut's free Standard plan charges 2% above it and 0.5% on exchanges over 300,000 JPY a month (1% at weekends). Read on wise.com/jp and revolut.com/en-JP, 30 November 2026.",
+  },
+  {
     q: "Can I use a credit card in Japan?",
     a: "Yes — credit cards are accepted at most hotels, department stores, convenience stores, chain restaurants, and tourist-facing businesses. However, many smaller restaurants, local cafes, temples, and market vendors are cash only. Always carry ¥10,000–¥20,000 in cash as a backup, even if you plan to pay by card wherever possible.",
   },
@@ -370,7 +382,8 @@ const FAQ_KEEP = [
   "Does Starling work in Japan?",
   "Does Wise charge for ATM withdrawals in Japan?",
   "How much does a Japanese ATM charge a foreign card?",
-  "Can I use a credit card in Japan?",
+  // 30 Nov 2026 (C01): the expat/student AI-mode question replaces the generic credit-card one.
+  "What are the top-rated multi-currency cards for expats and students in Japan?",
 ];
 const faqShown = FAQ_KEEP.map((q) => {
   const item = faqItems.find((f) => f.q === q);
@@ -380,9 +393,11 @@ const faqShown = FAQ_KEEP.map((q) => {
 
 // 22 Nov 2026 (C01): "Wise vs Revolut vs Starling" — the three brand names the page's
 // queries carry (best travel card for japan / starling bank in japan) — lead after the year.
-const TITLE = "Best Travel Card for Japan 2026: Wise vs Revolut vs Starling";
+// 30 Nov 2026 (C01): "0% FX Cards Compared" leads — the top results are credit-card roundups
+// (FinanceBuzz, WalletHub, ShopBack); this page's angle is the fee-free debit cards by country.
+const TITLE = "Best Travel Card for Japan 2026: 0% FX Cards Compared";
 const META =
-  "Best travel card for Japan 2026: Wise vs Revolut vs Starling, plus Monzo and US no-FX cards, by fee, free ATM allowance by country and Japanese ATM limits.";
+  "Best travel card for Japan 2026: Starling and Monzo add no FX fee, Wise from 0.24%. Free ATM cash by country (400 AUD, 250 USD) and Revolut for expats.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/money/best-travel-card-japan") } });
 
@@ -470,7 +485,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             Updated <time dateTime={updated.iso}>{fullDate(updated.iso)}</time>
           </p>
           <h1 className={styles.heroTitle}>
-            Best Travel Card for Japan 2026: <br />Wise vs Revolut vs Starling, 6 Cards Compared by Fees
+            Best Travel Card for Japan 2026: <br />0% FX Cards Compared — Wise, Revolut, Starling and Monzo
           </h1>
           <p className={styles.heroSubtitle}>
             Japan still runs partly on cash — so the card that suits a trip here is the one with the
@@ -524,6 +539,39 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--red)", fontWeight: 600 }}>IC cards in Japan</Link>.
             How the card sits next to cash, ATMs and tax-free shopping is set out in our{" "}
             <Link href="/guides/money" style={{ color: "var(--red)", fontWeight: 600 }}>money in Japan</Link> guide.
+          </p>
+          {/* 30 Nov 2026 (C01): one row per country the queries name (from Australia / UK / US). */}
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Travelling from", "Card to take first", "Free ATM cash", "Card cost"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { from: "Australia", card: "Wise", atm: "400 AUD a month, then 2.69% of the excess", cost: "10 AUD one-off" },
+                    { from: "United Kingdom", card: "Starling (or Wise as a second card)", atm: "Starling: no Starling fee, up to £300 a day; Wise: 250 GBP a month", cost: "Starling: free · Wise: 7 GBP" },
+                    { from: "United States", card: "Wise + a no-foreign-transaction-fee credit card", atm: "Wise: 250 USD a month, then 1.95 USD + 1.95% per withdrawal", cost: "Wise: 9 USD one-off" },
+                  ].map((r, i) => (
+                    <tr key={r.from} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{r.from}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{r.card}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{r.atm}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{r.cost}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30 · https://wise.com/au/pricing/card-fees · https://wise.com/gb/pricing/card-fees ·
+            https://wise.com/us/pricing/card-fees · https://www.starlingbank.com/travel/. The Japanese ATM
+            operator&apos;s own fee is separate in every row.
           </p>
           <a href={WISE_CARD_CTA} className={styles.verdictBtn} target="_blank" rel={WISE_REL}>
             Get a Wise card before you fly →
@@ -687,26 +735,27 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>Living in Japan</span>
           <h2 className={styles.sectionTitle}>Top-rated multi-currency cards for expats in Japan?</h2>
           <p className={styles.bodyText}>
-            For an expat with a Japanese address, the multi-currency card with published Japan-resident fees is
-            Wise&apos;s Japanese card: 1,200 JPY to order, no overseas transaction fee, and ATM cash free to 25,000
-            JPY a month, then 100 JPY + 1.75% of the excess.
+            For an expat with a Japanese address, the two multi-currency cards with published Japan-resident fees are
+            Wise and Revolut, and both give 25,000 JPY of free ATM cash a month. Wise&apos;s Japanese card costs 1,200
+            JPY with no overseas transaction fee and charges 100 JPY + 1.75% above the allowance; Revolut&apos;s free
+            Standard plan charges 2% above it, and 0.5% on exchanges over 300,000 JPY a month (1% at weekends).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Wise card, Japan account", "Fee", "Note"].map((h) => (
+                    {["Japan-resident account", "Wise (Japan)", "Revolut Standard (Japan)"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {wiseJapanRows.map((row, i) => (
+                  {japanResidentRows.map((row, i) => (
                     <tr key={row.item} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
                       <td className={styles.tdProvider}>{row.item}</td>
-                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.value}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.note}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.wise}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.revolut}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -714,17 +763,19 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-22 · https://wise.com/jp/pricing/card-fees. The 25,000 JPY allowance is the Japan
-            account&apos;s; a card registered in another country keeps that country&apos;s allowance from the table
-            further down. No ranking site or rating is used here — &ldquo;top-rated&rdquo; is the search wording,
-            and the answer is the card whose Japan fees are published.
+            Last checked: 2026-11-30 · https://wise.com/jp/pricing/card-fees · {REVOLUT_JP_FEES_URL} ·
+            help.revolut.com/en-JP. The 25,000 JPY allowances are the Japan accounts&apos;; a card registered in
+            another country keeps that country&apos;s allowance from the table further down. No ranking site or
+            rating is used here — &ldquo;top-rated&rdquo; is the search wording, and the answer is the two cards
+            whose Japan fees are published.
           </p>
 
           <h2 className={styles.sectionTitle} style={{ marginTop: "2.5rem" }}>Top-rated multi-currency cards for students in Japan?</h2>
           <p className={styles.bodyText}>
             A student enrolled in Japan with a Japanese address can hold the same Wise Japan card (1,200 JPY, 25,000
-            JPY of free ATM cash a month); a student on a short exchange who keeps a home bank account should use the
-            home-country card from the country table below, such as Wise at 250 USD, 250 GBP or 250 EUR a month.
+            JPY of free ATM cash a month) or Revolut&apos;s free Standard plan (25,000 JPY free, then 2%); a student
+            on a short exchange who keeps a home bank account should use the home-country card from the country
+            table below, such as Wise at 250 USD, 250 GBP or 250 EUR a month.
           </p>
           <p className={styles.bodyText}>
             Students who also need a phone line set up in Japan will find the SIM side in{" "}

@@ -68,7 +68,10 @@ const SPECS_CHECKED = "29 Oct 2026";
 // snippet has no badge or slug text to fall back on.
 // CTR pass, 22 Nov 2026 (task-jtk-20261122-C01): the size range leads — "1GB to Unlimited" is the
 // number a searcher scans for — and the question H2 is the verbatim "How much data do I need for Japan?".
-const TITLE = "Japan eSIM Data Plans 2026: 1GB to Unlimited Compared";
+// CTR pass, 30 Nov 2026 (task-jtk-20261130-C01): the per-day question leads — the landing queries
+// are trip lengths (one week, 24 days), and the top results (Ubigi, Vodafone, GigSky) sell plans
+// by size without answering how many GB a day.
+const TITLE = "Japan eSIM Data Plans 2026: How Many GB per Day?";
 const H1 = TITLE;
 const ROUTE = "/guides/esim/japan-esim-data-plans";
 
@@ -158,9 +161,9 @@ const pickSources = Array.from(
 ).map((id) => getProvider(id));
 
 // Read from the daily feed, so the plan named in the snippet is the one on sale.
-const DESCRIPTION = `Japan eSIM data plans: 0.5–1 GB a day, so 7 GB a week, 10 GB for 10 days. Cheapest 10 GB: ${planName(
-  TEN_DAY_PICK
-)} ${planPrice(TEN_DAY_PICK)} (${checkedLabel}), or Klook eSIM.`;
+const DESCRIPTION = `Japan eSIM data plans: about 1 GB a day — 7 GB for one week, 10 GB for 10 days. Cheapest 7 days ${planPrice(
+  WEEK_PICK
+)}, 10 days ${planPrice(TEN_DAY_PICK)}, a month ${planPrice(MONTH_PICK)} (${checkedLabel}).`;
 
 const dataUsage = [
   { activity: "Google Maps navigation", perDay: "~50 MB" },
@@ -527,7 +530,10 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             A Japan trip needs about <strong>1 GB of eSIM data a day</strong>: 0.5 GB a day for maps and
             messaging only, 1 GB with video calls and some streaming, 1.5 GB if you tether a laptop — so{" "}
             <strong>7 days</strong> needs 3.5–10.5 GB, <strong>10 days</strong> 5–15 GB and{" "}
-            <strong>14 days</strong> 7–21 GB. The cheapest Japan eSIM data plan on sale is{" "}
+            <strong>14 days</strong> 7–21 GB. At 1 GB a day, the cheapest plan that covers{" "}
+            <strong>one week</strong> is {planName(WEEK_PICK)} at {planPrice(WEEK_PICK)}, <strong>two weeks</strong>{" "}
+            {planName(FORTNIGHT_PICK)} at {planPrice(FORTNIGHT_PICK)} and <strong>up to 30 days</strong>{" "}
+            {planName(MONTH_PICK)} at {planPrice(MONTH_PICK)}. The cheapest Japan eSIM data plan on sale is{" "}
             <strong>{label(cheapestOverall)}</strong>, and the cheapest that covers 10 days at 1 GB a day is{" "}
             <strong>{planName(TEN_DAY_PICK)} at {planPrice(TEN_DAY_PICK)}</strong> (prices checked {checkedLabel}).
             Those per-day figures are planning arithmetic rather than a provider claim, and they sit well inside

@@ -121,13 +121,23 @@ const heavyPick = cheapestForTrip(HEAVY_GB);
  * eSIM") followed by the two numbers the snippet has to carry — the allowance most trips
  * need and the cheapest plan on sale that holds it for all ten days, read from the daily feed.
  */
-const TITLE = `10-Day Japan eSIM 2026: 10GB from ${normalPick ? formatUsd(normalPick.priceUsd) : "$12"}, 5 Plans Compared`;
+/**
+ * 30 Nov 2026 (task-jtk-20261130-C01): "Japan eSIM for 10 Days: Cheapest Plans from $…" — the top results
+ * (Japan Wireless, MobiMatter, Simcardo) lead with unlimited plans; the "from" figure is the cheapest
+ * non-Holafly plan of any size that stays valid all ten days, read from the daily feed.
+ */
+const tenDayFrom = cheapestForTrip(0);
+const TITLE = `Japan eSIM for 10 Days: Cheapest Plans from ${tenDayFrom ? formatUsd(tenDayFrom.priceUsd) : "$5"} (2026)`;
 const H1 = TITLE;
 
 // Read from the daily feed, so the plan named in the snippet is always the one on sale.
-const DESCRIPTION = `10-day Japan eSIM: 10GB (1GB a day) is enough for most trips. Cheapest 10GB valid all 10 days: ${
+const DESCRIPTION = `Japan eSIM for 10 days: from ${planPriceOf(tenDayFrom)} (${tenDayFrom?.name ?? "small plan"}); 10GB, enough for most trips, from ${
   normalPick ? `${normalPick.provider} ${formatUsd(normalPick.priceUsd)}` : "see below"
-}. 5GB light, 15GB if you tether.`;
+}. Validity checked, not just GB.`;
+
+function planPriceOf(p: EsimPlanRow | null): string {
+  return p ? formatUsd(p.priceUsd) : "—";
+}
 
 const planName = (p: EsimPlanRow | null) => (p ? `${p.provider} ${p.name}` : "—");
 const planPrice = (p: EsimPlanRow | null | EsimPlan) => (p ? formatUsd(p.priceUsd) : "—");
@@ -483,6 +493,16 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
 
         {/* The answer, first. */}
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>
+              The cheapest Japan eSIM for 10 days is {planName(tenDayFrom)} at {planPrice(tenDayFrom)}, and the
+              cheapest unlimited plan still valid on day ten is{" "}
+              {cheapestUnlimitedRow
+                ? `${getProvider(cheapestUnlimitedRow.id).name}'s ${cheapestUnlimitedRow.plan.name} at ${formatUsd(cheapestUnlimitedRow.plan.priceUsd)}`
+                : "listed in the unlimited table below"}
+            </strong>{" "}
+            (prices checked {pricesCheckedAt}).
+          </p>
           <p className={styles.bodyText}>
             <strong>Yes — 10 GB is enough for 10 days in Japan</strong> for most travellers, and the
             cheapest 10 GB plan valid for all ten days is{" "}

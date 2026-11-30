@@ -581,7 +581,9 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             our <Link href="/guides/money/currency-exchange-japan">currency exchange guide</Link> compares the
             airport counters, city bureaux and ATMs for getting that cash. Which machines take a foreign card,
             from 7-Eleven to Japan Post Bank, is in our{" "}
-            <Link href="/guides/money/atms-in-japan">ATMs in Japan guide</Link>.
+            <Link href="/guides/money/atms-in-japan">ATMs in Japan guide</Link>, and the card that adds no
+            foreign transaction fee to all of it, by the country you bank in, is compared in our{" "}
+            <Link href="/guides/money/best-travel-card-japan">best travel card for Japan</Link> guide.
           </p>
           <p className={styles.bodyText}>
             Nothing needs adding on top for tips: JNTO says restaurants, taxis and hotels in Japan do not expect

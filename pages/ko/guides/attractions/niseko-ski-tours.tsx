@@ -70,8 +70,10 @@ const PEAK_DAY = "¥13,500";
 const REGULAR_DAY = "¥12,600";
 const EARLY_DAY = "¥8,800";
 
-// Season dates and every lift-pass price re-read on niseko.ne.jp/en/lift/ on 22 Nov 2026 (C01).
-const REREAD_ISO = "2026-11-22";
+// Season dates and every lift-pass price re-read on niseko.ne.jp/en/lift/ on 22 Nov 2026 (C01), and again
+// on 30 Nov 2026 (task-jtk-20261130-C01): all four areas from 28 Nov 2026, 1-day ¥13,500 peak — unchanged;
+// Grand Hirafu's notice of 28 Nov 2026 (grand-hirafu.jp/news/2026-27-season-open/) confirms the opening.
+const REREAD_ISO = "2026-11-30";
 const REREAD = dateLabel(REREAD_ISO, LOCALE);
 const SAPPORO_BUS = "3시간 6분";
 const SAPPORO_BUS_FARE = "¥6,000";
@@ -211,6 +213,11 @@ const faqItems = [
     a: `네. 다만 즉흥적으로 가지 말고 예약한 일정으로 가세요. 홋카이도 중앙버스의 니세코 스키 버스는 삿포로역에서 니세코 히라후 웰컴센터까지 ${SAPPORO_BUS}, 편도 ${SAPPORO_BUS_FARE}(왕복 ¥10,000)이고 ${SAPPORO_BUS_PERIOD}에 예약제로 운행합니다(확인일 ${REREAD}). 왕복 6시간 이상이라 직접 짠 당일치기는 낮 시간 대부분이 이동입니다. 이를 해결하는 상품은 버스 이동과 정해진 스키 시간을 묶어 판매하며, 보통 그랜드 히라후 약 6시간에 리프트권이 포함되고 삿포로 시내 여러 곳에서 탑승합니다. 이틀을 원한다면 숙박이 포함된 2~3일 투어가 맞습니다. 바람으로 산이 닫히면(상부 리프트에서 특히 자주 있습니다) 같은 버스망을 쓰는 노보리베쓰·도야호 일정이 대안입니다.`,
   },
   {
+    // C01 (30 Nov 2026): the landing query "니세코 스키장 개장일" as a FAQPage question.
+    q: "니세코 스키장 개장일은 언제인가요?",
+    a: `2026-27 시즌 니세코 유나이티드 4개 스키장은 모두 ${SEASON_OPEN}에 개장했으며, 그랜드 히라후는 11월 28일 개장을 공식 공지했습니다. 폐장 예정일은 안누푸리와 그랜드 히라후 2027년 5월 5일, 하나조노 4월 11일, 니세코 빌리지 4월 4일입니다. 삿포로역에서 히라후까지는 예약제 스키 버스로 ${SAPPORO_BUS}(${SAPPORO_BUS_PERIOD} 운행)입니다. 니세코 유나이티드·그랜드 히라후 공식 사이트 확인일 ${REREAD}.`,
+  },
+  {
     q: "니세코 스키 투어는 예약해야 하나요, 아니면 직접 갈 수 있나요?",
     a: `어디에 묵느냐에 따라 완전히 달라집니다. 니세코에 묵는다면 투어는 필요 없습니다. 공항 버스, 강습, 장비 대여, 리프트권만 예약하면 나머지는 따로 준비할 것이 거의 없습니다. 호텔과 식당이 많은 삿포로에 묵는다면 가이드 일정이 니세코에서 스키를 타는 가장 현실적인 방법입니다. 삿포로역에서 히라후까지 스키 버스로 ${SAPPORO_BUS}이라 당일치기를 직접 계획하면 낮 시간 대부분을 버스에서 보내기 때문입니다. 삿포로 출발 리프트권 + 버스 상품은 그랜드 히라후 6시간에 교통편과 리프트권을 한 번에 예약합니다. 세 번째는 일행 중 일부만 스키를 타는 경우로, 스키 타는 인원수가 아니라 차량당 요금을 내는 전용 차량이 맞습니다.`,
   },
@@ -270,10 +277,12 @@ const nisekoSameTrip: KlookTripPrepItem[] = [
 // The H1 opens with the title's exact words, so the search result has one wording.
 // 22 Nov 2026 (task-jtk-20261122-C01): the lift-pass number now sits in the title, and the
 // three things the query asks about follow in search order (리프트권・렌탈・셔틀).
-const TITLE = "니세코 스키 투어 2026-27: 리프트권 ¥13,500・렌탈";
-const H1 = "니세코 스키 투어 2026-27: 리프트권 ¥13,500, 장비 대여, 삿포로·공항 셔틀버스";
+// 30 Nov 2026 (task-jtk-20261130-C01): the landing queries are 삿포로 니세코 스키장 / 니세코 스키장 개장일, so
+// the opening date and the Sapporo transfer lead; the top Korean results are news items on the opening.
+const TITLE = "니세코 스키 2026｜개장일·리프트권·삿포로 이동";
+const H1 = "니세코 스키 2026｜개장일 11월 28일, 리프트권 ¥13,500, 삿포로에서 3시간 6분";
 const DESC =
-  "니세코 스키 투어: 11월 28일 개장, 리프트권 1일 ¥8,800~¥13,500, 삿포로역 스키 셔틀버스 3시간 6분. 투어는 클룩 예약.";
+  "니세코 스키장 2026-27 개장일은 11월 28일, 리프트권 1일 ¥8,800~¥13,500, 삿포로역에서 스키 버스 3시간 6분.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -323,7 +332,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
         {/* Answer first: the first body paragraph, ahead of the booking box. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>니세코의 4개 스키장은 모두 {SEASON_OPEN}</strong>에 개장하며, 삿포로역에서 니세코 히라후까지는 예약제 스키 버스로 <strong>{SAPPORO_BUS}</strong>(편도 {SAPPORO_BUS_FARE}, {SAPPORO_BUS_PERIOD} 운행)이 걸립니다. 신치토세 공항에서는 예약제 직행버스로 {AIRPORT_BUS}이고, 올 마운틴 리프트권(올 마운틴 패스) 1일권은 성인 성수기 {PEAK_DAY}입니다. 삿포로에 숙박한다면 왕복 버스와 그랜드 히라후 6시간 리프트권이 포함된 당일 투어를, 니세코에 숙박한다면 공항 셔틀버스·장비 대여·강습을 각각 예약하는 편이 좋습니다.
+<strong>니세코의 4개 스키장은 모두 {SEASON_OPEN}</strong>에 개장했으며(그랜드 히라후 11월 28일 개장 공지, {REREAD} 확인), 삿포로역에서 니세코 히라후까지는 예약제 스키 버스로 <strong>{SAPPORO_BUS}</strong>(편도 {SAPPORO_BUS_FARE}, {SAPPORO_BUS_PERIOD} 운행)이 걸립니다. 신치토세 공항에서는 예약제 직행버스로 {AIRPORT_BUS}이고, 올 마운틴 리프트권(올 마운틴 패스) 1일권은 성인 성수기 {PEAK_DAY}입니다. 삿포로에 숙박한다면 왕복 버스와 그랜드 히라후 6시간 리프트권이 포함된 당일 투어를, 니세코에 숙박한다면 공항 셔틀버스·장비 대여·강습을 각각 예약하는 편이 좋습니다.
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

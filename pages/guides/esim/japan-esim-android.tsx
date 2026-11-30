@@ -566,6 +566,9 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
             <EsimRelatedCard href="/guides/esim/japan-esim-students">
               Best eSIM for Japan for Students (2026): Priced by the Study Month
             </EsimRelatedCard>
+            <EsimRelatedCard href="/guides/esim/japan-sim-card-for-students">
+              Japan SIM Card for Students 2026: Monthly Plans from ¥2,480
+            </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-family-group">
               Japan eSIM for Family &amp; Group Travel (2026): Cost Per Head
             </EsimRelatedCard>

@@ -47,9 +47,11 @@ const SAME_DAY = teamlabSameDayCards("planets", "ko");
 const notInTopCards = (item: { url: string }) => !SAME_DAY.cards.some((c) => c.url === item.url);
 
 const ROUTE = "/ko/guides/attractions/teamlab-planets-tickets";
-const TITLE = "팀랩 플래닛 예약 2026: 티켓 공식 가격·입장 시간";
+// C01 (30 Nov 2026): the official store's Dec–Jan range leads, as on the English page.
+const TITLE = "팀랩 플래닛 예약 2026: 공식가 ¥3,600~¥5,800";
 const DESC =
-  "팀랩 플래닛 티켓은 공식 스토어 기준 성인 ¥3,800부터, 날짜·입장 시간 지정제이며 현장 판매는 없습니다. 클룩에서 회차 예약.";
+  "팀랩 플래닛 티켓 공식 스토어 성인 ¥3,600~¥5,800(날짜·회차별), 4~12세 ¥1,500. 현장 판매 없음, 클룩 비교.";
+const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 // 2026-11-13 (task-jtk-20261113-C01): teamLab's mirror art.team-lab.cn/en/e/planets re-read —
 // prices, hours, closed days and the knee-height water line unchanged. See the English page.
 const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
@@ -242,7 +244,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>
-            팀랩 플래닛 티켓 예약 2026: <br />공식 가격, 입장 시간, 예약 방법
+            팀랩 플래닛 티켓 2026: <br />공식 가격 ¥3,600~¥5,800, 공식 스토어와 클룩
           </h1>
           <p className={styles.heroSubtitle}>
             도요스 팀랩 플래닛의 입장권 가격과 운영 시간, 예약 방법, 신토요스역과 도요스역에서 가는 방법을
@@ -263,8 +265,10 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>팀랩 플래닛 티켓</strong>은 공식 티켓 스토어 기준 성인 <strong>¥3,800부터</strong>, 중・고등학생
-            ¥2,800, 만 4~12세 <strong>¥1,500</strong>이며 만 3세 이하는 무료입니다. 모든 티켓은 날짜와 입장 시간을
+            <strong>팀랩 플래닛 티켓</strong>은 공식 티켓 스토어 달력 기준 2026년 12월~2027년 1월 성인{" "}
+            <strong>¥3,600~¥5,800</strong>(날짜·입장 시간별, 평일·주말 구분 없음), 중・고등학생 ¥2,800, 만 4~12세{" "}
+            <strong>¥1,500</strong>이며 만 3세 이하는 무료입니다. 공식 티켓 스토어는 <strong>{STORE_URL}</strong>
+            이고, 클룩은 공식 스토어가 안내하는 판매처 중 하나입니다. 모든 티켓은 날짜와 입장 시간을
             지정해 구매해야 하며, 미술관 현장에서는 판매하지 않으며, 팀랩은 소요 시간을 공개하지 않으므로 관내 관람 시간{" "}
             <strong>1.5~2시간</strong>에 공식 스토어가 안내하는 입장 대기 30~60분을 더해 잡으세요. 맨발로 관람하고 물
             작품에서는 수심이 <strong>성인 무릎 높이</strong>까지 올라오므로 반바지나 무릎 위까지 걷어 올릴 수 있는 바지를
@@ -283,6 +287,18 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <Link href="/ko/guides/attractions/teamlab-tokyo-tickets">팀랩 플래닛 보더리스 비교</Link>에서 두 곳을
           나란히 볼 수 있습니다.
         </p>
+
+        {/* C01 (30 Nov 2026): same question H2 as the English page. */}
+        <section className={styles.bodySection}>
+          <h2 className={styles.sectionTitle}>클룩이 공식 팀랩 티켓 스토어보다 저렴한가요?</h2>
+          <p className={styles.bodyText}>
+            항상 그렇지는 않습니다. 공식 스토어는 성인 ¥3,600~¥5,800(날짜·회차별)이고 클룩의 팀랩 플래닛 티켓은
+            US$22.59부터이며 역시 날짜별로 가격이 바뀌므로, 같은 날짜·같은 입장 시간으로 두 곳을 비교하세요.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
+          </p>
+        </section>
 
         <EsimCtaTop />
 

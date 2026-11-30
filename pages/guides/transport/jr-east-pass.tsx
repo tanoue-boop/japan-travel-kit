@@ -58,7 +58,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * ---------------------------------------------------------------------------
  */
 
-const CHECKED_ISO = "2026-11-17";
+// 30 Nov 2026 (task-jtk-20261130-C01): eastpass.html and the 28 Jan 2026 press PDF re-read through the
+// jreast.co.jp-restricted search index — ¥35,000 / ¥17,500 (5 days), ¥50,000 / ¥25,000 (10 days),
+// consecutive days, non-Japanese passport holders: unchanged.
+const CHECKED_ISO = "2026-11-30";
 const CHECKED = checkedLabel(CHECKED_ISO);
 // The ¥52,000 worked example, the partner-railway list and the buying steps were read on 3 Nov 2026;
 // the prices, the consecutive-day rule and the 13 March 2026 end of the area passes were re-read on 17 Nov.
@@ -70,9 +73,11 @@ const PASS_5 = "¥35,000";
 const PASS_10 = "¥50,000";
 const MODEL_ROUTE = "¥52,000";
 
-const TITLE = "JR East Pass 2026: Price, Coverage & Is It Worth It?";
+// C01 (30 Nov 2026): the price leads — japan-guide, Tokyo Cheapo and Klook's blog lead with the name only,
+// and Klook's still describes four area passes.
+const TITLE = "JR East Pass 2026: ¥35,000 Price, Coverage & Is It Worth It";
 const DESCRIPTION =
-  "JR East Pass 2026: ¥35,000 for 5 days or ¥50,000 for 10, one pass for Tohoku and Nagano-Niigata since March 2026. Shinkansen covered, Kanazawa not.";
+  "JR East Pass 2026: one pass, ¥35,000 for 5 days or ¥50,000 for 10, covering Tohoku, Niigata and Nagano shinkansen since March 2026. Kanazawa not included.";
 
 const priceRows = [
   { item: "5 consecutive days", adult: PASS_5, child: "¥17,500", note: "Starting on the day you choose." },
@@ -379,7 +384,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            JR East Pass 2026: <br />Price, Coverage &amp; Is It Worth It?
+            JR East Pass 2026: <br />¥35,000 Price, Coverage &amp; Is It Worth It?
           </h1>
           <p className={styles.heroSubtitle}>
             One pass for all of eastern Japan since March 2026 — what JR East charges, where it stops, and when the
@@ -431,7 +436,8 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>JR East Pass</strong> (JR EAST PASS) costs <strong>{PASS_5}</strong> for 5 consecutive days
+              The <strong>JR East Pass</strong> (JR EAST PASS) is one pass for every JR East line from Tokyo to Aomori,
+              Niigata and Nagano, and costs <strong>{PASS_5}</strong> for 5 consecutive days
               or <strong>{PASS_10}</strong> for 10 (children ¥17,500 and ¥25,000). Since 14 March 2026 it is a single
               pass: the old <strong>Tohoku-area and Nagano/Niigata-area passes stopped being sold on 13 March 2026</strong>,
               and the 5-day flexible format went with them. It covers every JR East line in ordinary-car reserved or

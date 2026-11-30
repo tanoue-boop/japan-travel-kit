@@ -688,7 +688,8 @@ export default function TokyoBayCruisePage({ updated }: { updated: PageUpdated }
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            On the Toyosu side of the bay, <Link href="/guides/attractions/manyo-club-toyosu-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Manyo Club Toyosu</Link> is ¥3,850 for adults, 10:00 to 3:00.
+            On the Toyosu side of the bay, <Link href="/guides/attractions/manyo-club-toyosu-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Manyo Club Toyosu</Link> is ¥3,850 for adults, 10:00 to 3:00, and the official prices and time slots for the museum a short walk
+            from Shin-Toyosu are in our <Link href="/guides/attractions/teamlab-planets-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>teamLab Planets tickets</Link> guide.
           </p>
         </section>
         <EsimCtaBottom />

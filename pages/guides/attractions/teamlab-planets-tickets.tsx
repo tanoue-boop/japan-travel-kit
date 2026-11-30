@@ -158,8 +158,9 @@ const faqItems = [
     a: "Individual admission times do. On 30 Nov 2026 the official calendar already showed at least one sold-out slot on most December dates — 10:00 and 10:30 on 1 and 31 December — and there is no door sale to fall back on. Book once your dates are fixed; an Entrance Pass can be moved up to 2 hours before its admission time, three changes at most.",
   },
   {
-    q: "How long do you need at teamLab Planets?",
-    a: `teamLab states no visit length. Plan on 1.5 to 2 hours inside, including the lockers and drying off. Add the 30 to 60 minute wait the official store warns about, and do not book anything tight straight afterwards. At busy times the official store says guests who have stayed a long time may be asked to move on. Read on ${CHECKED}.`,
+    // C01 (30 Nov 2026): replaces "How long do you need" (still answered in the hours table).
+    q: "Is Klook cheaper than the official teamLab ticket store?",
+    a: "Not as a rule. The official teamLab Planets TOKYO ticket store (teamlabplanets.dmm.com) charges an adult ¥3,600–¥5,800 by date and admission time for December 2026 to January 2027, and Klook's teamLab Planets ticket starts from US$22.59 and also prices by date. Compare the same date and slot on both; Klook is one of the sellers the official store names. Checked 30 Nov 2026.",
   },
 ];
 
@@ -168,9 +169,11 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/at
 const ROUTE = "/guides/attractions/teamlab-planets-tickets";
 // W21 (30 Nov 2026): the page is the landing page for "teamlab planets tickets"; the
 // comparison page teamlab-tokyo-tickets keeps Planets vs Borderless.
-const TITLE = "teamLab Planets Tickets 2026: Price by Date & How to Book";
+// C01 (30 Nov 2026): the official price range leads — the top results (Rakuten, Headout, Tiqets)
+// are reseller listings without it; "official ticket store" is the landing query.
+const TITLE = "teamLab Planets Tickets 2026: ¥3,600–¥5,800 Official Price";
 const DESC =
-  "teamLab Planets tickets: adults ¥3,600–¥5,800 by date and time slot, ages 4–12 ¥1,500. December–January prices, how to book, and no tickets at the door.";
+  "teamLab Planets tickets on the official store: adults ¥3,600–¥5,800 by date and slot, ages 4–12 ¥1,500. Klook vs official, no door sales.";
 
 export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -267,7 +270,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            teamLab Planets Tickets 2026: <br />Price by Date &amp; How to Book
+            teamLab Planets Tickets 2026: <br />¥3,600–¥5,800 Official Price, Store &amp; Klook
           </h1>
           <p className={styles.heroSubtitle}>
             What a ticket to teamLab Planets in Toyosu costs, when it is open, how to book and how to get
@@ -301,7 +304,9 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             25 December and <strong>¥4,600–¥5,800</strong> from 26 December to 2 January, on the official ticket
             store&apos;s calendar checked on 30 Nov 2026. Ages 4–12 pay a flat <strong>¥1,500</strong>, junior and
             senior high school students ¥2,800, and children 3 and under are free. Every ticket is for a set date
-            and 30-minute admission time, booked online — nothing is sold at the museum.
+            and 30-minute admission time, booked online — nothing is sold at the museum. The official teamLab
+            Planets TOKYO ticket store is <strong>{STORE_URL}</strong>, and Klook is one of the three other
+            sellers it names.
           </p>
         </section>
 
@@ -584,6 +589,59 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             buy from a named seller if you want the checkout in your own language and currency. Both are
             official, and neither is a workaround.
           </p>
+        </section>
+
+        {/* C01 (30 Nov 2026): the AI-mode question behind "teamlab planets tokyo official ticket store". */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Klook or official</span>
+          <h2 className={styles.sectionTitle}>Is Klook cheaper than the official teamLab ticket store?</h2>
+          <p className={styles.bodyText}>
+            Not as a rule: the official store charges an adult ¥3,600–¥5,800 by date and slot, and Klook&apos;s
+            teamLab Planets ticket starts from US$22.59 and also prices by date. Compare the same date and
+            admission time on both, and choose Klook for an English checkout in your own currency or the
+            official store if your card works with DMM.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Seller", "Adult price", "Changes", "Payment"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Either — compare the same slot</td>
+                    <td>Both price by date and admission time</td>
+                    <td>No refunds on either</td>
+                    <td>Pick the checkout your card works with</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Official store (teamlabplanets.dmm.com)</td>
+                    <td>¥3,600–¥5,800 (Dec 2026–Jan 2027)</td>
+                    <td>Entrance Pass changeable up to 2 hours before, three times</td>
+                    <td>Credit card, PayPay, UnionPay</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Klook</td>
+                    <td>From US$22.59</td>
+                    <td>Set on the Klook listing</td>
+                    <td>International cards, your currency</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30 · {STORE_URL} · {OFFICIAL_URL} · https://www.klook.com/activity/25300-teamlab-planets-toyosu-tokyo-ticket/
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PLANETS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Compare the Klook price for your date →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Kids — the official rules, which are stricter than most visitors expect. */}

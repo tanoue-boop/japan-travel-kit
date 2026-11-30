@@ -438,7 +438,8 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={note}>
             Last checked {TODAY}: {ext(TSUKIJI_URL, "tsukiji.or.jp")} (buyer priority until 9:00, the December notice);
             teamLab Planets {DECKS} on the official ticket store. The Yurikamome is a separate company and is not on the
-            Tokyo Subway Ticket.
+            Tokyo Subway Ticket. The official price for each date and slot, and Klook against the official store, are in
+            our <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tsukijiStreetFoodTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

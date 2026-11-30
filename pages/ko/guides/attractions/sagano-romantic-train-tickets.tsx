@@ -47,10 +47,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/sagano-romantic-train-tickets";
 const SLUG = "sagano-romantic-train-tickets";
-const TITLE = "사가노 토롯코 열차 2026: 예매 시기, 좌석, 운행일";
-const H1 = "사가노 토롯코 열차 2026: 예매 시기, 좌석, 운행일 정리";
+// C01 (30 Nov 2026): winter closure and the 2027 train lead, as on the English page.
+const TITLE = "사가노 토롯코 열차 2026: 겨울 운휴와 티켓";
+const H1 = "사가노 토롯코 열차 2026: 겨울 운휴, 티켓, 2027년 3월 신형 열차";
 const DESC =
-  "사가노 토롯코 열차는 승차일 1개월 전 일본 시간 0시부터 예매할 수 있고 편도 ¥880입니다. 11~12월 운행일과 동절기 운행 중단 안내.";
+  "사가노 토롯코 열차: 12월 29일까지 편도 ¥880, 12월 30일~2월 28일 운휴, 2027년 3월 1일 신형 열차 좌석 ¥1,500.";
 
 const LAST_CHECKED = "2026-11-16";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
@@ -398,6 +399,12 @@ export default function KoSaganoRomanticTrainTicketsPage({ updated }: { updated:
         <Disclosure />
 
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>사가노 토롯코 열차는 2026년 12월 29일까지 운행하고, 2026년 12월 30일~2027년 2월 28일은 운휴하며,
+            2027년 3월 1일에 신형 열차로 다시 운행합니다.</strong> 이때부터 좌석 요금 {SEAT_FEE_ADULT}이 더해져 어른 좌석은
+            {" "}{ADULT}에서 ¥1,500이 됩니다. 운영사의 2026년 11월 25일 보도자료가 현재 차량의 12월 29일 마지막 운행과 3월
+            1일 신형 열차 데뷔를 확인합니다(2026-11-30 확인, https://www.sagano-kanko.co.jp/news/6056/).
+          </p>
           <p className={styles.bodyText}>
             <strong>사가노 토롯코 열차 예매 시기</strong>는 <strong>승차일 1개월 전 일본 시간 0시</strong>입니다. 이때
             운영사 공식 사이트에서 예매가 시작되므로, 현재 열차의 마지막 운행일인 2026년 12월 29일 승차분은 11월 29일

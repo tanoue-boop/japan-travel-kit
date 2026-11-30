@@ -496,7 +496,11 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
             Neither is the lowest price for 10 GB over a week: the{" "}
             <Link href="/guides/esim/best-esim-japan">best eSIM for Japan</Link> comparison sets Airalo and
             Holafly against Simbye, Klook eSIM, eSIM Go and Sakura Mobile at the same size, with network,
-            tethering and phone number.
+            tethering and phone number. Not sure you need unlimited at all? Our{" "}
+            <Link href="/guides/esim/japan-esim-data-plans">Japan eSIM data plans</Link> guide sizes the GB per
+            day for a 7, 10 or 14-day trip, and the{" "}
+            <Link href="/guides/esim/japan-esim-10-days">Japan eSIM for 10 days</Link> guide prices the cheapest
+            plans that stay valid all ten days.
           </p>
           <div className={styles.pickCtaRow}>
             <a

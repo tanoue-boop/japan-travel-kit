@@ -263,10 +263,12 @@ const faqItems = [
   },
 ];
 
-const TITLE = "How to Buy Shinkansen Tickets 2026: Shinkansen Guide";
-const H1 = "Shinkansen Guide 2026: How to Buy Shinkansen Tickets, Prices & JR Pass";
+// C01 (30 Nov 2026): buy / reserve / board in the title, no site name — 43 of the page's 62 impressions
+// were the brand query "japan-travel-kit.com", which belongs on the home page and /guides.
+const TITLE = "Shinkansen Guide 2026: How to Buy Tickets, Reserve & Board";
+const H1 = "Shinkansen Guide 2026: How to Buy Tickets, Reserve a Seat & Board";
 const DESCRIPTION =
-  "Shinkansen guide: how to buy shinkansen tickets on smartEX, at stations or on Klook. Tokyo–Kyoto ¥13,970, about 2h15. JR Pass from ¥50,000 vs single fares.";
+  "How to ride the Shinkansen: buy on smartEX up to 4 min before departure, reserve a seat, board by QR code. Tokyo–Kyoto ¥13,970, 2h15. JR Pass ¥50,000.";
 const ROUTE = "/guides/transport/shinkansen-guide";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -372,7 +374,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Shinkansen Guide 2026: <br />How to Buy Shinkansen Tickets, Prices &amp; JR Pass
+            Shinkansen Guide 2026: <br />How to Buy Tickets, Reserve a Seat &amp; Board
           </h1>
           <p className={styles.heroSubtitle}>
             Where to buy, what each main route costs on JR&apos;s own smartEX, whether the JR Pass pays,
@@ -401,6 +403,14 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
 
         {/* Lead paragraph: the whole answer, before anything else. */}
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>How to ride the Shinkansen: buy, reserve, board.</strong> Buy a ticket on smartEX from one
+            year ahead up to 4 minutes before departure (Tokyo–Kyoto ¥13,970 reserved, about 2h 15m); reserve a
+            seat with an oversized baggage area if a bag measures 161–250 cm (on the Tokaido, Sanyo and Kyushu lines
+            boarding without one costs ¥1,000); then board
+            by scanning the smartEX QR code or feeding the ticket into the shinkansen gate and finding your car
+            number on the platform.
+          </p>
           <p className={styles.bodyText}>
             To <strong>buy shinkansen tickets</strong> as a tourist, book on JR&apos;s own <strong>smartEX</strong>{" "}
             site or app (English, credit card, QR-ticket boarding, from one year ahead to 4 minutes before
@@ -743,7 +753,10 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
             The Tokaido Shinkansen (Tokyo–Osaka) is the world&apos;s busiest high-speed rail corridor and the most useful line for most tourist itineraries.
-            The Tohoku Shinkansen connects Tokyo to Sendai, Aomori, and — via the Hokkaido Shinkansen — Sapporo.
+            The Tohoku Shinkansen connects Tokyo to Sendai, Aomori, and — via the Hokkaido Shinkansen — Sapporo. For
+            the Tohoku, Joetsu and Hokuriku (to Joetsumyoko) lines, the ¥35,000 5-day{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR East Pass</Link>{" "}
+            covers all three.
           </p>
         </section>
 
