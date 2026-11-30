@@ -54,11 +54,27 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * about three by express bus; Okinawa Airport Shuttle, Yanbaru Express, routes 111 and 117),
  * the feeding schedule, the Okichan Theater times, Emerald Beach and the backyard tour.
  *
+ * Second rank pass 30 Nov 2026 (task jtk-20261130-R07). Re-read that day, unchanged:
+ *   churaumi.okinawa/en/guide/info/   the prices above; after-16:00 ticket still marked as not
+ *                                     sold; "WEB Ticket" banner links to asoview channel
+ *                                     xHR9Ik1Kco (ja page: IjvonBes9q). The asoview pages are an
+ *                                     app shell, so the web-ticket price is not quoted.
+ *   churaumi.okinawa/en/guide/passport/ annual passport ¥4,360 / ¥2,880 / ¥1,420, one year from
+ *                                     purchase, named holder, made at the counter in the
+ *                                     entrance lobby (form, pay at the ticket centre, photo).
+ *   churaumi.okinawa/en/guide/hour/   same hours and peak dates as 22 Nov.
+ *   churaumi.okinawa/en/guide/access/ about 2 h by car, about 3 h by express bus; bus stop to
+ *                                     aquarium about a 10-minute walk.
+ *   yanbaru-expressbus.com time-d.pdf (the PDF linked from /timetable/) — Naha Airport 10:10 →
+ *                                     Royal View Hotel Churaumi (Aquarium) 12:27, fare 2000.
+ *   Klook 1421 returns 403 to fetch; the search index shows the listing's terms (QR at the
+ *   gate, activate within 30 days). Klook's Naha Airport car-rental POI page exists (index).
+ *
  * Nothing here is first-hand. No Klook price appears. The Klook JUNGLIA listing that bundles
  * the aquarium (141671) surfaced only without a locale, so it is not linked.
  */
-const CHECKED = checkedLabel("2026-11-22");
-const CHECKED_ISO = "2026-11-22";
+const CHECKED = checkedLabel("2026-11-30");
+const CHECKED_ISO = "2026-11-30";
 const PROGRAMMES = checkedLabel("2026-11-03");
 const ROUTE = "/guides/attractions/okinawa-churaumi-aquarium-tickets";
 const SLUG = "okinawa-churaumi-aquarium-tickets";
@@ -68,6 +84,39 @@ const priceRows = [
   { ticket: "High-school student", standard: "¥1,440", after16: "Not sold", group: "¥1,140", annual: "¥2,880" },
   { ticket: "Elementary & junior-high student", standard: "¥710", after16: "Not sold", group: "¥560", annual: "¥1,420" },
   { ticket: "Preschool (under 6)", standard: "Free", after16: "Free", group: "Free", annual: "—" },
+];
+
+const ticketTypeRows = [
+  {
+    type: "Standard ticket — the one most visitors need",
+    price: "¥2,180 adult · ¥1,440 high school · ¥710 child",
+    where: "Aquarium ticket desk on the day (card or cash), the official web ticket, or a reseller such as Klook",
+    note: "No time slot; same-day re-entry with the ticket",
+  },
+  {
+    type: "After-16:00 ticket",
+    price: "Not sold (was ¥1,510 adult)",
+    where: "—",
+    note: "Ended 31 March 2023, per the fee page",
+  },
+  {
+    type: "Official web ticket",
+    price: "Shown at checkout on asoview",
+    where: "asoview, linked from the aquarium's fee page",
+    note: "Skips the ticket-desk queue; check validity at checkout",
+  },
+  {
+    type: "Klook e-ticket",
+    price: "Shown in your currency on Klook",
+    where: "Klook",
+    note: "Mobile QR scanned at the gate; Klook's listing says activate within 30 days",
+  },
+  {
+    type: "Annual passport",
+    price: "¥4,360 adult · ¥2,880 high school · ¥1,420 child",
+    where: "Annual-passport counter in the entrance lobby only",
+    note: "Price of two visits; named holder, photo taken on the spot, valid one year",
+  },
 ];
 
 const hoursRows = [
@@ -134,29 +183,30 @@ const compareRows = [
 const faqItems = [
   {
     q: "How much is the Churaumi Aquarium ticket?",
-    a: `¥2,180 for an adult, ¥1,440 for a high-school student, ¥710 for elementary and junior-high students, and free under 6 — the aquarium's own prices, tax included, read on ${CHECKED}. Groups of 20 or more pay ¥1,730 / ¥1,140 / ¥560 on the day only, and an annual passport is ¥4,360 for an adult, the price of two visits.`,
+    a: `The Churaumi Aquarium ticket is ¥2,180 for an adult, ¥1,440 for a high-school student, ¥710 for elementary and junior-high students, and free under 6 — the aquarium's own prices, tax included, read on ${CHECKED}. Groups of 20 or more pay ¥1,730 / ¥1,140 / ¥560 on the day only, and an annual passport is ¥4,360 for an adult, the price of two visits.`,
   },
   {
     q: "Is there a discount after 4pm at Churaumi Aquarium?",
     a: `No. The aquarium's fee page states that the after-16:00 ticket (¥1,510 adult) stopped being sold after 31 March 2023, so the standard ¥2,180 applies whatever time you arrive. Read ${CHECKED}.`,
   },
   {
-    q: "Can I buy Churaumi tickets at the door?",
-    a: "Yes. Standard tickets are sold at the aquarium ticket desk on the day, by card or cash, and there is no time slot to reserve. The official site also links to web tickets through asoview, and resellers such as Klook sell an e-ticket scanned at the gate; a reseller sets its own validity and cancellation terms.",
+    q: "Should I buy Churaumi tickets online?",
+    a: "Only to skip the ticket-desk queue or to pay in your own currency. Standard tickets are sold at the aquarium ticket desk on the day by card or cash, with no time slot, and the official fee page lists no online discount on the ¥2,180 adult price. The official web ticket is sold through asoview, and Klook sells an e-ticket scanned at the gate.",
   },
   {
-    q: "How do I get to Churaumi Aquarium from Naha?",
-    a: `About two hours by car from Naha Airport on the Okinawa Expressway, or by bus: the Yanbaru Express Bus takes about 2 hours 20 minutes from Naha Airport and costs ¥2,000 for an adult on its January 2026 timetable, and the aquarium gives about three hours for the express buses in general. A day tour from Naha or Chatan is the option where nobody drives. Read ${CHECKED}.`,
+    q: "Can you do Churaumi Aquarium as a day trip from Naha?",
+    a: `Yes. Churaumi Aquarium is about 2 hours from Naha Airport by car, and the Yanbaru Express Bus leaving Naha Airport at 10:10 reaches the aquarium stop at 12:27 for ¥2,000 on its current timetable. A northern day tour from Naha runs about 10 hours and adds Kouri Island. Read ${CHECKED}.`,
   },
   {
-    q: "Is there a Churaumi and JUNGLIA combo ticket?",
-    a: `Yes. JUNGLIA's operator, Japan Entertainment, sells a set with the aquarium: ¥5,150 for an adult with JUNGLIA's short "Furatto Ticket" on its northern Okinawa portal, read ${CHECKED}. The version launched on 30 March 2026 paired the aquarium with a JUNGLIA afternoon ticket for ¥6,800, sold on asoview and valid for one month. The two are about 30 minutes apart by car.`,
+    q: "What are Churaumi Aquarium's opening hours?",
+    a: `Churaumi Aquarium is open 8:30–18:30 (last entry 17:30) for most of the year, 8:30–20:00 on 25 April – 6 May and 18 – 31 July 2026, and 8:30–21:00 in August 2026. There are no scheduled closing days until 31 March 2027, apart from typhoon closures. Read ${CHECKED}.`,
   },
 ];
 
-const TITLE = "Churaumi Aquarium Tickets 2026: Price, Hours & JUNGLIA Combo";
+const TITLE = "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket";
+const H1 = "Churaumi Aquarium Tickets 2026: ¥2,180 Price, 4pm Discount & Web Ticket";
 const DESCRIPTION =
-  "Okinawa Churaumi Aquarium ticket price: ¥2,180 adult, ¥710 child, no 4pm discount. Open 8:30–18:30, 2h from Naha by car, ¥2,000 bus, JUNGLIA combo.";
+  "Churaumi Aquarium tickets are ¥2,180 adult, ¥1,440 high school, ¥710 child; the 4pm discount ended in 2023. Web ticket, annual pass, hours and ¥2,000 bus.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -243,14 +293,14 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Churaumi Aquarium Tickets 2026: Price, Hours &amp; JUNGLIA Combo
+            {H1}
           </h1>
           <p className={styles.heroSubtitle}>
-            Okinawa&apos;s whale shark aquarium, two hours north of Naha: the official ticket prices, the season hours,
-            the bus and car times from Naha, and the new set ticket with JUNGLIA OKINAWA.
+            Okinawa&apos;s whale shark aquarium, two hours north of Naha: the official ticket prices, what happened to
+            the after-4pm ticket, the web ticket and annual passport, and the bus and car times from Naha.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official prices, checked", "Car vs bus vs tour", "JUNGLIA combo"].map((t) => (
+            {[`Updated ${updated.label}`, "Official prices, checked", "Car vs bus vs tour", "Web ticket vs door"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -274,11 +324,16 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
           <p className={styles.bodyText}>
             <strong>Okinawa Churaumi Aquarium tickets</strong> cost <strong>¥2,180</strong> for an adult,{" "}
             <strong>¥1,440</strong> for a high-school student and <strong>¥710</strong> for elementary and
-            junior-high students (under 6 free), and there is no after-4pm discount — that ticket ended in March 2023.
-            The aquarium is open <strong>8:30–18:30</strong> (last entry 17:30) for most of the year, later over Golden
-            Week, late July and August. From Naha Airport it is <strong>about 2 hours by car</strong> or about 2 hours
-            20 minutes on the Yanbaru Express Bus for <strong>¥2,000</strong>. Prices, hours and the bus fare are the
-            operators&apos; own, read on {CHECKED}.
+            junior-high students (under 6 free), and the after-4pm discount ended in March 2023.
+            Churaumi Aquarium is open <strong>8:30–18:30</strong> (last entry 17:30) for most of the year, and later
+            over Golden Week, late July and August. Churaumi Aquarium is <strong>about 2 hours by car</strong> from Naha
+            Airport, or 2 hours 17 minutes on the Yanbaru Express Bus (10:10 → 12:27) for <strong>¥2,000</strong>.
+          </p>
+          <p className={styles.bodyText}>
+            The door ticket, the official web ticket (sold through asoview) and a Klook e-ticket give the same entry,
+            and the aquarium&apos;s fee page lists no online discount, so buying ahead mainly saves the ticket-desk queue.
+            Prices, hours and the bus
+            fare are the operators&apos; own, read on {CHECKED}.
           </p>
         </section>
 
@@ -363,30 +418,64 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
             Tax included. The fee page states the after-16:00 ticket (¥1,510 adult) was sold until 31 March 2023 and
             is no longer available, so guides that still quote it are out of date.
           </p>
-          <div className={styles.pickCtaRow}>
-            <KlookLink href={churaumiAquariumTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Churaumi Aquarium ticket on Klook →
-            </KlookLink>
-            <KlookLink href={okinawaManzamoKouriChuraumiTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Churaumi &amp; Kouri Island tour from Naha →
-            </KlookLink>
-          </div>
         </section>
 
-        {/* Door */}
+        {/* After 4pm */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Booking</span>
-          <h2 className={styles.sectionTitle}>Can I Buy Churaumi Tickets at the Door?</h2>
+          <span className={styles.sectionLabel}>After 4pm</span>
+          <h2 className={styles.sectionTitle}>Is There a Discount After 4pm at Churaumi Aquarium?</h2>
           <p className={styles.bodyText}>
-            Yes — the aquarium sells standard tickets at its ticket desk on the day, by card or cash, and there is no
-            time slot to book. Buying ahead saves the counter queue and, with a reseller, lets you pay in your own
-            currency; the official site also links to web tickets through asoview. What does need booking is the paid
-            Kuroshio Sea backyard tour, by advance reservation only from 1 November 2026, opening 30 days ahead at
-            10:00. In summer and holiday weeks, the rental car and the day tour are what fill up first, not the ticket.
+            No — the after-16:00 ticket (¥1,510 adult, ¥1,000 high school, ¥490 child) was sold until 31 March 2023,
+            and the fee page now marks it as not for sale, so ¥2,180 applies whatever time you arrive. A late start
+            still works in practice: last entry is 17:30 for most of the year and 19:00–20:00 in the summer peak, and
+            the whale shark feeding is at 15:00 and 17:00.
+          </p>
+        </section>
+
+        {/* Ticket types and where to buy */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Where to buy</span>
+          <h2 className={styles.sectionTitle}>Should I Buy Churaumi Tickets Online?</h2>
+          <p className={styles.bodyText}>
+            Only to skip the ticket-desk queue or pay in your own currency — the standard ticket is sold at the door on
+            the day with no time slot, and the fee page lists no online discount. The annual passport is the one ticket
+            that is only sold at the aquarium.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Ticket", "Price", "Where to buy", "What to know"].map((h) => (
+                      <th key={h} style={thStyle}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ticketTypeRows.map((row) => (
+                    <tr key={row.type}>
+                      <td className={styles.tdProvider}>{row.type}</td>
+                      <td style={tdSmall}>{row.price}</td>
+                      <td style={tdSmall}>{row.where}</td>
+                      <td style={tdSmall}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} —{" "}
+            <a href="https://churaumi.okinawa/en/guide/info/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/en/guide/info/</a>{" "}
+            (prices, after-16:00 ticket, web-ticket link, same-day re-entry) and{" "}
+            <a href="https://churaumi.okinawa/en/guide/passport/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/en/guide/passport/</a>{" "}
+            (annual passport). The web-ticket and Klook prices are set on those sites at checkout. What does need booking
+            ahead is the paid Kuroshio Sea backyard tour, by advance reservation only from 1 November 2026, opening 30
+            days ahead at 10:00.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={churaumiAquariumTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check Churaumi tickets on Klook →
+              Churaumi Aquarium ticket on Klook →
             </KlookLink>
             <GygCompareButton slug={SLUG} listing={gygChuraumiAquarium} />
           </div>
@@ -473,7 +562,7 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
             <a href="https://yanbaru-expressbus.com/" target="_blank" rel="noopener" style={linkStyle}>yanbaru-expressbus.com</a>{" "}
             (timetable dated 9 January 2026: fare and times) and{" "}
             <a href="https://churaumi.okinawa/en/guide/access/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/en/guide/access/</a>{" "}
-            (car and express-bus times, route names, read {PROGRAMMES}). Free parking is Ocean Expo Park&apos;s FAQ. Tour
+            (car and express-bus times, route names). Free parking is Ocean Expo Park&apos;s FAQ. Tour
             length and aquarium time are Klook&apos;s listing. The child bus fare is not shown here.
           </p>
           <div className={styles.pickCtaRow}>
@@ -523,7 +612,7 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} —{" "}
+            Last checked: 2026-11-22 —{" "}
             <a href="https://okinawa-hokubu.org/" target="_blank" rel="noopener" style={linkStyle}>okinawa-hokubu.org</a>{" "}
             (Japan Entertainment&apos;s northern Okinawa portal, current set) and its{" "}
             <a href="https://prtimes.jp/main/html/rd/p/000000034.000148025.html" target="_blank" rel="noopener" style={linkStyle}>30 March 2026 release</a>{" "}
@@ -547,10 +636,12 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
         {/* Tour vs car */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Tour or car</span>
-          <h2 className={styles.sectionTitle}>Is a Day Tour Better Than Renting a Car?</h2>
+          <h2 className={styles.sectionTitle}>Can You Do Churaumi as a Day Trip from Naha?</h2>
           <p className={styles.bodyText}>
-            A tour, if nobody in your group drives or you have a single day for the north. A car, if you are a
-            family, want longer than three hours inside, or are staying a night on the Motobu Peninsula.
+            Yes — Churaumi Aquarium is about 2 hours each way by car, the 10:10 Yanbaru Express Bus from Naha Airport
+            arrives at 12:27, and a northern day tour from Naha runs about 10 hours with Kouri Island added. Take the
+            tour if nobody in your group drives; take a car if you are a family, want longer than three hours inside,
+            or are staying a night on the Motobu Peninsula.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -580,6 +671,14 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
             ticket and an English-speaking guide are included before you book. More routes are compared in the{" "}
             <Link href="/guides/attractions/okinawa-day-tours" style={linkStyle}>Okinawa day tours</Link> guide.
           </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={okinawaManzamoKouriChuraumiTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Churaumi &amp; Kouri Island tour from Naha →
+            </KlookLink>
+            <KlookLink href={nahaAirportCarRental.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Naha Airport car rental →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Duration and feeding */}

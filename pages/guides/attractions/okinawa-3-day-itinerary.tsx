@@ -196,8 +196,8 @@ const day2: Stop[] = [
     time: "Midday–afternoon",
     place: (
       <>
-        <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets" style={linkStyle}>Churaumi Aquarium</Link>{" "}
-        (opens 8:30) in Ocean Expo Park
+        <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets" style={linkStyle}>Churaumi Aquarium tickets</Link>{" "}
+        (¥2,180 adult, opens 8:30) in Ocean Expo Park
       </>
     ),
     allow: "About 3–3.5 hours on Klook's northern tour",
@@ -990,7 +990,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/okinawa-day-tours", title: "Okinawa Day Tours from Naha: North vs South Compared (2026)" },
-              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: Price, Hours & JUNGLIA Combo" },
+              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
               { href: "/guides/attractions/okinawa-whale-watching", title: "Okinawa Whale Watching 2027: Season, Kerama & Naha Tours" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: Kanazawa, Shirakawa-go and Takayama" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },

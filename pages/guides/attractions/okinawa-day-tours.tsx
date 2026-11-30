@@ -529,8 +529,8 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
             and south sightseeing bus leaves it to you, and the aquarium&apos;s own adult price is ¥2,180, read on{" "}
             {CHURAUMI_READ}. Prices, hours and the feeding schedule are all in our{" "}
             <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets" style={linkStyle}>
-              Okinawa Churaumi Aquarium tickets guide
-            </Link>.
+              Churaumi Aquarium tickets
+            </Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={okinawaManzamoKouriChuraumiTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -788,7 +788,7 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: Price, Hours & JUNGLIA Combo" },
+              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
               { href: "/guides/attractions/okinawa-3-day-itinerary", title: "Okinawa 3-Day Itinerary (2026): Naha, Churaumi & Kouri" },
               { href: "/guides/attractions/okinawa-whale-watching", title: "Okinawa Whale Watching 2027: Season, Kerama & Naha Tours" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
