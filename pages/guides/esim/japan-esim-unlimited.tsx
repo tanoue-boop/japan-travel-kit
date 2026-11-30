@@ -615,8 +615,8 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             Unlimited plans from more providers — Maya Mobile, Nomad, Jetpac, aloSIM, Mobal and Japan Wireless — are
-            in the <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>Japan eSIM price tracker</Link>,
-            sorted by price per day and updated monthly.
+            on the <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>how much an eSIM costs in Japan</Link> page,
+            with each provider&apos;s unlimited price per day.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <a href={getProvider("simbye").affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">

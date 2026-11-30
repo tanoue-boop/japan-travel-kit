@@ -623,8 +623,8 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
             We leave it out of our rankings because its from-price names no plan, so compare it with
             the prices in our{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--text)", fontWeight: 600 }}>best eSIM for Japan</Link>{" "}
-            comparison (which one to pick for each kind of trip) or every provider&apos;s price per GB in the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--text)", fontWeight: 600 }}>Japan eSIM price tracker</Link>{" "}
+            comparison (which one to pick for each kind of trip) or every provider&apos;s price per GB on{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--text)", fontWeight: 600 }}>how much an eSIM costs in Japan</Link>{" "}
             before you buy. Then pick by what matters most: the{" "}
             <Link href="/guides/esim/cheapest-esim-japan" style={{ color: "var(--text)", fontWeight: 600 }}>cheapest eSIM for Japan</Link>, a{" "}
             <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--text)", fontWeight: 600 }}>Japan eSIM unlimited data</Link> plan

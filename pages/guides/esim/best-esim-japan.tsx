@@ -1097,9 +1097,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <span>
               This page answers which one to pick. For the same plans in price order, see the{" "}
               <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan, ranked by price and cost per GB</Link>;
-              for how each provider&apos;s price has moved day by day, the{" "}
-              <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM price tracker</Link>{" "}
-              (nine more providers included); for what travellers recommend, the{" "}
+              for the price per GB and per day, the{" "}
+              <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much an eSIM costs in Japan</Link>{" "}
+              page (nine more providers included); for what travellers recommend, the{" "}
               <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best eSIM for Japan Reddit</Link> page; and for every
               eSIM and SIM guide on this site, the{" "}
               <Link href="/guides/esim" className={tools.inlineLink}>how to get an eSIM for Japan</Link> (the 4 steps from checking your phone to switching the line on, and every eSIM guide on this site).

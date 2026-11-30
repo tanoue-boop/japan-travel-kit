@@ -558,8 +558,8 @@ export default function CheapestEsimJapanPage({ updated }: { updated: PageUpdate
             the five above.{" "}
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>See every plan sorted by price per GB →</Link>{" "}
             All providers&apos; prices — the five here plus Ubigi, Nomad, Jetpac, aloSIM, Yesim, Maya Mobile, Mobal, Japan
-            Wireless and eSIM.net — are in our{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM price tracker</Link>, with the date each price was checked.
+            Wireless and eSIM.net — are on our{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much an eSIM costs in Japan</Link> page, with the date each price was checked.
           </p>
         </section>
 
