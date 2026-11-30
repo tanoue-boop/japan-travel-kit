@@ -594,7 +594,10 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
             3:35. The official sources checked do not show a late-night limousine from Narita. Going
             to the parks first? The{" "}
             <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disney tickets guide</Link>{" "}
-            covers the dated park tickets the Disney resort bus drops you next to.
+            covers the dated park tickets the Disney resort bus drops you next to, and our{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> guide lists which
+            Disney and Official Hotels are stops on the Haneda line (MiraCosta, Disney Ambassador, Hilton Tokyo
+            Bay and more).
           </p>
         </section>
 

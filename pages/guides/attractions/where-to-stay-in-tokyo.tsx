@@ -484,7 +484,9 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
             Two things change the answer. If Tokyo Disney is in the plan, the resort has its own hotel
             cluster at Maihama and the tickets are date-specified with no gate sales — our{" "}
             <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disney tickets guide</Link> explains
-            that first. And if your party is three or four people, filter by party size before you filter by
+            that first, and the{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> guide compares the
+            Disney, Official and Partner Hotels against a room at Tokyo Station. And if your party is three or four people, filter by party size before you filter by
             area: standard Japanese hotel rooms are built for one or two, so the rooms that fit a family are
             a smaller share of what is listed.
           </p>
@@ -611,7 +613,7 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Disney Hotels (2026): Closest, Official &amp; Budget</p>
+                <p className={styles.relatedTitle}>Tokyo Disney Hotels 2026: Disney vs Official vs Partner</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

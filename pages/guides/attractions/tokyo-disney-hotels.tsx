@@ -8,6 +8,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   disneyAmbassadorHotelKlook,
+  hanedaLimousineBus,
   hiltonTokyoBayKlook,
   luggageDeliveryCards,
   sheratonGrandeTokyoBayKlook,
@@ -28,70 +29,107 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 /**
  * Where to sleep for a Tokyo Disney day. Added 12 Nov 2026 (task-jtk-20261112-02) as the
  * hotel half of tokyo-disney-tickets, whose only Klook product is the 2% park ticket.
+ * Restructured 30 Nov 2026 (task-jtk-20261130-R08) around the resort's own groups:
+ * Disney vs Official vs Partner Hotels, plus the Haneda limousine bus stops.
  *
- * Read on 12 November 2026 on tokyodisneyresort.jp:
+ * Re-read on 30 November 2026 (node fetch):
  *
- *   /en/hotel/guide.html                 seven hotel categories; the six Disney Hotels and
- *                                        where each sits; six Official Hotels (shuttle to
- *                                        Bayside Station); four Partner Hotels in Shin-Urayasu
- *                                        (shuttle about 15 minutes); nine Good Neighbor Hotels
+ *   tokyodisneyresort.jp/en/hotel/guide.html        seven categories; 6 Disney Hotels (Luxury,
+ *                                        Deluxe, Moderate, Value types), 6 Official Hotels
+ *                                        inside the resort (shuttle to Bayside Station), 4 Partner
+ *                                        Hotels in Shin-Urayasu (shuttle about 15 min), 9 Good
+ *                                        Neighbor Hotels. Vacation Packages include park tickets
  *   /en/hotel/hotel_privilege.html       Official / Partner / Good Neighbor benefits, shuttles,
  *                                        ticket purchase, baggage delivery (¥800 per item)
- *   /en/hotel/topics/info/happy_entry.html  Happy Entry: 15 min at Disneyland, 5 to 15 min at
- *                                        DisneySea; dates it is not available (as of 26 Oct 2026)
+ *   /en/hotel/topics/info/happy_entry.html  15 min at Disneyland (all six), 5 to 15 min at
+ *                                        DisneySea (MiraCosta, Fantasy Springs). Not available at
+ *                                        Disneyland to MiraCosta, Fantasy Chateau and Celebration
+ *                                        guests on 12 Jan 2027; DisneySea every date to April 2027
+ *                                        (as of 24 Nov 2026)
+ *   /en/hotel/dh/privilege_dh.html       Disney Hotel guests can buy park tickets for the stay
  *   /en/hotel/topics/info/operation/reservation.html  rooms open 11:00 four months ahead
- *   /en/hotel/dh/privilege_dh.html       Disney Hotel guests can buy park tickets at the hotel
- *   /en/tdr/access/railway.html          Tokyo Station → Maihama about 15 minutes by JR
+ *   /en/tdr/access/bus.html              Haneda about 55 to 60 min, Narita 65 to 90 min by bus
+ *   limousinebus.co.jp/en/line/detail/Haneda-TDR/ and /en/timetable/detail/Haneda-TDR/
+ *                                        ¥1,300 adult / ¥650 child; 13 resort stops; the 30 Nov
+ *                                        timetable (52 departures, first 7:35 from Terminal 3)
  *
- * The park ticket price and sale time are the values tokyo-disney-tickets already shows,
- * with that page's dates. No Klook price appears. Nothing here is first-hand.
+ * The park ticket price is the value tokyo-disney-tickets shows, with that page's date. No
+ * Klook price appears. Nothing here is first-hand.
  */
 
-const OWN = checkedLabel("2026-11-12");
+const CHECKED_ISO = "2026-11-30";
+const OWN = checkedLabel(CHECKED_ISO);
 const TICKET_DATE = checkedLabel("2026-11-11");
-const BUS_DATE = checkedLabel("2026-11-09");
+
+const HANEDA_LINE_URL = "https://www.limousinebus.co.jp/en/line/detail/Haneda-TDR/";
+const HANEDA_TIMETABLE_URL = "https://www.limousinebus.co.jp/en/timetable/detail/Haneda-TDR/";
 
 const categories = [
   {
+    name: "Which to pick",
+    count: "—",
+    getting: "Disney Hotel if early entry and walking back for a nap matter most; Official Hotel to sleep inside the resort for less; Celebration, a Partner Hotel or Tokyo Station when the budget comes first",
+    perks: "Only Disney Hotels get Happy Entry",
+    bus: "Disney and Official Hotels: yes (except Celebration)",
+    book: "Klook or the resort's site",
+  },
+  {
     name: "Disney Hotels",
-    count: "6",
-    where: "Inside or beside the parks: MiraCosta and Fantasy Springs Hotel are inside Tokyo DisneySea; Tokyo Disneyland Hotel is the closest hotel to the Disneyland entrance",
-    getting: "On foot for most. Disney Ambassador Hotel: free non-stop shuttle to both parks. Toy Story Hotel: nearest station Bayside. Celebration Hotel: about 20 minutes by free shuttle",
-    happyEntry: "Yes. Disneyland: 15 minutes early. DisneySea: 5 to 15 minutes early, MiraCosta and Fantasy Springs Hotel only",
-    tickets: "Can buy park tickets for the stay at the hotel, even when sold out online",
+    count: "6: Fantasy Springs Hotel, Tokyo Disneyland Hotel, MiraCosta, Disney Ambassador, Toy Story Hotel, Celebration Hotel",
+    getting: "On foot for most: MiraCosta and Fantasy Springs Hotel are inside DisneySea, Tokyo Disneyland Hotel is the closest hotel to the Disneyland entrance. Ambassador: free non-stop shuttle. Toy Story Hotel: Bayside Station. Celebration: about 20 min by free shuttle",
+    perks: "Happy Entry (Disneyland 15 min early; DisneySea 5–15 min, MiraCosta and Fantasy Springs only). Park tickets for the stay at the hotel, even when sold out online",
+    bus: "5 of 6 (not Celebration)",
+    book: "Klook (4 of them) or the resort's site",
   },
   {
     name: "Official Hotels",
-    count: "6",
-    where: "Inside the resort: Sheraton Grande, Hilton Tokyo Bay, MAIHAMA VIEW HOTEL, Grand Nikko, Hotel Okura, First Resort",
+    count: "6: Sheraton Grande, Hilton Tokyo Bay, MAIHAMA VIEW HOTEL, Grand Nikko, Hotel Okura, First Resort",
     getting: "Free Disney Resort Cruiser shuttle to Bayside Station, then the Disney Resort Line (fare applies) to either park",
-    happyEntry: "Not listed for this category",
-    tickets: "Can buy park tickets at the hotel, even when sold out online, if you contact the hotel ahead",
+    perks: "Park tickets at the hotel, even when sold out online, if you contact the hotel ahead. Baggage sent from JR Maihama",
+    bus: "All 6",
+    book: "Klook or the hotel",
   },
   {
     name: "Partner Hotels",
-    count: "4",
-    where: "Shin-Urayasu: Urayasu Brighton, Hotel Emion, Oriental Hotel, Mitsui Garden Hotel Prana",
+    count: "4 in Shin-Urayasu: Urayasu Brighton, Hotel Emion, Oriental Hotel, Mitsui Garden Hotel Prana",
     getting: "Free direct shuttle to both parks' bus terminals, about 15 minutes, no reservation",
-    happyEntry: "Not listed for this category",
-    tickets: "Only with a package plan that includes a ticket or the right to buy one",
+    perks: "Park tickets at the hotel only with a package plan that includes one. Bags from Maihama ¥800 an item",
+    bus: "Not on the Haneda–resort line",
+    book: "Klook (Shin-Urayasu area) or the hotel",
   },
   {
     name: "Good Neighbor Hotels",
-    count: "9",
-    where: "Shinjuku, Koto/Sumida, Daiba/Ariake and Chiba/Makuhari",
+    count: "9 in Shinjuku, Koto/Sumida, Daiba/Ariake and Chiba/Makuhari",
     getting: "Free shuttle to both parks, seats reserved at the hotel, limited",
-    happyEntry: "Not listed for this category",
-    tickets: "Only with a package plan that includes a ticket or the right to buy one",
+    perks: "Park tickets at the hotel only with a package plan that includes one",
+    bus: "No",
+    book: "The hotel",
   },
   {
     name: "Your own hotel at Tokyo Station",
-    count: "—",
-    where: "Central Tokyo, any hotel",
+    count: "Any",
     getting: "JR Keiyo Line to Maihama, about 15 minutes. Disneyland is about 5 minutes on foot from Maihama",
-    happyEntry: "No",
-    tickets: "Buy online in advance",
+    perks: "None. Buy tickets online in advance",
+    bus: "Haneda–Tokyo Station line instead",
+    book: "Klook",
   },
+];
+
+/** Haneda → resort stops, in loop order, with the 10:50 (Terminal 3) / 11:05 (Terminal 1) bus of 30 Nov 2026. */
+const hanedaStops = [
+  { stop: "Tokyo Disneyland (park)", type: "Park bus stop", arrive: "11:30", fromT1: "25 min" },
+  { stop: "Disney Ambassador Hotel", type: "Disney Hotel", arrive: "11:33", fromT1: "28 min" },
+  { stop: "Tokyo DisneySea (park)", type: "Park bus stop", arrive: "11:36", fromT1: "31 min" },
+  { stop: "Tokyo DisneySea Hotel MiraCosta", type: "Disney Hotel, inside DisneySea", arrive: "11:38", fromT1: "33 min" },
+  { stop: "Tokyo Disneyland Hotel", type: "Disney Hotel", arrive: "11:43", fromT1: "38 min" },
+  { stop: "Tokyo Bay Maihama Hotel First Resort", type: "Official Hotel", arrive: "11:47", fromT1: "42 min" },
+  { stop: "MAIHAMA VIEW HOTEL", type: "Official Hotel", arrive: "11:48", fromT1: "43 min" },
+  { stop: "Grand Nikko Tokyo Bay Maihama", type: "Official Hotel", arrive: "11:50", fromT1: "45 min" },
+  { stop: "Tokyo DisneySea Fantasy Springs Hotel", type: "Disney Hotel, inside DisneySea", arrive: "11:53", fromT1: "48 min" },
+  { stop: "Sheraton Grande Tokyo Bay", type: "Official Hotel", arrive: "11:56", fromT1: "51 min" },
+  { stop: "Hotel Okura Tokyo Bay", type: "Official Hotel", arrive: "11:57", fromT1: "52 min" },
+  { stop: "Tokyo Disney Resort Toy Story Hotel", type: "Disney Hotel", arrive: "11:58", fromT1: "53 min" },
+  { stop: "Hilton Tokyo Bay", type: "Official Hotel", arrive: "12:00", fromT1: "55 min" },
 ];
 
 const klookHotels = [
@@ -112,12 +150,12 @@ const bookingRows = [
   {
     what: "Happy Entry dates",
     when: "Dates it is not available are set about four months ahead",
-    note: "May not be known when you book. At Disneyland it is not available to MiraCosta, Fantasy Chateau and Celebration Hotel guests on 31 Oct 2026, 10 Nov 2026 and 12 Jan 2027",
+    note: "As of 24 Nov 2026: at Disneyland it is not available to MiraCosta, Fantasy Chateau and Celebration Hotel guests on 12 Jan 2027. At DisneySea it is available on every date until April 2027",
   },
   {
     what: "Park ticket (1-Day Passport)",
     when: "From 14:00 Japan time, on the same date two months before your visit",
-    note: "From ¥8,900 for an adult, priced by date. A hotel room does not include it",
+    note: "From ¥8,900 for an adult, priced by date. A room-only booking does not include it",
   },
   {
     what: "Official, Partner and Good Neighbor Hotels",
@@ -126,69 +164,33 @@ const bookingRows = [
   },
 ];
 
-const whoRows = [
-  {
-    who: "Small children",
-    pick: "A Disney Hotel",
-    why: "Happy Entry, the shortest trip back for a nap, and a Happy Entry pass for every guest aged 4 or over",
-  },
-  {
-    who: "Budget first",
-    pick: "Celebration Hotel, a Partner Hotel, or Tokyo Station",
-    why: "The resort describes Celebration as its Value type. Partner Hotels run a free 15-minute shuttle. A Tokyo Station hotel is about 15 minutes away by JR",
-  },
-  {
-    who: "One park day inside a Tokyo trip",
-    pick: "Tokyo Station",
-    why: "One hotel for the whole trip: about 15 minutes to Maihama, and the shinkansen and Yamanote Line on the doorstep",
-  },
-  {
-    who: "Two park days in a row",
-    pick: "A Disney or Official Hotel",
-    why: "You can buy park tickets at the hotel even when they are sold out online",
-  },
-  {
-    who: "DisneySea first",
-    pick: "MiraCosta",
-    why: "Inside DisneySea, with Happy Entry there as well as at Disneyland",
-  },
-];
-
 const faqItems = [
   {
-    q: "Which Tokyo Disney hotel is closest to the parks?",
-    a: `Tokyo DisneySea Hotel MiraCosta and Tokyo DisneySea Fantasy Springs Hotel are inside Tokyo DisneySea, and Tokyo Disneyland Hotel is the closest hotel to the Tokyo Disneyland entrance. All three are Disney Hotels, run by the resort. Read on tokyodisneyresort.jp, ${OWN}.`,
-  },
-  {
-    q: "How many Tokyo Disney Resort hotels are there?",
-    a: `The resort lists 6 Disney Hotels, 6 Official Hotels inside the resort, 4 Partner Hotels in Shin-Urayasu and 9 Good Neighbor Hotels in Tokyo and Chiba. Each group gets different benefits. Read ${OWN}.`,
+    q: "How many Tokyo Disney hotels are there?",
+    a: `Tokyo Disney Resort lists 6 Disney Hotels, 6 Official Hotels inside the resort, 4 Partner Hotels in Shin-Urayasu and 9 Good Neighbor Hotels in Tokyo and Chiba. Only the Disney Hotels get Happy Entry. Read on tokyodisneyresort.jp, ${OWN}.`,
   },
   {
     q: "Do Tokyo Disney hotels include park tickets?",
-    a: "No, a room-only booking does not include a park ticket. Disney Hotel guests can buy tickets for their stay at the hotel, even when they are sold out on the official website. Official Hotel guests can too, if they contact the hotel ahead. The resort's Vacation Packages are the plans that include tickets.",
+    a: "No, a room-only booking does not include a park ticket. Disney Hotel guests can buy tickets for their stay at the hotel, even when they are sold out on the official website, and Official Hotel guests can too if they contact the hotel ahead. The resort's Vacation Packages are the plans that include tickets.",
   },
   {
-    q: "What is Happy Entry at Tokyo Disney hotels?",
-    a: `Disney Hotel guests enter early through a special entrance: Tokyo Disneyland from 15 minutes before other guests, and Tokyo DisneySea from 5 to 15 minutes before, for MiraCosta and Fantasy Springs Hotel guests. It works every day of the stay except check-in day, and it needs a park ticket. Read ${OWN}.`,
+    q: "Is it worth staying at a Disney hotel in Tokyo?",
+    a: `Yes, if early entry and a short walk back to the room matter: Disney Hotel guests enter Tokyo Disneyland 15 minutes before other guests, and MiraCosta and Fantasy Springs Hotel guests enter DisneySea 5 to 15 minutes early, every day except check-in day. A park ticket is still needed. Read ${OWN}.`,
   },
   {
-    q: "When should I book Tokyo Disney hotels?",
-    a: `Disney Hotel rooms open at 11:00 Japan time on the same date four months before your night. Book then for weekends and holidays. Park tickets open two months ahead at 14:00 Japan time, so book the room first. Read ${OWN}.`,
+    q: "What is the cheapest hotel near Tokyo Disneyland?",
+    a: "The resort does not publish one room rate, so compare on your dates. Among its own hotels, it calls Tokyo Disney Celebration Hotel the Value type, about 20 minutes from the parks by free shuttle. The 4 Partner Hotels in Shin-Urayasu run a free shuttle of about 15 minutes, and a Tokyo Station hotel is about 15 minutes from Maihama by JR.",
   },
   {
-    q: "Can I stay at Tokyo Station and go to Tokyo Disney?",
-    a: "Yes. The JR Keiyo Line runs from Tokyo Station to Maihama in about 15 minutes, and Tokyo Disneyland is about 5 minutes on foot from Maihama. For DisneySea, add the Disney Resort Line from Resort Gateway Station, about 9 minutes.",
-  },
-  {
-    q: "Are Official Hotels at Tokyo Disney worth it?",
-    a: "They are worth it if you want to sleep inside the resort without Disney Hotel prices. A free shuttle runs to Bayside Station on the Disney Resort Line, and you can buy park tickets at the hotel even when they are sold out online. They do not get Happy Entry.",
+    q: "Which hotel is best for Tokyo DisneySea and Haneda Airport?",
+    a: `Tokyo DisneySea Hotel MiraCosta: it is inside DisneySea, gets Happy Entry there, and is its own stop on the Haneda–Tokyo Disney Resort limousine bus (¥1,300 adult), about 33 minutes from Terminal 1 on the 11:05 bus of 30 November 2026. All six Official Hotels are stops on the same line. Read on limousinebus.co.jp, ${OWN}.`,
   },
 ];
 
-const TITLE = "Tokyo Disney Hotels (2026): Closest, Official & Budget";
-const H1_LINE = "Tokyo Disney Hotels (2026):";
+const TITLE = "Tokyo Disney Hotels 2026: Disney vs Official vs Partner";
+const H1 = "Tokyo Disney Hotels 2026: Disney vs Official vs Partner Hotels";
 const DESCRIPTION =
-  "Tokyo Disney Hotels compared: hotels near Tokyo Disneyland, Official and Partner hotels, shuttles, Happy Entry and when to book Tokyo Disney Resort hotels.";
+  "Tokyo Disney hotels 2026: 6 Disney Hotels with Happy Entry, 6 Official and 4 Partner Hotels compared by shuttle, park tickets, Haneda bus stop and booking.";
 
 const ROUTE = "/guides/attractions/tokyo-disney-hotels";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -199,6 +201,9 @@ const relatedGuides = [
   { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },
   { href: "/guides/transport/tokyo-airport-limousine-bus", title: "Airport Limousine Bus Tokyo 2026: Fares, Times & Booking" },
 ];
+
+const small = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+const ctaRow = { marginTop: "1rem" } as const;
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -278,15 +283,13 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            {H1_LINE} <br />Which Is Closest, and When to Book
-          </h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            Disney Hotels, Official Hotels, Partner Hotels or a room in central Tokyo: how each one gets you to
-            the gates, from the resort&apos;s own site.
+            The resort&apos;s own hotel groups side by side: how each one gets you to the gates, which get early
+            entry, and which are stops on the Haneda airport bus.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Hotel groups from the official site", "Booking dates", "Shuttles compared"].map((t) => (
+            {[`Updated ${updated.label}`, "Hotel groups from the official site", "Haneda bus stops", "Booking dates"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -308,13 +311,13 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
         {/* Lead paragraph: the whole answer, in the body rather than the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The closest <strong>Tokyo Disney Hotels</strong> are the resort&apos;s own 6 Disney Hotels:
-            MiraCosta and Fantasy Springs Hotel are inside Tokyo DisneySea, and Tokyo Disneyland Hotel is the
-            closest hotel to the Disneyland entrance. Next are the 6 Official Hotels inside the resort, on a
-            free shuttle to Bayside Station on the Disney Resort Line. To spend less, compare the 4 Partner
-            Hotels in Shin-Urayasu (free shuttle, about 15 minutes) or a hotel at Tokyo Station, about 15
-            minutes from Maihama by JR. Disney Hotel rooms open at 11:00 Japan time four months ahead. Read on
-            tokyodisneyresort.jp, {OWN}.
+            Tokyo Disney Resort sorts its <strong>Tokyo Disney hotels</strong> into 6 Disney Hotels, 6 Official
+            Hotels inside the resort and 4 Partner Hotels in Shin-Urayasu, plus 9 Good Neighbor Hotels further
+            out. Only Disney Hotel guests get Happy Entry, entering Tokyo Disneyland 15 minutes before other
+            guests (DisneySea 5 to 15 minutes early from MiraCosta and Fantasy Springs Hotel), and they can buy
+            park tickets at the hotel even when the official site is sold out. An Official Hotel is the middle
+            choice: inside the resort, on a free shuttle, and a stop on the ¥1,300 Haneda airport bus. Read on
+            tokyodisneyresort.jp and limousinebus.co.jp, {OWN}.
           </p>
         </section>
 
@@ -326,16 +329,16 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Closest to Disneyland</p>
-                <p className={styles.verdictStatValue}>Tokyo Disneyland Hotel</p>
+                <p className={styles.verdictStatLabel}>Best overall</p>
+                <p className={styles.verdictStatValue}>A Disney Hotel</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Inside DisneySea</p>
-                <p className={styles.verdictStatValue}>MiraCosta, Fantasy Springs</p>
+                <p className={styles.verdictStatLabel}>Inside the resort for less</p>
+                <p className={styles.verdictStatValue}>An Official Hotel</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Early entry</p>
-                <p className={styles.verdictStatValue}>Disney Hotels only</p>
+                <p className={styles.verdictStatLabel}>DisneySea + Haneda</p>
+                <p className={styles.verdictStatValue}>MiraCosta</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Disney Hotel rooms open</p>
@@ -344,9 +347,10 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
             </div>
             <p className={styles.verdictText}>
               <strong>In short:</strong> a Disney Hotel for small children and early entry, an Official Hotel to
-              sleep inside the resort for less, and Shin-Urayasu or Tokyo Station when the budget comes first.
+              sleep inside the resort for less, and Celebration, Shin-Urayasu or Tokyo Station when the budget
+              comes first.
             </p>
-            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <div className={styles.pickCtaRow} style={ctaRow}>
               <KlookLink href={tokyoDisneyResortHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Compare Disney-area hotels on Klook →
               </KlookLink>
@@ -361,18 +365,19 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
 
         {/* Categories */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Compare hotel types</span>
-          <h2 className={styles.sectionTitle}>What Are the Tokyo Disney Resort Hotels?</h2>
+          <span className={styles.sectionLabel}>Disney vs Official vs Partner</span>
+          <h2 className={styles.sectionTitle}>What Is the Difference Between Disney, Official and Partner Hotels?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The resort sorts its hotels into groups by the benefits guests get. Only Disney Hotels get early
-            entry. The first row is the answer for most families.
+            Distance and benefits: Disney Hotels are in or beside the parks and get early entry, Official Hotels
+            are inside the resort on a free shuttle, and Partner Hotels are 15 minutes away in Shin-Urayasu. The
+            first row is the answer by budget.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Type", "Hotels", "Where", "Getting to the parks", "Happy Entry", "Park tickets at the hotel"].map((h) => (
+                    {["Type", "Hotels", "Getting to the parks", "Benefits", "Haneda bus stop", "Book on"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -382,39 +387,54 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
                     <tr key={row.name}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.name}</td>
                       <td style={{ fontSize: "0.86rem" }}>{row.count}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.where}</td>
                       <td style={{ fontSize: "0.86rem" }}>{row.getting}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.happyEntry}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.tickets}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.perks}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.bus}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.book}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {OWN}</strong> · Sources: https://www.tokyodisneyresort.jp/en/hotel/guide.html,
+          <p className={styles.bodyText} style={small}>
+            <strong>Last checked: {CHECKED_ISO}</strong> · Sources: https://www.tokyodisneyresort.jp/en/hotel/guide.html,
             https://www.tokyodisneyresort.jp/en/hotel/hotel_privilege.html,
-            https://www.tokyodisneyresort.jp/en/tdr/access/railway.html. Shuttle times change with traffic, and
-            the resort does not guarantee other transport if a bus cannot run.
+            https://www.tokyodisneyresort.jp/en/hotel/dh/privilege_dh.html,
+            https://www.tokyodisneyresort.jp/en/hotel/topics/info/happy_entry.html, {HANEDA_LINE_URL}. Shuttle
+            times change with traffic, and the resort does not guarantee other transport if a bus cannot run.
           </p>
+          <div className={styles.pickCtaRow} style={ctaRow}>
+            <KlookLink href={tokyoDisneyResortHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              All Disney-area hotels on Klook →
+            </KlookLink>
+            <KlookLink href={tokyoDisneySeaMiraCostaKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Disney Hotel: MiraCosta →
+            </KlookLink>
+            <KlookLink href={hiltonTokyoBayKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Official Hotel: Hilton Tokyo Bay →
+            </KlookLink>
+            <KlookLink href={tokyoDisneyStayAreas[1].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Partner Hotels: Shin-Urayasu →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Closest */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Hotels near Tokyo Disneyland</span>
+          <span className={styles.sectionLabel}>Disney Hotels</span>
           <h2 className={styles.sectionTitle}>Which Tokyo Disney Hotel Is Closest to the Parks?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Tokyo Disneyland Hotel for Disneyland, and MiraCosta for DisneySea, which it sits inside. These six
-            hotels near Tokyo Disneyland are on Klook in English. The type and the route to the gates are from
-            the resort&apos;s site. Prices move by date, so open Klook for yours.
+            Tokyo Disneyland Hotel for Disneyland, and MiraCosta or Fantasy Springs Hotel for DisneySea, which
+            they sit inside. These six hotels near Tokyo Disneyland are on Klook in English. The type and the
+            route to the gates are from the resort&apos;s site. Prices move by date, so open Klook for yours.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Hotel", "Type", "Getting to the parks", "Checked"].map((h) => (
+                    {["Hotel", "Type", "Getting to the parks"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -429,21 +449,20 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
                       </td>
                       <td style={{ fontSize: "0.86rem" }}>{row.category}</td>
                       <td style={{ fontSize: "0.86rem" }}>{row.getting}</td>
-                      <td style={{ fontSize: "0.82rem" }}>{OWN}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {OWN}</strong> · Source: https://www.tokyodisneyresort.jp/en/hotel/guide.html.
+          <p className={styles.bodyText} style={small}>
+            <strong>Last checked: {CHECKED_ISO}</strong> · Source: https://www.tokyodisneyresort.jp/en/hotel/guide.html.
             The Toy Story Hotel and Fantasy Springs Hotel are not in this table because no English Klook page
             for them is listed here. Book those on the resort&apos;s own site.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={tokyoDisneySeaMiraCostaKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              MiraCosta →
+          <div className={styles.pickCtaRow} style={ctaRow}>
+            <KlookLink href={tokyoDisneylandHotelKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo Disneyland Hotel →
             </KlookLink>
             <KlookLink href={disneyAmbassadorHotelKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Disney Ambassador Hotel →
@@ -455,32 +474,126 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
           <Stay22Map address="Tokyo Disney Resort, Urayasu, Japan" label="Tokyo Disney Resort" />
         </section>
 
-        {/* Happy Entry */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Early entry</span>
-          <h2 className={styles.sectionTitle}>What Is Happy Entry, and Who Gets It?</h2>
-          <p className={styles.bodyText}>
-            Only Disney Hotel guests get it. They enter Tokyo Disneyland through a special entrance 15 minutes
-            before other guests, and MiraCosta and Fantasy Springs Hotel guests also enter Tokyo DisneySea 5 to
-            15 minutes early. It works every day of the stay, including check-out day, but not on check-in day.
-            Each guest aged 4 or over gets a pass, and a park ticket is still needed. The resort notes that it
-            does not guarantee 15 minutes in the park, because attractions start when the park opens to
-            everyone. Read {OWN}.
+        {/* Haneda */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>DisneySea and Haneda</span>
+          <h2 className={styles.sectionTitle}>Which Hotel Is Best for Tokyo DisneySea and Haneda Airport?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            MiraCosta: it is inside DisneySea, gets Happy Entry there, and is its own stop on the Haneda–Tokyo
+            Disney Resort limousine bus, ¥1,300 for an adult and ¥650 for a child. The bus loops past 5 Disney
+            Hotels and all 6 Official Hotels; Celebration Hotel and the Partner Hotels are not stops.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Stop (in order)", "Type", "Arrives (11:05 bus from Terminal 1)", "From Terminal 1"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {hanedaStops.map((row) => (
+                    <tr key={row.stop}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.stop}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.type}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.arrive}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.fromT1}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={small}>
+            <strong>Last checked: {CHECKED_ISO}</strong> · Sources: {HANEDA_LINE_URL}, {HANEDA_TIMETABLE_URL},
+            https://www.tokyodisneyresort.jp/en/tdr/access/bus.html. Times are from the 30 November 2026
+            timetable: that bus leaves Terminal 3 at 10:50 and Terminal 2 at 11:00. The day had 52 departures,
+            the first from Terminal 3 at 7:35, and some morning buses call at fewer stops. The operator calls
+            the times estimates; the resort gives about 55 to 60 minutes from Haneda by bus.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Going back to Haneda, book a seat on the Limousine Bus Reservations site before you board at a
+            hotel; at the two park stops you can also pay cash on the bus if seats are left. Our{" "}
+            <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus Tokyo guide</Link>{" "}
+            has the Narita fares (¥2,900 to the resort) and the other routes.
+          </p>
+          <div className={styles.pickCtaRow} style={ctaRow}>
+            <KlookLink href={tokyoDisneySeaMiraCostaKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              MiraCosta on Klook →
+            </KlookLink>
+            <KlookLink href={hanedaLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Haneda limousine bus →
+            </KlookLink>
+          </div>
         </section>
+
+        {/* Worth it */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Disney Hotels</span>
+          <h2 className={styles.sectionTitle}>Is It Worth Staying at a Disney Hotel in Tokyo?</h2>
+          <p className={styles.bodyText}>
+            Yes, for small children and for anyone who wants the first hour in the park: all six Disney Hotels
+            give Happy Entry to Tokyo Disneyland 15 minutes before other guests, and MiraCosta and Fantasy
+            Springs Hotel add DisneySea 5 to 15 minutes early. It works every day of the stay, including
+            check-out day, but not on check-in day. Each guest aged 4 or over, including a child sharing a
+            bed, gets a pass, and a park ticket is still needed. The resort notes that it does not guarantee 15
+            minutes in the park, because attractions start when the park opens to everyone. For a family day
+            plan, see our{" "}
+            <Link href="/guides/attractions/tokyo-itinerary-with-kids">Tokyo itinerary with kids</Link>. Read{" "}
+            {OWN}.
+          </p>
+          <div className={styles.pickCtaRow} style={ctaRow}>
+            <KlookLink href={tokyoDisneylandHotelKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo Disneyland Hotel →
+            </KlookLink>
+            <KlookLink href={tokyoDisneySeaMiraCostaKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              MiraCosta →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* Tickets */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Park tickets</span>
+          <h2 className={styles.sectionTitle}>Do Tokyo Disney Hotels Include Park Tickets?</h2>
+          <p className={styles.bodyText}>
+            No, a room-only booking does not include a park ticket; the resort&apos;s Vacation Packages are the
+            plans that do. What the hotel adds is the right to buy one: Disney Hotel guests can buy tickets for
+            their stay at the hotel even when the official site is sold out, Official Hotel guests can if they
+            contact the hotel ahead, and Partner and Good Neighbor guests only with a package plan that
+            includes a ticket. The 1-Day Passport is from ¥8,900 for an adult, priced by date ({TICKET_DATE});
+            see our <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disneyland tickets</Link> guide
+            for the prices by date.
+          </p>
+          <div className={styles.pickCtaRow} style={ctaRow}>
+            <KlookLink href={tokyoDisneyOneDayPassport.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              1-Day Passport →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookTripPrep
+          label="Book for the same day"
+          heading="What Should You Book With a Tokyo Disney Hotel?"
+          intro="The room is one booking; the ticket, the airport bus and the data on your phone are the rest of the park day. Open a listing for the price on your dates."
+          items={[...tokyoDisneyHotelsTripPrep, luggageDeliveryCards.tokyoDisneyHotels]}
+        />
 
         {/* Official hotels */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Official Hotels</span>
-          <h2 className={styles.sectionTitle}>Are Official Hotels Worth It?</h2>
+          <h2 className={styles.sectionTitle}>Are Tokyo Disney Official Hotels Worth It?</h2>
           <p className={styles.bodyText}>
             Yes, if you want to sleep inside the resort and do not need early entry. The six Official Hotels run
             a free Disney Resort Cruiser shuttle to Bayside Station, and from there the Disney Resort Line (a
             fare applies) stops in front of each park. Guests who contact the hotel ahead can buy park tickets
-            for their stay there, even when the official website is sold out. If you arrive by train, the
-            hotel&apos;s counter by JR Maihama Station can send your bags on to the hotel. Read {OWN}.
+            for their stay there, even when the official website is sold out, and all six are stops on the
+            Haneda limousine bus. If you arrive by train, the hotel&apos;s counter by JR Maihama Station can
+            send your bags on to the hotel. Read {OWN}.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={ctaRow}>
             <KlookLink href={hiltonTokyoBayKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Hilton Tokyo Bay →
             </KlookLink>
@@ -493,14 +606,16 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
         {/* Budget */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Budget</span>
-          <h2 className={styles.sectionTitle}>Where Should I Stay for Tokyo Disney on a Budget?</h2>
+          <h2 className={styles.sectionTitle}>What Is the Cheapest Hotel Near Tokyo Disneyland?</h2>
           <p className={styles.bodyText}>
-            Compare three options on your dates. The resort calls the Tokyo Disney Celebration Hotel its Value
-            type Disney Hotel, about 20 minutes from the parks by free shuttle, and it still gets Happy Entry at
+            The resort publishes no single room rate, so compare three options on your dates. It calls Tokyo
+            Disney Celebration Hotel its Value type Disney Hotel, &quot;a simple resort stay at an affordable
+            price&quot;, about 20 minutes from the parks by free shuttle, and it still gets Happy Entry at
             Disneyland. The 4 Partner Hotels in Shin-Urayasu run a free shuttle of about 15 minutes, with no
-            reservation needed. A Tokyo Station hotel works too, if the rest of your trip is in the city.
+            reservation needed, and bags can be sent from JR Maihama for ¥800 an item. A Tokyo Station hotel
+            works too, if the rest of your trip is in the city.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={ctaRow}>
             <KlookLink href={tokyoDisneyCelebrationHotelKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Celebration Hotel →
             </KlookLink>
@@ -518,12 +633,11 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             Yes. The JR Keiyo Line runs from Tokyo Station to Maihama in about 15 minutes with no change, and
             Tokyo Disneyland is about 5 minutes on foot from Maihama. For DisneySea, walk about 2 minutes to
-            Resort Gateway Station and ride the Disney Resort Line about 9 minutes. The resort puts the whole
-            trip from Tokyo Station at about 20 minutes. The trade-off is the ride back after the night show, and no
-            Happy Entry. Read {OWN} on
+            Resort Gateway Station and ride the Disney Resort Line about 9 minutes. The trade-off is the ride
+            back after the night show, and no Happy Entry. Source:
             https://www.tokyodisneyresort.jp/en/tdr/access/railway.html.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={ctaRow}>
             <KlookLink href={tokyoStayAreas[1].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Tokyo Station hotels →
             </KlookLink>
@@ -561,70 +675,21 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {OWN}</strong> (hotel rows) and {TICKET_DATE} (ticket row) · Sources:
+          <p className={styles.bodyText} style={small}>
+            <strong>Last checked: {CHECKED_ISO}</strong> (hotel rows) and {TICKET_DATE} (ticket row) · Sources:
             https://www.tokyodisneyresort.jp/en/hotel/topics/info/operation/reservation.html,
             https://www.tokyodisneyresort.jp/en/hotel/topics/info/happy_entry.html,
-            https://www.tokyodisneyresort.jp/en/ticket/index.html. Happy Entry dates are as of 26 October 2026.
+            https://www.tokyodisneyresort.jp/en/ticket/index.html.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Cancellation terms depend on where you book, so read the terms shown for your room on Klook before
-            you pay. The park ticket is a separate booking: see our{" "}
-            <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disneyland tickets</Link> guide for
-            the prices by date and the rules on date changes.
+            you pay.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <div className={styles.pickCtaRow} style={ctaRow}>
             <KlookLink href={tokyoDisneyResortHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Check your dates on Klook →
             </KlookLink>
-            <KlookLink href={tokyoDisneyOneDayPassport.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              1-Day Passport →
-            </KlookLink>
           </div>
-        </section>
-
-        {/* Who */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Choose</span>
-          <h2 className={styles.sectionTitle}>Which Tokyo Disney Hotel Is Right for You?</h2>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["If you are…", "Pick", "Why"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {whoRows.map((row) => (
-                    <tr key={row.who}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.who}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.pick}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.why}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {OWN}</strong> · Sources: https://www.tokyodisneyresort.jp/en/hotel/guide.html,
-            https://www.tokyodisneyresort.jp/en/hotel/dh/privilege_dh.html.
-          </p>
-        </section>
-
-        {/* Kids */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Families</span>
-          <h2 className={styles.sectionTitle}>Is a Disney Hotel Worth It With Kids?</h2>
-          <p className={styles.bodyText}>
-            Usually yes with small children, because the room is close enough for a midday break and Happy Entry
-            gets you in before the crowd. Each guest aged 4 or over, including a child sharing a bed, gets a
-            Happy Entry pass. For a family day plan around the park, see our{" "}
-            <Link href="/guides/attractions/tokyo-itinerary-with-kids">Tokyo itinerary with kids</Link>.
-          </p>
         </section>
 
         {/* Airport */}
@@ -632,23 +697,15 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>From the airport</span>
           <h2 className={styles.sectionTitle}>How Do I Get From the Airport to a Tokyo Disney Hotel?</h2>
           <p className={styles.bodyText}>
-            By Airport Limousine Bus, or by train to Maihama. The bus runs from Narita (¥2,900 adult) and Haneda
-            (¥1,300) to the resort, with your cases in the hold (limousinebus.co.jp, read {BUS_DATE}). By train,
-            the resort gives about 80 minutes from Narita and about 50 minutes from Haneda to Maihama, changing
-            at Tokyo Station. Partner Hotel guests can send bags from the counter in front of JR Maihama Station
-            for ¥800 an item. See our{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus Tokyo guide</Link>, or the{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfer guide</Link> for every train
-            from Narita to Tokyo and Haneda to Tokyo.
+            By Airport Limousine Bus, or by train to Maihama. From Haneda the bus is ¥1,300 (child ¥650) and
+            stops at the hotels in the table above; the resort gives about 65 to 90 minutes from Narita by bus.
+            By train, the resort gives about 80 minutes from Narita and about 50 minutes from Haneda to
+            Maihama, changing at Tokyo Station. Partner Hotel guests can send bags from the counter in front of
+            JR Maihama Station for ¥800 an item. See the{" "}
+            <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfer guide</Link> for every
+            train from Narita to Tokyo and Haneda to Tokyo.
           </p>
         </section>
-
-        <KlookTripPrep
-          label="Same trip"
-          heading="What Should You Book Around a Tokyo Disney Hotel?"
-          intro="Once the room is settled, these cover the rest of the park trip. Open a listing for the price on your dates."
-          items={[...tokyoDisneyHotelsTripPrep, luggageDeliveryCards.tokyoDisneyHotels]}
-        />
 
         <EsimCtaBottom />
 

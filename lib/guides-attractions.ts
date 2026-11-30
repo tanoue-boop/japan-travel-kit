@@ -95,8 +95,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-disney-hotels",
     badge: "Where to stay",
-    title: "Tokyo Disney Hotels (2026): Closest, Official & Budget",
-    desc: "The resort's Disney, Official, Partner and Good Neighbor hotels compared on how you reach the gates, Happy Entry and buying tickets at the hotel, plus Tokyo Station as a base and when rooms open.",
+    title: "Tokyo Disney Hotels 2026: Disney vs Official vs Partner",
+    desc: "The resort's 6 Disney, 6 Official and 4 Partner Hotels compared on how you reach the gates, Happy Entry, park tickets at the hotel and the Haneda limousine bus stops, plus Tokyo Station as a base.",
     group: "parks",
     city: "tokyo",
   },
