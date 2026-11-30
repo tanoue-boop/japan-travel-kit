@@ -564,7 +564,12 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             country where your account is registered — Wise&apos;s UK card page gives free withdrawals up to{" "}
             {WISE_VERIFIED.freeAtmUk}, with {WISE_VERIFIED.overAtmFeeUk} on anything above that allowance
             (checked {WISE_VERIFIED.checkedAt}). Check your own country&apos;s figure in the app before you fly,
-            then withdraw in larger amounts to stay inside it.
+            then withdraw in larger amounts to stay inside it. Every country&apos;s allowance, the Seven Bank and
+            Japan Post Bank limits and the Suica top-up rule are tabled in our{" "}
+            <Link href="/guides/money/wise-card-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Wise card in Japan
+            </Link>{" "}
+            guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <a href={WISE_URL} className={styles.pickCta} target="_blank" rel={WISE_REL}>

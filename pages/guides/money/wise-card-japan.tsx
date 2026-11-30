@@ -29,7 +29,7 @@ const CHECKED = "26 October 2026";
  * (wise.com/{us,gb,de,au,jp}/pricing/card-fees) and the two Japanese ATM operators'
  * overseas-card pages behind japanAtms (limits, fee wording, Visa/Mastercard hours).
  */
-const LAST_CHECKED = "2026-11-19";
+const LAST_CHECKED = "2026-11-30";
 const SEVEN_BANK_URL = "https://www.sevenbank.co.jp/intlcard/service.html";
 const JAPAN_POST_URL = "https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.html";
 const WISE_CARD_FEES_GB_URL = "https://wise.com/gb/pricing/card-fees";
@@ -42,7 +42,7 @@ const REVOLUT_ABROAD_URL = "https://www.revolut.com/blog/post/using-revolut-abro
 /**
  * Table (1): Wise's fees for a trip to Japan, row 1 the verdict. Conversion figures are
  * the balance-to-balance price Wise's own calculator returns for 1,000 units of each
- * currency into JPY on 2026-11-19 (GBP 3.99 = 0.40%, USD 3.59 = 0.36%, EUR 5.08 = 0.51%,
+ * currency into JPY on 2026-11-30, unchanged from 2026-11-19 (GBP 3.99 = 0.40%, USD 3.59 = 0.36%, EUR 5.08 = 0.51%,
  * AUD 3.79 = 0.38%); the rest is the card-fees page for each country, same date.
  */
 const japanFeeTable = [
@@ -83,37 +83,56 @@ const japanFeeTable = [
   },
 ];
 
-/** Table (2): where the card works, by situation. Each row cites the page it rests on. */
+/**
+ * Table (2): where the card works and what it costs, by situation (task jtk-20261130-03:
+ * convenience store, Suica top-up, Seven Bank and Japan Post Bank ATMs, transport, hotels).
+ * Row 1 is the verdict. "Card payment" fee = Wise's conversion fee from the balance you pay
+ * from (calculator, 1,000 units into JPY, 2026-11-30: GBP 0.40%, USD 0.36%, EUR 0.51%), or
+ * free from a JPY balance. Each row cites the page it rests on.
+ */
+const CARD_PAYMENT_FEE = "Free from a yen balance; otherwise about 0.40% from GBP (0.36% USD, 0.51% EUR) at the mid-market rate";
 const whereItWorks = [
   {
     place: "The answer",
-    works: "Anywhere that takes Visa, plus Seven Bank and Japan Post Bank ATMs",
+    works: "Yes, wherever Visa is taken, plus Seven Bank and Japan Post Bank ATMs",
+    fee: "Card payments: about 0.4% or free from yen. ATM: free to 250 GBP/EUR/USD a month, then 2.69%",
     note: "Physical Suica top-ups are the one common gap: JR East takes cash only",
   },
   {
-    place: "Convenience stores",
+    place: "Convenience stores (7-Eleven)",
     works: "Yes",
-    note: "7-Eleven lists Visa and Mastercard (and Apple Pay, Google Pay) among accepted payments; some stores may not take every method",
+    fee: CARD_PAYMENT_FEE,
+    note: "7-Eleven lists Visa and Mastercard (and Apple Pay, Google Pay) among accepted payments",
   },
   {
-    place: "Train IC card top-up",
-    works: "Physical Suica: no. Welcome Suica app on iPhone: yes, via Apple Pay",
-    note: "JR East: card top-ups \"can only be made using cash\". Wise's own Suica guide walks through topping up the app with a Wise card in Apple Wallet",
+    place: "Suica top-up",
+    works: "Physical Suica: no (cash only). Welcome Suica app on iPhone: yes, via Apple Pay",
+    fee: `App top-up: ${CARD_PAYMENT_FEE.charAt(0).toLowerCase()}${CARD_PAYMENT_FEE.slice(1)}`,
+    note: "JR East: top-ups \"can only be made using cash\". Wise's Suica guide walks through topping up the app with a Wise card in Apple Wallet",
+  },
+  {
+    place: "ATM: Seven Bank (7-Eleven)",
+    works: "Yes, up to ¥100,000 a withdrawal (¥30,000 on a magnetic-stripe read)",
+    fee: "Wise: free to 250 GBP/EUR/USD (400 AUD) a month, then 2.69% (US card: 1.95 USD + 1.95%)",
+    note: "Seven Bank charges per transaction where a fee applies but publishes no amount; Visa and Mastercard 00:00–24:00",
+  },
+  {
+    place: "ATM: Japan Post Bank (Yucho)",
+    works: "Yes, up to ¥50,000 a withdrawal",
+    fee: "Same Wise allowance, plus ¥220 including tax per use from Japan Post Bank",
+    note: "Post-office machines 07:00–23:00 Mon–Sat, 07:00–21:00 Sundays and holidays",
+  },
+  {
+    place: "Trains and subway",
+    works: "Through the Welcome Suica app (Apple Pay top-up) or passes paid ahead online",
+    fee: CARD_PAYMENT_FEE,
+    note: "A physical Suica still needs cash at the machine; see the Suica row",
   },
   {
     place: "Hotels",
     works: "Yes, where the hotel takes Visa",
-    note: "Wise: use the card wherever Visa is accepted. Pay in yen if offered your home currency",
-  },
-  {
-    place: "Taxis",
-    works: "Only if the cab takes Visa",
-    note: "Check before the ride; keep yen for the fare otherwise",
-  },
-  {
-    place: "ATMs",
-    works: "Yes: Seven Bank (7-Eleven) and Japan Post Bank",
-    note: "¥100,000 per withdrawal at Seven Bank (¥30,000 on a magnetic-stripe read), ¥50,000 at Japan Post Bank",
+    fee: CARD_PAYMENT_FEE,
+    note: "If the terminal offers your home currency, choose yen: that rate is the merchant's, not Wise's",
   },
 ];
 
@@ -263,23 +282,23 @@ const cons = [
 const faqItems = [
   {
     q: "Does the Wise card work in Japan?",
-    a: "Yes. Wise says to use the card wherever Visa is accepted, and it withdraws yen at Seven Bank ATMs inside 7-Eleven and at Japan Post Bank ATMs. 7-Eleven lists Visa among its accepted payments. The common gap is a physical Suica card, which JR East says can only be topped up with cash. Checked 19 November 2026.",
+    a: "Yes. The Wise card works wherever Visa is accepted, and it withdraws yen at Seven Bank ATMs inside 7-Eleven and at Japan Post Bank ATMs, free up to 250 GBP, EUR or USD a month (400 AUD) and 2.69% of the excess after that. Card payments convert at the mid-market rate for about 0.40% from GBP, or nothing from a yen balance. The common gap is a physical Suica card, which JR East says can only be topped up with cash. Checked 30 November 2026.",
   },
   {
-    q: "How much can I withdraw from a Japanese ATM with Wise for free?",
-    a: "Wise charges nothing up to a monthly allowance set by the country your card was issued in: 250 GBP on a UK card, 250 EUR in the Eurozone, 250 USD on a US card, 400 AUD in Australia and 25,000 JPY on a Japan-issued card. Above that it is 2.69% of the excess (UK, Eurozone, Australia), 1.95 USD + 1.95% per withdrawal on a US card, or 100 JPY + 1.75% on a Japanese card. The ATM operator can add its own fee: Japan Post Bank publishes ¥220 including tax per use. Wise card-fee pages checked 19 November 2026.",
+    q: "What are Wise ATM fees in Japan?",
+    a: "Wise charges nothing up to a monthly allowance set by the country your card was issued in: 250 GBP on a UK card, 250 EUR in the Eurozone, 250 USD on a US card, 400 AUD in Australia and 25,000 JPY on a Japan-issued card. Above that it is 2.69% of the excess (UK, Eurozone, Australia), 1.95 USD + 1.95% per withdrawal on a US card, or 100 JPY + 1.75% on a Japanese card. The ATM operator can add its own fee: Japan Post Bank publishes ¥220 including tax per use. Wise card-fee pages checked 30 November 2026.",
   },
   {
     q: "Should I hold yen or my home currency on Wise in Japan?",
-    a: "Either works. Spending a yen balance is free, and converting pounds to yen in the account cost about 0.40% on Wise's calculator on 19 November 2026 (0.36% from USD, 0.51% from EUR). If you do not hold yen, Wise converts at the time of payment. Holding yen fixes your rate before the trip; it does not avoid the conversion fee, which is paid when you convert.",
+    a: "Either works. Spending a yen balance is free, and converting pounds to yen in the account cost about 0.40% on Wise's calculator on 30 November 2026 (0.36% from USD, 0.51% from EUR). If you do not hold yen, Wise converts at the time of payment. Holding yen fixes your rate before the trip; it does not avoid the conversion fee, which is paid when you convert.",
   },
   {
     q: "Can I top up Suica with a Wise card?",
-    a: "Not a physical Suica: JR East states that Suica top-ups can only be made using cash. The Welcome Suica app on iPhone is different: Wise's own Suica guide describes adding the Wise card to Apple Wallet and topping up the app with Apple Pay. Checked 19 November 2026.",
+    a: "Not a physical Suica: JR East states that Suica top-ups can only be made using cash. The Welcome Suica app on iPhone is different: Wise's own Suica guide describes adding the Wise card to Apple Wallet and topping up the app with Apple Pay. Checked 30 November 2026.",
   },
   {
-    q: "Is Wise better than Revolut for Japan?",
-    a: "For most short trips, yes: Wise charges about 0.40% to convert GBP to yen on any day and gives 250 GBP of free ATM cash a month. Revolut's UK Standard plan adds 1% to weekend exchanges and gives £200 or 5 free withdrawals, but charges 2% above that against Wise's 2.69%, so heavy cash users can come out ahead on Revolut. Checked 19 November 2026; the full comparison is on our Wise vs Revolut for Japan page.",
+    q: "Wise vs Revolut in Japan: which is better?",
+    a: "For most short trips, Wise: Wise charges about 0.40% to convert GBP to yen on any day and gives 250 GBP of free ATM cash a month. Revolut's UK Standard plan adds 1% to weekend exchanges and gives £200 or 5 free withdrawals, but charges 2% above that against Wise's 2.69%, so heavy cash users can come out ahead on Revolut. Wise figures checked 30 November 2026, Revolut's 29 November 2026; the full comparison is on our Wise vs Revolut for Japan page.",
   },
 ];
 
@@ -301,9 +320,10 @@ const moreFaqItems = [
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/money/wise-card-japan") } });
 
-const TITLE = "Wise Card Japan 2026: Fees, Free ATM Limits & Where It Works";
+// Title and description (task jtk-20261130-03); no brand suffix, which would pass 60 characters.
+const TITLE = "Wise Card in Japan (2026): ATM Fees, Suica & Where It Works";
 const DESCRIPTION =
-  "Wise card in Japan: free ATM cash to 250 GBP/EUR/USD a month, then 2.69%; about 0.4% to convert to yen; works at 7-Eleven and Japan Post ATMs. Fee table.";
+  "Yes, the Wise card works in Japan: free ATM cash to 250 GBP/EUR/USD a month, then 2.69%; about 0.4% to convert to yen. Suica, 7-Eleven and Japan Post.";
 
 export default function WiseCardJapanPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -389,7 +409,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Wise Card in Japan (2026): <br />Fees, Free ATM Limits &amp; Where It Works
+            Wise Card in Japan (2026): <br />ATM Fees, Suica &amp; Where It Works
           </h1>
           <p className={styles.heroSubtitle}>
             Free withdrawals to 250 USD, GBP or EUR a month, 2.69% above that, and a separate fee from the
@@ -423,18 +443,19 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
 
         {/* Answer first — the paragraph that has to settle the search before the reader scrolls */}
         <section className={styles.bodySection} style={{ marginBottom: "2.5rem" }}>
-          <h2 className={styles.sectionTitle}>Does the Wise Card Work in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Does Wise Work in Japan?</h2>
           <p className={styles.bodyText}>
             <strong>
-              Yes — the Wise card works in Japan wherever Visa is accepted, and it withdraws yen at Seven Bank ATMs
-              inside 7-Eleven (up to ¥100,000 a time) and at Japan Post Bank ATMs (up to ¥50,000).
+              Yes — the Wise card works in Japan: free ATM withdrawals up to 250 GBP, EUR or USD a month (400 AUD
+              on an Australian card), then 2.69% of the excess (1.95 USD + 1.95% per withdrawal on a US card); card
+              payments convert at the mid-market rate with a fee of about 0.40% from GBP (0.36% from USD, 0.51%
+              from EUR), or nothing if you already hold yen.
             </strong>{" "}
-            Wise charges no ATM fee on the first 250 GBP, 250 EUR or 250 USD a month (400 AUD on an Australian
-            card), then 2.69% of the excess (1.95 USD + 1.95% per withdrawal on a US card), and converting pounds
-            to yen costs about 0.40% (0.36% from USD, 0.51% from EUR), per Wise&apos;s own pricing pages checked{" "}
-            {LAST_CHECKED}. A physical Suica card can only be topped up with cash, according to JR East, but
-            Wise&apos;s own Suica guide shows the Welcome Suica app topped up with a Wise card through Apple Pay;
-            separately, Japan Post Bank adds ¥220 including tax per withdrawal.
+            It withdraws yen at Seven Bank ATMs inside 7-Eleven (up to ¥100,000 a time) and at Japan Post Bank
+            ATMs (up to ¥50,000), where Japan Post Bank adds its own ¥220 including tax per withdrawal, per
+            Wise&apos;s and the operators&apos; own pages checked {LAST_CHECKED}. A physical Suica card can only be
+            topped up with cash, according to JR East, but Wise&apos;s own Suica guide shows the Welcome Suica app
+            topped up with a Wise card through Apple Pay.
           </p>
           <a href={WISE_URL} className={styles.verdictBtn} target="_blank" rel={WISE_REL} style={{ display: "inline-block", marginTop: "0.5rem" }}>
             Order a Wise card →
@@ -448,6 +469,56 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
           intro="Every booking settled at home is one less arrival-day cost drawing on your free ATM allowance or on the Japanese machine's per-withdrawal fee. These six are all bookable on Klook before you fly; choose the airport line for the airport you land at:"
           items={wiseCardPayBeforeLand}
         />
+
+        {/* Table (2): where it works and what it costs, by situation — moved up under the answer (task jtk-20261130-03) */}
+        <section className={styles.comparisonSection} id="where-it-works">
+          <span className={styles.sectionLabel}>Where it works</span>
+          <h2 className={styles.sectionTitle}>Where Can You Use the Wise Card in Japan, and What Does Each Use Cost?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+            Anywhere that takes Visa, which includes 7-Eleven and hotels, plus the Seven Bank and Japan Post Bank
+            ATMs. The one everyday gap is a physical Suica card, which JR East tops up with cash only.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Where", "Does the Wise card work?", "Fee", "Detail"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {whereItWorks.map((row, i) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.place}</strong> : row.place}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.works}</strong> : row.works}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.fee}</strong> : row.fee}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED}.</strong> Sources:{" "}
+            <a href={WISE_CARD_FEES_GB_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>wise.com/gb/pricing/card-fees</a>{" "}
+            (and the /us, /de, /au versions),{" "}
+            <a href={WISE_CONVERT_GB_JPY_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Wise&apos;s GBP to JPY calculator</a>,{" "}
+            <a href={SEVEN_ELEVEN_PAYMENT_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>7-Eleven in-store payment</a>,{" "}
+            <a href={JR_EAST_SUICA_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>JR East Suica</a>,{" "}
+            <a href={WISE_SUICA_GUIDE_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Wise&apos;s Suica guide</a>,{" "}
+            <a href={SEVEN_BANK_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Seven Bank</a>{" "}
+            and{" "}
+            <a href={JAPAN_POST_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan Post Bank</a>.
+            At any terminal or ATM that offers your home currency, choose yen: the rate on the other option is set
+            by the merchant, not Wise. For tickets, passes and IC cards city by city, see our{" "}
+            <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Tokyo transportation guide
+            </Link>.
+          </p>
+        </section>
 
         <section className={styles.bodySection} style={{ marginBottom: "2.5rem" }}>
           <p className={styles.bodyText}>
@@ -558,9 +629,10 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
         {/* The allowance table — the part a one-line AI answer cannot get right */}
         <section className={styles.comparisonSection} id="atm-fees">
           <span className={styles.sectionLabel}>Country by country</span>
-          <h2 className={styles.sectionTitle}>How Much Does Wise Charge for ATM Withdrawals in Japan?</h2>
+          <h2 className={styles.sectionTitle}>What Are Wise ATM Fees in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-            Nothing up to your monthly allowance, then a percentage of the excess. The catch is that the allowance
+            Nothing up to your monthly allowance — 250 GBP, EUR or USD, or 400 AUD — then 2.69% of the excess
+            (1.95 USD + 1.95% per withdrawal on a US card), with any Japanese operator fee on top. The catch is that the allowance
             is not a Japanese figure at all — Wise sets it by the country your latest card was issued in, so two
             travellers standing at the same 7-Eleven machine can be on different terms.
           </p>
@@ -681,58 +753,13 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
           </a>
         </section>
 
-        {/* Table (2): where it works, by situation */}
-        <section className={styles.comparisonSection} id="where-it-works">
-          <span className={styles.sectionLabel}>Where it works</span>
-          <h2 className={styles.sectionTitle}>Where Can You Use the Wise Card in Japan?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-            Anywhere that takes Visa, which includes 7-Eleven, plus the Seven Bank and Japan Post Bank ATMs. The one
-            everyday gap is a physical Suica card, which JR East tops up with cash only.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Where", "Does the Wise card work?", "Detail"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {whereItWorks.map((row, i) => (
-                    <tr key={row.place}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{i === 0 ? <strong>{row.place}</strong> : row.place}</td>
-                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.works}</strong> : row.works}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED}.</strong> Sources:{" "}
-            <a href={SEVEN_ELEVEN_PAYMENT_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>7-Eleven in-store payment</a>,{" "}
-            <a href={JR_EAST_SUICA_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>JR East Suica</a>,{" "}
-            <a href={WISE_SUICA_GUIDE_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Wise&apos;s Suica guide</a>,{" "}
-            <a href={SEVEN_BANK_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Seven Bank</a>{" "}
-            and{" "}
-            <a href={JAPAN_POST_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan Post Bank</a>.
-            At any terminal or ATM that offers your home currency, choose yen: the rate on the other option is set
-            by the merchant, not Wise. For tickets, passes and IC cards city by city, see our{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Tokyo transportation guide
-            </Link>.
-          </p>
-        </section>
 
         {/* Wallets */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Phone payments</span>
-          <h2 className={styles.sectionTitle}>Can You Use the Wise Card with Apple Pay, Google Pay or Suica in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Can You Use the Wise Card with Apple Pay or Google Pay in Japan?</h2>
           <p className={styles.bodyText}>
-            Apple Pay and Google Pay, yes — Suica is a different question. Wise&apos;s help centre states you can add
+            Yes, on most cards — Suica is a different question, answered below. Wise&apos;s help centre states you can add
             the card to <strong>Apple Pay</strong> if it was issued in Australia, Brazil, Canada, an EEA country
             where it is supported, Israel, Japan, Malaysia, New Zealand, Singapore, the US or the UK.{" "}
             <strong>Google Pay</strong> covers a similar list — the UK, the US, Australia, Canada, Brazil, Israel,
@@ -740,7 +767,11 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
             currently available if your card was issued in Japan&rdquo;. Wise&apos;s UK card page also lists paying by
             QR code alongside Apple and Google Pay.
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>Can I top up Suica with a Wise card?</h3>
+        </section>
+
+        <section className={styles.bodySection} id="suica">
+          <span className={styles.sectionLabel}>Suica</span>
+          <h2 className={styles.sectionTitle}>Can I Top Up Suica with a Wise Card?</h2>
           <p className={styles.bodyText}>
             Not a physical Suica card: JR East states that Suica top-ups &ldquo;can only be made using cash&rdquo; and
             that Suica &ldquo;cannot be topped up using a credit card&rdquo;. The Welcome Suica app on iPhone is the
@@ -762,7 +793,15 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
         {/* Wise or Revolut */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Head to head</span>
-          <h2 className={styles.sectionTitle}>Is Wise Better Than Revolut or Cash for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Wise vs Revolut in Japan?</h2>
+          <p className={styles.bodyText}>
+            Wise for card payments and weekend spending, Revolut for heavy ATM use on a paid plan — both fee tables
+            side by side, plan by plan, are on our{" "}
+            <Link href="/guides/money/wise-vs-revolut-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Wise vs Revolut in Japan
+            </Link>{" "}
+            page.
+          </p>
           <p className={styles.bodyText}>
             Wise if you want one rate and one published fee with nothing to manage; Revolut if you are willing to
             work around a plan structure to get a larger free ATM allowance. The two differ most in how they
