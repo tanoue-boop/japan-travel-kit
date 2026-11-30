@@ -127,6 +127,12 @@ const pricingRows = [
     usj: "有效快速通行证的种类和价格，因日期而异。",
     source: "Universal Express Pass 页面，usj.co.jp",
   },
+  // 30 Nov 2026 (R03): the official ticket line-up's "from" prices, same figures as the English and zh-tw pages.
+  {
+    what: "官方起价（最低价）",
+    usj: "快速通行证 4 ¥6,800～、5 ¥12,200～、7 ¥14,100～、8 ¥15,500～、Premium ¥27,600～（含税，全年龄同价）；票价根据库存情况变动。",
+    source: "门票种类页，usj.co.jp（2026年11月30日查阅）",
+  },
   {
     what: "这种定价方式实行多久了",
     usj: "快速通行证自 2018 年起即采用类似的需求定价制度，目前没有变更计划。",
@@ -301,7 +307,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "日本环球影城快速通关多少钱？",
-    a: `USJ 没有公布固定价格。其官方快速通行证页面说，有效快速通行证的种类和价格因日期而异；2026年6月30日关于 Studio Pass 定价的公告也说，快速通行证自 2018 年起采用需求定价制度，目前没有变更计划。当天价格会在结账时显示，所以这里不列日元价格——于${CHECKED_USJ}查阅。`,
+    a: `没有固定价格。USJ 官方门票种类页标示的起价是快速通行证 4 ¥6,800、5 ¥12,200、7 ¥14,100、8 ¥15,500、Premium ¥27,600（含税、全年龄同价，2026年11月30日查阅），实际价格因入园日期和库存而变。其官方快速通行证页面说，有效快速通行证的种类和价格因日期而异；2026年6月30日关于 Studio Pass 定价的公告也说，快速通行证自 2018 年起采用需求定价制度，目前没有变更计划。当天价格会在结账时显示——定价规则于${CHECKED_USJ}查阅。`,
   },
   {
     q: "去日本环球影城住哪里好？",
@@ -719,10 +725,10 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最后查阅：2026-11-14——{" "}
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方 Universal Express Pass 页面</a>。
-            为什么不列价格区间：usj.co.jp 不同门票列表页上的“起价”彼此不一致，WEB Ticket Store 的列表也注明价格因入园日期而异。与其照搬一个未必适用于你入园当天的价格，本攻略列出
-            USJ 的定价规则，并请你以当天结账时的价格为准。
+            最后查阅：2026-11-30——{" "}
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方 Universal Express Pass 页面</a>与
+            <a href="https://www.usj.co.jp/web/zh/cn/tickets" target="_blank" rel="noopener noreferrer">USJ 官方门票页</a>。
+            “起价”是最低价：USJ 注明票价根据库存情况变动，WEB Ticket Store 的列表也注明价格因入园日期而异，请以你入园当天结账时的价格为准。
           </p>
         </section>
 

@@ -50,10 +50,12 @@ const ROUTE = "/zh-tw/guides/attractions/usj-tickets-express-pass";
 // 2026-11-14: the exact query leads the title, H1 and meta, in the same order (mirrors English).
 // 2026-11-22 (R04): Taiwanese readers search "fast pass", "快證", "快速通關", "快通4" — not "Express Pass".
 // Title and H1 now read 快速通關 → Fast Pass → 價錢 → 種類, in that order.
-const TITLE = "日本環球影城快速通關 2026：Fast Pass 價錢・種類比較";
-const H1 = "日本環球影城快速通關 2026：快速通關價格與種類比較";
+// 2026-11-30 (R03): the landing queries are "環球影城 fast pass" and "環球影城快速通關" without 日本, so the
+// title and H1 now open with 環球影城快速通關（Fast Pass）2026, then 價錢・種類・購買; 快通4／快通7 in H1 and H2s.
+const TITLE = "環球影城快速通關（Fast Pass）2026：價錢・種類・購買";
+const H1 = "環球影城快速通關（Fast Pass）2026：快通4・快通7 價錢、種類與購買方式";
 const DESC =
-  "USJ fast pass（快證）價錢依入園日期變動、須另買入園票。快通4・快通7 差在哪、提早多久買、沒有快速通關可以玩嗎，一次比較。";
+  "環球影城快速通關（fast pass）官方起價快通4 ¥6,800、快通7 ¥14,100，依日期變動。快通4和快通7差在哪、在哪裡買、當天能不能買。";
 
 const LOCALE = "zh-tw" as const;
 const GYG_SLUG = "zh-tw-usj-tickets-express-pass";
@@ -69,41 +71,53 @@ const ESIM_URL = klookFor(klookEsim.url, LOCALE);
 const CHECKED = dateLabel("2026-10-26", LOCALE);
 const CHECKED_USJ = dateLabel("2026-10-27", LOCALE);
 const CHECKED_TODAY = dateLabel("2026-11-22", LOCALE);
-const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
+const CHECKED_R03 = dateLabel("2026-11-30", LOCALE);
+// 2026-11-30 (R03): the official zh-TW pages replace the en/us one. usj.co.jp is client-rendered, so the
+// lineup "from" prices below were read through the usj.co.jp search index (zh-TW, ja and ko lineup pages
+// agree: 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, Premium ¥27,600~, all ages, tax included).
+const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/zh/tw/tickets/express-pass";
+const USJ_LINEUP_URL = "https://www.usj.co.jp/web/zh/tw/tickets/lineup";
+const USJ_BOOTH_NEWS_URL = "https://www.usj.co.jp/company/company_e/news/2025/0425/";
 const VARIANT_PRICE = "依入園日期而異——結帳時顯示";
 
-// 2026-11-22 (R04): one-glance table under the opening answer — type × what it covers × price × where to
-// buy. Every value is taken from the variant and buy-channel tables below (and the English page); no yen.
+// 2026-11-22 (R04): one-glance table under the opening answer. 2026-11-30 (R03): now type × Mario /
+// Harry Potter × official "from" price × where to buy, with the Taiwanese names 快通4／快通7 first.
 const typeRows = [
   {
-    type: "結論：多數人選快速通關 7",
-    covers: "第一次造訪、只有一天能玩，又遇上週末或國定假日，建議選擇涵蓋 7 項設施的快速通關 7；人少的日期選快速通關 4。",
-    price: "依入園日期而異，USJ 不公布固定金額",
+    type: "結論：第一次去選快通7",
+    covers: "只有一天、又遇上週末或國定假日，選涵蓋 7 項設施的快通7；人少的平日或第二次去選快通4。要瑪利歐，就選註明含超級任天堂世界區域入場的版本。",
+    price: "快通7 官方起價 ¥14,100，依日期變動",
     where: "USJ 官方 WEB Ticket Store／Klook，約入園前兩個月開賣",
   },
   {
-    type: "快速通關 4（Express Pass 4）",
-    covers: "包含 4 項設施，實際設施組合依版本與日期而定",
-    price: VARIANT_PRICE,
+    type: "快通4（快速通關 4）",
+    covers: "4 項設施。是否含瑪利歐賽車、哈利波特禁忌之旅依版本而定，購買頁會列出設施",
+    price: "¥6,800 起",
     where: "官方 WEB Ticket Store、Lawson Ticket、Klook",
   },
   {
-    type: "快速通關 7（Express Pass 7）",
-    covers: "包含 7 項設施，包含的設施同樣依版本而定",
-    price: VARIANT_PRICE,
+    type: "快通7（快速通關 7）",
+    covers: "7 項設施。瑪利歐、哈利波特同樣依版本而定，只有註明的版本才含超級任天堂世界區域入場",
+    price: "¥14,100 起",
     where: "官方 WEB Ticket Store、Lawson Ticket、Klook",
   },
   {
-    type: "含超級任天堂世界區域入場的版本",
-    covers: "附超級任天堂世界的園區指定時段入場券，出發前就能確定入區時段",
-    price: VARIANT_PRICE,
-    where: "只有註明包含的版本才有",
+    type: "快速通關 5／8",
+    covers: "5 或 8 項設施，各在指定的入園期間販售",
+    price: "¥12,200 起／¥15,500 起",
+    where: "官方 WEB Ticket Store（依販售期間）",
   },
   {
-    type: "當天在樂園門口",
+    type: "快速通關 Premium",
+    covers: "所有快速通關指定設施都能縮短排隊",
+    price: "¥27,600 起",
+    where: "官方 WEB Ticket Store（依販售期間）",
+  },
+  {
+    type: "當天",
     covers: "—",
-    price: "—",
-    where: "沒有門口販售——USJ 已不在門口販售當日票，請事先線上購買",
+    price: "當天價格",
+    where: "樂園入口的售票亭自 2025年5月6日起停售；當天仍可在 WEB Ticket Store 線上購買，但可能售完",
   },
 ];
 
@@ -123,17 +137,17 @@ const variantRows = [
     bestFor: "週末或假日第一次來的多數人：快速通關 7",
   },
   {
-    pass: "快速通關 4",
+    pass: "快通4（快速通關 4）",
     covers: "四項設施。USJ 將這款定位為暢玩人氣設施的通關券；實際設施組合依版本與日期而定。",
     snw: "只有註明包含的版本才有",
-    price: VARIANT_PRICE,
+    price: "¥6,800 起——依入園日期而異",
     bestFor: "時間短的一天、第二次來，或人少的日子只想玩主力設施",
   },
   {
-    pass: "快速通關 7",
+    pass: "快通7（快速通關 7）",
     covers: "七項設施——多數第一次來的人會在兩種數量中選的較大那一款，設施清單同樣依版本而定。",
     snw: "只有註明包含的版本才有",
-    price: VARIANT_PRICE,
+    price: "¥14,100 起——依入園日期而異",
     bestFor: "只有一天、第一次來、人多的日子",
   },
   {
@@ -159,6 +173,11 @@ const pricingRows = [
     source: "Universal Express Pass 頁面，usj.co.jp",
   },
   {
+    what: "官方起價（最低價）",
+    usj: "快通4 ¥6,800～、快速通關 5 ¥12,200～、快通7 ¥14,100～、快速通關 8 ¥15,500～、Premium ¥27,600～（含稅，全年齡同價）；票價依庫存情況變動。",
+    source: "票券種類頁，usj.co.jp（2026年11月30日查閱）",
+  },
+  {
     what: "這套定價方式實施多久了",
     usj: "快速通關自 2018 年起即採類似的需求定價制度，目前沒有變更計畫。",
     source: "〈Pricing for Studio Passes to Change〉，2026年6月30日，usj.co.jp",
@@ -180,6 +199,11 @@ const windowRows = [
     q: "最早可以多久前買？",
     a: "大約在入園日前兩個月，於官方 WEB Ticket Store 與 Lawson Ticket（網站與 Lawson 店內的 Loppi 機台）開賣。",
     source: "購票期間公告，2025年4月21日，usj.co.jp",
+  },
+  {
+    q: "最晚什麼時候買？",
+    a: "WEB Ticket Store 用信用卡付款可以買到入園當天；超商付款要在入園日 3 天前完成。當日券可能售完。",
+    source: "快速通關使用說明頁與2025年4月25日公告，usj.co.jp（2026年11月30日查閱）",
   },
   {
     q: "這個期間曾經更長嗎？",
@@ -263,10 +287,10 @@ const buyRows = [
   },
   {
     where: "當天在樂園",
-    what: "沒有門口販售——USJ 已不在門口販售當日票",
-    opens: "—",
+    what: "入口區售票亭自2025年5月6日起停售——當天只能在 WEB Ticket Store 線上買",
+    opens: "入園當天（有庫存時）",
     change: "—",
-    note: "出發前先線上購買。",
+    note: "熱門日期常在當天之前就售完，出發前先線上購買。",
   },
 ];
 
@@ -303,12 +327,12 @@ const faqItems: FaqItem[] = [
     a: "要。日本環球影城已停止在門口販售當日票，所以要在出發前線上購買。透過 Klook 這類代售平台訂，結帳介面易懂、接受海外信用卡，並發送入園時可掃描的電子票。",
   },
   {
-    q: "2026 年的 USJ 快速通關值得買嗎？",
-    a: `人多的日子，值得。2026 年是 USJ 的 25 週年——樂園官方新聞稿在2026年9月14日與9月28日發布了週年相關消息，於${CHECKED_USJ}查閱——週末或國定假日，快速通關能把好幾小時的普通排隊換成另一條短隊伍，含區域入場的版本還附超級任天堂世界的入區資格。人少的離峰平日就沒那麼必要：一般排隊所需的時間較短，用 App 免費取得該區入場資格的機會也最高。`,
+    q: "環球影城快速通關要買嗎？",
+    a: `週末、國定假日與寒假期間要買；人少的平日通常不必。2026 年是 USJ 的 25 週年——樂園官方新聞稿在2026年9月14日與9月28日發布了週年相關消息，於${CHECKED_USJ}查閱——週末或國定假日，快速通關能把好幾小時的普通排隊換成另一條短隊伍，含區域入場的版本還附超級任天堂世界的入區資格。人少的離峰平日就沒那麼必要：一般排隊所需的時間較短，用 App 免費取得該區入場資格的機會也最高。`,
   },
   {
-    q: "環球快通4 和快通7 差在哪？",
-    a: "差在涵蓋的設施數：快通4（快速通關 4）是四項，快通7（快速通關 7）是七項。USJ 將快速通關 4 定位為暢玩人氣設施的那一款，快速通關 7 則是兩者中涵蓋較廣的。實際設施組合依版本與日期而定，超級任天堂世界的區域入場也只有註明包含的版本才有，所以購買前請確認你那天的內容。",
+    q: "快通4和快通7差在哪？",
+    a: "差在涵蓋的設施數與起價：快通4（快速通關 4）是四項、官方起價 ¥6,800，快通7（快速通關 7）是七項、官方起價 ¥14,100，實際價格依日期變動。USJ 將快速通關 4 定位為暢玩人氣設施的那一款，快速通關 7 則是兩者中涵蓋較廣的。實際設施組合依版本與日期而定，超級任天堂世界的區域入場也只有註明包含的版本才有，所以購買前請確認你那天的內容。",
   },
   {
     q: "沒有 Studio Pass 可以只用快速通關嗎？",
@@ -332,7 +356,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "USJ fast pass 多少錢？",
-    a: `USJ 沒有公布固定金額。它自己的快速通關頁面說，有效快速通關的種類與價格依日期而異；2026年6月30日關於 Studio Pass 定價的公告也說，快速通關自 2018 年起採需求定價制度，目前沒有變更計畫。當天價格會在結帳時顯示，所以這裡不列日圓金額——於${CHECKED_USJ}查閱。`,
+    a: `USJ 官方票券種類頁標示的起價是快通4 ¥6,800、快速通關 5 ¥12,200、快通7 ¥14,100、快速通關 8 ¥15,500、Premium ¥27,600（含稅、全年齡同價），實際價格依入園日期與庫存變動，結帳時顯示。快速通關頁面說，有效快速通關的種類與價格依日期而異；2026年6月30日關於 Studio Pass 定價的公告也說，快速通關自 2018 年起採需求定價制度，目前沒有變更計畫。起價於${CHECKED_R03}查閱，定價規則於${CHECKED_USJ}查閱。`,
+  },
+  {
+    q: "當天可以買快速通關嗎？",
+    a: `可以，但只能線上買，而且可能已售完。USJ 2025年4月25日的公告說，入口區售票亭自2025年5月6日起停售，當日票（包括快速通關）改在 WEB Ticket Store 購買；用信用卡付款可以買到入園當天，超商付款則要在入園日 3 天前。週末、國定假日與寒假期間常在當天之前就售完，所以日期確定就先買。於${CHECKED_R03}查閱。`,
+  },
+  {
+    q: "快速通關在哪裡買比較便宜？",
+    a: `沒有固定比較便宜的管道。USJ 官方 WEB Ticket Store 以入園日的當天價格販售（快通4 起價 ¥6,800），Klook 等代售平台則以各自商品頁顯示的價格販售，兩者不一定相同。買之前，用同一個入園日比較官方結帳價格與 Klook 商品頁的價格，再看取消規定——官方預購的快速通關只在票面日期有效。於${CHECKED_R03}查閱。`,
   },
   {
     q: "去日本環球影城該住哪裡？",
@@ -353,13 +385,13 @@ const faqItems: FaqItem[] = [
 ];
 
 /** The FAQPage markup carries five questions; the visible list keeps all of them.
- *  2026-11-22 (R04): the five are the landing queries as readers type them (fast pass, 快證, 快通4). */
+ *  2026-11-30 (R03): the five are the question H2s of the task (要買嗎／快通4和快通7／哪裡買便宜／當天) plus the price. */
 const FAQ_SCHEMA_QS = new Set([
   "USJ fast pass 多少錢？",
-  "環球快通4 和快通7 差在哪？",
-  "大阪環球影城快速通關要提早多久買？",
-  "沒有快速通關可以玩嗎？",
-  "USJ 快速通關、fast pass、快證是一樣的嗎？",
+  "快通4和快通7差在哪？",
+  "環球影城快速通關要買嗎？",
+  "快速通關在哪裡買比較便宜？",
+  "當天可以買快速通關嗎？",
 ]);
 const faqSchemaItems = faqItems.filter((item) => FAQ_SCHEMA_QS.has(item.q));
 
@@ -417,10 +449,11 @@ const sameDayCopy: Pick<KlookTripPrepItem, "label" | "ctaLabel" | "why">[] = [
   },
 ];
 const sameDayPrep: KlookTripPrepItem[] = usjSameDayPrep.map((item, i) => withKlookLocale(item, LOCALE, sameDayCopy[i]));
-// 2026-11-22 (R04): directly under the opening answer — USJ-area hotels (6.5%), the Osaka Amazing Pass (5%)
-// and the Klook eSIM (20%), the three bookings that share the Express Pass date. Same products as
-// usjSameDayPrep[0], [1] and [4]; GA4 placement usj-sameday-answer.
-const answerSameDayPrep: KlookTripPrepItem[] = [0, 1, 4].map((i) => sameDayPrep[i]);
+// 2026-11-22 (R04): directly under the opening answer, GA4 placement usj-sameday-answer.
+// 2026-11-30 (R03): USJ-area hotels (6.5%), the Kansai Airport → USJ limousine bus (5%) and the Klook eSIM
+// (20%) — the Osaka Amazing Pass gave way to the airport transfer. Same products as usjSameDayPrep[0],
+// usjExpressSameDayPrep[2] and usjSameDayPrep[4].
+const answerSameDayPrep: KlookTripPrepItem[] = [sameDayPrep[0], expressSameDayPrep[2], sameDayPrep[4]];
 
 const stayCopy: Pick<KlookStayArea, "area" | "why">[] = [
   {
@@ -537,10 +570,10 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <p className={styles.eyebrow}>更新於 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            快速通關 4、快速通關 7（Express Pass 4／7）各包含哪些設施、快速通關價格為何會隨日期變動，以及哪些日期只買 Studio Pass 就夠了。
+            快通4、快通7（Express Pass 4／7）各包含哪些設施、快速通關價格為何會隨日期變動、在哪裡買，以及哪些日期只買 Studio Pass 就夠了。
           </p>
           <div className={styles.heroBadges}>
-            {[`更新於 ${updatedLabel}`, "快速通關 4 vs 7", "超級任天堂世界", "買或不買"].map((t) => (
+            {[`更新於 ${updatedLabel}`, "快通4 vs 快通7", "超級任天堂世界", "買或不買"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -554,20 +587,20 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>日本環球影城快速通關（Universal Express Pass，也常被稱為 USJ Fast Pass）</strong>主要有<strong>快速通關 4（Express Pass 4，包含 4 項設施）</strong>與
-            <strong>快速通關 7（Express Pass 7，包含 7 項設施）</strong>兩種，另有含超級任天堂世界區域入場的版本。價錢沒有固定金額：USJ
-            依入園日期定價，當天價格在結帳時顯示。快速通關不是入園票，同一天一定要另外買 Studio Pass。
+            <strong>環球影城快速通關（Universal Express Pass，台灣常叫 fast pass、快通）</strong>主要有<strong>快通4（4 項設施）</strong>與
+            <strong>快通7（7 項設施）</strong>，另有快速通關 5、8 與 Premium。USJ 官方票券種類頁標示的起價是快通4 ¥6,800、快通7 ¥14,100、Premium
+            ¥27,600（含稅、全年齡同價），實際價錢依入園日期與庫存變動。快速通關約在入園日前兩個月開賣、每天限量，週末、日本國定假日與寒假期間常提前售完，而且它不是入園票，同一天還要另買 Studio Pass。
           </p>
           <p className={styles.bodyText}>
-            約在入園日前兩個月開賣，每天限量、常常提前售完——週末、日本國定假日或寒假期間的日期一開賣就買；人少的平日，通常只買 Studio Pass
-            就夠了。以上於{CHECKED_USJ}與{CHECKED_TODAY}在 usj.co.jp 查閱。
+            第一次去、只有一天又遇上人多的日子，選快通7；人少的平日通常只買 Studio Pass 就夠了。樂園入口的售票亭自2025年5月6日起停售，當天只能在官方
+            WEB Ticket Store 線上買，也可能已售完。起價於{CHECKED_R03}、其餘於{CHECKED_USJ}與{CHECKED_TODAY}在 usj.co.jp 查閱。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["快速通關種類", "包含的設施", "價錢", "在哪裡買"].map((h) => (
+                    {["快速通關種類", "設施數／瑪利歐・哈利波特", "價錢（官方起價）", "在哪裡買"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -586,9 +619,12 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：2026-11-22——
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方 Universal Express Pass 頁面</a>
-            （種類與價格依日期而異、需另外的入園票）。販售管道與開賣時間出自 USJ 2025年4月21日的購票期間公告。USJ 不公布固定金額，所以表中不列日圓價格。
+            Last checked: 2026-11-30——
+            <a href={USJ_LINEUP_URL} target="_blank" rel="noopener noreferrer">USJ 官方票券種類頁（中文）</a>
+            （各快速通關的「起」價，含稅，依庫存變動）與
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方快速通關頁面（中文）</a>
+            （種類與價格依日期而異、需另外的入園票）。販售管道與開賣時間出自 USJ 2025年4月21日的購票期間公告，售票亭停售出自
+            <a href={USJ_BOOTH_NEWS_URL} target="_blank" rel="noopener noreferrer">2025年4月25日的公告</a>。起價是最低價，你那天的價格以結帳畫面為準。
           </p>
           {/* A32 (27 Nov 2026): the first button was the Express Pass, which Klook pays 0% on. The Studio
               Pass everyone needs is the button now; the Express Pass stays as a text link. */}
@@ -611,10 +647,17 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <KlookTripPrep
             label="同一天要預訂的"
             heading="訂好快速通關後，建議一併預訂的項目"
-            intro="快速通關的日期一確定，USJ 周邊飯店、樂園行程前後幾天使用的大阪周遊卡，以及樂園 App 與電子票要用的網路，最好同一天一起訂好。熱門日期的環球城飯店，常和快速通關一樣早早客滿。"
+            intro="快速通關的日期一確定，USJ 周邊飯店、從關西機場到樂園的利木津巴士，以及樂園 App 與電子票要用的網路，最好同一天一起訂好。熱門日期的環球城飯店，常和快速通關一樣早早客滿。"
             items={answerSameDayPrep}
             headingLevel={3}
           />
+          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
+            環球城的官方飯店怎麼選，請見{" "}
+            <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>
+              USJ 周邊飯店比較（英文）
+            </Link>
+            。
+          </p>
         </div>
 
         <div className={styles.verdictBox}>
@@ -732,7 +775,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            USJ 定價規則於{CHECKED_USJ}在 usj.co.jp 查閱。表中沒有日圓金額，因為 USJ 沒有公布固定金額——請看下方的價格段落。
+            USJ 定價規則於{CHECKED_USJ}在 usj.co.jp 查閱。USJ 沒有公布固定金額，只有各快速通關的「起」價——請看下方的價格段落。
           </p>
         </section>
 
@@ -769,8 +812,8 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <span className={styles.sectionLabel}>價格</span>
           <h2 className={styles.sectionTitle}>USJ fast pass 多少錢？</h2>
           <p className={styles.bodyText}>
-            日本環球影城快速通關沒有固定的 2026 年價格：USJ 依入園日期與種類定價，當天金額在結帳時顯示。沒有單一答案，而這是 USJ 自己的立場，不是我們含糊其詞：它的快速通關頁面說，有效快速通關的種類與價格依日期而異；2026年6月30日關於
-            Studio Pass 定價的公告也說，快速通關自 2018 年起採需求定價制度，目前沒有變更計畫。因此，下表整理可供規劃行程時參考的定價規則。
+            USJ 官方票券種類頁標示的起價是快通4 ¥6,800、快速通關 5 ¥12,200、快通7 ¥14,100、快速通關 8 ¥15,500、Premium ¥27,600（含稅、全年齡同價），實際金額依入園日期與種類而定，在結帳時顯示。快速通關頁面說，有效快速通關的種類與價格依日期而異；2026年6月30日關於
+            Studio Pass 定價的公告也說，快速通關自 2018 年起採需求定價制度，目前沒有變更計畫。下表整理 USJ 公布的價格與定價規則。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -795,18 +838,18 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：2026-11-22——
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方 Universal Express Pass 頁面</a>。
-            為什麼不列價格區間：usj.co.jp 不同票券列表頁上的「起」價彼此不一致，而 WEB Ticket Store 的列表也說價格依入園日期而異。與其照抄一個可能不適用於你入園日期的價格，本指南列出
-            USJ 的定價規則，並請你以當天結帳時的價格為準。
+            Last checked: 2026-11-30——
+            <a href={USJ_LINEUP_URL} target="_blank" rel="noopener noreferrer">USJ 官方票券種類頁（中文）</a>與
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方快速通關頁面（中文）</a>。
+            「起」價是最低價：USJ 註明票價依庫存情況變動，WEB Ticket Store 的列表也說價格依入園日期而異，請以你那天結帳時的價格為準。
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>選哪個版本</span>
-          <h2 className={styles.sectionTitle}>環球快通4 和快通7 差在哪？</h2>
+          <h2 className={styles.sectionTitle}>快通4和快通7差在哪？</h2>
           <p className={styles.bodyText}>
-            差在涵蓋的設施數：快通4 是 4 項、快通7 是 7 項，價錢同樣依入園日期而異。第一次來、又剛好是人多的日子，選快速通關 7；人潮較少的日期、時間短，或是第二次來只想玩幾項熱門設施，選快速通關
+            差在涵蓋的設施數與價錢：快通4 是 4 項、官方起價 ¥6,800，快通7 是 7 項、官方起價 ¥14,100，實際價錢依入園日期而異。第一次來、又剛好是人多的日子，選快速通關 7；人潮較少的日期、時間短，或是第二次來只想玩幾項熱門設施，選快速通關
             4。數字是通關券涵蓋的設施數，實際設施組合依版本與日期而定——所以請看你那天的內容，而不是票面上的數字。
           </p>
           <div className={styles.tableWrap}>
@@ -834,8 +877,8 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後確認：2026-11-22——
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方 Universal Express Pass 頁面</a>。
+            Last checked: 2026-11-30——
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 官方快速通關頁面（中文）</a>。
             版本名稱與區域入場規則於{CHECKED_USJ}在 usj.co.jp 查閱；{CHECKED_TODAY}再次查閱的 USJ 官方快速通關列表中，還有 Express Pass Premium
             以及數款主題版快速通關 4，各自在指定的入園期間販售。某一天有哪些版本，要看那一天，所以上表描述的是整體樣貌，而不是固定的商品目錄。
           </p>
@@ -863,7 +906,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>買或不買</span>
-          <h2 className={styles.sectionTitle}>USJ 快速通關值得買嗎？</h2>
+          <h2 className={styles.sectionTitle}>環球影城快速通關要買嗎？</h2>
           <p className={styles.bodyText}>
             週末、日本國定假日或寒假期間的日期，值得；人少的平日，通常不必。幾乎完全取決於日期，而不是你。人少的平日，通常只買 Studio Pass 就夠了；週末、日本國定假日或 25
             週年慶期間，快速通關就是「玩到主力設施」和「排主力設施」之間的差別。
@@ -962,9 +1005,13 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>怎麼買</span>
-          <h2 className={styles.sectionTitle}>日本環球影城快速通關怎麼買？</h2>
+          <h2 className={styles.sectionTitle}>快速通關在哪裡買比較便宜？</h2>
           <p className={styles.bodyText}>
-            線上購買、指定日期，向 USJ 直接買或透過代售平台買。USJ 自己的購票期間公告點名官方 WEB Ticket Store 與 Lawson Ticket
+            沒有固定比較便宜的管道：USJ 官方 WEB Ticket Store 以入園日的當天價格販售（快通4 起價 ¥6,800），Klook 等代售平台則以各自商品頁的價格販售，兩者不一定相同。用同一個入園日比較官方結帳價格與
+            Klook 商品頁的價格，再看取消規定。
+          </p>
+          <p className={styles.bodyText}>
+            不論在哪裡買，都是線上購買、指定日期。USJ 自己的購票期間公告點名官方 WEB Ticket Store 與 Lawson Ticket
             為販售管道，開賣時間約在入園日前兩個月；代售平台賣的是同樣綁定日期的商品，並提供看得懂的結帳介面。
           </p>
           <div className={styles.tableWrap}>
@@ -1010,6 +1057,22 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               </div>
             ))}
           </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>當天購買</span>
+          <h2 className={styles.sectionTitle}>當天可以買快速通關嗎？</h2>
+          <p className={styles.bodyText}>
+            可以，但只能線上買，而且可能已售完。USJ 2025年4月25日的公告說，入口區售票亭自2025年5月6日起停售，當日票（包括快速通關）改在 WEB Ticket Store
+            購買；用信用卡付款可以買到入園當天，超商付款則要在入園日 3 天前完成。
+          </p>
+          <p className={styles.bodyText}>
+            週末、國定假日與寒假期間，快速通關常在當天之前就售完，所以日期確定、買好 Studio Pass 之後就先買快速通關，不要留到當天。
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-11-30——
+            <a href={USJ_BOOTH_NEWS_URL} target="_blank" rel="noopener noreferrer">USJ 2025年4月25日公告</a>（售票亭停售、當日票可在 WEB Ticket Store 購買）與 USJ 快速通關使用說明頁（付款方式與購買期限）。
+          </p>
         </section>
 
         <section className={styles.bodySection}>

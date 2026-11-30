@@ -577,7 +577,11 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>
               大阪住宿區域攻略（英文）
             </Link>
-            則比較以梅田或難波作為住宿地點。步行時間於{CHECKED}確認。
+            則比較以梅田或難波作為住宿地點。步行時間於{CHECKED}確認。住在梅田、隔天要從大阪站搭 JR 去日本環球影城的話，門票與快通4・快通7 怎麼買，請看
+            <Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
+              環球影城快速通關
+            </Link>
+            。
           </p>
         </section>
 

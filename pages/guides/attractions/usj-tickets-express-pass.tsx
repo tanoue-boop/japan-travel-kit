@@ -297,10 +297,10 @@ const buyRows = [
   },
   {
     where: "At the park on the day",
-    what: "No gate sales — USJ no longer sells tickets at the gate on the day",
-    opens: "—",
+    what: "No gate sales — the Entrance Area ticket booths stopped selling on 6 May 2025; same-day tickets, the Express Pass included, are sold on the WEB Ticket Store",
+    opens: "On the day, while stock lasts",
     change: "—",
-    note: "Buy online before you go.",
+    note: "Busy dates often sell out before the day (USJ release, 25 April 2025). Buy online before you go.",
   },
 ];
 
@@ -362,7 +362,7 @@ const faqItems = [
   },
   {
     q: "How much is the Universal Studios Japan Express Pass?",
-    a: `USJ publishes no fixed figure. Its own Express Pass page says the types and prices of valid Express Passes vary depending on the day, and its 30 June 2026 release on Studio Pass pricing says Express Passes have been priced on a demand-based system since 2018 with no change planned. The day's price appears at checkout, which is why no yen figure is quoted here — read on ${CHECKED_USJ}.`,
+    a: `USJ publishes "from" prices, not a fixed figure: its official ticket line-up lists Express Pass 4 from ¥6,800, Express Pass 5 from ¥12,200, Express Pass 7 from ¥14,100, Express Pass 8 from ¥15,500 and Express Pass Premium from ¥27,600 (all ages, tax included, read 30 November 2026), and the price changes with the date and availability. Its own Express Pass page says the types and prices of valid Express Passes vary depending on the day, and its 30 June 2026 release on Studio Pass pricing says Express Passes have been priced on a demand-based system since 2018 with no change planned. The day's own price appears at checkout — pricing rules read on ${CHECKED_USJ}.`,
   },
   // Added 26 Oct 2026 with the stay, getting-there and trip-prep sections, so the
   // FAQPage markup carries the same three questions the page now answers in full.
@@ -397,6 +397,9 @@ const DESCRIPTION =
  * Store list says the price differs by entry date. The "from" yen figures carried
  * on different usj.co.jp list pages disagree with each other (¥6,800 vs ¥14,800 for
  * an Express Pass 4), so no yen range is printed.
+ * 30 Nov 2026 (R03): the current ticket line-up (ja, zh-tw and ko editions, search
+ * index) agrees on 4 ¥6,800~ / 5 ¥12,200~ / 7 ¥14,100~ / 8 ¥15,500~ / Premium
+ * ¥27,600~, so those floors are now printed under the pricing table and in the FAQ.
  */
 const CHECKED_TODAY = checkedLabel("2026-11-14");
 const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
@@ -741,12 +744,14 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-14 —{" "}
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a>.
-            Why no price band is quoted: the &ldquo;from&rdquo; figures on different usj.co.jp ticket list
-            pages do not agree with each other, and the WEB Ticket Store list says the price differs by entry
-            date. Rather than repeat a figure that may not apply to your date, this guide prints USJ&apos;s
-            pricing rules and sends you to the day&apos;s own checkout price.
+            Last checked: 2026-11-30 —{" "}
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a> and the{" "}
+            <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">USJ official ticket line-up</a>.
+            The official line-up (Japanese, Chinese and Korean editions agree) prints these &ldquo;from&rdquo; prices, all
+            ages, tax included: Express Pass 4 from ¥6,800, Express Pass 5 from ¥12,200, Express Pass 7 from
+            ¥14,100, Express Pass 8 from ¥15,500 and Express Pass Premium from ¥27,600, with a note that the price
+            changes with availability. They are floors, not your date&apos;s price — the WEB Ticket Store list says
+            the price differs by entry date, so the day&apos;s own checkout price is the one to plan on.
           </p>
         </section>
 

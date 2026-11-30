@@ -128,7 +128,8 @@ const SEARCH_TERMS = {
   },
   // 14 Nov 2026 (R01): retargeted from "tickets" to the Express Pass query itself.
   "/guides/attractions/usj-tickets-express-pass": {
-    "zh-tw": "日本環球影城快速通關",
+    // 30 Nov 2026 (R03): zh-tw readers search "環球影城 fast pass／快速通關" without 日本.
+    "zh-tw": "環球影城快速通關",
     "zh-cn": "日本环球影城快速通关",
     ko: "유니버설 스튜디오 재팬 익스프레스 패스",
     // 22 Nov 2026 (R07): Thai readers search "บัตร universal studio japan (มีกี่แบบ)" first.

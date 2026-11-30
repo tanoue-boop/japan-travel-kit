@@ -610,7 +610,11 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
             <Link href="/guides/attractions/osaka-attractions-pass" hrefLang="en" style={linkStyle}>
               大阪周遊卡攻略（英文）
             </Link>
-            列出了 40 多項適用設施、2 日券價格與兩個主要不適用周遊卡的景點，
+            列出了 40 多項適用設施、2 日券價格與兩個主要不適用周遊卡的景點（其中日本環球影城的票價與快通4・快通7，請看
+            <Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
+              環球影城快速通關
+            </Link>
+            ），
             <Link href="/guides/attractions/things-to-do-osaka" hrefLang="en" style={linkStyle}>
               大阪景點攻略（英文）
             </Link>

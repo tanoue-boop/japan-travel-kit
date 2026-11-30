@@ -128,6 +128,12 @@ const pricingRows = [
     usj: "유효한 익스프레스 패스의 종류와 가격은 날짜에 따라 다릅니다.",
     source: EXPRESS_PAGE,
   },
+  // 30 Nov 2026 (R03): the official ticket line-up's "from" prices, same figures as the English and zh-tw pages.
+  {
+    what: "공식 최저가(~부터)",
+    usj: "익스프레스 패스 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, 프리미엄 ¥27,600~(세금 포함, 전 연령 공통). 재고 상황에 따라 가격이 바뀝니다.",
+    source: "티켓 종류 페이지, usj.co.jp (2026년 11월 30일 확인)",
+  },
   {
     what: "이 가격 책정 방식의 시작 시점",
     usj: "익스프레스 패스는 2018년부터 비슷한 수요 기반 가격 체계로 정해져 왔으며, 변경할 계획은 없습니다.",
@@ -306,7 +312,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "유니버설 스튜디오 재팬 익스프레스 패스는 얼마인가요?",
-    a: `USJ는 고정 금액을 공개하지 않습니다. 공식 익스프레스 패스 페이지는 유효한 익스프레스 패스의 종류와 가격이 날짜에 따라 다르다고 하고, 2026년 6월 30일 스튜디오 패스 가격 안내는 익스프레스 패스가 2018년부터 수요 기반 체계로 가격이 정해져 왔으며 변경 계획이 없다고 밝힙니다. 해당 날짜의 가격은 결제 화면에서 확인할 수 있으므로 여기에는 엔화 금액을 적지 않았습니다. ${CHECKED_USJ} 확인.`,
+    a: `고정 금액은 없고, USJ 공식 티켓 종류 페이지의 최저가는 익스프레스 패스 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, 프리미엄 ¥27,600~(세금 포함, 전 연령 공통, 2026년 11월 30일 확인)입니다. 공식 익스프레스 패스 페이지는 유효한 익스프레스 패스의 종류와 가격이 날짜에 따라 다르다고 하고, 2026년 6월 30일 스튜디오 패스 가격 안내는 익스프레스 패스가 2018년부터 수요 기반 체계로 가격이 정해져 왔으며 변경 계획이 없다고 밝힙니다. 해당 날짜의 실제 가격은 결제 화면에서 확인할 수 있습니다. 가격 체계는 ${CHECKED_USJ} 확인.`,
   },
   {
     q: "유니버설 스튜디오 재팬에 가려면 어디에 묵어야 하나요?",
@@ -732,12 +738,11 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: 2026-11-27 —{" "}
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 공식 유니버설 익스프레스 패스 페이지</a>.
-            가격대를 적지 않는 이유: usj.co.jp의 여러 티켓 목록 페이지에 실린 &ldquo;~부터&rdquo; 금액이 서로
-            일치하지 않고, WEB 티켓 스토어 목록은 가격이 입장일에 따라 다르다고 적고 있습니다. 본인 날짜에 해당하지
-            않을 수 있는 금액을 옮겨 적는 대신, 이 가이드는 USJ의 가격 규칙을 싣고 그날 결제 화면의 가격을
-            확인하도록 안내합니다.
+            최종 확인: 2026-11-30 —{" "}
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 공식 유니버설 익스프레스 패스 페이지</a>{" "}
+            및 <a href="https://www.usj.co.jp/web/ko/kr/tickets/lineup" target="_blank" rel="noopener noreferrer">USJ 공식 티켓 종류 페이지</a>.
+            &ldquo;~부터&rdquo; 금액은 최저가입니다. USJ는 재고 상황에 따라 가격이 바뀐다고 적고 있고, WEB 티켓 스토어 목록도 가격이
+            입장일에 따라 다르다고 안내하므로, 본인 날짜의 결제 화면 가격을 기준으로 하세요.
           </p>
         </section>
 
@@ -778,7 +783,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             최종 확인: 2026-11-27 —{" "}
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 공식 유니버설 익스프레스 패스 페이지</a>{" "}
             및 <a href="https://www.usj.co.jp/ticket/expresspass/" target="_blank" rel="noopener noreferrer">공식 WEB 티켓 스토어 익스프레스 패스 목록</a>
-            (usj.co.jp 검색 색인 기준). 가격대 칸에 엔화를 적지 않은 이유는 위 가격 항목의 설명과 같습니다. 버전 이름과 슈퍼 닌텐도 월드 입장 규칙은 usj.co.jp에서 {CHECKED_USJ} 확인. {CHECKED_TODAY}에 다시 확인한
+            (usj.co.jp 검색 색인 기준). 버전마다 가격이 다르므로 최저가는 위 가격 항목의 표를 보세요.버전 이름과 슈퍼 닌텐도 월드 입장 규칙은 usj.co.jp에서 {CHECKED_USJ} 확인. {CHECKED_TODAY}에 다시 확인한
             USJ 공식 익스프레스 패스 목록에는 익스프레스 패스 프리미엄과 여러 테마별 익스프레스 패스 4 구성도
             있으며, 각각 정해진 입장 기간에 판매됩니다. 특정 날짜에 어떤 버전이 있는지는 날짜별 문제이므로, 위 표는
             고정된 상품 목록이 아니라 구성의 형태를 보여 줍니다.

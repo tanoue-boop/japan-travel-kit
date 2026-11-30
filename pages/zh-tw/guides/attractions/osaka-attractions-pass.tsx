@@ -606,7 +606,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>周遊卡不包含</span>
           <h2 className={styles.sectionTitle}>哪些景點不包含在內？</h2>
           <p className={styles.bodyText}>
-            日本環球影城與大阪海遊館是周遊卡沒有的兩大景點——請另外購票，並各自安排一天。海遊館依日期日曆販售自己的門票；隔壁的天保山大摩天輪，以及連接海遊館一側與日本環球影城一側的 Captain Line 渡輪，則包含在周遊卡內。
+            日本環球影城與大阪海遊館是周遊卡沒有的兩大景點——請另外購票，並各自安排一天。影城入園的 Studio Pass 之外，縮短排隊的快通4・快通7 也要另買，請看<Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={LINK}>環球影城快速通關</Link>。海遊館依日期日曆販售自己的門票；隔壁的天保山大摩天輪，以及連接海遊館一側與日本環球影城一側的 Captain Line 渡輪，則包含在周遊卡內。
           </p>
           <p className={styles.bodyText}>
             清單上有些設施休館或只在特定季節開放。{CHECKED}的官方清單顯示：大阪生活今昔館（大阪市立住まいのミュージアム）2026 年 9 月 1 日至 2027 年 1 月 5 日休館，國立國際美術館 2026 年 11 月 4 日至 2027 年 3 月 31 日不適用，OSAKA WHEEL（僅限伊丹機場周遊卡）因維修停止營運、尚未公布重新開放日期，大川櫻花遊船只在 3 月 24 日至 4 月 12 日航行。特別展、對號座特急列車、機場利木津巴士，以及適用範圍外的交通，都須另外付費。

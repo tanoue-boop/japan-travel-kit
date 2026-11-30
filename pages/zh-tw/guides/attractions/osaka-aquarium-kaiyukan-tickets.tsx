@@ -698,7 +698,8 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             <strong>依水族館的說法是 90–120 分鐘。</strong>海遊館的團體頁面以此作為逛完建築一圈的時間（{CHECKED} 查核）：路線先帶您到頂樓，再沿著水槽單向往下，所以只需走一次。如果想在太平洋水槽前多看鯨鯊，或到位於日本海溝水槽後方、部分座位面向水槽的 Cafe R.O.F 坐坐，請再多留一些時間。
           </p>
           <p className={styles.bodyText}>
-            這樣一天大部分時間還在。天保山位在海灣邊，最簡單的搭配是港灣區的另一半：摩天輪或聖瑪麗亞號，或是對岸的日本環球影城。
+            這樣一天大部分時間還在。天保山位在海灣邊，最簡單的搭配是港灣區的另一半：摩天輪或聖瑪麗亞號，或是對岸的日本環球影城（快通4・快通7 的價錢與購買方式請看
+            <Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={linkStyle}>環球影城快速通關</Link>）。
             <Link href="/guides/attractions/osaka-2-day-itinerary" hrefLang="en" style={linkStyle}>
               大阪 2 天行程（英文）
             </Link>
