@@ -5,6 +5,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
+import { PlanetsBookingSteps, PlanetsDatePrices } from "../../../../components/PlanetsDatePrices";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -65,15 +66,15 @@ const DESC = `teamLab Planets 門票官網價：成人 ${ADULT}，需指定日�
 // 票價、營業時間、休館日與「水深可達成人膝蓋」皆未變動。詳見英文版。
 // 2026-11-20（I01）：teamlab.art/e/planets 與 /jp/e/planets 直接讀取：成人 3,800 円（變動價格）、2,800、1,500、
 // 新豊洲駅 1A 出口徒步 3 分、豊洲駅 7 番出口徒步 10 分、休館日 12/3・1/14，皆未變動。
-const RECHECKED_ISO = "2026-11-20";
+const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 
 const priceRows = [
   {
     ticket: "成人（18 歲以上）",
-    price: ADULT,
+    price: "¥3,600–¥5,800",
     varies: "會——依日期與入場時間",
-    note: "¥3,800 是最低價，不是定價：官方售票網站對每個日期與時段分別定價",
+    note: "2026 年 12 月至 2027 年 1 月官方售票日曆的價格區間（2026-11-30 查核）；teamLab 標示的起價為 ¥3,800~",
   },
   { ticket: "國高中生", price: "¥2,800", varies: "不會——固定價", note: "請攜帶學生證" },
   { ticket: "兒童（4～12 歲）", price: CHILD, varies: "不會——固定價", note: "未滿 4 歲不需購票" },
@@ -98,7 +99,7 @@ const priceRows = [
 ];
 
 const hoursRows = [
-  { item: "營業時間", detail: "08:00–22:00；12 月 31 日（週四）至 1 月 2 日（週六）為 08:00–20:00", source: `teamlab.art，${CHECKED}` },
+  { item: "營業時間", detail: "08:00–22:00；12 月 31 日（週四）至 1 月 2 日（週六）為 08:00–20:30", source: `teamlab.art，${CHECKED}` },
   { item: "最後入場", detail: "閉館前一小時", source: `teamlab.art，${CHECKED}` },
   { item: "休館日", detail: "2026 年 12 月 3 日（週四）、2027 年 1 月 14 日（週四）", source: `teamlab.art，${CHECKED}` },
   { item: "展期", detail: "2018 年 7 月 7 日至 2027 年底", source: `teamlab.art，${CHECKED}` },
@@ -141,30 +142,7 @@ const ticketChoice = [
   },
   {
     title: "可以改期，不能退款",
-    desc: `一旦購買就不能退款。你能做的是改期：依官方說明頁，Entrance Pass 可在入場時間 2 小時前更改，Premium Pass 可改到當天 08:30，兩者都最多改三次；用優惠券購買的票完全不能改。查核日 ${CHECKED}。`,
-  },
-];
-
-const steps = [
-  {
-    title: "先選日期，再從預約日曆查看價格",
-    desc: `成人票 ¥3,800 起，實際金額取決於你選的日期與入場時間——官方說明頁也確認不同日期的價格不同。先把你可以去的日期一個個點過，再決定哪一天。查核日 ${CHECKED}。`,
-  },
-  {
-    title: "選擇入場時間，這就是你的預約時段",
-    desc: "票面時間就是你的入場時間，自票面指定時間起，有 30 分鐘可以入場。美術館現場沒有售票櫃檯可以補買，所以你選的時段就是你的參觀時段——當天也一樣，那時預約日曆可能早就滿了。",
-  },
-  {
-    title: "決定 Entrance Pass 還是 Premium Pass",
-    desc: "四種票價類別之外，另有 ¥12,000 的 Premium Pass，其中只有一項與排隊有關。請先看上面的票種表：Premium Pass 買到的只是免排入口隊伍，別無其他，所以多數人該買的是 Entrance Pass，再選早一點的時段。",
-  },
-  {
-    title: "向官方售票網站或它列出的通路購買",
-    desc: `官方說明頁寫明現場售票櫃檯與自動售票機均不販售門票，並列出有販售的通路：官方 Ticket Store、Lawson Ticket、Seven Ticket 與 Klook。Klook 提供中文結帳介面，也可以使用自己慣用的幣別付款，這是多數旅客選它的實際原因。不論哪一種，門票都是手機上的 QR Code。查核日 ${CHECKED}。`,
-  },
-  {
-    title: "穿適合涉水的衣服，在時段一開始就抵達",
-    desc: "請穿短褲，或可以捲到膝蓋以上的長褲——部分作品設有涉水空間，水深可達成人膝蓋。如果你穿裙子或寬管褲，現場有 XS 到 6L 的免費短褲可借，因為部分地板是鏡面的。入口等候可能長達 30 到 60 分鐘，所以時段一開始就到。",
+    desc: `一旦購買就不能退款。你能做的是改期：依官方說明頁，Entrance Pass 可在入場時間 2 小時前更改，Premium Pass 可改到當天 08:00，兩者都最多改三次；用優惠券購買的票完全不能改。查核日 ${CHECKED}。`,
   },
 ];
 
@@ -325,6 +303,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             只有成人票與身心障礙者票的票價會變動：官方售票網站對每個日期、每個入場時間分別定價，因此官方標示的金額後面會加上
             波浪號（～）。想買到較便宜的門票，關鍵在於日期與時段，而不是購票通路。
           </p>
+          <PlanetsDatePrices />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -354,12 +333,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             最初取自 teamLab Planets 官方售票網站（teamlabplanets.dmm.com）的英文版與日文版，查核日 {CHECKED}。優惠票需要出示資格證明，
             請帶學生證、護照或身心障礙證明。門票以手機 QR Code 形式發送。
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>成人票價會變動多少，官方沒有公布。</strong>teamLab 只公布最低票價與預約日曆，沒有提供完整價目表；
-            說明頁也只確認價格有差異——即使新日期票價不同，也可以更改預約日期。所以請把 ¥3,800 當成最低價，
-            打開官方預約日曆查看你行程可以接受的日期，付款前比較每一天的各個入場時間。有效的做法是把
-            參觀日期提前或延後一天；找更便宜的賣家則沒有用，因為票價由參觀日期決定。
-          </p>
+          
         </section>
 
         <section className={styles.comparisonSection}>
@@ -458,7 +432,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <li><strong>要提前多久：</strong>官方未公布，teamLab 也沒有公布售罄資料。日期一確定就訂。</li>
             <li><strong>沒有現場票：</strong>官方資訊，查核日 {CHECKED}。只在線上販售，通路為官方 Ticket Store、Lawson Ticket、Seven Ticket 或 Klook。</li>
             <li><strong>一次最多十張：</strong>官方售票網站單次購買上限 10 張，庫存不足時會更少。20 人以上的團體需另外依團體預約流程申請。</li>
-            <li><strong>訂錯時段？</strong>直接改期即可，不必重新購票。Entrance Pass 可在入場時間兩小時前更改，最多三次；Premium Pass 可改到當天 08:30。一律不能退款，用優惠券購買的票完全不能改。</li>
+            <li><strong>訂錯時段？</strong>直接改期即可，不必重新購票。Entrance Pass 可在入場時間兩小時前更改，最多三次；Premium Pass 可改到當天 08:00。一律不能退款，用優惠券購買的票完全不能改。</li>
             <li><strong>遲到仍可入場，但錯過當天就無法使用：</strong>官方 FAQ 寫著當天營業時間內晚一點仍可入場，前提是在閉館前一小時的最後入場之前。</li>
           </ul>
           <p className={styles.bodyText}>
@@ -504,23 +478,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>步驟</span>
           <h2 className={styles.sectionTitle}>teamLab Planets 門票怎麼訂？</h2>
-          <div className={styles.stepsList}>
-            {steps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            準備好預訂入場時段了嗎？{" "}
-            <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL}>
-              在 Klook 查看 Planets 的空位與價格 →
-            </KlookLink>
-          </p>
+          <PlanetsBookingSteps />
         </section>
 
         <section className={styles.bodySection}>

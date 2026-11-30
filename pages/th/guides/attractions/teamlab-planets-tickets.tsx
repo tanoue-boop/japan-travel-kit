@@ -22,6 +22,7 @@ import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
+import { PlanetsBookingSteps, PlanetsDatePrices } from "../../../../components/PlanetsDatePrices";
 import {
   fujiDayTour,
   tokyoBaySunsetBoatCruise,
@@ -55,7 +56,7 @@ const TITLE = "ตั๋ว teamLab Planets 2026: ราคา เวลา";
 const DESC = `ตั๋ว teamLab Planets ราคาทางการ ${ADULT} ระบุวันและรอบ ไม่ขายหน้างาน จองบน Klook`;
 // 2026-11-13 (task-jtk-20261113-C01): re-read on teamLab's mirror art.team-lab.cn/en/e/planets —
 // prices, hours, closed days and the knee-height water line unchanged. See the English page.
-const RECHECKED_ISO = "2026-11-13";
+const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 
 const PLANETS_URL = thTeamlabPlanets.url;
@@ -64,9 +65,9 @@ const GYG_SLUG = "th-teamlab-planets-tickets";
 const priceRows = [
   {
     ticket: "ผู้ใหญ่ (18 ปีขึ้นไป)",
-    price: ADULT,
+    price: "¥3,600–¥5,800",
     varies: "ใช่ — ตามวันและเวลาเข้าชม",
-    note: "¥3,800 เป็นราคาเริ่มต้น ไม่ใช่ราคาที่ต้องจ่ายจริงในทุกวัน เว็บไซต์ทางการกำหนดราคาแยกตามวันและรอบเข้าชม",
+    note: "ช่วง ธ.ค. 2026–ม.ค. 2027 ตามปฏิทินของเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการ (ตรวจสอบ 30 พ.ย. 2026) ราคาที่ teamLab แสดงคือ ¥3,800~",
   },
   { ticket: "นักเรียนมัธยมต้นและมัธยมปลาย", price: "¥2,800", varies: "ไม่ — ราคาคงที่", note: "พกบัตรนักเรียนไปด้วย" },
   { ticket: "เด็ก (4–12 ปี)", price: CHILD, varies: "ไม่ — ราคาคงที่", note: "อายุต่ำกว่า 4 ปีไม่ต้องมีตั๋ว" },
@@ -91,7 +92,7 @@ const priceRows = [
 ];
 
 const hoursRows = [
-  { item: "เวลาเปิดทำการ", detail: "08:00–22:00 และ 08:00–20:00 ตั้งแต่วันพฤหัสบดีที่ 31 ธันวาคมถึงวันเสาร์ที่ 2 มกราคม", source: `teamlab.art, ${CHECKED}` },
+  { item: "เวลาเปิดทำการ", detail: "08:00–22:00 และ 08:00–20:30 ตั้งแต่วันพฤหัสบดีที่ 31 ธันวาคมถึงวันเสาร์ที่ 2 มกราคม", source: `teamlab.art, ${CHECKED}` },
   { item: "รับเข้าครั้งสุดท้าย", detail: "หนึ่งชั่วโมงก่อนปิด", source: `teamlab.art, ${CHECKED}` },
   { item: "วันปิด", detail: "วันพฤหัสบดีที่ 3 ธันวาคม 2026 และวันพฤหัสบดีที่ 14 มกราคม 2027", source: `teamlab.art, ${CHECKED}` },
   { item: "ระยะเวลาจัดแสดง", detail: "7 กรกฎาคม 2018 ถึงสิ้นปี 2027", source: `teamlab.art, ${CHECKED}` },
@@ -134,30 +135,7 @@ const ticketChoice = [
   },
   {
     title: "เปลี่ยนได้ แต่คืนเงินไม่ได้",
-    desc: `ซื้อแล้วคืนเงินไม่ได้ทุกกรณี แต่ย้ายได้: หน้าช่วยเหลือของเว็บไซต์ทางการอนุญาตให้เปลี่ยน Entrance Pass ได้จนถึง 2 ชั่วโมงก่อนเวลาเข้าชม และ Premium Pass ได้จนถึง 08:30 ของวันนั้น เปลี่ยนได้สูงสุดสามครั้งทั้งสองแบบ และตั๋วที่ซื้อด้วยคูปองเปลี่ยนไม่ได้เลย อ่านเมื่อ ${CHECKED}`,
-  },
-];
-
-const steps = [
-  {
-    title: "เลือกวันก่อน แล้วอ่านราคาจากปฏิทิน",
-    desc: `ตั๋วผู้ใหญ่เริ่มต้น ¥3,800 และยอดที่คุณจ่ายขึ้นอยู่กับวันและเวลาเข้าชมที่เลือก หน้าช่วยเหลือของเว็บไซต์ทางการเองยืนยันว่าอัตราราคาต่างกันในแต่ละวัน ไล่ดูวันที่คุณไปได้ก่อนตัดสินใจเลือกวันเดียว อ่านเมื่อ ${CHECKED}`,
-  },
-  {
-    title: "เลือกเวลาเข้าชม เพราะนั่นคือการจอง",
-    desc: "เวลาบนตั๋วคือเวลาเข้าชม และมีเวลา 30 นาทีนับจากเวลาที่ระบุบนตั๋วเพื่อเตรียมตัวเข้าชม ที่พิพิธภัณฑ์ไม่มีจุดจำหน่ายบัตรหน้างาน รอบที่คุณเลือกจึงเป็นการเข้าชมที่คุณได้ รวมถึงวันจริงซึ่งปฏิทินอาจเต็มไปแล้ว",
-  },
-  {
-    title: "เลือกระหว่าง Entrance Pass กับ Premium Pass",
-    desc: "มีตั๋วสี่ระดับราคา และ Premium Pass ราคา ¥12,000 และมีแค่อย่างเดียวที่เกี่ยวกับคิว อ่านตารางตั๋วด้านบนก่อน: Premium Pass ให้สิทธิ์เข้าโดยไม่ต้องต่อคิวที่ทางเข้าเท่านั้น ไม่มีสิทธิ์อื่น คนส่วนใหญ่จึงควรเลือก Entrance Pass แล้วจองรอบที่เช้ากว่าแทน",
-  },
-  {
-    title: "ซื้อจากเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการหรือผู้ขายที่เว็บไซต์ทางการระบุชื่อ",
-    desc: `หน้าช่วยเหลือของเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการระบุว่าไม่มีการขายตั๋วหน้างานที่เคาน์เตอร์หรือเครื่องขายตั๋ว และระบุช่องทางที่ขาย ได้แก่ Ticket Store ทางการ, Lawson Ticket, Seven Ticket และ Klook หน้าชำระเงินของ Klook เป็นภาษาไทยและใช้สกุลเงินของคุณเอง ซึ่งเป็นเหตุผลในทางปฏิบัติที่นักท่องเที่ยวส่วนใหญ่ใช้ Klook ไม่ว่าทางไหน ตั๋วจะอยู่ในรูปแบบ QR Code บนมือถือ อ่านเมื่อ ${CHECKED}`,
-  },
-  {
-    title: "แต่งตัวให้พร้อมลุยน้ำ และไปถึงตอนรอบเริ่ม",
-    desc: "ใส่กางเกงขาสั้นหรือกางเกงที่พับขาขึ้นเหนือเข่าได้ บางผลงานเป็นพื้นที่น้ำ และระดับน้ำอาจสูงถึงหัวเข่าของผู้ใหญ่ มีกางเกงขาสั้นให้ยืมฟรีไซส์ XS ถึง 6L ถ้าคุณใส่กระโปรงหรือกางเกงขากว้างมา เพราะพื้นบางส่วนเป็นกระจก การรอที่ทางเข้าอาจนาน 30 ถึง 60 นาที จึงควรไปถึงตอนรอบของคุณเปิด",
+    desc: `ซื้อแล้วคืนเงินไม่ได้ทุกกรณี แต่ย้ายได้: หน้าช่วยเหลือของเว็บไซต์ทางการอนุญาตให้เปลี่ยน Entrance Pass ได้จนถึง 2 ชั่วโมงก่อนเวลาเข้าชม และ Premium Pass ได้จนถึง 08:00 ของวันนั้น เปลี่ยนได้สูงสุดสามครั้งทั้งสองแบบ และตั๋วที่ซื้อด้วยคูปองเปลี่ยนไม่ได้เลย อ่านเมื่อ ${CHECKED}`,
   },
 ];
 
@@ -311,6 +289,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             ราคาที่แสดงบนเว็บไซต์ทางการจึงมีเครื่องหมาย ~ กำกับท้ายราคา
             และราคาตั๋วที่ถูกที่สุดสำหรับทริปของคุณจึงขึ้นอยู่กับวันที่เลือก ไม่ใช่ผู้ขาย
           </p>
+          <PlanetsDatePrices />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -341,13 +320,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             ตั๋วลดราคาต้องมีหลักฐานสิทธิ์ จึงควรพกบัตรนักเรียน พาสปอร์ต หรือเอกสารรับรองความพิการ
             ตั๋วจะอยู่ในรูปแบบ QR Code บนมือถือ
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>ไม่มีการเผยแพร่ว่าราคาตั๋วผู้ใหญ่เปลี่ยนแปลงได้มากเพียงใด</strong> teamLab แสดงราคาเริ่มต้นและปฏิทิน ไม่ได้แสดงตารางราคา
-            และหน้าช่วยเหลือยืนยันแค่ว่าอัตราราคาต่างกัน — การจองย้ายได้ &ldquo;แม้ไปยังวันที่มีอัตราราคาต่างกัน&rdquo;
-            ดังนั้นให้ถือ ¥3,800 เป็นราคาเริ่มต้น เปิดปฏิทินบนเว็บไซต์ทางการในช่วงวันที่คุณเดินทางได้
-            แล้วเทียบเวลาเข้าชมของแต่ละวันก่อนจ่าย การเลื่อนวันเข้าชม Planets ออกไปหนึ่งวันคือวิธีที่ได้ผลจริง
-            การหาผู้ขายที่ถูกกว่าไม่ใช่ เพราะวันเป็นตัวกำหนดราคา
-          </p>
+          
         </section>
 
         <section className={styles.comparisonSection}>
@@ -447,7 +420,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <li><strong>ควรจองล่วงหน้านานแค่ไหน:</strong> ไม่มีข้อมูลอย่างเป็นทางการ และ teamLab ไม่เผยแพร่ข้อมูลการขายหมด จองเมื่อวันเดินทางแน่นอน</li>
             <li><strong>ไม่มีตั๋วหน้างาน:</strong> เป็นข้อมูลทางการ ตรวจสอบเมื่อ {CHECKED} ขายออนไลน์เท่านั้น ผ่าน Ticket Store ทางการ, Lawson Ticket, Seven Ticket หรือ Klook</li>
             <li><strong>ซื้อได้สูงสุดครั้งละสิบใบ:</strong> เว็บไซต์ทางการจำกัดการซื้อต่อครั้งไว้ที่ 10 ใบ และจำนวนคงเหลืออาจจำกัดให้น้อยกว่านั้น กลุ่ม 20 คนขึ้นไปต้องสมัครผ่านขั้นตอนกลุ่มแยกต่างหาก</li>
-            <li><strong>จองรอบเข้าชมผิด?</strong> เปลี่ยนรอบเข้าชมแทนการจองใหม่ Entrance Pass ย้ายได้จนถึงสองชั่วโมงก่อนเวลาเข้าชม สูงสุดสามครั้ง Premium Pass ได้จนถึง 08:30 ของวันนั้น ไม่มีการคืนเงิน และตั๋วคูปองเปลี่ยนไม่ได้เลย</li>
+            <li><strong>จองรอบเข้าชมผิด?</strong> เปลี่ยนรอบเข้าชมแทนการจองใหม่ Entrance Pass ย้ายได้จนถึงสองชั่วโมงก่อนเวลาเข้าชม สูงสุดสามครั้ง Premium Pass ได้จนถึง 08:00 ของวันนั้น ไม่มีการคืนเงิน และตั๋วคูปองเปลี่ยนไม่ได้เลย</li>
             <li><strong>มาสายยังเข้าได้ แต่หากเลยวันที่จองแล้วจะไม่สามารถเข้าชมได้:</strong> FAQ ทางการบอกว่ายังเข้าได้ภายหลังในวันเดียวกันภายในเวลาทำการ โดยไม่เกินเวลารับเข้าครั้งสุดท้ายหนึ่งชั่วโมงก่อนปิด</li>
           </ul>
           <p className={styles.bodyText}>
@@ -493,23 +466,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>ทีละขั้นตอน</span>
           <h2 className={styles.sectionTitle}>จอง teamLab Planets โตเกียวอย่างไร?</h2>
-          <div className={styles.stepsList}>
-            {steps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            พร้อมจองรอบเข้าชมแล้วหรือยัง?{" "}
-            <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL}>
-              ดูรอบว่างและราคาของ Planets บน Klook →
-            </KlookLink>
-          </p>
+          <PlanetsBookingSteps />
         </section>
 
         <section className={styles.bodySection}>

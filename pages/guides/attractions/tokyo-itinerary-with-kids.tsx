@@ -662,7 +662,9 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
             With older children on Day 3, Sega&apos;s Joypolis is in the same DECKS Tokyo Beach building as
             LEGOLAND Discovery Center, but eleven of its 21 attractions need 110 cm or more and the headline coaster 130 cm — our{" "}
             <Link href="/guides/attractions/tokyo-joypolis-tickets">Tokyo Joypolis tickets</Link> guide lists
-            every height limit and the Passport prices.
+            every height limit and the Passport prices. teamLab Planets, on the same Yurikamome line at
+            Shin-Toyosu, is the other indoor pick for families: under-4s are free, ages 4–12 pay ¥1,500 and the
+            water reaches adult knee height — see <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> for adult prices by date.
           </p>
         </section>
 

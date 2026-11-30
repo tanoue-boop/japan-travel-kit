@@ -510,7 +510,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
           footnote={
             <>
               For slots and prices, see our{" "}
-              <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets guide</Link>.
+              <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> guide.
             </>
           }
         />
@@ -829,7 +829,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
             has the current location, timed slots and prices. The other Tokyo teamLab, Planets, is on the
             Yurikamome line you ride to Odaiba — 3 minutes on foot from Exit 1A of Shin-Toyosu Station, on
             teamLab&apos;s own figure — and our{" "}
-            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets guide</Link> covers
+            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> guide covers
             its time slots and the official ticket store. In the same vein, Madame Tussauds Tokyo
             shared the DECKS building with Joypolis and was commonly sold in a combo ticket with it;
             its own site states that it ceased operations on 30 September 2026, so that combination no

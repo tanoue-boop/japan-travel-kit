@@ -36,7 +36,7 @@ const COPY: Record<Locale, Copy> = {
     label: "The short answer",
     rows: [
       { item: "Price", detail: "Adult from ¥3,800 (priced by date and time), junior and senior high school ¥2,800, ages 4–12 ¥1,500, 3 and under free, Premium Pass ¥12,000" },
-      { item: "Hours", detail: "08:00–22:00 (08:00–20:00 on 31 Dec–2 Jan). Last entry 1 hour before closing" },
+      { item: "Hours", detail: "08:00–22:00 (08:00–20:30 on 31 Dec–2 Jan). Last entry 1 hour before closing" },
       { item: "Closed", detail: "Thu 3 Dec 2026 and Thu 14 Jan 2027" },
       { item: "How to book", detail: "Online only, for a date and admission time. Nothing is sold at the museum. Sellers: official store, Lawson Ticket, Seven Ticket, Klook" },
       { item: "Busiest times", detail: "Not stated officially. The official store says only that you may wait 30–60 minutes to be admitted" },
@@ -60,7 +60,7 @@ const COPY: Record<Locale, Copy> = {
     label: "快速解答",
     rows: [
       { item: "票價", detail: "成人 ¥3,800 起（依日期與時段變動），國高中生 ¥2,800，4–12 歲 ¥1,500，3 歲以下免費，Premium Pass ¥12,000" },
-      { item: "營業時間", detail: "08:00–22:00（12/31–1/2 為 08:00–20:00），閉館前 1 小時停止入場" },
+      { item: "營業時間", detail: "08:00–22:00（12/31–1/2 為 08:00–20:30），閉館前 1 小時停止入場" },
       { item: "休館日", detail: "2026/12/3（四）、2027/1/14（四）" },
       { item: "預約方式", detail: "僅限線上預約，須指定日期與入場時間，現場不售票。購票管道：官方售票網站、Lawson Ticket、Seven Ticket、Klook" },
       { item: "最擁擠的入場時段", detail: "官方未公布。官方售票網站僅說明入場可能需等候 30–60 分鐘" },
@@ -84,7 +84,7 @@ const COPY: Record<Locale, Copy> = {
     label: "快速解答",
     rows: [
       { item: "票价", detail: "成人 ¥3,800 起（随日期与时段变动），初高中生 ¥2,800，4–12 岁 ¥1,500，3 岁及以下免费，Premium Pass ¥12,000" },
-      { item: "开放时间", detail: "08:00–22:00（12/31–1/2 为 08:00–20:00），闭馆前 1 小时停止入场" },
+      { item: "开放时间", detail: "08:00–22:00（12/31–1/2 为 08:00–20:30），闭馆前 1 小时停止入场" },
       { item: "闭馆日", detail: "2026/12/3（周四）、2027/1/14（周四）" },
       { item: "预约方式", detail: "仅限线上预约，须指定日期与入场时间，现场不售票。购票渠道：官方售票网站、Lawson Ticket、Seven Ticket、Klook" },
       { item: "人流高峰时段", detail: "官方未公布。官方售票网站仅说明入场可能需等候 30–60 分钟" },
@@ -108,7 +108,7 @@ const COPY: Record<Locale, Copy> = {
     label: "핵심 요약",
     rows: [
       { item: "가격", detail: "성인 ¥3,800부터(날짜와 시간에 따라 변동), 중・고등학생 ¥2,800, 만 4~12세 ¥1,500, 만 3세 이하 무료, Premium Pass ¥12,000" },
-      { item: "운영 시간", detail: "08:00–22:00(12/31~1/2는 08:00–20:00), 마지막 입장은 폐관 1시간 전" },
+      { item: "운영 시간", detail: "08:00–22:00(12/31~1/2는 08:00–20:30), 마지막 입장은 폐관 1시간 전" },
       { item: "휴관일", detail: "2026년 12월 3일(목), 2027년 1월 14일(목)" },
       { item: "예약 방법", detail: "온라인으로만 날짜와 입장 시간을 지정해 예약합니다. 현장 판매는 없습니다. 판매처: 공식 스토어, Lawson Ticket, Seven Ticket, 클룩" },
       { item: "붐비는 시간대", detail: "공식 안내 없음. 공식 스토어는 입장까지 30~60분 기다릴 수 있다고만 안내합니다" },
@@ -132,7 +132,7 @@ const COPY: Record<Locale, Copy> = {
     label: "คำตอบสั้น ๆ",
     rows: [
       { item: "ราคา", detail: "ผู้ใหญ่เริ่มต้น ¥3,800 (เปลี่ยนตามวันและเวลา) นักเรียน ม.ต้น–ม.ปลาย ¥2,800 อายุ 4–12 ปี ¥1,500 อายุ 3 ปีลงมาฟรี Premium Pass ¥12,000" },
-      { item: "เวลาเปิดทำการ", detail: "08:00–22:00 (31 ธ.ค.–2 ม.ค. เปิด 08:00–20:00) เข้าครั้งสุดท้าย 1 ชั่วโมงก่อนปิด" },
+      { item: "เวลาเปิดทำการ", detail: "08:00–22:00 (31 ธ.ค.–2 ม.ค. เปิด 08:00–20:30) เข้าครั้งสุดท้าย 1 ชั่วโมงก่อนปิด" },
       { item: "วันปิด", detail: "พฤหัสบดี 3 ธ.ค. 2026 และพฤหัสบดี 14 ม.ค. 2027" },
       { item: "วิธีจอง", detail: "จองออนไลน์เท่านั้น เลือกวันและเวลาเข้าชม ไม่มีจำหน่ายบัตรหน้างาน ช่องทางซื้อ: เว็บไซต์จำหน่ายบัตรอย่างเป็นทางการ, Lawson Ticket, Seven Ticket, Klook" },
       { item: "ช่วงเวลาที่มีผู้เข้าชมหนาแน่น", detail: "ไม่มีข้อมูลอย่างเป็นทางการ เว็บไซต์จำหน่ายบัตรอย่างเป็นทางการระบุเพียงว่าอาจต้องรอเข้า 30–60 นาที" },

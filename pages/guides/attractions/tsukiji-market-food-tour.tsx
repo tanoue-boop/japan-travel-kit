@@ -486,7 +486,7 @@ export default function TsukijiMarketFoodTourPage({ updated }: { updated: PageUp
             If your morning ends at Toyosu, teamLab Planets is about 5 minutes on foot from Shijomae Station
             and Toyosu Market on teamLab&apos;s own figure and opens at 8:00. Its tickets are sold online only,
             for a set date and time slot — our{" "}
-            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets guide</Link> has the
+            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> guide has the
             official price and how to book.
           </p>
         </section>

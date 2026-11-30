@@ -22,6 +22,7 @@ import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
+import { PlanetsBookingSteps, PlanetsDatePrices } from "../../../../components/PlanetsDatePrices";
 import {
   fujiDayTour,
   tokyoBaySunsetBoatCruise,
@@ -51,7 +52,7 @@ const DESC =
   "팀랩 플래닛 티켓은 공식 스토어 기준 성인 ¥3,800부터, 날짜·입장 시간 지정제이며 현장 판매는 없습니다. 클룩에서 회차 예약.";
 // 2026-11-13 (task-jtk-20261113-C01): teamLab's mirror art.team-lab.cn/en/e/planets re-read —
 // prices, hours, closed days and the knee-height water line unchanged. See the English page.
-const RECHECKED_ISO = "2026-11-13";
+const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 
 const PLANETS_URL = koTeamlabPlanets.url;
@@ -68,9 +69,9 @@ const CHILD = priceLabel(P.child, "ko");
 const priceRows = [
   {
     ticket: "성인(만 18세 이상)",
-    price: ADULT,
+    price: "¥3,600–¥5,800",
     varies: "예 — 날짜와 입장 시간에 따라",
-    note: "¥3,800은 최저 요금이며, 공식 스토어에서는 날짜와 입장 시간대에 따라 가격이 달라집니다",
+    note: "2026년 12월~2027년 1월 공식 스토어 달력 기준(2026-11-30 확인). 팀랩의 대표 표기는 ¥3,800~입니다",
   },
   { ticket: "중・고등학생", price: "¥2,800", varies: "아니요 — 고정", note: "학생증을 지참하세요" },
   { ticket: "어린이(만 4~12세)", price: CHILD, varies: "아니요 — 고정", note: "만 4세 미만은 티켓이 필요 없습니다" },
@@ -95,7 +96,7 @@ const priceRows = [
 ];
 
 const hoursRows = [
-  { item: "운영 시간", detail: "08:00–22:00, 12월 31일(목)~1월 2일(토)은 08:00–20:00", source: `teamlab.art, ${CHECKED}` },
+  { item: "운영 시간", detail: "08:00–22:00, 12월 31일(목)~1월 2일(토)은 08:00–20:30", source: `teamlab.art, ${CHECKED}` },
   { item: "마지막 입장", detail: "폐관 1시간 전", source: `teamlab.art, ${CHECKED}` },
   { item: "휴관일", detail: "2026년 12월 3일(목), 2027년 1월 14일(목)", source: `teamlab.art, ${CHECKED}` },
   { item: "운영 기간", detail: "2018년 7월 7일~2027년 말", source: `teamlab.art, ${CHECKED}` },
@@ -138,30 +139,7 @@ const ticketChoice = [
   },
   {
     title: "환불은 안 되고, 변경은 됩니다",
-    desc: `구매 후에는 어떤 티켓도 환불되지 않습니다. 대신 옮길 수 있습니다. 스토어 도움말 페이지 기준으로 Entrance Pass는 입장 시간 2시간 전까지, Premium Pass는 당일 08:30까지 변경할 수 있고, 어느 쪽이든 최대 3회이며 쿠폰으로 산 티켓은 변경할 수 없습니다. 확인일 ${CHECKED}.`,
-  },
-];
-
-const steps = [
-  {
-    title: "날짜를 먼저 정하고, 그 날짜의 가격을 달력에서 읽습니다",
-    desc: `성인 티켓은 ¥3,800부터이고 실제 금액은 고른 날짜와 입장 시간에 따라 달라집니다. 스토어 도움말 페이지도 날짜마다 요금이 다르다고 확인하고 있습니다. 하나로 정하기 전에 가능한 날짜를 하나씩 넘겨 보세요. 확인일 ${CHECKED}.`,
-  },
-  {
-    title: "입장 시간을 선택합니다. 선택한 시간이 곧 예약입니다",
-    desc: "티켓에 적힌 시간이 입장 시간이고, 지정된 시간부터 30분 동안 입장할 수 있습니다. 미술관에는 현장 매표소가 없으므로 고른 회차가 곧 방문 일정입니다. 당일이라면 달력이 이미 차 있을 수도 있습니다.",
-  },
-  {
-    title: "Entrance Pass와 Premium Pass 중에서 고릅니다",
-    desc: "요금 구분 네 가지에 ¥12,000 Premium Pass가 더해지며, 줄과 관련된 것은 그중 하나뿐입니다. 위의 티켓 표를 먼저 보세요. Premium Pass로 얻는 것은 입구 대기 줄 없이 입장하는 것뿐이므로, 대부분은 Entrance Pass로 더 이른 회차를 잡는 편이 낫습니다.",
-  },
-  {
-    title: "공식 스토어나 스토어가 명시한 판매처에서 삽니다",
-    desc: `공식 스토어 도움말 페이지는 현장 창구나 자동판매기에서 티켓을 팔지 않는다고 적고, 판매 경로로 공식 Ticket Store, Lawson Ticket, Seven Ticket, 클룩을 명시합니다. 클룩은 한국어 화면과 자국 통화로 결제할 수 있어 많은 여행자가 실제로 이쪽을 씁니다. 어느 쪽에서 구매하든 티켓은 휴대폰으로 받는 QR 코드입니다. 확인일 ${CHECKED}.`,
-  },
-  {
-    title: "물에 젖어도 괜찮은 옷을 입고, 지정된 입장 시간에 맞춰 도착하세요",
-    desc: "반바지나 무릎 위까지 걷어 올릴 수 있는 바지를 입으세요. 일부 작품은 물속을 걸으며 체험하는 공간이고 수심이 성인 무릎까지 올라올 수 있습니다. 바닥 일부가 거울이라 치마나 통이 넓은 바지라면 XS~6L 무료 대여 반바지를 이용할 수 있습니다. 입구에서 30~60분까지 기다릴 수 있으니 회차가 열리는 시간에 도착하세요.",
+    desc: `구매 후에는 어떤 티켓도 환불되지 않습니다. 대신 옮길 수 있습니다. 스토어 도움말 페이지 기준으로 Entrance Pass는 입장 시간 2시간 전까지, Premium Pass는 당일 08:00까지 변경할 수 있고, 어느 쪽이든 최대 3회이며 쿠폰으로 산 티켓은 변경할 수 없습니다. 확인일 ${CHECKED}.`,
   },
 ];
 
@@ -317,6 +295,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             가격이 달라지므로 스토어에 표시된 금액에도 물결표(~)가 붙으며, 가장 저렴한 티켓을 찾으려면 판매처보다 방문
             날짜와 시간대를 먼저 비교해야 합니다.
           </p>
+          <PlanetsDatePrices />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -347,13 +326,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             읽었습니다. 할인 티켓은 자격 증빙이
             필요하니 학생증, 여권, 장애인 증명서를 챙기세요. 티켓은 휴대폰의 QR 코드로 발급됩니다.
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>성인 가격이 얼마나 오르내리는지는 공개되지 않습니다.</strong> 팀랩은 최저 요금과 예약 달력만
-            공개하고 날짜별 가격표는 공개하지 않으며, 도움말 페이지는 요금이 다르다는 사실만 확인해 줍니다. 예약은 &ldquo;요금이
-            다른 날짜로도&rdquo; 옮길 수 있다고 적혀 있습니다. 그러니 ¥3,800을 최저 요금으로 보고, 여행 일정에 넣을
-            수 있는 날짜의 스토어 달력을 열어 날짜마다 입장 시간을 비교한 뒤 결제하세요. 더 저렴한 판매처를
-            찾기보다 방문일을 하루 옮기는 것이 실제로 효과가 있습니다. 가격을 정하는 것은 날짜입니다.
-          </p>
+          
         </section>
 
         <section className={styles.comparisonSection}>
@@ -459,7 +432,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <li><strong>얼마나 일찍:</strong> 공식 안내가 없고, 팀랩은 매진 현황을 공개하지 않습니다. 날짜가 정해지면 예약하세요.</li>
             <li><strong>현장 티켓 없음:</strong> 공식 정보이며 {CHECKED}에 확인했습니다. 공식 Ticket Store, Lawson Ticket, Seven Ticket, 클룩에서 온라인으로만 판매합니다.</li>
             <li><strong>한 번에 10장:</strong> 스토어는 1회 구매를 10장으로 제한하며 재고에 따라 더 적을 수 있습니다. 20명 이상 단체는 별도 단체 절차로 신청합니다.</li>
-            <li><strong>회차를 잘못 예약했다면?</strong> 다시 사지 말고 변경하세요. Entrance Pass는 입장 시간 2시간 전까지 최대 3회, Premium Pass는 당일 08:30까지 변경할 수 있습니다. 환불은 안 되고, 쿠폰 티켓은 변경도 안 됩니다.</li>
+            <li><strong>회차를 잘못 예약했다면?</strong> 다시 사지 말고 변경하세요. Entrance Pass는 입장 시간 2시간 전까지 최대 3회, Premium Pass는 당일 08:00까지 변경할 수 있습니다. 환불은 안 되고, 쿠폰 티켓은 변경도 안 됩니다.</li>
             <li><strong>늦게 도착해도 괜찮지만 방문 날짜를 놓치면 입장할 수 없습니다:</strong> 공식 FAQ는 당일 운영 시간 안에서 폐관 1시간 전 마지막 입장까지는 늦게 와도 들어갈 수 있다고 적고 있습니다.</li>
           </ul>
           <p className={styles.bodyText}>
@@ -506,23 +479,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>단계별</span>
           <h2 className={styles.sectionTitle}>팀랩 플래닛 도쿄는 어떻게 예약하나요?</h2>
-          <div className={styles.stepsList}>
-            {steps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            회차를 확정할 준비가 됐다면{" "}
-            <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL}>
-              클룩에서 플래닛 잔여 회차와 가격 보기 →
-            </KlookLink>
-          </p>
+          <PlanetsBookingSteps />
         </section>
 
         <section className={styles.bodySection}>

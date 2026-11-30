@@ -597,7 +597,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             <strong>What to book for Day 2.</strong> teamLab Planets, without exception — the entry
             window is 30 minutes, there is no counter at the museum, and the popular slots go weeks
             ahead. Our{" "}
-            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets guide</Link>{" "}
+            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> guide{" "}
             also covers what to wear, because parts of it are walked barefoot through water. If the Planets
             slot you wanted has gone, Borderless in Azabudai Hills is the shoes-on alternative and also sells
             at the door while slots remain — see{" "}

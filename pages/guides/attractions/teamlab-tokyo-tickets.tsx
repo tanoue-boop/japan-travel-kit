@@ -230,7 +230,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              An adult <strong>teamLab Tokyo ticket</strong> costs <strong>{P.adult}</strong> at Planets in
+              An adult <strong>teamLab Tokyo ticket</strong> costs <strong>{P.adult}</strong> at <Link href="/guides/attractions/teamlab-planets-tickets" style={BTN_LINK}>Planets</Link> in
               Toyosu and <strong>{B.adult}</strong> at Borderless in Azabudai Hills, and both adult prices rise
               on busier dates and times (official prices, read on {CHECKED}). teamLab puts a Borderless visit at
               about 1.5–2 hours and publishes no visit length for Planets, so allow 1.5–2 hours at either. Both
@@ -324,7 +324,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>Cost</span>
           <h2 className={styles.sectionTitle}>How much are teamLab Tokyo tickets?</h2>
           <p className={styles.bodyText}>
-            An adult pays {P.adult} at Planets and {B.adult} at Borderless, and seeing both costs from
+            An adult pays {P.adult} at <Link href="/guides/attractions/teamlab-planets-tickets" style={BTN_LINK}>Planets</Link> and {B.adult} at Borderless, and seeing both costs from
             ¥7,200 for an adult and ¥3,000 for a child aged 4–12, because each museum needs its own ticket.
           </p>
           <div className={styles.tableWrap}>
@@ -365,7 +365,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Can you buy teamLab tickets on the day?</h2>
           <p className={styles.bodyText}>
             Only for Borderless: it sells tickets on the day on the official ticket site if they are not sold out,
-            and at the door at ¥200 more for an adult. Planets sells no tickets on site, so a Planets visit has to
+            and at the door at ¥200 more for an adult. <Link href="/guides/attractions/teamlab-planets-tickets" style={BTN_LINK}>Planets sells no tickets on site</Link>, so a Planets visit has to
             be bought online before you go.
           </p>
           <p className={styles.bodyText}>

@@ -879,7 +879,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             Ikebukuro Line is a private railway too, which matters if you hold{" "}
             <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">Harry Potter Studio Tour Tokyo tickets</Link>:
             the Seibu ride from Ikebukuro to Toshimaen is not covered, while the Toei Oedo Line from Shinjuku to the
-            same station is.
+            same station is. The same goes for Toyosu: the pass takes you to Toyosu Station on the Yurakucho Line,
+            10 minutes on foot from teamLab Planets, but not the Yurikamome to Shin-Toyosu — see{" "}
+            <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> for the walk and the prices by date.
           </p>
           <p className={styles.bodyText}>
             For a JR-only hop, tap a Suica or Pasmo and pay the single fare; which to get is in our{" "}

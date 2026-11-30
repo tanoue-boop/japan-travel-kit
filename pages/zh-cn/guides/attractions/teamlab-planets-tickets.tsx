@@ -21,6 +21,7 @@ import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { PlanetsAnswer, PlanetsSameDay } from "../../../../components/PlanetsBooking";
+import { PlanetsBookingSteps, PlanetsDatePrices } from "../../../../components/PlanetsDatePrices";
 import {
   fujiDayTour,
   tokyoBaySunsetBoatCruise,
@@ -62,15 +63,15 @@ const TITLE = "teamLab Planets 门票 2026：丰洲官网票价与入场时段";
 const DESC = `teamLab Planets 门票官网价：成人 ${ADULT}，需指定日期与入场时段，现场不售票；水深可达膝盖。可在 Klook 预约时段。`;
 // 2026-11-13（task-jtk-20261113-C01）：用 teamLab 的镜像页 art.team-lab.cn/en/e/planets 重新查阅，
 // 票价、开放时间、闭馆日与「水深可达成人膝盖」均未变动。详见英文版。
-const RECHECKED_ISO = "2026-11-13";
+const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 
 const priceRows = [
   {
     ticket: "成人（18 岁以上）",
-    price: ADULT,
+    price: "¥3,600–¥5,800",
     varies: "会，随日期和入场时间变动",
-    note: "这是最低起售价，并非固定票价：官方售票网站对每个日期与时段分别定价",
+    note: "2026 年 12 月至 2027 年 1 月官方售票日历的价格区间（2026-11-30 确认）；teamLab 标示的起价为 ¥3,800~",
   },
   { ticket: "初中生和高中生", price: "¥2,800", varies: "不会——固定价", note: "请携带学生证" },
   { ticket: "儿童（4～12 岁）", price: CHILD, varies: "不会——固定价", note: "未满 4 岁无需购票" },
@@ -95,7 +96,7 @@ const priceRows = [
 ];
 
 const hoursRows = [
-  { item: "开放时间", detail: "08:00–22:00；12 月 31 日（周四）至 1 月 2 日（周六）为 08:00–20:00", source: `teamlab.art，${CHECKED}` },
+  { item: "开放时间", detail: "08:00–22:00；12 月 31 日（周四）至 1 月 2 日（周六）为 08:00–20:30", source: `teamlab.art，${CHECKED}` },
   { item: "最后入场", detail: "闭馆前 1 小时", source: `teamlab.art，${CHECKED}` },
   { item: "闭馆日", detail: "2026 年 12 月 3 日（周四）、2027 年 1 月 14 日（周四）", source: `teamlab.art，${CHECKED}` },
   { item: "展期", detail: "2018 年 7 月 7 日至 2027 年底", source: `teamlab.art，${CHECKED}` },
@@ -134,7 +135,7 @@ const ticketChoice = [
   },
   {
     title: "可以改期，不能退款",
-    desc: `一旦购买就不能退款。你能做的是改期：按官方说明页，Entrance Pass 可在入场时间 2 小时前更改，Premium Pass 可改到当天 08:30，两者都最多改三次；用优惠券购买的票完全不能改。${CHECKED} 查阅。`,
+    desc: `一旦购买就不能退款。你能做的是改期：按官方说明页，Entrance Pass 可在入场时间 2 小时前更改，Premium Pass 可改到当天 08:00，两者都最多改三次；用优惠券购买的票完全不能改。${CHECKED} 查阅。`,
   },
 ];
 
@@ -146,29 +147,6 @@ const prepRows = [
   { item: "毛巾", detail: "不必带。水中作品的出口提供毛巾。" },
   { item: "带孩子", detail: "每 3 名儿童至少要有 1 名成人陪同，免费入场的儿童也要计入。请带换洗衣物。可以使用婴儿背带入内，婴儿车需停在馆外。" },
   { item: "再次入场", detail: "所有票种都不可以，包括 Premium Pass。入场后不可退票。" },
-];
-
-const steps = [
-  {
-    title: "先选日期，再从日历上看价格",
-    desc: `成人票 ${ADULT}，实际金额取决于你选的日期与入场时间——官方说明页也确认不同日期的价格不同。先把你能去的日期逐一点开看，再决定哪一天。${CHECKED} 查阅。`,
-  },
-  {
-    title: "选入场时间，因为那就是你的预约",
-    desc: "票面时间就是你的入场时间，从预约时间起，有 30 分钟的入场缓冲时间。美术馆现场没有售票柜台可以补买，所以你选择的时段就决定了你的参观时间——当天也一样，那时日历可能已经满了。",
-  },
-  {
-    title: "决定 Entrance Pass 还是 Premium Pass",
-    desc: "四档普通票价加上 ¥12,000 的 Premium Pass 中，只有 Premium Pass 与排队有关。请先看上面的票种表：Premium Pass 买到的只是免排入口队伍，别无其他，所以多数人该买的是 Entrance Pass，再选早一点的时段。",
-  },
-  {
-    title: "从官方售票网站或它列出的渠道购买",
-    desc: `官方说明页写明现场的柜台与售票机都不卖票，并列出有售票的渠道：官方售票网站、Lawson Ticket、Seven Ticket 与 Klook。Klook 的结账页面有中文、可用自己的货币付款，这是多数游客选它的实际原因。不论哪一种，门票都是手机上的二维码。${CHECKED} 查阅。`,
-  },
-  {
-    title: "穿适合涉水的衣服，在预约时段开始时抵达",
-    desc: "请穿短裤或裤腿可以卷到膝盖以上的长裤——部分作品是水空间，水深可达成人膝盖。如果你穿裙子或阔腿裤，现场有 XS 到 6L 的免费短裤可借，因为部分地板是镜面的。入口等候可能长达 30 到 60 分钟，所以时段一开始就到。",
-  },
 ];
 
 const faqItems: FaqItem[] = [
@@ -322,6 +300,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             只有成人票和残障人士票的价格会浮动：官方售票网站对每个日期、每个入场时间分别定价，所以官方标注的金额后面带有波浪号（～）；
             能否买到低价票取决于日期，而非购票渠道。
           </p>
+          <PlanetsDatePrices />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -351,12 +330,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             最初于 {CHECKED} 查阅 teamLab Planets 官方售票网站（teamlabplanets.dmm.com）的英文版与日文版。优惠票需要出示资格证明，
             请带学生证、护照或残障证明。门票以手机二维码形式发送。
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>成人票价会变动多少，官方没有公布。</strong>teamLab 只公布起售价和价格日历，没有统一价目表；
-            说明页也只确认价格有差异——即使新日期的票价不同，也可以更改预约。所以请把 {ADULT.replace(" 起", "")}{" "}
-            当成最低价，打开官方日历查看你行程能接受的日期，付款前比较每一天的各个入场时间。更有效的办法是把
-            参观日期提前或推迟一天；寻找价格更低的售票平台则没有意义，因为价格是日期决定的。
-          </p>
+          
         </section>
 
         <section className={styles.comparisonSection}>
@@ -455,7 +429,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <li><strong>要提前多久：</strong>官方未公布，teamLab 也没有公布售罄数据。行程一确定就订。</li>
             <li><strong>没有现场票：</strong>官方信息，{CHECKED} 查阅。只在网上销售，渠道为官方售票网站、Lawson Ticket、Seven Ticket 或 Klook。</li>
             <li><strong>一次最多十张：</strong>官方售票网站单次购买上限 10 张，库存不足时会更少。20 人以上的团体要走单独的团体申请流程。</li>
-            <li><strong>订错时段？</strong>直接修改预约日期即可，无需重新购票。Entrance Pass 可在入场时间两小时前更改，最多三次；Premium Pass 可改到当天 08:30。一律不能退款，用优惠券购买的票完全不能改。</li>
+            <li><strong>订错时段？</strong>直接修改预约日期即可，无需重新购票。Entrance Pass 可在入场时间两小时前更改，最多三次；Premium Pass 可改到当天 08:00。一律不能退款，用优惠券购买的票完全不能改。</li>
             <li><strong>迟到仍可入场，但错过预约当天则无法使用：</strong>官方 FAQ 写着当天开放时间内晚一点仍可入场，前提是在闭馆前 1 小时的最后入场之前。</li>
           </ul>
           <p className={styles.bodyText}>
@@ -501,23 +475,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>步骤</span>
           <h2 className={styles.sectionTitle}>teamLab Planets 门票怎么订？</h2>
-          <div className={styles.stepsList}>
-            {steps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            准备好预订入场时段了吗？{" "}
-            <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL}>
-              在 Klook 查看 Planets 的余票与价格 →
-            </KlookLink>
-          </p>
+          <PlanetsBookingSteps />
         </section>
 
         <section className={styles.bodySection}>
