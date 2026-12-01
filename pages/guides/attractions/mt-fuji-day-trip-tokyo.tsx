@@ -524,7 +524,7 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hakone Ryokan with Private Onsen (2026): 4 Inns Compared</p>
+                <p className={styles.relatedTitle}>10 Hakone Ryokan with Private Onsen (2026): Prices by Area</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

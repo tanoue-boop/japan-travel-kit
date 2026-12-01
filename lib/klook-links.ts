@@ -7978,8 +7978,29 @@ export const hakoneHotels: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/destination/c441-hakone/3-hotel/"),
 };
 
-/** What a night in Hakone books around the room. */
+/**
+ * What a night in Hakone books around the room. Order changed 1 Dec 2026
+ * (task-jtk-20261201-R04): the Romancecar, the guided Hakone loop (6.5%) and the eSIM
+ * (20%) first, the hotel page next, and the Freepass (2%) last.
+ */
 export const hakoneRyokanTripPrep: KlookTripPrepItem[] = [
+  {
+    // Same listing as romancecarShinjukuHakoneYumoto, which is declared further down.
+    label: "Shinjuku to Hakone-Yumoto train (Romancecar)",
+    ctaLabel: "Check the Romancecar →",
+    url: klookLink("https://www.klook.com/en-US/japan-rail/shinjuku-station/hakone-yumoto-station/"),
+    why: "The Freepass does not include the Romancecar seat. The fastest train takes 75 minutes from Shinjuku to Hakone-Yumoto, and most of the inns here quote about 90.",
+  },
+  {
+    label: hakoneLoopBusTour.title,
+    ctaLabel: "Check the Hakone day tour →",
+    url: hakoneLoopBusTour.url,
+    why: "If a night is not possible on your dates, a guided coach from Tokyo covers Owakudani, the ropeway and the Lake Ashi cruise in one day.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Gora Kadan's shuttle starts with a phone call from the station, and bus times are easiest to check on your phone.",
+  },
   {
     label: hakoneHotels.title,
     ctaLabel: "Check Hakone hotels →",
@@ -7991,17 +8012,6 @@ export const hakoneRyokanTripPrep: KlookTripPrepItem[] = [
     ctaLabel: "Check the Hakone Freepass →",
     url: hakoneFreepass.url,
     why: "It has no 1-day version, so it suits a night here. The 2-day pass from Shinjuku is ¥7,100 on Odakyu's figures.",
-  },
-  {
-    // Same listing as romancecarShinjukuHakoneYumoto, which is declared further down.
-    label: "Shinjuku to Hakone-Yumoto train (Romancecar)",
-    ctaLabel: "Check the Romancecar →",
-    url: klookLink("https://www.klook.com/en-US/japan-rail/shinjuku-station/hakone-yumoto-station/"),
-    why: "The Freepass does not include the Romancecar seat. Most of the inns here quote about 90 minutes from Shinjuku to Hakone-Yumoto on it.",
-  },
-  {
-    ...tripPrepProducts.esim,
-    why: "Gora Kadan's shuttle starts with a phone call from the station, and bus times are easiest to check on your phone.",
   },
 ];
 

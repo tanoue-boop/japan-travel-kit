@@ -543,8 +543,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakone-ryokan-private-onsen",
     badge: "Where to stay",
-    title: "Hakone Ryokan with Private Onsen: 10 Inns by Area (2026)",
-    desc: "Ten inns confirmed on their own sites, from Hakone-Yumoto to Lake Ashi, compared on the bath in the room, reservable private baths, dinner and access, with tattoo rules and how far ahead to book.",
+    title: "10 Hakone Ryokan with Private Onsen (2026): Prices by Area",
+    desc: "Ten inns from Hakone-Yumoto to Lake Ashi with a bath in the room or a reservable private bath: area, nearest station and the price for two with dinner, from ¥45,780 a night.",
     group: "cities",
     // Hakone is outside the three city hubs, and a night there is not a Tokyo stay.
     city: "other",

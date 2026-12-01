@@ -204,7 +204,7 @@ const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 const relatedGuides = [
   { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "Tokyo to Kawaguchiko Day Trip (2026): Bus, Train or Tour?" },
   { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "Mt. Fuji Day Trip From Tokyo (2026): How to Get There Yourself" },
-  { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "Hakone Ryokan with Private Onsen: 10 Inns by Area (2026)" },
+  { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "10 Hakone Ryokan with Private Onsen (2026): Prices by Area" },
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: 12 Days, Day by Day (2027)" },
 ];
 

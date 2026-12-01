@@ -146,7 +146,10 @@ export default function FujiHakonePassPage({ updated }: { updated: PageUpdated }
           and the{" "}
           <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={linkStyle}>Kawaguchiko day trip from Tokyo</Link>. A
           night by the lake? See{" "}
-          <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" style={linkStyle}>Kawaguchiko ryokan with a Mt. Fuji view</Link>.
+          <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" style={linkStyle}>Kawaguchiko ryokan with a Mt. Fuji view</Link>;
+          for a night on the Hakone side, our{" "}
+          <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>Hakone ryokan with private onsen</Link>{" "}
+          list gives 10 inns by area with prices for two.
           Adding Kamakura instead of Fuji, the{" "}
           <Link href="/guides/transport/hakone-kamakura-pass" style={linkStyle}>Hakone Kamakura Pass</Link>{" "}
           is Odakyu&apos;s other three-day pass.
@@ -179,6 +182,7 @@ export default function FujiHakonePassPage({ updated }: { updated: PageUpdated }
         { href: "/guides/transport/hakone-kamakura-pass", title: "Hakone Kamakura Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/mt-fuji-pass", title: "Mt. Fuji Pass 2026: Price, What's Included & How to Buy" },
         { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "Hakone Day Trip from Tokyo" },
+        { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "10 Hakone Ryokan with Private Onsen (2026): Prices by Area" },
       ]}
       banner={{
         title: "Hakone and Mt. Fuji on one ticket",
