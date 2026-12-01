@@ -13,6 +13,7 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../lib/hotel-stay";
 import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 import {
   hokkaidoPrivateCarCharterNiseko,
+  klookLink,
   nisekoHirafuLiftPassBusTour,
   nisekoResortShuttleBus,
   nisekoSkiSnowboardRental,
@@ -77,7 +78,7 @@ const NU_DINING_URL = "https://www.niseko.ne.jp/en/niseko-resort-dining/";
 const NU_FIRST_URL = "https://www.niseko.ne.jp/en/news/first-time-in-niseko-everything-you-need-to-know-before-you-go/";
 const NU_SHUTTLE_URL = "https://www.niseko.ne.jp/en/getting-to-niseko3/";
 const KUTCHAN_BUS_URL = "https://www.nisekobus.co.jp/timetable/";
-const KLOOK_GUIDE_URL = "https://www.klook.com/en-US/destination/p50340243-niseko/";
+const KLOOK_GUIDE_URL = klookLink("https://www.klook.com/en-US/destination/p50340243-niseko/");
 
 const TRIPCOM = tripcomHotelListUrl("kutchan", "where-to-stay-in-niseko");
 const HIRAFU_HOTELS = hotelAreaUrl(HOTEL_AREAS.hirafu, "en");
@@ -362,7 +363,7 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
             21 Mar 2027; airport 10:00 → Annupuri 12:56, Hilton Niseko Village 13:16, Hirafu 13:33; Sapporo 7:50 →
             Hirafu 10:56, Village 11:16, Annupuri 11:31); {ext(NU_STAY_URL, "Niseko United, accommodation")}{" "}
             (ski-in ski-out); {ext(NU_DINING_URL, "Niseko United, resort dining")};{" "}
-            {ext(KUTCHAN_BUS_URL, "Niseko Bus, Kutchan line winter timetable")}; {ext(KLOOK_GUIDE_URL, "Klook's Niseko guide")}{" "}
+            {ext(KUTCHAN_BUS_URL, "Niseko Bus, Kutchan line winter timetable")}; <KlookLink href={KLOOK_GUIDE_URL} target="_blank" rel="sponsored nofollow noopener">Klook&apos;s Niseko guide</KlookLink>{" "}
             (Hirafu for restaurants and nightlife). Resort Liner and Chuo Bus figures from{" "}
             <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko transfer</Link>, read {PRIOR}.
           </p>

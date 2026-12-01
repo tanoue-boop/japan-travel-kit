@@ -50,6 +50,23 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // - /en/plan-your-visit/opening-times/ — on sale until 31 March 2027; later releases
 //   announced on X, Instagram, Facebook and TikTok. No fixed "N months ahead" rule or
 //   release time is published, so the page gives none.
+// Re-read 1 Dec 2026 (task jtk-20261201-R03):
+// - /en/tickets/ — standard ¥6,600~ / ¥5,500~ / ¥4,000~ unchanged; Afternoon Tea ¥14,000~
+//   (visits to 11 Jan 2027), Evening High Tea ¥16,500~ (to 10 Jan 2027); both December
+//   Dinner at Hogwarts events still "No tickets are currently available"; on-site office,
+//   pre-booking recommended, ¥1,500 per change, non-refundable.
+// - /en/ticket-information/price/ — Package Tickets ¥9,780–¥10,780 adult; Digital Guide
+//   add-on ¥1,480 per device; Official Guide ¥2,500; Guided Tour Basic ¥10,800 / Advance
+//   ¥14,800 adult.
+// - /en/tickets-info/ — "Package Tickets: a value package including Digital Guide and
+//   Souvenir Guidebook" (that page still shows the pre-July 2026 prices, so only the
+//   contents are taken from it).
+// - /en/plan-your-visit/opening-times/ — on sale until 31 March 2027.
+// - /en/plan-your-visit/location/ — Oedo Line 20 min, Seibu 17 min, 2-min walk, Haneda
+//   limousine bus stop from 1 Mar 2026.
+// Klook answered automated reads of activity 84374 with HTTP 403 on 1 Dec 2026, so no
+// Klook price is given; a Klook search-index check on 1 Dec found no Klook listing that
+// bundles the studio tour with a bus transfer.
 // The standard-entry adult and child figures and the check date are owned by
 // lib/attraction-prices.ts, shared with the ticket price table.
 const P = PRICES.wbStudioTour;
@@ -63,6 +80,8 @@ const OFFICIAL = {
   priceList: "https://www.wbstudiotour.jp/en/ticket-information/price/",
   openingTimes: "https://www.wbstudiotour.jp/en/plan-your-visit/opening-times/",
   location: "https://www.wbstudiotour.jp/en/plan-your-visit/location/",
+  ticketsInfo: "https://www.wbstudiotour.jp/en/tickets-info/",
+  digitalGuide: "https://www.wbstudiotour.jp/en/digital-guide/",
   dinnerWinter: "https://www.wbstudiotour.jp/en/dinner-at-hogwarts-magical-winter/",
   dinnerShare: "https://www.wbstudiotour.jp/en/dinner-at-hogwarts-magical-feast-share/",
 };
@@ -70,9 +89,10 @@ const OFFICIAL = {
 /** Ticket × price × the date the price applies from, as the official site states it. */
 const priceRows = [
   { ticket: "Standard entry", adult: "¥6,600–¥7,300", junior: "¥5,500–¥6,000", child: "¥4,000–¥4,400", from: "Admissions from 1 Jul 2026 (price varies by date)" },
-  { ticket: "Package Tickets", adult: "¥10,080–¥10,780", junior: "¥8,980–¥9,480", child: "¥7,480–¥7,880", from: "Admissions from 1 Jul 2026" },
+  { ticket: "Package Tickets (with Digital Guide + Souvenir Guidebook)", adult: "¥10,080–¥10,780", junior: "¥8,980–¥9,480", child: "¥7,480–¥7,880", from: "Admissions from 1 Jul 2026" },
   { ticket: "Afternoon Tea Package", adult: "¥14,000–¥14,700", junior: "¥12,900–¥13,400", child: "¥11,400–¥11,800", from: "Admissions from 1 Jul 2026; on sale for visits up to 11 Jan 2027" },
   { ticket: "Evening High Tea Package", adult: "¥16,500–¥16,800", junior: "¥15,300–¥15,500", child: "¥13,700–¥13,900", from: "Price list; on sale for visits up to 10 Jan 2027" },
+  { ticket: "Guided Tour Basic / Advance", adult: "¥10,800 / ¥14,800", junior: "¥9,600 / ¥13,600", child: "¥9,400 / ¥12,000", from: "Price list" },
   { ticket: "Group (20+ people)", adult: "¥6,000", junior: "¥5,000", child: "¥3,600", from: "Unchanged in the July 2026 update" },
   { ticket: "Nerima residents (tours after 13:00)", adult: "¥5,000", junior: "¥4,150", child: "¥3,000", from: "Price list" },
   { ticket: "Standard entry, previous price", adult: "¥7,000", junior: "¥5,800", child: "¥4,200", from: "1 Apr 2025 – 30 Jun 2026 (flat)" },
@@ -86,7 +106,7 @@ const accessRows = [
   { from: "Toshimaen Station", route: "Walk to the entrance", time: "2 min", pass: "—" },
 ];
 
-/** How to get a ticket and when they go on sale, as the official site states it on 23 Nov 2026. */
+/** How to get a ticket and when they go on sale, as the official site states it on 1 Dec 2026. */
 const buyRows = [
   { item: "Adult (18+) / Junior (12–17) / Child (4–11)", value: "From ¥6,600 / ¥5,500 / ¥4,000 — the price varies by date and shows at checkout", source: "Tickets page" },
   { item: "Ages 3 and under", value: "Free — select the free infant ticket", source: "Price list" },
@@ -97,6 +117,77 @@ const buyRows = [
   { item: "Buying from abroad", value: "Official website in English with Amex, Mastercard, Visa, JCB, UnionPay, Discover, Diners, Apple Pay or Google Pay; a card without 3D Secure may fail at payment. WeChat Mini Program for Chinese visitors", source: "Tickets page, tickets FAQ" },
   { item: "Other official channels", value: "7-Eleven Multi-Copy machine or the 7ticket website (Japanese only); authorised distributors including Klook and GetYourGuide", source: "Tickets FAQ, authorised distributors page" },
   { item: "Confirmation on the day", value: "Show the confirmation email on your phone; no printing needed", source: "Tickets FAQ" },
+];
+
+/**
+ * Ticket packages side by side, 1 Dec 2026. Official prices are from wbstudiotour.jp; Klook
+ * blocks automated reads (HTTP 403), so Klook rows give no price — the listing shows it in
+ * your currency for your date. "Sells out?" repeats only what the official site states.
+ */
+const packageCompareRows = [
+  {
+    option: "Official standard ticket (wbstudiotour.jp)",
+    price: "¥6,600–¥7,300 adult · ¥5,500–¥6,000 junior · ¥4,000–¥4,400 child",
+    includes: "Full self-guided studio tour, one date and entry time",
+    sellOut: "Preferred dates and times may sell out (official wording)",
+    url: null as string | null,
+  },
+  {
+    option: "Klook standard ticket (authorised distributor)",
+    price: "Shown in your currency on the listing for your date",
+    includes: "The same date- and time-specified admission; e-ticket, English checkout",
+    sellOut: "Same slots as the official calendar",
+    url: warnerBrosStudioTourTokyo.url as string | null,
+  },
+  {
+    option: "Official Package Ticket",
+    price: "¥10,080–¥10,780 adult (July 2026 notice); price list from ¥9,780",
+    includes: "Admission + Digital Guide + Souvenir Guidebook",
+    sellOut: "Tied to the same timed slots",
+    url: null,
+  },
+  {
+    option: "Digital Guide on its own",
+    price: "¥1,480 per device, on top of any ticket",
+    includes: "Audio guide in Japanese, English, Chinese (Simplified and Traditional) and Korean",
+    sellOut: "Not stated",
+    url: null,
+  },
+  {
+    option: "Afternoon Tea / Evening High Tea Package",
+    price: "From ¥14,000 / from ¥16,500 adult",
+    includes: "Admission + a 90-minute afternoon tea or 120-minute high tea at the Backlot Cafe",
+    sellOut: "On sale only for visits up to 11 / 10 January 2027",
+    url: null,
+  },
+  {
+    option: haveFunInTokyoPremiumPass.title,
+    price: "Shown on the Klook listing",
+    includes: "Studio tour as a Premium A pick + 24-hour Tokyo Subway Ticket (Oedo Line to Toshimaen)",
+    sellOut: "Studio tour slot still has to be reserved",
+    url: haveFunInTokyoPremiumPass.url as string | null,
+  },
+  {
+    option: "Klook ticket + Tokyo Subway Ticket (two items, one account)",
+    price: "Shown on each Klook listing",
+    includes: "Admission + 24, 48 or 72 hours of Tokyo Metro and Toei subway",
+    sellOut: "Same slots as the official calendar",
+    url: tokyoSubwayTicket.url as string | null,
+  },
+  {
+    option: "Airport Limousine Bus from Haneda",
+    price: "Fare not given on the studio tour site",
+    includes: "Bus to the \"WARNER BROS. STUDIO TOUR TOKYO\" stop at the main entrance (from 1 Mar 2026); ticket bought separately",
+    sellOut: "Book the bus with the operator",
+    url: null,
+  },
+  {
+    option: "Bus-transfer tour with ticket",
+    price: "—",
+    includes: "No Klook listing bundling the studio tour with a bus transfer was found on 1 Dec 2026",
+    sellOut: "—",
+    url: null,
+  },
 ];
 
 /** Klook options that add transport or a room — each confirmed live on Klook on 23 Nov 2026, no prices. */
@@ -246,24 +337,24 @@ const steps = [
 
 const faqItems = [
   {
-    q: "How do I get Harry Potter Studio Tour Tokyo tickets?",
-    a: "Book a date and entry time on the official website, wbstudiotour.jp, which takes Visa, Mastercard, Amex, JCB, UnionPay, Discover, Diners, Apple Pay and Google Pay (cards need 3D Secure). Standard entry starts at ¥6,600 for an adult, ¥5,500 for a junior (12–17) and ¥4,000 for a child (4–11), varying by date; ages 3 and under are free. Authorised distributors such as Klook and GetYourGuide also sell valid tickets; auction and other unauthorised resale tickets are refused at the door. Checked 23 Nov 2026.",
+    q: "How much is the Harry Potter Studio Tour Tokyo?",
+    a: `Standard entry to Warner Bros. Studio Tour Tokyo costs ¥6,600–¥7,300 for an adult (18+), ¥5,500–¥6,000 for a junior (12–17) and ¥4,000–¥4,400 for a child (4–11), depending on the date; ages 3 and under are free on an infant ticket. The Package Ticket with Digital Guide and Souvenir Guidebook is ¥10,080–¥10,780 for an adult, and the Afternoon Tea Package starts at ¥14,000. Official figures, checked ${CHECKED}.`,
   },
   {
-    q: "When do Harry Potter Studio Tour Tokyo tickets go on sale?",
-    a: "On 23 Nov 2026 the official site was selling visits up to 31 March 2027. It publishes no fixed rule such as a set number of months ahead or a release time; new dates are announced on its official X, Instagram, Facebook and TikTok accounts and to newsletter subscribers. Book as soon as your trip dates are set.",
+    q: "Which Harry Potter Tokyo ticket package should you buy?",
+    a: "The standard date-and-time ticket covers the whole tour, so it is the right buy for most visitors. Take the official Package Ticket only if you want both the Digital Guide (¥1,480 on its own) and the Souvenir Guidebook, and a tea package only if the meal is the point. If you will ride the subway that day, the Klook ticket plus a Tokyo Subway Ticket covers the Oedo Line ride to Toshimaen. Checked 1 Dec 2026.",
   },
   {
-    q: "What if Harry Potter Studio Tour Tokyo tickets are sold out?",
-    a: "Try other entry times on the same date first, then authorised distributors such as Klook, which sells the same date- and time-specified admission. The on-site ticket office sells only slots that have not sold out, so turning up without a booking is a gamble. For the December 2026 Dinner at Hogwarts events the official site says additional tickets may become available. Checked 23 Nov 2026.",
+    q: "Which Warner Bros. Studio Tour Tokyo packages include transportation?",
+    a: "On Klook, the Have Fun in Tokyo Premium Pass lets you pick the studio tour plus a 24-hour Tokyo Subway Ticket, which covers the Toei Oedo Line from Shinjuku to Toshimaen (20 minutes). You can also book the studio tour ticket and the Tokyo Subway Ticket as two items on one Klook account. The official ticket includes no transport, and no Klook listing bundling the ticket with a bus transfer was found on 1 Dec 2026.",
   },
   {
-    q: "Which Warner Bros Studio Tour Tokyo packages include transportation?",
-    a: "On Klook, the Have Fun in Tokyo Premium Pass lets you pick the studio tour plus a 24-hour Tokyo Subway Ticket, which covers the Toei Oedo Line from Shinjuku to Toshimaen. You can also book the studio tour ticket and the Tokyo Subway Ticket separately on one Klook account. The official ticket itself includes no transport; Toshimaen Station is a 2-minute walk from the entrance. Checked 23 Nov 2026.",
+    q: "When do Harry Potter Tokyo tickets sell out?",
+    a: "The official site does not publish which days sell out first; it says only that your preferred date and time may sell out and that prices vary by date. On 1 Dec 2026 it was selling visits up to 31 March 2027, the tea packages only up to 10–11 January 2027, and both December 2026 Dinner at Hogwarts events showed no tickets available. Book as soon as your trip dates are set.",
   },
   {
-    q: "How much are Harry Potter Studio Tour Tokyo tickets in 2026?",
-    a: `For admissions from 1 July 2026, standard entry costs ¥6,600–¥7,300 for an adult (18+), ¥5,500–¥6,000 for a junior (12–17) and ¥4,000–¥4,400 for a child (4–11), depending on the date; ages 3 and under are free on an infant ticket. From 1 April 2025 to 30 June 2026 the same ticket was a flat ¥7,000 / ¥5,800 / ¥4,200. The Afternoon Tea Package is ¥14,000–¥14,700 for an adult. Figures from the official Warner Bros. Studio Tour Tokyo site, checked ${CHECKED}.`,
+    q: "Can you buy Harry Potter Studio Tour Tokyo tickets at the door?",
+    a: "Only for slots that have not sold out. The official site sells tickets at the on-site ticket office, the only place that takes cash, but recommends pre-booking because your preferred date and time may be sold out. Checked 1 Dec 2026.",
   },
 ];
 
@@ -271,9 +362,9 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/warner-bros-studio-tour-tokyo-tickets") },
 });
 
-const TITLE = "How to Get Harry Potter Tokyo Tickets: Price, Release Dates";
+const TITLE = "Harry Potter Studio Tour Tokyo Tickets 2026: Price, Packages";
 const DESC =
-  "How to get Harry Potter Tokyo tickets: book a timed slot on the official site from ¥6,600 adult. On sale to 31 Mar 2027; sold out? Klook transport options.";
+  "Harry Potter Studio Tour Tokyo tickets: adult ¥6,600–¥7,300, child ¥4,000–¥4,400, timed entry. Official vs Klook, guide and transport packages, sell-outs.";
 
 export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { updated: PageUpdated }) {
   const muted = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
@@ -364,14 +455,14 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            How to Get Harry Potter Tokyo Tickets (2026): <br />Price, Release Dates &amp; Sold-Out Options
+            Harry Potter Studio Tour Tokyo Tickets 2026: <br />Price &amp; Packages
           </h1>
           <p className={styles.heroSubtitle}>
-            Where to book Warner Bros. Studio Tour Tokyo tickets, how far ahead they go on sale, what to do when
-            your slot is gone, which Klook options add transport, and the train to Toshimaen.
+            Warner Bros. Studio Tour Tokyo ticket prices, the official ticket against Klook, the guide, tea and
+            transport packages, when slots sell out, and the train to Toshimaen.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official prices & release dates", "Transport options"].map((t) => (
+            {[`Updated ${updated.label}`, "Official prices", "Package comparison"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -393,13 +484,13 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
         {/* Answer first */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            To get Harry Potter Tokyo tickets, book a date and entry time on the official Warner Bros. Studio
-            Tour Tokyo website, where standard entry costs ¥6,600–¥7,300 for an adult (18+), ¥5,500–¥6,000
-            for a junior (12–17) and ¥4,000–¥4,400 for a child (4–11), depending on the date. On 23 November
-            2026 tickets were on sale for visits up to 31 March 2027, and the official site publishes no fixed
-            release schedule for later dates. If your slot is sold out, check other times that day and the
-            authorised distributor Klook, whose Have Fun in Tokyo Premium Pass pairs the studio tour with a
-            24-hour Tokyo Subway Ticket for the Oedo Line ride to Toshimaen.
+            A Harry Potter Studio Tour Tokyo ticket costs ¥6,600–¥7,300 for an adult (18+), ¥5,500–¥6,000
+            for a junior (12–17) and ¥4,000–¥4,400 for a child (4–11), depending on the date, on the official
+            Warner Bros. Studio Tour Tokyo website. Every ticket is for a set date and entry time, and there is
+            no guaranteed same-day ticket: the on-site office sells only slots that have not sold out, and on 1
+            December 2026 dates were on sale up to 31 March 2027. The studio is a 2-minute walk from Toshimaen
+            Station, 20 minutes from Shinjuku on the Toei Oedo Line or 17 minutes from Ikebukuro on the Seibu
+            Ikebukuro Line.
           </p>
         </section>
 
@@ -438,6 +529,81 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
           </div>
         </div>
 
+        {/* Package comparison — the R03 (1 Dec 2026) format: half the ranking results are
+            sales pages comparing ticket-only, guide and transport packages. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Packages</span>
+          <h2 className={styles.sectionTitle}>Which Harry Potter Tokyo ticket package should you buy?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Buy the standard date-and-time ticket: at ¥6,600–¥7,300 for an adult it covers the whole tour, and
+            the dearer packages add a guide, a guidebook or a meal rather than more of the studio. Add a Tokyo
+            Subway Ticket if you are going from Shinjuku, because no package includes a bus transfer.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Package", "Price (adult unless stated)", "What is included", "Sells out?"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td colSpan={3} style={{ fontSize: "0.88rem" }}>
+                      <strong>Standard ticket (official or Klook) + Tokyo Subway Ticket for the Oedo Line; the
+                      Package Ticket only if you want both the Digital Guide and the guidebook.</strong>
+                    </td>
+                  </tr>
+                  {packageCompareRows.map((row) => (
+                    <tr key={row.option}>
+                      <td className={styles.tdProvider}>
+                        {row.url ? (
+                          <KlookLink href={row.url} target="_blank" rel="sponsored nofollow noopener">
+                            {row.option}
+                          </KlookLink>
+                        ) : (
+                          row.option
+                        )}
+                      </td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.includes}</td>
+                      <td style={{ fontSize: "0.82rem" }}>{row.sellOut}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: 2026-12-01. Official prices and contents from wbstudiotour.jp:{" "}
+            <a href={OFFICIAL.tickets} target="_blank" rel="noopener">tickets</a>,{" "}
+            <a href={OFFICIAL.priceList} target="_blank" rel="noopener">price list</a>,{" "}
+            <a href={OFFICIAL.priceUpdate} target="_blank" rel="noopener">Ticket Pricing Update</a>,{" "}
+            <a href={OFFICIAL.ticketsInfo} target="_blank" rel="noopener">tickets info</a> (Package Ticket contents),{" "}
+            <a href={OFFICIAL.digitalGuide} target="_blank" rel="noopener">Digital Guide</a> and{" "}
+            <a href={OFFICIAL.location} target="_blank" rel="noopener">location</a>. Klook prices change by date
+            and currency and are shown on each listing.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
+            <KlookLink href={warnerBrosStudioTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Harry Potter Studio Tour Tokyo tickets on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* Same-day block sits right under the package table: the ticket itself is in
+            Klook's 2% band, so the 6.5% Shinjuku / Ikebukuro hotels and tours, the 5%
+            subway pass and the 20% eSIM carry the page. */}
+        <KlookTripPrep
+          label="Same day, same booking"
+          heading="What should you book for the rest of the studio tour day?"
+          intro="Three to four hours in Nerima leaves the rest of the day open, and Shinjuku and Ikebukuro are each one direct train from Toshimaen. These book on the same Klook account as the ticket."
+          items={warnerBrosStudioTourSameDayPrep}
+        />
+
         {/* How to get tickets — official channels, prices, release dates */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>How to buy</span>
@@ -452,7 +618,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["What", "Official answer (23 Nov 2026)", "Where it is stated"].map((h) => (
+                    {["What", "Official answer (1 Dec 2026)", "Where it is stated"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -477,7 +643,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
             </div>
           </div>
           <p className={styles.bodyText} style={muted}>
-            Last checked: 2026-11-23. Sources:{" "}
+            Last checked: 2026-12-01. Sources:{" "}
             <a href={OFFICIAL.tickets} target="_blank" rel="noopener">tickets page</a>,{" "}
             <a href={OFFICIAL.faqTickets} target="_blank" rel="noopener">tickets FAQ</a>,{" "}
             <a href={OFFICIAL.openingTimes} target="_blank" rel="noopener">opening times</a> and{" "}
@@ -495,7 +661,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
           <span className={styles.sectionLabel}>Release dates</span>
           <h2 className={styles.sectionTitle}>When do Harry Potter Studio Tour Tokyo tickets go on sale?</h2>
           <p className={styles.bodyText}>
-            On 23 November 2026 the official site was selling visits up to 31 March 2027. It does not publish a
+            On 1 December 2026 the official site was selling visits up to 31 March 2027. It does not publish a
             fixed rule — no set number of months ahead and no release time — so dates after March 2027 go on sale
             when the studio tour announces them on its official X, Instagram, Facebook and TikTok accounts, and to
             its newsletter subscribers.
@@ -506,25 +672,16 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
             sale for visits up to 11 January 2027 and Evening High Tea up to 10 January 2027. Source:{" "}
             <a href={OFFICIAL.openingTimes} target="_blank" rel="noopener">opening times</a> and{" "}
             <a href={OFFICIAL.tickets} target="_blank" rel="noopener">tickets</a> on wbstudiotour.jp, last checked
-            2026-11-23.
+            2026-12-01.
           </p>
         </section>
-
-        {/* Same-day block sits high: the ticket itself is in Klook's 2% band, so the
-            6.5% hotel and tour rows, the 5% subway pass and the 20% eSIM carry the page. */}
-        <KlookTripPrep
-          label="Same day, same booking"
-          heading="What should you book for the rest of the studio tour day?"
-          intro="Three to four hours in Nerima leaves the rest of the day open, and the Shinjuku route there is a single subway ride. These book on the same Klook account as the ticket."
-          items={warnerBrosStudioTourSameDayPrep}
-        />
 
         <EsimCtaTop />
 
         {/* Price table with revision dates */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How much are Harry Potter Studio Tour Tokyo tickets in 2026?</h2>
+          <h2 className={styles.sectionTitle}>How much is the Harry Potter Studio Tour Tokyo?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Standard entry is ¥6,600–¥7,300 for an adult, depending on the date, for admissions from 1 July
             2026. Before that, from 1 April 2025 to 30 June 2026, it was a flat ¥7,000.
@@ -638,9 +795,11 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
         {/* When it sells out */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Availability</span>
-          <h2 className={styles.sectionTitle}>What if Harry Potter Studio Tour Tokyo tickets are sold out?</h2>
+          <h2 className={styles.sectionTitle}>When do Harry Potter Tokyo tickets sell out?</h2>
           <p className={styles.bodyText}>
-            Check the other entry times on the same date first, then the authorised distributors — Klook sells the
+            The official site does not name the days that sell out first; it says only that your preferred date
+            and time may sell out, and on 1 December 2026 the only &quot;no tickets currently available&quot; notices on its
+            tickets page were for the December Dinner at Hogwarts events. If your slot is gone, check the other entry times on the same date first, then the authorised distributors — Klook sells the
             same date- and time-specified admission, and its Premium Pass and tour listings are compared in the next
             section. The on-site ticket office sells only slots that have not sold out, so arriving without a booking
             is a fallback, not a plan; for the December Dinner at Hogwarts events the official site says more tickets
@@ -698,11 +857,13 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
         {/* Transport and hotel packages */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Packages</span>
-          <h2 className={styles.sectionTitle}>Which Warner Brothers Studios Tokyo packages include transportation?</h2>
+          <h2 className={styles.sectionTitle}>Which Warner Bros. Studio Tour Tokyo packages include transportation?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The official ticket includes no transport. On Klook, the Have Fun in Tokyo Premium Pass is a
             listing that lets you take the studio tour and a 24-hour Tokyo Subway Ticket together; otherwise, book the
             ticket and the subway pass as two items on one account. Hotels near the studio are sold as rooms only.
+            From Haneda, the Airport Limousine Bus stops at the studio entrance (from 1 March 2026), booked
+            separately; no Klook listing bundling the ticket with a bus transfer was found on 1 December 2026.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -812,7 +973,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
             ))}
           </div>
           <p className={styles.bodyText} style={muted}>
-            The official site, checked 2026-11-23, sells visits up to 31 March 2027 and gives no fixed release day
+            The official site, checked 2026-12-01, sells visits up to 31 March 2027 and gives no fixed release day
             for later dates, nor which days sell out first — only that preferred dates and times may sell out. Check
             the calendar for your dates as soon as they are fixed.
           </p>
@@ -898,7 +1059,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
         {/* At the door */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>On the day</span>
-          <h2 className={styles.sectionTitle}>Can you buy Warner Bros Studio Tour Tokyo tickets at the door?</h2>
+          <h2 className={styles.sectionTitle}>Can you buy tickets at the door?</h2>
           <p className={styles.bodyText}>
             Only for slots that have not sold out. The official site says tickets are also sold at the on-site ticket office, but recommends
             pre-booking because your preferred date and time may be sold out. Without a booking you get

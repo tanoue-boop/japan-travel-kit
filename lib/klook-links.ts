@@ -587,6 +587,18 @@ export const warnerBrosStudioTourHotels: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/destination/p50235622-warner-bros-studio-tour-the-making-of-harry-potter/3-hotel/"),
 };
 
+/**
+ * Klook hotel search for Ikebukuro (hotels band), added 1 Dec 2026 (task jtk-20261201-R03).
+ * The en-US destination page was confirmed live through the www.klook.com search index on
+ * 1 Dec 2026. The official location page (wbstudiotour.jp/en/plan-your-visit/location/)
+ * gives the Seibu Ikebukuro Line from Ikebukuro to Toshimaen as a direct 17-minute ride.
+ */
+export const ikebukuroHotels: KlookTour = {
+  title: "Hotels around Ikebukuro",
+  desc: "Klook's hotel search for Ikebukuro, 17 minutes from Toshimaen on the Seibu Ikebukuro Line",
+  url: klookLink("https://www.klook.com/en-US/destination/p50001867-ikebukuro/3-hotel/"),
+};
+
 export const tokyoSubwayTicket: KlookTour = {
   title: "Tokyo Subway Ticket (24 / 48 / 72 hour)",
   desc: "Unlimited rides on all Tokyo Metro and Toei Subway lines, collected on arrival instead of queuing for it",
@@ -8145,6 +8157,12 @@ export const warnerBrosStudioTourSameDayPrep: KlookTripPrepItem[] = [
     ctaLabel: "Check Shinjuku hotels on Klook →",
     url: tokyoStayAreas[0].url,
     why: "The Toei Oedo Line runs direct from Shinjuku to Toshimaen in 20 minutes, so a Shinjuku base makes the studio tour a single ride there and back.",
+  },
+  {
+    label: ikebukuroHotels.title,
+    ctaLabel: "Check Ikebukuro hotels on Klook →",
+    url: ikebukuroHotels.url,
+    why: "The Seibu Ikebukuro Line runs direct from Ikebukuro to Toshimaen in 17 minutes, the shortest official journey time to the studio tour.",
   },
   {
     label: shinjukuNightFoodWalkingTour.title,
