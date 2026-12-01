@@ -17,6 +17,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * teamLab Botanical Garden Osaka — written 28 Oct 2026 for the exact phrase
@@ -207,6 +208,7 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
           rel="canonical"
           href="https://www.japan-travel-kit.com/guides/attractions/teamlab-botanical-garden-osaka-tickets"
         />
+        {hreflangLinks("/guides/attractions/teamlab-botanical-garden-osaka-tickets")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta

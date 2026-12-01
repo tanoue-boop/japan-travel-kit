@@ -74,6 +74,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/shibuya-sky-tickets",
       "/zh-tw/guides/attractions/teamlab-planets-tickets",
       "/zh-tw/guides/attractions/teamlab-borderless-tickets",
+      "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets",
       "/zh-tw/guides/attractions/tokyo-skytree-tickets",
       "/zh-tw/guides/attractions/umeda-sky-building-tickets",
       "/zh-tw/guides/attractions/osaka-castle-tickets",
@@ -138,6 +139,8 @@ const BLURBS: Record<string, string> = {
     "富士急樂園門票：免費入園，一日券成人依日期 ¥6,000–7,900、國高中生 ¥5,500–7,400、國小學生 ¥4,400–5,100，大型雲霄飛車每次 ¥2,000，搭 4 項以上買一日券較划算。另有新宿出發含來回巴士的 Super Toku-Q Pack（成人 ¥11,100）、優先券與 12 月的營業時間。",
   "/zh-tw/guides/attractions/osaka-attractions-pass":
     "大阪周遊卡（Osaka Amazing Pass）：1 日 ¥3,500、2 日 ¥5,000，所有年齡同價，大阪地鐵、市營巴士與市區內的阪急、阪神、京阪、近鐵、南海無限搭乘，官方名單上 41 處景點各免費入場一次。當天門票合計超過 ¥2,680 才划算，官方 1 日行程原價 ¥7,520、2 日行程 ¥13,640；不含環球影城、海遊館與 JR，以及伊丹機場版與關西機場 28 小時版。",
+  "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets":
+    "teamLab 長居植物園（teamLab Botanical Garden Osaka）門票：成人 ¥1,800、6～15 歲 ¥500、身心障礙者優惠 ¥900、學齡前兒童免費，浮動票價，現場購票成人加 ¥200。2026 年 11 月 9 日至 2027 年 1 月 31 日 18:00–21:30（最後入場 20:30），12 月 14 日、1 月 18 日與 2 月 1～8 日休園；下雨照常開放，官網門票可改期 3 次，以及與 teamLab Planets、無界的比較。",
   "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets":
     "大阪海遊館門票：成人依日期 ¥2,700–3,200、國小與國中學生 ¥1,400–1,650、3 歲以上 ¥700–800，電子票約 30 天前開賣並指定入場時段。再入館已於 2026 年 6 月 15 日停止，大阪周遊卡不適用，以及聖瑪麗亞號、天保山大摩天輪與 Captain Line 渡輪。",
   "/zh-tw/guides/attractions/osaka-castle-tickets":

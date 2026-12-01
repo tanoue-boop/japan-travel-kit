@@ -141,6 +141,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/tokyo-skytree-tickets",
           "/zh-tw/guides/attractions/teamlab-planets-tickets",
           "/zh-tw/guides/attractions/teamlab-borderless-tickets",
+          "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets",
           "/zh-tw/guides/attractions/dotonbori-river-cruise",
           "/zh-tw/guides/attractions/umeda-sky-building-tickets",
           "/zh-tw/guides/attractions/osaka-castle-tickets",
@@ -223,6 +224,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "天守閣成人 ¥1,200，9:00–18:00 開放、最後入場 17:30。城內另有御座船等 4 項收費設施，5 項合計 ¥5,200，持大阪周遊卡全部免費。",
       "/zh-tw/guides/attractions/osaka-attractions-pass":
         "1 日 ¥3,500、2 日 ¥5,000，市區鐵路與巴士無限搭乘，約 40 處景點各免費入場一次。當天門票合計超過 ¥2,680 才划算，不含環球影城與海遊館，附 1 日與 2 日行程。",
+      "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets":
+        "成人 ¥1,800、6～15 歲 ¥500（浮動票價，現場加 ¥200），2027 年 1 月 31 日前 18:00–21:30、最後入場 20:30。2027 年 2 月 1～8 日休園，下雨照常開放，從御堂筋線長居站步行 10 分鐘。",
       "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets":
         "成人依日期 ¥2,700–3,200，電子票約 30 天前開賣、指定入場時段。再入館已於 2026 年 6 月停止，大阪周遊卡不適用，以及天保山的摩天輪與聖瑪麗亞號。",
       "/zh-tw/guides/attractions/fuji-q-highland-tickets":
@@ -321,6 +324,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/tokyo-skytree-tickets",
           "/zh-cn/guides/attractions/teamlab-planets-tickets",
           "/zh-cn/guides/attractions/teamlab-borderless-tickets",
+          "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets",
           "/zh-cn/guides/attractions/dotonbori-river-cruise",
           "/zh-cn/guides/attractions/umeda-sky-building-tickets",
           "/zh-cn/guides/attractions/osaka-castle-tickets",
@@ -403,6 +407,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "天守阁成人 ¥1,200，9:00–18:00 开放，最后入场 17:30。城内还有御座船等 4 项收费设施，5 项合计 ¥5,200，持大阪周游卡全部免费。",
       "/zh-cn/guides/attractions/osaka-attractions-pass":
         "1 日 ¥3,500、2 日 ¥5,000，市内铁路与巴士无限次乘坐，约 40 处景点各免费入场一次。当天门票合计超过 ¥2,680 才划算，不含环球影城与海游馆，附 1 日与 2 日行程。",
+      "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets":
+        "成人 ¥1,800、6～15 岁 ¥500（浮动票价，现场加 ¥200），2027 年 1 月 31 日前 18:00–21:30、最晚入场时间 20:30。2027 年 2 月 1～8 日闭园，下雨照常开放，从御堂筋线长居站步行 10 分钟。",
       "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets":
         "成人按日期 ¥2,700–3,200，电子票约 30 天前开售、指定入场时段。再入馆已于 2026 年 6 月停止，大阪周游卡不适用，以及天保山的摩天轮与圣玛丽亚号。",
       "/zh-cn/guides/attractions/fuji-q-highland-tickets":
@@ -508,6 +514,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-skytree-tickets",
           "/ko/guides/attractions/teamlab-planets-tickets",
           "/ko/guides/attractions/teamlab-borderless-tickets",
+          "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets",
           "/ko/guides/attractions/teamlab-tokyo-tickets",
           "/ko/guides/attractions/dotonbori-river-cruise",
           "/ko/guides/attractions/tokyo-go-kart",
@@ -594,6 +601,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "천수각 입장료는 성인 ¥1,200, 9:00~18:00 운영하고 입장 마감은 17:30입니다. 고자부네 놀잇배 등 성 안의 유료 시설 5곳은 합계 ¥5,200이고, 오사카 주유패스로는 모두 무료입니다.",
       "/ko/guides/attractions/osaka-attractions-pass":
         "1일권 ¥3,500, 2일권 ¥5,000이며 시내 전철과 버스를 무제한으로 타고 약 40곳에 한 번씩 무료로 입장할 수 있습니다. 하루 입장료 합계가 ¥2,680을 넘으면 이득이고 USJ와 가이유칸은 포함되지 않습니다.",
+      "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets":
+        "나가이 식물원의 야간 전시로 성인 ¥1,800, 6~15세 ¥500(날짜별 변동, 현장 +¥200)입니다. 2027년 1월 31일까지 18:00~21:30, 입장 마감 20:30이고 2027년 2월 1~8일은 휴원하며, 미도스지선 나가이역에서 걸어서 10분입니다.",
       "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo":
         "바스타 신주쿠 고속버스는 ¥2,200·약 1시간 45분, 후지카이유 특급은 ¥4,200·1시간 53분입니다. 시간대별 하루 일정, 추레이토 파고다와 오이시 공원 등 5곳, 겨울 일몰 시간도 정리했습니다.",
       "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets":
@@ -671,6 +680,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/tokyo-skytree-tickets",
           "/th/guides/attractions/teamlab-planets-tickets",
           "/th/guides/attractions/teamlab-borderless-tickets",
+          "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets",
           "/th/guides/attractions/dotonbori-river-cruise",
           "/th/guides/attractions/tokyo-go-kart",
           "/th/guides/attractions/umeda-sky-building-tickets",
@@ -754,6 +764,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "หอหลักผู้ใหญ่ ¥1,200 เปิด 9:00–18:00 น. เข้าได้ถึง 17:30 น. ในเขตปราสาทมีจุดเสียเงินรวม 5 แห่ง รวม ¥5,200 และเข้าฟรีทั้งหมดด้วย Osaka Amazing Pass",
       "/th/guides/attractions/osaka-attractions-pass":
         "1 วัน ¥3,500 และ 2 วัน ¥5,000 นั่งรถไฟและรถบัสในเมืองได้ไม่จำกัดเที่ยว เข้าชมฟรีราว 40 แห่ง แห่งละครั้ง คุ้มเมื่อค่าเข้าชมในวันนั้นเกิน ¥2,680 ใช้กับ USJ และไคยูคังไม่ได้ พร้อมแผนเที่ยว 1 วันและ 2 วัน",
+      "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets":
+        "ผู้ใหญ่ ¥1,800 อายุ 6–15 ปี ¥500 (ราคาตามวัน ซื้อหน้างาน +¥200) เปิด 18:00–21:30 น. ถึง 31 ม.ค. 2027 เข้าได้ถึง 20:30 น. ปิด 1–8 ก.พ. 2027 เปิดแม้ฝนตก เดิน 10 นาทีจากสถานีนากาอิ สาย Midosuji",
       "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo":
         "รถบัสจาก Busta Shinjuku ¥2,200 ประมาณ 1 ชม. 45 นาที รถไฟฟูจิไคยู ¥4,200 ใช้เวลา 1 ชม. 53 นาที พร้อมแผนเที่ยวตามเวลา 5 จุดเด่นอย่างเจดีย์ชูเรโตะและสวนโออิชิ และเวลาพระอาทิตย์ตกในฤดูหนาว",
       "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets":

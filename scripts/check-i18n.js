@@ -319,6 +319,14 @@ const SEARCH_TERMS = {
     ko: "가와구치코 당일치기",
     th: "คาวากุจิโกะ เช้าเย็นกลับ",
   },
+  // Added 2026-12-01 (TR01): the garden's name as Korean, Taiwan / Hong Kong and Simplified
+  // results write it (Thai results keep the Latin name).
+  "/guides/attractions/teamlab-botanical-garden-osaka-tickets": {
+    "zh-tw": "teamLab 長居植物園",
+    "zh-cn": "teamLab 长居植物园",
+    ko: "팀랩 보태니컬 가든 오사카",
+    th: "teamLab Botanical Garden Osaka",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

@@ -817,6 +817,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ",
     thLabel: "เที่ยวคาวากุจิโกะเช้าเย็นกลับ",
   },
+  // Added 2026-12-01 (task jtk-20261201-TR01): teamLab Botanical Garden Osaka (Klook sale in
+  // November; winter hours 18:00–21:30 to 31 Jan 2027). Titles lead with the name each market's
+  // results use: 팀랩 보태니컬 가든 오사카 (osaka-info.jp/ko, waug, interpark), teamLab 長居植物園
+  // (bring-you.info, funliday), teamLab 长居植物园 (bring-you.info/zh-hans) and the Latin
+  // "teamLab Botanical Garden Osaka" (Thai results list the English name only).
+  {
+    en: "/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+    zhTw: "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+    zhTitle: "teamLab 長居植物園門票 ¥1,800：冬季營業時間",
+    zhLabel: "teamLab 長居植物園門票",
+    zhCn: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+    zhCnTitle: "teamLab 长居植物园门票 ¥1,800：冬季开放时间",
+    zhCnLabel: "teamLab 长居植物园门票",
+    ko: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+    koTitle: "팀랩 보태니컬 가든 오사카 입장료 ¥1,800, 시간",
+    koLabel: "팀랩 보태니컬 가든 오사카",
+    th: "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+    thTitle: "ตั๋ว teamLab Botanical Garden Osaka",
+    thLabel: "ตั๋ว teamLab Botanical Garden Osaka",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",
