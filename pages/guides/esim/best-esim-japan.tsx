@@ -1629,7 +1629,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             </Link>{" "}
             and{" "}
             <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>
-              Japan eSIM on Android →
+              Japan eSIM for Android →
             </Link>
           </p>
         </section>
@@ -1822,7 +1822,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <li>
               <span className={styles.proIcon}>▸</span>
               <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                On Android
+                Japan eSIM for Android
               </Link>{" "}
               — the EID check, and the menu to open on Samsung, Pixel, Xperia and OnePlus.
             </li>

@@ -933,7 +933,7 @@ export default function JapanSimCardForStudentsPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best eSIM for Japan on Android (2026): Picks and Setup</p>
+                <p className={styles.relatedTitle}>Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

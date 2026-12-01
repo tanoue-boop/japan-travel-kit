@@ -837,7 +837,11 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             those markets may therefore have no eSIM hardware whatever its generation — check the
             model number against Apple&apos;s list before you buy a plan (Apple support, checked{" "}
             {BANDS_CHECKED}). For Android, the equivalent trap is regional variants, so
-            check your exact model number on the manufacturer&apos;s compatibility page.
+            check your exact model number on the manufacturer&apos;s compatibility page. The Pixel and
+            Galaxy menus, and the data-roaming and APN checks, are in{" "}
+            <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan eSIM for Android
+            </Link>.
           </p>
         </section>
 

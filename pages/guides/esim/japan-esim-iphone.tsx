@@ -520,9 +520,9 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               how to get an eSIM for Japan
             </Link>
-            , and on a Pixel or Galaxy the{" "}
+            , and on a Pixel or Galaxy see{" "}
             <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Japan eSIM on Android guide
+              Japan eSIM for Android
             </Link>.
           </p>
           <div className={styles.tableWrap}>

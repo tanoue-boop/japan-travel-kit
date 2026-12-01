@@ -754,7 +754,7 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
               eSIM Go Japan Review 2026: Prices, Networks and Tethering
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
-              Best eSIM for Japan on Android (2026): Picks and Setup
+              Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-business">
               Best eSIM for Japan for Business Travel (2026)

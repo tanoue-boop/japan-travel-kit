@@ -415,7 +415,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             The iPhone screens one by one are in{" "}
             <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>the Japan eSIM on iPhone setup guide</Link>;
             Galaxy and Pixel menus are in{" "}
-            <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>the Japan eSIM on Android guide</Link>.
+            <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan eSIM for Android</Link>.
           </p>
         </section>
 
@@ -562,7 +562,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             </Link>
             . The Galaxy and Pixel menus, and which Android phones take an eSIM, are in{" "}
             <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Japan eSIM on Android: Galaxy and Pixel steps
+              Japan eSIM for Android: Galaxy and Pixel steps
             </Link>
             . A cellular iPad or Android tablet follows the same flow; its screens are below.
           </p>

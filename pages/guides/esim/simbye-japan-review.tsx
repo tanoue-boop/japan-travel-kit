@@ -449,6 +449,10 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             <Link href="/guides/esim/does-esim-work-in-japan" className={tools.inlineLink}>
               the compatibility checks
             </Link>
+            ; the Pixel and Galaxy screens, and what to check if the line will not connect, are in{" "}
+            <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>
+              Japan eSIM for Android
+            </Link>
             .
           </p>
         </section>

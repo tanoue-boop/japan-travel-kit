@@ -2,143 +2,206 @@ import Head from "next/head";
 import Link from "next/link";
 import EsimPageAnswer from "../../../components/EsimPageAnswer";
 import EsimDaysTable from "../../../components/EsimDaysTable";
+import KlookLink from "../../../components/KlookLink";
+import SimbyeOffer from "../../../components/SimbyeOffer";
 import styles from "../../../styles/BestEsimJapan.module.css";
-import EsimAnswerTable from "../../../components/EsimAnswerTable";
 import EsimRelatedCard from "../../../components/EsimRelatedCard";
 import {
-  cheapestPlan,
   formatUsd,
   plansFor,
-  priceAtLeastLabel,
-  priceFrom,
   pricesCheckedLabel,
   type EsimPlan,
   type EsimProviderId,
 } from "../../../lib/esim-prices";
-import { esimLink, esimSpec, SPECS_CHECKED_AT } from "../../../lib/esim-specs";
+import { klookEsim } from "../../../lib/klook-links";
+import { SIMBYE_JAPAN_DISCOUNT_URL } from "../../../lib/simbye";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
-import { EsimCtaTop } from "../../../components/EsimCta";
 
-// Written 28 Oct 2026 for the "japan esim android" searches, which until now landed on
-// the iPhone guide or on the generic setup walkthrough. The counterpart page is
-// japan-esim-iphone; the shared install steps stay in how-to-set-up-esim-japan.
+// Written 28 Oct 2026 for the "japan esim android" searches; re-cut 1 Dec 2026 (R06) around
+// what the top results answer: the Pixel and Galaxy menus, and what to check when the line
+// will not connect (data roaming, data SIM, APN, restart).
 //
-// Two sources, two dates. USD prices come from data/esim-prices.json, refreshed daily
-// from each provider's own site (`pricesCheckedAt`). The tethering and phone-number
-// clauses come from lib/esim-specs.ts, read off the providers' own pages on
-// SPECS_CHECKED_AT. The Settings paths below are the menu labels Samsung, Google and
-// Sony use; the EID check is what decides compatibility on any handset, which is why the
-// model list is presented as a shortcut rather than as an authority.
+// Sources, all read 1 Dec 2026 (SETUP_CHECKED):
+//   Google  "How to use dual SIMs on your Google Pixel phone" (answer/9449293) — menu labels,
+//           Pixel 3a and later dual SIM, Pixel 7 and later two eSIMs, Pixel 3a bought in Japan
+//   Samsung UK "How to use an eSIM with your Galaxy phone" — Connections > SIM card manager >
+//           Add mobile plan > Add using QR code / activation code
+//   Klook FAQ 14411 (after arrival: Use eSIM, Mobile data, Roaming on) and 14428 (APN by plan)
+//   Airalo help (Android install, Samsung data SIM, APN automatic / "globalapn", validity)
+//   Holafly FAQ (roaming on at no extra charge, Samsung paths, Pixel APN "Global", validity)
+//   Simbye FAQ (roaming on for the travel eSIM only, validity, install 1–2 days before)
+//   breezesim.com home (eSIM Go's consumer brand: plan starts on first connection abroad)
+// Prices come from data/esim-prices.json, refreshed daily from each provider's own site.
+const SETUP_CHECKED = "2026-12-01";
 const pricesCheckedAt = pricesCheckedLabel();
 
-const dataLabel = (p: EsimPlan | null) => (p ? (p.unlimited ? "Unlimited" : `${p.gb} GB`) : "—");
-const priceLabel = (p: EsimPlan | null) => (p ? formatUsd(p.priceUsd) : "—");
+const ROUTE = "/guides/esim/japan-esim-android";
 
-const ENTRY = cheapestPlan("esimgo");
+/** The cheapest plan covering 7 days or more with 10 GB or more (fixed data). */
+const week10 = (id: EsimProviderId): EsimPlan | null =>
+  plansFor(id).find((p) => !p.unlimited && p.days >= 7 && (p.gb ?? 0) >= 10) ?? null;
+/** The cheapest unlimited plan covering 7 days or more. */
+const week7Unlimited = (id: EsimProviderId): EsimPlan | null =>
+  plansFor(id).find((p) => p.unlimited && p.days >= 7) ?? null;
 
-/** The cheapest plan a provider sells that covers a seven-day trip with 5 GB or more. */
-const weekPlan = (id: EsimProviderId): EsimPlan | null =>
-  plansFor(id).find((p) => p.days >= 7 && (p.unlimited || (p.gb ?? 0) >= 5)) ?? null;
+const SIMBYE_10 = week10("simbye");
+const ESIMGO_10 = week10("esimgo");
+const AIRALO_10 = week10("airalo");
+const HOLAFLY_7 = week7Unlimited("holafly");
 
-// Title changed 10 Nov 2026: it opened with the same four words as best-esim-japan
-// ("Best eSIM for Japan"), and the page had no Google impressions while the redirected
-// /guides/esim/japan-esim-android-tablet still did — so it now leads with "Japan eSIM
-// for Android" and names tablets, which this page covers.
-const TITLE = "Japan eSIM for Android & Tablets (2026): Setup and Picks";
+const planPrice = (p: EsimPlan | null) => (p ? `${formatUsd(p.priceUsd)} (${p.name})` : "—");
+const simbyeShort = SIMBYE_10 ? `${formatUsd(SIMBYE_10.priceUsd)}` : "—";
+
+// 53 characters; " | Japan Travel Kit" would take it past 60, so the brand is left off.
+const TITLE = "Japan eSIM on Android (2026): Setup on Pixel & Galaxy";
 const DESCRIPTION =
-  `Pixel 3 and Galaxy S20 and later take an eSIM. The cheapest Japan plan is ` +
-  `${priceLabel(ENTRY)} for ${ENTRY?.name} on eSIM Go, plus where to tap on Pixel and Samsung.`;
+  `Japan eSIM on Android: add it under Network & internet > SIMs (Pixel) or SIM card manager (Galaxy), ` +
+  `turn on roaming for it. 10 GB for a week from ${simbyeShort}.`;
 
-const phoneModels = [
-  { model: "Google Pixel 3 and later", esim: "Yes", note: "Settings → Network & internet → SIMs" },
-  { model: "Samsung Galaxy S20 and later", esim: "Yes", note: "Settings → Connections → SIM Manager" },
-  { model: "Sony Xperia 10 III and later", esim: "Yes", note: "Settings → Network & internet → SIMs" },
-  { model: "OnePlus 12 and later", esim: "Yes", note: "Settings → Mobile network" },
-  { model: "Motorola Razr series", esim: "Yes", note: "Settings → Network & internet → SIMs" },
-  { model: "Anything older, or a budget model", esim: "Check the EID", note: "No EID row under About phone means no eSIM hardware" },
-];
-
-const tabletModels = [
-  { model: "Samsung Galaxy Tab S9 / S9+ / S9 Ultra", esim: "Yes" },
-  { model: "Samsung Galaxy Tab S8 / S8+ / S8 Ultra", esim: "Yes" },
-  { model: "Samsung Galaxy Tab S7 FE (5G version)", esim: "Yes" },
-  { model: "Google Pixel Tablet", esim: "Yes" },
-  { model: "Lenovo Tab P12 Pro", esim: "Yes" },
-  { model: "Galaxy Tab S6 and earlier", esim: "No" },
-  { model: "Any Wi-Fi-only tablet", esim: "No — there is no modem to carry a plan" },
-];
-
-const samsungSteps = [
+/** Install steps: what to do × where it is on a Pixel × where it is on a Galaxy. */
+const installRows: { step: string; pixel: string; galaxy: string }[] = [
   {
-    title: "Settings → Connections → SIM Manager",
-    desc: "On Galaxy phones the eSIM controls live under Connections rather than under a Network menu. The exact wording shifts a little between One UI versions, but SIM Manager is the screen you want.",
+    step: "1. Add the eSIM (at home, on Wi-Fi)",
+    pixel: "Settings → Network & internet → SIMs → Add SIM → set up an eSIM",
+    galaxy: "Settings → Connections → SIM card manager (SIM manager) → Add mobile plan / Add eSIM",
   },
   {
-    title: "Tap \"Add mobile plan\" → \"Add eSIM\"",
-    desc: "Samsung offers to scan a QR code or, on some carriers, to search for a plan. Scan the code your provider emailed you — hold the phone up to the code displayed on a laptop or a printout.",
+    step: "2. Scan the QR code (or type the code)",
+    pixel: "Scan the code from the provider's email; there is a manual-code option on the same screen",
+    galaxy: "Add using QR code, or Add using activation code",
   },
   {
-    title: "Name the profile \"Japan\" and leave it off",
-    desc: "Naming it makes the SIM Manager screen readable once you have two lines. Leave the new line switched off until you land so the plan is not spending days you are not in Japan for.",
+    step: "3. In Japan: turn the eSIM line on",
+    pixel: "Network & internet → SIMs → tap the eSIM → Use SIM",
+    galaxy: "Connections → SIM card manager → switch the eSIM on",
   },
   {
-    title: "On arrival: turn it on, set it as the data SIM",
-    desc: "Back in SIM Manager, switch the Japan line on, then set Preferred SIM for mobile data to it. Leave your home line on for calls and texts, with its data roaming off.",
+    step: "4. Make it the mobile-data SIM",
+    pixel: "Network & internet → SIMs → Mobile data → choose the eSIM",
+    galaxy: "Connections → SIM card manager → Mobile data → choose the eSIM",
+  },
+  {
+    step: "5. Turn on data roaming for the eSIM only",
+    pixel: "Network & internet → SIMs → tap the eSIM → Roaming",
+    galaxy: "Connections → Mobile networks → Data roaming",
+  },
+  {
+    step: "6. Only if there is still no data: APN",
+    pixel: "Network & internet → SIMs → tap the eSIM → Access Point Names",
+    galaxy: "Connections → Mobile networks → Access Point Names",
   },
 ];
 
-const pixelSteps = [
+/** "Not working" checks, in the order the providers' own help pages give them. */
+const fixRows: { check: string; what: string; source: string }[] = [
   {
-    title: "Settings → Network & internet → SIMs",
-    desc: "Pixel phones and the Pixel Tablet keep everything on one SIMs screen. If you have only ever used one SIM, this screen shows your home carrier and little else.",
+    check: "Data roaming is on for the eSIM",
+    what: "The most common cause. Klook, Holafly and Simbye all say to switch roaming on for the travel eSIM; Holafly says this adds no charge. Leave roaming off on your home SIM.",
+    source: "Klook, Holafly, Simbye",
   },
   {
-    title: "Tap \"+\" or \"Download a SIM instead?\"",
-    desc: "Google's wording varies by Android version: on recent Pixels it is a plus button at the top of the SIMs screen, on older ones a \"Download a SIM instead?\" link under the carrier.",
+    check: "The eSIM is the mobile-data SIM",
+    what: "Two lines installed does not tell the phone which one carries data. Set Mobile data to the eSIM; Airalo calls this the only setting its eSIM needs.",
+    source: "Google, Airalo, Holafly",
   },
   {
-    title: "Scan the QR code and wait",
-    desc: "Point the camera at the code. The profile downloads and installs in a minute or two; the phone will ask you to confirm the plan details before it finishes.",
+    check: "The eSIM line is switched on",
+    what: "Use SIM (Pixel) or the eSIM toggle in SIM card manager (Galaxy). Klook's Android steps: Use eSIM on, Mobile data on, Roaming on.",
+    source: "Google, Klook",
   },
   {
-    title: "On arrival: Settings → SIMs → turn it on",
-    desc: "Switch the Japan profile on and set it as the SIM for mobile data. Signal bars normally appear within a few seconds of enabling it.",
+    check: "APN matches the plan",
+    what: "Simbye and Airalo set it automatically (Airalo's fallback: globalapn). Holafly: Global. Klook: plus.4g (type default,ia) on per-day SoftBank plans, vmobile.jp on total-data IIJ/docomo plans.",
+    source: "Each provider's help page",
+  },
+  {
+    check: "Airplane mode 10–30 seconds, or restart",
+    what: "Forces the phone to register on a Japanese network again. Klook says 10 seconds, Simbye 30.",
+    source: "Klook, Simbye, Holafly",
+  },
+  {
+    check: "Pick the network by hand, or reset mobile network settings",
+    what: "Holafly's last steps: turn off Select automatically under Network operators, or reset mobile network settings (Galaxy: General management → Reset).",
+    source: "Holafly",
   },
 ];
+
+type CompareRow = {
+  provider: string;
+  install: string;
+  apn: string;
+  price: string;
+  url: string;
+};
+
+const compareRows: CompareRow[] = [
+  {
+    provider: "Simbye — cheapest 10 GB week",
+    install: "QR code, or paste the whole LPA:1$ code in one field",
+    apn: "Automatic — no APN to type",
+    price: SIMBYE_10?.discountedUsd
+      ? `${planPrice(SIMBYE_10)}; ${formatUsd(SIMBYE_10.discountedUsd)} with the code below`
+      : planPrice(SIMBYE_10),
+    url: "https://simbye.com/pages/faq",
+  },
+  {
+    provider: "Klook eSIM",
+    install: "QR code or in-app activation",
+    apn: "plus.4g (per-day SoftBank) or vmobile.jp (total-data IIJ/docomo) if not set",
+    price: `Check on Klook — the listing shows from US$1.05 before you pick days and data (read ${klookEsim.specsCheckedAt})`,
+    url: "https://www.klook.com/en-US/faq/category-142-question-14428/",
+  },
+  {
+    provider: "eSIM Go (Breeze)",
+    install: "QR code, at home on Wi-Fi",
+    apn: "Not stated on breezesim.com",
+    price: planPrice(ESIMGO_10),
+    url: "https://breezesim.com/",
+  },
+  {
+    provider: "Airalo",
+    install: "QR code or manual code",
+    apn: "Automatic; fallback globalapn",
+    price: planPrice(AIRALO_10),
+    url: "https://www.airalo.com/help/getting-started-with-airalo/",
+  },
+  {
+    provider: "Holafly",
+    install: "QR code",
+    apn: "Global, if the phone does not set one",
+    price: `${planPrice(HOLAFLY_7)} — unlimited only`,
+    url: "https://esim.holafly.com/faq/",
+  },
+];
+
+const linkStyle = { color: "var(--accent)", fontWeight: 600 } as const;
+const smallNote = { fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 } as const;
 
 const faqItems = [
   {
-    q: "Which Android phones work with a Japan eSIM?",
-    a: "As a shortcut: Google Pixel 3 and later, Samsung Galaxy S20 and later, Sony Xperia 10 III and later, OnePlus 12 and later and the Motorola Razr line. The definitive check is on the handset itself — Settings → About phone and look for an EID row. If an EID is listed, the hardware is there whatever the model name; if it is not, no provider can sell you a plan that works and you want a physical SIM card instead.",
+    q: "Which Android phones support eSIM in Japan?",
+    a: "Any carrier-unlocked Android phone with eSIM hardware. Google says a Pixel 3a or later can run one eSIM next to a physical SIM, a Pixel 7 or later can run two eSIMs, and a Pixel 3a bought in Japan cannot have two SIMs; Samsung's eSIM phones start at the Galaxy S20. On any other model, look for an EID under Settings → About phone (Status on a Galaxy).",
   },
   {
-    q: "Which is the best Japan eSIM for Android?",
-    a: `The same one as on an iPhone, because the plan is identical — what differs is where you tap. Simbye has the lowest list price compared here, ${priceAtLeastLabel("simbye", 10)} for 10 GB; eSIM Go is ${priceAtLeastLabel("esimgo", 10)} for 10 GB, or ${priceLabel(ENTRY)} for ${ENTRY?.name}. Airalo costs a little more (from ${priceFrom("airalo")}) and adds live chat and in-app top-up. The one Android-specific point: Airalo's automatic profile install is an iOS feature, so on Android you scan a QR code whichever provider you choose. Prices checked ${pricesCheckedAt}.`,
+    q: "Do I need to turn on data roaming for a Japan eSIM?",
+    a: "Yes, for the eSIM line only. Klook, Holafly and Simbye all tell Android users to switch data roaming on for the travel eSIM after landing, and Holafly says it adds no charge. Keep roaming off on your home SIM so it cannot pick up data by accident.",
+  },
+  {
+    q: "Can I install the eSIM before I fly?",
+    a: "Yes, and the providers recommend it: install at home on Wi-Fi, leave the line off, and switch it on in Japan. Simbye, Holafly and Breeze (eSIM Go) say the plan starts on the first connection in Japan, not at install; Airalo says the same for most plans and shows the exception under Package details → Activation Policy.",
   },
   {
     q: "Where do I add an eSIM on a Samsung Galaxy?",
-    a: "Settings → Connections → SIM Manager → Add mobile plan, then Add eSIM and scan your QR code. Samsung is the odd one out here: most Android phones put eSIM under a Network & internet menu, while One UI keeps it under Connections. Everything after the scan is the same — name the profile, leave it switched off until you land, then set it as the preferred SIM for mobile data.",
+    a: "Settings → Connections → SIM card manager (SIM manager on some versions) → Add mobile plan or Add eSIM, then Add using QR code. In Japan, set Mobile data to the eSIM in the same screen and turn on Data roaming under Connections → Mobile networks.",
   },
   {
-    q: "Can I use a Japan eSIM and keep my home SIM on Android?",
-    a: "Yes, and that is the normal setup. Your physical home SIM stays in its tray for calls and texts while the Japan eSIM carries the data. Under Settings → Network & internet → SIMs, set the Japan profile as the preferred SIM for mobile data and turn data roaming off on the home line so it cannot connect by accident and bill you.",
-  },
-  {
-    q: "Can I tether or share a hotspot from an Android eSIM?",
-    a: `Yes, on all four providers, but the allowances differ and that is where to look rather than at the headline price. ${esimSpec("esimgo").tethering}. ${esimSpec("holafly").tethering}. Sakura Mobile sets a hotspot allowance by plan length. Airalo's help centre says the personal hotspot works where your device and the network allow it. Clauses read ${SPECS_CHECKED_AT}.`,
-  },
-  {
-    q: "I have signal but no data — what's wrong?",
-    a: "Almost always the data line rather than the eSIM. Go to Settings → Network & internet → SIMs, select the Japan profile and check it is the preferred SIM for mobile data with mobile data switched on. If that is right and there is still nothing, the APN is next: Airalo, eSIM Go and Holafly all configure it automatically, but Sakura Mobile needs 'plus.4g' entered by hand. Restarting the phone clears most remaining provisioning errors.",
-  },
-  {
-    q: "Does an Android eSIM give me a Japanese phone number?",
-    a: `No, and this has nothing to do with Android. ${esimSpec("esimgo").phoneNumber} The same applies to Airalo and Holafly: every Japan travel eSIM is data only. If you need a Japanese number, Sakura Mobile's separate Voice + Data eSIM is the only route among the four providers here.`,
+    q: "Why is my Japan eSIM not working on Android?",
+    a: "Check four things in order: data roaming on for the eSIM, the eSIM set as the mobile-data SIM, the eSIM line switched on, and the APN (Airalo globalapn, Holafly Global, Klook plus.4g or vmobile.jp by plan; Simbye needs none). Then turn airplane mode on for 10–30 seconds or restart the phone.",
   },
 ];
 
-export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/esim/japan-esim-android") } });
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
 export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -147,9 +210,9 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/japan-esim-android" />
+        <link rel="canonical" href={`https://www.japan-travel-kit.com${ROUTE}`} />
         <meta property="og:title" content={TITLE} />
-        <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/japan-esim-android" />
+        <meta property="og:url" content={`https://www.japan-travel-kit.com${ROUTE}`} />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Japan Travel Kit" />
@@ -174,7 +237,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
-              route: "/guides/esim/japan-esim-android",
+              route: ROUTE,
               headline: TITLE,
               description: DESCRIPTION,
               updated,
@@ -191,7 +254,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Japan eSIM on Android", item: "https://www.japan-travel-kit.com/guides/esim/japan-esim-android" },
+                { "@type": "ListItem", position: 4, name: "Japan eSIM on Android", item: `https://www.japan-travel-kit.com${ROUTE}` },
               ],
             }),
           }}
@@ -222,14 +285,15 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Japan eSIM for Android Phones and Tablets (2026): <br />Picks and Setup
+            eSIM Japan Android Setup (2026): Pixel &amp; Galaxy Steps and Fixes
           </h1>
           <p className={styles.heroSubtitle}>
-            Which Japan eSIM to buy for an Android phone or tablet, whether your handset can take it,
-            and the exact menu to open on Samsung, Pixel and Xperia.
+            Where to add a Japan eSIM on a Pixel or a Galaxy, the switches to flip after landing,
+            and what to check when it shows signal but no data — from Google, Samsung and the
+            eSIM companies&apos; own help pages.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, `From ${priceLabel(ENTRY)}`, "Per-make menu paths"].map((t) => (
+            {[`Updated ${updated.label}`, "Pixel & Galaxy menus", "Not-working checklist"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -249,273 +313,225 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           </p>
         </div>
 
-        <EsimPageAnswer route="/guides/esim/japan-esim-android" />
+        <p className={styles.bodyText}>
+          <strong>
+            A Japan eSIM works on any carrier-unlocked Android phone with eSIM hardware — Google
+            lists the Pixel 3a and later, Samsung the Galaxy S20 and later — and you add it under
+            Settings → Network &amp; internet → SIMs on a Pixel or Settings → Connections → SIM card
+            manager on a Galaxy.
+          </strong>{" "}
+          The cheapest plan with 10 GB for a 7-day trip is Simbye&apos;s{" "}
+          {SIMBYE_10 ? `${SIMBYE_10.name} at ${formatUsd(SIMBYE_10.priceUsd)}` : "10 GB plan"}, against
+          eSIM Go&apos;s {ESIMGO_10 ? `${ESIMGO_10.name} at ${formatUsd(ESIMGO_10.priceUsd)}` : "—"} and
+          Airalo&apos;s {AIRALO_10 ? `${AIRALO_10.name} at ${formatUsd(AIRALO_10.priceUsd)}` : "—"}, prices
+          checked {pricesCheckedAt}. After landing, switch the eSIM on, set it as the mobile-data SIM and turn
+          data roaming on for that line only.
+        </p>
 
-        <EsimDaysTable />
+        <EsimPageAnswer route={ROUTE} />
 
-        {/* Quick Answer — the whole answer, first */}
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>Quick Answer</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-              <strong>
-                Buy Simbye for the lowest list price compared here, {priceAtLeastLabel("simbye", 10)} for 10 GB, eSIM
-                Go at {priceLabel(ENTRY)} for {ENTRY?.name}, or Airalo from {priceFrom("airalo")} if you
-                would rather have live chat and in-app top-up.
-              </strong>{" "}
-              There is no Android-specific eSIM: all five providers sell the same Japan plans to
-              any handset, and nothing about the plan changes with the operating system. Two
-              things do. <strong>Compatibility</strong> is per handset rather than per brand:
-              Pixel 3 and later, Galaxy S20 and later, Xperia 10 III and later are safe, but the
-              answer for any phone is an EID row under Settings → About phone.{" "}
-              <strong>Installation</strong> is always a QR-code scan on Android, because the
-              automatic profile install Airalo advertises is an iOS feature — and the menu it
-              lives in moves: Connections → SIM Manager on Samsung, Network &amp; internet → SIMs
-              on Pixel. Prices checked {pricesCheckedAt}; tethering and phone-number clauses{" "}
-              {SPECS_CHECKED_AT}.
-            </p>
-            <div className={styles.verdictGrid}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Cheapest plan</p>
-                <p className={styles.verdictStatValue}>eSIM Go — {priceLabel(ENTRY)}</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Compatibility check</p>
-                <p className={styles.verdictStatValue}>An EID under About phone</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Install method</p>
-                <p className={styles.verdictStatValue}>QR scan, every provider</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <EsimCtaTop />
-
-        {/* The table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Side by side</span>
-          <h2 className={styles.sectionTitle}>Which Japan eSIM Is Best on Android?</h2>
+        {/* Install steps */}
+        <section className={styles.comparisonSection} id="install">
+          <span className={styles.sectionLabel}>Pixel &amp; Galaxy</span>
+          <h2 className={styles.sectionTitle}>How Do You Install a Japan eSIM on Android?</h2>
           <p className={styles.bodyText}>
-            The cheapest plan each provider sells that covers a week with 5 GB or more. Every row
-            installs on Android by QR code; the two right-hand columns are what actually separates
-            them once the price is on the table.
-          </p>
-          <EsimAnswerTable
-            pick={weekPlan}
-            note="The cheapest plan each provider sells with at least 7 days' validity and 5 GB or more; Holafly sells unlimited only."
-          />
-          <div className={styles.pickCtaRow} style={{ marginTop: "1.2rem" }}>
-            <a href={esimLink("esimgo")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Get eSIM Go — from {priceLabel(ENTRY)} →
-            </a>
-            <a href={esimLink("airalo")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Get Airalo Japan eSIM →
-            </a>
-          </div>
-        </section>
-
-        {/* Compatibility */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Compatibility</span>
-          <h2 className={styles.sectionTitle}>Which Android Phones Take an eSIM?</h2>
-          <p className={styles.bodyText}>
-            Android has no single answer the way the iPhone line does, because eSIM hardware
-            arrived at different points across manufacturers and was left out of plenty of budget
-            models long after the flagships had it. Treat the list below as a shortcut and the EID
-            check as the answer.
+            Add it at home over Wi-Fi with the QR code from the provider&apos;s email, leave the line off,
+            then do steps 3–5 after landing. The menus are the same idea on both phones; only the names
+            differ.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Handset", "eSIM", "Where the setting lives"].map((h) => (
+                    {["Step", "Google Pixel", "Samsung Galaxy"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {phoneModels.map((row) => (
-                    <tr key={row.model}>
-                      <td className={styles.tdProvider}>{row.model}</td>
-                      <td style={{ fontWeight: 700, color: "var(--accent)", whiteSpace: "nowrap" }}>{row.esim}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+                  {installRows.map((row) => (
+                    <tr key={row.step}>
+                      <td className={styles.tdProvider}>{row.step}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.pixel}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.galaxy}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>The check that settles it:</strong> Settings → About phone, and look for an
-            <strong> EID</strong> row. An EID is the eSIM chip&apos;s own identifier, so its
-            presence means the hardware is there and its absence means no provider can sell you a
-            plan that will work. The second check is the carrier lock: a handset bought on contract
-            can refuse a third-party profile even with the hardware present. Both are walked
-            through in{" "}
-            <Link href="/guides/esim/does-esim-work-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              does eSIM work in Japan? Networks, bands and phones
-            </Link>
-            .
+          <p style={smallNote}>
+            Last checked: {SETUP_CHECKED}. Labels shift a little between Android and One UI versions.
+            Official pages:{" "}
+            <a href="https://support.google.com/pixelphone/answer/9449293" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Google: dual SIMs on Pixel</a>
+            {" · "}
+            <a href="https://www.samsung.com/uk/support/mobile-devices/how-to-use-an-esim-with-your-galaxy-phone/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Samsung: eSIM on a Galaxy phone</a>
+            {" · "}
+            <KlookLink href="https://www.klook.com/en-US/faq/category-142-question-14411/" target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)" }}>Klook: connecting after arrival</KlookLink>
+            {" · "}
+            <a href="https://esim.holafly.com/faq/connection-or-qr-issues/why-data-not-working-android/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Holafly: data not working on Android</a>
+            {" · "}
+            <a href="https://www.airalo.com/help/getting-started-with-airalo/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Airalo help</a>
           </p>
-        </section>
-
-        {/* Samsung steps */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>Samsung Galaxy</span>
-          <h2 className={styles.sectionTitle}>Where Do You Add an eSIM on a Galaxy?</h2>
-          <div className={styles.stepsList}>
-            {samsungSteps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Pixel steps */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>Google Pixel &amp; most other Android</span>
-          <h2 className={styles.sectionTitle}>Where Do You Add an eSIM on a Pixel?</h2>
-          <div className={styles.stepsList}>
-            {pixelSteps.map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Sony Xperia, Motorola and most other Android makers follow the Pixel path with the
-            same labels. OnePlus puts it under Settings → Mobile network instead. These are the
-            Android screens in detail; the whole flow in 5 steps — buy, install, switch on with data
-            roaming — is in{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            The whole flow on any phone — buy, install, switch on — is in{" "}
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>
               how to get an eSIM for Japan
             </Link>
-            . On an iPhone instead, the screens and the plans that install from an iOS app are in{" "}
-            <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            ; on an iPhone, see{" "}
+            <Link href="/guides/esim/japan-esim-iphone" style={linkStyle}>
               Japan eSIM on iPhone
             </Link>
             .
           </p>
         </section>
 
-        {/* Tablets */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Tablets</span>
-          <h2 className={styles.sectionTitle}>Which Android Tablets Can Use a Japan eSIM?</h2>
+        {/* Not working */}
+        <section className={styles.comparisonSection} id="not-working">
+          <span className={styles.sectionLabel}>If it doesn&apos;t work</span>
+          <h2 className={styles.sectionTitle}>eSIM Not Working in Japan on Android?</h2>
           <p className={styles.bodyText}>
-            Fewer than people expect, and the trap is the Wi-Fi-only variant: the same tablet name
-            is sold in two versions, and the cheaper one has no modem at all, so there is nothing
-            for a plan to attach to.
+            Signal bars but no data is almost always a setting, not a faulty eSIM: data roaming off on
+            the eSIM, or the home SIM still set for mobile data. Work down this list in order.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Tablet", "eSIM"].map((h) => (
+                    {["Check", "What to do", "Who says so"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {tabletModels.map((row) => (
-                    <tr key={row.model}>
-                      <td className={styles.tdProvider}>{row.model}</td>
-                      <td style={{ fontWeight: 700, color: "var(--accent)" }}>{row.esim}</td>
+                  {fixRows.map((row) => (
+                    <tr key={row.check}>
+                      <td className={styles.tdProvider}>{row.check}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.what}</td>
+                      <td style={{ fontSize: "0.8rem", whiteSpace: "nowrap" }}>{row.source}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            A tablet that cannot take an eSIM is not a problem — tether it to your phone, which is
-            free on eSIM Go and allowance-limited on the others, or put the whole group on one
-            rented router. The{" "}
-            <Link href="/guides/esim/japan-esim-family-group" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              family and group page
-            </Link>{" "}
-            prices both.
+          <p style={smallNote}>
+            Last checked: {SETUP_CHECKED}. Official help pages:{" "}
+            <KlookLink href="https://www.klook.com/en-US/faq/category-142-question-14428/" target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)" }}>Klook: can&apos;t connect with the Japan eSIM (APN)</KlookLink>
+            {" · "}
+            <a href="https://esim.holafly.com/faq/esim-setup-guide/google-pixel-apn-settings/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Holafly: Pixel APN</a>
+            {" · "}
+            <a href="https://simbye.com/pages/faq" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Simbye FAQ</a>
+            {" · "}
+            <a href="https://www.airalo.com/help/getting-started-with-airalo/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Airalo help (APN)</a>
           </p>
         </section>
 
-        {/* Troubleshooting */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>If it doesn&apos;t work</span>
-          <h2 className={styles.sectionTitle}>Signal but No Data — What Is Wrong?</h2>
+        {/* Comparison + booking */}
+        <section className={styles.comparisonSection} id="compare">
+          <span className={styles.sectionLabel}>Side by side</span>
+          <h2 className={styles.sectionTitle}>Which Japan eSIM Is Best for Android?</h2>
           <p className={styles.bodyText}>
-            On Android this is nearly always the data line rather than the eSIM. Having two lines
-            installed does not tell the phone which one to route data through, and the default is
-            frequently still your home carrier — which, with roaming off, means bars and nothing
-            else.
+            Simbye, for the lowest 10 GB price and no APN to set. Every eSIM here installs on Android by
+            QR code; what differs is the price and whether you may have to type an APN.
           </p>
-          <p className={styles.bodyText}>
-            Go to Settings → Network &amp; internet → SIMs (Connections → SIM Manager on Samsung),
-            select the Japan profile, and check two things: that mobile data is on for that line,
-            and that it is set as the preferred SIM for mobile data. If both are right, the APN is
-            next — Airalo, eSIM Go and Holafly all configure it automatically, while Sakura Mobile
-            needs <strong>plus.4g</strong> entered by hand. A reboot clears most of what is left.
-          </p>
-        </section>
-
-        {/* The part an AI answer can't do for you — and the CTA */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>Before you buy</span>
-          <h2 className={styles.sectionTitle}>Will It Work on Your Phone, and When Should You Buy?</h2>
-          <p className={styles.bodyText}>
-            Three checks, about two minutes, and the first two are the reason no summary can
-            answer this for you: they depend on the handset in your hand and on a carrier you
-            have to ask.
-          </p>
-          <div className={styles.stepsList}>
-            {[
-              {
-                title: "Find the EID",
-                desc: "Settings → About phone, scroll for an EID row. Present means eSIM hardware; absent means no provider can help and you want a physical SIM card. On some makes it sits under About phone → Status information.",
-              },
-              {
-                title: "Ask your carrier about the lock",
-                desc: "A phone bought on contract may refuse a third-party eSIM profile with the hardware present. Our setup guide puts a home-carrier unlock at 24–48 hours, so this is a call to make before you buy a plan rather than after.",
-              },
-              {
-                title: "Buy, scan at home, switch on when you land",
-                desc: "The QR code arrives by email straight after checkout, so buying weeks early gains you nothing. Install the profile at home where there is Wi-Fi — a QR scan needs a working connection, which is exactly what you do not have on arrival — leave the line switched off, then turn it on after landing.",
-              },
-            ].map((step, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{step.title}</p>
-                  <p className={styles.stepDesc}>{step.desc}</p>
-                </div>
-              </div>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["eSIM", "Android install", "APN", "Cheapest 7+ days, 10 GB+"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {compareRows.map((row, i) => (
+                    <tr key={row.provider} style={i === 0 ? { background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.provider}</strong> : row.provider}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.install}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.apn}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style={smallNote}>
+            Last checked: {SETUP_CHECKED} (install and APN, from each provider&apos;s help page); prices
+            from the providers&apos; own sites, {pricesCheckedAt}. Official pages:{" "}
+            {compareRows.map((row, i) => (
+              <span key={row.url}>
+                {i > 0 && " · "}
+                {row.url.includes("klook.com") ? (
+                  <KlookLink href={row.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)" }}>
+                    {row.provider}
+                  </KlookLink>
+                ) : (
+                  <a href={row.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>
+                    {row.provider.replace(/ —.*$/, "")}
+                  </a>
+                )}
+              </span>
             ))}
+            . Holafly sells unlimited plans only.
+          </p>
+
+          {/* Booking block directly under the table: Simbye 25%, Klook eSIM 20%. */}
+          <SimbyeOffer />
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye eSIM — 10 GB from {simbyeShort} →
+            </a>
+            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              {klookEsim.ctaLabel}
+            </KlookLink>
           </div>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1.2rem" }}>
-            <a href={esimLink("esimgo")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Get eSIM Go — {priceLabel(ENTRY)} / {dataLabel(ENTRY)} →
-            </a>
-            <a href={esimLink("airalo")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Get Airalo — live chat and top-up →
-            </a>
-            <a href={esimLink("sakura")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Get Sakura Mobile — the only Japanese number →
-            </a>
-          </div>
+        </section>
+
+        <EsimDaysTable />
+
+        {/* Question H2s */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Compatibility</span>
+          <h2 className={styles.sectionTitle}>Which Android Phones Support eSIM in Japan?</h2>
+          <p className={styles.bodyText}>
+            <strong>Any carrier-unlocked Android phone with eSIM hardware: Pixel 3a and later, and Galaxy
+            S20 and later.</strong>{" "}
+            Google says a Pixel 3a or later runs one eSIM beside a physical SIM, a Pixel 7 or later can
+            hold two eSIMs, and a Pixel 3a bought in Japan cannot have two SIMs. For any other model,
+            look for an EID under Settings → About phone (Status on a Galaxy): no EID, no eSIM. A phone
+            bought on contract may also be carrier-locked, so ask the carrier that sold it before you buy
+            a plan. A Wi-Fi-only tablet has no modem and cannot take an eSIM; the{" "}
+            <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>
+              does eSIM work in Japan
+            </Link>{" "}
+            guide has the model lists and the network bands.
+          </p>
+
+          <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>
+            Do I Need to Turn On Data Roaming for a Japan eSIM?
+          </h2>
+          <p className={styles.bodyText}>
+            <strong>Yes — on the eSIM line only.</strong>{" "}
+            Klook, Holafly and Simbye all tell Android users to turn data roaming on for the travel eSIM
+            once in Japan, and Holafly says this adds no charge. Keep roaming off on your home SIM, which
+            stays on for calls and texts.
+          </p>
+
+          <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>
+            Can I Install the eSIM Before I Fly?
+          </h2>
+          <p className={styles.bodyText}>
+            <strong>Yes: install it at home over Wi-Fi a day or two before, and leave the line off.</strong>{" "}
+            Simbye, Holafly and Breeze (eSIM Go) say the plan starts on the first connection in Japan,
+            not at install; Airalo says the same for most plans and shows any exception under Package
+            details → Activation Policy. Holafly suggests installing at least a day ahead, Simbye one to
+            two days.
+          </p>
         </section>
 
         {/* FAQ */}
@@ -551,23 +567,14 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
             <EsimRelatedCard href="/guides/esim/how-to-set-up-esim-japan">
               How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps
             </EsimRelatedCard>
-            <EsimRelatedCard href="/guides/esim/sakura-mobile-review">
-              Sakura Mobile Review 2026: Prices, Plans &amp; Is It Worth It?
+            <EsimRelatedCard href="/guides/esim/simbye-japan-review">
+              Simbye Japan eSIM Review
             </EsimRelatedCard>
-            <EsimRelatedCard href="/guides/esim/esim-go-japan-review">
-              eSIM Go Japan Review 2026: Prices, Networks and Tethering
+            <EsimRelatedCard href="/guides/esim/does-esim-work-in-japan">
+              Does eSIM Work in Japan? Networks, Bands &amp; Phones
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-sim-card-vs-esim-2026">
               Japan SIM Card vs eSIM (2026): Which Should You Choose?
-            </EsimRelatedCard>
-            <EsimRelatedCard href="/guides/esim/japan-esim-business">
-              Best eSIM for Japan for Business Travel (2026)
-            </EsimRelatedCard>
-            <EsimRelatedCard href="/guides/esim/japan-esim-students">
-              Best eSIM for Japan for Students (2026): Priced by the Study Month
-            </EsimRelatedCard>
-            <EsimRelatedCard href="/guides/esim/japan-sim-card-for-students">
-              Japan SIM Card for Students 2026: Monthly Plans from ¥2,480
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-family-group">
               Japan eSIM for Family &amp; Group Travel (2026): Cost Per Head
@@ -580,8 +587,8 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>Compare all Japan eSIM options</h2>
             <p className={styles.ctaBannerDesc}>
-              eSIM Go, Airalo, Holafly and Sakura Mobile on price, data, network and support —
-              prices checked daily.
+              Simbye, Klook eSIM, eSIM Go, Airalo, Holafly and Sakura Mobile on price, data, network
+              and support — prices checked daily.
             </p>
             <Link href="/guides/esim/best-esim-japan" className={styles.ctaBannerBtn}>
               View Full eSIM Comparison →

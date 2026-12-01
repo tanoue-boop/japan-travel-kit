@@ -964,7 +964,7 @@ export default function JapanEsimStudentsPage({ updated }: { updated: PageUpdate
               Japan SIM Card vs eSIM (2026): Which Should You Choose?
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
-              Best eSIM for Japan on Android (2026): Picks and Setup
+              Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-business">
               Best eSIM for Japan for Business Travel (2026)
