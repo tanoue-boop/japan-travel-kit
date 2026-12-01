@@ -425,7 +425,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             票價相當於半天行程的花費，參觀時間卻只和一頓悠閒的午餐差不多。以下列出費用與參觀時間，方便自行比較：
           </p>
           <ul className={styles.bodyList}>
-            <li><strong>每小時的花費很高。</strong>1.5～2 小時 ¥3,800 起，是東京鐵塔主展望台 ¥1,500 的兩倍以上，也明顯高於澀谷SKY 白天線上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而這兩處你都可以待久一點。你付的是別處看不到的東西，不是時間長度——數字可以對照我們的<Link href="/guides/attractions/japan-attraction-ticket-prices">日本景點門票價格總表（英文）</Link>。</li>
+            <li><strong>每小時的花費很高。</strong>1.5～2 小時 ¥3,800 起，是東京鐵塔主展望台 ¥1,500 的兩倍以上，也明顯高於<Link href="/zh-tw/guides/attractions/shibuya-sky-tickets">澀谷 SKY 門票</Link>白天線上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而這兩處你都可以待久一點。你付的是別處看不到的東西，不是時間長度——數字可以對照我們的<Link href="/guides/attractions/japan-attraction-ticket-prices">日本景點門票價格總表（英文）</Link>。</li>
             <li><strong>入場的代價不只是票價，還有等候時間。</strong>官方售票網站提醒入場可能要等 30 到 60 分鐘，還要加上赤腳更換的時間。</li>
             <li><strong>它是東京最需要全身投入體驗的美術館。</strong>全程赤腳、涉水區水深可達成人膝蓋，還有鏡面地板。如果你不喜歡赤腳或涉水，麻布台的無界是同一個團體、但沒有水。</li>
             <li><strong>不怕下雨，也適合小孩。</strong>室內、未滿 4 歲免費，而且常常是孩子在整趟旅程中比寺廟更記得的地方。</li>
@@ -617,7 +617,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺怎麼選" },
             { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "Warner Bros. Studio Tour Tokyo Tickets (2026): Prices & How to Book（英文）" },
             { href: "/zh-tw/guides/attractions/teamlab-borderless-tickets", title: "teamLab 無界 門票（2026）：票價、時段預約與購票管道" },
-            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },
+            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
             { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards Explained（英文）" },
             { href: "/guides/transport/ic-cards-japan", title: "IC Cards in Japan 2026: Suica, Pasmo & How to Use Them（英文）" },
           ]}

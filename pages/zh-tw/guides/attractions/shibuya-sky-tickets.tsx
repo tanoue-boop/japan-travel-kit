@@ -47,9 +47,14 @@ import HotelStayBlock from "../../../../components/HotelStayBlock";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/shibuya-sky-tickets";
-const TITLE = "澀谷SKY 門票（2026）：票價、最佳參觀時段與購票方式";
+// 2026-12-01 (R08): GSC 11/01–11/28 — 30.1 位、157 次曝光、0 點擊；著陸詞是「shibuya sky 門票」「澀谷sky 門票」
+// 與「票券資訊」，繁中前幾名都是「澀谷SKY門票｜價格・預約開放時間・夕陽時段」的寫法，所以標題改成同一組詞。
+// 官方票券頁 2026-12-01 重新查核：Web 成人 ¥2,700／¥3,400、窓口 ¥3,000／¥3,700、「2週間先の日付まで販売」。
+// 任務定義寫「4 週前開放」，但官方與英文版、韓文版都是兩週前，本頁維持兩週。
+const TITLE = "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段";
 const DESC =
-  "澀谷 SKY 門票 2026：官方票價線上預購成人 15:00 前 ¥2,700、15:00 後 ¥3,400，現場各加 ¥300；日落時段最快售罄。";
+  "澀谷 SKY 門票：官網成人 ¥2,700／15:00後 ¥3,400，窗口 ¥3,000／¥3,700；兩週前日本時間 0:00 開放預約，夕陽最先售罄。";
+const LAST_CHECKED_TICKET = "2026-12-01";
 
 const SHIBUYA_SKY_URL = klookFor(shibuyaSkyTicketUrl, LOCALE);
 const GYG_SLUG = "zh-tw-shibuya-sky-tickets";
@@ -80,6 +85,11 @@ const sunsetRows = [
 
 /** 依入場時段與購買管道區分的票價。 */
 const priceRows = [
+  {
+    ticket: "結論：想看夕陽，就在入場日兩週前的日本時間 00:00 線上預約 15:00 後的時段",
+    online: "¥2,700／¥3,400",
+    counter: "¥3,000／¥3,700（售罄時段不賣）",
+  },
   { ticket: "成人，10:00～14:59 入場——最划算，建議線上購票", online: "¥2,700", counter: "¥3,000" },
   { ticket: "成人，15:00～21:20 入場——所有日落時段", online: "¥3,400", counter: "¥3,700" },
   {
@@ -215,58 +225,28 @@ const steps = [
   },
 ];
 
+// R08 (1 Dec 2026): cut to the five questions the zh-TW queries ask — price, when booking opens,
+// sunset slots, same-day tickets and overseas cards. Figures re-read on the operator's ticket page.
 const faqItems: FaqItem[] = [
   {
-    q: "2026 年澀谷 SKY 門票多少錢？",
-    a: `官網成人票 10:00～14:59 入場為 ¥2,700，15:00～21:20 入場為 ¥3,400。同樣的票在 14 樓售票櫃檯購買是 ¥3,000 與 ¥3,700，所以不論哪一段，線上購票都省 ¥300。6～12 歲兒童票 ¥1,200，只在售票櫃檯販售；學齡前兒童免費入場。這套票價依澀谷 Scramble Square 發布的票價調整公告，自 2025 年 4 月 1 日入場起適用；查核日 ${CHECKED}。`,
+    q: "澀谷 SKY 門票多少錢？",
+    a: `官網成人票 10:00～14:59 入場 ¥2,700，15:00～21:20 入場 ¥3,400；同樣的票在 14 樓售票窗口是 ¥3,000 與 ¥3,700，所以線上購票每段省 ¥300。6～12 歲兒童票 ¥1,200，只在窗口販售；學齡前兒童免費。這套票價自 2025 年 4 月 1 日入場起適用，查核日 ${LAST_CHECKED_TICKET}。`,
   },
   {
-    q: "澀谷 SKY 幾點開放？最後入場是幾點？",
-    a: `根據東京都官方觀光網站的資料（查核日 ${CHECKED}），澀谷 SKY 開放時間為 10:00～22:30，最後入場 21:20。元旦休館，其他日子也可能臨時休館或縮短開放時間。開放時間不只影響行程，也影響票價：¥2,700 那一段到 14:59 為止，15:00 到 21:20 截止前一律 ¥3,400。`,
+    q: "澀谷 SKY 幾點開放預約？",
+    a: `每個日期在入場日剛好兩週前的日本時間 00:00 開放預約（台北時間前一天 23:00），以 20 分鐘為一個入場時段；官網只賣到兩週後的日期。Klook 商品頁標示相同的開賣時間。查核日 ${LAST_CHECKED_TICKET}。`,
   },
   {
-    q: "澀谷 SKY 可以待多久？",
-    a: `想待多久都可以：根據東京都官方觀光網站的資料（查核日 ${LAST_CHECKED}），澀谷 SKY 入場後沒有停留時間限制，多數遊客停留約 90 分鐘。門票只固定入場時間，展望台 22:30 關閉。入場後不予退款，開放式屋頂遇惡劣天氣可能關閉。`,
+    q: "澀谷 SKY 夕陽時段怎麼買？",
+    a: "在開放預約的那一刻（兩週前日本時間 00:00）線上購買日落前 30～60 分鐘的入場時段。夕陽時段全部落在 ¥3,400 那一段，也是最先售罄的時段；東京的日落時間從 12 月中旬的 16:29 到 6 月中旬的 18:58（日本國立天文台，2026 年），所以每個月要買的時段不同。官網買不到時，再查看 Klook 的空位。",
   },
   {
-    q: "澀谷 SKY 需要事先預約嗎？",
-    a: "想看日落的話，需要——而且這就是整件事的關鍵。白天或晚間時段通常不必急，但事先購票每人仍比售票櫃檯省 ¥300，也免去想要的時段售罄的風險。14 樓售票櫃檯當天確實有賣票，所以沒預約也不是進不去；只是當天購票就無法自行選擇想要的入場時段。",
-  },
-  {
-    q: "澀谷 SKY 門票多久前開賣？",
-    a: `兩週。每個日期在剛好十四天前的日本時間 00:00 開賣，這是營運方在 2025 年 2 月 27 日的公告中刻意訂下的，讓開賣時間可以預期。熱門日期的日落時段，請在開賣那一刻就購票，不要等到當天晚一點。查核日 ${CHECKED}。`,
-  },
-  {
-    q: "澀谷 SKY 哪個時段最先售罄？",
-    a: "日落時段，而且遙遙領先——這是唯一一個能一次看到白天、黃金時段與夜景的時段；東京的日落時間從 12 月中旬的 16:29 到 6 月中旬的 18:58（日本國立天文台，2026 年），所以最搶手的時段每個月都不一樣。白天時段最容易買到。晚間時段則是常見的備案：同樣是 ¥3,400，競爭少得多，看到的是夜間燈火璀璨的城市，而不是夕陽下的天際線。",
-  },
-  {
-    q: "澀谷 SKY 門票可以取消或更改嗎？",
-    a: `推出現行票價的 2025 年 2 月 27 日公告，同時也為向營運方購買的官網門票加入了入場日當天前可免費取消的規定。售票平台有自己的條款——Klook 的商品頁標示入場前 24 小時可免費取消——所以請以你結帳時顯示的內容為準。查核日 ${CHECKED}。`,
+    q: "澀谷 SKY 當天可以買票嗎？",
+    a: "可以，14 樓售票窗口當天販售，成人 ¥3,000（15:00 前）／¥3,700（15:00 起）。但成人票在網路上售罄的時段，窗口也同樣售罄，只有在其他人取消時才會空出名額；兒童票（¥1,200）則只在當天窗口販售。夕陽時段請事先在網路上預約。",
   },
   {
     q: "可以用海外信用卡買澀谷 SKY 門票嗎？",
-    a: "在澀谷 SKY 官網上常常不行——自 2024 年 7 月起，許多海外發行的信用卡無法在官網付款。可靠的替代方案是 Klook 這類售票平台：接受海外信用卡、結帳流程容易操作、提供電子票，並標示入場前 24 小時可免費取消。",
-  },
-  {
-    q: "澀谷 SKY 有多高？看得到什麼？",
-    a: "澀谷 SKY 是位在澀谷上方約 229 公尺的屋頂展望台，分為開放式與室內區域。從頂樓可以 360 度看到澀谷十字路口、東京天際線，天氣晴朗時還能看到富士山。開放式屋頂是最大的亮點，所以請穿擋風的衣服，出發前先確認天氣。",
-  },
-  {
-    q: "澀谷 SKY 和晴空塔怎麼選？",
-    a: `澀谷 SKY 的特色是觀景體驗與拍照：十字路口上方約 229 公尺的開放式屋頂，日落時最美，15:00 前 ¥2,700、15:00 後 ¥3,400。東京晴空塔的特色是高度與遠眺視野：350 公尺與 450 公尺展望台、玻璃地板區與遠方的景色，Floor 350 ${priceLabel(PRICES.tokyoSkytree.adult, LOCALE)}。想拍十字路口、感受氣氛就選澀谷 SKY；想要最高、最廣的全景就選晴空塔。`,
-  },
-  {
-    q: "東京有免費的展望台嗎？",
-    a: "有。新宿的東京都廳在約 202 公尺處設有展望室，免費入場——東京最好的免費城市景觀；如果不想把預算花在日落時段的 ¥3,400，這是很合理的替代。開放時間與開放的展望室會變動，去之前請先確認。",
-  },
-  {
-    q: "澀谷 SKY 頂樓可以帶包包嗎？",
-    a: "不行。包包、背包、雨傘與自拍棒不可帶上頂樓，要先存放在 46 樓的置物櫃；手機與可放進口袋的相機沒問題。三腳架與單腳架只能在 46 樓室內使用，人潮較多時，工作人員可能會要求停止使用。依營運方購票 FAQ 的搜尋索引內容，2026 年 11 月 6 日查閱。",
-  },
-  {
-    q: "從澀谷 SKY 看得到富士山嗎？",
-    a: "天氣晴朗時看得到——不過高度更高的東京晴空塔機會更大。能見度取決於天氣，通常在較涼爽乾燥的月份、一天中較早的時候最好；如果你特地上去看富士山，這也是選 ¥2,700 白天時段的理由。任何一天都沒有保證。",
+    a: "在官網常常不行——自 2024 年 7 月起，許多海外發行的信用卡無法在官網付款。Klook 這類售票平台接受海外信用卡、提供電子票，並標示入場前 24 小時可免費取消；自 2026 年 11 月 19 日起入場，每一位都須攜帶與預訂資料相符的護照正本。",
   },
 ];
 
@@ -331,8 +311,10 @@ const dayTripPrep: KlookTripPrepItem[] = [
 // P01 (14 Nov 2026): the same-day cards under the main CTA — Shibuya hotels (6.5%), the Shibuya
 // go-kart (5%) and the Shinjuku night food tour (6.5%). Labels reuse the blocks below; those
 // blocks drop the two items that moved up (see inTopCards).
+// R08 (1 Dec 2026): the hotel card moved to the block under the price table (see priceTableCards);
+// its place here is the Shibuya bar tour (6.5%), as on the English page.
 const sameDayCards: KlookSameDayCard[] = [
-  { ...withKlookLocale(shibuyaSkySameDayCards[0], LOCALE), label: dayTripPrep[0].label, ctaLabel: dayTripPrep[0].ctaLabel, kind: "住宿", why: "看完日落時天已經黑了；如果住在澀谷，走路就能回飯店。" },
+  { ...dayTripPrep[1], kind: "夜間導覽", why: "看完夕陽或夜景時段後，就在展望台下方的街區：3 小時、兩間在地酒吧，由導遊帶路。" },
   withKlookLocale(shibuyaSkySameDayCards[1], LOCALE, {
     kind: "體驗",
     label: "澀谷街頭卡丁車（Street Kart 澀谷 Annex）",
@@ -341,7 +323,14 @@ const sameDayCards: KlookSameDayCard[] = [
   }),
   { ...withKlookLocale(shibuyaSkySameDayCards[2], LOCALE), label: sameDayPrep[0].label, ctaLabel: sameDayPrep[0].ctaLabel, kind: "夜間導覽", why: "看完展望台後的夜晚：3 小時併團步行導覽，從澀谷搭山手線很快就到。" },
 ];
-const notInTopCards = (item: KlookTripPrepItem) => !sameDayCards.some((card) => card.url === item.url);
+// R08: hotel 6.5% / Tokyo Subway Ticket 5% / Klook eSIM 20%, under the price table.
+const priceTableCards: KlookSameDayCard[] = [
+  { ...withKlookLocale(shibuyaSkySameDayCards[0], LOCALE), label: dayTripPrep[0].label, ctaLabel: dayTripPrep[0].ctaLabel, kind: "飯店", why: "夕陽時段結束時天已經黑了；住在澀谷，走路就能回飯店。" },
+  { ...sameDayPrep[2], kind: "交通票券", why: "澀谷站有銀座線、半藏門線與副都心線，24／48／72 小時票涵蓋往返展望台的地鐵；不含山手線等 JR 路線。" },
+  { ...sameDayPrep[3], kind: "eSIM", why: "門票是固定入場時段的電子票，一落地就能上網，憑證、地圖和天氣都在手機上。" },
+];
+const notInTopCards = (item: KlookTripPrepItem) =>
+  ![...sameDayCards, ...priceTableCards].some((card) => card.url === item.url);
 
 // Klook tours in the same city — the English page's two, on the zh-TW locale path.
 const tourPicks: KlookTour[] = [
@@ -394,10 +383,10 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle}>
-            澀谷 SKY（SHIBUYA SKY）門票（2026）： <br />票價、開放時間與日落時段
+            澀谷 SKY 門票 2026（SHIBUYA SKY）： <br />價格・預約時間・夕陽時段
           </h1>
           <p className={styles.heroSubtitle}>
-            東京最佳的露天觀景體驗，位於澀谷十字路口上方 229 公尺。依入場時段區分的兩種票價、提前兩週開賣的門票，以及最容易售罄的時段。
+            東京最佳的露天觀景體驗，位於澀谷十字路口上方 229 公尺。依入場時段區分的兩種票價、兩週前開放預約的時間，以及最容易售罄的夕陽時段。
           </p>
           <div className={styles.heroBadges}>
             {[`更新於 ${updatedLabel}`, "官方票價已查核", "日落時段的開賣時間", "與晴空塔、東京鐵塔比較"].map((t) => (
@@ -417,14 +406,15 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         {/* Lead paragraph */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>澀谷 SKY 門票線上購買，成人 10:00～14:59 入場 ¥2,700，15:00～21:20 入場 ¥3,400</strong>；14 樓售票櫃檯的兩個時段票價都貴 ¥300（¥3,000／¥3,700）。澀谷 SKY 每個日期在<strong>兩週前的日本時間 00:00</strong> 開賣，日落時段最先售罄，
-            所以想買日落時段的門票，最好在目標日期的票券一開賣時就立刻購買。澀谷 SKY 開放時間 10:00～22:30（最後入場 21:20），入場後沒有停留時間限制，
-            多數遊客停留約 90 分鐘。
+            <strong>澀谷 SKY（SHIBUYA SKY）門票的官網價格是成人 10:00～14:59 入場 ¥2,700、15:00～21:20 入場 ¥3,400</strong>，當天在 14 樓售票窗口買則是 ¥3,000／¥3,700。
+            澀谷 SKY 每個日期在<strong>入場日兩週前的日本時間 00:00（台北時間前一天 23:00）開放預約</strong>，以 20 分鐘為一個入場時段。
+            夕陽時段全部落在 ¥3,400 那一段，而且最先售罄，所以想看夕陽就要在開放預約的那一刻購票；網路售罄的時段，當天窗口也買不到。
+            澀谷 SKY 開放時間 10:00～22:30（最後入場 21:20），入場後沒有停留時間限制，多數遊客停留約 90 分鐘。
           </p>
           <p className={styles.bodyText}>
             6～12 歲兒童票 ¥1,200，只在售票櫃檯販售；學齡前兒童免費入場。可以透過營運方官網或 Klook 等售票平台購買——自
             2024 年 7 月起，許多海外發行的信用卡無法在官網付款。票價出自澀谷 Scramble Square 於 2025 年 2 月 27 日發布的票價調整公告
-            （查核日 {CHECKED}）；票價、開放時間與停留規定已於 {LAST_CHECKED} 對照營運方官網與東京都官方觀光網站重新查核。
+            （查核日 {CHECKED}）；票價與開放預約時間已於 {LAST_CHECKED_TICKET} 對照營運方票券頁重新查核，停留規定依東京都官方觀光網站（{LAST_CHECKED}）。
           </p>
         </section>
 
@@ -485,7 +475,7 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>
-          <h2 className={styles.sectionTitle}>2026 年澀谷 SKY 門票多少錢？</h2>
+          <h2 className={styles.sectionTitle}>澀谷 SKY 門票多少錢？</h2>
           <p className={styles.bodyText}>
             成人 15:00 前入場 ¥2,700、15:00 起 ¥3,400——在售票櫃檯購買而不是線上購買，每段再多 ¥300。這種依時段分成兩種票價的方式，至今仍有許多攻略寫錯：自 2025 年 4 月 1 日澀谷 Scramble Square 依入場時間拆分票價以來，
             澀谷 SKY 就不再只有一種票價。
@@ -501,9 +491,9 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
                   </tr>
                 </thead>
                 <tbody>
-                  {priceRows.map((row) => (
+                  {priceRows.map((row, i) => (
                     <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.ticket}</strong> : row.ticket}</td>
                       <td className={styles.tdPrice}>{row.online}</td>
                       <td className={styles.tdPrice}>{row.counter}</td>
                     </tr>
@@ -522,18 +512,22 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             ，每一項都附上查核日期。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>最後查核：{LAST_CHECKED}</strong> · 來源：
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>shibuya-scramble-square.com/sky/ticket/</a>
-            （營運方）與
+            <strong>Last checked: {LAST_CHECKED_TICKET}</strong> · 來源：
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>{OFFICIAL_URL}</a>
+            （營運方票券頁：Web 與窗口票價、「2週間先の日付まで販売」、兒童票只在窗口販售、網路售罄時窗口也售罄）與
             <a href={GOTOKYO_URL} target="_blank" rel="noopener" style={sourceLink}>gotokyo.org</a>
             （東京都，刊載相同票價）。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              查看澀谷 SKY 可購票時段 →
+              在 Klook 預約澀谷 SKY 門票 →
             </KlookLink>
           </div>
         </section>
+
+        {/* R08 (1 Dec 2026): directly under the price table and its Klook button — the Tokyo hotel
+            (6.5%), the Tokyo Subway Ticket (5%) and the Klook eSIM (20%), next to the 2% deck ticket. */}
+        <KlookSameDayCards heading="同一天預約：東京飯店、東京地鐵通票、eSIM" cards={priceTableCards} />
 
         {/* Klook, directly under the price table: what the same day needs booking. */}
         <KlookTripPrep
@@ -591,10 +585,10 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         {/* Q3 — booking window, then the CTA stack */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>開賣時間</span>
-          <h2 className={styles.sectionTitle}>澀谷 SKY 需要事先預約嗎？</h2>
+          <h2 className={styles.sectionTitle}>澀谷 SKY 幾點開放預約？</h2>
           <p className={styles.bodyText}>
-            想看日落的話，需要——而且截止時間比多數人以為的更早。每個日期在
-            <strong>剛好兩週前的日本時間 00:00</strong> 開賣，也就是台北時間前一天晚上 23:00。熱門日期的日落時段最先售罄，
+            澀谷 SKY 每個日期在<strong>入場日剛好兩週前的日本時間 00:00</strong> 開放預約，也就是台北時間前一天晚上 23:00；官網只賣到兩週後的日期為止。
+            想看日落的話一定要事先預約，熱門日期的日落時段最先售罄，
             所以實用的原則是：你要的日期一開賣，就立刻結帳購票，而不是出發那一週才買。白天或晚間時段可選擇的空間大得多——
             但線上購票每人仍省 ¥300。
           </p>
@@ -619,6 +613,11 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_TICKET}</strong> · 來源：
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>{OFFICIAL_URL}</a>
+            （營運方票券頁）；Klook 的取消條款以商品頁為準。
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             列出兩個販售管道，是因為一邊售罄的時段，另一邊不一定也沒了——也因為自 2024 年 7 月起，
             許多海外發行的信用卡無法在官網付款：
@@ -631,11 +630,28 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </div>
         </section>
 
+        {/* R08 — same-day tickets (operator's ticket page, 1 Dec 2026) */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>當天購票</span>
+          <h2 className={styles.sectionTitle}>澀谷 SKY 當天可以買票嗎？</h2>
+          <p className={styles.bodyText}>
+            可以，14 樓售票窗口當天販售成人票，15:00 前入場 ¥3,000、15:00 起 ¥3,700，比官網各貴 ¥300。
+            但營運方註明：成人票在網路上售罄的入場時段，窗口也同樣售罄，當天到現場也買不到；只有其他人取消時才可能空出名額。
+            6～12 歲兒童票（¥1,200）則只在當天窗口販售，即使門票售罄也照常販售。所以白天或晚間時段可以當天碰運氣，夕陽時段請事先在網路上預約。
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_TICKET}</strong> · 來源：
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>{OFFICIAL_URL}</a>
+            （「大人・中学生・高校生のチケットはWEBで完売の場合、窓口も完売となります」）。
+          </p>
+        </section>
+
         {/* Q4 — which slot */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>選時段</span>
-          <h2 className={styles.sectionTitle}>澀谷 SKY 該買哪個時段？</h2>
+          <h2 className={styles.sectionTitle}>澀谷 SKY 夕陽時段怎麼買？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            夕陽時段要在入場日兩週前的日本時間 00:00 開放預約時，線上購買日落前 30～60 分鐘的入場時段（¥3,400）。
             如果買得到票，優先選日落時段；更看重價格就選 15:00 前；日落時段售罄就選晚間時段。東京的日落時間從 12 月中旬的 16:29
             到 6 月中旬的 18:58，所以最搶手的時段並不是一整年都同一個——但它永遠落在 ¥3,400 那一段。
           </p>

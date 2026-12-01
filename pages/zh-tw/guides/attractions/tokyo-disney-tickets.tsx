@@ -1097,7 +1097,7 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             登錄到東京迪士尼度假區官方 App 的電子票 QR Code。正因為這個組合——支援海外卡，加上可以綁進 App 的 QR——它成了
             海外旅客常用的解決方式。如果你同時在安排東京其他行程，我們的{" "}
             <Link href="/zh-tw/guides/attractions/shibuya-sky-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
-              澀谷SKY 門票攻略
+              澀谷 SKY 門票攻略
             </Link>{" "}
             介紹的是另一種指定日期、透過售票平台比較容易購買的門票。
           </p>
@@ -1139,7 +1139,7 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票（2026）：一日券票價、Q Pack 與交通方式（英文）" },
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑一日遊（東京出發．2026）：雪猴交通與門票" },
             { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京華納兄弟哈利波特影城門票（2026）：票價與預約方式（英文）" },
-            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },
+            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
             { href: "/zh-tw/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 門票 2026：票價、時間與預約方式" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通全攻略（2026）：電車、地鐵與 IC 卡（英文）" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },

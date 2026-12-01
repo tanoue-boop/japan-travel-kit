@@ -325,7 +325,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-兩張指定時段的票，有期限的是展望台。SHIBUYA SKY 在日本時間 0:00 開賣兩週後的日期，熱門冬季日期的日落時段最先賣完，<Link href="/guides/attractions/shibuya-sky-tickets" hrefLang="en">澀谷 SKY 門票攻略（英文）</Link>有兩種價格和預訂時間。teamLab Planets 是 30 分鐘一個入場時段、現場不售票，請看 <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 攻略</Link>。兩者都在室內或有遮蔽，如果第 3 天因雪取消，這天很適合調整。
+兩張指定時段的票，有期限的是展望台。SHIBUYA SKY 在日本時間 0:00 開賣兩週後的日期，熱門冬季日期的日落時段最先賣完，<Link href="/zh-tw/guides/attractions/shibuya-sky-tickets">澀谷 SKY 門票</Link>攻略有兩種價格、預約時間與夕陽時段。teamLab Planets 是 30 分鐘一個入場時段、現場不售票，請看 <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 攻略</Link>。兩者都在室內或有遮蔽，如果第 3 天因雪取消，這天很適合調整。
 </>
     ),
     picks: [

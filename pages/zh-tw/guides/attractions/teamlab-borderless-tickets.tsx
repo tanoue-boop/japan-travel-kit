@@ -672,7 +672,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             票價相當於半天行程，參觀時間卻只像一頓悠閒的午餐。與其直接給結論，不如先把費用和參觀時間列出來：
           </p>
           <ul className={styles.bodyList}>
-            <li><strong>每小時的花費偏高。</strong>¥3,400 換 1.5～2 小時，是東京鐵塔主展望台 ¥1,500 的兩倍多，也高於澀谷 SKY 白天線上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而那兩處都可以待很久——數字可以在我們的<Link href="/guides/attractions/japan-attraction-ticket-prices">日本景點門票價格表（英文）</Link>比較。你付的是別處看不到的東西，不是時間長度。</li>
+            <li><strong>每小時的花費偏高。</strong>¥3,400 換 1.5～2 小時，是東京鐵塔主展望台 ¥1,500 的兩倍多，也高於<Link href="/zh-tw/guides/attractions/shibuya-sky-tickets">澀谷 SKY 門票</Link>白天線上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而那兩處都可以待很久——數字可以在我們的<Link href="/guides/attractions/japan-attraction-ticket-prices">日本景點門票價格表（英文）</Link>比較。你付的是別處看不到的東西，不是時間長度。</li>
             <li><strong>沒有地圖的設計是價值，也是風險。</strong>約 70 件作品、沒有路線、沒有編號的參觀點，代表只花一小時趕著看，只能看到幾個知名展區。如果你只有一小時，這張票就不划算，而不是「縮短版的好體驗」。</li>
             <li><strong>它是兩間當中最不費體力的。</strong>穿著鞋、不用涉水，也不必帶替換衣物。如果 Planets 的形式對你來說太折騰，這裡就是同一個團隊、但沒有那些的版本。</li>
             <li><strong>不怕下雨，又在市中心。</strong>麻布台之丘離神谷町站走地下 2 分鐘，下雨的午後也不必在交通上淋雨——東京大多數雨天行程可做不到。</li>
@@ -945,7 +945,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 植物園 大阪門票：票價與營業時間（英文）" },
             { href: "/guides/attractions/tokyo-joypolis-tickets", title: "東京 Joypolis 門票（2026）：通行證票價、營業時間與身高限制（英文）" },
             { href: "/zh-tw/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 門票 2026：票價、時間與預約方式" },
-            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳參觀時段與購票方式" },
+            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },
           ]}

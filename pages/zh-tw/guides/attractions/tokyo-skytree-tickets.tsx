@@ -811,7 +811,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>東京晴空塔、澀谷SKY、東京鐵塔：該買哪一張票？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             晴空塔是「高度」的選擇，350 公尺天望甲板平日 {yen(WEEKDAY.deck)}。如果真正想在俯瞰澀谷十字路口的露天觀景台欣賞夕陽，
-            <Link href="/zh-tw/guides/attractions/shibuya-sky-tickets">澀谷SKY 門票</Link>
+            <Link href="/zh-tw/guides/attractions/shibuya-sky-tickets">澀谷 SKY 門票</Link>
             更值得；如果想要最便宜的付費展望台、最晚的入場時間，
             <Link href="/guides/attractions/tokyo-tower-tickets">東京鐵塔門票（英文）</Link>
             ¥1,500 起。想從水上看晴空塔，
@@ -921,7 +921,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/asakusa-kimono-rental", title: "淺草和服租借（2026）：歸還時間、髮型與拍照地點（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、照什麼順序訂（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：票價、Main Deck 與 Top Deck 比較與預約方式（英文）" },
-            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },
+            { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
             { href: "/guides/attractions/tokyo-subway-ticket", title: "東京地鐵通票（2026）：24、48 還是 72 小時？值得買嗎（英文）" },
             { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "華納兄弟東京影城之旅門票（2026）：票價與預約方式（英文）" },
             { href: "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日遊（東京出發．2026）：行程怎麼選、五合目看什麼" },

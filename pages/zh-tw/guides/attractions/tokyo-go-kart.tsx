@@ -406,6 +406,11 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
           <h2 className={styles.sectionTitle}>東京卡丁車哪條路線最好（澀谷、秋葉原或東京灣）？</h2>
           <p className={styles.bodyText}>
             想開過澀谷全向十字路口就選澀谷，想省錢就選秋葉原，想看彩虹大橋且有 1.5 至 2 小時就選東京灣。根據 11 月的價目表，澀谷路線 ¥16,000 起，秋葉原 1 小時路線則是 ¥9,000 起。秋葉原 2 號店的 1 小時路線也會經過東京車站與銀座。
+            澀谷路線開完後，想從十字路口正上方的屋頂看夕陽，請看
+            <Link href="/zh-tw/guides/attractions/shibuya-sky-tickets" style={linkStyle}>
+              澀谷 SKY 門票
+            </Link>
+            的價格與預約時間（兩週前日本時間 0:00 開放）。
           </p>
           <p className={styles.bodyText}>
             若有特別想去的地方，也可以選擇其他路線。品川路線前往東京鐵塔，想行經彩虹大橋，可以選擇東京灣路線，秋葉原 2 號店較長的 A2-M 路線則經皇居周邊與原宿抵達澀谷全向十字路口。如果您本來就住在秋葉原電器街附近，可以參考我們的

@@ -71,7 +71,8 @@ const SEARCH_TERMS = {
   },
   "/guides/attractions": { "zh-tw": "日本景點門票", "zh-cn": "日本景点门票" },
   "/guides/attractions/shibuya-sky-tickets": {
-    "zh-tw": "澀谷SKY 門票",
+    // 2026-12-01 (R08): the zh-tw title now reads "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段".
+    "zh-tw": "澀谷 SKY 門票",
     // 2026-11-16 (C01): the zh-cn title now writes the term as typed, "涩谷SKY门票" (no space).
     "zh-cn": "涩谷SKY门票",
     // 2026-11-13 (R02): "시부야 스카이 티켓" is the top Korean query (130 impressions in
