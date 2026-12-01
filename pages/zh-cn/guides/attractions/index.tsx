@@ -125,6 +125,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
       "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
       "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
+      "/zh-cn/guides/transport/tokyo-to-kyoto",
       "/zh-cn/guides/esim/best-esim-japan",
     ],
   },
@@ -186,6 +187,8 @@ const BLURBS: Record<string, string> = {
     "东京到名古屋新干线：希望号最快 1 小时 33 分直达，smartEX 指定席 ¥11,100。JR Pass 可乘直达的光号（1 小时 41 分起），以及从名古屋前往吉卜力公园、乐高乐园、白川乡与伊势的交通。",
   "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen":
     "京都到东京新干线：希望号约 2 小时 12 分、每小时 8–12 班，smartEX 指定席 ¥13,970、自由席 ¥13,320，车站购票 ¥14,170。JR Pass 乘希望号另付 ¥4,960，京都站 11、12 号站台，以及在东京、品川、新横滨哪一站下车。",
+  "/zh-cn/guides/transport/tokyo-to-kyoto":
+    "东京到京都新干线：希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
 };

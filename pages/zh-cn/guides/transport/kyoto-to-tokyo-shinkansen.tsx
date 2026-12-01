@@ -607,8 +607,8 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
               持 <strong>JAPAN RAIL PASS</strong> 乘光号与回声号无需另付费用，希望号每次乘坐需要一张
               <strong>{NOZOMI_TICKET}</strong> 的希望号与瑞穗号专用车票（japanrailpass.net，{TODAY}）。列车从京都站八条（南）侧的
               11 号与 12 号站台发车，开往东京的末班车是 21:38。本页讲的是往东京方向；反方向请看
-              <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-                东京到京都交通（英文）
+              <Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+                东京到京都交通
               </Link>
               。
             </p>
@@ -685,8 +685,8 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
               新干线攻略（英文）
             </Link>
             ；
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              东京到京都交通（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              东京到京都交通
             </Link>
             是这段行程的反方向，并比较了夜间巴士与列车的价格。如果从大阪出发，
             <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
@@ -996,7 +996,7 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
         <Related
           items={[
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "东京出发京都一日游：交通、费用与行程（2026，英文）" },
-            { href: "/guides/transport/tokyo-to-kyoto", title: "东京到京都（2026）：最便宜与最快的交通方式（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、周游券与新手须知（英文）" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen", title: "东京到名古屋新干线 2026：票价、车程时间与购票方式" },

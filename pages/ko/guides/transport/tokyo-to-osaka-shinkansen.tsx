@@ -649,8 +649,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             가는 길에 교토에 들른다면{" "}
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              도쿄에서 교토 가는 법(영어)
+            <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              도쿄에서 교토 가는 법
             </Link>
             에서 그 구간의 버스와 열차를 비교하고,{" "}
             <Link href="/ko/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
@@ -851,7 +851,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           items={[
             { href: "/guides/attractions/japan-first-time-itinerary", title: "일본 첫 여행 일정(2026): 9일 일정(영어)" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
-            { href: "/guides/transport/tokyo-to-kyoto", title: "도쿄에서 교토 가는 법(2026): 가장 싸고 빠른 방법(영어)" },
+            { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
             { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: 가격, 소요 시간, 예매 방법" },
             { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 2026: 가격, 소요 시간, 예매 방법" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 10월 1일 새 가격과 이득인 경우(영어)" },

@@ -585,8 +585,8 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               신칸센 가이드(영어)
             </Link>
             에 정리했습니다.{" "}
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              도쿄에서 교토 가는 법(영어)
+            <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              도쿄에서 교토 가는 법
             </Link>
             은 같은 노선으로 40분 더 가는 구간이고,{" "}
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={linkStyle}>

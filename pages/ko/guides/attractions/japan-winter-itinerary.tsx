@@ -557,7 +557,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-이날은 저희를 통해 따로 구매할 상품이 없다는 점을 미리 알려 드립니다. 이날은 열차 이동이 하루의 전부입니다. 패스가 있다면 히다 특급과 도카이도 신칸센 히카리는 적용되고 노조미는 안 됩니다. 교토까지 약 30분 차이이며 <Link href="/guides/transport/tokyo-to-kyoto" hrefLang="en">도쿄–교토 가이드(영어)</Link>에 같은 노선으로 정리했습니다. 할 만한 일은 히다 좌석 예약입니다. 단선에 편수가 적고, 2시간 동안 통로에 서 있으면 이 일정에서 가장 좋은 풍경을 놓치게 됩니다.
+이날은 저희를 통해 따로 구매할 상품이 없다는 점을 미리 알려 드립니다. 이날은 열차 이동이 하루의 전부입니다. 패스가 있다면 히다 특급과 도카이도 신칸센 히카리는 적용되고 노조미는 안 됩니다. 교토까지 약 30분 차이이며 <Link href="/ko/guides/transport/tokyo-to-kyoto">도쿄–교토 가이드</Link>에 같은 노선으로 정리했습니다. 할 만한 일은 히다 좌석 예약입니다. 단선에 편수가 적고, 2시간 동안 통로에 서 있으면 이 일정에서 가장 좋은 풍경을 놓치게 됩니다.
 </>
     ),
     picks: [
@@ -1150,7 +1150,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             <li>
               <span className={styles.proIcon}>▸</span>
               <span>
-<strong>다카야마 → 교토, 하루 대부분.</strong> 다카야마 본선 특급으로 나고야, 그다음 도카이도 신칸센입니다. 히카리는 패스 적용, 노조미는 안 되며 도쿄–교토 기준 2시간 45분과 2시간 15분의 차이입니다. 계산은 <Link href="/guides/transport/tokyo-to-kyoto" hrefLang="en">도쿄–교토 가이드(영어)</Link>에 있습니다.
+<strong>다카야마 → 교토, 하루 대부분.</strong> 다카야마 본선 특급으로 나고야, 그다음 도카이도 신칸센입니다. 히카리는 패스 적용, 노조미는 안 되며 도쿄–교토 기준 2시간 45분과 2시간 15분의 차이입니다. 계산은 <Link href="/ko/guides/transport/tokyo-to-kyoto">도쿄–교토 가이드</Link>에 있습니다.
 </span>
             </li>
             <li>

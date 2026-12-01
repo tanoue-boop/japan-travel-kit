@@ -193,6 +193,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
+          "/zh-tw/guides/transport/tokyo-to-kyoto",
           "/zh-tw/guides/esim/best-esim-japan",
         ],
       },
@@ -268,6 +269,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望號最快 1 小時 33 分直達，smartEX 指定席 ¥11,100。JR Pass 可搭光號（1 小時 41 分起），從名古屋前往吉卜力公園、樂高樂園、白川鄉與伊勢的交通。",
       "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen":
         "希望號 2 小時 12 分、每小時 8–12 班。smartEX 指定席 ¥13,970、自由席 ¥13,320，JR Pass 搭希望號另付 ¥4,960。京都車站 11、12 號月台，以及在東京、品川、新橫濱哪一站下車。",
+      "/zh-tw/guides/transport/tokyo-to-kyoto":
+        "希望號約 2 小時 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一趟來回不划算，看富士山坐右側 E 座，以及抵達京都前該預訂什麼。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
     },
@@ -376,6 +379,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
+          "/zh-cn/guides/transport/tokyo-to-kyoto",
           "/zh-cn/guides/esim/best-esim-japan",
         ],
       },
@@ -451,6 +455,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望号最快 1 小时 33 分直达，smartEX 指定席 ¥11,100。JR Pass 可乘光号（1 小时 41 分起），从名古屋前往吉卜力公园、乐高乐园、白川乡与伊势的交通。",
       "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen":
         "希望号 2 小时 12 分、每小时 8–12 班。smartEX 指定席 ¥13,970、自由席 ¥13,320，JR Pass 乘希望号另付 ¥4,960。京都站 11、12 号站台，以及在东京、品川、新横滨哪一站下车。",
+      "/zh-cn/guides/transport/tokyo-to-kyoto":
+        "希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
     },
@@ -557,6 +563,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/tokyo-to-osaka-shinkansen",
           "/ko/guides/transport/tokyo-to-nagoya-shinkansen",
           "/ko/guides/transport/kyoto-to-tokyo-shinkansen",
+          "/ko/guides/transport/tokyo-to-kyoto",
         ],
       },
     ],
@@ -575,6 +582,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 쾌속 에어포트로 삿포로까지 37분 ¥1,230, 막차 23:21. 공항버스는 약 70분 ¥1,500이며, 12월 11일부터 바뀌는 버스 노선, 택시 겨울 할증, 눈 오는 날 고르는 법도 정리했습니다.",
       "/ko/guides/transport/kyoto-to-tokyo-shinkansen":
         "노조미 2시간 12분, 1시간에 8~12편. smartEX 지정석 ¥13,970, 자유석 ¥13,320, JR 패스는 노조미 ¥4,960 추가. 교토역 11, 12번 선과 도쿄, 시나가와, 신요코하마 중 내릴 역.",
+      "/ko/guides/transport/tokyo-to-kyoto":
+        "노조미 약 2시간 15분, smartEX 지정석 ¥13,970, 야간버스는 ¥2,500부터입니다. JR 패스는 왕복만으로는 이득이 아니며, 후지산은 오른쪽 E석에서 보입니다.",
       "/ko/guides/attractions/shirakawago-winter-light-up":
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
@@ -722,6 +731,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/tokyo-to-osaka-shinkansen",
           "/th/guides/transport/tokyo-to-nagoya-shinkansen",
           "/th/guides/transport/kyoto-to-tokyo-shinkansen",
+          "/th/guides/transport/tokyo-to-kyoto",
         ],
       },
     ],
@@ -740,6 +750,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รถไฟ JR Rapid Airport ถึงซัปโปโร 37 นาที ¥1,230 ขบวนสุดท้าย 23:21 น. รถบัสสนามบินราว 70 นาที ¥1,500 พร้อมเส้นทางรถบัสใหม่ตั้งแต่ 11 ธ.ค. ค่าธรรมเนียมเพิ่มแท็กซี่ฤดูหนาว และควรเลือกแบบไหนวันหิมะตก",
       "/th/guides/transport/kyoto-to-tokyo-shinkansen":
         "โนโซมิ 2 ชม. 12 นาที ชั่วโมงละ 8–12 ขบวน smartEX ที่นั่งจอง ¥13,970 ที่นั่งไม่จอง ¥13,320 JR Pass ขึ้นโนโซมิจ่ายเพิ่ม ¥4,960 ชานชาลา 11 และ 12 ที่สถานีเกียวโต และควรลงที่โตเกียว ชินางาวะ หรือชินโยโกฮาม่า",
+      "/th/guides/transport/tokyo-to-kyoto":
+        "โนโซมิราว 2 ชม. 15 นาที smartEX แบบระบุที่นั่ง ¥13,970 รถบัสกลางคืนเริ่ม ¥2,500 JR Pass ไม่คุ้มค่าถ้าใช้แค่ไปกลับ และนั่งที่นั่ง E ฝั่งขวาเพื่อชมภูเขาไฟฟูจิ",
       "/th/guides/attractions/shirakawago-winter-light-up":
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

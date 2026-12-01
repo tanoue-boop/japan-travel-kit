@@ -327,6 +327,14 @@ const SEARCH_TERMS = {
     ko: "팀랩 보태니컬 가든 오사카",
     th: "teamLab Botanical Garden Osaka",
   },
+  // Added 2026-12-01 (TR02): the route as Ekitan's Korean, Traditional, Simplified and Thai route
+  // pages write it (checked against Google results in each market on 1 Dec 2026).
+  "/guides/transport/tokyo-to-kyoto": {
+    "zh-tw": "東京到京都新幹線",
+    "zh-cn": "东京到京都新干线",
+    ko: "도쿄 교토 신칸센",
+    th: "ชินคันเซ็น โตเกียว เกียวโต",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

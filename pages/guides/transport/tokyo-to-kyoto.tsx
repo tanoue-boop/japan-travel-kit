@@ -10,6 +10,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { kyotoArrivalShinkansenPrep, shinkansenTokyoKyoto, tokyoToKyotoTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Tokyo to Kyoto: how to make the journey, and what to book around it. Rebuilt on
@@ -162,6 +163,7 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
         <meta name="description" content={metaDescription} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={canonical} />
+        {hreflangLinks("/guides/transport/tokyo-to-kyoto")}
         <meta property="og:title" content={metaTitle} />
         <meta property="og:url" content={canonical} />
         <meta property="og:description" content={metaDescription} />

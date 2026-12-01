@@ -640,8 +640,8 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             途中想在京都停留吗？
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              东京到京都交通（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              东京到京都交通
             </Link>
             比较了这一段的巴士与火车，
             <Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
@@ -831,7 +831,7 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
           items={[
             { href: "/guides/attractions/japan-first-time-itinerary", title: "第一次去日本行程（2026）：9 天每日安排（英文）" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、周游券与新手须知（英文）" },
-            { href: "/guides/transport/tokyo-to-kyoto", title: "东京到京都（2026）：最便宜与最快的交通方式（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
             { href: "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到东京新干线 2026：票价、车程时间与购票方式" },
             { href: "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen", title: "东京到名古屋新干线 2026：票价、车程时间与购票方式" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：10 月 1 日新价格与是否划算（英文）" },

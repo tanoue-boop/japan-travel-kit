@@ -837,6 +837,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋ว teamLab Botanical Garden Osaka",
     thLabel: "ตั๋ว teamLab Botanical Garden Osaka",
   },
+  // Added 2026-12-01 (task jtk-20261201-TR02): Tokyo → Kyoto, the westbound partner of the
+  // kyoto-to-tokyo-shinkansen editions. Titles lead with the route as Ekitan's localized route
+  // pages and the top Korean, Taiwan / Hong Kong, Singapore / Malaysia and Thai results write it:
+  // 도쿄 교토 신칸센 (ekitan.com/ko), 東京到京都新幹線 (ekitan.com/zh-tw), 东京到京都新干线
+  // (ekitan.com/zh-cn) and ชินคันเซ็น โตเกียว เกียวโต (ekitan.com/th).
+  {
+    en: "/guides/transport/tokyo-to-kyoto",
+    zhTw: "/zh-tw/guides/transport/tokyo-to-kyoto",
+    zhTitle: "東京到京都新幹線 2026：票價、車程時間與最便宜的方式",
+    zhLabel: "東京到京都交通",
+    zhCn: "/zh-cn/guides/transport/tokyo-to-kyoto",
+    zhCnTitle: "东京到京都新干线 2026：票价、车程时间与最便宜的方式",
+    zhCnLabel: "东京去京都怎么走",
+    ko: "/ko/guides/transport/tokyo-to-kyoto",
+    koTitle: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법",
+    koLabel: "도쿄에서 교토 가는 법",
+    th: "/th/guides/transport/tokyo-to-kyoto",
+    thTitle: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา",
+    thLabel: "โตเกียว ไป เกียวโต",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

@@ -618,7 +618,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ค่าโดยสารรถบัสกำหนดตามวันที่โดยบริษัทผู้ให้บริการ เวลารถบัสคือเที่ยวที่เร็วที่สุดจากสถานีโตเกียว → สถานีโอซาก้าในตารางเวลาของ JR Bus Kanto ราคาของ ANA เป็นค่าโดยสารไปกลับที่หน้าเว็บแสดงว่าพบภายใน 48 ชั่วโมงที่ผ่านมา ไม่ใช่ราคาที่รับประกัน
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            จะแวะเกียวโตระหว่างทางไหม? <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>โตเกียวไปเกียวโต (ภาษาอังกฤษ)</Link> เทียบรถบัสกับรถไฟสำหรับช่วงนั้น และ <Link href="/th/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>ไกด์ชินคันเซ็น เกียวโต โตเกียว</Link> อธิบายขากลับ สำหรับเส้นทางอื่น ตาราง <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>วิธีซื้อตั๋วชินคันเซ็น (ภาษาอังกฤษ)</Link> เทียบ smartEX สถานี Klook และ JR Pass พร้อมกฎที่นั่งสำหรับสัมภาระขนาดใหญ่
+            จะแวะเกียวโตระหว่างทางไหม? <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>โตเกียวไปเกียวโต</Link> เทียบรถบัสกับรถไฟสำหรับช่วงนั้น และ <Link href="/th/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>ไกด์ชินคันเซ็น เกียวโต โตเกียว</Link> อธิบายขากลับ สำหรับเส้นทางอื่น ตาราง <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>วิธีซื้อตั๋วชินคันเซ็น (ภาษาอังกฤษ)</Link> เทียบ smartEX สถานี Klook และ JR Pass พร้อมกฎที่นั่งสำหรับสัมภาระขนาดใหญ่
           </p>
 
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
@@ -754,7 +754,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           items={[
             { href: "/guides/attractions/japan-first-time-itinerary", title: "แผนเที่ยวญี่ปุ่นครั้งแรก 2026: 9 วันแบบรายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/shinkansen-guide", title: "ไกด์ชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับมือใหม่ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-to-kyoto", title: "โตเกียวไปเกียวโต 2026: วิธีที่ถูกที่สุดและเร็วที่สุด (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-to-kyoto", title: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา" },
             { href: "/th/guides/transport/kyoto-to-tokyo-shinkansen", title: "ชินคันเซ็น เกียวโต โตเกียว 2026: เวลาเดินทาง ราคา และวิธีจองตั๋ว" },
             { href: "/th/guides/transport/tokyo-to-nagoya-shinkansen", title: "ชินคันเซ็น โตเกียว นาโกย่า 2026: ราคา" },
             { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ตั้งแต่ 1 ต.ค. และคุ้มไหม (ภาษาอังกฤษ)" },

@@ -599,8 +599,8 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             </p>
             <p className={styles.verdictText}>
               ถ้ามี <strong>JAPAN RAIL PASS</strong> ฮิคาริและโคดามะไม่ต้องจ่ายเพิ่ม ส่วนโนโซมิต้องซื้อตั๋ว NOZOMI MIZUHO ราคา <strong>{NOZOMI_TICKET}</strong> ทุกครั้งที่นั่ง (japanrailpass.net, {TODAY}) ขบวนออกจากชานชาลา 11 และ 12 ฝั่งฮาจิโจ (ทิศใต้) ของสถานีเกียวโต และขบวนสุดท้ายไปโตเกียวออก 21:38 น. หน้านี้เป็นการเดินทางไปโตเกียว ถ้าเดินทางทางกลับ ดู{" "}
-              <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-                โตเกียวไปเกียวโต (ภาษาอังกฤษ)
+              <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+                โตเกียวไปเกียวโต
               </Link>
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -661,7 +661,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             วิธีการทำงานของตั๋วชินคันเซ็นโดยทั่วไป ทั้งค่าโดยสารสองส่วน ประเภทที่นั่ง และขบวนที่พาสใช้ได้หรือไม่ได้ อธิบายไว้ใน{" "}
             <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>ไกด์ชินคันเซ็น (ภาษาอังกฤษ)</Link>{" "}
             ส่วน{" "}
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>โตเกียวไปเกียวโต (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>โตเกียวไปเกียวโต</Link>{" "}
             เป็นเส้นทางเดียวกันในทิศทางกลับ พร้อมเทียบราคารถบัสกลางคืนกับรถไฟ ถ้าออกจากโอซาก้าแทน{" "}
             <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>ไกด์ราคาและเวลาชินคันเซ็นโตเกียว–โอซาก้า (ภาษาอังกฤษ)</Link>{" "}
             มีค่าโดยสารชินโอซาก้าทุกประเภทที่นั่ง
@@ -911,7 +911,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
         <Related
           items={[
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "เที่ยวเกียวโตไปกลับจากโตเกียว: รถไฟ ค่าใช้จ่าย แผนเที่ยว 2026 (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-to-kyoto", title: "โตเกียวไปเกียวโต 2026: วิธีที่ถูกที่สุดและเร็วที่สุด (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-to-kyoto", title: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา" },
             { href: "/guides/transport/shinkansen-guide", title: "ไกด์ชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับมือใหม่ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/jr-pass-guide", title: "ไกด์ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-to-nagoya-shinkansen", title: "ชินคันเซ็น โตเกียว นาโกย่า 2026: ราคา" },

@@ -557,7 +557,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-这天没有什么需要通过我们购买，这正是要特别说明的：这一天几乎都在铁路上度过。如果持周游券，飞驒特急和东海道新干线 Hikari 都可坐，Nozomi 不行，到京都差约半小时，<Link href="/guides/transport/tokyo-to-kyoto" hrefLang="en">东京到京都攻略（英文）</Link>用同一条线说明。值得做的是订飞驒的座位：单线铁路班次少，在车厢连接处站两个小时，就浪费了行程中最美的沿途风景。
+这天没有什么需要通过我们购买，这正是要特别说明的：这一天几乎都在铁路上度过。如果持周游券，飞驒特急和东海道新干线 Hikari 都可坐，Nozomi 不行，到京都差约半小时，<Link href="/zh-cn/guides/transport/tokyo-to-kyoto">东京到京都攻略</Link>用同一条线说明。值得做的是订飞驒的座位：单线铁路班次少，在车厢连接处站两个小时，就浪费了行程中最美的沿途风景。
 </>
     ),
     picks: [
@@ -1278,7 +1278,7 @@ Last checked: {SNOW_CHECKED} —{" "}
             <li>
               <span className={styles.proIcon}>▸</span>
               <span>
-<strong>高山 → 京都，约大半天。</strong>高山本线特急到名古屋，再坐东海道新干线。Hikari 可用周游券、Nozomi 不行，以东京至京都为例，分别需要 2 小时 45 分钟和 2 小时 15 分钟，<Link href="/guides/transport/tokyo-to-kyoto" hrefLang="en">东京到京都攻略（英文）</Link>有计算。
+<strong>高山 → 京都，约大半天。</strong>高山本线特急到名古屋，再坐东海道新干线。Hikari 可用周游券、Nozomi 不行，以东京至京都为例，分别需要 2 小时 45 分钟和 2 小时 15 分钟，<Link href="/zh-cn/guides/transport/tokyo-to-kyoto">东京到京都攻略</Link>有计算。
 </span>
             </li>
             <li>

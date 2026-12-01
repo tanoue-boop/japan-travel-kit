@@ -577,8 +577,8 @@ export default function ZhCnTokyoToNagoyaShinkansenPage({ updated }: { updated: 
               新干线指南（英文）
             </Link>
             ；
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              东京到京都交通（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              东京到京都交通
             </Link>
             是同一条线路再往前 40 分钟；
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={linkStyle}>

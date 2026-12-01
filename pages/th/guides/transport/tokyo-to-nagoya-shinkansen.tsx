@@ -579,8 +579,8 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               คู่มือชินคันเซ็น (ภาษาอังกฤษ)
             </Link>{" "}
             ส่วน{" "}
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              โตเกียวไปเกียวโต (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              โตเกียวไปเกียวโต
             </Link>{" "}
             คือเส้นทางเดียวกันที่ไปต่ออีก 40 นาที และ{" "}
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={linkStyle}>

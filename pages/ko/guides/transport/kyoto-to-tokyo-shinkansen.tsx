@@ -609,8 +609,8 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               <strong>{NOZOMI_TICKET}</strong>의 노조미·미즈호 티켓이 필요합니다(japanrailpass.net, {TODAY}). 열차는 교토역
               하치조(남쪽) 쪽의 11번, 12번 선에서 출발하고, 도쿄행 막차는 21:38입니다. 이 페이지는 도쿄 방향 이동을 다룹니다.
               반대 방향은{" "}
-              <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-                도쿄에서 교토 가는 법(영어)
+              <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+                도쿄에서 교토 가는 법
               </Link>
               을 참고하세요.
             </p>
@@ -691,8 +691,8 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               신칸센 가이드(영어)
             </Link>
             에 정리했고,{" "}
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              도쿄에서 교토 가는 법(영어)
+            <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              도쿄에서 교토 가는 법
             </Link>
             은 이 여정의 반대 방향으로 야간버스와 열차 요금을 비교합니다. 오사카에서 출발한다면{" "}
             <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
@@ -1023,7 +1023,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
         <Related
           items={[
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "도쿄에서 교토 당일치기: 열차, 비용, 일정(2026, 영어)" },
-            { href: "/guides/transport/tokyo-to-kyoto", title: "도쿄에서 교토 가는 법(2026): 가장 싸고 빠른 방법(영어)" },
+            { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 이득인 경우, 구매 방법(영어)" },
             { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 2026: 가격, 소요 시간, 예매 방법" },

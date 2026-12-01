@@ -577,8 +577,8 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
               新幹線指南（英文）
             </Link>
             ；
-            <Link href="/guides/transport/tokyo-to-kyoto" style={linkStyle}>
-              東京到京都交通（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-to-kyoto" style={linkStyle}>
+              東京到京都交通
             </Link>
             是同一條路線再往前 40 分鐘；
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={linkStyle}>
