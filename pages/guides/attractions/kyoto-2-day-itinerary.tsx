@@ -1011,7 +1011,7 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             the same as a 1-day JR West{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link>, which includes the
             Haruka. The limousine bus, the shared shuttle and the last trains after a late landing are in
-            our <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto guide</Link>.
+            <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>.
             And the nationwide{" "}
             <strong>JR Pass does not cover Nozomi</strong>, which is the fast Tokyo–Kyoto service — on a
             two-day Kyoto stop inside a wider trip, that is usually the fact that decides whether a pass is

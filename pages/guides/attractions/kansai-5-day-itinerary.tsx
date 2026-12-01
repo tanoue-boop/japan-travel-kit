@@ -633,7 +633,9 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             HARUKA. On the way out, the HARUKA One-way Ticket also runs from Kobe (¥2,300), which is why Day 5 can
             end in Kobe. Checked {CHECKED} on {ext(HARUKA_OFFICIAL_URL, "westjr.co.jp")} and{" "}
             {ext(RAPIT_URL, "nankai.co.jp")}; buses and taxis are in the{" "}
-            <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer guide</Link>.
+            <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer guide</Link>, and the
+            Kyoto bus, shuttle and last-train times in{" "}
+            <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nankaiRapitUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -12492,7 +12492,12 @@ export const kyotoTeaTripPrep: KlookTripPrepItem[] = [
   },
 ];
 
-/** "Book before you land" for Kansai Airport to Kyoto: 6.5% and 20% first, then the 5% transfers. */
+/**
+ * Same-day block directly under the Kansai Airport to Kyoto table (re-cut 1 Dec 2026,
+ * task jtk-20261201-R05): the HARUKA and the bus have their own buttons above it, so
+ * this is the rest of the arrival day — Kyoto hotel and Kyoto tour (6.5%), data (20%),
+ * then luggage delivery (5%) for the flight home. No new Klook URL, no price.
+ */
 export const kansaiAirportKyotoTripPrep: KlookTripPrepItem[] = [
   {
     label: "Hotels around Kyoto Station",
@@ -12501,24 +12506,20 @@ export const kansaiAirportKyotoTripPrep: KlookTripPrepItem[] = [
     why: "The HARUKA and the airport limousine bus both end at Kyoto Station, so a room by the station means no second leg after the flight.",
   },
   {
+    label: kyotoCityFushimiArashiyamaTour.title,
+    ctaLabel: "Check the Kyoto day tour →",
+    url: kyotoCityFushimiArashiyamaTour.url,
+    why: "The first full day without planning: the listing leaves from the Hachijo side of Kyoto Station, the same exit as the airport bus.",
+  },
+  {
     ...tripPrepProducts.esim,
-    why: "Platform numbers, the bus stand at Terminal 1 and your hotel map all need data the moment you clear customs.",
+    why: "Platform numbers, bus stop 8 at Terminal 1 and your hotel map all need data the moment you clear customs.",
   },
   {
-    ...tripPrepProducts.haruka,
-    why: "The HARUKA One-way Ticket to Kyoto is sold to Temporary Visitor passport holders and not inside Japan, so it is bought before you fly.",
-  },
-  {
-    label: kansaiAirportLimousineBus.title,
-    ctaLabel: "Check the limousine bus →",
-    url: kansaiAirportLimousineBus.url,
-    why: "The Kyoto Station Hachijo Exit route: cases go in the hold and every passenger has a seat.",
-  },
-  {
-    label: kyotoPrivateKixTransfer.title,
-    ctaLabel: "Check the private transfer →",
-    url: kyotoPrivateKixTransfer.url,
-    why: "Priced per car rather than per person, so it narrows the gap for a family or group, and it runs after the last train.",
+    label: osakaKyotoHotelLuggageDelivery.title,
+    ctaLabel: "Check Kyoto hotel → Kansai Airport delivery →",
+    url: osakaKyotoHotelLuggageDelivery.url,
+    why: "For the flight home: the case leaves your Kyoto hotel and waits at Kansai Airport, so the last morning in Kyoto is free of luggage.",
   },
 ];
 

@@ -48,10 +48,25 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *     30 Sep 2023.
  * Kansai Area Pass 1-day ¥2,700 is the figure on kansai-area-pass (westjr.co.jp,
  * 20 Nov 2026). No Klook price appears on the page.
+ *
+ * Re-cut 1 Dec 2026 (task-jtk-20261201-R05): title and H1 lead with "Kansai Airport
+ * to Kyoto", one comparison table with the verdict row first, question H2s, FAQ cut
+ * to 5. Every official page above re-read on 1 Dec 2026 with the same figures, plus:
+ *   kate.co.jp/en/timetable/detail/KY  48 departures a day from Terminal 1 (6:45 to
+ *     23:20); round trip ¥5,100 within 14 days.
+ *   kansai-airport.or.jp/en/access/from-airport/bus  Kyoto bus stop No. 8 outside
+ *     Terminal 1 1F, No. 2 at Terminal 2; tickets from the windows and machines by the
+ *     stops.
+ *   westjr.co.jp/global/en/ticket/westqr/kansaiarea/  Kansai Area Pass 1-day ¥2,700.
+ *   HARUKA timetable PDF  weekend first 6:40 matches Kansai Airport's page; the weekday
+ *     first train reads 6:30 in the PDF and 6:31 on the airport page, so the page says
+ *     "about 6:30".
+ * MK's shared airport shuttle has no fare on an official page reachable on 1 Dec (the
+ * airport's taxi page lists only MK's flat-rate taxi), so MK appears as the taxi.
  */
 
-const CHECKED = checkedLabel("2026-11-23");
-const PASS_CHECKED = checkedLabel("2026-11-20");
+const CHECKED = "2026-12-01";
+const CHECKED_LONG = checkedLabel("2026-12-01");
 
 const ROUTE = "/guides/transport/kansai-airport-to-kyoto";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -62,6 +77,7 @@ const KIX_HARUKA_URL = "https://www.kansai-airport.or.jp/en/explorekansai/osaka/
 const KIX_TRAIN_URL = "https://www.kansai-airport.or.jp/en/access/from-airport/train";
 const BUS_URL = "https://www.kate.co.jp/en/timetable/detail/KY";
 const KIX_TAXI_URL = "https://www.kansai-airport.or.jp/en/access/from-airport/taxi";
+const KIX_BUS_URL = "https://www.kansai-airport.or.jp/en/access/from-airport/bus";
 const ICOCA_PRESS_URL = "https://www.westjr.co.jp/global/en/pdf/press_20230726.pdf";
 const PASS_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/";
 
@@ -72,43 +88,56 @@ const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
 );
 
-type ModeRow = { mode: string; time: string; fare: string; service: string; bags: string };
+type ModeRow = { mode: ReactNode; fare: string; time: string; service: string; bags: string; book: string };
 
 const modeRows: ModeRow[] = [
   {
+    mode: <strong>Verdict: HARUKA — fastest and cheapest; bus after 22:16 or with heavy bags</strong>,
+    fare: "¥2,700 (bus ¥2,800)",
+    time: "About 75 min (bus 1 hr 25–30 min)",
+    service: "Last HARUKA 22:16, last bus 23:20",
+    bags: "Bus if you cannot lift your cases",
+    book: "HARUKA ticket before you fly; bus on the day",
+  },
+  {
     mode: "JR HARUKA limited express",
-    time: "About 75 min, to Kyoto Station",
     fare: "¥2,700 HARUKA One-way Ticket (child ¥1,350)",
-    service: "First 6:31 weekdays, 6:40 weekends; last 22:16 (Kyoto 23:32). Every 30–40 min 9:00–20:00, hourly outside",
+    time: "About 75 min, to Kyoto Station",
+    service: "From about 6:30 weekdays, 6:40 weekends; last 22:16 (Kyoto 23:32). Every 30–40 min 9:00–20:00, hourly outside",
     bags: "Racks in the car; you carry them to and from the platform",
+    book: "Visitor ticket sold outside Japan only; non-reserved cars need no seat booking",
   },
   {
     mode: "Airport limousine bus",
-    time: "About 1 hr 25–30 min, to Kyoto Station Hachijo Exit",
     fare: "¥2,800 (child ¥1,400); ¥5,100 return within 14 days",
-    service: "First 6:45, last 23:20 from Terminal 1 (Kyoto 0:45); about every 20–30 min",
-    bags: "In the hold; every passenger seated; no reservation from the airport",
+    time: "About 1 hr 25–30 min, to Kyoto Station Hachijo Exit",
+    service: "48 a day from Terminal 1: first 6:45, last 23:20 (Kyoto 0:45)",
+    bags: "In the hold; every passenger seated",
+    book: "No — buy at the stop; reservations only towards the airport",
   },
   {
     mode: "Yasaka shared shuttle",
-    time: "Door to door; depends on the other drop-offs",
     fare: "¥4,300 per person",
-    service: "Book by 12:00 two days before",
+    time: "Door to door; depends on the other drop-offs",
+    service: "By booking",
     bags: "To your hotel's door",
+    book: "Yes — by 12:00 two days before",
   },
   {
-    mode: "MK flat-rate taxi (reserved)",
-    time: "Door to door",
+    mode: "MK flat-rate taxi",
     fare: "From ¥23,800 per car to Kyoto Station Hachijo Exit, plus tolls",
-    service: "Advance reservation; vans for groups",
+    time: "Door to door",
+    service: "By booking; vans for groups",
     bags: "To your door; pick the car size for the cases",
+    book: "Yes — advance reservation",
   },
   {
     mode: "Metered taxi",
-    time: "About 100 min",
     fare: "About ¥43,150 with tolls to JR Kyoto Station; +20% 22:00–5:00",
+    time: "About 100 min",
     service: "Taxi rank, any hour",
     bags: "To your door",
+    book: "No",
   },
 ];
 
@@ -125,38 +154,31 @@ const pickRows: PickRow[] = [
 
 const faqItems = [
   {
-    q: "What is the fastest way from Kansai Airport to Kyoto?",
-    a: `The JR HARUKA: about 75 minutes to Kyoto Station with no change, ¥2,700 on JR West's HARUKA One-way Ticket. It runs every 30 to 40 minutes between 9:00 and 20:00 and hourly outside those hours, from 6:31 on weekdays (6:40 at weekends) to the last train at 22:16, which reaches Kyoto at 23:32. Checked ${CHECKED}.`,
+    q: "What is the cheapest way from Kansai Airport to Kyoto?",
+    a: `The JR HARUKA on the HARUKA One-way Ticket, ¥2,700 to Kyoto Station (child ¥1,350), which is also the fastest at about 75 minutes. The limousine bus is ¥2,800, and the JR Kansai Area Pass 1-day is also ¥2,700 and covers the HARUKA's non-reserved seats plus JR for the rest of that day. Checked ${CHECKED_LONG}.`,
   },
   {
-    q: "Is the HARUKA or the limousine bus better to Kyoto?",
+    q: "Is the bus or HARUKA better from Kansai Airport to Kyoto?",
     a: "The HARUKA if you can lift your bags: about 75 minutes for ¥2,700. The limousine bus if you cannot, or if you land after 22:00: about 1 hour 25 to 30 minutes for ¥2,800 to Kyoto Station's Hachijo Exit, with cases in the hold and buses until 23:20 from Terminal 1.",
   },
   {
+    q: "Where do you catch the limousine bus to Kyoto at Kansai Airport?",
+    a: "At bus stop No. 8 outside the 1st floor of Terminal 1, or stop No. 2 outside Terminal 2. Buy the ¥2,800 ticket at the ticket windows or machines next to the stops; no reservation is taken from the airport. The bus calls at Terminal 2 first, about 15 minutes before the Terminal 1 times.",
+  },
+  {
+    q: "What time is the last train from Kansai Airport to Kyoto?",
+    a: `The last HARUKA leaves Kansai-airport at 22:16 and reaches Kyoto at 23:32. After it, the last limousine bus leaves Terminal 1 at 23:20 and reaches Kyoto Station at 0:45; after that it is a taxi — about ¥43,150 with tolls, plus 20% between 22:00 and 5:00 — or a night by the airport. Checked ${CHECKED_LONG}.`,
+  },
+  {
     q: "Is the ICOCA & HARUKA still sold?",
-    a: `No. JR West stopped selling ICOCA & HARUKA on 30 September 2023. Its replacement for visitors is the HARUKA One-way Ticket, ¥2,700 to Kyoto, sold to Temporary Visitor passport holders and not inside Japan. Buy an ICOCA card separately at Kansai-airport Station if you want one for Kyoto's buses and subway.`,
-  },
-  {
-    q: "What if I land at Kansai Airport late at night?",
-    a: `The last HARUKA leaves at 22:16 and the last limousine bus to Kyoto at 23:20 from Terminal 1 (it reaches Kyoto Station at 0:45). After that it is a taxi — about ¥43,150 with tolls to JR Kyoto Station, plus 20% between 22:00 and 5:00 — a pre-booked car, or a night near the airport and the first HARUKA at 6:31. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Is a shared shuttle or a private transfer better to a Kyoto hotel?",
-    a: "Shared for one or two people: Yasaka's shuttle is ¥4,300 each to your door, booked by noon two days before. Private for three or more: MK's flat-rate taxi is from ¥23,800 per car to Kyoto Station plus tolls, and a private car on Klook is priced per vehicle — so the per-person cost falls with every extra passenger.",
-  },
-  {
-    q: "Is the Kansai Area Pass worth it from Kansai Airport to Kyoto?",
-    a: `For the airport leg alone it is level: the 1-day pass is ¥2,700, the same as the HARUKA One-way Ticket, and it covers the HARUKA's non-reserved seats. It pays if the same day — or the next days of a longer pass — also includes JR to Fushimi Inari, Arashiyama or Nara. Pass prices from westjr.co.jp, ${PASS_CHECKED}.`,
-  },
-  {
-    q: "Do I need to book the bus from Kansai Airport to Kyoto?",
-    a: "No. Kansai Airport Transportation takes reservations only on the lines towards the airport; from the airport you buy a ticket and board. The bus stops at Terminal 2 first, about 15 minutes before Terminal 1, so a Terminal 2 arrival boards earlier than the Terminal 1 times.",
+    a: "No. JR West stopped selling ICOCA & HARUKA on 30 September 2023. Its replacement for visitors is the HARUKA One-way Ticket, ¥2,700 to Kyoto, sold to Temporary Visitor passport holders and not inside Japan. Buy an ICOCA card separately at Kansai-airport Station if you want one for Kyoto's buses and subway.",
   },
 ];
 
-const TITLE = "Kansai Airport to Kyoto 2026: HARUKA vs Bus, Fares & Times";
+const TITLE = "Kansai Airport to Kyoto (2026): HARUKA vs Bus, Fares & Time";
+const H1 = "Kansai Airport to Kyoto: HARUKA, Limousine Bus or Shuttle?";
 const DESCRIPTION =
-  "Kansai Airport to Kyoto: HARUKA about 75 min for ¥2,700, limousine bus 1 hr 25 min for ¥2,800 until 23:20, ¥4,300 shuttle — first and last departures.";
+  "Kansai Airport to Kyoto: HARUKA 75 min for ¥2,700 (fastest, cheapest), limousine bus 85–90 min for ¥2,800 until 23:20, Yasaka shuttle ¥4,300 to your door.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -278,12 +300,10 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Kansai Airport to Kyoto 2026: <br />HARUKA vs Bus, Fares &amp; Times
-          </h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             Every way from Kansai Airport to Kyoto — the HARUKA, the limousine bus, the shared shuttle and a car —
-            with the fares, the first and last departures, and what to do after a late landing.
+            in one table with fares, times, last departures and whether to book.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Fares from JR West, the bus operator and Kansai Airport", "No Klook prices — check per date"].map((t) => (
@@ -325,14 +345,15 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              From <strong>Kansai Airport to Kyoto</strong>, take the <strong>JR HARUKA</strong>: about{" "}
-              <strong>75 minutes</strong> to Kyoto Station for <strong>¥2,700</strong> on the HARUKA One-way Ticket.
-              The old ICOCA &amp; HARUKA set has not been sold since September 2023, so that ¥2,700 ticket is the
-              visitor discount now. With heavy luggage, the <strong>limousine bus</strong> takes about{" "}
-              <strong>1 hour 25–30 minutes</strong> for <strong>¥2,800</strong> with your cases in the hold. If you land
-              late, the last HARUKA leaves at <strong>22:16</strong> but the last bus not until{" "}
-              <strong>23:20</strong> from Terminal 1. To a hotel door, Yasaka&apos;s shared shuttle is ¥4,300 per person.
-              JR West, Kansai Airport and Kansai Airport Transportation, checked {CHECKED}.
+              From <strong>Kansai Airport to Kyoto</strong>, the <strong>JR HARUKA</strong> is both the fastest and
+              the cheapest direct ride: about <strong>75 minutes</strong> to Kyoto Station for <strong>¥2,700</strong>{" "}
+              on JR West&apos;s HARUKA One-way Ticket, from about 6:30 to the last train at <strong>22:16</strong>. The{" "}
+              <strong>airport limousine bus</strong> takes about <strong>1 hour 25–30 minutes</strong> for{" "}
+              <strong>¥2,800</strong>, with 48 departures a day from Terminal 1 until <strong>23:20</strong> and your
+              cases in the hold. To a hotel door, Yasaka&apos;s shared shuttle is <strong>¥4,300</strong> per person
+              and MK&apos;s flat-rate taxi from ¥23,800 per car plus tolls. The old ICOCA &amp; HARUKA set has not been
+              sold since September 2023. JR West, Kansai Airport and Kansai Airport Transportation, last checked{" "}
+              {CHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Going to Osaka instead? See the{" "}
@@ -355,28 +376,65 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Every option</span>
-          <h2 className={styles.sectionTitle}>What Is the Fastest Way from Kansai Airport to Kyoto?</h2>
+          <h2 className={styles.sectionTitle}>How Do You Get from Kansai Airport to Kyoto?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The HARUKA, at about 75 minutes with no change. The bus is 10 to 15 minutes slower and ¥100 dearer but
-            runs an hour later; the shuttle and the cars go to your door. One row per way of getting there, adult
-            one-way fares.
+            By the HARUKA in about 75 minutes for ¥2,700 with no change, or by the limousine bus in about 1 hour 25–30
+            minutes for ¥2,800. The bus runs an hour later; the shuttle and the cars go to your door. One row per way of
+            getting there, adult one-way fares.
           </p>
           <SimpleTable
-            head={["Option", "Time", "Adult fare", "Service", "Luggage"]}
-            rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.service, r.bags])}
+            head={["Option", "Adult fare", "Time", "First–last / frequency", "Luggage", "Book ahead?"]}
+            rows={modeRows.map((r) => [r.mode, r.fare, r.time, r.service, r.bags, r.book])}
           />
           <p className={styles.bodyText} style={note}>
-            Last checked {CHECKED}: {ext(HARUKA_URL, "HARUKA One-way Ticket (westjr.co.jp)")};{" "}
+            Last checked: {CHECKED}. {ext(HARUKA_URL, "HARUKA One-way Ticket (westjr.co.jp)")};{" "}
             {ext(HARUKA_TT_URL, "HARUKA timetable (JR West)")}; {ext(KIX_HARUKA_URL, "Kansai Airport's HARUKA page")} and{" "}
             {ext(KIX_TRAIN_URL, "train times")}; {ext(BUS_URL, "Kansai Airport Transportation, Kyoto route")};{" "}
+            {ext(KIX_BUS_URL, "Kansai Airport bus stops")};{" "}
             {ext(KIX_TAXI_URL, "Kansai Airport taxi, shuttle and flat-rate fares")}. Times are planning figures; the bus
             runs longer in traffic, and Terminal 2 buses leave about 15 minutes before the Terminal 1 times.
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              HARUKA ticket on Klook →
+            </KlookLink>
+            <KlookLink href={kansaiAirportLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Limousine bus on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookTripPrep
+          label="Same day"
+          heading="What Should You Book for the Same Day in Kyoto?"
+          intro="The rest of the arrival day: a room by Kyoto Station, a first Kyoto tour, data, and the bags for the flight home. Klook prices change by date, so open a listing for the figure on yours."
+          items={kansaiAirportKyotoTripPrep}
+        />
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Cheapest</span>
+          <h2 className={styles.sectionTitle}>What Is the Cheapest Way from Kansai Airport to Kyoto?</h2>
+          <p className={styles.bodyText}>
+            The HARUKA One-way Ticket at ¥2,700 is the cheapest direct ride, ¥100 under the ¥2,800 limousine bus. The{" "}
+            <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> 1-day costs the same ¥2,700
+            and covers the HARUKA&apos;s non-reserved seats, so it is level on the airport leg and ahead the moment you
+            ride JR again that day — to Fushimi Inari, Arashiyama or Nara. If you also fly home from Kansai Airport,
+            the bus return ticket is ¥5,100 within 14 days against ¥5,600 for two singles. Pass price{" "}
+            {ext(PASS_URL, "westjr.co.jp")}, {CHECKED_LONG}.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              HARUKA One-way Ticket →
+            </KlookLink>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kansai Area Pass →
+            </KlookLink>
+          </div>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Train or bus</span>
-          <h2 className={styles.sectionTitle}>HARUKA vs Limousine Bus to Kyoto: Which Should You Take?</h2>
+          <h2 className={styles.sectionTitle}>Is the Bus or HARUKA Better from Kansai Airport to Kyoto?</h2>
           <p className={styles.bodyText}>
             The HARUKA if you can lift your bags onto a rack: it is about 75 minutes against the bus&apos;s 1 hour 25 to
             30, it costs ¥100 less, and it does not sit in traffic. The bus if you have more than you can carry through
@@ -395,50 +453,42 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
           </div>
         </section>
 
-        <KlookTripPrep
-          label="Book before you land"
-          heading="What Should You Book Before Flying into Kansai for Kyoto?"
-          intro="A room by Kyoto Station, data, and the HARUKA ticket — which cannot be bought inside Japan. Klook prices change by date, so open a listing for the figure on yours."
-          items={kansaiAirportKyotoTripPrep}
-        />
-
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Tickets</span>
-          <h2 className={styles.sectionTitle}>Is the ICOCA &amp; HARUKA Worth It?</h2>
+          <span className={styles.sectionLabel}>Bus stop</span>
+          <h2 className={styles.sectionTitle}>Where Do You Catch the Limousine Bus to Kyoto at KIX?</h2>
           <p className={styles.bodyText}>
-            It no longer exists: JR West stopped selling ICOCA &amp; HARUKA on 30 September 2023, saying most visitors
-            already held an ICOCA ({ext(ICOCA_PRESS_URL, "JR West news release, 26 July 2023")}). The visitor discount
-            now is the <strong>HARUKA One-way Ticket</strong> — ¥2,700 to Kyoto, ¥1,350 for a child — sold to foreign
-            passport holders entering as Temporary Visitors, and not inside Japan, so it is bought before you fly. Buy
-            an ICOCA separately at Kansai-airport Station for Kyoto&apos;s buses and subway. The other ticket worth
-            pricing is the <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link>: the 1-day pass
-            is also ¥2,700 and covers the HARUKA&apos;s non-reserved seats, so it is level on the airport leg and ahead
-            the moment you ride JR again that day — to Fushimi Inari, Arashiyama or Nara. Pass price{" "}
-            {ext(PASS_URL, "westjr.co.jp")}, {PASS_CHECKED}.
+            At <strong>bus stop No. 8</strong> outside the 1st floor of Terminal 1, or <strong>stop No. 2</strong>{" "}
+            outside Terminal 2. Tickets (¥2,800, child ¥1,400) are sold at the ticket windows by the bus and taxi stops
+            outside Terminal 1, in front of each limousine bus stop at Terminal 2, and from the machines beside them;
+            no reservation is taken from the airport, so you buy and board. The Kyoto bus calls at Terminal 2 first and
+            reaches Terminal 1 about 15 minutes later, so a Terminal 2 arrival boards earlier than the Terminal 1
+            times in the table. It ends at Kyoto Station&apos;s Hachijo Exit, the shinkansen side of the station.
+            Stops from {ext(KIX_BUS_URL, "Kansai Airport's bus page")} and times from{" "}
+            {ext(BUS_URL, "Kansai Airport Transportation")}, last checked {CHECKED}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              HARUKA One-way Ticket →
-            </KlookLink>
-            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Kansai Area Pass →
+            <KlookLink href={kansaiAirportLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Limousine bus ticket →
             </KlookLink>
           </div>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Late arrivals</span>
-          <h2 className={styles.sectionTitle}>What If I Land at Kansai Airport Late at Night?</h2>
+          <h2 className={styles.sectionTitle}>What Time Is the Last Train from Kansai Airport to Kyoto?</h2>
           <p className={styles.bodyText}>
-            Work back from two times: the last HARUKA leaves Kansai-airport at <strong>22:16</strong> and reaches Kyoto
-            at 23:32; the last limousine bus to Kyoto leaves Terminal 1 at <strong>23:20</strong> and reaches Kyoto
+            The last HARUKA leaves Kansai-airport at <strong>22:16</strong> and reaches Kyoto at 23:32. The last
+            limousine bus to Kyoto leaves Terminal 1 an hour later, at <strong>23:20</strong>, and reaches Kyoto
             Station at 0:45. Immigration, baggage and customs commonly take an hour after landing, so a flight due after
             about 22:00 should plan on the bus, and one due after about 22:30 on a car or a night by the airport. A
             metered taxi to JR Kyoto Station is about ¥43,150 with tolls, and Kansai Airport adds 20% to the fare
             between 22:00 and 5:00. A car booked ahead is priced per vehicle instead: MK&apos;s flat-rate taxi is from
             ¥23,800 to Kyoto Station plus tolls, and a{" "}
             <K href={kyotoPrivateKixTransfer.url}>private Kyoto transfer on Klook</K> asks for the booking a day ahead.
-            The first HARUKA the next morning is at 6:31 on weekdays and 6:40 at weekends.
+            The first HARUKA the next morning is at about 6:30 on weekdays and 6:40 at weekends. If you are thinking
+            of the old ICOCA &amp; HARUKA discount, JR West stopped selling it on 30 September 2023
+            ({ext(ICOCA_PRESS_URL, "JR West news release")}); the HARUKA One-way Ticket replaced it and is sold
+            outside Japan only, so buy it before you fly.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>Which one fits your arrival?</h3>
           <SimpleTable head={["If you…", "Take", "Why"]} rows={pickRows.map((r) => [r.you, r.pick, r.why])} />
@@ -458,7 +508,7 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Door to door</span>
-          <h2 className={styles.sectionTitle}>Shared Shuttle vs Private Transfer to a Kyoto Hotel?</h2>
+          <h2 className={styles.sectionTitle}>Is a Shared Shuttle or a Private Transfer Better to a Kyoto Hotel?</h2>
           <p className={styles.bodyText}>
             Shared for one or two people, private for three or more. Yasaka&apos;s shared shuttle charges ¥4,300 per
             person to a hotel or home in Kyoto City, and Kansai Airport&apos;s page asks for the booking by 12:00 two days

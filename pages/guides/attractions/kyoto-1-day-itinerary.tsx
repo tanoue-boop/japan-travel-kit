@@ -493,7 +493,9 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             Line, Saturday 28 November timetable); {ext(JRC_URL, "traininfo.jr-central.co.jp")} (every Tokyo departure on
             the day); {ext(HARUKA_URL, "westjr.co.jp")} (HARUKA). Osaka–Kyoto fare from JR West&apos;s Keihanshin fare
             table, {JR_FARE}. Hankyu from Osaka-umeda reaches Kyoto-kawaramachi in about 43 minutes on its own timetable ({ROUTES_READ}),
-            if you would rather arrive at Shijo.
+            if you would rather arrive at Shijo. Flying in instead? The HARUKA, the airport bus and their last
+            departures are compared in{" "}
+            <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Would rather not route it yourself? A guided day from Osaka takes in Kyoto and Nara together — our{" "}
