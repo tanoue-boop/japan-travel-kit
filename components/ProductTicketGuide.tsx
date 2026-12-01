@@ -8,6 +8,9 @@ import { EsimCtaBottom, EsimCtaTop } from "./EsimCta";
 import { articleJsonLd } from "../lib/structured-data";
 import type { PageUpdated } from "../lib/page-dates";
 import type { KlookTour } from "../lib/klook-links";
+import { seoTags } from "./IntlSeo";
+import { Breadcrumb, Disclosure, TRAIL_BASE, breadcrumbJsonLd, faqJsonLd, type Crumb } from "./IntlChrome";
+import { JSONLD_LANG, monthLabel, type TranslatedLocale } from "../lib/i18n";
 
 /**
  * One page = one Klook product (task jtk-20261127-A35).
@@ -67,6 +70,69 @@ export type ProductTicketGuideProps = {
   faq: { q: string; a: string }[];
   related: { href: string; title: string }[];
   banner: { title: string; desc: string; label: string };
+  /**
+   * Set only on a translated edition (task jtk-20261201-TR03, the first A35 page to be
+   * translated). The head then comes from seoTags (canonical, og:locale, hreflang), the
+   * breadcrumb starts from the edition's own trail, and the fixed labels below switch to
+   * that language. Left unset, every English page renders exactly as before.
+   */
+  locale?: TranslatedLocale;
+};
+
+/** The fixed words this component owns, per translated edition. English stays inline below. */
+type Labels = {
+  updated: (month: string) => string;
+  quickAnswer: string;
+  sameDayLabel: string;
+  /** The small line under each same-day card: desc plus the Klook prompt. */
+  sameDayArrow: (desc: string) => string;
+  faqHeading: string;
+  relatedLabel: string;
+  relatedTitle: string;
+  relatedArrow: string;
+};
+
+const LABELS: Record<TranslatedLocale, Labels> = {
+  ko: {
+    updated: (m) => `${m} 업데이트`,
+    quickAnswer: "결론부터",
+    sameDayLabel: "같은 날 함께",
+    sameDayArrow: (d) => `${d} · 클룩에서 보기 →`,
+    faqHeading: "자주 묻는 질문",
+    relatedLabel: "함께 읽기",
+    relatedTitle: "다른 가이드",
+    relatedArrow: "가이드 보기 →",
+  },
+  "zh-tw": {
+    updated: (m) => `${m}更新`,
+    quickAnswer: "快速解答",
+    sameDayLabel: "同一天順遊",
+    sameDayArrow: (d) => `${d}。在 Klook 查看 →`,
+    faqHeading: "常見問題",
+    relatedLabel: "延伸閱讀",
+    relatedTitle: "其他攻略",
+    relatedArrow: "看攻略 →",
+  },
+  "zh-cn": {
+    updated: (m) => `${m}更新`,
+    quickAnswer: "快速解答",
+    sameDayLabel: "同一天顺路",
+    sameDayArrow: (d) => `${d}。在 Klook 查看 →`,
+    faqHeading: "常见问题",
+    relatedLabel: "延伸阅读",
+    relatedTitle: "其他攻略",
+    relatedArrow: "看攻略 →",
+  },
+  th: {
+    updated: (m) => `อัปเดต ${m}`,
+    quickAnswer: "คำตอบโดยสรุป",
+    sameDayLabel: "เที่ยวต่อในวันเดียวกัน",
+    sameDayArrow: (d) => `${d} · ดูใน Klook →`,
+    faqHeading: "คำถามที่พบบ่อย",
+    relatedLabel: "อ่านต่อ",
+    relatedTitle: "คู่มือเที่ยวอื่น ๆ",
+    relatedArrow: "อ่านคู่มือ →",
+  },
 };
 
 const Chevron = () => (
@@ -112,6 +178,204 @@ function Table({ table }: { table: GuideTable }) {
 }
 
 export default function ProductTicketGuide(p: ProductTicketGuideProps) {
+  return p.locale ? <TranslatedGuide {...p} locale={p.locale} /> : <EnglishGuide {...p} />;
+}
+
+/** Hero, body sections and closing banner — shared by both editions. */
+function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labels | null; updatedLabel: string }) {
+  return (
+    <>
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          {/* JSX text, not a template string, on the English side: React writes the same "<!-- -->" split as before. */}
+          {t ? <p className={styles.eyebrow}>{t.updated(updatedLabel)}</p> : <p className={styles.eyebrow}>Updated {updatedLabel}</p>}
+          <h1 className={styles.heroTitle}>{p.h1}</h1>
+          <p className={styles.heroSubtitle}>{p.subtitle}</p>
+          <div className={styles.heroBadges}>
+            {p.badges.map((b) => (
+              <span key={b} className={styles.heroBadge}>
+                <span className={styles.heroBadgeCheck}>✓</span> {b}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.content}>
+        {t ? (
+          <Disclosure />
+        ) : (
+          <div className={styles.disclosure}>
+            <p className={styles.disclosureText}>
+              <strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. We may earn a
+              small commission if you book through them, at no extra cost to you.{" "}
+              <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
+            </p>
+          </div>
+        )}
+
+        <section className={styles.bodySection}>
+          {p.answer}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              {p.main.label}
+            </KlookLink>
+          </div>
+        </section>
+
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>{t ? t.quickAnswer : "Quick Answer"}</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              {p.stats.map((s) => (
+                <div key={s.label} className={styles.verdictStat}>
+                  <p className={styles.verdictStatLabel}>{s.label}</p>
+                  <p className={styles.verdictStatValue}>{s.value}</p>
+                </div>
+              ))}
+            </div>
+            <p className={styles.verdictText}>{p.verdict}</p>
+            <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
+              {p.main.label}
+            </KlookLink>
+          </div>
+        </div>
+
+        <EsimCtaTop />
+
+        {p.sections.map((s) => (
+          <section key={s.title} className={s.table ? styles.comparisonSection : styles.bodySection}>
+            <span className={styles.sectionLabel}>{s.label}</span>
+            <h2 className={styles.sectionTitle}>{s.title}</h2>
+            {s.body}
+            {s.table ? <Table table={s.table} /> : null}
+            {s.ctas?.length ? (
+              <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+                {s.ctas.map((c) => (
+                  <KlookLink key={c.label} href={c.href} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                    {c.label}
+                  </KlookLink>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ))}
+
+        <section className={styles.relatedSection}>
+          <span className={styles.sectionLabel}>{t ? t.sameDayLabel : "Same trip, same day"}</span>
+          <h2 className={styles.sectionTitle}>{p.sameDay.heading}</h2>
+          <p className={styles.bodyText}>{p.sameDay.intro}</p>
+          <div className={styles.relatedGrid}>
+            {p.sameDay.tours.map((tour) => (
+              <KlookLink key={tour.url} href={tour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.relatedCard}>
+                <div className={styles.relatedIcon}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 18l6-13 5 8 3-4 4 9z" />
+                    <line x1="2" y1="21" x2="22" y2="21" />
+                  </svg>
+                </div>
+                <div className={styles.relatedMeta}>
+                  <p className={styles.relatedTitle}>{tour.title}</p>
+                  {t ? (
+                    <span className={styles.relatedArrow}>{t.sameDayArrow(tour.desc)}</span>
+                  ) : (
+                    <span className={styles.relatedArrow}>{tour.desc} · View on Klook →</span>
+                  )}
+                </div>
+              </KlookLink>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>{p.links}</section>
+
+        <EsimCtaBottom />
+
+        <section className={styles.faqSection}>
+          <span className={styles.sectionLabel}>FAQ</span>
+          <h2 className={styles.sectionTitle}>{t ? t.faqHeading : "Common Questions"}</h2>
+          <div className={styles.faqList}>
+            {p.faq.map((item, i) => (
+              <details key={item.q} className={styles.faqItem}>
+                <summary className={styles.faqSummary}>
+                  <span>{i + 1}. {item.q}</span>
+                  <svg className={styles.faqChevron} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div className={styles.faqBody}>{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.relatedSection}>
+          <span className={styles.sectionLabel}>{t ? t.relatedLabel : "Related guides"}</span>
+          <h2 className={styles.sectionTitle}>{t ? t.relatedTitle : "Keep Reading"}</h2>
+          <div className={styles.relatedGrid}>
+            {p.related.map((r) => (
+              <Link key={r.href} href={r.href} className={styles.relatedCard}>
+                <div className={styles.relatedIcon}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="3" width="16" height="14" rx="3" />
+                    <line x1="4" y1="10" x2="20" y2="10" />
+                    <path d="M7 21l2-4M17 21l-2-4" />
+                  </svg>
+                </div>
+                <div className={styles.relatedMeta}>
+                  <p className={styles.relatedTitle}>{r.title}</p>
+                  <span className={styles.relatedArrow}>{t ? t.relatedArrow : "Read guide →"}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <div className={styles.ctaBanner}>
+          <div className={styles.ctaBannerInner}>
+            <h2 className={styles.ctaBannerTitle}>{p.banner.title}</h2>
+            <p className={styles.ctaBannerDesc}>{p.banner.desc}</p>
+            <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
+              {p.banner.label}
+            </KlookLink>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** A translated edition: seoTags head, the edition's breadcrumb trail, translated labels. */
+function TranslatedGuide(p: ProductTicketGuideProps & { locale: TranslatedLocale }) {
+  const trail: Crumb[] = [...TRAIL_BASE[p.locale], { label: p.crumb }];
+  return (
+    <>
+      <Head>
+        {seoTags({ route: p.route, title: p.title, desc: p.description })}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(p.faq) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: articleJsonLd({
+              route: p.route,
+              headline: p.title,
+              description: p.description,
+              updated: p.updated,
+              inLanguage: JSONLD_LANG[p.locale],
+            }),
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(trail, p.route) }} />
+      </Head>
+      <Breadcrumb trail={trail} />
+      <GuideBody p={p} t={LABELS[p.locale]} updatedLabel={monthLabel(p.updated.iso, p.locale)} />
+    </>
+  );
+}
+
+function EnglishGuide(p: ProductTicketGuideProps) {
   const url = `${SITE}${p.route}`;
   return (
     <>
@@ -178,155 +442,7 @@ export default function ProductTicketGuide(p: ProductTicketGuideProps) {
         </div>
       </div>
 
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>Updated {p.updated.label}</p>
-          <h1 className={styles.heroTitle}>{p.h1}</h1>
-          <p className={styles.heroSubtitle}>{p.subtitle}</p>
-          <div className={styles.heroBadges}>
-            {p.badges.map((t) => (
-              <span key={t} className={styles.heroBadge}>
-                <span className={styles.heroBadgeCheck}>✓</span> {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className={styles.content}>
-        <div className={styles.disclosure}>
-          <p className={styles.disclosureText}>
-            <strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. We may earn a
-            small commission if you book through them, at no extra cost to you.{" "}
-            <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
-          </p>
-        </div>
-
-        <section className={styles.bodySection}>
-          {p.answer}
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              {p.main.label}
-            </KlookLink>
-          </div>
-        </section>
-
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>Quick Answer</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-              {p.stats.map((s) => (
-                <div key={s.label} className={styles.verdictStat}>
-                  <p className={styles.verdictStatLabel}>{s.label}</p>
-                  <p className={styles.verdictStatValue}>{s.value}</p>
-                </div>
-              ))}
-            </div>
-            <p className={styles.verdictText}>{p.verdict}</p>
-            <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
-              {p.main.label}
-            </KlookLink>
-          </div>
-        </div>
-
-        <EsimCtaTop />
-
-        {p.sections.map((s) => (
-          <section key={s.title} className={s.table ? styles.comparisonSection : styles.bodySection}>
-            <span className={styles.sectionLabel}>{s.label}</span>
-            <h2 className={styles.sectionTitle}>{s.title}</h2>
-            {s.body}
-            {s.table ? <Table table={s.table} /> : null}
-            {s.ctas?.length ? (
-              <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-                {s.ctas.map((c) => (
-                  <KlookLink key={c.label} href={c.href} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-                    {c.label}
-                  </KlookLink>
-                ))}
-              </div>
-            ) : null}
-          </section>
-        ))}
-
-        <section className={styles.relatedSection}>
-          <span className={styles.sectionLabel}>Same trip, same day</span>
-          <h2 className={styles.sectionTitle}>{p.sameDay.heading}</h2>
-          <p className={styles.bodyText}>{p.sameDay.intro}</p>
-          <div className={styles.relatedGrid}>
-            {p.sameDay.tours.map((tour) => (
-              <KlookLink key={tour.url} href={tour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.relatedCard}>
-                <div className={styles.relatedIcon}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 18l6-13 5 8 3-4 4 9z" />
-                    <line x1="2" y1="21" x2="22" y2="21" />
-                  </svg>
-                </div>
-                <div className={styles.relatedMeta}>
-                  <p className={styles.relatedTitle}>{tour.title}</p>
-                  <span className={styles.relatedArrow}>{tour.desc} · View on Klook →</span>
-                </div>
-              </KlookLink>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.bodySection}>{p.links}</section>
-
-        <EsimCtaBottom />
-
-        <section className={styles.faqSection}>
-          <span className={styles.sectionLabel}>FAQ</span>
-          <h2 className={styles.sectionTitle}>Common Questions</h2>
-          <div className={styles.faqList}>
-            {p.faq.map((item, i) => (
-              <details key={item.q} className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  <span>{i + 1}. {item.q}</span>
-                  <svg className={styles.faqChevron} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </summary>
-                <div className={styles.faqBody}>{item.a}</div>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.relatedSection}>
-          <span className={styles.sectionLabel}>Related guides</span>
-          <h2 className={styles.sectionTitle}>Keep Reading</h2>
-          <div className={styles.relatedGrid}>
-            {p.related.map((r) => (
-              <Link key={r.href} href={r.href} className={styles.relatedCard}>
-                <div className={styles.relatedIcon}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="4" y="3" width="16" height="14" rx="3" />
-                    <line x1="4" y1="10" x2="20" y2="10" />
-                    <path d="M7 21l2-4M17 21l-2-4" />
-                  </svg>
-                </div>
-                <div className={styles.relatedMeta}>
-                  <p className={styles.relatedTitle}>{r.title}</p>
-                  <span className={styles.relatedArrow}>Read guide →</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <div className={styles.ctaBanner}>
-          <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>{p.banner.title}</h2>
-            <p className={styles.ctaBannerDesc}>{p.banner.desc}</p>
-            <KlookLink href={p.main.href} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
-              {p.banner.label}
-            </KlookLink>
-          </div>
-        </div>
-      </div>
+      <GuideBody p={p} t={null} updatedLabel={p.updated.label} />
     </>
   );
 }

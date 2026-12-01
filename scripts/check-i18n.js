@@ -335,6 +335,15 @@ const SEARCH_TERMS = {
     ko: "도쿄 교토 신칸센",
     th: "ชินคันเซ็น โตเกียว เกียวโต",
   },
+  // Added 2026-12-01 (TR03): the garden and its fee as Korean (visitkanazawa.jp/kr, gltjp.com/ko),
+  // Taiwan / Hong Kong (visitkanazawa.jp/tw, uptogo.com.tw), Simplified (gs.ctrip.com,
+  // visitkanazawa.jp/cn) and Thai results write them.
+  "/guides/attractions/kenrokuen-garden-tickets": {
+    "zh-tw": "兼六園門票",
+    "zh-cn": "兼六园门票",
+    ko: "겐로쿠엔 입장료",
+    th: "สวนเคนโรคุเอ็น ค่าเข้า",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

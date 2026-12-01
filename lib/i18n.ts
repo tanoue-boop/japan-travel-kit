@@ -857,6 +857,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา",
     thLabel: "โตเกียว ไป เกียวโต",
   },
+  // Added 2026-12-01 (task jtk-20261201-TR03): Kenrokuen (Klook sale on 28 Nov; winter hours and
+  // free early entry), the first ProductTicketGuide (A35) page with translated editions. Titles
+  // lead with the garden's name and the fee word each market's results use: 겐로쿠엔 입장료
+  // (visitkanazawa.jp/kr, gltjp.com/ko), 兼六園門票 (visitkanazawa.jp/tw, uptogo.com.tw),
+  // 兼六园门票 (gs.ctrip.com, visitkanazawa.jp/cn) and สวนเคนโรคุเอ็น ค่าเข้า (Thai results).
+  {
+    en: "/guides/attractions/kenrokuen-garden-tickets",
+    zhTw: "/zh-tw/guides/attractions/kenrokuen-garden-tickets",
+    zhTitle: "兼六園門票 2026：開放時間與免費入園",
+    zhLabel: "兼六園門票",
+    zhCn: "/zh-cn/guides/attractions/kenrokuen-garden-tickets",
+    zhCnTitle: "兼六园门票 2026：开放时间与免费入园",
+    zhCnLabel: "兼六园门票",
+    ko: "/ko/guides/attractions/kenrokuen-garden-tickets",
+    koTitle: "겐로쿠엔 입장료 2026: 운영 시간, 무료 입장",
+    koLabel: "겐로쿠엔 입장료",
+    th: "/th/guides/attractions/kenrokuen-garden-tickets",
+    thTitle: "สวนเคนโรคุเอ็น ค่าเข้า 2026: เวลาเปิด เข้าฟรี",
+    thLabel: "ค่าเข้าสวนเคนโรคุเอ็น",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

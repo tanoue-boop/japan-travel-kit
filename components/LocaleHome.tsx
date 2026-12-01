@@ -145,6 +145,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/dotonbori-river-cruise",
           "/zh-tw/guides/attractions/umeda-sky-building-tickets",
           "/zh-tw/guides/attractions/osaka-castle-tickets",
+          "/zh-tw/guides/attractions/kenrokuen-garden-tickets",
           "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/zh-tw/guides/attractions/osaka-attractions-pass",
           "/zh-tw/guides/attractions/fuji-q-highland-tickets",
@@ -223,6 +224,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "空中庭園展望台成人 ¥2,000，9:30–22:30 開放、不需預約。大阪周遊卡只在 15:00 前免費，附大阪日落時間表。",
       "/zh-tw/guides/attractions/osaka-castle-tickets":
         "天守閣成人 ¥1,200，9:00–18:00 開放、最後入場 17:30。城內另有御座船等 4 項收費設施，5 項合計 ¥5,200，持大阪周遊卡全部免費。",
+      "/zh-tw/guides/attractions/kenrokuen-garden-tickets":
+        "成人 ¥320、6～17 歲 ¥100，65 歲以上出示證件免費。10 月 16 日至 2 月底 8:00–17:00、最後入園 16:30，11 月至 2 月 6:00–7:45 可從蓮池門口與隨身坂口免費入園，12 月 31 日至 1 月 3 日免費開放。",
       "/zh-tw/guides/attractions/osaka-attractions-pass":
         "1 日 ¥3,500、2 日 ¥5,000，市區鐵路與巴士無限搭乘，約 40 處景點各免費入場一次。當天門票合計超過 ¥2,680 才划算，不含環球影城與海遊館，附 1 日與 2 日行程。",
       "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets":
@@ -331,6 +334,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/dotonbori-river-cruise",
           "/zh-cn/guides/attractions/umeda-sky-building-tickets",
           "/zh-cn/guides/attractions/osaka-castle-tickets",
+          "/zh-cn/guides/attractions/kenrokuen-garden-tickets",
           "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/zh-cn/guides/attractions/osaka-attractions-pass",
           "/zh-cn/guides/attractions/fuji-q-highland-tickets",
@@ -409,6 +413,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "空中庭园观景台成人 ¥2,000，9:30–22:30 开放，不需要预约。大阪周游卡仅在 15:00 前免费，附大阪日落时间表。",
       "/zh-cn/guides/attractions/osaka-castle-tickets":
         "天守阁成人 ¥1,200，9:00–18:00 开放，最后入场 17:30。城内还有御座船等 4 项收费设施，5 项合计 ¥5,200，持大阪周游卡全部免费。",
+      "/zh-cn/guides/attractions/kenrokuen-garden-tickets":
+        "成人 ¥320、6～17 岁 ¥100，65 岁以上出示证件免费。10 月 16 日至 2 月底 8:00–17:00、最晚入场时间 16:30，11 月至 2 月 6:00–7:45 可从莲池门口和随身坂口免费入园，12 月 31 日至 1 月 3 日免费开放。",
       "/zh-cn/guides/attractions/osaka-attractions-pass":
         "1 日 ¥3,500、2 日 ¥5,000，市内铁路与巴士无限次乘坐，约 40 处景点各免费入场一次。当天门票合计超过 ¥2,680 才划算，不含环球影城与海游馆，附 1 日与 2 日行程。",
       "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets":
@@ -526,6 +532,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-go-kart",
           "/ko/guides/attractions/umeda-sky-building-tickets",
           "/ko/guides/attractions/osaka-castle-tickets",
+          "/ko/guides/attractions/kenrokuen-garden-tickets",
           "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/ko/guides/attractions/osaka-attractions-pass",
           "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo",
@@ -608,6 +615,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "공중정원 전망대 입장료는 성인 ¥2,000, 9:30~22:30 운영하며 예약은 필요 없습니다. 주유패스 무료 입장은 15:00 전까지이고, 오사카 일몰 시간표도 정리했습니다.",
       "/ko/guides/attractions/osaka-castle-tickets":
         "천수각 입장료는 성인 ¥1,200, 9:00~18:00 운영하고 입장 마감은 17:30입니다. 고자부네 놀잇배 등 성 안의 유료 시설 5곳은 합계 ¥5,200이고, 오사카 주유패스로는 모두 무료입니다.",
+      "/ko/guides/attractions/kenrokuen-garden-tickets":
+        "성인 ¥320, 6~17세 ¥100이고 65세 이상은 신분증을 제시하면 무료입니다. 10월 16일~2월 말 8:00~17:00, 입장 마감 16:30이며, 11~2월 6:00~7:45에는 렌치몬 입구와 즈이신자카 입구로 무료 입장할 수 있고 12월 31일~1월 3일은 무료 개원일입니다.",
       "/ko/guides/attractions/osaka-attractions-pass":
         "1일권 ¥3,500, 2일권 ¥5,000이며 시내 전철과 버스를 무제한으로 타고 약 40곳에 한 번씩 무료로 입장할 수 있습니다. 하루 입장료 합계가 ¥2,680을 넘으면 이득이고 USJ와 가이유칸은 포함되지 않습니다.",
       "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets":
@@ -694,6 +703,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/tokyo-go-kart",
           "/th/guides/attractions/umeda-sky-building-tickets",
           "/th/guides/attractions/osaka-castle-tickets",
+          "/th/guides/attractions/kenrokuen-garden-tickets",
           "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/th/guides/attractions/osaka-attractions-pass",
           "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo",
@@ -774,6 +784,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ผู้ใหญ่ ¥2,000 เปิด 9:30–22:30 น. ไม่ต้องจองรอบ Osaka Amazing Pass เข้าฟรีเฉพาะก่อน 15:00 น. พร้อมตารางเวลาพระอาทิตย์ตกที่โอซาก้า",
       "/th/guides/attractions/osaka-castle-tickets":
         "หอหลักผู้ใหญ่ ¥1,200 เปิด 9:00–18:00 น. เข้าได้ถึง 17:30 น. ในเขตปราสาทมีจุดเสียเงินรวม 5 แห่ง รวม ¥5,200 และเข้าฟรีทั้งหมดด้วย Osaka Amazing Pass",
+      "/th/guides/attractions/kenrokuen-garden-tickets":
+        "ผู้ใหญ่ ¥320 อายุ 6–17 ปี ¥100 อายุ 65 ปีขึ้นไปเข้าฟรีเมื่อแสดงบัตร 16 ต.ค.–สิ้นเดือน ก.พ. เปิด 8:00–17:00 น. เข้าได้ถึง 16:30 น. พ.ย.–ก.พ. เข้าฟรี 6:00–7:45 น. ทางประตูเร็นจิมงและซุยชินซากะ และเข้าฟรี 31 ธ.ค.–3 ม.ค.",
       "/th/guides/attractions/osaka-attractions-pass":
         "1 วัน ¥3,500 และ 2 วัน ¥5,000 นั่งรถไฟและรถบัสในเมืองได้ไม่จำกัดเที่ยว เข้าชมฟรีราว 40 แห่ง แห่งละครั้ง คุ้มเมื่อค่าเข้าชมในวันนั้นเกิน ¥2,680 ใช้กับ USJ และไคยูคังไม่ได้ พร้อมแผนเที่ยว 1 วันและ 2 วัน",
       "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets":

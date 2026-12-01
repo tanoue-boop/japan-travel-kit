@@ -78,6 +78,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/tokyo-skytree-tickets",
       "/zh-tw/guides/attractions/umeda-sky-building-tickets",
       "/zh-tw/guides/attractions/osaka-castle-tickets",
+      "/zh-tw/guides/attractions/kenrokuen-garden-tickets",
       "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets",
       "/zh-tw/guides/attractions/osaka-attractions-pass",
       "/zh-tw/guides/attractions/fuji-q-highland-tickets",
@@ -146,6 +147,8 @@ const BLURBS: Record<string, string> = {
     "大阪海遊館門票：成人依日期 ¥2,700–3,200、國小與國中學生 ¥1,400–1,650、3 歲以上 ¥700–800，電子票約 30 天前開賣並指定入場時段。再入館已於 2026 年 6 月 15 日停止，大阪周遊卡不適用，以及聖瑪麗亞號、天保山大摩天輪與 Captain Line 渡輪。",
   "/zh-tw/guides/attractions/osaka-castle-tickets":
     "大阪城天守閣門票：成人 ¥1,200、大學生與高中生 ¥600、國中生以下免費，9:00–18:00 開放、最後入場 17:30。城內西之丸庭園、大阪城御座船等 5 項收費設施合計 ¥5,200，持大阪周遊卡全部免費。",
+  "/zh-tw/guides/attractions/kenrokuen-garden-tickets":
+    "兼六園門票：成人（18 歲以上）¥320、6～17 歲 ¥100，團體 ¥250／¥80，65 歲以上出示證件免費。10 月 16 日至 2 月底 8:00–17:00（最後入園 16:30），3 月 1 日至 10 月 15 日 7:00–18:00；11 月至 2 月 6:00–7:45 可從蓮池門口與隨身坂口免費入園，櫻花季、百萬石祭、8 月 14～16 日、11 月 3 日與 12 月 31 日至 1 月 3 日免費開放。",
   "/zh-tw/guides/attractions/tokyo-joypolis-tickets":
     "台場的 SEGA 室內遊樂園東京JOYPOLIS：入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000（15:00 起傍晚通行證 ¥5,000），玩到第 5 項就回本。21 項設施中 13 項有身高限制，以及與 teamLab Planets 排在同一天的台場行程。",
   "/zh-tw/guides/attractions/shirakawago-winter-light-up":
