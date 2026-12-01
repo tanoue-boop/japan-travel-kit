@@ -390,6 +390,10 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
               日本行李寄送（英文）
             </Link>
+            ；在機場查電車時刻與巴士乘車處要用到的網卡，6 款價格比較見
+            <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>
+              日本 eSIM 推薦
+            </Link>
             。
           </p>
         </section>

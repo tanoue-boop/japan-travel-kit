@@ -551,7 +551,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
               </div>
             ))}
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>如果河口湖這一天要取代東京市區的一天，先了解您會少掉什麼：我們的<Link href="/guides/attractions/tokyo-3-day-itinerary" hrefLang="en">東京三天行程（英文）</Link>列出市區三天能安排多少，結論是三天裡排一天富士山並不划算。如果您想要溫泉環線而不是山景，<Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en">箱根（英文）</Link>比較容易自己去，因為一張周遊券就涵蓋整個環線：<Link href="/zh-tw/guides/attractions/hakone-free-pass">箱根周遊券</Link>，從新宿出發 2 日 ¥7,100。如果雲霄飛車才是真正的目的，同一條巴士路線上河口湖的前一站就是富士急樂園，免費入園，我們的<Link href="/zh-tw/guides/attractions/fuji-q-highland-tickets">富士急樂園門票</Link>攻略比較了一日券與按次付費。</p>
+          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>如果河口湖這一天要取代東京市區的一天，先了解您會少掉什麼：我們的<Link href="/guides/attractions/tokyo-3-day-itinerary" hrefLang="en">東京三天行程（英文）</Link>列出市區三天能安排多少，結論是三天裡排一天富士山並不划算。如果您想要溫泉環線而不是山景，<Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en">箱根（英文）</Link>比較容易自己去，因為一張周遊券就涵蓋整個環線：<Link href="/zh-tw/guides/attractions/hakone-free-pass">箱根周遊券</Link>，從新宿出發 2 日 ¥7,100。如果雲霄飛車才是真正的目的，同一條巴士路線上河口湖的前一站就是富士急樂園，免費入園，我們的<Link href="/zh-tw/guides/attractions/fuji-q-highland-tickets">富士急樂園門票</Link>攻略比較了一日券與按次付費。巴士座位、周遊巴士時刻與天氣預報都要在手機上查，網卡怎麼選請看<Link href="/zh-tw/guides/esim/best-esim-japan">日本 eSIM 推薦</Link>。</p>
         </section>
 
         <section className={styles.bodySection}>
