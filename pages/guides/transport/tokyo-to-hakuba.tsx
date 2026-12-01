@@ -442,8 +442,9 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
             the monorail to Hamamatsucho (15 minutes) and JR to Tokyo (5 minutes) first. That is two changes with a ski
             bag on the day you land. The alternative is a coach booked from Narita or Haneda straight to the main Hakuba
             resorts, with ski equipment and one piece of luggage per person included — or a night in Tokyo, with the
-            city suitcase sent to the airport by{" "}
-            <Link href="/guides/transport/japan-luggage-delivery">luggage delivery</Link> for the flight home.
+            city suitcase sent to the airport for the flight home (see{" "}
+            <Link href="/guides/transport/japan-luggage-delivery">luggage delivery in Japan</Link>: hand it in two days
+            before you fly).
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-11-30 — {ext(HAPPO_TRAIN_URL, "Happo-one, access by train")}; coach details from the

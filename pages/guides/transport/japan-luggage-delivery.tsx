@@ -11,6 +11,7 @@ import {
   hanedaLimousineBus,
   kansaiAirportLuggageDelivery,
   kantoKansaiLuggageDelivery,
+  luggageBeforeYouLandPrep,
   luggageDeliveryTripPrep,
   naritaLimousineBus,
   osakaKyotoHotelLuggageDelivery,
@@ -61,8 +62,21 @@ const CHECKED = checkedLabel(CHECKED_ISO);
  * page (Yamato same-day 06:30–10:30, 06:30–09:50 at T3; Sagawa orders 06:30–14:00).
  * Haneda, Kansai Airport, JR Central and the Klook terms were not re-read and keep CHECKED_ISO.
  */
-const YAMATO_CHECKED_ISO = "2026-11-28";
+/**
+ * 1 Dec 2026 (task-jtk-20261201-03, Klook path for AI-answered queries): re-read by node fetch —
+ * Yamato's Airport TA-Q-BIN page and both calculator JSONs (every Kanto and Kansai figure on this
+ * page unchanged), the same-day page (¥5,780 / ¥3,470), Narita's baggage page (floors and hours
+ * unchanged), Haneda's delivery page and Kansai Airport's carrier page. Haneda now lists the T3
+ * Yamato pick-up ("for receipt", 6:00–23:00) on 1F Entrance Plaza, not 2F — corrected below.
+ * Sundays and holidays: Yamato's FAQ a_id 1578 ("土日・祝日や、GW・お盆・年末年始も通常通り集荷・
+ * 配達はしていますか？" → yes; some sales offices close) as shown in the faq.kuronekoyamato.co.jp
+ * search index (the FAQ host returned 429 to node fetch). JR Central and the Klook terms were not
+ * re-read and keep CHECKED_ISO.
+ */
+const YAMATO_CHECKED_ISO = "2026-12-01";
 const YAMATO_CHECKED = checkedLabel(YAMATO_CHECKED_ISO);
+const COUNTERS_CHECKED_ISO = "2026-12-01";
+const YAMATO_HOLIDAY_FAQ_URL = "https://faq.kuronekoyamato.co.jp/app/answers/detail/a_id/1578";
 const AIR_60 = "¥1,600";
 
 const YAMATO_AIRPORT_URL = "https://www.kuronekoyamato.co.jp/ytc/en/send/services/airport/";
@@ -129,6 +143,47 @@ const methodRows: ReactNode[][] = [
   ],
 ];
 
+// (0) Hotel → airport only: method × deadline × price × where you pick it up. Row 1 is the answer.
+// Added 1 Dec 2026 (task-jtk-20261201-03).
+const hotelAirportRows: ReactNode[][] = [
+  [
+    "Short answer: hotel front desk or convenience store, Yamato",
+    "2 days before your flight (3 in some areas)",
+    `${AIR_160} for a size-160 case, Tokyo area → Narita / Haneda or Kansai → Kansai Airport`,
+    "Narita T1 4F · T2 3F · T3 1F · Haneda T3 1F Entrance Plaza · Kansai T1 4F",
+  ],
+  [
+    "Hotel front desk → airport (Yamato Airport TA-Q-BIN)",
+    "Hand in by 2 days before departure, by the counter's sending deadline; the hotel's own cut-off can be earlier",
+    `${AIR_120} (size 120) · ${AIR_160} (160) · ${AIR_200} (200), cash, ${AIRPORT_FEE} airport fee included`,
+    "Yamato: Narita T1 4F and T2 3F 07:00–21:00, T3 1F 06:30–22:30 · Haneda T3 1F Entrance Plaza 6:00–23:00 · Kansai T1 North 4F 6:30–22:30",
+  ],
+  [
+    "Convenience store → airport (Yamato)",
+    "Same 2-day rule",
+    "Same rates; some stores refuse parcels over size 180",
+    "The same Yamato counters",
+  ],
+  [
+    "JAL ABC (booked with the company)",
+    "Kansai Airport: phone reservation 3–4 days before departure",
+    "JAL ABC's own rate, quoted when you book",
+    "Narita T1 4F, T2 3F 07:00–21:00 · Haneda T3 3F Departure Lobby, 24 hours · Kansai T1 South 4F 06:30–23:00",
+  ],
+  [
+    "Klook: Tokyo hotel → Narita / Haneda, same day (Airporter)",
+    "At the hotel by 9:00 on the day; ready at the airport after 16:00",
+    "Per bag, fixed when you book — open the listing for your date",
+    "The airport counter named on the voucher",
+  ],
+  [
+    "Klook: Osaka / Kyoto hotel → Kansai Airport",
+    "Booked in advance; hand-over time on the listing",
+    "Per bag, fixed when you book",
+    "Kansai Airport, the counter named on the voucher",
+  ],
+];
+
 // (1b) Price by size, Yamato's calculator JSON, cash, one way, tax in. Row 1 is the answer.
 const priceRows: ReactNode[][] = [
   ["Short answer", `From ${AIR_60}; a size-160 suitcase is ${AIR_160}`, `From ¥1,060; a size-160 suitcase is ${TK_160}`],
@@ -149,7 +204,7 @@ const counterRows: ReactNode[][] = [
   ["Narita T1 South Wing", "4F: Yamato, JAL ABC and Sagawa, 07:00–21:00", "Arrivals 1F: Yamato 06:30–22:30, JAL ABC"],
   ["Narita T2", "3F: Yamato and JAL ABC, 07:00–21:00", "Arrivals 1F: Yamato 06:30–22:30, JAL ABC, Sagawa"],
   ["Narita T3", "1F: Yamato, 06:30–22:30", "No same-day hotel delivery from T3"],
-  ["Haneda T3 (international)", "3F Departure Lobby: JAL ABC, 24 hours · 2F: Yamato, 6:00–23:00", "Arrivals 2F: Yamato 5:00–23:00, JAL ABC 4:00–25:00"],
+  ["Haneda T3 (international)", "3F Departure Lobby: JAL ABC, 24 hours · 1F Entrance Plaza: Yamato, 6:00–23:00", "Arrivals 2F: Yamato 5:00–23:00, JAL ABC 4:00–25:00"],
   ["Haneda T2 (international area)", "3F International Departure Lobby: Yamato 5:45–23:00, JAL ABC 6:15–23:00", "2F International Arrival Lobby: Yamato 5:45–23:00, JAL ABC 6:15–22:00"],
   ["Haneda T1 / T2 domestic", "1F: Yamato 7:00–21:00, Sagawa 7:00–20:00", "Same counters send bags out"],
   ["Kansai Airport T1", "4F: Yamato (north) 6:30–22:30, JAL ABC (south) 06:30–23:00; Sagawa, Aeroplaza 2F, 8:00–21:00", "Send from 1F: Yamato 6:30–22:30, JAL ABC 06:30–22:30"],
@@ -159,26 +214,29 @@ const counterRows: ReactNode[][] = [
 // 28 Nov 2026 (CTR pass): cut to five. "How does luggage delivery work", "Do hotels forward
 // luggage" and "What is takkyubin" left the FAQ; the first two keep their H2 sections and the
 // takkyubin definition moved into the first answer.
+// 1 Dec 2026: the questions follow the page's question H2s. "How early should you send luggage to
+// Narita or Haneda?" folded into the same-day answer, and "Can I send luggage from the airport to my
+// hotel on arrival?" gave its place to Sundays and holidays.
 const faqItems = [
   {
-    q: "How much is luggage shipping in Japan?",
+    q: "How much does luggage delivery cost in Japan?",
     a: `With Yamato Transport's TA-Q-BIN (takkyubin), from the Tokyo area to Narita or Haneda it costs from ${AIR_60} for a size-60 parcel to ${AIR_200} for size 200; a typical size-160 suitcase is ${AIR_160} in cash, one way, tax and the ${AIRPORT_FEE} airport fee included. The same prices apply from Kansai to Kansai Airport. Hotel to hotel, Tokyo to Kyoto or Osaka is ${TK_120} for size 120 and ${TK_160} for size 160. Parcels over 30 kg are not accepted, and cashless payment is slightly cheaper. Checked on Yamato's own rate calculator ${YAMATO_CHECKED}.`,
   },
   {
-    q: "How early should you send luggage to Narita or Haneda?",
-    a: `Two days before your departure date, or three in some areas, by the sending deadline of the counter you use — that is Yamato's rule for Airport TA-Q-BIN, and Yamato states the deadline varies by drop-off counter (checked ${YAMATO_CHECKED}). A hotel can set an earlier cut-off of its own, so ask at the desk the day you arrive. If you are leaving tomorrow, the same-day hotel-to-airport services sold on Klook are the option: the Airporter listing needs the bag at the hotel by 9:00 and has it at the airport after 16:00.`,
+    q: "Can I send luggage to the airport on the same day?",
+    a: `Not with Yamato's Airport TA-Q-BIN: the bag has to be handed in two days before your departure date (three in some areas), by the sending deadline of the counter you use, and it reaches the airport the day before you fly (checked ${YAMATO_CHECKED}). For the same day, book a hotel-to-airport service in advance — the Airporter listing on Klook takes the bag at a Tokyo hotel by 9:00 and has it at Narita or Haneda after 16:00, which suits an evening flight.`,
   },
   {
     q: "Can you send luggage from Tokyo to Kyoto?",
     a: `Yes. Ordinary TA-Q-BIN from the Tokyo area to Kansai is ${TK_120} for size 120 and ${TK_160} for size 160 in cash, and it goes to the next hotel's front desk. The delivery date depends on the two addresses, so ask the counter and plan to be without the case for a night. For the same day, LuggAgent sells a Kanto-to-Kansai hotel-to-hotel service on Klook. Either way you skip the shinkansen rule for bags over 160 cm, which need a reserved seat with an oversized baggage area.`,
   },
   {
-    q: "Can I send luggage from the airport to my hotel on arrival?",
-    a: `Yes, from the arrivals-floor counters at Narita, Haneda and Kansai Airport. Same-day delivery has a morning window: at Narita, Yamato's same-day service runs 06:30–10:30 from Terminals 1 and 2 (06:30–09:50 at T3) and Sagawa takes same-day orders 06:30–14:00 for 10 Tokyo wards and selected Urayasu hotels. Yamato's example price from Haneda to the 23 wards is ¥5,780 for a size-160 case. Later than that, the bag arrives the next day. Checked ${YAMATO_CHECKED}.`,
+    q: "Where do you pick up luggage at Narita, Haneda and Kansai?",
+    a: "At the counter of the company on your slip, before security: Narita T1 4F, T2 3F and T3 1F; Haneda T3 3F Departure Lobby (JAL ABC, 24 hours) or 1F Entrance Plaza (Yamato, 6:00–23:00); and Kansai Airport T1 4F. Kansai Airport Terminal 2 has no counter, so Terminal 2 passengers collect in Terminal 1. For a flight before 7:00 at Narita, contact the delivery company in advance. Checked on the three airports' own pages on 1 December 2026.",
   },
   {
-    q: "Where do I pick up luggage I sent to the airport?",
-    a: "At the counter of the company on your slip, on the departure floor before security: Narita T1 4F and T2 3F, Haneda T3 3F Departure Lobby (JAL ABC) or 2F (Yamato), and Kansai Airport T1 4F. Kansai Airport Terminal 2 has no counter, so Terminal 2 passengers collect in Terminal 1. For a flight before 7:00 at Narita, contact the delivery company in advance.",
+    q: "Is takkyubin available on Sundays and holidays?",
+    a: "Yes. Yamato Transport collects and delivers TA-Q-BIN parcels on Saturdays, Sundays and public holidays, and through Golden Week, Obon and the New Year period, as on weekdays. Some Yamato sales offices are closed on those days, so check the office's hours on Yamato's office search before carrying a bag in. Checked on Yamato's FAQ on 1 December 2026.",
   },
 ];
 
@@ -339,15 +397,18 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              Japan luggage delivery with Yamato&apos;s TA-Q-BIN (takkyubin) costs from {AIR_60} to {AIR_200} by size
-              from the Tokyo area to Narita or Haneda — {AIR_160} for a typical size-160 suitcase, cash, the{" "}
-              {AIRPORT_FEE} airport fee included.
+              To send luggage from your hotel to the airport in Japan, hand it to Yamato&apos;s TA-Q-BIN (takkyubin)
+              two days before your flight (three in some areas) and collect it at the airport counter on departure
+              day.
             </strong>{" "}
-            The cut-off is <strong>two days before your flight</strong> (three in some areas), by the drop-off
-            counter&apos;s own sending deadline, and you collect the bag at the airport counter on departure day.
-            For the same day instead, Narita&apos;s Yamato arrival counters take hotel deliveries 06:30–10:30, and
-            the Airporter listing on Klook wants the bag at a Tokyo hotel by 9:00 (Yamato and Narita checked{" "}
-            {YAMATO_CHECKED}).
+            <strong>
+              It costs from {AIR_60} to {AIR_200} per bag by size, and {AIR_160} for a typical size-160 suitcase
+              from the Tokyo area to Narita or Haneda
+            </strong>{" "}
+            (cash, the {AIRPORT_FEE} airport fee included; the same from Kansai to Kansai Airport). Yamato&apos;s
+            Airport TA-Q-BIN needs those two days, so the same-day route is a booked service such as Airporter on
+            Klook, which takes the bag at a Tokyo hotel by 9:00 and has it at Narita or Haneda after 16:00 (Yamato
+            checked {YAMATO_CHECKED}).
           </p>
           <p className={styles.bodyText}>
             Moving between cities rather than flying out? A case over 160 cm (length + width + height) needs a
@@ -358,6 +419,42 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
             covers that booking — or you send the case ahead and ride with a day pack.
           </p>
         </section>
+
+        {/* (0) Hotel → airport, the question most searches ask. Row 1 is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Hotel to airport</span>
+          <h2 className={styles.sectionTitle}>How Do You Send Luggage from Your Hotel to the Airport in Japan?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Two days ahead, the hotel desk or a convenience store and Yamato is the cheapest way; on the day itself,
+            only a booked service gets the bag there. Where you pick it up depends on the company on the slip.
+          </p>
+          <Table
+            head={["Method", "Deadline", "Price (cash, one way, per bag)", "Pick up at Narita T1 / T2 / T3 · Haneda T3 · Kansai"]}
+            rows={hotelAirportRows}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {COUNTERS_CHECKED_ISO} — <Source href={YAMATO_AIRPORT_URL}>Yamato Airport TA-Q-BIN</Source>,{" "}
+            <Source href={NARITA_URL}>Narita Airport, baggage delivery</Source>,{" "}
+            <Source href={HANEDA_URL}>Haneda Airport, home delivery</Source>,{" "}
+            <Source href={KIX_URL}>Kansai Airport, carriers</Source>. Kansai Airport Terminal 2 has no counter:
+            collect in Terminal 1. The Klook rows are the listings&apos; own terms as read on {CHECKED_ISO}.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={tokyoHotelAirportLuggageDelivery.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Book Klook luggage delivery: Tokyo hotel → Narita / Haneda →
+            </KlookLink>
+            <KlookLink href={osakaKyotoHotelLuggageDelivery.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Osaka / Kyoto hotel → Kansai Airport →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookTripPrep
+          label="Book before you land"
+          heading="What Should You Book Before You Land?"
+          intro="The airport train for the morning you fly with a day pack, a pass for the days without the case, and data for the tracking page. Klook prices change by date, so open a listing for the figure on your days."
+          items={luggageBeforeYouLandPrep}
+        />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
@@ -399,13 +496,6 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
           </div>
         </div>
 
-        <KlookTripPrep
-          label="Book on the same trip"
-          heading="What Should You Book with Your Luggage Delivery?"
-          intro="The delivery itself, the hotel it goes to, data for the tracking page, and the airport ride you take without the case. Klook prices change by date, so open a listing for the figure on your days."
-          items={luggageDeliveryTripPrep}
-        />
-
         <EsimCtaTop />
 
         {/* (1) Methods */}
@@ -439,7 +529,7 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
         {/* Cost */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Price</span>
-          <h2 className={styles.sectionTitle}>How Much Is Luggage Shipping in Japan?</h2>
+          <h2 className={styles.sectionTitle}>How Much Does Luggage Delivery Cost in Japan?</h2>
           <p className={styles.bodyText}>
             <strong>
               From {AIR_60} (size 60) to {AIR_200} (size 200) with Yamato from the Tokyo area to Narita or Haneda,
@@ -471,9 +561,12 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
         {/* Timing */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Timing</span>
-          <h2 className={styles.sectionTitle}>How Early Should You Send Luggage to Narita or Haneda?</h2>
+          <h2 className={styles.sectionTitle}>Can I Send Luggage to the Airport on the Same Day?</h2>
           <p className={styles.bodyText}>
-            Two days before your departure date — three in some areas — by the counter&apos;s sending deadline.
+            <strong>
+              Only with a booked service: Yamato&apos;s Airport TA-Q-BIN needs the bag two days before your departure
+              date (three in some areas), by the counter&apos;s sending deadline.
+            </strong>{" "}
             Flying on Saturday means handing the case in on Thursday, and living out of a day bag for two nights. The
             bag reaches the airport the day before you fly and waits at the courier&apos;s counter. A hotel that
             handles the courier sets its own collection time, so ask on arrival rather than on the last evening.
@@ -500,14 +593,14 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
         {/* (2) Airport counters */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>At the airport</span>
-          <h2 className={styles.sectionTitle}>Where Do You Pick Up Luggage at Narita, Haneda and Kansai Airport?</h2>
+          <h2 className={styles.sectionTitle}>Where Do You Pick Up Luggage at Narita, Haneda and Kansai?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             At the counter of the company printed on your slip, on the departure floor before security. Allow time to
             queue before check-in, and at Kansai Airport remember that Terminal 2 has no counter at all.
           </p>
           <Table head={["Airport / terminal", "Collect (sent to the airport)", "Send out on arrival"]} rows={counterRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} — <Source href={NARITA_URL}>Narita Airport, baggage delivery</Source>,{" "}
+            Last checked: {COUNTERS_CHECKED_ISO} — <Source href={NARITA_URL}>Narita Airport, baggage delivery</Source>,{" "}
             <Source href={HANEDA_URL}>Haneda Airport, home delivery</Source>,{" "}
             <Source href={KIX_URL}>Kansai Airport, carriers</Source>. At Narita, Yamato&apos;s same-day service from
             the arrivals counters runs 06:30–10:30 (06:30–09:50 at T3), and for a flight leaving before 7:00 the
@@ -530,6 +623,24 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
               Kansai Airport ⇄ Osaka hotel →
             </KlookLink>
           </div>
+        </section>
+
+        {/* Sundays and holidays */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Weekends</span>
+          <h2 className={styles.sectionTitle}>Is Takkyubin Available on Sundays and Holidays?</h2>
+          <p className={styles.bodyText}>
+            <strong>
+              Yes — Yamato Transport collects and delivers TA-Q-BIN parcels on Saturdays, Sundays and public holidays,
+              and through Golden Week, Obon and the New Year period, as on weekdays.
+            </strong>{" "}
+            Some Yamato sales offices close on those days, so check the office&apos;s hours on Yamato&apos;s office
+            search before carrying a bag in, and ask your hotel when its courier collects at the weekend.
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {YAMATO_CHECKED_ISO} —{" "}
+            <Source href={YAMATO_HOLIDAY_FAQ_URL}>Yamato FAQ, weekends and holidays</Source>.
+          </p>
         </section>
 
         <BookingEsimCard lead="A bag travelling without you comes with a tracking number and a hotel address in Japanese — both are on your phone the day it moves." />
@@ -592,6 +703,13 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
             compares the HARUKA with the limousine bus, which takes cases in the hold.
           </p>
         </section>
+
+        <KlookTripPrep
+          label="Book on the same trip"
+          heading="What Should You Book with Your Luggage Delivery?"
+          intro="The delivery itself, the hotel it goes to, data for the tracking page, and the airport ride you take without the case. Klook prices change by date, so open a listing for the figure on your days."
+          items={luggageDeliveryTripPrep}
+        />
 
         <KlookTourPicks
           heading="Luggage Services on Klook"

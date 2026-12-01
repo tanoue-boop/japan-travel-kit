@@ -11956,6 +11956,30 @@ export const luggageDeliveryTripPrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * "Book before you land" on japan-luggage-delivery, directly under the hotel-to-airport
+ * table (task-jtk-20261201-03): airport access (5%), the Tokyo Subway Ticket (5%) and the
+ * Klook eSIM (20%) — the three things a traveller sending the case ahead still needs.
+ */
+export const luggageBeforeYouLandPrep: KlookTripPrepItem[] = [
+  {
+    ...tripPrepProducts.skyliner,
+    why: "With the suitcase sent from the hotel, Ueno to Narita is a train ride with a day pack. The ticket is for a fixed train, so book it for the morning you fly.",
+  },
+  {
+    ...tripPrepProducts.haruka,
+    why: "Flying out of Kansai: the bag waits at Kansai Airport Terminal 1, 4F, and the Haruka runs from Kyoto and Osaka to the same terminal.",
+  },
+  {
+    ...tripPrepProducts.subway,
+    why: "The days without the case are the days you cross the city most; the 24, 48 or 72-hour pass covers Tokyo Metro and Toei lines.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "The waybill number, the courier's tracking page and your hotel's address in Japanese all need data on the day the bag travels without you.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Luggage delivery cards on the airport, shinkansen, ski and hotel pages — added
 // 21 Nov 2026 (task-jtk-20261121-04, Act). 27664 sold twice from the US on 21 Nov;

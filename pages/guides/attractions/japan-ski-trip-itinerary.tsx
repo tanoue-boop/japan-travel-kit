@@ -685,7 +685,10 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             timetable 12 December 2026 to 26 March 2027) and the direct New Chitose–Niseko coach. The Nozawa
             Onsen Liner from Iiyama needs no booking, and GALA Yuzawa has its own shinkansen station. Ski bags
             travel on the Hakuba and Niseko airport shuttles; on the shinkansen, renting at the resort saves
-            carrying them.
+            carrying them. The city suitcase can go by courier instead: Yamato&apos;s airport service from the
+            Tokyo area to Narita or Haneda is ¥3,170 for a size-160 case, handed in two days before the flight —
+            deadlines and counters are in{" "}
+            <Link href="/guides/transport/japan-luggage-delivery">luggage delivery in Japan</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nozawaOnsenSkiRental.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
