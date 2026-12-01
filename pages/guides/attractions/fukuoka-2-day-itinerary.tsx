@@ -649,7 +649,8 @@ export default function Fukuoka2DayItineraryPage({ updated }: { updated: PageUpd
             Dazaifu and Yanagawa for an easy day with no seat to book: 30 to 45 minutes each way on Nishitetsu. Yufuin
             for an onsen town: the <strong>Yufuin no Mori</strong> takes <strong>2h12m–2h21m</strong> from Hakata,{" "}
             <strong>{YUFUIN_FARE}</strong> one way (¥5,600 online), every seat reserved and sold from one month ahead
-            (JR Kyushu, {JR_TIME}). Coach tours from Fukuoka run 10 to 10.5 hours and add the Beppu hells, often with a
+            (JR Kyushu, {JR_TIME}); the timetable, operating days and seat booking are in our{" "}
+            <Link href="/guides/transport/yufuin-no-mori-train">Yufuin no Mori train</Link> guide. Coach tours from Fukuoka run 10 to 10.5 hours and add the Beppu hells, often with a
             stop at Dazaifu on the way. Six tours are compared in our{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka">Yufuin and Beppu day trip from Fukuoka guide</Link>.
           </p>

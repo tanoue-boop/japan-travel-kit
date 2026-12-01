@@ -146,6 +146,7 @@ const useRows: UseRow[] = [
     why: "eSIMs run on the national networks, so Osaka needs no special plan. At KIX Terminal 1 (1F), SIM vending machines are open 24 hours and the Sakura Mobile counter (06:00–23:00) hands over pre-ordered SIMs and eSIM QR codes; Terminal 2 has no Sakura counter.",
     read: (
       <>
+        <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM for Osaka</Link> ·{" "}
         <Link href="/guides/transport/osaka-airport-transfer" style={inline}>KIX to Osaka</Link> ·{" "}
         <Link href="/guides/esim/japan-airport-sim-cards" style={inline}>Airport SIM cards</Link>
       </>
@@ -277,12 +278,6 @@ const faqItems = [
   {
     q: "How do I buy an eSIM for Japan before I fly?",
     a: `Choose a plan by days and data on the provider's site or app, pay, and the QR code arrives by email or in the app; install it at home on Wi-Fi. Simbye has the lowest list prices of the five compared here (from ${FROM}, prices checked ${pricesChecked}) and code ${SIMBYE_DISCOUNT_CODE} takes another ${SIMBYE_DISCOUNT_PERCENT}% off.`,
-  },
-  {
-    q: "Which eSIM should I get for Osaka and Kyoto?",
-    a: `The same Japan eSIM as for Tokyo: these eSIMs run on Japan's national networks, so no city needs its own plan. Pick by days and data — a week with 5 GB from ${providerPlan(WEEK)}${
-      UNL_WEEK ? `, or unlimited for a week from ${providerPlan(UNL_WEEK)}` : ""
-    }. Landing at Kansai Airport, Sakura Mobile hands over pre-ordered SIMs and eSIM QR codes at its Terminal 1 counter (06:00–23:00).`,
   },
   {
     q: "Will my phone work with a Japan eSIM?",
@@ -487,10 +482,13 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
                 <Link href="/guides/esim/best-esim-japan" style={inline}>best eSIM for Japan</Link> comparison.
               </p>
             </section>
-            <section className={styles.bodySection}>
-              <h2 className={styles.sectionTitle}>Which eSIM should I get for Osaka and Kyoto?</h2>
-              <p className={styles.bodyText}>{faqItems[3].a}</p>
-            </section>
+            {/* 1 Dec 2026 (jtk-20261201-02): the city question moved to its own page, which now owns
+                "esim osaka" / "esim kyoto"; this hub keeps the getting-one steps only. */}
+            <p className={styles.bodyText} style={{ fontSize: "0.86rem", marginBottom: "2rem" }}>
+              Landing at Kansai or Itami, or staying in Osaka, Kyoto or Nara? Prices for a week, KDDI&apos;s povo
+              Osaka eSIM and what the two airports sell are in our{" "}
+              <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM for Osaka</Link> guide.
+            </p>
           </>
         }
         picks={

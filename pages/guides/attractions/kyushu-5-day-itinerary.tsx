@@ -1020,7 +1020,12 @@ export default function Kyushu5DayItineraryPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>What Should You Book Before You Go?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Two sale dates are fixed: the Yufuin no Mori opens one month ahead and the Takachiho boats two weeks ahead.
-            Put those in your calendar, and book the rest when your dates are set.
+            Put those in your calendar, and book the rest when your dates are set. Seat booking, fares and which passes
+            cover the{" "}
+            <Link href="/guides/transport/yufuin-no-mori-train" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Yufuin no Mori train
+            </Link>{" "}
+            are on its own page.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

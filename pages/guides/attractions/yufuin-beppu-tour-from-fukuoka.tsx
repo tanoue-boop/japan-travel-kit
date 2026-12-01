@@ -553,7 +553,12 @@ export default function YufuinBeppuTourFromFukuokaPage({ updated }: { updated: P
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>Going by train?</strong> Check the Yufuin no Mori calendar first, because it does not run
-            every day and every seat is reserved. Some trains continue past Yufuin toward Beppu. For a stay of a
+            every day and every seat is reserved; the timetable, the calendar to February 2027 and how to book a
+            seat are in our{" "}
+            <Link href="/guides/transport/yufuin-no-mori-train" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Yufuin no Mori train
+            </Link>{" "}
+            guide. Some trains continue past Yufuin toward Beppu. For a stay of a
             few days, Klook&apos;s guide lists Hakata, Yufuin and Beppu inside the North Kyushu pass. On a pass, each
             Yufuin no Mori seat still has to be reserved —{" "}
             <Link href="/guides/transport/jr-kyushu-rail-pass#seats" style={{ color: "var(--red)", fontWeight: 600 }}>

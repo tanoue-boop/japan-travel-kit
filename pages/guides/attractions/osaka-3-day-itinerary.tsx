@@ -922,6 +922,14 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
         </section>
 
         <BookingEsimCard lead="Using QR tickets and the USJ app for three days? Get mobile data before you land." />
+        <p className={styles.bodyText} style={{ fontSize: "0.86rem", margin: "-1rem 0 2rem" }}>
+          Which plan covers three days in Osaka, what Kansai Airport sells and KDDI&apos;s 3-day unlimited povo plan
+          are compared in our{" "}
+          <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            eSIM for Osaka
+          </Link>{" "}
+          guide.
+        </p>
 
         <KlookTourPicks
           heading="If You Would Rather Have a Guide for a Day"

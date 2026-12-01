@@ -539,6 +539,14 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
         />
 
         <BookingEsimCard lead="Platform numbers, the bus stand and your hotel map — get mobile data before you land at Kansai." />
+        <p className={styles.bodyText} style={{ fontSize: "0.86rem", margin: "-1rem 0 2rem" }}>
+          One plan covers Kansai Airport, Osaka and Kyoto; what KIX sells on arrival and which plan is cheapest are in
+          our{" "}
+          <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            eSIM for Osaka
+          </Link>{" "}
+          guide.
+        </p>
 
         <EsimCtaBottom />
 

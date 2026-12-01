@@ -13265,3 +13265,40 @@ export const tokyoHakubaSameDayPrep: KlookTripPrepItem[] = [
     why: "The seat, the bus booking and the shuttle times are all checked on a phone between Tokyo Station and the slopes.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// yufuin-no-mori-train, added 1 Dec 2026 (task-jtk-20261201-02).
+//
+// Not in data/klook-adids.json pages (no spare ids left), so every link falls back to
+// ?aid=119070. Every product reuses a constant above or the Yufuin hotel search already
+// used by lib/hotel-stay.ts (destination/p50200619-yufuin). No Klook price.
+// ---------------------------------------------------------------------------
+
+/** Klook hotel search for Yufuin (same id as HOTEL_AREAS.yufuin in lib/hotel-stay.ts). */
+export const yufuinHotelsUrl = klookLink("https://www.klook.com/en-US/destination/p50200619-yufuin/3-hotel/");
+
+/** Same-day block under the first answer on yufuin-no-mori-train: 5% pass, 6.5% hotel and tour, 20% data. */
+export const yufuinNoMoriSameDayPrep: KlookTripPrepItem[] = [
+  {
+    label: jrKyushuRailPass.title,
+    ctaLabel: "Check the JR Kyushu pass →",
+    url: jrKyushuRailPass.url,
+    why: "A Hakata–Yufuin return is ¥12,260 on single tickets; the Northern Kyushu pass is ¥15,000 for 3 days with the Yufuin no Mori seat included, so it pays once Beppu or Nagasaki is on the same days.",
+  },
+  {
+    label: "Hotels in Yufuin",
+    ctaLabel: "Check Yufuin hotels →",
+    url: yufuinHotelsUrl,
+    why: "The last Yufuin no Mori back to Hakata leaves Yufuin at 17:17. A night in Yufuin turns two hours each way into a full day in the town.",
+  },
+  {
+    label: yufuinBeppuNoMoriTour.title,
+    ctaLabel: "Check the Yufuin & Beppu tour →",
+    url: yufuinBeppuNoMoriTour.url,
+    why: "If the train is full on your date, a coach day from Fukuoka covers Yufuin and the Beppu hells in one booking.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Seats open online at 10:00 JST one month ahead and the pickup numbers arrive by email, so data from landing matters.",
+  },
+];

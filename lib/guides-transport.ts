@@ -250,6 +250,15 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 1 Dec 2026 (task jtk-20261201-02).
+    href: "/guides/transport/yufuin-no-mori-train",
+    badge: "Guide",
+    title: "Yufuin no Mori Train 2026: Price, JR Pass & Booking",
+    desc: "Hakata to Yufuin in 2h12–2h21 for ¥6,130 one way with the reserved seat, 3 trains a day, seats from 10:00 JST one month ahead; covered by the JR Pass and the All / Northern Kyushu passes.",
+    group: "passes",
+    city: "other",
+  },
+  {
     href: "/guides/transport/shinkansen-guide",
     badge: "Guide",
     title: "Shinkansen Guide 2026: Tickets, Passes & Tips for First-Timers",

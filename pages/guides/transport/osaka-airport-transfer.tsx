@@ -1060,7 +1060,12 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
             <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>
               SIM card at the airport guide
             </Link>{" "}
-            lists every counter and machine by terminal (checked 20 Nov 2026).
+            lists every counter and machine by terminal (checked 20 Nov 2026). Which plan to buy, KDDI&apos;s povo
+            Osaka eSIM and the free Wi-Fi at KIX and Itami are in our{" "}
+            <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM for Osaka
+            </Link>{" "}
+            guide.
           </p>
         </section>
 

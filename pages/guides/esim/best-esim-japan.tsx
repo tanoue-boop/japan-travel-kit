@@ -1316,7 +1316,12 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             cities and the shinkansen corridor. The choice matters away from them, where Docomo&apos;s network
             is the one the Japan-based operators build their rural plans on; and none of these providers
             publishes a coverage percentage on the pages read, so the honest way to choose is by what the
-            plan actually rides rather than by a claim. The brand on the checkout page is not the network:
+            plan actually rides rather than by a claim. (Staying in Osaka? Our{" "}
+            <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM for Osaka
+            </Link>{" "}
+            page adds KDDI&apos;s povo Osaka eSIM and the Kansai and Itami airport options.) The brand on the
+            checkout page is not the network:
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
