@@ -715,7 +715,9 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             Nagano Station, where the bus leaves, is also the start of the{" "}
             <Link href="/guides/attractions/jigokudani-snow-monkey-tour">Jigokudani snow monkey tour</Link>,
-            which makes a good rest day. For a second resort on the same trip, the{" "}
+            which makes a good rest day; the{" "}
+            <Link href="/guides/attractions/nagano-2-day-itinerary">2-day Nagano itinerary</Link> adds Zenko-ji and
+            Matsumoto Castle around it. For a second resort on the same trip, the{" "}
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link> guide covers the
             village off Iiyama, one stop beyond Nagano on the shinkansen, and the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> sets out

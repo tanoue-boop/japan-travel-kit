@@ -347,7 +347,9 @@ const days: Day[] = [
         guide has the direct shinkansen times, the JR Pass rules and the lift prices in full. If you would rather look at snow than ski on it,
         our{" "}
         <Link href="/guides/attractions/jigokudani-snow-monkey-tour">Jigokudani snow monkey tour guide</Link>{" "}
-        covers the winter day out on the Nagano side, which fits this same slot. If the onsen is the part you
+        covers the winter day out on the Nagano side, which fits this same slot; with two days to give it, the{" "}
+        <Link href="/guides/attractions/nagano-2-day-itinerary">2-day Nagano itinerary</Link> adds Zenko-ji and
+        Matsumoto Castle. If the onsen is the part you
         want and the snow is not, this slot can be a night in Hakone instead, about 90 minutes from Shinjuku
         by Romancecar: our{" "}
         <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}

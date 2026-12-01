@@ -505,6 +505,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/nagano-2-day-itinerary",
+    badge: "Itinerary",
+    title: "2-Day Nagano Itinerary in Winter: Snow Monkeys & Matsumoto",
+    desc: "Two winter days out of Tokyo: the Snow Monkey Park and Zenko-ji (shinkansen ¥8,250, express bus ¥3,000, Snow Monkey Pass ¥5,100), then Matsumoto Castle or a ski night in Nozawa Onsen — timed days, pass maths and winter checks.",
+    group: "cities",
+    city: "other",
+  },
+  {
     href: "/guides/attractions/kyushu-5-day-itinerary",
     badge: "Itinerary",
     title: "Kyushu 5 Day Itinerary (2026): Fukuoka, Beppu, Kumamoto and Takachiho",

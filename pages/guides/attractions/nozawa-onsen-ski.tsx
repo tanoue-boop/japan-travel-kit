@@ -694,7 +694,9 @@ export default function NozawaOnsenSkiPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>What Can You Pair With Nozawa Onsen?</h2>
           <p className={styles.bodyText}>
             The <Link href="/guides/attractions/jigokudani-snow-monkey-tour">Jigokudani snow monkey tour</Link>{" "}
-            is the classic rest day from northern Nagano. For a second resort, the{" "}
+            is the classic rest day from northern Nagano, and the{" "}
+            <Link href="/guides/attractions/nagano-2-day-itinerary">2-day Nagano itinerary</Link> has the 9:48 express
+            bus from Nozawa Onsen to the Snow Monkey Park built into a ski night. For a second resort, the{" "}
             <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link> guide covers the valley
             reached by bus from Nagano, one stop back towards Tokyo on the shinkansen; the{" "}
             <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link> guide has that bus and the direct

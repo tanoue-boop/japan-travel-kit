@@ -682,7 +682,9 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
             <strong>Zenko-ji</strong> is in Nagano city, where every route to the park changes, and it
             is the stop several Jigokudani tours on Klook add. On your own, put it on the way back — only
             if you left the park in good time — rather than on the way out, when the park&apos;s
-            closing time is the one that matters.
+            closing time is the one that matters. With a night in Nagano, our{" "}
+            <Link href="/guides/attractions/nagano-2-day-itinerary">2-day Nagano itinerary</Link> times the park
+            and Zenko-ji on one day and Matsumoto Castle or a ski day on the next.
           </p>
           <p className={styles.bodyText}>
             <strong>Shibu Onsen</strong> is the old ryokan street just below the park, and{" "}
