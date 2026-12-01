@@ -214,7 +214,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/attractions/tea-ceremony-japan", title: "Japanese Tea Ceremony in Tokyo (2026): Prices, Where to Book" },
   { href: "/guides/attractions/japan-matcha-experiences", title: "Matcha Experiences in Japan: Uji, Kyoto and Tokyo" },
-  { href: "/guides/attractions/kyoto-kimono-rental", title: "Kyoto Kimono Rental: Shop Prices Compared" },
+  { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
   { href: "/guides/attractions/gion-night-walking-tour", title: "Gion Night Walking Tour" },
   { href: "/guides/attractions/kyoto-maiko-dinner", title: "Kyoto Maiko Dinner" },
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary" },

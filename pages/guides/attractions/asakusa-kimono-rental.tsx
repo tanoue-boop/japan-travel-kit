@@ -494,9 +494,9 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
             against Kyoto, Kamakura or Kanazawa, or you want the general explanation of what a rental
             includes and how the pricing works, that is our{" "}
             <Link href="/guides/attractions/kimono-rental-japan">kimono rental in Japan guide to the best cities</Link>,
-            and if the photographs are the trip, our{" "}
-            <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental guide</Link> covers
-            Gion, Kiyomizu-dera and next-day return. What follows here is the Asakusa detail: the return deadlines, which differ shop to shop
+            and if the photographs are the trip, our guide to{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> compares
+            eight shops in Gion, Kiyomizu and by Kyoto Station, with next-day return prices. What follows here is the Asakusa detail: the return deadlines, which differ shop to shop
             and are earlier than people expect, how long the appointment really takes, which station
             exit to use, and the four places worth photographing once you are dressed.
           </p>
@@ -732,7 +732,7 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kyoto Kimono Rental (2026): Which Area, What&apos;s Included, When to Return</p>
+                <p className={styles.relatedTitle}>Kimono Rental Kyoto 2026: 8 Shops, Prices &amp; Kyoto Station</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

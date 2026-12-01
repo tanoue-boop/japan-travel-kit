@@ -700,9 +700,10 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             guide is the cheapest way to not be the reason for them. And the{" "}
             <strong>Fushimi Inari walk</strong>, if a 6:30 start is more likely to happen with someone
             expecting you. Our{" "}
-            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental Kyoto price comparison</Link>{" "}
-            puts four shops side by side — base plans from ¥2,980 before tax, hair sets and the 17:30
-            return — with the ones nearest Kyoto Station. A tea room fits the same Day 1 loop: the{" "}
+            comparison of{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link>{" "}
+            puts eight shops side by side — base plans from ¥2,980 before tax, hair sets, English and the
+            17:30 return — with the six that have a Kyoto Station store. A tea room fits the same Day 1 loop: the{" "}
             <Link href="/guides/attractions/kyoto-tea-ceremony">Kyoto tea ceremony guide</Link> lists the
             Higashiyama and Gion rooms with their official prices and session lengths.
           </p>
@@ -1264,7 +1265,7 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kimono Rental Kyoto 2026: Prices by Shop, Near Kyoto Station</p>
+                <p className={styles.relatedTitle}>Kimono Rental Kyoto 2026: 8 Shops, Prices &amp; Kyoto Station</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

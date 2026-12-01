@@ -62,6 +62,10 @@ const KIMONO_KYOTO_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_ad
  *   Cancellation (kimono/yukata plans): 50% the day before, 100% on the day.
  *   Cold weather: stole ¥550, haori ¥550; heat-tech with an open neck and leggings can be worn under.
  * Kyokomachi Couple Plan ¥11,000; Aiwafuku yukata mid-June to August (aiwafuku.com/en).
+ *
+ * 1 Dec 2026 (task-jtk-20261201-R07): the Kyoto shop rows are folded into one summary row and the
+ * shop-by-shop detail lives on kyoto-kimono-rental (8 shops), so the two pages stop competing for
+ * "kimono rental kyoto". Waraku's all-inclusive plan read ¥3,680 + tax on 1 Dec (¥3,980 on 27 Nov).
  */
 const TODAY_ISO = "2026-11-27";
 const CHECKED = checkedLabel(TODAY_ISO);
@@ -107,20 +111,18 @@ const priceRows = [
   { shop: "VASARA, 23 shops (Asakusa, Kamakura, Kawagoe, Kyoto, Osaka, Kanazawa and more)", plan: "Standard kimono plan with free simple hair set (women), booked online", price: "¥3,400" },
   { shop: "Rikawafuku, Asakusa (Tokyo)", plan: "Basic Plan (kimono, obi, sandals, bag, dressing, bag storage; no hair)", price: "¥4,500" },
   { shop: "Aiwafuku, Asakusa (Tokyo)", plan: "Women's one-day plan with easy hair set", price: "¥4,300" },
-  { shop: "Aiwafuku, Kyoto", plan: "Women's one-day plan with easy hair set", price: "¥5,500" },
-  { shop: "Waraku, Kyoto (Gion, Kiyomizu, Arashiyama, Kyoto Station)", plan: "All-Inclusive Plan with Hair Styling", price: "¥3,980 + tax" },
-  { shop: "Kyokomachi, Kyoto", plan: "Set Plan / Kyokomachi Plan (booked online; hair set +¥1,100)", price: "¥3,300 / ¥4,400" },
+  { shop: "Kyoto, 8 shops (Okamoto, wargo, VASARA, Kyokomachi, Waraku, Rikawafuku, Yumeyakata, Aiwafuku)", plan: "Basic women's plan; shop by shop in the Kyoto guide (read 1 Dec 2026)", price: "¥2,980 + tax–¥5,500" },
   { shop: "Kyokomachi, Kyoto", plan: "Silk Homongi / Luxurious Silk Furisode (booked online)", price: "¥16,500 / ¥33,000" },
 ];
 
 const cityRows = [
   {
     city: "Kyoto",
-    shops: "Waraku (Gion, Kiyomizu, Arashiyama, Kyoto Station), Aiwafuku, Kyokomachi, VASARA Kyoto Station",
-    prices: "¥3,300–¥5,500",
+    shops: "8 shops compared in the Kyoto guide, 6 of them with a Kyoto Station store",
+    prices: "¥2,980 + tax–¥5,500",
     backdrops: "Hanamikoji, Yasaka Pagoda, Ninenzaka, Kiyomizu-dera; Arashiyama bamboo grove",
     best: "The classic old-town photographs",
-    guide: { href: "/guides/attractions/kyoto-kimono-rental", label: "Kyoto kimono rental: shops compared" },
+    guide: { href: "/guides/attractions/kyoto-kimono-rental", label: "Kimono rental in Kyoto: 8 shops compared" },
   },
   {
     city: "Tokyo — Asakusa",
@@ -208,7 +210,7 @@ const steps = [
 const faqItems = [
   {
     q: "How much does kimono rental cost in Japan?",
-    a: `A standard one-day plan costs ¥3,300 to ¥5,500 at the official shops checked on ${CHECKED}: VASARA charges ¥3,400 online at all 23 of its shops, from Asakusa and Kamakura to Osaka and Kanazawa, Rikawafuku's Asakusa basic plan is ¥4,500, Aiwafuku's women's plan with an easy hair set is ¥4,300 in Asakusa and ¥5,500 in Kyoto, Waraku's Kyoto all-inclusive plan with hair styling is ¥3,980 plus tax, and Kyokomachi's Kyoto plans start at ¥3,300. Silk visiting kimono and furisode plans cost more — ¥16,500 and ¥33,000 online at Kyokomachi. Aiwafuku notes that peak-season prices may vary.`,
+    a: `A standard one-day plan costs ¥3,300 to ¥5,500 at the official shops checked on ${CHECKED}: VASARA charges ¥3,400 online at all 23 of its shops, from Asakusa and Kamakura to Osaka and Kanazawa, Rikawafuku's Asakusa basic plan is ¥4,500, and Aiwafuku's women's plan with an easy hair set is ¥4,300 in Asakusa. In Kyoto, eight shops charge ¥2,980 plus tax to ¥5,500 for a basic plan (read on 1 Dec 2026; compared shop by shop in the Kyoto kimono rental guide). Silk visiting kimono and furisode plans cost more — ¥16,500 and ¥33,000 online at Kyokomachi. Aiwafuku notes that peak-season prices may vary.`,
   },
   {
     q: "How far ahead should I book a kimono rental?",
@@ -422,7 +424,7 @@ export default function KimonoRentalJapanPage({ updated }: { updated: PageUpdate
                   <tr>
                     <td className={styles.tdProvider}>Answer</td>
                     <td colSpan={2} style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
-                      Standard plan ¥3,300–¥5,500 across Japan; silk plans from ¥16,500
+                      Standard plan ¥3,300–¥5,500 across Japan (from ¥2,980 + tax at one Kyoto shop); silk plans from ¥16,500
                     </td>
                   </tr>
                   {priceRows.map((r) => (
@@ -533,10 +535,10 @@ export default function KimonoRentalJapanPage({ updated }: { updated: PageUpdate
             This page compares cities; the city guides compare shops. For shop-by-shop detail, the{" "}
             <Link href="/guides/attractions/asakusa-kimono-rental" style={linkStyle}>Asakusa kimono rental</Link>{" "}
             guide covers the four Asakusa listings, their return times and the photo spots around Senso-ji, and
-            the{" "}
-            <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>Kyoto kimono rental</Link>{" "}
-            guide compares four Kyoto shops by base price, hair set and return time, and names the shops
-            nearest Kyoto Station. To plan the rest of
+            the guide to{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>kimono rental in Kyoto</Link>{" "}
+            compares eight Kyoto shops by area, base price (¥2,980 plus tax to ¥5,500), hair set, English
+            and return time, and lists the six with a Kyoto Station store. To plan the rest of
             the day, see{" "}
             <Link href="/guides/attractions/things-to-do-kyoto" style={linkStyle}>things to do in Kyoto</Link>{" "}
             and{" "}
@@ -779,7 +781,7 @@ export default function KimonoRentalJapanPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kimono Rental Kyoto 2026: Prices by Shop, Near Kyoto Station</p>
+                <p className={styles.relatedTitle}>Kimono Rental Kyoto 2026: 8 Shops, Prices &amp; Kyoto Station</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

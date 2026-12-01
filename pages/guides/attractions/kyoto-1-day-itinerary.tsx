@@ -217,7 +217,7 @@ const related = [
   { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "Kyoto Day Trip from Tokyo" },
   { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "Kyoto & Nara Day Tours from Osaka" },
   { href: "/guides/attractions/things-to-do-kyoto", title: "Things to Do in Kyoto" },
-  { href: "/guides/attractions/kyoto-kimono-rental", title: "Kyoto Kimono Rental Prices Compared" },
+  { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];
 
@@ -414,9 +414,9 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             Route A is the safest single day: one bus to Kiyomizu-dera, then a downhill walk through Sannenzaka,
             Ninenzaka and Maruyama Park into Gion, with nothing to book. Kiyomizu-dera opens at 6:00, so the earlier
             you start, the emptier the lanes. It is also the best day for a kimono, because the walk loops back past the
-            same streets before the shop&apos;s return time — our{" "}
-            <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental</Link> guide compares the shops
-            near Kiyomizu-dera and Gion.
+            same streets before the shop&apos;s return time — our guide to{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> compares eight shops
+            near Kiyomizu-dera, Gion and Kyoto Station.
           </p>
           <SimpleTable head={stopHead} rows={stopRows(routeA)} />
           <p className={styles.bodyText} style={note}>

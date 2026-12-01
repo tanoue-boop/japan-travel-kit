@@ -880,8 +880,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kyoto-kimono-rental",
     badge: "Experience",
-    title: "Kyoto Kimono Rental (2026): Which Area, What's Included, When to Return",
-    desc: "The decision is the area, not the shop: Gion and Kiyomizu put you inside a 25-minute walking route, Arashiyama is a self-contained day, Kyoto Station is a changing room. Plus the 17:30 same-day return.",
+    title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station",
+    desc: "8 Kyoto shops compared: basic plans ¥2,980 + tax to ¥5,500, which include a hair set, which state English-speaking staff, 17:30 returns and the 6 with a Kyoto Station store.",
     group: "experiences",
     city: "kyoto",
   },
