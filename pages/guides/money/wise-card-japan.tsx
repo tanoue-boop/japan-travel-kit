@@ -621,8 +621,9 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
             <a href={JAPAN_POST_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan Post Bank</a>.
             For how this compares with changing cash at an airport counter, see our{" "}
             <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              currency exchange guide
-            </Link>.
+              currency exchange in Japan
+            </Link>{" "}
+            guide.
           </p>
         </section>
 

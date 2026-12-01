@@ -213,7 +213,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary" },
-  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation: Buses, Subway & Passes" },
+  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
   { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "Kyoto Day Trip from Tokyo" },
   { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "Kyoto & Nara Day Tours from Osaka" },
   { href: "/guides/attractions/things-to-do-kyoto", title: "Things to Do in Kyoto" },

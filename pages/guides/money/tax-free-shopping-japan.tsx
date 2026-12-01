@@ -1005,7 +1005,11 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             The 10% consumption tax is not the only percentage in play on a shopping day. Whatever you spend
             has to become yen first, and an exchange counter takes its cut inside the rate it quotes, where you
-            cannot see it. Under the refund system it matters a little more than it used to, because you now
+            cannot see it — the same-day airport and city rates against mid-market are in our{" "}
+            <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              currency exchange in Japan
+            </Link>{" "}
+            guide. Under the refund system it matters a little more than it used to, because you now
             front the tax as well — on a day built around clearing the ¥5,000-per-shop threshold several
             times, that is the one cost worth settling before you land.
           </p>

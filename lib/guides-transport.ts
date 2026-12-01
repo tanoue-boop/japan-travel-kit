@@ -415,8 +415,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kyoto-transportation",
     badge: "Guide",
-    title: "Getting Around Kyoto (2026): Buses, Trains & Taxis Explained",
-    desc: "Kyoto's city bus and subway cover nearly every major sight. We explain how each option works, which IC card to use, when the Subway & Bus day pass pays off, and how to arrive from Tokyo or Kansai Airport.",
+    title: "Kyoto Transportation (2026): Routes to Each Sight & Fares",
+    desc: "From Kyoto Station: Fushimi Inari 5 min by JR, Kiyomizu-dera 12 min on the ¥500 EX bus, Kinkaku-ji by subway and a ¥230 bus. The route and fare to each sight, from the operators' own pages.",
     group: "cities",
     city: "kyoto",
   },

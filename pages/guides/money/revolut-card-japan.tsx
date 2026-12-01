@@ -602,7 +602,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             For more on getting the best yen rate, see our{" "}
-            <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--red)", fontWeight: 600 }}>currency exchange guide</Link>,
+            <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--red)", fontWeight: 600 }}>currency exchange in Japan</Link> guide,
             and for which machines accept foreign cards, our{" "}
             <Link href="/guides/money/atms-in-japan" style={{ color: "var(--red)", fontWeight: 600 }}>ATMs in Japan guide</Link>.
           </p>

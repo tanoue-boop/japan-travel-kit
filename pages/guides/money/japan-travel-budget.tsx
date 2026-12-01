@@ -1525,8 +1525,9 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             transaction: Japan Post Bank publishes ¥220 including tax per use, and Seven Bank publishes no figure at
             all. Our{" "}
             <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
-              currency exchange guide
+              currency exchange in Japan
             </Link>{" "}
+            guide
             covers how much yen to bring and where to change it,{" "}
             <Link href="/guides/money/atms-in-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
               ATMs in Japan

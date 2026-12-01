@@ -73,6 +73,29 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 const CHECKED = checkedLabel("2026-11-05");
 const LAST_CHECKED = "2026-11-21";
 const PASS_CHECKED = checkedLabel(LAST_CHECKED);
+/**
+ * Re-read on 1 December 2026 by node fetch (task jtk-20261201-I01), all unchanged:
+ *   www2.city.kyoto.lg.jp/kotsu/webguide  fare_bus ¥230 / ¥120, EX ¥500 / ¥250; fare_tika
+ *                                         ¥220–¥360 (3–7 km ¥260), from 1 Oct 2025;
+ *                                         limited_express: Kyoto Station to Gojo-zaka 12 min,
+ *                                         Gion 17 min, Ginkakuji-mae 30 min
+ *   city.kyoto.lg.jp/kotsu/page/0000028378 Subway & Bus 1-Day Pass ¥1,100 / ¥550, all city
+ *                                         buses incl. EX buses, both subway lines
+ *   city.kyoto.lg.jp/kotsu/page/0000351261 resident-priority fare within FY2027 (R9),
+ *                                         non-residents ¥350–¥400 程度, national approval first
+ *   inari.jp/access                       JR Nara Line, Inari Station, 5 min from Kyoto Station
+ *   kiyomizudera.or.jp/access             city bus 206 or 100 from Kyoto Station to Gojo-zaka,
+ *                                         then 10 min on foot
+ * JR Sagano Line / Emmachi times and the Tofukuji–Keihan route keep their 5 Nov reading.
+ * Page re-cut the same day around "how to get to each sight": the pass tables now live in
+ * kyoto-subway-bus-pass and the arrival routes in tokyo-to-kyoto / kansai-airport-to-kyoto.
+ */
+const RECHECKED = "2026-12-01";
+const RECHECKED_LABEL = checkedLabel(RECHECKED);
+const TITLE = "Kyoto Transportation (2026): Routes to Each Sight & Fares";
+const H1_TEXT = "Kyoto Transportation (2026): How to Get to Each Sight by Bus, Subway & Train";
+const DESCRIPTION =
+  "Kyoto transportation by sight: JR to Fushimi Inari in 5 min, subway + ¥230 bus to Kinkaku-ji, ¥500 EX bus to Kiyomizu-dera in 12 min. Bus ¥230, not free.";
 const KOTSU = "https://www.city.kyoto.lg.jp/kotsu/page/";
 const OFFICIAL_REL = "noopener noreferrer";
 
@@ -90,40 +113,16 @@ const fareRows = [
 ];
 
 const routeRows = [
-  { to: "Kiyomizu-dera",  route: "EX100 or EX101 to Gojo-zaka, Saturdays, Sundays and holidays",                                   time: "About 12 min",                      fare: "¥500" },
+  { to: "Kiyomizu-dera",  route: "EX100 or EX101 to Gojo-zaka, Saturdays, Sundays and holidays, then about 10 minutes on foot",     time: "About 12 min + 10 min walk",        fare: "¥500" },
+  { to: "Kiyomizu-dera (city bus)", route: "City bus 206 or 100 from Kyoto Station to Gojo-zaka, then about 10 minutes on foot",   time: "Not published",                     fare: "¥230" },
   { to: "Kiyomizu-dera (any day)", route: "JR Nara Line to Tofukuji, Keihan to Kiyomizu-Gojo, then about 20 minutes on foot",     time: "About 25 min plus the transfer",    fare: "JR + Keihan fare" },
   { to: "Kinkaku-ji",     route: "Karasuma subway to Kitaoji, then bus 205 or 204 to Kinkakuji-michi",                             time: "About 15 + 15 min",                 fare: "¥260 + ¥230" },
   { to: "Kinkaku-ji (by JR)", route: "JR Sagano Line to Emmachi, then bus 204 or 205 to Kinkakuji-michi",                          time: "About 7–11 + 9 min",                fare: "JR fare + ¥230" },
   { to: "Fushimi Inari",  route: "JR Nara Line, platforms 8–10, to Inari. The shrine is in front of the exit",                     time: "About 5 min",                       fare: "JR fare" },
   { to: "Arashiyama",     route: "JR Sagano Line Rapid to Saga-Arashiyama, then about 8 minutes on foot to Togetsu-kyo",           time: "About 11 min by Rapid",             fare: "JR fare" },
+  { to: "Gion",           route: "EX100 to Gion, Saturdays, Sundays and holidays",                                                 time: "About 17 min",                      fare: "¥500" },
   { to: "Ginkaku-ji",     route: "EX100 to Ginkakuji-mae, Saturdays, Sundays and holidays",                                        time: "About 30 min",                      fare: "¥500" },
   { to: "Ginkaku-ji (any day)", route: "Karasuma subway to Imadegawa, then city bus. This is the city's own advice for avoiding the direct bus", time: "Not published", fare: "Subway + ¥230" },
-];
-
-/** The ticket table, every price re-read on the operator's site on 21 Nov 2026. */
-const passRows = [
-  { ticket: "Subway & Bus 1-Day Pass",          price: "¥1,100 (child ¥550)",                         covers: "Both subway lines, every city bus including EX100 / EX101, set Kyoto Bus, Keihan Bus and JR Bus routes. Not JR trains or the Randen", suits: "A temple day of five or more bus and subway rides" },
-  { ticket: "Subway 1-Day Pass",                price: "¥800 (child ¥400)",                           covers: "Karasuma and Tozai lines only. No buses",                                                         suits: "Four or more rides staying on the subway" },
-  { ticket: "Bus 1-Day Pass (the old ¥700 one)", price: "Discontinued",                                covers: "Sales ended 30 September 2023; it could not be used after 31 March 2024",                         suits: "Nobody: older guides still list it" },
-  { ticket: "City bus, pay per ride",           price: "¥230 (child ¥120); EX100 / EX101 ¥500",        covers: "One ride in the flat-fare area; ICOCA, Suica and PASMO accepted",                                 suits: "Four rides or fewer in a day" },
-  { ticket: "ICOCA (visitor design)",           price: "¥2,000 including a ¥500 deposit",             covers: "Pays city buses, both subway lines, JR local trains, Keihan and the Randen. Not the shinkansen", suits: "Everyone, and anyone riding JR to Inari or Arashiyama" },
-  { ticket: "WEST QR Kansai Area Pass",         price: "¥2,700 (1 day) to ¥6,700 (4 days), adult",    covers: "JR West local and rapid trains around Kyoto, Osaka, Kobe and Nara, and the HARUKA. Not city buses or the subway", suits: "A Kyoto stay that also takes in Osaka, Nara or Kobe" },
-  { ticket: "WEST QR HARUKA One-way Ticket",    price: "¥2,700 Kansai Airport–Kyoto (child ¥1,350)",   covers: "The HARUKA airport express to Kyoto Station, one way",                                            suits: "Flying into Kansai Airport without a rail pass" },
-];
-
-const breakEvenRows = [
-  { rides: "3 bus rides",                 payg: "¥690",   pass: "Pay per ride, saves ¥410" },
-  { rides: "4 bus rides",                 payg: "¥920",   pass: "Pay per ride, saves ¥180" },
-  { rides: "5 bus rides",                 payg: "¥1,150", pass: "Pass, saves ¥50" },
-  { rides: "2 EX buses + 2 city buses",   payg: "¥1,460", pass: "Pass, saves ¥360" },
-  { rides: "3 subway (¥260) + 3 bus",     payg: "¥1,470", pass: "Pass, saves ¥370" },
-];
-
-const passVsRows = [
-  { scenario: "Five or more rides mixing bus and subway", pick: "Subway & Bus Pass", note: "Kinkaku-ji, Ginkaku-ji and Kiyomizu-dera all end in a bus ride or a walk, and the pass covers the EX buses with no extra charge." },
-  { scenario: "Four or more rides, all on the subway",    pick: "Subway-only Pass",  note: "¥800 against ¥880 at the lowest ¥220 fare, and it pays sooner on longer rides." },
-  { scenario: "Arashiyama or Fushimi Inari by train",     pick: "Suica / ICOCA",     note: "JR and the Randen are not covered by either pass, so pay per ride on these days." },
-  { scenario: "Four rides or fewer",                      pick: "Suica / ICOCA",     note: "Pay-as-you-go is cheaper than the ¥1,100 pass at this level of use." },
 ];
 
 const busTips = [
@@ -207,21 +206,6 @@ const subwayLines = [
   },
 ];
 
-const kyotoAccess = [
-  {
-    title: "From Tokyo: Shinkansen (2 hr 15 min)",
-    desc: "The Nozomi (fastest, not JR Pass valid) takes about 2 hours 15 minutes from Tokyo Station. The Hikari (JR Pass valid) takes roughly 2 hours 45 minutes. Trains depart every 10 minutes during peak hours. IC cards do not cover Shinkansen fares — use a separate ticket or JR Pass.",
-  },
-  {
-    title: "From Osaka (Shin-Osaka): Shinkansen (15 min)",
-    desc: "The quickest option by train. Alternatively, a Hankyu Kyoto Line Limited Express from Osaka-umeda reaches Kyoto-kawaramachi in about 43 minutes on Hankyu's timetable. It is not JR Pass valid, and it puts you downtown rather than at Kyoto Station.",
-  },
-  {
-    title: "From Kansai Airport (KIX): Haruka Express (75 min)",
-    desc: "The JR Haruka runs directly from KIX to Kyoto Station in about 75 minutes, stopping at Shin-Osaka. JR West's WEST QR HARUKA One-way Ticket is ¥2,700 for an adult (¥1,350 child) for visitors on a foreign passport, and it is sold only through overseas travel agencies, not in Japan, so buy it before you fly (checked 21 Nov 2026). The Kansai Area Pass and the JR Pass both cover the Haruka.",
-  },
-];
-
 const tips = [
   {
     title: "Sort out your IC card before you arrive",
@@ -251,7 +235,7 @@ const faqItems = [
   },
   {
     q: "What is the best way to get around Kyoto?",
-    a: "By train first and bus last. Use the subway (¥220–¥360), JR, Keihan or the Randen (¥250 flat) for the long part of each trip, then a ¥230 city bus or a walk for the last stretch. From Kyoto Station, JR reaches Fushimi Inari in about 5 minutes and Saga-Arashiyama in about 11; Kinkaku-ji is the subway to Kitaoji and a bus.",
+    a: "By train first and bus last, with the bus for the final stop or two. Use the subway (¥220–¥360), JR, Keihan or the Randen (¥250 flat) for the long part of each trip, then a ¥230 city bus or a walk for the last stretch. From Kyoto Station, JR reaches Fushimi Inari in about 5 minutes and Saga-Arashiyama in about 11; Kinkaku-ji is the subway to Kitaoji and a bus.",
   },
   {
     q: "Is there a Kyoto bus day pass in 2026?",
@@ -263,7 +247,7 @@ const faqItems = [
   },
   {
     q: "Will tourists pay more for Kyoto buses?",
-    a: "Possibly, but not yet. Kyoto City plans a resident-priority fare within fiscal 2027: ¥200 for residents and about ¥350–¥400 for everyone else, subject to national approval, with the day pass under consideration. As of 21 November 2026 the only fare in force is the ¥230 flat fare.",
+    a: "Possibly, but not yet. Kyoto City plans a resident-priority fare within fiscal 2027: ¥200 for residents and about ¥350–¥400 for everyone else, subject to national approval, with the day pass under consideration. As of 1 December 2026 the only fare in force is the ¥230 flat fare.",
   },
 ];
 
@@ -273,21 +257,18 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
   return (
     <>
       <Head>
-        <title>Kyoto Transportation 2026: Getting Around Kyoto by Bus</title>
-        <meta
-          name="description"
-          content="Kyoto transportation 2026: city bus ¥230 (not free), subway ¥220–¥360, no bus-only day pass. The ¥1,100 Subway & Bus Pass pays from ride 5. Best routes."
-        />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/kyoto-transportation" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Kyoto Transportation 2026: Getting Around Kyoto by Bus" />
+        <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/kyoto-transportation" />
-        <meta property="og:description" content="Kyoto transportation 2026: city bus ¥230 (not free), subway ¥220–¥360, no bus-only day pass. The ¥1,100 Subway & Bus Pass pays from ride 5. Best routes." />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Japan Travel Kit" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Kyoto Transportation 2026: Getting Around Kyoto by Bus" />
-        <meta name="twitter:description" content="Kyoto transportation 2026: city bus ¥230 (not free), subway ¥220–¥360, no bus-only day pass. The ¥1,100 Subway & Bus Pass pays from ride 5. Best routes." />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -307,7 +288,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/transport/kyoto-transportation",
-              headline: "Kyoto Transportation (2026): Getting Around Kyoto by Bus, Subway & Train",
+              headline: H1_TEXT,
               updated,
             }),
           }}
@@ -355,13 +336,13 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Kyoto Transportation (2026): <br />Getting Around Kyoto by Bus, Subway &amp; Train
+            Kyoto Transportation (2026): <br />How to Get to Each Sight by Bus, Subway &amp; Train
           </h1>
           <p className={styles.heroSubtitle}>
-            Fares, routes and the day-pass sum, taken from the operators&apos; own sites, so you spend the day at the temples and not at a bus stop.
+            The fastest bus, subway or train from Kyoto Station to each major sight, with the ride time and fare from the operators&apos; and temples&apos; own pages.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official Fare Table", "Day Pass Break-Even"].map((t) => (
+            {[`Checked ${RECHECKED_LABEL}`, "Route by Sight", "Official Fares"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -380,16 +361,18 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           </p>
         </div>
 
-        {/* Answer-first opening paragraph */}
+        {/* Answer-first opening paragraph — re-cut 1 Dec 2026 around the sights (task jtk-20261201-I01). */}
         <p className={styles.bodyText}>
-          Kyoto transportation works best by train first and bus last: the subway (<strong>¥220–¥360</strong>), JR to
-          Fushimi Inari (about 5 minutes) and Arashiyama (about 11), Keihan, and the Randen (<strong>¥250 flat</strong>)
-          carry you most of the way, and the city bus, a flat <strong>¥230</strong> and not free, covers the last stretch.
-          There is no bus-only day pass any more: the ¥700 Bus 1-Day Pass went off sale on 30 September 2023 and could
-          not be used after 31 March 2024, so the day ticket is the <strong>¥1,100 Subway &amp; Bus 1-Day Pass</strong>,
-          which pays from the fifth ride, and below that ICOCA or Suica per ride is cheaper. Kyoto City plans a
-          non-resident bus fare of about ¥350–¥400 within fiscal 2027, but on {PASS_CHECKED} the only fare in force is
-          ¥230 (Kyoto City Transportation Bureau).
+          <strong>
+            From Kyoto Station, Fushimi Inari is 5 minutes on the JR Nara Line, Kiyomizu-dera is 12 minutes on the
+            ¥500 EX100 or EX101 bus to Gojo-zaka (Saturdays, Sundays and holidays) plus a 10-minute walk, and
+            Kinkaku-ji is the Karasuma subway to Kitaoji (¥260) and a ¥230 bus 205 or 204.
+          </strong>{" "}
+          Gion is 17 minutes and Ginkaku-ji 30 minutes on the EX100, and Arashiyama about 11 minutes by JR Rapid to
+          Saga-Arashiyama. A city bus ride is a flat ¥230 and not free, the subway ¥220–¥360, and the ¥1,100 Subway
+          &amp; Bus 1-Day Pass pays from the fifth ride; Kyoto City&apos;s planned non-resident bus fare of about
+          ¥350–¥400 is not in force on {RECHECKED_LABEL}. Every route is in the{" "}
+          <a href="#routes" style={{ color: "var(--text)", fontWeight: 600 }}>route table ↓</a>
         </p>
         <KlookTripPrep
           label="Book before you land"
@@ -406,6 +389,81 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           compared in{" "}
           <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ color: "var(--text)", fontWeight: 600 }}>Kansai Airport to Kyoto</Link>.
         </p>
+
+        {/* Fastest routes */}
+        <section className={styles.comparisonSection} id="routes">
+          <span className={styles.sectionLabel}>Routes</span>
+          <h2 className={styles.sectionTitle}>How Do You Get From Kyoto Station to Each Sight?</h2>
+          <p className={styles.bodyText}>
+            JR for Fushimi Inari and Arashiyama, the Karasuma subway plus a bus for Kinkaku-ji, and the EX bus for
+            Kiyomizu-dera, Gion and Ginkaku-ji on a Saturday, Sunday or holiday (a ¥230 city bus on other days). Ride
+            times are the operators&apos; own and leave out waiting.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <caption style={{ captionSide: "bottom", padding: "0.6rem 0.75rem", fontSize: "0.82rem", textAlign: "left", color: "var(--text-muted)" }}>
+                  City bus, EX bus and subway fares and times, Fushimi Inari and Kiyomizu-dera access confirmed{" "}
+                  {RECHECKED_LABEL}; JR Sagano Line, Emmachi and Tofukuji routes {CHECKED} (JR West&apos;s JR Odekake,
+                  kyoto.travel). The subway fare is the 3–7 km band.
+                </caption>
+                <thead>
+                  <tr>
+                    {["To", "Route", "Ride time", "Adult fare"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={4} style={{ fontWeight: 700, color: "var(--sumi)" }}>
+                      Verdict: JR for Fushimi Inari (5 min) and Arashiyama (about 11 min), the subway plus a ¥230 bus
+                      for Kinkaku-ji, and the ¥500 EX bus for Kiyomizu-dera, Gion and Ginkaku-ji on Saturdays, Sundays
+                      and holidays.
+                    </td>
+                  </tr>
+                  {routeRows.map((row) => (
+                    <tr key={row.to}>
+                      <td className={styles.tdProvider}>{row.to}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice}>{row.fare}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED} (city bus, EX bus, subway, Fushimi Inari and Kiyomizu-dera rows; JR Sagano Line and
+            Emmachi rows 2026-11-05). Sources:{" "}
+            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html" target="_blank" rel={OFFICIAL_REL}>Kyoto City Bus fares</a>,{" "}
+            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html" target="_blank" rel={OFFICIAL_REL}>Kyoto subway fares</a>,{" "}
+            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/bus/limited_express.html" target="_blank" rel={OFFICIAL_REL}>EX100 / EX101 Sightseeing Express</a>,{" "}
+            <a href="https://www.jr-odekake.net/" target="_blank" rel={OFFICIAL_REL}>JR West Odekake</a>,{" "}
+            <a href="https://kyoto.travel/en/" target="_blank" rel={OFFICIAL_REL}>kyoto.travel</a>,{" "}
+            <a href="https://inari.jp/en/access/" target="_blank" rel={OFFICIAL_REL}>Fushimi Inari Taisha access</a>,{" "}
+            <a href="https://www.kiyomizudera.or.jp/access/" target="_blank" rel={OFFICIAL_REL}>Kiyomizu-dera access</a>.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            For where these rides fit into a real day, see{" "}
+            <Link href="/guides/attractions/things-to-do-kyoto" style={{ fontWeight: 600 }}>
+              the best things to do in Kyoto
+            </Link>
+            , or follow them in order in the{" "}
+            <Link href="/guides/attractions/kyoto-1-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 1 day itinerary</Link>, the{" "}
+            <Link href="/guides/attractions/kyoto-2-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 2-day itinerary</Link>{" "}
+            and the{" "}
+            <Link href="/guides/attractions/kyoto-3-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 3-day itinerary</Link>.
+            The JR ride to Inari is also where the{" "}
+            <Link href="/guides/attractions/fushimi-inari-tour" style={{ fontWeight: 600 }}>Fushimi Inari tour guide</Link>{" "}
+            starts its hike times. In Arashiyama, the{" "}
+            <Link href="/guides/attractions/sagano-romantic-train-tickets" style={{ fontWeight: 600 }}>
+              Sagano Romantic Train
+            </Link>{" "}
+            starts a short walk from Saga-Arashiyama Station.
+          </p>
+        </section>
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
@@ -443,18 +501,18 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
         {/* Fare table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Overview</span>
-          <h2 className={styles.sectionTitle}>What Is the Best Way to Get Around Kyoto?</h2>
+          <h2 className={styles.sectionTitle}>How Much Do Kyoto Buses, the Subway and Trains Cost?</h2>
           <p className={styles.bodyText}>
-            By train first and bus last. The subway, JR, Keihan and the Randen do not sit in traffic, so use them for the
-            long part of each journey, then take a ¥230 bus or walk the last stretch. Each line charges its own fare, as
-            the table shows.
+            A city bus is a flat ¥230, the EX100 and EX101 ¥500, the subway ¥220–¥360 by distance and the Randen ¥250
+            flat. Ride the train or subway for the long part of each trip and the bus for the last stretch; each line
+            charges its own fare.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <caption style={{ captionSide: "bottom", padding: "0.6rem 0.75rem", fontSize: "0.82rem", textAlign: "left", color: "var(--text-muted)" }}>
-                  One-way fares, confirmed {CHECKED} with Kyoto City Transportation Bureau, Keihan and Keifuku Electric
-                  Railway.
+                  One-way fares: city bus, EX bus and subway confirmed {RECHECKED_LABEL} with Kyoto City Transportation
+                  Bureau; Keihan and Keifuku Electric Railway {CHECKED}.
                 </caption>
                 <thead>
                   <tr>
@@ -478,7 +536,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            The official sources checked do not give a JR or Hankyu fare for these trips, so none is printed. Use the operator&apos;s fare
+            Last checked: {RECHECKED} (Kyoto City Transportation Bureau rows). The official sources checked do not give a JR or Hankyu fare for these trips, so none is printed. Use the operator&apos;s fare
             search before you travel. Taxis and rental bikes are left out for the same reason.
           </p>
           <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--sumi)", marginTop: "1.75rem", marginBottom: "0.5rem" }}>
@@ -487,83 +545,10 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText}>
             Yes. You do not need a car in Kyoto: every sight on this page has a train or bus route from Kyoto Station, and
             driving puts you in the same traffic as the buses. The harder part is getting the order right, which is why
-            the route table below starts with the train. One major ticketed sight needs no transport at all: teamLab
+            the route table above starts with the train. One major ticketed sight needs no transport at all: teamLab
             Biovortex Kyoto is a 7-minute walk from the Hachijo East Gate of Kyoto Station on teamLab&apos;s own figure,
             and our <Link href="/guides/attractions/teamlab-kyoto-tickets">teamLab Kyoto tickets and hours guide</Link>{" "}
             covers booking it.
-          </p>
-        </section>
-
-        {/* Fastest routes */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Routes</span>
-          <h2 className={styles.sectionTitle}>How do I get from Kyoto Station to Fushimi Inari, Arashiyama or Kinkaku-ji?</h2>
-          <p className={styles.bodyText}>
-            Take the JR Nara Line to Inari for Fushimi Inari, the JR Sagano Line to Saga-Arashiyama for Arashiyama, and the
-            Karasuma subway plus a bus for Kinkaku-ji. Kiyomizu-dera and Ginkaku-ji are the two where the EX bus is worth
-            it on a Saturday, Sunday or holiday. Ride times are the operators&apos; own and leave out walking and waiting.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <caption style={{ captionSide: "bottom", padding: "0.6rem 0.75rem", fontSize: "0.82rem", textAlign: "left", color: "var(--text-muted)" }}>
-                  Confirmed {CHECKED} with JR West&apos;s JR Odekake, Kyoto City Transportation Bureau and the Kyoto City
-                  Tourism Association&apos;s kyoto.travel. The subway fare is the 3–7 km band and the bus time is the
-                  association&apos;s figure.
-                </caption>
-                <thead>
-                  <tr>
-                    {["To", "Route", "Ride time", "Adult fare"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td colSpan={4} style={{ fontWeight: 700, color: "var(--sumi)" }}>
-                      Verdict: JR for Fushimi Inari (about 5 min) and Arashiyama (about 11 min), the subway plus a ¥230
-                      bus for Kinkaku-ji, and the ¥500 EX bus for Kiyomizu-dera and Ginkaku-ji on Saturdays, Sundays and
-                      holidays.
-                    </td>
-                  </tr>
-                  {routeRows.map((row) => (
-                    <tr key={row.to}>
-                      <td className={styles.tdProvider}>{row.to}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
-                      <td className={styles.tdPrice}>{row.fare}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-05 (ride times and fares). Sources:{" "}
-            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html" target="_blank" rel={OFFICIAL_REL}>Kyoto City Bus fares</a>,{" "}
-            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_tika.html" target="_blank" rel={OFFICIAL_REL}>Kyoto subway fares</a>,{" "}
-            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/bus/limited_express.html" target="_blank" rel={OFFICIAL_REL}>EX100 / EX101 Sightseeing Express</a>,{" "}
-            <a href="https://www.jr-odekake.net/" target="_blank" rel={OFFICIAL_REL}>JR West Odekake</a>,{" "}
-            <a href="https://kyoto.travel/en/" target="_blank" rel={OFFICIAL_REL}>kyoto.travel</a>. The bus fare was re-read on{" "}
-            {PASS_CHECKED} and is unchanged.
-          </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            For where these rides fit into a real day, see{" "}
-            <Link href="/guides/attractions/things-to-do-kyoto" style={{ fontWeight: 600 }}>
-              the best things to do in Kyoto
-            </Link>
-            , or follow them in order in the{" "}
-            <Link href="/guides/attractions/kyoto-1-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 1 day itinerary</Link>, the{" "}
-            <Link href="/guides/attractions/kyoto-2-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 2-day itinerary</Link>{" "}
-            and the{" "}
-            <Link href="/guides/attractions/kyoto-3-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 3-day itinerary</Link>.
-            The JR ride to Inari is also where the{" "}
-            <Link href="/guides/attractions/fushimi-inari-tour" style={{ fontWeight: 600 }}>Fushimi Inari tour guide</Link>{" "}
-            starts its hike times. In Arashiyama, the{" "}
-            <Link href="/guides/attractions/sagano-romantic-train-tickets" style={{ fontWeight: 600 }}>
-              Sagano Romantic Train
-            </Link>{" "}
-            starts a short walk from Saga-Arashiyama Station.
           </p>
         </section>
 
@@ -573,7 +558,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Is the Bus Free in Kyoto?</h2>
           <p className={styles.bodyText}>
             No. Kyoto city buses are not free: the flat fare is <strong>¥230 for adults and ¥120 for children</strong>,
-            confirmed {PASS_CHECKED}. The only way to ride without paying each time is to hold the ¥1,100 Subway &amp;
+            confirmed {RECHECKED_LABEL}. The only way to ride without paying each time is to hold the ¥1,100 Subway &amp;
             Bus 1-Day Pass.
           </p>
           <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--sumi)", marginTop: "1.75rem", marginBottom: "0.5rem" }}>
@@ -592,7 +577,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
             in the flat-fare area within fiscal 2027 (April 2027 to March 2028): <strong>¥200 for residents</strong> and{" "}
             <strong>about ¥350–¥400 for everyone else</strong>. It still needs a city ordinance change and national
             approval, and what happens to the Subway &amp; Bus 1-Day Pass is listed as &quot;under consideration&quot;. On{" "}
-            {PASS_CHECKED} the only fare in force is ¥230, and the pass is ¥1,100. Source:{" "}
+            {RECHECKED_LABEL} the only fare in force is ¥230, and the pass is ¥1,100. Source:{" "}
             <a href={`${KOTSU}0000351261.html`} target="_blank" rel={OFFICIAL_REL}>Kyoto City Transportation Bureau, resident-priority fare outline</a>.
           </p>
         </section>
@@ -691,125 +676,21 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>Day passes</span>
           <h2 className={styles.sectionTitle}>Is There a Kyoto Bus Day Pass in 2026?</h2>
           <p className={styles.bodyText}>
-            Not a bus-only one. The ¥700 Bus 1-Day Pass went off sale on 30 September 2023 and could not be used after
-            31 March 2024; the day ticket that covers city buses now is the <strong>¥1,100 Subway &amp; Bus 1-Day
-            Pass</strong> (¥550 for children). Buy it for a day of five or more rides, the ¥800 Subway 1-Day Pass only if
-            you will stay on the subway, and neither on a day built around JR. Prices confirmed {PASS_CHECKED}. The{" "}
+            Not a bus-only one: the ¥700 Bus 1-Day Pass went off sale on 30 September 2023 and could not be used after
+            31 March 2024, so the day ticket for city buses is the <strong>¥1,100 Subway &amp; Bus 1-Day Pass</strong>{" "}
+            (¥550 for children), which covers both subway lines and every city bus including the EX100 and EX101, but
+            not JR or the Randen. Four ¥230 bus rides come to ¥920 and five to ¥1,150, so it pays from the fifth ride.
+            The ride-by-ride break-even table, the ¥800 Subway 1-Day Pass and where to buy each ticket are in the{" "}
             <Link href="/guides/transport/kyoto-subway-bus-pass" style={{ fontWeight: 600 }}>Kyoto subway and bus pass</Link>{" "}
-            guide has the ride-by-ride break-even table and where to buy each ticket.
+            guide.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Ticket", "Price (adult)", "What it covers", "Who it suits"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td colSpan={4} style={{ fontWeight: 700, color: "var(--sumi)" }}>
-                      Verdict: five or more bus and subway rides in a day, the ¥1,100 Subway &amp; Bus 1-Day Pass; fewer,
-                      ICOCA or Suica per ride; Osaka, Nara or Kobe on the same trip, add the JR-only Kansai Area Pass.
-                    </td>
-                  </tr>
-                  {passRows.map((p) => (
-                    <tr key={p.ticket}>
-                      <td className={styles.tdProvider}>{p.ticket}</td>
-                      <td className={styles.tdPrice}>{p.price}</td>
-                      <td className={styles.tdNetwork}>{p.covers}</td>
-                      <td className={styles.tdBestFor}>{p.suits}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-            Last checked: {LAST_CHECKED}. Sources:{" "}
+          <p className={styles.bodyText} style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED}. Sources:{" "}
             <a href={`${KOTSU}0000028378.html`} target="_blank" rel={OFFICIAL_REL}>Subway &amp; Bus 1-Day Pass</a>,{" "}
-            <a href={`${KOTSU}0000028376.html`} target="_blank" rel={OFFICIAL_REL}>Subway 1-Day Pass</a>,{" "}
             <a href={`${KOTSU}0000028337.html`} target="_blank" rel={OFFICIAL_REL}>Bus 1-Day Pass (withdrawn)</a>,{" "}
             <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html" target="_blank" rel={OFFICIAL_REL}>city bus fares</a>{" "}
-            (Kyoto City Transportation Bureau);{" "}
-            <a href="https://www.westjr.co.jp/global/en/howto/icoca/" target="_blank" rel={OFFICIAL_REL}>ICOCA</a>,{" "}
-            <a href="https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/" target="_blank" rel={OFFICIAL_REL}>WEST QR Kansai Area Pass</a>,{" "}
-            <a href="https://www.westjr.co.jp/global/en/ticket/westqr/haruka/" target="_blank" rel={OFFICIAL_REL}>WEST QR HARUKA One-way Ticket</a>{" "}
-            (JR West). The visitor ICOCA is sold at the JR ticket office at Kansai-airport Station.
+            (Kyoto City Transportation Bureau).
           </p>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            The pass is sold at City Bus and Subway Information Offices, subway stations, bus depots, some convenience
-            stores and on city buses, where it can sell out. It is a separate ticket, not something loaded on to your IC
-            card. On your first bus ride you feed it into the reader, which prints the date; after that, show the date to
-            the driver as you get off. It is not a 24-hour ticket: it runs until the end of service on the day you use it.
-          </p>
-          <p className={styles.bodyText}>
-            <strong>The ¥700 bus pass is gone.</strong> Older guides still mention a ¥700 Bus 1-Day Pass. Sales ended on
-            30 September 2023 and use ended on 31 March 2024, and the bureau moved visitors to the ¥1,100 pass to take
-            pressure off the buses.
-          </p>
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--sumi)", marginTop: "1.75rem", marginBottom: "0.5rem" }}>
-            Is the Kyoto subway and bus pass worth it?
-          </h3>
-          <p className={styles.bodyText}>
-            Yes, from five rides. Four ¥230 bus rides come to ¥920 and five come to ¥1,150, so the fifth ride is where the
-            ¥1,100 pass wins. It wins sooner on longer subway rides or an EX bus at ¥500. Our{" "}
-            <Link href="/guides/transport/kyoto-subway-bus-pass" style={{ fontWeight: 600 }}>Kyoto Subway &amp; Bus Pass guide</Link>{" "}
-            works through a full day.
-          </p>
-          <div className={styles.tableWrap} style={{ marginTop: "0.5rem" }}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <caption style={{ captionSide: "bottom", padding: "0.6rem 0.75rem", fontSize: "0.82rem", textAlign: "left", color: "var(--text-muted)" }}>
-                  Worked from Kyoto City Transportation Bureau&apos;s adult fares, confirmed {CHECKED}.
-                </caption>
-                <thead>
-                  <tr>
-                    {["Your day", "Pay per ride", "Cheaper option against ¥1,100"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {breakEvenRows.map((row) => (
-                    <tr key={row.rides}>
-                      <td className={styles.tdProvider}>{row.rides}</td>
-                      <td className={styles.tdPrice}>{row.payg}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.pass}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--sumi)", marginTop: "1.75rem", marginBottom: "0.5rem" }}>
-            Which pass (or no pass) fits your day?
-          </h3>
-          <div className={styles.tableWrap} style={{ marginTop: "0.5rem" }}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Your day", "Our pick", "Why"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {passVsRows.map((row) => (
-                    <tr key={row.scenario}>
-                      <td className={styles.tdProvider}>{row.scenario}</td>
-                      <td className={styles.tdPrice}>{row.pick}</td>
-                      <td>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             You can also buy a voucher online via Klook in advance and exchange it for the pass after you arrive. If your
             trip also takes in Osaka, Nara or Kobe, compare the JR-only{" "}
@@ -843,18 +724,17 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
         {/* Getting to/from Kyoto */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Getting here</span>
-          <h2 className={styles.sectionTitle}>Getting To and From Kyoto</h2>
-          <div className={styles.stepsList}>
-            {kyotoAccess.map((item, i) => (
-              <div key={i} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>{item.title}</p>
-                  <p className={styles.stepDesc}>{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <h2 className={styles.sectionTitle}>How Do You Get to Kyoto From Tokyo or Kansai Airport?</h2>
+          <p className={styles.bodyText}>
+            By shinkansen from Tokyo, about 2 hours 15 minutes on the Nozomi, and by the JR HARUKA from Kansai Airport,
+            about 75 minutes to Kyoto Station on ¥2,700 with JR West&apos;s WEST QR HARUKA One-way Ticket (checked{" "}
+            {PASS_CHECKED}). Fares and timetables for each are in{" "}
+            <Link href="/guides/transport/tokyo-to-kyoto" style={{ fontWeight: 600 }}>Tokyo to Kyoto</Link>, the HARUKA
+            against the limousine bus and the shuttle in{" "}
+            <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>Kansai Airport to Kyoto</Link>,
+            and Itami in the{" "}
+            <Link href="/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>Osaka airport transfer guide</Link>.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.5rem" }}>
             <KlookLink
               href="https://affiliate.klook.com/redirect?aid=119070&aff_adid=1265372&k_site=https%3A%2F%2Fwww.klook.com%2Fen-GB%2Factivity%2F18400-jr-haruka-airport-express-train-tickets-osaka%2F"
@@ -880,7 +760,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
         {/* Tips */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>Practical tips</span>
-          <h2 className={styles.sectionTitle}>Tips for Getting Around Kyoto</h2>
+          <h2 className={styles.sectionTitle}>What Else Makes Getting Around Kyoto Easier?</h2>
           <div className={styles.whoForGrid}>
             {tips.map((tip) => (
               <div key={tip.title} className={styles.whoForCard}>

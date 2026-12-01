@@ -858,7 +858,7 @@ export default function KimonoRentalJapanPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Kyoto (2026): Buses, Subway &amp; IC Cards</p>
+                <p className={styles.relatedTitle}>Kyoto Transportation (2026): Routes to Each Sight &amp; Fares</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

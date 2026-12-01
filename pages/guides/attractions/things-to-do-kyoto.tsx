@@ -307,7 +307,7 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
           </p>
           <p className={styles.bodyText}>
             For how the two subway lines and the sightseeing bus routes fit together, see{" "}
-            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>getting around Kyoto</Link>.
+            <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>Kyoto transportation</Link> guide.
           </p>
         </section>
 
@@ -751,7 +751,7 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Kyoto (2026): Buses, Subway &amp; IC Cards</p>
+                <p className={styles.relatedTitle}>Kyoto Transportation (2026): Routes to Each Sight &amp; Fares</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

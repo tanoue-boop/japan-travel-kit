@@ -61,8 +61,8 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/currency-exchange-japan",
     badge: "Guide",
-    title: "Currency Exchange in Japan (2026): Best Ways to Get Yen",
-    desc: "Where you exchange your money makes a big difference. We rank the best options from 7-Eleven ATMs to airport counters — and explain which to avoid to get the best yen rate.",
+    title: "Currency Exchange in Japan (2026): Best Rates & Where",
+    desc: "Airport counter, city bureau, bank or ATM: same-day posted rates (1 Dec 2026: $1 = ¥155.12 at Narita, ¥155.62 in Tokyo, ¥159.8 mid-market) and the ATM limits and fees.",
     group: "cash",
     city: "other",
   },

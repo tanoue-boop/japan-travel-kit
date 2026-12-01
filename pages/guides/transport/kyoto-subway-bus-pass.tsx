@@ -294,7 +294,7 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
             </p>
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
               This guide weighs up the pass on its own. For the full picture on buses, subway, and JR, see our{" "}
-              <Link href="/guides/transport/kyoto-transportation" style={{ fontWeight: 600 }}>getting around Kyoto guide</Link>.
+              <Link href="/guides/transport/kyoto-transportation" style={{ fontWeight: 600 }}>Kyoto transportation guide</Link>.
             </p>
           </div>
         </div>
@@ -602,7 +602,7 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Kyoto (2026): Buses, Trains &amp; Taxis Explained</p>
+                <p className={styles.relatedTitle}>Kyoto Transportation (2026): Routes to Each Sight &amp; Fares</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

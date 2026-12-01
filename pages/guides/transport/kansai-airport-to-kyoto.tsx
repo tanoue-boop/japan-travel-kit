@@ -193,7 +193,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/transport/haruka-vs-nankai-rapit", title: "Haruka vs Rapi:t 2026: Which Kansai Airport Train?" },
   { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer Guide: KIX & ITM to the City" },
-  { href: "/guides/transport/kyoto-transportation", title: "Getting Around Kyoto: Buses, Trains & Taxis" },
+  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
   { href: "/guides/attractions/where-to-stay-in-kyoto", title: "Where to Stay in Kyoto" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery" },
   { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass" },

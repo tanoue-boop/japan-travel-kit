@@ -232,7 +232,7 @@ const relatedGuides = [
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/fushimi-inari-tour", title: "Fushimi Inari Tour 2026: Hike Time, Hours & Best Time" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: Prices by Shop, Near Kyoto Station" },
-  { href: "/guides/transport/kyoto-transportation", title: "Getting Around Kyoto (2026): Buses, Trains & Taxis Explained" },
+  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -593,7 +593,7 @@ export default function ArashiyamaBambooForestTourPage({ updated }: { updated: P
             fares are not listed here, so check the operators&apos; sites. Neither Kyoto day pass
             covers JR. See{" "}
             <Link href="/guides/transport/kyoto-transportation" style={{ color: "var(--text)", fontWeight: 600 }}>
-              getting around Kyoto
+              Kyoto transportation
             </Link>{" "}
             for the passes.
           </p>
