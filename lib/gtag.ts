@@ -48,8 +48,25 @@ export const trackAffiliateClick = (params: AffiliateClickParams) => {
   }
 };
 
+/**
+ * Outbound clicks made before React has hydrated (task jtk-20261201-P01).
+ *
+ * The click handler in pages/_app.tsx is attached in a useEffect, so a tap on an
+ * outbound link that is already in the server HTML (the eSIM sticky bar, the boxes near
+ * the top of a page) went unrecorded until hydration finished. Every eSIM link opens in a
+ * new tab, so the page is still there afterwards. This inline snippet (pages/_document.tsx,
+ * right after the gtag stub) keeps those anchors in a queue; _app.tsx sends them through
+ * the same handler once it is attached, then sets `__jtkClickReady` so nothing is queued
+ * twice. Middle clicks (auxclick, button 1) are queued too: they open a tab but fire no
+ * "click" event.
+ */
+export const EARLY_CLICK_SNIPPET = `window.__jtkEarlyClicks=[];(function(){function q(e){if(window.__jtkClickReady)return;if(e.type==='auxclick'&&e.button!==1)return;var t=e.target;if(!t||!t.closest)return;var a=t.closest('a[href]');if(a&&a.hostname&&a.hostname!==location.hostname)window.__jtkEarlyClicks.push({a:a,p:location.pathname});}document.addEventListener('click',q,true);document.addEventListener('auxclick',q,true);})();`;
+
 declare global {
   interface Window {
     gtag: (...args: unknown[]) => void;
+    /** Anchors clicked before hydration, see EARLY_CLICK_SNIPPET. */
+    __jtkEarlyClicks?: { a: Element; p: string }[];
+    __jtkClickReady?: boolean;
   }
 }

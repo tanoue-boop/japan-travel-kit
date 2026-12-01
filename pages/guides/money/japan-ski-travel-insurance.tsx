@@ -23,6 +23,7 @@ import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 
 // The same SafetyWing ambassador link the other two insurance guides use — it is
 // the only approved insurance affiliate on this site. Heymondo and World Nomads
@@ -643,6 +644,9 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             </div>
           </div>
         </div>
+
+        {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~4,400 px down. */}
+        <EsimQuickLine />
 
         {/* Cover checklist (R03 13 Nov; moved directly under the answer and extended 28 Nov 2026). */}
         <section className={styles.comparisonSection}>

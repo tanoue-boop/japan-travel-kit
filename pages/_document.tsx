@@ -1,5 +1,5 @@
 import Document, { Html, Head, Main, NextScript, type DocumentContext, type DocumentInitialProps } from "next/document";
-import { GA_MEASUREMENT_ID } from "../lib/gtag";
+import { EARLY_CLICK_SNIPPET, GA_MEASUREMENT_ID } from "../lib/gtag";
 import { fontVariableClass } from "../lib/fonts";
 import { siteJsonLd } from "../lib/structured-data";
 import { HTML_LANG, localeOf } from "../lib/i18n";
@@ -32,6 +32,8 @@ export default function MyDocument({ lang }: Props) {
                 __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{page_path:window.location.pathname});`,
               }}
             />
+            {/* Queues outbound clicks made before hydration; pages/_app.tsx sends them (lib/gtag.ts). */}
+            <script dangerouslySetInnerHTML={{ __html: EARLY_CLICK_SNIPPET }} />
           </>
         )}
       </Head>

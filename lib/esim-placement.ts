@@ -17,6 +17,8 @@ export const ESIM_PLACEMENT = {
   verdict: "esim-verdict",
   /** components/EsimPromoLine.tsx — a partner's time-limited offer, one line near the top. */
   promo: "esim-promo",
+  /** components/EsimQuickLine.tsx — one Simbye-first line under the opening answer (task jtk-20261201-P01). */
+  quickLine: "esim-quick-line",
 } as const;
 
 /** "/ko/guides/attractions/shibuya-sky-tickets" -> "ko-shibuya-sky-tickets". */

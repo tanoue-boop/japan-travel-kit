@@ -5,6 +5,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import { klookEsim, wiseVsRevolutTripPrep, wiseVsRevolutPayBeforeLand } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
@@ -265,6 +266,9 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
           On both, the Japanese ATM&apos;s own fee is separate; figures checked {CHECKED} on Wise&apos;s and
           Revolut&apos;s own fee pages.
         </p>
+
+        {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~1,900 px down. */}
+        <EsimQuickLine />
 
         {/* Disclaimer */}
         <div className={styles.disclosure}>

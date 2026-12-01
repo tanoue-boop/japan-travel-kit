@@ -5,6 +5,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import { bestTravelInsuranceTripPrep } from "../../../lib/klook-links";
 
@@ -530,6 +531,9 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             <SafetyWingButton label="Check SafetyWing for your dates →" className={styles.verdictBtn} />
           </div>
         </div>
+
+        {/* P01 (1 Dec 2026): one eSIM line under the answer, Simbye first; the first eSIM link was ~1,600 px down. */}
+        <EsimQuickLine />
 
         {/* Pay before you land, right under the insurance answer (task jtk-20261127-R01): Klook eSIM 20%,
             airport train 5%, day tour 6.5%. SafetyWing above stays the main CTA. */}

@@ -7,6 +7,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { osakaAmazingPass, osakaMetroPassChooserPrep, osakaMetroPassTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 
 const METRO_URL =
   "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1267428&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F11515-osaka-metro-1-2-day-pass-osaka%2F";
@@ -402,6 +403,9 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             Check the Osaka Amazing Pass on Klook →
           </KlookLink>
         </div>
+
+        {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~3,600 px down. */}
+        <EsimQuickLine />
 
         {/* Quick Answer */}
         <div className={styles.verdictBox}>

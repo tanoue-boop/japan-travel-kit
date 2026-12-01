@@ -9,6 +9,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { bestTravelCardTripPrep } from "../../../lib/klook-links";
 import { wiseLink, WISE_REL, WISE_PRICING_URL, WISE_CARD_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 
 const WISE_FEES_URL = wiseLink("best-travel-card-japan", WISE_PRICING_URL);
 const WISE_CARD_CTA = wiseLink("best-travel-card-japan", WISE_CARD_URL);
@@ -577,6 +578,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             Get a Wise card before you fly →
           </a>
         </section>
+
+        {/* P01 (1 Dec 2026): one eSIM line under the answer table; the first eSIM link was ~2,500 px down. */}
+        <EsimQuickLine />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>

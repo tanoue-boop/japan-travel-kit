@@ -85,9 +85,14 @@ export default function App({ Component, pageProps }: AppProps) {
     if (!GA_MEASUREMENT_ID) return;
 
     const handleClick = (event: MouseEvent) => {
+      // A middle click opens the link in a new tab without a "click" event; count it too.
+      if (event.type === "auxclick" && event.button !== 1) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
-      const anchor = target.closest("a[href]");
+      trackAnchor(target.closest("a[href]"), window.location.pathname);
+    };
+
+    const trackAnchor = (anchor: Element | null, pagePath: string) => {
       if (!(anchor instanceof HTMLAnchorElement)) return;
 
       let url: URL;
@@ -113,7 +118,7 @@ export default function App({ Component, pageProps }: AppProps) {
         product_type: resolveProductType(partner, url, anchor),
         link_url: anchor.href.slice(0, 200),
         link_domain: url.hostname,
-        page_path: window.location.pathname,
+        page_path: pagePath,
         link_text: (anchor.innerText || anchor.textContent || "").trim().slice(0, 80),
         // Set by a wrapping element where a block needs its own line in the report.
         placement: anchor.closest("[data-placement]")?.getAttribute("data-placement") ?? undefined,
@@ -123,7 +128,18 @@ export default function App({ Component, pageProps }: AppProps) {
     };
 
     document.addEventListener("click", handleClick, true);
-    return () => document.removeEventListener("click", handleClick, true);
+    document.addEventListener("auxclick", handleClick, true);
+    // Clicks queued by EARLY_CLICK_SNIPPET (pages/_document.tsx) before this effect ran.
+    // The flag goes up first so the inline listener stops queueing; both run synchronously
+    // here, so no click falls between them or is sent twice.
+    window.__jtkClickReady = true;
+    const early = window.__jtkEarlyClicks ?? [];
+    window.__jtkEarlyClicks = [];
+    for (const { a, p } of early) trackAnchor(a, p);
+    return () => {
+      document.removeEventListener("click", handleClick, true);
+      document.removeEventListener("auxclick", handleClick, true);
+    };
   }, []);
 
   return (
