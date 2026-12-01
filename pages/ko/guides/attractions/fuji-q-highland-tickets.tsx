@@ -77,15 +77,15 @@ const lastChecked = { marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--te
 
 // Row 1 is the answer; the rest are adult prices as fujiq.jp lists them.
 const priceRows = [
-  ["어떤 입장권을 살까", "대형 코스터 4개 이상 → 1일 자유이용권", "1~2개 → 무료 입장 후 1회씩 결제, 도쿄에서 버스로 → Toku-Q Pack"],
-  ["파크 입장(무료 입장권)", "무료(¥0)", "입장만 포함되며, 놀이기구는 모두 파크 안 발권기에서 결제합니다"],
-  ["1일 자유이용권(프리패스)", "날짜에 따라 ¥6,000~¥7,900", "파크가 제외 대상으로 안내한 어트랙션을 빼고 하루 종일 무제한 탑승합니다"],
+  ["어떤 입장권을 살까", "대형 롤러코스터 4개 이상 → 1일 자유이용권", "1~2개 → 무료 입장 후 개별 탑승권 구매, 도쿄에서 버스로 → Toku-Q Pack"],
+  ["놀이공원 입장(무료 입장권)", "무료(¥0)", "입장만 가능하며, 놀이기구 이용 시 놀이공원 내 발권기에서 탑승권을 별도로 구매해야 합니다"],
+  ["1일 자유이용권(프리패스)", "날짜에 따라 ¥6,000~¥7,900", "놀이공원이 제외 대상으로 안내한 어트랙션을 빼고 하루 종일 무제한 탑승합니다"],
   ["오후 자유이용권", "날짜에 따라 ¥4,100~¥6,000", "13:00부터 무제한 탑승합니다"],
-  ["Sunset★Night Pass", "¥3,700 / ¥4,000", "19:00 이후까지 운영하는 날 16:00부터 사용하며, 당일 파크에서만 판매합니다"],
+  ["Sunset★Night Pass", "¥3,700 / ¥4,000", "19:00 이후까지 운영하는 날 16:00부터 사용하며, 당일 놀이공원에서만 판매합니다"],
   ["토마스랜드 패스", "날짜에 따라 ¥3,000~¥3,500", "토마스랜드 놀이기구 12개를 모두 이용하며, 토마스랜드 밖의 놀이기구는 따로 결제합니다"],
-  ["우선 입장 1일 자유이용권", "월별 요금표", "온라인 전용입니다. 개장 전에 입장하며 그 시간에는 대형 코스터만 운행합니다. 2026년 12월 1일~2027년 2월 5일에는 판매하지 않습니다"],
-  ["가상 대기 1일 자유이용권(분신군)", "1일 자유이용권 요금 + ¥2,000", "Q-chan 앱으로 지정 놀이기구의 대기 줄을 섭니다. 수량 한정이며 성인부터 초등학생까지만 구매할 수 있습니다"],
-  ["대형 코스터 1회", "¥2,000", "Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE"],
+  ["우선 입장 1일 자유이용권", "월별 요금표", "온라인 전용입니다. 개장 전에 입장하며 그 시간에는 대형 롤러코스터만 운행합니다. 2026년 12월 1일~2027년 2월 5일에는 판매하지 않습니다"],
+  ["가상 줄서기 기능이 포함된 1일 자유이용권(분신군)", "1일 자유이용권 요금 + ¥2,000", "Q-chan 앱으로 지정된 놀이기구의 대기 순번을 등록할 수 있습니다. 한정 수량으로 판매하며 성인부터 초등학생까지만 구매할 수 있습니다"],
+  ["대형 롤러코스터 1회", "¥2,000", "Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE"],
 ];
 
 const ageRows = [
@@ -98,20 +98,20 @@ const ageRows = [
 
 // Pay per ride, from fujiq.jp/en/ticket/attraction.html. Row 1 is the break-even.
 const rideRows = [
-  ["손익분기점", "대형 코스터 3개 = ¥6,000", "자유이용권이 가장 저렴한 날의 요금과 같습니다. 대형 코스터 4개(¥8,000)는 어느 날짜든 자유이용권보다 비쌉니다"],
+  ["자유이용권이 더 저렴해지는 기준", "대형 롤러코스터 3개 = ¥6,000", "자유이용권이 가장 저렴한 날의 요금과 같습니다. 대형 롤러코스터 4개(¥8,000)는 어느 날짜든 자유이용권보다 비쌉니다"],
   ["Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE", "1회 ¥2,000", "대부분의 방문객이 타려고 오는 놀이기구입니다"],
   ["Tondemina, Tekkotsubanchou, Nagashimasuka, Fuji Airways, Panic Rock, Desperation Fortress, 3D Shooting Ride", "1회 ¥1,500", "Tentekomai(같은 ¥1,500)는 2027년 7월 하순까지 운영을 중단합니다"],
-  ["Senritsu Meikyu(폐병원 호러 어트랙션)", "그룹당 ¥4,000 / ¥8,000", "최대 4명입니다. 1일 또는 오후 자유이용권이 있으면 ¥4,000, 없으면 ¥8,000이며 시간 지정권으로 판매합니다"],
+  ["전율미궁(폐병원 테마의 공포 체험 시설)", "일행당 ¥4,000 / ¥8,000", "최대 4명입니다. 1일 또는 오후 자유이용권이 있으면 ¥4,000, 없으면 ¥8,000이며 시간 지정권으로 판매합니다"],
   ["토마스랜드 놀이기구", "1회 ¥500", "또는 토마스랜드 패스 ¥3,000~¥3,500"],
 ];
 
 // The Toku-Q Pack, the plain pass and the priority ticket side by side. Row 1 is the answer.
 const compareRows = [
   ["어떤 것을 고를까", "—", "도쿄에서 버스로 간다면 Toku-Q Pack, 이미 호수 근처에 있거나 열차로 간다면 1일 자유이용권을 고르고, 붐비는 날에는 우선 탑승권을 추가하세요."],
-  ["Super Toku-Q Pack(바스타 신주쿠 출발)", "성인 ¥11,100 / 중·고등학생 ¥10,700 / 초등학생 ¥7,100", "왕복 고속버스 + 1일 자유이용권 + 코스터 1개 우선 탑승 1회(9:00~10:00에 사용)"],
+  ["Super Toku-Q Pack(바스타 신주쿠 출발)", "성인 ¥11,100 / 중·고등학생 ¥10,700 / 초등학생 ¥7,100", "왕복 고속버스 + 1일 자유이용권 + 롤러코스터 1개 우선 탑승 1회(9:00~10:00에 사용)"],
   ["Toku-Q Pack(그 밖의 출발지)", "출발지별 요금", "왕복 직행버스 + 1일 자유이용권. 도쿄와 시즈오카 주변 30곳 이상, 그리고 나고야, 교토, 오사카에서 출발합니다"],
   ["1일 자유이용권만", "날짜에 따라 ¥6,000~¥7,900", "무제한 탑승하며, 교통편은 포함되지 않습니다"],
-  ["우선 탑승권(후지큐의 패스트 패스)", "놀이기구와 시간대별 요금, 전 연령 같은 요금", "놀이기구 1개의 대기 시간이 짧아집니다. 자유이용권이나 탑승권이 따로 필요합니다. 3일 전 18:00부터 온라인 판매"],
+  ["우선 탑승권(후지큐의 패스트 패스)", "놀이기구와 시간대별 요금, 연령에 관계없이 동일한 요금", "놀이기구 1개의 대기 시간이 짧아집니다. 자유이용권이나 탑승권이 따로 필요합니다. 3일 전 18:00부터 온라인 판매"],
 ];
 
 const hoursRows = [
@@ -137,46 +137,46 @@ const priceTableCards: KlookSameDayCard[] = [
     ctaLabel: "후지산 고속버스 확인 →",
     url: klookFor(tokyoMtFujiHighwayBus.url, LOCALE),
     kind: "버스",
-    why: "좌석만 예약하는 상품으로, 놀이기구를 1회씩 결제하거나 자유이용권을 파크에서 살 때 맞습니다. 이 버스는 후지큐 하이랜드와 가와구치코에 정차합니다.",
+    why: "버스 좌석만 예약하는 상품으로, 놀이기구별 탑승권을 구매하거나 현장에서 자유이용권을 구매할 분에게 적합합니다. 이 버스는 후지큐 하이랜드와 가와구치코에 정차합니다.",
   },
   {
     label: "가와구치코와 야마나카코 온천 당일 버스 투어(도쿄 출발)",
     ctaLabel: "가와구치코 버스 투어 확인 →",
     url: klookFor(kawaguchikoYamanakakoBusTour.url, LOCALE),
     kind: "투어",
-    why: "일행 중 놀이기구보다 호수를 보고 싶은 사람을 위한 상품으로, 후지산의 같은 쪽을 가이드와 함께 버스로 도는 하루입니다.",
+    why: "일행 중 놀이기구보다 호수를 보고 싶은 사람을 위한 상품으로, 가이드와 함께 버스를 타고 후지산 일대의 호수를 둘러보는 당일 투어입니다.",
   },
   {
     label: "후지카와구치코 호텔",
     ctaLabel: "후지카와구치코 호텔 확인 →",
     url: klookFor(fujikawaguchikoHotels.url, LOCALE),
     kind: "호텔",
-    why: "신주쿠 출발 버스는 파크 다음 정류장이 가와구치코역이므로, 호숫가에서 하룻밤 묵으면 파크 하루를 이틀 여행으로 늘릴 수 있습니다.",
+    why: "신주쿠 출발 버스는 놀이공원 다음 정류장이 가와구치코역이므로, 호숫가에서 하룻밤 묵으면 놀이공원 하루를 이틀 여행으로 늘릴 수 있습니다.",
   },
 ];
 
 const whoFor = [
   {
     title: "Toku-Q Pack / Q Pack을 사야 하는 경우",
-    desc: "차 없이 도쿄에서 출발할 때입니다. 두 상품 모두 1일 자유이용권과 왕복 고속버스를 묶어서 하루 일정을 세 번이 아니라 한 번에 예약할 수 있고, 버스는 다시 환승해야 하는 역이 아니라 파크 전용 터미널에 도착합니다.",
+    desc: "차 없이 도쿄에서 출발할 때입니다. 두 상품 모두 1일 자유이용권과 왕복 고속버스를 묶어서 필요한 왕복 버스와 자유이용권을 세 번 나누어 예약할 필요 없이 한 번에 예약할 수 있고, 버스는 다시 환승해야 하는 역이 아니라 놀이공원 전용 터미널에 도착합니다.",
   },
   {
     title: "자유이용권만 사야 하는 경우",
-    desc: "이미 후지고코 지역에 있거나 열차로 가고, 대형 코스터를 4개 이상 탈 때입니다. 1일 자유이용권은 성인 ¥6,000~¥7,900이고, 대형 코스터 4개를 1회 ¥2,000씩 타면 ¥8,000입니다.",
+    desc: "이미 후지고코 지역에 있거나 열차로 가고, 대형 롤러코스터를 4개 이상 탈 때입니다. 1일 자유이용권은 성인 ¥6,000~¥7,900이고, 대형 롤러코스터 4개를 1회 ¥2,000씩 타면 ¥8,000입니다.",
   },
   {
     title: "입장만 하는 경우",
-    desc: "놀이기구가 목적이 아닐 때입니다. 후지큐는 입장이 무료이고, 파크 안 발권기에서 어트랙션별로 결제할 수 있습니다. 후지산 경치, NARUTO와 토마스 구역, 코스터 1~2개가 목적이라면 이 방법이 맞습니다.",
+    desc: "놀이기구가 목적이 아닐 때입니다. 후지큐는 입장이 무료이고, 놀이공원 내 발권기에서 어트랙션별로 결제할 수 있습니다. 후지산 경치, 나루토와 토마스랜드 테마 구역, 롤러코스터 1~2개가 목적이라면 이 방법이 맞습니다.",
   },
 ];
 
 const steps = [
   {
     title: "입장은 무료이고, 자유이용권은 놀이기구용이라는 점을 알아 두세요",
-    desc: `후지큐 공식 요금 페이지에 따르면 파크는 무료로 입장할 수 있고, 탑승권은 파크 안 발권기에서 판매합니다. 그래서 정할 것은 입장권을 살지가 아니라 1일 자유이용권을 살지, 1회씩 결제할지입니다. ${CHECKED} 확인.`,
+    desc: `후지큐 공식 요금 페이지에 따르면 놀이공원은 무료로 입장할 수 있고, 탑승권은 놀이공원 내 발권기에서 판매합니다. 그래서 정할 것은 입장권을 살지가 아니라 1일 자유이용권을 살지, 1회씩 결제할지입니다. ${CHECKED} 확인.`,
   },
   {
-    title: "대표 요금이 아니라 방문 날짜의 요금을 확인하세요",
+    title: "일반적인 요금이 아닌 실제 방문일의 요금을 확인하세요",
     desc: `요금은 날짜에 따라 달라집니다. 성인 1일 자유이용권은 ¥6,000~¥7,900, 13:00부터 쓰는 오후 자유이용권은 ¥4,100~¥6,000입니다. 후지큐는 월별 요금표를 공개하므로, 예산을 잡기 전에 실제로 갈 날짜의 요금을 확인하세요. ${CHECKED} 확인.`,
   },
   {
@@ -185,7 +185,7 @@ const steps = [
   },
   {
     title: "방문 날짜의 운영 시간과 운영을 중단한 놀이기구를 확인하세요",
-    desc: `운영 시간은 날짜에 따라 달라집니다. 12월 평일 대부분은 10:00~17:00, 12월 주말은 9:00~18:00이고, 월별 페이지에 날마다 운영하지 않는 놀이기구가 나와 있습니다. Tentekomai는 공사로 2027년 7월 하순까지 운영을 중단합니다. ${CHECKED} 확인.`,
+    desc: `운영 시간은 날짜에 따라 달라집니다. 12월 평일 대부분은 10:00~17:00, 12월 주말은 9:00~18:00이고, 월별 운영 일정 페이지에서 날짜별로 운영하지 않는 놀이기구를 확인할 수 있습니다. Tentekomai는 공사로 2027년 7월 하순까지 운영을 중단합니다. ${CHECKED} 확인.`,
   },
 ];
 
@@ -193,23 +193,23 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "후지큐 하이랜드 티켓은 2026년에 얼마인가요?",
-    a: `후지큐 하이랜드는 입장이 무료입니다. 돈이 드는 것은 놀이기구입니다. 1일 자유이용권은 18~64세 성인 ¥6,000~¥7,900, 중·고등학생 ¥5,500~¥7,400, 초등학생 ¥4,400~¥5,100, 1세 이상 유아와 65세 이상 시니어 ¥2,100~¥2,600입니다. 13:00부터 쓰는 오후 자유이용권은 성인 ¥4,100~¥6,000이고, 대형 코스터 1회는 ¥2,000입니다. ${CHECKED}에 fujiq.jp에서 확인한 요금입니다.`,
+    a: `후지큐 하이랜드는 입장이 무료이며, 놀이기구 이용 시에만 요금이 부과됩니다. 1일 자유이용권은 18~64세 성인 ¥6,000~¥7,900, 중·고등학생 ¥5,500~¥7,400, 초등학생 ¥4,400~¥5,100, 1세 이상 유아와 65세 이상 시니어 ¥2,100~¥2,600입니다. 13:00부터 쓰는 오후 자유이용권은 성인 ¥4,100~¥6,000이고, 대형 롤러코스터 1회는 ¥2,000입니다. ${CHECKED}에 fujiq.jp에서 확인한 요금입니다.`,
   },
   {
     q: "후지큐 하이랜드는 입장이 무료인가요?",
-    a: `네. 공식 요금 페이지에 따르면 후지큐 하이랜드는 무료 입장이고(무료 입장권 ¥0), 방문객은 파크 안 발권기에서 탑승권을 삽니다. 일행 중 놀이기구를 타지 않는 사람은 돈을 내지 않고 들어가서 파크와 후지산 경치를 볼 수 있습니다. ${CHECKED} 확인.`,
+    a: `네. 공식 요금 페이지에 따르면 후지큐 하이랜드는 무료 입장이고(무료 입장권 ¥0), 방문객은 놀이공원 내 발권기에서 탑승권을 삽니다. 일행 중 놀이기구를 타지 않는 사람도 무료로 입장해 놀이공원과 후지산 경치를 볼 수 있습니다. ${CHECKED} 확인.`,
   },
   {
     q: "후지큐 자유이용권을 사는 것이 나은가요, 1회씩 결제하는 것이 나은가요?",
-    a: `대형 코스터 수를 세어 보세요. Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE는 1회 ¥2,000이므로 3개는 1일 자유이용권의 최저 요금과 같은 ¥6,000이고, 4개는 어느 날짜의 자유이용권(¥6,000~¥7,900)보다도 비싼 ¥8,000입니다. 4개 이상 탄다면 자유이용권을, 1~2개라면 1회씩 결제하세요. ${CHECKED}에 fujiq.jp에서 확인한 탑승 요금입니다.`,
+    a: `대형 롤러코스터 수를 세어 보세요. Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE는 1회 ¥2,000이므로 3개는 1일 자유이용권의 최저 요금과 같은 ¥6,000이고, 4개는 어느 날짜의 자유이용권(¥6,000~¥7,900)보다도 비싼 ¥8,000입니다. 4개 이상 탄다면 자유이용권을, 1~2개만 탈 예정이라면 개별 탑승권을 구매하세요. ${CHECKED}에 fujiq.jp에서 확인한 탑승 요금입니다.`,
   },
   {
     q: "Toku-Q Pack은 무엇인가요?",
-    a: `후지큐의 자체 세트권으로, 후지큐 하이랜드행 왕복 직행 고속버스와 1일 자유이용권이 포함됩니다. 도쿄와 시즈오카 주변 30곳 이상, 그리고 나고야, 교토, 오사카에서 출발하며 요금은 출발지에 따라 다릅니다. 바스타 신주쿠에서 출발하는 Super Toku-Q Pack에는 9:00~10:00에 코스터 1개를 우선 탑승할 수 있는 1회분이 추가되며, 성인 ¥11,100, 중·고등학생 ¥10,700, 초등학생 ¥7,100입니다. ${CHECKED}에 fujiq.jp와 bus.fujikyu.co.jp에서 확인했습니다.`,
+    a: `후지큐의 자체 세트권으로, 후지큐 하이랜드행 왕복 직행 고속버스와 1일 자유이용권이 포함됩니다. 도쿄와 시즈오카 주변 30곳 이상, 그리고 나고야, 교토, 오사카에서 출발하며 요금은 출발지에 따라 다릅니다. 바스타 신주쿠에서 출발하는 Super Toku-Q Pack에는 9:00~10:00에 롤러코스터 1개에 대한 우선 탑승 1회권이 추가되며, 성인 ¥11,100, 중·고등학생 ¥10,700, 초등학생 ¥7,100입니다. ${CHECKED}에 fujiq.jp와 bus.fujikyu.co.jp에서 확인했습니다.`,
   },
   {
     q: "후지큐 하이랜드에 패스트 패스가 있나요?",
-    a: `네. 후지큐는 이를 우선 탑승권(Priority Ticket)이라고 부릅니다. 목록에 있는 인기 놀이기구 1개의 대기 시간을 줄여 주며, 요금은 놀이기구와 시간대에 따라 다르고 전 연령이 같습니다. 3일 전 18:00부터 이용 시간 60분 전까지 온라인으로 수량 한정 판매합니다. 1일 자유이용권이나 탑승권도 따로 필요합니다. 개장 전에 입장할 수 있는 우선 입장 1일 자유이용권은 별도 상품이며, 2026년 12월 1일부터 2027년 2월 5일까지는 판매하지 않습니다. ${CHECKED} 확인.`,
+    a: `네. 후지큐는 이를 우선 탑승권(Priority Ticket)이라고 부릅니다. 목록에 있는 인기 놀이기구 1개의 대기 시간을 줄여 주며, 요금은 놀이기구와 시간대에 따라 다르고 연령에 관계없이 동일합니다. 3일 전 18:00부터 이용 시간 60분 전까지 온라인으로 수량 한정 판매합니다. 1일 자유이용권이나 탑승권도 따로 필요합니다. 개장 전에 입장할 수 있는 우선 입장 1일 자유이용권은 별도 상품이며, 2026년 12월 1일부터 2027년 2월 5일까지는 판매하지 않습니다. ${CHECKED} 확인.`,
   },
 ];
 
@@ -220,7 +220,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "후지큐 하이랜드 입장권은 어디에서 미리 살 수 있나요?",
-    a: `후지큐 공식 온라인 티켓 사이트에서는 1일 자유이용권, 오후 자유이용권, 토마스랜드 패스, 온라인 전용 우선 입장 자유이용권을 판매하고, 클룩에서는 자유이용권과 버스가 포함된 Q Pack을 판매합니다. Toku-Q Pack은 후지큐 공식 온라인 사이트와 후지큐 콜센터에서 판매합니다. 공식 티켓은 구매 후 환불하거나 인원, 연령 구분을 바꿀 수 없습니다. ${CHECKED} 확인.`,
+    a: `후지큐 공식 온라인 티켓 사이트에서는 1일 자유이용권, 오후 자유이용권, 토마스랜드 패스, 온라인 전용 우선 입장 자유이용권을 판매하고, 클룩에서는 자유이용권과 버스가 포함된 Q Pack을 판매합니다. Toku-Q Pack은 후지큐 공식 온라인 사이트와 후지큐 콜센터에서 판매합니다. 공식 티켓은 구매 후 환불하거나 이용 인원이나 연령별 티켓 유형을 변경할 수 없습니다. ${CHECKED} 확인.`,
   },
   {
     q: "후지큐 하이랜드 운영 시간은 어떻게 되나요?",
@@ -232,7 +232,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "후지큐 하이랜드에서 후지산이 보이나요?",
-    a: "파크는 가와구치코 근처 후지산 기슭에 있어, 맑은 날에는 파크 뒤로 후지산이 보입니다. 후지고코 어디서나 그렇듯 보이는지는 날씨에 따라 다르며, 한여름보다 서늘하고 건조한 계절에 볼 가능성이 높습니다. 후지산이 보인다고 보장할 수는 없으니 맑은 예보가 있는 날을 고르세요.",
+    a: "놀이공원은 가와구치코 근처 후지산 기슭에 있어, 맑은 날에는 놀이공원 뒤로 후지산이 보입니다. 후지고코 어디서나 그렇듯 보이는지는 날씨에 따라 다르며, 한여름보다 서늘하고 건조한 계절에 볼 가능성이 높습니다. 후지산이 보인다고 보장할 수는 없으니 맑은 날씨가 예보된 날을 고르세요.",
   },
 ];
 
@@ -241,32 +241,32 @@ const tripPrepItems: KlookTripPrepItem[] = [
     label: "신주쿠 주변 호텔",
     ctaLabel: "클룩에서 신주쿠 호텔 확인 →",
     url: klookFor(tokyoStayAreas[0].url, LOCALE),
-    why: "가와구치코행 고속버스는 신주쿠에서 출발하므로, 신주쿠에 묵으면 아침 일찍 파크로 가는 버스도 터미널까지 걸어가서 탈 수 있습니다.",
+    why: "가와구치코행 고속버스는 신주쿠에서 출발하므로, 신주쿠에 묵으면 아침 일찍 놀이공원으로 가는 버스도 터미널까지 걸어가서 탈 수 있습니다.",
   },
   {
     label: "가와구치코와 야마나카코 온천 당일 버스 투어(도쿄 출발)",
     ctaLabel: "가와구치코 버스 투어 확인 →",
     url: klookFor(kawaguchikoYamanakakoBusTour.url, LOCALE),
-    why: "같은 방면의 호수 쪽을 도쿄에서 가이드와 함께 하루에 도는 투어로, 코스터만큼 경치도 중요하다면 파크 전후 날에 넣으세요.",
+    why: "같은 방면의 호수 쪽을 도쿄에서 가이드와 함께 하루에 도는 투어로, 롤러코스터뿐 아니라 경치도 즐기고 싶다면 놀이공원 방문 전날이나 다음 날 일정에 포함하세요.",
   },
   {
     label: "도쿄 출발 후지산과 하코네 당일 투어",
     ctaLabel: "당일 투어 확인 →",
     url: klookFor(fujiHakoneDayTour.url, LOCALE),
-    why: "도쿄에서 하루에 후지산을 보는 다른 방법으로, 같은 버스로 하코네까지 갑니다. 일행 중 놀이기구를 건너뛰고 싶은 사람에게 맞습니다.",
+    why: "도쿄에서 하루에 후지산을 보는 다른 방법으로, 같은 버스로 하코네까지 갑니다. 일행 중 놀이기구를 타지 않고 관광하고 싶은 분에게 적합합니다.",
   },
   {
     label: "나리타 공항 리무진 버스",
     ctaLabel: "리무진 버스 확인 →",
     url: klookFor(naritaLimousineBus.url, LOCALE),
-    why: "큰 짐을 싣고 도쿄 중심부 정류장까지 가는 공항버스로, 도착한 날 파크로 출발할 호텔까지 바로 갈 수 있습니다. 정류장 목록을 먼저 확인하세요.",
+    why: "큰 짐을 싣고 도쿄 중심부 정류장까지 가는 공항버스로, 도착한 날 놀이공원으로 출발할 호텔까지 바로 갈 수 있습니다. 정류장 목록을 먼저 확인하세요.",
   },
 ];
 
 const parkPicks = [
   withKlookLocale(fujiQHighlandQPack, LOCALE, {
     title: "후지큐 하이랜드 Q Pack(1일 자유이용권 + 고속버스)",
-    desc: "무제한 탑승 자유이용권과 신주쿠 또는 우에노 출발 왕복 고속버스를 묶어, 하루 일정을 세 번이 아니라 한 번에 예약할 수 있습니다",
+    desc: "무제한 탑승 자유이용권과 신주쿠 또는 우에노 출발 왕복 고속버스를 묶어, 필요한 왕복 버스와 자유이용권을 세 번 나누어 예약할 필요 없이 한 번에 예약할 수 있습니다",
   }),
   withKlookLocale(fujiQHighlandPass, LOCALE, {
     title: "후지큐 하이랜드 1일 자유이용권",
@@ -348,11 +348,11 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            파크 입장은 무료이고, 돈을 내는 것은 놀이기구입니다. 1일 자유이용권, 자유이용권과 버스를 묶은 Toku-Q Pack, 코스터
-            1회 ¥2,000 탑승권 중 어느 것이 더 저렴한지는 타고 싶은 놀이기구 수에 따라 달라집니다.
+            놀이공원 입장은 무료이며, 놀이기구 이용 시에만 요금이 부과됩니다. 1일 자유이용권, 자유이용권과 버스 승차권이 포함된
+            Toku-Q Pack, 롤러코스터 1회 ¥2,000 탑승권 중 어느 것이 더 저렴한지는 타고 싶은 놀이기구 수에 따라 달라집니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "공식 요금", "파크 무료 입장"].map((t) => (
+            {[`${updatedLabel} 업데이트`, "공식 요금", "놀이공원 무료 입장"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -367,8 +367,8 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>후지큐 하이랜드는 입장이 무료이고, 1일 자유이용권(프리패스)은 날짜에 따라 성인 ¥6,000~¥7,900</strong>
-            입니다. 대형 코스터인 Fujiyama, Takabisha, Eejanaika, ZOKKON은 1회 ¥2,000이므로{" "}
-            <strong>4개 이상 탈 계획이라면 자유이용권을 사세요</strong>. 1~2개라면 1회씩 결제하면 됩니다. 바스타 신주쿠에서
+            입니다. 대형 롤러코스터인 Fujiyama, Takabisha, Eejanaika, ZOKKON은 1회 ¥2,000이므로{" "}
+            <strong>4개 이상 탈 계획이라면 자유이용권을 사세요</strong>. 1~2개만 탈 예정이라면 개별 탑승권을 구매하면 됩니다. 바스타 신주쿠에서
             출발하는 Super Toku-Q Pack은 왕복 버스, 1일 자유이용권, 우선 탑승 1회를 성인 ¥11,100에 한 장으로 묶었습니다.{" "}
             {CHECKED}에 fujiq.jp에서 확인한 요금입니다.
           </p>
@@ -381,7 +381,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>파크 입장</p>
+                <p className={styles.verdictStatLabel}>놀이공원 입장</p>
                 <p className={styles.verdictStatValue}>무료</p>
               </div>
               <div className={styles.verdictStat}>
@@ -389,7 +389,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>¥6,000~¥7,900</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>대형 코스터 1회</p>
+                <p className={styles.verdictStatLabel}>대형 롤러코스터 1회</p>
                 <p className={styles.verdictStatValue}>¥2,000</p>
               </div>
               <div className={styles.verdictStat}>
@@ -398,9 +398,9 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>요약:</strong> 입장은 무료이므로 입장권을 살 필요가 없습니다. 대형 코스터를 4개 이상 탄다면 1일
-              자유이용권을, 점심 이후에 도착한다면 오후 자유이용권을 사고, 그렇지 않다면 아무것도 사지 않고 파크 안 발권기에서
-              1회씩 결제하세요. 차 없이 도쿄에서 간다면 왕복 버스가 포함된 후지큐의 Toku-Q Pack이나 클룩의 Q Pack을 예매하세요.{" "}
+              <strong>요약:</strong> 입장은 무료이므로 입장권을 살 필요가 없습니다. 대형 롤러코스터를 4개 이상 탄다면 1일
+              자유이용권을, 점심 이후에 도착한다면 오후 자유이용권을 사고, 그렇지 않다면 자유이용권을 구매하지 말고 놀이공원 내
+              발권기에서 개별 탑승권을 구매하세요. 차 없이 도쿄에서 간다면 왕복 버스가 포함된 후지큐의 Toku-Q Pack이나 클룩의 Q Pack을 예매하세요.{" "}
               {CHECKED}에 fujiq.jp에서 확인한 요금입니다.
             </p>
             <KlookLink href={QPACK_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
@@ -417,7 +417,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>후지큐 하이랜드 티켓은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            입장은 무료이고, 1일 자유이용권은 날짜에 따라 성인 ¥6,000~¥7,900, 대형 코스터는 1회 ¥2,000입니다. 후지큐가
+            입장은 무료이고, 1일 자유이용권은 날짜에 따라 성인 ¥6,000~¥7,900, 대형 롤러코스터는 1회 ¥2,000입니다. 후지큐가
             판매하는 모든 입장권과 내용은 다음과 같습니다.
           </p>
           <Table head={["입장권", "성인 요금", "내용"]} rows={priceRows} boldFirst />
@@ -430,7 +430,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           </h3>
           <Table head={["연령 구분", "1일 자유이용권", "오후 자유이용권(13:00부터)"]} rows={ageRows} />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            파크는 날짜에 따라 요금을 정하고 월별 요금표를 공개하므로, 방문 날짜의 요금을 확인하세요. 유아는 온라인에서 QR
+            이용 요금은 날짜에 따라 달라지며 월별 요금표가 공개되므로, 방문 날짜의 요금을 확인하세요. 유아는 온라인에서 QR
             티켓을 사거나 당일 매표소에서 삽니다.
           </p>
           <p className={styles.bodyText} style={lastChecked}>
@@ -439,7 +439,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
         </section>
 
         <KlookSameDayCards
-          heading="파크 하루 예약: 버스 포함 자유이용권, 버스만, 호수 투어, 호숫가 숙박"
+          heading="놀이공원 하루 예약: 버스 포함 자유이용권, 버스만, 호수 투어, 호숫가 숙박"
           cards={priceTableCards}
           footnote={
             <>
@@ -456,13 +456,13 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>입장</span>
           <h2 className={styles.sectionTitle}>후지큐는 입장이 무료인가요?</h2>
           <p className={styles.bodyText}>
-            네. 후지큐 하이랜드 공식 요금 페이지에 따르면 파크는 무료로 입장할 수 있습니다. 무료 입장권은 ¥0이고 매표소나
-            온라인에서 신청하며, 놀이기구는 파크 안 발권기에서 산 탑승권으로 타거나 자유이용권으로 탑니다. 일본의 대형
-            테마파크 중에서는 드문 방식이라, 일행의 취향이 서로 다를 때 쓸모가 있습니다. 놀이기구를 타지 않는 사람은 돈을 내지
-            않고 들어와 후지산 경치와 NARUTO, 토마스랜드, 산엑스 구역을 볼 수 있습니다. {CHECKED} 확인.
+            네. 후지큐 하이랜드 공식 요금 페이지에 따르면 놀이공원은 무료로 입장할 수 있습니다. 무료 입장권은 ¥0이고 매표소나
+            온라인에서 신청하며, 놀이기구는 놀이공원 내 발권기에서 산 탑승권으로 타거나 자유이용권으로 탑니다. 일본의 대형
+            테마파크 중에서는 드문 방식이라, 일행마다 원하는 즐길 거리가 다를 때 유용합니다. 놀이기구를 타지 않는 사람도
+            무료로 입장해 후지산 경치와 NARUTO, 토마스랜드, 산엑스 구역을 볼 수 있습니다. {CHECKED} 확인.
           </p>
           <p className={styles.bodyText}>
-            파크의 중심은 코스터입니다. &lsquo;King of Coasters&rsquo; Fujiyama, 4차원 코스터 Eejanaika, 급경사로 떨어지는
+            후지큐 하이랜드의 대표적인 놀이기구는 롤러코스터입니다. &lsquo;King of Coasters&rsquo; Fujiyama, 4차원 롤러코스터 Eejanaika, 급경사로 떨어지는
             Takabisha, 그리고 ZOKKON이 있습니다. 스카이 롤러 Tentekomai는 새 놀이기구 공사로 2026년 10월 5일부터 2027년 7월
             하순(예정)까지 운영을 중단합니다.
           </p>
@@ -472,7 +472,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>자유이용권 또는 1회 결제</span>
           <h2 className={styles.sectionTitle}>후지큐 자유이용권과 1회 결제, 어느 쪽이 더 저렴한가요?</h2>
           <p className={styles.bodyText}>
-            대형 코스터 4번째부터 자유이용권이 더 저렴합니다. 1회 ¥2,000짜리 4개는 ¥8,000으로 자유이용권 최고 요금
+            대형 롤러코스터를 4개 이상 이용하면 자유이용권이 더 저렴합니다. 1회 ¥2,000짜리 4개는 ¥8,000으로 자유이용권 최고 요금
             ¥7,900보다 비싸고, 3개는 ¥6,000으로 최저 요금과 같습니다. 공식 어트랙션 요금표의 탑승 요금은 다음과 같습니다.
           </p>
           <Table head={["놀이기구", "1회 요금", "참고"]} rows={rideRows} boldFirst />
@@ -486,8 +486,8 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>Toku-Q Pack은 무엇인가요?</h2>
           <p className={styles.bodyText}>
             Toku-Q Pack은 후지큐 하이랜드행 왕복 직행 고속버스와 1일 자유이용권을 묶은 후지큐의 세트권으로, 요금은 출발지에
-            따라 다릅니다. 바스타 신주쿠에서 출발하는 Super Toku-Q Pack에는 9:00~10:00에 코스터 1개를 우선 탑승할 수 있는
-            1회분도 포함되며, 성인 ¥11,100입니다. 비교하면 신주쿠 버스를 온라인으로 예매하고(편도 ¥2,000) 자유이용권을 따로
+            따라 다릅니다. 바스타 신주쿠에서 출발하는 Super Toku-Q Pack에는 9:00~10:00에 롤러코스터 1개에 대한 우선 탑승
+            1회권도 포함되며, 성인 ¥11,100입니다. 비교하면 신주쿠 버스를 온라인으로 예매하고(편도 ¥2,000) 자유이용권을 따로
             사면 날짜에 따라 ¥10,000~¥11,900입니다.
           </p>
           <Table head={["상품", "요금", "포함 내용"]} rows={compareRows} boldFirst />
@@ -495,8 +495,8 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
             {checkedLine(OFFICIAL.superTokuQ, OFFICIAL.tokuQ, OFFICIAL.priority, OFFICIAL.bus)}
           </p>
           <p className={styles.bodyText}>
-            우선 탑승권은 파크의 패스트 패스입니다. 후지큐 목록에 있는 놀이기구(Fujiyama, ZOKKON, Takabisha, Eejanaika 등)
-            1개의 대기 시간을 줄여 주며, 전 연령 같은 요금이고 수량 한정으로 판매합니다. 1회 구매에 최대 10장까지이며, 3일 전
+            우선 탑승권은 놀이공원의 패스트 패스입니다. 후지큐 목록에 있는 놀이기구(Fujiyama, ZOKKON, Takabisha, Eejanaika 등)
+            1개의 대기 시간을 줄여 주며, 연령에 관계없이 동일한 요금이고 수량 한정으로 판매합니다. 한 번에 최대 10장까지 구매할 수 있으며, 3일 전
             18:00부터 이용 시간 60분 전까지 온라인으로, 또는 당일 각 놀이기구 옆 발권기에서 살 수 있습니다. 자유이용권을
             대신하지는 않으므로 1일 자유이용권이나 탑승권이 따로 필요합니다. {CHECKED} 확인.
           </p>
@@ -520,9 +520,9 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>후지큐 입장권은 어디에서 미리 살 수 있나요?</h2>
           <p className={styles.bodyText}>
             후지큐 공식 온라인 티켓 사이트와 클룩 두 곳입니다. 공식 사이트에서는 날짜를 지정해 1일 자유이용권, 오후
-            자유이용권, 토마스랜드 패스를 판매하고, 온라인 전용 우선 입장 1일 자유이용권과 가상 대기 자유이용권(전날까지)도
-            판매합니다. Toku-Q Pack은 같은 공식 사이트나 후지큐 콜센터에서 판매합니다. 공식 티켓은 구매 후 환불하거나 인원,
-            연령 구분을 바꿀 수 없습니다. Sunset★Night Pass는 당일 16:00부터 파크에서만 판매합니다. {CHECKED} 확인.
+            자유이용권, 토마스랜드 패스를 판매하고, 온라인 전용 우선 입장 1일 자유이용권과 가상 줄서기 기능이 포함된 자유이용권(전날까지)도
+            판매합니다. Toku-Q Pack은 같은 공식 사이트나 후지큐 콜센터에서 판매합니다. 공식 티켓은 구매 후 환불하거나 이용
+            인원이나 연령별 티켓 유형을 변경할 수 없습니다. Sunset★Night Pass는 당일 16:00부터 놀이공원에서만 판매합니다. {CHECKED} 확인.
           </p>
           <p className={styles.bodyText}>
             클룩에서는 1일 자유이용권, 입장 티켓, 그리고 신주쿠 또는 우에노 출발 왕복 고속버스가 포함된 Q Pack을 한국어
@@ -540,7 +540,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
 
         <KlookTourPicks
           heading="클룩의 후지큐 상품 3가지, 추천 순서"
-          intro="세 상품 모두 같은 파크이고, 교통편과 놀이기구가 요금에 포함되는지가 다릅니다. 도쿄에서 출발한다면 Q Pack을, 열차로 간다면 자유이용권만, 코스터보다 경치와 테마 구역이 목적이라면 입장 티켓을 예매하세요."
+          intro="세 상품 모두 후지큐 하이랜드를 방문하는 상품이며, 교통편과 놀이기구가 요금에 포함되는지가 다릅니다. 도쿄에서 출발한다면 Q Pack을, 열차로 간다면 자유이용권만, 롤러코스터보다 경치와 테마 구역이 목적이라면 입장 티켓을 예매하세요."
           tours={parkPicks}
         />
 
@@ -548,9 +548,9 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>숙박</span>
           <h2 className={styles.sectionTitle}>Highland Resort Hotel &amp; Spa는 묵을 만한가요?</h2>
           <p className={styles.bodyText}>
-            당일 방문객이 오기 전에 코스터를 타고 싶다면 묵을 만합니다. Highland Resort Hotel &amp; Spa는 후지큐의 공식
-            호텔로 파크와 바로 연결되고 앞에 후지산이 보입니다. 후지큐는 공식 호텔 투숙객 혜택으로 두 가지를 안내합니다. 파크
-            우선 입장(그 시간에는 일부 어트랙션만 운영)과 숙박 기간 중 짐 보관입니다. 고속버스 터미널은 호텔 주차장 안에 있고,
+            당일 방문객이 오기 전에 롤러코스터를 타고 싶다면 묵을 만합니다. Highland Resort Hotel &amp; Spa는 후지큐의 공식
+            호텔로 놀이공원과 바로 연결되어 있으며 호텔 앞쪽으로 후지산이 보입니다. 후지큐는 공식 호텔 투숙객 혜택으로 두 가지를
+            안내합니다. 놀이공원 우선 입장(그 시간에는 일부 어트랙션만 운영)과 숙박 기간 중 짐 보관입니다. 고속버스 터미널은 호텔 주차장 안에 있고,
             호텔에는 토마스와 NARUTO 캐릭터 룸이 있으며 11월 28일에는 스밋코구라시 룸이 문을 엽니다. {CHECKED} 확인.
           </p>
           <p className={styles.bodyText}>
@@ -573,7 +573,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>운영 시간</span>
           <h2 className={styles.sectionTitle}>후지큐 하이랜드 운영 시간은 어떻게 되나요?</h2>
           <p className={styles.bodyText}>
-            후지큐는 날짜에 따라 9:00 또는 10:00에 개장해 17:00~20:00에 폐장하며, 가끔 휴무일이 있습니다. 2026년에는 12월
+            후지큐는 날짜에 따라 9:00 또는 10:00에 개장해 17:00~20:00에 폐장합니다. 휴무일도 있으며, 2026년 휴무일은 12월
             10일입니다.
           </p>
           <Table head={["시기", "운영 시간", "참고"]} rows={hoursRows} boldFirst />
@@ -605,17 +605,17 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>도쿄에서 후지큐 하이랜드까지 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
             바스타 신주쿠에서 후지큐 고속버스를 타면 후지큐 하이랜드 정류장까지 약 1시간 40분이며, 성인 ¥2,200부터(온라인
-            예매 시 ¥2,000)이고 길이 막히면 더 걸립니다. 고속버스는 파크에 붙어 있는 Highland Resort Hotel &amp; Spa 주차장
+            예매 시 ¥2,000)이고 길이 막히면 더 걸립니다. 고속버스는 놀이공원에 붙어 있는 Highland Resort Hotel &amp; Spa 주차장
             안의 버스 터미널에 도착합니다. 열차로는 JR로 오쓰키까지 간 뒤 후지큐코선으로 후지큐 하이랜드역까지 갑니다.{" "}
             {checkedLine(OFFICIAL.bus)}
           </p>
           <p className={styles.bodyText}>
-            이 차이 때문에 버스 포함 상품이 있고, 당일치기라면 대개 버스 포함 상품이 더 낫습니다. 버스가 입구 앞에서 내려 주고
-            다시 태워 오므로 오쓰키에서 열차 환승 시간을 맞출 필요가 없습니다. 일정을 자유롭게 짜고 싶다면{" "}
+            이 차이 때문에 버스 포함 상품이 있고, 당일치기라면 대개 버스 포함 상품이 더 낫습니다. 버스를 타면 놀이공원 입구 앞에서 하차하고
+            돌아갈 때도 같은 곳에서 탑승할 수 있으므로 오쓰키에서 열차 환승 시간을 맞출 필요가 없습니다. 일정을 자유롭게 짜고 싶다면{" "}
             <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" hrefLang="en" style={textLink}>
               후지산 당일치기 자유 여행 가이드(영어)
             </Link>
-            에서 파크 입장권 없이 같은 방면을 정리했고,{" "}
+            에서 놀이공원 입장권 없이 같은 방면을 정리했고,{" "}
             <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo" hrefLang="en" style={textLink}>
               도쿄 출발 가와구치코 당일치기 가이드(영어)
             </Link>
@@ -628,9 +628,9 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
         </section>
 
         <KlookTripPrep
-          label="같은 날 함께 예약"
+          label="함께 예약하면 좋은 상품"
           heading="후지큐 하루에 함께 예약할 만한 것은?"
-          intro="파크 입장권으로 그날 일정은 정해집니다. 출발할 숙소와 파크 양옆의 호수가 이 여행에 필요한 나머지 예약입니다."
+          intro="놀이공원 입장권으로 그날 일정은 정해집니다. 출발할 숙소와 놀이공원 양옆의 호수가 이 여행에 필요한 나머지 예약입니다."
           items={tripPrepItems}
         />
 
@@ -638,7 +638,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
 
         <KlookTourPicks
           heading="Q Pack 없이 가는 방법"
-          intro="이미 자유이용권이 있거나 코스터보다 후지고코가 목적이라면, 이 두 상품으로 이동을 해결할 수 있습니다. 고속버스는 후지큐 하이랜드와 가와구치코에 정차하고, 지역 패스는 도착한 뒤 현지 버스와 열차에 사용할 수 있습니다."
+          intro="이미 자유이용권이 있거나 롤러코스터보다 후지고코가 목적이라면, 이 두 상품을 이용하면 교통편을 마련할 수 있습니다. 고속버스는 후지큐 하이랜드와 가와구치코에 정차하고, 지역 패스는 도착한 뒤 현지 버스와 열차에 사용할 수 있습니다."
           tours={transportPicks}
         />
 
@@ -652,7 +652,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            파크 주변 호수를 더 둘러본다면, 후지큐의{" "}
+            놀이공원 주변 호수를 더 둘러본다면, 후지큐의{" "}
             <Link href="/guides/transport/mt-fuji-pass" hrefLang="en" style={linkStyle}>
               Mt. Fuji Pass(영어)
             </Link>
@@ -682,15 +682,15 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니 입장권: 가격과 예매 방법" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스" },
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권(2026): 가격, 변동 요금, 예매 (영어)" },
-            { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 데크와 톱 데크 (영어)" },
-            { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 할 것(2026): 미리 예매할 곳과 그냥 갈 곳 (영어)" },
+            { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 데크와 탑 데크 (영어)" },
+            { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 사전 예약이 필요한 곳과 예약 없이 방문할 수 있는 곳 (영어)" },
             { href: "/ko", title: "일본 여행 준비 가이드 전체 보기" },
           ]}
         />
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>하루 일정을 한 번에 예약하세요</h2>
+            <h2 className={styles.ctaBannerTitle}>당일치기 여행에 필요한 티켓을 한 번에 예약하세요</h2>
             <p className={styles.ctaBannerDesc}>
               Q Pack은 1일 자유이용권과 신주쿠 또는 우에노 출발 왕복 고속버스를 바우처 하나로 묶은 상품이며, 한국어 화면으로
               결제할 수 있습니다. 버스와 자유이용권을 따로 준비하지 않아도 당일치기를 다녀올 수 있습니다.
