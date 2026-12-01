@@ -89,15 +89,15 @@ const nozomiAllReservedPeriods = [
 
 const fareRows = [
   {
-    train: "노조미: 가장 빠른 열차, 예매할 열차",
+    train: "노조미: 가장 빠른 추천 열차",
     time: "보통 2시간 27분, 최단 2시간 21분",
     nonReserved: NON_RESERVED,
     reserved: `${WINDOW_NOZOMI}(smartEX ${SMART_NOZOMI})`,
     green: "¥19,590(smartEX ¥19,390)",
-    pass: `불가, ${NOZOMI_TICKET} 티켓 필요`,
+    pass: `패스만으로는 이용 불가, ${NOZOMI_TICKET} 티켓 필요`,
   },
   {
-    train: "smartEX 조기 예매: 가장 저렴한 좌석",
+    train: "smartEX 조기 예매: 가장 저렴한 요금",
     time: "위와 같은 열차",
     nonReserved: "—",
     reserved: `히카리·고다마 ${HAYATOKU7}(EX 하야토쿠 7, 7일 전까지) · 노조미 ${HAYATOKU21}(EX 하야토쿠 21, 21일 전까지)`,
@@ -105,7 +105,7 @@ const fareRows = [
     pass: "불가(별도 티켓)",
   },
   {
-    train: "히카리: JR 패스로 타는 열차",
+    train: "히카리: JR 패스 추천 열차",
     time: "2시간 48분~3시간 6분",
     nonReserved: NON_RESERVED,
     reserved: `${WINDOW_HIKARI}(smartEX ${SMART_HIKARI})`,
@@ -126,13 +126,13 @@ const frequencyRows = [
   {
     item: "노조미, 도쿄 → 신오사카",
     value: "103편, 2시간 21분~2시간 30분",
-    detail: "2026년 11월 30일(월) 도쿄에서 출발해 신오사카까지 간 노조미 전체입니다. 보통(중앙값) 2시간 27분이며 환승은 없습니다",
+    detail: "2026년 11월 30일(월) 도쿄역에서 출발해 신오사카역까지 운행한 모든 노조미 열차를 기준으로 합니다. 일반적인 소요 시간(중앙값)은 2시간 27분이며 환승은 없습니다",
     source: "JR 도카이 시각표 데이터",
   },
   {
     item: "노조미 첫차와 막차",
     value: "06:00, 21:24",
-    detail: "2026년 11월 30일 도쿄 출발 기준입니다. 주말과 휴일 시각표는 편수가 늘고 막차 시각이 달라지므로 이용 날짜의 시각표를 확인하세요",
+    detail: "2026년 11월 30일 도쿄 출발 기준입니다. 주말과 공휴일에는 운행 편수가 늘고 막차 시각이 달라지므로 이용 날짜의 시각표를 확인하세요",
     source: "JR 도카이 시각표 데이터",
   },
   {
@@ -142,7 +142,7 @@ const frequencyRows = [
     source: "JR 도카이 시각표 데이터",
   },
   {
-    item: "노선 전체 운행 간격",
+    item: "노선 전체 운행 편수",
     value: "1시간에 최대 18편",
     detail: "열차를 놓쳐도 오래 기다리는 경우는 드뭅니다",
     source: "global.jr-central.co.jp",
@@ -152,12 +152,12 @@ const frequencyRows = [
 const passRows = [
   {
     item: "도쿄–오사카 왕복 1회",
-    answer: "패스가 아니라 티켓을 사세요",
+    answer: "패스보다 개별 승차권을 구매하세요",
     cost: `smartEX 노조미 지정석 2장 ¥29,040, 가장 저렴한 7일 패스는 ${JR_PASS_ONLINE}`,
   },
   {
     item: "7일 보통차 JR 패스",
-    answer: "2026년 10월 1일부터의 가격",
+    answer: "2026년 10월 1일부터 적용되는 가격",
     cost: `공식 사이트 ${JR_PASS_ONLINE}, 해외 여행사의 교환권 ${JR_PASS_ORDER}`,
   },
   {
@@ -168,25 +168,25 @@ const passRows = [
   {
     item: "노조미",
     answer: "패스만으로는 이용 불가",
-    cost: `도쿄–신오사카 1회 탈 때마다 ${NOZOMI_TICKET}, 지정석, 자유석, 그린차 모두 같은 가격(그린차는 그린 패스 소지자만)`,
+    cost: `도쿄–신오사카 1회 탈 때마다 ${NOZOMI_TICKET}, 지정석, 자유석, 그린카 모두 같은 가격(그린카는 그린카용 JR 패스 소지자만)`,
   },
   {
     item: "패스가 이득이 되는 경우",
-    answer: "7일 안에 장거리 구간 4회 이상",
-    cost: "smartEX 가격으로 노조미 편도 4회를 타야 ¥50,000을 넘으므로 히로시마, 가나자와, 도호쿠 일정을 더해야 합니다",
+    answer: "7일 이내에 장거리 이동 4회 이상",
+    cost: "smartEX 요금 기준으로 노조미를 편도로 4회 이용해야 합계가 ¥50,000을 넘으므로 히로시마, 가나자와, 도호쿠 일정을 더해야 합니다",
   },
 ];
 
 const bookingRows = [
   {
-    route: "smartEX(JR 공식 사이트와 앱): 기본 선택",
+    route: "smartEX(JR 공식 사이트와 앱): 가장 일반적인 추천 방법",
     price: `노조미 지정석 ${SMART_NOZOMI}(모든 지정석 ¥200 할인), EX 하야토쿠는 ${HAYATOKU7}부터`,
-    ticket: "수령 불필요: 휴대폰의 QR 티켓이나 연결한 IC 카드로 개찰구 통과",
+    ticket: "별도 승차권 수령 불필요: 휴대폰의 QR 티켓이나 등록한 IC 카드로 개찰구 통과",
     cancel: "구매 후 3개월 이내, 출발 4분 전까지 몇 번이든 무료 변경. 환불 수수료 ¥320. EX 하야토쿠 21은 변경 불가(환불 후 재예약)",
     bag: "가능: 예약할 때 \"Seat with oversized baggage area\" 선택",
   },
   {
-    route: "역 발매기 또는 매표소",
+    route: "역 승차권 발매기 또는 매표소",
     price: `역 가격: 노조미 ${WINDOW_NOZOMI}, 히카리 지정석 ${WINDOW_HIKARI}`,
     ticket: "도쿄역이나 JR 역에서 그 자리에서 종이 티켓 발권",
     cancel: `JR 매표소에서. JR 패스 소지자가 ${NOZOMI_TICKET}의 노조미 티켓을 사는 곳도 여기입니다`,
@@ -195,14 +195,14 @@ const bookingRows = [
   {
     route: "클룩 전자 티켓(도쿄 → 오사카 철도 페이지)",
     price: "결제 화면에 날짜별로 표시",
-    ticket: "이메일로 QR 코드. 클룩 노선 페이지는 도쿄–오사카 구간에서 티켓 수령 없이 바로 탑승한다고 안내",
+    ticket: "이메일로 QR 코드 발송. 클룩 노선 페이지는 도쿄–오사카 구간에서 티켓 수령 없이 바로 탑승한다고 안내",
     cancel: "결제 전에 표시되는 클룩 자체 규정",
-    bag: "클룩 노선 페이지에 안내 없음. 이 좌석은 smartEX나 역에서 예약",
+    bag: "클룩 노선 페이지에는 이 좌석의 예약 방법 안내가 없습니다. 이 좌석은 smartEX나 역에서 예약",
   },
   {
     route: "JR 패스(7일 보통차)",
     price: `온라인 ${JR_PASS_ONLINE}, 해외 여행사 ${JR_PASS_ORDER}. 노조미는 탈 때마다 ${NOZOMI_TICKET} 추가`,
-    ticket: "패스 자체. 히카리와 고다마 좌석은 역이나 온라인에서 무료로 지정",
+    ticket: "JR 패스를 승차권으로 이용. 히카리와 고다마 좌석은 역이나 온라인에서 무료로 지정",
     cancel: "같은 7일 안에 히로시마, 가나자와, 도호쿠 일정이 있을 때만 이득입니다. 위의 JR 패스 표를 참고하세요",
     bag: "가능: 매표소나 JAPAN RAIL PASS Reservation에서",
   },
@@ -210,24 +210,24 @@ const bookingRows = [
 
 const altRows = [
   {
-    option: "신칸센(노조미): 도심 간 가장 빠름",
+    option: "신칸센(노조미): 도심 간 이동 시간이 가장 짧음",
     time: "보통 2시간 27분, 최단 2시간 21분",
     cost: `지정석 ${WINDOW_NOZOMI}, 자유석 ${NON_RESERVED}, 7일 전 조기 예매 ${HAYATOKU7}부터(히카리·고다마)`,
-    centre: "도쿄역 → 신오사카 직통, 이후 미도스지선 두 정거장이면 우메다",
+    centre: "도쿄역 → 신오사카 직통, 이후 미도스지선으로 두 정거장 이동하면 우메다",
     source: `smart-ex.jp, JR 도카이, ${OWN}`,
   },
   {
     option: "JR 야간 고속버스(드림호)",
     time: "야간 약 8시간 30분(도쿄역 21:30 → 오사카역 5:59)",
     cost: "4열 ¥3,300~¥12,500(세이슌 에코 드림), 3열 ¥5,000~¥14,500(그랜드림), 날짜별",
-    centre: "도쿄역 야에스 남쪽 출구 또는 바스타 신주쿠 → 오사카역 JR 고속버스 터미널. 호텔 1박 절약",
+    centre: "도쿄역 야에스 남쪽 출구 또는 바스타 신주쿠 → 오사카역 JR 고속버스 터미널. 호텔 1박 숙박비 절약",
     source: `니시니혼 JR 버스 요금표, ${OWN}. JR 버스 간토 시각표(2025년 4월 개정)`,
   },
   {
     option: "비행기, 하네다 → 이타미 또는 간사이",
     time: "ANA 노선 페이지에 비행시간 안내 없음",
-    cost: "ANA 요금 페이지에 왕복 ¥18,824부터(2027년 1월 날짜), 날짜별로 다름",
-    centre: "하네다까지의 열차, 공항 수속, 이타미나 간사이에서 오사카 시내까지의 버스나 열차를 더해야 함",
+    cost: "ANA 요금 페이지에 왕복 ¥18,824부터(2027년 1월 출발 기준), 날짜에 따라 다름",
+    centre: "하네다까지의 열차, 공항 탑승 수속, 이타미나 간사이에서 오사카 시내까지의 버스나 열차를 더해야 함",
     source: `ana.co.jp, ${OWN}`,
   },
 ];
@@ -235,23 +235,23 @@ const altRows = [
 const faqItems: FaqItem[] = [
   {
     q: "도쿄에서 오사카까지 신칸센 가격은 얼마인가요?",
-    a: `노조미 보통차 지정석은 역에서 편도 ${WINDOW_NOZOMI}, JR의 smartEX에서는 ${SMART_NOZOMI}입니다. 히카리와 고다마 지정석은 ${WINDOW_HIKARI}(smartEX ${SMART_HIKARI})이고, 어느 열차든 자유석은 ${NON_RESERVED}입니다. 가장 저렴한 공식 요금은 smartEX의 EX 하야토쿠 7로, 7일 전까지 예약하는 히카리·고다마가 ${HAYATOKU7}입니다(노조미는 EX 하야토쿠 21로 ${HAYATOKU21}). 좌석 수가 한정되어 있고 혼잡기 제외일에는 판매하지 않습니다. 일반 지정석은 통상기 기준이며 성수기에 ¥200, 최성수기에 ¥400 비싸고 비수기에는 ¥200 저렴합니다. smartEX와 JR 도카이 공식 페이지에서 ${OWN}에 확인했습니다.`,
+    a: `노조미 보통차 지정석은 역에서 편도 ${WINDOW_NOZOMI}, JR의 smartEX에서는 ${SMART_NOZOMI}입니다. 히카리와 고다마 지정석은 ${WINDOW_HIKARI}(smartEX ${SMART_HIKARI})이고, 세 열차의 자유석 요금은 모두 ${NON_RESERVED}입니다. 공식 승차권 중 가장 저렴한 상품은 smartEX의 EX 하야토쿠 7이며, 승차일 7일 전까지 히카리·고다마를 예약하면 ${HAYATOKU7}입니다(노조미는 EX 하야토쿠 21로 ${HAYATOKU21}). 좌석 수가 한정되어 있고 성수기 제외일에는 판매하지 않습니다. 일반 지정석 요금은 평상시 기준이며 성수기에 ¥200, 최성수기에 ¥400 비싸고 비수기에는 ¥200 저렴합니다. smartEX와 JR 도카이 공식 페이지에서 ${OWN}에 확인했습니다.`,
   },
   {
-    q: "도쿄에서 오사카까지 신칸센 소요 시간은 얼마나 걸리나요?",
-    a: `도쿄역에서 신오사카까지 노조미로 보통 2시간 27분, 최단 2시간 21분이며 환승은 없습니다. JR 도카이 시각표 데이터에서 2026년 11월 30일(월)에 노조미 103편이 이 구간을 운행했고, 첫차는 06:00, 막차는 21:24였습니다. 히카리는 2시간 48분~3시간 6분, 모든 역에 서는 고다마는 3시간 42분~3시간 54분입니다. ${OWN} 확인.`,
+    q: "도쿄에서 오사카까지 신칸센으로 얼마나 걸리나요?",
+    a: `도쿄역에서 신오사카까지 노조미로 보통 2시간 27분, 최단 2시간 21분이며 환승은 없습니다. JR 도카이 시각표 데이터에서 2026년 11월 30일(월)에 노조미 103편이 이 구간을 운행했고, 첫차는 06:00, 막차는 21:24였습니다. 히카리는 2시간 48분~3시간 6분, 모든 역에 정차하는 고다마는 3시간 42분~3시간 54분입니다. ${OWN} 확인.`,
   },
   {
     q: "도쿄 오사카 신칸센은 미리 예매해야 하나요?",
-    a: `평소에는 필요 없지만 날짜에 따라 필요합니다. 보통 날에는 1시간에 최대 18편이 운행하므로 자유석 티켓(${NON_RESERVED})으로 충분합니다. 다음 기간에는 노조미 전 차량이 지정석입니다: ${nozomiAllReservedPeriods.join(", ")}. 이 기간에도 히카리와 고다마에는 자유석 차량이 있지만, JR은 매우 혼잡할 수 있다고 안내합니다. 세 변의 합이 161~250cm인 짐(특대 수하물 공간 딸린 좌석 없이 타면 ¥1,000), 정해진 환승 일정, 후지산 쪽 좌석이 필요할 때는 항상 예매하세요. 전 차량 지정석 기간은 JR 도카이 사이트에서 ${EARLIER}, 수하물 규정은 ${OWN}에 확인했습니다.`,
+    a: `평소에는 미리 예매할 필요가 없지만 다음 기간에는 사전 예매가 필요합니다. 평상시에는 1시간에 최대 18편이 운행하므로 자유석 티켓(${NON_RESERVED})으로 충분합니다. 다음 기간에는 노조미가 전 좌석 지정석으로 운영됩니다: ${nozomiAllReservedPeriods.join(", ")}. 이 기간에도 히카리와 고다마에는 자유석 차량이 있지만, JR은 매우 혼잡할 수 있다고 안내합니다. 세 변의 합이 161~250cm인 짐(대형 수하물 공간이 있는 좌석을 예약하지 않고 타면 ¥1,000), 정해진 환승 일정이 있을 때, 후지산이 보이는 쪽 좌석을 확보하고 싶을 때는 항상 예매하세요. 전 차량 지정석 기간은 JR 도카이 사이트에서 ${EARLIER}, 수하물 규정은 ${OWN}에 확인했습니다.`,
   },
   {
-    q: "도쿄 오사카 이동에 JR 패스가 이득인가요?",
-    a: `도쿄–오사카만이라면 아닙니다. smartEX 노조미 지정석 2장은 ¥29,040이고, 7일 보통차 패스는 온라인 ${JR_PASS_ONLINE}, 해외 여행사 ${JR_PASS_ORDER}입니다(2026년 10월 1일부터의 가격). 또 패스로 노조미를 타려면 탈 때마다 ${NOZOMI_TICKET}의 티켓이 필요하며, 이 티켓은 일본의 JR 역에서만 판매합니다. 같은 주에 히로시마, 가나자와, 도호쿠까지 간다면 이득이 되기 시작합니다. japanrailpass.net에서 ${OWN}에 확인했습니다.`,
+    q: "도쿄에서 오사카로 이동할 때 JR 패스가 더 저렴한가요?",
+    a: `도쿄–오사카만이라면 아닙니다. smartEX 노조미 지정석 2장은 ¥29,040이고, 7일 보통차 패스는 온라인 ${JR_PASS_ONLINE}, 해외 여행사 ${JR_PASS_ORDER}입니다(2026년 10월 1일부터 적용되는 가격). 또 패스로 노조미를 타려면 탈 때마다 ${NOZOMI_TICKET}의 티켓이 필요하며, 이 티켓은 일본의 JR 역에서만 판매합니다. 같은 주에 히로시마, 가나자와, 도호쿠까지 방문한다면 JR 패스가 더 경제적이기 시작합니다. japanrailpass.net에서 ${OWN}에 확인했습니다.`,
   },
   {
     q: "도쿄에서 오사카로 갈 때 후지산은 어느 쪽 좌석에서 보이나요?",
-    a: "서쪽으로 갈 때 진행 방향 오른쪽입니다. 보통차는 E석, 그린차는 D석으로, JR 도카이의 안내서가 직접 꼽는 좌석입니다. 자유석에서는 어느 쪽도 보장되지 않으므로 좌석을 예매하세요. JR 도카이는 날씨에 따라 후지산이 보이지 않을 수 있다고 안내합니다. global.jr-central.co.jp에서 2026년 11월 21일에 확인했습니다.",
+    a: "서쪽으로 갈 때 진행 방향 오른쪽입니다. 보통차는 E석, 그린카는 D석으로, JR 도카이 공식 안내서에서 추천하는 좌석입니다. 자유석에서는 원하는 쪽 창가 좌석을 보장받을 수 없으므로 좌석을 예매하세요. JR 도카이는 날씨에 따라 후지산이 보이지 않을 수 있다고 안내합니다. global.jr-central.co.jp에서 2026년 11월 21일에 확인했습니다.",
   },
 ];
 
@@ -259,22 +259,22 @@ const topPrep = [
   withKlookLocale(tokyoOsakaSameDayPrep[0], LOCALE, {
     label: "우메다·오사카역 주변 호텔",
     ctaLabel: "클룩에서 오사카역 주변 호텔 보기 →",
-    why: "우메다는 신오사카에서 미도스지선으로 두 정거장이라 승강장에서 호텔까지 금방입니다. 좌석과 같은 날 밤으로 예약하세요.",
+    why: "우메다는 신오사카에서 미도스지선으로 두 정거장이라 승강장에서 호텔까지 빠르게 이동할 수 있습니다. 신칸센 도착일 밤으로 예약하세요.",
   }),
   withKlookLocale(tokyoOsakaSameDayPrep[1], LOCALE, {
     label: "오사카 주유패스(1일 / 2일)",
     ctaLabel: "오사카 주유패스 보기 →",
-    why: "신오사카를 나서는 순간부터 오사카 메트로와 시내버스를 탈 수 있고, 같은 날 오사카성과 리버 크루즈에도 사용할 수 있습니다.",
+    why: "신오사카를 나서는 순간부터 오사카 메트로와 시내버스를 탈 수 있고, 같은 날 오사카성 관람과 리버 크루즈 이용에도 사용할 수 있습니다.",
   }),
   withKlookLocale(tokyoOsakaSameDayPrep[2], LOCALE, {
     label: "당일 수하물 배송(도쿄 권역 호텔 → 오사카 권역 호텔)",
     ctaLabel: "당일 수하물 배송 보기 →",
-    why: "도카이도 신칸센에서 세 변의 합 161~250cm 짐은 특대 수하물 좌석이 필요합니다. 호텔에서 보내면 캐리어가 오사카에서 기다립니다. 두 호텔이 대상인지 상품 페이지에서 확인하세요.",
+    why: "도카이도 신칸센에서 세 변의 합이 161~250cm인 짐은 대형 수하물 공간이 있는 좌석이 필요합니다. 호텔에서 캐리어를 보내면 오사카에서 받을 수 있습니다. 두 호텔 모두 배송 가능 대상인지 상품 페이지에서 확인하세요.",
   }),
   withKlookLocale(tokyoOsakaSameDayPrep[3], LOCALE, {
     label: "클룩 일본 eSIM",
     ctaLabel: "클룩 eSIM 보기 →",
-    why: "smartEX QR 티켓, 좌석 변경, 지연 안내는 모두 휴대폰으로 오므로 도쿄역에 도착하기 전에 모바일 데이터가 필요합니다.",
+    why: "smartEX QR 티켓과 예약 변경, 지연 안내는 모두 휴대폰으로 확인하므로 도쿄역에 도착하기 전에 모바일 데이터가 필요합니다.",
   }),
 ];
 
@@ -282,35 +282,35 @@ const fareTablePrep = [
   withKlookLocale(tokyoOsakaFareTablePrep[0], LOCALE, {
     label: "오사카성, 우메다 스카이 빌딩, 톤보리 리버 크루즈 일일 투어",
     ctaLabel: "오사카 일일 투어 보기 →",
-    why: "오사카성, 우메다 전망대, 톤보리 리버 크루즈를 하나의 가이드 투어로 돕니다. 도착 다음 날 아침이나, 도쿄에서 이른 노조미를 탄 날에 맞습니다.",
+    why: "오사카성, 우메다 전망대, 톤보리 리버 크루즈를 하나의 가이드 투어로 둘러봅니다. 도착 다음 날 아침이나 도쿄에서 이른 시간대의 노조미를 타고 도착한 날에 이용하기 좋습니다.",
   }),
   withKlookLocale(tokyoOsakaFareTablePrep[1], LOCALE, {
     label: "오사카 주유패스(1일 / 2일)",
     ctaLabel: "오사카 주유패스 보기 →",
-    why: "신오사카를 나서는 순간부터 오사카 메트로와 시내버스를 탈 수 있고, 같은 날 오사카성과 리버 크루즈에도 사용할 수 있습니다.",
+    why: "신오사카를 나서는 순간부터 오사카 메트로와 시내버스를 탈 수 있고, 같은 날 오사카성 관람과 리버 크루즈 이용에도 사용할 수 있습니다.",
   }),
   withKlookLocale(tokyoOsakaFareTablePrep[2], LOCALE, {
     label: "유니버설 스튜디오 재팬 주변 호텔(유니버설 시티)",
     ctaLabel: "클룩에서 유니버설 시티 호텔 보기 →",
-    why: "오사카에 가는 이유가 USJ라면 파크 입구는 유니버설시티역에서 걸어서 약 5분입니다. 좌석과 같은 날 밤의 객실을 함께 예약하세요.",
+    why: "오사카에 가는 이유가 USJ라면 테마파크 입구까지는 유니버설시티역에서 걸어서 약 5분입니다. 신칸센 좌석을 예매할 때 도착일 밤의 객실도 함께 예약하세요.",
   }),
   withKlookLocale(tokyoOsakaFareTablePrep[3], LOCALE, {
     label: "클룩 일본 eSIM",
     ctaLabel: "클룩 eSIM 보기 →",
-    why: "smartEX 변경, QR 티켓, 지연 안내는 모두 휴대폰으로 오므로 도쿄역에 도착하기 전에 모바일 데이터가 필요합니다.",
+    why: "smartEX QR 티켓과 예약 변경, 지연 안내는 모두 휴대폰으로 확인하므로 도쿄역에 도착하기 전에 모바일 데이터가 필요합니다.",
   }),
 ];
 
 const arrivalPrep = [
   withKlookLocale(tokyoOsakaArrivalPrep[0], LOCALE, {
-    label: "도톤보리 낮 시간 음식 투어",
+    label: "도톤보리 낮 맛집 투어",
     ctaLabel: "음식 투어 보기 →",
-    why: "11:00~14:00로 안내되어 있어, 도쿄에서 08:00쯤까지 열차를 타면 투어에 맞춰 도착하고 오후 시간도 남습니다.",
+    why: "투어 시간은 11:00~14:00이며, 도쿄에서 08:00쯤까지 출발하는 열차를 타면 투어에 맞춰 도착하고 오후 시간도 남습니다.",
   }),
   withKlookLocale(tokyoOsakaArrivalPrep[1], LOCALE, {
     label: "오사카 주유패스(1일 / 2일)",
     ctaLabel: "오사카 주유패스 보기 →",
-    why: "신오사카를 나서는 순간부터 오사카 메트로와 시내버스를 탈 수 있고, 같은 날 오사카성과 리버 크루즈에도 사용할 수 있습니다.",
+    why: "신오사카를 나서는 순간부터 오사카 메트로와 시내버스를 탈 수 있고, 같은 날 오사카성 관람과 리버 크루즈 이용에도 사용할 수 있습니다.",
   }),
   withKlookLocale(tokyoOsakaArrivalPrep[2], LOCALE, {
     label: "우메다·오사카역 주변 호텔",
@@ -325,7 +325,7 @@ const arrivalPrep = [
   withKlookLocale(luggageDeliveryCards.tokyoToOsakaFlyHome, LOCALE, {
     label: "수하물 배송(오사카·교토 호텔 ⇔ 간사이 공항)",
     ctaLabel: "호텔 → 간사이 공항 배송 보기 →",
-    why: "간사이에서 귀국한다면 마지막 아침도 이동하는 날과 같은 방식입니다. 캐리어가 오사카나 교토 호텔을 먼저 떠나 간사이 공항에서 기다립니다.",
+    why: "간사이 공항에서 귀국한다면 출국일 아침에도 같은 방식으로 짐을 먼저 보낼 수 있습니다. 오사카나 교토의 호텔에서 캐리어를 미리 보내고 간사이 공항에서 받을 수 있습니다.",
     guide: { href: "/guides/transport/japan-luggage-delivery", label: "수하물 배송 이용 방법(영어)" },
   }),
 ];
@@ -333,22 +333,22 @@ const arrivalPrep = [
 const stayAreas = [
   withKlookLocale(tokyoOsakaArrivalStayAreas[0], LOCALE, {
     area: "오사카 우메다",
-    why: "신오사카에서 미도스지선으로 두 정거장이고 오사카역과 이어져 있어, 돌아갈 때도 열차를 탄다면 더 편한 숙박 지역입니다.",
+    why: "신오사카에서 미도스지선으로 두 정거장이고 오사카역과 이어져 있어, 돌아갈 때도 열차를 이용한다면 편리한 숙박 지역입니다.",
   }),
   withKlookLocale(tokyoOsakaArrivalStayAreas[1], LOCALE, {
     area: "오사카 난바",
-    why: "신오사카에서 같은 미도스지선 열차를 그대로 타고 가며, 도톤보리는 걸어서 갈 수 있고 간사이 공항행 난카이선의 시발역이 있습니다.",
+    why: "신오사카에서 미도스지선을 타고 환승 없이 갈 수 있으며, 도톤보리는 걸어서 갈 수 있고 간사이 공항행 난카이선의 출발역이 있습니다.",
   }),
   withKlookLocale(tokyoOsakaArrivalStayAreas[2], LOCALE, {
     area: "오사카 덴노지",
-    why: "미도스지선에서 쓸모 있는 구간의 끝이며, 간사이 공항에서 출국한다면 JR 하루카가 바로 서는 역입니다.",
+    why: "미도스지선에서 관광객이 주로 이용하는 구간의 남쪽 끝이며, 간사이 공항에서 출국한다면 JR 특급 하루카가 정차하는 역입니다.",
   }),
 ];
 
 const tourPicks = [
   withKlookLocale(dotonboriDaytimeFoodTour, LOCALE, {
-    title: "오사카 도톤보리 낮 시간 음식 투어",
-    desc: "11:00~14:00로 안내된 2~10명 합류형 3시간 도보 투어로, 쿠시카쓰, 다코야키, 이자카야의 계절 점심 세트, 지역 디저트가 포함됩니다",
+    title: "오사카 도톤보리 낮 맛집 투어",
+    desc: "11:00~14:00에 진행되는 2~10명 규모의 3시간 도보 그룹 투어로, 쿠시카쓰, 다코야키, 이자카야의 제철 점심 세트, 현지 디저트가 포함됩니다",
   }),
   withKlookLocale(osakaAmazingPass, LOCALE, {
     title: "오사카 주유패스(1일 / 2일)",
@@ -440,7 +440,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             노조미, 히카리, 고다마의 좌석별 가격, 신칸센 소요 시간, JR 패스가 이득인지, 그리고 어디서 예매할지를 정리합니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "JR 공식 요금(확인일 표기)", "JR 패스 손익 분기점", "예매 방법 비교"].map((t) => (
+            {[`${updatedLabel} 업데이트`, "JR 공식 요금(확인일 표기)", "JR 패스 손익분기점", "예매 방법 비교"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -455,10 +455,10 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
 <strong>도쿄 오사카 신칸센</strong> 노조미는 도쿄역에서 신오사카까지 <strong>2시간 27분</strong> 걸리고 지정석은 편도{" "}
-            <strong>{WINDOW_NOZOMI}</strong>(JR의 smartEX에서는 {SMART_NOZOMI})이며, 가장 빠른 열차는 2시간 21분입니다. 가장 저렴한
-            공식 티켓은 smartEX의 EX 하야토쿠 7로, 7일 전까지 예약하는 히카리·고다마가 <strong>{HAYATOKU7}</strong>입니다(노조미는
-            EX 하야토쿠 21로 {HAYATOKU21}). 어느 열차든 자유석은 {NON_RESERVED}입니다. JR 패스로는 히카리를 탈 수 있지만 노조미는{" "}
-            {NOZOMI_TICKET} 티켓 없이 탈 수 없으므로, 왕복 1회라면 편도 티켓이 더 저렴합니다.
+            <strong>{WINDOW_NOZOMI}</strong>(JR의 smartEX에서는 {SMART_NOZOMI})이며, 가장 빠른 열차는 2시간 21분입니다. 공식
+            승차권 중 가장 저렴한 상품은 smartEX의 EX 하야토쿠 7이며, 승차일 7일 전까지 히카리·고다마를 예약하면 <strong>{HAYATOKU7}</strong>입니다(노조미는
+            EX 하야토쿠 21로 {HAYATOKU21}). 세 열차의 자유석 요금은 모두 {NON_RESERVED}입니다. JR 패스로는 히카리를 탈 수 있지만 노조미는{" "}
+            {NOZOMI_TICKET} 티켓 없이 탈 수 없으므로, 왕복 1회라면 편도 승차권을 각각 구매하는 것이 더 저렴합니다.
           </p>
         </section>
 
@@ -486,8 +486,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>요약:</strong> 같은 주에 히로시마, 가나자와, 도호쿠 일정이 없다면 편도마다 노조미 지정석을 예매하세요.
-              smartEX 편도 2장은 ¥29,040이고, 가장 저렴한 7일 패스는 {JR_PASS_ONLINE}입니다.
+              <strong>요약:</strong> 같은 주에 히로시마, 가나자와, 도호쿠 일정이 없다면 가는 편과 오는 편의 노조미 지정석을 각각 예매하세요.
+              smartEX 편도 승차권 2장은 ¥29,040이고, 가장 저렴한 7일 패스는 {JR_PASS_ONLINE}입니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -500,8 +500,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
         <KlookTripPrep
           headingLevel={3}
           label="같은 날 예약"
-          heading="좌석과 같은 날 예약해 둘 것"
-          intro="노조미는 신오사카에서 끝납니다. 우메다 숙소, 시내 패스, 먼저 보내는 캐리어, QR 티켓용 모바일 데이터는 열차 예매 화면을 연 김에 함께 정해 두기 쉬운 부분입니다."
+          heading="신칸센 좌석과 함께 예약해 두면 좋은 것"
+          intro="노조미의 종착역은 신오사카역입니다. 우메다 숙소, 오사카 시내 교통 패스, 캐리어 사전 배송, QR 티켓용 모바일 데이터는 열차를 예매할 때 함께 준비해 두면 편리합니다."
           items={topPrep}
         />
 
@@ -513,12 +513,12 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>가격</span>
           <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 신칸센 가격은 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            노조미 지정석은 편도 {WINDOW_NOZOMI}, smartEX에서는 {SMART_NOZOMI}이고(성인 1명, 통상기), smartEX 조기 예매로는 가장
-            저렴한 {HAYATOKU7}입니다. 자유석은 세 열차 모두 {NON_RESERVED}이며 시즌에 따라 바뀌지 않습니다. 일반 지정석은 성수기에
-            ¥200, 최성수기에 ¥400 비싸고 비수기에는 ¥200 저렴하며, EX 하야토쿠는 판매하는 날이면 언제나 같은 가격입니다.
+            노조미 지정석은 편도 {WINDOW_NOZOMI}, smartEX에서는 {SMART_NOZOMI}이고(성인 1명, 평상시), smartEX 조기 예매 요금은
+            최저 {HAYATOKU7}입니다. 자유석은 세 열차 모두 {NON_RESERVED}이며 이용 시즌에 관계없이 같습니다. 일반 지정석 요금은 성수기에
+            ¥200, 최성수기에 ¥400 비싸고 비수기에는 ¥200 저렴하며, EX 하야토쿠는 판매일이면 언제나 요금이 같습니다.
           </p>
           <Table
-            head={["열차", "도쿄 → 신오사카", "자유석", "지정석(역 / smartEX)", "그린차", "JR 패스 이용"]}
+            head={["열차", "도쿄 → 신오사카", "자유석", "지정석(역 / smartEX)", "그린카", "JR 패스 이용"]}
             rows={fareRows.map((r) => [r.train, r.time, r.nonReserved, r.reserved, r.green, r.pass])}
           />
           <LastChecked
@@ -534,9 +534,9 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            소요 시간은 JR 도카이 시각표 데이터에서 2026년 11월 30일 도쿄발 신오사카행 열차의 최단, 최장 기록입니다. 히카리와
-            그린차의 역 가격은 JR 도카이 보도자료의 요금표로 계산했으며, 각각 smartEX 가격보다 ¥200 비쌉니다. EX 하야토쿠는
-            열차마다 좌석 수가 한정되어 있고 1개월 전부터 판매하며, 혼잡기 제외일(골든위크, 오봉, 연말연시)에는 판매하지
+            소요 시간은 JR 도카이 시각표 데이터에서 2026년 11월 30일 도쿄발 신오사카행 열차의 최단 및 최장 소요 시간입니다. 히카리 및
+            그린카 승차권의 역 구매 요금은 JR 도카이 보도자료의 요금표로 계산했으며, 각각 smartEX 가격보다 ¥200 비쌉니다. EX 하야토쿠는
+            열차마다 좌석 수가 한정되어 있고 1개월 전부터 판매하며, 성수기 제외일(골든위크, 오봉, 연말연시)에는 판매하지
             않습니다. 클룩 가격은 날짜에 따라 달라지므로 여기에 적지 않았습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -549,17 +549,17 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
         <KlookTripPrep
           headingLevel={3}
           label="오사카 도착일"
-          heading="오사카에 도착하는 날 예약할 것"
-          intro="좌석은 그날의 2시간을 차지할 뿐입니다. 도쿄를 떠나기 전에 나머지를 정해 두는 네 가지입니다. 가이드와 함께하는 첫날, 시내 패스, 테마파크가 목적이라면 USJ 입구 옆 객실, 그리고 휴대폰의 모바일 데이터입니다."
+          heading="오사카 도착일에 이용할 상품"
+          intro="신칸센 이동은 하루 중 2시간을 차지할 뿐입니다. 도쿄를 출발하기 전에 남은 일정을 위해 준비할 네 가지입니다. 첫날 가이드 투어, 오사카 시내 교통 패스, 테마파크가 목적이라면 USJ 입구 근처 호텔, 그리고 휴대폰의 모바일 데이터입니다."
           items={fareTablePrep}
         />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>소요 시간</span>
-          <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 신칸센 소요 시간은?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 신칸센으로 얼마나 걸리나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            보통 노조미는 2시간 27분, 가장 빠른 노조미는 2시간 21분이며 환승은 없습니다. 히카리는 2시간 48분~3시간 6분, 고다마는
-            3시간 42분~3시간 54분으로 정차역이 더 많기 때문이며, 신오사카행 노조미는 도쿄에서 06:00부터 21:24까지 출발합니다.
+            보통 노조미는 2시간 27분, 가장 빠른 노조미는 2시간 21분이며 환승은 없습니다. 히카리와 고다마는 정차역이 더 많아 각각 2시간 48분~3시간 6분,
+            3시간 42분~3시간 54분이 걸리며, 신오사카행 노조미는 도쿄에서 06:00부터 21:24까지 출발합니다.
           </p>
           <Table
             head={["항목", "내용", "의미", "출처"]}
@@ -573,7 +573,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            편수는 월요일 하루 기준입니다. 같은 데이터에서 2026년 11월 21일(토)에는 노조미가 160편이었으므로 주말과 휴일에는 더
+            운행 편수는 월요일 하루를 기준으로 집계했습니다. 같은 데이터에서 2026년 11월 21일(토)에는 노조미가 160편이었으므로 주말과 휴일에는 더
             많이 운행합니다. 수하물 규정과 신칸센 전반은{" "}
             <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>
               처음 타는 사람을 위한 신칸센 가이드(영어)
@@ -584,7 +584,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>JR 패스</span>
-          <h2 className={styles.sectionTitle}>도쿄 오사카 이동에 JR 패스가 이득인가요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카로 이동할 때 JR 패스가 더 저렴한가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             왕복 1회라면 이득이 아닙니다. smartEX 노조미 지정석 2장은 ¥29,040이고, 가장 저렴한 7일 패스는 {JR_PASS_ONLINE}입니다.
             패스로 히카리와 고다마는 탈 수 있지만, 노조미는 탈 때마다 {NOZOMI_TICKET}의 별도 티켓이 필요하며 이 티켓은 승차 1개월
@@ -606,7 +606,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
               JR 패스 가격 가이드(영어)
             </Link>
-            에서 2026년 10월 가격 인상과 내 일정 구간별 손익 분기점을 확인할 수 있습니다. 가나자와를 거쳐 돌아서 간다면{" "}
+            에서 2026년 10월 가격 인상과 내 일정 구간별 손익분기점을 확인할 수 있습니다. 가나자와를 경유해 이동한다면{" "}
             <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>
               호쿠리쿠 아치 패스(영어)
             </Link>
@@ -627,8 +627,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>신칸센 vs 비행기 vs 야간버스</span>
           <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 신칸센, 비행기, 야간버스 중 무엇이 좋나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            대부분의 여행에는 신칸센입니다. 도쿄역에서 신오사카까지 2시간 27분이고 양쪽에 공항 이동이 없습니다. 가장 저렴한 방법은
-            ¥3,300부터 약 8시간 30분 걸리는 JR 야간버스이며, 비행기는 하네다까지와 이타미나 간사이에서의 이동이 양쪽에 더해집니다.
+            대부분의 여행객에게는 신칸센을 추천합니다. 도쿄역에서 신오사카까지 2시간 27분이고 출발지와 도착지에서 공항까지 따로 이동할 필요가 없습니다. 가장 저렴한 방법은
+            요금이 ¥3,300부터이고 약 8시간 30분이 걸리는 JR 야간버스이며, 비행기를 이용하면 하네다 공항까지의 이동과 이타미 또는 간사이 공항에서 시내까지의 이동이 추가됩니다.
           </p>
           <Table
             head={["선택지", "소요 시간", "비용(성인 1명, 편도)", "도심에서 도심까지", "출처와 확인일"]}
@@ -644,8 +644,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            버스 요금은 운행 회사가 날짜별로 정합니다. 버스 시각은 JR 버스 간토 시각표의 도쿄역 → 오사카역 가장 이른 조합입니다.
-            ANA 금액은 최근 48시간 안에 확인된 왕복 요금으로 페이지에 표시된 것이며, 보장된 가격이 아닙니다.
+            버스 요금은 운행 회사가 날짜별로 정합니다. 버스 시각은 JR 버스 간토 시각표의 도쿄역 → 오사카역 노선에서 가장 이른 시간대의 운행편입니다.
+            ANA 페이지에 표시된 금액은 최근 48시간 이내에 확인된 왕복 요금이며, 보장된 가격이 아닙니다.
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             가는 길에 교토에 들른다면{" "}
@@ -667,9 +667,9 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             도쿄에서 오사카로 가는 길에 나고야에 들를 수 있나요?
           </h3>
           <p className={styles.bodyText}>
-            100km를 넘는 기본 운임 승차권이라면 가능합니다. JR 도카이는 출발역과 도착역 사이의 역에서 도중하차(개찰구를 나갔다가
-            다시 들어오는 것)를 허용하며, 되돌아가는 것은 안 됩니다. 신칸센 특급권은 도중하차에 쓸 수 없으므로 도쿄 → 나고야와
-            나고야 → 신오사카를 따로 사세요. smartEX에서는 도중하차가 불가능하며, 내리면 타지 않은 구간은 무효가 됩니다. JR
+            이동 거리가 100km를 넘는 기본 운임 승차권이라면 가능합니다. JR 도카이는 출발역과 도착역 사이의 역에서 도중하차(개찰구를 나갔다가
+            다시 들어오는 것)를 허용하며, 되돌아가는 것은 안 됩니다. 신칸센 특급권으로는 도중하차할 수 없으므로 도쿄 → 나고야와
+            나고야 → 신오사카 구간의 특급권을 각각 구매하세요. smartEX에서는 도중하차가 불가능하며, 도중하차하면 이용하지 않은 나머지 구간의 승차권은 무효가 됩니다. JR
             도카이의{" "}
             <a href="https://global.jr-central.co.jp/en/tickets/type/stopovers.html" target="_blank" rel="noopener">
               도중하차 안내 페이지
@@ -686,12 +686,12 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>티켓</span>
           <h2 className={styles.sectionTitle}>도쿄 오사카 신칸센은 어떻게 예매하나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            가장 저렴한 지정석 가격, 무료 변경, 수령이 필요 없는 QR 티켓을 원하면 smartEX, 이미 일본에 있고 당일 이동한다면 역,
-            여행의 다른 예약과 한 번에 결제하고 싶다면 클룩을 이용하세요. smartEX는 승차 1년 전 5:30부터 출발 4분 전까지 판매하며,
+            가장 저렴한 지정석 가격, 무료 변경, 별도의 승차권 수령이 필요 없는 QR 티켓을 원하면 smartEX, 이미 일본에 있으며 당일 이동한다면 역 승차권 발매기나 매표소,
+            여행의 다른 예약과 한 번에 결제하고 싶다면 클룩을 이용하세요. smartEX에서는 승차일 1년 전 5:30부터 출발 4분 전까지 승차권을 예매할 수 있으며,
             좌석은 1개월 전 8:00 이후에 확정됩니다.
           </p>
           <Table
-            head={["구매처", "가격", "티켓과 수령", "변경과 환불", "특대 수하물 좌석"]}
+            head={["구매처", "가격", "승차권 종류 및 수령 방법", "변경과 환불", "대형 수하물 공간이 있는 좌석"]}
             rows={bookingRows.map((r) => [r.route, r.price, r.ticket, r.cancel, r.bag])}
           />
           <LastChecked
@@ -715,8 +715,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             도쿄 오사카 신칸센은 미리 예매해야 하나요?
           </h3>
           <p className={styles.bodyText}>
-            보통 날에는 필요 없지만 다음 날짜에는 필요합니다. 이 기간에는 노조미 전 차량이 지정석이므로 당일 노조미 자유석
-            티켓이 없고, 아침 열차 좌석부터 매진됩니다. 히카리와 고다마에는 자유석 차량이 있지만, JR은 매우 혼잡할 수 있다고
+            평소에는 미리 예매할 필요가 없지만 다음 기간에는 사전 예매가 필요합니다. 이 기간에는 노조미가 전 좌석 지정석으로 운영되므로 당일에는 노조미 자유석을
+            이용할 수 없으며, 아침 시간대 열차의 좌석부터 매진됩니다. 히카리와 고다마에는 자유석 차량이 있지만, JR은 매우 혼잡할 수 있다고
             안내합니다. JR 도카이 사이트에서 {EARLIER}에 확인했습니다.
           </p>
           <ul className={styles.pickList}>
@@ -728,9 +728,9 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ))}
           </ul>
           <p className={styles.bodyText}>
-            그 밖의 날에 미리 예매할 이유는 세 가지뿐입니다. 세 변의 합이 161~250cm인 짐은 특대 수하물 공간이 딸린 지정석이
-            필요하며(없이 타면 ¥1,000, 250cm를 넘는 짐은 반입 불가), 정해진 환승 일정이 있을 때, 그리고 후지산을 보고 싶을
-            때입니다. 자유석 차량에는 두 좌석 모두 없습니다. JR 도카이의{" "}
+            그 밖의 기간에 미리 예매해야 하는 경우는 세 가지뿐입니다. 세 변의 합이 161~250cm인 짐은 대형 수하물 공간이 있는 지정석이
+            필요하며(해당 좌석을 예약하지 않고 타면 ¥1,000, 250cm를 넘는 짐은 반입 불가), 정해진 환승 일정이 있을 때, 그리고 후지산을 보고 싶을
+            때입니다. 자유석 차량에서는 두 좌석 모두 지정할 수 없습니다. JR 도카이의{" "}
             <a href="https://global.jr-central.co.jp/en/info/oversized-baggage/" target="_blank" rel="noopener noreferrer">
               특대 수하물 안내 페이지
             </a>
@@ -738,7 +738,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             좌석보다 캐리어가 문제라면 짐을 따로 보낼 수 있습니다. 클룩의 LuggAgent 당일 배송은 도쿄 권역 호텔에서 오사카 권역
-            호텔로 짐을 옮깁니다. 예약 전에 두 호텔이 모두 대상인지, 아침 맡기는 마감 시간은 언제인지 상품 페이지에서
+            호텔로 짐을 옮깁니다. 예약 전에 두 호텔이 모두 대상인지, 오전 수하물 접수 마감 시간이 언제인지 상품 페이지에서
             확인하세요. 더 느리고 저렴한 방법은 야마토 운수의 다큐빈(TA-Q-BIN)이며, 크기별 요금은{" "}
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
               일본 수하물 배송 가이드(영어)
@@ -754,12 +754,12 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
         </section>
 
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>후지산 좌석</span>
+          <span className={styles.sectionLabel}>후지산 전망 좌석</span>
           <h2 className={styles.sectionTitle}>도쿄에서 오사카로 갈 때 후지산은 어느 쪽 좌석에서 보이나요?</h2>
           <p className={styles.bodyText}>
-            서쪽으로 갈 때 진행 방향 오른쪽입니다. 보통차는 <strong>E석</strong>, 그린차는 <strong>D석</strong>으로, JR 도카이의
-            안내서가 직접 꼽는 좌석입니다. smartEX 좌석 배치도에서 고르거나 매표소에서 요청하세요. 보이는지는 날씨에 달려
-            있으며, JR 도카이는 후지산이 보이지 않을 수 있다고 안내합니다.{" "}
+            서쪽으로 갈 때 진행 방향 오른쪽입니다. 보통차는 <strong>E석</strong>, 그린카는 <strong>D석</strong>으로, JR 도카이
+            공식 안내서에서 추천하는 좌석입니다. smartEX 좌석 배치도에서 고르거나 매표소에서 요청하세요. 후지산을 볼 수 있는지는 날씨에 따라
+            달라지며, JR 도카이는 후지산이 보이지 않을 수 있다고 안내합니다.{" "}
             <a href="https://global.jr-central.co.jp/en/goldenroute/shinkansen/" target="_blank" rel="noopener noreferrer">
               JR 도카이 Shinkansen Perfect Guide
             </a>
@@ -769,12 +769,12 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>요금 인상</span>
-          <h2 className={styles.sectionTitle}>도쿄 오사카 신칸센 가격이 오르나요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 신칸센 요금이 오르나요?</h2>
           <p className={styles.bodyText}>
             2027년부터 오릅니다. JR 도카이와 JR 서일본은 2026년 10월 16일, <strong>2027년 7월 1일 이후 구매하는 티켓</strong>부터
-            노조미 지정석 요금을 올려 도쿄–신오사카가 {WINDOW_NOZOMI}에서 <strong>¥15,420</strong>이 된다고 발표했습니다. 그린차는
-            2027년 12월 15일 이후 승차분부터 ¥19,590에서 <strong>¥23,290</strong>이 됩니다. 자유석 요금은 바뀌지 않으며, 그 전에
-            예매한 여행은 영향을 받지 않습니다. 보도자료에는 역 가격만 있고 smartEX 가격은 없습니다. {EARLIER} 확인.
+            노조미 지정석 요금을 인상해 도쿄–신오사카 구간 요금이 {WINDOW_NOZOMI}에서 <strong>¥15,420</strong>이 된다고 발표했습니다. 그린카 요금은
+            2027년 12월 15일 이후 탑승분부터 ¥19,590에서 <strong>¥23,290</strong>이 됩니다. 자유석 요금은 바뀌지 않으며, 그 전에
+            예매한 승차권에는 인상 요금이 적용되지 않습니다. 보도자료에는 역 구매 요금만 있고 smartEX 요금은 없습니다. {EARLIER} 확인.
           </p>
         </section>
 
@@ -782,15 +782,15 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>도착</span>
           <h2 className={styles.sectionTitle}>신칸센으로 도착한 뒤 오사카 어디에 묵어야 하나요?</h2>
           <p className={styles.bodyText}>
-            신오사카에서 미도스지선으로 가는 우메다나 난바입니다. 신칸센은 오사카역까지 가지 않으므로 마지막 지하철 구간은 어느
-            여행에나 포함됩니다. 우메다는 두 정거장, 난바는 같은 열차로 몇 정거장 더 가면 됩니다. 지역 비교는{" "}
+            신오사카에서 미도스지선으로 가는 우메다나 난바입니다. 신칸센은 오사카역까지 가지 않으므로 어느 곳에 묵든 마지막에는
+            지하철로 이동해야 합니다. 우메다는 두 정거장, 난바까지는 같은 노선으로 몇 정거장 더 가면 됩니다. 지역 비교는{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>
               오사카 숙소 지역 가이드(영어)
             </Link>
             에 자세히 정리했습니다. 오전 중에 도착한다면 1일 {PRICES.osakaAmazingPass.adult}의 오사카 주유패스로 지하철과 관광지를
             이용할 수 있습니다(운영사 가격, {dateLabel(PRICES.osakaAmazingPass.checked, LOCALE)} 확인).{" "}
             <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>
-              오사카 주유패스 손익 분기점 표(영어)
+              오사카 주유패스 손익분기점 표(영어)
             </Link>
             에서 계산을 확인하고,{" "}
             <Link href="/guides/attractions/osaka-2-day-itinerary" style={linkStyle}>
@@ -810,20 +810,20 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <KlookStayAreas
           heading="미도스지선 근처 오사카 호텔"
-          intro="세 지역 모두 신오사카에서 미도스지선으로 이어지므로, 가는 방법보다 그다음 일정에 맞춰 고르면 됩니다."
+          intro="세 지역 모두 신오사카에서 미도스지선으로 이어지므로, 교통편보다는 도착 후 일정에 맞춰 숙소를 고르면 됩니다."
           areas={stayAreas}
         />
 
         <KlookTripPrep
           label="신칸센과 함께 예약"
           heading="도착하는 날 예약할 것"
-          intro="이날 열차는 JR이 이미 해결해 둔 부분입니다. 나머지에 필요한 것은 도착지의 점심, 시내 이동 수단, 숙소, 휴대폰의 모바일 데이터, 그리고 간사이에서 귀국한다면 마지막 아침의 수하물 배송입니다."
+          intro="이날의 열차 이동은 JR 신칸센으로 해결됩니다. 도착 후 준비할 것은 점심, 시내 이동 수단, 숙소, 휴대폰의 모바일 데이터, 그리고 간사이에서 귀국한다면 출국일 아침의 수하물 배송입니다."
           items={arrivalPrep}
         />
 
         <KlookTourPicks
-          heading="도착한 날 오후에 예약할 것"
-          intro="점심때쯤 도착한다면 이 두 가지로 하루를 채울 수 있습니다. 날짜별 예약 가능 여부와 현재 가격은 상품 페이지에서 확인하세요."
+          heading="도착일 오후에 이용할 추천 상품"
+          intro="점심때쯤 도착한다면 이 두 가지 상품으로 남은 하루 일정을 즐길 수 있습니다. 날짜별 예약 가능 여부와 현재 가격은 상품 페이지에서 확인하세요."
           tours={tourPicks}
         />
 
@@ -833,9 +833,9 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>탑승 전</span>
-          <h2 className={styles.sectionTitle}>탑승 전에 준비할 한 가지</h2>
+          <h2 className={styles.sectionTitle}>탑승 전에 미리 준비할 것</h2>
           <p className={styles.bodyText}>
-            모바일 데이터입니다. smartEX 변경, QR 티켓, 지연 안내는 모두 휴대폰으로 확인하고, 신오사카에서 내리는 순간 지도가
+            모바일 데이터입니다. smartEX QR 티켓과 예약 변경, 지연 안내는 모두 휴대폰으로 확인하고, 신오사카역에서 내리면 바로 지도가
             필요합니다.{" "}
             <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} style={{ color: "var(--accent)", fontWeight: 600 }}>
               클룩 eSIM 보기 →
@@ -861,9 +861,9 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>좌석을 예매하고, 오사카 일정을 정하세요</h2>
+            <h2 className={styles.ctaBannerTitle}>신칸센 좌석을 예매하고 오사카 일정을 준비하세요</h2>
             <p className={styles.ctaBannerDesc}>
-              후지산을 보려면 E석, 큰 짐이 있다면 지정석 차량, JR 패스가 있다면 히카리를 고르세요.
+              후지산을 보려면 E석, 큰 짐이 있다면 대형 수하물 공간이 있는 지정석, JR 패스가 있다면 히카리를 고르세요.
             </p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
