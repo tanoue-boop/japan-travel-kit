@@ -126,7 +126,9 @@ export default function DazaifuYanagawaPassPage({ updated }: { updated: PageUpda
           <Link href="/guides/transport/fukuoka-tourist-city-pass" style={linkStyle}>Fukuoka Tourist City Pass</Link>{" "}
           and{" "}
           <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={linkStyle}>Yufuin and Beppu tours
-          from Fukuoka</Link>.
+          from Fukuoka</Link>. Nishitetsu trains are not JR, so the{" "}
+          <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link> does not
+          cover this day; it pays off on the Yufuin, Beppu and Nagasaki days instead.
         </p>
       }
       faq={[
@@ -156,6 +158,7 @@ export default function DazaifuYanagawaPassPage({ updated }: { updated: PageUpda
         { href: "/guides/transport/fukuoka-tourist-city-pass", title: "Fukuoka Tourist City Pass" },
         { href: "/guides/attractions/kyushu-5-day-itinerary", title: "Kyushu 5-Day Itinerary" },
         { href: "/guides/transport/sunq-pass", title: "SUNQ Pass" },
+        { href: "/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass" },
       ]}
       banner={{
         title: "Shrine town and canal town",
