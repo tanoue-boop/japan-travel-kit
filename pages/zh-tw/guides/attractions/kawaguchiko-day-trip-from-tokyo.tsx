@@ -447,7 +447,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
                 {i < OFFICIAL.length - 1 ? "；" : "。"}
               </span>
             ))}
-            行程景點依 Klook 富士山攝影景點一日遊的行程頁。包含五合目的行程，請看我們的<Link href="/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo" style={textLink}>富士山一日遊比較</Link>。
+            行程景點依 Klook 富士山攝影景點一日遊的行程頁。包含五合目的行程，請看我們的<Link href="/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo" style={textLink}>富士山一日遊比較</Link>。冬天想看泡溫泉的雪猴，另一個從東京出發的選擇是<Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour" style={textLink}>地獄谷野猿公苑一日遊</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

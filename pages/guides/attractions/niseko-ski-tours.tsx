@@ -1165,7 +1165,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Takayama and Shirakawa-go Tour (2026): Which Departure</p>
+                <p className={styles.relatedTitle}>Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

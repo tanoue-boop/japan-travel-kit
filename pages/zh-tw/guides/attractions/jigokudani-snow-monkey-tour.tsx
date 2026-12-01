@@ -49,7 +49,9 @@ const CHECKED_ISO = "2026-11-06";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 // 2026-11-15（task-jtk-20261115-C01）：重新查核公苑官網的時間與票價頁、2026-09-20 票價調整公告（圖片）、
 // 交通頁與首頁（12 月至 4 月網路票優先入園），與英文版及本頁數字一致，未變動。
-const RECHECKED_ISO = "2026-11-15";
+// 2026-12-01（task-jtk-20261201-C01）：公苑官網 /guide/ 再查核：12 月 1 日起成人 ¥1,000、兒童 ¥500，網路票 ¥880／¥440，
+// 冬季 11 月至 3 月 9:00–16:00，全年無休，請於閉苑 30 分鐘前抵達公苑。
+const RECHECKED_ISO = "2026-12-01";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 // 2026-11-22（task-jtk-20261122-C01）：交通頁（79／38／15／41／35 分鐘）與時間頁（冬季 9:00–16:00、
 // 12 月 1 日票價調整告示）再次查核，數字未變動。票價金額本身出自 11-15 查核的調整公告。
@@ -208,9 +210,10 @@ const sameTripItems: KlookTripPrepItem[] = [
 
 // H1 用與 title 相同的語序開頭，避免 Google 改用 slug 或徽章文字當標題。
 // 2026-11-22（C01）：「一日遊」與門票金額放進 title 前段，交通的 H2 改成讀者的問法。
-const TITLE = "地獄谷野猿公苑一日遊 2026：雪猴交通・門票 ¥1,000";
+// 2026-12-01（C01）：CTR 0%、7.1 位。「冬季交通・門票」放進 title，冒頭改為入苑料、長野站出發的時間與冬季注意事項。
+const TITLE = "地獄谷野猿公苑一日遊 2026｜冬季交通・門票 ¥1,000";
 const DESC =
-  "地獄谷野猿公苑一日遊：東京到長野最快 79 分鐘，轉車再步行 35 分鐘；門票 12/1 起 ¥1,000，冬季 9:00–16:00。Klook 訂東京團。";
+  "地獄谷野猿公苑一日遊：門票 ¥1,000（網路 ¥880），冬季 9:00–16:00；長野站搭巴士 41 分鐘再走 35 分鐘雪道。";
 
 export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -235,7 +238,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
 更新於 {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-地獄谷野猿公苑一日遊 2026： <br />東京出發雪猴交通、門票 ¥1,000
+地獄谷野猿公苑一日遊 2026｜ <br />冬季交通、門票 ¥1,000 與長野站出發時間
 </h1>
           <p className={styles.heroSubtitle}>
 日本會泡溫泉的猴子棲息在長野市近郊山上的山谷裡，搭完新幹線後，還得轉搭電車和巴士，再走一段積雪的山路。這裡整理費用、時間，以及哪些情況適合跟團。
@@ -255,7 +258,9 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>地獄谷野猿公苑</strong>的交通是：從東京搭北陸新幹線到長野最快 <strong>79 分鐘</strong>，轉長野電鐵特急列車 38 分鐘到湯田中、再搭 15 分鐘巴士（或從長野站搭 41 分鐘急行巴士）到雪猴公苑（Snow Monkey Park）巴士站，最後步行約 <strong>35 分鐘</strong>，不含等車單程約 2 小時 50 分鐘。門票 2026 年 12 月 1 日起成人 <strong>¥1,000</strong>、兒童 ¥500（網路票 ¥880 與 ¥440，11 月 30 日前 ¥800 與 ¥400），開放時間冬季 11 月至 3 月 <strong>9:00–16:00</strong>、4 月至 10 月 8:30–17:00，全年無休但可能因天氣臨時休園。12 月至 4 月網路票持有者優先入園；從東京當天來回又不想自己轉車，可參加 Klook 的東京出發一日遊。以上公苑數字於 {RECHECKED} 在公苑官網查核。
+            <strong>地獄谷野猿公苑</strong>入苑料 2026 年 12 月 1 日起成人 <strong>¥1,000</strong>（網路票 ¥880），冬季開放 <strong>9:00–16:00</strong>；從<strong>長野站</strong>搭急行巴士 41 分鐘到雪猴公苑巴士站，再沿積雪結冰的步道走約 35 分鐘，單程約 <strong>1 小時 20 分鐘</strong>。冬天要注意三件事：未鋪設的步道會積雪結冰、公苑請遊客在閉苑前 30 分鐘（冬季 15:30）抵達，以及從澀溫泉上來的林道冬季封閉（公苑官網，{RECHECKED} 查核）。
+            <br />
+            詳細交通：從東京搭北陸新幹線到長野最快 <strong>79 分鐘</strong>，轉長野電鐵特急列車 38 分鐘到湯田中、再搭 15 分鐘巴士（或從長野站搭 41 分鐘急行巴士）到雪猴公苑（Snow Monkey Park）巴士站，最後步行約 <strong>35 分鐘</strong>，不含等車單程約 2 小時 50 分鐘。門票 2026 年 12 月 1 日起成人 <strong>¥1,000</strong>、兒童 ¥500（網路票 ¥880 與 ¥440，11 月 30 日前 ¥800 與 ¥400），開放時間冬季 11 月至 3 月 <strong>9:00–16:00</strong>、4 月至 10 月 8:30–17:00，全年無休但可能因天氣臨時休園。12 月至 4 月網路票持有者優先入園；從東京當天來回又不想自己轉車，可參加 Klook 的東京出發一日遊。以上公苑數字於 {RECHECKED} 在公苑官網查核。
           </p>
         </section>
 

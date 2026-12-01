@@ -54,10 +54,13 @@ const workWeekPlan = (id: EsimProviderId): EsimPlan | null =>
 // ("can you recommend a reliable esim solution for a business trip to japan?" and "what is the top
 // international mobile plan for business travel with low roaming fees in japan?") are now H2s,
 // answered in the sentence after. Receipts/invoices stay out for the reason above.
-const TITLE = "Best eSIM for a Business Trip to Japan 2026: Reliable Plans";
+// 1 Dec 2026 (task jtk-20261201-C01): 0% CTR at 9.2. The 20 GB price and tethering lead the title;
+// the landed question's answer now names the pick by need (number → Sakura Mobile, data only →
+// Simbye or Klook eSIM) in the first sentence after the H2.
+const TITLE = `Japan Business Trip eSIM 2026: 20 GB for ${priceLabel(SIMBYE_MONTH)}, Tethering`;
 const DESCRIPTION =
-  `Best eSIM for a business trip to Japan: Simbye 20 GB ${priceLabel(SIMBYE_MONTH)} or eSIM Go ${priceLabel(WORK_MONTH)}, ` +
-  `both allow tethering. Japanese number: Sakura Mobile. Buy links inside.`;
+  `Reliable eSIM for a Japan business trip: Sakura Mobile for a Japanese number; data only, Simbye 20 GB ${priceLabel(SIMBYE_MONTH)} ` +
+  `(laptop tethering allowed) or Klook eSIM.`;
 /** ISO date of the latest daily price read, for the "Last checked" line under the table. */
 const PRICES_CHECKED_ISO = latestCheckedAt()?.slice(0, 10) ?? "";
 
@@ -79,7 +82,7 @@ const ROAMING_ANSWER = `A prepaid Japan data eSIM rather than your home carrier'
 const faqItems = [
   {
     q: "Can you recommend a reliable eSIM solution for a business trip to Japan?",
-    a: `Simbye's ${SIMBYE_MONTH?.name} at ${priceLabel(SIMBYE_MONTH)} is the lowest-priced plan here whose Japan page allows hotspot use for a laptop. eSIM Go is the pick on the one spec business travel turns on: tethering is stated on every one of its Japan plans at no extra cost and with no separate hotspot allowance, so a tethered laptop draws on the same pool as the phone. A working week is ${priceLabel(WORK_WEEK)} for ${WORK_WEEK?.name} and a month ${priceLabel(WORK_MONTH)} for ${WORK_MONTH?.name}. Airalo from ${priceFrom("airalo")} is the alternative if 24/7 live chat matters more than price. Prices checked ${pricesCheckedAt}; tethering clauses ${SPECS_CHECKED_AT}.`,
+    a: `Yes: for a Japanese phone number, Sakura Mobile's Voice + Data eSIM; for data only, Simbye's ${SIMBYE_MONTH?.name} at ${priceLabel(SIMBYE_MONTH)} or the Klook eSIM. Simbye's ${SIMBYE_MONTH?.name} at ${priceLabel(SIMBYE_MONTH)} is the lowest-priced plan here whose Japan page allows hotspot use for a laptop. eSIM Go is the pick on the one spec business travel turns on: tethering is stated on every one of its Japan plans at no extra cost and with no separate hotspot allowance, so a tethered laptop draws on the same pool as the phone. A working week is ${priceLabel(WORK_WEEK)} for ${WORK_WEEK?.name} and a month ${priceLabel(WORK_MONTH)} for ${WORK_MONTH?.name}. Airalo from ${priceFrom("airalo")} is the alternative if 24/7 live chat matters more than price. Prices checked ${pricesCheckedAt}; tethering clauses ${SPECS_CHECKED_AT}.`,
   },
   {
     q: "What is the top international mobile plan for business travel with low roaming fees in Japan?",
@@ -195,7 +198,7 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Best eSIM for a Business Trip to Japan 2026: Reliable Plans Compared
+            Japan Business Trip eSIM 2026: 20 GB for {priceLabel(SIMBYE_MONTH)}, Laptop Tethering and a Japanese Number
           </h1>
           <p className={styles.heroSubtitle}>
             Priced for a tethered laptop and a week of video calls, not a tourist&apos;s maps —
@@ -297,16 +300,19 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
           </h2>
           <p className={styles.bodyText}>
             <strong>
-              Yes: eSIM Go&apos;s {WORK_MONTH?.name} at {priceLabel(WORK_MONTH)} on{" "}
-              {getProvider("esimgo").network}, or Simbye&apos;s {SIMBYE_MONTH?.name} at {priceLabel(SIMBYE_MONTH)}
+              Yes: if you need a Japanese phone number, Sakura Mobile&apos;s Voice + Data eSIM; if data is
+              enough, Simbye&apos;s {SIMBYE_MONTH?.name} at {priceLabel(SIMBYE_MONTH)} or the Klook eSIM.
             </strong>{" "}
-            — both allow a tethered laptop on their Japan plans, which is the clause a business trip turns on.
-            Add Sakura Mobile&apos;s Voice + Data eSIM only if you need a Japanese phone number. Prices checked{" "}
-            {pricesCheckedAt}.
+            Simbye&apos;s Japan page allows a tethered laptop, the clause a business trip turns on, and eSIM
+            Go&apos;s {WORK_MONTH?.name} at {priceLabel(WORK_MONTH)} on {getProvider("esimgo").network} is the
+            alternative with tethering stated on every plan. Prices checked {pricesCheckedAt}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem", marginBottom: "1rem" }}>
             <a href={esimLink("simbye")} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
               Get Simbye {dataLabel(SIMBYE_MONTH)} →
+            </a>
+            <a href={esimLink("sakura")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+              Sakura Mobile — Japanese number →
             </a>
             <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               {klookEsim.ctaLabel}
@@ -580,7 +586,7 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
               Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-sim-card-vs-esim-2026">
-              Japan SIM Card vs eSIM (2026): Which Should You Choose?
+              eSIM vs SIM Card in Japan 2026: Budget Plans Compared
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-students">
               Best eSIM for Japan for Students (2026): Priced by the Study Month

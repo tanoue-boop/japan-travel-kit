@@ -5,6 +5,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import EsimAnswerTable from "../../../components/EsimAnswerTable";
 import EsimRelatedCard from "../../../components/EsimRelatedCard";
 import {
+  formatUsd,
   getProvider,
   plansFor,
   priceFrom,
@@ -49,10 +50,32 @@ const weekPlan = (id: EsimProviderId): EsimPlan | null =>
 // Title and H1 are the same string, so the result has one wording to show.
 // Nov 21 C01: 0% CTR at position 5.1 after the 14 Nov rewrite. The title now gives the verdict
 // in one word and the eSIM floor price from the daily feed, so the snippet is the answer.
-const TITLE = `SIM Card vs eSIM in Japan (2026): eSIM Wins, from ${ESIM_FROM}`;
+// Dec 1 C01: the landings are AI-agent questions ("compare budget plans that support esim versus ones
+// that require a physical sim card", "app-based top-ups or a traditional monthly contract with a physical
+// sim?"), so both are H2s answered with a price table, and the title names the budget comparison.
+const TITLE = `eSIM vs SIM Card in Japan 2026: Budget Plans from ${ESIM_FROM}`;
 const DESCRIPTION =
-  `SIM card or eSIM for Japan? eSIM for most visitors: from ${ESIM_FROM}, set up before you fly. ` +
-  `Pick a SIM only for a Japanese number or a phone without eSIM.`;
+  `Budget eSIM vs physical SIM in Japan: eSIM from ${ESIM_FROM}, Sakura Mobile travel SIM from ¥3,850, ` +
+  `monthly SIM ¥2,728 + ¥5,500 fee. App top-up or contract?`;
+
+/** Sakura Mobile's own SIM pages, read 1 Dec 2026 (task jtk-20261201-C01). */
+const SAKURA_SIM_CHECKED_ISO = "2026-12-01";
+const SAKURA_TRAVEL_SIM_URL = "https://www.sakuramobile.jp/travel/sim/";
+const SAKURA_MONTHLY_URL = "https://www.sakuramobile.jp/monthly/price/";
+const cheapestWeek = (id: EsimProviderId) => {
+  const p = plansFor(id).find((x) => x.days >= 7 && (x.unlimited || (x.gb ?? 0) >= 5));
+  return p ? `${formatUsd(p.priceUsd)} — ${p.name}` : "—";
+};
+/** First row is the answer; the rest are the plans behind it. */
+const budgetRows = [
+  { plan: "Answer: a budget eSIM is cheaper for any trip under a month", type: "—", price: `eSIM from ${ESIM_FROM}; physical travel SIM from ¥3,850`, topUp: "—", number: "Only Sakura Mobile Voice + Data" },
+  { plan: "Simbye (eSIM)", type: "eSIM, prepaid", price: cheapestWeek("simbye"), topUp: "Top-up on fixed plans", number: "No" },
+  { plan: "eSIM Go (eSIM)", type: "eSIM, prepaid", price: cheapestWeek("esimgo"), topUp: "Not listed in its price feed", number: "No" },
+  { plan: "Airalo (eSIM)", type: "eSIM, prepaid", price: cheapestWeek("airalo"), topUp: "Not listed in its price feed", number: "No" },
+  { plan: "Sakura Mobile travel SIM card", type: "Physical SIM, prepaid", price: "From ¥3,850 incl. tax (¥3,500 + tax); 4 to 93 days, 3 GB a day at full speed", topUp: "Choose the dates up front", number: "No" },
+  { plan: "Sakura Mobile monthly, Data Only 5 GB", type: "Physical SIM or eSIM, monthly contract", price: "¥2,728 a month incl. tax + ¥5,500 activation fee", topUp: "Monthly bill", number: "No" },
+  { plan: "Sakura Mobile monthly, Voice + Data 5 GB", type: "Physical SIM or eSIM, monthly contract", price: "¥3,278 a month incl. tax + ¥5,500 activation fee (calls and SMS extra)", topUp: "Monthly bill", number: "Yes, a Japanese number" },
+];
 
 const comparisonRows = [
   { feature: "How you get it", esim: "QR code by email — install before you fly", physicalSim: "Collected or delivered inside Japan" },
@@ -175,6 +198,10 @@ const faqItems = [
     a: `An eSIM, clearly, at the short end. The cheapest Japan eSIM is ${ESIM_FROM} for ${ESIM_FROM_PLAN?.name}; the cheapest physical travel plan with a confirmed price is ${SAKURA_ENTRY} from Sakura Mobile, and that buys ${SAKURA_ENTRY_PLAN?.name} rather than a week. The gap closes on a long stay, because Sakura Mobile sells a single plan up to 93 days while an eSIM month has to be re-bought and re-installed each time. No figure is quoted here for a generic "tourist SIM" — there is no publisher to check one against.`,
   },
   {
+    q: "App top-up eSIM or monthly SIM contract?",
+    a: `For a trip of up to a month, a prepaid eSIM: you pay once for a fixed plan (from ${ESIM_FROM}), and Simbye lets you top up its fixed Japan plans without changing the eSIM. A monthly contract only pays off over several months: Sakura Mobile's Data Only 5 GB plan is ¥2,728 a month including tax plus a ¥5,500 activation fee, and its Voice + Data plan (¥3,278 a month) adds a Japanese number. Sakura Mobile prices checked on sakuramobile.jp on ${SAKURA_SIM_CHECKED_ISO}.`,
+  },
+  {
     q: "Can I get a Japanese phone number with an eSIM?",
     a: `Not from a travel eSIM. ${esimSpec("esimgo").phoneNumber} ${esimSpec("holafly").phoneNumber}, and Airalo's Japan plans are data only too. The one exception among the four providers is Sakura Mobile's separate Voice + Data eSIM, which adds a Japanese number and domestic calls. Clauses read ${SPECS_CHECKED_AT}.`,
   },
@@ -229,7 +256,7 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/esim/japan-sim-card-vs-esim-2026",
-              headline: "Japan SIM Card vs eSIM (2026): Which Should You Choose?",
+              headline: TITLE,
               description: DESCRIPTION,
               updated,
             }),
@@ -321,6 +348,74 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               best Japan eSIM ranking
             </Link>.
+          </p>
+        </section>
+
+        {/* Dec 1 C01: the two landed AI-agent questions, each answered in the first sentence. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Budget plans</span>
+          <h2 className={styles.sectionTitle}>Budget eSIM Plans vs Physical SIM Cards in Japan: Which Is Cheaper?</h2>
+          <p className={styles.bodyText}>
+            <strong>The budget eSIM is cheaper:</strong> a week with 5 GB or more costs {cheapestWeek("simbye")} on
+            Simbye, while Sakura Mobile&apos;s physical travel SIM card starts at ¥3,850 including tax and its
+            monthly SIM costs ¥2,728 a month plus a ¥5,500 activation fee. The physical SIM only wins when you need
+            a Japanese phone number or your phone has no eSIM.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Plan", "Type", "Cheapest price", "Top-up / billing", "Japanese number"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {budgetRows.map((r, i) => (
+                    <tr key={r.plan}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{r.plan}</strong> : r.plan}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r.type}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{r.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r.topUp}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r.number}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SAKURA_SIM_CHECKED_ISO}. eSIM prices (USD, cheapest plan with 7+ days and 5 GB+) from each
+            provider&apos;s own price feed, checked {pricesCheckedAt}; Sakura Mobile prices from its{" "}
+            <a href={SAKURA_TRAVEL_SIM_URL} target="_blank" rel="noopener">travel SIM page</a> and{" "}
+            <a href={SAKURA_MONTHLY_URL} target="_blank" rel="noopener">monthly price page</a>.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <a href={esimLink("simbye")} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye Japan eSIM →
+            </a>
+            <a href={esimLink("sakura")} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+              Sakura Mobile SIM →
+            </a>
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Top-up or contract</span>
+          <h2 className={styles.sectionTitle}>App Top-Up eSIM or Monthly SIM Contract?</h2>
+          <p className={styles.bodyText}>
+            <strong>For a trip of up to a month, a prepaid eSIM you top up:</strong> you pay once for a fixed plan with
+            no monthly bill, and Simbye lets you top up its fixed Japan plans without changing the eSIM. A monthly contract only pays
+            for a stay of several months, because Sakura Mobile&apos;s Data Only 5 GB plan is ¥2,728 a month plus a
+            ¥5,500 activation fee, and its Voice + Data plan (¥3,278 a month) is the route to a Japanese number.
+            For students and long stays, the{" "}
+            <Link href="/guides/esim/japan-sim-card-for-students" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan SIM card for students
+            </Link>{" "}
+            guide compares the monthly plans. Prices from{" "}
+            <a href={SAKURA_MONTHLY_URL} target="_blank" rel="noopener">sakuramobile.jp</a>, checked{" "}
+            {SAKURA_SIM_CHECKED_ISO}.
           </p>
         </section>
 
@@ -757,7 +852,7 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
               Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-business">
-              Best eSIM for Japan for Business Travel (2026)
+              Japan Business Trip eSIM 2026: Tethering and a Japanese Number
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-students">
               Best eSIM for Japan for Students (2026): Priced by the Study Month

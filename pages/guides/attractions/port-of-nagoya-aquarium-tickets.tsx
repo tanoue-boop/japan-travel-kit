@@ -51,6 +51,11 @@ export default function PortOfNagoyaAquariumTicketsPage({ updated }: { updated: 
             subway one-day or 24-hour ticket for that date brings the adult price down to ¥1,830. Klook sells the
             ticket. Port of Nagoya Public Aquarium, checked {CHECKED}.
           </p>
+          <p className={styles.bodyText}>
+            Planning a second Nagoya day? The{" "}
+            <Link href="/guides/attractions/ghibli-park-tickets">Ghibli Park tickets</Link> guide has the price and
+            when they go on sale (the 10th, two months ahead, 14:00 JST).
+          </p>
         </>
       }
       main={{ href: portOfNagoyaAquariumTicket.url, label: "Check Port of Nagoya Aquarium tickets on Klook →" }}

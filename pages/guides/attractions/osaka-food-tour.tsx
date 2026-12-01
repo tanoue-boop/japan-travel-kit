@@ -511,7 +511,9 @@ export default function OsakaFoodTourPage({ updated }: { updated: PageUpdated })
             If your group includes under-20s, the forecast is wet, or you want the skill rather than the stroll, yes.
             The Tako no Tetsu class in Umeda is listed at <strong>19:50–21:30</strong> at B2F Osaka Marubiru,
             1-9-20 Umeda, about ten minutes on foot from JR Osaka Station: you cook your own takoyaki from English
-            instructions and then try okonomiyaki and a local dessert. The okonomiyaki option is a three-hour private
+            instructions and then try okonomiyaki and a local dessert. Before a 19:50 start, the{" "}
+            <Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building Floating Garden Observatory</Link>{" "}
+            (¥2,000, last entry 22:00) is a short walk from Osaka Station for the sunset. The okonomiyaki option is a three-hour private
             half day, which means it bends around a shinkansen time in a way a join-in departure cannot. And a
             two-and-a-half-hour ramen noodle-making class is the one food activity in this guide that never goes
             outdoors at all. Details as listed on {CHECKED}.

@@ -854,7 +854,7 @@ export default function JapanSimCardWorkingHolidayPage({ updated }: { updated: P
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan SIM Card vs eSIM (2026): Which Should You Choose?</p>
+                <p className={styles.relatedTitle}>eSIM vs SIM Card in Japan 2026: Budget Plans Compared</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

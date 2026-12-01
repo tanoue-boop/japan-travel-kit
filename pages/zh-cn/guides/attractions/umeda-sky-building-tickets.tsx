@@ -42,12 +42,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/umeda-sky-building-tickets";
-const TITLE = "梅田蓝天大厦门票 2026：票价、开放时间与日落";
-const H1 = "梅田蓝天大厦门票 2026：空中庭园观景台票价、开放时间与日落时间";
+// 1 Dec 2026 (C01, same direction as the English page): the observatory's official name and price lead.
+const TITLE = "梅田蓝天大厦空中庭园观景台 2026：门票 ¥2,000・开放时间";
+const H1 = "梅田蓝天大厦空中庭园观景台：门票 ¥2,000、开放时间与夜景时段";
 const DESC =
-  "梅田蓝天大厦空中庭园观景台门票：成人 ¥2,000、4–12 岁 ¥500，9:30–22:30 开放，22:00 停止入场。大阪周游卡限 15:00 前免费。";
+  "梅田蓝天大厦空中庭园观景台门票：成人 ¥2,000、4–12 岁 ¥500，9:30–22:30 开放。12 月日落 16:47–16:57。";
 
-const LAST_CHECKED_ISO = "2026-11-19";
+const LAST_CHECKED_ISO = "2026-12-01";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -387,7 +388,7 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
               </div>
             </div>
             <p className={styles.verdictText}>
-              梅田蓝天大厦（Umeda Sky Building）门票为<strong>成人 ¥2,000</strong>、<strong>4–12 岁儿童 ¥500</strong>，空中庭园观景台开放时间为<strong>9:30 至 22:30，22:00 停止入场</strong>（官网 skybldg.co.jp，{LAST_CHECKED_ISO} 核实）。门票无须等待开售，也无须预约入场时段，39 楼售票处当天就能用现金或信用卡购票，游览约需<strong>1 至 2 小时</strong>。<strong>持大阪周游卡仅可在 9:30 至 15:00 免费入场</strong>；11 月大阪的日落时间在 16:47 至 17:05 之间。
+              梅田蓝天大厦（Umeda Sky Building）门票为<strong>成人 ¥2,000</strong>、<strong>4–12 岁儿童 ¥500</strong>，空中庭园观景台开放时间为<strong>9:30 至 22:30，22:00 停止入场</strong>（官网 skybldg.co.jp，{LAST_CHECKED_ISO} 核实）。门票无须等待开售，也无须预约入场时段，39 楼售票处当天就能用现金或信用卡购票，游览约需<strong>1 至 2 小时</strong>。<strong>持大阪周游卡仅可在 9:30 至 15:00 免费入场</strong>；12 月大阪的日落时间在 16:47 至 16:57 之间，想看夕阳和夜景，16:15 左右入场即可。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

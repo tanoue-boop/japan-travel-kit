@@ -111,7 +111,9 @@ export default function KenrokuenGardenTicketsPage({ updated }: { updated: PageU
         <p className={styles.bodyText}>
           For a full plan, see the <Link href="/guides/attractions/kanazawa-2-day-itinerary" style={linkStyle}>Kanazawa 2-day itinerary</Link> and
           <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa by train</Link>. For a winter day out, the
-          <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go winter light-up</Link> is a bus ride away, and the
+          <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go winter light-up</Link> is a bus ride away, the{" "}
+          <Link href="/guides/attractions/takayama-shirakawago-tour" style={linkStyle}>Shirakawa-go &amp; Takayama day tour</Link>{" "}
+          from Kanazawa runs 8 to 10 hours with an English guide, and the
           <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>Hokuriku Area Pass</Link> covers trains around the region.
         </p>
       }

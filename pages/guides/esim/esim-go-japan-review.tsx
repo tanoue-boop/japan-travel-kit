@@ -551,19 +551,19 @@ export default function EsimGoJapanReviewPage({ updated }: { updated: PageUpdate
               Best eSIM for Japan 2026: Compared by Price &amp; Network
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/simbye-japan-review">
-              Simbye Japan Review 2026: Prices, Networks and Discount Code
+              Simbye Japan eSIM Review 2026: Prices & 15% Code ROEBHIOM
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/sakura-mobile-review">
               Sakura Mobile Review 2026: Prices, Plans &amp; Is It Worth It?
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-sim-card-vs-esim-2026">
-              Japan SIM Card vs eSIM (2026): Which Should You Choose?
+              eSIM vs SIM Card in Japan 2026: Budget Plans Compared
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
               Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-business">
-              Best eSIM for Japan for Business Travel (2026)
+              Japan Business Trip eSIM 2026: Tethering and a Japanese Number
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-students">
               Best eSIM for Japan for Students (2026): Priced by the Study Month

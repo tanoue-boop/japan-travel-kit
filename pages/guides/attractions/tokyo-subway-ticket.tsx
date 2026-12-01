@@ -43,9 +43,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // JR TOKYO Wide Pass ¥16,000 / child ¥8,000, three consecutive days, JR East lines and the
 // listed partner lines (jreast.co.jp/en/multi/pass/tokyowidepass.html, read the same day).
 // The 24-hour adult and child prices are shared with lib/attraction-prices.ts.
+// Re-read on 1 December 2026 (task jtk-20261201-C01): /en/ticket/travel/ still prints
+// 24-hour ¥1,000 / ¥500, 48-hour ¥1,500 / ¥750, 72-hour ¥2,000 / ¥1,000 (adult / child).
 const P = PRICES.tokyoSubwayTicket;
-const CHECKED = "23 November 2026";
-const LAST_CHECKED = "2026-11-23";
+const CHECKED = "1 December 2026";
+const LAST_CHECKED = "2026-12-01";
 const OFFICIAL = "https://www.tokyometro.jp/en/ticket/travel/index.html";
 const OFFICIAL_1DAY = "https://www.tokyometro.jp/en/ticket/1day/index.html";
 const OFFICIAL_FARES = "https://www.tokyometro.jp/en/ticket/regular/index.html";
@@ -258,9 +260,11 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/at
 
 // Title kept to 60 characters; the H1 opens with the same words in the same order.
 // 23 Nov 2026: the 14 March 2026 price rise is the subject (price-change rule).
-const TITLE = "Tokyo Subway Ticket 2026: New ¥1,000–¥2,000 Price, Worth It?";
+// 1 Dec 2026 (C01): page one but 0.3% CTR; the landing query is "how much is the 72 hour tokyo
+// subway pass", so all three prices lead the title (brand left off to stay at 60 characters).
+const TITLE = "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000";
 const DESC =
-  "Tokyo Subway Ticket 2026: ¥1,000/¥1,500/¥2,000 for 24/48/72 hours since 14 March (was ¥800–¥1,500). Break-even by rides, where to buy, vs Suica & JR pass.";
+  "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000 (child half) since 14 March, up from ¥800–¥1,500. Break-even rides, where to buy, no JR.";
 
 export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -345,9 +349,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tokyo Subway Ticket 2026: New ¥1,000–¥2,000 Prices &amp; Is It Worth It?{" "}
+            Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000{" "}
             <span style={{ display: "block", fontSize: "0.55em", fontWeight: 600, marginTop: "0.5rem" }}>
-              24/48/72-hour prices since 14 March 2026, break-even by rides, vs Suica and the JR TOKYO Wide Pass
+              Prices since 14 March 2026, is it worth it, break-even by rides, vs Suica and the JR TOKYO Wide Pass
             </span>
           </h1>
           <p className={styles.heroSubtitle}>
@@ -369,8 +373,8 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
         {/* Answer first (23 Nov 2026) */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The Tokyo Subway Ticket costs <strong>¥1,000 for 24 hours, ¥1,500 for 48 hours and ¥2,000 for 72
-            hours</strong> for adults (children ¥500 / ¥750 / ¥1,000) since 14 March 2026, up from ¥800, ¥1,200 and
+            The Tokyo Subway Ticket, the Tokyo subway pass sold to visitors by Tokyo Metro and Toei, costs{" "}
+            <strong>¥1,000 for 24 hours, ¥1,500 for 48 hours and ¥2,000 for 72 hours</strong> for adults (children ¥500 / ¥750 / ¥1,000) since 14 March 2026, up from ¥800, ¥1,200 and
             ¥1,500. On the 72-hour ticket, about ¥667 a day, it pays off from <strong>three subway rides a day</strong>{" "}
             if they are 12 km or longer (¥252 each on an IC card) and from four short ones (¥178 each). It covers all
             9 Tokyo Metro and all 4 Toei Subway lines, but not JR, private railways or buses.

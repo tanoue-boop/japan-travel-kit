@@ -87,7 +87,14 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * business days on a special ticket), abenoharukas-300.jp/observatory/ticket/ (¥2,200 / ¥900,
  * web ¥1,980 / ¥810) and eco.mtk.nao.ac.jp/koyomi/dni/2026/s2811 (November sunsets).
  */
-const LAST_CHECKED_ISO = "2026-11-19";
+/**
+ * Re-checked on 1 Dec 2026 (task jtk-20261201-C01): skybldg.co.jp/en/observatory/ answered 200
+ * and still prints Adults ¥2,000 (disability ¥1,000), ages 4–12 ¥500 (¥250), business hours
+ * 9:30–22:30 with last admission 22:00, Amazing Pass / e-Pass free 9:30–15:00 and 10% off
+ * 15:00–22:00. The English site names the deck "Kuchu Teien Observatory"; "Floating Garden" is
+ * the English translation of Kuchu Teien used in the title next to it.
+ */
+const LAST_CHECKED_ISO = "2026-12-01";
 const LAST_CHECKED = checkedLabel(LAST_CHECKED_ISO);
 const OFFICIAL_URL = "https://www.skybldg.co.jp/en/observatory/";
 const HARUKAS_URL = "https://www.abenoharukas-300.jp/observatory/ticket/";
@@ -324,9 +331,11 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/umeda-sky-building-tickets") },
 });
 
-const TITLE = "Umeda Sky Building Tickets 2026: Price, Hours & Sunset Time";
+// 1 Dec 2026 (C01): 0.8% CTR at 7.3. The observatory's own name and the official price lead the
+// title; the top results are all reseller pages titled "Umeda Sky Building Tickets" with no price.
+const TITLE = "Umeda Sky Building Floating Garden: ¥2,000 Tickets & Hours";
 const DESC =
-  "Umeda Sky Building tickets: entrance fee ¥2,000 adult, ¥500 ages 4–12; open 9:30–22:30, last entry 22:00. No release date or time slots. Klook ticket link.";
+  "Umeda Sky Building Floating Garden Observatory: ¥2,000 adult, ¥500 ages 4–12, open 9:30–22:30 (last entry 22:00). December sunset 16:47–16:57.";
 
 export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -416,7 +425,7 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Umeda Sky Building Tickets 2026: <br />Price, Hours &amp; Sunset Time
+            Umeda Sky Building Floating Garden Observatory: <br />¥2,000 Tickets, Hours &amp; Night View
           </h1>
           <p className={styles.heroSubtitle}>
             The open-air rooftop ring 173 metres above Umeda, seven minutes from Osaka Station.
@@ -434,6 +443,23 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
       </section>
 
       <div className={styles.content}>
+        {/* Answer first (1 Dec 2026, C01): official name, price, hours and the night-view window. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            The Umeda Sky Building&apos;s Floating Garden Observatory (Kuchu Teien Observatory) costs{" "}
+            <strong>¥2,000 for an adult and ¥500 for ages 4 to 12</strong>, and is open{" "}
+            <strong>9:30 to 22:30 with last admission at 22:00</strong>, every day with no regular closing day
+            printed. For the night view in December, sunset in Osaka is between 16:47 and 16:57, so entering
+            around 16:15 gives daylight, sunset and the night view on one ticket. Tickets have no time slots and are sold on the day at the 39th-floor counter.
+          </p>
+          <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/ (fees and hours)" />
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={umedaSkyBuildingTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Check Umeda Sky Building tickets on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
         {/* Disclosure */}
         <div className={styles.disclosure}>
           <p className={styles.disclosureText}>
@@ -474,8 +500,8 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
               skybldg.co.jp, checked {LAST_CHECKED_ISO}). Tickets have no release date and no time
               slots: the 39th-floor counter sells them on the day for cash or credit card, and a
               visit takes <strong>1 to 2 hours</strong>. The <strong>Osaka Amazing Pass gets you in
-              free only from 9:30 to 15:00</strong>, and in November Osaka&apos;s sunset falls
-              between 16:47 and 17:05.
+              free only from 9:30 to 15:00</strong>, and in December Osaka&apos;s sunset falls
+              between 16:47 and 16:57.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={umedaSkyBuildingTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

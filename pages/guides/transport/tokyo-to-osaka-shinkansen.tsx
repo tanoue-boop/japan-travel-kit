@@ -877,7 +877,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             Umeda or Namba, both on the Midosuji Line from Shin-Osaka. The shinkansen does not reach Osaka Station,
             so this last subway leg is part of every trip; Umeda is two stops away and Namba a few more on the same
             train. <Link href="/guides/attractions/where-to-stay-in-osaka">Where to stay in Osaka</Link> compares
-            the neighbourhoods in full. If you arrive by mid-morning, an Osaka Amazing Pass at{" "}
+            the neighbourhoods in full. Staying in Umeda, the{" "}
+            <Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building tickets</Link> guide has
+            the ¥2,000 observatory a short walk from Osaka Station, open to 22:30. If you arrive by mid-morning, an Osaka Amazing Pass at{" "}
             {PRICES.osakaAmazingPass.adult} for one day covers the subway and the sights (operator price, read{" "}
             {checkedLabel(PRICES.osakaAmazingPass.checked)}); the{" "}
             <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass break-even table</Link> has

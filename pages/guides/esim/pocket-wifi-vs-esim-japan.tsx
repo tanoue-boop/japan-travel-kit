@@ -361,7 +361,11 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
             <Link href="/guides/esim/japan-esim-data-plans" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Japan eSIM data plans
             </Link>{" "}
-            guide works out how many GB a day the eSIM side needs.
+            guide works out how many GB a day the eSIM side needs. Sharing the connection with a work laptop? The{" "}
+            <Link href="/guides/esim/japan-esim-business" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM for a business trip to Japan
+            </Link>{" "}
+            guide compares the tethering terms.
           </p>
           <div className={styles.picksList}>
             {pocketWifis.map((item) => {

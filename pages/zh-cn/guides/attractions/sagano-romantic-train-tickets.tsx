@@ -600,7 +600,11 @@ export default function ZhCnSaganoRomanticTrainTicketsPage({ updated }: { update
             <Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>
               京都住宿区域指南（英文）
             </Link>
-            比较了岚山和京都站周边。
+            比较了岚山和京都站周边。整趟冬天怎么排，请看
+            <Link href="/zh-cn/guides/attractions/japan-winter-itinerary" style={linkStyle}>
+              日本冬季行程
+            </Link>
+            的 7 天路线（东京、金泽、京都）。
           </p>
         </section>
 

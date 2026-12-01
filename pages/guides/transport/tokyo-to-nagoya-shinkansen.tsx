@@ -1020,7 +1020,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Ghibli Park Tickets 2026: How to Buy, Prices &amp; Release Dates</p>
+                <p className={styles.relatedTitle}>Ghibli Park Tickets 2026: Price &amp; When They Go on Sale</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

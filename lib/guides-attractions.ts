@@ -120,7 +120,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/umeda-sky-building-tickets",
     badge: "Tickets",
-    title: "Umeda Sky Building Tickets 2026: Price, Hours & Sunset Times",
+    title: "Umeda Sky Building Floating Garden Observatory: ¥2,000 Tickets, Hours & Night View",
     desc: "¥2,000 for an adult and ¥500 for a child aged 4 to 12, with the 173 m rooftop open 9:30–22:30 and last entry at 22:00. Plus Osaka sunset times by month and the 15:00 cut-off on the Amazing Pass.",
     group: "tickets",
     city: "osaka",
@@ -192,8 +192,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-subway-ticket",
     badge: "Pass",
-    title: "Tokyo Subway Ticket (2026): 24, 48 or 72 Hours — Is It Worth It?",
-    desc: "The 24/48/72-hour prices from Tokyo Metro, the break-even worked against official single fares, and the exclusion that catches people out — JR, including the Yamanote Line.",
+    title: "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000",
+    desc: "The 24/48/72-hour prices from Tokyo Metro (¥1,000 / ¥1,500 / ¥2,000 since 14 March 2026), the break-even worked against official single fares, and the exclusion that catches people out — JR, including the Yamanote Line.",
     group: "passes",
     city: "tokyo",
   },
@@ -1036,7 +1036,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kyoto-tea-ceremony",
     badge: "Experience",
-    title: "Kyoto Tea Ceremony Experience 2026: Prices & Where to Book",
+    title: "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book",
     desc: "Kyoto tea rooms by area with their official prices: ¥4,000–¥5,000 for 45 minutes near Ninenzaka, ¥1,500 for a bowl at Uji's Taihoan, kimono sessions in Gion — and Kyoto or Uji.",
     group: "experiences",
     city: "kyoto",
@@ -2148,8 +2148,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/ghibli-park-tickets",
     badge: "Tickets",
-    title: "Ghibli Park Tickets 2026: How to Buy, Prices & Release Dates",
-    desc: "Tickets go on sale on the 10th at 14:00 JST, two months ahead, from LAWSON TICKET or Klook overseas, with no gate sales. Standard ¥3,300–¥3,800, Premium ¥7,300–¥7,800; 40 minutes by direct bus from Nagoya Station.",
+    title: "Ghibli Park Tickets 2026: Price & When They Go on Sale",
+    desc: "Tickets go on sale on the 10th at 14:00 JST, two months ahead (February 2027 on 10 December 2026), from LAWSON TICKET or Klook overseas, with no gate sales. Standard ¥3,300–¥3,800, Premium ¥7,300–¥7,800; 40 minutes by direct bus from Nagoya Station.",
     group: "parks",
     // Nagakute, Aichi — east of Nagoya, so none of the three city buckets.
     city: "other",
@@ -2184,8 +2184,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/takayama-shirakawago-tour",
     badge: "Day trip",
-    title: "Takayama and Shirakawa-go Tour (2026): Which Departure, and the Bus If You Go Alone",
-    desc: "Nagoya is about 11 hours, Kanazawa 8–10 with an English guide, Takayama 7h20m. With Nohi Bus's ¥2,800 fare and 50 minutes, the reserved ¥2,800 bus from Kanazawa, and the four reservation-only 2027 light-up evenings.",
+    title: "Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares",
+    desc: "Nagoya is about 11 hours, Kanazawa 8–10 with an English guide, Takayama 7h20m. With Nohi Bus's ¥2,900 fare and 50 minutes from 1 December, the reserved ¥2,900 bus from Kanazawa, and the four reservation-only 2027 light-up evenings (11, 17, 24, 31 January).",
     group: "daytrips",
     // Gifu, reached from Nagoya, Kanazawa or Takayama — none of the three city buckets.
     city: "other",

@@ -61,8 +61,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-sim-card-vs-esim-2026",
     badge: "Comparison",
-    title: "Japan SIM Card vs eSIM (2026): Which Should You Choose?",
-    desc: "eSIM for almost everyone, from $3.99 — but there are exactly two situations where a physical SIM is the only option, and price has nothing to do with either of them: a Japanese phone number, and a handset with no eSIM hardware.",
+    title: "eSIM vs SIM Card in Japan 2026: Budget Plans Compared",
+    desc: "Budget eSIMs against Sakura Mobile's travel SIM (from ¥3,850) and monthly SIM (¥2,728 + ¥5,500 fee), app top-up or contract — eSIM for almost everyone, but there are exactly two situations where a physical SIM is the only option, and price has nothing to do with either of them: a Japanese phone number, and a handset with no eSIM hardware.",
     group: "compare",
     city: "other",
   },
@@ -101,8 +101,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/simbye-japan-review",
     badge: "Review",
-    title: "Simbye Japan Review 2026: Prices, Networks and Discount Code",
-    desc: "Every Simbye Japan plan from its daily price feed, the four carriers it lists, tethering, the 15% discount code, and why its US, UK, Dutch and Australian numbers are not Japanese ones.",
+    title: "Simbye Japan eSIM Review 2026: Prices & 15% Code ROEBHIOM",
+    desc: "Every Simbye Japan plan from its daily price feed, the 15% discount code ROEBHIOM, the four carriers it lists, tethering, and why its US, UK, Dutch and Australian numbers are not Japanese ones.",
     group: "reviews",
     city: "other",
   },
@@ -229,8 +229,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-business",
     badge: "Guide",
-    title: "Best eSIM for Japan for Business Travel (2026)",
-    desc: "A tethered laptop roughly triples a tourist day, so the hotspot clause decides this rather than the headline price — and only one provider of the five can give you a Japanese phone number.",
+    title: "Japan Business Trip eSIM 2026: Tethering and a Japanese Number",
+    desc: "A reliable pick by need: Sakura Mobile for a Japanese number, Simbye or Klook eSIM for data only. A tethered laptop roughly triples a tourist day, so the hotspot clause decides this rather than the headline price — and only one provider of the five can give you a Japanese phone number.",
     group: "trip",
     city: "other",
   },

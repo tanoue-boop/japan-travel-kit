@@ -299,9 +299,11 @@ const sameTripItems: KlookTripPrepItem[] = [
   },
 ];
 
-const TITLE = "Takayama and Shirakawa-go Tour (2027): Which Departure";
+// 1 Dec 2026 (C01): 0% CTR at 9.1. "Shirakawa-go & Takayama Day Tour 2026" leads, with the three
+// departures; the four January light-up evenings are sent to shirakawago-winter-light-up.
+const TITLE = "Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares";
 const DESCRIPTION =
-  "A Takayama and Shirakawa-go tour runs from Nagoya in about 11 hours, Kanazawa in 8 to 10 with an English guide, or Takayama in 7h20m. Plus the local bus.";
+  "Shirakawa-go & Takayama day tour: Nagoya about 11 h, Kanazawa 8–10 h with an English guide, Takayama 7h20m; bus ¥2,900. Light-up 11, 17, 24, 31 Jan 2027.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/takayama-shirakawago-tour") },
@@ -329,7 +331,8 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              // 1 Dec 2026 (C01): FAQPage carries the first five questions; the rest stay visible only.
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -394,7 +397,7 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Takayama and Shirakawa-go Tour (2027): <br />Which Departure, and the Bus If You Go Alone
+            Shirakawa-go &amp; Takayama Day Tour 2026: <br />Nagoya, Kanazawa or Takayama, and the Bus If You Go Alone
           </h1>
           <p className={styles.heroSubtitle}>
             There is no train to Shirakawa-go, which is why this is a bus question rather than a rail one.
@@ -508,6 +511,14 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
               for the <strong>1 hour 15 minute</strong> run from Kanazawa — which is reserved-seating and must be
               booked. There is no railway station in Shirakawa-go at all. Fares and times read off the operators&apos;
               own sites on {OWN}.
+            </p>
+            <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
+              <strong>Winter warning:</strong> on the light-up evenings of <strong>11, 17, 24 and 31 January
+              2027</strong> (17:30–19:30), entry is reservation-only with no tickets sold on the day, and
+              sightseeing buses without a light-up booking must leave the village by 16:00. Nohi Bus&apos;s own
+              light-up courses from Takayama cost ¥13,000 to ¥16,000. For those dates use the{" "}
+              <Link href="/guides/attractions/shirakawago-winter-light-up">Shirakawa-go light-up 2027 guide</Link>{" "}
+              instead of an ordinary day tour.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={shirakawagoTakayamaKanazawaDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

@@ -499,6 +499,16 @@ export default function CheapestEsimJapanPage({ updated }: { updated: PageUpdate
         </div>
 
         <SimbyeOffer />
+        <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
+          The{" "}
+          <Link href="/guides/esim/simbye-japan-review" className={tools.inlineLink}>Simbye discount code</Link>{" "}
+          and what its plans include are in our Simbye review. Comparing a prepaid eSIM with a Sakura Mobile SIM card
+          or monthly contract? See{" "}
+          <Link href="/guides/esim/japan-sim-card-vs-esim-2026" className={tools.inlineLink}>eSIM vs SIM card in Japan</Link>
+          ; working from a tethered laptop, the{" "}
+          <Link href="/guides/esim/japan-esim-business" className={tools.inlineLink}>eSIM for a business trip to Japan</Link>{" "}
+          guide sizes a working week.
+        </p>
         <div data-placement="esim-page-answer">
           <EsimAltLinks />
         </div>

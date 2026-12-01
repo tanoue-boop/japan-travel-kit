@@ -516,7 +516,11 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
             <Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>
               日本冬季行程
             </Link>
-            。
+            。同樣是冬天限定的景色，長野的
+            <Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>
+              地獄谷野猿公苑一日遊
+            </Link>
+            整理了門票 ¥1,000 與長野站出發的交通。
           </p>
         </section>
 

@@ -55,7 +55,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * kyoto-3-day-itinerary). No Klook price appears on the page.
  */
 
-const CHECKED = checkedLabel("2026-11-23");
+// Re-read 1 Dec 2026 (task jtk-20261201-C01): tea-kyoto.com top page (Flower Teahouse adults from
+// ¥4,000, children 6–12 from ¥2,500, kimono +¥6,000; Garden Teahouse private from ¥15,000) and
+// kyoto-uji-kankou.or.jp/taihoan-en.html (usucha ¥1,500, 20–30 min; matcha-making ¥3,600). Unchanged.
+const CHECKED = checkedLabel("2026-12-01");
 
 const ROUTE = "/guides/attractions/kyoto-tea-ceremony";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -197,9 +200,10 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Kyoto Tea Ceremony Experience 2026: Prices & Where to Book";
+// 1 Dec 2026 (C01): 0% CTR at 8.9; the lowest official price now leads the title.
+const TITLE = "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book";
 const DESCRIPTION =
-  "Kyoto tea ceremony experience: ¥4,000–¥5,000 for 45 min near Ninenzaka, kimono sessions in Gion, ¥1,500 at Uji's Taihoan — official prices by area.";
+  "Kyoto tea ceremony prices: ¥1,500 in Uji, ¥4,000–¥5,000 for 45 min near Ninenzaka, kimono sessions of about 90 min in Gion, private rooms from ¥8,000.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -275,7 +279,8 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              // 1 Dec 2026 (C01): FAQPage carries the first five questions; the rest stay visible only.
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -322,7 +327,7 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kyoto Tea Ceremony Experience 2026: <br />Prices &amp; Where to Book
+            Kyoto Tea Ceremony 2026: <br />Prices from ¥1,500 &amp; Where to Book
           </h1>
           <p className={styles.heroSubtitle}>
             The Kyoto tea rooms that publish their prices, by area — Higashiyama, Gion, the north-west temples and

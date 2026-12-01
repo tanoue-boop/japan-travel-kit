@@ -42,12 +42,14 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/umeda-sky-building-tickets";
-const TITLE = "ตั๋ว Umeda Sky Building 2026: ราคา";
-const H1 = "ตั๋ว Umeda Sky Building 2026: ราคา เวลาเปิด และเวลาพระอาทิตย์ตก";
+// 1 Dec 2026 (C01, same direction as the English page): the official price leads; the check-i18n
+// term "ตั๋ว Umeda Sky Building" stays at the front.
+const TITLE = "ตั๋ว Umeda Sky Building ¥2,000";
+const H1 = "ตั๋ว Umeda Sky Building: จุดชมวิว Floating Garden (Kuchu Teien) ¥2,000 เวลาเปิด และช่วงวิวกลางคืน";
 const DESC =
-  "Umeda Sky Building ผู้ใหญ่ ¥2,000 เด็ก ¥500 เปิด 9:30–22:30 Amazing Pass ฟรีก่อน 15:00";
+  "Umeda Sky Building ผู้ใหญ่ ¥2,000 เด็ก ¥500 เปิด 9:30–22:30 ธ.ค. อาทิตย์ตก 16:47";
 
-const LAST_CHECKED_ISO = "2026-11-19";
+const LAST_CHECKED_ISO = "2026-12-01";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -387,7 +389,7 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
               </div>
             </div>
             <p className={styles.verdictText}>
-              ราคาตั๋ว Umeda Sky Building คือ <strong>ผู้ใหญ่ ¥2,000</strong> และ <strong>เด็กอายุ 4–12 ปี ¥500</strong> จุดชมวิวสวนลอยฟ้า (Kuchu Teien) เปิด <strong>9:30 ถึง 22:30 น. เข้าชมได้ถึง 22:00 น.</strong> (เว็บไซต์ทางการ skybldg.co.jp ตรวจสอบเมื่อ {LAST_CHECKED_ISO}) ไม่มีกำหนดวันเริ่มจำหน่ายตั๋วและไม่มีรอบเวลา สามารถซื้อตั๋วเข้าชมในวันนั้นได้ที่เคาน์เตอร์ชั้น 39 โดยชำระด้วยเงินสดหรือบัตรเครดิต และใช้เวลาเที่ยวชม <strong>1 ถึง 2 ชั่วโมง</strong> <strong>Osaka Amazing Pass ใช้เข้าฟรีได้เฉพาะ 9:30 ถึง 15:00 น.</strong> และในเดือนพฤศจิกายน พระอาทิตย์ตกที่โอซาก้าระหว่าง 16:47 ถึง 17:05 น.
+              ราคาตั๋ว Umeda Sky Building คือ <strong>ผู้ใหญ่ ¥2,000</strong> และ <strong>เด็กอายุ 4–12 ปี ¥500</strong> จุดชมวิวสวนลอยฟ้า (Kuchu Teien) เปิด <strong>9:30 ถึง 22:30 น. เข้าชมได้ถึง 22:00 น.</strong> (เว็บไซต์ทางการ skybldg.co.jp ตรวจสอบเมื่อ {LAST_CHECKED_ISO}) ไม่มีกำหนดวันเริ่มจำหน่ายตั๋วและไม่มีรอบเวลา สามารถซื้อตั๋วเข้าชมในวันนั้นได้ที่เคาน์เตอร์ชั้น 39 โดยชำระด้วยเงินสดหรือบัตรเครดิต และใช้เวลาเที่ยวชม <strong>1 ถึง 2 ชั่วโมง</strong> <strong>Osaka Amazing Pass ใช้เข้าฟรีได้เฉพาะ 9:30 ถึง 15:00 น.</strong> และในเดือนธันวาคม พระอาทิตย์ตกที่โอซาก้าระหว่าง 16:47 ถึง 16:57 น. ถ้าอยากเห็นทั้งพระอาทิตย์ตกและวิวกลางคืน ให้เข้าประมาณ 16:15 น.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

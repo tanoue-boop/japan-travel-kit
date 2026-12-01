@@ -574,7 +574,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
               Does eSIM Work in Japan? Networks, Bands &amp; Phones
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-sim-card-vs-esim-2026">
-              Japan SIM Card vs eSIM (2026): Which Should You Choose?
+              eSIM vs SIM Card in Japan 2026: Budget Plans Compared
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-family-group">
               Japan eSIM for Family &amp; Group Travel (2026): Cost Per Head

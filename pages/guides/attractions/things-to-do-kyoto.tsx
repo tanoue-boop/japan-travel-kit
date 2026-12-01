@@ -356,7 +356,9 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
             (base plans from ¥2,980 before tax at the shops by Kiyomizu-dera) to wander the old streets, or
             sit down for a{" "}
             <Link href="/guides/attractions/tea-ceremony-japan" style={linkStyle}>Japanese tea ceremony</Link>{" "}
-            built around Uji matcha.
+            built around Uji matcha; a{" "}
+            <Link href="/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>Kyoto tea ceremony</Link> costs
+            ¥1,500 in Uji to ¥4,000–¥5,000 for 45 minutes near Ninenzaka.
           </p>
           <p className={styles.bodyText}>
             For a wet afternoon or an arrival day, the modern alternative is seven minutes on foot from Kyoto

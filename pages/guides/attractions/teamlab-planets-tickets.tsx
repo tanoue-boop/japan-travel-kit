@@ -385,7 +385,8 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             <>
               For the ride and the phone ticket: the{" "}
               <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener">Tokyo Subway Ticket</KlookLink>{" "}
-              covers the Yurakucho Line to Toyosu Station (not the Yurikamome), and a{" "}
+              covers the Yurakucho Line to Toyosu Station (not the Yurikamome; prices in our{" "}
+              <Link href="/guides/attractions/tokyo-subway-ticket">72-hour Tokyo Subway Ticket</Link> guide), and a{" "}
               <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener">Klook Japan eSIM</KlookLink>{" "}
               keeps the QR code loading at the gate.
             </>

@@ -42,12 +42,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/umeda-sky-building-tickets";
-const TITLE = "우메다 스카이빌딩 입장료 2026: 공중정원 시간, 일몰";
-const H1 = "우메다 스카이빌딩 입장료 2026: 공중정원 전망대 요금, 운영 시간, 일몰 시간";
+// 1 Dec 2026 (C01, same direction as the English page): the observatory's official name and price lead.
+const TITLE = "우메다 스카이빌딩 공중정원 전망대 2026: ¥2,000";
+const H1 = "우메다 스카이빌딩 공중정원 전망대: 입장료 ¥2,000, 운영 시간, 야경 시간대";
 const DESC =
-  "우메다 스카이빌딩 입장료 성인 ¥2,000, 4~12세 ¥500. 9:30~22:30, 입장 마감 22:00. 주유패스 무료는 15시 전만.";
+  "우메다 스카이빌딩 공중정원 전망대 성인 ¥2,000, 4~12세 ¥500. 9:30~22:30. 12월 일몰 16:47~16:57.";
 
-const LAST_CHECKED_ISO = "2026-11-19";
+const LAST_CHECKED_ISO = "2026-12-01";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -394,7 +395,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
               전망대는 <strong>9:30부터 22:30까지, 입장 마감 22:00</strong>입니다(공식 사이트 skybldg.co.jp,{" "}
               {LAST_CHECKED_ISO} 확인). 입장권은 판매 시작일이 따로 없고 입장 시간도 지정할 필요가 없으며, 39층 매표소에서 당일에 현금이나
               신용카드로 살 수 있습니다. 관람에는 <strong>1~2시간</strong>이 걸립니다. <strong>오사카 주유패스 무료 입장은
-              9:30부터 15:00까지만</strong>이며, 11월 오사카의 일몰은 16:47~17:05입니다.
+              9:30부터 15:00까지만</strong>이며, 12월 오사카의 일몰은 16:47~16:57이므로 노을과 야경을 함께 보려면 16:15쯤 입장하면 됩니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

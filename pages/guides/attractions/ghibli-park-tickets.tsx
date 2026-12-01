@@ -66,8 +66,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * ¥360 (26 Oct 2026).
  */
 
-/** Today's read of the park's own pages. */
-const CHECKED_ISO = "2026-11-19";
+/**
+ * Today's read of the park's own pages. 1 Dec 2026 (task jtk-20261201-C01): ghibli-park.jp/en/ticket/
+ * re-read — prices unchanged (Standard ¥3,300 / ¥3,800, Premium ¥7,300 / ¥7,800, children half,
+ * 0–3 free), "This pass goes on sale two months in advance, on the 10th at 2 p.m. (Japan time)",
+ * and "Tickets for February 2027 On sale Thursday December 10th 2026 at 2 p.m.".
+ */
+const CHECKED_ISO = "2026-12-01";
 const OWN = checkedLabel(CHECKED_ISO);
 /** The earlier read of the Meitetsu bus figures. */
 const OPERATOR = checkedLabel("2026-10-26");
@@ -130,7 +135,7 @@ const priceRows = [
   },
 ];
 
-/** Release months after January 2027 follow the park's stated rule; only January had been announced on 19 Nov 2026. */
+/** Release months after February 2027 follow the park's stated rule; the park had announced February 2027 (10 Dec 2026, 14:00) on 1 Dec 2026. */
 const RULE_NOTE = "By the park's two-month rule; not yet announced on its ticket page";
 
 /** Table 2 — the sale schedule, only what the park itself publishes. */
@@ -141,14 +146,14 @@ const saleRows = [
     note: "One release per month: every date in that month opens at the same moment. The park notes sale dates may change",
   },
   {
-    what: "January 2027 visits",
-    when: "On sale since Tuesday 10 November 2026, 14:00 JST",
-    note: "The release the park's ticket page lists on 19 Nov 2026",
-  },
-  {
     what: "February 2027 visits",
     when: "Thursday 10 December 2026, 14:00 JST",
-    note: RULE_NOTE,
+    note: "Announced on the park's English ticket page (read 1 Dec 2026)",
+  },
+  {
+    what: "January 2027 visits",
+    when: "On sale since Tuesday 10 November 2026, 14:00 JST",
+    note: "Already on sale; whatever dates remain are sold until gone",
   },
   {
     what: "March 2027 visits",
@@ -251,7 +256,7 @@ const faqItems = [
   },
   {
     q: "When do Ghibli Park tickets go on sale?",
-    a: `On the 10th of the month, two months before the month you want to visit, at 14:00 Japan time. January 2027 dates went on sale on Tuesday 10 November 2026 at 14:00 JST. It is one release per month, not a rolling daily one, and the park notes that sale dates may change. Checked on ${OWN}.`,
+    a: `On the 10th of the month, two months before the month you want to visit, at 14:00 Japan time. February 2027 dates go on sale on Thursday 10 December 2026 at 14:00 JST, and January 2027 dates have been on sale since 10 November. It is one release per month, not a rolling daily one, and the park notes that sale dates may change. Checked on ${OWN}.`,
   },
   {
     q: "Which Ghibli Park ticket should I buy?",
@@ -267,9 +272,10 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Ghibli Park Tickets 2026: How to Buy, Prices & Release Dates";
+// 1 Dec 2026 (C01): "when do ghibli park tickets go on sale" lands here, so the sale rule moved into the title.
+const TITLE = "Ghibli Park Tickets 2026: Price & When They Go on Sale";
 const DESCRIPTION =
-  "Ghibli Park tickets: Standard ¥3,300–¥3,800, Premium ¥7,300–¥7,800 (adult). On sale 2 months ahead on the 10th, 14:00 JST, via Klook or LAWSON TICKET.";
+  "Ghibli Park tickets go on sale on the 10th at 14:00 JST, two months ahead (Feb 2027: 10 Dec). Standard ¥3,300–¥3,800, Premium ¥7,300–¥7,800 via Klook.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/ghibli-park-tickets") } });
 
@@ -361,7 +367,7 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Ghibli Park Tickets 2026: <br />How to Buy, Prices &amp; Release Dates
+            Ghibli Park Tickets 2026: <br />Price &amp; When They Go on Sale
           </h1>
           <p className={styles.heroSubtitle}>
             The Standard and Premium pass prices, the release date for each month, how to buy from overseas,
@@ -381,11 +387,12 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
         {/* Answer first */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Ghibli Park tickets for overseas visitors are two O-Sanpo Day Passes: Standard costs ¥3,300 on a
-            weekday and ¥3,800 at a weekend for an adult (¥1,650 / ¥1,900 for ages 4–12), and Premium, which
-            adds every building interior, costs ¥7,300 / ¥7,800 (¥3,650 / ¥3,900 for children), with under-4s
-            free. Each month&apos;s dates go on sale online at 14:00 Japan time on the 10th, two months ahead —
-            January 2027 opened on 10 November 2026 — and no tickets are sold at the park. From overseas, buy
+            Ghibli Park tickets go on sale at <strong>14:00 Japan time on the 10th, two months before the
+            visit month</strong>: February 2027 dates open on Thursday 10 December 2026 at 14:00 JST (January
+            2027 has been on sale since 10 November), and no tickets are sold at the park. The Standard O-Sanpo
+            Day Pass costs <strong>¥3,300 on a weekday and ¥3,800 at a weekend</strong> for an adult (¥1,650 /
+            ¥1,900 for ages 4–12), and Premium, which adds every building interior, costs{" "}
+            <strong>¥7,300 / ¥7,800</strong> (¥3,650 / ¥3,900 for children), with under-4s free. From overseas, buy
             from LAWSON TICKET or Klook, the two sellers the park&apos;s English page names, or as a
             ticket-plus-hotel package arranged by Sunrise Tours (JTB) and sold through JTB, Viator, KKday and
             other agencies. Official figures, checked {OWN}.
@@ -505,8 +512,9 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
           <h2 className={styles.sectionTitle}>When do Ghibli Park tickets go on sale?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>At 14:00 Japan time on the 10th, two months before the month you want to visit.</strong>{" "}
-            January 2027 dates opened on Tuesday 10 November 2026, and by the same rule February 2027 dates
-            open on Thursday 10 December 2026; every date in a month opens at the same moment.
+            February 2027 dates open on Thursday 10 December 2026 at 14:00 JST, as the park&apos;s ticket page
+            announces, after January 2027 opened on Tuesday 10 November 2026; every date in a month opens at the
+            same moment.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

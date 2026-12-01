@@ -929,11 +929,11 @@ export default function Nagoya2DayItineraryPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/ghibli-park-tickets", title: "Ghibli Park Tickets 2026: How to Buy, Prices & Release Dates" },
+              { href: "/guides/attractions/ghibli-park-tickets", title: "Ghibli Park Tickets 2026: Price & When They Go on Sale" },
               { href: "/guides/attractions/legoland-japan-tickets", title: "LEGOLAND Japan Tickets (2026): Prices, Hours and Is It Worth It?" },
               { href: "/guides/attractions/nagoya-castle-tickets", title: "Nagoya Castle Tickets 2026: Price, Hours & Can You Go Inside" },
               { href: "/guides/transport/tokyo-to-nagoya-shinkansen", title: "Tokyo to Nagoya Shinkansen: Times, Fares, JR Pass" },
-              { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour (2027): Which Departure" },
+              { href: "/guides/attractions/takayama-shirakawago-tour", title: "Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares" },
               { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (

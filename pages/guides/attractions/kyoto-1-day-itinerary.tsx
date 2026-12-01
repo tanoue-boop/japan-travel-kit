@@ -416,7 +416,9 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             you start, the emptier the lanes. It is also the best day for a kimono, because the walk loops back past the
             same streets before the shop&apos;s return time — our guide to{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> compares eight shops
-            near Kiyomizu-dera, Gion and Kyoto Station.
+            near Kiyomizu-dera, Gion and Kyoto Station. For the 14:30 Gion stop, a{" "}
+            <Link href="/guides/attractions/kyoto-tea-ceremony">Kyoto tea ceremony</Link> on Ninenzaka is 45 minutes
+            and ¥4,000 off peak.
           </p>
           <SimpleTable head={stopHead} rows={stopRows(routeA)} />
           <p className={styles.bodyText} style={note}>

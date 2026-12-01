@@ -334,7 +334,9 @@ const askedQuestions = [
         every provider on this page resells one of them. The constraint is your handset, not the country:
         see{" "}
         <Link href="/guides/esim/does-esim-work-in-japan" className={tools.inlineLink}>does eSIM work in Japan</Link>{" "}
-        for the two checks that decide it.
+        for the two checks that decide it. If it cannot, or you need a Japanese number,{" "}
+        <Link href="/guides/esim/japan-sim-card-vs-esim-2026" className={tools.inlineLink}>eSIM vs SIM card in Japan</Link>{" "}
+        prices the physical SIM and monthly options.
       </>
     ),
   },

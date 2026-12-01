@@ -211,7 +211,7 @@ export default function GhibliMuseumTicketsPage({ updated }: { updated: PageUpda
         },
       ]}
       related={[
-        { href: "/guides/attractions/ghibli-park-tickets", title: "Ghibli Park Tickets 2026: How to Buy, Prices & Release Dates" },
+        { href: "/guides/attractions/ghibli-park-tickets", title: "Ghibli Park Tickets 2026: Price & When They Go on Sale" },
         { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo" },
         { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "Tokyo Itinerary with Kids" },
         { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo" },

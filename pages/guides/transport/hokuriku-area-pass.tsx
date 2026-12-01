@@ -154,7 +154,9 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" style={linkStyle}>Kanazawa 2 day itinerary</Link>{" "}
           plans two days on this pass, and the{" "}
           <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go winter light-up</Link>{" "}
-          guide covers the bus side trip the pass does not include. Getting there from Tokyo is in{" "}
+          guide covers the bus side trip the pass does not include, and on other days a{" "}
+          <Link href="/guides/attractions/takayama-shirakawago-tour" style={linkStyle}>Shirakawa-go &amp; Takayama day tour</Link>{" "}
+          from Kanazawa covers both in 8 to 10 hours. Getting there from Tokyo is in{" "}
           <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa</Link>; from Osaka, compare the{" "}
           <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
           {" "}This pass is for riding around inside Hokuriku; to travel Tokyo ⇄ Osaka by way of Hokuriku, the{" "}

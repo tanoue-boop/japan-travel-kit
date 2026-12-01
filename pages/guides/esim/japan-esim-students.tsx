@@ -961,13 +961,13 @@ export default function JapanEsimStudentsPage({ updated }: { updated: PageUpdate
               Sakura Mobile Review 2026: Prices, Plans &amp; Is It Worth It?
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-sim-card-vs-esim-2026">
-              Japan SIM Card vs eSIM (2026): Which Should You Choose?
+              eSIM vs SIM Card in Japan 2026: Budget Plans Compared
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
               Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-business">
-              Best eSIM for Japan for Business Travel (2026)
+              Japan Business Trip eSIM 2026: Tethering and a Japanese Number
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-family-group">
               Japan eSIM for Family &amp; Group Travel (2026): Cost Per Head

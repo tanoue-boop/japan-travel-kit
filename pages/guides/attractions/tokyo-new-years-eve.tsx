@@ -496,6 +496,8 @@ export default function TokyoNewYearsEvePage({ updated }: { updated: PageUpdated
             JR extra trains after midnight are a separate fare (an IC card such as Suica covers both). It is the
             ticket for the days around it: Meiji-jingumae, Asakusa and Onarimon are all subway stations. The JR
             Yamanote Line stops at Harajuku for Meiji Jingu, which is why a hotel on that loop is the easy way home.
+            Prices for the 24, 48 and 72 hours (¥1,000, ¥1,500 and ¥2,000) are in the{" "}
+            <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket</Link> guide.
           </p>
         </section>
 

@@ -392,7 +392,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/attractions/jigokudani-snow-monkey-tour",
     zhTw: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour",
-    zhTitle: "地獄谷野猿公苑（2027）：東京出發一日遊與交通",
+    zhTitle: "地獄谷野猿公苑一日遊 2026｜冬季交通・門票 ¥1,000",
     zhLabel: "地獄谷野猿公苑",
     zhCn: "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour",
     zhCnTitle: "地狱谷野猿公苑（2027）：东京出发一日游与交通",
@@ -457,7 +457,8 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCn: "/zh-cn/guides/attractions/japan-winter-itinerary",
     // 2026-11-22 (C01): season + the three winter terms first (北海道・雪景・滑雪), then the route length.
     // 2026-11-27 (R15): 7- and 10-day lengths first, then the three winter terms.
-    zhCnTitle: "日本冬季行程 2026-27：7天・10天（雪景温泉滑雪）",
+    // 2026-12-01 (C01): 7-day route and the 2027 Sapporo Snow Festival dates first.
+    zhCnTitle: "日本冬季行程 2026｜7天路线・札幌雪祭2/4–11・滑雪温泉",
     zhCnLabel: "日本冬季行程",
     ko: "/ko/guides/attractions/japan-winter-itinerary",
     koTitle: "일본 겨울 여행 일정 2026~27: 7일·10일 코스",
@@ -532,16 +533,16 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/attractions/umeda-sky-building-tickets",
     zhTw: "/zh-tw/guides/attractions/umeda-sky-building-tickets",
-    zhTitle: "梅田藍天大廈門票 2026：票價、營業時間與日落",
+    zhTitle: "梅田藍天大廈空中庭園展望台 2026：門票 ¥2,000・營業時間",
     zhLabel: "梅田藍天大廈",
     zhCn: "/zh-cn/guides/attractions/umeda-sky-building-tickets",
-    zhCnTitle: "梅田蓝天大厦门票 2026：票价、开放时间与日落",
+    zhCnTitle: "梅田蓝天大厦空中庭园观景台 2026：门票 ¥2,000・开放时间",
     zhCnLabel: "梅田蓝天大厦",
     ko: "/ko/guides/attractions/umeda-sky-building-tickets",
-    koTitle: "우메다 스카이빌딩 입장료 2026: 공중정원 시간, 일몰",
+    koTitle: "우메다 스카이빌딩 공중정원 전망대 2026: ¥2,000",
     koLabel: "우메다 스카이빌딩",
     th: "/th/guides/attractions/umeda-sky-building-tickets",
-    thTitle: "ตั๋ว Umeda Sky Building 2026: ราคา",
+    thTitle: "ตั๋ว Umeda Sky Building ¥2,000",
     thLabel: "Umeda Sky Building",
   },
   // Added 2026-11-25 (task jtk-20261125-TR02): Klook 30 days, 1 booking (¥484, ad id 1528098)

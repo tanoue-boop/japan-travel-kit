@@ -58,10 +58,13 @@ const weekPlan = (id: EsimProviderId): EsimPlan | null =>
 // Title and H1 are one string, so the result has no second wording to pick from.
 // Nov 21 C01: 0% CTR at position 9.3. The title now carries the entry price from the feed and
 // the network count, the two facts a review snippet competes on.
-const TITLE = `Simbye Japan eSIM Review (2026): From ${priceLabel(ENTRY)}, 4 Networks`;
+// Dec 1 C01: 0% CTR at 9.5 with "simbye discount code" the main landing query (24 of 70
+// impressions). The code is Simbye's own partner code: Simbye's price feed links every Japan plan
+// to simbye.com/discount/ROEBHIOM and prints the discounted price, so the code name goes in the title.
+const TITLE = `Simbye Japan eSIM Review 2026: Prices & ${SIMBYE_DISCOUNT_PERCENT}% Code ${SIMBYE_DISCOUNT_CODE}`;
 const DESCRIPTION =
-  `Is Simbye good for Japan? Yes for data only: from ${priceLabel(ENTRY)}, 10 GB ${priceLabel(TEN_GB)}, on docomo, au, SoftBank and Rakuten, ` +
-  `tethering OK. No Japanese number. ${SIMBYE_DISCOUNT_PERCENT}% code.`;
+  `Simbye discount code ${SIMBYE_DISCOUNT_CODE}: ${SIMBYE_DISCOUNT_PERCENT}% off every Japan eSIM plan (10 GB ${priceLabel(TEN_GB)} → ${TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : ""}). ` +
+  `Data only on docomo, au, SoftBank, Rakuten; no Japanese number.`;
 
 const pros = [
   "Lowest list price compared here on fixed Japan plans",
@@ -125,6 +128,10 @@ const faqItems = [
   {
     q: "How much is Simbye's Japan eSIM?",
     a: `From ${priceLabel(ENTRY)} for ${ENTRY?.name}. A 10 GB plan is ${priceAtLeastLabel("simbye", 10)}, and unlimited starts at ${unlimitedFromLabel("simbye", 7)}. Those are list prices from Simbye's feed, checked ${pricesCheckedAt}; the code ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off eSIM plans.`,
+  },
+  {
+    q: "Is there a Simbye discount code?",
+    a: `Yes: ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off every Simbye eSIM plan, so the 10 GB plan drops from ${priceLabel(TEN_GB)} to ${TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : "—"} and the cheapest plan (${ENTRY?.name}) from ${priceLabel(ENTRY)} to ${ENTRY?.discountedUsd ? formatUsd(ENTRY.discountedUsd) : "—"}. The discounted prices are the ones Simbye's own price feed prints, checked ${pricesCheckedAt}; the code does not apply to Simbye's virtual phone numbers.`,
   },
   {
     q: "Which network does Simbye use in Japan?",
@@ -297,6 +304,20 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
           </a>
         </section>
 
+        {/* Discount — moved up on 1 Dec 2026 (C01): the main landing query is "simbye discount code". */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Discount</span>
+          <h2 className={styles.sectionTitle}>Is There a Simbye Discount Code?</h2>
+          <p className={styles.bodyText}>
+            <strong>Yes: {SIMBYE_DISCOUNT_CODE} takes {SIMBYE_DISCOUNT_PERCENT}% off every Simbye eSIM plan</strong>,
+            so 10 GB costs {TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : "—"} instead of{" "}
+            {priceLabel(TEN_GB)}. The discounted prices are the ones Simbye&apos;s own feed prints (checked{" "}
+            {pricesCheckedAt}); Simbye&apos;s phone numbers are not included. As an affiliate we earn a commission
+            on purchases that use it.
+          </p>
+          <SimbyeOffer />
+        </section>
+
         {/* Quick Verdict — the whole answer, first */}
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -386,17 +407,6 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             USD prices from Simbye&apos;s own feed, checked {pricesCheckedAt}. The &ldquo;Buy&rdquo; links open
             Simbye&apos;s Japan page, where you choose the plan.
           </p>
-        </section>
-
-        {/* Discount */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Discount</span>
-          <h2 className={styles.sectionTitle}>Is There a Simbye Discount Code?</h2>
-          <p className={styles.bodyText}>
-            Yes, for readers of this site. It covers every eSIM plan; Simbye&apos;s phone numbers are not
-            included. As an affiliate we earn a commission on purchases that use it.
-          </p>
-          <SimbyeOffer />
         </section>
 
         {/* Networks and terms */}

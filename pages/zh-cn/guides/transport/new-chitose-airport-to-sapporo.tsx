@@ -386,7 +386,11 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
               日本行李寄送（英文）
             </Link>
-            。
+            。把北海道和本州的雪景、滑雪与温泉排进同一趟，请看
+            <Link href="/zh-cn/guides/attractions/japan-winter-itinerary" style={linkStyle}>
+              日本冬季行程
+            </Link>
+            （7 天路线与 2027 札幌雪祭 2 月 4–11 日）。
           </p>
         </section>
 
