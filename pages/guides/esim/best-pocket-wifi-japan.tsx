@@ -885,9 +885,9 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             eSIM is {SIMBYE_WEEK_PRICE} with our code (checked {pricesCheckedAt}) against {SAKURA_7} for a
             7-day Sakura Mobile router, and an eSIM has nothing to collect, charge or return. The full{" "}
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              pocket WiFi vs eSIM
+              eSIM vs pocket WiFi in Japan
             </Link>{" "}
-            comparison works through price by group size, battery and what happens when you split up.
+            comparison works out the cost per person for 1 to 4 people, battery and what happens when you split up.
           </p>
           <div style={{ marginTop: "1rem" }}>
             <BookingEsimCard lead="One or two of you? An eSIM per phone:" />

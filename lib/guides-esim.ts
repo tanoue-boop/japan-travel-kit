@@ -78,8 +78,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/pocket-wifi-vs-esim-japan",
     badge: "Comparison",
-    title: "Pocket WiFi vs eSIM for Japan (2026): Which Is Better?",
-    desc: "Both keep you connected in Japan — but one is cheaper, simpler, and needs no hardware. We compare price, convenience, and coverage so you can choose.",
+    title: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared",
+    desc: "The cost per person for a week, 1 to 4 people: an eSIM each wins for one or two, one shared router from four. Pickup, return, battery and data limits side by side.",
     group: "compare",
     city: "other",
   },

@@ -1226,7 +1226,10 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             phone cannot take an eSIM, see{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>buying an airport SIM card at Narita or Haneda</Link> or{" "}
             a router — how much pocket WiFi costs per day is compared in{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi rental in Japan</Link>.
+            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi rental in Japan</Link>. Travelling as
+            a group of three or four? The{" "}
+            <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>eSIM vs pocket WiFi in Japan</Link>{" "}
+            comparison works out the cost per person for a week, eSIM each against one shared router.
           </p>
           <KlookEsimSlot why="If the tickets and transport for this trip are already in a Klook basket, its own Japan eSIM goes on the same checkout — per-day plans on SoftBank 5G, total-data plans on IIJ (Docomo) 4G LTE, tethering allowed. It is unranked here because its US$1.05 from-price names no plan, so open it to see the current options." />
         </section>

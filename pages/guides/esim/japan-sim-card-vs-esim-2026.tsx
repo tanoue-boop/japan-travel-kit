@@ -185,7 +185,7 @@ const scenarios = [
   { trip: "You need a Japanese number", recommendation: "Physical SIM", reason: "No Japan travel eSIM sells voice or SMS at any price — this is the one requirement an eSIM cannot meet" },
   { trip: "Handset made before about 2018", recommendation: "Physical SIM", reason: "No eSIM hardware, so there is no comparison to make — any unlocked phone takes a card" },
   { trip: "iPhone bought in mainland China", recommendation: "Physical SIM", reason: "Those models shipped without eSIM whatever the generation, so the hardware check fails" },
-  { trip: "Two or more sharing one connection", recommendation: "Neither — Pocket WiFi", reason: "One flat rental beats an eSIM each from two people up; the arithmetic is on our family and group page" },
+  { trip: "Four or more sharing one connection", recommendation: "Neither — Pocket WiFi", reason: "One flat rental costs less per head than an unlimited eSIM each from four people; the cost per person is on our eSIM vs pocket WiFi page" },
 ];
 
 const faqItems = [
@@ -706,6 +706,14 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            This page compares a SIM card with an eSIM, one per phone. Whether a group should share one router
+            instead is answered in{" "}
+            <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM vs pocket WiFi in Japan
+            </Link>
+            , with the cost per person for 1 to 4 people.
+          </p>
         </section>
 
         {/* The part an AI answer can't do for you — and the CTA */}
@@ -861,7 +869,7 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
               Japan eSIM for Family &amp; Group Travel (2026): Cost Per Head
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/pocket-wifi-vs-esim-japan">
-              Pocket WiFi vs eSIM for Japan (2026): Which Is Better?
+              eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared
             </EsimRelatedCard>
           </div>
         </section>

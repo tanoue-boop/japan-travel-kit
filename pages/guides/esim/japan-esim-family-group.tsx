@@ -232,7 +232,12 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
             it, the whole group is offline at once. An eSIM each still wins for two people who split up all day and want independent
             data — and the router is the only option for anyone whose handset cannot take an eSIM
             at all. eSIM prices checked {pricesCheckedAt}; rental rate {ratesChecked}; router
-            specs {specsChecked}.
+            specs {specsChecked}. Comparing unlimited data on both sides instead, with an official
+            router price? The{" "}
+            <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM vs pocket WiFi in Japan
+            </Link>{" "}
+            table works out the cost per person for 1 to 4 people.
           </p>
           <div className={styles.choiceGrid}>
             <div className={styles.choiceCard}>
@@ -641,7 +646,7 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
               eSIM Go Japan Review 2026: Prices, Networks and Tethering
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/pocket-wifi-vs-esim-japan">
-              Pocket WiFi vs eSIM for Japan (2026): Which Is Better?
+              eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared
             </EsimRelatedCard>
           </div>
         </section>
