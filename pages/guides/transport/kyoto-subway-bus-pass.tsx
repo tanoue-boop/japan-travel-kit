@@ -358,7 +358,10 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             Five bus rides for the ¥1,100 pass, four subway rides for the ¥800 one. The table prices each day at the
             adult city-bus fare of ¥230 and the lowest subway fare of ¥220; longer subway rides (up to ¥360) and the
-            ¥500 EX100 / EX101 buses bring the break-even forward.
+            ¥500 EX100 / EX101 buses bring the break-even forward. In our{" "}
+            <Link href="/guides/attractions/kyoto-2-day-itinerary" style={{ fontWeight: 600 }}>2-day Kyoto itinerary</Link>,
+            the Higashiyama day is four rides (¥900–¥980), and the Fushimi Inari and Arashiyama day is all JR, which
+            no city pass covers.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

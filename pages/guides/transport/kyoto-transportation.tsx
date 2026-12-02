@@ -452,7 +452,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
             </Link>
             , or follow them in order in the{" "}
             <Link href="/guides/attractions/kyoto-1-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 1 day itinerary</Link>, the{" "}
-            <Link href="/guides/attractions/kyoto-2-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 2-day itinerary</Link>{" "}
+            <Link href="/guides/attractions/kyoto-2-day-itinerary" style={{ fontWeight: 600 }}>2-day Kyoto itinerary</Link>{" "}
             and the{" "}
             <Link href="/guides/attractions/kyoto-3-day-itinerary" style={{ fontWeight: 600 }}>Kyoto 3-day itinerary</Link>.
             The JR ride to Inari is also where the{" "}
@@ -877,7 +877,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book</p>
+                <p className={styles.relatedTitle}>Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

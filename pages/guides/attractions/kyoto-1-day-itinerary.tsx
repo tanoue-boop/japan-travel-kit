@@ -211,7 +211,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
+  { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary" },
   { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
   { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "Kyoto Day Trip from Tokyo" },
@@ -382,7 +382,7 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               With a night in Kyoto, use the{" "}
-              <Link href="/guides/attractions/kyoto-2-day-itinerary">Kyoto 2 day itinerary</Link>; with three, the{" "}
+              <Link href="/guides/attractions/kyoto-2-day-itinerary">2-day Kyoto itinerary</Link> (times for each stop); with three, the{" "}
               <Link href="/guides/attractions/kyoto-3-day-itinerary">Kyoto 3 day itinerary</Link>. For the shinkansen
               tickets and tours from Tokyo, see the{" "}
               <Link href="/guides/attractions/kyoto-day-trip-from-tokyo">Kyoto day trip from Tokyo</Link> guide.

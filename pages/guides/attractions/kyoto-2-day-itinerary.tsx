@@ -9,7 +9,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { priceById, checkedLabel } from "../../../lib/attraction-prices";
 import {
-  jrKansaiAreaPass,
+  jrKansaiAreaPass3276,
   klookEsim,
   kyotoFushimiInariWalkingTour,
   kyotoGionNightWalkingTour,
@@ -26,83 +26,51 @@ import {
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 
 /**
- * Two days in Kyoto, written as a routing-and-booking plan rather than a list of
- * temples. Added 29 Oct 2026.
+ * Two days in Kyoto, written as a timed plan: a time, a place, the ride and its
+ * fare, how long to allow, and whether anything needs booking, for every stop.
+ * Added 29 Oct 2026; restructured 2 Dec 2026 (Rank R05) to the shape the AI-mode
+ * request "plan a 2-day, 1-night kyoto itinerary ... with times for each stop"
+ * asks for: Day 1 Higashiyama (Kiyomizu-dera, Yasaka Shrine, Gion), Day 2
+ * Fushimi Inari at first light then Arashiyama, both days from Kyoto Station.
  *
- * Why it exists next to the three Kyoto pages it sits beside:
- *  - things-to-do-kyoto answers "what is there", city-wide and un-sequenced;
- *  - where-to-stay-in-kyoto answers "which area", on lines and travel time;
- *  - kyoto-transportation answers "which ticket covers the buses";
- *  - this page answers "in what order, on which day, and what has to be booked",
- *    so its unit is the half-day.
+ * Why it exists next to the other Kyoto plans:
+ *  - kyoto-1-day-itinerary: one day or a day trip from Osaka, routed by half-day;
+ *  - kyoto-3-day-itinerary: three nights, with a day trip (Nara / Uji) added;
+ *  - osaka-kyoto-3-day-itinerary: both cities from one hotel;
+ *  - this page: two days and one or two nights in Kyoto only, timed per stop.
+ * None of them is merged: the day counts are the searches, and each page links
+ * the others with day-count anchors.
  *
- * Kyoto's problem is the opposite of Tokyo's. Almost nothing here has a timed
- * entry, so the plan is not a booking queue — it is a geography problem, because
- * the four headline sights sit on four different sides of the city. Every journey
- * figure below is therefore an official one rather than an estimate, and sourced
- * per claim. Read on 29 October 2026 except where a date is given:
+ * Figures, each from the operator's own page (read 2 Dec 2026 unless dated):
+ *   westjr.co.jp keihanshin fare press PDF (240515)  revised km-band fares from
+ *     1 Apr 2025: 1–3 km ¥150, 4–6 ¥180, 7–10 ¥200, 11–15 ¥240 (both columns)
+ *   city.kyoto.lg.jp JR connecting commuter table   puts Inari in the 1–3 km band
+ *     (jrkyoto202304.pdf) and Saga-Arashiyama in the 11–15 km band — so
+ *     Kyoto–Inari ¥150 and Kyoto–Saga-Arashiyama ¥240
+ *   westjr.co.jp Kyoto City Travel Map PDF            Kyoto–Inari 5 min; bus 100/206
+ *     to Gojozaka 15 min; Emmachi → Kinkakuji-michi by bus 204/205 9 min
+ *   www2.city.kyoto.lg.jp fare_bus.html              city bus ¥230 flat, EX bus ¥500
+ *   city.kyoto.lg.jp/kotsu/page/0000240757.html      subway ¥220 / 260 / 290 / 330 / 360
+ *   kiyomizudera.or.jp/news/open-hour.php            6:00–18:00 (18:30 Jul–Aug)
+ *   nijo-jocastle.city.kyoto.lg.jp                   8:45–16:00 (close 17:00), Ninomaru
+ *     reception to 16:10; ¥800 / ¥1,300; closed 29–31 Dec; Ninomaru-goten closed
+ *     Tuesdays in Jan, Jul, Aug, Dec and 26–28 Dec, 1–3 Jan
+ *   shokoku-ji.jp                                    Kinkaku-ji 9:00–17:00
+ *   plus.kyoto.travel                                Randen ¥250 adult flat
+ *   eco.mtk.nao.ac.jp/koyomi (NAOJ, Kyoto)           Dec–Feb sunrise / sunset
+ * Carried with their original dates: Kyoto City Tourism Association travel times
+ * and the Okoshi Bus (29 Oct), the ¥1,100 Subway & Bus 1-Day Pass (26 Oct), the
+ * torokko fare and winter closure (7 Nov, our Sagano guide).
  *
- *   kyoto.travel (Kyoto City       Kyoto Station to Fushimi Inari 10 min,
- *   Tourism Association)           Saga/Arashiyama 25 min, Higashiyama
- *                                  (Kiyomizu-dera) 35 min, Kinkaku-ji/Kinugasa
- *                                  40 min; JR Nara Line "about 9 minutes" to JR
- *                                  Inari, with all Miyakoji Rapid, Regional
- *                                  Rapid and local trains stopping; its own
- *                                  advice against City Bus South No. 5 (timing
- *                                  variation over 24 minutes) and against the bus
- *                                  to Arashiyama; JR Sagano Line "about 11
- *                                  minutes" by Rapid to Saga-Arashiyama, board
- *                                  from the back of the platform, 8 minutes on
- *                                  foot to Togetsukyo; Kinkaku-ji via the
- *                                  Karasuma subway to Kitaoji, about 15 minutes,
- *                                  then City Bus 204 or 205; the EX100 and EX101
- *                                  limited express buses at ¥500 a ride on
- *                                  weekends and holidays; the Okoshi Bus
- *                                  "Kiyomizu-dera Line", 1 July 2026 to
- *                                  29 January 2027 (scheduled), weekdays only,
- *                                  ¥1,500 adult and ¥1,000 child with
- *                                  Kiyomizu-dera admission included and advance
- *                                  prepayment required
- *   kiyomizudera.or.jp             6:00 open, 18:00 close (18:30 in July and
- *                                  August), 21:00 reception cut-off during the
- *                                  special night viewings; ¥500 adult and ¥200
- *                                  elementary and junior-high admission; City
- *                                  Bus 100 or 206 to Gojozaka then about ten
- *                                  minutes on foot
- *   nijo-jocastle.city.kyoto.lg.jp 8:45–16:00 with a 17:00 close; ¥800 castle
- *                                  only, ¥1,300 with Ninomaru-goten, ¥400
- *                                  junior/senior high, ¥300 elementary, free
- *                                  below; ¥700 castle admission with a one-day
- *                                  subway ticket; Honmaru-goten ¥1,000 by advance
- *                                  web reservation; closed 29–31 December and
- *                                  Ninomaru-goten closed every Tuesday in
- *                                  January, July, August and December
- *   shokoku-ji.jp                  Kinkaku-ji 9:00–17:00; Ginkaku-ji's own
- *                                  revision notice — adult ¥500 to ¥1,000 and
- *                                  elementary/junior-high ¥300 to ¥500 from
- *                                  1 April 2026, preschool free
- *   city.kyoto.lg.jp               the flat ¥230 city-bus fare and the ¥1,100 /
- *   (Transportation Bureau)        ¥550 Subway & Bus 1-Day Pass and ¥800 / ¥400
- *                                  Subway 1-Day Pass — carried from our Kyoto
- *                                  guides, read 26 Oct 2026
- *   randen.keifuku.co.jp           the Randen flat ¥220 / ¥110 fare — same, read
- *                                  26 Oct 2026
- *   sagano-kanko.co.jp             the torokko's ¥880 adult / ¥440 child one-way
- *                                  fare — carried from our Sagano guide
- *
- * Deliberately absent: a Kinkaku-ji admission figure. The temple has a revision
- * notice posted on its own site and the amount on it is an image an automated
- * read cannot resolve, so no figure here would be reliable — the table says so
- * rather than guessing. Fushimi Inari carries no price because it charges none.
- *
- * The "time to allow" column is our own planning allowance and is labelled as
- * such. Nothing here is first-hand, and no Klook price appears anywhere: Klook
- * answers automated reads of its product pages with HTTP 403.
+ * The "time to allow" column is a planning allowance, labelled as such. No Klook
+ * price appears anywhere: Klook prices change by date.
  */
 
 /** Figures read off the official sites for this page. */
 const OWN_ISO = "2026-10-29";
 const OWN = checkedLabel(OWN_ISO);
+/** The 2 Dec 2026 re-check: fares, hours and the winter table. */
+const CHECKED_ISO = "2026-12-02";
 
 /** Dates carried over from our own Kyoto guides. */
 const KYOTO_CITY_CHECKED = checkedLabel("2026-10-26");
@@ -114,117 +82,171 @@ const NIJO_ADULT = "¥1,300";
 const GINKAKU_ADULT = priceById("ginkakuji").adult;
 const PASS_ADULT = "¥1,100";
 const BUS_FARE = "¥230";
+const JR_INARI = "¥150";
+const JR_SAGA = "¥240";
+const DAY1_FARES = "¥900–¥980";
+const DAY2_FARES = "¥780";
+const TWO_DAY_FARES = "about ¥1,700";
 
 type Stop = {
   time: string;
   place: string;
+  /** Ride and official fare. */
+  getting: string;
   /** Our planning allowance, not an operator figure. */
   allow: string;
-  getting: string;
   booking: string;
 };
 
+/** Row 0 of each day is the summary (conclusion) row. */
 const day1: Stop[] = [
   {
-    time: "First light, before 7:00",
-    place: "Fushimi Inari Taisha and the Senbon Torii gate paths",
-    allow: "1 hour for the lower gates, 2–3 hours to the summit",
-    getting: "JR Nara Line to JR Inari — about 9 minutes from Kyoto Station, and every rapid and local train stops",
-    booking: "Nothing to book, and no admission — this is the one stop where the hour beats the plan",
+    time: "Day 1 in one line",
+    place: "Kiyomizu-dera → Sannenzaka → Yasaka Shrine → Nishiki Market → Nijo Castle → Gion",
+    getting: `One bus out, two subway rides, one bus home: ${DAY1_FARES} for an adult, about 1 hour of riding`,
+    allow: "7:30 to about 21:00",
+    booking: "Nothing required",
   },
   {
-    time: "Mid-morning",
-    place: "Kiyomizu-dera, then the Sannenzaka and Ninenzaka lanes down from the gate",
-    allow: "1 hour at the temple, 1 hour on the lanes",
-    getting: "City Bus 100 or 206 to Gojozaka, then about 10 minutes on foot — the temple's own directions",
-    booking: "No. Open from 6:00, so an early arrival is free and legal",
+    time: "7:30",
+    place: "Leave Kyoto Station",
+    getting: `City Bus 100 or 206 to Gojozaka, ${BUS_FARE} flat — about 15 minutes, then about 10 minutes uphill on foot`,
+    allow: "25–30 min",
+    booking: "No. At weekends the EX100 limited express bus is ¥500",
   },
   {
-    time: "Lunch",
-    place: "Nishiki Market, or the Gion end of Shijo",
-    allow: "1–1.5 hours",
-    getting: "Bus or the Keihan Line back west — Karasuma subway at Shijo if your base is central",
+    time: "8:00",
+    place: "Kiyomizu-dera (open from 6:00)",
+    getting: "On foot",
+    allow: "1 hour",
+    booking: `No — ${KIYOMIZU_ADULT} adult at the gate`,
+  },
+  {
+    time: "9:00",
+    place: "Sannenzaka and Ninenzaka lanes",
+    getting: "On foot, downhill from the temple gate",
+    allow: "45 min–1 hour",
+    booking: "No (a kimono dressing slot, if you want one)",
+  },
+  {
+    time: "10:15",
+    place: "Yasaka Shrine and Maruyama Park",
+    getting: "On foot, north along the lanes",
+    allow: "45 min",
     booking: "No",
   },
   {
-    time: "Early afternoon",
+    time: "11:30",
+    place: "Lunch at Nishiki Market",
+    getting: "On foot, west along Shijo-dori over the Kamo river",
+    allow: "1–1.5 hours",
+    booking: "No",
+  },
+  {
+    time: "13:15",
     place: "Nijo Castle and the Ninomaru-goten Palace",
-    allow: "1.5–2 hours",
-    getting: "Tozai subway line to Nijojo-mae, directly outside the gate",
-    booking: "No, unless you want Honmaru-goten — that one is advance web reservation only",
+    getting: "Subway from Shijo: Karasuma Line to Karasuma Oike, Tozai Line to Nijojo-mae — ¥220–¥260 by zone",
+    allow: "1.5–2 hours (last entry 16:00, palace reception to 16:10)",
+    booking: `No — ${NIJO_ADULT} with the palace at the gate; Honmaru-goten by advance web ticket only`,
   },
   {
-    time: "Late afternoon",
-    place: "Yasaka Shrine, Maruyama Park and the walk into Gion",
-    allow: "1–1.5 hours",
-    getting: "Tozai line east to Higashiyama, or the 100 bus back along the same route as the morning",
+    time: "15:45",
+    place: "Back east to Gion",
+    getting: "Tozai Line Nijojo-mae → Higashiyama or Sanjo Keihan, ¥220–¥260",
+    allow: "15 min",
     booking: "No",
   },
   {
-    time: "Evening",
-    place: "Hanamikoji and the Shirakawa lanes in Gion, then dinner in Pontocho",
-    allow: "2–3 hours",
-    getting: "On foot from Yasaka Shrine",
-    booking: "Only if you want a guide — and the photography rules on the private lanes are worth knowing first",
+    time: "16:00–21:00",
+    place: "Hanamikoji and the Shirakawa lanes, then dinner in Pontocho",
+    getting: `On foot; ${BUS_FARE} bus or the subway back to the hotel`,
+    allow: "3–5 hours",
+    booking: "Only if you want a guided Gion walk",
   },
 ];
 
 const day2: Stop[] = [
   {
-    time: "From opening",
-    place: "Arashiyama bamboo grove and Tenryu-ji, before the coaches",
-    allow: "1.5–2 hours",
-    getting: "JR Sagano Line Rapid to Saga-Arashiyama, about 11 minutes; board from the back of the platform",
-    booking: "No, and no admission for the grove itself",
+    time: "Day 2 in one line",
+    place: "Fushimi Inari at 7:00 → Arashiyama bamboo grove → Togetsukyo → Sagano Romantic Train or Kinkaku-ji",
+    getting: `JR only: ${JR_INARI} + ${JR_INARI} + ${JR_SAGA} + ${JR_SAGA} = ${DAY2_FARES} via Kyoto Station, about 40 minutes of riding`,
+    allow: "6:50 to about 17:00",
+    booking: "Only the Sagano Romantic Train seat",
   },
   {
-    time: "Late morning",
-    place: "Togetsukyo bridge and the Katsura riverbank",
-    allow: "45 minutes–1 hour",
-    getting: "About 8 minutes on foot from Saga-Arashiyama, on the city's own figure",
+    time: "6:50",
+    place: "Leave Kyoto Station",
+    getting: `JR Nara Line to Inari, ${JR_INARI}, about 5 minutes — local, Regional Rapid and Miyakoji Rapid trains all stop`,
+    allow: "10 min",
     booking: "No",
   },
   {
-    time: "Late morning or early afternoon",
-    place: "Sagano Romantic Train through the Hozugawa gorge, and the boat back if you want the pairing",
-    allow: "25 minutes on the torokko, half a day with the boat",
-    getting: "Torokko Saga station is beside JR Saga-Arashiyama",
-    booking: "Yes — a reserved car and seat, and the only reserved ride in these two days",
+    time: "7:00",
+    place: "Fushimi Inari Taisha — the Senbon Torii and the lower gates",
+    getting: "JR Inari station faces the shrine gate",
+    allow: "1.5 hours to Yotsutsuji and back; 2–3 hours for the summit",
+    booking: "No — free, and the gate paths are open before the shrine office",
   },
   {
-    time: "Lunch",
-    place: "Arashiyama main street, or back east on the Randen",
-    allow: "1 hour",
-    getting: "Keifuku Randen from Arashiyama — a flat fare the whole line",
+    time: "8:45",
+    place: "Inari → Kyoto → Saga-Arashiyama",
+    getting: `JR Nara Line back to Kyoto (${JR_INARI}), then JR Sagano Line Rapid, about 11 minutes (${JR_SAGA}); board from the back of the platform`,
+    allow: "35–40 min with the change",
     booking: "No",
   },
   {
-    time: "Mid-afternoon",
-    place: "Kinkaku-ji, the Golden Pavilion",
-    allow: "45 minutes–1 hour, and it is a one-way circuit",
-    getting: "Karasuma subway to Kitaoji, about 15 minutes, then City Bus 204 or 205 — the city's own less-crowded route",
-    booking: "No, but it closes at 17:00, which is the hard edge of Day 2",
+    time: "9:30",
+    place: "Arashiyama bamboo grove and Tenryu-ji",
+    getting: "On foot from Saga-Arashiyama",
+    allow: "1.5 hours",
+    booking: "No — the grove is a public path",
   },
   {
-    time: "Late afternoon",
-    place: "Ginkaku-ji and the Philosopher's Path, or Ryoan-ji next door to Kinkaku-ji",
-    allow: "1.5 hours including the walk",
-    getting: "Bus across the north of the city, or back to the Karasuma line",
+    time: "11:00",
+    place: "Togetsukyo bridge, then lunch on Arashiyama's main street",
+    getting: "On foot — about 8 minutes from the station on the city's own figure",
+    allow: "1.5 hours",
     booking: "No",
   },
   {
-    time: "Evening",
-    place: "Kyoto Station's own architecture and the light show, or back to Pontocho",
-    allow: "1.5–2 hours",
-    getting: "Karasuma subway south, or JR if you are coming from Arashiyama",
+    time: "13:00",
+    place: "Sagano Romantic Train (runs to 29 Dec 2026, then from 1 Mar 2027) — or Kinkaku-ji",
+    getting: `Torokko Saga is beside JR Saga-Arashiyama, a 25-minute run. For Kinkaku-ji: JR to Emmachi, then City Bus 204 or 205 to Kinkakuji-michi, about 9 minutes (${BUS_FARE})`,
+    allow: "2–3 hours",
+    booking: "Torokko: reserved seat, ¥880 adult one way. Kinkaku-ji: no booking, closes 17:00",
+  },
+  {
+    time: "16:30",
+    place: "Back to Kyoto Station",
+    getting: `JR Sagano Line, ${JR_SAGA}, about 11 minutes — or bus 205 from Kinkaku-ji`,
+    allow: "Evening free",
     booking: "No",
   },
+];
+
+/** Kyoto sunrise and sunset, NAOJ, for the winter section. Row 0 is the summary. */
+const winterRows = [
+  { date: "December to February, in one line", sunrise: "6:29–7:05", sunset: "16:45–17:51", note: "Earliest sunset 16:45 in early December — the Day 1 Gion evening is dark from about 17:00, and first light at Fushimi Inari is about 7:00, not 6:00" },
+  { date: "1 Dec 2026", sunrise: "6:46", sunset: "16:45", note: "Kinkaku-ji closes 17:00 — a quarter of an hour after sunset" },
+  { date: "15 Dec 2026", sunrise: "6:57", sunset: "16:47", note: "Ninomaru-goten closed on Tuesdays all December" },
+  { date: "31 Dec 2026", sunrise: "7:05", sunset: "16:55", note: "Nijo Castle closed 29–31 Dec; torokko not running from 30 Dec" },
+  { date: "15 Jan 2027", sunrise: "7:05", sunset: "17:08", note: "Latest sunrise of the winter — a 7:00 Fushimi Inari start is at first light" },
+  { date: "1 Feb 2027", sunrise: "6:56", sunset: "17:25", note: "Okoshi Bus Kiyomizu-dera Line has ended (last scheduled day 29 Jan 2027)" },
+  { date: "28 Feb 2027", sunrise: "6:29", sunset: "17:51", note: "Last day before the torokko reopens on 1 March 2027" },
 ];
 
 /** Admissions and hours, each against the operator's own site with the date read. */
 const ticketRows = [
   {
-    stop: "Fushimi Inari Taisha (Day 1)",
+    stop: "Both days, in one line",
+    price: `¥1,800 of admissions on Day 1 (Kiyomizu-dera ${KIYOMIZU_ADULT} + Nijo Castle ${NIJO_ADULT}); Day 2 is free unless you add the torokko or Kinkaku-ji`,
+    hours: "The two hard edges: Nijo Castle last entry 16:00 on Day 1, Kinkaku-ji 17:00 on Day 2",
+    booking: "Only the torokko seat",
+    note: `Transport on top: ${DAY1_FARES} on Day 1 and ${DAY2_FARES} of JR on Day 2`,
+    source: "Rows below",
+  },
+  {
+    stop: "Fushimi Inari Taisha (Day 2)",
     price: "No admission charge",
     hours: "The gate paths are open and unstaffed outside shrine-office hours, which is why the dawn slot works",
     booking: "Not needed",
@@ -236,16 +258,16 @@ const ticketRows = [
     price: `${KIYOMIZU_ADULT} adult, ¥200 elementary and junior high`,
     hours: "6:00 open, 18:00 close (18:30 in July and August); 21:00 reception cut-off during the spring, summer and autumn night viewings",
     booking: "Not needed",
-    note: "A 6:00 opening is the earliest of any major Kyoto temple, and the reason this itinerary's second stop is not its first",
-    source: `kiyomizudera.or.jp, ${OWN}`,
+    note: "A 6:00 opening is the earliest of any major Kyoto temple, which is why Day 1 can start here at 8:00 ahead of the tour groups",
+    source: `kiyomizudera.or.jp — hours ${checkedLabel(CHECKED_ISO)}, admission ${OWN}`,
   },
   {
     stop: "Nijo Castle (Day 1)",
     price: `¥800 castle only, ${NIJO_ADULT} with Ninomaru-goten Palace; ¥400 junior and senior high, ¥300 elementary, free below`,
-    hours: "8:45–16:00, closing 17:00; closed 29–31 December, and Ninomaru-goten closed every Tuesday in January, July, August and December",
+    hours: "8:45–16:00, closing 17:00 (palace reception to 16:10); closed 29–31 December; Ninomaru-goten closed every Tuesday in January, July, August and December, and 26–28 December and 1–3 January",
     booking: "Only for Honmaru-goten",
-    note: "Castle admission drops to ¥700 if you hold a one-day subway ticket, and Honmaru-goten is ¥1,000 by advance web reservation only",
-    source: `nijo-jocastle.city.kyoto.lg.jp, ${OWN}`,
+    note: "Castle admission drops to ¥700 with a same-day Subway & Bus 1-Day Pass, and Honmaru-goten is by advance web reservation only",
+    source: `nijo-jocastle.city.kyoto.lg.jp, ${checkedLabel(CHECKED_ISO)}`,
   },
   {
     stop: "Arashiyama bamboo grove and Togetsukyo (Day 2)",
@@ -264,20 +286,36 @@ const ticketRows = [
     source: `the operator's own fare, ${SAGANO_CHECKED}`,
   },
   {
-    stop: "Kinkaku-ji (Day 2)",
+    stop: "Kinkaku-ji (Day 2 afternoon option)",
     price: "Published on the temple's own site; no figure is quoted here — see the note",
     hours: "9:00–17:00",
     booking: "Not needed",
     note: "The temple has an admission revision notice posted on shokoku-ji.jp and the amount on it is an image, so no figure is printed here. Confirm at the gate",
-    source: `shokoku-ji.jp, ${OWN}`,
+    source: `shokoku-ji.jp, ${checkedLabel(CHECKED_ISO)}`,
   },
   {
-    stop: "Ginkaku-ji (Day 2 alternative)",
+    stop: "Ginkaku-ji (alternative)",
     price: `${GINKAKU_ADULT} adult from 1 April 2026, ¥500 elementary and junior high, preschool free`,
     hours: "Published on the temple's own site",
     booking: "Not needed",
     note: "The one Kyoto admission that doubled this year — the temple's own revision notice took the adult rate from ¥500 to ¥1,000 on 1 April 2026",
     source: `shokoku-ji.jp revision notice, ${OWN}`,
+  },
+  {
+    stop: "JR fares for Day 2",
+    price: `Kyoto–Inari ${JR_INARI}, Kyoto–Saga-Arashiyama ${JR_SAGA} adult, each way`,
+    hours: "Inari about 5 minutes, Saga-Arashiyama about 11 minutes by Rapid",
+    booking: "Not needed",
+    note: `JR West's km-band fares since 1 April 2025 (1–3 km ¥150, 11–15 km ¥240). Neither city pass covers JR, which is why Day 2 is pay-as-you-go: ${DAY2_FARES} for the four rides`,
+    source: `westjr.co.jp fare revision PDF and Kyoto City's JR connecting-fare table, ${checkedLabel(CHECKED_ISO)}`,
+  },
+  {
+    stop: "City bus and subway fares for Day 1",
+    price: `${BUS_FARE} flat city bus; subway ¥220 / ¥260 / ¥290 / ¥330 / ¥360 by zone`,
+    hours: "—",
+    booking: "Not needed",
+    note: `Day 1 is two ${BUS_FARE} bus rides and two short subway rides: ${DAY1_FARES}`,
+    source: `Kyoto City Transportation Bureau, ${checkedLabel(CHECKED_ISO)}`,
   },
   {
     stop: "Subway & Bus 1-Day Pass",
@@ -312,13 +350,13 @@ const stayRows = [
     door: "Tokaido Shinkansen, every Haruka from Kansai Airport, the Karasuma subway line, the JR Nara and Sagano lines, and the terminus of the 100 and 101 sightseeing buses",
     sights: "Fushimi Inari 10 min, Saga/Arashiyama 25 min, Higashiyama 35 min, Kinkaku-ji 40 min — the base all four are measured from",
     snag: "The evenings are the weakest of the four: Pontocho and Gion are a ride away rather than a walk",
-    pick: "The default for two days. Both mornings start on a train rather than a bus, and the arrival and departure cost you nothing.",
+    pick: "The default for one or two nights. Day 1 starts on the 100 or 206 bus from the station and Day 2 is all JR from the same concourse, and the arrival and departure cost you nothing.",
   },
   {
     area: "Karasuma Oike / Shijo",
     door: "The one crossing of the Karasuma and Tozai subway lines, plus Hankyu Kyoto-Kawaramachi and Keihan Sanjo for Osaka",
-    sights: "Both subway lines from the door, so neither the Nijo Castle afternoon nor the Higashiyama walk starts with a trip back to Kyoto Station",
-    snag: "Not on the JR network, so Arashiyama and Fushimi Inari both need a change",
+    sights: "Both subway lines from the door, so the Day 1 Nijo Castle afternoon and the Gion evening are a short ride or a walk",
+    snag: "Not on the JR network, so Day 2 starts with the Karasuma Line down to Kyoto Station for Fushimi Inari",
     pick: "If you want the Gion and Pontocho evening on foot — which on a two-day trip is most people.",
   },
   {
@@ -365,14 +403,14 @@ const accessRows = [
   },
   {
     route: "Kyoto Station → JR Inari (Fushimi Inari)",
-    time: "About 9 minutes",
-    fare: "Ordinary JR fare",
+    time: "About 5 minutes on JR West's map (kyoto.travel: about 9)",
+    fare: `${JR_INARI} adult`,
     note: `All Miyakoji Rapid, Regional Rapid and local trains stop at JR Inari. Kyoto City's own guide advises against City Bus South No. 5 for this trip — it records timing variations of more than 24 minutes. Read ${OWN}.`,
   },
   {
     route: "Kyoto Station → Saga-Arashiyama, JR Sagano Line",
     time: "About 11 minutes by Rapid",
-    fare: "Ordinary JR fare",
+    fare: `${JR_SAGA} adult`,
     note: `Both Rapid and local trains stop. The city's advice: the Sagano platform is a walk from the main concourse, the front cars fill first so board from the back, and it is about 8 minutes on foot from the station to Togetsukyo. Read ${OWN}.`,
   },
 ];
@@ -399,57 +437,29 @@ const bookingWindow = [
 const faqItems = [
   {
     q: "Is 2 days enough for Kyoto?",
-    a: `Enough for the four sights most people come for, and not enough for a fifth side of the city. Kyoto's headline stops sit on four different compass points — Fushimi Inari to the south, Kiyomizu-dera and Gion east, Arashiyama west, Kinkaku-ji north-west — and Kyoto City's own figures from Kyoto Station are 10, 35, 25 and 40 minutes respectively. Two days absorbs that if, and only if, each day takes one side and its neighbour: south-and-east on Day 1, west-and-north on Day 2. What two days will not hold is Nara as well, or Uji, or a second temple district like Ohara. Those are a third day, not an afternoon. Journey times read on ${OWN}.`,
+    a: `Enough for the five sights most people come for — Kiyomizu-dera, Gion, Nijo Castle, Fushimi Inari and Arashiyama — and not enough for a day trip as well. Kyoto City's own travel times from Kyoto Station are Fushimi Inari 10 minutes, Saga/Arashiyama 25, Higashiyama 35 and Kinkaku-ji 40, so two days work only if each day takes neighbouring districts: Higashiyama and central Kyoto on Day 1, Fushimi Inari and Arashiyama on Day 2. Nara, Uji or Ohara need a third day — see the 3-day Kyoto itinerary.`,
   },
   {
-    q: "What should I do on my first day in Kyoto?",
-    a: `Start at Fushimi Inari before 7:00, then work north-east. The order matters because exactly one stop in two days is ruined by arriving at a sensible hour: the Senbon Torii gate paths are free, unticketed and open, and they fill from mid-morning. From JR Inari — about 9 minutes from Kyoto Station on the Nara Line — go on to Kiyomizu-dera, which opens at 6:00 and costs ${KIYOMIZU_ADULT} for an adult, and walk down the Sannenzaka and Ninenzaka lanes. Lunch at Nishiki Market, Nijo Castle in the early afternoon (${NIJO_ADULT} with the Ninomaru-goten Palace, last entry 16:00), then Yasaka Shrine and Gion for the evening. All figures off the operators' own sites, read ${OWN}.`,
+    q: "What is the best order for 2 days in Kyoto?",
+    a: `Higashiyama on Day 1, Fushimi Inari then Arashiyama on Day 2. Day 1 starts at Kiyomizu-dera at 8:00 (it opens at 6:00) and walks downhill through Sannenzaka to Yasaka Shrine and Gion. Day 2 is all JR from Kyoto Station: Inari in about 5 minutes for the gates at 7:00, back through Kyoto and out to Saga-Arashiyama in about 11 minutes, so both sights are done before the midday crowds. Kinkaku-ji fits on the Day 2 afternoon before its 17:00 close if you skip the Sagano train.`,
+  },
+  {
+    q: "How much does transport cost for 2 days in Kyoto?",
+    a: `About ¥1,700 for an adult on official fares. Day 1 is ${DAY1_FARES}: two ${BUS_FARE} city-bus rides and two short subway rides at ¥220–¥260. Day 2 is ${DAY2_FARES} of JR: Kyoto–Inari ${JR_INARI} each way and Kyoto–Saga-Arashiyama ${JR_SAGA} each way on JR West's fares since 1 April 2025. The ${PASS_ADULT} Subway & Bus 1-Day Pass covers neither JR nor the Randen, so it only nearly pays on Day 1 (it also takes ¥100 off Nijo Castle). Fares checked 2 December 2026.`,
   },
   {
     q: "Where should I stay in Kyoto for 2 days?",
-    a: `Kyoto Station or Karasuma Oike, and the choice between them is about evenings. Kyoto Station is where the shinkansen and every airport Haruka arrive, where the 100 and 101 sightseeing buses start, and the only base from which all four sights are reachable without crossing the city first — but the evening in Pontocho and Gion is a ride away. Karasuma Oike and Shijo sit on the one crossing of the two subway lines with Nishiki Market and Pontocho on foot, which is worth more on a two-day trip than ten minutes off a morning. Gion earns its place only if an empty Kiyomizu-dera at 6:00 is the reason you came. Arashiyama is 25 minutes out on the city's own figure — a three-night base, not a two-night one.`,
+    a: `Kyoto Station for one or two nights, Karasuma Oike or Shijo if you want the Gion and Pontocho evening on foot. Kyoto Station is where the shinkansen and the Haruka arrive, where the 100 and 206 buses to Kiyomizu-dera start, and where every Day 2 train leaves from. Gion suits someone who wants Kiyomizu-dera at 6:00; Arashiyama is 25 minutes out and better for three nights or more. Kyoto's lodging tax has been banded since 1 March 2026, from ¥200 a person a night.`,
   },
   {
-    q: "How do I get around Kyoto in 2 days?",
-    a: `Trains where they exist, buses only where they do not. This is the opposite of the usual advice and it comes from Kyoto City's own guidance: it names JR for Fushimi Inari (about 9 minutes, all rapids stop at JR Inari) and for Arashiyama (about 11 minutes by Sagano Line Rapid), the Karasuma subway plus City Bus 204 or 205 for Kinkaku-ji, and it explicitly advises against City Bus South No. 5 to Fushimi Inari — it records timing variations of more than 24 minutes — and against the bus to Arashiyama. Where buses are unavoidable, the flat fare is ${BUS_FARE} and the Subway & Bus 1-Day Pass is ${PASS_ADULT} adult and ¥550 child, so roughly five rides break even; it also takes ¥100 off Nijo Castle. Transport figures read ${KYOTO_CITY_CHECKED}, routing advice ${OWN}.`,
-  },
-  {
-    q: "When is Fushimi Inari least crowded?",
-    a: `First light and after dark, and this is the single most useful sentence in any Kyoto itinerary. The shrine charges no admission and the mountain paths are not gated, so there is no opening time to wait for — which means the crowd, not the clock, is the constraint. The Senbon Torii fills from mid-morning and stays full through the afternoon; the same gates at 6:30 are effectively empty, and the hike up Mount Inari sheds most of the remaining visitors within twenty minutes of climbing. Get there on the JR Nara Line rather than the bus: Kyoto City's own guide puts JR Inari about 9 minutes from Kyoto Station with every rapid stopping, and warns off City Bus South No. 5.`,
-  },
-  {
-    q: "Should I book tours in Kyoto in advance?",
-    a: `Only three things in two Kyoto days need booking, and none of them is a temple. The Sagano Romantic Train is a reserved car and seat on a line that is closed from 30 December 2026 to 28 February 2027 — ¥880 adult and ¥440 child one way, or ¥1,500 and ¥750 with a seat from 1 March 2027. A kimono dressing slot is an appointment, and the shop's return deadline (17:30 on the Yumeyakata listing) is what decides which day it goes on. And the Okoshi Bus "Kiyomizu-dera Line", which is the one direct Kyoto Station to Gojo-zaka route, needs advance reservation and prepayment and runs weekdays only, 1 July 2026 to 29 January 2027 as scheduled, at ¥1,500 adult with Kiyomizu-dera admission included. A guided day is the other thing worth buying, and it is bought for a reason specific to Kyoto: it does the four-compass-points routing instead of your legs.`,
-  },
-  {
-    q: "What does a 2 day Kyoto itinerary cost in admissions?",
-    a: `Less than almost any other Japanese city of this size, because two of the six headline stops are free. Day 1 is ${KIYOMIZU_ADULT} for Kiyomizu-dera and ${NIJO_ADULT} for Nijo Castle with the Ninomaru-goten Palace, so ¥1,800 for an adult, and Fushimi Inari charges nothing. Day 2 is the torokko at ¥880 one way if you take it (¥1,500 with a seat from 1 March 2027), Kinkaku-ji's own admission (the temple has a revision notice posted and the amount on it is published as an image, so no figure is quoted here), and nothing for the bamboo grove or Togetsukyo. Add the ${PASS_ADULT} Subway & Bus 1-Day Pass if your day is bus-heavy. Sources and the date each figure was read are in the table above.`,
-  },
-  {
-    q: "Which day should the kimono day be?",
-    a: `Day 1, in Gion or Higashiyama — and the reason is the return deadline rather than the photographs. Kyoto's rental shops hand the outfit back on a clock: the Yumeyakata listing asks for a same-day return by 17:30, with next-day and postal returns available for a fee. That rules out Day 2 in this itinerary, which ends in Arashiyama or north Kyoto with a train in it. Day 1's afternoon is a loop through Higashiyama and Gion that comes back past the same few streets, which is exactly the shape a 17:30 deadline wants. If the kimono day has to be an Arashiyama day, book a shop in Arashiyama rather than one in Gion — our Kyoto kimono rental guide splits the shops by area for that reason.`,
-  },
-  {
-    q: "Can you add Nara or Osaka to a 2 day Kyoto trip?",
-    a: `Not without giving up one of the two days, and that is the honest trade. Nara is about 45 minutes from Kyoto on the JR Nara Line or the Kintetsu limited express, and Osaka Station is approximately 30 minutes on the JR Special Rapid on kyoto.travel's own figure — so both are easy, and both are a whole day once you are there. Dropping Day 2 for Nara costs you Arashiyama and Kinkaku-ji, which is most of what two days in Kyoto is for. With three or four days the arithmetic flips completely and a day trip becomes the best thing you can add. Our seven and ten-day itineraries build Kyoto in as a two-night leg with Nara beside it.`,
-  },
-  {
-    q: "Is Kyoto walkable, or do you need a pass?",
-    a: `Each district is walkable; the gaps between them are the whole problem. Day 1's Kiyomizu-dera to Gion stretch is one continuous walk through Sannenzaka, Ninenzaka and Maruyama Park, and Day 2's bamboo grove to Togetsukyo is about 8 minutes on the city's own figure. What needs transport is the four or five hops between districts — and because Kyoto City itself steers visitors onto trains for three of them, a bus pass is less automatic here than people expect. The ${PASS_ADULT} Subway & Bus 1-Day Pass breaks even at about five ${BUS_FARE} rides and discounts Nijo Castle by ¥100; a day that uses JR for Fushimi Inari and Arashiyama may not reach five bus rides at all. Our Kyoto Subway & Bus Pass guide works the break-even through properly.`,
-  },
-  {
-    q: "Does this itinerary work in the rain, or with children?",
-    a: `Both, with one swap each way. For rain, Day 1 holds up better than Day 2: Nijo Castle's Ninomaru-goten Palace is indoors, Nishiki Market is a covered arcade, and Kiyomizu-dera's veranda and the Sannenzaka lanes are atmospheric wet. What rain takes away is the Fushimi Inari dawn — the mountain paths are steep, stepped and slippery — and the open deck of the Sagano torokko. For children, the lower Fushimi Inari gates are a short, flat, free walk; the torokko is a 25-minute train ride at ¥440 for a child; and the child fare on the Subway & Bus 1-Day Pass is ¥550 against a ${BUS_FARE} flat ride. Nijo Castle is free below elementary school age and ¥300 for elementary pupils.`,
-  },
-  {
-    q: "What is the best order for two days in Kyoto?",
-    a: `South-and-east first, west-and-north second — and not the other way round. Three reasons. Fushimi Inari has to be at dawn, and dawn on your first morning is the one you will actually be awake for after a shinkansen. Kiyomizu-dera opens at 6:00, earlier than any other major temple here, so it absorbs the rest of the early morning that Fushimi Inari does not use. And Day 2's hard edge is Kinkaku-ji's 17:00 close, which a day that starts in Arashiyama can meet comfortably — whereas a Day 2 that starts in Higashiyama and ends in the north-west cannot. The order is the itinerary; the list of sights is the easy part.`,
+    q: "Does a 2-day Kyoto itinerary change in winter?",
+    a: `Three things change from December to February. Sunset in Kyoto is 16:45–16:55 through December on the National Astronomical Observatory's table, so Gion is dark by about 17:00 and Kinkaku-ji's 17:00 close comes after sunset. Sunrise is about 7:00, so a 7:00 start at Fushimi Inari is first light, not after it. And the Sagano Romantic Train does not run from 30 December 2026 to 28 February 2027, Nijo Castle is closed 29–31 December, and the Ninomaru-goten Palace is closed on Tuesdays in December and January and on 26–28 December and 1–3 January. Checked 2 December 2026.`,
   },
 ];
 
-const TITLE = "Kyoto 2 Day Itinerary (2026): Day by Day, and Bookings";
+const TITLE = "Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay";
 const DESCRIPTION =
-  "A Kyoto 2 day itinerary routed by the city's own travel times: Fushimi Inari at dawn and Kiyomizu-dera ¥500 on Day 1, Arashiyama and Kinkaku-ji on Day 2.";
+  "Kyoto 2 day itinerary with times for each stop: Day 1 Kiyomizu-dera, Yasaka and Gion; Day 2 Fushimi Inari at 7:00, Arashiyama. ¥1,700 fares, where to stay.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/kyoto-2-day-itinerary") },
@@ -542,14 +552,14 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kyoto 2 Day Itinerary (2026): <br />Day by Day, and What to Book
+            2 Days in Kyoto: <br />A Kyoto 2-Day Itinerary With Times for Each Stop
           </h1>
           <p className={styles.heroSubtitle}>
-            Four famous sights on four sides of one city. Almost nothing needs a ticket — which means the
-            order, and one early morning, are the whole plan.
+            Higashiyama on Day 1, Fushimi Inari and Arashiyama on Day 2 — every stop with a time, the ride,
+            the official fare and whether it needs booking.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official prices & hours, dated", "A table for each day", "Routed on the city's own times"].map((t) => (
+            {[`Updated ${updated.label}`, "Official fares & hours, dated", "A timed table for each day", "Winter sunset times"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -577,15 +587,15 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Day 1</p>
-                <p className={styles.verdictStatValue}>Fushimi Inari, Kiyomizu-dera, Nijo, Gion</p>
+                <p className={styles.verdictStatValue}>Kiyomizu-dera 8:00, Yasaka, Nijo, Gion</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Day 2</p>
-                <p className={styles.verdictStatValue}>Arashiyama, the torokko, Kinkaku-ji</p>
+                <p className={styles.verdictStatValue}>Fushimi Inari 7:00, then Arashiyama</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Day 1 admissions</p>
-                <p className={styles.verdictStatValue}>¥1,800 adult; Fushimi Inari free</p>
+                <p className={styles.verdictStatLabel}>Transport, 2 days</p>
+                <p className={styles.verdictStatValue}>About ¥1,700 adult, under 2 hours riding</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Must book ahead</p>
@@ -594,19 +604,17 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             </div>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              A workable <strong>Kyoto 2 day itinerary</strong> gives each day one half of the compass.{" "}
-              <strong>Day 1</strong> runs south then east: <strong>Fushimi Inari Taisha before 7:00</strong>{" "}
-              (free, ungated, and about <strong>9 minutes</strong> from Kyoto Station on the JR Nara Line),
-              then <strong>Kiyomizu-dera</strong> — open from <strong>6:00</strong>, <strong>{KIYOMIZU_ADULT}</strong>{" "}
-              for an adult — and the Sannenzaka lanes, lunch at Nishiki Market,{" "}
-              <strong>Nijo Castle</strong> ({NIJO_ADULT} with the Ninomaru-goten Palace, last entry 16:00), and
-              Gion in the evening. <strong>Day 2</strong> runs west then north: the{" "}
-              <strong>Arashiyama bamboo grove</strong> at opening (<strong>11 minutes</strong> by JR Sagano
-              Line Rapid), Togetsukyo, the <strong>Sagano Romantic Train</strong> at ¥880 one way (closed 30 December 2026 to 28 February 2027), then{" "}
-              <strong>Kinkaku-ji</strong>, which closes at <strong>17:00</strong> and is the hard edge of the
-              day. Kyoto City&apos;s own travel times from Kyoto Station are 10, 35, 25 and 40 minutes to
-              those four sights — which is why the order, not the list, is the plan. Exactly one thing needs
-              booking: the torokko seat. Figures read off the official sites on {OWN}.
+              This <strong>Kyoto 2 day itinerary</strong> spends <strong>Day 1 in Higashiyama</strong> —
+              Kiyomizu-dera at <strong>8:00</strong>, the Sannenzaka lanes, Yasaka Shrine and Gion, with Nijo
+              Castle in the afternoon — and <strong>Day 2 at Fushimi Inari at 7:00, then Arashiyama</strong>.
+              Public transport for both days comes to <strong>{TWO_DAY_FARES}</strong> per adult on official
+              fares — <strong>{DAY1_FARES}</strong> of city bus and subway on Day 1 and <strong>{DAY2_FARES}</strong>{" "}
+              of JR on Day 2 — and <strong>under 2 hours</strong> of riding in total. The only booking is the
+              Sagano Romantic Train seat, which does not run from 30 December 2026 to 28 February 2027.
+            </p>
+            <p className={styles.verdictText}>
+              Admissions on Day 1 are {KIYOMIZU_ADULT} for Kiyomizu-dera and {NIJO_ADULT} for Nijo Castle with the
+              palace; Fushimi Inari, the bamboo grove and Togetsukyo are free. Fares and hours checked 2 December 2026.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={kyotoHighlightBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -626,64 +634,59 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>Overview</span>
           <h2 className={styles.sectionTitle}>How Should You Split Two Days in Kyoto?</h2>
           <p className={styles.bodyText}>
-            Into a south-and-east day and a west-and-north day. Kyoto&apos;s famous sights are not clustered
-            the way Osaka&apos;s are — they sit on four different compass points, and the Kyoto City Tourism
-            Association&apos;s own travel times from Kyoto Station say so plainly:{" "}
-            <strong>Fushimi Inari 10 minutes</strong> to the south, <strong>Higashiyama 35</strong> for
-            Kiyomizu-dera in the east, <strong>Saga/Arashiyama 25</strong> in the west and{" "}
-            <strong>Kinkaku-ji 40</strong> in the north-west. Any plan that mixes them crosses the city four
-            times; a plan that pairs neighbours crosses it twice.
+            Higashiyama and central Kyoto on Day 1, Fushimi Inari and Arashiyama on Day 2. The Kyoto City
+            Tourism Association&apos;s own travel times from Kyoto Station put{" "}
+            <strong>Fushimi Inari 10 minutes</strong> to the south, <strong>Saga/Arashiyama 25</strong> to the
+            west, <strong>Higashiyama 35</strong> to the east and <strong>Kinkaku-ji 40</strong> to the
+            north-west. Fushimi Inari and Arashiyama are both on JR lines out of the same station, so they pair
+            into one morning; Kiyomizu-dera, Yasaka Shrine and Gion are one continuous walk, so they make the
+            other day.
           </p>
           <p className={styles.bodyText}>
-            This guide is about that order and the few bookings inside it, which is what separates it from the
-            other Kyoto pages here. Our{" "}
-            <Link href="/guides/attractions/things-to-do-kyoto">things to do in Kyoto guide</Link> is the
-            city-wide list of what exists, our{" "}
-            <Link href="/guides/attractions/where-to-stay-in-kyoto">where to stay in Kyoto guide</Link>{" "}
-            compares the areas on the lines under them, and our{" "}
-            <Link href="/guides/transport/kyoto-transportation">Kyoto transportation guide</Link> explains the
-            buses and the two subway lines. With only one day — or a day trip from Osaka — use the{" "}
-            <Link href="/guides/attractions/kyoto-1-day-itinerary">Kyoto 1 day itinerary</Link> instead. Here, each day carries its own table — time of day, where, how
-            long to allow, how you get there, and whether it needs booking — with the Klook listings for that
-            day&apos;s bookings directly underneath it.
+            The two early starts are the plan. <strong>Kiyomizu-dera opens at 6:00</strong> and{" "}
+            <strong>Fushimi Inari&apos;s gate paths are free and open before the shrine office</strong>, and both
+            are crowded from mid-morning. Putting them first on separate days gets both done before 10:00 without
+            a 6:00 start on either day.
           </p>
           <p className={styles.bodyText}>
-            One thing decides the quality of the whole itinerary, so settle it first:{" "}
-            <strong>are you willing to be at Fushimi Inari before 7:00?</strong> It is the only stop in two
-            days where the hour, not the ticket, is the scarce resource — the gate paths are free and
-            ungated, and they are full from mid-morning until dark. If the answer is no, put Fushimi Inari
-            after sunset instead and accept that you will not photograph the gates in daylight without
-            company.
+            This page is the two-day, one-or-two-night plan, timed by the stop. With one day — or a day trip from
+            Osaka — use the <Link href="/guides/attractions/kyoto-1-day-itinerary">Kyoto 1-day itinerary</Link>;
+            with three nights and a day trip to Nara or Uji, the{" "}
+            <Link href="/guides/attractions/kyoto-3-day-itinerary">3-day Kyoto itinerary</Link>; and for both
+            cities from one hotel, the{" "}
+            <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary">Osaka and Kyoto 3-day itinerary</Link>.
+            The <Link href="/guides/attractions/things-to-do-kyoto">things to do in Kyoto guide</Link> is the
+            city-wide list, and the <Link href="/guides/transport/kyoto-transportation">Kyoto transportation
+            guide</Link> covers every bus and line by sight.
           </p>
         </section>
 
         {/* Day 1 */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Day 1</span>
-          <h2 className={styles.sectionTitle}>Day 1 — Fushimi Inari, Kiyomizu-dera, Nijo Castle and Gion</h2>
+          <h2 className={styles.sectionTitle}>What Do You Do on Day 1? Kiyomizu-dera, Yasaka Shrine, Nijo Castle and Gion</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            South at dawn, then a long arc north-east and back west. Day 1 goes first because it contains both
-            of Kyoto&apos;s early-morning opportunities and neither of its reserved seats: Fushimi Inari has
-            no gate to open and Kiyomizu-dera opens at <strong>6:00</strong>, earlier than any other major
-            temple in the city. Get both before 10:00 and the rest of the day is unhurried.
+            Leave Kyoto Station at 7:30 on the 100 or 206 bus, reach Kiyomizu-dera by 8:00 and walk downhill
+            through Higashiyama to Gion by late morning. Day 1 costs {DAY1_FARES} in fares and about an hour of
+            riding; the hard edge is Nijo Castle&apos;s 16:00 last entry.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Time of day", "Where", "Time to allow", "Getting there", "Booking needed?"].map((h) => (
+                    {["Time", "Where", "Getting there (adult fare)", "Time to allow", "Booking needed?"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {day1.map((row) => (
-                    <tr key={row.place}>
+                  {day1.map((row, i) => (
+                    <tr key={row.time} style={i === 0 ? { fontWeight: 600 } : undefined}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.time}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.place}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.allow}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.getting}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.allow}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.booking}</td>
                     </tr>
                   ))}
@@ -691,31 +694,36 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-02. Bus fare:{" "}
+            <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/ja/fare/fare_bus.html" target="_blank" rel="noopener noreferrer">Kyoto City Bus fares</a>;
+            subway zones:{" "}
+            <a href="https://www.city.kyoto.lg.jp/kotsu/page/0000240757.html" target="_blank" rel="noopener noreferrer">Kyoto City Subway fares</a>;
+            hours:{" "}
+            <a href="https://www.kiyomizudera.or.jp/news/open-hour.php" target="_blank" rel="noopener noreferrer">Kiyomizu-dera</a> and{" "}
+            <a href="https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/" target="_blank" rel="noopener noreferrer">Nijo Castle</a>.
+            Ride times: JR West&apos;s Kyoto City Travel Map. &ldquo;Time to allow&rdquo; is a planning allowance.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>What to book for Day 1.</strong> Almost nothing, and that is the point — but three things
-            are worth holding. A <strong>kimono dressing slot</strong>, if you want one, because Day 1&apos;s
-            Higashiyama-and-Gion loop is the only day in this itinerary that comes back past the same streets
-            before the shop&apos;s return deadline. The <strong>Gion evening</strong>, if you would rather be
-            walked through it: the private lanes around Hanamikoji now carry photography restrictions, and a
-            guide is the cheapest way to not be the reason for them. And the{" "}
-            <strong>Fushimi Inari walk</strong>, if a 6:30 start is more likely to happen with someone
-            expecting you. Our{" "}
-            comparison of{" "}
-            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link>{" "}
-            puts eight shops side by side — base plans from ¥2,980 before tax, hair sets, English and the
-            17:30 return — with the six that have a Kyoto Station store. A tea room fits the same Day 1 loop: the{" "}
+            <strong>What to book for Day 1.</strong> Nothing is required, but two things are worth holding. A{" "}
+            <strong>kimono dressing slot</strong> suits Day 1, because the Higashiyama-and-Gion loop comes back
+            past the same streets before a shop&apos;s same-day return deadline. And the{" "}
+            <strong>Gion evening</strong>, if you would rather be walked through it: the private lanes around
+            Hanamikoji carry photography restrictions, and a guide keeps you on the right side of them. The{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> comparison puts
+            eight shops side by side — base plans from ¥2,980 before tax and the 17:30 return — and the{" "}
             <Link href="/guides/attractions/kyoto-tea-ceremony">Kyoto tea ceremony guide</Link> lists the
-            Higashiyama and Gion rooms with their official prices and session lengths.
+            Higashiyama and Gion rooms with their official prices.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={kyotoFushimiInariWalkingTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Fushimi Inari walking tour →
-            </KlookLink>
             <KlookLink href={kyotoGionNightWalkingTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Gion night walk →
+              Guided Gion night walk →
             </KlookLink>
             <KlookLink href={kyotoKimonoAiwafukuKiyomizu.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Kiyomizu kimono rental →
+              Kimono rental by Kiyomizu-dera →
+            </KlookLink>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JR West Kansai Area Pass →
             </KlookLink>
           </div>
         </section>
@@ -723,30 +731,29 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
         {/* Day 2 */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Day 2</span>
-          <h2 className={styles.sectionTitle}>Day 2 — Arashiyama, the Sagano Train and Kinkaku-ji</h2>
+          <h2 className={styles.sectionTitle}>What Do You Do on Day 2? Fushimi Inari at 7:00, Then Arashiyama</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            West at opening, north-west by mid-afternoon. Day 2 has a hard edge that Day 1 does not:{" "}
-            <strong>Kinkaku-ji closes at 17:00</strong>, and it is 40 minutes from Kyoto Station on the
-            city&apos;s own figure. Everything before it is therefore paced backwards from that — which is
-            also why the bamboo grove has to be the first thing you do rather than the thing you fit in.
+            Take the 6:50 JR Nara Line to Inari, walk the Senbon Torii at first light, and be in the Arashiyama
+            bamboo grove by 9:30. Day 2 is all JR from Kyoto Station — {DAY2_FARES} for four rides and about 40
+            minutes on trains — with the afternoon for the Sagano Romantic Train or Kinkaku-ji (closes 17:00).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Time of day", "Where", "Time to allow", "Getting there", "Booking needed?"].map((h) => (
+                    {["Time", "Where", "Getting there (adult fare)", "Time to allow", "Booking needed?"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {day2.map((row) => (
-                    <tr key={row.place}>
+                  {day2.map((row, i) => (
+                    <tr key={row.time} style={i === 0 ? { fontWeight: 600 } : undefined}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.time}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.place}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.allow}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.getting}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.allow}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.booking}</td>
                     </tr>
                   ))}
@@ -754,15 +761,23 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-02. JR fares:{" "}
+            <a href="https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf" target="_blank" rel="noopener noreferrer">JR West fare revision (km bands)</a>{" "}
+            and{" "}
+            <a href="https://www.city.kyoto.lg.jp/kotsu/cmsfiles/contents/0000240/240762/jrkyoto202304.pdf" target="_blank" rel="noopener noreferrer">Kyoto City&apos;s JR connecting-fare table</a>;
+            Kinkaku-ji hours:{" "}
+            <a href="https://www.shokoku-ji.jp/en/kinkakuji/" target="_blank" rel="noopener noreferrer">shokoku-ji.jp</a>;
+            torokko fare and season: our Sagano guide, {SAGANO_CHECKED}. &ldquo;Time to allow&rdquo; is a planning allowance.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>What to book for Day 2.</strong> The <strong>Sagano Romantic Train</strong>, and only
-            that. It is a reserved car and seat at ¥880 adult and ¥440 child one way (¥1,500 and ¥750 with a seat
-            from 1 March 2027), on a line that is closed from 30 December 2026 to 28 February 2027 — so it is both the one scarce thing in two Kyoto days and the one thing a wet
-            morning cannot be rearranged around. If you want the classic pairing, the torokko one way and the
-            Hozugawa river boat back down to Arashiyama is sold as a single guaranteed-departure day. Kinkaku-ji,
-            the grove and Togetsukyo need nothing at all. Details in our{" "}
-            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train guide</Link>,
-            which covers the season, the 2027 changes and what to do when the train is not running.
+            <strong>What to book for Day 2.</strong> The <strong>Sagano Romantic Train</strong>, and only that.
+            It is a reserved car and seat at ¥880 adult and ¥440 child one way (¥1,500 and ¥750 with a seat from
+            1 March 2027), and it does not run from 30 December 2026 to 28 February 2027. The torokko one way
+            with the Hozugawa river boat back is sold as a single guaranteed-departure day. If the Fushimi Inari
+            start is more likely to happen with a guide waiting, a morning walking tour does the same route. Details
+            in the <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train guide</Link>{" "}
+            and the <Link href="/guides/attractions/fushimi-inari-tour">Fushimi Inari tour guide</Link>.
           </p>
           <p className={styles.bodyText}>
             If the Day 2 evening ends back at Kyoto Station, teamLab Biovortex Kyoto is seven minutes&apos; walk
@@ -771,30 +786,34 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/teamlab-kyoto-tickets">teamLab Biovortex Kyoto tickets</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={kyotoFushimiInariWalkingTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Guided Fushimi Inari walk →
+            </KlookLink>
             <KlookLink href={saganoHozugawaGuaranteedTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Sagano train &amp; river boat day →
             </KlookLink>
-            <KlookLink href={saganoRomanticTrainTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Torokko ticket only →
-            </KlookLink>
             <KlookLink href={kyotoKimonoOokiniArashiyama.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Arashiyama kimono rental →
+              Kimono rental in Arashiyama →
+            </KlookLink>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JR West Kansai Area Pass →
             </KlookLink>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            The &ldquo;time to allow&rdquo; column in both tables is our own planning allowance, not an
-            operator figure. Opening hours and admissions are in the dated table below, each against the
-            operator&apos;s own site.
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
+            The torokko ticket alone is also on Klook:{" "}
+            <KlookLink href={saganoRomanticTrainTicket.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Sagano Romantic Train ticket →
+            </KlookLink>
           </p>
         </section>
 
         {/* Prices and hours */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Prices &amp; hours</span>
-          <h2 className={styles.sectionTitle}>What Does a Kyoto 2 Day Itinerary Cost in Tickets?</h2>
+          <h2 className={styles.sectionTitle}>What Does a Kyoto 2 Day Itinerary Cost?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ¥1,800 of admissions on Day 1 for one adult, and two of the six headline stops charge nothing at
-            all. That is the real difference between Kyoto and the other two big cities on this site: the
+            About ¥3,500 for one adult before food and the hotel: ¥1,800 of admissions on Day 1 and{" "}
+            {TWO_DAY_FARES} of transport over both days, with Fushimi Inari, the bamboo grove and Togetsukyo free. That is the real difference between Kyoto and the other two big cities on this site: the
             money goes on transport rather than on gates. Every figure below is the operator&apos;s own
             published price, with the site it came from and the date it was read.
           </p>
@@ -825,10 +844,11 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Subject to change — confirm at the gate. The Kiyomizu-dera, Nijo Castle, Kinkaku-ji, Ginkaku-ji
-            and bus rows were read off kiyomizudera.or.jp, nijo-jocastle.city.kyoto.lg.jp, shokoku-ji.jp and
-            kyoto.travel on {OWN}; the city-bus fare, the two day passes and the torokko fare carry the dates
-            from our own Kyoto guides. The same temple and pass figures appear with the same dates in the{" "}
+            Last checked: 2026-12-02 for the fares, Kiyomizu-dera&apos;s hours, Nijo Castle and Kinkaku-ji (
+            <a href="https://nijo-jocastle.city.kyoto.lg.jp/admission/fee/" target="_blank" rel="noopener noreferrer">nijo-jocastle.city.kyoto.lg.jp</a>,{" "}
+            <a href="https://www.kiyomizudera.or.jp/news/open-hour.php" target="_blank" rel="noopener noreferrer">kiyomizudera.or.jp</a>,{" "}
+            <a href="https://www.shokoku-ji.jp/en/kinkakuji/" target="_blank" rel="noopener noreferrer">shokoku-ji.jp</a>); other rows
+            carry the date shown in the last column. Subject to change — confirm at the gate. The same temple and pass figures appear with the same dates in the{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
               Japan attraction ticket prices table
             </Link>{" "}
@@ -887,11 +907,12 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>Getting around</span>
           <h2 className={styles.sectionTitle}>How Do You Get Around Kyoto in 2 Days?</h2>
           <p className={styles.bodyText}>
-            On trains where they exist, and on buses only where they do not. This runs against the usual
-            advice, and it comes from Kyoto City&apos;s own guidance rather than from us. Its access pages
-            name <strong>JR for Fushimi Inari</strong> — the Nara Line, about 9 minutes to JR Inari, with
-            every Miyakoji Rapid, Regional Rapid and local train stopping — and{" "}
-            <strong>JR for Arashiyama</strong>, about 11 minutes by Sagano Line Rapid to Saga-Arashiyama. For
+            By bus and subway on Day 1 and by JR on Day 2 — bus versus train is decided by the district, not
+            by preference. Kyoto City&apos;s own access pages name <strong>JR for Fushimi Inari</strong> — the
+            Nara Line to JR Inari ({JR_INARI}), with every Miyakoji Rapid, Regional Rapid and local train
+            stopping — and <strong>JR for Arashiyama</strong>, about 11 minutes by Sagano Line Rapid to
+            Saga-Arashiyama ({JR_SAGA}). Higashiyama has no station at Kiyomizu-dera, so Day 1 starts on the
+            100 or 206 bus ({BUS_FARE}) and uses the Tozai subway line for Nijo Castle. For
             Kinkaku-ji it names the <strong>Karasuma subway to Kitaoji</strong>, about 15 minutes, then City
             Bus 204 or 205, and calls that the less-crowded route.
           </p>
@@ -910,10 +931,10 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             <strong>Subway &amp; Bus 1-Day Pass is {PASS_ADULT}</strong> for an adult and ¥550 for a child,
             with a Subway 1-Day Pass at ¥800 and ¥400, against a flat city-bus fare of{" "}
             <strong>{BUS_FARE}</strong> — so roughly five rides break even, and the pass also takes ¥100 off
-            Nijo Castle admission. But a day that uses JR for Fushimi Inari and JR for Arashiyama may never
-            reach five bus rides, and neither pass covers JR or the Keifuku Randen, which is a flat ¥220 adult
-            and ¥110 child for the whole line. Pass and fare figures read {KYOTO_CITY_CHECKED}; routing advice
-            read {OWN}. Our{" "}
+            Nijo Castle admission. Day 1&apos;s four rides come to {DAY1_FARES}, so the pass only nearly pays
+            there, and Day 2 uses no city buses at all: neither pass covers JR or the Keifuku Randen, which is
+            a flat ¥250 for an adult. Pass figures read {KYOTO_CITY_CHECKED}; fares re-checked 2 December 2026;
+            routing advice read {OWN}. Our{" "}
             <Link href="/guides/transport/kyoto-subway-bus-pass">Kyoto subway and bus pass</Link> guide{" "}
             works the break-even through ride by ride.
           </p>
@@ -922,12 +943,12 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
         {/* Where to stay */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Where to stay</span>
-          <h2 className={styles.sectionTitle}>Where Should You Stay in Kyoto for 2 Days?</h2>
+          <h2 className={styles.sectionTitle}>Where to Stay for 2 Days in Kyoto?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            On two days the base is a time question, not a comfort one: every crossing you make with luggage
-            comes out of the sightseeing, and Kyoto makes you cross more than Osaka or Tokyo would. These are
-            the four areas this itinerary actually touches, with what is at the door and what each one costs
-            you.
+            Stay by Kyoto Station for one or two nights: the Day 1 bus to Kiyomizu-dera and every Day 2 train
+            leave from it. Pick Karasuma Oike or Shijo instead if you want to walk home from Gion and Pontocho.
+            The four areas this itinerary touches are below; the full comparison, with the lodging-tax bands,
+            is in the <Link href="/guides/attractions/where-to-stay-in-kyoto">where to stay in Kyoto</Link> guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -971,6 +992,58 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
           intro="Which rooms are left and at what price is a per-date question, so each area links into Klook's own hotel search for it. On two days the thing to compare is not the nightly rate but how many city crossings the location saves you — which is what the why line on each one is about."
           areas={kyotoTwoDayStayAreas}
         />
+
+        {/* Winter */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Winter</span>
+          <h2 className={styles.sectionTitle}>Kyoto 2 Days in Winter: What Changes From December to February?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Sunset in Kyoto is as early as <strong>16:45</strong> in early December and sunrise as late as{" "}
+            <strong>7:05</strong> in January, so the 7:00 Fushimi Inari start is first light and the Gion
+            evening begins in the dark. The Sagano Romantic Train does not run from 30 December 2026 to
+            28 February 2027, so a winter Day 2 afternoon is Kinkaku-ji instead.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Date", "Sunrise", "Sunset", "What it changes in this itinerary"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {winterRows.map((row, i) => (
+                    <tr key={row.date} style={i === 0 ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.date}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.sunrise}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.sunset}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-02. Sunrise and sunset for Kyoto:{" "}
+            <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s2712.html" target="_blank" rel="noopener noreferrer">National Astronomical Observatory of Japan</a>;
+            closures:{" "}
+            <a href="https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/" target="_blank" rel="noopener noreferrer">Nijo Castle</a>;
+            torokko season: our Sagano guide, {SAGANO_CHECKED}; Okoshi Bus: kyoto.travel, {OWN}.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Three winter adjustments follow from that table. Swap the torokko for <strong>Kinkaku-ji</strong>{" "}
+            (9:00–17:00) on a Day 2 between 30 December and 28 February. Avoid putting Day 1 on{" "}
+            <strong>29–31 December</strong>, when Nijo Castle is closed, or on a <strong>Tuesday in December
+            or January</strong>, when the Ninomaru-goten Palace is closed (it is also closed 26–28 December and
+            1–3 January). And plan the Gion evening as a night walk: on a December Day 1 the lanes are dark from
+            about 17:00, which is when a guided walk starts to earn its fee. The{" "}
+            <Link href="/guides/attractions/japan-new-year-itinerary">New Year in Japan itinerary</Link> covers
+            the 31 December–3 January opening hours.
+          </p>
+        </section>
 
         {/* Getting to Kyoto */}
         <section className={styles.comparisonSection}>
@@ -1028,8 +1101,8 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             <KlookLink href={shinkansenTokyoKyoto.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Tokyo → Kyoto shinkansen →
             </KlookLink>
-            <KlookLink href={jrKansaiAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              JR-West Kansai Rail Pass →
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JR West Kansai Area Pass →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>

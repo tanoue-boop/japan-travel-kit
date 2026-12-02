@@ -791,7 +791,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             This page is about that split and the two bookings inside it, which is what separates it from the
             other itineraries here. Our{" "}
             <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link> and{" "}
-            <Link href="/guides/attractions/kyoto-2-day-itinerary">Kyoto 2 day itinerary</Link> each route one
+            <Link href="/guides/attractions/kyoto-2-day-itinerary">2-day Kyoto itinerary</Link> each route one
             city on the assumption you have two days for it; our{" "}
             <Link href="/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary">7-day Tokyo, Kyoto and Osaka
             itinerary</Link> is a week with a shinkansen in it. Here, each day carries its own table — part
@@ -920,7 +920,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             the <strong>Kyoto Subway &amp; Bus 1-Day Pass</strong> at {KYOTO_PASS_ADULT} if the day turns out
             bus-heavy — against a flat {KYOTO_BUS_FARE} fare, about five rides break even, and it takes ¥100
             off Nijo Castle. Note that the pass covers no JR, and Fushimi Inari is JR. Our{" "}
-            <Link href="/guides/attractions/kyoto-2-day-itinerary">Kyoto 2 day itinerary</Link> has the full
+            <Link href="/guides/attractions/kyoto-2-day-itinerary">2-day Kyoto itinerary</Link> has the full
             version of this day plus a second one, and our{" "}
             <Link href="/guides/transport/kyoto-transportation">getting around Kyoto guide</Link> covers the
             buses and the two subway lines.
@@ -1444,7 +1444,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kyoto 2 Day Itinerary (2026): Day by Day, and Bookings</p>
+                <p className={styles.relatedTitle}>Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

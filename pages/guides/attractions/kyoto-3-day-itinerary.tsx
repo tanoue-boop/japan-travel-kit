@@ -274,7 +274,7 @@ const relatedGuides = [
   { href: "/guides/attractions/kyoto-maiko-dinner", title: "Kyoto Maiko Dinner (2026): Types, Gion Rules & Booking" },
   { href: "/guides/attractions/kyoto-cooking-class", title: "Kyoto Cooking Class (2026): Sushi, Ramen, Wagashi Compared" },
   { href: "/guides/attractions/arashiyama-bamboo-forest-tour", title: "Arashiyama Bamboo Forest Tour (2026): Best Time, Tours and Routes From Kyoto" },
-  { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
+  { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay" },
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },
   { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate Day Trip from Kyoto 2026: Tour vs Train & Ine" },
   { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip (2026): From Osaka or Kyoto, and What Todai-ji Costs" },
@@ -442,7 +442,7 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             Yes. Three days is enough for the main sights on each side of the city and one day trip, without
             moving hotels. This guide is for <strong>three nights in Kyoto only</strong>. If you have less time,
-            our <Link href="/guides/attractions/kyoto-2-day-itinerary">Kyoto 2 day itinerary</Link> covers the
+            our <Link href="/guides/attractions/kyoto-2-day-itinerary">2-day Kyoto itinerary</Link> covers the
             city without a day trip, and with a single day our{" "}
             <Link href="/guides/attractions/kyoto-1-day-itinerary">one day in Kyoto</Link> plan gives three timed
             routes. If you are splitting the time between two cities, our{" "}
