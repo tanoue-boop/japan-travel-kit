@@ -120,6 +120,9 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
                 The All Area Pass is the sum of the regional passes. If one of the rows below already contains your
                 whole route, that pass is cheaper. The ¥3,000 step up from the Sanyo-San&apos;in pass buys the
                 Hokuriku side; the ¥7,000 step up from the Kansai-Hokuriku pass buys everything west of Okayama.
+                Only Kansai and Hiroshima, no Hakata or Kanazawa? The five-day{" "}
+                <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>JR Kansai-Hiroshima Area Pass</Link>{" "}
+                is ¥17,000 — ¥9,000 less than this pass.
               </p>
             </>
           ),
@@ -130,6 +133,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
               ["Sanyo-San'in Area Pass", "¥23,000", "7", "Hakata, Hiroshima, Okayama, Tottori, Matsue, Kansai — no Hokuriku"],
               ["Kansai-Hokuriku Area Pass", "¥19,000", "7", "Kansai, Fukui, Kanazawa, Toyama, Okayama — no Hiroshima"],
               ["Kansai-San'in Area Pass", "¥18,000", "7", "Kansai, Okayama, Tottori, Matsue, Hagi"],
+              ["Kansai-Hiroshima Area Pass", "¥17,000", "5", "Kansai, Okayama, Hiroshima, Miyajima ferry — no Hakata"],
               ["Kansai WIDE Area Pass", "¥12,000", "5", "Kansai, Okayama, Takamatsu, Kinosaki Onsen, Tottori, Shirahama"],
             ],
             note: <>Each pass&apos;s own JR West page, checked {CHECKED}.</>,

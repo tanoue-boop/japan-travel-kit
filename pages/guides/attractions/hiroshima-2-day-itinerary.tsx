@@ -762,7 +762,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             and{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima shinkansen guide</Link>{" "}
             have the full fare tables, and the{" "}
-            <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai Hiroshima Area Pass</Link>{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass">JR Kansai-Hiroshima Area Pass</Link>{" "}
             page works out when the pass pays. On a shorter trip, Route A of our{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> does Hiroshima
             and Miyajima as one day out of Osaka on that pass.

@@ -931,9 +931,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <strong>Kyoto</strong>. Shin-Osaka to Kyoto by bullet train is a separate ticket even on a day the
             pass is valid; if a shinkansen leg to Hiroshima is in the plan, the{" "}
             <Link href="/guides/transport/kansai-hiroshima-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Kansai Hiroshima Area Pass
+              JR Kansai-Hiroshima Area Pass
             </Link>{" "}
-            is the one that includes it — the line between the two passes is Hiroshima.
+            (¥17,000, 5 days) is the one that includes it — the line between the two passes is Hiroshima.
           </p>
           <p className={styles.bodyText}>
             The two reserved seats are what you want on the day you are carrying cases. JR West states they are

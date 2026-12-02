@@ -486,7 +486,7 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             a Kansai week. What the five-day pass covers, and the break-even against singles and the HARUKA,
             is on our{" "}
             <Link href="/guides/transport/kansai-hiroshima-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Kansai Hiroshima Area Pass
+              Kansai-Hiroshima Area Pass
             </Link>{" "}
             page. If the trip does carry on to Hakata, the{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={{ color: "var(--red)", fontWeight: 600 }}>
@@ -598,7 +598,11 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
           <h2 className={styles.sectionTitle}>Which Pass Is Worth It for Osaka to Hiroshima?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The regional one, and the arithmetic is unusually clean. A return on singles is about ¥21,500;
-            the five-day Kansai-Hiroshima Area Pass is {KANSAI_HIROSHIMA}, which is less — and it throws in
+            the five-day{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR Kansai-Hiroshima Area Pass
+            </Link>{" "}
+            is {KANSAI_HIROSHIMA}, which is less — and it throws in
             the Kansai local network, the airport HARUKA and the JR ferry to Miyajima on top. The
             nationwide pass is the one that does not make sense here.
           </p>
