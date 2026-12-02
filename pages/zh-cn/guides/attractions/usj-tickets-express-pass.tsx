@@ -77,8 +77,9 @@ const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
 const VARIANT_PRICE = "随入园日期而变——结账时显示";
 
 const ticketRows = [
-  { ticket: "一日 Studio Pass", what: "可入园一天；普通项目需正常排队", price: "按日期定价——当天价格在结账时显示" },
-  { ticket: "两日 Studio Pass", what: "可连续两天入园，平均每天的票价通常更低", price: "按日期定价——当天价格在结账时显示" },
+  { ticket: "一日 Studio Pass", what: "可入园一天；普通项目需正常排队", price: "成人 ¥8,400–¥11,900／儿童（4–11岁）¥5,500–¥7,400／长者（65岁以上）¥7,600–¥10,700，按日期" },
+  { ticket: "1.5 日 Studio Pass", what: "第一天 15:00 起入园，第二天全天——适合抵达当天", price: "成人 ¥13,600–¥18,200／儿童 ¥8,900–¥11,300，按日期" },
+  { ticket: "两日 Studio Pass", what: "可连续两天入园，平均每天的票价通常更低", price: "成人 ¥16,000–¥21,400／儿童 ¥10,500–¥13,300，按日期" },
   { ticket: "快速通行证（加购）", what: "可以在指定的几个游乐项目使用更短的快速通道。不是入园票——还需要 Studio Pass 或年卡", price: "按日期定价，采用 USJ 自 2018 年起为快速通行证引入的制度" },
 ];
 
@@ -271,7 +272,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "USJ 快速通关和 fast pass 是一回事吗？",
-    a: `是的，两者指的是同一种通行证。日本环球影城付费缩短排队的票叫 Universal Express Pass（快速通行证），很多游客搜索时用的是“USJ fast pass”这个说法；USJ 官方的门票页面没有另外列出名为 Fast Pass 的商品。它主要分为快速通行证 4 和快速通行证 7，只限一个日期使用，同一天还需要 Studio Pass。于${CHECKED_USJ}在 usj.co.jp 查阅。`,
+    a: `是的，两者指的是同一种通行证。日本环球影城付费缩短排队的票叫 Universal Express Pass（快速通行证），很多游客搜索时用的是“USJ fast pass”这个说法；USJ 官方的门票页面没有另外列出名为 Fast Pass 的商品。它分为快速通行证 4、5、7、8 和 Premium 共 5 种，只限一个日期使用，同一天还需要 Studio Pass。于${CHECKED_USJ}在 usj.co.jp 查阅。`,
   },
   {
     q: "USJ 门票一定要提前买吗？",
@@ -528,8 +529,9 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>环球影城快速通关（Universal Express Pass，即“fast pass”）2026 年主要分为快速通行证 4（4 个项目）和快速通行证 7（7 个项目），没有固定价格，价格按入园日期浮动、在结账时显示。</strong>
-            每张仅限指定日期使用，约在入园日前 2 个月开售、每天限量、经常提前售罄，而且不是入园票——同一天还需要 Studio Pass。
+            <strong>环球影城快速通关（Universal Express Pass，即“fast pass”）共 5 种：快速通行证 4（¥6,800 起）、5（¥12,200 起）、7（¥14,100 起）、8（¥15,500 起）和 Premium（¥27,600 起），价格按入园日期和库存浮动。</strong>
+            入园票 Studio Pass 有 3 种：一日（成人 ¥8,400–¥11,900）、1.5 日（¥13,600–¥18,200）、两日（¥16,000–¥21,400），这是 USJ 官方价格日历 2026年12月2日至2027年1月31日入园的范围，最贵是 2026年12月4–5、11–12、25–30日，最便宜是 2027年1月7日（于2026年12月2日查阅）。
+            每张快速通行证仅限指定日期使用，约在入园日前 2 个月开售、每天限量、经常提前售罄，而且不是入园票——同一天还需要 Studio Pass。
             周末、日本法定节假日或寒假期间入园就买快速通行证，人少的工作日通常只买 Studio Pass 就够了（于{CHECKED_USJ}及{CHECKED_TODAY}在 usj.co.jp 查阅）。
           </p>
           <p className={styles.bodyText}>
@@ -553,7 +555,7 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>价格</p>
-                <p className={styles.verdictStatValue}>因日期而异——没有固定价格</p>
+                <p className={styles.verdictStatValue}>Studio Pass ¥8,400–¥11,900／快速通行证 ¥6,800 起</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>开售</p>
@@ -661,7 +663,7 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            USJ 定价规则于{CHECKED_USJ}在 usj.co.jp 查阅。表中没有日元价格，因为 USJ 没有公布固定价格——请看下方的价格部分。
+            Last checked: 2026-12-02 — Studio Pass 价格来自 USJ 官方 WEB Ticket Store 价格日历（2026年12月2日至2027年1月31日入园，含税）；快速通行证只有各种类的“起”价——请看下方的价格部分。这段期间以外的日期价格可能不同。
           </p>
         </section>
 

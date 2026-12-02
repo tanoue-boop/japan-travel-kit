@@ -2,7 +2,6 @@ import Head from "next/head";
 import Link from "next/link";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
-import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import NextBookingBlock from "../../../components/NextBookingBlock";
@@ -15,7 +14,6 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   jrHarukaUrl,
   jrKansaiMiniPass,
-  klookEsim,
   nankaiRapitUrl,
   parkFrontHotelUsjKlook,
   usjExpressSameDayPrep,
@@ -29,19 +27,23 @@ import {
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 
-// The two official hotels (6.5%) and the Kansai Airport limousine bus (5%) from the
-// Express Pass same-day list, as cards under the first Klook button (task-jtk-20261122-04).
-// Its fourth item, the eSIM, is the BookingEsimCard directly below the cards.
-// 27 Nov 2026 (task-jtk-20261127-R11, ko page): five cards — the Osaka food tour (6.5%) and
-// the Osaka Amazing Pass (5%) from `usjSameDayPrep` added between the hotels and the bus.
-const USJ_SAME_DAY_KINDS = ["Official hotel", "Official hotel", "Osaka tour", "Osaka pass", "Airport bus"];
-const USJ_SAME_DAY: KlookSameDayCard[] = [
+// 2 Dec 2026 (task-jtk-20261202-03): "Book together for the same trip", directly under the
+// answer's Klook button. The Express Pass pays 0% and the Studio Pass 2%, so the block is the
+// rest of the same purchase inside Klook's 30-day cookie: USJ hotels (6.5%), the Kansai
+// Airport bus and the HARUKA (5%), the Osaka Amazing Pass (5%), luggage delivery (5%) and the
+// eSIM (20%). It replaces the five-card block and the BookingEsimCard that sat here, and the
+// luggage line leaves the "days either side" block below so no product appears twice up top.
+const USJ_SAME_TRIP_KINDS = ["Official hotel", "USJ hotels", "Airport bus", "Airport train", "Osaka pass", "Luggage", "eSIM"];
+const USJ_SAME_TRIP: KlookSameDayCard[] = [
   usjExpressSameDayPrep[0],
-  usjExpressSameDayPrep[1],
-  usjSameDayPrep[3],
-  usjSameDayPrep[1],
+  usjSameDayPrep[0],
   usjExpressSameDayPrep[2],
-].map((item, i) => ({ ...item, kind: USJ_SAME_DAY_KINDS[i] }));
+  usjSameDayPrep[2],
+  usjSameDayPrep[1],
+  usjHighRateTopPrep[1],
+  usjExpressSameDayPrep[3],
+].map((item, i) => ({ ...item, kind: USJ_SAME_TRIP_KINDS[i] }));
+const USJ_DAYS_EITHER_SIDE = usjHighRateTopPrep.filter((item) => item.url !== usjHighRateTopPrep[1].url);
 
 // CTA links — Klook affiliate redirects.
 const STUDIO_PASS_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1299137&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F46604-universal-studios-japan-e-ticket-osaka-qr-code-direct-entry%2F";
@@ -130,10 +132,24 @@ const useRows = [
   { item: "Single Rider", detail: "A separate system, not part of the Express Pass: you fill empty seats apart from your group. It does not run at all times, so ask the crew at the ride." },
 ];
 
+/**
+ * 2 Dec 2026 (task-jtk-20261202-03): yen ranges from USJ's WEB Ticket Store price calendar
+ * (store.usj.co.jp, the 1DBASIC / 1HDBASIC / 2DBASIC products, rendered in a browser and read
+ * from the calendar API response) for entry dates 2 Dec 2026 – 31 Jan 2027, tax included.
+ * Adult / child (4–11) / senior (65+): 1-day ¥8,400–¥11,900 / ¥5,500–¥7,400 / ¥7,600–¥10,700;
+ * 1.5-day ¥13,600–¥18,200 / ¥8,900–¥11,300; 2-day ¥16,000–¥21,400 / ¥10,500–¥13,300. Cheapest
+ * date 7 Jan 2027; the top price fell on 4–5, 11–12 and 25–30 Dec 2026. No date in that window
+ * was marked sold out for the Studio Pass. The five Express Pass types and their "from" prices
+ * are the official ticket line-up (usj.co.jp/web/ja/jp/tickets/lineup), rendered the same day.
+ */
+const CHECKED_DEC2 = checkedLabel("2026-12-02");
+const CAL_WINDOW = "entry dates 2 Dec 2026 – 31 Jan 2027";
+
 const ticketRows = [
-  { ticket: "1-Day Studio Pass", what: "Park entry for one day; ride standard attractions in standby queues", price: "Set per date — the day's price shows at checkout" },
-  { ticket: "2-Day Studio Pass", what: "Two consecutive days of entry, often cheaper per day", price: "Set per date — the day's price shows at checkout" },
-  { ticket: "Express Pass (add-on)", what: "A shorter, separate queue at a fixed set of attractions. Not park entry — a Studio Pass or Annual Pass is required as well", price: "Set per date, on the system USJ introduced for Express Passes in 2018" },
+  { ticket: "1-Day Studio Pass", what: "Park entry for one day; ride standard attractions in standby queues", price: "Adult ¥8,400–¥11,900 / child (4–11) ¥5,500–¥7,400 / senior (65+) ¥7,600–¥10,700, by date" },
+  { ticket: "1.5-Day Studio Pass", what: "Entry from 15:00 on day one, then a full second day — built for an arrival day", price: "Adult ¥13,600–¥18,200 / child ¥8,900–¥11,300, by date" },
+  { ticket: "2-Day Studio Pass", what: "Two consecutive days of entry; at both ends of the calendar it costs less than two 1-day passes (¥16,000 vs ¥16,800 at the low end, ¥21,400 vs ¥23,800 at the top)", price: "Adult ¥16,000–¥21,400 / child ¥10,500–¥13,300, by date" },
+  { ticket: "Express Pass (add-on)", what: "A shorter, separate queue at a fixed set of attractions. Not park entry — a Studio Pass or Annual Pass is required as well", price: "5 types, from ¥6,800 (Express Pass 4) to from ¥27,600 (Premium), all ages, by date and stock" },
 ];
 
 /**
@@ -142,43 +158,63 @@ const ticketRows = [
  * them — which ones exist on a given date is a per-date question, so the rows below
  * describe the shape of the line-up rather than claiming a fixed catalogue.
  */
-const VARIANT_PRICE = "Varies by entry date — shown at checkout";
+/**
+ * 2 Dec 2026 (task-jtk-20261202-03): type × main attractions × who it suits, answer row first.
+ * The five types and "from" prices are the official ticket line-up. The three Express Pass 4 / 5
+ * ride lists are the products USJ's WEB Ticket Store recommended on 2 Dec 2026 (EXP0009,
+ * EXP0084, EXP0049, read from the store's products API), each with a Super Nintendo World area
+ * entry time; their own "from" prices are ¥10,800, ¥10,800 and ¥14,800. For 7, 8 and Premium only what the line-up says is printed: their versions are
+ * listed per date, and the line-up describes Premium as covering every Express Pass attraction.
+ */
 const variantRows = [
-  // First row is the answer (14 Nov 2026, R01).
   {
     pass: "Not sure? Start here",
-    covers: "Express Pass 7 for one busy day on a first visit; Express Pass 4 for a quieter date or a repeat visit; a variant with area entry if Super Nintendo World is the reason for the trip.",
-    snw: "Pick a variant that says it includes area entry",
-    price: VARIANT_PRICE,
-    bestFor: "Most first-time visitors on a weekend or holiday: Express Pass 7",
+    covers: "First visit on a weekend, holiday or 25–30 Dec: Express Pass 7. Quiet weekday or a repeat visit: an Express Pass 4. Super Nintendo World the reason for the trip: any version that prints an area entry time.",
+    snw: "Pick a version that lists Super Nintendo World area entry",
+    price: "From ¥6,800 (4) to from ¥27,600 (Premium)",
+    bestFor: "Most first-time visitors on one busy day: Express Pass 7",
   },
   {
-    pass: "Express Pass 4",
-    covers: "Four attraction slots. USJ describes this one as the pass for the must-see attractions; which four they are is fixed per variant and per date.",
-    snw: "Only on the variants that say so",
-    price: VARIANT_PRICE,
-    bestFor: "A short day, a second visit, or a quiet date where you only want the headliners",
+    pass: "Express Pass 4 — Mine Cart & Jurassic Park",
+    covers: "Donkey Kong's Crazy Mine Cart, Yoshi's Adventure, Despicable Me Minion Mayhem, and JAWS or Jurassic Park – The Ride (one of the two)",
+    snw: "Yes — area entry time included",
+    price: "This version from ¥10,800 (Express Pass 4 overall from ¥6,800)",
+    bestFor: "Families who want Donkey Kong Country; some rides have a 107 cm height minimum",
+  },
+  {
+    pass: "Express Pass 4 — Race & Theater",
+    covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Harry Potter and the Forbidden Journey, and Minion Mayhem or Detective Conan 4-D (one of the two)",
+    snw: "Yes — area entry time included",
+    price: "This version from ¥10,800 (Express Pass 4 overall from ¥6,800)",
+    bestFor: "Mario Kart and Harry Potter on one pass; some rides have a 122 cm height minimum",
+  },
+  {
+    pass: "Express Pass 5 — Adventure Special",
+    covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Hollywood Dream – The Ride, The Flying Dinosaur, Minion Mayhem",
+    snw: "Yes — area entry time included",
+    price: "This version from ¥14,800 (Express Pass 5 overall from ¥12,200)",
+    bestFor: "Roller-coaster fans; some rides have a 132 cm height minimum",
   },
   {
     pass: "Express Pass 7",
-    covers: "Seven attraction slots — the larger of the two counts most first-time visitors choose, with the same per-variant attraction list.",
-    snw: "Only on the variants that say so",
-    price: VARIANT_PRICE,
-    bestFor: "One day, first visit, busy date",
+    covers: "Seven named attractions; the list is fixed per version and per date",
+    snw: "Only on the versions that list it",
+    price: "From ¥14,100",
+    bestFor: "One day, first visit, a weekend or holiday",
   },
   {
-    pass: "Other counts and themed variants",
-    covers: "USJ also sells Express Passes built around a single attraction or a seasonal line-up, each with its own list. They come and go with the park's events.",
-    snw: "Varies by variant",
-    price: VARIANT_PRICE,
-    bestFor: "A specific ride you cannot leave without, rather than broad coverage",
+    pass: "Express Pass 8",
+    covers: "Eight named attractions; the list is fixed per version and per date",
+    snw: "Only on the versions that list it",
+    price: "From ¥15,500",
+    bestFor: "Fitting the most headliners into a single day",
   },
   {
-    pass: "Variants that include area entry",
-    covers: "Some Express Passes carry the Area Timed Entry Ticket for Super Nintendo World with them, so you hold the area slot before you arrive.",
-    snw: "Yes — that is what the premium buys",
-    price: VARIANT_PRICE,
-    bestFor: "Anyone for whom Super Nintendo World is the reason for the trip",
+    pass: "Express Pass Premium",
+    covers: "Every attraction in the Express Pass system, per USJ's line-up",
+    snw: "Check the version for your date",
+    price: "From ¥27,600",
+    bestFor: "The peak dates (25–30 Dec) when you do not want to choose rides",
   },
 ];
 
@@ -236,7 +272,7 @@ const needRows = [
   {
     date: "Short answer",
     verdict: "Buy on weekends, holidays and winter-holiday dates; skip on quiet weekdays",
-    why: "USJ sells a limited number each day and says they often sell out in advance, and the price moves with demand by date.",
+    why: `USJ sells a limited number each day and says they often sell out in advance, and the price moves with demand by date. Its own calendar puts the 1-day Studio Pass at the top price (¥11,900) on 4–5, 11–12 and 25–30 Dec 2026 and the lowest (¥8,400) on 7 Jan 2027 — read on ${CHECKED_DEC2}.`,
   },
   {
     date: "Quiet weekday, outside Japanese school holidays",
@@ -330,19 +366,31 @@ const steps = [
 const faqItems = [
   {
     q: "Is a USJ Express Pass the same as a Fast Pass?",
-    a: `Yes, in practice. Universal Studios Japan's paid queue-shortening ticket is called the Universal Express Pass, and "USJ fast pass" is the name many visitors search for it under; USJ's own ticket pages list no separate Fast Pass product. It is sold mainly as Express Pass 4 and Express Pass 7, tied to one date, and it needs a Studio Pass for the same day. Read on usj.co.jp, ${CHECKED_USJ}.`,
+    a: `Yes, in practice. Universal Studios Japan's paid queue-shortening ticket is called the Universal Express Pass, and "USJ fast pass" is the name many visitors search for it under; USJ's own ticket pages list no separate Fast Pass product. It comes in five types — Express Pass 4, 5, 7, 8 and Premium — each tied to one date, and it needs a Studio Pass for the same day. Read on usj.co.jp, ${CHECKED_DEC2}.`,
   },
   {
     q: "Do I need to buy USJ tickets in advance?",
     a: "Yes. Universal Studios Japan stopped selling same-day tickets at the gate, so you buy online before you go. Booking through a reseller like Klook gives you an English checkout, accepts foreign cards, and delivers an e-ticket you can scan at entry.",
   },
   {
+    q: "Do you need a USJ Express Pass?",
+    a: `Not to get in — a Studio Pass alone (1-day adult ¥8,400–¥11,900 for ${CAL_WINDOW}) is park entry and every ride in the standby queue. You need an Express Pass on busy dates: weekends, Japanese public holidays and the dates USJ's own calendar prices highest, which for this winter are 4–5, 11–12 and 25–30 December 2026 (1-day Studio Pass ¥11,900), then 31 December – 3 January (¥10,900). On a weekday priced at the bottom of the range, standby queues are at their shortest and a Studio Pass is usually enough. If Super Nintendo World is the reason for the trip, an Express Pass that lists area entry is the only way to hold the slot before you arrive. Read on usj.co.jp, ${CHECKED_DEC2}.`,
+  },
+  {
     q: "Is the USJ Express Pass worth it in 2026?",
     a: `On busy dates, yes. 2026 is USJ's 25th-anniversary year — the park's own newsroom carried anniversary releases on 14 and 28 September 2026, read on ${CHECKED_USJ} — and on a weekend or a public holiday the Express Pass is what turns multi-hour standby queues into a short separate line, with area entry for Super Nintendo World on the variants that include it. On a quiet off-peak weekday it is far less essential: the standby queues are shortest and the free app route into the area is most likely to have slots left.`,
   },
   {
-    q: "What's the difference between Express Pass 4 and Express Pass 7?",
-    a: "The number is how many attraction slots the pass covers — four or seven. USJ describes Express Pass 4 as the one for the must-see attractions, and Express Pass 7 is the broader of the two. The actual attraction list is fixed per variant and per date, and area entry for Super Nintendo World is only on the variants that say so, so check the inclusions for your own date before buying.",
+    q: "Which Universal Express Pass should you buy?",
+    a: `Express Pass 7 (from ¥14,100) for one busy day on a first visit; an Express Pass 4 (from ¥6,800) for a quiet weekday or a repeat visit; Express Pass 8 (from ¥15,500) to fit the most headliners into one day; Premium (from ¥27,600), which USJ's line-up says covers every Express Pass attraction, for 25–30 December. The number is how many attractions the pass covers, and each version has its own list: on ${CHECKED_DEC2} USJ's WEB Ticket Store recommended an Express Pass 4 with Donkey Kong's Crazy Mine Cart, one with Mario Kart and Harry Potter, and an Express Pass 5 with Hollywood Dream and The Flying Dinosaur — all three with a Super Nintendo World area entry time. Check the list and height minimums for your own date before buying.`,
+  },
+  {
+    q: "When do USJ Express Passes sell out?",
+    a: `First on the dates USJ prices highest. Express Passes go on sale about 2 months before the visit date, USJ sells a limited number each day and says they are often sold out in advance, and its line-up says the price changes with stock. In the current calendar (${CAL_WINDOW}) the top-priced dates are 4–5, 11–12 and 25–30 December 2026 (1-day Studio Pass ¥11,900), followed by 18–19 and 24 December, 31 December – 3 January and 9–10 January (¥10,900); Fridays and Saturdays are priced above the rest of the week. Buy for those dates as soon as your date opens. Read on usj.co.jp, ${CHECKED_DEC2}.`,
+  },
+  {
+    q: "Can you buy an Express Pass at the gate?",
+    a: `No. USJ's Entrance Area ticket booths stopped selling tickets on 6 May 2025, and same-day tickets — Express Pass included — are sold only online on the official WEB Ticket Store, while stock lasts. On busy dates they are usually gone before the day, so buy before you travel (USJ release of 25 April 2025, read on ${CHECKED_DEC2}).`,
   },
   {
     q: "Can I use a USJ Express Pass without a Studio Pass?",
@@ -362,7 +410,7 @@ const faqItems = [
   },
   {
     q: "How much is the Universal Studios Japan Express Pass?",
-    a: `USJ publishes "from" prices, not a fixed figure: its official ticket line-up lists Express Pass 4 from ¥6,800, Express Pass 5 from ¥12,200, Express Pass 7 from ¥14,100, Express Pass 8 from ¥15,500 and Express Pass Premium from ¥27,600 (all ages, tax included, read 30 November 2026), and the price changes with the date and availability. Its own Express Pass page says the types and prices of valid Express Passes vary depending on the day, and its 30 June 2026 release on Studio Pass pricing says Express Passes have been priced on a demand-based system since 2018 with no change planned. The day's own price appears at checkout — pricing rules read on ${CHECKED_USJ}.`,
+    a: `USJ publishes "from" prices, not a fixed figure: its official ticket line-up lists Express Pass 4 from ¥6,800, Express Pass 5 from ¥12,200, Express Pass 7 from ¥14,100, Express Pass 8 from ¥15,500 and Express Pass Premium from ¥27,600 (all ages, tax included, read 30 November and again 2 December 2026), and the price changes with the date and availability. It is on top of the Studio Pass, which USJ's calendar prices at ¥8,400–¥11,900 for an adult 1-day ticket over ${CAL_WINDOW}. Its own Express Pass page says the types and prices of valid Express Passes vary depending on the day, and its 30 June 2026 release on Studio Pass pricing says Express Passes have been priced on a demand-based system since 2018 with no change planned. The day's own price appears at checkout — pricing rules read on ${CHECKED_USJ}.`,
   },
   // Added 26 Oct 2026 with the stay, getting-there and trip-prep sections, so the
   // FAQPage markup carries the same three questions the page now answers in full.
@@ -385,10 +433,12 @@ const faqItems = [
 ];
 
 // 14 Nov 2026 (R01): the exact query leads the title, H1 and meta, in the same order.
-const TITLE = "Universal Studios Japan Express Pass 2026: Types & Prices";
-const H1 = "Universal Studios Japan Express Pass 2026: Types, Prices & Is It Worth It";
+// 2 Dec 2026 (task-jtk-20261202-03): Bing showed the page at ~6.7 with 0 clicks, so the title
+// is the short "USJ Express Pass" form, and the full name leads the description.
+const TITLE = "USJ Express Pass 2026: Types, Prices & Which to Buy";
+const H1 = "USJ Express Pass 2026: Types, Prices & Which to Buy";
 const DESCRIPTION =
-  "Universal Studios Japan Express Pass 2026 (USJ fast pass): Express Pass 4 vs 7, why the price changes by date, when it sells out, and when to book.";
+  "Universal Studios Japan Express Pass: 5 types from ¥6,800, Studio Pass ¥8,400–¥11,900 by date, which pass to buy, when it sells out, and no gate sales.";
 
 /**
  * Re-read 14 Nov 2026 through the usj.co.jp search index (the live pages are
@@ -401,16 +451,16 @@ const DESCRIPTION =
  * index) agrees on 4 ¥6,800~ / 5 ¥12,200~ / 7 ¥14,100~ / 8 ¥15,500~ / Premium
  * ¥27,600~, so those floors are now printed under the pricing table and in the FAQ.
  */
-const CHECKED_TODAY = checkedLabel("2026-11-14");
 const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
 
 /** The FAQPage markup carries five questions; the visible list keeps all of them. */
+// 2 Dec 2026: the five are the page's question headings plus the price question.
 const FAQ_SCHEMA_QS = new Set([
-  "Is the USJ Express Pass worth it in 2026?",
-  "What's the difference between Express Pass 4 and Express Pass 7?",
   "How much is the Universal Studios Japan Express Pass?",
-  "Can I use a USJ Express Pass without a Studio Pass?",
-  "Is a USJ Express Pass the same as a Fast Pass?",
+  "Do you need a USJ Express Pass?",
+  "Which Universal Express Pass should you buy?",
+  "When do USJ Express Passes sell out?",
+  "Can you buy an Express Pass at the gate?",
 ]);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/usj-tickets-express-pass") } });
@@ -502,11 +552,11 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             {H1}
           </h1>
           <p className={styles.heroSubtitle}>
-            Express Pass 4 and Express Pass 7, what each one covers, why the price changes with your
-            date, and the dates a Studio Pass on its own is enough.
+            The five Universal Studios Japan Express Pass types, the rides on each, the official price
+            ranges by date, when they sell out, and the dates a Studio Pass on its own is enough.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Express Pass 4 vs 7", "Super Nintendo World", "Buy or skip"].map((t) => (
+            {[`Updated ${updated.label}`, "5 Express Pass types", "Super Nintendo World", "Buy or skip"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -528,14 +578,15 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The <strong>Universal Studios Japan Express Pass</strong> (USJ&apos;s paid &ldquo;fast
-            pass&rdquo;) is sold mainly as <strong>Express Pass 4</strong> (4 attraction slots) and{" "}
-            <strong>Express Pass 7</strong> (7 slots), each tied to one date, and it is not admission — you
-            need a Studio Pass for the same day as well. USJ prints no fixed price: the types and prices vary
-            by entry date, sales open about 2 months before the visit, and only a limited number are sold
-            each day, often selling out in advance. Buy one for a weekend, a Japanese public holiday or a
-            winter-holiday date; on a quiet weekday a Studio Pass alone is usually enough. Read on usj.co.jp,{" "}
-            {CHECKED_USJ} and {CHECKED_TODAY}.
+            USJ admission comes in <strong>3 Studio Passes</strong> — 1-day (adult ¥8,400–¥11,900),
+            1.5-day (¥13,600–¥18,200) and 2-day (¥16,000–¥21,400) — and the{" "}
+            <strong>Universal Studios Japan Express Pass</strong> on top of it comes in <strong>5 types</strong>:
+            Express Pass 4 (from ¥6,800), 5 (from ¥12,200), 7 (from ¥14,100), 8 (from ¥15,500) and Premium
+            (from ¥27,600). Every price changes by date: the ranges are USJ&apos;s own price calendar for{" "}
+            {CAL_WINDOW}, cheapest on 7 Jan 2027 and highest on 4–5, 11–12 and 25–30 Dec 2026 — the dates
+            Express Passes sell out first, along with weekends and Japanese public holidays. Sales open about
+            2 months ahead, there are no gate sales, and on a quiet weekday a Studio Pass alone is usually
+            enough. Read on usj.co.jp, {CHECKED_DEC2}.
           </p>
         </section>
 
@@ -556,18 +607,18 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Price</p>
-                <p className={styles.verdictStatValue}>Varies by date — no fixed figure</p>
+                <p className={styles.verdictStatValue}>Studio Pass ¥8,400–¥11,900 / Express Pass from ¥6,800</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>On sale</p>
-                <p className={styles.verdictStatValue}>About 2 months ahead, capped per day</p>
+                <p className={styles.verdictStatLabel}>Sells out first</p>
+                <p className={styles.verdictStatValue}>4–5, 11–12, 25–30 Dec; weekends, holidays</p>
               </div>
             </div>
             <p className={styles.verdictText}>
               <strong>In short:</strong> buy the Studio Pass for entry, then decide the Express Pass on your
               date. Express Pass 7 if it is one busy day and you want the headliners; Express Pass 4 if the
-              date is quieter or you only want the top few; a variant with area entry if Super Nintendo World
-              is the point of the trip.
+              date is quieter or you only want the top few; a version with area entry if Super Nintendo World
+              is the point of the trip. Sales open about 2 months ahead and are capped per day.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={STUDIO_PASS_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -578,17 +629,14 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
               Pick your park date on the listing to see that day&apos;s price and whether it is still on sale:
               the price changes by date, and Klook&apos;s listing warns that sales for busy dates can pause.
             </p>
+            {/* 2 Dec 2026 (task-jtk-20261202-03): "Book together for the same trip" directly under
+                the first Klook button — USJ hotels 6.5%, airport bus / HARUKA / Amazing Pass /
+                luggage 5%, eSIM 20%. Replaces the five-card block and the BookingEsimCard below. */}
+            <KlookSameDayCards heading="Book Together for the Same Trip" cards={USJ_SAME_TRIP} />
             {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
             <NextBookingBlock region="osaka" />
           </div>
         </div>
-
-        {/* 22 Nov 2026 (task-jtk-20261122-04): the same-day bookings moved up from under the
-            Express Pass box to directly under the first Klook button, as three cards; the eSIM
-            card (20%) follows. */}
-        <KlookSameDayCards heading="What to Book for the Same Park Day" cards={USJ_SAME_DAY} />
-
-        <BookingEsimCard />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -621,8 +669,8 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
           <KlookTripPrep
             label="Either side of the park day"
             heading="What to Book for the Days Before and After USJ"
-            intro="The Express Pass fixes the park day. The days either side of it usually go to Kyoto or Nara and to the airport run, and these three cover them."
-            items={usjHighRateTopPrep}
+            intro="The Express Pass fixes the park day. The days either side of it usually go to Kyoto or Nara, and these two cover them."
+            items={USJ_DAYS_EITHER_SIDE}
             adPlacement="usj-highrate-top"
             headingLevel={3}
           />
@@ -670,8 +718,11 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            USJ pricing rules read on usj.co.jp, {CHECKED_USJ}. No yen figure appears in this table because
-            USJ publishes none as a fixed value — see the price section below.
+            Last checked: 2026-12-02 — Studio Pass ranges from the{" "}
+            <a href="https://store.usj.co.jp/ja/jp/c/ticket" target="_blank" rel="noopener noreferrer">USJ official WEB Ticket Store</a>{" "}
+            price calendar for {CAL_WINDOW}, tax included; Express Pass types and &ldquo;from&rdquo; prices from the{" "}
+            <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">USJ official ticket line-up</a>.
+            Dates outside that window can be priced differently.
           </p>
         </section>
 
@@ -744,7 +795,7 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-30 —{" "}
+            Last checked: 2026-12-02 —{" "}
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a> and the{" "}
             <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">USJ official ticket line-up</a>.
             The official line-up (Japanese, Chinese and Korean editions agree) prints these &ldquo;from&rdquo; prices, all
@@ -758,19 +809,20 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
         {/* Q3 — 4 or 7 */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Which variant</span>
-          <h2 className={styles.sectionTitle}>Which USJ Express Pass should I buy (4 or 7)?</h2>
+          <h2 className={styles.sectionTitle}>Which Universal Express Pass Should You Buy?</h2>
           <p className={styles.bodyText}>
-            Express Pass 7 on a busy date and a first visit; Express Pass 4 on a quieter date, a short day or
-            a return visit where you only want the top few rides. The number is how many attraction slots the
-            pass covers, and the attraction list itself is fixed per variant and per date — so read the
-            inclusions for your own date rather than the number on the front.
+            Express Pass 7 on a busy date and a first visit; an Express Pass 4 on a quieter date, a short day
+            or a return visit where you only want the top few rides; Premium only for the peak dates. There are
+            five types — 4, 5, 7, 8 and Premium — and the number is how many attractions the pass covers. Each
+            type is sold in several versions with their own ride list, so read the list for your own date
+            rather than the number on the front.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Express Pass type", "What it covers", "Super Nintendo World entry", "Official price", "Best for"].map((h) => (
+                    {["Express Pass type", "Main attractions", "Super Nintendo World entry", "Official price", "Best for"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -790,13 +842,13 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-14 —{" "}
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a>.
-            Variant names and the area-entry rule read on usj.co.jp, {CHECKED_USJ}; USJ&apos;s official Express
-            Pass list, re-read on {CHECKED_TODAY}, also carries an Express Pass Premium and several themed Express
-            Pass 4 line-ups, each sold for set entry periods. Which variants exist on a given date is a
-            per-date question, so the rows above describe the shape of the line-up rather than a fixed
-            catalogue.
+            Last checked: 2026-12-02 —{" "}
+            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a>,
+            the <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">official ticket line-up</a>{" "}
+            (types and &ldquo;from&rdquo; prices, all ages, tax included) and the{" "}
+            <a href="https://store.usj.co.jp/ja/jp/store/c/expresspass" target="_blank" rel="noopener noreferrer">WEB Ticket Store Express Pass list</a>{" "}
+            (the three versions with ride lists and height minimums, as recommended on {CHECKED_DEC2}). Which
+            versions are on sale changes by date, and the line-up says prices change with stock.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={EXPRESS_PASS_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
@@ -811,7 +863,7 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
         {/* Q4 — do I need one, then the CTA stack */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Buy or skip</span>
-          <h2 className={styles.sectionTitle}>Is the USJ Express Pass worth it?</h2>
+          <h2 className={styles.sectionTitle}>Do You Need a USJ Express Pass?</h2>
           <p className={styles.bodyText}>
             On a weekend, a Japanese public holiday or a winter-holiday date, yes; on a quiet weekday, usually
             not. It depends almost entirely on the date, not on you. On a quiet weekday a Studio Pass on its own
@@ -861,35 +913,20 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
               label="Compare the Express Pass on GetYourGuide →"
             />
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            And once the date is fixed, three bookings follow from it — the room next to the gates, the way
-            in from Kansai Airport, and the data you need for the park&apos;s own app on the day:
-          </p>
-          <div className={styles.pickCtaRow}>
-            <KlookLink href={usjStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Universal City hotels on Klook →
-            </KlookLink>
-            <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check the HARUKA ticket on Klook →
-            </KlookLink>
-            <KlookLink href={jrKansaiMiniPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check the Kansai Mini Pass on Klook →
-            </KlookLink>
-            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check Klook eSIM options →
-            </KlookLink>
-          </div>
         </section>
 
         {/* Q5 — sell-outs and the buying window */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Sell-outs</span>
-          <h2 className={styles.sectionTitle}>When Does the USJ Express Pass Sell Out?</h2>
+          <h2 className={styles.sectionTitle}>When Do USJ Express Passes Sell Out?</h2>
           <p className={styles.bodyText}>
-            Whenever the day&apos;s allocation goes — USJ&apos;s own page says a limited number are available
-            each day and that they are often sold out in advance, so there is no safe lead time, only an
-            earlier one. The window you are buying inside is about two months long, which is the single most
-            useful thing to know about it.
+            First on the dates USJ prices highest. In its own calendar for {CAL_WINDOW}, the 1-day Studio Pass
+            is at its top price (¥11,900) on 4–5, 11–12 and 25–30 December 2026, one step below (¥10,900) on
+            18–19 and 24 December, 31 December – 3 January and 9–10 January, and Fridays and Saturdays are
+            priced above the other days of the week; the cheapest date is 7 January 2027 (¥8,400). USJ&apos;s own page says a
+            limited number of Express Passes are available each day and that they are often sold out in
+            advance, so there is no safe lead time, only an earlier one: sales open about 2 months before the
+            visit date. Read on {CHECKED_DEC2}.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -975,6 +1012,28 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* 2 Dec 2026 (task-jtk-20261202-03): the gate question, answered from USJ's 25 April 2025 release. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>At the gate</span>
+          <h2 className={styles.sectionTitle}>Can You Buy an Express Pass at the Gate?</h2>
+          <p className={styles.bodyText}>
+            No. USJ&apos;s Entrance Area ticket booths stopped selling tickets on 6 May 2025, and same-day
+            tickets — the Express Pass included — are sold only on the official WEB Ticket Store, while stock
+            lasts. On the busy dates above they are usually gone before the day, so buy online before you
+            travel: about 2 months ahead for a weekend, a public holiday or 25–30 December.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-02 —{" "}
+            <a href="https://www.usj.co.jp/company/company_e/news/2025/0425/" target="_blank" rel="noopener noreferrer">USJ release of 25 April 2025</a>{" "}
+            and the <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a>.
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={EXPRESS_PASS_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
+              Check Express Pass dates on Klook →
+            </KlookLink>
           </div>
         </section>
 
@@ -1115,14 +1174,6 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             for the JR passes above in full.
           </p>
         </section>
-
-        {/* Moved here from above the Express Pass box on 14 Nov 2026 (R01); unchanged. */}
-        <KlookTripPrep
-          label="Around the park day"
-          heading="What to Book Alongside Your USJ Studio Pass"
-          intro="The Studio Pass gets you in; the park day around it still needs a bed, the rides to and from Osaka, and data on your phone. These five are booked on the same Klook account as the ticket."
-          items={usjSameDayPrep}
-        />
 
         {/* The rest of an Osaka trip — 5% pass, 6.5% day tour, 20% eSIM. */}
         <KlookTripPrep

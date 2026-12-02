@@ -67,9 +67,10 @@ const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
 const VARIANT_PRICE = "입장일에 따라 다름 — 결제 화면에 표시";
 
 const ticketRows = [
-  { ticket: "1일 스튜디오 패스", what: "하루 동안 파크에 입장할 수 있으며 어트랙션은 일반 대기 줄을 이용합니다", price: "날짜별로 정해짐 — 그날 가격은 결제 화면에 표시" },
-  { ticket: "2일 스튜디오 패스", what: "연속 2일 입장. 하루당으로 따지면 더 저렴한 경우가 많음", price: "날짜별로 정해짐 — 그날 가격은 결제 화면에 표시" },
-  { ticket: "익스프레스 패스(추가 상품)", what: "정해진 어트랙션에서 더 짧은 별도 줄을 이용. 파크 입장권이 아니므로 스튜디오 패스나 연간 패스가 함께 필요", price: "날짜별로 정해짐 — USJ가 2018년 익스프레스 패스에 도입한 가격 체계" },
+  { ticket: "1일 스튜디오 패스", what: "하루 동안 파크에 입장할 수 있으며 어트랙션은 일반 대기 줄을 이용합니다", price: "어른 ¥8,400~¥11,900 / 어린이(4~11세) ¥5,500~¥7,400 / 시니어(65세 이상) ¥7,600~¥10,700, 날짜별" },
+  { ticket: "1.5일 스튜디오 패스", what: "첫날 15:00부터, 둘째 날은 하루 종일 입장. 도착일에 맞춘 티켓", price: "어른 ¥13,600~¥18,200 / 어린이 ¥8,900~¥11,300, 날짜별" },
+  { ticket: "2일 스튜디오 패스", what: "연속 2일 입장. 하루당으로 따지면 더 저렴한 경우가 많음", price: "어른 ¥16,000~¥21,400 / 어린이 ¥10,500~¥13,300, 날짜별" },
+  { ticket: "익스프레스 패스(추가 상품)", what: "정해진 어트랙션에서 더 짧은 별도 줄을 이용. 파크 입장권이 아니므로 스튜디오 패스나 연간 패스가 함께 필요", price: "5종류, ¥6,800~(익스프레스 패스 4)부터 ¥27,600~(프리미엄)까지, 날짜·재고별" },
 ];
 
 const variantRows = [
@@ -535,14 +536,15 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>유니버설 스튜디오 재팬 익스프레스 패스</strong>(USJ의 유료 &ldquo;패스트 패스&rdquo;)는
-            주로 <strong>익스프레스 패스 4</strong>(어트랙션 4개)와 <strong>익스프레스 패스 7</strong>(어트랙션
-            7개), 그리고 최상위인 익스프레스 패스 프리미엄으로 팔리며, 가격은 고정 금액이 없고 USJ가 2018년부터 쓰는
-            수요 기반 체계에 따라 입장일과 종류별로 달라집니다. 익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오
+            <strong>유니버설 스튜디오 재팬 익스프레스 패스</strong>(USJ의 유료 &ldquo;패스트 패스&rdquo;)는{" "}
+            <strong>5종류</strong>로 팔립니다: 익스프레스 패스 4(¥6,800~), 5(¥12,200~), 7(¥14,100~), 8(¥15,500~),
+            프리미엄(¥27,600~). 입장권인 스튜디오 패스는 1일권(어른 ¥8,400~¥11,900), 1.5일권(¥13,600~¥18,200),
+            2일권(¥16,000~¥21,400)의 3종류입니다(USJ 공식 가격 캘린더, 2026년 12월 2일~2027년 1월 31일 입장분).
+            가격은 고정 금액이 없고 입장일과 종류별로 달라지며, 가장 비싼 날은 2026년 12월 4~5일·11~12일·25~30일,
+            가장 싼 날은 2027년 1월 7일입니다. 익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오
             패스(또는 연간 패스)를 따로 사야 합니다. 판매는 방문일 약 2개월 전에 시작되고 하루 판매 수량이 한정되어,
             주말·일본 공휴일·겨울 방학(2026년은 USJ 25주년) 날짜에는 미리 매진되는 경우가 많으니 그런 날짜라면 판매가
-            시작되자마자 구매하세요. 한가한 평일이라면 대개 스튜디오 패스만으로 충분합니다. usj.co.jp에서 {CHECKED_USJ},{" "}
-            {CHECKED_R11} 확인.
+            시작되자마자 구매하세요. 한가한 평일이라면 대개 스튜디오 패스만으로 충분합니다. usj.co.jp에서 2026년 12월 2일 확인.
           </p>
         </section>
 
@@ -562,7 +564,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>가격</p>
-                <p className={styles.verdictStatValue}>날짜별 변동 — 고정 금액 없음</p>
+                <p className={styles.verdictStatValue}>스튜디오 패스 ¥8,400~¥11,900 / 익스프레스 패스 ¥6,800~</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>판매 시작</p>
@@ -667,8 +669,9 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            USJ 가격 규칙은 usj.co.jp에서 {CHECKED_USJ} 확인. USJ가 고정 금액을 공개하지 않기 때문에 이 표에는
-            엔화 금액이 없습니다. 아래 가격 항목을 보세요.
+            최종 확인: 2026-12-02 — 스튜디오 패스는 USJ 공식 WEB 티켓 스토어 가격 캘린더(2026년 12월 2일~2027년 1월
+            31일 입장분, 세금 포함), 익스프레스 패스의 종류와 최저가는 USJ 공식 티켓 종류 페이지. 이 기간 밖의 날짜는
+            가격이 다를 수 있습니다.
           </p>
         </section>
 

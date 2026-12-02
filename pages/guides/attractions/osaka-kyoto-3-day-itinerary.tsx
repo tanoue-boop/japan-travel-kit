@@ -1518,7 +1518,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Universal Studios Japan Express Pass 2026: Types, Prices &amp; Do You Need One</p>
+                <p className={styles.relatedTitle}>USJ Express Pass 2026: Types, Prices &amp; Which to Buy</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

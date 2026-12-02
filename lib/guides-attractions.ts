@@ -144,7 +144,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/usj-tickets-express-pass",
     badge: "Tickets",
-    title: "Universal Studios Japan Express Pass 2026: Types, Prices & Do You Need One",
+    title: "USJ Express Pass 2026: Types, Prices & Which to Buy",
     desc: "Express Pass 4 and 7, what each covers, why the price changes with your date, when the day's allocation sells out, and the dates a Studio Pass on its own is enough.",
     group: "parks",
     city: "osaka",

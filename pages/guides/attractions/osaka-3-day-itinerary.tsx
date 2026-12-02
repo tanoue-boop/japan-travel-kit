@@ -395,7 +395,7 @@ const related = [
   { href: "/guides/attractions/osaka-2-day-itinerary", title: "Osaka 2 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },
   { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: Price, Itinerary & Is It Worth It?" },
-  { href: "/guides/attractions/usj-tickets-express-pass", title: "Universal Studios Japan Express Pass 2026: Types & Prices" },
+  { href: "/guides/attractions/usj-tickets-express-pass", title: "USJ Express Pass 2026: Types, Prices & Which to Buy" },
   { href: "/guides/attractions/usj-hotels", title: "USJ Hotels (2026): Official Hotels Near Universal Studios Japan" },
   { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "Osaka Aquarium Kaiyukan Tickets" },
   { href: "/guides/attractions/osaka-castle-tickets", title: "Osaka Castle Tickets" },

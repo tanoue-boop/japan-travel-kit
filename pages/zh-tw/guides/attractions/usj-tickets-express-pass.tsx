@@ -122,8 +122,9 @@ const typeRows = [
 ];
 
 const ticketRows = [
-  { ticket: "一日 Studio Pass", what: "一天的入園資格；一般設施走普通排隊", price: "依日期定價——當天價格在結帳時顯示" },
-  { ticket: "二日 Studio Pass", what: "連續兩天入園，平均每天通常比較便宜", price: "依日期定價——當天價格在結帳時顯示" },
+  { ticket: "一日 Studio Pass", what: "一天的入園資格；一般設施走普通排隊", price: "成人 ¥8,400–¥11,900／兒童（4–11歲）¥5,500–¥7,400／長者（65歲以上）¥7,600–¥10,700，依日期" },
+  { ticket: "1.5 日 Studio Pass", what: "第一天 15:00 起入園，第二天全天——適合抵達當天", price: "成人 ¥13,600–¥18,200／兒童 ¥8,900–¥11,300，依日期" },
+  { ticket: "二日 Studio Pass", what: "連續兩天入園，平均每天通常比較便宜", price: "成人 ¥16,000–¥21,400／兒童 ¥10,500–¥13,300，依日期" },
   { ticket: "快速通關（加購）", what: "在固定幾項設施走另一條較短的隊伍。不是入園票——還需要 Studio Pass 或年票", price: "依日期定價，採用 USJ 自 2018 年起為快速通關導入的制度" },
 ];
 
@@ -590,6 +591,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             <strong>環球影城快速通關（Universal Express Pass，台灣常叫 fast pass、快通）</strong>主要有<strong>快通4（4 項設施）</strong>與
             <strong>快通7（7 項設施）</strong>，另有快速通關 5、8 與 Premium。USJ 官方票券種類頁標示的起價是快通4 ¥6,800、快通7 ¥14,100、Premium
             ¥27,600（含稅、全年齡同價），實際價錢依入園日期與庫存變動。快速通關約在入園日前兩個月開賣、每天限量，週末、日本國定假日與寒假期間常提前售完，而且它不是入園票，同一天還要另買 Studio Pass。
+            快速通關共 5 種（4、5、7、8、Premium）；Studio Pass 有 3 種：一日（成人 ¥8,400–¥11,900）、1.5 日（¥13,600–¥18,200）、二日（¥16,000–¥21,400）。這是 USJ 官方價格日曆 2026年12月2日至2027年1月31日入園的範圍，最貴是 2026年12月4–5、11–12、25–30日，最便宜是 2027年1月7日，於2026年12月2日查閱。
           </p>
           <p className={styles.bodyText}>
             第一次去、只有一天又遇上人多的日子，選快通7；人少的平日通常只買 Studio Pass 就夠了。樂園入口的售票亭自2025年5月6日起停售，當天只能在官方
@@ -676,7 +678,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>價格</p>
-                <p className={styles.verdictStatValue}>依日期而異——沒有固定金額</p>
+                <p className={styles.verdictStatValue}>Studio Pass ¥8,400–¥11,900／快速通關 ¥6,800 起</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>開賣</p>
@@ -775,7 +777,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            USJ 定價規則於{CHECKED_USJ}在 usj.co.jp 查閱。USJ 沒有公布固定金額，只有各快速通關的「起」價——請看下方的價格段落。
+            Last checked: 2026-12-02 — Studio Pass 價格來自 USJ 官方 WEB Ticket Store 價格日曆（2026年12月2日至2027年1月31日入園，含稅）；快速通關只有各種類的「起」價——請看下方的價格段落。這段期間以外的日期價格可能不同。
           </p>
         </section>
 
