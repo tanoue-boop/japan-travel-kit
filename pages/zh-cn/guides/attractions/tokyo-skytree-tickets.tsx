@@ -877,7 +877,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
         </section>
 
         <p className={styles.bodyText}>
-          同一天还想看数字艺术？<Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">东京 teamLab 门票对比</Link>介绍 Planets 和无界该选哪一座、各自票价多少。
+          同一天还想看数字艺术？<Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">东京 teamLab 门票对比</Link>介绍 Planets 和无界该选哪一座、各自票价多少；已经决定去麻布台，就直接看 <Link href="/zh-cn/guides/attractions/teamlab-borderless-tickets">teamLab 无界美术馆门票</Link>（成人 ¥3,400 起）的预约方法。
         </p>
 
         <EsimCtaBottom />

@@ -1129,6 +1129,8 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             On the Arashiyama day, <Link href="/guides/attractions/toei-kyoto-studio-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Toei Kyoto Studio Park</Link> sells set tickets with the Sagano Romantic Train and the Randen.
+            {" "}To come back into Arashiyama by river, the <Link href="/guides/attractions/hozugawa-river-boat-ride" style={{ color: "var(--red)", fontWeight: 600 }}>Hozugawa River Boat Ride</Link> is ¥6,000 for adults and about 2 hours from Kameoka; in winter it runs as an open boat from 14 December.
+            {" "}Temple gates on this route mostly want coins: <Link href="/guides/money/cash-vs-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>can you rely on cards in Japan</Link> lists where cash is still needed.
           </p>
         </section>
         <section className={styles.bodySection}>

@@ -10,8 +10,14 @@ import { JRH_CHECKED_ISO, JRH_PASS_URL, jrHokkaidoBuyRows, jrHokkaidoRuleRows } 
 // node fetch on 27 Nov 2026 (JRH_PASS_URL): prices, the 4-day validity, the area
 // (New Chitose Airport, Sapporo, Otaru, Furano, Biei, Asahikawa; Tomamu excluded),
 // and JR Hokkaido's own example of ¥13,520 for a Sapporo–Furano return via Asahikawa.
+// 2 Dec 2026 (task jtk-20261202-C01, CTR): the rail-pass page re-read (unchanged; "Sales period
+// Throughout the year"), and the English regular-fare page for the airport fare (¥1,230). The
+// Furano Lavender Express is "Summer only" on that price list, which is why the winter return is
+// the via-Asahikawa example. Title was "Sapporo-Furano Area Pass 2026: Price, Area & Is It Worth It?".
 const ROUTE = "/guides/transport/sapporo-furano-area-pass";
 const CHECKED = checkedLabel(JRH_CHECKED_ISO);
+const WINTER_CHECKED = checkedLabel("2026-12-02");
+const JRH_FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -23,9 +29,9 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
       route={ROUTE}
       category={{ name: "Transport", href: "/guides/transport" }}
       crumb="Sapporo-Furano Area Pass"
-      title="Sapporo-Furano Area Pass 2026: Price, Area & Is It Worth It?"
-      description="JR Hokkaido's Sapporo-Furano Area Pass is ¥11,000 for 4 days bought ahead (¥12,000 at a station): airport, Otaru, Asahikawa, Biei, Furano. Is it worth it?"
-      h1={<>Sapporo-Furano Area Pass 2026: <br />Price, Area &amp; Is It Worth It?</>}
+      title="JR Sapporo-Furano Area Pass 2026: ¥11,000, 4 Days, Worth It?"
+      description="JR Sapporo-Furano Area Pass: ¥11,000 for 4 days bought ahead (¥12,000 at a station), sold all year. A Sapporo–Furano return via Asahikawa is ¥13,520."
+      h1={<>JR Sapporo-Furano Area Pass 2026: <br />¥11,000 for 4 Days — Worth It in Winter?</>}
       subtitle="Four days of JR Hokkaido between New Chitose Airport, Sapporo, Otaru, Asahikawa, Biei and Furano — with JR Hokkaido's own fare example showing when it pays."
       badges={[`Checked ${CHECKED}`, "¥11,000 · 4 days", "Non-Japanese passports"]}
       updated={updated}
@@ -40,7 +46,9 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.bodyText}>
             JR Hokkaido&apos;s own example: a Sapporo–Furano return via Asahikawa costs ¥13,520 at normal fares, so the
-            ¥11,000 pass is cheaper on that trip alone. Any non-Japanese passport holder can use it. Book the exchange
+            ¥11,000 pass is cheaper on that trip alone. The pass is <strong>sold and valid all year</strong>, so it
+            works from December to March too; add the airport train both ways (¥1,230 each) and the four days save{" "}
+            <strong>¥4,980</strong>. Any non-Japanese passport holder can use it. Book the exchange
             order on Klook or JR-EAST Train Reservation and collect the pass with your passport. JR Hokkaido&apos;s pass
             page, checked {CHECKED}.
           </p>
@@ -103,6 +111,34 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
           },
         },
         {
+          label: "Winter",
+          title: "How much is a Sapporo to Furano ticket in winter, and does the pass cover it?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              A Sapporo–Furano return via Asahikawa is ¥13,520 at normal fares, and the pass covers it in winter: JR
+              Hokkaido sells the pass throughout the year. The direct Furano Lavender Express is summer only on JR
+              Hokkaido&apos;s fare list, so December to March the trip goes by way of Asahikawa.
+            </p>
+          ),
+          table: {
+            head: ["Trip in the 4 days (adult)", "Normal fares", "With the pass (bought ahead)"],
+            rows: [
+              ["Answer: airport both ways + Sapporo–Furano return", "¥15,980", "¥11,000 — saves ¥4,980"],
+              ["Sapporo ⇔ Furano return, via Asahikawa", "¥13,520", "¥11,000 — saves ¥2,520"],
+              ["New Chitose Airport ⇔ Sapporo, Rapid Airport", "¥1,230 each way", "Included"],
+              ["Pass on sale", "—", "Throughout the year, 4 consecutive days"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-02.{" "}
+                <a href={JRH_PASS_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>JR Hokkaido rail passes</a>{" "}
+                and <a href={JRH_FARE_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>JR Hokkaido regular fares</a>.
+              </>
+            ),
+          },
+          ctas: [{ href: sapporoFuranoAreaPass.url, label: "Book the Sapporo-Furano Area Pass on Klook →" }],
+        },
+        {
           label: "Rules",
           title: "What does the Sapporo-Furano Area Pass cover?",
           body: (
@@ -148,7 +184,9 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
           <Link href="/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>Hokkaido 7 day itinerary</Link>{" "}
           show where four pass days fit, and the{" "}
           <Link href="/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>Otaru day trip</Link>{" "}
-          is on the pass too. Going further than Asahikawa? Read the{" "}
+          is on the pass too, and so is the airport train in{" "}
+          <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>New Chitose Airport to Sapporo</Link>{" "}
+          (37 minutes, ¥1,230). Going further than Asahikawa? Read the{" "}
           <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass guide</Link>.
           {" "}In Furano, <Link href="/guides/attractions/furano-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Furano Ski Resort</Link> sells a one-day adult ticket at ¥9,000 from 5 December 2026 to 22 March 2027.
         </p>
@@ -163,16 +201,16 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
           a: "Yes if the four days include a Sapporo–Furano return. JR Hokkaido puts that return via Asahikawa at ¥13,520 in normal fares, more than the ¥11,000 pass.",
         },
         {
+          q: "Can I use the Sapporo-Furano Area Pass in winter?",
+          a: `Yes. JR Hokkaido sells it throughout the year. In winter Sapporo–Furano goes via Asahikawa (¥13,520 return), so the ¥11,000 pass still pays on that trip alone. JR Hokkaido, checked ${WINTER_CHECKED}.`,
+        },
+        {
           q: "Does the Sapporo-Furano Area Pass cover New Chitose Airport?",
-          a: "Yes. JR Hokkaido lists New Chitose Airport among the places the pass connects, along with Sapporo, Otaru, Furano, Biei and Asahikawa.",
+          a: "Yes. JR Hokkaido lists New Chitose Airport among the places the pass connects, along with Sapporo, Otaru, Furano, Biei and Asahikawa. It does not cover JR Hokkaido Bus, the Sapporo streetcar or the Sapporo subway.",
         },
         {
           q: "Can I reserve seats with the Sapporo-Furano Area Pass?",
           a: "Yes, ordinary reserved seats are included. Every JR Hokkaido limited express is reserved-only, so get a seat ticket before boarding.",
-        },
-        {
-          q: "Does the pass cover the Sapporo subway?",
-          a: "No. JR Hokkaido Bus, the Sapporo streetcar and the Sapporo subway are not covered.",
         },
       ]}
       related={[

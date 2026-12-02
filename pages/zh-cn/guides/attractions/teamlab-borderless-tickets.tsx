@@ -44,11 +44,14 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // booking steps under the answer, sold-out and at-the-door questions).
 
 const ROUTE = "/zh-cn/guides/attractions/teamlab-borderless-tickets";
-// Search term first: "teamLab 无界 门票 2026", then the timed-entry booking words (28 Nov 2026).
-const TITLE = "teamLab 无界 门票 2026：指定时段预约方法与价格";
-const H1 = "teamLab 无界 门票 2026：指定时段怎么预约与价格";
+// 2 Dec 2026 (jtk-20261202-C01, CTR): "teamLab 无界美术馆门票 2026" + the official adult price lead the
+// title; the description carries the booking method. Was "teamLab 无界 门票 2026：指定时段预约方法与价格".
+// Prices re-read on teamlab.art/zh-hans/e/borderless-azabudai/ on 2 Dec 2026 (unchanged).
+const TITLE = "teamLab 无界美术馆门票 2026：成人 ¥3,400 起";
+const H1 = "teamLab 无界美术馆门票 2026：成人 ¥3,400 起，指定时段怎么预约";
 const DESC =
-  "teamLab 无界门票 2026：官网 5 步、Klook 4 步预约指定时段。成人 ¥3,400 起，约提前 2 个月的 1 日前后开售。";
+  "teamLab 无界美术馆门票成人 ¥3,400 起。预约方法：官网 5 步或 Klook 4 步，选日期与入场时段在线付款；提前约 2 个月开售。";
+const PRICE_CHECKED = dateLabel("2026-12-02", "zh-cn");
 
 const BORDERLESS_URL = cnTeamlabBorderless.url;
 const GYG_SLUG = "zh-cn-teamlab-borderless-tickets";
@@ -466,7 +469,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
         <Disclosure />
 
         <p className={styles.bodyText}>
-          预约 <strong>teamLab 无界门票</strong>，要在官方销售渠道 teamlab.art 或 Klook 上选好日期和<strong>入场时段（指定时段入场）</strong>并在线付款；门票在<strong>参观日期前两个月的 1 日前后开售</strong>。成人按日期与时段 <strong>¥3,400 起</strong>，13～17 岁 ¥2,800，4～12 岁 ¥1,500，未满 4 岁免费（官网，核查日期 {CHECKED}）。当天票只有在还有余票时才在网上或现场（成人 +¥200）销售。
+<strong>teamLab 无界美术馆门票</strong>成人按日期与时段 <strong>¥3,400 起</strong>，13～17 岁 ¥2,800，4～12 岁 ¥1,500，未满 4 岁免费（官网，核查日期 {PRICE_CHECKED}）。预约方法：在官方销售渠道 teamlab.art 或 Klook 上选好日期和<strong>入场时段（指定时段入场）</strong>并在线付款，门票在<strong>参观日期前两个月的 1 日前后开售</strong>。当天票只有在还有余票时才在网上或现场（成人 +¥200）销售。
         </p>
         <p className={styles.bodyText}>
           还没决定去哪一座？请看{" "}

@@ -533,7 +533,11 @@ export default function ZhCnTokyoGoKartPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/attractions/tokyo-itinerary-with-kids" style={linkStyle}>
               东京亲子行程（英文）
             </Link>
-            有适合全家人的每日安排。想在傍晚步行逛逛吗？
+            有适合全家人的每日安排。全家都能去的室内选择是
+            <Link href="/zh-cn/guides/attractions/teamlab-borderless-tickets" style={linkStyle}>
+              teamLab 无界美术馆门票
+            </Link>
+            （成人 ¥3,400 起，4～12 岁 ¥1,500）。想在傍晚步行逛逛吗？
             <Link href="/guides/attractions/tokyo-night-food-tour" style={linkStyle}>
               东京夜间美食之旅（英文）
             </Link>

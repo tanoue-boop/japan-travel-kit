@@ -40,8 +40,9 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/new-chitose-airport-to-sapporo";
-const TITLE = "新千岁机场到札幌 2026：JR 快速 Airport、巴士票价";
-const H1 = "新千岁机场到札幌 2026：电车与巴士对比、票价与时间";
+// 2026-12-02 (jtk-20261202-C01): time and fare lead, as on the English page.
+const TITLE = "新千岁机场到札幌：JR 37 分钟 ¥1,230（2026）";
+const H1 = "新千岁机场到札幌 2026：JR 37 分钟 ¥1,230，机场巴士约 70 分钟 ¥1,500";
 const DESC =
   "新千岁机场到札幌：JR 快速 Airport 37 分钟 ¥1,230、末班车 23:21，机场巴士约 70 分钟 ¥1,500，出租车打表规则与下雪天怎么走。";
 

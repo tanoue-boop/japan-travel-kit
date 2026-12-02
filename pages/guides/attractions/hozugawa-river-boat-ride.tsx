@@ -16,8 +16,14 @@ import { toeiKyotoStudioParkTicket } from "../../../lib/klook-links-a35";
 // on the hour 9:00-15:00, weekends and holidays leave when full; 5 Jan-9 Mar 2027 at
 // 10:00, 11:30, 13:00, 14:30; inspection days 1 Feb, 10 Feb, 1 Sep 2027).
 // No Klook price is printed (Klook answers automated reads with 403).
+// 2 Dec 2026 (task jtk-20261202-C01, CTR): both pages re-read by node fetch, unchanged; the
+// fare page's winter note ("今年の冬期は、船の囲いを取ったオープン船で運航致します。暖かい服装で
+// お越しください") is the source for "no covered boat this winter". The timetable page prints no
+// departure times for 14-28 Dec; the 2026 calendar PDF linked from it gives winter hours of
+// 10:00-14:30 without per-day colours readable as text, so those dates point to the timetable.
+// Title was "Hozugawa River Boat Ride 2026: Tickets, Price & Times".
 const ROUTE = "/guides/attractions/hozugawa-river-boat-ride";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-02");
 const OFFICIAL = "https://www.hozugawakudari.jp/tickets";
 const TIMETABLE = "https://www.hozugawakudari.jp/service/timetable";
 
@@ -31,9 +37,9 @@ export default function HozugawaRiverBoatRidePage({ updated }: { updated: PageUp
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Hozugawa River Boat Ride"
-      title="Hozugawa River Boat Ride 2026: Tickets, Price & Times"
-      description="The Hozugawa river boat from Kameoka to Arashiyama is ¥6,000 for adults and takes about 2 hours. Departure times, winter boats, closed days and booking."
-      h1={<>Hozugawa River Boat Ride 2026: <br />Tickets, Price &amp; Departure Times</>}
+      title="Hozugawa River Boat Ride: ¥6,000, 2 Hours (Winter 2026)"
+      description="Hozugawa River Boat Ride: ¥6,000 for adults, about 2 hours from Kameoka to Arashiyama. December times, open winter boats from 14 Dec, closed 29 Dec–4 Jan."
+      h1={<>Hozugawa River Boat Ride: ¥6,000, About 2 Hours <br />— December &amp; Winter Times 2026</>}
       subtitle="Hozugawa Kudari, the boat down the gorge from Kameoka to Arashiyama: what it costs, when the boats leave and how to book."
       badges={[`Checked ${CHECKED}`, "¥6,000 adult", "Kyoto"]}
       updated={updated}
@@ -44,6 +50,12 @@ export default function HozugawaRiverBoatRidePage({ updated }: { updated: PageUp
             children from preschool age to elementary school. The trip down the gorge from Kameoka to Arashiyama
             takes <strong>about 2 hours</strong>, depending on the water level. Passengers under 80 cm tall cannot
             board.
+          </p>
+          <p className={styles.bodyText}>
+            In December the boats run on the normal timetable until <strong>13 December</strong>, and winter boats
+            run from <strong>14 December 2026 to 9 March 2027</strong>. This winter Hozugawa Yusen runs them as{" "}
+            <strong>open boats with the enclosure removed</strong>, so there is no covered boat and the operator asks
+            passengers to dress warmly.
           </p>
           <p className={styles.bodyText}>
             Until 13 December 2026, boats run <strong>9:00–15:00</strong>: on weekdays they leave on the hour, and
@@ -59,7 +71,7 @@ export default function HozugawaRiverBoatRidePage({ updated }: { updated: PageUp
         { label: "Adult / child", value: "¥6,000 / ¥4,500" },
         { label: "Time on the river", value: "About 2 hours" },
         { label: "Until 13 Dec 2026", value: "9:00–15:00" },
-        { label: "5 Jan–9 Mar 2027", value: "10:00 · 11:30 · 13:00 · 14:30" },
+        { label: "Winter boats 14 Dec–9 Mar", value: "Open-sided; from 5 Jan 10:00 · 11:30 · 13:00 · 14:30" },
       ]}
       verdict={
         <>
@@ -68,6 +80,35 @@ export default function HozugawaRiverBoatRidePage({ updated }: { updated: PageUp
         </>
       }
       sections={[
+        {
+          label: "December",
+          title: "Does the Hozugawa boat ride run in December?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Yes, every day except 29–31 December. Up to 13 December the boats leave hourly from 9:00 to 15:00 on
+              weekdays; from 14 December the open winter boats take over, and there is no covered boat this winter.
+            </p>
+          ),
+          table: {
+            head: ["December 2026", "Boats"],
+            rows: [
+              ["Answer: runs all month except 29–31 Dec", "Same ¥6,000 / ¥4,500 fare, about 2 hours"],
+              ["1–13 Dec", "Weekdays hourly 9:00–15:00; weekends and holidays as each boat fills"],
+              ["14–28 Dec", "Winter boats, open-sided (enclosure removed); check the timetable for departure times"],
+              ["29 Dec – 4 Jan", "No boats"],
+              ["5 Jan – 9 Mar 2027", "10:00, 11:30, 13:00, 14:30"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-02.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hozugawakudari.jp/tickets</a>{" "}
+                (winter boats from the second Monday of December, open-sided this winter) and{" "}
+                <a href={TIMETABLE} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hozugawakudari.jp/service/timetable</a>.
+              </>
+            ),
+          },
+          ctas: [{ href: hozugawaRiverBoatTicket.url, label: "Book a December Hozugawa boat on Klook →" }],
+        },
         {
           label: "Price",
           title: "How much is the Hozugawa river boat ride?",
@@ -143,23 +184,23 @@ export default function HozugawaRiverBoatRidePage({ updated }: { updated: PageUp
       faq={[
         {
           q: "How much is the Hozugawa river boat ride?",
-          a: `¥6,000 for adults and ¥4,500 for children from preschool age to elementary school. Hozugawa Yusen, checked ${CHECKED}.`,
+          a: `¥6,000 for adults and ¥4,500 for children from preschool age to elementary school; under 80 cm cannot board. Hozugawa Yusen, checked ${CHECKED}.`,
         },
         {
           q: "How long is the Hozugawa boat ride?",
           a: "About 2 hours from Kameoka to Arashiyama, a little shorter or longer depending on the water level.",
         },
         {
-          q: "Does the Hozugawa boat run in winter?",
-          a: "Yes. From 5 January to 9 March 2027 there are four departures a day, at 10:00, 11:30, 13:00 and 14:30. There are no boats from 29 December to 4 January.",
+          q: "Does the Hozugawa boat ride run in December and winter?",
+          a: `Yes. Until 13 December 2026 boats leave 9:00–15:00; winter boats run from 14 December to 9 March 2027, with four departures a day (10:00, 11:30, 13:00, 14:30) from 5 January. There are no boats from 29 December to 4 January. Hozugawa Yusen, checked ${CHECKED}.`,
+        },
+        {
+          q: "Is there a heated or covered boat in winter?",
+          a: "Not this winter. Hozugawa Yusen says the 2026–27 winter boats run as open boats with the enclosure removed, and asks passengers to come in warm clothes.",
         },
         {
           q: "Does it run in the rain?",
           a: "Yes, with a canopy over the boat. It is cancelled in storms and when the river is high.",
-        },
-        {
-          q: "Can young children ride?",
-          a: "Children under 80 cm tall cannot board. Preschool and elementary school children pay the ¥4,500 child fare.",
         },
       ]}
       related={[

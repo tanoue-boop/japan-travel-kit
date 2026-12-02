@@ -284,7 +284,9 @@ const days: Day[] = [
         the dates, hours and admissions for each display with the venue each one was read off. What is
         worth booking is the version of the evening that covers ground: a guided night walk, or the
         open-top bus, whose route is the illumination corridor end to end. If you would rather see one
-        big ticketed display, Tokyo Mega Illumi and Yomiuriland are both sold ahead. Mega Illumi is in
+        big ticketed display, Tokyo Mega Illumi and Yomiuriland are both sold ahead — our{" "}
+        <Link href="/guides/attractions/yomiuriland-tickets">Yomiuriland tickets</Link> guide has the ¥3,100
+        After Pass for Jewellumination evenings (29 October 2026 to 4 April 2027). Mega Illumi is in
         its final season before a pause for the racecourse rebuild: its homepage shows it closed from
         24 December to 1 January, and its last night is 10 January 2027, so a later January trip means
         Yomiuriland.
@@ -696,7 +698,9 @@ const days: Day[] = [
         <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link> sets out for the
         same line. What is worth doing is reserving the Hida seat: it is a single-track line with few
         departures, and standing in a vestibule for two hours is a poor use of the best scenery on the
-        itinerary.
+        itinerary. For a Kyoto half day by river in winter, the{" "}
+        <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa River Boat Ride</Link> runs open
+        winter boats from 14 December (¥6,000, about 2 hours).
       </>
     ),
     picks: [

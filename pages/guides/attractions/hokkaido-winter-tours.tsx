@@ -470,7 +470,10 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText}>
             The pond is about 20 minutes by car or Dohoku bus from JR Biei Station, so a lit visit after a zoo day is
             the part that is hard without a coach. Year-round Furano and Biei tours are compared in our{" "}
-            <Link href="/guides/attractions/furano-biei-tour">Furano and Biei tour guide</Link>.
+            <Link href="/guides/attractions/furano-biei-tour">Furano and Biei tour guide</Link>. Going by train
+            instead, the <Link href="/guides/transport/sapporo-furano-area-pass">JR Sapporo-Furano Area Pass</Link>{" "}
+            (¥11,000 for 4 days, sold all year) covers Asahikawa, Biei and Furano, and the airport run is in{" "}
+            <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>.
           </p>
         </section>
 

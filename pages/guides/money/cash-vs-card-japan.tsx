@@ -279,7 +279,7 @@ const noTipPlaces = [
 const faqItems = [
   {
     q: "Can I rely on cards instead of cash in Japan?",
-    a: `Yes, in most cities: JNTO states that Visa, JCB and Mastercard are accepted at major hotels, department stores, large shopping centres and urban restaurants, 7-Eleven takes seven card brands plus Apple Pay and Google Pay, and Tokyo Metro, Toei and nine other Kanto operators open their gates to a contactless card. Not everywhere: temple and shrine gates, market stalls, buses such as Kyoto City Bus (cash or IC card only) and, in JNTO's words, many rural places "even hotels" still want yen. Arrive with ${DAILY.arrival} and keep ${DAILY.range} a day in cash. Checked ${LAST_CHECKED_ISO}.`,
+    a: `Yes, in most cities — a card works at 5 of the 10 everyday places in this guide's table. JNTO states that Visa, JCB and Mastercard are accepted at major hotels, department stores, large shopping centres and urban restaurants, 7-Eleven takes seven card brands plus Apple Pay and Google Pay, and Tokyo Metro, Toei and nine other Kanto operators open their gates to a contactless card. Not everywhere: temple and shrine gates, market stalls, buses such as Kyoto City Bus (cash or IC card only) and, in JNTO's words, many rural places "even hotels" still want yen. Arrive with ${DAILY.arrival} and keep ${DAILY.range} a day in cash. Checked ${LAST_CHECKED_ISO}.`,
   },
   {
     q: "Where do you still need cash in Japan?",
@@ -340,10 +340,14 @@ const faqItems = [
 ];
 
 // "| Japan Travel Kit" would take this past 60 characters, so the brand is left off (as on the other money guides).
-const pageTitle = "Cash vs Card in Japan 2026: Can You Rely on Cards?";
+// 2 Dec 2026 (task jtk-20261202-C01, CTR): the title is now the answer-shaped question the page is
+// seen for ("can i rely on cards instead of cash in japan"), and the opening counts the by-place
+// table: card yes at 5 of its 10 places, cash or IC card at the other 5. Was "Cash vs Card in Japan
+// 2026: Can You Rely on Cards?". Unrelated "sushi and credit card" impressions are not targeted.
+const pageTitle = "Can You Rely on Cards in Japan? Cash vs Card 2026";
 const pageDescription =
-  "Cards work in most of urban Japan, but temples, stalls, local buses and rural inns want yen. Carry ¥2,000–¥8,000 a day plus ¥10,000–¥20,000 on arrival.";
-const headline = "Cash vs Card in Japan (2026): Can You Rely on Cards, and How Much Yen to Carry?";
+  "Can you rely on cards instead of cash in Japan? Yes at 5 of 10 everyday places; temples, stalls, local buses, rural inns and JR East gates want yen.";
+const headline = "Can You Rely on Cards Instead of Cash in Japan? Cash vs Card 2026 and How Much Yen to Carry";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/money/cash-vs-card-japan") } });
 
@@ -415,7 +419,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Cash vs Card in Japan 2026: <br />Can You Rely on Cards, and How Much Yen to Carry?
+            Can You Rely on Cards Instead of Cash in Japan? <br />Cash vs Card 2026 &amp; How Much Yen to Carry
           </h1>
           <p className={styles.heroSubtitle}>
             Cashless now covers most Japanese spending — and almost none of the places a visitor
@@ -446,13 +450,14 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              Yes, in most cities you can rely on a card in Japan: hotels, department stores, convenience
-              stores, taxis and the gates of Tokyo Metro, Toei and nine other Kanto railways all take Visa
-              or Mastercard.
+              Yes, in most cities you can rely on cards instead of cash in Japan: of the 10 everyday places
+              in our table below, a card works at 5 — convenience stores, hotels, taxis, the Tokyo Metro and
+              Toei gates, and newer vending machines.
             </strong>{" "}
-            Cards do not work at temple and shrine gates (¥200–¥800 admissions), most street-food and
-            market stalls, local buses such as Kyoto City Bus (¥230, cash or IC card only), and some rural
-            inns and ryokan, which JNTO says &ldquo;may still only accept cash, even hotels&rdquo;. Arrive
+            The other 5 still want yen or an IC card: temple and shrine gates (¥200–¥800 admissions), most
+            street-food and market stalls, local buses such as Kyoto City Bus (¥230, cash or IC card only),
+            JR East ticket gates, and some rural inns and ryokan, which JNTO says &ldquo;may still only
+            accept cash, even hotels&rdquo;. Arrive
             with {DAILY.arrival} in yen, then carry {DAILY.range} a day — {DAILY.mid} on a mid-range trip
             — the same figures as our{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--text)", fontWeight: 600 }}>

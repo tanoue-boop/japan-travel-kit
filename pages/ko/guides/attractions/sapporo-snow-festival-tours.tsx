@@ -607,7 +607,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 신치토세 공항에서 삿포로까지 어떻게 가나요?
 </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-<strong>쾌속 에어포트로 33~37분, {AIRPORT_FARE}</strong>입니다. JR 홋카이도 수치이고 대부분의 도착편에 맞는 방법입니다. 아래 표는 지정석 요금, 각 행사장으로 가는 방법, 지하철 1일권 두 종류를 운영사 공식 요금을 기준으로 정리했습니다.
+<strong>쾌속 에어포트로 33~37분, {AIRPORT_FARE}</strong>입니다. JR 홋카이도 수치이고 대부분의 도착편에 맞는 방법입니다. 아래 표는 지정석 요금, 각 행사장으로 가는 방법, 지하철 1일권 두 종류를 운영사 공식 요금을 기준으로 정리했습니다. 공항버스(약 70분 ¥1,500)와 택시까지 비교하려면 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세공항 삿포로 이동 가이드</Link>를 보세요.
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -40,10 +40,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/new-chitose-airport-to-sapporo";
-const TITLE = "สนามบินนิวชิโตเสะ ไปซัปโปโร 2026";
-const H1 = "สนามบินนิวชิโตเสะ ไปซัปโปโร 2026: รถไฟหรือรถบัส ราคาและเวลา";
+// 2026-12-02 (jtk-20261202-C01): time and fare lead, as on the English page.
+const TITLE = "สนามบินนิวชิโตเสะ ไปซัปโปโร: JR 37 นาที";
+const H1 = "สนามบินนิวชิโตเสะ ไปซัปโปโร 2026: รถไฟ JR 37 นาที ¥1,230 รถบัสราว 70 นาที ¥1,500";
 const DESC =
-  "สนามบินนิวชิโตเสะไปซัปโปโร รถไฟ JR 37 นาที ¥1,230 รถบัสราว 70 นาที ¥1,500";
+  "สนามบินนิวชิโตเสะ ไปซัปโปโร รถไฟ JR 37 นาที ¥1,230 รถบัสราว 70 นาที ¥1,500";
 
 const CHECKED = dateLabel("2026-11-28", LOCALE);
 const JRP_CHECKED = dateLabel("2026-11-03", LOCALE);

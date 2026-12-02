@@ -84,7 +84,8 @@ const SEARCH_TERMS = {
   },
   "/guides/attractions/teamlab-borderless-tickets": {
     "zh-tw": "teamLab 無界 門票",
-    "zh-cn": "teamLab 无界 门票",
+    // 2026-12-02 (C01): Simplified title retargeted to "teamLab 无界美术馆门票".
+    "zh-cn": "teamLab 无界美术馆门票",
     ko: "팀랩 보더리스",
     th: "teamLab Borderless",
   },
@@ -294,7 +295,8 @@ const SEARCH_TERMS = {
   "/guides/transport/new-chitose-airport-to-sapporo": {
     "zh-tw": "新千歲機場到札幌",
     "zh-cn": "新千岁机场到札幌",
-    ko: "신치토세 공항 삿포로 가는 법",
+    // 2026-12-02 (C01): Korean title retargeted to "신치토세공항 삿포로 이동".
+    ko: "신치토세공항 삿포로 이동",
     th: "สนามบินนิวชิโตเสะ ไปซัปโปโร",
   },
   // Added 2026-11-29 (TR01): the park's name as Korean, Taiwan / Hong Kong, Simplified Chinese

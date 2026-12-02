@@ -62,6 +62,8 @@ import { hreflangLinks } from "../../../components/Hreflang";
  */
 
 const CHECKED = checkedLabel("2026-11-28");
+/** JR time and fare re-read on 2 Dec 2026 (jtk-20261202-C01). */
+const JR_CHECKED = checkedLabel("2026-12-02");
 const JRP_CHECKED = checkedLabel("2026-11-03");
 
 const ROUTE = "/guides/transport/new-chitose-airport-to-sapporo";
@@ -128,7 +130,7 @@ const faqItems = [
   },
   {
     q: "Can I use the JR Pass or the Hokkaido Rail Pass to Sapporo?",
-    a: `Yes. Both cover JR Hokkaido's Rapid Airport. The Hokkaido Rail Pass starts at ¥22,000 for 5 days bought in advance, so it pays only when the trip also uses JR to Otaru, Asahikawa, Hakodate or towards Niseko; the airport run alone is ¥1,230. The airport buses are private companies and take neither pass.`,
+    a: `Yes. Both cover JR Hokkaido's Rapid Airport, and so does the 4-day Sapporo-Furano Area Pass (¥11,000). The Hokkaido Rail Pass starts at ¥22,000 for 5 days bought in advance, so it pays only when the trip also uses JR to Otaru, Asahikawa, Hakodate or towards Niseko; the airport run alone is ¥1,230. The airport buses are private companies and take neither pass.`,
   },
   {
     q: "What time is the last train from New Chitose Airport to Sapporo?",
@@ -140,9 +142,13 @@ const faqItems = [
   },
 ];
 
-const TITLE = "New Chitose Airport to Sapporo 2026: Train vs Bus & Fares";
+// 2 Dec 2026 (task jtk-20261202-C01, CTR): the official time and fare lead the title, as the
+// "chitose airport to sapporo" results do (ANA / JNTO print 37–40 min). Was "New Chitose Airport
+// to Sapporo 2026: Train vs Bus & Fares". 37 min and ¥1,230 re-read on jrhokkaido.co.jp/airport/
+// and the English regular-fare page on 2 Dec 2026.
+const TITLE = "New Chitose Airport to Sapporo: 37 Min, ¥1,230 (2026)";
 const DESCRIPTION =
-  "New Chitose Airport to Sapporo: JR Rapid Airport 37 min for ¥1,230 until 23:21, airport bus about 70 min for ¥1,500, taxi meter rules and snow-day tips.";
+  "Chitose Airport to Sapporo: JR Rapid Airport 37 min for ¥1,230 (last train 23:21), airport bus about 70 min for ¥1,500. Taxi meter and snow tips.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -266,7 +272,7 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            New Chitose Airport to Sapporo 2026: <br />Train vs Bus, Fares &amp; Times
+            New Chitose Airport to Sapporo: <br />37 Min by JR for ¥1,230, or the Bus (2026)
           </h1>
           <p className={styles.heroSubtitle}>
             The JR Rapid Airport, the airport bus, a taxi and a booked car from New Chitose to central Sapporo — with
@@ -318,7 +324,7 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
               <strong>70 minutes</strong> to Sapporo Station-mae for <strong>¥1,500</strong>, with stops at Susukino and
               Odori and cases in the trunk. A taxi runs on the meter — ¥740 for the first 1.4 km plus 20% from
               10 December to 26 March — so for a fixed price to the hotel door, book a private car before you fly. JR
-              Hokkaido, Hokuto Kotsu and Hokkaido Chuo Bus, checked {CHECKED}.
+              Hokkaido&apos;s time and fare checked {JR_CHECKED}; Hokuto Kotsu and Hokkaido Chuo Bus, checked {CHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Heading straight to the slopes? See{" "}
@@ -350,7 +356,7 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.service, r.snow, r.bags])}
           />
           <p className={styles.bodyText} style={note}>
-            Last checked: 2026-11-28. Sources: {ext(JR_AIRPORT_URL, "JR Hokkaido, Rapid Airport")};{" "}
+            Last checked: 2026-12-02 (JR time and fare; bus and taxi rows 2026-11-28). Sources: {ext(JR_AIRPORT_URL, "JR Hokkaido, Rapid Airport")};{" "}
             {ext(JR_EN_URL, "JR Hokkaido, airport travel information (English)")}; {ext(JR_FARE_URL, "JR Hokkaido fares")};{" "}
             {ext(BUS_URL, "Hokkaido Chuo Bus, airport bus timetable")}; {ext(HOKUTO_URL, "Hokuto Kotsu, Sapporo city centre line")};{" "}
             {ext(TAXI_URL, "Hokuto Kotsu Chitose taxi fares")}; {ext(CTS_BUS_URL, "New Chitose Airport bus platforms")}. Bus times are
@@ -412,7 +418,9 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
             run by private companies. Whether either pays is another question. The{" "}
             <Link href="/guides/transport/hokkaido-rail-pass">Hokkaido Rail Pass</Link> is ¥22,000 for 5 days bought in
             advance (JR Hokkaido, {CHECKED}), against ¥1,230 each way to the airport, so it earns its price only with
-            longer JR days: Otaru, Asahikawa, Hakodate, or the train via Otaru towards Niseko. The nationwide Japan Rail
+            longer JR days: Otaru, Asahikawa, Hakodate, or the train via Otaru towards Niseko. For Furano and Biei only,
+            the <Link href="/guides/transport/sapporo-furano-area-pass">JR Sapporo-Furano Area Pass</Link> (¥11,000 for 4
+            days) also covers the airport train both ways. The nationwide Japan Rail
             Pass, ¥53,000 for 7 days ({JRP_CHECKED}), makes sense only if the same week includes shinkansen travel on
             Honshu.
           </p>

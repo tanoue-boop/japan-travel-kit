@@ -576,7 +576,9 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             JR and subway rides on an IC card at about ¥620–¥840; a single sightseeing day on the 24-hour
             subway ticket with one or two decks is costed route by route in our{" "}
             <Link href="/guides/attractions/tokyo-1-day-itinerary">Tokyo 1 day itinerary</Link>). The
-            part that has to be cash (some temples, market stalls, coin lockers) is smaller; our{" "}
+            part that has to be cash (some temples, market stalls, coin lockers) is smaller — place by place,{" "}
+            <Link href="/guides/money/cash-vs-card-japan">can you rely on cards instead of cash in Japan</Link> counts
+            where a card works and where it does not; our{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan">how much yen to bring guide</Link> sizes it, and
             our <Link href="/guides/money/currency-exchange-japan">currency exchange in Japan</Link> guide compares the
             airport counters, city bureaux and ATMs for getting that cash. Which machines take a foreign card,

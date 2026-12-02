@@ -17,10 +17,16 @@ import { yomiurilandTicket } from "../../../lib/klook-links-a35";
 // workshops, Giant Sky River in pool season). "35 minutes from Shinjuku" is the park's
 // own English page (yomiuriland.com/en/ redirects to its feature page). Hours are on
 // a daily calendar, so none are printed. No Klook price is printed (403).
+// 2 Dec 2026 (task jtk-20261202-C01, CTR): /charge/ re-read, unchanged. Jewellumination dates are
+// from Yomiuriland's own release of 30 Oct 2026 (yomiuriland.co.jp/news/wp-content/uploads/
+// 2026/10/release_20261030.pdf): 29 Oct 2026 - 4 Apr 2027, 138 days excluding closed days
+// (planned); weekdays 1-12 Mar 2027 daytime only. Title was "Yomiuriland Tickets 2026: One-Day
+// Pass Price & Booking".
 const ROUTE = "/guides/attractions/yomiuriland-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-02");
 const OFFICIAL = "https://www.yomiuriland.com/charge/";
 const HOURS = "https://www.yomiuriland.com/information/";
+const JEWEL_RELEASE = "https://yomiuriland.co.jp/news/wp-content/uploads/2026/10/release_20261030.pdf";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -32,9 +38,9 @@ export default function YomiurilandTicketsPage({ updated }: { updated: PageUpdat
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Yomiuriland Tickets"
-      title="Yomiuriland Tickets 2026: One-Day Pass Price & Booking"
-      description="Yomiuriland One-Day Pass is ¥5,900 for adults (¥5,500 online), After Pass from ¥3,100 on illumination nights. What's included, what isn't, how to book."
-      h1={<>Yomiuriland Tickets 2026: <br />One-Day Pass Price &amp; How to Book</>}
+      title="Yomiuriland Tickets 2026: One-Day Pass ¥5,900, ¥5,500 Online"
+      description="Yomiuriland tickets: One-Day Pass ¥5,900 for adults (¥5,500 online), After Pass from 15:00 ¥3,100 on Jewellumination nights, 29 Oct 2026 to 4 Apr 2027."
+      h1={<>Yomiuriland Tickets 2026: <br />One-Day Pass ¥5,900 (¥5,500 Online) &amp; Jewellumination</>}
       subtitle="Tokyo's big amusement park in Inagi: what the One-Day Pass costs, which rides it leaves out and the cheaper evening pass."
       badges={[`Checked ${CHECKED}`, "¥5,900 adult", "Tokyo"]}
       updated={updated}
@@ -48,7 +54,9 @@ export default function YomiurilandTicketsPage({ updated }: { updated: PageUpdat
             park&apos;s connecting gate.
           </p>
           <p className={styles.bodyText}>
-            On Jewellumination nights the <strong>After Pass from 15:00 is ¥3,100</strong> for adults (¥2,800
+            <strong>Jewellumination</strong>, the park&apos;s winter illumination, runs from{" "}
+            <strong>29 October 2026 to 4 April 2027</strong> (138 days, closed days excluded; weekdays 1–12 March
+            2027 are daytime only). On those nights the <strong>After Pass from 15:00 is ¥3,100</strong> for adults (¥2,800
             online). Opening hours change by day; check the park&apos;s{" "}
             <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>hours and calendar page</a>. Klook sells
             the ticket as well. Yomiuriland price page, checked {CHECKED}.
@@ -117,6 +125,33 @@ export default function YomiurilandTicketsPage({ updated }: { updated: PageUpdat
           ctas: [{ href: yomiurilandTicket.url, label: "Book the One-Day Pass on Klook →" }],
         },
         {
+          label: "Jewellumination",
+          title: "When is Yomiuriland Jewellumination 2026–27?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              From 29 October 2026 to 4 April 2027, on 138 days excluding closed days. The After Pass from 15:00 is
+              the cheaper ticket for an evening visit.
+            </p>
+          ),
+          table: {
+            head: ["Jewellumination 2026 Growing Light", "Detail"],
+            rows: [
+              ["Answer: 29 Oct 2026 – 4 Apr 2027", "138 days, closed days excluded (planned)"],
+              ["1–12 Mar 2027, weekdays", "No illumination; daytime park only"],
+              ["Evening ticket", "After Pass from 15:00: ¥3,100 adult (¥2,800 online)"],
+              ["Hours", "By date — see the park's calendar"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-02.{" "}
+                <a href={JEWEL_RELEASE} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Yomiuriland release, 30 Oct 2026 (Japanese)</a>{" "}
+                and <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>yomiuriland.com/charge/</a>.
+              </>
+            ),
+          },
+          ctas: [{ href: yomiurilandTicket.url, label: "Book Yomiuriland tickets on Klook →" }],
+        },
+        {
           label: "HANA・BIYORI",
           title: "Does the Yomiuriland pass include HANA・BIYORI?",
           body: (
@@ -163,8 +198,8 @@ export default function YomiurilandTicketsPage({ updated }: { updated: PageUpdat
           a: "Yes, through the connecting gate inside the amusement park only, not from HANA・BIYORI's own entrance.",
         },
         {
-          q: "Can I buy Yomiuriland tickets on Klook?",
-          a: "Yes, Klook sells Yomiuriland admission. Yomiuriland also sells its own online tickets.",
+          q: "When is Yomiuriland Jewellumination?",
+          a: `From 29 October 2026 to 4 April 2027, 138 days excluding closed days; on weekdays from 1 to 12 March 2027 the park opens by day only. Yomiuriland release, checked ${CHECKED}.`,
         },
       ]}
       related={[

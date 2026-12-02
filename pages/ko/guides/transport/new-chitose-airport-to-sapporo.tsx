@@ -40,10 +40,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/new-chitose-airport-to-sapporo";
-const TITLE = "신치토세 공항 삿포로 가는 법 2026: 쾌속 에어포트";
-const H1 = "신치토세 공항 삿포로 가는 법 2026: 열차와 버스, 요금, 시간";
+// 2026-12-02 (jtk-20261202-C01, CTR): title now leads with "신치토세공항 삿포로 이동" (the phrase
+// Korean top results use, e.g. GLTJP's guide) plus the English page's 37 min / ¥1,230. Was
+// "신치토세 공항 삿포로 가는 법 2026: 쾌속 에어포트".
+const TITLE = "신치토세공항 삿포로 이동 2026: JR 37분 ¥1,230";
+const H1 = "신치토세공항 삿포로 이동 2026: JR 37분 ¥1,230, 공항버스 약 70분 ¥1,500";
 const DESC =
-  "신치토세 공항에서 삿포로까지 JR 쾌속 에어포트 37분 ¥1,230, 막차 23:21. 공항버스는 약 70분 ¥1,500입니다.";
+  "신치토세공항 삿포로 이동: JR 쾌속 에어포트 37분 ¥1,230(막차 23:21), 공항버스 약 70분 ¥1,500.";
 
 const CHECKED = dateLabel("2026-11-28", LOCALE);
 const JRP_CHECKED = dateLabel("2026-11-03", LOCALE);

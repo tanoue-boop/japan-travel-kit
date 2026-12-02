@@ -116,7 +116,8 @@ export default function NabanaNoSatoIlluminationTicketsPage({ updated }: { updat
           For the rest of the trip, see <Link href="/guides/attractions/nagashima-spa-land-tickets" style={linkStyle}>Nagashima Spa Land tickets</Link>, the
           <Link href="/guides/attractions/nagoya-2-day-itinerary" style={linkStyle}>Nagoya 2-day itinerary</Link> and the
           <Link href="/guides/attractions/japan-winter-itinerary" style={linkStyle}>Japan winter itinerary</Link>. For a light show near Tokyo, see
-          the <Link href="/guides/attractions/sagamiko-illumillion-tickets" style={linkStyle}>Sagamiko Illumillion</Link>.
+          the <Link href="/guides/attractions/sagamiko-illumillion-tickets" style={linkStyle}>Sagamiko Illumillion</Link>, or{" "}
+          <Link href="/guides/attractions/yomiuriland-tickets" style={linkStyle}>Yomiuriland tickets</Link> for Jewellumination (One-Day Pass ¥5,900, After Pass ¥3,100).
           {" "}For a daytime plan in Mie with children, the <Link href="/guides/attractions/suzuka-circuit-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Suzuka Circuit Park</Link> passport is from ¥4,800 online for adults.
         </p>
       }
