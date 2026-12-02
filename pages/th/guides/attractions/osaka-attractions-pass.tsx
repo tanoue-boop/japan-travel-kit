@@ -680,7 +680,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             สำหรับสวนสนุก ดู{" "}
-            <Link href="/th/guides/attractions/usj-tickets-express-pass" style={LINK}>คู่มือตั๋ว Universal Studios Japan และ Express Pass</Link>{" "}
+            <Link href="/th/guides/attractions/usj-tickets-express-pass" style={LINK}>บัตร USJ และ USJ Express Pass มีกี่แบบ ราคาเท่าไหร่</Link>{" "}
             สำหรับพิพิธภัณฑ์สัตว์น้ำ ดู{" "}
             <Link href="/th/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={LINK}>คู่มือตั๋วไคยูคัง</Link>{" "}
             ส่วน{" "}
@@ -709,7 +709,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/th/guides/attractions/osaka-castle-tickets", title: "ตั๋วปราสาทโอซาก้า 2026: ราคา เวลาเปิด" },
             { href: "/th/guides/attractions/umeda-sky-building-tickets", title: "ตั๋ว Umeda Sky Building 2026: ราคา" },
             { href: "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋วพิพิธภัณฑ์สัตว์น้ำไคยูคัง 2026: ราคา" },
-            { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร Universal Studios Japan มีกี่แบบ + Express Pass" },
+            { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ Express Pass 2026｜มีกี่แบบ ราคา" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Nankai Rapi:t (2026): รถไฟจากสนามบินคันไซแบบไหนดี (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-metro-pass", title: "Osaka Metro Pass กับ Enjoy Eco Card (2026): ซื้อแบบไหนดี (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-osaka", title: "เที่ยวโอซาก้า (2026): ที่ไหนใช้พาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },

@@ -794,7 +794,7 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             สังเกตสิ่งที่<strong>ไม่อยู่</strong>ในรายการชุดตั๋วของพิพิธภัณฑ์ <strong>ชิงช้าสวรรค์ยักษ์เท็มโปซัน</strong> สูง 112.5 เมตรจากพื้น และเป็นหนึ่งในชิงช้าสวรรค์ที่ใหญ่ที่สุดในโลก อยู่ใน Harbor Village เดียวกับพิพิธภัณฑ์ แต่ดำเนินการโดยผู้ให้บริการคนละราย จึงไม่มีชุดตั๋วทางการแบบพิพิธภัณฑ์ + ชิงช้าสวรรค์ ให้ซื้อตั๋วชิงช้าสวรรค์ในวันนั้น ถ้าทริปของคุณมี Universal Studios Japan แพ็กเกจตั๋วรวม <strong>Captain Line</strong> เป็นตัวเลือกที่ควรพิจารณา เพราะนั่งเรือ 10 นาทีจาก Universal City Port ถึงหน้าประตูพิพิธภัณฑ์ ทำให้สามารถเที่ยวทั้งสองสถานที่ที่อยู่คนละฝั่งของอ่าวได้ภายในช่วงบ่ายเดียว สิ่งที่ต้องจองสำหรับสวนสนุกอยู่ใน{" "}
             <Link href="/th/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
-              คู่มือบัตร USJ และ Express Pass
+              บัตร USJ มีกี่แบบ และ Express Pass ราคาเท่าไหร่
             </Link>{" "}
             และข้อมูลเปรียบเทียบที่พักในย่านยูนิเวอร์แซลซิตี้ ซึ่งสามารถนั่งเรือข้ามไปยังพิพิธภัณฑ์ได้ อยู่ใน{" "}
             <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>

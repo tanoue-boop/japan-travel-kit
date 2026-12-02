@@ -579,7 +579,11 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/osaka-attractions-pass" hrefLang="en" style={linkStyle}>
               คู่มือ Osaka Amazing Pass (ภาษาอังกฤษ)
             </Link>{" "}
-            มีรายชื่อสถานที่กว่า 40 แห่ง ราคาพาส 2 วัน และสถานที่ใหญ่ 2 แห่งที่ใช้ไม่ได้ และ{" "}
+            มีรายชื่อสถานที่กว่า 40 แห่ง ราคาพาส 2 วัน และสถานที่ใหญ่ 2 แห่งที่ใช้ไม่ได้ (วันไป Universal Studios Japan ต้องซื้อบัตรแยก ดู{" "}
+            <Link href="/th/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
+              บัตร USJ มีกี่แบบ และ Express Pass ราคาเท่าไหร่
+            </Link>
+            ) และ{" "}
             <Link href="/guides/attractions/things-to-do-osaka" hrefLang="en" style={linkStyle}>
               สิ่งที่น่าทำในโอซาก้า (ภาษาอังกฤษ)
             </Link>{" "}

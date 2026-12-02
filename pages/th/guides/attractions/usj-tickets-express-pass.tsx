@@ -53,10 +53,13 @@ const ROUTE = "/th/guides/attractions/usj-tickets-express-pass";
 // kinds there are — before "express pass". Title and H1 now read บัตร → Universal Studios Japan → มีกี่แบบ →
 // Express Pass, in that order. The title runs past the 35-glyph Thai budget (Latin letters are narrow; the
 // full park name is the query), so "2026" moves to the H1.
-const TITLE = "บัตร Universal Studios Japan มีกี่แบบ + Express Pass";
-const H1 = "บัตร Universal Studios Japan ปี 2026 มีกี่แบบ และ Express Pass ราคาเท่าไหร่";
+// 2 Dec 2026 (R03): the landing terms are now led by "usj express pass" (English) and "บัตร usj" (the short
+// Thai form). Title and H1 read บัตร USJ → USJ Express Pass → 2026 → มีกี่แบบ → ราคา; the full park name stays
+// in the H1 and the description. Prices are the official Web Ticket Store calendar read on 2 Dec 2026.
+const TITLE = "บัตร USJ Express Pass 2026｜มีกี่แบบ ราคา";
+const H1 = "บัตร USJ และ USJ Express Pass 2026 มีกี่แบบ ราคาเท่าไหร่ (Universal Studios Japan)";
 const DESC =
-  "บัตร USJ มี 1 วัน 1.5 วัน 2 วัน ราคาตามวัน Express Pass ราคาเท่าไหร่ 4 กับ 7 ต่างกันยังไง";
+  "บัตร USJ มี 3 แบบ 1 วัน ¥8,400–¥11,900 ส่วน USJ Express Pass มี 5 แบบ เริ่ม ¥6,800";
 
 const LOCALE = "th" as const;
 const GYG_SLUG = "th-usj-tickets-express-pass";
@@ -68,68 +71,94 @@ const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
 const VARIANT_PRICE = "แตกต่างตามวันเข้าสวน — แสดงตอนชำระเงิน";
 const CHECKED_R07 = dateLabel("2026-11-22", LOCALE);
 const USJ_MULTIDAY_URL = "https://www.usj.co.jp/web/ja/jp/enjoy/multi-day-pass-plan";
+// 2 Dec 2026 (R03): the WEB Ticket Store price calendar (1DBASIC / 1HDBASIC / 2DBASIC, entry dates 2 Dec 2026 –
+// 31 Jan 2027, the dates on sale that day), the ticket line-up and three Express Pass product pages.
+const CHECKED_R03 = dateLabel("2026-12-02", LOCALE);
+const USJ_STORE_URL = "https://store.usj.co.jp/ja/jp/store/c/ticket";
+const USJ_LINEUP_URL = "https://www.usj.co.jp/web/ja/jp/tickets/lineup";
+const USJ_EP_STORE_URL = "https://store.usj.co.jp/ja/jp/store/c/expresspass";
 
 // 22 Nov 2026 (R07): the two tables under the opening answer — admission ticket types, then Express Pass
 // types. No yen: USJ prices both per date, and usj.co.jp list pages disagree on "from" prices (see the
 // price section). The 1.5-day rule is USJ's own multi-day page, read through the search index on 22 Nov 2026.
+// 2 Dec 2026 (R03): yen ranges from the WEB Ticket Store price calendar for entry dates 2 Dec 2026 – 31 Jan 2027
+// (adult / child 4–11 / senior 65+): 1-day ¥8,400–¥11,900 / ¥5,500–¥7,400 / ¥7,600–¥10,700; 1.5-day
+// ¥13,600–¥18,200 / ¥8,900–¥11,300; 2-day ¥16,000–¥21,400 / ¥10,500–¥13,300. Cheapest date 7 Jan 2027; the top
+// price fell on 4–5, 11–12 and 25–30 Dec 2026.
 const admissionRows = [
   {
     ticket: "สรุป: มาวันเดียวซื้อ Studio Pass 1 วัน",
     what: "อยู่โอซาก้า 2 วันขึ้นไปและอยากเที่ยว USJ สองวัน ให้เลือก Studio Pass แบบ 2 วัน (เฉลี่ยต่อวันมักถูกกว่า) ถ้ามาถึงโอซาก้าช่วงบ่าย ให้เลือก Studio Pass แบบ 1.5 วัน",
-    price: "ทุกแบบราคาตามวันเข้าสวน — ไม่มีราคาคงที่",
+    price: "ผู้ใหญ่ ¥8,400–¥11,900 (1 วัน) — ราคาตามวันเข้าสวน",
   },
   {
     ticket: "Studio Pass 1 วัน",
     what: "เข้าสวนได้ 1 วันเต็ม เล่นเครื่องเล่นทั่วไปด้วยคิวปกติ",
-    price: "กำหนดตามวัน — ราคาของวันนั้นแสดงตอนชำระเงิน",
+    price: "ผู้ใหญ่ ¥8,400–¥11,900 / เด็ก 4–11 ปี ¥5,500–¥7,400 / ผู้สูงอายุ 65 ปีขึ้นไป ¥7,600–¥10,700",
   },
   {
     ticket: "Studio Pass 1.5 วัน",
     what: "วันแรกเข้าได้ตั้งแต่ 15:00 วันที่สองเข้าได้ตั้งแต่สวนเปิด เหมาะกับวันที่เดินทางมาถึงโอซาก้า",
-    price: "กำหนดตามวัน — ราคาของวันนั้นแสดงตอนชำระเงิน",
+    price: "ผู้ใหญ่ ¥13,600–¥18,200 / เด็ก ¥8,900–¥11,300",
   },
   {
     ticket: "Studio Pass 2 วัน",
     what: "เข้าสวนได้ 2 วันติดต่อกัน",
-    price: "กำหนดตามวัน — ราคาของวันนั้นแสดงตอนชำระเงิน",
+    price: "ผู้ใหญ่ ¥16,000–¥21,400 / เด็ก ¥10,500–¥13,300",
   },
   {
     ticket: "Express Pass (ซื้อเพิ่ม)",
     what: "ไม่ใช่บัตรเข้าสวน — ต้องมี Studio Pass ของวันเดียวกันด้วย",
-    price: "กำหนดตามวัน (ดูตารางถัดไป)",
+    price: "เริ่มต้น ¥6,800 (Express Pass 4) — ดูตารางถัดไป",
   },
 ];
 
+// 2 Dec 2026 (R03): type × main rides × who it suits. The five types and "from" prices are the official ticket
+// line-up; the ride lists are the three Express Pass products the WEB Ticket Store recommended on 2 Dec 2026
+// (EXP0009, EXP0084, EXP0049), each with a Super Nintendo World area entry time. No ride list is printed for 7, 8
+// and Premium beyond what the line-up says, because their versions were not open to read without a date.
 const expressTypeRows = [
   {
-    type: "สรุป: ส่วนใหญ่เลือก Express Pass 7",
-    covers: "มาครั้งแรกและมีวันเดียวในวันเสาร์อาทิตย์หรือวันหยุด เลือก 7 วันที่คนน้อยให้เลือก Express Pass 4 ถ้าไปเพราะ Super Nintendo World เลือกเวอร์ชันที่รวมสิทธิ์เข้าโซน",
-    snw: "เฉพาะเวอร์ชันที่ระบุ",
-    where: "USJ WEB Ticket Store / Lawson Ticket / Klook — เปิดขายประมาณ 2 เดือนก่อนวันเข้าสวน",
+    type: "สรุป: มาครั้งแรก วันคนเยอะ → Express Pass 7 / วันธรรมดา → Express Pass 4",
+    price: "เริ่มต้น ¥6,800 (4) ถึง ¥27,600 (Premium)",
+    covers: "ตัวเลขในชื่อคือจำนวนเครื่องเล่นที่ลัดคิวได้ รายชื่อเครื่องเล่นกำหนดตามเวอร์ชัน ถ้าไปเพราะ Super Nintendo World ให้เลือกเวอร์ชันที่มีเวลาเข้าโซนพิมพ์ไว้",
+    bestFor: "มีวันเดียวในวันเสาร์อาทิตย์หรือวันหยุด: 7 ขึ้นไป วันที่คนน้อยหรือมาซ้ำ: 4",
   },
   {
-    type: "Express Pass 4",
-    covers: "ลัดคิวได้ 4 เครื่องเล่น — รายชื่อเครื่องเล่นที่ใช้ได้ขึ้นอยู่กับเวอร์ชันและวันที่เข้าชม",
-    snw: "เฉพาะเวอร์ชันที่ระบุ",
-    where: "WEB Ticket Store, Lawson Ticket, Klook",
+    type: "Express Pass 4 ～トロッコ＆ジュラシック・パーク～",
+    price: "เริ่มต้น ¥6,800 (Express Pass 4)",
+    covers: "Donkey Kong's Crazy Mine Cart, Yoshi's Adventure, Minion Mayhem, JAWS หรือ Jurassic Park The Ride (เลือก 1) + เวลาเข้าโซน Super Nintendo World",
+    bestFor: "ครอบครัวที่อยากได้ Donkey Kong Country — บางเครื่องเล่นต้องสูง 107 ซม. ขึ้นไป",
+  },
+  {
+    type: "Express Pass 4 ～レース＆シアター～",
+    price: "เริ่มต้น ¥6,800 (Express Pass 4)",
+    covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Harry Potter and the Forbidden Journey, Minion Mayhem หรือ Detective Conan 4-D (เลือก 1) + เวลาเข้าโซน Super Nintendo World",
+    bestFor: "อยากได้ทั้ง Mario Kart และ Harry Potter ในพาสเดียว — บางเครื่องเล่นต้องสูง 122 ซม. ขึ้นไป",
+  },
+  {
+    type: "Express Pass 5 ～アドベンチャースペシャル～",
+    price: "เริ่มต้น ¥12,200 (Express Pass 5)",
+    covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Hollywood Dream The Ride, The Flying Dinosaur, Minion Mayhem + เวลาเข้าโซน Super Nintendo World",
+    bestFor: "สายรถไฟเหาะ — บางเครื่องเล่นต้องสูง 132 ซม. ขึ้นไป",
   },
   {
     type: "Express Pass 7",
-    covers: "ลัดคิวได้ 7 เครื่องเล่น — รายชื่อเครื่องเล่นกำหนดตามเวอร์ชันเช่นกัน",
-    snw: "เฉพาะเวอร์ชันที่ระบุ",
-    where: "WEB Ticket Store, Lawson Ticket, Klook",
+    price: "เริ่มต้น ¥14,100",
+    covers: "ลัดคิวเครื่องเล่นที่กำหนด 7 รายการ — รายชื่อกำหนดตามเวอร์ชันและวัน",
+    bestFor: "มาครั้งแรก มีวันเดียว วันเสาร์อาทิตย์หรือวันหยุด",
   },
   {
-    type: "Express Pass Premium และ Express Pass 4 ตามธีม",
-    covers: "ขายเฉพาะช่วงวันเข้าสวนที่กำหนด แต่ละแบบมีรายชื่อเครื่องเล่นของตัวเอง",
-    snw: "แตกต่างตามเวอร์ชัน",
-    where: "ตรวจสอบวันที่เปิดขายผ่านแต่ละช่องทาง",
+    type: "Express Pass 8",
+    price: "เริ่มต้น ¥15,500",
+    covers: "ลัดคิวเครื่องเล่นที่กำหนด 8 รายการ — รายชื่อกำหนดตามเวอร์ชันและวัน",
+    bestFor: "อยากเล่นให้ครบที่สุดในวันเดียว",
   },
   {
-    type: "ที่ประตูสวนในวันนั้น",
-    covers: "—",
-    snw: "—",
-    where: "ไม่มีขาย — USJ ไม่ขายบัตรที่ประตูในวันนั้นแล้ว ต้องซื้อออนไลน์ก่อนไป",
+    type: "Express Pass Premium",
+    price: "เริ่มต้น ¥27,600",
+    covers: "ลัดคิวได้ทุกเครื่องเล่นที่อยู่ในระบบ Express Pass",
+    bestFor: "วันที่คนเยอะที่สุด เช่น ช่วงปลายปี และไม่อยากเลือกเครื่องเล่น",
   },
 ];
 
@@ -192,7 +221,13 @@ const pricingRows = [
   {
     what: "ราคาเริ่มต้นอย่างเป็นทางการ",
     usj: "Express Pass 4 เริ่มต้น ¥6,800, 5 เริ่มต้น ¥12,200, 7 เริ่มต้น ¥14,100, 8 เริ่มต้น ¥15,500, Premium เริ่มต้น ¥27,600 (รวมภาษี ราคาเดียวทุกช่วงอายุ) ราคาเปลี่ยนตามจำนวนบัตรคงเหลือ",
-    source: "หน้ารายการบัตร usj.co.jp (ตรวจสอบเมื่อ 30 พฤศจิกายน 2026)",
+    source: "หน้ารายการบัตร usj.co.jp (ตรวจสอบเมื่อ 30 พฤศจิกายน 2026 และ 2 ธันวาคม 2026)",
+  },
+  // 2 Dec 2026 (R03): the WEB Ticket Store price calendar, entry dates 2 Dec 2026 – 31 Jan 2027.
+  {
+    what: "ราคา Studio Pass ตามปฏิทินราคา",
+    usj: "ผู้ใหญ่ 1 วัน ¥8,400–¥11,900, 1.5 วัน ¥13,600–¥18,200, 2 วัน ¥16,000–¥21,400 สำหรับวันเข้าสวน 2 ธันวาคม 2026 – 31 มกราคม 2027 ถูกที่สุดคือ 7 มกราคม 2027 และแพงที่สุด (1 วัน ¥11,900) คือ 4–5, 11–12 และ 25–30 ธันวาคม 2026",
+    source: "ปฏิทินราคา WEB Ticket Store ของ USJ (ตรวจสอบเมื่อ 2 ธันวาคม 2026)",
   },
   {
     what: "เป็นแบบนี้มาตั้งแต่เมื่อไร",
@@ -332,7 +367,20 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "บัตร Universal Studios Japan มีกี่แบบ?",
-    a: `บัตรเข้าสวน (Studio Pass) มี 3 แบบหลัก: 1 วัน, 1.5 วัน (วันแรกเข้าได้ตั้งแต่ 15:00 วันที่สองตั้งแต่สวนเปิด) และ 2 วันติดต่อกัน ส่วน Express Pass เป็นบัตรลัดคิวที่ต้องซื้อเพิ่ม มีแบบหลักคือ Express Pass 4 และ Express Pass 7 และบางเวอร์ชันรวมสิทธิ์เข้าโซน Super Nintendo World ทุกแบบราคาตามวันเข้าสวน และ Express Pass ใช้แทนบัตรเข้าสวนไม่ได้ ตรวจสอบบน usj.co.jp เมื่อ ${CHECKED_R07}`,
+    a: `บัตรเข้าสวน (Studio Pass) มี 3 แบบหลัก: 1 วัน (ผู้ใหญ่ ¥8,400–¥11,900), 1.5 วัน (¥13,600–¥18,200 วันแรกเข้าได้ตั้งแต่ 15:00) และ 2 วันติดต่อกัน (¥16,000–¥21,400) ตามปฏิทินราคาของ USJ สำหรับวันเข้าสวน 2 ธันวาคม 2026 – 31 มกราคม 2027 ส่วน Express Pass เป็นบัตรลัดคิวที่ต้องซื้อเพิ่ม มี 5 แบบ: 4 (เริ่มต้น ¥6,800), 5 (¥12,200), 7 (¥14,100), 8 (¥15,500) และ Premium (¥27,600) Express Pass ใช้แทนบัตรเข้าสวนไม่ได้ ตรวจสอบบน usj.co.jp เมื่อ ${CHECKED_R03}`,
+  },
+  // 2 Dec 2026 (R03): the three question headings the task asks for, also in the FAQPage markup.
+  {
+    q: "Express Pass จำเป็นไหม?",
+    a: `ไม่จำเป็นเสมอไป Studio Pass อย่างเดียวก็เข้าสวนและเล่นเครื่องเล่นด้วยคิวปกติได้ Express Pass คุ้มในวันเสาร์อาทิตย์ วันหยุด และช่วงปลายปี — ปฏิทินราคาของ USJ เองตั้งราคา Studio Pass 1 วันสูงสุดที่ ¥11,900 ในวันที่ 4–5, 11–12 และ 25–30 ธันวาคม 2026 ซึ่งเป็นสัญญาณว่าวันนั้นคนเยอะ ส่วนวันธรรมดาที่ราคา ¥8,400–¥9,400 มักไม่ต้องซื้อ ตรวจสอบเมื่อ ${CHECKED_R03}`,
+  },
+  {
+    q: "Express Pass ซื้อที่ไหน?",
+    a: `ซื้อออนไลน์เท่านั้น: USJ WEB Ticket Store (ทางการ), Lawson Ticket หรือตัวแทนอย่าง Klook และ GetYourGuide ที่ประตูสวนไม่มีขายบัตรในวันนั้นแล้ว WEB Ticket Store แสดงเวอร์ชันที่ซื้อได้หลังจากเลือกวันเข้าสวนและจำนวนคน และไม่รับยกเลิกหลังซื้อ ตรวจสอบเมื่อ ${CHECKED_R03}`,
+  },
+  {
+    q: "Express Pass ขายหมดเมื่อไร?",
+    a: `ไม่มีวันที่แน่นอน USJ ระบุว่า Express Pass มีจำนวนจำกัดต่อวันและมักขายหมดล่วงหน้า และราคาเปลี่ยนตามจำนวนบัตรคงเหลือ บัตรเปิดขายประมาณ 2 เดือนก่อนวันเข้าสวน วันเสาร์อาทิตย์ วันหยุด และ 25–30 ธันวาคมควรซื้อทันทีที่เปิดขาย ตรวจสอบเมื่อ ${CHECKED_R03}`,
   },
   {
     q: "ไม่มี Express Pass เล่นได้ไหม?",
@@ -340,7 +388,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "USJ Express Pass กับ Fast Pass คือสิ่งเดียวกันไหม?",
-    a: `ในทางปฏิบัติ ใช่ บัตรลดเวลาต่อคิวแบบเสียเงินของยูนิเวอร์แซล สตูดิโอ เจแปน ชื่อว่า Universal Express Pass และ "USJ fast pass" คือชื่อที่นักท่องเที่ยวจำนวนมากใช้ค้นหา หน้าบัตรของ USJ เองไม่มีสินค้าแยกที่ชื่อ Fast Pass ขายหลัก ๆ เป็น Express Pass 4 และ Express Pass 7 ใช้ได้เฉพาะวันที่ระบุ และต้องมี Studio Pass ของวันเดียวกัน ตรวจสอบบน usj.co.jp เมื่อ ${CHECKED_USJ}`,
+    a: `ในทางปฏิบัติ ใช่ บัตรลดเวลาต่อคิวแบบเสียเงินของยูนิเวอร์แซล สตูดิโอ เจแปน ชื่อว่า Universal Express Pass และ "USJ fast pass" คือชื่อที่นักท่องเที่ยวจำนวนมากใช้ค้นหา หน้าบัตรของ USJ เองไม่มีสินค้าแยกที่ชื่อ Fast Pass มี Express Pass 5 แบบ (4, 5, 7, 8 และ Premium) ใช้ได้เฉพาะวันที่ระบุ และต้องมี Studio Pass ของวันเดียวกัน ตรวจสอบบน usj.co.jp เมื่อ ${CHECKED_R03}`,
   },
   {
     q: "บัตร USJ ต้องซื้อล่วงหน้าไหม?",
@@ -394,12 +442,13 @@ const faqItems: FaqItem[] = [
 
 // The FAQPage markup carries five questions; the visible list keeps all of them.
 // 22 Nov 2026 (R07): the five are the Thai landing questions (บัตร … มีกี่แบบ, ราคาเท่าไหร่, ล่วงหน้ากี่วัน).
+// 2 Dec 2026 (R03): มีกี่แบบ, ราคาเท่าไหร่, and the three question headings (จำเป็นไหม / ซื้อที่ไหน / ขายหมดเมื่อไร).
 const FAQ_SCHEMA_QS = new Set([
   "บัตร Universal Studios Japan มีกี่แบบ?",
   "Express Pass USJ ราคาเท่าไหร่?",
-  "ต้องซื้อ Express Pass ล่วงหน้ากี่วัน?",
-  "ไม่มี Express Pass เล่นได้ไหม?",
-  "Express Pass 4 กับ Express Pass 7 ต่างกันอย่างไร?",
+  "Express Pass จำเป็นไหม?",
+  "Express Pass ซื้อที่ไหน?",
+  "Express Pass ขายหมดเมื่อไร?",
 ]);
 const faqSchemaItems = faqItems.filter((item) => FAQ_SCHEMA_QS.has(item.q));
 
@@ -456,10 +505,11 @@ const sameDayPrep: KlookTripPrepItem[] = [
   }),
 ];
 
-// 22 Nov 2026 (R07), as on zh-tw (R04): directly under the answer — USJ-area hotels (6.5%), the Osaka Amazing
-// Pass (5%) and the Klook eSIM (20%), the bookings that share the Studio Pass / Express Pass date. Same
-// products as usjSameDayPrep[0], [1] and [4]; GA4 placement usj-sameday-answer.
-const answerSameDayPrep: KlookTripPrepItem[] = [0, 1, 4].map((i) => sameDayPrep[i]);
+// 22 Nov 2026 (R07), as on zh-tw (R04): directly under the answer, the bookings that share the Studio Pass /
+// Express Pass date; GA4 placement usj-sameday-answer.
+// 2 Dec 2026 (R03): USJ-area hotels (6.5%), the HARUKA airport train (5%) and the Klook eSIM (20%) —
+// usjSameDayPrep[0], [2] and [4]. The Osaka Amazing Pass left this block (it does not cover USJ).
+const answerSameDayPrep: KlookTripPrepItem[] = [0, 2, 4].map((i) => sameDayPrep[i]);
 
 const stayAreas: KlookStayArea[] = [
   withKlookLocale(usjStayAreas[0], LOCALE, {
@@ -588,10 +638,12 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
         <Disclosure />
 
         <section className={styles.bodySection}>
+          {/* 2 Dec 2026 (R03): "บัตร USJ มีกี่แบบ" answered with counts and the official calendar's yen range. */}
           <p className={styles.bodyText}>
-            <strong>บัตร Universal Studios Japan (USJ)</strong> มี 2 ส่วน: <strong>บัตรเข้าสวน Studio Pass</strong> แบบ 1 วัน 1.5 วัน และ 2 วัน
-            และ <strong>Express Pass</strong> ซึ่งเป็นบัตรลัดคิวที่ต้องซื้อเพิ่ม แบบหลักคือ Express Pass 4 (ลัดคิว 4 เครื่องเล่น) และ Express Pass 7
-            (7 เครื่องเล่น) ราคาของบัตรทั้งสองประเภทเปลี่ยนตามวันที่เข้าสวนสนุก USJ ไม่มีราคาคงที่ และราคาของวันนั้นแสดงตอนชำระเงิน
+            <strong>บัตร USJ มี 3 แบบ</strong> คือ Studio Pass 1 วัน (ผู้ใหญ่ ¥8,400–¥11,900), 1.5 วัน (¥13,600–¥18,200) และ 2 วัน
+            (¥16,000–¥21,400) ตามปฏิทินราคาทางการของ USJ สำหรับวันเข้าสวน 2 ธันวาคม 2026 – 31 มกราคม 2027
+            <strong> USJ Express Pass มี 5 แบบ</strong> คือ 4 (เริ่มต้น ¥6,800), 5 (¥12,200), 7 (¥14,100), 8 (¥15,500) และ Premium (¥27,600)
+            ซึ่งเป็นบัตรลัดคิวที่ต้องซื้อเพิ่มจาก Studio Pass ราคาของทุกแบบเปลี่ยนตามวันเข้าสวน และราคาของวันนั้นแสดงตอนชำระเงิน ตรวจสอบเมื่อ {CHECKED_R03}
           </p>
           <p className={styles.bodyText}>
             Express Pass ไม่ใช่บัตรเข้าสวน ทุกคนต้องมี Studio Pass ของวันเดียวกันด้วย บัตรทั้งสองประเภทเปิดขายประมาณ 2 เดือนก่อนวันเข้าสวน
@@ -605,7 +657,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <span className={styles.sectionLabel}>ประเภทบัตร</span>
           <h2 className={styles.sectionTitle}>บัตร Universal Studios Japan มีกี่แบบ?</h2>
           <p className={styles.bodyText}>
-            บัตรเข้าสวนมี 3 แบบ (1 วัน 1.5 วัน 2 วัน) และ Express Pass มีแบบหลัก 2 แบบ (4 และ 7) บวกเวอร์ชันพิเศษที่ขายเป็นช่วง ๆ
+            บัตรเข้าสวนมี 3 แบบ (1 วัน 1.5 วัน 2 วัน) และ Express Pass มี 5 แบบ (4, 5, 7, 8 และ Premium) แต่ละแบบมีหลายเวอร์ชันที่จับคู่เครื่องเล่นต่างกัน
             เลือกบัตรเข้าสวนตามจำนวนวัน แล้วค่อยตัดสินว่าจะเพิ่ม Express Pass หรือไม่ตามวันที่ไป
           </p>
           <div className={styles.tableWrap}>
@@ -631,17 +683,18 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: 2026-11-22 —{" "}
+            Last checked: 2026-12-02 —{" "}
+            <a href={USJ_STORE_URL} target="_blank" rel="noopener noreferrer">ปฏิทินราคา USJ WEB Ticket Store</a>{" "}
+            (ราคาต่ำสุด–สูงสุดของวันเข้าสวน 2 ธันวาคม 2026 – 31 มกราคม 2027 รวมภาษี) และ{" "}
             <a href={USJ_MULTIDAY_URL} target="_blank" rel="noopener noreferrer">หน้าบัตรหลายวันทางการของ USJ</a>{" "}
-            (เวลาเข้าสวนของบัตร 1.5 วัน) และประกาศราคา Studio Pass วันที่ 30 มิถุนายน 2026 (ราคาตามวัน) ตารางนี้ไม่มีตัวเลขเงินเยน
-            เพราะ USJ กำหนดราคาตามวัน
+            (เวลาเข้าสวนของบัตร 1.5 วัน) เด็กคือ 4–11 ปี เด็ก 3 ขวบลงไปเข้าฟรี วันที่เปิดขายเพิ่มภายหลังอาจมีราคาอยู่นอกช่วงนี้
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1.5rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["ประเภท Express Pass", "เครื่องเล่นที่รวม", "Super Nintendo World", "ซื้อที่ไหน"].map((h) => (
+                    {["ประเภท Express Pass", "ราคาทางการ (รวมภาษี)", "เครื่องเล่นหลักที่รวม", "เหมาะกับ"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -650,9 +703,9 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
                   {expressTypeRows.map((row, i) => (
                     <tr key={row.type} style={i === 0 ? { fontWeight: 600 } : undefined}>
                       <td className={styles.tdProvider}>{row.type}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.covers}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.snw}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.bestFor}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -660,10 +713,12 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: 2026-11-22 —{" "}
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">หน้า Universal Express Pass ทางการของ USJ</a>{" "}
-            (ประเภทและราคาแตกต่างตามวัน ต้องมีบัตรเข้าสวนแยก) ช่องทางและช่วงเวลาขายจากประกาศช่วงเวลาจำหน่ายของ USJ วันที่ 21 เมษายน 2025
-            รายชื่อเครื่องเล่นของแต่ละเวอร์ชันเปลี่ยนตามช่วงเวลา จึงควรดูรายการที่รวมของวันคุณในหน้าชำระเงิน
+            Last checked: 2026-12-02 —{" "}
+            <a href={USJ_LINEUP_URL} target="_blank" rel="noopener noreferrer">หน้ารายการบัตรทางการของ USJ</a>{" "}
+            (5 แบบและราคาเริ่มต้น ราคาเดียวทุกช่วงอายุ เปลี่ยนตามจำนวนบัตรคงเหลือ) และ{" "}
+            <a href={USJ_EP_STORE_URL} target="_blank" rel="noopener noreferrer">หน้า Express Pass ของ USJ WEB Ticket Store</a>{" "}
+            (รายชื่อเครื่องเล่นของ 3 เวอร์ชันที่แนะนำในวันนั้น ทั้งสามแบบมีเวลาเข้าโซน Super Nintendo World พิมพ์ไว้) เวอร์ชันที่ขายเปลี่ยนตามวันเข้าสวน
+            WEB Ticket Store จะแสดงเวอร์ชันที่ซื้อได้หลังเลือกวันและจำนวนคน จึงควรดูรายการที่รวมของวันคุณในหน้าชำระเงิน
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={thUsjStudioPass.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -685,7 +740,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <KlookTripPrep
             label="จองในวันเดียวกัน"
             heading="เมื่อกำหนดวันเข้า USJ ได้แล้ว ควรจองอะไรเพิ่มบ้าง"
-            intro="เมื่อได้วันของ Studio Pass และ Express Pass แล้ว ควรจองโรงแรมใกล้ USJ พาสโอซาก้าสำหรับวันก่อนและหลังไปสวน และอินเทอร์เน็ตสำหรับแอปและตั๋วอิเล็กทรอนิกส์ไปพร้อมกัน ในวันที่คนเยอะ โรงแรมย่าน Universal City มักถูกจองเต็มเร็วพอ ๆ กับที่ Express Pass ขายหมด"
+            intro="เมื่อได้วันของ Studio Pass และ Express Pass แล้ว ควรจองโรงแรมใกล้ USJ รถไฟ HARUKA จากสนามบินคันไซ และอินเทอร์เน็ตสำหรับแอปและตั๋วอิเล็กทรอนิกส์ไปพร้อมกัน ในวันที่คนเยอะ โรงแรมย่าน Universal City มักถูกจองเต็มเร็วพอ ๆ กับที่ Express Pass ขายหมด"
             items={answerSameDayPrep}
             headingLevel={3}
           />
@@ -707,7 +762,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>ราคา</p>
-                <p className={styles.verdictStatValue}>เปลี่ยนตามวัน — ไม่มีราคาคงที่</p>
+                <p className={styles.verdictStatValue}>Studio Pass 1 วัน ¥8,400–¥11,900 / Express Pass เริ่มต้น ¥6,800</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>เปิดขาย</p>
@@ -883,7 +938,8 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: 2026-11-30 —{" "}
+            Last checked: 2026-12-02 —{" "}
+            <a href={USJ_STORE_URL} target="_blank" rel="noopener noreferrer">ปฏิทินราคา USJ WEB Ticket Store</a> (ราคา Studio Pass รายวัน),{" "}
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">หน้า Universal Express Pass ทางการของ USJ</a>{" "}
             และ <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">หน้ารายการบัตรทางการของ USJ</a>{" "}
             ราคา &ldquo;เริ่มต้น&rdquo; คือราคาต่ำสุด USJ ระบุว่าราคาเปลี่ยนตามจำนวนบัตรคงเหลือ และรายการของ WEB Ticket Store
@@ -961,7 +1017,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ซื้อหรือไม่ซื้อ</span>
-          <h2 className={styles.sectionTitle}>USJ Express Pass คุ้มไหม?</h2>
+          <h2 className={styles.sectionTitle}>Express Pass จำเป็นไหม? (USJ Express Pass คุ้มไหม)</h2>
           <p className={styles.bodyText}>
             ในวันเสาร์อาทิตย์ วันหยุดราชการญี่ปุ่น หรือช่วงวันหยุดฤดูหนาว คุ้ม ส่วนวันธรรมดาที่คนน้อย ส่วนใหญ่ไม่คุ้ม
             แทบทั้งหมดขึ้นกับวัน ไม่ใช่ขึ้นกับตัวคุณ วันธรรมดาที่คนน้อย ซื้อแค่ Studio Pass ก็มักเพียงพอ ส่วนเสาร์อาทิตย์
@@ -1025,7 +1081,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ขายหมด</span>
-          <h2 className={styles.sectionTitle}>ต้องซื้อ Express Pass ล่วงหน้ากี่วัน?</h2>
+          <h2 className={styles.sectionTitle}>Express Pass ขายหมดเมื่อไร? ต้องซื้อล่วงหน้ากี่วัน</h2>
           <p className={styles.bodyText}>
             <strong>เปิดขายประมาณ 2 เดือนก่อนวันเข้าสวน วันเสาร์อาทิตย์ วันหยุดราชการญี่ปุ่น และช่วงวันหยุดฤดูหนาวให้ซื้อทันทีที่เปิดขาย</strong>{" "}
             หน้าของ USJ เองระบุว่าแต่ละวันมีจำนวนจำกัดและมักขายหมดล่วงหน้า
@@ -1066,7 +1122,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>วิธีซื้อ</span>
-          <h2 className={styles.sectionTitle}>ซื้อ Express Pass ยูนิเวอร์แซล สตูดิโอ เจแปน อย่างไร?</h2>
+          <h2 className={styles.sectionTitle}>Express Pass ซื้อที่ไหน?</h2>
           <p className={styles.bodyText}>
             ซื้อออนไลน์โดยเลือกวันที่เข้าชม จาก USJ โดยตรงหรือจากตัวแทนจำหน่าย ประกาศช่วงเวลาจำหน่ายของ USJ ระบุชื่อ
             WEB Ticket Store ทางการ และ Lawson Ticket เป็นช่องทางขาย และกำหนดช่วงเวลาไว้ประมาณสองเดือนก่อนวันเข้าสวน
