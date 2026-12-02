@@ -84,8 +84,8 @@ const compareRows = [
   { what: "解說", self: "語音導覽約 70 分鐘，共 15 種語言", tour: "可以隨時發問的導遊" },
   { what: "所需時間", self: "依自己的步調", tour: "依行程 2–5 小時" },
   { what: "公園內的紀念碑", self: "自行參觀，或在固定日期參加免費志工導覽", tour: "包含在步行路線中" },
-  { what: "入館排隊", self: "購買線上門票即可不用排隊買票", tour: "請確認行程如何處理門票" },
-  { what: "適合", self: "想安靜、獨自參觀的人", tour: "想聽歷史解說並提問的人" },
+  { what: "入館排隊", self: "預先在線上購票，即可省去現場排隊購票的時間", tour: "請確認行程是否包含門票及相關購票安排" },
+  { what: "適合", self: "想安靜地自行參觀的人", tour: "想聽歷史解說並提問的人" },
 ];
 
 const tourRows = [
@@ -112,7 +112,7 @@ const bookingRows = [
     site: "廣島城天守閣",
     booking: "無需購票：2026 年 3 月起關閉",
     fee: "–",
-    hours: "只能從外觀參觀",
+    hours: "只能從外部欣賞建築外觀",
   },
   {
     site: "廣島城二之丸（復原建築）",
@@ -125,11 +125,11 @@ const bookingRows = [
 const faqItems: FaqItem[] = [
   {
     q: "廣島的和平紀念設施中，哪些需要事先購票？",
-    a: `只有廣島和平紀念資料館，而且只限延長開放時段：7:30 至 8:30，以及傍晚時段（9 月至 11 月 17:30–18:30、12 月至 2 月 16:30–17:30）入館須事先線上購票。一般開放時間內，可在館內購買 ¥200 的門票。${TODAY}於 hpmmuseum.jp 查核。`,
+    a: `只有廣島和平紀念資料館需要預先購票，且僅限延長開放時段：7:30 至 8:30，以及傍晚時段（9 月至 11 月 17:30–18:30、12 月至 2 月 16:30–17:30）入館須事先線上購票。一般開放時間內，可在館內購買 ¥200 的門票。${TODAY}於 hpmmuseum.jp 查核。`,
   },
   {
     q: "廣島城的導覽行程要提前多久預訂？",
-    a: `廣島城沒有需要購買的門票。廣島城天守閣因安全考量已於 2026 年 3 月關閉，只能從外觀參觀；復原的二之丸建築免費開放，10 月至 3 月為 9:00 至 16:30。包含城址的導遊徒步行程，等您確定造訪廣島的日期後再預訂即可。${TODAY}於 hiroshimacastle.jp 查核。`,
+    a: `廣島城沒有需要購買的門票。廣島城天守閣因安全考量已於 2026 年 3 月關閉，只能從外部欣賞建築外觀；復原的二之丸建築免費開放，10 月至 3 月為 9:00 至 16:30。包含廣島城遺址的步行導覽行程，等您確定造訪廣島的日期後再預訂即可。${TODAY}於 hiroshimacastle.jp 查核。`,
   },
   {
     q: "廣島和平紀念公園的導覽行程需要多久？",
@@ -137,7 +137,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "廣島和平紀念資料館門票多少錢？",
-    a: `成人 ¥200，高中生 ¥100，國中生以下免費。65 歲以上出示護照為 ¥100。${TODAY}於資料館官網查核。`,
+    a: `成人 ¥200，高中生 ¥100，國中生以下免費。65 歲以上長者出示護照後，票價為 ¥100。${TODAY}於資料館官網查核。`,
   },
   {
     q: "和平紀念資料館幾點開館、幾點閉館？",
@@ -160,10 +160,10 @@ const TRIP_PREP_ZH: Partial<KlookTripPrepItem>[] = [
   {
     label: "含渡輪的廣島與宮島一日遊",
     ctaLabel: "查看宮島一日遊 →",
-    why: "適合隔天的行程，或更早出發的一天：渡輪船票已包含在預訂中。",
+    why: "適合安排在隔天，或當天提早出發參加：行程已包含渡輪船票。",
   },
   {
-    why: "資料館的線上門票以條碼寄到電子郵件，排隊情況的即時攝影機也在網路上，到達入口前就需要行動數據。",
+    why: "資料館的線上門票條碼會透過電子郵件寄送，也可透過網路查看現場排隊情況的即時影像，到達入口前就需要行動數據。",
   },
 ];
 
@@ -174,7 +174,7 @@ const tripPrepItems: KlookTripPrepItem[] = hiroshimaPeaceSameDayPrep.map((item, 
 const tourPicks = [
   withKlookLocale(hiroshimaPeaceHalfDayTour, LOCALE, {
     title: "廣島市區、和平紀念資料館與原爆圓頂館半日遊",
-    desc: "以英語和日語進行的 5 小時團體行程，與舉著 Magical Trip Tour 牌子的導遊會合",
+    desc: "以英語和日語進行的 5 小時團體行程，與手持 Magical Trip Tour 告示牌的導遊會合",
   }),
   withKlookLocale(hiroshimaPrivateWalkingTour, LOCALE, {
     title: "廣島市區 4 小時私人徒步導覽",
@@ -182,7 +182,7 @@ const tourPicks = [
   }),
   withKlookLocale(hiroshimaPeaceMiyajimaBusTour, LOCALE, {
     title: "廣島和平紀念資料館與宮島巴士一日遊",
-    desc: "一天內搭巴士走訪資料館與嚴島神社，商品頁面標示 24 小時前取消可全額退款",
+    desc: "一天內搭巴士走訪資料館與嚴島神社，商品頁面標示，於行程開始前 24 小時取消可獲全額退款",
   }),
 ];
 
@@ -262,7 +262,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>廣島和平紀念資料館成人門票 ¥200，7:30 開館，只有 7:30–8:30 與傍晚時段（12 月至 2 月為 16:30–17:30）需要事先線上購票。</strong>一般開放時間內可在館內購票，和平紀念公園與原爆圓頂館免費、不需購票，Klook 上的廣島和平紀念公園導覽行程為 <strong>2 至 5 小時</strong>。廣島城天守閣自 2026 年 3 月起關閉，因此廣島城沒有需要購買的門票。{TODAY}於 hpmmuseum.jp 與 hiroshimacastle.jp 查核。
+            <strong>廣島和平紀念資料館成人門票 ¥200，7:30 開館，只有 7:30–8:30 與傍晚時段（12 月至 2 月為 16:30–17:30）需要事先線上購票。</strong>一般開放時段可直接在現場購票，和平紀念公園與原爆圓頂館免費、不需購票，Klook 提供的廣島和平紀念公園導覽行程，所需時間為 <strong>2 至 5 小時</strong>。廣島城天守閣自 2026 年 3 月起關閉，因此參觀廣島城無須購票。{TODAY}於 hpmmuseum.jp 與 hiroshimacastle.jp 查核。
           </p>
           <h2 className={styles.sectionTitle}>廣島的和平紀念設施中，哪些需要事先購票？</h2>
           <p className={styles.bodyText}>
@@ -270,7 +270,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           </p>
           <h2 className={styles.sectionTitle}>廣島城的導覽行程要提前多久預訂？</h2>
           <p className={styles.bodyText}>
-            廣島城本身沒有需要購買的門票。官網說明，天守閣因混凝土劣化與設施老舊，已於 2026 年 3 月關閉，只能從外觀參觀；復原的二之丸建築則繼續免費開放，10 月至 3 月為 9:00–16:30（閉館前 30 分鐘停止入場）。包含城址的導遊徒步行程，等您確定造訪廣島的日期後再預訂即可；請確認行程路線沒有標示可進入天守閣內部。
+            廣島城本身沒有需要購買的門票。官網說明，天守閣因混凝土劣化與設施老舊，已於 2026 年 3 月關閉，只能從外部欣賞建築外觀；重建後的二之丸建築則仍免費開放參觀，10 月至 3 月為 9:00–16:30（閉館前 30 分鐘停止入場）。包含廣島城遺址的步行導覽行程，等您確定造訪廣島的日期後再預訂即可；請確認行程內容未將進入天守閣內部列為參觀項目。
           </p>
           <Table
             head={["設施", "需要事先購票？", "門票", "開放時間"]}
@@ -284,7 +284,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={WALK_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              查看含城址的徒步導覽 →
+              查看包含廣島城遺址的步行導覽 →
             </KlookLink>
           </div>
         </section>
@@ -313,7 +313,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>總結：</strong>不一定需要導遊，但導遊能補充展示說明以外的背景。想聽解說、能提問，請選導遊；想安靜參觀，請選 ¥500 的語音導覽。
+              <strong>總結：</strong>不一定要參加導覽，但導遊能補充展覽說明以外的歷史背景。想聽解說、能提問，請選導遊；想安靜參觀，請選 ¥500 的語音導覽。
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               要在廣島過夜嗎？
@@ -335,15 +335,15 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <span className={styles.sectionLabel}>導遊</span>
           <h2 className={styles.sectionTitle}>參觀廣島和平紀念公園需要導遊嗎？</h2>
           <p className={styles.bodyText}>
-            不需要。公園可以自由散步，資料館的展示說明也很完整，但導遊能幫您把紀念碑、原爆圓頂館與展品串連起來。取得解說的方式有三種。
+            不需要。公園可以自由散步，資料館的展示說明也很完整，但導遊能幫您把紀念碑、原爆圓頂館與展品串連起來。以下有三種導覽方式可供選擇。
           </p>
           <ul className={styles.bodyText}>
             <li><strong>付費導遊：</strong>在 Klook 預訂，行程 2 至 5 小時。</li>
             <li><strong>資料館語音導覽：</strong>¥500，約 70 分鐘，共 15 種語言，在東館 1 樓的櫃檯租借。</li>
-            <li><strong>免費志工導覽：</strong>公園導覽時間為 10:45–12:15 與 14:00–15:30，每團最多 10 人，先到先得。請於 15 分鐘前起到東館 1 樓的服務台報到，無法事先預約。</li>
+            <li><strong>免費志工導覽：</strong>公園導覽時間為 10:45–12:15 與 14:00–15:30，每團最多 10 人，依報到順序受理，額滿為止。導覽開始前 15 分鐘起，可至東館 1 樓的服務台報到，無法事先預約。</li>
           </ul>
           <p className={styles.bodyText}>
-            志工導覽在 7 月至 9 月、中暑警戒警報發布日、1 月 1–3 日、8 月 6 日及 12 月 29 日不舉辦，資料館內部的導覽目前暫停。以上是{CHECKED}查核的時程，請向資料館確認。
+            志工導覽在 7 月至 9 月、發布中暑警戒警報的日子、1 月 1–3 日、8 月 6 日及 12 月 29 日不舉辦，資料館內的導覽服務目前暫停。以上是{CHECKED}查核的時程，請向資料館確認。
           </p>
         </section>
 
@@ -351,7 +351,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <span className={styles.sectionLabel}>行程</span>
           <h2 className={styles.sectionTitle}>該預訂哪一個廣島和平紀念公園導覽行程？</h2>
           <p className={styles.bodyText}>
-            依長度選擇。2 或 3 小時適合在搭車之間順道參觀，5 小時則有時間進入資料館參觀。預訂前請確認是否包含資料館門票。以下為{CHECKED}在 Klook 查核的行程。
+            依行程所需時間選擇。2 或 3 小時的行程適合在搭車轉乘的空檔安排參觀，5 小時的行程則有足夠時間入館參觀。預訂前請確認是否包含資料館門票。以下為{CHECKED}在 Klook 查核的行程。
           </p>
           <Table
             head={["行程", "長度", "類型"]}
@@ -364,7 +364,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
             ])}
           />
           <p className={styles.bodyText} style={{ ...noteStyle, marginTop: "1rem" }}>
-            2 小時與 3 小時兩列連到 Klook 的資料館行程列表。取消規定依行程而異，請在結帳時確認。
+            2 小時與 3 小時行程的連結皆導向 Klook 的資料館導覽行程列表。取消規定依行程而異，請在結帳時確認。
           </p>
         </section>
 
@@ -372,7 +372,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>參加導覽行程比自行參觀好嗎？</h2>
           <p className={styles.bodyText}>
-            想深入了解，導覽行程較好；想節省時間、安靜參觀，自行參觀較好。資料館門票 ¥200，自行參觀也很容易。
+            想深入了解歷史背景，建議參加導覽行程；想節省時間、安靜參觀，自行參觀較好。資料館門票 ¥200，自行參觀也很方便。
           </p>
           <Table head={["", "自行參觀", "導覽行程"]} rows={compareRows.map((r) => [r.what, r.self, r.tour])} />
         </section>
@@ -401,7 +401,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
         <KlookTripPrep
           label="同一趟旅程一起訂"
           heading="去廣島還要預訂什麼？"
-          intro="資料館門票只是這趟參觀的一小部分，以下是行程其他部分需要的項目。"
+          intro="資料館門票只是整趟旅程的一部分，以下是其他可一併安排的預訂項目。"
           items={tripPrepItems}
         />
 
@@ -409,14 +409,14 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <span className={styles.sectionLabel}>開放時間</span>
           <h2 className={styles.sectionTitle}>和平紀念資料館的開放時間是幾點？</h2>
           <p className={styles.bodyText}>
-            全年 7:30 開館，依季節在 18:00 至 20:00 之間閉館。開館後的第一個小時與閉館前的最後一個小時須事先線上購票。閉館前 30 分鐘停止入館。
+            全年 7:30 開館，閉館時間依季節而異，為 18:00 至 20:00。開館後的第一個小時與閉館前的最後一個小時須事先線上購票。閉館前 30 分鐘停止入館。
           </p>
           <Table
             head={["季節", "開放時間", `僅限線上購票時段（${TODAY}查核）`]}
             rows={hoursRows.map((r) => [r.season, r.open, r.reserved])}
           />
           <p className={styles.bodyText} style={{ ...noteStyle, marginTop: "1rem" }}>
-            12 月 30 日與 31 日休館，2027 年 2 月 15 日至 20 日因更換展示休館（休館日期於{CHECKED}查核）。最後查核：{LAST_CHECKED_ISO}，來源：
+            12 月 30 日與 31 日休館，2027 年 2 月 15 日至 20 日因更換展品而休館（休館日期於{CHECKED}查核）。最後查核：{LAST_CHECKED_ISO}，來源：
             <a href={MUSEUM_URL} target="_blank" rel="noopener noreferrer" style={LINK}>hpmmuseum.jp（開放時間與門票）</a>。
           </p>
         </section>
@@ -429,10 +429,10 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           </p>
           <ul className={styles.bodyText}>
             <li><strong>購票方式：</strong>在網路上選擇入館時段並付款，入館時出示資料館以電子郵件寄送的條碼。</li>
-            <li><strong>最早可提前多久：</strong>依資料館 2024 年的公告，最多 90 天前。</li>
-            <li><strong>無法保證的事項：</strong>擁擠時可能限制入館，線上門票不保證確切的入館時間，線上門票也可能在最後入館時間前售罄。</li>
-            <li><strong>最擁擠的日期：</strong>2026 年盂蘭盆節期間的 8 月 8–16 日，只能持線上門票入館，每小時限 1,000 人。8 月或連假前往前，請確認是否有類似公告。</li>
-            <li><strong>參觀當天：</strong>資料館的<a href="https://hpmmuseum.jp/modules/info/index.php?action=PageView&page_id=443&lang=eng" target="_blank" rel="noopener noreferrer" style={LINK}>即時攝影機</a>可以看到入口與排隊情況。</li>
+            <li><strong>最早可提前多久購票：</strong>依資料館 2024 年的公告，最早可於參觀日前 90 天購票。</li>
+            <li><strong>線上購票的注意事項：</strong>擁擠時可能限制入館，即使已在線上購票，也不保證能在確切的時間入館，線上門票也可能在最晚入場時間前售罄。</li>
+            <li><strong>最擁擠的日期：</strong>2026 年盂蘭盆節期間的 8 月 8–16 日，僅限已在線上購票的訪客入館，每小時限 1,000 人。若計畫在 8 月或連假期間前往，請事先確認是否有類似公告。</li>
+            <li><strong>參觀當天：</strong>可透過資料館提供的<a href="https://hpmmuseum.jp/modules/info/index.php?action=PageView&page_id=443&lang=eng" target="_blank" rel="noopener noreferrer" style={LINK}>即時影像</a>查看入口及排隊情況。</li>
           </ul>
         </section>
 
@@ -440,7 +440,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <span className={styles.sectionLabel}>所需時間</span>
           <h2 className={styles.sectionTitle}>參觀廣島和平紀念資料館需要多久？</h2>
           <p className={styles.bodyText}>
-            資料館請預留約 2 小時，公園再加 1 小時。光是語音導覽就約 70 分鐘。以上時間是本站的估計，並非資料館的說明。館內請保持安靜；大型行李不能帶入（投幣式置物櫃在東館 1 樓），可以拍攝不使用閃光燈的個人照片，禁止使用三腳架與自拍棒。
+            參觀資料館建議預留約 2 小時，公園則再安排 1 小時。光是語音導覽就約 70 分鐘。以上為本站估計的參觀時間，並非資料館提供的官方資訊。館內請保持安靜；大型行李不能帶入（投幣式置物櫃在東館 1 樓），可在不使用閃光燈的情況下拍照，限個人用途，禁止使用三腳架與自拍棒。
           </p>
         </section>
 
@@ -448,13 +448,13 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <span className={styles.sectionLabel}>帶孩子</span>
           <h2 className={styles.sectionTitle}>可以帶孩子參觀資料館嗎？</h2>
           <p className={styles.bodyText}>
-            可以。查核的官方資料沒有年齡限制，資料館也為帶幼兒的家庭提供設施。但館內會直接呈現原子彈爆炸造成的傷害：官網上刊登的被爆者繪畫中有受傷與死亡的人，也有一個 Klook 行程提醒部分影像可能令幼童不安。
+            可以。根據已確認的官方資訊，入館並無年齡限制，資料館也為帶幼兒的家庭提供設施。但館內會直接呈現原子彈爆炸造成的傷害：官網刊登的原爆倖存者所繪畫作中，描繪了受傷及死亡的人，Klook 也有導覽行程提醒，部分影像可能讓幼童感到不安。
           </p>
           <ul className={styles.bodyText}>
             <li>國中生以下免費入館。</li>
             <li>帶學齡前兒童的訪客，可以請入口的工作人員安排優先入館。</li>
-            <li>可推嬰兒車入館，服務台也免費出借 4 台嬰兒車。</li>
-            <li>提出需求後，工作人員會帶您到哺乳室，館內也有換尿布設施。</li>
+            <li>可推嬰兒車入館，服務台也提供 4 台嬰兒車供免費借用。</li>
+            <li>如有哺乳需求，工作人員會引導您前往哺乳室，館內也有換尿布設施。</li>
             <li>資料館另有一個以佐佐木禎子的故事為主軸、給兒童的和平教育網站。</li>
           </ul>
         </section>
@@ -467,8 +467,8 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           </p>
           <ul className={styles.bodyText}>
             <li><strong>路面電車，約 25 分鐘：</strong>搭 2 號或 6 號線到「原爆圓頂館前」（原爆ドーム前），或搭 1 號線到「袋町」。</li>
-            <li><strong>廣島巴士 24 號，約 20 分鐘：</strong>從南口搭乘，到「和平紀念公園」（平和記念公園）下車。</li>
-            <li><strong>循環巴士「Meipuru-pu」（めいぷる～ぷ），約 17 分鐘：</strong>從新幹線口搭乘，到「和平紀念公園」下車。</li>
+            <li><strong>廣島巴士 24 號，約 20 分鐘：</strong>從廣島站南口搭乘，於「和平紀念公園」（平和記念公園）下車。</li>
+            <li><strong>循環巴士「Meipuru-pu」（めいぷる～ぷ），約 17 分鐘：</strong>從廣島站新幹線口搭乘，於「和平紀念公園」下車。</li>
           </ul>
           <p className={styles.bodyText}>
             前往廣島的方式，請參考
@@ -481,11 +481,11 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>加上宮島</span>
-          <h2 className={styles.sectionTitle}>廣島和宮島可以一天走完嗎？</h2>
+          <h2 className={styles.sectionTitle}>廣島與宮島可以安排在同一天遊覽嗎？</h2>
           <p className={styles.bodyText}>
             可以，但要早點出發。先參觀公園與資料館，再搭約 10 分鐘的渡輪前往宮島。行程安排請見
             <Link href="/guides/attractions/hiroshima-miyajima-day-trip" hrefLang="en" style={LINK}>廣島與宮島一日遊攻略（英文）</Link>
-            。如果不想自己安排，以下兩個行程都包含這兩個地方。
+            。如果不想自己安排，以下兩個行程皆包含廣島與宮島。
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -503,7 +503,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
 
         <KlookTourPicks
           heading="廣島的導覽行程"
-          intro="以下行程都包含和平紀念公園與原爆圓頂館。預訂前請確認集合地點與包含項目。"
+          intro="以下行程都包含和平紀念公園與原爆圓頂館。預訂前請確認集合地點及行程包含的項目。"
           tours={tourPicks}
         />
 
@@ -522,7 +522,7 @@ export default function ZhTwHiroshimaPeaceMemorialToursPage({ updated }: { updat
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>安排在上午參觀公園</h2>
             <p className={styles.ctaBannerDesc}>
-              資料館在約 11:00 至 15:00 最擁擠，上午參觀或在附近住一晚會比較從容。
+              資料館的人潮尖峰時段約為 11:00 至 15:00，安排上午參觀，或在附近住宿一晚，行程會更加從容。
             </p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={HALF_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

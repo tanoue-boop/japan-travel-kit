@@ -78,8 +78,8 @@ const officialLink = { color: "var(--red)", fontWeight: 600 } as const;
 const priceRows = [
   { version: "大阪周游卡 1 日券", price: "¥3,500", valid: "1 天，3:00 至次日 2:59", note: "发售期 2026 年 3 月 25 日至 2027 年 3 月 31 日" },
   { version: "大阪周游卡 2 日券", price: "¥5,000", valid: "连续 2 天", note: "发售期 2026 年 3 月 25 日至 2027 年 3 月 31 日" },
-  { version: "伊丹机场（ITM）款，1 日券／2 日券", price: "¥3,800 / ¥5,400", valid: "同上", note: "另含从大阪机场出发的大阪单轨电车与北大阪急行；不能在关西机场使用" },
-  { version: "关西机场（KIX）款，28 小时", price: "¥5,300", valid: "首次使用起 28 小时", note: "2026 年 10 月 1 日起发售；另含 1 次南海电铁乘车，仅限关西机场 → 难波" },
+  { version: "伊丹机场（ITM）版，1 日券／2 日券", price: "¥3,800 / ¥5,400", valid: "同上", note: "另含从大阪机场出发的大阪单轨电车与北大阪急行；不能在关西机场使用" },
+  { version: "关西机场（KIX）版 28 小时券", price: "¥5,300", valid: "首次使用起 28 小时", note: "2026 年 10 月 1 日起发售；另含 1 次南海电铁乘车，仅限关西机场 → 难波" },
 ];
 
 /** Regular adult fees as printed on the pass's own attraction list, re-read 28 Nov 2026. */
@@ -95,26 +95,26 @@ const facilityRows = [
   { attraction: "四天王寺", fee: "¥800", pass: "✓ 免费", note: "中心伽蓝 ¥500 + 庭园 ¥300" },
   { attraction: "天王寺动物园", fee: "¥800", pass: "✓ 免费", note: "周一休园" },
   { attraction: "天保山大摩天轮", fee: "¥1,000", pass: "✓ 免费", note: "位于海游馆旁，海游馆不在周游卡内" },
-  { attraction: "圣玛丽亚号白天航班", fee: "¥1,800", pass: "✓ 免费", note: "11:00–16:00 每小时一班；1 月 12 日至 2 月 5 日停航" },
-  { attraction: "Captain Line 渡轮（海游馆侧 ↔ 日本环球影城侧）", fee: "往返 ¥1,700", pass: "✓ 免费", note: "9:30–20:00；乘船前需换票" },
+  { attraction: "圣玛丽亚号日间观光游船", fee: "¥1,800", pass: "✓ 免费", note: "11:00–16:00 每小时一班；1 月 12 日至 2 月 5 日停航" },
+  { attraction: "Captain Line 渡轮（往返海游馆与日本环球影城）", fee: "往返 ¥1,700", pass: "✓ 免费", note: "9:30–20:00；乘船前需换票" },
   { attraction: "咲洲 Cosmo Tower 观景台", fee: "¥1,200", pass: "✓ 免费", note: "11:00–22:00；周一休馆" },
   { attraction: "大阪水上巴士 Aqua-Liner", fee: "¥2,000", pass: "✓ 免费", note: "约 10:00–16:30 每小时一班；3 月 25 日至 4 月 10 日不适用" },
   { attraction: "WONDER CRUISE（道顿堀）", fee: "¥2,000", pass: "✓ 免费", note: "16:10–21:30；在线预约者优先" },
-  { attraction: "海洋堂 Figure Museum（KAIYODO FIGURE MUSEUM MIRAIZA OSAKA-JO）", fee: "¥1,000", pass: "✓ 免费", note: "9:30–17:30，位于大阪城公园内" },
+  { attraction: "海洋堂手办博物馆（Figure Museum）（KAIYODO FIGURE MUSEUM MIRAIZA OSAKA-JO）", fee: "¥1,000", pass: "✓ 免费", note: "9:30–17:30，位于大阪城公园内" },
   { attraction: "大阪历史博物馆", fee: "¥600", pass: "✓ 免费", note: "仅限常设展；周二休馆" },
-  { attraction: "大阪市立自然史博物馆 + 长居植物园", fee: "¥300", pass: "✓ 免费", note: "一次付费可参观两处；11 月至 2 月 9:30–16:30；周一休馆" },
+  { attraction: "大阪市立自然史博物馆 + 长居植物园", fee: "¥300", pass: "✓ 免费", note: "购买一张门票即可参观两处景点；11 月至 2 月 9:30–16:30；周一休馆" },
   { attraction: "日本环球影城", fee: "—", pass: "✗ 不包含", note: "需另外购买影城门票（Studio Pass）" },
   { attraction: "大阪海游馆", fee: "—", pass: "✗ 不包含", note: "需另外购票，票价按日期而定" },
 ];
 
 /** What a day costs without the pass: admissions plus a weekday Enjoy Eco Card (¥820). */
 const breakEvenRows = [
-  { day: "判断标准", sums: "门票合计超过 ¥2,680", admissions: "¥2,680+", without: "¥3,500+", verdict: "乘地铁游玩的日子，周游卡划算" },
+  { day: "判断标准", sums: "门票合计超过 ¥2,680", admissions: "¥2,680+", without: "¥3,500+", verdict: "当天乘坐地铁游览景点时，购买周游卡更划算" },
   { day: "大阪城、梅田蓝天大厦（15:00 前）、道顿堀游船", sums: "¥1,200 + ¥2,000 + ¥2,000", admissions: "¥5,200", without: "¥6,020", verdict: "周游卡省 ¥2,520" },
   { day: "大阪城、梅田蓝天大厦、HEP FIVE 摩天轮", sums: "¥1,200 + ¥2,000 + ¥1,000", admissions: "¥4,200", without: "¥5,020", verdict: "周游卡省 ¥1,520" },
   { day: "天守阁、御座船、西之丸庭园", sums: "¥1,200 + ¥1,800 + ¥300", admissions: "¥3,300", without: "¥4,120", verdict: "周游卡省 ¥620" },
   { day: "通天阁、四天王寺、天王寺动物园", sums: "¥1,500 + ¥800 + ¥800", admissions: "¥3,100", without: "¥3,920", verdict: "周游卡省 ¥420" },
-  { day: "只去天守阁，然后购物", sums: "¥1,200", admissions: "¥1,200", without: "¥2,020", verdict: "不必买周游卡：贵 ¥1,480" },
+  { day: "只去天守阁，然后购物", sums: "¥1,200", admissions: "¥1,200", without: "¥2,020", verdict: "无需购买周游卡：反而多花 ¥1,480" },
 ];
 
 /** 1-day vs 2-day, with the verdict as the first row. */
@@ -124,7 +124,7 @@ const passVsRows = [
   { item: "交通", one: "大阪地铁、市营巴士（部分线路除外）、New Tram，以及主要在大阪市内的阪急、阪神、京阪、近铁、南海", two: "同上，连续 2 天" },
   { item: "景点", one: "约 40 处免费，各 1 次", two: "约 40 处免费，2 天合计各 1 次" },
   { item: "有效期", one: "1 天，3:00 至次日 2:59", two: "连续 2 天" },
-  { item: "开始使用期限", one: "购买后 3 个月内，且不晚于 2027 年 3 月 31 日", two: "购买后 3 个月内，且不晚于 2027 年 3 月 31 日" },
+  { item: "最晚启用时间", one: "购买后 3 个月内，且不晚于 2027 年 3 月 31 日", two: "购买后 3 个月内，且不晚于 2027 年 3 月 31 日" },
 ];
 
 /**
@@ -134,10 +134,10 @@ const passVsRows = [
 const planRows = [
   { time: "全天合计", stop: "4 处免费景点 + 地铁", stay: "9:30–20:00", fee: "¥6,700 + ¥820 Enjoy Eco Card", total: "¥7,520", note: "与 ¥3,500 的周游卡相比：省 ¥4,020" },
   { time: "9:30–10:30", stop: "梅田蓝天大厦空中庭园观景台", stay: "1 小时", fee: "¥2,000", total: "¥2,000", note: "从梅田站（M16）出发。只在 15:00 前免费，所以排在第一站" },
-  { time: "13:00–14:15", stop: "大阪城天守阁（主楼）", stay: "1 小时 15 分钟", fee: "¥1,200", total: "¥3,200", note: "先在梅田吃午饭，再乘地铁到谷町四丁目（C18）。最后入场 17:30" },
+  { time: "13:00–14:15", stop: "大阪城天守阁（主楼）", stay: "1 小时 15 分钟", fee: "¥1,200", total: "¥3,200", note: "先在梅田吃午饭，再乘地铁到谷町四丁目（C18）。最晚入场时间为 17:30" },
   { time: "15:00–16:20", stop: "通天阁观景台", stay: "1 小时 20 分钟", fee: "¥1,500", total: "¥4,700", note: "乘地铁到动物园前（K19）。在通天阁预约入场时段" },
-  { time: "17:00–17:30", stop: "道顿堀游船", stay: "30 分钟", fee: "¥2,000", total: "¥6,700", note: "乘地铁到难波（M20）。请在白天用周游卡换取指定时段的船票：傍晚的班次会售罄" },
-  { time: "19:00–20:00", stop: "唐吉诃德道顿堀店摩天轮“惠比寿塔”", stay: "1 小时", fee: "不免费：优惠 ¥100", total: "¥6,700", note: "吃完炸串晚餐后前往。这是优惠项目，不是免费入场" },
+  { time: "17:00–17:30", stop: "道顿堀游船", stay: "30 分钟", fee: "¥2,000", total: "¥6,700", note: "乘地铁到难波（M20）。请在白天凭周游卡兑换指定时段的船票，傍晚班次的船票会售罄。" },
+  { time: "19:00–20:00", stop: "唐吉诃德道顿堀店摩天轮“惠比寿塔”", stay: "1 小时", fee: "非免费项目：立减 ¥100", total: "¥6,700", note: "吃完炸串晚餐后前往。这是优惠项目，不是免费入场" },
 ];
 
 /**
@@ -146,11 +146,11 @@ const planRows = [
  */
 const planDay2Rows = [
   { time: "2 天合计", stop: "第 1 天 ¥7,520 + 第 2 天 ¥6,120", stay: "连续 2 天", fee: "门票 ¥12,000 + 2 × ¥820", total: "¥13,640", note: "与 ¥5,000 的 2 日券相比：省 ¥8,640" },
-  { time: "9:50–10:50", stop: "长居植物园与大阪市立自然史博物馆", stay: "1 小时", fee: "¥300", total: "¥300", note: "从梅田到长居站（M26）。一次付费可参观两处；周一休馆" },
-  { time: "13:00–13:50", stop: "圣玛丽亚号白天航班", stay: "50 分钟", fee: "¥1,800", total: "¥2,100", note: "先在天保山吃午饭；大阪港站（C11）。在乘船处出示二维码" },
+  { time: "9:50–10:50", stop: "长居植物园与大阪市立自然史博物馆", stay: "1 小时", fee: "¥300", total: "¥300", note: "从梅田到长居站（M26）。购买一张门票即可参观两处景点；周一休馆" },
+  { time: "13:00–13:50", stop: "圣玛丽亚号日间观光游船", stay: "50 分钟", fee: "¥1,800", total: "¥2,100", note: "先在天保山吃午饭；大阪港站（C11）。在乘船处出示二维码" },
   { time: "14:10–14:30", stop: "天保山大摩天轮", stay: "20 分钟", fee: "¥1,000", total: "¥3,100", note: "位于海游馆旁，海游馆不在周游卡内" },
   { time: "15:20–16:50", stop: "咲洲 Cosmo Tower 观景台", stay: "1 小时 30 分钟", fee: "¥1,200", total: "¥4,300", note: "大阪港 → 宇宙广场站（C10）。周一休馆" },
-  { time: "傍晚", stop: "梅田 HEP FIVE 摩天轮", stay: "—", fee: "¥1,000", total: "¥5,300", note: "在官方路线上加入；最后乘坐 22:45" },
+  { time: "傍晚", stop: "梅田 HEP FIVE 摩天轮", stay: "—", fee: "¥1,000", total: "¥5,300", note: "在官网推荐路线的基础上新增此景点；最晚乘坐时间为 22:45" },
   { time: "第 2 天合计", stop: "5 处免费景点 + 地铁", stay: "9:50 至傍晚", fee: "¥5,300 + ¥820 Enjoy Eco Card", total: "¥6,120", note: "不要安排在周一：长居与 Cosmo Tower 休馆" },
 ];
 
@@ -159,14 +159,14 @@ const compareRows = [
   { item: "价格", one: "¥3,500", two: "¥5,000", eco: "平日 ¥820，周末与节假日 ¥620", ic: "按次扣费（3–7 公里 ¥240）" },
   { item: "可乘坐", one: "大阪地铁、市营巴士、New Tram，以及主要在大阪市内的阪急、阪神、京阪、近铁、南海", two: "同上，连续 2 天", eco: "大阪地铁与市营巴士", ic: "任何线路，包括 JR" },
   { item: "景点", one: "约 40 处免费", two: "约 40 处免费，任选一天使用", eco: "部分设施有优惠", ic: "无" },
-  { item: "儿童", one: "不出售儿童券，所有年龄同价", two: "不出售儿童券", eco: "¥310", ic: "儿童 IC 卡票价" },
+  { item: "儿童", one: "不出售儿童券，所有年龄同价", two: "不出售儿童券", eco: "¥310", ic: "按儿童票价从 IC 卡余额中扣费" },
   { item: "适合", one: "一天观光、去 3 处以上收费景点", two: "在市内游玩 2 天，两天都有收费景点", eco: "以乘车为主、收费景点少的一天", ic: "每天只乘两三次" },
 ];
 
 const whoFor = [
   {
     title: "适合购买的情况",
-    desc: `当天要去的清单内景点门票合计超过 ¥2,680，并且要乘地铁往返：15:00 前的梅田蓝天大厦和道顿堀游船（各 ¥2,000）两项就已超过。周游卡 ${PASS_1_DAY}，只去一次 ¥1,200 的大阪城并不划算。`,
+    desc: `当天计划游览的周游卡适用景点，门票总额超过 ¥2,680，并且要乘地铁往返：15:00 前的梅田蓝天大厦和道顿堀游船（各 ¥2,000），仅这两处景点的门票总额就已超过该金额。周游卡 ${PASS_1_DAY}，只去一次 ¥1,200 的大阪城并不划算。`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 6L9 17l-5-5" />
@@ -208,10 +208,10 @@ const steps = [
   },
   {
     title: "观光当天 3:00 以后点击“Start Using（开始使用）”",
-    desc: "周游卡的一天从 3:00 算到次日 2:59。在 0:00 至 2:59 之间启用，会在 3:00 失效，所以不要在深夜回住处的路上启用。必须在购买后 3 个月内、且不晚于 2027 年 3 月 31 日开始使用。",
+    desc: "周游卡的单日有效时段为 3:00 至次日 2:59。在 0:00 至 2:59 之间启用，会在 3:00 失效，所以不要在深夜回住处的路上启用。必须在购买后 3 个月内、且不晚于 2027 年 3 月 31 日开始使用。",
   },
   {
-    title: "在检票口、巴士下车时和景点扫描二维码",
+    title: "通过车站闸机、下巴士或进入景点时扫描二维码",
     desc: "进站检票口、下巴士时以及每个景点都要出示二维码。没有二维码检票机的车站，请向站务员出示。乘坐指定席特急需要另外购票。",
   },
 ];
@@ -227,7 +227,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "大阪周游卡和大阪地铁一日券，哪个更便宜？",
-    a: `只乘车的话，大阪地铁一日券（Enjoy Eco Card，平日 ¥820，周末 ¥620）更便宜；当天门票合计在平日超过 ¥2,680、周末超过 ¥2,880 时，${PASS_1_DAY} 的大阪周游卡更便宜。大阪周游卡还可乘坐市内的私铁，Enjoy Eco Card 不能乘。`,
+    a: `只乘车的话，大阪地铁一日券（Enjoy Eco Card，平日 ¥820，周末 ¥620）更便宜；当天门票合计在平日超过 ¥2,680、周末超过 ¥2,880 时，${PASS_1_DAY} 的大阪周游卡更便宜。持大阪周游卡还可乘坐市内的私营铁路，而 Enjoy Eco Card 不适用于这些线路。`,
   },
   {
     q: "大阪周游卡买 1 日券还是 2 日券？",
@@ -235,7 +235,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "大阪周游卡包含海游馆吗？",
-    a: `不包含。大阪海游馆不在周游卡内，需另外购票，票价按日期而定；日本环球影城也不包含。海游馆旁有三处在官方清单上：天保山大摩天轮（¥1,000）、圣玛丽亚号白天航班（¥1,800），以及前往日本环球影城侧的 Captain Line 渡轮（往返 ¥1,700）。${CHECKED}确认。`,
+    a: `不包含。大阪海游馆不在周游卡内，需另外购票，票价按日期而定；日本环球影城也不包含。海游馆旁有三处在官方清单上：天保山大摩天轮（¥1,000）、圣玛丽亚号日间观光游船（¥1,800），以及开往日本环球影城方向的 Captain Line 渡轮（往返 ¥1,700）。${CHECKED}确认。`,
   },
 ];
 
@@ -273,22 +273,22 @@ const tripPrepItems = [
   }),
   withKlookLocale(osakaAmazingPassTripPrep[1], LOCALE, {
     label: "京都奈良一日游：嵯峨野小火车、奈良公园与伏见稻荷",
-    why: "周游卡只适用到大阪市边界，京都和奈良的一日游需要另外预订；这个行程从大阪出发。",
+    why: "周游卡的适用范围仅限大阪市内，京都和奈良的一日游需要另外预订；这个行程从大阪出发。",
     ctaLabel: "查看京都奈良一日游 →",
   }),
   withKlookLocale(osakaAmazingPassTripPrep[2], LOCALE, {
     label: "难波酒店",
-    why: "位于御堂筋线沿线，步行可到道顿堀，也是前往关西机场的南海电铁起点站，所以周游卡的一天可以从住处门口开始和结束。",
+    why: "位于御堂筋线沿线，步行可到道顿堀，也是前往关西机场的南海电铁起点站，因此，使用周游卡的当天可以方便地从住宿地点出发并返回。",
     ctaLabel: "在 Klook 查看难波酒店 →",
   }),
   withKlookLocale(osakaAmazingPassTripPrep[3], LOCALE, {
     label: "南海特急 Rapi:t 车票",
-    why: "标准周游卡不能乘到关西机场。Rapi:t 从机场开往难波，即使是机场款周游卡，指定席也要另付费用。",
+    why: "持标准版周游卡无法乘车前往关西机场。Rapi:t 从机场开往难波，即使是机场版周游卡，指定席也要另付费用。",
     ctaLabel: "查看 Rapi:t 车票 →",
   }),
   withKlookLocale(osakaAmazingPassTripPrep[4], LOCALE, {
     label: "JR 机场特急 HARUKA 车票",
-    why: "从关西机场前往天王寺、大阪与新大阪的 JR 路线。JR 不在周游卡的适用线路之中。",
+    why: "从关西机场前往天王寺、大阪与新大阪的 JR 路线。周游卡不适用于 JR 线路。",
     ctaLabel: "查看 HARUKA 车票 →",
   }),
 ];
@@ -342,7 +342,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            1 日券 {PASS_1_DAY}、2 日券 {PASS_2_DAY}：市内电车和巴士不限次数乘坐，另含约 40 处免费景点。当天门票合计超过 ¥2,680 就划算，但不适用于日本环球影城和海游馆。
+            1 日券 {PASS_1_DAY}、2 日券 {PASS_2_DAY}：可不限次数乘坐市内电车和巴士，并免费游览约 40 处景点。当天门票合计超过 ¥2,680 就划算，但不适用于日本环球影城和海游馆。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "官方价格", "1 日与 2 日行程"].map((t) => (
@@ -364,8 +364,8 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              <strong>2026 年大阪周游卡（Osaka Amazing Pass）1 日券 {PASS_1_DAY}，连续 2 天的 2 日券 {PASS_2_DAY}</strong>
-              （官网，{CHECKED}确认）。官方 1 日路线包括梅田蓝天大厦、大阪城、通天阁和道顿堀游船，按原价门票加平日地铁一日券合计 ¥7,520，周游卡只要 {PASS_1_DAY}；包含 9 处免费景点的 2 日路线合计 ¥13,640，2 日券只要 {PASS_2_DAY}。当天门票合计超过 ¥2,680 时周游卡就划算；周游卡不包含日本环球影城和海游馆。
+              <strong>2026 年大阪周游卡（Osaka Amazing Pass）1 日券 {PASS_1_DAY}，2 日券 {PASS_2_DAY}（连续 2 天有效）</strong>
+              （官网，{CHECKED}确认）。官方 1 日路线包括梅田蓝天大厦、大阪城、通天阁和道顿堀游船，按景点门票原价及平日地铁一日券价格计算，合计 ¥7,520，周游卡只要 {PASS_1_DAY}；包含 9 处免费景点的 2 日路线合计 ¥13,640，2 日券只要 {PASS_2_DAY}。当天门票合计超过 ¥2,680 时周游卡就划算；周游卡不包含日本环球影城和海游馆。
             </p>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
               <div className={styles.verdictStat}>
@@ -397,8 +397,8 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
         </div>
 
         <KlookTourPicks
-          heading="周游卡不包含的部分：餐饮与日本环球影城附近的住宿"
-          intro="周游卡包含交通和景点门票，不包含餐饮和日本环球影城那一天。道顿堀美食之旅可以解决道顿堀游船码头附近的一餐；住在环球城的酒店，另外安排的日本环球影城那一天出门就是乐园入口。请打开产品页查看你出行日期的当前价格。"
+          heading="周游卡未涵盖的费用：餐饮及日本环球影城附近的住宿"
+          intro="周游卡包含交通和景点门票，不包含餐饮费用及日本环球影城当天的游玩费用。参加道顿堀美食之旅，可以在游船码头附近享用一餐；住在环球城的酒店，另外安排的日本环球影城那一天出门就是乐园入口。请在商品页面查询所选出行日期的实时价格。"
           tours={tourPicksTop}
         />
 
@@ -409,7 +409,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>票价</span>
           <h2 className={styles.sectionTitle}>2026 年大阪周游卡多少钱？</h2>
           <p className={styles.bodyText}>
-            1 日券 {PASS_1_DAY}，连续 2 天的 2 日券 {PASS_2_DAY}，发售期为 2026 年 3 月 25 日至 2027 年 3 月 31 日。所有年龄同一价格，不出售儿童券。
+            1 日券 {PASS_1_DAY}，2 日券 {PASS_2_DAY}（连续 2 天有效），发售期为 2026 年 3 月 25 日至 2027 年 3 月 31 日。不分年龄统一收费，不设儿童票。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -443,7 +443,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             <a href="https://web.archive.org/web/20241101000000/https://osaka-amazing-pass.com/en/info.html" target="_blank" rel="noopener noreferrer">
               2024 年 11 月 1 日存档
             </a>
-            ；写着 ¥2,500 的旧攻略更加过时。
+            ；票价仍标为 ¥2,500 的旧攻略，信息更为过时。
           </SourceNote>
         </section>
 
@@ -452,10 +452,10 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>划算吗</span>
           <h2 className={styles.sectionTitle}>大阪周游卡划算吗？</h2>
           <p className={styles.bodyText}>
-            当天门票合计超过 ¥2,680 就划算；只去一次 ¥1,200 的大阪城就不划算。涨价发生在 2025 年版：1 日券从 ¥3,300 涨到 ¥3,500，2 日券从 ¥5,500 降到 ¥5,000；2026 年版两种价格都没有变，所以 {PASS_1_DAY} 的周游卡要比 2024 年多用 ¥200 的门票才划算。
+            当天门票合计超过 ¥2,680 就划算；如果只参观门票为 ¥1,200 的大阪城天守阁，就不划算。涨价发生在 2025 年版：1 日券从 ¥3,300 涨到 ¥3,500，2 日券从 ¥5,500 降到 ¥5,000；2026 年版两种价格都没有变，因此，要让 {PASS_1_DAY} 的周游卡划算，景点门票总额需比 2024 年多出 ¥200。
           </p>
           <p className={styles.bodyText}>
-            下表计算不买周游卡时每天的花费：原价门票加上乘地铁用的平日 Enjoy Eco Card（¥820）。合计超过 {PASS_1_DAY} 时，周游卡更便宜。
+            下表计算不买周游卡时每天的花费：景点门票原价加上平日地铁一日券 Enjoy Eco Card（¥820）的费用。合计超过 {PASS_1_DAY} 时，周游卡更便宜。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -486,11 +486,11 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
               osaka-amazing-pass.com/en/service_free.html
             </a>
-            ，{CHECKED}确认；梅田蓝天大厦、通天阁和 HEP FIVE 的票价已于{VENUES_CHECKED}与各设施官网核对一致，HEP FIVE 的 ¥1,000 于{HEP_RECHECKED}再次核对。Enjoy Eco Card 价格来自大阪地铁，{METRO_CHECKED}。周末这张卡为 ¥620，每一行的差额会缩小 ¥200。
+            ，{CHECKED}确认；梅田蓝天大厦、通天阁和 HEP FIVE 的票价已于{VENUES_CHECKED}与各设施官网核对一致，HEP FIVE 的 ¥1,000 于{HEP_RECHECKED}再次核对。Enjoy Eco Card 价格来自大阪地铁，{METRO_CHECKED}。周末地铁一日券的价格为 ¥620，表中各行的差额均会缩小 ¥200。
           </SourceNote>
           <PassCta />
           <p className={styles.bodyText}>
-            有两个细节会影响计算。梅田蓝天大厦只在 15:00 前免费，之后周游卡只能打 9 折，所以请安排在上午；开放时间见{" "}
+            有两个细节会影响计算。梅田蓝天大厦只在 15:00 前免费，之后持周游卡仅可享受 9 折优惠，所以请安排在上午；开放时间见{" "}
             <Link href="/zh-cn/guides/attractions/umeda-sky-building-tickets" style={officialLink}>
               梅田蓝天大厦门票攻略
             </Link>
@@ -519,10 +519,10 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             <strong>1 天：原价 ¥7,520，周游卡 {PASS_1_DAY}；2 天：原价 ¥13,640，2 日券 {PASS_2_DAY}。</strong>下面两条路线都按官网推荐的路线安排，逐站按成人原价门票计算，再加上乘地铁用的平日 Enjoy Eco Card。
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
-            大阪周游卡 1 日行程：用 {PASS_1_DAY} 游览原价 ¥7,520 的景点与交通
+            大阪周游卡 1 日行程：仅花 {PASS_1_DAY}，即可享受原价合计 ¥7,520 的景点门票及交通服务
           </h3>
           <p className={styles.bodyText}>
-            9:30 梅田蓝天大厦，午饭后大阪城，15:00 通天阁，17:00 道顿堀游船，晚饭后乘惠比寿塔摩天轮。五处中有四处可用周游卡免费进入，按原价合计 ¥6,700，加上一整天的地铁车费为 ¥7,520，而周游卡只要 {PASS_1_DAY}。各站的时间与停留时长均来自官网推荐路线；顺序按周游卡的使用条件安排，梅田蓝天大厦只在 15:00 前免费。另外两条较短的一日路线，同样逐站计价，并按关西机场抵达时间安排，见{" "}
+            9:30 梅田蓝天大厦，午饭后大阪城，15:00 通天阁，17:00 道顿堀游船，晚饭后乘惠比寿塔摩天轮。五处中有四处可用周游卡免费进入，按原价合计 ¥6,700，加上一整天的地铁车费为 ¥7,520，而周游卡只要 {PASS_1_DAY}。各景点的游览时间及停留时长均参考官网推荐路线；顺序按周游卡的使用条件安排，梅田蓝天大厦只在 15:00 前免费。另外两条较短的一日路线，同样逐站计价，并按关西机场抵达时间安排，见{" "}
             <Link href="/guides/attractions/osaka-1-day-itinerary">大阪一日游攻略（英文）</Link>。
           </p>
           <div className={styles.tableWrap}>
@@ -573,7 +573,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             大阪周游卡 2 日行程：用 {PASS_2_DAY} 游览原价 ¥13,640 的景点与交通
           </h3>
           <p className={styles.bodyText}>
-            第 1 天按上面的路线，第 2 天去港湾一带。每处景点在 2 天内只能免费进入 1 次，所以第 2 天安排不同的景点：上午长居植物园，午饭后圣玛丽亚号和天保山摩天轮，15:20 咲洲 Cosmo Tower，天黑后去梅田的 HEP FIVE 摩天轮。门票合计 ¥5,300，加上地铁车费为 ¥6,120。请避开周一，长居与 Cosmo Tower 当天休馆。
+            第 1 天按上面的路线，第 2 天去港湾一带。每处景点在 2 天内只能免费进入 1 次，所以第 2 天安排不同的景点：上午长居植物园，午饭后圣玛丽亚号和天保山摩天轮，15:20 咲洲 Cosmo Tower，天黑后去梅田的 HEP FIVE 摩天轮。门票合计 ¥5,300，加上地铁车费为 ¥6,120。请避开周一，长居植物园及 Cosmo Tower 观景台当天不开放。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -617,7 +617,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
         <KlookTripPrep
           label="同一天"
           heading="使用周游卡的那一天，还要预订什么？"
-          intro="周游卡包含市内电车和约 40 处景点门票。以下是同一天周游卡不包含的部分：美食之旅、京都奈良一日游、难波的酒店和机场列车。"
+          intro="周游卡包含市内电车和约 40 处景点门票。以下是周游卡未涵盖、需要另外预订的项目：美食之旅、京都奈良一日游、难波的酒店和机场列车。"
           items={tripPrepItems}
         />
 
@@ -628,7 +628,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>包含与不包含</span>
           <h2 className={styles.sectionTitle}>2026 年大阪周游卡包含哪些内容？</h2>
           <p className={styles.bodyText}>
-            可免费进入 2026 年官方清单上的 41 处景点各 1 次（{CHECKED}确认），并可不限次数乘坐大阪地铁、市营巴士（部分线路除外）、New Tram，以及主要在大阪市内的阪急、阪神、京阪、近铁、南海电车。下表列出多数行程会去的收费景点；JR、日本环球影城和海游馆不包含在内。
+            2026 年官方清单所列的 41 处景点均可免费游览 1 次（{CHECKED}确认），并可不限次数乘坐大阪地铁、市营巴士（部分线路除外）、New Tram，以及主要在大阪市内的阪急、阪神、京阪、近铁、南海电车。下表列出了大多数游客行程中常见的收费景点；JR、日本环球影城和海游馆不包含在内。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -667,7 +667,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>比较</span>
           <h2 className={styles.sectionTitle}>买 1 日券、2 日券，还是不买周游卡？</h2>
           <p className={styles.bodyText}>
-            整整一天观光买 1 日券，两天都有收费景点才买 2 日券，以乘车为主的日子用 Enjoy Eco Card 或 ICOCA。第二天的收费门票超过 ¥680，2 日券就比 1 日券加 ¥820 的 Enjoy Eco Card 便宜。
+            如果安排了一整天的观光行程，就购买 1 日券，两天都有收费景点才买 2 日券，如果当天以乘坐公共交通为主，则使用 Enjoy Eco Card 或 ICOCA。第二天的收费门票超过 ¥680，2 日券就比 1 日券加 ¥820 的 Enjoy Eco Card 便宜。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -754,13 +754,13 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
 
         {/* Airport versions */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>机场款周游卡</span>
-          <h2 className={styles.sectionTitle}>从机场抵达，该买哪一种大阪周游卡？</h2>
+          <span className={styles.sectionLabel}>机场版周游卡</span>
+          <h2 className={styles.sectionTitle}>从机场前往大阪市区，该买哪一种大阪周游卡？</h2>
           <p className={styles.bodyText}>
-            <strong>伊丹机场（ITM）款，¥3,800 / ¥5,400：</strong>在标准周游卡的基础上，另含从大阪机场到万博纪念公园站的大阪单轨电车与北大阪急行，并增加万博纪念公园。适合乘国内航班抵达伊丹机场；不能在关西机场使用。
+            <strong>伊丹机场（ITM）版，¥3,800 / ¥5,400：</strong>在标准周游卡的基础上，另含从大阪机场到万博纪念公园站的大阪单轨电车与北大阪急行，并增加万博纪念公园。适合乘国内航班抵达伊丹机场；不能在关西机场使用。
           </p>
           <p className={styles.bodyText}>
-            <strong>关西机场（KIX）28 小时券，¥5,300：</strong>2026 年 10 月 1 日起发售，首次使用起 28 小时有效，另含 1 次从关西机场站到难波的南海电铁乘车，不含回程。Rapi:t 等指定席特急仍需另外购票。适合下午抵达、第二天在市内观光一整天；如果深夜抵达，28 小时还没用上就会到期。机场列车的比较见{" "}
+            <strong>关西机场（KIX）28 小时券，¥5,300：</strong>2026 年 10 月 1 日起发售，首次使用起 28 小时有效，另含 1 次从关西机场站到难波的南海电铁乘车，不含回程。Rapi:t 等指定席特急仍需另外购票。适合下午抵达、第二天在市内观光一整天；如果深夜抵达，28 小时的有效期可能还未充分利用便已结束。机场列车的比较见{" "}
             <Link href="/guides/transport/haruka-vs-nankai-rapit" style={officialLink}>
               HARUKA 与南海 Rapi:t 比较（英文）
             </Link>
@@ -780,10 +780,10 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>启用时间</span>
           <h2 className={styles.sectionTitle}>大阪周游卡应该几点启用？</h2>
           <p className={styles.bodyText}>
-            在观光当天早上 3:00 以后启用。周游卡的一天从 3:00 算到次日 2:59，在 0:00 至 2:59 之间启用的周游卡会在 3:00 失效，所以不要在深夜回住处的路上启用。
+            在观光当天早上 3:00 以后启用。周游卡的单日有效时段为 3:00 至次日 2:59，在 0:00 至 2:59 之间启用的周游卡会在 3:00 失效，所以不要在深夜回住处的路上启用。
           </p>
           <p className={styles.bodyText}>
-            当天太晚启用也会多花钱。御座船 16:30 停止运营，西之丸庭园 11 月至 2 月 16:30 关门（3 月起 17:00），梅田蓝天大厦只在 15:00 前免费，所以午饭后才启用，就会错过让周游卡划算的那几处景点。傍晚可去的景点包括营业到 21:00、从太左卫门桥码头出发的{" "}
+            当天启用时间过晚，也会降低周游卡的性价比。御座船 16:30 停止运营，西之丸庭园 11 月至 2 月 16:30 关门（3 月起 17:00），梅田蓝天大厦只在 15:00 前免费，所以午饭后才启用，就会错过那些能充分发挥周游卡价值的景点。傍晚可去的景点包括营业到 21:00、从太左卫门桥码头出发的{" "}
             <Link href="/zh-cn/guides/attractions/dotonbori-river-cruise" style={officialLink}>
               道顿堀游船
             </Link>
@@ -800,7 +800,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>购买步骤</span>
           <h2 className={styles.sectionTitle}>在哪里购买大阪周游卡？</h2>
           <p className={styles.bodyText}>
-            用信用卡在线购买：官方的 SURUTTO QRtto 网站或 Klook；现场购买只有关西旅游信息服务中心一处。周游卡是手机上的电子票，请在使用日前买好，在使用当天早上启用。
+            用信用卡在线购买：官方的 SURUTTO QRtto 网站或 Klook；关西旅游信息服务中心是唯一的线下购票地点。周游卡是手机上的电子票，请在使用日前买好，在使用当天早上启用。
           </p>
           <div className={styles.stepsList}>
             {steps.map((step, i) => (
@@ -822,10 +822,10 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>不包含的景点</span>
           <h2 className={styles.sectionTitle}>哪些景点不包含在内？</h2>
           <p className={styles.bodyText}>
-            日本环球影城和大阪海游馆是两个不在清单上的大景点，请另外购票，并各留出一天。海游馆按日期日历单独售票；旁边的天保山大摩天轮，以及连接海游馆侧与日本环球影城侧的 Captain Line 渡轮，都包含在周游卡内。
+            日本环球影城和大阪海游馆是两处不在周游卡适用范围内的热门景点，请另外购票，并各留出一天。海游馆门票按游览日期单独销售；旁边的天保山大摩天轮，以及往返海游馆与日本环球影城的 Captain Line 渡轮，都包含在周游卡内。
           </p>
           <p className={styles.bodyText}>
-            清单上部分设施会闭馆或只在特定季节开放。{CHECKED}的官方清单显示：大阪市立住居博物馆 2026 年 9 月 1 日至 2027 年 1 月 5 日闭馆，国立国际美术馆 2026 年 11 月 4 日至 2027 年 3 月 31 日不适用，OSAKA WHEEL（仅限伊丹机场款）因维修停运、未公布恢复日期，大川樱花游船只在 3 月 24 日至 4 月 12 日运营。特别展、指定席特急、机场利木津巴士以及适用区域以外的交通，都需另外付费。
+            清单上部分设施会闭馆或只在特定季节开放。{CHECKED}的官方清单显示：大阪市立住居博物馆 2026 年 9 月 1 日至 2027 年 1 月 5 日闭馆，国立国际美术馆 2026 年 11 月 4 日至 2027 年 3 月 31 日不适用，OSAKA WHEEL（仅限伊丹机场版）因维修停运、未公布恢复日期，大川樱花游船只在 3 月 24 日至 4 月 12 日运营。特别展、指定席特急、机场巴士（Limousine Bus）以及适用区域以外的交通，都需另外付费。
           </p>
           <p className={styles.bodyText}>
             主题乐园请看{" "}
@@ -840,7 +840,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             <Link href="/guides/attractions/things-to-do-osaka" style={officialLink}>
               大阪必去景点汇总（英文）
             </Link>
-            把行程分成周游卡日与日本环球影城或海游馆日，{" "}
+            将使用周游卡的观光日与日本环球影城或海游馆的游览日分开安排，{" "}
             <Link href="/zh-cn/guides/attractions" style={officialLink}>
               日本景点攻略汇总
             </Link>
@@ -853,8 +853,8 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
         <FaqList items={faqItems} heading="大阪周游卡常见问题" />
 
         <KlookTourPicks
-          heading="从同一个住宿区域出发的一日游"
-          intro="大阪是关西住宿最便宜的城市，适合作为京都和奈良一日游的出发地。请打开产品页查看你出行日期的当前价格。"
+          heading="以大阪为住宿区域的一日游"
+          intro="大阪是关西住宿最便宜的城市，适合作为京都和奈良一日游的出发地。请在商品页面查询所选出行日期的实时价格。"
           tours={tourPicksDaysOut}
         />
 
@@ -869,7 +869,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通关（2026）：价格与购买方式" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 与南海 Rapi:t 比较（2026）：关西机场交通的最佳列车（英文）" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
-            { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景点（2026）：使用周游卡划算与不划算的景点（英文）" },
+            { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景点（2026）：哪些景点适合使用周游卡（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日游（2026）：大阪或京都出发与东大寺门票（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、IC 卡与周游券（英文）" },
           ]}
@@ -878,7 +878,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
         {/* CTA Banner */}
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>计划在大阪用周游卡游玩一天？</h2>
+            <h2 className={styles.ctaBannerTitle}>计划使用大阪周游卡进行一日游？</h2>
             <p className={styles.ctaBannerDesc}>
               大阪周游卡包含市内电车和约 40 处景点门票。海游馆不在周游卡内，请另外预订门票。
             </p>
