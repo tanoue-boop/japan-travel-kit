@@ -1172,7 +1172,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             Last checked: {(latestCheckedAt() ?? "").slice(0, 10)} (prices); Sakura Mobile call minutes and
             Holafly hotspot on {COMPARE_CHECKED_ISO}, sakuramobile.jp/travel/esim and esim.holafly.com/esim-japan.
             For the best eSIM for Japan on iPhone, with the iOS setup steps (before you fly, after you land), see{" "}
-            <Link href="/guides/esim/japan-esim-iphone" className={tools.inlineLink}>Japan eSIM on iPhone</Link>; for
+            <Link href="/guides/esim/japan-esim-iphone" className={tools.inlineLink}>Japan eSIM for iPhone</Link>; for
             groups, <Link href="/guides/esim/japan-esim-family-group" className={tools.inlineLink}>eSIMs for families and groups</Link>.
           </p>
         </section>

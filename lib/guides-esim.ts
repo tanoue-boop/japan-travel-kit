@@ -190,8 +190,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-iphone",
     badge: "Guide",
-    title: "Best eSIM for Japan on iPhone (2026): Setup & Compatible Models",
-    desc: "Apple's eSIM model list (iPhone XS/XR and later; US iPhone 14 and later are eSIM only), the Carrier Lock check, which Japan eSIM to buy for an iPhone, and the iOS setup steps in order.",
+    title: "Best eSIM for Japan on iPhone (2026): Setup in 5 Steps",
+    desc: "Which Japan eSIM to buy for an iPhone XS or later (Simbye, Klook eSIM, eSIM Go, Airalo, Holafly), the five iOS Settings steps, and an eSIM-not-working checklist with APN fixes.",
     group: "setup",
     city: "other",
   },

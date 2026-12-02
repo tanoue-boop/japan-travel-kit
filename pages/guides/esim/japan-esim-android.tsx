@@ -381,7 +381,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
             </Link>
             ; on an iPhone, see{" "}
             <Link href="/guides/esim/japan-esim-iphone" style={linkStyle}>
-              Japan eSIM on iPhone
+              Japan eSIM for iPhone
             </Link>
             .
           </p>
@@ -562,7 +562,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
               Best eSIM for Japan 2026: Top 4 Picks Compared
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-iphone">
-              Japan eSIM on iPhone (2026): Setup Steps &amp; Best eSIM
+              Best eSIM for Japan on iPhone (2026): Setup in 5 Steps
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/how-to-set-up-esim-japan">
               How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps

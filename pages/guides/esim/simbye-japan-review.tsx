@@ -463,6 +463,10 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>
               Japan eSIM for Android
             </Link>
+            , and the iPhone screens, with Data Roaming for the Simbye line, are in{" "}
+            <Link href="/guides/esim/japan-esim-iphone" className={tools.inlineLink}>
+              Japan eSIM for iPhone
+            </Link>
             .
           </p>
         </section>

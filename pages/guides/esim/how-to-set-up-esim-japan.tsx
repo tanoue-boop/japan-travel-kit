@@ -413,7 +413,7 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             <a href="https://support.google.com/pixelphone/answer/9449293" target="_blank" rel="noopener noreferrer">Google: Use dual SIMs on Pixel</a>,{" "}
             <a href="https://simbye.com/pages/how-it-works" target="_blank" rel="noopener noreferrer">Simbye: Install your eSIM</a> (times).
             The iPhone screens one by one are in{" "}
-            <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>the Japan eSIM on iPhone setup guide</Link>;
+            <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan eSIM for iPhone</Link> (5 steps and a not-working checklist);
             Galaxy and Pixel menus are in{" "}
             <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan eSIM for Android</Link>.
           </p>
