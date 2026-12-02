@@ -651,8 +651,8 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
               오사카 메트로
             </a>{" "}
             ({METRO_CHECKED}), ¥240 운임은 오사카 메트로({FARE_CHECKED}) 기준입니다. 자세한 비교는{" "}
-            <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>
-              오사카 메트로 패스와 엔조이 에코 카드 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
+              오사카 메트로 패스와 엔조이 에코 카드 가이드
             </Link>
             에 있습니다.
           </SourceNote>
@@ -794,7 +794,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "오사카 가이유칸 입장권 2026: 요금, 예매, 추천 시간" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 익스프레스 패스 가격·종류 2026" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026): 간사이 공항 이동에 가장 좋은 열차(영어)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "오사카 메트로 패스와 엔조이 에코 카드(2026): 어떤 패스를 살까(영어)" },
+            { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 주유패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카, 교토 출발과 도다이지 입장료(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, IC 카드, 패스(영어)" },

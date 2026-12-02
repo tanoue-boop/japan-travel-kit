@@ -127,6 +127,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
       "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
       "/zh-cn/guides/transport/tokyo-to-kyoto",
+      "/zh-cn/guides/transport/osaka-metro-pass",
       "/zh-cn/guides/esim/best-esim-japan",
     ],
   },
@@ -192,6 +193,8 @@ const BLURBS: Record<string, string> = {
     "京都到东京新干线：希望号约 2 小时 12 分、每小时 8–12 班，smartEX 指定席 ¥13,970、自由席 ¥13,320，车站购票 ¥14,170。JR Pass 乘希望号另付 ¥4,960，京都站 11、12 号站台，以及在东京、品川、新横滨哪一站下车。",
   "/zh-cn/guides/transport/tokyo-to-kyoto":
     "东京到京都新干线：希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
+  "/zh-cn/guides/transport/osaka-metro-pass":
+    "大阪地铁一日券：Enjoy Eco Card 平日 ¥820、周末 ¥620、儿童 ¥310，平日乘第 4 次 ¥240 区间起就划算。26 小时券与 48 小时券已停售，两天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及与大阪周游卡的比较。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
 };

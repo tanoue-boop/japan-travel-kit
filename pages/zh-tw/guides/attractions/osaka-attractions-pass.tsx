@@ -552,7 +552,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           </p>
           <Table head={["", "大阪周遊卡 1 日券", "大阪周遊卡 2 日券", "Enjoy Eco Card", "ICOCA（IC 卡）"]} rows={compareRows} />
           <SourceNote>
-            最後查核：{CHECKED_ISO}。大阪周遊卡的資料來自 <a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com</a>；Enjoy Eco Card 來自<a href={ECO_URL} target="_blank" rel="noopener noreferrer">大阪地鐵</a>（{METRO_CHECKED}）；¥240 的車資來自大阪地鐵，{FARE_CHECKED}。完整比較請見<Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={LINK}>大阪地鐵一日券與 Enjoy Eco Card 攻略（英文）</Link>。
+            最後查核：{CHECKED_ISO}。大阪周遊卡的資料來自 <a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com</a>；Enjoy Eco Card 來自<a href={ECO_URL} target="_blank" rel="noopener noreferrer">大阪地鐵</a>（{METRO_CHECKED}）；¥240 的車資來自大阪地鐵，{FARE_CHECKED}。完整比較請見<Link href="/zh-tw/guides/transport/osaka-metro-pass" style={LINK}>大阪地鐵一日券與 Enjoy Eco Card 攻略</Link>。
           </SourceNote>
         </section>
 
@@ -636,7 +636,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海遊館門票 2026：票價、入場時段與最佳時間" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "日本環球影城快速通關 2026：價格與種類比較" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 與南海 Rapi:t 比較（2026）：關西機場出發的最佳列車（英文）" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券與 Enjoy Eco Card（2026）：該買哪一種？（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點總整理（2026）：周遊卡划算與不划算的地方（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發，東大寺門票（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、IC 卡與周遊券（英文）" },

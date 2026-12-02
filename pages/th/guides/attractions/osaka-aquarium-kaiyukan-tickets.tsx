@@ -546,8 +546,8 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
                 ดูพาส Osaka Metro 1 วัน / 2 วันใน Klook →
               </KlookLink>{" "}
               (เปรียบเทียบกับ Enjoy Eco Card ที่จำหน่ายผ่านเครื่องจำหน่ายตั๋วอัตโนมัติในสถานีได้ใน{" "}
-              <Link href="/guides/transport/osaka-metro-pass" hrefLang="en">
-                คู่มือพาส Osaka Metro (ภาษาอังกฤษ)
+              <Link href="/th/guides/transport/osaka-metro-pass">
+                คู่มือพาส Osaka Metro
               </Link>
               )
             </>
@@ -813,8 +813,8 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
               คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
             </Link>{" "}
             อธิบายว่าสาย Chuo เชื่อมกับเครือข่ายอย่างไร และ{" "}
-            <Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={linkStyle}>
-              คู่มือพาส Osaka Metro (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>
+              คู่มือพาส Osaka Metro
             </Link>{" "}
             คำนวณว่าสำหรับแผนเที่ยวลักษณะนี้ ตั๋ว 1 วันคุ้มกว่าการจ่ายค่าโดยสารด้วยบัตร IC หรือไม่
           </p>
@@ -909,7 +909,7 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน" },
             { href: "/guides/attractions/things-to-do-osaka", title: "สิ่งที่น่าทำในโอซาก้า (2026): ที่ไหนพาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "พาส Osaka Metro 2026: เทียบตั๋ว 1 วันกับ 2 วัน และ Enjoy Eco Card (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}

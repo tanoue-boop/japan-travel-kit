@@ -1339,7 +1339,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/transport/osaka-transportation", title: "เดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-disney-tickets", title: "ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกระหว่าง Tokyo Disneyland กับ Tokyo DisneySea" },
-            { href: "/guides/transport/osaka-metro-pass", title: "Osaka Metro Pass กับ Enjoy Eco Card (2026): นักท่องเที่ยวควรซื้อแบบไหน (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
           ]}
         />
 

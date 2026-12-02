@@ -559,8 +559,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
                 클룩에서 오사카 메트로 1일권 / 2일권 보기 →
               </KlookLink>{" "}
               (역 승차권 발매기에서 판매하는 엔조이 에코 카드와의 비교는{" "}
-              <Link href="/guides/transport/osaka-metro-pass" hrefLang="en">
-                오사카 메트로 패스 가이드(영어)
+              <Link href="/ko/guides/transport/osaka-metro-pass">
+                오사카 메트로 패스 가이드
               </Link>
               에 있습니다).
             </>
@@ -889,8 +889,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
               오사카 교통 가이드(영어)
             </Link>
             에서 주오선이 다른 노선과 어떻게 이어지는지 설명했고,{" "}
-            <Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={linkStyle}>
-              오사카 메트로 패스 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
+              오사카 메트로 패스 가이드
             </Link>
             에서는 이런 날 1일권이 IC 카드보다 저렴한지 계산했습니다.
           </p>
@@ -996,7 +996,7 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스(2026)" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "오사카 메트로 패스 2026: 1일권과 2일권 비교(영어)" },
+            { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}

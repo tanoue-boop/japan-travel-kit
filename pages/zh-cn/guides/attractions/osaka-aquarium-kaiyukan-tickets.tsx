@@ -546,8 +546,8 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
                 在 Klook 查看大阪地铁 1 日券／2 日券 →
               </KlookLink>{" "}
               （和车站售票机出售的 Enjoy Eco Card 的比较，请见
-              <Link href="/guides/transport/osaka-metro-pass" hrefLang="en">
-                大阪地铁一日券攻略（英文）
+              <Link href="/zh-cn/guides/transport/osaka-metro-pass">
+                大阪地铁一日券攻略
               </Link>
               ）。
             </>
@@ -815,8 +815,8 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
               大阪交通攻略（英文）
             </Link>
             介绍中央线与其他线路之间的换乘方式，
-            <Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={linkStyle}>
-              大阪地铁一日券攻略（英文）
+            <Link href="/zh-cn/guides/transport/osaka-metro-pass" style={linkStyle}>
+              大阪地铁一日券攻略
             </Link>
             则比较在此类一日行程中，购买 1 日券与使用 IC 交通卡乘车哪种方式更划算。
           </p>
@@ -912,7 +912,7 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证（2026）" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景点攻略（2026）：周游卡划算与不划算的地方（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与交通卡（英文）" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：1 日券与 2 日券比较（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则（英文）" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点门票攻略 →" },
           ]}

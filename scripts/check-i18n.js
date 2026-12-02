@@ -347,6 +347,16 @@ const SEARCH_TERMS = {
     ko: "겐로쿠엔 입장료",
     th: "สวนเคนโรคุเอ็น ค่าเข้า",
   },
+  // Added 2026-12-02 (TR01): the Osaka Metro day pass as Korean (fun-japan.jp/ko, waug.com,
+  // kr.trip.com), Taiwan / Hong Kong (osaka-info.jp/tw, uptogo.com.tw, fun-japan.jp/hk) and
+  // Simplified (gs.ctrip.com) results write it. Thai results for the Thai phrase come back under
+  // the Latin card name, so the Thai title carries both; the Thai phrase is the one checked.
+  "/guides/transport/osaka-metro-pass": {
+    "zh-tw": "大阪地鐵一日券",
+    "zh-cn": "大阪地铁一日券",
+    ko: "오사카 메트로 1일권",
+    th: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

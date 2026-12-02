@@ -612,7 +612,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
               Osaka Metro
             </a>{" "}
             ({METRO_CHECKED}) ค่าโดยสาร ¥240 จาก Osaka Metro เมื่อ {FARE_CHECKED} การเปรียบเทียบฉบับเต็มอยู่ใน{" "}
-            <Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={LINK}>คู่มือ Osaka Metro Pass กับ Enjoy Eco Card (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/transport/osaka-metro-pass" style={LINK}>คู่มือ Osaka Metro Pass กับ Enjoy Eco Card</Link>
           </SourceNote>
         </section>
 
@@ -711,7 +711,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋วพิพิธภัณฑ์สัตว์น้ำไคยูคัง 2026: ราคา" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ Express Pass 2026｜มีกี่แบบ ราคา" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Nankai Rapi:t (2026): รถไฟจากสนามบินคันไซแบบไหนดี (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "Osaka Metro Pass กับ Enjoy Eco Card (2026): ซื้อแบบไหนดี (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/things-to-do-osaka", title: "เที่ยวโอซาก้า (2026): ที่ไหนใช้พาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/nara-day-trip", title: "ทริปนารา 1 วัน (2026): จากโอซาก้าหรือเกียวโต และค่าเข้าวัดโทไดจิ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน บัตร IC และพาส (ภาษาอังกฤษ)" },

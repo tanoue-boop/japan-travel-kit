@@ -1073,7 +1073,7 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/transport/osaka-transportation", title: "大阪市内交通（2026）：地铁、电车和 IC 卡（英文）" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
             { href: "/zh-cn/guides/attractions/tokyo-disney-tickets", title: "东京迪士尼门票（2026）：迪士尼乐园与迪士尼海洋怎么选、怎么买" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地铁通票 vs Enjoy Eco Card（2026）：游客该买哪一张？（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
           ]}
         />
 

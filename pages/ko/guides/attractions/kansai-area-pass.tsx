@@ -915,8 +915,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             이동(교토–나라, 오사카–고베, 오사카–히메지) 운임으로 채워야 하며, 이 구간을 JR로 이동한다면 이 금액을 충분히 넘습니다. 그
             기간에 한 도시 안에서 지하철만 탄다면 <em>채울 수 없습니다</em>. 패스로 탈 수 없기 때문입니다. 오사카 시내만
             관광하는 날에는{" "}
-            <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>
-              오사카 메트로 패스(엔조이 에코 카드)(영어)
+            <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
+              오사카 메트로 패스(엔조이 에코 카드)
             </Link>
             로 하루 동안 지하철과 시내버스를 이용할 수 있습니다. 오사카에서 하루를 보내는 5일 여행이라면 마지막 3일에
             3일권을 쓰는 편이 4일권보다 저렴합니다. 일차별 교통비 계산은{" "}
@@ -1015,7 +1015,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법(영어)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "오사카 메트로 패스와 엔조이 에코 카드(2026): 어떤 패스를 살까(영어)" },
+            { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: ¥3,500, 살 만할까, 1일 코스(영어)" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카, 교토 출발과 도다이지 입장료(영어)" },
             { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "히로시마·미야지마 당일치기(2026): 하루면 충분할까(영어)" },

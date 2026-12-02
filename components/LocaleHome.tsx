@@ -195,6 +195,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-kyoto",
+          "/zh-tw/guides/transport/osaka-metro-pass",
           "/zh-tw/guides/esim/best-esim-japan",
         ],
       },
@@ -274,6 +275,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望號 2 小時 12 分、每小時 8–12 班。smartEX 指定席 ¥13,970、自由席 ¥13,320，JR Pass 搭希望號另付 ¥4,960。京都車站 11、12 號月台，以及在東京、品川、新橫濱哪一站下車。",
       "/zh-tw/guides/transport/tokyo-to-kyoto":
         "希望號約 2 小時 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一趟來回不划算，看富士山坐右側 E 座，以及抵達京都前該預訂什麼。",
+      "/zh-tw/guides/transport/osaka-metro-pass":
+        "Enjoy Eco Card 平日 ¥820、週末 ¥620、兒童 ¥310，平日搭第 4 次 ¥240 區間起就划算。26 小時券與 48 小時券已停售，兩天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及與大阪周遊卡的比較。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
     },
@@ -384,6 +387,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-kyoto",
+          "/zh-cn/guides/transport/osaka-metro-pass",
           "/zh-cn/guides/esim/best-esim-japan",
         ],
       },
@@ -463,6 +467,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "希望号 2 小时 12 分、每小时 8–12 班。smartEX 指定席 ¥13,970、自由席 ¥13,320，JR Pass 乘希望号另付 ¥4,960。京都站 11、12 号站台，以及在东京、品川、新横滨哪一站下车。",
       "/zh-cn/guides/transport/tokyo-to-kyoto":
         "希望号约 2 小时 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一次往返不划算，看富士山坐右侧 E 座，以及到达京都前该预订什么。",
+      "/zh-cn/guides/transport/osaka-metro-pass":
+        "Enjoy Eco Card 平日 ¥820、周末 ¥620、儿童 ¥310，平日乘第 4 次 ¥240 区间起就划算。26 小时券与 48 小时券已停售，两天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及与大阪周游卡的比较。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
     },
@@ -571,6 +577,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/tokyo-to-nagoya-shinkansen",
           "/ko/guides/transport/kyoto-to-tokyo-shinkansen",
           "/ko/guides/transport/tokyo-to-kyoto",
+          "/ko/guides/transport/osaka-metro-pass",
         ],
       },
     ],
@@ -591,6 +598,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "노조미 2시간 12분, 1시간에 8~12편. smartEX 지정석 ¥13,970, 자유석 ¥13,320, JR 패스는 노조미 ¥4,960 추가. 교토역 11, 12번 선과 도쿄, 시나가와, 신요코하마 중 내릴 역.",
       "/ko/guides/transport/tokyo-to-kyoto":
         "노조미 약 2시간 15분, smartEX 지정석 ¥13,970, 야간버스는 ¥2,500부터입니다. JR 패스는 왕복만으로는 이득이 아니며, 후지산은 오른쪽 E석에서 보입니다.",
+      "/ko/guides/transport/osaka-metro-pass":
+        "엔조이 에코 카드는 평일 ¥820, 주말 ¥620, 어린이 ¥310이며, 평일에는 ¥240 구간을 4회 이상 이용하면 더 저렴합니다. 26시간권과 48시간권은 판매가 끝났고, 이틀이라면 ¥1,200인 요오코시 30h 패스를 오사카 주유패스와 비교했습니다.",
       "/ko/guides/attractions/shirakawago-winter-light-up":
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
@@ -742,6 +751,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/tokyo-to-nagoya-shinkansen",
           "/th/guides/transport/kyoto-to-tokyo-shinkansen",
           "/th/guides/transport/tokyo-to-kyoto",
+          "/th/guides/transport/osaka-metro-pass",
         ],
       },
     ],
@@ -762,6 +772,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "โนโซมิ 2 ชม. 12 นาที ชั่วโมงละ 8–12 ขบวน smartEX ที่นั่งจอง ¥13,970 ที่นั่งไม่จอง ¥13,320 JR Pass ขึ้นโนโซมิจ่ายเพิ่ม ¥4,960 ชานชาลา 11 และ 12 ที่สถานีเกียวโต และควรลงที่โตเกียว ชินางาวะ หรือชินโยโกฮาม่า",
       "/th/guides/transport/tokyo-to-kyoto":
         "โนโซมิราว 2 ชม. 15 นาที smartEX แบบระบุที่นั่ง ¥13,970 รถบัสกลางคืนเริ่ม ¥2,500 JR Pass ไม่คุ้มค่าถ้าใช้แค่ไปกลับ และนั่งที่นั่ง E ฝั่งขวาเพื่อชมภูเขาไฟฟูจิ",
+      "/th/guides/transport/osaka-metro-pass":
+        "Enjoy Eco Card วันธรรมดา ¥820 วันหยุด ¥620 เด็ก ¥310 เริ่มคุ้มเมื่อนั่งช่วง ¥240 ครบ 4 รอบในวันธรรมดา ตั๋ว 26 และ 48 ชั่วโมงเลิกขายแล้ว ถ้าเที่ยว 2 วันใช้ Yoh-okoshi 30h Pass ¥1,200 พร้อมเทียบกับ Osaka Amazing Pass",
       "/th/guides/attractions/shirakawago-winter-light-up":
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

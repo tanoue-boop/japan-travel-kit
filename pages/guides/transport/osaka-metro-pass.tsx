@@ -8,6 +8,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { osakaAmazingPass, osakaMetroPassChooserPrep, osakaMetroPassTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 const METRO_URL =
   "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1267428&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F11515-osaka-metro-1-2-day-pass-osaka%2F";
@@ -288,6 +289,7 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass" />
+        {hreflangLinks("/guides/transport/osaka-metro-pass")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass" />
         <meta property="og:description" content={DESCRIPTION} />

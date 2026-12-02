@@ -634,8 +634,8 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
               오사카 교통 가이드(영어)
             </Link>
             에서 미도스지선이 우메다, 난바, 덴노지를 어떻게 잇는지 설명했고,{" "}
-            <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>
-              오사카 메트로 패스 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
+              오사카 메트로 패스 가이드
             </Link>
             에서는 여러 곳을 들르는 날에 1일권이 교통카드보다 저렴한지 계산했습니다. 숙소 지역으로 우메다와 난바를 비교한{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>
@@ -765,7 +765,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/osaka-food-tour", title: "오사카 푸드 투어(2026): 투어별 추천 음식(영어)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 지역 2026: 난바, 우메다, USJ 비교(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "오사카 메트로 패스 2026: 1일권과 2일권 비교(영어)" },
+            { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 비교(2026): 입장료를 낼 만한 전망대는 어디인가(영어)" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },

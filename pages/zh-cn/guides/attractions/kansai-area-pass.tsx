@@ -603,7 +603,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
             <strong>抵达后先前往京都，1 日券（{QR_1_DAY}）。</strong>京都单程 ¥2,700，正好等于周游券价格。与单独买机场车票相比无需多花钱，当天乘坐其他 JR 列车，包括京都–奈良或京都–大阪区间，也无需另付车费。
           </p>
           <p className={styles.bodyText}>
-            <strong>关西 4 天，4 日券（{QR_4_DAY}）。</strong>从关西机场入境并从关西机场出境：关西机场到京都 ¥2,700、从大阪前往关西机场 ¥1,900，仅往返机场两段车费就相当于周游券 {QR_4_DAY} 中的 ¥4,600。剩余 ¥2,100 需由 4 天内城市间的 JR 车费补足，例如京都到奈良、大阪到神户、大阪到姬路；如果这些行程都乘 JR，车费很容易超过这一金额。但如果这几天都只在同一座城市乘地铁，就 <em>补不回差价</em>，因为这些都不在周游券范围内。只在大阪市内游玩的那一天，<Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>大阪地铁一日券（Enjoy Eco Card）（英文）</Link>可在一个自然日内乘坐地铁与市区公交。5 天行程中有一天待在大阪时，最后 3 天用 3 日券比 4 日券便宜，每天的车费计算请看 <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>关西 5 天行程（英文）</Link>。
+            <strong>关西 4 天，4 日券（{QR_4_DAY}）。</strong>从关西机场入境并从关西机场出境：关西机场到京都 ¥2,700、从大阪前往关西机场 ¥1,900，仅往返机场两段车费就相当于周游券 {QR_4_DAY} 中的 ¥4,600。剩余 ¥2,100 需由 4 天内城市间的 JR 车费补足，例如京都到奈良、大阪到神户、大阪到姬路；如果这些行程都乘 JR，车费很容易超过这一金额。但如果这几天都只在同一座城市乘地铁，就 <em>补不回差价</em>，因为这些都不在周游券范围内。只在大阪市内游玩的那一天，<Link href="/zh-cn/guides/transport/osaka-metro-pass" style={linkStyle}>大阪地铁一日券（Enjoy Eco Card）</Link>可在一个自然日内乘坐地铁与市区公交。5 天行程中有一天待在大阪时，最后 3 天用 3 日券比 4 日券便宜，每天的车费计算请看 <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>关西 5 天行程（英文）</Link>。
           </p>
           <p className={styles.bodyText}>
             <strong>不划算的情况。</strong>周游券有效期内有一天不乘车、乘近铁去奈良且乘阪急去岚山，或行程中有前往东京的新干线路段。这三种情况下购买周游券都不划算。车费于{CHECKED}确认。如果只想安排一天，<Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>大阪出发京都奈良一日游（英文）</Link>含巴士接送，那一天就不需要铁路周游券。
@@ -672,7 +672,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：公交、电车与出租车（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式（英文）" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地铁一日券与 Enjoy Eco Card（2026）：该买哪一张（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：¥3,500 是否划算及一日行程（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日游（2026）：大阪或京都出发与东大寺门票（英文）" },
             { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "广岛宫岛一日游（2026）：一天够吗（英文）" },

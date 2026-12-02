@@ -877,6 +877,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สวนเคนโรคุเอ็น ค่าเข้า 2026: เวลาเปิด เข้าฟรี",
     thLabel: "ค่าเข้าสวนเคนโรคุเอ็น",
   },
+  // Added 2026-12-02 (task jtk-20261202-TR01): Osaka Metro day pass (Enjoy Eco Card; English page
+  // 2,110 impressions / 20 clicks in 28 days). Titles lead with the day pass as each market's
+  // results write it: 오사카 메트로 1일권 (fun-japan.jp/ko, waug.com, kr.trip.com), 大阪地鐵一日券
+  // (osaka-info.jp/tw, uptogo.com.tw, fun-japan.jp/hk), 大阪地铁一日券 (gs.ctrip.com) and, for Thai,
+  // ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน beside the Latin "Enjoy Eco Card" the Thai results come back under.
+  {
+    en: "/guides/transport/osaka-metro-pass",
+    zhTw: "/zh-tw/guides/transport/osaka-metro-pass",
+    zhTitle: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算",
+    zhLabel: "大阪地鐵一日券",
+    zhCn: "/zh-cn/guides/transport/osaka-metro-pass",
+    zhCnTitle: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算",
+    zhCnLabel: "大阪地铁一日券",
+    ko: "/ko/guides/transport/osaka-metro-pass",
+    koTitle: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까",
+    koLabel: "오사카 메트로 1일권",
+    th: "/th/guides/transport/osaka-metro-pass",
+    thTitle: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม",
+    thLabel: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

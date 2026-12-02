@@ -570,8 +570,8 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
               คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
             </Link>{" "}
             อธิบายว่าสายมิโดสึจิเชื่อมอุเมดะกับนัมบะและเทนโนจิอย่างไร{" "}
-            <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>
-              คู่มือพาส Osaka Metro (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>
+              คู่มือพาส Osaka Metro
             </Link>{" "}
             คำนวณว่าในวันที่แวะหลายที่ ตั๋วโดยสารแบบรายวันคุ้มกว่าการใช้บัตร IC หรือไม่ และ{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>
@@ -681,7 +681,7 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/osaka-food-tour", title: "ทัวร์อาหารโอซาก้า (2026): ควรจองแบบไหนและได้กินอะไร (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "ที่พักในโอซาก้า 2026: เทียบนัมบะ อุเมดะ และ USJ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "พาส Osaka Metro 2026: การเปรียบเทียบความคุ้มค่าของพาสแบบ 1 วันและ 2 วัน (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวในโตเกียว (2026): ที่ไหนคุ้มค่าที่จะจ่าย (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาจากเว็บไซต์ทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },

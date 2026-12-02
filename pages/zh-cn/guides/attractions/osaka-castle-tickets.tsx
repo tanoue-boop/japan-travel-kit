@@ -597,8 +597,8 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
               大阪交通攻略（英文）
             </Link>
             介绍了中央线和谷町线在大阪地铁网络中的位置；如果不买周游卡，{" "}
-            <Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={linkStyle}>
-              大阪地铁一日券攻略（英文）
+            <Link href="/zh-cn/guides/transport/osaka-metro-pass" style={linkStyle}>
+              大阪地铁一日券攻略
             </Link>
             比较了普通一日券与直接刷交通卡乘车的费用。
           </p>
@@ -656,7 +656,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海游馆门票（2026）：票价、开放时间与入场时段（英文）" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证（2026）：该买哪一种" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与交通卡（英文）" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：1 日券与 2 日券、Enjoy Eco Card 比较（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则（英文）" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点门票攻略 →" },
           ]}

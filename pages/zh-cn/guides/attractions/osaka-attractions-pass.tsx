@@ -745,8 +745,8 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
               大阪地铁
             </a>
             （{METRO_CHECKED}）；¥240 的车费来自大阪地铁，{FARE_CHECKED}。完整比较见{" "}
-            <Link href="/guides/transport/osaka-metro-pass" style={officialLink}>
-              大阪地铁一日券与 Enjoy Eco Card 攻略（英文）
+            <Link href="/zh-cn/guides/transport/osaka-metro-pass" style={officialLink}>
+              大阪地铁一日券与 Enjoy Eco Card 攻略
             </Link>
             。
           </SourceNote>
@@ -868,7 +868,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海游馆门票 2026：票价、入场时段与最佳时间" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通关（2026）：价格与购买方式" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 与南海 Rapi:t 比较（2026）：关西机场交通的最佳列车（英文）" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地铁一日券与 Enjoy Eco Card（2026）：该买哪一张（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景点（2026）：使用周游卡划算与不划算的景点（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日游（2026）：大阪或京都出发与东大寺门票（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、IC 卡与周游券（英文）" },

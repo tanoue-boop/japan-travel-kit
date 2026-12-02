@@ -571,8 +571,8 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
               大阪交通攻略（英文）
             </Link>
             說明御堂筋線如何連接梅田、難波與天王寺；
-            <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>
-              大阪地鐵一日券攻略（英文）
+            <Link href="/zh-tw/guides/transport/osaka-metro-pass" style={linkStyle}>
+              大阪地鐵一日券攻略
             </Link>
             計算在一天要去好幾個地方時，一日券是否比使用 IC 卡逐次扣款更划算；
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>
@@ -687,7 +687,7 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
             { href: "/guides/attractions/osaka-food-tour", title: "大阪美食之旅（2026）：行程推薦與必吃美食（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿區域 2026：難波、梅田、USJ 比較（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
-            { href: "/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：1 日券與 2 日券比較（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/tokyo-observation-decks", title: "東京展望台比較（2026）：哪些值得購票參觀（英文）" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與預約規則（英文）" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略 →" },

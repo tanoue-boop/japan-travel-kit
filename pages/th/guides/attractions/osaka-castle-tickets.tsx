@@ -616,8 +616,8 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
               คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)
             </Link>{" "}
             อธิบายว่าสาย Chuo และสาย Tanimachi เชื่อมกับเส้นทางอื่นอย่างไร และ{" "}
-            <Link href="/guides/transport/osaka-metro-pass" hrefLang="en" style={linkStyle}>
-              คู่มือพาส Osaka Metro (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>
+              คู่มือพาส Osaka Metro
             </Link>{" "}
             คำนวณว่าตั๋ว 1 วันธรรมดาประหยัดกว่าการจ่ายค่าโดยสารด้วยบัตร IC หรือไม่ ถ้าไม่ได้ซื้อ Amazing Pass
           </p>
@@ -675,7 +675,7 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋ว Kaiyukan (2026): ราคา เวลาเปิด และรอบเข้าชม (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-metro-pass", title: "พาส Osaka Metro 2026: เทียบตั๋ว 1 วันกับ 2 วัน และ Enjoy Eco Card (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}

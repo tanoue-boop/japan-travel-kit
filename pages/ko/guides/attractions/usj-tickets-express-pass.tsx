@@ -1154,7 +1154,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/transport/osaka-transportation", title: "오사카 시내 교통(2026): 지하철, 전철, IC 카드 정리(영어)" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어)" },
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드 티켓(2026): 날짜 지정 예매와 랜드·씨 선택" },
-            { href: "/guides/transport/osaka-metro-pass", title: "오사카 메트로 패스 vs 엔조이 에코 카드(2026): 관광객은 무엇을 살까(영어)" },
+            { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
           ]}
         />
 
