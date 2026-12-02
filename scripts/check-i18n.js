@@ -367,6 +367,16 @@ const SEARCH_TERMS = {
     ko: "도쿄 서브웨이 티켓",
     th: "Tokyo Subway Ticket",
   },
+  // Added 2026-12-02 (TR03): the JR Tokyo Wide Pass as JR East's own Korean, Traditional and
+  // Simplified Chinese pages and local results write it (jreast.co.jp/ko, waug.com/ko,
+  // bring-you.info, ltn.com.tw, hk01.com, bring-you.info/zh-hans). Thai results and JR East's
+  // Thai page keep the Latin name.
+  "/guides/transport/tokyo-wide-pass": {
+    "zh-tw": "東京廣域周遊券",
+    "zh-cn": "东京广域周游券",
+    ko: "도쿄 와이드 패스",
+    th: "Tokyo Wide Pass",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

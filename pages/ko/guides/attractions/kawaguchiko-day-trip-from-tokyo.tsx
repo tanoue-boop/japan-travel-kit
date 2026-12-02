@@ -526,8 +526,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
               JR 패스 가이드(영어)
             </Link>
             에서 여행 전체로 보았을 때 패스가 이득인지 계산했습니다. 예외는{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={textLink}>
-              JR 도쿄 와이드 패스(영어)
+            <Link href="/ko/guides/transport/tokyo-wide-pass" style={textLink}>
+              JR 도쿄 와이드 패스
             </Link>
             입니다. 후지큐코선 전 구간에 사용할 수 있어 신주쿠에서 가와구치코까지 후지카이유를 이 패스로 탈 수 있으며, 같은 3일
             안에 당일치기를 하나 더 넣으면 이득입니다.
@@ -733,7 +733,7 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
         <Related
           items={[
             { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", title: "후지산 전망 가와구치코 료칸(2026): 6곳 (영어)" },
-            { href: "/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스(2026): 가격, 노선도, 살 만할까 (영어)" },
+            { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 일정(2026): 날짜별 코스 (영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 1시간, 편도 ¥5,930 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄 출발 후지산 당일치기(2026): 직접 가는 방법 (영어)" },

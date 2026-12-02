@@ -583,8 +583,8 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>东京地铁通票、Suica、JR 东京广域周游券，该买哪一个？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             在东京市区乘地铁的日子，选东京地铁通票：¥2,000 可乘 3 天东京Metro 与都营。每天只乘 2–3 次，或以 JR 山手线为主的日子，Suica 或 PASMO 更划算。¥16,000 的
-            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
-              JR 东京广域周游券（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR 东京广域周游券
             </Link>
             用途不同，适合日光或轻井泽等 JR 近郊游，完全不能乘坐东京Metro 与都营。
           </p>
@@ -613,7 +613,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">单程车费</a>；JR 东日本：
             <a href={JR_WIDE} target="_blank" rel="noopener">JR 东京广域周游券</a>。共通一日券在 2026 年 3 月 13 日前为 ¥900。游客如何使用 Suica 与 PASMO，请看
             <Link href="/guides/transport/ic-cards-japan">日本 IC 卡攻略（英文）</Link>；JR 周游券是否划算，请看
-            <Link href="/guides/transport/tokyo-wide-pass">JR 东京广域周游券攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/transport/tokyo-wide-pass">JR 东京广域周游券攻略</Link>。
           </p>
         </section>
 

@@ -563,7 +563,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>เปรียบเทียบ</span>
           <h2 className={styles.sectionTitle}>Tokyo Subway Ticket, Suica หรือ JR TOKYO Wide Pass: ควรซื้อแบบไหน?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            วันที่เที่ยวในโตเกียวด้วยรถไฟใต้ดิน เลือก Tokyo Subway Ticket เพราะ ¥2,000 ใช้ Tokyo Metro และ Toei ได้ 3 วัน ส่วนวันที่นั่งแค่ 2–3 รอบ หรือวันที่เดินทางด้วยสาย Yamanote ของ JR เป็นหลัก Suica หรือ PASMO ดีกว่า <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>JR TOKYO Wide Pass (ภาษาอังกฤษ)</Link> ราคา ¥16,000 ใช้คนละแบบ สำหรับเที่ยวนอกเมืองแบบไปกลับในวันเดียวด้วย JR เช่น นิกโก้หรือคารุอิซาวะ และใช้กับ Tokyo Metro หรือ Toei ไม่ได้เลย
+            วันที่เที่ยวในโตเกียวด้วยรถไฟใต้ดิน เลือก Tokyo Subway Ticket เพราะ ¥2,000 ใช้ Tokyo Metro และ Toei ได้ 3 วัน ส่วนวันที่นั่งแค่ 2–3 รอบ หรือวันที่เดินทางด้วยสาย Yamanote ของ JR เป็นหลัก Suica หรือ PASMO ดีกว่า <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>JR TOKYO Wide Pass</Link> ราคา ¥16,000 ใช้คนละแบบ สำหรับเที่ยวนอกเมืองแบบไปกลับในวันเดียวด้วย JR เช่น นิกโก้หรือคารุอิซาวะ และใช้กับ Tokyo Metro หรือ Toei ไม่ได้เลย
           </p>
           <Table head={["ตั๋ว", "ราคาผู้ใหญ่", "เส้นทาง", "ระยะเวลาใช้งาน", "ใครซื้อได้", "ซื้อที่ไหน"]}>
             <tr>
@@ -583,7 +583,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED} แหล่งข้อมูล (Tokyo Metro): <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket</a>, <a href={OFFICIAL_1DAY} target="_blank" rel="noopener">Tokyo Metro 24-hour Ticket และ Common One-day Ticket</a>, <a href={OFFICIAL_FARES} target="_blank" rel="noopener">ค่าโดยสารเที่ยวเดียว</a> และ JR East: <a href={JR_WIDE} target="_blank" rel="noopener">JR TOKYO Wide Pass</a> Common One-day Ticket ราคา ¥900 จนถึง 13 มีนาคม 2026 วิธีใช้ Suica และ PASMO สำหรับนักท่องเที่ยวอยู่ใน<Link href="/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> และการคำนวณความคุ้มของพาส JR อยู่ใน<Link href="/guides/transport/tokyo-wide-pass">คู่มือ JR TOKYO Wide Pass (ภาษาอังกฤษ)</Link>
+            ตรวจสอบล่าสุด: {LAST_CHECKED} แหล่งข้อมูล (Tokyo Metro): <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket</a>, <a href={OFFICIAL_1DAY} target="_blank" rel="noopener">Tokyo Metro 24-hour Ticket และ Common One-day Ticket</a>, <a href={OFFICIAL_FARES} target="_blank" rel="noopener">ค่าโดยสารเที่ยวเดียว</a> และ JR East: <a href={JR_WIDE} target="_blank" rel="noopener">JR TOKYO Wide Pass</a> Common One-day Ticket ราคา ¥900 จนถึง 13 มีนาคม 2026 วิธีใช้ Suica และ PASMO สำหรับนักท่องเที่ยวอยู่ใน<Link href="/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> และการคำนวณความคุ้มของพาส JR อยู่ใน<Link href="/th/guides/transport/tokyo-wide-pass">คู่มือ JR TOKYO Wide Pass</Link>
           </p>
         </section>
 

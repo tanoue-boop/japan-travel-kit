@@ -554,8 +554,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             <strong>여행 전에 원하는 열차가 해당 날짜에 갈라유자와까지 운행하는지 확인해야 합니다.</strong> 이른
             임시 열차 다니가와 71호는 1~2월의 일부 주말과 공휴일에만 운행합니다. 좌석은 날짜를 정해 예약하고, 도쿄에서
             갈라유자와를 포함해 2곳으로 당일치기 여행을 계획하고 있다면{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              JR 도쿄 와이드 패스 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR 도쿄 와이드 패스 가이드
             </Link>
             에서 패스 가격을 비교하세요.
           </p>
@@ -767,8 +767,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             패스 가격에 미치지 않으므로, 도쿄에서 갈라유자와를 포함해 2~3곳으로 당일치기 여행을 계획하고 있다면 패스를, 갈라유자와만 방문한다면 구간
             티켓을 사세요. 시즌 조건도 있습니다. 갈라유자와역은 겨울과 봄에만 운영하므로, 시즌 밖에는 같은 패스로 에치고유자와까지
             갑니다.{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              JR 도쿄 와이드 패스 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR 도쿄 와이드 패스 가이드
             </Link>
             에서 간토 지역 당일치기 여행에서 패스가 더 저렴해지는 기준을,{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
@@ -919,7 +919,7 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           items={[
             { href: "/ko/guides/attractions/jigokudani-snow-monkey-tour", title: "도쿄 출발 지고쿠다니 원숭이 공원 가이드(2027)" },
             { href: "/guides/transport/jr-east-pass", title: "JR EAST PASS(2026): 가격, 적용 범위, 이득일까? (영어)" },
-            { href: "/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격, 노선도, 이득일까? (영어)" },
+            { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
             { href: "/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 누구에게 무엇이 필요한가 (영어)" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험: 일반 보험이 제외하는 것 (영어)" },
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어 2026-27: 리프트권, 장비 대여, 셔틀버스" },

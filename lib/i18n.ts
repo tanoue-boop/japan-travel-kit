@@ -917,6 +917,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000",
     thLabel: "Tokyo Subway Ticket",
   },
+  // Added 2026-12-02 (task jtk-20261202-TR03): JR Tokyo Wide Pass (English page 735 impressions in
+  // 28 days), ahead of the ski season. Titles lead with the pass as JR East's own localized pages
+  // write it: JR 도쿄 와이드 패스 (jreast.co.jp/ko, waug.com/ko, livejapan.com/ko), JR東京廣域周遊券
+  // (jreast.co.jp/zh-CHT, bring-you.info, ltn.com.tw, hk01.com), JR东京广域周游券 (jreast.co.jp/zh-CHS,
+  // bring-you.info/zh-hans) and the Latin "JR Tokyo Wide Pass" (jreast.co.jp/th, japantrain.net/th).
+  {
+    en: "/guides/transport/tokyo-wide-pass",
+    zhTw: "/zh-tw/guides/transport/tokyo-wide-pass",
+    zhTitle: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算",
+    zhLabel: "JR東京廣域周遊券",
+    zhCn: "/zh-cn/guides/transport/tokyo-wide-pass",
+    zhCnTitle: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算",
+    zhCnLabel: "JR东京广域周游券",
+    ko: "/ko/guides/transport/tokyo-wide-pass",
+    koTitle: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까",
+    koLabel: "JR 도쿄 와이드 패스",
+    th: "/th/guides/transport/tokyo-wide-pass",
+    thTitle: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม",
+    thLabel: "JR Tokyo Wide Pass",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

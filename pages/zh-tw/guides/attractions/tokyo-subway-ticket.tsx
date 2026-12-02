@@ -584,8 +584,8 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>東京地鐵券、Suica、JR東京廣域周遊券，該買哪一個？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             在東京市區搭地鐵的日子，選東京地鐵券：¥2,000 可搭 3 天東京地下鐵與都營。每天只搭 2–3 次，或以 JR 山手線為主的日子，Suica 或 PASMO 較划算。¥16,000 的
-            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
-              JR東京廣域周遊券（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR東京廣域周遊券
             </Link>
             用途不同，適合日光或輕井澤等 JR 一日遊，完全不能搭東京地下鐵與都營。
           </p>
@@ -614,7 +614,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">單程車資</a>；JR 東日本：
             <a href={JR_WIDE} target="_blank" rel="noopener">JR東京廣域周遊券</a>。共通一日券在 2026 年 3 月 13 日前為 ¥900。旅客如何使用 Suica 與 PASMO，請看
             <Link href="/guides/transport/ic-cards-japan">日本 IC 卡攻略（英文）</Link>；JR 周遊卡是否划算，請看
-            <Link href="/guides/transport/tokyo-wide-pass">JR東京廣域周遊券攻略（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/tokyo-wide-pass">JR東京廣域周遊券攻略</Link>。
           </p>
         </section>
 

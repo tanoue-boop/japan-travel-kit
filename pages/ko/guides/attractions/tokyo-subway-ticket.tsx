@@ -596,8 +596,8 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             도쿄 안에서 지하철로 다니는 날이라면 도쿄 서브웨이 티켓을 사세요. ¥2,000으로 3일 동안 도쿄 메트로와 도에이를 탈
             수 있습니다. 하루 2~3회만 타거나 JR 야마노테선 위주로 다니는 날은 Suica나 PASMO가 더 낫습니다. ¥16,000인{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
-              JR 도쿄 와이드 패스(영어)
+            <Link href="/ko/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR 도쿄 와이드 패스
             </Link>
             는 닛코나 가루이자와 같은 JR 당일치기용 패스이며, 도쿄 메트로와 도에이에는 전혀 쓸 수 없습니다.
           </p>
@@ -627,7 +627,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             <a href={JR_WIDE} target="_blank" rel="noopener">JR 도쿄 와이드 패스</a>. 공통 1일 승차권은 2026년 3월 13일까지
             ¥900이었습니다. 여행자를 위한 Suica와 PASMO 사용법은{" "}
             <Link href="/guides/transport/ic-cards-japan">일본 IC 카드 가이드(영어)</Link>, JR 패스가 몇 회부터 이득인지는{" "}
-            <Link href="/guides/transport/tokyo-wide-pass">JR 도쿄 와이드 패스 가이드(영어)</Link>에 있습니다.
+            <Link href="/ko/guides/transport/tokyo-wide-pass">JR 도쿄 와이드 패스 가이드</Link>에 있습니다.
           </p>
         </section>
 

@@ -544,8 +544,8 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>需要按出行日期确认的一点</strong>，即计划乘坐的列车当天是否开往 GALA 汤泽站：加开的早班谷川 71 号只在 1 至 2 月的部分周末和节假日运行。
             请按日期预订座位；如果计划安排两次一日游，其中一次前往 GALA 汤泽，请在{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              JR东京广域周游券攻略（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR东京广域周游券攻略
             </Link>
             中计算周游券是否划算。
           </p>
@@ -738,8 +738,8 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             <strong>{JR_EXAMPLE}</strong>，周游券则是 {PASS_ADULT}。请注意，这个示例包含<strong>两次</strong>一日游。只安排一次 GALA 汤泽一日游，车费达不到周游券 {PASS_ADULT}
             的售价，因此原则是：如果从东京出发安排两三次一日游、其中一次去 GALA 汤泽，就买周游券；只去这一处，就按区间单独购票。季节性限制如下：GALA 汤泽站只在冬季和春季运营，
             在 GALA 汤泽站运营季节以外，同一张周游券只能乘车到越后汤泽站。{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              JR东京广域周游券攻略（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR东京广域周游券攻略
             </Link>
             比较了关东各个一日游在什么条件下买周游券更划算，{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
@@ -879,7 +879,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           items={[
             { href: "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour", title: "东京出发雪猴观赏行程：地狱谷野猿公苑攻略（2027）" },
             { href: "/guides/transport/jr-east-pass", title: "JR East Pass（2026）：价格、范围与是否划算（英文）" },
-            { href: "/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格、范围与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/guides/money/best-travel-insurance-japan", title: "日本旅游保险推荐 2026：不同旅客适合哪些保障（英文）" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅游保险：普通保单的免责范围（英文）" },
             { href: "/zh-cn/guides/attractions/niseko-ski-tours", title: "二世古滑雪行程 2026-27" },

@@ -197,6 +197,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/tokyo-to-kyoto",
           "/zh-tw/guides/transport/osaka-metro-pass",
           "/zh-tw/guides/attractions/tokyo-subway-ticket",
+          "/zh-tw/guides/transport/tokyo-wide-pass",
           "/zh-tw/guides/esim/best-esim-japan",
         ],
       },
@@ -280,6 +281,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Enjoy Eco Card 平日 ¥820、週末 ¥620、兒童 ¥310，平日搭第 4 次 ¥240 區間起就划算。26 小時券與 48 小時券已停售，兩天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及與大阪周遊卡的比較。",
       "/zh-tw/guides/attractions/tokyo-subway-ticket":
         "東京地鐵券 24 小時 ¥1,000、48 小時 ¥1,500、72 小時 ¥2,000（2026 年 3 月 14 日起），72 小時券每天搭 3–4 次就划算。可搭東京地下鐵與都營地下鐵全線，不能搭 JR，以及在成田、羽田哪裡買。",
+      "/zh-tw/guides/transport/tokyo-wide-pass":
+        "JR東京廣域周遊券連續 3 天成人 ¥16,000、兒童 ¥8,000。河口湖 ¥8,400 加輕井澤 ¥11,860 來回共 ¥20,260，兩趟一日遊就划算。可搭新幹線、富士回遊與往日光的直通特急，不能搭東海道新幹線與地鐵。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
     },
@@ -392,6 +395,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/tokyo-to-kyoto",
           "/zh-cn/guides/transport/osaka-metro-pass",
           "/zh-cn/guides/attractions/tokyo-subway-ticket",
+          "/zh-cn/guides/transport/tokyo-wide-pass",
           "/zh-cn/guides/esim/best-esim-japan",
         ],
       },
@@ -475,6 +479,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Enjoy Eco Card 平日 ¥820、周末 ¥620、儿童 ¥310，平日乘第 4 次 ¥240 区间起就划算。26 小时券与 48 小时券已停售，两天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及与大阪周游卡的比较。",
       "/zh-cn/guides/attractions/tokyo-subway-ticket":
         "东京地铁通票 24 小时 ¥1,000、48 小时 ¥1,500、72 小时 ¥2,000（2026 年 3 月 14 日起），72 小时券每天乘 3–4 次就划算。可乘东京Metro 与都营地铁全线，不能乘 JR，以及在成田、羽田哪里买。",
+      "/zh-cn/guides/transport/tokyo-wide-pass":
+        "JR东京广域周游券连续 3 天成人 ¥16,000、儿童 ¥8,000。河口湖 ¥8,400 加轻井泽 ¥11,860 往返共 ¥20,260，两趟一日游就划算。可乘新干线、富士回游与前往日光的直通特急，不能乘东海道新干线与地铁。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
     },
@@ -585,6 +591,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/tokyo-to-kyoto",
           "/ko/guides/transport/osaka-metro-pass",
           "/ko/guides/attractions/tokyo-subway-ticket",
+          "/ko/guides/transport/tokyo-wide-pass",
         ],
       },
     ],
@@ -609,6 +616,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "엔조이 에코 카드는 평일 ¥820, 주말 ¥620, 어린이 ¥310이며, 평일에는 ¥240 구간을 4회 이상 이용하면 더 저렴합니다. 26시간권과 48시간권은 판매가 끝났고, 이틀이라면 ¥1,200인 요오코시 30h 패스를 오사카 주유패스와 비교했습니다.",
       "/ko/guides/attractions/tokyo-subway-ticket":
         "도쿄 서브웨이 티켓은 2026년 3월 14일부터 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000이며, 72시간권은 하루 3~4회 이상 이용하면 더 저렴합니다. 도쿄 메트로와 도에이 지하철 전 노선에 유효하고 JR은 탈 수 없습니다.",
+      "/ko/guides/transport/tokyo-wide-pass":
+        "JR 도쿄 와이드 패스는 연속 3일 성인 ¥16,000, 어린이 ¥8,000입니다. 가와구치코 ¥8,400 + 가루이자와 ¥11,860 왕복이 ¥20,260이므로 당일치기 2회면 더 저렴합니다. 신칸센, 후지카이유 특급, 닛코 직통 특급은 이용할 수 있고 도카이도 신칸센과 지하철은 탈 수 없습니다.",
       "/ko/guides/attractions/shirakawago-winter-light-up":
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
@@ -762,6 +771,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/tokyo-to-kyoto",
           "/th/guides/transport/osaka-metro-pass",
           "/th/guides/attractions/tokyo-subway-ticket",
+          "/th/guides/transport/tokyo-wide-pass",
         ],
       },
     ],
@@ -786,6 +796,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Enjoy Eco Card วันธรรมดา ¥820 วันหยุด ¥620 เด็ก ¥310 เริ่มคุ้มเมื่อนั่งช่วง ¥240 ครบ 4 รอบในวันธรรมดา ตั๋ว 26 และ 48 ชั่วโมงเลิกขายแล้ว ถ้าเที่ยว 2 วันใช้ Yoh-okoshi 30h Pass ¥1,200 พร้อมเทียบกับ Osaka Amazing Pass",
       "/th/guides/attractions/tokyo-subway-ticket":
         "Tokyo Subway Ticket ตั้งแต่ 14 มีนาคม 2026 ราคา 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000 ตั๋ว 72 ชั่วโมงเริ่มคุ้มเมื่อนั่งวันละ 3–4 รอบ ใช้ได้กับ Tokyo Metro และ Toei Subway ทุกสาย แต่ใช้กับ JR ไม่ได้",
+      "/th/guides/transport/tokyo-wide-pass":
+        "JR Tokyo Wide Pass 3 วันติดต่อกัน ผู้ใหญ่ ¥16,000 เด็ก ¥8,000 ไปกลับคาวากุจิโกะ ¥8,400 กับคารุอิซาวะ ¥11,860 รวม ¥20,260 จึงเริ่มคุ้มเมื่อเที่ยวแบบไปกลับ 2 วัน ใช้กับชินคันเซ็น Fuji Excursion และรถด่วนพิเศษไปนิกโก้ได้ แต่ใช้กับชินคันเซ็นโทไกโดและรถไฟใต้ดินไม่ได้",
       "/th/guides/attractions/shirakawago-winter-light-up":
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

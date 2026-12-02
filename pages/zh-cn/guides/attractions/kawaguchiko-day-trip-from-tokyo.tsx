@@ -471,7 +471,7 @@ export default function ZhCnKawaguchikoDayTripFromTokyoPage({ updated }: { updat
           <h2 className={styles.sectionTitle}>东京到河口湖怎么去？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>最直接的是从 Busta 新宿出发的高速巴士，或从新宿出发的富士回游火车，两者都无需换乘。以下是从东京出发的所有路线、所需时间与单程票价。</p>
           <Table head={["路线", "所需时间", "单程票价", "须知"]} rows={routeRows} />
-          <p className={styles.bodyText} style={noteStyle}>新宿巴士与富士回游于 {LAST_CHECKED} 最后确认（富士急巴士与富士急行），其他巴士总站与大月–河口湖的票价于{CHECKED}确认。信息可能变动，请在购票时确认。富士急行线是私铁，所以 JR Pass（Japan Rail Pass）只能用到大月；我们的<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>计算了整趟旅行买周游券是否划算。<Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={textLink}>JR 东京广域周游券（英文）</Link>是例外：它适用于富士急行线全线，可以用它坐富士回游从新宿到河口湖，如果同样的三天内还有另一趟一日游就划算。</p>
+          <p className={styles.bodyText} style={noteStyle}>新宿巴士与富士回游于 {LAST_CHECKED} 最后确认（富士急巴士与富士急行），其他巴士总站与大月–河口湖的票价于{CHECKED}确认。信息可能变动，请在购票时确认。富士急行线是私铁，所以 JR Pass（Japan Rail Pass）只能用到大月；我们的<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>计算了整趟旅行买周游券是否划算。<Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={textLink}>JR 东京广域周游券</Link>是例外：它适用于富士急行线全线，可以用它坐富士回游从新宿到河口湖，如果同样的三天内还有另一趟一日游就划算。</p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               Klook 东京–河口湖巴士 →
@@ -576,7 +576,7 @@ export default function ZhCnKawaguchikoDayTripFromTokyoPage({ updated }: { updat
         <Related
           items={[
             { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", title: "河口湖富士山景观温泉旅馆（2026）：6 家旅馆（英文）" },
-            { href: "/guides/transport/tokyo-wide-pass", title: "JR 东京广域周游券（2026）：价格、路线图与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京五天行程（2026）：每天怎么安排（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "轻井泽一日游（东京出发，2026）：新干线 1 小时、单程 ¥5,930（英文）" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "富士山自由行一日游（东京出发，2026）：自己怎么去（英文）" },

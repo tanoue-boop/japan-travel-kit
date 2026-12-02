@@ -580,8 +580,8 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
               JR Pass 攻略（英文）
             </Link>
             和
-            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
-              JR 东京广域周游券攻略（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR 东京广域周游券攻略
             </Link>
             。
           </p>

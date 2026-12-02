@@ -129,6 +129,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/tokyo-to-kyoto",
       "/zh-cn/guides/transport/osaka-metro-pass",
       "/zh-cn/guides/attractions/tokyo-subway-ticket",
+      "/zh-cn/guides/transport/tokyo-wide-pass",
       "/zh-cn/guides/esim/best-esim-japan",
     ],
   },
@@ -198,6 +199,8 @@ const BLURBS: Record<string, string> = {
     "大阪地铁一日券：Enjoy Eco Card 平日 ¥820、周末 ¥620、儿童 ¥310，平日乘第 4 次 ¥240 区间起就划算。26 小时券与 48 小时券已停售，两天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及与大阪周游卡的比较。",
   "/zh-cn/guides/attractions/tokyo-subway-ticket":
     "东京地铁通票（Tokyo Subway Ticket）：24 小时 ¥1,000、48 小时 ¥1,500、72 小时 ¥2,000，2026 年 3 月 14 日起适用。72 小时券每天乘 3–4 次就划算，可乘东京Metro 与都营地铁全线但不含 JR，以及成田、羽田、Bic Camera 的购票渠道。",
+  "/zh-cn/guides/transport/tokyo-wide-pass":
+    "JR东京广域周游券连续 3 天成人 ¥16,000、儿童 ¥8,000。河口湖 ¥8,400 加轻井泽 ¥11,860 往返共 ¥20,260，两趟一日游就划算。可乘新干线、富士回游与前往日光的直通特急，不能乘东海道新干线与地铁。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
 };

@@ -545,8 +545,8 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>需要按日期確認的一點</strong>，是您想搭的列車在乘車日是否行駛至 GALA 湯澤：加開的早班谷川 71 號只在 1 至 2 月的部分週末與假日行駛。
             請按日期預訂座位；如果您安排了包含 GALA 湯澤在內的兩個一日遊，請在{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              JR東京廣域周遊券攻略（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR東京廣域周遊券攻略
             </Link>
             中比較周遊卡的費用。
           </p>
@@ -738,8 +738,8 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             要比較的是這款周遊卡是否<em>划算</em>，JR 東日本已提供試算範例：<strong>GALA 湯澤來回加上日光特急來回</strong>，若全程搭指定席並分開購票，費用<strong>{JR_EXAMPLE}</strong>，周遊卡則是 {PASS_ADULT}。請注意，此試算包含<strong>兩個</strong>一日遊。若只安排 GALA 湯澤一日遊，來回車資達不到 {PASS_ADULT}
             的周遊卡價格，所以原則是：若從東京安排兩三個一日遊、其中包含 GALA 湯澤，就買周遊卡；只去這一處，就按區間單獨購票。季節性限制如下：GALA 湯澤站只在冬季與春季營運，
             在車站營運季以外，同一張周遊卡只能搭到越後湯澤站。{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              JR東京廣域周遊券攻略（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR東京廣域周遊券攻略
             </Link>
             比較了關東各一日遊在什麼條件下購買周遊卡較划算，{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
@@ -879,7 +879,7 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           items={[
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑 2026：交通、門票、東京出發一日遊" },
             { href: "/guides/transport/jr-east-pass", title: "JR East Pass（2026）：價格、範圍與是否划算（英文）" },
-            { href: "/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格、範圍與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
             { href: "/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：如何依需求選擇保障方案（英文）" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅遊保險：一般保單不保障哪些項目？（英文）" },
             { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪行程 2026-27" },

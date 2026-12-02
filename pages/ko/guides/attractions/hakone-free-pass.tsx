@@ -634,8 +634,8 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
               JR 패스 가이드(영어)
             </Link>
             와{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" style={linkStyle}>
-              JR 도쿄 와이드 패스 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              JR 도쿄 와이드 패스 가이드
             </Link>
             에서 확인하세요.
           </p>

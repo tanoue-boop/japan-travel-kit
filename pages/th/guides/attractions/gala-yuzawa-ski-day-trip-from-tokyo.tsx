@@ -549,8 +549,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             <strong>สิ่งที่ต้องตรวจสอบตามวันเดินทาง</strong> คือขบวนที่ต้องการวิ่งถึง GALA Yuzawa ในวันเดินทางหรือไม่ ขบวนพิเศษช่วงเช้า Tanigawa 71
             วิ่งเฉพาะบางวันหยุดสุดสัปดาห์และวันหยุดนักขัตฤกษ์ในเดือนมกราคมและกุมภาพันธ์ จองที่นั่งตามวันที่ หรือถ้า GALA Yuzawa เป็นหนึ่งในทริปวันเดียวสองทริป
             ให้ดูราคาพาสใน
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              คู่มือ JR Tokyo Wide Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              คู่มือ JR Tokyo Wide Pass
             </Link>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -748,8 +748,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             แบบระบุที่นั่งทั้งหมด หากซื้อตั๋วแยกจะมีค่าใช้จ่ายรวม<strong>{JR_EXAMPLE}</strong> เทียบกับพาส {PASS_ADULT} ตัวอย่างนี้คือทริปวันเดียว<strong>สองทริป</strong>{" "}
             ค่าเดินทางไป-กลับ GALA Yuzawa เพียงทริปเดียวไม่ถึงราคาพาส {PASS_ADULT} หลักง่าย ๆ คือ ซื้อพาสหากมีแผนเที่ยวไปเช้าเย็นกลับจากโตเกียว 2 ถึง 3 ทริป โดยมี GALA Yuzawa เป็นหนึ่งในนั้น
             และซื้อตั๋วรถไฟแยกหากไปที่นี่เพียงแห่งเดียว ข้อจำกัดตามฤดูกาลคือสถานี GALA Yuzawa เปิดเฉพาะฤดูหนาวและฤดูใบไม้ผลิ นอกฤดูกาลใช้พาสเดิมเดินทางไปสถานีเอจิโกะยูซาวะแทนได้{" "}
-            <Link href="/guides/transport/tokyo-wide-pass" hrefLang="en" style={linkStyle}>
-              คู่มือ JR Tokyo Wide Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>
+              คู่มือ JR Tokyo Wide Pass
             </Link>{" "}
             แสดงการคำนวณความคุ้มค่าของพาสสำหรับทุกทริปไปเช้าเย็นกลับในคันโต และ
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
@@ -896,7 +896,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
           items={[
             { href: "/th/guides/attractions/jigokudani-snow-monkey-tour", title: "ทัวร์ชมลิงหิมะจากโตเกียว: คู่มือเที่ยวจิโกกุดานิ (2027)" },
             { href: "/guides/transport/jr-east-pass", title: "JR East Pass (2026): ราคา วิธีใช้ และความคุ้มค่า (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา แผนที่ และความคุ้มค่า (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/guides/money/best-travel-insurance-japan", title: "ประกันการเดินทางไปญี่ปุ่น 2026: ใครควรเลือกความคุ้มครองแบบไหน (ภาษาอังกฤษ)" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/niseko-ski-tours", title: "ทัวร์สกีนิเซโกะ 2026-27" },
