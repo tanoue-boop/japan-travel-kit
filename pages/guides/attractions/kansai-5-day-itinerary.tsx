@@ -572,7 +572,9 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Should I Stay in Osaka or Kyoto?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Osaka for all four nights, unless Kyoto evenings matter more to you than a second check-in. The day trips
-            on this plan all leave from Osaka Station, and Day 5 ends at Kansai Airport, south of Osaka.
+            on this plan all leave from Osaka Station, and Day 5 ends at Kansai Airport, south of Osaka. For the
+            Kyoto days, the cheaper Hankyu and Keihan alternatives to JR are in{" "}
+            <Link href="/guides/transport/osaka-to-kyoto">Osaka to Kyoto train</Link> options.
           </p>
           <SimpleTable
             head={["Base", "Nights", "What it gives you", "What it costs you"]}

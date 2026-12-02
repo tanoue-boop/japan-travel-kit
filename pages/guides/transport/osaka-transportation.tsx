@@ -527,9 +527,11 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
             JR Pass holders must use Hikari trains on this route, adding around 20–30 minutes.
           </p>
           <p className={styles.bodyText}>
-            <strong>From Kyoto:</strong> Osaka is only 15 minutes from Kyoto on the JR Shinkaisoku (Special Rapid)
-            — one of the best-value short trips in Japan. Hankyu and Kintetsu also connect the cities affordably.
-            Many visitors base themselves in Osaka and day-trip to Kyoto.
+            <strong>From Kyoto:</strong> Osaka is about 29 minutes from Kyoto on the JR Shinkaisoku (Special Rapid)
+            for ¥580, or 13–15 minutes by shinkansen between Kyoto and Shin-Osaka. Hankyu (¥410 to Osaka-umeda) and
+            Keihan (¥490 to Yodoyabashi) are cheaper and arrive nearer the centre of Kyoto — see{" "}
+            <Link href="/guides/transport/osaka-to-kyoto">Osaka to Kyoto by train</Link> for the four lines side by
+            side. Many visitors base themselves in Osaka and day-trip to Kyoto.
           </p>
           <p className={styles.bodyText}>
             <strong>To Nara:</strong> Kintetsu runs from Osaka-Namba to Kintetsu-Nara. If you will ride Kintetsu more than once, our{" "}

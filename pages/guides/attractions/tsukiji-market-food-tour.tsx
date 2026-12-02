@@ -405,7 +405,9 @@ export default function TsukijiMarketFoodTourPage({ updated }: { updated: PageUp
             <Link href="/guides/attractions/tokyo-food-tour">Tokyo food tour</Link> comparison; and if you want to cook rather than eat,{" "}
             <Link href="/guides/attractions/tokyo-cooking-class">Tokyo cooking classes for beginners</Link> covers the
             sushi (1.5 hours) and sushi-and-ramen (2.5 to 3 hours) formats. The three are a morning, an evening and an afternoon, and they do
-            not overlap.
+            not overlap. To make the sushi yourself after the market, a 90-minute{" "}
+            <Link href="/guides/attractions/tokyo-sushi-making-class">sushi making class in Tokyo</Link> runs at the
+            outer market itself, with others in Asakusa and Shinbashi.
           </p>
         </section>
 

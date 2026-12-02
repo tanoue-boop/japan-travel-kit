@@ -1051,6 +1051,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "tokyo",
   },
   {
+    href: "/guides/attractions/tokyo-sushi-making-class",
+    badge: "Food",
+    title: "Sushi Making Class Tokyo: Where to Book",
+    desc: "Seven sushi-making classes on Klook in Tsukiji, Asakusa, Shinbashi, near Tokyo Tower, Meguro and Nerima, 1 to 3 hours, compared by English and kids — and ¥11,000–¥27,500 at Tsukiji Tamasushi.",
+    group: "experiences",
+    city: "tokyo",
+  },
+  {
     href: "/guides/attractions/kyoto-tea-ceremony",
     badge: "Experience",
     title: "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book",

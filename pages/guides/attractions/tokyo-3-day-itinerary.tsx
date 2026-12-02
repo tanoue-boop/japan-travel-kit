@@ -636,7 +636,9 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             The day with nothing compulsory in it, which is exactly why it goes last: by now you know
             how fast you move, and this is the day to shorten, lengthen or hand to a guided coach.
             Tokyo Tower closes at 23:00 with last admission at 22:30 — later than any other major deck
-            in the city — so a slow afternoon does not cost you the view.
+            in the city — so a slow afternoon does not cost you the view. The Tsukiji stop is also where a
+            90-minute <Link href="/guides/attractions/tokyo-sushi-making-class">sushi making class in Tokyo</Link>{" "}
+            fits, at the outer market itself.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

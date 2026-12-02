@@ -537,7 +537,9 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
             Last checked: {RECHECKED} (Kyoto City Transportation Bureau rows). The official sources checked do not give a JR or Hankyu fare for these trips, so none is printed. Use the operator&apos;s fare
-            search before you travel. Taxis and rental bikes are left out for the same reason.
+            search before you travel. Taxis and rental bikes are left out for the same reason. The train between the
+            cities — JR, Hankyu, Keihan and the shinkansen, with their fares — is in{" "}
+            <Link href="/guides/transport/osaka-to-kyoto">Osaka to Kyoto</Link>.
           </p>
           <h3 style={{ fontSize: "1.1rem", fontWeight: 800, color: "var(--sumi)", marginTop: "1.75rem", marginBottom: "0.5rem" }}>
             Is Kyoto easy to get around without a car?

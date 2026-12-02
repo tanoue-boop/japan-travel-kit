@@ -296,7 +296,9 @@ export default function TokyoCookingClassPage({ updated }: { updated: PageUpdate
             The Shinbashi sushi-making class compared here is booked on Klook, which checks out in English and
             takes foreign cards. Its listing shows Instant Confirmation and No cancellation (terms read on{" "}
             {TERMS_CHECKED}), so pick a date you are sure of and open the listing for the price on your date.
-            GetYourGuide lists a second set of Tokyo kitchens if your date is full.
+            GetYourGuide lists a second set of Tokyo kitchens if your date is full. Seven sushi-only classes in
+            Tsukiji, Asakusa, Shinbashi and beyond, with lengths, English and children compared, are in our{" "}
+            <Link href="/guides/attractions/tokyo-sushi-making-class">sushi making class in Tokyo</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TOKYO_COOKING_CLASS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

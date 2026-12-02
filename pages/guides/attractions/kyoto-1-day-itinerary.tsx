@@ -479,7 +479,8 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             From Osaka, any of the three: the JR Special Rapid reaches Kyoto in 28–30 minutes, every 15 minutes. From
             Tokyo, Route A or B on the first trains, and Route A only after about 9:30, because the first Nozomi reaches
-            Kyoto at 8:08 and the last one back leaves at 21:38.
+            Kyoto at 8:08 and the last one back leaves at 21:38. Hankyu and Keihan, which arrive nearer Gion, are
+            compared with JR in <Link href="/guides/transport/osaka-to-kyoto">how to get from Osaka to Kyoto</Link>.
           </p>
           <SimpleTable
             head={["Arriving in Kyoto", "From Osaka (JR Special Rapid)", "From Tokyo (Nozomi)", "What still fits"]}

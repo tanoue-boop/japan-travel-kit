@@ -501,7 +501,8 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/tokyo-observation-decks">Shibuya Sky vs Skytree</Link> comparison helps
             you keep one and swap the other for the free deck in Shinjuku. <strong>Day 4</strong> is the bay: breakfast at Tsukiji
             Outer Market (a guided 2-hour walk is the first pick in our{" "}
-            <Link href="/guides/attractions/tokyo-food-tour">Tokyo food tours comparison</Link>), a walk through Ginza, teamLab Planets in Toyosu ({PRICES.teamlabPlanets.adult}, timed
+            <Link href="/guides/attractions/tokyo-food-tour">Tokyo food tours comparison</Link>, or a 90-minute{" "}
+            <Link href="/guides/attractions/tokyo-sushi-making-class">sushi making class in Tokyo</Link> at the market itself), a walk through Ginza, teamLab Planets in Toyosu ({PRICES.teamlabPlanets.adult}, timed
             entry, nothing sold on site — see the{" "}
             <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> guide) and the
             Odaiba seafront before the airport (if it rains, Sega&apos;s indoor park two minutes from

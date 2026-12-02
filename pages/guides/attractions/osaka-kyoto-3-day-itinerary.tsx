@@ -786,6 +786,8 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             Kyoto Station</strong> on the JR Special Rapid and <strong>Osaka-umeda about 45 minutes from
             Kyoto-Kawaramachi</strong> on Hankyu, read {KYOTO_TRAVEL_CHECKED}. Half an hour is close enough
             that one base serves both cities, and far enough that doing both cities in one day wastes the day.
+            Fares and the Keihan and shinkansen options are compared in{" "}
+            <Link href="/guides/transport/osaka-to-kyoto">Osaka to Kyoto by train</Link>.
           </p>
           <p className={styles.bodyText}>
             This page is about that split and the two bookings inside it, which is what separates it from the

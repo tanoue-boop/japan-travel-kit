@@ -929,7 +929,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             On arrival day, press &quot;Use ticket&quot; (after 04:00), scan the QR code at the JR gate at Kansai
             Airport and board the HARUKA to <strong>Tennoji</strong>, <strong>Shin-Osaka</strong> or{" "}
             <strong>Kyoto</strong>. Shin-Osaka to Kyoto by bullet train is a separate ticket even on a day the
-            pass is valid; if a shinkansen leg to Hiroshima is in the plan, the{" "}
+            pass is valid (every way from{" "}
+            <Link href="/guides/transport/osaka-to-kyoto" style={{ color: "var(--red)", fontWeight: 600 }}>Osaka to Kyoto</Link>,
+            with fares, is compared separately); if a shinkansen leg to Hiroshima is in the plan, the{" "}
             <Link href="/guides/transport/kansai-hiroshima-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               JR Kansai-Hiroshima Area Pass
             </Link>{" "}

@@ -300,6 +300,15 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/transport/osaka-to-kyoto",
+    badge: "Guide",
+    title: "Osaka to Kyoto Train: Cheapest & Fastest",
+    desc: "Hankyu ¥410 in about 43 min, the JR Special Rapid ¥580 in about 29 min, Keihan ¥490 to Gion-Shijo, or the shinkansen from Shin-Osaka in 13–15 min — plus which Kyoto station to arrive at and JR Pass rules.",
+    group: "passes",
+    // The leg starts in Osaka — same call as tokyo-to-kyoto (city: tokyo).
+    city: "osaka",
+  },
+  {
     href: "/guides/transport/tokyo-to-hiroshima-shinkansen",
     badge: "Guide",
     title: "Tokyo to Hiroshima Shinkansen: Times, Fares, JR Pass",

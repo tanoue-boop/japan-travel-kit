@@ -281,7 +281,8 @@ export default function KyotoDayTripFromTokyoPage({ updated }: { updated: PageUp
             <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets</Link> guide
             has the winter closure and when seats open. If it is your first bullet train, the{" "}
             <Link href="/guides/transport/shinkansen-guide">Shinkansen guide</Link> walks through buying, reserving
-            and boarding.
+            and boarding. If the trip carries on to Osaka the next day, the four trains from Kyoto are compared in{" "}
+            <Link href="/guides/transport/osaka-to-kyoto">Osaka to Kyoto by train</Link>.
           </p>
         </section>
 
