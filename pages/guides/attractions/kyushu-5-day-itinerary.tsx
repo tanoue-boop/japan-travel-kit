@@ -453,7 +453,7 @@ const relatedGuides = [
   { href: "/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: Prices After Oct 1 (Unchanged)" },
   { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "Fukuoka 2 Day Itinerary (2026): Dazaifu, Yanagawa or Yufuin" },
   { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "Yufuin and Beppu Tour from Fukuoka (2026): Tours vs Train" },
-  { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking" },
+  { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },
   { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?" },
   { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
   { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day" },
@@ -742,7 +742,7 @@ export default function Kyushu5DayItineraryPage({ updated }: { updated: PageUpda
             {day.note && <p className={styles.bodyText} style={smallNote}>{day.note}</p>}
             {day.label === "Day 1" && (
               <p className={styles.bodyText} style={smallNote}>
-                Details are in our <Link href="/guides/attractions/teamlab-fukuoka-tickets">teamLab Forest Fukuoka guide</Link>.
+                Price and the walk from Tojinmachi are in our <Link href="/guides/attractions/teamlab-fukuoka-tickets">teamLab Forest Fukuoka tickets</Link> guide.
                 Yatai hours are from Fukuoka City, which says stalls open from 18:00.
               </p>
             )}

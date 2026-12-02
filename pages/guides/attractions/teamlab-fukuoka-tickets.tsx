@@ -4,6 +4,7 @@ import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import KlookStayAreas from "../../../components/KlookStayAreas";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import {
@@ -13,6 +14,7 @@ import {
   fukuokaTouristCityPass,
   klookPassFukuoka,
   teamlabForestFukuokaTicket,
+  teamlabFukuokaSameDayCards,
   teamlabFukuokaTripPrep,
   yanagawaItoshimaDayTour,
 } from "../../../lib/klook-links";
@@ -108,10 +110,32 @@ const CHECKED = checkedLabel("2026-10-29");
  * (operator pages are client-rendered), so it stays only in prose with its
  * 29 Oct date and is no longer in the hours table.
  */
-const LAST_CHECKED = "2026-11-18";
+/*
+ * Rank pass 2 Dec 2026 (task jtk-20261202-R07). Title and H1 now lead with the
+ * official name "teamLab Forest Fukuoka". Re-read the same day by node fetch:
+ *   teamlab.art/e/forest/ (__NEXT_DATA__): same four tiers and hours as 18 Nov;
+ *     FAQ: door tickets only while not sold out, no cancellation, entry time
+ *     cannot be changed, no re-entry, no strollers (stroller parking on 3F),
+ *     no high heels / sandals / clogs in many areas, ticket machine takes cash.
+ *   e-zofukuoka.com/teamlabforest/: peak / regular table unchanged.
+ *   e-zofukuoka.com/group/: 所要時間：約1時間 unchanged.
+ *   e-zofukuoka.com/access/ (route images): subway Tojinmachi–Tenjin about 5 min,
+ *     Tojinmachi–Hakata about 11 min; Nishitetsu buses to the PayPay Dome /
+ *     Kyushu Medical Center / Hilton Fukuoka Sea Hawk stops — 300・301・303・305
+ *     from Hakata Station [A], 306 from Hakata Bus Terminal 1F [6],
+ *     300・301・303・W1 from Tenjin Expressway Bus Terminal [1A], 139 from the
+ *     airport domestic terminal. The 15-minute walk from Tojinmachi exit 3 is in
+ *     the operator's English index (search, 2 Dec); the 3- and 9-minute bus-stop
+ *     walks to gate 5 are the 29 Oct reading and were not on today's page.
+ *   teamlab.art/e/borderless-azabudai/: adult (18+) from ¥3,400, 4–12 ¥1,500,
+ *     for the "vs Borderless" section.
+ */
+const LAST_CHECKED = "2026-12-02";
 const OFFICIAL_URL = "https://www.teamlab.art/e/forest/";
 const OPERATOR_URL = "https://e-zofukuoka.com/teamlabforest/";
 const OPERATOR_GROUP_URL = "https://e-zofukuoka.com/group/";
+const ACCESS_URL = "https://e-zofukuoka.com/access/";
+const BORDERLESS_URL = "https://www.teamlab.art/e/borderless-azabudai/";
 
 const TEAMLAB_URL = teamlabForestFukuokaTicket.url;
 
@@ -121,6 +145,12 @@ const CHILD_REGULAR = "¥1,000";
 
 /** What each tier costs, on teamLab's own published prices. */
 const priceRows = [
+  {
+    ticket: "In short: 1 adult + 1 child",
+    regular: "¥3,400",
+    peak: "¥3,900",
+    note: `${ADULT_REGULAR} + ${CHILD_REGULAR} on a regular date, ${ADULT_PEAK} + ¥1,200 on a peak date — which one applies is set per date on the operator's price calendar`,
+  },
   {
     ticket: "Adult, 16 and over",
     regular: ADULT_REGULAR,
@@ -144,6 +174,11 @@ const priceRows = [
 
 /** Hours, the last-entry rule and how long a visit takes. */
 const hoursRows = [
+  {
+    item: "In short",
+    value: "About 1 hour, 10:00/11:00–19:00",
+    note: "About an hour inside (operator's figure); weekends and holidays open an hour earlier than weekdays, and any closure is published per date",
+  },
   {
     item: "Weekday hours",
     value: "11:00 – 19:00",
@@ -187,6 +222,14 @@ const bookingRows = [
   {
     q: "What do you need to bring?",
     a: "Your QR ticket, a student ID if anyone is on the student tier, and an adult for every three children aged 12 or under — the guardian requirement is a rule rather than a recommendation, and the guardian needs their own ticket. The Catching and Collecting Forest is played through teamLab's app, so a charged phone is worth more here than at most museums.",
+  },
+  {
+    q: "Can you cancel or change the time?",
+    a: "No. teamLab's FAQ states that a purchased ticket cannot be cancelled and its entry time cannot be changed, and there is no re-entry once you leave.",
+  },
+  {
+    q: "Strollers and shoes?",
+    a: "Strollers are not allowed inside — there is stroller parking on the 3rd floor — and high heels, sandals and clogs are not permitted in many areas of the museum.",
   },
 ];
 
@@ -232,9 +275,19 @@ const venueRows = [
 /** Getting there — the part that catches people out, because no station is at the door. */
 const accessRows = [
   {
+    route: "In short: subway to Tojinmachi + walk",
+    time: "Hakata 11 min + 15 min walk",
+    note: "Airport Line, no change: Tenjin–Tojinmachi about 5 minutes, Hakata–Tojinmachi about 11, then 15 minutes on foot from exit 3 to BOSS E・ZO FUKUOKA (teamLab is on 5F).",
+  },
+  {
     route: "Fukuoka City Subway to Tojinmachi, then on foot",
     time: "15 minutes on foot from exit 3",
     note: "The venue's own primary route. Tojinmachi is on the subway Airport Line, so it is a direct ride from both Hakata Station and Fukuoka Airport with no change.",
+  },
+  {
+    route: "Nishitetsu Bus from Hakata or Tenjin",
+    time: "Get off at one of three stops",
+    note: "From Hakata Station stop [A]: 300, 301, 303, 305; Hakata Bus Terminal 1F [6]: 306; Tenjin Expressway Bus Terminal [1A]: 300, 301, 303, W1; Fukuoka Airport domestic terminal: 139. Alight at Mizuho PayPay Dome, Kyushu Medical Center or Hilton Fukuoka Sea Hawk — which one depends on the route.",
   },
   {
     route: "Nishitetsu Bus to “PayPay Dome”",
@@ -258,32 +311,50 @@ const accessRows = [
   },
 ];
 
+/** teamLab Forest Fukuoka against teamLab Borderless, on both venues' official pages. */
+const vsBorderlessRows = [
+  {
+    factor: "Verdict",
+    fukuoka: "Worth it as a 1-hour add-on in Fukuoka, especially with children",
+    borderless: "The longer visit (1.5–2 hours); worth planning a Tokyo half-day around",
+  },
+  { factor: "Adult price", fukuoka: `From ${ADULT_REGULAR} (16+)`, borderless: "From ¥3,400 (18+)" },
+  { factor: "Child price", fukuoka: `${CHILD_REGULAR} (ages 4–15)`, borderless: "¥1,500 (ages 4–12)" },
+  { factor: "Time to allow", fukuoka: "About 1 hour (operator)", borderless: "About 1.5–2 hours (official FAQ)" },
+  {
+    factor: "What it is",
+    fukuoka: "Two spaces: The Catching and Collecting Forest (played through the app) and The Athletics Forest",
+    borderless: "Rooms without a fixed route, where the works move between them",
+  },
+  { factor: "Where", fukuoka: "BOSS E・ZO FUKUOKA 5F, beside Mizuho PayPay Dome", borderless: "Azabudai Hills, Tokyo" },
+];
+
 const faqItems = [
   {
-    q: "How much are teamLab Fukuoka tickets?",
-    a: `${ADULT_REGULAR} for an adult aged 16 and over on a regular date and ${ADULT_PEAK} on a peak one, and ${CHILD_REGULAR} (peak ¥1,200) for ages 4 to 15; 3 and under are free. Students at a Japanese high school or university pay ¥2,000 (peak ¥2,200) with ID. Which dates are peak is shown on the operator's price calendar — checked ${LAST_CHECKED} on teamlab.art and e-zofukuoka.com.`,
+    q: "How much is teamLab Forest Fukuoka (팀랩 포레스트 / チームラボ フォレスト 福岡)?",
+    a: `${ADULT_REGULAR} for an adult aged 16 and over on a regular date and ${ADULT_PEAK} on a peak one, and ${CHILD_REGULAR} (peak ¥1,200) for ages 4 to 15; 3 and under are free. 팀랩 포레스트 (Korean) and チームラボフォレスト福岡 (Japanese) are the same museum on the 5th floor of BOSS E・ZO FUKUOKA. Students at a Japanese high school or university pay ¥2,000 (peak ¥2,200) with ID. Which dates are peak is shown on the operator's price calendar — checked ${LAST_CHECKED} on teamlab.art and e-zofukuoka.com.`,
   },
   {
-    q: "How long does teamLab Fukuoka take?",
-    a: `About 1 hour — BOSS E・ZO FUKUOKA, the building's operator, states the time required as 約1時間 (about one hour), checked ${LAST_CHECKED}. Allow longer with children, who tend to stay in the Athletics Forest, and plan it as one block of an afternoon at BOSS E・ZO rather than a whole outing.`,
+    q: "How long do you need at teamLab Forest Fukuoka?",
+    a: `About 1 hour — BOSS E・ZO FUKUOKA, the building's operator, states the time required as 約1時間 (about one hour), checked ${LAST_CHECKED}. Allow longer with children, who tend to stay in the Athletics Forest. Hours are 11:00–19:00 on weekdays and 10:00–19:00 on Saturdays, Sundays and holidays.`,
   },
   {
-    q: "What time is teamLab Fukuoka open?",
-    a: `11:00 to 19:00 on weekdays and 10:00 to 19:00 on Saturdays, Sundays and public holidays, on teamLab's official page checked ${LAST_CHECKED}. Hours are subject to change, and BOSS E・ZO FUKUOKA adjusts them around Mizuho PayPay Dome events, so check your own date before you go.`,
+    q: "Do you need to book teamLab Forest Fukuoka in advance?",
+    a: "For a weekend, a public holiday, a school vacation period or any date the dome next door has an event on, yes. Tickets are sold at the door while capacity remains, but teamLab states that once a date has sold out in advance there are no door tickets. A purchased ticket cannot be cancelled and its entry time cannot be changed.",
   },
   {
-    q: "How do I get to teamLab Fukuoka?",
-    a: "No station is at the door, and that is the single most useful thing to know. The venue's own primary route is the Fukuoka City Subway to Tojinmachi, then 15 minutes on foot from exit 3 — Tojinmachi is on the Airport Line, so it is a direct ride from Hakata Station and from Fukuoka Airport with no change. By bus it is shorter: the Nishitetsu stop “Kyushu Medical Center” is 3 minutes from gate 5 and “PayPay Dome” is 9. And if you are already at Mizuho PayPay Dome, it is a zero-minute walk — the complex joins the dome by its deck at third-floor level.",
+    q: "How do I get to teamLab Forest Fukuoka?",
+    a: "Take the Fukuoka City Subway Airport Line to Tojinmachi (about 11 minutes from Hakata, 5 from Tenjin), then walk 15 minutes from exit 3 to BOSS E・ZO FUKUOKA; teamLab is on the 5th floor. Nishitetsu buses from Hakata Station and Tenjin stop at Mizuho PayPay Dome, Kyushu Medical Center or Hilton Fukuoka Sea Hawk, which are closer.",
   },
   {
-    q: "Do I need to book teamLab Fukuoka in advance?",
-    a: "For a weekend, a public holiday, a school vacation period or any date the dome next door has an event on, yes. For an ordinary weekday afternoon, usually not. Tickets are sold at the door while admission capacity remains — but teamLab is explicit that once a date has sold out in advance there is nothing at the counter, and the dates that sell out are exactly the ones you are most likely to be visiting on. Booking also fixes the price you pay, which matters here because the adult tier moves between regular and peak dates.",
+    q: "Is teamLab Forest Fukuoka worth it compared with teamLab Borderless?",
+    a: `As a one-hour add-on in Fukuoka, yes: an adult pays from ${ADULT_REGULAR} against Borderless's ¥3,400, and a visit takes about an hour against 1.5–2 hours. It is built around movement and catching creatures with the app, so it suits children best; Borderless is the longer art-museum visit in Tokyo.`,
   },
 ];
 
-const TITLE = "teamLab Fukuoka Tickets 2026: Price, Hours & Time Needed";
+const TITLE = "teamLab Forest Fukuoka Tickets 2026: Price & How Long";
 const DESCRIPTION =
-  "teamLab Fukuoka tickets: ¥2,400 adult (¥2,700 peak), ¥1,000 ages 4–15; open 11:00–19:00 (weekends 10:00), about 1 hour inside. Book on Klook.";
+  "teamLab Forest Fukuoka tickets: ¥2,400 adult (¥2,700 peak), ¥1,000 ages 4–15, about 1 hour inside. BOSS E・ZO FUKUOKA 5F, 15 min walk from Tojinmachi.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/teamlab-fukuoka-tickets") },
@@ -343,7 +414,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "teamLab Fukuoka Tickets",
+                  name: "teamLab Forest Fukuoka Tickets",
                   item: "https://www.japan-travel-kit.com/guides/attractions/teamlab-fukuoka-tickets",
                 },
               ],
@@ -367,7 +438,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>teamLab Fukuoka Tickets</span>
+          <span className={styles.breadCurrent}>teamLab Forest Fukuoka Tickets</span>
         </div>
       </div>
 
@@ -376,7 +447,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            teamLab Fukuoka Tickets (2026): <br />teamLab Forest Price and Hours
+            teamLab Forest Fukuoka Tickets 2026: Price &amp; How Long
           </h1>
           <p className={styles.heroSubtitle}>
             The cheapest of the five teamLab venues in Japan, and the only one you move through rather than
@@ -406,12 +477,14 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              teamLab Fukuoka tickets (teamLab Forest Fukuoka) are {ADULT_REGULAR} for an adult ({ADULT_PEAK}
-              on peak dates) and {CHILD_REGULAR} for ages 4–15, and a visit takes about 1 hour.
+              teamLab Forest Fukuoka tickets are {ADULT_REGULAR} for an adult aged 16+ ({ADULT_PEAK} on peak
+              dates) and {CHILD_REGULAR} for ages 4–15 (¥1,200 peak), and the operator puts a visit at about 1
+              hour.
             </strong>{" "}
-            It is open 11:00–19:00 on weekdays and 10:00–19:00 at weekends and on holidays, on the 5th floor of
-            BOSS E・ZO FUKUOKA beside Mizuho PayPay Dome (teamLab and the operator&apos;s official pages,
-            checked {LAST_CHECKED}).
+            The museum is on the 5th floor of BOSS E・ZO FUKUOKA beside Mizuho PayPay Dome, 15 minutes on foot
+            from exit 3 of Tojinmachi Station on the subway Airport Line (11 minutes from Hakata). Tickets are
+            sold for a date and entry time, and the door sells only until a date sells out (teamlab.art and
+            e-zofukuoka.com, checked {LAST_CHECKED}).
           </p>
           <p className={styles.bodyText}>
             The separate night show at the castle,{" "}
@@ -424,21 +497,11 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
             </KlookLink>
           </div>
           <p className={styles.bodyText}>
-            <strong>teamLab Fukuoka tickets</strong> — for{" "}
-            <em>teamLab Forest Fukuoka – SBI SECURITIES</em>, the permanent museum on the{" "}
-            <strong>5th floor of BOSS E・ZO FUKUOKA</strong> at 2-2-6 Jigyohama in Chuo-ku — are{" "}
-            <strong>{ADULT_REGULAR}</strong> for an adult aged 16 and over on a regular date and{" "}
-            <strong>{ADULT_PEAK}</strong> on a peak one, <strong>¥2,000</strong> or ¥2,200 for a high school,
-            university or vocational student with ID, <strong>{CHILD_REGULAR}</strong> or ¥1,200 for ages 4
-            to 15, and free for children of 3 and under. It opens <strong>11:00–19:00</strong> on weekdays and{" "}
-            <strong>10:00–19:00</strong> at weekends and on holidays, with{" "}
-            <strong>last entry 30 minutes before closing</strong>, and the operator puts a visit at{" "}
-            <strong>about 60 minutes</strong> — the shortest of the five teamLab venues in Japan. No station
-            is at the door: the venue&apos;s own route is the Fukuoka City Subway to{" "}
-            <strong>Tojinmachi</strong>, then <strong>15 minutes on foot</strong> from exit 3. Tickets are
-            sold at the door while capacity remains, but not once a date has sold out in advance — so a
-            weekend, a holiday or a dome event day is worth booking. Every figure read on {CHECKED} from
-            teamlab.art and the venue operator&apos;s own site.
+            The official name is <em>teamLab Forest Fukuoka – SBI SECURITIES</em> (2-2-6 Jigyohama, Chuo-ku),
+            and searches for &ldquo;teamLab Fukuoka tickets&rdquo; mean this museum. High school, university
+            and vocational students pay ¥2,000 (¥2,200 peak) with ID, and children of 3 and under are free.
+            It opens 11:00–19:00 on weekdays and 10:00–19:00 at weekends and on holidays; BOSS E・ZO FUKUOKA
+            published last entry as 30 minutes before closing when read on {CHECKED}.
           </p>
           <p className={styles.bodyText}>
             <strong>How it differs from the other four.</strong> Fukuoka&apos;s is the physical one: two
@@ -502,7 +565,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price</span>
-          <h2 className={styles.sectionTitle}>How Much Are teamLab Fukuoka Tickets?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is teamLab Forest Fukuoka?</h2>
           <p className={styles.bodyText}>
             {ADULT_REGULAR} for an adult on a regular date and {ADULT_PEAK} on a peak one, and {CHILD_REGULAR}{" "}
             (peak ¥1,200) for ages 4 to 15 — the cheapest adult admission of the five teamLab venues in Japan.
@@ -539,6 +602,11 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
             <a href={OPERATOR_URL} target="_blank" rel="noopener">BOSS E・ZO FUKUOKA&apos;s teamLab Forest page</a>{" "}
             (regular and peak prices).
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={TEAMLAB_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Check teamLab Forest Fukuoka Tickets on Klook →
+            </KlookLink>
+          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Which dates count as peak is published on the official ticket calendar rather than as a rule, so
             confirm your own date before you budget for it.
@@ -552,7 +620,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
         {/* Landing query 「チームラボ 福岡 所要時間」 (18 Nov 2026) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Time needed</span>
-          <h2 className={styles.sectionTitle}>How Long Does teamLab Fukuoka Take?</h2>
+          <h2 className={styles.sectionTitle}>How Long Do You Need?</h2>
           <p className={styles.bodyText}>
             About 1 hour: BOSS E・ZO FUKUOKA, which runs the building, states the time required for teamLab
             Forest Fukuoka as 約1時間 (about one hour). Allow longer with children, who tend to linger in the
@@ -570,7 +638,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
         {/* Q2 — hours */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Hours</span>
-          <h2 className={styles.sectionTitle}>What Time Is teamLab Fukuoka Open?</h2>
+          <h2 className={styles.sectionTitle}>What Time Is teamLab Forest Fukuoka Open?</h2>
           <p className={styles.bodyText}>
             11:00 to 19:00 on weekdays and 10:00 to 19:00 on Saturdays, Sundays and holidays. The weekend opens{" "}
             <em>earlier</em>, not later, and teamLab publishes both as subject to change.
@@ -613,7 +681,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
         {/* Q3 — booking, the part an AI answer does not finish */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Booking</span>
-          <h2 className={styles.sectionTitle}>Do You Need to Book teamLab Fukuoka in Advance?</h2>
+          <h2 className={styles.sectionTitle}>Do You Need to Book in Advance?</h2>
           <p className={styles.bodyText}>
             For a weekend, a public holiday, a school vacation date or any day the dome next door has an event
             on — yes. For an ordinary weekday — usually not. The rule that decides it is teamLab&apos;s own:
@@ -628,7 +696,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Question", `What the operator publishes (read ${CHECKED})`].map((h) => (
+                    {["Question", "What teamLab and the operator publish"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -644,6 +712,11 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED} —{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab Forest Fukuoka official page and FAQ (teamlab.art)</a>.
+            The resident-price tickets were read on {CHECKED} on BOSS E・ZO FUKUOKA&apos;s site.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Two routes, because they answer different questions. The bare ticket is the one to open if the
             slot is all you need; the Fukuoka bus day is the one that puts the same visit inside a full
@@ -659,10 +732,15 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
           </div>
         </section>
 
+        <KlookSameDayCards
+          heading="What Else to Book for the Same Fukuoka Day"
+          cards={teamlabFukuokaSameDayCards}
+        />
+
         {/* Q4 — access */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do I Get to teamLab Fukuoka?</h2>
+          <h2 className={styles.sectionTitle}>How Do You Get to teamLab Forest Fukuoka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The thing to know before anything else: <strong>no subway station is at the door</strong>. This
             is not a museum you step out of a ticket gate into, which is what makes it the one teamLab venue
@@ -692,6 +770,13 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED} —{" "}
+            <a href={ACCESS_URL} target="_blank" rel="noopener">BOSS E・ZO FUKUOKA access page</a> (subway times,
+            bus routes and stops, the dome deck) and{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamlab.art</a> (5F address). The 3- and
+            9-minute walks from the two bus stops to gate 5 were read on {CHECKED}.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             The practical consequence is that a transport pass is worth more here than at a venue with a
             station underneath it. The <strong>Fukuoka Tourist City Pass</strong> covers the city subway, the
@@ -716,7 +801,49 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
           </div>
         </section>
 
-        {/* Q5 — vs the other four venues */}
+        {/* Q5 — vs Borderless (R07, 2 Dec 2026) */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Worth it?</span>
+          <h2 className={styles.sectionTitle}>Is It Worth It vs teamLab Borderless?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Yes, as a one-hour add-on in Fukuoka: an adult pays from {ADULT_REGULAR} against ¥3,400 at
+            Borderless, and the visit takes about 1 hour against 1.5–2 hours. It is not a replacement for
+            Borderless — it has two spaces built around movement and the app, which makes it best with
+            children, while Borderless is a Tokyo art museum of rooms without a fixed route.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "teamLab Forest Fukuoka", "teamLab Borderless"].map((h) => (
+                      <th key={h || "blank"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {vsBorderlessRows.map((row) => (
+                    <tr key={row.factor}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.factor}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.fukuoka}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.borderless}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED} —{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamlab.art (Forest Fukuoka)</a>,{" "}
+            <a href={OPERATOR_GROUP_URL} target="_blank" rel="noopener">BOSS E・ZO FUKUOKA (time required)</a> and{" "}
+            <a href={BORDERLESS_URL} target="_blank" rel="noopener">teamlab.art (Borderless)</a>. Borderless in
+            full: our{" "}
+            <Link href="/guides/attractions/teamlab-borderless-tickets">teamLab Borderless tickets</Link> guide.
+          </p>
+        </section>
+
+        {/* Q6 — vs the other four venues */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>teamLab Fukuoka vs Tokyo, Kyoto and Osaka — Which Is Which?</h2>

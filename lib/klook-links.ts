@@ -9927,6 +9927,32 @@ export const jrKyushuSameDayCards: KlookSameDayCard[] = [
   },
 ];
 
+/**
+ * teamLab Forest Fukuoka (task jtk-20261202-R07): the rest of a Fukuoka day around a
+ * one-hour museum slot. Tours 6.5%, eSIM 20%. No prices.
+ */
+export const teamlabFukuokaSameDayCards: KlookSameDayCard[] = [
+  {
+    label: fukuokaTeamlabBusTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the Fukuoka day with teamLab →",
+    url: fukuokaTeamlabBusTour.url,
+    why: "The museum inside a full coach day, so the one-hour visit is not a trip of its own.",
+  },
+  {
+    label: dazaifuYanagawaDayTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the Dazaifu & Yanagawa day →",
+    url: dazaifuYanagawaDayTour.url,
+    why: "Leaves from Hakata Station; Tojinmachi is a direct Airport Line ride back for a late museum slot.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "The Catching and Collecting Forest is played through teamLab's app, and the ticket is a QR code on your phone.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Same-day blocks under the shinkansen ticket button — added 13 Nov 2026 (task
 // jtk-20261113-04, daily PDCA Act). Klook pays 2% on a shinkansen ticket, so each

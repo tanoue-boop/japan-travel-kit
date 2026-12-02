@@ -268,7 +268,7 @@ const relatedGuides = [
   { href: "/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: Prices After Oct 1 (Unchanged)" },
   { href: "/guides/attractions/fukuoka-2-day-itinerary", title: "Fukuoka 2 Day Itinerary (2026): Dazaifu, Yanagawa or Yufuin" },
   { href: "/guides/attractions/kyushu-5-day-itinerary", title: "Kyushu 5-Day Itinerary 2026: Fukuoka, Beppu & Nagasaki by JR" },
-  { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking" },
+  { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },
   { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
   { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka & Hakone (2026)" },
   { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?" },
@@ -445,7 +445,7 @@ export default function YufuinBeppuTourFromFukuokaPage({ updated }: { updated: P
           </p>
           <p className={styles.bodyText}>
             If Fukuoka is one stop of a longer trip, this fits as a spare day. See our{" "}
-            <Link href="/guides/attractions/teamlab-fukuoka-tickets">teamLab Forest Fukuoka guide</Link> for an
+            <Link href="/guides/attractions/teamlab-fukuoka-tickets">teamLab Forest Fukuoka tickets</Link> guide for an
             evening in the city, our{" "}
             <Link href="/guides/attractions/fukuoka-2-day-itinerary">Fukuoka 2 day itinerary</Link> for this day
             against Dazaifu and the Yanagawa canals, and our{" "}

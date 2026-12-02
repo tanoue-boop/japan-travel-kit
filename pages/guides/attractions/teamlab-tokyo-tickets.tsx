@@ -358,6 +358,12 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
             Adult and disability prices are floors that rise on some dates; the &quot;Both museums&quot; column adds
             the two floors together.
           </p>
+          <p className={styles.bodyText}>
+            Outside Tokyo, the cheapest permanent teamLab is in Fukuoka:{" "}
+            <Link href="/guides/attractions/teamlab-fukuoka-tickets" style={BTN_LINK}>teamLab Forest Fukuoka tickets</Link>{" "}
+            are from ¥2,400 for an adult and ¥1,000 for ages 4–15, for about an hour inside (teamlab.art and
+            e-zofukuoka.com, checked 2026-12-02).
+          </p>
         </section>
 
         <section className={styles.bodySection}>
@@ -434,7 +440,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
               { href: "/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless Tickets 2026: How to Book Timed Entry & Price" },
               { href: "/guides/attractions", title: "Japan Attraction Tickets 2026: What to Book in Advance, When" },
               { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking" },
-              { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking" },
+              { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },
               { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards Explained" },
             ].map((item) => (
               <Link key={item.href} href={item.href} className={styles.relatedCard}>

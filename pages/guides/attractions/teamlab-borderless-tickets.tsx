@@ -1044,6 +1044,12 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             <Link href="/guides/attractions/teamlab-tokyo-tickets">teamLab Tokyo tickets comparison</Link> sets out
             the cost of one museum or both, ticket by ticket.
           </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Going on to Kyushu? Fukuoka has its own permanent museum, built around climbing and catching
+            rather than walking through rooms: <Link href="/guides/attractions/teamlab-fukuoka-tickets">teamLab Forest Fukuoka tickets</Link>{" "}
+            are from ¥2,400 for an adult and the operator puts a visit at about an hour (teamlab.art and
+            e-zofukuoka.com, checked 2026-12-02).
+          </p>
         </section>
 
         {/* Getting there */}
@@ -1106,7 +1112,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Fukuoka Tickets 2026: Price, Hours &amp; Booking</p>
+                <p className={styles.relatedTitle}>teamLab Forest Fukuoka Tickets 2026: Price &amp; How Long</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
