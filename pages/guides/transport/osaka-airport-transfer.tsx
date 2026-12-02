@@ -434,7 +434,9 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             The seat tickets and the phone data are the two things to sort at home: the HARUKA One-way Ticket is not sold
             inside Japan, and an eSIM installed before the flight is working at the bus stand. A private car is the
-            option for a group or a late arrival.
+            option for a group or a late arrival. If the hotel is still open, pick it by the train first:{" "}
+            <Link href="/guides/attractions/where-to-stay-in-osaka">where to stay in Osaka</Link> sets Namba (Rapi:t)
+            against Umeda and Shin-Osaka (HARUKA).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <KlookLink href={jrHarukaUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
@@ -1112,7 +1114,7 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Where to Stay in Osaka 2026: Namba vs Umeda vs USJ, the Best Areas Compared</p>
+                <p className={styles.relatedTitle}>Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

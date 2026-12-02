@@ -256,7 +256,10 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             has the entrance fee, the hours and the winter sunset times. For a complete change of mood,
             <strong> Shinsekai</strong> is a retro, slightly ramshackle quarter around the <strong>Tsutenkaku</strong>{" "}
             tower, packed with kushikatsu (deep-fried skewer) joints and a nostalgic, mid-century atmosphere. Round
-            it off at the <strong>Kuromon Ichiba</strong> market and the buzzing streets of Namba. For an
+            it off at the <strong>Kuromon Ichiba</strong> market and the buzzing streets of Namba — the reason
+            our{" "}
+            <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>where to stay in Osaka</Link>{" "}
+            guide puts a first trip there rather than in Umeda. For an
             evening further south on the Midosuji Line, our{" "}
             <Link href="/guides/attractions/teamlab-botanical-garden-osaka-tickets" style={linkStyle}>teamLab Botanical Garden Osaka tickets</Link>{" "}
             guide has the ¥1,800 adult price and the 18:00–21:30 winter hours of the outdoor night exhibition
@@ -478,7 +481,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Where to Stay in Osaka 2026: Namba vs Umeda vs Shinsaibashi</p>
+                <p className={styles.relatedTitle}>Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

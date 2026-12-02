@@ -259,6 +259,8 @@ export default function GuidesMoneyPage({ updated, dates }: { updated: PageUpdat
                   In Japan, pay by card and carry a small cash float: about ¥2,000–¥3,000 a day on a budget trip and
                   ¥5,000–¥8,000 if you eat out, for temples, market stalls and rural buses.
                 </strong>{" "}
+                The totals for a 3, 7 or 14-day trip are in{" "}
+                <Link href="/guides/money/how-much-yen-to-bring-japan" style={L}>how much yen to bring to Japan</Link>.{" "}
                 Cashless payments were <strong>58.0%</strong> of Japanese consumer spending in 2025 (METI), and the
                 cheapest yen comes from a <strong>7-Eleven ATM</strong> — 28,000+ machines, up to{" "}
                 <strong>¥100,000</strong> per withdrawal — on a card such as Wise with no fee on the first 250 GBP or
@@ -293,7 +295,7 @@ export default function GuidesMoneyPage({ updated, dates }: { updated: PageUpdat
           cash: (
             <>
               Start with{" "}
-              <Link href="/guides/money/how-much-yen-to-bring-japan" style={L}>how much yen to bring</Link>, then the{" "}
+              <Link href="/guides/money/how-much-yen-to-bring-japan" style={L}>how much yen to bring to Japan</Link>, then the{" "}
               <Link href="/guides/money/atms-in-japan" style={L}>ATMs in Japan</Link> guide for the five networks that take
               a foreign card.
             </>

@@ -402,7 +402,7 @@ const related = [
   { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip on Your Own (2026): Trains, Times and Todai-ji" },
   { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "Kobe Day Trip from Osaka (2026)" },
   { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "Kyoto and Nara Day Tour from Osaka" },
-  { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka (2026): Best Areas for First-Timers" },
+  { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },
   { href: "/guides/attractions/things-to-do-osaka", title: "Things to Do in Osaka (2026)" },
   { href: "/guides/attractions/osaka-go-kart", title: "Osaka Go Kart 2026: Shops, Routes, Prices & License Rules" },
   { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs Nankai Rapi:t: Kansai Airport to Osaka" },
@@ -888,7 +888,9 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             is Kobe or Himeji by JR, a JR West{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> covers the HARUKA and
             those JR hops on the same days. For the bus, the cheaper JR rapid and Itami arrivals, see the{" "}
-            <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> comparison.
+            <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> comparison;
+            which of those stations to pick a hotel near is in{" "}
+            <Link href="/guides/attractions/where-to-stay-in-osaka">where to stay in Osaka</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nankaiRapitUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

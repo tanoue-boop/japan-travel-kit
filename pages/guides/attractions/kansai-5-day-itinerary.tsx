@@ -630,7 +630,8 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             To Namba, the Nankai Rapi:t from 34 minutes, ¥1,410. To Shin-Osaka or Osaka Station, the JR HARUKA in
             about 50 minutes, ¥1,900 on the HARUKA One-way Ticket. To Kyoto, the HARUKA in about 75 minutes, ¥2,700.
             Pick the train that ends where your hotel is: Namba hotels take the Rapi:t, Umeda and Kyoto hotels the
-            HARUKA. On the way out, the HARUKA One-way Ticket also runs from Kobe (¥2,300), which is why Day 5 can
+            HARUKA — and if the hotel is not booked yet, the station-by-station comparison is in{" "}
+            <Link href="/guides/attractions/where-to-stay-in-osaka">where to stay in Osaka</Link>. On the way out, the HARUKA One-way Ticket also runs from Kobe (¥2,300), which is why Day 5 can
             end in Kobe. Checked {CHECKED} on {ext(HARUKA_OFFICIAL_URL, "westjr.co.jp")} and{" "}
             {ext(RAPIT_URL, "nankai.co.jp")}; buses and taxis are in the{" "}
             <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer guide</Link>, and the

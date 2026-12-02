@@ -437,7 +437,9 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
             Amazing Pass covers it only until 15:00 (after that, 10% off); then the covered Tenjinbashisuji arcade for
             lunch, and the castle with its moat boat in the afternoon. Our{" "}
             <Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building tickets</Link> guide has the
-            deck&apos;s hours and the sunset question.
+            deck&apos;s hours and the sunset question, and{" "}
+            <Link href="/guides/attractions/where-to-stay-in-osaka">where to stay in Osaka</Link> compares an Umeda
+            hotel with Namba and Shin-Osaka.
           </p>
           <SimpleTable head={stopHead} rows={stopRows(northRoute)} />
           <p className={styles.bodyText} style={note}>

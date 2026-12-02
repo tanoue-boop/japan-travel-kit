@@ -777,7 +777,12 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             consumption survey put travel expenditure at <strong>¥234,000 per visitor</strong> for July–September
             2026 (1st preliminary), across a total of ¥2,207.6 billion. Read on mlit.go.jp, {OWN}. How to pay
             for it — card, cash or ATM — is in our{" "}
-            <Link href="/guides/money" style={{ color: "var(--text)", fontWeight: 600 }}>money in Japan</Link> guide.
+            <Link href="/guides/money" style={{ color: "var(--text)", fontWeight: 600 }}>money in Japan</Link> guide,
+            and the cash part of it in{" "}
+            <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              how much yen to bring to Japan
+            </Link>
+            .
           </p>
         </section>
 
@@ -1516,7 +1521,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             the {yen(round10(FOOD_SAVE_LOW))}–{yen(round10(FOOD_MID_HIGH))} food line, in other words, plus a
             margin. The cash per day by travel style, with 3, 7 and 14-day totals, is in{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
-              how much yen to bring
+              how much yen to bring to Japan
             </Link>
             .
           </p>
@@ -1528,7 +1533,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
               currency exchange in Japan
             </Link>{" "}
             guide
-            covers how much yen to bring and where to change it,{" "}
+            covers where to change money and at what rate,{" "}
             <Link href="/guides/money/atms-in-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
               ATMs in Japan
             </Link>{" "}

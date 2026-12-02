@@ -112,6 +112,16 @@ const areas: Area[] = [
       "JR Haruka direct to Osaka and Shin-Osaka — the discounted one-way for foreign passport holders is ¥1,900 for an adult (prices changed for tickets sold from 1 Nov 2026)",
   },
   {
+    area: "Shin-Osaka",
+    who: "One night before an early shinkansen, or a late arrival off one",
+    lines:
+      "JR Shin-Osaka — the Tokaido and Sanyo shinkansen, the JR Kyoto Line and the Haruka; Osaka Metro Midosuji, two stops north of Umeda",
+    times:
+      "Osaka Station approx. 4 min on the JR Kyoto Line; Umeda approx. 7 min, Shinsaibashi approx. 12 min and Namba about 20 min on the Midosuji Line — Dotonbori is a subway ride, not a walk",
+    airport:
+      "JR Haruka direct — the same ¥1,900 adult discounted one-way as to Osaka",
+  },
+  {
     area: "Tennoji",
     who: "Haruka arrivals, Nara days, and a quieter southern base",
     lines:
@@ -168,6 +178,14 @@ const quickRows = [
     bestFor: "Moving around: the shinkansen, Kyoto days, Kobe",
   },
   {
+    area: "Shin-Osaka",
+    stations: "JR Shin-Osaka (shinkansen, JR Kyoto Line), Shin-Osaka (Midosuji)",
+    kix: "JR Haruka, direct (¥1,900 one-way*)",
+    shinOsaka: "At the station",
+    usj: "—",
+    bestFor: "One night before an early shinkansen",
+  },
+  {
     area: "Tennoji",
     stations: "JR Tennoji, Tennoji (Midosuji), Kintetsu Osaka-Abenobashi",
     kix: "JR Haruka, direct, about 30 min (¥1,600 one-way*)",
@@ -205,6 +223,10 @@ const faqItems = [
     a: `Namba for a first trip, Umeda if your trip runs on JR. They are the two ends of the useful stretch of the Midosuji Line, so neither is far from the other — what differs is which network is at the door. Namba is Nankai (Kansai Airport), Kintetsu (Nara) and three subway lines, with the nightlife on foot. Umeda is JR Osaka — the Loop Line, the Kyoto and Kobe lines, and the Yumesaki through services to Universal City — plus Hankyu and Hanshin. On the official Kyoto travel guide's figures, read on ${OWN}, Osaka Station to Kyoto Station is approximately 30 minutes on the JR Special Rapid, which is the single strongest argument for the northern base.`,
   },
   {
+    q: "Is Shin-Osaka a good area to stay in?",
+    a: `For one night before an early shinkansen, yes; for a whole trip, Umeda is the better base. Shin-Osaka is the shinkansen station and a Haruka stop (¥1,900 adult discounted one-way from Kansai Airport, re-read on ${TODAY}), but the city is a subway ride away — Umeda approximately 7 minutes, Shinsaibashi approximately 12 and Namba about 20 on the Midosuji Line, on the Osaka Convention & Tourism Bureau's figures read on ${SHIN_OSAKA}. Umeda is approximately 4 minutes from Shin-Osaka on the JR Kyoto Line and has Kyoto, Kobe and the USJ line at the door too.`,
+  },
+  {
     q: "Where should I stay in Osaka for USJ?",
     a: `At Universal City if the trip is built around the park: Universal City Station on the JR Yumesaki Line is approximately five minutes on foot from the gates, on the Osaka Convention & Tourism Bureau's own figures read on ${OWN}. Otherwise stay in Umeda, about 20 minutes from the park by JR from Osaka Station, so the other days keep the full network. The Universal City hotels are a small cluster that a large domestic crowd books first, so check those dates earliest.`,
   },
@@ -230,9 +252,14 @@ const faqItems = [
 // becomes the "Namba vs Umeda" comparison: the area table moved directly under the Quick Answer,
 // Tennoji named in the title, Haruka one-way prices added to the airport column (56 chars).
 // If it still has no impressions on 10 Dec 2026, it is the merge candidate.
-const TITLE = "Where to Stay in Osaka (2026): Namba vs Umeda vs Tennoji";
+// Rebuilt 2 Dec 2026 (task jtk-20261202-I01): a fifth check, indexed but 0 impressions. Title
+// and H1 do not overlap usj-hotels or the Osaka itineraries, so the title becomes the
+// three-station comparison searchers type ("Namba vs Umeda vs Shin-Osaka", 57 chars), Shin-Osaka
+// gets its own row and question, and the Quick Answer gives one sentence per trip type
+// (first trip, USJ, Kansai Airport, Kyoto day trips). Merge decision still due 10 Dec.
+const TITLE = "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka";
 const DESCRIPTION =
-  "Where to stay in Osaka: Namba for a first trip (Rapi:t to Kansai Airport in 34 min), Umeda for Shin-Osaka (4 min by JR), Tennoji for the ¥1,600 Haruka.";
+  "Where to stay in Osaka: Namba for a first trip and the 34-min Rapi:t to Kansai Airport, Umeda for Kyoto days, Shin-Osaka for an early shinkansen.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/where-to-stay-in-osaka") } });
 
@@ -324,14 +351,14 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Where to Stay in Osaka (2026): <br />Namba vs Umeda vs Tennoji, Compared by Station
+            Where to Stay in Osaka 2026: <br />Namba vs Umeda vs Shin-Osaka, Compared by Station
           </h1>
           <p className={styles.heroSubtitle}>
-            Namba, Shinsaibashi, Umeda, Tennoji and Universal City, compared on the stations under them rather
-            than on hotels — because in Osaka the station decides your airport run and your shinkansen.
+            Namba, Shinsaibashi, Umeda, Shin-Osaka, Tennoji and Universal City, compared on the stations under
+            them rather than on hotels — because in Osaka the station decides your airport run and your shinkansen.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "5 areas compared", "Official journey times"].map((t) => (
+            {[`Updated ${updated.label}`, "6 areas compared", "Official journey times"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -362,25 +389,28 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
                 <p className={styles.verdictStatValue}>Namba</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Moving around (shinkansen, airport)</p>
-                <p className={styles.verdictStatValue}>Umeda — Shin-Osaka approx. 4 min</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Shopping, one stop from Namba</p>
-                <p className={styles.verdictStatValue}>Shinsaibashi — Shin-Osaka approx. 12 min</p>
-              </div>
-              <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Universal Studios Japan</p>
                 <p className={styles.verdictStatValue}>Universal City — 5 min walk</p>
               </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Kansai Airport</p>
+                <p className={styles.verdictStatValue}>Namba — Rapi:t min. 34 min</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Kyoto day trips</p>
+                <p className={styles.verdictStatValue}>Umeda — Kyoto approx. 30 min</p>
+              </div>
             </div>
             <p className={styles.verdictText}>
-              For a first trip, stay in <strong>Namba</strong>: Dotonbori is on foot and the Nankai Rapi:t
-              reaches Kansai Airport in a minimum of 34 minutes with no change. If you will be moving around —
-              the shinkansen, Kyoto days — stay in <strong>Umeda</strong>, approximately 4 minutes from Shin-Osaka
-              on the JR Kyoto Line and about 45 minutes from Kansai Airport on the JR Haruka; if Universal Studios
-              Japan is the point of the trip, stay at <strong>Universal City</strong>, about 5 minutes on foot
-              from the gates.
+              <strong>First trip:</strong> stay in <strong>Namba</strong>, where Dotonbori is on foot and
+              Shin-Osaka is about 20 minutes up the Midosuji Line with no change.{" "}
+              <strong>USJ:</strong> stay at <strong>Universal City</strong>, about 5 minutes on foot from the
+              gates, or in Umeda, about 20 minutes away by JR, if the park is only one day of several.{" "}
+              <strong>Kansai Airport:</strong> stay in <strong>Namba</strong> for the Nankai Rapi:t (a minimum of
+              34 minutes, no transfer), or in Tennoji for the cheapest JR Haruka leg (¥1,600 one-way).{" "}
+              <strong>Kyoto day trips:</strong> stay in <strong>Umeda</strong>, approximately 30 minutes from
+              Kyoto Station on the JR Special Rapid and approximately 4 minutes from Shin-Osaka, which itself
+              is worth a night only before an early shinkansen.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={whereToStayOsakaAreas[1].url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -393,10 +423,11 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
         {/* Area comparison table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Namba vs Umeda vs Tennoji: Which Is the Best Area to Stay in Osaka?</h2>
+          <h2 className={styles.sectionTitle}>Namba vs Umeda vs Shin-Osaka: Which Is the Best Area to Stay in Osaka?</h2>
           <p className={styles.bodyText}>
-            <strong>Namba wins for a first trip, Umeda for the shinkansen, Tennoji for the cheapest Haruka leg
-            (¥1,600) and Nara, Universal City for a USJ day.</strong> The table puts each area&apos;s main
+            <strong>Namba wins for a first trip, Umeda for Kyoto days and the rest of JR, Shin-Osaka only for a
+            night before an early shinkansen, Tennoji for the cheapest Haruka leg (¥1,600) and Nara, Universal
+            City for a USJ day.</strong> The table puts each area&apos;s main
             stations next to the official journey time to the three places a hotel choice in Osaka turns on —
             Kansai Airport, Shin-Osaka and the USJ gates; a dash means there is no direct train and no
             published time.
@@ -415,7 +446,7 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
                   <tr>
                     <td className={styles.tdProvider}>Verdict</td>
                     <td colSpan={5} style={{ fontSize: "0.9rem" }}>
-                      <strong>First trip → Namba · Shinkansen → Umeda · Haruka and Nara → Tennoji · Shopping → Shinsaibashi · USJ → Universal City</strong>
+                      <strong>First trip → Namba · Kyoto days → Umeda · Early shinkansen → Shin-Osaka · Haruka and Nara → Tennoji · Shopping → Shinsaibashi · USJ → Universal City</strong>
                     </td>
                   </tr>
                   {quickRows.map((r) => (
@@ -484,11 +515,11 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
         {/* Line-by-line detail */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Detail</span>
-          <h2 className={styles.sectionTitle}>How Do the Five Osaka Areas Compare Line by Line?</h2>
+          <h2 className={styles.sectionTitle}>How Do the Six Osaka Areas Compare Line by Line?</h2>
           <p className={styles.bodyText} style={{ marginTop: "1.5rem", marginBottom: "1rem" }}>
-            Osaka is simpler than Tokyo in one respect: four of the five areas below are stops on the same
+            Osaka is simpler than Tokyo in one respect: five of the six areas below are stops on the same
             subway line, the Midosuji, so the choice between them is mostly a choice of which{" "}
-            <em>other</em> network is at the door — Nankai, JR or Kintetsu. The fifth is not on the subway
+            <em>other</em> network is at the door — Nankai, JR or Kintetsu. The sixth is not on the subway
             at all.
           </p>
           <div className={styles.tableWrap}>
@@ -607,6 +638,21 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
             argument for the northern base. An Umeda base also puts the{" "}
             <Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building observation deck</Link>{" "}
             a short walk from Osaka Station, and it stays open until 22:30.
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Shinkansen</span>
+          <h2 className={styles.sectionTitle}>Is Shin-Osaka a Good Area to Stay In?</h2>
+          <p className={styles.bodyText}>
+            <strong>For one night before an early shinkansen, yes; as a base for the whole trip, Umeda does the
+            same job better.</strong> Shin-Osaka is the shinkansen station, and the Haruka stops there on the
+            ¥1,900 adult discounted one-way from Kansai Airport (JR West, re-read on {TODAY}). But the city is
+            a subway ride away: on the Osaka Convention &amp; Tourism Bureau&apos;s figures, read on{" "}
+            {SHIN_OSAKA}, Umeda is approximately 7 minutes down the Midosuji Line, Shinsaibashi approximately
+            12 and Namba about 20 — so every evening in Dotonbori ends with a train back. Umeda is approximately
+            4 minutes from Shin-Osaka on the JR Kyoto Line, keeps the shinkansen just as close, and puts Kyoto,
+            Kobe and the USJ line at the door as well.
           </p>
         </section>
 

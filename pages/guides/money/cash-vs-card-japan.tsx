@@ -627,7 +627,12 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               where exchanging actually beats withdrawing
             </Link>{" "}
-            are the two decisions worth making before you fly.
+            are the two decisions worth making before you fly. The amount itself — a float per day and a
+            total for 3, 7 or 14 days — is sized in{" "}
+            <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              how much yen to bring to Japan
+            </Link>
+            .
           </p>
         </section>
 

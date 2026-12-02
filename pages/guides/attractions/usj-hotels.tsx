@@ -622,7 +622,7 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/usj-tickets-express-pass", title: "Universal Studios Japan Express Pass 2026: Types, Prices & Is It Worth It" },
-              { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka (2026): Best Areas for First-Timers" },
+              { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },
               { href: "/guides/attractions/osaka-3-day-itinerary", title: "Osaka 3 Day Itinerary (2026): Day by Day, and What to Book" },
               { href: "/guides/attractions/tokyo-disney-hotels", title: "Tokyo Disney Hotels 2026: Disney vs Official vs Partner" },
               { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer: Kansai Airport to the City" },
