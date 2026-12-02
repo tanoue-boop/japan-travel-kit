@@ -532,7 +532,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             City first, the easy day trip second, the long day trip last. Only Day 3 needs a booking. This page keeps
             one hotel in Sapporo for all three nights; for a week with a second base in Furano, see our{" "}
-            <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7-day itinerary</Link>; with two more
+            <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link>; with two more
             winter days, the <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link>{" "}
             adds Asahiyama Zoo and Biei, or two nights skiing in Niseko.
           </p>
@@ -916,7 +916,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
               { href: "/guides/attractions/furano-biei-tour", title: "Furano & Biei Day Tour from Sapporo (2026): Winter Light-Ups" },
               { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip 2026-27: Teine, Kiroro & Rusutsu Tours" },
               { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours (2027): 4–11 Feb, Free Sites" },
-              { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day" },
+              { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27: Sapporo, Asahiyama" },
               { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (

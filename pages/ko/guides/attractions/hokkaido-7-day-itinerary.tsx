@@ -60,7 +60,7 @@ const ROUTE = "/ko/guides/attractions/hokkaido-7-day-itinerary";
 const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "홋카이도 7일 일정" }];
 
 // Fares and pass prices re-read on JR Hokkaido's English fare and pass pages on this date.
-const RECHECKED_ISO = "2026-11-17";
+const RECHECKED_ISO = "2026-12-02";
 
 const OWN_ISO = "2026-11-01";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -73,14 +73,26 @@ const JMA_CHECKED = dateLabel("2026-10-28", LOCALE);
 
 const AIRPORT_FARE = "¥1,230";
 const OTARU_FARE = "¥800";
-const ASAHIKAWA_RT = "¥10,880";
+// Re-read 2 Dec 2026 (R04) on JR Hokkaido's price list and pass page: the summer Lavender Express is
+// ¥5,440 on the price list (not half the model page's ¥12,560), and the winter return via Asahikawa is
+// half JR Hokkaido's own ¥13,520 Sapporo–Furano return.
+const R04_ISO = "2026-12-02";
+const R04 = dateLabel(R04_ISO, LOCALE);
 const ASAHIKAWA_OW = "¥5,440";
-const FURANO_RT = "¥12,560";
-const FURANO_OW = "¥6,280";
+const FURANO_OW = "¥5,440";
 const FURANO_LOCAL = "¥1,380";
-const FURANO_WINTER = "¥6,820";
-const TOTAL_SUMMER = "¥17,160";
-const TOTAL_WINTER = "¥17,700";
+const FURANO_WINTER = "¥6,760";
+const FURANO_WINTER_RT = "¥13,520";
+const TOTAL_SUMMER = "¥16,320";
+const TOTAL_WINTER = "¥17,640";
+const INLAND_WINTER = "¥13,580";
+const INLAND_SUMMER = "¥12,260";
+const R04_SNOWFES_URL = "https://www.snowfes.com/news/948.html";
+const R04_FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html";
+const R04_PASS_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html";
+const R04_AIRPORT_URL = "https://www.jrhokkaido.co.jp/global/english/travel/airport.html";
+const R04_MODEL_URL = "https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html";
+const R04_NISEKO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const PASS_7 = "¥28,000";
 const PASS_5 = "¥22,000";
 const PASS_10 = "¥37,000";
@@ -180,7 +192,7 @@ const passRows = [
   {
     leg: "결론: 겨울 여행 코스 7일 철도 합계",
     fare: TOTAL_WINTER,
-    note: `7일권 홋카이도 레일 패스 ${PASS_7}보다 ¥10,300 저렴합니다. 3~6일차에 4일권 삿포로–후라노 에어리어 패스 ${AREA_FURANO}을 쓰면 됩니다.`,
+    note: `7일권 홋카이도 레일 패스 ${PASS_7}보다 ¥10,360 저렴합니다. 3~6일차에 4일권 삿포로–후라노 에어리어 패스 ${AREA_FURANO}을 쓰면 됩니다. 이 4일의 겨울 요금은 ¥15,180입니다.`,
   },
   {
     leg: "신치토세 공항 → 삿포로(1일차)",
@@ -195,7 +207,7 @@ const passRows = [
   {
     leg: "삿포로 → 아사히카와, 특급 지정석(4일차)",
     fare: ASAHIKAWA_OW,
-    note: `JR 홋카이도의 라일락·카무이 왕복 요금 ${ASAHIKAWA_RT}을 절반으로 나눈 금액, 1시간 25분.`,
+    note: "JR 홋카이도 요금표의 라일락·카무이 요금, 전석 지정, 1시간 25분.",
   },
   {
     leg: "아사히카와 → 비에이 → 후라노, 보통열차(4일차)",
@@ -205,12 +217,12 @@ const passRows = [
   {
     leg: "후라노 → 삿포로, 라벤더 익스프레스 지정석(6일차, 여름)",
     fare: FURANO_OW,
-    note: `JR 홋카이도 왕복 요금 ${FURANO_RT}을 절반으로 나눈 금액. 2시간, 환승 없음. JR 홋카이도가 공개한 6~9월 날짜에 운행하며 2027년 날짜는 발표 대기 중입니다.`,
+    note: `JR 홋카이도 요금표(여름 한정 표기). 2시간, 환승 없음. JR 홋카이도가 공개한 6~9월 날짜에 운행하며 2027년 날짜는 발표 대기 중입니다.`,
   },
   {
     leg: "후라노 → 아사히카와 → 삿포로, 보통열차와 라일락·카무이(6일차, 겨울)",
     fare: FURANO_WINTER,
-    note: `${FURANO_LOCAL} + ${ASAHIKAWA_OW}. JR 홋카이도가 라벤더 익스프레스 미운행 시 안내하는 경로입니다. 오전을 통째로 잡고 보통열차 연결은 시간표로 확인하세요.`,
+    note: `JR 홋카이도 패스 페이지의 아사히카와 경유 삿포로–후라노 왕복 ${FURANO_WINTER_RT}의 절반. JR 홋카이도가 라벤더 익스프레스 미운행 시 안내하는 경로입니다. 오전을 통째로 잡고 보통열차 연결은 시간표로 확인하세요.`,
   },
   {
     leg: "삿포로 → 신치토세 공항(7일차)",
@@ -324,6 +336,8 @@ const days: Day[] = [
       { label: "버스 포함 조잔케이 온천 일정 →", url: klookFor(jozankeiHotSpringBusTrip.url, LOCALE) },
       { label: "TV 타워 + 모이와산 세트권 →", url: klookFor(sapporoTvTowerMoiwaSetTicket.url, LOCALE) },
       { label: "삿포로 호텔 보기 →", url: klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE) },
+      { label: "삿포로 스노 파크 반나절 →", url: klookFor(sapporoSnowParkHalfDayTour.url, LOCALE) },
+      { label: "클룩 eSIM 보기 →", url: klookFor(klookEsim.url, LOCALE) },
     ],
   },
   {
@@ -372,6 +386,7 @@ const days: Day[] = [
       { label: "카무이 곶 + 요이치 버스 일정 →", url: klookFor(otaruShakotanYoichiCoachTour.url, LOCALE) },
       { label: "운하 크루즈 + 공방 →", url: klookFor(otaruCanalCruiseSealCarving.url, LOCALE) },
       { label: "오타루와 스노 파크 →", url: klookFor(otaruSnowParkDayTour.url, LOCALE) },
+      { label: "삿포로–후라노 에어리어 패스 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -385,7 +400,7 @@ const days: Day[] = [
         time: "이른 아침",
         place: "삿포로 → 아사히카와",
         allow: "1시간 25분",
-        getting: `특급 라일락 또는 카무이, 전석 지정. JR 홋카이도 왕복 요금 기준 편도 ${ASAHIKAWA_OW}`,
+        getting: `특급 라일락 또는 카무이, 전석 지정. JR 홋카이도 요금표 기준 편도 ${ASAHIKAWA_OW}`,
         booking: "네. 전석 지정 열차입니다",
       },
       {
@@ -469,6 +484,7 @@ const days: Day[] = [
       { label: "후라노, 청의 호수, 시키사이노오카 →", url: klookFor(furanoBieiBluePondDayTour.url, LOCALE) },
       { label: "후라노·비에이 현지 합류 버스 투어(여름) →", url: klookFor(sapporoFuranoBieiLavenderBusTour.url, LOCALE) },
       { label: "후라노 호텔 보기 →", url: klookFor(hokkaidoSevenDayStayAreas[2].url, LOCALE) },
+      { label: "삿포로–후라노 에어리어 패스 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -482,7 +498,7 @@ const days: Day[] = [
         time: "오전",
         place: "후라노 → 삿포로: 여름은 라벤더 익스프레스, 겨울은 보통열차와 라일락·카무이",
         allow: "2시간",
-        getting: `여름: 특급 지정석, JR 홋카이도 왕복 요금 기준 편도 ${FURANO_OW}. 겨울: 아사히카와 경유 ${FURANO_WINTER}`,
+        getting: `여름: 특급 지정석, JR 홋카이도 요금표 기준 편도 ${FURANO_OW}. 겨울: 아사히카와 경유 ${FURANO_WINTER}`,
         booking: "네",
       },
       {
@@ -517,6 +533,7 @@ const days: Day[] = [
       { label: "시코쓰호 얼음 축제 →", url: klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE) },
       { label: "삿포로 스노 파크 반나절 →", url: klookFor(sapporoSnowParkHalfDayTour.url, LOCALE) },
       { label: "노보리베쓰, 도야호, 니세코 일정 →", url: klookFor(noboribetsuToyaNisekoDayTour.url, LOCALE) },
+      { label: "삿포로–후라노 에어리어 패스 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -605,7 +622,7 @@ const faqBase = [
   },
   {
     q: "7일 여행에 홋카이도 레일 패스가 이득인가요?",
-    a: `이 경로에서는 아닙니다. 계산을 직접 보세요. ${OWN}에 확인한 JR 홋카이도 요금으로 홋카이도 레일 패스는 사전 구매 기준 연속 5일 ${PASS_5}, 7일 ${PASS_7}, 10일 ${PASS_10}이고, 역 구매는 ¥1,000 더 비싸며 플렉시블권은 없습니다. 구간을 보겠습니다. 공항 편도 ${AIRPORT_FARE}, 오타루 왕복 ¥1,600, 삿포로–아사히카와 지정석 편도 ${ASAHIKAWA_OW}(왕복 ${ASAHIKAWA_RT}의 절반), 아사히카와–후라노 보통열차 ${FURANO_LOCAL}입니다. 후라노–삿포로는 여름 라벤더 익스프레스 ${FURANO_OW}(왕복 ${FURANO_RT}의 절반), 겨울은 보통열차와 라일락·카무이로 ${FURANO_WINTER}입니다. 합계는 여름 ${TOTAL_SUMMER}, 겨울 ${TOTAL_WINTER}로 어느 쪽이든 ¥18,000 미만입니다. ${PASS_7}과 비교하면 7일권은 약 ¥10,000 손해입니다. 이득이 되는 것은 4일권 삿포로–후라노 에어리어 패스 ${AREA_FURANO}입니다. 아사히카와와 후라노 특급 구간만 ¥11,720이고 신치토세, 삿포로, 오타루, 비에이도 포함되어 3~6일차에 쓰면 오타루 왕복까지 더해 본전을 넘습니다. 삿포로–노보리베쓰 에어리어 패스 ${AREA_NOBORIBETSU}는 내륙 대신 남쪽으로 가는 경로에 해당합니다. 2026년 10월 1일 개정 후 7일 ¥53,000인 전국 JR 패스는 홋카이도만 도는 여행에는 전혀 맞지 않습니다.`,
+    a: `이 경로에서는 아닙니다. 계산을 직접 보세요. ${R04}에 확인한 JR 홋카이도 요금으로 홋카이도 레일 패스는 사전 구매 기준 연속 5일 ${PASS_5}, 7일 ${PASS_7}, 10일 ${PASS_10}이고, 역 구매는 ¥1,000 더 비싸며 플렉시블권은 없습니다. 구간을 보겠습니다. 공항 편도 ${AIRPORT_FARE}, 오타루 왕복 ¥1,600, 삿포로–아사히카와 지정석 편도 ${ASAHIKAWA_OW}, 아사히카와–후라노 보통열차 ${FURANO_LOCAL}입니다. 후라노–삿포로는 여름 라벤더 익스프레스 ${FURANO_OW}, 겨울은 보통열차와 라일락·카무이로 ${FURANO_WINTER}(JR 홋카이도의 아사히카와 경유 왕복 ${FURANO_WINTER_RT}의 절반)입니다. 합계는 여름 ${TOTAL_SUMMER}, 겨울 ${TOTAL_WINTER}로 어느 쪽이든 ¥18,000 미만입니다. ${PASS_7}과 비교하면 7일권은 약 ¥10,000 손해입니다. 이득이 되는 것은 4일권 삿포로–후라노 에어리어 패스 ${AREA_FURANO}입니다. 4일차와 6일차만 겨울 ${INLAND_WINTER}(여름 ${INLAND_SUMMER})이고 신치토세, 삿포로, 오타루, 비에이도 포함되어 3~6일차에 쓰면 오타루 왕복까지 더해 본전을 넘습니다. 삿포로–노보리베쓰 에어리어 패스 ${AREA_NOBORIBETSU}는 내륙 대신 남쪽으로 가는 경로에 해당합니다. 2026년 10월 1일 개정 후 7일 ¥53,000인 전국 JR 패스는 홋카이도만 도는 여행에는 전혀 맞지 않습니다.`,
   },
   {
     q: "홋카이도에서는 어디에 묵어야 하나요?",
@@ -625,7 +642,7 @@ const faqBase = [
   },
   {
     q: "홋카이도 7일 여행의 교통비는 얼마인가요?",
-    a: `위 경로의 철도 요금은 1인 ¥18,000 미만이며, 많은 여행자가 이 금액을 실제보다 높거나 낮게 예상합니다. ${OWN}에 확인한 JR 홋카이도 수치로 나누면 신치토세 도착 ${AIRPORT_FARE}, 오타루 왕복 ¥1,600, 아사히카와행 특급 지정석 ${ASAHIKAWA_OW}, 아사히카와–후라노 보통열차 ${FURANO_LOCAL}, 후라노 복귀는 여름 라벤더 익스프레스 ${FURANO_OW} 또는 겨울 아사히카와 경유 ${FURANO_WINTER}, 공항행 ${AIRPORT_FARE}로 여름 ${TOTAL_SUMMER}, 겨울 ${TOTAL_WINTER}입니다. 삿포로 시내 지하철은 1구간 ¥210이고 교통국 1일권은 평일 ${SUBWAY_DAY_PASS}, 주말·공휴일 ${DONICHIKA}로 3~4회부터 이득입니다. 이 금액에 없고 실제 예산을 정하는 것은 왕복 항공, 6박 숙박, 대중교통이 정말 나쁜 비에이와 요이치의 가이드 일정입니다. 비교할 가치가 있는 세 가지이며 모두 날짜별로 달라 이 페이지에 가격을 싣지 않았습니다.`,
+    a: `위 경로의 철도 요금은 1인 ¥18,000 미만이며, 많은 여행자가 이 금액을 실제보다 높거나 낮게 예상합니다. ${R04}에 확인한 JR 홋카이도 수치로 나누면 신치토세 도착 ${AIRPORT_FARE}, 오타루 왕복 ¥1,600, 아사히카와행 특급 지정석 ${ASAHIKAWA_OW}, 아사히카와–후라노 보통열차 ${FURANO_LOCAL}, 후라노 복귀는 여름 라벤더 익스프레스 ${FURANO_OW} 또는 겨울 아사히카와 경유 ${FURANO_WINTER}, 공항행 ${AIRPORT_FARE}로 여름 ${TOTAL_SUMMER}, 겨울 ${TOTAL_WINTER}입니다. 삿포로 시내 지하철은 1구간 ¥210이고 교통국 1일권은 평일 ${SUBWAY_DAY_PASS}, 주말·공휴일 ${DONICHIKA}로 3~4회부터 이득입니다. 이 금액에 없고 실제 예산을 정하는 것은 왕복 항공, 6박 숙박, 대중교통이 정말 나쁜 비에이와 요이치의 가이드 일정입니다. 비교할 가치가 있는 세 가지이며 모두 날짜별로 달라 이 페이지에 가격을 싣지 않았습니다.`,
   },
   {
     q: "이 일정을 거꾸로 하거나 신치토세에서 바깥으로 갈 수 있나요?",
@@ -648,19 +665,41 @@ const faqItems = [
     q: "홋카이도 겨울 여행 코스는 어떻게 다른가요?",
     a: `7일의 뼈대는 같고 4일의 내용이 달라집니다. 2일차는 2027년 2월 4~11일 삿포로 눈축제 행사장 또는 조잔케이 온천, 3일차는 해가 진 뒤의 오타루 운하와 2월 6~13일 눈빛 거리 축제, 5일차는 눈 덮인 비에이 언덕과 후라노 스키장입니다. 6일차는 라벤더 익스프레스가 없어 아사히카와 경유(${FURANO_WINTER})로 삿포로에 돌아온 뒤 스노 파크나 2027년 1월 30일~2월 23일 시코쓰호 얼음 축제를 넣습니다. 아사히야마 동물원 겨울 시간은 10:30–15:30(입장 마감 15:00)이고, 2월 삿포로 일 최고 평균은 ${FEB_MAX}입니다.`,
   },
-  faqBase[0],
+  {
+    q: "겨울 홋카이도 7일 여행에 렌터카가 필요한가요?",
+    a: `필요 없습니다. 이 경로의 숙소 이동은 모두 JR입니다. 삿포로–오타루 ${OTARU_FARE}, 삿포로–아사히카와는 전석 지정 라일락·카무이로 1시간 25분, 아사히카와–후라노 보통열차 ${FURANO_LOCAL}이고 삿포로 시내는 지하철로 충분합니다. 차가 있으면 편한 곳은 언덕과 청의 호수가 농지에 흩어진 비에이뿐이며 겨울 당일 투어로 해결됩니다. 홋카이도 겨울 도로는 눈과 빙판이고 12월 삿포로 일몰은 오후 4시 무렵이라 첫 방문이라면 운전하지 않아도 잃는 것이 적습니다. 니세코는 주오버스 스키 버스로 삿포로에서 편도 ¥6,000, 2026년 12월 12일~2027년 3월 21일 운행합니다.`,
+  },
   faqBase[2],
+  {
+    q: "2027 삿포로 눈축제는 언제이고 7일 일정에 어떻게 넣나요?",
+    a: `2027년 2월 4일(목)~11일(목, 공휴일)이며 실행위원회 공지 기준입니다(확인일 ${R04}). 행사장은 오도리 공원 니시 1~11초메, 쓰도무, 스스키노이고 모두 무료입니다. 1일차 저녁과 2일차를 축제에, 3일차 오타루를 2월 6~13일 눈빛 거리 축제에 맞추면 도시 일정에서 두 행사를 모두 봅니다. 날짜가 2026년 7월부터 공개되어 있어 삿포로 숙소가 가장 대안이 없는 예약이니 먼저 잡으세요.`,
+  },
+  faqBase[0],
   faqBase[4],
-  faqBase[1],
   faqBase[3],
   ...faqBase.slice(5),
 ];
 
 // Queries 홋카이도 7일 일정 / 홋카이도 겨울 여행 코스 (Nov 17 C01). One string for <title>, og and headline.
 // Nov 27 C02: 7.1위·CTR 0% — the query word order 홋카이도 7일 여행 코스 + 겨울 leads the title.
-const TITLE = "홋카이도 7일 여행 코스 2026 겨울: 삿포로·후라노 일정";
+/** R04: travel times between the cities, operator figures; first row is the answer. */
+const moveRows = [
+  { leg: "결론: 겨울 일주일 전부 JR", how: "쾌속 에어포트, 라일락·카무이, 후라노선 보통열차", time: "한 번에 최장 1시간 25분(후라노행 보통열차 별도)", fare: `합계 ${TOTAL_WINTER}` },
+  { leg: "신치토세 공항 → 삿포로", how: "JR 쾌속 에어포트(자유석, IC 카드 가능)", time: "33~43분, 9:00~16:00 시간당 6편", fare: AIRPORT_FARE },
+  { leg: "신치토세 공항 → 오타루", how: "JR 쾌속 에어포트 직통", time: "최단 73분", fare: "¥2,040" },
+  { leg: "삿포로 → 오타루", how: "JR 쾌속 에어포트·보통열차", time: "약 33~35분", fare: OTARU_FARE },
+  { leg: "삿포로 → 아사히카와", how: "특급 라일락·카무이(전석 지정)", time: "1시간 25분", fare: ASAHIKAWA_OW },
+  { leg: "아사히카와역 → 아사히야마 동물원", how: "노선버스(JR 패스 미포함)", time: "40분", fare: "버스 요금, 차내 지불" },
+  { leg: "아사히카와 → 비에이·후라노", how: "JR 보통열차(IC 카드 불가)", time: "후라노–비에이 40분, 시간표 확인", fare: `¥680 / ${FURANO_LOCAL}` },
+  { leg: "삿포로 → 후라노(여름)", how: "후라노 라벤더 익스프레스(여름 한정)", time: "2시간", fare: FURANO_OW },
+  { leg: "삿포로 ↔ 후라노(겨울)", how: "아사히카와 경유, 라일락·카무이 + 보통열차", time: "편도 오전 한나절", fare: `${FURANO_WINTER}(왕복 ${FURANO_WINTER_RT})` },
+  { leg: "삿포로 → 니세코(히라후)", how: "주오버스 스키 버스, 예약 필수", time: "7:50 → 10:56(약 3시간)", fare: "¥6,000(왕복 ¥10,000)" },
+  { leg: "삿포로 → 노보리베쓰", how: "특급 스즈란", time: "1시간 20분", fare: "¥4,890" },
+];
+
+const TITLE = "홋카이도 7일 여행 코스 2026 겨울: 삿포로·아사히야마";
 const DESC =
-  "홋카이도 7일 여행 코스(겨울): 삿포로 4박·후라노 2박, 철도 ¥17,700. 7일 패스 대신 4일 패스 ¥11,000. 투어는 클룩.";
+  "홋카이도 7일 여행 코스(겨울): 삿포로 4박·후라노 2박, 오타루·아사히야마, 이동표, 철도 ¥17,640. 눈축제 2월 4~11일.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -690,7 +729,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 업데이트 {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-홋카이도 7일 여행 코스 2026 겨울: <br />삿포로·후라노 일정과 패스 계산
+홋카이도 7일 여행 코스 2026 겨울: <br />삿포로·오타루·아사히야마·후라노
 </h1>
           <p className={styles.heroSubtitle}>
 두 곳을 거점으로 6박, 일자별 일정표로 정리했습니다. JR 홋카이도 요금으로 계산한 철도 패스, 2월과 7월 버전 비교까지.
@@ -709,7 +748,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
                 <Disclosure />
 
         <p className={styles.bodyText}>
-<strong>홋카이도 7일 일정</strong>은 삿포로 4박과 후라노 2박, 숙박 거점 2곳으로 삿포로 → 오타루 → 아사히카와 → 비에이·후라노 → 삿포로를 도는 코스입니다. <strong>홋카이도 겨울 여행 코스</strong>의 철도 요금은 1인 <strong>{TOTAL_WINTER}</strong>로 7일권 홋카이도 레일 패스 {PASS_7}보다 싸므로, 3~6일차에 4일권 삿포로–후라노 에어리어 패스 {AREA_FURANO}만 사면 됩니다(JR 홋카이도 공식 요금, {RECHECKED_ISO} 확인). 2027년 2월 4~11일 삿포로 눈축제 기간에 여행한다면 숙소와 비에이·요이치 당일 투어부터 예약하세요.
+<strong>홋카이도 7일 일정</strong>은 삿포로 4박과 후라노 2박, 숙박 거점 2곳으로 삿포로 → 오타루 → 아사히카와 → 비에이·후라노 → 삿포로를 도는 코스입니다. <strong>홋카이도 겨울 여행 코스</strong>의 철도 요금은 1인 <strong>{TOTAL_WINTER}</strong>로 7일권 홋카이도 레일 패스 {PASS_7}보다 싸므로, 3~6일차에 4일권 삿포로–후라노 에어리어 패스 {AREA_FURANO}만 사면 됩니다(JR 홋카이도 공식 요금, {RECHECKED_ISO} 확인). 겨울에는 세 가지가 다릅니다. 라벤더 익스프레스가 운행하지 않아 6일차는 아사히카와 경유({FURANO_WINTER})로 돌아오고, 아사히야마 동물원은 15:30에 닫으며, <strong>삿포로 눈축제는 2027년 2월 4~11일</strong>(<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>), 오타루 눈빛 거리 축제는 2월 6~13일입니다. 후라노 없이 5일이라면 <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">홋카이도 5일 겨울 일정(영어)</Link>, 호텔 한 곳에서 3일이라면 <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">삿포로 3일 일정(영어)</Link>을 보세요.
 </p>
 
         <WinterBookingTop
@@ -787,7 +826,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
               </div>
             </div>
                         <p className={styles.verdictText}>
-이 <strong>홋카이도 7일 여행</strong>은 <strong>숙박 거점 2곳, 6박</strong>으로 <strong>삿포로 4박</strong>, <strong>후라노 2박</strong>이며 <strong>삿포로에서 출발해 오타루 → 아사히카와 → 비에이와 후라노를 거쳐 삿포로로 돌아오는</strong> 일정입니다. 거리가 짧아 전부 열차로 갈 수 있습니다. JR 홋카이도 수치로 신치토세–삿포로 <strong>{AIRPORT_FARE}</strong>, <strong>36~43분</strong>, 삿포로–오타루 <strong>{OTARU_FARE}</strong>, <strong>약 33분</strong>, 삿포로–아사히카와는 지정석 라일락이나 카무이로 <strong>1시간 25분</strong>, 후라노–삿포로는 여름 라벤더 익스프레스로 <strong>2시간</strong>, 겨울에는 보통열차와 라일락이나 카무이입니다. 합치면 일주일 철도 요금이 1인 <strong>¥18,000 미만</strong>이므로 <strong>7일권 홋카이도 레일 패스 {PASS_7}은 이 경로에서 이득이 아니고</strong>, 4일권 <strong>삿포로–후라노 에어리어 패스 {AREA_FURANO}</strong>가 이득입니다. 대중교통만으로 다니기 가장 어려운 날은 <strong>비에이</strong> 일정이며, <strong>2월</strong>과 <strong>7월</strong>이 완전히 다른 여행이 되는 하루는 <strong>후라노</strong>입니다. 요금과 패스 가격 확인일 {OWN}.
+이 <strong>홋카이도 7일 여행</strong>은 <strong>숙박 거점 2곳, 6박</strong>으로 <strong>삿포로 4박</strong>, <strong>후라노 2박</strong>이며 <strong>삿포로에서 출발해 오타루 → 아사히카와 → 비에이와 후라노를 거쳐 삿포로로 돌아오는</strong> 일정입니다. 거리가 짧아 전부 열차로 갈 수 있습니다. JR 홋카이도 수치로 신치토세–삿포로 <strong>{AIRPORT_FARE}</strong>, <strong>36~43분</strong>, 삿포로–오타루 <strong>{OTARU_FARE}</strong>, <strong>약 33분</strong>, 삿포로–아사히카와는 지정석 라일락이나 카무이로 <strong>1시간 25분</strong>, 후라노–삿포로는 여름 라벤더 익스프레스로 <strong>2시간</strong>, 겨울에는 보통열차와 라일락이나 카무이입니다. 합치면 일주일 철도 요금이 1인 <strong>¥18,000 미만</strong>이므로 <strong>7일권 홋카이도 레일 패스 {PASS_7}은 이 경로에서 이득이 아니고</strong>, 4일권 <strong>삿포로–후라노 에어리어 패스 {AREA_FURANO}</strong>가 이득입니다. 대중교통만으로 다니기 가장 어려운 날은 <strong>비에이</strong> 일정이며, <strong>2월</strong>과 <strong>7월</strong>이 완전히 다른 여행이 되는 하루는 <strong>후라노</strong>입니다. 요금과 패스 가격 확인일 {R04}.
 </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -808,6 +847,75 @@ JR 홋카이도 패스 보기 →
         />
 
         <EsimCtaTop />
+
+        {/* R04 (2 Dec 2026): travel times between the cities, answer row first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>도시 간 이동</span>
+          <h2 className={styles.sectionTitle}>삿포로·오타루·아사히카와·후라노 사이 이동 시간은?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+<strong>이 일정에서 한 번에 타는 열차는 최장 1시간 25분</strong>이고 겨울 전체 JR 요금은 {TOTAL_WINTER}입니다. 삿포로–오타루 약 33분 {OTARU_FARE}, 삿포로–아사히카와 1시간 25분 {ASAHIKAWA_OW}. 니세코만 열차보다 버스가 편합니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["구간","수단","소요 시간","성인 편도 요금"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {moveRows.map((row) => (
+                    <tr key={row.leg}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.leg}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.how}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+최종 확인: 2026-12-02 — 요금은 <a href={R04_FARE_URL} target="_blank" rel="noopener noreferrer">JR 홋카이도 요금표</a>, 아사히카와 경유 왕복은 <a href={R04_PASS_URL} target="_blank" rel="noopener noreferrer">JR 홋카이도 패스 페이지</a>, 공항 시간은 <a href={R04_AIRPORT_URL} target="_blank" rel="noopener noreferrer">JR 홋카이도 공항 페이지</a>, 아사히카와·동물원 버스·노보리베쓰 시간은 <a href={R04_MODEL_URL} target="_blank" rel="noopener noreferrer">JR 홋카이도 겨울 모델 코스</a>, 니세코 스키 버스는 <a href={R04_NISEKO_URL} target="_blank" rel="noopener noreferrer">niseko.ne.jp</a>. JR 홋카이도 영어 페이지에 삿포로–굿찬 요금과 아사히카와–후라노 소요 시간이 없어 싣지 않았습니다.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+<strong>홋카이도 레일 패스가 이득인가요?</strong> 이 7일 경로에서는 아닙니다. 7일권 {PASS_7}에 실제 요금은 {TOTAL_WINTER}입니다. 전체 계산은 아래 패스 표와 <Link href="/guides/transport/hokkaido-rail-pass" hrefLang="en">홋카이도 레일 패스 가이드(영어)</Link>에 있습니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(sapporoFuranoAreaPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+삿포로–후라노 에어리어 패스 →
+</KlookLink>
+            <KlookLink href={klookFor(newChitoseAirportTransfers.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+신치토세 공항 이동 →
+</KlookLink>
+            <KlookLink href={klookFor(nisekoResortShuttleBus.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+니세코 리조트 셔틀 →
+</KlookLink>
+          </div>
+        </section>
+
+        {/* R04: the winter car question. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>차 또는 열차</span>
+          <h2 className={styles.sectionTitle}>겨울 홋카이도 7일 여행에 렌터카가 필요한가요?</h2>
+          <p className={styles.bodyText}>
+<strong>필요 없습니다. 이 경로는 모든 구간을 JR이나 예약 버스로 갈 수 있습니다.</strong> 차가 있으면 편한 날은 5일차 비에이뿐인데, 언덕과 청의 호수가 농지에 흩어져 있고 버스가 드물어 삿포로나 후라노 출발 겨울 당일 투어로 해결하면 됩니다. 1~2월 운전은 눈, 빙판, 오후 4시 무렵의 어둠을 감수해야 하므로 첫 겨울 여행이라면 열차와 당일 투어 한두 개가 안전합니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(furanoBieiWinterIlluminationTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+후라노와 비에이 겨울 일정 →
+</KlookLink>
+            <KlookLink href={klookFor(asahiyamaBieiHighlightsTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+아사히야마 동물원과 비에이 일정 →
+</KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+클룩 eSIM 보기 →
+</KlookLink>
+          </div>
+        </section>
 
                 <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>
@@ -880,6 +988,23 @@ JR 홋카이도 패스 보기 →
 </p>
         </section>
 
+        {/* R04: fitting the February 2027 dates into the week. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>삿포로 눈축제 2027</span>
+          <h2 className={styles.sectionTitle}>2027 삿포로 눈축제는 언제이고, 7일 중 며칠에 넣나요?</h2>
+          <p className={styles.bodyText}>
+<strong>2027년 2월 4일(목)~11일(목, 공휴일)</strong>, 오도리 공원 니시 1~11초메, 쓰도무, 스스키노에서 열리며 모두 무료입니다(<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>, 최종 확인: 2026-12-02). 2월 4~9일 사이에 도착하면 1·2일차가 축제 기간에 들어가고, 3일차 오타루가 눈빛 거리 축제(2027년 2월 6~13일)와 겹치며, 4일차에 내륙으로 갑니다. 축제 저녁 투어는 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>, 그 밖의 겨울 당일 투어는 <Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en">홋카이도 겨울 투어(영어)</Link>에 있습니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+삿포로 호텔 보기 →
+</KlookLink>
+            <KlookLink href={klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+시코쓰호 얼음 축제 →
+</KlookLink>
+          </div>
+        </section>
+
         {/* Same-day bookings for the winter version (Nov 16 Act). */}
         <WinterSkiSameDayCards page="hokkaido7" />
 
@@ -891,7 +1016,7 @@ JR 홋카이도 패스 보기 →
 7일 여행에 홋카이도 레일 패스가 이득인가요?
 </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-<strong>이 경로에서는 아니고, 4일 에어리어 패스가 이득입니다.</strong> 이 페이지에서 가장 유용한 숫자이므로 결론만이 아니라 계산 전체를 보여 드립니다. 아래 요금은 모두 JR 홋카이도 공식이며 확인일은 {OWN} 또는 {SEASON}입니다. 특급 두 구간의 요금은 운영사가 모델 코스 페이지에 공개한 왕복 요금을 절반으로 나눈 금액입니다.
+<strong>이 경로에서는 아니고, 4일 에어리어 패스가 이득입니다.</strong> 이 페이지에서 가장 유용한 숫자이므로 결론만이 아니라 계산 전체를 보여 드립니다. 아래 요금은 모두 JR 홋카이도 공식이며 확인일은 {R04}(JR 홋카이도 요금표와 패스 페이지)입니다.
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -916,10 +1041,10 @@ JR 홋카이도 패스 보기 →
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-<strong>최종 확인: {RECHECKED_ISO}</strong> — <a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html" target="_blank" rel="noopener">JR 홋카이도 요금표</a>: 신치토세–삿포로 {AIRPORT_FARE}, 삿포로–오타루 {OTARU_FARE}, 삿포로–아사히카와 특급 지정석 {ASAHIKAWA_OW}, 아사히카와–후라노 보통열차 {FURANO_LOCAL}. <a href="https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html" target="_blank" rel="noopener">JR 홋카이도 패스 페이지</a>: 레일 패스 사전 구매 5일 {PASS_5}·7일 {PASS_7}·10일 {PASS_10}, 삿포로–후라노 에어리어 패스 {AREA_FURANO}, 삿포로–노보리베쓰 에어리어 패스 {AREA_NOBORIBETSU}. 여름 라벤더 익스프레스 구간은 {OWN} 확인 수치입니다.
+<strong>최종 확인: {RECHECKED_ISO}</strong> — <a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html" target="_blank" rel="noopener">JR 홋카이도 요금표</a>: 신치토세–삿포로 {AIRPORT_FARE}, 삿포로–오타루 {OTARU_FARE}, 삿포로–아사히카와 특급 지정석 {ASAHIKAWA_OW}, 아사히카와–후라노 보통열차 {FURANO_LOCAL}. <a href="https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html" target="_blank" rel="noopener">JR 홋카이도 패스 페이지</a>: 레일 패스 사전 구매 5일 {PASS_5}·7일 {PASS_7}·10일 {PASS_10}, 삿포로–후라노 에어리어 패스 {AREA_FURANO}, 삿포로–노보리베쓰 에어리어 패스 {AREA_NOBORIBETSU}. 여름 라벤더 익스프레스와 아사히카와 경유 겨울 왕복도 같은 날 확인했습니다.
 </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-<strong>그렇다면 어떤 패스가 맞을까요?</strong> <strong>홋카이도 레일 패스</strong>는 사전 구매 기준 연속 5일 {PASS_5}, 7일 <strong>{PASS_7}</strong>, 10일 {PASS_10}이고 역 구매는 ¥1,000 더 비싸며 어린이는 절반, 플렉시블권은 없습니다. ¥18,000 미만의 요금과 비교하면 7일권은 약 ¥10,000 손해입니다. 연속 4일 <strong>{AREA_FURANO}</strong>의 <strong>삿포로–후라노 에어리어 패스</strong>가 이득입니다. 아사히카와와 후라노 특급 구간만 ¥11,720이고 신치토세, 삿포로, 오타루, 비에이도 포함되어 3~6일차에 쓰면 오타루 왕복까지 더해 본전을 넘습니다(도마무는 포함되지 않습니다). <strong>삿포로–노보리베쓰 에어리어 패스</strong> {AREA_NOBORIBETSU}는 내륙 대신 남쪽 경로용으로 신치토세, 삿포로, 오타루, 노보리베쓰를 포함하고 도야는 포함하지 않습니다. 2026년 10월 1일 개정 후 7일 ¥53,000, 14일 ¥84,000, 21일 ¥105,000인 전국 <strong>JR 패스</strong>는 홋카이도만 도는 여행에 맞지 않습니다. 언제 맞는지는 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR 패스 가이드(영어)</Link>를 보세요.
+<strong>그렇다면 어떤 패스가 맞을까요?</strong> <strong>홋카이도 레일 패스</strong>는 사전 구매 기준 연속 5일 {PASS_5}, 7일 <strong>{PASS_7}</strong>, 10일 {PASS_10}이고 역 구매는 ¥1,000 더 비싸며 어린이는 절반, 플렉시블권은 없습니다. ¥18,000 미만의 요금과 비교하면 7일권은 약 ¥10,000 손해입니다. 연속 4일 <strong>{AREA_FURANO}</strong>의 <strong>삿포로–후라노 에어리어 패스</strong>가 이득입니다. 4일차와 6일차만 겨울 {INLAND_WINTER}(여름 {INLAND_SUMMER})이고 신치토세, 삿포로, 오타루, 비에이도 포함되어 3~6일차에 쓰면 오타루 왕복까지 더해 본전을 넘습니다(도마무는 포함되지 않습니다). <strong>삿포로–노보리베쓰 에어리어 패스</strong> {AREA_NOBORIBETSU}는 내륙 대신 남쪽 경로용으로 신치토세, 삿포로, 오타루, 노보리베쓰를 포함하고 도야는 포함하지 않습니다. 2026년 10월 1일 개정 후 7일 ¥53,000, 14일 ¥84,000, 21일 ¥105,000인 전국 <strong>JR 패스</strong>는 홋카이도만 도는 여행에 맞지 않습니다. 언제 맞는지는 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR 패스 가이드(영어)</Link>를 보세요.
 </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(jrHokkaidoRailPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

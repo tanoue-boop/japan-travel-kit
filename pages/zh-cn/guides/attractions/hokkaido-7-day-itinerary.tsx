@@ -70,14 +70,26 @@ const JMA_CHECKED = dateLabel("2026-10-28", LOCALE);
 
 const AIRPORT_FARE = "¥1,230";
 const OTARU_FARE = "¥800";
-const ASAHIKAWA_RT = "¥10,880";
+// Re-read 2 Dec 2026 (R04) on JR Hokkaido's price list and pass page: the summer Lavender Express is
+// ¥5,440 on the price list (not half the model page's ¥12,560), and the winter return via Asahikawa is
+// half JR Hokkaido's own ¥13,520 Sapporo–Furano return.
+const R04_ISO = "2026-12-02";
+const R04 = dateLabel(R04_ISO, LOCALE);
 const ASAHIKAWA_OW = "¥5,440";
-const FURANO_RT = "¥12,560";
-const FURANO_OW = "¥6,280";
+const FURANO_OW = "¥5,440";
 const FURANO_LOCAL = "¥1,380";
-const FURANO_WINTER = "¥6,820";
-const TOTAL_SUMMER = "¥17,160";
-const TOTAL_WINTER = "¥17,700";
+const FURANO_WINTER = "¥6,760";
+const FURANO_WINTER_RT = "¥13,520";
+const TOTAL_SUMMER = "¥16,320";
+const TOTAL_WINTER = "¥17,640";
+const INLAND_WINTER = "¥13,580";
+const INLAND_SUMMER = "¥12,260";
+const R04_SNOWFES_URL = "https://www.snowfes.com/news/948.html";
+const R04_FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html";
+const R04_PASS_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html";
+const R04_AIRPORT_URL = "https://www.jrhokkaido.co.jp/global/english/travel/airport.html";
+const R04_MODEL_URL = "https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html";
+const R04_NISEKO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const PASS_7 = "¥28,000";
 const PASS_5 = "¥22,000";
 const PASS_10 = "¥37,000";
@@ -175,6 +187,11 @@ const seasonRows = [
 
 const passRows = [
   {
+    leg: "结论：冬季版 7 天铁路合计",
+    fare: TOTAL_WINTER,
+    note: `比 7 日北海道周游券 ${PASS_7} 少 ¥10,360。第 3 到第 6 天改用 4 日札幌–富良野区域周游券 ${AREA_FURANO}：这四天冬季票价合计 ¥15,180。`,
+  },
+  {
     leg: "新千岁机场 → 札幌（第 1 天）",
     fare: AIRPORT_FARE,
     note: "快速 Airport，根据列车类型，车程 36 到 43 分钟。不用预订；uシート指定席需加 ¥1,000。",
@@ -187,7 +204,7 @@ const passRows = [
   {
     leg: "札幌 → 旭川，特急指定席（第 4 天）",
     fare: ASAHIKAWA_OW,
-    note: `按 JR 北海道 Lilac／Kamui 往返票 ${ASAHIKAWA_RT} 除以二计算，1 小时 25 分钟。`,
+    note: "JR 北海道票价表，特急 Lilac／Kamui 全车指定席，1 小时 25 分钟。",
   },
   {
     leg: "旭川 → 美瑛 → 富良野，普通列车（第 4 天）",
@@ -197,12 +214,12 @@ const passRows = [
   {
     leg: "富良野 → 札幌，富良野薰衣草特快指定席（第 6 天，夏季）",
     fare: FURANO_OW,
-    note: `按 JR 北海道往返票 ${FURANO_RT} 除以二计算。两小时直达，只在 JR 北海道公布的 6 到 9 月日期运行；2027 年日期待公布。`,
+    note: `JR 北海道票价表（标注“仅夏季”）。两小时直达，只在 JR 北海道公布的 6 到 9 月日期运行；2027 年日期待公布。`,
   },
   {
     leg: "富良野 → 旭川 → 札幌，普通列车再换乘 Lilac 或 Kamui（第 6 天，冬季）",
     fare: FURANO_WINTER,
-    note: `${FURANO_LOCAL} 加 ${ASAHIKAWA_OW}。这是 JR 北海道在薰衣草特快不运行时建议的路线。请预留整个上午，并查好普通列车的衔接时刻。`,
+    note: `JR 北海道周游券页面公布的经旭川札幌–富良野往返 ${FURANO_WINTER_RT} 的一半。这是 JR 北海道在薰衣草特快不运行时建议的路线。请预留整个上午，并查好普通列车的衔接时刻。`,
   },
   {
     leg: "札幌 → 新千岁机场（第 7 天）",
@@ -316,6 +333,8 @@ const days: Day[] = [
       { label: "含巴士定山溪温泉一日 →", url: klookFor(jozankeiHotSpringBusTrip.url, LOCALE) },
       { label: "电视塔加藻岩山套票 →", url: klookFor(sapporoTvTowerMoiwaSetTicket.url, LOCALE) },
       { label: "查看札幌酒店 →", url: klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE) },
+      { label: "札幌雪上乐园半日 →", url: klookFor(sapporoSnowParkHalfDayTour.url, LOCALE) },
+      { label: "查看 Klook eSIM →", url: klookFor(klookEsim.url, LOCALE) },
     ],
   },
   {
@@ -364,6 +383,7 @@ const days: Day[] = [
       { label: "神威岬加余市巴士一日 →", url: klookFor(otaruShakotanYoichiCoachTour.url, LOCALE) },
       { label: "运河游船加手作 →", url: klookFor(otaruCanalCruiseSealCarving.url, LOCALE) },
       { label: "小樽与雪上乐园一日 →", url: klookFor(otaruSnowParkDayTour.url, LOCALE) },
+      { label: "札幌–富良野区域周游券 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -377,7 +397,7 @@ const days: Day[] = [
         time: "一早",
         place: "札幌 → 旭川",
         allow: "1 小时 25 分钟",
-        getting: `特急 Lilac 或 Kamui，全车指定席，按 JR 北海道往返票单程 ${ASAHIKAWA_OW}`,
+        getting: `特急 Lilac 或 Kamui，全车指定席，按 JR 北海道票价表单程 ${ASAHIKAWA_OW}`,
         booking: "要，都是全车指定席列车",
       },
       {
@@ -461,6 +481,7 @@ const days: Day[] = [
       { label: "富良野、青池与四季彩之丘 →", url: klookFor(furanoBieiBluePondDayTour.url, LOCALE) },
       { label: "富良野与美瑛跟团巴士（夏季）→", url: klookFor(sapporoFuranoBieiLavenderBusTour.url, LOCALE) },
       { label: "查看富良野酒店 →", url: klookFor(hokkaidoSevenDayStayAreas[2].url, LOCALE) },
+      { label: "札幌–富良野区域周游券 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -474,7 +495,7 @@ const days: Day[] = [
         time: "上午",
         place: "富良野 → 札幌：夏季薰衣草特快，冬季普通列车再换乘 Lilac 或 Kamui",
         allow: "2 小时",
-        getting: `夏季：特急指定席，按 JR 北海道往返票单程 ${FURANO_OW}。冬季：经旭川 ${FURANO_WINTER}`,
+        getting: `夏季：特急指定席，按 JR 北海道票价表单程 ${FURANO_OW}。冬季：经旭川 ${FURANO_WINTER}`,
         booking: "要",
       },
       {
@@ -509,6 +530,7 @@ const days: Day[] = [
       { label: "支笏湖冰涛节 →", url: klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE) },
       { label: "札幌雪上乐园半日 →", url: klookFor(sapporoSnowParkHalfDayTour.url, LOCALE) },
       { label: "登别、洞爷湖与二世谷一日 →", url: klookFor(noboribetsuToyaNisekoDayTour.url, LOCALE) },
+      { label: "札幌–富良野区域周游券 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -586,7 +608,7 @@ const hokkaidoSameTrip: KlookTripPrepItem[] = [
   },
 ];
 
-const faqItems = [
+const faqBase = [
   {
     q: "北海道 7 天够吗？",
     a: `足以玩遍半个北海道。7 天 6 晚可以不赶地走完札幌、小樽、旭川、美瑛和富良野，也就是本页的路线：札幌四晚、富良野两晚。7 天玩不完整个岛。北海道大约和奥地利一样大，东部的知床、钏路、阿寒湖在旭川之外还要四五小时，南部的函馆又是另一个方向。七天行程想再加其中之一，最后整周都会花在火车上。规划原则是每两到三晚换一个住宿地点：两个据点能好好看西部，三个会很赶，四个就是交通行程而不是度假了。`,
@@ -597,7 +619,7 @@ const faqItems = [
   },
   {
     q: "7 天值得买北海道周游券吗？",
-    a: `这条路线不适合购买 7 日周游券，4 日区域周游券更划算，计算如下。JR 北海道官方价（核查日期：${OWN}）：北海道周游券连续 5 天 ${PASS_5}、7 天 ${PASS_7}、10 天 ${PASS_10}（到达前购买），车站购买贵 ¥1,000，没有非连续使用的版本。看路段：机场单程 ${AIRPORT_FARE}。小樽往返 ¥1,600。札幌到旭川指定席单程 ${ASAHIKAWA_OW}，按往返 ${ASAHIKAWA_RT} 除以二计算。旭川到富良野普通列车 ${FURANO_LOCAL}。富良野回札幌夏季薰衣草特快 ${FURANO_OW}，按往返 ${FURANO_RT} 除以二计算；冬季坐普通列车再换乘 Lilac 或 Kamui ${FURANO_WINTER}。合计夏季 ${TOTAL_SUMMER}、冬季 ${TOTAL_WINTER}，都低于 ¥18,000。和 ${PASS_7} 相比，7 日券亏约 ¥10,000。划算的是 4 日札幌–富良野区域周游券 ${AREA_FURANO}：仅旭川和富良野的特急路段就要 ¥11,720，还覆盖新千岁、札幌、小樽和美瑛，用在第 3 到第 6 天，再加上小樽往返，就能收回周游券成本。札幌–登别区域周游券 ${AREA_NOBORIBETSU} 是往南而不是往内陆路线的版本。2026 年 10 月 1 日涨价后 7 日 ¥53,000 的全国版 JR Pass，只玩北海道完全不适用。`,
+    a: `这条路线不适合购买 7 日周游券，4 日区域周游券更划算，计算如下。JR 北海道官方价（核查日期：${R04}）：北海道周游券连续 5 天 ${PASS_5}、7 天 ${PASS_7}、10 天 ${PASS_10}（到达前购买），车站购买贵 ¥1,000，没有非连续使用的版本。看路段：机场单程 ${AIRPORT_FARE}。小樽往返 ¥1,600。札幌到旭川指定席单程 ${ASAHIKAWA_OW}。旭川到富良野普通列车 ${FURANO_LOCAL}。富良野回札幌夏季薰衣草特快 ${FURANO_OW}；冬季坐普通列车再换乘 Lilac 或 Kamui ${FURANO_WINTER}（JR 北海道公布的经旭川往返 ${FURANO_WINTER_RT} 的一半）。合计夏季 ${TOTAL_SUMMER}、冬季 ${TOTAL_WINTER}，都低于 ¥18,000。和 ${PASS_7} 相比，7 日券亏约 ¥10,000。划算的是 4 日札幌–富良野区域周游券 ${AREA_FURANO}：仅第 4 天和第 6 天冬季就要 ${INLAND_WINTER}（夏季 ${INLAND_SUMMER}），还覆盖新千岁、札幌、小樽和美瑛，用在第 3 到第 6 天，再加上小樽往返，就能收回周游券成本。札幌–登别区域周游券 ${AREA_NOBORIBETSU} 是往南而不是往内陆路线的版本。2026 年 10 月 1 日涨价后 7 日 ¥53,000 的全国版 JR Pass，只玩北海道完全不适用。`,
   },
   {
     q: "北海道住哪里好？",
@@ -617,7 +639,7 @@ const faqItems = [
   },
   {
     q: "北海道 7 天交通费要多少？",
-    a: `上述路线的铁路票价每人低于 ¥18,000，多数人对这笔交通费不是高估就是低估。按 JR 北海道数字分项（核查日期：${OWN}）：新千岁进札幌 ${AIRPORT_FARE}、小樽往返 ¥1,600、往旭川特急指定席 ${ASAHIKAWA_OW}、旭川到富良野普通列车 ${FURANO_LOCAL}、回程夏季薰衣草特快 ${FURANO_OW} 或冬季经旭川 ${FURANO_WINTER}、回机场 ${AIRPORT_FARE}，合计夏季 ${TOTAL_SUMMER}、冬季 ${TOTAL_WINTER}。札幌市内地铁单区 ¥210，交通局一日券平日 ${SUBWAY_DAY_PASS}、周末和节假日 ${DONICHIKA}，坐三四次就比单程票划算。这个数字不包含、但真正决定预算的是：往返机票、六晚住宿，以及公共交通确实不便的美瑛和余市导览行程。这三项费用最值得比较，而且都按日期而定，所以本页都不标价。`,
+    a: `上述路线的铁路票价每人低于 ¥18,000，多数人对这笔交通费不是高估就是低估。按 JR 北海道数字分项（核查日期：${R04}）：新千岁进札幌 ${AIRPORT_FARE}、小樽往返 ¥1,600、往旭川特急指定席 ${ASAHIKAWA_OW}、旭川到富良野普通列车 ${FURANO_LOCAL}、回程夏季薰衣草特快 ${FURANO_OW} 或冬季经旭川 ${FURANO_WINTER}、回机场 ${AIRPORT_FARE}，合计夏季 ${TOTAL_SUMMER}、冬季 ${TOTAL_WINTER}。札幌市内地铁单区 ¥210，交通局一日券平日 ${SUBWAY_DAY_PASS}、周末和节假日 ${DONICHIKA}，坐三四次就比单程票划算。这个数字不包含、但真正决定预算的是：往返机票、六晚住宿，以及公共交通确实不便的美瑛和余市导览行程。这三项费用最值得比较，而且都按日期而定，所以本页都不标价。`,
   },
   {
     q: "这份行程可以反过来走，或从新千岁往外走吗？",
@@ -629,9 +651,42 @@ const faqItems = [
   },
 ];
 
-const TITLE = "北海道7日游（2027）：每日路线与周游券算法";
+// R04 (2 Dec 2026): first five go to FAQPage (winter route, car, pass, Snow Festival 2027, 7 days enough).
+const faqItems = [
+  {
+    q: "北海道7日游冬季怎么安排？",
+    a: `两个住宿地点、六晚：札幌四晚、富良野两晚。第 1 天新千岁到札幌（${AIRPORT_FARE}，33–43 分钟），第 2 天札幌和雪祭或定山溪，第 3 天小樽（${OTARU_FARE}，约 33 分钟），第 4 天到旭川看旭山动物园（1 小时 25 分钟，${ASAHIKAWA_OW}）再坐普通列车去富良野，第 5 天雪中的美瑛和富良野，第 6 天经旭川回札幌（${FURANO_WINTER}），玩雪上乐园或支笏湖冰涛节，第 7 天离开。按 JR 北海道官方票价（核查日期：${R04}），冬季铁路合计每人 ${TOTAL_WINTER}。冬季薰衣草特快停运，旭山动物园 15:30 闭园（15:00 停止入园），12 月 30 日到 1 月 1 日休园。`,
+  },
+  {
+    q: "冬天去北海道 7 天需要自驾吗？",
+    a: `不需要。这条路线每次换住宿都坐 JR：札幌到小樽 ${OTARU_FARE}，札幌到旭川坐全车指定席的 Lilac 或 Kamui 1 小时 25 分钟，旭川到富良野普通列车 ${FURANO_LOCAL}，札幌市内坐地铁。唯一有车会方便的是美瑛，山丘和青池散布在农田中、巴士少，参加冬季一日游就能解决。北海道冬季道路有积雪和结冰，12 月札幌下午 4 点左右日落，第一次来不自驾损失不大。去二世谷可坐中央巴士滑雪巴士，札幌出发单程 ¥6,000，2026 年 12 月 12 日到 2027 年 3 月 21 日运行。`,
+  },
+  faqBase[2],
+  {
+    q: "2027 札幌雪祭是什么时候？7 天行程怎么安排？",
+    a: `2027 年 2 月 4 日（周四）到 11 日（周四，节假日），以雪祭执行委员会公告为准（核查日期：${R04}），会场为大通公园西 1–11 丁目、Tsudome 和薄野，全部免费。把第 1 天晚上和第 2 天放在雪祭，第 3 天在 2 月 6–13 日去小樽看雪灯之路，城市部分就能同时赶上两个活动。先订札幌酒店：日期自 2026 年 7 月就已公布，这是整趟旅行最没有替代方案的部分。`,
+  },
+  ...[faqBase[0], ...faqBase.slice(3)],
+];
+
+/** R04: travel times between the cities, operator figures; first row is the answer. */
+const moveRows = [
+  { leg: "结论：冬季全程坐 JR", how: "快速 Airport、Lilac／Kamui、富良野线普通列车", time: "单趟最长 1 小时 25 分钟（另加去富良野的普通列车）", fare: `合计 ${TOTAL_WINTER}` },
+  { leg: "新千岁机场 → 札幌", how: "JR 快速 Airport（自由席，可刷 IC 卡）", time: "33–43 分钟；9:00–16:00 每小时 6 班", fare: AIRPORT_FARE },
+  { leg: "新千岁机场 → 小樽", how: "JR 快速 Airport 直达", time: "最快 73 分钟", fare: "¥2,040" },
+  { leg: "札幌 → 小樽", how: "JR 快速 Airport／普通列车", time: "约 33–35 分钟", fare: OTARU_FARE },
+  { leg: "札幌 → 旭川", how: "特急 Lilac／Kamui（全车指定席）", time: "1 小时 25 分钟", fare: ASAHIKAWA_OW },
+  { leg: "旭川站 → 旭山动物园", how: "路线巴士（JR 周游券不含）", time: "40 分钟", fare: "巴士车资，上车支付" },
+  { leg: "旭川 → 美瑛／富良野", how: "JR 普通列车（不能用 IC 卡）", time: "富良野–美瑛 40 分钟；请查时刻表", fare: `¥680／${FURANO_LOCAL}` },
+  { leg: "札幌 → 富良野（夏季）", how: "富良野薰衣草特快（仅夏季）", time: "2 小时", fare: FURANO_OW },
+  { leg: "札幌 ↔ 富良野（冬季）", how: "经旭川，Lilac／Kamui＋普通列车", time: "单程约一个上午", fare: `${FURANO_WINTER}（往返 ${FURANO_WINTER_RT}）` },
+  { leg: "札幌 → 二世谷（比罗夫）", how: "中央巴士滑雪巴士，需预约", time: "7:50 → 10:56（约 3 小时）", fare: "¥6,000（往返 ¥10,000）" },
+  { leg: "札幌 → 登别", how: "特急 Suzuran", time: "1 小时 20 分钟", fare: "¥4,890" },
+];
+
+const TITLE = "北海道7日游（2026–27冬季）：札幌、小樽、旭山动物园";
 const DESC =
-  "北海道7日游怎么排：每天一张表，走札幌、小樽、旭川、美瑛和富良野，并附两个住宿据点、航班信息与铁路周游券的完整算法说明。";
+  "北海道7日游冬季路线：札幌4晚、富良野2晚，含小樽和旭山动物园，附JR城市间车程表，冬季铁路票价合计¥17,640，雪祭2027年2月4–11日。";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -642,7 +697,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -660,7 +715,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 更新于 {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-北海道7日游（2027）： <br />每日路线安排与周游券算法
+北海道7日游（2026–27冬季）： <br />札幌、小樽、旭山动物园与富良野
 </h1>
           <p className={styles.heroSubtitle}>
 两个住宿地点、共住六晚，每天一张行程表，加上根据 JR 北海道票价计算的周游券费用，以及 2 月和 7 月版本对照。
@@ -677,6 +732,11 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 
       <div className={styles.content}>
                 <Disclosure />
+
+        {/* R04: the first body paragraph answers the query with the route and the winter changes. */}
+        <p className={styles.bodyText}>
+<strong>北海道7日游</strong>住<strong>札幌 4 晚、富良野 2 晚</strong>，路线是札幌 → 小樽 → 旭川（旭山动物园）→ 美瑛和富良野 → 札幌，全程坐 JR：冬季每人<strong>铁路票价 {TOTAL_WINTER}</strong>，所以 4 日札幌–富良野区域周游券（{AREA_FURANO}）比 7 日北海道周游券（{PASS_7}）划算。冬季有三点不同：薰衣草特快停运，第 6 天经旭川回札幌（{FURANO_WINTER}）；旭山动物园 15:30 闭园；<strong>札幌雪祭 2027 年 2 月 4–11 日</strong>（<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>，核查日期：{R04}），小樽雪灯之路 2 月 6–13 日。只玩 5 天不去富良野，见<Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">北海道 5 天冬季行程（英文）</Link>；同一家酒店住 3 天，见<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">札幌 3 天行程（英文）</Link>。
+        </p>
 
         <WinterBookingTop
           heading={"北海道7日游该订哪些一日游？"}
@@ -753,7 +813,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
               </div>
             </div>
                         <p className={styles.verdictText}>
-这份<strong>北海道7日游</strong>用<strong>两个住宿地点、共住六晚</strong>：<strong>札幌四晚</strong>、<strong>富良野两晚</strong>，路线是<strong>札幌 → 小樽 → 旭川 → 美瑛和富良野 → 札幌</strong>。各段距离短，全程都可坐火车，按 JR 北海道数字：新千岁到札幌 <strong>{AIRPORT_FARE}</strong>、<strong>36 到 43 分钟</strong>；札幌到小樽 <strong>{OTARU_FARE}</strong>、<strong>约 33 分钟</strong>；札幌到旭川坐指定席特急 Lilac 或 Kamui <strong>1 小时 25 分钟</strong>；富良野回札幌夏季坐薰衣草特快<strong>两小时</strong>，冬季坐普通列车，再换乘 Lilac 或 Kamui。加起来全程铁路交通费每人<strong>低于 ¥18,000</strong>，所以<strong>这条路线购买 {PASS_7} 的 7 日北海道周游券不划算</strong>，4 日<strong>札幌–富良野区域周游券 {AREA_FURANO}</strong> 才划算。唯一不方便靠公共交通游览的是<strong>美瑛</strong>；<strong>富良野</strong>在 <strong>2 月</strong>和 <strong>7 月</strong>是完全不同的景色。票价与周游券价格核查日期：{OWN}。
+这份<strong>北海道7日游</strong>用<strong>两个住宿地点、共住六晚</strong>：<strong>札幌四晚</strong>、<strong>富良野两晚</strong>，路线是<strong>札幌 → 小樽 → 旭川 → 美瑛和富良野 → 札幌</strong>。各段距离短，全程都可坐火车，按 JR 北海道数字：新千岁到札幌 <strong>{AIRPORT_FARE}</strong>、<strong>36 到 43 分钟</strong>；札幌到小樽 <strong>{OTARU_FARE}</strong>、<strong>约 33 分钟</strong>；札幌到旭川坐指定席特急 Lilac 或 Kamui <strong>1 小时 25 分钟</strong>；富良野回札幌夏季坐薰衣草特快<strong>两小时</strong>，冬季坐普通列车，再换乘 Lilac 或 Kamui。加起来全程铁路交通费每人<strong>低于 ¥18,000</strong>，所以<strong>这条路线购买 {PASS_7} 的 7 日北海道周游券不划算</strong>，4 日<strong>札幌–富良野区域周游券 {AREA_FURANO}</strong> 才划算。唯一不方便靠公共交通游览的是<strong>美瑛</strong>；<strong>富良野</strong>在 <strong>2 月</strong>和 <strong>7 月</strong>是完全不同的景色。票价与周游券价格核查日期：{R04}。
 </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -774,6 +834,75 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
         />
 
         <EsimCtaTop />
+
+        {/* R04 (2 Dec 2026): travel times between the cities, answer row first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>城市之间怎么走</span>
+          <h2 className={styles.sectionTitle}>札幌、小樽、旭川、富良野之间坐车要多久？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+<strong>这一周坐一趟车最长 1 小时 25 分钟</strong>，冬季全程 JR 票价 {TOTAL_WINTER}。札幌到小樽约 33 分钟、{OTARU_FARE}；札幌到旭川 1 小时 25 分钟、{ASAHIKAWA_OW}。只有去二世谷是巴士比火车方便。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["路段","方式","时间","成人单程票价"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {moveRows.map((row) => (
+                    <tr key={row.leg}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.leg}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.how}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+最后核查：2026-12-02 — 票价见 <a href={R04_FARE_URL} target="_blank" rel="noopener noreferrer">JR 北海道票价表</a>，经旭川往返票价见 <a href={R04_PASS_URL} target="_blank" rel="noopener noreferrer">JR 北海道周游券页面</a>，机场时间见 <a href={R04_AIRPORT_URL} target="_blank" rel="noopener noreferrer">JR 北海道机场页面</a>，旭川、动物园巴士和登别时间见 <a href={R04_MODEL_URL} target="_blank" rel="noopener noreferrer">JR 北海道冬季示例路线</a>，二世谷滑雪巴士见 <a href={R04_NISEKO_URL} target="_blank" rel="noopener noreferrer">niseko.ne.jp</a>。JR 北海道英文页面没有札幌–俱知安票价，也没有公布旭川–富良野所需时间，因此不写。
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+<strong>北海道周游券划算吗？</strong>这条 7 天路线不划算：7 日券 {PASS_7}，实际票价 {TOTAL_WINTER}。完整算法见下方周游券表和<Link href="/guides/transport/hokkaido-rail-pass" hrefLang="en">北海道周游券攻略（英文）</Link>。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(sapporoFuranoAreaPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+札幌–富良野区域周游券 →
+</KlookLink>
+            <KlookLink href={klookFor(newChitoseAirportTransfers.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+新千岁机场接送 →
+</KlookLink>
+            <KlookLink href={klookFor(nisekoResortShuttleBus.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+二世谷度假村巴士 →
+</KlookLink>
+          </div>
+        </section>
+
+        {/* R04: the winter car question. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>自驾还是坐火车</span>
+          <h2 className={styles.sectionTitle}>冬天在北海道玩 7 天需要自驾吗？</h2>
+          <p className={styles.bodyText}>
+<strong>不需要，这条路线每段都能坐 JR 或预约巴士。</strong>唯一有车会方便的是第 5 天的美瑛：山丘和青池散布在农田间，巴士班次少，参加札幌或富良野出发的冬季一日游即可。1、2 月自驾要面对积雪、结冰和下午 4 点左右天黑，第一次冬天来北海道，坐火车加一两个一日游更稳妥。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(furanoBieiWinterIlluminationTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+富良野与美瑛冬季一日游 →
+</KlookLink>
+            <KlookLink href={klookFor(asahiyamaBieiHighlightsTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+旭山动物园与美瑛一日游 →
+</KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+查看 Klook eSIM →
+</KlookLink>
+          </div>
+        </section>
 
                 <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>
@@ -846,6 +975,23 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 </p>
         </section>
 
+        {/* R04: fitting the February 2027 dates into the week. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>2027 札幌雪祭</span>
+          <h2 className={styles.sectionTitle}>2027 札幌雪祭是哪几天？7 天行程怎么排？</h2>
+          <p className={styles.bodyText}>
+<strong>2027 年 2 月 4 日（周四）到 11 日（周四，节假日）</strong>，会场为大通公园西 1–11 丁目、Tsudome 和薄野，全部免费（<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>，最后核查：2026-12-02）。2 月 4 到 9 日之间到达，第 1、2 天就在雪祭期间，第 3 天去小樽正好赶上雪灯之路（2027 年 2 月 6–13 日），第 4 天再进内陆。雪祭夜游见<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>，其他冬季一日游见<Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en">北海道冬季一日游（英文）</Link>。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+查看札幌酒店 →
+</KlookLink>
+            <KlookLink href={klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+支笏湖冰涛节 →
+</KlookLink>
+          </div>
+        </section>
+
         {/* Same-day bookings for the winter version (Nov 16 Act). */}
         <WinterSkiSameDayCards page="hokkaido7" />
 
@@ -857,7 +1003,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 7 天值得买北海道周游券吗？
 </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-<strong>这条路线不适合购买 7 日周游券，4 日区域周游券更划算。</strong>这是本页最有用的数字，所以列出完整算法，不只给结论。下列票价都是 JR 北海道官方数字，核查日期 {OWN} 或 {SEASON}，两段特急列车的单程票价按运营方示例路线页公布的往返票价除以二计算。
+<strong>这条路线不适合购买 7 日周游券，4 日区域周游券更划算。</strong>这是本页最有用的数字，所以列出完整算法，不只给结论。下列票价都是 JR 北海道官方数字，核查日期 {R04}（JR 北海道票价表和周游券页面）。
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -881,8 +1027,11 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+最后核查：2026-12-02 — <a href={R04_FARE_URL} target="_blank" rel="noopener noreferrer">JR 北海道票价表</a>和<a href={R04_PASS_URL} target="_blank" rel="noopener noreferrer">JR 北海道周游券页面</a>。
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-<strong>那该买哪一张？</strong><strong>北海道周游券</strong>到达前购买连续 5 天 {PASS_5}、7 天 <strong>{PASS_7}</strong>、10 天 {PASS_10}，车站购买贵 ¥1,000，儿童半价，没有非连续使用的版本，所以和低于 ¥18,000 的票价相比，7 日券亏约 ¥10,000。连续 4 天 <strong>{AREA_FURANO}</strong> 的<strong>札幌–富良野区域周游券</strong>才划算：仅旭川和富良野的特急路段就要 ¥11,720，还覆盖新千岁、札幌、小樽和美瑛，用在第 3 到第 6 天，再加上小樽往返，就能收回周游券成本（不含 Tomamu 地区）。<strong>札幌–登别区域周游券</strong> {AREA_NOBORIBETSU} 是往南路线的版本，覆盖新千岁、札幌、小樽和登别，不含洞爷。全国版 <strong>JR Pass</strong> 在 2026 年 10 月 1 日涨价后 7 天 ¥53,000、14 天 ¥84,000、21 天 ¥105,000，不适合只玩北海道；何时适合请看 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 攻略（英文）</Link>。
+<strong>那该买哪一张？</strong><strong>北海道周游券</strong>到达前购买连续 5 天 {PASS_5}、7 天 <strong>{PASS_7}</strong>、10 天 {PASS_10}，车站购买贵 ¥1,000，儿童半价，没有非连续使用的版本，所以和低于 ¥18,000 的票价相比，7 日券亏约 ¥10,000。连续 4 天 <strong>{AREA_FURANO}</strong> 的<strong>札幌–富良野区域周游券</strong>才划算：仅第 4 天和第 6 天冬季就要 {INLAND_WINTER}（夏季 {INLAND_SUMMER}），还覆盖新千岁、札幌、小樽和美瑛，用在第 3 到第 6 天，再加上小樽往返，就能收回周游券成本（不含 Tomamu 地区）。<strong>札幌–登别区域周游券</strong> {AREA_NOBORIBETSU} 是往南路线的版本，覆盖新千岁、札幌、小樽和登别，不含洞爷。全国版 <strong>JR Pass</strong> 在 2026 年 10 月 1 日涨价后 7 天 ¥53,000、14 天 ¥84,000、21 天 ¥105,000，不适合只玩北海道；何时适合请看 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 攻略（英文）</Link>。
 </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(jrHokkaidoRailPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

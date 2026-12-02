@@ -816,7 +816,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
               </div>
             </Link>
             {[
-              { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day" },
+              { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27: Sapporo, Asahiyama" },
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo" },
               { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours" },
               { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },

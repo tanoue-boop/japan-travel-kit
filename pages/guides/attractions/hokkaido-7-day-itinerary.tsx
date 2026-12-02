@@ -163,6 +163,41 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *   its indexed body describes Cape Kamui rather than Yoichi, and 164281 because its
  *   indexed dates stop at 15 Mar 2026.
  *
+ * Re-read on 2 December 2026 for the winter rank pass (task jtk-20261202-R04), node fetch:
+ *   jrhokkaido.co.jp/global/    Price list for major routes, adult one way: New Chitose–Sapporo
+ *     english/ticket/regular/    ¥1,230, New Chitose–Otaru ¥2,040, Sapporo–Otaru ¥800, Sapporo–
+ *                                Asahikawa ¥5,440 (Lilac/Kamui), Asahikawa–Biei ¥680, Asahikawa–
+ *                                Furano ¥1,380, Sapporo–Furano "Furano Lavender Express (Summer
+ *                                only) ¥5,440", Sapporo–Noboribetsu ¥4,890. This corrects the summer
+ *                                leg: we used to print half the model-route page's ¥12,560
+ *                                round trip (¥6,280); the operator's fare table says ¥5,440, and its
+ *                                own discount example uses Sapporo–Furano return ¥10,880.
+ *   jrhokkaido.co.jp/global/    "A regular ticket for a round trip between Sapporo and Furano (via
+ *     english/ticket/railpass/   Asahikawa) costs 13,520 yen" — so the winter return is ¥6,760 one
+ *                                way on the operator's own figure, not ¥6,820 as two separate
+ *                                tickets. Pass prices unchanged (5/7/10 days ¥22,000/¥28,000/
+ *                                ¥37,000; Sapporo–Furano Area Pass ¥11,000; Noboribetsu ¥10,000).
+ *   .../travel/airport.html     33 min to Sapporo and 73 min to Otaru at fastest; six trains an
+ *                                hour 9:00–16:00 (33 / 37 / 43 min by type).
+ *   .../travel/model/winter03   Sapporo–Asahikawa 1 hr 25 min, Asahikawa Sta–Asahiyama Zoo 40 min
+ *                                by bus, Sapporo–Noboribetsu 1 hr 20 min on the Suzuran.
+ *   .../travel/model/furano     Sapporo–Furano 2 hr on the Lavender Express (seasonal); "via
+ *                                Asahikawa when the Furano Lavender Express is not operated".
+ *   snowfes.com/news/948.html   2027 Sapporo Snow Festival 4 (Thu) – 11 (Thu, holiday) Feb 2027,
+ *                                Odori W1–W11, Tsudome, Susukino.
+ *   otaru.gr.jp/event/          Snow Light Path 6–13 Feb 2027, details to follow.
+ *     yukiakari2027
+ *   niseko.ne.jp/en/            Chuo Bus Sapporo–Niseko 12 Dec 2026 – 21 Mar 2027, Sapporo Sta.
+ *     getting-to-niseko2/        7:50 → Hirafu 10:56, ¥6,000 one way, booking required; by JR,
+ *                                Sapporo–Otaru about 32 min plus Otaru–Niseko local about 90 min.
+ * Not printed: a JR Sapporo–Kutchan/Niseko fare (not on the English fare table) and an
+ * Asahikawa–Furano journey time (JR Hokkaido publishes only Furano–Biei 40 min).
+ *
+ * Neighbours (h): hokkaido-5-day-winter-itinerary is five winter days (Sapporo + Asahikawa
+ * day trip, or Niseko); sapporo-3-day-itinerary is three days from one hotel; this page is the
+ * seven-day route that goes inland to Asahikawa, Biei and Furano with two bases. Different
+ * queries (5 day / 3 day / 7 day), so no merge; each links to the others.
+ *
  * Deliberately absent: an Osaka–New Chitose flight duration. No carrier page we
  * could read on 1 Nov 2026 published one, and the aggregator figures are not an
  * operator's own, so the table says to check the airline timetable rather than
@@ -192,17 +227,32 @@ const SEASON = checkedLabel(SEASON_ISO);
 const FESTIVAL_CHECKED = checkedLabel("2026-10-30");
 const JMA_CHECKED = checkedLabel("2026-10-28");
 
+/** The 2 Dec 2026 re-read (R04): fare table, travel-time table and Snow Festival dates. */
+const R04_ISO = "2026-12-02";
+
 const AIRPORT_FARE = "¥1,230";
 const OTARU_FARE = "¥800";
-const ASAHIKAWA_RT = "¥10,880";
 const ASAHIKAWA_OW = "¥5,440";
-const FURANO_RT = "¥12,560";
-const FURANO_OW = "¥6,280";
+/** Sapporo–Furano on the summer Lavender Express, JR Hokkaido's price list (2 Dec 2026). */
+const FURANO_OW = "¥5,440";
 const FURANO_LOCAL = "¥1,380";
-/** Furano to Sapporo out of season: the local to Asahikawa, then the Lilac or Kamui. */
-const FURANO_WINTER = "¥6,820";
-const TOTAL_SUMMER = "¥17,160";
-const TOTAL_WINTER = "¥17,700";
+/** Furano to Sapporo out of season, via Asahikawa: half JR Hokkaido's own ¥13,520 return. */
+const FURANO_WINTER = "¥6,760";
+const FURANO_WINTER_RT = "¥13,520";
+const TOTAL_SUMMER = "¥16,320";
+const TOTAL_WINTER = "¥17,640";
+/** Days 4 and 6 alone (Asahikawa, the local to Furano, and the way back). */
+const INLAND_WINTER = "¥13,580";
+const INLAND_SUMMER = "¥12,260";
+const SNOWFES_URL = "https://www.snowfes.com/news/948.html";
+const FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html";
+const PASS_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html";
+const AIRPORT_URL = "https://www.jrhokkaido.co.jp/global/english/travel/airport.html";
+const MODEL_URL = "https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html";
+const NISEKO_ACCESS_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
+const ext = (href: string, label: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+);
 const PASS_7 = "¥28,000";
 const PASS_5 = "¥22,000";
 const PASS_10 = "¥37,000";
@@ -305,6 +355,11 @@ const seasonRows = [
 /** The pass arithmetic, on JR Hokkaido's own fares. */
 const passRows = [
   {
+    leg: "Answer: the winter week's rail total",
+    fare: TOTAL_WINTER,
+    note: `¥10,360 less than the 7-day Hokkaido Rail Pass at ${PASS_7}. Buy the 4-day Sapporo–Furano Area Pass (${AREA_FURANO}) for Days 3 to 6 instead: those four days are ¥15,180 of fares in winter.`,
+  },
+  {
     leg: "New Chitose Airport → Sapporo (Day 1)",
     fare: AIRPORT_FARE,
     note: "Rapid Airport, 36 to 43 minutes by service type. No reservation needed; the uシート seat is ¥1,000 more.",
@@ -317,7 +372,7 @@ const passRows = [
   {
     leg: "Sapporo → Asahikawa, limited express reserved (Day 4)",
     fare: ASAHIKAWA_OW,
-    note: `Half of JR Hokkaido's own ${ASAHIKAWA_RT} round-trip figure for the Ltd. Exp. Lilac/Kamui, 1 hr 25 min.`,
+    note: "JR Hokkaido's price list for the Ltd. Exp. Lilac/Kamui, all seats reserved, 1 hr 25 min.",
   },
   {
     leg: "Asahikawa → Biei → Furano, local trains (Day 4)",
@@ -327,12 +382,12 @@ const passRows = [
   {
     leg: "Furano → Sapporo, Furano Lavender Express reserved (Day 6, summer)",
     fare: FURANO_OW,
-    note: `Half of JR Hokkaido's own ${FURANO_RT} round-trip figure. Two hours, no transfer, on the June to September dates JR Hokkaido publishes; the 2027 dates are awaiting its announcement.`,
+    note: "JR Hokkaido's price list, which marks the train \"Summer only\". Two hours, no transfer, on the June to September dates JR Hokkaido publishes; the 2027 dates are awaiting its announcement.",
   },
   {
     leg: "Furano → Asahikawa → Sapporo, local then Lilac or Kamui (Day 6, winter)",
     fare: FURANO_WINTER,
-    note: `${FURANO_LOCAL} plus ${ASAHIKAWA_OW}. This is the route JR Hokkaido gives for when the Lavender Express is not operated. Allow a full morning, and check the timetable for the local connection.`,
+    note: `Half the ${FURANO_WINTER_RT} Sapporo–Furano return via Asahikawa that JR Hokkaido quotes on its pass page. This is the route JR Hokkaido gives for when the Lavender Express is not operated. Allow a full morning, and check the timetable for the local connection.`,
   },
   {
     leg: "Sapporo → New Chitose Airport (Day 7)",
@@ -460,8 +515,10 @@ const days: Day[] = [
     picks: [
       { label: "Jozankei & Hill of the Buddha day →", url: sapporoJozankeiBuddhaDayTour.url },
       { label: "Jozankei onsen day with bus →", url: jozankeiHotSpringBusTrip.url },
+      { label: "Sapporo snow park half day →", url: sapporoSnowParkHalfDayTour.url },
       { label: "TV Tower + Moiwa set ticket →", url: sapporoTvTowerMoiwaSetTicket.url },
       { label: "Check Sapporo hotels →", url: hokkaidoSevenDayStayAreas[0].url },
+      { label: "See Klook eSIM options →", url: klookEsim.url },
     ],
   },
   {
@@ -519,6 +576,7 @@ const days: Day[] = [
       { label: "Cape Kamui + Yoichi coach day →", url: otaruShakotanYoichiCoachTour.url },
       { label: "Canal cruise + workshop →", url: otaruCanalCruiseSealCarving.url },
       { label: "Otaru & snow park day →", url: otaruSnowParkDayTour.url },
+      { label: "Sapporo–Furano Area Pass (covers Otaru) →", url: sapporoFuranoAreaPass.url },
     ],
   },
   {
@@ -532,7 +590,7 @@ const days: Day[] = [
         time: "Early morning",
         place: "Sapporo → Asahikawa",
         allow: "1 hr 25 min",
-        getting: `Ltd. Exp. Lilac or Kamui, all seats reserved — ${ASAHIKAWA_OW} one way on JR Hokkaido's own round-trip figure`,
+        getting: `Ltd. Exp. Lilac or Kamui, all seats reserved — ${ASAHIKAWA_OW} one way on JR Hokkaido's price list`,
         booking: "Yes — these are all-reserved trains",
       },
       {
@@ -634,6 +692,7 @@ const days: Day[] = [
       { label: "Furano, Blue Pond & Shikisai-no-oka →", url: furanoBieiBluePondDayTour.url },
       { label: "Furano & Biei join-in coach (summer) →", url: sapporoFuranoBieiLavenderBusTour.url },
       { label: "Check Furano hotels →", url: hokkaidoSevenDayStayAreas[2].url },
+      { label: "Sapporo–Furano Area Pass →", url: sapporoFuranoAreaPass.url },
     ],
   },
   {
@@ -647,7 +706,7 @@ const days: Day[] = [
         time: "Morning",
         place: "Furano → Sapporo: Lavender Express in summer, local train and Lilac or Kamui in winter",
         allow: "2 hours",
-        getting: `Summer: reserved limited express, ${FURANO_OW} one way on JR Hokkaido's own round-trip figure. Winter: ${FURANO_WINTER} by the route through Asahikawa`,
+        getting: `Summer: reserved limited express, ${FURANO_OW} one way on JR Hokkaido's price list. Winter: ${FURANO_WINTER} by the route through Asahikawa`,
         booking: "Yes",
       },
       {
@@ -692,6 +751,7 @@ const days: Day[] = [
       { label: "Lake Shikotsu ice festival →", url: lakeShikotsuIceFestivalHalfDayTour.url },
       { label: "Sapporo snow park half day →", url: sapporoSnowParkHalfDayTour.url },
       { label: "Noboribetsu, Toya & Niseko day →", url: noboribetsuToyaNisekoDayTour.url },
+      { label: "Sapporo–Furano Area Pass →", url: sapporoFuranoAreaPass.url },
     ],
   },
   {
@@ -775,7 +835,7 @@ const hokkaidoSameTrip: KlookTripPrepItem[] = [
   },
 ];
 
-const faqItems = [
+const faqBase = [
   {
     q: "Is 7 days enough for Hokkaido?",
     a: `For one half of the island, yes — comfortably. Seven days with six nights covers Sapporo, Otaru, Asahikawa, Biei and Furano without a single rushed morning, which is the route this page lays out: four nights in Sapporo, two in Furano. What seven days does not cover is the whole island. Hokkaido is roughly the size of Austria, and the east — Shiretoko, Kushiro, the Akan lakes — is another four or five hours beyond Asahikawa; Hakodate in the south is a further run again. A seven-day trip that tries to add either ends up as a week of trains. The honest planning rule is one base per two to three nights: at two bases you see the west properly, at three you see it in a hurry, and at four you have booked a transport itinerary rather than a holiday.`,
@@ -786,7 +846,7 @@ const faqItems = [
   },
   {
     q: "Is the Hokkaido Rail Pass worth it for 7 days?",
-    a: `On this route, no — and the arithmetic is worth seeing rather than taking on trust. JR Hokkaido's own prices, read ${OWN}: the Hokkaido Rail Pass is ${PASS_5} for five consecutive days, ${PASS_7} for seven and ${PASS_10} for ten when bought before arrival, ¥1,000 more at a station, with no flexible-day version. Now the legs. The airport runs are ${AIRPORT_FARE} each way. Otaru return is ¥1,600. Sapporo to Asahikawa reserved is ${ASAHIKAWA_OW} one way, which is half JR Hokkaido's own ${ASAHIKAWA_RT} round-trip figure. Asahikawa to Furano by local train is ${FURANO_LOCAL}. Furano back to Sapporo on the summer Lavender Express is ${FURANO_OW}, half its own ${FURANO_RT}, or ${FURANO_WINTER} in winter by the local train and the Lilac or Kamui. That totals ${TOTAL_SUMMER} in summer and ${TOTAL_WINTER} in winter, so under ¥18,000 either way. Against ${PASS_7}, the seven-day pass loses by about ¥10,000. What does pay is the four-day Sapporo–Furano Area Pass at ${AREA_FURANO}: the Asahikawa and Furano limited-express legs alone are ¥11,720 of fares, and that pass also covers New Chitose, Sapporo, Otaru and Biei — so used across Days 3 to 6 it clears its cost with the Otaru return on top. The Sapporo–Noboribetsu Area Pass at ${AREA_NOBORIBETSU} is the equivalent for a route that goes south instead of inland. And the national JR Pass, at ¥53,000 for seven days after the 1 October 2026 revision, has no business on an island-only trip at all.`,
+    a: `On this route, no — the 7-day pass at ${PASS_7} costs ¥10,360 more than the ${TOTAL_WINTER} of fares a winter week actually uses. JR Hokkaido's own prices, read ${checkedLabel(R04_ISO)}: the Hokkaido Rail Pass is ${PASS_5} for five consecutive days, ${PASS_7} for seven and ${PASS_10} for ten when bought before arrival, ¥1,000 more at a station, with no flexible-day version. Now the legs. The airport runs are ${AIRPORT_FARE} each way. Otaru return is ¥1,600. Sapporo to Asahikawa reserved is ${ASAHIKAWA_OW} one way. Asahikawa to Furano by local train is ${FURANO_LOCAL}. Furano back to Sapporo on the summer Lavender Express is ${FURANO_OW}, or ${FURANO_WINTER} in winter by the local train and the Lilac or Kamui — half the ${FURANO_WINTER_RT} return JR Hokkaido quotes. That totals ${TOTAL_SUMMER} in summer and ${TOTAL_WINTER} in winter, so under ¥18,000 either way. What does pay is the four-day Sapporo–Furano Area Pass at ${AREA_FURANO}: Days 4 and 6 alone are ${INLAND_WINTER} of fares in winter (${INLAND_SUMMER} in summer), and that pass also covers New Chitose, Sapporo, Otaru and Biei — so used across Days 3 to 6 it clears its cost with the Otaru return on top. The Sapporo–Noboribetsu Area Pass at ${AREA_NOBORIBETSU} is the equivalent for a route that goes south instead of inland. And the national JR Pass, at ¥53,000 for seven days after the 1 October 2026 revision, has no business on an island-only trip at all.`,
   },
   {
     q: "Where should I stay in Hokkaido?",
@@ -806,7 +866,7 @@ const faqItems = [
   },
   {
     q: "What does a 7-day Hokkaido trip cost in transport?",
-    a: `Under ¥18,000 a head in rail fares on the route above, which is the figure most people get wrong in both directions. Broken out from JR Hokkaido's own numbers, read ${OWN}: ${AIRPORT_FARE} in from New Chitose, ¥1,600 for the Otaru return, ${ASAHIKAWA_OW} for the reserved limited express to Asahikawa, ${FURANO_LOCAL} for the local train from Asahikawa to Furano, ${FURANO_OW} for the summer Lavender Express back or ${FURANO_WINTER} by the winter route through Asahikawa, ${AIRPORT_FARE} out again: ${TOTAL_SUMMER} in summer and ${TOTAL_WINTER} in winter. Inside Sapporo, a one-zone subway ride is ¥210 and the Transportation Bureau's day tickets are ${SUBWAY_DAY_PASS} on a weekday and ${DONICHIKA} at weekends and on public holidays, so they pay from three or four rides. What is not in that figure, and what actually sets the budget: the flights in and out, six nights of rooms, and the guided days for Biei and Yoichi where public transport is genuinely bad. Those are the three lines worth comparing, and all three are per-date rather than fixed — which is why no price for any of them appears on this page.`,
+    a: `Under ¥18,000 a head in rail fares on the route above, which is the figure most people get wrong in both directions. Broken out from JR Hokkaido's own numbers, read ${checkedLabel(R04_ISO)}: ${AIRPORT_FARE} in from New Chitose, ¥1,600 for the Otaru return, ${ASAHIKAWA_OW} for the reserved limited express to Asahikawa, ${FURANO_LOCAL} for the local train from Asahikawa to Furano, ${FURANO_OW} for the summer Lavender Express back or ${FURANO_WINTER} by the winter route through Asahikawa, ${AIRPORT_FARE} out again: ${TOTAL_SUMMER} in summer and ${TOTAL_WINTER} in winter. Inside Sapporo, a one-zone subway ride is ¥210 and the Transportation Bureau's day tickets are ${SUBWAY_DAY_PASS} on a weekday and ${DONICHIKA} at weekends and on public holidays, so they pay from three or four rides. What is not in that figure, and what actually sets the budget: the flights in and out, six nights of rooms, and the guided days for Biei and Yoichi where public transport is genuinely bad. Those are the three lines worth comparing, and all three are per-date rather than fixed — which is why no price for any of them appears on this page.`,
   },
   {
     q: "Can you do this itinerary in reverse, or from New Chitose outwards?",
@@ -818,9 +878,54 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day";
+/**
+ * R04 (2 Dec 2026): the first five go to FAQPage and match the queries (hokkaido 7 day
+ * itinerary, hokkaido 7 days itinerary, sapporo itinerary 7 days) plus the three winter
+ * questions the top results answer. The car question replaces the old all-year one.
+ */
+const faqItems = [
+  {
+    q: "What is a good Hokkaido 7 day itinerary in winter?",
+    a: `Two bases and six nights: Sapporo for four, Furano for two. Day 1 New Chitose to Sapporo (${AIRPORT_FARE}, 33 to 43 minutes), Day 2 Sapporo and the Snow Festival or Jozankei, Day 3 Otaru (${OTARU_FARE}, about 33 minutes), Day 4 Asahikawa for Asahiyama Zoo (1 hr 25 min, ${ASAHIKAWA_OW}) then the local train to Furano, Day 5 Biei and Furano under snow, Day 6 back to Sapporo via Asahikawa (${FURANO_WINTER}) for a snow park or the Lake Shikotsu ice festival, Day 7 fly out. The winter rail total is ${TOTAL_WINTER} a head on JR Hokkaido's own fares, read ${checkedLabel(R04_ISO)}. In winter the Furano Lavender Express does not run, Asahiyama Zoo closes at 15:30 (last entry 15:00), and the zoo is shut 30 December to 1 January.`,
+  },
+  {
+    q: "Do you need a car for 7 days in Hokkaido in winter?",
+    a: `No. Every overnight move on this route is a JR train — Sapporo to Otaru ${OTARU_FARE}, Sapporo to Asahikawa 1 hr 25 min on the all-reserved Lilac or Kamui, Asahikawa to Furano ${FURANO_LOCAL} by local train — and inside Sapporo the subway does the rest. The one day a car would help is Biei, where the hills and the Blue Pond are spread across farmland with thin buses; a guided winter day tour covers that day instead. Winter roads in Hokkaido mean snow, ice and early dark (Sapporo's sunset is about 16:00 in December), so a first-time visitor loses little by not driving. For Niseko, the Chuo Bus ski bus from Sapporo is ¥6,000 one way and runs 12 December 2026 to 21 March 2027.`,
+  },
+  faqBase[2],
+  {
+    q: "When is the Sapporo Snow Festival 2027, and how do I fit it into 7 days?",
+    a: `4 (Thursday) to 11 February 2027 (Thursday, a public holiday), on the festival committee's own announcement re-read ${checkedLabel(R04_ISO)}, at three sites: Odori Park West 1 to West 11, Tsudome and Susukino. All three are free. Put Day 2 and the first evening on the festival, and Day 3 in Otaru on 6 to 13 February 2027 for the Snow Light Path, so the city half of the week overlaps both. Book the Sapporo rooms first: the dates have been public since July 2026, so they are the part of the trip with no fallback.`,
+  },
+  faqBase[0],
+  faqBase[3],
+  faqBase[4],
+  ...faqBase.slice(5),
+];
+
+/** Cities on the route, by the operator's own figures; first row is the answer. */
+const moveRows = [
+  {
+    leg: "Answer: whole winter week by JR",
+    how: "Rapid Airport, Lilac/Kamui, Furano Line local",
+    time: "Longest single leg 1 hr 25 min (plus the local to Furano)",
+    fare: `${TOTAL_WINTER} total`,
+  },
+  { leg: "New Chitose Airport → Sapporo", how: "JR Rapid Airport (non-reserved; IC card OK)", time: "33–43 min; 6 trains an hour 9:00–16:00", fare: AIRPORT_FARE },
+  { leg: "New Chitose Airport → Otaru", how: "JR Rapid Airport, no change", time: "73 min at fastest", fare: "¥2,040" },
+  { leg: "Sapporo → Otaru", how: "JR Rapid Airport / local", time: "About 33–35 min", fare: OTARU_FARE },
+  { leg: "Sapporo → Asahikawa", how: "Ltd. Exp. Lilac / Kamui (all reserved)", time: "1 hr 25 min", fare: ASAHIKAWA_OW },
+  { leg: "Asahikawa Sta → Asahiyama Zoo", how: "Local bus (not covered by JR passes)", time: "40 min", fare: "Bus fare, pay on board" },
+  { leg: "Asahikawa → Biei / Furano", how: "JR local train (IC cards not accepted)", time: "Furano–Biei 40 min; check the timetable", fare: `¥680 / ${FURANO_LOCAL}` },
+  { leg: "Sapporo → Furano (summer)", how: "Furano Lavender Express (summer only)", time: "2 hr", fare: FURANO_OW },
+  { leg: "Sapporo ↔ Furano (winter)", how: "Lilac / Kamui + local via Asahikawa", time: "A morning each way", fare: `${FURANO_WINTER} (${FURANO_WINTER_RT} return)` },
+  { leg: "Sapporo → Niseko (Grand Hirafu)", how: "Chuo Bus ski bus, booking required", time: "7:50 → 10:56 (about 3 hr)", fare: "¥6,000 (¥10,000 return)" },
+  { leg: "Sapporo → Noboribetsu", how: "Ltd. Exp. Suzuran", time: "1 hr 20 min", fare: "¥4,890" },
+];
+
+const TITLE = "Hokkaido 7 Day Itinerary, Winter 2026–27: Sapporo, Asahiyama";
 const DESCRIPTION =
-  "Hokkaido 7 day itinerary with a table for each day: Sapporo, Otaru, Asahikawa, Biei and Furano, plus hotel bases, flights and the rail pass maths.";
+  "Hokkaido 7 day itinerary for winter 2026–27: 4 nights in Sapporo and 2 in Furano, Otaru, Asahiyama Zoo, JR travel times and ¥17,640 of rail fares.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/hokkaido-7-day-itinerary") },
@@ -849,7 +954,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.map((item) => ({
+              mainEntity: faqItems.slice(0, 5).map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -914,11 +1019,11 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Hokkaido 7 Day Itinerary: <br />7 Days in Hokkaido, Day by Day
+            Hokkaido 7 Day Itinerary, Winter 2026–27: <br />Sapporo, Otaru, Asahiyama &amp; Furano
           </h1>
           <p className={styles.heroSubtitle}>
-            Two bases, six nights and a table for every day — plus the rail-pass arithmetic on JR
-            Hokkaido&apos;s own fares, and the February and July versions side by side.
+            Two bases, six nights and a table for every day — plus JR Hokkaido&apos;s travel times
+            between the cities, the rail-pass arithmetic, and the winter and summer versions side by side.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "A table per day", "Operator fares, dated", "Winter and summer variants"].map((t) => (
@@ -939,6 +1044,21 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
           </p>
         </div>
+
+        {/* R04: the first body paragraph answers the query with the route and the winter changes. */}
+        <p className={styles.bodyText}>
+          This <strong>Hokkaido 7 day itinerary</strong> sleeps <strong>4 nights in Sapporo and 2 in Furano</strong>{" "}
+          and runs Sapporo → Otaru → Asahikawa (Asahiyama Zoo) → Biei and Furano → Sapporo, all by JR: the
+          winter week is <strong>{TOTAL_WINTER} of rail fares</strong> a head, so the 4-day Sapporo–Furano
+          Area Pass ({AREA_FURANO}) beats the 7-day Hokkaido Rail Pass ({PASS_7}). In winter three things
+          change: the Furano Lavender Express does not run, so Day 6 returns via Asahikawa ({FURANO_WINTER});
+          Asahiyama Zoo closes at 15:30; and the <strong>Sapporo Snow Festival runs 4–11 February 2027</strong>{" "}
+          ({ext(SNOWFES_URL, "snowfes.com")}, read {checkedLabel(R04_ISO)}), with Otaru&apos;s Snow Light Path on
+          6–13 February. Five winter days without Furano are the{" "}
+          <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link>;
+          three days from one hotel are the{" "}
+          <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link>.
+        </p>
 
         <WinterBookingTop
           heading="Which Hokkaido Tours Should You Book for a 7 Day Itinerary?"
@@ -1015,7 +1135,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
               the four-day <strong>Sapporo–Furano Area Pass at {AREA_FURANO}</strong> does. The one day you
               cannot do well on public transport is <strong>Biei</strong>, and the one day that is a
               completely different holiday in <strong>February</strong> and <strong>July</strong> is{" "}
-              <strong>Furano</strong>. Fares and pass prices read {OWN}.
+              <strong>Furano</strong>. Fares and pass prices read {checkedLabel(R04_ISO)}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={hokkaidoSevenDayStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -1036,6 +1156,89 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
         />
 
         <EsimCtaTop />
+
+        {/* R04: travel times between the cities, answer row first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Getting between the cities</span>
+          <h2 className={styles.sectionTitle}>How Long Does It Take to Get Between Sapporo, Otaru, Asahikawa and Furano?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>No leg of this week is longer than 1 hr 25 min on one train</strong>, and the whole winter
+            route is {TOTAL_WINTER} of JR fares. Sapporo to Otaru is about 33 minutes for {OTARU_FARE}; Sapporo to
+            Asahikawa is 1 hr 25 min for {ASAHIKAWA_OW}. Niseko is the one place the bus beats the train.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route", "How", "Time", "Adult fare (one way)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {moveRows.map((row) => (
+                    <tr key={row.leg}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.leg}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.how}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-02 — fares on {ext(FARE_URL, "jrhokkaido.co.jp/global/english/ticket/regular/")},
+            the via-Asahikawa return on {ext(PASS_URL, "the JR Hokkaido pass page")}, airport times on{" "}
+            {ext(AIRPORT_URL, "the JR Hokkaido airport page")}, Asahikawa, zoo bus and Noboribetsu times on{" "}
+            {ext(MODEL_URL, "JR Hokkaido's winter model route")}, and the Niseko ski bus on{" "}
+            {ext(NISEKO_ACCESS_URL, "niseko.ne.jp")}. JR Hokkaido publishes no Sapporo–Kutchan fare in English
+            and no Asahikawa–Furano journey time, so neither is printed.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>Does the island pass pay?</strong> Not on seven days of this route: the 7-day pass is{" "}
+            {PASS_7} against {TOTAL_WINTER} of fares — the full working is in our{" "}
+            <Link href="/guides/transport/hokkaido-rail-pass">Hokkaido Rail Pass guide</Link> and in the pass
+            table further down this page.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={sapporoFuranoAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Sapporo–Furano Area Pass →
+            </KlookLink>
+            <KlookLink href={newChitoseAirportTransfers.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              New Chitose transfers →
+            </KlookLink>
+            <KlookLink href={nisekoResortShuttleBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Niseko resort shuttle →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* R04: the car question the winter top results answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Car or train</span>
+          <h2 className={styles.sectionTitle}>Do You Need a Car for 7 Days in Hokkaido in Winter?</h2>
+          <p className={styles.bodyText}>
+            <strong>No — every move on this route is a JR train or a booked coach.</strong> The only day a car
+            would help is Biei (Day 5), where the hills and the Blue Pond are spread across farmland with
+            thin buses, and a guided winter day from Sapporo or Furano covers it. Driving yourself in
+            January and February means snow, ice and dark by about 16:00, so for a first winter visit the
+            train plus one or two day tours is the safer week.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={furanoBieiWinterIlluminationTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Furano &amp; Biei winter day →
+            </KlookLink>
+            <KlookLink href={asahiyamaBieiHighlightsTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Asahiyama Zoo &amp; Biei day →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              See Klook eSIM options →
+            </KlookLink>
+          </div>
+        </section>
 
         {/* Bases */}
         <section className={styles.comparisonSection}>
@@ -1126,6 +1329,29 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
           </p>
         </section>
 
+        {/* R04: fitting the February dates into the week. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Snow Festival 2027</span>
+          <h2 className={styles.sectionTitle}>When Is the Sapporo Snow Festival 2027, and Which Days Should It Take?</h2>
+          <p className={styles.bodyText}>
+            <strong>4 (Thu) to 11 February 2027 (Thu, holiday)</strong>, at Odori Park West 1–11, Tsudome and
+            Susukino, all free ({ext(SNOWFES_URL, "snowfes.com")}, Last checked: 2026-12-02). Arrive on 4 to
+            9 February so Days 1 and 2 fall inside the festival, and Day 3 in Otaru lands on the Snow Light
+            Path (6–13 February 2027); the week then goes inland on Day 4. Our{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival tours guide</Link>{" "}
+            lists the guided festival evenings; for day tours around it, see{" "}
+            <Link href="/guides/attractions/hokkaido-winter-tours">Hokkaido winter tours</Link>.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={hokkaidoSevenDayStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Sapporo hotels →
+            </KlookLink>
+            <KlookLink href={lakeShikotsuIceFestivalHalfDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Lake Shikotsu ice festival →
+            </KlookLink>
+          </div>
+        </section>
+
         {/* Same-day bookings for the winter version (Nov 16 Act): Asahiyama winter tour, airport transfer, eSIM. */}
         <WinterSkiSameDayCards page="hokkaido7" />
 
@@ -1136,8 +1362,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Not on this route — and the four-day area pass is.</strong> This is the most useful
             number on the page, so here is the whole working rather than a verdict. Every fare below is JR
-            Hokkaido&apos;s own, read {OWN} or {SEASON}, and the two limited-express figures are half of the
-            round-trip prices the operator publishes on its own model-route page.
+            Hokkaido&apos;s own, re-read {checkedLabel(R04_ISO)} on its price list and pass page.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1161,14 +1386,19 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-02 — {ext(FARE_URL, "JR Hokkaido price list")} and{" "}
+            {ext(PASS_URL, "JR Hokkaido rail pass page")}. The Asahikawa–Furano IC-card note is from JR
+            Hokkaido&apos;s 2026 Furano Line notice, read {SEASON}.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>So which pass, if any.</strong> The <strong>Hokkaido Rail Pass</strong> is {PASS_5} for
             five consecutive days, <strong>{PASS_7}</strong> for seven and {PASS_10} for ten bought before
             arrival, ¥1,000 more at a station, child half, with no flexible-day version — so against under
             ¥18,000 of fares the seven-day pass loses by about ¥10,000. The{" "}
             <strong>Sapporo–Furano Area Pass</strong> at <strong>{AREA_FURANO}</strong> for four
-            consecutive days is the one that pays: the Asahikawa and Furano limited-express legs alone are
-            ¥11,720, and the pass also covers New Chitose, Sapporo, Otaru and Biei, so laid over Days 3 to
+            consecutive days is the one that pays: Days 4 and 6 alone are {INLAND_WINTER} of fares in winter
+            ({INLAND_SUMMER} in summer), and the pass also covers New Chitose, Sapporo, Otaru and Biei, so laid over Days 3 to
             6 it clears its cost with the Otaru return on top. (It does not cover Tomamu.) The{" "}
             <strong>Sapporo–Noboribetsu Area Pass</strong> at {AREA_NOBORIBETSU} is the equivalent for a
             route that goes south rather than inland, covering New Chitose, Sapporo, Otaru and Noboribetsu

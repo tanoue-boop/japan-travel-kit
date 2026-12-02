@@ -606,7 +606,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
             One or two. A three-night stay usually has the city on one day, Otaru on another and one long coach day; our{" "}
             <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3 day itinerary</Link> lays that out. A week
             with a second base is in our{" "}
-            <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7 day itinerary</Link>, five days with
+            <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link>, five days with
             these tours on the right mornings are in our{" "}
             <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link>, and a Japan-wide
             plan with Sapporo as the February swap is in our{" "}
@@ -710,7 +710,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo (2027)" },
               { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours (2027): 4–11 Feb" },
               { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip 2026-27" },
-              { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary" },
+              { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (

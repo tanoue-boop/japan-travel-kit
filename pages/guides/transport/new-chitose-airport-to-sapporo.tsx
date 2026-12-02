@@ -159,7 +159,7 @@ const related = [
   { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary" },
   { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours" },
-  { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary" },
+  { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27" },
   { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery" },
   { href: "/guides/transport", title: "More Transport Guides →" },
@@ -461,7 +461,7 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
           <p className={styles.bodyText}>
             Three days in the city are laid out in the{" "}
             <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link>, and a week around
-            the island in the <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7 day itinerary</Link>.
+            the island in the <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link>.
             For a ski day from a Sapporo hotel, see the{" "}
             <Link href="/guides/attractions/sapporo-ski-day-trip">Sapporo ski day trip</Link>; to send cases ahead
             instead of carrying them, <Link href="/guides/transport/japan-luggage-delivery">Japan luggage delivery</Link>.

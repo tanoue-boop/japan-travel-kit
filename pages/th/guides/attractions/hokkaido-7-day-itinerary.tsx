@@ -70,14 +70,26 @@ const JMA_CHECKED = dateLabel("2026-10-28", LOCALE);
 
 const AIRPORT_FARE = "¥1,230";
 const OTARU_FARE = "¥800";
-const ASAHIKAWA_RT = "¥10,880";
+// Re-read 2 Dec 2026 (R04) on JR Hokkaido's price list and pass page: the summer Lavender Express is
+// ¥5,440 on the price list (not half the model page's ¥12,560), and the winter return via Asahikawa is
+// half JR Hokkaido's own ¥13,520 Sapporo–Furano return.
+const R04_ISO = "2026-12-02";
+const R04 = dateLabel(R04_ISO, LOCALE);
 const ASAHIKAWA_OW = "¥5,440";
-const FURANO_RT = "¥12,560";
-const FURANO_OW = "¥6,280";
+const FURANO_OW = "¥5,440";
 const FURANO_LOCAL = "¥1,380";
-const FURANO_WINTER = "¥6,820";
-const TOTAL_SUMMER = "¥17,160";
-const TOTAL_WINTER = "¥17,700";
+const FURANO_WINTER = "¥6,760";
+const FURANO_WINTER_RT = "¥13,520";
+const TOTAL_SUMMER = "¥16,320";
+const TOTAL_WINTER = "¥17,640";
+const INLAND_WINTER = "¥13,580";
+const INLAND_SUMMER = "¥12,260";
+const R04_SNOWFES_URL = "https://www.snowfes.com/news/948.html";
+const R04_FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html";
+const R04_PASS_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/railpass/index.html";
+const R04_AIRPORT_URL = "https://www.jrhokkaido.co.jp/global/english/travel/airport.html";
+const R04_MODEL_URL = "https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html";
+const R04_NISEKO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const PASS_7 = "¥28,000";
 const PASS_5 = "¥22,000";
 const PASS_10 = "¥37,000";
@@ -175,6 +187,11 @@ const seasonRows = [
 
 const passRows = [
   {
+    leg: "คำตอบ: ค่ารถไฟรวม 7 วันหน้าหนาว",
+    fare: TOTAL_WINTER,
+    note: `ถูกกว่า Hokkaido Rail Pass 7 วัน ${PASS_7} อยู่ ¥10,360 ใช้ Sapporo–Furano Area Pass 4 วัน ${AREA_FURANO} ในวันที่ 3 ถึง 6 แทน สี่วันนั้นค่าโดยสารหน้าหนาวรวม ¥15,180`,
+  },
+  {
     leg: "สนามบินชิโตเสะ → ซัปโปโร (วันที่ 1)",
     fare: AIRPORT_FARE,
     note: "Rapid Airport 36–43 นาทีตามประเภทรถ ไม่ต้องจอง ที่นั่ง uシート เพิ่ม ¥1,000",
@@ -187,7 +204,7 @@ const passRows = [
   {
     leg: "ซัปโปโร → อาซาฮิคาวะ รถด่วนพิเศษที่นั่งจอง (วันที่ 4)",
     fare: ASAHIKAWA_OW,
-    note: `ครึ่งหนึ่งของราคาไปกลับ ${ASAHIKAWA_RT} ของ JR Hokkaido สำหรับ Lilac/Kamui 1 ชั่วโมง 25 นาที`,
+    note: "ตารางค่าโดยสาร JR Hokkaido สำหรับ Lilac/Kamui ที่นั่งจองทั้งขบวน 1 ชั่วโมง 25 นาที",
   },
   {
     leg: "อาซาฮิคาวะ → บิเอะ → ฟุราโนะ รถไฟท้องถิ่น (วันที่ 4)",
@@ -197,12 +214,12 @@ const passRows = [
   {
     leg: "ฟุราโนะ → ซัปโปโร Furano Lavender Express ที่นั่งจอง (วันที่ 6 ฤดูร้อน)",
     fare: FURANO_OW,
-    note: `ครึ่งหนึ่งของราคาไปกลับ ${FURANO_RT} ของ JR Hokkaido สองชั่วโมงไม่ต้องเปลี่ยนรถ ในวันมิถุนายนถึงกันยายนที่ JR Hokkaido เผยแพร่ วันปี 2027 รอประกาศ`,
+    note: `ตารางค่าโดยสาร JR Hokkaido (ระบุว่าฤดูร้อนเท่านั้น) สองชั่วโมงไม่ต้องเปลี่ยนรถ ในวันมิถุนายนถึงกันยายนที่ JR Hokkaido เผยแพร่ วันปี 2027 รอประกาศ`,
   },
   {
     leg: "ฟุราโนะ → อาซาฮิคาวะ → ซัปโปโร รถไฟท้องถิ่นแล้วต่อ Lilac หรือ Kamui (วันที่ 6 ฤดูหนาว)",
     fare: FURANO_WINTER,
-    note: `${FURANO_LOCAL} บวก ${ASAHIKAWA_OW} เป็นเส้นทางที่ JR Hokkaido แนะนำเมื่อ Lavender Express ไม่วิ่ง เผื่อเวลาทั้งเช้า และเช็กตารางรถไฟท้องถิ่น`,
+    note: `ครึ่งหนึ่งของค่าไปกลับซัปโปโร–ฟุราโนะผ่านอาซาฮิคาวะ ${FURANO_WINTER_RT} ในหน้าพาสของ JR Hokkaido เป็นเส้นทางที่ JR Hokkaido แนะนำเมื่อ Lavender Express ไม่วิ่ง เผื่อเวลาทั้งเช้า และเช็กตารางรถไฟท้องถิ่น`,
   },
   {
     leg: "ซัปโปโร → สนามบินชิโตเสะ (วันที่ 7)",
@@ -316,6 +333,8 @@ const days: Day[] = [
       { label: "ทริปออนเซ็นโจซังเคพร้อมรถบัส →", url: klookFor(jozankeiHotSpringBusTrip.url, LOCALE) },
       { label: "ตั๋วรวมหอโทรทัศน์ + โมอิวะ →", url: klookFor(sapporoTvTowerMoiwaSetTicket.url, LOCALE) },
       { label: "ดูโรงแรมซัปโปโร →", url: klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE) },
+      { label: "สวนหิมะซัปโปโรครึ่งวัน →", url: klookFor(sapporoSnowParkHalfDayTour.url, LOCALE) },
+      { label: "ดู Klook eSIM →", url: klookFor(klookEsim.url, LOCALE) },
     ],
   },
   {
@@ -364,6 +383,7 @@ const days: Day[] = [
       { label: "รถบัสแหลมคามุย + โยอิจิ →", url: klookFor(otaruShakotanYoichiCoachTour.url, LOCALE) },
       { label: "ล่องคลอง + เวิร์กช็อป →", url: klookFor(otaruCanalCruiseSealCarving.url, LOCALE) },
       { label: "โอตารุและสวนหิมะ →", url: klookFor(otaruSnowParkDayTour.url, LOCALE) },
+      { label: "Sapporo–Furano Area Pass →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -377,7 +397,7 @@ const days: Day[] = [
         time: "เช้าตรู่",
         place: "ซัปโปโร → อาซาฮิคาวะ",
         allow: "1 ชั่วโมง 25 นาที",
-        getting: `Lilac หรือ Kamui ที่นั่งจองทั้งหมด เที่ยวเดียว ${ASAHIKAWA_OW} ตามราคาไปกลับของ JR Hokkaido`,
+        getting: `Lilac หรือ Kamui ที่นั่งจองทั้งหมด เที่ยวเดียว ${ASAHIKAWA_OW} ตามตารางค่าโดยสาร JR Hokkaido`,
         booking: "ต้อง เป็นรถที่นั่งจองทั้งขบวน",
       },
       {
@@ -461,6 +481,7 @@ const days: Day[] = [
       { label: "ฟุราโนะ บ่อน้ำสีฟ้า และ Shikisai-no-oka →", url: klookFor(furanoBieiBluePondDayTour.url, LOCALE) },
       { label: "รถบัสจอยฟุราโนะและบิเอะ (ฤดูร้อน) →", url: klookFor(sapporoFuranoBieiLavenderBusTour.url, LOCALE) },
       { label: "ดูโรงแรมฟุราโนะ →", url: klookFor(hokkaidoSevenDayStayAreas[2].url, LOCALE) },
+      { label: "Sapporo–Furano Area Pass →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -474,7 +495,7 @@ const days: Day[] = [
         time: "เช้า",
         place: "ฟุราโนะ → ซัปโปโร: Lavender Express ในฤดูร้อน รถไฟท้องถิ่นและ Lilac หรือ Kamui ในฤดูหนาว",
         allow: "2 ชั่วโมง",
-        getting: `ฤดูร้อน: รถด่วนพิเศษที่นั่งจอง เที่ยวเดียว ${FURANO_OW} ตามราคาไปกลับของ JR Hokkaido ฤดูหนาว: ${FURANO_WINTER} ผ่านอาซาฮิคาวะ`,
+        getting: `ฤดูร้อน: รถด่วนพิเศษที่นั่งจอง เที่ยวเดียว ${FURANO_OW} ตามตารางค่าโดยสาร JR Hokkaido ฤดูหนาว: ${FURANO_WINTER} ผ่านอาซาฮิคาวะ`,
         booking: "ต้อง",
       },
       {
@@ -509,6 +530,7 @@ const days: Day[] = [
       { label: "เทศกาลน้ำแข็งชิโกะสึ →", url: klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE) },
       { label: "สวนหิมะซัปโปโรครึ่งวัน →", url: klookFor(sapporoSnowParkHalfDayTour.url, LOCALE) },
       { label: "ทริปโนโบริเบ็ตสึ โทยะ และนิเซโกะ →", url: klookFor(noboribetsuToyaNisekoDayTour.url, LOCALE) },
+      { label: "Sapporo–Furano Area Pass →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
   },
   {
@@ -586,7 +608,7 @@ const hokkaidoSameTrip: KlookTripPrepItem[] = [
   },
 ];
 
-const faqItems = [
+const faqBase = [
   {
     q: "7 วันพอสำหรับฮอกไกโดไหม?",
     a: `พอสำหรับเที่ยวครึ่งเกาะได้อย่างสบาย เจ็ดวันหกคืนครอบคลุมซัปโปโร โอตารุ อาซาฮิคาวะ บิเอะ และฟุราโนะโดยไม่ต้องรีบ ซึ่งคือเส้นทางในหน้านี้ ซัปโปโรสี่คืน ฟุราโนะสองคืน แต่ไม่ครอบคลุมทั้งเกาะ ฮอกไกโดใหญ่พอ ๆ กับออสเตรีย ฝั่งตะวันออกอย่างชิเรโตโกะ คุชิโระ และทะเลสาบอากัน ไกลจากอาซาฮิคาวะอีกสี่ห้าชั่วโมง และฮาโกดาเตะทางใต้ก็อีกเส้นทางหนึ่ง ถ้าเพิ่มที่ใดที่หนึ่งก็จะเป็นสัปดาห์บนรถไฟ หลักคือพักเมืองละสองสามคืน พักสองเมืองเห็นฝั่งตะวันตกได้ดี พักสามเมืองต้องรีบ และการพักสี่เมืองทำให้ทริปกลายเป็นการย้ายที่พัก ไม่ใช่การพักผ่อน`,
@@ -597,7 +619,7 @@ const faqItems = [
   },
   {
     q: "Hokkaido Rail Pass คุ้มสำหรับ 7 วันไหม?",
-    a: `บนเส้นทางนี้ไม่คุ้ม และควรดูการคำนวณเอง ราคาของ JR Hokkaido ตรวจสอบเมื่อ ${OWN}: Hokkaido Rail Pass ห้าวันติดต่อกัน ${PASS_5} เจ็ดวัน ${PASS_7} สิบวัน ${PASS_10} เมื่อซื้อก่อนมาถึง ที่สถานีแพงกว่า ¥1,000 ไม่มีแบบยืดหยุ่น ทีนี้ดูเส้นทาง สนามบินเที่ยวละ ${AIRPORT_FARE} โอตารุไปกลับ ¥1,600 ซัปโปโรถึงอาซาฮิคาวะที่นั่งจองเที่ยวเดียว ${ASAHIKAWA_OW} ครึ่งหนึ่งของ ${ASAHIKAWA_RT} อาซาฮิคาวะถึงฟุราโนะรถไฟท้องถิ่น ${FURANO_LOCAL} ฟุราโนะกลับซัปโปโรด้วย Lavender Express ฤดูร้อน ${FURANO_OW} ครึ่งหนึ่งของ ${FURANO_RT} หรือ ${FURANO_WINTER} ในฤดูหนาวด้วยรถไฟท้องถิ่นและ Lilac หรือ Kamui รวมฤดูร้อน ${TOTAL_SUMMER} ฤดูหนาว ${TOTAL_WINTER} ต่ำกว่า ¥18,000 ทั้งคู่ เทียบกับ ${PASS_7} พาสเจ็ดวันแพงกว่าราว ¥10,000 สิ่งที่คุ้มคือ Sapporo–Furano Area Pass สี่วัน ${AREA_FURANO} เฉพาะช่วงรถด่วนพิเศษอาซาฮิคาวะและฟุราโนะก็ ¥11,720 และยังครอบคลุมชิโตเสะ ซัปโปโร โอตารุ และบิเอะ ใช้ในวันที่ 3 ถึง 6 ก็คุ้มเมื่อรวมโอตารุไปกลับ Sapporo–Noboribetsu Area Pass ${AREA_NOBORIBETSU} คือแบบเดียวกันสำหรับเส้นทางลงใต้ และ JR Pass ทั่วประเทศ ¥53,000 สำหรับเจ็ดวันหลังปรับราคา 1 ตุลาคม 2026 ไม่เหมาะกับทริปเฉพาะเกาะนี้เลย`,
+    a: `บนเส้นทางนี้ไม่คุ้ม และควรดูการคำนวณเอง ราคาของ JR Hokkaido ตรวจสอบเมื่อ ${R04}: Hokkaido Rail Pass ห้าวันติดต่อกัน ${PASS_5} เจ็ดวัน ${PASS_7} สิบวัน ${PASS_10} เมื่อซื้อก่อนมาถึง ที่สถานีแพงกว่า ¥1,000 ไม่มีแบบยืดหยุ่น ทีนี้ดูเส้นทาง สนามบินเที่ยวละ ${AIRPORT_FARE} โอตารุไปกลับ ¥1,600 ซัปโปโรถึงอาซาฮิคาวะที่นั่งจองเที่ยวเดียว ${ASAHIKAWA_OW} อาซาฮิคาวะถึงฟุราโนะรถไฟท้องถิ่น ${FURANO_LOCAL} ฟุราโนะกลับซัปโปโรด้วย Lavender Express ฤดูร้อน ${FURANO_OW} หรือ ${FURANO_WINTER} ในฤดูหนาวด้วยรถไฟท้องถิ่นและ Lilac หรือ Kamui (ครึ่งหนึ่งของค่าไปกลับผ่านอาซาฮิคาวะ ${FURANO_WINTER_RT}) รวมฤดูร้อน ${TOTAL_SUMMER} ฤดูหนาว ${TOTAL_WINTER} ต่ำกว่า ¥18,000 ทั้งคู่ เทียบกับ ${PASS_7} พาสเจ็ดวันแพงกว่าราว ¥10,000 สิ่งที่คุ้มคือ Sapporo–Furano Area Pass สี่วัน ${AREA_FURANO} เฉพาะวันที่ 4 และ 6 ก็ ${INLAND_WINTER} ในฤดูหนาว (${INLAND_SUMMER} ในฤดูร้อน) และยังครอบคลุมชิโตเสะ ซัปโปโร โอตารุ และบิเอะ ใช้ในวันที่ 3 ถึง 6 ก็คุ้มเมื่อรวมโอตารุไปกลับ Sapporo–Noboribetsu Area Pass ${AREA_NOBORIBETSU} คือแบบเดียวกันสำหรับเส้นทางลงใต้ และ JR Pass ทั่วประเทศ ¥53,000 สำหรับเจ็ดวันหลังปรับราคา 1 ตุลาคม 2026 ไม่เหมาะกับทริปเฉพาะเกาะนี้เลย`,
   },
   {
     q: "ควรพักที่ไหนในฮอกไกโด?",
@@ -617,7 +639,7 @@ const faqItems = [
   },
   {
     q: "ทริปฮอกไกโด 7 วันค่าเดินทางเท่าไร?",
-    a: `ต่ำกว่า ¥18,000 ต่อคนสำหรับค่ารถไฟบนเส้นทางด้านบน ซึ่งเป็นค่าใช้จ่ายส่วนที่คนส่วนใหญ่ประเมินผิด แยกตามตัวเลขของ JR Hokkaido ตรวจสอบเมื่อ ${OWN}: ${AIRPORT_FARE} จากชิโตเสะ ¥1,600 โอตารุไปกลับ ${ASAHIKAWA_OW} รถด่วนพิเศษที่นั่งจองถึงอาซาฮิคาวะ ${FURANO_LOCAL} รถไฟท้องถิ่นอาซาฮิคาวะถึงฟุราโนะ ${FURANO_OW} Lavender Express ฤดูร้อนขากลับ หรือ ${FURANO_WINTER} เส้นทางฤดูหนาวผ่านอาซาฮิคาวะ และ ${AIRPORT_FARE} กลับสนามบิน รวมฤดูร้อน ${TOTAL_SUMMER} ฤดูหนาว ${TOTAL_WINTER} ในซัปโปโร รถไฟใต้ดินหนึ่งโซน ¥210 และตั๋วรายวัน ${SUBWAY_DAY_PASS} วันธรรมดา ${DONICHIKA} สุดสัปดาห์และวันหยุด จึงคุ้มตั้งแต่สามสี่เที่ยว สิ่งที่ไม่อยู่ในตัวเลขนี้และเป็นตัวกำหนดงบจริงคือเที่ยวบินไปกลับ ห้องพักหกคืน และทริปมีไกด์ของบิเอะกับโยอิจิที่ขนส่งสาธารณะแย่จริง ทั้งสามขึ้นกับวัน หน้านี้จึงไม่แสดงราคา`,
+    a: `ต่ำกว่า ¥18,000 ต่อคนสำหรับค่ารถไฟบนเส้นทางด้านบน ซึ่งเป็นค่าใช้จ่ายส่วนที่คนส่วนใหญ่ประเมินผิด แยกตามตัวเลขของ JR Hokkaido ตรวจสอบเมื่อ ${R04}: ${AIRPORT_FARE} จากชิโตเสะ ¥1,600 โอตารุไปกลับ ${ASAHIKAWA_OW} รถด่วนพิเศษที่นั่งจองถึงอาซาฮิคาวะ ${FURANO_LOCAL} รถไฟท้องถิ่นอาซาฮิคาวะถึงฟุราโนะ ${FURANO_OW} Lavender Express ฤดูร้อนขากลับ หรือ ${FURANO_WINTER} เส้นทางฤดูหนาวผ่านอาซาฮิคาวะ และ ${AIRPORT_FARE} กลับสนามบิน รวมฤดูร้อน ${TOTAL_SUMMER} ฤดูหนาว ${TOTAL_WINTER} ในซัปโปโร รถไฟใต้ดินหนึ่งโซน ¥210 และตั๋วรายวัน ${SUBWAY_DAY_PASS} วันธรรมดา ${DONICHIKA} สุดสัปดาห์และวันหยุด จึงคุ้มตั้งแต่สามสี่เที่ยว สิ่งที่ไม่อยู่ในตัวเลขนี้และเป็นตัวกำหนดงบจริงคือเที่ยวบินไปกลับ ห้องพักหกคืน และทริปมีไกด์ของบิเอะกับโยอิจิที่ขนส่งสาธารณะแย่จริง ทั้งสามขึ้นกับวัน หน้านี้จึงไม่แสดงราคา`,
   },
   {
     q: "เที่ยวย้อนเส้นทาง หรือเริ่มจากสนามบินชิโตเสะได้ไหม?",
@@ -629,9 +651,42 @@ const faqItems = [
   },
 ];
 
-const TITLE = "เที่ยวฮอกไกโด 7 วัน 2027: แผนรายวัน";
+// R04 (2 Dec 2026): first five go to FAQPage (winter route, car, pass, Snow Festival 2027, 7 days enough).
+const faqItems = [
+  {
+    q: "เที่ยวฮอกไกโด 7 วันหน้าหนาว จัดแผนอย่างไร?",
+    a: `สองที่พัก หกคืน: ซัปโปโร 4 คืน ฟุราโนะ 2 คืน วันที่ 1 ชิโตเสะถึงซัปโปโร (${AIRPORT_FARE}, 33–43 นาที) วันที่ 2 ซัปโปโรกับเทศกาลหิมะหรือโจซังเค วันที่ 3 โอตารุ (${OTARU_FARE}, ราว 33 นาที) วันที่ 4 อาซาฮิคาวะเพื่อสวนสัตว์อาซาฮิยามะ (1 ชม. 25 นาที, ${ASAHIKAWA_OW}) แล้วรถไฟท้องถิ่นไปฟุราโนะ วันที่ 5 บิเอะและฟุราโนะในหิมะ วันที่ 6 กลับซัปโปโรผ่านอาซาฮิคาวะ (${FURANO_WINTER}) ไปสวนหิมะหรือเทศกาลน้ำแข็งชิโคทสึ วันที่ 7 บินกลับ ค่ารถไฟหน้าหนาวรวม ${TOTAL_WINTER} ต่อคนตามค่าโดยสารของ JR Hokkaido ตรวจสอบเมื่อ ${R04} หน้าหนาว Lavender Express ไม่วิ่ง สวนสัตว์ปิด 15:30 (เข้าได้ถึง 15:00) และปิด 30 ธันวาคม–1 มกราคม`,
+  },
+  {
+    q: "เที่ยวฮอกไกโด 7 วันหน้าหนาว ต้องเช่ารถไหม?",
+    a: `ไม่ต้อง การย้ายที่พักทุกครั้งในเส้นทางนี้ใช้ JR: ซัปโปโรถึงโอตารุ ${OTARU_FARE} ซัปโปโรถึงอาซาฮิคาวะด้วย Lilac หรือ Kamui ที่นั่งจองทั้งขบวน 1 ชม. 25 นาที อาซาฮิคาวะถึงฟุราโนะรถไฟท้องถิ่น ${FURANO_LOCAL} และในซัปโปโรใช้รถไฟใต้ดิน ที่เดียวที่มีรถจะสะดวกคือบิเอะ ซึ่งใช้ทัวร์วันเดียวหน้าหนาวแทนได้ ถนนฮอกไกโดหน้าหนาวมีหิมะและน้ำแข็ง และพระอาทิตย์ตกที่ซัปโปโรราว 16:00 ในเดือนธันวาคม ไปนิเซโกะใช้รถบัสสกี Chuo Bus จากซัปโปโรเที่ยวละ ¥6,000 วิ่ง 12 ธันวาคม 2026 ถึง 21 มีนาคม 2027`,
+  },
+  faqBase[2],
+  {
+    q: "เทศกาลหิมะซัปโปโร 2027 วันไหน และใส่ในทริป 7 วันอย่างไร?",
+    a: `4 (พฤหัสบดี) ถึง 11 กุมภาพันธ์ 2027 (พฤหัสบดี วันหยุด) ตามประกาศของคณะกรรมการจัดงาน ตรวจสอบเมื่อ ${R04} จัดที่สวนโอโดริ Nishi 1–11 ซึโดมุ และซูซูกิโนะ เข้าฟรีทุกจุด ให้คืนแรกและวันที่ 2 อยู่กับเทศกาล และวันที่ 3 ไปโอตารุช่วง 6–13 กุมภาพันธ์เพื่อ Snow Light Path จองโรงแรมซัปโปโรก่อน เพราะวันจัดงานประกาศตั้งแต่กรกฎาคม 2026 และเป็นส่วนที่หาทางเลือกอื่นยากที่สุด`,
+  },
+  ...[faqBase[0], ...faqBase.slice(3)],
+];
+
+/** R04: travel times between the cities, operator figures; first row is the answer. */
+const moveRows = [
+  { leg: "คำตอบ: ทั้งสัปดาห์หน้าหนาวด้วย JR", how: "Rapid Airport, Lilac/Kamui, รถไฟท้องถิ่นสายฟุราโนะ", time: "ขบวนเดียวนานสุด 1 ชม. 25 นาที (บวกรถท้องถิ่นไปฟุราโนะ)", fare: `รวม ${TOTAL_WINTER}` },
+  { leg: "สนามบินชิโตเสะ → ซัปโปโร", how: "JR Rapid Airport (ไม่ต้องจอง ใช้บัตร IC ได้)", time: "33–43 นาที ชั่วโมงละ 6 ขบวน 9:00–16:00", fare: AIRPORT_FARE },
+  { leg: "สนามบินชิโตเสะ → โอตารุ", how: "JR Rapid Airport ไม่ต้องเปลี่ยน", time: "เร็วสุด 73 นาที", fare: "¥2,040" },
+  { leg: "ซัปโปโร → โอตารุ", how: "JR Rapid Airport / รถท้องถิ่น", time: "ราว 33–35 นาที", fare: OTARU_FARE },
+  { leg: "ซัปโปโร → อาซาฮิคาวะ", how: "Ltd. Exp. Lilac / Kamui (ที่นั่งจองทั้งขบวน)", time: "1 ชม. 25 นาที", fare: ASAHIKAWA_OW },
+  { leg: "สถานีอาซาฮิคาวะ → สวนสัตว์อาซาฮิยามะ", how: "รถบัสประจำทาง (พาส JR ไม่ครอบคลุม)", time: "40 นาที", fare: "ค่ารถบัส จ่ายบนรถ" },
+  { leg: "อาซาฮิคาวะ → บิเอะ / ฟุราโนะ", how: "JR รถไฟท้องถิ่น (ใช้บัตร IC ไม่ได้)", time: "ฟุราโนะ–บิเอะ 40 นาที เช็กตารางเวลา", fare: `¥680 / ${FURANO_LOCAL}` },
+  { leg: "ซัปโปโร → ฟุราโนะ (ฤดูร้อน)", how: "Furano Lavender Express (ฤดูร้อนเท่านั้น)", time: "2 ชม.", fare: FURANO_OW },
+  { leg: "ซัปโปโร ↔ ฟุราโนะ (ฤดูหนาว)", how: "ผ่านอาซาฮิคาวะ Lilac/Kamui + รถท้องถิ่น", time: "เที่ยวละราวครึ่งเช้า", fare: `${FURANO_WINTER} (ไปกลับ ${FURANO_WINTER_RT})` },
+  { leg: "ซัปโปโร → นิเซโกะ (ฮิราฟุ)", how: "รถบัสสกี Chuo Bus ต้องจอง", time: "7:50 → 10:56 (ราว 3 ชม.)", fare: "¥6,000 (ไปกลับ ¥10,000)" },
+  { leg: "ซัปโปโร → โนโบริเบ็ตสึ", how: "Ltd. Exp. Suzuran", time: "1 ชม. 20 นาที", fare: "¥4,890" },
+];
+
+const TITLE = "เที่ยวฮอกไกโด 7 วัน หน้าหนาว 2026–27";
 const DESC =
-  "เที่ยวฮอกไกโด 7 วัน ตารางรายวัน ซัปโปโร โอตารุ อาซาฮิคาวะ บิเอะ ฟุราโนะ และการคำนวณพาส";
+  "เที่ยวฮอกไกโด 7 วันหน้าหนาว: ซัปโปโร 4 คืน ฟุราโนะ 2 คืน อาซาฮิยามะ ค่ารถไฟ ¥17,640";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -642,7 +697,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -660,7 +715,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 อัปเดต {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-เที่ยวฮอกไกโด 7 วัน: <br />แผนเที่ยวรายวัน
+เที่ยวฮอกไกโด 7 วัน หน้าหนาว 2026–27: <br />ซัปโปโร โอตารุ อาซาฮิยามะ ฟุราโนะ
 </h1>
           <p className={styles.heroSubtitle}>
 พักในสองเมือง รวมหกคืน พร้อมตารางเที่ยวรายวัน การคำนวณความคุ้มของพาสจากค่าโดยสาร JR Hokkaido และการเปรียบเทียบแผนเดือนกุมภาพันธ์กับกรกฎาคม
@@ -677,6 +732,11 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 
       <div className={styles.content}>
                 <Disclosure />
+
+        {/* R04: the first body paragraph answers the query with the route and the winter changes. */}
+        <p className={styles.bodyText}>
+<strong>เที่ยวฮอกไกโด 7 วัน</strong>แบบนี้พัก<strong>ซัปโปโร 4 คืน ฟุราโนะ 2 คืน</strong> เส้นทางซัปโปโร → โอตารุ → อาซาฮิคาวะ (สวนสัตว์อาซาฮิยามะ) → บิเอะและฟุราโนะ → ซัปโปโร ด้วย JR ทั้งหมด หน้าหนาวค่ารถไฟรวม<strong> {TOTAL_WINTER} ต่อคน</strong> ดังนั้น Sapporo–Furano Area Pass 4 วัน ({AREA_FURANO}) คุ้มกว่า Hokkaido Rail Pass 7 วัน ({PASS_7}) หน้าหนาวต่างออกไปสามอย่าง: Lavender Express ไม่วิ่ง วันที่ 6 จึงกลับผ่านอาซาฮิคาวะ ({FURANO_WINTER}) สวนสัตว์อาซาฮิยามะปิด 15:30 และ<strong>เทศกาลหิมะซัปโปโร 4–11 กุมภาพันธ์ 2027</strong> (<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>, ตรวจสอบเมื่อ {R04}) ส่วน Snow Light Path โอตารุ 6–13 กุมภาพันธ์ ถ้ามี 5 วันไม่ไปฟุราโนะ ดู<Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">แผนฮอกไกโดหน้าหนาว 5 วัน (ภาษาอังกฤษ)</Link> ถ้า 3 วันโรงแรมเดียว ดู<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">แผนซัปโปโร 3 วัน (ภาษาอังกฤษ)</Link>
+        </p>
 
         <WinterBookingTop
           heading={"ควรจองทัวร์อะไรสำหรับเที่ยวฮอกไกโด 7 วัน?"}
@@ -775,6 +835,75 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 
         <EsimCtaTop />
 
+        {/* R04 (2 Dec 2026): travel times between the cities, answer row first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เดินทางระหว่างเมือง</span>
+          <h2 className={styles.sectionTitle}>ซัปโปโร โอตารุ อาซาฮิคาวะ และฟุราโนะ ใช้เวลาเดินทางเท่าไร?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+<strong>ทั้งสัปดาห์นั่งรถไฟขบวนเดียวนานสุด 1 ชม. 25 นาที</strong> และค่า JR ทั้งเส้นทางหน้าหนาวรวม {TOTAL_WINTER} ซัปโปโรถึงโอตารุราว 33 นาที {OTARU_FARE} ซัปโปโรถึงอาซาฮิคาวะ 1 ชม. 25 นาที {ASAHIKAWA_OW} มีแค่นิเซโกะที่รถบัสสะดวกกว่ารถไฟ
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["เส้นทาง","วิธีเดินทาง","เวลา","ค่าโดยสารผู้ใหญ่เที่ยวเดียว"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {moveRows.map((row) => (
+                    <tr key={row.leg}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.leg}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.how}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+ตรวจสอบล่าสุด: 2026-12-02 — ค่าโดยสารจาก <a href={R04_FARE_URL} target="_blank" rel="noopener noreferrer">ตารางค่าโดยสาร JR Hokkaido</a> ค่าไปกลับผ่านอาซาฮิคาวะจาก <a href={R04_PASS_URL} target="_blank" rel="noopener noreferrer">หน้าพาส JR Hokkaido</a> เวลาสนามบินจาก <a href={R04_AIRPORT_URL} target="_blank" rel="noopener noreferrer">หน้าสนามบิน JR Hokkaido</a> เวลาอาซาฮิคาวะ รถบัสสวนสัตว์ และโนโบริเบ็ตสึจาก <a href={R04_MODEL_URL} target="_blank" rel="noopener noreferrer">เส้นทางตัวอย่างฤดูหนาวของ JR Hokkaido</a> และรถบัสสกีนิเซโกะจาก <a href={R04_NISEKO_URL} target="_blank" rel="noopener noreferrer">niseko.ne.jp</a> หน้าอังกฤษของ JR Hokkaido ไม่มีค่าโดยสารซัปโปโร–คุจจัง และไม่มีเวลาอาซาฮิคาวะ–ฟุราโนะ จึงไม่ได้ใส่
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+<strong>Hokkaido Rail Pass คุ้มไหม?</strong> ไม่คุ้มสำหรับเส้นทาง 7 วันนี้ พาส 7 วัน {PASS_7} แต่ค่าโดยสารจริง {TOTAL_WINTER} ดูการคำนวณเต็มในตารางพาสด้านล่าง และ<Link href="/guides/transport/hokkaido-rail-pass" hrefLang="en">คู่มือ Hokkaido Rail Pass (ภาษาอังกฤษ)</Link>
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(sapporoFuranoAreaPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+Sapporo–Furano Area Pass →
+</KlookLink>
+            <KlookLink href={klookFor(newChitoseAirportTransfers.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+รถรับส่งสนามบินชิโตเสะ →
+</KlookLink>
+            <KlookLink href={klookFor(nisekoResortShuttleBus.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+รถรับส่งรีสอร์ตนิเซโกะ →
+</KlookLink>
+          </div>
+        </section>
+
+        {/* R04: the winter car question. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>รถยนต์หรือรถไฟ</span>
+          <h2 className={styles.sectionTitle}>เที่ยวฮอกไกโด 7 วันหน้าหนาว ต้องเช่ารถไหม?</h2>
+          <p className={styles.bodyText}>
+<strong>ไม่ต้อง ทุกช่วงของเส้นทางนี้ไปด้วย JR หรือรถบัสที่จองไว้ได้</strong> วันเดียวที่มีรถจะสะดวกคือบิเอะในวันที่ 5 เพราะเนินเขาและบ่อน้ำสีฟ้ากระจายอยู่ในไร่และรถบัสมีน้อย ใช้ทัวร์วันเดียวหน้าหนาวจากซัปโปโรหรือฟุราโนะแทนได้ ขับรถเดือนมกราคม–กุมภาพันธ์ต้องเจอหิมะ น้ำแข็ง และฟ้ามืดราว 16:00 สำหรับหน้าหนาวครั้งแรก รถไฟกับทัวร์หนึ่งถึงสองวันปลอดภัยกว่า
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(furanoBieiWinterIlluminationTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+ทัวร์ฟุราโนะและบิเอะหน้าหนาว →
+</KlookLink>
+            <KlookLink href={klookFor(asahiyamaBieiHighlightsTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+ทัวร์สวนสัตว์อาซาฮิยามะและบิเอะ →
+</KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+ดู eSIM ของ Klook →
+</KlookLink>
+          </div>
+        </section>
+
                 <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>
 รูปแบบของสัปดาห์
@@ -846,6 +975,23 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 </p>
         </section>
 
+        {/* R04: fitting the February 2027 dates into the week. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เทศกาลหิมะซัปโปโร 2027</span>
+          <h2 className={styles.sectionTitle}>เทศกาลหิมะซัปโปโร 2027 วันไหน และควรใส่วันไหนของทริป 7 วัน?</h2>
+          <p className={styles.bodyText}>
+<strong>4 (พฤหัสบดี) ถึง 11 กุมภาพันธ์ 2027 (พฤหัสบดี วันหยุด)</strong> ที่สวนโอโดริ Nishi 1–11 ซึโดมุ และซูซูกิโนะ เข้าฟรีทุกจุด (<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>, ตรวจสอบล่าสุด: 2026-12-02) มาถึงระหว่าง 4–9 กุมภาพันธ์ วันที่ 1 และ 2 จะอยู่ในช่วงเทศกาล วันที่ 3 ที่โอตารุจะตรงกับ Snow Light Path (6–13 กุมภาพันธ์ 2027) แล้ววันที่ 4 จึงเข้าแผ่นดิน ทัวร์ชมเทศกาลตอนค่ำอยู่ใน<Link href="/th/guides/attractions/sapporo-snow-festival-tours">คู่มือเทศกาลหิมะซัปโปโร</Link> ทัวร์หน้าหนาวอื่นอยู่ใน<Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en">ทัวร์ฮอกไกโดหน้าหนาว (ภาษาอังกฤษ)</Link>
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+ดูโรงแรมในซัปโปโร →
+</KlookLink>
+            <KlookLink href={klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+เทศกาลน้ำแข็งทะเลสาบชิโคทสึ →
+</KlookLink>
+          </div>
+        </section>
+
         {/* Same-day bookings for the winter version (Nov 16 Act). */}
         <WinterSkiSameDayCards page="hokkaido7" />
 
@@ -857,7 +1003,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
 Hokkaido Rail Pass คุ้มสำหรับ 7 วันไหม?
 </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-<strong>ไม่คุ้มบนเส้นทางนี้ แต่พาสพื้นที่สี่วันคุ้ม</strong> นี่คือตัวเลขที่มีประโยชน์ที่สุดในหน้า จึงแสดงวิธีคำนวณทั้งหมด ไม่ใช่แค่ผลสรุป ค่าโดยสารด้านล่างทั้งหมดของ JR Hokkaido ตรวจสอบเมื่อ {OWN} หรือ {SEASON} และค่าโดยสารรถด่วนพิเศษทั้งสองช่วงคำนวณจากครึ่งหนึ่งของราคาไปกลับในหน้าเส้นทางตัวอย่างของผู้ให้บริการ
+<strong>ไม่คุ้มบนเส้นทางนี้ แต่พาสพื้นที่สี่วันคุ้ม</strong> นี่คือตัวเลขที่มีประโยชน์ที่สุดในหน้า จึงแสดงวิธีคำนวณทั้งหมด ไม่ใช่แค่ผลสรุป ค่าโดยสารด้านล่างทั้งหมดของ JR Hokkaido ตรวจสอบเมื่อ {R04} จากตารางค่าโดยสารและหน้าพาสของ JR Hokkaido
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -881,8 +1027,11 @@ Hokkaido Rail Pass คุ้มสำหรับ 7 วันไหม?
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+ตรวจสอบล่าสุด: 2026-12-02 — <a href={R04_FARE_URL} target="_blank" rel="noopener noreferrer">ตารางค่าโดยสาร JR Hokkaido</a> และ <a href={R04_PASS_URL} target="_blank" rel="noopener noreferrer">หน้าพาส JR Hokkaido</a>
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-<strong>แล้วควรเลือกพาสไหน</strong> <strong>Hokkaido Rail Pass</strong> ห้าวันติดต่อกัน {PASS_5} เจ็ดวัน <strong>{PASS_7}</strong> สิบวัน {PASS_10} เมื่อซื้อก่อนมาถึง ที่สถานีแพงกว่า ¥1,000 เด็กครึ่งราคา ไม่มีแบบยืดหยุ่น เทียบกับค่าโดยสารต่ำกว่า ¥18,000 พาสเจ็ดวันจึงแพงกว่าราว ¥10,000 <strong>Sapporo–Furano Area Pass</strong> ราคา <strong>{AREA_FURANO}</strong> สี่วันติดต่อกันคือพาสที่คุ้ม เฉพาะช่วงรถด่วนพิเศษอาซาฮิคาวะและฟุราโนะก็ ¥11,720 และยังครอบคลุมชิโตเสะ ซัปโปโร โอตารุ และบิเอะ ใช้ในวันที่ 3 ถึง 6 ก็คุ้มเมื่อรวมโอตารุไปกลับ (ไม่ครอบคลุมโทมามุ) <strong>Sapporo–Noboribetsu Area Pass</strong> {AREA_NOBORIBETSU} คือแบบเดียวกันสำหรับเส้นทางลงใต้ ครอบคลุมชิโตเสะ ซัปโปโร โอตารุ และโนโบริเบ็ตสึ แต่ไม่รวมโทยะ ส่วน <strong>JR Pass</strong> ทั่วประเทศ ¥53,000 เจ็ดวัน ¥84,000 สิบสี่วัน และ ¥105,000 ยี่สิบเอ็ดวันหลังปรับราคา 1 ตุลาคม 2026 ไม่เหมาะกับทริปเฉพาะเกาะนี้ <Link href="/guides/transport/jr-pass-guide" hrefLang="en">คู่มือ JR Pass(ภาษาอังกฤษ)</Link> อธิบายว่าเหมาะเมื่อใด
+<strong>แล้วควรเลือกพาสไหน</strong> <strong>Hokkaido Rail Pass</strong> ห้าวันติดต่อกัน {PASS_5} เจ็ดวัน <strong>{PASS_7}</strong> สิบวัน {PASS_10} เมื่อซื้อก่อนมาถึง ที่สถานีแพงกว่า ¥1,000 เด็กครึ่งราคา ไม่มีแบบยืดหยุ่น เทียบกับค่าโดยสารต่ำกว่า ¥18,000 พาสเจ็ดวันจึงแพงกว่าราว ¥10,000 <strong>Sapporo–Furano Area Pass</strong> ราคา <strong>{AREA_FURANO}</strong> สี่วันติดต่อกันคือพาสที่คุ้ม เฉพาะวันที่ 4 และ 6 ก็ {INLAND_WINTER} ในฤดูหนาว ({INLAND_SUMMER} ในฤดูร้อน) และยังครอบคลุมชิโตเสะ ซัปโปโร โอตารุ และบิเอะ ใช้ในวันที่ 3 ถึง 6 ก็คุ้มเมื่อรวมโอตารุไปกลับ (ไม่ครอบคลุมโทมามุ) <strong>Sapporo–Noboribetsu Area Pass</strong> {AREA_NOBORIBETSU} คือแบบเดียวกันสำหรับเส้นทางลงใต้ ครอบคลุมชิโตเสะ ซัปโปโร โอตารุ และโนโบริเบ็ตสึ แต่ไม่รวมโทยะ ส่วน <strong>JR Pass</strong> ทั่วประเทศ ¥53,000 เจ็ดวัน ¥84,000 สิบสี่วัน และ ¥105,000 ยี่สิบเอ็ดวันหลังปรับราคา 1 ตุลาคม 2026 ไม่เหมาะกับทริปเฉพาะเกาะนี้ <Link href="/guides/transport/jr-pass-guide" hrefLang="en">คู่มือ JR Pass(ภาษาอังกฤษ)</Link> อธิบายว่าเหมาะเมื่อใด
 </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(jrHokkaidoRailPass.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

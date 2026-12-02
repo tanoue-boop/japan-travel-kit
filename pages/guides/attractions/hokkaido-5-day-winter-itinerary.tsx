@@ -175,7 +175,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary" },
+  { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27" },
   { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3-Day Itinerary (Winter)" },
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: 12 Days" },
   { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours From Sapporo" },
@@ -346,7 +346,7 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
               Hokkaido, niseko.ne.jp and snowfes.com, {TODAY}).
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
-              With a week, use the <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7 day itinerary</Link>{" "}
+              With a week, use the <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link>{" "}
               (two nights in Furano); with three nights, the{" "}
               <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link>; with Hokkaido as one
               leg of a longer trip, the <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>.

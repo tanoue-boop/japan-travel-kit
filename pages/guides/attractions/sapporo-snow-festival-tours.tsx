@@ -937,7 +937,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> puts
             the festival sites on Day 1, Otaru on Day 2 and Asahiyama Zoo or a ski day on Day 3. If you have
             a full week, our{" "}
-            <Link href="/guides/attractions/hokkaido-7-day-itinerary">Hokkaido 7 day itinerary</Link> puts the
+            <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link> puts the
             festival inside a route that reaches Asahikawa and Furano, and if a day on the snow matters more
             than a third evening at Odori, our{" "}
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours guide</Link> covers the guided
@@ -1089,7 +1089,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day</p>
+                <p className={styles.relatedTitle}>Hokkaido 7 Day Itinerary, Winter 2026–27: Sapporo, Asahiyama</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

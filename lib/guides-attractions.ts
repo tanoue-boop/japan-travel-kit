@@ -490,8 +490,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hokkaido-7-day-itinerary",
     badge: "Itinerary",
-    title: "Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day",
-    desc: "Two bases and six nights — Sapporo 4, Furano 2 — running Sapporo, Otaru, Asahikawa, Biei and Furano, with a table per day, the winter and summer versions side by side, and the rail-pass arithmetic worked on JR Hokkaido's own fares.",
+    title: "Hokkaido 7 Day Itinerary, Winter 2026–27: Sapporo, Asahiyama",
+    desc: "Two bases and six nights — Sapporo 4, Furano 2 — running Sapporo, Otaru, Asahikawa (Asahiyama Zoo), Biei and Furano, with JR travel times between the cities, a table per day, the winter changes and the rail-pass arithmetic on JR Hokkaido's own fares.",
     group: "cities",
     // The island, not one of the three city hubs — same call as sapporo-snow-festival-tours.
     city: "other",
