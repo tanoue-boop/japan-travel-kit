@@ -1303,6 +1303,15 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             Densha</strong> carry a fee on top of the pass.
           </p>
           <p className={styles.bodyText}>
+            Fuji-Q Highland Station is on the same Fujikyu line, one stop before Kawaguchiko, so the pass gets you to
+            the park gate too. Entry is free and the rides are not on the pass; the 1-Day Pass by date and the
+            pay-per-ride prices are in our{" "}
+            <Link href="/guides/attractions/fuji-q-highland-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Fuji-Q Highland tickets
+            </Link>{" "}
+            guide.
+          </p>
+          <p className={styles.bodyText}>
             What the pass does not do is get you up the mountain. The buses from Kawaguchiko to the Subaru Line Fifth
             Station are not on it, and nor is any Fuji-area sightseeing bus. If the point of the day is the view rather
             than the train, a coach tour that collects you in Tokyo often works out simpler than a pass plus bus

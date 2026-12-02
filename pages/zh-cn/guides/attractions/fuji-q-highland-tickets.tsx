@@ -27,6 +27,7 @@ import {
   fujiQHighlandPass,
   fujiQHighlandQPack,
   fujikawaguchikoHotels,
+  fujiPhotographyDayTour,
   kawaguchikoYamanakakoBusTour,
   mtFujiPass,
   naritaLimousineBus,
@@ -48,15 +49,20 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Simplified Chinese results use (livejapan.com/zh-cn, jeepe.jp/zh, bring-you.info/zh-hans,
 // Rakuten Travel Experiences zh-cn). Ride names stay in English apart from the two whose Japanese
 // kanji name is the official one (战栗迷宫, 绝望要塞).
+//
+// 2 Dec 2026 (task-jtk-20261202-R01): brought in line with the English page's R01 changes — the
+// price calendar (December 2026 ¥7,200–¥7,900, 12 Jan to early Feb 2027 ¥6,000), the official
+// date-change and Toku-Q cancellation rules, the where-to-buy table, the Toku-Q Klook cards and the
+// January 2027 hours. Figures re-read on fujiq.jp and bus.fujikyu.co.jp on 2 Dec 2026.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/fuji-q-highland-tickets";
-const TITLE = "富士急乐园门票 2026：一日通票价格、免费入园与优先券";
-const H1 = "富士急乐园门票 2026：票价、免费入园与一日通票";
+const TITLE = "富士急乐园门票 2026：价格、一日通票与入园费";
+const H1 = "富士急乐园门票 2026：价格、一日通票与入园费";
 const DESC =
-  "富士急乐园门票 2026：免费入园，一日通票按日期 ¥6,000–¥7,900，大型过山车每次 ¥2,000，玩 4 项以上买一日通票更划算。";
+  "富士急乐园入园费全免，一日通票按日期 ¥6,000–¥7,900，大型过山车每次 ¥2,000。另比较 Toku-Q Pack 与各购票渠道。";
 
-const LAST_CHECKED = "2026-11-23";
+const LAST_CHECKED = "2026-12-02";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 
 const OFFICIAL = {
@@ -68,6 +74,8 @@ const OFFICIAL = {
   hours: "https://www.fujiq.jp/en/schedule/index.html",
   hotel: "https://www.fujiq.jp/en/relate/index.html",
   bus: "https://bus.fujikyu.co.jp/highway/detail/id/1",
+  calendar: "https://www.fujiq.jp/ticket/OP/202612OP.pdf",
+  change: "https://www.fujiq.jp/ticket/m08jja0000000fet.html",
 };
 
 const QPACK_URL = klookFor(fujiQHighlandQPack.url, LOCALE);
@@ -80,7 +88,7 @@ const lastChecked = { marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--te
 const priceRows = [
   ["该买哪一种", "大型过山车乘坐 4 次及以上 → 一日通票", "乘坐 1–2 次 → 免费入园后按次付费；从东京坐巴士 → Toku-Q Pack"],
   ["入园（免费入园券）", "免费（¥0）", "仅包含入园资格，游乐项目需在园内售票机另行购票"],
-  ["一日通票（Free Pass）", "按日期 ¥6,000 – ¥7,900", "全天不限次数乘坐，乐园明确规定不包含在通票内的游乐项目除外"],
+  ["一日通票（Free Pass）", "按日期 ¥6,000 – ¥7,900", "全天不限次数乘坐，乐园明确规定不包含在通票内的游乐项目除外。2026 年 12 月 ¥7,200 – ¥7,900，2027 年 1 月 12 日至 2 月上旬 ¥6,000"],
   ["下午通票", "按日期 ¥4,100 – ¥6,000", "13:00 起不限次数乘坐"],
   ["Sunset★Night Pass", "¥3,700 / ¥4,000", "在闭园时间晚于 19:00 的日期，16:00 起可使用；仅限当天在园内购买"],
   ["托马斯乐园通票", "按日期 ¥3,000 – ¥3,500", "可乘坐托马斯乐园全部 12 项设施；托马斯乐园以外的游乐项目需另行购票"],
@@ -115,12 +123,46 @@ const compareRows = [
   ["优先券（富士急的快速通行）", "价格因游乐项目和使用时段而异；各年龄段票价相同", "缩短一项设施的排队时间；仍需一日通票或单次乘坐券。自使用日期前 3 天的 18:00 起在线发售"],
 ];
 
+// Where to buy, as on the English page. Row 1 is the answer.
+const buyRows = [
+  ["在哪里买", "日期可能变动选官方网站；想用中文付款或买含巴士的套票选 Klook；当天才决定就去售票处", "—", "—"],
+  ["富士急官方在线（fujiq.jp）", "指定日期，成人按日期 ¥6,000 – ¥7,900", "需提前购买；当天请到售票处", "不可退款；购票后 60 天内、使用日 23:00 前可更改日期"],
+  ["乐园售票处", "与在线相同的按日期票价", "可以；Sunset★Night Pass（16:00 起）仅在此发售", "购票后不可退款"],
+  ["Toku-Q Pack（官方在线或富士急客服中心）", "巴士座位与一日通票按同一日期预订，价格因出发地而异", "高速巴士套票需预订", "不可更改日期；取消费：10 天前至 2 天前 10%，前一天起 20%，发车后不退款"],
+  ["Klook", "一日通票、入园券或 Q Pack（一日通票 + 巴士）", "因商品而异", "因商品而异，付款前请确认条款"],
+];
+
+// Directly under the Toku-Q answer: Klook's Tokyo-departure bus options and a coach day tour.
+const tokuQCards: KlookSameDayCard[] = [
+  {
+    label: "富士急乐园 Q Pack（一日通票 + 高速巴士）",
+    ctaLabel: "查看 Q Pack（一日通票 + 巴士）→",
+    url: QPACK_URL,
+    kind: "一日通票 + 巴士",
+    why: "相当于 Toku-Q Pack 的 Klook 商品，可通过中文页面预订一日通票及新宿或上野出发的往返高速巴士。",
+  },
+  {
+    label: "东京–富士山高速巴士",
+    ctaLabel: "查看东京–富士山高速巴士 →",
+    url: klookFor(tokyoMtFujiHighwayBus.url, LOCALE),
+    kind: "巴士",
+    why: "仅预订巴士座位，适合到园内再买一日通票或按次付费的人。巴士在河口湖之前停靠富士急乐园。",
+  },
+  {
+    label: "东京出发富士山风景摄影一日游",
+    ctaLabel: "查看富士山一日游 →",
+    url: klookFor(fujiPhotographyDayTour.url, LOCALE),
+    kind: "一日游",
+    why: "适合同行者中不坐过山车的人：从东京乘巴士游览新仓山浅间公园忠灵塔（五重塔）、河口湖与忍野八海。",
+  },
+];
+
 const hoursRows = [
-  ["简答", "9:00 或 10:00 开园，17:00 – 20:00 闭园", "营业时间因日期而异，出发前请查看当月营业时间表"],
-  ["2026 年 11 月", "9:00 – 18:00 / 19:00 / 20:00", "11 月 30 日 10:00 – 17:00；11 月没有休园日"],
+  ["简答", "9:00 或 10:00 开园，17:00 – 19:00 闭园", "营业时间因日期而异，出发前请查看当月营业时间表"],
   ["2026 年 12 月工作日（至 25 日）", "10:00 – 17:00", "12 月 10 日（周四）休园"],
   ["2026 年 12 月周末", "9:00 – 18:00", "12 月 5–6 日、12–13 日、19–20 日"],
   ["2026 年 12 月 26 – 30 日", "9:00 – 19:00", "12 月 31 日 9:00 营业至次日 1:00"],
+  ["2027 年 1 月", "1 月 1–2 日 9:00 – 19:00，之后大多为 10:00 – 17:00", "1 月 13–14 日、20–21 日、27–28 日休园"],
   ["因施工暂停运营的设施", "—", "Tentekomai 2026 年 10 月 5 日至 2027 年 7 月下旬（预定）；摩天轮 2026 年 11 月 9 日至 2027 年 1 月 31 日；Red Tower 目前暂停运营"],
 ];
 
@@ -194,7 +236,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年富士急乐园门票多少钱？",
-    a: `富士急乐园免费入园，要花钱的是玩设施：一日通票 18–64 岁成人 ¥6,000 至 ¥7,900、初中生与高中生 ¥5,500 至 ¥7,400、小学生 ¥4,400 至 ¥5,100、1 岁及以上幼儿与 65 岁及以上老年人 ¥2,100 至 ¥2,600。13:00 起可用的下午通票成人 ¥4,100 至 ¥6,000。大型过山车乘坐一次 ¥2,000。以上为${CHECKED}在 fujiq.jp 确认的票价。`,
+    a: `富士急乐园免费入园，要花钱的是玩设施：一日通票 18–64 岁成人 ¥6,000 至 ¥7,900、初中生与高中生 ¥5,500 至 ¥7,400、小学生 ¥4,400 至 ¥5,100、1 岁及以上幼儿与 65 岁及以上老年人 ¥2,100 至 ¥2,600。根据官方票价日历，成人一日通票 2026 年 12 月为 ¥7,200 至 ¥7,900，2027 年 1 月 12 日至 2 月上旬为 ¥6,000。13:00 起可用的下午通票成人 ¥4,100 至 ¥6,000。大型过山车乘坐一次 ¥2,000。以上为${CHECKED}在 fujiq.jp 确认的票价。`,
   },
   {
     q: "富士急乐园免费入园吗？",
@@ -209,23 +251,23 @@ const faqItems: FaqItem[] = [
     a: `富士急自己的套票：包含往返富士急乐园的直达高速巴士车票及一日通票，从东京、静冈周边 30 多个地点以及名古屋、京都、大阪出发，价格因出发地而异。从新宿高速巴士总站（Busta 新宿）出发的 Super Toku-Q Pack 另含一次过山车优先乘坐权益，可在 9:00 至 10:00 之间使用，成人 ¥11,100、初高中生 ¥10,700、小学生 ¥7,100。${CHECKED}在 fujiq.jp 与 bus.fujikyu.co.jp 确认。`,
   },
   {
-    q: "富士急乐园有快速通行券吗？",
-    a: `有，富士急称为优先券（Priority Ticket）。可以缩短清单上一项热门设施的排队时间，价格因游乐项目和使用时段而异，各年龄段票价相同，自使用日期前 3 天的 18:00 起在线发售至使用时段前 60 分钟，数量有限。使用优先乘坐券时，仍需持有一日通票或游乐项目单次票。另一种可在开园前入园的提前入园一日通票，2026 年 12 月 1 日至 2027 年 2 月 5 日不发售。${CHECKED}确认。`,
+    q: "富士急乐园门票可以在哪里提前购买？",
+    a: `可以在富士急官方在线售票网站或 Klook 购买。官方网站按与乐园售票处相同的按日期票价发售一日通票、下午通票与托马斯乐园通票，不可退款，但可在购票后 60 天内、原定使用日 23:00 前更改使用日期。Klook 通过中文页面发售一日通票、入园券与含巴士的 Q Pack。Toku-Q Pack 在富士急官方网站与富士急客服中心发售。${CHECKED}确认。`,
   },
 ];
 
 const moreFaqItems: FaqItem[] = [
   {
+    q: "富士急乐园有快速通行券吗？",
+    a: `有，富士急称为优先券（Priority Ticket）。可以缩短清单上一项热门设施的排队时间，价格因游乐项目和使用时段而异，各年龄段票价相同，自使用日期前 3 天的 18:00 起在线发售至使用时段前 60 分钟，数量有限。使用优先乘坐券时，仍需持有一日通票或游乐项目单次票。另一种可在开园前入园的提前入园一日通票，2026 年 12 月 1 日至 2027 年 2 月 5 日不发售。${CHECKED}确认。`,
+  },
+  {
     q: "从新宿怎么去富士急乐园？",
     a: `从新宿高速巴士总站（Busta 新宿）乘坐富士急高速巴士，到富士急乐园巴士站约 1 小时 40 分钟，成人 ¥2,200 起（在线购票 ¥2,000）；堵车时会更久。富士急乐园是河口湖站的前一站。Toku-Q Pack 与 Klook 的 Q Pack 均包含往返巴士车票和一日通票。以上巴士车程信息于${CHECKED}在富士急巴士官方网站核实。`,
   },
   {
-    q: "富士急乐园门票可以在哪里提前购买？",
-    a: `富士急官方在线售票网站发售一日通票、下午通票、托马斯乐园通票与仅限在线购买的提前入园一日通票；Klook 发售一日通票与含巴士的 Q Pack。Toku-Q Pack 在富士急官方在线网站与富士急客服中心发售。通过官方渠道购买的门票不支持退款，购票后也不能更改游客人数或门票年龄类别。${CHECKED}确认。`,
-  },
-  {
     q: "富士急乐园的营业时间是几点？",
-    a: `营业时间因日期而异。2026 年 11 月 9:00 开园，18:00 至 20:00 之间闭园；12 月大多数工作日 10:00 至 17:00、周末 9:00 至 18:00，12 月 10 日休园。富士急会公布每月营业时间表与各日期暂停运营的游乐项目。${CHECKED}在 fujiq.jp 确认。`,
+    a: `营业时间因日期而异。2026 年 12 月大多数工作日 10:00 至 17:00、周末 9:00 至 18:00，12 月 10 日休园，12 月 26–30 日 9:00 至 19:00。2027 年 1 月大多为 10:00 至 17:00，1 月 13 日至 28 日每周三、周四休园。富士急会公布每月营业时间表与各日期暂停运营的游乐项目。${CHECKED}在 fujiq.jp 确认。`,
   },
   {
     q: "富士急乐园有哪些代表性的过山车？",
@@ -366,7 +408,7 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>富士急乐园免费入园，成人一日通票（Free Pass）的价格因日期而异，为 ¥6,000 至 ¥7,900。</strong>大型过山车 Fujiyama、Takabisha、Eejanaika 与 ZOKKON 每次 ¥2,000，所以<strong>如果打算玩 4 次及以上，就买一日通票</strong>；只玩一两次就按次付费。从新宿高速巴士总站（Busta 新宿）出发的 Super Toku-Q Pack，一张套票包含往返巴士车票、一日通票及一次优先乘坐权益，成人 ¥11,100。以上为{CHECKED}在 fujiq.jp 确认的票价。
+            <strong>富士急乐园的入园费为 ¥0，成人一日通票（Free Pass）在官方票价日历上为 ¥6,000 至 ¥7,900。</strong>2026 年 12 月为 ¥7,200 至 ¥7,900，2027 年 1 月 12 日至 2 月上旬为 ¥6,000。不买通票的话，大型过山车每次 ¥2,000，其他惊险设施 ¥1,500，托马斯乐园设施 ¥500，所以<strong>乘坐大型过山车 4 次及以上时，一日通票更便宜</strong>。官方网站与乐园售票处的按日期票价相同，官方在线门票可在购票后 60 天内更改使用日期；Klook 则提供中文付款，以及一日通票加巴士的 Q Pack。以上为{CHECKED}在 fujiq.jp 确认的票价。
           </p>
         </section>
 
@@ -466,11 +508,19 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>Toku-Q Pack</span>
           <h2 className={styles.sectionTitle}>Toku-Q Pack 是什么？</h2>
           <p className={styles.bodyText}>
-            Toku-Q Pack 是富士急的套票，包含往返富士急乐园的直达高速巴士车票及一日通票，价格因出发地而异。从新宿高速巴士总站出发的 Super Toku-Q Pack 另含一次过山车优先乘坐权益，可在 9:00 至 10:00 之间使用，成人 ¥11,100。比较一下：新宿巴士在线购票（单程 ¥2,000）再另外买一日通票，合计 ¥10,000 至 ¥11,900（因日期而异）。
+            Toku-Q Pack（Toku Q Pack，得Qパック）是富士急的套票，包含往返富士急乐园的直达高速巴士车票及一日通票，价格因出发地而异。从新宿高速巴士总站出发的 Super Toku-Q Pack 另含一次过山车优先乘坐权益，可在 9:00 至 10:00 之间使用，成人 ¥11,100。比较一下：新宿巴士在线购票（单程 ¥2,000）再另外买一日通票，合计 ¥10,000 至 ¥11,900（因日期而异）。
           </p>
+          <p className={styles.bodyText}>
+            Toku-Q Pack 在富士急官方在线网站或富士急客服中心发售，从东京、静冈周边 30 多个地点以及名古屋、京都、大阪出发。预订后不能更改使用日期，需要重新预订并取消原预订；取消费为使用日 10 天前至 2 天前 10%，前一天起至发车前 20%。{CHECKED}确认。
+          </p>
+          <KlookSameDayCards
+            heading="在 Klook 预订东京出发：一日通票 + 巴士、只买巴士、富士山一日游"
+            cards={tokuQCards}
+            adPlacement="tokuq-cards"
+          />
           <Table head={["选项", "价格", "内容"]} rows={compareRows} boldFirst />
           <p className={styles.bodyText} style={lastChecked}>
-            {checkedLine(OFFICIAL.superTokuQ, OFFICIAL.tokuQ, OFFICIAL.priority, OFFICIAL.bus)}
+            {checkedLine(OFFICIAL.superTokuQ, OFFICIAL.tokuQ, OFFICIAL.change, OFFICIAL.priority, OFFICIAL.bus)}
           </p>
           <p className={styles.bodyText}>
             优先券是乐园的快速通行券：可以缩短富士急乐园指定的一个游乐项目（包括 Fujiyama、ZOKKON、Takabisha 与 Eejanaika）的排队时间，各年龄段票价相同，数量有限，每次最多购买 10 张；自使用日期前 3 天的 18:00 起在线发售至使用时段前 60 分钟，或当天在各设施旁的售票机购买。优先券不能代替一日通票，使用优先乘坐券时，仍需持有一日通票或游乐项目单次票。{CHECKED}确认。
@@ -490,11 +540,18 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        <section className={styles.bodySection}>
+        <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>提前购票</span>
           <h2 className={styles.sectionTitle}>富士急门票可以在哪里提前购买？</h2>
           <p className={styles.bodyText}>
-            两个购票渠道：富士急官方在线售票网站或 Klook。官方网站发售指定日期的一日通票、下午通票与托马斯乐园通票，另有仅限在线购买的提前入园一日通票与含线上排队服务的一日通票（最晚可在入园前一天购买）。Toku-Q Pack 在同一个官方网站或富士急客服中心发售。通过官方渠道购买的门票不支持退款，购票后也不能更改游客人数或门票年龄类别；Sunset★Night Pass 只在当天 16:00 起于园内发售。{CHECKED}确认。
+            如果日期可能变动，就在富士急官方网站购买，购票后 60 天内可更改使用日期。想用中文付款或购买一日通票加巴士的套票，选 Klook；乐园售票处则在当天以相同的按日期票价发售同样的一日通票。
+          </p>
+          <Table head={["购票渠道", "日期与票价", "当天购买", "取消或更改"]} rows={buyRows} boldFirst />
+          <p className={styles.bodyText} style={lastChecked}>
+            {checkedLine(OFFICIAL.ticket, OFFICIAL.change, OFFICIAL.tokuQ)}
+          </p>
+          <p className={styles.bodyText}>
+            官方网站另有仅限在线购买的提前入园一日通票与含线上排队服务的一日通票（最晚可在入园前一天购买）。通过官方渠道购买的门票不支持退款或部分取消，购票后也不能更改游客人数或门票年龄类别。{CHECKED}确认。
           </p>
           <p className={styles.bodyText}>
             Klook 发售一日通票、入园券与 Q Pack（一日通票加上新宿或上野出发的往返高速巴士），支持通过中文页面预订及付款。富士急乐园一日游也可以安排在东京一周的行程中：<Link href="/guides/attractions/tokyo-7-day-itinerary" hrefLang="en">东京 7 天行程（英文）</Link>将富士山一日游安排在行程的第 6 天，<Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en">日本景点门票价格表（英文）</Link>则把富士急和其他大型乐园放在一起比较。
@@ -511,7 +568,7 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>住宿</span>
           <h2 className={styles.sectionTitle}>Highland Resort Hotel &amp; Spa 值得住吗？</h2>
           <p className={styles.bodyText}>
-            如果你想赶在一日游游客抵达之前体验过山车，就值得住。Highland Resort Hotel &amp; Spa 是富士急的官方酒店，与乐园直接相连，正前方就是富士山。富士急乐园为官方酒店住客列出了两项专属权益：优先入园（这段时间只有部分设施运营），以及入住期间提供行李寄存服务。高速巴士站就在酒店停车场内，酒店有托马斯与火影忍者主题客房，角落小伙伴（Sumikko Gurashi）主题客房于 11 月 28 日开放。{CHECKED}确认。
+            如果你想赶在一日游游客抵达之前体验过山车，就值得住。Highland Resort Hotel &amp; Spa 是富士急的官方酒店，与乐园直接相连，正前方就是富士山。富士急乐园为官方酒店住客列出了两项专属权益：优先入园（这段时间只有部分设施运营），以及入住期间提供行李寄存服务。高速巴士站就在酒店停车场内，酒店有托马斯与火影忍者主题客房，角落小伙伴（Sumikko Gurashi）主题客房自 2026 年 11 月 28 日起开放。{CHECKED}确认。
           </p>
           <p className={styles.bodyText}>
             如果景色与温泉比一早玩设施更重要，再往前一站就是河口湖，<Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" hrefLang="en">河口湖富士山景观旅馆（英文）</Link>对比了河口湖的 6 家旅馆。带孩子旅行的话，<Link href="/guides/attractions/tokyo-itinerary-with-kids" hrefLang="en">东京亲子行程（英文）</Link>介绍了如何在迪士尼游玩日与室内活动日之间安排一日游。
@@ -525,7 +582,7 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>营业时间</span>
           <h2 className={styles.sectionTitle}>富士急乐园的营业时间是几点？</h2>
           <p className={styles.bodyText}>
-            富士急乐园根据日期不同，于 9:00 或 10:00 开园，17:00 至 20:00 之间闭园，偶尔也有休园日，2026 年是 12 月 10 日。
+            富士急乐园根据日期不同，于 9:00 或 10:00 开园，17:00 至 19:00 之间闭园，偶尔也有休园日：2026 年 12 月 10 日，以及 2027 年 1 月 13 日至 28 日的每周三、周四。
           </p>
           <Table head={["时期", "营业时间", "备注"]} rows={hoursRows} boldFirst />
           <p className={styles.bodyText} style={lastChecked}>

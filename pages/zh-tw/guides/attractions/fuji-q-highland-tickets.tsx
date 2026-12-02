@@ -27,6 +27,7 @@ import {
   fujiQHighlandPass,
   fujiQHighlandQPack,
   fujikawaguchikoHotels,
+  fujiPhotographyDayTour,
   kawaguchikoYamanakakoBusTour,
   mtFujiPass,
   naritaLimousineBus,
@@ -48,15 +49,20 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Hong Kong results use (funtime.com.tw, colatour.com.tw, tw.trip.com, matcha-jp.com/tw,
 // wingontravel.com). Ride names stay in English apart from the two whose Japanese kanji name is
 // the official one (戰慄迷宮, 絕望要塞).
+//
+// 2 Dec 2026 (task-jtk-20261202-R01): brought in line with the English page's R01 changes — the
+// price calendar (December 2026 ¥7,200–¥7,900, 12 Jan to early Feb 2027 ¥6,000), the official
+// date-change and Toku-Q cancellation rules, the where-to-buy table, the Toku-Q Klook cards and the
+// January 2027 hours. Figures re-read on fujiq.jp and bus.fujikyu.co.jp on 2 Dec 2026.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/fuji-q-highland-tickets";
-const TITLE = "富士急樂園門票 2026：一日券價格、免費入園與優先券";
-const H1 = "富士急樂園門票 2026：票價、免費入園與一日券";
+const TITLE = "富士急樂園門票 2026：票價、一日券 Free Pass、入園費";
+const H1 = "富士急樂園門票 2026：票價、一日券 Free Pass、入園費";
 const DESC =
-  "富士急樂園門票 2026：免費入園，一日券依日期 ¥6,000–¥7,900，大型雲霄飛車每次 ¥2,000，搭 4 項以上買一日券較划算。";
+  "富士急樂園入園費免費，一日券依日期 ¥6,000–¥7,900，大型雲霄飛車每次 ¥2,000。另比較 Toku-Q Pack 與各購票管道。";
 
-const LAST_CHECKED = "2026-11-23";
+const LAST_CHECKED = "2026-12-02";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 
 const OFFICIAL = {
@@ -68,6 +74,8 @@ const OFFICIAL = {
   hours: "https://www.fujiq.jp/en/schedule/index.html",
   hotel: "https://www.fujiq.jp/en/relate/index.html",
   bus: "https://bus.fujikyu.co.jp/highway/detail/id/1",
+  calendar: "https://www.fujiq.jp/ticket/OP/202612OP.pdf",
+  change: "https://www.fujiq.jp/ticket/m08jja0000000fet.html",
 };
 
 const QPACK_URL = klookFor(fujiQHighlandQPack.url, LOCALE);
@@ -80,7 +88,7 @@ const lastChecked = { marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--te
 const priceRows = [
   ["該買哪一種", "大型雲霄飛車 4 次以上 → 一日券", "1–2 次 → 免費入園後按次付費；從東京搭巴士 → Toku-Q Pack"],
   ["入園（免費入園券）", "免費（¥0）", "僅限入園，搭乘遊樂設施須至園內售票機另外購票"],
-  ["一日券（Free Pass）", "依日期 ¥6,000 – ¥7,900", "全天無限次搭乘遊樂設施，園方公告不適用的設施除外"],
+  ["一日券（Free Pass）", "依日期 ¥6,000 – ¥7,900", "全天無限次搭乘遊樂設施，園方公告不適用的設施除外。2026 年 12 月 ¥7,200 – ¥7,900，2027 年 1 月 12 日至 2 月初 ¥6,000"],
   ["午後券", "依日期 ¥4,100 – ¥6,000", "13:00 起無限次搭乘"],
   ["Sunset★Night Pass", "¥3,700 / ¥4,000", "營業至 19:00 以後的日期，可自 16:00 起使用；只在當天於園內販售"],
   ["湯瑪士樂園券", "依日期 ¥3,000 – ¥3,500", "可搭湯瑪士樂園全部 12 項設施；湯瑪士樂園以外的設施另外付費"],
@@ -115,12 +123,46 @@ const compareRows = [
   ["優先券（富士急樂園的快速通關券）", "依設施與時段而定；各年齡同價", "縮短一項設施的等候時間；仍須另外持有一日券或單次搭乘券。3 天前 18:00 起線上販售"],
 ];
 
+// Where to buy, as on the English page. Row 1 is the answer.
+const buyRows = [
+  ["在哪裡買", "日期可能變動選官方網站，想用中文結帳或要含巴士的套票選 Klook，當天才決定就到售票櫃檯", "—", "—"],
+  ["富士急官方線上（fujiq.jp）", "指定日期，成人依日期 ¥6,000 – ¥7,900", "請事先購買，當天請至售票櫃檯", "不可退票；購買日起 60 天內、使用日當天 23:00 前可更改日期"],
+  ["園內售票櫃檯", "與線上相同的日期別票價", "可以；Sunset★Night Pass（16:00 起）只在這裡販售", "購買後不可退票"],
+  ["Toku-Q Pack（官方線上或富士急客服中心）", "巴士座位與一日券以同一日期預約，價格依出發地而定", "高速巴士套票須預約", "不可更改日期；取消手續費 10 天前至 2 天前 10%，前一天起 20%，發車後不退款"],
+  ["Klook", "一日券、入園券或 Q Pack（一日券 + 巴士）", "依商品而定", "依商品而定，結帳前請確認條件"],
+];
+
+// Directly under the Toku-Q answer: Klook's Tokyo-departure bus options and a coach day tour.
+const tokuQCards: KlookSameDayCard[] = [
+  {
+    label: "富士急樂園 Q Pack（一日券 + 高速巴士）",
+    ctaLabel: "查看 Q Pack（一日券 + 巴士）→",
+    url: QPACK_URL,
+    kind: "一日券 + 巴士",
+    why: "相當於 Toku-Q Pack 的 Klook 商品，可用中文介面預訂一日券與新宿或上野出發的來回高速巴士。",
+  },
+  {
+    label: "東京–富士山高速巴士",
+    ctaLabel: "查看富士山高速巴士 →",
+    url: klookFor(tokyoMtFujiHighwayBus.url, LOCALE),
+    kind: "巴士",
+    why: "只預約巴士座位，適合在園內購買一日券或按次付費的旅客。巴士在河口湖之前停靠富士急樂園。",
+  },
+  {
+    label: "東京出發富士山風景攝影一日遊",
+    ctaLabel: "查看富士山一日遊 →",
+    url: klookFor(fujiPhotographyDayTour.url, LOCALE),
+    kind: "一日遊",
+    why: "適合同行者中不搭雲霄飛車的人：從東京搭巴士遊覽新倉山淺間公園五重塔、河口湖與忍野八海。",
+  },
+];
+
 const hoursRows = [
-  ["簡答", "9:00 或 10:00 開園，17:00 – 20:00 閉園", "營業時間依日期而異，出發前請查看當月營業時間表"],
-  ["2026 年 11 月", "9:00 – 18:00 / 19:00 / 20:00", "11 月 30 日 10:00 – 17:00；11 月沒有休園日"],
+  ["簡答", "9:00 或 10:00 開園，17:00 – 19:00 閉園", "營業時間依日期而異，出發前請查看當月營業時間表"],
   ["2026 年 12 月平日（至 25 日）", "10:00 – 17:00", "12 月 10 日（四）休園"],
   ["2026 年 12 月週末", "9:00 – 18:00", "12 月 5–6 日、12–13 日、19–20 日"],
   ["2026 年 12 月 26 – 30 日", "9:00 – 19:00", "12 月 31 日自 9:00 起營業至隔天 1:00"],
+  ["2027 年 1 月", "1 月 1–2 日 9:00 – 19:00，之後大多 10:00 – 17:00", "1 月 13–14 日、20–21 日、27–28 日休園"],
   ["施工暫停營運的設施", "—", "Tentekomai 2026 年 10 月 5 日至 2027 年 7 月下旬（預定）；摩天輪 2026 年 11 月 9 日至 2027 年 1 月 31 日；Red Tower 暫停營運"],
 ];
 
@@ -194,7 +236,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年富士急樂園門票多少錢？",
-    a: `富士急樂園免費入園，搭乘遊樂設施才需要付費：一日券 18–64 歲成人 ¥6,000 至 ¥7,900、國高中生 ¥5,500 至 ¥7,400、國小學生 ¥4,400 至 ¥5,100、1 歲以上幼兒與 65 歲以上長者 ¥2,100 至 ¥2,600。13:00 起可用的午後券成人 ¥4,100 至 ¥6,000。大型雲霄飛車搭乘一次 ¥2,000。以上為${CHECKED}於 fujiq.jp 確認的票價。`,
+    a: `富士急樂園免費入園，搭乘遊樂設施才需要付費：一日券 18–64 歲成人 ¥6,000 至 ¥7,900、國高中生 ¥5,500 至 ¥7,400、國小學生 ¥4,400 至 ¥5,100、1 歲以上幼兒與 65 歲以上長者 ¥2,100 至 ¥2,600。依官方票價日曆，成人一日券 2026 年 12 月為 ¥7,200 至 ¥7,900，2027 年 1 月 12 日至 2 月初為 ¥6,000。13:00 起可用的午後券成人 ¥4,100 至 ¥6,000。大型雲霄飛車搭乘一次 ¥2,000。以上為${CHECKED}於 fujiq.jp 確認的票價。`,
   },
   {
     q: "富士急樂園入園免費嗎？",
@@ -209,23 +251,23 @@ const faqItems: FaqItem[] = [
     a: `富士急樂園推出的套票：往返富士急樂園的直達高速巴士加上一日券，從東京、靜岡周邊 30 個以上地點及名古屋、京都、大阪出發，價格依出發地而定。從新宿高速巴士總站（Busta新宿）出發的 Super Toku-Q Pack 另包含一次於 9:00 至 10:00 優先搭乘指定雲霄飛車的資格，成人 ¥11,100、國高中生 ¥10,700、國小學生 ¥7,100。${CHECKED}於 fujiq.jp 與 bus.fujikyu.co.jp 確認。`,
   },
   {
-    q: "富士急樂園有快速通關券嗎？",
-    a: `有，富士急稱為優先券（Priority Ticket）。可縮短其中一項指定熱門遊樂設施的等候時間，價格依設施與時段而定，各年齡同價，線上售票自使用日期前 3 天的 18:00 開始，至指定使用時段前 60 分鐘截止，數量有限。您仍需另外持有一日券或搭乘券。至於可在正式開園前入園的優先入園一日券，2026 年 12 月 1 日至 2027 年 2 月 5 日暫停販售。${CHECKED}確認。`,
+    q: "富士急樂園門票可以在哪裡事先購買？",
+    a: `可在富士急官方線上售票網站或 Klook 購買。官方網站以與園內售票櫃檯相同的日期別票價販售一日券、午後券與湯瑪士樂園券，不能退票，但可在購買日起 60 天內、預約日期當天 23:00 前更改使用日期。Klook 以中文介面販售一日券、入園券與含巴士的 Q Pack。Toku-Q Pack 在富士急官方網站或富士急客服中心販售。${CHECKED}確認。`,
   },
 ];
 
 const moreFaqItems: FaqItem[] = [
   {
+    q: "富士急樂園有快速通關券嗎？",
+    a: `有，富士急稱為優先券（Priority Ticket）。可縮短其中一項指定熱門遊樂設施的等候時間，價格依設施與時段而定，各年齡同價，線上售票自使用日期前 3 天的 18:00 開始，至指定使用時段前 60 分鐘截止，數量有限。您仍需另外持有一日券或搭乘券。至於可在正式開園前入園的優先入園一日券，2026 年 12 月 1 日至 2027 年 2 月 5 日暫停販售。${CHECKED}確認。`,
+  },
+  {
     q: "從新宿怎麼去富士急樂園？",
     a: `從新宿高速巴士總站（Busta新宿）搭富士急高速巴士，到富士急樂園站約 1 小時 40 分，成人車資 ¥2,200 起（線上購票 ¥2,000），遇到塞車時車程會更長。富士急樂園是河口湖站的前一站。Toku-Q Pack 與 Klook 的 Q Pack 都包含來回巴士車票與一日券。巴士時間為${CHECKED}於富士急巴士網站確認。`,
   },
   {
-    q: "富士急樂園門票可以在哪裡事先購買？",
-    a: `富士急官方線上售票網站販售一日券、午後券、湯瑪士樂園券與僅限線上的優先入園一日券；Klook 販售一日券與含巴士的 Q Pack。Toku-Q Pack 在富士急官方線上網站與富士急客服中心販售。官方門票購買後不能退票，也不能更改人數或年齡區分。${CHECKED}確認。`,
-  },
-  {
     q: "富士急樂園的營業時間是幾點？",
-    a: `依日期而異。2026 年 11 月 9:00 開園，18:00 至 20:00 之間閉園；12 月大多數平日 10:00 至 17:00、週末 9:00 至 18:00，12 月 10 日休園。富士急會公布每月營業時間表與每天暫停營運的設施。${CHECKED}於 fujiq.jp 確認。`,
+    a: `依日期而異。2026 年 12 月大多數平日 10:00 至 17:00、週末 9:00 至 18:00，12 月 10 日休園，12 月 26 日至 30 日為 9:00 至 19:00。2027 年 1 月大多為 10:00 至 17:00，1 月 13 日至 28 日每週三、週四休園。富士急會公布每月營業時間表與每天暫停營運的設施。${CHECKED}於 fujiq.jp 確認。`,
   },
   {
     q: "富士急樂園有哪些代表性的雲霄飛車？",
@@ -367,11 +409,11 @@ export default function ZhTwFujiQHighlandTicketsPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>富士急樂園免費入園，成人一日券（Free Pass）依日期不同，票價為 ¥6,000 至 ¥7,900。</strong>
-            大型雲霄飛車 FUJIYAMA、高飛車（Takabisha）、Eejanaika 與 ZOKKON 每次 ¥2,000，所以
-            <strong>如果會搭乘 4 次以上，就買一日券</strong>；只搭一兩項就按次付費。從新宿高速巴士總站（Busta新宿）出發的
-            Super Toku-Q Pack，包含來回巴士車票、一日券及一次優先搭乘資格，成人 ¥11,100。以上為{CHECKED}於 fujiq.jp
-            確認的票價。
+            <strong>富士急樂園入園費 ¥0，成人一日券（Free Pass）依官方票價日曆為 ¥6,000 至 ¥7,900。</strong>
+            2026 年 12 月為 ¥7,200 至 ¥7,900，2027 年 1 月 12 日至 2 月初為 ¥6,000。不買一日券的話，大型雲霄飛車每次
+            ¥2,000、其他刺激型設施每次 ¥1,500、湯瑪士樂園設施每次 ¥500，所以
+            <strong>會搭乘大型雲霄飛車 4 次以上，買一日券比較便宜</strong>。官方網站與園內售票櫃檯的日期別票價相同，官方線上門票可在購買日起
+            60 天內更改使用日期；Klook 則可用中文介面結帳，並提供一日券加巴士的 Q Pack。以上為{CHECKED}於 fujiq.jp 確認的票價。
           </p>
         </section>
 
@@ -478,13 +520,22 @@ export default function ZhTwFujiQHighlandTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>Toku-Q Pack</span>
           <h2 className={styles.sectionTitle}>Toku-Q Pack 是什麼？</h2>
           <p className={styles.bodyText}>
-            Toku-Q Pack 是富士急的套票，內容是往返富士急樂園的直達高速巴士加上一日券，價格依出發地而定。從新宿高速巴士總站出發的
+            Toku-Q Pack（Toku Q Pack，得Qパック）是富士急的套票，內容是往返富士急樂園的直達高速巴士加上一日券，價格依出發地而定。從新宿高速巴士總站出發的
             Super Toku-Q Pack 另包含一次於 9:00 至 10:00 優先搭乘指定雲霄飛車的資格，成人 ¥11,100。比較一下：新宿巴士線上購票（單程
             ¥2,000）再另外買一日券，依日期合計 ¥10,000 至 ¥11,900。
           </p>
+          <p className={styles.bodyText}>
+            Toku-Q Pack 在富士急官方線上網站或富士急客服中心販售，從東京、靜岡周邊 30 個以上地點及名古屋、京都、大阪出發。預約後不能更改使用日期，須重新預約並取消原預約；取消手續費為使用日 10
+            天前至 2 天前 10%，前一天起至發車前 20%。{CHECKED}確認。
+          </p>
+          <KlookSameDayCards
+            heading="在 Klook 預訂東京出發：一日券 + 巴士、只買巴士、富士山一日遊"
+            cards={tokuQCards}
+            adPlacement="tokuq-cards"
+          />
           <Table head={["選項", "價格", "內容"]} rows={compareRows} boldFirst />
           <p className={styles.bodyText} style={lastChecked}>
-            {checkedLine(OFFICIAL.superTokuQ, OFFICIAL.tokuQ, OFFICIAL.priority, OFFICIAL.bus)}
+            {checkedLine(OFFICIAL.superTokuQ, OFFICIAL.tokuQ, OFFICIAL.change, OFFICIAL.priority, OFFICIAL.bus)}
           </p>
           <p className={styles.bodyText}>
             優先券是樂園的快速通關券：可縮短富士急樂園指定遊樂設施（包括 FUJIYAMA、ZOKKON、Takabisha 與 Eejanaika）中其中一項的等候時間，各年齡同價，數量有限，每次最多購買
@@ -505,13 +556,19 @@ export default function ZhTwFujiQHighlandTicketsPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        <section className={styles.bodySection}>
+        <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>事先購票</span>
           <h2 className={styles.sectionTitle}>富士急門票可以在哪裡事先購買？</h2>
           <p className={styles.bodyText}>
-            可透過兩個管道購票：富士急官方線上售票網站及 Klook。官方網站販售指定日期的一日券、午後券與湯瑪士樂園券，另有僅限線上的優先入園一日券與虛擬排隊一日券（販售至前一天）。Toku-Q
-            Pack 在同一個官方網站或富士急客服中心販售。官方門票購買後不能退票，也不能更改人數或年齡區分；Sunset★Night Pass
-            只在當天 16:00 起於園內販售。{CHECKED}確認。
+            日期可能變動的話，請在富士急官方網站購買，購買日起 60 天內可更改使用日期。想用中文介面結帳，或想買一日券加巴士的套票，選
+            Klook；園內售票櫃檯則以相同的日期別票價，當天販售同樣的一日券。
+          </p>
+          <Table head={["購買管道", "日期與票價", "當天購買", "取消或更改"]} rows={buyRows} boldFirst />
+          <p className={styles.bodyText} style={lastChecked}>
+            {checkedLine(OFFICIAL.ticket, OFFICIAL.change, OFFICIAL.tokuQ)}
+          </p>
+          <p className={styles.bodyText}>
+            官方網站另有僅限線上的優先入園一日券與虛擬排隊一日券（販售至前一天）。官方門票購買後不能退票、不能部分取消，也不能更改人數或年齡區分。{CHECKED}確認。
           </p>
           <p className={styles.bodyText}>
             Klook 販售一日券、入園券與 Q Pack（一日券加上新宿或上野出發的來回高速巴士），可用中文介面結帳。富士急樂園一日遊也能安排在東京一週的行程中：
@@ -537,7 +594,7 @@ export default function ZhTwFujiQHighlandTicketsPage({ updated }: { updated: Pag
           <h2 className={styles.sectionTitle}>Highland Resort Hotel &amp; Spa 值得住嗎？</h2>
           <p className={styles.bodyText}>
             如果您想在當天來回的遊客抵達前就搭乘雲霄飛車，這間飯店就值得入住。Highland Resort Hotel &amp; Spa 是富士急的官方飯店，與樂園直接相連，正前方就是富士山。富士急樂園公布官方飯店住客可享的兩項優惠：優先入園（該時段只有部分設施營運），以及住宿期間代為保管行李。高速巴士站就在飯店停車場內，飯店有湯瑪士與火影忍者主題客房，角落小夥伴主題客房於
-            11 月 28 日開幕。{CHECKED}確認。
+            2026 年 11 月 28 日起開放。{CHECKED}確認。
           </p>
           <p className={styles.bodyText}>
             如果您比起一早搭乘遊樂設施，更重視景觀與溫泉，再往前一站就是河口湖，
@@ -559,7 +616,8 @@ export default function ZhTwFujiQHighlandTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>營業時間</span>
           <h2 className={styles.sectionTitle}>富士急樂園的營業時間是幾點？</h2>
           <p className={styles.bodyText}>
-            富士急依日期在 9:00 或 10:00 開園，17:00 至 20:00 之間閉園，園方也設有休園日，2026 年的休園日為 12 月 10 日。
+            富士急依日期在 9:00 或 10:00 開園，17:00 至 19:00 之間閉園，園方也設有休園日：2026 年 12 月 10 日，以及 2027 年 1 月 13
+            日至 28 日的每週三、週四。
           </p>
           <Table head={["時期", "營業時間", "備註"]} rows={hoursRows} boldFirst />
           <p className={styles.bodyText} style={lastChecked}>

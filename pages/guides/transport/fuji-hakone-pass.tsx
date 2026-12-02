@@ -144,7 +144,11 @@ export default function FujiHakonePassPage({ updated }: { updated: PageUpdated }
           days themselves, the{" "}
           <Link href="/guides/attractions/hakone-2-day-itinerary" style={linkStyle}>Hakone 2 day itinerary</Link>{" "}
           and the{" "}
-          <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={linkStyle}>Kawaguchiko day trip from Tokyo</Link>. A
+          <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={linkStyle}>Kawaguchiko day trip from Tokyo</Link>.
+          The Fujikyu Railway leg the pass covers also stops at Fuji-Q Highland Station, where entry is free and
+          the ride pass is priced by date — see our{" "}
+          <Link href="/guides/attractions/fuji-q-highland-tickets" style={linkStyle}>Fuji-Q Highland tickets</Link>{" "}
+          guide. A
           night by the lake? See{" "}
           <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" style={linkStyle}>Kawaguchiko ryokan with a Mt. Fuji view</Link>;
           for a night on the Hakone side, our{" "}
