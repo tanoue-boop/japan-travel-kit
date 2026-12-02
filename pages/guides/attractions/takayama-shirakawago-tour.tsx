@@ -814,7 +814,9 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
             <Link href="/guides/transport/shinkansen-guide">shinkansen guide</Link> the rest. If the tour is one
             day of two in Kanazawa, our{" "}
             <Link href="/guides/attractions/kanazawa-2-day-itinerary">Kanazawa 2 day itinerary</Link> plans the
-            city day around it.
+            city day around it. Without a tour, our{" "}
+            <Link href="/guides/attractions/takayama-3-day-itinerary">Takayama itinerary (3 days)</Link> does the same
+            village on the route bus from a Takayama hotel, then Kanazawa or Nagoya on Day 3.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shirakawagoTakayamaKanazawaDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -739,7 +739,9 @@ export default function Nagoya2DayItineraryPage({ updated }: { updated: PageUpda
             Take a coach day to Takayama and Shirakawa-go from Nagoya Station instead: about two hours in each, on a
             long day out. Our <Link href="/guides/attractions/takayama-shirakawago-tour">Takayama and Shirakawa-go
             tour guide</Link> compares the departures. Read the cancellation and weather terms on the listing before you book —
-            on a two-day trip there is no spare day to move to.
+            on a two-day trip there is no spare day to move to. With three more days, the{" "}
+            <Link href="/guides/attractions/takayama-3-day-itinerary">Takayama itinerary (3 days)</Link> takes the Hida
+            from Nagoya (about 2 hours 20 minutes) and sleeps two nights in Takayama instead.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={takayamaShirakawagoNagoyaDayTrip.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

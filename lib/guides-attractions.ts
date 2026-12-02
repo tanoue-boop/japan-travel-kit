@@ -513,6 +513,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/takayama-3-day-itinerary",
+    badge: "Itinerary",
+    title: "Takayama Itinerary 3 Days: Shirakawa-go, Kanazawa & Nagoya",
+    desc: "Two nights in Takayama: the Hida from Nagoya (about 2 hr 20 min), the old town and the Jinya (¥500), Shirakawa-go by the ¥2,900 Nohi Bus, then the Shinhotaka Ropeway and the ¥4,400 bus to Kanazawa, or Gero Onsen back to Nagoya — timed days, pass maths and winter checks.",
+    group: "cities",
+    // Gifu, outside the three city hubs — same call as kanazawa-2-day-itinerary.
+    city: "other",
+  },
+  {
     href: "/guides/attractions/kyushu-5-day-itinerary",
     badge: "Itinerary",
     title: "Kyushu 5 Day Itinerary (2026): Fukuoka, Beppu, Kumamoto and Takachiho",

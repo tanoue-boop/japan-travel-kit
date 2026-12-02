@@ -114,6 +114,7 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
           <Link href="/guides/transport/shirakawa-go-bus" style={linkStyle}>Shirakawa-go bus</Link>. In winter, add the
           <Link href="/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>Shirakawa-go winter light-up</Link>; for trains, see the
           <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku Area Pass</Link>.
+          {" "}The ropeway is Day 3 of our <Link href="/guides/attractions/takayama-3-day-itinerary" style={linkStyle}>Takayama itinerary (3 days)</Link>: the 7:40 Nohi Bus from Takayama reaches the ropeway at 9:16, with the bus to Kanazawa in the afternoon.
         </p>
       }
       faq={[

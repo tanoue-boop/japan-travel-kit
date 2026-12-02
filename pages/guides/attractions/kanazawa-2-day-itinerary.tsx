@@ -485,7 +485,9 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             reserved bus or a tour, so it goes on the day you can fix a month ahead. Our{" "}
             <Link href="/guides/attractions/takayama-shirakawago-tour">Takayama and Shirakawa-go tour guide</Link>{" "}
             compares the tours from Kanazawa, Nagoya and Takayama; this page is about fitting Shirakawa-go into two
-            days in Kanazawa.
+            days in Kanazawa. Sleeping in Takayama instead? The{" "}
+            <Link href="/guides/attractions/takayama-3-day-itinerary">Takayama Shirakawa-go Kanazawa itinerary</Link>{" "}
+            runs the same buses the other way, ending in Kanazawa on Day 3.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -576,7 +576,9 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             Kanazawa days with Shirakawa-go are planned in our{" "}
             <Link href="/guides/attractions/kanazawa-2-day-itinerary">Kanazawa 2 day itinerary</Link>, and a January
             route built around the light-up in our{" "}
-            <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>.
+            <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>. With two nights in
+            Takayama, our <Link href="/guides/attractions/takayama-3-day-itinerary">Takayama itinerary (3 days)</Link>{" "}
+            shows how to move the old town to the daytime and take Nohi Bus&apos;s light-up bus in the afternoon.
           </p>
         </section>
 
