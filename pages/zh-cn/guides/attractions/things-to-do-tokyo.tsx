@@ -564,7 +564,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             它涵盖东京 Metro 与都营地铁，但不含 JR，所以山手线不能坐。完整的回本计算请看{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket" style={linkStyle}>东京地铁通票攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket" style={linkStyle}>东京地铁通票攻略</Link>。
             票价与车费读自 tokyometro.jp，核查日期 {SUBWAY_CHECKED}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

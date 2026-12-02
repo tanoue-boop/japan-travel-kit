@@ -605,8 +605,8 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
               東京交通攻略（英文）
             </Link>
             說明搭乘百合海鷗線與臨海線時如何使用 IC 卡及周遊卡，而這兩條路線都不適用{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket" hrefLang="en" style={linkStyle}>
-              東京地鐵通票（英文）
+            <Link href="/zh-tw/guides/attractions/tokyo-subway-ticket" style={linkStyle}>
+              東京地鐵券
             </Link>
             ，請特別留意。
           </p>
@@ -723,7 +723,7 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票（2026）：一日券價格與交通（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京 3 天行程（2026）：要買什麼票、依什麼順序（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京必做清單：哪些要提前購票、哪些可以直接去" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "東京地鐵通票（2026）：24、48、72 小時（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
           ]}
         />

@@ -357,6 +357,16 @@ const SEARCH_TERMS = {
     ko: "오사카 메트로 1일권",
     th: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน",
   },
+  // Added 2026-12-02 (TR02): the Tokyo Subway Ticket as Korean (tokyometro.jp/kr, trvlogue.com/ko,
+  // yanolja), Taiwan / Hong Kong (bring-you.info, fun-japan.jp/tw and /hk) and Simplified
+  // (pelago.com/zh) results write it. Thai results come back under the Latin name, which leads
+  // the Thai title, with ตั๋วรถไฟใต้ดินโตเกียว after it.
+  "/guides/attractions/tokyo-subway-ticket": {
+    "zh-tw": "東京地鐵券",
+    "zh-cn": "东京地铁通票",
+    ko: "도쿄 서브웨이 티켓",
+    th: "Tokyo Subway Ticket",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

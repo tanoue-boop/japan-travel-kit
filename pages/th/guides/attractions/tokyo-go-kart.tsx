@@ -614,7 +614,7 @@ export default function ThTokyoGoKartPage({ updated }: { updated: PageUpdated })
             { href: "/guides/attractions/things-to-do-tokyo", title: "กิจกรรมน่าทำในโตเกียว (2026): อะไรต้องจองก่อน อะไรไปได้เลย (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "กิจกรรมสัมผัสประสบการณ์ซามูไรและนินจาในโตเกียว (2026): ควรจองแบบไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-food-tour", title: "ทัวร์ชิมอาหารในโตเกียว (2026): เลือกย่านไหนดี และทัวร์มีข้อดีอย่างไร (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket (2026): 24, 48 หรือ 72 ชั่วโมง คุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000" },
             { href: "/th", title: "คู่มือเที่ยวญี่ปุ่นเพิ่มเติม →" },
           ]}
         />

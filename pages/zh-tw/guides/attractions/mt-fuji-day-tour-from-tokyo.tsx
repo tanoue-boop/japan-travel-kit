@@ -392,7 +392,7 @@ export default function ZhMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "箱根一日遊（東京出發．2026）：周遊券價格 vs 一日遊行程（英文）" },
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "富士山自助一日遊（東京出發．2026）：自己怎麼去（英文）" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "東京地鐵通票（2026）：24、48 還是 72 小時，值得買嗎？（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：價格、值不值得與購買方式（英文）" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },

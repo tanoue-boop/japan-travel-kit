@@ -1327,7 +1327,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
               巴士＋东京地铁通票组合
             </KlookLink>
             ；通票本身值不值得，请看我们的{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket">东京地铁通票攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket">东京地铁通票攻略</Link>。
           </p>
         </section>
 
@@ -1432,7 +1432,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "东京住宿区域攻略（2026）：按线路与机场比较最佳区域（英文）" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士（2026）：成田与羽田的票价、时间与站点（英文）" },
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：电车、地铁与 IC 卡（英文）" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票（2026）：24、48 或 72 小时，值得买吗？（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：去日本旅游值得买吗？（英文）" },
             { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 与使用方法（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程（2026）：要订什么、按什么顺序（英文）" },

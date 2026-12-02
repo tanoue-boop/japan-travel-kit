@@ -870,7 +870,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             前往晴空塔的交通最简单：塔就建在东京晴空塔站和押上站上方，而押上是地铁站——所以如果你有
-            <Link href="/guides/attractions/tokyo-subway-ticket">东京地铁通票（英文）</Link>，
+            <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket">东京地铁通票</Link>，
             前往晴空塔的地铁线路也在通票适用范围内。东京地铁与都营地铁怎么衔接，请看我们的
             <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>。
           </p>
@@ -915,7 +915,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京三日游行程（2026）：要订什么、按什么顺序订（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "东京塔门票（2026）：票价、Main Deck 与 Top Deck 对比及预订方式（英文）" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票（2026）：24、48 还是 72 小时？值不值得买（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
             { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "华纳兄弟东京影城之旅门票（2026）：票价与预订方式（英文）" },
             { href: "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日游（东京出发·2026）：行程怎么选、五合目看什么" },
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票（2026）：票价、时间与预约方式" },

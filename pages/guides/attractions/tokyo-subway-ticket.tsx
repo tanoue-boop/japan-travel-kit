@@ -18,6 +18,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { PRICES } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Every price, fare and rule on this page was read off tokyometro.jp on 8 November 2026:
 //   /en/ticket/travel/   Tokyo Subway Ticket prices, validity, lines, who can buy, QR version
@@ -273,6 +274,7 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket" />
+        {hreflangLinks("/guides/attractions/tokyo-subway-ticket")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket" />

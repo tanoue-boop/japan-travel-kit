@@ -536,7 +536,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             它涵蓋東京Metro與都營地下鐵，但不含 JR，所以山手線不能搭。完整的回本計算請看{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket" style={linkStyle}>東京地鐵通票攻略（英文）</Link>。
+            <Link href="/zh-tw/guides/attractions/tokyo-subway-ticket" style={linkStyle}>東京地鐵券攻略</Link>。
             票價與車資讀自 tokyometro.jp，查核日 {SUBWAY_CHECKED}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

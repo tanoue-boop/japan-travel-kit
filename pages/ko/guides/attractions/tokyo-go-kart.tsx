@@ -669,7 +669,7 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 미리 예약할 곳과 바로 갈 수 있는 곳(영어)" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "도쿄 사무라이·닌자 체험(2026): 어떤 체험을 예약할까(영어)" },
             { href: "/guides/attractions/tokyo-food-tour", title: "도쿄 푸드 투어(2026): 추천 지역과 투어 내용(영어)" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓(2026): 24, 48, 72시간권은 얼마나 이득일까(영어)" },
+            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
             { href: "/ko", title: "일본 여행 준비 가이드 더 보기 →" },
           ]}
         />

@@ -645,8 +645,8 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
               도쿄 교통 가이드(영어)
             </Link>
             에서 유리카모메와 린카이선을 IC 카드와 패스로 이용하는 방법을 정리했고,{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket" hrefLang="en" style={linkStyle}>
-              도쿄 서브웨이 티켓(영어)
+            <Link href="/ko/guides/attractions/tokyo-subway-ticket" style={linkStyle}>
+              도쿄 서브웨이 티켓
             </Link>
             은 두 노선 모두에 사용할 수 없다는 점을 알아 두세요.
           </p>
@@ -776,7 +776,7 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 입장권(2026): 프리패스 가격과 가는 방법 (영어)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예매할까 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 할 것(2026): 미리 예매할 곳과 그냥 갈 곳 (영어)" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓(2026): 24, 48, 72시간권 (영어)" },
+            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드 (영어)" },
           ]}
         />

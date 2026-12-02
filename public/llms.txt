@@ -468,6 +468,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [東京到京都新幹線 2026：票價、車程時間與最便宜的方式](https://www.japan-travel-kit.com/zh-tw/guides/transport/tokyo-to-kyoto): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/tokyo-to-kyoto
 - [兼六園門票 2026：開放時間與免費入園](https://www.japan-travel-kit.com/zh-tw/guides/attractions/kenrokuen-garden-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/kenrokuen-garden-tickets
 - [大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/osaka-metro-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
+- [東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-subway-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 - [日本景點門票攻略（2026）：官方票價、預約方式與一日遊](https://www.japan-travel-kit.com/zh-tw/guides/attractions): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 简体中文 (Simplified Chinese edition)
@@ -514,6 +515,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [东京到京都新干线 2026：票价、车程时间与最便宜的方式](https://www.japan-travel-kit.com/zh-cn/guides/transport/tokyo-to-kyoto): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/tokyo-to-kyoto
 - [兼六园门票 2026：开放时间与免费入园](https://www.japan-travel-kit.com/zh-cn/guides/attractions/kenrokuen-garden-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/kenrokuen-garden-tickets
 - [大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/osaka-metro-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
+- [东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-subway-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 - [日本景点门票攻略（2026）：官方票价、预约方式与一日游](https://www.japan-travel-kit.com/zh-cn/guides/attractions): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 한국어 (Korean edition)
@@ -557,6 +559,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법](https://www.japan-travel-kit.com/ko/guides/transport/tokyo-to-kyoto): 한국어 version of https://www.japan-travel-kit.com/guides/transport/tokyo-to-kyoto
 - [겐로쿠엔 입장료 2026: 운영 시간, 무료 입장](https://www.japan-travel-kit.com/ko/guides/attractions/kenrokuen-garden-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/kenrokuen-garden-tickets
 - [오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/osaka-metro-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
+- [도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-subway-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 
 ## ไทย (Thai edition)
 
@@ -599,6 +602,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา](https://www.japan-travel-kit.com/th/guides/transport/tokyo-to-kyoto): ไทย version of https://www.japan-travel-kit.com/guides/transport/tokyo-to-kyoto
 - [สวนเคนโรคุเอ็น ค่าเข้า 2026: เวลาเปิด เข้าฟรี](https://www.japan-travel-kit.com/th/guides/attractions/kenrokuen-garden-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/kenrokuen-garden-tickets
 - [Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/osaka-metro-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
+- [Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-subway-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 
 ## Site information
 

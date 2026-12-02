@@ -897,6 +897,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม",
     thLabel: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน",
   },
+  // Added 2026-12-02 (task jtk-20261202-TR02): Tokyo Subway Ticket (English page 1,004 impressions
+  // in 28 days). Titles lead with the pass as each market's results write it: 도쿄 서브웨이 티켓
+  // (tokyometro.jp/kr, trvlogue.com/ko, yanolja), 東京地鐵券 (bring-you.info, fun-japan.jp/tw and /hk),
+  // 东京地铁通票 (pelago.com/zh) and, for Thai, the Latin "Tokyo Subway Ticket" (tokyometro.jp/th,
+  // todolist-japan.com/th) with ตั๋วรถไฟใต้ดินโตเกียว after it.
+  {
+    en: "/guides/attractions/tokyo-subway-ticket",
+    zhTw: "/zh-tw/guides/attractions/tokyo-subway-ticket",
+    zhTitle: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000",
+    zhLabel: "東京地鐵券",
+    zhCn: "/zh-cn/guides/attractions/tokyo-subway-ticket",
+    zhCnTitle: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000",
+    zhCnLabel: "东京地铁通票",
+    ko: "/ko/guides/attractions/tokyo-subway-ticket",
+    koTitle: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000",
+    koLabel: "도쿄 서브웨이 티켓",
+    th: "/th/guides/attractions/tokyo-subway-ticket",
+    thTitle: "Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000",
+    thLabel: "Tokyo Subway Ticket",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

@@ -602,8 +602,8 @@ export default function ThTokyoJoypolisTicketsPage({ updated }: { updated: PageU
               คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)
             </Link>{" "}
             อธิบายการใช้สาย Yurikamome และ Rinkai กับบัตร IC และพาส และควรรู้ว่า{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket" hrefLang="en" style={linkStyle}>
-              Tokyo Subway Ticket (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/tokyo-subway-ticket" style={linkStyle}>
+              Tokyo Subway Ticket
             </Link>{" "}
             ใช้กับทั้งสองสายไม่ได้
           </p>
@@ -720,7 +720,7 @@ export default function ThTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "ตั๋ว Fuji-Q Highland (2026): ราคา Free Pass และการเดินทาง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): จองอะไร ตามลำดับไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "สิ่งที่ต้องทำในโตเกียว (2026): จองล่วงหน้าหรือเดินเข้าได้เลย (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket (2026): 24, 48 หรือ 72 ชั่วโมง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000" },
             { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
           ]}
         />
