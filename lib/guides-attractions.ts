@@ -330,7 +330,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sapporo-snow-festival-tours",
     badge: "Festival",
-    title: "Sapporo Snow Festival Tours (2027): 4–11 Feb, Free Sites",
+    title: "Sapporo Snow Festival 2027: Dates, Free Tickets & Tours",
     desc: "The 77th festival runs 4–11 February 2027 across Odori, Susukino and Tsudome, and all three are free on the committee's own FAQ — so what the tours are actually for is the other half of each day, at a February daily maximum of 0.4°C.",
     group: "daytrips",
     // Hokkaido is outside the three city hubs, so it reads as nationwide.

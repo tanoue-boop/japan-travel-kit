@@ -191,40 +191,46 @@ const bookingWindow = [
 
 // 18 Nov 2026: dates and admission re-read on snowfes.com/news/948.html and snowfes.com/faq/.
 // 20 Nov 2026 (I01): both re-read again — 2月4日（木）から11日（木・祝）の8日間, 大通・つどーむ・すすきの, 全会場無料, unchanged.
-const TODAY = dateLabel("2026-11-20", LOCALE);
+// 3 Dec 2026 (R07): snowfes.com/news/948.html and /faq/ re-read unchanged; Otaru Snow Light Path
+// 6–13 Feb 2027 from otaru.gr.jp/event/yukiakari2027. Same structure as the English page.
+const TODAY = dateLabel("2026-12-03", LOCALE);
 
 const factRows = [
-  { item: "삿포로 눈축제 2027(제77회)", fact: "2027년 2월 4일(목)~11일(목·공휴일), 8일간. 행사장 3곳 모두 입장 무료, 티켓 없음" },
-  { item: "오도리 행사장", fact: "오도리 공원 니시 1초메~11초메. 언제든 관람 가능, 조명 22:00까지" },
-  { item: "스스키노 행사장", fact: "에키마에도리 미나미 4조~6조. 언제든 관람 가능, 조명 23:00까지(마지막 날 22:00)" },
-  { item: "쓰도무 행사장(삿포로 커뮤니티 돔)", fact: "10:00~16:00. 입장 무료, 일부 체험 유료. 혼잡하면 체험 접수가 일찍 마감될 수 있음" },
-  { item: "연계 행사", fact: "삿포로 스노 스포츠 파크 2027, 2027년 2월 12~14일, 다이와하우스 프리미스트 돔" },
+  { item: "행사장 3곳 전체", dates: "2027년 2월 4일(목)~11일(목·공휴일), 8일간", hours: "오도리·스스키노는 언제든, 쓰도무는 낮 시간만", admission: "무료, 티켓 없음" },
+  { item: "오도리 행사장(오도리 공원 니시 1~11초메)", dates: "2027년 2월 4~11일", hours: "언제든 관람 가능, 조명 22:00까지", admission: "무료" },
+  { item: "스스키노 행사장(에키마에도리 미나미 4~6조)", dates: "2027년 2월 4~11일", hours: "언제든 관람 가능, 조명 23:00까지(마지막 날 22:00)", admission: "무료" },
+  { item: "쓰도무 행사장", dates: "2027년 2월 4~11일", hours: "10:00~16:00, 혼잡하면 체험 접수 조기 마감", admission: "입장 무료, 일부 체험 유료" },
+  { item: "삿포로 스노 스포츠 파크(연계 행사)", dates: "2027년 2월 12일(금)~14일(일)", hours: "미발표", admission: "미발표" },
+];
+
+const otaruRows = [
+  { item: "겹치는 기간", festival: "2027년 2월 4~11일", otaru: "2027년 2월 6~13일, 2월 6~11일이 겹침" },
+  { item: "볼거리", festival: "대형 눈 조각(오도리), 얼음 조각(스스키노), 눈 미끄럼틀(쓰도무)", otaru: "오타루 운하와 옛 데미야선을 따라 놓이는 눈빛(雪あかり), 오타루 포트 스퀘어의 대형 미끄럼틀과 세계 수프 축제" },
+  { item: "주요 행사장", festival: "오도리 공원, 스스키노, 쓰도무", otaru: "오타루 운하, 옛 데미야선, 오타루 예술촌, 오타루 포트 스퀘어" },
+  { item: "시간", festival: "오도리 조명 22:00, 스스키노 23:00, 쓰도무 10:00~16:00까지", otaru: "2027년 시간은 미발표(관광협회가 추후 안내)" },
+  { item: "삿포로에서 가는 법", festival: "시내, 지하철 1회 ¥210", otaru: "JR 쾌속 에어포트로 약 33~41분, 편도 ¥800" },
 ];
 
 const faqItems = [
   {
+    q: "삿포로 눈축제에 티켓이 필요한가요?",
+    a: `아니요. 실행위원회 FAQ의 답은 「全会場無料です」(전 행사장 무료)입니다. 오도리는 언제든 볼 수 있는 공원으로 조명은 22:00까지, 스스키노는 23:00까지(마지막 날 22:00), 쓰도무는 10:00~16:00 입장 무료이며 내부 일부 체험만 유료입니다. snowfes.com 확인일 ${TODAY}.`,
+  },
+  {
+    q: "삿포로 눈축제 기간은 언제인가요? (2027)",
+    a: `2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간이며, 실행위원회 공지와 FAQ에 따르면 오도리·스스키노·쓰도무 행사장 3곳 모두 같은 기간입니다. 연계 행사 삿포로 스노 스포츠 파크는 2027년 2월 12~14일 다이와하우스 프리미스트 돔에서 열립니다. 확인일 ${TODAY}.`,
+  },
+  {
     q: "삿포로 눈축제 투어 비용은 얼마인가요?",
-    a: `축제 자체는 무료입니다. 실행위원회 FAQ는 「全会場無料です」(전 행사장 무료)라고 답하며, 쓰도무 행사장 일부 체험 등만 유료입니다. 돈이 드는 것은 축제 전후의 가이드 당일 투어이고, 가격은 날짜별로 Klook에 표시되니 여행 날짜로 확인하세요. snowfes.com 확인일 ${TODAY}.`,
+    a: "축제 자체는 ¥0이므로 돈이 드는 것은 축제 전후의 일정입니다. Klook에는 삿포로 출발 하루 버스 투어(오타루·스노 파크, 아사히야마 동물원·비에이, 노보리베쓰·도야호), 반나절 투어(호텔 픽업과 바비큐가 있는 스노 파크, 조잔케이 온천, 시코쓰호 얼음 축제), 차량별 신치토세 공항 이동이 있습니다. 가격은 날짜에 따라 달라지니 여행 날짜로 상품을 열어 포함 사항을 확인하세요. 시코쓰호 얼음 축제 입장료는 상품에 따라 불포함입니다.",
   },
   {
     q: "삿포로 눈축제 여행은 얼마나 미리 예약해야 하나요?",
     a: "날짜가 정해지는 대로 숙소부터 예약하세요. 2027년 2월 4~11일 일정은 2026년 2월 11일부터 공개되어 있습니다. 오타루, 아사히야마 동물원, 시코쓰호 얼음 축제 같은 계절 한정 당일 투어는 취소 조건을 확인해 일정을 바꿀 수 있을 때, 12월 31일 무렵까지 예약해 두세요. 축제 행사장 자체는 예약할 것이 없습니다.",
   },
   {
-    q: "삿포로 눈축제에 티켓이 필요한가요?",
-    a: `아니요. 실행위원회 FAQ의 답은 「全会場無料です」입니다. 오도리는 언제든 볼 수 있는 공원으로 조명은 22:00까지, 스스키노는 23:00까지(마지막 날 22:00), 쓰도무는 10:00~16:00 입장 무료이며 내부 일부 체험만 유료입니다. 확인일 ${TODAY}.`,
-  },
-  {
-    q: "2027년 삿포로 눈축제는 언제인가요?",
-    a: `2027년 2월 4일부터 11일까지 8일간입니다. 위원회 공식 공지에 「2027年2月4日（木）から11日（木・祝）の8日間」이라고 적혀 있어 추정이 아닌 확정 날짜이며 행사장 3곳 모두 해당합니다. 연계 행사 さっぽろスノースポーツパーク2027이 2027년 2월 12~14일에 이어집니다. 쓰도무 행사장은 조명 종료 시간이 아니라 10:00~16:00의 운영 시간이 있는 유일한 행사장입니다. 확인일 ${OWN}. 위원회는 매회 폐막 공지에서 다음 해 날짜를 발표하며, 2027년 날짜는 2026년 2월 11일에 나왔습니다. 2028년을 찾는다면 그 공지를 먼저 보세요.`,
-  },
-  {
-    q: "삿포로 눈축제에 투어가 필요한가요?",
-    a: `아니요. 눈축제 투어라고 파는 상품이 있다면 의심해 보세요. 세 행사장 모두 입장 무료이고 그냥 들어갈 수 있으며, 오도리와 스스키노는 몇 블록 거리의 공원과 거리, 쓰도무는 지하철과 짧은 셔틀로 갑니다. 추가 요금을 내고 대기 시간을 줄이는 서비스도, 미리 확보할 입장권도 없습니다. 이 여행에서 투어가 실제로 유용한 것은 축제 관람에 쓰지 않는 나머지 반나절을 활용하는 일정입니다. 행사장은 모두 야외이고 2월 평균 일 최고기온은 ${FEB_MAX}이므로, 대부분은 낮에 실내나 시외로 갔다가 저녁에 조명이 켜진 오도리를 보고 싶어 합니다. 이 페이지의 상품이 바로 그것입니다. 오타루 운하, 아사히야마 동물원 겨울 일정, 시코쓰호 얼음 축제 저녁, 조잔케이 온천 반나절, 스노 파크입니다. 눈축제 투어는 하나도 없습니다. 존재하지도 않고 필요하지도 않기 때문입니다.`,
-  },
-  {
-    q: "눈축제 기간에는 어디에 묵어야 하나요?",
-    a: `삿포로역이나 스스키노입니다. 차이는 저녁에 무엇을 더 중시하느냐입니다. 삿포로역은 오도리역에서 지하철로 한 정거장 거리이며, 대부분 지하 통로로 이동할 수 있어, 2월 평균 일 최고기온이 ${FEB_MAX}일 때 전망 좋은 방보다 더 중요합니다. 신치토세에서 오는 쾌속 에어포트도 이곳에 내려 줍니다. 스스키노는 숙소 앞 거리가 바로 얼음 조각 행사장입니다. 행사장은 미나미 4조~6조의 에키마에도리를 따라 23:00까지 조명이 켜져 있어, 늦은 시간에도 막차 걱정 없이 걸어서 숙소로 돌아올 수 있습니다. 삿포로가 만실이면 오타루가 현실적인 대안입니다. JR 홋카이도 기준 쾌속 에어포트로 33~41분, ¥800이며 같은 시기에 눈빛거리 축제도 열립니다. 어디든 날짜가 2026년 2월부터 공개되어 있으니 가장 먼저 숙소를 예약해야 합니다.`,
+    q: "삿포로 눈축제와 오타루 눈빛거리 축제, 어디를 가야 하나요?",
+    a: `한 여행에서 둘 다 갈 수 있습니다. 오타루 관광협회 공지에 따르면 오타루 눈빛거리 축제는 2027년 2월 6~13일이라 2월 6~11일이 겹칩니다. 삿포로는 시내의 대형 눈·얼음 조각, 오타루는 운하와 옛 데미야선을 따라 놓이는 눈빛이며, 삿포로에서 JR 쾌속 에어포트로 약 33~41분, ¥800입니다. 오타루에 저녁 하루를 쓰고 나머지 저녁은 오도리와 스스키노에 남겨 두세요. 확인일 ${TODAY}.`,
   },
 ];
 
@@ -256,9 +262,10 @@ const festivalSameTrip: KlookTripPrepItem[] = [
 ];
 
 // 20 Nov 2026 (task-jtk-20261120-I01): title leads with the two Korean queries, 삿포로 눈축제 투어 and 삿포로 눈축제 2027.
-const TITLE = "삿포로 눈축제 투어 | 삿포로 눈축제 2027 일정·비용";
+// 3 Dec 2026 (R07): leads with the landing query 삿포로 눈축제 기간, plus 2027, free tickets and tours.
+const TITLE = "삿포로 눈축제 기간 2027: 티켓 무료·투어·오타루 비교";
 const DESC =
-  "삿포로 눈축제 2027은 2월 4~11일, 입장 무료. 삿포로 눈축제 투어는 오타루 등 당일 여행으로 12월 31일까지 Klook에서.";
+  "삿포로 눈축제 기간은 2027년 2월 4~11일, 세 행사장 모두 입장 무료라 티켓이 필요 없습니다. 투어 종류·예약 시기·오타루 비교.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -287,13 +294,13 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 업데이트 {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-삿포로 눈축제 투어: <br />삿포로 눈축제 2027 일정(2월 4~11일), 비용, 예약할 것
+삿포로 눈축제 기간 2027(2월 4~11일): <br />티켓은 무료, 투어 비용과 예약 시기
 </h1>
           <p className={styles.heroSubtitle}>
 8일간 개최, 행사장 3곳, 입장권 불필요. 예약할 만한 투어는 축제 전후의 당일 여행이고, 다른 예약으로 대체하기 어려운 것은 숙소뿐입니다.
 </p>
           <div className={styles.heroBadges}>
-            {[`업데이트 ${monthLabel(updated.iso, LOCALE)}`, "실행위원회가 발표한 2027년 일정", "세 행사장 모두 입장 무료", "요금과 시간, 확인일 표기"].map((t) => (
+            {["실행위원회가 발표한 2027년 일정", "세 행사장 모두 입장 무료", "요금과 시간, 확인일 표기"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -305,20 +312,17 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
       <div className={styles.content}>
                 <Disclosure />
 
-        {/* Answer-first block, added 18 Nov 2026. */}
+        {/* Answer-first block, rebuilt 3 Dec 2026 (R07) to mirror the English page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>삿포로 눈축제 2027</strong>은 <strong>2027년 2월 4일부터 11일까지 8일간</strong> 오도리, 스스키노, 쓰도무 행사장 3곳에서 열리며 <strong>입장은 무료이고 티켓이 없습니다</strong>. 그래서 <strong>삿포로 눈축제 투어</strong>는 축제 관람 전후에 선택할 수 있는 일정이며, 숙소를 먼저 잡고 당일 투어는 12월 31일 무렵까지 예약하세요. 실행위원회 공식 사이트 확인일 {TODAY}.
-          </p>
-          <p className={styles.bodyText}>
-            투어는 세 가지 형태입니다. <strong>하루 종일</strong> 걸리는 삿포로 출발 당일 투어(오타루·스노 파크, 아사히야마 동물원·비에이, 노보리베쓰·도야호), <strong>반나절</strong> 투어(시코쓰호 얼음 축제, 스노 파크. 조잔케이 온천은 상품에 따라 반나절~하루), 그리고 시코쓰호 얼음 축제와 도마무 아이스 빌리지를 묶은 <strong>10시간</strong> 투어입니다. 소요 시간은 아래 표의 각 Klook 상품 기준입니다.
+            <strong>삿포로 눈축제 기간</strong>은 <strong>2027년 2월 4일부터 11일까지 8일간</strong>이며, 실행위원회 공지에 따르면 행사장 3곳 모두 같은 기간입니다. 오도리(조명 22:00까지), 스스키노(조명 23:00까지), 쓰도무(10:00~16:00) 모두 <strong>입장 무료라 티켓이 필요 없고</strong>, 돈이 드는 것은 숙소, 당일 투어, 교통비입니다. 신치토세 공항에서 전철 {AIRPORT_FARE}, 행사장 사이 지하철 {SUBWAY_FARE}, 쓰도무 셔틀 {SHUTTLE_FARE}(2026년 기준)이며, 숙소를 먼저 잡고 당일 투어는 12월 31일 무렵까지 예약하세요.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["항목", "공식 정보"].map((h) => (
+                    {["행사장", "2027년 기간", "시간", "입장료"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -327,7 +331,9 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                   {factRows.map((row) => (
                     <tr key={row.item}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.fact}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dates}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.hours}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.admission}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -335,24 +341,68 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-20. 공식 출처: <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com(2027 개최 개요)</a>, <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>
+            Last checked: 2026-12-03. 공식 출처: <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com(2027 개최 개요)</a>, <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>
+          </p>
+
+          <h2 className={styles.sectionTitle}>삿포로 눈축제에 티켓이 필요한가요?</h2>
+          <p className={styles.bodyText}>
+            아니요. 실행위원회 FAQ는 입장료 질문에 「全会場無料です」(전 행사장 무료)라고 답하며, 입장권도 지정 입장 시간도 없습니다. 유료인 것은 쓰도무 행사장 안의 일부 체험뿐이고, ‘눈축제 티켓’으로 판매되는 상품은 무료 축제 전후의 투어나 이동 상품입니다.
           </p>
 
           <h2 className={styles.sectionTitle}>삿포로 눈축제 투어 비용은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            축제 자체는 ¥0입니다. 실행위원회 FAQ는 「全会場無料です」(전 행사장 무료)라고 답하며 쓰도무 행사장 일부 체험 등만 유료입니다. 돈이 드는 것은 오타루, 아사히야마 동물원, 시코쓰호 얼음 축제 같은 가이드 당일 투어이고, 가격은 날짜별로 Klook에 표시되니 여행 날짜로 확인하세요.
+            축제는 ¥0이므로 ‘눈축제 투어’는 실제로 축제 전후의 당일 여행이며, Klook에서 날짜별로 가격이 정해집니다. 종류는 세 가지입니다. 버스와 가이드(또는 기사)가 포함된 삿포로 출발 하루 투어(오타루·스노 파크, 아사히야마 동물원·비에이, 노보리베쓰·도야호), 반나절 투어(호텔 픽업과 징기스칸 바비큐가 있는 스노 파크, 조잔케이 온천, 시코쓰호 얼음 축제. 얼음 축제 입장료 평일 ¥1,000·주말 ¥3,000은 상품에 따라 불포함), 그리고 차량별 신치토세 공항 이동입니다. 여행 날짜로 상품을 열어 가격과 포함 사항을 확인하세요.
           </p>
 
-          <h2 className={styles.sectionTitle}>삿포로 눈축제 여행은 얼마나 미리 예약해야 하나요?</h2>
+          <h2 className={styles.sectionTitle}>얼마나 미리 예약해야 하나요?</h2>
           <p className={styles.bodyText}>
-            날짜가 정해지는 대로 숙소부터 예약하세요. 2027년 2월 4~11일 8박의 일정은 2026년 2월 11일부터 공개되어 있습니다. 계절 한정 당일 투어는 취소 조건을 확인해 일정을 바꿀 수 있을 때, 12월 31일 무렵까지 예약해 두고, 축제 행사장은 예약할 것이 없습니다.
+            숙소는 지금 예약하세요. 2027년 2월 4~11일 8박의 일정은 2026년 2월 11일부터 공개되어 있고, 다른 예약으로 대체하기 어려운 것은 숙소뿐입니다. 계절 한정 당일 투어는 취소 조건을 확인해 바꿀 수 있을 때 12월 31일 무렵까지, 신치토세 공항 차량 이동은 출국 전에 예약하고, 축제 행사장은 예약할 것이 없습니다.
+          </p>
+
+          <h2 className={styles.sectionTitle}>삿포로 눈축제와 오타루 눈빛거리 축제, 어디를 가야 하나요?</h2>
+          <p className={styles.bodyText}>
+            둘 다 갈 수 있습니다. 오타루 관광협회 공지에 따르면 오타루 눈빛거리 축제는 <strong>2027년 2월 6~13일</strong>이라 2월 6~11일이 겹치고, 오타루는 삿포로에서 JR로 33~41분, ¥800입니다. 오타루에 저녁 하루를 쓰고 나머지 저녁은 오도리와 스스키노에 남겨 두세요.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "삿포로 눈축제", "오타루 눈빛거리 축제"].map((h) => (
+                      <th key={h || "row"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {otaruRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.festival}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.otaru}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-03. 공식 출처: <a href="https://otaru.gr.jp/event/yukiakari2027" target="_blank" rel="noopener noreferrer">otaru.gr.jp(2027 오타루 눈빛거리 축제)</a>, <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>. 오타루 요금과 시간은 JR 홋카이도 기준(확인일 {OWN}).
+          </p>
+          <p className={styles.bodyText}>
+            숙소는 <Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">눈축제 기간 삿포로 숙소 가이드(영어)</Link>에서 오도리, 스스키노, 삿포로역을 비교합니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={klookFor(sapporoSnowFestivalStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              2월 4~11일 삿포로 호텔 보기 →
-            </KlookLink>
             <KlookLink href={klookFor(otaruSnowParkDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              오타루 당일 투어 →
+              눈축제 기간 당일 투어 →
+            </KlookLink>
+            <KlookLink href={klookFor(newChitoseAirportTransfers.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              신치토세 공항 이동 →
+            </KlookLink>
+            <KlookLink href={klookFor(sapporoSnowFestivalStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              2월 4~11일 삿포로 호텔 →
+            </KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              일본 eSIM →
             </KlookLink>
           </div>
         </section>
@@ -369,21 +419,21 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             {
               title: "오타루, 시로이 코이비토 파크, 스노 파크 당일 투어",
               url: klookFor(otaruSnowParkDayTour.url, LOCALE),
-              price: "약 US$65–76",
+              price: null,
               duration: "하루 종일",
               departs: "삿포로",
             },
             {
               title: "삿포로 출발 아사히야마 동물원, 비에이 아오이이케(푸른 연못), 닝구르 테라스 당일 투어",
               url: klookFor(asahiyamaBieiHighlightsTour.url, LOCALE),
-              price: "약 US$55부터",
+              price: null,
               duration: "하루 종일",
               departs: "삿포로",
             },
             {
               title: "시코쓰호 얼음 축제와 도마무 아이스 빌리지 당일 투어",
               url: klookFor(lakeShikotsuTomamuIceVillageDayTour.url, LOCALE),
-              price: "약 US$103부터",
+              price: null,
               duration: "10시간",
               departs: "삿포로",
             },
@@ -498,7 +548,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 무료인가요?
 </span>
           <h2 className={styles.sectionTitle}>
-삿포로 눈축제 티켓이 필요한가요? 투어는요?
+살 만한 삿포로 눈축제 투어가 있나요?
 </h2>
           <p className={styles.bodyText}>
 무료이고, 투어는 필요 없습니다. 실행위원회 FAQ는 요금 질문에 한 줄로 답합니다. <strong>「全会場無料です」</strong>, 전 행사장 무료이며 입장권이 필요한 부분은 없습니다. 오도리 행사장은 8일 동안 언제든 들어갈 수 있는 공원이고, 스스키노 행사장은 공공 도로입니다. 쓰도무 행사장은 입장 무료이며 일부 체험은 별도 요금이고, 실행위원회 안내에 따르면 혼잡하면 접수가 16:00 전에 끝날 수 있습니다. 확인일 {OWN}.
@@ -519,7 +569,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 축제 주간에 예약할 만한 투어는?
 </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-이 시기에만 판매되는 상품과, 야외 일정 사이의 낮 시간을 실내에서 보낼 수 있는 상품입니다. 아래 상품은 모두 {SEASON}에 클룩 검색 색인으로 다시 확인했습니다. 눈축제 투어는 하나도 없으며, 각 행마다 실제로 더해지는 것과 어울리는 일정을 적었습니다. 클룩 가격은 날짜에 따라 달라지므로 표에는 가격을 싣지 않습니다. 이 페이지 맨 위의 시작 가격은 색인에 표시된 값이며, 날짜별 가격은 상품 페이지에서 확인하세요.
+이 시기에만 판매되는 상품과, 야외 일정 사이의 낮 시간을 실내에서 보낼 수 있는 상품입니다. 아래 상품은 모두 {SEASON}에 클룩 검색 색인으로 다시 확인했습니다. 눈축제 투어는 하나도 없으며, 각 행마다 실제로 더해지는 것과 어울리는 일정을 적었습니다. 클룩 가격은 날짜에 따라 달라지므로 표에는 가격을 싣지 않습니다. 날짜별 가격은 상품 페이지에서 확인하세요.
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

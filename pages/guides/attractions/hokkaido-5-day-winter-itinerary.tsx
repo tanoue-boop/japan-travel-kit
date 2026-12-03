@@ -528,7 +528,7 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
             Sapporo, and the December sun sets at 16:00. Furano and eastern Hokkaido need the{" "}
             <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day route</Link>. For the Snow Festival week
             (4–11 February 2027, {ext(SNOWFES_URL, "snowfes.com")}), book the Sapporo rooms first; our{" "}
-            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival</Link> guide has the sites
+            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival 2027</Link> guide has the dates, free sites
             and the night lighting, and <Link href="/guides/attractions/hokkaido-winter-tours">Hokkaido winter tours</Link>{" "}
             compares the day tours from Sapporo. Arriving? See{" "}
             <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>.

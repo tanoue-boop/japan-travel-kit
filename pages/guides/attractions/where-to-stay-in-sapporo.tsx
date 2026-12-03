@@ -157,7 +157,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/transport/new-chitose-airport-to-sapporo", title: "New Chitose Airport to Sapporo: Train vs Bus" },
   { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary" },
-  { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours" },
+  { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
   { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo" },
   { href: "/guides/attractions/where-to-stay-in-niseko", title: "Where to Stay in Niseko" },
   { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours" },
@@ -392,7 +392,7 @@ export default function WhereToStayInSapporoPage({ updated }: { updated: PageUpd
             Odori Park and about 1 hour by JR from Sapporo Station. No operator publishes how far ahead festival-week
             rooms sell out, so the practical step is to open the area searches for 4–11 February now. Tours and the
             other February events are in <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow
-            Festival tours</Link>.
+            Festival 2027</Link>.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-11-29 — {ext(SNOWFES_URL, "snowfes.com, 2027 outline")} and{" "}

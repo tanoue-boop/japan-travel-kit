@@ -1500,7 +1500,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             {/* Added 6 Nov 2026: the rest of the nine winter guides. */}
             {[
               { href: "/guides/attractions/takayama-shirakawago-tour", title: "Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares" },
-              { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours (2027)" },
+              { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027: Dates, Free Tickets & Tours" },
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo (2027)" },
               { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary: 7 Days in Hokkaido, Day by Day" },
               { href: "/guides/attractions/tokyo-illumination-tours", title: "Tokyo Illuminations: Dates, Hours and the Free Ones" },

@@ -1120,7 +1120,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sapporo Snow Festival Tours (2027): 4–11 Feb, Free Sites</p>
+                <p className={styles.relatedTitle}>Sapporo Snow Festival 2027: Dates, Free Tickets &amp; Tours</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

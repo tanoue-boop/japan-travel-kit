@@ -820,7 +820,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
             22:00, Susukino until 23:00, and Tsudome is open 10:00–16:00 (festival FAQ, {FEST_FAQ}). If your three
             days fall in that week, Day 1 becomes Odori and Susukino after dark, and rooms near Sapporo Station are
             the booking to make first. Site maps and the days out that only run in February are in our{" "}
-            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival guide</Link>.
+            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival 2027</Link> guide.
           </p>
         </section>
 
@@ -915,7 +915,7 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo (2027): ¥800, 33 Min by JR" },
               { href: "/guides/attractions/furano-biei-tour", title: "Furano & Biei Day Tour from Sapporo (2026): Winter Light-Ups" },
               { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip 2026-27: Teine, Kiroro & Rusutsu Tours" },
-              { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours (2027): 4–11 Feb, Free Sites" },
+              { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027: Dates, Free Tickets & Tours" },
               { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27: Sapporo, Asahiyama" },
               { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },

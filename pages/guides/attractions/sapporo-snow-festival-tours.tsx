@@ -124,8 +124,8 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * The 2027 Tsudome shuttle is still unannounced.
  *
  * Nothing here is first-hand. Klook answers automated reads of its product pages
- * with HTTP 403, so the body carries no Klook price; the WinterBookingTop block
- * carries the indexed from-prices, dated, and nothing else on the page does.
+ * with HTTP 403, so the body carries no Klook price. Since 3 Dec 2026 (R07) the
+ * WinterBookingTop block passes price: null as well.
  *
  * Changed in that pass: the New Chitose transfer is now Klook's airport-transfer
  * page, because the indexed text of listing 12479 shows a Tomamu route with no
@@ -279,45 +279,104 @@ const bookingWindow = [
   },
 ];
 
-/** Official re-read for the 18 Nov 2026 pass: snowfes.com/news/948.html and snowfes.com/faq/. */
-const TODAY = checkedLabel("2026-11-18");
+/**
+ * Official re-read for the 3 Dec 2026 rank pass (task jtk-20261203-R07):
+ *   snowfes.com/news/948.html  unchanged — 2027年2月4日（木）から11日（木・祝）の8日間,
+ *                              the three site boundaries, and the Snow Sports Park
+ *                              on 12–14 Feb 2027 at Daiwa House Premist Dome.
+ *   snowfes.com/faq/           「全会場無料です」; Odori lit to 22:00, Susukino to 23:00
+ *                              (22:00 on the final day), Tsudome 10:00–16:00; and the
+ *                              FAQ's own answer that all three sites (Odori, Tsudome,
+ *                              Susukino) run 4–11 Feb 2027.
+ *   otaru.gr.jp/event/         Otaru Snow Light Path 6–13 Feb 2027, main sites Otaru
+ *     yukiakari2027              Canal, the old Temiya line, Otaru Art Base and Otaru
+ *                              Port Square; hours and further details still to come.
+ */
+const TODAY = checkedLabel("2026-12-03");
 
-/** The festival-facts table at the top. First row is the answer. */
+/** Venue × dates × hours × admission. First row is the answer. */
 const factRows = [
   {
-    item: "Sapporo Snow Festival 2027 (77th)",
-    fact: "4 (Thu) to 11 (Thu, holiday) February 2027, 8 days. Free entry at all three sites, no ticket",
+    item: "All three sites",
+    dates: "4 (Thu) – 11 (Thu, holiday) Feb 2027, 8 days",
+    hours: "Odori and Susukino open at all hours; Tsudome daytime only",
+    admission: "Free — no ticket at any site",
   },
-  { item: "Odori site", fact: "West 1 to West 11 in Odori Park; viewable at any time, lit until 22:00" },
-  { item: "Susukino site", fact: "Ekimae-dori from South 4 to South 6; viewable at any time, lit until 23:00 (22:00 on the final day)" },
-  { item: "Tsudome site", fact: "10:00–16:00; free entry, some attractions charged; attraction reception may close early when crowded" },
-  { item: "Linked event", fact: "Sapporo Snow Sports Park 2027, 12 to 14 February 2027, Daiwa House Premist Dome" },
+  {
+    item: "Odori site (West 1–11, Odori Park)",
+    dates: "4–11 Feb 2027",
+    hours: "Viewable at any time; lit until 22:00",
+    admission: "Free",
+  },
+  {
+    item: "Susukino site (Ekimae-dori, South 4–6)",
+    dates: "4–11 Feb 2027",
+    hours: "Viewable at any time; lit until 23:00 (22:00 on the final day)",
+    admission: "Free",
+  },
+  {
+    item: "Tsudome site (city sports facility)",
+    dates: "4–11 Feb 2027",
+    hours: "10:00–16:00; attraction reception may close early when crowded",
+    admission: "Free entry; some attractions charged",
+  },
+  {
+    item: "Sapporo Snow Sports Park (linked event)",
+    dates: "12 (Fri) – 14 (Sun) Feb 2027",
+    hours: "Not yet published",
+    admission: "Not yet published",
+  },
+];
+
+/** Snow Festival vs Otaru Snow Light Path, both on the organisers' own notices. */
+const otaruRows = [
+  {
+    item: "Overlap",
+    festival: "4–11 Feb 2027",
+    otaru: "6–13 Feb 2027 — the two share 6 to 11 February",
+  },
+  {
+    item: "What it is",
+    festival: "Large snow sculptures (Odori), ice sculptures (Susukino), snow slides (Tsudome)",
+    otaru: "Snow lights (雪あかり) along Otaru Canal and the old Temiya line; a large slide and a world-soup food fair at Otaru Port Square",
+  },
+  {
+    item: "Main sites",
+    festival: "Odori Park, Susukino, Tsudome",
+    otaru: "Otaru Canal, old Temiya line, Otaru Art Base, Otaru Port Square",
+  },
+  {
+    item: "Hours",
+    festival: "Odori lit to 22:00, Susukino to 23:00, Tsudome 10:00–16:00",
+    otaru: "Not yet published for 2027 — the association says details will follow",
+  },
+  {
+    item: "Getting there from Sapporo",
+    festival: "In the city — subway ¥210 a ride",
+    otaru: "JR Rapid Airport, about 33–41 minutes and ¥800 each way",
+  },
 ];
 
 const faqItems = [
   {
+    q: "Do you need tickets for the Sapporo Snow Festival?",
+    a: `No. The committee's FAQ answers 「全会場無料です」, all venues free. Odori is a public park viewable at any time with the sculptures lit until 22:00, Susukino is a street lit until 23:00 (22:00 on the final day), and Tsudome is free to enter from 10:00 to 16:00 with some paid attractions inside. Read on snowfes.com on ${TODAY}.`,
+  },
+  {
+    q: "When is the Sapporo Snow Festival 2027?",
+    a: `4 (Thu) to 11 (Thu, holiday) February 2027, eight days, at all three sites — Odori, Susukino and Tsudome — on the organising committee's own announcement and FAQ. The linked Sapporo Snow Sports Park follows on 12 to 14 February 2027 at Daiwa House Premist Dome. Re-read on snowfes.com on ${TODAY}.`,
+  },
+  {
     q: "How much do Sapporo Snow Festival tours cost?",
-    a: `The festival itself costs nothing: the organising committee's FAQ says all venues are free (「全会場無料です」), with charges only for some attractions such as those at the Tsudome site. What you pay for is a guided day out around the festival, and those are priced per date on Klook, so open the listing for your date. Read on snowfes.com on ${TODAY}.`,
+    a: `The festival itself costs ¥0, so what you pay for is the days around it. On Klook those are full-day coach tours from Sapporo to Otaru, Asahiyama Zoo and Biei, or Noboribetsu and Lake Toya; half days to a snow park, Jozankei onsen or the Lake Shikotsu ice festival; and airport transfers by vehicle. Prices change by date, so open the listing for your date and check what it includes — the Lake Shikotsu entry fee, for example, is not in every listing.`,
   },
   {
     q: "How far ahead should I book Sapporo Snow Festival activities?",
     a: `Book the hotel first, as soon as your dates are fixed: the 2027 dates, 4 to 11 February, have been public since 11 February 2026. Hold seasonal day tours such as Otaru, Asahiyama Zoo or the Lake Shikotsu ice festival by about 31 December, while you can still check and change their cancellation terms. The festival sites themselves need no booking at all.`,
   },
   {
-    q: "Do you need tickets for the Sapporo Snow Festival?",
-    a: `No. The committee's FAQ answers 「全会場無料です」, all venues free. Odori is a public park viewable at any time with the sculptures lit until 22:00, Susukino is a street lit until 23:00 (22:00 on the final day), and Tsudome is free to enter from 10:00 to 16:00 with some paid attractions inside. Read ${TODAY}.`,
-  },
-  {
-    q: "When is the Sapporo Snow Festival 2027?",
-    a: `4 to 11 February 2027 — eight days. The organising committee's own announcement reads 「2027年2月4日（木）から11日（木・祝）の8日間」, so the dates are confirmed rather than estimated, and they cover all three sites. A linked event, さっぽろスノースポーツパーク2027, follows on 12 to 14 February 2027. One thing worth knowing about the Tsudome site: it is the only one with a closing time, 10:00 to 16:00, rather than a lighting time. Re-read on snowfes.com on ${TODAY}. The committee publishes the following year's dates as it closes each edition — the 2027 dates were announced on 11 February 2026 — so if you are reading this for 2028, that notice is where it will appear first.`,
-  },
-  {
-    q: "Do I need a tour for the Sapporo Snow Festival?",
-    a: `No — and you should be suspicious of anything sold as one. All three sites are free and walk-in, Odori and Susukino are a park and a street a few blocks apart, and the Tsudome site is a subway ride plus a short shuttle. There is no queue to skip and no ticket to hold. What a tour is genuinely useful for on this trip is the other half of each day: the festival sites are entirely outdoors in a month whose mean daily maximum is ${FEB_MAX}, so most people want an indoor or out-of-town middle to the day and a lit evening at Odori. That is what the listings on this page are — the Otaru canal day, the Asahiyama Zoo winter day, the Lake Shikotsu ice festival in the evening, a Jozankei onsen half day, a snow park. None of them is a Snow Festival tour, because none exists and none is needed.`,
-  },
-  {
-    q: "Where should I stay for the Snow Festival?",
-    a: `Sapporo Station or Susukino, and the difference is which end of the evening you care about. Sapporo Station is one subway stop from Odori and much of the walk between the two is underground, which matters more than any view when the mean February daily maximum is ${FEB_MAX} — and it is where the Rapid Airport from New Chitose puts you down. Susukino puts the ice-sculpture site on the street outside: that site runs along Ekimae-dori between South 4 and South 6 and is lit until 23:00, so the late half of the festival ends in a walk rather than a last train. Otaru — 33 to 41 minutes out on the JR Hakodate Line by Rapid Airport and ¥800 on JR Hokkaido's own figures — is the sensible fallback if Sapporo is full, and runs its own Snow Light Path in the same weeks. Whatever you choose, the dates have been public since February 2026, so this is the booking to settle first.`,
+    q: "Sapporo Snow Festival or Otaru Snow Light Path — which should I see?",
+    a: `Both, on one trip: the Otaru Snow Light Path runs 6 to 13 February 2027 on the Otaru Tourism Association's own notice, so it overlaps the festival from 6 to 11 February. Sapporo is the large snow and ice sculptures in the city; Otaru is snow lights along the canal and the old Temiya line, about 33 to 41 minutes away by JR Rapid Airport for ¥800. Go to Otaru for one evening and keep the others for Odori and Susukino. Read ${TODAY}.`,
   },
 ];
 
@@ -349,9 +408,9 @@ const festivalSameTrip: KlookTripPrepItem[] = [
   },
 ];
 
-const TITLE = "Sapporo Snow Festival Tours 2027: Dates, Cost, Tickets";
+const TITLE = "Sapporo Snow Festival Tickets 2027: Free? Dates & Tours";
 const DESCRIPTION =
-  "Sapporo Snow Festival 2027 runs 4–11 February and is free to enter, so no tickets are needed. Book hotels now and day tours by 31 Dec on Klook.";
+  "Sapporo Snow Festival 2027 runs 4–11 Feb at Odori, Susukino and Tsudome. No tickets: entry is free. What tours cost, when to book, and Otaru vs Sapporo.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/sapporo-snow-festival-tours") },
@@ -412,7 +471,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Sapporo Snow Festival Tours",
+                  name: "Sapporo Snow Festival 2027",
                   item: "https://www.japan-travel-kit.com/guides/attractions/sapporo-snow-festival-tours",
                 },
               ],
@@ -436,7 +495,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Sapporo Snow Festival Tours</span>
+          <span className={styles.breadCurrent}>Sapporo Snow Festival 2027</span>
         </div>
       </div>
 
@@ -445,14 +504,14 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Sapporo Snow Festival Tours 2027: <br />Dates (4–11 Feb), Cost, Tickets and What to Book
+            Sapporo Snow Festival Tickets 2027: <br />Free Entry, Dates (4–11 Feb) &amp; Tours
           </h1>
           <p className={styles.heroSubtitle}>
             Eight days, three sites, no ticket. The tours worth booking are the days around the festival —
             and the room is the only thing with no fallback.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "2027 dates from the committee", "All three sites free", "Fares and hours, dated"].map((t) => (
+            {["2027 dates from the committee", "All three sites free", "Fares and hours, dated"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -471,25 +530,23 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
           </p>
         </div>
 
-        {/* Answer-first block, added 18 Nov 2026: opening answer, official facts table, landing-query H2s. */}
+        {/* Answer-first block, rebuilt 3 Dec 2026 (R07): venue-by-venue 2027 dates, free entry, what costs money. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             The <strong>Sapporo Snow Festival 2027</strong> runs <strong>4 to 11 February 2027</strong> (8 days)
-            at three sites, Odori, Susukino and Tsudome, and <strong>entry is free with no ticket</strong>, so{" "}
-            <strong>Sapporo Snow Festival tours</strong> are optional day trips around it. Book the hotel first
-            and any day tour by about 31 December. Dates and admission from the organising committee&apos;s
-            site, read on {TODAY}.
-          </p>
-          <p className={styles.bodyText}>
-            For the hotel, <Link href="/guides/attractions/where-to-stay-in-sapporo">where to stay in Sapporo for the Snow
-            Festival</Link> puts Odori, Susukino and Sapporo Station next to the three sites.
+            at all three sites — <strong>Odori</strong> (lit until 22:00), <strong>Susukino</strong> (lit until
+            23:00) and <strong>Tsudome</strong> (10:00–16:00) — on the organising committee&apos;s own notice.{" "}
+            <strong>Entry is free at every site, so there are no Sapporo Snow Festival tickets to buy</strong>;
+            the money goes on the hotel, any day tour, and transport — {AIRPORT_FARE} for the train from New
+            Chitose Airport, {SUBWAY_FARE} a subway ride between sites, and {SHUTTLE_FARE} for the Tsudome
+            shuttle as it ran in 2026. Book the hotel first and any day tour by about 31 December.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["What", "Official answer"].map((h) => (
+                    {["Site", "2027 dates", "Hours", "Admission"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -498,7 +555,9 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                   {factRows.map((row) => (
                     <tr key={row.item}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.fact}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dates}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.hours}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.admission}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -506,33 +565,92 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-18. Official sources:{" "}
+            Last checked: 2026-12-03. Official sources:{" "}
             <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com (2027 outline)</a>{" "}
             and{" "}
             <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>.
           </p>
+          <p className={styles.bodyText}>
+            For the hotel, <Link href="/guides/attractions/where-to-stay-in-sapporo">where to stay in Sapporo for the Snow
+            Festival</Link> puts Odori, Susukino and Sapporo Station next to the three sites.
+          </p>
+
+          <h2 className={styles.sectionTitle}>Do You Need Tickets for the Sapporo Snow Festival?</h2>
+          <p className={styles.bodyText}>
+            No. The committee&apos;s FAQ answers the admission question with 「全会場無料です」 — all venues
+            free — so there is no ticket, timed slot or queue to skip; only some attractions inside the
+            Tsudome site charge. Anything sold as a &ldquo;Snow Festival ticket&rdquo; is a tour or a transfer
+            around a festival you can walk into for free.
+          </p>
 
           <h2 className={styles.sectionTitle}>How Much Do Sapporo Snow Festival Tours Cost?</h2>
           <p className={styles.bodyText}>
-            The festival itself costs ¥0: the committee&apos;s FAQ says all venues are free
-            (「全会場無料です」), with charges only for some attractions such as those at the Tsudome site. What
-            you pay for is a guided day out around the festival, such as Otaru, Asahiyama Zoo or the Lake
-            Shikotsu ice festival, and those are priced per date on Klook, so open the listing for your dates.
+            The festival costs ¥0, so a &ldquo;Snow Festival tour&rdquo; is really a day out around it, and Klook
+            prices those per date. What Klook sells for festival week falls into three kinds: full-day coach
+            tours from Sapporo (Otaru with a snow park, Asahiyama Zoo with Biei, Noboribetsu with Lake Toya),
+            which include the coach and a guide or driver; half days (a snow park with hotel pick-up and a
+            barbecue lunch, Jozankei onsen, the Lake Shikotsu ice festival), where the ice-festival entry of
+            ¥1,000 on weekdays and ¥3,000 at weekends is not in every listing; and New Chitose airport
+            transfers, priced per vehicle. Open the listing for your date to see the price and what it covers.
           </p>
 
-          <h2 className={styles.sectionTitle}>How Far Ahead Should I Book Sapporo Snow Festival Activities?</h2>
+          <h2 className={styles.sectionTitle}>How Far Ahead Should I Book?</h2>
           <p className={styles.bodyText}>
-            Book the hotel first, as soon as your dates are fixed: the 8 nights of 4 to 11 February 2027 have
-            been public since 11 February 2026. Hold seasonal day tours by about 31 December, while you can
-            still check and change their cancellation terms, and leave the festival sites themselves unbooked,
-            because there is nothing to book.
+            The hotel now: the 8 nights of 4 to 11 February 2027 have been public since 11 February 2026, and
+            the room is the one booking with no fallback. Hold seasonal day tours by about 31 December, while
+            you can still check and change their cancellation terms; book a road transfer from New Chitose
+            before you fly; and leave the festival sites themselves unbooked, because there is nothing to book.
+          </p>
+
+          <h2 className={styles.sectionTitle}>Sapporo Snow Festival vs Otaru Snow Light Path: Which One?</h2>
+          <p className={styles.bodyText}>
+            Both, on one trip. The Otaru Snow Light Path runs <strong>6 to 13 February 2027</strong> on the
+            Otaru Tourism Association&apos;s own notice, so the two overlap from 6 to 11 February, and Otaru is
+            33 to 41 minutes from Sapporo by JR for ¥800. Give Otaru one evening and keep the others for Odori
+            and Susukino.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "Sapporo Snow Festival", "Otaru Snow Light Path"].map((h) => (
+                      <th key={h || "row"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {otaruRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.festival}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.otaru}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-03. Official sources:{" "}
+            <a href="https://otaru.gr.jp/event/yukiakari2027" target="_blank" rel="noopener noreferrer">otaru.gr.jp (2027 Snow Light Path)</a>{" "}
+            and{" "}
+            <a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com FAQ</a>. The
+            Otaru fare and times are JR Hokkaido&apos;s, read {OWN}; the full Otaru day is in our{" "}
+            <Link href="/guides/attractions/otaru-day-trip-from-sapporo">Otaru day trip from Sapporo</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={sapporoSnowFestivalStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check Sapporo hotels for 4–11 Feb →
-            </KlookLink>
             <KlookLink href={otaruSnowParkDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              The Otaru day tour →
+              Snow Festival-week day tours →
+            </KlookLink>
+            <KlookLink href={newChitoseAirportTransfers.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              New Chitose airport transfer →
+            </KlookLink>
+            <KlookLink href={sapporoSnowFestivalStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Sapporo hotels for 4–11 Feb →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Japan eSIM →
             </KlookLink>
           </div>
         </section>
@@ -551,21 +669,21 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             {
               title: otaruSnowParkDayTour.title,
               url: otaruSnowParkDayTour.url,
-              price: "about US$65–76",
+              price: null,
               duration: "Full day",
               departs: "Sapporo",
             },
             {
               title: asahiyamaBieiHighlightsTour.title,
               url: asahiyamaBieiHighlightsTour.url,
-              price: "from about US$55",
+              price: null,
               duration: "Full day",
               departs: "Sapporo",
             },
             {
               title: lakeShikotsuTomamuIceVillageDayTour.title,
               url: lakeShikotsuTomamuIceVillageDayTour.url,
-              price: "from about US$103",
+              price: null,
               duration: "10 hours",
               departs: "Sapporo",
             },
@@ -684,7 +802,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
         {/* Free, and no tour needed */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Is it free?</span>
-          <h2 className={styles.sectionTitle}>Do You Need Sapporo Snow Festival Tickets, or a Tour?</h2>
+          <h2 className={styles.sectionTitle}>Is There a Sapporo Snow Festival Tour Worth Buying?</h2>
           <p className={styles.bodyText}>
             Free, and no. The committee&apos;s FAQ answers the fee question in one line —{" "}
             <strong>「全会場無料です」</strong>, all venues free — and nothing about the festival requires a
@@ -723,8 +841,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             middle. Every listing below was re-checked on Klook on {SEASON}; none of
             them is a Snow Festival tour, and each row says what it actually adds and what shape of day it
             fits. The table carries no prices, because Klook prices change by date and by
-            departure. The from-prices at the top of this page are the ones its index showed; open a
-            listing for the figure on your dates.
+            departure; open a listing for the figure on your dates.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

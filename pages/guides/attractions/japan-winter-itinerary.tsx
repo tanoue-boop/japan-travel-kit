@@ -1707,7 +1707,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             Tsudome site — and all of it is free to walk into, which is the opposite of the
             Shirakawa-go light-up. What the festival requires instead is a bed and a flight, both of
             which go months ahead. Our{" "}
-            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival tours guide</Link>{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival 2027</Link> guide{" "}
             has the sites and the tours in full, and our{" "}
             <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link>{" "}
             lays the festival week out as the city, Otaru and a ski day from one hotel. This version
@@ -2099,7 +2099,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sapporo Snow Festival Tours (2027): 4–11 Feb, Free Sites</p>
+                <p className={styles.relatedTitle}>Sapporo Snow Festival 2027: Dates, Free Tickets &amp; Tours</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

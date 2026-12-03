@@ -60,8 +60,11 @@ const JMA_CHECKED = dateLabel("2026-10-28", LOCALE);
 
 // 2026-11-15 (C01): dates and edition re-read on snowfes.com/news/948.html (「2027さっぽろ雪まつり（第77回）」).
 // 2026-11-18: dates re-read on snowfes.com/news/948.html and admission/hours on snowfes.com/faq/, unchanged.
-const FEST_CHECKED_ISO = "2026-11-18";
+// 3 Dec 2026 (R07): snowfes.com/news/948.html and /faq/ re-read unchanged; Otaru Snow Light Path
+// 6–13 Feb 2027 from otaru.gr.jp/event/yukiakari2027. Same structure as the English page.
+const FEST_CHECKED_ISO = "2026-12-03";
 const FEST_CHECKED = dateLabel(FEST_CHECKED_ISO, LOCALE);
+const TODAY = FEST_CHECKED;
 
 const FEB_MEAN = "−2.7°C";
 const FEB_MAX = "0.4°C";
@@ -202,37 +205,41 @@ const bookingWindow = [
 ];
 
 const factRows = [
-  { item: "2027 札幌雪祭（第 77 屆）", fact: "2027 年 2 月 4 日（四）至 11 日（四・國定假日），共 8 天。三個會場全部免費入場，不需門票" },
-  { item: "大通會場", fact: "大通公園西 1 至西 11 丁目；期間隨時可參觀，點燈至 22:00" },
-  { item: "薄野會場", fact: "站前通南 4 條至南 6 條；隨時可參觀，點燈至 23:00（最後一天 22:00）" },
-  { item: "Tsudome 會場", fact: "10:00–16:00；免費入場，部分體驗收費；人潮眾多時，體驗項目可能提前停止受理" },
-  { item: "特別相關活動", fact: "札幌 Snow Sports Park 2027，2027 年 2 月 12–14 日，大和房屋 Premist 巨蛋" },
+  { item: "三個會場全部", dates: "2027 年 2 月 4 日（四）至 11 日（四・國定假日），共 8 天", hours: "大通・薄野隨時可參觀，Tsudome 僅白天", admission: "免費，不需門票" },
+  { item: "大通會場（大通公園西 1–11 丁目）", dates: "2027 年 2 月 4–11 日", hours: "隨時可參觀，點燈至 22:00", admission: "免費" },
+  { item: "薄野會場（站前通南 4–6 條）", dates: "2027 年 2 月 4–11 日", hours: "隨時可參觀，點燈至 23:00（最後一天 22:00）", admission: "免費" },
+  { item: "Tsudome 會場", dates: "2027 年 2 月 4–11 日", hours: "10:00–16:00，人多時體驗項目可能提前停止受理", admission: "免費入場，部分體驗收費" },
+  { item: "札幌 Snow Sports Park（相關活動）", dates: "2027 年 2 月 12 日（五）至 14 日（日）", hours: "尚未公布", admission: "尚未公布" },
+];
+
+const otaruRows = [
+  { item: "重疊期間", festival: "2027 年 2 月 4–11 日", otaru: "2027 年 2 月 6–13 日，2 月 6–11 日重疊" },
+  { item: "看什麼", festival: "大型雪雕（大通）、冰雕（薄野）、雪滑梯（Tsudome）", otaru: "小樽運河與舊手宮線沿路的雪燈（雪あかり），小樽 Port Square 有大型滑梯與世界湯品美食節" },
+  { item: "主要會場", festival: "大通公園、薄野、Tsudome", otaru: "小樽運河、舊手宮線、小樽藝術村、小樽 Port Square" },
+  { item: "時間", festival: "大通點燈至 22:00、薄野至 23:00、Tsudome 10:00–16:00", otaru: "2027 年時間尚未公布（觀光協會將另行公告）" },
+  { item: "從札幌怎麼去", festival: "市區內，地鐵每趟 ¥210", otaru: "JR 快速 Airport 約 33–41 分鐘，單程 ¥800" },
 ];
 
 const faqItems = [
   {
+    q: "札幌雪祭需要門票嗎？",
+    a: `不需要。執行委員會的常見問題回答「全会場無料です」（所有會場免費）。大通是隨時可參觀的公園，雪雕點燈至 22:00；薄野點燈至 23:00（最後一天 22:00）；Tsudome 10:00–16:00 免費入場，內部部分體驗收費。snowfes.com 查核日：${TODAY}。`,
+  },
+  {
+    q: "札幌雪祭 2027 日期是什麼時候？",
+    a: `2027 年 2 月 4 日（四）至 11 日（四・國定假日），共 8 天。依執行委員會公告與常見問題，大通、薄野、Tsudome 三個會場都是同一期間。相關活動札幌 Snow Sports Park 於 2027 年 2 月 12–14 日在大和房屋 Premist 巨蛋舉行。查核日：${TODAY}。`,
+  },
+  {
     q: "札幌雪祭旅行團要多少錢？",
-    a: `雪祭本身免費：執行委員會的常見問題寫著「全会場無料です」（所有會場免費），只有 Tsudome 會場的部分體驗等需付費。真正要花錢的是雪祭前後的一日遊，價格在 Klook 上依日期顯示，請用您的出發日期查看。snowfes.com 查核日：${FEST_CHECKED}。`,
+    a: "雪祭本身是 ¥0，所以花錢的是雪祭前後的行程。Klook 上有札幌出發的一日巴士團（小樽・雪上樂園、旭山動物園・美瑛、登別・洞爺湖）、半日遊（含飯店接送與烤肉的雪上樂園、定山溪溫泉、支笏湖冰濤祭），以及依車型計價的新千歲機場接送。價格依日期而變，請用出發日期打開商品頁確認價格與包含內容；支笏湖冰濤祭的門票並非每個商品都包含。",
   },
   {
     q: "札幌雪祭的行程要提前多久預訂？",
     a: "日期一確定就先訂住宿：2027 年 2 月 4–11 日的會期自 2026 年 2 月 11 日起就已公布。小樽、旭山動物園、支笏湖冰濤祭等季節限定一日遊，建議在 12 月 31 日前訂好，趁還能確認取消條款並調整預訂。雪祭會場本身不需要預訂。",
   },
   {
-    q: "札幌雪祭需要門票嗎？",
-    a: `不需要。執行委員會的常見問題回答「全会場無料です」。大通是隨時可參觀的公園，雪雕點燈至 22:00；薄野點燈至 23:00（最後一天 22:00）；Tsudome 10:00–16:00 免費入場，內部部分體驗收費。查核日：${FEST_CHECKED}。`,
-  },
-  {
-    q: "札幌雪祭 2027 日期是什麼時候？",
-    a: `2027 年 2 月 4 日到 11 日，共八天，是第 77 屆（官網 snowfes.com 公告，${FEST_CHECKED} 再次查核）。執行委員會公告寫著「2027年2月4日（木）から11日（木・祝）の8日間」，所以是確定日期而不是推估，且涵蓋三個會場。相關活動 さっぽろスノースポーツパーク2027 接著在 2027 年 2 月 12 到 14 日舉行。Tsudome 會場是唯一有固定閉館時間的會場，10:00 到 16:00。查核日：${OWN}。執行委員會每屆閉幕時公布隔年日期，2027 年的日期在 2026 年 2 月 11 日公布，想查 2028 年的話，請先看那份公告。`,
-  },
-  {
-    q: "札幌雪祭需要參加旅行團嗎？",
-    a: `不需要，而且任何標榜雪祭團的商品都要小心。三個會場都免費、可直接入場，大通和薄野是相隔幾個街區的公園與街道，Tsudome 則是搭地鐵再加一小段接駁。不需要排隊入場，也沒有門票要先拿。這趟旅程真正用得上的，是每天參觀雪祭以外時段的行程：會場全在戶外，而 2 月平均最高溫是 ${FEB_MAX}，多數人白天想去室內或郊外，晚上再看點燈的大通。這一頁的商品正是這些：小樽運河、旭山動物園冬季行程、支笏湖冰濤祭夜晚、定山溪溫泉半日遊、雪上樂園。沒有一個是雪祭本身的旅行團，因為根本不存在，也不需要。`,
-  },
-  {
-    q: "雪祭期間住哪裡好？",
-    a: `札幌站或薄野，差別在於您晚上更重視哪個會場。札幌站距離大通一站地鐵，大部分路段都可走地下通道，2 月平均最高溫 ${FEB_MAX} 時，這比任何景觀都重要，而且新千歲來的快速 Airport 就停這裡。薄野的門外就是冰雕會場：會場沿站前通南 4 條到南 6 條，點燈到 23:00，晚場看完走回去就好，不用趕末班車。如果札幌訂滿，小樽是合理的備案：依 JR 北海道的數字，搭快速 Airport 33 到 41 分鐘、¥800，同一時期還有小樽雪燈之路。不論選哪裡，日期從 2026 年 2 月就公開了，這是最該先確定的預訂。`,
+    q: "札幌雪祭和小樽雪燈之路，該去哪一個？",
+    a: `同一趟旅程兩個都能去。依小樽觀光協會公告，小樽雪燈之路為 2027 年 2 月 6–13 日，與雪祭在 2 月 6–11 日重疊。札幌是市區的大型雪雕與冰雕，小樽是運河與舊手宮線沿路的雪燈，從札幌搭 JR 快速 Airport 約 33–41 分鐘、¥800。留一個晚上給小樽，其他晚上留給大通和薄野。查核日：${TODAY}。`,
   },
 ];
 
@@ -263,9 +270,10 @@ const festivalSameTrip: KlookTripPrepItem[] = [
   },
 ];
 
-const TITLE = "札幌雪祭 2027 旅行團：日期、費用、門票與預訂時間";
+// 3 Dec 2026 (R07): dates, free tickets, tours and the Otaru comparison in the title.
+const TITLE = "札幌雪祭2027日期：門票免費？旅行團與小樽比較";
 const DESC =
-  "札幌雪祭 2027 於 2/4–11 舉行，大通・薄野・Tsudome 三會場免費入場、不需門票。住宿現在就訂，一日遊 12/31 前在 Klook 預訂。";
+  "札幌雪祭 2027 於 2/4–11 舉行，大通・薄野・Tsudome 三會場免費入場、不需門票。旅行團種類、預訂時間，以及與小樽雪燈之路的比較。";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -294,13 +302,13 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 更新於 {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-札幌雪祭 2027 旅行團：日期 2/4–11・ <br />費用、門票與預訂時間
+札幌雪祭 2027 日期（2/4–11）： <br />門票免費、旅行團費用與預訂時間
 </h1>
           <p className={styles.heroSubtitle}>
 為期八天、三個會場，全部免費、不用門票。值得預訂的是雪祭前後的行程，而住宿是唯一訂不到就沒有退路的項目。
 </p>
           <div className={styles.heroBadges}>
-            {[`更新於 ${monthLabel(updated.iso, LOCALE)}`, "執行委員會公布的 2027 年日期", "三個會場全部免費", "票價與時間，附查核日期"].map((t) => (
+            {["執行委員會公布的 2027 年日期", "三個會場全部免費", "票價與時間，附查核日期"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -312,17 +320,17 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
       <div className={styles.content}>
                 <Disclosure />
 
-        {/* Answer-first block, added 18 Nov 2026. */}
+        {/* Answer-first block, rebuilt 3 Dec 2026 (R07) to mirror the English page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>札幌雪祭 2027</strong> 於 <strong>2027 年 2 月 4 日至 11 日</strong>舉行，共 8 天，分大通、薄野、Tsudome 三個會場，<strong>全部免費入場、不需門票</strong>。因此所謂<strong>札幌雪祭旅行團</strong>，其實是雪祭前後可選擇的一日遊：先訂住宿，一日遊在 12 月 31 日前訂好。執行委員會官網查核日：{FEST_CHECKED}。
+            <strong>札幌雪祭 2027</strong> 於 <strong>2027 年 2 月 4 日至 11 日</strong>舉行，共 8 天，依執行委員會公告，三個會場都是同一期間：大通（點燈至 22:00）、薄野（點燈至 23:00）、Tsudome（10:00–16:00）。<strong>全部免費入場，不需要門票</strong>；要花錢的是住宿、一日遊和交通：新千歲機場搭 JR {AIRPORT_FARE}、會場間地鐵每趟 {SUBWAY_FARE}、Tsudome 接駁車 {SHUTTLE_FARE}（2026 年的運行方式）。先訂住宿，一日遊在 12 月 31 日前訂好。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["項目", "官方資訊"].map((h) => (
+                    {["會場", "2027 年期間", "時間", "入場費"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -331,7 +339,9 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
                   {factRows.map((row) => (
                     <tr key={row.item}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.fact}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dates}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.hours}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.admission}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -339,24 +349,68 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-18。官方來源：<a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com（2027 舉辦概要）</a>、<a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com 常見問題</a>
+            Last checked: 2026-12-03。官方來源：<a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener noreferrer">snowfes.com（2027 舉辦概要）</a>、<a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com 常見問題</a>
+          </p>
+
+          <h2 className={styles.sectionTitle}>札幌雪祭需要門票嗎？</h2>
+          <p className={styles.bodyText}>
+            不需要。執行委員會的常見問題對入場費的回答是「全会場無料です」（所有會場免費），沒有門票，也沒有分時段入場。收費的只有 Tsudome 會場內的部分體驗；以「雪祭門票」名義販售的商品，其實是免費雪祭前後的行程或交通。
           </p>
 
           <h2 className={styles.sectionTitle}>札幌雪祭旅行團要多少錢？</h2>
           <p className={styles.bodyText}>
-            雪祭本身是 ¥0：執行委員會的常見問題寫著「全会場無料です」（所有會場免費），只有 Tsudome 會場的部分體驗等需付費。要花錢的是小樽、旭山動物園、支笏湖冰濤祭等導覽一日遊，價格在 Klook 上依日期顯示，請用您的出發日期查看。
+            雪祭本身是 ¥0，所以「雪祭旅行團」其實是雪祭前後的一日遊，Klook 依日期定價。種類有三種：含巴士與導遊（或司機）的札幌出發一日遊（小樽・雪上樂園、旭山動物園・美瑛、登別・洞爺湖）；半日遊（含飯店接送與成吉思汗烤肉的雪上樂園、定山溪溫泉、支笏湖冰濤祭，冰濤祭門票平日 ¥1,000・週末 ¥3,000 並非每個商品都包含）；以及依車型計價的新千歲機場接送。請用出發日期打開商品頁確認價格與包含內容。
           </p>
 
-          <h2 className={styles.sectionTitle}>札幌雪祭的行程要提前多久預訂？</h2>
+          <h2 className={styles.sectionTitle}>要提前多久預訂？</h2>
           <p className={styles.bodyText}>
-            日期一確定就先訂住宿：2027 年 2 月 4–11 日這 8 晚自 2026 年 2 月 11 日起就已公布。季節限定一日遊建議在 12 月 31 日前訂好，趁還能確認取消條款並調整預訂；雪祭會場本身沒有任何需要預訂的東西。
+            住宿現在就訂：2027 年 2 月 4–11 日這 8 晚自 2026 年 2 月 11 日起就已公布，住宿是唯一訂不到就沒有退路的項目。季節限定一日遊在 12 月 31 日前、趁還能確認取消條款時訂好；新千歲機場包車接送在出發前預訂；雪祭會場本身沒有任何需要預訂的東西。
+          </p>
+
+          <h2 className={styles.sectionTitle}>札幌雪祭 vs 小樽雪燈之路：該去哪一個？</h2>
+          <p className={styles.bodyText}>
+            兩個都能去。依小樽觀光協會公告，小樽雪燈之路為 <strong>2027 年 2 月 6–13 日</strong>，與雪祭在 2 月 6–11 日重疊，而小樽從札幌搭 JR 約 33–41 分鐘、¥800。留一個晚上給小樽，其他晚上留給大通和薄野。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "札幌雪祭", "小樽雪燈之路"].map((h) => (
+                      <th key={h || "row"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {otaruRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.festival}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.otaru}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-03。官方來源：<a href="https://otaru.gr.jp/event/yukiakari2027" target="_blank" rel="noopener noreferrer">otaru.gr.jp（2027 小樽雪燈之路）</a>、<a href="https://www.snowfes.com/faq/" target="_blank" rel="noopener noreferrer">snowfes.com 常見問題</a>。小樽票價與時間依 JR 北海道（查核日：{OWN}）。
+          </p>
+          <p className={styles.bodyText}>
+            住宿可參考<Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">雪祭期間札幌住宿指南（英文）</Link>，比較大通、薄野與札幌站。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={klookFor(sapporoSnowFestivalStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              查看 2 月 4–11 日札幌飯店 →
-            </KlookLink>
             <KlookLink href={klookFor(otaruSnowParkDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              小樽一日遊 →
+              雪祭期間一日遊 →
+            </KlookLink>
+            <KlookLink href={klookFor(newChitoseAirportTransfers.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              新千歲機場接送 →
+            </KlookLink>
+            <KlookLink href={klookFor(sapporoSnowFestivalStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              2 月 4–11 日札幌飯店 →
+            </KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              日本 eSIM →
             </KlookLink>
           </div>
         </section>
@@ -373,21 +427,21 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             {
               title: "小樽、白色戀人公園與雪上樂園一日遊",
               url: klookFor(otaruSnowParkDayTour.url, LOCALE),
-              price: "約 US$65–76",
+              price: null,
               duration: "一整天",
               departs: "札幌",
             },
             {
               title: "札幌出發旭山動物園、美瑛青池與精靈露台一日遊",
               url: klookFor(asahiyamaBieiHighlightsTour.url, LOCALE),
-              price: "約 US$55 起",
+              price: null,
               duration: "一整天",
               departs: "札幌",
             },
             {
               title: "支笏湖冰濤祭與 Tomamu 冰之村一日遊",
               url: klookFor(lakeShikotsuTomamuIceVillageDayTour.url, LOCALE),
-              price: "約 US$103 起",
+              price: null,
               duration: "10 小時",
               departs: "札幌",
             },
@@ -505,7 +559,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 免費嗎？
 </span>
           <h2 className={styles.sectionTitle}>
-札幌雪祭需要門票嗎？需要跟團嗎？
+有值得買的札幌雪祭旅行團嗎？
 </h2>
           <p className={styles.bodyText}>
 免費，也不需要跟團。執行委員會的常見問題用一句話回答票價：<strong>「全会場無料です」</strong>，所有會場免費，雪祭沒有任何部分需要門票。大通會場是八天內隨時能進入的公園，薄野會場是公共街道。Tsudome 會場免費入場，內部部分活動另收費，委員會也提醒人多時受理可能在 16:00 前截止。查核日：{OWN}。
@@ -526,7 +580,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 雪祭週哪些行程值得訂？
 </h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-只有這個季節才推出的行程，以及能在戶外的一天中安排室內時段的行程。下列商品都於 {SEASON} 用 Klook 搜尋索引重新確認；沒有一個是雪祭本身的旅行團，每一列都寫明這項行程實際多了什麼、適合怎樣的一天。表格不列價格，因為 Klook 價格依日期而變。本頁最上方的起價是索引顯示的數字，您的日期請打開商品頁查看。
+只有這個季節才推出的行程，以及能在戶外的一天中安排室內時段的行程。下列商品都於 {SEASON} 用 Klook 搜尋索引重新確認；沒有一個是雪祭本身的旅行團，每一列都寫明這項行程實際多了什麼、適合怎樣的一天。表格不列價格，因為 Klook 價格依日期而變，您的日期請打開商品頁查看。
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

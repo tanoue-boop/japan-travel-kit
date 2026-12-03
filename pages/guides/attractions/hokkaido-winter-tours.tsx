@@ -560,7 +560,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Early to mid-February is the busiest stretch: the Snow Festival, the Lake Shikotsu Ice Festival and the
             Otaru Snow Light Path all overlap, and rooms in Sapporo go first. The festival itself is free and
-            needs no ticket, so our <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival tours</Link>{" "}
+            needs no ticket, so our <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival 2027</Link>{" "}
             guide covers what is worth booking around 4 to 11 February 2027 instead.
           </p>
           <div className={styles.tableWrap}>
@@ -711,7 +711,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
               { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru & Ski" },
               { href: "/guides/attractions/furano-biei-tour", title: "Furano & Biei Day Tour from Sapporo: Winter Light-Ups" },
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo (2027)" },
-              { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours (2027): 4–11 Feb" },
+              { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027: Dates, Free Tickets & Tours" },
               { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip 2026-27" },
               { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },

@@ -164,7 +164,7 @@ const related = [
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko in Winter: Ski Bus, Train & Transfer" },
   { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary" },
   { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
-  { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival Tours" },
+  { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
   { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary, Winter 2026–27" },
   { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery" },
@@ -441,7 +441,7 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
             choice because it avoids the roads; if JR suspends services, its airport page explains the alternatives.
             After the last train, the choice is a metered taxi from the rank — with the 20% winter surcharge from
             10 December and another 20% between 22:00 and 5:00, plus tolls — or a car booked in advance. In February,
-            when the <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival</Link> fills
+            when the <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival 2027</Link> fills
             the city, book the room first; for ski bags all the way to the slopes, the{" "}
             <Link href="/guides/transport/sapporo-to-niseko-transfer">Niseko transfer</Link> leaves from the same
             airport.
