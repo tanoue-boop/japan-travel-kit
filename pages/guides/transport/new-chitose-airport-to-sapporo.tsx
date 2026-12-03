@@ -161,7 +161,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko in Winter: Ski Bus, Train & Transfer" },
+  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle" },
   { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary" },
   { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },

@@ -211,7 +211,7 @@ export default function NisekoLiftTicketPage({ updated }: { updated: PageUpdated
       }}
       links={
         <p className={styles.bodyText}>
-          Getting there from the airport or the city: <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>Sapporo to Niseko transfer</Link>, with the winter ski bus times.{" "}
+          Getting there from the airport or the city: <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>Sapporo to Niseko bus</Link>, with the winter ski bus times.{" "}
           Where to sleep near the lifts: <Link href="/guides/attractions/where-to-stay-in-niseko" style={linkStyle}>where to stay in Niseko</Link>, Hirafu, Village, Annupuri or Kutchan.{" "}
           For lessons and the four areas, see <Link href="/guides/attractions/niseko-ski-tours" style={linkStyle}>Niseko ski tours</Link> and the{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. For other winter days in Hokkaido, see{" "}

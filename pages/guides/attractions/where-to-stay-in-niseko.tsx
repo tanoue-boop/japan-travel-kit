@@ -161,7 +161,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko in Winter: Ski Bus, Train & Transfer" },
+  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle" },
   { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },
   { href: "/guides/attractions/where-to-stay-in-sapporo", title: "Where to Stay in Sapporo" },
@@ -393,7 +393,7 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-11-29 — {ext(KUTCHAN_BUS_URL, "Niseko Bus timetables")} (Kutchan line, 2026 winter).
-            Chuo Bus and JR: <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko transfer</Link>,
+            Chuo Bus and JR: <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link>,
             read {PRIOR}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

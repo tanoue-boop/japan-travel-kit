@@ -180,7 +180,7 @@ const related = [
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: 12 Days" },
   { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours From Sapporo" },
   { href: "/guides/transport/sapporo-furano-area-pass", title: "Sapporo-Furano Area Pass" },
-  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko Transfer" },
+  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle" },
   { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
 ];
@@ -417,7 +417,7 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
             start on {ext(NISEKO_ACCESS_URL, "niseko.ne.jp/en/getting-to-niseko2/")}; lift prices on{" "}
             {ext(NISEKO_LIFT_URL, "niseko.ne.jp/en/lift/")}; JR fares on {ext(FARE_URL, "jrhokkaido.co.jp")}. Every
             bus, its stops and the other operators are in our{" "}
-            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko transfer</Link> guide.
+            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nisekoResortShuttleBus.url} {...btn} className={styles.pickCta}>

@@ -657,7 +657,7 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             For Niseko, the 2026–27 ski bus times from the airport and Sapporo, the no-booking Chuo Bus and the train
-            via Otaru are in <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko transfer</Link>;
+            via Otaru are in the <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link> guide;
             a night in the city first starts with{" "}
             <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>. For the
             Niseko nights, <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link> compares
