@@ -375,8 +375,8 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             Kyoto makes an excellent base. Under an hour away, <strong>Nara</strong> gives you free-roaming
             deer in a park that costs nothing and the Great Buddha at Todai-ji for ¥800 — our{" "}
-            <Link href="/guides/attractions/nara-day-trip" style={linkStyle}>Nara day trip guide</Link> covers
-            the train and what the admission actually buys, and our{" "}
+            <Link href="/guides/attractions/nara-day-trip" style={linkStyle}>Nara day trip from Kyoto</Link> guide covers
+            the JR and Kintetsu trains, a half-day plan and what the admission actually buys, and our{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={linkStyle}>Kyoto and Nara day tour from Osaka</Link>{" "}
             sorts the guided itineraries of about 9 hours if you would rather have both in one booking. Coming the other way, as a
             Kyoto day trip from Osaka, the{" "}
@@ -713,7 +713,7 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Nara Day Trip (2026): From Osaka or Kyoto, and What Todai-ji Costs</p>
+                <p className={styles.relatedTitle}>Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

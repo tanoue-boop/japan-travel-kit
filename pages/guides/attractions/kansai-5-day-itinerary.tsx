@@ -600,7 +600,7 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             in the same day: the bamboo grove first, before 9:00, then the JR Nara Line from Kyoto (about 41
             minutes, ¥720) and the afternoon in Nara Park. Himeji if you want the white castle and accept that it is the whole day — 1 hr 1 min each way from Osaka on the Special Rapid, with{" "}
             {HIMEJI.adult} admission and last entry at 16:00. Both are free to arrive at without a booking. The
-            details are in the <Link href="/guides/attractions/nara-day-trip">Nara day trip</Link> and{" "}
+            details are in the <Link href="/guides/attractions/nara-day-trip">Nara day trip from Kyoto or Osaka</Link> and{" "}
             <Link href="/guides/attractions/himeji-castle-day-trip">Himeji Castle</Link> guides.
           </p>
           <h3 className={styles.sectionTitle} style={h3}>What fills up on Day 4?</h3>

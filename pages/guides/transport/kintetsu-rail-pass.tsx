@@ -814,9 +814,9 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
             </Link>
             . See{" "}
             <Link href="/guides/attractions/nara-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
-              our Nara day trip guide
+              our Nara day trip from Kyoto or Osaka
             </Link>{" "}
-            for what to do when you arrive.
+            guide for the half-day and full-day plans once you arrive.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kintetsuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

@@ -1492,7 +1492,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Nara Day Trip (2026): From Osaka or Kyoto, and What Todai-ji Costs</p>
+                <p className={styles.relatedTitle}>Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

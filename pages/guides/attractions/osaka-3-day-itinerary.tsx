@@ -399,7 +399,7 @@ const related = [
   { href: "/guides/attractions/usj-hotels", title: "USJ Hotels (2026): Official Hotels Near Universal Studios Japan" },
   { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "Osaka Aquarium Kaiyukan Tickets" },
   { href: "/guides/attractions/osaka-castle-tickets", title: "Osaka Castle Tickets" },
-  { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip on Your Own (2026): Trains, Times and Todai-ji" },
+  { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026" },
   { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "Kobe Day Trip from Osaka (2026)" },
   { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "Kyoto and Nara Day Tour from Osaka" },
   { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },
@@ -715,7 +715,7 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             depends on adding a second journey, such as Kyoto, the same day. If you would rather add Kyoto as well, a guided Kyoto and Nara day from Osaka covers
             both — see the{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour guide</Link>{" "}
-            and the <Link href="/guides/attractions/nara-day-trip">Nara day trip guide</Link>.
+            and the <Link href="/guides/attractions/nara-day-trip">Nara day trip from Osaka or Kyoto</Link> guide, with a half-day plan from Namba.
           </p>
         </section>
 

@@ -277,7 +277,7 @@ const relatedGuides = [
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay" },
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },
   { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate Day Trip from Kyoto 2026: Tour vs Train & Ine" },
-  { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip (2026): From Osaka or Kyoto, and What Todai-ji Costs" },
+  { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026" },
   { href: "/guides/attractions/fushimi-inari-tour", title: "Fushimi Inari Tour 2026: Hike Time, Hours & Best Time" },
   { href: "/guides/attractions/gion-night-walking-tour", title: "Gion Night Walking Tour 2026: Times, Types & Photo Rules" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
@@ -579,9 +579,9 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
             November 2026 Byodo-in lists planned maintenance at the Phoenix Hall and closes the museum&apos;s
             Tobira-e Room from 2 to 27 November, so check its site first. More detail in our{" "}
             <Link href="/guides/attractions/nara-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Nara day trip guide
+              Nara day trip from Kyoto or Osaka
             </Link>{" "}
-            and{" "}
+            guide (half-day and full-day plans) and{" "}
             <Link href="/guides/attractions/japan-matcha-experiences" style={{ color: "var(--text)", fontWeight: 600 }}>
               matcha experiences guide
             </Link>.

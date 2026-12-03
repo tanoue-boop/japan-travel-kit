@@ -322,8 +322,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/nara-day-trip",
     badge: "Day trip",
-    title: "Nara Day Trip from Kyoto or Osaka (2026): Time, Cost & Route",
-    desc: "Nara on your own: Kintetsu from Namba or Kyoto in about 34 minutes, JR from Kyoto in about 41. The deer park is free; the Great Buddha Hall is ¥800.",
+    title: "Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026",
+    desc: "Nara on your own: Kintetsu from Namba in about 34 minutes (¥680), JR from Kyoto in about 41 (¥720). Half-day and full-day plans; the Great Buddha Hall is ¥800.",
     group: "daytrips",
     city: "osaka",
   },
