@@ -14,8 +14,13 @@ import { hakubaGoryu47LiftRental } from "../../../lib/klook-links-a35";
 // two non-consecutive days; Hakuba Valley Ticket adult 13+ / child 6-12: 1-day 11,100 / 6,400, 2-day 21,800 /
 // 12,500, 3-day 32,200 / 18,100, 5-day 53,400 / 29,700, 10 resorts, free Hakuba Valley bus on ski days).
 // No Klook price (403).
+// Task jtk-20261203-C01 (3 Dec 2026, CTR): title / description / H1 / answer / FAQ only. Re-read by node fetch on
+// 3 Dec 2026: happo-one.jp/en/ticket/ unchanged (peak 1-day adult 9,800, early 1-18 Dec 6,400); happo-one.jp/ticket/
+// (Japanese) lists the online early-bird tickets as sold 1 Oct-30 Nov 2026 and marked 販売期間終了: My Number card
+// 1-day 6,400 (Japanese ID holders) and a 2-day ticket open to anyone at 16,600. The English page no longer shows an
+// early-bird banner.
 const ROUTE = "/guides/attractions/hakuba-happo-one-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-03");
 const OFFICIAL = "https://www.happo-one.jp/en/ticket/";
 const HOURS = "https://www.happo-one.jp/en/ticket/";
 
@@ -29,23 +34,25 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Happo-one lift ticket"
-      title="Hakuba Happo-one Lift Ticket Prices 2026-27: Day & Valley"
-      description="Hakuba Happo-one lift ticket 2026-27: ¥9,800 a day for adults at peak, ¥6,400 early and in spring, ¥4,900 for children. Plus the Hakuba Valley ticket."
-      h1={<>Hakuba Happo-one Lift Ticket Prices 2026-27: <br />Day &amp; Valley</>}
+      title="Hakuba Happo-One Lift Pass Price 2026-27 (+ Early Bird)"
+      description="Happo-One lift pass price 2026-27: ¥9,800 a day for adults at peak, ¥6,400 to 18 Dec and in spring. The early-bird web tickets closed on 30 Nov 2026."
+      h1={<>Hakuba Happo-One Lift Pass Price 2026-27 <br />(+ Early Bird)</>}
       subtitle="What a day at Happo-one costs in each season of 2026-27, the child and senior rates, and when the Hakuba Valley ticket is worth it."
-      badges={[`Checked ${CHECKED}`, "¥9,800 at peak", "Opens 1 Dec"]}
+      badges={[`Checked ${CHECKED}`, "¥9,800 at peak", "Early bird closed 30 Nov"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Happo-one one-day ticket is ¥9,800 for adults in peak season</strong> (19 December 2026 to 22
-            March 2027) and ¥6,400 in the early season (1–18 December) and in spring. Children aged 6–17 pay half
-            (¥4,900 at peak) and seniors over 65 pay ¥9,500. Children aged 5 and under ride free.
+            A <strong>Happo-One 1-day lift pass is ¥9,800 for adults (18–64) in peak season</strong> (19 December 2026
+            to 22 March 2027) and ¥6,400 in the early season (1–18 December) and in spring. <strong>The early-bird web
+            tickets were sold from 1 October to 30 November 2026 and have closed</strong>; the only one open to visitors
+            without a Japanese My Number card was a 2-day ticket at ¥16,600. Children aged 6–17 pay half (¥4,900 at
+            peak), seniors over 65 pay ¥9,500 and children aged 5 and under ride free.
           </p>
           <p className={styles.bodyText}>
             If you want to ski other resorts in the valley, the Hakuba Valley ticket is ¥11,100 a day for adults and
             covers ten ski areas plus the Hakuba Valley bus. Klook sells a Happo-one package with the round-trip bus
-            from Tokyo, the lift ticket and rental. Hakuba Happo-one, checked {CHECKED}.
+            from Tokyo, the lift ticket and rental. Last checked: 2026-12-03 (Hakuba Happo-one official ticket pages).
           </p>
         </>
       }
@@ -98,7 +105,7 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
           body: (
             <p className={styles.bodyText}>
               The early season runs from 1 to 18 December 2026, the peak season from 19 December 2026 to 22 March 2027,
-              and the spring season from 23 March to 5 May 2027. Early-bird web tickets are on sale until 30 November.
+              and the spring season from 23 March to 5 May 2027. Early-bird web tickets were sold from 1 October to 30 November 2026 and have closed.
               The Hakuba Valley ticket also covers the Hakuba Valley bus on the days you ski.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
             </p>
@@ -128,8 +135,12 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
           a: `A one-day adult ticket is ¥9,800 from 19 Dec 2026 to 22 Mar 2027 and ¥6,400 in the early season (1–18 Dec) and from 23 Mar 2027. Checked ${CHECKED}.`,
         },
         {
+          q: "Is there a Happo-One early bird lift pass?",
+          a: `Not any more for 2026-27. Happo-One sold early-bird web tickets from 1 October to 30 November 2026, and the sale has ended. Most were for My Number card holders (Japanese residents); the 2-day early-bird ticket open to anyone was ¥16,600. A new 1-day pass bought online now costs the same as at the window (¥9,800 at peak), and a top-up on an existing IC card is ¥9,500. Checked ${CHECKED}.`,
+        },
+        {
           q: "When does Happo-one open?",
-          a: "The 2026-27 early season starts on 1 December 2026.",
+          a: "The 2026-27 early season started on 1 December 2026; peak season runs from 19 December 2026 to 22 March 2027 and spring to 5 May 2027.",
         },
         {
           q: "What is the Hakuba Valley ticket?",
@@ -138,10 +149,6 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
         {
           q: "Do children ski free?",
           a: "Children aged 5 and under ride free; collect their ticket at the counter. Ages 6–17 pay ¥4,900 a day at peak.",
-        },
-        {
-          q: "Can a 2-day ticket be used on separate days?",
-          a: "Yes, on two non-consecutive days, but not by two people on the same day.",
         },
       ]}
       related={[

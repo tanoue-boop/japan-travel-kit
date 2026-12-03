@@ -14,8 +14,11 @@ import { karuizawaPrinceLiftTicket } from "../../../lib/klook-links-a35";
 // each season; children free up to elementary school, 100 yen fee online; afternoon ticket from 12:00, sold from
 // 11:30; ticket sales close 30 minutes before closing; sightseeing lift 19 Dec 2026-31 Mar 2027 9:00-16:00).
 // The top-season date list on that page has weekday errors, so this page does not repeat it. No Klook price (403).
+// Task jtk-20261203-C01 (3 Dec 2026, CTR): title / description / H1 / answer / FAQ and the season H2 only. The lift
+// page answered Incapsula to node fetch on 3 Dec 2026, so it was read in Playwright: seasons, hours and prices as above;
+// the last ski day is 31 Mar 2027 (spring 23-31 Mar, 8:00-17:00).
 const ROUTE = "/guides/attractions/karuizawa-prince-ski-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-03");
 const OFFICIAL = "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/";
 const HOURS = "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/";
 
@@ -29,23 +32,25 @@ export default function KaruizawaPrinceSkiLiftTicketPage({ updated }: { updated:
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Karuizawa Prince ski lift ticket"
-      title="Karuizawa Prince Ski Lift Ticket Prices 2026-27"
-      description="Karuizawa Prince Hotel Ski Resort 2026-27: ¥10,000 a day for adults in the main season, ¥8,000 now, ¥500 less online, free up to elementary school."
-      h1={<>Karuizawa Prince Ski Lift Ticket <br />Prices 2026-27</>}
+      title="Karuizawa Prince Ski 2026-27 Season Dates & Lift Price"
+      description="Karuizawa Prince Snow Resort is open now: the 2026-27 season runs 31 Oct 2026 to 31 Mar 2027. Lift ¥8,000 a day to 18 Dec, ¥10,000 from 19 Dec."
+      h1={<>Karuizawa Prince Ski 2026-27: <br />Season Dates &amp; Lift Price</>}
       subtitle="What a day at the ski slope by Karuizawa Station costs in each part of the 2026-27 season, and how much you save online."
       badges={[`Checked ${CHECKED}`, "Open now", "¥500 off online"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Karuizawa Prince Hotel Ski Resort is <strong>already open: the early season runs from 31 October to 18
-            December 2026 at ¥8,000 a day</strong> for adults at the window. From 19 December 2026 to 22 March 2027 a day
-            is ¥10,000, rising to ¥12,000 on top-season dates and ¥13,000 over New Year. Buying online saves ¥500.
+            <strong>Karuizawa Prince Snow Resort is open now: its 2026-27 season runs from 31 October 2026 to 31 March
+            2027.</strong> The early season, to 18 December, is 8:30 a.m. to 4:30 p.m. at ¥8,000 a day for adults at the
+            window. From 19 December 2026 to 22 March 2027 the slopes open 8:00 a.m. to 5:00 p.m. and a day is ¥10,000,
+            rising to ¥12,000 on top-season dates and ¥13,000 over New Year; spring skiing (23–31 March) is ¥8,000.
+            Buying online saves ¥500.
           </p>
           <p className={styles.bodyText}>
             Children up to elementary school age ride free (¥100 fee online). An afternoon ticket from noon is ¥1,000
-            less than a day ticket. Klook sells a one-day lift ticket for the resort. Karuizawa Prince Hotel Ski Resort,
-            checked {CHECKED}.
+            less than a day ticket. Klook sells a one-day lift ticket for the resort. Last checked: 2026-12-03
+            (Karuizawa Prince Hotel Ski Resort official lift page).
           </p>
         </>
       }
@@ -92,10 +97,10 @@ export default function KaruizawaPrinceSkiLiftTicketPage({ updated }: { updated:
         },
         {
           label: "Hours and access",
-          title: "When is it open in 2026-27?",
+          title: "Is Karuizawa Prince Snow Resort open now?",
           body: (
             <p className={styles.bodyText}>
-              The early season runs from 31 October to 18 December 2026, 8:30 a.m. to 4:30 p.m. The main season runs from
+              Yes: the 2026-27 season runs from 31 October 2026 to 31 March 2027. The early season runs from 31 October to 18 December 2026, 8:30 a.m. to 4:30 p.m. The main season runs from
               19 December 2026 to 22 March 2027, 8:00 a.m. to 5:00 p.m., and the spring season from 23 to 31 March
               2027. Ticket sales close 30 minutes before the lifts.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
@@ -122,8 +127,8 @@ export default function KaruizawaPrinceSkiLiftTicketPage({ updated }: { updated:
           a: `A one-day adult ticket is ¥10,000 at the window from 19 December 2026 to 22 March 2027, ¥8,000 in the early season and ¥12,000–13,000 on top-season and New Year dates. Online tickets are ¥500 less. Checked ${CHECKED}.`,
         },
         {
-          q: "Is Karuizawa Prince open now?",
-          a: "Yes. The 2026-27 early season started on 31 October 2026 and runs to 18 December 2026, 8:30 a.m. to 4:30 p.m.",
+          q: "Is Karuizawa Prince Snow Resort open now?",
+          a: `Yes. The 2026-27 season started on 31 October 2026 and runs to 31 March 2027. Until 18 December 2026 the slopes open 8:30 a.m. to 4:30 p.m.; from 19 December they open 8:00 a.m. to 5:00 p.m. Checked ${CHECKED}.`,
         },
         {
           q: "Do children pay?",

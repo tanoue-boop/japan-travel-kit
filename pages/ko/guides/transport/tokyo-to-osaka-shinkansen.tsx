@@ -51,10 +51,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/tokyo-to-osaka-shinkansen";
-const TITLE = "도쿄 오사카 신칸센 2026: 가격, 소요 시간, 예매 방법";
-const H1 = "도쿄 오사카 신칸센 2026: 가격, 소요 시간, 예매 방법";
+// 2026-12-03 (task jtk-20261203-C01, CTR): title / H1 / description / lead / price H2 and FAQ wording only, with
+// 가격 and 소요 시간 first. Re-read on 3 Dec 2026: smartEX reserved PDF Tokyo–Shin-Osaka Nozomi ¥14,520 (window ¥14,720
+// from the 16 Oct 2026 JR Central release), JR Central train info for 3 Dec: 109 Nozomi, 141–150 min, median 147.
+const TITLE = "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분";
+const H1 = "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분, 예매 방법";
 const DESC =
-  "도쿄 오사카 신칸센 노조미 2시간 27분, 지정석 ¥14,720, 자유석 ¥13,870, 조기 예매 ¥12,490부터. 예매 방법·JR 패스.";
+  "도쿄 오사카 신칸센 가격은 노조미 지정석 14,720엔(smartEX 14,520엔), 소요 시간 2시간 27분. 조기 예매 12,490엔부터.";
 
 const OWN_ISO = "2026-11-30";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -234,7 +237,7 @@ const altRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "도쿄에서 오사카까지 신칸센 가격은 얼마인가요?",
+    q: "도쿄에서 오사카 신칸센 가격은?",
     a: `노조미 보통차 지정석은 역에서 편도 ${WINDOW_NOZOMI}, JR의 smartEX에서는 ${SMART_NOZOMI}입니다. 히카리와 고다마 지정석은 ${WINDOW_HIKARI}(smartEX ${SMART_HIKARI})이고, 세 열차의 자유석 요금은 모두 ${NON_RESERVED}입니다. 공식 승차권 중 가장 저렴한 상품은 smartEX의 EX 하야토쿠 7이며, 승차일 7일 전까지 히카리·고다마를 예약하면 ${HAYATOKU7}입니다(노조미는 EX 하야토쿠 21로 ${HAYATOKU21}). 좌석 수가 한정되어 있고 성수기 제외일에는 판매하지 않습니다. 일반 지정석 요금은 평상시 기준이며 성수기에 ¥200, 최성수기에 ¥400 비싸고 비수기에는 ¥200 저렴합니다. smartEX와 JR 도카이 공식 페이지에서 ${OWN}에 확인했습니다.`,
   },
   {
@@ -454,11 +457,14 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>도쿄 오사카 신칸센</strong> 노조미는 도쿄역에서 신오사카까지 <strong>2시간 27분</strong> 걸리고 지정석은 편도{" "}
-            <strong>{WINDOW_NOZOMI}</strong>(JR의 smartEX에서는 {SMART_NOZOMI})이며, 가장 빠른 열차는 2시간 21분입니다. 공식
+<strong>도쿄 오사카 신칸센 가격</strong>은 노조미 보통차 지정석 편도 <strong>{WINDOW_NOZOMI}</strong>(JR의 smartEX에서는{" "}
+            {SMART_NOZOMI})이고, 도쿄역에서 신오사카까지 소요 시간은 보통 <strong>2시간 27분</strong>, 가장 빠른 열차는 2시간 21분입니다. 공식
             승차권 중 가장 저렴한 상품은 smartEX의 EX 하야토쿠 7이며, 승차일 7일 전까지 히카리·고다마를 예약하면 <strong>{HAYATOKU7}</strong>입니다(노조미는
             EX 하야토쿠 21로 {HAYATOKU21}). 세 열차의 자유석 요금은 모두 {NON_RESERVED}입니다. JR 패스로는 히카리를 탈 수 있지만 노조미는{" "}
             {NOZOMI_TICKET} 티켓 없이 탈 수 없으므로, 왕복 1회라면 편도 승차권을 각각 구매하는 것이 더 저렴합니다.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-03(smartEX 지정석 요금표, JR 도카이 보도자료, JR 도카이 열차 운행 정보).
           </p>
         </section>
 
@@ -511,7 +517,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 신칸센 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카 신칸센 가격은?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             노조미 지정석은 편도 {WINDOW_NOZOMI}, smartEX에서는 {SMART_NOZOMI}이고(성인 1명, 평상시), smartEX 조기 예매 요금은
             최저 {HAYATOKU7}입니다. 자유석은 세 열차 모두 {NON_RESERVED}이며 이용 시즌에 관계없이 같습니다. 일반 지정석 요금은 성수기에
@@ -853,7 +859,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
             { href: "/ko/guides/transport/tokyo-to-kyoto", title: "도쿄 교토 신칸센 2026: 가격, 소요 시간, 가장 싼 방법" },
             { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: 가격, 소요 시간, 예매 방법" },
-            { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 2026: 가격, 소요 시간, 예매 방법" },
+            { href: "/ko/guides/transport/tokyo-to-nagoya-shinkansen", title: "도쿄 나고야 신칸센 가격 2026: 11,100엔·1시간 33분" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 10월 1일 새 가격과 이득인 경우(영어)" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}

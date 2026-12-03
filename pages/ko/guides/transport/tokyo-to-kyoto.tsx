@@ -639,7 +639,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "도쿄에서 교토 당일치기: 열차, 비용, 일정(2026, 영어)" },
             { href: "/guides/attractions/japan-5-day-itinerary", title: "일본 5일 일정: 도쿄와 교토, 날짜별 정리(2026, 영어)" },
-            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 2026: 가격, 소요 시간, 예매 방법" },
+            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분" },
             { href: "/ko/guides/transport/kyoto-to-tokyo-shinkansen", title: "교토 도쿄 신칸센 2026: 가격, 소요 시간, 예매 방법" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄에서 가나자와(2026): 가가야키 시간, 좌석, 패스 계산(영어)" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "도쿄·교토·오사카 7일 일정(2026)(영어)" },

@@ -14,8 +14,12 @@ import { shinhotakaRopewayTicket, jrTakayamaHokurikuAreaPass } from "../../../li
 // over 6 kg 1,000 return / 500 one way; skis and snowboards cannot be carried; up ticket valid on the day of issue,
 // down within 3 days including that day; junior high and older pay adult; preschool children free with an adult).
 // No Klook price (403).
+// Task jtk-20261203-C01 (3 Dec 2026, CTR): title / description / H1 / answer / FAQ only. Re-read on 3 Dec 2026: fares
+// above unchanged (node fetch); the season timetable on /price/ is an outlined SVG (boarding-service-schedule.svg),
+// rendered in Playwright: winter 1 Dec-31 Mar, first/last up from Shin-Hotaka Onsen 9:00 / 15:30, from Shirakabadaira
+// 9:15 / 15:45; down from Nishi-Hotakaguchi 9:15 / 16:15, from Nabedaira Kogen 9:00 / 16:30.
 const ROUTE = "/guides/attractions/shinhotaka-ropeway-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-03");
 const OFFICIAL = "https://shinhotaka-ropeway.jp/price/";
 const HOURS = "https://shinhotaka-ropeway.jp/price/";
 
@@ -29,9 +33,9 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Shin-Hotaka Ropeway tickets"
-      title="Shinhotaka Ropeway Tickets 2026: Price, Times & Winter"
-      description="Shinhotaka Ropeway: ¥3,800 return for adults on both ropeways, ¥1,900 for children, ¥2,400 one way. Departure times, winter tips and how tickets work."
-      h1={<>Shinhotaka Ropeway Tickets 2026: <br />Price, Times &amp; Winter</>}
+      title="Shinhotaka Ropeway Tickets 2026: Price & Winter Schedule"
+      description="Shinhotaka Ropeway: ¥3,800 return for adults on both ropeways. Winter hours (1 Dec–31 Mar): first car up 9:00, last up 15:30, last down 16:15."
+      h1={<>Shinhotaka Ropeway Tickets 2026: <br />Price, Hours &amp; Winter Schedule</>}
       subtitle="What the two ropeways into the Northern Alps cost, how often they run, and what to know in winter."
       badges={[`Checked ${CHECKED}`, "¥3,800 return", "Open all year"]}
       updated={updated}
@@ -43,9 +47,15 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
             and older pay the adult fare, and preschool children ride free with an adult.
           </p>
           <p className={styles.bodyText}>
-            The ropeway runs all year: the No. 1 ropeway leaves at :00 and :30 past each hour and the No. 2 at :15 and
-            :45. Skis and snowboards cannot be carried. Klook sells the return ticket on both ropeways. Shin-Hotaka
-            Ropeway, checked {CHECKED}.
+            <strong>In winter (1 December to 31 March) the first car up leaves Shin-Hotaka Onsen at 9:00 and the last
+            at 15:30; the last car down leaves Nishi-Hotakaguchi at 16:15.</strong> The ropeway runs all year: the No. 1
+            ropeway leaves at :00 and :30 past each hour and the No. 2 at :15 and :45. Skis and snowboards cannot be
+            carried. Klook sells the return ticket on both ropeways. Last checked: 2026-12-03 (Shin-Hotaka Ropeway
+            official fare and timetable page).
+          </p>
+          <p className={styles.bodyText}>
+            From Takayama, the ropeway is Day 3 of our{" "}
+            <Link href="/guides/attractions/takayama-3-day-itinerary" style={linkStyle}>Takayama itinerary (3 days)</Link>.
           </p>
         </>
       }
@@ -124,7 +134,7 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
         },
         {
           q: "Is the Shinhotaka Ropeway open in winter?",
-          a: "Yes. It runs all year, but it can stop for bad weather or scheduled inspections.",
+          a: `Yes. It runs all year, but it can stop for bad weather or scheduled inspections. On the winter timetable (1 December to 31 March) the first car up leaves Shin-Hotaka Onsen at 9:00 and the last at 15:30, and the last car down leaves Nishi-Hotakaguchi at 16:15. Checked ${CHECKED}.`,
         },
         {
           q: "How often does it run?",

@@ -217,7 +217,7 @@ const faqItems = [
     a: `아니요. 실행위원회 FAQ의 답은 「全会場無料です」(전 행사장 무료)입니다. 오도리는 언제든 볼 수 있는 공원으로 조명은 22:00까지, 스스키노는 23:00까지(마지막 날 22:00), 쓰도무는 10:00~16:00 입장 무료이며 내부 일부 체험만 유료입니다. snowfes.com 확인일 ${TODAY}.`,
   },
   {
-    q: "삿포로 눈축제 기간은 언제인가요? (2027)",
+    q: "2027 삿포로 눈축제 기간·일정은 언제인가요?",
     a: `2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간이며, 실행위원회 공지와 FAQ에 따르면 오도리·스스키노·쓰도무 행사장 3곳 모두 같은 기간입니다. 연계 행사 삿포로 스노 스포츠 파크는 2027년 2월 12~14일 다이와하우스 프리미스트 돔에서 열립니다. 확인일 ${TODAY}.`,
   },
   {
@@ -263,9 +263,11 @@ const festivalSameTrip: KlookTripPrepItem[] = [
 
 // 20 Nov 2026 (task-jtk-20261120-I01): title leads with the two Korean queries, 삿포로 눈축제 투어 and 삿포로 눈축제 2027.
 // 3 Dec 2026 (R07): leads with the landing query 삿포로 눈축제 기간, plus 2027, free tickets and tours.
-const TITLE = "삿포로 눈축제 기간 2027: 티켓 무료·투어·오타루 비교";
+// 3 Dec 2026 (C01, CTR): title and H1 lead with 2027 삿포로 눈축제 기간·일정 (the landing queries 기간 / 일정); the
+// dates are the committee's confirmed ones (snowfes.com/news/948.html, re-read 3 Dec 2026), the same as R07.
+const TITLE = "2027 삿포로 눈축제 기간·일정: 2월 4~11일, 입장 무료";
 const DESC =
-  "삿포로 눈축제 기간은 2027년 2월 4~11일, 세 행사장 모두 입장 무료라 티켓이 필요 없습니다. 투어 종류·예약 시기·오타루 비교.";
+  "2027 삿포로 눈축제 기간·일정은 2월 4~11일 8일간, 오도리·스스키노·쓰도무 3곳 모두 같은 기간이며 입장 무료입니다.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -294,7 +296,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 업데이트 {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-삿포로 눈축제 기간 2027(2월 4~11일): <br />티켓은 무료, 투어 비용과 예약 시기
+2027 삿포로 눈축제 기간·일정(2월 4~11일): <br />티켓은 무료, 투어 비용과 예약 시기
 </h1>
           <p className={styles.heroSubtitle}>
 8일간 개최, 행사장 3곳, 입장권 불필요. 예약할 만한 투어는 축제 전후의 당일 여행이고, 다른 예약으로 대체하기 어려운 것은 숙소뿐입니다.
@@ -315,7 +317,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
         {/* Answer-first block, rebuilt 3 Dec 2026 (R07) to mirror the English page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>삿포로 눈축제 기간</strong>은 <strong>2027년 2월 4일부터 11일까지 8일간</strong>이며, 실행위원회 공지에 따르면 행사장 3곳 모두 같은 기간입니다. 오도리(조명 22:00까지), 스스키노(조명 23:00까지), 쓰도무(10:00~16:00) 모두 <strong>입장 무료라 티켓이 필요 없고</strong>, 돈이 드는 것은 숙소, 당일 투어, 교통비입니다. 신치토세 공항에서 전철 {AIRPORT_FARE}, 행사장 사이 지하철 {SUBWAY_FARE}, 쓰도무 셔틀 {SHUTTLE_FARE}(2026년 기준)이며, 숙소를 먼저 잡고 당일 투어는 12월 31일 무렵까지 예약하세요.
+            <strong>2027 삿포로 눈축제 기간·일정</strong>은 <strong>2027년 2월 4일(목)부터 11일(목·공휴일)까지 8일간</strong>이며, 실행위원회가 확정한 날짜로 행사장 3곳 모두 같은 기간입니다. 오도리(조명 22:00까지), 스스키노(조명 23:00까지), 쓰도무(10:00~16:00) 모두 <strong>입장 무료라 티켓이 필요 없고</strong>, 돈이 드는 것은 숙소, 당일 투어, 교통비입니다. 신치토세 공항에서 전철 {AIRPORT_FARE}, 행사장 사이 지하철 {SUBWAY_FARE}, 쓰도무 셔틀 {SHUTTLE_FARE}(2026년 기준)이며, 숙소를 먼저 잡고 당일 투어는 12월 31일 무렵까지 예약하세요.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

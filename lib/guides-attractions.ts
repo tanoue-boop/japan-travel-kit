@@ -1817,7 +1817,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakuba-happo-one-lift-ticket",
     badge: "Ski",
-    title: "Hakuba Happo-one Lift Ticket Prices 2026-27: Day & Valley",
+    title: "Hakuba Happo-One Lift Pass Price 2026-27 (+ Early Bird)",
     desc: "Opens 1 Dec: ¥9,800 a day for adults at peak (19 Dec–22 Mar), ¥6,400 early and spring, children 6–17 half price; Hakuba Valley ticket ¥11,100.",
     group: "daytrips",
     city: "other",
@@ -1825,7 +1825,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakuba-goryu-47-lift-ticket",
     badge: "Ski",
-    title: "Hakuba47 & Goryu Lift Ticket Prices 2026-27: Day & Online",
+    title: "Hakuba Goryu & 47 Lift Pass 2026-27: Price, Shared Ticket",
     desc: "One ticket for both areas: ¥10,000 a day for adults at the window or ¥9,500 online, ¥6,500 for ages 13–22, ¥4,500 for children; ¥500 deposit included.",
     group: "daytrips",
     city: "other",
@@ -1858,7 +1858,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/karuizawa-prince-ski-lift-ticket",
     badge: "Ski",
-    title: "Karuizawa Prince Ski Lift Ticket Prices 2026-27",
+    title: "Karuizawa Prince Ski 2026-27 Season Dates & Lift Price",
     desc: "Open from 31 Oct: ¥8,000 a day for adults to 18 Dec, ¥10,000 from 19 Dec, ¥13,000 at New Year; ¥500 less online; free up to elementary school.",
     group: "daytrips",
     city: "other",
@@ -1922,7 +1922,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shinhotaka-ropeway-tickets",
     badge: "Ropeway",
-    title: "Shinhotaka Ropeway Tickets 2026: Price, Times & Winter",
+    title: "Shinhotaka Ropeway Tickets 2026: Price & Winter Schedule",
     desc: "Both ropeways ¥3,800 return for adults, ¥1,900 for children, ¥2,400 one way; open all year with cars every 30 minutes.",
     group: "experiences",
     city: "other",

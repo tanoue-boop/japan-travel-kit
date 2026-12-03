@@ -14,8 +14,10 @@ import { hakubaGoryu47LiftRental, tsugaikeLiftTicketRental } from "../../../lib/
 // / 17,500 / 17,000, 3-day 11,300 / 25,000 / 24,500, early-bird 1-day 3,800 / 7,500; youth tickets at the Ticket
 // Center only; under 5 and 80+ free; prices include a refundable 500 yen card deposit; Hakuba47 gondola round trip
 // adult 4,500). No Klook price (403).
+// Task jtk-20261203-C01 (3 Dec 2026, CTR): title / description / H1 / answer / FAQ only. hakuba47.co.jp/en/lift-tickets/
+// re-read by node fetch on 3 Dec 2026, every figure above unchanged (shared "Hakuba47 and Goryu" ticket).
 const ROUTE = "/guides/attractions/hakuba-goryu-47-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-03");
 const OFFICIAL = "https://hakuba47.co.jp/en/lift-tickets/";
 const HOURS = "https://hakuba47.co.jp/en/lift-tickets/";
 
@@ -29,23 +31,23 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Hakuba47 & Goryu lift ticket"
-      title="Hakuba47 & Goryu Lift Ticket Prices 2026-27: Day & Online"
-      description="Hakuba47 and Goryu lift ticket 2026-27: ¥10,000 a day for adults at the window or ¥9,500 online, ¥6,500 for ages 13–22, ¥4,500 for children."
-      h1={<>Hakuba47 &amp; Goryu Lift Ticket Prices 2026-27: <br />Day &amp; Online</>}
+      title="Hakuba Goryu & 47 Lift Pass 2026-27: Price, Shared Ticket"
+      description="Hakuba Goryu & 47 lift pass 2026-27: one shared ticket for both areas, ¥10,000 a day for adults at the window or ¥9,500 online, ¥9,000 before 15 Dec."
+      h1={<>Hakuba Goryu &amp; 47 Lift Pass 2026-27: <br />Price, Shared Ticket</>}
       subtitle="What the common Hakuba47 and Goryu ticket costs in 2026-27 at the window and online, by age, with the early and spring rates."
       badges={[`Checked ${CHECKED}`, "¥9,500 online", "Ages 13–22 ¥6,500"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            One ticket covers the linked Hakuba47 and Hakuba Goryu areas. A <strong>one-day ticket is ¥10,000 for adults
-            (23–64) at the window or ¥9,500 online</strong>. Youth aged 13–22 pay ¥6,500 (window only, with ID),
+            <strong>The shared Hakuba Goryu &amp; Hakuba47 1-day lift pass is ¥10,000 for adults (23–64) at the ticket
+            window or ¥9,500 online</strong>, and one ticket covers both linked areas. Before 15 December 2026 and after
+            10 March 2027 the adult window price is ¥9,000. Youth aged 13–22 pay ¥6,500 (window only, with ID),
             children aged 6–12 ¥4,500 and seniors 65–79 ¥9,500. Children aged 5 and under and adults over 80 ride free.
           </p>
           <p className={styles.bodyText}>
-            Before 15 December and after 10 March the adult day ticket is ¥9,000. All prices include a ¥500 card
-            deposit that machines at the resort refund. Klook sells the common lift ticket with a ski or snowboard
-            rental set. Hakuba47, checked {CHECKED}.
+            All prices include a ¥500 card deposit that machines at the resort refund. Klook sells the common lift
+            ticket with a ski or snowboard rental set. Last checked: 2026-12-03 (Hakuba47 official lift ticket page).
           </p>
         </>
       }
@@ -120,12 +122,12 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       }
       faq={[
         {
-          q: "How much is a Hakuba47 lift ticket?",
-          a: `The common Hakuba47 and Goryu one-day ticket is ¥10,000 for adults at the window or ¥9,500 online. Checked ${CHECKED}.`,
+          q: "How much is a Hakuba Goryu or Hakuba47 lift pass?",
+          a: `The common Hakuba47 and Goryu one-day ticket is ¥10,000 for adults at the window or ¥9,500 online, and ¥9,000 at the window before 15 December 2026 and after 10 March 2027. Checked ${CHECKED}.`,
         },
         {
-          q: "Does the ticket cover Goryu as well?",
-          a: "Yes. The Hakuba47 and Goryu ticket covers both linked areas.",
+          q: "Is there one ticket for Goryu and Hakuba47?",
+          a: "Yes. Hakuba47 and Hakuba Goryu sell one shared ticket that covers both linked areas; the 2-day and 3-day tickets can be used on non-consecutive days in the season. For the other Hakuba resorts as well, you need the Hakuba Valley ticket.",
         },
         {
           q: "Is there a youth discount?",

@@ -48,10 +48,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/tokyo-to-nagoya-shinkansen";
-const TITLE = "도쿄 나고야 신칸센 93분·¥11,100｜가격 2026";
-const H1 = "도쿄 나고야 신칸센: 노조미 최단 93분, 지정석 ¥11,100";
+// 2026-12-03 (task jtk-20261203-C01, CTR): title / H1 / description / lead / price H2 and FAQ wording only, with
+// 가격 and 소요 시간 first, same figures as the English page. Re-read on 3 Dec 2026: smartEX reserved PDF Tokyo–Nagoya
+// Nozomi ¥11,100 (Hikari ¥10,890); JR Central train info for 3 Dec: Tokyo→Nagoya Nozomi 93–101 min, fastest 93.
+const TITLE = "도쿄 나고야 신칸센 가격 2026: 11,100엔·1시간 33분";
+const H1 = "도쿄 나고야 신칸센 가격 2026: 11,100엔·노조미 1시간 33분";
 const DESC =
-  "도쿄 나고야 신칸센은 노조미로 최단 93분, 지정석 편도 ¥11,100(2026년 11월 확인). JR 패스는 히카리로 1시간 41분부터.";
+  "도쿄 나고야 신칸센 가격은 노조미 지정석 11,100엔(smartEX), 소요 시간 최단 1시간 33분. JR 패스는 히카리로 이용.";
 
 const OWN_ISO = "2026-10-28";
 const OWN = dateLabel(OWN_ISO, LOCALE);
@@ -284,7 +287,7 @@ const faqItems: FaqItem[] = [
     a: `노조미로 최단 ${NOZOMI_FASTEST_MIN}(${NOZOMI_FASTEST})이며 환승은 없습니다. ${CHECKED}에 확인한 JR 도카이 열차 운행 정보에서 도쿄를 출발해 나고야에 정차하는 노조미 ${NOZOMI_PER_DAY}편은 ${NOZOMI_RANGE}이었습니다. JAPAN RAIL PASS로 탈 수 있는 히카리는 ${HIKARI_RANGE}으로 역시 환승이 없고, 모든 역에 정차하는 고다마는 ${KODAMA_RANGE}입니다.`,
   },
   {
-    q: "도쿄에서 나고야까지 신칸센 가격은 얼마인가요?",
+    q: "도쿄에서 나고야 신칸센 가격은?",
     a: `노조미 일반실 지정석 편도 요금은 JR smartEX 기준 ${SMART_EX_NOZOMI}입니다(성인 1명, ${CHECKED} 확인). 히카리나 고다마의 같은 좌석은 ${SMART_EX_HIKARI}으로 ¥210 저렴합니다. 노조미 편도 2장은 ¥22,200이고, 7일 일반실 JAPAN RAIL PASS는 온라인 ${JR_PASS_7}입니다.`,
   },
   {
@@ -475,11 +478,10 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>도쿄 나고야 신칸센</strong>은 환승 없는 노조미로 최단{" "}
-              <strong>{NOZOMI_FASTEST_MIN}({NOZOMI_FASTEST})</strong>이 걸리고, 일반실 지정석 편도 요금은 JR smartEX 기준{" "}
-              <strong>{SMART_EX_NOZOMI}</strong>입니다. JAPAN RAIL PASS로는 노조미를 탈 수 없지만, 패스로 이용할 수 있는 히카리는
-              환승 없이 <strong>{HIKARI_RANGE}</strong>이 걸리며, 패스 없이 승차권을 구매하면 {SMART_EX_HIKARI}입니다. JR 도카이와 smart-ex.jp에서{" "}
-              {CHECKED}에 확인했습니다.
+              <strong>도쿄 나고야 신칸센 가격</strong>은 노조미 일반실 지정석 편도 JR smartEX 기준 <strong>{SMART_EX_NOZOMI}</strong>이고,
+              소요 시간은 환승 없는 노조미로 최단 <strong>{NOZOMI_FASTEST}({NOZOMI_FASTEST_MIN})</strong>입니다. JAPAN RAIL PASS로는 노조미를
+              탈 수 없지만, 패스로 이용할 수 있는 히카리는 환승 없이 <strong>{HIKARI_RANGE}</strong>이 걸리며, 패스 없이 승차권을 구매하면{" "}
+              {SMART_EX_HIKARI}입니다. Last checked: 2026-12-03(smartEX 지정석 요금표, JR 도카이 열차 운행 정보).
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -500,7 +502,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             출발해 나고야에 정차하는 노조미는 {NOZOMI_PER_DAY}편이었고 첫차는 06:00였습니다. 히카리는 {HIKARI_RANGE}, 모든 역에 정차하는
             고다마는 {KODAMA_RANGE}입니다.
           </p>
-          <h2 className={styles.sectionTitle}>도쿄에서 나고야까지 신칸센 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 나고야 신칸센 가격은?</h2>
           <p className={styles.bodyText}>
             노조미 일반실 지정석은 편도 {SMART_EX_NOZOMI}, 히카리나 고다마의 같은 좌석은 {SMART_EX_HIKARI}이며, JR smartEX
             기준 성인 1인 요금입니다. 노조미 왕복은 ¥22,200으로 7일권 JAPAN RAIL PASS({JR_PASS_7})의 절반이 안 됩니다.
@@ -833,7 +835,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
         <Related
           items={[
             { href: "/guides/attractions/nagoya-2-day-itinerary", title: "나고야 2일 일정(2026): 지브리 파크 또는 레고랜드(영어)" },
-            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 2026: 가격, 소요 시간, 예매 방법" },
+            { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분" },
             { href: "/guides/attractions/ghibli-park-tickets", title: "지브리 파크 입장권 2026: 구매 방법, 가격, 판매 시작일(영어)" },
             { href: "/guides/attractions/legoland-japan-tickets", title: "레고랜드 재팬 티켓(2026): 날짜별 가격(영어)" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "다카야마, 시라카와고 투어(2026): 출발편과 비용(영어)" },
