@@ -181,7 +181,7 @@ const related = [
   { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours From Sapporo" },
   { href: "/guides/transport/sapporo-furano-area-pass", title: "Sapporo-Furano Area Pass" },
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko Transfer" },
-  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Ticket Prices 2026-27" },
+  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
 ];
 
@@ -486,7 +486,7 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-11-30 — lift prices on {ext(NISEKO_LIFT_URL, "niseko.ne.jp/en/lift/")}; ski bus times and
             fares on {ext(NISEKO_ACCESS_URL, "niseko.ne.jp/en/getting-to-niseko2/")}. All seasons and child rates are on our{" "}
-            <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift ticket</Link> page; for a closer slope, see{" "}
+            <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass</Link> page; for a closer slope, see{" "}
             <Link href="/guides/attractions/sapporo-ski-day-trip">Sapporo ski day trip</Link> and{" "}
             <Link href="/guides/attractions/sapporo-teine-lift-ticket">Sapporo Teine lift tickets</Link>.
           </p>

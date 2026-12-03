@@ -697,7 +697,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
         {/* Pass prices */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Lift pass</span>
-          <h2 className={styles.sectionTitle}>How Much Is a Niseko Lift Pass?</h2>
+          <h2 className={styles.sectionTitle}>What Does the Lift Pass Add to a Niseko Tour?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             A one-day <strong>All Mountain Pass</strong> covering all four areas runs from{" "}
             <strong>{EARLY_DAY}</strong> to <strong>{PEAK_DAY}</strong> for an adult depending purely on
@@ -735,7 +735,9 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             the season is a counter purchase on arrival, which is fine, but it is not something you can
             lock in from home. Multi-day passes run to seven days and a 50-hour online-only ticket exists;
             only the one-day figures are quoted here, because those are the ones the resort&apos;s own
-            table gives in full. All prices read {SEASON}.
+            table gives in full. All prices read {SEASON}. Multi-day, night, online and single-resort
+            prices are on the{" "}
+            <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift pass</Link> page.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={nisekoHirafuLiftPassBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -986,7 +988,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            For every season and multi-day rate, see <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift ticket prices</Link>; next door, a day at <Link href="/guides/attractions/rusutsu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Rusutsu</Link> is ¥13,200 online in the regular season.
+            For every season and multi-day rate, see <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift pass prices</Link>; next door, a day at <Link href="/guides/attractions/rusutsu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Rusutsu</Link> is ¥13,200 online in the regular season.
           </p>
         </section>
         <EsimCtaBottom />

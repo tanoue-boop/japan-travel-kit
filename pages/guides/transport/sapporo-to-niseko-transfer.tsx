@@ -171,7 +171,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Ticket Prices" },
+  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },
   { href: "/guides/transport/new-chitose-airport-to-sapporo", title: "New Chitose Airport to Sapporo: Train vs Bus" },
   { href: "/guides/money/japan-ski-travel-insurance", title: "Ski & Snowboard Travel Insurance for Japan" },
@@ -338,7 +338,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Comparing ski tours and lessons rather than the ride? See{" "}
               <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link>; lift prices are in{" "}
-              <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift ticket</Link>; which village to book is in{" "}
+              <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass</Link>; which village to book is in{" "}
               <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -453,7 +453,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
           <h2 className={styles.sectionTitle}>What Should I Sort Out Before the Bus Arrives?</h2>
           <p className={styles.bodyText}>
             The lift pass, the rental and the insurance. Niseko United&apos;s day and multi-day prices are in{" "}
-            <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift ticket</Link>; lessons, rental and
+            <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass</Link>; lessons, rental and
             lift-and-bus day tours from Sapporo are compared in{" "}
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link>; and off-piste, rescue and
             equipment cover are in <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link>.

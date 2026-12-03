@@ -147,7 +147,7 @@ export default function FuranoLiftTicketPage({ updated }: { updated: PageUpdated
         { href: "/guides/attractions/furano-biei-tour", title: "Furano & Biei Tours" },
         { href: "/guides/transport/sapporo-furano-area-pass", title: "Sapporo–Furano Area Pass" },
         { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours" },
-        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Ticket Prices" },
+        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
       ]}
       banner={{
         title: "Furano from Sapporo by ski bus",

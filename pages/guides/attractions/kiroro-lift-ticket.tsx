@@ -115,6 +115,7 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
       links={
         <p className={styles.bodyText}>
           For the other resorts within reach of the city, see <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>ski day trips from Sapporo</Link>.
+          Comparing with Niseko? The <Link href="/guides/attractions/niseko-lift-ticket" style={linkStyle}>Niseko lift pass</Link> covers four areas for ¥13,500 a day for adults at peak.
           For the rest of the trip, see the <Link href="/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>Otaru day trip from Sapporo</Link>,{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" style={linkStyle}>Hokkaido winter tours</Link> and the{" "}
           <Link href="/guides/attractions/sapporo-3-day-itinerary" style={linkStyle}>Sapporo 3-day itinerary</Link>. Before you go, see{" "}
@@ -146,7 +147,7 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
       related={[
         { href: "/guides/attractions/sapporo-ski-day-trip", title: "Ski Day Trips from Sapporo" },
         { href: "/guides/attractions/sapporo-teine-lift-ticket", title: "Sapporo Teine Lift Ticket Prices" },
-        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Ticket Prices" },
+        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
         { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo" },
       ]}
       banner={{
