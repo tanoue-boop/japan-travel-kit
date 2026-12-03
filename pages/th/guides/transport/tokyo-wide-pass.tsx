@@ -636,8 +636,8 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             </p>
             <p className={styles.verdictText}>
               พาสนี้ใช้กับชินคันเซ็นสายโทไกโด Tokyo Metro และรถบัสในเมืองไม่ได้ ขายเฉพาะผู้ถือหนังสือเดินทางต่างชาติ และรับที่ญี่ปุ่นด้วยหนังสือเดินทางเล่มนั้น หน้านี้เป็นพาสคันโต 3 วัน ถ้าจะเดินทางไกลไปโทโฮคุ นีงาตะ นากาโนะ 5 หรือ 10 วัน{" "}
-              <Link href="/guides/transport/jr-east-pass" hrefLang="en" style={textLink}>
-                JR East Pass (ภาษาอังกฤษ)
+              <Link href="/th/guides/transport/jr-east-pass" style={textLink}>
+                JR East Pass
               </Link>{" "}
               ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน หรือ ¥50,000 สำหรับ 10 วัน (JR East ตรวจสอบเมื่อ {EAST_PASS_CHECKED})
             </p>
@@ -1098,7 +1098,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
 
         <Related
           items={[
-            { href: "/guides/transport/jr-east-pass", title: "JR East Pass (2026): ราคา ใช้กับอะไรได้ และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "สกี GALA Yuzawa จากโตเกียว 2026-27" },
             { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ" },

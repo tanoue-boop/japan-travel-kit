@@ -643,8 +643,8 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
               도카이도 신칸센, 도쿄 메트로, 시내버스는 이용할 수 없고, 외국 여권 소지자에게만 판매하며 일본에서 그 여권으로
               수령합니다. 이 페이지는 3일용 간토 패스를 다룹니다. 도호쿠, 니가타, 나가노까지 5일이나 10일 동안 장거리로
               다닌다면{" "}
-              <Link href="/guides/transport/jr-east-pass" hrefLang="en" style={textLink}>
-                JR East Pass(영어)
+              <Link href="/ko/guides/transport/jr-east-pass" style={textLink}>
+                JR 동일본 패스
               </Link>
               가 연속 5일 ¥35,000, 10일 ¥50,000입니다(JR 동일본, {EAST_PASS_CHECKED} 확인).
             </p>
@@ -1309,7 +1309,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
 
         <Related
           items={[
-            { href: "/guides/transport/jr-east-pass", title: "JR East Pass(2026): 가격, 이용 범위, 살 만할까(영어)" },
+            { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
             { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "갈라유자와 스키장 2026-27: 도쿄 당일치기, JR 패스" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만할까, 구매 방법(영어)" },
             { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "가와구치코 당일치기 2026: 가는 법, 버스, 기차, 투어" },

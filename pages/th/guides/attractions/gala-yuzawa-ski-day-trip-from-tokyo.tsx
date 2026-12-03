@@ -895,7 +895,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
         <Related
           items={[
             { href: "/th/guides/attractions/jigokudani-snow-monkey-tour", title: "ทัวร์ชมลิงหิมะจากโตเกียว: คู่มือเที่ยวจิโกกุดานิ (2027)" },
-            { href: "/guides/transport/jr-east-pass", title: "JR East Pass (2026): ราคา วิธีใช้ และความคุ้มค่า (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/guides/money/best-travel-insurance-japan", title: "ประกันการเดินทางไปญี่ปุ่น 2026: ใครควรเลือกความคุ้มครองแบบไหน (ภาษาอังกฤษ)" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)" },

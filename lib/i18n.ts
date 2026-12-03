@@ -978,6 +978,28 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกีนิเซโกะ 2026-27: ราคา",
     thLabel: "บัตรลิฟต์สกีนิเซโกะ",
   },
+  // Added 2026-12-03 (task jtk-20261203-TR03): JR East Pass (English page 423 impressions in 28
+  // days), for the winter Tohoku, Niigata and Nagano trips the gala-yuzawa and tokyo-wide-pass
+  // editions point at. Titles lead with the pass as JR East's own localized pages write it:
+  // JR 동일본 패스 (jreast.co.jp/ko eastpass.html; livejapan.com/ko "JR 이스트 패스(도호쿠)"),
+  // JR東日本鐵路周遊券 (jreast.co.jp/zh-CHT, bring-you.info, colatour.com.tw, gltjp.com/zh-hant),
+  // JR东日本铁路周游券 (jreast.co.jp/zh-CHS, bring-you.info/zh-hans, gltjp.com/zh-hans) and the
+  // Latin "JR East Pass" (jreast.co.jp/th keeps "JR EAST PASS"), each with the old area names.
+  {
+    en: "/guides/transport/jr-east-pass",
+    zhTw: "/zh-tw/guides/transport/jr-east-pass",
+    zhTitle: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算",
+    zhLabel: "JR東日本鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/jr-east-pass",
+    zhCnTitle: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算",
+    zhCnLabel: "JR东日本铁路周游券",
+    ko: "/ko/guides/transport/jr-east-pass",
+    koTitle: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위",
+    koLabel: "JR 동일본 패스",
+    th: "/th/guides/transport/jr-east-pass",
+    thTitle: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม",
+    thLabel: "JR East Pass",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

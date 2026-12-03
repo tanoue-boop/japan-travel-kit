@@ -14,6 +14,7 @@ import {
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * ---------------------------------------------------------------------------
@@ -305,6 +306,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/jr-east-pass" />
+        {hreflangLinks("/guides/transport/jr-east-pass")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/jr-east-pass" />
         <meta property="og:description" content={DESCRIPTION} />

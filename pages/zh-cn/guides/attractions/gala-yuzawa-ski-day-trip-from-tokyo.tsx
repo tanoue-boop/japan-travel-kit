@@ -878,7 +878,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
         <Related
           items={[
             { href: "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour", title: "东京出发雪猴观赏行程：地狱谷野猿公苑攻略（2027）" },
-            { href: "/guides/transport/jr-east-pass", title: "JR East Pass（2026）：价格、范围与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
             { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/guides/money/best-travel-insurance-japan", title: "日本旅游保险推荐 2026：不同旅客适合哪些保障（英文）" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅游保险：普通保单的免责范围（英文）" },

@@ -644,8 +644,8 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             <p className={styles.verdictText}>
               不能搭東海道新幹線、東京地下鐵或市區公車，只賣給持非日本護照的旅客，並在日本憑該護照兌換。本頁介紹的是 3
               天的關東周遊券；若要以 5 天或 10 天長途前往東北、新潟、長野，
-              <Link href="/guides/transport/jr-east-pass" hrefLang="en" style={textLink}>
-                JR East Pass（英文）
+              <Link href="/zh-tw/guides/transport/jr-east-pass" style={textLink}>
+                JR東日本鐵路周遊券
               </Link>
               為連續 5 天 ¥35,000、10 天 ¥50,000（JR 東日本，{EAST_PASS_CHECKED}確認）。
             </p>
@@ -1276,7 +1276,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
 
         <Related
           items={[
-            { href: "/guides/transport/jr-east-pass", title: "JR East Pass（2026）：價格、適用範圍與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },
             { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA湯澤滑雪場 2026-27：東京新幹線一日遊與JR Pass" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：價格、是否划算與購買方式（英文）" },
             { href: "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日遊 2026：東京到河口湖交通，巴士、富士回遊或一日遊行程" },

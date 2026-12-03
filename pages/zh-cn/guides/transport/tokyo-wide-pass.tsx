@@ -635,7 +635,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
               <strong>JR东京广域周游券</strong>2026 年成人 <strong>{ADULT}</strong>，6～11 岁儿童 {CHILD}（JR 东日本，{TODAY}核实），有效期为<strong>连续 3 天</strong>。可以乘坐东京周边的 JR 东日本列车（含新干线），一直到<strong>富士山与河口湖</strong>（富士急行）、<strong>日光</strong>、<strong>轻井泽</strong>、<strong>越后汤泽与 GALA汤泽</strong>、伊豆，以及<strong>成田和羽田</strong>两个机场。有<strong>两趟一日游</strong>就划算：最便宜的往返组合河口湖（¥8,400）加轻井泽（¥11,860）已经是 <strong>¥20,260</strong>，而只跑一趟往返都到不了 {ADULT}。
             </p>
             <p className={styles.verdictText}>
-              它不能乘坐东海道新干线、东京Metro 和市区公交车，只卖给持外国护照的旅客，并在日本凭该护照领取。本页介绍的是 3 天的关东周游券；如果要用 5 天或 10 天长途去东北、新潟、长野，<Link href="/guides/transport/jr-east-pass" hrefLang="en" style={textLink}>JR East Pass（英文）</Link>连续 5 天 ¥35,000，10 天 ¥50,000（JR 东日本，{EAST_PASS_CHECKED}核实）。
+              它不能乘坐东海道新干线、东京Metro 和市区公交车，只卖给持外国护照的旅客，并在日本凭该护照领取。本页介绍的是 3 天的关东周游券；如果要用 5 天或 10 天长途去东北、新潟、长野，<Link href="/zh-cn/guides/transport/jr-east-pass" style={textLink}>JR东日本铁路周游券</Link>连续 5 天 ¥35,000，10 天 ¥50,000（JR 东日本，{EAST_PASS_CHECKED}核实）。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={KAWAGUCHIKO_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -1094,7 +1094,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
 
         <Related
           items={[
-            { href: "/guides/transport/jr-east-pass", title: "JR East Pass（2026）：价格、适用范围与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
             { href: "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA汤泽滑雪场 2026-27：东京新干线一日游与JR Pass" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式（英文）" },
             { href: "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日游 2026：东京到河口湖怎么去，巴士、富士回游还是跟团" },

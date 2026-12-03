@@ -397,6 +397,16 @@ const SEARCH_TERMS = {
     ko: "니세코 리프트권",
     th: "บัตรลิฟต์สกีนิเซโกะ",
   },
+  // Added 2026-12-03 (TR03): the JR East Pass as JR East's own Korean, Traditional and Simplified
+  // Chinese pages write it (jreast.co.jp/ko "JR 동일본 패스", jreast.co.jp/zh-CHT and bring-you.info
+  // "JR東日本鐵路周遊券", jreast.co.jp/zh-CHS and bring-you.info/zh-hans "JR东日本铁路周游券").
+  // JR East's Thai page and Thai results keep the Latin name.
+  "/guides/transport/jr-east-pass": {
+    "zh-tw": "JR東日本鐵路周遊券",
+    "zh-cn": "JR东日本铁路周游券",
+    ko: "JR 동일본 패스",
+    th: "JR East Pass",
+  },
 };
 
 /** Klook's own locale path each edition must link. */
