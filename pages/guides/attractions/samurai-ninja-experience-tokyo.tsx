@@ -570,7 +570,7 @@ export default function SamuraiNinjaExperienceTokyoPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Things to Do in Tokyo 2026: Top Picks and Ticket Prices</p>
+                <p className={styles.relatedTitle}>Things to Do in Tokyo 2026: Must-See Attractions &amp; Prices</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

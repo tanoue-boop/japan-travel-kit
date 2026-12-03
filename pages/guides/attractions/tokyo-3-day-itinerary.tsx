@@ -775,8 +775,9 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             so the two timed tickets are worth buying through a route that lets you move or cancel them —
             which is the practical argument for booking the decks and teamLab through Klook rather than
             an operator site that may also reject a foreign card. Our{" "}
-            <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo guide</Link> lists
-            the same split across the whole city rather than just this itinerary.
+            <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link> guide lists
+            the same split across the whole city rather than just this itinerary: five free sights, and only
+            teamLab Planets and Tokyo Disney that cannot be bought at the door.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={teamlabPlanetsTicketUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -1132,7 +1133,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Things to Do in Tokyo 2026: Top Picks and Ticket Prices</p>
+                <p className={styles.relatedTitle}>Things to Do in Tokyo 2026: Must-See Attractions &amp; Prices</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

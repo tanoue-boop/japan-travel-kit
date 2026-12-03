@@ -553,7 +553,8 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
             Enough for one side of the city. Each route stays within a few subway lines; trying to do Asakusa and
             Shinjuku and Odaiba on one day spends an hour or more on trains and leaves each place at a run. If you can
             add a night, the <Link href="/guides/attractions/tokyo-2-day-itinerary">2 days in Tokyo</Link> plan does the
-            west side and the east side on separate days. For the full list of sights to choose from, see{" "}
+            west side and the east side on separate days. For the full list of sights to choose from — the five
+            must-see attractions, the five free ones and official prices from ¥1,500 at Tokyo Tower — see{" "}
             <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link>, and for the trip budget
             beyond one day, the <Link href="/guides/money/tokyo-trip-cost">Tokyo trip cost</Link> guide.
           </p>

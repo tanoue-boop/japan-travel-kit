@@ -523,7 +523,8 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             The hour-by-hour versions of these districts are in the{" "}
             <Link href="/guides/attractions/tokyo-3-day-itinerary">Tokyo 3 day itinerary</Link> and{" "}
-            <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link>.
+            <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link>, which also lists which
+            sights are free and the attractions that opened in 2026.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={skytreeTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

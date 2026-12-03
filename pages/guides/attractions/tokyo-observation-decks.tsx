@@ -494,7 +494,12 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
             <Link href="/guides/attractions/tokyo-tower-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
               Tokyo Tower tickets guide
             </Link>{" "}
-            have every ticket tier and how to book each one.
+            have every ticket tier and how to book each one. For the decks alongside the rest of the city — the
+            five must-see sights, the five free ones and teamLab or Disney prices — see{" "}
+            <Link href="/guides/attractions/things-to-do-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
+              things to do in Tokyo
+            </Link>
+            .
           </p>
         </section>
 

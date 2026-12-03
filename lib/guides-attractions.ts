@@ -857,8 +857,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/things-to-do-tokyo",
     badge: "City guide",
-    title: "Things to Do in Tokyo 2026: Top Picks and Ticket Prices",
-    desc: "Official ticket prices for Tokyo's top attractions, which ones need booking ahead, what you can do for free, and how many days to allow.",
+    title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices",
+    desc: "The five must-see attractions for a first visit, five free sights, official ticket prices, what to book ahead and what opened in Tokyo in 2026.",
     group: "cities",
     city: "tokyo",
   },

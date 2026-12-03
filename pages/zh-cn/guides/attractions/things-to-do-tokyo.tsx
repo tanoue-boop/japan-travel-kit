@@ -49,11 +49,10 @@ const TITLE = "东京必去景点 2026：11个景点门票价格与预约清单"
 const DESC =
   "东京必去景点11个门票价格一览：迪士尼成人 ¥8,900 起、teamLab Planets ¥3,800 起须先订，都厅观景台免费，按钮直达 Klook。";
 // Re-read on the official sites on this date: Disney ¥8,900~, teamLab Planets ¥3,800~, Tocho deck free at 202 m.
-const RECHECKED_ISO = "2026-11-17";
+// Dec 3 R06: re-read again with the English page (free vs paid table, the three 2026 openings).
+const RECHECKED_ISO = "2026-12-03";
 
 const label = (iso: string) => dateLabel(iso, "zh-cn");
-const CHECKED_FREE = label("2026-11-07");
-const TOCHO_CHECKED = label(PRICES.tochoDeck.checked);
 // All figures come from lib/attraction-prices.ts, as on the English page.
 const SKY = PRICES.shibuyaSky;
 const [SKY_ONLINE_DAY, SKY_ONLINE_LATE] = SKY.adult.split(" / ");
@@ -177,31 +176,40 @@ const priceRows = [
   },
 ];
 
-const freeRows = [
-  {
-    thing: "东京都厅（新宿）",
-    what: "45 层、202 米的观景室；开放时间与开放的观景室会变动，请提前一天确认",
-    checked: TOCHO_CHECKED,
-    source: "metro.tokyo.lg.jp",
-  },
-  {
-    thing: "明治神宫（原宿）",
-    what: "每天开放，日出到日落；境内部分设施较早关闭",
-    checked: CHECKED_FREE,
-    source: "meijijingu.or.jp",
-  },
-  {
-    thing: "皇居东御苑",
-    what: "通常周一、周五与 12 月 28 日至 1 月 3 日闭园",
-    checked: CHECKED_FREE,
-    source: "kunaicho.go.jp",
-  },
-  {
-    thing: "涩谷十字路口",
-    what: "这是公共道路，没有门票，也没有开放时间",
-    checked: "—",
-    source: "—",
-  },
+// Free vs paid (Dec 3 R06), same rows and figures as the English page.
+const freePaidRows = [
+  { place: "浅草寺（浅草）", href: null, price: "免费", time: "本堂 6:00–17:00（10 月至 3 月 6:30 开门）", book: "不需要" },
+  { place: "明治神宫（原宿）", href: null, price: "免费", time: "每天开放，日出到日落", book: "不需要" },
+  { place: "涩谷十字路口", href: null, price: "免费", time: "公共道路，随时可去", book: "不需要" },
+  { place: "东京都厅观景室（202 米）", href: null, price: "免费", time: "南观景室 9:30–22:00、北观景室 9:30–17:30；可能要排队 20–30 分钟", book: "不需要" },
+  { place: "皇居东御苑", href: null, price: "免费", time: "11 月至 2 月 9:00–16:00；周一、周五闭园", book: "不需要" },
+  { place: "东京塔（主观景台）", href: null, price: PRICES.tokyoTower.adult, time: "9:00–23:00", book: "不需要" },
+  { place: "东京晴空塔（350 米）", href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", price: `${zhPrice(PRICES.tokyoSkytree.adult)}，按日期`, time: "约 1 小时", book: "建议：柜台每张贵 ¥500" },
+  { place: "涩谷SKY", href: "/zh-cn/guides/attractions/shibuya-sky-tickets", price: `15:00 前 ${SKY_ONLINE_DAY}、15:00 起 ${SKY_ONLINE_LATE}（网上）`, time: "约 90 分钟", book: "看日落建议先订；网上票提前两周开卖" },
+  { place: "teamLab 无界", href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", price: `${zhPrice(PRICES.teamlabBorderless.adult)}，按日期`, time: "约 1.5–2 小时", book: "建议：现场购票贵 ¥200" },
+  { place: "teamLab Planets", href: "/zh-cn/guides/attractions/teamlab-planets-tickets", price: `${zhPrice(PRICES.teamlabPlanets.adult)}，按日期`, time: "约 1.5 小时", book: "必须：现场不售票" },
+  { place: "东京迪士尼乐园或迪士尼海洋（一日护照）", href: "/zh-cn/guides/attractions/tokyo-disney-tickets", price: `${zhPrice(TOKYO_GUIDE_PRICES.tokyoDisney.adult)}，按日期`, time: "一整天", book: "必须：门口不售票" },
+];
+const FREE_COUNT = freePaidRows.filter((r) => r.price === "免费").length;
+
+/** 2026 openings whose date the operator itself published (same three as the English page). */
+const newRows = [
+  { place: "PokéPark KANTO（宝可梦首个户外常设设施）", opened: "2026 年 2 月 5 日", where: "读卖乐园（Yomiuriland）园内，东京稻城市", ticket: "指定日期票，在官方网上售票处以抽选或先到先得方式购买" },
+  { place: "MoN Takanawa: The Museum of Narratives", opened: "2026 年 3 月 28 日", where: "高轮 Gateway City，与高轮 Gateway 站相连", ticket: "按项目定价；开馆 10:00–21:00，12 月 8 日与 12 月 28 日至 1 月 1 日休馆" },
+  { place: "江户东京博物馆（整修后重新开馆）", opened: "2026 年 3 月 31 日", where: "两国（墨田区）", ticket: "常设展成人 ¥800，无需预约" },
+];
+
+// Same-day bookings under the ticket table: 6.5% Tokyo day tour, 5% Subway Ticket, 20% Klook eSIM.
+const sameDayBookings = [
+  withKlookLocale(tokyoSightseeingBusTour, "zh-cn", {
+    title: "东京市区观光巴士一日游",
+    desc: "附多语种语音导览，一趟走完皇居庭园、浅草与东京晴空塔",
+  }),
+  withKlookLocale(tokyoSubwayTicket, "zh-cn", {
+    title: "东京地铁通票（24／48／72 小时）",
+    desc: "东京 Metro 与都营地铁全线不限次乘坐，往返各景点之间",
+  }),
+  withKlookLocale({ title: "Klook 日本 eSIM", desc: "落地后即可上网，查地图、查电车时间、用手机买票都需要", url: klookEsim.url }, "zh-cn"),
 ];
 
 const bookingRows = [
@@ -215,46 +223,27 @@ const bookingRows = [
   { thing: "东京都厅免费观景台、神社、街区", when: "直接去", why: "无需预约门票" },
 ];
 
+// The five question H2s, in page order; FAQPage carries the same five (Dec 3 R06).
 const faqItems: FaqItem[] = [
   {
-    q: "东京必去景点有哪些？",
-    a: "第一次去东京，必去的是 5 处：涩谷SKY（看日落）、teamLab Planets 或 teamLab 无界、东京迪士尼、东京晴空塔，以及免费的东京都厅观景室。再加上明治神宫、涩谷十字路口和一趟镰仓、日光或富士山一日游，三到四天就排满了。各景点的门票价格与要不要先订，都列在上方的门票价格表。",
+    q: "第一次去东京，必去景点有哪些？",
+    a: `5 个：浅草寺、涩谷十字路口与其上方的涩谷SKY、明治神宫、东京晴空塔（或东京塔），以及 teamLab Planets。浅草寺、明治神宫和十字路口免费；成人票东京塔 ${PRICES.tokyoTower.adult}、晴空塔 ${zhPrice(PRICES.tokyoSkytree.adult)}、涩谷SKY 15:00 前网上 ${SKY_ONLINE_DAY}、teamLab Planets ${zhPrice(PRICES.teamlabPlanets.adult)}（官方票价，${RECHECKED_ISO} 核查）。`,
   },
   {
-    q: "东京景点门票多少钱？",
-    a: `成人票方面，观景台或 teamLab 美术馆的票价为 ¥1,500 起至 ¥3,800 起，主题乐园或影城从 ¥3,900 到 ¥8,900 起。${RECHECKED_ISO} 在官网核查：东京迪士尼一日护照成人 ¥8,900 起、teamLab Planets 成人 ¥3,800 起，东京都厅观景室免费。其他景点的票价与各自的核查日期列在上方表格。`,
+    q: "东京哪些景点免费？",
+    a: "浅草寺、明治神宫、涩谷十字路口、皇居东御苑，以及东京都厅 202 米高的观景室，都不收门票。明治神宫每天日出到日落开放；皇居东御苑周一、周五闭园；都厅南观景室开放到 22:00。",
   },
   {
-    q: "东京哪些景点门票要提前订？",
-    a: "其实就五件事：东京迪士尼（指定日期、门口不卖票）、两家 teamLab 美术馆（30 分钟指定时段）、涩谷SKY 的日落时段、华纳兄弟哈利·波特影城，以及除了门票还要来园预约的三丽鸥彩虹乐园。大相扑也算，但只在你的日期落在 1 月、5 月或 9 月时。东京其他几乎所有东西——晴空塔、东京塔、神社、街区、免费的东京都厅观景台——都可以当天早上再决定。",
+    q: "东京哪些景点要提前预订？",
+    a: "东京迪士尼（指定日期票、门口不售票）、teamLab Planets（现场不售票）、华纳兄弟哈利·波特影城，以及除了门票还要入园预约的三丽鸥彩虹乐园。涩谷SKY 只有日落时段需要先订，网上票提前两周开卖。晴空塔、东京塔、神社与免费的都厅观景室都可以当天决定。",
   },
   {
-    q: "东京有免费的景点吗？",
-    a: `有，而且其中一个是付费观景台的真正对手。新宿的东京都厅在 45 层、202 米处设有观景室，免费入场，晴空塔与东京塔都在视野里。神社、公园与整片街区都不用花钱就能逛，所以下面要付费的清单可以很短。高度与入场费读自 metro.tokyo.lg.jp，核查日期 ${TOCHO_CHECKED}。`,
+    q: "东京要玩几天？",
+    a: "三天可以走完 5 个必去景点，再加一天迪士尼或 teamLab 这类要买票的行程；五天还能排两趟出城一日游，比如镰仓和箱根或富士山。只有一天的话，就只走城市的一边：浅草与晴空塔，或涩谷与原宿。",
   },
   {
-    q: "东京景点门票可以退款吗？",
-    a: "要看场馆。东京迪士尼、teamLab Planets 与华纳兄弟影城都不接受因个人原因退款，但各自有改期规则。涩谷SKY 官网线上票在入场日前可免费取消；晴空塔官网票提前 31 天以上取消免费，之后收 20%。第三方平台有自己的条款，请在结账时确认。",
-  },
-  {
-    q: "为什么东京的官方售票网站刷不了我的卡？",
-    a: "部分日本景点的支付系统无法顺利处理境外发行的信用卡，东京迪士尼是最有名的例子。这就是为什么从海外订票时，通过第三方平台购票通常更顺利——即使官网理论上对你开放。这些平台提供易于操作、支持境外银行卡付款的结算流程，而不是更便宜的票。我们每一篇景点攻略都会说明那个场馆适合走哪条渠道。",
-  },
-  {
-    q: "东京的景点需要几天？",
-    a: "三到四天就够把两个大型售票景点——比如一座主题乐园加一个影城——配上一个观景台、一个体验项目，以及一趟出城的一日游。顺序比天数重要：先确定需要预约的日期和时段，因为那是唯一不能挪动的东西，再用无需预约的观光填补空档。",
-  },
-  {
-    q: "从东京出发有哪些值得的一日游？",
-    a: "其中四个尤其值得考虑，而且这四条线路的体验各不相同。镰仓最轻松——乘坐 JR 列车不到一小时即可到达，有露天大佛与海边寺院。日光是 UNESCO 世界遗产的神社加山景，往北两小时。箱根是温泉与火山谷，一张周游券即可覆盖整条环线的交通。河口湖是去看富士山的地方。每一个在下面都有单独的攻略。",
-  },
-  {
-    q: "涩谷SKY 和东京晴空塔选哪一个？",
-    a: `想要涩谷十字路口上方的露天屋顶就选涩谷SKY，想要高度就选东京晴空塔。涩谷SKY 线上购票 15 点前 ${SKY_ONLINE_DAY}、15 点起 ${SKY_ONLINE_LATE}，会售罄的是日落时段。晴空塔 350 米观景台 ${zhPrice(PRICES.tokyoSkytree.adult)}，在柜台购票每张加收 ¥500。官方票价，核查日期 ${SKY_CHECKED} 与 ${label(PRICES.tokyoSkytree.checked)}。`,
-  },
-  {
-    q: "东京迪士尼两座园区可以一天逛完吗？",
-    a: `目前一张门票无法游玩两个园区。每张园区门票只限一座园区、一个日期，官方 FAQ 也写明一日跳园护照目前没有销售，所以两座园区就是两天。核查日期 ${label(TOKYO_GUIDE_PRICES.tokyoDisney.checked)}。`,
+    q: "2026 年东京有哪些新景点？",
+    a: "PokéPark KANTO 于 2026 年 2 月 5 日在读卖乐园内开业，MoN Takanawa: The Museum of Narratives 于 2026 年 3 月 28 日在高轮 Gateway City 开馆，两国的江户东京博物馆整修后于 2026 年 3 月 31 日重新开馆，常设展成人 ¥800。日期均来自各运营方的官方公告。",
   },
 ];
 
@@ -363,11 +352,21 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
         {/* Intro */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>概要</span>
-          <h2 className={styles.sectionTitle}>东京必去景点与门票：哪些要先订？</h2>
+          <h2 className={styles.sectionTitle}>第一次去东京，必去景点有哪些？</h2>
           <p className={styles.bodyText}>
-            东京有 5 个必去景点：涩谷SKY、teamLab Planets、东京迪士尼、东京晴空塔，以及 202 米高、免费入场的东京都厅观景室。
-            东京景点门票里，东京迪士尼一日护照成人 ¥8,900 起、teamLab Planets 成人 ¥3,800 起，两者都必须提前在线订好（{RECHECKED_ISO} 官网核查）。
-            华纳兄弟哈利·波特影城（{PRICES.wbStudioTour.adult}）与三丽鸥彩虹乐园的入园预约也要提前办理，其他景点大多可以当天再决定。下方门票价格表列出 11 个景点的成人票价与核查日期。
+            第一次去东京的 5 个必去景点是浅草寺、涩谷十字路口与其上方的涩谷SKY、明治神宫、东京晴空塔（或东京塔），以及 teamLab Planets。
+            下方免费与收费对照表中有 {FREE_COUNT} 处免费——浅草寺、明治神宫、涩谷十字路口、202 米高的东京都厅观景室和皇居东御苑。
+            收费景点的成人票从东京塔 {PRICES.tokyoTower.adult}、晴空塔 {zhPrice(PRICES.tokyoSkytree.adult)}，到涩谷SKY {SKY_ONLINE_DAY}、teamLab Planets {zhPrice(PRICES.teamlabPlanets.adult)} 和东京迪士尼 {zhPrice(TOKYO_GUIDE_PRICES.tokyoDisney.adult)}（官方票价，{RECHECKED_ISO} 核查）。
+          </p>
+          <ol className={styles.bodyList}>
+            <li><strong>浅草寺（浅草）</strong>——东京最古老的寺院，免费；本堂 6:00 开门（10 月至 3 月 6:30）。同一侧还有<Link href="/zh-cn/guides/attractions/tokyo-skytree-tickets" style={linkStyle}>东京晴空塔</Link>。</li>
+            <li><strong>涩谷十字路口与涩谷SKY</strong>——路口免费；上方的露天屋顶网上购票 15:00 前 {SKY_ONLINE_DAY}、15:00 起 {SKY_ONLINE_LATE}（<Link href="/zh-cn/guides/attractions/shibuya-sky-tickets" style={linkStyle}>涩谷SKY 门票攻略</Link>）。</li>
+            <li><strong>明治神宫（原宿）</strong>——森林中的神社，免费，每天日出到日落开放。</li>
+            <li><strong>东京晴空塔或东京塔</strong>——晴空塔 350 米 {zhPrice(PRICES.tokyoSkytree.adult)}；东京塔 {PRICES.tokyoTower.adult}，不用预约。</li>
+            <li><strong>teamLab Planets（丰洲）</strong>——{zhPrice(PRICES.teamlabPlanets.adult)}，只能按时段入场，现场不售票（<Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets" style={linkStyle}>Planets 与无界对比</Link>）。</li>
+          </ol>
+          <p className={styles.bodyText}>
+            华纳兄弟哈利·波特影城（{PRICES.wbStudioTour.adult}）与三丽鸥彩虹乐园是另外两个大型售票景点，都要提前预订。下方门票价格表列出 11 个景点的成人票价与核查日期。
           </p>
           <p className={styles.bodyText}>
             这一页只谈东京。京都、大阪与儿童票价请看{" "}
@@ -376,6 +375,66 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             </Link>
             ；想细看各观景台的差别，请看{" "}
             <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>东京观景台对比（英文）</Link>。
+          </p>
+        </section>
+
+        {/* Free vs paid (Dec 3 R06) */}
+        <section className={styles.comparisonSection} id="free-vs-paid">
+          <span className={styles.sectionLabel}>免费与收费</span>
+          <h2 className={styles.sectionTitle}>东京哪些景点免费？</h2>
+          <p className={styles.bodyText}>
+            东京的热门景点里有 {FREE_COUNT} 处免费：浅草寺、明治神宫、涩谷十字路口、东京都厅观景室和皇居东御苑。
+            收费景点从东京塔 {PRICES.tokyoTower.adult} 起，而且只有 teamLab Planets 和东京迪士尼不能在现场买票。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["地点", "成人票价", "开放时间或建议停留", "要先订吗"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>结论</td>
+                    <td style={{ fontSize: "0.88rem" }}>
+                      <strong>{FREE_COUNT} 处免费</strong>；收费从 {PRICES.tokyoTower.adult} 到 {zhPrice(TOKYO_GUIDE_PRICES.tokyoDisney.adult)}
+                    </td>
+                    <td style={{ fontSize: "0.88rem" }}>观景台或 teamLab 约 1–2 小时</td>
+                    <td style={{ fontSize: "0.88rem" }}>
+                      <strong>必须先订的只有 teamLab Planets 和迪士尼</strong>；看日落的涩谷SKY 建议先订
+                    </td>
+                  </tr>
+                  {freePaidRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>
+                        {row.href ? <Link href={row.href} style={linkStyle}>{row.place}</Link> : row.place}
+                      </td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.book}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED_ISO}。官方来源：{" "}
+            <a href="https://www.senso-ji.jp/guide/guide02.html" target="_blank" rel="noopener noreferrer">senso-ji.jp</a>、
+            <a href="https://www.meijijingu.or.jp/en/visit/" target="_blank" rel="noopener noreferrer">meijijingu.or.jp</a>、
+            <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" target="_blank" rel="noopener noreferrer">metro.tokyo.lg.jp</a>、
+            <a href="https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html" target="_blank" rel="noopener noreferrer">kunaicho.go.jp</a>、
+            <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">tokyotower.co.jp/fee</a>、
+            <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="noopener noreferrer">en.tokyo-skytree.jp/ticket</a>、
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="noopener noreferrer">shibuya-scramble-square.com/sky/ticket</a>、
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>、
+            <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a>、
+            <a href="https://www.tokyodisneyresort.jp/en/ticket/index.html" target="_blank" rel="noopener noreferrer">tokyodisneyresort.jp/en/ticket</a>。
+            晴空塔、teamLab 与迪士尼的成人票按日期定价，官方公布的是最低价。Planets 的停留时间是规划用的参考值；东京塔与都厅没有公布停留时间，所以列的是开放时间。
+            冬天还有一些免费的<Link href="/guides/attractions/tokyo-illumination-tours" style={linkStyle}>东京灯饰（英文）</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(SKY.klook.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -387,11 +446,17 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             <KlookLink href={klookFor(tokyoDisneyOneDayPassport.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               在 Klook 看东京迪士尼 →
             </KlookLink>
-            <KlookLink href={klookFor(PRICES.wbStudioTour.klook.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              在 Klook 看华纳兄弟影城 →
+            <KlookLink href={klookFor(PRICES.tokyoSkytree.klook.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              在 Klook 看东京晴空塔 →
             </KlookLink>
           </div>
         </section>
+
+        <KlookTourPicks
+          heading="和东京门票一起当天订好"
+          intro="有导游的东京一日游、往返各景点的地铁通票，以及手机上网服务。Klook 的价格按日期变动，请打开商品页查看你那天的价格。"
+          tours={sameDayBookings}
+        />
 
         {/* Price table */}
         <section className={styles.comparisonSection}>
@@ -476,7 +541,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
         {/* Top picks */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>必去清单</span>
-          <h2 className={styles.sectionTitle}>东京必去景点有哪些？</h2>
+          <h2 className={styles.sectionTitle}>东京还有哪些值得做的事？</h2>
           <p className={styles.bodyText}>
             东京必去的体验包括在观景台看日落、参观一家 teamLab 美术馆、花一天玩主题乐园，以及晚上去小店吃喝。
             再加上神社、庭园与一趟一日游，第一次去东京的行程就排满了。
@@ -493,7 +558,11 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
         {/* Booking urgency */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>先订还是现场去</span>
-          <h2 className={styles.sectionTitle}>东京景点要提前多久订？</h2>
+          <h2 className={styles.sectionTitle}>东京哪些景点要提前预订？</h2>
+          <p className={styles.bodyText}>
+            要提前订的是四样：东京迪士尼、teamLab Planets、华纳兄弟哈利·波特影城，以及三丽鸥彩虹乐园的入园预约——想看日落的话再加上涩谷SKY。
+            晴空塔、东京塔和所有免费景点都可以当天再决定。
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -505,6 +574,11 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>结论</td>
+                    <td style={{ fontSize: "0.88rem" }}><strong>出国前</strong>订好迪士尼、teamLab Planets 与影城</td>
+                    <td style={{ fontSize: "0.88rem" }}>它们只卖指定日期或时段的票；其他景点现场有票，或根本不用买票</td>
+                  </tr>
                   {bookingRows.map((row) => (
                     <tr key={row.thing}>
                       <td className={styles.tdProvider}>{row.thing}</td>
@@ -516,41 +590,72 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            定好指定时段的门票之后，其余时间就是参加导览，或坐地铁去无需预约的景点。有导游的东京一日游和富士山＋箱根大巴，是最省规划时间的两项预订。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={klookFor(tokyoSightseeingBusTour.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              在 Klook 看东京一日游 →
+            </KlookLink>
+            <KlookLink href={klookFor(fujiHakoneDayTour.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              在 Klook 看富士山＋箱根一日游 →
+            </KlookLink>
+            <KlookLink href={klookFor(tokyoSubwayTicket.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              在 Klook 看东京地铁通票 →
+            </KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Klook 日本 eSIM →
+            </KlookLink>
+          </div>
         </section>
 
-        {/* Free */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>免费</span>
-          <h2 className={styles.sectionTitle}>东京有哪些免费景点？</h2>
+        {/* New in 2026 (Dec 3 R06): only openings whose date the operator published. */}
+        <section className={styles.comparisonSection} id="new-in-tokyo-2026">
+          <span className={styles.sectionLabel}>2026 年东京新景点</span>
+          <h2 className={styles.sectionTitle}>2026 年东京有哪些新景点？</h2>
           <p className={styles.bodyText}>
-            你可以从 202 米高处看东京、走明治神宫的森林与皇居东御苑，也可以走过涩谷十字路口，这四处都不用买票。
+            2026 年有 3 处新景点的开业日期由运营方正式公布：PokéPark KANTO（2 月 5 日）、MoN Takanawa（3 月 28 日），以及整修后重新开馆的江户东京博物馆（3 月 31 日）。
+            PokéPark KANTO 以抽选或先到先得方式预售指定日期票；江户东京博物馆常设展成人 ¥800。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["地点", "须知", "核查日期", "来源"].map((h) => (
+                    {["地点", "开业日期", "位置", "门票"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {freeRows.map((row) => (
-                    <tr key={row.thing}>
-                      <td className={styles.tdProvider}>{row.thing}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.what}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.checked}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.source}</td>
+                  <tr>
+                    <td className={styles.tdProvider}>结论</td>
+                    <td style={{ fontSize: "0.88rem" }}><strong>3 处</strong>，2026 年 2–3 月</td>
+                    <td style={{ fontSize: "0.88rem" }}>稻城、高轮与两国</td>
+                    <td style={{ fontSize: "0.88rem" }}>PokéPark KANTO 要先订；MoN 按项目定价，江户东京博物馆 ¥800</td>
+                  </tr>
+                  {newRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>{row.place}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.opened}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.ticket}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            冬天还有一些免费的{" "}
-            <Link href="/guides/attractions/tokyo-illumination-tours" style={linkStyle}>东京灯饰（英文）</Link>。
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED_ISO}。官方来源：{" "}
+            <a href="https://yomiuriland.co.jp/news/wp-content/uploads/2026/02/release_260205pp.pdf" target="_blank" rel="noopener noreferrer">读卖乐园 2026 年 2 月 5 日新闻稿</a>与{" "}
+            <a href="https://www.pokepark-kanto.co.jp/" target="_blank" rel="noopener noreferrer">pokepark-kanto.co.jp</a>；{" "}
+            <a href="https://montakanawa.jp/wp-content/uploads/2026/03/260326_press_montakanawa_open.pdf" target="_blank" rel="noopener noreferrer">MoN Takanawa 开馆新闻稿</a>与{" "}
+            <a href="https://montakanawa.jp/visit/" target="_blank" rel="noopener noreferrer">montakanawa.jp/visit</a>；{" "}
+            <a href="https://www.edo-tokyo-museum.or.jp/en/news/" target="_blank" rel="noopener noreferrer">江户东京博物馆新闻</a>与{" "}
+            <a href="https://www.edo-tokyo-museum.or.jp/en/information/guide/" target="_blank" rel="noopener noreferrer">参观指南</a>。
+            PokéPark KANTO 位于读卖乐园游乐园内，乐园本身的门票请看{" "}
+            <Link href="/guides/attractions/yomiuriland-tickets" style={linkStyle}>读卖乐园门票（英文）</Link>。
           </p>
         </section>
 
@@ -579,12 +684,14 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>规划</span>
           <h2 className={styles.sectionTitle}>东京要玩几天？</h2>
           <p className={styles.bodyText}>
-            三天可以走完主要景点，五天还能排两趟出城的一日游。先把指定时段的票排好，再用无需预约的行程填补空档。
+            三天可以走完 5 个必去景点，再加一天迪士尼或 teamLab 这类要买票的行程；五天还能排两趟出城的一日游。先把指定时段的票排好，再用无需预约的行程填补空档。
             我们的{" "}
             <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>东京三天行程（英文）</Link>{" "}
             与{" "}
             <Link href="/guides/attractions/tokyo-5-day-itinerary" style={linkStyle}>东京五天行程（英文）</Link>{" "}
-            排好了每一天。
+            排好了每一天；只有一天的话，{" "}
+            <Link href="/guides/attractions/tokyo-1-day-itinerary" style={linkStyle}>东京一日行程（英文）</Link>{" "}
+            只走城市的一边。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(tokyoSightseeingBusTour.url, "zh-cn")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

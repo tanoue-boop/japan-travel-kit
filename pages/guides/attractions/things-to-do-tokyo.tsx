@@ -37,12 +37,20 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // Skytree: en.tokyo-skytree.jp/ticket and /ticket/cancel, Sanrio: puroland.jp/ticket, all
 // 7 Nov 2026. Go-kart: Street Kart's own pages, 7 Nov 2026. Tokyo Tower's fee page and
 // Joypolis publish no terms we could read, so those cells say so rather than guess.
-const TITLE = "Things to Do in Tokyo 2026: Top Picks and Ticket Prices";
+// Dec 3 R06: GSC 11.6 avg; queries "what are the must-see attractions in Tokyo for first-time visitors",
+// "tokyo new attractions", Tokyo itinerary lengths and "free and paid attractions". Title carries
+// "things to do in Tokyo" + "must-see attractions"; the H1 adds the free spots.
+const TITLE = "Things to Do in Tokyo 2026: Must-See Attractions & Prices";
 const DESC =
-  "Things to do in Tokyo with 2026 ticket prices: Shibuya Sky from ¥2,700, teamLab Planets from ¥3,800, Disney from ¥8,900, and what to book or get free.";
+  "Things to do in Tokyo: the 5 must-see attractions for first-timers, 5 free spots and official prices from Tokyo Tower ¥1,500 to Tokyo Disney ¥8,900.";
 
-const CHECKED_FREE = "7 November 2026";
-const TOCHO_CHECKED = checkedLabel(PRICES.tochoDeck.checked);
+// Re-read on the operators' own pages on this date (task jtk-20261203-R06): Tokyo Tower fee page,
+// Skytree ticket page, Shibuya Sky ticket bundle (¥2,700 / ¥3,400 web, ¥3,000 / ¥3,700 counter,
+// sold two weeks ahead), teamLab Planets and Borderless, Tokyo Disney ticket page, Tocho deck,
+// Meiji Jingu "How to visit", Kunaicho East Gardens, Senso-ji main hall hours, and for the 2026
+// openings the Yomiuriland PokéPark KANTO release (5 Feb), MoN Takanawa's opening release
+// (28 Mar) and the Edo-Tokyo Museum's news list (reopened 31 Mar; permanent exhibition ¥800).
+const RECHECKED_ISO = "2026-12-03";
 const SKY = PRICES.shibuyaSky;
 // "¥2,700 / ¥3,400" -> entry 10:00–14:59, entry 15:00–21:20 (see the record's own comment).
 const [SKY_ONLINE_DAY, SKY_ONLINE_LATE] = SKY.adult.split(" / ");
@@ -167,30 +175,124 @@ const priceRows = [
   },
 ];
 
-const freeRows = [
+/**
+ * Free vs paid, adult prices. Paid prices are the same PRICES records the single-attraction guides
+ * print, so they cannot drift from them. Times to allow: Shibuya Sky ~90 min (Tokyo's official
+ * tourism listing, as on shibuya-sky-tickets), Skytree ~1 hour for Floor 350 (Skytree's own guide),
+ * Borderless 1.5–2 hours (teamLab); the Planets figure is a planning figure, teamLab publishes none.
+ */
+const freePaidRows = [
   {
-    thing: "Tokyo Metropolitan Government Building, Shinjuku",
-    what: "45th-floor observation rooms at 202 m. Hours and which room is open vary, so check the day before",
-    checked: TOCHO_CHECKED,
-    source: "metro.tokyo.lg.jp",
+    place: "Senso-ji, Asakusa",
+    href: "/guides/attractions/asakusa-kimono-rental",
+    price: "Free",
+    time: "Main hall 6:00–17:00 (from 6:30, October–March)",
+    book: "No",
   },
   {
-    thing: "Meiji Jingu, Harajuku",
-    what: "Open every day, sunrise to sunset. Some facilities inside close earlier",
-    checked: CHECKED_FREE,
-    source: "meijijingu.or.jp",
+    place: "Meiji Jingu, Harajuku",
+    href: null,
+    price: "Free",
+    time: "Every day, sunrise to sunset",
+    book: "No",
   },
   {
-    thing: "Imperial Palace East Gardens",
-    what: "Usually closed Mondays and Fridays, and 28 December to 3 January",
-    checked: CHECKED_FREE,
-    source: "kunaicho.go.jp",
+    place: "Shibuya Scramble Crossing",
+    href: "/guides/attractions/shibuya-sky-tickets",
+    price: "Free",
+    time: "A public street: any time",
+    book: "No",
   },
   {
-    thing: "Shibuya Scramble Crossing",
-    what: "A public street, so there is no ticket and no opening time",
-    checked: "—",
-    source: "—",
+    place: "Tokyo Metropolitan Government Building deck (202 m)",
+    href: "/guides/attractions/tokyo-observation-decks",
+    price: "Free",
+    time: "South room 9:30–22:00, North 9:30–17:30; a 20–30 minute queue is possible",
+    book: "No",
+  },
+  {
+    place: "Imperial Palace East Gardens",
+    href: null,
+    price: "Free",
+    time: "9:00–16:00 November–February; closed Mondays and Fridays",
+    book: "No",
+  },
+  {
+    place: "Tokyo Tower (Main Deck)",
+    href: "/guides/attractions/tokyo-tower-tickets",
+    price: PRICES.tokyoTower.adult,
+    time: "Open 9:00–23:00",
+    book: "No",
+  },
+  {
+    place: "Tokyo Skytree (Floor 350)",
+    href: "/guides/attractions/tokyo-skytree-tickets",
+    price: `${PRICES.tokyoSkytree.adult}, by date`,
+    time: "About 1 hour",
+    book: "Advised: ¥500 more at the counter",
+  },
+  {
+    place: "Shibuya Sky",
+    href: "/guides/attractions/shibuya-sky-tickets",
+    price: `${SKY_ONLINE_DAY} before 15:00, ${SKY_ONLINE_LATE} from 15:00 (online)`,
+    time: "About 90 minutes",
+    book: "Advised for sunset; web tickets go on sale two weeks ahead",
+  },
+  {
+    place: "teamLab Borderless",
+    href: "/guides/attractions/teamlab-borderless-tickets",
+    price: `${PRICES.teamlabBorderless.adult}, by date`,
+    time: "About 1.5–2 hours",
+    book: "Advised: ¥200 more on site",
+  },
+  {
+    place: "teamLab Planets",
+    href: "/guides/attractions/teamlab-planets-tickets",
+    price: `${PRICES.teamlabPlanets.adult}, by date`,
+    time: "About 1.5 hours",
+    book: "Yes: no on-site sales",
+  },
+  {
+    place: "Tokyo Disneyland or DisneySea (1-Day Passport)",
+    href: "/guides/attractions/tokyo-disney-tickets",
+    price: `${TOKYO_GUIDE_PRICES.tokyoDisney.adult}, by date`,
+    time: "A full day",
+    book: "Yes: no gate sales",
+  },
+];
+const FREE_COUNT = freePaidRows.filter((r) => r.price === "Free").length;
+
+/** Openings in 2026 whose date the operator itself published. */
+const newRows = [
+  {
+    place: "PokéPark KANTO",
+    opened: "5 February 2026",
+    where: "Inside Yomiuriland, Inagi (western Tokyo)",
+    ticket: "Date-specified, from the official web ticket store by lottery or first-come sale",
+  },
+  {
+    place: "MoN Takanawa: The Museum of Narratives",
+    opened: "28 March 2026",
+    where: "Takanawa Gateway City, linked to Takanawa Gateway Station",
+    ticket: "Priced by programme; building open 10:00–21:00, closed 8 Dec and 28 Dec–1 Jan",
+  },
+  {
+    place: "Edo-Tokyo Museum (reopened after renovation)",
+    opened: "31 March 2026",
+    where: "Ryogoku, Sumida",
+    ticket: "Permanent exhibition ¥800 for adults, no booking needed",
+  },
+];
+
+// Same-day bookings under the ticket table: a 6.5% guided Tokyo day, the 5% Subway Ticket and
+// the 20% Klook eSIM. Klook prices move by date, so none are printed.
+const sameDayBookings = [
+  tokyoSightseeingBusTour,
+  tokyoSubwayTicket,
+  {
+    title: klookEsim.name,
+    desc: "Data from the moment you land, for maps, train times and tickets bought on your phone",
+    url: klookEsim.url,
   },
 ];
 
@@ -255,38 +357,27 @@ const bookingRows = [
   },
 ];
 
+// The five question H2s, in page order; FAQPage carries the same five.
 const faqItems = [
   {
-    q: "What actually needs booking ahead in Tokyo?",
-    a: "Five things, really: Tokyo Disney (date-specified, no gate sales), the teamLab museums (30-minute timed slots), Shibuya Sky's sunset window, the Warner Bros. Studio Tour, and Sanrio Puroland, which wants a visit reservation on top of its ticket. A sumo tournament counts too, but only if your dates fall in January, May or September. Almost everything else in Tokyo — the Skytree, Tokyo Tower, shrines, neighbourhoods, the free Tocho deck — you can decide on the morning of.",
+    q: "What are the must-see attractions in Tokyo for first-time visitors?",
+    a: `Five: Senso-ji in Asakusa, Shibuya Crossing with Shibuya Sky above it, Meiji Jingu, Tokyo Skytree (or Tokyo Tower) and teamLab Planets. Senso-ji, Meiji Jingu and the crossing are free; Tokyo Tower is ${PRICES.tokyoTower.adult}, Skytree ${PRICES.tokyoSkytree.adult}, Shibuya Sky ${SKY_ONLINE_DAY} online before 15:00 and teamLab Planets ${PRICES.teamlabPlanets.adult} for an adult (official prices, checked ${checkedLabel(RECHECKED_ISO)}).`,
   },
   {
-    q: "Are there free things to do in Tokyo?",
-    a: `Yes, and one of them is a genuine rival to the paid decks. The Tokyo Metropolitan Government Building (Tocho) in Shinjuku has an observation room on the 45th floor at 202 metres, free to enter, with the Skytree and Tokyo Tower both in view. Shrines, parks and whole neighbourhoods cost nothing to wander, so the paid list below can stay short. Height and admission read off metro.tokyo.lg.jp on ${TOCHO_CHECKED}.`,
+    q: "Which Tokyo attractions are free?",
+    a: "Senso-ji, Meiji Jingu, Shibuya Scramble Crossing, the Imperial Palace East Gardens and the Tokyo Metropolitan Government Building's observation rooms at 202 metres all cost nothing to enter. Meiji Jingu is open every day from sunrise to sunset; the East Gardens close on Mondays and Fridays, and the Tocho South room is open 9:30–22:00.",
   },
   {
-    q: "Why do Tokyo's official ticket sites reject my card?",
-    a: "Several Japanese attraction sites run payment pages that do not handle foreign-issued cards cleanly, and Tokyo Disney is the best-known example. This is why a reseller checkout is often the smoother route from abroad even when the official site is theoretically open to you — it is an English checkout that takes a foreign card, rather than a cheaper ticket. Each of our attraction guides says which route works for that specific venue.",
+    q: "What needs to be booked in advance in Tokyo?",
+    a: "Tokyo Disney (date-specified tickets, no gate sales), teamLab Planets (no on-site sales), the Warner Bros. Studio Tour and Sanrio Puroland, which needs a visit reservation on top of its ticket. Shibuya Sky only needs booking for a sunset slot, and its web tickets go on sale two weeks ahead. Skytree, Tokyo Tower, shrines and the free Tocho deck can be decided on the day.",
   },
   {
-    q: "How many days do I need for Tokyo's attractions?",
-    a: "Three to four days is enough to pair two big ticketed attractions — say a theme park and a studio tour — with a deck, one hands-on experience and a day trip out of the city. The order matters more than the number: fix the timed-entry dates first, because they are the only things that cannot move, then fill the gaps with the walk-in sightseeing.",
+    q: "How many days do you need in Tokyo?",
+    a: "Three days covers the must-see sights with one ticketed day such as Disney or teamLab, and five leaves room for two day trips, such as Kamakura and Hakone or Mt. Fuji. With one day, cover one side of the city: Asakusa and Skytree, or Shibuya and Harajuku.",
   },
   {
-    q: "What is worth doing as a day trip from Tokyo?",
-    a: "Four stand out, and they are genuinely different days. Kamakura is the easiest — under an hour on one JR line, with the open-air Great Buddha and seaside temples. Nikko is a UNESCO shrine plus mountain scenery, two hours north. Hakone is hot springs and a volcanic valley, with one pass covering the whole loop. Lake Kawaguchi is where you go to look at Mt. Fuji. Each has its own guide below.",
-  },
-  {
-    q: "Should I pick Shibuya Sky or Tokyo Skytree?",
-    a: `Pick Shibuya Sky for an open-air rooftop above the crossing, and Tokyo Skytree for height. Shibuya Sky is ${SKY_ONLINE_DAY} online before 15:00 and ${SKY_ONLINE_LATE} from 15:00, and the sunset slots are the ones that sell out. Skytree's Floor 350 is ${PRICES.tokyoSkytree.adult}, with a ¥500 fee per ticket at the counter. Official prices, checked ${SKY_CHECKED} and ${checkedLabel(PRICES.tokyoSkytree.checked)}.`,
-  },
-  {
-    q: "Can you visit both Tokyo Disney parks in one day?",
-    a: `Not on one ticket at the moment. Each park ticket is for one park on one date, and the resort's FAQ says the 1-Day Park Hopper is not currently sold, so two parks means two days. Read on ${checkedLabel(TOKYO_GUIDE_PRICES.tokyoDisney.checked)}.`,
-  },
-  {
-    q: "Can I get a refund on Tokyo attraction tickets?",
-    a: "It depends on the venue. Tokyo Disney, teamLab Planets and the Warner Bros. Studio Tour do not refund a change of plan, though each lets you move the date under its own rules. Official Shibuya Sky web tickets can be cancelled free up to the admission day, and official Skytree tickets are free to cancel 31 or more days out and cost 20% after that. A reseller sets its own terms, so read them at checkout.",
+    q: "What is new in Tokyo for 2026?",
+    a: "PokéPark KANTO opened inside Yomiuriland on 5 February 2026, MoN Takanawa: The Museum of Narratives opened at Takanawa Gateway City on 28 March 2026, and the Edo-Tokyo Museum in Ryogoku reopened after renovation on 31 March 2026, with the permanent exhibition at ¥800 for adults. Dates are from each operator's own announcement.",
   },
 ];
 
@@ -380,14 +471,14 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Things to Do in Tokyo 2026: <br />Top Picks and Ticket Prices
+            Things to Do in Tokyo 2026: <br />Must-See Attractions, Prices &amp; Free Spots
           </h1>
           <p className={styles.heroSubtitle}>
-            Official ticket prices for Tokyo&apos;s top attractions, what to book ahead, what is free, and
-            everything else you can decide on over breakfast.
+            The five must-see attractions for a first visit, the five free ones, official ticket prices, what to
+            book ahead and what opened in 2026.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Dated official prices", "Ordered by urgency"].map((t) => (
+            {[`Updated ${updated.label}`, "Official prices", "Free and paid compared"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -410,19 +501,30 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
 
         {/* Intro */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Overview</span>
-          <h2 className={styles.sectionTitle}>What do you need to book ahead in Tokyo?</h2>
+          <span className={styles.sectionLabel}>Must-see</span>
+          <h2 className={styles.sectionTitle}>What are the must-see attractions in Tokyo for first-time visitors?</h2>
           <p className={styles.bodyText}>
-            Only a handful of things to do in Tokyo need booking ahead: Shibuya Sky (adult from {SKY_ONLINE_DAY}),
-            teamLab Planets ({PRICES.teamlabPlanets.adult}), Tokyo Disney ({TOKYO_GUIDE_PRICES.tokyoDisney.adult}),
-            the Warner Bros. Studio Tour ({WB_FROM}) and{" "}
+            The five must-see things to do in Tokyo on a first visit are Senso-ji in Asakusa, Shibuya Crossing with
+            Shibuya Sky above it, Meiji Jingu, Tokyo Skytree (or Tokyo Tower) and teamLab Planets. {FREE_COUNT} of
+            the places in the table below are free — Senso-ji, Meiji Jingu, the Scramble Crossing, the 202-metre
+            Tokyo Metropolitan Government Building deck and the Imperial Palace East Gardens. Paid adult tickets
+            run from {PRICES.tokyoTower.adult} at Tokyo Tower and {PRICES.tokyoSkytree.adult} at Skytree to{" "}
+            {SKY_ONLINE_DAY} at Shibuya Sky, {PRICES.teamlabPlanets.adult} at teamLab Planets and{" "}
+            {TOKYO_GUIDE_PRICES.tokyoDisney.adult} at Tokyo Disney (official prices, checked {checkedLabel(RECHECKED_ISO)}).
+          </p>
+          <ol className={styles.bodyList}>
+            <li><strong>Senso-ji, Asakusa</strong> — the oldest temple in Tokyo, free; the main hall opens at 6:00 (6:30 from October to March). It pairs with <Link href="/guides/attractions/tokyo-skytree-tickets" style={linkStyle}>Tokyo Skytree tickets</Link> on the same side of the city.</li>
+            <li><strong>Shibuya Crossing and Shibuya Sky</strong> — the crossing is free; the rooftop above it is {SKY_ONLINE_DAY} before 15:00 and {SKY_ONLINE_LATE} from 15:00 online (<Link href="/guides/attractions/shibuya-sky-tickets" style={linkStyle}>Shibuya Sky tickets</Link>).</li>
+            <li><strong>Meiji Jingu, Harajuku</strong> — a forest shrine, free, open sunrise to sunset every day.</li>
+            <li><strong>Tokyo Skytree or Tokyo Tower</strong> — Skytree {PRICES.tokyoSkytree.adult} for Floor 350; <Link href="/guides/attractions/tokyo-tower-tickets" style={linkStyle}>Tokyo Tower</Link> {PRICES.tokyoTower.adult} with no booking.</li>
+            <li><strong>teamLab Planets, Toyosu</strong> — {PRICES.teamlabPlanets.adult}, timed entry only, no tickets at the door (<Link href="/guides/attractions/teamlab-tokyo-tickets" style={linkStyle}>Planets vs Borderless</Link>).</li>
+          </ol>
+          <p className={styles.bodyText}>
+            The Warner Bros. Studio Tour ({WB_FROM}) and{" "}
             <Link href="/guides/attractions/sanrio-puroland-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
               Sanrio Puroland tickets
-            </Link>
-            , which need a visit reservation on top of the dated passport. Everything else
-            can wait for the day, and the best free view is the Tokyo Metropolitan Government Building, whose
-            observation rooms sit at 202 metres. These are official prices, with the date each was checked in
-            the table below.
+            </Link>{" "}
+            are the other two big ticketed days, and both need booking ahead.
           </p>
           <p className={styles.bodyText}>
             This page covers Tokyo only. For Kyoto, Osaka and child rates, our{" "}
@@ -438,6 +540,70 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             gives the date each timed ticket goes on sale, Tokyo Disney and the Ghibli Museum included. To pick one, see{" "}
             <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>the best observation deck in Tokyo</Link>.
           </p>
+        </section>
+
+        {/* Free vs paid (Dec 3 R06) */}
+        <section className={styles.comparisonSection} id="free-vs-paid">
+          <span className={styles.sectionLabel}>Free vs paid</span>
+          <h2 className={styles.sectionTitle}>Which Tokyo attractions are free?</h2>
+          <p className={styles.bodyText}>
+            {FREE_COUNT} of Tokyo&apos;s headline sights are free: Senso-ji, Meiji Jingu, Shibuya Crossing, the
+            Tokyo Metropolitan Government Building deck and the Imperial Palace East Gardens. The paid ones start at{" "}
+            {PRICES.tokyoTower.adult} (Tokyo Tower), and only teamLab Planets and Tokyo Disney cannot be bought at
+            the door.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Place", "Adult price", "Hours or time to allow", "Book ahead?"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td style={{ fontSize: "0.88rem" }}>
+                      <strong>{FREE_COUNT} free</strong>; paid from {PRICES.tokyoTower.adult} to{" "}
+                      {TOKYO_GUIDE_PRICES.tokyoDisney.adult}
+                    </td>
+                    <td style={{ fontSize: "0.88rem" }}>A deck or teamLab takes 1–2 hours</td>
+                    <td style={{ fontSize: "0.88rem" }}>
+                      <strong>Only teamLab Planets and Disney must be booked</strong>; Shibuya Sky for sunset
+                    </td>
+                  </tr>
+                  {freePaidRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>
+                        {row.href ? <Link href={row.href} style={linkStyle}>{row.place}</Link> : row.place}
+                      </td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.book}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED_ISO}. Official sources:{" "}
+            <a href="https://www.senso-ji.jp/guide/guide02.html" target="_blank" rel="noopener noreferrer">senso-ji.jp</a>,{" "}
+            <a href="https://www.meijijingu.or.jp/en/visit/" target="_blank" rel="noopener noreferrer">meijijingu.or.jp</a>,{" "}
+            <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" target="_blank" rel="noopener noreferrer">metro.tokyo.lg.jp</a>,{" "}
+            <a href="https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html" target="_blank" rel="noopener noreferrer">kunaicho.go.jp</a>,{" "}
+            <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">tokyotower.co.jp/fee</a>,{" "}
+            <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="noopener noreferrer">en.tokyo-skytree.jp/ticket</a>,{" "}
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="noopener noreferrer">shibuya-scramble-square.com/sky/ticket</a>,{" "}
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>,{" "}
+            <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a> and{" "}
+            <a href="https://www.tokyodisneyresort.jp/en/ticket/index.html" target="_blank" rel="noopener noreferrer">tokyodisneyresort.jp/en/ticket</a>.
+            Skytree, teamLab and Disney price adult tickets by date and publish the lowest. The Planets visit length is a planning figure, and the
+            Tokyo Tower and Tocho rows give opening hours because neither publishes a visit length. In winter some{" "}
+            <Link href="/guides/attractions/tokyo-illumination-tours" style={linkStyle}>Tokyo illuminations</Link> are free as well.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SKY.klook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Shibuya Sky on Klook →
@@ -448,11 +614,17 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             <KlookLink href={tokyoDisneyOneDayPassport.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Tokyo Disney on Klook →
             </KlookLink>
-            <KlookLink href={PRICES.wbStudioTour.klook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Warner Bros. Studio Tour on Klook →
+            <KlookLink href={PRICES.tokyoSkytree.klook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo Skytree on Klook →
             </KlookLink>
           </div>
         </section>
+
+        <KlookTourPicks
+          heading="Book the same day as your Tokyo tickets"
+          intro="A guided Tokyo day, the subway pass between the sights and data for your phone. Klook prices change by date, so open a listing for the price on your own date."
+          tours={sameDayBookings}
+        />
 
         {/* Price table */}
         <section className={styles.comparisonSection}>
@@ -549,7 +721,12 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
         {/* Booking urgency */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Book or walk in</span>
-          <h2 className={styles.sectionTitle}>How far ahead should you book Tokyo attractions?</h2>
+          <h2 className={styles.sectionTitle}>What needs to be booked in advance?</h2>
+          <p className={styles.bodyText}>
+            Four things: Tokyo Disney, teamLab Planets, the Warner Bros. Studio Tour and Sanrio Puroland&apos;s visit
+            reservation — plus Shibuya Sky if you want sunset. Skytree, Tokyo Tower and every free sight can be
+            decided on the day.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -561,6 +738,11 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td style={{ fontSize: "0.88rem" }}><strong>Before you fly</strong> for Disney, teamLab Planets and the studio tour</td>
+                    <td style={{ fontSize: "0.88rem" }}>They sell date- or time-specified tickets only; everything else has walk-up tickets or none at all</td>
+                  </tr>
                   {bookingRows.map((row) => (
                     <tr key={row.thing}>
                       <td className={styles.tdProvider}>{row.thing}</td>
@@ -572,43 +754,74 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            With the timed tickets fixed, the rest of a Tokyo day is a guided tour or the subway between walk-in
+            sights. A guided day and the Fuji–Hakone coach are the two bookings that save the most planning.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={tokyoSightseeingBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo day tour on Klook →
+            </KlookLink>
+            <KlookLink href={fujiHakoneDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Mt. Fuji &amp; Hakone tour on Klook →
+            </KlookLink>
+            <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo Subway Ticket on Klook →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Klook Japan eSIM →
+            </KlookLink>
+          </div>
         </section>
 
-        {/* Free */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Free</span>
-          <h2 className={styles.sectionTitle}>What can you do in Tokyo for free?</h2>
+        {/* New in 2026 (Dec 3 R06): only openings whose date the operator published. */}
+        <section className={styles.comparisonSection} id="new-in-tokyo-2026">
+          <span className={styles.sectionLabel}>New in Tokyo for 2026</span>
+          <h2 className={styles.sectionTitle}>What is new in Tokyo for 2026?</h2>
           <p className={styles.bodyText}>
-            You can see the city from 202 metres, walk the Meiji Jingu forest and the Imperial Palace East
-            Gardens, and cross Shibuya Scramble without buying a ticket. All four cost nothing.
+            Three openings in 2026 have dates confirmed by their operators: PokéPark KANTO on 5 February, MoN
+            Takanawa on 28 March and the renovated Edo-Tokyo Museum on 31 March. PokéPark KANTO sells
+            date-specified tickets ahead, by lottery or first-come sale; the Edo-Tokyo Museum&apos;s permanent exhibition is ¥800.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Place", "What to know", "Checked", "Source"].map((h) => (
+                    {["Place", "Opened", "Where", "Ticket"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {freeRows.map((row) => (
-                    <tr key={row.thing}>
-                      <td className={styles.tdProvider}>{row.thing}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.what}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.checked}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.source}</td>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td style={{ fontSize: "0.88rem" }}><strong>3 openings</strong>, February–March 2026</td>
+                    <td style={{ fontSize: "0.88rem" }}>Inagi, Takanawa and Ryogoku</td>
+                    <td style={{ fontSize: "0.88rem" }}>Book PokéPark KANTO ahead; MoN is priced by programme, Edo-Tokyo ¥800</td>
+                  </tr>
+                  {newRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>{row.place}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.opened}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.ticket}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            In winter, some of the{" "}
-            <Link href="/guides/attractions/tokyo-illumination-tours" style={linkStyle}>Tokyo illuminations</Link>{" "}
-            are free as well.
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED_ISO}. Official sources:{" "}
+            <a href="https://yomiuriland.co.jp/news/wp-content/uploads/2026/02/release_260205pp.pdf" target="_blank" rel="noopener noreferrer">Yomiuriland release of 5 Feb 2026</a> and{" "}
+            <a href="https://www.pokepark-kanto.co.jp/" target="_blank" rel="noopener noreferrer">pokepark-kanto.co.jp</a>;{" "}
+            <a href="https://montakanawa.jp/wp-content/uploads/2026/03/260326_press_montakanawa_open.pdf" target="_blank" rel="noopener noreferrer">MoN Takanawa opening release</a> and{" "}
+            <a href="https://montakanawa.jp/visit/" target="_blank" rel="noopener noreferrer">montakanawa.jp/visit</a>;{" "}
+            <a href="https://www.edo-tokyo-museum.or.jp/en/news/" target="_blank" rel="noopener noreferrer">Edo-Tokyo Museum news</a> and{" "}
+            <a href="https://www.edo-tokyo-museum.or.jp/en/information/guide/" target="_blank" rel="noopener noreferrer">admission guide</a>.
+            PokéPark KANTO is inside the Yomiuriland amusement park; for the park itself, see{" "}
+            <Link href="/guides/attractions/yomiuriland-tickets" style={linkStyle}>Yomiuriland tickets</Link>.
           </p>
         </section>
 
@@ -644,10 +857,13 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>Planning</span>
           <h2 className={styles.sectionTitle}>How many days do you need in Tokyo?</h2>
           <p className={styles.bodyText}>
-            Three days covers the main sights, and five leaves room for two day trips out of the city. Fix the timed entries first, then fill the gaps with walk-in sightseeing.
-            Our <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>Tokyo 3-day itinerary</Link>{" "}
+            Three days covers the five must-see sights plus one ticketed day such as Disney or teamLab, and five
+            leaves room for two day trips out of the city. Fix the timed entries first, then fill the gaps with
+            walk-in sightseeing. Our <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>Tokyo 3-day itinerary</Link>{" "}
             and <Link href="/guides/attractions/tokyo-5-day-itinerary" style={linkStyle}>Tokyo 5-day itinerary</Link>{" "}
-            lay out each day.
+            lay out each day; with a single day, the{" "}
+            <Link href="/guides/attractions/tokyo-1-day-itinerary" style={linkStyle}>Tokyo 1-day itinerary</Link>{" "}
+            keeps to one side of the city.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoSightseeingBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

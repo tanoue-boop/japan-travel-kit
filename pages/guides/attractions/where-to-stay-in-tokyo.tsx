@@ -311,6 +311,14 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
             operators&apos; own, read 21 to 26 October 2026; hotel prices are not printed because they change with
             your dates.
           </p>
+          <p className={styles.bodyText}>
+            To match the area to what you plan to see, our list of{" "}
+            <Link href="/guides/attractions/things-to-do-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
+              things to do in Tokyo
+            </Link>{" "}
+            names the five must-see sights — Senso-ji, Shibuya Crossing and Shibuya Sky, Meiji Jingu, Skytree and
+            teamLab Planets — and compares the five free sights with the paid ones.
+          </p>
         </section>
 
         {/* Quick Answer Box */}
