@@ -749,10 +749,11 @@ export default function KumanoKodoTourPage({ updated }: { updated: PageUpdated }
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>Which ticket?</strong> JR West lists the Kuroshio among the limited expresses on the{" "}
-            <Link href="/guides/attractions/kansai-area-pass">Kansai WIDE Area Pass</Link> (¥12,000 for an adult,
+            <Link href="/guides/transport/kansai-wide-area-pass">Kansai WIDE Area Pass</Link> (¥12,000 for an adult,
             ¥6,000 for a child, 5 days, reserved seats booked before boarding) and names Shirahama as a trip you
-            can make with it. Confirm Kii-Tanabe on the pass&apos;s area map before you rely on it. The
-            ordinary Kansai Area Pass does not cover the Kuroshio.
+            can make with it; its area map, checked 3 Dec 2026, runs the Kuroshio line through Kii-Tanabe to
+            Shingu. The ordinary{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> does not cover the Kuroshio.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kumanoKuroshioTickets.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

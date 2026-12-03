@@ -346,7 +346,7 @@ const moreFaqItems = [
   },
   {
     q: "Does the Kansai WIDE Area Pass cover Amanohashidate?",
-    a: `JR West names Amanohashidate as a destination for that pass, and tickets can be booked up to a month ahead. How the Kyoto Tango Railway section is treated is not confirmed here, and the Hashidate runs over that line, so check the valid-area map before you rely on the pass. The route bus to Ine is a separate fare either way.`,
+    a: `JR West names Amanohashidate as a destination for that pass (¥12,000 for 5 days), and its pass map, checked 3 Dec 2026, draws the Kyoto Tango Railway from Fukuchiyama and Nishi-Maizuru to Amanohashidate inside the valid area. The route bus to Ine is a separate fare.`,
   },
 ];
 
@@ -731,7 +731,10 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
             ¥4,790. Reaching Amanohashidate is easy; Ine is the difficult part. It has no railway, so you
             need the sightseeing express bus (to 20 December 2026) or a route bus for{" "}
             <strong>Kamairi</strong> or <strong>Ine Yubinkyoku-mae</strong>, as Ine&apos;s tourism association
-            advises.
+            advises. On a rail pass, the{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
+            (¥12,000 for 5 days) names Amanohashidate as a destination, and JR West&apos;s pass map draws the Kyoto Tango
+            Railway to it inside the valid area.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

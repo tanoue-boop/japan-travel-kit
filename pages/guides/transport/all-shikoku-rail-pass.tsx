@@ -201,7 +201,7 @@ export default function AllShikokuRailPassPage({ updated }: { updated: PageUpdat
       ]}
       related={[
         { href: "/guides/transport/okayama-hiroshima-yamaguchi-area-pass", title: "Okayama-Hiroshima-Yamaguchi Area Pass 2026: Price & Map" },
-        { href: "/guides/transport/kansai-wide-area-pass", title: "Kansai WIDE Area Pass 2026" },
+        { href: "/guides/transport/kansai-wide-area-pass", title: "JR Kansai WIDE Area Pass 2026: Price, Map & Is It Worth It?" },
         { href: "/guides/transport/jr-pass-guide", title: "JR Pass Guide" },
         { href: "/guides/attractions/japan-3-week-itinerary", title: "Japan 3 Week Itinerary" },
       ]}

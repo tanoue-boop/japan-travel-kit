@@ -79,8 +79,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kansai-wide-area-pass",
     badge: "Pass",
-    title: "Kansai WIDE Area Pass 2026: Price, Coverage & How to Buy",
-    desc: "¥12,000 for 5 days: reserved Sanyo Shinkansen seats Shin-Osaka to Okayama, the HARUKA, KONOTORI and KUROSHIO, JR Shikoku lines to Takamatsu. Compared with the WEST QR Kansai Area Pass.",
+    title: "JR Kansai WIDE Area Pass 2026: Price, Map & Is It Worth It?",
+    desc: "¥12,000 for 5 days: Sanyo Shinkansen to Okayama, HARUKA, KONOTORI to Kinosaki, KUROSHIO to Shirahama, Takamatsu. The pass map by route, and a 5-day loop worth ¥25,860 in single tickets.",
     group: "passes",
     city: "osaka",
   },

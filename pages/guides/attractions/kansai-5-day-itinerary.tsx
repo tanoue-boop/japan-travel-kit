@@ -552,7 +552,10 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             The pass does not cover the shinkansen, Kintetsu, Hankyu or Nankai lines, so the Rapi:t to Namba on Day
             1 is always a separate ticket. If Day 4 is Nara from Namba on the Kintetsu instead, the{" "}
             <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> is the pass to price, though a
-            plain return is cheaper on two ¥680 singles.
+            plain return is cheaper on two ¥680 singles. Swapping a day for Kinosaki Onsen or Okayama changes the
+            answer: the five-day{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass">Kansai WIDE Area Pass</Link> (¥12,000) covers the
+            limited expresses and the shinkansen to Okayama, and one Shin-Osaka–Okayama return alone costs ¥12,520.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

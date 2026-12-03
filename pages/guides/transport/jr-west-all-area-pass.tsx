@@ -122,7 +122,9 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
                 Hokuriku side; the ¥7,000 step up from the Kansai-Hokuriku pass buys everything west of Okayama.
                 Only Kansai and Hiroshima, no Hakata or Kanazawa? The five-day{" "}
                 <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>JR Kansai-Hiroshima Area Pass</Link>{" "}
-                is ¥17,000 — ¥9,000 less than this pass.
+                is ¥17,000 — ¥9,000 less than this pass. Staying between Okayama, Kinosaki Onsen and Shirahama, the{" "}
+                <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>{" "}
+                is ¥12,000 for five days.
               </p>
             </>
           ),

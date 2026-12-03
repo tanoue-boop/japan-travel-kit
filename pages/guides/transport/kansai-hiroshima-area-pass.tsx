@@ -463,7 +463,10 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The Kansai-Hiroshima Area Pass whenever Hiroshima is in the plan: {PASS} for 5 consecutive days, one
             length only, from 0:00 on the first day to 24:00 on the last. Here it is beside the three passes a
-            Kansai traveller usually weighs it against.
+            Kansai traveller usually weighs it against. If the trip turns back at Okayama, Kinosaki Onsen or
+            Shirahama, read the{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
+            guide: ¥12,000 for the same five days.
           </p>
           <Table head={["Pass", "Price and days", "What it covers", "Pick it for"]} rows={passRows} />
           <p className={styles.bodyText} style={noteStyle}>

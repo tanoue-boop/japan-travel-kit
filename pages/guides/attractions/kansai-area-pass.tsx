@@ -781,8 +781,10 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             The Kansai Area Pass, for a trip that stays between Kyoto, Osaka, Nara, Kobe and Himeji: its 4-day
             price ({QR_4_DAY}) is ¥5,300 less than the 5-day Kansai Wide Area Pass (¥12,000). The Wide pass
             earns its price only with a long day out — the Sanyo Shinkansen to Okayama, or Kinosaki Onsen,
-            Amanohashidate or Shirahama by reserved limited express. ICOCA is not a pass at all; it pays each
-            fare, which suits a stay inside one city.
+            Amanohashidate or Shirahama by reserved limited express; its map and a five-day value table are in
+            our{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
+            guide. ICOCA is not a pass at all; it pays each fare, which suits a stay inside one city.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
