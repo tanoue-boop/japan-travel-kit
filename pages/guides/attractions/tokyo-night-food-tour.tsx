@@ -354,7 +354,12 @@ export default function TokyoNightFoodTourPage({ updated }: { updated: PageUpdat
             </Link>
             : that page covers the daytime market graze and the general question of whether to take a food tour at
             all, while this one is only the evening — the alleys, the bars, the drinking age and which of the night
-            departures to book.
+            departures to book. For a guided walk that is only about noodles, with no bar stops and no age limit, see
+            the{" "}
+            <Link href="/guides/attractions/tokyo-ramen-tour" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tokyo ramen tour
+            </Link>{" "}
+            comparison: four tours in Shinjuku and Shibuya, 2 to 4 hours.
           </p>
           <p className={styles.bodyText}>
             Want to drive before you drink? Our{" "}

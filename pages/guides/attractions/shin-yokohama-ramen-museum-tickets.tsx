@@ -114,7 +114,10 @@ export default function ShinYokohamaRamenMuseumTicketsPage({ updated }: { update
           For a full day around it, see the <Link href="/guides/attractions/yokohama-day-trip" style={linkStyle}>Yokohama day trip</Link>. With children, add the
           <Link href="/guides/attractions/yokohama-anpanman-museum-tickets" style={linkStyle}>Yokohama Anpanman Children&apos;s Museum</Link> or
           <Link href="/guides/attractions/hakkeijima-sea-paradise-tickets" style={linkStyle}>Hakkeijima Sea Paradise</Link>; to cook ramen yourself, see the
-          <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>Tokyo cooking classes</Link>.
+          <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>Tokyo cooking classes</Link>. For a guide
+          who walks you between real ramen shops in Shinjuku or Shibuya instead, a{" "}
+          <Link href="/guides/attractions/tokyo-ramen-tour" style={linkStyle}>Tokyo ramen tour</Link> runs 2 to 4 hours
+          with up to 6 mini bowls.
         </p>
       }
       faq={[

@@ -977,7 +977,11 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/attractions/tokyo-cooking-class" style={linkStyle}>Tokyo cooking class for beginners</Link> runs
             1.5 to 3 hours in English and sends you away able to repeat the dish; for sushi alone, a{" "}
             <Link href="/guides/attractions/tokyo-sushi-making-class" style={linkStyle}>sushi making class in Tokyo</Link> runs
-            1 to 3 hours in Tsukiji, Asakusa or Shinbashi.
+            1 to 3 hours in Tsukiji, Asakusa or Shinbashi. For ramen alone, a{" "}
+            <Link href="/guides/attractions/tokyo-ramen-tour" style={linkStyle}>Tokyo ramen tour</Link> visits 2 or 3
+            shops in Shinjuku or Shibuya in 2 to 4 hours. In Asakusa, an{" "}
+            <Link href="/guides/attractions/asakusa-rickshaw-tour" style={linkStyle}>Asakusa rickshaw tour</Link> from
+            Kaminarimon is ¥10,000 for two people for 30 minutes at the operator&apos;s own rates.
           </p>
         </section>
 

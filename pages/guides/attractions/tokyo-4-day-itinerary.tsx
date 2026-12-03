@@ -495,7 +495,9 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link> near Senso-ji
             takes about 90 minutes with a kimono included, and{" "}
             <Link href="/guides/attractions/asakusa-kimono-rental">Asakusa kimono rental</Link> shops near
-            Kaminarimon dress you for the whole Senso-ji morning. <strong>Day 2</strong> is the west: Meiji Jingu in the morning, Takeshita Street in
+            Kaminarimon dress you for the whole Senso-ji morning; an{" "}
+            <Link href="/guides/attractions/asakusa-rickshaw-tour">Asakusa rickshaw tour</Link> leaves from the same
+            gate, 30 minutes for ¥10,000 for two people. <strong>Day 2</strong> is the west: Meiji Jingu in the morning, Takeshita Street in
             Harajuku, the Scramble Crossing and SHIBUYA SKY at sunset ({PRICES.shibuyaSky.adult} online, before /
             from 15:00), then Omoide Yokocho in Shinjuku. Two paid decks in one trip is a lot of skyline; the{" "}
             <Link href="/guides/attractions/tokyo-observation-decks">Shibuya Sky vs Skytree</Link> comparison helps

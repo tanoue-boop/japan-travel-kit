@@ -548,7 +548,9 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             Harry Potter studio tour at Toshimaen, 20 minutes from Shinjuku on the Toei Oedo Line, with three
             to four hours to allow; book{" "}
             <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">Harry Potter Studio Tour Tokyo tickets</Link>{" "}
-            for a set date and entry time.
+            for a set date and entry time. For a guided meal on the west side, a{" "}
+            <Link href="/guides/attractions/tokyo-ramen-tour">Tokyo ramen tour</Link> in Shinjuku or Shibuya takes
+            2 to 4 hours with a guide and up to 6 mini bowls.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shibuyaSkyTicketUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -729,7 +729,9 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
             slot catches the light change before the peak — sunset was {HOURS_ON_CHECK.sunset} on 29 Nov 2026 on
             the official day-hours page — and weekends run busier from 11:00. If Skytree is one stop in a short stay, the{" "}
             <Link href="/guides/attractions/tokyo-2-day-itinerary">Tokyo 2-day itinerary</Link> pairs it with
-            Asakusa on the same day, and{" "}
+            Asakusa on the same day — where an{" "}
+            <Link href="/guides/attractions/asakusa-rickshaw-tour">Asakusa rickshaw tour</Link> from Kaminarimon
+            runs 30 to 60 minutes before an evening slot here — and{" "}
             <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link> lists what else
             needs a timed ticket.
           </p>

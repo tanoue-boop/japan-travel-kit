@@ -398,7 +398,9 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
             Borderless in Azabudai Hills, usually open until 21:00 with last entry at 20:00 — swap it in for the
             deck on a wet evening with{" "}
             <Link href="/guides/attractions/teamlab-borderless-tickets">teamLab Borderless tickets</Link> booked
-            for a timed slot.
+            for a timed slot. To see Senso-ji&apos;s streets without walking them, an{" "}
+            <Link href="/guides/attractions/asakusa-rickshaw-tour">Asakusa rickshaw tour</Link> from Kaminarimon
+            fits 30 minutes into the morning at ¥10,000 for two people.
           </p>
           <SimpleTable head={stopHead} rows={stopRows(routeA)} />
           <p className={styles.bodyText} style={note}>

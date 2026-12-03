@@ -547,7 +547,9 @@ export default function TokyoFoodTourPage({ updated }: { updated: PageUpdated })
             and a bowl of ramen and ends with a drink inside Golden Gai; a Golden Gai bar-hopping experience
             skips the meal and is for an evening that has already eaten. Golden Gai is around 280 bars in six
             narrow alleys, many seating five or six, and most open around 20:00 — so a guide who knows which
-            doors welcome visitors does most of the work.
+            doors welcome visitors does most of the work. If ramen is the whole point, a{" "}
+            <Link href="/guides/attractions/tokyo-ramen-tour">Tokyo ramen tour</Link> spends 2 to 4 hours on ramen
+            shops alone in Shinjuku or Shibuya, with up to 6 mini bowls.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -651,7 +651,9 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
             guide compares its sessions by length and minimum age; once the kimono is back, an Asakusa
             or Tsukiji walk from our{" "}
             <Link href="/guides/attractions/tokyo-food-tour">Tokyo food tour</Link> comparison{" "}
-            fills the afternoon; and our{" "}
+            fills the afternoon; while you are still dressed, an{" "}
+            <Link href="/guides/attractions/asakusa-rickshaw-tour">Asakusa rickshaw tour</Link> leaves from beside
+            Kaminarimon, ¥10,000 for two people for 30 minutes at Ebisuya&apos;s own rates; and our{" "}
             <Link href="/guides/attractions/tokyo-3-day-itinerary">Tokyo 3 day itinerary</Link> puts
             the Asakusa half day where it belongs in a short trip.
           </p>
