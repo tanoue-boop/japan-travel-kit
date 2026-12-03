@@ -513,6 +513,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/tohoku-winter-itinerary",
+    badge: "Itinerary",
+    title: "Tohoku Winter Itinerary (4 Days): Zao & Ginzan Onsen",
+    desc: "Four self-planned winter days from Tokyo: Sendai, the Zao snow monsters (ropeway ¥4,600, light-up on 31 nights) and a night in Ginzan Onsen — timed days, shinkansen and bus fares (¥31,320 around), JR East Pass maths and winter entry rules.",
+    group: "cities",
+    city: "other",
+  },
+  {
     href: "/guides/attractions/takayama-3-day-itinerary",
     badge: "Itinerary",
     title: "Takayama Itinerary 3 Days: Shirakawa-go, Kanazawa & Nagoya",

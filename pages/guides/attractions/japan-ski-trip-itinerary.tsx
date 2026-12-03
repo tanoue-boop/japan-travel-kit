@@ -802,7 +802,9 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
               <p className={styles.whoForTitle}>Sightseeing with some snow</p>
               <p className={styles.whoForDesc}>
                 The <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>: 12
-                days of cities, onsen and festivals, with snow as one stop.
+                days of cities, onsen and festivals, with snow as one stop. Or the{" "}
+                <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link>: 4
+                days of Sendai, the Zao snow monsters and Ginzan Onsen.
               </p>
             </div>
             <div className={styles.whoForCard}>

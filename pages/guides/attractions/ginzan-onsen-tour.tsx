@@ -328,7 +328,10 @@ export default function GinzanOnsenTourPage({ updated }: { updated: PageUpdated 
             express bus towards Shinjo and a change at Obanazawa. Because the Yamagata line is a different
             direction from Nagano and Kanazawa, Ginzan adds a night and a return through Tokyo to a wider trip —
             our <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link> has a
-            12-day 20 December – 1 January route with Ginzan, skiing in Nagano and Kanazawa.
+            12-day 20 December – 1 January route with Ginzan, skiing in Nagano and Kanazawa. For Ginzan with the
+            Zao snow monsters and Sendai instead, the{" "}
+            <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link> is the
+            4-day version on your own.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

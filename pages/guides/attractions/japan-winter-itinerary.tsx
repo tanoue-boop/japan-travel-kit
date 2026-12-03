@@ -362,7 +362,9 @@ const days: Day[] = [
         Ginzan Onsen off the Yamagata Shinkansen — the{" "}
         <Link href="/guides/transport/jr-east-pass">JR East Pass</Link>{" "}
         covers all three shinkansen lines for ¥35,000 over 5 consecutive days, though not the local buses at the
-        far end (JR East, checked 2026-11-17). One thing to settle
+        far end (JR East, checked 2026-11-17). With four days for the Yamagata side alone, the{" "}
+        <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link> pairs Sendai,
+        the Zao snow monsters and a night in Ginzan Onsen. One thing to settle
         before you go: standard travel insurance treats on-piste and off-piste completely differently, which
         our{" "}
         <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance comparison</Link>{" "}

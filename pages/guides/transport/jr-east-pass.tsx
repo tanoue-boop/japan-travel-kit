@@ -554,6 +554,9 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             So the real choice is <strong>5 or 10 days</strong>. Take the 5-day pass for one region (a Tohoku loop, or
             Niigata and Nagano). Take the 10-day pass if you want both, or a slower trip — it is only ¥15,000 more.
+            A short loop may not need either: the 4-day{" "}
+            <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link> (Sendai, Zao,
+            Ginzan Onsen) uses ¥25,820 of JR tickets.
           </p>
         </section>
 

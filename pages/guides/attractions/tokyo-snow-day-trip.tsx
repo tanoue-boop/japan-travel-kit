@@ -572,7 +572,11 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>Plan the winter</span>
           <h2 className={styles.sectionTitle}>How Does a Snow Day Fit a Winter Trip?</h2>
           <p className={styles.bodyText}>
-            It is one day from a Tokyo base. Our{" "}
+            It is one day from a Tokyo base; for deeper snow than a day allows, the{" "}
+            <Link href="/guides/attractions/tohoku-winter-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tohoku winter itinerary
+            </Link>{" "}
+            spends 4 days on Sendai, the Zao snow monsters and Ginzan Onsen. Our{" "}
             <Link href="/guides/attractions/japan-winter-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
               Japan winter itinerary
             </Link>{" "}
