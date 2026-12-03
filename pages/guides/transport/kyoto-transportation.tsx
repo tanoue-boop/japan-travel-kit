@@ -952,7 +952,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Airport Transfer Guide (2026): KIX &amp; ITM to the City</p>
+                <p className={styles.relatedTitle}>Osaka Airport Transfer: KIX to Osaka &amp; Itami to City</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

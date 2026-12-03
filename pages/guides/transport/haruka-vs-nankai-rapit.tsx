@@ -343,7 +343,9 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
               For the ¥1,210 JR Kansai Airport Rapid, the limousine bus, a private car and Itami Airport, see the{" "}
               <Link href="/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>Osaka airport transfer</Link>{" "}
-              comparison. Going straight to Kyoto? The HARUKA, the limousine bus and the shared shuttle are compared in{" "}
+              comparison; landing after the last train, the 0:15 bus and a private car for{" "}
+              <Link href="/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>KIX to Osaka</Link>{" "}
+              are there too. Going straight to Kyoto? The HARUKA, the limousine bus and the shared shuttle are compared in{" "}
               <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ fontWeight: 600 }}>Kansai Airport to Kyoto</Link>.
             </p>
           </div>
@@ -522,7 +524,7 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Airport Transfer 2026: Train vs Bus from KIX &amp; Itami</p>
+                <p className={styles.relatedTitle}>Osaka Airport Transfer: KIX to Osaka &amp; Itami to City</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

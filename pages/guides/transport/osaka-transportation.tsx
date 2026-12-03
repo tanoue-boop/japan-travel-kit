@@ -548,7 +548,11 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/osaka-airport-transfer" style={{ color: "var(--text)", fontWeight: 600 }}>
               Osaka airport transfer
             </Link>{" "}
-            table compares train, bus and private car to Namba, Umeda, Shin-Osaka and Kyoto, with Itami too.
+            table compares train, bus and private car to Namba, Umeda, Shin-Osaka and Kyoto, with Itami too, and its{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#by-destination" style={{ color: "var(--text)", fontWeight: 600 }}>
+              KIX to Osaka
+            </Link>{" "}
+            row for Universal Studios Japan is the ¥1,800 direct bus.
           </p>
           <div style={{ margin: "1.5rem 0" }}>
             <KlookLink
@@ -699,7 +703,7 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Airport Transfer 2026: Train vs Bus from KIX &amp; Itami</p>
+                <p className={styles.relatedTitle}>Osaka Airport Transfer: KIX to Osaka &amp; Itami to City</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

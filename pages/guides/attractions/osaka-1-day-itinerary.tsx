@@ -545,7 +545,10 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
             airport before an international departure. Rapi:t time on {ext(RAPIT_URL, "nankai.co.jp")}, {TODAY}. The{" "}
             Amazing Pass&apos;s Kansai Airport version (¥5,300, 28 hours) includes one Nankai ride from the airport to
             Namba but not the ride back ({ext(PASS_INFO_URL, "osaka-amazing-pass.com")}, {TODAY}). For a night near the
-            terminal, see <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link>.
+            terminal, see <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link>; the
+            bus and private-car options for{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#by-destination">KIX to Osaka</Link> after the last
+            train are in the same guide.
           </p>
         </section>
 

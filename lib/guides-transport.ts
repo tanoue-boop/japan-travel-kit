@@ -376,8 +376,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/osaka-airport-transfer",
     badge: "Guide",
-    title: "Osaka Airport Transfer Guide (2026): KIX & ITM to the City",
-    desc: "Osaka has two airports — Kansai International and Itami. We compare every way to get into the city from each, with a Haruka vs Nankai Rapi:t head-to-head.",
+    title: "Osaka Airport Transfer: KIX to Osaka & Itami to City",
+    desc: "KIX to Osaka Namba by Rapi:t ¥1,410 in 34 min, Umeda by JR ¥1,210 or Haruka ¥1,900, USJ bus ¥1,800, Itami bus ¥650, and the 0:15 bus after a late landing.",
     group: "airports",
     city: "osaka",
   },

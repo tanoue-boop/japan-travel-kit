@@ -192,7 +192,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/transport/haruka-vs-nankai-rapit", title: "Haruka vs Rapi:t 2026: Which Kansai Airport Train?" },
-  { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer Guide: KIX & ITM to the City" },
+  { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer: KIX to Osaka & Itami to City" },
   { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
   { href: "/guides/attractions/where-to-stay-in-kyoto", title: "Where to Stay in Kyoto" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery" },
@@ -357,8 +357,10 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Going to Osaka instead? See the{" "}
-              <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> guide; the two
-              airport trains head to head are in{" "}
+              <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> guide, where{" "}
+              <Link href="/guides/transport/osaka-airport-transfer#by-destination">KIX to Osaka</Link> is set out by
+              destination (Namba, Umeda, Shin-Osaka, USJ) and by train, bus or car; the two airport trains head to head
+              are in{" "}
               <Link href="/guides/transport/haruka-vs-nankai-rapit">Haruka vs Rapi:t</Link>.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
