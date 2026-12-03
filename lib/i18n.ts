@@ -958,6 +958,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว",
     thLabel: "ตั๋ว Warner Bros. Studio Tour Tokyo",
   },
+  // Added 2026-12-03 (task jtk-20261203-TR02): Niseko United lift pass 2026-27 (English page 208
+  // impressions and 3 clicks in 28 days; the winter landing for the niseko-ski-tours editions).
+  // Titles lead with 니세코 리프트권 (tripstore.kr "니세코 유나이티드 리프트권"), 二世谷纜車票 /
+  // 二世谷缆车票 (二世谷 as on the niseko-ski-tours editions and gltjp.com/zh-hant; 纜車票 as
+  // livejapan.com/zh-tw's "全山共通纜車票") and บัตรลิฟต์สกีนิเซโกะ (todolist-japan.com/th "บัตรลิฟต์").
+  {
+    en: "/guides/attractions/niseko-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/niseko-lift-ticket",
+    zhTitle: "二世谷纜車票 2026-27：全山通用票與單區票比較",
+    zhLabel: "二世谷纜車票",
+    zhCn: "/zh-cn/guides/attractions/niseko-lift-ticket",
+    zhCnTitle: "二世谷缆车票 2026-27：全山通票与单区票比较",
+    zhCnLabel: "二世谷缆车票",
+    ko: "/ko/guides/attractions/niseko-lift-ticket",
+    koTitle: "니세코 리프트권 2026-27: 올 마운틴 패스 비교",
+    koLabel: "니세코 리프트권",
+    th: "/th/guides/attractions/niseko-lift-ticket",
+    thTitle: "บัตรลิฟต์สกีนิเซโกะ 2026-27: ราคา",
+    thLabel: "บัตรลิฟต์สกีนิเซโกะ",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

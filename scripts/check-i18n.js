@@ -388,6 +388,15 @@ const SEARCH_TERMS = {
     ko: "도쿄 해리포터 스튜디오",
     th: "Warner Bros. Studio Tour Tokyo",
   },
+  // Added 2026-12-03 (TR02): Niseko lift pass as Korean blogs (tripstore.kr "니세코 유나이티드 리프트권"),
+  // Taiwan results (二世谷 on gltjp.com/zh-hant, livejapan.com/zh-tw "全山共通纜車票"), the zh-cn
+  // niseko-ski-tours edition (二世谷) and Thai results (todolist-japan.com/th "บัตรลิฟต์") write it.
+  "/guides/attractions/niseko-lift-ticket": {
+    "zh-tw": "二世谷纜車票",
+    "zh-cn": "二世谷缆车票",
+    ko: "니세코 리프트권",
+    th: "บัตรลิฟต์สกีนิเซโกะ",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

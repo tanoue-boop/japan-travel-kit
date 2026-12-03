@@ -83,6 +83,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/osaka-attractions-pass",
       "/zh-tw/guides/attractions/fuji-q-highland-tickets",
       "/zh-tw/guides/attractions/hiroshima-peace-memorial-tours",
+      "/zh-tw/guides/attractions/niseko-lift-ticket",
     ],
   },
   {
@@ -155,6 +156,8 @@ const BLURBS: Record<string, string> = {
     "兼六園門票：成人（18 歲以上）¥320、6～17 歲 ¥100，團體 ¥250／¥80，65 歲以上出示證件免費。10 月 16 日至 2 月底 8:00–17:00（最後入園 16:30），3 月 1 日至 10 月 15 日 7:00–18:00；11 月至 2 月 6:00–7:45 可從蓮池門口與隨身坂口免費入園，櫻花季、百萬石祭、8 月 14～16 日、11 月 3 日與 12 月 31 日至 1 月 3 日免費開放。",
   "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
     "東京哈利波特影城（華納兄弟東京影城）：成人 ¥6,600–¥7,300、青少年 ¥5,500–¥6,000、兒童 ¥4,000–¥4,400，依日期浮動，須指定日期與入場時段、不可退款。官網與 Klook 比較、導覽與下午茶套票、售罄情況，以及從新宿搭都營大江戶線 20 分鐘到豐島園站。",
+  "/zh-tw/guides/attractions/niseko-lift-ticket":
+    "二世谷纜車票 2026-27：Niseko United 全山通用 All Mountain Pass 成人一日票旺季 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500、Annupuri 單區 ¥7,800；4～12 歲旺季 ¥8,100。線上購票約便宜 5%（首次加 ¥500 IC 卡），一日票含夜間滑雪，以及各區開放到 2027 年 4～5 月。",
   "/zh-tw/guides/attractions/tokyo-joypolis-tickets":
     "台場的 SEGA 室內遊樂園東京JOYPOLIS：入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000（15:00 起傍晚通行證 ¥5,000），玩到第 5 項就回本。21 項設施中 13 項有身高限制，以及與 teamLab Planets 排在同一天的台場行程。",
   "/zh-tw/guides/attractions/shirakawago-winter-light-up":
