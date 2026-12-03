@@ -19,6 +19,7 @@ import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import {
   hanedaLimousineBus,
   jrPassWholeJapan,
@@ -30,6 +31,7 @@ import {
   shinkansenKyotoTokyo,
   tokyoPrivateAirportTransfer,
   tokyoSharedAirportTransfer,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -444,6 +446,13 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — Tokyo Station hotels (6.5%), Tokyo Subway Ticket (5%), luggage delivery (5%). */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...tripPrepItems[2], kind: "飯店", why: "東海道新幹線的終點就在東京站內，住丸之內的飯店，帶著行李從月台走過去就到。" },
+  { ...tripPrepItems[0], kind: "交通券", why: "新幹線車票在出站閘口就結束了。這張票 24、48 或 72 小時內可搭乘東京地鐵與都營地下鐵全線，不含 JR 線。" },
+  { ...tripPrepItems[4], kind: "行李", why: "一兩天後搭機回國時，把行李從東京飯店送到成田或羽田，按件預訂。" },
+];
+
 const stayAreas = [
   withKlookLocale(kyotoToTokyoArrivalStayAreas[0], LOCALE, {
     area: "東京車站／丸之內",
@@ -622,6 +631,9 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button. */}
+        <KlookSameDayCards heading="抵達東京這一端：飯店、地鐵券、行李配送" cards={sameDayCards} locale={LOCALE} />
 
         <KlookTripPrep
           headingLevel={3}

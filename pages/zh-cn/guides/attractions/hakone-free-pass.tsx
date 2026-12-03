@@ -18,9 +18,12 @@ import {
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassSameDayCards,
   hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../../lib/klook-links";
@@ -255,6 +258,15 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — ryokan (6.5%), Romancecar seat (5%), Klook eSIM (20%). */
+const sameDayCards = hakoneFreepassSameDayCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, [
+    { label: "箱根吟游", ctaLabel: "查看箱根吟游 →", kind: "温泉旅馆", why: "位于宫之下，距离周游券可乘坐的箱根登山电车车站步行 3 分钟。每间客房的露台都有专属露天浴池。" },
+    { label: "新宿－箱根汤本 浪漫特快", ctaLabel: "查看浪漫特快座位 →", kind: "列车座位", why: "周游券包含小田急线，但不含浪漫特快的座位。全车对号座，请按日期预订往返。" },
+    { label: "Klook 日本 eSIM", ctaLabel: "在 Klook 查看 eSIM →", kind: "eSIM", why: "电子版周游券是手机上的二维码，空中缆车和海盗船的运行情况，乘坐当天早上用手机查最方便。" },
+  ][i])
+);
+
 const tourPicks = [
   withKlookLocale(hakoneLoopBusTour, LOCALE, {
     title: "箱根大涌谷、芦之湖与箱根神社巴士一日游",
@@ -419,6 +431,11 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button, then the eSIM card. */}
+        <KlookSameDayCards heading="和周游券一起预订：温泉旅馆、浪漫特快座位、eSIM" cards={sameDayCards} locale={LOCALE} />
+
+        <BookingEsimCard />
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="hakone" />

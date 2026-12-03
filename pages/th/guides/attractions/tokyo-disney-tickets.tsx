@@ -16,10 +16,11 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import GygCompare, { GygCompareButton } from "../../../../components/GygCompare";
-import { fujiDayTour, tokyoDisneyTripPrep, tokyoSightseeingBusTour } from "../../../../lib/klook-links";
+import { fujiDayTour, tokyoDisneyTripPrep, tokyoSightseeingBusTour, type KlookSameDayCard } from "../../../../lib/klook-links";
 import { thTokyoDisney } from "../../../../lib/klook-links-th";
 import { withKlookLocale } from "../../../../lib/klook-locale";
 import { gygTokyoDisneyResort, gygTokyoDisneySea } from "../../../../lib/gyg-links";
@@ -330,6 +331,13 @@ const TH_TRIP_PREP_COPY = [
 ];
 const thTripPrep = tokyoDisneyTripPrep.map((item, i) => withKlookLocale(item, "th", TH_TRIP_PREP_COPY[i]));
 
+/** jtk-20261203-04: same-day cards under the Klook Disney button — Maihama hotels (6.5%), Haneda limousine bus (5%), Klook eSIM (20%). */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...thTripPrep[0], kind: "โรงแรม", why: "สถานีที่สองสวนสนุกใช้ร่วมกัน พักที่นี่ก็ไม่ต้องนั่งรถไฟ 15–20 นาทีจากสถานีโตเกียวทั้งก่อนสวนเปิดและหลังพาเหรดกลางคืน" },
+  { ...thTripPrep[2], kind: "รถบัสสนามบิน", why: "หน้าสินค้าของฮาเนดะระบุโตเกียวดิสนีย์รีสอร์ตเป็นหนึ่งในปลายทาง วันที่มาถึงจึงไปถึงรีสอร์ตได้เลยโดยเก็บกระเป๋าไว้ใต้ท้องรถ" },
+  { ...thTripPrep[4], kind: "eSIM", why: "บัตรเข้าสวนเป็น QR Code ในแอปทางการของโตเกียวดิสนีย์รีสอร์ต และฟังก์ชันต่าง ๆ ในสวนก็ใช้ผ่านแอปในวันนั้น" },
+];
+
 const thTours = [
   withKlookLocale(fujiDayTour, "th", {
     title: "ทัวร์ภูเขาไฟฟูจิหนึ่งวันจากโตเกียว",
@@ -459,6 +467,8 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
               <GygCompareButton slug={GYG_SLUG} listing={gygTokyoDisneyResort} />
             </div>
             {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
+            {/* jtk-20261203-04: same-day bookings right under the Klook Disney button. */}
+            <KlookSameDayCards heading="จองพร้อมวันไปดิสนีย์: โรงแรมไมฮามะ รถลีมูซีนบัสจากสนามบิน และ eSIM" cards={sameDayCards} locale="th" />
             <NextBookingBlock region="tokyo" locale="th" />
           </div>
         </div>

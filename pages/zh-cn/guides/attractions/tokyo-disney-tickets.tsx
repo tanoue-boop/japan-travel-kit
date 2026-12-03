@@ -15,10 +15,11 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import NextBookingBlock from "../../../../components/NextBookingBlock";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import GygCompare, { GygCompareButton } from "../../../../components/GygCompare";
-import { fujiDayTour, tokyoDisneyTripPrep, tokyoSightseeingBusTour } from "../../../../lib/klook-links";
+import { fujiDayTour, tokyoDisneyTripPrep, tokyoSightseeingBusTour, type KlookSameDayCard } from "../../../../lib/klook-links";
 import { cnTokyoDisney } from "../../../../lib/klook-links-zh-cn";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { gygTokyoDisneyResort, gygTokyoDisneySea } from "../../../../lib/gyg-links";
@@ -331,6 +332,13 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the Klook Disney button — Maihama hotels (6.5%), Haneda limousine bus (5%), Klook eSIM (20%). */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...tripPrepItems[0], kind: "酒店", why: "两座园区共用的车站。住在这里，开园前和夜间巡游后都不必再从东京站往返 15 到 20 分钟。" },
+  { ...tripPrepItems[2], kind: "机场巴士", why: "羽田的商品页把东京迪士尼度假区列在目的地之中，抵达当天就能带着托运行李直接到度假区。" },
+  { ...tripPrepItems[4], kind: "eSIM", why: "门票是官方 App 里的二维码，当天园内的功能也都在 App 里使用。" },
+];
+
 const tourItems = [
   withKlookLocale(fujiDayTour, LOCALE, {
     title: "东京出发富士山一日游",
@@ -457,6 +465,8 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
               <GygCompareButton slug={GYG_SLUG} listing={gygTokyoDisneyResort} />
             </div>
             {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
+            {/* jtk-20261203-04: same-day bookings right under the Klook Disney button. */}
+            <KlookSameDayCards heading="迪士尼当天一起预订：舞滨酒店、机场利木津巴士、eSIM" cards={sameDayCards} locale="zh-cn" />
             <NextBookingBlock region="tokyo" locale="zh-cn" />
           </div>
         </div>

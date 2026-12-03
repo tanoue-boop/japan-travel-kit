@@ -3,6 +3,8 @@ import Head from "next/head";
 import Link from "next/link";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import { hreflangLinks } from "../../../components/Hreflang";
@@ -10,6 +12,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassSameDayCards,
   hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../lib/klook-links";
@@ -503,6 +506,23 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
           </div>
         </div>
 
+        {/* jtk-20261203-04: same-day cards under the first Klook button — ryokan 6.5%, Romancecar 5%, eSIM 20%. */}
+        <KlookSameDayCards
+          heading="Book the Night, the Seat and the Data With the Pass"
+          cards={hakoneFreepassSameDayCards}
+          footnote={
+            <>
+              Ten Hakone inns with a bath in the room are compared in{" "}
+              <Link href="/guides/attractions/hakone-ryokan-private-onsen" style={linkStyle}>
+                Hakone ryokan with a private onsen
+              </Link>
+              .
+            </>
+          }
+        />
+
+        <BookingEsimCard />
+
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="hakone" />
 
@@ -548,8 +568,8 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
           label="Book on the same trip"
           heading="What else should you book with the Hakone Freepass?"
           headingLevel={3}
-          intro="The pass covers the transport, not the day or the night. If you only have one day and want no timetables, a guided Hakone day tour does the same loop on one booking; if you have two, a room in Hakone uses the second day you have already paid for. Data for the digital ticket books on the same Klook account."
-          items={hakoneFreepassTripPrep}
+          intro="The pass covers the transport, not the day or the night. If you only have one day and want no timetables, a guided Hakone day tour does the same loop on one booking; if you have two, a room in Hakone uses the second day you have already paid for."
+          items={hakoneFreepassTripPrep.filter((item) => !hakoneFreepassSameDayCards.some((c) => c.url === item.url))}
         />
 
         {/* Where to buy */}

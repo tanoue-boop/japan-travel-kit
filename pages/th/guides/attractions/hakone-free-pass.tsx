@@ -18,9 +18,12 @@ import {
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassSameDayCards,
   hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../../lib/klook-links";
@@ -255,6 +258,15 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — ryokan (6.5%), Romancecar seat (5%), Klook eSIM (20%). */
+const sameDayCards = hakoneFreepassSameDayCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, [
+    { label: "เรียวกัง Hakone Ginyu", ctaLabel: "ดู Hakone Ginyu →", kind: "เรียวกัง", why: "ย่านมิยาโนชิตะ เดิน 3 นาทีจากสถานีรถไฟ Hakone Tozan ที่ใช้ฟรีพาสขึ้นได้ ทุกห้องมีบ่อออนเซ็นกลางแจ้งส่วนตัวที่ระเบียง" },
+    { label: "Romancecar ชินจูกุ–ฮาโกเนะยุโมโตะ", ctaLabel: "ดูที่นั่ง Romancecar →", kind: "ที่นั่งรถไฟ", why: "ฟรีพาสครอบคลุมสาย Odakyu แต่ไม่รวมที่นั่ง Romancecar ทุกที่นั่งเป็นแบบจอง จึงควรจองทั้งขาไปและขากลับตามวันเดินทาง" },
+    { label: "Klook eSIM ญี่ปุ่น", ctaLabel: "ดู eSIM บน Klook →", kind: "eSIM", why: "ฟรีพาสแบบดิจิทัลเป็น QR Code บนมือถือ และสถานะกระเช้ากับเรือดูได้ง่ายที่สุดจากมือถือในเช้าวันที่ขึ้น" },
+  ][i])
+);
+
 const tourPicks = [
   withKlookLocale(hakoneLoopBusTour, LOCALE, {
     title: "ทัวร์รถบัสโอวาคุดานิ ทะเลสาบอาชิ และศาลเจ้าฮาโกเน่",
@@ -411,6 +423,11 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button, then the eSIM card. */}
+        <KlookSameDayCards heading="จองพร้อมฟรีพาส: เรียวกัง ที่นั่ง Romancecar และ eSIM" cards={sameDayCards} locale={LOCALE} />
+
+        <BookingEsimCard />
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="hakone" />

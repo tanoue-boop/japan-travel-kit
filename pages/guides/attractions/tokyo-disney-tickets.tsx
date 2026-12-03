@@ -7,7 +7,8 @@ import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import NextBookingBlock from "../../../components/NextBookingBlock";
-import { fujiDayTour, tokyoDisneyTripPrep, tokyoSightseeingBusTour } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { fujiDayTour, tokyoDisneySameDayCards, tokyoDisneyTripPrep, tokyoSightseeingBusTour } from "../../../lib/klook-links";
 import GygCompare, { GygCompareButton } from "../../../components/GygCompare";
 import { gygTokyoDisneyResort, gygTokyoDisneySea } from "../../../lib/gyg-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
@@ -562,6 +563,18 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
               <GygCompareButton slug="tokyo-disney-tickets" listing={gygTokyoDisneyResort} />
             </div>
             {/* A34 (27 Nov 2026): the next booking of the same trip (high-EPC guides) — lib/next-booking.ts. */}
+            {/* jtk-20261203-04: same-day cards under the Klook Disney button — Maihama hotels 6.5%,
+                Haneda limousine bus 5%, Klook eSIM 20%. The list below drops those three. */}
+            <KlookSameDayCards
+              heading="Book the Park Day Around the Ticket: Hotel, Airport Bus, eSIM"
+              cards={tokyoDisneySameDayCards}
+              footnote={
+                <>
+                  Disney Hotels, Official Hotels and when each opens for booking are compared in{" "}
+                  <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link>.
+                </>
+              }
+            />
             <NextBookingBlock region="tokyo" />
           </div>
         </div>
@@ -572,7 +585,7 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           label="Book on the same trip"
           heading="Should You Stay Near Tokyo Disney Resort?"
           intro="If your date is a weekend or an anniversary date, yes — the resort is 15 to 20 minutes out of Tokyo Station on the JR Keiyo Line, which is a commute to make before the gates open and again after the night parade. Staying at Maihama or one stop out buys back both ends of the day, and the airport bus can drop you at the resort with your luggage."
-          items={tokyoDisneyTripPrep}
+          items={tokyoDisneyTripPrep.filter((item) => !tokyoDisneySameDayCards.some((c) => c.url === item.url))}
           headingLevel={3}
         />
 

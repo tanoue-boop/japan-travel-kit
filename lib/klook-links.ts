@@ -13388,3 +13388,76 @@ export const yufuinNoMoriSameDayPrep: KlookTripPrepItem[] = [
     why: "Seats open online at 10:00 JST one month ahead and the pickup numbers arrive by email, so data from landing matters.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Same-day cards for three 2% landing pages (task-jtk-20261203-04): hakone-free-pass,
+// tokyo-disney-tickets and kyoto-to-tokyo-shinkansen. Each block sits directly under the
+// page's first Klook button and carries the 6.5%, 5% and 20% bands next to the 2% ticket.
+// Every URL is an existing one, re-confirmed in the www.klook.com search index on
+// 3 Dec 2026 (Hakone Ginyu 915438, the Shinjuku → Hakone-Yumoto rail page, Maihama hotels
+// p50231652, Haneda limousine bus 150434, Tokyo Station hotels p50006601, Tokyo Subway
+// Ticket 1552, Tokyo hotel ⇔ airport luggage 27664, eSIM 109393). No ad id: the spare list
+// is empty, so the links fall back to the page id. No price.
+// ---------------------------------------------------------------------------
+
+/** hakone-free-pass: a ryokan from hakone-ryokan-private-onsen (6.5%), the Romancecar seat (5%), eSIM (20%). */
+export const hakoneFreepassSameDayCards: KlookSameDayCard[] = [
+  {
+    label: hakoneGinyu.title,
+    kind: "Ryokan",
+    ctaLabel: "Check Hakone Ginyu →",
+    url: hakoneGinyu.url,
+    why: "Miyanoshita, 3 minutes on foot from the Hakone Tozan Train station the pass covers. Every room has a private open-air bath on its terrace.",
+  },
+  {
+    label: romancecarShinjukuHakoneYumoto.title,
+    kind: "Train seat",
+    ctaLabel: "Check Romancecar seats →",
+    url: romancecarShinjukuHakoneYumoto.url,
+    why: "The Freepass covers the Odakyu Line but not the Romancecar seat. All seats are reserved, so book both directions with your dates.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "The digital Freepass is a QR code on your phone, and the ropeway and cruise status is easiest to check on the morning you ride.",
+  },
+];
+
+/** tokyo-disney-tickets: Maihama hotels (6.5%), the Haneda limousine bus to the resort (5%), eSIM (20%). */
+export const tokyoDisneySameDayCards: KlookSameDayCard[] = [
+  {
+    ...tripPrepProducts.hotelMaihama,
+    kind: "Hotel",
+    why: "The station both parks share. A room here replaces the 15 to 20 minutes from Tokyo Station before the gates open and again after the night parade.",
+  },
+  {
+    ...tripPrepProducts.hanedaLimousine,
+    kind: "Airport bus",
+    why: "The Haneda listing names Tokyo Disney Resort among its destinations, so arrival day ends at the resort with the cases in the hold.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "Your passport is a QR code in the official Tokyo Disney Resort app, and the app is where in-park features are used on the day.",
+  },
+];
+
+/** kyoto-to-tokyo-shinkansen: Tokyo Station hotels from where-to-stay-in-tokyo (6.5%), Tokyo Subway Ticket (5%), luggage delivery (5%). */
+export const kyotoToTokyoSameDayCards: KlookSameDayCard[] = [
+  {
+    ...tripPrepProducts.hotelTokyoStation,
+    url: kyotoToTokyoArrivalStayAreas[0].url,
+    kind: "Hotel",
+    why: "The Tokaido Shinkansen terminates inside Tokyo Station, so a Marunouchi room is a short walk from the platform with the cases.",
+  },
+  {
+    ...tripPrepProducts.subway,
+    kind: "Pass",
+    why: "The shinkansen ticket ends at the gate. This covers every Tokyo Metro and Toei Subway line for 24, 48 or 72 hours; JR lines are not included.",
+  },
+  {
+    ...luggageDeliveryCards.kyotoToTokyo,
+    kind: "Luggage",
+    why: "For the flight home a day or two later: the case goes from the Tokyo hotel to Narita or Haneda, booked per bag.",
+  },
+];

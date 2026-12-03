@@ -9,11 +9,13 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import {
   hanedaLimousineBus,
   jrPassWholeJapan,
   klookEsim,
   kyotoToTokyoArrivalStayAreas,
+  kyotoToTokyoSameDayCards,
   kyotoToTokyoTripPrep,
   luggageDeliveryCards,
   naritaLimousineBus,
@@ -738,12 +740,27 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
           </div>
         </div>
 
+        {/* jtk-20261203-04: same-day cards under the first Klook button — Tokyo Station hotel 6.5%,
+            Tokyo Subway Ticket 5%, luggage delivery 5%. The list below drops those three. */}
+        <KlookSameDayCards
+          heading="Book the Tokyo End: Hotel, Subway Ticket, Luggage"
+          cards={kyotoToTokyoSameDayCards}
+          footnote={
+            <>
+              Which Tokyo area suits the days after the train is compared in{" "}
+              <Link href="/guides/attractions/where-to-stay-in-tokyo">where to stay in Tokyo</Link>.
+            </>
+          }
+        />
+
         <KlookTripPrep
           headingLevel={3}
           label="Book with the train"
-          heading="Book the Same Day: Subway Ticket, Tokyo Evening Tour, Hotel, eSIM"
-          intro="The train ends inside Tokyo Station. A subway ticket for the days after, a first-evening tour, a room near the platform, data for the journey and a bag service for the airport day are the bookings the shinkansen ticket does not cover."
-          items={[...kyotoToTokyoTripPrep, luggageDeliveryCards.kyotoToTokyo]}
+          heading="Also for Arrival Day: Tokyo Evening Tour and eSIM"
+          intro="A Nozomi from Kyoto reaches Tokyo in about two hours, which leaves the evening open. A first-night tour and data for the journey are the other bookings the shinkansen ticket does not cover."
+          items={[...kyotoToTokyoTripPrep, luggageDeliveryCards.kyotoToTokyo].filter(
+            (item) => !kyotoToTokyoSameDayCards.some((c) => c.url === item.url)
+          )}
         />
 
         <BookingEsimCard />

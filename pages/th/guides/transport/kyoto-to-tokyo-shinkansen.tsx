@@ -19,6 +19,7 @@ import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import {
   hanedaLimousineBus,
   jrPassWholeJapan,
@@ -30,6 +31,7 @@ import {
   shinkansenKyotoTokyo,
   tokyoPrivateAirportTransfer,
   tokyoSharedAirportTransfer,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -444,6 +446,13 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — Tokyo Station hotels (6.5%), Tokyo Subway Ticket (5%), luggage delivery (5%). */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...tripPrepItems[2], kind: "โรงแรม", why: "ชินคันเซ็นสายโทไกโดสิ้นสุดภายในสถานีโตเกียว ห้องพักย่านมารุโนะอุจิจึงเดินจากชานชาลาพร้อมกระเป๋าได้ไม่ไกล" },
+  { ...tripPrepItems[0], kind: "บัตรโดยสาร", why: "ตั๋วชินคันเซ็นสิ้นสุดที่ประตูตรวจตั๋ว ตั๋วนี้ใช้ได้ทุกสายของ Tokyo Metro และ Toei Subway 24, 48 หรือ 72 ชั่วโมง ไม่รวมสาย JR" },
+  { ...tripPrepItems[4], kind: "กระเป๋า", why: "สำหรับวันบินกลับในอีกหนึ่งถึงสองวัน ส่งกระเป๋าจากโรงแรมในโตเกียวไปนาริตะหรือฮาเนดะ จองเป็นรายใบ" },
+];
+
 const stayAreas = [
   withKlookLocale(kyotoToTokyoArrivalStayAreas[0], LOCALE, {
     area: "สถานีโตเกียว / มารุโนะอุจิ",
@@ -613,6 +622,9 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button. */}
+        <KlookSameDayCards heading="จองฝั่งโตเกียว: โรงแรม ตั๋วรถไฟใต้ดิน และบริการส่งกระเป๋า" cards={sameDayCards} locale={LOCALE} />
 
         <KlookTripPrep
           headingLevel={3}

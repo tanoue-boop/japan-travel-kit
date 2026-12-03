@@ -19,6 +19,7 @@ import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import {
   hanedaLimousineBus,
   jrPassWholeJapan,
@@ -30,6 +31,7 @@ import {
   shinkansenKyotoTokyo,
   tokyoPrivateAirportTransfer,
   tokyoSharedAirportTransfer,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -444,6 +446,13 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — Tokyo Station hotels (6.5%), Tokyo Subway Ticket (5%), luggage delivery (5%). */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...tripPrepItems[2], kind: "호텔", why: "도카이도 신칸센은 도쿄역 안에서 끝나므로, 마루노우치 호텔이면 짐을 든 채 승강장에서 걸어갈 수 있습니다." },
+  { ...tripPrepItems[0], kind: "패스", why: "신칸센 티켓은 개찰구에서 끝납니다. 도쿄메트로와 도에이 지하철 전 노선을 24·48·72시간 탈 수 있으며, JR선은 포함되지 않습니다." },
+  { ...tripPrepItems[4], kind: "수하물", why: "하루이틀 뒤 귀국하는 날, 도쿄 호텔에서 나리타나 하네다로 짐을 보냅니다. 짐 1개 단위로 예약합니다." },
+];
+
 const stayAreas = [
   withKlookLocale(kyotoToTokyoArrivalStayAreas[0], LOCALE, {
     area: "도쿄역·마루노우치",
@@ -624,6 +633,9 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button. */}
+        <KlookSameDayCards heading="도쿄 도착 쪽 예약: 호텔·지하철 티켓·수하물 배송" cards={sameDayCards} locale={LOCALE} />
 
         <KlookTripPrep
           headingLevel={3}

@@ -19,6 +19,7 @@ import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import {
   hanedaLimousineBus,
   jrPassWholeJapan,
@@ -30,6 +31,7 @@ import {
   shinkansenKyotoTokyo,
   tokyoPrivateAirportTransfer,
   tokyoSharedAirportTransfer,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -444,6 +446,13 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — Tokyo Station hotels (6.5%), Tokyo Subway Ticket (5%), luggage delivery (5%). */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...tripPrepItems[2], kind: "酒店", why: "东海道新干线的终点就在东京站内，住丸之内的酒店，带着行李从站台走过去就到。" },
+  { ...tripPrepItems[0], kind: "交通券", why: "新干线车票在出站闸机就结束了。这张票 24、48 或 72 小时内可乘坐东京地铁和都营地铁全线，不含 JR 线。" },
+  { ...tripPrepItems[4], kind: "行李", why: "一两天后乘飞机回国时，把行李从东京酒店送到成田或羽田，按件预订。" },
+];
+
 const stayAreas = [
   withKlookLocale(kyotoToTokyoArrivalStayAreas[0], LOCALE, {
     area: "东京站、丸之内",
@@ -622,6 +631,9 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button. */}
+        <KlookSameDayCards heading="抵达东京这一端：酒店、地铁券、行李配送" cards={sameDayCards} locale={LOCALE} />
 
         <KlookTripPrep
           headingLevel={3}

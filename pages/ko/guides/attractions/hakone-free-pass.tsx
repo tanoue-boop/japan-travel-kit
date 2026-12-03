@@ -18,9 +18,12 @@ import {
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassSameDayCards,
   hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../../lib/klook-links";
@@ -254,6 +257,15 @@ const tripPrepItems = [
   }),
 ];
 
+/** jtk-20261203-04: same-day cards under the first Klook button — ryokan (6.5%), Romancecar seat (5%), Klook eSIM (20%). */
+const sameDayCards = hakoneFreepassSameDayCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, [
+    { label: "하코네 긴유", ctaLabel: "하코네 긴유 보기 →", kind: "료칸", why: "미야노시타역에서 걸어서 3분으로, 프리패스로 타는 하코네 등산전차 역입니다. 모든 객실 테라스에 전용 노천탕이 있습니다." },
+    { label: "신주쿠–하코네유모토 로망스카", ctaLabel: "로망스카 좌석 보기 →", kind: "열차 좌석", why: "프리패스에는 오다큐선이 포함되지만 로망스카 좌석은 포함되지 않습니다. 전석 지정석이므로 날짜에 맞춰 왕복으로 예약하세요." },
+    { label: "클룩 일본 eSIM", ctaLabel: "클룩 eSIM 보기 →", kind: "eSIM", why: "디지털 프리패스는 휴대폰에 표시하는 QR 코드이고, 로프웨이와 유람선 운행 상황은 타는 날 아침에 휴대폰으로 확인하는 것이 가장 쉽습니다." },
+  ][i])
+);
+
 const tourPicks = [
   withKlookLocale(hakoneLoopBusTour, LOCALE, {
     title: "하코네 오와쿠다니·아시노코·하코네 신사 버스 투어",
@@ -428,6 +440,11 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
             </div>
           </div>
         </div>
+
+        {/* jtk-20261203-04: same-day cards under the first Klook button, then the eSIM card. */}
+        <KlookSameDayCards heading="프리패스와 함께 예약할 것: 료칸·로망스카 좌석·eSIM" cards={sameDayCards} locale={LOCALE} />
+
+        <BookingEsimCard />
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="hakone" />
