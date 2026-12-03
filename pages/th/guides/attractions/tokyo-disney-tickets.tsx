@@ -869,7 +869,7 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "รถบัสลีมูซีนสนามบินโตเกียว (2026): ค่าโดยสาร เวลา และป้าย นาริตะ & ฮาเนดะ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "ตั๋วซานริโอพูโรแลนด์ (2026): ราคา ราคาผันแปร และวิธีจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "ตั๋วฟูจิคิว ไฮแลนด์ (2026): ราคา Free Pass, Q Pack และวิธีเดินทาง (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo (2026): ราคาและวิธีจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets 2026 ราคา เวลา" },
             { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },

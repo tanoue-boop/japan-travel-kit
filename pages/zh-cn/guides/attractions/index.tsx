@@ -49,7 +49,7 @@ const windowRows: WindowRow[] = [
   { name: "日本环球影城（Studio Pass、快速通关）", city: "大阪", opens: "入园日约 2 个月前", onTheDay: "只能网上购买，可能售罄——售票亭自 2025 年 5 月 6 日起停售", href: "/zh-cn/guides/attractions/usj-tickets-express-pass", guide: "环球影城快速通关", source: "https://www.usj.co.jp/company/company_e/news/2025/0425/" },
   { name: "teamLab 无界", city: "东京（麻布台之丘）", opens: "入场日期前两个月的月初（1 日前后）", onTheDay: "不建议依赖当天购票——官方常见问题页面提醒，门票可能售罄", href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", guide: "teamLab 无界门票", source: "https://www.teamlab.art/faq/tokyo/" },
   { name: "SHIBUYA SKY", city: "东京（涩谷）", opens: "入场日 2 周前的 0:00（日本时间）", onTheDay: "有——售票柜台与网上都可购买", href: "/zh-cn/guides/attractions/shibuya-sky-tickets", guide: "SHIBUYA SKY 门票", source: "https://www.shibuya-scramble-square.com/sky/ticket/" },
-  { name: "华纳兄弟东京影城（哈利·波特）", city: "东京（练马区）", opens: "官网提前销售；官方建议预约，日期与时段可能售罄", onTheDay: "有——未售罄时可在现场售票处购买", href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", guide: "Warner Bros. Studio Tour（英文）", source: "https://www.wbstudiotour.jp/en/tickets/" },
+  { name: "华纳兄弟东京影城（哈利·波特）", city: "东京（练马区）", opens: "官网提前销售；官方建议预约，日期与时段可能售罄", onTheDay: "有——未售罄时可在现场售票处购买", href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", guide: "东京哈利波特影城门票", source: "https://www.wbstudiotour.jp/en/tickets/" },
 ];
 
 // The hub is the entry point for the ten-page 简体中文 edition, so it lists exactly
@@ -92,6 +92,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/tokyo-disney-tickets",
       "/zh-cn/guides/attractions/usj-tickets-express-pass",
       "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
+      "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
     ],
   },
   {
@@ -151,6 +152,8 @@ const BLURBS: Record<string, string> = {
     "大阪城天守阁门票：成人 ¥1,200、大学生与高中生 ¥600、初中生及以下免费，9:00–18:00 开放，最后入场 17:30。城内西之丸庭园、大阪城御座船等 5 项收费设施合计 ¥5,200，持大阪周游卡全部免费。",
   "/zh-cn/guides/attractions/kenrokuen-garden-tickets":
     "兼六园门票：成人（18 岁以上）¥320、6～17 岁 ¥100，团体 ¥250／¥80，65 岁以上出示证件免费。10 月 16 日至 2 月底 8:00–17:00（最晚入场时间 16:30），3 月 1 日至 10 月 15 日 7:00–18:00；11 月至 2 月 6:00–7:45 可从莲池门口和随身坂口免费入园，樱花季、百万石祭、8 月 14～16 日、11 月 3 日以及 12 月 31 日至 1 月 3 日免费开放。",
+  "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
+    "东京哈利波特影城（华纳兄弟东京影城）：成人 ¥6,600–¥7,300、青少年 ¥5,500–¥6,000、儿童 ¥4,000–¥4,400，价格随日期变化，须指定日期和入场时段、不可退款。官网与 Klook 比较、导览与下午茶套票、售罄情况，以及从新宿乘都营大江户线 20 分钟到丰岛园站。",
   "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
     "台场的世嘉室内主题乐园东京JOYPOLIS：入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000（15:00 起傍晚通票 ¥5,000），玩到第 5 项就回本。21 项设施中 13 项有身高限制，以及与 teamLab Planets 排在同一天的台场行程。",
   "/zh-cn/guides/attractions/shirakawago-winter-light-up":

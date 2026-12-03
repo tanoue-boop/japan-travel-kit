@@ -748,7 +748,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             <Link href="/zh-cn/guides/attractions/tokyo-disney-tickets" style={linkStyle}>东京迪士尼门票攻略</Link>{" "}
             说明怎么买以及两座园区怎么选。如果你是哈利·波特迷，<strong>华纳兄弟哈利·波特影城东京</strong>
             是位于练马区的哈利·波特影城，指定时段、不可重复入场，要预留大约四小时——详情见我们的{" "}
-            <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets" style={linkStyle}>影城攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets" style={linkStyle}>东京哈利波特影城门票攻略</Link>。
           </p>
         </section>
 

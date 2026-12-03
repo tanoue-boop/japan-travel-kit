@@ -602,7 +602,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking（英文）" },
             { href: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 长居植物园门票 ¥1,800：冬季开放时间" },
             { href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", title: "东京晴空塔门票（2026）：票价、350 米与 450 米怎么选" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "Warner Bros. Studio Tour Tokyo Tickets (2026): Prices & How to Book（英文）" },
+            { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利波特影城门票 2026：价格、套票与购票方式" },
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab 无界 门票（2026）：票价、时段预约与购票渠道" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "涩谷 SKY 门票（2026）：票价、最佳时段与预约方式" },
             { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards Explained（英文）" },

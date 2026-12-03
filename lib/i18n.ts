@@ -937,6 +937,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม",
     thLabel: "JR Tokyo Wide Pass",
   },
+  // Added 2026-12-03 (task jtk-20261203-TR01): Warner Bros. Studio Tour Tokyo (English page 303
+  // impressions in 28 days, Klook ad 1528144 11 clicks in 30 days). Titles lead with the name each
+  // market's results use: 도쿄 해리포터 스튜디오 (trvlogue.com/ko, kr.trip.com, view.nate.com),
+  // 東京哈利波特影城 (supertaste.tvbs.com.tw, bring-you.info, trvlogue.com/zh-Hant, gltjp.com/zh-hant),
+  // 东京哈利波特影城 (gltjp.com/zh-hans, ctrip) and, for Thai, the Latin "Warner Bros. Studio Tour
+  // Tokyo" (gotokyo.org/th) with แฮร์รี่ พอตเตอร์ โตเกียว after it.
+  {
+    en: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
+    zhTw: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
+    zhTitle: "東京哈利波特影城門票 2026：價格、套票與購票方式",
+    zhLabel: "東京哈利波特影城門票",
+    zhCn: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
+    zhCnTitle: "东京哈利波特影城门票 2026：价格、套票与购票方式",
+    zhCnLabel: "东京哈利波特影城门票",
+    ko: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
+    koTitle: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지",
+    koLabel: "도쿄 해리포터 스튜디오 티켓",
+    th: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
+    thTitle: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว",
+    thLabel: "ตั๋ว Warner Bros. Studio Tour Tokyo",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

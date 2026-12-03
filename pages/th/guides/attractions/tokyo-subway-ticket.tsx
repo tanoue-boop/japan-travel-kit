@@ -693,7 +693,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>สิ่งที่ใช้ไม่ได้</span>
           <h2 className={styles.sectionTitle}>Tokyo Subway Ticket ใช้กับรถไฟ JR ได้ไหม?</h2>
           <p className={styles.bodyText}>
-            ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ดังนั้น JR รวมถึงสาย Yamanote และรถไฟเอกชนต้องจ่ายแยก ในโตเกียวข้อนี้มีผลมาก สาย Yamanote ที่เชื่อมชิบุยะ ชินจูกุ ชินางาวะ โตเกียว และอุเอโนะเป็นของ JR สายชูโอและสายโซบุก็เป็นของ JR สาย Seibu Ikebukuro ก็เป็นรถไฟเอกชน ซึ่งสำคัญถ้าคุณมี<Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">ตั๋ว Harry Potter Studio Tour Tokyo (ภาษาอังกฤษ)</Link> เพราะรถไฟ Seibu จากอิเคบุคุโระไปโทชิมะเอ็นใช้พาสไม่ได้ แต่สายโอเอโดะของ Toei จากชินจูกุไปสถานีเดียวกันใช้ได้ โทโยสุก็เช่นกัน พาสใช้ไปสถานีโทโยสุบนสายยูราคุโจได้ ซึ่งเดินไป teamLab Planets 10 นาที แต่ใช้กับยูริคาโมเมะไปชินโทโยสุไม่ได้ ดูทางเดินและราคาตามวันได้ที่<Link href="/th/guides/attractions/teamlab-planets-tickets">ตั๋ว teamLab Planets</Link>
+            ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ดังนั้น JR รวมถึงสาย Yamanote และรถไฟเอกชนต้องจ่ายแยก ในโตเกียวข้อนี้มีผลมาก สาย Yamanote ที่เชื่อมชิบุยะ ชินจูกุ ชินางาวะ โตเกียว และอุเอโนะเป็นของ JR สายชูโอและสายโซบุก็เป็นของ JR สาย Seibu Ikebukuro ก็เป็นรถไฟเอกชน ซึ่งสำคัญถ้าคุณมี<Link href="/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets">ตั๋ว Warner Bros. Studio Tour Tokyo</Link> เพราะรถไฟ Seibu จากอิเคบุคุโระไปโทชิมะเอ็นใช้พาสไม่ได้ แต่สายโอเอโดะของ Toei จากชินจูกุไปสถานีเดียวกันใช้ได้ โทโยสุก็เช่นกัน พาสใช้ไปสถานีโทโยสุบนสายยูราคุโจได้ ซึ่งเดินไป teamLab Planets 10 นาที แต่ใช้กับยูริคาโมเมะไปชินโทโยสุไม่ได้ ดูทางเดินและราคาตามวันได้ที่<Link href="/th/guides/attractions/teamlab-planets-tickets">ตั๋ว teamLab Planets</Link>
           </p>
           <p className={styles.bodyText}>
             ถ้านั่งแค่ JR ให้แตะ Suica หรือ PASMO และจ่ายค่าโดยสารเที่ยวเดียว ส่วนจะเลือกบัตรไหนดูได้ที่<Link href="/guides/transport/ic-cards-japan">เปรียบเทียบ Suica กับ PASMO (ภาษาอังกฤษ)</Link> สถานี JR หลายแห่งมีสถานีรถไฟใต้ดินอยู่ใกล้ ๆ จึงควรเช็กเส้นทางรถไฟใต้ดินในแอปแผนที่ก่อนจ่ายค่า JR ถ้าแผนการเดินทางของคุณใช้สาย Yamanote มากกว่ารถไฟใต้ดิน <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> อธิบายว่า JR, Tokyo Metro และ Toei แบ่งพื้นที่ในเมืองกันอย่างไร
@@ -786,7 +786,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450" },
             { href: "/guides/transport/ic-cards-japan", title: "บัตร IC ญี่ปุ่น 2026: Suica, PASMO และวิธีใช้ (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo (2026): ราคาและวิธีจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหนดี (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
           ]}

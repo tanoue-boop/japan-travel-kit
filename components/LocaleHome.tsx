@@ -160,6 +160,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/tokyo-disney-tickets",
           "/zh-tw/guides/attractions/usj-tickets-express-pass",
           "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
+          "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
       {
@@ -247,6 +248,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "每張票都指定日期、門口完全不賣票。怎麼買，以及樂園與海洋怎麼選。",
       "/zh-tw/guides/attractions/usj-tickets-express-pass":
         "一律線上購票，超級任天堂世界需要指定入場時段。快速通關 4／7／8 怎麼挑。",
+      "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
+        "成人 ¥6,600–¥7,300、兒童 ¥4,000–¥4,400，依日期浮動，須指定日期與入場時段。官網與 Klook 比較、導覽與交通套票、售罄情況，以及從新宿搭都營大江戶線 20 分鐘到豐島園站。",
       "/zh-tw/guides/attractions/tokyo-joypolis-tickets":
         "入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000，玩到第 5 項就回本。21 項設施中 13 項有身高限制。",
       "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo":
@@ -358,6 +361,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/tokyo-disney-tickets",
           "/zh-cn/guides/attractions/usj-tickets-express-pass",
           "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
+          "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
       {
@@ -445,6 +449,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "门票均需指定入园日期，园区入口不设现场售票。怎么买，以及迪士尼乐园与迪士尼海洋怎么选。",
       "/zh-cn/guides/attractions/usj-tickets-express-pass":
         "一律在线购票，超级任天堂世界需要指定入园时间。快速通行证 4／7／8 怎么挑。",
+      "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
+        "成人 ¥6,600–¥7,300、儿童 ¥4,000–¥4,400，价格随日期变化，须指定日期和入场时段。官网与 Klook 比较、导览与交通套票、售罄情况，以及从新宿乘都营大江户线 20 分钟到丰岛园站。",
       "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
         "入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000，玩到第 5 项就回本。21 项设施中 13 项有身高限制。",
       "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo":
@@ -566,6 +572,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-disney-tickets",
           "/ko/guides/attractions/usj-tickets-express-pass",
           "/ko/guides/attractions/tokyo-joypolis-tickets",
+          "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
       {
@@ -660,6 +667,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "디즈니랜드·디즈니씨 입장권 가격과 예약 방법. 날짜 지정, 현장 판매 없음, 2개월 전 예약 시작.",
       "/ko/guides/attractions/usj-tickets-express-pass":
         "입장권은 온라인으로만 판매하며, 슈퍼 닌텐도 월드는 입장 시간이 지정됩니다.익스프레스 패스 4·7·8 선택법.",
+      "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
+        "성인 ¥6,600~¥7,300, 어린이 ¥4,000~¥4,400이며 날짜에 따라 달라지고, 날짜와 입장 시간을 지정합니다. 공식과 클룩 비교, 가이드와 교통 패키지, 매진 정보, 신주쿠에서 도에이 오에도선으로 20분.",
       "/ko/guides/attractions/tokyo-joypolis-tickets":
         "입장권 ¥1,700, 전 어트랙션 패스포트 ¥6,000으로 5번째 어트랙션부터 이득. 21개 중 13개에 키 제한이 있습니다.",
       "/ko/guides/attractions/hakone-free-pass":
@@ -746,6 +755,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/tokyo-disney-tickets",
           "/th/guides/attractions/usj-tickets-express-pass",
           "/th/guides/attractions/tokyo-joypolis-tickets",
+          "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
       {
@@ -838,6 +848,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "บัตรทุกใบระบุวัน และไม่มีขายที่ประตู วิธีซื้อ และเลือกระหว่างแลนด์กับซี",
       "/th/guides/attractions/usj-tickets-express-pass":
         "ขายออนไลน์ทั้งหมด Super Nintendo World ต้องระบุเวลาเข้า และเลือก Express Pass 4／7／8",
+      "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets":
+        "ผู้ใหญ่ ¥6,600–¥7,300 เด็ก ¥4,000–¥4,400 ราคาขึ้นอยู่กับวัน ต้องระบุวันและเวลาเข้าชม เทียบเว็บไซต์ทางการกับ Klook แพ็กเกจรวมการเดินทาง ช่วงที่ตั๋วขายหมด และนั่งรถไฟใต้ดินโทเอสายโอเอโดะจากชินจูกุ 20 นาที",
       "/th/guides/attractions/tokyo-joypolis-tickets":
         "ค่าเข้า ¥1,700 และ Passport เล่นไม่จำกัด ¥6,000 คุ้มตั้งแต่เครื่องที่ 5 และ 13 จาก 21 เครื่องเล่นมีเกณฑ์ส่วนสูง",
       "/th/guides/attractions/hakone-free-pass":

@@ -856,7 +856,7 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士（2026）：成田与羽田的票价、时间与停靠站（英文）" },
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票（2026）：票价、浮动定价与预订方式（英文）" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急乐园门票（2026）：一日券票价、Q Pack 与交通方式（英文）" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京华纳兄弟哈利·波特影城门票（2026）：票价与预订方式（英文）" },
+            { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利波特影城门票 2026：价格、套票与购票方式" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票（2026）：票价、时间与预约方式" },
             { href: "/guides/transport/tokyo-transportation", title: "东京交通全攻略（2026）：电车、地铁与 IC 卡（英文）" },

@@ -378,6 +378,16 @@ const SEARCH_TERMS = {
     ko: "도쿄 와이드 패스",
     th: "Tokyo Wide Pass",
   },
+  // Added 2026-12-03 (TR01): the studio tour as Korean (trvlogue.com/ko, kr.trip.com, view.nate.com),
+  // Taiwan (supertaste.tvbs.com.tw, bring-you.info, trvlogue.com/zh-Hant, gltjp.com/zh-hant) and
+  // Simplified (gltjp.com/zh-hans, ctrip) results write it. Thai results (gotokyo.org/th) keep the
+  // Latin name, which leads the Thai title, with แฮร์รี่ พอตเตอร์ โตเกียว after it.
+  "/guides/attractions/warner-bros-studio-tour-tokyo-tickets": {
+    "zh-tw": "東京哈利波特影城",
+    "zh-cn": "东京哈利波特影城",
+    ko: "도쿄 해리포터 스튜디오",
+    th: "Warner Bros. Studio Tour Tokyo",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

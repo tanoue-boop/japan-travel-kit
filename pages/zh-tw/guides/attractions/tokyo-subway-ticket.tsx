@@ -736,7 +736,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>東京地鐵券可以搭 JR 嗎？</h2>
           <p className={styles.bodyText}>
             不行。只能搭東京地下鐵與都營地下鐵，所以包括山手線在內的 JR 與私鐵都要另外付費。在東京這個差別很大：連接澀谷、新宿、品川、東京、上野的山手線是 JR，中央線與總武線也是 JR。西武池袋線同樣是私鐵，如果您持有
-            <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">哈利波特影城東京門票（英文）</Link>
+            <Link href="/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets">東京哈利波特影城門票</Link>
             要特別注意：從池袋到豐島園的西武線不能搭，但從新宿到同一站的都營大江戶線可以搭。豐洲也一樣：周遊卡可搭到有樂町線豐洲站，從那裡步行 10 分鐘到 teamLab Planets，但不能搭前往新豐洲的百合海鷗號；步行路線與各日期票價請看
             <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 門票</Link>。
           </p>
@@ -843,7 +843,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },
             { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 使用方式（英文）" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京華納兄弟哈利波特影城門票（2026）：價格與購票方式（英文）" },
+            { href: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京哈利波特影城門票 2026：價格、套票與購票方式" },
             { href: "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日遊（東京出發．2026）：行程怎麼選、五合目看什麼" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },
           ]}

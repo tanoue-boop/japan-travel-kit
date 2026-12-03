@@ -735,7 +735,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>东京地铁通票可以乘坐 JR 吗？</h2>
           <p className={styles.bodyText}>
             不能。只能乘坐东京Metro 与都营地铁，所以包括山手线在内的 JR 与私铁都要另外付费。在东京这一点影响很大：连接涩谷、新宿、品川、东京、上野的山手线是 JR，中央线与总武线也是 JR。西武池袋线同样是私铁，如果你持有
-            <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">哈利·波特影城东京门票（英文）</Link>
+            <Link href="/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets">东京哈利波特影城门票</Link>
             要特别注意：从池袋到丰岛园的西武线不能乘坐，但从新宿到同一站的都营大江户线可以乘坐。丰洲也一样：通票可乘到有乐町线丰洲站，从那里步行 10 分钟到 teamLab Planets，但不能乘坐前往新丰洲的百合海鸥线；步行路线与各日期票价请看
             <Link href="/zh-cn/guides/attractions/teamlab-planets-tickets">teamLab Planets 门票</Link>。
           </p>
@@ -842,7 +842,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡（英文）" },
             { href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", title: "东京晴空塔门票（2026）：票价、350 米与 450 米观景台怎么选" },
             { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 使用方法（英文）" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京华纳兄弟哈利·波特影城门票（2026）：价格与购票方法（英文）" },
+            { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利波特影城门票 2026：价格、套票与购票方式" },
             { href: "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日游（东京出发·2026）：行程怎么选、五合目看什么" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "涩谷SKY门票 2026：价格、预约时间、日落时段" },
           ]}

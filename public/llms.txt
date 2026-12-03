@@ -473,6 +473,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/osaka-metro-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
 - [東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-subway-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 - [JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/tokyo-wide-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/tokyo-wide-pass
+- [東京哈利波特影城門票 2026：價格、套票與購票方式](https://www.japan-travel-kit.com/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 - [日本景點門票攻略（2026）：官方票價、預約方式與一日遊](https://www.japan-travel-kit.com/zh-tw/guides/attractions): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 简体中文 (Simplified Chinese edition)
@@ -521,6 +522,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/osaka-metro-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
 - [东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-subway-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 - [JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/tokyo-wide-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/tokyo-wide-pass
+- [东京哈利波特影城门票 2026：价格、套票与购票方式](https://www.japan-travel-kit.com/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 - [日本景点门票攻略（2026）：官方票价、预约方式与一日游](https://www.japan-travel-kit.com/zh-cn/guides/attractions): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 한국어 (Korean edition)
@@ -566,6 +568,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/osaka-metro-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
 - [도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-subway-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 - [JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/tokyo-wide-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/tokyo-wide-pass
+- [도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지](https://www.japan-travel-kit.com/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 
 ## ไทย (Thai edition)
 
@@ -610,6 +613,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/osaka-metro-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/osaka-metro-pass
 - [Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-subway-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-subway-ticket
 - [JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/tokyo-wide-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/tokyo-wide-pass
+- [ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว](https://www.japan-travel-kit.com/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 
 ## Site information
 

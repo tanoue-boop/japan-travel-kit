@@ -769,7 +769,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             아니요. 도쿄 메트로와 도에이 지하철에만 유효하므로, 야마노테선을 포함한 JR과 사철은 따로 내야 합니다. 도쿄에서는
             이 차이가 큽니다. 시부야, 신주쿠, 시나가와, 도쿄, 우에노를 잇는 야마노테선은 JR이고, 주오선과 소부선도 JR입니다.
             세이부 이케부쿠로선도 사철이므로{" "}
-            <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">해리 포터 스튜디오 투어 도쿄 티켓(영어)</Link>
+            <Link href="/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets">도쿄 해리포터 스튜디오 티켓</Link>
             이 있다면 주의하세요. 이케부쿠로에서 도시마엔까지 세이부선은 탈 수 없지만, 신주쿠에서 같은 역까지 가는 도에이
             오에도선은 탈 수 있습니다. 도요스도 마찬가지입니다. 패스로 유라쿠초선 도요스역까지 갈 수 있고 팀랩 플래닛까지는
             걸어서 10분이지만, 신토요스로 가는 유리카모메는 탈 수 없습니다. 걷는 길과 날짜별 가격은{" "}
@@ -887,7 +887,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드(영어)" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
             { href: "/guides/transport/ic-cards-japan", title: "일본 IC 카드 2026: Suica, PASMO 사용법(영어)" },
-            { href: "/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "워너 브라더스 스튜디오 투어 도쿄 티켓(2026): 가격과 예매 방법(영어)" },
+            { href: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 1일 투어(2026): 어떤 투어를 고를까(영어)" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약(2026): 티켓 가격, 추천 시간대, 예약 방법" },
           ]}

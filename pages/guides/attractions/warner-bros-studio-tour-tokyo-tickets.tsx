@@ -17,6 +17,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Sources, all on wbstudiotour.jp:
 // - /en/tickets/ — standard entry from ¥6,600 / ¥5,500 / ¥4,000, prices vary through the
@@ -374,6 +375,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets" />
+        {hreflangLinks("/guides/attractions/warner-bros-studio-tour-tokyo-tickets")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets" />
