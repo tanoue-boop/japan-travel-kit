@@ -864,7 +864,11 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText}>
             Wise (formerly TransferWise) is a multi-currency account with a linked debit card. Rather than marking
             up the exchange rate like a traditional bank, Wise converts at the mid-market rate — in its own words,
-            &ldquo;the one you can check on Google&rdquo; — and charges a stated fee on top.
+            &ldquo;the one you can check on Google&rdquo; — and charges a stated fee on top. How far the airport and
+            city counters&apos; posted yen rates sit from that mid-market rate is covered in our guide to{" "}
+            <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              currency exchange in Japan
+            </Link>.
           </p>
           <p className={styles.bodyText}>
             You can hold dozens of currencies in one account, including Japanese yen. That means you can convert to

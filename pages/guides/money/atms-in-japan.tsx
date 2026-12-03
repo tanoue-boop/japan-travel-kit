@@ -419,7 +419,10 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
             AEON charges UnionPay cards ¥75 per withdrawal until then. Seven Bank states only that the fee
             differs by the brand of the overseas card, and E-net that it is set by the handling bank with the
             issuer possibly adding its own — neither prints an amount, which is why none appears here.
-            Checked {RECHECKED}.
+            Checked {RECHECKED}. To set these fees against the rate an exchange counter builds in, see{" "}
+            <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
+              where to exchange money in Japan
+            </Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

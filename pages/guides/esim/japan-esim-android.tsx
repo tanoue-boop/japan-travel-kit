@@ -435,7 +435,9 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Which Japan eSIM Is Best for Android?</h2>
           <p className={styles.bodyText}>
             Simbye, for the lowest 10 GB price and no APN to set. Every eSIM here installs on Android by
-            QR code; what differs is the price and whether you may have to type an APN.
+            QR code; what differs is the price and whether you may have to type an APN. Whichever you pick,{" "}
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to set up an eSIM for Japan</Link>{" "}
+            puts buying, installing and switching it on in order.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -906,8 +906,12 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             Withdraw in Japan. Bring ¥10,000–¥20,000 for the first day, then use a debit card at a 7-Eleven
             or post-office ATM: an exchange counter&apos;s cost is hidden in its rate, while Wise and
-            Revolut publish a free monthly ATM allowance. The ways to get yen, with each provider&apos;s
-            own published charge:
+            Revolut publish a free monthly ATM allowance. If you would still rather change notes, our guide to{" "}
+            <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
+              where to exchange money in Japan
+            </Link>{" "}
+            compares the airport and city counters&apos; posted rates. The ways to get yen, with each
+            provider&apos;s own published charge:
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

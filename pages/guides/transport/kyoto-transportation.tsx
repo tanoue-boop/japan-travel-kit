@@ -388,6 +388,10 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           Landing at Kansai Airport, the HARUKA, the limousine bus to Kyoto Station and the shared shuttle to your hotel are
           compared in{" "}
           <Link href="/guides/transport/kansai-airport-to-kyoto" style={{ color: "var(--text)", fontWeight: 600 }}>Kansai Airport to Kyoto</Link>.
+          This page is the route to each sight once you are in the city; whether the ¥1,100 day ticket pays for your
+          own day, ride by ride, is worked out in the{" "}
+          <Link href="/guides/transport/kyoto-subway-bus-pass" style={{ color: "var(--text)", fontWeight: 600 }}>Kyoto subway and bus pass</Link>{" "}
+          guide.
         </p>
 
         {/* Fastest routes */}

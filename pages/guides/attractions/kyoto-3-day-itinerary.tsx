@@ -647,7 +647,9 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
             Market on foot matter more. <strong>Gion for two nights, then Kyoto Station for one</strong> gives
             you Kiyomizu-dera on foot at 6:00, at the cost of moving your bags once. For the full comparison,
             read our{" "}
-            <Link href="/guides/attractions/where-to-stay-in-kyoto">where to stay in Kyoto guide</Link>.
+            <Link href="/guides/attractions/where-to-stay-in-kyoto">where to stay in Kyoto guide</Link>; the
+            train and bus from each base to the sights, with fares, are in our{" "}
+            <Link href="/guides/transport/kyoto-transportation">Kyoto transportation</Link> guide.
           </p>
         </section>
 

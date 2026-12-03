@@ -914,7 +914,9 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             Saga-Arashiyama ({JR_SAGA}). Higashiyama has no station at Kiyomizu-dera, so Day 1 starts on the
             100 or 206 bus ({BUS_FARE}) and uses the Tozai subway line for Nijo Castle. For
             Kinkaku-ji it names the <strong>Karasuma subway to Kitaoji</strong>, about 15 minutes, then City
-            Bus 204 or 205, and calls that the less-crowded route.
+            Bus 204 or 205, and calls that the less-crowded route. For the same choice made sight by sight —
+            train, bus, ride time and fare from Kyoto Station — see{" "}
+            <Link href="/guides/transport/kyoto-transportation">how to get around Kyoto</Link>.
           </p>
           <p className={styles.bodyText}>
             More useful still is what it tells you to avoid. The city&apos;s Fushimi page advises against{" "}

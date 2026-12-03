@@ -282,8 +282,9 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             cards.
           </p>
           <p className={styles.bodyText}>
-            The cash itself is needed mainly for small restaurants, temples, coin lockers and IC card top-ups —
-            how much is in our{" "}
+            The cash itself is needed mainly for small restaurants, temples, coin lockers and IC card top-ups.
+            This page answers where to exchange money in Japan and at what rate; the amount to carry per day and
+            for 3, 7 and 14 days is in our{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               how much yen to bring guide
             </Link>

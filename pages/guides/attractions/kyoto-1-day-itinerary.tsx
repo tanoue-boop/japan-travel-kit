@@ -524,7 +524,9 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>How Do You Get Around Kyoto in One Day?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Train for the long part, bus or walking for the last stretch. A single route on this page uses two to four
-            bus rides, so pay per ride with an IC card; the {PASS} pass only pays from the fifth ride.
+            bus rides, so pay per ride with an IC card; the {PASS} pass only pays from the fifth ride. For the
+            train-or-bus choice to each sight from Kyoto Station, with ride times and fares, see{" "}
+            <Link href="/guides/transport/kyoto-transportation">how to get around Kyoto</Link>.
           </p>
           <SimpleTable
             head={["Route", "What you pay for", "Adult total"]}

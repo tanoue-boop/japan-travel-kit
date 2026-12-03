@@ -521,7 +521,7 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
             by Kyoto Station, because there is no second leg with the cases. If you do take the train, the hotel areas
             and the bus routes on from the station are in{" "}
             <Link href="/guides/attractions/where-to-stay-in-kyoto">where to stay in Kyoto</Link> and{" "}
-            <Link href="/guides/transport/kyoto-transportation">getting around Kyoto</Link>; sending the cases ahead
+            <Link href="/guides/transport/kyoto-transportation">how to get around Kyoto</Link>; sending the cases ahead
             instead is covered in <Link href="/guides/transport/japan-luggage-delivery">Japan luggage delivery</Link>.
             Landing in the afternoon with a Gion hotel? A{" "}
             <Link href="/guides/attractions/gion-night-walking-tour">Gion night walking tour</Link> is a first

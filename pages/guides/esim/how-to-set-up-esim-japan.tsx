@@ -370,7 +370,8 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             Wi-Fi at home, and when you land turn the line on and switch on Data Roaming for that line only.
             Simbye&apos;s install guide puts the install at about 2 minutes and the switch-on after landing at about
             30 seconds. Your phone needs to be an eSIM model (iPhone XS or later; Pixel 3a or later) and
-            carrier-unlocked, and the 5 steps below are the same on iPhone and Android.
+            carrier-unlocked, and the 5 steps below are the same on iPhone and Android. If you are already in
+            Japan, getting an eSIM works the same way: buy it online and install it over Wi-Fi, then switch it on.
           </p>
         </section>
 
