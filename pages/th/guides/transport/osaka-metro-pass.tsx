@@ -17,12 +17,14 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   osakaAmazingPassUrl,
   osakaMetroDayPass,
   osakaMetroPassChooserPrep,
   osakaMetroPassTripPrep,
+  type KlookSameDayCard,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -297,6 +299,13 @@ const sameDayPrep: KlookTripPrepItem[] = [
   }),
 ];
 
+/** Same three cards as the English page's osakaMetroPassSameDayCards (P01, 3 Dec 2026), from the localized lists above. */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...chooserPrep[2], kind: "ทัวร์ 1 วัน" },
+  { ...sameDayPrep[0], kind: "ทัวร์อาหาร" },
+  { ...sameDayPrep[1], kind: "โรงแรม" },
+];
+
 const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -421,6 +430,8 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
         </div>
 
         <BookingEsimCard lead="ระบบค้นหาเส้นทางและค่าโดยสารของ Osaka Metro ใช้ผ่านเบราว์เซอร์ จึงควรเตรียมอินเทอร์เน็ตมือถือก่อนเดินทาง" />
+
+        <KlookSameDayCards heading="จองเพิ่มสำหรับวันที่ใช้พาส" cards={sameDayCards} />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>

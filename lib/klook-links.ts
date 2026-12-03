@@ -3212,6 +3212,18 @@ export const osakaMetroPassChooserPrep: KlookTripPrepItem[] = [
 ];
 
 /**
+ * Osaka Metro pass, added 3 Dec 2026 (task-jtk-20261203-P01) — the cards directly under the
+ * page's main Klook button: the 6.5% bookings of a pass day (guided day, food tour, Namba
+ * hotels), reusing the two lists above. No new URLs, no prices. The translated pages build the
+ * same three cards from their own copies of those lists.
+ */
+export const osakaMetroPassSameDayCards: KlookSameDayCard[] = [
+  { ...osakaMetroPassChooserPrep[2], kind: "Day tour" },
+  { ...osakaMetroPassTripPrep[0], kind: "Food tour" },
+  { ...osakaMetroPassTripPrep[1], kind: "Hotel" },
+];
+
+/**
  * Osaka Amazing Pass, added 9 Nov 2026 — what the same Osaka trip still needs booking
  * once the pass day is planned. No new URLs: the food tour, the Kyoto and Nara day tour
  * and the Namba hotel search (6.5%), and the two airport trains (5%). The eSIM sits
@@ -3612,6 +3624,30 @@ export const shinjukuNightFoodWalkingTour: KlookTour = {
   desc: "A three-hour join-in walk through Omoide Yokocho, Kabukicho and Golden Gai after dark, with tastings at three local food spots and a drink at a Golden Gai izakaya",
   url: klookLink("https://www.klook.com/en-US/activity/102521-shinjuku-food-tour-tokyo-join-3-hr-walking-tour-omoide-yokocho-kabukicho-golden-gai/"),
 };
+
+/**
+ * tokyo-subway-ticket, added 3 Dec 2026 (task-jtk-20261203-P01) — the cards directly under the
+ * page's main Klook button: the three 6.5% tours the page already lists further down (the day
+ * tour from its trip-prep list, then the two KlookTourPicks tours), with the same wording. No new
+ * URLs, no prices. Declared here because it needs the Shinjuku tour above.
+ */
+export const tokyoSubwayTicketSameDayCards: KlookSameDayCard[] = [
+  { ...tokyoSubwayTicketSameDayPrep[0], kind: "Day tour" },
+  {
+    label: fujiDayTour.title,
+    kind: "Day trip",
+    why: `${fujiDayTour.desc}.`,
+    ctaLabel: "Check the Mt. Fuji day tour →",
+    url: fujiDayTour.url,
+  },
+  {
+    label: shinjukuNightFoodWalkingTour.title,
+    kind: "Night tour",
+    why: `${shinjukuNightFoodWalkingTour.desc}.`,
+    ctaLabel: "Check the Shinjuku night tour →",
+    url: shinjukuNightFoodWalkingTour.url,
+  },
+];
 
 /**
  * The drink-led version, and the listing that states the age rule in its own

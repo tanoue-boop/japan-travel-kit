@@ -18,6 +18,7 @@ import {
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   fujiDayTour,
@@ -27,6 +28,7 @@ import {
   tokyoSightseeingBusTour,
   tokyoSubwayTicket,
   tokyoSubwayTicketSameDayPrep,
+  type KlookSameDayCard,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -304,6 +306,25 @@ const bundleTours = [
   }),
 ];
 
+/** Same three cards as the English page's tokyoSubwayTicketSameDayCards (P01, 3 Dec 2026), from the localized lists above. */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...tripPrep[0], kind: "一日游" },
+  {
+    label: sameTripTours[0].title,
+    kind: "近郊一日游",
+    why: sameTripTours[0].desc,
+    ctaLabel: "查看富士山一日游 →",
+    url: sameTripTours[0].url,
+  },
+  {
+    label: sameTripTours[1].title,
+    kind: "夜间导览",
+    why: sameTripTours[1].desc,
+    ctaLabel: "查看新宿夜间导览 →",
+    url: sameTripTours[1].url,
+  },
+];
+
 const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "东京地铁通票" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -426,6 +447,8 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
         </div>
 
         <EsimCtaTop />
+
+        <KlookSameDayCards heading="东京行程可一起预订的项目" cards={sameDayCards} />
 
         {/* Price table */}
         <section className={styles.comparisonSection}>

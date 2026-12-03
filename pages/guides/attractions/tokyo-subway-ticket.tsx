@@ -5,7 +5,9 @@ import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import {
+  tokyoSubwayTicketSameDayCards,
   tokyoSubwayTicketSameDayPrep,
   tokyoSubwayTicket,
   subwayCityViewCombo,
@@ -439,6 +441,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
         </div>
 
         <EsimCtaTop />
+
+        {/* P01 (3 Dec 2026): the 6.5% tours of a pass trip, directly under the main button and the eSIM card. */}
+        <KlookSameDayCards heading="Book the Rest of Your Tokyo Days" cards={tokyoSubwayTicketSameDayCards} />
 
         {/* Price table */}
         <section className={styles.comparisonSection}>

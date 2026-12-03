@@ -3,9 +3,15 @@ import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
-import { osakaAmazingPass, osakaMetroPassChooserPrep, osakaMetroPassTripPrep } from "../../../lib/klook-links";
+import {
+  osakaAmazingPass,
+  osakaMetroPassChooserPrep,
+  osakaMetroPassSameDayCards,
+  osakaMetroPassTripPrep,
+} from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import { hreflangLinks } from "../../../components/Hreflang";
@@ -408,6 +414,9 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
 
         {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~3,600 px down. */}
         <EsimQuickLine />
+
+        {/* P01 (3 Dec 2026): the 6.5% bookings of a pass day, directly under the main button. */}
+        <KlookSameDayCards heading="Book the Rest of Your Pass Day" cards={osakaMetroPassSameDayCards} />
 
         {/* Quick Answer */}
         <div className={styles.verdictBox}>
