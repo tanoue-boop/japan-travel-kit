@@ -62,7 +62,7 @@ const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-m
 const priceRows = [
   { ticket: "成人（16 岁及以上）", advance: "¥1,800", door: "¥2,000（+¥200）" },
   { ticket: "6～15 岁", advance: "¥500", door: "¥600（+¥100）" },
-  { ticket: "残障人士优惠", advance: "¥900", door: "¥1,000（+¥100）" },
+  { ticket: "残疾人优惠票", advance: "¥900", door: "¥1,000（+¥100）" },
   { ticket: "学龄前儿童", advance: "免费", door: "免费" },
 ];
 
@@ -76,23 +76,23 @@ const hoursRows = [
 const bookingRows = [
   {
     q: "现场能买票吗？",
-    a: "能，但只卖当天的门票，而且更贵：现场购票成人加 ¥200，儿童与残障人士优惠票加 ¥100。官方页面还说明现场门票可能售罄，所以现场购票只适合作为备选。",
+    a: "可以，但现场仅出售当天门票，且价格更高：现场购买成人票需加收 ¥200，儿童票及残疾人优惠票需加收 ¥100。官方页面还说明现场门票可能售罄，因此，现场购票更适合作为备用方案。",
   },
   {
     q: "可以改日期吗？",
-    a: "在官网购买的门票可以，最多改 3 次，截止时间是门票上的入场日当天 21:00。其他购票渠道有各自的规定，付款前请先看清结算页面的条款。",
+    a: "在官网购买的门票可以改期，最多可改 3 次，改期截止时间为门票所载入场日期当天的 21:00。其他购票渠道有各自的规定，付款前请先看清结算页面的条款。",
   },
   {
     q: "可以取消吗？",
-    a: "在官网购买的门票可以取消，须在预定入场日当天 21:00 前完成。其他购票渠道同样按各自的规定处理。",
+    a: "在官网购买的门票可以取消，须在原定入场日期当天的 21:00 前办理取消。其他购票渠道同样按各自的规定处理。",
   },
   {
     q: "票价会随日期变化吗？",
-    a: "会。teamLab 表示采用浮动票价制度，所以 ¥1,800 是公布的成人票价，并不固定。你那天的票价请在结算页面确认。",
+    a: "会。teamLab 表示采用浮动票价制度，所以 ¥1,800 是公布的成人票价，并不固定。具体出行日期的票价请在结算页面确认。",
   },
   {
-    q: "哪些日子闭园？",
-    a: "官方页面标注闭园日为不定期：2026 年 12 月 14 日、2027 年 1 月 18 日，以及 2027 年 2 月 1～8 日整整一周。没有固定的每周闭园日，请在官方日历上确认你的日期，不要自行推断。",
+    q: "哪些日期闭园？",
+    a: "官网说明闭园日期不固定：2026 年 12 月 14 日、2027 年 1 月 18 日，以及 2027 年 2 月 1～8 日整整一周。每周没有固定的闭园日，请通过官方日历确认计划参观的日期，不要仅凭往常的开放安排判断。",
   },
 ];
 
@@ -114,7 +114,7 @@ const venueRows = [
   {
     venue: "teamLab 无界",
     where: "东京 麻布台之丘",
-    indoors: "室内，由多个房间组成的迷宫",
+    indoors: "室内，由多个展厅组成的迷宫式空间",
     when: "白天与傍晚，指定时段入场或 Flexible Pass",
     adult: "¥3,400 起",
   },
@@ -122,12 +122,12 @@ const venueRows = [
 
 const steps = [
   {
-    title: "先确认你的日期是不是闭园日",
+    title: "先确认计划参观的日期是否为闭园日",
     desc: "这是第一步。官方页面逐一公布闭园日：2026 年 12 月 14 日、2027 年 1 月 18 日和 2027 年 2 月 1～8 日，请确认你要去的那天晚上，不要默认当天开放。",
   },
   {
-    title: "查看你所在期间的开放时间，而不是“平时”的时间",
-    desc: "这是随日落开门的夜间场馆，开放时间一年中会变化。2026 年 11 月 9 日至 2027 年 1 月 31 日为 18:00–21:30，最晚入场时间 20:30；2027 年 2 月 9～28 日改为 18:30 开门。真正要赶的是最晚入场时间，而不是闭园时间。",
+    title: "查看出行日期对应的开放时间，而不是参考平时的开放时间",
+    desc: "这是一个仅在夜间开放的展览，开放时间会根据日落时间调整，开放时间一年中会变化。2026 年 11 月 9 日至 2027 年 1 月 31 日为 18:00–21:30，最晚入场时间 20:30；2027 年 2 月 9～28 日开放时间调整为 18:30 开始。请务必在最晚入场时间前抵达，而不是只留意闭园时间。",
   },
   {
     title: "提前购票，不要到现场再买",
@@ -138,7 +138,7 @@ const steps = [
     desc: "官方售票网站可在入场日 21:00 前最多改期 3 次，如果你的大阪行程还没定，这是最灵活的选择。Klook 支持日本境外发行的银行卡付款，既单独出售门票，也有搭配关西机场出发的 JR HARUKA 单程车票的套票。",
   },
   {
-    title: "穿适合夜间公园的衣服，并查看天气预报",
+    title: "穿着适合夜间户外活动的衣物，并提前查看天气预报",
     desc: "整个展览都在户外。teamLab 建议根据季节和天气穿衣，FAQ 也说明下雨照常开放；但如果发布暴风、暴雨或雷暴警报，可能推迟开门或闭园，当天请查看天气预报。",
   },
 ];
@@ -146,15 +146,15 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "teamLab 长居植物园门票多少钱？",
-    a: `teamLab 官方页面标注 16 岁及以上成人 ¥1,800、6～15 岁 ¥500，残障人士优惠 ¥900，学龄前儿童免费。teamLab 采用浮动票价，价格可能随日期变化；在现场购票成人贵 ¥200、儿童贵 ¥100。最近核实日期 ${CHECKED_ISO}。`,
+    a: `teamLab 官方页面标注 16 岁及以上成人 ¥1,800、6～15 岁 ¥500，残疾人优惠票 ¥900，学龄前儿童免费。teamLab 采用浮动票价，价格可能随日期变化；现场购买成人票需加收 ¥200，儿童票需加收 ¥100。最近核实日期 ${CHECKED_ISO}。`,
   },
   {
-    q: "teamLab 长居植物园的开放时间是几点？",
-    a: `2026 年 11 月 9 日至 2027 年 1 月 31 日的开放日为 18:00–21:30，最晚入场时间 20:30（${CHECKED_ISO} 核实官方时间表）。2027 年 2 月 9～28 日改为 18:30 开门，同样 21:30 闭园。过了最晚入场时间就不能入园。`,
+    q: "teamLab 长居植物园的开放时间是什么时候？",
+    a: `2026 年 11 月 9 日至 2027 年 1 月 31 日的开放日为 18:00–21:30，最晚入场时间 20:30（${CHECKED_ISO} 核实官方时间表）。2027 年 2 月 9～28 日开放时间调整为 18:30 开始，同样 21:30 闭园。过了最晚入场时间就不能入园。`,
   },
   {
     q: "teamLab 长居植物园冬天开放吗？",
-    a: "开放。12 月和 1 月都是 18:00–21:30，2027 年 2 月 9 日起为 18:30–21:30。例外是公布的闭园日：2026 年 12 月 14 日、2027 年 1 月 18 日，以及 2027 年 2 月 1～8 日整整一周。展览全在户外，按日本气象厅 1991–2020 年平年值，大阪 1 月的日最低气温平均为 3.0°C，请准备能在户外待 1 小时以上的衣服。",
+    a: "开放。12 月和 1 月都是 18:00–21:30，2027 年 2 月 9 日起为 18:30–21:30。例外是公布的闭园日：2026 年 12 月 14 日、2027 年 1 月 18 日，以及 2027 年 2 月 1～8 日整整一周。展览全在户外，根据日本气象厅 1991–2020 年的气候平均值，大阪 1 月的日最低气温平均为 3.0°C，请穿着适合在户外停留 1 小时以上的保暖衣物。",
   },
   {
     q: "teamLab 长居植物园下雨开放吗？",
@@ -162,7 +162,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "teamLab 长居植物园需要提前购票吗？",
-    a: "不需要，现场出售当天门票。不过提前购票成人便宜 ¥200、儿童便宜 ¥100，teamLab 官方页面也提醒现场门票可能售罄。在官网购买的门票可在入场日 21:00 前最多改期 3 次，所以提前购票对行程灵活性影响很小。",
+    a: "不需要，现场出售当天门票。不过，提前购买成人票可节省 ¥200，儿童票可节省 ¥100，teamLab 官方页面也提醒现场门票可能售罄。在官网购买的门票可在入场日 21:00 前最多改期 3 次，所以提前购票对行程灵活性影响很小。",
   },
 ];
 
@@ -175,17 +175,17 @@ const TRIP_PREP_ZH: Partial<KlookTripPrepItem>[] = [
   {
     label: "难波周边酒店",
     ctaLabel: "在 Klook 查看难波酒店 →",
-    why: "长居在御堂筋线上直达难波，住在难波的话 21:00 以后回程也只需一趟车、不用换乘；下午还能步行去道顿堀和黑门市场。",
+    why: "从长居乘坐御堂筋线可直达难波，住在难波的话 21:00 以后回程也只需一趟车、不用换乘；下午还能步行去道顿堀和黑门市场。",
   },
   {
     label: "大阪 Sky Vista 双层巴士半日游",
     ctaLabel: "查看大阪巴士行程 →",
-    why: "乘坐敞篷双层巴士的半日游，在 18:00 开门前就会结束，适合晚上已经定好 18:00 入场那天的白天。",
+    why: "乘坐敞篷双层巴士的半日游，在 18:00 开门前就会结束，适合已预订当晚 18:00 入场门票的游客安排在白天体验。",
   },
   {
     label: "Klook 日本 eSIM 上网卡",
     ctaLabel: "在 Klook 查看 eSIM →",
-    why: "入园时要在入口出示二维码，天黑后还要从车站步行 10 分钟到公园；离开酒店 Wi-Fi 之前先准备好手机上网会更方便。",
+    why: "入园时要在入口出示二维码，天黑后还要从车站步行 10 分钟到公园；离开酒店前先设置好手机上网套餐，出门后会更方便。",
   },
 ];
 
@@ -204,7 +204,7 @@ const tourPicks = [
   }),
   withKlookLocale(shinsekaiNightFoodTour, LOCALE, {
     title: "大阪新世界夜间美食游（当地导游）",
-    desc: "17:30–20:30、2～9 人成团的 3 小时拼团行程，走访新世界 5 家店，品尝 15 道菜和 3 杯饮品，包括串炸、土手烧、章鱼烧、关东煮、烤鸡串、煎饺和甜点鲷鱼烧，英语讲解",
+    desc: "17:30–20:30、2～9 人成团的 3 小时拼团行程，走访新世界 5 家店，品尝 15 道菜和 3 杯饮品，包括日式炸串、土手烧、章鱼烧、关东煮、烤鸡串、煎饺和甜点鲷鱼烧，英语讲解",
   }),
 ];
 
@@ -253,7 +253,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab 长居植物园（teamLab Botanical Garden Osaka）</strong>在 2026 年 11 月 9 日至 2027 年 1 月 31 日的冬季夜晚开放 <strong>18:00–21:30（最晚入场时间 20:30）</strong>，成人门票 <strong>¥1,800</strong>（6～15 岁 <strong>¥500</strong>；浮动票价，现场购票加 ¥200／¥100）。2027 年 2 月 9 日起改为 18:30 开门，2026 年 12 月 14 日、2027 年 1 月 18 日和 <strong>2027 年 2 月 1～8 日</strong>闭园。以上数字来自 teamLab 官方页面，{CHECKED_ISO} 核实。
+            <strong>teamLab 长居植物园（teamLab Botanical Garden Osaka）</strong>在 2026 年 11 月 9 日至 2027 年 1 月 31 日的冬季夜晚开放 <strong>18:00–21:30（最晚入场时间 20:30）</strong>，成人门票 <strong>¥1,800</strong>（6～15 岁 <strong>¥500</strong>；采用浮动票价，现场购票分别加收 ¥200／¥100）。2027 年 2 月 9 日起，开放时间调整为 18:30 开始，2026 年 12 月 14 日、2027 年 1 月 18 日和 <strong>2027 年 2 月 1～8 日</strong>闭园。以上信息来自 teamLab 官方页面，已于 {CHECKED_ISO} 核实。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -286,7 +286,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>简单来说：</strong>请提前购票，比现场便宜，现场门票也可能售罄。开放时间请以你的日期所公布的时间为准，不要照搬别处看到的时间，因为这里随日落开门，每隔几周就会调整。
+              <strong>简单来说：</strong>建议提前购票，不仅价格更低，还能避免现场门票售罄的情况。开放时间请以出行日期对应的官方安排为准，不要直接参考其他地方看到的开放时间，因为这里会根据日落时间，每隔几周调整一次开放时间。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -302,7 +302,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>票价</span>
           <h2 className={styles.sectionTitle}>teamLab 长居植物园门票多少钱？</h2>
           <p className={styles.bodyText}>
-            成人（16 岁及以上）¥1,800、6～15 岁 ¥500、持残障人士手册 ¥900、学龄前儿童免费；当天在现场购票则加 ¥200 或 ¥100。teamLab 把所有付费票种都标为浮动票价，你那天的票价请在结算时确认。
+            成人（16 岁及以上）¥1,800、6～15 岁 ¥500、持残疾人手册的游客 ¥900、学龄前儿童免费；当天现场购票需加收 ¥200 或 ¥100。teamLab 的所有付费票种均采用浮动票价，具体出行日期的票价请在结算时确认。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -330,7 +330,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             最近核实日期：{CHECKED_ISO}，<a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab 长居植物园官方页面（teamlab.art）</a>。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
-            票价于 {CHECKED} 取自 teamLab 的展览官方页面，同一页面还说明采用浮动票价制度，因此成人票价可能因日期而不同，实际金额以结算页面为准。“现场购票”一栏是该页面公布的加价（成人 +¥200，儿童与残障人士优惠 +¥100），该页面也说明现场只卖当天门票且可能售罄。其他已核实的景点请看
+            票价信息于 {CHECKED} 从 teamLab 展览官方网站获取，同一页面还说明采用浮动票价制度，因此成人票价可能因日期而不同，实际金额以结算页面为准。“现场购票”一栏是该页面公布的加价（成人 +¥200，儿童与残疾人优惠票 +¥100），官网还说明，现场仅出售当天门票，且门票可能售罄。其他已核实的景点请看
             <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
               日本景点门票价格表（英文）
             </Link>
@@ -342,9 +342,9 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>开放时间</span>
-          <h2 className={styles.sectionTitle}>teamLab 长居植物园的开放时间是几点？</h2>
+          <h2 className={styles.sectionTitle}>teamLab 长居植物园的开放时间是什么时候？</h2>
           <p className={styles.bodyText}>
-            2026 年 11 月 9 日至 2027 年 1 月 31 日为 18:00–21:30，最晚入场时间 20:30。这是随日落开门的夜间场馆，开放时间按期间公布；2027 年 2 月 9～28 日改为 18:30 开门。
+            2026 年 11 月 9 日至 2027 年 1 月 31 日为 18:00–21:30，最晚入场时间 20:30。这是一个仅在夜间开放的展览，开放时间会根据日落时间调整，官方会分时段公布开放时间；2027 年 2 月 9～28 日开放时间调整为 18:30 开始。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -369,7 +369,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最近核实日期：{CHECKED_ISO}，<a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab 长居植物园官方页面（teamlab.art）</a>。官方页面标注闭园日为不定期，并说明开放时间随季节调整；2027 年 2 月 28 日以后的时间尚未公布，请在日历上确认你的日期。
+            最近核实日期：{CHECKED_ISO}，<a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab 长居植物园官方页面（teamlab.art）</a>。官网说明闭园日期不固定，并说明开放时间随季节调整；2027 年 2 月 28 日以后的时间尚未公布，请通过官方日历确认计划参观当天的开放时间。
           </p>
         </section>
 
@@ -377,7 +377,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>冬季</span>
           <h2 className={styles.sectionTitle}>teamLab 长居植物园冬天开放吗？</h2>
           <p className={styles.bodyText}>
-            开放。12 月和 1 月除了公布的闭园日 2026 年 12 月 14 日和 2027 年 1 月 18 日，每天晚上 18:00–21:30 开放。冬季唯一的闭园期是 <strong>2027 年 2 月 1～8 日</strong>，2 月 9 日起改为 18:30 开门。展览全在户外，请准备能在大阪冬夜户外待 1 小时以上的衣服。
+            开放。12 月和 1 月除了公布的闭园日 2026 年 12 月 14 日和 2027 年 1 月 18 日，每天晚上 18:00–21:30 开放。冬季唯一的闭园期是 <strong>2027 年 2 月 1～8 日</strong>，2 月 9 日起开放时间调整为 18:30 开始。展览全在户外，请穿着适合在大阪冬季夜间户外停留 1 小时以上的保暖衣物。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -414,7 +414,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            值得了解的购票渠道有两个。官方售票网站可改期 3 次，还会发送闭园通知邮件；Klook 支持日本境外发行的银行卡付款，既单独出售门票，也有搭配关西机场出发的 JR HARUKA 单程车票的套票，如果抵达日本当晚就去，可以看看。
+            值得了解的购票渠道有两个。通过官方售票网站购买的门票最多可改期 3 次，闭园时还会收到邮件通知；Klook 支持日本境外发行的银行卡付款，既单独出售门票，也有搭配关西机场出发的 JR HARUKA 单程车票的套票，如果计划在抵达日本的当天晚上参观，可以考虑购买这类套票。
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -430,20 +430,20 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>天气</span>
           <h2 className={styles.sectionTitle}>teamLab 长居植物园下雨开放吗？</h2>
           <p className={styles.bodyText}>
-            开放。teamLab 官方 FAQ 说明下雨照常开放，但可能根据现场情况闭园或临时关闭。关键在于警报：如果发布暴风警报、暴雨警报或雷暴注意报，可能推迟开门，或当晚闭园。
+            开放。teamLab 官方 FAQ 说明下雨照常开放，但可能根据现场情况闭园或临时关闭。是否开放还取决于气象预警情况：如果发布暴风警报、暴雨警报或雷暴注意报，可能推迟开门，或当晚闭园。
           </p>
           <p className={styles.bodyText}>
-            实际要注意两点。第一，整个展览都在没有遮挡的户外，即使照常开放，下雨的晚上参观感受也完全不同；teamLab 只建议根据季节和天气穿衣。第二，在官方售票网站购票有一个很少有人提到的好处：闭园通知会发到购票时填写的邮箱，你在穿过市区出发前就能知道。日期已定但天气预报不好时，请使用改期功能，而不是到现场再买。
+            参观时需要注意以下两点。第一，整个展览都在没有遮挡的户外，即使照常开放，下雨的晚上参观感受也完全不同；teamLab 只建议根据季节和天气穿衣。第二，在官方售票网站购票有一个很少有人提到的好处：闭园通知会发到购票时填写的邮箱，这样你在穿越市区前往植物园之前，就能得知闭园消息。日期已定但天气预报不好时，请使用改期功能，而不是到现场再买。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
-            雨天规定于 {CHECKED} 取自 teamLab 官方 FAQ。冬季前往请注意 18:00 以后在大阪户外待 1 小时的气温：按日本气象厅 1991–2020 年平年值，1 月的日最低气温平均为 3.0°C，月平均气温为 6.2°C。
+            雨天规定于 {CHECKED} 取自 teamLab 官方 FAQ。冬季前往请注意 18:00 以后在大阪户外待 1 小时的气温：根据日本气象厅 1991–2020 年的气候平均值，1 月的日最低气温平均为 3.0°C，月平均气温为 6.2°C。
           </p>
         </section>
 
         <KlookTripPrep
           label="当天其他安排"
-          heading="去长居那天还要订什么？"
-          intro="这里 18:00 前不开门，所以要安排的是入园前的下午，以及结束后乘御堂筋线回去的交通。以下是配合在市区南端 18:00 入场的项目。"
+          heading="参观长居植物园当天，还可以预订哪些项目？"
+          intro="这里 18:00 前不开门，所以要安排的是入园前的下午，以及结束后乘御堂筋线回去的交通。以下项目适合计划在大阪市区南部的植物园 18:00 入场的游客。"
           items={tripPrepItems}
         />
 
@@ -451,7 +451,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>对比</span>
           <h2 className={styles.sectionTitle}>长居植物园与 teamLab Planets、无界对比</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            如果只选一个，请按你住宿的城市决定，三者并不能互相替代。大阪这家在户外、仅夜间开放，票价不到一半；东京两家在室内、白天也开放，由房间而不是步道构成。
+            如果只打算参观其中一个，建议根据住宿所在的城市选择，三者并不能互相替代。大阪这家在户外、仅夜间开放，票价不到一半；东京的两个展览均位于室内，白天也开放，参观空间由多个展厅组成，而非户外步道。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -486,7 +486,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             <Link href="/zh-cn/guides/attractions/teamlab-borderless-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
               teamLab 无界攻略
             </Link>
-            ，各有各的核实日期。三家都按日期定价，所以各数字都是最低价。接下来去京都的话，
+            ，各有各的核实日期。三个展览均采用按日期浮动的票价，因此表中所列均为最低票价。接下来去京都的话，
             <Link href="/guides/attractions/teamlab-kyoto-tickets" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
               teamLab Biovortex 京都门票攻略（英文）
             </Link>
@@ -501,7 +501,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             乘御堂筋线到长居站（M26），从 3 号出口步行约 10 分钟，这是大阪地铁官方公布的步行时间。展览位于市区南端东住吉区长居公园 1-23、长居公园内的长居植物园。
           </p>
           <p className={styles.bodyText}>
-            御堂筋线让这趟夜间行程很轻松：难波、心斋桥、梅田都在这条线上，去程和回程都只需一趟车、不用换乘，夜里回程也很方便。
+            搭乘御堂筋线前往植物园，夜间往返十分方便：难波、心斋桥、梅田都在这条线上，去程和回程都只需一趟车、不用换乘，夜里回程也很方便。
             <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>
               大阪交通攻略（英文）
             </Link>
@@ -509,11 +509,11 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>
               大阪住宿攻略（英文）
             </Link>
-            说明了为什么值得多花一点住在御堂筋线沿线。如果下午先在难波，20 分钟的
+            说明了为何值得适当增加住宿预算，选择御堂筋线沿线的酒店。如果下午先在难波，20 分钟的
             <Link href="/zh-cn/guides/attractions/dotonbori-river-cruise" style={linkStyle}>
               道顿堀游船
             </Link>
-            从 11:00 起每 30 分钟从太左卫门桥码头出发。如果当天从关西机场抵达，
+            从 11:00 起每 30 分钟从太左卫门桥码头出发。如果当天抵达关西机场，
             <Link href="/guides/transport/osaka-airport-transfer" hrefLang="en" style={linkStyle}>
               大阪机场交通攻略（英文）
             </Link>
@@ -548,7 +548,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
 
         <KlookTourPicks
           heading="入园前的下午与结束后的晚上"
-          intro="18:00 入场的话，前面还有一整个大阪的下午；选较晚的时段，结束后也会想吃点东西。以下三项都能用购买门票的同一个 Klook 账号预订。"
+          intro="如果选择 18:00 入场，整个下午都可以安排在大阪市内游览；如果选择较晚的入场时段，参观结束后也可以安排美食行程。以下三项都能用购买门票的同一个 Klook 账号预订。"
           tours={tourPicks}
         />
 
@@ -569,7 +569,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>趁现场门票售罄前先购票</h2>
+            <h2 className={styles.ctaBannerTitle}>提前购票，避免到现场后买不到票</h2>
             <p className={styles.ctaBannerDesc}>
               提前购买的成人票 ¥1,800，现场 ¥2,000，teamLab 官方页面也提醒当天门票可能售罄。Klook 支持日本境外发行的银行卡付款，既单独出售门票，也有搭配关西机场出发的 JR HARUKA 单程车票的套票。
             </p>

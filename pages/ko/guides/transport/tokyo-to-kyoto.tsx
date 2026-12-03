@@ -65,7 +65,7 @@ const optionsTable = [
     option: "노조미 신칸센",
     time: "약 2시간 15분",
     price: `지정석 ${NOZOMI_RESERVED}`,
-    best: "대부분의 여행자. 가장 빠른 열차이고 히카리보다 ¥320만 비쌉니다",
+    best: "대부분의 여행자. 가장 빠른 열차이고 히카리보다 ¥320밖에 비싸지 않습니다",
     source: `소요 시간: JR 도카이 투어즈. 요금: ${SMARTEX_SOURCE}`,
   },
   {
@@ -79,28 +79,28 @@ const optionsTable = [
     option: "고다마 신칸센",
     time: "약 3시간 40분",
     price: `지정석 ${HIKARI_RESERVED}`,
-    best: "고를 이유가 거의 없습니다. 히카리와 같은 요금에 1시간 더 걸립니다",
+    best: "고를 이유가 거의 없습니다. 요금은 히카리와 같지만 1시간 더 걸립니다",
     source: `소요 시간: JR 도카이 투어즈. 요금: ${SMARTEX_SOURCE}`,
   },
   {
     option: "야간버스, 4열 좌석(세이슌 에코 드림)",
     time: "약 7~8시간",
-    price: "¥3,300~¥12,500, 수량 한정 슈퍼 도쿠와리 요금은 ¥2,500~¥2,900",
+    price: "¥3,300~¥12,500, 한정 판매 슈퍼 도쿠와리 요금은 ¥2,500~¥2,900",
     best: "가장 저렴하고 호텔 1박 비용도 아낄 수 있습니다",
     source: `요금: 서일본 JR 버스, ${CHECKED} 확인. 소요 시간: JR 버스 간토 시각표(2025년 4월 1일 개정)`,
   },
   {
     option: "야간버스, 3열 좌석(그랜드 드림)",
     time: "약 7~8시간",
-    price: "¥5,000~¥14,500, 수량 한정 도쿠와리 요금은 ¥4,400~¥14,000",
-    best: "좌석이 더 넓은 야간 이동",
+    price: "¥5,000~¥14,500, 한정 판매 도쿠와리 요금은 ¥4,400~¥14,000",
+    best: "야간 이동 시 더 넓은 좌석을 원하는 여행자",
     source: `요금: 서일본 JR 버스, ${CHECKED} 확인. 소요 시간: JR 버스 간토 시각표(2025년 4월 1일 개정)`,
   },
 ];
 
 const seatTable = [
   { seat: "자유석", nozomi: NON_RESERVED, hikari: NON_RESERVED, note: "좌석이 보장되지 않습니다" },
-  { seat: "일반실 지정석", nozomi: NOZOMI_RESERVED, hikari: HIKARI_RESERVED, note: "지정한 열차의 내 좌석" },
+  { seat: "일반실 지정석", nozomi: NOZOMI_RESERVED, hikari: HIKARI_RESERVED, note: "예매한 열차에 지정된 좌석" },
   { seat: "그린카", nozomi: NOZOMI_GREEN, hikari: HIKARI_GREEN, note: "지정석만 있으며 좌석이 더 넓습니다" },
 ];
 
@@ -120,7 +120,7 @@ const nozomiAllReservedPeriods = [
 const faqItems: FaqItem[] = [
   {
     q: "도쿄에서 교토까지 가장 싸게 가는 방법은 무엇인가요?",
-    a: `야간 고속버스입니다. 서일본 JR 버스는 4열 좌석 세이슌 에코 드림의 수량 한정 슈퍼 도쿠와리 요금을 ¥2,500~¥2,900, 같은 버스의 일반 요금을 날짜에 따라 ¥3,300~¥12,500으로 안내합니다. ${CHECKED}에 확인했습니다. 저렴한 요금은 수량이 한정되어 있고 구매 후에는 변경할 수 없습니다.`,
+    a: `야간 고속버스입니다. 서일본 JR 버스는 4열 좌석 세이슌 에코 드림의 한정 판매 슈퍼 도쿠와리 요금을 ¥2,500~¥2,900, 같은 버스의 일반 요금을 날짜에 따라 ¥3,300~¥12,500으로 안내합니다. ${CHECKED}에 확인했습니다. 저렴한 요금은 수량이 한정되어 있고 구매 후에는 변경할 수 없습니다.`,
   },
   {
     q: "교토행 신칸센에 JR 패스를 쓸 수 있나요?",
@@ -132,15 +132,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "노조미가 히카리보다 빠른가요?",
-    a: `네, 정차역이 적어 약 25분 빠릅니다. smartEX의 지정석 요금은 노조미 ${NOZOMI_RESERVED}, 히카리 ${HIKARI_RESERVED}로 ¥320 차이입니다. 노조미는 전용 티켓 없이는 JR 패스로 탈 수 없습니다.`,
+    a: `네, 정차역이 적어 약 25분 빠릅니다. smartEX의 지정석 요금은 노조미 ${NOZOMI_RESERVED}, 히카리 ${HIKARI_RESERVED}으로 ¥320 차이입니다. 노조미는 전용 티켓 없이는 JR 패스로 탈 수 없습니다.`,
   },
   {
     q: "도쿄에서 교토까지 야간버스를 탈 수 있나요?",
-    a: "네. JR 버스 간토와 서일본 JR 버스가 운행하는 드림 버스가 밤에 도쿄역을 출발해 다음 날 이른 아침 교토역 가라스마 쪽에 도착합니다. 2025년 4월 1일 개정 시각표에서 도쿄–교토는 약 7~8시간이 걸렸고 도착 시각은 05:16~07:02였습니다. 시각은 바뀌므로 예약 전에 이용 날짜의 시각을 확인하세요.",
+    a: "네. JR 버스 간토와 서일본 JR 버스가 운행하는 드림 버스가 밤에 도쿄역을 출발해 다음 날 이른 아침 교토역 가라스마 쪽에 도착합니다. 2025년 4월 1일 개정 시간표에 따르면 도쿄–교토는 약 7~8시간이 걸리고 도착 시각은 05:16~07:02입니다. 운행 시각은 바뀔 수 있으므로 예약 전에 이용 날짜의 시각을 확인하세요.",
   },
   {
     q: "해외 발급 신용카드로 신칸센 티켓을 살 수 있나요?",
-    a: "네, smartEX에서 살 수 있으며 일본 안팎에서 모두 예매할 수 있습니다. Visa, Mastercard, JCB, American Express, Diners Club, Discover를 사용할 수 있습니다. 카드가 3-D 시큐어를 지원해야 하고, 체크카드나 선불카드는 카드사가 거절할 수 있습니다. 카드사가 해외 결제 수수료를 받을 수 있습니다.",
+    a: "네, smartEX에서 살 수 있으며 일본 안팎에서 모두 예매할 수 있습니다. Visa, Mastercard, JCB, American Express, Diners Club, Discover를 사용할 수 있습니다. 카드가 3-D 시큐어를 지원해야 하고, 체크카드나 선불카드는 카드사가 거절할 수 있습니다. 카드사에서 해외 결제 수수료를 부과할 수 있습니다.",
   },
   {
     q: "도쿄–교토 신칸센은 얼마나 미리 예매할 수 있나요?",
@@ -148,7 +148,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "도쿄–교토 신칸센 요금이 오르나요?",
-    a: "노조미 지정석은 오릅니다. JR 도카이와 JR 서일본은 2026년 10월 16일, 2027년 7월 1일 이후 구매분부터 도쿄–교토 지정석 요금을 ¥700 올린다고 발표했습니다. 자유석 요금은 바뀌지 않습니다. 그린카 요금은 2027년 12월 15일 이후 승차분부터 오릅니다.",
+    a: "노조미 지정석은 오릅니다. JR 도카이와 JR 서일본은 2026년 10월 16일, 2027년 7월 1일 이후 구매분부터 도쿄–교토 지정석 요금을 ¥700 올린다고 발표했습니다. 자유석 요금은 바뀌지 않습니다. 그린카 요금은 2027년 12월 15일 이후 승차하는 열차부터 오릅니다.",
   },
 ];
 
@@ -156,22 +156,22 @@ const kyotoArrivalItems = [
   withKlookLocale(kyotoArrivalShinkansenPrep[0], LOCALE, {
     label: "교토역 주변 호텔",
     ctaLabel: "클룩에서 교토역 호텔 보기 →",
-    why: "신칸센이 이 역에 정차하므로 승강장에서 내린 뒤 몇 분 안에 짐을 맡길 수 있습니다.",
+    why: "신칸센이 이 역에 정차하므로 열차에서 내린 뒤 몇 분 안에 짐을 맡길 수 있습니다.",
   }),
   withKlookLocale(kyotoArrivalShinkansenPrep[1], LOCALE, {
     label: "시조가와라마치 주변 호텔",
     ctaLabel: "클룩에서 시조가와라마치 호텔 보기 →",
-    why: "이른 열차보다 저녁 식사와 기온 산책을 중시한다면 이쪽이 더 나은 숙박 지역입니다.",
+    why: "이른 열차보다 저녁 식사와 기온 산책을 중시한다면 이 지역에 숙소를 잡는 편이 좋습니다.",
   }),
   withKlookLocale(kyotoArrivalShinkansenPrep[2], LOCALE, {
-    label: "교토 하루 명소 버스 투어",
+    label: "교토 주요 명소 일일 버스 투어",
     ctaLabel: "교토 버스 투어 보기 →",
-    why: "긴카쿠지, 후시미이나리, 아라시야마는 시내의 서로 다른 방향에 있으므로 가이드 투어를 이용하면 이동 방법을 하나하나 알아볼 필요가 없습니다.",
+    why: "금각사(킨카쿠지), 후시미이나리, 아라시야마는 시내에서 서로 멀리 떨어져 있으므로 가이드 투어를 이용하면 이동 방법을 하나하나 알아볼 필요가 없습니다.",
   }),
   withKlookLocale(kyotoArrivalShinkansenPrep[3], LOCALE, {
     label: "교토·나라 당일 투어(기요미즈데라, 후시미이나리, 나라 공원)",
     ctaLabel: "교토·나라 투어 보기 →",
-    why: "기요미즈데라, 후시미이나리, 나라 공원을 한 번의 가이드 투어 예약으로 둘러봅니다. 열차로 도착한 다음 날 첫 일정에 맞습니다.",
+    why: "기요미즈데라, 후시미이나리, 나라 공원을 한 번의 가이드 투어 예약으로 둘러봅니다. 교토에 도착한 다음 날의 첫 일정으로 적합합니다.",
   }),
 ];
 
@@ -184,32 +184,32 @@ const tripPrepItems = [
   withKlookLocale(tokyoToKyotoTripPrep[1], LOCALE, {
     label: "교토역 주변 호텔",
     ctaLabel: "클룩에서 교토역 호텔 보기 →",
-    why: "신칸센이 정차하고 야간버스도 이곳에 도착하므로 몇 분 안에 짐을 맡길 수 있습니다.",
+    why: "신칸센과 야간버스가 모두 교토역에 도착하므로 몇 분 안에 짐을 맡길 수 있습니다.",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[2], LOCALE, {
     label: "시조가와라마치 주변 호텔",
     ctaLabel: "클룩에서 시조가와라마치 호텔 보기 →",
-    why: "이른 열차보다 저녁 식사와 기온 산책을 중시한다면 이쪽이 더 나은 숙박 지역입니다.",
+    why: "이른 열차보다 저녁 식사와 기온 산책을 중시한다면 이 지역에 숙소를 잡는 편이 좋습니다.",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[3], LOCALE, {
     label: "교토 후시미이나리 신사 소규모 그룹 워킹 투어",
     ctaLabel: "후시미이나리 워킹 투어 보기 →",
-    why: "교토역에서 JR로 금방이므로 도착 시간에 맞춰 넣기 가장 쉬운 반나절 가이드 투어입니다.",
+    why: "교토역에서 JR로 금방 갈 수 있으므로 도착 시간에 맞춰 넣기 가장 쉬운 반나절 가이드 투어입니다.",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[4], LOCALE, {
     label: "아라시야마 대나무숲 이른 아침 워킹 투어",
     ctaLabel: "아라시야마 워킹 투어 보기 →",
-    why: "이른 아침에 시작하므로 열차가 도착하는 날이 아니라 첫 하루 일정의 아침으로 예약하세요.",
+    why: "이른 아침에 시작하므로 교토에 도착하는 날이 아니라 다음 날처럼 하루를 온전히 쓰는 날의 아침으로 예약하세요.",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[5], LOCALE, {
-    label: "교토 하루 명소 버스 투어",
+    label: "교토 주요 명소 일일 버스 투어",
     ctaLabel: "교토 버스 투어 보기 →",
-    why: "긴카쿠지, 후시미이나리, 아라시야마는 시내의 서로 다른 방향에 있으므로 가이드 투어를 이용하면 이동 방법을 하나하나 알아볼 필요가 없습니다.",
+    why: "금각사(킨카쿠지), 후시미이나리, 아라시야마는 시내에서 서로 멀리 떨어져 있으므로 가이드 투어를 이용하면 이동 방법을 하나하나 알아볼 필요가 없습니다.",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[6], LOCALE, {
     label: "클룩 일본 eSIM",
     ctaLabel: "클룩 eSIM 보기 →",
-    why: "실시간 지도와 QR 티켓은 교토역에 내리는 순간부터 모바일 데이터가 필요합니다.",
+    why: "교토역에 내리는 순간부터 실시간 지도와 QR 티켓을 쓰려면 모바일 데이터가 필요합니다.",
   }),
 ];
 
@@ -279,9 +279,9 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             <p className={styles.verdictText}>
               <strong>도쿄에서 교토</strong>까지는 노조미 신칸센으로 <strong>약 2시간 15분</strong>이 걸리고, JR의 smartEX에서
               편도 지정석은 <strong>{NOZOMI_RESERVED}</strong>입니다(성인, 평상시, {CHECKED} 확인). 가장 싼 방법은 야간
-              고속버스로, 서일본 JR 버스의 수량 한정 최저 요금 기준 <strong>{BUS_FROM}부터</strong>입니다. 7일권 JR 패스는
+              고속버스로, 서일본 JR 버스의 한정 판매 최저 요금 기준 <strong>{BUS_FROM}부터</strong>입니다. 7일권 JR 패스는
               해외 여행사에서 <strong>¥53,000</strong>이므로, smartEX 기준 {ROUND_TRIP_NOZOMI}인 도쿄–교토 왕복만으로는
-              이득이 아닙니다. 이 페이지는 도쿄에서 서쪽으로 가는 여정을 다룹니다. 교토역에서 출발하는 돌아오는 열차는{" "}
+              이득이 아닙니다. 이 페이지는 도쿄에서 교토로 가는 여정을 다룹니다. 교토역에서 도쿄로 돌아가는 열차는{" "}
               <Link href="/ko/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
                 교토 도쿄 신칸센
               </Link>{" "}
@@ -301,8 +301,8 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
         <KlookTripPrep
           headingLevel={3}
           label="신칸센과 함께 예약"
-          heading="좌석과 함께 예약할 교토의 호텔과 투어"
-          intro="열차는 교토역에서 끝납니다. 도착한 뒤 묵을 호텔과 시내 곳곳에 흩어진 명소를 둘러볼 가이드 투어는 신칸센을 예매할 때 함께 정해 두세요."
+          heading="신칸센과 함께 예약하면 좋은 교토 호텔과 투어"
+          intro="신칸센은 교토역에 도착합니다. 도착한 뒤 묵을 호텔과 시내 곳곳에 흩어진 명소를 둘러볼 가이드 투어는 신칸센을 예매할 때 함께 정해 두세요."
           items={kyotoArrivalItems}
         />
 
@@ -314,8 +314,8 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>도쿄에서 교토까지 가장 좋은 방법은 무엇인가요?</h2>
           <p className={styles.bodyText}>
-            대부분의 여행자에게는 노조미 지정석입니다. 가장 빠른 열차이고 환승이 없으며 히카리보다 ¥320만 비쌉니다.
-            JR 패스가 있다면 히카리를, 하룻밤 잠보다 요금이 중요하다면 야간버스를 이용하세요. 모든 가격은 성인 1명 편도
+            대부분의 여행자에게는 노조미 지정석을 추천합니다. 가장 빠른 열차이고 환승이 없으며 히카리보다 ¥320밖에 비싸지 않습니다.
+            JR 패스가 있다면 히카리를, 편한 잠보다 요금 절약이 중요하다면 야간버스를 이용하세요. 모든 가격은 성인 1명 편도
             기준이며 {CHECKED}에 확인했습니다.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
@@ -352,7 +352,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>신칸센 요금</span>
           <h2 className={styles.sectionTitle}>도쿄 교토 신칸센 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            smartEX 기준 노조미 지정석은 <strong>{NOZOMI_RESERVED}</strong>, 히카리와 고다마는{" "}
+            smartEX 기준 지정석 요금은 노조미 <strong>{NOZOMI_RESERVED}</strong>, 히카리와 고다마{" "}
             <strong>{HIKARI_RESERVED}</strong>입니다. 지정석과 그린카는 비수기에 ¥200 저렴하고, 성수기에는 ¥200, 최성수기에는
             ¥400 비쌉니다.
           </p>
@@ -388,17 +388,17 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
               도쿄 오사카 신칸센
             </Link>
             의 경우 JR이 안내하는 노조미 지정석 요금은 ¥14,720으로 smartEX의 ¥14,520보다 비싸므로, 교토까지도 약 ¥200 더
-            든다고 보면 됩니다. JR은 도쿄–교토의 역 구매 요금을 읽을 수 있는 표로 공개하지 않으므로 여기에는 적지 않았습니다.
+            든다고 보면 됩니다. JR은 도쿄–교토 구간의 역 구매 요금을 요금표로 공개하지 않으므로 여기에는 적지 않았습니다.
           </p>
           <p className={styles.bodyText}>
             <strong>2027년에 요금이 바뀝니다.</strong> JR 도카이와 JR 서일본은 2026년 10월 16일, 2027년 7월 1일 이후
             구매분부터 도쿄–교토 노조미 지정석 요금을 ¥700 올린다고 발표했습니다. 자유석은 그대로이고, 그린카 요금은
-            2027년 12월 15일 이후 승차분부터 오릅니다.
+            2027년 12월 15일 이후 승차하는 열차부터 오릅니다.
           </p>
           <p className={styles.bodyText}>
             <strong>smartEX와 해외 발급 카드.</strong> smartEX에서는 Visa, Mastercard, JCB, American Express, Diners Club,
             Discover를 사용할 수 있고 일본 밖에서도 예매할 수 있습니다. 카드가 3-D 시큐어를 지원해야 하며, 체크카드나
-            선불카드는 거절될 수 있습니다. 카드 등록이 안 된다면 클룩에서도 같은 구간을 날짜와 좌석 등급별로 판매합니다.
+            선불카드로는 결제가 거절될 수 있습니다. 카드 등록이 안 된다면 클룩에서도 같은 구간의 신칸센 티켓을 날짜와 좌석 등급별로 판매합니다.
             신칸센 가이드의{" "}
             <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>
               신칸센 티켓 구매 방법(영어)
@@ -410,7 +410,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
               도쿄 오사카 신칸센 가이드
             </Link>
-            에서 다음 역까지의 정보를,{" "}
+            에서 오사카까지의 정보를,{" "}
             <Link href="/ko/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
               교토 도쿄 신칸센 가이드
             </Link>
@@ -432,8 +432,8 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             ¥650만 비싸고, JR 도카이도 좌석을 확실히 확보하려면 지정석을 예매하라고 안내합니다.
           </p>
           <p className={styles.bodyText}>
-            아래 날짜에는 선택의 여지가 없습니다. 노조미 전 차량이 지정석이 되고, 히카리와 고다마에만 자유석 차량이 남는데
-            JR 도카이는 이 자유석이 매우 혼잡할 수 있다고 경고합니다. {CHECKED} 확인:
+            아래 날짜에는 노조미 자유석을 이용할 수 없습니다. 노조미 전 차량이 지정석이 되고, 히카리와 고다마에서만 자유석 차량이 운영되는데
+            JR 도카이는 이 자유석이 매우 혼잡할 수 있다고 안내합니다. {CHECKED} 확인:
           </p>
           <ul className={styles.bodyList}>
             {nozomiAllReservedPeriods.map((period) => (
@@ -454,7 +454,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>JR 패스 규정</span>
           <h2 className={styles.sectionTitle}>JR 패스로 노조미를 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            패스만으로는 탈 수 없습니다. JR은 노조미와 미즈호의 모든 좌석에 패스를 사용할 수 없다고 안내하므로, 패스로 탈
+            패스만으로는 탈 수 없습니다. JR은 노조미와 미즈호는 어떤 좌석도 패스만으로는 이용할 수 없다고 안내하므로, 패스로 탈
             수 있는 히카리나 고다마를 이용하세요. 이 열차들은 좌석 지정에도 추가 요금이 없습니다.
           </p>
           <p className={styles.bodyText}>
@@ -469,7 +469,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>도쿄–교토만 간다면 JR 패스가 이득인가요?</h2>
           <p className={styles.bodyText}>
             아니요, 도쿄–교토 왕복만으로는 이득이 아닙니다. smartEX 지정석 2장은 노조미 {ROUND_TRIP_NOZOMI}, 히카리{" "}
-            {ROUND_TRIP_HIKARI}로 가장 저렴한 패스보다 훨씬 쌉니다.
+            {ROUND_TRIP_HIKARI}으로 가장 저렴한 패스보다 훨씬 쌉니다.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -497,7 +497,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             성인 가격, japanrailpass.net에서 {CHECKED} 확인. 해외 여행사 가격은 교환권 기준입니다.
           </p>
           <p className={styles.bodyText}>
-            같은 주에 히로시마나 가나자와처럼 열차 이동이 훨씬 많아지면 패스가 이득이 되기 시작합니다.{" "}
+            같은 주에 히로시마나 가나자와까지 가는 등 열차 이동이 훨씬 많아지면 패스가 더 저렴해지기 시작합니다.{" "}
             <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
               JR 패스 가이드(영어)
             </Link>
@@ -519,18 +519,18 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>도쿄에서 교토까지 가장 싸게 가는 방법은?</h2>
           <p className={styles.bodyText}>
             야간 고속버스로 <strong>{BUS_FROM}부터</strong>입니다. 서일본 JR 버스의 4열 좌석 세이슌 에코 드림의 슈퍼
-            도쿠와리 요금입니다. 이 요금의 좌석은 수량이 한정되어 있고 성인만 이용할 수 있으며 구매 후에는 변경할 수
+            도쿠와리 요금입니다. 이 할인 요금 좌석은 한정되어 있고 성인만 이용할 수 있으며 구매 후에는 변경할 수
             없습니다. 같은 버스의 일반 요금은 날짜에 따라 ¥3,300~¥12,500입니다.
           </p>
           <ul className={styles.bodyList}>
             <li><strong>운행사:</strong> JR 버스 간토와 서일본 JR 버스, 고속버스넷에서 판매</li>
-            <li><strong>좌석:</strong> 세이슌 에코 드림은 4열, 그랜드 드림은 3열로 ¥5,000부터(수량 한정 요금은 ¥4,400)</li>
+            <li><strong>좌석:</strong> 세이슌 에코 드림은 4열, 그랜드 드림은 3열로 ¥5,000부터(한정 판매 요금은 ¥4,400)</li>
             <li><strong>주간 버스:</strong> 서일본 JR 버스 안내 기준 ¥2,700부터</li>
             <li><strong>예매 시작:</strong> 보통 승차 1개월 1일 전 10:00부터</li>
           </ul>
           <p className={styles.bodyText}>
             2025년 4월 1일 개정 JR 버스 간토 시각표에서 버스는 21:50~23:20에 도쿄역을 출발해 약 7~8시간 뒤인 05:16~07:02에
-            교토역 가라스마 쪽에 도착했습니다. 그렇게 이른 시간에는 호텔에 들어가지 못할 가능성이 높으므로 짐을 맡길 곳을
+            교토역 가라스마 출구 쪽에 도착합니다. 그렇게 이른 시간에는 호텔 체크인이 어려울 가능성이 높으므로 짐을 맡길 곳을
             미리 정해 두세요. 요금은 {CHECKED}에 서일본 JR 버스에서 확인했습니다.
           </p>
         </section>
@@ -540,9 +540,9 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>신칸센에서 후지산은 어느 쪽에서 보이나요?</h2>
           <p className={styles.bodyText}>
             도쿄에서 교토로 갈 때는 오른쪽입니다. JR 도카이는{" "}
-            <strong>일반실은 E석, 그린카는 D석</strong>을 고르라고 안내하며, 후지산 안내 페이지에서도 산이 오른쪽에 있습니다.
-            JR 도카이는 날씨에 따라 후지산이 보이지 않을 수 있다고도 안내합니다. {CHECKED} 확인. 좌석 알파벳을 고르려면
-            지정석이 필요하므로 자유석으로는 이 풍경을 확실히 볼 수 없습니다.
+            <strong>일반실은 E석, 그린카는 D석</strong>을 고르라고 안내하며, 후지산 안내 페이지에서도 진행 방향 오른쪽에서 후지산이 보인다고 안내합니다.
+            JR 도카이는 날씨에 따라 후지산이 보이지 않을 수 있다고도 안내합니다. {CHECKED} 확인. 좌석 열(A~E)을 직접 고르려면
+            지정석이 필요하므로 자유석으로는 후지산이 보이는 쪽 좌석을 확보할 수 있다는 보장이 없습니다.
           </p>
         </section>
 
@@ -550,7 +550,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>도착 전</span>
           <h2 className={styles.sectionTitle}>교토에 도착하기 전에 무엇을 예약해야 하나요?</h2>
           <p className={styles.bodyText}>
-            열차와 첫 호텔, 그다음 시작 시간이 정해진 투어입니다. 도쿄에서 노조미를 타면 약 2시간 15분 뒤 교토에
+            먼저 열차와 도착 후 묵을 호텔, 그다음 시작 시간이 정해진 투어를 예약하세요. 도쿄에서 노조미를 타면 약 2시간 15분 뒤 교토에
             도착하므로 오전에 출발하면 오후를 자유롭게 쓸 수 있습니다. 야간버스로 도착했다면 첫날 오전 일정은 가볍게
             잡으세요.
           </p>
@@ -567,11 +567,11 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>
               교토 교통 가이드(영어)
             </Link>
-            에서 버스와 열차를 다룹니다. 하루밖에 없나요? 이 페이지는 이동 수단을 비교하고,{" "}
+            에서 버스와 열차를 다룹니다. 교토에서 하루만 보낼 예정인가요? 이 페이지는 이동 수단을 비교하고,{" "}
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" style={linkStyle}>
               도쿄에서 교토 당일치기(영어)
             </Link>
-            는 관광 일정을 짭니다. 두 도시에 5일을 쓴다면{" "}
+            에서 관광 일정을 안내합니다. 두 도시를 5일 동안 여행한다면{" "}
             <Link href="/guides/attractions/japan-5-day-itinerary" style={linkStyle}>
               일본 5일 일정(영어)
             </Link>
@@ -598,7 +598,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
                   <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" /><path d="M9 9v.01M9 12v.01M9 15v.01" />
                 </svg>
               </div>
-              <p className={styles.whoForTitle}>교토역은 출구가 두 쪽입니다</p>
+              <p className={styles.whoForTitle}>교토역은 출구가 두 방향으로 나뉩니다</p>
               <p className={styles.whoForDesc}>
                 JR 야간버스는 가라스마 쪽에 정차하고, 신칸센 개찰구는 하치조 쪽에 있습니다. 짐을 들고 출발하기 전에 호텔이
                 어느 쪽에 있는지 확인하세요.
@@ -657,7 +657,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>일본 철도 여행을 계획 중인가요?</h2>
             <p className={styles.ctaBannerDesc}>
-              JR 패스와 개별 승차권을 비교하고, 내 일정에서 패스가 이득인지 2026년 가격과 실제 노선 예시로 확인하세요.
+              JR 패스와 개별 승차권을 비교하고, 2026년 가격과 실제 노선 예시로 내 일정에서 패스가 더 저렴한지 확인하세요.
             </p>
             <Link href="/guides/transport/jr-pass-guide" className={styles.ctaBannerBtn}>
               JR 패스 가이드 읽기(영어) →

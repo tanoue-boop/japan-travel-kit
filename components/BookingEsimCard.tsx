@@ -62,10 +62,10 @@ const COPY: Record<Locale, Copy> = {
   "zh-tw": {
     eyebrow: "訂完票之後",
     title: "出發前先準備好日本 eSIM",
-    intro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。從抵達機場開始，就能用手機查門票、地圖和電車時刻表。",
+    intro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。抵達機場後，就能用手機查詢門票、地圖與電車時刻表。",
     guideEyebrow: "日本行動上網",
     guideIntro: "出發前掃描 QR Code 完成設定，抵達後馬上就能上網。從抵達機場開始，就能用手機查地圖和電車時刻表。",
-    lowest: "已查核方案中價格最低的選擇",
+    lowest: "在我們確認過價格的方案中最便宜",
     simbyeFrom: "{price} 起（{plan}）",
     simbyeCode: "輸入折扣碼 {code} 享 {percent}% 折扣：{discounted}",
     simbyeCta: "查看 Simbye，{price} 起 →",
@@ -75,7 +75,7 @@ const COPY: Record<Locale, Copy> = {
     days: "{n} 天",
   },
   "zh-cn": {
-    eyebrow: "订好门票后",
+    eyebrow: "订好票后",
     title: "别忘了在出发前准备日本 eSIM",
     intro: "出发前扫描二维码完成设置，抵达日本后马上就能上网。抵达日本机场后，就可以用手机查看电子门票、地图和电车时刻表。",
     guideEyebrow: "日本手机上网",
@@ -86,7 +86,7 @@ const COPY: Record<Locale, Copy> = {
     simbyeCta: "查看 Simbye，{price} 起 →",
     klookTag: "可与其他 Klook 订单统一管理",
     klookCta: "查看 Klook eSIM →",
-    note: "以上部分链接为推广联盟链接，你无需支付额外费用，我们可能获得佣金。Simbye 价格核查日期：{date}。Klook 未注明起售价对应的具体套餐，因此无法在相同条件下直接比较两者的价格。",
+    note: "以上部分链接为推广联盟链接，你无需支付额外费用，我们可能获得佣金。Simbye 价格核实日期：{date}。Klook 未注明起售价对应的具体套餐，因此无法在相同条件下直接比较两者的价格。",
     days: "{n} 天",
   },
   ko: {
@@ -101,7 +101,7 @@ const COPY: Record<Locale, Copy> = {
     simbyeCta: "Simbye {price}부터 보기 →",
     klookTag: "클룩에서 예약한 다른 상품과 함께 관리할 수 있습니다",
     klookCta: "클룩 eSIM 보기 →",
-    note: "제휴 링크이며, 추가 비용 없이 저희가 수수료를 받을 수 있습니다. Simbye 요금 확인일: {date}. 클룩의 시작 가격은 요금제가 표시되지 않아 같은 조건으로 비교할 수 없습니다.",
+    note: "제휴 링크이며, 추가 비용 없이 저희가 수수료를 받을 수 있습니다. Simbye 요금 확인일: {date}. 클룩의 최저 가격은 어떤 요금제인지 표시되지 않아 같은 조건으로 비교할 수 없습니다.",
     days: "{n}일",
   },
   th: {

@@ -40,10 +40,10 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>兼六園門票成人（18 歲以上）¥320</strong>，6～17 歲 ¥100。65 歲以上出示可證明年齡的證件即可免費入園，另有 12 月 31 日至 1 月 3 日等所有人都能免費入園的日子。
+            兼六園的<strong>成人門票（18 歲以上）為 ¥320</strong>，6～17 歲為 ¥100。65 歲以上遊客出示年齡證明文件即可免費入園，此外，12 月 31 日至 1 月 3 日等指定日期開放所有遊客免費入園。
           </p>
           <p className={styles.bodyText}>
-            10 月 16 日至 2 月底每天 <strong>8:00–17:00</strong> 開放（最後入園 16:30）。這段期間在收費時段開始前，也可從 6:00 起經由兩個入口免費入園。Klook 有販售入園門票。兼六園資訊於{CHECKED}確認。
+            10 月 16 日至 2 月底每天 <strong>8:00–17:00</strong> 開放（最晚入場時間 16:30）。這段期間也可於收費時段開始前，自 6:00 起由兩處入口免費入園。Klook 有販售入園門票。兼六園相關資訊已於{CHECKED}確認。
           </p>
         </>
       }
@@ -56,7 +56,7 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
       ]}
       verdict={
         <>
-          <strong>重點整理：</strong>門票費用不高，事先購票的好處主要是不用在售票處排隊；早起的話，7:45 前可以免費參觀庭園。
+          <strong>重點整理：</strong>門票價格不高，提前購票主要是為了省去現場排隊買票的時間；如果起得早，7:45 前即可免費參觀庭園。
         </>
       }
       sections={[
@@ -65,7 +65,7 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
           title: "兼六園門票多少錢？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              團體票成人 ¥250、兒童 ¥80。免費開放日為櫻花季的一週、百萬石祭、8 月 14～16 日、11 月 3 日，以及 12 月 31 日至 1 月 3 日。時雨亭茶屋另外收費。
+              團體票價為成人 ¥250、兒童 ¥80。免費入園日包括櫻花季期間的一週、百萬石祭期間、8 月 14～16 日、11 月 3 日，以及 12 月 31 日至 1 月 3 日。時雨亭的茶席費用另計。
             </p>
           ),
           table: {
@@ -73,25 +73,25 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
             rows: [
               ["成人（18 歲以上）", "¥320"],
               ["兒童（6～17 歲）", "¥100"],
-              ["團體成人", "¥250"],
-              ["團體兒童", "¥80"],
+              ["成人團體票", "¥250"],
+              ["兒童團體票", "¥80"],
               ["65 歲以上（出示證件）", "免費"],
             ],
             note: (
               <>
-                官方票價，{CHECKED}確認。{" "}
+                官方票價，已於{CHECKED}確認。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>官方資料來源</a>。{" "}
-                指定的免費開放日與清晨入園時段，所有人皆可免費入園。Klook 的門票依 Klook 自訂的價格販售。
+                在指定免費入園日及清晨免費入園時段，所有遊客皆可免費入園。Klook 販售的門票以平台所列價格為準。
               </>
             ),
           },
         },
         {
           label: "開放時間與入口",
-          title: "兼六園開放時間是幾點？",
+          title: "兼六園的開放時間為何？",
           body: (
             <p className={styles.bodyText}>
-              10 月 16 日至 2 月底為 8:00–17:00（最後入園 16:30）；3 月 1 日至 10 月 15 日為 7:00–18:00（最後入園 17:30），每天開放。11 月 1 日至 2 月底的清晨免費入園時段為 6:00–7:45（最後入園 7:30），只能從蓮池門口與隨身坂口進入。{" "}
+              10 月 16 日至 2 月底為 8:00–17:00（最晚入場時間 16:30）；3 月 1 日至 10 月 15 日為 7:00–18:00（最晚入場時間 17:30），每天開放。11 月 1 日至 2 月底的清晨免費入園時段為 6:00–7:45（最晚入場時間 7:30），只能從蓮池門口與隨身坂口進入。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方開放時間</a>。
             </p>
           ),
@@ -99,31 +99,31 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
         },
       ]}
       sameDay={{
-        heading: "同一趟旅程：金澤與白川鄉",
-        intro: "兼六園位於金澤市中心，很適合與以下行程安排在一起。",
+        heading: "金澤與白川鄉順遊推薦",
+        intro: "兼六園位於金澤市中心，很適合搭配以下行程一同規劃。",
         tours: [
           withKlookLocale(vasaraKimonoKanazawa, LOCALE, {
             title: "VASARA 金澤和服租借",
-            desc: "一日和服或浴衣租借，金澤城與兼六園附近都有分店，可以穿著和服參觀庭園與茶屋",
+            desc: "和服或浴衣一日租借，在金澤城與兼六園附近皆設有分店，方便遊客穿著和服遊覽庭園及茶屋",
           }),
           withKlookLocale(shirakawagoGokayamaKanazawaBusTour, LOCALE, {
             title: "金澤出發 白川鄉、五箇山與飛驒高山巴士之旅",
-            desc: "從金澤出發，除了白川鄉與高山老街，也會造訪五箇山的村落",
+            desc: "從金澤出發，走訪白川鄉、高山老街及五箇山的村落",
           }),
           withKlookLocale(jrHokurikuAreaPass, LOCALE, {
             title: "JR 北陸地區鐵路周遊券（4 日）",
-            desc: "4 天內可搭乘敦賀至黑部宇奈月溫泉之間北陸新幹線的自由席，以及福井、石川、富山的 JR 路線",
+            desc: "4 天內可搭乘敦賀至黑部宇奈月溫泉區間的北陸新幹線自由席，以及福井、石川、富山的 JR 列車",
           }),
         ],
       }}
       links={
         <p className={styles.bodyText}>
           完整行程請參考<Link href="/guides/attractions/kanazawa-2-day-itinerary" hrefLang="en" style={linkStyle}>金澤兩日行程（英文）</Link>與
-          <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>東京搭火車到金澤（英文）</Link>。冬季一日遊可搭巴士前往
-          <Link href="/zh-tw/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>白川鄉冬季點燈</Link>；從金澤出發的
+          <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>東京搭火車到金澤（英文）</Link>。冬季一日遊可搭乘巴士前往
+          <Link href="/zh-tw/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>白川鄉</Link>欣賞冬季點燈；從金澤出發的
           <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>白川鄉與高山一日遊（英文）</Link>
-          全程 8～10 小時，附英語導遊；
-          <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>北陸地區鐵路周遊券（英文）</Link>可搭乘這一帶的列車。
+          行程長達 8～10 小時，由英語導遊帶領；
+          持<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>北陸地區鐵路周遊券（英文）</Link>即可搭乘這一帶的列車。
         </p>
       }
       faq={[
@@ -132,8 +132,8 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
           a: `成人（18 歲以上）¥320，6～17 歲 ¥100。65 歲以上出示證件即可免費入園。${CHECKED}確認。`,
         },
         {
-          q: "冬季開放時間是幾點？",
-          a: "10 月 16 日至 2 月底為 8:00 至 17:00，最後入園 16:30。",
+          q: "冬季的開放時間為何？",
+          a: "10 月 16 日至 2 月底的開放時間為 8:00 至 17:00，最晚入場時間為 16:30。",
         },
         {
           q: "可以免費入園嗎？",
@@ -141,11 +141,11 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
         },
         {
           q: "每天都開放嗎？",
-          a: "是的。庭園每天開放，只有時雨亭茶屋在年末年始休息。",
+          a: "是的。庭園每天開放，僅時雨亭在年末年始休息。",
         },
         {
           q: "有聯票嗎？",
-          a: "有。兼六園官方列出兼六園 Plus One 入園券（兼六園プラスワン）等聯票。",
+          a: "有。兼六園官方網站列有「兼六園 Plus One 入園券」（兼六園プラスワン）等聯票。",
         },
       ]}
       related={[
@@ -156,7 +156,7 @@ export default function ZhTwKenrokuenGardenTicketsPage({ updated }: { updated: P
       ]}
       banner={{
         title: "金澤名園兼六園",
-        desc: "兼六園入園門票。",
+        desc: "兼六園入園券。",
         label: "查看兼六園門票 →",
       }}
     />

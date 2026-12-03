@@ -263,7 +263,7 @@ const COPY: Record<Locale, Copy> = {
     desc: "일본을 찾는 외국인 여행자를 위한 실용 정보. 여행 출발 전에 필요한 정보를 미리 확인해 보세요.",
     followLabel: "팔로우",
     rights: "All rights reserved.",
-    affiliate: "이 사이트에는 제휴 링크가 포함됩니다. 링크로 예약하면 저희가 수수료를 받을 수 있으며, 고객님이 지불하는 금액은 달라지지 않습니다.",
+    affiliate: "이 사이트에는 제휴 링크가 포함됩니다. 링크로 예약하면 저희가 수수료를 받을 수 있으며, 이용자가 내는 금액은 달라지지 않습니다.",
     homeHref: LOCALE_HOME.ko,
     langLabel: "언어",
     cols: koCols,

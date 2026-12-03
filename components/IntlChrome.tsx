@@ -72,7 +72,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
   ko: {
     disclosureLabel: "제휴 링크 안내: ",
     disclosureText:
-      "이 페이지의 일부 링크는 제휴 링크입니다. 이 링크로 예약하시면 저희가 소액의 수수료를 받을 수 있으며, 고객님이 지불하는 금액은 달라지지 않습니다.",
+      "이 페이지의 일부 링크는 제휴 링크입니다. 이 링크로 예약하시면 저희가 소액의 수수료를 받을 수 있으며, 이용자가 내는 금액은 달라지지 않습니다.",
     disclosureLink: "전체 고지 사항(영어) →",
     faqHeading: "자주 묻는 질문",
     relatedLabel: "함께 읽기",
@@ -89,7 +89,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
     faqHeading: "คำถามที่พบบ่อย",
     relatedLabel: "อ่านต่อ",
     relatedTitle: "คู่มือเที่ยวอื่น ๆ",
-    relatedArrow: "ดูไกด์ →",
+    relatedArrow: "อ่านคู่มือ →",
     crumbSep: " / ",
     labelSep: ": ",
   },

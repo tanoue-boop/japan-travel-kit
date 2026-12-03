@@ -34,16 +34,16 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
       title="겐로쿠엔 입장료 2026: 운영 시간, 무료 입장"
       description="겐로쿠엔 입장료는 성인 ¥320, 6~17세 ¥100입니다. 10월 중순부터 2월까지 8:00~17:00에 운영하고, 이른 아침 무료 입장과 무료 개원일이 있습니다."
       h1="겐로쿠엔 입장료 2026: 요금, 운영 시간, 무료 입장"
-      subtitle="가나자와의 대표 정원인 겐로쿠엔의 입장료, 겨울 운영 시간, 무료로 들어갈 수 있는 이른 아침과 무료 개원일을 정리했습니다."
+      subtitle="가나자와의 대표 정원인 겐로쿠엔의 입장료, 겨울 운영 시간, 이른 아침 무료 입장 시간과 무료 개원일을 정리했습니다."
       badges={[`${CHECKED} 확인`, "성인 ¥320", "연중무휴"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>겐로쿠엔 입장료는 성인(18세 이상) ¥320</strong>, 6~17세 ¥100입니다. 65세 이상은 나이를 확인할 수 있는 신분증을 제시하면 무료이고, 12월 31일~1월 3일 등 모든 사람이 무료로 입장할 수 있는 날도 있습니다.
+            <strong>겐로쿠엔 입장료는 성인(18세 이상) ¥320</strong>, 6~17세 ¥100입니다. 65세 이상은 나이를 확인할 수 있는 신분증을 제시하면 무료이고, 12월 31일~1월 3일 등 누구나 무료로 입장할 수 있는 날도 있습니다.
           </p>
           <p className={styles.bodyText}>
-            10월 16일부터 2월 말까지는 매일 <strong>8:00~17:00</strong>(입장 마감 16:30)에 운영합니다. 이 기간에는 유료 운영 시간 전인 6:00부터 입구 두 곳으로 무료 입장할 수도 있습니다. 클룩에서 입장권을 판매합니다. 겐로쿠엔 정보는 {CHECKED}에 확인했습니다.
+            10월 16일부터 2월 말까지는 매일 <strong>8:00~17:00</strong>(입장 마감 16:30)에 운영합니다. 이 기간에는 유료 입장 시간 전인 6:00부터 입구 두 곳을 통해 무료로 입장할 수도 있습니다. 클룩에서 입장권을 판매합니다. 겐로쿠엔 정보는 {CHECKED}에 확인했습니다.
           </p>
         </>
       }
@@ -56,7 +56,7 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
       ]}
       verdict={
         <>
-          <strong>요약:</strong> 입장료가 저렴하므로 입장권을 미리 사 두면 주로 매표소 줄을 서지 않아도 된다는 점이 장점입니다. 일찍 일어난다면 7:45 전에 정원을 무료로 볼 수 있습니다.
+          <strong>요약:</strong> 입장료가 저렴하므로 입장권을 미리 사 두는 가장 큰 장점은 매표소에서 줄을 서지 않아도 된다는 점입니다. 아침 일찍 방문하면 7:45 전에 정원을 무료로 관람할 수 있습니다.
         </>
       }
       sections={[
@@ -81,7 +81,7 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
               <>
                 공식 요금, {CHECKED} 확인.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>공식 출처</a>.{" "}
-                정해진 무료 개원일과 이른 아침 입장 시간에는 누구나 무료입니다. 클룩 입장권은 클룩이 정한 가격으로 판매됩니다.
+                정해진 무료 개원일과 이른 아침 입장 시간에는 누구나 무료입니다. 클룩 입장권에는 클룩의 판매 가격이 적용됩니다.
               </>
             ),
           },
@@ -100,15 +100,15 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
       ]}
       sameDay={{
         heading: "함께 가기 좋은 곳: 가나자와와 시라카와고",
-        intro: "겐로쿠엔은 가나자와 중심부에 있어서 아래 일정과 함께하기 좋습니다.",
+        intro: "겐로쿠엔은 가나자와 중심부에 있어서 아래 관광과 함께 즐기기 좋습니다.",
         tours: [
           withKlookLocale(vasaraKimonoKanazawa, LOCALE, {
             title: "VASARA 가나자와 기모노 렌털",
-            desc: "가나자와성과 겐로쿠엔 근처에 지점이 있는 1일 기모노·유카타 렌털로, 입은 채로 정원과 다실을 둘러볼 수 있습니다",
+            desc: "가나자와성과 겐로쿠엔 근처에 매장이 있는 1일 기모노·유카타 렌털로, 기모노를 입은 채로 정원과 다실을 둘러볼 수 있습니다",
           }),
           withKlookLocale(shirakawagoGokayamaKanazawaBusTour, LOCALE, {
             title: "가나자와 출발 시라카와고, 고카야마, 히다다카야마 버스 투어",
-            desc: "시라카와고와 다카야마 옛 거리에 더해 고카야마 마을까지 둘러보는 가나자와 출발 투어입니다",
+            desc: "시라카와고와 다카야마 옛 거리와 고카야마 마을까지 둘러보는 가나자와 출발 투어입니다",
           }),
           withKlookLocale(jrHokurikuAreaPass, LOCALE, {
             title: "JR 호쿠리쿠 지역 패스(Hokuriku Area Pass, 4일)",
@@ -118,9 +118,9 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
       }}
       links={
         <p className={styles.bodyText}>
-          전체 일정은{" "}
+          여행 일정과 교통편은{" "}
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" hrefLang="en" style={linkStyle}>가나자와 2일 일정(영어)</Link>과{" "}
-          <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>도쿄에서 가나자와까지 열차로 가는 법(영어)</Link>을 보세요. 겨울 당일 여행이라면 버스로 갈 수 있는{" "}
+          <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>도쿄에서 가나자와까지 열차로 가는 법(영어)</Link>을 참고하세요. 겨울 당일치기 여행이라면 버스로 갈 수 있는{" "}
           <Link href="/ko/guides/attractions/shirakawago-winter-light-up" style={linkStyle}>시라카와고 겨울 야간 조명</Link>이 있고, 가나자와 출발{" "}
           <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>시라카와고·다카야마 당일 투어(영어)</Link>는 영어 가이드와 함께 8~10시간 동안 진행됩니다.{" "}
           <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>호쿠리쿠 지역 패스(Hokuriku Area Pass, 영어)</Link>로는 이 지역의 열차를 이용할 수 있습니다.
@@ -137,15 +137,15 @@ export default function KoKenrokuenGardenTicketsPage({ updated }: { updated: Pag
         },
         {
           q: "무료로 들어갈 수 있나요?",
-          a: "네. 이른 아침 무료 입장 시간(11월~2월 6:00~7:45, 렌치몬 입구와 즈이신자카 입구)과 12월 31일~1월 3일 같은 무료 개원일에는 무료입니다.",
+          a: "네. 이른 아침 무료 입장 시간(11월~2월 6:00~7:45, 렌치몬 입구와 즈이신자카 입구)과 12월 31일~1월 3일 같은 무료 개원일에는 입장료가 없습니다.",
         },
         {
           q: "매일 운영하나요?",
-          a: "네. 정원은 매일 운영하며, 연말연시에 쉬는 곳은 시구레테이 다실뿐입니다.",
+          a: "네. 정원은 연중무휴로 운영하며, 연말연시에는 시구레테이 다실만 쉽니다.",
         },
         {
           q: "통합 입장권이 있나요?",
-          a: "네. 겐로쿠엔은 겐로쿠엔 플러스 원(兼六園プラスワン) 입장권 같은 통합 입장권을 안내하고 있습니다.",
+          a: "네. 겐로쿠엔에서는 겐로쿠엔 플러스 원(兼六園プラスワン) 입장권 같은 통합 입장권을 안내하고 있습니다.",
         },
       ]}
       related={[

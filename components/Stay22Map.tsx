@@ -26,7 +26,7 @@ const COPY: Record<Locale, { title: (a: string) => string; caption: string }> = 
   },
   "zh-tw": {
     title: (a) => `${a}周邊住宿地圖`,
-    caption: "地圖由 Stay22 提供，價格與房間來自 Booking.com、Expedia 等合作網站。透過地圖預訂，我們會獲得分潤，您支付的價格不變。",
+    caption: "地圖由 Stay22 提供，房價與房型資訊來自 Booking.com、Expedia 等合作網站。透過地圖預訂，我們會獲得分潤，您支付的價格不變。",
   },
   "zh-cn": {
     title: (a) => `${a}周边住宿地图`,
@@ -38,7 +38,7 @@ const COPY: Record<Locale, { title: (a: string) => string; caption: string }> = 
   },
   th: {
     title: (a) => `แผนที่ที่พักใกล้${a}`,
-    caption: "แผนที่โดย Stay22 ราคาและห้องพักมาจาก Booking.com, Expedia และพันธมิตรอื่น การจองผ่านแผนที่นี้จ่ายค่าคอมมิชชันให้เราโดยคุณไม่ต้องจ่ายเพิ่ม",
+    caption: "แผนที่โดย Stay22 ข้อมูลราคาและห้องพักมาจาก Booking.com, Expedia และเว็บไซต์พันธมิตรอื่น ๆ เราได้รับค่าคอมมิชชันเมื่อคุณจองผ่านแผนที่นี้ โดยที่คุณไม่ต้องจ่ายเพิ่ม",
   },
 };
 

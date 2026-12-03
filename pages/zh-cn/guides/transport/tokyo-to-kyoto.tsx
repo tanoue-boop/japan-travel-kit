@@ -37,7 +37,7 @@ const ROUTE = "/zh-cn/guides/transport/tokyo-to-kyoto";
 const TITLE = "东京到京都新干线 2026：票价、车程时间与最便宜的方式";
 const H1 = "东京去京都怎么走 2026：新干线票价、车程时间与最便宜的方式";
 const DESC =
-  "东京到京都新干线：希望号指定席 ¥13,970、约 2 小时 15 分，夜行巴士 ¥2,500 起，JR Pass 只走一次往返不划算。";
+  "东京到京都新干线：希望号指定席 ¥13,970、约 2 小时 15 分，夜行巴士 ¥2,500 起，JR Pass 仅往返一次并不划算。";
 
 const CHECKED = dateLabel("2026-11-07", LOCALE);
 
@@ -80,18 +80,18 @@ const optionsTable = [
     option: "回声号新干线",
     time: "约 3 小时 40 分",
     price: `指定席 ${HIKARI_RESERVED}`,
-    best: "很少值得选：票价与光号相同，却慢 1 小时",
+    best: "不太推荐：票价与光号相同，却要多花 1 小时",
     source: `时间：JR东海 Tours。票价：${SMARTEX_SOURCE}`,
   },
   {
-    option: "夜行巴士，每排 4 座（Seishun Eco Dream）",
+    option: "夜行巴士，每排 4 个座位（Seishun Eco Dream）",
     time: "约 7–8 小时",
     price: "¥3,300–¥12,500；限量 Super Tokuwari 票价 ¥2,500–¥2,900",
     best: "票价最低，还能省下一晚住宿",
     source: `票价：西日本JR巴士，${CHECKED}核实。时间：JR巴士关东时刻表（2025 年 4 月 1 日修订）`,
   },
   {
-    option: "夜行巴士，每排 3 座（Grand Dream）",
+    option: "夜行巴士，每排 3 个座位（Grand Dream）",
     time: "约 7–8 小时",
     price: "¥5,000–¥14,500；限量 Tokuwari 票价 ¥4,400–¥14,000",
     best: "夜间出行，座位更宽敞",
@@ -101,8 +101,8 @@ const optionsTable = [
 
 const seatTable = [
   { seat: "自由席", nozomi: NON_RESERVED, hikari: NON_RESERVED, note: "不保证有座位" },
-  { seat: "普通车厢指定席", nozomi: NOZOMI_RESERVED, hikari: HIKARI_RESERVED, note: "指定列车上的固定座位" },
-  { seat: "绿色车厢（Green Car）", nozomi: NOZOMI_GREEN, hikari: HIKARI_GREEN, note: "只有指定席，座位更宽" },
+  { seat: "普通车厢指定席", nozomi: NOZOMI_RESERVED, hikari: HIKARI_RESERVED, note: "指定班次列车上的预留座位" },
+  { seat: "绿色车厢（Green Car）", nozomi: NOZOMI_GREEN, hikari: HIKARI_GREEN, note: "全部为指定席，座位更加宽敞" },
 ];
 
 const passTable = [
@@ -121,11 +121,11 @@ const nozomiAllReservedPeriods = [
 const faqItems: FaqItem[] = [
   {
     q: "从东京到京都最便宜的方式是什么？",
-    a: `夜行高速巴士。西日本JR巴士公布每排 4 座的 Seishun Eco Dream 限量 Super Tokuwari 票价为 ¥2,500–¥2,900，同一班车的普通票价按日期为 ¥3,300–¥12,500。${CHECKED}核实。低价票数量有限，购买后不能更改。`,
+    a: `夜行高速巴士。西日本JR巴士公布每排 4 个座位的 Seishun Eco Dream 限量 Super Tokuwari 票价为 ¥2,500–¥2,900，同一班车的普通票价因日期而异，为 ¥3,300–¥12,500。${CHECKED}核实。低价票数量有限，购买后不能更改。`,
   },
   {
     q: "乘新干线去京都可以用 JR Pass 吗？",
-    a: `可以乘坐光号和回声号，无需另付费用。仅凭 JR Pass 无法乘坐希望号。持票人购买专用车票即可乘坐希望号，东京到京都为 ${NOZOMI_TICKET}，每次乘坐需要 1 张，而且只能在日本境内购买。`,
+    a: `可以乘坐光号和回声号，无需另付费用。仅凭 JR Pass 无法乘坐希望号。持票人购买专用车票即可乘坐希望号，东京到京都为 ${NOZOMI_TICKET}，每次乘车均需购买 1 张，而且只能在日本境内购买。`,
   },
   {
     q: "东京到京都新干线要多久？",
@@ -137,19 +137,19 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "从东京到京都可以坐夜行巴士吗？",
-    a: "可以。JR巴士关东与西日本JR巴士运营的 Dream 号在夜间从东京站发车，第二天清晨到达京都站乌丸口。按 2025 年 4 月 1 日修订的时刻表，东京到京都约需 7 至 8 小时，到达时间为 05:16 至 07:02。时刻会调整，订票前请确认出行日期的班次。",
+    a: "可以。JR 巴士关东与西日本 JR 巴士运营的 Dream 系列巴士于夜间从东京站发车，第二天清晨到达京都站乌丸口。按 2025 年 4 月 1 日修订的时刻表，东京到京都约需 7 至 8 小时，到达时间为 05:16 至 07:02。时刻会调整，订票前请确认出行日期的班次。",
   },
   {
     q: "可以用日本境外发行的信用卡买新干线车票吗？",
-    a: "可以，在 smartEX 购买，日本境内外都能订票。可以使用 Visa、Mastercard、JCB、American Express、Diners Club 和 Discover。信用卡必须支持 3-D Secure，借记卡或预付卡可能被发卡机构拒绝。发卡机构可能另收境外交易手续费。",
+    a: "可以，在 smartEX 购买，日本境内外都能订票。可以使用 Visa、Mastercard、JCB、American Express、Diners Club 和 Discover。信用卡必须支持 3-D Secure，使用借记卡或预付卡付款时，交易可能被发卡机构拒绝。发卡机构可能另收境外交易手续费。",
   },
   {
     q: "东京到京都新干线可以提前多久购票？",
-    a: "smartEX 从乘车日 1 年前的上午 5:30 开始售票，直到发车前 4 分钟。持 JR Pass 的旅客可从列车出发 1 个月前的上午 10:00 起预约座位。",
+    a: "smartEX 从乘车日 1 年前的上午 5:30 开始售票，直到发车前 4 分钟。持有 JR Pass 的旅客可从乘车日期前 1 个月的上午 10:00 起预订座位。",
   },
   {
     q: "东京到京都新干线票价会涨吗？",
-    a: "希望号指定席会涨。JR东海与 JR西日本于 2026 年 10 月 16 日宣布，2027 年 7 月 1 日起购买的东京到京都指定席费用将上调 ¥700。自由席费用不变。绿色车厢费用从 2027 年 12 月 15 日起的乘车上调。",
+    a: "希望号指定席会涨。JR东海与 JR西日本于 2026 年 10 月 16 日宣布，自 2027 年 7 月 1 日起购买的东京至京都希望号指定席车票，票价将上调 ¥700。自由席费用不变。乘车日期为 2027 年 12 月 15 日及以后的绿色车厢车票，票价将上调。",
   },
 ];
 
@@ -157,22 +157,22 @@ const kyotoArrivalItems = [
   withKlookLocale(kyotoArrivalShinkansenPrep[0], LOCALE, {
     label: "京都站周边酒店",
     ctaLabel: "在 Klook 查看京都站酒店 →",
-    why: "新干线停靠京都站，下车后几分钟内就能寄放行李。",
+    why: "新干线停靠京都站，下车后几分钟就能寄存行李。",
   }),
   withKlookLocale(kyotoArrivalShinkansenPrep[1], LOCALE, {
     label: "四条河原町周边酒店",
     ctaLabel: "在 Klook 查看四条河原町酒店 →",
-    why: "如果晚上想去餐厅和祇园，而不是第二天一早赶车，这一带是更合适的住宿区域。",
+    why: "如果晚上想外出用餐、逛祇园，而不是第二天一早赶车，住在这一带更合适。",
   }),
   withKlookLocale(kyotoArrivalShinkansenPrep[2], LOCALE, {
-    label: "京都一日精华巴士游",
+    label: "京都经典景点巴士一日游",
     ctaLabel: "查看京都巴士一日游 →",
-    why: "金阁寺、伏见稻荷和岚山分散在市区不同方向，参加导览一日游就不用逐一安排换乘。",
+    why: "金阁寺、伏见稻荷大社和岚山位于市区不同方位，参加一日游即可省去自行规划换乘路线的麻烦。",
   }),
   withKlookLocale(kyotoArrivalShinkansenPrep[3], LOCALE, {
     label: "京都与奈良一日游（清水寺、伏见稻荷、奈良公园）",
     ctaLabel: "查看京都与奈良一日游 →",
-    why: "一次预订就能游览清水寺、伏见稻荷和奈良公园，适合乘车抵达后的第一个完整日。",
+    why: "一次预订就能游览清水寺、伏见稻荷和奈良公园，适合安排在抵达后的第一个整天。",
   }),
 ];
 
@@ -180,17 +180,17 @@ const tripPrepItems = [
   withKlookLocale(tokyoToKyotoTripPrep[0], LOCALE, {
     label: "东京 → 京都新干线车票",
     ctaLabel: "查看东京 → 京都车票 →",
-    why: "按日期和座位等级销售，出发前就能选好列车，并定下看富士山的 E 座。",
+    why: "按日期和座位等级销售，出发前即可选定列车班次，并预订可欣赏富士山景色的 E 座。",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[1], LOCALE, {
     label: "京都站周边酒店",
     ctaLabel: "在 Klook 查看京都站酒店 →",
-    why: "新干线停靠这里，夜行巴士也在这里下客，几分钟内就能寄放行李。",
+    why: "新干线和夜行巴士均在京都站停靠，几分钟就能寄存行李。",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[2], LOCALE, {
     label: "四条河原町周边酒店",
     ctaLabel: "在 Klook 查看四条河原町酒店 →",
-    why: "如果晚上想去餐厅和祇园，而不是第二天一早赶车，这一带是更合适的住宿区域。",
+    why: "如果晚上想外出用餐、逛祇园，而不是第二天一早赶车，住在这一带更合适。",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[3], LOCALE, {
     label: "京都伏见稻荷大社小团徒步导览",
@@ -200,17 +200,17 @@ const tripPrepItems = [
   withKlookLocale(tokyoToKyotoTripPrep[4], LOCALE, {
     label: "岚山竹林清晨徒步导览",
     ctaLabel: "查看岚山徒步导览 →",
-    why: "清晨出发，请安排在第一个完整日的早上，而不是列车抵达的那一天。",
+    why: "该行程需清晨出发，请安排在抵达后第一个整天的早上，而不是乘车抵达当天。",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[5], LOCALE, {
-    label: "京都一日精华巴士游",
+    label: "京都经典景点巴士一日游",
     ctaLabel: "查看京都巴士一日游 →",
-    why: "金阁寺、伏见稻荷和岚山分散在市区不同方向，参加导览一日游就不用逐一安排换乘。",
+    why: "金阁寺、伏见稻荷大社和岚山位于市区不同方位，参加一日游即可省去自行规划换乘路线的麻烦。",
   }),
   withKlookLocale(tokyoToKyotoTripPrep[6], LOCALE, {
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM 方案 →",
-    why: "从在京都站下车那一刻起，实时地图和二维码车票都需要上网。",
+    why: "从抵达京都站开始，查看实时地图和二维码车票都需要网络连接。",
   }),
 ];
 
@@ -242,10 +242,10 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            该买哪种列车和座位、什么时候购票，以及到达京都前要先安排好什么。
+            该选择哪种列车和座位、何时购票，以及抵达京都前需要提前安排哪些事项。
           </p>
           <div className={styles.heroBadges}>
-            {[`更新于 ${updatedLabel}`, "JR 与巴士票价（标注核实日期）", "看富士山的座位", "该预订什么"].map((t) => (
+            {[`更新于 ${updatedLabel}`, "JR 与巴士票价（标注核实日期）", "可欣赏富士山景色的座位", "该预订什么"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -274,14 +274,14 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>JR Pass</p>
-                <p className={styles.verdictStatValue}>7 日 ¥53,000：只走一次往返不划算</p>
+                <p className={styles.verdictStatValue}>7 日 ¥53,000：仅往返一次并不划算</p>
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>东京到京都</strong>乘希望号新干线<strong>约 2 小时 15 分</strong>，在 JR 的 smartEX 购买单程指定席为{" "}
+              从<strong>东京</strong>乘坐希望号新干线前往<strong>京都</strong><strong>约 2 小时 15 分</strong>，在 JR 的 smartEX 购买单程指定席为{" "}
               <strong>{NOZOMI_RESERVED}</strong>（成人、普通时期，{CHECKED}核实）。最便宜的方式是夜行高速巴士，按西日本JR巴士的限量最低票价计算
-              <strong> {BUS_FROM} 起</strong>。7 日 JR Pass 通过海外代理商购买为 <strong>¥53,000</strong>，只走一次东京到京都往返并不划算，smartEX
-              往返只要 {ROUND_TRIP_NOZOMI}。本页介绍从东京往西的行程；从京都站出发的回程请看{" "}
+              <strong> {BUS_FROM} 起</strong>。7 日 JR Pass 通过海外代理商购买为 <strong>¥53,000</strong>，仅在东京和京都之间往返一次并不划算，smartEX
+              往返只要 {ROUND_TRIP_NOZOMI}。本页介绍从东京前往京都的行程；从京都站出发的回程请看{" "}
               <Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
                 京都到东京新干线
               </Link>
@@ -301,8 +301,8 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
         <KlookTripPrep
           headingLevel={3}
           label="与车票一起预订"
-          heading="订好座位时，一并预订京都的酒店与导览"
-          intro="列车终点是京都站。到达后入住的酒店，以及游览分散在市区各处景点的导览一日游，都可以在买车票时一起安排。"
+          heading="预订车票时，一并安排京都的酒店和观光行程"
+          intro="乘坐新干线前往京都时，请在京都站下车。到达后入住的酒店，以及游览分散在市区各处景点的导览一日游，都可以在买车票时一起安排。"
           items={kyotoArrivalItems}
         />
 
@@ -314,14 +314,14 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>比较</span>
           <h2 className={styles.sectionTitle}>从东京到京都怎么去最好？</h2>
           <p className={styles.bodyText}>
-            对大多数人来说是希望号指定席：最快、不用换乘，而且只比光号贵 ¥320。持 JR Pass 请乘光号；比起一晚的睡眠更在意票价，就选夜行巴士。以下价格均为成人 1 名单程，{CHECKED}核实。
+            对大多数旅客来说，希望号指定席是最佳选择：最快、不用换乘，而且只比光号贵 ¥320。持有 JR Pass 的旅客请选择光号；如果比起夜间的睡眠质量更在意交通费用，就选择夜行巴士。以下均为 1 名成人的单程票价，{CHECKED}核实。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["交通方式", "时间", "价格", "适合谁", "资料来源与核实日期"].map((h) => (
+                    {["交通方式", "时间", "价格", "适合人群", "资料来源与核实日期"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -341,7 +341,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            价格可能变动，购买前请再确认。在来线列车与租车未列入，因为无法确认这条路线的运营方公布数字。
+            价格可能变动，购买前请再确认。在来线列车与租车未列入，因为无法核实运营方公布的该路线数据。
           </p>
         </section>
 
@@ -349,7 +349,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>新干线票价</span>
           <h2 className={styles.sectionTitle}>东京到京都新干线票价多少？</h2>
           <p className={styles.bodyText}>
-            在 smartEX 购买，希望号指定席 <strong>{NOZOMI_RESERVED}</strong>，光号或回声号 <strong>{HIKARI_RESERVED}</strong>。指定席和绿色车厢在淡季便宜 ¥200，旺季加 ¥200，最旺季加 ¥400。
+            在 smartEX 购买，希望号指定席 <strong>{NOZOMI_RESERVED}</strong>，光号或回声号 <strong>{HIKARI_RESERVED}</strong>。指定席和绿色车厢的票价在淡季下调 ¥200，旺季上调 ¥200，最旺季上调 ¥400。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -382,13 +382,13 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             <Link href="/zh-cn/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
               东京到大阪新干线
             </Link>
-            为例，JR 公布的希望号指定席为 ¥14,720，smartEX 为 ¥14,520，因此到京都也请预留约 ¥200 的差价。JR 没有以可读取的表格公布东京到京都的车站票价，所以本页不列出。
+            为例，JR 公布的希望号指定席为 ¥14,720，smartEX 为 ¥14,520，因此到京都也请预留约 ¥200 的差价。由于 JR 未以表格形式公布东京至京都的车站售票价格，因此本页不予列出。
           </p>
           <p className={styles.bodyText}>
-            <strong>2027 年票价调整。</strong>JR东海与 JR西日本于 2026 年 10 月 16 日宣布，2027 年 7 月 1 日起购买的东京到京都希望号指定席费用将上调 ¥700。自由席不变，绿色车厢费用从 2027 年 12 月 15 日起的乘车上调。
+            <strong>2027 年票价调整。</strong>JR东海与 JR西日本于 2026 年 10 月 16 日宣布，2027 年 7 月 1 日起购买的东京到京都希望号指定席费用将上调 ¥700。自由席不变，乘车日期为 2027 年 12 月 15 日及以后的绿色车厢车票，票价将上调。
           </p>
           <p className={styles.bodyText}>
-            <strong>在 smartEX 使用日本境外发行的银行卡。</strong>smartEX 接受 Visa、Mastercard、JCB、American Express、Diners Club 和 Discover，在日本境外也能订票。信用卡必须支持 3-D Secure，借记卡或预付卡可能被拒绝。如果你的卡无法注册，Klook 也按日期和座位等级销售同一路线。新干线指南中的{" "}
+            <strong>在 smartEX 使用日本境外发行的银行卡。</strong>smartEX 支持使用 Visa、Mastercard、JCB、American Express、Diners Club 和 Discover 银行卡付款，在日本境外也能订票。信用卡必须支持 3-D Secure，部分借记卡或预付卡可能无法使用。如果无法注册你的银行卡，也可以在 Klook 上按出行日期和座席等级购买同一路线的车票。新干线指南中的{" "}
             <Link href="/guides/transport/shinkansen-guide" style={linkStyle}>
               新干线购票方式（英文）
             </Link>
@@ -399,7 +399,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             <Link href="/zh-cn/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
               东京到大阪新干线指南
             </Link>
-            介绍下一站，{" "}
+            介绍如何继续前往大阪，{" "}
             <Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
               京都到东京新干线指南
             </Link>
@@ -414,12 +414,12 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>预约座位</span>
-          <h2 className={styles.sectionTitle}>东京到京都新干线需要预约座位吗？</h2>
+          <h2 className={styles.sectionTitle}>从东京到京都乘坐新干线需要提前预订座位吗？</h2>
           <p className={styles.bodyText}>
-            大多数日子不需要，但我们建议预约。Klook 的路线页面在 2026 年 11 月 13 日显示 433 班列车，从 06:00 到 21:31，下一班车通常不用等太久。指定席 {NOZOMI_RESERVED}，只比希望号自由席贵 ¥650，JR东海也建议想确保座位的旅客购买指定席。
+            大多数日期无需提前预订座位，但我们仍建议提前预订。Klook 的路线页面在 2026 年 11 月 13 日显示 433 班列车，从 06:00 到 21:31，下一班车通常不用等太久。指定席 {NOZOMI_RESERVED}，只比希望号自由席贵 ¥650，JR东海也建议想确保座位的旅客购买指定席。
           </p>
           <p className={styles.bodyText}>
-            以下日期没有选择：希望号全车都是指定席，只有光号和回声号保留自由席车厢，JR东海提醒这些车厢可能非常拥挤。{CHECKED}核实：
+            以下日期必须购买希望号指定席车票：希望号全车都是指定席，仅光号和回声号设有自由席车厢，JR东海提醒这些车厢可能非常拥挤。{CHECKED}核实：
           </p>
           <ul className={styles.bodyList}>
             {nozomiAllReservedPeriods.map((period) => (
@@ -427,7 +427,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             ))}
           </ul>
           <p className={styles.bodyText}>
-            其他日子，自由席车厢为希望号 1–2 号车、光号 1–5 号车、回声号 1–6 号和 13–16 号车，JR东海表示可能变动。超大行李需要购买带行李放置区的指定席，详见{" "}
+            其他日期，希望号的自由席设在 1–2 号车厢，光号设在 1–5 号车厢，回声号设在 1–6 号及 13–16 号车厢，JR东海表示可能变动。携带超大行李的旅客需要预订附带大件行李存放区的指定席，详见{" "}
             <Link href="/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen" style={linkStyle}>
               京都到东京新干线指南
             </Link>
@@ -439,18 +439,18 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>JR Pass 规则</span>
           <h2 className={styles.sectionTitle}>JR Pass 可以乘坐希望号吗？</h2>
           <p className={styles.bodyText}>
-            仅凭 JR Pass 无法乘坐。JR 表示 JR Pass 不适用于希望号和瑞穗号的任何座位，请乘坐 JR Pass 适用的光号或回声号，这些列车预约座位也无需另付费用。
+            仅凭 JR Pass 无法乘坐。JR 表示 JR Pass 不适用于希望号和瑞穗号的任何座位，请乘坐可使用 JR Pass 的光号或回声号，这些列车预约座位也无需另付费用。
           </p>
           <p className={styles.bodyText}>
-            想乘希望号，请购买持 JR Pass 旅客专用的希望号附加车票。东京或品川到京都为 <strong>{NOZOMI_TICKET}</strong>，绿色车厢、指定席和自由席同价，每次乘坐需要 1 张。乘车日 1 个月前开售，只能在日本境内的 JR 售票机、售票处和部分旅行社购买。{CHECKED}核实。
+            如需乘坐希望号，请另行购买 JR Pass 持有者专用的希望号附加车票。东京或品川到京都为 <strong>{NOZOMI_TICKET}</strong>，绿色车厢、指定席和自由席同价，每次乘车均需购买 1 张。于乘车日期前 1 个月开始发售，只能在日本境内的 JR 售票机、售票处和部分旅行社购买。{CHECKED}核实。
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR Pass 测算</span>
-          <h2 className={styles.sectionTitle}>只走东京到京都，JR Pass 是否划算？</h2>
+          <h2 className={styles.sectionTitle}>仅往返东京和京都，购买 JR Pass 划算吗？</h2>
           <p className={styles.bodyText}>
-            不划算，只走一次东京到京都往返并不划算。在 smartEX 买两张指定席，希望号 {ROUND_TRIP_NOZOMI}、光号 {ROUND_TRIP_HIKARI}，远低于最便宜的 JR Pass。
+            不划算，仅在东京和京都之间往返一次并不划算。在 smartEX 买两张指定席，希望号 {ROUND_TRIP_NOZOMI}、光号 {ROUND_TRIP_HIKARI}，远低于最便宜的 JR Pass。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -478,7 +478,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             成人价格，japanrailpass.net，{CHECKED}核实。海外代理商价格为兑换券（Exchange Order）价格。
           </p>
           <p className={styles.bodyText}>
-            同一周还有更多铁路行程，例如广岛或金泽时，JR Pass 才开始划算。我们的{" "}
+            如果同一周内还计划乘坐列车前往广岛或金泽等地，购买 JR Pass 才划算。我们的{" "}
             <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
               JR Pass 指南（英文）
             </Link>
@@ -499,16 +499,16 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>省钱方案</span>
           <h2 className={styles.sectionTitle}>从东京去京都最便宜怎么走？</h2>
           <p className={styles.bodyText}>
-            乘夜行高速巴士，<strong>{BUS_FROM} 起</strong>。这是西日本JR巴士每排 4 座 Seishun Eco Dream 的 Super Tokuwari 票价。该票价座位有限、仅限成人，购买后不能更改。同一班车的普通票价按日期为 ¥3,300–¥12,500。
+            乘夜行高速巴士，<strong>{BUS_FROM} 起</strong>。这是西日本JR巴士每排 4 个座位 Seishun Eco Dream 的 Super Tokuwari 票价。该优惠票数量有限，仅限成人购买，购票后不可更改。同一班车的普通票价因日期而异，为 ¥3,300–¥12,500。
           </p>
           <ul className={styles.bodyList}>
             <li><strong>运营方：</strong>JR巴士关东与西日本JR巴士，通过高速巴士网（Kousoku Bus Net）销售</li>
-            <li><strong>座位：</strong>Seishun Eco Dream 每排 4 座；Grand Dream 每排 3 座，¥5,000 起（限量票价 ¥4,400）</li>
+            <li><strong>座位：</strong>Seishun Eco Dream 每排 4 个座位；Grand Dream 每排 3 个座位，¥5,000 起（限量票价 ¥4,400）</li>
             <li><strong>日间巴士：</strong>西日本JR巴士公布 ¥2,700 起</li>
             <li><strong>开售时间：</strong>通常为乘车日 1 个月零 1 天前的 10:00</li>
           </ul>
           <p className={styles.bodyText}>
-            按 2025 年 4 月 1 日修订的 JR巴士关东时刻表，巴士于 21:50 至 23:20 从东京站发车，约 7 至 8 小时后的 05:16 至 07:02 到达京都站乌丸口。酒店通常不能这么早入住，请提前想好行李寄放地点。票价于 {CHECKED} 在西日本JR巴士网站核实。
+            按 2025 年 4 月 1 日修订的 JR巴士关东时刻表，巴士于 21:50 至 23:20 从东京站发车，约 7 至 8 小时后的 05:16 至 07:02 到达京都站乌丸口。酒店通常不能这么早入住，请提前安排好行李寄存地点。票价于 {CHECKED} 在西日本JR巴士网站核实。
           </p>
         </section>
 
@@ -516,7 +516,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>车窗景色</span>
           <h2 className={styles.sectionTitle}>新干线哪一侧能看到富士山？</h2>
           <p className={styles.bodyText}>
-            从东京去京都是右侧。JR东海建议<strong>普通车厢选 E 座、绿色车厢选 D 座</strong>，其富士山介绍页面也把富士山标在右侧。JR东海同时表示，受天气影响可能看不到富士山。{CHECKED}核实。要选座位字母必须购买指定席，乘自由席无法确保看到这片景色。
+            从东京前往京都时，富士山位于列车行驶方向的右侧。JR东海建议<strong>普通车厢选 E 座、绿色车厢选 D 座</strong>，其富士山介绍页面也把富士山标在右侧。JR东海同时表示，受天气影响可能看不到富士山。{CHECKED}核实。如需选择 E 座或 D 座，必须购买指定席车票，乘坐自由席则无法保证能坐在欣赏富士山景色的一侧。
           </p>
         </section>
 
@@ -524,7 +524,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>到达前</span>
           <h2 className={styles.sectionTitle}>到达京都前应该先预订什么？</h2>
           <p className={styles.bodyText}>
-            先订列车和第一晚的酒店，然后是有固定开始时间的导览行程。从东京乘希望号约 2 小时 15 分后到达京都，上午出发就能空出整个下午。如果乘夜行巴士到达，第一天上午的安排请轻松一些。
+            先预订车票和第一晚的酒店，再预订有固定出发时间的观光行程。从东京乘希望号约 2 小时 15 分后到达京都，上午出发就能空出整个下午。如果乘坐夜行巴士抵达京都，建议第一天上午不要把行程安排得太满。
           </p>
           <p className={styles.bodyText}>
             选择住宿区域请看{" "}
@@ -543,7 +543,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" style={linkStyle}>
               东京出发京都一日游（英文）
             </Link>
-            则规划观光行程。如果两个城市共有五天，{" "}
+            则规划观光行程。如果计划用五天时间游览东京和京都，{" "}
             <Link href="/guides/attractions/japan-5-day-itinerary" style={linkStyle}>
               日本 5 日行程（英文）
             </Link>
@@ -554,7 +554,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
         <KlookTripPrep
           label="京都的头几天"
           heading="京都头几天要预订的项目"
-          intro="同样的清单，按大多数行程需要的顺序排列：车票、酒店、导览一日游，最后是上网。"
+          intro="以下按大多数旅行者的预订顺序列出所需项目：车票、酒店、观光一日游，最后是上网服务。"
           items={tripPrepItems}
         />
 
@@ -572,7 +572,7 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
               </div>
               <p className={styles.whoForTitle}>京都站分南北两侧</p>
               <p className={styles.whoForDesc}>
-                JR 夜行巴士停靠乌丸口，新干线检票口则在八条口。带着行李出发前，请先确认酒店在哪一侧。
+                JR 夜行巴士停靠乌丸口，新干线检票口则在八条口。携带行李出行前，请先确认酒店位于车站哪一侧。
               </p>
             </div>
             <div className={styles.whoForCard}>
@@ -592,9 +592,9 @@ export default function ZhCnTokyoToKyotoPage({ updated }: { updated: PageUpdated
                   <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
                 </svg>
               </div>
-              <p className={styles.whoForTitle}>IC 卡不能乘新干线</p>
+              <p className={styles.whoForTitle}>IC 卡不能直接用于乘坐新干线</p>
               <p className={styles.whoForDesc}>
-                Suica 或 PASMO 不能支付新干线车费，需要另外购买新干线车票。可以在售票机、售票处购买，或出发前在线购票。
+                Suica 或 PASMO 不能直接用于支付新干线票价，需要另外购买新干线车票。可以在售票机、售票处购买，或出发前在线购票。
               </p>
             </div>
           </div>
