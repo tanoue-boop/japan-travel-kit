@@ -113,7 +113,8 @@ const SEARCH_TERMS = {
   },
   // From 2026-11-06 the comparison page, so it must not chase the Planets ticket terms.
   "/guides/attractions/teamlab-tokyo-tickets": {
-    "zh-tw": "teamLab Planets 無界 比較",
+    // 2026-12-03 (R05): Traditional title led by "東京 teamLab 門票", still the comparison page.
+    "zh-tw": "東京teamLab門票",
     // 2026-11-16 (C01): "东京teamLab门票 2026：Planets与无界价格比较" — still the comparison page
     // (Planets-only ticket terms go to /zh-cn/…/teamlab-planets-tickets via an in-body link).
     // 2026-11-23 (C01): "teamLab 东京门票 2026：Planets vs 麻布台价格" — the same comparison, the two

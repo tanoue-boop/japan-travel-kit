@@ -268,8 +268,8 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/attractions/teamlab-tokyo-tickets",
     zhTw: "/zh-tw/guides/attractions/teamlab-tokyo-tickets",
-    zhTitle: "teamLab Planets 無界 比較：東京該去哪一館（2026）",
-    zhLabel: "teamLab Planets 與無界比較",
+    zhTitle: "東京teamLab門票：Planets與Borderless比較・價格",
+    zhLabel: "東京 teamLab 門票",
     zhCn: "/zh-cn/guides/attractions/teamlab-tokyo-tickets",
     zhCnTitle: "东京teamLab门票 2026：Planets与无界价格比较",
     zhCnLabel: "teamLab Planets 与无界对比",

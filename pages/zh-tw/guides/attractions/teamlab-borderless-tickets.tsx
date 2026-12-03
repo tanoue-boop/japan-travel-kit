@@ -470,8 +470,8 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
         </p>
         <p className={styles.bodyText}>
           還在猶豫該去哪一間？請看{" "}
-          <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 與 Borderless 比較</Link>
-          ；本頁專講 Borderless 本身怎麼訂。
+          <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">東京 teamLab 門票</Link>
+          的 Planets 與 Borderless 比較；本頁專講 Borderless 本身怎麼訂。
         </p>
 
         <section className={styles.comparisonSection}>

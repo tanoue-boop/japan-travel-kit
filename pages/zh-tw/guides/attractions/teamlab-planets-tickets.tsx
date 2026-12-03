@@ -293,8 +293,8 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <PlanetsSameDay />
 
         <p className={styles.bodyText}>
-          還在兩間東京美術館之間猶豫？請看我們的{" "}
-          <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 與無界比較</Link>。
+          還在兩間東京美術館之間猶豫？兩館的票價、地點與怎麼選，請看{" "}
+          <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">東京 teamLab 門票</Link>比較。
         </p>
 
         {/* C01 (30 Nov 2026): same question H2 as the English page. */}
@@ -546,7 +546,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             它們是兩間獨立的美術館，門票分開。Planets 是赤腳走過水中的那一間；位於麻布台之丘的無界，是沒有固定參觀路線的迷宮式空間。
             票價、營業時間和適合對象請看我們的{" "}
-            <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 與無界比較</Link>，
+            <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">東京 teamLab 門票：Planets 與 Borderless 比較</Link>，
             無界的訂票方式則請看{" "}
             <Link href="/zh-tw/guides/attractions/teamlab-borderless-tickets">teamLab 無界門票攻略</Link>。
           </p>
@@ -610,7 +610,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/zh-tw/guides/attractions/teamlab-tokyo-tickets", title: "teamLab Planets 與無界比較：東京該去哪一館（2026）" },
+            { href: "/zh-tw/guides/attractions/teamlab-tokyo-tickets", title: "東京teamLab門票：Planets與Borderless比較・價格" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking（英文）" },
             { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking（英文）" },
             { href: "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 長居植物園門票 ¥1,800：冬季營業時間" },

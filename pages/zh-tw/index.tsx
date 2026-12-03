@@ -41,7 +41,7 @@ export default function ZhTwHomePage({ dates }: { dates: Record<string, string> 
             價格、入場時段與從新豐洲站怎麼走，請看{" "}
             <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 門票</Link>攻略；
             還在兩館之間猶豫，請看{" "}
-            <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 與無界比較</Link>。
+            <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">東京 teamLab 門票：Planets 與無界比較</Link>。
           </>
         ),
       }}

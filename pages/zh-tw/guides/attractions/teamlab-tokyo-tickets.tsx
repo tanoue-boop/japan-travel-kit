@@ -6,6 +6,15 @@
 // the two Klook buttons and a same-day block (Tokyo day tour, Subway Ticket, Klook eSIM) under
 // it; question H2s — how much, on the day, both in one day — and the same five FAQ questions.
 // Official figures were re-read on 28 Nov 2026.
+//
+// 3 Dec 2026 (task jtk-20261203-R05): 22.2 average position on 118 impressions in 28 days, with
+// "teamlab 門票", "東京teamlab門票", "teamlab planets 門票" and "klook teamlab" landing here. Title
+// and H1 now lead with "東京 teamLab 門票" and name Borderless in Latin letters as well as 無界;
+// the opening gives the Planets calendar range (¥3,600–¥5,800 for Dec 2026–Jan 2027, re-read on
+// 3 Dec from teamlabplanets.dmm.com, the same figure as the English Planets page) and the
+// Borderless floor; the H2s are the four questions (Planets price, which one, Klook, on the day).
+// Date-by-date Planets prices stay on /zh-tw/…/teamlab-planets-tickets; this page is the
+// comparison and the choice.
 import Head from "next/head";
 import Link from "next/link";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
@@ -49,31 +58,37 @@ const B = PRICES.teamlabBorderless;
 const PLANETS_ADULT = priceLabel(P.adult, LOCALE);
 const BORDERLESS_ADULT = priceLabel(B.adult, LOCALE);
 const CHILD = priceLabel(P.child, LOCALE);
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const SOURCE_NOTE = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+/** Planets adult prices on the official store's calendar, Dec 2026–Jan 2027 (read 3 Dec 2026). */
+const PLANETS_RANGE = "¥3,600～¥5,800";
 
-const TITLE = "teamLab Planets 無界 比較：票價與怎麼選（2026）";
+// 35 characters for the title and 79 for the description, the zh-tw limits in check-i18n.
+const TITLE = "東京teamLab門票：Planets與Borderless比較・價格";
+const H1_A = "東京 teamLab 門票 2026：";
+const H1_B = "Planets 與 Borderless 比較・價格・預約";
 const DESC =
-  "東京兩間 teamLab 門票分開賣：Planets 成人 ¥3,800 起、無界 ¥3,400 起。想赤腳涉水選 Planets，想自由漫遊選無界，附比較表。";
+  "東京teamLab門票：Planets成人¥3,600～¥5,800、Borderless（無界）¥3,400起，都要預約時段。附比較表與Klook注意事項。";
 
 // 第一列是結論。
 const compareRows = [
-  { factor: "適合誰", planets: "想赤腳走進水中體驗的人（帶小孩選這間）", borderless: "想穿著鞋、沒有固定路線自由漫遊作品的人" },
+  { factor: "結論：適合誰", planets: "想赤腳走進水中體驗的人（帶小孩選這間）", borderless: "想穿著鞋、沒有固定路線自由漫遊作品的人" },
   { factor: "地點", planets: "豐洲（江東區）", borderless: "麻布台之丘（港區）" },
   { factor: "最近車站", planets: "新豐洲站（百合海鷗線）1A 出口步行 3 分鐘", borderless: "神谷町站（日比谷線）5 號出口步行 2 分鐘" },
-  { factor: "成人（18 歲以上）", planets: `${PLANETS_ADULT}，熱門日期與時段較貴`, borderless: `${BORDERLESS_ADULT}，熱門日期與時段較貴` },
+  { factor: "成人（18 歲以上）", planets: `${PLANETS_RANGE}（2026 年 12 月～2027 年 1 月，依日期與時段；官方標示 ${PLANETS_ADULT}）`, borderless: `${BORDERLESS_ADULT}，熱門日期與時段較貴（官方未公布上限）` },
   { factor: "13～17 歲／4～12 歲", planets: `¥2,800／${CHILD}；3 歲以下免費`, borderless: `¥2,800／${CHILD}；3 歲以下免費` },
   { factor: "參觀時間", planets: "官方未公布；建議預留 1.5～2 小時", borderless: "約 1.5～2 小時（官方 FAQ），館內不限時" },
+  { factor: "是否需要預約", planets: "需要：只在網路販售指定時段門票，現場不售票", borderless: "建議預約：指定時段可能售完；有剩票時當天也能買" },
   { factor: "穿著", planets: "赤腳，水深可達成人膝蓋；可免費借短褲", borderless: "穿鞋參觀，沒有水" },
-  { factor: "開賣時間", planets: "官方未公布開賣日；網路販售指定時段門票", borderless: "約在參觀日兩個月前的 1 日" },
+  { factor: "開賣時間", planets: "官方未公布開賣日", borderless: "約在參觀日兩個月前的 1 日" },
   { factor: "當天購票", planets: "現場不售票，出發前先上網購買", borderless: "未售完時當天可上網購買，現場購票需加 ¥200" },
   { factor: "營業時間", planets: "08:00–22:00（12/31–1/2 為 08:00–20:30）", borderless: "08:30–21:00，部分日期不同" },
   { factor: "開放期間", planets: "開放至 2027 年底", borderless: "常設" },
 ];
 
 const costRows = [
-  { who: "成人（18 歲以上）", planets: PLANETS_ADULT, borderless: BORDERLESS_ADULT, both: "¥7,200 起" },
+  { who: "成人（18 歲以上）", planets: `${PLANETS_RANGE}（12～1 月）；官方標示 ${PLANETS_ADULT}`, borderless: BORDERLESS_ADULT, both: "¥7,200 起（官方標示價相加）" },
   { who: "13～17 歲", planets: "¥2,800", borderless: "¥2,800", both: "¥5,600" },
   { who: "4～12 歲", planets: CHILD, borderless: CHILD, both: "¥3,000" },
   { who: "3 歲以下", planets: "免費", borderless: "免費", both: "免費" },
@@ -83,24 +98,24 @@ const costRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "東京 teamLab 該選 Planets 還是無界？",
-    a: "沒有哪一間絕對比較好。teamLab Planets 要赤腳走過深及成人膝蓋的水，適合帶小孩同行；teamLab 無界沒有地圖、也沒有固定路線，可以穿著鞋自由漫遊作品。",
+    q: "teamLab Planets 和 Borderless 選哪個？",
+    a: "沒有哪一間絕對比較好。teamLab Planets 要赤腳走過深及成人膝蓋的水，適合帶小孩同行；teamLab Borderless（無界）沒有地圖、也沒有固定路線，可以穿著鞋自由漫遊作品。",
   },
   {
-    q: "2026 年東京 teamLab 門票多少錢？",
-    a: `成人票 teamLab Planets ${PLANETS_ADULT}、teamLab 無界 ${BORDERLESS_ADULT}，熱門日期與時段會更貴（${CHECKED} 查閱 teamlab.art）。13～17 歲 ¥2,800，4～12 歲兩座都是 ${CHILD}，3 歲以下免費。兩座都參觀的話，成人合計至少 ¥7,200。`,
+    q: "teamLab Planets 門票多少錢？",
+    a: `官方售票網站的日曆上，2026 年 12 月～2027 年 1 月的 Planets 成人票依日期與入場時段為 ${PLANETS_RANGE}（官方標示 ${PLANETS_ADULT}），Borderless（無界）成人 ${BORDERLESS_ADULT}、熱門日期與時段較貴（${CHECKED} 查閱）。13～17 歲 ¥2,800，4～12 歲兩座都是 ${CHILD}，3 歲以下免費。`,
   },
   {
-    q: "teamLab 門票可以當天買嗎？",
-    a: "只有無界可以。teamLab 無界未售完時，當天也能在官方售票網站購買，現場購票成人貴 ¥200。teamLab Planets 現場完全不售票，出發前一定要先上網購買。",
+    q: "teamLab 門票當天可以買票嗎？",
+    a: "只有 Borderless（無界）可以。無界未售完時，當天也能在官方售票網站購買，現場購票成人貴 ¥200。teamLab Planets 現場完全不售票，出發前一定要先上網購買。",
+  },
+  {
+    q: "在 Klook 買 teamLab 門票要注意什麼？",
+    a: "先確認買的是哪一館：Planets（豐洲）與 Borderless（麻布台之丘）是兩張不同的門票，各自指定日期與入場時段。teamLab 把 Klook 列為無界的官方販售管道，Planets 官方售票網站也列出 Klook 為販售通路，入場內容相同；但改期與取消依 Klook 各方案的條款，官網票「最多改期 3 次」的規則不一定適用，付款前請在方案頁確認。兩館成人票都依日期浮動，請比較同一天、同一時段的價格。",
   },
   {
     q: "teamLab Planets 和 teamLab 無界可以同一天去嗎？",
     a: "可以，因為兩張門票各自指定日期與入場時間。不過兩座分別在豐洲與麻布台之丘，teamLab 官方表示無界參觀約需 1.5～2 小時。兩個入場時段之間，請至少預留這段參觀時間加上交通時間，或分成兩個半天。",
-  },
-  {
-    q: "teamLab 門票在哪裡買最便宜？",
-    a: "基本票價由官方售票網站決定，teamLab 也把 Klook 列為無界的官方販售管道。真正影響價格的是日期：兩座的成人票在熱門日期與時段都會漲價，付款前請比較幾個日期。teamLab 無界現場購票比網路貴 ¥200。",
   },
 ];
 
@@ -123,7 +138,7 @@ const fujiTour = withKlookLocale(fujiDayTour, LOCALE, {
 
 const trail: Crumb[] = [
   { href: "/zh-tw/guides/attractions", label: "日本景點門票" },
-  { label: "teamLab Planets 與 teamLab 無界比較" },
+  { label: "東京 teamLab 門票" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -157,10 +172,10 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新於 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            teamLab Planets 無界 比較： <br />票價與怎麼選（2026）
+            {H1_A} <br />{H1_B}
           </h1>
           <p className={styles.heroSubtitle}>
-            東京有兩座 teamLab 美術館，門票需分別購買。這裡整理兩座的差別，以及該選哪一間。
+            東京有兩座 teamLab 美術館：豐洲的 Planets 與麻布台之丘的 Borderless（無界），門票需分別購買。這裡整理兩座的票價、差別與預約方式。
           </p>
           <div className={styles.heroBadges}>
             {[`更新於 ${updatedLabel}`, "官方票價", "並排比較"].map((t) => (
@@ -181,13 +196,13 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>東京 teamLab 門票</strong>成人在豐洲的 <strong>teamLab Planets {PLANETS_ADULT}</strong>、麻布台之丘的{" "}
-              <strong>teamLab 無界 {BORDERLESS_ADULT}</strong>，兩座在熱門日期與時段都會更貴（{CHECKED} 查閱官網）。teamLab
-              官方表示無界參觀約需 1.5～2 小時，Planets 未公布時間，同樣建議預留 1.5～2 小時。兩座都在網路販售指定時段門票，只有無界也能現場購票（加 ¥200）。
+              <strong>東京 teamLab 門票</strong>成人在豐洲的 <strong>teamLab Planets 為 {PLANETS_RANGE}</strong>（2026 年 12 月～2027 年 1 月，依日期與時段；官方標示 {PLANETS_ADULT}），麻布台之丘的{" "}
+              <strong>teamLab Borderless（無界）{BORDERLESS_ADULT}</strong>，熱門日期與時段較貴（{CHECKED} 查閱官網）。兩座都要上網預約指定時段，Planets 現場不售票，只有無界有剩票時能當天購買（現場加 ¥200）。想赤腳涉水、帶小孩選 <strong>Planets</strong>，想穿鞋自由漫遊作品選 <strong>Borderless</strong>。
             </p>
             <p className={styles.bodyText} style={{ marginTop: "0.75rem", marginBottom: 0 }}>
-              想赤腳走進水中選 <strong>teamLab Planets</strong>，想自由漫遊作品選 <strong>teamLab 無界</strong>。各日期票價與預約步驟請看{" "}
-              <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 門票</Link>攻略。
+              teamLab 官方表示無界參觀約需 1.5～2 小時，Planets 未公布時間，同樣建議預留 1.5～2 小時。Planets 各日期票價與預約步驟請看{" "}
+              <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 門票</Link>攻略，無界的開賣日與時段請看{" "}
+              <Link href="/zh-tw/guides/attractions/teamlab-borderless-tickets">teamLab 無界門票</Link>攻略。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={zhTeamlabPlanets.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -212,14 +227,14 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>並排比較</span>
-          <h2 className={styles.sectionTitle}>東京 teamLab 哪間比較好：Planets 還是無界？</h2>
-          <p className={styles.bodyText}>想走進水中體驗選 teamLab Planets（帶小孩也選這間），想穿鞋自由漫遊選 teamLab 無界；其餘差別列在下表。</p>
+          <h2 className={styles.sectionTitle}>Planets 和 Borderless 選哪個？</h2>
+          <p className={styles.bodyText}>想走進水中體驗選 teamLab Planets（帶小孩也選這間），想穿鞋自由漫遊選 teamLab Borderless（無界）；地點、票價、參觀時間與是否需要預約列在下表。</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["", "teamLab Planets", "teamLab 無界"].map((h) => (
+                    {["", "teamLab Planets", "teamLab Borderless（無界）"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -237,11 +252,11 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            最後查核：{CHECKED_ISO}。來源：{" "}
+            Last checked: {CHECKED_ISO}。來源：{" "}
             <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a>、
             <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>、
             <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>、無界 FAQ{" "}
-            <a href="https://www.teamlab.art/faq/Tokyo/" target="_blank" rel="noopener noreferrer">teamlab.art/faq/Tokyo</a>。兩座的成人票都依日期與時段浮動、只公布最低價，請確認你預計參觀日期的票價。Planets 的參觀時間是規劃參考，teamLab 未公布。
+            <a href="https://www.teamlab.art/faq/Tokyo/" target="_blank" rel="noopener noreferrer">teamlab.art/faq/Tokyo</a>。兩座的成人票都依日期與時段浮動；Planets 的 {PLANETS_RANGE} 是官方售票網站日曆上 2026 年 12 月～2027 年 1 月的範圍，無界只公布最低價，請確認你預計參觀日期的票價。Planets 的參觀時間是規劃參考，teamLab 未公布。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={zhTeamlabPlanets.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -268,9 +283,13 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>
-          <h2 className={styles.sectionTitle}>東京 teamLab 門票多少錢？</h2>
+          <h2 className={styles.sectionTitle}>teamLab Planets 門票多少錢？</h2>
           <p className={styles.bodyText}>
-            成人 Planets {PLANETS_ADULT}、無界 {BORDERLESS_ADULT}；兩座門票分開買，都去的話成人 ¥7,200 起、4～12 歲 ¥3,000。
+            Planets 成人 {PLANETS_RANGE}（2026 年 12 月～2027 年 1 月，依日期與時段），4～12 歲 {CHILD}；Borderless（無界）成人 {BORDERLESS_ADULT}。兩座門票分開買，都去的話成人 ¥7,200 起、4～12 歲 ¥3,000。
+          </p>
+          <p className={styles.bodyText}>
+            Planets 成人票在 12 月 19～25 日從 ¥4,200 起、12 月 26 日～1 月 2 日從 ¥4,600 起，1 月 25 日以後有 ¥3,600 的時段。每一天、每個時段的價格請看{" "}
+            <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 門票</Link>攻略。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -296,17 +315,39 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            最後查核：{CHECKED_ISO}，
+            Last checked: {CHECKED_ISO}，
+            <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>（Planets 各日期價格）、
             <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a>、
-            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>。成人與身心障礙者票價是最低價，部分日期會漲；「兩座都去」為兩個最低價相加。
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>。身心障礙者票價與無界成人票是最低價，部分日期會漲；「兩座都去」為兩館官方標示最低價（¥3,800＋¥3,400）相加。
           </p>
         </section>
 
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>當天購票</span>
-          <h2 className={styles.sectionTitle}>teamLab 門票可以當天買嗎？</h2>
+          <span className={styles.sectionLabel}>Klook</span>
+          <h2 className={styles.sectionTitle}>在 Klook 買 teamLab 門票要注意什麼？</h2>
           <p className={styles.bodyText}>
-            只有無界可以：未售完時當天也能在官方售票網站購買，現場購票成人貴 ¥200。Planets 現場不售票，出發前一定要先上網購買。
+            先確認買的是哪一館、哪一天、哪個入場時段：Planets 與 Borderless 是兩張不同的指定時段門票。teamLab 把 Klook 列為無界的官方販售管道，Planets 官方售票網站也列出 Klook 為販售通路，入場內容與官網票相同。
+          </p>
+          <ul className={styles.bodyText}>
+            <li>改期與取消依 Klook 各方案的條款；官網票「最多改期 3 次」的規則不一定適用，付款前請在方案頁確認。</li>
+            <li>兩館成人票都依日期與時段浮動，請比較同一天、同一時段在官網與 Klook 的價格。</li>
+            <li>兩館入口都要出示手機上的電子票，出發前先準備好網路。</li>
+          </ul>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={zhTeamlabPlanets.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看 teamLab Planets 門票 →
+            </KlookLink>
+            <KlookLink href={zhTeamlabBorderless.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看 teamLab Borderless（無界）門票 →
+            </KlookLink>
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>當天購票</span>
+          <h2 className={styles.sectionTitle}>當天可以買票嗎？</h2>
+          <p className={styles.bodyText}>
+            只有 Borderless（無界）可以：未售完時當天也能在官方售票網站購買，現場購票成人貴 ¥200。Planets 現場不售票，出發前一定要先上網購買。
           </p>
           <p className={styles.bodyText}>
             無界門票約在參觀日兩個月前的 1 日開賣，官方提醒可能售完；Planets 未公布開賣日。開賣日期、Flexible Pass 與現場購票請看{" "}

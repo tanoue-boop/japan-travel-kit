@@ -597,9 +597,10 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           <h2 className={styles.sectionTitle}>teamLab 美術館要訂哪一間？</h2>
           <p className={styles.bodyText}>
             東京有兩間 teamLab 數位藝術美術館——豐洲的 Planets 與麻布台的無界——
-            兩間都是走進去的沉浸式體驗，都採指定時段入場，而且很快賣完。我們的{" "}
-            <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets" style={linkStyle}>teamLab 門票攻略</Link>{" "}
-            比較了兩間，說明哪一間適合你的行程，以及怎麼在賣完之前訂到。
+            兩間都是走進去的沉浸式體驗，都採指定時段入場，而且很快賣完。{" "}
+            <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets" style={linkStyle}>東京 teamLab 門票</Link>{" "}
+            比較了兩間的票價與地點，說明哪一間適合你的行程；只去豐洲的話，各日期票價請看{" "}
+            <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets" style={linkStyle}>teamLab Planets 門票攻略</Link>。
           </p>
         </section>
 
