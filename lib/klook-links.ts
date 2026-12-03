@@ -8743,6 +8743,12 @@ export const osakaCastleTripPrep: KlookTripPrepItem[] = [
  * hotels, and the 20% eSIM. No new URL: every card reuses an existing constant. The
  * pass coverage (Osaka Castle Museum is facility 18 on the operator's list; Kaiyukan
  * is not on it) was re-read on osaka-amazing-pass.com on 23 Nov 2026.
+ *
+ * 3 Dec 2026 (task-jtk-20261203-03): renamed on the page to "Pay before you go" and cut
+ * to what a castle day is paid with before arrival — the Amazing Pass (5%), the castle
+ * walk and the Dotonbori food tour (6.5%), the Osaka Metro pass (5%) and the eSIM (20%).
+ * The cruise and Namba hotels return to the "pair it with" list lower on the page; the
+ * Rapi:t card is dropped. Pass coverage re-read on osaka-amazing-pass.com on 3 Dec 2026.
  */
 export const osakaCastleSameDayCards: KlookSameDayCard[] = [
   {
@@ -8765,28 +8771,16 @@ export const osakaCastleSameDayCards: KlookSameDayCard[] = [
     why: "Listed at 11:00 to 14:00 in Dotonbori: a 9:00 keep visit, then lunch on the walk.",
   },
   {
-    label: dotonboriCityCruise.title,
-    kind: "Cruise",
-    ctaLabel: "Check the Dotonbori cruise →",
-    url: dotonboriCityCruise.url,
-    why: "A 20-minute boat from Tazaemonbashi Pier past the Glico sign: the evening end of a day that starts at the castle.",
-  },
-  {
-    label: "Hotels around Namba",
-    kind: "Hotel",
-    ctaLabel: "Check Namba hotels on Klook →",
-    url: osakaStayAreas[1].url,
-    why: "Dotonbori is on foot from Namba, and the Nankai line to Kansai Airport starts there.",
+    label: osakaMetroDayPass.title,
+    kind: "Subway pass",
+    ctaLabel: "Check the Osaka Metro pass →",
+    url: osakaMetroDayPass.url,
+    why: "For a castle day without the Amazing Pass: Tanimachi 4-chome, Morinomiya, Temmabashi and Osaka Business Park are all Osaka Metro stations, and Dotonbori is one more ride.",
   },
   {
     ...tripPrepProducts.esim,
     kind: "eSIM",
     why: "The ticket code, the station exits and the boat kiosk map are all on your phone in a park that takes 15–20 minutes to cross.",
-  },
-  {
-    ...tripPrepProducts.rapit,
-    kind: "Airport train",
-    why: "A reserved seat between Kansai Airport and Namba, the arrival or departure leg of an Osaka trip.",
   },
 ];
 

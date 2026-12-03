@@ -46,6 +46,11 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Title term: 大阪城天守阁门票 — osaka-info.jp's Simplified Chinese (zh-CHS) pages call the keep
 // 大阪城天守阁 and the boat 大阪城御座船, and Simplified Chinese guides read by Singapore and
 // Malaysia readers search 大阪城天守阁门票 / 大阪城御座船, so both sit in the title.
+//
+// Re-aligned to the English page on 2026-12-03 (task-jtk-20261203-03): answer-first hero, the
+// "pay before you go" cards, the December glance table, the booking question H2, the turrets'
+// December closure, the Gozabune's 28 Dec – 3 Jan closure and the lift-to-5F correction. Same
+// figures and sources as the English page, re-read 3 Dec 2026.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/osaka-castle-tickets";
@@ -55,9 +60,9 @@ const DESC =
   "大阪城天守阁门票成人 ¥1,200、大学生与高中生 ¥600，初中生及以下免费。开放 9:00–18:00，最后入场 17:30。附城内四项收费设施与周游卡。";
 
 /** Every figure on this page was read on this date (the English page's CHECKED_ISO). */
-const CHECKED_ISO = "2026-10-23";
+const CHECKED_ISO = "2026-12-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
-const LAST_CHECKED_ISO = "2026-11-23";
+const LAST_CHECKED_ISO = "2026-12-03";
 // The pass price is owned by lib/attraction-prices.ts, shared with the English page.
 const PASS_1_DAY = priceLabel(PRICES.osakaAmazingPass.adult, LOCALE);
 
@@ -115,16 +120,16 @@ const parkRows = [
   {
     place: "大阪城御座船（Gozabune）",
     fee: "成人（16 岁以上）¥1,800、中小学生 ¥900、65 岁以上 ¥1,200、学龄前儿童免费",
-    hours: "10:00 – 16:30（末班）",
+    hours: "10:00 – 16:30（末班）。12 月 28 日至 1 月 3 日停运",
     pass: "周游卡免费，但需要在现场换取船票",
     note: "绕内护城河一圈约 20 分钟。初中生及以下儿童不能单独乘船",
   },
   {
     place: "大阪城橹（Yagura）",
-    fee: "高中生及以上 ¥900",
-    hours: "10:00 – 16:30（最晚入场时间为 16:00）",
+    fee: "高中生及以上 ¥900（含西之丸庭园）",
+    hours: "10:00 – 16:30（最晚入场时间为 16:00），仅在特别开放日开放，2026 年的开放期已于 11 月 29 日结束",
     pass: "周游卡免费",
-    note: "被指定为日本重要文化财产的城橹，可参观城防建筑内部，而非天守阁",
+    note: "被指定为日本重要文化财产的城橹，可参观城防建筑内部，而非天守阁。12 月不开放",
   },
   {
     place: "海洋堂手办博物馆（KAIYODO Figure Museum），位于 MIRAIZA OSAKA-JO",
@@ -187,7 +192,7 @@ const whoFor = [
   },
   {
     title: "以下情况适合购买周游卡",
-    desc: `你不只参观天守阁。大阪城公园内五处收费景点的现场票价，成人合计 ¥5,200，而持 ${PASS_1_DAY} 的大阪周游卡一日券即可免费游览全部五处，还包含地铁。天守阁、御座船和海洋堂手办博物馆三项合计 ¥4,000，单这三项就超过周游卡价格。设施列表于${CHECKED}核查，周游卡价格于 2026 年 11 月 9 日核查。`,
+    desc: `你不只参观天守阁。大阪城公园内五处收费景点的现场票价，成人合计 ¥5,200，而持 ${PASS_1_DAY} 的大阪周游卡一日券即可免费游览全部五处，还包含地铁。天守阁、御座船和海洋堂手办博物馆三项合计 ¥4,000，单这三项就超过周游卡价格。设施列表于${CHECKED}核查，周游卡价格于 2026 年 12 月 3 日核查。`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 6h16v5a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z" />
@@ -204,11 +209,11 @@ const steps = [
   },
   {
     title: "三个或以上，买周游卡更便宜",
-    desc: `五处景点持大阪周游卡都可免费入场，周游卡一日 ${PASS_1_DAY}（官方价格，2026 年 11 月 9 日核查）。天守阁加御座船现场票价 ¥3,000，天守阁加庭园加御座船 ¥3,300，两者都略低于周游卡价格，要把当天的地铁车费也算进去才划算。天守阁、御座船和海洋堂手办博物馆三项合计 ¥4,000，只游览城墙内的景点，门票费用就已超过周游卡价格。`,
+    desc: `五处景点持大阪周游卡都可免费入场，周游卡一日 ${PASS_1_DAY}（官方价格，2026 年 12 月 3 日核查）。天守阁加御座船现场票价 ¥3,000，天守阁加庭园加御座船 ¥3,300，两者都略低于周游卡价格，要把当天的地铁车费也算进去才划算。天守阁、御座船和海洋堂手办博物馆三项合计 ¥4,000，只游览城墙内的景点，门票费用就已超过周游卡价格。`,
   },
   {
     title: "只去天守阁的话，提前买单张门票",
-    desc: "天守阁设有官方在线购票网站，Klook 也出售同一张门票，可在中文页面使用日本境外发行的银行卡购买。这两种提前购票方式都不是必须的，售票处当天也卖票，但提前购票后即可在手机上获取入场二维码，无需在入口处排队购票，春季周末尤其有用。付款前请确认订单中注明的取消期限。",
+    desc: "天守阁不接受入馆预约，也不设入场时段，所以没有必须提前办的手续：售票处当天就卖票。提前购票只是提前付款，不是预约。osakacastle.net 上有天守阁官方网上购票网站的链接，Klook 也出售同一张门票，可在中文页面使用日本境外发行的银行卡购买。春季周末值得提前买，因为人多时工作人员可能在 17:30 之前截止售票队伍。付款前请确认订单中注明的取消期限。",
   },
   {
     title: "御座船当天在现场购票",
@@ -216,7 +221,7 @@ const steps = [
   },
   {
     title: "天守阁安排 1 小时，城墙一带再安排 1 小时",
-    desc: `大阪官方旅游网站给出的天守阁参考游览时间约为 60 分钟，考虑到馆内有 8 层展览，且有电梯直达顶层，这一时间较为合适。周围的公园要另外留 1 到 2 小时：护城河、大手门沿线和丰臣时代的石垣都不收费，也最值得花时间。所需时间于${CHECKED}核查。`,
+    desc: `大阪官方旅游网站给出的天守阁参考游览时间约为 60 分钟，考虑到馆内有 8 层展览，电梯只直达 5 楼，之后要走楼梯，这一时间较为合适。周围的公园要另外留 1 到 2 小时：护城河、大手门沿线和丰臣时代的石垣都不收费，也最值得花时间。所需时间于${CHECKED}核查。`,
   },
 ];
 
@@ -231,19 +236,19 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "参观大阪城需要多长时间？",
-    a: `大阪官方旅游网站给出的天守阁参考游览时间约为 60 分钟，这一参考游览时间是准确的：8 层展览，有电梯到顶层观景台，沿参观路线依次游览。城内园区至少再留 1 小时：外护城河与内护城河、大手门沿线和丰臣时代的石垣都免费，这些景观也是值得专程前来的原因。如果还要去庭园和坐御座船，就把大阪城当作半天行程来安排。`,
+    a: `大阪官方旅游网站给出的天守阁参考游览时间约为 60 分钟，这一参考游览时间是准确的：8 层展览，电梯直达 5 楼，从 5 楼到 8 楼观景台以及下楼全程都走楼梯，沿参观路线依次游览。城内园区至少再留 1 小时：外护城河与内护城河、大手门沿线和丰臣时代的石垣都免费，这些景观也是值得专程前来的原因。如果还要去庭园和坐御座船，就把大阪城当作半天行程来安排。`,
   },
   {
     q: "大阪城公园内还有哪些设施要收费？",
-    a: `天守阁以外还有四处，正是这四处景点，使大阪城的门票总费用从 ¥1,200 增至 ¥5,200。西之丸庭园 ¥300（樱花季 ¥350），3 至 10 月 9:00–17:00，11 至 2 月 9:00–16:30，周一休园。大阪城御座船成人（16 岁以上）¥1,800、中小学生 ¥900、65 岁以上 ¥1,200、学龄前儿童免费，运行时间 10:00 至 16:30。大阪城橹高中生及以上 ¥900，10:00–16:30，最晚入场时间为 16:00。MIRAIZA OSAKA-JO 内的海洋堂手办博物馆成人 ¥1,000、儿童 ¥500，9:30–17:30。公园内其他地方，包括护城河、城门、石垣和 MIRAIZA OSAKA-JO 建筑本身，都免费。票价于${CHECKED}核查。`,
+    a: `天守阁以外还有四处，正是这四处景点，使大阪城的门票总费用从 ¥1,200 增至 ¥5,200。西之丸庭园 ¥300（樱花季 ¥350），3 至 10 月 9:00–17:00，11 至 2 月 9:00–16:30，周一休园。大阪城御座船成人（16 岁以上）¥1,800、中小学生 ¥900、65 岁以上 ¥1,200、学龄前儿童免费，运行时间 10:00 至 16:30，12 月 28 日至 1 月 3 日停运。大阪城橹高中生及以上 ¥900，10:00–16:30，最晚入场时间为 16:00，但只在特别开放日开放，2026 年的开放期已于 11 月 29 日结束，12 月不开放。MIRAIZA OSAKA-JO 内的海洋堂手办博物馆成人 ¥1,000、儿童 ¥500，9:30–17:30。公园内其他地方，包括护城河、城门、石垣和 MIRAIZA OSAKA-JO 建筑本身，都免费。票价于${CHECKED}核查。`,
   },
   {
-    q: "大阪周游卡可以免费进大阪城天守阁吗？",
-    a: `可以，公园内另外四个收费设施也可以。周游卡运营方的设施列表包括大阪城天守阁、西之丸庭园、大阪城橹、MIRAIZA OSAKA-JO 的海洋堂手办博物馆和御座船，成人现场票价合计 ¥5,200，而一日周游卡为 ${PASS_1_DAY}。持周游卡仅可在 15:00 前免费进入梅田蓝天大厦观景台，大阪城的设施则都没有时间段限制，但御座船需要在其专用售票处凭周游卡换取注明时间的船票。设施列表于${CHECKED}核查。`,
+    q: "大阪城天守阁包含在大阪周游卡里吗？",
+    a: `包含。天守阁是周游卡的第 18 号设施，每个使用日可免费入场 1 次，公园内另外四个收费设施也包含在内。周游卡运营方的设施列表包括大阪城天守阁、西之丸庭园、大阪城橹、MIRAIZA OSAKA-JO 的海洋堂手办博物馆和御座船，成人现场票价合计 ¥5,200，而一日周游卡为 ${PASS_1_DAY}。持周游卡仅可在 15:00 前免费进入梅田蓝天大厦观景台，大阪城的设施则都没有时间段限制，但御座船需要在其专用售票处凭周游卡换取注明时间的船票。设施列表于${CHECKED}核查。`,
   },
   {
     q: "只去大阪城的话，买大阪周游卡划算吗？",
-    a: `游览三处收费景点，或者游览两处景点并整天乘坐地铁，才划算。周游卡为 ${PASS_1_DAY}（官方价格，2026 年 11 月 9 日核查）。天守阁（¥1,200）加御座船（¥1,800）现场票价 ¥3,000，再加庭园是 ¥3,300，两者都不到周游卡价格，要算上周游卡同样包含的大阪地铁车费才划算。天守阁、御座船和海洋堂手办博物馆（¥1,000）合计 ¥4,000，直接超过周游卡价格。只去天守阁则不划算。大阪周游卡攻略（英文）用同样的方法测算了游览大阪市内各景点的费用。`,
+    a: `游览三处收费景点，或者游览两处景点并整天乘坐地铁，才划算。周游卡为 ${PASS_1_DAY}（官方价格，2026 年 12 月 3 日核查）。天守阁（¥1,200）加御座船（¥1,800）现场票价 ¥3,000，再加庭园是 ¥3,300，两者都不到周游卡价格，要算上周游卡同样包含的大阪地铁车费才划算。天守阁、御座船和海洋堂手办博物馆（¥1,000）合计 ¥4,000，直接超过周游卡价格。只去天守阁则不划算。大阪周游卡攻略（英文）用同样的方法测算了游览大阪市内各景点的费用。`,
   },
   {
     q: "怎么去大阪城？",
@@ -255,11 +260,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "大阪城天守阁门票需要提前购买吗？",
-    a: "不需要。门票不设指定入场时段，也不会售罄，天守阁售票处在开放时间内全天销售当天门票。提前购票是为了方便：天守阁设有官方在线购票网站，Klook 也出售同一张门票，可在中文页面使用日本境外发行的银行卡购买，并拿到扫码入场的二维码。真正不能留到傍晚的只有两项：座位有限、须按船票注明的时间登船的御座船，以及有成团人数要求和固定出发时间的导览团。",
+    a: "不需要。天守阁官网明确表示不接受入馆预约，也不设入场时段，售票处销售当天门票至 17:30，但人多时工作人员可能提前截止售票队伍。提前购票是为了方便：osakacastle.net 上有官方网上购票网站的链接，Klook 也出售同一张门票，可在中文页面使用日本境外发行的银行卡购买，并拿到扫码入场的二维码。真正不能留到傍晚的只有两项：座位有限、须按船票注明的时间登船的御座船，以及有成团人数要求和固定出发时间的导览团。",
   },
   {
     q: "带孩子去大阪城合适吗？",
-    a: "从票价看很合适：初中生及以下出示年龄证明免费，所以天守阁是大阪市内家庭出游最便宜的主要景点之一。实际要注意的是距离和楼梯。每个车站走到天守阁都要 15 到 20 分钟，博物馆有 8 层，电梯经常排队，盛夏时开阔的步道几乎没有树荫。不过，宽敞的公园弥补了这些不足，这里是大阪市中心少有的可以让孩子随意奔跑的地方。最容易给孩子留下深刻印象的是御座船，但初中生及以下儿童必须有大人陪同才能乘船。",
+    a: "从票价看很合适：初中生及以下出示年龄证明免费，所以天守阁是大阪市内家庭出游最便宜的主要景点之一。实际要注意的是距离和楼梯。每个车站走到天守阁都要 15 到 20 分钟，博物馆有 8 层，电梯只到 5 楼且经常排队，盛夏时开阔的步道几乎没有树荫。不过，宽敞的公园弥补了这些不足，这里是大阪市中心少有的可以让孩子随意奔跑的地方。最容易给孩子留下深刻印象的是御座船，但初中生及以下儿童必须有大人陪同才能乘船。",
   },
   {
     q: "下雨天去大阪城合适吗？",
@@ -267,7 +272,7 @@ const faqItems: FaqItem[] = [
   },
 ];
 
-// The same seven cards as the English page (osakaCastleSameDayCards), in the same order, with
+// The same five cards as the English page (osakaCastleSameDayCards), in the same order, with
 // the Klook product switched to the zh-CN storefront.
 const sameDayCards: KlookSameDayCard[] = [
   withKlookLocale(osakaCastleSameDayCards[0], LOCALE, {
@@ -289,44 +294,56 @@ const sameDayCards: KlookSameDayCard[] = [
     why: "商品页面显示，活动时间为 11:00 至 14:00，地点为道顿堀：9:00 参观天守阁，之后到道顿堀边逛边品尝午餐。",
   }),
   withKlookLocale(osakaCastleSameDayCards[3], LOCALE, {
-    kind: "游船",
-    label: "道顿堀游船",
-    ctaLabel: "查看道顿堀游船 →",
-    why: "从太左卫门桥码头出发、经过格力高广告牌的 20 分钟游船，适合安排在游览大阪城当天的傍晚。",
+    kind: "地铁票",
+    label: "大阪地铁一日券／二日券",
+    ctaLabel: "查看大阪地铁票 →",
+    why: "适合不买周游卡的大阪城一日：谷町四丁目、森之宫、天满桥和大阪商务园区都是大阪地铁车站，再坐一程就到道顿堀。",
   }),
   withKlookLocale(osakaCastleSameDayCards[4], LOCALE, {
-    kind: "酒店",
-    label: "难波周边酒店",
-    ctaLabel: "在 Klook 查看难波酒店 →",
-    why: "从难波可以步行到道顿堀，前往关西机场的南海电铁也从这里出发。",
-  }),
-  withKlookLocale(osakaCastleSameDayCards[5], LOCALE, {
     kind: "eSIM",
     label: "Klook 日本 eSIM",
     ctaLabel: "查看 Klook eSIM →",
     why: "入场二维码、车站出口及御座船售票处的位置都要用手机查看，而穿过这个公园要 15 到 20 分钟。",
   }),
-  withKlookLocale(osakaCastleSameDayCards[6], LOCALE, {
-    kind: "机场列车",
-    label: "南海 Rapi:t 特急（关西机场 ⇄ 难波）",
-    ctaLabel: "查看 Rapi:t 车票 →",
-    why: "往返关西机场与难波的指定席列车，适合抵达或离开大阪时搭乘。",
-  }),
 ];
 
-// The English page drops the trip-prep items already shown as same-day cards
-// (notInTopCards); what is left is the Umeda hotels and the night bus tour.
-const tripPrepItems: KlookTripPrepItem[] = [
-  withKlookLocale(osakaCastleTripPrep[0], LOCALE, {
+// The English page drops the trip-prep items already shown as same-day cards (notInTopCards);
+// since 3 Dec 2026 that leaves the Umeda hotels, the Namba hotels, the Dotonbori cruise and the
+// night bus tour. Copy is keyed by URL so the list follows the English order.
+const TRIP_PREP_ZH_CN: Record<string, Partial<KlookTripPrepItem>> = {
+  [osakaCastleTripPrep[0].url]: {
     label: "大阪梅田酒店",
     ctaLabel: "在 Klook 查看梅田酒店 →",
     why: "梅田是御堂筋线北部的主要交通枢纽，与大阪站相连，去大阪城、梅田的观景台都很近，前往大阪以外地区的列车也都在酒店附近搭乘。",
-  }),
-  withKlookLocale(osakaCastleTripPrep[3], LOCALE, {
+  },
+  [osakaCastleTripPrep[1].url]: {
+    label: "难波周边酒店",
+    ctaLabel: "在 Klook 查看难波酒店 →",
+    why: "同一天的南半段：从难波可以步行到道顿堀和黑门市场，前往关西机场的南海电铁也从这里出发。",
+  },
+  [osakaCastleTripPrep[2].url]: {
+    label: "道顿堀游船",
+    ctaLabel: "查看道顿堀游船 →",
+    why: "从太左卫门桥码头出发、经过格力高广告牌的 20 分钟游船，适合安排在游览大阪城当天的傍晚。",
+  },
+  [osakaCastleTripPrep[3].url]: {
     label: "大阪“Nani Wonder”敞篷双层巴士夜游",
     ctaLabel: "查看夜游巴士 →",
     why: "从大阪站公交总站出发，沿御堂筋一路开到新世界的敞篷巴士夜游，适合安排在天守阁闭馆后。",
-  }),
+  },
+};
+
+const tripPrepItems: KlookTripPrepItem[] = osakaCastleTripPrep
+  .filter((item) => !osakaCastleSameDayCards.some((c) => c.url === item.url))
+  .map((item) => withKlookLocale(item, LOCALE, TRIP_PREP_ZH_CN[item.url] ?? {}));
+
+/** The December 2026 glance table, same rows and values as the English page's glanceRows. */
+const glanceRows: string[][] = [
+  ["结论：天守阁", "成人 ¥1,200 · 学生 ¥600 · 初中生及以下免费", "9:00–18:00，最晚入场 17:30。12 月 27 日前每天开放，12 月 28 日至 1 月 1 日闭馆", "9:00 开馆时人最少；人多时售票队伍可能在 17:30 前截止", "不需要：不接受预约，也不设入场时段。网上购票可选"],
+  ["西之丸庭园", "¥300（大阪官方旅游网站页面为 ¥200）", "11–2 月 9:00–16:30，最晚入场 16:00。每周一及年末年初闭园", "人最多的是樱花季，而不是冬季", "不需要：入口付款"],
+  ["大阪城御座船", "成人（16 岁以上）¥1,800", "10:00–16:30（末班）。12 月 28 日至 1 月 3 日停运", "座位有限，只能按船票注明的时间登船", "无法提前预订：当天尽早在售票处购票或换票"],
+  ["海洋堂手办博物馆（MIRAIZA OSAKA-JO）", "成人 ¥1,000 · 儿童 ¥500", "9:30–17:30，最晚入场 17:00", "室内，适合下雨天加入行程", "不需要"],
+  ["大阪城橹（Yagura）", "高中生及以上 ¥900", "仅在特别开放日开放，2026 年的开放期已于 11 月 29 日结束", "—", "12 月不开放"],
 ];
 
 const tourPicks = [
@@ -401,7 +418,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            天守阁门票 ¥1,200，参观约 1 小时。城墙内还有四处收费景点，如果全部参观，门票总费用将达到 ¥5,200，持有大阪周游卡（Osaka Amazing Pass）则全部免费。
+            大阪城天守阁门票成人 <strong>¥1,200</strong>（大学生与高中生 ¥600，初中生及以下免费），开放时间 <strong>9:00 至 18:00，最晚入场 17:30</strong>。2026 年 12 月 27 日前每天开放，<strong>12 月 28 日至 1 月 1 日</strong>闭馆。不接受预约，也不设入场时段：当天在售票处购票，或提前网上购票即可；唯一需要留意的是售票队伍，人多时工作人员可能在 17:30 之前截止。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "官方票价，附信息核实日期", "列出园内全部五处收费景点的门票价格"].map((t) => (
@@ -440,7 +457,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>要点：</strong>大阪城天守阁门票成人 <strong>¥1,200</strong>，大学生与高中生出示学生证 <strong>¥600</strong>，初中生及以下<strong>免费</strong>。一张门票同时包含丰臣石垣馆。天守阁开放时间为 <strong>9:00 至 18:00，最晚入场时间为 17:30</strong>，12 月 28 日至 1 月 1 日闭馆，大阪官方旅游网站给出的参考游览时间<strong>约为 60 分钟</strong>。从附近各车站<strong>步行约 15 到 20 分钟</strong>可到天守阁。很多游客在做预算时会忽略的是：公园内还有四处收费景点，即西之丸庭园、大阪城御座船（Gozabune）、大阪城橹（Yagura）和海洋堂手办博物馆（KAIYODO Figure Museum），<strong>五处景点现场票价合计 ¥5,200，持 {PASS_1_DAY} 的大阪周游卡一日券即可免费游览全部五处</strong>。以上均于{CHECKED}核查。
+              <strong>要点：</strong>大阪城天守阁门票成人 <strong>¥1,200</strong>，大学生与高中生出示学生证 <strong>¥600</strong>，初中生及以下<strong>免费</strong>。一张门票同时包含丰臣石垣馆。天守阁开放时间为 <strong>9:00 至 18:00，最晚入场时间为 17:30</strong>，12 月 28 日至 1 月 1 日闭馆，大阪官方旅游网站给出的参考游览时间<strong>约为 60 分钟</strong>。从附近各车站<strong>步行约 15 到 20 分钟</strong>可到天守阁。很多游客在做预算时会忽略的是：公园内还有四处收费景点，即西之丸庭园、大阪城御座船（Gozabune）、大阪城橹（Yagura）和海洋堂手办博物馆（KAIYODO Figure Museum），<strong>五处景点现场票价合计 ¥5,200，持 {PASS_1_DAY} 的大阪周游卡一日券即可免费游览全部五处</strong>。12 月城橹不开放（2026 年的特别开放已于 11 月 29 日结束），开放的四处合计 ¥4,300。以上均于{CHECKED}核查。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -454,11 +471,11 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
         </div>
 
         <KlookSameDayCards
-          heading="游览大阪城当天，还可以预订哪些项目"
+          heading="出发前先付款：周游卡、导览步行或美食团、地铁票与上网"
           cards={sameDayCards}
           footnote={
             <>
-              大阪周游卡包含天守阁（osaka-amazing-pass.com 设施编号 18，2026 年 11 月 23 日核查），但不包含大阪海游馆，详见{" "}
+              大阪周游卡包含天守阁（osaka-amazing-pass.com 设施编号 18，2026 年 12 月 3 日核查），但不包含大阪海游馆，详见{" "}
               <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" hrefLang="en">海游馆门票攻略（英文）</Link>。
               抵达关西机场后，如果要去京都、新大阪或天王寺，而不是难波？{" "}
               <KlookLink href={klookFor(jrHarukaUrl, LOCALE)} target="_blank" rel={KLOOK_REL}>
@@ -468,13 +485,45 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
           }
         />
 
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>一览 · 2026年12月</span>
+          <h2 className={styles.sectionTitle}>大阪城票价、开放时间、人流与预约一览表</h2>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "价格", "开放时间（12月）", "人流", "需要预约吗？"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {glanceRows.map((row, r) => (
+                    <tr key={row[0]} style={r === 0 ? { fontWeight: 600 } : undefined}>
+                      {row.map((cell, c) => (
+                        <td key={c} className={c === 0 ? styles.tdProvider : undefined} style={{ fontSize: "0.84rem" }}>
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: 2026-12-03 — <a href="https://www.osakacastle.net/guide/" target="_blank" rel="noopener noreferrer">osakacastle.net/guide/</a>（天守阁票价、开放时间、闭馆日及“不接受入馆预约”）、<a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com</a>（庭园、御座船、城橹与海洋堂手办博物馆的票价、时间和休息日），以及大阪官方旅游网站的<a href="https://osaka-info.jp/spot/osaka-castle-nishinomaru-garden/" target="_blank" rel="noopener noreferrer">西之丸庭园</a>和<a href="https://osaka-info.jp/spot/golden-wasen-osaka-castle-gozabune/" target="_blank" rel="noopener noreferrer">御座船</a>页面。西之丸庭园在周游卡运营方列表上为 ¥300，在大阪官方旅游网站页面上为 ¥200，请在入口确认。表中所有设施持大阪周游卡均可免费使用。
+          </p>
+        </section>
+
         <EsimCtaTop />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>概况</span>
           <h2 className={styles.sectionTitle}>大阪城天守阁门票包含什么？</h2>
           <p className={styles.bodyText}>
-            只包含一栋建筑。¥1,200 的门票可以进入<strong>大阪城天守阁</strong>，也就是重建的天守阁，馆内共 8 层，展示丰臣秀吉的生平以及最终导致丰臣家族灭亡的战役，有电梯，顶层是观景台；同一天还可以进入<strong>丰臣石垣馆</strong>。这就是这张门票包含的全部内容。
+            只包含一栋建筑。¥1,200 的门票可以进入<strong>大阪城天守阁</strong>，也就是重建的天守阁，馆内共 8 层，展示丰臣秀吉的生平以及最终导致丰臣家族灭亡的战役，电梯直达 5 楼，再走楼梯到 8 楼观景台；同一天还可以进入<strong>丰臣石垣馆</strong>。这就是这张门票包含的全部内容。
           </p>
           <p className={styles.bodyText}>
             大阪城内的其他地方分为免费区域和单独收费的景点，本页将分别说明。护城河、城门、大手门沿线和天守阁旁的 MIRAIZA OSAKA-JO（ミライザ大阪城）建筑都可以免费进入。庭园、内护城河上的御座船、城橹和手办博物馆则分别设有独立票价，闭馆时间较早，也需要分别排队。游览城墙内全部五处收费景点，成人门票共需 <strong>¥5,200</strong>，这也是为什么大阪城是大阪最能体现周游卡价值的单一景点。票价于{CHECKED}核查。
@@ -483,7 +532,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票价</span>
-          <h2 className={styles.sectionTitle}>大阪城天守阁门票多少钱？</h2>
+          <h2 className={styles.sectionTitle}>大阪城天守阁门票（入场费）多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             按游客类别制定的固定票价，没有浮动价格，也没有提前购票折扣，售票处和网上价格相同。官方网站注明现行票价自 2025 年 4 月 1 日起实施：
           </p>
@@ -519,6 +568,25 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
           </div>
         </section>
 
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>预约</span>
+          <h2 className={styles.sectionTitle}>大阪城天守阁门票需要提前预约吗？</h2>
+          <p className={styles.bodyText}>
+            <strong>不需要。</strong>天守阁官网明确表示不接受入馆预约，也不设入场时段，售票处销售当天门票至 17:30。唯一的限制是售票队伍本身：人多时工作人员可能在 17:30 之前截止，所以樱花季 17:00 以后才到有进不去的风险。{CHECKED}核查。
+          </p>
+          <p className={styles.bodyText}>
+            不过在两种情况下提前付款仍然有用。如果只去天守阁，可以提前网上购票（osakacastle.net 上有官方购票网站的链接，Klook 也出售同一张门票，可用日本境外发行的银行卡购买），到了售票处就不用再付款。如果要去大阪城的三处或以上收费设施，出发前买好大阪周游卡即可全部覆盖。城内唯一的例外是御座船：无法提前预订，须在极乐桥旁的售票处购票，或换取注明登船时间的船票。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
+            <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              在 Klook 查看大阪城天守阁门票 →
+            </KlookLink>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              在 Klook 查看大阪周游卡 →
+            </KlookLink>
+          </div>
+        </section>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>城内设施</span>
           <h2 className={styles.sectionTitle}>大阪城公园内还有哪些设施要收费？</h2>
@@ -544,12 +612,12 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>周游卡</span>
-          <h2 className={styles.sectionTitle}>在大阪城用大阪周游卡划算吗？</h2>
+          <h2 className={styles.sectionTitle}>大阪城天守阁包含在大阪周游卡里吗？</h2>
           <p className={styles.bodyText}>
-            <strong>游览三处景点就划算。</strong>周游卡运营方的列表包括大阪城公园内全部五处收费景点：天守阁、西之丸庭园、大阪城橹、海洋堂手办博物馆和御座船。成人现场票价合计 <strong>¥5,200</strong>，而一日周游卡为 <strong>{PASS_1_DAY}</strong>，而且和梅田蓝天大厦不同，这些设施都没有时间段限制。
+            <strong>包含。</strong>天守阁是<Link href="/zh-cn/guides/attractions/osaka-attractions-pass" style={linkStyle}>大阪周游卡</Link>的第 18 号设施，每个使用日可免费入场 1 次；在大阪城游览三处收费景点就能回本。周游卡运营方的列表包括大阪城公园内全部五处收费景点：天守阁、西之丸庭园、大阪城橹、海洋堂手办博物馆和御座船。成人现场票价合计 <strong>¥5,200</strong>，而一日周游卡为 <strong>{PASS_1_DAY}</strong>，而且和梅田蓝天大厦不同，这些设施都没有时间段限制。
           </p>
           <p className={styles.bodyText}>
-            计算很简单。周游卡一日 {PASS_1_DAY}（官方价格，2026 年 11 月 9 日核查）。天守阁加御座船是 <strong>¥3,000</strong>，天守阁加庭园加御座船是 <strong>¥3,300</strong>，两者都略低于周游卡价格，要把当天的地铁车费算进去才划算。天守阁、御座船和海洋堂手办博物馆合计 <strong>¥4,000</strong>，只游览城墙内的景点，门票费用就已超过周游卡价格。只去天守阁则周游卡不划算，所以规则是：只去一处景点，买单张门票；去三处或以上，买周游卡。{" "}
+            计算很简单。周游卡一日 {PASS_1_DAY}（官方价格，2026 年 12 月 3 日核查）。天守阁加御座船是 <strong>¥3,000</strong>，天守阁加庭园加御座船是 <strong>¥3,300</strong>，两者都略低于周游卡价格，要把当天的地铁车费算进去才划算。天守阁、御座船和海洋堂手办博物馆合计 <strong>¥4,000</strong>，只游览城墙内的景点，门票费用就已超过周游卡价格。只去天守阁则周游卡不划算，所以规则是：只去一处景点，买单张门票；去三处或以上，买周游卡。{" "}
             <Link href="/guides/attractions/osaka-attractions-pass" hrefLang="en" style={linkStyle}>
               大阪周游卡价格与回本测算表（英文）
             </Link>
@@ -632,10 +700,16 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
 
         <KlookTripPrep
           label="同一天预订"
-          heading="游览大阪城的一天，还值得预订什么？"
-          intro="天守阁和城墙一带大约要半天，大阪城位于梅田和难波之间，所以接下来要预订的是住宿和晚上的行程。"
+          heading="游览大阪城当天，适合搭配哪些行程？"
+          intro="天守阁和城墙一带大约要半天，所以大阪城最适合与下午或傍晚的道顿堀搭配：乘坐经过格力高广告牌的 20 分钟游船，或在天守阁 18:00 闭馆后乘坐敞篷夜游巴士。住在梅田或难波，这一天的起点和终点都只需短程乘车。"
           items={tripPrepItems}
         />
+
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            用周游卡的一天，上午先去<Link href="/zh-cn/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>梅田蓝天大厦</Link>（周游卡只在 15:00 前免费），之后再去大阪城；<Link href="/zh-cn/guides/attractions/dotonbori-river-cruise" style={linkStyle}>道顿堀游船</Link>也包含在周游卡内，适合作为一天的收尾。大阪海游馆不在周游卡范围内，适合另外安排一天。
+          </p>
+        </section>
 
         <EsimCtaBottom />
 

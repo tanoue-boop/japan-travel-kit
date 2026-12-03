@@ -583,9 +583,10 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
           <StopTable rows={day1} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>What to book for Day 1:</strong> the Amazing Pass, if you are using it. The castle
-            ticket and the cruise are only worth buying separately if you are not on the pass. Details are
-            in the <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets guide</Link>{" "}
-            and the <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise guide</Link>.
+            ticket and the cruise are only worth buying separately if you are not on the pass. The keep&apos;s
+            entrance fee, hours and year-end closure are under{" "}
+            <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets</Link>{" "}
+            and the cruise is in the <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise guide</Link>.
             Drivers with a 1949 Geneva International Driving Permit can add an{" "}
             <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour after dark: about an hour
             past the Dotonbori signs and through Namba, from ¥7,000 per person. From November to January

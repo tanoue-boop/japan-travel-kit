@@ -402,7 +402,9 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The south route is the best single day: Osaka Castle when it opens at 9:00, Dotonbori for lunch and the river,
             then Tsutenkaku and kushikatsu in Shinsekai after dark. It is three subway rides, and the two towers stay open
-            late enough (castle last entry 17:30, Tsutenkaku 21:15) to absorb a late start. Our{" "}
+            late enough (castle last entry 17:30, Tsutenkaku 21:15) to absorb a late start. The keep&apos;s ¥1,200 fee,
+            its no-reservation entry and the paid garden and boat beside it are in{" "}
+            <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets</Link>. Our{" "}
             <Link href="/guides/attractions/osaka-food-tour">Osaka food tour</Link> guide compares the guided walks for
             the lunch and dinner slots.
           </p>

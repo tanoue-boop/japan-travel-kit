@@ -651,9 +651,10 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             pays for itself, with the castle tower, the Nishinomaru Garden and the Tombori cruise all free
             on it. The cruise itself, if you want an evening sailing, because those are the slots that go:
             the pass operator&apos;s own advice is to exchange a pass voucher during the daytime for a later
-            boat. Nothing else here is bookable at all. Our{" "}
-            <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets guide</Link> covers
-            the four other paid facilities inside the park walls, and our{" "}
+            boat. Nothing else here is bookable at all — the castle keep takes no reservations and has no
+            time slots. The ¥1,200 entrance fee, the 28 December – 1 January closure and the four other
+            paid facilities inside the park walls are in our guide to{" "}
+            <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets</Link>, and our{" "}
             <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise guide</Link>{" "}
             compares the four boats that work the same stretch of water. If you carry a 1949 Geneva
             International Driving Permit, an evening{" "}

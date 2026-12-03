@@ -187,7 +187,11 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             <strong>Osaka Castle</strong> is the city&apos;s landmark — a reconstructed keep in a moated park,
             with a museum inside and city views from the top — and it is one of the headline inclusions on the
-            Amazing Pass, so on a pass day it costs you nothing extra. After dark, head to{" "}
+            Amazing Pass, so on a pass day it costs you nothing extra. Without the pass the main tower is
+            ¥1,200 at the window, with no reservations or time slots — the hours, the year-end closure and
+            the other paid facilities inside the walls are in our guide to{" "}
+            <Link href="/guides/attractions/osaka-castle-tickets" style={linkStyle}>Osaka Castle tickets</Link>.
+            After dark, head to{" "}
             <strong>Dotonbori</strong>, the neon-soaked canal district famous for the running Glico sign and
             wall-to-wall street food. The Tombori River Cruise that runs through it is on the pass too, which
             is the kind of thing that quietly makes the maths work: without a pass it is ¥2,000 for about 20

@@ -60,11 +60,64 @@ const notInTopCards = (item: { url: string }) => !osakaCastleSameDayCards.some((
  *   exist. The 6.5% CTAs here are the two guided walks and the castle ticket itself.
  *
  * No Klook price appears: the product pages cannot be read, so no figure could be verified.
+ *
+ * Re-read on 3 Dec 2026 (task-jtk-20261203-03), all by node fetch:
+ *
+ * - osakacastle.net/guide/: ¥1,200 / ¥600 / free, 9:00–18:00 with last entry 17:30, the
+ *   ticket queue may be closed before 17:30, closed 28 Dec – 1 Jan, and "大阪城天守閣では
+ *   入館予約を承っておりません" (the keep takes no entry reservations). The web ticket
+ *   link on the same page goes to ars-osakacastle.triplabo.jp. The in-building lift runs
+ *   up to the 5th floor only; 5F to 8F and the way down are stairs.
+ * - osaka-amazing-pass.com/en/service_free.html: the five castle facilities unchanged,
+ *   the garden still ¥300, the Gozabune closed 28 Dec – 3 Jan, and the Yagura turret's
+ *   2026 special openings ending on 29 Nov — so no turret in December.
+ * - osaka-amazing-pass.com/en/info.html: ¥3,500 / ¥5,000, on sale to 31 Mar 2027.
+ * - osaka-info.jp spot pages for the garden (¥200 there, Mondays and New Year closed)
+ *   and the Gozabune (fare bands, 10:00–16:30, closed 28 Dec – 3 Jan).
  */
 
 /** Every figure on this page was read on this date. */
-const CHECKED_ISO = "2026-10-23";
+const CHECKED_ISO = "2026-12-03";
 const CHECKED = checkedLabel(CHECKED_ISO);
+
+/** The one-line answers at the top of the page, December 2026. */
+const glanceRows = [
+  {
+    what: "The answer: the main tower",
+    price: "¥1,200 adult · ¥600 student · free under high school",
+    hours: "9:00–18:00, last entry 17:30. Open daily in December to the 27th; closed 28 Dec – 1 Jan",
+    crowds: "Lightest at the 9:00 opening; the ticket queue can be closed before 17:30 on busy days",
+    book: "Not needed — no reservations and no time slots. A web ticket is optional",
+  },
+  {
+    what: "Nishinomaru Garden",
+    price: "¥300 (¥200 on the city tourism page)",
+    hours: "Nov–Feb 9:00–16:30, last entry 16:00. Closed Mondays and over New Year",
+    crowds: "The peak is cherry-blossom season, not winter",
+    book: "Not needed — pay at the gate",
+  },
+  {
+    what: "Osaka-jo Gozabune boat",
+    price: "¥1,800 adult (16+)",
+    hours: "10:00–16:30 (last departure). Closed 28 Dec – 3 Jan",
+    crowds: "Limited seats; you board only at the time printed on your slip",
+    book: "Cannot be booked ahead — buy or exchange at the kiosk early in the day",
+  },
+  {
+    what: "KAIYODO Figure Museum (Miraiza)",
+    price: "¥1,000 adult · ¥500 child",
+    hours: "9:30–17:30, last entry 17:00",
+    crowds: "Indoors — the rainy-day add-on",
+    book: "Not needed",
+  },
+  {
+    what: "Osaka Castle Yagura (turrets)",
+    price: "¥900, high school age and older",
+    hours: "Special openings only; the 2026 dates ended on 29 November",
+    crowds: "—",
+    book: "Not open in December",
+  },
+];
 
 /** The pass price is owned by lib/attraction-prices.ts, shared with the ticket price table. */
 const PASS_1_DAY = PRICES.osakaAmazingPass.adult;
@@ -115,16 +168,16 @@ const parkRows = [
   {
     place: "Osaka-jo Gozabune boat",
     fee: "¥1,800 adult (16+), ¥900 school age, ¥1,200 for 65+, preschoolers free",
-    hours: "10:00 – 16:30 (last departure)",
+    hours: "10:00 – 16:30 (last departure). Closed 28 December – 3 January",
     pass: "Free with the pass, but you exchange the ticket on arrival",
     note: "A roughly 20-minute circuit of the inner moat. Children of junior high age and under are not carried unaccompanied",
   },
   {
     place: "Osaka Castle Yagura (turret)",
-    fee: "¥900, high school age and older",
-    hours: "10:00 – 16:30 (last entry 16:00)",
+    fee: "¥900, high school age and older (includes the Nishinomaru Garden)",
+    hours: "10:00 – 16:30 (last entry 16:00), on special-opening dates only — the 2026 run ended on 29 November",
     pass: "Free with the pass",
-    note: "The Important Cultural Property turrets — the interior of the defences rather than the keep",
+    note: "The Important Cultural Property turrets — the interior of the defences rather than the keep. Not open in December",
   },
   {
     place: "KAIYODO Figure Museum, Miraiza Osaka-jo",
@@ -187,7 +240,7 @@ const whoFor = [
   },
   {
     title: "Buy the pass if…",
-    desc: `You are doing more than the keep. The five paid facilities inside Osaka Castle Park add up to ¥5,200 at the gate for one adult — and all five are free on the Osaka Amazing Pass at ${PASS_1_DAY} a day, with the subway thrown in. The keep, the boat and the figure museum (¥4,000) clear the pass price on their own. Facility list read on ${CHECKED}; pass price checked 9 November 2026.`,
+    desc: `You are doing more than the keep. The five paid facilities inside Osaka Castle Park add up to ¥5,200 at the gate for one adult — and all five are free on the Osaka Amazing Pass at ${PASS_1_DAY} a day, with the subway thrown in. The keep, the boat and the figure museum (¥4,000) clear the pass price on their own. Facility list read on ${CHECKED}; pass price re-read 3 December 2026.`,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 6h16v5a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z" />
@@ -204,11 +257,11 @@ const steps = [
   },
   {
     title: "If it is three or more, the pass wins",
-    desc: `All five are free admissions on the Osaka Amazing Pass, which is ${PASS_1_DAY} for a day (official price, checked 9 November 2026). The keep plus the boat is ¥3,000 at the gate and the keep plus the garden plus the boat is ¥3,300 — both just under the pass, so they only come out ahead once you add the subway rides of the day. The keep, the boat and the KAIYODO Figure Museum are ¥4,000, which clears it inside one set of walls.`,
+    desc: `All five are free admissions on the Osaka Amazing Pass, which is ${PASS_1_DAY} for a day (official price, re-read 3 December 2026). The keep plus the boat is ¥3,000 at the gate and the keep plus the garden plus the boat is ¥3,300 — both just under the pass, so they only come out ahead once you add the subway rides of the day. The keep, the boat and the KAIYODO Figure Museum are ¥4,000, which clears it inside one set of walls.`,
   },
   {
     title: "If it is just the keep, buy the single ticket ahead",
-    desc: "The museum sells tickets through its own web booking site, and Klook's listing is the English-language route to the same admission on a foreign card. Neither is mandatory — the window sells on the day — but both put a code in your phone instead of a queue at the gate, which matters on a spring weekend. Confirm the cancellation window shown on your own booking before you pay.",
+    desc: "The keep takes no entry reservations and has no time slots, so nothing here is compulsory: the window sells on the day. Buying ahead is a payment, not a booking — the museum links its own web ticket site from osakacastle.net, and Klook's listing is the English-language route to the same admission on a foreign card. It is worth doing on a spring weekend, when the ticket queue is the one staff may close before 17:30. Confirm the cancellation window shown on your own booking before you pay.",
   },
   {
     title: "Book the Gozabune in person, on the day",
@@ -216,13 +269,13 @@ const steps = [
   },
   {
     title: "Allow an hour for the keep and a second for the walls",
-    desc: `Osaka's official tourism site puts the museum visit at about 60 minutes, which is right for eight floors and a lift to the top. The park around it is a separate hour or two: the moats, the Otemon approach and the Toyotomi-era stone wall are the parts you do not pay for and the parts most worth the time. Estimate read on ${CHECKED}.`,
+    desc: `Osaka's official tourism site puts the museum visit at about 60 minutes, which is right for eight floors with a lift to the 5th floor and stairs the rest of the way. The park around it is a separate hour or two: the moats, the Otemon approach and the Toyotomi-era stone wall are the parts you do not pay for and the parts most worth the time. Estimate read on ${CHECKED}.`,
   },
 ];
 
 const faqItems = [
   {
-    q: "How much are Osaka Castle tickets?",
+    q: "How much is the Osaka Castle entrance fee?",
     a: `An adult ticket to the main tower — the Osaka Castle Museum — is ¥1,200. University and high school students pay ¥600 with student ID, and junior high school students and younger go free with proof of age. Groups of 15 or more paying visitors pay ¥1,080 and ¥540. The ticket also covers the Toyotomi Stone Wall Museum on the same day. Overseas students are asked for an ISIC card; without ID you are charged the adult rate. All read off osakacastle.net and Osaka's official tourism site on ${CHECKED}.`,
   },
   {
@@ -231,19 +284,19 @@ const faqItems = [
   },
   {
     q: "How long do you need at Osaka Castle?",
-    a: `Osaka's official tourism site puts the museum at about 60 minutes, and that is an honest figure: eight floors of exhibits with a lift to the observation level at the top, walked in one direction. Budget a second hour at least for the grounds — the outer and inner moats, the Otemon gate approach and the Toyotomi-era stone wall are free and are what makes the site worth the trip. If you are adding the garden and the boat, treat the castle as a half-day rather than a stop.`,
+    a: `Osaka's official tourism site puts the museum at about 60 minutes, and that is an honest figure: eight floors of exhibits, with a lift straight up to the 5th floor and stairs from there to the 8th-floor observation deck and all the way back down. Budget a second hour at least for the grounds — the outer and inner moats, the Otemon gate approach and the Toyotomi-era stone wall are free and are what makes the site worth the trip. If you are adding the garden and the boat, treat the castle as a half-day rather than a stop.`,
   },
   {
     q: "What else inside Osaka Castle Park costs money?",
-    a: `Four things beyond the keep, and together they are the reason a castle visit can cost ¥5,200 instead of ¥1,200. The Nishinomaru Garden is ¥300 (¥350 in cherry-blossom season), open 9:00–17:00 from March to October and 9:00–16:30 from November to February, closed Mondays. The Osaka-jo Gozabune boat is ¥1,800 for an adult of 16 and over, ¥900 at school age, ¥1,200 for 65 and over and free for preschoolers, running 10:00 to 16:30. The Yagura turrets are ¥900 for high school age and older, 10:00–16:30 with last entry at 16:00. The KAIYODO Figure Museum inside Miraiza Osaka-jo is ¥1,000 for an adult and ¥500 for a child, 9:30–17:30. Everything else in the park — the moats, the gates, the stone walls, the Miraiza building itself — is free. Fees read on ${CHECKED}.`,
+    a: `Four things beyond the keep, and together they are the reason a castle visit can cost ¥5,200 instead of ¥1,200. The Nishinomaru Garden is ¥300 (¥350 in cherry-blossom season), open 9:00–17:00 from March to October and 9:00–16:30 from November to February, closed Mondays. The Osaka-jo Gozabune boat is ¥1,800 for an adult of 16 and over, ¥900 at school age, ¥1,200 for 65 and over and free for preschoolers, running 10:00 to 16:30 and closed 28 December to 3 January. The Yagura turrets are ¥900 for high school age and older, 10:00–16:30 with last entry at 16:00, but only on special-opening dates — the 2026 run ended on 29 November, so they are shut in December. The KAIYODO Figure Museum inside Miraiza Osaka-jo is ¥1,000 for an adult and ¥500 for a child, 9:30–17:30. Everything else in the park — the moats, the gates, the stone walls, the Miraiza building itself — is free. Fees read on ${CHECKED}.`,
   },
   {
-    q: "Is Osaka Castle free with the Osaka Amazing Pass?",
-    a: `Yes, and so are the four other paid facilities inside the park. The pass operator's own list covers the Osaka Castle Museum, the Nishinomaru Garden, the Osaka Castle Yagura, the KAIYODO Figure Museum at Miraiza and the Gozabune boat — ¥5,200 of gate prices for one adult against a ${PASS_1_DAY} one-day pass. Unlike the Umeda Sky Building, which the pass only covers before 15:00, none of the castle facilities carries a time-of-day restriction, though the Gozabune does require you to exchange the pass for a timed boarding slip at its own counter. Facility list read on ${CHECKED}.`,
+    q: "Is Osaka Castle included in the Osaka Amazing Pass?",
+    a: `Yes — the main tower is facility 18 on the pass, a free admission once per pass day, and so are the four other paid facilities inside the park. The pass operator's own list covers the Osaka Castle Museum, the Nishinomaru Garden, the Osaka Castle Yagura, the KAIYODO Figure Museum at Miraiza and the Gozabune boat — ¥5,200 of gate prices for one adult against a ${PASS_1_DAY} one-day pass. Unlike the Umeda Sky Building, which the pass only covers before 15:00, none of the castle facilities carries a time-of-day restriction, though the Gozabune does require you to exchange the pass for a timed boarding slip at its own counter. Facility list read on ${CHECKED}.`,
   },
   {
     q: "Is the Osaka Amazing Pass worth it just for Osaka Castle?",
-    a: `Only if you do three of the paid facilities, or two plus a full day of subway. The pass is ${PASS_1_DAY} (official price, checked 9 November 2026). The keep (¥1,200) plus the Gozabune boat (¥1,800) is ¥3,000 at the gate, and adding the garden makes ¥3,300 — both short of the pass until you count the Osaka Metro rides it also covers. The keep, the boat and the KAIYODO Figure Museum (¥1,000) come to ¥4,000, which clears it outright. For the keep alone it loses. Our Osaka Amazing Pass guide works the same arithmetic across the whole city.`,
+    a: `Only if you do three of the paid facilities, or two plus a full day of subway. The pass is ${PASS_1_DAY} (official price, re-read 3 December 2026). The keep (¥1,200) plus the Gozabune boat (¥1,800) is ¥3,000 at the gate, and adding the garden makes ¥3,300 — both short of the pass until you count the Osaka Metro rides it also covers. The keep, the boat and the KAIYODO Figure Museum (¥1,000) come to ¥4,000, which clears it outright. For the keep alone it loses. Our Osaka Amazing Pass guide works the same arithmetic across the whole city.`,
   },
   {
     q: "How do you get to Osaka Castle?",
@@ -255,7 +308,7 @@ const faqItems = [
   },
   {
     q: "Do you need to book Osaka Castle tickets in advance?",
-    a: "No. There is no timed entry, nothing sells out, and the window at the keep sells on the day throughout opening hours. Booking ahead buys convenience: the museum has its own web booking site, and Klook's listing is the English-language route to the same admission with a foreign card and a code to scan. The two things you genuinely cannot leave until late in the day are the Gozabune boat, which has limited seats and a timed boarding slip, and a guided tour, which needs a party and a start time.",
+    a: "No. The museum's own site says it does not take entry reservations, there are no time slots, and the window at the keep sells on the day until 17:30 — though on busy days staff may close the ticket queue earlier. Buying ahead buys convenience: the museum links its own web ticket site, and Klook's listing is the English-language route to the same admission with a foreign card and a code to scan. The two things you genuinely cannot leave until late in the day are the Gozabune boat, which has limited seats and a timed boarding slip, and a guided tour, which needs a party and a start time.",
   },
   {
     q: "Is Osaka Castle worth visiting with children?",
@@ -273,7 +326,7 @@ export const getStaticProps = () => ({
 
 const TITLE = "Osaka Castle Tickets (2026): Prices, Hours and the Pass";
 const DESC =
-  "Osaka Castle tickets are ¥1,200 for an adult, ¥600 for a student and free below high school, with the main tower open 9:00–18:00 and last entry at 17:30.";
+  "Osaka Castle main tower entrance fee: ¥1,200 adult, ¥600 student, free below high school. Open 9:00–18:00 (last entry 17:30), closed 28 Dec – 1 Jan. No reservations or time slots.";
 
 export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -366,9 +419,13 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
             Osaka Castle Tickets (2026): <br />Prices, Hours and What the Pass Covers
           </h1>
           <p className={styles.heroSubtitle}>
-            The keep is ¥1,200 and takes about an hour. The four other paid things inside the
-            same walls are where a castle visit quietly turns into ¥5,200 — unless you are
-            holding the city pass.
+            The Osaka Castle main tower entrance fee is <strong>¥1,200</strong> for an adult
+            (¥600 for university and high school students, free for junior high and under), and
+            it is open <strong>9:00 to 18:00 with last entry at 17:30</strong>. In December 2026
+            it opens every day up to the 27th, then closes <strong>28 December – 1 January</strong>.
+            There are no reservations and no time slots: you buy at the window or a web ticket
+            ahead, and the only queue that matters is the ticket line, which staff may close
+            before 17:30 on a busy day.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Official prices, dated", "All five park facilities priced"].map((t) => (
@@ -426,7 +483,8 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
               four more paid facilities sit inside the park — the Nishinomaru Garden, the Gozabune
               boat, the Yagura turrets and the KAIYODO Figure Museum — and{" "}
               <strong>all five together are ¥5,200 at the gate, or free on a {PASS_1_DAY} Osaka
-              Amazing Pass</strong>. All read on {CHECKED}.
+              Amazing Pass</strong>. In December the turrets are shut (their 2026 openings ended on
+              29 November), so the open four come to ¥4,300. All read on {CHECKED}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={osakaCastleTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -440,12 +498,12 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
         </div>
 
         <KlookSameDayCards
-          heading="What to book for the same Osaka Castle day"
+          heading="Pay before you go: the pass, a guided walk or food tour, the subway and data"
           cards={osakaCastleSameDayCards}
           footnote={
             <>
               The Osaka Amazing Pass covers the keep (facility 18 on osaka-amazing-pass.com, checked
-              23 November 2026) but not Osaka Aquarium Kaiyukan — see our{" "}
+              3 December 2026) but not Osaka Aquarium Kaiyukan — see our{" "}
               <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets">Kaiyukan tickets guide</Link>.
               Landing at Kansai Airport for Kyoto, Shin-Osaka or Tennoji instead of Namba?{" "}
               <KlookLink href={jrHarukaUrl} adPlacement="same-day-cards" target="_blank" rel="sponsored nofollow noopener">
@@ -454,6 +512,49 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
             </>
           }
         />
+
+        {/* At a glance */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>At a glance · December 2026</span>
+          <h2 className={styles.sectionTitle}>Osaka Castle Price, Hours, Crowds and Booking in One Table</h2>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "Price", "Hours (December)", "Crowds", "Book ahead?"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {glanceRows.map((row, i) => (
+                    <tr key={row.what} style={i === 0 ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.86rem" }}>{row.what}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.84rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.hours}</td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.crowds}</td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.book}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-03 —{" "}
+            <a href="https://www.osakacastle.net/guide/" target="_blank" rel="noopener">osakacastle.net/guide/</a>{" "}
+            (main tower fee, hours, closure and &ldquo;no entry reservations&rdquo;),{" "}
+            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener">osaka-amazing-pass.com</a>{" "}
+            (garden, Gozabune, turret and KAIYODO fees, hours and closures), and Osaka&apos;s official
+            tourism site for the{" "}
+            <a href="https://osaka-info.jp/spot/osaka-castle-nishinomaru-garden/" target="_blank" rel="noopener">garden</a>{" "}
+            and the{" "}
+            <a href="https://osaka-info.jp/spot/golden-wasen-osaka-castle-gozabune/" target="_blank" rel="noopener">Gozabune</a>.
+            The garden is ¥300 on the pass operator&apos;s list and ¥200 on the city page — confirm at
+            the gate. Every facility here is free on the Osaka Amazing Pass.
+          </p>
+        </section>
 
         <EsimCtaTop />
 
@@ -464,7 +565,7 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             One building. The ¥1,200 ticket admits you to the <strong>Osaka Castle Museum</strong> —
             the reconstructed keep, eight floors of exhibits on Toyotomi Hideyoshi and the sieges
-            that ended his line, with a lift and an observation level at the top — plus the{" "}
+            that ended his line, with a lift to the 5th floor and stairs to the observation deck on the 8th — plus the{" "}
             <strong>Toyotomi Stone Wall Museum</strong> on the same day. That is the whole of what
             the headline ticket covers.
           </p>
@@ -483,7 +584,7 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
         {/* Price table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How Much Are Osaka Castle Tickets?</h2>
+          <h2 className={styles.sectionTitle}>How much is the Osaka Castle entrance fee?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Flat bands, no dynamic pricing, no advance discount — the ticket costs the same at the
             window as online. The museum&apos;s own site dates the current fee to 1 April 2025:
@@ -511,7 +612,7 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-23 —{" "}
+            Last checked: 2026-12-03 —{" "}
             <a href="https://www.osakacastle.net/guide/" target="_blank" rel="noopener">osakacastle.net/guide/</a>{" "}
             (¥1,200 / ¥600 / free, 9:00–18:00, last entry 17:30). Student and group bands read off
             osakacastle.net and Osaka&apos;s official tourism site on {CHECKED}. Subject to
@@ -548,6 +649,35 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
                 <p className={styles.whoForDesc}>{item.desc}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Booking ahead */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Booking</span>
+          <h2 className={styles.sectionTitle}>Do you need to book Osaka Castle tickets in advance?</h2>
+          <p className={styles.bodyText}>
+            <strong>No.</strong> The museum&apos;s own site states that it does not take entry
+            reservations, there are no time slots, and the window sells same-day tickets until 17:30.
+            The one limit is the ticket queue itself: on a busy day staff may close it before 17:30,
+            so an arrival after 17:00 in cherry-blossom season is a risk. Read on{" "}
+            {CHECKED}.
+          </p>
+          <p className={styles.bodyText}>
+            Paying ahead is still useful in two cases. If you want the keep only, a web ticket — the
+            museum links its own from osakacastle.net, and Klook sells the same admission in English on
+            a foreign card — means nothing to pay at the window. If you want three or more of the
+            castle&apos;s paid facilities, the Osaka Amazing Pass bought before you go covers them all.
+            The exception inside the walls is the Gozabune boat: it cannot be booked ahead, and you
+            buy or exchange for a timed boarding slip at the kiosk by the Gokurakubashi bridge.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
+            <KlookLink href={osakaCastleTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Osaka Castle ticket on Klook →
+            </KlookLink>
+            <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Osaka Amazing Pass on Klook →
+            </KlookLink>
           </div>
         </section>
 
@@ -605,17 +735,20 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
         {/* The pass question */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The pass question</span>
-          <h2 className={styles.sectionTitle}>Does the Osaka Amazing Pass Pay for Itself at the Castle?</h2>
+          <h2 className={styles.sectionTitle}>Is Osaka Castle included in the Osaka Amazing Pass?</h2>
           <p className={styles.bodyText}>
-            <strong>On three facilities, yes.</strong> The pass operator&apos;s list covers all five
+            <strong>Yes</strong> — the main tower is facility 18 on the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link>, one free
+            entry per pass day, and it pays for itself on three of the castle&apos;s paid facilities.
+            The pass operator&apos;s list covers all five
             paid places inside Osaka Castle Park — the museum, the Nishinomaru Garden, the Yagura
             turrets, the KAIYODO Figure Museum and the Gozabune boat. That is <strong>¥5,200</strong>{" "}
             of gate prices for one adult against a <strong>{PASS_1_DAY}</strong> one-day pass, and
             unlike the Umeda Sky Building there is no time-of-day cut-off on any of them.
           </p>
           <p className={styles.bodyText}>
-            The arithmetic is short. The pass is {PASS_1_DAY} for one day (official price, checked
-            9 November 2026). The keep plus the Gozabune is <strong>¥3,000</strong> and the keep plus
+            The arithmetic is short. The pass is {PASS_1_DAY} for one day (official price, re-read
+            3 December 2026). The keep plus the Gozabune is <strong>¥3,000</strong> and the keep plus
             the garden plus the boat is <strong>¥3,300</strong> — both just under the pass, so they
             only win once the day&apos;s subway rides are counted. The keep, the boat and the KAIYODO
             Figure Museum are <strong>¥4,000</strong>, which clears it without leaving the castle
@@ -720,12 +853,20 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
 
         <KlookTripPrep
           label="Book for the same day"
-          heading="What Else Is Worth Booking Around an Osaka Castle Day?"
-          intro="The keep and the walls take about half a day, and the castle sits between Umeda and Namba, so where you stay and how the evening goes are the bookings left to make."
+          heading="What to pair with Osaka Castle on the same day?"
+          intro="The keep and the walls take about half a day, so the castle pairs best with Dotonbori in the afternoon or evening: a 20-minute river cruise past the Glico sign, or an open-top night bus after the keep shuts at 18:00. Umeda and Namba hotels put both ends of that day a short ride away."
           items={osakaCastleTripPrep.filter(notInTopCards)}
         />
 
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            On a pass day, put the{" "}
+            <Link href="/guides/attractions/umeda-sky-building-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Umeda Sky Building</Link>{" "}
+            in the morning — the pass covers it only before 15:00 — and the castle after it; the{" "}
+            <Link href="/guides/attractions/dotonbori-river-cruise" style={{ color: "var(--red)", fontWeight: 600 }}>Dotonbori river cruise</Link>{" "}
+            is on the pass too and closes the day. Osaka Aquarium Kaiyukan is not on it, so it suits a
+            separate day.
+          </p>
           <p className={styles.bodyText}>
             With children, <Link href="/guides/attractions/kids-plaza-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kids Plaza Osaka</Link> is a short subway ride away at Ogimachi (¥1,500 for adults, ¥500 for ages 3–5).
           </p>
