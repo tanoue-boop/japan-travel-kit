@@ -736,6 +736,12 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
             caveat that a card carrying one of its accepted marks may not be accepted — so a second card
             from a different network is the cheapest insurance on the trip.
           </p>
+          <p className={styles.bodyText}>
+            A third catch is medical: JNTO notes that only major hospitals take credit cards and clinics generally
+            take cash only, while a policy with cash-free payment means you do not pay the hospital at all. Our
+            guide to <Link href="/guides/money/best-travel-insurance-japan">travel insurance for Japan</Link>{" "}
+            compares which policies publish a price and how each pays the bill.
+          </p>
         </section>
 
         {/* Q5 — rule (5): the Wise CTA sits directly after this answer, and nowhere else on the page. */}
@@ -1095,7 +1101,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Insurance for Japan 2026: Cover and Cost</p>
+                <p className={styles.relatedTitle}>Travel Insurance Japan 2026: Do You Need It &amp; Best Picks</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

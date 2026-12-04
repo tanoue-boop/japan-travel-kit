@@ -688,7 +688,7 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/money/best-travel-insurance-japan", title: "Best Travel Insurance for Japan (2026): Compared" },
+              { href: "/guides/money/best-travel-insurance-japan", title: "Best Travel Insurance for Japan 2026: Compared" },
               { href: "/guides/money/safetywing-vs-heymondo-japan", title: "SafetyWing vs Heymondo for Japan (2026)" },
               { href: "/guides/money/japan-ski-travel-insurance", title: "Travel Insurance for Skiing & Snowboarding in Japan" },
               { href: "/guides/money/japan-travel-budget", title: "Japan Travel Budget 2026: Cost per Day" },

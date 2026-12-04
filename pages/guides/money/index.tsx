@@ -335,8 +335,8 @@ export default function GuidesMoneyPage({ updated, dates }: { updated: PageUpdat
               before you leave or while already abroad. Japan does not make it an entry requirement for tourists, and{" "}
               <Link href="/guides/money/japan-travel-insurance" style={L}>do you need travel insurance for Japan</Link>{" "}
               sets out what an uninsured hospital bill can reach; our{" "}
-              <Link href="/guides/money/best-travel-insurance-japan" style={L}>travel insurance comparison</Link> sets it against
-              the alternatives. And buying the{" "}
+              comparison of <Link href="/guides/money/best-travel-insurance-japan" style={L}>travel insurance for Japan</Link>{" "}
+              sets it against the alternatives, with prices for 7 and 14 days. And buying the{" "}
               <PartnerTextLink href={tokyoSubwayTicket.url}>Tokyo Subway Ticket</PartnerTextLink> up front on Klook
               settles the transport cost that is hardest to put on a foreign card once you arrive. Outside Tokyo, the{" "}
               <Link href="/guides/attractions/hakone-free-pass" style={L}>Hakone Free Pass</Link> and the{" "}

@@ -480,7 +480,7 @@ export default function SafetyWingVsHeymondoJapanPage({ updated }: { updated: Pa
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Insurance for Japan (2026): Compared &amp; Reviewed</p>
+                <p className={styles.relatedTitle}>Travel Insurance Japan 2026: Do You Need It &amp; Best Picks</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

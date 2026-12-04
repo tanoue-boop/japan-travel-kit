@@ -117,8 +117,8 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/best-travel-insurance-japan",
     badge: "Comparison",
-    title: "Best Travel Insurance for Japan 2026: Who Needs What, Cost",
-    desc: "Which policy suits your trip, the prices insurers publish, from US$62.72 per 4 weeks, when you would need it in Japan, and how ski cover works.",
+    title: "Travel Insurance Japan 2026: Do You Need It & Best Picks",
+    desc: "Not required for tourists, but visitors pay the full hospital bill. Insurers compared by cover, age limit and country, from US$15.68 for 7 days.",
     group: "planning",
     city: "other",
   },

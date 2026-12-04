@@ -4,8 +4,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
-import EsimQuickLine from "../../../components/EsimQuickLine";
+import { EsimCtaBottom } from "../../../components/EsimCta";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import { bestTravelInsuranceTripPrep } from "../../../lib/klook-links";
 
@@ -101,11 +100,37 @@ const PLAIN_REL = "noopener noreferrer nofollow";
  *                                       "you may be charged the full amount".
  * The merge question (fold japan-travel-insurance back in with a 301) was decided against on
  * 27 Nov: see the result file of task jtk-20261127-R01 and the 2026-11-27 note in lib/redirects.js.
+ *
+ * Re-read 4 Dec 2026 (task jtk-20261204-R01). Page restructured to answer "do I need it / how much"
+ * in the first two sentences, then the insurer table (age limit and who can buy added), then a
+ * by-country section. Unchanged: SafetyWing US$62.72 / 4 weeks at 10–39 (so 7 days = US$15.68 and
+ * 14 days = US$31.36, matching the 9 Nov calculator), US$177.50 Complete, US$250,000, US$100,000,
+ * no deductible, off-piste excluded, Heymondo US$10,000,000 / US$2,500 / US$7,000, JNTO ¥7.5m and
+ * ¥10m, Tokyo "not covered by Japan's public health insurance". New on 4 Dec:
+ *   safetywing.com/nomad-insurance/faq  Essential: "most people, from anywhere in the world" except
+ *                                       under 14 days or over 69 and home countries North Korea,
+ *                                       Syria, Cuba, Iran; destination cannot be your home country.
+ *                                       US citizens can buy Essential (no US add-on). Complete (18–64
+ *                                       to sign up) cannot cover residents of Canada, the USA, Ireland
+ *                                       and others. Activities at 4,500 m or higher need the add-on.
+ *   worldnomads.com/usa/travel-insurance  US residents: Standard US$125,000 medical / US$2,500
+ *                                       cancellation, Explorer US$150,000 / US$10,000, Epic US$250,000
+ *                                       / US$15,000; skiing on piste or off piste within resort
+ *                                       boundaries on all plans, backcountry on Explorer.
+ *   worldnomads.com/travel-insurance    plan availability depends on country of residence; country
+ *                                       sites for Australia, Canada, the US and the UK; Singapore is
+ *                                       in the residence list.
+ *   hokeniryo.metro.tokyo.lg.jp .../system  foreigners staying more than three months must enrol in
+ *                                       health insurance; foreign travellers are not covered.
+ * Heymondo's plan page states no age limit and no list of countries it sells to.
  */
 const CALC_CHECKED = checkedLabel("2026-11-09");
-const CHECKED = checkedLabel("2026-11-27");
-const RECHECKED = checkedLabel("2026-11-27");
-const LAST_CHECKED = "2026-11-27";
+const CHECKED = checkedLabel("2026-12-04");
+const RECHECKED = checkedLabel("2026-12-04");
+const LAST_CHECKED = "2026-12-04";
+const WN_USA_URL = "https://www.worldnomads.com/usa/travel-insurance";
+const TMG_SYSTEM_URL = "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/medical_info_eng/system";
+const JNTO_URL = "https://www.jnto.go.jp/emergency/eng/mi_guide.html";
 const NEED_ANCHOR_ROUTE = "/guides/money/japan-travel-insurance";
 
 const SW_PLAN_URL = "https://safetywing.com/nomad-insurance";
@@ -289,11 +314,11 @@ const japanRows = [
 /** Cover by item: medical, evacuation, belongings, cancellation, winter sports first. Row 1 is the conclusion. */
 const compareRows = [
   { factor: "Best for", safetywing: "Our pick: most trips up to 69", heymondo: "Trip cancellation cover", worldnomads: "Backcountry skiing (Explorer)" },
-  { factor: "Medical", safetywing: "US$250,000 (Essential), no deductible", heymondo: "Up to US$10,000,000", worldnomads: "Shown after you enter your residence" },
+  { factor: "Medical", safetywing: "US$250,000 (Essential), no deductible", heymondo: "Up to US$10,000,000", worldnomads: "US residents: US$125,000 (Standard) to US$250,000 (Epic); other countries by residence" },
   { factor: "Evacuation", safetywing: "US$100,000 lifetime", heymondo: "Medical transport included", worldnomads: "By plan" },
   { factor: "Belongings (lost luggage)", safetywing: "US$500 per item, US$3,000 per plan", heymondo: "Up to US$2,500", worldnomads: "By plan" },
-  { factor: "Trip cancellation", safetywing: "Not listed on Essential (Complete: US$300 per trip)", heymondo: "Up to US$7,000, buy within 7 days of your first trip booking", worldnomads: "By plan" },
-  { factor: "Winter sports", safetywing: "Skiing and snowboarding on piste; off-piste excluded", heymondo: "Skiing not named on the plan page", worldnomads: "On every plan; backcountry on Explorer" },
+  { factor: "Trip cancellation", safetywing: "Not listed on Essential (Complete: US$300 per trip)", heymondo: "Up to US$7,000, buy within 7 days of your first trip booking", worldnomads: "US residents: US$2,500 (Standard), US$10,000 (Explorer), US$15,000 (Epic)" },
+  { factor: "Winter sports", safetywing: "Skiing and snowboarding on piste; off-piste excluded", heymondo: "Skiing not named on the plan page", worldnomads: "US plans: on piste and inside resort boundaries on every plan; backcountry on Explorer" },
   { factor: "Search and rescue", safetywing: "Not on Essential", heymondo: "Up to US$10,000 if lost during the trip", worldnomads: "By plan" },
   { factor: "Published price", safetywing: "US$62.72 per 4 weeks, ages 10–39", heymondo: "None", worldnomads: "None" },
   { factor: "Deductible", safetywing: "None on either plan", heymondo: "“Our Heymondo insurances don't have a deductible”", worldnomads: "Varies by plan" },
@@ -302,56 +327,83 @@ const compareRows = [
   { factor: "Paying the hospital", safetywing: "Pay and claim; direct billing on request", heymondo: "24/7 assistance usually handles the bill", worldnomads: "Check the policy wording" },
 ];
 
-/** Insurer by insurer: medical, ski, pre-existing, cancellation, one week. The conclusion row is rendered first. */
+/** Insurer by insurer: medical, cancellation, ski, age limit, who can buy, one week. The conclusion row is rendered first. */
 const insurerRows = [
   {
     insurer: "SafetyWing Essential",
     medical: "US$250,000, no deductible; evacuation US$100,000 lifetime",
-    ski: "On piste; off-piste excluded; no search and rescue",
-    preExisting: "Not covered",
     cancellation: "Not listed (Complete plan: US$300 per trip)",
+    ski: "On piste; off-piste excluded; no search and rescue",
+    age: "14 days to 69 years",
+    buy: "Residents of almost any country (not North Korea, Syria, Cuba, Iran); not for your home country",
     week: "US$15.68 (ages 10–39)",
-    url: SW_PLAN_URL,
-    urlLabel: "safetywing.com",
+    url: SW_FAQ_URL,
+    urlLabel: "SafetyWing FAQ",
   },
   {
     insurer: "Heymondo",
     medical: "Up to US$10,000,000; no deductible",
-    ski: "Not named on the plan page; search and rescue up to US$10,000",
-    preExisting: "Not covered",
     cancellation: "Up to US$7,000, if bought within 7 days of your first booking",
+    ski: "Not named on the plan page; search and rescue up to US$10,000",
+    age: "Not stated on the plan page",
+    buy: "Not stated on the plan page",
     week: "No published price. Quote only",
     url: HEYMONDO_PLAN_URL,
     urlLabel: "heymondo.com",
   },
   {
     insurer: "World Nomads",
-    medical: "Shown after you enter your residence",
-    ski: "On every plan; backcountry on Explorer",
-    preExisting: "Check the policy wording",
-    cancellation: "By plan",
+    medical: "US residents: US$125,000 (Standard), US$150,000 (Explorer), US$250,000 (Epic)",
+    cancellation: "US residents: US$2,500, US$10,000, US$15,000 by plan",
+    ski: "On piste and inside resort boundaries on every plan; backcountry on Explorer (US plans)",
+    age: "Not stated on the plan page",
+    buy: "By country of residence: sites for the US, UK, Australia and Canada",
     week: "No published price. Quote only",
-    url: WORLDNOMADS_URL,
-    urlLabel: "worldnomads.com",
+    url: WN_USA_URL,
+    urlLabel: "worldnomads.com (US)",
+  },
+];
+
+/** Where to buy, by home country. One line each, from the insurers' own pages. */
+const countryRows = [
+  {
+    country: "United States",
+    line: "SafetyWing Essential is open to US citizens (the US add-on is not); World Nomads sells Standard, Explorer and Epic plans with US$125,000 to US$250,000 medical cover.",
+  },
+  {
+    country: "United Kingdom",
+    line: "SafetyWing Essential is open to UK residents; World Nomads has a UK site, and cover depends on your country of residence.",
+  },
+  {
+    country: "Australia",
+    line: "SafetyWing Essential is open to Australian residents; World Nomads has an Australian site.",
+  },
+  {
+    country: "Canada",
+    line: "SafetyWing Essential is open to Canadian residents, but Complete is not; World Nomads has a Canadian site.",
+  },
+  {
+    country: "Singapore",
+    line: "SafetyWing Essential is open to Singapore residents; Singapore is in World Nomads' country-of-residence list, with no separate site.",
   },
 ];
 
 const faqItems = [
   {
-    q: "What is the best travel insurance for Japan?",
-    a: `For most visitors it is SafetyWing Essential: a US$250,000 medical limit, US$100,000 for evacuation, no deductible, and US$31.36 for a 14-day trip at ages 10–39. Use the same plan as a 4-week subscription (US$62.72 at 10–39) for a long stay, and it covers skiing on marked runs. Choose Heymondo for trip cancellation cover and World Nomads Explorer for backcountry skiing. Read on ${RECHECKED}.`,
-  },
-  {
     q: "Do I need travel insurance for Japan?",
     a: `Not to enter as a tourist, but you should have it. MOFA's visa exemption for 74 countries and regions sets no insurance condition, while Japan's health ministry strongly recommends private health insurance, visitors are not covered by Japan's public health insurance, and JNTO lists hospital cases of ¥7.5 million and ¥10 million, flights home included. Read on ${CHECKED}.`,
   },
   {
-    q: "How much is travel insurance for Japan?",
-    a: `SafetyWing Essential with fixed dates costs US$15.68 for one week and US$31.36 for two weeks at ages 10–39; two weeks is US$51.38 at 40–49, US$80.64 at 50–59 and US$109.48 at 60–69. As a 4-week subscription it is US$62.72 at 10–39, rising to US$218.96 at 60–69. Heymondo and World Nomads publish no price. Read off SafetyWing's calculator on ${CALC_CHECKED}; the 4-week price was rechecked on ${RECHECKED}.`,
+    q: "How much is travel insurance to Japan?",
+    a: `SafetyWing Essential costs US$15.68 for 7 days and US$31.36 for 14 days at ages 10–39 (US$109.48 for 14 days at 60–69), and US$62.72 per 4 weeks as a subscription at 10–39. Heymondo and World Nomads publish no price and quote by trip. Age-band prices from SafetyWing's calculator on ${CALC_CHECKED}; the 4-week price rechecked on ${RECHECKED}.`,
   },
   {
-    q: "Which travel insurance is best for skiing in Japan?",
-    a: `For marked runs, SafetyWing Essential, which covers skiing and snowboarding except off-piste but not search and rescue. For off-piste and backcountry, World Nomads Explorer. Heymondo's plan page does not name skiing. Our Japan ski travel insurance guide compares the wording of each insurer. Read on ${RECHECKED}.`,
+    q: "What does a hospital visit cost in Japan without insurance?",
+    a: `There is no fixed fee: visitors are outside Japan's public health insurance, so each hospital sets its own price, and JNTO publishes cases of ¥7.5 million (bicycle collision) and ¥10 million (heart attack) including the flight home. Without cash-free insurance you may be charged the full amount on the spot. Read on ${RECHECKED}.`,
+  },
+  {
+    q: "Can foreigners use Japanese health insurance?",
+    a: `Not as tourists. The Tokyo Metropolitan Government says foreign travellers are not covered by Japan's public health insurance; foreigners who stay more than three months must enrol in it. Visitors need private travel insurance instead. Read on ${RECHECKED}.`,
   },
   {
     q: "What travel insurance suits an expensive long-haul Japan trip?",
@@ -361,6 +413,14 @@ const faqItems = [
 
 /** Asked often enough to answer under a question heading, but kept out of FAQPage (3–5 there). */
 const moreQuestions = [
+  {
+    q: "What is the best travel insurance for Japan?",
+    a: `For most visitors it is SafetyWing Essential: a US$250,000 medical limit, US$100,000 for evacuation, no deductible, and US$31.36 for a 14-day trip at ages 10–39. Choose Heymondo for trip cancellation cover and World Nomads Explorer for backcountry skiing. Read on ${RECHECKED}.`,
+  },
+  {
+    q: "Does travel insurance cover climbing Mt Fuji?",
+    a: `On SafetyWing Essential, hiking and trekking are covered below 4,500 m, and Mt Fuji's summit is 3,776 m, so a summer climb on the trails falls inside it. Higher altitudes need the adventure sports add-on. Check other insurers' activity lists before you buy. Read on ${RECHECKED}.`,
+  },
   {
     q: "Can you buy travel insurance after arriving in Japan?",
     a: `Yes. JNTO says private medical insurance you can buy after entering Japan provides sufficient cover during your stay, and SafetyWing lets you sign up during your travels. Anything you already have when you buy will not be covered. Read on ${CHECKED}.`,
@@ -383,10 +443,10 @@ const moreQuestions = [
   },
 ];
 
-const TITLE = "Best Travel Insurance for Japan (2026): Prices & Cover";
-const H1 = "Best Travel Insurance for Japan (2026): Prices & Cover Compared";
+const TITLE = "Travel Insurance Japan 2026: Do You Need It & Best Picks";
+const H1 = "Best Travel Insurance for Japan 2026: Do You Need It & What It Costs";
 const DESCRIPTION =
-  "Japan travel insurance compared: SafetyWing Essential US$15.68 a week (ages 10–39), Heymondo for cancellation, ski cover, and what a Japan hospital costs.";
+  "Travel insurance Japan: not required for tourists, but visitors pay the full hospital bill. Best travel insurance for Japan from US$15.68 for 7 days.";
 const ROUTE = "/guides/money/best-travel-insurance-japan";
 const PAGE_URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -519,66 +579,73 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              Japan does not require travel insurance for a visa-free tourist visit: MOFA&apos;s visa exemption for
-              74 countries and regions sets no insurance condition. Visitors are outside Japan&apos;s public health
-              insurance, so without a policy you may be charged the full hospital bill, which reached{" "}
-              <strong>¥7.5 million and ¥10 million</strong> in the two cases JNTO publishes. Of the insurers
-              compared here, only SafetyWing publishes a price: <strong>SafetyWing Essential costs US$15.68 for 7
-              days</strong> at ages 10–39 (fixed dates, no add-ons, from its calculator on {CALC_CHECKED}), with a
-              US$250,000 medical limit and no deductible, while Heymondo and World Nomads give a price only as a
-              quote. Read on {RECHECKED}.
+              <strong>Travel insurance is not required to visit Japan as a tourist</strong>, but visitors are
+              outside Japan&apos;s public health insurance and the two hospital bills JNTO publishes reached ¥7.5
+              million and ¥10 million. <strong>For a 7- to 14-day trip, SafetyWing Essential costs US$15.68 for 7
+              days and US$31.36 for 14 days</strong> at ages 10–39 (US$109.48 for 14 days at 60–69), with a
+              US$250,000 medical limit and no deductible. Heymondo and World Nomads publish no price and quote by
+              trip. Prices from SafetyWing&apos;s calculator on {CALC_CHECKED}, 4-week rate (US$62.72) rechecked on{" "}
+              {RECHECKED}.
             </p>
             <SafetyWingButton label="Check SafetyWing for your dates →" className={styles.verdictBtn} />
           </div>
         </div>
 
-        {/* P01 (1 Dec 2026): one eSIM line under the answer, Simbye first; the first eSIM link was ~1,600 px down. */}
-        <EsimQuickLine />
-
-        {/* Pay before you land, right under the insurance answer (task jtk-20261127-R01): Klook eSIM 20%,
-            airport train 5%, day tour 6.5%. SafetyWing above stays the main CTA. */}
-        <KlookTripPrep
-          label="Pay before you land"
-          heading="Pay Before You Land: Data, the Airport Train and a Day Tour"
-          intro="Insurance covers the trip going wrong. These three can be paid at home in the same sitting: data on your phone for the assistance line and the hospital search, a reserved airport train, and a day tour."
-          items={bestTravelInsuranceTripPrep}
-          headingLevel={3}
-        />
+        {/* 4 Dec 2026 (R01): "do I need it" first, one or two sentences, full rules on the requirements page. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Requirements</span>
+          <h2 className={styles.sectionTitle}>Do I Need Travel Insurance for Japan?</h2>
+          <p className={styles.bodyText}>
+            No for entry, yes in practice: MOFA&apos;s visa exemption for 74 countries and regions sets no insurance
+            condition, but Japan&apos;s health ministry strongly recommends private health insurance and JNTO warns
+            that a visitor without overseas travel insurance may be charged the full amount. Read on {CHECKED}.
+          </p>
+          <p className={styles.bodyText}>
+            Which visas do require cover (Long Stay for sightseeing, Digital Nomad), what an unpaid bill means at
+            immigration and how much medical cover to buy are answered on our page{" "}
+            <Link href={NEED_ANCHOR_ROUTE}>do you need travel insurance for Japan</Link>. Sources:{" "}
+            <a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html" target="_blank" rel={PLAIN_REL}>MOFA, visa exemption</a>,{" "}
+            <a href="https://www.mhlw.go.jp/stf/newpage_46516.html" target="_blank" rel={PLAIN_REL}>MHLW</a> and{" "}
+            <a href={JNTO_URL} target="_blank" rel={PLAIN_REL}>JNTO</a>.
+          </p>
+        </section>
 
         {/* Insurer-by-insurer table. Row 1 is the conclusion. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compared</span>
           <h2 className={styles.sectionTitle}>Which Is the Best Travel Insurance for Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            SafetyWing Essential is the best travel insurance for Japan for most visitors: it is the only one of the
-            three with a published price, it has no deductible and it covers skiing on marked runs. Heymondo has the
-            higher medical limit and cancellation cover; World Nomads Explorer covers the backcountry.
+            SafetyWing Essential is the best travel insurance for Japan for most visitors aged up to 69: it is the
+            only one of the three with a published price, it has no deductible and residents of almost any country
+            can buy it. Heymondo has the higher medical limit and cancellation cover; World Nomads Explorer covers
+            the backcountry.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Insurer", "Medical cover", "Skiing", "Pre-existing conditions", "Trip cancellation", "1 week (guide)", "Official page"].map((h) => (
+                    {["Insurer", "Medical cover", "Trip cancellation", "Skiing", "Age limit", "Who can buy", "1 week (guide)", "Official page"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
-                    <td colSpan={7} style={{ fontSize: "0.9rem" }}>
-                      Our pick: SafetyWing Essential. US$250,000 medical with no deductible, skiing on marked runs, and
-                      the only published price (US$15.68 for 7 days at 10–39). Pick Heymondo instead if you need
-                      cancellation cover for a costly prepaid trip.
+                    <td colSpan={8} style={{ fontSize: "0.9rem" }}>
+                      Our pick: SafetyWing Essential. US$250,000 medical with no deductible, sold from 14 days to 69
+                      years old, and the only published price (US$15.68 for 7 days at 10–39). Pick Heymondo instead if
+                      you need cancellation cover for a costly prepaid trip.
                     </td>
                   </tr>
                   {insurerRows.map((row) => (
                     <tr key={row.insurer}>
                       <td className={styles.tdProvider}>{row.insurer}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.medical}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.ski}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.preExisting}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.cancellation}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.ski}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.age}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.buy}</td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.week}</td>
                       <td style={{ fontSize: "0.82rem" }}>
                         <a href={row.url} target="_blank" rel={PLAIN_REL}>{row.urlLabel}</a>
@@ -593,35 +660,14 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             Last checked: {LAST_CHECKED} on{" "}
             <a href={SW_PLAN_URL} target="_blank" rel={PLAIN_REL}>safetywing.com/nomad-insurance</a>,{" "}
             <a href={SW_FAQ_URL} target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a> and{" "}
-            <a href={HEYMONDO_PLAN_URL} target="_blank" rel={PLAIN_REL}>Heymondo&apos;s plan page</a>. Conditions for the
+            <a href={HEYMONDO_PLAN_URL} target="_blank" rel={PLAIN_REL}>Heymondo&apos;s plan page</a> and{" "}
+            <a href={WN_USA_URL} target="_blank" rel={PLAIN_REL}>World Nomads&apos; US plan page</a>. Conditions for the
             1-week price: SafetyWing&apos;s own calculator on 2026-11-09, Essential, fixed dates, ages 10–39, US
-            dollars, no add-ons, no US cover; not a personal quote. World Nomads from its own pages on 2026-10-25.
+            dollars, no add-ons, no US cover; not a personal quote. World Nomads limits are for US residents.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <SafetyWingButton label="Get a SafetyWing quote for Japan →" className={styles.verdictBtn} />
           </div>
-        </section>
-
-        <EsimCtaTop />
-
-        {/* Required or not: short answer here, the full rules on the requirements page. */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Requirements</span>
-          <h2 className={styles.sectionTitle}>Do I Need Travel Insurance for Japan?</h2>
-          <p className={styles.bodyText}>
-            Not to enter as a tourist, but you should have it. MOFA&apos;s visa exemption for 74 countries and regions
-            sets no insurance condition, while Japan&apos;s health ministry strongly recommends private health
-            insurance for visitors, and JNTO warns that a visitor without overseas travel insurance may be charged
-            the full amount. Read on {CHECKED}.
-          </p>
-          <p className={styles.bodyText}>
-            Which visas do require cover (Long Stay for sightseeing, Digital Nomad), what an unpaid bill means at
-            immigration and how much medical cover to buy are answered on our page{" "}
-            <Link href={NEED_ANCHOR_ROUTE}>do you need travel insurance for Japan</Link>. Sources:{" "}
-            <a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html" target="_blank" rel={PLAIN_REL}>MOFA, visa exemption</a>,{" "}
-            <a href="https://www.mhlw.go.jp/stf/newpage_46516.html" target="_blank" rel={PLAIN_REL}>MHLW</a> and{" "}
-            <a href="https://www.jnto.go.jp/emergency/eng/mi_guide.html" target="_blank" rel={PLAIN_REL}>JNTO</a>.
-          </p>
         </section>
 
         {/* 1. Conclusion, by traveller. */}
@@ -674,8 +720,8 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             <a href={SW_PLAN_URL} target="_blank" rel={PLAIN_REL}>safetywing.com/nomad-insurance</a>,{" "}
             <a href={SW_FAQ_URL} target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a> and{" "}
             <a href={HEYMONDO_PLAN_URL} target="_blank" rel={PLAIN_REL}>Heymondo&apos;s plan page</a>; 7-day and
-            14-day prices from SafetyWing&apos;s calculator on 2026-11-09. World Nomads from its own pages on
-            2026-10-25. SafetyWing has no button on four rows because it does not meet that need. Quotes:{" "}
+            14-day prices from SafetyWing&apos;s calculator on 2026-11-09. World Nomads from{" "}
+            <a href={WN_USA_URL} target="_blank" rel={PLAIN_REL}>its US plan page</a> on 2026-12-04. SafetyWing has no button on four rows because it does not meet that need. Quotes:{" "}
             <a href={HEYMONDO_URL} target="_blank" rel={PLAIN_REL}>Heymondo</a> and{" "}
             <a href={WORLDNOMADS_URL} target="_blank" rel={PLAIN_REL}>World Nomads</a>.
           </p>
@@ -684,10 +730,10 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
         {/* 2. Prices. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Cost</span>
-          <h2 className={styles.sectionTitle}>How Much Is Travel Insurance for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is Travel Insurance to Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            SafetyWing Essential costs US$15.68 for one week and US$31.36 for two weeks at ages 10–39, and US$109.48
-            for two weeks at 60–69, with fixed dates paid upfront. The 4-week subscription is US$62.72 at 10–39.
+            SafetyWing Essential costs US$15.68 for 7 days and US$31.36 for 14 days at ages 10–39, and US$109.48
+            for 14 days at 60–69, with fixed dates paid upfront. The 4-week subscription is US$62.72 at 10–39.
             Prices rise with age; Heymondo and World Nomads publish no price.
           </p>
           <div className={styles.tableWrap}>
@@ -731,9 +777,9 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
         {/* 3. When you need it, public sources only. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>In Japan</span>
-          <h2 className={styles.sectionTitle}>How Much Does a Hospital Cost in Japan Without Insurance?</h2>
+          <h2 className={styles.sectionTitle}>What Does a Hospital Visit Cost in Japan Without Insurance?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Up to ¥10 million: JNTO publishes ¥7.5 million after a bicycle collision and ¥10 million after a heart
+            There is no fixed fee, and it can reach ¥10 million: JNTO publishes ¥7.5 million after a bicycle collision and ¥10 million after a heart
             attack, each including the flight home. Visitors are outside Japan&apos;s public health insurance, so even
             an outpatient visit is priced by the hospital, and without cash-free insurance you pay it yourself.
             How much medical cover that means buying is set out on our page{" "}
@@ -781,18 +827,30 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        {/* 4. Ski and snowboard. */}
+        {/* New 4 Dec 2026 (R01): public health insurance for visitors. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Public insurance</span>
+          <h2 className={styles.sectionTitle}>Can Foreigners Use Japanese Health Insurance?</h2>
+          <p className={styles.bodyText}>
+            Not as tourists: the Tokyo Metropolitan Government states that foreign travellers visiting Japan are not
+            covered by Japan&apos;s public health insurance, while foreigners who stay more than three months must
+            enrol in it. A visitor&apos;s only cover is private travel insurance, and SafetyWing in turn cannot be
+            bought for Japan by someone whose home country is Japan. Last checked: {LAST_CHECKED} on{" "}
+            <a href={TMG_SYSTEM_URL} target="_blank" rel={PLAIN_REL}>Tokyo Metropolitan Government, Japan&apos;s medical system</a>{" "}
+            and <a href={SW_FAQ_URL} target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a>.
+          </p>
+        </section>
+
+        {/* 4. Ski and snowboard: short answer here, ski queries go to the ski page (R01, 4 Dec). */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Winter</span>
-          <h2 className={styles.sectionTitle}>Which Travel Insurance Is Best for Skiing in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Which Travel Insurance Covers Skiing in Japan?</h2>
           <p className={styles.bodyText}>
-            For marked runs, SafetyWing Essential; for off-piste and backcountry, World Nomads Explorer. SafetyWing
-            covers skiing and snowboarding on piste if you wear a helmet, but excludes off-piste on every plan, and
-            Essential does not cover search and rescue. Heymondo&apos;s plan page does not name skiing. This
-            page compares cover for the whole trip; if the trip is for skiing, our{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance</Link>{" "}
-            guide compares the wording of each insurer, including off-piste, rescue, resort gate rules and
-            family trips to Hokkaido.
+            SafetyWing Essential covers skiing and snowboarding on marked runs but not off-piste or search and
+            rescue; World Nomads covers skiing inside resort boundaries on every US plan and the backcountry on
+            Explorer. Heymondo&apos;s plan page does not name skiing. Off-piste rules, rescue, resort gate rules and
+            Hokkaido family trips are compared in our{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance</Link> guide.
           </p>
           <p className={styles.bodyText}>
             Planning the trip itself? See our guides to{" "}
@@ -802,6 +860,52 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <SafetyWingButton label="Check SafetyWing for a ski trip →" className={styles.verdictBtn} />
+          </div>
+        </section>
+
+        {/* New 4 Dec 2026 (R01): where to buy, one line per country. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>By country</span>
+          <h2 className={styles.sectionTitle}>Where Can You Buy Travel Insurance for Japan from Your Country?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            SafetyWing Essential can be bought by residents of the US, UK, Australia, Canada and Singapore alike;
+            World Nomads sells by country of residence, with its own sites for the US, UK, Australia and Canada.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["You live in", "Where to buy"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Any of the five</td>
+                    <td style={{ fontSize: "0.88rem" }}>SafetyWing Essential, ages 14 days to 69, bought online before or during the trip</td>
+                  </tr>
+                  {countryRows.map((row) => (
+                    <tr key={row.country}>
+                      <td className={styles.tdProvider}>{row.country}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.line}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED} on{" "}
+            <a href={SW_FAQ_URL} target="_blank" rel={PLAIN_REL}>SafetyWing&apos;s FAQ</a> (who can buy, sanctioned
+            countries, Complete residency limits),{" "}
+            <a href={WORLDNOMADS_URL + "travel-insurance"} target="_blank" rel={PLAIN_REL}>worldnomads.com</a> (country
+            list) and <a href={WN_USA_URL} target="_blank" rel={PLAIN_REL}>World Nomads&apos; US plans</a>. Heymondo&apos;s
+            plan page does not list the countries it sells to.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <SafetyWingButton label="Check SafetyWing from your country →" className={styles.verdictBtn} />
           </div>
         </section>
 
@@ -845,8 +949,8 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             Last checked: {LAST_CHECKED} for SafetyWing and Heymondo (
             <a href="https://safetywing.com/nomad-insurance/faq" target="_blank" rel={PLAIN_REL}>safetywing.com</a>,{" "}
             <a href="https://heymondo.com/travel-insurance-international/" target="_blank" rel={PLAIN_REL}>heymondo.com</a>
-            ); World Nomads from its own pages on 2026-10-25 (
-            <a href={WORLDNOMADS_URL} target="_blank" rel={PLAIN_REL}>worldnomads.com</a>). For those two insurers
+); World Nomads (US residents) on {LAST_CHECKED} (
+            <a href={WN_USA_URL} target="_blank" rel={PLAIN_REL}>worldnomads.com</a>). For those two insurers
             head to head, see{" "}
             <Link href="/guides/money/safetywing-vs-heymondo-japan">SafetyWing vs Heymondo for Japan</Link>.
           </p>
@@ -872,7 +976,17 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
           </p>
         </section>
 
+        {/* Next step (R01, 4 Dec 2026): eSIM (Simbye 25%, Klook eSIM 20%) and the pay-at-home Klook items
+            moved here from under the answer, so the SafetyWing button is the only CTA in the opening answer. */}
         <EsimCtaBottom />
+
+        <KlookTripPrep
+          label="Next step"
+          heading="Next Step: Pay Before You Land for Data, the Airport Train and a Day Tour"
+          intro="These three can be paid at home in the same sitting: data on your phone for the assistance line and the hospital search, a reserved airport train, and a day tour."
+          items={bestTravelInsuranceTripPrep}
+          headingLevel={3}
+        />
 
         {/* FAQ */}
         <section className={styles.faqSection}>
