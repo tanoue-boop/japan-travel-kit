@@ -521,6 +521,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/hokuriku-winter-itinerary",
+    badge: "Itinerary",
+    title: "Hokuriku Winter Itinerary: Tokyo to Osaka via Kanazawa",
+    desc: "Five winter days one way from Tokyo to Osaka: the Nagano snow monkeys, Kanazawa, Shirakawa-go by the reservation-only bus, then Kyoto via Tsuruga — timed days, fares (¥24,300 of JR), Hokuriku Arch Pass maths and the January light-up dates.",
+    group: "cities",
+    city: "other",
+  },
+  {
     href: "/guides/attractions/takayama-3-day-itinerary",
     badge: "Itinerary",
     title: "Takayama Itinerary 3 Days: Shirakawa-go, Kanazawa & Nagoya",

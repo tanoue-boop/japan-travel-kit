@@ -706,7 +706,9 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             Kanazawa nights between Tokyo and Kyoto, taking the Hokuriku Shinkansen in and the change at Tsuruga out.
             Both of those trains are on the{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link>, which pays only if the
-            week adds long side trips.
+            week adds long side trips. In winter, the{" "}
+            <Link href="/guides/attractions/hokuriku-winter-itinerary">Hokuriku winter itinerary</Link> runs Tokyo to
+            Osaka in 5 days with the snow monkeys first and these two Kanazawa days in the middle.
           </p>
         </section>
 

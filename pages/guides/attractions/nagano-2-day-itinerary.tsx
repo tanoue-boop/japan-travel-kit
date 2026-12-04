@@ -589,7 +589,9 @@ export default function Nagano2DayItineraryPage({ updated }: { updated: PageUpda
             minutes) or a full ski day. With Nagano as one stop of a longer winter route, see the{" "}
             <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>; for the hotels at the
             park&apos;s foot, the <Link href="/guides/attractions/jigokudani-snow-monkey-tour">snow monkey guide</Link>{" "}
-            lists Kanbayashi, Shibu and Yudanaka.
+            lists Kanbayashi, Shibu and Yudanaka. Continuing west instead of returning to Tokyo? The{" "}
+            <Link href="/guides/attractions/hokuriku-winter-itinerary">Hokuriku winter itinerary</Link> goes on from
+            Nagano to Kanazawa, Shirakawa-go, Kyoto and Osaka in 5 days.
           </p>
         </section>
 

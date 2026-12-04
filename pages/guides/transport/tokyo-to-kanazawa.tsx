@@ -652,7 +652,9 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
             Coming back to Tokyo the same way you came? Buy singles. Leaving Japan from Kansai instead? That loop
             is what the Hokuriku Arch Pass is built for, and our{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass guide</Link> works out how much
-            extra travel it needs to beat the tickets.
+            extra travel it needs to beat the tickets. For the whole one-way run timed day by day — Nagano&apos;s
+            snow monkeys, Kanazawa, Shirakawa-go, then Kyoto and Osaka — see the{" "}
+            <Link href="/guides/attractions/hokuriku-winter-itinerary">Tokyo to Osaka via Kanazawa itinerary</Link>.
           </p>
         </section>
 

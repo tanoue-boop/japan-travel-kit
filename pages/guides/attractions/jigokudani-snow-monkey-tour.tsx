@@ -684,7 +684,9 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
             if you left the park in good time — rather than on the way out, when the park&apos;s
             closing time is the one that matters. With a night in Nagano, our{" "}
             <Link href="/guides/attractions/nagano-2-day-itinerary">2-day Nagano itinerary</Link> times the park
-            and Zenko-ji on one day and Matsumoto Castle or a ski day on the next.
+            and Zenko-ji on one day and Matsumoto Castle or a ski day on the next. Heading on to Kyoto and
+            Osaka? The <Link href="/guides/attractions/hokuriku-winter-itinerary">Hokuriku winter
+            itinerary</Link> starts with the snow monkeys and continues to Kanazawa and Shirakawa-go over 5 days.
           </p>
           <p className={styles.bodyText}>
             <strong>Shibu Onsen</strong> is the old ryokan street just below the park, and{" "}

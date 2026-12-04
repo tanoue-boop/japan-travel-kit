@@ -364,7 +364,9 @@ const days: Day[] = [
         covers all three shinkansen lines for ¥35,000 over 5 consecutive days, though not the local buses at the
         far end (JR East, checked 2026-11-17). With four days for the Yamagata side alone, the{" "}
         <Link href="/guides/attractions/tohoku-winter-itinerary">Tohoku winter itinerary</Link> pairs Sendai,
-        the Zao snow monsters and a night in Ginzan Onsen. One thing to settle
+        the Zao snow monsters and a night in Ginzan Onsen. Going from Tokyo to Osaka anyway? The{" "}
+        <Link href="/guides/attractions/hokuriku-winter-itinerary">Hokuriku winter itinerary</Link> takes 5
+        days over the snow monkeys, Kanazawa and Shirakawa-go instead of the Tokaido Shinkansen. One thing to settle
         before you go: standard travel insurance treats on-piste and off-piste completely differently, which
         our{" "}
         <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance comparison</Link>{" "}

@@ -807,7 +807,10 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
             ¥23,380 on single tickets against {ADULT}, and the 7-day JR Pass at ¥50,000 loses on every typical route
             too. The tables add the fares for the classic routes, using only figures an operator prints. Two of them
             are visitor discount tickets, because those are the published figures available, so a full-fare version
-            of the sum would run a little higher. Peak-season shinkansen prices are left out.
+            of the sum would run a little higher. Peak-season shinkansen prices are left out. For a winter route that
+            uses the pass&apos;s trains day by day — Tokyo, Nagano, Kanazawa, Shirakawa-go, Kyoto and Osaka — see the{" "}
+            <Link href="/guides/attractions/hokuriku-winter-itinerary">Hokuriku winter itinerary</Link>, which runs
+            the same sums for a 5-day one-way trip.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
