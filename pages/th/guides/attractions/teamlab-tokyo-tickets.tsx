@@ -207,6 +207,9 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
         </div>
 
+        {/* P01 (4 Dec 2026): Simbye-first eSIM row directly under the ticket CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบแบบเคียงข้างกัน</span>
           <h2 className={styles.sectionTitle}>teamLab ในโตเกียว Planets หรือ Borderless แห่งไหนดีกว่า?</h2>
@@ -262,8 +265,6 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="tokyo" areas={["ginza", "odaiba", "roppongi", "tokyoStation"]} />
-
-        <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>

@@ -677,10 +677,11 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           }
         />
 
+        {/* P01 (4 Dec 2026): Simbye-first eSIM row before the first H2 (the hotel block's), the same slot as BookingEsimCard on ko/zh-tw/zh-cn/th. */}
+        <EsimCtaTop />
+
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />
-
-        <EsimCtaTop />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>

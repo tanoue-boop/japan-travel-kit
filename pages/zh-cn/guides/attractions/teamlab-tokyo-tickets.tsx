@@ -221,6 +221,9 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
         </div>
 
+        {/* P01 (4 Dec 2026): Simbye-first eSIM row directly under the ticket CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>两馆对比<span className="sr-only">：</span></span>
           <h2 className={styles.sectionTitle}>东京 teamLab 哪个更好：Planets 还是麻布台无界？</h2>
@@ -274,8 +277,6 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="tokyo" areas={["ginza", "odaiba", "roppongi", "tokyoStation"]} />
-
-        <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票价<span className="sr-only">：</span></span>

@@ -225,6 +225,9 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
         </div>
 
+        {/* P01 (4 Dec 2026): Simbye-first eSIM row directly under the ticket CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>並排比較</span>
           <h2 className={styles.sectionTitle}>Planets 和 Borderless 選哪個？</h2>
@@ -278,8 +281,6 @@ export default function ZhTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="tokyo" areas={["ginza", "odaiba", "roppongi", "tokyoStation"]} />
-
-        <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>
