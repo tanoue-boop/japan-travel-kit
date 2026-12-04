@@ -862,7 +862,8 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             <strong>Yes — Klook sells the Narita and Haneda limousine buses as separate listings</strong>,
             plus the direct Narita ⇔ Haneda coach, each delivered as a QR code you show when you
-            board. That is the part that is worth settling before you fly: a seat on a named
+            board. Times, the train alternative and connection planning for that airport-to-airport
+            run are in our <Link href="/guides/transport/narita-to-haneda-transfer">Narita to Haneda transfer</Link> guide. That is the part that is worth settling before you fly: a seat on a named
             departure, an English checkout on a foreign card, and no queue at the arrivals counter
             after a long flight. Klook also lists a Narita bus sold together with either a Tokyo
             Subway 24-hour ticket or a{" "}

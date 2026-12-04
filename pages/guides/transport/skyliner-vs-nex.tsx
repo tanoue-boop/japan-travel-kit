@@ -447,7 +447,10 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
               No Klook price is quoted here — open the listing for the current figure and the
               cancellation terms for your date. Comparing the bus and taxi too? Our{" "}
               <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfer guide</Link>{" "}
-              covers every option from Narita and Haneda.
+              covers every option from Narita and Haneda. Flying out of Haneda instead? Neither train
+              goes there — see our{" "}
+              <Link href="/guides/transport/narita-to-haneda-transfer">Narita to Haneda transfer</Link>{" "}
+              guide for the direct bus and the through train.
             </p>
           </div>
         </div>

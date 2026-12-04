@@ -333,6 +333,15 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/transport/tokyo-to-osaka-night-bus",
+    badge: "Guide",
+    title: "Tokyo to Osaka Night Bus: Prices & Seats",
+    desc: "About 8–10 hours overnight for ¥3,000–¥8,900 a seat on December nights (JR's 4-across Dream ¥3,300–¥12,500), against ¥13,870 by shinkansen — companies, seat types, Busta Shinjuku and Tokyo Station stops, and suitcase rules.",
+    group: "passes",
+    // Two-city leg like tokyo-to-osaka-shinkansen (city: other).
+    city: "other",
+  },
+  {
     href: "/guides/transport/osaka-to-hiroshima-shinkansen",
     badge: "Guide",
     title: "Osaka to Hiroshima Shinkansen (2026): Time and Price",
@@ -362,6 +371,14 @@ export const transportArticles: GuideArticle[] = [
     badge: "Guide",
     title: "Airport Limousine Bus Tokyo 2026: Fares, Times & Booking",
     desc: "A fare per route, not per airport: ¥3,600 Narita to Shinjuku, ¥2,900 to the Disney resort, ¥1,400 from Haneda. With the two-bag hold rule, which routes need a reserved seat, and the ¥2,800 late-night bus.",
+    group: "airports",
+    city: "tokyo",
+  },
+  {
+    href: "/guides/transport/narita-to-haneda-transfer",
+    badge: "Guide",
+    title: "Narita to Haneda Transfer: Bus & Train",
+    desc: "The direct limousine bus takes 65–85 min for ¥3,600 (30 a day, last about 20:35); a through train 89 min for ¥1,800. Fixed-fare taxis, luggage, and whether 4 hours is enough to connect.",
     group: "airports",
     city: "tokyo",
   },

@@ -535,7 +535,9 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
             The overnight highway bus, from <strong>{BUS_FROM}</strong>. That is West JR Bus&apos;s Super Tokuwari
             fare on the 4-across Seishun Eco Dream. Seats at that fare are limited, it is for adults only, and
             you cannot change it after buying. The ordinary fare on the same bus is ¥3,300–¥12,500, depending on
-            the date.
+            the date. Most of these buses run on to Osaka; WILLER and the other companies, their seats and
+            suitcase limits are compared in our{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-night-bus">Tokyo to Osaka night bus</Link> guide.
           </p>
           <ul className={styles.bodyList}>
             <li><strong>Who runs it:</strong> JR Bus Kanto and West JR Bus, sold through Kousoku Bus Net</li>

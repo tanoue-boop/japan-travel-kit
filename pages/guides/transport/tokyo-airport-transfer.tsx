@@ -1328,7 +1328,10 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Every route fare, the baggage allowance and the reservation rules are in our{" "}
             <Link href="/guides/transport/tokyo-airport-limousine-bus">Tokyo airport limousine bus guide</Link>, which
-            reads the same operator pages. Bus fares above read on {CHECKED}.
+            reads the same operator pages. Bus fares above read on {CHECKED}. Landing at one airport and flying
+            out of the other? Our{" "}
+            <Link href="/guides/transport/narita-to-haneda-transfer">Narita to Haneda transfer</Link> guide covers the
+            direct ¥3,600 bus, the through train and how much time the connection needs.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.5rem" }}>
             <KlookLink

@@ -678,7 +678,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The Shinkansen, for most trips: 2 hours 27 minutes from Tokyo Station to Shin-Osaka with no airport at
             either end. The overnight JR bus is the low-cost way, from ¥3,300 for about 8½ hours, and a flight
-            adds the trip out to Haneda and in from Itami or Kansai at the two ends.
+            adds the trip out to Haneda and in from Itami or Kansai at the two ends. Every bus company, seat type and
+            suitcase rule is compared in our{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-night-bus">Tokyo to Osaka night bus</Link> guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

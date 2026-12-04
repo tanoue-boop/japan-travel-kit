@@ -961,7 +961,10 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             ¥356–¥1,100 for a city day — two or three single rides, or one day pass. A day with a shinkansen leg
             adds ¥13,970 (Tokyo–Kyoto) to ¥19,560 (Tokyo–Hiroshima) on a reserved Nozomi, which is why long-distance
-            rail belongs in its own line of the budget rather than in the daily one.
+            rail belongs in its own line of the budget rather than in the daily one. The cheapest way from Tokyo to
+            Osaka is the{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-night-bus">Tokyo to Osaka night bus</Link>, from about ¥3,000
+            a seat overnight (WILLER TRAVEL and West JR Bus, read 4 Dec 2026).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

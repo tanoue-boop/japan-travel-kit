@@ -139,6 +139,22 @@ const fareRows: FareRow[] = [
     guide: <Link href="/guides/transport/tokyo-to-kyoto" style={L}>Tokyo to Kyoto</Link>,
     source: { href: "https://www.nishinihonjrbus.co.jp/", label: "West JR Bus", checked: "2026-11-07" },
   },
+  {
+    mode: "Highway bus",
+    route: "Tokyo → Osaka overnight (JR Dream, WILLER EXPRESS and others)",
+    fare: "¥3,000–¥8,900 cheapest seat per December night; JR 4-across ¥3,300–¥12,500",
+    time: "About 8–10 hours",
+    guide: <Link href="/guides/transport/tokyo-to-osaka-night-bus" style={L}>Tokyo to Osaka night bus</Link>,
+    source: { href: "https://timetable.nishinihonjrbus.co.jp/faretable/1-2-N.html", label: "West JR Bus · WILLER TRAVEL", checked: "2026-12-04" },
+  },
+  {
+    mode: "Airport bus, Narita ⇄ Haneda",
+    route: "Airport Limousine, Narita T1 → Haneda T2",
+    fare: "¥3,600 (through train ¥1,800, 89 min)",
+    time: "65–85 min",
+    guide: <Link href="/guides/transport/narita-to-haneda-transfer" style={L}>Narita to Haneda transfer</Link>,
+    source: { href: "https://www.limousinebus.co.jp/en/line/detail/Narita-Haneda/", label: "limousinebus.co.jp · keisei.co.jp", checked: "2026-12-04" },
+  },
 ];
 
 type PassRow = { trip: string; pass: string; price: string; guide: ReactNode };
@@ -498,7 +514,11 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
               <Link href="/guides/transport/ic-cards-japan" style={L}>an IC card such as Suica, PASMO or ICOCA</Link>{" "}
               usually comes out cheaper than a pass. Landing at Narita, our{" "}
               <Link href="/guides/transport/skyliner-vs-nex" style={L}>Skyliner vs N&apos;EX comparison</Link>{" "}
-              picks the airport train by the area your hotel is in, and landing at Kansai, our{" "}
+              picks the airport train by the area your hotel is in, and for a{" "}
+              <Link href="/guides/transport/narita-to-haneda-transfer" style={L}>Narita to Haneda transfer</Link>{" "}
+              between flights the direct bus is ¥3,600. On a budget, the{" "}
+              <Link href="/guides/transport/tokyo-to-osaka-night-bus" style={L}>Tokyo to Osaka night bus</Link>{" "}
+              costs a fraction of the shinkansen. Landing at Kansai, our{" "}
               <Link href="/guides/transport/haruka-vs-nankai-rapit" style={L}>Haruka vs Nankai Rapi:t comparison</Link>{" "}
               does the same — the Rapi:t to Namba in a minimum of 34 minutes, the Haruka to Tennoji, Osaka,
               Shin-Osaka and Kyoto. If you will ride JR between Kansai cities too, our{" "}
