@@ -242,7 +242,7 @@ const related = [
   { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "Hakone Day Trip From Tokyo 2026: Itinerary, Cost, Tours" },
   { href: "/guides/attractions/tokyo-7-day-itinerary", title: "Tokyo 7 Day Itinerary (2026): Day Trips, Passes & Bookings" },
   { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo (2026): What to Book Ahead" },
-  { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards" },
+  { href: "/guides/transport/tokyo-transportation", title: "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day" },
   { href: "/guides/transport/jr-pass-guide", title: "JR Pass Guide 2026: Prices, Is It Worth It and How to Buy" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];

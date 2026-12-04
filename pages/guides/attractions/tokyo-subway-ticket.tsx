@@ -899,7 +899,7 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             <Link href="/guides/transport/ic-cards-japan">Suica vs PASMO</Link> comparison. Many JR stops also have
             a subway station a short walk away, so check the subway route first in a map app before paying for the
             JR leg. If your days are built around the loop rather than the subway,{" "}
-            <Link href="/guides/transport/tokyo-transportation">getting around Tokyo</Link> explains how JR, Metro
+            <Link href="/guides/transport/tokyo-transportation">how to get around Tokyo</Link> explains how JR, Metro
             and Toei divide up the city.
           </p>
         </section>
@@ -1116,7 +1116,7 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Tokyo (2026): Trains, Subway &amp; IC Cards Explained</p>
+                <p className={styles.relatedTitle}>How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

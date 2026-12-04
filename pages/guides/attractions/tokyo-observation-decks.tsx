@@ -1163,7 +1163,7 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Tokyo (2026): Trains, Subway &amp; IC Cards Explained</p>
+                <p className={styles.relatedTitle}>How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

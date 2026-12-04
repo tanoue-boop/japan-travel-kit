@@ -204,7 +204,7 @@ const related = [
   { href: "/guides/attractions/nikko-day-trip", title: "Nikko Day Trip From Tokyo (2026): Costs and Tour or Not" },
   { href: "/guides/attractions/tokyo-4-day-itinerary", title: "Tokyo 4 Day Itinerary (2026): Day by Day, Day Trip & Costs" },
   { href: "/guides/attractions/tokyo-7-day-itinerary", title: "Tokyo 7 Day Itinerary (2026): Day Trips, Passes & Bookings" },
-  { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards" },
+  { href: "/guides/transport/tokyo-transportation", title: "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];
 

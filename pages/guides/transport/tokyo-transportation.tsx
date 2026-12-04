@@ -9,6 +9,11 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 
 /*
+ * Dec 4 I01: still 0 Google impressions; last Google crawl 10 Sep 2026. Title / H1 now name the
+ * comparison the page answers ("how to get around Tokyo: subway vs JR vs IC card vs pass") with the
+ * daily cost kept in the title and the first two sentences. tokyo-subway-ticket keeps the pass
+ * prices and break-evens, ic-cards-japan keeps which card to buy; fares are unchanged from Nov 27.
+ *
  * Nov 27 I01: still 0 Google impressions while indexed, but Bing shows the page at about 6.5 for
  * "roughly how much does it cost for transport around tokyo". No other page targets the cost of
  * getting around Tokyo (tokyo-trip-cost = a whole trip, tokyo-subway-ticket = one pass,
@@ -54,11 +59,11 @@ const TOEI_BUS_FARES = "https://www.kotsu.metro.tokyo.jp/bus/fare/regular.html";
 const TOEI_BUS_HOWTO = "https://www.kotsu.metro.tokyo.jp/eng/tips/bus_ride.html";
 const TAXI_FARES = "https://www.taxi-tokyo.or.jp/call/pricelist.html";
 
-const TITLE = "Tokyo Transport Cost (2026): Fares per Ride & per Day";
-const H1_LINE1 = "How Much Does Transport Cost in Tokyo?";
-const H1_LINE2 = "2026 Fares per Ride and per Day";
+const TITLE = "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day";
+const H1_LINE1 = "How to Get Around Tokyo:";
+const H1_LINE2 = "Subway vs JR vs IC Card vs Pass, Cost per Day";
 const DESCRIPTION =
-  "Transport in Tokyo costs about ¥620–¥840 a day for 4 train rides on Suica: JR from ¥155, Tokyo Metro from ¥178, buses ¥210 and taxis from ¥500.";
+  "Getting around Tokyo costs about ¥620–¥840 a day for 4 rides on Suica: subway from ¥178, JR from ¥155, a 72-hour pass ¥667 a day, taxis from ¥500.";
 
 // Row 1 is the answer; the rest are the options in the order a first visit uses them.
 const modeRows = [
@@ -227,7 +232,7 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport", item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "Tokyo Transport Cost", item: "https://www.japan-travel-kit.com/guides/transport/tokyo-transportation" },
+                { "@type": "ListItem", position: 4, name: "How to Get Around Tokyo", item: "https://www.japan-travel-kit.com/guides/transport/tokyo-transportation" },
               ],
             }),
           }}
@@ -249,7 +254,7 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Tokyo Transport Cost</span>
+          <span className={styles.breadCurrent}>How to Get Around Tokyo</span>
         </div>
       </div>
 
@@ -263,8 +268,8 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
             {H1_LINE1} <br />{H1_LINE2}
           </h1>
           <p className={styles.heroSubtitle}>
-            What getting around Tokyo costs: a train, subway, bus or taxi ride, a day of sightseeing, and when a
-            pass is cheaper than paying per ride.
+            The subway, the JR lines, an IC card or a day pass: which one to use for each kind of day in Tokyo,
+            compared by what a ride and a day of sightseeing cost.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "2026 fares", "Per ride · Per day · Per trip"].map((t) => (
@@ -284,11 +289,11 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              Transport in Tokyo costs about <strong>¥620–¥840 a day</strong> for a sightseeing day of four train
-              rides on a Suica or PASMO card. A JR ride starts at <strong>¥155</strong> and a Tokyo Metro ride at{" "}
-              <strong>¥178</strong> on an IC card, a Toei bus is a flat <strong>¥210</strong> and a taxi starts at{" "}
-              <strong>¥500</strong>. If you will ride mostly the subway for three days or more, the 72-hour Tokyo
-              Subway Ticket (<strong>¥2,000</strong>) works out at ¥667 a day.
+              Getting around Tokyo by subway and JR on a Suica or PASMO card costs about{" "}
+              <strong>¥620–¥840 a day</strong> for four rides: a JR ride starts at <strong>¥155</strong> and a
+              Tokyo Metro ride at <strong>¥178</strong>. A pass only beats the IC card on subway-heavy days: the
+              72-hour Tokyo Subway Ticket (<strong>¥2,000</strong>) works out at ¥667 a day but does not cover JR,
+              while a Toei bus is a flat <strong>¥210</strong> and a taxi starts at <strong>¥500</strong>.
             </p>
             <div className={styles.verdictGrid} style={{ marginTop: "1rem" }}>
               <div className={styles.verdictStat}>

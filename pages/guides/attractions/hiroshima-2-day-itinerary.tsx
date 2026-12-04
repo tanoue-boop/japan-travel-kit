@@ -36,6 +36,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *  - tokyo- and osaka-to-hiroshima-shinkansen answer "which train";
  *  - this page answers "in what order over two days, where to sleep, and what to book".
  *
+ * Dec 4 I01: the opening now leads with the 2-day cost a person, summed from the figures below
+ * (museum + shrine + JR/ferry ¥620 each way + ¥100 tax = ¥1,840; + ¥2,000 ropeway = ¥3,840), plus
+ * the ¥19,560 Smart EX fare from Tokyo. Hotel, food and trams are left out of the total.
+ *
  * Official reads on 8 Nov 2026:
  *   hpmmuseum.jp (page_id=47)      ¥200 / ¥100 / free / ¥100 aged 65+; 7:30 opening,
  *                                  closing 19:00 Mar–Jul and Sep–Nov, 18:00 Dec–Feb,
@@ -466,9 +470,12 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>2 days in Hiroshima</strong> work best as one day per site, with a night in the city
-              between them — unlike a one-day Hiroshima and Miyajima trip, which fits both into a single day, or
-              a 2–5 hour guided Peace Park tour, which covers the city side only. On{" "}
+              <strong>2 days in Hiroshima</strong>, with a night in the city, cost about{" "}
+              <strong>¥1,840 a person</strong> in sights and the Miyajima round trip ({MUSEUM_ADULT} museum,{" "}
+              {SHRINE_ADULT} shrine, ¥1,240 JR and ferry return, {VISITOR_TAX} visitor tax), or{" "}
+              <strong>¥3,840</strong> with the Mt. Misen ropeway, before the hotel, food and trams. The shinkansen
+              adds <strong>¥19,560</strong> one way from Tokyo on Smart EX, and the plan gives each site its own
+              day — unlike a one-day Hiroshima and Miyajima trip, which fits both into a single day. On{" "}
               <strong>Day 1</strong>, walk the Peace Memorial Park and the Atomic Bomb Dome, then give the{" "}
               <strong>Peace Memorial Museum</strong> about two hours (<strong>{MUSEUM_ADULT}</strong> for an
               adult, open from <strong>7:30</strong>). On <strong>Day 2</strong>, go to{" "}

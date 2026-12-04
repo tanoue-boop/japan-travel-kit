@@ -442,7 +442,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
               { href: "/guides/attractions", title: "Japan Attraction Tickets 2026: What to Book in Advance, When" },
               { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking" },
               { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },
-              { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards Explained" },
+              { href: "/guides/transport/tokyo-transportation", title: "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day" },
             ].map((item) => (
               <Link key={item.href} href={item.href} className={styles.relatedCard}>
                 <div className={styles.relatedMeta}>

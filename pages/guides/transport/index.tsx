@@ -311,7 +311,8 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
               <p className={styles.bodyText}>
                 This page covers Japan as a whole. For the trains inside one city — JR from ¥155 and Tokyo Metro
                 from ¥178 on an IC card, and about ¥620–¥840 for a day of four rides — see{" "}
-                <Link href="/guides/transport/tokyo-transportation">how much transport costs in Tokyo</Link>.
+                <Link href="/guides/transport/tokyo-transportation">how to get around Tokyo</Link>, which compares the
+                subway, JR, IC cards and day passes by cost.
               </p>
             </section>
             <KlookTripPrep

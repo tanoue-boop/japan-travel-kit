@@ -1385,9 +1385,9 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             <Link href="/guides/transport/osaka-metro-pass" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Osaka Metro Pass guide
             </Link>{" "}
-            do the break-even in full; the guide to{" "}
+            do the break-even in full; the{" "}
             <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Tokyo transport cost
+              Tokyo transportation guide
             </Link>{" "}
             prices a day of Metro, Toei and JR rides on an IC card and when a bus or taxi fits, and{" "}
             the{" "}
@@ -1637,7 +1637,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Tokyo: Lines, Fares &amp; Passes Explained</p>
+                <p className={styles.relatedTitle}>How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

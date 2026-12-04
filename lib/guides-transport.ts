@@ -425,7 +425,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/tokyo-transportation",
     badge: "Guide",
-    title: "Tokyo Transport Cost (2026): Fares per Ride & per Day",
+    title: "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day",
     desc: "How much getting around Tokyo costs: about ¥620–¥840 a day for four train rides on Suica, JR from ¥155, Tokyo Metro from ¥178, Toei buses ¥210, taxis from ¥500, and when the Tokyo Subway Ticket is cheaper.",
     group: "cities",
     city: "tokyo",

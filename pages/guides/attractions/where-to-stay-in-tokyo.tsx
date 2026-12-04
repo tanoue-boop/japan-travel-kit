@@ -455,7 +455,7 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
             would rather not deal with it, Ueno is the gentler version of the same argument — smaller
             station, Yamanote loop, and the Keisei Skyliner from Narita arrives there faster than anywhere
             else in the city. Our{" "}
-            <Link href="/guides/transport/tokyo-transportation">getting around Tokyo guide</Link> explains
+            <Link href="/guides/transport/tokyo-transportation">Tokyo transportation guide</Link> explains
             which lines the IC card and the subway pass actually cover.
           </p>
         </section>
@@ -758,7 +758,7 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Getting Around Tokyo (2026): Trains, Subway &amp; IC Cards Explained</p>
+                <p className={styles.relatedTitle}>How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

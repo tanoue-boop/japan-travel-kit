@@ -516,6 +516,9 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
             run from your first ride, so a layover that starts at 14:00 can use it into the next morning. It does not
             cover JR, including the Yamanote Line, or the Yurikamome. The{" "}
             <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket guide</Link> has the full break-even.
+            If your day mixes the subway with JR hops, our{" "}
+            <Link href="/guides/transport/tokyo-transportation">Tokyo transportation guide</Link> compares paying
+            per ride on Suica with the passes, at about ¥620–¥840 for a day of four rides.
           </p>
         </section>
 
