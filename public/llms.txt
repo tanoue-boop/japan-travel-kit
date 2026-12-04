@@ -481,6 +481,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/jr-east-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [札幌到二世谷交通 2026-27：巴士、JR 與接駁車比較](https://www.japan-travel-kit.com/zh-tw/guides/transport/sapporo-to-niseko-transfer): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [teamLab Biovortex 京都門票 ¥3,800：營業時間](https://www.japan-travel-kit.com/zh-tw/guides/attractions/teamlab-kyoto-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
+- [天橋立、伊根舟屋一日遊 2026：京都出發跟團與自由行比較](https://www.japan-travel-kit.com/zh-tw/guides/attractions/amanohashidate-ine-day-trip): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/amanohashidate-ine-day-trip
 - [日本景點門票攻略（2026）：官方票價、預約方式與一日遊](https://www.japan-travel-kit.com/zh-tw/guides/attractions): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 简体中文 (Simplified Chinese edition)
@@ -534,6 +535,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/jr-east-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [札幌到二世谷交通 2026-27：巴士、JR 与接驳车比较](https://www.japan-travel-kit.com/zh-cn/guides/transport/sapporo-to-niseko-transfer): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [teamLab Biovortex 京都门票 ¥3,800：开放时间](https://www.japan-travel-kit.com/zh-cn/guides/attractions/teamlab-kyoto-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
+- [天桥立、伊根舟屋一日游 2026：京都出发跟团与自由行比较](https://www.japan-travel-kit.com/zh-cn/guides/attractions/amanohashidate-ine-day-trip): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/amanohashidate-ine-day-trip
 - [日本景点门票攻略（2026）：官方票价、预约方式与一日游](https://www.japan-travel-kit.com/zh-cn/guides/attractions): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 한국어 (Korean edition)
@@ -584,6 +586,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위](https://www.japan-travel-kit.com/ko/guides/transport/jr-east-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [삿포로에서 니세코 가는 법 2026-27: 버스, JR, 셔틀 비교](https://www.japan-travel-kit.com/ko/guides/transport/sapporo-to-niseko-transfer): 한국어 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간](https://www.japan-travel-kit.com/ko/guides/attractions/teamlab-kyoto-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
+- [아마노하시다테 이네 후나야 당일치기 2026: 교토 출발 투어와 열차](https://www.japan-travel-kit.com/ko/guides/attractions/amanohashidate-ine-day-trip): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/amanohashidate-ine-day-trip
 
 ## ไทย (Thai edition)
 
@@ -633,6 +636,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/jr-east-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [ซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง](https://www.japan-travel-kit.com/th/guides/transport/sapporo-to-niseko-transfer): ไทย version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด](https://www.japan-travel-kit.com/th/guides/attractions/teamlab-kyoto-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
+- [อามาโนะฮาชิดาเตะ อิเนะ ฟุนายะ ไปเช้าเย็นกลับจากเกียวโต 2026: ทัวร์หรือเที่ยวเอง](https://www.japan-travel-kit.com/th/guides/attractions/amanohashidate-ine-day-trip): ไทย version of https://www.japan-travel-kit.com/guides/attractions/amanohashidate-ine-day-trip
 
 ## Site information
 

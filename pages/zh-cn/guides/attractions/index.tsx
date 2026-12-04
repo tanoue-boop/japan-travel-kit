@@ -109,6 +109,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/hakone-free-pass",
       "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
       "/zh-cn/guides/attractions/kansai-area-pass",
+      "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
       "/zh-cn/guides/attractions/shirakawago-winter-light-up",
     ],
@@ -170,6 +171,8 @@ const BLURBS: Record<string, string> = {
     "东京出发的GALA汤泽滑雪一日游：上越新干线直达最快 71 分钟、JR Pass 可用，缆车票 ¥8,000 与装备租借费用，12 月 19 日开放滑雪，以及 2026-27 雪季南区停业。",
   "/zh-cn/guides/attractions/kansai-area-pass":
     "JR 西日本关西地区铁路周游券：1 日 ¥2,700、4 日 ¥6,700，含关西机场 HARUKA，不含新干线。与关西广域铁路周游券、ICOCA 比较，以及从京都入境为什么 1 日券就划算。",
+  "/zh-cn/guides/attractions/amanohashidate-ine-day-trip":
+    "天桥立与伊根舟屋一日游：从京都搭特急“桥立号”到天桥立 2 小时 14 分、单程 ¥4,790（往返 ¥9,580），丹海高速巴士 ¥3,400–3,900。伊根没有铁路，自由行要再换乘巴士约 1 小时；一日游行程 9–11 小时。附跟团与自由行比较、一日行程表、伊根湾游览船 ¥1,200 与冬季开放时间。",
   "/zh-cn/guides/attractions/umeda-sky-building-tickets":
     "大阪梅田蓝天大厦的空中庭园观景台：成人 ¥2,000、9:30–22:30 开放，没有入场时段。大阪周游卡仅在 15:00 前免费，并附各季大阪日落时间。",
   "/zh-cn/guides/attractions/shibuya-sky-tickets":

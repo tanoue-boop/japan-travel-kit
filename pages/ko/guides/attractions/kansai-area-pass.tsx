@@ -764,8 +764,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
               히메지성 당일치기(영어)
             </Link>
             의 목적지는 간사이 패스 이용 구역의 끝에 있고,{" "}
-            <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>
-              아마노하시다테 당일치기(영어)
+            <Link href="/ko/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>
+              아마노하시다테 이네 후나야 당일치기
             </Link>
             에는 와이드 패스가 필요합니다.
           </p>
@@ -1122,7 +1122,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/guides/attractions/kinosaki-onsen-day-trip", title: "기노사키 온천 당일치기(2026): 오사카 출발, 온천 패스, 료칸(영어)" },
             { href: "/guides/attractions/kumano-kodo-tour", title: "구마노 고도 투어(2026): 당일 투어, 나카헤치, 걷는 거리(영어)" },
-            { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "아마노하시다테 당일치기(2026): 이네 후나야, 투어, 교토 출발 열차(영어)" },
+            { href: "/ko/guides/attractions/amanohashidate-ine-day-trip", title: "아마노하시다테 이네 후나야 당일치기 2026: 교토 출발 투어와 열차" },
             { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "히로시마 평화기념공원 투어: 가이드, 자료관, 티켓(영어)" },
             { href: "/guides/transport/kintetsu-rail-pass", title: "긴테쓰 레일 패스(2026): 가격과 구매 가치(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(2026): 일차별 코스와 예약(영어)" },

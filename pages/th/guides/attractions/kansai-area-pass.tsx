@@ -564,7 +564,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
             ตรวจสอบล่าสุด: {CHECKED_ISO} — แหล่งข้อมูลทางการ: <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, WEST QR Kansai Area Pass</a>, <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, Kansai WIDE Area Pass</a> และ <a href={ICOCA_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, คู่มือ ICOCA</a> วิธีซื้อและรับพาสหรือบัตรแต่ละประเภทแตกต่างกัน Area Pass เป็นใบยืนยันการจอง WEST QR ที่ขายผ่านตัวแทนท่องเที่ยวในต่างประเทศเท่านั้น และไม่ต้องแลกตั๋ว Wide Pass ซื้อเป็นใบแลกพาส (Exchange Order) จากตัวแทนจำหน่ายในต่างประเทศ หรือจองผ่าน JR-WEST ONLINE TRAIN RESERVATION แล้วรับที่สถานี JR West โดยแสดงพาสปอร์ต ส่วน ICOCA ลายสำหรับนักท่องเที่ยวซื้อได้ที่เคาน์เตอร์จำหน่ายตั๋ว JR สถานีสนามบินคันไซ Wide pass ใช้ได้ตั้งแต่ 00:00 น. ของวันแรก ส่วน Area Pass ตั้งแต่ 04:00 น. ทั้งสองแบบใช้กับชินคันเซ็นโทไกโดไปโตเกียวไม่ได้
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
-            ไม่ว่าจะเลือกแบบไหน การเที่ยวแบบไปเช้าเย็นกลับคือสิ่งที่ทำให้พาสคุ้มค่า <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>ทริปปราสาทฮิเมจิ 1 วัน (ภาษาอังกฤษ)</Link> อยู่สุดเขตพื้นที่ที่ Area Pass ใช้ได้ ส่วน <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>ทริปอามาโนะฮาชิดาเตะ 1 วัน (ภาษาอังกฤษ)</Link> ต้องใช้ Wide pass
+            ไม่ว่าจะเลือกแบบไหน การเที่ยวแบบไปเช้าเย็นกลับคือสิ่งที่ทำให้พาสคุ้มค่า <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>ทริปปราสาทฮิเมจิ 1 วัน (ภาษาอังกฤษ)</Link> อยู่สุดเขตพื้นที่ที่ Area Pass ใช้ได้ ส่วน <Link href="/th/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>ทริปอามาโนะฮาชิดาเตะ 1 วัน</Link> ต้องใช้ Wide pass
           </p>
         </section>
 
@@ -762,7 +762,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/guides/attractions/kinosaki-onsen-day-trip", title: "ทริปคิโนซากิออนเซ็น 1 วัน (2026): จากโอซาก้า พาสออนเซ็น และเรียวกัง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kumano-kodo-tour", title: "ทัวร์คุมาโนะโคโด (2026): ทริป 1 วัน เส้นทางนากาเฮจิ และระยะเดิน (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "ทริปอามาโนะฮาชิดาเตะ 1 วัน (2026): บ้านเรือนริมน้ำแบบฟุนายะที่อิเนะ ทัวร์ และรถไฟจากเกียวโต (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/amanohashidate-ine-day-trip", title: "อามาโนะฮาชิดาเตะ อิเนะ ฟุนายะ ไปเช้าเย็นกลับจากเกียวโต 2026: ทัวร์หรือเที่ยวเอง" },
             { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "ทัวร์อนุสรณ์สันติภาพฮิโรชิม่า: ไกด์ พิพิธภัณฑ์ และตั๋ว (ภาษาอังกฤษ)" },
             { href: "/guides/transport/kintetsu-rail-pass", title: "KINTETSU RAIL PASS (2026): ราคาและคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้า เกียวโต 3 วัน (2026): รายวันและการจอง (ภาษาอังกฤษ)" },

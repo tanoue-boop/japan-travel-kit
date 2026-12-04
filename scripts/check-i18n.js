@@ -427,6 +427,17 @@ const SEARCH_TERMS = {
     ko: "팀랩 바이오보텍스 교토",
     th: "teamLab Biovortex Kyoto",
   },
+  // Added 2026-12-04 (TR03): 아마노하시다테 이네 후나야 (westjr.co.jp/travel-information/kr
+  // "아마노하시다테/이네노 후나야", livejapan.com/ko "이네 후나야", kr.trip.com day tours), 伊根舟屋一日遊
+  // (Dcard "天橋立&伊根舟屋一日遊", vivianexplore.tw, enjoy-osaka-kyoto-kobe.com zh-Hant), 伊根舟屋一日游
+  // (livejapan.com/zh-cn, bring-you.info zh-hans, pelago.com/zh) and อามาโนะฮาชิดาเตะ (westjr.co.jp th,
+  // enjoy-osaka-kyoto-kobe.com/th; อิเนะ / ฟุนายะ on gltjp.com/th and trvlogue.com/th).
+  "/guides/attractions/amanohashidate-ine-day-trip": {
+    "zh-tw": "伊根舟屋一日遊",
+    "zh-cn": "伊根舟屋一日游",
+    ko: "아마노하시다테 이네 후나야",
+    th: "อามาโนะฮาชิดาเตะ",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

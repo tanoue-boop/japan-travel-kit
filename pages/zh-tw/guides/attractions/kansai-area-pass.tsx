@@ -558,7 +558,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>、<a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，關西廣域鐵路周遊券</a>、<a href={ICOCA_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，ICOCA 說明</a>。三者的購買及領取方式不同：關西地區鐵路周遊券是只由海外旅行社販售的 WEST QR 兌換券，不需要換票；廣域周遊券是向海外旅行社購買兌換券，或在 JR-WEST ONLINE TRAIN RESERVATION 預訂後，憑護照至 JR 西日本車站領取；訪日旅客版 ICOCA 在關西機場站的 JR 售票處購買。廣域周遊券自使用首日 00:00 起生效，地區周遊券從 04:00 起。兩張都不能搭往東京的東海道新幹線。
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
-            不論選哪一張，划算與否都取決於一日遊：姬路（<Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>姬路城一日遊（英文）</Link>）位於地區周遊券適用範圍的最邊緣，而 <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>天橋立一日遊（英文）</Link>則需要廣域周遊券。
+            不論選哪一張，划算與否都取決於一日遊：姬路（<Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>姬路城一日遊（英文）</Link>）位於地區周遊券適用範圍的最邊緣，而 <Link href="/zh-tw/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>天橋立一日遊</Link>則需要廣域周遊券。
           </p>
         </section>
 
@@ -759,7 +759,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
           items={[
             { href: "/guides/attractions/kinosaki-onsen-day-trip", title: "城崎溫泉一日遊（2026）：大阪出發、外湯券與旅館（英文）" },
             { href: "/guides/attractions/kumano-kodo-tour", title: "熊野古道行程（2026）：一日遊、中邊路與步行距離（英文）" },
-            { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "天橋立一日遊（2026）：伊根舟屋、行程與京都出發列車（英文）" },
+            { href: "/zh-tw/guides/attractions/amanohashidate-ine-day-trip", title: "天橋立、伊根舟屋一日遊 2026：京都出發跟團與自由行比較" },
             { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "廣島和平紀念公園行程：導覽、資料館與門票（英文）" },
             { href: "/guides/transport/kintetsu-rail-pass", title: "近鐵周遊券（2026）：價格與是否划算（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都 3 天行程（2026）：逐日安排與預訂（英文）" },

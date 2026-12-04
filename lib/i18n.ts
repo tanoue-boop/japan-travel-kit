@@ -1040,6 +1040,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด",
     thLabel: "ตั๋ว teamLab Biovortex Kyoto",
   },
+  // Added 2026-12-04 (task jtk-20261204-TR03): Amanohashidate & Ine day trip (English page 523
+  // Google impressions in 28 days at 9.4, Klook ad 1538122 14 clicks in 30 days). Title terms:
+  // 아마노하시다테 이네 후나야 (JR West Korean page, livejapan.com/ko), 伊根舟屋一日遊 / 伊根舟屋一日游
+  // (Dcard, vivianexplore.tw; livejapan.com/zh-cn, bring-you.info, pelago.com/zh) and
+  // อามาโนะฮาชิดาเตะ (JR West Thai page, enjoy-osaka-kyoto-kobe.com/th).
+  {
+    en: "/guides/attractions/amanohashidate-ine-day-trip",
+    zhTw: "/zh-tw/guides/attractions/amanohashidate-ine-day-trip",
+    zhTitle: "天橋立、伊根舟屋一日遊 2026：京都出發跟團與自由行比較",
+    zhLabel: "天橋立與伊根舟屋一日遊",
+    zhCn: "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
+    zhCnTitle: "天桥立、伊根舟屋一日游 2026：京都出发跟团与自由行比较",
+    zhCnLabel: "天桥立与伊根舟屋一日游",
+    ko: "/ko/guides/attractions/amanohashidate-ine-day-trip",
+    koTitle: "아마노하시다테 이네 후나야 당일치기 2026: 교토 출발 투어와 열차",
+    koLabel: "아마노하시다테 이네 후나야 당일치기",
+    th: "/th/guides/attractions/amanohashidate-ine-day-trip",
+    thTitle: "อามาโนะฮาชิดาเตะ อิเนะ ฟุนายะ ไปเช้าเย็นกลับจากเกียวโต 2026: ทัวร์หรือเที่ยวเอง",
+    thLabel: "ทริปอามาโนะฮาชิดาเตะและอิเนะ",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

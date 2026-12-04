@@ -175,6 +175,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/hakone-free-pass",
           "/zh-tw/guides/attractions/sagano-romantic-train-tickets",
           "/zh-tw/guides/attractions/kansai-area-pass",
+          "/zh-tw/guides/attractions/amanohashidate-ine-day-trip",
         ],
       },
       {
@@ -268,6 +269,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "新宿出發 2 日券 ¥7,100，一天繞完箱根一圈就划算。浪漫特快另計，以及電子票與實體票怎麼選。",
       "/zh-tw/guides/attractions/kansai-area-pass":
         "1 日 ¥2,700 起，含關西機場 HARUKA，不含新幹線。與關西廣域鐵路周遊券、ICOCA 比較，以及哪些行程划算。",
+      "/zh-tw/guides/attractions/amanohashidate-ine-day-trip":
+        "從京都搭特急「橋立號」2 小時 14 分、單程 ¥4,790，高速巴士 ¥3,400–3,900。伊根沒有鐵路，自由行要轉乘巴士約 1 小時；一日遊行程 9–11 小時，伊根灣遊覽船 ¥1,200。",
       "/zh-tw/guides/attractions/sagano-romantic-train-tickets":
         "京都嵐山小火車 1 個月前 00:00 開賣，單程 ¥880。12 月 29 日後冬季停駛，2027 年換新列車。",
       "/zh-tw/guides/attractions/things-to-do-tokyo":
@@ -388,6 +391,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/hakone-free-pass",
           "/zh-cn/guides/attractions/sagano-romantic-train-tickets",
           "/zh-cn/guides/attractions/kansai-area-pass",
+          "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
         ],
       },
       {
@@ -481,6 +485,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "新宿出发 2 日券 ¥7,100，一天绕完箱根一圈就划算。浪漫特快另计，以及电子票和纸质票怎么选。",
       "/zh-cn/guides/attractions/kansai-area-pass":
         "1 日 ¥2,700 起，含关西机场 HARUKA，不含新干线。与关西广域铁路周游券、ICOCA 比较，以及哪些行程划算。",
+      "/zh-cn/guides/attractions/amanohashidate-ine-day-trip":
+        "从京都搭特急“桥立号”2 小时 14 分、单程 ¥4,790，高速巴士 ¥3,400–3,900。伊根没有铁路，自由行要换乘巴士约 1 小时；一日游行程 9–11 小时，伊根湾游览船 ¥1,200。",
       "/zh-cn/guides/attractions/sagano-romantic-train-tickets":
         "京都岚山小火车 1 个月前 00:00 开售，单程 ¥880。12 月 29 日后冬季停运，2027 年换新列车。",
       "/zh-cn/guides/attractions/things-to-do-tokyo":
@@ -609,6 +615,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/hakone-free-pass",
           "/ko/guides/attractions/sagano-romantic-train-tickets",
           "/ko/guides/attractions/kansai-area-pass",
+          "/ko/guides/attractions/amanohashidate-ine-day-trip",
         ],
       },
       {
@@ -711,6 +718,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "신주쿠 출발 2일권 ¥7,100, 하코네를 하루에 일주해도 이득입니다. 로망스카 별도, 디지털과 종이 티켓 비교.",
       "/ko/guides/attractions/kansai-area-pass":
         "1일권 ¥2,700부터, 간사이 공항 하루카 포함, 신칸센 제외. 간사이 와이드 패스와 ICOCA 비교, 이득인 일정 정리.",
+      "/ko/guides/attractions/amanohashidate-ine-day-trip":
+        "교토에서 특급 하시다테로 2시간 14분, 편도 ¥4,790이고 고속버스는 ¥3,400~3,900입니다. 이네에는 철도가 없어 버스로 약 1시간 더 가야 하며, 투어는 9~11시간, 이네만 유람선은 ¥1,200입니다.",
       "/ko/guides/attractions/sagano-romantic-train-tickets":
         "교토 아라시야마의 토롯코 열차는 1개월 전 0시에 예매가 열리고 편도 ¥880입니다. 12월 29일 이후 겨울 운휴, 2027년 신형 열차.",
       "/ko/guides/attractions/tokyo-go-kart":
@@ -804,6 +813,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/hakone-free-pass",
           "/th/guides/attractions/sagano-romantic-train-tickets",
           "/th/guides/attractions/kansai-area-pass",
+          "/th/guides/attractions/amanohashidate-ine-day-trip",
         ],
       },
       {
@@ -904,6 +914,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "2 วันจากชินจูกุ ¥7,100 เที่ยวฮาโกเน่ครบวงในวันเดียวก็คุ้ม Romancecar จ่ายแยก และเทียบตั๋วดิจิทัลกับกระดาษ",
       "/th/guides/attractions/kansai-area-pass":
         "เริ่มต้น ¥2,700 ต่อวัน รวม HARUKA จากสนามบินคันไซ ไม่รวมชินคันเซ็น เทียบกับ Kansai Wide Area Pass และ ICOCA และแผนเที่ยวที่คุ้ม",
+      "/th/guides/attractions/amanohashidate-ine-day-trip":
+        "จากเกียวโตนั่งรถไฟด่วนพิเศษฮาชิดาเตะ 2 ชม. 14 นาที เที่ยวเดียว ¥4,790 หรือรถบัส ¥3,400–3,900 อิเนะไม่มีรถไฟ ต้องต่อรถบัสอีกราว 1 ชม. ทัวร์ใช้เวลา 9–11 ชม. เรือชมอ่าวอิเนะ ¥1,200",
       "/th/guides/attractions/sagano-romantic-train-tickets":
         "รถไฟโทรกโกะที่อาราชิยามะเปิดขาย 00:00 น. ล่วงหน้า 1 เดือน เที่ยวเดียว ¥880 หยุดหน้าหนาวหลัง 29 ธ.ค. และมีขบวนใหม่ปี 2027",
       "/th/guides/attractions/tokyo-go-kart":

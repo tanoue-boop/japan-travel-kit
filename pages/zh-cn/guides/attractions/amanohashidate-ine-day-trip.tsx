@@ -1,0 +1,912 @@
+import Head from "next/head";
+import Link from "next/link";
+import styles from "../../../../styles/BestEsimJapan.module.css";
+import { seoTags } from "../../../../components/IntlSeo";
+import {
+  KLOOK_REL,
+  Breadcrumb,
+  Disclosure,
+  Related,
+  TRAIL_BASE,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  type Crumb,
+  type FaqItem,
+} from "../../../../components/IntlChrome";
+import KlookLink from "../../../../components/KlookLink";
+import KlookTourPicks from "../../../../components/KlookTourPicks";
+import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
+import {
+  amanohashidateAnswerCards,
+  amanohashidateIneBayScenicTour,
+  amanohashidateIneChionjiTour,
+  amanohashidateIneFullDayTour,
+  amanohashidateIneMiyamaKyotoTour,
+  amanohashidateIneMiyamaTour,
+  amanohashidateIneTwoDayPass,
+  amanohashidateTripPrep,
+  type KlookSameDayCard,
+  type KlookTripPrepItem,
+} from "../../../../lib/klook-links";
+import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
+import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
+import { articleJsonLd } from "../../../../lib/structured-data";
+import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+
+// Simplified Chinese edition of /guides/attractions/amanohashidate-ine-day-trip, added 2026-12-04
+// (task jtk-20261204-TR03). Mirrors the English page section by section: quick answer, same-day
+// cards, tour vs DIY table, hour-by-hour plan, worth it, tour comparison, one day, getting there
+// (with the Kyoto vs Osaka table and the 2-day pass), official fares, season, rain and children,
+// booking and cancellation, trip prep, FAQ (5 in FAQPage + 7 under "More questions"), tour picks,
+// related guides and the closing banner. Every figure, date and source is the English page's;
+// nothing first-hand. Title terms: 天桥立 / 伊根舟屋 / 一日游 as used in Singapore / Malaysia
+// results (livejapan.com/zh-cn tour listings, bring-you.info zh-hans "伊根舟屋+天桥立一日旅行团",
+// pelago.com/zh "天桥立、伊根舟屋和知恩寺一日游", enjoy-osaka-kyoto-kobe.com zh-Hans). No Klook ad
+// id: the spare list was empty on 4 Dec 2026, so links keep aid=119070.
+
+const LOCALE = "zh-cn" as const;
+const ROUTE = "/zh-cn/guides/attractions/amanohashidate-ine-day-trip";
+const TITLE = "天桥立、伊根舟屋一日游 2026：京都出发跟团与自由行比较";
+const H1 = "天桥立与伊根舟屋一日游（2026）：京都出发跟团与自由行比较、列车票价";
+const DESC =
+  "从京都搭特急“桥立号”到天桥立 2 小时 14 分（单程 ¥4,790、往返 ¥9,580），高速巴士 ¥3,400–3,900；含伊根舟屋的一日游需 9–11 小时。";
+
+const OWN = dateLabel("2026-11-06", LOCALE);
+const NOW = dateLabel("2026-11-17", LOCALE);
+const LAST_CHECKED = "2026-11-17";
+const RAIL_CHECKED_ISO = "2026-12-04";
+const RAIL_ONE_WAY = "¥4,790";
+const RAIL_RETURN = "¥9,580";
+
+const FULL_DAY_URL = klookFor(amanohashidateIneFullDayTour.url, LOCALE);
+const INE_BAY_URL = klookFor(amanohashidateIneBayScenicTour.url, LOCALE);
+const CHIONJI_URL = klookFor(amanohashidateIneChionjiTour.url, LOCALE);
+const MIYAMA_URL = klookFor(amanohashidateIneMiyamaTour.url, LOCALE);
+const MIYAMA_KYOTO_URL = klookFor(amanohashidateIneMiyamaKyotoTour.url, LOCALE);
+const TWO_DAY_PASS_URL = klookFor(amanohashidateIneTwoDayPass.url, LOCALE);
+
+const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+
+const tourRows = [
+  {
+    url: FULL_DAY_URL,
+    name: "京都出发天桥立与伊根舟屋一日游",
+    from: "多个城市出发，结账时选择出发时间",
+    time: "商品页标示 07:30～18:30",
+    stops: "智恩寺、天桥立缆车、伊根舟屋",
+    tickets: "缆车或单轨列车、伊根游览船需另付费，套餐包含的除外",
+    lunch: "不含，有自由活动时间可自行购买",
+  },
+  {
+    url: INE_BAY_URL,
+    name: "天桥立、伊根舟屋与伊根湾一日游",
+    from: "大阪或京都，可以在一个城市上车、在另一个城市下车",
+    time: "10～11 小时",
+    stops: "天桥立、伊根舟屋、伊根湾游览船",
+    tickets: "其中一个套餐包含两种门票，另一个需向导游购买",
+    lunch: "未标示包含",
+  },
+  {
+    url: CHIONJI_URL,
+    name: "含智恩寺的海之京都一日游",
+    from: "大阪或京都",
+    time: "10.5 小时",
+    stops: "天桥立、伊根舟屋、伊根湾游览船、智恩寺；可选 Tango Sea Train（丹后铁道观光列车）",
+    tickets: "因方案而异；如缆车和吊椅都停运，退还缆车费用",
+    lunch: "部分方案含当地特色餐",
+  },
+  {
+    url: MIYAMA_URL,
+    name: "含美山茅草屋之里",
+    from: "大阪或京都",
+    time: "9～10 小时",
+    stops: "天桥立、伊根舟屋、美山",
+    tickets: "请查看所选日期的商品页",
+    lunch: "请查看所选日期的商品页",
+  },
+  {
+    url: MIYAMA_KYOTO_URL,
+    name: "含美山，京都出发",
+    from: "商品页标示京都出发",
+    time: "10 小时",
+    stops: "天桥立、伊根舟屋、美山",
+    tickets: "请查看所选日期的商品页",
+    lunch: "请查看所选日期的商品页",
+  },
+];
+
+const officialRows = [
+  {
+    stop: "伊根湾游览船",
+    price: "成人 ¥1,200，6～12 岁 ¥600；每名成人可免费带一名 6 岁以下儿童",
+    hours: "9:00～16:00，每个整点和半点开船，全年运营；约 25 分钟",
+    note: "在日出（Hide）码头上船。风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m 时可能停航",
+    source: "tankai.jp",
+  },
+  {
+    stop: "笠松公园缆车与吊椅",
+    price: "往返成人 ¥800，儿童 ¥400",
+    hours: "缆车 3 月至 10 月 9:00～18:00，11 月和 2 月至 17:30，12 月和 1 月至 17:00。吊椅 3 月至 11 月 9:00～16:00",
+    note: "1 月 6 日至 2 月底，吊椅仅在周末和节假日运行，10:00～16:00。缆车单程约 4 分钟",
+    source: "tankai.jp",
+  },
+  {
+    stop: "天桥立 View Land（天桥立ビューランド）",
+    price: "成人 ¥1,000，小学生 ¥500",
+    hours: "10 月 1 日至 11 月 15 日：9:00 开放，17:00 停止售票，开放至 17:30。11 月 16 日至 2 月 15 日：9:00～16:30。无固定闭园日",
+    note: "从天桥立站步行约 7 分钟。11 月 18 日吊椅 15:00 起停运，11 月 19 日 11:00 起运行；单轨列车照常运行",
+    source: "amanohashidate.jp",
+  },
+];
+
+const routeRows = [
+  {
+    route: "推荐：京都站 → 天桥立，特急“桥立号”",
+    time: "2 小时 14 分，无需换乘",
+    fare: "成人 ¥4,790，儿童 ¥2,400，指定席（参考示例）",
+    source: "uminokyoto.jp",
+    checked: NOW,
+  },
+  {
+    route: "京都站 → 天桥立，丹海高速巴士",
+    time: "2 小时 5 分（07:20 → 09:25）；每天往返 6 班",
+    fare: "成人 ¥3,400～¥3,900（因日期而异），儿童 ¥1,800",
+    source: "tankai.jp",
+    checked: NOW,
+  },
+  {
+    route: "天桥立站 → 伊根，观光急行巴士（2026 年 10 月 1 日至 12 月 20 日）",
+    time: "09:50、10:50、12:50 发车；伊根回程 12:30、14:30、15:50",
+    fare: "单程 ¥1,200（儿童半价）；这条巴士的一日券 ¥1,500",
+    source: "uminokyoto.jp",
+    checked: NOW,
+  },
+  {
+    route: "天桥立站 → 伊根，丹海公共巴士",
+    time: "约 1 小时；乘坐开往蒲入或伊根邮便局前的班次",
+    fare: "见运营方的票价表",
+    source: "tankai.jp、uminokyoto.jp",
+    checked: NOW,
+  },
+  {
+    route: "京都 → 伊根，乘火车和巴士全程",
+    time: "约 3 小时（从大阪约 3.5 小时）",
+    fare: "以上各段票价之和",
+    source: "ine-kankou.jp",
+    checked: NOW,
+  },
+];
+
+const tourVsSelfRows = [
+  {
+    item: "推荐",
+    tour: "最适合只有一天的人：两个地方加游览船，不用自己看时刻表",
+    bus: "自由行中最便宜，仅限观光急行巴士运行的 2026 年 12 月 20 日前",
+    train: "自由行中最灵活；适合在当地住一晚",
+  },
+  {
+    item: "京都 → 伊根",
+    tour: "全程一辆旅游大巴，途中游览天桥立",
+    bus: "高速巴士 2 小时 5 分，再转 09:50 或 10:50 的观光急行巴士",
+    train: "特急 2 小时 14 分，再乘公共巴士约 1 小时；合计约 3 小时",
+  },
+  {
+    item: "一天的时长",
+    tour: "商品页标示 9～11 小时（伊根湾一日游为 07:30 至约 17:30）",
+    bus: "07:20 出发，18:30 或 19:20 回到京都站",
+    train: "取决于你选的列车；其中约 6 小时在路上",
+  },
+  {
+    item: "交通费（成人往返）",
+    tour: "已含在团费中，请查看所选日期的商品页",
+    bus: "¥8,300～¥9,300（巴士单程 ¥3,400～¥3,900 × 2 + 观光急行巴士一日券 ¥1,500）",
+    train: "火车 ¥9,580（单程 ¥4,790）+ 前往伊根的巴士",
+  },
+  {
+    item: "单程换乘次数",
+    tour: "无",
+    bus: "1 次（天桥立站）",
+    train: "1 次（天桥立站）",
+  },
+  {
+    item: "伊根湾游览船（¥1,200）",
+    tour: "部分套餐包含，其他套餐需加购",
+    bus: "在日出码头付费",
+    train: "在日出码头付费",
+  },
+];
+
+const dayPlanRows = [
+  {
+    time: "全天",
+    self: "07:20～18:30，从京都站出发，乘高速巴士和观光急行巴士",
+    tour: "京都站 07:30 至约 17:30（道顿堀约 18:30）",
+  },
+  {
+    time: "07:20",
+    self: "高速巴士从京都站（C2 乘车处）发车",
+    tour: "07:30 出发",
+  },
+  {
+    time: "09:25",
+    self: "抵达天桥立站。步行约 7 分钟到 View Land，约 5 分钟到智恩寺",
+    tour: "旅游大巴开往天桥立",
+  },
+  {
+    time: "10:50",
+    self: "乘观光急行巴士前往伊根（另有 09:50 和 12:50 的班次）",
+    tour: "游览天桥立",
+  },
+  {
+    time: "中午",
+    self: "伊根：舟屋、午餐，在日出码头乘 25 分钟的伊根湾游览船（每 30 分钟一班，末班 16:00）",
+    tour: "伊根舟屋；13:30 左右乘伊根湾游览船",
+  },
+  {
+    time: "14:30",
+    self: "乘观光急行巴士从伊根返回（末班 15:50）",
+    tour: "旅游大巴返程",
+  },
+  {
+    time: "16:20",
+    self: "高速巴士从天桥立站发车，18:30 抵达京都站（下一班 17:10 → 19:20）",
+    tour: "约 17:30 抵达京都站",
+  },
+];
+
+const fromCityRows = [
+  {
+    item: "推荐",
+    kyoto: "更容易出发：有直达列车和 07:20 的巴士",
+    osaka: "搭火车或参加一日游；首班巴士到得太晚，来不及去伊根",
+  },
+  {
+    item: "特急列车",
+    kyoto: "“桥立号”，2 小时 14 分，无需换乘，¥4,790",
+    osaka: "特急“鹳号”（こうのとり, Kounotori）转“桥立号”，2 小时 28 分，在福知山换乘，¥5,680",
+  },
+  {
+    item: "高速巴士",
+    kyoto: "2 小时 5 分；07:20 → 09:25；¥3,400～¥3,900",
+    osaka: "09:30 从阪急三番街发车 → 12:18；回程末班 16:45；¥3,400～¥3,900",
+  },
+  {
+    item: "乘火车和巴士到伊根",
+    kyoto: "约 3 小时",
+    osaka: "约 3 小时 30 分",
+  },
+  {
+    item: "一日游",
+    kyoto: "有京都出发的商品",
+    osaka: "有大阪出发的商品；伊根湾一日游可以在一个城市上车、在另一个城市下车",
+  },
+];
+
+const SOURCES = [
+  "https://www.uminokyoto.jp/feature/detail.php?spid=85",
+  "https://www.tankai.jp/highwaybus/kyotoline/",
+  "https://www.tankai.jp/highwaybus/osakaline/",
+  "https://www.uminokyoto.jp/news/detail.php?nid=1247",
+  "https://www.tankai.jp/routebus/timetable/",
+  "https://www.tankai.jp/trip/ineboat/",
+  "https://www.ine-kankou.jp/access",
+];
+
+/** The five questions in FAQPage. The rest stay on the page under "More questions". */
+const faqItems: FaqItem[] = [
+  {
+    q: "从京都怎么去天桥立？",
+    a: `从京都站搭特急“桥立号”（はしだて）：2 小时 14 分，无需换乘；按区域旅游网站的参考示例，指定席约 ¥4,790。丹海高速巴士更便宜，速度也差不多：从京都站到天桥立站 2 小时 5 分，票价 ¥3,400～¥3,900（因日期而异），每天往返 6 班；首班 07:20 发车，09:25 抵达。${NOW} 核实。`,
+  },
+  {
+    q: "天桥立和伊根可以一天游览完吗？",
+    a: `可以。一日游从京都或大阪出发，9～11 小时游览两地，并包含伊根湾游览船。从京都自由行，乘火车和巴士单程约 3 小时。2026 年 12 月 20 日前，观光急行巴士从天桥立站开往伊根，09:50、10:50 和 12:50 发车，伊根回程 12:30、14:30 和 15:50（单程 ¥1,200），所以搭京都 07:20 的高速巴士去、16:20 的巴士回，可以安排完整的一天。伊根游览船末班是 16:00。${NOW} 核实。`,
+  },
+  {
+    q: "天桥立一日游值得参加吗？",
+    a: `如果只有一天，值得，因为最难安排的是伊根：那里没有铁路，自由行的话，一整天都要围绕几班巴士来安排。一日游 9～11 小时游览天桥立、伊根舟屋，通常还包含伊根湾游览船，全程不用换乘；团费随日期变化，请查看商品页。自由行乘巴士的交通费约 ¥8,300～¥9,300，另加 ¥1,200 的游览船，适合想在任一地方多待一些时间，或打算在当地住一晚的人。`,
+  },
+  {
+    q: "伊根游览船要坐多久？",
+    a: `绕伊根湾一圈约 25 分钟。游览船从日出码头出发，9:00～16:00 每个整点和半点开船，全年无休；成人 ¥1,200，6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童。个人游客不需要提前预约。风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m 时可能停航。${NOW} 核实。`,
+  },
+  {
+    q: "冬天的天桥立是什么样的？",
+    a: `游客较少，开放时间也较短。笠松公园缆车 12 月和 1 月运行至 17:00；吊椅在 12 月 1 日至 1 月 5 日 10:00～16:00 运行，之后到 2 月底仅在周末和节假日运行。11 月 16 日至 2 月 15 日，View Land 16:30 关闭。伊根游览船全年运营。开往伊根的观光急行巴士于 2026 年 12 月 20 日结束运行，之后自由行前往伊根要乘公共巴士。下雪无法预订，所以冬天去是为了清静，而不是为了一定能看到雪景。`,
+  },
+];
+
+const moreFaqItems: FaqItem[] = [
+  {
+    q: "从京都去天桥立一日游值得吗？",
+    a: `值得，前提是加上伊根，并接受一天很长。天桥立本身是一条长 3.6 公里、长满松树的沙洲，JR 西日本统计上面有 5,000 多棵松树。再加上伊根约 230 间舟屋，你能看到京都府里京都市区没有的一面。代价是时间：特急单程 2 小时 14 分，或一日游 9～11 小时。如果在京都只有两天，请留在市区。如果有三天或更多，这是空出来那一天的有力候选。${OWN} 查阅。`,
+  },
+  {
+    q: "从天桥立怎么去伊根？",
+    a: `2026 年 12 月 20 日前，可以乘观光急行巴士，从天桥立站 09:50、10:50 或 12:50 发车（单程 ¥1,200，或这条巴士的一日券 ¥1,500）。全年都可以乘丹海公共巴士，选开往蒲入或伊根邮便局前的班次；按区域旅游网站和丹海时刻表，约 1 小时。回程的观光急行巴士从伊根 12:30、14:30 和 15:50 发车。${NOW} 核实。`,
+  },
+  {
+    q: "什么时候去天桥立最好？",
+    a: `没有哪个月份是最好的。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。实际要注意的是冬季开放时间。缆车全年运行，但 12 月和 1 月 17:00 停运；11 月 16 日至 2 月 15 日，View Land 16:30 关闭；1 月 6 日至 2 月底，笠松公园的吊椅仅在周末和节假日运行。下雪无法预订，所以冬天去是为了清静，而不是为了一定能看到雪景。${OWN} 查阅。`,
+  },
+  {
+    q: "下雨天会怎么样？",
+    a: `大部分行程照常进行，只是从观景台能看到的景色少一些。官方公布的伊根游览船停航条件不包括单纯下雨：条件是风速达 10 m/s、浪高达 0.8 m 和能见度低于 300 m。笠松公园的吊椅可能因天气或检修停运，View Land 的吊椅也有另行公布的停运安排。各一日游商品页的退款规定不同。其中一个写明，如运营方因极端天气取消，可以改期或全额退款；另一个则写明部分取消的行程不予退款。请看清你所预订商品页上的说明。`,
+  },
+  {
+    q: "可以带孩子参加这个一日游吗？",
+    a: `可以，但真正的问题是时长。预计 9～11 小时，其中很多时间在旅游大巴上。游览船 6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童；缆车儿童往返 ¥400。View Land 小学生 ¥500，并有摩天轮，带孩子去这个观景台更轻松。请先确认一日游自己的规定：京都出发天桥立与伊根舟屋一日游的商品页写明 0～2 岁不占座位免费，2 岁起按成人价收费。`,
+  },
+  {
+    q: "这些一日游的取消规定是什么？",
+    a: `各商品页显示，按一日游不同，在活动日期前 24 小时或 48 小时通知可以免费取消。部分美山线路的商品要求 48 小时。迟到和未出现不予退款；至少有一个京都出发的商品，如参加人数不足最低 10 人会取消，并提供改期或退款。以上是各商品页自身的条款，${OWN} 查阅，付款前请看清所选日期显示的条款。`,
+  },
+  {
+    q: "关西广域铁路周游券（Kansai WIDE Area Pass）可以去天桥立吗？",
+    a: `JR 西日本把天桥立列为这张周游券（5 天 ¥12,000）的目的地之一；2026 年 12 月 3 日核实的周游券地图上，从福知山和西舞鹤到天桥立的京都丹后铁道在适用范围内。前往伊根的公共巴士需另付车费。`,
+  },
+];
+
+const ANSWER_CARDS_ZH: Partial<KlookSameDayCard>[] = [
+  {
+    label: "京都站周边酒店",
+    kind: "酒店",
+    ctaLabel: "在 Klook 查看京都站酒店 →",
+    why: "07:20 的高速巴士和特急列车都从京都站出发，伊根湾一日游商品页标示约 17:30 回到这里，所以前一晚最好住在步行可到京都站的地方。",
+  },
+  {
+    label: "Klook 日本 eSIM",
+    kind: "eSIM",
+    ctaLabel: "在 Klook 查看 eSIM →",
+    why: "自由行的话，一整天要靠伊根发车的三班巴士；参加一日游，则要在集合地点找到旅游大巴。这两件事都要用手机查看。",
+  },
+];
+const answerCards: KlookSameDayCard[] = amanohashidateAnswerCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, ANSWER_CARDS_ZH[i] ?? {}),
+);
+
+const TRIP_PREP_ZH: Partial<KlookTripPrepItem>[] = [
+  {
+    label: "京都站周边酒店",
+    ctaLabel: "查看京都站酒店 →",
+    why: "商品页上的一日游约 7:30 出发，火车和高速巴士也从这里出发，所以前一晚住在哪里，决定了你要多早起床。",
+  },
+  {
+    label: "东京 → 京都新干线车票",
+    ctaLabel: "查看东京 → 京都车票 →",
+    why: "一日游当天出发早，约 17:30～18:30 回到市区，所以从东京过来要提前一天抵达。",
+  },
+  {
+    label: "JR HARUKA 机场特急车票",
+    ctaLabel: "查看 HARUKA 车票 →",
+    why: "如果从关西机场入境，这是在一日游前一晚直达京都站一带的方式。",
+  },
+  {
+    label: "Klook 日本 eSIM",
+    ctaLabel: "在 Klook 查看 eSIM →",
+    why: "7:30 的集合地点很容易错过；自由行的话，前往伊根的巴士时刻表也需要随时在手机上打开查看。",
+  },
+];
+const tripPrepItems: KlookTripPrepItem[] = amanohashidateTripPrep.map((item, i) =>
+  withKlookLocale(item, LOCALE, TRIP_PREP_ZH[i] ?? {}),
+);
+
+const tourPicks = [
+  withKlookLocale(amanohashidateIneFullDayTour, LOCALE, {
+    title: "京都出发天桥立与伊根舟屋一日游",
+    desc: "拼团旅游大巴一日游，游览智恩寺、乘天桥立缆车，并在伊根舟屋一带自由活动；商品页标示 07:30～18:30，伊根游览船为加购项目",
+  }),
+  withKlookLocale(amanohashidateIneBayScenicTour, LOCALE, {
+    title: "天桥立、伊根舟屋与伊根湾一日游",
+    desc: "大阪或京都出发，可以在一个城市上车、在另一个城市下车；其中一个套餐包含缆车和伊根湾游览船门票",
+  }),
+  withKlookLocale(amanohashidateIneChionjiTour, LOCALE, {
+    title: "海之京都一日游：天桥立、伊根与智恩寺",
+    desc: "从大阪或京都出发的 10.5 小时行程，含伊根湾游览船和智恩寺，可选乘 Tango Sea Train（丹后铁道观光列车），部分方案含当地特色餐",
+  }),
+  withKlookLocale(amanohashidateIneMiyamaTour, LOCALE, {
+    title: "天桥立、伊根舟屋与美山茅草屋之里一日游",
+    desc: "9～10 小时游览三处：天桥立沙洲、伊根舟屋和美山茅草屋之里，大阪或京都出发",
+  }),
+];
+
+const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "天桥立与伊根舟屋一日游" }];
+
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
+
+export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated: PageUpdated }) {
+  const updatedLabel = monthLabel(updated.iso, LOCALE);
+
+  return (
+    <>
+      <Head>
+        {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: articleJsonLd({ route: ROUTE, headline: TITLE, description: DESC, updated, inLanguage: JSONLD_LANG[LOCALE] }),
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(trail, ROUTE) }} />
+      </Head>
+
+      <Breadcrumb trail={trail} />
+
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
+          <h1 className={styles.heroTitle}>{H1}</h1>
+          <p className={styles.heroSubtitle}>
+            日本海边的一条松树沙洲，和一片排满舟屋的海湾。最难的是旅程的最后一小时，所以这篇攻略就围绕这一段来写。
+          </p>
+          <div className={styles.heroBadges}>
+            {["官方票价与时间，标明核实日期", "跟团与火车比较表", "按小时排列的一日行程", "京都或大阪出发"].map((t) => (
+              <span key={t} className={styles.heroBadge}>
+                <span className={styles.heroBadgeCheck}>✓</span> {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.content}>
+        <Disclosure />
+
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>快速解答</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <p className={styles.verdictText}>
+              <strong>从京都搭特急“桥立号”到天桥立需 2 小时 14 分，指定席单程 {RAIL_ONE_WAY}、往返 {RAIL_RETURN}。</strong>天桥立与伊根一日游从出发到返回需 <strong>9～11 小时</strong>，部分方案的游览船和缆车需另付费。自由行乘高速巴士，交通费约 ¥8,300～¥9,300，另加 ¥1,200 的伊根湾游览船（海之京都与丹海，最近核实日期：{RAIL_CHECKED_ISO}）。
+            </p>
+            <p className={styles.verdictText}>
+              <strong>天桥立</strong>从京都站乘特急“桥立号”（はしだて）<strong>2 小时 14 分</strong>，无需换乘（约 <strong>¥4,790</strong>）；乘丹海（Tankai）高速巴士 2 小时 5 分（<strong>¥3,400～¥3,900</strong>）。从天桥立到<strong>伊根</strong>，乘丹海公共巴士还要约 1 小时，或乘 <strong>¥1,200</strong> 的观光急行巴士，每天 3 班，运行至 2026 年 12 月 20 日。从京都或大阪出发的<strong>天桥立一日游</strong>，游览天桥立沙洲、伊根舟屋，并乘 25 分钟的伊根湾游览船（<strong>¥1,200</strong>），全程 <strong>9～11 小时</strong>，不用换乘，所以只有一天时这是更简单的选择。{NOW} 核实。
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                天桥立与伊根一日游 →
+              </KlookLink>
+              <KlookLink href={INE_BAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                含游览船门票的一日游 →
+              </KlookLink>
+            </div>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>京都出发的火车</p>
+                <p className={styles.verdictStatValue}>2 小时 14 分到天桥立</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>一日游时长</p>
+                <p className={styles.verdictStatValue}>京都或大阪出发 9～11 小时</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>伊根湾游览船</p>
+                <p className={styles.verdictStatValue}>¥1,200，约 25 分钟</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>自由行从京都到伊根</p>
+                <p className={styles.verdictStatValue}>单程约 3 小时</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <KlookSameDayCards heading="天桥立一日游前后的预订" cards={answerCards} />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>跟团与火车</span>
+          <h2 className={styles.sectionTitle}>天桥立一日游值得参加，还是自己搭火车？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            只有一天的话，请预订一日游：这是不用换乘、不用看巴士时刻表，就能游览天桥立、伊根舟屋并乘伊根湾游览船的唯一方式。自由行乘巴士的交通费约 ¥8,300～¥9,300，适合节奏较慢的一天，或在当地住一晚。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "一日游", "自由行：高速巴士 + 观光急行巴士", "自由行：特急列车 + 公共巴士"].map((h) => (
+                      <th key={h || "row"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {tourVsSelfRows.map((row, i) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.item}</strong> : row.item}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.tour}</strong> : row.tour}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.bus}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.train}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{LAST_CHECKED}。官方来源：
+            {SOURCES.slice(0, 2).concat(SOURCES[3], SOURCES[5]).map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? "、" : "。"}
+              </span>
+            ))}
+            一日游的时长和包含项目是 {OWN} 查阅的 Klook 商品页内容；所选日期的价格请看商品页。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              查看天桥立一日游 →
+            </KlookLink>
+            <KlookLink href={INE_BAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              含伊根湾游览船的一日游 →
+            </KlookLink>
+          </div>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>行程</span>
+          <h2 className={styles.sectionTitle}>天桥立与伊根的一日行程怎么安排？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            自由行的话，从京都站乘 07:20 的高速巴士出发，18:30 回到京都站；一日游大约从 07:30 到 17:30。2026 年 12 月 20 日前，有开往伊根的观光急行巴士，不开车也能自己游览一天。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["时间", "自由行（至 2026 年 12 月 20 日）", "伊根湾一日游（商品页）"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dayPlanRows.map((row, i) => (
+                    <tr key={row.time}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.time}</strong> : row.time}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.self}</strong> : row.self}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.tour}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{LAST_CHECKED}。巴士时间来自{" "}
+            <a href={SOURCES[1]} target="_blank" rel="noopener noreferrer">tankai.jp</a>（时刻表于 2026 年 10 月 1 日修订）和
+            <a href={SOURCES[3]} target="_blank" rel="noopener noreferrer">海之京都 DMO 公告</a>；游览船来自{" "}
+            <a href={SOURCES[5]} target="_blank" rel="noopener noreferrer">tankai.jp</a>。一日游一栏是 {OWN} 查阅的伊根湾一日游商品页内容。12 月 20 日以后，请乘公共巴士前往伊根，并在丹海时刻表上确认平日和节假日的时间。
+          </p>
+        </section>
+
+        <EsimCtaTop />
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>概览</span>
+          <h2 className={styles.sectionTitle}>从京都去天桥立一日游值得吗？</h2>
+          <p className={styles.bodyText}>
+            值得，前提是你有一天空闲，并把伊根一起安排进去。按 JR 西日本的数据，天桥立是一条长约 <strong>3.6 公里</strong>、有 <strong>5,000 多棵松树</strong>的沙洲，伊根湾沿岸约有 <strong>230 间舟屋</strong>。这两处都和京都市区的景色完全不同，这正是去的理由。
+          </p>
+          <p className={styles.bodyText}>
+            代价是距离。如果在京都只有两天，请按{" "}
+            <Link href="/guides/attractions/kyoto-2-day-itinerary" hrefLang="en">京都两日游行程（英文）</Link>留在市区。如果有三天或更多，在{" "}
+            <Link href="/guides/attractions/kyoto-3-day-itinerary" hrefLang="en">京都三日游行程（英文）</Link>中空出来的那一天，可以用这里代替奈良或宇治。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>比较一日游</span>
+          <h2 className={styles.sectionTitle}>天桥立与伊根一日游应该订哪一个？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            想要最基本的行程，先看京都出发天桥立与伊根舟屋一日游；想提前把门票安排好，或需要在另一个城市结束行程，选伊根湾一日游。只有当美山茅草屋之里对你来说比在伊根的时间更重要时，才选含美山的行程。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["一日游", "出发地", "时长", "游览地点", "缆车与游览船", "午餐", "查阅日期"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {tourRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>
+                        <KlookLink href={row.url} target="_blank" rel={KLOOK_REL} style={{ color: "var(--accent)", fontWeight: 600 }}>
+                          {row.name}
+                        </KlookLink>
+                      </td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.from}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.time}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.stops}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.tickets}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.lunch}</td>
+                      <td style={{ fontSize: "0.82rem" }}>{OWN}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            这些内容取自搜索结果中显示的商品页，所以并非每一项都有，套餐也因日期而异。请查看所选日期的商品页：上面有当前价格、集合地点和你的套餐包含的项目。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              京都出发天桥立与伊根一日游 →
+            </KlookLink>
+            <KlookLink href={CHIONJI_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              含智恩寺的一日游 →
+            </KlookLink>
+            <KlookLink href={MIYAMA_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              含美山的一日游 →
+            </KlookLink>
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>一天的安排</span>
+          <h2 className={styles.sectionTitle}>天桥立和伊根可以一天游览完吗？</h2>
+          <p className={styles.bodyText}>
+            可以，这些一日游就是为此安排的。伊根湾一日游的商品页标示 7:30 出发，13:30 左右乘游览船，约 17:30 回到京都站，或约 18:30 回到道顿堀。自由行的话，从京都单程约 3 小时，一天中约 6 小时在路上；上面的行程表列出了各班巴士怎么衔接。
+          </p>
+          <p className={styles.bodyText}>
+            三个时间决定了这一天的安排：伊根游览船末班 <strong>16:00</strong>、笠松公园吊椅 <strong>16:00</strong> 停运、View Land <strong>17:00</strong> 停止售票（11 月 16 日起 <strong>16:30</strong> 关闭）。参加一日游的话，这些由团方安排。自由行的话，请从这几个时间倒推安排一天的行程。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>交通</span>
+          <h2 className={styles.sectionTitle}>从京都怎么去天桥立？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            从京都站搭特急“桥立号”：2 小时 14 分，无需换乘，约 ¥4,790。到天桥立很容易，难的是伊根。那里没有铁路，所以要按伊根观光协会的建议，乘观光急行巴士（运行至 2026 年 12 月 20 日），或乘开往<strong>蒲入</strong>或<strong>伊根邮便局前</strong>的公共巴士。如果使用铁路周游券，{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" hrefLang="en" style={linkStyle}>关西广域铁路周游券 Kansai WIDE Area Pass（英文）</Link>
+            （5 天 ¥12,000）把天桥立列为目的地之一，JR 西日本的周游券地图上，通往天桥立的京都丹后铁道也在适用范围内。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["路线", "所需时间", "票价", "来源"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {routeRows.map((row) => (
+                    <tr key={row.route}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.route}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.fare}</td>
+                      <td style={{ fontSize: "0.82rem" }}>{row.source}，{row.checked}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{LAST_CHECKED}。官方来源：
+            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], SOURCES[6]].map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? "、" : "。"}
+              </span>
+            ))}
+          </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.2rem", marginTop: "2rem" }}>
+            从京都还是从大阪去天桥立更方便？
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            从京都。京都有直达的特急列车和 07:20 的高速巴士；从大阪搭火车要在福知山换乘，首班高速巴士 12:18 才到天桥立，来不及再去伊根。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "京都出发", "大阪出发"].map((h) => (
+                      <th key={h || "row"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {fromCityRows.map((row, i) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.item}</strong> : row.item}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.kyoto}</strong> : row.kyoto}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.osaka}</strong> : row.osaka}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{LAST_CHECKED}。官方来源：
+            {[SOURCES[0], SOURCES[1], SOURCES[2], SOURCES[6]].map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? "、" : "。"}
+              </span>
+            ))}
+            一日游的出发城市是 {OWN} 查阅的 Klook 商品页内容。
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            如果你想在旅游大巴离开后继续停留，或在当地住一晚，自由行更合适。Klook 的两日通票适合这种安排：包含天桥立观光船、笠松公园和 View Land 两处观景台、伊根湾游览船以及当地巴士。看起来不包含从京都出发的火车。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={TWO_DAY_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              天桥立与伊根两日通票 →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            火车票价是区域旅游网站的参考示例，网站说明仅供参考。天桥立站与伊根之间的公共巴士，本攻略按约 1 小时计算，这是区域旅游网站和丹海当前时刻表上的时间。
+          </p>
+        </section>
+
+        <BookingEsimCard lead="正在计划天桥立之行？出发前先准备好上网。" />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>票价与时间</span>
+          <h2 className={styles.sectionTitle}>游览船和观景台要多少钱？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            观景台 ¥800 或 ¥1,000，加上游览船 ¥1,200，如果你的一日游套餐不包含，成人共需 ¥2,000～¥2,200。观景台只需选一个：笠松公园或 View Land。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["地点", "官方票价", "时间", "注意事项", "来源与核实日期"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {officialRows.map((row) => (
+                    <tr key={row.stop}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.stop}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.hours}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+                      <td style={{ fontSize: "0.82rem" }}>{row.source}，{OWN}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>笠松公园还是 View Land？</strong>按你想看的景色和你乘坐的旅游大巴来选。View Land 从车站步行可到，位于沙洲南侧的文殊山上，有摩天轮和单轨列车。笠松公园在海湾对岸，乘缆车上去。有些一日游已经定好去哪一个，请查看商品页。个人游客不需要提前预订游览船或任一观景台，两家运营方的页面都没有这样要求。
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>何时去</span>
+          <h2 className={styles.sectionTitle}>什么时候去天桥立最好？</h2>
+          <p className={styles.bodyText}>
+            哪个季节都可以，选你想看的景色就好。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。会影响行程安排的是冬天，因为开放时间缩短：缆车 12 月和 1 月 <strong>17:00</strong> 停运；11 月 16 日至 2 月 15 日，View Land <strong>16:30</strong> 关闭；<strong>1 月 6 日至 2 月底</strong>，笠松公园的吊椅仅在周末和节假日运行，时间为 10:00～16:00。
+          </p>
+          <p className={styles.bodyText}>
+            这一季有两个日期要注意：丹海已发布 <strong>12 月 18 日</strong>笠松公园闭园的通知；开往伊根的观光急行巴士于 <strong>2026 年 12 月 20 日</strong>后停运，之后只能乘公共巴士（{NOW} 查阅）。缆车和伊根游览船全年运营，所以冬季一日游也可以安排。下雪本身无法计划，所以不要只为看雪而预订。如果一日游日期可以调整，确定前请查看京都北部的天气预报，并选择可免费取消的商品。
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>天气与家庭</span>
+          <h2 className={styles.sectionTitle}>下雨怎么办？可以带孩子去吗？</h2>
+          <p className={styles.bodyText}>
+            <strong>下雨时，</strong>行程通常照常进行。官方公布的伊根游览船停航条件是风速达 10 m/s、浪高达 0.8 m 和能见度低于 300 m，不包括下雨。缆车比露天吊椅更合适；有一个商品页写明，如缆车和吊椅都停运，会退还缆车费用，这一站改为步行游览。
+          </p>
+          <p className={styles.bodyText}>
+            <strong>带孩子的话，</strong>票价不高，但一天很长。游览船 6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童；缆车往返 ¥400；View Land 小学生 ¥500。一日游的规定与此不同：京都出发天桥立与伊根舟屋一日游的商品页写明 2 岁起按成人价收费。以上票价均为 {OWN} 查阅。
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>预订</span>
+          <h2 className={styles.sectionTitle}>什么时候预订？可以取消吗？</h2>
+          <p className={styles.bodyText}>
+            京都的日期确定后就可以预订，周末或旺季要更早。没有固定的售罄日期，因为余位按一日游和日期分别计算，所以请现在就查看你的日期，不要等到前一天。这些是拼团旅游大巴一日游，不要指望当天还能预订。
+          </p>
+          <p className={styles.bodyText}>
+            按一日游不同，各商品页允许在活动日期前 <strong>24 小时或 48 小时</strong>通知免费取消。迟到和未出现不予退款；至少有一个京都出发的商品，参加人数不足最低 10 人时可能取消。关于天气的说明也各不相同，付款前请确认。条款于 {OWN} 查阅。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              在 Klook 查看你的日期 →
+            </KlookLink>
+            <KlookLink href={MIYAMA_KYOTO_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              京都出发的含美山行程 →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookTripPrep
+          label="出发前"
+          heading="天桥立一日游前后还要预订什么？"
+          intro="7:30 出发，意味着前一晚也是行程的一部分。以下是一日游之外需要预订的项目。请打开商品页查看所选日期的价格。"
+          items={tripPrepItems}
+        />
+
+        <EsimCtaBottom />
+
+        <section className={styles.faqSection}>
+          <span className={styles.sectionLabel}>FAQ</span>
+          <h2 className={styles.sectionTitle}>常见问题</h2>
+          <div className={styles.faqList}>
+            {faqItems.map((item, i) => (
+              <details key={item.q} className={styles.faqItem}>
+                <summary className={styles.faqSummary}>
+                  <span>{i + 1}. {item.q}</span>
+                  <svg className={styles.faqChevron} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div className={styles.faqBody}>{item.a}</div>
+              </details>
+            ))}
+          </div>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.2rem", marginTop: "2rem" }}>更多问题</h3>
+          <div className={styles.faqList}>
+            {moreFaqItems.map((item, i) => (
+              <details key={item.q} className={styles.faqItem}>
+                <summary className={styles.faqSummary}>
+                  <span>{faqItems.length + i + 1}. {item.q}</span>
+                  <svg className={styles.faqChevron} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div className={styles.faqBody}>{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <KlookTourPicks
+          heading="Klook 上的天桥立与伊根一日游"
+          intro="大多数读者会在这四个商品之间选择。请打开商品页查看所选日期的当前价格和套餐选项。"
+          tours={tourPicks}
+        />
+
+        <Related
+          items={[
+            { href: "/guides/attractions/kyoto-3-day-itinerary", title: "京都三日游行程（2026）：每天的安排与需要预订的项目（英文）" },
+            { href: "/guides/attractions/things-to-do-kyoto", title: "京都必去景点（2026）：寺院、时间安排与需要预订的项目（英文）" },
+            { href: "/guides/attractions/where-to-stay-in-kyoto", title: "京都住宿（2026）：按线路和交通时间比较住宿区域（英文）" },
+            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区铁路周游券 2026：价格（1–4天）、地图与是否划算" },
+            { href: "/guides/attractions/himeji-castle-day-trip", title: "姬路城一日游（2026）：门票 ¥2,500，以及从大阪和京都出发的时间（英文）" },
+            { href: "/guides/attractions/arima-onsen-day-trip", title: "有马温泉一日游（2026）：从大阪或神户出发，以及泡汤费用（英文）" },
+          ]}
+        />
+
+        <div className={styles.ctaBanner}>
+          <div className={styles.ctaBannerInner}>
+            <h2 className={styles.ctaBannerTitle}>一天、一辆旅游大巴，不用看巴士时刻表</h2>
+            <p className={styles.ctaBannerDesc}>
+              天桥立沙洲和伊根舟屋之间乘巴士约 1 小时。参加一日游，从京都或大阪出发只需预订一次。
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+              <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                查看天桥立一日游 →
+              </KlookLink>
+              <KlookLink href={INE_BAY_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                查看伊根湾一日游 →
+              </KlookLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
