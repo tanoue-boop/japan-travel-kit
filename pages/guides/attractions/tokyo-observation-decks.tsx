@@ -5,7 +5,8 @@ import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
-import { observationDecksDayExtras, observationDecksSameDayPrep, skytreeAquariumCombo, subwayCityViewCombo, tokyoSubwayTicket } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { observationDecksDayExtras, observationDecksSameDayCards, observationDecksSameDayPrep, skytreeAquariumCombo, subwayCityViewCombo, tokyoSubwayTicket } from "../../../lib/klook-links";
 import GygCompare, { GygCompareButton } from "../../../components/GygCompare";
 import { gygShibuyaSky, gygTokyoEntryTickets, gygTokyoSkytree, gygTokyoTower } from "../../../lib/gyg-links";
 import { articleJsonLd } from "../../../lib/structured-data";
@@ -576,14 +577,21 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           </div>
         </section>
 
+        {/* jtk-20261204-04: same-day cards under the first Klook buttons — Tokyo night tour 6.5%,
+            Tokyo Subway Ticket 5%, eSIM 20%. The list below keeps the three 6.5% hotel searches. */}
+        <KlookSameDayCards heading="Book the Rest of Your Deck Day" cards={observationDecksSameDayCards} />
+
         {/* Same-day bookings, directly under the decision. The deck tickets pay the low
             bands, so the 6.5% night tour, the 5% subway ticket and the 20% eSIM lead, then
-            the 6.5% hotels (order set 21 Nov 2026, R01). */}
+            the 6.5% hotels (order set 21 Nov 2026, R01). Since 4 Dec 2026 the first three are
+            the cards above, so this list is the hotels. */}
         <KlookTripPrep
           label="Book for the same day"
           heading="What should I book for the same day as a Tokyo observation deck?"
-          intro="A deck is one or two hours. These cover the evening after it, the subway rides between decks, data for the e-ticket, and a bed near the deck if your slot ends after dark."
-          items={observationDecksSameDayPrep}
+          intro="A deck is one or two hours. The cards above cover the evening after it, the subway rides between decks and data for the e-ticket; these are a bed near the deck if your slot ends after dark."
+          items={observationDecksSameDayPrep.filter(
+            (item) => !observationDecksSameDayCards.some((c) => c.url === item.url)
+          )}
         />
 
         <EsimCtaTop />

@@ -31,7 +31,9 @@ import {
   tokyoOsakaArrivalStayAreas,
   tokyoOsakaFareTablePrep,
   tokyoOsakaSameDayPrep,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
@@ -278,6 +280,13 @@ const topPrep = [
   }),
 ];
 
+/** jtk-20261204-04: Umeda hotels (6.5%), Osaka Amazing Pass (5%), eSIM (20%) as same-day cards. */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...topPrep[0], kind: "飯店" },
+  { ...topPrep[1], kind: "交通券" },
+  { ...topPrep[3], kind: "eSIM" },
+];
+
 const fareTablePrep = [
   withKlookLocale(tokyoOsakaFareTablePrep[0], LOCALE, {
     label: "大阪城、梅田藍天大廈與道頓堀遊船一日遊",
@@ -496,13 +505,8 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
           </div>
         </div>
 
-        <KlookTripPrep
-          headingLevel={3}
-          label="同一天預訂"
-          heading="可與新幹線車票一併預訂的項目"
-          intro="本段行程的抵達站是新大阪。梅田的住宿、市區交通周遊卡、行李配送服務，以及出示 QR Code 電子車票所需的行動數據，在預訂車票時一併安排最方便。"
-          items={topPrep}
-        />
+        {/* jtk-20261204-04: same-day cards under the first Klook button (hotel 6.5%, pass 5%, eSIM 20%). */}
+        <KlookSameDayCards heading="可與新幹線車票一併預訂的項目" cards={sameDayCards} locale={LOCALE} />
 
         <BookingEsimCard />
 

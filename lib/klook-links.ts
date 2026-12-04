@@ -13478,3 +13478,33 @@ export const kyotoToTokyoSameDayCards: KlookSameDayCard[] = [
     why: "For the flight home a day or two later: the case goes from the Tokyo hotel to Narita or Haneda, booked per bag.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Same-day cards for three more 2% landing pages (task-jtk-20261204-04):
+// tokyo-to-osaka-shinkansen, skyliner-vs-nex and tokyo-observation-decks. Same rule as the
+// block above: directly under the page's first Klook button, 6.5% / 5% / 20% bands, existing
+// URLs only, re-confirmed in the www.klook.com search index on 4 Dec 2026 (Umeda Station
+// hotels p50050002, Osaka Amazing Pass 82312, Ueno hotels p50214596, Tokyo Subway Ticket
+// 1552, Tokyo night tour 140853, eSIM 109393). No ad id (spare list empty). No price.
+// ---------------------------------------------------------------------------
+
+/** tokyo-to-osaka-shinkansen: Umeda hotels (6.5%), Osaka Amazing Pass (5%), eSIM (20%) — the existing top list, as cards. */
+export const tokyoOsakaSameDayCards: KlookSameDayCard[] = [
+  { ...tokyoOsakaSameDayPrep[0], kind: "Hotel" },
+  { ...tokyoOsakaSameDayPrep[1], kind: "Pass" },
+  { ...tokyoOsakaSameDayPrep[3], kind: "eSIM" },
+];
+
+/** skyliner-vs-nex: Ueno hotels (6.5%), Tokyo Subway Ticket (5%), eSIM (20%). */
+export const skylinerVsNexSameDayCards: KlookSameDayCard[] = [
+  { ...skylinerVsNexSameDayPrep[1], kind: "Hotel" },
+  { ...skylinerVsNexSameDayPrep[2], kind: "Pass" },
+  { ...skylinerVsNexSameDayPrep[3], kind: "eSIM" },
+];
+
+/** tokyo-observation-decks: Tokyo night tour (6.5%), Tokyo Subway Ticket (5%), eSIM (20%). */
+export const observationDecksSameDayCards: KlookSameDayCard[] = [
+  { ...observationDecksSameDayPrep[0], kind: "Night tour" },
+  { ...observationDecksSameDayPrep[1], kind: "Pass" },
+  { ...observationDecksSameDayPrep[2], kind: "eSIM" },
+];

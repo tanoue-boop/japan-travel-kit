@@ -31,7 +31,9 @@ import {
   tokyoOsakaArrivalStayAreas,
   tokyoOsakaFareTablePrep,
   tokyoOsakaSameDayPrep,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
@@ -279,6 +281,13 @@ const topPrep = [
   }),
 ];
 
+/** jtk-20261204-04: Umeda hotels (6.5%), Osaka Amazing Pass (5%), eSIM (20%) as same-day cards. */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...topPrep[0], kind: "โรงแรม" },
+  { ...topPrep[1], kind: "บัตรโดยสาร" },
+  { ...topPrep[3], kind: "eSIM" },
+];
+
 const fareTablePrep = [
   withKlookLocale(tokyoOsakaFareTablePrep[0], LOCALE, {
     label: "ทัวร์ 1 วัน ปราสาทโอซาก้า อุเมดะสกายบิลดิง และล่องเรือทมโบริ",
@@ -491,13 +500,8 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           </div>
         </div>
 
-        <KlookTripPrep
-          headingLevel={3}
-          label="จองในวันเดียวกัน"
-          heading="สิ่งที่ควรจองพร้อมตั๋วรถไฟ"
-          intro="โนโซมิพาคุณไปถึงสถานีชินโอซาก้า ควรวางแผนเรื่องที่พักย่านอุเมดะ พาสสำหรับเดินทางในเมือง บริการส่งกระเป๋าล่วงหน้า และอินเทอร์เน็ตมือถือสำหรับใช้ตั๋ว QR ไปพร้อมกับการจองตั๋วรถไฟ"
-          items={topPrep}
-        />
+        {/* jtk-20261204-04: same-day cards under the first Klook button (hotel 6.5%, pass 5%, eSIM 20%). */}
+        <KlookSameDayCards heading="สิ่งที่ควรจองพร้อมตั๋วรถไฟ" cards={sameDayCards} locale={LOCALE} />
 
         <BookingEsimCard />
 

@@ -11,8 +11,10 @@ import {
   keiseiSkylinerUrl,
   luggageDeliveryCards,
   naritaExpressRoundTripUrl,
+  skylinerVsNexSameDayCards,
   skylinerVsNexSameDayPrep,
 } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 
@@ -398,6 +400,10 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
           </div>
         </section>
 
+        {/* jtk-20261204-04: same-day cards under the first Klook button — Ueno hotels 6.5%,
+            Tokyo Subway Ticket 5%, eSIM 20%. The longer list under the fare table drops those three. */}
+        <KlookSameDayCards heading="Book the Rest of Your Arrival Day" cards={skylinerVsNexSameDayCards} />
+
         {/* Quick Answer — the judgment, then the first CTA */}
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -562,8 +568,10 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         <KlookTripPrep
           label="Book for the same day"
           heading="What to Book Alongside Your Airport Train"
-          intro="The train gets you to a station; the rest of the arrival day is a bed near it, a way to ride the subway afterwards and data on your phone. These are booked on the same Klook account as the train ticket. No prices are quoted — open each listing for the current figure."
-          items={[...skylinerVsNexSameDayPrep, luggageDeliveryCards.skylinerVsNex]}
+          intro="The train gets you to a station; the rest of the arrival day is a bed near it and a way to send the cases. The Ueno hotels, subway ticket and eSIM are in the cards at the top of the page. These are booked on the same Klook account as the train ticket. No prices are quoted — open each listing for the current figure."
+          items={[...skylinerVsNexSameDayPrep, luggageDeliveryCards.skylinerVsNex].filter(
+            (item) => !skylinerVsNexSameDayCards.some((c) => c.url === item.url)
+          )}
         />
 
         {/* By destination */}

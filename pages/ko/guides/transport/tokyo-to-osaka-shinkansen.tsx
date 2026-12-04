@@ -31,7 +31,9 @@ import {
   tokyoOsakaArrivalStayAreas,
   tokyoOsakaFareTablePrep,
   tokyoOsakaSameDayPrep,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
@@ -281,6 +283,13 @@ const topPrep = [
   }),
 ];
 
+/** jtk-20261204-04: Umeda hotels (6.5%), Osaka Amazing Pass (5%), eSIM (20%) as same-day cards. */
+const sameDayCards: KlookSameDayCard[] = [
+  { ...topPrep[0], kind: "호텔" },
+  { ...topPrep[1], kind: "패스" },
+  { ...topPrep[3], kind: "eSIM" },
+];
+
 const fareTablePrep = [
   withKlookLocale(tokyoOsakaFareTablePrep[0], LOCALE, {
     label: "오사카성, 우메다 스카이 빌딩, 톤보리 리버 크루즈 일일 투어",
@@ -503,13 +512,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
           </div>
         </div>
 
-        <KlookTripPrep
-          headingLevel={3}
-          label="같은 날 예약"
-          heading="신칸센 좌석과 함께 예약해 두면 좋은 것"
-          intro="노조미의 종착역은 신오사카역입니다. 우메다 숙소, 오사카 시내 교통 패스, 캐리어 사전 배송, QR 티켓용 모바일 데이터는 열차를 예매할 때 함께 준비해 두면 편리합니다."
-          items={topPrep}
-        />
+        {/* jtk-20261204-04: same-day cards under the first Klook button (hotel 6.5%, pass 5%, eSIM 20%). */}
+        <KlookSameDayCards heading="신칸센 좌석과 함께 예약해 두면 좋은 것" cards={sameDayCards} locale={LOCALE} />
 
         <BookingEsimCard />
 

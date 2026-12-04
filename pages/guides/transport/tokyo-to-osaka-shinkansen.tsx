@@ -20,9 +20,10 @@ import {
   osakaAmazingPass,
   shinkansenTokyoOsaka,
   tokyoOsakaArrivalPrep,
-  tokyoOsakaSameDayPrep,
+  tokyoOsakaSameDayCards,
   tokyoOsakaArrivalStayAreas,
 } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 
@@ -488,13 +489,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
           </div>
         </div>
 
-        <KlookTripPrep
-          headingLevel={3}
-          label="Book the same day"
-          heading="What to Book the Same Day as Your Seat"
-          intro="The Nozomi ends at Shin-Osaka. A room in Umeda, the city pass, the case sent ahead and data for the QR ticket are the parts of the same day that are easiest to settle while the train is open in the next tab."
-          items={tokyoOsakaSameDayPrep}
-        />
+        {/* jtk-20261204-04: same-day cards under the first Klook button — Umeda hotels 6.5%,
+            Osaka Amazing Pass 5%, eSIM 20%. Same-day luggage delivery stays in the booking section below. */}
+        <KlookSameDayCards heading="What to Book the Same Day as Your Seat" cards={tokyoOsakaSameDayCards} />
 
         <BookingEsimCard />
 
