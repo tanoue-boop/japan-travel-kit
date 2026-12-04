@@ -407,6 +407,16 @@ const SEARCH_TERMS = {
     ko: "JR 동일본 패스",
     th: "JR East Pass",
   },
+  // Added 2026-12-04 (TR01): the Sapporo to Niseko trip as local results write it — 삿포로에서 니세코
+  // (livejapan.com/ko Niseko access guide; Naver/Google "삿포로 니세코 버스"), 札幌到二世谷 (二世谷 as on
+  // the niseko-lift-ticket editions, Klook zh-TW blog, Klook zh-CN "札幌市区往返二世谷滑雪场") and
+  // ซัปโปโรไปนิเซโกะ ("ซัปโปโร ไป นิเซโกะ", "เดินทางจากซัปโปโรไปนิเซโกะ").
+  "/guides/transport/sapporo-to-niseko-transfer": {
+    "zh-tw": "札幌到二世谷",
+    "zh-cn": "札幌到二世谷",
+    ko: "삿포로에서 니세코",
+    th: "ซัปโปโรไปนิเซโกะ",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

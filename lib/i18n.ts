@@ -1000,6 +1000,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม",
     thLabel: "JR East Pass",
   },
+  // Added 2026-12-04 (task jtk-20261204-TR01): Sapporo to Niseko transfer (Klook ad 1608584 had 14
+  // clicks in 7 days, top by page; peak ski season). Titles lead with the trip as local results
+  // write it: 삿포로에서 니세코 가는 법 / 삿포로 니세코 버스 (livejapan.com/ko Niseko access guide),
+  // 札幌到二世谷 (二世谷 as on the niseko-lift-ticket and niseko-ski-tours editions, Klook zh-TW blog
+  // and zh-CN "札幌市区往返二世谷滑雪场") and ซัปโปโรไปนิเซโกะ (Thai niseko-lift-ticket link text).
+  {
+    en: "/guides/transport/sapporo-to-niseko-transfer",
+    zhTw: "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
+    zhTitle: "札幌到二世谷交通 2026-27：巴士、JR 與接駁車比較",
+    zhLabel: "札幌到二世谷交通",
+    zhCn: "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
+    zhCnTitle: "札幌到二世谷交通 2026-27：巴士、JR 与接驳车比较",
+    zhCnLabel: "札幌到二世谷交通",
+    ko: "/ko/guides/transport/sapporo-to-niseko-transfer",
+    koTitle: "삿포로에서 니세코 가는 법 2026-27: 버스, JR, 셔틀 비교",
+    koLabel: "삿포로에서 니세코 가는 법",
+    th: "/th/guides/transport/sapporo-to-niseko-transfer",
+    thTitle: "ซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง",
+    thLabel: "ซัปโปโรไปนิเซโกะ",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

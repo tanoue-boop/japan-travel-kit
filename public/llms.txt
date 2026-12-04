@@ -479,6 +479,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [東京哈利波特影城門票 2026：價格、套票與購票方式](https://www.japan-travel-kit.com/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 - [二世谷纜車票 2026-27：全山通用票與單區票比較](https://www.japan-travel-kit.com/zh-tw/guides/attractions/niseko-lift-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/jr-east-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
+- [札幌到二世谷交通 2026-27：巴士、JR 與接駁車比較](https://www.japan-travel-kit.com/zh-tw/guides/transport/sapporo-to-niseko-transfer): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [日本景點門票攻略（2026）：官方票價、預約方式與一日遊](https://www.japan-travel-kit.com/zh-tw/guides/attractions): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 简体中文 (Simplified Chinese edition)
@@ -530,6 +531,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [东京哈利波特影城门票 2026：价格、套票与购票方式](https://www.japan-travel-kit.com/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 - [二世谷缆车票 2026-27：全山通票与单区票比较](https://www.japan-travel-kit.com/zh-cn/guides/attractions/niseko-lift-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/jr-east-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
+- [札幌到二世谷交通 2026-27：巴士、JR 与接驳车比较](https://www.japan-travel-kit.com/zh-cn/guides/transport/sapporo-to-niseko-transfer): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [日本景点门票攻略（2026）：官方票价、预约方式与一日游](https://www.japan-travel-kit.com/zh-cn/guides/attractions): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions
 
 ## 한국어 (Korean edition)
@@ -578,6 +580,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지](https://www.japan-travel-kit.com/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 - [니세코 리프트권 2026-27: 올 마운틴 패스 비교](https://www.japan-travel-kit.com/ko/guides/attractions/niseko-lift-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위](https://www.japan-travel-kit.com/ko/guides/transport/jr-east-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
+- [삿포로에서 니세코 가는 법 2026-27: 버스, JR, 셔틀 비교](https://www.japan-travel-kit.com/ko/guides/transport/sapporo-to-niseko-transfer): 한국어 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 
 ## ไทย (Thai edition)
 
@@ -625,6 +628,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว](https://www.japan-travel-kit.com/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/warner-bros-studio-tour-tokyo-tickets
 - [บัตรลิฟต์สกีนิเซโกะ 2026-27: ราคา](https://www.japan-travel-kit.com/th/guides/attractions/niseko-lift-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/jr-east-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
+- [ซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง](https://www.japan-travel-kit.com/th/guides/transport/sapporo-to-niseko-transfer): ไทย version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 
 ## Site information
 

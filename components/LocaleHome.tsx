@@ -193,6 +193,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-tw/guides/transport/tokyo-airport-transfer",
           "/zh-tw/guides/transport/new-chitose-airport-to-sapporo",
+          "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
           "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
@@ -276,6 +277,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "從成田與羽田機場進市區的所有交通方式，比價格、時間與方便度，附 2026 年車資。",
       "/zh-tw/guides/transport/new-chitose-airport-to-sapporo":
         "JR 快速 Airport 到札幌 37 分鐘 ¥1,230、末班車 23:21，機場巴士約 70 分鐘 ¥1,500。12 月 11 日起的巴士新路線、計程車冬季加成，以及下雪天怎麼選。",
+      "/zh-tw/guides/transport/sapporo-to-niseko-transfer":
+        "滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":
         "希望號最快 2 小時 21 分。指定席 ¥14,720（smartEX ¥14,520）、自由席 ¥13,870，JR Pass 搭希望號另付 ¥4,960。smartEX、Klook 與車站購票比較，以及 2027 年漲價。",
       "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen":
@@ -400,6 +403,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-cn/guides/transport/tokyo-airport-transfer",
           "/zh-cn/guides/transport/new-chitose-airport-to-sapporo",
+          "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
           "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
@@ -483,6 +487,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "从成田机场和羽田机场前往市区的各种交通方式，比较价格、时间与便利程度，附 2026 年票价。",
       "/zh-cn/guides/transport/new-chitose-airport-to-sapporo":
         "JR 快速 Airport 到札幌 37 分钟 ¥1,230、末班车 23:21，机场巴士约 70 分钟 ¥1,500。12 月 11 日起的巴士新线路、出租车冬季加价，以及下雪天怎么选。",
+      "/zh-cn/guides/transport/sapporo-to-niseko-transfer":
+        "滑雪巴士从札幌站 ¥6,000、3 小时 6 分到 Hirafu 各酒店站，可放滑雪装备；中央巴士高速二世谷号到俱知安 ¥2,320、无需预约。JR 经小樽换乘、新千岁机场直达巴士与包车比较。",
       "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen":
         "希望号最快 2 小时 21 分。指定席 ¥14,720（smartEX ¥14,520）、自由席 ¥13,870，JR Pass 乘希望号另付 ¥4,960。smartEX、Klook 与车站购票比较，以及 2027 年涨价。",
       "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen":
@@ -605,6 +611,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/ko/guides/esim/best-esim-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
+          "/ko/guides/transport/sapporo-to-niseko-transfer",
           "/ko/guides/transport/tokyo-to-osaka-shinkansen",
           "/ko/guides/transport/tokyo-to-nagoya-shinkansen",
           "/ko/guides/transport/kyoto-to-tokyo-shinkansen",
@@ -631,6 +638,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "노조미 최단 1시간 33분, 환승 없음. smartEX 지정석 ¥11,100, JR 패스는 히카리(1시간 41분~) 이용. 나고야에서 지브리 파크, 레고랜드, 시라카와고, 이세 가는 법.",
       "/ko/guides/transport/new-chitose-airport-to-sapporo":
         "JR 쾌속 에어포트로 삿포로까지 37분 ¥1,230, 막차 23:21. 공항버스는 약 70분 ¥1,500이며, 12월 11일부터 바뀌는 버스 노선, 택시 겨울 할증, 눈 오는 날 고르는 법도 정리했습니다.",
+      "/ko/guides/transport/sapporo-to-niseko-transfer":
+        "스키 버스는 삿포로역에서 히라후 호텔 정류장까지 ¥6,000, 3시간 6분이며 스키를 실을 수 있습니다. 주오버스 고속 니세코호는 굿찬까지 ¥2,320이고 예약이 필요 없습니다. 오타루 환승 JR, 신치토세 공항 직행 버스, 전용 차량도 비교했습니다.",
       "/ko/guides/transport/kyoto-to-tokyo-shinkansen":
         "노조미 2시간 12분, 1시간에 8~12편. smartEX 지정석 ¥13,970, 자유석 ¥13,320, JR 패스는 노조미 ¥4,960 추가. 교토역 11, 12번 선과 도쿄, 시나가와, 신요코하마 중 내릴 역.",
       "/ko/guides/transport/tokyo-to-kyoto":
@@ -794,6 +803,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/th/guides/esim/best-esim-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
+          "/th/guides/transport/sapporo-to-niseko-transfer",
           "/th/guides/transport/tokyo-to-osaka-shinkansen",
           "/th/guides/transport/tokyo-to-nagoya-shinkansen",
           "/th/guides/transport/kyoto-to-tokyo-shinkansen",
@@ -820,6 +830,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "โนโซมิเร็วสุด 1 ชม. 33 นาที ไม่ต้องเปลี่ยนขบวน smartEX ที่นั่งจอง ¥11,100 JR Pass ใช้กับฮิคาริได้ (1 ชม. 41 นาทีขึ้นไป) และการเดินทางจากนาโกย่าไป Ghibli Park, LEGOLAND, ชิราคาวาโกะ และอิเสะ",
       "/th/guides/transport/new-chitose-airport-to-sapporo":
         "รถไฟ JR Rapid Airport ถึงซัปโปโร 37 นาที ¥1,230 ขบวนสุดท้าย 23:21 น. รถบัสสนามบินราว 70 นาที ¥1,500 พร้อมเส้นทางรถบัสใหม่ตั้งแต่ 11 ธ.ค. ค่าธรรมเนียมเพิ่มแท็กซี่ฤดูหนาว และควรเลือกแบบไหนวันหิมะตก",
+      "/th/guides/transport/sapporo-to-niseko-transfer":
+        "รถบัสสกีจากสถานีซัปโปโรถึงจุดจอดตามโรงแรมใน Hirafu ¥6,000 ใช้เวลา 3 ชม. 6 นาที ขนอุปกรณ์สกีได้ Kosoku Niseko-go ของ Chuo Bus ไปคุจจัง ¥2,320 ไม่ต้องจอง เทียบรถไฟ JR ที่เปลี่ยนขบวนที่โอตารุ รถบัสตรงจากสนามบินนิวชิโตเสะ และรถส่วนตัว",
       "/th/guides/transport/kyoto-to-tokyo-shinkansen":
         "โนโซมิ 2 ชม. 12 นาที ชั่วโมงละ 8–12 ขบวน smartEX ที่นั่งจอง ¥13,970 ที่นั่งไม่จอง ¥13,320 JR Pass ขึ้นโนโซมิจ่ายเพิ่ม ¥4,960 ชานชาลา 11 และ 12 ที่สถานีเกียวโต และควรลงที่โตเกียว ชินางาวะ หรือชินโยโกฮาม่า",
       "/th/guides/transport/tokyo-to-kyoto":
