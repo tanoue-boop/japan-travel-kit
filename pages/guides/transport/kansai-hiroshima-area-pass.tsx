@@ -633,7 +633,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              ["/guides/attractions/kansai-area-pass", "JR Kansai Area Pass 2026: Price, Coverage & Is It Worth It?"],
+              ["/guides/attractions/kansai-area-pass", "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It"],
               ["/guides/transport/osaka-to-hiroshima-shinkansen", "Osaka to Hiroshima Shinkansen (2026): Time and Price"],
               ["/guides/attractions/hiroshima-miyajima-day-trip", "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?"],
               ["/guides/attractions/hiroshima-2-day-itinerary", "2 Days in Hiroshima: Day-by-Day Itinerary (2026)"],

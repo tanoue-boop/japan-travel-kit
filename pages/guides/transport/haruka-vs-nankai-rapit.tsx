@@ -422,7 +422,7 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
             {s.id === "jr-pass" && (
               <p className={styles.bodyText}>
                 If you will ride JR to Kyoto, Nara or Himeji on the same days, compare the{" "}
-                <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> against single tickets. Inside
+                <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> against single tickets. Inside
                 the city, neither airport train is covered by an{" "}
                 <Link href="/guides/transport/osaka-metro-pass">Osaka Metro pass</Link>, which starts once you are on the
                 subway.
@@ -435,7 +435,7 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
                 station area for a short stay. Splitting a trip between the two cities? Our{" "}
                 <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary">3-day Osaka and Kyoto itinerary</Link>{" "}
                 lays out the days between them. For a Kyoto arrival, the 1-day{" "}
-                JR West <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> is the same ¥2,700 as the
+                <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> is the same ¥2,700 as the
                 HARUKA single to Kyoto and includes the Haruka. From Kyoto Station onward, our{" "}
                 <Link href="/guides/transport/kyoto-transportation">Kyoto transportation guide</Link> has the train or
                 bus to each main sight and the ¥230 bus fare.

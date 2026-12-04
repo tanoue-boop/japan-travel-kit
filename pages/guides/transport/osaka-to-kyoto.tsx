@@ -151,7 +151,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price, Coverage & Is It Worth It?" },
+  { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It" },
   { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
   { href: "/guides/transport/osaka-transportation", title: "Getting Around Osaka (2026): Subway, Trains & IC Cards Explained" },
   { href: "/guides/attractions/kyoto-1-day-itinerary", title: "One Day in Kyoto: 1 Day Itinerary, 3 Routes & Costs" },
@@ -376,7 +376,7 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
             <strong>On JR, yes; on Hankyu and Keihan, no.</strong> The nationwide JAPAN RAIL PASS covers the Special Rapid
             from Osaka Station and the Hikari and Kodama from Shin-Osaka; Kyoto City Tourism notes that the Nozomi needs
             an additional fee with the pass. The{" "}
-            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> (WEST QR, ¥2,700 for one day, ¥4,700
+            <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> (WEST QR, ¥2,700 for one day, ¥4,700
             for two) covers the Special Rapid but &ldquo;cannot be used on the Shinkansen&rdquo;. One Osaka–Kyoto return
             on JR is ¥1,160, so the one-day pass needs the HARUKA from Kansai Airport or a Nara or Himeji leg the same day
             to pay.

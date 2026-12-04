@@ -33,6 +33,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
 
 // Mirrors the English page (/guides/attractions/kansai-area-pass) section by section as of
 // 2026-11-25 (task-jtk-20261125-TR02): same sections, tables, FAQ and Klook CTAs in the same
@@ -44,18 +45,27 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/kansai-area-pass";
-const TITLE = "JR關西地區鐵路周遊券 2026：價格與關西廣域比較";
-const H1 = "JR關西地區鐵路周遊券 2026：價格、HARUKA 與關西廣域周遊券比較";
+const TITLE = "JR關西地區鐵路周遊券 2026：1–4日價格、地圖與是否划算";
+const H1 = TITLE;
 const DESC =
-  "JR關西地區鐵路周遊券 2026：1 日 ¥2,700 至 4 日 ¥6,700。關西機場到京都加奈良，單程票合計 ¥4,140。含 HARUKA，不含新幹線。";
+  "JR關西地區鐵路周遊券 2026：¥2,700（1日）至 ¥6,700（4日）。含 HARUKA 關西機場→京都，不能搭新幹線。";
 
 // R18 (2026-11-27, task jtk-20261127-R18): aligned with the English page — itinerary
 // table at JR West ordinary fares, coverage question H2, KANSAI ONE PASS re-check,
 // same-day cards under the main CTA, Klook pass listing 1107 → 3276.
-const CHECKED_ISO = "2026-11-27";
+//
+// R04 (2026-12-04, task jtk-20261204-R04): re-aligned with the English page. Everything was
+// re-read on 4 December 2026 (WEST QR Kansai Area Pass, its area-map image, HARUKA One-way,
+// Kansai WIDE / Mini / Kansai-Hiroshima pages, the 240515 and 260225 fare PDFs), plus the
+// Surutto KANSAI release of 22 Feb 2024 (KANSAI THRU PASS sales ended with fiscal 2023) and
+// the KANSAI RAILWAY PASS LITE page. Kintetsu keeps 13 Nov; the nationwide JR Pass and OSAKA
+// AMAZING PASS keep 3 Nov. New: area-map table, Thru Pass section, Next step + BookingEsimCard.
+const CHECKED_ISO = "2026-12-04";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const R04_CHECKED = dateLabel("2026-11-13", LOCALE);
 const PREV_CHECKED = dateLabel("2026-11-03", LOCALE);
+const THRU_END_URL = "https://www.surutto.com/newsrelease/release/s240222_2.pdf";
+const KRP_LITE_URL = "https://www.surutto.com/kansai_rwpl/en/krp.html";
 const OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/";
 const HARUKA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/";
 const WIDE_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/pass/kansai_wide/";
@@ -109,6 +119,46 @@ const priceRows = [
   { days: "2 日", qrAdult: "¥4,700", qrChild: "¥2,350", perDay: "¥2,350", oldAdult: "¥4,800" },
   { days: "3 日", qrAdult: "¥5,500", qrChild: "¥2,750", perDay: "¥1,833", oldAdult: "¥5,800" },
   { days: "4 日", qrAdult: QR_4_DAY, qrChild: "¥3,350", perDay: "¥1,675", oldAdult: "¥7,000" },
+];
+
+// R04 (2026-12-04): Kansai Thru Pass status and what replaced it. First row is the verdict.
+const thruRows = [
+  {
+    pass: "結論",
+    status: "沒有。KANSAI THRU PASS（關西周遊卡）已於 2023 會計年度（至 2024 年 3 月）販售結束後停售。要搭 JR 與 HARUKA 請買 JR 關西地區鐵路周遊券；要搭私鐵與大阪地鐵，請買 KANSAI RAILWAY PASS LITE",
+    price: "",
+    covers: "",
+  },
+  {
+    pass: "KANSAI THRU PASS（Surutto KANSAI）",
+    status: "2023 會計年度販售結束後停售",
+    price: "已停售",
+    covers: "私鐵、地鐵與巴士（不含 JR）",
+  },
+  {
+    pass: "KANSAI RAILWAY PASS LITE（Surutto KANSAI）",
+    status: "2026 年 10 月 1 日至 2027 年 3 月 31 日販售，僅限線上購買",
+    price: "¥5,200（2 日）・¥6,500（3 日），成人",
+    covers: "大阪地鐵與私鐵（阪急、阪神、京阪、近鐵、南海等）；不含 JR、京都市營地下鐵、京阪大津線、嵐電與巴士",
+  },
+  {
+    pass: "JR 關西地區鐵路周遊券（WEST QR）",
+    status: "販售中（紙本版已於 2026 年 9 月 30 日停售）",
+    price: "¥2,700（1 日）至 ¥6,700（4 日），成人",
+    covers: "JR 西日本列車與關西機場出發的 HARUKA；不含地鐵與私鐵",
+  },
+];
+
+// R04: the pass's area as drawn on JR West's own map image. First row is the verdict.
+const areaRows = [
+  { edge: "結論", stations: "關西機場、大阪、京都、奈良、神戶、姬路與和歌山都在範圍內；岡山、城崎溫泉與天橋立則不在範圍內", sights: "" },
+  { edge: "HARUKA 路線（關西機場特快）", stations: "關西機場 – 天王寺 – 新大阪 – 京都", sights: "從機場前往大阪，或直達京都" },
+  { edge: "西側（JR 神戶線）", stations: "大阪 – 三之宮 – 兵庫 – 姬路；寶塚支線", sights: "神戶、姬路城" },
+  { edge: "京都西北（嵯峨野線）", stations: "京都 – 嵯峨嵐山 – 龜岡", sights: "嵐山竹林、保津川遊船" },
+  { edge: "東側（JR 琵琶湖線）", stations: "京都 – 長濱", sights: "琵琶湖沿岸" },
+  { edge: "京都以南（JR 奈良線）", stations: "京都 – 稻荷 – 宇治 – 木津 – 奈良", sights: "伏見稻荷、宇治、奈良公園" },
+  { edge: "大阪環狀線與支線", stations: "大阪環狀線、西九條 – 環球城 – 櫻島、天王寺 – JR 難波 – 奈良（大和路線）", sights: "日本環球影城、大阪城" },
+  { edge: "南側（阪和線）", stations: "天王寺 – 日根野 – 和歌山；關西機場支線", sights: "和歌山" },
 ];
 
 const breakEvenRows = [
@@ -187,20 +237,20 @@ const faqItems: FaqItem[] = [
     a: `成人連續 1 天 ${QR_1_DAY}、2 天 ¥4,700、3 天 ¥5,500、4 天 ${QR_4_DAY}；6 至 11 歲兒童半價（¥1,350／¥2,350／¥2,750／¥3,350）。這是目前販售中的 JR 西日本 WEST QR 關西地區鐵路周遊券的價格。舊版紙本周遊券（¥2,800／¥4,800／¥5,800／¥7,000）已於 2026 年 9 月 30 日停售。${CHECKED}於 westjr.co.jp 確認。`,
   },
   {
-    q: "關西地區鐵路周遊券和關西廣域鐵路周遊券，哪一張比較好？",
+    q: "2026 年還買得到關西周遊卡（Kansai Thru Pass）嗎？",
+    a: `買不到。Surutto KANSAI 於 2024 年 2 月 22 日公告，KANSAI THRU PASS 已於 2023 會計年度販售結束後停售。目前販售的私鐵周遊券是 KANSAI RAILWAY PASS LITE：成人 2 日 ¥5,200、3 日 ¥6,500，僅限線上購買，販售期間為 2026 年 10 月 1 日至 2027 年 3 月 31 日。它可搭大阪地鐵與私鐵，但不含 JR，所以也不能搭 HARUKA；要搭 JR 與 HARUKA，請買 JR 關西地區鐵路周遊券（${QR_1_DAY}–${QR_4_DAY}）。${CHECKED}於 surutto.com 確認。`,
+  },
+  {
+    q: "關西地區鐵路周遊券 vs 關西廣域鐵路周遊券（WIDE）：該買哪一張？",
     a: `對大多數首次前往關西的旅客而言，關西地區鐵路周遊券就足夠；只有要去比姬路更遠的地方，才需要關西廣域鐵路周遊券。關西地區鐵路周遊券 1 至 4 天 ${QR_1_DAY}–${QR_4_DAY}，不能搭新幹線。關西廣域鐵路周遊券連續 5 天 ¥12,000，另外包含新大阪與岡山之間的山陽新幹線指定席，以及城崎溫泉、天橋立、鳥取、白濱與高松。如果行程僅限於京都、大阪、奈良、神戶與姬路，4 日券（${QR_4_DAY}）便宜 ¥5,300。兩者皆於${CHECKED}在 westjr.co.jp 確認。`,
   },
   {
-    q: "KANSAI ONE PASS 停售了嗎？",
-    a: `是。KANSAI ONE PASS 是可儲值的 IC 卡，不是鐵路周遊券。依 JR 西日本等 10 家業者 2024 年 12 月 23 日的聯合公告，各公司自 2025 年 11 月 1 日起庫存售完即停售，並預定於 2026 會計年度結束前（2027 年 3 月）全面停售。已購買的卡片仍可作為 IC 卡使用，商店與景點優惠則於 2026 會計年度結束時終止。公告沒有指定替代的卡片。${CHECKED}確認。`,
+    q: "關西地區鐵路周遊券 vs KANSAI ONE PASS：ONE PASS 停售了嗎？",
+    a: `是，而且兩者本來就不是同一類商品。KANSAI ONE PASS 是可儲值的 IC 卡，不是鐵路周遊券。依 JR 西日本等 10 家業者 2024 年 12 月 23 日的聯合公告，各公司自 2025 年 11 月 1 日起庫存售完即停售，並預定於 2026 會計年度結束前（2027 年 3 月）全面停售。已購買的卡片仍可作為 IC 卡使用，商店與景點優惠則於 2026 會計年度結束時終止。公告沒有指定替代的卡片。${CHECKED}確認。`,
   },
   {
     q: "去京都和大阪，買關西地區鐵路周遊券划算嗎？",
     a: `從關西機場入境、在城市之間搭 JR 移動的話划算；只有一趟大阪–京都來回的話不划算。依 JR 西日本的車資，關西機場到京都的 HARUKA 單程票（¥2,700）加上京都–奈良來回（¥1,440）共 ¥4,140，1 日券只要 ¥2,700；關西機場 → 京都 → 奈良 → 大阪 → 關西機場的 3 天行程，單程票合計 ¥6,620，3 日券為 ¥5,500。大阪–京都來回只要 ¥1,160（單程 ¥580），若只搭這一趟來回，購買 ¥2,700 的 1 日券並不划算。大阪地鐵、京都市營地下鐵、市區公車，以及近鐵、阪急、京阪、南海都不能搭。車資來自 westjr.co.jp，${CHECKED}確認。`,
-  },
-  {
-    q: "關西地區鐵路周遊券可以搭新幹線、HARUKA 和地鐵嗎？",
-    a: `可以搭 HARUKA，但不能搭新幹線與地鐵。JR 西日本說明 WEST QR 關西地區鐵路周遊券可不限次數搭乘 HARUKA 自由席，另含 2 次指定席，且「即使支付追加費用，也不能搭乘新幹線」。大阪地鐵、京都市營地下鐵、市區公車與私鐵都不是 JR 西日本，也不能搭。如果需要可搭新幹線的關西周遊券，關西廣域鐵路周遊券（¥12,000，5 天）包含山陽新幹線新大阪 ⇔ 岡山指定席，關西＆廣島地區鐵路周遊券（¥17,000，5 天）則是新大阪 ⇔ 廣島。${CHECKED}確認（關西＆廣島為${R04_CHECKED}）。`,
   },
 ];
 
@@ -342,9 +392,9 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
-          <p className={styles.heroSubtitle}>1 日券與 3 日券的價格、從關西機場搭乘 HARUKA 的適用範圍，以及何時改用關西廣域鐵路周遊券或 ICOCA 比較划算。</p>
+          <p className={styles.heroSubtitle}>1 至 4 日券的價格、適用範圍地圖、從關西機場搭乘 HARUKA 的適用範圍，以及關西周遊卡（Kansai Thru Pass）、關西廣域鐵路周遊券或 KANSAI ONE PASS 哪一張比較划算。</p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "JR 西日本官方票價", "與關西廣域周遊券比較"].map((t) => (
+            {[`${updatedLabel}更新`, "JR 西日本官方票價", "依行程試算是否划算"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -358,7 +408,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            依 JR 西日本官方 WEST QR 頁面（{CHECKED}確認），<strong>JR 西日本關西地區鐵路周遊券</strong>成人 <strong>1 日 {QR_1_DAY}、2 日 ¥4,700、3 日 ¥5,500、4 日 {QR_4_DAY}</strong>（6 至 11 歲兒童半價）；只透過海外旅行社販售，因此沒有另外的日本國內價格。1 日券與關西機場到京都的 HARUKA 單程票同為 {QR_1_DAY}，當天若再往返京都與奈良（單程 ¥720），周遊券就比單程票便宜 ¥1,440。可搭乘 <strong>京都、大阪、奈良、神戶與關西機場</strong>之間的 JR 西日本列車，包含機場特快 <strong>HARUKA</strong> 自由席不限次數，但不適用於新幹線，以及近鐵、阪急、京阪與南海電鐵。只有行程超出姬路、前往岡山、城崎溫泉或天橋立時，才選 <strong>關西廣域鐵路周遊券</strong>（5 天 ¥12,000）；如果只在一座城市裡搭地鐵，兩張都不用買，改用 <strong>ICOCA</strong> 卡即可。
+            依 JR 西日本官方 WEST QR 頁面（{CHECKED}確認），<strong>JR 關西地區鐵路周遊券</strong>成人 <strong>1 日 {QR_1_DAY}、2 日 ¥4,700、3 日 ¥5,500、4 日 {QR_4_DAY}</strong>（6 至 11 歲兒童半價）。關西地區鐵路周遊券包含 <strong>關西機場到京都的 HARUKA</strong>（自由席不限次數，另含 2 次指定席），而光是到京都的 HARUKA 單程票 ¥2,700 就與 1 日券同價；但關西地區鐵路周遊券 <strong>不能搭新幹線</strong>，也不能搭地鐵與近鐵、阪急、京阪、南海。3 天內走關西機場 → 京都 → 奈良 → 大阪 → 關西機場的行程，JR 單程票合計 ¥6,620，3 日券只要 ¥5,500。關西周遊卡（Kansai Thru Pass）已停售，而 <strong>關西廣域鐵路周遊券</strong>（¥12,000，5 天）只有行程超出姬路時才划算。
           </p>
         </section>
 
@@ -401,6 +451,36 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
 
         {/* R18: the 6.5% tour and hotel and the 20% eSIM, directly under the main pass CTA. */}
         <KlookSameDayCards heading="搭配關西地區鐵路周遊券的預訂推薦" cards={sameDayCards} locale={LOCALE} />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>票價</span>
+          <h2 className={styles.sectionTitle}>JR 關西地區鐵路周遊券要多少錢？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            成人連續 1 天 {QR_1_DAY}、2 天 ¥4,700、3 天 ¥5,500、4 天 {QR_4_DAY}，6 至 11 歲兒童享半價。JR 西日本只公布一份 WEST QR 周遊券價目表，沒有依販售通路另訂價格。
+          </p>
+          <Table
+            head={["天數", "成人（WEST QR）", "兒童 6–11 歲", "成人每日平均", "舊版紙本周遊券（成人）"]}
+            lead={{ label: "結論", text: `1 日券（${QR_1_DAY}）與 HARUKA 單程到京都同價；4 日券（${QR_4_DAY}）每天 ¥1,675，最便宜` }}
+            rows={priceRows.map((r) => [r.days, r.qrAdult, r.qrChild, r.perDay, r.oldAdult])}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>。舊版一欄（JR 西日本：「2026 年 9 月 30 日停售」）僅供辨識已不適用的舊價格。每日平均以成人票價除以天數計算。周遊券以日本時間計算，從開始日 04:00 到最後一天 24:00，須為連續日期。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
+            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看關西地區鐵路周遊券 →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
+            購買前，請在商品頁面確認票價表未列出的兩項資訊：兌換券的可兌換期間是否與您的航班日期相符，以及販售平台的退款規定。按下「Use ticket（使用車票）」之後，JR 西日本不予退款。
+          </p>
+          <KlookTripPrep
+            label="同一趟旅程一起預訂"
+            heading="買了關西地區鐵路周遊券，還要預訂什麼？"
+            intro="周遊券用於城市之間的移動；其他就是住在周遊券適用的 JR 路線沿線、去奈良或姬路的導覽一日遊，以及顯示 QR 碼需要的行動數據。這裡不列價格，請打開各商品頁查看目前價格。"
+            items={tripPrepItems}
+          />
+        </section>
 
         {/* R18: itinerary-by-itinerary break-even at JR West's ordinary fares. */}
         <section className={styles.comparisonSection}>
@@ -446,39 +526,26 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* R04 (2026-12-04): the area map, as a table of the lines on JR West's own map image. */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>票價</span>
-          <h2 className={styles.sectionTitle}>JR 關西地區鐵路周遊券要多少錢？</h2>
+          <span className={styles.sectionLabel}>適用範圍地圖</span>
+          <h2 className={styles.sectionTitle}>JR 關西地區鐵路周遊券可以去哪裡？（地圖）</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            成人連續 1 天 {QR_1_DAY}、2 天 ¥4,700、3 天 ¥5,500、4 天 {QR_4_DAY}，6 至 11 歲兒童享半價。JR 西日本只公布一份 WEST QR 周遊券價目表，沒有依販售通路另訂價格。
+            關西機場、大阪、京都、奈良、神戶、姬路與和歌山都在適用範圍內，嵐山、伏見稻荷、宇治，以及前往日本環球影城的環球城站也在範圍內。JR 西日本的地圖西至姬路、北至龜岡與長濱、南至和歌山；岡山、城崎溫泉與天橋立都在範圍外。
           </p>
           <Table
-            head={["天數", "成人（WEST QR）", "兒童 6–11 歲", "成人每日平均", "舊版紙本周遊券（成人）"]}
-            lead={{ label: "結論", text: `1 日券（${QR_1_DAY}）與 HARUKA 單程到京都同價；4 日券（${QR_4_DAY}）每天 ¥1,675，最便宜` }}
-            rows={priceRows.map((r) => [r.days, r.qrAdult, r.qrChild, r.perDay, r.oldAdult])}
+            head={["方向／路線", "JR 西日本地圖上的車站", "可前往的景點"]}
+            lead={{ label: areaRows[0].edge, text: areaRows[0].stations }}
+            rows={areaRows.slice(1).map((r) => [r.edge, r.stations, r.sights])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>。舊版一欄（JR 西日本：「2026 年 9 月 30 日停售」）僅供辨識已不適用的舊價格。每日平均以成人票價除以天數計算。周遊券以日本時間計算，從開始日 04:00 到最後一天 24:00，須為連續日期。
+            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>（頁面上方的適用範圍地圖）。表中車站為 JR 西日本在該簡化地圖上標示的車站；較小的車站，請對照官方地圖確認所在路線。
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
-            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              在 Klook 查看關西地區鐵路周遊券 →
-            </KlookLink>
-          </div>
-          <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
-            購買前，請在商品頁面確認票價表未列出的兩項資訊：兌換券的可兌換期間是否與您的航班日期相符，以及販售平台的退款規定。按下「Use ticket（使用車票）」之後，JR 西日本不予退款。
-          </p>
-          <KlookTripPrep
-            label="同一趟旅程一起預訂"
-            heading="買了關西地區鐵路周遊券，還要預訂什麼？"
-            intro="周遊券用於城市之間的移動；其他就是住在周遊券適用的 JR 路線沿線、去奈良或姬路的導覽一日遊，以及顯示 QR 碼需要的行動數據。這裡不列價格，請打開各商品頁查看目前價格。"
-            items={tripPrepItems}
-          />
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>地區、廣域與 ICOCA</span>
-          <h2 className={styles.sectionTitle}>關西地區鐵路周遊券和關西廣域鐵路周遊券，哪一張比較好？</h2>
+          <h2 className={styles.sectionTitle}>關西地區鐵路周遊券 vs 關西廣域鐵路周遊券（WIDE）：該買哪一張？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             如果行程只在京都、大阪、奈良、神戶與姬路之間，選關西地區鐵路周遊券：4 日券（{QR_4_DAY}）比 5 天的關西廣域鐵路周遊券（¥12,000）便宜 ¥5,300。行程中至少有一天前往較遠地區，廣域周遊券才划算，例如搭山陽新幹線到岡山，或搭乘特急列車指定席前往城崎溫泉、天橋立、白濱。ICOCA 並非周遊券，而是按次扣款的儲值交通卡，適合只待在一座城市的行程。
           </p>
@@ -536,6 +603,28 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
           </div>
         </section>
 
+        {/* R04 (2026-12-04): Kansai Thru Pass status, read off Surutto KANSAI. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>關西周遊卡（Kansai Thru Pass）</span>
+          <h2 className={styles.sectionTitle}>2026 年還買得到關西周遊卡（Kansai Thru Pass）嗎？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            買不到。Surutto KANSAI 於 2024 年 2 月 22 日公告，KANSAI THRU PASS 已於 2023 會計年度販售結束後停售；目前販售的私鐵周遊券是 KANSAI RAILWAY PASS LITE，成人 2 日 ¥5,200、3 日 ¥6,500（僅限線上購買，販售期間為 2026 年 10 月 1 日至 2027 年 3 月 31 日）。這兩張都不含 JR，所以要從關西機場搭 HARUKA，該買的是 JR 關西地區鐵路周遊券，而且 JR 關西地區鐵路周遊券仍在販售中：停售的只有紙本版（2026 年 9 月 30 日）。
+          </p>
+          <Table
+            head={["周遊券", "販售狀況", "價格（成人）", "適用範圍"]}
+            lead={{ label: thruRows[0].pass, text: thruRows[0].status }}
+            rows={thruRows.slice(1).map((r) => [r.pass, r.status, r.price, r.covers])}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            最後確認：{CHECKED_ISO}。官方來源：<a href={THRU_END_URL} target="_blank" rel="noopener noreferrer">Surutto KANSAI 新聞稿，2024 年 2 月 22 日（KANSAI THRU PASS 停售）</a>、<a href={KRP_LITE_URL} target="_blank" rel="noopener noreferrer">Surutto KANSAI，KANSAI RAILWAY PASS LITE</a>、<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>。LITE 周遊券須連續日期使用，且須在 2027 年 3 月 31 日前開始使用。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看 JR 關西地區鐵路周遊券 →
+            </KlookLink>
+          </div>
+        </section>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>除了關西地區鐵路周遊券，還有哪些關西周遊券可以選擇？</h2>
@@ -548,7 +637,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             rows={cmpRest.map((r) => [r.option, r.price, r.covers, r.pick])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            最後確認：JR 西日本關西地區、HARUKA 單程票、關西迷你與關西廣域鐵路周遊券頁面（westjr.co.jp），以及 KANSAI ONE PASS 公告為 {CHECKED_ISO}；關西＆廣島頁面與近鐵（kintetsu.co.jp/foreign/english/ticket/）為{R04_CHECKED}；全國版 JR Pass（japanrailpass.net）與大阪周遊卡官網為{PREV_CHECKED}。如果奈良是主要的一日遊，<Link href="/guides/transport/kintetsu-rail-pass" style={linkStyle}>近鐵周遊券攻略（英文）</Link>比較近鐵周遊券在哪些情況下比單程票划算；在大阪市區玩一天，<Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>大阪周遊卡攻略（英文）</Link>介紹關西地區鐵路周遊券無法取代的城市周遊卡。去城崎溫泉的話，關西地區鐵路周遊券不能搭特急 KONOTORI（東方白鸛號），廣域周遊券則含其指定席；<Link href="/guides/attractions/kinosaki-onsen-day-trip" style={linkStyle}>城崎溫泉一日遊攻略（英文）</Link>整理了從大阪出發的 KONOTORI 時刻。HARUKA 單程票是給以「短期停留」（短期滯在）身分入境的外國護照持有人的優惠單程票；上表票價適用於 2026 年 11 月 1 日 JR 西日本調漲後售出的車票，京都單程現在與 1 日券同價。想了解全國版周遊券是否划算，請參考 <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass 攻略（英文）</Link>；從東京出發、經金澤前往關西的環狀行程，7 天的 <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券（英文）</Link>可搭北陸新幹線，也可搭 Thunderbird 與 HARUKA；一般關西地區周遊券到不了的廣島，<Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={linkStyle}>大阪到廣島新幹線攻略（英文）</Link>比較了 JR 西日本關西＆廣島地區鐵路周遊券與單程票。ICOCA &amp; HARUKA 未列入：查詢當日，JR 西日本官方英文頁面並未標示價格。
+            最後確認：JR 西日本關西地區、HARUKA 單程票、關西迷你、關西廣域與關西＆廣島地區鐵路周遊券頁面（westjr.co.jp），以及 KANSAI ONE PASS 公告為 {CHECKED_ISO}；近鐵（kintetsu.co.jp/foreign/english/ticket/）為{R04_CHECKED}；全國版 JR Pass（japanrailpass.net）與大阪周遊卡官網為{PREV_CHECKED}。如果奈良是主要的一日遊，<Link href="/guides/transport/kintetsu-rail-pass" style={linkStyle}>近鐵周遊券攻略（英文）</Link>比較近鐵周遊券在哪些情況下比單程票划算；在大阪市區玩一天，<Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>大阪周遊卡攻略（英文）</Link>介紹關西地區鐵路周遊券無法取代的城市周遊卡。去城崎溫泉的話，關西地區鐵路周遊券不能搭特急 KONOTORI（東方白鸛號），廣域周遊券則含其指定席；<Link href="/guides/attractions/kinosaki-onsen-day-trip" style={linkStyle}>城崎溫泉一日遊攻略（英文）</Link>整理了從大阪出發的 KONOTORI 時刻。HARUKA 單程票是給以「短期停留」（短期滯在）身分入境的外國護照持有人的優惠單程票；上表票價適用於 2026 年 11 月 1 日 JR 西日本調漲後售出的車票，京都單程現在與 1 日券同價。想了解全國版周遊券是否划算，請參考 <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass 攻略（英文）</Link>；從東京出發、經金澤前往關西的環狀行程，7 天的 <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券（英文）</Link>可搭北陸新幹線，也可搭 Thunderbird 與 HARUKA；一般關西地區周遊券到不了的廣島，<Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={linkStyle}>大阪到廣島新幹線攻略（英文）</Link>比較了 JR 西日本關西＆廣島地區鐵路周遊券與單程票。ICOCA &amp; HARUKA 未列入：查詢當日，JR 西日本官方英文頁面並未標示價格。
           </p>
         </section>
 
@@ -611,9 +700,9 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>KANSAI ONE PASS 與鐵路周遊券的差異</span>
-          <h2 className={styles.sectionTitle}>KANSAI ONE PASS 停售了嗎？</h2>
+          <h2 className={styles.sectionTitle}>關西地區鐵路周遊券 vs KANSAI ONE PASS：ONE PASS 停售了嗎？</h2>
           <p className={styles.bodyText}>
-            是，正在逐步停售，而且 KANSAI ONE PASS 本來就不是 JR 鐵路周遊券。KANSAI ONE PASS 是給旅客用的可儲值交通 IC 卡。在 2024 年 12 月 23 日的聯合公告中，JR 西日本、阪急、近鐵、京阪、南海、阪神、大阪地鐵、大阪市巴士，以及京都市與神戶市交通局表示，各公司自 2025 年 11 月 1 日起庫存售完即停止販售，並於 2026 會計年度結束前（2027 年 3 月）全面停售。
+            是，正在逐步停售，而且 KANSAI ONE PASS 本來就不是像關西地區鐵路周遊券那樣的 JR 鐵路周遊券。KANSAI ONE PASS 是給旅客用的可儲值交通 IC 卡。在 2024 年 12 月 23 日的聯合公告中，JR 西日本、阪急、近鐵、京阪、南海、阪神、大阪地鐵、大阪市巴士，以及京都市與神戶市交通局表示，各公司自 2025 年 11 月 1 日起庫存售完即停止販售，並於 2026 會計年度結束前（2027 年 3 月）全面停售。
           </p>
           <p className={styles.bodyText}>
             同一份公告說明，已購買的卡片仍可作為儲值 IC 卡繼續使用，商店與景點優惠則於 2026 會計年度結束時終止。公告沒有指定替代的卡片，停售的理由是「KANSAI MaaS」電子票券等服務已普及。這張卡從來不能取代關西地區鐵路周遊券：IC 卡按次扣款，周遊券則已涵蓋這些車資。要按次扣款的話，ICOCA 也能做到一樣的事。
@@ -644,6 +733,17 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
         </section>
+
+        {/* R04 (2026-12-04): Next step after where-to-buy — the WEST QR pass needs a phone online
+            at every gate, so data is the next booking. */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>下一步</span>
+          <h2 className={styles.sectionTitle}>買了關西地區鐵路周遊券之後，下一步該預訂什麼？</h2>
+          <p className={styles.bodyText}>
+            抵達前先準備好行動數據：JR 西日本說明，使用 WEST-QR 車票需要可上網的智慧型手機，在關西機場要按下「Use ticket（使用車票）」，並在驗票閘門出示 QR 碼。
+          </p>
+        </section>
+        <BookingEsimCard lead="WEST QR 周遊券在每個 JR 驗票閘門都要用手機出示，請在搭機前準備好行動數據。" />
 
         <EsimCtaBottom />
 

@@ -216,7 +216,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
               <>
                 Last checked: 2026-12-03. Sources: {ext(KANSAI_AREA, "JR West WEST QR Kansai Area Pass")},{" "}
                 {ext(OFFICIAL, "JR West Kansai WIDE Area Pass")} and the JR-WEST RAIL PASS pages for the other two. Full
-                guides: <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>Kansai Area Pass</Link>,{" "}
+                guides: <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link>,{" "}
                 <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>,{" "}
                 <Link href="/guides/transport/kansai-sanin-area-pass" style={linkStyle}>Kansai-San&apos;in Area Pass</Link>.
               </>
@@ -272,7 +272,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           and{" "}
           <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>Himeji Castle day trip</Link>. For the
           shorter pass, read our{" "}
-          <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>Kansai Area Pass guide</Link>, and the{" "}
+          <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link> guide, and the{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>Kansai 5 day itinerary</Link>{" "}
           for a five-day plan the pass can carry. All of JR West in one pass is the{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>. Going on

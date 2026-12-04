@@ -644,7 +644,7 @@ export default function KinosakiOnsenDayTripPage({ updated }: { updated: PageUpd
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/arima-onsen-day-trip", title: "Arima Onsen Day Trip (2026): From Osaka or Kobe" },
-              { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price, Coverage & Is It Worth It?" },
+              { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It" },
               { href: "/guides/attractions/himeji-castle-day-trip", title: "Himeji Castle Day Trip (2026)" },
               { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate Day Trip (2026): Ine Boathouses, Tours and Trains" },
               { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },

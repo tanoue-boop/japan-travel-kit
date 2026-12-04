@@ -263,7 +263,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },
-  { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price, Coverage & Is It Worth It?" },
+  { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It" },
   { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip from Kyoto or Osaka" },
   { href: "/guides/attractions/himeji-castle-day-trip", title: "Himeji Castle Day Trip from Osaka" },
   { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "Kobe Day Trip from Osaka" },
@@ -536,7 +536,7 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
           />
           <p className={styles.bodyText} style={note}>
             Last checked: pass prices {PASS_CHECKED} on {ext(PASS_OFFICIAL_URL, "westjr.co.jp (WEST QR Kansai Area Pass)")},
-            the same figures as our <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass guide</Link>;
+            the same figures as our <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> guide;
             HARUKA One-way Ticket {CHECKED} on {ext(HARUKA_OFFICIAL_URL, "westjr.co.jp")}; JR ordinary fares{" "}
             {CHECKED} from {ext(JR_FARE_PDF, "JR West's Keihanshin fare table")} (in force since 1 April 2025);
             the Osaka Amazing Pass on {ext(AMAZING_URL, "osaka-amazing-pass.com")}. ICOCA charges the same fares

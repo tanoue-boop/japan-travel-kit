@@ -1127,7 +1127,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kansai-area-pass",
     badge: "Pass",
-    title: "JR Kansai Area Pass 2026: Price, Coverage & Is It Worth It?",
+    title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It",
     desc: "¥2,700 for 1 day to ¥6,700 for 4 (WEST QR). Unlimited HARUKA non-reserved plus two reserved seats, no shinkansen or Kintetsu, and a break-even table on JR West's HARUKA single fares.",
     group: "passes",
     city: "osaka",

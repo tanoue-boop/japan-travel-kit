@@ -627,7 +627,7 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             site, read {R04_CHECKED}; the ¥520 Kintetsu limited express charge and the ¥2,700 HARUKA One-way
             Ticket are as read on 27 Nov 2026 for our{" "}
             <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> and{" "}
-            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> guides, which work through
+            <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> guides, which work through
             the multi-day cases.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
