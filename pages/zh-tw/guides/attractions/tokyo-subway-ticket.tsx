@@ -77,27 +77,27 @@ const priceRows = [
 ];
 
 const perDayRows = [
-  { rides: "2 次", short: "¥356", mid: "¥418", long: "¥504", verdict: "每次單獨付費" },
-  { rides: "3 次", short: "¥534", mid: "¥627", long: "¥756", verdict: "只有 12 公里以上的區間，72 小時券較便宜（¥756 對 ¥667）" },
+  { rides: "2 次", short: "¥356", mid: "¥418", long: "¥504", verdict: "按次付費" },
+  { rides: "3 次", short: "¥534", mid: "¥627", long: "¥756", verdict: "只有搭乘 12 公里以上的路段時，72 小時券才較便宜（¥756 對 ¥667）" },
   { rides: "4 次", short: "¥712", mid: "¥836", long: "¥1,008", verdict: "72 小時券較便宜；24 小時券只有 12 公里以上的區間才划算" },
   { rides: "5 次", short: "¥890", mid: "¥1,045", long: "¥1,260", verdict: "72 小時券較便宜；24 小時券從 7–11 公里區間起划算" },
   { rides: "6 次", short: "¥1,068", mid: "¥1,254", long: "¥1,512", verdict: "三種票券都較便宜" },
 ];
 
 const tripLengthRows = [
-  { days: "2 天", pass: "48 小時券（¥1,500）", why: "搭地鐵的兩天都在同一個 48 小時內", href: "/guides/attractions/tokyo-2-day-itinerary", label: "東京 2 天行程（英文）" },
-  { days: "3 天", pass: "72 小時券（¥2,000）", why: "每日約 ¥667，市區觀光 3 天的基本選擇", href: "/guides/attractions/tokyo-3-day-itinerary", label: "東京 3 天行程（英文）" },
+  { days: "2 天", pass: "48 小時券（¥1,500）", why: "兩天的地鐵行程都在同一個 48 小時有效期間內", href: "/guides/attractions/tokyo-2-day-itinerary", label: "東京 2 天行程（英文）" },
+  { days: "3 天", pass: "72 小時券（¥2,000）", why: "平均每天約 ¥667，市區觀光 3 天的首選", href: "/guides/attractions/tokyo-3-day-itinerary", label: "東京 3 天行程（英文）" },
   { days: "4 天", pass: "72 小時券（¥2,000）", why: "第 1 天開始使用，可用到第 4 天的同一時間", href: "/guides/attractions/tokyo-4-day-itinerary", label: "東京 4 天行程（英文）" },
   { days: "5 天", pass: "72 小時券 + IC 卡", why: "市區觀光的 3 天用周遊卡，近郊一日遊的日子用 IC 卡", href: "/guides/attractions/tokyo-5-day-itinerary", label: "東京 5 天行程（英文）" },
-  { days: "7 天", pass: "地鐵搭得多的日子用 24 小時券 + IC 卡", why: "一日遊夾在市區觀光的日子之間，而 72 小時券在這段期間仍持續計時", href: "/guides/attractions/tokyo-7-day-itinerary", label: "東京 7 天行程（英文）" },
+  { days: "7 天", pass: "地鐵搭得多的日子用 24 小時券 + IC 卡", why: "一日遊夾在市區觀光的日子之間，而 72 小時券的有效期間在這段期間仍持續計算", href: "/guides/attractions/tokyo-7-day-itinerary", label: "東京 7 天行程（英文）" },
 ];
 
 const salesRows = [
   { where: "成田機場", detail: "第 1 航廈 1 樓入境大廳；第 2 航廈 1 樓入境大廳（A、B 區）" },
   { where: "羽田機場", detail: "第 3 航廈 2 樓：京急旅遊服務中心、東京觀光服務中心羽田機場" },
-  { where: "東京地下鐵車站", detail: "上野、銀座、新宿、東京、表參道、池袋、飯田橋、高田馬場、大手町等站的定期票售票處與旅遊服務中心" },
+  { where: "東京地下鐵車站", detail: "上野、銀座、新宿、東京、表參道、池袋、飯田橋、高田馬場、大手町等站的定期券售票處與旅遊服務中心" },
   { where: "Bic Camera／Sofmap", detail: "Bic Camera 12 家門市（池袋、有樂町、新宿、澀谷、AKIBA、晴空塔城等）與秋葉原的 3 家 Sofmap" },
-  { where: "飯店與旅遊服務中心", detail: "東京飯店清單，以及新宿、澀谷、淺草、銀座、池袋的旅遊服務中心" },
+  { where: "飯店與旅遊服務中心", detail: "東京地下鐵清單所列的東京飯店，以及新宿、澀谷、淺草、銀座、池袋的旅遊服務中心" },
   { where: "線上", detail: "東京地下鐵官方頁面（一般車票或 QR Code 版），或 Klook" },
 ];
 
@@ -108,12 +108,12 @@ const compareRows = [
     lines: "東京地下鐵 9 條路線 + 都營地下鐵 4 條路線全線",
     validity: "首次使用起 24、48 或 72 小時",
     who: "外國旅客；居住在東京及鄰近 7 縣以外地區的日本居民",
-    where: "成田／羽田售票櫃檯、東京地下鐵車站、Bic Camera；線上（官方或 Klook）",
+    where: "成田機場／羽田機場售票櫃檯、東京地下鐵車站、Bic Camera；線上（官方或 Klook）",
   },
   {
     name: "東京地下鐵 24 小時車票",
     price: "¥700（兒童 ¥350）",
-    lines: "僅限東京地下鐵，不含大江戶線、淺草線、三田線、新宿線",
+    lines: "僅限東京地下鐵，不含都營地下鐵的大江戶線、淺草線、三田線、新宿線",
     validity: "首次使用起 24 小時",
     who: "任何人",
     where: "東京地下鐵各站售票機（當日票）；線上商店（預購）",
@@ -127,10 +127,10 @@ const compareRows = [
     where: "東京地下鐵與都營地下鐵各站售票機",
   },
   {
-    name: "Suica／PASMO，每次搭乘付費",
+    name: "Suica／PASMO（按次付費）",
     price: "東京地下鐵每次 ¥178–¥324（成人 IC 卡）",
     lines: "東京地下鐵、都營、JR（山手線）與巴士",
-    validity: "無使用期限，每次搭乘扣款",
+    validity: "無使用期限，依每次搭乘的實際車資扣款",
     who: "任何人",
     where: "請看 IC 卡攻略",
   },
@@ -161,14 +161,14 @@ const fareRows = [
 const ageRows = [
   { band: "成人", ages: "12 歲以上", fare: "成人票價" },
   { band: "兒童", ages: "6–11 歲", fare: "兒童票價（半價）" },
-  { band: "幼兒", ages: "1–6 歲、尚未就讀小學", fare: "每位成人或兒童最多可帶 2 名免費；第 3 名起收兒童票價" },
+  { band: "幼兒", ages: "1–6 歲、尚未就讀小學", fare: "每位成人或兒童最多可免費攜帶 2 名幼兒；第 3 名幼兒起須購買兒童票" },
   { band: "嬰兒", ages: "未滿 1 歲", fare: "免費" },
 ];
 
 const whoFor = [
   {
     title: "這種情況買 72 小時券",
-    desc: "如果您在東京市中心有 3 天都會大量搭地鐵，就買 72 小時券。¥2,000 換算下來每天約 ¥667，只要搭 4 次東京地下鐵的短程區間就超過這個金額。一般的觀光行程就能划算，不需要特別趕行程。",
+    desc: "如果您有 3 天會在東京市中心頻繁搭乘地鐵，就買 72 小時券。¥2,000 換算下來每天約 ¥667，只要搭 4 次東京地下鐵的短程區間就超過這個金額。一般觀光行程的搭乘次數就足以划算，不需要特別趕行程。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="9" />
@@ -178,7 +178,7 @@ const whoFor = [
   },
   {
     title: "這種情況不必買",
-    desc: "如果行程沿著 JR 山手線安排，就不必買。這張周遊卡只能搭東京地下鐵與都營地下鐵，不含 JR，而澀谷、新宿、品川、上野都是山手線車站。使用每次扣款的 IC 卡，兩個路網都能搭，也不需要計算。",
+    desc: "如果行程沿著 JR 山手線安排，就不必買。這張周遊卡只能搭東京地下鐵與都營地下鐵，不含 JR，而澀谷、新宿、品川、上野都是山手線車站。使用按次付費的 IC 卡，JR 與地鐵都能搭，也不需要計算是否划算。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="9" />
@@ -187,7 +187,7 @@ const whoFor = [
     ),
   },
   {
-    title: "24 小時券剛好在划算邊緣",
+    title: "24 小時券是否划算比較難說",
     desc: "¥1,000 的 24 小時券，要在 24 小時內搭 5 次 7–11 公里的區間，或搭 6 次最短區間才划算。除非您刻意橫跨整個市區，否則一天很難搭這麼多次。購買前請先確認路線。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -201,34 +201,34 @@ const whoFor = [
 const steps = [
   {
     title: "計算搭地鐵的次數，而不是天數",
-    desc: "使用期限從首次使用起以小時計算，不是以日曆天計算，所以 15:00 首次進站的 24 小時券可用到隔天 15:00。下午抵達的那天和隔天上午，可以算成同一個 24 小時。計算這段時間內搭東京地下鐵與都營的次數：每次 ¥178–¥324，搭 5–6 次起 ¥1,000 的票券就划算。",
+    desc: "使用期限從首次使用起以小時計算，而非按日期計算，所以 15:00 首次進站的 24 小時券可用到隔天 15:00。抵達當天下午與隔天上午的地鐵行程，可涵蓋在同一個 24 小時有效期間內。計算這段時間內搭東京地下鐵與都營的次數：每趟車資 ¥178–¥324，搭乘 5–6 次 ¥1,000 的票券就划算。",
   },
   {
-    title: "確認路線是否真的是地鐵",
-    desc: "這張周遊卡不能搭包括山手線在內的 JR 與私鐵。淺草、押上、銀座、六本木、表參道、築地都是地鐵站；澀谷、新宿、上野、秋葉原雖然也能搭地鐵到，但同時是山手線車站，您可能最後還是搭 JR。",
+    title: "確認預計搭乘的路線是否屬於地鐵",
+    desc: "這張周遊卡不能搭包括山手線在內的 JR 與私鐵。淺草、押上、銀座、六本木、表參道、築地都可搭地鐵抵達；澀谷、新宿、上野、秋葉原雖然也能搭地鐵到，但這些地方也有 JR 山手線車站，實際上您可能還是會搭 JR。",
   },
   {
     title: "出發前先在網路上購買",
-    desc: "東京地下鐵官方頁面可線上購買一般車票，或傳送到手機的 QR Code 版。Klook 也販售同一張周遊卡，可用中文結帳；所選日期的商品頁面會寫明是用 QR Code 搭乘，還是要領取車票，以及在哪裡領取。",
+    desc: "東京地下鐵官方頁面可線上購買一般車票，或傳送到手機的 QR Code 版。Klook 也販售相同的周遊卡，可透過中文介面結帳；所選日期的商品頁面會寫明是用 QR Code 搭乘，還是要領取車票，以及在哪裡領取。",
   },
   {
     title: "仍然準備一張 IC 卡",
-    desc: "即使有周遊卡，搭 JR、巴士或在便利商店付款時仍需要 Suica 或 PASMO。在東京沒有人只靠地鐵周遊卡移動，兩張一起帶是一般的做法。",
+    desc: "即使有周遊卡，搭 JR、巴士或在便利商店付款時仍需要 Suica 或 PASMO。在東京，沒有人只靠地鐵周遊卡作為唯一的交通票券，同時準備周遊卡與 IC 卡是一般的做法。",
   },
 ];
 
 const faqItems: FaqItem[] = [
   {
     q: "2026 年東京地鐵券多少錢？",
-    a: `成人 24 小時 ¥1,000、48 小時 ¥1,500、72 小時 ¥2,000；6–11 歲兒童為 ¥500、¥750、¥1,000。東京地下鐵與都營地下鐵於 2026 年 3 月 14 日將價格從 ¥800、¥1,200、¥1,500 調整為現價，因此寫著 ¥800 的舊攻略已經過時。${CHECKED}於 tokyometro.jp 確認。`,
+    a: `成人 24 小時 ¥1,000、48 小時 ¥1,500、72 小時 ¥2,000；6–11 歲兒童為 ¥500、¥750、¥1,000。東京地下鐵與都營地下鐵於 2026 年 3 月 14 日將票價由 ¥800、¥1,200、¥1,500 調整為目前的票價，因此寫著 ¥800 的舊攻略已經過時。${CHECKED}於 tokyometro.jp 確認。`,
   },
   {
-    q: "東京地鐵券 72 小時券從什麼時候開始計算？",
-    a: `從首次通過驗票閘門時開始計算，不是購買時，也不是午夜。東京地下鐵從首次進站起算 72 小時，因此週一 14:00 首次使用的車票可用到週四 14:00；24 小時券與 48 小時券也一樣。例外是只賣給 smartEX 與 Express 預約服務使用者、載入 PASMO 的 IC 版，從購買時開始計算。${CHECKED}於 tokyometro.jp 確認。`,
+    q: "東京地鐵 72 小時券從什麼時候開始計算？",
+    a: `從首次通過驗票閘門時開始計算，不是購買時，也不是午夜。東京地下鐵從首次進站起算 72 小時，因此週一 14:00 首次使用的車票可用到週四 14:00；24 小時券與 48 小時券也一樣。例外是載入 PASMO 的 IC 版票券，此版本僅販售給 smartEX 與 Express 預約服務的使用者，從購買時開始計算。${CHECKED}於 tokyometro.jp 確認。`,
   },
   {
     q: "東京地鐵券兒童票多少錢？",
-    a: `成人的半價：6–11 歲（12 歲但仍就讀小學也算兒童）24 小時 ¥500、48 小時 ¥750、72 小時 ¥1,000。尚未就讀小學的 1–6 歲幼兒，每位付費乘客最多可帶 2 名免費，未滿 1 歲免費。${CHECKED}於 tokyometro.jp 確認。`,
+    a: `成人的半價：6–11 歲（12 歲但仍就讀小學也算兒童）24 小時 ¥500、48 小時 ¥750、72 小時 ¥1,000。每位付費乘客最多可免費攜帶 2 名尚未就讀小學的 1–6 歲幼兒，未滿 1 歲免費。${CHECKED}於 tokyometro.jp 確認。`,
   },
   {
     q: "東京地鐵券可以搭 JR 嗎？",
@@ -236,22 +236,22 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "可以在成田機場或羽田機場買東京地鐵券嗎？",
-    a: `可以。東京地下鐵的販售地點清單列出成田機場第 1、第 2 航廈 1 樓入境大廳，以及羽田機場第 3 航廈 2 樓的京急旅遊服務中心與東京觀光服務中心；在日本購買時會查驗護照。機場到市區的列車或巴士不在周遊卡範圍內，所以才有搭配 Skyliner 或利木津巴士的套票。${CHECKED}確認。`,
+    a: `可以。東京地下鐵的販售地點清單列出成田機場第 1、第 2 航廈 1 樓入境大廳，以及羽田機場第 3 航廈 2 樓的京急旅遊服務中心與東京觀光服務中心；在日本購買時會查驗護照。從機場前往市區的列車或巴士不在周遊卡的適用範圍內，所以才有搭配 Skyliner 或利木津巴士的套票。${CHECKED}確認。`,
   },
 ];
 
 const moreQuestions = [
   {
     q: "東京地鐵搭一次多少錢？",
-    a: `東京地下鐵成人單程依距離而定，使用 Suica 或 PASMO 等 IC 卡為 ¥178–¥324，紙本車票為 ¥180–¥330，兒童約半價。東京市中心的短程移動大多落在前兩個區間：¥178 或 ¥209。都營地下鐵另訂票價。依東京地下鐵票價表，${CHECKED}確認。`,
+    a: `東京地下鐵成人單程依距離而定，使用 Suica 或 PASMO 等 IC 卡為 ¥178–¥324，紙本車票為 ¥180–¥330，兒童約半價。東京市中心的短程地鐵車程大多落在前兩個車資區間：¥178 或 ¥209。都營地下鐵則採用不同的票價。依東京地下鐵票價表，${CHECKED}確認。`,
   },
   {
     q: "要買實體車票還是 QR Code 版？",
-    a: "東京地下鐵官網兩種都有販售：一般的東京地鐵券，以及購買多張時可分送到多支手機的 QR Code 版。自 2026 年 3 月 25 日起，QR Code 版可直接在東京地下鐵與都營地下鐵進站，購票與搭乘都在同一支手機上完成。兩者的使用期限與價格相同。",
+    a: "東京地下鐵官網兩種都有販售：一般的東京地鐵券，以及購買多張時可分送到多支手機的 QR Code 版。自 2026 年 3 月 25 日起，QR Code 版可直接在東京地下鐵與都營地下鐵進站，使用同一支手機即可完成購票及進站。兩者的使用期限與價格相同。",
   },
   {
     q: "東京地鐵券可以去東京晴空塔嗎？",
-    a: "可以。晴空塔就在押上站上方，押上站有東京地下鐵半藏門線與都營淺草線，因此搭乘區間在周遊卡範圍內。淺草在同一條淺草線上，相距兩站，所以淺草寺與晴空塔很適合安排在同一個使用日。",
+    a: "可以。晴空塔就在押上站上方，押上站為東京地下鐵半藏門線與都營淺草線的車站，因此搭乘區間在周遊卡範圍內。淺草站也在都營淺草線上，與押上站相距兩站，所以淺草寺與晴空塔很適合安排在同一天遊覽。",
   },
   {
     q: "有更便宜的東京地鐵周遊卡嗎？",
@@ -267,17 +267,17 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(tokyoSubwayTicketSameDayPrep[0], LOCALE, {
     label: "東京觀光巴士一日遊",
     ctaLabel: "查看東京一日遊 →",
-    why: "由導遊帶您走皇居外苑、淺草與晴空塔，適合不想規劃地鐵轉乘的日子。行程依日期販售，請在周遊卡開始計時前先確認日期。",
+    why: "由導遊帶您走訪皇居外苑、淺草與晴空塔，適合不想自行規劃地鐵轉乘路線的行程。行程須依出發日期預訂，請在啟用周遊卡前先確認日期。",
   }),
   withKlookLocale(tokyoSubwayTicketSameDayPrep[1], LOCALE, {
     label: "京成 Skyliner 車票",
     ctaLabel: "查看 Skyliner 車票 →",
-    why: "周遊卡不能搭機場列車。Skyliner 從成田開到上野，您可以在上野搭銀座線或日比谷線，開始第一次使用周遊卡。",
+    why: "周遊卡不適用於機場列車。Skyliner 從成田開到上野，抵達上野後，可搭乘銀座線或日比谷線，首次啟用周遊卡。",
   }),
   withKlookLocale(tokyoSubwayTicketSameDayPrep[2], LOCALE, {
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
-    why: "QR Code 版東京地鐵券存在手機裡，所以從入境大廳起就需要行動數據，不能等到飯店 Wi-Fi。",
+    why: "QR Code 版東京地鐵券儲存在手機中，所以從入境大廳起就需要行動數據，不能等到飯店才連 Wi-Fi。",
   }),
 ];
 
@@ -288,7 +288,7 @@ const sameTripTours = [
   }),
   withKlookLocale(shinjukuNightFoodWalkingTour, LOCALE, {
     title: "新宿夜間美食導覽：回憶橫丁、歌舞伎町與黃金街",
-    desc: "入夜後走訪回憶橫丁、歌舞伎町與黃金街的 3 小時團體步行導覽，在 3 家在地餐廳品嚐，並在黃金街居酒屋喝一杯",
+    desc: "入夜後走訪回憶橫丁、歌舞伎町與黃金街的 3 小時團體步行導覽，在 3 家在地餐廳品嚐美食，並在黃金街的居酒屋小酌一杯",
   }),
 ];
 
@@ -299,7 +299,7 @@ const bundleTours = [
   }),
   withKlookLocale(naritaBusSubwayCombo, LOCALE, {
     title: "成田機場巴士 + 箱根周遊券或東京地鐵 24 小時券",
-    desc: "機場利木津巴士接駁，搭配地鐵周遊卡或箱根周遊券一起販售",
+    desc: "機場利木津巴士車票搭配地鐵周遊卡或箱根周遊券的套票",
   }),
   withKlookLocale(tokyoSightseeingBusTour, LOCALE, {
     title: "東京觀光巴士一日遊",
@@ -379,7 +379,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           </h1>
           <p className={styles.heroSubtitle}>
             從首次進站起 24、48 或 72 小時內，可無限次搭乘東京地下鐵與都營地下鐵全線；2026 年 3 月調漲後，成人票價為
-            ¥1,000、¥1,500 或 ¥2,000。在成田、羽田或 Bic Camera 哪裡買，以及 2、3、4、5、7 天的東京行程該選哪一種。
+            ¥1,000、¥1,500 或 ¥2,000。介紹在成田機場、羽田機場或 Bic Camera 購票的方式，以及東京 2、3、4、5、7 天行程該選哪一種。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "官方票價", "計算搭幾次才划算"].map((t) => (
@@ -394,10 +394,10 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
       <div className={styles.content}>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            東京地鐵券（Tokyo Subway Ticket）是東京地下鐵與都營地下鐵販售給旅客的地鐵周遊卡，自 2026 年 3 月 14 日起成人{" "}
+            東京地鐵券（Tokyo Subway Ticket）是東京地下鐵與都營地下鐵推出的旅客專用地鐵周遊卡，自 2026 年 3 月 14 日起成人{" "}
             <strong>24 小時 ¥1,000、48 小時 ¥1,500、72 小時 ¥2,000</strong>（兒童 ¥500／¥750／¥1,000），調漲前為
-            ¥800、¥1,200、¥1,500。72 小時券每天約 ¥667，若搭 12 公里以上的區間（IC 卡每次 ¥252），
-            <strong>每天搭 3 次</strong>就划算；短程區間（每次 ¥178）則是 4 次。可搭東京地下鐵 9 條路線與都營地下鐵 4
+            ¥800、¥1,200、¥1,500。72 小時券每天約 ¥667，若每趟搭乘 12 公里以上的路段（IC 卡每次 ¥252），
+            <strong>每天搭乘 3 次</strong>就划算；若為短程路段（每次 ¥178），則每天搭乘 4 次就划算。可搭東京地下鐵 9 條路線與都營地下鐵 4
             條路線全線，但不能搭 JR、私鐵與巴士。
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
@@ -407,7 +407,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">東京地下鐵票價表</a>。
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
-            在 Klook 查看東京地鐵券日期 →
+            在 Klook 查看東京地鐵券可預訂日期 →
           </KlookLink>
         </section>
 
@@ -437,8 +437,8 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>重點：</strong>¥2,000 的 72 小時券每天約 ¥667，搭 4 次東京地下鐵短程區間就超過，通常都划算。¥1,000 的
-              24 小時券要在同一段時間內搭 5–6 次，對多數旅客來說是很忙的一天。計時從首次使用開始，不是從購買開始。兩者都不含
+              <strong>重點：</strong>¥2,000 的 72 小時券平均每天約 ¥667，每天搭乘 4 次東京地下鐵短程路段，車資就會超過這個金額，因此通常都划算。¥1,000 的
+              24 小時券須在 24 小時內搭乘 5–6 次，對多數旅客來說，這代表當天行程相當緊湊。有效期間自首次使用起算，而非購買時起算。兩種票券皆不適用於
               JR，所以不能搭山手線。票價與車資於{CHECKED}查核。
             </p>
             <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
@@ -457,13 +457,13 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>東京地鐵券多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             成人 24 小時 ¥1,000、48 小時 ¥1,500、72 小時 ¥2,000，兒童半價。周遊卡適用於
-            <strong>東京地下鐵與都營地下鐵全線</strong>；兩者是不同的公司、分別計費，所以這一點很重要。
+            <strong>東京地下鐵與都營地下鐵全線</strong>；東京地下鐵與都營地下鐵由不同業者營運、分別計費，所以這一點很重要。
           </p>
-          <Table head={["票券", "成人", "兒童", "每日金額", `${PRICE_CHANGE}前`, "路線", "購買地點"]}>
+          <Table head={["票券", "成人", "兒童", "平均每日費用", `${PRICE_CHANGE}前`, "路線", "購買地點"]}>
             <tr>
               <td colSpan={7} style={{ fontSize: "0.9rem" }}>
-                <strong>不確定就選 72 小時券：</strong>¥2,000 每天約 ¥667，每天搭 4 次東京地下鐵短程區間就超過這個金額。24
-                小時券只有一天搭 5–6 次才划算。
+                <strong>不確定該選哪一種時，就選 72 小時券：</strong>¥2,000 每天約 ¥667，每天搭 4 次東京地下鐵短程區間就超過這個金額。24
+                小時券須在 24 小時內搭乘 5–6 次才划算。
               </td>
             </tr>
             {priceRows.map((row) => (
@@ -474,15 +474,15 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
                 <td style={{ fontSize: "0.88rem" }}>{row.perDay}</td>
                 <td style={{ fontSize: "0.88rem" }}>{row.before}</td>
                 <td style={{ fontSize: "0.88rem" }}>東京地下鐵 + 都營地下鐵全線（不含 JR）</td>
-                <td style={{ fontSize: "0.88rem" }}>成田／羽田售票櫃檯、東京地下鐵車站、Bic Camera；線上（官方或 Klook）</td>
+                <td style={{ fontSize: "0.88rem" }}>成田機場／羽田機場售票櫃檯、東京地下鐵車站、Bic Camera；線上（官方或 Klook）</td>
               </tr>
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
             最近查核：{LAST_CHECKED}。成人與兒童票價依{" "}
-            <a href={OFFICIAL} target="_blank" rel="noopener">東京地下鐵 Tokyo Subway Ticket 官方頁面</a>；3 月前的票價依
+            <a href={OFFICIAL} target="_blank" rel="noopener">東京地下鐵 Tokyo Subway Ticket 官方頁面</a>；調漲前的票價依
             <a href={PRICE_NOTICE} target="_blank" rel="noopener">2026 年 1 月 30 日東京地下鐵與都營公告</a>
-            ，新票價自 2026 年 3 月 14 日起實施。每日金額是單純的除法，不是官方數字。
+            ，新票價自 2026 年 3 月 14 日起實施。平均每日費用為本站換算，並非官方公布的數字。
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
             在 Klook 查看所選日期的東京地鐵券價格 →
@@ -499,20 +499,20 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            年齡區分依東京地下鐵的年齡別票價頁面，{CHECKED}確認。6 歲但尚未就讀小學，仍算幼兒。
+            年齡區分依東京地下鐵各年齡層的票價頁面，{CHECKED}確認。6 歲但尚未就讀小學，仍算幼兒。
           </p>
         </section>
 
         {/* 72-hour */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>72 小時</span>
-          <h2 className={styles.sectionTitle}>東京地鐵券 72 小時券多少錢？</h2>
+          <h2 className={styles.sectionTitle}>東京地鐵 72 小時券多少錢？</h2>
           <p className={styles.bodyText}>
             <strong>成人 ¥2,000、兒童 ¥1,000</strong>，2026 年 3 月 14 日前為 ¥1,500 與 ¥750。分攤到 3 天每天約 ¥667，相較
-            24 小時券一張 ¥1,000，是三種票券中每日金額最低的。
+            24 小時券一張 ¥1,000，是三種票券中平均每日費用最低的。
           </p>
           <p className={styles.bodyText}>
-            72 小時從首次通過驗票閘門起計算，不是從購買起，因此週一 14:00 首次使用的車票可用到週四 14:00。東京地下鐵日文頁面寫明，販售張數以停留天數為上限，在日本購買時會查驗護照。票價依
+            72 小時有效期間自首次通過驗票閘門起算，而非購買時起算，因此週一 14:00 首次使用的車票可用到週四 14:00。東京地下鐵日文頁面寫明，可購買的張數以停留天數為上限，在日本購買時會查驗護照。票價依
             <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket 官方頁面</a>，{CHECKED}確認。
           </p>
         </section>
@@ -522,9 +522,9 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>是否划算</span>
           <h2 className={styles.sectionTitle}>東京地鐵券划算嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            以地鐵為主的行程，72 小時券大多划算；24 小時券只有在忙碌的一天才划算。下表計算要用 IC 卡單獨搭幾次，車資才會超過周遊卡價格。
+            以地鐵為主的行程，72 小時券大多划算；24 小時券只有在行程緊湊、搭乘次數多的日子才划算。下表計算用 IC 卡按次付費時要搭幾次，累計車資才會超過周遊卡價格。
           </p>
-          <Table head={["票券（成人）", "以 ¥178（1–6 公里）計算", "以 ¥209（7–11 公里）計算", "需要的搭乘頻率"]}>
+          <Table head={["票券（成人）", "以 ¥178（1–6 公里）計算", "以 ¥209（7–11 公里）計算", "划算所需搭乘次數"]}>
             {breakEvenRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.pass}</td>
@@ -535,17 +535,17 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            周遊卡價格與東京地下鐵 IC 卡車資於{CHECKED}在 tokyometro.jp 確認。次數為周遊卡價格除以單次車資後無條件進位。都營地下鐵另訂票價，此處未採用。
+            周遊卡價格與東京地下鐵 IC 卡車資於{CHECKED}在 tokyometro.jp 確認。次數為周遊卡價格除以單次車資後無條件進位。都營地下鐵採用不同的票價，未納入本表計算。
           </p>
 
           <h3 style={h3Style}>每天搭幾次，東京地鐵券才比較便宜？</h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            長程 3 次，短程 4 次。下表把每天的搭乘次數乘上各距離區間的成人 IC 卡車資，再與 72 小時券的每日 ¥667、24 小時券的 ¥1,000 比較。
+            長程路段搭 3 次、短程路段搭 4 次就划算。下表把每天的搭乘次數乘上各距離區間的成人 IC 卡車資，再與 72 小時券的每日 ¥667、24 小時券的 ¥1,000 比較。
           </p>
           <Table head={["每天搭乘次數", "¥178（1–6 公里）", "¥209（7–11 公里）", "¥252（12–19 公里）", "較便宜的選擇"]}>
             <tr>
               <td colSpan={5} style={{ fontSize: "0.9rem" }}>
-                <strong>72 小時券：每天 3 次 12 公里以上，或 4 次短程就划算；24 小時券：4–6 次。</strong>
+                <strong>72 小時券：每天搭乘 3 次 12 公里以上的路段，或 4 次短程路段就划算；24 小時券：4–6 次。</strong>
               </td>
             </tr>
             {perDayRows.map((row) => (
@@ -562,15 +562,15 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             最近查核：{LAST_CHECKED}。車資依東京地下鐵
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">一般車票票價頁面</a>（IC 卡 1–6 公里 ¥178、7–11 公里
             ¥209、12–19 公里 ¥252）；周遊卡價格依
-            <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket 頁面</a>。合計為單純乘法。
+            <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket 頁面</a>。合計由本站依搭乘次數計算。
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
             透過 Klook 購買東京地鐵券 →
           </KlookLink>
 
           <KlookTripPrep
-            label="一起訂購"
-            heading="和東京地鐵券一起訂購"
+            label="搭配預訂"
+            heading="適合搭配東京地鐵券預訂的項目"
             headingLevel={3}
             intro="周遊卡只涵蓋地鐵。機場列車、導覽一日遊，以及 QR Code 版需要的行動數據，都要另外準備；一日遊依日期販售，出發前請在各商品頁面確認可預訂名額與取消規定。"
             items={tripPrep}
@@ -578,7 +578,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
 
           <h3 style={h3Style}>不用周遊卡，單次搭乘要多少錢？</h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            以下是東京地下鐵公布的距離別單程車資。IC 卡欄是 Suica 或 PASMO 扣款的金額，每個區間都比紙本車票便宜一點。
+            以下為東京地下鐵公布的各距離區間單程車資。IC 卡欄是 Suica 或 PASMO 扣款的金額，各區間的 IC 卡車資皆比紙本車票略低。
           </p>
           <Table head={["距離", "成人 IC 卡", "成人紙本車票", "兒童 IC 卡"]}>
             {fareRows.map((row) => (
@@ -591,13 +591,13 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             ))}
           </Table>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            東京市中心的地鐵移動大多在前兩個區間，可以抓每次 ¥178–¥209。每天約 ¥667 的 ¥2,000 72 小時券，每天搭 4 次短程就比較便宜；每次出門轉乘兩三次，就很容易達到。較便宜的東京地下鐵 24 小時車票（¥700）只能搭東京地下鐵路網，所以只有完全不搭都營的日子才值得比較。
+            東京市中心的地鐵車程大多落在前兩個車資區間，每趟車資可估為 ¥178–¥209。每天約 ¥667 的 ¥2,000 72 小時券，每天搭 4 次短程就比較便宜；每次外出若轉乘兩、三次，就很容易達到這個次數。較便宜的東京地下鐵 24 小時車票（¥700）只能搭東京地下鐵路網，所以只有當天完全不搭都營地下鐵時，才值得拿來比較。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             車資於{CHECKED}依東京地下鐵票價表確認；成人車資含 ¥10 無障礙設施費。
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "1rem" }}>
-            在 Klook 查看東京地鐵券日期 →
+            在 Klook 查看東京地鐵券可預訂日期 →
           </KlookLink>
         </section>
 
@@ -606,17 +606,17 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>東京地鐵券、Suica、JR東京廣域周遊券，該買哪一個？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            在東京市區搭地鐵的日子，選東京地鐵券：¥2,000 可搭 3 天東京地下鐵與都營。每天只搭 2–3 次，或以 JR 山手線為主的日子，Suica 或 PASMO 較划算。¥16,000 的
+            在東京市區主要搭乘地鐵時，選東京地鐵券：只需 ¥2,000，即可搭乘東京地下鐵與都營地下鐵 3 天。每天只搭 2–3 次，或以 JR 山手線為主的日子，Suica 或 PASMO 較划算。¥16,000 的
             <Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>
               JR東京廣域周遊券
             </Link>
-            用途不同，適合日光或輕井澤等 JR 一日遊，完全不能搭東京地下鐵與都營。
+            用途不同，適合搭乘 JR 前往日光、輕井澤等地的一日遊，完全不適用於東京地下鐵與都營地下鐵。
           </p>
           <Table head={["票券", "成人價格", "路線", "使用期限", "購買資格", "購買地點"]}>
             <tr>
               <td colSpan={6} style={{ fontSize: "0.9rem" }}>
                 <strong>建議：</strong>2–3 天搭東京地下鐵 + 都營 → 東京地鐵券；只搭東京地下鐵的一天 → 東京地下鐵 24 小時車票；以
-                JR 為主或搭乘次數少 → Suica／PASMO；3 天內有 2 次以上 JR 一日遊 → JR東京廣域周遊券。
+                JR 為主或搭乘次數少 → Suica／PASMO；3 天內安排 2 次以上搭乘 JR 的近郊一日遊 → JR東京廣域周遊券。
               </td>
             </tr>
             {compareRows.map((row) => (
@@ -646,7 +646,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>依行程天數</span>
           <h2 className={styles.sectionTitle}>東京 2、3、4、5、7 天行程，該買哪一種東京地鐵券？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            依搭地鐵的天數選擇，而不是整趟旅程的天數：市區 2 天選 48 小時券，3–4 天選 72 小時券；行程加入東京近郊一日遊後，改用 72 小時券加 IC 卡。周遊卡只能在地鐵路網使用，而您離開東京的那幾天仍會持續計時。
+            依搭地鐵的天數選擇，而不是整趟旅程的天數：市區 2 天選 48 小時券，3–4 天選 72 小時券；行程加入東京近郊一日遊後，改用 72 小時券加 IC 卡。周遊卡只能在地鐵路網使用，即使您離開東京前往近郊，有效期間仍會持續計算。
           </p>
           <Table head={["行程天數", "票券", "原因", "每日行程"]}>
             <tr>
@@ -673,8 +673,8 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <Link href="/guides/attractions/tokyo-2-day-itinerary">東京 2 天行程（英文）</Link>以一張 48 小時券規劃，
             <Link href="/guides/attractions/tokyo-3-day-itinerary">東京 3 天行程（英文）</Link>以一張 72 小時券規劃。
-            <Link href="/guides/attractions/tokyo-4-day-itinerary">東京 4 天行程（英文）</Link>在第 1 天開始 72 小時，用到第 4 天上午；
-            <Link href="/guides/attractions/tokyo-5-day-itinerary">東京 5 天行程（英文）</Link>只在市區觀光日使用周遊卡；
+            <Link href="/guides/attractions/tokyo-4-day-itinerary">東京 4 天行程（英文）</Link>在第 1 天啟用 72 小時券，用到第 4 天上午；
+            <Link href="/guides/attractions/tokyo-5-day-itinerary">東京 5 天行程（英文）</Link>只在市區觀光的日子使用周遊卡；
             <Link href="/guides/attractions/tokyo-7-day-itinerary">東京 7 天行程（英文）</Link>因為一日遊夾在中間，在地鐵搭得多的日子使用 24 小時券。
           </p>
         </section>
@@ -684,7 +684,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>購買地點</span>
           <h2 className={styles.sectionTitle}>東京地鐵券在哪裡買？機場、Bic Camera，還是 Klook 憑證？</h2>
           <p className={styles.bodyText}>
-            可在成田或羽田機場入境的售票櫃檯、東京地下鐵定期票售票處與旅遊服務中心、12 家 Bic Camera 購買，或出發前在網路上購買。依東京地下鐵的販售地點清單，在日本購買時會查驗護照；官方頁面線上販售一般車票，以及可傳送到多支手機的 QR Code 版。
+            可在成田或羽田機場入境大廳的售票櫃檯、東京地下鐵定期券售票處與旅遊服務中心、12 家 Bic Camera 門市購買，或出發前在網路上購買。依東京地下鐵的販售地點清單，在日本購買時會查驗護照；官網線上販售一般車票及 QR Code 版，QR Code 版可分別傳送至多支手機。
           </p>
           <Table head={["地點", "東京地下鐵清單上的販售處"]}>
             <tr>
@@ -702,20 +702,20 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={noteStyle}>
             最近查核：{LAST_CHECKED}，依東京地下鐵
             <a href={SALES_LIST} target="_blank" rel="noopener">販售地點清單（PDF）</a>與
-            <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket 頁面</a>。各櫃檯的營業時間不同，車站櫃檯的時間列在清單中。
+            <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket 頁面</a>。各櫃檯的營業時間不同，各車站櫃檯的營業時間已列於清單中。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            自 2026 年 3 月 25 日起，QR Code 版可直接在東京地下鐵與都營地下鐵進站，購票與搭乘都在同一支手機上完成。透過 Klook 購買時，所選日期的商品頁面會寫明是用 QR Code 搭乘，還是要把憑證兌換成車票，以及在哪裡兌換。東京地下鐵的清單也寫明，在 Bic Camera 與 Sofmap 出示東京地鐵券，免稅家電可再享最高 7% 折扣，部分商品除外。
+            自 2026 年 3 月 25 日起，QR Code 版可直接在東京地下鐵與都營地下鐵進站，使用同一支手機即可完成購票及進站。透過 Klook 購買時，所選日期的商品頁面會寫明是用 QR Code 搭乘，或須將憑證兌換成車票，以及兌換地點。東京地下鐵的清單也寫明，在 Bic Camera 與 Sofmap 出示東京地鐵券，購買免稅家電時可再享最高 7% 折扣，部分商品除外。
           </p>
           <p className={styles.bodyText}>
-            搭飛機抵達時，周遊卡不含機場到市區這一段。東京地下鐵的機場頁面列出加上這段的套票：成田出發有京成 Skyliner & Tokyo Subway Ticket 與 Limousine & Subway Pass，羽田出發有 Limousine & Subway Pass。
-            <Link href="/guides/transport/tokyo-airport-limousine-bus">東京機場利木津巴士攻略（英文）</Link>整理了套票的巴士部分（各路線票價與時刻），
-            <Link href="/guides/transport/skyliner-vs-nex">Skyliner 與 N&apos;EX 比較（英文）</Link>說明哪一種機場列車適合您住宿的車站，
+            搭機抵達時，從機場前往市區的路段不適用周遊卡。東京地下鐵的機場交通頁面列出包含這段交通的套票：成田出發有京成 Skyliner & Tokyo Subway Ticket 與 Limousine & Subway Pass，羽田出發有 Limousine & Subway Pass。
+            <Link href="/guides/transport/tokyo-airport-limousine-bus">東京機場利木津巴士攻略（英文）</Link>整理了套票所含的巴士資訊（各路線票價與班次時間），
+            <Link href="/guides/transport/skyliner-vs-nex">Skyliner 與 N&apos;EX 比較（英文）</Link>說明哪一種機場列車適合您住宿地點附近的車站，
             <Link href="/zh-tw/guides/transport/tokyo-airport-transfer">成田機場到東京交通</Link>則比較進市區的各種路線。
           </p>
           <h3 style={h3Style}>誰可以購買東京地鐵券？</h3>
           <p className={styles.bodyText}>
-            外國旅客，以及居住在東京、神奈川、埼玉、千葉、茨城、栃木、群馬、山梨以外地區的日本居民。外國旅客在日本購買時，會查驗護照以確認是短期停留，請帶護照到售票櫃檯。
+            外國旅客，以及居住在東京、神奈川、埼玉、千葉、茨城、栃木、群馬、山梨以外地區的日本居民。外國旅客在日本購買時，須出示護照以確認短期停留資格，請帶護照到售票櫃檯。
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "1rem" }}>
             透過 Klook 購買東京地鐵券 →
@@ -724,7 +724,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
 
         <KlookTourPicks
           heading="同一趟旅程可一起預訂"
-          intro="兩項熱門日期容易售罄的東京行程：一整天的近郊一日遊，以及新宿的夜間美食步行導覽。請查看您所選日期的商品頁面。"
+          intro="以下兩項東京行程在熱門日期容易售罄：一整天的近郊一日遊，以及新宿的夜間美食步行導覽。請查看您所選日期的商品頁面。"
           tours={sameTripTours}
         />
 
@@ -735,15 +735,15 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>不包含的路線</span>
           <h2 className={styles.sectionTitle}>東京地鐵券可以搭 JR 嗎？</h2>
           <p className={styles.bodyText}>
-            不行。只能搭東京地下鐵與都營地下鐵，所以包括山手線在內的 JR 與私鐵都要另外付費。在東京這個差別很大：連接澀谷、新宿、品川、東京、上野的山手線是 JR，中央線與總武線也是 JR。西武池袋線同樣是私鐵，如果您持有
+            不行。只能搭東京地下鐵與都營地下鐵，所以包括山手線在內的 JR 與私鐵都要另外付費。在東京旅遊時，這個差別影響很大：連接澀谷、新宿、品川、東京、上野的山手線是 JR，中央線與總武線也是 JR。西武池袋線則是私鐵，如果您持有
             <Link href="/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets">東京哈利波特影城門票</Link>
-            要特別注意：從池袋到豐島園的西武線不能搭，但從新宿到同一站的都營大江戶線可以搭。豐洲也一樣：周遊卡可搭到有樂町線豐洲站，從那裡步行 10 分鐘到 teamLab Planets，但不能搭前往新豐洲的百合海鷗號；步行路線與各日期票價請看
+            ，要特別注意交通路線：周遊卡不適用於池袋到豐島園的西武線，但從新宿到同一站的都營大江戶線則可使用。豐洲也一樣：周遊卡可搭到有樂町線豐洲站，從那裡步行 10 分鐘到 teamLab Planets，但不適用於前往新豐洲的百合海鷗號；步行路線與各日期票價請看
             <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets">teamLab Planets 門票</Link>。
           </p>
           <p className={styles.bodyText}>
             只搭 JR 的區間，請用 Suica 或 PASMO 支付單程車資；該選哪一張，請看
-            <Link href="/guides/transport/ic-cards-japan">Suica 與 PASMO 比較（英文）</Link>。很多 JR 車站附近走幾步就有地鐵站，付 JR 車資前，先用地圖 App 查地鐵路線。如果您的行程以山手線而不是地鐵為主，
-            <Link href="/guides/transport/tokyo-transportation">東京交通攻略（英文）</Link>說明 JR、東京地下鐵與都營如何分工。
+            <Link href="/guides/transport/ic-cards-japan">Suica 與 PASMO 比較（英文）</Link>。許多 JR 車站附近步行即可抵達地鐵站，付 JR 車資前，先用地圖 App 查地鐵路線。如果您的行程以山手線而不是地鐵為主，
+            <Link href="/guides/transport/tokyo-transportation">東京交通攻略（英文）</Link>說明 JR、東京地下鐵與都營地下鐵各自涵蓋的範圍。
           </p>
         </section>
 
@@ -752,7 +752,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>使用期限</span>
           <h2 className={styles.sectionTitle}>24 小時券是從購買時還是首次使用時開始計算？</h2>
           <p className={styles.bodyText}>
-            從首次使用時開始。官方頁面以開始搭乘的時間起算 24、48 或 72 小時，不是從購買時，也不是以日曆天計算，所以 15:00 首次使用的 24 小時券可用到隔天 15:00。
+            從首次使用時開始。依官方頁面，有效期間自開始搭乘起算 24、48 或 72 小時，不是從購買時起算，也不是按日期計算，所以若於 15:00 首次使用 24 小時券，可用到隔天 15:00。
           </p>
           <p className={styles.bodyText}>
             因此 72 小時券適合 4 天 3 夜的行程：例如抵達後 14:00 第一次搭地鐵，就能用到第 4 天 14:00，連最後一天上午也包含在內。
@@ -793,10 +793,10 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             ))}
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            東京地下鐵、都營與 JR 如何分工，以及什麼情況下 IC 卡比周遊卡划算，請看
+            東京地下鐵、都營地下鐵與 JR 各自涵蓋的範圍，以及什麼情況下 IC 卡比周遊卡划算，請看
             <Link href="/guides/transport/tokyo-transportation">東京交通費用攻略（英文）</Link>與
             <Link href="/guides/transport/ic-cards-japan">日本 IC 卡攻略（英文）</Link>。若從成田或羽田入境，
-            <Link href="/zh-tw/guides/transport/tokyo-airport-transfer">成田機場到東京交通</Link>整理了進市區的路線，其中幾種與這張周遊卡有套票。
+            <Link href="/zh-tw/guides/transport/tokyo-airport-transfer">成田機場到東京交通</Link>攻略整理了前往市區的路線，其中幾種可與這張周遊卡搭配成套票。
           </p>
         </section>
 
@@ -820,11 +820,11 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
 
         <KlookTourPicks
           heading="包含同一張周遊卡的套票"
-          intro="Klook 販售單買的周遊卡，也有搭配機場交通或觀景台的套票。如果兩樣本來就都要買，套票可以一次結帳。"
+          intro="Klook 販售可單獨購買的周遊卡，也有搭配機場交通或觀景台的套票。如果兩項本來就都要買，選擇套票可以一次結帳。"
           tours={bundleTours}
         />
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
-          周遊卡還是觀光巴士？導覽半日遊比這張票券 3 天的價格還高，但不需要自己規劃路線。
+          周遊卡還是觀光巴士？半日導覽行程的費用比這張 3 天票券還高，但不需要自己規劃路線。
           <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>
             東京觀光巴士攻略（英文）
           </Link>
@@ -851,9 +851,9 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>地鐵 3 天，¥2,000</h2>
+            <h2 className={styles.ctaBannerTitle}>3 天地鐵搭到飽，¥2,000</h2>
             <p className={styles.ctaBannerDesc}>
-              如果您在東京的行程以東京地下鐵與都營為主，而不是山手線，72 小時券就是最划算的選擇。Klook 可用海外發行的信用卡以中文結帳。
+              如果您在東京的行程以東京地下鐵與都營為主，而不是山手線，72 小時券就是最划算的選擇。Klook 提供中文結帳介面，並可使用海外發行的信用卡。
             </p>
             <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
               在 Klook 查看東京地鐵券 →

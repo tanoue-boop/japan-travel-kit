@@ -85,19 +85,19 @@ const perDayRows = [
 ];
 
 const tripLengthRows = [
-  { days: "2 วัน", pass: "48 ชั่วโมง (¥1,500)", why: "สองวันที่นั่งรถไฟใต้ดินอยู่ในช่วง 48 ชั่วโมงเดียวกัน", href: "/guides/attractions/tokyo-2-day-itinerary", label: "แผนเที่ยวโตเกียว 2 วัน (ภาษาอังกฤษ)" },
+  { days: "2 วัน", pass: "48 ชั่วโมง (¥1,500)", why: "การเดินทางด้วยรถไฟใต้ดินทั้งสองวันอยู่ภายในระยะเวลาใช้งาน 48 ชั่วโมง", href: "/guides/attractions/tokyo-2-day-itinerary", label: "แผนเที่ยวโตเกียว 2 วัน (ภาษาอังกฤษ)" },
   { days: "3 วัน", pass: "72 ชั่วโมง (¥2,000)", why: "ประมาณวันละ ¥667 เป็นตัวเลือกหลักสำหรับเที่ยวในเมือง 3 วัน", href: "/guides/attractions/tokyo-3-day-itinerary", label: "แผนเที่ยวโตเกียว 3 วัน (ภาษาอังกฤษ)" },
   { days: "4 วัน", pass: "72 ชั่วโมง (¥2,000)", why: "เริ่มใช้วันที่ 1 จะใช้ได้ถึงเวลาเดียวกันของวันที่ 4", href: "/guides/attractions/tokyo-4-day-itinerary", label: "แผนเที่ยวโตเกียว 4 วัน (ภาษาอังกฤษ)" },
   { days: "5 วัน", pass: "72 ชั่วโมง + บัตร IC", why: "ใช้พาสในวันเที่ยวในเมือง 3 วัน และใช้บัตร IC ในวันไปเที่ยวนอกเมือง", href: "/guides/attractions/tokyo-5-day-itinerary", label: "แผนเที่ยวโตเกียว 5 วัน (ภาษาอังกฤษ)" },
-  { days: "7 วัน", pass: "ตั๋ว 24 ชั่วโมงในวันที่นั่งบ่อย + บัตร IC", why: "วันไปเที่ยวนอกเมืองแทรกอยู่ระหว่างวันเที่ยวในเมือง และตั๋ว 72 ชั่วโมงก็ยังนับเวลาต่อในวันเหล่านั้น", href: "/guides/attractions/tokyo-7-day-itinerary", label: "แผนเที่ยวโตเกียว 7 วัน (ภาษาอังกฤษ)" },
+  { days: "7 วัน", pass: "ตั๋ว 24 ชั่วโมงในวันที่นั่งบ่อย + บัตร IC", why: "มีวันเดินทางไปเที่ยวนอกเมืองคั่นระหว่างวันที่เที่ยวในเมือง แต่ระยะเวลาใช้งานของตั๋ว 72 ชั่วโมงยังคงนับต่อเนื่องในวันเหล่านั้น", href: "/guides/attractions/tokyo-7-day-itinerary", label: "แผนเที่ยวโตเกียว 7 วัน (ภาษาอังกฤษ)" },
 ];
 
 const salesRows = [
   { where: "สนามบินนาริตะ", detail: "อาคารผู้โดยสาร 1 ชั้น 1 โถงขาเข้า และอาคารผู้โดยสาร 2 ชั้น 1 โถงขาเข้า (โซน A และ B)" },
   { where: "สนามบินฮาเนดะ", detail: "อาคารผู้โดยสาร 3 ชั้น 2: Keikyu Tourist Information Center และ Tokyo Tourist Information Center Haneda Airport" },
-  { where: "สถานี Tokyo Metro", detail: "สำนักงานขายตั๋วรายเดือนและจุดบริการนักท่องเที่ยวที่อุเอโนะ กินซ่า ชินจูกุ โตเกียว โอโมเตะซันโด อิเคบุคุโระ อีดะบาชิ ทาคาดะโนบาบะ และโอเทมาจิ เป็นต้น" },
+  { where: "สถานี Tokyo Metro", detail: "สำนักงานจำหน่ายตั๋วโดยสารประจำและศูนย์บริการนักท่องเที่ยวที่อุเอโนะ กินซ่า ชินจูกุ โตเกียว โอโมเตะซันโด อิเคบุคุโระ อีดะบาชิ ทาคาดะโนบาบะ และโอเทมาจิ เป็นต้น" },
   { where: "BicCamera / Sofmap", detail: "BicCamera 12 สาขา (อิเคบุคุโระ ยูราคุโจ ชินจูกุ ชิบุยะ AKIBA Skytree Town และอื่น ๆ) และ Sofmap 3 สาขาในอากิฮาบาระ" },
-  { where: "โรงแรมและศูนย์บริการนักท่องเที่ยว", detail: "รายชื่อโรงแรมในโตเกียว และศูนย์บริการนักท่องเที่ยวในชินจูกุ ชิบุยะ อาซากุสะ กินซ่า และอิเคบุคุโระ" },
+  { where: "โรงแรมและศูนย์บริการนักท่องเที่ยว", detail: "โรงแรมในโตเกียวที่อยู่ในรายชื่อ และศูนย์บริการนักท่องเที่ยวในชินจูกุ ชิบุยะ อาซากุสะ กินซ่า และอิเคบุคุโระ" },
   { where: "ออนไลน์", detail: "หน้าเว็บอย่างเป็นทางการของ Tokyo Metro (ตั๋วปกติหรือแบบ QR) หรือ Klook" },
 ];
 
@@ -107,7 +107,7 @@ const compareRows = [
     price: "¥1,000 / ¥1,500 / ¥2,000 (24 / 48 / 72 ชม.)",
     lines: "Tokyo Metro ทั้ง 9 สาย + Toei Subway ทั้ง 4 สาย",
     validity: "24, 48 หรือ 72 ชั่วโมงนับจากใช้ครั้งแรก",
-    who: "นักท่องเที่ยวต่างชาติ และผู้พำนักในญี่ปุ่นที่อาศัยนอกโตเกียวและ 7 จังหวัดใกล้เคียง",
+    who: "นักท่องเที่ยวต่างชาติและผู้ที่อาศัยอยู่ในญี่ปุ่นนอกพื้นที่โตเกียวและ 7 จังหวัดใกล้เคียง",
     where: "เคาน์เตอร์ที่นาริตะ / ฮาเนดะ สถานี Tokyo Metro, BicCamera และออนไลน์ (เว็บอย่างเป็นทางการหรือ Klook)",
   },
   {
@@ -137,7 +137,7 @@ const compareRows = [
   {
     name: "JR TOKYO Wide Pass",
     price: "¥16,000 (เด็ก ¥8,000)",
-    lines: "เส้นทางของ JR East (รวมสาย Yamanote) และเส้นทางพันธมิตรที่กำหนด ใช้กับ Tokyo Metro และ Toei ไม่ได้",
+    lines: "เส้นทางรถไฟของ JR East (รวมสาย Yamanote) และเส้นทางของผู้ให้บริการรายอื่นที่กำหนด ใช้กับ Tokyo Metro และ Toei ไม่ได้",
     validity: "3 วันติดกัน",
     who: "ตามเงื่อนไขในหน้าพาสของ JR East",
     where: "JR East หรือ Klook",
@@ -187,7 +187,7 @@ const whoFor = [
     ),
   },
   {
-    title: "ตั๋ว 24 ชั่วโมงคุ้มแบบเฉียดฉิว…",
+    title: "ตั๋ว 24 ชั่วโมงคุ้มยากกว่า…",
     desc: "ตั๋ว ¥1,000 ต้องนั่ง Tokyo Metro ช่วง 7–11 กม. 5 รอบ หรือช่วงสั้นที่สุด 6 รอบ ภายใน 24 ชั่วโมงจึงเริ่มคุ้ม ซึ่งเป็นจำนวนที่มากสำหรับหนึ่งวัน ยกเว้นคุณตั้งใจเดินทางข้ามเมือง ตรวจสอบเส้นทางก่อนซื้อตั๋วประเภทนี้",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -201,19 +201,19 @@ const whoFor = [
 const steps = [
   {
     title: "นับจำนวนรอบที่นั่งรถไฟใต้ดิน ไม่ใช่จำนวนวัน",
-    desc: "เวลานับเป็นชั่วโมงจากการใช้ครั้งแรก ไม่ได้นับตามวันในปฏิทิน ตั๋ว 24 ชั่วโมงที่ผ่านประตูตรวจตั๋วครั้งแรกเวลา 15:00 จึงใช้ได้ถึง 15:00 ของวันถัดไป วันที่เดินทางถึงตอนบ่ายและเช้าวันต่อมาจึงอยู่ใน 24 ชั่วโมงเดียวกัน ลองนับว่าในช่วงนั้นจะนั่ง Tokyo Metro และ Toei กี่รอบ ด้วยค่าโดยสารรอบละ ¥178–¥324 ตั๋ว ¥1,000 เริ่มคุ้มเมื่อนั่ง 5–6 รอบ",
+    desc: "เวลานับเป็นชั่วโมงจากการใช้ครั้งแรก ไม่ได้นับตามวันในปฏิทิน หากใช้ตั๋ว 24 ชั่วโมงผ่านประตูตรวจตั๋วครั้งแรกเวลา 15:00 จะใช้ได้ถึง 15:00 ของวันถัดไป การเดินทางช่วงบ่ายของวันที่มาถึงและช่วงเช้าของวันถัดไปจึงอยู่ภายในระยะเวลาใช้งาน 24 ชั่วโมงเดียวกัน ลองนับว่าในช่วงนั้นจะนั่ง Tokyo Metro และ Toei กี่รอบ ด้วยค่าโดยสารรอบละ ¥178–¥324 ตั๋ว ¥1,000 เริ่มคุ้มเมื่อนั่ง 5–6 รอบ",
   },
   {
-    title: "ตรวจสอบว่าเส้นทางเป็นรถไฟใต้ดินจริง",
+    title: "ตรวจสอบว่าเส้นทางที่จะใช้เป็นรถไฟใต้ดินที่พาสใช้ได้",
     desc: "พาสนี้ใช้กับ JR รวมถึงสาย Yamanote และรถไฟเอกชนไม่ได้ อาซากุสะ โอชิอาเกะ กินซ่า รปปงหงิ โอโมเตะซันโด และสึกิจิเป็นสถานีรถไฟใต้ดินทั้งหมด ส่วนชิบุยะ ชินจูกุ อุเอโนะ และอากิฮาบาระไปด้วยรถไฟใต้ดินได้ แต่ก็เป็นสถานีสาย Yamanote ที่คุณอาจเลือกนั่ง JR แทน",
   },
   {
     title: "ซื้อออนไลน์ก่อนเดินทาง",
-    desc: "หน้าเว็บอย่างเป็นทางการของ Tokyo Metro ขายพาสออนไลน์ทั้งแบบตั๋วปกติและแบบ QR ที่ส่งเข้ามือถือ Klook ก็ขายพาสเดียวกันและชำระเงินเป็นภาษาไทยได้ หน้ารายการของวันที่คุณเลือกจะบอกว่าใช้ QR โค้ดขึ้นรถไฟ หรือต้องไปรับตั๋ว และรับที่ไหน",
+    desc: "หน้าเว็บอย่างเป็นทางการของ Tokyo Metro ขายพาสออนไลน์ทั้งแบบตั๋วปกติและแบบ QR ที่ส่งเข้ามือถือ Klook ก็ขายพาสเดียวกัน และชำระเงินผ่านหน้าภาษาไทยได้ หน้ารายการของวันที่คุณเลือกจะบอกว่าใช้ QR โค้ดขึ้นรถไฟ หรือต้องไปรับตั๋ว และรับที่ไหน",
   },
   {
     title: "มีบัตร IC ไว้ด้วย",
-    desc: "แม้มีพาสแล้ว ก็ยังต้องใช้ Suica หรือ PASMO สำหรับ JR รถบัส และร้านสะดวกซื้อที่พาสใช้ไม่ได้ ในโตเกียวไม่มีใครใช้แค่พาสรถไฟใต้ดินอย่างเดียว การพกทั้งสองอย่างเป็นเรื่องปกติ",
+    desc: "แม้มีพาสแล้ว ก็ยังต้องใช้ Suica หรือ PASMO สำหรับ JR รถบัส และร้านสะดวกซื้อที่พาสใช้ไม่ได้ ไม่มีใครเดินทางในโตเกียวโดยใช้พาสรถไฟใต้ดินเพียงอย่างเดียว การพกทั้งพาสรถไฟใต้ดินและบัตร IC เป็นเรื่องปกติ",
   },
 ];
 
@@ -224,7 +224,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "Tokyo Subway Ticket 72 ชั่วโมง เริ่มนับเวลาเมื่อไร?",
-    a: `เริ่มนับเมื่อผ่านประตูตรวจตั๋วครั้งแรก ไม่ใช่ตอนซื้อและไม่ใช่เที่ยงคืน Tokyo Metro นับ 72 ชั่วโมงจากประตูแรก ตั๋วที่ใช้ครั้งแรกเวลา 14:00 วันจันทร์จึงใช้ได้ถึง 14:00 วันพฤหัสบดี ตั๋ว 24 และ 48 ชั่วโมงก็นับแบบเดียวกัน ข้อยกเว้นคือแบบ IC ที่โหลดลง PASMO ซึ่งขายเฉพาะผู้ใช้ smartEX และ Express Reservation จะนับจากเวลาที่ซื้อ ตรวจสอบที่ tokyometro.jp เมื่อ ${CHECKED}`,
+    a: `เริ่มนับเมื่อผ่านประตูตรวจตั๋วครั้งแรก ไม่ใช่ตอนซื้อและไม่ใช่เที่ยงคืน Tokyo Metro นับระยะเวลา 72 ชั่วโมงจากเวลาที่ผ่านประตูตรวจตั๋วครั้งแรก ตั๋วที่ใช้ครั้งแรกเวลา 14:00 วันจันทร์จึงใช้ได้ถึง 14:00 วันพฤหัสบดี ตั๋ว 24 และ 48 ชั่วโมงก็นับแบบเดียวกัน ข้อยกเว้นคือแบบ IC ที่โหลดลง PASMO ซึ่งขายเฉพาะผู้ใช้ smartEX และ Express Reservation จะนับจากเวลาที่ซื้อ ตรวจสอบที่ tokyometro.jp เมื่อ ${CHECKED}`,
   },
   {
     q: "Tokyo Subway Ticket ราคาเด็กเท่าไร?",
@@ -232,7 +232,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "ใช้ Tokyo Subway Ticket กับรถไฟ JR ได้ไหม?",
-    a: "ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ทุกสาย ส่วน JR (รวมสาย Yamanote และ Narita Express) รถไฟเอกชน และรถบัสต้องจ่ายแยก ให้จ่ายด้วย Suica หรือ PASMO ถ้าจะนั่ง JR ไปเที่ยวนอกโตเกียวแบบไปกลับในวันเดียว JR East มี JR TOKYO Wide Pass แยกต่างหาก ราคา ¥16,000 สำหรับ 3 วันติดกัน",
+    a: "ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ทุกสาย ส่วนหากนั่งรถไฟ JR (รวมสาย Yamanote และ Narita Express) รถไฟเอกชน หรือรถบัส ต้องจ่ายค่าโดยสารแยกต่างหาก ให้จ่ายด้วย Suica หรือ PASMO หากต้องการเดินทางไปเที่ยวนอกโตเกียวด้วยรถไฟ JR แบบไปเช้าเย็นกลับ JR East มี JR TOKYO Wide Pass จำหน่ายแยกต่างหาก ราคา ¥16,000 สำหรับ 3 วันติดกัน",
   },
   {
     q: "ซื้อ Tokyo Subway Ticket ที่สนามบินนาริตะหรือฮาเนดะได้ไหม?",
@@ -247,7 +247,7 @@ const moreQuestions = [
   },
   {
     q: "ควรซื้อตั๋วแบบกระดาษหรือแบบ QR?",
-    a: "เว็บไซต์อย่างเป็นทางการของ Tokyo Metro ขายทั้งสองแบบ คือ Tokyo Subway Ticket แบบปกติ และแบบ QR ที่แบ่งส่งไปยังมือถือหลายเครื่องได้เมื่อซื้อหลายใบ ตั้งแต่ 25 มีนาคม 2026 แบบ QR ใช้ผ่านประตูของ Tokyo Metro และ Toei Subway ได้โดยตรง ซื้อและใช้งานได้ในมือถือเครื่องเดียว ระยะเวลาใช้งานและราคาเท่ากันทั้งสองแบบ",
+    a: "เว็บไซต์อย่างเป็นทางการของ Tokyo Metro ขายทั้งสองแบบ คือ Tokyo Subway Ticket แบบปกติ และแบบ QR ที่แบ่งส่งไปยังมือถือหลายเครื่องได้เมื่อซื้อหลายใบ ตั้งแต่ 25 มีนาคม 2026 แบบ QR ใช้ผ่านประตูตรวจตั๋วของ Tokyo Metro และ Toei Subway ได้โดยตรง ซื้อและใช้งานได้ในมือถือเครื่องเดียว ระยะเวลาใช้งานและราคาเท่ากันทั้งสองแบบ",
   },
   {
     q: "ใช้ Tokyo Subway Ticket ไป Tokyo Skytree ได้ไหม?",
@@ -267,17 +267,17 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(tokyoSubwayTicketSameDayPrep[0], LOCALE, {
     label: "ทัวร์รถบัสเที่ยวโตเกียว 1 วัน",
     ctaLabel: "ดูทัวร์โตเกียว 1 วัน →",
-    why: "ทัวร์พร้อมไกด์พาเที่ยวสวนพระราชวังอิมพีเรียล อาซากุสะ และ Skytree สำหรับวันที่ไม่อยากวางแผนเปลี่ยนสายรถไฟใต้ดิน ทัวร์ขายตามวันที่ จึงควรตรวจสอบวันที่ต้องการก่อนพาสเริ่มนับเวลา",
+    why: "ทัวร์พร้อมไกด์พาเที่ยวสวนพระราชวังอิมพีเรียล อาซากุสะ และ Skytree สำหรับวันที่ไม่อยากวางแผนเปลี่ยนสายรถไฟใต้ดิน ทัวร์ต้องจองตามวันเดินทาง จึงควรตรวจสอบวันที่ต้องการก่อนเริ่มใช้พาส",
   }),
   withKlookLocale(tokyoSubwayTicketSameDayPrep[1], LOCALE, {
     label: "ตั๋ว Keisei Skyliner",
     ctaLabel: "ดูตั๋ว Skyliner →",
-    why: "พาสใช้กับรถไฟจากสนามบินไม่ได้ Skyliner วิ่งจากนาริตะไปอุเอโนะ ซึ่งคุณเริ่มใช้พาสรอบแรกได้ด้วยสายกินซ่าหรือสายฮิบิยะ",
+    why: "พาสใช้กับรถไฟจากสนามบินไม่ได้ Skyliner วิ่งจากสนามบินนาริตะไปอุเอโนะ ซึ่งคุณเริ่มใช้พาสได้ด้วยรถไฟใต้ดินสายกินซ่าหรือสายฮิบิยะ",
   }),
   withKlookLocale(tokyoSubwayTicketSameDayPrep[2], LOCALE, {
     label: "Klook eSIM ญี่ปุ่น",
     ctaLabel: "ดู eSIM บน Klook →",
-    why: "Tokyo Subway Ticket แบบ QR อยู่ในมือถือ จึงต้องมีอินเทอร์เน็ตมือถือใช้ได้ตั้งแต่โถงขาเข้า ไม่ใช่รอ Wi-Fi ที่โรงแรม",
+    why: "Tokyo Subway Ticket แบบ QR ใช้งานผ่านโทรศัพท์มือถือ จึงต้องมีอินเทอร์เน็ตมือถือใช้ได้ตั้งแต่โถงผู้โดยสารขาเข้า โดยไม่ต้องรอ Wi-Fi ที่โรงแรม",
   }),
 ];
 
@@ -299,7 +299,7 @@ const bundleTours = [
   }),
   withKlookLocale(naritaBusSubwayCombo, LOCALE, {
     title: "รถบัสสนามบินนาริตะ + Hakone Freepass หรือ Tokyo Subway Ticket 24 ชั่วโมง",
-    desc: "รถบัสลีมูซีนจากสนามบินขายรวมกับพาสรถไฟใต้ดินหรือ Hakone Freepass",
+    desc: "ตั๋วรถบัสลีมูซีนจากสนามบินขายเป็นชุดร่วมกับพาสรถไฟใต้ดินหรือ Hakone Freepass",
   }),
   withKlookLocale(tokyoSightseeingBusTour, LOCALE, {
     title: "ทัวร์รถบัสเที่ยวโตเกียว 1 วัน",
@@ -378,7 +378,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             </span>
           </h1>
           <p className={styles.heroSubtitle}>
-            นั่ง Tokyo Metro และ Toei Subway ได้ทุกสายไม่จำกัดรอบเป็นเวลา 24, 48 หรือ 72 ชั่วโมงนับจากประตูตรวจตั๋วแรก หลังปรับราคาเดือนมีนาคม 2026 ราคาผู้ใหญ่ ¥1,000, ¥1,500 หรือ ¥2,000 ซื้อได้ที่นาริตะ ฮาเนดะ หรือ BicCamera และควรเลือกแบบไหนสำหรับทริปโตเกียว 2, 3, 4, 5 หรือ 7 วัน
+            นั่ง Tokyo Metro และ Toei Subway ได้ทุกสายไม่จำกัดรอบเป็นเวลา 24, 48 หรือ 72 ชั่วโมงนับจากเวลาที่ผ่านประตูตรวจตั๋วครั้งแรก หลังปรับราคาเดือนมีนาคม 2026 ราคาผู้ใหญ่ ¥1,000, ¥1,500 หรือ ¥2,000 ซื้อได้ที่นาริตะ ฮาเนดะ หรือ BicCamera และควรเลือกแบบไหนสำหรับทริปโตเกียว 2, 3, 4, 5 หรือ 7 วัน
           </p>
           <div className={styles.heroBadges}>
             {[`อัปเดต ${updatedLabel}`, "ราคาอย่างเป็นทางการ", "คำนวณว่านั่งกี่รอบถึงคุ้ม"].map((t) => (
@@ -399,7 +399,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ตรวจสอบล่าสุด: {LAST_CHECKED} จาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการของ Tokyo Metro</a> <a href={PRICE_NOTICE} target="_blank" rel="noopener">ประกาศเปลี่ยนราคาของ Tokyo Metro / Toei วันที่ 30 มกราคม 2026</a> และ<a href={OFFICIAL_FARES} target="_blank" rel="noopener">ตารางค่าโดยสารของ Tokyo Metro</a>
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
-            ดูวันที่ของ Tokyo Subway Ticket บน Klook →
+            ตรวจสอบวันเดินทางสำหรับ Tokyo Subway Ticket บน Klook →
           </KlookLink>
         </section>
 
@@ -407,7 +407,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>คำตอบสั้น ๆ</span>
+            <span className={styles.verdictLabel}>สรุปข้อมูลสำคัญ</span>
           </div>
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
@@ -429,7 +429,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>สรุป:</strong> ตั๋ว 72 ชั่วโมงราคา ¥2,000 ตกประมาณวันละ ¥667 นั่ง Tokyo Metro ระยะสั้น 4 รอบก็เกินแล้ว ตั๋วนี้จึงมักคุ้ม ส่วนตั๋ว 24 ชั่วโมงราคา ¥1,000 ต้องนั่ง 5–6 รอบในช่วงเวลาเดียว ซึ่งเป็นวันที่ยุ่งกว่าที่คนส่วนใหญ่เที่ยวกัน เวลาเริ่มนับเมื่อใช้ครั้งแรก ไม่ใช่ตอนซื้อ ไม่ว่าแบบไหนก็ใช้กับ JR ไม่ได้ จึงนั่งสาย Yamanote ไม่ได้ ราคาและค่าโดยสารตรวจสอบเมื่อ {CHECKED}
+              <strong>สรุป:</strong> ตั๋ว 72 ชั่วโมงราคา ¥2,000 เฉลี่ยประมาณวันละ ¥667 หากนั่ง Tokyo Metro ระยะสั้นวันละ 4 รอบ ค่าโดยสารรวมก็เกินราคาเฉลี่ยต่อวันแล้ว ตั๋วนี้จึงมักคุ้ม ส่วนตั๋ว 24 ชั่วโมงราคา ¥1,000 ต้องนั่ง 5–6 รอบภายใน 24 ชั่วโมง ซึ่งมากกว่าจำนวนรอบที่นักท่องเที่ยวส่วนใหญ่เดินทางในหนึ่งวัน เวลาเริ่มนับเมื่อใช้ครั้งแรก ไม่ใช่ตอนซื้อ ตั๋วทุกประเภทใช้กับรถไฟ JR ไม่ได้ รวมถึงสาย Yamanote ราคาและค่าโดยสารตรวจสอบเมื่อ {CHECKED}
             </p>
             <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
               ดู Tokyo Subway Ticket บน Klook →
@@ -448,10 +448,10 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ผู้ใหญ่ 24 ชั่วโมง ¥1,000, 48 ชั่วโมง ¥1,500 และ 72 ชั่วโมง ¥2,000 เด็กจ่ายครึ่งราคา พาสนี้ใช้ได้กับ<strong>Tokyo Metro และ Toei Subway ทุกสาย</strong> ซึ่งสำคัญเพราะทั้งสองเป็นคนละบริษัทและคิดค่าโดยสารแยกกัน
           </p>
-          <Table head={["พาส", "ผู้ใหญ่", "เด็ก", "ราคาต่อวัน", `ก่อน ${PRICE_CHANGE}`, "เส้นทาง", "ซื้อที่ไหน"]}>
+          <Table head={["พาส", "ผู้ใหญ่", "เด็ก", "ราคาเฉลี่ยต่อวัน", `ก่อน ${PRICE_CHANGE}`, "เส้นทาง", "ซื้อที่ไหน"]}>
             <tr>
               <td colSpan={7} style={{ fontSize: "0.9rem" }}>
-                <strong>ถ้าไม่แน่ใจ เลือกตั๋ว 72 ชั่วโมง:</strong> ¥2,000 ตกประมาณวันละ ¥667 นั่ง Tokyo Metro ระยะสั้นวันละ 4 รอบก็เกินแล้ว ตั๋ว 24 ชั่วโมงคุ้มเฉพาะวันที่นั่ง 5–6 รอบ
+                <strong>หากไม่แน่ใจ ให้เลือกตั๋ว 72 ชั่วโมง</strong> ราคา ¥2,000 เฉลี่ยประมาณวันละ ¥667 หากนั่ง Tokyo Metro ระยะสั้นวันละ 4 รอบ ค่าโดยสารรวมก็เกินราคาเฉลี่ยต่อวันแล้ว ตั๋ว 24 ชั่วโมงคุ้มเฉพาะวันที่นั่ง 5–6 รอบ
               </td>
             </tr>
             {priceRows.map((row) => (
@@ -467,7 +467,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED} ราคาผู้ใหญ่และเด็กจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการของ Tokyo Metro</a> ราคาก่อนเดือนมีนาคมจาก<a href={PRICE_NOTICE} target="_blank" rel="noopener">ประกาศของ Tokyo Metro / Toei วันที่ 30 มกราคม 2026</a> ซึ่งกำหนดราคาใหม่ตั้งแต่ 14 มีนาคม 2026 คอลัมน์ราคาต่อวันเป็นการหารธรรมดา ไม่ใช่ตัวเลขอย่างเป็นทางการ
+            ตรวจสอบล่าสุด: {LAST_CHECKED} ราคาผู้ใหญ่และเด็กจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการของ Tokyo Metro</a> ราคาก่อนการปรับราคาในเดือนมีนาคมอ้างอิงจาก<a href={PRICE_NOTICE} target="_blank" rel="noopener">ประกาศของ Tokyo Metro / Toei วันที่ 30 มกราคม 2026</a> ซึ่งกำหนดราคาใหม่ตั้งแต่ 14 มีนาคม 2026 ราคาเฉลี่ยต่อวันในตารางคำนวณจากราคาตั๋วหารด้วยจำนวนวัน ไม่ใช่ราคาที่ประกาศอย่างเป็นทางการ
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
             ดูราคา Tokyo Subway Ticket ตามวันเดินทางบน Klook →
@@ -496,7 +496,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             <strong>ผู้ใหญ่ ¥2,000 และเด็ก ¥1,000</strong> ขึ้นจาก ¥1,500 และ ¥750 ก่อน 14 มีนาคม 2026 เฉลี่ย 3 วันตกประมาณวันละ ¥667 เทียบกับตั๋ว 24 ชั่วโมงใบละ ¥1,000 จึงเป็นแบบที่ราคาต่อวันถูกที่สุดในสามแบบ
           </p>
           <p className={styles.bodyText}>
-            72 ชั่วโมงนับจากประตูตรวจตั๋วแรกที่ผ่าน ไม่ใช่ตอนซื้อ ตั๋วที่ใช้ครั้งแรกเวลา 14:00 วันจันทร์จึงใช้ได้ถึง 14:00 วันพฤหัสบดี หน้าภาษาญี่ปุ่นของ Tokyo Metro จำกัดจำนวนตั๋วที่ขายไม่เกินจำนวนวันที่พำนัก และจะตรวจพาสปอร์ตเมื่อซื้อในญี่ปุ่น ราคาจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการ</a> ตรวจสอบเมื่อ {CHECKED}
+            ระยะเวลา 72 ชั่วโมงเริ่มนับจากเวลาที่ผ่านประตูตรวจตั๋วครั้งแรก ไม่ใช่เวลาที่ซื้อ ตั๋วที่ใช้ครั้งแรกเวลา 14:00 วันจันทร์จึงใช้ได้ถึง 14:00 วันพฤหัสบดี เว็บไซต์ภาษาญี่ปุ่นของ Tokyo Metro ระบุว่าจำนวนตั๋วที่ซื้อได้ต้องไม่เกินจำนวนวันที่พำนัก และจะตรวจพาสปอร์ตเมื่อซื้อในญี่ปุ่น ราคาจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการ</a> ตรวจสอบเมื่อ {CHECKED}
           </p>
         </section>
 
@@ -505,9 +505,9 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>เริ่มคุ้มเมื่อไร</span>
           <h2 className={styles.sectionTitle}>Tokyo Subway Ticket คุ้มไหม?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ตั๋ว 72 ชั่วโมงคุ้มสำหรับทริปที่เดินทางด้วยรถไฟใต้ดินเป็นหลักแทบทุกแบบ ส่วนตั๋ว 24 ชั่วโมงคุ้มเฉพาะวันที่เดินทางมาก ตารางนี้นับว่าต้องนั่งด้วยบัตร IC ทีละรอบกี่รอบ ค่าโดยสารจึงเกินราคาพาส
+            ตั๋ว 72 ชั่วโมงคุ้มสำหรับทริปที่เดินทางด้วยรถไฟใต้ดินเป็นหลักแทบทุกแบบ ส่วนตั๋ว 24 ชั่วโมงคุ้มเฉพาะวันที่เดินทางมาก ตารางนี้แสดงจำนวนรอบที่ต้องนั่งเมื่อจ่ายด้วยบัตร IC ค่าโดยสารรวมจึงจะเกินราคาพาส
           </p>
-          <Table head={["พาส (ผู้ใหญ่)", "รอบละ ¥178 (1–6 กม.)", "รอบละ ¥209 (7–11 กม.)", "ความถี่ที่ต้องนั่ง"]}>
+          <Table head={["พาส (ผู้ใหญ่)", "รอบละ ¥178 (1–6 กม.)", "รอบละ ¥209 (7–11 กม.)", "จำนวนรอบที่ต้องนั่ง"]}>
             {breakEvenRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.pass}</td>
@@ -518,7 +518,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ราคาพาสและค่าโดยสารบัตร IC ของ Tokyo Metro ตรวจสอบที่ tokyometro.jp เมื่อ {CHECKED} จำนวนรอบคือราคาพาสหารด้วยค่าโดยสาร 1 รอบแล้วปัดขึ้น Toei Subway กำหนดค่าโดยสารของตัวเอง จึงไม่ได้นำมาใช้ที่นี่
+            ราคาพาสและค่าโดยสารบัตร IC ของ Tokyo Metro ตรวจสอบที่ tokyometro.jp เมื่อ {CHECKED} จำนวนรอบคือราคาพาสหารด้วยค่าโดยสาร 1 รอบแล้วปัดขึ้น Toei Subway มีอัตราค่าโดยสารแยกต่างหาก จึงไม่ได้นำมาคำนวณในตารางนี้
           </p>
 
           <h3 style={h3Style}>นั่งวันละกี่รอบ Tokyo Subway Ticket ถึงถูกกว่า?</h3>
@@ -542,7 +542,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED} ค่าโดยสารจาก<a href={OFFICIAL_FARES} target="_blank" rel="noopener">หน้าค่าโดยสารตั๋วปกติ</a>ของ Tokyo Metro (บัตร IC 1–6 กม. ¥178, 7–11 กม. ¥209, 12–19 กม. ¥252) ราคาพาสจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket</a> ยอดรวมเป็นการคูณธรรมดา
+            ตรวจสอบล่าสุด: {LAST_CHECKED} ค่าโดยสารจาก<a href={OFFICIAL_FARES} target="_blank" rel="noopener">หน้าค่าโดยสารตั๋วปกติ</a>ของ Tokyo Metro (บัตร IC 1–6 กม. ¥178, 7–11 กม. ¥209, 12–19 กม. ¥252) ราคาพาสจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket</a> ค่าโดยสารรวมคำนวณจากจำนวนรอบคูณด้วยค่าโดยสารต่อรอบ
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "0.75rem" }}>
             จอง Tokyo Subway Ticket บน Klook →
@@ -552,13 +552,13 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             label="จองพร้อมกัน"
             heading="สิ่งที่ควรจองพร้อม Tokyo Subway Ticket"
             headingLevel={3}
-            intro="พาสใช้ได้กับรถไฟใต้ดินเท่านั้น รถไฟจากสนามบิน ทัวร์พร้อมไกด์ 1 วัน และอินเทอร์เน็ตมือถือสำหรับตั๋วแบบ QR ต้องเตรียมแยก ทัวร์ขายตามวันที่ จึงควรตรวจสอบที่ว่างและเงื่อนไขการยกเลิกในแต่ละรายการก่อนเดินทาง"
+            intro="พาสใช้ได้กับรถไฟใต้ดินเท่านั้น คุณต้องเตรียมตั๋วรถไฟจากสนามบิน ทัวร์พร้อมไกด์ 1 วัน และอินเทอร์เน็ตมือถือสำหรับใช้ตั๋วแบบ QR แยกต่างหาก ทัวร์ต้องจองตามวันเดินทาง จึงควรตรวจสอบจำนวนที่ว่างและเงื่อนไขการยกเลิกของแต่ละรายการก่อนเดินทาง"
             items={tripPrep}
           />
 
           <h3 style={h3Style}>ถ้าไม่ใช้พาส นั่งรถไฟใต้ดินรอบเดียวราคาเท่าไร?</h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            นี่คือค่าโดยสารเที่ยวเดียวตามระยะทางที่ Tokyo Metro ประกาศ คอลัมน์บัตร IC คือยอดที่ Suica หรือ PASMO หัก ซึ่งถูกกว่าตั๋วกระดาษเล็กน้อยในทุกช่วง
+            นี่คือค่าโดยสารเที่ยวเดียวตามระยะทางที่ Tokyo Metro ประกาศ คอลัมน์บัตร IC แสดงค่าโดยสารที่หักจากบัตร Suica หรือ PASMO ซึ่งต่ำกว่าราคาตั๋วกระดาษเล็กน้อยในทุกช่วงระยะทาง
           </p>
           <Table head={["ระยะทาง", "ผู้ใหญ่ บัตร IC", "ผู้ใหญ่ ตั๋วกระดาษ", "เด็ก บัตร IC"]}>
             {fareRows.map((row) => (
@@ -574,10 +574,10 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             การนั่งรถไฟใต้ดินในใจกลางโตเกียวส่วนใหญ่อยู่ในสองช่วงแรก จึงคิดประมาณรอบละ ¥178–¥209 ตั๋ว 72 ชั่วโมงราคา ¥2,000 ซึ่งตกวันละประมาณ ¥667 ถูกกว่าเมื่อนั่งระยะสั้นวันละ 4 รอบ ซึ่งเป็นจำนวนปกติเมื่อเปลี่ยนสายสองสามครั้งในการออกไปเที่ยวแต่ละครั้ง Tokyo Metro 24-hour Ticket (¥700) ที่ถูกกว่าใช้ได้เฉพาะเครือข่าย Tokyo Metro จึงน่าเทียบเฉพาะวันที่ไม่นั่ง Toei เลย
           </p>
           <p className={styles.bodyText} style={noteStyle}>
-            ค่าโดยสารจากตารางค่าโดยสารของ Tokyo Metro ตรวจสอบเมื่อ {CHECKED} ค่าโดยสารผู้ใหญ่รวมค่าธรรมเนียมสิ่งอำนวยความสะดวกสำหรับผู้พิการ ¥10 แล้ว
+            ค่าโดยสารจากตารางค่าโดยสารของ Tokyo Metro ตรวจสอบเมื่อ {CHECKED} ค่าโดยสารผู้ใหญ่รวมค่าธรรมเนียมเพื่อพัฒนาสิ่งอำนวยความสะดวกสำหรับผู้พิการ ¥10 แล้ว
           </p>
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "1rem" }}>
-            ดูวันที่ของ Tokyo Subway Ticket บน Klook →
+            ตรวจสอบวันเดินทางสำหรับ Tokyo Subway Ticket บน Klook →
           </KlookLink>
         </section>
 
@@ -586,7 +586,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>เปรียบเทียบ</span>
           <h2 className={styles.sectionTitle}>Tokyo Subway Ticket, Suica หรือ JR TOKYO Wide Pass: ควรซื้อแบบไหน?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            วันที่เที่ยวในโตเกียวด้วยรถไฟใต้ดิน เลือก Tokyo Subway Ticket เพราะ ¥2,000 ใช้ Tokyo Metro และ Toei ได้ 3 วัน ส่วนวันที่นั่งแค่ 2–3 รอบ หรือวันที่เดินทางด้วยสาย Yamanote ของ JR เป็นหลัก Suica หรือ PASMO ดีกว่า <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>JR TOKYO Wide Pass</Link> ราคา ¥16,000 ใช้คนละแบบ สำหรับเที่ยวนอกเมืองแบบไปกลับในวันเดียวด้วย JR เช่น นิกโก้หรือคารุอิซาวะ และใช้กับ Tokyo Metro หรือ Toei ไม่ได้เลย
+            วันที่เที่ยวในโตเกียวด้วยรถไฟใต้ดิน เลือก Tokyo Subway Ticket เพราะ ¥2,000 ใช้ Tokyo Metro และ Toei ได้ 3 วัน ส่วนวันที่นั่งแค่ 2–3 รอบ หรือวันที่เดินทางด้วยสาย Yamanote ของ JR เป็นหลัก Suica หรือ PASMO ดีกว่า <Link href="/th/guides/transport/tokyo-wide-pass" style={linkStyle}>JR TOKYO Wide Pass</Link> ราคา ¥16,000 มีวัตถุประสงค์การใช้งานที่แตกต่างออกไป เหมาะสำหรับการเดินทางไปเที่ยวเมืองอื่นด้วยรถไฟ JR แบบไปเช้าเย็นกลับ เช่น นิกโก้หรือคารุอิซาวะ และใช้กับ Tokyo Metro หรือ Toei ไม่ได้เลย
           </p>
           <Table head={["ตั๋ว", "ราคาผู้ใหญ่", "เส้นทาง", "ระยะเวลาใช้งาน", "ใครซื้อได้", "ซื้อที่ไหน"]}>
             <tr>
@@ -615,7 +615,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>ตามจำนวนวัน</span>
           <h2 className={styles.sectionTitle}>แผนเที่ยวโตเกียว 2, 3, 4, 5 หรือ 7 วัน ควรใช้ Tokyo Subway Ticket แบบไหน?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            เลือกตามจำนวนวันที่นั่งรถไฟใต้ดิน ไม่ใช่ตามจำนวนวันทั้งทริป 48 ชั่วโมงสำหรับเที่ยวในเมือง 2 วัน 72 ชั่วโมงสำหรับ 3 หรือ 4 วัน และ 72 ชั่วโมงร่วมกับบัตร IC เมื่อมีวันไปเที่ยวนอกโตเกียว เพราะพาสใช้ได้เฉพาะเครือข่ายรถไฟใต้ดินและยังนับเวลาต่อในวันที่คุณออกนอกเมือง
+            เลือกตามจำนวนวันที่นั่งรถไฟใต้ดิน ไม่ใช่ตามจำนวนวันทั้งทริป 48 ชั่วโมงสำหรับเที่ยวในเมือง 2 วัน 72 ชั่วโมงสำหรับ 3 หรือ 4 วัน และ 72 ชั่วโมงร่วมกับบัตร IC เมื่อมีวันไปเที่ยวนอกโตเกียว เพราะพาสใช้ได้เฉพาะเครือข่ายรถไฟใต้ดิน และระยะเวลาใช้งานยังคงนับต่อเนื่องแม้ในวันที่คุณเดินทางออกนอกเมือง
           </p>
           <Table head={["จำนวนวัน", "ตั๋ว", "เหตุผล", "แผนเที่ยวรายวัน"]}>
             <tr>
@@ -635,7 +635,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED} ราคาและการนับเวลาจากประตูแรกจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการ</a> แผนเที่ยวรายวันเป็นแผนการเดินทางของเว็บไซต์นี้
+            ตรวจสอบล่าสุด: {LAST_CHECKED} ราคาตั๋วและหลักเกณฑ์การนับระยะเวลาใช้งานจากการผ่านประตูตรวจตั๋วครั้งแรก อ้างอิงจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการ</a> แผนเที่ยวรายวันเป็นแผนการเดินทางของเว็บไซต์นี้
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <Link href="/guides/attractions/tokyo-2-day-itinerary">แผนเที่ยวโตเกียว 2 วัน (ภาษาอังกฤษ)</Link> วางเส้นทางด้วยตั๋ว 48 ชั่วโมงใบเดียว และ<Link href="/guides/attractions/tokyo-3-day-itinerary">แผนเที่ยว 3 วัน (ภาษาอังกฤษ)</Link> ใช้ตั๋ว 72 ชั่วโมงใบเดียว <Link href="/guides/attractions/tokyo-4-day-itinerary">แผนเที่ยว 4 วัน (ภาษาอังกฤษ)</Link> เริ่มนับ 72 ชั่วโมงในวันที่ 1 จึงใช้ได้ถึงเช้าวันที่ 4 <Link href="/guides/attractions/tokyo-5-day-itinerary">แผนเที่ยว 5 วัน (ภาษาอังกฤษ)</Link> ใช้พาสเฉพาะวันเที่ยวในเมือง และ<Link href="/guides/attractions/tokyo-7-day-itinerary">แผนเที่ยว 7 วัน (ภาษาอังกฤษ)</Link> ใช้ตั๋ว 24 ชั่วโมงในวันที่นั่งรถไฟใต้ดินมาก เพราะมีวันเที่ยวนอกเมืองคั่นอยู่
@@ -645,9 +645,9 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
         {/* Where to buy */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>ซื้อที่ไหน</span>
-          <h2 className={styles.sectionTitle}>ซื้อ Tokyo Subway Ticket ที่ไหน: สนามบิน, BicCamera หรือใบยืนยันการจองของ Klook?</h2>
+          <h2 className={styles.sectionTitle}>ซื้อ Tokyo Subway Ticket ได้ที่ไหน: สนามบิน, BicCamera หรือจองผ่าน Klook?</h2>
           <p className={styles.bodyText}>
-            ซื้อได้ที่เคาน์เตอร์โถงขาเข้านาริตะหรือฮาเนดะ สำนักงานขายตั๋วรายเดือนและจุดบริการนักท่องเที่ยวของ Tokyo Metro, BicCamera 12 สาขา หรือซื้อออนไลน์ก่อนเดินทาง ตามรายชื่อจุดขายของ Tokyo Metro จะมีการตรวจพาสปอร์ตเมื่อซื้อในญี่ปุ่น และหน้าเว็บอย่างเป็นทางการขายออนไลน์ทั้งตั๋วปกติและแบบ QR ที่ส่งไปยังมือถือหลายเครื่องได้
+            ซื้อได้ที่เคาน์เตอร์โถงขาเข้านาริตะหรือฮาเนดะ สำนักงานจำหน่ายตั๋วโดยสารประจำและศูนย์บริการนักท่องเที่ยวของ Tokyo Metro, BicCamera 12 สาขา หรือซื้อออนไลน์ก่อนเดินทาง ตามรายชื่อจุดขายของ Tokyo Metro ผู้ซื้อตั๋วในญี่ปุ่นต้องแสดงพาสปอร์ต และหน้าเว็บอย่างเป็นทางการขายออนไลน์ทั้งตั๋วปกติและแบบ QR ที่ส่งไปยังมือถือหลายเครื่องได้
           </p>
           <Table head={["ที่ไหน", "จุดขายตามรายชื่อของ Tokyo Metro"]}>
             <tr>
@@ -666,10 +666,10 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ตรวจสอบล่าสุด: {LAST_CHECKED} จาก<a href={SALES_LIST} target="_blank" rel="noopener">รายชื่อจุดขาย (PDF)</a>ของ Tokyo Metro และ<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket</a> เวลาทำการแตกต่างกันตามเคาน์เตอร์ รายชื่อระบุเวลาของเคาน์เตอร์ในสถานีไว้
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            ตั้งแต่ 25 มีนาคม 2026 ตั๋วแบบ QR ใช้ผ่านประตูของ Tokyo Metro และ Toei Subway ได้โดยตรง ซื้อและใช้งานได้ในมือถือเครื่องเดียว ถ้าซื้อผ่าน Klook หน้ารายการของวันที่คุณเลือกจะบอกว่าใช้ QR โค้ดขึ้นรถไฟ หรือต้องนำใบยืนยันการจองไปแลกเป็นตั๋ว และแลกที่ไหน รายชื่อของ Tokyo Metro ยังระบุว่าการแสดง Tokyo Subway Ticket ที่ BicCamera และ Sofmap จะได้ส่วนลดเพิ่มสูงสุด 7% สำหรับเครื่องใช้ไฟฟ้าปลอดภาษี ยกเว้นสินค้าบางรายการ
+            ตั้งแต่ 25 มีนาคม 2026 ตั๋วแบบ QR ใช้ผ่านประตูตรวจตั๋วของ Tokyo Metro และ Toei Subway ได้โดยตรง ซื้อและใช้งานได้ในมือถือเครื่องเดียว ถ้าซื้อผ่าน Klook หน้ารายการของวันที่คุณเลือกจะบอกว่าใช้ QR โค้ดขึ้นรถไฟ หรือต้องนำใบยืนยันการจองไปแลกเป็นตั๋ว และแลกที่ไหน รายชื่อของ Tokyo Metro ยังระบุว่าการแสดง Tokyo Subway Ticket ที่ BicCamera และ Sofmap จะได้ส่วนลดเพิ่มสูงสุด 7% เมื่อซื้อเครื่องใช้ไฟฟ้าแบบปลอดภาษี ยกเว้นสินค้าบางรายการ
           </p>
           <p className={styles.bodyText}>
-            ถ้าเดินทางมาด้วยเครื่องบิน พาสใช้กับช่วงจากสนามบินไม่ได้ หน้าสนามบินของ Tokyo Metro ระบุชุดตั๋วที่รวมช่วงนี้ไว้ ได้แก่ Keisei Skyliner &amp; Tokyo Subway Ticket และ Limousine &amp; Subway Pass จากนาริตะ และ Limousine &amp; Subway Pass จากฮาเนดะ <Link href="/guides/transport/tokyo-airport-limousine-bus">คู่มือรถบัสลีมูซีนสนามบินโตเกียว (ภาษาอังกฤษ)</Link> มีข้อมูลส่วนรถบัสของชุดตั๋ว คือค่าโดยสารและเวลาตามเส้นทาง <Link href="/guides/transport/skyliner-vs-nex">เปรียบเทียบ Skyliner กับ N&apos;EX (ภาษาอังกฤษ)</Link> ช่วยเลือกรถไฟสนามบินที่เหมาะกับสถานีใกล้โรงแรม และ<Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบเส้นทางเข้าเมือง
+            หากเดินทางมาด้วยเครื่องบิน พาสนี้ใช้เดินทางจากสนามบินเข้าเมืองไม่ได้ หน้าข้อมูลการเดินทางจากสนามบินของ Tokyo Metro ระบุชุดตั๋วที่รวมการเดินทางจากสนามบินเข้าเมืองไว้ ได้แก่ Keisei Skyliner &amp; Tokyo Subway Ticket และ Limousine &amp; Subway Pass จากนาริตะ และ Limousine &amp; Subway Pass จากฮาเนดะ <Link href="/guides/transport/tokyo-airport-limousine-bus">คู่มือรถบัสลีมูซีนสนามบินโตเกียว (ภาษาอังกฤษ)</Link> มีข้อมูลรถบัสที่รวมอยู่ในชุดตั๋ว ทั้งค่าโดยสารและเวลาเดินทางในแต่ละเส้นทาง <Link href="/guides/transport/skyliner-vs-nex">เปรียบเทียบ Skyliner กับ N&apos;EX (ภาษาอังกฤษ)</Link> ช่วยเลือกรถไฟสนามบินที่เหมาะกับสถานีใกล้โรงแรม และ<Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบเส้นทางเข้าเมือง
           </p>
           <h3 style={h3Style}>ใครซื้อ Tokyo Subway Ticket ได้บ้าง?</h3>
           <p className={styles.bodyText}>
@@ -693,10 +693,10 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>สิ่งที่ใช้ไม่ได้</span>
           <h2 className={styles.sectionTitle}>Tokyo Subway Ticket ใช้กับรถไฟ JR ได้ไหม?</h2>
           <p className={styles.bodyText}>
-            ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ดังนั้น JR รวมถึงสาย Yamanote และรถไฟเอกชนต้องจ่ายแยก ในโตเกียวข้อนี้มีผลมาก สาย Yamanote ที่เชื่อมชิบุยะ ชินจูกุ ชินางาวะ โตเกียว และอุเอโนะเป็นของ JR สายชูโอและสายโซบุก็เป็นของ JR สาย Seibu Ikebukuro ก็เป็นรถไฟเอกชน ซึ่งสำคัญถ้าคุณมี<Link href="/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets">ตั๋ว Warner Bros. Studio Tour Tokyo</Link> เพราะรถไฟ Seibu จากอิเคบุคุโระไปโทชิมะเอ็นใช้พาสไม่ได้ แต่สายโอเอโดะของ Toei จากชินจูกุไปสถานีเดียวกันใช้ได้ โทโยสุก็เช่นกัน พาสใช้ไปสถานีโทโยสุบนสายยูราคุโจได้ ซึ่งเดินไป teamLab Planets 10 นาที แต่ใช้กับยูริคาโมเมะไปชินโทโยสุไม่ได้ ดูทางเดินและราคาตามวันได้ที่<Link href="/th/guides/attractions/teamlab-planets-tickets">ตั๋ว teamLab Planets</Link>
+            ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ดังนั้น หากนั่งรถไฟ JR รวมถึงสาย Yamanote หรือรถไฟเอกชน ต้องจ่ายค่าโดยสารแยกต่างหาก ข้อจำกัดนี้มีผลมากต่อการเดินทางในโตเกียว สาย Yamanote ที่เชื่อมชิบุยะ ชินจูกุ ชินางาวะ โตเกียว และอุเอโนะเป็นของ JR สายชูโอและสายโซบุก็เป็นของ JR สาย Seibu Ikebukuro ก็เป็นรถไฟเอกชน ซึ่งควรทราบไว้หากคุณมี<Link href="/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets">ตั๋ว Warner Bros. Studio Tour Tokyo</Link> เพราะใช้พาสนั่งรถไฟ Seibu จากอิเคบุคุโระไปโทชิมะเอ็นไม่ได้ แต่ใช้นั่งรถไฟใต้ดินสายโอเอโดะของ Toei จากชินจูกุไปสถานีเดียวกันได้ โทโยสุก็เช่นกัน พาสใช้ไปสถานีโทโยสุบนสายยูราคุโจได้ ซึ่งเดินไป teamLab Planets 10 นาที แต่ใช้กับยูริคาโมเมะไปชินโทโยสุไม่ได้ ดูเส้นทางเดินและราคาตามวันเข้าชมได้ที่<Link href="/th/guides/attractions/teamlab-planets-tickets">คู่มือตั๋ว teamLab Planets</Link>
           </p>
           <p className={styles.bodyText}>
-            ถ้านั่งแค่ JR ให้แตะ Suica หรือ PASMO และจ่ายค่าโดยสารเที่ยวเดียว ส่วนจะเลือกบัตรไหนดูได้ที่<Link href="/guides/transport/ic-cards-japan">เปรียบเทียบ Suica กับ PASMO (ภาษาอังกฤษ)</Link> สถานี JR หลายแห่งมีสถานีรถไฟใต้ดินอยู่ใกล้ ๆ จึงควรเช็กเส้นทางรถไฟใต้ดินในแอปแผนที่ก่อนจ่ายค่า JR ถ้าแผนการเดินทางของคุณใช้สาย Yamanote มากกว่ารถไฟใต้ดิน <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> อธิบายว่า JR, Tokyo Metro และ Toei แบ่งพื้นที่ในเมืองกันอย่างไร
+            ถ้านั่งแค่ JR ให้แตะ Suica หรือ PASMO และจ่ายค่าโดยสารเที่ยวเดียว ส่วนจะเลือกบัตรไหนดูได้ที่<Link href="/guides/transport/ic-cards-japan">เปรียบเทียบ Suica กับ PASMO (ภาษาอังกฤษ)</Link> สถานี JR หลายแห่งมีสถานีรถไฟใต้ดินอยู่ใกล้ ๆ จึงควรเช็กเส้นทางรถไฟใต้ดินในแอปแผนที่ก่อนจ่ายค่า JR ถ้าแผนการเดินทางของคุณใช้สาย Yamanote มากกว่ารถไฟใต้ดิน <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> อธิบายว่าเส้นทางของ JR, Tokyo Metro และ Toei ให้บริการพื้นที่ใดบ้างในเมือง
           </p>
         </section>
 
@@ -705,7 +705,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>ระยะเวลาใช้งาน</span>
           <h2 className={styles.sectionTitle}>ตั๋ว 24 ชั่วโมงเริ่มนับตอนซื้อหรือตอนใช้ครั้งแรก?</h2>
           <p className={styles.bodyText}>
-            เริ่มนับเมื่อใช้ครั้งแรก หน้าเว็บอย่างเป็นทางการนับ 24, 48 หรือ 72 ชั่วโมงจากเวลาเริ่มเดินทาง ไม่ใช่ตอนซื้อและไม่ได้นับตามวันในปฏิทิน ตั๋ว 24 ชั่วโมงที่ใช้ครั้งแรกเวลา 15:00 จึงใช้ได้ถึง 15:00 ของวันถัดไป
+            เริ่มนับเมื่อใช้ครั้งแรก เว็บไซต์ทางการระบุว่าระยะเวลาใช้งาน 24, 48 หรือ 72 ชั่วโมงเริ่มนับจากเวลาที่เริ่มใช้ตั๋ว ไม่ใช่ตอนซื้อและไม่ได้นับตามวันในปฏิทิน ตั๋ว 24 ชั่วโมงที่ใช้ครั้งแรกเวลา 15:00 จึงใช้ได้ถึง 15:00 ของวันถัดไป
           </p>
           <p className={styles.bodyText}>
             ตั๋ว 72 ชั่วโมงจึงเหมาะกับทริป 4 วัน 3 คืน ถ้าเริ่มนั่งรถไฟใต้ดินรอบแรกหลังเดินทางถึงเวลา 14:00 ก็ใช้ได้ถึง 14:00 ของวันที่ 4 รวมถึงเช้าวันสุดท้ายด้วย <Link href="/guides/attractions/tokyo-3-day-itinerary">แผนเที่ยวโตเกียว 3 วัน (ภาษาอังกฤษ)</Link> แสดงวิธีจัดวันเที่ยวในเมือง 3 วันเต็ม ส่วน<Link href="/guides/attractions/tokyo-5-day-itinerary">แผนเที่ยว 5 วัน (ภาษาอังกฤษ)</Link> ให้ใช้พาสใน 3 วันที่นั่งรถไฟใต้ดินมากที่สุด และใช้บัตร IC ในวันที่เหลือ ถ้าอยากรู้ว่าจะเที่ยวอะไรในแต่ละวัน ดู<Link href="/guides/attractions/things-to-do-tokyo">สิ่งที่น่าทำในโตเกียว (ภาษาอังกฤษ)</Link>
@@ -743,7 +743,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            ภาพรวมว่า Tokyo Metro, Toei และ JR แบ่งพื้นที่ในเมืองอย่างไร และเมื่อไรบัตร IC คุ้มกว่าพาสทุกแบบ ดูได้ที่<Link href="/guides/transport/tokyo-transportation">ค่าเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> และ<Link href="/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าเดินทางถึงนาริตะหรือฮาเนดะ <Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> อธิบายเส้นทางเข้าเมือง ซึ่งบางเส้นทางขายรวมกับพาสนี้
+            ภาพรวมว่าเส้นทางของ Tokyo Metro, Toei และ JR ให้บริการพื้นที่ใดบ้างในเมือง และเมื่อไรบัตร IC คุ้มกว่าพาสทุกแบบ ดูได้ที่<Link href="/guides/transport/tokyo-transportation">ค่าเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> และ<Link href="/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าเดินทางถึงนาริตะหรือฮาเนดะ <Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> อธิบายเส้นทางเข้าเมือง ซึ่งบางเส้นทางขายรวมกับพาสนี้
           </p>
         </section>
 
@@ -767,11 +767,11 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
 
         <KlookTourPicks
           heading="ชุดตั๋วที่รวมพาสเดียวกัน"
-          intro="Klook ขายพาสนี้แบบเดี่ยว และแบบรวมกับรถรับส่งสนามบินหรือจุดชมวิว ถ้าคุณตั้งใจจะซื้อทั้งสองอย่างอยู่แล้ว ชุดตั๋วช่วยให้ชำระเงินครั้งเดียว"
+          intro="Klook ขายพาสนี้แบบเดี่ยว และแบบชุดที่รวมตั๋วเดินทางจากสนามบินหรือบัตรเข้าชมจุดชมวิว ถ้าคุณตั้งใจจะซื้อทั้งสองอย่างอยู่แล้ว ชุดตั๋วช่วยให้ชำระเงินครั้งเดียว"
           tours={bundleTours}
         />
         <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.88rem" }}>
-          พาสหรือรถบัสนำเที่ยว? ทัวร์ครึ่งวันพร้อมไกด์แพงกว่าตั๋วนี้ 3 วัน แต่ไม่ต้องวางแผนเส้นทางเอง <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>คู่มือรถบัสนำเที่ยวโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบ Hato Bus, Sky Hop Bus และรถไฟใต้ดินทั้งด้านค่าใช้จ่ายและความอิสระ
+          พาสหรือรถบัสนำเที่ยว? ทัวร์ครึ่งวันพร้อมไกด์แพงกว่าพาสรถไฟใต้ดินแบบ 3 วัน แต่ไม่ต้องวางแผนเส้นทางเอง <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>คู่มือรถบัสนำเที่ยวโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบ Hato Bus, Sky Hop Bus และรถไฟใต้ดินทั้งด้านค่าใช้จ่ายและความอิสระ
         </p>
 
         <Related
@@ -781,10 +781,10 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "แผนเที่ยวโตเกียว 5 วัน (2026): รายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "รถบัสลีมูซีนสนามบินโตเกียว 2026: ค่าโดยสาร เวลา และการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): ควรจองอะไร ตามลำดับไหน (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/things-to-do-tokyo", title: "สิ่งที่น่าทำในโตเกียว (2026): ที่ต้องจองล่วงหน้าและที่เดินเข้าได้เลย (ภาษาอังกฤษ)" },
+            { href: "/guides/attractions/things-to-do-tokyo", title: "สิ่งที่น่าทำในโตเกียว (2026): ที่ต้องจองล่วงหน้าและที่เข้าได้โดยไม่ต้องจอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-go-kart", title: "โกคาร์ทโตเกียว 2026: ราคา ใบขับขี่สากล" },
             { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450" },
+            { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกระดับ 350 ม. หรือ 450 ม." },
             { href: "/guides/transport/ic-cards-japan", title: "บัตร IC ญี่ปุ่น 2026: Suica, PASMO และวิธีใช้ (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหนดี (ภาษาอังกฤษ)" },
@@ -794,9 +794,9 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>รถไฟใต้ดิน 3 วัน ¥2,000</h2>
+            <h2 className={styles.ctaBannerTitle}>พาสรถไฟใต้ดิน 3 วัน ¥2,000</h2>
             <p className={styles.ctaBannerDesc}>
-              ถ้าวันเที่ยวในโตเกียวของคุณใช้ Tokyo Metro และ Toei มากกว่าสาย Yamanote ตั๋ว 72 ชั่วโมงคือแบบที่คุ้มค่า Klook ชำระเงินเป็นภาษาไทยด้วยบัตรที่ออกในต่างประเทศได้
+              หากระหว่างเที่ยวโตเกียว คุณใช้ Tokyo Metro และ Toei มากกว่าสาย Yamanote ตั๋ว 72 ชั่วโมงคือแบบที่คุ้มค่า ชำระเงินบน Klook ผ่านหน้าภาษาไทยด้วยบัตรที่ออกในต่างประเทศได้
             </p>
             <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
               ดู Tokyo Subway Ticket บน Klook →
