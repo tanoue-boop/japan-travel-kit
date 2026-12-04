@@ -417,6 +417,16 @@ const SEARCH_TERMS = {
     ko: "삿포로에서 니세코",
     th: "ซัปโปโรไปนิเซโกะ",
   },
+  // Added 2026-12-04 (TR02): the venue name as local results write it — 팀랩 바이오보텍스 교토 (Klook ko
+  // listing "팀랩 바이오보텍스 교토 티켓", waug, livejapan.com/ko, enjoy-osaka-kyoto-kobe.com/ko),
+  // teamLab Biovortex 京都 (enjoy-osaka-kyoto-kobe.com zh-Hant / zh-Hans, fun-japan.jp tw / hk; 生物漩涡
+  // appeared in no result) and teamLab Biovortex Kyoto (enjoy-osaka-kyoto-kobe.com/th, teamlab.art/th).
+  "/guides/attractions/teamlab-kyoto-tickets": {
+    "zh-tw": "teamLab Biovortex 京都",
+    "zh-cn": "teamLab Biovortex 京都",
+    ko: "팀랩 바이오보텍스 교토",
+    th: "teamLab Biovortex Kyoto",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

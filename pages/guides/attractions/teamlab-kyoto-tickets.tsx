@@ -23,6 +23,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * teamLab Kyoto Tickets — written 28 Oct 2026 for the exact phrase
@@ -311,6 +312,7 @@ export default function TeamlabKyotoTicketsPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets" />
+        {hreflangLinks("/guides/attractions/teamlab-kyoto-tickets")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets" />

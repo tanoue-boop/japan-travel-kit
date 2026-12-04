@@ -589,7 +589,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/th/guides/attractions/teamlab-tokyo-tickets", title: "teamLab Planets หรือ Borderless (2026): ไปที่ไหนดี" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Fukuoka 2026: ราคา เวลาเปิด และการจอง (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/teamlab-kyoto-tickets", title: "ตั๋ว teamLab Kyoto: ราคา เวลาเปิด และการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/teamlab-kyoto-tickets", title: "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด" },
             { href: "/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "ตั๋ว teamLab Botanical Garden Osaka: ราคาและเวลาเปิด (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450" },
             { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },

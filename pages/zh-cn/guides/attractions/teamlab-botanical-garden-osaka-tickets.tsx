@@ -487,8 +487,8 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
               teamLab 无界攻略
             </Link>
             ，各有各的核实日期。三个展览均采用按日期浮动的票价，因此表中所列均为最低票价。接下来去京都的话，
-            <Link href="/guides/attractions/teamlab-kyoto-tickets" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              teamLab Biovortex 京都门票攻略（英文）
+            <Link href="/zh-cn/guides/attractions/teamlab-kyoto-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              teamLab Biovortex 京都门票攻略
             </Link>
             介绍了距京都站步行 7 分钟、9:00–21:00 开放的室内美术馆。
           </p>

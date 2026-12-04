@@ -336,7 +336,7 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets (2026): ราคา เวลาเปิด และวิธีจอง" },
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
-            { href: "/guides/attractions/teamlab-kyoto-tickets", title: "ตั๋ว teamLab Kyoto: ราคา เวลาเปิด และการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/teamlab-kyoto-tickets", title: "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Fukuoka 2026: ราคา เวลาเปิด และการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
           ]}

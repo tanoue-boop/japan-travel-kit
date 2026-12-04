@@ -487,8 +487,8 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
               คู่มือ teamLab Borderless
             </Link>{" "}
             ซึ่งมีวันที่ตรวจสอบของแต่ละหน้า ทั้งสามแห่งตั้งราคาตามวัน แต่ละตัวเลขจึงเป็นราคาขั้นต่ำ ถ้าจะไปเกียวโตต่อ{" "}
-            <Link href="/guides/attractions/teamlab-kyoto-tickets" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              คู่มือตั๋ว teamLab Biovortex Kyoto (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/teamlab-kyoto-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              คู่มือตั๋ว teamLab Biovortex Kyoto
             </Link>{" "}
             อธิบายพิพิธภัณฑ์ในร่มที่เดินจากสถานีเกียวโต 7 นาที เปิด 9:00–21:00 น.
           </p>

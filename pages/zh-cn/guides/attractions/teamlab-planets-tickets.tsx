@@ -599,7 +599,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/zh-cn/guides/attractions/teamlab-tokyo-tickets", title: "teamLab Planets 与无界对比：东京该去哪一馆（2026）" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking（英文）" },
-            { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking（英文）" },
+            { href: "/zh-cn/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Biovortex 京都门票 ¥3,800：开放时间" },
             { href: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 长居植物园门票 ¥1,800：冬季开放时间" },
             { href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", title: "东京晴空塔门票（2026）：票价、350 米与 450 米怎么选" },
             { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利波特影城门票 2026：价格、套票与购票方式" },

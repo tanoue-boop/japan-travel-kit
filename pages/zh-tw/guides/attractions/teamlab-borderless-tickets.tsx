@@ -941,7 +941,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
         <Related
           items={[
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福岡門票 2026：票價、營業時間與預約（英文）" },
-            { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab 京都門票：票價、營業時間與預約（英文）" },
+            { href: "/zh-tw/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Biovortex 京都門票 ¥3,800：營業時間" },
             { href: "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 長居植物園門票 ¥1,800：冬季營業時間" },
             { href: "/guides/attractions/tokyo-joypolis-tickets", title: "東京 Joypolis 門票（2026）：通行證票價、營業時間與身高限制（英文）" },
             { href: "/zh-tw/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 門票 2026：票價、時間與預約方式" },

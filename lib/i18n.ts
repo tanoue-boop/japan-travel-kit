@@ -1020,6 +1020,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง",
     thLabel: "ซัปโปโรไปนิเซโกะ",
   },
+  // Added 2026-12-04 (task jtk-20261204-TR02): teamLab Biovortex Kyoto (English page 300 Google
+  // impressions in 28 days, Klook ad 1528225 11 clicks in 30 days), completing the teamLab series.
+  // Titles lead with the name each market's results use: 팀랩 바이오보텍스 교토 (Klook ko listing,
+  // waug, livejapan.com/ko), teamLab Biovortex 京都 (enjoy-osaka-kyoto-kobe.com zh-Hant / zh-Hans,
+  // fun-japan.jp tw / hk) and the Latin "teamLab Biovortex Kyoto" (Thai results keep the English name).
+  {
+    en: "/guides/attractions/teamlab-kyoto-tickets",
+    zhTw: "/zh-tw/guides/attractions/teamlab-kyoto-tickets",
+    zhTitle: "teamLab Biovortex 京都門票 ¥3,800：營業時間",
+    zhLabel: "teamLab Biovortex 京都門票",
+    zhCn: "/zh-cn/guides/attractions/teamlab-kyoto-tickets",
+    zhCnTitle: "teamLab Biovortex 京都门票 ¥3,800：开放时间",
+    zhCnLabel: "teamLab Biovortex 京都门票",
+    ko: "/ko/guides/attractions/teamlab-kyoto-tickets",
+    koTitle: "팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간",
+    koLabel: "팀랩 바이오보텍스 교토",
+    th: "/th/guides/attractions/teamlab-kyoto-tickets",
+    thTitle: "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด",
+    thLabel: "ตั๋ว teamLab Biovortex Kyoto",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

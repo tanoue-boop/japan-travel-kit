@@ -75,6 +75,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/teamlab-planets-tickets",
       "/zh-cn/guides/attractions/teamlab-borderless-tickets",
       "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+      "/zh-cn/guides/attractions/teamlab-kyoto-tickets",
       "/zh-cn/guides/attractions/umeda-sky-building-tickets",
       "/zh-cn/guides/attractions/osaka-castle-tickets",
       "/zh-cn/guides/attractions/kenrokuen-garden-tickets",
@@ -147,6 +148,8 @@ const BLURBS: Record<string, string> = {
     "富士急乐园门票：免费入园，一日通票成人按日期 ¥6,000–7,900、初高中生 ¥5,500–7,400、小学生 ¥4,400–5,100，大型过山车每次 ¥2,000，玩 4 项以上买一日通票更划算。另有新宿出发含往返巴士的 Super Toku-Q Pack（成人 ¥11,100）、优先券与 12 月的营业时间。",
   "/zh-cn/guides/attractions/osaka-attractions-pass":
     "大阪周游卡（Osaka Amazing Pass）：1 日 ¥3,500、2 日 ¥5,000，所有年龄同价，大阪地铁、市营巴士与市内的阪急、阪神、京阪、近铁、南海无限次乘坐，官方名单上 41 处景点各免费入场一次。当天门票合计超过 ¥2,680 才划算，官方 1 日行程原价 ¥7,520、2 日行程 ¥13,640；不含环球影城、海游馆与 JR，以及伊丹机场版与关西机场 28 小时版。",
+  "/zh-cn/guides/attractions/teamlab-kyoto-tickets":
+    "teamLab Biovortex 京都：成人 ¥3,800（浮动票价）、13～17 岁 ¥2,800、4～12 岁 ¥1,800，现场购票加 ¥200。9:00–21:00、最晚入场时间 19:30，从京都站八条东口步行 7 分钟；官方网站购买的门票可改日期 3 次，¥12,000 的 Flexible Pass 只指定日期。",
   "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets":
     "teamLab 长居植物园（teamLab Botanical Garden Osaka）门票：成人 ¥1,800、6～15 岁 ¥500、残障人士优惠 ¥900、学龄前儿童免费，浮动票价，现场购票成人加 ¥200。2026 年 11 月 9 日至 2027 年 1 月 31 日 18:00–21:30（最晚入场时间 20:30），12 月 14 日、1 月 18 日和 2 月 1～8 日闭园；下雨照常开放，官网门票可改期 3 次，以及与 teamLab Planets、无界的对比。",
   "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets":

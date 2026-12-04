@@ -486,8 +486,8 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
               팀랩 보더리스 가이드
             </Link>
             에서 각 가이드에 적힌 확인 날짜 기준입니다. 세 곳 모두 날짜에 따라 요금이 달라지므로 각 금액은 최저 요금입니다. 교토로 이동한다면{" "}
-            <Link href="/guides/attractions/teamlab-kyoto-tickets" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              팀랩 바이오볼텍스 교토 입장권 가이드(영어)
+            <Link href="/ko/guides/attractions/teamlab-kyoto-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              팀랩 바이오보텍스 교토 입장권 가이드
             </Link>
             에서 교토역에서 걸어서 7분 거리에 있고 9:00~21:00에 운영하는 실내 미술관을 정리했습니다.
           </p>

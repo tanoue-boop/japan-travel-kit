@@ -143,6 +143,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/teamlab-planets-tickets",
           "/zh-tw/guides/attractions/teamlab-borderless-tickets",
           "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+          "/zh-tw/guides/attractions/teamlab-kyoto-tickets",
           "/zh-tw/guides/attractions/dotonbori-river-cruise",
           "/zh-tw/guides/attractions/umeda-sky-building-tickets",
           "/zh-tw/guides/attractions/osaka-castle-tickets",
@@ -237,6 +238,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "成人 ¥320、6～17 歲 ¥100，65 歲以上出示證件免費。10 月 16 日至 2 月底 8:00–17:00、最後入園 16:30，11 月至 2 月 6:00–7:45 可從蓮池門口與隨身坂口免費入園，12 月 31 日至 1 月 3 日免費開放。",
       "/zh-tw/guides/attractions/osaka-attractions-pass":
         "1 日 ¥3,500、2 日 ¥5,000，市區鐵路與巴士無限搭乘，約 40 處景點各免費入場一次。當天門票合計超過 ¥2,680 才划算，不含環球影城與海遊館，附 1 日與 2 日行程。",
+      "/zh-tw/guides/attractions/teamlab-kyoto-tickets":
+        "成人 ¥3,800（變動票價）、13～17 歲 ¥2,800、4～12 歲 ¥1,800，現場購票加 ¥200。9:00–21:00、最晚入場時間 19:30，從京都站八條東口步行 7 分鐘，¥12,000 的 Flexible Pass 只指定日期。",
       "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets":
         "成人 ¥1,800、6～15 歲 ¥500（浮動票價，現場加 ¥200），2027 年 1 月 31 日前 18:00–21:30、最後入場 20:30。2027 年 2 月 1～8 日休園，下雨照常開放，從御堂筋線長居站步行 10 分鐘。",
       "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets":
@@ -353,6 +356,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/teamlab-planets-tickets",
           "/zh-cn/guides/attractions/teamlab-borderless-tickets",
           "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+          "/zh-cn/guides/attractions/teamlab-kyoto-tickets",
           "/zh-cn/guides/attractions/dotonbori-river-cruise",
           "/zh-cn/guides/attractions/umeda-sky-building-tickets",
           "/zh-cn/guides/attractions/osaka-castle-tickets",
@@ -447,6 +451,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "成人 ¥320、6～17 岁 ¥100，65 岁以上出示证件免费。10 月 16 日至 2 月底 8:00–17:00、最晚入场时间 16:30，11 月至 2 月 6:00–7:45 可从莲池门口和随身坂口免费入园，12 月 31 日至 1 月 3 日免费开放。",
       "/zh-cn/guides/attractions/osaka-attractions-pass":
         "1 日 ¥3,500、2 日 ¥5,000，市内铁路与巴士无限次乘坐，约 40 处景点各免费入场一次。当天门票合计超过 ¥2,680 才划算，不含环球影城与海游馆，附 1 日与 2 日行程。",
+      "/zh-cn/guides/attractions/teamlab-kyoto-tickets":
+        "成人 ¥3,800（浮动票价）、13～17 岁 ¥2,800、4～12 岁 ¥1,800，现场购票加 ¥200。9:00–21:00、最晚入场时间 19:30，从京都站八条东口步行 7 分钟，¥12,000 的 Flexible Pass 只指定日期。",
       "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets":
         "成人 ¥1,800、6～15 岁 ¥500（浮动票价，现场加 ¥200），2027 年 1 月 31 日前 18:00–21:30、最晚入场时间 20:30。2027 年 2 月 1～8 日闭园，下雨照常开放，从御堂筋线长居站步行 10 分钟。",
       "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets":
@@ -570,6 +576,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/teamlab-planets-tickets",
           "/ko/guides/attractions/teamlab-borderless-tickets",
           "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+          "/ko/guides/attractions/teamlab-kyoto-tickets",
           "/ko/guides/attractions/teamlab-tokyo-tickets",
           "/ko/guides/attractions/dotonbori-river-cruise",
           "/ko/guides/attractions/tokyo-go-kart",
@@ -680,6 +687,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "성인 ¥320, 6~17세 ¥100이고 65세 이상은 신분증을 제시하면 무료입니다. 10월 16일~2월 말 8:00~17:00, 입장 마감 16:30이며, 11~2월 6:00~7:45에는 렌치몬 입구와 즈이신자카 입구로 무료 입장할 수 있고 12월 31일~1월 3일은 무료 개원일입니다.",
       "/ko/guides/attractions/osaka-attractions-pass":
         "1일권 ¥3,500, 2일권 ¥5,000이며 시내 전철과 버스를 무제한으로 타고 약 40곳에 한 번씩 무료로 입장할 수 있습니다. 하루 입장료 합계가 ¥2,680을 넘으면 이득이고 USJ와 가이유칸은 포함되지 않습니다.",
+      "/ko/guides/attractions/teamlab-kyoto-tickets":
+        "성인 ¥3,800(변동 요금), 13~17세 ¥2,800, 4~12세 ¥1,800이고 현장 구매는 ¥200이 추가됩니다. 9:00~21:00, 입장 마감 19:30이며 교토역 하치조히가시구치에서 걸어서 7분, ¥12,000 Flexible Pass는 날짜만 지정합니다.",
       "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets":
         "나가이 식물원의 야간 전시로 성인 ¥1,800, 6~15세 ¥500(날짜별 변동, 현장 +¥200)입니다. 2027년 1월 31일까지 18:00~21:30, 입장 마감 20:30이고 2027년 2월 1~8일은 휴원하며, 미도스지선 나가이역에서 걸어서 10분입니다.",
       "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo":
@@ -763,6 +772,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/teamlab-planets-tickets",
           "/th/guides/attractions/teamlab-borderless-tickets",
           "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets",
+          "/th/guides/attractions/teamlab-kyoto-tickets",
           "/th/guides/attractions/dotonbori-river-cruise",
           "/th/guides/attractions/tokyo-go-kart",
           "/th/guides/attractions/umeda-sky-building-tickets",
@@ -870,6 +880,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ผู้ใหญ่ ¥320 อายุ 6–17 ปี ¥100 อายุ 65 ปีขึ้นไปเข้าฟรีเมื่อแสดงบัตร 16 ต.ค.–สิ้นเดือน ก.พ. เปิด 8:00–17:00 น. เข้าได้ถึง 16:30 น. พ.ย.–ก.พ. เข้าฟรี 6:00–7:45 น. ทางประตูเร็นจิมงและซุยชินซากะ และเข้าฟรี 31 ธ.ค.–3 ม.ค.",
       "/th/guides/attractions/osaka-attractions-pass":
         "1 วัน ¥3,500 และ 2 วัน ¥5,000 นั่งรถไฟและรถบัสในเมืองได้ไม่จำกัดเที่ยว เข้าชมฟรีราว 40 แห่ง แห่งละครั้ง คุ้มเมื่อค่าเข้าชมในวันนั้นเกิน ¥2,680 ใช้กับ USJ และไคยูคังไม่ได้ พร้อมแผนเที่ยว 1 วันและ 2 วัน",
+      "/th/guides/attractions/teamlab-kyoto-tickets":
+        "ผู้ใหญ่ ¥3,800 (ราคาผันแปร) อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,800 ซื้อหน้างาน +¥200 เปิด 9:00–21:00 น. เข้าชมได้ช้าที่สุด 19:30 น. เดิน 7 นาทีจากประตู Hachijo East สถานีเกียวโต Flexible Pass ¥12,000 ระบุแค่วัน",
       "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets":
         "ผู้ใหญ่ ¥1,800 อายุ 6–15 ปี ¥500 (ราคาตามวัน ซื้อหน้างาน +¥200) เปิด 18:00–21:30 น. ถึง 31 ม.ค. 2027 เข้าได้ถึง 20:30 น. ปิด 1–8 ก.พ. 2027 เปิดแม้ฝนตก เดิน 10 นาทีจากสถานีนากาอิ สาย Midosuji",
       "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo":

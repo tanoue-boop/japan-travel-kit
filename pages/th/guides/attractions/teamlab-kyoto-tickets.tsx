@@ -1,0 +1,712 @@
+import Head from "next/head";
+import Link from "next/link";
+import styles from "../../../../styles/BestEsimJapan.module.css";
+import { seoTags } from "../../../../components/IntlSeo";
+import {
+  KLOOK_REL,
+  Breadcrumb,
+  Disclosure,
+  FaqList,
+  Related,
+  TRAIL_BASE,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  type Crumb,
+  type FaqItem,
+} from "../../../../components/IntlChrome";
+import KlookLink from "../../../../components/KlookLink";
+import KlookTourPicks from "../../../../components/KlookTourPicks";
+import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import KlookStayAreas from "../../../../components/KlookStayAreas";
+import BookingEsimCard from "../../../../components/BookingEsimCard";
+import GygCompare, { GygCompareButton } from "../../../../components/GygCompare";
+import {
+  kyotoHighlightBusTour,
+  kyotoKimonoYumeyakata,
+  kyotoTeamlabBiovortexWalkingTour,
+  saganoRomanticTrainTicket,
+  teamlabBiovortexKyotoTicket,
+  teamlabKyotoSameDayCards,
+  teamlabKyotoTripPrep,
+  whereToStayKyotoAreas,
+  type KlookSameDayCard,
+  type KlookTripPrepItem,
+} from "../../../../lib/klook-links";
+import { gygKyotoEntryTickets, gygTeamlabBiovortexKyoto } from "../../../../lib/gyg-links";
+import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
+import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
+import { articleJsonLd } from "../../../../lib/structured-data";
+import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+
+// Thai edition of /guides/attractions/teamlab-kyoto-tickets, added 2026-12-04 (task
+// jtk-20261204-TR02). Mirrors the English page section by section: lead answer, quick answer,
+// same-day cards, price (with the online-vs-door H2), where, hours, booking rules, the four-venue
+// comparison, trip prep, steps, FAQ (5), tour picks, stay areas, GetYourGuide, related guides and
+// the closing banner. Every figure, date and source is the English page's; nothing first-hand.
+// Title term: teamLab Biovortex Kyoto — Thai results (enjoy-osaka-kyoto-kobe.com/th "คู่มือเที่ยว
+// teamLab Biovortex Kyoto: ตั๋วเข้าชม", teamlab.art/th) keep the English name; "ทีมแล็บ เกียวโต"
+// returned no Thai-script page. No Klook ad id: the spare list was empty on 4 Dec 2026.
+
+const LOCALE = "th" as const;
+const ROUTE = "/th/guides/attractions/teamlab-kyoto-tickets";
+const GYG_SLUG = "th-teamlab-kyoto-tickets";
+const TITLE = "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด";
+const H1 = "ตั๋ว teamLab Biovortex Kyoto (teamLab เกียวโต): ราคาและเวลาเปิด (2026)";
+const DESC =
+  "teamLab Biovortex Kyoto ผู้ใหญ่ ¥3,800 (ราคาผันแปร) อายุ 4–12 ปี ¥1,800 เปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 เดิน 7 นาทีจากสถานีเกียวโต";
+
+const CHECKED_ISO = "2026-11-11";
+const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
+const RECHECKED_ISO = "2026-11-28";
+const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
+const OFFICIAL_URL = "https://www.teamlab.art/e/kyoto/";
+const OFFICIAL_FAQ_URL = "https://www.teamlab.art/faq/kyoto/";
+
+const TEAMLAB_URL = klookFor(teamlabBiovortexKyotoTicket.url, LOCALE);
+const WALKING_TOUR_URL = klookFor(kyotoTeamlabBiovortexWalkingTour.url, LOCALE);
+
+const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+
+const priceRows = [
+  {
+    ticket: "ผู้ใหญ่ (18 ปีขึ้นไป)",
+    price: "¥3,800",
+    note: "เป็นราคาที่ประกาศ ไม่ใช่ราคาตายตัว teamLab ระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปร ราคาจึงเปลี่ยนตามวันและเวลาเข้าชมที่คุณเลือก",
+  },
+  {
+    ticket: "อายุ 13–17 ปี",
+    price: "¥2,800",
+    note: "ต้องแสดงบัตรประจำตัวที่ประตูทางเข้าสำหรับตั๋วประเภทนี้",
+  },
+  { ticket: "อายุ 4–12 ปี", price: "¥1,800", note: "ราคาคงที่ ไม่เปลี่ยนตามวัน" },
+  { ticket: "อายุไม่เกิน 3 ปี", price: "ฟรี", note: "ไม่ต้องมีตั๋ว" },
+  {
+    ticket: "ผู้พิการ",
+    price: "¥1,900",
+    note: "สำหรับผู้ถือบัตรคนพิการและผู้ติดตาม 1 คน ต้องแสดงบัตรที่ทางเข้า",
+  },
+  {
+    ticket: "Flexible Pass",
+    price: "¥12,000",
+    note: "ราคาเดียวกันทั้งผู้ใหญ่และเด็ก ระบุแค่วัน แล้วเข้าได้ทุกเวลาในช่วงเปิดทำการ เหมาะกับวันที่แผนการเดินทางยังไม่ลงตัว",
+  },
+  {
+    ticket: "ซื้อหน้างาน",
+    price: "+¥200",
+    note: "teamLab เก็บค่าธรรมเนียมเพิ่ม ¥200 จากราคาออนไลน์สำหรับตั๋วที่ซื้อหน้างาน ทั้ง Entrance Pass และ Flexible Pass",
+  },
+];
+
+const hoursRows = [
+  { item: "เวลาเปิด", value: "9:00–21:00", note: "เวลาที่ teamLab ประกาศ และระบุว่าอาจเปลี่ยนแปลงได้" },
+  { item: "เวลาเข้าชมได้ช้าที่สุด", value: "19:30", note: "ก่อนปิด 1 ชั่วโมงครึ่ง ควรวางแผนช่วงเย็นตามเวลานี้" },
+  {
+    item: "ระยะเวลาอยู่ภายใน",
+    value: "ไม่จำกัด",
+    note: "FAQ อย่างเป็นทางการระบุว่าเมื่อเข้าไปแล้วไม่จำกัดเวลาอยู่ภายใน",
+  },
+  {
+    item: "การกลับเข้าใหม่",
+    value: "ไม่อนุญาต",
+    note: "ออกมาแล้วกลับเข้าไปไม่ได้ ควรกินข้าวก่อน และวางแผนชมให้จบในรอบเดียว",
+  },
+  {
+    item: "วันปิดทำการที่ประกาศแล้ว",
+    value: "อังคาร 15 ธ.ค. 2026 และอังคาร 19 ม.ค. 2027 (17 และ 19 พ.ย. ผ่านไปแล้ว)",
+    note: "ประกาศเป็นรายวันและระบุว่าอาจเปลี่ยนแปลงได้ ควรตรวจสอบวันที่คุณจะไป อย่าคิดว่าปิดเป็นวันประจำทุกสัปดาห์",
+  },
+  {
+    item: "Teahouse in a Sea of Light",
+    value: "10:30–20:45",
+    note: "สั่งรอบสุดท้าย 20:00 เป็นมุมดื่มชาภายในพิพิธภัณฑ์ ตามเวลาที่ teamLab ประกาศ",
+  },
+  {
+    item: "Sketch Factory (ร้านค้า)",
+    value: "11:00–21:00",
+    note: "นำภาพที่วาดในผลงาน Graffiti Nature และ Sketch Ocean ไปทำเป็นเข็มกลัด แม่เหล็ก เสื้อยืด และกระเป๋าผ้า",
+  },
+  {
+    item: "เวลาชมที่แนะนำ",
+    value: "1–2 ชั่วโมง",
+    note: "ตัวเลขจากหน้าจองของ Klook มีผลงานกว่า 50 ชิ้นใน 4 ชั้น จึงควรถือเป็นเวลาขั้นต่ำ",
+  },
+];
+
+const bookingRows = [
+  {
+    q: "ต้องระบุเวลาเข้าชมไหม?",
+    a: "ต้องระบุ Entrance Pass แบบปกติซื้อโดยระบุวันและเวลาเข้าชม ราคาที่แสดงจึงขึ้นอยู่กับเวลาที่เลือก ยกเว้น Flexible Pass ที่ระบุแค่วัน แล้วเข้าได้ทุกเวลาในช่วงเปิดทำการ",
+  },
+  {
+    q: "เปลี่ยนวันได้ไหม?",
+    a: "ได้ สำหรับตั๋วที่ซื้อจากเว็บไซต์ขายตั๋วอย่างเป็นทางการของ teamLab โดยกด 'Modify ticket date' บนตั๋ว QR เปลี่ยนได้สูงสุด 3 ครั้ง และต้องเปลี่ยนอย่างช้า 2 ชั่วโมงก่อนเวลาบนตั๋ว ช่องทางซื้ออื่นใช้เงื่อนไขของตัวเอง ควรอ่านเงื่อนไขในหน้าชำระเงินก่อนจ่าย",
+  },
+  {
+    q: "ราคาเปลี่ยนตามวันไหม?",
+    a: "ตั๋วผู้ใหญ่เปลี่ยน teamLab ระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปรตามวันและเวลา ¥3,800 คือราคาที่ประกาศ ส่วนตั๋วอายุ 13–17 ปี 4–12 ปี และตั๋วฟรีเป็นราคาคงที่",
+  },
+  {
+    q: "ซื้อตั๋วหน้างานได้ไหม?",
+    a: "ได้ ถ้าเวลานั้นยังไม่ขายหมด ในวันเข้าชมซื้อได้จากเว็บไซต์ขายตั๋วอย่างเป็นทางการหรือเครื่องขายตั๋วที่พิพิธภัณฑ์ ตั๋วหน้างานแพงกว่าราคาออนไลน์ ¥200 และวันที่ขายหมดแล้วก็ซื้อจากเครื่องไม่ได้ ถ้าไปวันเสาร์อาทิตย์ วันหยุด หรือช่วงเย็น ให้ถือว่าการซื้อหน้างานเป็นทางสำรอง",
+  },
+  {
+    q: "ต้องเตรียมอะไรไปบ้าง?",
+    a: "ตั๋ว QR และบัตรประจำตัวถ้ามีผู้ร่วมเดินทางอายุ 13–17 ปี เพราะจะตรวจที่ประตูทางเข้า รถเข็นเด็กนำเข้าไปข้างในไม่ได้ ต้องฝากไว้ที่จุดฝากสัมภาระ",
+  },
+];
+
+const venueRows = [
+  {
+    venue: "teamLab Biovortex Kyoto",
+    where: "เขตมินามิ เดิน 7 นาทีจากสถานีเกียวโต",
+    what: "4 ชั้น กว่า 10,000 ตร.ม. ผลงานกว่า 50 ชิ้น พิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น",
+    when: "9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 ระบุเวลาเข้าชมหรือใช้ Flexible Pass",
+    adult: "¥3,800 (ราคาผันแปร)",
+  },
+  {
+    venue: "teamLab Planets TOKYO",
+    where: "โทโยสุ โตเกียว",
+    what: "เดินเท้าเปล่า มีโซนน้ำลึกถึงระดับเข่าผู้ใหญ่",
+    when: "กลางวันและเย็น เข้าชมตามรอบทุก 30 นาที",
+    adult: "เริ่มต้น ¥3,800",
+  },
+  {
+    venue: "teamLab Borderless",
+    where: "อาซาบุไดฮิลส์ โตเกียว",
+    what: "เขาวงกตที่เดินชมได้โดยไม่มีเส้นทางตายตัว",
+    when: "กลางวันและเย็น ระบุเวลาเข้าชมหรือใช้ Flexible Pass",
+    adult: "เริ่มต้น ¥3,400",
+  },
+  {
+    venue: "teamLab Botanical Garden Osaka",
+    where: "สวนพฤกษศาสตร์นางาอิ โอซาก้า",
+    what: "กลางแจ้ง ภายในสวนพฤกษศาสตร์ที่เปิดให้บริการจริง",
+    when: "เปิดเฉพาะกลางคืน ไม่เปิดก่อน 18:00",
+    adult: "¥1,800 (ราคาผันแปร)",
+  },
+];
+
+const steps = [
+  {
+    title: "ตรวจสอบวันที่จะไปกับวันปิดทำการที่ประกาศไว้",
+    desc: "ทำเป็นอย่างแรก เพราะเป็นความผิดพลาดที่หลีกเลี่ยงได้ง่ายที่สุด teamLab ประกาศวันปิดทำการ 17 พฤศจิกายน 19 พฤศจิกายน และ 15 ธันวาคม 2026 และ 19 มกราคม 2027 และระบุว่าวันปิดอาจเปลี่ยนแปลงได้ จึงควรตรวจสอบวันที่ของคุณในปฏิทินอย่างเป็นทางการ แทนการเดาจากวันประจำสัปดาห์",
+  },
+  {
+    title: "เลือกเวลาเข้าชมก่อนเทียบราคา",
+    desc: "ตั๋วผู้ใหญ่ใช้ราคาผันแปรตามวันและเวลา ¥3,800 ที่เห็นกันทั่วไปจึงเป็นราคาขั้นต่ำ ลองกดดูทีละช่วงเวลาที่ใส่ในแผนการเดินทางที่เกียวโตได้ แล้วเทียบราคาที่ปฏิทินแสดงก่อนตัดสินใจ",
+  },
+  {
+    title: "เลือกระหว่าง Entrance Pass กับ Flexible Pass ¥12,000",
+    desc: "Entrance Pass ถูกกว่าแต่ต้องเข้าตามเวลาที่ระบุ Flexible Pass ระบุแค่วันและเข้าได้ทุกเวลาในช่วงเปิดทำการ คุ้มที่จะจ่ายเพิ่มในวันที่เที่ยววัดซึ่งอาจใช้เวลานานกว่าที่คิด",
+  },
+  {
+    title: "เลือกช่องทางซื้อที่เงื่อนไขเข้ากับทริป",
+    desc: "เว็บไซต์ขายตั๋วอย่างเป็นทางการของ teamLab เป็นช่องทางที่เปลี่ยนวันจากตั๋ว QR ได้สูงสุด 3 ครั้ง หน้าจองของ Klook ชำระเงินเป็นภาษาอังกฤษได้และรับบัตรที่ออกนอกญี่ปุ่น ส่วน GetYourGuide ก็ขายตั๋วพิพิธภัณฑ์เดียวกัน มีประโยชน์เมื่อเวลาที่ต้องการขายหมดในช่องทางหนึ่ง",
+  },
+  {
+    title: "ดูเส้นทางเดินก่อน แล้วค่อยวางแผนช่วงเย็น",
+    desc: "ตามตัวเลขของ teamLab พิพิธภัณฑ์อยู่ห่างจากประตู Hachijo East ของสถานีเกียวโต 7 นาทีเดิน และ 11 นาทีเดินจากสถานีชิจิโจของสาย Keihan เวลาเข้าชมได้ช้าที่สุดคือ 19:30 และปิด 21:00 ถ้าเข้าช่วงดึกก็เดินกลับสถานีได้ ไม่ต้องนั่งรถบัสข้ามเมือง จึงเป็นเหตุผลที่ควรพักย่านสถานีเกียวโต",
+  },
+  {
+    title: "ฝากรถเข็นเด็กไว้ และตรวจสอบเรื่องบัตรประจำตัว",
+    desc: "FAQ อย่างเป็นทางการระบุว่านำรถเข็นเด็กเข้าไปข้างในไม่ได้ ต้องฝากไว้ที่จุดฝากสัมภาระ และผู้ที่อายุ 13–17 ปีต้องแสดงบัตรประจำตัวที่ประตูทางเข้าเพื่อใช้ตั๋วราคา ¥2,800 ซึ่งลืมได้ง่ายถ้าซื้อตั๋วไว้หลายสัปดาห์ก่อน",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  {
+    q: "ตั๋ว teamLab Biovortex Kyoto ราคาเท่าไร?",
+    a: `ตามราคาอย่างเป็นทางการของ teamLab ที่ตรวจสอบเมื่อ ${RECHECKED}: ผู้ใหญ่อายุ 18 ปีขึ้นไป ¥3,800 อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,800 และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ราคาผู้ใหญ่ต้องดูให้ดี เพราะ teamLab ระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปร ราคาจึงเปลี่ยนตามวันและเวลาเข้าชมที่เลือก ¥3,800 คือราคาขั้นต่ำ ไม่ใช่ราคาตายตัว นอกจากนี้ยังมี Flexible Pass ราคา ¥12,000 ทั้งผู้ใหญ่และเด็ก ระบุแค่วันและเข้าได้ทุกเวลาในช่วงเปิดทำการ ผู้ที่อายุ 13–17 ปีต้องแสดงบัตรประจำตัวที่ประตูทางเข้า ถ้ามีผู้ร่วมเดินทางในช่วงอายุนี้ ควรพกพาสปอร์ตไปด้วย`,
+  },
+  {
+    q: "teamLab Biovortex Kyoto เปิดกี่โมง?",
+    a: `teamLab เกียวโตเปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 เป็นเวลาอย่างเป็นทางการของ teamLab ที่ตรวจสอบเมื่อ ${RECHECKED} และระบุว่าอาจเปลี่ยนแปลงได้ FAQ อย่างเป็นทางการระบุว่าเมื่อเข้าไปแล้วไม่จำกัดเวลา และหน้าจองของ Klook แนะนำ 1–2 ชั่วโมง ถ้าเข้า 19:30 ก็ยังมีเวลา 90 นาทีก่อนปิด วันปิดทำการที่ประกาศและยังมาไม่ถึงคือ 15 ธันวาคม 2026 และ 19 มกราคม 2027 ภายในมี Teahouse in a Sea of Light เปิด 10:30–20:45 (สั่งรอบสุดท้าย 20:00) และร้าน Sketch Factory เปิด 11:00–21:00 กลับเข้าใหม่ไม่ได้ จึงควรวางแผนชมให้จบในรอบเดียว`,
+  },
+  {
+    q: "ซื้อออนไลน์กับซื้อหน้างานราคาเท่ากันไหม?",
+    a: `ไม่เท่ากัน ออนไลน์ถูกกว่า ¥200 teamLab ระบุว่าตั๋วที่ซื้อหน้างานจะมีค่าธรรมเนียมเพิ่ม ¥200 จากราคาออนไลน์ ทั้ง Entrance Pass และ Flexible Pass ¥12,000 และการซื้อออนไลน์เป็นวิธีเดียวที่จองเวลาเข้าชมล่วงหน้าได้ ในวันเข้าชม เว็บไซต์ขายตั๋วอย่างเป็นทางการและเครื่องขายตั๋วที่พิพิธภัณฑ์จะขายได้เฉพาะเมื่อเวลานั้นยังไม่ขายหมด ตรวจสอบเมื่อ ${RECHECKED} จากหน้าเว็บไซต์อย่างเป็นทางการของพิพิธภัณฑ์`,
+  },
+  {
+    q: "ต้องจองตั๋ว teamLab Biovortex Kyoto ล่วงหน้าไหม?",
+    a: `ควรจอง แต่ด้วยเหตุผลที่ต่างจากสถานที่ท่องเที่ยวส่วนใหญ่ Entrance Pass แบบปกติซื้อโดยระบุวันและเวลาเข้าชม การจองล่วงหน้าจึงเป็นการเลือกเวลาที่ต้องการ ไม่ใช่การประหยัดเงิน teamLab รายงานว่ามีผู้เข้าชมกว่าหนึ่งล้านคนใน 9 เดือนแรกหลังเปิด ถ้าไปวันเสาร์อาทิตย์หรือวันหยุดจึงควรจองเวลาไว้ก่อน การจองเร็วที่นี่ก็ยืดหยุ่นกว่าที่อื่น เพราะตั๋วที่ซื้อจากเว็บไซต์ขายตั๋วอย่างเป็นทางการของ teamLab เปลี่ยนวันจากตั๋ว QR ได้สูงสุด 3 ครั้ง ตรวจสอบเมื่อ ${CHECKED}`,
+  },
+  {
+    q: "จากสถานีเกียวโตไป teamLab เกียวโตอย่างไร?",
+    a: `เดินประมาณ 7 นาทีจากประตู Hachijo East ของสถานีเกียวโต ซึ่งอยู่ฝั่งใต้ของสถานี ฝั่งเดียวกับประตูตรวจตั๋วชินคันเซ็น ตามตัวเลขของ teamLab ที่ตรวจสอบเมื่อ ${RECHECKED} ถ้ามาสาย Keihan ให้ลงที่สถานีชิจิโจ แล้วเดินประมาณ 11 นาที teamLab Biovortex Kyoto ตั้งอยู่ที่ 21-5 Higashikujo Higashi-Iwamotocho เขตมินามิ จึงแวะได้ในบ่ายวันที่เดินทางถึงก่อนเช็กอิน หรือเช้าวันเดินทางกลับโดยฝากกระเป๋าไว้ในล็อกเกอร์ที่สถานี`,
+  },
+];
+
+const SAME_DAY_TH: Partial<KlookSameDayCard>[] = [
+  {
+    label: "ทัวร์เดินเที่ยวเกียวโตและ teamLab Biovortex",
+    kind: "ทัวร์",
+    ctaLabel: "ดูทัวร์เดินเกียวโตและ teamLab →",
+    why: "เที่ยววัดนิชิฮงกันจิและชมการแสดงแสงสีที่สถานีเกียวโตกับไกด์นำเที่ยว แล้วจบทัวร์ภายใน teamLab Biovortex",
+  },
+  {
+    label: "โรงแรมย่านสถานีเกียวโต",
+    kind: "โรงแรม",
+    ctaLabel: "ดูโรงแรมย่านสถานีเกียวโต →",
+    why: "เข้าชมได้ช้าที่สุด 19:30 และปิด 21:00 จากประตู Hachijo East เดินกลับเพียง 7 นาที",
+  },
+  {
+    label: "ทัวร์ 1 วันในเกียวโต: ฟูชิมิอินาริ อาราชิยามะ และคิโยมิสึเดระ",
+    kind: "ทัวร์ 1 วัน",
+    ctaLabel: "ดูทัวร์ 1 วันในเกียวโต →",
+    why: "สำหรับช่วงกลางวัน: ทัวร์มีไกด์ที่ออกจากฝั่ง Hachijo ของสถานีเกียวโต ฝั่งเดียวกับพิพิธภัณฑ์",
+  },
+];
+const sameDayCards: KlookSameDayCard[] = teamlabKyotoSameDayCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, SAME_DAY_TH[i] ?? {}),
+);
+
+const TRIP_PREP_TH: Partial<KlookTripPrepItem>[] = [
+  {
+    label: "ทัวร์เดินเที่ยวเกียวโตและ teamLab Biovortex",
+    ctaLabel: "ดูทัวร์เดินเที่ยวเกียวโต →",
+    why: "การชมพิพิธภัณฑ์ใช้เวลาเพียงไม่กี่ชั่วโมงของวัน ทัวร์นี้จัดช่วงก่อนเข้าชมให้ คือวัดนิชิฮงกันจิและการแสดงแสงสีที่สถานีเกียวโต ซึ่งอยู่ไม่ไกลกัน แล้วจบภายใน teamLab",
+  },
+  {
+    label: "โรงแรมย่านสถานีเกียวโต",
+    ctaLabel: "ดูโรงแรมย่านสถานีเกียวโตบน Klook →",
+    why: "เข้าชมได้ช้าที่สุด 19:30 และปิด 21:00 ถ้าเข้าช่วงดึกก็เดินกลับได้ ไม่ต้องนั่งรถบัส และพิพิธภัณฑ์อยู่ห่างจากประตู Hachijo East ของสถานี 7 นาทีเดิน",
+  },
+  {
+    label: "ทัวร์รถบัสเที่ยวไฮไลต์เกียวโต 1 วัน",
+    ctaLabel: "ดูทัวร์ไฮไลต์เกียวโต →",
+    why: "ช่วงกลางวันของวันที่จบหลังฟ้ามืด: คิโยมิสึเดระ คินคะคุจิ ฟูชิมิอินาริ และอาราชิยามะ เที่ยวกับไกด์ภายในวันเดียว แล้วกลับถึงตัวเมืองทันเวลาเข้าชมช่วงเย็น",
+  },
+  {
+    label: "Klook eSIM ญี่ปุ่น",
+    ctaLabel: "ดู Klook eSIM →",
+    why: "การเข้าชมใช้ QR code ที่ระบุเวลา และการเปลี่ยนวันก็ทำบนเว็บไซต์ขายตั๋ว เตรียมอินเทอร์เน็ตมือถือไว้ก่อนจะสะดวกกว่าใช้ Wi-Fi ของสถานี",
+  },
+];
+const tripPrepItems: KlookTripPrepItem[] = teamlabKyotoTripPrep.map((item, i) =>
+  withKlookLocale(item, LOCALE, TRIP_PREP_TH[i] ?? {}),
+);
+
+const tourPicks = [
+  withKlookLocale(kyotoTeamlabBiovortexWalkingTour, LOCALE, {
+    title: "ทัวร์เดินเที่ยวเกียวโตและ teamLab Biovortex",
+    desc: "ทัวร์เดินแบบกลุ่ม เที่ยววัดนิชิฮงกันจิและชมการแสดงแสงสีที่สถานีเกียวโต แล้วจบภายใน teamLab Biovortex เหมาะถ้าอยากให้พิพิธภัณฑ์เป็นช่วงสุดท้ายของบ่ายที่มีไกด์นำเที่ยว",
+  }),
+  withKlookLocale(kyotoHighlightBusTour, LOCALE, {
+    title: "ทัวร์รถบัสเที่ยวไฮไลต์เกียวโต 1 วัน",
+    desc: "คิโยมิสึเดระ คินคะคุจิ ฟูชิมิอินาริ และป่าไผ่อาราชิยามะ เที่ยวกับไกด์ภายในวันเดียว",
+  }),
+  withKlookLocale(saganoRomanticTrainTicket, LOCALE, {
+    title: "ตั๋วรถไฟสายโรแมนติกซากาโนะ",
+    desc: "ที่นั่งเที่ยวเดียวบนรถไฟโทรอกโกะ จากสถานีโทรอกโกะซากะถึงสถานีโทรอกโกะคาเมโอกะ เลือกตู้และหมายเลขที่นั่งตอนชำระเงิน",
+  }),
+  withKlookLocale(kyotoKimonoYumeyakata, LOCALE, {
+    title: "เช่ากิโมโนเกียวโต ร้าน Yumeyakata",
+    desc: "มีลายให้เลือกกว่า 500 แบบ และระบุวิธีคืนชุดไว้ครบ 3 แบบ: คืนที่ร้านภายใน 17:30 ของวันเดียวกัน คืนวันถัดไป 9:00–17:00 (มีค่าบริการ) หรือส่งคืนทางไปรษณีย์ (มีค่าบริการ)",
+  }),
+];
+
+const STAY_TH = [
+  { area: "สถานีเกียวโต", why: "เป็นจุดเริ่มต้นของรถบัสท่องเที่ยวสาย 100 และ 101 มีรถไฟใต้ดินสายคาราสึมะ และเป็นสถานีปลายทางของรถไฟ Haruka จากสนามบินคันไซ" },
+  { area: "คาราสึมะโออิเกะ / ชิโจ", why: "จุดเดียวที่รถไฟใต้ดินสายคาราสึมะและสายโทไซตัดกัน จึงไปได้ทั้งสองฝั่งของเมืองโดยไม่ต้องนั่งรถบัส" },
+  { area: "กิออน / ฮิงาชิยามะ", why: "มีรถบัสสาย 100 จากสถานีเกียวโต และสายโทไซที่สถานีซันโจเคฮังและฮิงาชิยามะ เดินไปคิโยมิสึเดระได้" },
+  { area: "อาราชิยามะ", why: "ย่านพักเดียวที่รถบัสในเมืองและรถไฟใต้ดินทั้งสองสายไปไม่ถึง ใช้รถไฟ JR สายซากาโนะและรถไฟเคฟุกุ รันเด็นแทน จึงเดินไปป่าไผ่และสะพานโทเก็ตสึเกียวได้ก่อนนักท่องเที่ยวแบบไปเช้าเย็นกลับจะมาถึง" },
+];
+const stayAreas = whereToStayKyotoAreas.map((area, i) => withKlookLocale(area, LOCALE, STAY_TH[i] ?? {}));
+
+const gygListings = [
+  {
+    ...gygTeamlabBiovortexKyoto,
+    title: "teamLab Biovortex Kyoto",
+    what: "หน้าของพิพิธภัณฑ์บน GetYourGuide ขายตั๋วเข้าชมแบบระบุวันของ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น",
+  },
+  {
+    ...gygKyotoEntryTickets,
+    title: "ตั๋วเข้าชมสถานที่ในเกียวโต",
+    what: "หมวดตั๋วเข้าชมในหน้ารวมของเกียวโต มีพิพิธภัณฑ์นี้อยู่ร่วมกับสถานที่ท่องเที่ยวอื่นในเมืองที่ต้องซื้อตั๋ว",
+  },
+];
+
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ตั๋ว teamLab Biovortex Kyoto" }];
+
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
+
+export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUpdated }) {
+  const updatedLabel = monthLabel(updated.iso, LOCALE);
+
+  return (
+    <>
+      <Head>
+        {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: articleJsonLd({ route: ROUTE, headline: TITLE, description: DESC, updated, inLanguage: JSONLD_LANG.th }),
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(trail, ROUTE) }} />
+      </Head>
+
+      <Breadcrumb trail={trail} />
+
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
+          <h1 className={styles.heroTitle}>{H1}</h1>
+          <p className={styles.heroSubtitle}>
+            ราคา เวลาเปิด และวันปิดทำการอย่างเป็นทางการ ตรวจสอบอีกครั้งเมื่อ 28 พฤศจิกายน 2026 สำหรับพิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น ห่างจากสถานีเกียวโต 7 นาทีเดิน
+          </p>
+          <div className={styles.heroBadges}>
+            {[`อัปเดต ${updatedLabel}`, "ตรวจสอบราคาอย่างเป็นทางการแล้ว", "9:00–21:00 เข้าชมได้ช้าที่สุด 19:30", "เทียบกับ Planets และ Borderless"].map((t) => (
+              <span key={t} className={styles.heroBadge}>
+                <span className={styles.heroBadgeCheck}>✓</span> {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.content}>
+        <Disclosure />
+
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            ตั๋ว <strong>teamLab Biovortex Kyoto (teamLab เกียวโต)</strong> ราคา <strong>¥3,800</strong> สำหรับผู้ใหญ่อายุ 18 ปีขึ้นไป <strong>¥2,800</strong> สำหรับอายุ 13–17 ปี <strong>¥1,800</strong> สำหรับอายุ 4–12 ปี และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ซื้อออนไลน์ถูกกว่าซื้อหน้างาน <strong>¥200</strong> เปิด <strong>9:00–21:00</strong> <strong>เข้าชมได้ช้าที่สุด 19:30</strong> <strong>เดิน 7 นาทีจากประตู Hachijo East ของสถานีเกียวโต</strong> และวันปิดทำการที่ประกาศครั้งถัดไปคือ 15 ธันวาคม 2026 และ 19 มกราคม 2027 ราคาผู้ใหญ่เปลี่ยนตามวันและเวลาเข้าชม ¥3,800 จึงเป็นราคาขั้นต่ำ ส่วน <strong>Flexible Pass ¥12,000</strong> ระบุแค่วัน ข้อมูลอย่างเป็นทางการ ตรวจสอบล่าสุด {RECHECKED_ISO}
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginBottom: "1rem" }}>
+            <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              จองเวลาเข้าชม teamLab เกียวโต →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText}>
+            สถานที่นี้คือ <strong>teamLab Biovortex Kyoto</strong> เปิดเมื่อ <strong>7 ตุลาคม 2025</strong> ที่ 21-5 Higashikujo Higashi-Iwamotocho เขตมินามิ เป็นพิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น มีผลงานกว่า 50 ชิ้นใน 4 ชั้น พื้นที่กว่า 10,000 ตารางเมตร และอยู่ห่างจากประตู Hachijo East ของสถานีเกียวโต<strong>เพียง 7 นาทีเดิน</strong> ไม่จำกัดเวลาอยู่ภายใน แต่กลับเข้าใหม่ไม่ได้ ที่นี่เป็นคนละพิพิธภัณฑ์กับสองแห่งในโตเกียว ไม่ใช่นิทรรศการเดียวกันที่ย้ายมา ราคาและเวลาเปิดตรวจสอบเมื่อ {CHECKED} จากหน้าเว็บไซต์อย่างเป็นทางการของ teamLab
+          </p>
+        </section>
+
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>คำตอบสั้น</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>ผู้ใหญ่ / อายุ 4–12 ปี</p>
+                <p className={styles.verdictStatValue}>¥3,800 / ¥1,800</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>เวลาเปิด</p>
+                <p className={styles.verdictStatValue}>9:00–21:00 เข้าชมได้ช้าที่สุด 19:30</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>การเดินทาง</p>
+                <p className={styles.verdictStatValue}>เดิน 7 นาทีจากสถานีเกียวโต</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Flexible Pass</p>
+                <p className={styles.verdictStatValue}>¥12,000 ระบุแค่วัน</p>
+              </div>
+            </div>
+            <p className={styles.verdictText}>
+              <strong>สรุป:</strong> จองโดยเลือกเวลาเข้าชม ไม่ใช่แค่วัน ตั๋วผู้ใหญ่ใช้ราคาผันแปร ราคาในปฏิทินของวันที่คุณจะไปจึงเป็นราคาจริง และถ้าแผนการเดินทางที่เกียวโตยังอาจเปลี่ยน ให้ซื้อจากเว็บไซต์อย่างเป็นทางการของ teamLab เพราะเป็นตั๋วที่เปลี่ยนวันได้ 3 ครั้ง
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                จองตั๋ว teamLab เกียวโต →
+              </KlookLink>
+              <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
+            </div>
+          </div>
+        </div>
+
+        <KlookSameDayCards heading="ก่อนและหลังเวลาเข้าชม: ทางไป ช่วงกลางวัน และที่พัก" cards={sameDayCards} />
+
+        <EsimCtaTop />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ราคา</span>
+          <h2 className={styles.sectionTitle}>ตั๋ว teamLab Biovortex Kyoto ราคาเท่าไร?</h2>
+          <p className={styles.bodyText}>
+            ผู้ใหญ่ ¥3,800 เด็กอายุ 4–12 ปี ¥1,800 และราคาผู้ใหญ่เป็นราคาผันแปร จึงเป็นราคาเริ่มต้น ไม่ใช่ราคาตายตัว ในบรรดาพิพิธภัณฑ์ teamLab 4 แห่งในญี่ปุ่น ที่นี่มีราคาสูงสุดเท่ากับอีกแห่งหนึ่ง และก็เป็นแห่งที่ใหญ่ที่สุดด้วย
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ประเภทตั๋ว", "ราคา", `รายละเอียด (ตรวจสอบเมื่อ ${CHECKED})`].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row) => (
+                    <tr key={row.ticket}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>ตรวจสอบล่าสุด: {RECHECKED_ISO}</strong> ที่มา:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าเว็บไซต์อย่างเป็นทางการของ teamLab Biovortex Kyoto</a> ซึ่งระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปรตามวันและเวลา ตัวเลขในตารางมาจากข้อมูลตั๋วที่ฝังอยู่ในหน้านั้น ยอดที่ต้องจ่ายจริงดูได้จากหน้าชำระเงินเท่านั้น ราคาอย่างเป็นทางการของสถานที่อื่นดูได้ใน{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            </Link>
+          </p>
+
+          <h2 className={styles.pickName} style={{ marginTop: "1.75rem", marginBottom: "0.6rem" }}>
+            ซื้อออนไลน์กับซื้อหน้างานราคาเท่ากันไหม?
+          </h2>
+          <p className={styles.bodyText}>
+            <strong>ไม่เท่ากัน ต่างกัน ¥200</strong> teamLab เก็บค่าธรรมเนียมเพิ่ม ¥200 จากราคาออนไลน์สำหรับตั๋วที่ซื้อหน้างาน ทั้ง Entrance Pass และ Flexible Pass ในวันเข้าชมยังซื้อได้จากเว็บไซต์ขายตั๋วอย่างเป็นทางการหรือเครื่องขายตั๋วที่พิพิธภัณฑ์ แต่เฉพาะเมื่อเวลานั้นยังไม่ขายหมด การซื้อออนไลน์ล่วงหน้าจึงทั้งถูกกว่าและแน่นอนกว่า ตรวจสอบเมื่อ {CHECKED}
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              จองตั๋ว teamLab เกียวโตออนไลน์ →
+            </KlookLink>
+          </div>
+        </section>
+
+        <BookingEsimCard lead="จองตั๋ว teamLab เกียวโตแล้วใช่ไหม? เตรียมอินเทอร์เน็ตมือถือไว้ก่อนเดินทาง" />
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ที่ตั้ง</span>
+          <h2 className={styles.sectionTitle}>teamLab Biovortex Kyoto อยู่ที่ไหน?</h2>
+          <p className={styles.bodyText}>
+            ที่อยู่คือ <strong>21-5 Higashikujo Higashi-Iwamotocho เขตมินามิ เกียวโต</strong> และตัวเลขที่สำคัญคือ <strong>7 นาที</strong> ซึ่งเป็นเวลาเดินจาก<strong>ประตู Hachijo East</strong> ของสถานีเกียวโตตามที่ teamLab ประกาศ ประตูนี้อยู่ฝั่งใต้ของสถานี ฝั่งเดียวกับประตูตรวจตั๋วชินคันเซ็น ถ้ามาสาย Keihan สถานีชิจิโจอยู่ห่างประมาณ 11 นาทีเดิน
+          </p>
+          <p className={styles.bodyText}>
+            นี่คือเหตุผลที่พิพิธภัณฑ์นี้ใส่ในแผนการเดินทางที่เกียวโตได้ง่ายเป็นพิเศษ สถานที่ส่วนใหญ่ในเกียวโตต้องนั่งรถบัสหรือเปลี่ยนรถไฟใต้ดิน แต่ที่นี่เดินไปได้ในบ่ายวันที่เดินทางถึงก่อนเช็กอิน หรือเช้าวันเดินทางกลับโดยฝากกระเป๋าไว้ในล็อกเกอร์ที่สถานี และทำให้<strong>การพักย่านสถานีเกียวโต</strong>คุ้มกว่าปกติสำหรับที่นี่ ถ้าเข้าชม 19:00 พอปิดก็ไม่ต้องรีบไปขึ้นรถ เส้นทางรถบัสและรถไฟใต้ดินสองสายสำหรับที่อื่นดูได้ใน{" "}
+            <Link href="/guides/transport/kyoto-transportation" hrefLang="en" style={linkStyle}>
+              คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)
+            </Link>{" "}
+            และ{" "}
+            <Link href="/guides/attractions/where-to-stay-in-kyoto" hrefLang="en" style={linkStyle}>
+              คู่มือที่พักเกียวโต (ภาษาอังกฤษ)
+            </Link>{" "}
+            เปรียบเทียบย่านที่พักด้วยหลักเดียวกัน
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            ที่อยู่และเวลาเดินทั้งสองตรวจสอบเมื่อ {CHECKED} เวลาเดินจากสถานีมาจากหน้าเว็บไซต์อย่างเป็นทางการของ teamLab ส่วนที่อยู่เต็มมาจากหน้าจองพิพิธภัณฑ์ของ Klook พิพิธภัณฑ์เปิดเมื่อ 7 ตุลาคม 2025 และ teamLab ระบุว่าเป็นแห่งที่ใหญ่ที่สุดในญี่ปุ่น มีผลงานกว่า 50 ชิ้นใน 4 ชั้น พื้นที่กว่า 10,000 ตารางเมตร
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เวลาเปิด</span>
+          <h2 className={styles.sectionTitle}>teamLab Biovortex Kyoto เปิดกี่โมง?</h2>
+          <p className={styles.bodyText}>
+            teamLab Biovortex Kyoto เปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 และเมื่อเข้าไปแล้วไม่จำกัดเวลา วันปิดทำการที่ประกาศครั้งถัดไปคือ 15 ธันวาคม 2026 และ 19 มกราคม 2027 ควรวางแผนช่วงเย็นตามเวลาเข้าชมได้ช้าที่สุด ไม่ใช่เวลาปิด
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["รายการ", "ข้อมูล", "หมายเหตุ"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {hoursRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.item}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.value}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>ตรวจสอบล่าสุด: {RECHECKED_ISO}</strong> ที่มา:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าเว็บไซต์อย่างเป็นทางการของ teamLab Biovortex Kyoto</a> (เวลาเปิด เวลาเข้าชมได้ช้าที่สุด การกลับเข้าใหม่ วันปิดทำการ และ Sketch Factory ซึ่งระบุว่าอาจเปลี่ยนแปลงได้ทั้งหมด) และ{" "}
+            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">FAQ อย่างเป็นทางการ</a> (ไม่จำกัดเวลาอยู่ภายใน และ &ldquo;เวลาเปิดเปลี่ยนตามฤดูกาล&rdquo;) ส่วน 1–2 ชั่วโมงเป็นตัวเลขจากหน้าจองของ Klook วันปิดทำการนอกจาก 4 วันที่ประกาศไว้ยังไม่มีการประกาศ ควรตรวจสอบวันที่ของคุณในปฏิทิน
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>การจอง</span>
+          <h2 className={styles.sectionTitle}>ต้องจองตั๋ว teamLab เกียวโตล่วงหน้าไหม?</h2>
+          <p className={styles.bodyText}>
+            ควรจอง แต่เหตุผลไม่ได้อยู่ที่ตั๋วขายหมดเพียงอย่างเดียว การเข้าชมต้องระบุเวลา การจองล่วงหน้าจึงเป็นการเลือกเวลาที่ต้องการ ไม่ใช่การประหยัดเงิน และถ้าแผนเปลี่ยนก็ไม่เสียหายมากอย่างที่คิด เพราะตั๋วจากเว็บไซต์อย่างเป็นทางการของ teamLab เปลี่ยนวันได้สูงสุด 3 ครั้ง
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["คำถาม", `ข้อมูลอย่างเป็นทางการของ teamLab (ตรวจสอบเมื่อ ${CHECKED})`].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {bookingRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
+            มี 3 ช่องทางซื้อ และเงื่อนไขไม่เหมือนกัน เว็บไซต์ขายตั๋วอย่างเป็นทางการของ teamLab เปลี่ยนวันจากตั๋ว QR ได้ 3 ครั้ง หน้าจองของ Klook ชำระเงินเป็นภาษาอังกฤษได้ รับบัตรที่ออกนอกญี่ปุ่น และแนะนำเวลาชม 1–2 ชั่วโมง ส่วน GetYourGuide ก็ขายตั๋วพิพิธภัณฑ์เดียวกัน มีประโยชน์ในวันที่เวลาเข้าชมในช่องทางหนึ่งขายหมดแล้ว พิพิธภัณฑ์ที่รายงานว่ามีผู้เข้าชมกว่าหนึ่งล้านคนใน 9 เดือนแรก ไม่ควรรอซื้อในวันเข้าชม
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              ดูตั๋วบน Klook →
+            </KlookLink>
+            <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
+            <KlookLink href={WALKING_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              ดูทัวร์เกียวโตแบบมีไกด์ →
+            </KlookLink>
+          </div>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เปรียบเทียบ</span>
+          <h2 className={styles.sectionTitle}>teamLab เกียวโตหรือ teamLab โตเกียว แบบไหนดีกว่า?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            ส่วนใหญ่ให้เลือกตามเมืองที่คุณพัก ทั้ง 4 แห่งเป็นคนละพิพิธภัณฑ์ ไม่ใช่นิทรรศการเดียวที่จัดใน 4 ที่ จุดที่เกียวโตดีกว่าชัดเจนคือขนาดและการเดินทาง เป็นแห่งที่ใหญ่ที่สุดใน 4 แห่ง และเป็นแห่งเดียวที่อยู่ห่างจากสถานีชินคันเซ็นไม่เกิน 7 นาทีเดิน
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["สถานที่", "ที่ตั้ง", "ลักษณะ", "เวลาเปิด", "ราคาผู้ใหญ่"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {venueRows.map((row) => (
+                    <tr key={row.venue}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.venue}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.where}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.what}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.when}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.adult}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            ข้อมูลเกียวโตตรวจสอบเมื่อ {CHECKED} ส่วนอีก 3 แห่งเป็นตัวเลขที่ตรวจสอบไว้ใน{" "}
+            <Link href="/th/guides/attractions/teamlab-planets-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              คู่มือ teamLab Planets
+            </Link>{" "}
+            <Link href="/th/guides/attractions/teamlab-borderless-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              คู่มือ teamLab Borderless
+            </Link>{" "}
+            และ{" "}
+            <Link href="/th/guides/attractions/teamlab-botanical-garden-osaka-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              คู่มือ teamLab Botanical Garden Osaka
+            </Link>{" "}
+            ซึ่งแต่ละหน้ามีวันที่ตรวจสอบของตัวเอง ทั้ง 4 แห่งกำหนดราคาผู้ใหญ่ตามวัน ทุกตัวเลขจึงเป็นราคาเริ่มต้น ไม่ใช่ราคาตายตัว
+          </p>
+        </section>
+
+        <KlookTripPrep
+          label="ช่วงอื่นของวัน"
+          heading="ควรจองอะไรเพิ่มก่อนและหลังเวลาเข้าชม teamLab?"
+          intro="การชมพิพิธภัณฑ์ใช้เวลาเพียงไม่กี่ชั่วโมงของวัน และเพราะอยู่ติดสถานี จึงใส่ไว้ตอนต้นหรือตอนท้ายของวันได้ง่าย รายการเหล่านี้เข้ากับการเข้าชมแบบระบุเวลาที่อยู่ห่างจากประตูตรวจตั๋วชินคันเซ็น 7 นาทีเดิน"
+          items={tripPrepItems}
+        />
+
+        <section className={styles.installSection}>
+          <span className={styles.sectionLabel}>ทีละขั้นตอน</span>
+          <h2 className={styles.sectionTitle}>จองตั๋ว teamLab เกียวโตอย่างไร?</h2>
+          <div className={styles.stepsList}>
+            {steps.map((step, i) => (
+              <div key={i} className={styles.stepCard}>
+                <span className={styles.stepNum}>{i + 1}</span>
+                <div className={styles.stepBody}>
+                  <p className={styles.stepTitle}>{step.title}</p>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.5rem" }}>
+            <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              ดูตั๋ว teamLab เกียวโต →
+            </KlookLink>
+            <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            สถานที่ในร่มใกล้สถานีเกียวโตอีกสองแห่ง: <Link href="/guides/attractions/kyoto-aquarium-tickets" hrefLang="en" style={linkStyle}>พิพิธภัณฑ์สัตว์น้ำเกียวโต (ภาษาอังกฤษ)</Link> และ<Link href="/guides/attractions/kyoto-railway-museum-tickets" hrefLang="en" style={linkStyle}>พิพิธภัณฑ์รถไฟเกียวโต (ภาษาอังกฤษ)</Link> ในสวนอุเมโคจิ
+          </p>
+        </section>
+        <EsimCtaBottom />
+
+        <FaqList items={faqItems} />
+
+        <KlookTourPicks
+          heading="หนึ่งวันในเกียวโตที่มีพิพิธภัณฑ์อยู่ด้วย"
+          intro="สามแบบที่ใส่ก่อนหรือหลังเวลาเข้าชมได้: ทัวร์เดินที่จบภายในพิพิธภัณฑ์ ทัวร์มีไกด์ที่พาไปวัด 4 แห่งซึ่งถ้าไปเองต้องนั่งรถบัสทั้งวัน และกิจกรรมยอดนิยมของเกียวโตอีกสองอย่าง เปิดหน้าจองเพื่อดูที่ว่างและราคาปัจจุบันในวันที่คุณจะไป"
+          tours={tourPicks}
+        />
+
+        <KlookStayAreas
+          heading="พักที่ไหนถ้าเข้าชมช่วงดึก"
+          intro="เข้าชมได้ช้าที่สุด 19:30 และพิพิธภัณฑ์ปิด 21:00 ที่นี่จึงเป็นหนึ่งในไม่กี่สถานที่ในเกียวโตที่การพักย่านสถานีเกียวโตเป็นตัวเลือกที่ดีที่สุด เพราะเดินกลับเพียง 7 นาที อีกสามย่านมีไว้สำหรับช่วงอื่นของทริป"
+          areas={stayAreas}
+        />
+
+        <GygCompare
+          slug={GYG_SLUG}
+          heading="มีขายบน GetYourGuide ด้วย"
+          intro="ตั๋วเข้าพิพิธภัณฑ์เป็นสิ่งที่ควรเปิดดูช่องทางซื้อที่สองไว้ teamLab ขายตั๋วที่นี่ตามวันและเวลาเข้าชม ในวันที่คนเยอะ คำถามจึงไม่ใช่ช่องทางไหนถูกกว่า แต่เป็นช่องทางไหนยังมีเวลาที่คุณต้องการ"
+          listings={gygListings}
+        />
+
+        <Related
+          items={[
+            { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Fukuoka 2026: ราคา เวลา และการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets 2026 ราคา เวลา" },
+            { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
+            { href: "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "ตั๋ว teamLab Botanical Garden Osaka" },
+            { href: "/guides/attractions/things-to-do-kyoto", title: "เที่ยวเกียวโต (2026): ที่ไหนควรจองก่อน ที่ไหนไปได้เลย (ภาษาอังกฤษ)" },
+            { href: "/guides/attractions/where-to-stay-in-kyoto", title: "ที่พักเกียวโต (2026): เทียบย่านตามสายรถไฟและรถบัส (ภาษาอังกฤษ)" },
+            { href: "/guides/attractions/kyoto-kimono-rental", title: "เช่ากิโมโนเกียวโต (2026): ราคา ร้าน และสิ่งที่รวมอยู่ (ภาษาอังกฤษ)" },
+            { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): เส้นทางไปแต่ละที่และค่าโดยสาร (ภาษาอังกฤษ)" },
+            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
+            { href: "/guides/attractions", title: "ดูสถานที่เที่ยวอื่นในญี่ปุ่น → (ภาษาอังกฤษ)" },
+          ]}
+        />
+
+        <div className={styles.ctaBanner}>
+          <div className={styles.ctaBannerInner}>
+            <h2 className={styles.ctaBannerTitle}>เลือกเวลาเข้าชม ไม่ใช่แค่วัน</h2>
+            <p className={styles.ctaBannerDesc}>
+              ตั๋วผู้ใหญ่ใช้ราคาผันแปรตามวันและเวลา ราคาในปฏิทินของวันที่คุณจะไปจึงเป็นราคาจริง เข้าชมได้ช้าที่สุด 19:30 พิพิธภัณฑ์อยู่ห่างจากสถานีเกียวโต 7 นาทีเดิน และตั๋วที่ซื้อจากเว็บไซต์อย่างเป็นทางการเปลี่ยนวันได้ 3 ครั้ง
+            </p>
+            <div className={styles.pickCtaRow}>
+              <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                ดูตั๋ว teamLab เกียวโต →
+              </KlookLink>
+              <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
