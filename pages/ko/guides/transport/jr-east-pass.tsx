@@ -716,7 +716,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 새 가격과 살 만할까(영어)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와 신칸센(2026): 시간, 가격, 패스(영어)" },
             { href: "/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일 패스(2026): 가격과 살 만할까(영어)" },
-            { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "갈라유자와 스키장 2026-27: 도쿄 당일치기, JR 패스" },
+            { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(영어)" },
             { href: "/ko/guides/attractions/jigokudani-snow-monkey-tour", title: "지고쿠다니 원숭이 공원(2027): 도쿄 출발 투어" },
             { href: "/guides/attractions/nikko-day-trip", title: "도쿄 출발 닛코 당일치기(영어)" },

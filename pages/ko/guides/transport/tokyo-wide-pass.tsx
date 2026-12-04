@@ -439,14 +439,14 @@ const itineraryRows = [
 /** 겨울: 패스로 가는 스키 일정. */
 const skiRows = [
   { plan: "추천: 갈라유자와 하루 + 가루이자와 하루", train: "¥26,120", vs: "✓ +¥10,120, 패스 구매", lift: "각 스키장에서 따로 결제" },
-  { plan: "갈라유자와 스키 하루만", train: "¥14,260", vs: "✗ −¥1,740, 신칸센 승차권 구매", lift: "갈라 ¥8,000(온라인 ¥7,500)" },
+  { plan: "갈라유자와 스키 하루만", train: "¥14,260", vs: "✗ −¥1,740, 신칸센 승차권 구매", lift: "갈라 ¥8,000(온라인 ¥7,000)" },
   {
     plan: "가루이자와 프린스 스키 하루만",
     train: "¥11,860",
     vs: "✗ −¥4,140, 신칸센 승차권 구매",
     lift: "2026년 12월 19일부터 ¥10,000(12월 18일까지 ¥8,000), 온라인은 ¥500 저렴",
   },
-  { plan: "갈라유자와 스키 하루 + 가와구치코 하루", train: "¥22,660", vs: "✓ +¥6,660, 패스 구매", lift: "갈라 ¥8,000(온라인 ¥7,500)" },
+  { plan: "갈라유자와 스키 하루 + 가와구치코 하루", train: "¥22,660", vs: "✓ +¥6,660, 패스 구매", lift: "갈라 ¥8,000(온라인 ¥7,000)" },
   { plan: "가루이자와 프린스 스키 하루 + 가와구치코 하루", train: "¥20,260", vs: "✓ +¥4,260, 패스 구매", lift: "가루이자와 프린스 성수기 ¥10,000" },
 ];
 
@@ -1310,7 +1310,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
-            { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "갈라유자와 스키장 2026-27: 도쿄 당일치기, JR 패스" },
+            { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만할까, 구매 방법(영어)" },
             { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "가와구치코 당일치기 2026: 가는 법, 버스, 기차, 투어" },
             { href: "/guides/attractions/nikko-day-trip", title: "도쿄 출발 닛코 당일치기(2026): 가는 법, 비용, 투어 여부(영어)" },

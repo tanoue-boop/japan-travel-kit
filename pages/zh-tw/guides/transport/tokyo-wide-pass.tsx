@@ -441,14 +441,14 @@ const itineraryRows = [
 /** 冬季：用周遊券去滑雪。 */
 const skiRows = [
   { plan: "結論：GALA湯澤一天 + 輕井澤一天", train: "¥26,120", vs: "✓ +¥10,120，買周遊券", lift: "在各滑雪場另外付費" },
-  { plan: "只滑 GALA湯澤一天", train: "¥14,260", vs: "✗ −¥1,740，買新幹線車票", lift: "GALA ¥8,000（線上 ¥7,500）" },
+  { plan: "只滑 GALA湯澤一天", train: "¥14,260", vs: "✗ −¥1,740，買新幹線車票", lift: "GALA ¥8,000（線上 ¥7,000）" },
   {
     plan: "只滑輕井澤王子一天",
     train: "¥11,860",
     vs: "✗ −¥4,140，買新幹線車票",
     lift: "2026 年 12 月 19 日起 ¥10,000（12 月 18 日前 ¥8,000），線上便宜 ¥500",
   },
-  { plan: "GALA湯澤滑雪一天 + 河口湖一天", train: "¥22,660", vs: "✓ +¥6,660，買周遊券", lift: "GALA ¥8,000（線上 ¥7,500）" },
+  { plan: "GALA湯澤滑雪一天 + 河口湖一天", train: "¥22,660", vs: "✓ +¥6,660，買周遊券", lift: "GALA ¥8,000（線上 ¥7,000）" },
   { plan: "輕井澤王子滑雪一天 + 河口湖一天", train: "¥20,260", vs: "✓ +¥4,260，買周遊券", lift: "輕井澤王子旺季 ¥10,000" },
 ];
 
@@ -1277,7 +1277,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
         <Related
           items={[
             { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },
-            { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA湯澤滑雪場 2026-27：東京新幹線一日遊與JR Pass" },
+            { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "東京到GALA湯澤 2026-27：新幹線時間・票價・開放日" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：價格、是否划算與購買方式（英文）" },
             { href: "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日遊 2026：東京到河口湖交通，巴士、富士回遊或一日遊行程" },
             { href: "/guides/attractions/nikko-day-trip", title: "東京出發日光一日遊（2026）：交通、費用與是否參加行程（英文）" },

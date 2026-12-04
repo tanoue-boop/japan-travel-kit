@@ -523,7 +523,7 @@ const skiRows = [
     plan: "GALA Yuzawa ski day only",
     train: "¥14,260",
     vs: "✗ −¥1,740 — buy the shinkansen tickets",
-    lift: "GALA ¥8,000 (¥7,500 online)",
+    lift: "GALA ¥8,000 (¥7,000 online)",
   },
   {
     plan: "Karuizawa Prince ski day only",
@@ -535,7 +535,7 @@ const skiRows = [
     plan: "GALA Yuzawa ski day + Kawaguchiko day",
     train: "¥22,660",
     vs: "✓ +¥6,660 — buy the pass",
-    lift: "GALA ¥8,000 (¥7,500 online)",
+    lift: "GALA ¥8,000 (¥7,000 online)",
   },
   {
     plan: "Karuizawa Prince ski day + Kawaguchiko day",
@@ -1674,7 +1674,7 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Get to Gala Yuzawa from Tokyo: Shinkansen & JR Pass</p>
+                <p className={styles.relatedTitle}>Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

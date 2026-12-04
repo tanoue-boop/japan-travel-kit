@@ -440,14 +440,14 @@ const itineraryRows = [
 /** ฤดูหนาว: ไปเล่นสกีด้วยพาส */
 const skiRows = [
   { plan: "สรุป: GALA Yuzawa 1 วัน + คารุอิซาวะ 1 วัน", train: "¥26,120", vs: "✓ +¥10,120 ซื้อพาส", lift: "จ่ายแยกที่แต่ละสกีรีสอร์ต" },
-  { plan: "สกีที่ GALA Yuzawa 1 วันอย่างเดียว", train: "¥14,260", vs: "✗ −¥1,740 ซื้อตั๋วชินคันเซ็นแยก", lift: "GALA ¥8,000 (ออนไลน์ ¥7,500)" },
+  { plan: "สกีที่ GALA Yuzawa 1 วันอย่างเดียว", train: "¥14,260", vs: "✗ −¥1,740 ซื้อตั๋วชินคันเซ็นแยก", lift: "GALA ¥8,000 (ออนไลน์ ¥7,000)" },
   {
     plan: "สกีที่ Karuizawa Prince 1 วันอย่างเดียว",
     train: "¥11,860",
     vs: "✗ −¥4,140 ซื้อตั๋วชินคันเซ็นแยก",
     lift: "¥10,000 ตั้งแต่ 19 ธ.ค. 2026 (¥8,000 ถึง 18 ธ.ค.) ออนไลน์ถูกกว่า ¥500",
   },
-  { plan: "สกีที่ GALA Yuzawa 1 วัน + คาวากุจิโกะ 1 วัน", train: "¥22,660", vs: "✓ +¥6,660 ซื้อพาส", lift: "GALA ¥8,000 (ออนไลน์ ¥7,500)" },
+  { plan: "สกีที่ GALA Yuzawa 1 วัน + คาวากุจิโกะ 1 วัน", train: "¥22,660", vs: "✓ +¥6,660 ซื้อพาส", lift: "GALA ¥8,000 (ออนไลน์ ¥7,000)" },
   { plan: "สกีที่ Karuizawa Prince 1 วัน + คาวากุจิโกะ 1 วัน", train: "¥20,260", vs: "✓ +¥4,260 ซื้อพาส", lift: "Karuizawa Prince ช่วงไฮซีซัน ¥10,000" },
 ];
 
@@ -1099,7 +1099,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
-            { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "สกี GALA Yuzawa จากโตเกียว 2026-27" },
+            { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },
             { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ" },
             { href: "/guides/attractions/nikko-day-trip", title: "เที่ยวนิกโก้จากโตเกียว (2026): การเดินทาง ค่าใช้จ่าย และควรไปทัวร์ไหม (ภาษาอังกฤษ)" },

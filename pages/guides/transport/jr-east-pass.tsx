@@ -783,7 +783,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </Link>{" "}
             (3 days; Karuizawa ¥11,860 and GALA Yuzawa ¥14,260 return without it) or a booked day tour costs less. Our{" "}
             <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
-              how to get to Gala Yuzawa from Tokyo
+              GALA Yuzawa from Tokyo
             </Link>
             ,{" "}
             <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
@@ -901,7 +901,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
               { href: "/guides/transport/jr-pass-guide", title: "JR Pass Cost 2026: New Prices & Is It Worth It?" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
               { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
-              { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Gala Yuzawa Ski Day Trip from Tokyo" },
+              { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
               { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "Karuizawa Day Trip From Tokyo" },
               { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Snow Monkey Tour from Tokyo: Jigokudani Guide" },
               { href: "/guides/attractions/nikko-day-trip", title: "Nikko Day Trip From Tokyo" },

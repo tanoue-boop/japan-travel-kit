@@ -440,14 +440,14 @@ const itineraryRows = [
 /** 冬季：用周游券去滑雪。 */
 const skiRows = [
   { plan: "推荐：GALA汤泽一天 + 轻井泽一天", train: "¥26,120", vs: "✓ +¥10,120，买周游券", lift: "在各滑雪场另行购买" },
-  { plan: "只滑 GALA汤泽一天", train: "¥14,260", vs: "✗ −¥1,740，买新干线车票", lift: "GALA ¥8,000（网上 ¥7,500）" },
+  { plan: "只滑 GALA汤泽一天", train: "¥14,260", vs: "✗ −¥1,740，买新干线车票", lift: "GALA ¥8,000（网上 ¥7,000）" },
   {
     plan: "只滑轻井泽王子大饭店滑雪场一天",
     train: "¥11,860",
     vs: "✗ −¥4,140，买新干线车票",
     lift: "2026 年 12 月 19 日起 ¥10,000（12 月 18 日前 ¥8,000），网上便宜 ¥500",
   },
-  { plan: "GALA汤泽滑雪一天 + 河口湖一天", train: "¥22,660", vs: "✓ +¥6,660，买周游券", lift: "GALA ¥8,000（网上 ¥7,500）" },
+  { plan: "GALA汤泽滑雪一天 + 河口湖一天", train: "¥22,660", vs: "✓ +¥6,660，买周游券", lift: "GALA ¥8,000（网上 ¥7,000）" },
   { plan: "轻井泽王子滑雪一天 + 河口湖一天", train: "¥20,260", vs: "✓ +¥4,260，买周游券", lift: "轻井泽王子旺季 ¥10,000" },
 ];
 
@@ -1095,7 +1095,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
         <Related
           items={[
             { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
-            { href: "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA汤泽滑雪场 2026-27：东京新干线一日游与JR Pass" },
+            { href: "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "东京到GALA汤泽 2026-27：新干线时间・票价・开放日" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：价格、是否划算与购买方式（英文）" },
             { href: "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日游 2026：东京到河口湖怎么去，巴士、富士回游还是跟团" },
             { href: "/guides/attractions/nikko-day-trip", title: "东京出发日光一日游（2026）：交通、费用与要不要跟团（英文）" },

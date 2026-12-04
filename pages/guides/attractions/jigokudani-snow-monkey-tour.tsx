@@ -808,7 +808,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
               { href: "/guides/attractions/ginzan-onsen-tour", title: "Ginzan Onsen Tour (2026–27): Day Trip, Winter and Gas Lamps" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
               { href: "/guides/transport/jr-east-pass", title: "JR East Pass (2026): Price, Coverage and Is It Worth It?" },
-              { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Gala Yuzawa Ski Day Trip from Tokyo" },
+              { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
               { href: "/guides/attractions/takayama-shirakawago-tour", title: "Shirakawa-go & Takayama Day Tour 2026: 3 Departures & Fares" },
               { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours (2027): Transfers, Lessons & 4 Areas" },
               { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027: Dates, Free Tickets & Tours" },

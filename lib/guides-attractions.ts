@@ -348,8 +348,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
     badge: "Ski day trip",
-    title: "How to Get to Gala Yuzawa from Tokyo: Shinkansen & JR Pass",
-    desc: "The one Japanese resort with a shinkansen station inside it — 71 minutes from Tokyo Station, slopes open 19 Dec 2026, a ¥8,000 lift day at the window, and the South Area shut for the whole season.",
+    title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare",
+    desc: "The one Japanese resort with a shinkansen station inside it — 71 minutes and ¥7,130 from Tokyo Station, slopes open 19 Dec 2026, JR Pass and JR EAST PASS valid, JR SKISKI ¥18,700.",
     group: "daytrips",
     // The day starts and ends at Tokyo Station, so it belongs to the Tokyo hub
     // even though the resort is in Niigata — same call as karuizawa-day-trip-from-tokyo.

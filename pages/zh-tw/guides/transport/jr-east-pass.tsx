@@ -618,7 +618,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新價格與是否划算（英文）" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤新幹線（2026）：時間、價格與周遊券（英文）" },
             { href: "/guides/transport/hokkaido-rail-pass", title: "北海道鐵路周遊券（2026）：價格與是否划算（英文）" },
-            { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA湯澤滑雪場 2026-27：東京新幹線一日遊與JR Pass" },
+            { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "東京到GALA湯澤 2026-27：新幹線時間・票價・開放日" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "東京出發輕井澤一日遊（英文）" },
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑一日遊 2026｜冬季交通・門票 ¥1,000" },
             { href: "/guides/attractions/nikko-day-trip", title: "東京出發日光一日遊（英文）" },

@@ -165,7 +165,7 @@ const accessRows = [
 const costRows = [
   { resort: "Nozawa Onsen", day: "¥7,800 (regular season, 19 Dec – 28 Mar)", multi: "3 days ¥21,200", rental: "On the rental listing", transfer: "Liner bus ¥600 from Iiyama" },
   { resort: "Hakuba Valley (10 areas)", day: "¥11,100", multi: "4 days ¥42,800 (valid 8 days)", rental: "On the rental listing", transfer: "Alpico bus ¥3,500 from Nagano" },
-  { resort: "GALA Yuzawa", day: "¥8,000 (web ¥7,500)", multi: "—", rental: "Ski set ¥6,500 a day (GALA's own rental)", transfer: "None: the station is at the slopes" },
+  { resort: "GALA Yuzawa", day: "¥8,000 (web ¥7,000)", multi: "—", rental: "Ski set ¥6,500 a day (GALA's own rental)", transfer: "None: the station is at the slopes" },
   { resort: "Niseko United", day: "¥13,500 peak; ¥12,600 regular", multi: "Peak 4 days ¥52,500", rental: "On the rental listing", transfer: "Coach ¥6,000 from New Chitose" },
 ];
 
@@ -196,7 +196,7 @@ const faqItems = [
   },
   {
     q: "Should you book lift tickets and rental before you arrive?",
-    a: "Rental and the bed, yes — they are what runs short in holiday weeks. Lift tickets are sold at the resorts, and some are cheaper online: GALA's web ticket is ¥7,500 against ¥8,000 at the window. Niseko's early-season pass (28 Nov – 11 Dec) is not sold online.",
+    a: "Rental and the bed, yes — they are what runs short in holiday weeks. Lift tickets are sold at the resorts, and some are cheaper online: GALA's web ticket is ¥7,000 against ¥8,000 at the window. Niseko's early-season pass (28 Nov – 11 Dec) is not sold online.",
   },
   {
     q: "Can you go from Hakuba to Nozawa Onsen on the same trip?",
@@ -254,7 +254,7 @@ const related = [
   { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours (2026-27): Tokyo Access, Lifts & Resorts" },
   { href: "/guides/attractions/nozawa-onsen-ski", title: "Nozawa Onsen Ski (2026-27): Tokyo Access, Lifts & Onsen" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours (2027): Transfers, Lessons & 4 Areas" },
-  { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "How to Get to Gala Yuzawa from Tokyo: Shinkansen & JR Pass" },
+  { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
   { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip 2026-27: Teine, Kiroro & Rusutsu Tours" },
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)" },
   { href: "/guides/money/japan-ski-travel-insurance", title: "Japan Ski Travel Insurance: What Standard Policies Exclude" },
@@ -492,7 +492,7 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             Nozawa Onsen are a morning away by shinkansen and bus, so a week gives about three and a half days
             on the snow. Niseko adds a domestic flight and a 2.5-hour coach each way, which is why it suits a
             longer trip. If you only have one day, see{" "}
-            <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">how to get to Gala Yuzawa from Tokyo</Link>:
+            <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">GALA Yuzawa from Tokyo</Link>:
             the direct shinkansen is 71 minutes from Tokyo Station with the slopes at the station.
           </p>
         </section>

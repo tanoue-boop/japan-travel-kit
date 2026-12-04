@@ -403,7 +403,7 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
             A clear view of the summit is never certain: cloud can hide it on any day, at either resort. If skiing
             is the main event rather than the snow, our{" "}
             <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
-              how to get to Gala Yuzawa from Tokyo
+              GALA Yuzawa from Tokyo
             </Link>{" "}
             guide covers the ski version: the direct shinkansen from Tokyo Station, the JR Pass rules, and
             GALA&apos;s lift and rental prices.
@@ -646,7 +646,7 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Gala Yuzawa Ski Day Trip from Tokyo" },
+              { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
               { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "Mt. Fuji Day Tour from Tokyo" },
               { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "Tokyo Itinerary with Kids" },

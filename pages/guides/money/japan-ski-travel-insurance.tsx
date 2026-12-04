@@ -776,9 +776,9 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             </Link>{" "}
             page. Heading out from Tokyo for a day? See the{" "}
             <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Gala Yuzawa ski day trip from Tokyo
+              GALA Yuzawa from Tokyo
             </Link>{" "}
-            or, for snow play rather than skiing, the{" "}
+            guide or, for snow play rather than skiing, the{" "}
             <Link href="/guides/attractions/tokyo-snow-day-trip" style={{ color: "var(--red)", fontWeight: 600 }}>
               snow day trip from Tokyo
             </Link>{" "}
@@ -1307,7 +1307,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Get to Gala Yuzawa from Tokyo: Shinkansen & JR Pass</p>
+                <p className={styles.relatedTitle}>Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

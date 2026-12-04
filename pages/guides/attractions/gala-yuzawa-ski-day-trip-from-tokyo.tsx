@@ -9,6 +9,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
+  echigoYuzawaStationSkiRental,
   galaNaebaSkiDayTripTokyo,
   galaYuzawaLiftTicket,
   galaYuzawaSkiLesson,
@@ -190,19 +191,45 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *   Klook 99585 (lift ticket, now titled with gear-rental options) shows as live in
  *   the klook.com search index; the product page itself answers automated reads with 403.
  *
+ * Re-read 4 December 2026 (task jtk-20261204-R07: title to "Tokyo to GALA Yuzawa 2026-27",
+ * two-sentence lead, fare × time × pass table, question H2s incl. JR SKISKI):
+ *
+ *   gala.co.jp/winter/hours-pricing/  dates unchanged. WEB prices lowered: 1-day ¥7,000 /
+ *                              ¥3,000 (was ¥7,500 / ¥3,500), Gondola & Barouche WEB child
+ *                              ¥2,500, 4-hour WEB ¥6,000 / ¥2,800; new 2-day ¥15,000 / ¥6,000,
+ *                              WEB ¥12,500 / ¥5,000. Daily hours table still inside an HTML
+ *                              comment, so hours stay "awaiting the announcement".
+ *   gala.co.jp/winter/access/  the Echigo-Yuzawa shuttle is free 12–23 Dec 2026 and 23 Mar–5
+ *                              May 2027, ¥100 a ride (adult and child) 24 Dec–22 Mar on the
+ *                              4-resort shared bus and GALA's own; contactless card or web
+ *                              ticket, no transit IC cards. "Free shuttle" copy corrected.
+ *   jre-travel.com/seasonal/ski/gala/  prices as of 3 Dec 2026, adult: ワンデーGALA ¥18,700
+ *                              (5 Jan 2027 departure), 25-day early plan ¥18,200, 4-hour
+ *                              ¥18,000, gondola & Barouche set ¥14,900 (12 Dec), night ticket
+ *                              ¥16,100, day + night ¥20,700 (15 Jan). SPA Gala no Yu ¥1,500.
+ *   eki-net joetsu_normal.pdf  Tokyo–GALA charge still ¥3,280 → ¥7,130 one way unchanged.
+ *   jreast.co.jp/en/multi/pass/eastpass.html and tokyowidepass.html (node fetch, 200):
+ *                              JR EAST PASS ¥35,000 / ¥50,000, TOKYO Wide ¥16,000 / ¥8,000.
+ *                              The pass-holder GALA lift discount on the Wide Pass page is the
+ *                              2023-24 promotion inside an HTML comment — not used.
+ *
  * Nothing here is first-hand. The top block shows the one from-price a klook.com
  * index result tied to its listing; the body has none, because Klook answers
  * automated reads of its product pages with HTTP 403.
  */
 
-const OWN_ISO = "2026-11-27";
+const OWN_ISO = "2026-12-04";
 const OWN = checkedLabel(OWN_ISO);
 /** Tokyo–GALA Yuzawa one way, e-ticket, reserved ordinary seat, regular season (¥3,850 fare + ¥3,280 charge). */
 const FARE_ONE_WAY = "¥7,130";
-/** JR SKISKI ワンデーGALA: shinkansen round trip + 1-day gondola & lift pass, adult, as of 19 Nov 2026. */
-const SKISKI_DAY = "¥16,100";
+/** JR SKISKI ワンデーGALA: shinkansen round trip + 1-day gondola & lift pass, adult, 5 Jan 2027 departure, as of 3 Dec 2026. */
+const SKISKI_DAY = "¥18,700";
+/** The same package booked 25+ days ahead (〈25日前までの早期割プラン〉), same date and basis. */
+const SKISKI_EARLY = "¥18,200";
+/** Train bought separately (¥14,260 return) + GALA's web 1-day lift pass (¥7,000). */
+const DIY_TOTAL = "¥21,260";
 /** The pass prices and JR East's worked example were re-read on this date. */
-const PASS_CHECKED = checkedLabel("2026-11-15");
+const PASS_CHECKED = checkedLabel("2026-12-04");
 const JRP_7DAY = "¥50,000";
 const EAST_PASS_5DAY = "¥35,000";
 const SLED = "¥2,500";
@@ -212,7 +239,7 @@ const SLOPES_OPEN = "19 December 2026";
 const SLOPES_CLOSE = "5 May 2027";
 const SIGHTSEEING_OPEN = "12 December 2026";
 const LIFT_WINDOW = "¥8,000";
-const LIFT_WEB = "¥7,500";
+const LIFT_WEB = "¥7,000";
 const SKI_SET = "¥6,500";
 const WEAR = "¥5,500";
 const PASS_ADULT = "¥16,000";
@@ -229,10 +256,10 @@ const accessRows = [
     note: "GALA Yuzawa is a seasonal shinkansen station built into the ski centre, so you walk out of the ticket gate into the building where the lift tickets and the rental are sold. No bus, no transfer, no taxi. Not every Tanigawa runs through, so pick a train that shows GALA Yuzawa as its terminus.",
   },
   {
-    leg: "Tokyo Station → Echigo-Yuzawa, then the free shuttle",
-    time: "The shinkansen to Echigo-Yuzawa, then about 10 minutes on the resort's free shuttle",
+    leg: "Tokyo Station → Echigo-Yuzawa, then the shuttle bus",
+    time: "The shinkansen to Echigo-Yuzawa, then about 10 minutes on the shuttle from the East Exit",
     trains: "Echigo-Yuzawa is a year-round Joetsu Shinkansen station, one stop before GALA Yuzawa",
-    cost: "Shuttle free; the rail leg is covered by the same three passes",
+    cost: "Shuttle free 12–23 Dec 2026 and 23 Mar–5 May 2027, ¥100 a ride (adult and child) 24 Dec–22 Mar, paid by contactless card or on the web — not by Suica; the rail leg is covered by the same three passes",
     book: "Shuttle: no booking. Train: same as the direct route",
     note: "The fallback when the through train you want is full or not running that day, and the only way in outside GALA's season: Echigo-Yuzawa is a year-round station one stop away, while GALA Yuzawa station runs only in winter and spring on JR East's own note.",
   },
@@ -240,9 +267,9 @@ const accessRows = [
     leg: "JR SKISKI package: shinkansen + lift pass (JR East's travel site)",
     time: `Same direct train, ${FASTEST} at fastest`,
     trains: "Day plans Tokyo ⇄ GALA Yuzawa from 12 December 2026 (lift plans from the ski season)",
-    cost: `${SKISKI_DAY} adult for the round trip + a 1-day gondola & lift pass (ワンデーGALA, price as of 19 Nov 2026); 4-hour pass plan ¥15,400`,
+    cost: `${SKISKI_DAY} adult for the round trip + a 1-day gondola & lift pass (ワンデーGALA, 5 Jan 2027 departure, price as of 3 Dec 2026); ${SKISKI_EARLY} booked 25+ days ahead; 4-hour pass plan ¥18,000`,
     book: "Yes — booked ahead through eki-net, Japanese-language pages; the lift pass is collected with a QR code at the resort",
-    note: `The cheapest way to do the day without a rail pass: ${SKISKI_DAY} against ${FARE_ONE_WAY} × 2 for the train and ¥7,500 for the web lift pass bought separately. The catch is the booking site, which is in Japanese only.`,
+    note: `The cheapest way to do the day without a rail pass: ${SKISKI_DAY} against ${DIY_TOTAL} for the train (${FARE_ONE_WAY} × 2) and the ¥7,000 web lift pass bought separately. The catch is the booking site, which is in Japanese only, and the price moves by date.`,
   },
   {
     leg: "Booked coach day from Tokyo (ski bus tour)",
@@ -262,11 +289,61 @@ const accessRows = [
   },
 ];
 
+/** Fare × time × pass, the table under the lead paragraph. Row 1 is the answer. */
+const summaryRows = [
+  {
+    option: "Best: direct Joetsu Shinkansen (Tanigawa), Tokyo Station → GALA Yuzawa",
+    time: `${FASTEST} fastest; JR East also gives about 1 h 20 min on the Tanigawa`,
+    price: `${FARE_ONE_WAY} one way, ¥14,260 return (reserved e-ticket, regular season)`,
+    pass: "Covered by the JAPAN RAIL PASS, JR EAST PASS and JR TOKYO Wide Pass. Seasonal: from 12 Dec 2026",
+  },
+  {
+    option: "Shinkansen to Echigo-Yuzawa + shuttle bus",
+    time: "Shinkansen + about 10 min by shuttle",
+    price: "Shuttle free 12–23 Dec and 23 Mar–5 May; ¥100 a ride 24 Dec–22 Mar",
+    pass: "Rail leg covered by all three passes; the shuttle is not",
+  },
+  {
+    option: "JR SKISKI ワンデーGALA package (train + 1-day lift pass)",
+    time: `Same direct train, ${FASTEST} fastest`,
+    price: `${SKISKI_DAY} (5 Jan 2027 departure, as of 3 Dec 2026); ${SKISKI_EARLY} booked 25+ days ahead`,
+    pass: `A package, not a pass. Separately: train + web lift pass = ${DIY_TOTAL}`,
+  },
+  {
+    option: "JR EAST PASS",
+    time: "5 or 10 consecutive days",
+    price: `${EAST_PASS_5DAY} (5 days) / ¥50,000 (10 days)`,
+    pass: "Covers the direct shinkansen to GALA Yuzawa",
+  },
+  {
+    option: "JR TOKYO Wide Pass",
+    time: "3 consecutive days",
+    price: `${PASS_ADULT} (child ¥8,000)`,
+    pass: "Covers it; pays off only with a second day trip",
+  },
+  {
+    option: "JAPAN RAIL PASS (ordinary)",
+    time: "7 days",
+    price: `${JRP_7DAY} online`,
+    pass: "Covers it (all shinkansen except NOZOMI and MIZUHO)",
+  },
+];
+
+/** JR SKISKI GALA day plans, adult, as of 3 Dec 2026 (jre-travel.com). Row 1 is the answer. */
+const skiskiRows = [
+  { plan: "ワンデーGALA (gondola & lift 1-day pass) — 5 Jan 2027 departure", price: SKISKI_DAY, what: `Round-trip shinkansen + 1-day gondola & lift pass. Separately: ${DIY_TOTAL}` },
+  { plan: "Early plan, booked 25+ days ahead (1-day pass) — 5 Jan 2027", price: SKISKI_EARLY, what: "Same contents; selected days only, per the plan page" },
+  { plan: "Gondola & lift 4-hour pass — 5 Jan 2027", price: "¥18,000", what: "Round trip + 4-hour pass" },
+  { plan: "Gondola & Barouche set (no skiing) — 12 Dec 2026", price: "¥14,900", what: "Round trip + gondola & Barouche return; for non-skiers" },
+  { plan: "Night-skiing ticket plan (18:00–20:00) — 15 Jan 2027", price: "¥16,100", what: "Round trip + night ticket; 15, 16, 29, 30 Jan and 12, 13, 26, 27 Feb only" },
+  { plan: "Day + night set — 15 Jan 2027", price: "¥20,700", what: "Round trip + 1-day pass and night ticket" },
+];
+
 /** What a Gala Yuzawa day trip costs on GALA's own 2026-27 web prices. */
 const costRows = [
   {
     item: "Gear-free adult ski or snowboard day (lift + set + wear, web prices)",
-    price: "¥19,500 + the train",
+    price: "¥19,000 + the train",
     note: `The answer most day-trippers need: ${LIFT_WEB} lift pass + ${SKI_SET} ski or board set + ${WEAR} jacket and trousers. At the window the lift pass is ${LIFT_WINDOW}, so ¥20,000.`,
   },
   {
@@ -277,12 +354,12 @@ const costRows = [
   {
     item: "JR SKISKI ワンデーGALA package (train + lift)",
     price: SKISKI_DAY,
-    note: "JR East's own travel arm, adult, round-trip shinkansen plus a 1-day gondola & lift pass, price as of 19 November 2026. Japanese-language booking.",
+    note: `JR East's own travel arm, adult, round-trip shinkansen plus a 1-day gondola & lift pass, 5 January 2027 departure, price as of 3 December 2026 (${SKISKI_EARLY} if booked 25+ days ahead). Japanese-language booking; the price changes by date.`,
   },
   {
     item: "Gondola & lift pass, 1 day (adult)",
     price: `${LIFT_WEB} web / ${LIFT_WINDOW} window`,
-    note: "Primary-school child ¥3,500 web / ¥4,000 window. Preschool children free, two per paying adult.",
+    note: "Primary-school child ¥3,000 web / ¥4,000 window. Preschool children free, two per paying adult.",
   },
   {
     item: "Ski 3-piece or snowboard 2-piece set, 1 day",
@@ -317,7 +394,8 @@ const seasonRows = [
   { what: "Sightseeing-only week", detail: `${SIGHTSEEING_OPEN} → 18 December 2026: gondola and sightseeing lift only, no skiing whatever the snow` },
   { what: "Direct shinkansen to GALA Yuzawa", detail: "From 12 December 2026, when GALA starts operating: regular Tanigawa trains extended to GALA Yuzawa plus extra trains (JR East, 22 Oct 2026). JR East gives no end date in that notice; GALA's spring sightseeing runs to 6 May 2027" },
   { what: "Night skiing (18:00–20:00)", detail: "15, 16, 29 and 30 January and 12, 13, 26 and 27 February 2027; the extra return train, Tanigawa 198 GALA Yuzawa 20:19 → Tokyo 21:40, runs on the Saturdays only (16 and 30 Jan, 13 and 27 Feb)" },
-  { what: "JR SKISKI shinkansen + lift packages", detail: `Now on sale on JR East's travel site: ワンデーGALA ${SKISKI_DAY} adult (price as of 19 Nov 2026)` },
+  { what: "JR SKISKI shinkansen + lift packages", detail: `On sale on JR East's travel site: ワンデーGALA ${SKISKI_DAY} adult for a 5 January 2027 departure (price as of 3 Dec 2026; ${SKISKI_EARLY} booked 25+ days ahead)` },
+  { what: "Shuttle bus from Echigo-Yuzawa", detail: "Free 12–23 December 2026 and 23 March–5 May 2027; ¥100 a ride 24 December 2026–22 March 2027 (contactless card or web ticket, not Suica)" },
   { what: "Daily hours", detail: "2026-27 daily hours awaiting the official announcement; dates and hours can change with snow and weather" },
 ];
 
@@ -332,8 +410,14 @@ const liftRows = [
   {
     ticket: "Gondola & lift pass, 1 day — primary-school child",
     window: "¥4,000",
-    web: "¥3,500",
-    note: "Half the adult rate at the window, and ¥500 less again online.",
+    web: "¥3,000",
+    note: "Half the adult rate at the window, and ¥1,000 less again online.",
+  },
+  {
+    ticket: "Gondola & lift pass, 2 days — adult / child",
+    window: "¥15,000 / ¥6,000",
+    web: "¥12,500 / ¥5,000",
+    note: "The one pass where buying online saves ¥2,500 — for a night in Yuzawa rather than a day trip.",
   },
   {
     ticket: "Gondola & Barouche pass — adult",
@@ -344,19 +428,19 @@ const liftRows = [
   {
     ticket: "Gondola & Barouche pass — primary-school child",
     window: "¥3,400",
-    web: "¥2,900",
+    web: "¥2,500",
     note: "The cheapest way to put a child on the snow here with a lift ticket in their pocket.",
   },
   {
     ticket: "4-hour pass — adult",
     window: "¥7,500",
-    web: "¥7,000",
-    note: "Only ¥500 under the full day at the window, so it pays off a late start rather than a budget.",
+    web: "¥6,000",
+    note: "Only ¥500 under the full day at the window, but ¥1,000 under it online — it pays off a late start rather than a budget.",
   },
   {
     ticket: "4-hour pass — primary-school child",
     window: "¥3,500",
-    web: "¥3,000",
+    web: "¥2,800",
     note: "Same logic — four hours is most of what a younger child will ski anyway.",
   },
   {
@@ -442,24 +526,24 @@ const shapeRows = [
 /** Five questions, matching the question headings in the body (FAQPage). */
 const faqItems = [
   {
-    q: "How do I get to Gala Yuzawa from Tokyo?",
-    a: `Take the Joetsu Shinkansen (Tanigawa) from Tokyo Station straight to GALA Yuzawa Station — ${FASTEST} on the fastest train and ${FARE_ONE_WAY} one way for a reserved e-ticket in the regular season, with no transfer, because the station is built into the ski centre and the gondola leaves from the same building. The direct trains are seasonal: JR East extends regular Tanigawa services to GALA Yuzawa from 12 December 2026, when the resort starts operating, and adds extra trains. If your train stops at Echigo-Yuzawa, or you travel outside the season, GALA's free shuttle covers the last stretch in about 10 minutes. The alternatives are a booked coach day from Tokyo (to Iwappara, a neighbouring Yuzawa resort) or a chartered car. Checked ${OWN}.`,
+    q: "How do I get to GALA Yuzawa from Tokyo?",
+    a: `Take the Joetsu Shinkansen (Tanigawa) from Tokyo Station straight to GALA Yuzawa Station — ${FASTEST} on the fastest train and ${FARE_ONE_WAY} one way for a reserved e-ticket in the regular season, with no transfer, because the station is built into the ski centre and the gondola leaves from the same building. The direct trains are seasonal: JR East extends regular Tanigawa services to GALA Yuzawa from 12 December 2026, when the resort starts operating, and adds extra trains. If your train stops at Echigo-Yuzawa, the shuttle bus from the East Exit takes about 10 minutes (free 12–23 December, ¥100 a ride from 24 December to 22 March). Checked ${OWN}.`,
   },
   {
-    q: "How long is the shinkansen from Tokyo to Gala Yuzawa?",
-    a: `${FASTEST} on the fastest train, on the resort's own figure and JR East's. JR East's winter-train notice of 22 October 2026 gives the Tanigawa 71 as Tokyo 6:24 → GALA Yuzawa 7:35 and the Tanigawa 86 back as GALA Yuzawa 17:04 → Tokyo 18:20; JR East's destination page also says about 1 hour 20 minutes on the Tanigawa, so allow 71 to 80 minutes each way. On the four night-skiing evenings the Tanigawa 198 leaves GALA Yuzawa at 20:19 and reaches Tokyo at 21:40. Checked ${OWN}.`,
+    q: "Does the JR Pass / JR EAST PASS cover GALA Yuzawa?",
+    a: `Yes. The nationwide JAPAN RAIL PASS covers all JR Group shinkansen except NOZOMI and MIZUHO, so the Joetsu Shinkansen to GALA Yuzawa is included (Gran Class needs extra fees); the 7-day ordinary pass is ${JRP_7DAY} online. The JR EAST PASS (${EAST_PASS_5DAY} for 5 days) and the JR TOKYO Wide Pass (${PASS_ADULT}, 3 consecutive days) also cover it, and JR East notes that GALA Yuzawa Station only operates in winter and spring. One GALA day alone does not repay either regional pass: the return is ¥14,260. Checked ${OWN}.`,
   },
   {
-    q: "Can I use the JR Pass to Gala Yuzawa?",
-    a: `Yes. The nationwide JAPAN RAIL PASS covers all JR Group shinkansen except NOZOMI and MIZUHO, so the Joetsu Shinkansen to GALA Yuzawa is included (Gran Class needs extra fees); the 7-day ordinary pass is ${JRP_7DAY} online. The JR TOKYO Wide Pass (${PASS_ADULT}, 3 consecutive days) and the JR EAST PASS (${EAST_PASS_5DAY}, 5 days) also cover it — JR East names GALA Yuzawa among the Wide Pass's destinations. One GALA day alone does not repay the Wide Pass: the return is ¥14,260 against ${PASS_ADULT}. The train-and-lift package JR East sells for GALA is its own JR SKISKI ワンデーGALA at ${SKISKI_DAY} adult (as of 19 November 2026), booked in Japanese. Checked ${OWN}.`,
+    q: "What is JR SKISKI and is it worth it?",
+    a: `JR SKISKI is JR East's own shinkansen-and-lift package, sold on its travel site jre-travel.com. ワンデーGALA — the Tokyo ⇄ GALA Yuzawa round trip plus a 1-day gondola & lift pass — is ${SKISKI_DAY} for an adult on a 5 January 2027 departure (price as of 3 December 2026), or ${SKISKI_EARLY} booked 25 or more days ahead. Bought separately, the train and GALA's web lift pass come to ${DIY_TOTAL}, so the package saves about ¥2,500 for anyone without a rail pass; with a JR Pass or JR EAST PASS, buy only the lift pass. Booking is in Japanese through eki-net. Checked ${OWN}.`,
   },
   {
-    q: "Is Gala Yuzawa open in 2026-27?",
-    a: `Yes. The slopes open on ${SLOPES_OPEN} and are scheduled to run until ${SLOPES_CLOSE}, with the South Area closed all season. From ${SIGHTSEEING_OPEN} to 18 December 2026 only the gondola and the sightseeing lift run, and no skiing is allowed whatever the snow. The direct shinkansen starts with the resort on 12 December. The 2026-27 daily hours are awaiting the official announcement, and GALA states that dates and hours can change with snow and weather. Checked ${OWN}.`,
+    q: "When does GALA Yuzawa open for 2026-27?",
+    a: `The slopes open on ${SLOPES_OPEN} and are scheduled to run until ${SLOPES_CLOSE}. From ${SIGHTSEEING_OPEN} to 18 December 2026 only the gondola and the sightseeing lift run, and no skiing is allowed whatever the snow; the direct shinkansen starts with the resort on 12 December. The South Area is closed all season, and GALA states that dates and hours can change with snow and weather. Checked ${OWN}.`,
   },
   {
-    q: "Is Gala Yuzawa good for beginners or non-skiers?",
-    a: `Yes for both. 35% of the runs are graded beginner, rental is in the station building, and lessons can be booked in English. Non-skiers can buy the Gondola & Barouche pass (¥5,500 web, ¥6,500 at the window) for the snow play park at the gondola top, sled rental at ${SLED}, and the Barouche sky lift to a viewpoint over the Tanigawa range. The caveat for 2026-27 is that the South Area is closed, so 12 of the 16 courses operate. Checked ${OWN}.`,
+    q: "Can non-skiers visit GALA Yuzawa?",
+    a: `Yes. The Gondola & Barouche pass (¥5,500 web, ¥6,500 at the window) covers the gondola to the snow play park at the top station and the Barouche sky lift to a viewpoint over the Tanigawa range; sleds rent for ${SLED}, and the play area runs 8:30–16:00. SPA Gala no Yu in the station building is ¥1,500 for an adult, and the gondola leaves from the same building as the ticket gate, so no ski gear is needed at any point. Checked ${OWN}.`,
   },
 ];
 
@@ -557,7 +641,7 @@ const sameTripItems: KlookTripPrepItem[] = [
     label: galaYuzawaLiftTicket.title,
     ctaLabel: "Check the GALA lift ticket →",
     url: galaYuzawaLiftTicket.url,
-    why: "GALA's window price for a gondola-and-lift day is ¥8,000 adult and its web price ¥7,500, so buying ahead is worth ¥500. A reseller checkout also takes a foreign card and reads in English.",
+    why: "GALA's window price for a gondola-and-lift day is ¥8,000 adult and its web price ¥7,000, so buying ahead is worth ¥1,000. A reseller checkout also takes a foreign card and reads in English.",
   },
   {
     label: galaYuzawaSkiLesson.title,
@@ -567,9 +651,9 @@ const sameTripItems: KlookTripPrepItem[] = [
   },
 ];
 
-const TITLE = "How to Get to Gala Yuzawa from Tokyo: Shinkansen & JR Pass";
+const TITLE = "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare";
 const DESCRIPTION =
-  "How to get to Gala Yuzawa from Tokyo: direct shinkansen in 71 min, ¥7,130 one way, JR Pass valid. 2026-27 dates, train + lift package and day costs.";
+  "GALA Yuzawa from Tokyo: the direct shinkansen takes 71 min and costs ¥7,130 one way; JR Pass and JR EAST PASS valid. Slopes open 19 Dec 2026.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo") },
@@ -663,7 +747,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            How to Get to Gala Yuzawa from Tokyo: <br />Direct Shinkansen, Time &amp; Price (2026-27)
+            GALA Yuzawa from Tokyo: <br />Direct Shinkansen Time, Fare &amp; 2026-27 Dates
           </h1>
           <p className={styles.heroSubtitle}>
             The one Japanese ski resort with a shinkansen station inside it. The slopes open{" "}
@@ -689,16 +773,86 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
           </p>
         </div>
 
+        {/* Lead paragraph (task jtk-20261204-R07): the whole answer before anything else. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>The direct Joetsu Shinkansen from Tokyo Station to GALA Yuzawa takes {FASTEST} on the
+            fastest train and costs {FARE_ONE_WAY} one way</strong> for a reserved e-ticket in the regular
+            season, on JR East&apos;s own figures, and the ski centre is inside the station.{" "}
+            <strong>GALA Yuzawa&apos;s 2026-27 season starts on {SIGHTSEEING_OPEN}</strong> with gondola-only
+            sightseeing, and the slopes are open from {SLOPES_OPEN} to {SLOPES_CLOSE}, on the resort&apos;s
+            own calendar.
+          </p>
+          <p className={styles.bodyText}>
+            The JAPAN RAIL PASS, the JR EAST PASS and the JR TOKYO Wide Pass all cover the train, and JR
+            East&apos;s JR SKISKI package bundles the round trip with a 1-day lift pass for {SKISKI_DAY}.
+            Checked {OWN}.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Tokyo → GALA Yuzawa", "Time", "Adult price", "Rail passes"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {summaryRows.map((row) => (
+                    <tr key={row.option}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.option}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.pass}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {OWN_ISO}. Sources: GALA Yuzawa access and season (
+            <a href="https://gala.co.jp/winter/access/" target="_blank" rel="noopener noreferrer">gala.co.jp/winter/access/</a>,{" "}
+            <a href="https://gala.co.jp/winter/hours-pricing/" target="_blank" rel="noopener noreferrer">gala.co.jp/winter/hours-pricing/</a>),
+            the eki-net Joetsu Shinkansen e-ticket table (
+            <a href="https://www.eki-net.com/top/e-ticket/pdf_pr/joetsu_normal.pdf" target="_blank" rel="noopener noreferrer">eki-net.com</a>)
+            with JR East&apos;s 2026 fare revision (
+            <a href="https://www.jreast.co.jp/2026unchin-kaitei/" target="_blank" rel="noopener noreferrer">jreast.co.jp/2026unchin-kaitei/</a>),
+            JR East pass pages (
+            <a href="https://www.jreast.co.jp/en/multi/pass/eastpass.html" target="_blank" rel="noopener noreferrer">JR EAST PASS</a>,{" "}
+            <a href="https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html" target="_blank" rel="noopener noreferrer">JR TOKYO Wide Pass</a>),
+            the JAPAN RAIL PASS (
+            <a href="https://japanrailpass.net/en/" target="_blank" rel="noopener noreferrer">japanrailpass.net</a>)
+            and JR SKISKI (
+            <a href="https://www.jre-travel.com/seasonal/ski/gala/" target="_blank" rel="noopener noreferrer">jre-travel.com/seasonal/ski/gala/</a>).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={yuzawaIwapparaSkiDayTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Ski day tour from Tokyo →
+            </KlookLink>
+            <KlookLink href={echigoYuzawaStationSkiRental.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Yuzawa ski &amp; board rental →
+            </KlookLink>
+            <KlookLink href={jrEastPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JR EAST PASS (5 or 10 days) →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Japan eSIM on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
         <WinterBookingTop
           heading="Which Gala Yuzawa Day Trip from Tokyo Can You Book Now?"
-          checkedIso="2026-11-27"
+          checkedIso="2026-12-04"
           deadline={
             <>
-              Book by 30 November for any date from 19 December through the New Year, when the slopes
-              first open: 12–18 December is gondola-only, with no skiing. For January and February, book
-              at least three weeks out. JR East&apos;s own JR SKISKI shinkansen-and-lift packages are now
-              on sale (ワンデーGALA {SKISKI_DAY} adult, in Japanese), and GALA&apos;s PICK UP BOX rental
-              booking opens a month before opening day.
+              Book this week for any date from 19 December through the New Year, when the slopes first
+              open: 12–18 December is gondola-only, with no skiing. For January and February, book at least
+              three weeks out — JR SKISKI&apos;s early plan needs 25 days (ワンデーGALA {SKISKI_DAY} adult on a
+              5 January departure, {SKISKI_EARLY} early, in Japanese). GALA&apos;s PICK UP BOX rental is booked
+              online from a month before use.
             </>
           }
           tours={[
@@ -774,17 +928,12 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             </div>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              To get to Gala Yuzawa from Tokyo, take the <strong>direct Joetsu Shinkansen (Tanigawa) from
-              Tokyo Station to GALA Yuzawa Station, {FASTEST} at fastest and {FARE_ONE_WAY} one way</strong>{" "}
-              for a reserved e-ticket in the regular season, with the ski centre inside the station. The
-              direct trains are seasonal and start on <strong>{SIGHTSEEING_OPEN}</strong>; GALA&apos;s{" "}
-              <strong>slopes open on {SLOPES_OPEN}</strong> and run to {SLOPES_CLOSE}, and 12–18 December
-              is gondola sightseeing only. The <strong>JAPAN RAIL PASS</strong>, the{" "}
-              <strong>JR TOKYO Wide Pass</strong> ({PASS_ADULT}, 3 days) and the{" "}
-              <strong>JR EAST PASS</strong> ({EAST_PASS_5DAY}, 5 days) all cover the train, and JR
-              East&apos;s own <strong>train-and-lift day package costs {SKISKI_DAY}</strong> (ワンデーGALA, as
-              of 19 November 2026). Checked {OWN} on GALA&apos;s and JR East&apos;s own sites; 2026-27 daily
-              hours are awaiting the official announcement.
+              <strong>In short:</strong> with a JR Pass or JR EAST PASS, reserve the direct Tanigawa seat
+              free and buy GALA&apos;s lift pass online ({LIFT_WEB}, against {LIFT_WINDOW} at the window);
+              without one, JR SKISKI&apos;s ワンデーGALA at {SKISKI_DAY} undercuts the {DIY_TOTAL} of buying the
+              train and lift pass separately. Do not book 12–18 December expecting to ski: that week is
+              gondola sightseeing only. Checked {OWN}; 2026-27 daily hours are awaiting the official
+              announcement.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={galaYuzawaLiftTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -819,14 +968,14 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
         {/* Getting there */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do I Get to Gala Yuzawa from Tokyo?</h2>
+          <h2 className={styles.sectionTitle}>How Do I Get to GALA Yuzawa from Tokyo?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Take the direct Joetsu Shinkansen (Tanigawa) from Tokyo Station to GALA Yuzawa</strong>{" "}
             — {FASTEST} on the fastest train and {FARE_ONE_WAY} one way reserved, no transfer, and the
             ticket gate opens into the ski centre.
             The direct trains are seasonal and start on {SIGHTSEEING_OPEN}; the fallback is the shinkansen to
-            Echigo-Yuzawa and GALA&apos;s free 10-minute shuttle, and the slower alternatives are a booked
-            coach day or a chartered car.
+            Echigo-Yuzawa and GALA&apos;s 10-minute shuttle bus (¥100 a ride from 24 December to 22 March,
+            free otherwise), and the slower alternatives are a booked coach day or a chartered car.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -918,7 +1067,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
           <span className={styles.sectionLabel}>Day cost</span>
           <h2 className={styles.sectionTitle}>How Much Does a Gala Yuzawa Day Trip Cost?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>About ¥19,500 on the snow for a gear-free adult, plus the train</strong>, on
+            <strong>About ¥19,000 on the snow for a gear-free adult, plus the train</strong>, on
             GALA&apos;s own 2026-27 web prices. A non-skier&apos;s day in the snow play park is ¥8,000
             with a sled.
           </p>
@@ -971,9 +1120,9 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
         {/* Season dates */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Season</span>
-          <h2 className={styles.sectionTitle}>Is Gala Yuzawa Open in 2026-27?</h2>
+          <h2 className={styles.sectionTitle}>When Does GALA Yuzawa Open for 2026-27?</h2>
           <p className={styles.bodyText}>
-            <strong>Yes — the slopes open on {SLOPES_OPEN} and are scheduled to run to {SLOPES_CLOSE}.</strong>{" "}
+            <strong>GALA Yuzawa&apos;s slopes open on {SLOPES_OPEN} and are scheduled to run to {SLOPES_CLOSE}.</strong>{" "}
             The week before, {SIGHTSEEING_OPEN} to 18 December 2026, is sightseeing operation only — the
             gondola and the sightseeing lift, with skiing and snowboarding not permitted whatever the
             snow — and the direct shinkansen starts with it on 12 December. GALA attaches its own caveat
@@ -1044,8 +1193,8 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
           <span className={styles.sectionLabel}>Lift tickets</span>
           <h2 className={styles.sectionTitle}>How Much Are Gala Yuzawa Lift Tickets?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>{LIFT_WINDOW} for an adult day at the window, {LIFT_WEB} online</strong> — and a gap
-            of at least ¥500 applies to every pass GALA sells, which makes buying ahead the easiest saving
+            <strong>{LIFT_WINDOW} for an adult day at the window, {LIFT_WEB} online</strong> — ¥1,000 less,
+            and a gap of at least ¥500 applies to every pass GALA sells, which makes buying ahead the easiest saving
             on this whole day. There are two genuinely cheaper options rather than one, and the four-hour pass is
             not really one of them.
           </p>
@@ -1134,11 +1283,12 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
         {/* Beginners */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>Beginners</span>
-          <h2 className={styles.sectionTitle}>Is Gala Yuzawa Good for Beginners or Non-Skiers?</h2>
+          <h2 className={styles.sectionTitle}>Can Non-Skiers Visit GALA Yuzawa?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes for both — <strong>35% of the terrain is graded beginner</strong> and the gondola carries
-            you out of the station building to the top of it, and non-skiers get a snow play park and a
-            sled run at the gondola top on the cheaper Gondola &amp; Barouche pass. The caveat is this
+            <strong>Yes — non-skiers buy the Gondola &amp; Barouche pass (¥5,500 web, ¥6,500 at the window)</strong>{" "}
+            for the snow play park and sled run at the gondola top, with sleds at {SLED}. Beginners are
+            well served too: <strong>35% of the terrain is graded beginner</strong> and the gondola carries
+            you out of the station building to the top of it. The caveat is this
             season specifically: the South Area is shut, so the mountain is smaller than older guides
             describe.
           </p>
@@ -1186,7 +1336,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
               <p className={styles.whoForDesc}>
                 The gondola-and-Barouche pass at ¥6,500 window or ¥5,500 web, rather than the full
                 ¥8,000 pass. A first-timer is not going to leave the gondola and Barouche terrain, so the
-                full-mountain pass is ¥2,500 of lifts you will not ride. Resort&apos;s own prices, read {OWN}.
+                full-mountain pass is ¥1,500 of lifts you will not ride, online or at the window. Resort&apos;s own prices, read {OWN}.
               </p>
             </div>
           </div>
@@ -1203,7 +1353,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
         {/* Pass */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Passes</span>
-          <h2 className={styles.sectionTitle}>Can I Use the JR Pass to Gala Yuzawa?</h2>
+          <h2 className={styles.sectionTitle}>Does the JR Pass / JR EAST PASS Cover GALA Yuzawa?</h2>
           <p className={styles.bodyText}>
             <strong>Yes — all three passes a visitor is likely to hold cover the shinkansen to GALA
             Yuzawa.</strong> The nationwide <strong>JAPAN RAIL PASS</strong> covers every JR Group
@@ -1283,13 +1433,8 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            <strong>The official bundle is now on sale.</strong> JR East&apos;s travel site sells its
-            2026-27 <em>JR SKISKI</em> GALA day plans: ワンデーGALA, the Tokyo ⇄ GALA Yuzawa shinkansen
-            plus a 1-day gondola &amp; lift pass, at <strong>{SKISKI_DAY}</strong> for an adult, a 4-hour
-            pass version at ¥15,400 and a gondola &amp; Barouche version at ¥15,700 (prices as of 19
-            November 2026). Bought separately, the train alone is ¥14,260 return. The booking runs
-            through eki-net in Japanese; the reseller listings below read in English and take a foreign
-            card. Checked {OWN}.
+            The official train-and-lift bundle is JR East&apos;s own JR SKISKI, set out in the next
+            section; the reseller listings below read in English and take a foreign card.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={yuzawaIwapparaSkiDayTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -1297,6 +1442,66 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             </KlookLink>
             <KlookLink href={galaNaebaSkiDayTripTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               GALA / Naeba chartered day →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* JR SKISKI (task jtk-20261204-R07: "jr skiski gala yuzawa", "jr pass gala yuzawa package") */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>JR SKISKI</span>
+          <h2 className={styles.sectionTitle}>What Is JR SKISKI and Is It Worth It?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>JR SKISKI is JR East&apos;s own shinkansen-and-lift package, and ワンデーGALA — the Tokyo ⇄
+            GALA Yuzawa round trip plus a 1-day gondola &amp; lift pass — is {SKISKI_DAY} for an adult</strong>{" "}
+            on a 5 January 2027 departure (price as of 3 December 2026). It is worth it without a rail pass:
+            bought separately, the train ({FARE_ONE_WAY} × 2) and GALA&apos;s web lift pass ({LIFT_WEB}) come
+            to {DIY_TOTAL}, so the package saves about ¥2,500, or about ¥3,000 on the early plan. With a JR
+            Pass or JR EAST PASS it is not, because the pass already covers the train.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["JR SKISKI GALA day plan (adult, Tokyo ⇄ GALA Yuzawa)", "Price", "What it includes"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {skiskiRows.map((row) => (
+                    <tr key={row.plan}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.plan}</td>
+                      <td className={styles.tdPrice}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.what}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {OWN_ISO}. Prices are JR East&apos;s own for the departure date shown, as of 3
+            December 2026, and change by date. Source: JR SKISKI GALA (
+            <a href="https://www.jre-travel.com/seasonal/ski/gala/" target="_blank" rel="noopener noreferrer">jre-travel.com/seasonal/ski/gala/</a>);
+            separate prices from GALA (
+            <a href="https://gala.co.jp/winter/hours-pricing/" target="_blank" rel="noopener noreferrer">gala.co.jp/winter/hours-pricing/</a>)
+            and eki-net (
+            <a href="https://www.eki-net.com/top/e-ticket/pdf_pr/joetsu_normal.pdf" target="_blank" rel="noopener noreferrer">eki-net.com</a>).
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            The catch is the checkout: JR SKISKI is booked through eki-net in Japanese. Without that, the
+            English route is the shinkansen seat and GALA&apos;s lift ticket booked separately.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={yuzawaIwapparaSkiDayTourTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Ski day tour from Tokyo →
+            </KlookLink>
+            <KlookLink href={galaYuzawaLiftTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              GALA lift ticket →
+            </KlookLink>
+            <KlookLink href={jrEastPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JR EAST PASS →
             </KlookLink>
           </div>
         </section>
@@ -1351,7 +1556,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             the policy: SafetyWing, for example, covers on-piste skiing and snowboarding if you wear a
             helmet, while off-piste is outside that wording, and other policies may need an add-on. A single
             day on snow is the day of a Japan trip most likely to produce a hospital bill, which is why this is the one thing on the page that matters more
-            than the ¥500 you save buying the pass online. Our{" "}
+            than the ¥1,000 you save buying the pass online. Our{" "}
             <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance</Link>{" "}
             guide sets out what the common exclusions actually say and what counts as off-piste.
           </p>
