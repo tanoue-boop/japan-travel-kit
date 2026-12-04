@@ -470,8 +470,12 @@ export default function OsakaTransportationPage({ updated }: { updated: PageUpda
           </p>
           <p className={styles.bodyText}>
             If you already have a Suica from Tokyo, use it in Osaka — no need to get a separate ICOCA.
-            You can also add Suica to your iPhone via the Wallet app or to Android via Google Pay. Alternatively,
-            pre-order a physical Suica on Klook to have it ready before you land.
+            You can also add Suica or ICOCA to an iPhone in the Wallet app; Android phones bought outside Japan are
+            generally not supported, according to PASMO. The deposits, refunds and visitor cards are compared in our{" "}
+            <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Suica vs PASMO vs ICOCA IC card Japan guide
+            </Link>
+            . Alternatively, pre-order a physical Suica on Klook to have it ready before you land.
           </p>
           <div style={{ margin: "1.5rem 0" }}>
             <KlookLink

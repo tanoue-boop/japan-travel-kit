@@ -560,7 +560,7 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
             fares are the cheaper ones (¥155 against ¥160 for the shortest JR ride). Which card to get, the
             deposits and refunds, and whether your phone can carry one are compared in our{" "}
             <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              IC cards in Japan guide
+              Suica vs PASMO IC card Japan guide
             </Link>
             .
           </p>

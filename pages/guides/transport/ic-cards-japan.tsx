@@ -10,6 +10,7 @@ import {
   jrPassWholeJapan,
   klookEsim,
   osakaAmazingPass,
+  osakaMetroDayPass,
   tokyoSubwayTicket,
   naritaExpressRoundTripUrl,
   keiseiSkylinerUrl,
@@ -114,8 +115,31 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * ¥1,500 to spend), refund (balance − ¥220 + ¥500) and iPhone page.
  */
 
-/** The day the 27 Nov 2026 figures were read, ISO for the "Last checked" lines. */
-const LAST_CHECKED_ISO = "2026-11-27";
+/*
+ * Rank pass, 4 Dec 2026 (task-jtk-20261204-R06).
+ *
+ * Google, 28 days: 12.0 (1,210 impressions, 6 clicks), up from 13.5 at R04. The four-card
+ * comparison queries ("icoca vs pasmo vs suica vs toica" in every word order, "toica vs
+ * icoca") sit at 7–9; "ic card" and "ic cards" at 32–33. So the title and H1 now lead with
+ * the four-card string "Suica vs PASMO vs ICOCA vs TOICA", the description carries "IC card
+ * Japan", the opening says in two sentences that all four work everywhere and which one a
+ * tourist buys, and a four-row comparison table (home area, visitor version, deposit,
+ * refund, iPhone / Android) sits under "Is there any difference". The question H2s and the
+ * FAQPage are the four in the task plus the deposit question.
+ *
+ * Split with contactless-payment-japan: that page is paying by card or phone in shops and
+ * at gates in general; this one is the transit IC card. No 301 — different intent.
+ *
+ * Re-read on 4 Dec 2026: JR East Suica (¥500 deposit, ¥220 fee, cash-only top-up of the
+ * plastic card) and Welcome Suica purchase (¥1,000–¥10,000, no deposit, no refund, 28 days);
+ * the Welcome Suica Mobile App Store listing and JR East page (top up "through the credit
+ * card registered to Apple Pay", 180 days, no refund); TOURIST PASMO; JR West ICOCA (visitor
+ * design, ¥2,000 incl. ¥500, foreign passport, 1 per person); JR Central TOICA purchase and
+ * refund. Neither JR East nor Apple names the foreign card brands accepted for top-up.
+ */
+
+/** The day the figures were last read, ISO for the "Last checked" lines. */
+const LAST_CHECKED_ISO = "2026-12-04";
 const TODAY = checkedLabel(LAST_CHECKED_ISO);
 
 /** Official pages read on LAST_CHECKED_ISO. */
@@ -130,6 +154,8 @@ const SOURCES = {
   toicaBuy: "https://toica.jr-central.co.jp/purchase/window.html",
   toicaRefund: "https://toica.jr-central.co.jp/howto/various-settings/refund.html",
   toicaIos: "https://toica.jr-central.co.jp/ic/applepay/index.html",
+  welcomeSuicaMobile: "https://www.jreast.co.jp/en/multi/welcomesuicamobile/",
+  welcomeSuicaMobileApp: "https://apps.apple.com/us/app/id6738336566",
   tokyoMetroTap: "https://www.tokyometro.jp/lang_en/news/223896.html",
   stera: "https://www.smbc-card.com/kamei/stera/transit/index.jsp",
 } as const;
@@ -201,7 +227,7 @@ const cardRows: CardRow[] = [
     card: "Welcome Suica",
     sub: "Visitors only — plastic card",
     issuer: "JR East",
-    buy: "Welcome Suica vending machines at Narita Terminal 1, Narita Terminal 2·3 and Haneda Terminal 3 (Tokyo Monorail) stations, and JR EAST Travel Service Centers, JAPAN RAIL CAFÉ TOKYO and the TAKANAWA GATEWAY Travel Service Center; one per person. ¥1,000, ¥2,000, ¥3,000, ¥4,000, ¥5,000 or ¥10,000. Read 27 November 2026",
+    buy: "Welcome Suica vending machines at Narita Terminal 1, Narita Terminal 2·3 and Haneda Terminal 3 (Tokyo Monorail) stations, and JR EAST Travel Service Centers, JAPAN RAIL CAFÉ TOKYO and the TAKANAWA GATEWAY Travel Service Center; one per person. ¥1,000, ¥2,000, ¥3,000, ¥4,000, ¥5,000 or ¥10,000. Read 4 December 2026",
     deposit: "None — “No need to deposit money to purchase the card”",
     refund: "None — “No refunds are available, regardless of the validity period status or remaining balance”, faulty cards aside",
     valid: "28 days including the day you buy it; invalid on the 29th day",
@@ -221,7 +247,7 @@ const cardRows: CardRow[] = [
     card: "TOURIST PASMO",
     sub: "Visitors only — replaced PASMO PASSPORT",
     issuer: "PASMO (sold by Keisei and Keikyu)",
-    buy: "Narita: ¥2,000 at the SKYLINER & KEISEI INFORMATION CENTER in Terminal 1 and Terminal 2 stations. Haneda: ¥1,000, ¥2,000, ¥3,000, ¥4,000, ¥5,000 or ¥10,000 from Keikyu ticket machines at Terminal 1·2 and Terminal 3, credit cards accepted. Read 27 November 2026",
+    buy: "Narita: ¥2,000 at the SKYLINER & KEISEI INFORMATION CENTER in Terminal 1 and Terminal 2 stations. Haneda: ¥1,000, ¥2,000, ¥3,000, ¥4,000, ¥5,000 or ¥10,000 from Keikyu ticket machines at Terminal 1·2 and Terminal 3, credit cards accepted. Read 4 December 2026",
     deposit: "None — the price you pay is the value on the card",
     refund: "None — “Value added to TOURIST PASMO will not be refunded”",
     valid: "28 days from the date of purchase",
@@ -241,7 +267,7 @@ const cardRows: CardRow[] = [
     card: "ICOCA",
     sub: "Osaka, Kyoto, Kansai Airport",
     issuer: "JR West",
-    buy: "JR West ticket machines with the ICOCA mark (cash only) and Midori-no-madoguchi offices; JR West names the Kansai-Airport Station office for arrivals, where a visitor-design ICOCA is sold one per person on a foreign passport, ¥2,000. Read 27 November 2026",
+    buy: "JR West ticket machines with the ICOCA mark (cash only) and Midori-no-madoguchi offices; JR West names the Kansai-Airport Station office for arrivals, where a visitor-design ICOCA is sold one per person on a foreign passport, ¥2,000. Read 4 December 2026",
     deposit: "¥500, inside a ¥2,000 purchase that leaves ¥1,500 to spend",
     refund: "¥500 back at a JR ticket office in the area, plus any balance less a ¥220 commission (read 28 October 2026). ICOCA in Apple Wallet “cannot be refunded through Apple Wallet”",
     valid: "No expiry published on the pages read",
@@ -251,7 +277,7 @@ const cardRows: CardRow[] = [
     card: "Suica",
     sub: "Tokyo and eastern Japan",
     issuer: "JR East",
-    buy: "Cash at ticket machines in the Suica area; ¥1,000 to ¥10,000 including the deposit. Unregistered cards back on sale since 1 March 2025 after the chip shortage. Read 27 November 2026",
+    buy: "Cash at ticket machines in the Suica area; ¥1,000 to ¥10,000 including the deposit. Unregistered cards back on sale since 1 March 2025 after the chip shortage. Read 4 December 2026",
     deposit: "¥500, inside the purchase price",
     refund: "Deposit back plus the balance less a ¥220 handling fee at a JR East station; with under ¥220 left you still get the ¥500",
     valid: "No expiry date, but a card unused for 10 years becomes invalid",
@@ -261,7 +287,7 @@ const cardRows: CardRow[] = [
     card: "TOICA",
     sub: "Nagoya, Shizuoka",
     issuer: "JR Central",
-    buy: "TOICA-marked ticket machines and TOICA counters; one type only, ¥2,000, cash only. Read 27 November 2026",
+    buy: "TOICA-marked ticket machines and TOICA counters; one type only, ¥2,000, cash only. Read 4 December 2026",
     deposit: "¥500, inside the ¥2,000 — ¥1,500 to spend",
     refund: "Balance less ¥220, plus the ¥500 deposit; ¥220 or less on the card returns the ¥500 only",
     valid: "No expiry published on the pages read",
@@ -277,6 +303,63 @@ const cardRows: CardRow[] = [
     valid: "No expiry published on the pages read",
     phone: "iPhone and Apple Watch in Wallet; Android only on phones bought in Japan — PASMO says handsets bought abroad are generally not supported. Read 11 November 2026",
   },
+];
+
+/**
+ * The four-card comparison (4 Dec 2026, R06) — the table the "suica vs pasmo vs icoca vs
+ * toica" queries ask for. Every cell is on the operator pages re-read on LAST_CHECKED_ISO,
+ * except the ICOCA iPhone line (ICOCA on Apple Pay, 27 Nov) and the PASMO Android line
+ * (PASMO for visitors, 11 Nov).
+ */
+const vsRows = [
+  {
+    card: "Bottom line",
+    area: "All four work in every IC area of Japan — ten cards in mutual use since 23 March 2013",
+    visitor: "Tokyo arrival: Welcome Suica or TOURIST PASMO. Kansai arrival: the visitor-design ICOCA",
+    deposit: "¥500 on regular cards; none on the visitor cards or in Apple Wallet",
+    refund: "Regular cards: ¥500 back plus the balance less ¥220. Visitor cards: nothing back",
+    phone: "iPhone: all four in Apple Wallet. Android bought abroad: PASMO says generally not supported",
+    conclusion: true,
+  },
+  {
+    card: "Suica",
+    area: "Tokyo and eastern Japan — JR East",
+    visitor: "Yes: Welcome Suica (plastic, ¥1,000–¥10,000, 28 days) and Welcome Suica Mobile (iPhone app, 180 days)",
+    deposit: "¥500 inside the price; none on Welcome Suica",
+    refund: "Balance less ¥220, plus ¥500, at JR East stations; Welcome Suica none",
+    phone: "iPhone 7 or later in Wallet; Welcome Suica Mobile on iOS 17.2+. Android: JR East plans Galaxy phones sold overseas for the first half of 2027",
+  },
+  {
+    card: "PASMO",
+    area: "Tokyo — Tokyo Metro, Toei, private railways and buses",
+    visitor: "Yes: TOURIST PASMO (¥2,000 at Narita, ¥1,000–¥10,000 at Haneda, 28 days)",
+    deposit: "¥500 inside ¥1,000; none on TOURIST PASMO",
+    refund: "Balance less ¥220, plus ¥500; TOURIST PASMO none",
+    phone: "iPhone in Wallet; Android only on phones bought in Japan",
+  },
+  {
+    card: "ICOCA",
+    area: "Osaka, Kyoto, Kansai Airport — JR West",
+    visitor: "Visitor-design ICOCA at Kansai-Airport Station: ¥2,000 including the ¥500 deposit, non-Japanese passport, 1 per person",
+    deposit: "¥500 inside ¥2,000 (¥1,500 to spend)",
+    refund: "Balance less ¥220, plus ¥500, at a JR West ticket office; not through Apple Wallet",
+    phone: "ICOCA on Apple Pay: iPhone 8 or later, iOS 16.0+. JR West's English page covers iPhone only",
+  },
+  {
+    card: "TOICA",
+    area: "Nagoya and Shizuoka — JR Central",
+    visitor: "No visitor version",
+    deposit: "¥500 inside ¥2,000, cash only (¥1,500 to spend)",
+    refund: "Balance less ¥220, plus ¥500; ¥220 or less on the card returns the ¥500 only",
+    phone: "In Apple Wallet since 17 March 2026, issued by JR West as an “ICOCA (TOICA model)”",
+  },
+];
+
+/** The pass-or-card buttons (R06): Tokyo Subway Ticket and Osaka Metro pass at 5%, the Klook eSIM at 20%. */
+const passOrCardButtons: { label: string; url: string }[] = [
+  { label: "Tokyo Subway Ticket on Klook →", url: tokyoSubwayTicket.url },
+  { label: "Osaka Metro Pass on Klook →", url: osakaMetroDayPass.url },
+  { label: "Klook Japan eSIM →", url: klookEsim.url },
 ];
 
 /**
@@ -625,22 +708,23 @@ const airportPaths: KlookPath[] = [
  * the only ones in the FAQPage markup. "Suica vs PASMO vs ICOCA" and "Is there a new IC
  * card" keep their own question headings in the body.
  */
+/* 4 Dec 2026 (R06): the four questions in task-jtk-20261204-R06 plus the deposit one. */
 const faqItems = [
   {
-    q: "Which IC card should tourists get in Japan in 2026?",
+    q: "Is there any difference between Suica, PASMO, ICOCA and TOICA?",
+    a: `Not in where they work: all four are among the ten IC cards in mutual use since 23 March 2013, so each pays trains, subways, buses and IC-mark shops across Japan. The differences are the issuer and home area — Suica (JR East, Tokyo), PASMO (Tokyo's subway and private railways), ICOCA (JR West, Osaka and Kyoto), TOICA (JR Central, Nagoya) — the start price (PASMO ¥1,000; ICOCA and TOICA ¥2,000; each including a ¥500 deposit) and the visitor versions: Welcome Suica and TOURIST PASMO take no deposit, last 28 days and refund nothing, and TOICA has no visitor version. Checked ${TODAY}.`,
+  },
+  {
+    q: "Can I use ICOCA in Tokyo?",
+    a: `Yes. ICOCA is one of the ten mutually usable IC cards, so an ICOCA bought at Kansai Airport taps through JR East, Tokyo Metro, Toei and Tokyo's buses, and a Suica or PASMO works the same way in Osaka and Kyoto. The limits: one journey cannot cross from one IC area into another, so Tokyo to Osaka is a shinkansen ticket rather than a tap, and an ICOCA card is refunded at JR West ticket offices, so hand it back before you leave Kansai if you want the ¥500. Checked ${CHECKED}; ICOCA ${TODAY}.`,
+  },
+  {
+    q: "Which IC card should tourists buy in 2026?",
     a: `On an iPhone, add a Suica, PASMO or ICOCA in Apple Wallet — no plastic, no deposit. With a plastic card and a trip of under four weeks, buy a Welcome Suica (Narita and Haneda Terminal 3 stations, ¥1,000–¥10,000) or a TOURIST PASMO (¥2,000 at Narita, ¥1,000–¥10,000 at Haneda): no deposit, valid 28 days, the leftover balance not refunded. Arriving at Kansai Airport, or coming back to Japan later, buy an ICOCA at ¥2,000 including a ¥500 deposit you get back. PASMO PASSPORT is no longer sold. All of them work on the same national network. Checked ${TODAY}.`,
   },
   {
-    q: "Can I use Suica in Osaka and Kyoto?",
-    a: `Yes. Suica, PASMO, ICOCA and TOICA are four of the ten mutually usable IC cards (since 23 March 2013), so a Suica bought in Tokyo taps through Osaka Metro, the Kyoto subway, Kyoto city buses and JR West, and pays in shops showing the IC mark. The one limit is that a single journey cannot cross from one IC area into another, so Tokyo to Osaka is a shinkansen ticket, not a tap. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Can I add Suica to iPhone or Android?",
-    a: `iPhone, yes: in Apple Wallet choose Transit Card, then Suica, PASMO, ICOCA or TOICA, and add a new card with no ¥500 deposit; JR East's Welcome Suica Mobile app also issues a visitor Suica on iOS 17.2 or later, valid 180 days, no deposit and no refund. Android bought outside Japan, generally no: PASMO says such phones are not compatible with Mobile PASMO, Welcome Suica Mobile is iPhone-only (JR East plans Samsung Galaxy phones sold overseas for the first half of 2027), so buy a plastic card. Checked ${TODAY}; Welcome Suica Mobile ${RECHECKED}.`,
-  },
-  {
-    q: "What is the difference between ICOCA and TOICA?",
-    a: `The issuer and the home area, not the price or where they work. ICOCA is JR West's card (Osaka, Kyoto, Kansai Airport) and TOICA is JR Central's (Nagoya, Shizuoka); each is ¥2,000 including a ¥500 deposit, leaving ¥1,500 to spend, and each refunds the balance less ¥220 plus the ¥500. Both work in every IC area of Japan. On a phone, a TOICA added since 17 March 2026 is issued by JR West as an "ICOCA (TOICA model)". Checked ${TODAY}.`,
+    q: "Can I add Suica to iPhone with a foreign card?",
+    a: `Yes. An iPhone 7 or later adds a new Suica in Apple Wallet (Add → Transit Card → Suica → Add New Card) with no ¥500 deposit and tops it up from a payment card in Apple Pay, and JR East's Welcome Suica Mobile app for visitors (iOS 17.2 or later, 180 days, no refund) tops up "through the credit card registered to Apple Pay", with no card details entered in the app. Neither JR East nor Apple publishes which foreign card brands are accepted, so bring some yen as a back-up: a plastic Suica can only be topped up with cash. Android phones bought outside Japan generally cannot hold one. Checked ${TODAY}.`,
   },
   {
     q: "Can I get my IC card deposit back?",
@@ -664,9 +748,14 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/tr
  * ("ic card", "ic card japan", "japan ic card") at 28–38, so the head words move to
  * the front. 59 characters, so the brand stays off.
  */
-const TITLE = "Japan IC Cards 2026: Suica vs PASMO vs ICOCA (Which to Get)";
+/*
+ * 4 Dec 2026 (R06): the four-card string the vs queries use leads, then "Which IC Card in
+ * Japan?". 57 characters, so the brand stays off; the year is in the H1. "IC card Japan"
+ * opens the description.
+ */
+const TITLE = "Suica vs PASMO vs ICOCA vs TOICA: Which IC Card in Japan?";
 const DESCRIPTION =
-  "Japan IC cards 2026: Suica vs PASMO vs ICOCA vs TOICA for tourists. Welcome Suica, TOURIST PASMO, iPhone and Android, ¥500 deposits and refunds compared.";
+  "IC card Japan 2026: Suica vs PASMO vs ICOCA vs TOICA all work nationwide. Which tourists should buy, Welcome Suica and TOURIST PASMO, ¥500 deposit, iPhone.";
 
 /** One Klook slot — same shape as components/KlookTripPrep.tsx, inline so it can sit behind a specific answer. */
 function KlookPicks({ items }: { items: KlookPath[] }) {
@@ -749,7 +838,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Japan IC Cards</span>
+          <span className={styles.breadCurrent}>IC Cards: Suica vs PASMO vs ICOCA vs TOICA</span>
         </div>
       </div>
 
@@ -760,7 +849,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Japan IC Cards 2026: <br />Suica vs PASMO vs ICOCA (Which to Get)
+            Suica vs PASMO vs ICOCA vs TOICA (2026): <br />Which IC Card in Japan?
           </h1>
           <p className={styles.heroSubtitle}>
             Transit IC cards for tourists: Welcome Suica, Welcome Suica Mobile, TOURIST PASMO, ICOCA, TOICA and the
@@ -790,16 +879,18 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              In 2026 a tourist can buy two plastic visitor IC cards with no deposit — Welcome Suica (JR East,
-              ¥1,000–¥10,000) and TOURIST PASMO (¥2,000 at Narita, ¥1,000–¥10,000 at Haneda), each valid 28 days with
-              no refund of the balance — or a regular Suica, PASMO, ICOCA or TOICA whose ¥500 deposit comes back on
-              return along with the balance less a ¥220 fee.
+              Suica, PASMO, ICOCA and TOICA all work on the same national network — trains, subways, buses and
+              IC-mark shops in every one of the ten mutual-use IC areas — so a tourist simply adds one to Apple Wallet
+              on an iPhone (no deposit), or buys a Welcome Suica or TOURIST PASMO on landing at Narita or Haneda, or
+              an ICOCA at Kansai Airport.
             </strong>{" "}
-            On a phone, an iPhone adds Suica, PASMO, ICOCA or TOICA to Apple Wallet with no deposit (JR East&apos;s
-            Welcome Suica Mobile app gives visitors a 180-day Suica), while an Android phone bought outside Japan is
-            generally not supported; PASMO PASSPORT is no longer sold. Which to get: an iPhone card in Wallet if you
-            have an iPhone, a Welcome Suica or TOURIST PASMO for a single trip landing at Narita or Haneda, and an ICOCA
-            (¥2,000 including the ¥500 deposit) if you land at Kansai Airport or will come back. Read on JR East&apos;s,
+            <strong>
+              The two visitor cards cost ¥1,000–¥10,000 (TOURIST PASMO ¥2,000 at Narita) with no deposit, last 28
+              days and refund nothing, while a regular Suica, PASMO, ICOCA or TOICA holds a ¥500 deposit that comes
+              back with the balance less a ¥220 fee (ICOCA and TOICA cost ¥2,000 including it).
+            </strong>{" "}
+            JR East&apos;s Welcome Suica Mobile app gives iPhone users a 180-day Suica, an Android phone bought outside
+            Japan is generally not supported, and PASMO PASSPORT is no longer sold. Read on JR East&apos;s,
             PASMO&apos;s, JR West&apos;s and JR Central&apos;s own pages {TODAY}.
           </p>
           <p className={styles.bodyText}>
@@ -874,12 +965,59 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         {/* The card-by-card table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>At a glance</span>
-          <h2 className={styles.sectionTitle}>Suica vs PASMO vs ICOCA: Is There a Difference?</h2>
+          <h2 className={styles.sectionTitle}>Is There Any Difference Between Suica, PASMO, ICOCA and TOICA?</h2>
           <p className={styles.bodyText}>
             Not on the train: Suica, PASMO, ICOCA and TOICA all tap through the same national network, and the regular
-            cards share the ¥500 deposit and the ¥220 refund fee. What differs is where each is sold, what it costs to
-            start, whether it expires, and whether it lives on your phone — the eight products below, with the
-            operator&apos;s own wording and the date it was read; where nobody publishes a figure, the cell says so.
+            cards share the ¥500 deposit and the ¥220 refund fee. What differs is the issuer and home area, the start
+            price (PASMO ¥1,000; ICOCA and TOICA ¥2,000) and whether there is a no-deposit visitor version — Suica and
+            PASMO have one, ICOCA has a visitor design with the deposit, TOICA has none.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Card</th>
+                    <th>Home area — issuer</th>
+                    <th>Visitor version</th>
+                    <th>Deposit</th>
+                    <th>Refund</th>
+                    <th>iPhone / Android</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {vsRows.map((row) => (
+                    <tr key={row.card} style={row.conclusion ? { fontWeight: 600 } : undefined}>
+                      <td className={styles.tdProvider} style={{ minWidth: "110px" }}>{row.card}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "160px" }}>{row.area}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "200px" }}>{row.visitor}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "140px" }}>{row.deposit}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "180px" }}>{row.refund}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "200px" }}>{row.phone}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED_ISO}.{" "}
+            <a href={SOURCES.suica} target="_blank" rel="noopener">JR East Suica</a>,{" "}
+            <a href={SOURCES.welcomeSuicaBuy} target="_blank" rel="noopener">Welcome Suica</a>,{" "}
+            <a href={SOURCES.welcomeSuicaMobile} target="_blank" rel="noopener">Welcome Suica Mobile</a>,{" "}
+            <a href={SOURCES.touristPasmo} target="_blank" rel="noopener">TOURIST PASMO</a>,{" "}
+            <a href={SOURCES.icoca} target="_blank" rel="noopener">JR West ICOCA</a>,{" "}
+            <a href={SOURCES.toicaBuy} target="_blank" rel="noopener">JR Central TOICA</a> and{" "}
+            <a href={SOURCES.toicaRefund} target="_blank" rel="noopener">TOICA refund</a>. ICOCA on iPhone read 27
+            November 2026; PASMO on Android 11 November 2026.
+          </p>
+          <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>
+            Every card, including the visitor versions, side by side
+          </h3>
+          <p className={styles.bodyText}>
+            Where each is sold, what it costs to start, whether it expires, and whether it lives on your phone — the
+            eight products below, with the operator&apos;s own wording and the date it was read; where nobody publishes
+            a figure, the cell says so.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -966,7 +1104,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         {/* Q: Suica or PASMO */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The comparison</span>
-          <h2 className={styles.sectionTitle}>Which IC Card Should Tourists Get in Japan in 2026?</h2>
+          <h2 className={styles.sectionTitle}>Which IC Card Should Tourists Buy in 2026?</h2>
           <p className={styles.bodyText}>
             On an iPhone, a Suica, PASMO or ICOCA in Apple Wallet (no deposit); otherwise a Welcome Suica or TOURIST
             PASMO for one trip through Narita or Haneda, or an ICOCA at ¥2,000 including a ¥500 deposit through Kansai
@@ -1019,12 +1157,18 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         {/* Q: Can I use Suica in Osaka and Kyoto? */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Outside Tokyo</span>
-          <h2 className={styles.sectionTitle}>Can I Use Suica in Osaka and Kyoto?</h2>
+          <h2 className={styles.sectionTitle}>Can I Use ICOCA in Tokyo?</h2>
           <p className={styles.bodyText}>
-            Yes. Suica, PASMO and ICOCA are three of the ten cards in the mutual-use scheme that began on 23 March 2013,
-            so a Suica bought at Narita taps through Osaka Metro, the Kyoto subway, Kyoto city buses and JR West, and an
-            ICOCA bought at Kansai Airport does the same in Tokyo. The one limit is that a single journey may not cross
-            from one IC area into another, so Tokyo to Osaka is a shinkansen ticket rather than a tap. Checked {CHECKED}.
+            Yes. ICOCA, Suica, PASMO and TOICA are four of the ten cards in the mutual-use scheme that began on 23 March
+            2013, so an ICOCA bought at Kansai Airport taps through JR East, Tokyo Metro, Toei and Tokyo&apos;s buses,
+            and a Suica bought at Narita does the same on Osaka Metro, the Kyoto subway, Kyoto city buses and JR West.
+            Checked {CHECKED}.
+          </p>
+          <p className={styles.bodyText}>
+            Two limits. A single journey may not cross from one IC area into another, so Tokyo to Osaka is a shinkansen
+            ticket rather than a tap. And a card goes back to its own issuer for the ¥500 deposit — an ICOCA to a JR
+            West ticket office, a Suica to JR East stations only — so return an ICOCA before you leave Kansai if you
+            want the deposit, or keep it for the next trip. Checked {TODAY}.
           </p>
           <p className={styles.bodyText}>
             In Kyoto the card is often the cheaper way round: a city-bus ride is ¥230 and the Subway &amp; Bus 1-Day Pass
@@ -1072,11 +1216,21 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         {/* Q: Can I use Suica on my iPhone? */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>Phones</span>
-          <h2 className={styles.sectionTitle}>Can I Add Suica to iPhone or Android?</h2>
+          <h2 className={styles.sectionTitle}>Can I Add Suica to iPhone With a Foreign Card?</h2>
           <p className={styles.bodyText}>
-            On an iPhone, yes, with no deposit; on an Android phone bought outside Japan, generally no — PASMO says
-            such handsets are not compatible with Mobile PASMO, and Welcome Suica Mobile is iPhone-only. Checked{" "}
-            {TODAY}.
+            Yes: an iPhone 7 or later adds a new Suica in Apple Wallet with no ¥500 deposit and tops it up from a
+            payment card in Apple Pay, and JR East&apos;s Welcome Suica Mobile app (iOS 17.2 or later, 180 days, no
+            refund) tops up &ldquo;through the credit card registered to Apple Pay&rdquo;. Neither JR East nor Apple
+            lists which foreign card brands are accepted, so bring some yen as a back-up — a plastic Suica tops up with
+            cash only. On an Android phone bought outside Japan, generally no: PASMO says such handsets are not
+            compatible with Mobile PASMO, and Welcome Suica Mobile is iPhone-only. Checked {TODAY}.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED_ISO}.{" "}
+            <a href={SOURCES.welcomeSuicaMobile} target="_blank" rel="noopener">JR East Welcome Suica Mobile</a>,{" "}
+            <a href={SOURCES.welcomeSuicaMobileApp} target="_blank" rel="noopener">Welcome Suica Mobile on the App Store</a>,{" "}
+            <a href={SOURCES.suica} target="_blank" rel="noopener">JR East Suica (cash-only top-up)</a>,{" "}
+            <a href={SOURCES.pasmoVisitors} target="_blank" rel="noopener">PASMO for visitors</a>.
           </p>
           <p className={styles.bodyText}>
             On the iPhone you can create a brand-new card in the Wallet app without owning a plastic one. Apple&apos;s own
@@ -1131,13 +1285,27 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         {/* Q: Is an IC card cheaper than a subway pass? */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The maths</span>
-          <h2 className={styles.sectionTitle}>Is an IC Card Cheaper Than a Subway Pass?</h2>
+          <h2 className={styles.sectionTitle}>IC Card or Subway Pass: Which Is Cheaper?</h2>
           <p className={styles.bodyText}>
-            For most days, yes — and the exception is specific enough to name. Tokyo Metro&apos;s adult IC fares run from
-            ¥178 for 1–6 km to ¥324 for 28–40 km, so three or four short hops cost roughly ¥550–¥700 on a tapped card.
-            A pass only wins once the ride count passes its break-even, which is about five or six rides in a day for the
-            ¥1,000 24-hour ticket, and about four rides a day for the ¥2,000 72-hour one.
+            For most days the IC card — and the exception is specific enough to name. Tokyo Metro&apos;s adult IC fares
+            run from ¥178 for 1–6 km to ¥324 for 28–40 km, so three or four short hops cost roughly ¥550–¥700 on a
+            tapped card. A pass only wins once the ride count passes its break-even, which is about five or six rides in
+            a day for the ¥1,000 24-hour ticket, and about four rides a day for the ¥2,000 72-hour one. Use both: the
+            pass on the heavy subway days, the IC card for JR, buses and everything else.
           </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.75rem" }}>
+            {passOrCardButtons.map((b) => (
+              <KlookLink
+                key={b.url}
+                href={b.url}
+                className={styles.verdictBtn}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+              >
+                {b.label}
+              </KlookLink>
+            ))}
+          </div>
           <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>What a day costs on the card, against the pass</h3>
           <div className={styles.tableWrap} style={{ marginTop: "0.75rem" }}>
             <div className={styles.tableScroll}>

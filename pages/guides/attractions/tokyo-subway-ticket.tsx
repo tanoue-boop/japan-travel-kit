@@ -736,7 +736,7 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">single fares</a>; JR East:{" "}
             <a href={JR_WIDE} target="_blank" rel="noopener">JR TOKYO Wide Pass</a>. The Common One-day Ticket was ¥900
             until 13 March 2026. How Suica and PASMO work for visitors is in our{" "}
-            <Link href="/guides/transport/ic-cards-japan">Japan IC card</Link> guide, and the JR pass&apos;s
+            <Link href="/guides/transport/ic-cards-japan">IC card Japan</Link> guide, and the JR pass&apos;s
             break-even is in our <Link href="/guides/transport/tokyo-wide-pass">JR TOKYO Wide Pass guide</Link>.
           </p>
         </section>
