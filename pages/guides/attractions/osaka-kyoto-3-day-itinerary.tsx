@@ -1408,7 +1408,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kintetsu Rail Pass 2026: Prices, Coverage & Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -379,7 +379,9 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
             <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> (WEST QR, ¥2,700 for one day, ¥4,700
             for two) covers the Special Rapid but &ldquo;cannot be used on the Shinkansen&rdquo;. One Osaka–Kyoto return
             on JR is ¥1,160, so the one-day pass needs the HARUKA from Kansai Airport or a Nara or Himeji leg the same day
-            to pay.
+            to pay. Neither JR pass covers Kintetsu (Osaka-Namba to Kyoto via Yamato-Saidaiji, ¥1,140); the{" "}
+            <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> 1day (¥1,900) pays on an
+            Osaka–Nara–Kyoto day.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

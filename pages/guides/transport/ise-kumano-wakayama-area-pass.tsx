@@ -133,6 +133,9 @@ export default function IseKumanoWakayamaAreaPassPage({ updated }: { updated: Pa
       }}
       links={
         <p className={styles.bodyText}>
+          Going only to Ise and back from Osaka or Nagoya? The{" "}
+          <Link href="/guides/transport/kintetsu-rail-pass" style={linkStyle}>Kintetsu Rail Pass</Link> 5day is ¥4,900
+          on Kintetsu&apos;s direct line to Ise-shi, with the limited express charge on top.{" "}
           Our{" "}
           <Link href="/guides/attractions/kumano-kodo-tour" style={linkStyle}>Kumano Kodo tour guide</Link>{" "}
           compares walking it yourself with a guided day. Starting in Nagoya, see the{" "}
