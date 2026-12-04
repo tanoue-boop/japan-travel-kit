@@ -47,8 +47,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/kyoto-to-tokyo-shinkansen";
-const TITLE = "ชินคันเซ็น เกียวโต โตเกียว 2026: ราคา";
-const H1 = "ชินคันเซ็น เกียวโต โตเกียว 2026: เวลาเดินทาง ราคา และวิธีจองตั๋ว";
+// C01 (4 Dec 2026): same direction as the English page — the smartEX Nozomi fare and the
+// median Nozomi time first (both re-read on the English page's sources on 4 Dec 2026).
+const TITLE = "ชินคันเซ็น เกียวโต โตเกียว ¥13,970";
+const H1 = "ชินคันเซ็น เกียวโต โตเกียว 2026: โนโซมิ ¥13,970, 2 ชม. 12 นาที วิธีจองตั๋ว และ JR Pass";
 const DESC =
   "ชินคันเซ็น เกียวโต โตเกียว: โนโซมิ 2 ชม. 12 นาที ที่นั่งจอง ¥13,970 ไม่จอง ¥13,320";
 

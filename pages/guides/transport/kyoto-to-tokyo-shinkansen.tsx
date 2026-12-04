@@ -548,8 +548,17 @@ const faqItems = [
   },
 ];
 
-/** 60 characters; "& " would make it 61, and the brand suffix does not fit either. */
-const TITLE = "Kyoto to Tokyo Train (Shinkansen) 2026: Time, Price, Tickets";
+/**
+ * C01 (4 Dec 2026): first time on page one (8.7th, 498 impressions, 0 clicks in the 28 days
+ * to 1 Dec; "kyoto to tokyo jr pass" 9.3rd). Google's top three for "kyoto to tokyo
+ * shinkansen" on 4 Dec were Ekitan, Trip.com and Ekitan again, all leading with the route,
+ * "Shinkansen" and the fare. The title now puts the smartEX Nozomi fare and the median Nozomi
+ * time first, and the JR Pass answer last. The smartEX PDFs ("As of April 1, 2025": ¥13,970
+ * Nozomi reserved, ¥13,650 Hikari/Kodama reserved, ¥13,320 non-reserved) and japanrailpass.net
+ * (NOZOMI MIZUHO Ticket Tokyo–Kyoto ¥4,960) were re-read on FARES_RECHECKED_ISO.
+ */
+const TITLE = "Kyoto to Tokyo Shinkansen 2026: ¥13,970, 2h12m & JR Pass";
+const FARES_RECHECKED_ISO = "2026-12-04";
 const DESCRIPTION =
   "Kyoto to Tokyo train: the Nozomi shinkansen takes 2h12 (fastest 2h07), 8–12 an hour, ¥13,970 reserved or ¥13,320 non-reserved. JR Pass: Nozomi +¥4,960.";
 
@@ -661,7 +670,7 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kyoto to Tokyo Train (Shinkansen) 2026: <br />Time, Price &amp; Tickets
+            Kyoto to Tokyo Shinkansen 2026: <br />¥13,970, 2h12m by Nozomi — Train Times, Tickets &amp; JR Pass
           </h1>
           <p className={styles.heroSubtitle}>
             Leaving from Kyoto Station: the Nozomi, Hikari and Kodama compared, smartEX against the station
@@ -718,9 +727,10 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
               <strong>about 2 hours 12 minutes</strong> (2h 7m on the fastest) with no change, on JR
               Central&apos;s own train information for {TODAY}. A Nozomi seat costs{" "}
               <strong>{NOZOMI_RESERVED} reserved</strong> or <strong>{NON_RESERVED} non-reserved</strong> one way
-              on JR Central&apos;s smartEX (adult, regular season; {STATION_NOZOMI} reserved at the station). Kyoto
+              on JR Central&apos;s smartEX (adult, regular season; {STATION_NOZOMI} reserved at the station). A{" "}
+              <strong>Hikari</strong> takes 2h 24m to 2h 51m for <strong>{HIKARI_RESERVED}</strong> reserved. Kyoto
               has <strong>8 to 12 Nozomi to Tokyo every hour</strong> from 07:00 to 21:00 — 151 a day — plus two
-              Hikari and one Kodama an hour.
+              Hikari and one Kodama an hour. Fares Last checked: {FARES_RECHECKED_ISO}.
             </p>
             <p className={styles.verdictText}>
               With a <strong>JAPAN RAIL PASS</strong> the Hikari and Kodama cost nothing extra, while the Nozomi

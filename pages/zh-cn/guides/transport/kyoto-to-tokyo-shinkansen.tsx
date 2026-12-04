@@ -47,8 +47,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen";
-const TITLE = "京都到东京新干线 2026：票价、车程时间与购票方式";
-const H1 = "京都到东京新干线 2026：车程时间、票价与购票方式";
+// C01 (4 Dec 2026): same direction as the English page — the smartEX Nozomi fare and the
+// median Nozomi time first (both re-read on the English page's sources on 4 Dec 2026).
+const TITLE = "京都到东京新干线 2026：¥13,970、2小时12分";
+const H1 = "京都到东京新干线 2026：希望号 ¥13,970、2 小时 12 分，购票方式与 JR Pass";
 const DESC =
   "京都到东京新干线：希望号 2 小时 12 分、每小时 8–12 班，指定席 ¥13,970、自由席 ¥13,320，JR Pass 另付 ¥4,960。";
 

@@ -330,8 +330,8 @@ const setupSteps = [
 // sakuramobile.jp (read PLANS_CHECKED) and Trustpilot's own page (TRUSTPILOT_CHECKED).
 const faqItems = [
   {
-    q: "Is Sakura Mobile good?",
-    a: `For a stay of a month or more, for anyone who needs a Japanese phone number, and for phones that need a physical SIM card, yes: it is a Japanese provider with English sign-up, an English support team in Japan, airport counters at Narita, Haneda, Kansai and Fukuoka, and plans on docomo and au. For a one- or two-week data-only trip it is not the cheap option — a 7-day travel eSIM is ¥4,620 (3 GB/day) or ¥5,775 (unlimited), tax included, read on sakuramobile.jp on ${PLANS_CHECKED}. On Trustpilot it holds a 4.8 TrustScore from 1,586 reviews (read ${TRUSTPILOT_CHECKED}).`,
+    q: "Is Sakura Mobile legit?",
+    a: `Yes. Sakura Mobile is run by Og inc., a company in Nishishinjuku, Shinjuku-ku, Tokyo, and has served travellers and residents in Japan since 2014 — more than 500,000 customers by its own count — with English sign-up, English support, plans on docomo and au, and airport counters at Narita, Haneda, Kansai and Fukuoka (sakuramobile.jp/about-us, read 4 December 2026). On Trustpilot it held a 4.8 TrustScore from 1,586 reviews when read on ${TRUSTPILOT_CHECKED}. For a one- or two-week data-only trip it is not the cheap option: a 7-day travel eSIM is ¥4,620 (3 GB/day) or ¥5,775 (unlimited), tax included.`,
   },
   {
     q: "How much does Sakura Mobile cost?",
@@ -342,7 +342,7 @@ const faqItems = [
     a: `On the phone itself, yes: the Unlimited eSIM runs on au (KDDI) 5G with no daily limit, sold for 1 to 31 days (¥5,775 for 7 days, tax included). The limit is on hotspot use, which is capped at up to 30 GB depending on plan length. The cheaper 3 GB/day plan on docomo is not unlimited — after 3 GB in a day the eSIM slows to 200 kbps until the next day. Read on sakuramobile.jp/travel/esim/ on ${CTR_CHECKED}.`,
   },
   {
-    q: "Sakura Mobile eSIM or SIM card?",
+    q: "Sakura Mobile eSIM vs SIM card — which to choose?",
     a: `The eSIM for most travellers: it arrives by email, nothing ships, and the travel eSIM starts from ¥1,375 tax included. Take the SIM card (from ¥3,850, ordered at least 3 days before pickup at Narita, Haneda, Kansai or Fukuoka airport, a hotel or a post office) if your phone cannot take an eSIM — including the China, Hong Kong and Macau iPhones — or if you want the gentler throttle: after 3 GB in a day the SIM card drops to 1 Mbps, the eSIM to 200 kbps. Read on sakuramobile.jp on ${CTR_CHECKED}.`,
   },
   {
@@ -361,13 +361,23 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/es
 // "sakura esim" 162, "sakura sim card" 124 and "sakura mobile sim card" 113 — all landing
 // here, all 0 clicks. The title now leads with the product names they type (eSIM / SIM),
 // and the opening gives the price, the plan length and the three ways to receive it.
-const TITLE = "Sakura Mobile eSIM / SIM (2026): Price, Plans & Review";
-// Travel SIM card "from 3,500 JPY (3,850 JPY, tax incl.)", sold 4–93 days; travel eSIM
-// "from 1,250 JPY (1,375 JPY, tax incl.)", 1–90 days; 7 days ¥4,620 / ¥5,775 — all re-read
-// on /travel/sim/ and /travel/esim/ on this date.
-const OPENING_CHECKED = "2 December 2026";
+//
+// C01 (4 Dec 2026): 8.7th, 4,561 impressions, 11 clicks (0.2%) in the 28 days to 1 Dec. The
+// brand query itself ("sakura mobile", 1,575 impressions) goes to the official site, so the
+// title now leads with what the official site does not answer — review, prices and whether
+// it is legit — and the opening states who runs it. Google's top three for "sakura mobile
+// review" on 4 Dec were Trustpilot, Cybernews and mybestsim ("Is it reliable?"), all leading
+// with "Review" and a trust question.
+const TITLE = "Sakura Mobile Review 2026: eSIM & SIM Prices, Is It Legit?";
+// Travel SIM card "from 3,500 JPY (3,850 JPY, tax incl.)"; travel eSIM "from 1,250 JPY
+// (1,375 JPY, tax incl.)"; 7 days ¥4,620 / ¥5,775; and /about-us/: "Serving Japan Since
+// 2014", "500,000+ Customers", "Rated 4.8★ on Trustpilot with 1,500+ reviews", "operated by
+// Og inc." at Nishishinjuku, Shinjuku-ku, Tokyo — all re-read on sakuramobile.jp on this date.
+const OPENING_CHECKED = "4 December 2026";
+const OPENING_CHECKED_ISO = "2026-12-04";
+const SAKURA_ABOUT_URL = "https://www.sakuramobile.jp/about-us/";
 const SIM_CARD_FROM = "¥3,850";
-const DESCRIPTION = `Sakura Mobile travel eSIM from ${verdictPrices.sakuraTravelFrom} (1–90 days); 7 days ${verdictPrices.sakuraTravel7Days3Gb} on 3 GB/day or ${verdictPrices.sakuraTravel7DaysUnlimited} unlimited. eSIM by email, SIM card from ${SIM_CARD_FROM} at 4 airports.`;
+const DESCRIPTION = `Sakura Mobile review: Tokyo firm serving travellers since 2014. eSIM from ${verdictPrices.sakuraTravelFrom}; 7 days ${verdictPrices.sakuraTravel7Days3Gb} (3 GB/day) or ${verdictPrices.sakuraTravel7DaysUnlimited} unlimited; SIM card from ${SIM_CARD_FROM}.`;
 
 export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -443,15 +453,14 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
             Prices checked {pricesCheckedAt}
           </p>
           <h1 className={styles.heroTitle}>
-            Sakura Mobile eSIM / SIM (2026): <br />Price, Plans &amp; Review
+            Sakura Mobile Review 2026: <br />eSIM &amp; SIM Prices, Is It Legit?
           </h1>
           <p className={styles.heroSubtitle}>
-            Sakura Mobile&apos;s travel eSIM is sold for 1 to 90 days from {verdictPrices.sakuraTravelFrom}, and 7 days
-            costs {verdictPrices.sakuraTravel7Days3Gb} on 3 GB/day (docomo) or {verdictPrices.sakuraTravel7DaysUnlimited}{" "}
-            on Unlimited (au), tax included. The eSIM arrives by email with no pickup; the SIM card (from{" "}
-            {SIM_CARD_FROM}, 4–93 days) is collected at one of 4 airports — Narita, Haneda, Kansai or Fukuoka — or
-            sent to your hotel or a post office, ordered at least 3 days ahead (sakuramobile.jp, read{" "}
-            {OPENING_CHECKED}).
+            Sakura Mobile&apos;s travel eSIM costs from {verdictPrices.sakuraTravelFrom}, and 7 days is{" "}
+            {verdictPrices.sakuraTravel7Days3Gb} on 3 GB/day (docomo) or {verdictPrices.sakuraTravel7DaysUnlimited} on
+            Unlimited (au); the SIM card is from {SIM_CARD_FROM}, tax included. It is a Japanese company for visitors —
+            run by Og inc. in Shinjuku, Tokyo, serving travellers since 2014 — with pickup counters at Narita, Haneda,
+            Kansai and Fukuoka airports (sakuramobile.jp, Last checked: {OPENING_CHECKED_ISO}).
           </p>
           <div className={styles.heroBadges}>
             {["Prices checked daily", "Independently Reviewed", "Physical SIM & eSIM"].map((t) => (
@@ -500,7 +509,19 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
         {/* P01: the three things the "sakura mobile sim card / esim" searcher asks, answered
             in the first screen. The full tables are further down the page. */}
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
-          <h2 className={styles.sectionTitle}>Sakura Mobile eSIM vs SIM card: what is the difference?</h2>
+          <h2 className={styles.sectionTitle}>Is Sakura Mobile legit?</h2>
+          <p className={styles.bodyText}>
+            Yes. Sakura Mobile is operated by Og inc., a company in Nishishinjuku, Shinjuku-ku, Tokyo, and says it has
+            served more than 500,000 travellers and residents since 2014, entirely in English. It sells on docomo and au,
+            two of Japan&apos;s largest networks, has staffed counters at four airports, and its own About page quotes a
+            4.8★ Trustpilot rating from 1,500+ reviews (
+            <a href={SAKURA_ABOUT_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
+              sakuramobile.jp/about-us
+            </a>
+            , read {OPENING_CHECKED}). The catch is price, not trust: for a one- or two-week data-only trip it costs
+            more than a data-only eSIM.
+          </p>
+          <h2 className={styles.sectionTitle}>Sakura Mobile eSIM vs SIM card — which to choose?</h2>
           <p className={styles.bodyText}>
             Same networks and plans (3 GB/day on docomo or Unlimited on au), different delivery: the eSIM is a QR
             code sent by email, sold for 1–90 days, while the SIM card is a physical card sold for 4–93 days that you

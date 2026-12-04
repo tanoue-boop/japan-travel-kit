@@ -18,8 +18,18 @@ import { marineWorldUminonakamichiTicket } from "../../../lib/klook-links-a35";
 // Tenjin and Hakata and the Hakata Station General Information Center; paper version: scratch
 // off the date, show it to the bus driver when getting off and to station staff at the gate.
 // No Klook price is printed (Klook answers with 403).
+//
+// C01 (4 Dec 2026): 8.6th, 47 impressions, 0 clicks ("fukuoka tourist city pass", "fukuoka
+// pass"). Google's top results on 4 Dec were gofukuoka.jp (Fukuoka City's own tourism site)
+// and Klook/KKday listings, leading with the pass name and the ¥2,500 price, so the title
+// keeps the name first and adds coverage and "worth it". Re-read on 4 Dec 2026:
+// gofukuoka.jp/citypass.html (one day of unlimited buses, trains, subways and ferries; 2,500 /
+// 1,250, with Dazaifu 2,800 / 1,400; not the Dazaifu Liner "Tabito") and Fukuoka City's
+// gofukuoka.jp article 9f36c597… ("Nishitetsu and Showa bus lines, the Fukuoka City Subway,
+// and both JR and Nishitetsu train lines and ferries").
 const ROUTE = "/guides/transport/fukuoka-tourist-city-pass";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-04");
+const CHECKED_ISO = "2026-12-04";
 const OFFICIAL = "https://gofukuoka.jp/citypass.html";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -32,23 +42,25 @@ export default function FukuokaTouristCityPassPage({ updated }: { updated: PageU
       route={ROUTE}
       category={{ name: "Transport", href: "/guides/transport" }}
       crumb="Fukuoka Tourist City Pass"
-      title="Fukuoka Tourist City Pass 2026: Price, Dazaifu & How to Buy"
-      description="Fukuoka Tourist City Pass: ¥2,500 for a day of buses, trains, subway and ferries, or ¥2,800 with Dazaifu. Who can buy it, where, and how to use it."
-      h1={<>Fukuoka Tourist City Pass 2026: <br />Price, Dazaifu &amp; Where to Buy</>}
-      subtitle="Fukuoka's one-day pass for overseas visitors: the city and Dazaifu versions, who can buy it, where to pick it up and how to use it on buses and trains."
-      badges={[`Checked ${CHECKED}`, "From ¥2,500", "Fukuoka"]}
+      title="Fukuoka Tourist City Pass 2026: Price, Coverage & Worth It"
+      description="Fukuoka Tourist City Pass: ¥2,500 a day on the Fukuoka City Subway, Nishitetsu and Showa buses, JR and Nishitetsu trains and ferries; ¥2,800 with Dazaifu."
+      h1={<>Fukuoka Tourist City Pass 2026: <br />Price, Coverage &amp; Is It Worth It?</>}
+      subtitle="Fukuoka's one-day pass for overseas visitors: what it costs, which subway, train, bus and ferry lines it covers, and when it pays."
+      badges={[`Checked ${CHECKED}`, "From ¥2,500", "Subway, buses, trains, ferries"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            The Fukuoka Tourist City Pass gives <strong>one day of unlimited rides</strong> on buses, trains,
-            subways and ferries. The Fukuoka City version is <strong>¥2,500 for adults</strong> (¥1,250 for
-            children); the version that adds Dazaifu is ¥2,800 (¥1,400). It is not valid on the Dazaifu Liner bus
-            &quot;Tabito&quot;.
+            The Fukuoka Tourist City Pass is <strong>¥2,500 for adults</strong> (¥1,250 for children) for{" "}
+            <strong>one day of unlimited rides</strong> in Fukuoka City on the <strong>Fukuoka City Subway</strong>,{" "}
+            <strong>Nishitetsu and Showa buses</strong>, <strong>JR and Nishitetsu trains</strong> and the city ferries;
+            the version that adds the Nishitetsu train to Dazaifu is <strong>¥2,800</strong> (¥1,400). It is not valid
+            on the Dazaifu Liner bus &quot;Tabito&quot;. Fukuoka City (gofukuoka.jp), Last checked: {CHECKED_ISO}.
           </p>
           <p className={styles.bodyText}>
+            It is worth it on a day with several rides across the city, or with a Dazaifu round trip for ¥300 more.
             Only overseas tourists on a short-stay visa can buy it, showing a passport at a counter such as Hakata
-            Bus Terminal or Fukuoka Airport. Klook sells the pass. Fukuoka City, checked {CHECKED}.
+            Bus Terminal or Fukuoka Airport. Klook sells the pass.
           </p>
         </>
       }
@@ -142,8 +154,8 @@ export default function FukuokaTouristCityPassPage({ updated }: { updated: PageU
           a: "At counters including Hakata Bus Terminal, the Fukuoka Airport bus terminals, Nishitetsu Fukuoka (Tenjin) Station and the Hakata Station General Information Center.",
         },
         {
-          q: "Can I buy the Fukuoka Tourist City Pass on Klook?",
-          a: "Yes. Klook sells the pass; check the listing for where to collect it.",
+          q: "What does the Fukuoka Tourist City Pass cover?",
+          a: `One day of unlimited rides in Fukuoka City on the Fukuoka City Subway, Nishitetsu and Showa buses, JR and Nishitetsu trains, and the city ferries; the Dazaifu version adds the Nishitetsu train to Dazaifu. The Dazaifu Liner bus "Tabito" is not covered. Fukuoka City, checked ${CHECKED}.`,
         },
       ]}
       related={[

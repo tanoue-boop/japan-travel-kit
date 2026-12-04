@@ -18,10 +18,22 @@ import { nagashimaSpaLandTicket, nabanaNoSatoNagashimaTour } from "../../../lib/
 // nagashima-onsen.co.jp/resort/fee/gain.html (advance tickets at FamilyMart and
 // 7-Eleven, no exchange needed at the gate). Hours are on the park's daily calendar,
 // so none are printed. No Klook price is printed (403).
+//
+// C01 (4 Dec 2026): 8.7th, 60 impressions, 0 clicks ("nagashima spa land tickets", "entrance
+// fee", "ticket price"). Google's top results on 4 Dec were Kintetsu's English spot page and
+// GLTJP, leading with the park name and price, so the title leads with "Tickets 2026: Price"
+// and adds hours and the Nabana no Sato illumination in the same resort. Re-read on 4 Dec 2026:
+// ticket_list.html (Passport 6,000 / 4,500 / 2,800, after 15:00 4,200 / 3,200 / 1,900; entry
+// 1,800 — unchanged); spaland/attraction/status.html (today, 4 Dec: amusement park 9:30–16:30,
+// last entry 15:30; hours vary by date); resort/info/kyuugyouoshirase.html (Spa Land closed
+// for maintenance 12–14 Jan and 25–29 Jan 2027); nabana/illumination/fee/ (illumination
+// 17 Oct 2026 – 31 May 2027, closed 6–7 Jan 2027; 3,200 yen at the gate, 3,000 at convenience
+// stores, from 21 Nov to 22 Dec).
 const ROUTE = "/guides/attractions/nagashima-spa-land-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-04");
+const CHECKED_ISO = "2026-12-04";
+const STATUS = "https://www.nagashima-onsen.co.jp/spaland/attraction/status.html";
 const OFFICIAL = "https://www.nagashima-onsen.co.jp/resort/fee/ticket_list.html";
-const PARK = "https://www.nagashima-onsen.co.jp/spaland/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -33,10 +45,10 @@ export default function NagashimaSpaLandTicketsPage({ updated }: { updated: Page
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Nagashima Spa Land Tickets"
-      title="Nagashima Spa Land Tickets 2026: Passport Price & Booking"
-      description="Nagashima Spa Land Passport (entry + unlimited rides) is ¥6,000 for adults, ¥4,200 after 15:00. Entry-only price, add-ons and where to buy tickets."
-      h1={<>Nagashima Spa Land Tickets 2026: <br />Passport Price &amp; Where to Buy</>}
-      subtitle="The roller-coaster park at Nagashima Resort, near Nagoya: what the ride passport costs, the cheaper afternoon price and the add-ons."
+      title="Nagashima Spa Land Tickets 2026: Price, Hours & Illumination"
+      description="Nagashima Spa Land Passport (unlimited rides) is ¥6,000 for adults, ¥4,200 after 15:00; entry only ¥1,800. Winter hours, closed days and Nabana lights."
+      h1={<>Nagashima Spa Land Tickets 2026: <br />Price, Hours &amp; Winter Illumination</>}
+      subtitle="The roller-coaster park at Nagashima Resort, near Nagoya: what the ride passport costs, when it opens in winter, and the Nabana no Sato illumination in the same resort."
       badges={[`Checked ${CHECKED}`, "Passport ¥6,000", "Near Nagoya"]}
       updated={updated}
       answer={
@@ -44,14 +56,17 @@ export default function NagashimaSpaLandTicketsPage({ updated }: { updated: Page
           <p className={styles.bodyText}>
             A Nagashima Spa Land <strong>Passport — park entry plus unlimited rides — is ¥6,000 for adults</strong>,
             ¥4,500 for elementary pupils and ¥2,800 for children from age 2. <strong>After 15:00 it drops to
-            ¥4,200</strong> (¥3,200 / ¥1,900). Seniors 65+ pay ¥3,000 at the ticket window. Entry alone is ¥1,800
-            for adults, with rides paid on top.
+            ¥4,200</strong> (¥3,200 / ¥1,900), and entry alone is ¥1,800. On 4 December the park opened{" "}
+            <strong>9:30–16:30</strong> (hours vary by date), and it closes for maintenance{" "}
+            <strong>12–14 and 25–29 January 2027</strong>. The <strong>Nabana no Sato illumination</strong>, about 10
+            minutes north by car, runs to 31 May 2027 (closed 6–7 January), ¥3,200 at the gate. Nagashima Resort,
+            Last checked: {CHECKED_ISO}.
           </p>
           <p className={styles.bodyText}>
-            Advance tickets are sold at FamilyMart and 7-Eleven in Japan and go straight through the gate; Klook
-            sells the Passport as well. Hours change by day, so check the{" "}
-            <a href={PARK} target="_blank" rel="noopener" style={linkStyle}>park&apos;s own page</a> for your date.
-            Nagashima Resort ticket table, checked {CHECKED}.
+            Seniors 65+ pay ¥3,000 at the ticket window. Advance tickets are sold at FamilyMart and 7-Eleven in Japan
+            and go straight through the gate; Klook sells the Passport as well. Check the{" "}
+            <a href={STATUS} target="_blank" rel="noopener" style={linkStyle}>park&apos;s daily information page</a>{" "}
+            for the hours on your date.
           </p>
         </>
       }
@@ -158,16 +173,16 @@ export default function NagashimaSpaLandTicketsPage({ updated }: { updated: Page
           a: "Entry to Nagashima Spa Land and unlimited rides. The hot spring and the summer pool cost extra.",
         },
         {
-          q: "Is there a senior price?",
-          a: "Yes. The Passport is ¥3,000 for seniors 65+, sold at the ticket window only.",
+          q: "What are Nagashima Spa Land's hours in winter?",
+          a: `They vary by date: on 4 December 2026 the amusement park opened 9:30–16:30, with last entry at 15:30. It closes for maintenance 12–14 January and 25–29 January 2027. Check the park's daily information page for your date. Nagashima Resort, checked ${CHECKED}.`,
+        },
+        {
+          q: "Is the Nabana no Sato illumination on in winter?",
+          a: `Yes. The illumination at Nabana no Sato, in the same Nagashima Resort about 10 minutes north by car, runs from 17 October 2026 to 31 May 2027, closed 6–7 January 2027. Entry is ¥3,200 at the gate or ¥3,000 at convenience stores until 22 December; 23–25 December need a ¥5,500 date-specified ticket. Checked ${CHECKED}.`,
         },
         {
           q: "Can I buy tickets at a convenience store?",
           a: "Yes, at FamilyMart and 7-Eleven in Japan. The ticket is used at the gate as it is, with no exchange.",
-        },
-        {
-          q: "Can I buy Nagashima Spa Land tickets on Klook?",
-          a: "Yes. Klook sells the admission with the unlimited-rides Passport.",
         },
       ]}
       related={[

@@ -94,7 +94,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/best-esim-japan-reddit",
     badge: "Comparison",
-    title: "Best eSIM for Japan Reddit 2026: Picks, Networks, Prices",
+    title: "Best eSIM for Japan (Reddit 2026): What Travelers Pick",
     desc: "The Japan eSIMs travellers weigh up on Reddit, checked against official prices: networks, 7- and 15-day costs, common problems and fixes.",
     group: "compare",
     city: "other",
@@ -126,7 +126,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/sakura-mobile-review",
     badge: "Review",
-    title: "Sakura Mobile Review 2026: Prices, Plans & Is It Worth It?",
+    title: "Sakura Mobile Review 2026: eSIM & SIM Prices, Is It Legit?",
     desc: "Unlimited on au or 3 GB a day on docomo, as an eSIM or a SIM card you collect at the airport. Plan prices in yen, the hotspot limit, and the one plan that comes with a Japanese phone number.",
     group: "reviews",
     city: "other",

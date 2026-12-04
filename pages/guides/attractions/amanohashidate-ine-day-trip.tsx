@@ -307,7 +307,7 @@ const faqItems = [
   },
   {
     q: "Is an Amanohashidate day tour worth it?",
-    a: `For a single day, yes, because Ine is the hard part: it has no railway, and on your own the day is built around a handful of bus departures. A tour covers Amanohashidate, the Ine Funaya boathouses and usually the Ine Bay boat with no changes, in 9 to 11 hours, from about US$51 a person on Klook (listing price on 27 November 2026; it changes by date). Going on your own costs about ¥8,300 to ¥9,300 in transport by bus, before the ¥1,200 boat, and suits you if you want more time at either place or are staying the night.`,
+    a: `For a single day, yes, because Ine is the hard part: it has no railway, and on your own the day is built around a handful of bus departures. A tour covers Amanohashidate, the Ine Funaya boathouses and usually the Ine Bay boat with no changes, in 9 to 11 hours; tour prices change by date, so check the listing. Going on your own costs about ¥8,300 to ¥9,300 in transport by bus, before the ¥1,200 boat, and suits you if you want more time at either place or are staying the night.`,
   },
   {
     q: "How long is the Ine boat ride?",
@@ -350,17 +350,22 @@ const moreFaqItems = [
   },
 ];
 
-// Task jtk-20261127-C01: the one tour price on this page. Klook answers automated
-// reads with 403, so it is the figure Klook's own listing 110091 shows in the
-// www.klook.com search index on this date (US$51.65 per person; other Kyoto/Osaka
-// listings in the same index sit at about US$51). Prices move by date.
-const TOUR_FROM = "about US$51";
-const TOUR_PRICE_CHECKED = "2026-11-27";
+// C01 (4 Dec 2026): 9.4th, 523 impressions, 4 clicks (0.8%) in the 28 days to 1 Dec, on
+// "amanohashidate day trip / day tour (from kyoto)". Google's top three for "amanohashidate
+// day trip from kyoto" on 4 Dec were booking.com, AAA and Veltra tour listings ("One Day Trip
+// from Kyoto"), so the title keeps that phrase first and adds the tour-or-DIY choice. The
+// Klook tour price added on 27 Nov is removed: the site no longer prints Klook prices.
+// Re-read on this date at uminokyoto.jp spid=85: limited express Hashidate, Kyoto →
+// Amanohashidate, reserved seat, no change, 2h14, ¥4,790 (child ¥2,400) one way; and
+// tankai.jp/highwaybus/kyotoline: ¥3,400–¥3,900 from 1 Oct 2026, first bus 07:20.
+const RAIL_CHECKED_ISO = "2026-12-04";
+const RAIL_ONE_WAY = "¥4,790";
+const RAIL_RETURN = "¥9,580";
 
-const TITLE = "Amanohashidate & Ine Day Trip from Kyoto (2026): Tour Prices";
-const H1_LINE = "Amanohashidate & Ine Day Trip from Kyoto (2026):";
+const TITLE = "Amanohashidate & Ine Day Trip from Kyoto: Tour vs DIY (2026)";
+const H1_LINE = "Amanohashidate & Ine Day Trip from Kyoto:";
 const DESCRIPTION =
-  "Amanohashidate & Ine day tours from Kyoto take 9–11 hours, from about US$51 a person on Klook. On your own: 2h14 by train (¥4,790), Ine boat ¥1,200.";
+  "Amanohashidate & Ine from Kyoto: 2h14 on the Hashidate express (¥4,790 one way, ¥9,580 return) or ¥3,400–3,900 by bus; tours take 9–11 hours.";
 
 const ROUTE = "/guides/attractions/amanohashidate-ine-day-trip";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -453,7 +458,7 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            {H1_LINE} <br />Tour Prices vs Train, and the Ine Funaya Boathouses
+            {H1_LINE} <br />Tour vs DIY (2026), Train Fares &amp; the Ine Funaya Boathouses
           </h1>
           <p className={styles.heroSubtitle}>
             A pine sandbar and a bay of boathouses on the Sea of Japan. The hard part is the last hour of the
@@ -487,10 +492,11 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
           <div className={styles.verdictBody}>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>An Amanohashidate &amp; Ine day tour from Kyoto takes 9 to 11 hours and costs from{" "}
-              {TOUR_FROM} a person on Klook</strong> (listing price, {TOUR_PRICE_CHECKED}; it changes by date), with
-              the boat and cable car extra on some plans. Doing it yourself costs about ¥8,300–¥9,300 in buses
-              plus the ¥1,200 Ine Bay boat.
+              <strong>From Kyoto, Amanohashidate is 2 hours 14 minutes on the Hashidate limited express —{" "}
+              {RAIL_ONE_WAY} one way, {RAIL_RETURN} return for a reserved seat</strong> — and an Amanohashidate &amp;
+              Ine day tour takes <strong>9 to 11 hours</strong> door to door, with the boat and cable car extra on some
+              plans. Doing it yourself by highway bus costs about ¥8,300–¥9,300 in transport plus the ¥1,200 Ine Bay
+              boat (Umi no Kyoto and Tankai, Last checked: {RAIL_CHECKED_ISO}).
             </p>
             <p className={styles.verdictText}>
               <strong>Amanohashidate</strong> is <strong>2 hours 14 minutes</strong> from Kyoto Station on the

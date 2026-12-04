@@ -644,7 +644,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/amanohashidate-ine-day-trip",
     badge: "Day trip",
-    title: "Amanohashidate Day Trip (2026): Ine Boathouses, Tours and Trains From Kyoto",
+    title: "Amanohashidate & Ine Day Trip from Kyoto: Tour vs DIY (2026)",
     desc: "2 hours 14 minutes from Kyoto Station by limited express, or a 9 to 11 hour tour. Five Klook tours compared, the ¥1,200 Ine Bay boat, official winter hours, and why the bus to Ine decides tour or train.",
     group: "daytrips",
     city: "kyoto",
@@ -1298,7 +1298,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/nagashima-spa-land-tickets",
     badge: "Tickets",
-    title: "Nagashima Spa Land Tickets 2026: Passport Price & Booking",
+    title: "Nagashima Spa Land Tickets 2026: Price, Hours & Illumination",
     desc: "Entry plus unlimited rides ¥6,000 for adults, ¥4,200 after 15:00; entry only ¥1,800. Near Nagoya.",
     group: "parks",
     city: "other",
@@ -1971,7 +1971,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/suzuka-circuit-park-tickets",
     badge: "Theme park",
-    title: "Suzuka Circuit Park Tickets 2026: Price, Hours & Passport",
+    title: "Suzuka Circuit Park Tickets 2026: Price, Hours & Winter Days",
     desc: "Park passport with unlimited rides from ¥4,800 online for adults (¥5,300 at the gate), admission only from ¥2,000; prices change by date.",
     group: "parks",
     city: "other",

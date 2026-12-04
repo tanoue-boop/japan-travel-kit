@@ -20,7 +20,6 @@ import {
   priceFromLabel,
   pricesCheckedLabel,
   siteCheapest,
-  siteCheapestFrom,
   unlimitedFromLabel,
   type EsimPlan,
   type EsimProviderId,
@@ -373,7 +372,7 @@ const askedQuestions = [
 const faqItems = [
   {
     q: "What is the best eSIM for Japan according to Reddit?",
-    a: `Reddit has no official ranking, and prices quoted in old threads go stale. Checked against each provider's own site on ${pricesCheckedAt}, Simbye is the best value: ${simbye7 ? `${formatUsd(simbye7.priceUsd)} for ${simbye7.name}` : `from ${priceFrom("simbye")}`}${simbye7Unl ? ` or ${formatUsd(simbye7Unl.priceUsd)} for unlimited 7 days` : ""}, on ${getProvider("simbye").network}. Airalo${airalo7 ? ` (${formatUsd(airalo7.priceUsd)} for ${airalo7.name})` : ""} is the easy-app default on SoftBank, and Klook eSIM suits travellers who already book their trip on Klook.`,
+    a: `Reddit has no official ranking, but three names keep coming up in Japan eSIM threads: Airalo as the default, Holafly for unlimited data and eSIM Go as the cheaper docomo option. Prices quoted in old threads go stale. Checked against each provider's own site on ${pricesCheckedAt}, Simbye is the best value: ${simbye7 ? `${formatUsd(simbye7.priceUsd)} for ${simbye7.name}` : `from ${priceFrom("simbye")}`}${simbye7Unl ? ` or ${formatUsd(simbye7Unl.priceUsd)} for unlimited 7 days` : ""}, on ${getProvider("simbye").network}. Airalo${airalo7 ? ` (${formatUsd(airalo7.priceUsd)} for ${airalo7.name})` : ""} is the easy-app default on SoftBank, and Klook eSIM suits travellers who already book their trip on Klook.`,
   },
   {
     q: "Is Klook eSIM good for Japan?",
@@ -407,10 +406,28 @@ const oneGbSentence = ONE_GB.map((x) => `${formatUsd(x.plan.priceUsd)} at ${x.na
 // A31 (27 Nov 2026): 9.7th, 1,834 impressions, CTR 0.4% in the 28 days to 24 Nov. The title
 // now opens with the year, the answer and a number: the cheapest Japan plan on the daily feed
 // (Simbye 1 GB / 7 days, US$1.99 on its partner feed read 27 Nov 2026).
-const TITLE = `Best Japan eSIM 2026 (Reddit): Cheapest Plans from ${siteCheapestFrom()}`;
+//
+// C01 (4 Dec 2026): 9.3rd, 1,972 impressions, 5 clicks (0.3%) in the 28 days to 1 Dec; the
+// landing queries are "best esim for japan reddit" word orders. Google's top three on 4 Dec
+// (cloudwards, cybernews, gizmodo) all lead with "Best eSIM for Japan", so the title now opens
+// with that exact phrase. The opening names the three providers Japan eSIM threads keep
+// returning to — Airalo (the default), Holafly (unlimited) and eSIM Go (docomo, cheaper), the
+// same three this page's "claims checked" section has tested since October — and prices each
+// on its own official price (the daily feed). This is a summary of the recurring names, not a
+// count of mentions and not a quotation: Reddit refuses automated reads.
+const TITLE = "Best eSIM for Japan (Reddit 2026): What Travelers Pick";
+const PICKED_CHECKED_ISO = "2026-12-04";
+function oneGbAndUnlimited(id: EsimProviderId): string {
+  const gb = cheapestWithGb(id, 1);
+  const unl = cheapestUnlimited(id);
+  const parts: string[] = [];
+  if (gb) parts.push(`${formatUsd(gb.priceUsd)} for 1 GB`);
+  if (unl) parts.push(`${formatUsd(unl.priceUsd)} unlimited (${unl.name.replace(/^Unlimited \/ /, "")})`);
+  return parts.length ? parts.join(", ") : "see the table";
+}
 const META_DESCRIPTION =
-  `Japan eSIMs Reddit threads weigh up, price-checked: 1 GB costs ${oneGbSentence}. ` +
-  `Networks, caps and fixes compared.`;
+  `Best eSIM for Japan on Reddit: Airalo, Holafly and eSIM Go, price-checked. 1 GB costs ${oneGbSentence}. ` +
+  `Caps compared.`;
 
 export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -493,11 +510,13 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Best Japan eSIM 2026 (Reddit): <br />Cheapest Plans from {siteCheapestFrom()}
+            Best eSIM for Japan (Reddit 2026): <br />What Travelers Pick
           </h1>
           <p className={styles.heroSubtitle}>
-            The eSIMs travellers weigh up for Japan, checked against official prices: networks, 7- and
-            15-day costs, common problems and their fixes, and which plan fits 7, 14 or 30 days.
+            The three names Japan eSIM threads on Reddit keep returning to are Airalo ({oneGbAndUnlimited("airalo")}),
+            Holafly ({oneGbAndUnlimited("holafly")}, unlimited only) and eSIM Go ({oneGbAndUnlimited("esimgo")}).
+            Our pick, Simbye, is {oneGbAndUnlimited("simbye")} — each on the provider&apos;s own price, Last
+            checked: {pricesCheckedIso || PICKED_CHECKED_ISO}.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Claims checked against live prices", "Official prices, checked daily"].map((t) => (

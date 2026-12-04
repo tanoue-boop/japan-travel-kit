@@ -47,8 +47,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/kyoto-to-tokyo-shinkansen";
-const TITLE = "교토 도쿄 신칸센 2026: 가격, 소요 시간, 예매 방법";
-const H1 = "교토 도쿄 신칸센 2026: 소요 시간, 가격, 예매 방법";
+// C01 (4 Dec 2026): same direction as the English page — the smartEX Nozomi fare and the
+// median Nozomi time first (both re-read on the English page's sources on 4 Dec 2026).
+const TITLE = "교토 도쿄 신칸센 2026: ¥13,970, 2시간 12분";
+const H1 = "교토 도쿄 신칸센 2026: 노조미 ¥13,970, 2시간 12분 · 예매 방법과 JR 패스";
 const DESC =
   "교토 도쿄 신칸센: 노조미 2시간 12분, 1시간 8~12편. 지정석 ¥13,970, 자유석 ¥13,320, JR 패스는 ¥4,960 추가.";
 

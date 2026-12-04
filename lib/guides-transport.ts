@@ -203,7 +203,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/fukuoka-tourist-city-pass",
     badge: "Pass",
-    title: "Fukuoka Tourist City Pass 2026: Price, Dazaifu & How to Buy",
+    title: "Fukuoka Tourist City Pass 2026: Price, Coverage & Worth It",
     desc: "One day of buses, trains, subway and ferries: Fukuoka City ¥2,500, with Dazaifu ¥2,800 for adults; overseas visitors only, passport required.",
     group: "passes",
     city: "other",
@@ -277,7 +277,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kyoto-to-tokyo-shinkansen",
     badge: "Guide",
-    title: "Kyoto to Tokyo Train 2026: Shinkansen Time, Price & Tickets",
+    title: "Kyoto to Tokyo Shinkansen 2026: ¥13,970, 2h12m & JR Pass",
     desc: "Leaving Kyoto: 2h11 on a Nozomi at ¥13,970 reserved on smartEX (¥14,170 at the station), Nozomi, Hikari and Kodama compared, smartEX vs station vs Klook, the JR Pass Nozomi ticket, and Tokyo or Shinagawa at the end.",
     group: "passes",
     city: "kyoto",
@@ -311,7 +311,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/tokyo-to-hiroshima-shinkansen",
     badge: "Guide",
-    title: "Tokyo to Hiroshima Shinkansen: Times, Fares, JR Pass",
+    title: "Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct",
     desc: "3h39m direct on a Nozomi — the one train a JAPAN RAIL PASS does not cover without a ¥6,500 supplement. With JR's own ¥19,560 Smart EX fare, the eight peak periods when every Nozomi car is reserved, and whether it works as a day trip.",
     group: "passes",
     city: "tokyo",

@@ -12,8 +12,19 @@ import { suzukaCircuitParkTicket, nagashimaSpaLandTicket, nabanaNoSatoIlluminati
 // elementary and junior high, infant 3 to preschool); admission only web 2,000 / 1,000 / 800, gate 2,500 / 1,500 /
 // 1,300; birthday passport web 4,500 / 3,100 / 2,000; hours on the calendar mostly 10:00-17:00, 9:30-17:30 on some
 // days). No Klook price is printed (Klook answers 403).
+//
+// C01 (4 Dec 2026): 7.7th, 65 impressions, 0 clicks ("suzuka circuit park", "... opening hours").
+// Google's top results for "suzuka circuit park tickets" on 4 Dec were suzukacircuit.jp event
+// ticket pages and KKday's park ticket, so the title leads with the park name + "Tickets 2026"
+// and adds the hours and winter closures that searchers ask about. Re-read on
+// suzukacircuit.jp/park/fee/ on 4 Dec 2026 (calendar shows the advance adult price per day):
+// passport web 4,800 / 3,400 / 2,200 and gate 5,300 / 3,900 / 2,700 unchanged, admission web
+// 2,000; December–February daily hours 10:00–16:30 on weekdays and 10:00–17:00 on weekends,
+// holidays and 28 Dec–5 Jan (9:30–17:00 on 10 Jan); park closed 12–21 Jan and 26–29 Jan 2027;
+// no closed day in December or February.
 const ROUTE = "/guides/attractions/suzuka-circuit-park-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-04");
+const CHECKED_ISO = "2026-12-04";
 const OFFICIAL = "https://www.suzukacircuit.jp/park/fee/";
 const HOURS = "https://www.suzukacircuit.jp/park/fee/";
 
@@ -27,22 +38,24 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Suzuka Circuit Park tickets"
-      title="Suzuka Circuit Park Tickets 2026: Price, Hours & Passport"
-      description="Suzuka Circuit Park tickets 2026: the ride passport is ¥4,800–5,800 online for adults, ¥500 more at the gate; admission only from ¥2,000. Hours by date."
-      h1={<>Suzuka Circuit Park Tickets 2026: <br />Price, Hours &amp; Passport</>}
-      subtitle="What the park passport and admission-only tickets cost at the motor theme park in Mie, and why the price depends on the day."
-      badges={[`Checked ${CHECKED}`, "Passport from ¥4,800", "¥500 off online"]}
+      title="Suzuka Circuit Park Tickets 2026: Price, Hours & Winter Days"
+      description="Suzuka Circuit Park: passport ¥4,800–5,800 online (¥500 more at the gate), entry from ¥2,000. Winter hours 10:00–16:30/17:00; closed 12–21 & 26–29 Jan."
+      h1={<>Suzuka Circuit Park Tickets 2026: <br />Price, Hours &amp; Winter Closed Days</>}
+      subtitle="What the park passport and admission-only tickets cost at the motor theme park in Mie, when it opens, and which winter days it is shut."
+      badges={[`Checked ${CHECKED}`, "Passport from ¥4,800", "Closed 12–21 & 26–29 Jan"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
             The <strong>Suzuka Circuit Park passport</strong> (entry plus unlimited rides) is <strong>¥4,800 to ¥5,800 for
-            adults</strong> when bought online, depending on the date; at the gate it costs ¥500 more. On a standard day the
-            online passport is ¥3,400 for children and ¥2,200 for infants (3 to preschool). Admission only starts at ¥2,000.
+            adults</strong> when bought online, depending on the date; at the gate it costs ¥500 more. Admission only starts
+            at <strong>¥2,000</strong>. In winter the park opens <strong>10:00–16:30 on weekdays and 10:00–17:00 at
+            weekends</strong>, and it is <strong>closed 12–21 January and 26–29 January 2027</strong> (open every day in
+            December and February). Suzuka Circuit official calendar, Last checked: {CHECKED_ISO}.
           </p>
           <p className={styles.bodyText}>
-            The park is open from 10 a.m. to 5 p.m. on most days, 9:30 a.m. to 5:30 p.m. on some. Online tickets are for one
-            date. Klook sells the passport, admission-only and fast-ride tickets. Suzuka Circuit, checked {CHECKED}.
+            On a standard day the online passport is ¥3,400 for children and ¥2,200 for infants (3 to preschool). Online
+            tickets are for one date. Klook sells the passport, admission-only and fast-ride tickets.
           </p>
         </>
       }
@@ -91,8 +104,9 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
           title: "When is Suzuka Circuit Park open?",
           body: (
             <p className={styles.bodyText}>
-              On most days on the official calendar the park opens from 10 a.m. to 5 p.m.; some days run from 9:30 a.m.
-              to 5:30 p.m. Check the date on the official calendar, which also shows closed days and the price of each day.{" "}
+              From December to February the official calendar shows 10:00–16:30 on weekdays and 10:00–17:00 on weekends,
+              holidays and 28 December–5 January. The park is closed 12–21 January and 26–29 January 2027. Check the date on
+              the official calendar, which also shows the price of each day.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
             </p>
           ),
@@ -126,11 +140,11 @@ export default function SuzukaCircuitParkTicketsPage({ updated }: { updated: Pag
         },
         {
           q: "What are the opening hours?",
-          a: "Mostly 10:00 to 17:00, and 9:30 to 17:30 on some days. Check the date on the official calendar.",
+          a: `From December to February, 10:00 to 16:30 on weekdays and 10:00 to 17:00 on weekends, holidays and 28 December to 5 January. Check the date on the official calendar. Checked ${CHECKED}.`,
         },
         {
-          q: "Who counts as a child?",
-          a: "Child prices are for elementary and junior high school students; the infant price is for ages 3 to preschool. High school students pay the adult price.",
+          q: "Is Suzuka Circuit Park open in winter?",
+          a: `Yes, every day in December and February, but it is closed 12–21 January and 26–29 January 2027 on the official calendar. Checked ${CHECKED}.`,
         },
       ]}
       related={[

@@ -435,6 +435,10 @@ const faqItems = [
     a: `${SMART_EX_TOKYO} one way for a reserved Ordinary NOZOMI seat on JR's Smart EX, and ${WINDOW_NOZOMI} for the same seat bought at a station ticket window (one adult, regular season). Smart EX also lists ${SMART_EX_NONRES} non-reserved and ${SMART_EX_GREEN} Green, and ${SMART_EX_HIKARI} if you ride only HIKARI and SAKURA (${WINDOW_HIKARI} at the window). Two reserved NOZOMI singles come to ${ROUND_TRIP}. Sources: smart-ex.jp and the JR Central / JR West release of 16 October 2026, read ${TODAY}; JR has announced ¥20,620 at the window for tickets bought from 1 July 2027.`,
   },
   {
+    q: "Is there a direct shinkansen from Tokyo to Hiroshima?",
+    a: `Yes, the NOZOMI: ${NOZOMI_PER_DAY} a day run straight through on JR Central's timetable for 27 November 2026, ${FASTEST_LONG} at the fastest, for ${SMART_EX_TOKYO} reserved on Smart EX. The HIKARI and SAKURA do not: that route is a HIKARI to Shin-Osaka and a SAKURA or HIKARI onward, ${SMART_EX_HIKARI} reserved on Smart EX, and it is the one a JAPAN RAIL PASS covers without the ${NOZOMI_SUPPLEMENT} NOZOMI ticket. Fares re-read on smart-ex.jp and japanrailpass.net on 4 December 2026.`,
+  },
+  {
     q: "Can I use the JR Pass on the Nozomi to Hiroshima?",
     a: `Not on the pass alone: the NOZOMI and MIZUHO need a special ticket "issued only to JAPAN RAIL PASS holders", which costs ${NOZOMI_SUPPLEMENT} one way for Tokyo – Hiroshima at the same price in Green, reserved or non-reserved. Without it, a pass holder rides a HIKARI to Shin-Osaka and a SAKURA or HIKARI onward at no extra cost. A 7-day Ordinary pass is ${JR_PASS_7} online (${JR_PASS_7_AGENCY} from an overseas agency), against ${ROUND_TRIP} for two Smart EX NOZOMI singles, so for Tokyo – Hiroshima and back alone the pass does not pay; it needs about ¥11,000 of other JR travel in the same week. Figures from japanrailpass.net and smart-ex.jp, read ${TODAY}.`,
   },
@@ -444,7 +448,7 @@ const faqItems = [
   },
 ];
 
-/** Shown on the page, not in the FAQPage markup (which carries the four target questions). */
+/** Shown on the page, not in the FAQPage markup (which carries the five target questions). */
 const moreFaqItems = [
   {
     q: "Is the JR Pass worth it for Tokyo to Hiroshima?",
@@ -480,7 +484,16 @@ const moreFaqItems = [
   },
 ];
 
-const TITLE = "Tokyo to Hiroshima Bullet Train: Shinkansen Time & Price";
+// C01 (4 Dec 2026): first time on page one (7.9th, 115 impressions, 0 clicks in the 28 days
+// to 1 Dec). Google's top three for "tokyo to hiroshima shinkansen" on 4 Dec were Ekitan (fares
+// and booking) twice and a third Ekitan language version, so the title now leads with the
+// Smart EX fare and the fastest direct time, and the opening answers direct NOZOMI vs the
+// HIKARI/SAKURA change at Shin-Osaka with both fares. smartEX PDFs ("As of April 1, 2025":
+// Tokyo–Hiroshima ¥19,560 NOZOMI reserved, ¥18,710 HIKARI/SAKURA reserved, ¥18,380
+// non-reserved) and japanrailpass.net (NOZOMI MIZUHO Ticket Tokyo–Hiroshima ¥6,500) were
+// re-read on FARES_RECHECKED_ISO.
+const TITLE = "Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct";
+const FARES_RECHECKED_ISO = "2026-12-04";
 const DESCRIPTION =
   "Tokyo to Hiroshima bullet train: the direct Nozomi shinkansen takes 3h47m, 62 trains a day, ¥19,560 on Smart EX or ¥19,760 at the window. JR Pass vs plane.";
 
@@ -580,7 +593,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo to Hiroshima Bullet Train: <br />Shinkansen Time, Price &amp; Nozomi vs JR Pass
+            Tokyo to Hiroshima Shinkansen 2026: <br />¥19,560, 3h47m Direct — Bullet Train Times, Nozomi vs JR Pass
           </h1>
           <p className={styles.heroSubtitle}>
             The Tokyo to Hiroshima bullet train, the JR Pass route, and the Tokyo to Hiroshima train
@@ -642,9 +655,12 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
               Read {TODAY}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
-              A <strong>JAPAN RAIL PASS</strong> ({JR_PASS_7} online, {JR_PASS_7_AGENCY} from an overseas
-              agency) does not cover the NOZOMI: a pass holder pays <strong>{NOZOMI_SUPPLEMENT}</strong> each
-              way or rides a HIKARI to Shin-Osaka and changes to a SAKURA, about {PASS_ROUTE_HOURS} hours in all.
+              <strong>Direct or change?</strong> Only the NOZOMI runs Tokyo to Hiroshima without a change. The
+              HIKARI-to-Shin-Osaka, then SAKURA or HIKARI route costs <strong>{SMART_EX_HIKARI}</strong> reserved on
+              Smart EX and adds a change. A <strong>JAPAN RAIL PASS</strong> ({JR_PASS_7} online,{" "}
+              {JR_PASS_7_AGENCY} from an overseas agency) does not cover the NOZOMI: a pass holder pays{" "}
+              <strong>{NOZOMI_SUPPLEMENT}</strong> each way or takes that change route, about {PASS_ROUTE_HOURS} hours
+              in all. Fares Last checked: {FARES_RECHECKED_ISO}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               At nearly four hours each way, most trips from Tokyo stay overnight: our{" "}

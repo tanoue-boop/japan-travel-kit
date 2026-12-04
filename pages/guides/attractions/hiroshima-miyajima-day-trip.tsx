@@ -552,7 +552,7 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo to Hiroshima Bullet Train: Shinkansen Time & Price</p>
+                <p className={styles.relatedTitle}>Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
