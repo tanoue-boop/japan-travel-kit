@@ -642,7 +642,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Train rows from keisei.co.jp and jreast.co.jp. The bus row is from the operator&apos;s
             own line pages at limousinebus.co.jp, read for our{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus">Tokyo airport limousine bus guide</Link>{" "}
+            <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus</Link> guide{" "}
             on {BUS_CHECKED}, which lists every route and the two-bag hold rule.
           </p>
         </section>

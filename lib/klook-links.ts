@@ -9082,6 +9082,29 @@ export const limousineBusTripPrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * "Pay before you land" directly under the times-and-fares table on
+ * tokyo-airport-limousine-bus (task jtk-20261204-03). All 5%: the Narita bus (2274),
+ * the Haneda bus (150434) and the Narita bus + Tokyo Subway 24-hour ticket (177493,
+ * Klook's version of the operator's Limousine & Subway Pass). All three confirmed as live
+ * listings in the klook.com search index on 4 Dec 2026 (direct fetch is 403). No prices.
+ */
+export const limousineBusPayBeforeLand: KlookTripPrepItem[] = [
+  {
+    ...tripPrepProducts.naritaLimousine,
+    why: "Narita to Shinjuku, Tokyo Station, Ikebukuro, Ginza or a hotel stop, as a QR code bought in English before you fly.",
+  },
+  {
+    ...tripPrepProducts.hanedaLimousine,
+    why: "From Haneda's terminals to Shinjuku, Ikebukuro or the Disney resort — the shorter, cheaper ride on the same network.",
+  },
+  {
+    ...tripPrepProducts.naritaBusSubway,
+    label: "Limousine & Subway: Narita bus + Tokyo Subway 24-hour ticket",
+    why: "The bus in and a day of unlimited Tokyo Metro and Toei rides in one checkout; the listing also offers the bus with a Hakone Freepass instead.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Ginzan Onsen tour, added 10 Nov 2026 (task-jtk-20261110-02).
 //

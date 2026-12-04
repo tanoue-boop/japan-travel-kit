@@ -350,7 +350,8 @@ export default function NaritaToHanedaTransferPage({ updated }: { updated: PageU
             the same{" "}
             <KlookLink href={naritaHanedaLimousineBus.url} {...kBtn}>limousine bus between Haneda and Narita</KlookLink>{" "}
             as a QR code. Fares for every other limousine route are in our{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus">airport limousine bus guide</Link>.
+            <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus</Link> guide, with the
+            first and last buses from each airport.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

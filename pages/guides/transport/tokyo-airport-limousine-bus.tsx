@@ -12,13 +12,17 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   fujiHakoneDayTour,
   hanedaLimousineBus,
+  klookEsim,
+  limousineBusPayBeforeLand,
   limousineBusTripPrep,
   luggageDeliveryCards,
   naritaBusSubwayCombo,
   naritaHanedaLimousineBus,
   naritaLimousineBus,
   tokyoSightseeingBusTour,
+  tokyoSubwayTicket,
 } from "../../../lib/klook-links";
+import NextStepCards from "../../../components/NextStepCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 
@@ -41,7 +45,8 @@ import HotelStayBlock from "../../../components/HotelStayBlock";
  * 403, so the figures were taken from its indexed line and timetable pages — the
  * `/en/line/detail/` page for each route, `/en/guide/terms/baggage/`,
  * `/en/guide/ticket/reserve/`, `/en/guide/others/accessbus/` and
- * `/en/guide/others/ticket/subwaypass/`. Nothing here is first-hand.
+ * `/en/guide/others/ticket/subwaypass/`. Nothing here is first-hand. (Since late Nov 2026
+ * the line and timetable pages answer node fetch with 200; the 4 Dec table was read that way.)
  *
  * Two things the old draft got wrong and are corrected here:
  *   - It printed a single "¥3,200 from Narita, ¥1,200 from Haneda". The operator
@@ -83,6 +88,30 @@ const LB_URL_NARITA_SHINJUKU = "https://www.limousinebus.co.jp/en/timetable/deta
 const LB_URL_NARITA_TOKYO = "https://www.limousinebus.co.jp/en/timetable/detail/Narita-Tokyo/";
 const LB_URL_HANEDA_SHINJUKU = "https://www.limousinebus.co.jp/en/timetable/detail/Haneda-Shinjuku/";
 const LB_URL_HANEDA_TOKYO = "https://www.limousinebus.co.jp/en/timetable/detail/Haneda-Tokyo/";
+
+/**
+ * 4 Dec 2026 (task-jtk-20261204-03): fares, first/last departures and the min–max
+ * timetable time for each airport × stop pair, parsed off the operator's English
+ * timetable pages (/en/timetable/detail/<Route>/, the day's timetable) by node fetch.
+ * Narita times are from Terminal 1, Haneda times from Terminal 3 (the international
+ * terminal). The Haneda–Shinjuku page carries the late-night access bus as a second table.
+ */
+const DEC_ISO = "2026-12-04";
+const LB_TT = "https://www.limousinebus.co.jp/en/timetable/detail/";
+const timetableRows = [
+  { airport: "Narita T1", dest: "Shinjuku Station / Keio Dept. Store", time: "1 h 20 – 1 h 45 min", fare: "¥3,600", firstLast: "7:15 / 23:05 (54 a day)" },
+  { airport: "Narita T1", dest: "Tokyo Station (Yaesu North, Tekko Bldg)", time: "1 h 15 – 1 h 40 min", fare: "¥3,100", firstLast: "7:25 / 20:45" },
+  { airport: "Narita T1", dest: "Ikebukuro (Sunshine City Bus Terminal)", time: "1 h 35 – 1 h 55 min", fare: "¥3,600", firstLast: "7:55 / 20:05 (8 a day)" },
+  { airport: "Narita T1", dest: "T-CAT (Nihonbashi Hakozaki)", time: "55 – 80 min", fare: "¥3,100", firstLast: "7:25 / 23:05" },
+  { airport: "Narita T1", dest: "Hotel stop: Keio Plaza Hotel (Shinjuku)", time: "1 h 40 – 2 h 10 min", fare: "¥3,600", firstLast: "7:45 / 20:40" },
+  { airport: "Narita T1", dest: "Hotel stop: Imperial Hotel (Hibiya)", time: "1 h 30 – 1 h 55 min", fare: "¥3,600", firstLast: "7:25 / 20:45" },
+  { airport: "Haneda T3", dest: "Shinjuku Station / Keio Dept. Store", time: "40 – 55 min", fare: "¥1,400", firstLast: "6:15 / 23:40 (67 a day)" },
+  { airport: "Haneda T3", dest: "Tokyo Station (Yaesu North, Tekko Bldg)", time: "55 min", fare: "¥1,200", firstLast: "8:00 / 16:00 (6 a day)" },
+  { airport: "Haneda T3", dest: "Ikebukuro Station West Exit", time: "50 – 70 min", fare: "¥1,400", firstLast: "8:30 / 22:40" },
+  { airport: "Haneda T3", dest: "T-CAT (Nihonbashi Hakozaki)", time: "35 – 60 min", fare: "¥1,000", firstLast: "11:25 / 23:15" },
+  { airport: "Haneda T3", dest: "Hotel stop: Keio Plaza Hotel (Shinjuku)", time: "53 – 70 min", fare: "¥1,400", firstLast: "6:45 / 22:20" },
+  { airport: "Haneda T3", dest: "Late-night access bus → Shinjuku Station", time: "28 – 38 min", fare: "¥2,800", firstLast: "0:20 / 2:20 (4 a night)" },
+];
 
 /** The train figures come from the sister guides, with the dates they were read there. */
 const TRAIN_CHECKED = checkedLabel("2026-11-03"); // skyliner-vs-nex: keisei.co.jp, jreast.co.jp
@@ -300,7 +329,7 @@ const faqItems = [
   },
   {
     q: "Does the airport limousine bus run late at night?",
-    a: `Haneda has a dedicated late-night and early-morning access bus, which is a separate product from the daytime limousine. Four buses leave Terminal 3 at 0:20, 1:00, 1:40 and 2:20, reaching Shinjuku Station west exit at 0:48, 1:38, 2:18 and 2:58 and continuing to Busta Shinjuku, Higashi-Shinjuku and Ikebukuro east exit. In the other direction the early buses leave Ikebukuro east at 3:35, Higashi-Shinjuku at 3:50 and Busta Shinjuku at 4:00. The fare is ¥2,800, exactly double the ¥1,400 daytime Shinjuku fare — and still far below a night taxi. The operator publishes this service for Haneda only; there is no Narita equivalent on the limousine network. Read on ${CHECKED}.`,
+    a: `From Haneda, yes. The last daytime bus to Shinjuku leaves Terminal 3 at 23:40 (timetable for ${DEC_ISO}); after that Haneda has a dedicated late-night and early-morning access bus, which is a separate product from the daytime limousine. Four buses leave Terminal 3 at 0:20, 1:00, 1:40 and 2:20, reaching Shinjuku Station west exit at 0:48, 1:38, 2:18 and 2:58 and continuing to Busta Shinjuku, Higashi-Shinjuku and Ikebukuro east exit. In the other direction the early buses leave Ikebukuro east at 3:35, Higashi-Shinjuku at 3:50 and Busta Shinjuku at 4:00. The fare is ¥2,800, exactly double the ¥1,400 daytime Shinjuku fare — and still far below a night taxi. The operator publishes this service for Haneda only; there is no Narita equivalent on the limousine network, where the last Shinjuku bus left Terminal 1 at 23:05 on ${DEC_ISO}. Late-night departures re-read on ${DEC_ISO}; early buses read on ${CHECKED}.`,
   },
   {
     q: "Is the Limousine & Subway Pass worth it?",
@@ -338,7 +367,7 @@ export const getStaticProps = () => ({
 // (line pages Narita-Shinjuku, Narita-Tokyo, Haneda-Shinjuku, Haneda-Tokyo) on FARES_ISO.
 const TITLE = "Airport Limousine Bus Tokyo: Fares from ¥1,000 & Routes";
 const DESC =
-  "Airport Limousine Bus fares: Narita to Shinjuku ¥3,600 and Tokyo Station ¥3,100 (1h40–1h45); Haneda to Shinjuku ¥1,400, Tokyo Station ¥1,200 (40 min).";
+  "Airport Limousine Bus: Narita to Shinjuku ¥3,600 (1h20–1h45), Tokyo Station ¥3,100; Haneda to Shinjuku ¥1,400 (40–55 min), last bus 23:40, night bus 0:20.";
 
 export default function TokyoAirportLimousineBusPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -457,16 +486,74 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
 
         {/* Answer first: the fare and time question, settled in one paragraph. */}
         <p className={styles.bodyText} style={{ fontSize: "1.05rem" }}>
-          The <strong>Airport Limousine Bus</strong> from <strong>Narita</strong> costs an adult{" "}
-          <strong>¥3,600 to Shinjuku</strong> (about <strong>1 hour 45 minutes</strong> on the
-          timetable) and <strong>¥3,100 to Tokyo Station</strong> (about <strong>1 hour 40</strong>).
-          From <strong>Haneda</strong> the same bus is <strong>¥1,400 to Shinjuku</strong> and{" "}
-          <strong>¥1,200 to Tokyo Station</strong>, each about <strong>40 minutes</strong> from
-          Terminal 1 (fares re-read on the official limousinebus.co.jp line pages on {FARES_ISO}; times
-          from the English timetables, checked {TODAY}). Children pay
-          half, expressway traffic can make either ride longer, and tickets are sold at the airport
-          counters and machines, on the operator&apos;s reservation site, and in advance on Klook.
+          The <strong>Airport Limousine Bus</strong> from <strong>Narita</strong> takes{" "}
+          <strong>1 h 20 – 1 h 45 to Shinjuku for ¥3,600</strong> and{" "}
+          <strong>1 h 15 – 1 h 40 to Tokyo Station for ¥3,100</strong>; from <strong>Haneda</strong> it
+          is <strong>40 – 55 minutes to Shinjuku for ¥1,400</strong> and{" "}
+          <strong>55 minutes to Tokyo Station for ¥1,200</strong> (adult, one way; children half).
+          Those are the timetable times and fares on the operator&apos;s own site, limousinebus.co.jp,
+          checked on {DEC_ISO} — booking, the first and last buses and the Haneda night bus follow below.
         </p>
+
+        {/* 4 Dec 2026: airport × stop table, conclusion row first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>At a glance</span>
+          <h2 className={styles.sectionTitle}>Airport Limousine Bus Times, Fares and First/Last Bus</h2>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Airport", "To", "Timetable time", "Adult fare", "First / last bus"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}><strong>In short</strong></td>
+                    <td style={{ fontSize: "0.85rem" }}><strong>Shinjuku or Tokyo Station</strong></td>
+                    <td style={{ fontSize: "0.85rem" }}><strong>Narita 1 h 15 – 1 h 45; Haneda 40 – 55 min</strong></td>
+                    <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}><strong>Narita ¥3,100–3,600; Haneda ¥1,200–1,400</strong></td>
+                    <td style={{ fontSize: "0.85rem" }}><strong>Narita 7:15–23:05; Haneda 6:15–23:40, then night buses</strong></td>
+                  </tr>
+                  {timetableRows.map((row) => (
+                    <tr key={`${row.airport}-${row.dest}`}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.airport}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.dest}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.fare}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.firstLast}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {DEC_ISO}</strong>, on the official timetables:{" "}
+            <a href={`${LB_TT}Narita-Shinjuku/`} target="_blank" rel="noopener noreferrer">Narita–Shinjuku</a>,{" "}
+            <a href={`${LB_TT}Narita-Tokyo/`} target="_blank" rel="noopener noreferrer">Narita–Tokyo Station</a>,{" "}
+            <a href={`${LB_TT}Narita-Ikebukuro/`} target="_blank" rel="noopener noreferrer">Narita–Ikebukuro</a>,{" "}
+            <a href={`${LB_TT}Narita-TCAT/`} target="_blank" rel="noopener noreferrer">Narita–T-CAT</a>,{" "}
+            <a href={`${LB_TT}Narita-Ginza/`} target="_blank" rel="noopener noreferrer">Narita–Ginza/Hibiya</a>,{" "}
+            <a href={`${LB_TT}Haneda-Shinjuku/`} target="_blank" rel="noopener noreferrer">Haneda–Shinjuku (with the late-night bus)</a>,{" "}
+            <a href={`${LB_TT}Haneda-Tokyo/`} target="_blank" rel="noopener noreferrer">Haneda–Tokyo Station</a>,{" "}
+            <a href={`${LB_TT}Haneda-Ikebukuro/`} target="_blank" rel="noopener noreferrer">Haneda–Ikebukuro</a>,{" "}
+            <a href={`${LB_TT}Haneda-TCAT/`} target="_blank" rel="noopener noreferrer">Haneda–T-CAT</a> (limousinebus.co.jp).
+            Times are the shortest and longest scheduled runs that day; the operator calls them estimates, and the
+            expressway peaks can add more. Narita times are from Terminal 1 (Terminal 2 departures leave 5 minutes
+            earlier), Haneda times from Terminal 3, the international terminal. First and last bus are departure times
+            from that terminal on the timetable for {DEC_ISO}.
+          </p>
+        </section>
+
+        <KlookTripPrep
+          label="Pay before you land"
+          heading="Pay Before You Land: Bus Ticket or Bus + Subway"
+          intro="The same Airport Limousine seats as a QR code bought in English on a foreign card, or the Narita bus with a Tokyo Subway 24-hour ticket in one checkout. Klook prices change by date, so check the listing for your date."
+          items={limousineBusPayBeforeLand}
+        />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
@@ -485,7 +572,7 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Journey time</p>
-                <p className={styles.verdictStatValue}>Narita ~1h40, Haneda ~40 min</p>
+                <p className={styles.verdictStatValue}>Narita 1h15–1h45, Haneda 40–55 min</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Luggage in the hold</p>
@@ -499,11 +586,12 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
               Air Terminal and <strong>¥2,900</strong> to the Tokyo Disney Resort; from{" "}
               <strong>Haneda</strong> the same network is <strong>¥1,200–1,400</strong> into central
               Tokyo. Children travel at half fare. The timetable books Narita Terminal 1 into Tokyo
-              Station in <strong>1 hour 40</strong> and Haneda Terminal 1 into Shinjuku in about{" "}
-              <strong>40 minutes</strong>, traffic permitting. You get{" "}
+              Station in <strong>1 hour 15 to 1 hour 40</strong> and Haneda Terminal 3 into Shinjuku in{" "}
+              <strong>40 to 55 minutes</strong>, traffic permitting. You get{" "}
               <strong>two checked bags of up to 30 kg</strong> in the hold, which is the real reason
               to choose it over a train. Some routes need a reserved seat and some do not — check
-              yours before you queue. All figures read off limousinebus.co.jp on {CHECKED}.
+              yours before you queue. Fares and times re-read on limousinebus.co.jp on {DEC_ISO}; the
+              baggage rule on {CHECKED}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={naritaLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -543,13 +631,13 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
         {/* Route-by-route fare and time */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Fares and times</span>
-          <h2 className={styles.sectionTitle}>How Much Is the Airport Limousine Bus from Narita or Haneda?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is the Airport Limousine Bus to Shinjuku?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>From Narita an adult pays ¥3,600 to Shinjuku and ¥3,100 to Tokyo Station; from
-            Haneda it is ¥1,400 to Shinjuku and ¥1,200 to Tokyo Station</strong>, one way, with children
-            at half fare. The timetable books Narita Terminal 1 at 10:35 into Shinjuku Station at 12:20
-            — 1 hour 45 minutes — and Haneda Terminal 1 into Shinjuku in about 40. Every main route,
-            from the operator&apos;s own line and timetable pages:
+            <strong>¥3,600 from Narita and ¥1,400 from Haneda for an adult (children ¥1,800 and ¥700),
+            and the same fare whichever Shinjuku stop you get off at</strong> — Shinjuku Station, Busta
+            Shinjuku or a hotel such as the Keio Plaza, Hilton Tokyo or Park Hyatt. After midnight the
+            Haneda access bus to Shinjuku is ¥2,800. All re-read on the official timetables on {DEC_ISO}.
+            Every main route, Shinjuku and the rest, from the operator&apos;s own line and timetable pages:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -604,12 +692,15 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
         {/* Bus vs trains */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Bus vs train</span>
-          <h2 className={styles.sectionTitle}>Is the Limousine Bus Better than the Narita Express?</h2>
+          <h2 className={styles.sectionTitle}>Limousine Bus or Skyliner / N&apos;EX — Which Is Faster to My Hotel?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>Only if your bags or your hotel decide it.</strong> The N&apos;EX reaches Tokyo
-            Station in as little as 53 minutes for ¥3,140 against the bus&apos;s 1 hour 40 for
-            ¥3,100, but the bus takes two cases each into the hold and stops at named hotels with no
-            change. Side by side with the airport trains:
+            <strong>To a station, the train; to a hotel that is a bus stop, often the bus.</strong> The
+            N&apos;EX reaches Tokyo Station in as little as 53 minutes for ¥3,140 and the Skyliner Ueno in 41
+            for ¥2,580, against the bus&apos;s 1 h 15 – 1 h 40 to Tokyo Station for ¥3,100. But the train
+            stops at the station: add the walk or the change, plus a taxi or another line with your cases,
+            and the bus&apos;s 1 h 40 – 2 h 10 from Narita Terminal 1 to the Keio Plaza Hotel door (bus times
+            checked {DEC_ISO}) is no longer far behind. Off-peak and travelling light, the train wins;
+            with two cases each and a hotel on the stop list, the bus does. Side by side:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -824,9 +915,12 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
         {/* Booking */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Step-by-step</span>
-          <h2 className={styles.sectionTitle}>Do You Need to Book the Limousine Bus in Advance?</h2>
+          <h2 className={styles.sectionTitle}>Do I Need to Reserve the Limousine Bus?</h2>
           <p className={styles.bodyText}>
-            <strong>Only on reserved routes, and booking is worth it at peak times.</strong> Some
+            <strong>Not always — tickets are also sold at the airport counters and machines — but on a
+            reserved route a booking is what guarantees the seat, and it matters at peak times.</strong> On {DEC_ISO}{" "}
+            the Narita → Shinjuku timetable showed the afternoon departures open for reservations
+            &quot;up to 5 mins before&quot;. Some
             routes are reserved and some are not, and it can differ by direction; reserved seats open
             one month ahead and can be booked up to five minutes before departure (read on{" "}
             {RECHECKED}). How to do it:
@@ -886,11 +980,14 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
         {/* Late night */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Late arrivals</span>
-          <h2 className={styles.sectionTitle}>Does the Limousine Bus Run at Night?</h2>
+          <h2 className={styles.sectionTitle}>Is There a Late-Night Bus from Haneda?</h2>
           <p className={styles.bodyText}>
-            <strong>From Haneda, yes — a separate access bus leaves Terminal 3 between 0:20 and 2:20
-            for Shinjuku and Ikebukuro at ¥2,800 (re-read {RECHECKED}).</strong> The official sources
-            checked show no late-night limousine from Narita.
+            <strong>Yes — after the last daytime bus to Shinjuku (Terminal 3, 23:40), a separate access bus
+            leaves Terminal 3 at 0:20, 1:00, 1:40 and 2:20 for Shinjuku and Ikebukuro at ¥2,800.</strong>{" "}
+            Both re-read on the official{" "}
+            <a href={`${LB_TT}Haneda-Shinjuku/`} target="_blank" rel="noopener noreferrer">Haneda–Shinjuku timetable</a>{" "}
+            on {DEC_ISO}. Narita has no night bus on the limousine network; its last Shinjuku departure that day
+            was 23:05 from Terminal 1, arriving 0:25.
           </p>
           <p className={styles.bodyText}>
             Haneda has a separate answer for this, and it is cheap enough to be worth planning
@@ -913,9 +1010,16 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>Bus + subway</span>
           <h2 className={styles.sectionTitle}>Is the Limousine &amp; Subway Pass Worth It?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The operator sells its bus ticket bundled with the Tokyo Subway Ticket, which matters
-            because foreign contactless cards do not open Tokyo Metro or Toei gates and this is one
-            of the few ways to settle both before you fly. Official prices:
+            The operator sells its bus ticket bundled with the Tokyo Subway Ticket, so the ride in and
+            unlimited Tokyo Metro and Toei travel are settled in one purchase before you fly. A foreign
+            contactless card does open the subway gates now — Tokyo Metro&apos;s{" "}
+            <a href="https://www.tokyometro.jp/lang_en/ticket/types/tap-to-ride/index.html" target="_blank" rel="noopener noreferrer">Tap to Ride</a>{" "}
+            runs on all its lines for Visa, Mastercard, JCB, American Express, Diners Club, Discover and
+            UnionPay, and Toei is one of the eleven Kanto operators in the same scheme (checked {DEC_ISO}) —
+            but each tap is charged as a normal adult single fare, so the pass only wins on a day with
+            many rides. Our{" "}
+            <Link href="/guides/money/contactless-payment-japan">contactless payment in Japan</Link> guide
+            lists where a tap works. Official bundle prices:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -961,6 +1065,29 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
             almost all of it.
           </p>
         </section>
+
+        <NextStepCards
+          set={{
+            heading: "Next step: data at the kerb, then the subway days",
+            intro: "Departure times, your stop and the QR ticket all live on your phone, so data comes first.",
+            cards: [
+              {
+                kind: "eSIM",
+                title: "Klook Japan eSIM",
+                why: "Installed before you fly, it works from the arrivals hall — for the bus timetable, the reservation QR and the map to the stop.",
+                cta: "See Klook eSIM plans →",
+                href: klookEsim.url,
+              },
+              {
+                kind: "Subway pass",
+                title: "Tokyo Subway Ticket (24 / 48 / 72 hours)",
+                why: "The bus ends at your hotel; the days after are on Tokyo Metro and Toei lines.",
+                cta: "Check the subway ticket →",
+                href: tokyoSubwayTicket.url,
+              },
+            ],
+          }}
+        />
 
         <EsimCtaBottom />
 
