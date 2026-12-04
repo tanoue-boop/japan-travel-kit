@@ -1499,7 +1499,7 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
               },
               {
                 href: "/guides/attractions/tokyo-disney-tickets",
-                title: "Tokyo Disneyland Tickets 2026: Prices, Rules & DisneySea",
+                title: "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy",
               },
               {
                 href: "/guides/attractions/osaka-attractions-pass",

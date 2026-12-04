@@ -89,12 +89,62 @@ const LAST_CHECKED_RULES = "2026-11-11";
  *     ticket is charged in full and the old one refunded in full; no refunds for personal reasons.
  *   - validity (faq-en answer/680ba03d01fdf7431bafb1d5, re-read the same day): unchanged.
  */
-const LAST_CHECKED_PRICES = "2026-11-18";
-const LAST_CHECKED_CHANGES = "2026-11-18";
+/*
+ * 27 Nov 2026 (R03): re-read for the head term "tokyo disneyland tickets" / "ticket price"
+ * (18.1st, 1,295 impressions / 28 days). Official pages, all read 27 Nov 2026:
+ *   - /en/ticket/index/202611/, /202612/, /202701/, /202702/ (both parks identical, "As of
+ *     11:20 a.m., November 27, 2026"): December 2026 adult 1-Day Passport 10,900–12,400 (12,400
+ *     on 5, 12, 19, 25, 26 Dec; 11,900 on 24 Dec); January 2027 8,900–11,900 (11,900 on 1–3 Jan,
+ *     8,900 on 6–8 Jan); calendar shows prices up to 6 Mar 2027; overall 8,900–12,400.
+ *   - /en/ticket/index.html: published minimums unchanged; sales daily from 14:00 for the same
+ *     date two months later; per-type daily limit, sales may stop without notice; sold-out
+ *     tickets may come back without notice; calendar legend "X: Tickets unavailable".
+ *   - /en/ticket/change/admission.html: open tickets (no date or park, e.g. Sponsor Passport,
+ *     Shareholders' Passport) must reserve date and park in advance, up to two months ahead
+ *     (Sponsor: three), daily from 14:00; reservations can hit a daily limit.
+ *   - faq-en answer/680ba03d01fdf7431bafb1d5 (validity) and /en/ticket/change/howto.html: unchanged.
+ *   - /ticket_info/ticket_resale.html: tickets from unofficial vendors, resale sites, auctions
+ *     or ticket brokers may be invalid, with no refund.
+ * No standalone official sold-out page exists (sales_status redirects to the ticket calendar).
+ */
+/*
+ * 4 Dec 2026 (R03): Google 16.1st, 1,684 impressions / 28 days; question-shaped queries (flexible
+ * dates, authorised reseller, validity, dated vs open-dated) at 4–11th. Re-read the same day:
+ *   - /en/ticket/index/202612/, /202701/, /202702/ ("As of 10:35 a.m., December 4, 2026"): the
+ *     ticketPopup JSON on each calendar page gives adult/junior/child per date and ticket type,
+ *     Disneyland and DisneySea identical. Bands in dateBandRows below. Dates from 4 Feb 2027 are
+ *     marked is-notSales (opening day by day at 14:00 JST); the calendar runs to 6 Mar 2027.
+ *   - /en/ticket/index.html (minimums unchanged), /en/ticket/change/howto.html, faq-en answer
+ *     680ba03d01fdf7431bafb1d5 and /en/ticket/change/admission.html: rules unchanged.
+ */
+const LAST_CHECKED_PRICES = "2026-12-04";
+const LAST_CHECKED_CHANGES = "2026-12-04";
 const PRICE_CHECKED = checkedLabel(LAST_CHECKED_PRICES);
 const PRICE_MIN = "¥8,900";
 const PRICE_MAX = "¥12,400";
-const CALENDAR_SPAN = "18 November 2026 to 6 February 2027";
+const CALENDAR_SPAN = "4 December 2026 to 6 March 2027";
+
+/**
+ * Date band × ticket, adult / junior (12–17) / child (4–11), both parks the same. First row is
+ * the answer. From the official calendar popups for 202612 and 202701, read 4 Dec 2026.
+ */
+const dateBandRows = [
+  { dates: "Answer: any date, 4 Dec 2026 – 31 Jan 2027", oneDay: "¥8,900–¥12,400 / ¥7,400–¥10,200 / ¥5,300–¥5,900", after3: "¥7,900–¥9,900 / ¥6,600–¥8,200 / ¥4,400–¥4,700", after5: "¥5,400–¥7,600 / ¥4,600–¥6,600 / ¥3,600–¥4,100" },
+  { dates: "December weekdays (4–23 Dec)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "—", after5: "¥6,600 / ¥5,700 / ¥3,800" },
+  { dates: "December Saturdays (5, 12, 19 Dec)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "¥9,900 / ¥8,200 / ¥4,700", after5: "—" },
+  { dates: "December Sundays (6, 13, 20 Dec)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
+  { dates: "24 Dec (Thu)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "25 Dec (Fri)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "—", after5: "¥7,600 / ¥6,600 / ¥4,100" },
+  { dates: "26 Dec (Sat) / 27 Dec (Sun)", oneDay: "¥12,400 / ¥11,900 adult (junior ¥10,200 / ¥9,800, child ¥5,900)", after3: "¥9,900 / ¥9,500 adult", after5: "—" },
+  { dates: "28–31 Dec", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "1–3 Jan 2027 (New Year)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
+  { dates: "4–5 Jan", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
+  { dates: "6–8 Jan (lowest of the season)", oneDay: "¥8,900 / ¥7,400 / ¥5,300", after3: "—", after5: "¥5,400 / ¥4,600 / ¥3,600" },
+  { dates: "January weekends (9–10, 16–17, 23–24, 30–31 Jan)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "¥8,700 / ¥7,200 / ¥4,400", after5: "—" },
+  { dates: "11 Jan (Coming of Age Day holiday)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "¥7,900 / ¥6,600 / ¥4,400", after5: "—" },
+  { dates: "January weekdays (12–29 Jan)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
+  { dates: "1 Feb – 6 Mar 2027 (on sale day by day from 4 Feb)", oneDay: "¥9,900 weekdays, ¥10,900 weekends (adult)", after3: "Shown when the date opens", after5: "Shown when the date opens" },
+];
 
 /** Where to buy — first row is the recommendation. Validity and change rules from the resort. */
 const sellerRows = [
@@ -188,14 +238,54 @@ const accessRows = [
  * Ticket type × age band. First row is the answer. Adult 1-Day Passport is the range on the
  * official calendar; every other figure is the resort's published minimum ("from").
  */
+const SALE_RULE = "2 months ahead, daily 14:00 JST";
 const priceRows = [
-  { ticket: "1-Day Passport (full day, from opening) — the usual ticket", adult: `${PRICE_MIN}–${PRICE_MAX}`, junior: "From ¥7,400", child: "From ¥5,300" },
-  { ticket: "After 3 Passport (weekends and holidays, from 15:00)", adult: "From ¥7,900", junior: "From ¥6,600", child: "From ¥4,400" },
-  { ticket: "After 5 Passport (weekdays, from 17:00)", adult: "From ¥5,400", junior: "From ¥4,600", child: "From ¥3,600" },
-  { ticket: "1-Day Passport for Guests with Disabilities", adult: "From ¥7,100", junior: "From ¥5,900", child: "From ¥4,200" },
-  { ticket: "Campus Day Passport (limited period, students)", adult: "From ¥7,900", junior: "From ¥6,600", child: "—" },
-  { ticket: "2-Day or multi-day passport", adult: "Not sold", junior: "Not sold", child: "Not sold" },
-  { ticket: "Ages 3 and under", adult: "—", junior: "—", child: "Free" },
+  { ticket: "1-Day Passport (full day, from opening) — the usual ticket", adult: `${PRICE_MIN}–${PRICE_MAX}`, junior: "From ¥7,400", child: "From ¥5,300", sale: SALE_RULE },
+  { ticket: "1-Day Passport, December 2026 dates", adult: "¥10,900–¥12,400", junior: "¥9,000–¥10,200", child: "¥5,600–¥5,900", sale: "On sale now" },
+  { ticket: "1-Day Passport, January 2027 dates", adult: "¥8,900–¥11,900", junior: "¥7,400–¥9,800", child: "¥5,300–¥5,900", sale: "On sale now" },
+  { ticket: "After 3 Passport (fixed date and time; weekends and holidays, from 15:00)", adult: "From ¥7,900", junior: "From ¥6,600", child: "From ¥4,400", sale: SALE_RULE },
+  { ticket: "After 5 Passport (fixed date and time; weekdays, from 17:00)", adult: "From ¥5,400", junior: "From ¥4,600", child: "From ¥3,600", sale: SALE_RULE },
+  { ticket: "1-Day Passport for Guests with Disabilities", adult: "From ¥7,100", junior: "From ¥5,900", child: "From ¥4,200", sale: SALE_RULE },
+  { ticket: "Campus Day Passport (limited period, students)", adult: "From ¥7,900", junior: "From ¥6,600", child: "—", sale: "Limited period only" },
+  { ticket: "2-Day or multi-day passport", adult: "Not sold", junior: "Not sold", child: "Not sold", sale: "—" },
+  { ticket: "Ages 3 and under", adult: "—", junior: "—", child: "Free", sale: "No ticket needed" },
+];
+
+/** Validity by where you buy — first row is the answer. faq-en answer/680ba03d01fdf7431bafb1d5, read 27 Nov 2026. */
+const validityRows = [
+  { where: "Official website or app (most tickets)", until: "The same date one year after the date of purchase — not one year after the admission date" },
+  { where: "Official website: special value tickets for a limited period", until: "A shorter expiry, set per ticket" },
+  { where: "Travel agency or convenience store in Japan, or an online travel agency outside Japan (e.g. Klook)", until: "The same date one month after the date of admission" },
+  { where: "Business card-sized tickets (e.g. Sponsor or Shareholders' Passport)", until: "The expiry date printed on the ticket" },
+];
+
+/** Dated vs open ticket — first row is the answer. /en/ticket/change/admission.html, read 27 Nov 2026. */
+const openRows = [
+  {
+    q: "Our pick for a visitor: dated ticket",
+    dated: "Date and park are fixed when you buy, so entry is secured at checkout. This is what the official site sells (1-Day, After 3, After 5) and what Klook sells as its 1-Day Passport.",
+    open: "—",
+  },
+  {
+    q: "What it is",
+    dated: "1-Day Passport, After 3 or After 5 Passport for one park on one date",
+    open: "A park ticket without a specified date or park, e.g. a Sponsor Passport or Shareholders' Passport",
+  },
+  {
+    q: "Before you go",
+    dated: "Nothing more — scan the QR at the gate",
+    open: "Reserve a date and park in the app or on the official website before the visit",
+  },
+  {
+    q: "When you can fix the date",
+    dated: "At purchase, from 2 months ahead at 14:00 JST",
+    open: "Reservations from 2 months ahead at 14:00 JST (Sponsor Passport: 3 months)",
+  },
+  {
+    q: "Risk",
+    dated: "The date can sell out before you buy",
+    open: "Reservations can hit the daily limit, so the ticket may not get you in on the date you want",
+  },
 ];
 
 /** Which passports exist, and when each one lets you through the gate. */
@@ -351,32 +441,33 @@ const steps = [
   },
 ];
 
+/* R03 (27 Nov, 4 Dec 2026): the questions people land on, worded as they search them. */
 const faqItems = [
   {
-    q: "How much are Tokyo Disneyland tickets in 2026?",
-    a: `An adult 1-Day Passport costs ${PRICE_MIN} to ${PRICE_MAX} depending on the date: those are the lowest and highest prices on Tokyo Disney Resort's official price calendar for ${CALENDAR_SPAN}, and Tokyo DisneySea is priced the same. Juniors (12–17) pay from ¥7,400, children (4–11) from ¥5,300, and ages 3 and under are free. The weekday-evening After 5 Passport starts at ¥5,400 for an adult. Last checked: ${LAST_CHECKED_PRICES}.`,
+    q: "How much is a Tokyo Disneyland ticket in December 2026 and January 2027?",
+    a: `An adult 1-Day Passport costs ¥10,900 to ¥12,400 in December 2026 and ¥8,900 to ¥11,900 in January 2027 on Tokyo Disney Resort's official calendar, with Tokyo DisneySea priced the same. ¥12,400 falls on December Saturdays and 25–26 December; ¥8,900 on 6–8 January. Juniors (12–17) pay ¥7,400 to ¥10,200 and children (4–11) ¥5,300 to ¥5,900 across the two months; ages 3 and under are free. Last checked: ${LAST_CHECKED_PRICES}.`,
   },
   {
     q: "Are the dates on Tokyo Disneyland tickets flexible?",
-    a: `Yes, within limits. The date is fixed when you buy, but a ticket bought on the official website or app can be moved to another date online, with no fee, any time within its validity — even after the original date. The park and the ticket type cannot be changed, a sold-out date cannot be chosen, and the new date's price applies (the new ticket is charged in full and the old one refunded in full). There is no refund for personal reasons. Tickets bought from a reseller are changed through that seller. Last checked: ${LAST_CHECKED_CHANGES}.`,
+    a: `Only partly. Every Tokyo Disneyland or Tokyo DisneySea ticket names one park and one date, and its price is that date's price. A ticket bought on the official website or app can be moved to another date online with no fee within its validity, but the park and ticket type cannot be changed, a sold-out date cannot be chosen, and there is no refund for personal reasons. A ticket bought from Klook or another seller is changed through that seller. Last checked: ${LAST_CHECKED_CHANGES}.`,
   },
   {
-    q: "How long are Tokyo Disneyland tickets valid for?",
-    a: `A ticket bought on the official website or app is valid until the same date one year after the date of purchase — not one year after the admission date. A ticket bought from a travel agency, a convenience store or an overseas online travel agency such as Klook is valid until the same date one month after the admission date. After that it is invalid. Last checked: ${LAST_CHECKED_CHANGES}.`,
+    q: "How long are Tokyo Disneyland tickets valid?",
+    a: `A ticket bought on the official website or app is valid until the same date one year after the date of purchase — not one year after the admission date. A ticket bought from a travel agency or convenience store in Japan, or from an online travel agency outside Japan such as Klook, is valid until the same date one month after the admission date. Expired tickets are invalid. Last checked: ${LAST_CHECKED_CHANGES}.`,
   },
   {
-    q: "Is it worth buying Tokyo Disneyland tickets from an authorised reseller?",
-    a: `Yes when the official checkout rejects your card or your date shows sold out there; otherwise the official site is the better buy. Klook is an authorised seller with an English checkout that accepts foreign cards and issues a QR code you can link to the official app, and it sells the same dated 1-Day Passports. The trade-offs are set by the resort: reseller tickets are valid only until one month after the admission date, and date changes go through the seller rather than the resort's online tool. Last checked: ${LAST_CHECKED_CHANGES}.`,
+    q: "Dated Passport or open-dated ticket – which should I choose?",
+    a: `Choose the dated ticket. A dated 1-Day, After 3 or After 5 Passport fixes your park and date at checkout, which is what secures entry. An open ticket (a park ticket without a date or park, such as a Sponsor Passport or Shareholders' Passport) still has to be reserved for a date and park in the app or on the official website before the visit, from two months ahead at 14:00 Japan time, and reservations can hit the daily limit. Last checked: ${LAST_CHECKED_CHANGES}.`,
   },
   {
-    q: "Can I buy Tokyo Disneyland tickets at the gate?",
-    a: `No. Park tickets are not sold at Tokyo Disneyland or Tokyo DisneySea. A same-day ticket can only be bought on the official website or app while allocation remains, or at the hotel by Disney Hotel guests — and if the date is sold out, you cannot enter. Last checked: ${LAST_CHECKED_RULES}.`,
+    q: "Where can I buy official Tokyo Disneyland tickets outside Japan?",
+    a: `On the official website or app, or from an authorised online travel agency such as Klook. Tokyo Disney Resort's FAQ lists online travel agencies outside Japan as a place to buy park tickets, and its warning is about tickets from unofficial vendors, online resale shops, auctions and ticket brokers, which may be invalidated with no refund. Klook sells the dated 1-Day Passports with an English checkout and foreign cards; the trade-off is a validity of one month after the admission date and date changes through Klook, not the resort's online tool. Last checked: ${LAST_CHECKED_CHANGES}.`,
   },
 ];
 
-const TITLE = "Tokyo Disneyland Tickets 2026: Prices, Dates & How to Buy";
+const TITLE = "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy";
 const DESCRIPTION =
-  "Tokyo Disneyland tickets 2026: adult ticket price ¥8,900–¥12,400 by date. Dates can be changed free, no refunds, no gate sales. Where to buy, then book.";
+  "Tokyo Disneyland ticket price: adult ¥10,900–¥12,400 in Dec 2026, ¥8,900–¥11,900 in Jan 2027. Tokyo Disneyland tickets: date rules, validity, where to buy.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/tokyo-disney-tickets") } });
 
@@ -464,11 +555,11 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tokyo Disneyland Tickets 2026: <br />Ticket Prices, Dates &amp; How to Buy
+            Tokyo Disneyland Tickets 2026-27: <br />Price by Date &amp; How to Buy
           </h1>
           <p className={styles.heroSubtitle}>
-            Date-specified tickets, variable pricing, free date changes, no gate sales and no refunds. Here is
-            what a passport costs, how flexible the date is, and where to buy it.
+            The Tokyo Disneyland ticket price for each December and January date, how flexible the date is,
+            how long a ticket stays valid, and where to buy an official one from outside Japan.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Official prices and rules", "Sale opens 2 months ahead", "Foreign cards via Klook"].map((t) => (
@@ -493,16 +584,18 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Tokyo Disneyland tickets</strong> cost <strong>{PRICE_MIN} to {PRICE_MAX}</strong> for an
-            adult 1-Day Passport depending on the date — the lowest and highest prices on Tokyo Disney
-            Resort&apos;s official calendar for {CALENDAR_SPAN}, checked {PRICE_CHECKED} — with Tokyo DisneySea
-            priced the same, ages 12–17 from ¥7,400, ages 4–11 from ¥5,300 and ages 3 and under free.
-            The date is fixed when you buy, but a ticket bought on the official website or app can be moved
-            to another date online <strong>with no fee</strong> any time within its validity (one year from
-            purchase); the park and ticket type cannot be changed, and there are no refunds.
-            You buy on the official Tokyo Disney Resort website or app from <strong>two months ahead, daily
-            at 14:00 Japan time</strong>, or from an authorized seller such as Klook if the official checkout
-            rejects your card — neither park sells tickets at the gate.
+            The <strong>Tokyo Disneyland ticket price</strong> for an adult 1-Day Passport is{" "}
+            <strong>¥10,900 to ¥12,400 in December 2026</strong> and{" "}
+            <strong>¥8,900 to ¥11,900 in January 2027</strong> on Tokyo Disney Resort&apos;s official calendar
+            (checked {PRICE_CHECKED}), with Tokyo DisneySea priced the same, ages 12–17 paying ¥7,400 to
+            ¥10,200, ages 4–11 ¥5,300 to ¥5,900 and ages 3 and under free.
+            The date is <strong>not open</strong>: every ticket is fixed to one park and one date, and only a
+            ticket bought on the official website or app can be moved to another date — online, free, within
+            its one-year validity — while the park and ticket type never change and nothing is refunded for a
+            change of plans.
+            Each date goes on sale <strong>two months ahead, daily at 14:00 Japan time</strong>, on the official
+            website or app or through an authorised seller such as Klook, and neither park sells tickets at
+            the gate.
           </p>
           <p className={styles.bodyText}>
             One ticket covers one park on one date: Tokyo Disneyland suits a first visit and younger
@@ -534,12 +627,12 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>1-Day Passport</p>
-                <p className={styles.verdictStatValue}>{PRICE_MIN}–{PRICE_MAX} adult</p>
+                <p className={styles.verdictStatLabel}>1-Day Passport, Dec 2026 / Jan 2027</p>
+                <p className={styles.verdictStatValue}>¥10,900–¥12,400 / ¥8,900–¥11,900 adult</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Date changes</p>
-                <p className={styles.verdictStatValue}>Free, online, within validity</p>
+                <p className={styles.verdictStatValue}>Official-site tickets: free, online</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>On sale</p>
@@ -579,6 +672,271 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           </div>
         </div>
 
+        <EsimCtaTop />
+
+        {/* Q1 — price */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Price</span>
+          <h2 className={styles.sectionTitle}>How Much Is a Tokyo Disneyland Ticket in December 2026 and January 2027?</h2>
+          <p className={styles.bodyText}>
+            ¥10,900 to ¥12,400 for an adult 1-Day Passport in December 2026 and ¥8,900 to ¥11,900 in January
+            2027, depending on the date; Tokyo DisneySea is priced the same. The evening tickets cost less: the
+            After 3 Passport (weekends and holidays, from 15:00) is ¥7,900 to ¥9,900 and the After 5 Passport
+            (weekdays, from 17:00) ¥5,400 to ¥7,600 for an adult over the same two months.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Dates (both parks)", "1-Day Passport (adult / junior / child)", "After 3 Passport, from 15:00", "After 5 Passport, from 17:00"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dateBandRows.map((row) => (
+                    <tr key={row.dates}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.oneDay}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after3}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after5}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · Source:
+            https://www.tokyodisneyresort.jp/en/ticket/index/202612/ and
+            https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (price per date and ticket type, as of 10:35
+            a.m. on 4 December 2026). Junior is ages 12–17, child ages 4–11; &ldquo;—&rdquo; means that pass is
+            not sold on those dates (After 3 on weekends and holidays only, After 5 on weekdays only). Prices
+            are set by the resort and can change; check your own date before you buy.
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
+              Buy from an authorised seller: Tokyo Disney tickets on Klook →
+            </KlookLink>
+          </div>
+          <h3 className={styles.bodyText} style={{ fontWeight: 700, marginTop: "1.5rem" }}>
+            What do the other tickets cost from?
+          </h3>
+          <p className={styles.bodyText}>
+            For every ticket and age band the resort also publishes the lowest price of the year, so the rows
+            below are &ldquo;from&rdquo; figures except the 1-Day Passport ranges.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Ticket (one park)", "Adult (18+)", "Junior (12–17)", "Child (4–11)", "On sale"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row) => (
+                    <tr key={row.ticket}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.junior}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.sale}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · Source: https://www.tokyodisneyresort.jp/en/ticket/index.html
+            (published minimums and sales schedule), https://www.tokyodisneyresort.jp/en/ticket/index/202612/ and
+            https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (daily price calendar, as of 10:35
+            a.m. on 4 December 2026).{" "}
+            The adult 1-Day Passport range is the lowest and highest price shown on the calendar for{" "}
+            {CALENDAR_SPAN}. Later dates can differ, so check your own date before you buy. Prices are in
+            yen and set by the resort; the multi-day row reflects the FAQ on ticket types, read on {CHECKED}.
+            Tokyo&apos;s other dated tickets, with a check date each, are in our{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Japan attraction ticket prices table
+            </Link>.
+          </p>
+        </section>
+
+        {/* Validity and date changes — added 18 Nov 2026 (R04). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Date changes</span>
+          <h2 className={styles.sectionTitle}>Are Tokyo Disneyland Ticket Dates Flexible?</h2>
+          <p className={styles.bodyText}>
+            Only partly: every ticket names one park and one date, and only a ticket bought on the official
+            website or app can be moved to another date — online, with no fee, any time within its validity of
+            one year from purchase. The park and ticket type stay fixed, the new date&apos;s price applies, a
+            sold-out date cannot be chosen, and nothing is refunded for a change of plans; a Klook ticket is
+            changed through Klook.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Question", "Tokyo Disney Resort's rule"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {changeRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · Source:
+            https://www.tokyodisneyresort.jp/en/ticket/change/howto.html and
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/.
+          </p>
+        </section>
+
+        {/* Validity — added 27 Nov 2026 (R03). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Validity</span>
+          <h2 className={styles.sectionTitle}>How Long Are Tokyo Disneyland Tickets Valid?</h2>
+          <p className={styles.bodyText}>
+            A ticket bought on the official website or app is valid until the same date one year after the date
+            of purchase; one bought from Klook or another online travel agency outside Japan is valid until the
+            same date one month after the admission date. Within validity, a missed date can still be changed —
+            after that the ticket is invalid.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Where the ticket was bought", "Valid until"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {validityRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.until}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · Source:
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/. Where the same date does not
+            exist in the following year or month, the ticket expires the day before.
+          </p>
+        </section>
+
+        {/* Dated vs open-dated — added 27 Nov 2026 (R03). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Dated or open</span>
+          <h2 className={styles.sectionTitle}>Dated Passport or Open-Dated Ticket — Which Should I Choose?</h2>
+          <p className={styles.bodyText}>
+            The dated ticket. A dated 1-Day, After 3 or After 5 Passport fixes the park and date when you pay,
+            while an open ticket — one without a specified date or park, such as a Sponsor Passport or
+            Shareholders&apos; Passport — still has to be reserved for a date and park before the visit, and
+            those reservations can hit a daily limit.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "Dated ticket", "Open ticket (no date or park)"].map((h) => (
+                      <th key={h || "blank"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {openRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dated}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · Source:
+            https://www.tokyodisneyresort.jp/en/ticket/change/admission.html (reservations for park admission)
+            and https://www.tokyodisneyresort.jp/en/ticket/index.html (tickets on sale).
+          </p>
+        </section>
+
+        {/* Where to buy — added 11 Nov 2026 (R08). First row is the recommendation. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Where to buy</span>
+          <h2 className={styles.sectionTitle}>Where Can I Buy Official Tickets Outside Japan (Authorised Resellers)?</h2>
+          <p className={styles.bodyText}>
+            On the official website or app, or from an authorised online travel agency such as Klook: Tokyo
+            Disney Resort lists online travel agencies outside Japan as a place to buy park tickets,
+            and its warning — tickets may be invalidated with no refund — is about unofficial vendors, online
+            resale shops, auctions and ticket brokers. It is worth it only if the official site will not take
+            your card or your date shows sold out there, because the official website or app gives the longest
+            validity (one year from purchase) and free online date changes, while a Klook ticket is valid until
+            one month after the admission date, with changes handled by Klook.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Where to buy", "Language", "Payment", "Date change", "Cancellation", "Valid until"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sellerRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.language}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.payment}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.change}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cancel}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · Source:
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/ (validity),
+            https://www.tokyodisneyresort.jp/en/ticket/change/howto.html (changes and refunds),
+            https://www.tokyodisneyresort.jp/ticket_info/ticket_resale.html (unauthorised resale) and the
+            resort&apos;s FAQ on park tickets (no gate sales, Disney Hotel exception, read {LAST_CHECKED_RULES}).
+            A reseller&apos;s own cancellation terms are shown on its product page.
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
+              Official site rejected your card? Check Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* R03 (4 Dec 2026): Next step after the where-to-buy answer — Maihama hotels 6.5%,
+            airport bus 5%, Klook eSIM 20% (moved down from above the price table). */}
         {/* Same-day bookings next to the answer (R04): Maihama/Urayasu hotels 6.5%, limousine bus 5%,
             Klook eSIM 20% — the existing tokyoDisneyTripPrep constant, moved up from lower on the page. */}
         <KlookTripPrep
@@ -593,57 +951,6 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="tokyo-disney" />
-
-        <EsimCtaTop />
-
-        {/* Q1 — price */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Price</span>
-          <h2 className={styles.sectionTitle}>How Much Are Tokyo Disneyland Tickets in 2026?</h2>
-          <p className={styles.bodyText}>
-            {PRICE_MIN} to {PRICE_MAX} for an adult 1-Day Passport, depending on the date. Tokyo Disney Resort
-            prices park tickets by visit date and shows each day&apos;s adult price on its official calendar;
-            on {PRICE_CHECKED} the calendar for {CALENDAR_SPAN} ran from {PRICE_MIN} (6–8 January 2027) to{" "}
-            {PRICE_MAX} (several weekend dates in November and December, and 25–26 December), with Tokyo
-            Disneyland and Tokyo DisneySea priced the same. Most weekdays in that span were ¥9,900 or ¥10,900.
-            For the other tickets and age bands the resort publishes the lowest price, so those are
-            &ldquo;from&rdquo; figures.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Ticket (one park)", "Adult (18+)", "Junior (12–17)", "Child (4–11)"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.junior}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · Source: https://www.tokyodisneyresort.jp/en/ticket/index.html
-            (published minimums and the daily adult price calendar).{" "}
-            The adult 1-Day Passport range is the lowest and highest price shown on the calendar for{" "}
-            {CALENDAR_SPAN}; later dates can differ, so check your own date before you buy. Prices are in
-            yen and set by the resort; the multi-day row reflects the FAQ on ticket types, read on {CHECKED}.
-            Tokyo&apos;s other dated tickets, with a check date each, are in our{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Japan attraction ticket prices table
-            </Link>.
-          </p>
-        </section>
 
         {/* Q2 — which ticket */}
         <section className={styles.comparisonSection}>
@@ -724,101 +1031,19 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
-        {/* Where to buy — added 11 Nov 2026 (R08). First row is the recommendation. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Where to buy</span>
-          <h2 className={styles.sectionTitle}>Is It Worth Buying From an Authorised Tokyo Disneyland Reseller?</h2>
-          <p className={styles.bodyText}>
-            Only if the official site will not take your card or your date shows sold out there. The official
-            Tokyo Disney Resort website or app gives the longest validity (one year from purchase) and free
-            online date changes; an authorized overseas seller such as Klook sells the same dated passports
-            with an English checkout and foreign cards, valid until one month after the admission date, with
-            changes handled by the seller.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Where to buy", "Language", "Payment", "Date change", "Cancellation", "Valid until"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {sellerRows.map((row) => (
-                    <tr key={row.where}>
-                      <td className={styles.tdProvider}>{row.where}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.language}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.payment}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.change}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.cancel}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · Source:
-            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/ (validity),
-            https://www.tokyodisneyresort.jp/en/ticket/change/howto.html (changes and refunds) and the
-            resort&apos;s FAQ on park tickets (no gate sales, Disney Hotel exception, read {LAST_CHECKED_RULES}).
-            A reseller&apos;s own cancellation terms are shown on its product page.
-          </p>
-          <div className={styles.pickCtaRow}>
-            <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
-              Official site rejected your card? Check Klook →
-            </KlookLink>
-          </div>
-        </section>
-
-        {/* Validity and date changes — added 18 Nov 2026 (R04). First row is the answer. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Date changes</span>
-          <h2 className={styles.sectionTitle}>Are the Dates on Tokyo Disneyland Tickets Flexible?</h2>
-          <p className={styles.bodyText}>
-            Yes, within limits: a ticket bought on the official website or app can be moved to another date
-            online with no fee, any time within its validity of one year from purchase. The park and ticket
-            type stay fixed, the new date&apos;s price applies, and nothing is refunded for a change of plans.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Question", "Tokyo Disney Resort's rule"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {changeRows.map((row) => (
-                    <tr key={row.q}>
-                      <td className={styles.tdProvider}>{row.q}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · Source:
-            https://www.tokyodisneyresort.jp/en/ticket/change/howto.html and
-            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/.
-          </p>
-        </section>
-
         {/* Q4 — the booking window, sell-outs and refunds, then the CTA stack.
             This is the part an AI answer does not finish: the 14:00 moment, what a
             sold-out date actually means, and what can and cannot be undone. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Booking window</span>
-          <h2 className={styles.sectionTitle}>Do You Need to Book Tokyo Disney Tickets in Advance?</h2>
+          <h2 className={styles.sectionTitle}>Do Tokyo Disney Tickets Sell Out?</h2>
           <p className={styles.bodyText}>
-            Yes, and the resort removes the alternative: park tickets are not sold at Tokyo Disneyland or
+            Yes. Each ticket type has a daily sales limit, sales for a date can stop without notice once it is
+            reached, and the official calendar then marks the date &ldquo;X: Tickets unavailable&rdquo; — sold-out
+            tickets may go back on sale without notice, but there are no gate sales to fall back on.
+          </p>
+          <p className={styles.bodyText}>
+            So book in advance: park tickets are not sold at Tokyo Disneyland or
             Tokyo DisneySea at all. Your date goes on sale <strong>two months ahead, daily from 14:00 Japan
             time</strong> — 05:00 in London, midnight in New York, 21:00 the previous day in Los Angeles — and
             each day&apos;s allocation is capped, with sales able to stop without notice once it is gone. On a
@@ -846,6 +1071,11 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · Source:
+            https://www.tokyodisneyresort.jp/en/ticket/index.html (sales schedule, daily sales limit, resale of
+            sold-out tickets) and https://www.tokyodisneyresort.jp/en/ticket/index/202612/ (calendar legend).
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Because allocations are per seller as well as per day, a date that has gone on one route is worth
             checking on the other — and a reseller is also the answer when the official checkout refuses a

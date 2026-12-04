@@ -2278,7 +2278,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Disneyland Tickets 2026: Prices, Rules &amp; DisneySea</p>
+                <p className={styles.relatedTitle}>Tokyo Disneyland Tickets 2026-27: Price by Date &amp; How to Buy</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

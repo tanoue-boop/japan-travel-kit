@@ -196,7 +196,7 @@ const ROUTE = "/guides/attractions/tokyo-disney-hotels";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const relatedGuides = [
-  { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026: Prices, Dates & How to Buy" },
+  { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy" },
   { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "Tokyo Itinerary with Kids: 5 Days, Day by Day (2026)" },
   { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },
   { href: "/guides/transport/tokyo-airport-limousine-bus", title: "Airport Limousine Bus Tokyo 2026: Fares, Times & Booking" },
@@ -539,8 +539,11 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
             Springs Hotel add DisneySea 5 to 15 minutes early. It works every day of the stay, including
             check-out day, but not on check-in day. Each guest aged 4 or over, including a child sharing a
             bed, gets a pass, and a park ticket is still needed. The resort notes that it does not guarantee 15
-            minutes in the park, because attractions start when the park opens to everyone. For a family day
-            plan, see our{" "}
+            minutes in the park, because attractions start when the park opens to everyone. The Tokyo
+            Disneyland ticket price for each December and January date, and how far the date can be changed,
+            are in our{" "}
+            <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disneyland tickets</Link> guide. For a
+            family day plan, see our{" "}
             <Link href="/guides/attractions/tokyo-itinerary-with-kids">Tokyo itinerary with kids</Link>. Read{" "}
             {OWN}.
           </p>

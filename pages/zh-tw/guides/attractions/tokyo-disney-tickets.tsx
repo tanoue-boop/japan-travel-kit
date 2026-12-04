@@ -48,9 +48,18 @@ const ROUTE = "/zh-tw/guides/attractions/tokyo-disney-tickets";
  * answer/680ba05101fdf7431bafb6b8 (ID 00497: Premier Access is bought in the app after entering
  * the park, limited numbers, may sell out). The 10-per-order limit is the page's 28 Oct reading.
  */
-const TITLE = "東京迪士尼門票 2026：價格、兒童票、星光票怎麼買";
+/*
+ * 4 Dec 2026 (R03): mirrors the English page's 4 Dec rewrite. Title/H1/description lead with
+ * 東京迪士尼門票 2026-27 and the Dec 2026 / Jan 2027 adult prices; five question H2s (price by date
+ * with the date-band table, flexible dates, validity, dated vs open, where to buy outside Japan) now
+ * sit right after the quick answer; the hotel block moved below the where-to-buy section; the FAQ is
+ * the English page's five questions. Figures are the English page's dateBandRows (official calendar
+ * popups for /en/ticket/index/202612/ and /202701/, "As of 10:35 a.m., December 4, 2026", both parks
+ * identical; calendar to 6 Mar 2027, dates from 4 Feb 2027 opening day by day). No figure added.
+ */
+const TITLE = "東京迪士尼門票 2026-27：12月／1月每日票價、改期與購買管道";
 const DESC =
-  "東京迪士尼門票 2026：成人 ¥8,900–¥12,400、兒童 ¥5,300 起，沒有敬老票。星光票即 After 3／5 護照，DPA 入園後另購。";
+  "東京迪士尼門票價格：2026年12月成人 ¥10,900–¥12,400、2027年1月 ¥8,900–¥11,900，海洋同價；改期、有效期限與授權購買管道。";
 const LAST_CHECKED_R12 = "2026-11-27";
 // 11 Nov 2026 (R08): mirrors the English page's where-to-buy, validity, Premier Access and Happy Entry
 // additions — same official FAQ sources and check dates; no figure added beyond the English page.
@@ -64,13 +73,64 @@ const LAST_CHECKED_R12 = "2026-11-27";
  * sell-outs (/en/ticket/index.html, legend "X: Tickets unavailable") and unofficial resale
  * (/ticket_info/ticket_resale.html) as on the English page; no figure added beyond it.
  */
-const LAST_CHECKED_PRICES = "2026-11-27";
-const LAST_CHECKED_CHANGES = "2026-11-27";
+const LAST_CHECKED_PRICES = "2026-12-04";
+const LAST_CHECKED_CHANGES = "2026-12-04";
 const LAST_CHECKED_RULES = "2026-11-11";
-const CALENDAR_SPAN = "2026年11月27日至2027年3月6日";
+const CALENDAR_SPAN = "2026年12月4日至2027年3月6日";
 
 const LOCALE = "zh-tw" as const;
 const CHECKED = dateLabel("2026-10-28", LOCALE);
+const PRICE_CHECKED = dateLabel(LAST_CHECKED_PRICES, LOCALE);
+
+/**
+ * Date band × ticket, adult / junior (12–17) / child (4–11), both parks the same. First row is the
+ * answer. Same figures as the English page's dateBandRows (official calendar popups, 4 Dec 2026).
+ */
+const dateBandRows = [
+  { dates: "結論：2026 年 12 月 4 日至 2027 年 1 月 31 日的任何日期", oneDay: "¥8,900–¥12,400／¥7,400–¥10,200／¥5,300–¥5,900", after3: "¥7,900–¥9,900／¥6,600–¥8,200／¥4,400–¥4,700", after5: "¥5,400–¥7,600／¥4,600–¥6,600／¥3,600–¥4,100" },
+  { dates: "12 月平日（12 月 4–23 日）", oneDay: "¥10,900／¥9,000／¥5,600", after3: "—", after5: "¥6,600／¥5,700／¥3,800" },
+  { dates: "12 月週六（12 月 5、12、19 日）", oneDay: "¥12,400／¥10,200／¥5,900", after3: "¥9,900／¥8,200／¥4,700", after5: "—" },
+  { dates: "12 月週日（12 月 6、13、20 日）", oneDay: "¥11,900／¥9,800／¥5,900", after3: "¥9,500／¥7,900／¥4,700", after5: "—" },
+  { dates: "12 月 24 日（四）", oneDay: "¥11,900／¥9,800／¥5,900", after3: "—", after5: "¥7,300／¥6,300／¥4,100" },
+  { dates: "12 月 25 日（五）", oneDay: "¥12,400／¥10,200／¥5,900", after3: "—", after5: "¥7,600／¥6,600／¥4,100" },
+  { dates: "12 月 26 日（六）／27 日（日）", oneDay: "成人 ¥12,400／¥11,900（青少年 ¥10,200／¥9,800，兒童 ¥5,900）", after3: "成人 ¥9,900／¥9,500", after5: "—" },
+  { dates: "12 月 28–31 日", oneDay: "¥11,900／¥9,800／¥5,900", after3: "—", after5: "¥7,300／¥6,300／¥4,100" },
+  { dates: "2027 年 1 月 1–3 日（新年）", oneDay: "¥11,900／¥9,800／¥5,900", after3: "¥9,500／¥7,900／¥4,700", after5: "—" },
+  { dates: "1 月 4–5 日", oneDay: "¥9,900／¥8,200／¥5,600", after3: "—", after5: "¥6,000／¥5,200／¥3,800" },
+  { dates: "1 月 6–8 日（這一季最便宜）", oneDay: "¥8,900／¥7,400／¥5,300", after3: "—", after5: "¥5,400／¥4,600／¥3,600" },
+  { dates: "1 月週末（1 月 9–10、16–17、23–24、30–31 日）", oneDay: "¥10,900／¥9,000／¥5,600", after3: "¥8,700／¥7,200／¥4,400", after5: "—" },
+  { dates: "1 月 11 日（成人之日，國定假日）", oneDay: "¥9,900／¥8,200／¥5,600", after3: "¥7,900／¥6,600／¥4,400", after5: "—" },
+  { dates: "1 月平日（1 月 12–29 日）", oneDay: "¥9,900／¥8,200／¥5,600", after3: "—", after5: "¥6,000／¥5,200／¥3,800" },
+  { dates: "2027 年 2 月 1 日至 3 月 6 日（2 月 4 日起逐日開賣）", oneDay: "成人平日 ¥9,900、週末 ¥10,900", after3: "該日開賣後顯示", after5: "該日開賣後顯示" },
+];
+
+/** Date changes — first row is the answer. Same rules as the English page's changeRows. */
+const changeRows = [
+  {
+    q: "可以改日期嗎？",
+    a: "在官網或官方 App 購買的票可以：線上辦理、不收手續費，在有效期間內都能改——即使原本的日期已經過了也行。退款則不行。",
+  },
+  {
+    q: "有效期限多久？",
+    a: "官網或官方 App：到購買日（不是入園日）一年後的同一天。旅行社、便利商店或日本境外的線上旅行平台：到入園日一個月後的同一天。",
+  },
+  {
+    q: "可以改什麼",
+    a: "入園日期與年齡區分（例如從兒童改為青少年），一次改一項。",
+  },
+  {
+    q: "不能改什麼",
+    a: "園區（東京迪士尼樂園與東京迪士尼海洋之間互換）、票種與有效期限。已售罄的日期也不能選。",
+  },
+  {
+    q: "價差怎麼處理",
+    a: "改過去的新票全額付款、原本的票全額退款，所以改到較便宜或較貴的日期，差額都會自動結清。",
+  },
+  {
+    q: "取消與退款",
+    a: "因個人因素一律不受理。在其他通路購買的票，要透過原本的售票單位變更，不能用度假區的線上改期功能。",
+  },
+];
 const DISNEY_TICKET_URL = klookFor(zhTokyoDisney.url, LOCALE);
 const GYG_SLUG = "zh-tw-tokyo-disney-tickets";
 
@@ -79,11 +139,10 @@ const GYG_SLUG = "zh-tw-tokyo-disney-tickets";
  * official calendar; every other figure is the resort's published minimum ("起").
  */
 const SALE_RULE = "兩個月前，每天日本時間 14:00";
-const PER_DATE = "依日期顯示";
 const priceRows = [
   { ticket: "一日護照（全天）——最一般的票", entry: "開園時起", adult: "¥8,900–¥12,400", junior: priceLabel("From ¥7,400", LOCALE), child: priceLabel("From ¥5,300", LOCALE), sale: SALE_RULE },
-  { ticket: "一日護照，2026 年 12 月的日期", entry: "開園時起", adult: "¥10,900–¥12,400", junior: PER_DATE, child: PER_DATE, sale: "現正販售" },
-  { ticket: "一日護照，2027 年 1 月的日期", entry: "開園時起", adult: "¥8,900–¥11,900", junior: PER_DATE, child: PER_DATE, sale: "逐日開賣——每個日期在兩個月前的日本時間 14:00 開賣" },
+  { ticket: "一日護照，2026 年 12 月的日期", entry: "開園時起", adult: "¥10,900–¥12,400", junior: "¥9,000–¥10,200", child: "¥5,600–¥5,900", sale: "現正販售" },
+  { ticket: "一日護照，2027 年 1 月的日期", entry: "開園時起", adult: "¥8,900–¥11,900", junior: "¥7,400–¥9,800", child: "¥5,300–¥5,900", sale: "現正販售" },
   { ticket: "After 3 護照（假日的傍晚票）", entry: "週末與國定假日 15:00 起", adult: priceLabel("From ¥7,900", LOCALE), junior: priceLabel("From ¥6,600", LOCALE), child: priceLabel("From ¥4,400", LOCALE), sale: SALE_RULE },
   { ticket: "After 5 護照（平日夜間票）", entry: "平日（國定假日除外）17:00 起", adult: priceLabel("From ¥5,400", LOCALE), junior: priceLabel("From ¥4,600", LOCALE), child: priceLabel("From ¥3,600", LOCALE), sale: SALE_RULE },
   { ticket: "身心障礙者一日護照", entry: "開園時起", adult: priceLabel("From ¥7,100", LOCALE), junior: priceLabel("From ¥5,900", LOCALE), child: priceLabel("From ¥4,200", LOCALE), sale: SALE_RULE },
@@ -215,7 +274,7 @@ const sellerRows = [
     where: "授權的海外線上旅行平台（如 Klook）",
     best: "海外信用卡無法在官網付款的旅客",
     validity: "入園日一個月後的同一天",
-    note: "接受海外信用卡、介面容易操作。官網顯示售罄時值得再查一次。注意有效期間較短。",
+    note: "接受海外信用卡、介面容易操作。改日期要透過 Klook 辦理（度假區的線上改期只適用官網購買的票），取消規定依商品條款。官網顯示售罄時值得再查一次。注意有效期間較短。",
   },
   {
     where: "日本國內旅行社與便利商店",
@@ -359,27 +418,27 @@ const steps = [
   },
 ];
 
-/* R12 (27 Nov 2026): the five zh-TW landing questions. Figures as in the tables above. */
+/* R03 (4 Dec 2026): the English page's five questions, same order and facts. */
 const faqItems: FaqItem[] = [
   {
-    q: "東京迪士尼門票多少錢？",
-    a: `成人一日護照依入園日期為 ¥8,900 至 ¥12,400（官方日曆上 ${CALENDAR_SPAN}的範圍），青少年（12–17 歲）¥7,400 起、兒童（4–11 歲）¥5,300 起，3 歲以下免費。東京迪士尼樂園與東京迪士尼海洋同價；2026 年 12 月的成人票價為 ¥10,900 至 ¥12,400，2027 年 1 月為 ¥8,900 至 ¥11,900。最後確認：${LAST_CHECKED_R12}。`,
+    q: "東京迪士尼門票 2026 年 12 月和 2027 年 1 月多少錢？",
+    a: `在東京迪士尼度假區的官方日曆上，成人一日護照 2026 年 12 月為 ¥10,900 至 ¥12,400，2027 年 1 月為 ¥8,900 至 ¥11,900，東京迪士尼海洋同價。¥12,400 落在 12 月的週六與 12 月 25–26 日，¥8,900 落在 1 月 6–8 日。這兩個月青少年（12–17 歲）為 ¥7,400 至 ¥10,200，兒童（4–11 歲）¥5,300 至 ¥5,900，3 歲以下免費。最後確認：${LAST_CHECKED_PRICES}。`,
   },
   {
-    q: "東京迪士尼有兒童票和敬老票嗎？",
-    a: `有兒童票，沒有敬老票。兒童票適用 4–11 歲（一日護照 ¥5,300 起），12–17 歲買青少年票（¥7,400 起），3 歲以下免費、不需門票；官方的年齡區分是 18 歲以上一律為成人，長者也買成人票。最後確認：${LAST_CHECKED_R12}。`,
+    q: "東京迪士尼門票的日期可以彈性更改嗎？",
+    a: `只能部分更改。每張東京迪士尼樂園或東京迪士尼海洋的門票都指定一座園區與一個日期，票價就是那天的價格。在官網或官方 App 購買的票，可以在有效期間內線上改到其他日期、不收手續費，但園區與票種不能變更、已售罄的日期不能選，個人因素也不退款。在 Klook 或其他通路購買的票，要透過該通路變更。最後確認：${LAST_CHECKED_CHANGES}。`,
   },
   {
-    q: "一次買六張東京迪士尼門票，在哪裡買最方便？",
-    a: `信用卡能在官網付款的話，在東京迪士尼度假區官網或官方 App 一筆訂單就能買完——每筆訂單最多十張，每張要選對年齡區分。官網拒絕海外信用卡時，可以在 Klook 這類授權售票平台買同樣的指定日期一日護照，但有效期只到入園日一個月後。4 位成人加 2 位兒童，以官方最低價計算為 ¥46,200 起。最後確認：${LAST_CHECKED_R12}。`,
+    q: "東京迪士尼門票的有效期限多久？",
+    a: `在官網或官方 App 購買的門票，有效期到購買日一年後的同一天——不是入園日一年後。在日本國內的旅行社或便利商店，或在 Klook 這類日本境外的線上旅行平台購買的門票，有效期到入園日一個月後的同一天。期間限定的優惠門票有效期較短，名片尺寸的實體票以票面印的期限為準；過期的門票失效。最後確認：${LAST_CHECKED_CHANGES}。`,
   },
   {
-    q: "買東京迪士尼門票時可以順便買 DPA 嗎？",
-    a: `不行。迪士尼尊享卡（Disney Premier Access，DPA）不是和園區門票一起販售的，要在入園之後，於東京迪士尼度假區官方 App 上選擇設施或表演與時段購買；數量有限，可能賣完。不買 DPA 也能排隊體驗所有設施。最後確認：${LAST_CHECKED_R12}。`,
+    q: "指定日期護照還是不指定日期的票——該選哪一種？",
+    a: `選指定日期的票。指定日期的一日護照、After 3 或 After 5 護照在結帳時就固定園區與日期，入園因此有保障。不指定日期的票（未指定日期與園區的園區門票，例如贊助企業護照或股東護照）入園前仍要在官方 App 或官網預約日期與園區，從兩個月前的日本時間 14:00 開放（贊助企業護照為三個月前），而且預約可能達到每日上限。最後確認：${LAST_CHECKED_CHANGES}。`,
   },
   {
-    q: "東京迪士尼星光票怎麼買？",
-    a: `官方目前販售的票種裡沒有「星光護照（Starlight Passport）」；傍晚入園的票是 After 3 護照（週末與國定假日 15:00 起，成人 ¥7,900 起）與 After 5 護照（平日 17:00 起，成人 ¥5,400 起）。兩種都是指定日期的票，和一日護照一樣在官網或官方 App 購買，入園日兩個月前的日本時間 14:00 開賣。最後確認：${LAST_CHECKED_R12}。`,
+    q: "在日本境外要去哪裡買東京迪士尼的官方門票？",
+    a: `在官網或官方 App，或在 Klook 這類授權的線上旅行平台購買。東京迪士尼度假區的 FAQ 把日本境外的線上旅行平台列為園區門票的購買管道之一，它警告的是來自非官方賣家、網路轉售商店、拍賣與黃牛的門票——這類票可能失效，且不退款。Klook 販售指定日期的一日護照，接受海外信用卡；代價是有效期只到入園日一個月後，改日期要透過 Klook，而不是度假區的線上改期功能。最後確認：${LAST_CHECKED_CHANGES}。`,
   },
 ];
 
@@ -467,12 +526,9 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新於 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            東京迪士尼門票 2026： <br />價格、兒童票、星光票怎麼買
+            東京迪士尼門票 2026-27： <br />12月／1月每日票價、改期與購買管道
           </h1>
-          <p className={styles.heroSubtitle}>
-            指定日期入園、浮動票價、現場不售票、恕不退款。本頁整理一日護照與傍晚票的票價、兒童票的年齡區分、一次買多張的方法、DPA，
-            以及該選哪一座園區。
-          </p>
+          <p className={styles.heroSubtitle}>2026 年 12 月與 2027 年 1 月每個日期的東京迪士尼門票價格、日期能不能改、門票有效多久，以及在日本境外向官方授權通路購票的方法。</p>
           <div className={styles.heroBadges}>
             {[`更新於 ${updatedLabel}`, "官方票價與規定", "兩個月前開賣", "海外信用卡可透過 Klook 購票"].map((t) => (
               <span key={t} className={styles.heroBadge}>
@@ -488,18 +544,9 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
 
         {/* Lead paragraph */}
         <section className={styles.bodySection}>
+          <p className={styles.bodyText}><strong>東京迪士尼門票</strong>的成人一日護照，在東京迪士尼度假區官方日曆上 <strong>2026 年 12 月為 ¥10,900 至 ¥12,400</strong>、<strong>2027 年 1 月為 ¥8,900 至 ¥11,900</strong>（{PRICE_CHECKED}確認），東京迪士尼海洋同價，12–17 歲為 ¥7,400 至 ¥10,200、4–11 歲為 ¥5,300 至 ¥5,900，3 歲以下免費。日期<strong>不是開放式的</strong>：每張票都固定一座園區與一個日期，只有在官網或官方 App 購買的票能改到其他日期——線上辦理、免手續費、在一年的有效期間內——園區與票種一律不能變更，個人因素也不退款。每個日期在<strong>兩個月前、每天日本時間 14:00</strong>（台北時間 13:00）開賣，兩座園區門口都不賣票。</p>
           <p className={styles.bodyText}>
-            2026 年<strong>東京迪士尼門票</strong>的成人一日護照依日期為 <strong>¥8,900 至 ¥12,400</strong>，青少年（12–17 歲）
-            <strong>¥7,400</strong> 起，兒童（4–11 歲）<strong>¥5,300</strong> 起，3 歲以下免費，沒有敬老票。
-            俗稱的星光票現在是傍晚入園的 <strong>After 3 護照</strong>（週末與國定假日 15:00 起，成人 ¥7,900 起）與平日夜間的
-            <strong>After 5 護照</strong>（平日 17:00 起，成人 ¥5,400 起）。
-            所有門票都在入園日<strong>兩個月前、每天日本時間 14:00</strong>開賣，DPA（迪士尼尊享卡）則要入園後在官方 App 另外購買。
-          </p>
-          <p className={styles.bodyText}>
-            兩座園區門口都不賣票，所以要在東京迪士尼度假區官網或官方 App 購買——如果信用卡無法在官網付款，可透過 Klook 等授權售票平台購買。
-            一張票只含一個日期、一座園區：東京迪士尼樂園適合第一次去與帶小小孩的旅客，東京迪士尼海洋適合成人，並正值 25 週年（2026 年 4 月～2027 年 3 月）。
-            賣完的日期無法入園，不能退款，有效期間內可以不限次數改日期。票價、年齡區分與票種查閱自度假區門票頁（2026 年 11 月 27 日）；有效期限與園內規定查閱自官方
-            FAQ。還在安排東京其他行程？可以比較我們的{" "}
+            要在東京迪士尼度假區官網或官方 App 購買——如果信用卡無法在官網付款，可透過 Klook 等授權售票平台購買。俗稱的星光票現在是傍晚入園的 After 3 護照（週末與國定假日 15:00 起）與 After 5 護照（平日 17:00 起），DPA（迪士尼尊享卡）則要入園後在官方 App 另外購買。一張票只含一個日期、一座園區：東京迪士尼樂園適合第一次去與帶小小孩的旅客，東京迪士尼海洋適合成人，並正值 25 週年（2026 年 4 月～2027 年 3 月）。賣完的日期無法入園。票價與改期規定查閱自度假區官網（{PRICE_CHECKED}）；園內規定查閱自官方 FAQ（2026 年 11 月 11 日）。還在安排東京其他行程？可以比較我們的{" "}
             <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
               東京 teamLab 門票比較
             </Link>
@@ -523,12 +570,12 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>一日護照</p>
-                <p className={styles.verdictStatValue}>成人 ¥8,900–¥12,400</p>
+                <p className={styles.verdictStatLabel}>一日護照，2026 年 12 月／2027 年 1 月</p>
+                <p className={styles.verdictStatValue}>成人 ¥10,900–¥12,400／¥8,900–¥11,900</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>定價</p>
-                <p className={styles.verdictStatValue}>依入園日期浮動</p>
+                <p className={styles.verdictStatLabel}>改日期</p>
+                <p className={styles.verdictStatValue}>官網購買的票：線上、免費</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>開賣</p>
@@ -557,36 +604,48 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </div>
         </div>
 
-        {/* R12 (27 Nov 2026): same-day bookings next to the answer, as on the English page (R04) —
-            Maihama/Urayasu hotels 6.5%, airport limousine bus 5%, Klook eSIM 20%. Moved up from lower
-            on the page. GA4 placement zh-tw-disney-sameday-answer. */}
-        <div data-placement="zh-tw-disney-sameday-answer">
-          <KlookTripPrep
-            label="同一天要預訂的"
-            heading="訂好迪士尼門票後，建議一併預訂的項目"
-            intro="入園日期一確定，舞濱或浦安的飯店、直達度假區的機場利木津巴士，以及綁定門票 QR Code 的官方 App 要用的網路，最好同一天一起訂好。度假區從東京站搭 JR 京葉線約 15 到 20 分鐘，住在舞濱或鄰近一站，就能省下開園前與夜間遊行後的通勤。"
-            items={tripPrepItems}
-            headingLevel={3}
-          />
-        </div>
-        <p className={styles.bodyText}>
-          正在挑飯店的話，
-          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
-            東京迪士尼飯店指南（英文）
-          </Link>
-          比較了迪士尼飯店、官方飯店和合作飯店前往園區的方式、「歡樂入園」，以及開放訂房的時間（迪士尼飯店為 4 個月前）。
-        </p>
-
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="tokyo-disney" />
-
         <EsimCtaTop />
 
-        {/* Q1 — price */}
+        {/* Q1 — price. R03 (4 Dec 2026): date-band table first, then the Klook button, then the minimums. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>
-          <h2 className={styles.sectionTitle}>東京迪士尼門票多少錢？</h2>
-          <p className={styles.bodyText}>成人一日護照依日期為 ¥8,900 至 ¥12,400。東京迪士尼度假區依入園日期為園區門票定價，並在官方日曆上公布每天的成人票價；2026 年 11 月 27 日查閱時，{CALENDAR_SPAN}的日曆從 ¥8,900（2027 年 1 月 6–8 日）到 ¥12,400（11 月與 12 月的幾個週末日期，以及 12 月 25–26 日），東京迪士尼樂園與東京迪士尼海洋同價。這段期間大部分平日為 ¥9,900 或 ¥10,900。其他票種與年齡區分，度假區公布的是最低價，所以標示為「起」。</p>
+          <h2 className={styles.sectionTitle}>東京迪士尼門票 2026 年 12 月和 2027 年 1 月多少錢？</h2>
+          <p className={styles.bodyText}>成人一日護照依日期而定，2026 年 12 月為 ¥10,900 至 ¥12,400，2027 年 1 月為 ¥8,900 至 ¥11,900，東京迪士尼海洋同價。傍晚票比較便宜：同樣這兩個月，成人的 After 3 護照（週末與國定假日 15:00 起）為 ¥7,900 至 ¥9,900，After 5 護照（平日 17:00 起）為 ¥5,400 至 ¥7,600。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["日期（兩座園區相同）", "一日護照（成人／青少年／兒童）", "After 3 護照，15:00 起", "After 5 護照，17:00 起"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dateBandRows.map((row) => (
+                    <tr key={row.dates}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.oneDay}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after3}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after5}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最後確認：{LAST_CHECKED_PRICES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 及 https://www.tokyodisneyresort.jp/en/ticket/index/202701/（各日期、各票種的價格，2026 年 12 月 4 日上午 10:35 的狀態）。青少年為 12–17 歲、兒童為 4–11 歲；「—」表示該票種在那些日期不販售（After 3 只在週末與國定假日、After 5 只在平日）。票價由度假區訂定，可能變動，購買前請確認你自己的日期。
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              向授權售票通路購買：在 Klook 查看東京迪士尼門票 →
+            </KlookLink>
+          </div>
+          <h3 className={styles.bodyText} style={{ fontWeight: 700, marginTop: "1.5rem" }}>
+            其他票種從多少錢起？
+          </h3>
+          <p className={styles.bodyText}>每個票種與年齡區分，度假區也公布全年的最低價，所以下表除了一日護照的區間之外，都是「起」的價格。</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -613,8 +672,8 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>最後確認：{LAST_CHECKED_PRICES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/index.html（公布的最低價與開賣時間）、https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 及 https://www.tokyodisneyresort.jp/en/ticket/index/202701/（每日成人票價日曆，2026 年 11 月 27 日上午 11:20 的狀態）。{" "}
-            成人一日護照的區間是日曆上 {CALENDAR_SPAN}的最低價與最高價：2026 年 12 月，¥12,400 落在 12 月 5、12、19、25、26 日，¥11,900 落在 12 月 24 日；2027 年 1 月，¥8,900 落在 1 月 6–8 日，¥11,900 落在 1 月 1–3 日。日曆只顯示成人票價；青少年與兒童票價要選好日期才會顯示。之後的日期可能不同，購買前請確認你自己的日期。票價以日圓計、由度假區訂定；多日護照一列依據票種相關的 FAQ，查閱於 {CHECKED}。
+            <strong>最後確認：{LAST_CHECKED_PRICES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/index.html（公布的最低價與開賣時間）、https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 及 https://www.tokyodisneyresort.jp/en/ticket/index/202701/（每日價格日曆，2026 年 12 月 4 日上午 10:35 的狀態）。{" "}
+            成人一日護照的區間是日曆上 {CALENDAR_SPAN}的最低價與最高價。之後的日期可能不同，購買前請確認你自己的日期。票價以日圓計、由度假區訂定；多日護照一列依據票種相關的 FAQ，查閱於 {CHECKED}。
             東京其他指定日期的門票（每項都附查閱日期）請見我們的{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
               日本景點門票價格總表（英文）
@@ -622,6 +681,161 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             。
           </p>
         </section>
+
+        {/* Date changes — added 4 Dec 2026 (R03), mirrors the English changeRows. First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>改日期</span>
+          <h2 className={styles.sectionTitle}>東京迪士尼門票的日期可以彈性更改嗎？</h2>
+          <p className={styles.bodyText}>只能部分更改：每張票都指定一座園區與一個日期，只有在官網或官方 App 購買的票能改到其他日期——線上辦理、免手續費，在購買後一年的有效期間內隨時可改。園區與票種固定不變、以新日期的價格結算、已售罄的日期不能選，個人因素也不退款；Klook 的票要透過 Klook 變更。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["問題", "東京迪士尼度假區的規定"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {changeRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最後確認：{LAST_CHECKED_CHANGES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/change/howto.html、https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/。
+          </p>
+        </section>
+
+        {/* Validity — added 27 Nov 2026 (R03). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>有效期限</span>
+          <h2 className={styles.sectionTitle}>東京迪士尼門票的有效期限多久？</h2>
+          <p className={styles.bodyText}>在官網或官方 App 購買的門票，有效期到購買日（不是入園日）一年後的同一天；在日本國內旅行社、便利商店，或 Klook 這類日本境外線上旅行平台購買的門票，有效期到入園日一個月後的同一天。期間限定的優惠門票有效期較短，名片尺寸的實體票以票面期限為準——有效期間內錯過的日期仍可變更，過了有效期，票就失效。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["購買管道", "有效期至"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {validityRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.until}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最後確認：{LAST_CHECKED_CHANGES}</strong> · 出處：https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/。隔年或隔月沒有同一天時，有效期到前一天為止。
+          </p>
+        </section>
+
+        {/* Dated vs open-dated — added 27 Nov 2026 (R03). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>指定日期或不指定</span>
+          <h2 className={styles.sectionTitle}>指定日期護照還是不指定日期的票——該選哪一種？</h2>
+          <p className={styles.bodyText}>選指定日期的票。指定日期的一日護照、After 3 或 After 5 護照在結帳時就固定園區與日期，入園因此有保障；不指定日期的票——未指定日期與園區，例如贊助企業護照或股東護照——入園前仍要在官方 App 預約日期與園區，從兩個月前的日本時間 14:00 開放（贊助企業護照為三個月前），而預約可能達到每日上限。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "指定日期票", "不指定日期的票（未指定日期與園區）"].map((h) => (
+                      <th key={h || "blank"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {openRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dated}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最後確認：{LAST_CHECKED_CHANGES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/change/admission.html（園區入園預約）、https://www.tokyodisneyresort.jp/en/ticket/index.html（販售中的門票）。
+          </p>
+        </section>
+
+        {/* Where to buy — added 11 Nov 2026 (R08). First row is the recommendation. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>購買管道</span>
+          <h2 className={styles.sectionTitle}>在日本境外要去哪裡買官方門票（授權售票通路）？</h2>
+          <p className={styles.bodyText}>在官網或官方 App，或在 Klook 這類授權的線上旅行平台購買：東京迪士尼度假區把日本境外的線上旅行平台列為園區門票的購買管道之一，它警告的是來自非官方賣家、網路轉售商店、拍賣與黃牛的門票——這類票可能失效，且不退款。官網的有效期最長（購買後一年）、可免費線上改期；Klook 接受海外信用卡，但有效期只到入園日一個月後，改日期要透過 Klook 辦理，所以適合官網不收你的信用卡、或官網顯示售罄的時候。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["購買管道", "適合誰", "有效期至", "備註"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sellerRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最後確認：{LAST_CHECKED_CHANGES}</strong> · 出處：https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/（有效期限）、https://www.tokyodisneyresort.jp/en/ticket/change/howto.html（改期與退款）、https://www.tokyodisneyresort.jp/ticket_info/ticket_resale.html（非官方轉售），以及度假區關於園區門票的 FAQ（現場不賣票、當天購買、迪士尼飯店例外，查閱於 {LAST_CHECKED_RULES}）。售票平台自己的取消規定以其商品頁為準。
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              信用卡無法在官網付款？在 Klook 查看 →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* R03 (4 Dec 2026): next step after the where-to-buy answer (moved down from above the price
+            table) — Maihama/Urayasu hotels 6.5%, airport limousine bus 5%, Klook eSIM 20%.
+            GA4 placement zh-tw-disney-sameday-answer kept. */}
+        <div data-placement="zh-tw-disney-sameday-answer">
+          <KlookTripPrep
+            label="同一天要預訂的"
+            heading="訂好迪士尼門票後，建議一併預訂的項目"
+            intro="入園日期一確定，舞濱或浦安的飯店、直達度假區的機場利木津巴士，以及綁定門票 QR Code 的官方 App 要用的網路，最好同一天一起訂好。度假區從東京站搭 JR 京葉線約 15 到 20 分鐘，住在舞濱或鄰近一站，就能省下開園前與夜間遊行後的通勤。"
+            items={tripPrepItems}
+            headingLevel={3}
+          />
+        </div>
+        <p className={styles.bodyText}>
+          正在挑飯店的話，
+          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+            東京迪士尼飯店指南（英文）
+          </Link>
+          比較了迪士尼飯店、官方飯店和合作飯店前往園區的方式、「歡樂入園」，以及開放訂房的時間（迪士尼飯店為 4 個月前）。
+        </p>
+
+        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
+        <HotelStayBlock city="tokyo-disney" />
 
         {/* R12 (27 Nov 2026): children and seniors. First row is the answer. */}
         <section className={styles.comparisonSection}>
@@ -818,113 +1032,6 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
               日本eSIM推薦
             </Link>
             。
-          </p>
-        </section>
-
-        {/* Where to buy — added 11 Nov 2026 (R08). First row is the recommendation. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>購買管道</span>
-          <h2 className={styles.sectionTitle}>東京迪士尼樂園門票應該在哪裡買？</h2>
-          <p className={styles.bodyText}>
-            如果你的信用卡能在官網付款，就在東京迪士尼度假區官網或官方 App 買——在那裡買的票從購買日起有效一年。官網拒絕海外信用卡的話，
-            Klook 這類授權的海外售票通路也賣同樣的指定日期門票，有效期到入園日一個月後。
-          </p>
-          <p className={styles.bodyText}>在 Klook 這類授權售票平台買票是安全的：東京迪士尼度假區把日本境外的線上旅行平台列為園區門票的購買管道之一，而它警告的是來自非官方賣家、網路轉售商店、拍賣與黃牛的門票——這類票可能失效，且不退款。</p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["購買管道", "適合誰", "有效期至", "備註"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {sellerRows.map((row) => (
-                    <tr key={row.where}>
-                      <td className={styles.tdProvider}>{row.where}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>最後確認：{LAST_CHECKED_RULES}</strong> · 出處：
-            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/（有效期限）及度假區關於園區門票的 FAQ（現場不賣票、當天購買、迪士尼飯店例外）。
-            非官方轉售的警告：https://www.tokyodisneyresort.jp/ticket_info/ticket_resale.html（最後確認：{LAST_CHECKED_CHANGES}）。
-          </p>
-          <div className={styles.pickCtaRow}>
-            <KlookLink href={DISNEY_TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              信用卡無法在官網付款？在 Klook 查看 →
-            </KlookLink>
-          </div>
-        </section>
-
-        {/* Validity — added 27 Nov 2026 (R03). First row is the answer. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>有效期限</span>
-          <h2 className={styles.sectionTitle}>東京迪士尼樂園門票的有效期限多久？</h2>
-          <p className={styles.bodyText}>在官網或官方 App 購買的門票，有效期到購買日一年後的同一天；在 Klook 或其他日本境外線上旅行平台購買的門票，有效期到入園日一個月後的同一天。有效期間內，錯過的日期仍可變更——過了有效期，票就失效。</p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["購買管道", "有效期至"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {validityRows.map((row) => (
-                    <tr key={row.where}>
-                      <td className={styles.tdProvider}>{row.where}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.until}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>最後確認：{LAST_CHECKED_CHANGES}</strong> · 出處：https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/。隔年或隔月沒有同一天時，有效期到前一天為止。
-          </p>
-        </section>
-
-        {/* Dated vs open-dated — added 27 Nov 2026 (R03). First row is the answer. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>指定日期或不指定</span>
-          <h2 className={styles.sectionTitle}>指定日期票還是不指定日期的票——該選哪一種？</h2>
-          <p className={styles.bodyText}>選指定日期票。指定日期的一日護照、After 3 或 After 5 護照在付款時就固定園區與日期；不指定日期的票——未指定日期與園區，例如贊助企業護照或股東護照——入園前仍要預約日期與園區，而預約可能達到每日上限。</p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["", "指定日期票", "不指定日期的票（未指定日期與園區）"].map((h) => (
-                      <th key={h || "blank"}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {openRows.map((row) => (
-                    <tr key={row.q}>
-                      <td className={styles.tdProvider}>{row.q}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.dated}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>最後確認：{LAST_CHECKED_CHANGES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/change/admission.html（園區入園預約）、https://www.tokyodisneyresort.jp/en/ticket/index.html（販售中的門票）。
           </p>
         </section>
 

@@ -580,6 +580,13 @@ export default function JapanNewYearItineraryPage({ updated }: { updated: PageUp
             after the last one — is in{" "}
             <Link href="/guides/attractions/tokyo-new-years-eve">Tokyo New Year&apos;s Eve</Link>.
           </p>
+          <p className={styles.bodyText}>
+            {/* Added 4 Dec 2026 (R03): the park-day option for 1–3 January. */}
+            A Disney day over New Year costs ¥11,900 for an adult 1-Day Passport on 1–3 January 2027 and
+            ¥8,900 on 6–8 January, the lowest of the season on the resort&apos;s calendar (checked 4 December
+            2026); dates, validity and where to buy are in{" "}
+            <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disneyland tickets</Link>.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoCountdownCruise.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Countdown cruise 2026-27 →

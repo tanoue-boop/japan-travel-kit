@@ -87,8 +87,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-disney-tickets",
     badge: "Tickets",
-    title: "Tokyo Disneyland Tickets 2026: Prices, Dates & How to Buy",
-    desc: "An adult 1-Day Passport costs ¥8,900–¥12,400 by date (official calendar, checked 18 Nov 2026). No gate sales at either park, your date opens two months ahead at 14:00 JST, and refunds do not exist — but the date can be changed for free.",
+    title: "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy",
+    desc: "An adult 1-Day Passport costs ¥10,900–¥12,400 in December 2026 and ¥8,900–¥11,900 in January 2027 (official calendar, checked 4 Dec 2026). No gate sales at either park, your date opens two months ahead at 14:00 JST, and only official-site tickets can change date, for free.",
     group: "parks",
     city: "tokyo",
   },

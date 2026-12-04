@@ -296,7 +296,7 @@ const related = [
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: 12 Days, Day by Day (2027)" },
   { href: "/guides/attractions/tokyo-bay-cruise", title: "Tokyo Bay Cruise (2026): Yakatabune vs the Symphony, Times and Prices" },
   { href: "/guides/attractions/tokyo-observation-decks", title: "Best Observation Deck in Tokyo: Skytree vs Shibuya Sky vs Tokyo Tower" },
-  { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026: Prices, Dates & How to Buy" },
+  { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy" },
   { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];

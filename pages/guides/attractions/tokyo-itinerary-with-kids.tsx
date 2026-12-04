@@ -1053,7 +1053,7 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026: Prices, Dates & How to Buy" },
+              { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy" },
               { href: "/guides/attractions/tokyo-disney-hotels", title: "Tokyo Disney Hotels 2026: Disney vs Official vs Partner" },
               { href: "/guides/attractions/sanrio-puroland-tickets", title: "Sanrio Puroland Tickets 2026: Online vs Gate Price & Hours" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },

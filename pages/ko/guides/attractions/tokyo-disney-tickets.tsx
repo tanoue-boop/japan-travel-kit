@@ -51,19 +51,26 @@ const ROUTE = "/ko/guides/attractions/tokyo-disney-tickets";
 // adult 5,400–7,600; Disneyland and DisneySea identical on every date. 1-Day Passports were on sale
 // through 28 Jan 2027 with no date marked 매진 or 매진 임박 at the time of reading. The English page
 // (/guides/attractions/tokyo-disney-tickets) has the same adult range and published minimums.
-const TITLE = "도쿄 디즈니랜드·디즈니씨 티켓 가격 2026｜예매 방법";
+// 4 Dec 2026 (R03): aligned with the English page's 4 Dec 2026 R03 rewrite — title, H1 and description
+// lead with 도쿄 디즈니랜드 티켓 가격 2026-27 and the Dec 2026 / Jan 2027 adult ranges; five question H2s in
+// the English order (price by date band → date flexibility → validity → dated vs open → where to buy
+// outside Japan), the date-band table from the official calendar popups (/en/ticket/index/202612/,
+// /202701/, "As of 10:35 a.m., December 4, 2026", both parks identical), the hotel/trip-prep block moved
+// below the where-to-buy answer, and the FAQ reduced to the same five questions. Figures are the
+// English page's; the 29 Nov season/sale-status table was replaced by the 4 Dec date bands.
+const TITLE = "도쿄 디즈니랜드·디즈니씨 티켓 가격 2026-27｜날짜별 요금·예매";
 const DESC =
-  "도쿄 디즈니랜드·디즈니씨 티켓 어른 ¥8,900~12,400, 어린이 ¥5,300~5,900. 날짜별 가격, 2개월 전 14시 예매 시작.";
+  "도쿄 디즈니랜드 티켓 어른 2026년 12월 ¥10,900~12,400, 2027년 1월 ¥8,900~11,900. 날짜 변경·유효 기간 정리.";
 // 11 Nov 2026 (R08): mirrors the English page's where-to-buy, validity, Premier Access and Happy Entry
 // additions — same official FAQ sources and check dates; no figure added beyond the English page.
-const LAST_CHECKED_PRICES = "2026-11-29";
+const LAST_CHECKED_PRICES = "2026-12-04";
 const LAST_CHECKED_RULES = "2026-11-11";
-const LAST_CHECKED_CHANGES = "2026-11-21";
+const LAST_CHECKED_CHANGES = "2026-12-04";
 const PRICE_MIN = "¥8,900";
 const PRICE_MAX = "¥12,400";
 const JUNIOR_RANGE = "¥7,400~10,200";
 const CHILD_RANGE = "¥5,300~5,900";
-const CALENDAR_SPAN = "2026년 12월 1일~2027년 4월 3일";
+const CALENDAR_SPAN = "2026년 12월 4일~2027년 3월 6일";
 const OFFICIAL_KR = "https://www.tokyodisneyresort.jp/kr/ticket/index.html";
 
 // Mirrors the English page (/guides/attractions/tokyo-disney-tickets) block by block as of
@@ -74,33 +81,79 @@ const PRICE_CHECKED = dateLabel(LAST_CHECKED_PRICES, "ko");
 const GYG_SLUG = "ko-tokyo-disney-tickets";
 
 /**
- * Park × ticket type × age band, every range read date by date on the official Korean calendar
- * (1 Dec 2026 – 3 Apr 2027 admissions, read 29 Nov 2026). First row is the answer.
+ * 4 Dec 2026 (R03): date band × ticket, adult / junior (12–17) / child (4–11), both parks the same.
+ * First row is the answer. Official calendar popups for 202612 and 202701, read 4 Dec 2026 10:35 JST.
  */
-const priceRows = [
-  { park: "결론(랜드·씨 공통)", ticket: "가장 싼 날은 평일 — 2027년 1월 6~8일(수~금) 1데이 패스포트", adult: PRICE_MIN, junior: "¥7,400", child: "¥5,300" },
-  { park: "도쿄 디즈니랜드", ticket: "1데이 패스포트(개장 시간부터 종일)", adult: `${PRICE_MIN}~${PRICE_MAX}`, junior: JUNIOR_RANGE, child: CHILD_RANGE },
-  { park: "도쿄 디즈니씨", ticket: "1데이 패스포트(개장 시간부터 종일) — 같은 날 랜드와 같은 가격", adult: `${PRICE_MIN}~${PRICE_MAX}`, junior: JUNIOR_RANGE, child: CHILD_RANGE },
-  { park: "랜드·씨 공통", ticket: "입장 시간 지정권: 애프터3 패스포트(휴일 15:00부터)", adult: "¥7,900~9,900", junior: "¥6,600~8,200", child: "¥4,400~4,700" },
-  { park: "랜드·씨 공통", ticket: "입장 시간 지정권: 애프터5 패스포트(평일 17:00부터)", adult: "¥5,400~7,600", junior: "¥4,600~6,600", child: "¥3,600~4,100" },
-  { park: "랜드·씨 공통", ticket: "2데이·멀티데이 패스포트", adult: "판매하지 않음", junior: "판매하지 않음", child: "판매하지 않음" },
-  { park: "랜드·씨 공통", ticket: "1데이 패스포트(장애가 있는 분 전용)", adult: "¥7,100~9,900", junior: "¥5,900~8,200", child: "¥4,200~4,700" },
-  { park: "랜드·씨 공통", ticket: "만 3세 이하", adult: "—", junior: "—", child: "무료" },
+const dateBandRows = [
+  { dates: "결론: 2026년 12월 4일~2027년 1월 31일 모든 날짜", oneDay: "¥8,900~12,400 / ¥7,400~10,200 / ¥5,300~5,900", after3: "¥7,900~9,900 / ¥6,600~8,200 / ¥4,400~4,700", after5: "¥5,400~7,600 / ¥4,600~6,600 / ¥3,600~4,100" },
+  { dates: "12월 평일(4~23일)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "—", after5: "¥6,600 / ¥5,700 / ¥3,800" },
+  { dates: "12월 토요일(5·12·19일)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "¥9,900 / ¥8,200 / ¥4,700", after5: "—" },
+  { dates: "12월 일요일(6·13·20일)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
+  { dates: "12월 24일(목)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "12월 25일(금)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "—", after5: "¥7,600 / ¥6,600 / ¥4,100" },
+  { dates: "12월 26일(토) / 27일(일)", oneDay: "어른 ¥12,400 / ¥11,900(청소년 ¥10,200 / ¥9,800, 어린이 ¥5,900)", after3: "어른 ¥9,900 / ¥9,500", after5: "—" },
+  { dates: "12월 28~31일", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "2027년 1월 1~3일(설 연휴)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
+  { dates: "1월 4~5일", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
+  { dates: "1월 6~8일(이 시즌 최저가)", oneDay: "¥8,900 / ¥7,400 / ¥5,300", after3: "—", after5: "¥5,400 / ¥4,600 / ¥3,600" },
+  { dates: "1월 주말(9~10·16~17·23~24·30~31일)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "¥8,700 / ¥7,200 / ¥4,400", after5: "—" },
+  { dates: "1월 11일(성인의 날 공휴일)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "¥7,900 / ¥6,600 / ¥4,400", after5: "—" },
+  { dates: "1월 평일(12~29일)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
+  { dates: "2027년 2월 1일~3월 6일(2월 4일 입장분부터 하루씩 판매 시작)", oneDay: "어른 평일 ¥9,900, 주말 ¥10,900", after3: "판매가 시작되면 표시", after5: "판매가 시작되면 표시" },
 ];
 
 /**
- * December 2026 – January 2027 adult/junior/child 1-Day Passport by date band, and the sale status
- * shown on the official Korean calendar at 9:50 on 29 Nov 2026. First row is the answer.
+ * Ticket type × age band. First row is the answer. Adult 1-Day Passport is the range on the official
+ * calendar; every other figure is the resort's published minimum ("부터"), as on the English page.
  */
-const seasonRows = [
-  { when: "가장 싼 날: 2027년 1월 6~8일(평일)", adult: "¥8,900", junior: "¥7,400", child: "¥5,300", status: "판매 중" },
-  { when: "12월 평일(1~4일, 7~11일, 14~18일, 21~23일)", adult: "¥10,900", junior: "¥9,000", child: "¥5,600", status: "판매 중" },
-  { when: "12월 토요일(5·12·19일)·크리스마스(25~26일)", adult: "¥12,400", junior: "¥10,200", child: "¥5,900", status: "판매 중" },
-  { when: "12월 일요일(6·13·20일)·12월 24일", adult: "¥11,900", junior: "¥9,800", child: "¥5,900", status: "판매 중" },
-  { when: "연말연시: 2026년 12월 27일~2027년 1월 3일", adult: "¥11,900", junior: "¥9,800", child: "¥5,900", status: "판매 중" },
-  { when: "1월 평일(4~5일, 11~15일, 18~22일, 25~29일)", adult: "¥9,900", junior: "¥8,200", child: "¥5,600", status: "1월 28일까지 판매 중" },
-  { when: "1월 주말(9~10일, 16~17일, 23~24일, 30~31일)", adult: "¥10,900", junior: "¥9,000", child: "¥5,600", status: "1월 24일까지 판매 중" },
-  { when: "2027년 1월 29일~4월 3일", adult: "¥9,900~11,900", junior: "¥8,200~9,800", child: "¥5,600~5,900", status: "판매 전 — 매일 14:00에 2개월 후 날짜가 열림" },
+const SALE_RULE = "2개월 전, 매일 14:00(일본 시간)";
+const priceRows = [
+  { ticket: "1데이 패스포트(개장부터 종일) — 일반적인 티켓", adult: `${PRICE_MIN}~${PRICE_MAX}`, junior: "¥7,400부터", child: "¥5,300부터", sale: SALE_RULE },
+  { ticket: "1데이 패스포트, 2026년 12월 입장분", adult: "¥10,900~12,400", junior: "¥9,000~10,200", child: "¥5,600~5,900", sale: "판매 중" },
+  { ticket: "1데이 패스포트, 2027년 1월 입장분", adult: "¥8,900~11,900", junior: "¥7,400~9,800", child: "¥5,300~5,900", sale: "판매 중" },
+  { ticket: "애프터 3 패스포트(날짜·시간 지정, 주말·공휴일 15:00부터)", adult: "¥7,900부터", junior: "¥6,600부터", child: "¥4,400부터", sale: SALE_RULE },
+  { ticket: "애프터 5 패스포트(날짜·시간 지정, 평일 17:00부터)", adult: "¥5,400부터", junior: "¥4,600부터", child: "¥3,600부터", sale: SALE_RULE },
+  { ticket: "1데이 패스포트(장애가 있는 분 전용)", adult: "¥7,100부터", junior: "¥5,900부터", child: "¥4,200부터", sale: SALE_RULE },
+  { ticket: "캠퍼스 데이 패스포트(기간 한정, 학생)", adult: "¥7,900부터", junior: "¥6,600부터", child: "—", sale: "기간 한정" },
+  { ticket: "2데이·멀티데이 패스포트", adult: "판매하지 않음", junior: "판매하지 않음", child: "판매하지 않음", sale: "—" },
+  { ticket: "만 3세 이하", adult: "—", junior: "—", child: "무료", sale: "티켓 필요 없음" },
+];
+
+/** Validity by where you buy — first row is the answer. faq-en answer/680ba03d01fdf7431bafb1d5. */
+const validityRows = [
+  { where: "공식 웹사이트·앱(대부분의 티켓)", until: "구매일로부터 1년 후 같은 날짜까지 — 입장일 기준이 아닙니다" },
+  { where: "공식 웹사이트의 기간 한정 특별 티켓", until: "티켓마다 정해진 더 짧은 기한" },
+  { where: "일본 국내 여행사·편의점, 또는 일본 밖의 온라인 여행사(예: 클룩)", until: "입장일로부터 1개월 후 같은 날짜까지" },
+  { where: "카드형 티켓(예: 스폰서 패스포트, 주주용 패스포트)", until: "티켓에 인쇄된 유효 기한까지" },
+];
+
+/** Dated vs open ticket — first row is the answer. /en/ticket/change/admission.html. */
+const openRows = [
+  {
+    q: "여행자라면 추천: 날짜 지정 티켓",
+    dated: "결제할 때 날짜와 파크가 정해지므로 그 시점에 입장이 확보됩니다. 공식 사이트가 판매하는 티켓(1데이, 애프터 3, 애프터 5)이고, 클룩의 1데이 패스포트도 이 방식입니다.",
+    open: "—",
+  },
+  {
+    q: "어떤 티켓인가",
+    dated: "한 파크·한 날짜의 1데이, 애프터 3, 애프터 5 패스포트",
+    open: "날짜와 파크가 정해지지 않은 파크 티켓(예: 스폰서 패스포트, 주주용 패스포트)",
+  },
+  {
+    q: "방문 전에 할 일",
+    dated: "없음 — 게이트에서 QR만 찍으면 됩니다",
+    open: "방문 전에 앱이나 공식 웹사이트에서 날짜와 파크를 예약해야 합니다",
+  },
+  {
+    q: "날짜를 정할 수 있는 시점",
+    dated: "구매할 때(2개월 전 14:00부터)",
+    open: "2개월 전 14:00부터 예약(스폰서 패스포트는 3개월 전)",
+  },
+  {
+    q: "리스크",
+    dated: "사기 전에 그 날짜가 매진될 수 있습니다",
+    open: "하루 예약 한도에 도달하면 원하는 날짜에 입장하지 못할 수 있습니다",
+  },
 ];
 
 /** Date changes — first row is the answer. /en/ticket/change/howto.html, read 21 Nov 2026. */
@@ -340,26 +393,27 @@ const steps = [
   },
 ];
 
+/* R03 (4 Dec 2026): the same five questions, in the same order, as the English page's faqItems. */
 const faqItems: FaqItem[] = [
   {
-    q: "디즈니씨 티켓 가격은 얼마인가요?",
-    a: `도쿄 디즈니씨 1데이 패스포트는 날짜마다 가격이 다르며, ${CALENDAR_SPAN} 입장분은 어른 ${PRICE_MIN}~${PRICE_MAX}, 청소년(12~17세) ${JUNIOR_RANGE}, 어린이(4~11세) ${CHILD_RANGE}입니다. 도쿄 디즈니랜드도 같은 날 같은 가격이고, 3세 이하는 무료입니다. 가장 싼 날은 평일인 2027년 1월 6~8일(어른 ${PRICE_MIN}), 가장 비싼 날은 12월 토요일과 12월 25~26일(어른 ${PRICE_MAX})이며, 2데이 패스포트는 판매하지 않습니다. 최종 확인: ${LAST_CHECKED_PRICES}(공식 한국어 가격 캘린더).`,
+    q: "도쿄 디즈니랜드 티켓 가격은 2026년 12월·2027년 1월에 얼마인가요?",
+    a: `도쿄 디즈니 리조트 공식 캘린더 기준으로 어른 1데이 패스포트는 2026년 12월 ¥10,900~12,400, 2027년 1월 ¥8,900~11,900이며, 도쿄 디즈니씨도 같은 가격입니다. ¥12,400은 12월 토요일과 12월 25~26일, ¥8,900은 1월 6~8일입니다. 두 달 동안 청소년(12~17세)은 ¥7,400~10,200, 어린이(4~11세)는 ¥5,300~5,900이고 3세 이하는 무료입니다. 최종 확인: ${LAST_CHECKED_PRICES}.`,
   },
   {
-    q: "도쿄 디즈니랜드 티켓 예매는 어디서 하나요?",
-    a: `카드가 승인된다면 도쿄 디즈니 리조트 공식 웹사이트나 앱이 가장 좋고, 해외 카드가 거절되면 클룩 같은 공식 승인 판매처에서 같은 날짜 지정 1데이 패스포트를 삽니다. 공식 티켓은 구매일로부터 1년 후 같은 날짜까지 유효하고 온라인에서 수수료 없이 날짜를 바꿀 수 있습니다. 클룩 등에서 산 티켓은 입장일로부터 1개월 뒤 같은 날까지 유효하고 날짜 변경은 판매처를 통해 합니다. 도쿄 디즈니씨 티켓도 같은 곳에서 예매합니다. 최종 확인: ${LAST_CHECKED_CHANGES}.`,
+    q: "도쿄 디즈니랜드 티켓은 날짜를 자유롭게 바꿀 수 있나요?",
+    a: `일부만 가능합니다. 도쿄 디즈니랜드·디즈니씨 티켓은 모두 파크 하나와 날짜 하루가 정해져 있고, 가격도 그 날짜의 가격입니다. 공식 웹사이트·앱에서 산 티켓은 유효 기간 안에서 온라인으로 수수료 없이 다른 날짜로 바꿀 수 있지만, 파크와 티켓 종류는 바꿀 수 없고 매진된 날짜는 고를 수 없으며 고객 사정에 의한 환불은 없습니다. 클룩 등 다른 판매처에서 산 티켓은 그 판매처를 통해 변경합니다. 최종 확인: ${LAST_CHECKED_CHANGES}.`,
   },
   {
-    q: "당일 티켓을 살 수 있나요?",
-    a: `재고가 남아 있다면 공식 웹사이트나 앱에서 당일 티켓을 살 수 있습니다. 다만 도쿄 디즈니랜드와 도쿄 디즈니씨의 게이트에서는 파크 티켓을 판매하지 않고, 그날이 매진이면 입장할 수 없습니다. 예외는 디즈니 호텔 투숙객으로, 호텔에서 당일 티켓을 살 수 있습니다. 매진된 티켓은 예고 없이 다시 판매될 수 있으니 다시 확인해 볼 만합니다. 최종 확인: ${LAST_CHECKED_RULES}.`,
+    q: "도쿄 디즈니랜드 티켓 유효 기간은 얼마나 되나요?",
+    a: `공식 웹사이트·앱에서 산 티켓은 구매일로부터 1년 후 같은 날짜까지 유효합니다(입장일 기준이 아닙니다). 일본 국내 여행사·편의점, 또는 클룩 같은 일본 밖의 온라인 여행사에서 산 티켓은 입장일로부터 1개월 후 같은 날짜까지 유효합니다. 기간 한정 특별 티켓은 기한이 더 짧고, 카드형 티켓은 인쇄된 기한까지이며, 기한이 지난 티켓은 무효입니다. 최종 확인: ${LAST_CHECKED_CHANGES}.`,
   },
   {
-    q: "랜드와 씨 중 어디가 좋나요?",
-    a: "티켓 한 장으로 한 파크만 들어갈 수 있고 하루에 두 파크를 오가는 파크 호퍼는 현재 판매하지 않으므로, 하루라면 한 곳을 골라야 합니다. 아이와 함께이거나 디즈니 파크가 처음이라면 성과 퍼레이드, 가족이 함께 즐기는 어트랙션이 중심인 도쿄 디즈니랜드가 맞습니다. 성인끼리이거나 도쿄에만 있는 파크를 원한다면 항해를 테마로 하고 주류도 판매하는 도쿄 디즈니씨가 맞으며, 디즈니씨는 2026년 4월부터 2027년 3월까지 25주년을 기념합니다.",
+    q: "날짜 지정 패스포트와 날짜 미지정(오픈) 티켓 중 어느 것을 골라야 하나요?",
+    a: `날짜 지정 티켓을 고르세요. 1데이·애프터 3·애프터 5 패스포트는 결제할 때 파크와 날짜가 정해지므로 그 시점에 입장이 확보됩니다. 오픈 티켓(스폰서 패스포트, 주주용 패스포트처럼 날짜와 파크가 정해지지 않은 파크 티켓)은 방문 전에 앱이나 공식 웹사이트에서 날짜와 파크를 예약해야 하고, 예약은 2개월 전 일본 시간 14:00부터(스폰서 패스포트는 3개월 전) 가능하며 하루 예약 한도에 걸릴 수 있습니다. 최종 확인: ${LAST_CHECKED_CHANGES}.`,
   },
   {
-    q: "티켓 날짜 변경이 가능한가요?",
-    a: `공식 웹사이트나 앱에서 산 티켓은 가능합니다. 유효 기간 안이라면 원래 날짜가 지난 뒤에도 온라인에서 수수료 없이 입장 날짜와 연령 구분을 바꿀 수 있습니다. 파크와 티켓 종류는 바꿀 수 없고, 매진된 날짜로도 옮길 수 없으며, 새 티켓 금액을 전액 결제하고 원래 티켓 금액은 전액 환불되는 방식으로 정산됩니다. 고객 사정에 의한 취소·환불은 없고, 클룩 등 다른 판매처에서 산 티켓은 그 판매처를 통해 변경합니다. 최종 확인: ${LAST_CHECKED_CHANGES}.`,
+    q: "일본 밖에서 공식 티켓은 어디서 살 수 있나요(공식 승인 판매처)?",
+    a: `공식 웹사이트·앱, 또는 클룩 같은 공식 승인 온라인 여행사에서 삽니다. 도쿄 디즈니 리조트는 일본 밖의 온라인 여행사를 파크 티켓 구매처로 안내하고 있으며, 비공식 판매처·리셀 사이트·옥션·티켓 중개업자에게서 산 티켓은 환불 없이 무효가 될 수 있다고 경고합니다. 클룩에서는 해외 카드로 날짜 지정 1데이 패스포트를 살 수 있지만, 유효 기간은 입장일로부터 1개월 후까지이고 날짜 변경은 리조트의 온라인 도구가 아니라 클룩을 통해 합니다. 최종 확인: ${LAST_CHECKED_CHANGES}.`,
   },
 ];
 
@@ -462,8 +516,8 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            날짜 지정 티켓, 변동 가격제, 현장 판매 없음, 환불 불가. 랜드·씨 입장권 가격, 예약 방법, 판매 시작 시점,
-            날짜 변경 규정, 어느 파크를 고를지 정리했습니다.
+            2026년 12월·2027년 1월 날짜별 도쿄 디즈니랜드 티켓 가격, 날짜를 바꿀 수 있는지, 유효 기간,
+            일본 밖에서 공식 티켓을 사는 곳을 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel} 업데이트`, "공식 가격 캘린더 기준", "2개월 전 판매 시작", "해외 발급 카드는 클룩에서"].map((t) => (
@@ -481,17 +535,17 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         {/* Lead paragraph */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>도쿄 디즈니랜드·디즈니씨 티켓</strong>(1데이 패스포트)은 날짜마다 가격이 다르며, {CALENDAR_SPAN} 입장분은
-            어른 <strong>{PRICE_MIN}~{PRICE_MAX}</strong>, 청소년(12~17세) <strong>{JUNIOR_RANGE}</strong>, 어린이(4~11세){" "}
-            <strong>{CHILD_RANGE}</strong>이고 3세 이하는 무료입니다(공식 한국어 가격 캘린더, {PRICE_CHECKED} 확인).
-            두 파크는 같은 날 같은 가격이며, 가장 싼 날은 평일인 2027년 1월 6~8일(어른 {PRICE_MIN}), 가장 비싼 날은 12월 토요일과
-            12월 25~26일(어른 {PRICE_MAX})입니다. 티켓은 방문일 <strong>2개월 전 같은 날짜 14:00</strong>(한국 시간도 오후 2시)에
-            공식 웹사이트·앱에서 판매가 시작되고, 두 파크 모두 게이트에서는 팔지 않습니다.
+            <strong>도쿄 디즈니랜드 티켓 가격</strong>(어른 1데이 패스포트)은 공식 캘린더 기준{" "}
+            <strong>2026년 12월 ¥10,900~12,400</strong>, <strong>2027년 1월 ¥8,900~11,900</strong>이며({PRICE_CHECKED} 확인),
+            도쿄 디즈니씨도 같은 가격이고 청소년(12~17세) {JUNIOR_RANGE}, 어린이(4~11세) {CHILD_RANGE}, 3세 이하는 무료입니다.
+            날짜는 <strong>자유롭지 않아서</strong> 티켓은 모두 파크 하나·날짜 하루로 정해져 있고, 공식 웹사이트·앱에서 산
+            티켓만 구매일로부터 1년인 유효 기간 안에서 온라인으로 무료로 날짜를 바꿀 수 있으며, 파크와 티켓 종류는 바꿀 수 없고 고객 사정에 의한
+            환불도 없습니다. 각 날짜의 티켓은 <strong>2개월 전 매일 일본 시간 14:00</strong>(한국 시간도 오후 2시)에 공식
+            웹사이트·앱과 클룩 같은 공식 승인 판매처에서 판매가 시작되고, 두 파크 모두 게이트에서는 팔지 않습니다.
           </p>
           <p className={styles.bodyText}>
-            매진된 날짜에는 입장할 수 없고, 고객 사정에 의한 환불은 되지 않으며, 공식 사이트에서 산 티켓은 유효 기간
-            안에서 수수료 없이 날짜를 바꿀 수 있습니다. 공식 사이트에서 해외 발급 카드로 결제할 수 없다면 클룩 같은 공식 승인 판매처를
-            이용합니다. 도쿄의 다른 일정도 짜고 있다면{" "}
+            티켓 한 장으로 한 날짜에 한 파크만 들어갈 수 있습니다. 첫 방문이나 어린 아이와 함께라면 도쿄 디즈니랜드, 성인끼리라면
+            25주년(2026년 4월~2027년 3월)을 맞은 도쿄 디즈니씨가 잘 맞습니다. 매진된 날짜에는 입장할 수 없습니다. 도쿄의 다른 일정도 짜고 있다면{" "}
             <Link href="/ko/guides/attractions/teamlab-tokyo-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
               도쿄 팀랩 티켓 비교
             </Link>
@@ -511,8 +565,8 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>1데이 패스포트</p>
-                <p className={styles.verdictStatValue}>성인 {PRICE_MIN}~{PRICE_MAX}</p>
+                <p className={styles.verdictStatLabel}>1데이 패스포트, 2026년 12월 / 2027년 1월</p>
+                <p className={styles.verdictStatValue}>어른 ¥10,900~12,400 / ¥8,900~11,900</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>어린이(4~11세)</p>
@@ -559,70 +613,35 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </div>
         </div>
 
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="tokyo-disney" />
-
         <EsimCtaTop />
 
-        {/* Q1 — price. 21 Nov 2026 (R06): ticket type × age table from the official calendar. */}
+        {/* Q1 — price. 4 Dec 2026 (R03): date-band table first, then the Klook button, then the
+            "from" minimums table — same order as the English page. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>디즈니씨 티켓 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄 디즈니랜드 티켓 가격은 2026년 12월·2027년 1월에 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            도쿄 디즈니씨 1데이 패스포트는 날짜마다 가격이 다르며 어른 {PRICE_MIN}~{PRICE_MAX}이고, 도쿄 디즈니랜드도 같은 날
-            같은 가격입니다. 아래 표의 모든 범위는 {CALENDAR_SPAN} 입장분을 공식 한국어 가격 캘린더에서 날짜별로 확인한
-            값이며, 하루에 두 파크를 오가는 티켓이나 2데이 패스포트는 판매하지 않습니다.
+            어른 1데이 패스포트는 날짜에 따라 2026년 12월 ¥10,900~12,400, 2027년 1월 ¥8,900~11,900이고, 도쿄 디즈니씨도 같은
+            가격입니다. 같은 두 달 동안 저녁 티켓은 더 싸서, 어른 기준 애프터 3 패스포트(주말·공휴일 15:00부터)는 ¥7,900~9,900,
+            애프터 5 패스포트(평일 17:00부터)는 ¥5,400~7,600입니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["파크", "티켓 종류", "어른(18세 이상)", "청소년(12~17세)", "어린이(4~11세)"].map((h) => (
+                    {["입장 날짜(랜드·씨 공통)", "1데이 패스포트(어른 / 청소년 / 어린이)", "애프터 3 패스포트(15:00부터)", "애프터 5 패스포트(17:00부터)"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.park + row.ticket}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.park}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.ticket}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.junior}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
-            12월~1월 연말연시에는 얼마이고, 매진된 날이 있나요?
-          </h3>
-          <p className={styles.bodyText}>
-            연말연시(12월 27일~1월 3일)는 어른 ¥11,900, 크리스마스(12월 25~26일)와 12월 토요일은 ¥12,400으로 이 기간에서 가장
-            비쌉니다. 2026년 11월 29일 9:50 기준 공식 캘린더에서는 1월 28일 입장분까지 1데이 패스포트가 모든 날짜에서 판매 중이었고,
-            매진(X)이나 매진 임박(△)으로 표시된 날짜는 없었습니다. 판매 상황은 수시로 바뀌므로 결제 직전에 캘린더를 다시 확인하세요.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["입장 날짜(랜드·씨 공통)", "어른", "청소년", "어린이", "판매 상황(11월 29일 기준)"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {seasonRows.map((row) => (
-                    <tr key={row.when}>
-                      <td className={styles.tdProvider}>{row.when}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.junior}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                  {dateBandRows.map((row) => (
+                    <tr key={row.dates}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.oneDay}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after3}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after5}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -630,29 +649,231 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · 출처: {OFFICIAL_KR} 및
-            https://www.tokyodisneyresort.jp/kr/ticket/index/202612/(월별 가격 캘린더, 2027년 1~3월은 /202701/~/202703/,
-            “2026년 11월 29일 9:50 시점”). 캘린더 날짜 아래 숫자는 어른 1데이 패스포트 요금이고, 청소년·어린이와 입장 시간 지정권
-            요금은 날짜를 누르면 표시됩니다. 가격은 예고 없이 바뀔 수 있습니다. 도쿄의 다른 날짜 지정 티켓은 확인일과 함께{" "}
+            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · 출처:
+            https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 및
+            https://www.tokyodisneyresort.jp/en/ticket/index/202701/(날짜·티켓 종류별 가격, 2026년 12월 4일 10:35 시점). 한국어
+            가격 캘린더는 {OFFICIAL_KR}에서 볼 수 있습니다. 청소년은 12~17세, 어린이는 4~11세이고, &ldquo;—&rdquo;는 그 날짜에
+            해당 패스포트를 판매하지 않는다는 뜻입니다(애프터 3은 주말·공휴일, 애프터 5는 평일만). 가격은 리조트가 정하며 바뀔 수
+            있으니 사기 전에 내 날짜를 확인하세요.
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={koTokyoDisney.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              공식 승인 판매처에서 사기: 클룩에서 디즈니랜드·디즈니씨 티켓 보기 →
+            </KlookLink>
+          </div>
+          <h3 className={styles.bodyText} style={{ fontWeight: 700, marginTop: "1.5rem" }}>
+            다른 티켓은 최저 얼마부터인가요?
+          </h3>
+          <p className={styles.bodyText}>
+            리조트는 티켓 종류·연령 구분마다 연중 최저가도 공개하므로, 1데이 패스포트의 범위를 뺀 아래 금액은 &ldquo;~부터&rdquo;
+            가격입니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["티켓(파크 1곳)", "어른(18세 이상)", "청소년(12~17세)", "어린이(4~11세)", "판매"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row) => (
+                    <tr key={row.ticket}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.junior}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.sale}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_PRICES}</strong> · 출처: https://www.tokyodisneyresort.jp/en/ticket/index.html(공개
+            최저가·판매 일정), https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 및
+            https://www.tokyodisneyresort.jp/en/ticket/index/202701/(날짜별 가격 캘린더, 2026년 12월 4일 10:35 시점). 어른 1데이
+            패스포트 범위는 {CALENDAR_SPAN} 캘린더에 표시된 최저·최고가입니다. 멀티데이 행은 티켓 종류에 관한 FAQ({CHECKED} 확인)
+            기준입니다. 도쿄의 다른 날짜 지정 티켓은 확인일과 함께{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
               일본 관광지 티켓 가격표(영어)
             </Link>
             에 정리되어 있습니다.
           </p>
+        </section>
+
+        {/* Q2 (R03) — date changes, from /en/ticket/change/howto.html. First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>날짜 변경</span>
+          <h2 className={styles.sectionTitle}>도쿄 디즈니랜드 티켓은 날짜를 자유롭게 바꿀 수 있나요?</h2>
+          <p className={styles.bodyText}>
+            일부만 가능합니다. 티켓은 모두 파크 하나·날짜 하루로 정해져 있고, 공식 웹사이트·앱에서 산 티켓만 구매일로부터 1년인 유효
+            기간 안에서 온라인으로 수수료 없이 날짜를 바꿀 수 있습니다. 파크와 티켓 종류는 그대로이고, 새 날짜의 가격이 적용되며,
+            매진된 날짜는 고를 수 없고, 고객 사정에 의한 환불은 없습니다. 클룩에서 산 티켓은 클룩을 통해 변경합니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["질문", "리조트 규정"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {changeRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · 출처: https://www.tokyodisneyresort.jp/en/ticket/change/howto.html 및
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/. 변경은 공식 앱의 도움말 → 예약·구매 내역, 또는
+            공식 웹사이트의 예약·구매 페이지에서 합니다.
+          </p>
+        </section>
+
+        {/* Q3 (R03) — validity. First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>유효 기간</span>
+          <h2 className={styles.sectionTitle}>도쿄 디즈니랜드 티켓 유효 기간은 얼마나 되나요?</h2>
+          <p className={styles.bodyText}>
+            공식 웹사이트·앱에서 산 티켓은 구매일로부터 1년 후 같은 날짜까지, 클룩 등 일본 밖의 온라인 여행사에서 산 티켓은
+            입장일로부터 1개월 후 같은 날짜까지 유효합니다. 유효 기간 안이라면 지나간 날짜도 변경할 수 있지만, 기한이 지나면 티켓은
+            무효가 됩니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["구매한 곳", "유효 기한"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {validityRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.until}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · 출처:
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/. 다음 해나 다음 달에 같은 날짜가 없으면 그 전날에
+            기한이 끝납니다.
+          </p>
+        </section>
+
+        {/* Q4 (R03) — dated vs open. First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>날짜 지정 vs 오픈</span>
+          <h2 className={styles.sectionTitle}>날짜 지정 패스포트와 날짜 미지정(오픈) 티켓 중 어느 것을 골라야 하나요?</h2>
+          <p className={styles.bodyText}>
+            날짜 지정 티켓입니다. 1데이·애프터 3·애프터 5 패스포트는 결제할 때 파크와 날짜가 정해지지만, 스폰서 패스포트나 주주용
+            패스포트처럼 날짜와 파크가 정해지지 않은 오픈 티켓은 방문 전에 날짜와 파크를 따로 예약해야 하고 그 예약은 하루 한도에
+            걸릴 수 있습니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "날짜 지정 티켓", "오픈 티켓(날짜·파크 미지정)"].map((h) => (
+                      <th key={h || "blank"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {openRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dated}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · 출처:
+            https://www.tokyodisneyresort.jp/en/ticket/change/admission.html(입장 예약) 및
+            https://www.tokyodisneyresort.jp/en/ticket/index.html(판매 중인 티켓).
+          </p>
+        </section>
+
+        {/* Q5 (R03) — where to buy outside Japan. First row is the recommendation. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>구매처</span>
+          <h2 className={styles.sectionTitle}>일본 밖에서 공식 티켓은 어디서 살 수 있나요(공식 승인 판매처)?</h2>
+          <p className={styles.bodyText}>
+            공식 웹사이트·앱, 또는 클룩 같은 공식 승인 온라인 여행사입니다. 도쿄 디즈니 리조트는 일본 밖의 온라인 여행사를 파크 티켓
+            구매처로 안내하고 있고, 환불 없이 무효가 될 수 있다고 경고하는 것은 비공식 판매처·리셀 사이트·옥션·티켓 중개업자에게서 산
+            티켓입니다. 유효 기간(구매일로부터 1년)과 무료 온라인 날짜 변경은 공식 웹사이트·앱이 가장 유리하므로, 공식 사이트에서
+            카드가 거절되거나 날짜가 매진으로 표시될 때 클룩을 쓰면 됩니다. 클룩 티켓은 입장일로부터 1개월 후까지 유효하고 날짜 변경은
+            클룩을 통해 합니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["예약처", "이런 분께", "날짜 변경", "유효 기간", "참고"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sellerRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.change}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · 출처:
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/(유효 기간),
+            https://www.tokyodisneyresort.jp/en/ticket/change/howto.html(날짜 변경·환불),
+            https://www.tokyodisneyresort.jp/ticket_info/ticket_resale.html(비공식 재판매) 및 파크 티켓에 관한 리조트 FAQ(현장 판매
+            없음, 디즈니 호텔 예외, {LAST_CHECKED_RULES} 확인). 판매처의 취소 조건은 각 상품 페이지에 나와 있습니다.
+          </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={koTokyoDisney.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              클룩에서 디즈니랜드·디즈니씨 티켓 보기 →
+              공식 사이트에서 카드가 거절됐다면? 클룩에서 확인 →
             </KlookLink>
           </div>
         </section>
 
-        {/* Same-day bookings, right after the price table: Maihama/Urayasu hotels (6.5%),
-            airport limousine bus (5%), Klook eSIM (20%). Moved up from below the steps (R06). */}
+        {/* R03 (4 Dec 2026): next step after the where-to-buy answer — Maihama/Urayasu hotels 6.5%,
+            airport limousine bus 5%, Klook eSIM 20% (moved down from above/below the price table). */}
         <KlookTripPrep
           label="티켓과 함께 예약할 것"
           heading="도쿄 디즈니 리조트 근처에 숙박하는 게 좋을까요?"
           intro="주말이나 기념 기간의 날짜라면 그렇습니다. 리조트는 도쿄역에서 JR 게이요선으로 15~20분 거리라서, 개장 전과 야간 퍼레이드가 끝난 후에 각각 이동해야 합니다. 마이하마나 한 정거장 떨어진 곳에 묵으면 아침과 밤의 이동 시간을 줄일 수 있고, 공항 리무진 버스와 eSIM도 티켓 날짜가 정해지면 같이 준비해 두면 됩니다."
           items={koTripPrep}
+          headingLevel={3}
         />
         <p className={styles.bodyText}>
           호텔 자체를 고르고 있다면{" "}
@@ -661,6 +882,9 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </Link>
           에서 디즈니 호텔, 오피셜 호텔, 파트너 호텔을 파크까지 가는 방법, 해피 엔트리, 예약 시작 시기(디즈니 호텔은 4개월 전)로 비교합니다.
         </p>
+
+        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
+        <HotelStayBlock city="tokyo-disney" />
 
         {/* Q2 — which ticket */}
         <section className={styles.comparisonSection}>
@@ -735,88 +959,6 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             <strong>최종 확인: {LAST_CHECKED_RULES}</strong> · 출처: https://faq-en.tokyodisneyresort.jp/(운영 시간),
             https://www.tokyodisneyresort.jp/en/hotel/topics/info/happy_entry.html(해피 엔트리). 해피 엔트리가 파크에서
             15분을 더 보장하지는 않습니다. 붐비는 날에는 호텔 전용 입구의 입장에 시간이 걸릴 수 있다고 리조트가 안내합니다.
-          </p>
-        </section>
-
-        {/* Where to buy — 21 Nov 2026 (R06): 예약 방법 비교, columns aligned with the English R04 table. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>예약 방법</span>
-          <h2 className={styles.sectionTitle}>도쿄 디즈니랜드 티켓 예매는 어디서 하나요?</h2>
-          <p className={styles.bodyText}>
-            공식 vs 클룩으로 정리하면, 카드가 승인된다면 도쿄 디즈니 리조트 공식 웹사이트·앱이 가장 좋고 해외 카드가 거절될 때 클룩을 씁니다.
-            디즈니씨 티켓도 같은 곳에서 예매합니다. 구매일로부터 1년간 유효하고 온라인에서
-            무료로 날짜를 바꿀 수 있습니다. 해외 카드가 거절되면 클룩 같은 공식 승인 판매처에서 같은 날짜 지정 티켓을 살 수
-            있지만, 유효 기간은 입장일로부터 1개월 뒤까지이고 날짜 변경은 판매처를 통해 합니다.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["예약처", "이런 분께", "날짜 변경", "유효 기간", "참고"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {sellerRows.map((row) => (
-                    <tr key={row.where}>
-                      <td className={styles.tdProvider}>{row.where}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.change}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · 출처:
-            https://www.tokyodisneyresort.jp/en/ticket/change/howto.html(날짜 변경·환불),
-            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/(유효 기간, {LAST_CHECKED_RULES}) 및 파크 티켓에 관한
-            리조트 FAQ(현장 판매 없음, 당일 구매, 디즈니 호텔 예외).
-          </p>
-          <div className={styles.pickCtaRow}>
-            <KlookLink href={koTokyoDisney.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              공식 사이트에서 카드가 거절됐다면? 클룩에서 확인 →
-            </KlookLink>
-          </div>
-        </section>
-
-        {/* Date changes — 21 Nov 2026 (R06), from /en/ticket/change/howto.html. First row is the answer. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>날짜 변경</span>
-          <h2 className={styles.sectionTitle}>티켓 날짜 변경이 가능한가요?</h2>
-          <p className={styles.bodyText}>
-            공식 웹사이트·앱에서 산 티켓이라면 가능합니다. 유효 기간 안에서 수수료 없이 입장 날짜를 바꿀 수 있지만, 파크와
-            티켓 종류는 바꿀 수 없고 고객 사정에 의한 환불도 없습니다.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["질문", "리조트 규정"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {changeRows.map((row) => (
-                    <tr key={row.q}>
-                      <td className={styles.tdProvider}>{row.q}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {LAST_CHECKED_CHANGES}</strong> · 출처: https://www.tokyodisneyresort.jp/en/ticket/change/howto.html.
-            변경은 공식 앱의 도움말 → 예약·구매 내역, 또는 공식 웹사이트의 예약·구매 페이지에서 합니다.
           </p>
         </section>
 

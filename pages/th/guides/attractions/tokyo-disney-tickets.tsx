@@ -31,13 +31,87 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
 
 const ROUTE = "/th/guides/attractions/tokyo-disney-tickets";
-const TITLE = "ตั๋วดิสนีย์แลนด์โตเกียว 2026: ราคาและที่ซื้อ";
+const TITLE = "ตั๋วดิสนีย์แลนด์โตเกียว 2026-27 ราคาตามวัน";
 const DESC =
-  "ตั๋วโตเกียวดิสนีย์แลนด์ 2026: ผู้ใหญ่เริ่ม ¥8,900 ราคาตามวัน ไม่ขายหน้างาน ซื้อเว็บทางการหรือ Klook";
+  "ราคาตั๋วดิสนีย์แลนด์ผู้ใหญ่ ธ.ค. 2026 ¥10,900–¥12,400 และ ม.ค. 2027 ¥8,900–¥11,900";
 // 11 Nov 2026 (R08): mirrors the English page's where-to-buy, validity, Premier Access and Happy Entry
 // additions — same official FAQ sources and check dates; no figure added beyond the English page.
-const LAST_CHECKED_PRICES = "2026-10-28";
 const LAST_CHECKED_RULES = "2026-11-11";
+
+/*
+ * 27 Nov 2026 (R03): mirrors the English page's R03 update. Prices as read on the resort's own
+ * calendar (/en/ticket/index/202612/ and /202701/, both parks identical, "As of 11:20 a.m.,
+ * November 27, 2026"): December 2026 adult 1-Day Passport 10,900–12,400 (12,400 on 5, 12, 19,
+ * 25, 26 Dec; 11,900 on 24 Dec); January 2027 8,900–11,900 (11,900 on 1–3 Jan, 8,900 on 6–8 Jan);
+ * calendar shows prices up to 6 Mar 2027; overall 8,900–12,400. Published minimums unchanged.
+ * Added: on-sale column, validity table, dated vs open ticket table, sell-out answer, the
+ * resort's resale warning (/ticket_info/ticket_resale.html); FAQ cut to the English page's five.
+ * No figure beyond the English page.
+ */
+/*
+ * 4 Dec 2026 (R03): mirrors the English page's 4 Dec rewrite. Title/H1/description lead with
+ * "ตั๋วดิสนีย์แลนด์โตเกียว 2026-27" and the Dec 2026 / Jan 2027 adult ranges; first paragraph gives
+ * the prices and the date rule; question H2s in the English order (price with the date-band
+ * table from the official calendar popups for 202612 and 202701, read 4 Dec 2026 10:35 JST —
+ * dates flexible — validity — dated vs open — where to buy outside Japan); hotel block moved
+ * below the where-to-buy answer; FAQ = the English page's five. No figure beyond the English page.
+ */
+const LAST_CHECKED_PRICES = "2026-12-04";
+const LAST_CHECKED_CHANGES = "2026-12-04";
+const PRICE_CHECKED = dateLabel(LAST_CHECKED_PRICES, "th");
+const PRICE_MIN = "¥8,900";
+const PRICE_MAX = "¥12,400";
+const CALENDAR_SPAN = "4 ธันวาคม 2026 ถึง 6 มีนาคม 2027";
+
+/**
+ * Date band × ticket, adult / junior (12–17) / child (4–11), both parks the same. First row is
+ * the answer. Official calendar popups for 202612 and 202701, read 4 Dec 2026.
+ */
+const dateBandRows = [
+  { dates: "คำตอบ: ทุกวันช่วง 4 ธ.ค. 2026 – 31 ม.ค. 2027", oneDay: "¥8,900–¥12,400 / ¥7,400–¥10,200 / ¥5,300–¥5,900", after3: "¥7,900–¥9,900 / ¥6,600–¥8,200 / ¥4,400–¥4,700", after5: "¥5,400–¥7,600 / ¥4,600–¥6,600 / ¥3,600–¥4,100" },
+  { dates: "วันธรรมดาเดือนธันวาคม (4–23 ธ.ค.)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "—", after5: "¥6,600 / ¥5,700 / ¥3,800" },
+  { dates: "วันเสาร์เดือนธันวาคม (5, 12, 19 ธ.ค.)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "¥9,900 / ¥8,200 / ¥4,700", after5: "—" },
+  { dates: "วันอาทิตย์เดือนธันวาคม (6, 13, 20 ธ.ค.)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
+  { dates: "24 ธ.ค. (พฤหัสบดี)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "25 ธ.ค. (ศุกร์)", oneDay: "¥12,400 / ¥10,200 / ¥5,900", after3: "—", after5: "¥7,600 / ¥6,600 / ¥4,100" },
+  { dates: "26 ธ.ค. (เสาร์) / 27 ธ.ค. (อาทิตย์)", oneDay: "ผู้ใหญ่ ¥12,400 / ¥11,900 (เยาวชน ¥10,200 / ¥9,800 เด็ก ¥5,900)", after3: "ผู้ใหญ่ ¥9,900 / ¥9,500", after5: "—" },
+  { dates: "28–31 ธ.ค.", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "—", after5: "¥7,300 / ¥6,300 / ¥4,100" },
+  { dates: "1–3 ม.ค. 2027 (ปีใหม่)", oneDay: "¥11,900 / ¥9,800 / ¥5,900", after3: "¥9,500 / ¥7,900 / ¥4,700", after5: "—" },
+  { dates: "4–5 ม.ค.", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
+  { dates: "6–8 ม.ค. (ถูกที่สุดของช่วงนี้)", oneDay: "¥8,900 / ¥7,400 / ¥5,300", after3: "—", after5: "¥5,400 / ¥4,600 / ¥3,600" },
+  { dates: "เสาร์–อาทิตย์เดือนมกราคม (9–10, 16–17, 23–24, 30–31 ม.ค.)", oneDay: "¥10,900 / ¥9,000 / ¥5,600", after3: "¥8,700 / ¥7,200 / ¥4,400", after5: "—" },
+  { dates: "11 ม.ค. (วันบรรลุนิติภาวะ วันหยุดราชการญี่ปุ่น)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "¥7,900 / ¥6,600 / ¥4,400", after5: "—" },
+  { dates: "วันธรรมดาเดือนมกราคม (12–29 ม.ค.)", oneDay: "¥9,900 / ¥8,200 / ¥5,600", after3: "—", after5: "¥6,000 / ¥5,200 / ¥3,800" },
+  { dates: "1 ก.พ. – 6 มี.ค. 2027 (ทยอยเปิดขายทีละวันตั้งแต่ 4 ก.พ.)", oneDay: "ผู้ใหญ่ ¥9,900 วันธรรมดา ¥10,900 เสาร์–อาทิตย์", after3: "แสดงเมื่อวันนั้นเปิดขาย", after5: "แสดงเมื่อวันนั้นเปิดขาย" },
+];
+
+/** Date changes — first row is the answer. /en/ticket/change/howto.html, read 4 Dec 2026. */
+const changeRows = [
+  {
+    q: "เปลี่ยนวันได้ไหม?",
+    a: "ได้ สำหรับบัตรที่ซื้อบนเว็บไซต์หรือแอปทางการ: เปลี่ยนออนไลน์ ไม่มีค่าธรรมเนียม ภายในอายุบัตร — แม้วันเข้าชมเดิมจะผ่านไปแล้วก็ตาม แต่ขอคืนเงินไม่ได้",
+  },
+  {
+    q: "บัตรมีอายุนานแค่ไหน?",
+    a: "เว็บไซต์หรือแอปทางการ: ถึงวันเดียวกันของหนึ่งปีหลังวันซื้อ (ไม่ใช่หลังวันเข้าชม) เอเจนซีท่องเที่ยว ร้านสะดวกซื้อ หรือเอเจนซีท่องเที่ยวออนไลน์นอกญี่ปุ่น: ถึงวันเดียวกันของหนึ่งเดือนหลังวันเข้าชม",
+  },
+  {
+    q: "สิ่งที่เปลี่ยนได้",
+    a: "วันเข้าชม และช่วงอายุ (เช่น จากเด็กเป็นเยาวชน) ทีละอย่าง",
+  },
+  {
+    q: "สิ่งที่เปลี่ยนไม่ได้",
+    a: "สวน (จากโตเกียวดิสนีย์แลนด์เป็นโตเกียวดิสนีย์ซีหรือกลับกัน) ประเภทบัตร และวันหมดอายุ และเลือกวันที่ขายหมดแล้วไม่ได้",
+  },
+  {
+    q: "ราคาเป็นอย่างไร",
+    a: "บัตรใบใหม่คิดเงินเต็มราคา และบัตรใบเดิมได้คืนเงินเต็มจำนวน ส่วนต่างของวันที่ถูกกว่าหรือแพงกว่าจึงจัดการให้อัตโนมัติ",
+  },
+  {
+    q: "ยกเลิกและคืนเงิน",
+    a: "ทำไม่ได้ด้วยเหตุผลส่วนตัว บัตรที่ซื้อจากช่องทางอื่นต้องเปลี่ยนผ่านผู้ขายที่ออกบัตร ไม่ใช่ระบบออนไลน์ของรีสอร์ท",
+  },
+];
 
 // Mirrors the English page (/guides/attractions/tokyo-disney-tickets) block by block as of
 // 2026-11-01: same sections, tables, Klook and GetYourGuide CTAs. Every rule and figure is
@@ -45,12 +119,59 @@ const LAST_CHECKED_RULES = "2026-11-11";
 const CHECKED = dateLabel("2026-10-28", "th");
 const GYG_SLUG = "th-tokyo-disney-tickets";
 
-/** The published minimums, by the resort's own age bands. */
+/**
+ * Ticket type × age band. First row is the answer. Adult 1-Day Passport is the range on the
+ * official calendar; every other figure is the resort's published minimum ("from").
+ */
+const SALE_RULE = "ล่วงหน้า 2 เดือน ทุกวัน 14:00 เวลาญี่ปุ่น";
+const NOT_SOLD = "ไม่มีขาย";
 const priceRows = [
-  { band: "ผู้ใหญ่ (大人)", who: "อายุ 18 ปีขึ้นไป", price: priceLabel("From ¥8,900", "th") },
-  { band: "เยาวชน (中人)", who: "อายุ 12–17 ปี — วัยมัธยมต้นและมัธยมปลาย", price: priceLabel("From ¥7,400", "th") },
-  { band: "เด็ก (小人)", who: "อายุ 4–11 ปี — วัยอนุบาลและประถม", price: priceLabel("From ¥5,300", "th") },
-  { band: "เด็กเล็ก", who: "อายุ 3 ปีลงไป", price: priceLabel("Free", "th") },
+  { ticket: "1-Day Passport (เต็มวัน ตั้งแต่เปิดสวน) — บัตรแบบปกติ", adult: `${PRICE_MIN}–${PRICE_MAX}`, junior: priceLabel("From ¥7,400", "th"), child: priceLabel("From ¥5,300", "th"), sale: SALE_RULE },
+  { ticket: "1-Day Passport วันในเดือนธันวาคม 2026", adult: "¥10,900–¥12,400", junior: "¥9,000–¥10,200", child: "¥5,600–¥5,900", sale: "เปิดขายแล้ว" },
+  { ticket: "1-Day Passport วันในเดือนมกราคม 2027", adult: "¥8,900–¥11,900", junior: "¥7,400–¥9,800", child: "¥5,300–¥5,900", sale: "เปิดขายแล้ว" },
+  { ticket: "After 3 Passport (ระบุวันและเวลา วันหยุด ตั้งแต่ 15:00)", adult: priceLabel("From ¥7,900", "th"), junior: priceLabel("From ¥6,600", "th"), child: priceLabel("From ¥4,400", "th"), sale: SALE_RULE },
+  { ticket: "After 5 Passport (ระบุวันและเวลา วันธรรมดา ตั้งแต่ 17:00)", adult: priceLabel("From ¥5,400", "th"), junior: priceLabel("From ¥4,600", "th"), child: priceLabel("From ¥3,600", "th"), sale: SALE_RULE },
+  { ticket: "1-Day Passport for Guests with Disabilities", adult: priceLabel("From ¥7,100", "th"), junior: priceLabel("From ¥5,900", "th"), child: priceLabel("From ¥4,200", "th"), sale: SALE_RULE },
+  { ticket: "Campus Day Passport (ช่วงเวลาจำกัด สำหรับนักเรียนนักศึกษา)", adult: priceLabel("From ¥7,900", "th"), junior: priceLabel("From ¥6,600", "th"), child: "—", sale: "เฉพาะช่วงเวลาจำกัด" },
+  { ticket: "บัตร 2 วันหรือหลายวัน", adult: NOT_SOLD, junior: NOT_SOLD, child: NOT_SOLD, sale: "—" },
+  { ticket: "อายุ 3 ปีลงไป", adult: "—", junior: "—", child: priceLabel("Free", "th"), sale: "ไม่ต้องใช้บัตร" },
+];
+
+/** Validity by where you buy — first row is the answer. faq-en answer/680ba03d01fdf7431bafb1d5, read 27 Nov 2026. */
+const validityRows = [
+  { where: "เว็บไซต์หรือแอปทางการ (บัตรส่วนใหญ่)", until: "วันเดียวกันของหนึ่งปีหลังวันซื้อ — ไม่ใช่หนึ่งปีหลังวันเข้าชม" },
+  { where: "เว็บไซต์ทางการ: บัตรราคาพิเศษช่วงเวลาจำกัด", until: "อายุบัตรสั้นกว่า กำหนดเป็นรายบัตร" },
+  { where: "เอเจนซีท่องเที่ยวหรือร้านสะดวกซื้อในญี่ปุ่น หรือเอเจนซีท่องเที่ยวออนไลน์นอกญี่ปุ่น (เช่น Klook)", until: "วันเดียวกันของหนึ่งเดือนหลังวันเข้าชม" },
+  { where: "บัตรขนาดนามบัตร (เช่น Sponsor Passport หรือ Shareholders' Passport)", until: "วันหมดอายุที่พิมพ์บนบัตร" },
+];
+
+/** Dated vs open ticket — first row is the answer. /en/ticket/change/admission.html, read 27 Nov 2026. */
+const openRows = [
+  {
+    q: "คำแนะนำสำหรับนักท่องเที่ยว: บัตรระบุวัน",
+    dated: "วันและสวนถูกกำหนดตอนซื้อ จึงได้สิทธิ์เข้าสวนทันทีที่ชำระเงิน เป็นบัตรที่เว็บไซต์ทางการขาย (1-Day, After 3, After 5) และเป็น 1-Day Passport ที่ Klook ขาย",
+    open: "—",
+  },
+  {
+    q: "คืออะไร",
+    dated: "1-Day Passport, After 3 หรือ After 5 Passport สำหรับหนึ่งสวนในหนึ่งวัน",
+    open: "บัตรเข้าสวนที่ไม่ได้ระบุวันหรือสวน เช่น Sponsor Passport หรือ Shareholders' Passport",
+  },
+  {
+    q: "ก่อนไป",
+    dated: "ไม่ต้องทำอะไรเพิ่ม — สแกน QR ที่ประตู",
+    open: "ต้องจองวันและสวนในแอปหรือบนเว็บไซต์ทางการก่อนวันเข้าชม",
+  },
+  {
+    q: "กำหนดวันได้เมื่อไร",
+    dated: "ตอนซื้อ ตั้งแต่ล่วงหน้า 2 เดือน เวลา 14:00 เวลาญี่ปุ่น",
+    open: "จองได้ตั้งแต่ล่วงหน้า 2 เดือน เวลา 14:00 เวลาญี่ปุ่น (Sponsor Passport: 3 เดือน)",
+  },
+  {
+    q: "ความเสี่ยง",
+    dated: "วันที่ต้องการอาจขายหมดก่อนที่คุณจะซื้อ",
+    open: "การจองอาจเต็มโควตาของวันนั้น บัตรจึงอาจใช้เข้าสวนในวันที่ต้องการไม่ได้",
+  },
 ];
 
 /** Which passports exist, and when each one lets you through the gate. */
@@ -266,38 +387,27 @@ const steps = [
   },
 ];
 
+/* R03 (27 Nov, 4 Dec 2026): the English page's five questions, in Thai, in the H2 order. */
 const faqItems: FaqItem[] = [
   {
-    q: "ตั๋วโตเกียวดิสนีย์แลนด์ปี 2026 ราคาเท่าไร?",
-    a: `ไม่มีราคาเดียว โตเกียวดิสนีย์รีสอร์ทระบุชัดว่าบัตรเข้าสวนตั้งราคาตามวันเข้าชม สิ่งที่ประกาศคือราคาขั้นต่ำของ 1-Day Passport — ผู้ใหญ่ (18 ปีขึ้นไป) เริ่มต้น ¥8,900 เยาวชน (12–17 ปี) เริ่มต้น ¥7,400 เด็ก (4–11 ปี) เริ่มต้น ¥5,300 และอายุ 3 ปีลงไปฟรี — ส่วนราคาจริงของวันคุณจะแสดงเมื่อเลือกวัน ตรวจสอบเมื่อ ${CHECKED} วันยอดนิยม โดยเฉพาะวันในช่วงครบรอบ 25 ปีของดิสนีย์ซี จะสูงกว่าราคาขั้นต่ำมาก`,
+    q: "ตั๋วดิสนีย์แลนด์โตเกียวเดือนธันวาคม 2026 และมกราคม 2027 ราคาเท่าไร?",
+    a: `1-Day Passport ผู้ใหญ่ราคา ¥10,900 ถึง ¥12,400 ในเดือนธันวาคม 2026 และ ¥8,900 ถึง ¥11,900 ในเดือนมกราคม 2027 ตามปฏิทินทางการของโตเกียวดิสนีย์รีสอร์ท และโตเกียวดิสนีย์ซีราคาเท่ากัน ¥12,400 ตรงกับวันเสาร์ในเดือนธันวาคมและวันที่ 25–26 ธันวาคม ส่วน ¥8,900 ตรงกับวันที่ 6–8 มกราคม ตลอดสองเดือนนี้เยาวชน (12–17 ปี) จ่าย ¥7,400 ถึง ¥10,200 เด็ก (4–11 ปี) ¥5,300 ถึง ¥5,900 และอายุ 3 ปีลงไปเข้าฟรี ตรวจสอบล่าสุด: ${LAST_CHECKED_PRICES}`,
   },
   {
-    q: "ควรซื้อตั๋วโตเกียวดิสนีย์แลนด์ที่ไหน?",
-    a: "หากชำระเงินด้วยบัตรของคุณได้ ให้ซื้อบนเว็บไซต์หรือแอปทางการของโตเกียวดิสนีย์รีสอร์ท บัตรที่ซื้อที่นั่นใช้ได้ถึงวันเดียวกันของหนึ่งปีหลังวันซื้อ และเปลี่ยนวันออนไลน์ได้โดยไม่มีค่าธรรมเนียม ถ้าหน้าชำระเงินทางการปฏิเสธบัตรต่างประเทศ เอเจนซีท่องเที่ยวออนไลน์ต่างประเทศที่ได้รับอนุญาตอย่าง Klook ก็ขาย 1-Day Passport ระบุวันแบบเดียวกัน แต่ FAQ ของรีสอร์ทกำหนดอายุบัตรประเภทนี้สั้นกว่า คือถึงวันเดียวกันของหนึ่งเดือนหลังวันเข้าชม ทั้งสองสวนไม่ขายบัตรหน้าทางเข้า ตรวจสอบล่าสุด: 2026-11-11",
+    q: "ตั๋วดิสนีย์แลนด์โตเกียวเปลี่ยนวันได้ไหม?",
+    a: `ได้บางส่วน บัตรโตเกียวดิสนีย์แลนด์และโตเกียวดิสนีย์ซีทุกใบระบุหนึ่งสวนและหนึ่งวัน และราคาคือราคาของวันนั้น บัตรที่ซื้อบนเว็บไซต์หรือแอปทางการเปลี่ยนวันออนไลน์ได้โดยไม่มีค่าธรรมเนียมภายในอายุบัตร แต่เปลี่ยนสวนและประเภทบัตรไม่ได้ เลือกวันที่ขายหมดไม่ได้ และคืนเงินด้วยเหตุผลส่วนตัวไม่ได้ บัตรที่ซื้อจาก Klook หรือผู้ขายรายอื่นต้องเปลี่ยนผ่านผู้ขายรายนั้น ตรวจสอบล่าสุด: ${LAST_CHECKED_CHANGES}`,
   },
   {
-    q: "ตั๋วโตเกียวดิสนีย์แลนด์มีอายุนานแค่ไหน?",
-    a: "บัตรเข้าสวนที่ซื้อบนเว็บไซต์หรือแอปทางการใช้ได้ถึงวันเดียวกันของหนึ่งปีหลังวันซื้อ ไม่ใช่หนึ่งปีหลังวันเข้าชม บัตรที่ซื้อผ่านเอเจนซีท่องเที่ยว ร้านสะดวกซื้อ หรือเอเจนซีท่องเที่ยวออนไลน์ต่างประเทศ ใช้ได้ถึงวันเดียวกันของหนึ่งเดือนหลังวันเข้าชม ภายในอายุบัตรเปลี่ยนวันได้ เมื่อหมดอายุแล้วบัตรจะใช้ไม่ได้ ตรวจสอบล่าสุด: 2026-11-11",
+    q: "ตั๋วดิสนีย์แลนด์โตเกียวมีอายุนานแค่ไหน?",
+    a: `บัตรที่ซื้อบนเว็บไซต์หรือแอปทางการใช้ได้ถึงวันเดียวกันของหนึ่งปีหลังวันซื้อ ไม่ใช่หนึ่งปีหลังวันเข้าชม บัตรที่ซื้อจากเอเจนซีท่องเที่ยวหรือร้านสะดวกซื้อในญี่ปุ่น หรือจากเอเจนซีท่องเที่ยวออนไลน์นอกญี่ปุ่นอย่าง Klook ใช้ได้ถึงวันเดียวกันของหนึ่งเดือนหลังวันเข้าชม บัตรที่หมดอายุแล้วใช้ไม่ได้ ตรวจสอบล่าสุด: ${LAST_CHECKED_CHANGES}`,
   },
   {
-    q: "Disney Premier Access คืออะไร และจำเป็นไหม?",
-    a: "Disney Premier Access เป็นบริการเสียเงินแยกจากบัตรเข้าสวน ใช้จองช่วงเวลาเล่นเครื่องเล่นที่กำหนด หรือจองที่ชมโชว์ที่กำหนด ซื้อในแอปทางการของโตเกียวดิสนีย์รีสอร์ทหลังเข้าสวนแล้ว มีจำนวนจำกัดและอาจขายหมด ไม่จำเป็นต้องซื้อ เพราะเครื่องเล่นทุกอย่างยังเล่นได้ด้วยการต่อแถว และ Standby Pass กับ Entry Request แบบฟรียังมีอยู่ ส่วน 40th Anniversary Priority Pass แบบฟรีสิ้นสุดเมื่อ 31 สิงหาคม 2026 ตรวจสอบล่าสุด: 2026-11-11",
+    q: "บัตรระบุวันหรือบัตรไม่ระบุวัน ควรเลือกแบบไหน?",
+    a: `เลือกบัตรระบุวัน 1-Day, After 3 หรือ After 5 Passport แบบระบุวันกำหนดสวนและวันตอนชำระเงิน ซึ่งเป็นสิ่งที่รับประกันการเข้าสวน ส่วนบัตรไม่ระบุวัน (บัตรเข้าสวนที่ไม่ได้ระบุวันหรือสวน เช่น Sponsor Passport หรือ Shareholders' Passport) ยังต้องจองวันและสวนในแอปหรือบนเว็บไซต์ทางการก่อนวันเข้าชม โดยจองได้ตั้งแต่ล่วงหน้าสองเดือนเวลา 14:00 เวลาญี่ปุ่น (Sponsor Passport ล่วงหน้าสามเดือน) และการจองอาจเต็มโควตาของวันนั้น ตรวจสอบล่าสุด: ${LAST_CHECKED_CHANGES}`,
   },
   {
-    q: "ตั๋วโตเกียวดิสนีย์เปิดขายเมื่อไร?",
-    a: `บัตรของวันเดียวกันในอีกสองเดือนข้างหน้าเปิดขายทุกวันตั้งแต่ 14:00 เวลาญี่ปุ่น (12:00 เวลาไทย) — วันเข้าชม 1 มีนาคมเปิดขาย 14:00 ของวันที่ 1 มกราคม — และถ้าเดือนนั้นไม่มีวันที่ตรงกัน จะเริ่มขาย 14:00 ของวันที่ 1 เดือนถัดไป ซื้อได้สูงสุดสิบใบต่อคำสั่งซื้อ และการขายของวันหนึ่งอาจหยุดโดยไม่แจ้งเมื่อถึงจำนวนของวันนั้น ตรวจสอบเมื่อ ${CHECKED}`,
-  },
-  {
-    q: "วันที่ในตั๋วโตเกียวดิสนีย์แลนด์เปลี่ยนได้ไหม?",
-    a: `วันที่ถูกกำหนดตอนซื้อ แต่เปลี่ยนได้ และคืนเงินไม่ได้ การยกเลิกและคืนเงินด้วยเหตุผลส่วนตัวทำไม่ได้ — FAQ ที่พูดถึงสภาพอากาศเลวร้าย แผ่นดินไหว หรือเหตุผลอื่นที่ทำให้ไปในวันที่กำหนดไม่ได้ ก็ชี้ไปที่กฎเดียวกัน บัตรออนไลน์เปลี่ยนวันได้ภายในระยะเวลาที่บัตรมีผล ทั้งก่อนหรือหลังวันที่กำหนด ไม่จำกัดจำนวนครั้ง แต่ละครั้งคิดตามราคาของวันใหม่ ผ่านเว็บไซต์หรือแอปทางการ ไม่ใช่ที่สวน ตรวจสอบเมื่อ ${CHECKED}`,
-  },
-  {
-    q: "วันของฉันขายหมดแล้ว — ยังเข้าได้อยู่ไหม?",
-    a: "ซื้อหน้างานไม่ได้ — วันที่ขายหมดแล้วเข้าสวนไม่ได้ แต่ FAQ ของรีสอร์ทระบุว่าบัตรเข้าสวนที่ขายหมดอาจกลับมาขายอีกโดยไม่แจ้งล่วงหน้า และเมื่อแขกเปลี่ยนบัตรไปวันอื่น ที่เดิมจะกลับมาให้ซื้อออนไลน์ได้อีกบนเว็บไซต์และแอปทางการ จึงควรกลับไปเช็กซ้ำ และเช็กผู้ขายที่ได้รับอนุญาตด้วย ตรวจสอบล่าสุด: 2026-11-11",
-  },
-  {
-    q: "ควรเลือกโตเกียวดิสนีย์แลนด์หรือโตเกียวดิสนีย์ซี?",
-    a: "1-Day Passport ใช้ได้หนึ่งสวน คุณจึงต้องเลือก โตเกียวดิสนีย์แลนด์คือสวนปราสาทแบบคลาสสิก มีพาเหรดและเครื่องเล่นสำหรับครอบครัว เหมาะกับคนมาครั้งแรกและครอบครัวที่มีเด็กเล็ก โตเกียวดิสนีย์ซีเป็นธีมการเดินเรือ มีเอกลักษณ์เฉพาะโตเกียวกว่า บรรยากาศเหมาะกับผู้ใหญ่มากกว่า มีเครื่องดื่มแอลกอฮอล์ และฉลองครบรอบ 25 ปีตั้งแต่เมษายน 2026 ถึงมีนาคม 2027 มาครั้งแรกกับเด็ก เลือกดิสนีย์แลนด์ อยากได้อะไรที่ไม่เหมือนใคร เลือกดิสนีย์ซี",
+    q: "ซื้อตั๋วดิสนีย์แลนด์โตเกียวของแท้จากนอกญี่ปุ่นได้ที่ไหน (ผู้ขายที่ได้รับอนุญาต)?",
+    a: `ซื้อได้บนเว็บไซต์หรือแอปทางการ หรือจากเอเจนซีท่องเที่ยวออนไลน์ที่ได้รับอนุญาตอย่าง Klook FAQ ของโตเกียวดิสนีย์รีสอร์ทระบุเอเจนซีท่องเที่ยวออนไลน์นอกญี่ปุ่นเป็นช่องทางหนึ่งในการซื้อบัตรเข้าสวน ส่วนคำเตือนของรีสอร์ทพูดถึงบัตรจากผู้ขายที่ไม่เป็นทางการ ร้านขายต่อออนไลน์ การประมูล และนายหน้าขายตั๋ว ซึ่งอาจถูกยกเลิกโดยไม่มีการคืนเงิน Klook ขาย 1-Day Passport แบบระบุวันและรับบัตรต่างประเทศ ข้อแลกเปลี่ยนคืออายุบัตรถึงหนึ่งเดือนหลังวันเข้าชม และการเปลี่ยนวันทำผ่าน Klook ไม่ใช่ระบบออนไลน์ของรีสอร์ท ตรวจสอบล่าสุด: ${LAST_CHECKED_CHANGES}`,
   },
 ];
 
@@ -383,11 +493,10 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            ตั๋วโตเกียวดิสนีย์แลนด์ (2026):{" "}<br />ราคา ซื้อที่ไหน และวิธีจอง
+            ตั๋วดิสนีย์แลนด์โตเกียว 2026-27:{" "}<br />ราคาตามวันและวิธีซื้อ
           </h1>
           <p className={styles.heroSubtitle}>
-            บัตรต้องระบุวันที่ ราคาแตกต่างตามวัน ไม่มีจำหน่ายที่หน้าทางเข้า และขอคืนเงินไม่ได้ บทความนี้อธิบายราคาบัตรเข้าสวนสนุก (Passport)
-            ควรซื้อที่ไหน บัตรสำหรับวันที่ต้องการเปิดขายเมื่อไร และควรเลือกสวนไหน
+            ราคาตั๋วดิสนีย์แลนด์โตเกียวของแต่ละวันในเดือนธันวาคมและมกราคม เปลี่ยนวันได้แค่ไหน บัตรมีอายุนานเท่าไร และซื้อบัตรของแท้จากนอกญี่ปุ่นได้ที่ไหน
           </p>
           <div className={styles.heroBadges}>
             {[`อัปเดต ${updatedLabel}`, "ราคาและกฎทางการ", "เปิดขายล่วงหน้า 2 เดือน", "ใช้ Klook หากชำระด้วยบัตรต่างประเทศ"].map((t) => (
@@ -405,17 +514,11 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
         {/* Lead paragraph */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>ตั๋วโตเกียวดิสนีย์แลนด์</strong>ปี 2026 แบบ 1-Day Passport ผู้ใหญ่เริ่มต้น <strong>¥8,900</strong>{" "}
-            อายุ 12–17 ปีเริ่มต้น <strong>¥7,400</strong> และอายุ 4–11 ปีเริ่มต้น <strong>¥5,300</strong> (อายุ 3 ปีลงไปฟรี)
-            โดยราคาจริงขึ้นอยู่กับวันเข้าชม ทั้งสองสวนไม่ขายบัตรหน้าทางเข้า จึงต้องซื้อบนเว็บไซต์หรือแอปทางการของโตเกียวดิสนีย์รีสอร์ท
-            หรือผ่านผู้ขายที่ได้รับอนุญาตอย่าง Klook ถ้าเว็บไซต์ทางการปฏิเสธบัตรของคุณ โดยเปิดขาย
-            <strong>ล่วงหน้าสองเดือน ทุกวันเวลา 14:00 เวลาญี่ปุ่น</strong> (12:00 เวลาไทย)
-            บัตรหนึ่งใบใช้ได้หนึ่งสวนในหนึ่งวัน: โตเกียวดิสนีย์แลนด์เหมาะกับการมาครั้งแรกและเด็กเล็ก
-            ส่วนโตเกียวดิสนีย์ซีเหมาะกับผู้ใหญ่และช่วงครบรอบ 25 ปี (เมษายน 2026 – มีนาคม 2027)
+            <strong>ราคาตั๋วดิสนีย์แลนด์โตเกียว</strong> 1-Day Passport ผู้ใหญ่คือ <strong>¥10,900 ถึง ¥12,400 ในเดือนธันวาคม 2026</strong> และ <strong>¥8,900 ถึง ¥11,900 ในเดือนมกราคม 2027</strong> ตามปฏิทินทางการของโตเกียวดิสนีย์รีสอร์ท (ตรวจสอบเมื่อ {PRICE_CHECKED}) โตเกียวดิสนีย์ซีราคาเท่ากัน อายุ 12–17 ปีจ่าย ¥7,400 ถึง ¥10,200 อายุ 4–11 ปี ¥5,300 ถึง ¥5,900 และอายุ 3 ปีลงไปเข้าฟรี บัตร<strong>ไม่ใช่แบบ open date</strong> ทุกใบผูกกับหนึ่งสวนและหนึ่งวัน มีเพียงบัตรที่ซื้อบนเว็บไซต์หรือแอปทางการที่เปลี่ยนวันได้ (ออนไลน์ ฟรี ภายในอายุบัตรหนึ่งปี) ส่วนสวนและประเภทบัตรเปลี่ยนไม่ได้เลย และไม่มีการคืนเงินด้วยเหตุผลส่วนตัว บัตรแต่ละวันเปิดขาย<strong>ล่วงหน้าสองเดือน ทุกวันเวลา 14:00 เวลาญี่ปุ่น</strong> (12:00 เวลาไทย) บนเว็บไซต์หรือแอปทางการ หรือผ่านผู้ขายที่ได้รับอนุญาตอย่าง Klook และทั้งสองสวนไม่ขายบัตรหน้าทางเข้า
           </p>
           <p className={styles.bodyText}>
-            วันที่ขายหมดแล้วเข้าไม่ได้ คืนเงินไม่ได้ แต่เปลี่ยนวันได้ไม่จำกัดครั้งภายในอายุบัตร ราคาและช่วงอายุตรวจสอบจากหน้าบัตรของรีสอร์ทเมื่อ{" "}
-            {CHECKED} ส่วนอายุบัตรและกฎในสวนตรวจสอบจาก FAQ ทางการเมื่อ 11 พฤศจิกายน 2026 กำลังวางแผนเที่ยวโตเกียวต่อ? ดู{" "}
+            บัตรหนึ่งใบใช้ได้หนึ่งสวนในหนึ่งวัน: โตเกียวดิสนีย์แลนด์เหมาะกับการมาครั้งแรกและเด็กเล็ก ส่วนโตเกียวดิสนีย์ซีเหมาะกับผู้ใหญ่และช่วงครบรอบ 25 ปี (เมษายน 2026 – มีนาคม 2027) วันที่ขายหมดแล้วเข้าไม่ได้ อายุบัตรและกฎการเปลี่ยนวันตรวจสอบซ้ำจากหน้าของรีสอร์ทเมื่อ{" "}
+            {PRICE_CHECKED} ส่วนกฎในสวนตรวจสอบจาก FAQ ทางการเมื่อ 11 พฤศจิกายน 2026 กำลังวางแผนเที่ยวโตเกียวต่อ? ดู{" "}
             <Link href="/th/guides/attractions/teamlab-tokyo-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
               เปรียบเทียบตั๋ว teamLab โตเกียว
             </Link>{" "}
@@ -438,12 +541,12 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>1-Day Passport</p>
-                <p className={styles.verdictStatValue}>ผู้ใหญ่ เริ่มต้น ¥8,900</p>
+                <p className={styles.verdictStatLabel}>1-Day Passport ธ.ค. 2026 / ม.ค. 2027</p>
+                <p className={styles.verdictStatValue}>ผู้ใหญ่ ¥10,900–¥12,400 / ¥8,900–¥11,900</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>ราคา</p>
-                <p className={styles.verdictStatValue}>เปลี่ยนตามวันเข้าชม</p>
+                <p className={styles.verdictStatLabel}>เปลี่ยนวัน</p>
+                <p className={styles.verdictStatValue}>บัตรจากเว็บไซต์ทางการ: ฟรี ทางออนไลน์</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>เปิดขาย</p>
@@ -473,36 +576,32 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </div>
         </div>
 
-        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
-        <HotelStayBlock city="tokyo-disney" />
-
         <EsimCtaTop />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>ตั๋วโตเกียวดิสนีย์แลนด์ปี 2026 ราคาเท่าไร?</h2>
+          <h2 className={styles.sectionTitle}>ตั๋วดิสนีย์แลนด์โตเกียวเดือนธันวาคม 2026 และมกราคม 2027 ราคาเท่าไร?</h2>
           <p className={styles.bodyText}>
-            ผู้ใหญ่เริ่มต้น ¥8,900 — และคำว่า ‘เริ่มต้น’ ในประโยคนี้มีความหมายจริง ๆ โตเกียวดิสนีย์รีสอร์ทระบุว่า
-            บัตรเข้าสวนใช้ราคาแบบผันแปร และค่าบัตรต่างกันตามวันเข้าชม ราคาที่ประกาศจึงเป็นราคาขั้นต่ำ ไม่ใช่ราคา
-            ตายตัว ราคาของวันนั้นจะแสดงเมื่อคุณเลือกวันบนหน้าบัตรทางการ
+            1-Day Passport ผู้ใหญ่ราคา ¥10,900 ถึง ¥12,400 ในเดือนธันวาคม 2026 และ ¥8,900 ถึง ¥11,900 ในเดือนมกราคม 2027 ขึ้นอยู่กับวันเข้าชม โดยโตเกียวดิสนีย์ซีราคาเท่ากัน บัตรช่วงเย็นถูกกว่า: ตลอดสองเดือนนี้ After 3 Passport (เสาร์–อาทิตย์และวันหยุด เข้าตั้งแต่ 15:00) ผู้ใหญ่ ¥7,900 ถึง ¥9,900 และ After 5 Passport (วันธรรมดา เข้าตั้งแต่ 17:00) ผู้ใหญ่ ¥5,400 ถึง ¥7,600
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["ช่วงอายุ", "ครอบคลุมใคร", "1-Day Passport หนึ่งสวน"].map((h) => (
+                    {["วันที่ (ทั้งสองสวน)", "1-Day Passport (ผู้ใหญ่ / เยาวชน / เด็ก)", "After 3 Passport ตั้งแต่ 15:00", "After 5 Passport ตั้งแต่ 17:00"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.band}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.band}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.who}</td>
-                      <td className={styles.tdPrice}>{row.price}</td>
+                  {dateBandRows.map((row) => (
+                    <tr key={row.dates}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.oneDay}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after3}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.after5}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -510,18 +609,218 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_PRICES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/index.html (ราคา)
-            และ https://faq-en.tokyodisneyresort.jp/ (กฎ){" "}
-            ราคาขั้นต่ำและช่วงอายุจากหน้าบัตรเข้าสวนทางการ ตรวจสอบเมื่อ {CHECKED} ส่วนกฎราคาผันแปรเป็นถ้อยคำ
-            จาก FAQ ของรีสอร์ทเอง ที่นี่ไม่ได้ระบุราคาสูงสุด เพราะรีสอร์ทไม่ได้ประกาศเป็นตัวเลขตายตัว — วันหยุด
-            สุดสัปดาห์หรือวันในช่วงครบรอบ 25 ปีของดิสนีย์ซีแพงกว่าราคาขั้นต่ำอย่างเห็นได้ชัด บัตรระบุวันอื่น ๆ ใน
-            โตเกียวพร้อมวันที่ตรวจสอบ อยู่ใน{" "}
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_PRICES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/index/202612/ และ https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (ราคาตามวันและประเภทบัตร ณ 10:35 น. วันที่ 4 ธันวาคม 2026) เยาวชนคืออายุ 12–17 ปี เด็กคืออายุ 4–11 ปี &ldquo;—&rdquo; หมายถึงบัตรนั้นไม่มีขายในวันดังกล่าว (After 3 ขายเฉพาะเสาร์–อาทิตย์และวันหยุด After 5 ขายเฉพาะวันธรรมดา) ราคากำหนดโดยรีสอร์ทและอาจเปลี่ยนได้ ควรเช็กวันของคุณเองก่อนซื้อ
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={thTokyoDisney.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              ซื้อจากผู้ขายที่ได้รับอนุญาต: ตั๋วโตเกียวดิสนีย์บน Klook →
+            </KlookLink>
+          </div>
+          <h3 className={styles.bodyText} style={{ fontWeight: 700, marginTop: "1.5rem" }}>
+            บัตรประเภทอื่นราคาเริ่มต้นเท่าไร?
+          </h3>
+          <p className={styles.bodyText}>
+            รีสอร์ทประกาศราคาต่ำสุดของปีสำหรับบัตรทุกประเภทและทุกช่วงอายุ ตัวเลขในตารางด้านล่างจึงเป็นราคา &ldquo;เริ่มต้น&rdquo; ยกเว้นช่วงราคาของ 1-Day Passport
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["บัตร (หนึ่งสวน)", "ผู้ใหญ่ (18+)", "เยาวชน (12–17)", "เด็ก (4–11)", "เปิดขาย"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row) => (
+                    <tr key={row.ticket}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.junior}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.sale}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_PRICES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/index.html (ราคาขั้นต่ำและกำหนดการเปิดขาย), https://www.tokyodisneyresort.jp/en/ticket/index/202612/ และ https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (ปฏิทินราคารายวัน ณ 10:35 น. วันที่ 4 ธันวาคม 2026){" "}
+            ช่วงราคา 1-Day Passport ผู้ใหญ่คือราคาต่ำสุดและสูงสุดที่แสดงในปฏิทินช่วง {CALENDAR_SPAN} วันหลังจากนี้อาจต่างออกไป จึงควรเช็กวันของคุณเองก่อนซื้อ ราคาเป็นเงินเยนและกำหนดโดยรีสอร์ท แถวบัตรหลายวันอ้างอิง FAQ เรื่องประเภทบัตร ตรวจสอบเมื่อ {CHECKED} บัตรระบุวันอื่น ๆ ในโตเกียวพร้อมวันที่ตรวจสอบ อยู่ใน{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
               ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (ภาษาอังกฤษ)
             </Link>
             {" "}ของเรา
           </p>
         </section>
+
+        {/* Date changes — added 4 Dec 2026 (R03), mirrors the English page. First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เปลี่ยนวัน</span>
+          <h2 className={styles.sectionTitle}>ตั๋วดิสนีย์แลนด์โตเกียวเปลี่ยนวันได้ไหม?</h2>
+          <p className={styles.bodyText}>
+            ได้บางส่วน บัตรทุกใบระบุหนึ่งสวนและหนึ่งวัน และมีเพียงบัตรที่ซื้อบนเว็บไซต์หรือแอปทางการที่เปลี่ยนวันได้ — ทางออนไลน์ ไม่มีค่าธรรมเนียม เมื่อไรก็ได้ภายในอายุบัตรหนึ่งปีนับจากวันซื้อ สวนและประเภทบัตรเปลี่ยนไม่ได้ ใช้ราคาของวันใหม่ เลือกวันที่ขายหมดไม่ได้ และไม่มีการคืนเงินด้วยเหตุผลส่วนตัว ส่วนบัตรจาก Klook ต้องเปลี่ยนผ่าน Klook
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["คำถาม", "กฎของโตเกียวดิสนีย์รีสอร์ท"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {changeRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_CHANGES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/change/howto.html และ https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/
+          </p>
+        </section>
+
+        {/* Validity — added 27 Nov 2026 (R03). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>อายุบัตร</span>
+          <h2 className={styles.sectionTitle}>ตั๋วดิสนีย์แลนด์โตเกียวมีอายุนานแค่ไหน?</h2>
+          <p className={styles.bodyText}>
+            บัตรที่ซื้อบนเว็บไซต์หรือแอปทางการใช้ได้ถึงวันเดียวกันของหนึ่งปีหลัง<strong>วันซื้อ</strong> (ไม่ใช่วันเข้าชม) ส่วนบัตรที่ซื้อจากเอเจนซีท่องเที่ยวหรือร้านสะดวกซื้อในญี่ปุ่น หรือเอเจนซีท่องเที่ยวออนไลน์นอกญี่ปุ่นอย่าง Klook ใช้ได้ถึงวันเดียวกันของหนึ่งเดือนหลัง<strong>วันเข้าชม</strong> บัตรราคาพิเศษช่วงเวลาจำกัดมีอายุสั้นกว่า และบัตรแบบการ์ดใช้ได้ถึงวันที่พิมพ์บนบัตร
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ซื้อบัตรที่ไหน", "ใช้ได้ถึง"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {validityRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.until}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_CHANGES}</strong> · ที่มา: https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/ ถ้าปีหรือเดือนถัดไปไม่มีวันที่ตรงกัน บัตรจะหมดอายุในวันก่อนหน้านั้น
+          </p>
+        </section>
+
+        {/* Dated vs open-dated — added 27 Nov 2026 (R03). First row is the answer. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ระบุวันหรือไม่ระบุวัน</span>
+          <h2 className={styles.sectionTitle}>บัตรระบุวันหรือบัตรไม่ระบุวัน ควรเลือกแบบไหน?</h2>
+          <p className={styles.bodyText}>
+            เลือกบัตรระบุวัน 1-Day, After 3 หรือ After 5 Passport แบบระบุวันกำหนดสวนและวันตอนชำระเงิน ส่วนบัตรไม่ระบุวัน — บัตรที่ไม่ได้ระบุวันหรือสวน เช่น Sponsor Passport หรือ Shareholders&apos; Passport — ยังต้องจองวันและสวนก่อนวันเข้าชม และการจองอาจเต็มโควตาของวันนั้น
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "บัตรระบุวัน", "บัตรไม่ระบุวัน (ไม่ระบุวันหรือสวน)"].map((h) => (
+                      <th key={h || "blank"}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {openRows.map((row) => (
+                    <tr key={row.q}>
+                      <td className={styles.tdProvider}>{row.q}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.dated}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_CHANGES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/change/admission.html (การจองวันเข้าสวน) และ https://www.tokyodisneyresort.jp/en/ticket/index.html (บัตรที่วางขาย)
+          </p>
+        </section>
+
+        {/* Where to buy — added 11 Nov 2026 (R08). First row is the recommendation. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ซื้อที่ไหน</span>
+          <h2 className={styles.sectionTitle}>ซื้อตั๋วดิสนีย์แลนด์โตเกียวของแท้จากนอกญี่ปุ่นได้ที่ไหน (ผู้ขายที่ได้รับอนุญาต)?</h2>
+          <p className={styles.bodyText}>
+            ซื้อบนเว็บไซต์หรือแอปทางการ หรือจากเอเจนซีท่องเที่ยวออนไลน์ที่ได้รับอนุญาตอย่าง Klook โตเกียวดิสนีย์รีสอร์ทระบุเอเจนซีท่องเที่ยวออนไลน์นอกญี่ปุ่นเป็นช่องทางหนึ่งในการซื้อบัตรเข้าสวน ส่วนคำเตือนว่าบัตรอาจถูกยกเลิกโดยไม่มีการคืนเงินนั้นหมายถึงบัตรจากผู้ขายที่ไม่เป็นทางการ เว็บขายต่อ การประมูล และนายหน้าขายตั๋ว
+          </p>
+          <p className={styles.bodyText}>
+            เว็บไซต์หรือแอปทางการให้อายุบัตรยาวที่สุด (หนึ่งปีนับจากวันซื้อ) และเปลี่ยนวันออนไลน์ได้ฟรี ส่วน Klook รับบัตรต่างประเทศ บัตรใช้ได้ถึงหนึ่งเดือนหลังวันเข้าชม และการเปลี่ยนวันทำผ่าน Klook จึงเหมาะเมื่อเว็บไซต์ทางการไม่รับบัตรของคุณ
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ซื้อที่ไหน", "เหมาะกับ", "บัตรใช้ได้ถึง", "หมายเหตุ"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sellerRows.map((row) => (
+                    <tr key={row.where}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_CHANGES}</strong> · ที่มา:
+            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/ (อายุบัตร), https://www.tokyodisneyresort.jp/ticket_info/ticket_resale.html (การขายต่อที่ไม่ได้รับอนุญาต) และ FAQ ของรีสอร์ทเรื่องบัตรเข้าสวน (ไม่ขายหน้างาน การซื้อวันเดียวกัน ข้อยกเว้นของโรงแรมดิสนีย์ ตรวจสอบ {LAST_CHECKED_RULES})
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={thTokyoDisney.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              เว็บไซต์ทางการไม่รับบัตรของคุณ? เช็กที่ Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* R03 (4 Dec 2026): Next step after the where-to-buy answer — Maihama hotels 6.5%,
+            airport bus 5%, Klook eSIM 20% (moved down from below the How-to-book steps and from
+            above the price table). */}
+        <KlookTripPrep
+          label="รอบ ๆ วันเข้าสวน"
+          heading="ควรพักใกล้โตเกียวดิสนีย์รีสอร์ทไหม?"
+          intro="ถ้าวันที่คุณจะไปเป็นวันหยุดสุดสัปดาห์หรือวันในช่วงครบรอบ ควร — รีสอร์ทอยู่ห่างจากสถานีโตเกียว 15 ถึง 20 นาทีด้วยสาย JR Keiyo ซึ่งเป็นการเดินทางที่ต้องทำก่อนประตูเปิดและอีกครั้งหลังพาเหรดกลางคืน การพักที่ไมฮามะหรือห่างออกไปหนึ่งสถานีช่วยประหยัดเวลาเดินทางทั้งตอนเช้าและตอนกลับ"
+          items={thTripPrep}
+          headingLevel={3}
+        />
+        {/* Added 12 Nov 2026: link to the English hotel guide (no translation yet). */}
+        <p className={styles.bodyText}>
+          ถ้ากำลังเลือกโรงแรม{" "}
+          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+            คู่มือโรงแรมโตเกียวดิสนีย์ (ภาษาอังกฤษ)
+          </Link>
+           เปรียบเทียบโรงแรมดิสนีย์ โรงแรมออฟฟิเชียล และโรงแรมพาร์ตเนอร์ ทั้งวิธีไปสวนสนุก สิทธิ์ Happy Entry และวันที่เปิดจองห้อง (โรงแรมดิสนีย์เปิดจองล่วงหน้า 4 เดือน)
+        </p>
+
+        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
+        <HotelStayBlock city="tokyo-disney" />
 
         {/* Q2 — which ticket */}
         <section className={styles.comparisonSection}>
@@ -599,54 +898,15 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </p>
         </section>
 
-        {/* Where to buy — added 11 Nov 2026 (R08). First row is the recommendation. */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>ซื้อที่ไหน</span>
-          <h2 className={styles.sectionTitle}>ควรซื้อตั๋วโตเกียวดิสนีย์แลนด์ที่ไหน?</h2>
-          <p className={styles.bodyText}>
-            หากชำระเงินด้วยบัตรของคุณได้ ให้ซื้อบนเว็บไซต์หรือแอปทางการของโตเกียวดิสนีย์รีสอร์ท — บัตรที่ซื้อที่นั่นใช้ได้หนึ่งปีนับจากวันซื้อ
-            ถ้าเว็บไซต์ปฏิเสธบัตรต่างประเทศ ผู้ขายต่างประเทศที่ได้รับอนุญาตอย่าง Klook ก็ขายบัตรระบุวันแบบเดียวกัน ใช้ได้ถึงหนึ่งเดือนหลังวันเข้าชม
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["ซื้อที่ไหน", "เหมาะกับ", "บัตรใช้ได้ถึง", "หมายเหตุ"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {sellerRows.map((row) => (
-                    <tr key={row.where}>
-                      <td className={styles.tdProvider}>{row.where}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.validity}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_RULES}</strong> · ที่มา:
-            https://faq-en.tokyodisneyresort.jp/answer/680ba03d01fdf7431bafb1d5/ (อายุบัตร) และ FAQ ของรีสอร์ทเรื่องบัตรเข้าสวน (ไม่ขายหน้างาน การซื้อวันเดียวกัน ข้อยกเว้นของโรงแรมดิสนีย์)
-          </p>
-          <div className={styles.pickCtaRow}>
-            <KlookLink href={thTokyoDisney.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              เว็บไซต์ทางการไม่รับบัตรของคุณ? เช็กที่ Klook →
-            </KlookLink>
-          </div>
-        </section>
-
         {/* Q4 — the booking window, sell-outs and refunds, then the CTA stack. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ช่วงเปิดขาย</span>
-          <h2 className={styles.sectionTitle}>ต้องจองตั๋วโตเกียวดิสนีย์ล่วงหน้าไหม?</h2>
+          <h2 className={styles.sectionTitle}>ตั๋วโตเกียวดิสนีย์ขายหมดไหม?</h2>
           <p className={styles.bodyText}>
-            ต้อง และรีสอร์ทก็ตัดทางเลือกอื่นออกไปแล้ว: ไม่มีการขายบัตรเข้าสวนที่โตเกียวดิสนีย์แลนด์และ
+            ขายหมดได้ บัตรแต่ละประเภทมีโควตาขายต่อวัน การขายของวันหนึ่งอาจหยุดโดยไม่แจ้งล่วงหน้าเมื่อถึงโควตา และปฏิทินทางการจะแสดงวันนั้นเป็น &ldquo;X: Tickets unavailable&rdquo; — บัตรที่ขายหมดอาจกลับมาขายอีกโดยไม่แจ้งล่วงหน้า แต่ไม่มีการขายบัตรหน้าทางเข้าให้เป็นทางสำรอง
+          </p>
+          <p className={styles.bodyText}>
+            จึงต้องจองล่วงหน้า และรีสอร์ทก็ตัดทางเลือกอื่นออกไปแล้ว: ไม่มีการขายบัตรเข้าสวนที่โตเกียวดิสนีย์แลนด์และ
             โตเกียวดิสนีย์ซีเลย บัตรสำหรับวันที่ต้องการเปิดขาย<strong>ล่วงหน้าสองเดือน ทุกวันตั้งแต่ 14:00 เวลาญี่ปุ่น</strong>{" "}
             — ตรงกับ 12:00 เวลาไทย — และโควตาของแต่ละวันมีจำกัด การขายหยุดได้โดยไม่แจ้งล่วงหน้าเมื่อหมด ในวันหยุด
             สุดสัปดาห์ วันหยุดนักขัตฤกษ์ของญี่ปุ่น หรือวันในช่วงครบรอบ 25 ปีของดิสนีย์ซี ต้องซื้อให้ทันช่วงเปิดขาย
@@ -672,6 +932,9 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_PRICES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/index.html (กำหนดการเปิดขาย โควตาขายต่อวัน การกลับมาขายบัตรที่ขายหมด) และ https://www.tokyodisneyresort.jp/en/ticket/index/202612/ (สัญลักษณ์ในปฏิทิน)
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             เพราะโควตาแบ่งตามผู้ขายด้วย ไม่ใช่แค่ตามวัน วันที่หมดในช่องทางหนึ่งจึงควรเช็กอีกช่องทาง — และผู้ขาย
             ที่ได้รับอนุญาตก็เป็นทางเลือกที่เชื่อถือได้เมื่อหน้าชำระเงินทางการไม่รับบัตรต่างประเทศ:
@@ -802,22 +1065,6 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             ))}
           </div>
         </section>
-
-        {/* Klook: the stay and the days either side. */}
-        <KlookTripPrep
-          label="รอบ ๆ วันเข้าสวน"
-          heading="ควรพักใกล้โตเกียวดิสนีย์รีสอร์ทไหม?"
-          intro="ถ้าวันที่คุณจะไปเป็นวันหยุดสุดสัปดาห์หรือวันในช่วงครบรอบ ควร — รีสอร์ทอยู่ห่างจากสถานีโตเกียว 15 ถึง 20 นาทีด้วยสาย JR Keiyo ซึ่งเป็นการเดินทางที่ต้องทำก่อนประตูเปิดและอีกครั้งหลังพาเหรดกลางคืน การพักที่ไมฮามะหรือห่างออกไปหนึ่งสถานีช่วยประหยัดเวลาเดินทางทั้งตอนเช้าและตอนกลับ"
-          items={thTripPrep}
-        />
-        {/* Added 12 Nov 2026: link to the English hotel guide (no translation yet). */}
-        <p className={styles.bodyText}>
-          ถ้ากำลังเลือกโรงแรม{" "}
-          <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
-            คู่มือโรงแรมโตเกียวดิสนีย์ (ภาษาอังกฤษ)
-          </Link>
-           เปรียบเทียบโรงแรมดิสนีย์ โรงแรมออฟฟิเชียล และโรงแรมพาร์ตเนอร์ ทั้งวิธีไปสวนสนุก สิทธิ์ Happy Entry และวันที่เปิดจองห้อง (โรงแรมดิสนีย์เปิดจองล่วงหน้า 4 เดือน)
-        </p>
 
         {/* Foreign card / Klook explainer */}
         <section className={styles.bodySection}>
