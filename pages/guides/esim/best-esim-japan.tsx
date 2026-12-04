@@ -1226,7 +1226,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             phone cannot take an eSIM, see{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>buying an airport SIM card at Narita or Haneda</Link> or{" "}
             a router — how much pocket WiFi costs per day is compared in{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi rental in Japan</Link>. Travelling as
+            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan rental prices</Link>. Travelling as
             a group of three or four? The{" "}
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>eSIM vs pocket WiFi in Japan</Link>{" "}
             comparison works out the cost per person for a week, eSIM each against one shared router.

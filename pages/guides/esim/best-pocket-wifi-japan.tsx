@@ -45,7 +45,7 @@ const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
 const SAKURA_REL = "sponsored noopener noreferrer nofollow";
 
 /** Date the official rental pages below were read (Sakura Mobile, Japan Wireless, Ninja WiFi). */
-const OFFICIAL_CHECKED = "2026-11-27";
+const OFFICIAL_CHECKED = "2026-12-04";
 const SAKURA_SRC = "https://www.sakuramobile.jp/travel/wifi/";
 const SAKURA_FUP_SRC =
   "https://support.sakuramobile.jp/hc/en-us/articles/29139634752921--Travel-Pocket-WiFi-I-am-confused-about-unlimited-data-What-does-unlimited-data-service-mean";
@@ -53,26 +53,30 @@ const JW_SRC = "https://www.japan-wireless.com/";
 const JW_RATES_SRC = "https://www.japan-wireless.com/en/rates";
 /**
  * Ninja WiFi's own site refuses automated page loads (HTTP 403), so its plan and pickup
- * pages were read through the search index of ninjawifi.com on 2026-11-27: Infinite
- * Unlimited (SoftBank) ¥1,980 a day tax included, 10GB-a-day plan ¥1,320, 5G unlimited
- * (docomo) ¥2,200; "unlimited plans" may be suspended temporarily above 15GB a day
- * (home page); counter pickup free; Haneda Terminal 3 counter 06:30–23:00 (2F), Kansai
- * Terminal 1 06:30–22:30; the Narita Terminal 3 counter is listed as temporarily closed.
+ * pages were read through the search index of ninjawifi.com (2026-11-27, re-read
+ * 2026-12-04): Infinite Unlimited (SoftBank) ¥1,980 a day tax included, 10GB-a-day plan
+ * ¥1,320, 5G unlimited (docomo) ¥2,200; "unlimited plans" may be suspended temporarily
+ * above 15GB a day (home page); counter pickup free. Airport counter page (12/4): Narita
+ * Terminal 1 06:30–21:30, Terminal 2 07:00–21:00; Haneda Terminal 3 06:30–23:00 (2F);
+ * Kansai Terminal 1 06:30–22:30 with a return box.
  */
-const NINJA_CHECKED = "2026-11-27";
+const NINJA_CHECKED = "2026-12-04";
 const NINJA_PLAN_SRC = "https://ninjawifi.com/en/plan";
 const NINJA_HOME_SRC = "https://ninjawifi.com/en";
 const NINJA_PICKUP_SRC = "https://ninjawifi.com/en/receive/airport.html";
 
 /**
  * Sakura Mobile travel pocket WiFi, as sakuramobile.jp/travel/wifi/ priced it on
- * 2026-11-27 (its price simulator, pricing3.1.js): the regular prices ¥7,500 / ¥9,900 /
+ * 2026-11-27 and again on 2026-12-04 (unchanged; its price simulator, pricing3.1.js
+ * ?20261202): the regular prices ¥7,500 / ¥9,900 /
  * ¥18,300 are now struck through and the long-term discount brings 5 days to ¥6,380, 7
  * days to ¥7,780 and 14 days to ¥10,560 before tax. `yen` below is the tax-included
  * figure the page prints beside each. Unlimited data on docomo 4G/LTE, up to 15
- * connections, 20-hour battery, pickup at Narita, Haneda, Kansai or Fukuoka airport or
- * delivery to a hotel, home or post office, return by prepaid envelope in any Japan Post
- * box by midnight on the return date. JPY only.
+ * connections, 20-hour battery, pickup at the counters at Narita (Terminal 1 South Wing
+ * and Terminal 2), Haneda (Terminals 2 and 3), Kansai (Terminal 1) or Fukuoka airport —
+ * New Chitose and Chubu via the post office inside the airport — or delivery to a hotel,
+ * home or post office, return by prepaid envelope in any Japan Post box by midnight on
+ * the return date. JPY only.
  */
 const SAKURA_PRICES: { days: number; yen: number; regular: number }[] = [
   { days: 5, yen: 7018, regular: 7500 },
@@ -89,8 +93,8 @@ const SAKURA_DAY_LOW = perDay(SAKURA_PRICES[2]);
 const SAKURA_DAY_HIGH = perDay(SAKURA_PRICES[0]);
 const NINJA_DAY = yen(1980);
 /** Japan Wireless: site headline and the 14-day estimate its rates page printed (taxes included). */
-const JW_FROM = "US$4.68";
-const JW_14 = "US$88.95";
+const JW_FROM = "US$4.64";
+const JW_14 = "US$88.05";
 
 /** One row per option for the main comparison table. First row is the conclusion. */
 const compareRows = [
@@ -100,8 +104,11 @@ const compareRows = [
     price: `${SAKURA_DAY_LOW}–${SAKURA_DAY_HIGH} a day (${SAKURA_7} for 7 days, tax incl.)`,
     data: "Unlimited · docomo 4G/LTE · 10GB a day guaranteed at high speed",
     devices: "Up to 15",
-    pickup: "Narita, Haneda, Kansai or Fukuoka airport; or hotel, home or post office delivery",
-    ret: "Prepaid envelope, any Japan Post box",
+    narita: "Yes · T1 South Wing, T2",
+    haneda: "Yes · T2, T3",
+    kansai: "Yes · T1",
+    other: "Fukuoka airport; hotel, home or post office delivery",
+    ret: "Prepaid envelope in any Japan Post box by midnight on the last day",
     href: SAKURA_URL,
     kind: "sakura" as const,
   },
@@ -111,8 +118,11 @@ const compareRows = [
     price: `${NINJA_DAY} a day on its own site; Klook price on the listing`,
     data: `${AIRPORT.data} · ${AIRPORT.network}`,
     devices: `Up to ${AIRPORT.maxDevices}`,
-    pickup: "Airport counter (Narita, Haneda, Kansai, Chubu, New Chitose, Fukuoka, Naha and others)",
-    ret: AIRPORT.returnBy,
+    narita: "Yes · T1 06:30–21:30, T2 07:00–21:00",
+    haneda: "Yes · T3 06:30–23:00",
+    kansai: "Yes · T1 06:30–22:30",
+    other: "Chubu, New Chitose, Fukuoka, Naha and other airport counters",
+    ret: `${AIRPORT.returnBy} (Kansai also has a return box)`,
     href: AIRPORT.affiliateUrl,
     kind: "klook" as const,
   },
@@ -122,7 +132,10 @@ const compareRows = [
     price: "See current price on Klook",
     data: `${HOTEL.data} · ${HOTEL.network}`,
     devices: `Up to ${HOTEL.maxDevices}`,
-    pickup: "Hotel delivery in Tokyo, Osaka, Nagoya, Fukuoka and Hokkaido only",
+    narita: "No",
+    haneda: "No",
+    kansai: "No",
+    other: "Hotel delivery in Tokyo, Osaka, Nagoya, Fukuoka and Hokkaido only",
     ret: HOTEL.returnBy,
     href: HOTEL.affiliateUrl,
     kind: "klook" as const,
@@ -133,7 +146,10 @@ const compareRows = [
     price: `From ${JW_FROM} a day (${JW_14} for 14 days, taxes incl.)`,
     data: "Unlimited, no daily cap · SoftBank 4G",
     devices: "Up to 8",
-    pickup: "Narita, Haneda or Kansai airport counter; or hotel delivery",
+    narita: "Yes · counter",
+    haneda: "Yes · counter",
+    kansai: "Yes · counter",
+    other: "Hotel or home delivery",
     ret: "Prepaid envelope in a post box by noon the day after the rental ends",
     href: JW_RATES_SRC,
     kind: "official" as const,
@@ -144,7 +160,10 @@ const compareRows = [
     price: `From ${KLOOK_ESIM_FROM} (Klook's from-price; plan not stated)`,
     data: "Unlimited plans: high speed up to 10GB a day · SoftBank 5G / IIJ (Docomo)",
     devices: "1 phone (tethering allowed)",
-    pickup: "QR code by email, before you fly",
+    narita: "Not needed",
+    haneda: "Not needed",
+    kansai: "Not needed",
+    other: "QR code by email, before you fly",
     ret: "Nothing to return",
     href: klookEsim.url,
     kind: "klook" as const,
@@ -155,7 +174,10 @@ const compareRows = [
     price: `${SIMBYE_WEEK_PRICE} for ${SIMBYE_WEEK_DAYS} days unlimited, with our code`,
     data: "Unlimited: 2GB a day at full speed, then 1 Mbps · all four networks",
     devices: "1 phone (tethering allowed)",
-    pickup: "QR code by email, before you fly",
+    narita: "Not needed",
+    haneda: "Not needed",
+    kansai: "Not needed",
+    other: "QR code by email, before you fly",
     ret: "Nothing to return",
     href: SIMBYE_URL,
     kind: "simbye" as const,
@@ -189,15 +211,15 @@ const faqItems = [
     a: `About ${SAKURA_DAY_LOW} to ${NINJA_DAY} a day for unlimited data. Sakura Mobile charges ${SAKURA_5} for 5 days, ${SAKURA_7} for 7 and ${SAKURA_14} for 14 (tax included, ${SAKURA_DAY_LOW}–${SAKURA_DAY_HIGH} a day), Ninja WiFi lists ${NINJA_DAY} a day for its Infinite Unlimited plan, and Japan Wireless advertises from ${JW_FROM} a day (all on the companies' own sites, ${OFFICIAL_CHECKED}). The price is per router, not per person.`,
   },
   {
-    q: "Where do I pick up pocket WiFi at Narita or Haneda?",
-    a: `At the rental company's counter in the arrivals area, booked before you fly. Ninja WiFi's Haneda counter is on the 2nd floor of Terminal 3 (06:30–23:00) and its Kansai counter in the Terminal 1 arrivals lobby (06:30–22:30); its Narita Terminal 3 counter is listed as temporarily closed (ninjawifi.com, ${NINJA_CHECKED}). Sakura Mobile and Japan Wireless also hand routers over at Narita, Haneda and Kansai, or deliver to your hotel.`,
+    q: "Where do I pick up pocket WiFi at Narita, Haneda or Kansai?",
+    a: `At the rental company's counter in arrivals, booked before you fly. Ninja WiFi hands over at Narita Terminal 1 (06:30–21:30) and Terminal 2 (07:00–21:00), Haneda Terminal 3 (2F, 06:30–23:00) and Kansai Terminal 1 (06:30–22:30) (ninjawifi.com, ${NINJA_CHECKED}); Sakura Mobile at Narita Terminal 1 South Wing and Terminal 2, Haneda Terminals 2 and 3 and Kansai Terminal 1; Japan Wireless at Narita, Haneda and Kansai, or by hotel delivery (official sites, ${OFFICIAL_CHECKED}).`,
   },
   {
     q: "Is unlimited pocket WiFi really unlimited?",
     a: `Not always. Japan Wireless states no fair-usage policy and no throttling; Sakura Mobile guarantees 10GB a day at high speed and may slow the router above that; Ninja WiFi says its unlimited plans may be suspended temporarily above 15GB in a day (each company's own site, ${OFFICIAL_CHECKED}). The limit matters most when several people stream or run a laptop on one router.`,
   },
   {
-    q: "Is pocket WiFi or eSIM better for Japan?",
+    q: "Pocket WiFi or eSIM — which is better for Japan?",
     a: `For one or two people, an eSIM: Simbye's ${SIMBYE_WEEK_DAYS}-day unlimited plan is ${SIMBYE_WEEK_PRICE} with our code (checked ${pricesCheckedAt}) against ${SAKURA_7} for a 7-day Sakura Mobile router, and there is nothing to collect, charge or return. A pocket WiFi is better when three or more people or devices share it, or when a phone cannot take an eSIM.`,
   },
 ];
@@ -211,10 +233,12 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } })
 // 2026-11-18 (R05): title leads with per-day rental prices; H1 adds "Japan WiFi rental".
 // 2026-11-27 (R02): "Pocket WiFi Rental in Japan (2026): Prices Compared", the shape the
 // top results use; brand dropped from the title to stay within 60 characters.
-const TITLE = "Pocket WiFi Rental in Japan (2026): Prices Compared";
-const HEADLINE = "Pocket WiFi Rental in Japan (2026): Prices Compared";
+// 2026-12-04 (R02): title leads with the head query "pocket WiFi Japan" and carries
+// "Japan WiFi rental"; the main table gains Narita / Haneda / Kansai pickup columns.
+const TITLE = "Pocket WiFi Japan 2026: Japan WiFi Rental Prices (+ eSIM)";
+const HEADLINE = "Pocket WiFi Japan 2026: Japan WiFi Rental Prices Compared (+ eSIM)";
 const DESCRIPTION =
-  "Pocket WiFi Japan price: a rental costs ¥830–¥1,980 a day. Pick up at Narita, Haneda or Kansai or get hotel delivery. Solo? A Klook eSIM costs less.";
+  "Pocket WiFi Japan: Japan WiFi rental costs ¥830–¥1,980 a day (Sakura Mobile, Ninja WiFi), picked up at Narita, Haneda or Kansai. Solo? An eSIM costs less.";
 
 export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -278,7 +302,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Pocket WiFi Rental in Japan", item: "https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan" },
+                { "@type": "ListItem", position: 4, name: "Pocket WiFi Japan", item: "https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan" },
               ],
             }),
           }}
@@ -300,7 +324,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Pocket WiFi Rental in Japan</span>
+          <span className={styles.breadCurrent}>Pocket WiFi Japan</span>
         </div>
       </div>
 
@@ -311,7 +335,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Pocket WiFi Rental in Japan (2026): <br />Prices Compared
+            Pocket WiFi Japan 2026: <br />Japan WiFi Rental Prices Compared (+ eSIM)
           </h1>
           <p className={styles.heroSubtitle}>
             Unlimited-data routers from Sakura Mobile, Japan Wireless and Ninja WiFi (on Klook),
@@ -342,15 +366,15 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
         {/* Lead answer: price per day, pickup/return, router or eSIM — in numbers */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A pocket WiFi rental in Japan costs about {SAKURA_DAY_LOW} to {NINJA_DAY} a day for
-            unlimited data: Sakura Mobile charges {SAKURA_7} for 7 days and {SAKURA_14} for 14 days,
-            tax included, Ninja WiFi lists {NINJA_DAY} a day for its unlimited plan and Japan Wireless
-            starts from {JW_FROM} a day (each company&apos;s own site, checked {OFFICIAL_CHECKED}). You
-            collect the router at an airport counter at Narita, Haneda or Kansai, or have it delivered
-            to your hotel, and return it at the counter or in a prepaid envelope in any Japan Post box.
-            Travelling alone, a Klook eSIM (from {KLOOK_ESIM_FROM}) or Simbye&apos;s {SIMBYE_WEEK_DAYS}-day
-            unlimited eSIM at {SIMBYE_WEEK_PRICE} costs less than the {SAKURA_7} a 7-day router does,
-            and there is nothing to pick up or return.
+            A pocket WiFi rental in Japan costs {SAKURA_DAY_LOW}–{NINJA_DAY} a day for unlimited data at
+            Sakura Mobile ({SAKURA_7} for 7 days, {SAKURA_14} for 14, tax included) and Ninja WiFi
+            ({NINJA_DAY} a day), and from {JW_FROM} a day at Japan Wireless, on each company&apos;s own
+            site (checked {OFFICIAL_CHECKED}). For one person on a trip of 7 days or less, an eSIM is
+            cheaper: Simbye&apos;s {SIMBYE_WEEK_DAYS}-day unlimited eSIM is {SIMBYE_WEEK_PRICE} with our code
+            against {SAKURA_7} for the cheapest 7-day router, and a Klook eSIM starts from {KLOOK_ESIM_FROM}.
+            All three rental companies hand routers over at Narita, Haneda and Kansai airports; Sakura Mobile
+            and Japan Wireless also deliver to your hotel and take the router back in a prepaid envelope in a
+            Japan Post box.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
             <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
@@ -381,7 +405,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Company", "Best for", "Price per day", "Data · network", "Devices", "Pickup", "Return", ""].map((h, i) => (
+                    {["Company", "Best for", "Price per day", "Data · network", "Devices", "Narita pickup", "Haneda pickup", "Kansai pickup", "Other pickup", "Return", ""].map((h, i) => (
                       <th key={h || `c${i}`}>{h}</th>
                     ))}
                   </tr>
@@ -394,7 +418,10 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                       <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.data}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.devices}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.pickup}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.narita}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.haneda}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.kansai}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.other}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
                         {row.kind === "klook" ? (
@@ -424,9 +451,11 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             <a href={SAKURA_FUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its unlimited-data FAQ</a>,{" "}
             <a href={JW_SRC} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless</a> and{" "}
             <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">its rates page</a>,{" "}
-            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">Ninja WiFi plans</a>. Sakura
-            Mobile&apos;s per-day figures are its 14-day and 5-day tax-included totals divided by the days. Devices,
-            pickup and return for the two Klook WiFi rows are what their Klook listings state (read {specsCheckedAt});
+            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">Ninja WiFi plans</a> and{" "}
+            <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">airport counters</a>. Sakura
+            Mobile&apos;s per-day figures are its 14-day and 5-day tax-included totals divided by the days; its
+            terminals are from its pickup FAQ. Ninja WiFi&apos;s counter hours are from its own counter page; devices
+            and return for the two Klook WiFi rows are what their Klook listings state (read {specsCheckedAt});
             Klook rental prices change by date and currency, so check them on the listing. The Klook eSIM figure is
             the listing&apos;s from-price (read 6 Nov 2026); the Simbye price is from our daily price check ({pricesCheckedAt}).
           </p>
@@ -606,18 +635,18 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
         {/* Pickup and return */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Pickup &amp; return</span>
-          <h2 className={styles.sectionTitle}>Where Do I Pick Up Pocket WiFi at Narita or Haneda?</h2>
+          <h2 className={styles.sectionTitle}>Where Do I Pick Up Pocket WiFi at Narita, Haneda or Kansai?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1.5rem" }}>
-            You pick up pocket WiFi at Narita or Haneda from the rental company&apos;s counter in arrivals,
-            booked before you fly, or have it delivered to your hotel instead. Ninja WiFi&apos;s Haneda
-            counter is on the 2nd floor of Terminal 3 (06:30–23:00) and its Kansai counter in the Terminal
-            1 arrivals lobby (06:30–22:30), with free counter pickup; its Narita Terminal 3 counter is
-            listed as temporarily closed (
+            You pick up pocket WiFi at the rental company&apos;s counter in the arrivals area of Narita, Haneda
+            or Kansai, booked before you fly, or have it delivered to your hotel instead. Ninja WiFi&apos;s
+            counters are at Narita Terminal 1 (06:30–21:30) and Terminal 2 (07:00–21:00), Haneda Terminal 3,
+            2nd floor (06:30–23:00) and Kansai Terminal 1 (06:30–22:30, with a return box), and counter pickup
+            is free (
             <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com airport counters</a>,
-            checked {NINJA_CHECKED}). Sakura Mobile hands over at Narita, Haneda, Kansai and Fukuoka airports
-            or delivers to a hotel, home or post office, with a post-box return by midnight on the return
-            date; Japan Wireless has counters at Narita, Haneda and Kansai or delivers to your hotel (official
-            sites, {OFFICIAL_CHECKED}).
+            checked {NINJA_CHECKED}). Sakura Mobile hands over at Narita Terminal 1 South Wing and Terminal 2,
+            Haneda Terminals 2 and 3, Kansai Terminal 1 and Fukuoka, or delivers to a hotel, home or post office,
+            with a post-box return by midnight on the return date; Japan Wireless has counters at Narita, Haneda
+            and Kansai or delivers to your hotel (official sites, {OFFICIAL_CHECKED}).
           </p>
           <div className={styles.stepsList}>
             {[
@@ -878,7 +907,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
         {/* Router or eSIM — short answer only; the full comparison lives on pocket-wifi-vs-esim-japan */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The other option</span>
-          <h2 className={styles.sectionTitle}>Pocket WiFi or eSIM for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Pocket WiFi or eSIM — Which Is Better for Japan?</h2>
           <p className={styles.bodyText}>
             Get a pocket WiFi if three or more people or devices will share one connection; get an eSIM if
             you travel alone or as a couple with one phone each. A {SIMBYE_WEEK_DAYS}-day unlimited Simbye

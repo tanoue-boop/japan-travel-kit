@@ -264,7 +264,9 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
             included, from its{" "}
             <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">official price simulator</a>{" "}
             (long-term discount applied). Dollars at ¥{JPY_PER_USD} = $1 (ECB reference rate, {FX.date}); Sakura Mobile
-            charges in yen only.
+            charges in yen only. Ninja WiFi and Japan Wireless day rates and their Narita, Haneda and Kansai counters
+            are compared on the{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>Japan WiFi rental prices</Link> page.
           </p>
           <div style={btnRow}>
             <a href={SIMBYE_URL} target="_blank" rel={SPONSORED_REL} className={styles.pickCta}>
@@ -518,7 +520,7 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/esim/best-pocket-wifi-japan", title: "Pocket WiFi Rental in Japan (2026): Prices Compared" },
+              { href: "/guides/esim/best-pocket-wifi-japan", title: "Pocket WiFi Japan 2026: Japan WiFi Rental Prices (+ eSIM)" },
               { href: "/guides/esim/japan-sim-card-vs-esim-2026", title: "Japan SIM Card vs eSIM (2026)" },
               { href: "/guides/esim/best-esim-japan", title: "Best eSIM for Japan 2026" },
               { href: "/guides/esim/japan-esim-family-group", title: "Japan eSIM for Families: Shared Data vs One eSIM Each" },
