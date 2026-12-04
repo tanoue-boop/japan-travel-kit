@@ -128,7 +128,7 @@ export default function KoNisekoLiftTicketPage({ updated }: { updated: PageUpdat
               <>
                 {CHECKED} 확인. 매표소 가격입니다. 출처: {ext(OFFICIAL, "niseko.ne.jp/en/lift/")},{" "}
                 {ext(HANAZONO, "hanazononiseko.com 리프트권")}, {ext(ANNUPURI, "annupuri.info/en/lift-tickets/")}.{" "}
-                가는 방법은 <Link href="/guides/transport/sapporo-to-niseko-transfer" hrefLang="en" style={linkStyle}>삿포로에서 니세코 가는 법(영어)</Link>, 숙박 지역은 <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>니세코 숙박 지역 가이드(영어)</Link>, 강습과 가이드 투어는 <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>니세코 스키 투어</Link>를 보세요.
+                가는 방법은 <Link href="/ko/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>삿포로에서 니세코 가는 법</Link>, 숙박 지역은 <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>니세코 숙박 지역 가이드(영어)</Link>, 강습과 가이드 투어는 <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>니세코 스키 투어</Link>를 보세요.
               </>
             ),
           },
@@ -189,7 +189,7 @@ export default function KoNisekoLiftTicketPage({ updated }: { updated: PageUpdat
       }}
       links={
         <p className={styles.bodyText}>
-          공항이나 시내에서 가는 방법은 겨울 스키 버스 시간표가 있는 <Link href="/guides/transport/sapporo-to-niseko-transfer" hrefLang="en" style={linkStyle}>삿포로에서 니세코 가는 버스(영어)</Link>를 보세요.{" "}
+          공항이나 시내에서 가는 방법은 겨울 스키 버스 시간표가 있는 <Link href="/ko/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>삿포로에서 니세코 가는 버스</Link>를 보세요.{" "}
           리프트 가까이 묵을 곳은 히라후, 니세코 빌리지, 안누푸리, 굿찬을 비교한 <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>니세코 숙박 지역 가이드(영어)</Link>에 정리했습니다.{" "}
           강습과 4개 구역은 <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>니세코 스키 투어</Link>와{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 홋카이도의 다른 겨울 일정은{" "}

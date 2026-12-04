@@ -259,8 +259,8 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               จะไปลานสกีเลยใช่ไหม? ดูรถบัสสกีจากสนามบินได้ที่{" "}
-              <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-                ซัปโปโรไปนิเซโกะในฤดูหนาว (ภาษาอังกฤษ)
+              <Link href="/th/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
+                ซัปโปโรไปนิเซโกะในฤดูหนาว
               </Link>
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -348,8 +348,8 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
               เทศกาลหิมะซัปโปโร
             </Link>{" "}
             ที่เมืองคึกคัก ให้จองห้องพักก่อน หากต้องการนำกระเป๋าสกีเดินทางตรงไปยังลานสกี{" "}
-            <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-              รถรับส่งไปนิเซโกะ (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
+              รถรับส่งไปนิเซโกะ
             </Link>{" "}
             ก็ออกจากสนามบินเดียวกัน
           </p>
@@ -397,7 +397,7 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
 
         <Related
           items={[
-            { href: "/guides/transport/sapporo-to-niseko-transfer", title: "ซัปโปโรไปนิเซโกะในฤดูหนาว: รถบัสสกี รถไฟ และรถรับส่ง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/sapporo-to-niseko-transfer", title: "ซัปโปโรไปนิเซโกะในฤดูหนาว: รถบัสสกี รถไฟ และรถรับส่ง" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "แผนเที่ยวซัปโปโร 3 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคาและคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/sapporo-snow-festival-tours", title: "เทศกาลหิมะซัปโปโร" },

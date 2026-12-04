@@ -128,7 +128,7 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
               <>
                 查核日：{CHECKED}。櫃檯價格。資料來源：{ext(OFFICIAL, "niseko.ne.jp/en/lift/")}、
                 {ext(HANAZONO, "hanazononiseko.com 纜車票")}、{ext(ANNUPURI, "annupuri.info/en/lift-tickets/")}。
-                交通方式：<Link href="/guides/transport/sapporo-to-niseko-transfer" hrefLang="en" style={linkStyle}>札幌到二世谷交通（英文）</Link>；
+                交通方式：<Link href="/zh-tw/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>札幌到二世谷交通</Link>；
                 住宿區域：<Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿區域（英文）</Link>；
                 滑雪課程與導覽行程：<Link href="/zh-tw/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>。
               </>
@@ -191,7 +191,7 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
       }}
       links={
         <p className={styles.bodyText}>
-          從機場或市區前往：<Link href="/guides/transport/sapporo-to-niseko-transfer" hrefLang="en" style={linkStyle}>札幌到二世谷巴士（英文）</Link>，附冬季滑雪巴士時刻。{" "}
+          從機場或市區前往：<Link href="/zh-tw/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>札幌到二世谷巴士</Link>，附冬季滑雪巴士時刻。{" "}
           纜車附近的住宿：<Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿區域（英文）</Link>，比較 Hirafu、Village、Annupuri 與俱知安。{" "}
           滑雪課程與四大區域，請見 <Link href="/zh-tw/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>與{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>日本滑雪行程（英文）</Link>。北海道其他冬季行程，請見{" "}

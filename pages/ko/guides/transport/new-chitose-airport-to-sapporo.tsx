@@ -261,8 +261,8 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               스키장으로 바로 간다면{" "}
-              <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-                겨울철 삿포로에서 니세코 가는 법(영어)
+              <Link href="/ko/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
+                겨울철 삿포로에서 니세코 가는 법
               </Link>
               에서 공항 출발 스키 버스를 확인하세요. 개장일과 리프트권은{" "}
               <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>
@@ -355,8 +355,8 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
               삿포로 눈축제
             </Link>
             로 도시가 붐비는 2월에는 숙소부터 예약하세요. 스키 가방을 들고 스키장까지 바로 간다면{" "}
-            <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-              니세코행 교통편(영어)
+            <Link href="/ko/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
+              니세코행 교통편
             </Link>
             도 신치토세 공항에서 출발합니다.{" "}
             <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>
@@ -409,7 +409,7 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
 
         <Related
           items={[
-            { href: "/guides/transport/sapporo-to-niseko-transfer", title: "겨울철 삿포로에서 니세코 가는 법: 스키 버스, 열차, 픽업(영어)" },
+            { href: "/ko/guides/transport/sapporo-to-niseko-transfer", title: "겨울철 삿포로에서 니세코 가는 법: 스키 버스, 열차, 픽업" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "삿포로 3일 일정(영어)" },
             { href: "/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스(2026): 가격과 이득인 경우(영어)" },
             { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제 투어" },

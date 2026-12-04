@@ -128,7 +128,7 @@ export default function ThNisekoLiftTicketPage({ updated }: { updated: PageUpdat
               <>
                 ตรวจสอบ {CHECKED} ราคาที่เคาน์เตอร์ แหล่งข้อมูล: {ext(OFFICIAL, "niseko.ne.jp/en/lift/")},{" "}
                 {ext(HANAZONO, "หน้าบัตรลิฟต์ hanazononiseko.com")}, {ext(ANNUPURI, "annupuri.info/en/lift-tickets/")}{" "}
-                การเดินทาง: <Link href="/guides/transport/sapporo-to-niseko-transfer" hrefLang="en" style={linkStyle}>ซัปโปโรไปนิเซโกะ (ภาษาอังกฤษ)</Link>{" "}
+                การเดินทาง: <Link href="/th/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>ซัปโปโรไปนิเซโกะ</Link>{" "}
                 ย่านที่พัก: <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>พักที่ไหนในนิเซโกะ (ภาษาอังกฤษ)</Link>{" "}
                 คอร์สเรียนสกีและทัวร์พร้อมไกด์: <Link href="/th/guides/attractions/niseko-ski-tours" style={linkStyle}>เล่นสกีนิเซโกะ</Link>
               </>
@@ -191,7 +191,7 @@ export default function ThNisekoLiftTicketPage({ updated }: { updated: PageUpdat
       }}
       links={
         <p className={styles.bodyText}>
-          การเดินทางจากสนามบินหรือในเมือง: <Link href="/guides/transport/sapporo-to-niseko-transfer" hrefLang="en" style={linkStyle}>รถบัสซัปโปโรไปนิเซโกะ (ภาษาอังกฤษ)</Link> พร้อมเวลารถบัสสกีฤดูหนาว{" "}
+          การเดินทางจากสนามบินหรือในเมือง: <Link href="/th/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>รถบัสซัปโปโรไปนิเซโกะ</Link> พร้อมเวลารถบัสสกีฤดูหนาว{" "}
           ที่พักใกล้ลิฟต์: <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>พักที่ไหนในนิเซโกะ (ภาษาอังกฤษ)</Link> เทียบ Hirafu, Village, Annupuri และ Kutchan{" "}
           คอร์สเรียนสกีและทั้ง 4 พื้นที่ ดู <Link href="/th/guides/attractions/niseko-ski-tours" style={linkStyle}>เล่นสกีนิเซโกะ</Link> และ{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางเล่นสกีญี่ปุ่น (ภาษาอังกฤษ)</Link> วันอื่นในฮอกไกโดช่วงฤดูหนาว ดู{" "}

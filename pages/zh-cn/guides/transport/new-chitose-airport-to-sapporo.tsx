@@ -259,8 +259,8 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               要直接去滑雪场？请看
-              <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-                冬季札幌到二世古（英文）
+              <Link href="/zh-cn/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
+                冬季札幌到二世谷交通
               </Link>
               ，里面有从机场出发的滑雪巴士。
             </p>
@@ -349,8 +349,8 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
               札幌雪祭
             </Link>
             期间市区住宿紧张，请先订好酒店；如果要带着滑雪板包直接去雪场，
-            <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-              二世古接送（英文）
+            <Link href="/zh-cn/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
+              二世谷接送
             </Link>
             也从同一座机场出发。
           </p>
@@ -403,7 +403,7 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
 
         <Related
           items={[
-            { href: "/guides/transport/sapporo-to-niseko-transfer", title: "冬季札幌到二世古：滑雪巴士、电车与接送（英文）" },
+            { href: "/zh-cn/guides/transport/sapporo-to-niseko-transfer", title: "冬季札幌到二世谷：滑雪巴士、JR 列车与接送" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "札幌 3 日游行程（英文）" },
             { href: "/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券（2026）：价格与是否划算（英文）" },
             { href: "/zh-cn/guides/attractions/sapporo-snow-festival-tours", title: "札幌雪祭" },
