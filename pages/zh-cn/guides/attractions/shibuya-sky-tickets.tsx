@@ -50,9 +50,9 @@ const ROUTE = "/zh-cn/guides/attractions/shibuya-sky-tickets";
 // 16 Nov 2026 (C01): the search term 涩谷SKY门票 leads; H1 in the same word order.
 // 23 Nov 2026 (C01): still 0% CTR at 6.9; Bing shows the page for 涩谷sky官网预约, so the
 // booking method leads the title, H1 and meta, with a 官网怎么预约 H2 under the lead.
-const TITLE = "涩谷SKY门票 官网预约方法 2026：¥2,700起";
+const TITLE = "涩谷SKY门票 2026：官网预约时间・价格・日落时段";
 const DESC =
-  "涩谷SKY门票官网预约方法2026：两周前日本时间00:00开售，选日期・时段・张数后付款。成人¥2,700／¥3,400，境外卡付不了可用Klook。";
+  "涩谷SKY门票：官网成人¥2,700／15:00起¥3,400，窗口贵¥300；两周前日本时间00:00开售，日落时段最先售罄。";
 
 const SHIBUYA_SKY_URL = klookFor(shibuyaSkyTicketUrl, LOCALE);
 const GYG_SLUG = "zh-cn-shibuya-sky-tickets";
@@ -410,7 +410,7 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle}>
-            涩谷SKY门票 官网预约方法 2026： <br />价格、开售时间与日落时段
+            涩谷SKY门票 2026： <br />官网预约时间、价格与日落时段
           </h1>
           <p className={styles.heroSubtitle}>
             东京最好的露天观景体验，位于涩谷十字路口上方 229 米。票价分为两档，提前两周开放预订，
@@ -434,8 +434,8 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         {/* Lead paragraph */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>2026 年涩谷SKY官网成人门票价格为：15:00 前入场 ¥2,700，15:00 起入场 ¥3,400，每个入场日期的门票均在该日期前两周的日本时间 00:00 开售。</strong>
-            日落时段最先售罄，想看日落就在开售时立即下单。自 2024 年 7 月起许多境外发行的信用卡无法在官网付款，这种情况可改用 Klook 购买。
+            <strong>2026 年涩谷SKY成人门票：官网 15:00 前入场 ¥2,700、15:00 起入场 ¥3,400，14 楼窗口 ¥3,000／¥3,700；每个入场日期的门票均在该日期前两周的日本时间 00:00（北京时间前一天 23:00）开售。</strong>
+            日落时段最先售罄：2026 年 12 月东京日落为 16:28～16:37（日本国立天文台），日落时段约为 15:30～16:00 入场，想看日落就在开售时立即下单。自 2024 年 7 月起许多境外发行的信用卡无法在官网付款，这种情况可改用 Klook 购买。
           </p>
           <p className={styles.bodyText}>
             <strong>SHIBUYA SKY（涩谷天空）门票可在线购买，成人 10:00～14:59 入场票价为 ¥2,700，15:00～21:20 入场票价为
@@ -720,6 +720,26 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             <strong>最后核查：{LAST_CHECKED}</strong> · 来源：2026 年东京日落时间，出自
             <a href={NAOJ_URL} target="_blank" rel="noopener" style={sourceLink}>日本国立天文台</a>
             ；其他年份相差一两分钟。“建议入场时间”为日落前 30～60 分钟，是本攻略的建议，并非运营方规定。
+          </p>
+          {/* R05 (4 Dec 2026): December sunset slot, NAOJ daily table for Tokyo, December 2026. */}
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>12 月涩谷SKY日落时段是几点？</h2>
+          <p className={styles.bodyText}>预约约 15:30～16:00 入场：2026 年 12 月东京日落在 1～13 日为 16:28，到 31 日也只到 16:37，这些入场时间全部属于 ¥3,400（窗口 ¥3,700）时段。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead><tr><th>日期（2026 年）</th><th>东京日落</th><th>建议预约入场</th><th>成人（官网）</th></tr></thead>
+                <tbody>
+                  <tr><td colSpan={4} style={{ fontSize: "0.9rem" }}><strong>结论：12 月请在入场日前两周的日本时间 00:00 预约 15:30～16:00 入场，¥3,400。</strong></td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 1～13 日</td><td className={styles.tdPrice}>16:28</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 14～19 日</td><td className={styles.tdPrice}>16:29–16:30</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 20～25 日（圣诞节）</td><td className={styles.tdPrice}>16:31–16:33</td><td style={{ fontSize: "0.88rem" }}>15:35–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 26～31 日</td><td className={styles.tdPrice}>16:34–16:37</td><td style={{ fontSize: "0.88rem" }}>15:40–16:05</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最后核查：2026-12-04</strong> · 日落：<a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener" style={{ color: "var(--text)", fontWeight: 600 }}>日本国立天文台（东京，2026 年 12 月）</a>。建议入场时间为日落前 30～60 分钟，是本站建议而非运营方规定。1 月 1 日闭馆。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

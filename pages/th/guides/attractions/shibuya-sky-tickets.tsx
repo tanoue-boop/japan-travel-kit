@@ -46,9 +46,9 @@ import HotelStayBlock from "../../../../components/HotelStayBlock";
 // 2026-11-11 (R09): synced with English — answer-first lead, Last checked lines, stay rule, sunset table.
 
 const ROUTE = "/th/guides/attractions/shibuya-sky-tickets";
-const TITLE = "ตั๋ว Shibuya Sky 2026: ราคาและวิธีจอง";
+const TITLE = "ตั๋ว Shibuya Sky 2026: ราคา เวลาเปิดจอง";
 const DESC =
-  "ตั๋ว Shibuya Sky 2026: ออนไลน์ผู้ใหญ่ ¥2,700 ก่อน 15:00 และ ¥3,400 หลังจากนั้น";
+  "ตั๋ว Shibuya Sky ¥2,700 / ¥3,400 เปิดจอง 00:00 เวลาญี่ปุ่น ล่วงหน้า 2 สัปดาห์";
 
 const LOCALE = "th" as const;
 const P = PRICES.shibuyaSky;
@@ -398,7 +398,7 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            ตั๋ว Shibuya Sky 2026:{" "}<br />ราคา เวลาเปิด และรอบพระอาทิตย์ตก
+            ตั๋ว Shibuya Sky 2026:{" "}<br />ราคา เวลาเปิดจอง และรอบพระอาทิตย์ตก
           </h1>
           <p className={styles.heroSubtitle}>
             วิวดาดฟ้าที่ดีที่สุดของโตเกียว — สูง 229 เมตรเหนือห้าแยกชิบูยะ ราคาสองช่วงเวลา เปิดจองล่วงหน้าสองสัปดาห์
@@ -422,7 +422,8 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText}>
             <strong>ตั๋ว Shibuya Sky ราคาออนไลน์ ¥2,700 สำหรับผู้ใหญ่ที่เข้า 10:00–14:59 และ ¥3,400 สำหรับเข้า
             15:00–21:20</strong> ส่วนเคาน์เตอร์ชั้น 14 แพงกว่า ¥300 (¥3,000 / ¥3,700) ตั๋ว Shibuya Sky แต่ละวันเปิดขาย
-            <strong>เวลา 00:00 ตามเวลาญี่ปุ่น ล่วงหน้าสองสัปดาห์</strong> และรอบพระอาทิตย์ตกหมดก่อน จึงควรจองรอบพระอาทิตย์ตกทันทีที่เปิดขายตั๋วสำหรับวันที่คุณต้องการ
+            <strong>เวลา 00:00 ตามเวลาญี่ปุ่น (22:00 ของวันก่อนหน้าตามเวลาไทย) ล่วงหน้าสองสัปดาห์</strong> และรอบพระอาทิตย์ตกหมดก่อน จึงควรจองรอบพระอาทิตย์ตกทันทีที่เปิดขายตั๋วสำหรับวันที่คุณต้องการ
+            เดือนธันวาคม 2026 พระอาทิตย์ตกที่โตเกียวเวลา 16:28–16:37 (หอดูดาวแห่งชาติญี่ปุ่น) รอบพระอาทิตย์ตกจึงเป็นการเข้าราว 15:30–16:00
             Shibuya Sky เปิด 10:00–22:30 (เข้ารอบสุดท้าย 21:20) เมื่อเข้าไปแล้วไม่จำกัดเวลาอยู่
             และผู้เข้าชมส่วนใหญ่ใช้เวลาราว 90 นาที
           </p>
@@ -693,6 +694,26 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             <a href={NAOJ_URL} target="_blank" rel="noopener" style={linkStyle}>หอดูดาวแห่งชาติญี่ปุ่น (NAOJ)</a>
             {" "}ปีอื่นต่างกันหนึ่งถึงสองนาที &ldquo;ควรจองเวลาเข้าราว&rdquo; คือ 30–60 นาทีก่อนพระอาทิตย์ตก
             เป็นคำแนะนำของคู่มือนี้ ไม่ใช่กฎของผู้ให้บริการ
+          </p>
+          {/* R05 (4 Dec 2026): December sunset slot, NAOJ daily table for Tokyo, December 2026. */}
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>รอบพระอาทิตย์ตกของ Shibuya Sky ในเดือนธันวาคมคือกี่โมง?</h2>
+          <p className={styles.bodyText}>จองเวลาเข้าราว 15:30–16:00 — เดือนธันวาคม 2026 พระอาทิตย์ตกที่โตเกียวเวลา 16:28 ในวันที่ 1–13 และช้าสุด 16:37 ในวันที่ 31 ทุกเวลาเข้าเหล่านี้อยู่ในช่วงราคา ¥3,400 (เคาน์เตอร์ ¥3,700)</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead><tr><th>วันที่ (2026)</th><th>พระอาทิตย์ตกที่โตเกียว</th><th>เวลาเข้าที่ควรจอง</th><th>ผู้ใหญ่ (ออนไลน์)</th></tr></thead>
+                <tbody>
+                  <tr><td colSpan={4} style={{ fontSize: "0.9rem" }}><strong>สรุป: เดือนธันวาคมให้จองเวลาเข้า 15:30–16:00 ตอน 00:00 ตามเวลาญี่ปุ่น ล่วงหน้าสองสัปดาห์ ราคา ¥3,400</strong></td></tr>
+                  <tr><td className={styles.tdProvider}>1–13 ธ.ค.</td><td className={styles.tdPrice}>16:28</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>14–19 ธ.ค.</td><td className={styles.tdPrice}>16:29–16:30</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>20–25 ธ.ค. (คริสต์มาส)</td><td className={styles.tdPrice}>16:31–16:33</td><td style={{ fontSize: "0.88rem" }}>15:35–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>26–31 ธ.ค.</td><td className={styles.tdPrice}>16:34–16:37</td><td style={{ fontSize: "0.88rem" }}>15:40–16:05</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>ตรวจสอบล่าสุด: 2026-12-04</strong> · เวลาพระอาทิตย์ตก: <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener" style={{ color: "var(--text)", fontWeight: 600 }}>หอดูดาวแห่งชาติญี่ปุ่น (โตเกียว ธันวาคม 2026)</a> เวลาเข้าที่ควรจองคือ 30–60 นาทีก่อนพระอาทิตย์ตก เป็นคำแนะนำของเรา ไม่ใช่กฎของผู้ให้บริการ ปิดวันที่ 1 มกราคม
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

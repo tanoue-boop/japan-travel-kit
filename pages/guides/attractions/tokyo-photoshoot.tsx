@@ -172,7 +172,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/attractions/asakusa-kimono-rental", title: "Asakusa Kimono Rental (2026): Return Times, Hair Sets and Where to Photograph" },
   { href: "/guides/attractions/kimono-rental-japan", title: "Kimono Rental in Japan 2026: Prices, Best Cities & How Far Ahead to Book" },
-  { href: "/guides/attractions/shibuya-sky-tickets", title: "Shibuya Sky Tickets 2026: Price, Hours & Sunset Slots" },
+  { href: "/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY Tickets 2026: Price, Booking Time & Sunset Slots" },
   { href: "/guides/attractions/tokyo-bike-tour", title: "Tokyo Bike Tour (2026): E-Bike, Night Rides & Bike Rules" },
   { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },
   { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo 2026: Best Areas by Trip Type" },

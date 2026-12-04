@@ -524,7 +524,8 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>Do I Need to Book Anything in Advance?</h2>
           <p className={styles.bodyText}>
             Only the timed tickets. SHIBUYA SKY sells each date from 00:00 Japan time two weeks ahead, and only the
-            sunset slots sell out; teamLab Planets sells 30-minute slots and nothing on site; Skytree is ¥500 cheaper
+            sunset slots sell out (prices and the slot to book are in our{" "}
+            <Link href="/guides/attractions/shibuya-sky-tickets">SHIBUYA SKY tickets</Link> guide); teamLab Planets sells 30-minute slots and nothing on site; Skytree is ¥500 cheaper
             per ticket booked ahead. Senso-ji, Meiji Jingu, Tsukiji, the Shinjuku decks and the Tokyo Tower Main Deck
             need no booking. Not sure Planets is the right teamLab for the day? The{" "}
             <Link href="/guides/attractions/teamlab-tokyo-tickets">teamLab Tokyo tickets</Link> comparison sets Planets

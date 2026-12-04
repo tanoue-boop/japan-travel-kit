@@ -10,7 +10,9 @@ import KlookLink from "../../../components/KlookLink";
 import NextBookingBlock from "../../../components/NextBookingBlock";
 import {
   fujiHakoneDayTour,
+  klookEsim,
   shibuyaAnnexGoKartTour,
+  shibuyaFoodCultureWalkingTour,
   shibuyaSkyAnswerCards,
   shibuyaSkyDayTripPrep,
   shibuyaSkySameDayPrep,
@@ -44,7 +46,26 @@ const goKartItem: KlookTripPrepItem = {
   url: shibuyaAnnexGoKartTour.url,
   why: "About an hour on public roads from the Shibuya Annex shop through Shibuya Crossing. It needs your home licence plus a 1949 Geneva IDP.",
 };
-const dayTripPrep = [...shibuyaSkyDayTripPrep.filter((item) => !inTopCards(item.url)), goKartItem];
+// R05 (4 Dec 2026): the Shibuya food tour (6.5%) and the Klook eSIM (20%) sit directly under
+// the "when do tickets go on sale" answer, so the food tour leaves the lower block.
+const bookingPrep: KlookTripPrepItem[] = [
+  {
+    label: "Shibuya food and culture half-day walking tour",
+    ctaLabel: "Check the Shibuya food walk →",
+    url: shibuyaFoodCultureWalkingTour.url,
+    why: "A daytime slot leaves the afternoon free in the streets under the deck: a half-day guided walk around Shibuya 109, Nonbei Yokocho and Miyashita Park, open to all ages.",
+  },
+  {
+    label: "Klook Japan eSIM",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+    why: "The ticket is an e-ticket for a 20-minute entry window, and the rooftop's open or closed status is posted online on the day — data from the airport onwards keeps both on your phone.",
+  },
+];
+const dayTripPrep = [
+  ...shibuyaSkyDayTripPrep.filter((item) => !inTopCards(item.url) && item.url !== shibuyaFoodCultureWalkingTour.url),
+  goKartItem,
+];
 
 // The headline figures below are owned by lib/attraction-prices.ts, which is also what
 // /guides/attractions/japan-attraction-ticket-prices reads — one set of prices, two pages.
@@ -124,12 +145,37 @@ const P = PRICES.shibuyaSky;
  *                                     before; date and time cannot be changed; passport at entry
  * Neither the operator nor Klook publishes how far ahead sunset slots sell out, so the page
  * states only the earliest moment they can be bought.
+ *
+ * 4 Dec 2026 (task R05): title to "SHIBUYA SKY Tickets 2026: Price, Booking Time & Sunset
+ * Slots", question H2s for the sale time, same-day tickets, the December sunset slot and
+ * weather closures, and a December sunset table. Re-read that day:
+ *   …/20250227scsq.pdf                sale from 00:00 JST two weeks before the date; web tickets
+ *                                     cancel free until the day before; rooftop-closure free
+ *                                     cancellation on the day up to entry; counter tickets none
+ *   shibuya-scramble-square.com/sky/ticket/ (JS bundle)  web ¥2,700 / ¥3,400, counter ¥3,000 /
+ *                                     ¥3,700, child ¥1,200 counter only; "2週間先の日付まで販売";
+ *                                     adult tickets sold out online = sold out at the counter, but
+ *                                     cancelled tickets can reopen a sold-out slot; children's
+ *                                     tickets are sold at the counter even when sold out; the
+ *                                     rooftop can close for strong wind, rain, snow, approaching
+ *                                     thunderclouds, photochemical smog or extreme heat
+ *   eco.mtk.nao.ac.jp/koyomi (NAOJ)   Tokyo sunset, December 2026: 16:28 (1–13 Dec) to 16:37 (30–31)
  */
 const CHECKED = checkedLabel(P.checked);
-const LAST_CHECKED = "2026-11-27";
+const LAST_CHECKED = "2026-12-04";
 const OFFICIAL_URL = "https://www.shibuya-scramble-square.com/sky/ticket/";
-const RELEASE_URL = "https://www.shibuya-scramble-square.com/assets/pdf/about/20250227scsq.pdf";const GOTOKYO_URL = "https://www.gotokyo.org/en/spot/1749/index.html";
+const RELEASE_URL = "https://www.shibuya-scramble-square.com/assets/pdf/about/20250227scsq.pdf";
+const GOTOKYO_URL = "https://www.gotokyo.org/en/spot/1749/index.html";
 const NAOJ_URL = "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1311.html";
+const NAOJ_DEC_URL = "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html";
+
+/** R05: Tokyo sunset in December 2026 (NAOJ, daily table) and the entry window 30–60 min before it. */
+const decemberRows = [
+  { dates: "1–13 December", sunset: "16:28", entry: "15:30–16:00" },
+  { dates: "14–19 December", sunset: "16:29–16:30", entry: "15:30–16:00" },
+  { dates: "20–25 December (Christmas)", sunset: "16:31–16:33", entry: "15:35–16:00" },
+  { dates: "26–31 December", sunset: "16:34–16:37", entry: "15:40–16:05" },
+];
 const sourceLink = { color: "var(--text)", fontWeight: 600 } as const;
 
 /** Tokyo sunset on the 15th of each month, 2026 (NAOJ). Every one falls in the ¥3,400 band. */
@@ -381,32 +427,36 @@ const steps = [
   },
 ];
 
-/** The five questions in the FAQPage schema (R01, 17 Nov 2026; R10, 27 Nov 2026). */
+/** The five questions in the FAQPage schema (R01, 17 Nov 2026; R10, 27 Nov 2026; R05, 4 Dec 2026). */
 const faqItems = [
   {
-    q: "How much are Shibuya Sky tickets?",
-    a: `An adult web ticket (age 12 and over) is ¥2,700 for an entry between 10:00 and 14:59 and ¥3,400 for an entry from 15:00 to 21:20. The same tickets at the 14th-floor counter are ¥3,000 and ¥3,700, so booking online saves ¥300 either way. Ages 6–11 are ¥1,200 at the counter only, and children aged 5 and under enter free. Those prices have applied since 1 April 2025 under Shibuya Scramble Square's own ticket revision, re-checked on ${LAST_CHECKED}.`,
+    q: "How much are SHIBUYA SKY tickets?",
+    a: `An adult ticket (age 12 and over) is ¥2,700 online or ¥3,000 at the 14th-floor counter for an entry between 10:00 and 14:59, and ¥3,400 online or ¥3,700 at the counter for an entry from 15:00 to 21:20 — booking online saves ¥300 either way. Ages 6–11 are ¥1,200 at the counter only, and children aged 5 and under enter free. Those prices have applied since 1 April 2025 under Shibuya Scramble Square's own ticket revision, re-checked on ${LAST_CHECKED}.`,
   },
   {
-    q: "When do Shibuya Sky sunset slots sell out?",
-    a: `Shibuya Scramble Square does not publish a sell-out time, but no slot can be bought earlier than 00:00 Japan time exactly two weeks before the date, and sunset is the slot in demand — so book it at that moment. Every sunset entry is in the ¥3,400 band, from 16:29 sunset in mid-December to 18:58 in mid-June (NAOJ 2026). If the slot has gone on the official site, check Klook, which shows its own availability. Re-checked ${LAST_CHECKED}.`,
+    q: "When do SHIBUYA SKY tickets go on sale?",
+    a: `At 00:00 Japan time exactly two weeks before the admission date, in 20-minute entry slots, under the operator's own release (re-checked ${LAST_CHECKED}). That is 15:00 the previous day in London (GMT) and 10:00 the previous morning in New York (EST). Sunset slots are the ones in demand, so be at the checkout at that moment; Klook's listing states the same release time.`,
   },
   {
-    q: "Can I buy Shibuya Sky tickets on the day?",
-    a: `Yes, while slots last: the 14th-floor counter sells adult tickets at ¥3,000 before 15:00 and ¥3,700 from 15:00, and any slot still unsold online can be booked on the day for ¥300 less. But if adult tickets are sold out online, they are unavailable at the counter too (Tokyo Metropolitan Government listing, re-checked ${LAST_CHECKED}), and counter tickets cannot be cancelled.`,
+    q: "Can I buy SHIBUYA SKY tickets on the day?",
+    a: `Yes, while slots last: the 14th-floor counter sells adult tickets at ¥3,000 before 15:00 and ¥3,700 from 15:00, and any slot still unsold online can be booked on the day for ¥300 less. But if adult tickets are sold out online, the counter is sold out too — a sold-out slot reopens only if someone cancels — and counter tickets cannot be cancelled. Children's tickets are still sold at the counter on a sold-out day. Re-checked ${LAST_CHECKED} on the official ticket page.`,
   },
   {
-    q: "What happens if the Shibuya Sky rooftop closes for weather?",
-    a: `The open-air rooftop (and the 46F outdoor area) can close for rain, lightning, strong wind or heat, while the 46F indoor gallery stays open. If the rooftop is closed at your entry time, an official web ticket can be cancelled free on the day, up to entry — not once a set time past your slot has gone; counter tickets cannot be cancelled. Klook refunds a rooftop closure if you claim by 23:59 JST that day. Re-checked ${LAST_CHECKED}.`,
+    q: "What time is the SHIBUYA SKY sunset slot in December?",
+    a: `Tokyo's sunset in December 2026 is between 16:28 (1–13 December) and 16:37 (30–31 December), per the National Astronomical Observatory of Japan, so the sunset slot is an entry around 15:30–16:00 — 30 to 60 minutes before sunset, in the ¥3,400 band. Around Christmas (20–25 December) sunset is 16:31–16:33. SHIBUYA SKY is closed on 1 January. Checked ${LAST_CHECKED}.`,
   },
   {
-    q: "When do Shibuya Sky tickets go on sale?",
-    a: `At 00:00 Japan time exactly two weeks before the admission date, in 20-minute entry slots, under the operator's own release (re-checked ${LAST_CHECKED}). Klook's listing states the same release time. That is 15:00 the previous day in London (GMT) and 10:00 the previous morning in New York (EST).`,
+    q: "Is the SHIBUYA SKY rooftop closed in bad weather, and what happens to my ticket?",
+    a: `It can be: the operator closes the open-air rooftop for strong wind, rain, snow, approaching thunderclouds, photochemical smog or extreme heat, while the 46F indoor gallery stays open. If the rooftop is closed at your entry time, an official web ticket can be cancelled free on the day, up to entry — not once a set time past your slot has gone; counter tickets cannot be cancelled. Klook refunds a rooftop closure if you claim by 23:59 JST that day. Re-checked ${LAST_CHECKED}.`,
   },
 ];
 
 /** Further questions, shown on the page but kept out of the FAQPage schema. */
 const moreFaqItems = [
+  {
+    q: "When do Shibuya Sky sunset slots sell out?",
+    a: `Shibuya Scramble Square does not publish a sell-out time, but no slot can be bought earlier than 00:00 Japan time exactly two weeks before the date, and sunset is the slot in demand — so book it at that moment. Every sunset entry is in the ¥3,400 band, from 16:29 sunset in mid-December to 18:58 in mid-June (NAOJ 2026). If the slot has gone on the official site, check Klook, which shows its own availability. Re-checked ${LAST_CHECKED}.`,
+  },
   {
     q: "Is Shibuya Sky worth it?",
     a: "If you want the open-air rooftop 229 m above the Scramble Crossing, yes — no other Tokyo deck looks straight down on it. It costs ¥2,700 before 15:00 or ¥3,400 from 15:00 online, with no time limit inside. If the budget matters more than the crossing, the Tokyo Metropolitan Government Building decks in Shinjuku are free, and Tokyo Skytree is the pick for sheer height.",
@@ -457,9 +507,9 @@ const moreFaqItems = [
   },
 ];
 
-const TITLE = "Shibuya Sky Tickets 2026: Price, Sunset Slots & How to Book";
+const TITLE = "SHIBUYA SKY Tickets 2026: Price, Booking Time & Sunset Slots";
 const DESCRIPTION =
-  "Shibuya Sky ticket price: ¥2,700 online before 15:00, ¥3,400 from 15:00, +¥300 at the counter. Sunset slots go first — book at 00:00 JST 2 weeks ahead.";
+  "SHIBUYA SKY tickets: ¥2,700 online before 15:00, ¥3,400 from 15:00 (+¥300 at the counter). Booking opens 00:00 JST 2 weeks ahead; sunset slots go first.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/shibuya-sky-tickets") } });
 
@@ -562,7 +612,7 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Shibuya Sky Tickets 2026: <br />Price, Sunset Slots &amp; How to Book
+            SHIBUYA SKY Tickets 2026: <br />Price, Booking Time &amp; Sunset Slots
           </h1>
           <p className={styles.heroSubtitle}>
             Tokyo&apos;s best rooftop view — 229 metres above the Scramble Crossing. Two price bands, a
@@ -591,13 +641,13 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Shibuya Sky tickets cost ¥2,700 for an adult entering 10:00–14:59 and ¥3,400 for an entry
-            from 15:00 to 21:20 on the official website</strong>, and ¥300 more at the 14th-floor counter
-            (¥3,000 / ¥3,700). Each date goes on sale at <strong>00:00 Japan time exactly two weeks
-            ahead</strong> in 20-minute entry slots, the sunset slots sell out first, and once adult tickets
-            are sold out online the counter has none either. Klook sells the same timed ticket in English with
-            free cancellation until 23:59 JST the day before, against the official web ticket&apos;s free
-            cancellation until the day before the visit — both checked on {LAST_CHECKED}.
+            <strong>SHIBUYA SKY tickets cost an adult ¥2,700 online or ¥3,000 at the 14th-floor counter for an
+            entry from 10:00 to 14:59, and ¥3,400 online or ¥3,700 at the counter from 15:00 to 21:20.</strong>{" "}
+            <strong>Booking for each date opens at 00:00 Japan time exactly two weeks before it</strong>, in
+            20-minute entry slots; sunset is the slot in demand, and once adult tickets are sold out online the
+            counter has none either, so a sunset entry is booked the moment its date opens. Klook sells the same
+            timed ticket in English with free cancellation until 23:59 JST the day before, against the official
+            web ticket&apos;s free cancellation until the day before the visit — both checked on {LAST_CHECKED}.
           </p>
           <p className={styles.bodyText}>
             Ages 6–11 are ¥1,200 at the counter only, and children aged 5 and under enter free. Shibuya Sky
@@ -905,14 +955,16 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             the counter can and cannot do, and what the cancellation terms actually are. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Booking window</span>
-          <h2 className={styles.sectionTitle}>Do You Need to Book Shibuya Sky in Advance?</h2>
+          <h2 className={styles.sectionTitle}>When Do SHIBUYA SKY Tickets Go on Sale?</h2>
           <p className={styles.bodyText}>
-            For sunset, yes — and the deadline is earlier than people expect. A date goes on sale at
-            <strong> 00:00 Japan time exactly two weeks before it</strong>, which in winter is 15:00 the previous
-            afternoon in London, 10:00 in New York and 07:00 in Los Angeles (an hour later in each during
-            summer time). Sunset slots on a popular date are the ones
-            that go, so the practical rule is: be at the checkout when your date opens, not the week of your
-            trip. For a daytime or late slot you have far more room — but online still saves ¥300 a head.
+            At <strong>00:00 Japan time exactly two weeks before the admission date</strong> — so a 25 December
+            visit opens at 00:00 JST on 11 December. In winter that is 15:00 the previous afternoon in London,
+            10:00 in New York and 07:00 in Los Angeles (an hour later in each during summer time).
+          </p>
+          <p className={styles.bodyText}>
+            Do you need to book in advance? For sunset, yes: sunset slots on a popular date are the ones that go,
+            so the practical rule is to be at the checkout when your date opens, not the week of your trip. For a
+            daytime or late slot you have far more room — but online still saves ¥300 a head.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -935,6 +987,12 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED}</strong> · Sale time and cancellation:{" "}
+            <a href={RELEASE_URL} target="_blank" rel="noopener" style={sourceLink}>Shibuya Scramble Square release (PDF)</a>
+            ; counter prices, the sell-out rule and child tickets:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>shibuya-scramble-square.com/sky/ticket/</a>.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Two sellers, each showing its own availability per slot — worth checking both when sunset has gone
             on one, or when the official checkout declines your card:
@@ -947,10 +1005,18 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           </div>
         </section>
 
+        {/* R05 (4 Dec 2026): directly under the booking answer — the Shibuya food walk (6.5%) and the Klook eSIM (20%). */}
+        <KlookTripPrep
+          label="Booked your slot?"
+          heading="Book These With Your SHIBUYA SKY Slot"
+          intro="Once the slot is in your cart, the same day needs two more things: something to do in Shibuya around it, and data on your phone for the e-ticket."
+          items={bookingPrep}
+        />
+
         {/* R10 — same-day tickets, as its own question */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>On the day</span>
-          <h2 className={styles.sectionTitle}>Can I Buy Shibuya Sky Tickets on the Day?</h2>
+          <h2 className={styles.sectionTitle}>Can I Buy SHIBUYA SKY Tickets on the Day?</h2>
           <p className={styles.bodyText}>
             Yes, but only for slots still unsold: the 14th-floor counter sells adult tickets on the day at ¥3,000
             before 15:00 and ¥3,700 from 15:00, and once adult tickets are sold out online the counter has none
@@ -958,15 +1024,73 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             on the way; counter tickets cannot be cancelled.
           </p>
           <ul className={styles.bodyList}>
-            <li><strong>Children:</strong> ages 6–11 are ¥1,200 and sold at the counter on the day only, so a family books the adults online and pays for the children on arrival.</li>
+            <li><strong>A sold-out slot can reopen:</strong> the official ticket page notes that when someone cancels, a sold-out entry time can show availability again — check the booking page rather than queueing at the counter.</li>
+            <li><strong>Children:</strong> ages 6–11 are ¥1,200 and sold at the counter on the day only — even on a sold-out day — so a family books the adults online and pays for the children on arrival.</li>
             <li><strong>Sunset on the day:</strong> plan on a daytime or night slot instead — those are the bands with lower demand.</li>
             <li><strong>Re-entry:</strong> none. There is no time limit inside, but leaving ends the visit.</li>
           </ul>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <strong>Last checked: {LAST_CHECKED}</strong> · Sources:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>shibuya-scramble-square.com/sky/ticket/</a>
+            ,{" "}
             <a href={RELEASE_URL} target="_blank" rel="noopener" style={sourceLink}>Shibuya Scramble Square release (PDF)</a>
             {" "}and{" "}
             <a href={GOTOKYO_URL} target="_blank" rel="noopener" style={sourceLink}>gotokyo.org</a>.
+          </p>
+        </section>
+
+        {/* R05 — the December sunset slot */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>December</span>
+          <h2 className={styles.sectionTitle}>What Time Is the SHIBUYA SKY Sunset Slot in December?</h2>
+          <p className={styles.bodyText}>
+            Book an entry between about 15:30 and 16:00: Tokyo&apos;s sunset in December 2026 is 16:28 from 1 to
+            13 December and moves only to 16:37 by the 31st, and entering 30–60 minutes before sunset gives you
+            daylight, the sunset and the city lights in one visit. Every one of those entries is in the ¥3,400
+            band (¥3,700 at the counter).
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Dates (2026)", "Sunset in Tokyo", "Entry to book", "Adult (web)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={4} style={{ fontSize: "0.9rem" }}>
+                      <strong>Bottom line: in December, book an entry around 15:30–16:00 at 00:00 JST two weeks ahead — ¥3,400 online.</strong>
+                    </td>
+                  </tr>
+                  {decemberRows.map((row) => (
+                    <tr key={row.dates}>
+                      <td className={styles.tdProvider}>{row.dates}</td>
+                      <td className={styles.tdPrice}>{row.sunset}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.entry}</td>
+                      <td className={styles.tdPrice}>¥3,400</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED}</strong> · Sunset:{" "}
+            <a href={NAOJ_DEC_URL} target="_blank" rel="noopener" style={sourceLink}>National Astronomical Observatory of Japan, Tokyo, December 2026</a>
+            ; prices and 20-minute entry slots:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>shibuya-scramble-square.com/sky/ticket/</a>
+            . &ldquo;Entry to book&rdquo; is 30–60 minutes before sunset, our suggestion rather than an operator
+            rule. SHIBUYA SKY is closed on 1 January.
+          </p>
+          <p className={styles.bodyText}>
+            Visiting on a December evening? Our{" "}
+            <Link href="/guides/attractions/tokyo-christmas-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tokyo Christmas itinerary
+            </Link>{" "}
+            puts the sunset slot next to the illuminations.
           </p>
         </section>
 
@@ -1183,11 +1307,11 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
         {/* R10 — weather closures */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Weather</span>
-          <h2 className={styles.sectionTitle}>What Happens If the Shibuya Sky Rooftop Closes for Weather?</h2>
+          <h2 className={styles.sectionTitle}>Is the Rooftop Closed in Bad Weather — What Happens to My Ticket?</h2>
           <p className={styles.bodyText}>
-            The 46F indoor gallery stays open, and an official web ticket can be cancelled free on the day, up to
-            entry, if the rooftop is closed at your entry time. The rooftop and the 46F outdoor area can close for
-            rain, lightning, strong wind or heat.
+            It can be, and an official web ticket can then be cancelled free on the day, up to entry, if the
+            rooftop is closed at your entry time; the 46F indoor gallery stays open. The operator closes the
+            rooftop for strong wind, rain, snow, approaching thunderclouds, photochemical smog or extreme heat.
           </p>
           <ul className={styles.bodyList}>
             <li><strong>Official web ticket:</strong> free same-day cancellation while the rooftop is closed at your slot — not once a set time past the slot has gone. A different day means buying a new ticket.</li>
@@ -1198,7 +1322,9 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <strong>Last checked: {LAST_CHECKED}</strong> · Sources:{" "}
             <a href={RELEASE_URL} target="_blank" rel="noopener" style={sourceLink}>Shibuya Scramble Square release (PDF)</a>
-            {" "}(rooftop-closure cancellation service) and Klook&apos;s own SHIBUYA SKY listing.
+            {" "}(rooftop-closure cancellation service),{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={sourceLink}>shibuya-scramble-square.com/sky/ticket/</a>
+            {" "}(closure conditions) and Klook&apos;s own SHIBUYA SKY listing.
           </p>
         </section>
 

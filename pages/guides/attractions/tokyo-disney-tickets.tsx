@@ -1410,7 +1410,7 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Shibuya Sky Tickets 2026: Price, Hours &amp; the Sunset Slot</p>
+                <p className={styles.relatedTitle}>SHIBUYA SKY Tickets 2026: Price, Booking Time &amp; Sunset Slots</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

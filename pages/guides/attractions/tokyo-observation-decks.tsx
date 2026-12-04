@@ -771,10 +771,12 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.bodyText}>
             Because it&apos;s the most photographed deck in the city, booking has a few quirks worth getting
-            right — for prices, the best time to go, and how to book even with a foreign card,{" "}
+            right: each date opens at 00:00 JST two weeks ahead, and the sunset entries go first. For the
+            booking time, the December sunset slot and what happens to a ticket in bad weather, see our{" "}
             <Link href="/guides/attractions/shibuya-sky-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
-              see our full Shibuya Sky tickets guide
-            </Link>.
+              SHIBUYA SKY tickets
+            </Link>{" "}
+            guide.
           </p>
         </section>
 

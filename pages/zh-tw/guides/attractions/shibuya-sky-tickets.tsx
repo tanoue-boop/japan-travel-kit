@@ -54,7 +54,7 @@ const ROUTE = "/zh-tw/guides/attractions/shibuya-sky-tickets";
 const TITLE = "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段";
 const DESC =
   "澀谷 SKY 門票：官網成人 ¥2,700／15:00後 ¥3,400，窗口 ¥3,000／¥3,700；兩週前日本時間 0:00 開放預約，夕陽最先售罄。";
-const LAST_CHECKED_TICKET = "2026-12-01";
+const LAST_CHECKED_TICKET = "2026-12-04";
 
 const SHIBUYA_SKY_URL = klookFor(shibuyaSkyTicketUrl, LOCALE);
 const GYG_SLUG = "zh-tw-shibuya-sky-tickets";
@@ -409,6 +409,7 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             <strong>澀谷 SKY（SHIBUYA SKY）門票的官網價格是成人 10:00～14:59 入場 ¥2,700、15:00～21:20 入場 ¥3,400</strong>，當天在 14 樓售票窗口買則是 ¥3,000／¥3,700。
             澀谷 SKY 每個日期在<strong>入場日兩週前的日本時間 00:00（台北時間前一天 23:00）開放預約</strong>，以 20 分鐘為一個入場時段。
             夕陽時段全部落在 ¥3,400 那一段，而且最先售罄，所以想看夕陽就要在開放預約的那一刻購票；網路售罄的時段，當天窗口也買不到。
+            2026 年 12 月東京日落為 16:28～16:37（日本國立天文台），夕陽時段約為 15:30～16:00 入場。
             澀谷 SKY 開放時間 10:00～22:30（最後入場 21:20），入場後沒有停留時間限制，多數遊客停留約 90 分鐘。
           </p>
           <p className={styles.bodyText}>
@@ -694,6 +695,26 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             <strong>最後查核：{LAST_CHECKED}</strong> · 來源：2026 年東京日落時間，出自
             <a href={NAOJ_URL} target="_blank" rel="noopener" style={sourceLink}>日本國立天文台</a>
             ；其他年份相差一兩分鐘。「建議入場時間」為日落前 30～60 分鐘，是本指南的建議，並非營運方規定。
+          </p>
+          {/* R05 (4 Dec 2026): December sunset slot, NAOJ daily table for Tokyo, December 2026. */}
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>12 月澀谷 SKY 夕陽時段是幾點？</h2>
+          <p className={styles.bodyText}>預約約 15:30～16:00 入場：2026 年 12 月東京日落在 1～13 日為 16:28，到 31 日也只到 16:37，這些入場時間全部屬於 ¥3,400（窗口 ¥3,700）時段。</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead><tr><th>日期（2026 年）</th><th>東京日落</th><th>建議預約入場</th><th>成人（官網）</th></tr></thead>
+                <tbody>
+                  <tr><td colSpan={4} style={{ fontSize: "0.9rem" }}><strong>結論：12 月請在入場日兩週前的日本時間 00:00 預約 15:30～16:00 入場，¥3,400。</strong></td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 1～13 日</td><td className={styles.tdPrice}>16:28</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 14～19 日</td><td className={styles.tdPrice}>16:29–16:30</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 20～25 日（聖誕節）</td><td className={styles.tdPrice}>16:31–16:33</td><td style={{ fontSize: "0.88rem" }}>15:35–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12 月 26～31 日</td><td className={styles.tdPrice}>16:34–16:37</td><td style={{ fontSize: "0.88rem" }}>15:40–16:05</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>最後查核：2026-12-04</strong> · 日落：<a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener" style={{ color: "var(--text)", fontWeight: 600 }}>日本國立天文台（東京，2026 年 12 月）</a>。建議入場時間為日落前 30～60 分鐘，是本站建議而非營運方規定。1 月 1 日休館。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

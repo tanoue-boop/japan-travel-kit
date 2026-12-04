@@ -75,7 +75,7 @@ import HotelStayBlock from "../../../../components/HotelStayBlock";
 //                              10:00~22:30(最終入場 21:20), 元旦休館, 日没の30分前頃がおすすめ(人気の時間帯),
 //                              渋谷駅直結: 東横・田園都市・副都心・半蔵門線 → B2F, JR・井の頭・銀座線 → 1F/3F
 const ROUTE = "/ko/guides/attractions/shibuya-sky-tickets";
-const TITLE = "시부야 스카이 예약·티켓 가격 2026｜예약 오픈 시간";
+const TITLE = "시부야 스카이 예약·티켓 가격 2026｜오픈 시간·일몰 시간대";
 const DESC =
   "시부야 스카이 예약은 입장 2주 전 0시 오픈. 웹 성인 ¥2,700·¥3,400(15시~), 현장 +¥300. 일몰 시간대가 가장 먼저 매진.";
 
@@ -451,8 +451,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText}>
             <strong>시부야 스카이 예약은 입장일 2주 전 0시(일본 시간 = 한국 시간)에 열립니다.</strong> 성인(중학생 이상) 티켓은
             웹 예매가 15시 전 입장 ¥2,700・15시부터 ¥3,400이고, 당일 현장(14층 창구) 구매는 ¥3,000・¥3,700으로 ¥300
-            비쌉니다. 11월이라면 일몰 16:35에 맞춘 15:35~16:05 입장 같은 일몰 시간대가 가장 먼저 매진되며, 성인 티켓이
-            온라인에서 매진되면 현장 매표소에서도 살 수 없습니다({TODAY_CHECKED} 도쿄도 공식 관광 사이트에서 확인).
+            비쌉니다. 12월이라면 일몰 16:28~16:37(일본 국립천문대, 2026년)에 맞춘 15:30~16:00 입장 같은 일몰 시간대가 가장 먼저
+            매진되며, 성인 티켓이 온라인에서 매진되면 현장 매표소에서도 살 수 없습니다(2026년 12월 4일 운영사 공식 티켓 페이지에서 확인).
           </p>
           <p className={styles.bodyText}>
             초등학생(어린이)은 당일 창구에서만 ¥1,200, 만 5세 이하 유아는 무료입니다. 시부야 스카이는 10:00~22:30 운영(마지막 입장 21:20)이며, 입장 후 체류 시간 제한이 없고 대부분의
@@ -831,6 +831,26 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             <a href={NAOJ_URL} target="_blank" rel="noopener" style={linkStyle}>일본 국립천문대</a>
             . 다른 해는 1~2분 차이가 납니다. &ldquo;추천 입장 시간&rdquo;은 일몰 30~60분 전으로, 운영사 규정이
             아니라 이 가이드의 제안입니다.
+          </p>
+          {/* R05 (4 Dec 2026): December sunset slot, NAOJ daily table for Tokyo, December 2026. */}
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>12월 시부야 스카이 일몰 시간대는 몇 시인가요?</h2>
+          <p className={styles.bodyText}>15:30~16:00쯤 입장을 예약하세요. 2026년 12월 도쿄 일몰은 1~13일 16:28이고 31일에도 16:37이며, 그 입장 시간은 모두 ¥3,400(현장 ¥3,700) 시간대입니다.</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead><tr><th>날짜(2026년)</th><th>도쿄 일몰</th><th>예약할 입장 시간</th><th>성인(웹)</th></tr></thead>
+                <tbody>
+                  <tr><td colSpan={4} style={{ fontSize: "0.9rem" }}><strong>결론: 12월에는 입장일 2주 전 일본 시간 0시에 15:30~16:00 입장을 ¥3,400에 예약하세요.</strong></td></tr>
+                  <tr><td className={styles.tdProvider}>12월 1~13일</td><td className={styles.tdPrice}>16:28</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12월 14~19일</td><td className={styles.tdPrice}>16:29–16:30</td><td style={{ fontSize: "0.88rem" }}>15:30–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12월 20~25일(크리스마스)</td><td className={styles.tdPrice}>16:31–16:33</td><td style={{ fontSize: "0.88rem" }}>15:35–16:00</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                  <tr><td className={styles.tdProvider}>12월 26~31일</td><td className={styles.tdPrice}>16:34–16:37</td><td style={{ fontSize: "0.88rem" }}>15:40–16:05</td><td className={styles.tdPrice}>¥3,400</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>확인일: 2026-12-04</strong> · 일몰: <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener" style={{ color: "var(--text)", fontWeight: 600 }}>일본 국립천문대(도쿄, 2026년 12월)</a>. 예약할 입장 시간은 일몰 30~60분 전으로, 이 가이드의 제안입니다. 1월 1일은 휴무입니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

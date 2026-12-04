@@ -593,7 +593,9 @@ export default function TokyoChristmasItineraryPage({ updated }: { updated: Page
             {ext(TCM_URL, "tokyochristmas.net")}, {ext(SKYTREE_URL, "tokyo-skytree.jp")},{" "}
             {ext(TDR_PRICE_URL, "Tokyo Disney Resort price calendar")}; Shibuya Sky {SKY_CHECKED} (
             {ext(SKY_URL, "shibuya-scramble-square.com")}). No operator publishes a visitor count for these
-            nights, so the table gives their rules and prices, not crowd figures.
+            nights, so the table gives their rules and prices, not crowd figures. The sunset entry for each
+            December date (16:28–16:37 sunset, so an entry around 15:30–16:00) is in our{" "}
+            <Link href="/guides/attractions/shibuya-sky-tickets">SHIBUYA SKY tickets</Link> guide.
           </p>
           <h3 className={styles.sectionTitle} style={h3}>Which dinner cruise for Christmas Eve?</h3>
           <p className={styles.bodyText}>

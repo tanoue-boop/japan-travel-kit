@@ -63,7 +63,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shibuya-sky-tickets",
     badge: "Tickets",
-    title: "Shibuya Sky Tickets 2026: Price, Hours & Sunset Slots",
+    title: "SHIBUYA SKY Tickets 2026: Price, Booking Time & Sunset Slots",
     desc: "¥2,700 online for an adult entering before 15:00 and ¥3,400 after, ¥300 more at the 14F counter — plus the hours, the two-week booking window, and which slot actually sells out.",
     group: "tickets",
     city: "tokyo",
