@@ -764,7 +764,9 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
             fortnight and why Otaru hotel rooms are a genuine fallback when Sapporo&apos;s are gone — and
             it is also why the two events are worth building one trip around rather than two. Our{" "}
             <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival guide</Link>{" "}
-            covers the festival end of that week in detail.
+            covers the festival end of that week in detail, and the{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-itinerary">3-day Sapporo Snow Festival itinerary</Link>{" "}
+            puts this Otaru evening on Day 2 between the Odori and Tsudome days.
           </p>
           <p className={styles.bodyText}>
             Two practical things about a February Otaru day. The <strong>mean daily maximum</strong> in this

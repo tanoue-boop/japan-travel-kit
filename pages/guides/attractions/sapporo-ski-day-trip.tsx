@@ -536,7 +536,9 @@ export default function SapporoSkiDayTripPage({ updated }: { updated: PageUpdate
             Book the day before at the latest. The RUSUTSU EXPRESS closes bookings at 15:00 the day before, and
             Teine&apos;s online lift ticket is ¥1,000 below the window price. If your dates overlap the February
             Snow Festival, book the Sapporo hotel first; the{" "}
-            <Link href="/guides/attractions/sapporo-snow-festival-tours">Snow Festival guide</Link> has the dates.
+            <Link href="/guides/attractions/sapporo-snow-festival-tours">Snow Festival guide</Link> has the dates, and the{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-itinerary">Snow Festival 3-day itinerary</Link> keeps
+            Day 3 free for a ski day.
             On a windy day, upper lifts may not
             run, and Teine notes that its hours change for weather; what a tour refunds or reschedules is set per
             listing, so read the cancellation terms before you pick a date.

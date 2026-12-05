@@ -725,6 +725,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/sapporo-snow-festival-itinerary",
+    badge: "Itinerary",
+    title: "Sapporo Snow Festival Itinerary 2027: 3 Days & Otaru",
+    desc: "Three days inside 4–11 Feb 2027: Odori, the TV Tower (¥1,200) and Susukino lit on Day 1, Otaru's Snow Light Path (6–13 Feb, ¥800 by JR) on Day 2, Tsudome and Hitsujigaoka or a ski day on Day 3 — all three festival sites free.",
+    group: "cities",
+    // Festival-week counterpart of sapporo-3-day-itinerary; Hokkaido reads as "other".
+    city: "other",
+  },
+  {
     href: "/guides/attractions/fukuoka-2-day-itinerary",
     badge: "Itinerary",
     title: "Fukuoka 2 Day Itinerary (2026): Dazaifu, Yanagawa or Yufuin",

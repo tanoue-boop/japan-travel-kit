@@ -822,6 +822,12 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
             the booking to make first. Site maps and the days out that only run in February are in our{" "}
             <Link href="/guides/attractions/sapporo-snow-festival-tours">Sapporo Snow Festival 2027</Link> guide.
           </p>
+          <p className={styles.bodyText}>
+            Travelling inside 4–11 February? The{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-itinerary">Sapporo Snow Festival itinerary</Link>{" "}
+            rebuilds these three days around the festival: Odori and Susukino lit on Day 1, Otaru&apos;s Snow Light
+            Path (6–13 Feb 2027) on Day 2, and Tsudome or a ski day on Day 3.
+          </p>
         </section>
 
         {/* Where to stay */}

@@ -1052,7 +1052,9 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
             is the easy add, because its Snow Light Path overlaps most of the festival. With three
             nights, our{" "}
             <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> puts
-            the festival sites on Day 1, Otaru on Day 2 and Asahiyama Zoo or a ski day on Day 3. If you have
+            the festival sites on Day 1, Otaru on Day 2 and Asahiyama Zoo or a ski day on Day 3, and the{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-itinerary">Sapporo Snow Festival itinerary</Link>{" "}
+            times those three days hour by hour inside 4–11 February, with Tsudome on Day 3. If you have
             a full week, our{" "}
             <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link> puts the
             festival inside a route that reaches Asahikawa and Furano, and if a day on the snow matters more
@@ -1142,6 +1144,19 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
               </div>
               <div className={styles.relatedMeta}>
                 <p className={styles.relatedTitle}>Sapporo 3-Day Itinerary (Winter): Snow Festival, Otaru &amp; Ski</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
+            {/* Added 5 Dec 2026: the festival-week 3-day plan. */}
+            <Link href="/guides/attractions/sapporo-snow-festival-itinerary" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="2" />
+                  <path d="M3 9h18M8 2v4M16 2v4" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Sapporo Snow Festival Itinerary 2027: 3 Days &amp; Otaru</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -383,7 +383,9 @@ export default function WhereToStayInSapporoPage({ updated }: { updated: PageUpd
             Odori Park from West 1 to West 11 chome, lit until 22:00; Ekimae-dori in Susukino from South 4 to South 6,
             the ice sculptures, lit until 23:00 (22:00 on the last night); and Tsudome, the family site with slides,
             open 10:00–16:00, reached by shuttle bus from Sakaemachi on the Toho Line or about 15 minutes on foot. All
-            three are free.
+            three are free. To plan the days from that hotel, the{" "}
+            <Link href="/guides/attractions/sapporo-snow-festival-itinerary">Sapporo Snow Festival itinerary</Link>{" "}
+            sets out three days with Otaru&apos;s Snow Light Path.
           </p>
           <p className={styles.bodyText}>
             A Susukino hotel puts the ice sculptures outside the door and Odori one stop away; a Sapporo Station hotel
