@@ -208,8 +208,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-sightseeing-bus-tour",
     badge: "Bus tour",
-    title: "Tokyo Bus Tours 2026: Hop-On Hop-Off vs Hato Bus (Prices)",
-    desc: "A Hato Bus English half-day is ¥6,300 from Tokyo Station with the Imperial Palace, Tokyo Tower and Senso-ji; the open-top Sky Hop Bus is ¥4,800 a day on three loops. Which to pick, where they leave from, and bus vs subway.",
+    title: "Tokyo Bus Tours 2026: Hop-On Hop-Off SKY HOP BUS vs Hato Bus",
+    desc: "The Tokyo hop-on hop-off bus (SKY HOP BUS) is ¥4,800 for 1 day or ¥7,000 for 2 on 3 routes and 19 stops from Marunouchi; Hato Bus English tours are ¥6,300 for a half-day and ¥13,000–¥15,000 for a full day. Route table, winter and where it starts.",
     group: "daytrips",
     city: "tokyo",
   },

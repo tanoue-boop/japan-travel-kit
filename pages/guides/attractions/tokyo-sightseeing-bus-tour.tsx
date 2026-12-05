@@ -28,128 +28,192 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * Next to its neighbours:
  *  - things-to-do-tokyo answers "what to see"; tokyo-2-day-itinerary answers "in what order";
  *  - tokyo-subway-ticket answers "how to get around on your own";
- *  - this page answers "which bus to see Tokyo from, and is it worth it over the subway".
+ *  - tokyo-illumination-tours covers the evening light drives (Hato Bus's night open-top
+ *    runs are linked there, not ranked here);
+ *  - this page answers "which bus to see Tokyo from": the hop-on hop-off (SKY HOP BUS)
+ *    against Hato Bus's guided tours.
  *
- * Sourcing, read on 15 November 2026:
+ * Rank pass 2, 5 Dec 2026 (task-jtk-20261205-R06). The 27 Nov pass slid from 13.8 to 17.9,
+ * so this one leads with "Tokyo hop-on hop-off bus" / SKY HOP BUS the way the top results do,
+ * adds a route table and a Hato Bus price band, and uses question H2s for the four
+ * questions the results answer (price, Hato Bus vs SKY HOP BUS, winter, start point).
  *
- *   - skyhopbus.com (home and /faq), read directly: 1 Day Ticket adults ¥4,800, children
- *     ¥2,400; 2 Day Ticket ¥7,000 / ¥3,500. Blue (Tokyo Tower, Odaiba, Tsukiji, Ginza), Red
- *     (Ryogoku, Skytree, Asakusa, Ueno, Akihabara) and Green (Shinjuku, Shibuya, Tokyo
- *     Tower) routes, 19 stops, Marunouchi Mitsubishi Building as the shared stop. Same-day
- *     ticket valid on the day only (not 24 hours); 2-day ticket two consecutive days.
- *     Under-6s free on a lap. Runs in rain with ponchos, may pause for lightning or heavy
- *     rain. No reserved seats, no luggage, no toilets; audio guide in 7 languages. Online
- *     tickets usable within 3 months of purchase. Notice of 15 Nov course changes.
- *   - hatobus.com/v01/en/course — Hato Bus's English course list. The site closes
- *     automated connections, so its current entries were read through the search index
- *     on 15 Nov 2026: AE301 TOKYO MORNING ¥6,300, 08:20–09:00 to around 13:00, from
- *     Shinjuku Station East Exit or Tokyo Station Marunouchi South Exit; AE302 TOKYO
- *     AFTERNOON ¥6,300, 14:00 to around 18:00, from Tokyo Station Marunouchi South Exit.
- *     Both: Imperial Palace Plaza, Tokyo Tower, Asakusa Kannon Temple and Nakamise, in
- *     English, no meal, editions running until December 2026. No child price was
- *     readable for these editions, so none is printed.
- *   - tokyometro.jp, read 8 Nov 2026 for our subway guide: Tokyo Subway Ticket ¥1,000 /
- *     ¥1,500 / ¥2,000 for 24 / 48 / 72 hours.
+ * Sourcing, read on 5 December 2026:
  *
- * Klook facts (full-day coach 5672, open-top loop 89277, Hato Bus 102622 / 101129) come
- * from the www.klook.com search index on 15 Nov 2026. No Klook price appears, and
- * nothing here is first-hand.
+ *   - skyhopbus.com (home, /courses?bus_line=1–3, /faq, /bus_introduction), node fetch:
+ *     1 Day Ticket ¥4,800 / children ¥2,400, valid on the boarding day only (not 24 h);
+ *     2 Day Ticket ¥7,000 / ¥3,500, two consecutive days (not 48 h). Three routes, 19 stops:
+ *     Blue B1–B6 (Marunouchi Mitsubishi Building, Tokyo Tower, Tokyo Prince Hotel/Zojo-ji,
+ *     Fuji Television, Tokyo Teleport Station, Tsukiji/Ginza); Red R1–R10 (Marunouchi,
+ *     Kodenmacho, Ryogoku/Edo-Tokyo Museum, Tokyo Skytree Station, Asakusa Hanakawado,
+ *     Asakusa Tawaramachi, Ueno Station, Ueno Matsuzakaya, Akihabara (Suehirocho),
+ *     Shin-Nihonbashi Station); Green (Marunouchi, Shibuya City Hall, Shinjuku-gyoemmae
+ *     Station, Shinjuku Station South Exit, Shinjuku Mitsui Building, Tokyo Tower G6).
+ *     FAQ: tickets at the Marunouchi counter or on board, online advised; under-6s free on a
+ *     lap; audio guide in 7 languages; no toilets, 5–45 min at each stop; possible snow
+ *     January–March; some buses have a roof and heating. /bus_introduction: Full-Open (most
+ *     buses), Half-Open (covered, heated front seats), Cabriolet (hood), Crystal (glass roof,
+ *     air-conditioned); the bus type cannot be chosen. The route timetable widget carries
+ *     no times in the page source, so loop times come from Klook (below).
+ *   - hatobus.co.jp course search ("英語ツアー") and course pages AE301 / AE302 / AE305 /
+ *     AE308, node fetch (hatobus.com, the English site, refuses automated connections):
+ *     AE301 TOKYO MORNING ¥6,300 (child ¥4,300), Shinjuku 08:20 / Tokyo 09:00 → Tokyo about
+ *     13:00; AE302 TOKYO AFTERNOON ¥6,300, Tokyo 14:00 → about 18:00; both Imperial Palace
+ *     Plaza, Tokyo Tower Main Deck, Senso-ji and Nakamise, no meal, no runs on Tuesdays and
+ *     Fridays 1–29 Dec 2026, same price in the January 2027 edition. AE308 PANORAMIC TOKYO
+ *     ¥13,000 (child ¥7,500), 08:20 → about 18:00 with lunch, Meiji Jingu, Imperial Palace
+ *     Plaza, Odaiba, Asakusa, Skytree Tembo Deck, to 28 Dec 2026 with listed days off.
+ *     AE305 DYNAMIC TOKYO ¥15,000 (child ¥11,000), 08:00/08:40 → about 17:20 with lunch and a
+ *     Tokyo Bay cruise, Mon/Wed/Fri to 16 Dec 2026, back from March 2027. Walk-ins only if
+ *     seats are left. /feature/opentopbus: A1301 TOKYO Panorama Drive open-top, about 1 hour,
+ *     no getting off, ¥2,200–¥2,400, every 30 min 9:00–16:30 from Tokyo Station, to 14 Mar 2027.
+ *   - Klook 87165 (Skyhop Bus) itinerary via the www.klook.com search index, 5 Dec 2026:
+ *     Red about 1 h 30 min, Blue about 1 h, Green about 1 h 40 min per loop.
+ *   - tokyometro.jp, read 8 Nov 2026: Tokyo Subway Ticket ¥1,000 / ¥1,500 / ¥2,000.
  *
- * Rank pass, 27 Nov 2026 (task-jtk-20261127-R08): retitled around "Tokyo bus tours" and
- * "hop-on hop-off", which is what the page's search queries ask for. skyhopbus.com (home
- * and /faq) re-read by node fetch on 27 Nov 2026 — same prices, three routes, 19 stops,
- * Marunouchi Mitsubishi Building (2-5 Marunouchi) as stop B1 of every route, under-6s
- * free on a lap. Hato Bus's English course list re-read through the search index on the
- * same day: AE301 / AE302 still ¥6,300. Klook 617 (Skyhop 1day / 2days ticket) and 5672
- * confirmed live in the www.klook.com index on 27 Nov 2026.
+ * Klook facts (617, 87165, 5672, 89277, Hato Bus 102622 / 101129) are as the listings
+ * describe them. No Klook price appears, and nothing here is first-hand.
  * ---------------------------------------------------------------------------
  */
 
-const CHECKED_ISO = "2026-11-27";
+const CHECKED_ISO = "2026-12-05";
 const CHECKED = checkedLabel(CHECKED_ISO);
-const HATO_URL = "https://www.hatobus.com/v01/en/course";
+const HATO_EN_URL = "https://www.hatobus.com/v01/en/course";
+const HATO_AE301_URL = "https://www.hatobus.co.jp/course/2026/winter-early-spring/AE301";
+const HATO_AE308_URL = "https://www.hatobus.co.jp/course/2026/winter-early-spring/AE308";
+const HATO_OPENTOP_URL = "https://www.hatobus.co.jp/feature/opentopbus";
 const SKYHOP_URL = "https://skyhopbus.com/";
 const SKYHOP_FAQ_URL = "https://skyhopbus.com/faq/";
+const SKYHOP_BUSES_URL = "https://skyhopbus.com/bus_introduction";
 const METRO_URL = "https://www.tokyometro.jp/en/ticket/travel/index.html";
 
-const TITLE = "Tokyo Bus Tours 2026: Hop-On Hop-Off vs Hato Bus (Prices)";
+const TITLE = "Tokyo Bus Tours 2026: Hop-On Hop-Off SKY HOP BUS vs Hato Bus";
 const DESCRIPTION =
-  "Tokyo bus tours compared: the Sky Hop Bus hop-on hop-off is ¥4,800 for 1 day or ¥7,000 for 2 days on 3 routes; Hato Bus English half-day tours are ¥6,300.";
+  "Tokyo bus tours: the Tokyo hop-on hop-off bus (SKY HOP BUS) is ¥4,800 for 1 day or ¥7,000 for 2 on 3 routes; Hato Bus English tours run ¥6,300–¥15,000.";
 
-/** Table 1 — every bus option, one row per course. First row is the verdict. */
+/** Table 1 — every bus option. First row is the verdict. */
 const busRows = [
   {
-    name: "Verdict: first visit with half a day → Hato Bus English half-day; your own pace → Sky Hop Bus 1-day ticket",
-    price: "¥6,300 / ¥4,800",
-    time: "About 4–4.5 hours / the whole boarding day",
-    board: "Tokyo Station Marunouchi South Exit / Marunouchi Mitsubishi Building",
-    english: "Live English guide / audio guide",
+    name: "Verdict: get off where you like → SKY HOP BUS 1-day ticket; a live English guide → Hato Bus TOKYO MORNING or AFTERNOON",
+    price: "¥4,800 / ¥6,300",
+    time: "The whole boarding day / about 4 hours",
+    route: "3 routes, 19 stops / fixed loop: Imperial Palace, Tokyo Tower, Asakusa",
+    lang: "Audio guide, 7 languages / live English guide",
+    book: "Not required / advised",
     verdict: true,
   },
   {
-    name: "Hato Bus AE301 Tokyo Morning",
-    price: "¥6,300",
-    time: "08:20–09:00 start, back about 13:00",
-    board: "Shinjuku Station East Exit or Tokyo Station Marunouchi South Exit",
-    english: "English-speaking guide",
+    name: "SKY HOP BUS 1-day ticket (hop-on hop-off)",
+    price: "¥4,800 (child ¥2,400)",
+    time: "Valid on the boarding day only, not 24 hours",
+    route: "Red, Blue and Green routes, 19 stops, change routes freely",
+    lang: "Audio guide: English, Spanish, French, German, Chinese, Korean, Japanese",
+    book: "No: buy at the Marunouchi counter or on the bus; online is advised",
   },
   {
-    name: "Hato Bus AE302 Tokyo Afternoon",
-    price: "¥6,300",
-    time: "14:00 start, back about 18:00",
-    board: "Tokyo Station Marunouchi South Exit",
-    english: "English-speaking guide",
+    name: "SKY HOP BUS 2-day ticket",
+    price: "¥7,000 (child ¥3,500)",
+    time: "Two consecutive days, not 48 hours",
+    route: "Same 3 routes",
+    lang: "Same audio guide",
+    book: "No; online tickets usable within 3 months of purchase",
   },
   {
-    name: "Sky Hop Bus Red route (Asakusa, Tokyo Skytree, Ryogoku, Ueno, Akihabara)",
-    price: "1 day ¥4,800 (child ¥2,400); 2 days ¥7,000 (¥3,500) — all routes on one ticket",
-    time: "Hop on and off until the last bus; 1-day ticket valid on the boarding day only",
-    board: "Marunouchi Mitsubishi Building, or any Red stop",
-    english: "Audio guide in 7 languages",
+    name: "Hato Bus TOKYO MORNING (AE301)",
+    price: "¥6,300 (child ¥4,300)",
+    time: "Shinjuku 08:20 or Tokyo Station 09:00, back about 13:00",
+    route: "Imperial Palace Plaza, Tokyo Tower Main Deck, Senso-ji and Nakamise",
+    lang: "Live English-speaking guide",
+    book: "Advised; walk-ins only if seats are left. No runs on Tue and Fri, 1–29 Dec",
   },
   {
-    name: "Sky Hop Bus Blue route (Tokyo Tower, Odaiba, Tsukiji, Ginza)",
-    price: "Same ticket",
-    time: "Same ticket validity",
-    board: "Marunouchi Mitsubishi Building, or any Blue stop",
-    english: "Audio guide in 7 languages",
+    name: "Hato Bus TOKYO AFTERNOON (AE302)",
+    price: "¥6,300 (child ¥4,300)",
+    time: "Tokyo Station 14:00, back about 18:00",
+    route: "Same three sights",
+    lang: "Live English-speaking guide",
+    book: "Advised. No runs on Tue and Fri, 1–29 Dec",
   },
   {
-    name: "Sky Hop Bus Green route (Shinjuku, Shibuya, Tokyo Tower)",
-    price: "Same ticket",
-    time: "Same ticket validity",
-    board: "Marunouchi Mitsubishi Building, or any Green stop",
-    english: "Audio guide in 7 languages",
+    name: "Hato Bus PANORAMIC TOKYO (AE308), full day with lunch",
+    price: "¥13,000 (child ¥7,500)",
+    time: "Tokyo Station 08:20, back about 18:00",
+    route: "Meiji Jingu, Imperial Palace Plaza, Odaiba, Asakusa, Skytree Tembo Deck",
+    lang: "Live English-speaking guide",
+    book: "Advised; runs to 28 Dec 2026 with listed days off",
   },
   {
-    name: "Tokyo 1-day bus tour (Klook): Imperial Palace garden, Asakusa, Skytree, Tokyo Bay cruise (sometimes replaced)",
+    name: "Hato Bus DYNAMIC TOKYO (AE305), full day with lunch and a bay cruise",
+    price: "¥15,000 (child ¥11,000)",
+    time: "Shinjuku 08:00 or Tokyo Station 08:40, back about 17:20",
+    route: "Imperial Palace Plaza, Asakusa, matcha, Odaiba, Tokyo Bay cruise, Tokyo Tower",
+    lang: "Live English-speaking guide",
+    book: "Advised; Mon, Wed, Fri to 16 Dec 2026, then from March 2027",
+  },
+  {
+    name: "Hato Bus TOKYO Panorama Drive (open-top, no stops)",
+    price: "¥2,200–¥2,400",
+    time: "About 1 hour, every 30 min 09:00–16:30",
+    route: "Loop from Tokyo Station; you stay on the bus",
+    lang: "Multilingual guide system on board",
+    book: "Advised; runs to 14 Mar 2027",
+  },
+  {
+    name: "Other Klook bus tours: Tokyo 1-day bus tour (Imperial Palace gardens, Asakusa, Skytree)",
     price: "See the listing",
     time: "A full day",
-    board: "Set in the listing",
-    english: "English-speaking guide",
+    route: "Fixed route set in the listing",
+    lang: "English-speaking guide",
+    book: "Yes, by date",
   },
   {
-    name: "Open-top 70-minute loop (Klook)",
+    name: "Other Klook bus tours: 70-minute open-top loop",
     price: "See the listing",
     time: "70 minutes, no stops",
-    board: "Check-in at the Tokyo VIP Lounge, per the listing",
-    english: "Recorded multilingual guidance",
+    route: "Tokyo Station, Akasaka, Roppongi, Tokyo Tower, Ginza",
+    lang: "Recorded multilingual guidance",
+    book: "Yes, by date",
   },
 ];
 
-/** Table 2 — bus vs subway vs guide. */
+/** Table 2 — SKY HOP BUS routes. */
+const routeRows = [
+  {
+    route: "Red — Asakusa & Tokyo Skytree",
+    stops:
+      "Marunouchi Mitsubishi Building, Kodenmacho, Ryogoku (Edo-Tokyo Museum), Tokyo Skytree Station, Asakusa Hanakawado, Asakusa Tawaramachi, Ueno Station, Ueno Matsuzakaya, Akihabara (Suehirocho), Shin-Nihonbashi",
+    count: "10",
+    loop: "About 1 h 30 min",
+  },
+  {
+    route: "Blue — Tokyo Tower, Odaiba, Tsukiji & Ginza",
+    stops:
+      "Marunouchi Mitsubishi Building, Tokyo Tower, Tokyo Prince Hotel (Zojo-ji), Fuji Television (Odaiba), Tokyo Teleport Station, Tsukiji / Ginza",
+    count: "6",
+    loop: "About 1 h",
+  },
+  {
+    route: "Green — Shinjuku & Shibuya",
+    stops:
+      "Marunouchi Mitsubishi Building, Shibuya City Hall, Shinjuku-gyoemmae Station, Shinjuku Station South Exit, Shinjuku Mitsui Building (Nishi-Shinjuku), Tokyo Tower",
+    count: "6",
+    loop: "About 1 h 40 min",
+  },
+];
+
+/** Table 3 — bus vs subway vs guide. */
 const compareRows = [
   {
-    way: "Bus tour (Hato Bus half-day)",
+    way: "Guided bus tour (Hato Bus English half-day)",
     cost: "¥6,300 for half a day",
     freedom: "Low: fixed route and times",
     best: "A first day, jet lag, older travellers, or anyone who wants an English explanation",
   },
   {
-    way: "Hop-on hop-off (Sky Hop Bus)",
+    way: "Hop-on hop-off (SKY HOP BUS)",
     cost: "¥4,800 for the day",
     freedom: "Medium: three loops, get off where you like",
-    best: "Sightseeing from above without planning transfers; good on a dry day",
+    best: "Several districts without planning transfers; best on a dry day",
   },
   {
     way: "Tokyo Subway Ticket",
@@ -167,24 +231,24 @@ const compareRows = [
 
 const faqItems = [
   {
-    q: "What is the best Tokyo bus tour for first-timers?",
-    a: "A Hato Bus English half-day tour. For ¥6,300 it covers the Imperial Palace Plaza, Tokyo Tower and Senso-ji in Asakusa with an English-speaking guide in about four to four and a half hours, from Tokyo Station (or Shinjuku in the morning). If you would rather choose your own stops, the Sky Hop Bus at ¥4,800 for the day is the alternative.",
+    q: "Is the SKY HOP BUS 1-day ticket valid for 24 hours?",
+    a: "No. SKY HOP BUS states the ¥4,800 1-day ticket is valid only on the day of boarding, not for 24 hours, and the ¥7,000 2-day ticket for two consecutive days from the first boarding, not 48 hours. Start in the morning to get the most from it.",
   },
   {
-    q: "Is the Sky Hop Bus 1-day ticket valid for 24 hours?",
-    a: "No. Sky Hop Bus states the 1-day ticket is valid only on the day of boarding, not for 24 hours, and the 2-day ticket for two consecutive days from the first boarding, not 48 hours. Start in the morning to get the most from it.",
+    q: "Do I need to book a Tokyo bus tour in advance?",
+    a: "For SKY HOP BUS, no: tickets are sold at the Marunouchi counter and on the bus, though the operator advises buying online, and online tickets can be used within 3 months. For Hato Bus, yes in practice: walk-ins are taken only if seats are left, and in December 2026 the English half-days do not run on Tuesdays or Fridays.",
   },
   {
     q: "Do Tokyo bus tours run in the rain?",
-    a: "The Sky Hop Bus runs in the rain and hands out ponchos; it may stop running in thunderstorms or very heavy rain. A Hato Bus coach tour is enclosed, so rain affects only the walking stops.",
+    a: "SKY HOP BUS runs in the rain and hands out ponchos; it may stop in thunderstorms or very heavy rain. A Hato Bus English tour uses an enclosed coach, so rain affects only the walking stops.",
   },
   {
-    q: "Can children ride the Sky Hop Bus?",
-    a: "Yes. Under-6s ride free on a guardian's lap, and a child who needs a seat pays the ¥2,400 child fare for one day. There are no toilets on board and no space for luggage.",
+    q: "Can children ride the Tokyo hop-on hop-off bus?",
+    a: "Yes. Under-6s ride SKY HOP BUS free on a guardian's lap, and a child who needs a seat pays ¥2,400 for one day. There are no toilets on board and no space for luggage other than the trunk while the bus is moving. Hato Bus's English half-day is ¥4,300 for children aged 6 to 11.",
   },
   {
     q: "Bus tour or Tokyo Subway Ticket?",
-    a: "Use a bus tour for your first half-day, when an English guide and a door-to-door route save the most effort, then the subway for the rest of the trip. The Tokyo Subway Ticket is ¥1,000 for 24 hours on all Metro and Toei lines, so it is far cheaper per day — but there is no guide and you plan the route yourself.",
+    a: "Use a bus for your first day, when an English guide or a door-to-door loop saves the most effort, then the subway for the rest of the trip. The Tokyo Subway Ticket is ¥1,000 for 24 hours on all Metro and Toei lines, far cheaper per day, but with no guide.",
   },
 ];
 
@@ -280,14 +344,14 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo Bus Tours 2026: <br />Hop-On Hop-Off vs Hato Bus (Prices)
+            Tokyo Bus Tours 2026: <br />Tokyo Hop-On Hop-Off Bus (SKY HOP BUS) vs Hato Bus
           </h1>
           <p className={styles.heroSubtitle}>
-            The Sky Hop Bus hop-on hop-off, Hato Bus&apos;s English half-day and Klook&apos;s 1-day bus tour,
-            compared on price, time, boarding point and English — and against simply taking the subway.
+            The open-top hop-on hop-off and Hato Bus&apos;s English-guided tours, compared on price, time, routes,
+            language and booking — with the route map in a table and the winter answer.
           </p>
           <div className={styles.heroBadges}>
-            {[`Prices checked ${CHECKED}`, "Operators' own figures", "Bus vs subway vs guide"].map((t) => (
+            {[`Prices checked ${CHECKED}`, "Operators' own figures", "3 routes, 19 stops"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -314,31 +378,31 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Sky Hop Bus 1 day / 2 days</p>
+                <p className={styles.verdictStatLabel}>SKY HOP BUS 1 day / 2 days</p>
                 <p className={styles.verdictStatValue}>¥4,800 / ¥7,000</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Sky Hop Bus routes</p>
+                <p className={styles.verdictStatLabel}>SKY HOP BUS routes</p>
                 <p className={styles.verdictStatValue}>3 routes, 19 stops</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Hato Bus English half-day</p>
-                <p className={styles.verdictStatValue}>¥6,300</p>
+                <p className={styles.verdictStatLabel}>Hato Bus English tours</p>
+                <p className={styles.verdictStatValue}>¥6,300–¥15,000</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Boarding</p>
+                <p className={styles.verdictStatLabel}>Start</p>
                 <p className={styles.verdictStatValue}>Marunouchi, Tokyo Station</p>
               </div>
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              Tokyo&apos;s <strong>hop-on hop-off bus</strong>, the open-top <strong>Sky Hop Bus</strong>, costs{" "}
+              The <strong>Tokyo hop-on hop-off bus</strong>, SKY HOP BUS, costs{" "}
               <strong>¥4,800 for a 1-day ticket and ¥7,000 for a 2-day ticket</strong> (adults) on 3 routes with 19
               stops, all starting at the Marunouchi Mitsubishi Building by Tokyo Station. Hato Bus&apos;s{" "}
-              <strong>English-guided half-day tours</strong> (Tokyo Morning and Tokyo Afternoon) cost{" "}
-              <strong>¥6,300</strong> for about 4 to 4.5 hours from Tokyo Station. On a first visit with half a day,
-              take the Hato Bus tour; to choose your own stops, take the Sky Hop Bus. Prices from Sky Hop Bus and
-              Hato Bus, checked {CHECKED}.
+              <strong>English-guided tours</strong> cost <strong>¥6,300</strong> for the 4-hour TOKYO MORNING or
+              TOKYO AFTERNOON and <strong>¥13,000–¥15,000</strong> for a full day with lunch. To get off where you
+              like, take SKY HOP BUS; for a live English guide on a fixed route, take Hato Bus. Prices from both
+              operators&apos; sites, checked {CHECKED}.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink
@@ -348,28 +412,18 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
                 className={styles.verdictBtn}
                 style={{ flex: "1 1 200px" }}
               >
-                Sky Hop Bus 1-day / 2-day ticket →
+                SKY HOP BUS 1-day / 2-day ticket →
               </KlookLink>
               <KlookLink
-                href={tokyoSightseeingBusTour.url}
+                href={hatoBusMorningTour.url}
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 className={styles.verdictBtn}
                 style={{ flex: "1 1 200px" }}
               >
-                Tokyo 1-day bus tour →
+                Hato Bus English half-day →
               </KlookLink>
             </div>
-            <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
-              For the rest of the trip:{" "}
-              <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" style={bodyLink}>
-                Tokyo Subway Ticket (24 / 48 / 72 hours) →
-              </KlookLink>{" "}
-              ·{" "}
-              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" style={bodyLink}>
-                Japan eSIM for maps and the audio guide →
-              </KlookLink>
-            </p>
           </div>
         </div>
 
@@ -380,16 +434,15 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>Which Tokyo Bus Tour Should You Take?</h2>
           <p className={styles.bodyText}>
-            On a first visit with half a day, the Hato Bus English half-day; with a full day and your own plan, the
-            Sky Hop Bus. The table puts every course side by side: price, time, where you board and the kind of
-            English commentary.
+            SKY HOP BUS if you want to choose your own stops; Hato Bus if you want a live English guide. The table
+            puts every option side by side: price, time, route, language and whether to book.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Tour", "Price (adult)", "Duration", "Where to board", "English"].map((h) => (
+                    {["Tour", "Price (adult)", "Duration", "Route", "Language", "Book ahead?"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -400,8 +453,9 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
                       <td className={styles.tdProvider}>{row.name}</td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.board}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.english}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.lang}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.book}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -413,104 +467,68 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
             <a href={SKYHOP_URL} target="_blank" rel="noopener" style={sourceLink}>
               skyhopbus.com
             </a>{" "}
-            (tickets, routes, stops) and its{" "}
+            and its{" "}
             <a href={SKYHOP_FAQ_URL} target="_blank" rel="noopener" style={sourceLink}>
               FAQ
+            </a>
+            ; Hato Bus course pages for{" "}
+            <a href={HATO_AE301_URL} target="_blank" rel="noopener" style={sourceLink}>
+              TOKYO MORNING
+            </a>
+            ,{" "}
+            <a href={HATO_AE308_URL} target="_blank" rel="noopener" style={sourceLink}>
+              PANORAMIC TOKYO
             </a>{" "}
-            (ticket validity, children);{" "}
-            <a href={HATO_URL} target="_blank" rel="noopener" style={sourceLink}>
-              Hato Bus English course list
+            and the{" "}
+            <a href={HATO_OPENTOP_URL} target="_blank" rel="noopener" style={sourceLink}>
+              open-top buses
             </a>{" "}
-            (editions running until December 2026). The Klook 1-day tour and the 70-minute loop are described as
-            their Klook listings describe them; open a listing for the price on your date.
+            (hatobus.co.jp; the English list is at{" "}
+            <a href={HATO_EN_URL} target="_blank" rel="noopener" style={sourceLink}>
+              hatobus.com
+            </a>
+            ). The two Klook tours are described as their listings describe them; open a listing for the price on
+            your date.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={skyhopBusDayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Sky Hop Bus ticket →
+              SKY HOP BUS ticket →
+            </KlookLink>
+            <KlookLink href={hatoBusMorningTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Hato Bus morning tour →
             </KlookLink>
             <KlookLink href={tokyoSightseeingBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Tokyo 1-day bus tour →
             </KlookLink>
-            <KlookLink href={hatoBusMorningTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Hato Bus morning tour →
-            </KlookLink>
           </div>
-        </section>
-
-        {/* Is there a hop-on hop-off bus */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Hop-on hop-off</span>
-          <h2 className={styles.sectionTitle}>Is There a Hop-On Hop-Off Bus in Tokyo?</h2>
-          <p className={styles.bodyText}>
-            Yes: the <strong>Sky Hop Bus</strong>, an open-top double-decker on 3 routes with 19 stops, where one
-            ticket lets you get on and off at any stop and change between routes. Its Red route covers Asakusa,
-            Tokyo Skytree, Ryogoku, Ueno and Akihabara; the Blue route Tokyo Tower, Odaiba (Fuji Television and
-            Tokyo Teleport Station), Tsukiji and Ginza; and the Green route Shinjuku, Shibuya and Tokyo Tower.
-            The bus does not include the decks themselves — what Skytree, Tokyo Tower and SHIBUYA SKY cost to go up
-            is compared in{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">Tokyo observation decks</Link>, and
-            Skytree on its own in{" "}
-            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link>. If you get off at
-            the Odaiba stop on a wet day, Sega&apos;s indoor park there is in our{" "}
-            <Link href="/guides/attractions/tokyo-joypolis-tickets">Tokyo Joypolis tickets</Link> guide.
-          </p>
-          <p className={styles.bodyText}>
-            Commentary is an audio guide in seven languages, not a live guide, and seats are not reserved — if a
-            bus is full, you wait for the next one.
-          </p>
-        </section>
-
-        {/* Hato Bus */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Hato Bus</span>
-          <h2 className={styles.sectionTitle}>Does Hato Bus Have English Tours?</h2>
-          <p className={styles.bodyText}>
-            Yes: two English-guided half-day courses, each <strong>¥6,300</strong> for an adult. <strong>Tokyo Morning
-            (AE301)</strong> starts between 08:20 and 09:00 from Shinjuku Station East Exit or Tokyo Station
-            Marunouchi South Exit and finishes around 13:00. <strong>Tokyo Afternoon (AE302)</strong> leaves Tokyo
-            Station Marunouchi South Exit at 14:00 and finishes around 18:00. Both stop at the Imperial Palace Plaza,
-            Tokyo Tower, and Asakusa&apos;s Senso-ji (Asakusa Kannon) with Nakamise Street, with an English-speaking
-            guide and no meal.
-          </p>
-          <p className={styles.bodyText}>
-            Those are the editions running until December 2026; Hato Bus lists a new edition from January 2027, so
-            check the price for your date. Morning or afternoon? The route is the same; the afternoon start suits a
-            morning arrival or a slow start after jet lag, and the morning one leaves the evening free.
-          </p>
-          <p className={styles.bodyText}>
-            <strong>Before you book:</strong> Klook&apos;s Hato Bus listing states late arrivals and no-shows are
-            not refunded, so allow time to find the Marunouchi South Exit — Tokyo Station is large. On the morning
-            course, check which of the two starts your booking is for.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={hatoBusAfternoonTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Hato Bus afternoon tour →
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem" }}>
+            For the other days:{" "}
+            <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" style={bodyLink}>
+              Tokyo Subway Ticket (24 / 48 / 72 hours) →
+            </KlookLink>{" "}
+            ·{" "}
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" style={bodyLink}>
+              Japan eSIM for maps and the audio guide →
             </KlookLink>
-            <KlookLink href={hatoBusMorningTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Hato Bus morning tour →
-            </KlookLink>
-          </div>
+          </p>
         </section>
 
-        {/* Sky Hop Bus */}
+        {/* Price */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Sky Hop Bus price</span>
+          <span className={styles.sectionLabel}>Price</span>
           <h2 className={styles.sectionTitle}>How Much Is the Tokyo Hop-On Hop-Off Bus?</h2>
           <p className={styles.bodyText}>
-            The Sky Hop Bus <strong>1 Day Ticket is ¥4,800</strong> (children ¥2,400) and the{" "}
-            <strong>2 Day Ticket ¥7,000</strong> (¥3,500); both cover all three routes — <strong>Red</strong> for Asakusa, Tokyo Skytree, Ryogoku, Ueno and Akihabara,{" "}
-            <strong>Blue</strong> for Tokyo Tower, Odaiba, Tsukiji and Ginza, and <strong>Green</strong> for
-            Shinjuku, Shibuya and Tokyo Tower — with 19 stops in all. For licensed drivers, a self-drive
-            alternative through Akihabara or Shibuya is the street kart — see{" "}
-            <Link href="/guides/attractions/tokyo-go-kart">Tokyo go-kart</Link> for the International Driving
-            Permit it needs.
+            <strong>¥4,800 for the 1 Day Ticket</strong> (children ¥2,400) and <strong>¥7,000 for the 2 Day
+            Ticket</strong> (¥3,500), each covering all three SKY HOP BUS routes. Under-6s ride free on a
+            guardian&apos;s lap. Groups of 15 or more get 10% off, and so do holders of a disability certificate
+            with one carer.
           </p>
           <p className={styles.bodyText}>
-            Three things Sky Hop Bus states that decide whether it suits you: the one-day ticket is valid on the
-            calendar day only, <strong>not for 24 hours</strong>, so start in the morning; seats are not reserved,
-            and a full bus means waiting for the next one; and there is no luggage space and no toilet on board. The
-            commentary is an audio guide in seven languages rather than a live guide. It is worth it on a dry day
-            when you want several districts without planning trains; for one district, the subway is cheaper.
+            The 1-day ticket runs to the end of the calendar day, <strong>not for 24 hours</strong>, so start in
+            the morning; the 2-day ticket covers two consecutive days, so ¥7,000 works out at ¥3,500 a day. Seats
+            are not reserved, and a full bus means waiting for the next one. There is no toilet on board — the
+            bus waits 5 to 45 minutes at a stop — and luggage only rides in the trunk while the bus is moving.
+            For one district only, the subway is cheaper.
           </p>
           <p className={styles.bodyText} style={muted}>
             Last checked: {CHECKED}. Source:{" "}
@@ -525,15 +543,153 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={skyhopBusDayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Sky Hop Bus 1-day / 2-day ticket →
+              SKY HOP BUS 1-day / 2-day ticket →
             </KlookLink>
             <KlookLink href={skyhopHopOnHopOffBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              Other Sky Hop Bus listing →
+              Other SKY HOP BUS listing →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* Routes */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Routes</span>
+          <h2 className={styles.sectionTitle}>Which Routes Does the Tokyo Hop-On Hop-Off Bus Take?</h2>
+          <p className={styles.bodyText}>
+            Three loops from the Marunouchi Mitsubishi Building: <strong>Red</strong> for Asakusa, Skytree, Ueno
+            and Akihabara (about 1 h 30 min), <strong>Blue</strong> for Tokyo Tower, Odaiba and Ginza (about 1 h),
+            and <strong>Green</strong> for Shinjuku and Shibuya (about 1 h 40 min). One ticket covers all three,
+            and you can change routes at Marunouchi or Tokyo Tower.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route", "Main stops", "Stops", "One loop"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 600 }}>
+                    <td className={styles.tdProvider}>Verdict: one day → Red in the morning, Blue or Green after lunch</td>
+                    <td style={{ fontSize: "0.85rem" }}>All three meet at the Marunouchi Mitsubishi Building</td>
+                    <td style={{ fontSize: "0.85rem" }}>19 in total</td>
+                    <td style={{ fontSize: "0.85rem" }}>About 1–1 h 40 min each</td>
+                  </tr>
+                  {routeRows.map((row) => (
+                    <tr key={row.route}>
+                      <td className={styles.tdProvider}>{row.route}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.stops}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.count}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.loop}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED}. Stops from{" "}
+            <a href={SKYHOP_URL} target="_blank" rel="noopener" style={sourceLink}>
+              skyhopbus.com
+            </a>{" "}
+            (course pages); loop times as Klook&apos;s SKY HOP BUS listing gives them, since the operator&apos;s
+            timetable widget shows no times. Traffic and detours change them — SKY HOP BUS posts detours on its
+            homepage.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            The bus does not include the decks — what Skytree, Tokyo Tower and SHIBUYA SKY cost to go up is in{" "}
+            <Link href="/guides/attractions/tokyo-observation-decks">Tokyo observation decks</Link>, and Skytree on
+            its own in <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link>. For a wet
+            hour at the Odaiba stop, see{" "}
+            <Link href="/guides/attractions/tokyo-joypolis-tickets">Tokyo Joypolis tickets</Link>.
+          </p>
+        </section>
+
+        {/* Hato Bus vs SKY HOP BUS */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Hato Bus</span>
+          <h2 className={styles.sectionTitle}>Hato Bus vs SKY HOP BUS — Which Is Better?</h2>
+          <p className={styles.bodyText}>
+            Hato Bus is better for a first half-day with a live English guide (¥6,300, about 4 hours, entry to Tokyo
+            Tower&apos;s Main Deck included); SKY HOP BUS is better for a whole day at your own pace (¥4,800, three
+            routes, recorded commentary). Hato Bus runs an enclosed coach on a fixed loop; SKY HOP BUS is an
+            open-top double-decker you leave and rejoin.
+          </p>
+          <p className={styles.bodyText}>
+            Hato Bus&apos;s English courses: <strong>TOKYO MORNING (AE301)</strong> leaves Shinjuku Station East
+            Exit at 08:20 or Tokyo Station Marunouchi South Exit at 09:00 and is back about 13:00;{" "}
+            <strong>TOKYO AFTERNOON (AE302)</strong> leaves Tokyo Station at 14:00 and is back about 18:00. Both
+            stop at the Imperial Palace Plaza (40 min), Tokyo Tower&apos;s Main Deck (40 min) and Senso-ji with
+            Nakamise (60 min). The full days — <strong>PANORAMIC TOKYO</strong> at ¥13,000 with Meiji Jingu, Odaiba
+            and the Skytree Tembo Deck, and <strong>DYNAMIC TOKYO</strong> at ¥15,000 with a Tokyo Bay cruise —
+            include lunch. In December 2026 the half-days do not run on Tuesdays or Fridays, and the 2027 editions
+            keep the ¥6,300 price.
+          </p>
+          <p className={styles.bodyText}>
+            <strong>Before you book:</strong> Klook&apos;s Hato Bus listing states late arrivals and no-shows are
+            not refunded, so allow time to find the Marunouchi South Exit — Tokyo Station is large.
+          </p>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED} on the Hato Bus course pages (
+            <a href={HATO_AE301_URL} target="_blank" rel="noopener" style={sourceLink}>
+              AE301
+            </a>
+            ,{" "}
+            <a href={HATO_AE308_URL} target="_blank" rel="noopener" style={sourceLink}>
+              AE308
+            </a>
+            ).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={hatoBusMorningTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Hato Bus morning tour →
+            </KlookLink>
+            <KlookLink href={hatoBusAfternoonTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Hato Bus afternoon tour →
             </KlookLink>
             <KlookLink href={tokyoOpenTopBusSightseeing.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               70-minute open-top loop →
             </KlookLink>
           </div>
+        </section>
+
+        {/* Winter */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Winter</span>
+          <h2 className={styles.sectionTitle}>Is the Tokyo Hop-On Hop-Off Bus Worth It in Winter?</h2>
+          <p className={styles.bodyText}>
+            Yes on a dry, clear day if you dress for wind on an open upper deck; on a cold, wet day take Hato Bus&apos;s
+            enclosed coach instead. SKY HOP BUS tells riders that warm clothing is necessary in winter and that snow
+            is possible from January to March.
+          </p>
+          <p className={styles.bodyText}>
+            Most SKY HOP BUS buses are fully open. Some are Half-Open, with covered and heated seats at the front of
+            the upper deck, and the glass-roofed Crystal bus is air-conditioned — but the operator runs different
+            buses each day and cannot assign one. It runs in the rain with ponchos and may pause for lightning or a
+            sudden downpour. Children under 6 ride free on a lap; with small children in winter, see our{" "}
+            <Link href="/guides/attractions/tokyo-itinerary-with-kids" style={bodyLink}>
+              Tokyo itinerary with kids
+            </Link>
+            . For December evenings, the light drives are in{" "}
+            <Link href="/guides/attractions/tokyo-illumination-tours" style={bodyLink}>
+              Tokyo illumination tours
+            </Link>
+            .
+          </p>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED}.{" "}
+            <a href={SKYHOP_FAQ_URL} target="_blank" rel="noopener" style={sourceLink}>
+              SKY HOP BUS FAQ
+            </a>{" "}
+            (weather) and{" "}
+            <a href={SKYHOP_BUSES_URL} target="_blank" rel="noopener" style={sourceLink}>
+              types of buses
+            </a>
+            .
+          </p>
         </section>
 
         <KlookTripPrep
@@ -546,16 +702,17 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
         {/* Departure */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Where to go</span>
-          <h2 className={styles.sectionTitle}>Where Do I Board the Sky Hop Bus?</h2>
+          <h2 className={styles.sectionTitle}>Where Does the Tokyo Hop-On Hop-Off Bus Start?</h2>
           <p className={styles.bodyText}>
-            At the <strong>Marunouchi Mitsubishi Building</strong> (2-5 Marunouchi, Chiyoda-ku), stop B1 and the
-            starting point of all three routes, on the Marunouchi side of Tokyo Station; the Skybus ticket counter
-            there sells tickets, and you can also board at any of the other 18 stops and pay on the bus. If you are
-            staying in Shinjuku or Shibuya, start on the Green route there.
+            At the <strong>Marunouchi Mitsubishi Building</strong> (2-5 Marunouchi, Chiyoda-ku), the first stop of
+            all three routes, about a 6-minute walk from Tokyo Station on the Marunouchi side. The SKYBUS Marunouchi
+            ticket counter there sells tickets, and you can also board at any of the other 18 stops and pay on the
+            bus. Staying in Shinjuku or Shibuya? Start on the Green route there.
           </p>
           <p className={styles.bodyText}>
-            Hato Bus&apos;s English tours leave from the Tokyo Station Marunouchi South Exit (the morning course
-            also from Shinjuku Station East Exit), so both operators start within walking distance of each other.
+            Hato Bus&apos;s English tours leave from the Tokyo Station Marunouchi South Exit (the morning and
+            full-day courses also from Shinjuku Station East Exit), so both operators start within walking distance
+            of each other.
           </p>
         </section>
 
@@ -564,9 +721,9 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>Bus or subway</span>
           <h2 className={styles.sectionTitle}>Is a Bus Tour Better Than the Subway or a Private Guide?</h2>
           <p className={styles.bodyText}>
-            For one half-day, often yes; for a whole trip, no. A bus tour buys you an English explanation and no route
-            planning. The subway is far cheaper per day and goes everywhere, and a private guide gives you both freedom
-            and explanation at a higher price per group.
+            For one day, often yes; for a whole trip, no. A bus buys you an English explanation or a ready-made loop.
+            The subway is far cheaper per day and goes everywhere, and a private guide gives you both freedom and
+            explanation at a higher price per group.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -599,46 +756,37 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
             on 8 November 2026. Private guides set their own rates, so no figure is given here.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            A common split: the bus tour on day one, then the{" "}
+            A common split: the bus on day one, then the{" "}
             <Link href="/guides/attractions/tokyo-subway-ticket" style={bodyLink}>
               Tokyo Subway Ticket
             </Link>{" "}
             for the rest. For what to do with those days, see{" "}
             <Link href="/guides/attractions/things-to-do-tokyo" style={bodyLink}>
               things to do in Tokyo
+            </Link>
+            , the{" "}
+            <Link href="/guides/attractions/tokyo-1-day-itinerary" style={bodyLink}>
+              Tokyo 1-day itinerary
             </Link>{" "}
             and the{" "}
             <Link href="/guides/attractions/tokyo-2-day-itinerary" style={bodyLink}>
               Tokyo 2-day itinerary
             </Link>
-            . To see the Imperial Palace, Akasaka and Shibuya at street level instead of from a seat, a{" "}
+            . To see the Imperial Palace, Akasaka and Shibuya at street level instead, a{" "}
             <Link href="/guides/attractions/tokyo-bike-tour" style={bodyLink}>
               Tokyo bike tour
             </Link>{" "}
-            covers them in 3 hours.
+            covers them in 3 hours; for a licensed driver, the street kart in{" "}
+            <Link href="/guides/attractions/tokyo-go-kart" style={bodyLink}>
+              Tokyo go-kart
+            </Link>{" "}
+            needs an International Driving Permit.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Tokyo Subway Ticket →
             </KlookLink>
           </div>
-        </section>
-
-        {/* Weather and kids */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Weather and kids</span>
-          <h2 className={styles.sectionTitle}>What Happens to a Bus Tour in the Rain, and Can Kids Come?</h2>
-          <p className={styles.bodyText}>
-            The Sky Hop Bus runs in the rain and hands out ponchos; it may pause for lightning or a sudden downpour,
-            and Sky Hop Bus warns of many rainy days from early June to late July and possible snow from January to
-            March. On a wet day, the enclosed Hato Bus coach is the safer choice. Children under 6 ride the Sky Hop
-            Bus free on a guardian&apos;s lap; elementary-school children pay the child fare. With small children,
-            also see our{" "}
-            <Link href="/guides/attractions/tokyo-itinerary-with-kids" style={bodyLink}>
-              Tokyo itinerary with kids
-            </Link>
-            .
-          </p>
         </section>
 
         <EsimCtaBottom />
@@ -664,8 +812,8 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
 
         <KlookTourPicks
           heading="Tokyo Bus Tours on Klook"
-          intro="The guided half-days, the hop-on hop-off ticket and the full-day coach. Open a listing for the current price on your dates."
-          tours={[skyhopBusDayTicket, tokyoSightseeingBusTour, hatoBusAfternoonTour]}
+          intro="The hop-on hop-off ticket, the guided half-day and the full-day coach. Open a listing for the current price on your dates."
+          tours={[skyhopBusDayTicket, hatoBusAfternoonTour, tokyoSightseeingBusTour]}
         />
 
         {/* Related */}
@@ -675,12 +823,12 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },
-              { href: "/guides/attractions/tokyo-bike-tour", title: "Tokyo Bike Tour (2026): E-Bike, Night Rides & Bike Rules" },
+              { href: "/guides/attractions/tokyo-observation-decks", title: "Tokyo Observation Decks" },
+              { href: "/guides/attractions/tokyo-1-day-itinerary", title: "Tokyo 1 Day Itinerary" },
               { href: "/guides/attractions/tokyo-2-day-itinerary", title: "Tokyo 2 Day Itinerary" },
+              { href: "/guides/attractions/tokyo-christmas-itinerary", title: "Tokyo Christmas Itinerary" },
               { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket" },
-              { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "Tokyo Itinerary With Kids" },
-              { href: "/guides/attractions/tokyo-illumination-tours", title: "Tokyo Illumination Tours" },
-              { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "Mt. Fuji Day Tour From Tokyo" },
+              { href: "/guides/attractions/tokyo-bike-tour", title: "Tokyo Bike Tour (2026): E-Bike, Night Rides & Bike Rules" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo" },
               { href: "/guides/attractions", title: "More Things to Do →" },
             ].map((r) => (
@@ -703,17 +851,17 @@ export default function TokyoSightseeingBusTourPage({ updated }: { updated: Page
         {/* CTA Banner */}
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>Half a day, three sights, one English guide</h2>
+            <h2 className={styles.ctaBannerTitle}>Your own stops, or a guide who explains them</h2>
             <p className={styles.ctaBannerDesc}>
-              Hato Bus&apos;s English half-day is ¥6,300 from Tokyo Station. Rather go at your own pace? The Sky Hop
-              Bus is ¥4,800 for the day.
+              SKY HOP BUS is ¥4,800 for the day on 3 routes. Hato Bus&apos;s English half-day is ¥6,300 from Tokyo
+              Station.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+              <KlookLink href={skyhopBusDayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
+                View SKY HOP BUS →
+              </KlookLink>
               <KlookLink href={hatoBusAfternoonTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
                 View the Hato Bus tour →
-              </KlookLink>
-              <KlookLink href={skyhopBusDayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
-                View the Sky Hop Bus →
               </KlookLink>
             </div>
           </div>

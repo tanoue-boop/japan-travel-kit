@@ -400,7 +400,9 @@ export default function Tokyo1DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/teamlab-borderless-tickets">teamLab Borderless tickets</Link> booked
             for a timed slot. To see Senso-ji&apos;s streets without walking them, an{" "}
             <Link href="/guides/attractions/asakusa-rickshaw-tour">Asakusa rickshaw tour</Link> from Kaminarimon
-            fits 30 minutes into the morning at ¥10,000 for two people.
+            fits 30 minutes into the morning at ¥10,000 for two people. Rather not plan the trains? The{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo hop-on hop-off bus</Link> (SKY HOP
+            BUS, ¥4,800 for the day) runs its Red route through Asakusa, Skytree and Ueno from Marunouchi.
           </p>
           <SimpleTable head={stopHead} rows={stopRows(routeA)} />
           <p className={styles.bodyText} style={note}>

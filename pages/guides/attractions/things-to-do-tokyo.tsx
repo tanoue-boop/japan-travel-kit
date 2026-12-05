@@ -1123,7 +1123,7 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Bus Tours 2026: Hop-On Hop-Off vs Hato Bus (Prices)</p>
+                <p className={styles.relatedTitle}>Tokyo Bus Tours 2026: Hop-On Hop-Off SKY HOP BUS vs Hato Bus</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

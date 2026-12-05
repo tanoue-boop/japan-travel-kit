@@ -799,7 +799,10 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             Skytree, at 634 m, is the taller structure; Tokyo Tower is 333 m, and from Skytree&apos;s decks or
             Tocho it is one of the landmarks you are looking at. Skytree pairs with an Asakusa day, Tokyo
-            Tower with Shiba Park and Roppongi.
+            Tower with Shiba Park and Roppongi. Both have a stop on the{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo hop-on hop-off bus</Link> (SKY HOP
+            BUS): Skytree on the Red route, Tokyo Tower on the Blue and Green routes — the bus ticket does not
+            include the decks.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={SKYTREE_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -542,7 +542,9 @@ export default function TokyoChristmasItineraryPage({ updated }: { updated: Page
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Marunouchi Nakadori for the longest walk and the latest finish — lit to midnight all December — and
             Roppongi&apos;s Keyakizaka slope for the classic Christmas view. Most of the Christmas displays and both
-            markets end on 25 December. Every row is the 2026 season as its operator published it.
+            markets end on 25 December. Every row is the 2026 season as its operator published it. By day, the{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo hop-on hop-off bus</Link> starts at
+            the Marunouchi Mitsubishi Building on the same street; its open top is cold in December, so dress warmly.
           </p>
           <SimpleTable
             head={["Lights or market", "Where", "2026 dates", "Hours", "Price", "Source"]}
