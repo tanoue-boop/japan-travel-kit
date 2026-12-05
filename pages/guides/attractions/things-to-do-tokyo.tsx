@@ -538,7 +538,7 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             table adds the aquariums, museums and Hakone and Kamakura day-trip gates with their own ticket pages — and{" "}
             <Link href="/guides/attractions" style={linkStyle}>Japan attraction tickets: what to book in advance</Link>{" "}
             gives the date each timed ticket goes on sale, Tokyo Disney and the Ghibli Museum included. To pick one, see{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>the best observation deck in Tokyo</Link>.
+            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>Tokyo observation decks: Shibuya Sky vs Skytree vs Tokyo Tower</Link>.
           </p>
         </section>
 

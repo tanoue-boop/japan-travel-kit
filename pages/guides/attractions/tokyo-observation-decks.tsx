@@ -56,7 +56,6 @@ const CHECKED = checkedLabel(PRICES.tochoDeck.checked);
 //                   closed for works since 1 Mar 2025, reopening planned early Dec 2026).
 //   Tokyo City View art-view.roppongihills.com/en/info (10:00–22:00, last 21:30).
 const RECHECKED = checkedLabel("2026-11-14");
-const SHIBUYA_ON_SALE_CHECKED = checkedLabel(PRICES.shibuyaSky.checked);
 
 // Re-read 21 Nov 2026 for the "vs" title rebuild (task-jtk-20261121-R01), each by a direct
 // fetch of the official page that day:
@@ -78,59 +77,94 @@ const SHIBUYA_ON_SALE_CHECKED = checkedLabel(PRICES.shibuyaSky.checked);
 //                   reservations, a 20–30 minute queue to get in, Mt. Fuji most often Dec–Feb.
 const TODAY = checkedLabel("2026-11-21");
 
-/** The comparison table. Row order follows the verdict line above it. */
+// Re-read 5 Dec 2026 for the second "vs" rebuild (task-jtk-20261205-R01), each by a direct
+// fetch that day (scripts in .r01-1205tmp):
+//   SHIBUYA SKY     gotokyo.org/en/spot/1749 and the operator's /sky/ticket/ bundle — web ¥2,700
+//                   to 14:59 / ¥3,400 from 15:00, counter ¥3,000 / ¥3,700, dates on sale two weeks
+//                   ahead, sold out online = sold out at the counter; 10:00–22:30, last 21:20; the
+//                   rooftop SKY STAGE closes for strong wind, rain, snow, thunder, photochemical
+//                   smog or extreme heat; bags, tripods, selfie sticks, hats and earphones go in
+//                   the 46th-floor lockers (phone and neck-strap or pocket cameras allowed).
+//   Skytree         en.tokyo-skytree.jp/ticket/ (from ¥1,800 / ¥3,000, +¥500 at the counter,
+//                   Floor 450 add-on ¥1,400), /open-hours/day_hours/ (Sat 5 Dec 9:00–22:00, last
+//                   21:00), gotokyo.org/en/spot/6 (10:00 weekdays, 9:00 weekends); per-date adult
+//                   prices from the official web-ticket calendar API (.r05-1129tmp/cal3.mjs):
+//                   December Floor 350 ¥2,000 (Wed) / ¥2,200 weekdays, ¥2,800 weekends and 25 Dec,
+//                   ¥2,600 on 23–24 Dec, ¥3,200 from 26 Dec to 3 Jan.
+//   Tokyo Tower     tokyotower.co.jp/fee/ — Main Deck ¥1,500, 9:00–23:00, last 22:30 (earlier
+//                   when crowded); Top Deck Tour ¥3,300 web / ¥3,500 counter, 9:00–22:45, last
+//                   22:15; TOKYO DIAMOND TOUR ¥7,000, departures hourly 12:00–18:00.
+//   Tocho           zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou — unchanged (202 m, free).
+//   Tokyo City View art-view.roppongihills.com/en/info — 52F, indoor, ¥2,200 online / ¥2,400 on
+//                   site, 10:00–22:00, last 21:30 (13 Nov 2026 – 14 Feb 2027).
+//   Bunkyo          city.bunkyo.lg.jp/b014/p003985.html — reopened 30 Nov 2026, 9:00–20:30, free;
+//                   closed 20 Dec 2026 and 29 Dec – 3 Jan.
+//   Sunset          eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html — 16:28 from 1 to 13 Dec, 16:29
+//                   on 14–16 Dec, 16:31 on 21 Dec, 16:37 on 30–31 Dec.
+const DEC5 = checkedLabel("2026-12-05");
+const SKYTREE_DEC = "¥2,000–¥3,200";
+
+/** The comparison table (5 Dec 2026). Row order follows the verdict line above it. */
 const compareRows = [
   {
     deck: "SHIBUYA SKY",
     pick: "Sunset, open-air",
-    online: "¥2,700 before 15:00 / ¥3,400 from 15:00",
-    door: "¥3,000 / ¥3,700, only if not sold out online",
-    height: "229 m rooftop",
-    open: "Yes — the rooftop can close in bad weather",
-    book: "Yes. Dates open two weeks ahead at 00:00 JST and sunset slots go first; sold out online means sold out at the counter",
-    station: "Shibuya, directly connected",
-    time: "About 90 minutes (no time limit)",
+    height: "229 m, open-air rooftop (SKY STAGE)",
+    price: "¥2,700 online before 15:00 / ¥3,400 from 15:00 (counter ¥3,000 / ¥3,700, only if not sold out online)",
+    hours: "10:00–22:30, last entry 21:20",
+    sunset: "16:28–16:37 — enter about 15:30 (¥3,400 band)",
+    open: "Yes — the rooftop closes for wind, rain, snow or thunder",
+    book: "Yes. Dates open two weeks ahead at 00:00 JST; sold out online = sold out at the counter",
     url: SHIBUYA_SKY_URL,
     cta: "SHIBUYA SKY tickets →",
   },
   {
     deck: "Tokyo Skytree",
-    pick: "Rainy day, highest",
-    online: "From ¥1,800 (Floor 350); from ¥3,000 (Floors 350 + 450)",
-    door: "Your date's price + ¥500 per ticket",
-    height: "350 m and 450 m",
-    open: "No — indoors behind glass",
-    book: "Advised: the counter costs ¥500 more; price varies by date",
-    station: "Tokyo Skytree or Oshiage, 1 min on foot",
-    time: "About 1 hour (Floor 350); 1–1.5 hours for both",
+    pick: "Highest, rainy day",
+    height: "350 m and 450 m, indoors",
+    price: `From ¥1,800 (Floor 350); ${SKYTREE_DEC} on December dates; both floors from ¥3,000. +¥500 at the counter`,
+    hours: "10:00–22:00 weekdays, 9:00 at weekends; last entry 21:00",
+    sunset: "16:28–16:37 — indoors, so a cloudy sunset still has a view",
+    open: "No — behind glass",
+    book: "Advised: the counter adds ¥500; price varies by date",
     url: SKYTREE_URL,
     cta: "Skytree tickets →",
   },
   {
     deck: "Tokyo Tower",
     pick: "Cheapest paid, open latest",
-    online: "Main Deck ¥1,500; Top Deck Tour ¥3,300",
-    door: "Main Deck ¥1,500 (same); Top Deck Tour ¥3,500",
     height: "Main Deck 150 m; Top Deck 250 m",
+    price: "Main Deck ¥1,500 (same online or at the door); Top Deck Tour ¥3,300 online / ¥3,500",
+    hours: "Main Deck 9:00–23:00, last entry 22:30",
+    sunset: "16:28–16:37 — entry until 22:30, long after dark",
     open: "No — indoor decks",
-    book: "Main Deck: no. Top Deck Tour: timed, and can stop in bad weather",
-    station: "Akabanebashi 5 min, Onarimon 6 min, Kamiyacho 7 min",
-    time: "Not published",
+    book: "Main Deck: no. Top Deck Tour: timed",
     url: TOKYO_TOWER_URL,
     cta: "Tokyo Tower tickets →",
   },
   {
     deck: "Tokyo Metropolitan Government Building (Tocho)",
     pick: "Free",
-    online: "Free",
-    door: "Free",
     height: "202 m, 45th floor",
+    price: "Free",
+    hours: "South room 9:30–22:00 (last 21:30); North 9:30–17:30 (last 17:00)",
+    sunset: "16:28–16:37 — South room stays open after dark",
     open: "No — indoors",
-    book: "Not possible — no reservations; expect a 20–30 minute queue",
-    station: "Tochomae Exit A4, about 1 min",
-    time: "Not published",
+    book: "Not possible — no reservations; a 20–30 minute queue",
     url: "",
     cta: "",
+  },
+  {
+    deck: "Roppongi Hills Tokyo City View",
+    pick: "Tokyo Tower up close",
+    height: "52nd floor, indoors",
+    price: "¥2,200 online / ¥2,400 on site (to 14 Feb 2027)",
+    hours: "10:00–22:00, last entry 21:30",
+    sunset: "16:28–16:37",
+    open: "No — indoors",
+    book: "Optional: the on-site counter sells same-day tickets",
+    url: subwayCityViewCombo.url,
+    cta: "City View + subway pass →",
   },
 ];
 
@@ -138,7 +172,7 @@ const compareRows = [
 const alternativeRows = [
   ["Tokyo Metropolitan Government Building (Shinjuku)", "202 m, 45th floor", "Free", "South room 9:30–22:00, last entry 21:30; closed 1st and 3rd Tuesday", "Skytree, Tokyo Bay and, on clear days, Mt. Fuji"],
   ["Ebisu Garden Place Tower — SKY LOUNGE (TOP of YEBISU)", "38th–39th floor", "Free", "Not stated on the official page", "Tokyo Tower, Skytree and Rainbow Bridge"],
-  ["Bunkyo Civic Center observation lounge", "About 105 m, 25th floor", "Free", "Closed for works since 1 Mar 2025; reopening planned for early December 2026 (then 9:00–20:30)", "Skytree to the east; Shinjuku and Mt. Fuji to the west"],
+  ["Bunkyo Civic Center observation lounge", "About 105 m, 25th floor", "Free", "9:00–20:30; reopened 30 Nov 2026 after works; closed 20 Dec 2026 and 29 Dec – 3 Jan", "Skytree to the east; Shinjuku and Mt. Fuji to the west"],
   ["Tokyo Tower Main Deck", "150 m", "¥1,500", "9:00–23:00, last entry 22:30", "The cheapest paid deck, and the latest entry"],
   ["Tokyo City View (Roppongi Hills, 52nd floor)", "52nd floor", "¥2,200 online / ¥2,400 on site (13 Nov 2026 – 14 Feb 2027)", "10:00–22:00, last entry 21:30", "Indoor; Tokyo Tower close by"],
 ];
@@ -161,7 +195,8 @@ const hoursRows = [
   { deck: "Tokyo Tower Top Deck Tour", hours: "9:00–22:45", last: "22:15", closed: "None listed" },
   { deck: "Tocho South room", hours: "9:30–22:00", last: "21:30", closed: "1st and 3rd Tuesday; 29–31 Dec, 2–3 Jan; inspection days" },
   { deck: "Tocho North room", hours: "9:30–17:30", last: "17:00", closed: "2nd and 4th Monday; 29–31 Dec, 2–3 Jan; inspection days" },
-  { deck: "Tokyo City View", hours: "10:00–22:00", last: "21:30", closed: "10–12 Nov 2026" },
+  { deck: "Tokyo City View", hours: "10:00–22:00", last: "21:30", closed: "None listed to 14 Feb 2027" },
+  { deck: "Bunkyo Civic Center lounge (free)", hours: "9:00–20:30", last: "—", closed: "20 Dec 2026; 29 Dec – 3 Jan" },
 ];
 
 const accessRows = [
@@ -175,11 +210,22 @@ const accessRows = [
 const versusRows = [
   { what: "Height", shibuya: "229 m rooftop", skytree: "350 m and 450 m decks" },
   { what: "Setting", shibuya: "Open-air rooftop", skytree: "Indoors, behind glass" },
+  { what: "Verdict", shibuya: "Sunset and open air", skytree: "Height, rain and a lower weekday price" },
   { what: "Adult ticket", shibuya: "¥2,700 / ¥3,400 online", skytree: "From ¥1,800 (Floor 350), from ¥3,000 (both)" },
+  { what: "December, adult", shibuya: "¥2,700 before 15:00; ¥3,400 for a sunset slot", skytree: "Floor 350 ¥2,000–¥2,200 weekdays, ¥2,800 weekends, ¥3,200 from 26 Dec" },
   { what: "Last admission", shibuya: "21:20", skytree: "21:00" },
   { what: "Typical visit", shibuya: "About 90 minutes", skytree: "1 to 1.5 hours" },
   { what: "Mt. Fuji", shibuya: "To the west on a clear day", skytree: "Depends on visibility; best in cold, clear air" },
   { what: "Bad weather", shibuya: "Rooftop can close", skytree: "Views can white out; no refund for poor visibility" },
+];
+
+/** December 2026 in Tokyo, NAOJ table read 5 Dec 2026. */
+const decemberSunsetRows = [
+  { date: "1–13 December", sunset: "16:28", enter: "About 15:30–16:00" },
+  { date: "14–16 December", sunset: "16:29", enter: "About 15:30–16:00" },
+  { date: "21 December", sunset: "16:31", enter: "About 15:30–16:00" },
+  { date: "25 December", sunset: "16:33", enter: "About 15:35–16:05" },
+  { date: "31 December", sunset: "16:37", enter: "About 15:40–16:10" },
 ];
 
 const sunsetRows = [
@@ -287,16 +333,32 @@ const steps = [
   },
 ];
 
-/** The five in FAQPage — the five questions set by task-jtk-20261121-R01, answer first. */
+/** The five in FAQPage — the five question headings set by task-jtk-20261205-R01, answer first. */
 const faqItems = [
   {
-    q: "Is Shibuya Sky or Tokyo Skytree better?",
-    a: `SHIBUYA SKY is better for an open-air view and sunset: a rooftop 229 m above the Scramble Crossing, ¥2,700 online before 15:00 or ¥3,400 from 15:00. Tokyo Skytree is better for height and for a rainy day: indoor decks at 350 m and 450 m, from ¥1,800 for Floor 350 or from ¥3,000 for both, plus ¥500 if you buy at the tower. SHIBUYA SKY's sunset slots sell out first, so book those the day the date opens. Checked ${TODAY}.`,
+    q: "Shibuya Sky vs Tokyo Skytree — which is better?",
+    a: `SHIBUYA SKY is better for an open-air view and sunset: a rooftop 229 m above the Scramble Crossing, ¥2,700 online before 15:00 or ¥3,400 from 15:00. Tokyo Skytree is better for height and for a rainy day: indoor decks at 350 m and 450 m, from ¥1,800 for Floor 350 (${SKYTREE_DEC} on December dates) or from ¥3,000 for both, plus ¥500 if you buy at the tower. SHIBUYA SKY's sunset slots sell out first, so book those the day the date opens, two weeks ahead. Checked ${DEC5}.`,
+  },
+  {
+    q: "Tokyo Tower vs Skytree price — which is cheaper?",
+    a: `Tokyo Tower. Its 150 m Main Deck is ¥1,500 for an adult on any day, online or at the door, while Tokyo Skytree's 350 m Floor 350 starts at ¥1,800 and costs ¥2,000–¥2,200 on December weekdays, ¥2,800 at weekends and ¥3,200 from 26 December to 3 January, plus ¥500 at the counter. For the higher decks, Tokyo Tower's Top Deck Tour (250 m) is ¥3,300 online and Skytree's Floors 350 + 450 start at ¥3,000. Checked ${DEC5}.`,
   },
   {
     q: "Which Tokyo observation deck is free?",
-    a: `The Tokyo Metropolitan Government Building (Tocho) in Shinjuku: two 45th-floor observation rooms at 202 m, free, with no reservations taken and a queue the official site puts at 20–30 minutes. The South room admits 9:30–21:30 (closed the 1st and 3rd Tuesday); the North room 9:30–17:00 (closed the 2nd and 4th Monday). Ebisu Garden Place Tower's SKY LOUNGE is also free (checked ${RECHECKED}). Tocho checked ${TODAY}.`,
+    a: `The Tokyo Metropolitan Government Building (Tocho) in Shinjuku: two 45th-floor observation rooms at 202 m, free, with no reservations taken and a queue the official site puts at 20–30 minutes. The South room admits 9:30–21:30 (closed the 1st and 3rd Tuesday); the North room 9:30–17:00 (closed the 2nd and 4th Monday). The Bunkyo Civic Center's 25th-floor lounge (about 105 m) reopened on 30 November 2026 and is free, 9:00–20:30. Checked ${DEC5}.`,
   },
+  {
+    q: "What time is sunset at Shibuya Sky in December?",
+    a: `Sunset in Tokyo is at 16:28 from 1 to 13 December, 16:31 on 21 December and 16:37 on 31 December (National Astronomical Observatory of Japan). Enter SHIBUYA SKY around 15:30–16:00 to see daylight, sunset and the lights coming on; any entry from 15:00 is ¥3,400 online, and those slots go first once a date opens two weeks ahead. Checked ${DEC5}.`,
+  },
+  {
+    q: "What are Tokyo Tower's opening hours?",
+    a: `Tokyo Tower's Main Deck (150 m) is open 9:00–23:00 with last entry at 22:30, which can come earlier when it is crowded. The Top Deck Tour (250 m) runs 9:00–22:45 with last entry at 22:15 and can stop in bad weather. That makes it the latest-opening of Tokyo's main observation decks. Checked on tokyotower.co.jp ${DEC5}.`,
+  },
+];
+
+/** Shown on the page under the five above, but not in FAQPage. */
+const moreFaqItems = [
   {
     q: "How much is Tokyo Tower in 2026?",
     a: `The Main Deck (150 m) is ¥1,500 for an adult, ¥1,200 for a high-school student, ¥900 for elementary and middle-school children and ¥600 from age 4, the same online or at the counter. The Top Deck Tour (150 m and 250 m) is ¥3,300 online or ¥3,500 at the counter for an adult. The Main Deck is open 9:00–23:00 with last entry at 22:30. Checked on tokyotower.co.jp ${TODAY}.`,
@@ -309,10 +371,6 @@ const faqItems = [
     q: "Which observation deck is best at sunset?",
     a: `SHIBUYA SKY: it is the only open-air rooftop of the four, Mt. Fuji is to the west on a clear day, and the Tokyo government's tourism site names just before sunset as the best time to go. Sunset falls around 16:30 in early December and about 19:00 in late June, and slots from 15:00 are in the ¥3,400 online band. The free alternative is Tocho, whose official page puts Mt. Fuji to the west and whose South room stays open after dark. Checked ${TODAY}.`,
   },
-];
-
-/** Shown on the page under the five above, but not in FAQPage. */
-const moreFaqItems = [
   {
     q: "Which is the best observation deck in Tokyo?",
     a: `It depends on what you want. Tokyo Skytree is the highest, with decks at 350 m and 450 m from ¥1,800; SHIBUYA SKY is the open-air rooftop at 229 m and the best for sunset, at ¥2,700 online before 15:00 or ¥3,400 from 15:00; Tokyo Tower's Main Deck is the cheapest paid deck at ¥1,500 and admits until 22:30; and the Tokyo Metropolitan Government Building in Shinjuku is free at 202 m. Checked ${TODAY}.`,
@@ -354,10 +412,15 @@ const moreFaqItems = [
 // Task jtk-20261127-C01: Bing ranks this page 4.55 with no clicks, and Bing rewards a
 // short exact-match title (11/11), so the title is now the query itself; the "vs"
 // wording moves to the second half of the H1.
-const TITLE = "Tokyo Observation Decks 2026: Prices Compared";
-const H1 = "Tokyo Observation Decks 2026: Prices Compared — Shibuya Sky vs Skytree vs Tokyo Tower";
+// R01 (5 Dec 2026): the 11/21 "vs" rebuild moved the page from 19.7 to 13.1 on Google, and
+// the landing terms are "shibuya sky observation deck", "shibuya sky vs tokyo skytree price"
+// and "tokyo tower vs skytree price", so the title returns to the vs form with 2026 and all
+// three names. "Decks … vs Tokyo Tower" runs to 67 characters, so the title uses the singular
+// "Deck" and "Tower" (60); the H1 carries the full names.
+const TITLE = "Tokyo Observation Deck 2026: Shibuya Sky vs Skytree vs Tower";
+const H1 = "Tokyo Observation Decks 2026: Shibuya Sky vs Skytree vs Tokyo Tower";
 const DESC =
-  "Tokyo observation decks cost ¥1,500–¥3,400 online: Tokyo Tower ¥1,500, Skytree from ¥1,800, Shibuya Sky ¥2,700–¥3,400. Tocho's 202 m deck is free.";
+  "Shibuya Sky vs Tokyo Skytree price: ¥2,700–¥3,400 vs from ¥1,800. Tokyo Tower vs Skytree price: ¥1,500 vs ¥1,800+. Tocho's 202 m deck is free.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/tokyo-observation-decks") } });
 
@@ -473,14 +536,13 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>The short answer</span>
           <h2 className={styles.sectionTitle}>Shibuya Sky vs Skytree vs Tokyo Tower: which should you pick?</h2>
           <p className={styles.bodyText}>
-            <strong>Tokyo&apos;s three big observation decks cost an adult ¥1,500 to ¥3,400 online, and the Tokyo
-            Metropolitan Government Building&apos;s 202 m deck is free.</strong>{" "}
-            <strong>SHIBUYA SKY</strong> costs an adult ¥2,700 online before 15:00 or ¥3,400 from 15:00, is an
-            open-air rooftop 229 m up, and is the best of the four at sunset. <strong>Tokyo Skytree</strong> costs
-            from ¥1,800 for Floor 350 or from ¥3,000 for both floors, reaches 450 m, and is indoors, so it is the
-            pick on a rainy day. <strong>Tokyo Tower</strong>&apos;s 150 m Main Deck is ¥1,500 with last entry at
-            22:30, and the <strong>Tokyo Metropolitan Government Building</strong> (Tocho) in Shinjuku is free,
-            with observation rooms 202 m up. Checked on each official site on {TODAY}.
+            <strong>An adult pays ¥2,700–¥3,400 online for SHIBUYA SKY&apos;s 229 m open-air rooftop, from ¥1,800
+            for Tokyo Skytree&apos;s 350 m deck ({SKYTREE_DEC} on December dates), ¥1,500 for Tokyo Tower&apos;s
+            150 m Main Deck, and nothing for the Tokyo Metropolitan Government Building&apos;s 202 m deck in
+            Shinjuku.</strong>{" "}
+            <strong>For sunset pick Shibuya Sky, for the highest view pick Skytree (up to 450 m), and for free pick
+            Tocho; Tokyo Tower is the cheapest paid deck and admits latest, until 22:30.</strong>{" "}
+            Checked on each official site on {DEC5}.
           </p>
           <p className={styles.bodyText}>
             This page is for choosing. Once you have picked, the{" "}
@@ -513,30 +575,30 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Deck", "Pick it for", "Adult: online", "Adult: on the day at the counter", "Height", "Open-air?", "Book ahead? Sells out?", "Nearest station", "Time needed", ""].map((h, i) => (
+                    {["Deck", "Pick it for", "Height", "Adult price", "Hours", "December sunset", "Open-air deck?", "Book ahead?", ""].map((h, i) => (
                       <th key={`${h}-${i}`}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td colSpan={10} style={{ fontSize: "0.9rem" }}>
-                      <strong>Verdict:</strong> for sunset, SHIBUYA SKY (book the date the day it opens) · on a rainy
-                      day, Tokyo Skytree (indoors, 450 m) · for free, Tocho (202 m) · cheapest paid and latest entry,
-                      Tokyo Tower (¥1,500, last entry 22:30).
+                    <td colSpan={9} style={{ fontSize: "0.9rem" }}>
+                      <strong>Verdict:</strong> for sunset, SHIBUYA SKY (book the date the day it opens) · for the
+                      highest view and a rainy day, Tokyo Skytree (indoors, 450 m) · for free, Tocho (202 m) ·
+                      cheapest paid and latest entry, Tokyo Tower (¥1,500, last entry 22:30) · Tokyo Tower up close,
+                      Tokyo City View (¥2,200 online).
                     </td>
                   </tr>
                   {compareRows.map((row) => (
                     <tr key={row.deck}>
                       <td className={styles.tdProvider}>{row.deck}</td>
                       <td style={{ fontSize: "0.88rem", fontWeight: 600 }}>{row.pick}</td>
-                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.online}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.door}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.height}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.hours}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.sunset}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.book}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.station}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
                         {row.url ? (
                           <KlookLink href={row.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -553,15 +615,16 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-21 —{" "}
+            Last checked: 2026-12-05 —{" "}
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="noopener noreferrer">SHIBUYA SKY tickets (operator)</a>,{" "}
             <a href="https://www.gotokyo.org/en/spot/1749/index.html" target="_blank" rel="noopener noreferrer">SHIBUYA SKY (Tokyo government tourism site)</a>,{" "}
             <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="noopener noreferrer">Tokyo Skytree tickets</a>,{" "}
-            <a href="https://www.gotokyo.org/en/spot/6/index.html" target="_blank" rel="noopener noreferrer">Skytree hours and stations</a>,{" "}
+            <a href="https://en.tokyo-skytree.jp/open-hours/day_hours/" target="_blank" rel="noopener noreferrer">Skytree hours by date</a>,{" "}
             <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">Tokyo Tower prices and hours</a>,{" "}
-            <a href="https://www.tokyotower.co.jp/access/" target="_blank" rel="noopener noreferrer">Tokyo Tower access</a>,{" "}
-            <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" target="_blank" rel="noopener noreferrer">Tocho observation rooms</a>.
-            SHIBUYA SKY&apos;s two-week on-sale rule is from the operator&apos;s release, read on {SHIBUYA_ON_SALE_CHECKED};
-            Skytree&apos;s visit length and Tocho&apos;s Exit A4 walk were read on {CHECKED}. Prices change by date;
+            <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" target="_blank" rel="noopener noreferrer">Tocho observation rooms</a>,{" "}
+            <a href="https://art-view.roppongihills.com/en/info/index.html" target="_blank" rel="noopener noreferrer">Tokyo City View</a>,{" "}
+            <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener noreferrer">December 2026 sunset in Tokyo (NAOJ)</a>.
+            Skytree&apos;s December prices are from its official web-ticket calendar. Prices change by date;
             confirm at booking.
           </p>
           <div className={styles.pickCtaRow}>
@@ -604,15 +667,17 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
             Go up the Tokyo Metropolitan Government Building in Shinjuku: it is free, 202 m up, takes no
             reservations, and the South room admits until 21:30. A SHIBUYA SKY adult ticket sold out online is not
             sold at the counter either, so there is no point queuing in Shibuya; Tokyo Tower&apos;s ¥1,500 Main Deck
-            needs no booking, and Ebisu Garden Place Tower&apos;s SKY LOUNGE is a second free option, facing Tokyo
-            Tower. Checked {TODAY} (Ebisu {RECHECKED}).
+            needs no booking, Ebisu Garden Place Tower&apos;s SKY LOUNGE is a second free option, facing Tokyo
+            Tower, and the Bunkyo Civic Center&apos;s free 25th-floor lounge reopened on 30 November 2026. Checked{" "}
+            {DEC5} (Ebisu {RECHECKED}).
           </p>
           <DeckTable
             head={["Alternative", "Height / floor", "Adult price", "Hours", "What you see"]}
             rows={alternativeRows}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-14 —{" "}
+            Last checked: 2026-12-05 for Tocho, the Bunkyo lounge, Tokyo Tower and Tokyo City View; 2026-11-14 for
+            Ebisu —{" "}
             <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" target="_blank" rel="noopener noreferrer">Tocho</a>,{" "}
             <a href="https://www.gotokyo.org/en/spot/74/index.html" target="_blank" rel="noopener noreferrer">Tocho on the Tokyo tourism site</a>,{" "}
             <a href="https://gardenplace.jp/special/sp/top_of_yebisu/" target="_blank" rel="noopener noreferrer">Ebisu Garden Place (TOP of YEBISU)</a>,{" "}
@@ -675,21 +740,22 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
         {/* Versus */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Head to head</span>
-          <h2 className={styles.sectionTitle}>Is Shibuya Sky or Tokyo Skytree better?</h2>
+          <h2 className={styles.sectionTitle}>Shibuya Sky vs Tokyo Skytree — which is better?</h2>
           <p className={styles.bodyText}>
-            SHIBUYA SKY is better for an open-air view and sunset photos over the Scramble Crossing. Tokyo
-            Skytree is better for height, for a cheaper ticket and for a day when the weather is doubtful, because
-            its decks are indoors.
+            SHIBUYA SKY is better for an open-air view and sunset photos over the Scramble Crossing, at ¥2,700
+            online before 15:00 or ¥3,400 from 15:00. Tokyo Skytree is better for height (350 m and 450 m), for a
+            cheaper weekday ticket (¥2,000–¥2,200 for Floor 350 on December weekdays) and for a day when the weather
+            is doubtful, because its decks are indoors. Checked {DEC5}.
           </p>
           <DeckTable
             head={["", "SHIBUYA SKY", "Tokyo Skytree"]}
             rows={versusRows.map((r) => [r.what, r.shibuya, r.skytree])}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-14 for height, prices and hours (
-            <a href="https://www.gotokyo.org/en/spot/1749/index.html" target="_blank" rel="noopener noreferrer">SHIBUYA SKY</a>,{" "}
-            <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="noopener noreferrer">Tokyo Skytree</a>); visit
-            length, Mt. Fuji and refund rules read on {CHECKED}.
+            Last checked: 2026-12-05 for height, prices and hours (
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="noopener noreferrer">SHIBUYA SKY</a>,{" "}
+            <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="noopener noreferrer">Tokyo Skytree</a>; December
+            Skytree prices from its official web-ticket calendar); visit length, Mt. Fuji and refund rules read on {CHECKED}.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -704,11 +770,31 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
         {/* Tokyo Tower or Skytree */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Tower vs tower</span>
-          <h2 className={styles.sectionTitle}>Tokyo Tower or Skytree?</h2>
+          <h2 className={styles.sectionTitle}>Tokyo Tower vs Skytree price — which is cheaper?</h2>
           <p className={styles.bodyText}>
-            Pick Skytree for height: its decks are at 350 m and 450 m, against Tokyo Tower&apos;s 150 m Main Deck
-            and 250 m Top Deck. Pick Tokyo Tower for price and a late evening: the Main Deck is ¥1,500 with last
-            entry at 22:30, while Skytree starts at ¥1,800 and its last entry is 21:00. Checked {RECHECKED}.
+            Tokyo Tower is cheaper: its 150 m Main Deck is ¥1,500 for an adult on any day, while Skytree&apos;s
+            350 m deck starts at ¥1,800 and costs {SKYTREE_DEC} on December dates. Pick Skytree for height — 350 m
+            and 450 m against Tokyo Tower&apos;s 150 m and 250 m — and Tokyo Tower for price and a late evening, with
+            last entry at 22:30 against Skytree&apos;s 21:00. Checked {DEC5}.
+          </p>
+          <DeckTable
+            head={["Adult ticket", "Tokyo Tower", "Tokyo Skytree"]}
+            rows={[
+              ["Cheaper", "Tokyo Tower, by ¥300 to ¥1,700 on the lower deck", "—"],
+              ["Lower deck", "Main Deck (150 m) ¥1,500, any day, online or at the door", "Floor 350 from ¥1,800 online; +¥500 at the counter"],
+              ["December weekday", "¥1,500", "¥2,000 (Wednesdays) or ¥2,200"],
+              ["December weekend", "¥1,500", "¥2,800"],
+              ["26 Dec – 3 Jan", "¥1,500", "¥3,200"],
+              ["Upper deck", "Top Deck Tour (150 m + 250 m) ¥3,300 online / ¥3,500 at the counter", "Floors 350 + 450 from ¥3,000 online"],
+              ["Last entry", "22:30 (Main Deck)", "21:00"],
+            ]}
+          />
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-05 —{" "}
+            <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">tokyotower.co.jp/fee</a>,{" "}
+            <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="noopener noreferrer">en.tokyo-skytree.jp/ticket</a>{" "}
+            and Skytree&apos;s official web-ticket calendar for the December dates. Weekend and holiday Skytree prices
+            are higher than weekday ones, so the gap depends on your date.
           </p>
           <p className={styles.bodyText}>
             Skytree, at 634 m, is the taller structure; Tokyo Tower is 333 m, and from Skytree&apos;s decks or
@@ -768,24 +854,52 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
         {/* Shibuya Sky detail */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Shibuya Sky</span>
-          <h2 className={styles.sectionTitle}>Why go to Shibuya Sky?</h2>
+          <h2 className={styles.sectionTitle}>What is the Shibuya Sky observation deck like?</h2>
           <p className={styles.bodyText}>
-            Shibuya Sky is the open-air rooftop deck atop Shibuya Scramble Square, about 229 metres above one of
-            the busiest crossings on earth. Standing on the rooftop looking straight down over the Shibuya
-            Scramble Crossing is the single most recognisable observation experience in Tokyo. Admission is
-            priced by entry time: ¥2,700 for an adult booked online entering between 10:00 and 14:59 and
-            ¥3,400 from 15:00, against ¥3,000 and ¥3,700 at the 14th-floor counter, checked {CHECKED}. The sunset slots are the prize,
-            and they always fall in the dearer band.
+            SHIBUYA SKY is an open-air rooftop deck, the SKY STAGE, 229 m above ground on top of Shibuya Scramble
+            Square, directly connected to Shibuya Station; an adult pays ¥2,700 online for entry before 15:00 or
+            ¥3,400 from 15:00. It is open 10:00–22:30 with last entry at 21:20, has no time limit, and most
+            visitors stay about 90 minutes. Checked {DEC5}.
+          </p>
+          <DeckTable
+            head={["SHIBUYA SKY deck", "What the official sites say"]}
+            rows={[
+              ["In one line", "The only open-air rooftop among Tokyo's main decks — book the sunset slot the day its date opens"],
+              ["Levels", "Ticket counter on the 14th floor; indoor floors on the 45th and 46th; open-air SKY STAGE on the roof"],
+              ["View", "Straight down onto the Scramble Crossing and Center-Gai; Tokyo Skytree and Tokyo Tower in view; Mt. Fuji to the west on a clear day"],
+              ["Adult price", "Online ¥2,700 (to 14:59) / ¥3,400 (from 15:00); counter ¥3,000 / ¥3,700"],
+              ["Booking", "Dates on sale two weeks ahead; adult tickets sold out online are sold out at the counter too"],
+              ["Allowed on the roof", "A phone, and a camera or binoculars on a neck strap or small enough for a pocket"],
+              ["Left in the 46th-floor lockers", "Bags, rucksacks and pouches; tripods, monopods and selfie sticks; earphones; hats and caps; food and drink"],
+              ["When the roof closes", "Strong wind, rain, snow, approaching thunderclouds, photochemical smog or extreme heat; no refund after entry"],
+            ]}
+          />
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-05 —{" "}
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="noopener noreferrer">shibuya-scramble-square.com/sky/ticket</a>{" "}
+            (prices, sale window, roof rules) and{" "}
+            <a href="https://www.gotokyo.org/en/spot/1749/index.html" target="_blank" rel="noopener noreferrer">gotokyo.org/en/spot/1749</a>{" "}
+            (height, hours, visit length, view, refund).
           </p>
           <p className={styles.bodyText}>
-            Because it&apos;s the most photographed deck in the city, booking has a few quirks worth getting
-            right: each date opens at 00:00 JST two weeks ahead, and the sunset entries go first. For the
-            booking time, the December sunset slot and what happens to a ticket in bad weather, see our{" "}
+            Hats are among the things left in the lockers, which matters on a December evening on an open roof.
+            The operator&apos;s event pages point visitors to the indoor SKY GALLERY when the rooftop closes. This
+            page compares the decks;
+            for the booking itself — the exact sale time, each slot and what happens to a ticket in bad weather —
+            see the{" "}
             <Link href="/guides/attractions/shibuya-sky-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
               SHIBUYA SKY tickets
             </Link>{" "}
             guide.
           </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={SHIBUYA_SKY_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check SHIBUYA SKY slots on Klook →
+            </KlookLink>
+            <KlookLink href={observationDecksSameDayPrep[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo night tour to the Shibuya crossing →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Skytree detail */}
@@ -837,13 +951,47 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           </p>
         </section>
 
+        {/* Tokyo Tower hours — a landing term ("tokyo tower opening hours", 10.0). */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Tokyo Tower hours</span>
+          <h2 className={styles.sectionTitle}>What are Tokyo Tower&apos;s opening hours?</h2>
+          <p className={styles.bodyText}>
+            Tokyo Tower&apos;s Main Deck is open 9:00–23:00 every day, with last entry at 22:30 (earlier when it is
+            crowded), and the Top Deck Tour runs 9:00–22:45 with last entry at 22:15. Checked {DEC5}.
+          </p>
+          <DeckTable
+            head={["Tokyo Tower", "Hours", "Last entry", "Adult"]}
+            rows={[
+              ["Latest entry of Tokyo's main decks", "—", "22:30 (Main Deck)", "¥1,500"],
+              ["Main Deck (150 m)", "9:00–23:00", "22:30, earlier when crowded", "¥1,500"],
+              ["Top Deck Tour (150 m + 250 m)", "9:00–22:45", "22:15; can stop in bad weather", "¥3,300 online / ¥3,500 at the counter"],
+              ["TOKYO DIAMOND TOUR (with lounge)", "Departures hourly 12:00–18:00", "18:00 departure", "¥7,000"],
+            ]}
+          />
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-05 —{" "}
+            <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">tokyotower.co.jp/fee</a>.
+            Ticket tiers and booking are in the{" "}
+            <Link href="/guides/attractions/tokyo-tower-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tokyo Tower tickets
+            </Link>{" "}
+            guide.
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={TOKYO_TOWER_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Tokyo Tower tickets on Klook →
+            </KlookLink>
+          </div>
+        </section>
+
         {/* Tocho / free detail */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Free option</span>
           <h2 className={styles.sectionTitle}>Which Tokyo observation deck is free?</h2>
           <p className={styles.bodyText}>
-            The Tokyo Metropolitan Government Building in Shinjuku is free and 202 m up (checked {TODAY}), and
-            Ebisu Garden Place Tower&apos;s SKY LOUNGE is free too (checked {RECHECKED}). Tocho takes no
+            The Tokyo Metropolitan Government Building in Shinjuku is free and 202 m up, and the Bunkyo Civic
+            Center&apos;s 25th-floor lounge (about 105 m, 9:00–20:30), which reopened on 30 November 2026, is free too
+            (both checked {DEC5}), as is Ebisu Garden Place Tower&apos;s SKY LOUNGE (checked {RECHECKED}). Tocho takes no
             reservations, and its own page puts the wait to get in at 20 to 30 minutes. The Tokyo Metropolitan Government Building (Tocho) in Shinjuku has an observation room on the 45th
             floor at 202 metres, and admission is free. From it you can see both the Skytree and Tokyo Tower,
             which is the point: it gives you the whole skyline including the two things you might otherwise
@@ -906,7 +1054,22 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
         {/* Sunset */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Sunset</span>
-          <h2 className={styles.sectionTitle}>Which observation deck is best at sunset?</h2>
+          <h2 className={styles.sectionTitle}>What time is sunset at Shibuya Sky in December?</h2>
+          <p className={styles.bodyText}>
+            Sunset in Tokyo is at 16:28 from 1 to 13 December and 16:37 by 31 December, so enter SHIBUYA SKY
+            around 15:30–16:00; every entry from 15:00 is ¥3,400 online, and those slots go first once a date opens
+            two weeks ahead. Checked {DEC5}.
+          </p>
+          <DeckTable
+            head={["December 2026", "Sunset in Tokyo", "Enter SHIBUYA SKY around"]}
+            rows={decemberSunsetRows.map((r) => [r.date, r.sunset, r.enter])}
+          />
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-05 —{" "}
+            <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener noreferrer">National Astronomical Observatory of Japan, Tokyo, December 2026</a>.
+            Entry times are a suggestion, not an operator rule.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>Which observation deck is best at sunset?</h3>
           <p className={styles.bodyText}>
             SHIBUYA SKY, the only open-air rooftop of the four, with Mt. Fuji to the west on a clear day. Enter
             30 to 60 minutes before sunset, so you get daylight, sunset and the city lighting up in one

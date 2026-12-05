@@ -1283,7 +1283,7 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             </Link>{" "}
             with its own check date per row. Still deciding between them? Our{" "}
             <Link href="/guides/attractions/tokyo-observation-decks" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Skytree vs Shibuya Sky comparison
+              Shibuya Sky vs Skytree comparison
             </Link>{" "}
             sets all four side by side, with the free decks to go to instead.
           </p>

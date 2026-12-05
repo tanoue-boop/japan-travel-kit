@@ -258,7 +258,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-observation-decks",
     badge: "Compare",
-    title: "Best Observation Deck in Tokyo: Skytree vs Shibuya Sky vs Tokyo Tower",
+    title: "Tokyo Observation Decks 2026: Shibuya Sky vs Skytree vs Tokyo Tower",
     desc: "Which deck to pick for height, an open-air sunset, rain or a late night, with official prices — and the free decks to go to instead of Shibuya Sky.",
     group: "tickets",
     city: "tokyo",
