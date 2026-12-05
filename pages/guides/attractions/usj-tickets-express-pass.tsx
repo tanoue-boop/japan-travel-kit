@@ -163,7 +163,8 @@ const ticketRows = [
  * The five types and "from" prices are the official ticket line-up. The three Express Pass 4 / 5
  * ride lists are the products USJ's WEB Ticket Store recommended on 2 Dec 2026 (EXP0009,
  * EXP0084, EXP0049, read from the store's products API), each with a Super Nintendo World area
- * entry time; their own "from" prices are ¥10,800, ¥10,800 and ¥14,800. For 7, 8 and Premium only what the line-up says is printed: their versions are
+ * entry time; their own "from" prices were ¥10,800, ¥10,800 and ¥14,800 on 2 Dec. 5 Dec (task-jtk-20261205-R04): the
+ * price cells now carry the store calendar bands read that day (same figures as the ko and th pages). For 7, 8 and Premium only what the line-up says is printed: their versions are
  * listed per date, and the line-up describes Premium as covering every Express Pass attraction.
  */
 const variantRows = [
@@ -178,28 +179,28 @@ const variantRows = [
     pass: "Express Pass 4 — Mine Cart & Jurassic Park",
     covers: "Donkey Kong's Crazy Mine Cart, Yoshi's Adventure, Despicable Me Minion Mayhem, and JAWS or Jurassic Park – The Ride (one of the two)",
     snw: "Yes — area entry time included",
-    price: "This version from ¥10,800 (Express Pass 4 overall from ¥6,800)",
+    price: "¥18,800–¥26,800 on the dates still on sale (9–27 Dec); line-up from ¥14,800 (Express Pass 4 overall from ¥6,800)",
     bestFor: "Families who want Donkey Kong Country; some rides have a 107 cm height minimum",
   },
   {
     pass: "Express Pass 4 — Race & Theater",
     covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Harry Potter and the Forbidden Journey, and Minion Mayhem or Detective Conan 4-D (one of the two)",
     snw: "Yes — area entry time included",
-    price: "This version from ¥10,800 (Express Pass 4 overall from ¥6,800)",
+    price: "¥12,800–¥26,800 (6 Dec – 31 Jan; cheapest 17 Jan)",
     bestFor: "Mario Kart and Harry Potter on one pass; some rides have a 122 cm height minimum",
   },
   {
     pass: "Express Pass 5 — Adventure Special",
     covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Hollywood Dream – The Ride, The Flying Dinosaur, Minion Mayhem",
     snw: "Yes — area entry time included",
-    price: "This version from ¥14,800 (Express Pass 5 overall from ¥12,200)",
+    price: "¥26,900–¥28,900 on the dates still on sale (5–26 Dec); line-up from ¥18,900 (Express Pass 5 overall from ¥12,200)",
     bestFor: "Roller-coaster fans; some rides have a 132 cm height minimum",
   },
   {
     pass: "Express Pass 7",
     covers: "Seven named attractions; the list is fixed per version and per date",
     snw: "Only on the versions that list it",
-    price: "From ¥14,100",
+    price: "From ¥14,100 (the Mine Cart & Selection version from ¥21,800; no date on sale to 31 Jan on 5 Dec)",
     bestFor: "One day, first visit, a weekend or holiday",
   },
   {
@@ -842,13 +843,15 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-02 —{" "}
+            Last checked: 2026-12-05 —{" "}
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a>,
             the <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">official ticket line-up</a>{" "}
             (types and &ldquo;from&rdquo; prices, all ages, tax included) and the{" "}
             <a href="https://store.usj.co.jp/ja/jp/store/c/expresspass" target="_blank" rel="noopener noreferrer">WEB Ticket Store Express Pass list</a>{" "}
-            (the three versions with ride lists and height minimums, as recommended on {CHECKED_DEC2}). Which
-            versions are on sale changes by date, and the line-up says prices change with stock.
+            (the three versions with ride lists and height minimums, as recommended on {CHECKED_DEC2}). Price
+            bands are the store calendar for visit dates 5 Dec 2026 – 31 Jan 2027, read on 5 Dec 2026, counting
+            only the dates still on sale that day. Which versions are on sale changes by date, and the line-up
+            says prices change with stock.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={EXPRESS_PASS_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>

@@ -751,7 +751,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             테마파크는{" "}
             <Link href="/ko/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
-              유니버설 스튜디오 재팬 익스프레스 패스 가격·종류 가이드
+              유니버셜 익스프레스 패스 가격·종류 가이드
             </Link>
             , 수족관은{" "}
             <Link href="/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>
@@ -787,7 +787,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
             { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 입장료 2026: 공중정원 시간, 일몰" },
             { href: "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "오사카 가이유칸 입장권 2026: 요금, 예매, 추천 시간" },
-            { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 익스프레스 패스 가격·종류 2026" },
+            { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026): 간사이 공항 이동에 가장 좋은 열차(영어)" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 주유패스가 이득인 곳과 아닌 곳(영어)" },

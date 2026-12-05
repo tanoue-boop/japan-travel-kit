@@ -126,25 +126,25 @@ const expressTypeRows = [
   },
   {
     type: "Express Pass 4 ～トロッコ＆ジュラシック・パーク～",
-    price: "เริ่มต้น ¥6,800 (Express Pass 4)",
+    price: "¥18,800–¥26,800 ในวันที่ยังขายอยู่ (9–27 ธ.ค.) หน้าแนะนำทางการเริ่มต้น ¥14,800",
     covers: "Donkey Kong's Crazy Mine Cart, Yoshi's Adventure, Minion Mayhem, JAWS หรือ Jurassic Park The Ride (เลือก 1) + เวลาเข้าโซน Super Nintendo World",
     bestFor: "ครอบครัวที่อยากได้ Donkey Kong Country — บางเครื่องเล่นต้องสูง 107 ซม. ขึ้นไป",
   },
   {
     type: "Express Pass 4 ～レース＆シアター～",
-    price: "เริ่มต้น ¥6,800 (Express Pass 4)",
+    price: "¥12,800–¥26,800 (6 ธ.ค. – 31 ม.ค. ถูกที่สุด 17 ม.ค.)",
     covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Harry Potter and the Forbidden Journey, Minion Mayhem หรือ Detective Conan 4-D (เลือก 1) + เวลาเข้าโซน Super Nintendo World",
     bestFor: "อยากได้ทั้ง Mario Kart และ Harry Potter ในพาสเดียว — บางเครื่องเล่นต้องสูง 122 ซม. ขึ้นไป",
   },
   {
     type: "Express Pass 5 ～アドベンチャースペシャル～",
-    price: "เริ่มต้น ¥12,200 (Express Pass 5)",
+    price: "¥26,900–¥28,900 ในวันที่ยังขายอยู่ (5–26 ธ.ค.) หน้าแนะนำทางการเริ่มต้น ¥18,900",
     covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Hollywood Dream The Ride, The Flying Dinosaur, Minion Mayhem + เวลาเข้าโซน Super Nintendo World",
     bestFor: "สายรถไฟเหาะ — บางเครื่องเล่นต้องสูง 132 ซม. ขึ้นไป",
   },
   {
     type: "Express Pass 7",
-    price: "เริ่มต้น ¥14,100",
+    price: "เริ่มต้น ¥14,100 (เวอร์ชัน Mine Cart & Selection เริ่มต้น ¥21,800 และวันที่ 5 ธ.ค. ไม่มีวันที่ซื้อได้ถึง 31 ม.ค.)",
     covers: "ลัดคิวเครื่องเล่นที่กำหนด 7 รายการ — รายชื่อกำหนดตามเวอร์ชันและวัน",
     bestFor: "มาครั้งแรก มีวันเดียว วันเสาร์อาทิตย์หรือวันหยุด",
   },
@@ -713,11 +713,11 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-02 —{" "}
+            Last checked: 2026-12-05 —{" "}
             <a href={USJ_LINEUP_URL} target="_blank" rel="noopener noreferrer">หน้ารายการบัตรทางการของ USJ</a>{" "}
             (5 แบบและราคาเริ่มต้น ราคาเดียวทุกช่วงอายุ เปลี่ยนตามจำนวนบัตรคงเหลือ) และ{" "}
             <a href={USJ_EP_STORE_URL} target="_blank" rel="noopener noreferrer">หน้า Express Pass ของ USJ WEB Ticket Store</a>{" "}
-            (รายชื่อเครื่องเล่นของ 3 เวอร์ชันที่แนะนำในวันนั้น ทั้งสามแบบมีเวลาเข้าโซน Super Nintendo World พิมพ์ไว้) เวอร์ชันที่ขายเปลี่ยนตามวันเข้าสวน
+            (รายชื่อเครื่องเล่นของ 3 เวอร์ชันที่แนะนำในวันนั้น ทั้งสามแบบมีเวลาเข้าโซน Super Nintendo World พิมพ์ไว้) ช่วงราคาคือปฏิทินของ WEB Ticket Store สำหรับวันเข้าสวน 5 ธันวาคม 2026 – 31 มกราคม 2027 ตรวจสอบเมื่อ 5 ธันวาคม 2026 นับเฉพาะวันที่ยังขายอยู่ เวอร์ชันที่ขายเปลี่ยนตามวันเข้าสวน
             WEB Ticket Store จะแสดงเวอร์ชันที่ซื้อได้หลังเลือกวันและจำนวนคน จึงควรดูรายการที่รวมของวันคุณในหน้าชำระเงิน
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

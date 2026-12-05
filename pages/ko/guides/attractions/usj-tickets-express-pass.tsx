@@ -52,19 +52,22 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 const ROUTE = "/ko/guides/attractions/usj-tickets-express-pass";
 // 2026-11-14: the exact query leads the title, H1 and meta, in the same order (mirrors English).
 // 2026-11-27 (task-jtk-20261127-R11): "가격·종류" ahead of the year, as Korean searches phrase it.
-const TITLE = "유니버설 스튜디오 재팬 익스프레스 패스 가격·종류 2026";
-const H1 = "유니버설 스튜디오 재팬 익스프레스 패스 가격·종류 2026: 4와 7 차이, 꼭 사야 할까?";
+// 2026-12-05 (task-jtk-20261205-R04): "유니버셜" spelling as most of the landing queries use it,
+// and "유니버셜 익스프레스 패스" + "가격" in the H1 and meta.
+const TITLE = "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류";
+const H1 = "유니버셜 익스프레스 패스 가격·종류 2026: 유니버셜 스튜디오 재팬 4와 7 차이";
 const DESC =
-  "유니버셜 스튜디오 재팬 익스프레스 패스 2026: 4·7 차이, 날짜별 가격, 닌텐도 월드 입장 확약권, 매진 시기와 구매처.";
+  "유니버셜 익스프레스 패스 가격: 공식 최저가 4 ¥6,800~·7 ¥14,100~, 날짜별 가격대, 4와 7 차이, 입장권 별도, 매진 시기.";
 
 const LOCALE = "ko" as const;
 const GYG_SLUG = "ko-usj-tickets-express-pass";
 const CHECKED = dateLabel("2026-10-26", LOCALE);
 const CHECKED_USJ = dateLabel("2026-10-27", LOCALE);
-const CHECKED_TODAY = dateLabel("2026-11-14", LOCALE);
 const CHECKED_R11 = dateLabel("2026-11-27", LOCALE);
+const CHECKED_R04 = dateLabel("2026-12-05", LOCALE);
 const USJ_EXPRESS_URL = "https://www.usj.co.jp/web/en/us/tickets/express-pass";
-const VARIANT_PRICE = "입장일에 따라 다름 — 결제 화면에 표시";
+const USJ_EP_LINEUP_URL = "https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass";
+const USJ_EP_STORE_URL = "https://store.usj.co.jp/ja/jp/store/c/expresspass";
 
 const ticketRows = [
   { ticket: "1일 스튜디오 패스", what: "하루 동안 파크에 입장할 수 있으며 어트랙션은 일반 대기 줄을 이용합니다", price: "어른 ¥8,400~¥11,900 / 어린이(4~11세) ¥5,500~¥7,400 / 시니어(65세 이상) ¥7,600~¥10,700, 날짜별" },
@@ -73,49 +76,69 @@ const ticketRows = [
   { ticket: "익스프레스 패스(추가 상품)", what: "정해진 어트랙션에서 더 짧은 별도 줄을 이용. 파크 입장권이 아니므로 스튜디오 패스나 연간 패스가 함께 필요", price: "5종류, ¥6,800~(익스프레스 패스 4)부터 ¥27,600~(프리미엄)까지, 날짜·재고별" },
 ];
 
+// 2026-12-05 (R04): type × rides × price band × Super Nintendo World area entry, answer row first.
+// Type minimums: the official ticket line-up (unchanged since 30 Nov). Version ride lists and the
+// "from" prices of the pick-up versions: usj.co.jp/web/ja/jp/tickets/lineup/expresspass, rendered
+// on 5 Dec. Bands: the WEB Ticket Store calendar API (fetchCalendarDatesWithPriceAndInventory) for
+// EXP0009 / EXP0076 / EXP0084 / EXP0049 / EXP0068, visit dates 5 Dec 2026 – 31 Jan 2027, read 5 Dec.
+// Each of those five product pages lists a Super Nintendo World area entry ticket. Same figures as
+// the English and Thai pages.
 const variantRows = [
-  // First row is the answer (2026-11-14, mirrors English).
   {
-    pass: "잘 모르겠다면 여기부터",
-    covers: "첫 방문으로 붐비는 하루라면 익스프레스 패스 7, 비교적 한가한 날짜나 재방문이라면 익스프레스 패스 4, 슈퍼 닌텐도 월드가 여행의 이유라면 입장 확약권이 포함된 버전.",
-    snw: "입장 확약권이 포함된다고 적힌 버전을 고르세요",
-    price: VARIANT_PRICE,
-    bestFor: "주말이나 공휴일에 가는 첫 방문객 대부분: 익스프레스 패스 7",
+    pass: "결론: 붐비는 날 첫 방문은 익스프레스 패스 7, 한가한 날·재방문은 익스프레스 패스 4",
+    covers: "숫자는 우선 탑승할 수 있는 어트랙션 수입니다. 슈퍼 닌텐도 월드가 여행의 이유라면 에리어 입장 확약권이 포함된 버전을 고르세요.",
+    snw: "포함이라고 적힌 버전을 고르세요",
+    price: "공식 최저가 4 ¥6,800~ / 7 ¥14,100~ — 입장일·재고에 따라 변동",
+    bestFor: "주말·공휴일에 가는 첫 방문객 대부분: 익스프레스 패스 7",
   },
   {
-    pass: "익스프레스 패스 4",
-    covers: "우선 탑승 혜택이 적용되는 어트랙션 4개. USJ는 꼭 타야 할 어트랙션을 위한 패스로 설명하며, 어떤 네 개인지는 버전과 날짜별로 정해집니다. 예: 공식 WEB 티켓 스토어의 ‘トロッコ＆レース’ 구성은 동키콩 트로코, 마리오 카트, 미니언 라이드, 죠스 4개입니다(공식 이름: ドンキーコングのクレイジー・トロッコ, マリオカート ～クッパの挑戦状～, ミニオン・ハチャメチャ・ライド, ジョーズ. 판매 기간 한정).",
-    snw: "포함된다고 명시된 버전에만 제공",
-    price: VARIANT_PRICE,
-    bestFor: "짧은 하루, 재방문, 또는 인기 어트랙션만 타면 되는 한가한 날짜",
+    pass: "익스프레스 패스 4 ～트로코＆쥬라기 공원～",
+    covers: "동키콩의 크레이지 트로코, 요시 어드벤처, 미니언 하차메차 라이드, 죠스/쥬라기 공원 더 라이드(둘 중 하나)",
+    snw: "포함",
+    price: "¥18,800~¥26,800(판매 중인 12월 9~27일, 공식 소개가 ¥14,800~)",
+    bestFor: "동키콩 컨트리를 원하는 가족. 일부는 키 107cm 이상",
   },
   {
-    pass: "익스프레스 패스 7",
-    covers: "우선 탑승 혜택이 적용되는 어트랙션 7개. 첫 방문객 대부분이 고르는 두 가지 중 범위가 넓은 패스이며, 어트랙션 목록이 버전별로 정해지는 점은 같습니다.",
-    snw: "포함된다고 명시된 버전에만 제공",
-    price: VARIANT_PRICE,
+    pass: "익스프레스 패스 4 ～미니언＆할리우드 드림 더 라이드～",
+    covers: "동키콩의 크레이지 트로코, 해리 포터 앤드 더 포비든 저니, 미니언 하차메차 라이드, 할리우드 드림 더 라이드/죠스(둘 중 하나)",
+    snw: "포함",
+    price: "¥18,800~¥26,800(판매 중인 12월 6~30일, 공식 소개가 ¥16,800~)",
+    bestFor: "해리 포터와 롤러코스터. 일부는 키 132cm 이상",
+  },
+  {
+    pass: "익스프레스 패스 4 ～레이스＆시어터～",
+    covers: "마리오 카트 ～쿠파의 도전장～, 요시 어드벤처, 해리 포터 앤드 더 포비든 저니, 미니언 하차메차 라이드/명탐정 코난 4-D(둘 중 하나)",
+    snw: "포함",
+    price: "¥12,800~¥26,800(12월 6일~2027년 1월 31일, 가장 싼 날은 1월 17일)",
+    bestFor: "마리오 카트와 해리 포터를 한 장으로. 일부는 키 122cm 이상",
+  },
+  {
+    pass: "익스프레스 패스 5 ～어드벤처 스페셜～",
+    covers: "마리오 카트, 요시 어드벤처, 할리우드 드림 더 라이드, 더 플라잉 다이너소어, 미니언 하차메차 라이드",
+    snw: "포함",
+    price: "¥26,900~¥28,900(판매 중인 12월 5~26일, 공식 소개가 ¥18,900~)",
+    bestFor: "롤러코스터 위주. 일부는 키 132cm 이상",
+  },
+  {
+    pass: "익스프레스 패스 7 ～트로코＆셀렉션～",
+    covers: "동키콩의 크레이지 트로코, 마리오 카트, 요시 어드벤처, 해리 포터 앤드 더 포비든 저니, 플라이트 오브 더 히포그리프, 더 플라잉 다이너소어/미니언(둘 중 하나), 죠스/쥬라기 공원(둘 중 하나)",
+    snw: "포함",
+    price: "¥21,800~(공식 소개가). 12월 5일 공식 스토어 캘린더에는 2027년 1월 31일까지 구매 가능한 날짜가 없었습니다",
     bestFor: "하루 일정, 첫 방문, 붐비는 날짜",
   },
   {
+    pass: "익스프레스 패스 8",
+    covers: "우선 탑승 어트랙션 8개. 목록은 버전과 날짜별로 정해집니다",
+    snw: "포함이라고 적힌 버전만",
+    price: "¥15,500~(공식 최저가)",
+    bestFor: "하루에 인기 어트랙션을 최대한 많이",
+  },
+  {
     pass: "익스프레스 패스 프리미엄",
-    covers: "USJ의 최상위 익스프레스 패스로, 공식 페이지는 인기 어트랙션 전체의 대기 시간을 줄여 준다고 설명합니다. 대상 어트랙션은 입장일에 따라 다릅니다.",
+    covers: "익스프레스 패스 대상 어트랙션 전체(USJ 티켓 종류 페이지)",
     snw: "입장일의 상품 설명에서 확인",
-    price: VARIANT_PRICE,
-    bestFor: "하루에 최대한 많이 타고 싶은 사람",
-  },
-  {
-    pass: "그 밖의 개수·테마 버전",
-    covers: "USJ는 어트랙션 하나나 시즌 구성에 맞춘 익스프레스 패스도 팔며, 각각 고유의 목록이 있습니다. 파크 이벤트에 따라 생겼다 없어집니다.",
-    snw: "버전에 따라 다름",
-    price: VARIANT_PRICE,
-    bestFor: "폭넓은 구성보다 꼭 타야 하는 특정 어트랙션이 있는 경우",
-  },
-  {
-    pass: "입장 확약권이 포함된 버전",
-    covers: "일부 익스프레스 패스에는 슈퍼 닌텐도 월드 입장 확약권(エリア入場確約券)이 포함되어 있어, 도착하기 전에 슈퍼 닌텐도 월드 입장 시간을 확보할 수 있습니다.",
-    snw: "포함 — 추가 금액이 바로 이 부분입니다",
-    price: VARIANT_PRICE,
-    bestFor: "슈퍼 닌텐도 월드가 여행의 이유인 사람",
+    price: "¥27,600~(공식 최저가)",
+    bestFor: "가장 붐비는 날, 어트랙션을 고르고 싶지 않을 때",
   },
 ];
 
@@ -133,7 +156,13 @@ const pricingRows = [
   {
     what: "공식 최저가(~부터)",
     usj: "익스프레스 패스 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, 프리미엄 ¥27,600~(세금 포함, 전 연령 공통). 재고 상황에 따라 가격이 바뀝니다.",
-    source: "티켓 종류 페이지, usj.co.jp (2026년 11월 30일 확인)",
+    source: "티켓 종류 페이지, usj.co.jp (2026년 12월 5일 확인)",
+  },
+  // 5 Dec 2026 (R04): the WEB Ticket Store calendar, same band as the variant table.
+  {
+    what: "날짜별 실제 가격(12월~1월)",
+    usj: "에리어 입장 확약권이 포함된 익스프레스 패스 4는 ¥12,800~¥26,800, 익스프레스 패스 5 어드벤처 스페셜은 ¥26,900~¥28,900. 최고가 ¥26,800인 날은 12월 19·20일, 25~30일 등 주말과 연말에 많습니다.",
+    source: "WEB 티켓 스토어 캘린더, store.usj.co.jp (2026년 12월 5일 확인)",
   },
   {
     what: "이 가격 책정 방식의 시작 시점",
@@ -280,24 +309,28 @@ const faqItems: FaqItem[] = [
     a: "그렇습니다. 유니버설 스튜디오 재팬은 게이트에서 당일권 판매를 중단했으므로 가기 전에 온라인으로 사야 합니다. 클룩 같은 판매처를 통해 예약하면 영어 결제 화면을 쓸 수 있고, 해외 카드를 받으며, 입장할 때 스캔하는 전자 티켓을 보내 줍니다.",
   },
   {
-    q: "익스프레스 패스는 꼭 사야 하나요?",
+    q: "익스프레스 패스는 꼭 필요한가요?",
     a: `붐비는 날이라면 그렇습니다. 2026년은 USJ 25주년이고(파크 공식 뉴스룸에 2026년 9월 14일과 28일 기념 보도자료가 올라왔습니다, ${CHECKED_USJ} 확인), 주말이나 공휴일에는 익스프레스 패스로 일반 대기줄 대신 우선 탑승 전용 대기줄을 이용할 수 있어 몇 시간씩 걸리는 대기 시간을 줄여 주며, 입장 확약권이 포함된 버전이라면 슈퍼 닌텐도 월드 입장도 해결됩니다. 한가한 비수기 평일에는 훨씬 덜 필요합니다. 일반 대기 줄이 가장 짧고, 앱을 통한 무료 정리권도 남아 있을 가능성이 가장 높기 때문입니다.`,
   },
   {
     q: "익스프레스 패스 4와 7의 차이는?",
-    a: "숫자는 우선 탑승 혜택을 이용할 수 있는 어트랙션 수, 즉 4개 또는 7개를 뜻합니다. USJ는 익스프레스 패스 4를 꼭 타야 할 어트랙션을 위한 패스로 설명하고, 익스프레스 패스 7은 둘 중 범위가 넓은 패스입니다. 실제 어트랙션 목록은 버전과 날짜별로 정해지고, 슈퍼 닌텐도 월드 입장 확약권은 포함된다고 명시된 버전에만 제공되므로 사기 전에 본인 날짜의 포함 내용을 확인하세요.",
+    a: "숫자는 우선 탑승 혜택을 이용할 수 있는 어트랙션 수, 즉 4개 또는 7개를 뜻하고, USJ 공식 최저가는 익스프레스 패스 4가 ¥6,800~, 7이 ¥14,100~입니다(2026년 12월 5일 확인). USJ는 익스프레스 패스 4를 꼭 타야 할 어트랙션을 위한 패스로 설명하고, 익스프레스 패스 7은 둘 중 범위가 넓은 패스입니다. 실제 어트랙션 목록은 버전과 날짜별로 정해지고, 슈퍼 닌텐도 월드 입장 확약권은 포함된다고 명시된 버전에만 제공되므로 사기 전에 본인 날짜의 포함 내용을 확인하세요.",
   },
   {
     q: "익스프레스 패스는 어디서 사는 게 가장 싼가요?",
     a: `가격은 판매처가 아니라 USJ가 입장일과 종류별로 정하므로, 기준이 되는 가격은 USJ 공식 WEB 티켓 스토어에서 그 날짜를 골랐을 때의 금액입니다. USJ가 공식 판매처로 밝힌 곳은 WEB 티켓 스토어와 로손 티켓이고, 클룩·GetYourGuide 같은 판매처는 같은 날짜 지정 상품을 한국어·영어 결제 화면과 해외 카드로 팝니다. 판매처에서는 같은 날짜를 넣어 공식 가격과 비교하고, 판매 수량은 판매처별로 배정되므로 한 곳에서 매진된 날짜도 다른 곳에 남아 있을 수 있습니다. ${CHECKED_R11} 확인.`,
   },
   {
+    q: "USJ 익스프레스 패스는 언제 매진되나요?",
+    a: `그날 판매 수량이 다 팔리면 매진되며, 주말·일본 공휴일·연말 날짜가 먼저 팔립니다. USJ 공식 페이지는 하루 수량이 한정되어 미리 매진되는 경우가 많다고 밝히고, 판매는 방문일 약 2개월 전에 시작됩니다. ${CHECKED_R04} 공식 WEB 티켓 스토어 캘린더에서 익스프레스 패스 7 ～트로코＆셀렉션～은 2027년 1월 31일까지 구매 가능한 날짜가 없었고, 익스프레스 패스 4 ～트로코＆쥬라기 공원～은 12월 중 9일만 남아 있었습니다.`,
+  },
+  {
     q: "익스프레스 패스는 당일 구매가 되나요?",
     a: `파크 입장 게이트에서는 살 수 없습니다. USJ는 현재 게이트에서 당일권을 팔지 않으므로 익스프레스 패스도 온라인으로 사야 하고, 하루 판매 수량이 한정되어 주말·일본 공휴일·겨울 방학 날짜에는 미리 매진되는 경우가 많습니다. 당일 구매를 전제로 하지 말고, 방문일 약 2개월 전 판매가 시작되면 바로 예약하세요. ${CHECKED_R11} 확인.`,
   },
   {
-    q: "스튜디오 패스 없이 USJ 익스프레스 패스만으로 들어갈 수 있나요?",
-    a: `없습니다. USJ 공식 익스프레스 패스 페이지는 파크 입장에 스튜디오 패스(또는 연간 패스)가 필요하며, 익스프레스 패스와 별도로 테마파크 입장권이 필요하다고 밝힙니다. 익스프레스 패스는 입장한 뒤 어트랙션 대기 시간을 줄여 줄 뿐입니다. ${CHECKED_USJ} 확인.`,
+    q: "익스프레스 패스는 입장권과 같이 사야 하나요?",
+    a: `그렇습니다. 익스프레스 패스만으로는 입장할 수 없습니다. USJ 공식 익스프레스 패스 페이지는 파크 입장에 스튜디오 패스(또는 연간 패스)가 필요하며, 익스프레스 패스와 별도로 테마파크 입장권이 필요하다고 밝힙니다. 익스프레스 패스는 입장한 뒤 어트랙션 대기 시간을 줄여 줄 뿐입니다. ${CHECKED_USJ} 확인.`,
   },
   {
     q: "유니버설 스튜디오 재팬 익스프레스 패스는 얼마나 미리 살 수 있나요?",
@@ -312,8 +345,8 @@ const faqItems: FaqItem[] = [
     a: `USJ가 직접 밝힌 방법은 두 가지입니다. 입장 확약권이 포함된 익스프레스 패스 버전으로 미리 확보하거나, 파크에 입장한 뒤 USJ 공식 앱으로 받는 것입니다. USJ 시간 지정 입장 페이지에 따르면 2026년 1월 5일부터 정리권과 스탠바이 입장권을 받으려면 공식 앱이 필요하고, 먼저 앱에 입장권을 등록해야 합니다. ${CHECKED_USJ} 확인. 한가한 날에는 그냥 들어갈 수도 있지만, 그것을 전제로 여행을 짜서는 안 됩니다.`,
   },
   {
-    q: "유니버설 스튜디오 재팬 익스프레스 패스는 얼마인가요?",
-    a: `고정 금액은 없고, USJ 공식 티켓 종류 페이지의 최저가는 익스프레스 패스 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, 프리미엄 ¥27,600~(세금 포함, 전 연령 공통, 2026년 11월 30일 확인)입니다. 공식 익스프레스 패스 페이지는 유효한 익스프레스 패스의 종류와 가격이 날짜에 따라 다르다고 하고, 2026년 6월 30일 스튜디오 패스 가격 안내는 익스프레스 패스가 2018년부터 수요 기반 체계로 가격이 정해져 왔으며 변경 계획이 없다고 밝힙니다. 해당 날짜의 실제 가격은 결제 화면에서 확인할 수 있습니다. 가격 체계는 ${CHECKED_USJ} 확인.`,
+    q: "익스프레스 패스 가격은 얼마인가요?",
+    a: `USJ 공식 티켓 종류 페이지의 최저가는 익스프레스 패스 4 ¥6,800~, 5 ¥12,200~, 7 ¥14,100~, 8 ¥15,500~, 프리미엄 ¥27,600~(세금 포함, 전 연령 공통)이고, 2026년 12월 5일 공식 WEB 티켓 스토어 캘린더에서 에리어 입장 확약권이 포함된 익스프레스 패스 4는 2027년 1월 31일까지 날짜별 ¥12,800~¥26,800이었습니다. 공식 익스프레스 패스 페이지는 유효한 익스프레스 패스의 종류와 가격이 날짜에 따라 다르다고 하고, 2026년 6월 30일 스튜디오 패스 가격 안내는 익스프레스 패스가 2018년부터 수요 기반 체계로 가격이 정해져 왔으며 변경 계획이 없다고 밝힙니다. 해당 날짜의 실제 가격은 결제 화면에서 확인할 수 있습니다. 가격 체계는 ${CHECKED_USJ} 확인.`,
   },
   {
     q: "유니버설 스튜디오 재팬에 가려면 어디에 묵어야 하나요?",
@@ -334,13 +367,13 @@ const faqItems: FaqItem[] = [
 ];
 
 /** The FAQPage markup carries five questions; the visible list keeps all of them. */
-// 2026-11-27 (R11): the four question H2s of the page, plus the Studio Pass question.
+// 2026-12-05 (R04): the five question H2s the task names — price, 4 vs 7, need, sell-out, entry ticket.
 const FAQ_SCHEMA_QS = new Set([
-  "익스프레스 패스는 꼭 사야 하나요?",
+  "익스프레스 패스 가격은 얼마인가요?",
   "익스프레스 패스 4와 7의 차이는?",
-  "익스프레스 패스는 어디서 사는 게 가장 싼가요?",
-  "익스프레스 패스는 당일 구매가 되나요?",
-  "스튜디오 패스 없이 USJ 익스프레스 패스만으로 들어갈 수 있나요?",
+  "익스프레스 패스는 꼭 필요한가요?",
+  "USJ 익스프레스 패스는 언제 매진되나요?",
+  "익스프레스 패스는 입장권과 같이 사야 하나요?",
 ]);
 const faqSchemaItems = faqItems.filter((item) => FAQ_SCHEMA_QS.has(item.q));
 
@@ -379,6 +412,13 @@ const koUsjSameDayCards = (sameDay: KlookTripPrepItem[]): KlookSameDayCard[] =>
   [expressSameDayPrep[0], expressSameDayPrep[1], sameDay[3], sameDay[1], expressSameDayPrep[2]].map(
     (item, i) => ({ ...item, kind: KO_SAME_DAY_KINDS[i] }),
   );
+
+// 5 Dec 2026 (R04): directly under the 0% Express Pass button — Universal City hotels (6.5%),
+// the HARUKA (5%) and the Klook eSIM (20%). None of the three is in the block under the first
+// button, so no card appears twice. GA4 placement express-same-day.
+const KO_EXPRESS_SAME_DAY_KINDS = ["USJ 호텔", "공항 열차", "eSIM"];
+const koExpressSameDayCards = (sameDay: KlookTripPrepItem[]): KlookSameDayCard[] =>
+  [sameDay[0], sameDay[2], expressSameDayPrep[3]].map((item, i) => ({ ...item, kind: KO_EXPRESS_SAME_DAY_KINDS[i] }));
 
 const sameDayPrep: KlookTripPrepItem[] = [
   withKlookLocale(usjSameDayPrep[0], LOCALE, {
@@ -536,6 +576,16 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
+            <strong>
+              유니버셜 익스프레스 패스는 우선 탑승 어트랙션 수에 따라 익스프레스 패스 4와 7이 중심이고, USJ 공식
+              최저가는 4가 ¥6,800~, 7이 ¥14,100~입니다.
+            </strong>{" "}
+            가격은 입장일과 재고에 따라 바뀌어, 2026년 12월 5일 공식 WEB 티켓 스토어 캘린더에서 슈퍼 닌텐도 월드
+            에리어 입장 확약권이 포함된 익스프레스 패스 4는 2027년 1월 31일까지 ¥12,800~¥26,800, 익스프레스 패스
+            7 ～트로코＆셀렉션～은 ¥21,800~였습니다. 익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오
+            패스(1일권 어른 ¥8,400~¥11,900)를 따로 사야 합니다.
+          </p>
+          <p className={styles.bodyText}>
             <strong>유니버설 스튜디오 재팬 익스프레스 패스</strong>(USJ의 유료 &ldquo;패스트 패스&rdquo;)는{" "}
             <strong>5종류</strong>로 팔립니다: 익스프레스 패스 4(¥6,800~), 5(¥12,200~), 7(¥14,100~), 8(¥15,500~),
             프리미엄(¥27,600~). 입장권인 스튜디오 패스는 1일권(어른 ¥8,400~¥11,900), 1.5일권(¥13,600~¥18,200),
@@ -544,7 +594,8 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             가장 싼 날은 2027년 1월 7일입니다. 익스프레스 패스는 입장권이 아니므로 같은 날짜의 스튜디오
             패스(또는 연간 패스)를 따로 사야 합니다. 판매는 방문일 약 2개월 전에 시작되고 하루 판매 수량이 한정되어,
             주말·일본 공휴일·겨울 방학(2026년은 USJ 25주년) 날짜에는 미리 매진되는 경우가 많으니 그런 날짜라면 판매가
-            시작되자마자 구매하세요. 한가한 평일이라면 대개 스튜디오 패스만으로 충분합니다. usj.co.jp에서 2026년 12월 2일 확인.
+            시작되자마자 구매하세요. 한가한 평일이라면 대개 스튜디오 패스만으로 충분합니다. 스튜디오 패스 가격은 usj.co.jp에서
+            2026년 12월 2일, 익스프레스 패스 가격은 2026년 12월 5일 확인.
           </p>
         </section>
 
@@ -616,6 +667,12 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </div>
         </div>
 
+        <KlookSameDayCards
+          heading="익스프레스 패스와 같은 날 예약할 것: 유니버설시티 호텔·하루카·eSIM"
+          cards={koExpressSameDayCards(sameDayPrep)}
+          adPlacement="express-same-day"
+        />
+
         {/* 21 Nov 2026 (P01): 5% / 6.5% for the days either side of the park, under the 0% Express Pass. GA4 placement usj-highrate-top. */}
         <div data-placement="usj-highrate-top">
           <KlookTripPrep
@@ -677,9 +734,10 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>입장권</span>
-          <h2 className={styles.sectionTitle}>익스프레스 패스와 함께 스튜디오 패스가 필요한가요?</h2>
+          <h2 className={styles.sectionTitle}>익스프레스 패스는 입장권과 같이 사야 하나요?</h2>
           <p className={styles.bodyText}>
-            필요합니다. USJ 공식 익스프레스 패스 페이지는 테마파크 입장권이 별도로 필요하다고 밝히므로, 일행
+            그렇습니다. 익스프레스 패스만으로는 입장할 수 없고, 같은 날짜의 스튜디오 패스(1일권 어른 ¥8,400~¥11,900)가
+            함께 필요합니다. USJ 공식 익스프레스 패스 페이지는 테마파크 입장권이 별도로 필요하다고 밝히므로, 일행
             모두 익스프레스 패스와 같은 날짜에 유효한 스튜디오 패스(또는 연간 패스)가 있어야 합니다. 익스프레스
             패스는 입장한 뒤 어트랙션 대기 시간을 줄여 줄 뿐입니다. {CHECKED_USJ} 확인.
           </p>
@@ -710,10 +768,11 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>2026년 익스프레스 패스 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>익스프레스 패스 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            유니버설 스튜디오 재팬 익스프레스 패스에는 2026년 고정 가격이 없습니다. USJ가 입장일과 종류별로
-            정하고, 그날 금액은 결제 화면에 표시됩니다. 한 가지 답은 없고, 이는 얼버무리는 것이 아니라 USJ 자신의 입장입니다. 익스프레스 패스 페이지는 유효한
+            USJ 공식 최저가는 익스프레스 패스 4 ¥6,800~, 7 ¥14,100~이고, 2026년 12월 5일 공식 WEB 티켓 스토어
+            캘린더에서 에리어 입장 확약권이 포함된 익스프레스 패스 4는 2027년 1월 31일까지 날짜별 ¥12,800~¥26,800이었습니다.
+            고정 가격은 없고, USJ가 입장일과 종류별로 정하며 그날 금액은 결제 화면에 표시됩니다. 한 가지 답은 없고, 이는 얼버무리는 것이 아니라 USJ 자신의 입장입니다. 익스프레스 패스 페이지는 유효한
             익스프레스 패스의 종류와 가격이 날짜에 따라 다르다고 하고, 2026년 6월 30일 스튜디오 패스 가격
             안내는 익스프레스 패스가 2018년부터 수요 기반 가격 체계로 정해져 왔으며 변경 계획이 없다고 밝힙니다.
             계획에 쓸 수 있는 것은 규칙이므로, 이 표에는 그 규칙을 정리했습니다.
@@ -741,7 +800,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: 2026-11-30 —{" "}
+            Last checked: 2026-12-05 —{" "}
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 공식 유니버설 익스프레스 패스 페이지</a>{" "}
             및 <a href="https://www.usj.co.jp/web/ko/kr/tickets/lineup" target="_blank" rel="noopener noreferrer">USJ 공식 티켓 종류 페이지</a>.
             &ldquo;~부터&rdquo; 금액은 최저가입니다. USJ는 재고 상황에 따라 가격이 바뀐다고 적고 있고, WEB 티켓 스토어 목록도 가격이
@@ -753,7 +812,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <span className={styles.sectionLabel}>패스 종류 비교</span>
           <h2 className={styles.sectionTitle}>익스프레스 패스 4와 7의 차이는?</h2>
           <p className={styles.bodyText}>
-            차이는 우선 탑승할 수 있는 어트랙션 수(4개 또는 7개)이며, 붐비는 날짜에 첫 방문이라면 익스프레스 패스 7, 비교적 한가한 날짜나 짧은 하루, 또는 인기 어트랙션 몇 개만
+            차이는 우선 탑승할 수 있는 어트랙션 수(4개 또는 7개)와 가격(공식 최저가 4 ¥6,800~, 7 ¥14,100~)이며, 붐비는 날짜에 첫 방문이라면 익스프레스 패스 7, 비교적 한가한 날짜나 짧은 하루, 또는 인기 어트랙션 몇 개만
             이용하고 싶은 재방문이라면 익스프레스 패스 4입니다. 숫자는 우선 탑승 혜택을 이용할 수 있는 어트랙션 수를 뜻하며,
             어트랙션 목록 자체는 버전과 날짜별로 정해져 있습니다. 패스 이름에 붙은 숫자보다 방문 날짜에 어떤 어트랙션이 포함되는지
             확인하세요.
@@ -763,7 +822,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["익스프레스 패스 종류", "포함 어트랙션", "닌텐도 월드 입장 확약", "가격대", "어울리는 경우"].map((h) => (
+                    {["익스프레스 패스 종류", "포함 어트랙션", "닌텐도 월드 에리어 입장 확약(정리권)", "가격대", "어울리는 경우"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -783,13 +842,15 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: 2026-11-27 —{" "}
-            <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ 공식 유니버설 익스프레스 패스 페이지</a>{" "}
-            및 <a href="https://www.usj.co.jp/ticket/expresspass/" target="_blank" rel="noopener noreferrer">공식 WEB 티켓 스토어 익스프레스 패스 목록</a>
-            (usj.co.jp 검색 색인 기준). 버전마다 가격이 다르므로 최저가는 위 가격 항목의 표를 보세요.버전 이름과 슈퍼 닌텐도 월드 입장 규칙은 usj.co.jp에서 {CHECKED_USJ} 확인. {CHECKED_TODAY}에 다시 확인한
-            USJ 공식 익스프레스 패스 목록에는 익스프레스 패스 프리미엄과 여러 테마별 익스프레스 패스 4 구성도
-            있으며, 각각 정해진 입장 기간에 판매됩니다. 특정 날짜에 어떤 버전이 있는지는 날짜별 문제이므로, 위 표는
-            고정된 상품 목록이 아니라 구성의 형태를 보여 줍니다.
+            Last checked: 2026-12-05 —{" "}
+            <a href={USJ_EP_LINEUP_URL} target="_blank" rel="noopener noreferrer">USJ 공식 익스프레스 패스 소개 페이지</a>
+            (버전별 어트랙션과 ~부터 가격),{" "}
+            <a href="https://www.usj.co.jp/web/ko/kr/tickets/lineup" target="_blank" rel="noopener noreferrer">USJ 공식 티켓 종류 페이지</a>
+            (종류별 최저가) 및{" "}
+            <a href={USJ_EP_STORE_URL} target="_blank" rel="noopener noreferrer">공식 WEB 티켓 스토어</a>
+            (2026년 12월 5일~2027년 1월 31일 입장분 날짜별 가격, 세금 포함, 전 연령 공통). 가격대는 그날 구매할 수 있던 날짜만
+            기준이며, 판매 버전과 가격은 재고에 따라 바뀝니다. 위 5개 버전의 상품 설명에는 모두 슈퍼 닌텐도 월드 에리어
+            입장 확약권이 적혀 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={koUsjExpressPass.url} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -803,7 +864,7 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>구매할까 말까</span>
-          <h2 className={styles.sectionTitle}>익스프레스 패스는 꼭 사야 하나요?</h2>
+          <h2 className={styles.sectionTitle}>익스프레스 패스는 꼭 필요한가요?</h2>
           <p className={styles.bodyText}>
             주말, 일본 공휴일, 겨울 방학 날짜라면 사는 것이 좋고, 한가한 평일이라면 대개 아닙니다. 구매 여부는 개인 취향보다 방문 날짜에 거의 전적으로 좌우됩니다. 한가한 평일에는 대개 스튜디오 패스만으로
             충분하고, 주말이나 일본 공휴일, 25주년 기념 날짜에는 익스프레스 패스가 있느냐에 따라 인기 어트랙션을 탈 수 있느냐,
@@ -874,7 +935,9 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           <p className={styles.bodyText}>
             그날 판매 수량이 다 팔리는 순간입니다. USJ 공식 페이지는 매일 한정 수량이 판매되며 미리 매진되는
             경우가 많다고 하므로, 안전한 시점은 없고 더 이른 시점만 있습니다. 구매할 수 있는 기간은 약 2개월이며,
-            이것이 알아 둘 가장 유용한 사실입니다.
+            이것이 알아 둘 가장 유용한 사실입니다. {CHECKED_R04} 공식 WEB 티켓 스토어 캘린더에서 익스프레스 패스 7
+            ～트로코＆셀렉션～은 2027년 1월 31일까지 구매 가능한 날짜가 없었고, 익스프레스 패스 4 ～트로코＆쥬라기 공원～은
+            12월 중 9일만 남아 있었습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

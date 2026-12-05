@@ -795,9 +795,9 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             패스를 쓸 수 없어 가장 손해를 보기 쉬운 일정은 유니버설 스튜디오 재팬 방문입니다. 유니버설 스튜디오 재팬에
             가려면 오사카 메트로가 아닌 JR을 타고 유니버설시티역까지 가야 합니다. 어떤 오사카 메트로 패스로도 이 구간은 탈 수 없으므로 ICOCA로 결제하고 따로 예산을 잡으세요. 파크에서
-            쓰는 비용은{" "}
+            쓰는 비용(스튜디오 패스와 공식 최저가 ¥6,800~인 익스프레스 패스 4)은{" "}
             <Link href="/ko/guides/attractions/usj-tickets-express-pass" style={{ fontWeight: 600 }}>
-              유니버설 스튜디오 재팬 익스프레스 패스 가이드
+              유니버셜 익스프레스 패스 가격 가이드
             </Link>
             에 정리했습니다.
           </p>

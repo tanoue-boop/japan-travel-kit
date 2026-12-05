@@ -699,7 +699,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 티켓(2026): 요금, 운영 시간, 추천 시간대(영어)" },
             { href: "/guides/attractions/osaka-castle-tickets", title: "오사카성 티켓(2026): 요금, 운영 시간, 패스 적용 범위(영어)" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 티켓(2026): 요금, 운영 시간, 입장 시간대(영어)" },
-            { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 익스프레스 패스(2026): 티켓은 어떤 것을 살까" },
+            { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "도쿄만 크루즈(2026): 야카타부네 vs 심포니, 시간과 요금(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 시내 교통(2026): 지하철, 전철, IC 카드 정리(영어)" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 명소 티켓 가격 2026: 공식 요금과 예약 규칙(영어)" },

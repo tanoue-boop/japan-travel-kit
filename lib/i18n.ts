@@ -304,7 +304,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCnTitle: "日本环球影城快速通关 2026：价格・种类・怎么买",
     zhCnLabel: "日本环球影城门票",
     ko: "/ko/guides/attractions/usj-tickets-express-pass",
-    koTitle: "유니버설 스튜디오 재팬 익스프레스 패스(2026): 티켓은 어떤 것을 살까",
+    koTitle: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류",
     koLabel: "USJ 익스프레스 패스",
     th: "/th/guides/attractions/usj-tickets-express-pass",
     thTitle: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน",

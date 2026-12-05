@@ -924,7 +924,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             가 간사이 패스로 대신할 수 없는 시내 교통 패스를 다룹니다. 어떤 JR 패스도 유니버설 스튜디오 재팬 입장권은
             포함하지 않으며, 유니버설 스튜디오 재팬 방문 당일에 필요한 스튜디오 패스와 익스프레스 패스 4·7의 차이는{" "}
             <Link href="/ko/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
-              USJ 익스프레스 패스 가격·종류 가이드
+              유니버셜 익스프레스 패스 가격·종류 가이드
             </Link>
             에 정리했습니다. 기노사키 온천으로 갈 때 간사이 패스로는 특급 고노토리를 탈 수
             없고, 와이드 패스에는 고노토리 지정석이 포함됩니다.{" "}
