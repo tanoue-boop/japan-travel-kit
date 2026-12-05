@@ -18,6 +18,7 @@ import {
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * ---------------------------------------------------------------------------
@@ -404,6 +405,7 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />
         <meta property="og:description" content={DESCRIPTION} />

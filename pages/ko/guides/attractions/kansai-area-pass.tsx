@@ -914,8 +914,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             최종 확인: JR 서일본의 간사이 패스, 하루카 편도, 간사이 미니 패스, 간사이 와이드 패스, 간사이 히로시마 패스
             페이지(westjr.co.jp)와 KANSAI ONE PASS 공지는 {CHECKED_ISO}, 긴테쓰(kintetsu.co.jp/foreign/english/ticket/)는{" "}
             {R04_CHECKED}, 전국 JR 패스(japanrailpass.net)와 오사카 주유패스 공식 사이트는 {PREV_CHECKED}. 나라가 주요 일정이라면{" "}
-            <Link href="/guides/transport/kintetsu-rail-pass" style={linkStyle}>
-              긴테쓰 레일 패스 가이드(영어)
+            <Link href="/ko/guides/transport/kintetsu-rail-pass" style={linkStyle}>
+              긴테쓰 레일 패스 가이드
             </Link>
             에서 긴테쓰 패스가 개별 승차권보다 나은 경우를 계산했고, 오사카 안에서 보내는 하루라면{" "}
             <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>
@@ -1125,7 +1125,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/kumano-kodo-tour", title: "구마노 고도 투어(2026): 당일 투어, 나카헤치, 걷는 거리(영어)" },
             { href: "/ko/guides/attractions/amanohashidate-ine-day-trip", title: "아마노하시다테 이네 후나야 당일치기 2026: 교토 출발 투어와 열차" },
             { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "히로시마 평화기념공원 투어: 가이드, 자료관, 티켓(영어)" },
-            { href: "/guides/transport/kintetsu-rail-pass", title: "긴테쓰 레일 패스(2026): 가격과 구매 가치(영어)" },
+            { href: "/ko/guides/transport/kintetsu-rail-pass", title: "긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(2026): 일차별 코스와 예약(영어)" },
             { href: "/guides/attractions/himeji-castle-day-trip", title: "히메지성 당일치기(2026): 입장료 ¥2,500과 운영 시간(영어)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026): 어떤 투어를 예약할까(영어)" },

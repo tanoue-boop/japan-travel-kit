@@ -882,7 +882,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "ทัวร์ทาคายามะและชิราคาวาโกะ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะแบบไปเช้าเย็นกลับจากโตเกียว (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 14 วัน (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/kintetsu-rail-pass", title: "Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/kintetsu-rail-pass", title: "Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม" },
             { href: "/guides/transport", title: "คู่มือการเดินทางเพิ่มเติม (ภาษาอังกฤษ)" },
           ]}
         />

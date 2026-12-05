@@ -139,6 +139,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/tokyo-wide-pass",
       "/zh-tw/guides/transport/jr-east-pass",
       "/zh-tw/guides/transport/hokuriku-arch-pass",
+      "/zh-tw/guides/transport/kintetsu-rail-pass",
       "/zh-tw/guides/esim/best-esim-japan",
     ],
   },
@@ -228,6 +229,8 @@ const BLURBS: Record<string, string> = {
     "JR東日本鐵路周遊券連續 5 天 ¥35,000、10 天 ¥50,000。東北地區與長野、新潟地區周遊券已於 2026 年 3 月 13 日停售，合併為一張。可搭東北、上越新幹線與到上越妙高的北陸新幹線，不含金澤與東海道新幹線。",
   "/zh-tw/guides/transport/hokuriku-arch-pass":
     "北陸拱型鐵路周遊券連續 7 天成人 ¥35,000、兒童 ¥17,500。可搭東京–敦賀的北陸新幹線、雷鳥號、HARUKA 與成田特快，不含東海道新幹線。東京 → 金澤 → 京都 → 大阪單獨購票 ¥23,380，加上長程來回才划算。",
+  "/zh-tw/guides/transport/kintetsu-rail-pass":
+    "近鐵電車周遊券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另購，JR Pass 不能搭近鐵。大阪–奈良來回 ¥1,360 不划算，同一天走大阪、奈良、京都（¥2,580）可省 ¥680。",
   "/zh-tw/guides/esim/best-esim-japan":
     "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格與網路比較。每天查核價格。",
 };

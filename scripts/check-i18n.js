@@ -463,6 +463,17 @@ const SEARCH_TERMS = {
     ko: "츠가이케 리프트권",
     th: "Tsugaike Kogen",
   },
+  // Added 2026-12-05 (TR03): the Kintetsu Rail Pass as Kintetsu's own localized pass pages write it —
+  // 긴테쓰 레일 패스 (kintetsu.co.jp/foreign/korean/ticket/, "긴테쓰 레일 패스로 가는 나라・미에 여행";
+  // 12go ko), 近鐵電車周遊券 (chinese-han title "近鐵電車周遊券（KINTETSU RAIL PASS）"), 近铁周游券
+  // (chinese-kan title "近铁周游券（KINTETSU RAIL PASS）"). Thai results and Kintetsu's Thai product
+  // names keep the Latin name.
+  "/guides/transport/kintetsu-rail-pass": {
+    "zh-tw": "近鐵電車周遊券",
+    "zh-cn": "近铁周游券",
+    ko: "긴테쓰 레일 패스",
+    th: "Kintetsu Rail Pass",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

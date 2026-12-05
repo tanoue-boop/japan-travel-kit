@@ -1081,6 +1081,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม",
     thLabel: "Hokuriku Arch Pass",
   },
+  // Added 2026-12-05 (task jtk-20261205-TR03): Kintetsu Rail Pass (English page 870 GSC
+  // impressions in 28 days; linked from the translated kansai-area-pass and hokuriku-arch-pass).
+  // Titles lead with the pass as Kintetsu's own localized pass pages write it: 긴테쓰 레일 패스
+  // (kintetsu.co.jp/foreign/korean/ticket/), 近鐵電車周遊券 (chinese-han), 近铁周游券 (chinese-kan)
+  // and the Latin "Kintetsu Rail Pass" (the Thai pages keep KINTETSU RAIL PASS as the product name).
+  {
+    en: "/guides/transport/kintetsu-rail-pass",
+    zhTw: "/zh-tw/guides/transport/kintetsu-rail-pass",
+    zhTitle: "近鐵電車周遊券 2026：1、2、5 日券價格與是否划算",
+    zhLabel: "近鐵電車周遊券",
+    zhCn: "/zh-cn/guides/transport/kintetsu-rail-pass",
+    zhCnTitle: "近铁周游券 2026：1、2、5 日券价格与是否划算",
+    zhCnLabel: "近铁周游券",
+    ko: "/ko/guides/transport/kintetsu-rail-pass",
+    koTitle: "긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까",
+    koLabel: "긴테쓰 레일 패스",
+    th: "/th/guides/transport/kintetsu-rail-pass",
+    thTitle: "Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม",
+    thLabel: "Kintetsu Rail Pass",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR02): Tsugaike Kogen (Hakuba) lift ticket 2026-27 (English
   // page 275 GSC impressions and 18 clicks in 28 days, the most of the lift-ticket pages). Titles lead
   // with 츠가이케 리프트권 (haveagood-holiday.com/ko "츠가이케 마운틴 리조트", matcha-jp.com/ko),

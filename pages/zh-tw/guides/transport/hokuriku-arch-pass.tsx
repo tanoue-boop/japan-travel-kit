@@ -883,7 +883,7 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山與白川鄉一日遊（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "東京出發輕井澤一日遊（英文）" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "日本 14 天行程（英文）" },
-            { href: "/guides/transport/kintetsu-rail-pass", title: "近鐵周遊券 2026：1、2、5 天價格與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/kintetsu-rail-pass", title: "近鐵電車周遊券 2026：1、2、5 日券價格與是否划算" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },
           ]}
         />

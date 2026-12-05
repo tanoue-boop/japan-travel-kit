@@ -484,6 +484,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [二世谷纜車票 2026-27：全山通用票與單區票比較](https://www.japan-travel-kit.com/zh-tw/guides/attractions/niseko-lift-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/jr-east-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [北陸拱型鐵路周遊券 2026：¥35,000 價格、範圍與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/hokuriku-arch-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
+- [近鐵電車周遊券 2026：1、2、5 日券價格與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/kintetsu-rail-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [白馬栂池高原滑雪場纜車票 2026-27：一日票與早鳥票價格](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
 - [札幌到二世谷交通 2026-27：巴士、JR 與接駁車比較](https://www.japan-travel-kit.com/zh-tw/guides/transport/sapporo-to-niseko-transfer): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [teamLab Biovortex 京都門票 ¥3,800：營業時間](https://www.japan-travel-kit.com/zh-tw/guides/attractions/teamlab-kyoto-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
@@ -540,6 +541,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [二世谷缆车票 2026-27：全山通票与单区票比较](https://www.japan-travel-kit.com/zh-cn/guides/attractions/niseko-lift-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/jr-east-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [北陆拱型铁路周游券 2026：¥35,000 价格、范围与是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/hokuriku-arch-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
+- [近铁周游券 2026：1、2、5 日券价格与是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/kintetsu-rail-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [白马栂池高原滑雪场缆车票 2026-27：一日票与早鸟票价格](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
 - [札幌到二世谷交通 2026-27：巴士、JR 与接驳车比较](https://www.japan-travel-kit.com/zh-cn/guides/transport/sapporo-to-niseko-transfer): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [teamLab Biovortex 京都门票 ¥3,800：开放时间](https://www.japan-travel-kit.com/zh-cn/guides/attractions/teamlab-kyoto-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
@@ -593,6 +595,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [니세코 리프트권 2026-27: 올 마운틴 패스 비교](https://www.japan-travel-kit.com/ko/guides/attractions/niseko-lift-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위](https://www.japan-travel-kit.com/ko/guides/transport/jr-east-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [호쿠리쿠 아치 패스 2026: 가격 ¥35,000, 이용 범위, 살 만할까?](https://www.japan-travel-kit.com/ko/guides/transport/hokuriku-arch-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
+- [긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/kintetsu-rail-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [츠가이케 리프트권 2026-27: 하쿠바 1일권 요금](https://www.japan-travel-kit.com/ko/guides/attractions/tsugaike-kogen-lift-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
 - [삿포로에서 니세코 가는 법 2026-27: 버스, JR, 셔틀 비교](https://www.japan-travel-kit.com/ko/guides/transport/sapporo-to-niseko-transfer): 한국어 version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간](https://www.japan-travel-kit.com/ko/guides/attractions/teamlab-kyoto-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets
@@ -645,6 +648,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [บัตรลิฟต์สกีนิเซโกะ 2026-27: ราคา](https://www.japan-travel-kit.com/th/guides/attractions/niseko-lift-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/niseko-lift-ticket
 - [JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/jr-east-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/hokuriku-arch-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
+- [Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/kintetsu-rail-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27: ราคา](https://www.japan-travel-kit.com/th/guides/attractions/tsugaike-kogen-lift-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
 - [ซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง](https://www.japan-travel-kit.com/th/guides/transport/sapporo-to-niseko-transfer): ไทย version of https://www.japan-travel-kit.com/guides/transport/sapporo-to-niseko-transfer
 - [ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด](https://www.japan-travel-kit.com/th/guides/attractions/teamlab-kyoto-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/teamlab-kyoto-tickets

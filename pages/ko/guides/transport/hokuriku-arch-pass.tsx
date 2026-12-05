@@ -938,7 +938,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "다카야마, 시라카와고 투어(영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(영어)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "일본 14일 여행 일정(영어)" },
-            { href: "/guides/transport/kintetsu-rail-pass", title: "긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까(영어)" },
+            { href: "/ko/guides/transport/kintetsu-rail-pass", title: "긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까" },
             { href: "/guides/transport", title: "일본 교통 가이드 더 보기(영어)" },
           ]}
         />
