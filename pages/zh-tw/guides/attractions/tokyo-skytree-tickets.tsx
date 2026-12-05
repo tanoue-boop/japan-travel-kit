@@ -697,7 +697,9 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             平日 16:00 的時段可以在尖峰前看到天色變化——官方每日營業時間頁顯示 2026 年 11 月 29 日的日落是{" "}
             {HOURS_ON_CHECK.sunset}——週末則從 11:00 起就比較擁擠。想把晴空塔排進東京行程，可以看{" "}
             <Link href="/zh-tw/guides/attractions/things-to-do-tokyo">東京必做清單</Link>{" "}
-            裡還有哪些需要預約時段的景點。
+            裡還有哪些需要預約時段的景點；同一趟要去迪士尼的話，
+            <Link href="/zh-tw/guides/attractions/tokyo-disney-tickets">東京迪士尼門票</Link>
+            一樣是指定日期票，而且門口不賣票。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

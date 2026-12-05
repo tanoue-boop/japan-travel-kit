@@ -502,7 +502,9 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>景點介紹</span>
           <h2 className={styles.sectionTitle}>東京JOYPOLIS是什麼樣的地方？</h2>
           <p className={styles.bodyText}>
-            東京JOYPOLIS是 SEGA 的室內遊樂園，位於台場 1-6-1 DECKS Tokyo Beach 購物中心的 3 至 5 樓。它與迪士尼這類主題樂園的定位不同，也不以此為目標：21 項設施——室內雲霄飛車、Halfpipe 模擬器、多項步行式恐怖與解謎設施，以及幾項以授權作品為主題的體驗設施——全部與電玩遊戲區集中在同一棟室內場館。
+            東京JOYPOLIS是 SEGA 的室內遊樂園，位於台場 1-6-1 DECKS Tokyo Beach 購物中心的 3 至 5 樓。它與迪士尼這類主題樂園的定位不同，也不以此為目標：21 項設施——室內雲霄飛車、Halfpipe 模擬器、多項步行式恐怖與解謎設施，以及幾項以授權作品為主題的體驗設施——全部與電玩遊戲區集中在同一棟室內場館。要玩一整天的主題樂園，請看{" "}
+            <Link href="/zh-tw/guides/attractions/tokyo-disney-tickets">東京迪士尼門票</Link>
+            ——那邊是指定日期票、一日護照依日期定價，門口不賣票。
           </p>
           <p className={styles.bodyText}>
             因此，它適合的行程類型很明確：完全在室內、離車站步行 2 分鐘、不需提前預訂，而且 2 到 4 小時就能玩完，不必花上一整天。雨天的下午、與青少年同行，或安排在台場一日遊的後半段，這裡都是東京最容易排入行程的景點之一。真正需要決定的是四種門票中要買哪一種，以及同行的每個人是否都符合身高限制。

@@ -576,7 +576,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           <ul className={styles.bodyList}>
             <li><strong>高處的視野：</strong>日落時的<Link href="/zh-tw/guides/attractions/shibuya-sky-tickets" style={linkStyle}>澀谷SKY</Link>，或不必預訂的<Link href="/guides/attractions/tokyo-tower-tickets" style={linkStyle}>東京鐵塔（英文）</Link>。</li>
             <li><strong>數位藝術：</strong><Link href="/zh-tw/guides/attractions/teamlab-planets-tickets" style={linkStyle}>teamLab Planets</Link> 或 <Link href="/zh-tw/guides/attractions/teamlab-borderless-tickets" style={linkStyle}>teamLab 無界</Link>。</li>
-            <li><strong>一天樂園：</strong><Link href="/zh-tw/guides/attractions/tokyo-disney-tickets" style={linkStyle}>東京迪士尼</Link>、<Link href="/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三麗鷗彩虹樂園（英文）</Link>或室內的<Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>東京 Joypolis（英文）</Link>。</li>
+            <li><strong>一天樂園：</strong><Link href="/zh-tw/guides/attractions/tokyo-disney-tickets" style={linkStyle}>東京迪士尼門票</Link>（一日護照依日期定價）、<Link href="/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三麗鷗彩虹樂園（英文）</Link>或室內的<Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>東京 Joypolis（英文）</Link>。</li>
             <li><strong>夜晚：</strong>走回憶橫丁與黃金街的<Link href="/guides/attractions/tokyo-night-food-tour" style={linkStyle}>夜間美食導覽（英文）</Link>。</li>
             <li><strong>動手體驗：</strong>持有合格駕照文件的話，可以參加<Link href="/guides/attractions/tokyo-go-kart" style={linkStyle}>東京卡丁車（英文）</Link>。</li>
           </ul>
