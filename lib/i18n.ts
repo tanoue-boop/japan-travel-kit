@@ -1081,6 +1081,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม",
     thLabel: "Hokuriku Arch Pass",
   },
+  // Added 2026-12-05 (task jtk-20261205-TR02): Tsugaike Kogen (Hakuba) lift ticket 2026-27 (English
+  // page 275 GSC impressions and 18 clicks in 28 days, the most of the lift-ticket pages). Titles lead
+  // with 츠가이케 리프트권 (haveagood-holiday.com/ko "츠가이케 마운틴 리조트", matcha-jp.com/ko),
+  // 白馬栂池高原滑雪場 (matcha-jp.com/tw, gltjp.com/zh-hant, klook.com/zh-TW blog), 白马栂池高原滑雪场
+  // (gs.ctrip.com, gltjp.com/zh-hans) and the Latin "Tsugaike Kogen" (snowmonkeyresorts.com/th, Klook).
+  {
+    en: "/guides/attractions/tsugaike-kogen-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
+    zhTitle: "白馬栂池高原滑雪場纜車票 2026-27：一日票與早鳥票價格",
+    zhLabel: "栂池纜車票",
+    zhCn: "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
+    zhCnTitle: "白马栂池高原滑雪场缆车票 2026-27：一日票与早鸟票价格",
+    zhCnLabel: "栂池缆车票",
+    ko: "/ko/guides/attractions/tsugaike-kogen-lift-ticket",
+    koTitle: "츠가이케 리프트권 2026-27: 하쿠바 1일권 요금",
+    koLabel: "츠가이케 리프트권",
+    th: "/th/guides/attractions/tsugaike-kogen-lift-ticket",
+    thTitle: "บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27: ราคา",
+    thLabel: "บัตรลิฟต์สกี Tsugaike",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

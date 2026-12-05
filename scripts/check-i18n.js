@@ -452,6 +452,17 @@ const SEARCH_TERMS = {
     ko: "호쿠리쿠 아치 패스",
     th: "Hokuriku Arch Pass",
   },
+  // Added 2026-12-05 (TR02): Tsugaike Kogen lift ticket as Korean results (haveagood-holiday.com/ko
+  // "츠가이케 마운틴 리조트", matcha-jp.com/ko), Taiwan and Hong Kong results (matcha-jp.com/tw
+  // "白馬栂池高原滑雪場", gltjp.com/zh-hant, klook.com/zh-TW blog), Simplified results (gs.ctrip.com
+  // "栂池高原滑雪场", gltjp.com/zh-hans) and Thai results (snowmonkeyresorts.com/th, Klook keep the
+  // Latin "Tsugaike Kogen") write it.
+  "/guides/attractions/tsugaike-kogen-lift-ticket": {
+    "zh-tw": "栂池高原滑雪場",
+    "zh-cn": "栂池高原滑雪场",
+    ko: "츠가이케 리프트권",
+    th: "Tsugaike Kogen",
+  },
 };
 
 /** Klook's own locale path each edition must link. */
