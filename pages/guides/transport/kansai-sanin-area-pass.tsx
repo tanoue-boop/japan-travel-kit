@@ -57,7 +57,9 @@ export default function KansaiSaninAreaPassPage({ updated }: { updated: PageUpda
       verdict={
         <>
           <strong>In short:</strong> the pass for a week that adds Tottori or Matsue to Kyoto and Osaka. If
-          Hiroshima is in the same week, the Sanyo-San&apos;in Area Pass (¥23,000) covers both coasts; if the trip
+          Hiroshima or Hakata is in the same week, the{" "}
+          <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>{" "}
+          (¥23,000) covers both coasts; if the trip
           goes no further than Kinosaki Onsen or Okayama in five days, the Kansai WIDE Area Pass (¥12,000) is the
           smaller one.
         </>
@@ -198,7 +200,7 @@ export default function KansaiSaninAreaPassPage({ updated }: { updated: PageUpda
       ]}
       related={[
         { href: "/guides/transport/kansai-wide-area-pass", title: "JR Kansai WIDE Area Pass 2026: Price, Map & Is It Worth It?" },
-        { href: "/guides/transport/sanyo-sanin-area-pass", title: "Sanyo-San'in Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR West All Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/attractions/kinosaki-onsen-day-trip", title: "Kinosaki Onsen Day Trip" },
       ]}

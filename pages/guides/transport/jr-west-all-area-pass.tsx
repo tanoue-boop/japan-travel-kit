@@ -118,8 +118,9 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
             <>
               <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
                 The All Area Pass is the sum of the regional passes. If one of the rows below already contains your
-                whole route, that pass is cheaper. The ¥3,000 step up from the Sanyo-San&apos;in pass buys the
-                Hokuriku side; the ¥7,000 step up from the Kansai-Hokuriku pass buys everything west of Okayama.
+                whole route, that pass is cheaper. The ¥3,000 step up from the{" "}
+                <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>{" "}
+                (¥23,000, Hakata and the San&apos;in coast but no Kanazawa) buys the Hokuriku side; the ¥7,000 step up from the Kansai-Hokuriku pass buys everything west of Okayama.
                 Only Kansai and Hiroshima, no Hakata or Kanazawa? The five-day{" "}
                 <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>JR Kansai-Hiroshima Area Pass</Link>{" "}
                 is ¥17,000 — ¥9,000 less than this pass. Staying between Okayama, Kinosaki Onsen and Shirahama, the{" "}
@@ -216,7 +217,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
         },
       ]}
       related={[
-        { href: "/guides/transport/sanyo-sanin-area-pass", title: "Sanyo-San'in Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
         { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR Kansai-Hiroshima Area Pass" },
         { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: Is It Worth It?" },

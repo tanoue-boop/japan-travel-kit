@@ -4497,6 +4497,13 @@ export const jrSanyoSaninAreaPass: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/activity/2729-7-day-jr-sanyo-san-in-area-pass-jr-pass/"),
 };
 
+/** The San'in end of the same pass: a guided day from Matsue Station that can take in Izumo Taisha. */
+export const matsueIzumoTaishaPrivateDayTour: KlookTour = {
+  title: "Matsue & Izumo Taisha full-day private trip with a licensed guide",
+  desc: "A private day with a government-licensed guide, meeting at Matsue Station — Matsue Castle, Izumo Taisha and the Adachi Museum of Art are the listed highlights",
+  url: klookLink("https://www.klook.com/en-US/activity/147939-matsue-izumo-taisha-shrine-full-day-private-trip-with-government-lic/"),
+};
+
 /** The join-in guided day that covers both UNESCO sites, out of Hiroshima. */
 export const hiroshimaMiyajimaJoinDayTour: KlookTour = {
   title: "Hiroshima & Miyajima join-in day tour: Itsukushima Shrine, Peace Memorial Museum & the Atomic Bomb Dome",

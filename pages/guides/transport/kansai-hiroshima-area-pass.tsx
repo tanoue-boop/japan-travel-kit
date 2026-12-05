@@ -95,6 +95,12 @@ const passRows: ReactNode[][] = [
     "Osaka / Kyoto base with Hiroshima and Miyajima in the five days",
   ],
   [
+    <Link key="ssap" href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>,
+    "¥23,000 adult · ¥11,500 child · 7 consecutive days",
+    "Reserved Sanyo Shinkansen seats Shin-Osaka ⇔ Hakata, the YAKUMO to Matsue and Izumo, plus everything this pass covers",
+    "A week that goes past Hiroshima, to Hakata or the San'in coast",
+  ],
+  [
     "Kansai WIDE Area Pass",
     "¥12,000 adult · ¥6,000 child · 5 consecutive days",
     "Reserved Sanyo Shinkansen seats Shin-Osaka ⇔ Okayama only, plus Kinosaki, Amanohashidate, Shirahama, Takamatsu and Tottori",
@@ -473,6 +479,8 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
             Last checked: {CHECKED_ISO} — <Source href={PASS_URL}>JR West, Kansai-Hiroshima Area Pass</Source>,{" "}
             <Source href={WIDE_URL}>JR West, Kansai WIDE Area Pass</Source>,{" "}
             <Source href={AREA_URL}>JR West, Kansai Area Pass (WEST QR)</Source>,{" "}
+            <Source href="https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/sanyo_sanin/">JR West, Sanyo-San&apos;in Area Pass</Source>{" "}
+            (read 2026-12-05),{" "}
             <Source href={JRP_PRICE_URL}>JAPAN RAIL PASS prices</Source>,{" "}
             <Source href={JRP_ABOUT_URL}>JAPAN RAIL PASS conditions</Source>. JR West passes are for holders of a
             foreign passport entering Japan as a Temporary Visitor. Not covered by the Kansai-Hiroshima pass: the

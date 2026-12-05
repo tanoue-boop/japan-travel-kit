@@ -47,8 +47,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/sanyo-sanin-area-pass",
     badge: "Pass",
-    title: "Sanyo-San'in Area Pass 2026: Price, Coverage & How to Buy",
-    desc: "¥23,000 for 7 days: Sanyo Shinkansen Shin-Osaka to Hakata, the YAKUMO and KONOTORI, the HARUKA and the Miyajima ferry. The JR West pass for a week that goes past Hiroshima.",
+    title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It",
+    desc: "¥23,000 for 7 days: Sanyo Shinkansen Shin-Osaka to Hakata (Nozomi included), the YAKUMO to Matsue and Izumo, the HARUKA and the Miyajima ferry. Pays off on a loop to Hakata or the San'in coast.",
     group: "passes",
     city: "other",
   },

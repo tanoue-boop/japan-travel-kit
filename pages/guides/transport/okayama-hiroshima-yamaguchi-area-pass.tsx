@@ -203,7 +203,7 @@ export default function OkayamaHiroshimaYamaguchiAreaPassPage({ updated }: { upd
       related={[
         { href: "/guides/transport/hiroshima-yamaguchi-area-pass", title: "Hiroshima-Yamaguchi Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR Kansai-Hiroshima Area Pass" },
-        { href: "/guides/transport/sanyo-sanin-area-pass", title: "Sanyo-San'in Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
         { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip" },
       ]}
       banner={{
