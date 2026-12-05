@@ -17,14 +17,13 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
-import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassPriceSameDayCards,
   hakoneFreepassSameDayCards,
-  hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -45,12 +44,18 @@ import HotelStayBlock from "../../../../components/HotelStayBlock";
 // and the 1-day-or-2-day table mirror the English page with the same figures and sources.
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/hakone-free-pass";
-const TITLE = "箱根周游券 2026：新宿出发价格与是否划算";
-const H1 = "箱根周游券 2026：新宿出发价格、路线与是否划算";
+// R03 (2026-12-05, task-jtk-20261205-R03): same structure and figures as the English page —
+// price-first title, the no-1-day answer in the first paragraph, question H2s (1-day / from
+// Shinjuku / day trip / Romancecar), the Tozan Train 1-Day Pass row, and the second same-day block
+// (tour, ryokan, eSIM) under the price-table pass button. Prices re-read on odakyu.jp and
+// hakonenavi.jp on 2026-12-05.
+const TITLE = "箱根周游券价格 2026：新宿2日·3日券，划算吗？";
+const H1 = "箱根周游券价格 2026：新宿出发2日·3日券、有没有1日券、是否划算";
 const DESC =
-  "箱根周游券 2026：新宿出发2日券 ¥7,100，小田原 ¥6,000，8种交通工具不限次数乘坐。环线单程票合计 ¥8,322，当天往返也省 ¥1,222。";
+  "箱根周游券价格：新宿出发2日券 ¥7,100、3日券 ¥7,500，没有1日券。环线单程票合计 ¥8,322，当天往返用2日券也能省 ¥1,222。";
 
-const CHECKED_ISO = "2026-11-27";
+const CHECKED_ISO = "2026-12-05";
+const NONBIRI_URL = "https://www.hakonenavi.jp/international/en/discount_passes/nonbiri";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const BUY_CHECKED_ISO = "2026-11-27";
 const BUY_CHECKED = dateLabel(BUY_CHECKED_ISO, LOCALE);
@@ -177,6 +182,7 @@ const passChoiceRows: ReactNode[][] = [
   ["箱根周游券（2 日或 3 日）", "完整的箱根环线、在箱根住一晚，或两者都要", `新宿出发 ${PASS_2_DAY_SHINJUKU}／${PASS_3_DAY_SHINJUKU}，小田原出发 ${PASS_2_DAY_ODAWARA}／${PASS_3_DAY_ODAWARA}`],
   ["大涌谷 2 日券（Owakudani 2-Day Pass）", "只去大涌谷和坐空中缆车：登山电车、登山缆车和空中缆车全线，强罗公园免费入园——不含海贼观光船和巴士", "小田原出发成人 ¥5,000、儿童 ¥1,300"],
   ["观光船＆空中缆车周游券（1 日）", "自驾前往：只含空中缆车和芦之湖海贼观光船", "成人 ¥5,000、儿童 ¥1,400"],
+  ["箱根登山电车 1 日券", "只坐登山电车（小田原–强罗），仅限购票当天——不含登山缆车、空中缆车、海贼观光船和巴士", "票价请参阅箱根Navi 周游券页面"],
   ["单程票", "只去箱根汤本泡温泉、吃午饭", "每段单独付费"],
 ];
 
@@ -219,11 +225,15 @@ const formatRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "2026 年箱根周游券多少钱？",
-    a: `新宿出发 2 日券成人 ${PASS_2_DAY_SHINJUKU}、儿童（6–11 岁）¥1,600，3 日券为 ${PASS_3_DAY_SHINJUKU}／¥1,850。仅包含箱根地区交通的小田原出发周游券，2 日券 ${PASS_2_DAY_ODAWARA}／¥1,500，3 日券 ${PASS_3_DAY_ODAWARA}／¥1,750。以上票价自 2025 年 10 月 1 日起执行，并已于 ${CHECKED}通过 hakonenavi.jp 和 odakyu.jp 核实。`,
+    q: "箱根周游券有 1 日券吗？",
+    a: `没有。小田急只发售 2 日券和 3 日券，所以当天往返也买 2 日券。新宿出发 ${PASS_2_DAY_SHINJUKU}，比环线单程票合计 ${LOOP_REGULAR} 便宜 ${LOOP_SAVING}，小田急也表示当天往返同样划算。1 日有效的只有范围较小的观光船＆空中缆车周游券（¥5,000），以及只能坐登山电车的箱根登山电车 1 日券。${CHECKED}核实。`,
   },
   {
-    q: "箱根周游券划算吗？",
+    q: "从新宿出发，箱根周游券多少钱？",
+    a: `新宿出发 2 日券成人 ${PASS_2_DAY_SHINJUKU}、儿童（6–11 岁）¥1,600，3 日券为 ${PASS_3_DAY_SHINJUKU}／¥1,850。仅包含箱根地区交通的小田原出发周游券，2 日券 ${PASS_2_DAY_ODAWARA}／¥1,500，3 日券 ${PASS_3_DAY_ODAWARA}／¥1,750。以上票价自 2025 年 10 月 1 日起执行，旧文章中的 ¥6,100 是此前的价格。已于 ${CHECKED}通过 hakonenavi.jp 和 odakyu.jp 核实。`,
+  },
+  {
+    q: "当天往返箱根，买周游券划算吗？",
     a: `游览完整条箱根环线就划算，只玩一天也一样。按箱根Navi 的单程票价，从新宿出发的箱根环线——小田急线单程 ¥1,261（往返各一次）、登山电车 ¥460、登山缆车 ¥430、空中缆车 ${ROPEWAY}、芦之湖海贼观光船 ${CRUISE}、返程巴士 ¥1,210——合计 ${LOOP_REGULAR}，2 日券是 ${PASS_2_DAY_SHINJUKU}，省 ${LOOP_SAVING}；箱根Navi 的两天行程则省 ¥3,522。周游券在第 7 段（返程电车）回本。只去箱根汤本的话并不划算。${CHECKED}核实。`,
   },
   {
@@ -234,29 +244,16 @@ const faqItems: FaqItem[] = [
     q: "箱根周游券包含浪漫特快吗？",
     a: `不包含。新宿出发的周游券还包含一次小田急线往返，但特急浪漫特快需要另购特急券：新宿到箱根汤本单程成人 ${ROMANCECAR}、儿童 ¥600，从小田原出发则是 ¥200／¥100。直达约 80 分钟，通过 EMot 在线购买特急券便宜 ¥50。小田急官方提供的费用计算示例：周游券 ${PASS_2_DAY_SHINJUKU} + 浪漫特快往返 ¥2,400 = ¥9,500。${CHECKED}核实。`,
   },
-  {
-    q: "1 日还是 2 日：该买哪一种箱根周游券？",
-    a: `箱根周游券没有 1 日券，只有 2 日券和 3 日券。游览完整条箱根环线的话，只玩一天也买 2 日券（新宿出发 ${PASS_2_DAY_SHINJUKU}），因为比单独买票便宜 ${LOOP_SAVING}。只去大涌谷、不去芦之湖时，大涌谷 2 日券（小田原出发 ¥5,000）包含登山电车、登山缆车和空中缆车；自驾前往的话，1 日有效的观光船＆空中缆车周游券是 ¥5,000。${CHECKED}根据小田急箱根票价公告和箱根Navi 核实。`,
-  },
 ];
 
-const tripPrepItems = [
-  withKlookLocale(hakoneFreepassTripPrep[0], LOCALE, {
-    label: "箱根大涌谷、芦之湖与箱根神社巴士一日游",
-    ctaLabel: "查看箱根一日游 →",
-    why: "周游券没有 1 日券。如果只从东京出发玩一天，参加有导游随行的巴士一日游，即可游览大涌谷和芦之湖。",
-  }),
-  withKlookLocale(hakoneFreepassTripPrep[1], LOCALE, {
-    label: "箱根酒店一览",
-    ctaLabel: "查看箱根酒店 →",
-    why: "2 日券在第二天末班车结束前均可使用，在箱根住一晚，这样第二天也能充分利用周游券。",
-  }),
-  withKlookLocale(hakoneFreepassTripPrep[2], LOCALE, {
-    label: "Klook 日本 eSIM",
-    ctaLabel: "查看 Klook eSIM →",
-    why: "电子周游券以手机二维码的形式使用。查看空中缆车和海贼观光船运行情况最方便的方式，是在乘坐当天早上用手机查询。",
-  }),
-];
+/** R03: same-day cards under the price-table pass button — day tour, ryokan (6.5%), Klook eSIM (20%). */
+const priceSameDayCards = hakoneFreepassPriceSameDayCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, [
+    { label: "箱根大涌谷、芦之湖与箱根神社巴士一日游", ctaLabel: "查看箱根一日游 →", kind: "一日游", why: "周游券没有 1 日券。如果只从东京出发玩一天，参加有导游随行的巴士一日游，一次预订即可游览大涌谷和芦之湖。" },
+    { label: "箱根吟游", ctaLabel: "查看箱根吟游 →", kind: "温泉旅馆", why: "2 日券在第二天末班车结束前均可使用，在箱根住一晚，已付费的第二天也能充分利用。" },
+    { label: "Klook 日本 eSIM", ctaLabel: "查看 Klook eSIM →", kind: "eSIM", why: "电子周游券是手机上的二维码，空中缆车和海贼观光船的运行情况，乘坐当天早上用手机查最方便。" },
+  ][i])
+);
 
 /** jtk-20261203-04: same-day cards under the first Klook button — ryokan (6.5%), Romancecar seat (5%), Klook eSIM (20%). */
 const sameDayCards = hakoneFreepassSameDayCards.map((card, i) =>
@@ -380,7 +377,7 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>箱根周游券（Hakone Freepass）</strong>2 日券成人票价为<strong>新宿出发 {PASS_2_DAY_SHINJUKU}、小田原出发 {PASS_2_DAY_ODAWARA}</strong>（3 日券 {PASS_3_DAY_SHINJUKU}／{PASS_3_DAY_ODAWARA}），箱根地区 8 种交通工具不限次数乘坐。从新宿出发游览一圈箱根环线（小田急线、登山电车、登山缆车、空中缆车、芦之湖海贼观光船和巴士），<strong>单程票合计 {LOOP_REGULAR}</strong>，所以<strong>当天往返也比单独买票便宜 {LOOP_SAVING}</strong>。浪漫特快特急券（新宿出发单程 {ROMANCECAR}）另计；以上票价已于 {CHECKED}通过小田急和箱根Navi 官方网页核实。
+            <strong>箱根周游券价格</strong>（成人）为<strong>新宿出发 2 日券 {PASS_2_DAY_SHINJUKU}、3 日券 {PASS_3_DAY_SHINJUKU}</strong>，<strong>小田原出发 {PASS_2_DAY_ODAWARA}／{PASS_3_DAY_ODAWARA}</strong>，已于 {CHECKED}通过小田急官方网页核实。<strong>箱根周游券没有 1 日券</strong>，当天往返也买 2 日券：从新宿出发乘小田急线、登山电车、登山缆车、空中缆车、芦之湖海贼观光船和巴士游览一圈，<strong>单程票合计 {LOOP_REGULAR}</strong>，{PASS_2_DAY_SHINJUKU} 的周游券便宜 {LOOP_SAVING}。浪漫特快特急券（新宿出发单程 {ROMANCECAR}）另计；旧文章中的 ¥6,100 是 2025 年 10 月 1 日之前的价格。
           </p>
           <p className={styles.bodyText}>
             本页介绍的是周游券本身：箱根周游券的价格、可乘坐的范围和购票渠道。一天之内每一站怎么安排，请看
@@ -444,9 +441,9 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>价格</span>
-          <h2 className={styles.sectionTitle}>2026 年箱根周游券多少钱？</h2>
+          <h2 className={styles.sectionTitle}>从新宿出发，箱根周游券多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            新宿出发 2 日券成人 {PASS_2_DAY_SHINJUKU}，是大多数从东京出发的游客适用的票券。票价因出发车站而异，3 日券只比 2 日券贵 ¥400。
+            新宿出发 2 日券成人 {PASS_2_DAY_SHINJUKU}、3 日券 {PASS_3_DAY_SHINJUKU}，是大多数从东京出发的游客适用的票券。无论从哪个车站出发，3 日券都只比 2 日券贵 ¥400，在箱根住两晚的话请买 3 日券。
           </p>
           <Table
             head={["出发车站", "2 日券 成人", "2 日券 儿童", "3 日券 成人", "3 日券 儿童"]}
@@ -470,15 +467,14 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
               只有一天时间？比较由导游带领的箱根一日游 →
             </KlookLink>
           </div>
+          {/* R03: same-day cards directly under the price-table pass button — tour, ryokan (6.5%), eSIM (20%). */}
+          <KlookSameDayCards
+            heading="同一趟旅行一起预订：一日游、温泉旅馆、eSIM"
+            cards={priceSameDayCards}
+            locale={LOCALE}
+            adPlacement="same-day-cards-price"
+          />
         </section>
-
-        <KlookTripPrep
-          label="行程配套预订"
-          heading="买了箱根周游券，还要预订什么？"
-          headingLevel={3}
-          intro="周游券仅包含交通，不包含一日游服务及住宿。如果只有一天、又不想查时刻表，预订由导游带领的箱根一日游，即可安排相同的环游路线；如果有两天，在箱根预订住宿，这样第二天也能充分利用周游券。使用电子票所需的手机上网套餐，也可通过同一个 Klook 账号购买。"
-          items={tripPrepItems}
-        />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>购票渠道</span>
@@ -507,7 +503,7 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>划算吗？</span>
-          <h2 className={styles.sectionTitle}>箱根周游券划算吗？</h2>
+          <h2 className={styles.sectionTitle}>当天往返箱根，买周游券划算吗？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             游览完整条箱根环线就划算，只玩一天也一样：从新宿出发再回到新宿的 7 段单程票合计 {LOOP_REGULAR}，周游券是 {PASS_2_DAY_SHINJUKU}，省 {LOOP_SAVING}。累计金额在第 7 段、也就是返回新宿的电车时超过周游券票价。
           </p>
@@ -547,13 +543,13 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>选哪一种</span>
-          <h2 className={styles.sectionTitle}>1 日还是 2 日：该买哪一种箱根周游券？</h2>
+          <h2 className={styles.sectionTitle}>箱根周游券有 1 日券吗？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            游览完整条箱根环线的话，只玩一天也买 2 日券——箱根周游券没有 1 日券，而 2 日券仍比单独买票便宜 {LOOP_SAVING}。不去芦之湖或不坐空中缆车时，范围更小的周游券才划算。
+            没有。小田急只发售 2 日券和 3 日券的箱根周游券，只玩一天也买 2 日券，仍比环线单程票合计便宜 {LOOP_SAVING}。1 日有效的票券只能用于箱根的部分区间，只适合不去芦之湖或不坐空中缆车的行程。
           </p>
           <Table head={["周游券", "适合", "成人票价"]} rows={passChoiceRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            最后核实：{CHECKED_ISO}。来源：<a href={FARE_NOTICE_URL} target="_blank" rel="noopener noreferrer">小田急箱根票价公告（PDF）</a>、<a href={LOOP_URL} target="_blank" rel="noopener noreferrer">箱根Navi 优惠票券</a>、<a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp（箱根周游券）</a>。
+            最后核实：{CHECKED_ISO}。来源：<a href={FARE_NOTICE_URL} target="_blank" rel="noopener noreferrer">小田急箱根票价公告（PDF）</a>、<a href={LOOP_URL} target="_blank" rel="noopener noreferrer">箱根Navi 优惠票券</a>、<a href={NONBIRI_URL} target="_blank" rel="noopener noreferrer">箱根登山电车 1 日券</a>、<a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp（箱根周游券）</a>、<a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp（箱根周游券）</a>。
           </p>
         </section>
 

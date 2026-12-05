@@ -1622,7 +1622,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hakone Free Pass (2026): Prices, What It Covers &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

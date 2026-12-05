@@ -17,14 +17,13 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTourPicks from "../../../../components/KlookTourPicks";
-import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassPriceSameDayCards,
   hakoneFreepassSameDayCards,
-  hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -45,12 +44,18 @@ import HotelStayBlock from "../../../../components/HotelStayBlock";
 // and the 1-day-or-2-day table mirror the English page with the same figures and sources.
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/hakone-free-pass";
-const TITLE = "Hakone Free Pass 2026: ราคา คุ้มไหม";
-const H1 = "Hakone Free Pass 2026: ราคาจากชินจูกุ เส้นทาง และคุ้มไหม";
+// R03 (2026-12-05, task-jtk-20261205-R03): same structure and figures as the English page —
+// price-first title, the no-1-day answer in the first paragraph, question H2s (1-day / from
+// Shinjuku / day trip / Romancecar), the Tozan Train 1-Day Pass row, and the second same-day block
+// (tour, ryokan, eSIM) under the price-table pass button. Prices re-read on odakyu.jp and
+// hakonenavi.jp on 2026-12-05.
+const TITLE = "Hakone Free Pass ราคา 2026: คุ้มไหม";
+const H1 = "Hakone Free Pass ราคา 2026: จากชินจูกุแบบ 2 วันและ 3 วัน มีแบบ 1 วันไหม และคุ้มไหม";
 const DESC =
-  "Hakone Free Pass: ชินจูกุ 2 วัน ¥7,100 โอดาวาระ ¥6,000 ตั๋วเดี่ยวรวม ¥8,322 ถูกกว่า ¥1,222";
+  "Hakone Free Pass ชินจูกุ 2 วัน ¥7,100/3 วัน ¥7,500 ไม่มี 1 วัน วงรอบ ¥8,322 ถูกกว่า ¥1,222";
 
-const CHECKED_ISO = "2026-11-27";
+const CHECKED_ISO = "2026-12-05";
+const NONBIRI_URL = "https://www.hakonenavi.jp/international/en/discount_passes/nonbiri";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const BUY_CHECKED_ISO = "2026-11-27";
 const BUY_CHECKED = dateLabel(BUY_CHECKED_ISO, LOCALE);
@@ -177,6 +182,7 @@ const passChoiceRows: ReactNode[][] = [
   ["Hakone Freepass (2 หรือ 3 วัน)", "เที่ยวครบวงรอบ ค้างคืนในฮาโกเน่ หรือทั้งสองอย่าง", `จากชินจูกุ ${PASS_2_DAY_SHINJUKU} / ${PASS_3_DAY_SHINJUKU} จากโอดาวาระ ${PASS_2_DAY_ODAWARA} / ${PASS_3_DAY_ODAWARA}`],
   ["Owakudani 2-Day Pass", "เฉพาะโอวาคุดานิและกระเช้าลอยฟ้า: รถไฟโทซัน รถรางไต่เขา กระเช้าลอยฟ้าตลอดสาย เข้าสวนโกระฟรี — ไม่รวมเรือและรถบัส", "จากโอดาวาระ ผู้ใหญ่ ¥5,000 เด็ก ¥1,300"],
   ["Sightseeing Cruise & Ropeway Pass (1 วัน)", "มาด้วยรถยนต์: เฉพาะกระเช้าลอยฟ้าและเรือทะเลสาบอาชิ", "ผู้ใหญ่ ¥5,000 เด็ก ¥1,400"],
+  ["Hakone Tozan Train 1-Day Pass", "เฉพาะรถไฟฮาโกเน่โทซัน (โอดาวาระ–โกระ) ใช้ได้เฉพาะวันที่ซื้อ — ไม่รวมรถรางไต่เขา กระเช้าลอยฟ้า เรือ และรถบัส", "ดูราคาในหน้าพาสของ Hakone Navi"],
   ["ตั๋วเดี่ยว", "ไปเฉพาะฮาโกเน่ยุโมโตะเพื่อแช่ออนเซ็นและรับประทานอาหารกลางวัน", "จ่ายเป็นเที่ยว ๆ"],
 ];
 
@@ -219,11 +225,15 @@ const formatRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "Hakone Free Pass ปี 2026 ราคาเท่าไร?",
-    a: `แบบ 2 วันจากชินจูกุ ผู้ใหญ่ ${PASS_2_DAY_SHINJUKU} เด็ก (6–11 ปี) ¥1,600 และแบบ 3 วัน ${PASS_3_DAY_SHINJUKU} / ¥1,850 ส่วนพาสแบบเริ่มต้นจากโอดาวาระที่ใช้ได้เฉพาะในพื้นที่ฮาโกเน่ แบบ 2 วัน ${PASS_2_DAY_ODAWARA} / ¥1,500 และแบบ 3 วัน ${PASS_3_DAY_ODAWARA} / ¥1,750 ราคานี้ใช้ตั้งแต่ 1 ตุลาคม 2025 ตรวจสอบจาก hakonenavi.jp และ odakyu.jp เมื่อ ${CHECKED}`,
+    q: "Hakone Free Pass มีแบบ 1 วันไหม?",
+    a: `ไม่มี โอดะคิวขาย Hakone Freepass เฉพาะแบบ 2 วันและ 3 วัน ถ้าไปกลับวันเดียวก็ซื้อแบบ 2 วัน ราคา ${PASS_2_DAY_SHINJUKU} จากชินจูกุ ซึ่งยังถูกกว่าค่าตั๋วเดี่ยววงรอบรวม ${LOOP_REGULAR} อยู่ ${LOOP_SAVING} และโอดะคิวเองก็ระบุว่าคุ้มแม้ไปกลับวันเดียว พาสแบบ 1 วันที่มีอยู่คือ Sightseeing Cruise & Ropeway Pass (¥5,000) ที่ครอบคลุมน้อยกว่า และ Hakone Tozan Train 1-Day Pass ที่ใช้ได้เฉพาะรถไฟโทซัน ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "Hakone Free Pass คุ้มไหม?",
+    q: "Hakone Free Pass จากชินจูกุราคาเท่าไร?",
+    a: `แบบ 2 วันจากชินจูกุ ผู้ใหญ่ ${PASS_2_DAY_SHINJUKU} เด็ก (6–11 ปี) ¥1,600 และแบบ 3 วัน ${PASS_3_DAY_SHINJUKU} / ¥1,850 ส่วนพาสแบบเริ่มต้นจากโอดาวาระที่ใช้ได้เฉพาะในพื้นที่ฮาโกเน่ แบบ 2 วัน ${PASS_2_DAY_ODAWARA} / ¥1,500 และแบบ 3 วัน ${PASS_3_DAY_ODAWARA} / ¥1,750 ราคานี้ใช้ตั้งแต่ 1 ตุลาคม 2025 ส่วน ¥6,100 ที่ยังเห็นในบทความเก่าคือราคาก่อนหน้านั้น ตรวจสอบจาก hakonenavi.jp และ odakyu.jp เมื่อ ${CHECKED}`,
+  },
+  {
+    q: "Hakone Free Pass คุ้มไหมถ้าไปกลับวันเดียว?",
     a: `คุ้มหากเดินทางครบวงรอบ แม้ไปวันเดียว ตามค่าตั๋วเดี่ยวของ Hakone Navi วงรอบจากชินจูกุ ได้แก่ รถไฟสายโอดะคิวเที่ยวละ ¥1,261 (ไปและกลับ) รถไฟโทซัน ¥460 รถรางไต่เขา ¥430 กระเช้าลอยฟ้า ${ROPEWAY} เรือทะเลสาบอาชิ ${CRUISE} และรถบัสขากลับ ¥1,210 รวมเป็น ${LOOP_REGULAR} เทียบกับพาส 2 วัน ${PASS_2_DAY_SHINJUKU} จึงประหยัด ${LOOP_SAVING} และประหยัด ¥3,522 ตามแผน 2 วันของ Hakone Navi พาสคุ้มทุนในช่วงที่ 7 คือรถไฟขากลับ ถ้าไปแค่ฮาโกเน่ยุโมโตะจะไม่คุ้ม ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
@@ -234,29 +244,16 @@ const faqItems: FaqItem[] = [
     q: "Hakone Free Pass รวม Romancecar ไหม?",
     a: `ไม่รวม พาสแบบเริ่มต้นจากชินจูกุรวมค่าโดยสารรถไฟสายโอดะคิวไปกลับ 1 ครั้ง แต่รถไฟด่วนพิเศษ Romancecar ต้องซื้อตั๋วที่นั่งรถไฟด่วนพิเศษแยกต่างหาก ผู้ใหญ่ ${ROMANCECAR} เด็ก ¥600 ต่อเที่ยวระหว่างชินจูกุกับฮาโกเน่ยุโมโตะ หรือ ¥200 / ¥100 จากโอดาวาระ ใช้เวลาประมาณ 80 นาทีแบบไม่ต้องเปลี่ยนขบวน และจองที่นั่งผ่าน EMot Online Tickets ถูกกว่า ¥50 ตัวอย่างของโอดะคิวเอง: พาส ${PASS_2_DAY_SHINJUKU} + Romancecar ไปกลับ ¥2,400 = ¥9,500 ตรวจสอบเมื่อ ${CHECKED}`,
   },
-  {
-    q: "1 วันหรือ 2 วัน: ควรซื้อพาสฮาโกเน่แบบไหน?",
-    a: `Hakone Freepass ไม่มีแบบ 1 วัน มีเฉพาะแบบ 2 วันและ 3 วัน ถ้าเดินทางครบวงรอบให้ซื้อแบบ 2 วัน (${PASS_2_DAY_SHINJUKU} จากชินจูกุ) แม้ไปวันเดียว เพราะถูกกว่าตั๋วเดี่ยว ${LOOP_SAVING} ถ้าไปเฉพาะโอวาคุดานิโดยไม่ไปทะเลสาบ Owakudani 2-Day Pass (¥5,000 จากโอดาวาระ) รวมรถไฟโทซัน รถรางไต่เขา และกระเช้าลอยฟ้า ถ้ามาด้วยรถยนต์ Sightseeing Cruise & Ropeway Pass แบบ 1 วันราคา ¥5,000 ตรวจสอบจากประกาศค่าโดยสาร Odakyu Hakone และ Hakone Navi เมื่อ ${CHECKED}`,
-  },
 ];
 
-const tripPrepItems = [
-  withKlookLocale(hakoneFreepassTripPrep[0], LOCALE, {
-    label: "ทัวร์รถบัสโอวาคุดานิ ทะเลสาบอาชิ และศาลเจ้าฮาโกเน่",
-    ctaLabel: "ดูทัวร์ฮาโกเน่ 1 วัน →",
-    why: "พาสนี้ไม่มีแบบ 1 วัน หากเที่ยวแบบไปกลับจากโตเกียวเพียงวันเดียว รถบัสพร้อมไกด์พาไปโอวาคุดานิและทะเลสาบอาชิได้ด้วยการจองครั้งเดียว",
-  }),
-  withKlookLocale(hakoneFreepassTripPrep[1], LOCALE, {
-    label: "โรงแรมทั้งหมดในฮาโกเน่",
-    ctaLabel: "ดูโรงแรมในฮาโกเน่ →",
-    why: "พาส 2 วันใช้ได้จนถึงเที่ยวเดินรถสุดท้ายของวันที่สอง การพักค้างคืนในฮาโกเน่ช่วยให้ใช้พาสได้ครบทั้งสองวันที่จ่ายไปแล้ว",
-  }),
-  withKlookLocale(hakoneFreepassTripPrep[2], LOCALE, {
-    label: "eSIM ญี่ปุ่นของ Klook",
-    ctaLabel: "ดู eSIM บน Klook →",
-    why: "Freepass แบบดิจิทัลใช้งานผ่าน QR Code บนสมาร์ตโฟน และสถานะการให้บริการของกระเช้าลอยฟ้าและเรือตรวจสอบได้สะดวกที่สุดในเช้าวันที่จะเดินทาง",
-  }),
-];
+/** R03: same-day cards under the price-table pass button — day tour, ryokan (6.5%), Klook eSIM (20%). */
+const priceSameDayCards = hakoneFreepassPriceSameDayCards.map((card, i) =>
+  withKlookLocale(card, LOCALE, [
+    { label: "ทัวร์รถบัสโอวาคุดานิ ทะเลสาบอาชิ และศาลเจ้าฮาโกเน่", ctaLabel: "ดูทัวร์ฮาโกเน่ 1 วัน →", kind: "ทัวร์ 1 วัน", why: "ฟรีพาสไม่มีแบบ 1 วัน ถ้าไปกลับจากโตเกียวในวันเดียว ทัวร์รถบัสพร้อมไกด์พาไปโอวาคุดานิและทะเลสาบอาชิได้ด้วยการจองครั้งเดียว" },
+    { label: "เรียวกัง Hakone Ginyu", ctaLabel: "ดู Hakone Ginyu →", kind: "เรียวกัง", why: "พาส 2 วันใช้ได้จนถึงเที่ยวสุดท้ายของวันที่สอง การค้างคืนในฮาโกเน่ช่วยให้ได้ใช้วันที่สองที่จ่ายไปแล้ว" },
+    { label: "Klook eSIM ญี่ปุ่น", ctaLabel: "ดู eSIM บน Klook →", kind: "eSIM", why: "ฟรีพาสแบบดิจิทัลเป็น QR Code บนมือถือ และสถานะกระเช้ากับเรือดูได้ง่ายที่สุดจากมือถือในเช้าวันที่ขึ้น" },
+  ][i])
+);
 
 /** jtk-20261203-04: same-day cards under the first Klook button — ryokan (6.5%), Romancecar seat (5%), Klook eSIM (20%). */
 const sameDayCards = hakoneFreepassSameDayCards.map((card, i) =>
@@ -380,7 +377,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Hakone Freepass</strong> แบบ 2 วัน ผู้ใหญ่ราคา <strong>{PASS_2_DAY_SHINJUKU} จากชินจูกุ และ {PASS_2_DAY_ODAWARA} จากโอดาวาระ</strong> (แบบ 3 วัน {PASS_3_DAY_SHINJUKU} / {PASS_3_DAY_ODAWARA}) นั่งระบบขนส่ง 8 ประเภทในฮาโกเน่ได้ไม่จำกัดเที่ยว ถ้าเดินทางครบวงรอบหนึ่งรอบจากชินจูกุ (รถไฟสายโอดะคิว รถไฟโทซัน รถรางไต่เขา กระเช้าลอยฟ้า เรือทะเลสาบอาชิ และรถบัส) <strong>ค่าตั๋วเดี่ยวรวมเป็น {LOOP_REGULAR}</strong> พาสจึง<strong>ถูกกว่า {LOOP_SAVING} แม้ไปกลับวันเดียว</strong> ค่าที่นั่ง Romancecar (เที่ยวละ {ROMANCECAR} จากชินจูกุ) ต้องจ่ายเพิ่ม ราคาทั้งหมดตรวจสอบจากหน้าทางการของโอดะคิวและ Hakone Navi เมื่อ {CHECKED}
+            <strong>ราคา Hakone Free Pass</strong> สำหรับผู้ใหญ่คือ <strong>จากชินจูกุ แบบ 2 วัน {PASS_2_DAY_SHINJUKU} และแบบ 3 วัน {PASS_3_DAY_SHINJUKU}</strong> ส่วน<strong>จากโอดาวาระ {PASS_2_DAY_ODAWARA} / {PASS_3_DAY_ODAWARA}</strong> ตรวจสอบจากหน้าทางการของโอดะคิวเมื่อ {CHECKED} <strong>Hakone Free Pass ไม่มีแบบ 1 วัน</strong> ถ้าไปกลับวันเดียวจึงต้องซื้อแบบ 2 วัน ซึ่งยังถูกกว่า<strong>ค่าตั๋วเดี่ยวรวม {LOOP_REGULAR}</strong> ของวงรอบจากชินจูกุ (รถไฟสายโอดะคิว รถไฟโทซัน รถรางไต่เขา กระเช้าลอยฟ้า เรือทะเลสาบอาชิ และรถบัส) อยู่ {LOOP_SAVING} ค่าที่นั่ง Romancecar (เที่ยวละ {ROMANCECAR} จากชินจูกุ) ต้องจ่ายเพิ่ม และ ¥6,100 ที่ยังเห็นในบทความเก่าคือราคาก่อน 1 ตุลาคม 2025
           </p>
           <p className={styles.bodyText}>
             หน้านี้อธิบายรายละเอียดของ Hakone Free Pass ทั้งราคา ระบบขนส่งที่ใช้ได้ และช่องทางการซื้อ ส่วนแผนเที่ยวแต่ละจุดภายในหนึ่งวันอยู่ใน <Link href="/guides/attractions/hakone-day-trip-from-tokyo" style={linkStyle}>คู่มือเที่ยวฮาโกเน่ 1 วันจากโตเกียว (ภาษาอังกฤษ)</Link> และการใช้พาสทั้งสองวันโดยพักค้างคืนหนึ่งคืนอยู่ใน <Link href="/guides/attractions/hakone-2-day-itinerary" style={linkStyle}>แผนเที่ยวฮาโกเน่ 2 วัน (ภาษาอังกฤษ)</Link>
@@ -436,9 +433,9 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>Hakone Free Pass ปี 2026 ราคาเท่าไร?</h2>
+          <h2 className={styles.sectionTitle}>Hakone Free Pass จากชินจูกุราคาเท่าไร?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            พาส 2 วันจากชินจูกุสำหรับผู้ใหญ่ราคา {PASS_2_DAY_SHINJUKU} เป็นแบบที่นักท่องเที่ยวส่วนใหญ่ที่เดินทางจากโตเกียวต้องใช้ ราคาขึ้นอยู่กับสถานีต้นทางที่เลือก และพาสแบบ 3 วันแพงขึ้นเพียง ¥400
+            จากชินจูกุ ผู้ใหญ่แบบ 2 วัน {PASS_2_DAY_SHINJUKU} และแบบ 3 วัน {PASS_3_DAY_SHINJUKU} เป็นพาสที่นักท่องเที่ยวส่วนใหญ่ที่เดินทางจากโตเกียวต้องใช้ ไม่ว่าเริ่มจากสถานีไหน แบบ 3 วันก็แพงกว่าแบบ 2 วันเพียง ¥400 ถ้าค้างในฮาโกเน่ 2 คืนให้ซื้อแบบ 3 วัน
           </p>
           <Table
             head={["สถานีต้นทาง", "ผู้ใหญ่ (2 วัน)", "เด็ก (2 วัน)", "ผู้ใหญ่ (3 วัน)", "เด็ก (3 วัน)"]}
@@ -458,15 +455,14 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
               มีเวลาเที่ยวเพียงวันเดียว? เทียบกับทัวร์ฮาโกเน่ 1 วันพร้อมไกด์ →
             </KlookLink>
           </div>
+          {/* R03: same-day cards directly under the price-table pass button — tour, ryokan (6.5%), eSIM (20%). */}
+          <KlookSameDayCards
+            heading="จองพร้อมกันสำหรับทริปเดียวกัน: ทัวร์ 1 วัน เรียวกัง และ eSIM"
+            cards={priceSameDayCards}
+            locale={LOCALE}
+            adPlacement="same-day-cards-price"
+          />
         </section>
-
-        <KlookTripPrep
-          label="สิ่งที่ควรจองเพิ่มสำหรับทริปนี้"
-          heading="ซื้อ Hakone Freepass แล้วควรจองอะไรเพิ่ม?"
-          headingLevel={3}
-          intro="พาสใช้ได้เฉพาะค่าเดินทาง ไม่รวมกิจกรรมท่องเที่ยวหรือค่าที่พัก ถ้ามีเพียงวันเดียวและไม่อยากดูตารางเดินรถ ทัวร์ฮาโกเน่ 1 วันพร้อมไกด์จะพาเที่ยวตามเส้นทางวงรอบเดียวกัน โดยจองเพียงครั้งเดียว ถ้ามีสองวัน การพักค้างคืนในฮาโกเน่ช่วยให้ใช้พาสได้ครบทั้งสองวันที่จ่ายไปแล้ว และซื้อแพ็กเกจอินเทอร์เน็ตมือถือสำหรับใช้ตั๋วดิจิทัลได้ในบัญชี Klook เดียวกัน"
-          items={tripPrepItems}
-        />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ช่องทางการซื้อ</span>
@@ -495,7 +491,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>คุ้มไหม</span>
-          <h2 className={styles.sectionTitle}>Hakone Freepass คุ้มไหม?</h2>
+          <h2 className={styles.sectionTitle}>Hakone Freepass คุ้มไหมถ้าไปกลับวันเดียว?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             คุ้มหากเดินทางครบวงรอบ แม้ไปวันเดียว ค่าตั๋วเดี่ยว 7 ช่วงจากชินจูกุแล้วกลับชินจูกุรวมเป็น {LOOP_REGULAR} เทียบกับพาส {PASS_2_DAY_SHINJUKU} จึงประหยัด {LOOP_SAVING} ยอดสะสมแซงราคาพาสในช่วงที่ 7 คือรถไฟขากลับชินจูกุ
           </p>
@@ -531,13 +527,13 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เลือกพาส</span>
-          <h2 className={styles.sectionTitle}>1 วันหรือ 2 วัน: ควรซื้อพาสฮาโกเน่แบบไหน?</h2>
+          <h2 className={styles.sectionTitle}>Hakone Freepass มีแบบ 1 วันไหม?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ถ้าเดินทางครบวงรอบ ให้ซื้อ Hakone Freepass แบบ 2 วันแม้ไปวันเดียว เพราะไม่มี Freepass แบบ 1 วัน และแบบ 2 วันยังถูกกว่าตั๋วเดี่ยว {LOOP_SAVING} พาสที่ครอบคลุมน้อยกว่าจะคุ้มก็ต่อเมื่อไม่ไปทะเลสาบหรือไม่ขึ้นกระเช้าลอยฟ้า
+            ไม่มี โอดะคิวขาย Hakone Freepass เฉพาะแบบ 2 วันและ 3 วัน ถ้าไปวันเดียวก็ซื้อแบบ 2 วัน และยังถูกกว่าค่าตั๋วเดี่ยววงรอบรวม {LOOP_SAVING} พาสแบบ 1 วันใช้ได้เพียงบางส่วนของฮาโกเน่ จึงเหมาะเฉพาะเมื่อไม่ไปทะเลสาบอาชิหรือไม่ขึ้นกระเช้าลอยฟ้า
           </p>
           <Table head={["พาส", "เหมาะกับ", "ราคาผู้ใหญ่"]} rows={passChoiceRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} — <a href={FARE_NOTICE_URL} target="_blank" rel="noopener noreferrer">ประกาศค่าโดยสาร Odakyu Hakone (PDF)</a>, <a href={LOOP_URL} target="_blank" rel="noopener noreferrer">พาสส่วนลดของ Hakone Navi</a>, <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp (Hakone Freepass)</a>
+            ตรวจสอบล่าสุด: {CHECKED_ISO} — <a href={FARE_NOTICE_URL} target="_blank" rel="noopener noreferrer">ประกาศค่าโดยสาร Odakyu Hakone (PDF)</a>, <a href={LOOP_URL} target="_blank" rel="noopener noreferrer">พาสส่วนลดของ Hakone Navi</a>, <a href={NONBIRI_URL} target="_blank" rel="noopener noreferrer">Hakone Tozan Train 1-Day Pass</a>, <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp (Hakone Freepass)</a>, <a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp (Hakone Freepass)</a>
           </p>
         </section>
 

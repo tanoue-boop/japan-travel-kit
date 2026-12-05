@@ -824,7 +824,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakone-2-day-itinerary",
     badge: "Itinerary",
-    title: "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Freepass",
+    title: "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Museums",
     desc: "A Hakone overnight trip from Tokyo: Day 1 the loop to Owakudani and Lake Ashi, Day 2 the Open-Air and Pola museums, with Odakyu's ride times, the ¥7,100 Freepass against ¥8,322 in single fares, and the 2026–27 ropeway closures.",
     group: "cities",
     // Filed under the Tokyo hub as the task asks: the trip starts and ends at Shinjuku.
@@ -1125,7 +1125,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakone-free-pass",
     badge: "Pass",
-    title: "Hakone Freepass 2026: Price from Shinjuku & Is It Worth It?",
+    title: "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?",
     desc: "Odakyu's official prices — ¥7,100 for 2 days from Shinjuku, ¥6,000 from Odawara — the ¥8,322 loop it pays for in one day, the digital pass, the ¥1,200 Romancecar seat it does not cover, and where to buy it.",
     group: "passes",
     // Hakone is Kanagawa, and the Odawara version of the pass starts outside Tokyo entirely —

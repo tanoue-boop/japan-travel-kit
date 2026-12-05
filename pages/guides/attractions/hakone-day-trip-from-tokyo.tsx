@@ -304,7 +304,7 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
               Hakone-Yumoto takes about 80 minutes (Odakyu), and the Hakone loop — Tozan Train, cable car, ropeway
               over Owakudani, Lake Ashi cruise and the bus back — is about 2½ hours of riding, or 5–7 hours with
               stops. For transport, the{" "}
-              <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link> is {P.adult} for 2 days
+              <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> is {P.adult} for 2 days
               from Shinjuku; there is no 1-day
               version (Odakyu, checked {CHECKED}). If you would rather not change five times, take a Hakone day
               tour from Tokyo instead.
@@ -353,7 +353,7 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             The one thing that argues for staying is the pass. The Hakone Freepass has no 1-day version, so a day
             trip uses half of a {P.adult} 2-day ticket. Its prices, coverage and whether it pays for itself are
-            all on our <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass guide</Link>. If you
+            all on our <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> guide. If you
             can spare the night, the second day is already paid for — and if you are going to stay, the{" "}
             <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen guide</Link>{" "}
             compares 10 inns by area, six of them with an open-air bath in every room. The same loop spread over two days, with the museums on the
@@ -451,7 +451,7 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
             museum, before food. The Freepass already covers the ropeway (¥2,000 one way on its own) and the Lake
             Ashi cruise (¥1,700 one way on its own); the fare of every ride on the loop, and the ride on which
             the pass pays for itself, are in the{" "}
-            <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass break-even table</Link>.
+            <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> and break-even table.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -684,7 +684,7 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hakone Free Pass (2026): Prices, What It Covers &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

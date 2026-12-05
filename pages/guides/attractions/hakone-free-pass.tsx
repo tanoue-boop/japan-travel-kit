@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import KlookTourPicks from "../../../components/KlookTourPicks";
-import KlookTripPrep from "../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -12,8 +11,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import {
   hakoneCruiseCableCarTour,
   hakoneFreepass,
+  hakoneFreepassPriceSameDayCards,
   hakoneFreepassSameDayCards,
-  hakoneFreepassTripPrep,
   hakoneLoopBusTour,
 } from "../../../lib/klook-links";
 import { checkedLabel } from "../../../lib/attraction-prices";
@@ -74,7 +73,18 @@ const HAKONE_TOUR_URL = hakoneLoopBusTour.url;
 //     from Odawara ¥5,000 / ¥1,300, ropeway validity extended to Togendai; Sightseeing Cruise &
 //     Ropeway Pass ¥5,000 / ¥1,400 for 1 day). Hakone Navi article 4252's pass table still shows
 //     the old ¥3,700 for the Owakudani pass, so the fare notice is used.
-const CHECKED_ISO = "2026-11-27";
+//
+// Re-read on 5 December 2026 (task-jtk-20261205-R03), all by direct node fetch:
+//   - odakyu.jp/english/passes/hakone/: 2-day / 3-day ¥7,100 / ¥7,500 from Shinjuku, ¥6,000 / ¥6,400
+//     from Odawara (child ¥1,600 / ¥1,850, ¥1,500 / ¥1,750), Romancecar +¥1,200 / +¥600 (Odawara
+//     +¥200 / +¥100), the ¥9,500 and ¥8,110 worked examples, "starting from a 2-day pass, but it's
+//     worth it even for a day trip"
+//   - hakonenavi.jp free_pass: the same table, plus the pre-October-2025 prices (Shinjuku ¥6,100 2-day)
+//   - hakonenavi.jp feature/22866: every loop fare unchanged (still "as of 30 Sep 2025")
+//   - hakonenavi.jp discount_passes/owakudani (Odawara ¥5,000 / ¥1,300) and /nonbiri (Hakone Tozan
+//     Train 1-Day Pass: Tozan Train Odawara–Gora only, same day only, not the cable car; its fee is
+//     not in the page text, so no price is given for it)
+const CHECKED_ISO = "2026-12-05";
 const CHECKED = checkedLabel(CHECKED_ISO);
 const BUY_CHECKED_ISO = "2026-11-27";
 const BREAKDOWN_URL = "https://www.hakonenavi.jp/feature/22866";
@@ -88,7 +98,8 @@ const LOOP_REGULAR = "¥8,322";
 const LOOP_SAVING = "¥1,222";
 const NAVI_URL = "https://www.hakonenavi.jp/international/en/discount_passes/free_pass";
 const ODAKYU_URL = "https://www.odakyu.jp/english/passes/hakone/";
-const FARE_NOTICE_URL = "https://www.hakonenavi.jp/international/en/wp-content/uploads/sites/2/2025/09/re_price202510.pdf";
+const NONBIRI_URL = "https://www.hakonenavi.jp/international/en/discount_passes/nonbiri";
+const FARE_NOTICE_URL ="https://www.hakonenavi.jp/international/en/wp-content/uploads/sites/2/2025/09/re_price202510.pdf";
 
 const PASS_2_DAY_SHINJUKU = "¥7,100";
 const PASS_3_DAY_SHINJUKU = "¥7,500";
@@ -202,6 +213,7 @@ const passChoiceRows: ReactNode[][] = [
   ["Hakone Freepass (2 or 3 days)", "The full loop, a night in Hakone, or both", `${PASS_2_DAY_SHINJUKU} / ${PASS_3_DAY_SHINJUKU} from Shinjuku, ${PASS_2_DAY_ODAWARA} / ${PASS_3_DAY_ODAWARA} from Odawara`],
   ["Owakudani 2-Day Pass", "Owakudani and the ropeway only: Tozan Train, cable car and the whole ropeway to Togendai, Gora Park free — no cruise, no bus", "¥5,000 adult, ¥1,300 child from Odawara"],
   ["Sightseeing Cruise & Ropeway Pass (1 day)", "Arriving by car: the ropeway and the Lake Ashi cruise only", "¥5,000 adult, ¥1,400 child"],
+  ["Hakone Tozan Train 1-Day Pass", "The mountain railway only, Odawara to Gora, on the day you buy it — no cable car, ropeway, cruise or bus", "Fee on Hakone Navi's pass page"],
   ["Single tickets", "Hakone-Yumoto only, for an onsen and lunch", "Pay per ride"],
 ];
 
@@ -244,11 +256,15 @@ const formatRows = [
 
 const faqItems = [
   {
-    q: "How much is the Hakone Freepass in 2026?",
-    a: `${PASS_2_DAY_SHINJUKU} for an adult and ¥1,600 for a child (6–11) for 2 days from Shinjuku, and ${PASS_3_DAY_SHINJUKU} / ¥1,850 for 3 days. The Hakone-area-only version from Odawara is ${PASS_2_DAY_ODAWARA} / ¥1,500 for 2 days and ${PASS_3_DAY_ODAWARA} / ¥1,750 for 3. These prices have applied since 1 October 2025. Checked on hakonenavi.jp and odakyu.jp on ${CHECKED}.`,
+    q: "Is there a 1-day Hakone Freepass?",
+    a: `No. Odakyu sells the Hakone Freepass for 2 or 3 days only, so a day-tripper buys the 2-day pass: ${PASS_2_DAY_SHINJUKU} from Shinjuku, which is still ${LOOP_SAVING} under the ${LOOP_REGULAR} single fares of one full loop. Odakyu itself says the pass is "worth it even for a day trip". The only 1-day options are narrower: the Sightseeing Cruise & Ropeway Pass (¥5,000) and the Hakone Tozan Train 1-Day Pass, which covers the mountain railway only. Checked ${CHECKED}.`,
   },
   {
-    q: "Is the Hakone Freepass worth it?",
+    q: "How much is the Hakone Freepass from Shinjuku?",
+    a: `${PASS_2_DAY_SHINJUKU} for an adult and ¥1,600 for a child (6–11) for 2 days from Shinjuku, and ${PASS_3_DAY_SHINJUKU} / ¥1,850 for 3 days. The Hakone-area-only version from Odawara is ${PASS_2_DAY_ODAWARA} / ¥1,500 for 2 days and ${PASS_3_DAY_ODAWARA} / ¥1,750 for 3. These prices have applied since 1 October 2025; the ¥6,100 still quoted on older pages is the price before that. Checked on hakonenavi.jp and odakyu.jp on ${CHECKED}.`,
+  },
+  {
+    q: "Is the Hakone Freepass worth it for a day trip?",
     a: `Yes, if you ride the whole loop, even in one day. Hakone Navi's single fares for the loop from Shinjuku — Odakyu Line ¥1,261 each way, Tozan Train ¥460, cable car ¥430, ropeway ${ROPEWAY}, Lake Ashi cruise ${CRUISE} and the bus back ¥1,210 — add up to ${LOOP_REGULAR}, against ${PASS_2_DAY_SHINJUKU} for the 2-day pass: ${LOOP_SAVING} saved, and ¥3,522 on Hakone Navi's 2-day route. The pass pays on the 7th ride, the train home. It does not pay for a visit to Hakone-Yumoto only. Checked ${CHECKED}.`,
   },
   {
@@ -259,17 +275,15 @@ const faqItems = [
     q: "Does the Hakone Freepass include the Romancecar?",
     a: `No. The Shinjuku version includes one Odakyu Line return, but the Limited Express Romancecar needs a separate seat ticket: ${ROMANCECAR} for an adult and ¥600 for a child each way between Shinjuku and Hakone-Yumoto, or ¥200 / ¥100 from Odawara. It takes about 80 minutes direct, and booking the seat through EMot Online Tickets is ¥50 cheaper. Odakyu's own example: pass ${PASS_2_DAY_SHINJUKU} + Romancecar both ways ¥2,400 = ¥9,500. Checked ${CHECKED}.`,
   },
-  {
-    q: "1-day or 2-day: which Hakone pass should I get?",
-    a: `There is no 1-day Hakone Freepass; it is sold for 2 or 3 days only. Buy the 2-day pass (${PASS_2_DAY_SHINJUKU} from Shinjuku) even for a day trip if you ride the whole loop, because it is ${LOOP_SAVING} under the single fares. For Owakudani without the lake, the Owakudani 2-Day Pass (¥5,000 from Odawara) covers the Tozan Train, cable car and the ropeway; if you arrive by car, the 1-day Sightseeing Cruise & Ropeway Pass is ¥5,000. Checked on Odakyu Hakone's fare notice and Hakone Navi ${CHECKED}.`,
-  },
 ];
 
-// Odakyu's own spelling, "Freepass", leads the title and the H1 in the same order;
-// "Hakone Free Pass" follows in the description and the H1 subtitle.
-const TITLE = "Hakone Freepass 2026: Price from Shinjuku & Is It Worth It?";
+// Odakyu's own spelling, "Freepass", leads the title and the H1 (R03, 5 Dec 2026). The task's
+// "Hakone Freepass 2026: Price from Shinjuku, 2 vs 3 Days, Worth It?" is 65 characters, over the
+// 60 budget, so "Price" moves up next to "Hakone Freepass" and "from" drops out.
+// "Hakone Free Pass" follows in the description and the H1.
+const TITLE = "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?";
 const DESCRIPTION =
-  "Hakone Freepass 2026: ¥7,100 for 2 days from Shinjuku, ¥6,000 from Odawara, 8 rides unlimited. One loop costs ¥8,322 in single fares, so it saves ¥1,222.";
+  "Hakone Freepass price 2026: ¥7,100 for 2 days from Shinjuku, ¥7,500 for 3, and no 1-day pass. The Hakone Free Pass loop is ¥8,322 in single fares.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/hakone-free-pass") } });
 
@@ -415,7 +429,7 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Hakone Freepass 2026: Price from Shinjuku, <br />Route &amp; Is It Worth It?
+            Hakone Freepass Price 2026: From Shinjuku, 2 vs 3 Days &amp; Is the Hakone Free Pass Worth It?
           </h1>
           <p className={styles.heroSubtitle}>
             The Hakone Free Pass at Odakyu&apos;s own prices from Shinjuku and Odawara, the loop it pays for in a
@@ -444,13 +458,14 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The 2-day <strong>Hakone Freepass</strong> costs <strong>{PASS_2_DAY_SHINJUKU} for an adult from
-            Shinjuku and {PASS_2_DAY_ODAWARA} from Odawara</strong> ({PASS_3_DAY_SHINJUKU} and{" "}
-            {PASS_3_DAY_ODAWARA} for 3 days), with unlimited rides on 8 kinds of transport in Hakone. One loop
-            from Shinjuku — Odakyu Line, Tozan Train, cable car, ropeway, Lake Ashi cruise and bus — costs{" "}
-            <strong>{LOOP_REGULAR} in single fares</strong>, so the pass is <strong>{LOOP_SAVING} cheaper even
-            on a day trip</strong>. The Romancecar seat ({ROMANCECAR} each way from Shinjuku) is extra; all prices
-            checked on Odakyu&apos;s and Hakone Navi&apos;s official pages on {CHECKED}.
+            The <strong>Hakone Freepass price</strong> for an adult is <strong>{PASS_2_DAY_SHINJUKU} for 2 days
+            and {PASS_3_DAY_SHINJUKU} for 3 days from Shinjuku</strong>, or <strong>{PASS_2_DAY_ODAWARA} and{" "}
+            {PASS_3_DAY_ODAWARA} from Odawara</strong>, on Odakyu&apos;s official page checked on {CHECKED}.{" "}
+            <strong>There is no 1-day Hakone Free Pass</strong>, so even a day trip uses the 2-day pass, and at{" "}
+            {PASS_2_DAY_SHINJUKU} it is still {LOOP_SAVING} under the <strong>{LOOP_REGULAR}</strong> single
+            fares of one loop from Shinjuku — Odakyu Line, Tozan Train, cable car, ropeway, Lake Ashi cruise and
+            bus. The Romancecar seat ({ROMANCECAR} each way from Shinjuku) is extra, and the ¥6,100 still quoted
+            on older pages is the price before 1 October 2025.
           </p>
           <p className={styles.bodyText}>
             This page is about the pass — the Hakone Free Pass prices, what it covers, and where to buy it. How
@@ -531,10 +546,11 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
         {/* Price table — question heading, answer first, conclusion in row 1. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How Much Is the Hakone Freepass in 2026?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is the Hakone Freepass from Shinjuku?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            {PASS_2_DAY_SHINJUKU} for an adult for 2 days from Shinjuku, which is the version most Tokyo visitors
-            need. The price depends on the station the pass starts from, and the third day costs only ¥400 more.
+            {PASS_2_DAY_SHINJUKU} for an adult for 2 days from Shinjuku, the version most Tokyo visitors need,
+            and {PASS_3_DAY_SHINJUKU} for 3 days. 2 vs 3 days: the third day costs only ¥400 more from every
+            station, so take the 3-day pass if you sleep two nights in Hakone.
           </p>
           <Table
             head={["Departure station", "2 days, adult", "2 days, child", "3 days, adult", "3 days, child"]}
@@ -562,15 +578,13 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
               Only one day? Compare a guided Hakone day tour →
             </KlookLink>
           </div>
+          {/* R03 (5 Dec 2026): same-day cards directly under the 2% pass button — tour and ryokan 6.5%, eSIM 20%. */}
+          <KlookSameDayCards
+            heading="Book the Day Tour, the Night or the Data on the Same Trip"
+            cards={hakoneFreepassPriceSameDayCards}
+            adPlacement="same-day-cards-price"
+          />
         </section>
-
-        <KlookTripPrep
-          label="Book on the same trip"
-          heading="What else should you book with the Hakone Freepass?"
-          headingLevel={3}
-          intro="The pass covers the transport, not the day or the night. If you only have one day and want no timetables, a guided Hakone day tour does the same loop on one booking; if you have two, a room in Hakone uses the second day you have already paid for."
-          items={hakoneFreepassTripPrep.filter((item) => !hakoneFreepassSameDayCards.some((c) => c.url === item.url))}
-        />
 
         {/* Where to buy */}
         <section className={styles.comparisonSection}>
@@ -604,7 +618,7 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
         {/* Break-even and worth it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Is it worth it?</span>
-          <h2 className={styles.sectionTitle}>Is the Hakone Freepass Worth It?</h2>
+          <h2 className={styles.sectionTitle}>Is the Hakone Freepass Worth It for a Day Trip?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Yes, if you ride the whole loop, even in one day: the seven single fares from Shinjuku and back add up
             to {LOOP_REGULAR} against {PASS_2_DAY_SHINJUKU} for the pass, a saving of {LOOP_SAVING}. The running
@@ -668,18 +682,20 @@ export default function HakoneFreePassPage({ updated }: { updated: PageUpdated }
         {/* 1-day vs 2-day */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Which pass</span>
-          <h2 className={styles.sectionTitle}>1-Day or 2-Day: Which Hakone Pass Should I Get?</h2>
+          <h2 className={styles.sectionTitle}>Is There a 1-Day Hakone Freepass?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The 2-day Hakone Freepass, even for one day, if you ride the whole loop — there is no 1-day Freepass,
-            and the 2-day one is still {LOOP_SAVING} under the single fares. A narrower pass only makes sense if
-            you skip the lake or the ropeway.
+            No — Odakyu sells the Hakone Freepass for 2 or 3 days only, so for one day you buy the 2-day pass,
+            which is still {LOOP_SAVING} under the single fares of the whole loop. The 1-day tickets that do
+            exist cover only part of Hakone, and only make sense if you skip the lake or the ropeway.
           </p>
           <Table head={["Pass", "Buy it for", "Adult price"]} rows={passChoiceRows} />
           <p className={styles.bodyText} style={noteStyle}>
             Last checked: {CHECKED_ISO} —{" "}
             <a href={FARE_NOTICE_URL} target="_blank" rel="noopener noreferrer">Odakyu Hakone fare notice (PDF)</a>,{" "}
             <a href={LOOP_URL} target="_blank" rel="noopener noreferrer">Hakone Navi discount passes</a>,{" "}
-            <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp (Hakone Freepass)</a>.
+            <a href={NONBIRI_URL} target="_blank" rel="noopener noreferrer">Hakone Tozan Train 1-Day Pass</a>,{" "}
+            <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp (Hakone Freepass)</a>,{" "}
+            <a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp (Hakone Freepass)</a>.
           </p>
         </section>
 

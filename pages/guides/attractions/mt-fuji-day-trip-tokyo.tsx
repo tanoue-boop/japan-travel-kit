@@ -441,7 +441,9 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
             <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link> works through whether a pass
             earns its price across the rest of a trip. If you would rather pair Fuji with a hot-spring day,{" "}
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone</Link> is the easier of the
-            two to do without a tour.
+            two to do without a tour: one ticket covers the whole loop, and the{" "}
+            <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> is ¥7,100 for 2 days
+            from Shinjuku, with no 1-day version.
           </p>
         </section>
 
@@ -536,7 +538,7 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hakone Free Pass (2026): Prices, What It Covers &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -13440,6 +13440,32 @@ export const hakoneFreepassSameDayCards: KlookSameDayCard[] = [
   },
 ];
 
+/**
+ * hakone-free-pass, second block, directly under the price-table Freepass button (task-jtk-20261205-R03):
+ * the guided loop tour (6.5%), a ryokan (6.5%) and eSIM (20%). Existing constants only; no price.
+ */
+export const hakoneFreepassPriceSameDayCards: KlookSameDayCard[] = [
+  {
+    label: hakoneLoopBusTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the Hakone day tour →",
+    url: hakoneLoopBusTour.url,
+    why: "There is no 1-day Freepass. For a single day out of Tokyo with no timetables, a guided coach covers Owakudani and Lake Ashi on one booking.",
+  },
+  {
+    label: hakoneGinyu.title,
+    kind: "Ryokan",
+    ctaLabel: "Check Hakone Ginyu →",
+    url: hakoneGinyu.url,
+    why: "The 2-day pass runs to the last service on day two, so a night in Hakone uses the day you have already paid for.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "The digital Freepass is a QR code on your phone, and the ropeway and cruise status is easiest to check on the morning you ride.",
+  },
+];
+
 /** tokyo-disney-tickets: Maihama hotels (6.5%), the Haneda limousine bus to the resort (5%), eSIM (20%). */
 export const tokyoDisneySameDayCards: KlookSameDayCard[] = [
   {

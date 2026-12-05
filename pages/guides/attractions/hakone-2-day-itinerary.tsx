@@ -140,8 +140,8 @@ const faqItems = [
     a: `About 80 minutes direct from Shinjuku to Hakone-Yumoto on the Odakyu Romancecar, all seats reserved, for a ${ROMANCECAR} seat ticket on top of the Freepass (¥600 for a child). On the timetable checked ${CHECKED}, the first weekend train leaves Shinjuku at 07:00 and arrives at 08:26, and Odakyu's 2-day plan allows about 90 minutes. The ordinary Odakyu trains the Freepass covers take longer and usually mean a change at Odawara.`,
   },
   {
-    q: "Is the Hakone Freepass worth it for 2 days?",
-    a: `Yes. The 2-day pass from Shinjuku is ${PASS_2_DAY}, and Hakone Navi (Odakyu Hakone's own site) puts the Day 1 loop from Shinjuku at ${LOOP_REGULAR} in single IC-card fares, so the pass saves ${LOOP_SAVING} on the first day and the Day 2 Tozan Train and buses ride free. The Romancecar seat (${ROMANCECAR} each way) is extra either way. Checked ${CHECKED}.`,
+    q: "Which ticket covers both days of this itinerary?",
+    a: `One 2-day pass from Shinjuku covers the Odakyu Line return and every ride on both days, to the last service on Day 2; only the Romancecar seat (${ROMANCECAR} each way) is extra. Prices from each station and the ride-by-ride break-even are on our Hakone Freepass price and worth-it guide. Checked ${CHECKED}.`,
   },
   {
     q: "Where should I stay for a Hakone overnight trip from Tokyo?",
@@ -166,9 +166,9 @@ const faqItems = [
 ];
 
 // The primary query leads the title, H1 and description word for word.
-const TITLE = "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Freepass";
+const TITLE = "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Museums";
 const DESCRIPTION =
-  "Hakone 2 Day Itinerary for a Hakone overnight trip from Tokyo: what to do in Hakone in 2 days, a timed Hakone itinerary and the ¥7,100 Freepass.";
+  "Hakone 2 Day Itinerary for a Hakone overnight trip from Tokyo: what to do in Hakone in 2 days, a timed Hakone itinerary, museums and the ryokan night.";
 const ROUTE = "/guides/attractions/hakone-2-day-itinerary";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -514,11 +514,15 @@ export default function Hakone2DayItineraryPage({ updated }: { updated: PageUpda
         {/* (2) Freepass vs single tickets */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The pass</span>
-          <h2 className={styles.sectionTitle}>Is the Hakone Freepass Worth It for 2 Days?</h2>
+          <h2 className={styles.sectionTitle}>Which Ticket Covers Both Days of This Itinerary?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes. The {PASS_2_DAY} pass from Shinjuku is already {LOOP_SAVING} cheaper than the Day 1 loop in single
-            fares, and the Day 2 rides on the Tozan Train and buses cost nothing more. It runs for two calendar days,
-            to the last service on the second, which is exactly this trip.
+            One 2-day pass from Shinjuku: it runs for two calendar days, to the last service on the second, which is
+            exactly this trip, and the Day 2 rides on the Tozan Train and buses cost nothing more. Prices from each
+            station, the 2 vs 3 days choice and the ride-by-ride break-even are in{" "}
+            <Link href="/guides/attractions/hakone-free-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Hakone Freepass (price and worth it)
+            </Link>
+            .
           </p>
           <Table head={["Item (adult)", "Price", "Note"]} rows={passRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -559,8 +563,9 @@ export default function Hakone2DayItineraryPage({ updated }: { updated: PageUpda
             If a ride on a paper Freepass is suspended and you did not use it, it is refunded at the last station you
             travel to; the{" "}
             <Link href="/guides/attractions/hakone-free-pass" style={linkStyle}>
-              Hakone Freepass guide
+              Hakone Freepass price
             </Link>{" "}
+            guide
             has the refund rules for the digital pass.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
@@ -657,7 +662,7 @@ export default function Hakone2DayItineraryPage({ updated }: { updated: PageUpda
             {[
               ["/guides/attractions/hakone-day-trip-from-tokyo", "Hakone Day Trip From Tokyo (2026): Timed Itinerary, Cost and Tours"],
               ["/guides/attractions/hakone-ryokan-private-onsen", "10 Hakone Ryokan with Private Onsen (2026): Prices by Area"],
-              ["/guides/attractions/hakone-free-pass", "Hakone Freepass 2026: Price from Shinjuku & Is It Worth It?"],
+              ["/guides/attractions/hakone-free-pass", "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?"],
               ["/guides/attractions/tokyo-7-day-itinerary", "Tokyo 7 Day Itinerary (2026): Day Trips, Passes & Bookings"],
               ["/guides/attractions/mt-fuji-day-tour-from-tokyo", "Mt. Fuji Day Tour From Tokyo (2026): Which Tour, and What You Actually See"],
               ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View (2026): 6 Inns"],

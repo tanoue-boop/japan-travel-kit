@@ -271,7 +271,7 @@ const related = [
   { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary" },
   { href: "/guides/attractions/tokyo-2-day-itinerary", title: "Tokyo 2 Day Itinerary" },
   { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "Hakone Day Trip From Tokyo 2026: Itinerary, Cost, Tours" },
-  { href: "/guides/attractions/hakone-2-day-itinerary", title: "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Freepass" },
+  { href: "/guides/attractions/hakone-2-day-itinerary", title: "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Museums" },
   { href: "/guides/attractions/nikko-day-trip", title: "Nikko Day Trip From Tokyo (2026): Costs and Tour or Not" },
   { href: "/guides/attractions/kamakura-day-trip", title: "Kamakura Day Trip From Tokyo (2026): Temples and Fares" },
   { href: "/guides/attractions/mt-takao-day-trip", title: "Mt Takao Day Trip (2026): Trains, Trails & Cable Car Fares" },
@@ -279,7 +279,7 @@ const related = [
   { href: "/guides/attractions/yokohama-day-trip", title: "Yokohama Day Trip from Tokyo (2026): Trains & Day Passes" },
   { href: "/guides/attractions/kawagoe-day-trip", title: "Kawagoe Day Trip from Tokyo (2026): Seibu vs Tobu & Kimono" },
   { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Price, Worth It?" },
-  { href: "/guides/attractions/hakone-free-pass", title: "Hakone Freepass 2026: Price from Shinjuku & Is It Worth It?" },
+  { href: "/guides/attractions/hakone-free-pass", title: "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?" },
   { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: Price, Map & Is It Worth It?" },
   { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas Compared" },
   { href: "/guides/money/tokyo-trip-cost", title: "Trip to Tokyo Cost (2026): Per Day, 5-Day and 7-Day Totals" },
@@ -651,7 +651,7 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             ); NIKKO PASS {NIKKO_PASS_CHECKED} (tobu.co.jp); JR Tokyo Wide Pass {WIDE_PASS_CHECKED} (jreast.co.jp).
             The break-even for the subway ticket is worked out in the{" "}
             <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket guide</Link>, the Hakone
-            arithmetic in the <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass guide</Link>,
+            arithmetic in the <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> guide,
             and the JR option in the <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass guide</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
