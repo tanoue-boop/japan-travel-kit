@@ -313,6 +313,24 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
         {/* The answer first: the table and the Klook button. */}
         <PlanetsAnswer />
 
+        {/* jtk-20261205-04: the same-day cards sit directly under the first Klook button (in
+            PlanetsAnswer), as on the ko/zh-tw/zh-cn/th editions. Until 5 Dec they were below
+            the booking steps, two sections further down. */}
+        <KlookSameDayCards
+          heading={SAME_DAY.heading}
+          cards={SAME_DAY.cards}
+          footnote={
+            <>
+              For the ride and the phone ticket: the{" "}
+              <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener">Tokyo Subway Ticket</KlookLink>{" "}
+              covers the Yurakucho Line to Toyosu Station (not the Yurikamome; prices in our{" "}
+              <Link href="/guides/attractions/tokyo-subway-ticket">72-hour Tokyo Subway Ticket</Link> guide), and a{" "}
+              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener">Klook Japan eSIM</KlookLink>{" "}
+              keeps the QR code loading at the gate.
+            </>
+          }
+        />
+
         <EsimCtaTop />
 
         {/* Prices — the heading is the search query, and the first sentence is the answer. */}
@@ -367,7 +385,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </p>
         </section>
 
-        {/* How to book — numbered steps, then the Klook button and the same-day cards. */}
+        {/* How to book — numbered steps, then the Klook button (same-day cards are under the first button, above). */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Step-by-step</span>
           <h2 className={styles.sectionTitle}>How do I book teamLab Planets Tokyo?</h2>
@@ -377,21 +395,6 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           </p>
           <PlanetsBookingSteps />
         </section>
-
-        <KlookSameDayCards
-          heading={SAME_DAY.heading}
-          cards={SAME_DAY.cards}
-          footnote={
-            <>
-              For the ride and the phone ticket: the{" "}
-              <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener">Tokyo Subway Ticket</KlookLink>{" "}
-              covers the Yurakucho Line to Toyosu Station (not the Yurikamome; prices in our{" "}
-              <Link href="/guides/attractions/tokyo-subway-ticket">72-hour Tokyo Subway Ticket</Link> guide), and a{" "}
-              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener">Klook Japan eSIM</KlookLink>{" "}
-              keeps the QR code loading at the gate.
-            </>
-          }
-        />
 
         {/* Hours, slots, how long to allow — the table the rest of the day is built on. */}
         <section className={styles.comparisonSection}>
