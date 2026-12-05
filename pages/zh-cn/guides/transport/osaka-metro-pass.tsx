@@ -809,9 +809,9 @@ export default function ZhCnOsakaMetroPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             同一趟旅行还要离开大阪去京都、奈良或神户吗？大阪地铁的票都到不了；
             <Link href="/zh-cn/guides/attractions/kansai-area-pass" style={{ fontWeight: 600 }}>
-              JR 关西地区铁路周游券指南
+              JR关西地区周游券价格（1 日 ¥2,700 起）
             </Link>
-            计算了那几天改用 JR 西日本地区周游券是否划算。
+            一文计算了那几天改用 JR 西日本地区周游券是否划算。
           </p>
         </section>
 
@@ -851,7 +851,7 @@ export default function ZhCnOsakaMetroPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪两天行程（2026）：每日路线与预订（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都三天行程（2026）：每日路线与预订（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住哪里 2026：难波、梅田、新大阪比较（英文）" },
-            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区铁路周游券 2026：价格与关西广域比较" },
+            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区周游券 2026 价格：1日¥2,700～4日¥6,700" },
             { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 使用方法（英文）" },
           ]}
         />

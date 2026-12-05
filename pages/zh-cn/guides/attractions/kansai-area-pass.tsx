@@ -42,10 +42,12 @@ import BookingEsimCard from "../../../../components/BookingEsimCard";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/kansai-area-pass";
-const TITLE = "JR关西地区铁路周游券 2026：价格（1–4天）、地图与是否划算";
-const H1 = TITLE;
+// 5 Dec 2026 (task jtk-20261205-C01): the searched name "JR关西地区周游券" and "价格" first, with the
+// 1-day and 4-day prices in the title; JR West's own name (关西地区铁路周游券) stays in the H1 and description.
+const TITLE = "JR关西地区周游券 2026 价格：1日¥2,700～4日¥6,700";
+const H1 = "JR关西地区周游券 2026 价格：关西地区铁路周游券 1–4 天、地图与是否划算";
 const DESC =
-  "JR关西地区铁路周游券 2026：¥2,700（1天）至 ¥6,700（4天）。含关西机场到京都的 HARUKA，不能乘新干线。";
+  "JR关西地区周游券 2026 价格：1天¥2,700、2天¥4,700、3天¥5,500、4天¥6,700。含关西机场到京都的 HARUKA，不含新干线。";
 
 // R18 (2026-11-27, task jtk-20261127-R18): mirrors the English page's itinerary table,
 // ordinary-fare table, coverage H2, same-day cards and KANSAI ONE PASS FAQ. Fares from
@@ -61,6 +63,9 @@ const DESC =
 // PASS keep 3 Nov.
 const CHECKED_ISO = "2026-12-04";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
+// 5 Dec 2026 (C01): the four WEST QR prices re-read on westjr.co.jp for the lead and price table.
+const C01_ISO = "2026-12-05";
+const C01_CHECKED = dateLabel(C01_ISO, LOCALE);
 const R04_CHECKED = dateLabel("2026-11-13", LOCALE);
 const PREV_CHECKED = dateLabel("2026-11-03", LOCALE);
 const THRU_END_URL = "https://www.surutto.com/newsrelease/release/s240222_2.pdf";
@@ -417,7 +422,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            根据 JR 西日本官方 WEST QR 页面（{CHECKED}确认），<strong>JR关西地区铁路周游券</strong>成人 <strong>1 日 {QR_1_DAY}、2 日 ¥4,700、3 日 ¥5,500、4 日 {QR_4_DAY}</strong>（6 至 11 岁儿童半价）。这张周游券包含 <strong>关西机场到京都的 HARUKA</strong>（自由席不限次数，另含 2 次指定席；仅 HARUKA 单程到京都就要 ¥2,700，与 1 日券同价），但 <strong>不能乘新干线</strong>，也不能乘地铁或近铁、阪急、京阪、南海。关西机场 → 京都 → 奈良 → 大阪 → 关西机场的 3 天行程，JR 单程票合计 ¥6,620，3 日券只要 ¥5,500。关西周游卡（Kansai Thru Pass）已不再出售；<strong>关西广域铁路周游券</strong>（¥12,000，5 天）只有去比姬路更远的地方才划算。
+            <strong>JR关西地区周游券</strong>（官方名称：关西地区铁路周游券）2026 年的价格是成人 <strong>1 日 {QR_1_DAY}、2 日 ¥4,700、3 日 ¥5,500、4 日 {QR_4_DAY}</strong>（6 至 11 岁儿童半价），以 JR 西日本官方 WEST QR 页面为准（{C01_CHECKED}确认）。网上仍能看到的 ¥2,800／¥4,800／¥5,800／¥7,000 是 2026 年 9 月 30 日停售的旧版纸质周游券价格。这张周游券包含 <strong>关西机场到京都的 HARUKA</strong>（自由席不限次数，另含 2 次指定席；仅 HARUKA 单程到京都就要 ¥2,700，与 1 日券同价），但 <strong>不能乘新干线</strong>，也不能乘地铁或近铁、阪急、京阪、南海。关西机场 → 京都 → 奈良 → 大阪 → 关西机场的 3 天行程，JR 单程票合计 ¥6,620，3 日券只要 ¥5,500。关西周游卡（Kansai Thru Pass）已不再出售；<strong>关西广域铁路周游券</strong>（¥12,000，5 天）只有去比姬路更远的地方才划算。
           </p>
         </section>
 
@@ -475,7 +480,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
             rows={priceRows.map((r) => [r.days, r.qrAdult, r.qrChild, r.perDay, r.oldAdult])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            最后确认：{CHECKED_ISO}。官方来源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 关西地区铁路周游券</a>。旧版一栏（JR 西日本：“2026 年 9 月 30 日停售”）仅供识别过时的价格。成人日均费用为成人售价除以有效天数。周游券按日本时间计算，自使用首日 04:00 起至最后一天 24:00 止，有效期须连续。
+            最后确认：{C01_ISO}。官方来源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 关西地区铁路周游券</a>。旧版一栏（JR 西日本：“2026 年 9 月 30 日停售”）仅供识别过时的价格。成人日均费用为成人售价除以有效天数。周游券按日本时间计算，自使用首日 04:00 起至最后一天 24:00 止，有效期须连续。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

@@ -55,13 +55,28 @@ const RAPIT_URL = "https://www.nankai.co.jp/en_railway/ticket/rapit";
 
 const ROUTE = "/guides/transport/haruka-vs-nankai-rapit";
 const PAGE_URL = `https://www.japan-travel-kit.com${ROUTE}`;
-// Title and H1 open with the same words (16 Nov 2026, C01).
-const TITLE = "Haruka vs Rapi:t 2026: Which Kansai Airport Train?";
-const H1_LINE = "Haruka vs Rapi:t 2026:";
+// Title and H1 open with the same words. 5 Dec 2026 (task jtk-20261205-C01): the operators'
+// own names first ("HARUKA", "Nankai Rapi:t") and "Fares, Time" in the title; this page is the
+// two-train comparison, while kansai-airport-to-kyoto keeps the "how to get to Kyoto" comparison
+// of every option (HARUKA, limousine bus, shared shuttle).
+const TITLE = "HARUKA vs Nankai Rapi:t 2026: Fares, Time & Which to Take";
+const H1_LINE = "HARUKA vs Nankai Rapi:t 2026:";
 const DESCRIPTION =
-  "Haruka vs Rapi:t from Kansai Airport (2026): for Kyoto take the HARUKA, ¥2,700 in about 75 min; for Namba the Rapi:t, ¥1,410 in 34 min. Book on Klook.";
+  "HARUKA vs Nankai Rapi:t from Kansai Airport, 2026: for Kyoto take the HARUKA (¥2,700, about 75 min); for Namba take the Rapi:t (¥1,410, from 34 min).";
+const C01_CHECKED = checkedLabel("2026-12-05");
 
 const destinationRows = [
+  // First row is the answer (5 Dec 2026, C01).
+  {
+    dest: "Which to take",
+    train: "HARUKA for Kyoto, Shin-Osaka, Umeda, Tennoji; Rapi:t for Namba",
+    time: "34–75 min",
+    fare: "¥1,410–¥2,700",
+    freq: "—",
+    seats: "—",
+    jrPass: "HARUKA only",
+    areaPass: "HARUKA only",
+  },
   {
     dest: "Kyoto",
     train: "JR Haruka",
@@ -118,7 +133,7 @@ const questionSections = [
   {
     id: "faster",
     q: "Is the Haruka or Rapit faster to Osaka?",
-    a: "It depends on which Osaka. To Namba, the Rapi:t is the only direct train and takes a minimum of 34 minutes. To Tennoji, Osaka Station (Umeda) and Shin-Osaka, the Haruka is the direct train, at about 30, 45 and 50 minutes.",
+    a: "It depends on which Osaka. To Namba, the Rapi:t is the fastest train, a minimum of 34 minutes (Nankai's Airport Express takes about 45). To Tennoji, Osaka Station (Umeda) and Shin-Osaka, the Haruka is the direct train, at about 30, 45 and 50 minutes.",
     more: "The Haruka does not stop at Namba and the Rapi:t does not reach Umeda or Shin-Osaka, so a change of train erases any time saved. Pick the train whose last stop is nearest your hotel.",
   },
   {
@@ -139,19 +154,30 @@ const questionSections = [
     a: "Yes. Every seat on the Rapi:t is reserved, so each rider needs a limited express ticket for a specific train on top of the fare. Nankai's Rapi:t Digital Ticket bundles both for one chosen date.",
     more: "Nankai lets an unused Digital Ticket be refunded in its system until five minutes before the train departs. Regular Seats are in cars 1 to 4 and Super Seats in cars 5 and 6; both arrive at the same time.",
   },
-  {
-    id: "kyoto",
-    q: "How do I get from Kansai Airport to Kyoto?",
-    a: "Take the JR Haruka: it runs direct from Kansai Airport to Kyoto Station in about 75 minutes, at ¥2,700 for an adult on the HARUKA One-way Ticket, or covered by a JR Pass or Kansai Area Pass. The Rapi:t does not go to Kyoto.",
-    more: "JR West says the HARUKA One-way Ticket cannot be bought within Japan and is for foreign passport holders entering as Temporary Visitors, so arrange it before you fly. You cannot get off at an intermediate station on it.",
-  },
 ];
+
+// 5 Dec 2026 (C01): the Kyoto question in the landing query's own words, placed second so it is in FAQPage.
+questionSections.splice(1, 0, {
+  id: "kyoto",
+  q: "What is the fastest train from Kansai Airport to Kyoto: HARUKA or Nankai?",
+  a: "The JR HARUKA: it runs direct from Kansai Airport to Kyoto Station in about 75 minutes, at ¥2,700 for an adult on the HARUKA One-way Ticket, or covered by a JR Pass or Kansai Area Pass. The Nankai Rapi:t ends at Namba and does not go to Kyoto, so it means at least one change of train.",
+  more: "JR West says the HARUKA One-way Ticket cannot be bought within Japan and is for foreign passport holders entering as Temporary Visitors, so arrange it before you fly. You cannot get off at an intermediate station on it.",
+});
+// 5 Dec 2026 (C01): "nankai airport express vs rapid" landing query. Nankai's English access page gives the
+// Airport Express as about 45 min on an ordinary ticket only; its Japanese Rapi:t page gives the limited express
+// charge (¥700 Regular Seat / ¥910 Super Seat) and a minimum of 34 min. Nankai's ordinary fare is still not read.
+questionSections.splice(2, 0, {
+  id: "airport-express",
+  q: "Nankai Rapi:t or Airport Express: which should I take to Namba?",
+  a: "Take the Rapi:t if you want a reserved seat and the fastest run, a minimum of 34 minutes; take Nankai's Airport Express if you would rather not pay a limited express charge, since it needs only an ordinary ticket and takes about 45 minutes.",
+  more: "The Rapi:t adds a limited express charge of ¥700 for a Regular Seat or ¥910 for a Super Seat on top of the fare, which Nankai's Rapi:t Digital Ticket bundles into ¥1,410 (¥1,590 Super Seat). Both run between Kansai Airport and Namba, and neither is covered by a JR Pass.",
+});
 
 const faqItems = [
   ...questionSections.map((s) => ({ q: s.q, a: s.a })),
   {
     q: "Does the Haruka stop at Namba?",
-    a: "No. The Haruka runs from Kansai Airport to Tennoji, Osaka Station, Shin-Osaka and Kyoto. For Namba, the Nankai Rapi:t is the direct train, from 34 minutes.",
+    a: "No. The Haruka runs from Kansai Airport to Tennoji, Osaka Station, Shin-Osaka and Kyoto. For Namba, the Nankai Rapi:t is the fastest train, from 34 minutes.",
   },
   {
     q: "Can I buy the HARUKA One-way Ticket at Kansai Airport?",
@@ -294,7 +320,7 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            {H1_LINE} <br />Which Kansai Airport Train to Take
+            {H1_LINE} <br />Fares, Time &amp; Which to Take
           </h1>
           <p className={styles.heroSubtitle}>
             One runs to Namba, the other to Tennoji, Umeda, Shin-Osaka and Kyoto. Your hotel decides the winner.
@@ -312,12 +338,12 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
       <div className={styles.content}>
         {/* The answer, in the first body paragraph */}
         <p className={styles.bodyText}>
-          <strong>Haruka vs Rapi:t comes down to your hotel: for Kyoto take the HARUKA, for Namba take the
-          Rapi:t.</strong> The JR HARUKA runs direct from Kansai Airport to Kyoto in about 75 minutes for ¥2,700 on JR
-          West&apos;s HARUKA One-way Ticket; the Nankai Rapi:t reaches Namba in a minimum of 34 minutes for ¥1,410 on
-          Nankai&apos;s Rapi:t Digital Ticket. <strong>For Shin-Osaka and Umeda (Osaka Station)</strong>, take the
-          Haruka again: about 50 and 45 minutes, ¥1,900 to either. A JR Pass covers the Haruka but not the Rapi:t.
-          Adult fares re-read on JR West and Nankai {FARES_RECHECKED}; times from Kansai Airport and Nankai, {CHECKED}.
+          <strong>For Kyoto take the HARUKA, for Namba take the Nankai Rapi:t.</strong> The JR HARUKA runs direct from
+          Kansai Airport to Kyoto in about 75 minutes for ¥2,700 on JR West&apos;s HARUKA One-way Ticket, and the Nankai
+          Rapi:t reaches Namba in a minimum of 34 minutes for ¥1,410 on Nankai&apos;s Rapi:t Digital Ticket.{" "}
+          <strong>For Shin-Osaka and Umeda (Osaka Station)</strong>, the HARUKA is the direct train again: about 50 and
+          45 minutes, ¥1,900 to either, and a JR Pass covers the HARUKA but not the Rapi:t. Adult fares re-read on JR
+          West and Nankai {C01_CHECKED}; times from Kansai Airport and Nankai, {CHECKED}.
         </p>
 
         {/* Quick Answer */}
@@ -401,7 +427,7 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
             and Nankai&apos;s ordinary fare are left out because neither is published on the pages read.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-16 · {HARUKA_URL} · {RAPIT_URL}
+            Last checked: 2026-12-05 · {HARUKA_URL} · {RAPIT_URL} · https://www.nankai.co.jp/en_railway/access-timetable
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.5rem" }}>
             <KlookLink href={jrHarukaUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">

@@ -534,7 +534,7 @@ export default function NagoyaCastleTicketsPage({ updated }: { updated: PageUpda
             Castle first, at 9:00: the palace closes its door at 16:00, and the Meijo Line loops on to Jingu-nishi
             for Atsuta Jingu and Kamimaezu for Osu, so the afternoon runs south on one subway line. For a family
             day, swap the afternoon for{" "}
-            <Link href="/guides/attractions/legoland-japan-tickets">LEGOLAND Japan</Link>, 24 minutes from Nagoya
+            <Link href="/guides/attractions/legoland-japan-tickets">LEGOLAND Japan tickets</Link>, 24 minutes from Nagoya
             Station on the Aonami Line. Ghibli Park and Inuyama each want their own day.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -644,7 +644,7 @@ export default function NagoyaCastleTicketsPage({ updated }: { updated: PageUpda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Two more Nagoya tickets: the <Link href="/guides/attractions/scmaglev-railway-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>SCMAGLEV and Railway Park</Link> and the <Link href="/guides/attractions/port-of-nagoya-aquarium-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Port of Nagoya Public Aquarium</Link>.
+            Two more Nagoya tickets: the <Link href="/guides/attractions/scmaglev-railway-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>SCMAGLEV and Railway Park tickets</Link> and the <Link href="/guides/attractions/port-of-nagoya-aquarium-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Port of Nagoya Public Aquarium</Link>.
           </p>
         </section>
         <section className={styles.bodySection}>

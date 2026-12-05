@@ -770,9 +770,9 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             周游卡不包含 JR。乘 JR 去京都、奈良或姬路一日游，以及从机场乘 HARUKA，可以搭配 JR 西日本的区域周游券{" "}
             <Link href="/zh-cn/guides/attractions/kansai-area-pass" style={officialLink}>
-              关西地区铁路周游券
+              JR关西地区周游券（关西地区铁路周游券）
             </Link>
-            。
+            ，价格为 1 日 ¥2,700 至 4 日 ¥6,700。
           </p>
         </section>
 

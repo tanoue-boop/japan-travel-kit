@@ -515,7 +515,7 @@ export default function ZhCnHiroshimaPeaceMemorialToursPage({ updated }: { updat
             { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "东京到广岛新干线（英文）" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "大阪到广岛新干线（英文）" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "日本 14 天行程（英文）" },
-            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区铁路周游券 2026：价格与关西广域比较" },
+            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区周游券 2026 价格：1日¥2,700～4日¥6,700" },
           ]}
         />
 

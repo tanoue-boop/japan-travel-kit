@@ -884,7 +884,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
             { href: "/guides/attractions/kyoto-3-day-itinerary", title: "京都三日游行程（2026）：每天的安排与需要预订的项目（英文）" },
             { href: "/guides/attractions/things-to-do-kyoto", title: "京都必去景点（2026）：寺院、时间安排与需要预订的项目（英文）" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "京都住宿（2026）：按线路和交通时间比较住宿区域（英文）" },
-            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区铁路周游券 2026：价格（1–4天）、地图与是否划算" },
+            { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区周游券 2026 价格：1日¥2,700～4日¥6,700" },
             { href: "/guides/attractions/himeji-castle-day-trip", title: "姬路城一日游（2026）：门票 ¥2,500，以及从大阪和京都出发的时间（英文）" },
             { href: "/guides/attractions/arima-onsen-day-trip", title: "有马温泉一日游（2026）：从大阪或神户出发，以及泡汤费用（英文）" },
           ]}

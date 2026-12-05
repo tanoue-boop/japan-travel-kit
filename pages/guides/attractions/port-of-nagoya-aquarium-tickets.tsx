@@ -122,7 +122,7 @@ export default function PortOfNagoyaAquariumTicketsPage({ updated }: { updated: 
           Kinjofuto,{" "}
           <Link href="/guides/attractions/scmaglev-railway-park-tickets" style={linkStyle}>SCMAGLEV and Railway Park</Link>{" "}
           and{" "}
-          <Link href="/guides/attractions/legoland-japan-tickets" style={linkStyle}>LEGOLAND Japan</Link> make a second
+          <Link href="/guides/attractions/legoland-japan-tickets" style={linkStyle}>LEGOLAND Japan tickets</Link> make a second
           stop, and the{" "}
           <Link href="/guides/attractions/nagoya-castle-tickets" style={linkStyle}>Nagoya Castle tickets</Link> guide
           covers the city centre.

@@ -755,7 +755,7 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             Take the Rapi:t for Namba and the Haruka for everywhere else on this list. They do not share a city station,
             so your hotel decides, not the fare. See the full{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit">Haruka vs Rapi:t comparison</Link>.
+            <Link href="/guides/transport/haruka-vs-nankai-rapit">HARUKA vs Nankai Rapi:t comparison</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

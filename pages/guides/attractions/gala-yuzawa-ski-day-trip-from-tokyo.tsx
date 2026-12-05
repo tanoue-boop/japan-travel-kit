@@ -1586,7 +1586,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Other Yuzawa-area lift prices for 2026-27: <Link href="/guides/attractions/naeba-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Naeba</Link> ¥9,800 a day, <Link href="/guides/attractions/ishiuchi-maruyama-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Ishiuchi Maruyama</Link> ¥8,500 at the window, <Link href="/guides/attractions/kandatsu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Kandatsu</Link> ¥5,800 on weekdays and <Link href="/guides/attractions/maiko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Maiko</Link> ¥7,300, all for adults.
+            Other Yuzawa-area lift prices for 2026-27: <Link href="/guides/attractions/naeba-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Naeba Ski Resort lift ticket</Link> ¥9,800 a day, <Link href="/guides/attractions/ishiuchi-maruyama-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Ishiuchi Maruyama</Link> ¥8,500 at the window, <Link href="/guides/attractions/kandatsu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Kandatsu</Link> ¥5,800 on weekdays and <Link href="/guides/attractions/maiko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Maiko</Link> ¥7,300, all for adults.
           </p>
         </section>
         <EsimCtaBottom />

@@ -16,9 +16,14 @@ import { fujitenLiftTicket, mtFujiPanoramicRopewayTicket } from "../../../lib/kl
 // 6,800; 500 yen IC deposit on every ticket; junior 4 to elementary, senior 60+, 3 and under free; parking 1,000
 // on weekends, holidays and 26 Dec-3 Jan, free on weekdays). No Klook price (403).
 const ROUTE = "/guides/attractions/fujiten-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+// 5 Dec 2026 (task jtk-20261205-C01): prices re-read unchanged; the top page still says opening is planned for
+// mid-December with no date (only the Mt. Fuji observation lift and deck opened early, 5 Dec). Shuttle from
+// Kawaguchiko Station (Fujikyu travel page linked from fujiten.net/access/): 4,400 round trip, age 4 and up, no
+// one-way tickets, 25 Dec 2026-28 Feb 2027, out 9:50 / 11:15, back 15:45 / 16:45; journey time not stated.
+const CHECKED = checkedLabel("2026-12-05");
 const OFFICIAL = "https://www.fujiten.net/charges/";
-const HOURS = "https://www.fujiten.net/charges/";
+const HOURS = "https://www.fujiten.net/access/";
+const BUS_URL = "https://www.fujikanko-travel.jp/fujiten_bus/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -30,24 +35,23 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Fujiten lift ticket"
-      title="Fujiten Lift Ticket Prices 2026-27: Day, Night & 4 Hour"
-      description="Fujiten Snow Resort 2026-27: ¥5,800 a day for adults on weekdays, ¥6,800 on weekends, night ¥3,000, ¥500 IC deposit. Season, hours and how to get there."
-      h1={<>Fujiten Lift Ticket Prices 2026-27: <br />Day, Night &amp; 4 Hour</>}
+      title="Fujiten Snow Resort 2026-27: Lift Ticket Price & Opening"
+      description="Fujiten Snow Resort price 2026-27: ¥5,800 a day for adults on weekdays, ¥6,800 on weekends; opening planned mid-December; shuttle ¥4,400 return."
+      h1={<>Fujiten Snow Resort 2026-27: <br />Lift Ticket Price &amp; Opening</>}
       subtitle="What a day on the Mt. Fuji ski slope near Lake Kawaguchi costs in 2026-27, on weekdays, weekends and at night."
       badges={[`Checked ${CHECKED}`, "¥5,800 weekdays", "Mt. Fuji views"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>one-day lift ticket at Fujiten is ¥5,800 for adults on weekdays</strong> and ¥6,800 on weekends,
-            holidays and over New Year (¥7,300 on seven special days). Juniors (age 4 to elementary school) pay ¥4,000
-            and ¥5,500. Night skiing (4–9 p.m.) is ¥3,000, and a super one-day ticket with night skiing is ¥7,800 on
-            weekends.
+            A <strong>one-day lift ticket at Fujiten Snow Resort is ¥5,800 for adults on weekdays</strong> and ¥6,800 on
+            weekends, holidays and over New Year (¥7,300 on seven special days). Fujiten plans to open for 2026-27 in
+            mid-December 2026 and had not announced an exact date on 5 December; the season runs to early April 2027.
           </p>
           <p className={styles.bodyText}>
-            Every ticket needs an IC card with a ¥500 deposit, refunded when you return it. The season runs from mid-
-            December 2026 to early April 2027. Klook sells a Fujiten lift ticket. Fujiten Snow Resort, checked{" "}
-            {CHECKED}.
+            Juniors (age 4 to elementary school) pay ¥4,000 and ¥5,500. Night skiing (4–9 p.m.) is ¥3,000, and every
+            ticket needs an IC card with a ¥500 deposit, refunded when you return it. The shuttle from Kawaguchiko
+            Station is ¥4,400 round trip. Klook sells a Fujiten lift ticket. Fujiten Snow Resort, checked {CHECKED}.
           </p>
         </>
       }
@@ -67,7 +71,7 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is a Fujiten lift ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Window prices for 2026-27. Juniors are age 4 to elementary school; seniors are 60 and over; children 3
@@ -77,6 +81,7 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
           table: {
             head: ["Ticket (adult)", "Weekday", "Weekend / New Year", "Special days"],
             rows: [
+              ["Answer: adult 1 day", "¥5,800", "¥6,800", "¥7,300"],
               ["1 day (9:00–16:30)", "¥5,800", "¥6,800", "¥7,300"],
               ["4 hours", "¥4,800", "¥5,800", "¥6,300"],
               ["Super 1 day (with night)", "—", "¥7,800", "¥8,300"],
@@ -86,24 +91,51 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-05.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.{" "}
                 A ¥500 IC card deposit is added to every ticket.
               </>
             ),
           },
         },
         {
-          label: "Hours and access",
-          title: "When is Fujiten open in 2026-27?",
+          label: "Opening",
+          title: "When does Fujiten open for 2026-27?",
           body: (
             <p className={styles.bodyText}>
-              Fujiten plans to open in mid-December 2026 and close in early April 2027. Lifts run 9:00 a.m. to 4:30 p.m.
-              (from 8:30 on special days). Night skiing runs 4–9 p.m. on Saturdays, Sundays and holidays from 26 December
-              2026 to 7 March 2027, and on 26–30 December and 2–3 January.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              Fujiten plans to open in mid-December 2026 and close in early April 2027; on {CHECKED} the resort had not
+              published an exact opening date, and only the Mt. Fuji observation lift and deck had opened early. Lifts run
+              9:00 a.m. to 4:30 p.m. (from 8:30 on special days). Night skiing runs 4–9 p.m. on Saturdays, Sundays and
+              holidays from 26 December 2026 to 7 March 2027, and on 26–30 December and 2–3 January.
             </p>
           ),
+        },
+        {
+          label: "Shuttle bus",
+          title: "Is there a bus from Kawaguchiko Station to Fujiten?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Yes, a paid shuttle linked from Fujiten&apos;s{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>access page</a>: ¥4,400 round trip for
+              everyone aged 4 and over, with no one-way tickets, from 25 December 2026 to 28 February 2027. Parking is
+              free on weekdays and ¥1,000 a car on weekends, holidays and 26 December–3 January.
+            </p>
+          ),
+          table: {
+            head: ["Kawaguchiko Station shuttle", "Fare", "Times"],
+            rows: [
+              ["Answer: round trip, age 4 and over", "¥4,400", "25 Dec 2026–28 Feb 2027"],
+              ["Kawaguchiko Station → Fujiten", "Included", "9:50, 11:15"],
+              ["Fujiten → Kawaguchiko Station", "Included", "15:45, 16:45"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-05.{" "}
+                <a href={BUS_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{BUS_URL}</a>.
+                The operator does not state a journey time.
+              </>
+            ),
+          },
           ctas: [{ href: fujitenLiftTicket.url, label: "Book the Fujiten lift ticket on Klook →" }],
         },
       ]}
@@ -126,16 +158,16 @@ export default function FujitenLiftTicketPage({ updated }: { updated: PageUpdate
           a: `A one-day adult ticket is ¥5,800 on weekdays and ¥6,800 on weekends, holidays and New Year in 2026-27, and ¥7,300 on seven special days. Checked ${CHECKED}.`,
         },
         {
-          q: "When does Fujiten open?",
-          a: "Fujiten plans to open in mid-December 2026 and close in early April 2027; the exact date depends on snow.",
+          q: "When does Fujiten open for 2026-27?",
+          a: "Fujiten plans to open in mid-December 2026 and close in early April 2027; on 5 December 2026 no exact opening date had been published.",
+        },
+        {
+          q: "Is the Fujiten shuttle bus free?",
+          a: "No. The shuttle from Kawaguchiko Station is ¥4,400 round trip for everyone aged 4 and over, from 25 December 2026 to 28 February 2027. Checked 5 Dec 2026.",
         },
         {
           q: "Is there night skiing?",
           a: "Yes, 4–9 p.m. on weekends and holidays from 26 December 2026 to 7 March 2027, plus 26–30 December and 2–3 January. A night ticket is ¥3,000.",
-        },
-        {
-          q: "Is there a deposit?",
-          a: "Yes. Every ticket is an IC card with a ¥500 deposit, refunded at the return machine on the first floor of the center house.",
         },
         {
           q: "Do small children pay?",

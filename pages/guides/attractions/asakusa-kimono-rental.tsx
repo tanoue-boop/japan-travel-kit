@@ -54,14 +54,38 @@ const OFFICIAL_ISO = "2026-11-17";
 /** 27 Nov 2026 (C02): plan prices, return times and booking rules re-read on both shop sites. */
 const PRICES_ISO = "2026-11-27";
 const OFFICIAL = checkedLabel(OFFICIAL_ISO);
+const C01_CHECKED = checkedLabel("2026-12-05");
 
 /** Official shop rates, hours and return times. First row is the answer. */
+/**
+ * 5 Dec 2026 (task jtk-20261205-C01): two cheaper shop-site plans added, both read on the shops' own sites:
+ *   kyotokimonorental.com/shop/8/plan/standard   Kyoto Kimono Rental wargo Asakusa (Rakutenchi Asakusa Bldg 4F),
+ *       Asakusa standard kimono plan ¥3,300~ tax included per person, online-payment price, hair set included
+ *   vasara-h.co.jp/plan/shop_plan_detail.html?planId=standard&shopId=13   VASARA Asakusa main shop, Standard
+ *       plan ¥3,400 tax included when booked online
+ * Aiwafuku (¥4,300 women / ¥4,000 men) and Rikawafuku (¥4,500) re-read unchanged.
+ */
+const WARGO_URL = "https://kyotokimonorental.com/shop/8/plan/standard";
+const VASARA_URL = "https://vasara-h.co.jp/plan/shop_plan_detail.html?planId=standard&shopId=13";
+
 const priceRows = [
   {
     shop: "Answer",
-    price: "Basic one-day plan from ¥4,000 to ¥4,500, tax included",
-    hours: "9:00–18:00",
-    ret: "Same day, by 16:30 or 17:30",
+    price: "Basic one-day plan from ¥3,300 (booked online) to ¥4,500, tax included",
+    hours: "9:00–18:00 at Aiwafuku and Rikawafuku",
+    ret: "Same day; 16:30 or 17:30 at Aiwafuku, 17:30 at Rikawafuku",
+  },
+  {
+    shop: "Kyoto Kimono Rental wargo Asakusa (Rakutenchi Asakusa Building, 4F)",
+    price: "Asakusa standard kimono plan from ¥3,300 per person, online payment, hair set included",
+    hours: "See the shop page",
+    ret: "See the shop page",
+  },
+  {
+    shop: "VASARA Asakusa main shop",
+    price: "Standard plan ¥3,400 when booked online",
+    hours: "See the shop page",
+    ret: "See the shop page",
   },
   {
     shop: "Aiwafuku (Main Store, 1-11-1 Hanakawado; Premium Kaminarimon, 2-17-9 Kaminarimon)",
@@ -201,7 +225,7 @@ const steps = [
 const faqItems = [
   {
     q: "How much is Asakusa kimono rental?",
-    a: `A basic one-day Asakusa kimono rental costs from ¥4,000 to ¥4,500 at the shops' own published rates, tax included. Aiwafuku charges from ¥4,300 for women with an easy hair set, from ¥4,000 for men and from ¥7,300 for a couple, and says peak dates can cost more; Rikawafuku Asakusa's basic plan is ¥4,500 without a hair set. Upgrades such as lace, furisode or hakama are extra. Read on aiwafuku.com and ewha-yifu.com on ${OFFICIAL}.`,
+    a: `A basic one-day Asakusa kimono rental costs from ¥3,300 booked online, tax included: wargo Asakusa's standard plan is from ¥3,300 with a hair set, and VASARA Asakusa's standard plan is ¥3,400 booked online (both read on the shops' own sites on 5 Dec 2026). Aiwafuku charges from ¥4,300 for women with an easy hair set, from ¥4,000 for men and from ¥7,300 for a couple, and says peak dates can cost more; Rikawafuku Asakusa's basic plan is ¥4,500 without a hair set. Upgrades such as lace, furisode or hakama are extra. Read on aiwafuku.com and ewha-yifu.com on ${OFFICIAL}.`,
   },
   {
     q: "What are Asakusa kimono rental shop hours?",
@@ -255,9 +279,10 @@ export const getStaticProps = () => ({
 
 // 27 Nov 2026 (C02): price-led title, and the page leans on the Asakusa shop comparison
 // (kimono-rental-japan covers cities). Shop rates re-read on aiwafuku.com and ewha-yifu.com.
-const TITLE = "Asakusa Kimono Rental: Prices from ¥4,000 & Best Shops";
+// 5 Dec 2026 (C01): cheapest price confirmed on a shop's own site (wargo Asakusa ¥3,300~ online) in the title.
+const TITLE = "Asakusa Kimono Rental 2026: Prices from ¥3,300 & How to Book";
 const DESC =
-  "Asakusa kimono rental from ¥4,000 (men) and ¥4,300 (women, hair set included) to ¥4,500 at shop rates, open 9:00–18:00. Compare 4 shops near Kaminarimon.";
+  "Asakusa kimono rental 2026: from ¥3,300 online (wargo, hair set included), ¥3,400 at VASARA, ¥4,000–¥4,500 at Aiwafuku and Rikawafuku, and how to book.";
 
 export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -347,7 +372,7 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Asakusa Kimono Rental (2026): <br />Prices from ¥4,000 &amp; Best Shops
+            Asakusa Kimono Rental 2026: <br />Prices from ¥3,300 &amp; How to Book
           </h1>
           <p className={styles.heroSubtitle}>
             What a rental costs at the shops&apos; own rates, when they open, when the outfit has to
@@ -376,12 +401,12 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
         {/* Lead paragraph: the whole answer, in the body rather than the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Asakusa kimono rental</strong> costs from ¥4,000 to ¥4,500 for a basic one-day plan
-            at the shops&apos; own published rates, tax included: Aiwafuku charges from ¥4,300 for women
-            (easy hair set included) and ¥4,000 for men, and Rikawafuku Asakusa ¥4,500 without a hair set.
-            Both shops are open 9:00 to 18:00 within a five-minute walk of Kaminarimon, and dressing takes
-            about 45 to 60 minutes (up to 70 at Rikawafuku). The kimono goes back the same day, by 16:30 if you start at Aiwafuku
-            before 12:00 and by 17:30 otherwise. Read on aiwafuku.com and ewha-yifu.com on {OFFICIAL}.
+            <strong>Asakusa kimono rental costs from ¥3,300 for a basic one-day plan booked online</strong>, tax
+            included, at Kyoto Kimono Rental wargo Asakusa (hair set included), and ¥3,400 at VASARA Asakusa when
+            booked online. Aiwafuku charges from ¥4,300 for women (easy hair set included) and ¥4,000 for men, and
+            Rikawafuku Asakusa ¥4,500 without a hair set; both are open 9:00 to 18:00 near Kaminarimon. Book a slot
+            on the shop&apos;s own site or a reseller, allow 45 to 60 minutes for dressing, and return the kimono the
+            same day, by 16:30 or 17:30 at Aiwafuku. Shop prices read on their own sites on {C01_CHECKED}.
           </p>
         </section>
 
@@ -436,11 +461,12 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
         {/* Official price, hours and return time */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price and hours</span>
-          <h2 className={styles.sectionTitle}>How Much Is Asakusa Kimono Rental, and When Are Shops Open?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is Asakusa Kimono Rental, and How Do You Book It?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            From ¥4,000 to ¥4,500 for a basic one-day plan, at shops open 9:00 to 18:00. These are the
-            shops&apos; own rates; Aiwafuku notes that peak dates can cost more, and upgrades such as lace,
-            furisode or hakama are extra.
+            From ¥3,300 booked online to ¥4,500 for a basic one-day plan, and you book a dressing slot online on
+            the shop&apos;s own site or through a reseller; Aiwafuku also takes walk-ins when slots are free. The
+            lowest prices are the shops&apos; online rates; Aiwafuku notes that peak dates can cost more, and
+            upgrades such as lace, furisode or hakama are extra.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -466,9 +492,9 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {PRICES_ISO}</strong> (prices and return times; hours {OFFICIAL_ISO}) · Sources:
+            <strong>Last checked: 2026-12-05</strong> (prices; return times {PRICES_ISO}; hours {OFFICIAL_ISO}) · Sources:
             https://aiwafuku.com/shop/asakusa/en-kimono-rental-asakusa/,
-            https://ewha-yifu.com/en/shops/asakusa/kimono-planlist/basic-plan/. Klook prices change by
+            https://ewha-yifu.com/en/shops/asakusa/kimono-planlist/basic-plan/, {WARGO_URL}, {VASARA_URL}. Klook prices change by
             date and are not listed here: open a listing for the figure on yours.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

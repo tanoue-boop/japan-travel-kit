@@ -216,7 +216,9 @@ const SEARCH_TERMS = {
   // Simplified Chinese; Thai results keep the English name.
   "/guides/attractions/kansai-area-pass": {
     "zh-tw": "關西地區鐵路周遊券",
-    "zh-cn": "关西地区铁路周游券",
+    // 2026-12-05 (C01): zh-cn titles with the searched form "JR关西地区周游券"; the official
+    // name 关西地区铁路周游券 moved to the H1 and description.
+    "zh-cn": "JR关西地区周游券",
     ko: "JR 간사이 패스",
     th: "JR Kansai Area Pass",
   },

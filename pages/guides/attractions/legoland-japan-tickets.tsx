@@ -32,6 +32,8 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *                                  age split, the "vary by date" note, and the
  *                                  Overnight Plan starting price
  *   legoland.jp/en/                LEGOLAND 10:00–17:00, SEA LIFE 11:00–18:00      26 Oct 2026
+ *                                  re-read 5 Dec 2026 (C01): LEGOLAND 10:00–18:00,
+ *                                  SEA LIFE 11:00–18:30 (/en/ and /en/operation/info/opening-hours/)
  *   legoland.jp FAQ (About Park)   ages 2 to 12 with their family; "over 40        26 Oct 2026
  *                                  rides, live shows and attractions"
  *   legoland.jp closure page       the dated attraction closures, and that no      26 Oct 2026
@@ -52,6 +54,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 const OWN = checkedLabel("2026-10-26");
 
 const priceRows = [
+  // First row is the answer (5 Dec 2026, C01).
+  {
+    ticket: "Answer: the 1 Day Pass",
+    adult: "¥4,900~ (19+)",
+    child: "¥3,700~ (3–18)",
+    note: "Adult advance price runs ¥4,900–¥7,300 by date on legoland.jp's 1-day calendar (26–31 Dec 2026: ¥7,300); buying at the gate costs ¥500 more",
+  },
   {
     ticket: "LEGOLAND Japan 1 Day Pass",
     adult: "¥4,900~ (19+)",
@@ -79,8 +88,8 @@ const priceRows = [
 ];
 
 const hoursRows = [
-  { venue: "LEGOLAND Japan", hours: "10:00 – 17:00", note: "The operator's stated opening time; it publishes an operation calendar with date-specific hours and notes hours may change without notice" },
-  { venue: "SEA LIFE Nagoya Aquarium", hours: "11:00 – 18:00", note: "Opens an hour later and closes an hour later than the park — which is what makes the combo work as an end to the day" },
+  { venue: "LEGOLAND Japan", hours: "10:00 – 18:00", note: "The operator's stated opening time; it publishes an operation calendar with date-specific hours and notes hours may change without notice" },
+  { venue: "SEA LIFE Nagoya Aquarium", hours: "11:00 – 18:30", note: "Opens an hour later and closes half an hour after the park — so the combo can start with the park and end at the aquarium" },
 ];
 
 const closureRows = [
@@ -105,15 +114,15 @@ const faqItems = [
   },
   {
     q: "How do I get to LEGOLAND Japan from Nagoya Station?",
-    a: `Take the Aonami Line from Nagoya Station to its southern terminus, Kinjofuto, which is adjacent to the resort. Aonami's own fare table gives the journey as 24 minutes over 15.2 km, at ¥360 for an adult and ¥180 for a child, read on ${OWN}. There is no transfer and no other train: the Aonami Line is the only railway to Kinjofuto, which also means it is the only railway out again at the end of the day, so check the last departures against the park's 17:00 close and SEA LIFE's 18:00 one. From Tokyo or Osaka, take the Tokaido Shinkansen to Nagoya — the Aonami Line platforms are in the same station complex.`,
+    a: `Take the Aonami Line from Nagoya Station to its southern terminus, Kinjofuto, which is adjacent to the resort. Aonami's own fare table gives the journey as 24 minutes over 15.2 km, at ¥360 for an adult and ¥180 for a child, read on ${OWN}. There is no transfer and no other train: the Aonami Line is the only railway to Kinjofuto, which also means it is the only railway out again at the end of the day, so check the last departures against the park's 18:00 close and SEA LIFE's 18:30 one. From Tokyo or Osaka, take the Tokaido Shinkansen to Nagoya — the Aonami Line platforms are in the same station complex.`,
   },
   {
     q: "What are LEGOLAND Japan's opening hours and closed days?",
-    a: `The operator states LEGOLAND Japan at 10:00–17:00 and SEA LIFE Nagoya Aquarium at 11:00–18:00, and notes that hours may change without notice; it publishes an operation calendar with date-specific hours. On its facility closure page as checked on ${OWN}, no park-wide closure days were listed at all — unlike Ghibli Park, which closes every Tuesday. What the closure page does list is individual attractions out of service, which is the thing actually worth checking before a date: Anchors Away was down from 30 November to 11 December 2026, Rebuild the World Center from 4 to 19 November 2026, Lost Kingdom Adventure from 9 to 13 November 2026, and Lloyd's Spinjitzu Spinners had been closed since 16 May 2025 “for the time being”.`,
+    a: `The operator states LEGOLAND Japan at 10:00–18:00 and SEA LIFE Nagoya Aquarium at 11:00–18:30, and notes that hours may change without notice; it publishes an operation calendar with date-specific hours. On its facility closure page as checked on ${OWN}, no park-wide closure days were listed at all — unlike Ghibli Park, which closes every Tuesday. What the closure page does list is individual attractions out of service, which is the thing actually worth checking before a date: Anchors Away was down from 30 November to 11 December 2026, Rebuild the World Center from 4 to 19 November 2026, Lost Kingdom Adventure from 9 to 13 November 2026, and Lloyd's Spinjitzu Spinners had been closed since 16 May 2025 “for the time being”.`,
   },
   {
     q: "Is the SEA LIFE Nagoya combo ticket worth adding?",
-    a: `On the listed starting prices, the combo is ¥800 more than the park alone for both an adult and a child — ¥5,700~ against ¥4,900~, and ¥4,500~ against ¥3,700~ — while a SEA LIFE-only ticket starts at ¥1,800~ for an adult and ¥1,400~ for a child. Read on ${OWN}. Both sets of figures are “from” prices that vary by date, so check your own date rather than assuming the ¥800 gap holds. The timing argument is stronger than the price one anyway: SEA LIFE is open until 18:00 against the park's 17:00, and it sits at the resort entrance, so it absorbs the hour after the park shuts rather than competing with it.`,
+    a: `On the listed starting prices, the combo is ¥800 more than the park alone for both an adult and a child — ¥5,700~ against ¥4,900~, and ¥4,500~ against ¥3,700~ — while a SEA LIFE-only ticket starts at ¥1,800~ for an adult and ¥1,400~ for a child. Read on ${OWN}. Both sets of figures are “from” prices that vary by date, so check your own date rather than assuming the ¥800 gap holds. The timing argument is stronger than the price one anyway: SEA LIFE is open until 18:30 against the park's 18:00, and it sits at the resort entrance, so it absorbs the end of the day rather than competing with it.`,
   },
   {
     q: "Should I buy a Skip Pass for LEGOLAND Japan?",
@@ -121,20 +130,22 @@ const faqItems = [
   },
   {
     q: "Is it worth staying at the LEGOLAND Japan Hotel?",
-    a: `It answers a real problem with this park, which is that 10:00 to 17:00 is a short day for a family that has travelled to Nagoya to get there. The operator sells an Overnight Plan from ¥16,150~ per person that includes breakfast and two-day combo tickets, read on ${OWN} — so the comparison is not “hotel versus no hotel” but “one day plus a hotel night versus two park days with the Aonami Line twice”. If you are coming from Tokyo or Osaka by shinkansen, that second morning is usually the difference between seeing the park and rushing it.`,
+    a: `It answers a real problem with this park, which is that 10:00 to 18:00 is a short day for a family that has travelled to Nagoya to get there. The operator sells an Overnight Plan from ¥16,150~ per person that includes breakfast and two-day combo tickets, read on ${OWN} — so the comparison is not “hotel versus no hotel” but “one day plus a hotel night versus two park days with the Aonami Line twice”. If you are coming from Tokyo or Osaka by shinkansen, that second morning is usually the difference between seeing the park and rushing it.`,
   },
   {
     q: "Can I do LEGOLAND Japan and Ghibli Park on the same trip?",
-    a: `Yes, on separate days. They are on opposite sides of Nagoya: LEGOLAND is south-west at Kinjofuto on the Aonami Line, 24 minutes from Nagoya Station, and Ghibli Park is east, reached via the Higashiyama subway line to Fujigaoka and then the Linimo. Both are full-day parks closing at 17:00, so a single day would short-change both. A Nagoya Station base is the clean answer, since both runs start there — and plan around Ghibli Park's Tuesday closure first, because that one is fixed while LEGOLAND's pricing moves by date.`,
+    a: `Yes, on separate days. They are on opposite sides of Nagoya: LEGOLAND is south-west at Kinjofuto on the Aonami Line, 24 minutes from Nagoya Station, and Ghibli Park is east, reached via the Higashiyama subway line to Fujigaoka and then the Linimo. Both are full-day parks, so a single day would short-change both. A Nagoya Station base is the clean answer, since both runs start there — and plan around Ghibli Park's Tuesday closure first, because that one is fixed while LEGOLAND's pricing moves by date.`,
   },
 ];
 
-const TITLE = "LEGOLAND Japan Tickets 2026: Prices from ¥4,900 & Hours";
+// 5 Dec 2026 (task jtk-20261205-C01): "Price, Hours & Nagoya Access" in the title, with the
+// 1 Day Pass price in the first body paragraph.
+const TITLE = "LEGOLAND Japan Tickets 2026: Price, Hours & Nagoya Access";
 const DESCRIPTION =
-  "LEGOLAND Japan 1 Day Pass from ¥4,900 adult (19+) and ¥3,700 child (3–18); online rates vary by date. Open 10:00–17:00, 24 min from Nagoya Station.";
+  "LEGOLAND Japan tickets 2026: 1 Day Pass from ¥4,900 adult (19+) and ¥3,700 child (3–18), by date. Open 10:00–18:00, Aonami Line 24 min from Nagoya.";
 // Task jtk-20261127-C01: the 1 Day Pass, combo and SEA LIFE prices re-read on
-// legoland.jp/en/tickets/ on this date — unchanged from OWN.
-const PRICES_RECHECKED = "2026-11-27";
+// legoland.jp/en/tickets/ on this date — unchanged from OWN. Re-read again 5 Dec 2026 (C01).
+const PRICES_RECHECKED = "2026-12-05";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/legoland-japan-tickets") } });
 
@@ -174,7 +185,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/attractions/legoland-japan-tickets",
-              headline: "LEGOLAND Japan Tickets (2026): Prices and Is It Worth It?",
+              headline: TITLE,
               description: DESCRIPTION,
               updated,
             }),
@@ -226,11 +237,11 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            LEGOLAND Japan Tickets 2026: <br />Prices from ¥4,900 &amp; Hours
+            LEGOLAND Japan Tickets 2026: <br />Price, Hours &amp; Nagoya Access
           </h1>
           <p className={styles.heroSubtitle}>
             A park built for 2 to 12-year-olds, priced by calendar date, 24 minutes from Nagoya Station —
-            and closing at 17:00, which is the part that decides your booking.
+            and closing at 18:00, which is the part that decides your booking.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Operator prices", "Ages 2–12"].map((t) => (
@@ -252,6 +263,16 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
           </p>
         </div>
 
+        {/* 5 Dec 2026 (C01): the answer in the first body paragraph. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            <strong>A LEGOLAND Japan 1 Day Pass costs from ¥4,900 for adults (19+) and ¥3,700 for children (3–18)</strong>{" "}
+            on legoland.jp, and the online rate varies by date. The park is open 10:00–18:00 (SEA LIFE Nagoya
+            11:00–18:30), and Kinjofuto Station next to the gates is 24 minutes and ¥360 from Nagoya Station on the
+            Aonami Line. Prices read on legoland.jp on {PRICES_RECHECKED}.
+          </p>
+        </section>
+
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -269,7 +290,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Hours</p>
-                <p className={styles.verdictStatValue}>10:00–17:00 (SEA LIFE to 18:00)</p>
+                <p className={styles.verdictStatValue}>10:00–18:00 (SEA LIFE to 18:30)</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>From Nagoya Station</p>
@@ -280,7 +301,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
               <strong>In short:</strong> a LEGOLAND Japan 1 Day Pass costs from <strong>¥4,900</strong> for an
               adult (19+) and <strong>¥3,700</strong> for a child aged 3 to 18 on legoland.jp, checked{" "}
               {PRICES_RECHECKED}, and the online rate varies by date — so price your own date rather than
-              a headline figure. The park runs 10:00 to 17:00, which is short enough that the hotel package
+              a headline figure. The park runs 10:00 to 18:00, which is short enough that the hotel package
               with two-day tickets is the booking worth comparing if you have travelled to get there.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -311,12 +332,12 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
             over 40 rides, live shows and attractions. It is in Nagoya&apos;s Minato ward, reached only by the{" "}
             <strong>Aonami Line</strong> — <strong>24 minutes</strong> and <strong>¥360</strong> from Nagoya
             Station to Kinjofuto, which is next to the gates. Opening hours are{" "}
-            <strong>10:00 to 17:00</strong>, with SEA LIFE Nagoya 11:00 to 18:00.
+            <strong>10:00 to 18:00</strong>, with SEA LIFE Nagoya 11:00 to 18:30.
           </p>
           <p className={styles.bodyText}>
             The rest of this page is the part a price cannot tell you: which ticket to pick for your party,
             what the date-based pricing means in practice, which attractions are out of service on the dates
-            the operator has already published, and why a 17:00 close changes the booking decision for anyone
+            the operator has already published, and why an 18:00 close changes the booking decision for anyone
             arriving by shinkansen.
           </p>
         </section>
@@ -324,7 +345,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
         {/* Prices */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>LEGOLAND Japan Ticket Prices</h2>
+          <h2 className={styles.sectionTitle}>How Much Is a LEGOLAND Japan Ticket by Type?</h2>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -371,9 +392,10 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
         {/* Hours */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Hours</span>
-          <h2 className={styles.sectionTitle}>Opening Hours and Closed Days</h2>
+          <h2 className={styles.sectionTitle}>What Are LEGOLAND Japan&apos;s Opening Hours?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The hour&apos;s difference between the two venues is the one scheduling fact worth building the
+            LEGOLAND Japan is open 10:00 to 18:00 and SEA LIFE Nagoya 11:00 to 18:30, on the operator&apos;s own
+            site. The difference between the two venues is the one scheduling fact worth building the
             day around — SEA LIFE is still open after the park has shut.
           </p>
           <div className={styles.tableWrap}>
@@ -398,6 +420,13 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-05 —{" "}
+            <a href="https://www.legoland.jp/en/operation/info/opening-hours/" target="_blank" rel="noopener noreferrer">
+              legoland.jp/en/operation/info/opening-hours/
+            </a>
+            . The 1-day price calendar on legoland.jp lists a price for every December 2026 date.
+          </p>
           <p className={styles.bodyText}>
             On closed days the answer is unusual for a Japanese theme park: on LEGOLAND&apos;s own
             facility closure page as checked on {OWN}, <strong>no park-wide closure days were listed at all</strong> —
@@ -467,7 +496,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/ghibli-park-tickets">Ghibli Park</Link>, an hour east of Nagoya,
             which is built for adult visitors as much as for young ones and has a very different booking
             problem. If you are travelling with children in that 2-to-12 band, the question is not whether
-            the park is worth it but whether one 10:00-to-17:00 day is enough of it.
+            the park is worth it but whether one 10:00-to-18:00 day is enough of it.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={legolandJapanTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -492,7 +521,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             That single-line access is worth a thought at the end of the day rather than the start. The park
-            closes at 17:00 and SEA LIFE at 18:00, and everyone leaving is on the same train — so if your
+            closes at 18:00 and SEA LIFE at 18:30, and everyone leaving is on the same train — so if your
             evening involves a shinkansen out of Nagoya, leave more slack than the 24 minutes suggests. From
             Tokyo or Osaka the Tokaido Shinkansen puts you in the same station complex as the Aonami Line
             platforms; our{" "}
@@ -505,7 +534,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
         <KlookTripPrep
           label="Booked alongside"
           heading="What Else Does a LEGOLAND Japan Day Need Booked?"
-          intro="The ticket is the easy part — it is on sale for any date. What actually decides the day is whether you have one 10:00-to-17:00 window or two, and where you sleep the night before."
+          intro="The ticket is the easy part — it is on sale for any date. What actually decides the day is whether you have one 10:00-to-18:00 window or two, and where you sleep the night before."
           items={legolandJapanTripPrep}
         />
 
@@ -566,7 +595,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
         {/* Klook tours */}
         <KlookTourPicks
           heading="The Rest of a Nagoya Trip"
-          intro="A 17:00 close leaves an evening, and a travel day either side. These are the bookings that follow — the hotel at the resort gates, the queue-skip for a school-holiday date, and the regional pass if LEGOLAND is one stop of a Chubu trip."
+          intro="An 18:00 close leaves an evening, and a travel day either side. These are the bookings that follow — the hotel at the resort gates, the queue-skip for a school-holiday date, and the regional pass if LEGOLAND is one stop of a Chubu trip."
           tours={[legolandJapanHotelPackage, legolandJapanSkipPass, shoryudoHighwayBusPass]}
         />
 
@@ -716,7 +745,7 @@ export default function LegolandJapanTicketsPage({ updated }: { updated: PageUpd
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>Price your own date, not a headline</h2>
             <p className={styles.ctaBannerDesc}>
-              LEGOLAND Japan&apos;s own rates move with the calendar, and the park shuts at 17:00. Compare a
+              LEGOLAND Japan&apos;s own rates move with the calendar, and the park shuts at 18:00. Compare a
               single-day ticket against the hotel package with two-day tickets before you decide which one
               your trip actually needs.
             </p>

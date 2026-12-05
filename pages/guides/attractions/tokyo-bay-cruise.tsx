@@ -163,6 +163,13 @@ const FARES_CHECKED = checkedLabel(FARES_ISO);
  * dinner plan pages on symphony-cruise.co.jp, and yakatabune-kumiai.jp.
  */
 const fareRows = [
+  // 5 Dec 2026 (C01): the dinner / night answer as the first row.
+  {
+    boat: "Answer: dinner cruise from ¥13,000 (yakatabune) or ¥14,000 (Symphony); night view without dinner ¥4,400",
+    fare: "¥600 (water bus) to about ¥15,000",
+    time: "20 min to 2 hr 30 min",
+    source: "Operators' sites",
+  },
   {
     boat: "Cheapest Tokyo Bay cruise: Tokyo Cruise water bus, Hinode Pier → Odaiba Seaside Park",
     fare: "¥600 adult / ¥300 child",
@@ -215,6 +222,14 @@ const fareRows = [
 
 const faqItems = [
   {
+    q: "How much is a Tokyo Bay dinner cruise?",
+    a: "From ¥13,000 per adult on a yakatabune houseboat with the meal and free-flowing drinks, or from ¥14,000 on weekdays (¥15,000 at weekends) for the Symphony's Italian dinner course, 19:00–21:30 from Hinode Pier. Read on the operators' own sites on 5 Dec 2026.",
+  },
+  {
+    q: "Is there a Tokyo Bay night cruise without dinner?",
+    a: "Yes. The Symphony sells boarding-only seats on its 19:00–21:30 sailing for ¥4,400 per adult and on its 16:20–18:20 sunset sailing for ¥3,600. Read on symphony-cruise.co.jp on 5 Dec 2026.",
+  },
+  {
     q: "How much is a Tokyo Bay cruise?",
     a: `From ¥600 to about ¥15,000 per adult, depending on the boat. The Tokyo Cruise water bus from Hinode Pier to Odaiba Seaside Park is ¥600 (about 20 minutes); the Symphony sells boarding-only seats from ¥1,800 on its 50-minute afternoon sailing to ¥4,400 on its dinner sailing, with a dinner course from ¥14,000 on weekdays; and a yakatabune houseboat is usually ¥13,000 with the meal and drinks included. Read on the operators' own sites on ${FARES_CHECKED}.`,
   },
@@ -244,9 +259,11 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/tokyo-bay-cruise") },
 });
 
-const TITLE = "Tokyo Bay Cruise Price 2026: Odaiba, Symphony, Water Bus";
+// 5 Dec 2026 (task jtk-20261205-C01): dinner and night cruise prices lead the title and the first paragraph.
+const TITLE = "Tokyo Bay Cruise 2026: Dinner & Night Cruise Prices";
 const DESC =
-  "Tokyo Bay cruise prices: water bus Hinode–Odaiba ¥600, Symphony from ¥1,800 boarding only, yakatabune ¥13,000. Book on Klook or with the operator.";
+  "Tokyo Bay cruise prices 2026: dinner cruise from ¥13,000 (yakatabune) or ¥14,000 (Symphony), night cruise boarding only ¥4,400, water bus to Odaiba ¥600.";
+const C01_CHECKED = checkedLabel("2026-12-05");
 /** The water-bus fares in the hero, re-read on suijobus.co.jp/en/price/ for task jtk-20261110-C01. */
 const WATER_BUS_CHECKED = checkedLabel("2026-11-10");
 
@@ -338,7 +355,7 @@ export default function TokyoBayCruisePage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo Bay Cruise (2026): <br />Prices, Odaiba Boats and Dinner Cruises
+            Tokyo Bay Cruise 2026: <br />Dinner &amp; Night Cruise Prices
           </h1>
           <p className={styles.heroSubtitle}>
             To ride cheaply, take the Tokyo Cruise water bus (Hinode Pier to Odaiba Seaside Park, ¥600, about
@@ -370,12 +387,12 @@ export default function TokyoBayCruisePage({ updated }: { updated: PageUpdated }
         {/* Answer-first block, added 18 Nov 2026: opening answer, official fare table, landing-query H2s. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>A Tokyo Bay cruise costs ¥600 to about ¥15,000 per adult</strong>, depending on the boat.
-            The cheapest is the Tokyo Cruise water bus from Hinode Pier to Odaiba Seaside Park at{" "}
-            <strong>¥600 for about 20 minutes</strong>; the Symphony restaurant ship sells boarding-only seats
-            from <strong>¥1,800</strong> (50-minute afternoon sailing) to <strong>¥4,400</strong> (dinner
-            sailing), and a yakatabune houseboat is usually <strong>¥13,000</strong> with dinner and drinks
-            included. Fares read on the operators&apos; own sites on {FARES_CHECKED}.
+            <strong>A Tokyo Bay dinner cruise costs from ¥13,000 per adult on a yakatabune houseboat</strong> (meal and
+            free-flowing drinks included) <strong>or from ¥14,000 on the Symphony</strong> (Italian course, 19:00–21:30,
+            ¥15,000 at weekends). For the night view without dinner, the Symphony&apos;s 19:00 sailing is{" "}
+            <strong>¥4,400 boarding only</strong>, and the cheapest boat on the bay is the Tokyo Cruise water bus from
+            Hinode Pier to Odaiba Seaside Park at <strong>¥600 for about 20 minutes</strong>. Fares read on the
+            operators&apos; own sites on {C01_CHECKED}.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -401,7 +418,7 @@ export default function TokyoBayCruisePage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-18. Official sources:{" "}
+            Last checked: 2026-12-05. Official sources:{" "}
             <a href="https://www.suijobus.co.jp/en/price/" target="_blank" rel="noopener noreferrer">suijobus.co.jp/en/price</a>,{" "}
             <a href="https://www.symphony-cruise.co.jp/cruising_plan/dinner/dinner_2025/" target="_blank" rel="noopener noreferrer">symphony-cruise.co.jp</a>,{" "}
             <a href="https://www.yakatabune-kumiai.jp/" target="_blank" rel="noopener noreferrer">yakatabune-kumiai.jp</a>.
@@ -413,7 +430,30 @@ export default function TokyoBayCruisePage({ updated }: { updated: PageUpdated }
             ¥600 at the bottom and about ¥15,000 at the top for an adult. A seat with no meal costs ¥600 to
             ¥2,600 on the Tokyo Cruise water buses and ¥1,800 to ¥4,400 on the Symphony; with dinner, the
             Symphony&apos;s Italian course starts at ¥14,000 on weekdays (¥15,000 at weekends) and a yakatabune
-            is usually ¥13,000 including drinks. All read {FARES_CHECKED}.
+            is usually ¥13,000 including drinks. All read {C01_CHECKED}.
+          </p>
+
+          <h2 className={styles.sectionTitle}>How Much Is a Tokyo Bay Dinner Cruise?</h2>
+          <p className={styles.bodyText}>
+            From ¥13,000 per adult on a yakatabune houseboat, with the meal and free-flowing drinks included, or from
+            ¥14,000 on weekdays (¥15,000 at weekends and holidays) for the Symphony&apos;s Italian dinner course on the
+            19:00–21:30 sailing from Hinode Pier. A yakatabune for two is booked as a joined boat (noriai), because a
+            private charter needs at least 10 adults. Read {C01_CHECKED}.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={tokyoBayDinnerCruiseSymphony.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check the Symphony dinner cruise on Klook →
+            </KlookLink>
+            <KlookLink href={tokyoBayYakatabuneDinnerCruise.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check yakatabune dinner cruises on Klook →
+            </KlookLink>
+          </div>
+
+          <h2 className={styles.sectionTitle}>Is There a Tokyo Bay Night Cruise Without Dinner?</h2>
+          <p className={styles.bodyText}>
+            Yes: the Symphony sells a boarding-only ticket on its 19:00–21:30 dinner sailing for ¥4,400 per adult
+            (¥2,200 per child), so you see Rainbow Bridge and the lit skyline without buying the course. The
+            16:20–18:20 sunset sailing is ¥3,600 boarding only. Read on symphony-cruise.co.jp on {C01_CHECKED}.
           </p>
 
           <h2 className={styles.sectionTitle}>Which Tokyo Bay Cruise Goes to Odaiba?</h2>

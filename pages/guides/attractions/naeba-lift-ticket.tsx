@@ -15,9 +15,15 @@ import { naebaNaritaBusLiftTicket } from "../../../lib/klook-links-a35";
 // tickets cannot ride the Dragondola or use Kagura; adults are junior high school and older; online sales to
 // 23:00 the day before; no changes or refunds after purchase). No Klook price is printed (Klook answers with 403).
 const ROUTE = "/guides/attractions/naeba-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+// 5 Dec 2026 (task jtk-20261205-C01): the lift page answered empty to a direct read, so prices and season were
+// re-read through the search index on the same domain (unchanged). Access: princehotels.com/naeba/map-direction/
+// gives about 40 min from Echigo-Yuzawa Station and about 2 hours from Tokyo by shinkansen and bus; the Japanese
+// access page lists a free shuttle for hotel guests only (11 Dec 2026-4 Apr 2027) and says public bus fares for the
+// winter will be announced later; taxi about 11,000.
+const CHECKED = checkedLabel("2026-12-05");
 const OFFICIAL = "https://www.princehotels.co.jp/ski/naeba/winter/lift/";
-const HOURS = "https://www.princehotels.co.jp/ski/naeba/winter/lift/";
+const HOURS = "https://www.princehotels.co.jp/naeba/access/";
+const ACCESS_EN = "https://www.princehotels.com/naeba/map-direction/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -29,22 +35,23 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Naeba lift ticket"
-      title="Naeba Lift Ticket Prices 2026-27: Mt. Naeba & Kagura Pass"
-      description="Naeba lift tickets 2026-27: ¥9,800 a day for adults, ¥11,800 for the Mt. Naeba pass with Kagura, free for children up to elementary school. Season dates."
-      h1={<>Naeba Lift Ticket Prices 2026-27: <br />Mt. Naeba &amp; Kagura Pass</>}
+      title="Naeba Ski Resort 2026-27: Lift Ticket Price & Access"
+      description="Naeba Ski Resort lift ticket 2026-27: ¥9,800 a day for adults, ¥11,800 with Kagura, children free; open 18 December. About 40 min from Echigo-Yuzawa."
+      h1={<>Naeba Ski Resort 2026-27: <br />Lift Ticket Price &amp; Access</>}
       subtitle="What a day at Naeba costs in 2026-27, when the Mt. Naeba pass with Kagura is worth it, and the Dragondola dates."
       badges={[`Checked ${CHECKED}`, "¥9,800 a day", "Kids ride free"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Naeba area one-day ticket is ¥9,800 for adults</strong> at the window in 2026-27. The
+            A <strong>Naeba Ski Resort one-day lift ticket is ¥9,800 for adults</strong> at the window in 2026-27, and the
             <strong> Mt. Naeba one-day ticket, ¥11,800</strong>, adds Kagura (Kagura, Mitsumata and Tashiro) by the
-            Dragondola. An 8-hour ticket is ¥8,300 and a 4-hour ticket ¥6,300. Children up to elementary school age
-            ride free with a ticket from the counter.
+            Dragondola. The season runs from 18 December 2026 to 4 April 2027, and Naeba is about 40 minutes by road
+            from Echigo-Yuzawa Station, about 2 hours from Tokyo by shinkansen and bus.
           </p>
           <p className={styles.bodyText}>
-            The season runs from 18 December 2026 to 4 April 2027. Tickets bought online cannot be changed or refunded.
+            An 8-hour ticket is ¥8,300 and a 4-hour ticket ¥6,300. Children up to elementary school age ride free with a
+            ticket from the counter. Tickets bought online cannot be changed or refunded.
             Klook sells a Naeba day ticket packaged with the direct bus from Narita Airport. Naeba Ski Resort, checked{" "}
             {CHECKED}.
           </p>
@@ -66,7 +73,7 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is a Naeba lift ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Window prices for 2026-27. Adults are junior high school age and older. Members of SEIBU PRINCE CLUB (free
@@ -76,6 +83,7 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
           table: {
             head: ["Ticket", "Adult", "Child (to elementary)"],
             rows: [
+              ["Answer: Naeba area 1 day (Kagura +¥2,000)", "¥9,800", "Free"],
               ["Naeba area 1 day", "¥9,800", "Free"],
               ["Mt. Naeba 1 day (Naeba + Kagura)", "¥11,800", "Free"],
               ["Naeba area 8 hours", "¥8,300", "Free"],
@@ -85,8 +93,8 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-05.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.{" "}
                 Klook sells the ticket with the Narita Airport bus as one package, at its own price.
               </>
             ),
@@ -99,10 +107,37 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
             <p className={styles.bodyText}>
               The 2026-27 season runs from 18 December 2026 to 4 April 2027. The Dragondola to Kagura runs from 26 December
               2026 to 22 March 2027. A one-day ticket is valid until the lifts close that day. Online tickets are sold
-              until 11 p.m. the day before.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              until 11 p.m. the day before.
             </p>
           ),
+        },
+        {
+          label: "Access",
+          title: "How do I get to Naeba from Tokyo and Echigo-Yuzawa?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Take the Joetsu Shinkansen to Echigo-Yuzawa, then about 40 minutes by road; Naeba gives about 2 hours from
+              Tokyo in all. The free shuttle from Echigo-Yuzawa is for Naeba Prince Hotel guests only, and on {CHECKED}{" "}
+              Naeba&apos;s{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>access page</a> said the winter public bus
+              fares would be announced later. Klook&apos;s package adds a direct bus from Narita Airport.
+            </p>
+          ),
+          table: {
+            head: ["Route", "Time", "Note"],
+            rows: [
+              ["Answer: Tokyo → Echigo-Yuzawa (shinkansen) → Naeba", "About 2 hours", "Public bus fare not yet announced"],
+              ["Echigo-Yuzawa Station → Naeba, hotel shuttle", "About 40 min", "Free, hotel guests only, 11 Dec 2026–4 Apr 2027"],
+              ["Echigo-Yuzawa Station → Naeba, taxi", "About 40 min", "About ¥11,000"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-05.{" "}
+                <a href={ACCESS_EN} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{ACCESS_EN}</a>{" "}·{" "}
+                <a href={HOURS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{HOURS}</a>.
+              </>
+            ),
+          },
           ctas: [{ href: naebaNaritaBusLiftTicket.url, label: "Book the Naeba lift ticket on Klook →" }],
         },
       ]}
@@ -133,8 +168,8 @@ export default function NaebaLiftTicketPage({ updated }: { updated: PageUpdated 
           a: "The season is scheduled from 18 December 2026 to 4 April 2027. The Dragondola runs from 26 December 2026 to 22 March 2027.",
         },
         {
-          q: "Can I get a refund on an online ticket?",
-          a: "No. Naeba says tickets cannot be changed, cancelled or refunded after purchase.",
+          q: "How do I get to Naeba from Echigo-Yuzawa Station?",
+          a: "About 40 minutes by road. The free shuttle is for Naeba Prince Hotel guests only; a taxi is about ¥11,000, and winter public bus fares had not been announced on 5 Dec 2026.",
         },
         {
           q: "How much is the Dragondola without skiing?",

@@ -1809,7 +1809,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kiroro-lift-ticket",
     badge: "Ski",
-    title: "Kiroro Lift Ticket Prices 2026-27: Day Pass & Bus",
+    title: "Kiroro Lift Ticket 2026-27: Price, Opening & Sapporo Bus",
     desc: "Opens 28 Nov 2026: ¥9,200 a day for adults from 12 Dec, ¥5,800 early, 4 hours ¥7,800; a ¥500 KIROCA deposit; the shuttle package from Sapporo.",
     group: "experiences",
     city: "other",
@@ -1841,7 +1841,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sapporo-kokusai-lift-ticket",
     badge: "Ski",
-    title: "Sapporo Kokusai Ski Resort 2026-27: Lift Ticket Prices",
+    title: "Sapporo Kokusai Ski Resort 2026-27: Lift Ticket Price & Bus",
     desc: "Above Jozankei: ¥7,000 a day for adults or ¥6,700 online, ¥2,800 for elementary pupils; season 20 Nov 2026 to 5 May 2027; ¥500 card deposit.",
     group: "experiences",
     city: "other",
@@ -1882,7 +1882,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/naeba-lift-ticket",
     badge: "Ski",
-    title: "Naeba Lift Ticket Prices 2026-27: Mt. Naeba & Kagura Pass",
+    title: "Naeba Ski Resort 2026-27: Lift Ticket Price & Access",
     desc: "Season 18 Dec–4 Apr: ¥9,800 a day for adults, ¥11,800 for the Mt. Naeba ticket with Kagura by the Dragondola; free up to elementary school.",
     group: "daytrips",
     city: "other",
@@ -1906,7 +1906,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/fujiten-lift-ticket",
     badge: "Ski",
-    title: "Fujiten Lift Ticket Prices 2026-27: Day, Night & 4 Hour",
+    title: "Fujiten Snow Resort 2026-27: Lift Ticket Price & Opening",
     desc: "Mt. Fuji slope: ¥5,800 a day for adults on weekdays, ¥6,800 on weekends, night ¥3,000; ¥500 IC deposit; opens mid-December.",
     group: "daytrips",
     city: "other",

@@ -695,7 +695,7 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             First visit or sunset: SHIBUYA SKY. Rain, height or Mt. Fuji: Tokyo Skytree. Late night or a
             cheaper ticket: Tokyo Tower. No budget at all: Tocho. For the skyline from water level instead,
-            a <Link href="/guides/attractions/tokyo-bay-cruise">Tokyo Bay cruise</Link> starts at ¥600 on the
+            a <Link href="/guides/attractions/tokyo-bay-cruise">Tokyo Bay cruise</Link> starts at ¥600, a dinner cruise at ¥13,000, on the
             Hinode Pier to Odaiba water bus. On the same side of the bay, <Link href="/guides/attractions/teamlab-planets-tickets">teamLab Planets tickets</Link> are sold by date and
             time slot only, so book that slot before you fix an evening deck.
           </p>

@@ -13,9 +13,16 @@ import { sapporoKokusaiLiftTicket, teineBusLiftTicket, shiroiKoibitoParkTicket }
 // 4-hour general 6,500 / 6,200, spring 6,000 / 5,700; Sky Cabin round trip adult 3,200; IC card deposit 500 yen
 // added; address 937 Jozankei, Minami-ku, Sapporo). No Klook price (403).
 const ROUTE = "/guides/attractions/sapporo-kokusai-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+// 5 Dec 2026 (task jtk-20261205-C01): prices re-read unchanged on /price/; /access/ names the Hokkaido Chuo Bus /
+// Jotetsu Bus "Kokusai Ski Resort Line" (reservation required, 20 Nov 2026-5 May 2027), with fares and times on the
+// operators' own ski-bus pages: one way adult 2,200 from the Sapporo Station hotels (Keio Plaza-Tokyu REI), 1,900
+// from Makomanai, 1,400 from Jozankei; 1 h 37 min from Sapporo Station; round-trip bus + 1-day lift pack 9,800.
+// The top page showed the resort open 9:00-17:00 on 5 Dec; the planned opening was 20 Nov 2026.
+const CHECKED = checkedLabel("2026-12-05");
 const OFFICIAL = "https://www.sapporo-kokusai.jp/price/";
-const HOURS = "https://www.sapporo-kokusai.jp/price/";
+const HOURS = "https://www.sapporo-kokusai.jp/access/";
+const BUS_URL = "https://teikan.chuo-bus.co.jp/en/ski_bus/sapporo-kokusai/";
+const BUS_URL_JOTETSU = "https://www.jotetsu.co.jp/bus/ski_bus/kokusai_ski.html";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -27,22 +34,25 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Sapporo Kokusai lift ticket"
-      title="Sapporo Kokusai Ski Resort 2026-27: Lift Ticket Prices"
-      description="Sapporo Kokusai lift ticket 2026-27: ¥7,000 a day for adults or ¥6,700 online, ¥2,800 for elementary pupils, open to 5 May. Plus the 4-hour ticket."
-      h1={<>Sapporo Kokusai Ski Resort 2026-27: <br />Lift Ticket Prices</>}
-      subtitle="What a day at Sapporo Kokusai above Jozankei costs in 2026-27, by age, online against the counter, and the Sky Cabin for non-skiers."
-      badges={[`Checked ${CHECKED}`, "¥6,700 online", "Open to 5 May"]}
+      title="Sapporo Kokusai Ski Resort 2026-27: Lift Ticket Price & Bus"
+      description="Sapporo Kokusai Ski Resort lift ticket 2026-27: ¥7,000 a day for adults (¥6,700 online), season 20 Nov–5 May, ski bus from Sapporo Station ¥2,200."
+      h1={<>Sapporo Kokusai Ski Resort 2026-27: <br />Lift Ticket Price &amp; Bus</>}
+      subtitle="What a day at Sapporo Kokusai above Jozankei costs in 2026-27, by age, online against the counter, the ski bus from Sapporo and the Sky Cabin for non-skiers."
+      badges={[`Checked ${CHECKED}`, "¥6,700 online", "Bus ¥2,200 from Sapporo"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>Sapporo Kokusai one-day ticket is ¥7,000 for adults, or ¥6,700 bought online</strong>, from
-            20 November 2026 to 31 March 2027, and ¥6,500 (¥6,200 online) from 1 April to 5 May 2027. Elementary school
-            children pay ¥2,800 and junior and senior high school students ¥4,000. Preschool children ride free.
+            A <strong>Sapporo Kokusai Ski Resort one-day lift ticket is ¥7,000 for adults, or ¥6,700 bought online</strong>,
+            from 20 November 2026 to 31 March 2027, and ¥6,500 (¥6,200 online) from 1 April to 5 May 2027. The 2026-27
+            season was scheduled to open on 20 November 2026 and the resort was open, 9:00–17:00, on 5 December. The
+            reservation-only ski bus from the Sapporo Station hotels takes 1 hour 37 minutes and costs ¥2,200 one way.
           </p>
           <p className={styles.bodyText}>
-            Add a ¥500 deposit for the IC card, refunded when you return it. The resort is at Jozankei in Minami-ku,
-            in the south of Sapporo city. Klook sells a Sapporo Kokusai lift ticket. Sapporo Kokusai, checked {CHECKED}.
+            Elementary school children pay ¥2,800 and junior and senior high school students ¥4,000; preschool children
+            ride free. Add a ¥500 deposit for the IC card, refunded when you return it. The resort is at Jozankei in
+            Minami-ku, in the south of Sapporo city. Klook sells a Sapporo Kokusai lift ticket. Sapporo Kokusai and the bus
+            operators, checked {CHECKED}.
           </p>
         </>
       }
@@ -62,7 +72,7 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is a Sapporo Kokusai lift ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Seniors aged 60 and over pay ¥6,000 (¥5,700 online), and those aged 65 and over ¥5,700 (¥5,400 online),
@@ -73,6 +83,7 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
           table: {
             head: ["1-day ticket", "Counter", "Online"],
             rows: [
+              ["Answer: adult 1 day, main season", "¥7,000", "¥6,700"],
               ["Adult (20 Nov–31 Mar)", "¥7,000", "¥6,700"],
               ["Adult (1 Apr–5 May)", "¥6,500", "¥6,200"],
               ["Senior 60+", "¥6,000", "¥5,700"],
@@ -83,23 +94,53 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-05.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.{" "}
                 Prices do not include the ¥500 IC card deposit. Klook sells the lift ticket at its own price.
               </>
             ),
           },
         },
         {
-          label: "Hours and access",
-          title: "When is the season and where is it?",
+          label: "Season",
+          title: "When does Sapporo Kokusai open for 2026-27?",
           body: (
             <p className={styles.bodyText}>
-              The regular period runs from 20 November 2026 to 31 March 2027 and the spring period from 1 April to
-              5 May 2027. The resort is at 937 Jozankei, Minami-ku, Sapporo, above the Jozankei hot spring area.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              The 2026-27 season was scheduled from 20 November 2026 to 5 May 2027, and the resort was open 9:00–17:00
+              when checked on {CHECKED}. The regular price period runs to 31 March 2027 and the spring period from
+              1 April. The resort is at 937 Jozankei, Minami-ku, Sapporo, above the Jozankei hot spring area.
             </p>
           ),
+        },
+        {
+          label: "Bus",
+          title: "Is there a bus from Sapporo to Sapporo Kokusai?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Yes. Hokkaido Chuo Bus and Jotetsu Bus run the Kokusai Ski Resort Line from the Sapporo Station hotels via
+              Makomanai and Jozankei, from 20 November 2026 to 5 May 2027. Seats must be reserved, and fares are one way
+              only. The resort&apos;s{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>access page</a> also lists seasonal
+              shuttles from Sapporo hotels.
+            </p>
+          ),
+          table: {
+            head: ["Kokusai Ski Resort Line", "Adult one way", "Time"],
+            rows: [
+              ["Answer: from the Sapporo Station hotels", "¥2,200", "1 h 37 min"],
+              ["From Makomanai Station", "¥1,900", "—"],
+              ["From Jozankei", "¥1,400", "—"],
+              ["Round-trip bus + 1-day lift pack (bus operator)", "¥9,800", "—"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-05.{" "}
+                <a href={BUS_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{BUS_URL}</a>{" "}·{" "}
+                <a href={BUS_URL_JOTETSU} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{BUS_URL_JOTETSU}</a>.
+                Stops in central Sapporo run from Keio Plaza Hotel to Sapporo Tokyu REI Hotel.
+              </>
+            ),
+          },
           ctas: [{ href: sapporoKokusaiLiftTicket.url, label: "Book Sapporo Kokusai on Klook →" }],
         },
       ]}
@@ -123,12 +164,12 @@ export default function SapporoKokusaiLiftTicketPage({ updated }: { updated: Pag
           a: `A one-day adult ticket is ¥7,000 at the counter or ¥6,700 online from 20 Nov 2026 to 31 Mar 2027. Checked ${CHECKED}.`,
         },
         {
-          q: "When is Sapporo Kokusai open?",
-          a: "From 20 November 2026 to 5 May 2027, with spring prices from 1 April.",
+          q: "When does Sapporo Kokusai open for 2026-27?",
+          a: "The season was scheduled from 20 November 2026 to 5 May 2027, with spring prices from 1 April; the resort was open 9:00–17:00 on 5 December 2026.",
         },
         {
-          q: "Is there a deposit?",
-          a: "Yes. Add ¥500 for the IC card; it is refunded when you return the card.",
+          q: "How do I get to Sapporo Kokusai by bus?",
+          a: "Reserve the Kokusai Ski Resort Line run by Hokkaido Chuo Bus and Jotetsu Bus: ¥2,200 one way for adults from the Sapporo Station hotels, about 1 hour 37 minutes. Checked 5 Dec 2026.",
         },
         {
           q: "How much is it for children?",

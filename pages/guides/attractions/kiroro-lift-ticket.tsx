@@ -15,9 +15,14 @@ import { teineBusLiftTicket, shiroiKoibitoParkTicket } from "../../../lib/klook-
 // other websites, except partner companies, are not valid; opening 28 Nov 2026). The table heading on that page
 // reads "2025-26" but every date in it is in the 2026-27 season. No Klook price (403).
 const ROUTE = "/guides/attractions/kiroro-lift-ticket";
-const CHECKED = checkedLabel("2026-11-28");
+// 5 Dec 2026 (task jtk-20261205-C01): lift prices re-read unchanged; Kiroro's news gave the opening as
+// 28 Nov 2026 and the site showed 5 of 9 lifts running on 5 Dec. Bus: Kiroro Sapporo Liner (Hokkaido Access
+// Network, linked from Kiroro's access page), adult 2,800 one way, daily 10 Dec 2026-11 Apr 2027; journey time
+// not stated. From New Chitose, Kiroro's winter access page gives no bus (JR to Otaru Chikko, then taxi).
+const CHECKED = checkedLabel("2026-12-05");
 const OFFICIAL = "https://www.kiroro.co.jp/lift_price/";
-const HOURS = "https://www.kiroro.co.jp/lift_price/";
+const HOURS = "https://www.kiroro.co.jp/access-winter/";
+const BUS_URL = "https://www.access-n.jp/winter2026/skibus/detail/sapporo_kiroro.html";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -29,21 +34,23 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Kiroro lift ticket"
-      title="Kiroro Lift Ticket Prices 2026-27: Day Pass & Bus"
-      description="Kiroro lift ticket 2026-27: ¥9,200 a day for adults from 12 December, ¥5,800 in the early season, ¥7,800 for 4 hours. Child rates and the bus from Sapporo."
-      h1={<>Kiroro Lift Ticket Prices 2026-27: <br />Day Pass &amp; Bus</>}
+      title="Kiroro Lift Ticket 2026-27: Price, Opening & Sapporo Bus"
+      description="Kiroro lift ticket 2026-27: ¥9,200 a day for adults from 12 December, ¥5,800 early season; opened 28 November. Sapporo bus ¥2,800 one way from 10 December."
+      h1={<>Kiroro Lift Ticket 2026-27: <br />Price, Opening &amp; Sapporo Bus</>}
       subtitle="What a day at Kiroro Snow World costs in each season of 2026-27, the multi-day and night passes, and the ski bus package from Sapporo."
       badges={[`Checked ${CHECKED}`, "¥9,200 a day", "Opens 28 Nov"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Kiroro <strong>one-day lift pass is ¥9,200 for adults in the high season</strong> (12 December 2026 to
-            11 April 2027) and ¥5,800 in the early and spring seasons. Youth aged 13–18 and seniors over 65 pay ¥8,000
-            at high season, and children aged 6–12 pay ¥5,500. A 4-hour pass is ¥7,800.
+            A Kiroro <strong>one-day lift ticket is ¥9,200 for adults in the high season</strong> (12 December 2026 to
+            11 April 2027) and ¥5,800 in the early and spring seasons. Kiroro Snow World opened for 2026-27 on
+            28 November 2026, and the Kiroro Sapporo Liner bus from Sapporo costs ¥2,800 one way, daily from
+            10 December 2026 to 11 April 2027.
           </p>
           <p className={styles.bodyText}>
-            Kiroro opens on 28 November 2026. Passes are loaded on a KIROCA card with a ¥500 deposit. Kiroro warns that
+            Youth aged 13–18 and seniors over 65 pay ¥8,000 at high season, children aged 6–12 pay ¥5,500, and a
+            4-hour pass is ¥7,800. Passes are loaded on a KIROCA card with a ¥500 deposit. Kiroro warns that
             passes bought online from websites other than its Webstore and partner companies are not valid. Klook sells
             a 6-hour pass with the round-trip shuttle from Sapporo as one package. Kiroro, checked {CHECKED}.
           </p>
@@ -65,7 +72,7 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is a Kiroro lift ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Multi-day passes can be used on days that are not consecutive. The night pass (¥3,000 for adults) is sold
@@ -76,6 +83,7 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
           table: {
             head: ["Adult pass", "High season", "Early / Spring"],
             rows: [
+              ["Answer: adult 1 day", "¥9,200 (12 Dec–11 Apr)", "¥5,800"],
               ["1 day", "¥9,200", "¥5,800"],
               ["4 hours", "¥7,800", "¥5,500"],
               ["2 days", "¥18,400", "¥11,600"],
@@ -86,25 +94,53 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-05.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>.{" "}
                 Klook sells a 6-hour pass with the Sapporo shuttle at its own price; that pass type is not on the counter price list.
               </>
             ),
           },
         },
         {
-          label: "Hours and access",
-          title: "When is the season?",
+          label: "Opening",
+          title: "When does Kiroro open for 2026-27?",
           body: (
             <p className={styles.bodyText}>
-              Kiroro Snow World opens on 28 November 2026. The early season runs to 11 December, the high season from
-              12 December 2026 to 11 April 2027, and the spring season from 12 April to 5 May 2027. The night pass is
-              sold in the high season only. Kiroro is in Akaigawa, Yoichi District, west of Sapporo.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              Kiroro Snow World opened on 28 November 2026, and five of its nine lifts were running when checked on{" "}
+              {CHECKED}. The early season runs to 11 December, the high season from 12 December 2026 to 11 April 2027,
+              and the spring season from 12 April to 5 May 2027. The night pass is sold in the high season only.
             </p>
           ),
-          ctas: [{ href: kiroroLiftPassShuttleFromSapporo.url, label: "Book the Kiroro package on Klook →" }],
+        },
+        {
+          label: "Sapporo bus",
+          title: "Is there a bus from Sapporo to Kiroro?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Yes. The Kiroro Sapporo Liner, run by Hokkaido Access Network and linked from Kiroro&apos;s own access
+              page, is ¥2,800 one way for adults and runs daily from 10 December 2026 to 11 April 2027. From New Chitose
+              Airport, Kiroro&apos;s{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>winter access page</a> lists no bus: take
+              JR to Otaru Chikko, then a taxi from ¥12,000 (about 40 minutes). Kiroro is in Akaigawa, Yoichi District,
+              west of Sapporo.
+            </p>
+          ),
+          table: {
+            head: ["Route", "Adult fare", "Runs"],
+            rows: [
+              ["Answer: Kiroro Sapporo Liner, Sapporo → Kiroro", "¥2,800 one way", "Daily, 10 Dec 2026–11 Apr 2027"],
+              ["New Chitose Airport → Otaru Chikko (JR) → taxi", "Taxi from ¥12,000", "Taxi about 40 min"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-05.{" "}
+                <a href={BUS_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{BUS_URL}</a>{" "}·{" "}
+                <a href={HOURS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{HOURS}</a>.
+                The bus operator does not state a journey time.
+              </>
+            ),
+          },
+          ctas: [{ href: kiroroLiftPassShuttleFromSapporo.url, label: "Book the Kiroro pass and shuttle on Klook →" }],
         },
       ]}
       sameDay={{
@@ -129,15 +165,15 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
         },
         {
           q: "When does Kiroro open for 2026-27?",
-          a: "Kiroro Snow World opens on 28 November 2026 and is scheduled to run to 5 May 2027.",
+          a: "Kiroro Snow World opened on 28 November 2026 and is scheduled to run to 5 May 2027.",
+        },
+        {
+          q: "How do I get from Sapporo to Kiroro by bus?",
+          a: "Take the Kiroro Sapporo Liner: ¥2,800 one way for adults, daily from 10 December 2026 to 11 April 2027. Checked 5 Dec 2026.",
         },
         {
           q: "Can I buy a Kiroro pass on another website?",
           a: "Kiroro says passes bought online from websites other than its own Webstore and its partner companies are not valid. Klook sells a shuttle-and-pass package from Sapporo.",
-        },
-        {
-          q: "Is there a deposit?",
-          a: "Yes. Passes are loaded on a KIROCA card with a refundable ¥500 deposit.",
         },
         {
           q: "Do children ski free?",

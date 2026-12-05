@@ -646,7 +646,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
               ["/guides/attractions/hiroshima-miyajima-day-trip", "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?"],
               ["/guides/attractions/hiroshima-2-day-itinerary", "2 Days in Hiroshima: Day-by-Day Itinerary (2026)"],
               ["/guides/transport/jr-pass-guide", "JR Pass Price 2026: New Prices From Oct 1 & Is It Worth It?"],
-              ["/guides/transport/haruka-vs-nankai-rapit", "Haruka vs Rapi:t 2026: Which Kansai Airport Train?"],
+              ["/guides/transport/haruka-vs-nankai-rapit", "HARUKA vs Nankai Rapi:t 2026: Fares, Time & Which to Take"],
               ["/guides/transport", "More Transport Guides →"],
             ].map(([href, title]) => (
               <Link key={href} href={href} className={styles.relatedCard}>

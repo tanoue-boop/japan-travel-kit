@@ -533,7 +533,7 @@ export default function KimonoRentalJapanPage({ updated }: { updated: PageUpdate
           <LastChecked sources={[SRC.vasaraShops, SRC.vasara, SRC.rikawafuku, SRC.aiwafuku, SRC.waraku, SRC.kyokomachi]} />
           <p className={styles.bodyText}>
             This page compares cities; the city guides compare shops. For shop-by-shop detail, the{" "}
-            <Link href="/guides/attractions/asakusa-kimono-rental" style={linkStyle}>Asakusa kimono rental</Link>{" "}
+            <Link href="/guides/attractions/asakusa-kimono-rental" style={linkStyle}>Asakusa kimono rental prices and booking</Link>{" "}
             guide covers the four Asakusa listings, their return times and the photo spots around Senso-ji, and
             the guide to{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>kimono rental in Kyoto</Link>{" "}

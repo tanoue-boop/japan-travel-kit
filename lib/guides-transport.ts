@@ -425,7 +425,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/haruka-vs-nankai-rapit",
     badge: "Comparison",
-    title: "Haruka vs Rapi:t 2026: Which Kansai Airport Train?",
+    title: "HARUKA vs Nankai Rapi:t 2026: Fares, Time & Which to Take",
     desc: "One runs to Namba, the other to Tennoji, Shin-Osaka and Kyoto — so your hotel decides this, not the fare. A head-to-head on time, price, and JR Pass coverage.",
     group: "airports",
     city: "osaka",

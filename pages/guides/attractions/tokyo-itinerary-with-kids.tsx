@@ -1059,7 +1059,7 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },
               { href: "/guides/attractions/tokyo-5-day-itinerary", title: "Tokyo 5-Day Itinerary (2026): 5 Days in Tokyo, Day by Day" },
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },
-              { href: "/guides/attractions/legoland-japan-tickets", title: "LEGOLAND Japan Tickets 2026: Prices from ¥4,900 & Hours" },
+              { href: "/guides/attractions/legoland-japan-tickets", title: "LEGOLAND Japan Tickets 2026: Price, Hours & Nagoya Access" },
               { href: "/guides/attractions/tokyo-snow-day-trip", title: "Tokyo Snow Day Trip (2026–27): Yeti, Fujiten or Gala" },
               { href: "/guides/transport/tokyo-airport-transfer", title: "Tokyo Airport Transfer Guide (2026): Narita & Haneda to the City" },
               { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000" },

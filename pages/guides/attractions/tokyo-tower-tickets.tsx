@@ -529,7 +529,7 @@ export default function TokyoTowerTicketsPage({ updated }: { updated: PageUpdate
             cannot be changed after purchase. The tower is also part of the evening from below: the{" "}
             <Link href="/guides/attractions/tokyo-illumination-tours" style={linkStyle}>Tokyo winter illumination guide</Link>{" "}
             covers the light-up season around it, and a{" "}
-            <Link href="/guides/attractions/tokyo-bay-cruise" style={linkStyle}>Tokyo Bay cruise</Link>{" "}
+            <Link href="/guides/attractions/tokyo-bay-cruise" style={linkStyle}>Tokyo Bay night cruise</Link>{" "}
             shows the tower from the water. Sunset times from the{" "}
             <a href={NAOJ_URL} target="_blank" rel="noopener" style={linkStyle}>NAOJ calendar</a>.
           </p>
