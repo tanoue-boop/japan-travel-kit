@@ -2172,19 +2172,37 @@ export const cashVsCardPayBeforeLand: KlookTripPrepItem[] = [
   },
 ];
 
-/** ATMs in Japan — the reader is planning a first withdrawal. */
-export const atmsTripPrep: KlookTripPrepItem[] = [
+/**
+ * ATMs in Japan — "Pay before you land" directly under the answer and the ATM table (task
+ * jtk-20261205-03): Klook eSIM (20%), airport access and the Tokyo Subway Ticket (5%), one day
+ * tour (6.5%). Every ATM fee is charged per withdrawal, so each line is a yen cost that no
+ * longer has to come out of a withdrawal. No new products: existing tracking links.
+ * Replaces atmsTripPrep (eSIM, Skyliner, subway), which sat under the network table.
+ */
+export const atmsPayBeforeLand: KlookTripPrepItem[] = [
   {
     ...tripPrepProducts.esim,
-    why: "Finding the nearest 7-Bank or Lawson machine is a map lookup, which is easier with your own data than with airport Wi-Fi.",
+    why: "Finding the nearest 7-Eleven, Lawson or post office ATM is a map lookup, and the Wise or Revolut app shows what each withdrawal cost — both need data from the arrivals gate, not airport Wi-Fi.",
+  },
+  {
+    ...tripPrepProducts.naritaExpress,
+    why: "Landing at Narita: the first fare of the trip, settled on your card before you fly instead of out of the first ¥10,000 you take out at the terminal ATM.",
   },
   {
     ...tripPrepProducts.skyliner,
-    why: "If you would rather withdraw in the city than in the terminal, book the train out first — the Skyliner is about 36 minutes to Nippori and 41 to Keisei Ueno.",
+    why: "The other Narita line, to Nippori and Ueno on a reserved seat — paid ahead, so the city ATM can wait until you are at the hotel.",
+  },
+  {
+    ...tripPrepProducts.haruka,
+    why: "Landing at Kansai Airport: the JR Haruka to Kyoto, Shin-Osaka and Tennoji, bought ahead rather than after a queue at the arrivals-hall machine.",
   },
   {
     ...tripPrepProducts.subway,
-    why: "A prepaid subway ticket means your first withdrawal does not have to cover getting around as well.",
+    why: "Unlimited Tokyo Metro and Toei rides for 24, 48 or 72 hours, paid once on your card — fewer IC card top-ups, which station machines take in cash.",
+  },
+  {
+    ...tripPrepProducts.fujiHakoneTour,
+    why: "A day tour is one of the larger single spends of a Tokyo trip; booked ahead, it stays on the card and out of the cash you withdraw.",
   },
 ];
 

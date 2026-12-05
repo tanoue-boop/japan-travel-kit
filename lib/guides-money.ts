@@ -45,8 +45,8 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/atms-in-japan",
     badge: "Guide",
-    title: "ATMs in Japan (2026): Which Accept Foreign Cards & What the Fees Are",
-    desc: "Five ATM networks take a card issued abroad — Seven Bank, Japan Post Bank, E-net, Lawson Bank and AEON — and only one publishes its fee. Brands, fees, hours and limits compared.",
+    title: "ATMs in Japan: Foreign Cards & Fees 2026",
+    desc: "Seven Bank (7-Eleven), Japan Post Bank, AEON, Lawson Bank and E-net take a card issued abroad. Japan Post charges ¥220, AEON ¥880 from 16 Dec 2026; limits, hours and English screens compared.",
     group: "cash",
     city: "other",
   },

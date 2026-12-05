@@ -712,8 +712,9 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
             Hours differ too. Seven Bank runs its Visa and Mastercard service 00:00–24:00. Japan Post Bank machines
             run 07:00–23:00 Monday to Saturday and 07:00–21:00 on Sundays and holidays, while its machines in
             FamilyMart stores run 00:05–23:55. For the wider picture — which machines are
-            where, and what to do when one rejects a card — see our{" "}
-            <Link href="/guides/money/atms-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>ATMs in Japan guide</Link>.
+            where, and what to do when one rejects a card — see{" "}
+            <Link href="/guides/money/atms-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>which ATMs in Japan accept foreign cards</Link>,
+            with AEON Bank and Lawson Bank alongside these two.
           </p>
         </section>
 
@@ -1036,7 +1037,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>ATMs in Japan (2026): Which Accept Foreign Cards &amp; What the Fees Are</p>
+                <p className={styles.relatedTitle}>ATMs in Japan: Foreign Cards &amp; Fees 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

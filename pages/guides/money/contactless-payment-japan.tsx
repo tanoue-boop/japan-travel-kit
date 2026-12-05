@@ -853,7 +853,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>ATMs in Japan (2026): Which Accept Foreign Cards &amp; What the Fees Are</p>
+                <p className={styles.relatedTitle}>ATMs in Japan: Foreign Cards &amp; Fees 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -508,9 +508,9 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
             <a href={JAPAN_POST_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>jp-bank.japanpost.jp</a> and{" "}
             <a href={AEON_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>aeonbank.co.jp</a> (E-net read 4
             November 2026). None of them names Revolut, and Revolut&apos;s own fee above the allowance comes on top. Lawson
-            Bank is left out because its fee could not be confirmed on its own site. Our{" "}
-            <Link href="/guides/money/atms-in-japan" style={{ fontWeight: 600 }}>ATMs in Japan guide</Link> covers hours and
-            limits for all five networks.
+            Bank is left out because its own site does not publish a fee amount for overseas cards.{" "}
+            <Link href="/guides/money/atms-in-japan" style={{ fontWeight: 600 }}>ATM fees in Japan for foreign cards</Link>{" "}
+            sets out hours, limits and English screens for all five networks.
           </p>
         </section>
 
@@ -687,7 +687,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>ATMs in Japan (2026): Which Accept Foreign Cards &amp; What the Fees Are</p>
+                <p className={styles.relatedTitle}>ATMs in Japan: Foreign Cards &amp; Fees 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
