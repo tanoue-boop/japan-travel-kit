@@ -977,7 +977,10 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Leaving Osaka for Kyoto, Nara or Kobe on the same trip? No Osaka Metro pass reaches them; our{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={{ fontWeight: 600 }}>Kansai Area Pass guide</Link>{" "}
-            works out whether a JR West regional pass pays for those days instead.
+            works out whether a JR West regional pass pays for those days instead. For the private railways — the
+            job the{" "}
+            <Link href="/guides/transport/kansai-thru-pass" style={{ fontWeight: 600 }}>Kansai Thru Pass</Link> used to
+            do — the 2026 pass is the KANSAI RAILWAY PASS LITE (¥5,200 for 2 days, ¥6,500 for 3).
           </p>
         </section>
 

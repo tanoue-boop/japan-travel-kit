@@ -1084,6 +1084,14 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             for the HARUKA from Kansai Airport the JR Kansai Area Pass is the pass to buy — and it is still on
             sale: only its paper version ended, on 30 September 2026.
           </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            The Thru Pass&apos;s last price (¥4,480 for 2 days), how the LITE differs and the private-railway
+            alternatives are on our{" "}
+            <Link href="/guides/transport/kansai-thru-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kansai Thru Pass
+            </Link>{" "}
+            page.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -1367,7 +1375,12 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             The same notice says cards already bought keep working as a rechargeable IC card, while the shop and
             attraction perks end with fiscal 2026. It names no replacement card; the reason it gives is the spread
             of KANSAI MaaS e-tickets for visitors. The card was never a substitute for the Kansai Area Pass: an IC
-            card pays each fare, the pass replaces them. For pay-as-you-go, an ICOCA does the same job.
+            card pays each fare, the pass replaces them. For pay-as-you-go, an ICOCA does the same job. How it
+            compares with the old Thru Pass is set out under{" "}
+            <Link href="/guides/transport/kansai-thru-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kansai One Pass vs Thru Pass
+            </Link>
+            .
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {CHECKED_ISO} — official source:{" "}

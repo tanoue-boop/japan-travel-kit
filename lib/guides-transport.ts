@@ -225,6 +225,14 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/transport/kansai-thru-pass",
+    badge: "Pass",
+    title: "Kansai Thru Pass 2026: Discontinued — What Replaced It",
+    desc: "The Kansai Thru Pass ended in March 2024; its successor, the Kansai Railway Pass LITE, is ¥5,200 for 2 days and ¥6,500 for 3. The Kansai One Pass is discontinued too, and which pass to buy instead.",
+    group: "passes",
+    city: "osaka",
+  },
+  {
     href: "/guides/transport/kintetsu-rail-pass",
     badge: "Pass",
     title: "Kintetsu Rail Pass 2026: 1, 2, 5-Day Prices & Is It Worth It",

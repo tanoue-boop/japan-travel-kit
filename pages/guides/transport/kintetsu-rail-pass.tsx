@@ -858,7 +858,11 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
             <Link href="/guides/attractions/kansai-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               Kansai Area Pass
             </Link>{" "}
-            includes the Haruka.
+            includes the Haruka. The private-railway pass that once covered Kintetsu with Hankyu and Keihan, the{" "}
+            <Link href="/guides/transport/kansai-thru-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kansai Thru Pass
+            </Link>
+            , is no longer sold; its successor is the KANSAI RAILWAY PASS LITE (¥5,200 for 2 days).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1034,6 +1038,7 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
             {[
               { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip (2026)" },
               { href: "/guides/attractions/kansai-area-pass", title: "Kansai Area Pass (2026): Prices, What It Covers & Is It Worth It?" },
+              { href: "/guides/transport/kansai-thru-pass", title: "Kansai Thru Pass 2026: Discontinued — What Replaced It" },
               { href: "/guides/attractions/osaka-2-day-itinerary", title: "Osaka 2-Day Itinerary" },
               { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka and Kyoto 3-Day Itinerary" },
               { href: "/guides/transport/osaka-transportation", title: "Getting Around Osaka" },

@@ -307,6 +307,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
       ]}
       related={[
         { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass" },
+        { href: "/guides/transport/kansai-thru-pass", title: "Kansai Thru Pass (discontinued) and its replacement" },
         { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR Kansai-Hiroshima Area Pass" },
         { href: "/guides/transport/kansai-sanin-area-pass", title: "Kansai-San'in Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/attractions/kinosaki-onsen-day-trip", title: "Kinosaki Onsen Day Trip" },

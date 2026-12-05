@@ -831,7 +831,11 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/kansai-area-pass" style={officialLink}>
               Kansai Area Pass
             </Link>{" "}
-            is the regional pass to pair with it.
+            is the regional pass to pair with it. For Hankyu, Keihan and Kintetsu beyond Osaka City, the old{" "}
+            <Link href="/guides/transport/kansai-thru-pass" style={officialLink}>
+              Kansai Thru Pass
+            </Link>{" "}
+            is no longer sold; the KANSAI RAILWAY PASS LITE (¥5,200 for 2 days) replaced it.
           </p>
         </section>
 
