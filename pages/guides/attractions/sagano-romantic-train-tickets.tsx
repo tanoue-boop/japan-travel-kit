@@ -958,7 +958,12 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
               kimono rental in Arashiyama
             </Link>
             . Kameoka City also lists heated Hozugawa boats from mid-December to 9 March, with no service
-            from 29 December to 4 January (checked {BOAT_CHECKED}). To sleep close to the grove,{" "}
+            from 29 December to 4 January (checked {BOAT_CHECKED}). An{" "}
+            <Link href="/guides/attractions/arashiyama-rickshaw-tour" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Arashiyama rickshaw tour
+            </Link>
+            {" "}from Togetsukyo runs all winter too, with a hood and rain cover, from ¥10,000 for two for 30
+            minutes. To sleep close to the grove,{" "}
             <Link href="/guides/attractions/where-to-stay-in-kyoto" style={{ color: "var(--red)", fontWeight: 600 }}>
               where to stay in Kyoto
             </Link>
@@ -1237,6 +1242,19 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
               </div>
               <div className={styles.relatedMeta}>
                 <p className={styles.relatedTitle}>Arashiyama Bamboo Forest Tour (2026): Best Time, Tours and Routes From Kyoto</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
+            {/* Added 5 Dec 2026: the rickshaw from Togetsukyo. */}
+            <Link href="/guides/attractions/arashiyama-rickshaw-tour" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="7" cy="17" r="3" />
+                  <path d="M10 17h6l3-9H9" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Arashiyama Rickshaw Tour: Prices &amp; Routes</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

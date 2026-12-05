@@ -526,7 +526,9 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The Peace Memorial Park, the Atomic Bomb Dome and the museum, with a garden in the late afternoon
             and okonomiyaki for dinner. The museum is the anchor: it names about 11:00–15:00 as its busiest
-            time, so arrive early or late in that window, or book a web ticket.
+            time, so arrive early or late in that window, or book a web ticket. To cook dinner yourself, a{" "}
+            <Link href="/guides/attractions/hiroshima-okonomiyaki-class">Hiroshima okonomiyaki class</Link> at
+            Otafuku&apos;s studio by the station runs 18:30–20:00 for ¥2,500, booked three days ahead.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -956,6 +958,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             {[
               { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?" },
               { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "Hiroshima Peace Memorial Tour: Guides, Museum & Tickets" },
+              { href: "/guides/attractions/hiroshima-okonomiyaki-class", title: "Hiroshima Okonomiyaki Class 2026: Prices" },
               { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct" },
               { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "Osaka to Hiroshima Shinkansen (2026): Time and Price" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },

@@ -777,7 +777,10 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             with the Hozugawa river boat back is sold as a single guaranteed-departure day. If the Fushimi Inari
             start is more likely to happen with a guide waiting, a morning walking tour does the same route. Details
             in the <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train guide</Link>{" "}
-            and the <Link href="/guides/attractions/fushimi-inari-tour">Fushimi Inari tour guide</Link>.
+            and the <Link href="/guides/attractions/fushimi-inari-tour">Fushimi Inari tour guide</Link>. To see the
+            grove without walking it, an{" "}
+            <Link href="/guides/attractions/arashiyama-rickshaw-tour">Arashiyama rickshaw tour</Link> from Togetsukyo
+            needs no booking and runs from ¥10,000 for two for 30 minutes.
           </p>
           <p className={styles.bodyText}>
             If the Day 2 evening ends back at Kyoto Station, teamLab Biovortex Kyoto is seven minutes&apos; walk

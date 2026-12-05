@@ -161,6 +161,7 @@ const related = [
   { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },
   { href: "/guides/attractions/tokyo-1-day-itinerary", title: "One Day in Tokyo: 1 Day Itinerary, 3 Routes & Layover" },
   { href: "/guides/attractions/tokyo-4-day-itinerary", title: "Tokyo 4 Day Itinerary (2026): Day by Day, Day Trip & Costs" },
+  { href: "/guides/attractions/arashiyama-rickshaw-tour", title: "Arashiyama Rickshaw Tour: Prices & Routes (Kyoto)" },
 ];
 
 const note = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
@@ -491,7 +492,9 @@ export default function AsakusaRickshawTourPage({ updated }: { updated: PageUpda
             <strong>Yes, in any weather, except when typhoons or snow make it unsafe.</strong> Ebisuya fits a hood and a
             rain cover so passengers stay dry, and if it cancels a ride for a typhoon or snow it refunds in full. The
             seat is outdoors all year, so in winter dress as you would for a walk. With small children, two adults can
-            each hold one child aged 5 or under on their lap, free.
+            each hold one child aged 5 or under on their lap, free. Ebisuya charges the same fares in Kyoto, where
+            the <Link href="/guides/attractions/arashiyama-rickshaw-tour">Arashiyama rickshaw tour</Link> runs from
+            Togetsukyo Bridge through the bamboo grove.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-12-03 — {ext(EBISUYA_FAQ_URL, "Ebisuya, FAQ (weather, seats, children)")}.

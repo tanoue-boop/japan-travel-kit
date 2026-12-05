@@ -1112,7 +1112,10 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link> puts
             these legs in order over two days, and the{" "}
             <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Hiroshima Peace Memorial tours</Link>{" "}
-            guide compares the guided visits to the park and which sites need advance booking.
+            guide compares the guided visits to the park and which sites need advance booking. A{" "}
+            <Link href="/guides/attractions/hiroshima-okonomiyaki-class">Hiroshima okonomiyaki class</Link> at
+            Otafuku&apos;s studio, 2 minutes on foot from JR Hiroshima Station, fits an arrival day at 13:00 or 18:30
+            — 1.5 hours for ¥2,500.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hiroshimaMiyajimaFerryDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -1116,6 +1116,23 @@ export const attractionArticles: GuideArticle[] = [
     city: "kyoto",
   },
   {
+    href: "/guides/attractions/arashiyama-rickshaw-tour",
+    badge: "Experience",
+    title: "Arashiyama Rickshaw Tour: Prices & Routes",
+    desc: "Ebisuya's own Arashiyama fares from Togetsukyo Bridge — ¥10,000 for two for 30 minutes, ¥15,000 for the 45-minute bamboo route — which courses go through the grove, walk-up vs booking, rain and children.",
+    group: "experiences",
+    city: "kyoto",
+  },
+  {
+    href: "/guides/attractions/hiroshima-okonomiyaki-class",
+    badge: "Food",
+    title: "Hiroshima Okonomiyaki Class 2026: Prices",
+    desc: "Otafuku's OKOSTA studio beside Hiroshima Station: 1.5 hours for ¥2,500, booked three days ahead, with vegetarian, Muslim-friendly and gluten-free menus, three daily slots and the other classes compared.",
+    group: "experiences",
+    // Hiroshima sits outside the three city hubs, same call as hiroshima-peace-memorial-tours.
+    city: "other",
+  },
+  {
     href: "/guides/attractions/kyoto-maiko-dinner",
     badge: "Experience",
     title: "Kyoto Maiko Dinner (2026): Types, Gion Rules & Booking",

@@ -666,7 +666,10 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             Peace Memorial Park, the Atomic Bomb Dome and the museum sit together, and the museum is{" "}
             {PRICES.peaceMuseum.adult} with the park and the Dome free. If you would rather walk it with a
             guide, our <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Hiroshima Peace Memorial tours</Link>{" "}
-            guide compares the 2- to 5-hour options and the museum slots that need booking.
+            guide compares the 2- to 5-hour options and the museum slots that need booking. A{" "}
+            <Link href="/guides/attractions/hiroshima-okonomiyaki-class">Hiroshima okonomiyaki class</Link> at
+            Otafuku&apos;s studio is 2 minutes on foot from JR Hiroshima Station — 1.5 hours for ¥2,500 at 10:30, 13:00 or
+            18:30.
           </p>
           <p className={styles.bodyText}>
             Miyajima is the decision. The island is a local JR train on to Miyajimaguchi plus a ferry, and

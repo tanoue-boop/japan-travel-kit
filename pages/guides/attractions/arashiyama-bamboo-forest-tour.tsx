@@ -478,7 +478,9 @@ export default function ArashiyamaBambooForestTourPage({ updated }: { updated: P
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             For the grove alone, no. For the context around it, yes. The early walk suits a quiet morning and
             ends with matcha. The Kyoto Station tour suits a first visit, because the guide handles the transport
-            as well. The rickshaw suits a short visit or anyone who would rather not walk far.
+            as well. The rickshaw suits a short visit or anyone who would rather not walk far; the operator&apos;s
+            fares and which routes run through the bamboo are in our{" "}
+            <Link href="/guides/attractions/arashiyama-rickshaw-tour">Arashiyama rickshaw tour</Link> guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

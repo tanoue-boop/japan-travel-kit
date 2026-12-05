@@ -147,6 +147,7 @@ const faqItems = [
 const relatedLinks = [
   { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima 2 Day Itinerary" },
   { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima & Miyajima Day Trip" },
+  { href: "/guides/attractions/hiroshima-okonomiyaki-class", title: "Hiroshima Okonomiyaki Class" },
   { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "Tokyo to Hiroshima by Shinkansen" },
   { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "Osaka to Hiroshima by Shinkansen" },
   { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14 Day Itinerary" },
@@ -607,7 +608,9 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
             Yes, with an early start. Do the park and museum first, then take the ferry of about 10 minutes to
             Miyajima. Our <Link href="/guides/attractions/hiroshima-miyajima-day-trip" style={LINK}>Hiroshima
             and Miyajima day trip guide</Link> has the plan. If you would rather not organise it, both of
-            these tours cover the two sites.
+            these tours cover the two sites. Back in the city for the evening, a{" "}
+            <Link href="/guides/attractions/hiroshima-okonomiyaki-class" style={LINK}>Hiroshima okonomiyaki
+            class</Link> by the station runs 18:30–20:00 for ¥2,500.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={hiroshimaPeaceMiyajimaBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

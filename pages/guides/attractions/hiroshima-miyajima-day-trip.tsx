@@ -429,6 +429,9 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
             decide what the great torii looks like on the day you arrive. Checked {CHECKED}. Which slots
             need booking, and why Hiroshima Castle has nothing to book since its keep closed, are set out
             in our <Link href="/guides/attractions/hiroshima-peace-memorial-tours">Hiroshima Peace Memorial tours</Link> guide.
+            If you stay for dinner, the{" "}
+            <Link href="/guides/attractions/hiroshima-okonomiyaki-class">Hiroshima okonomiyaki class</Link> beside the
+            station has an 18:30 slot — 1.5 hours, ¥2,500, booked three days ahead.
           </p>
           <p className={styles.bodyText}>
             For bullet-train classes, seat reservations and where a rail pass does and does not apply, see our{" "}

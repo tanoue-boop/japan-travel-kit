@@ -758,7 +758,7 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            On the Arashiyama day, the <Link href="/guides/attractions/hozugawa-river-boat-ride" style={{ color: "var(--red)", fontWeight: 600 }}>Hozugawa river boat</Link> runs four times a day in winter — check the times before you go.
+            On the Arashiyama day, the <Link href="/guides/attractions/hozugawa-river-boat-ride" style={{ color: "var(--red)", fontWeight: 600 }}>Hozugawa river boat</Link> runs four times a day in winter — check the times before you go. For the bamboo without the walk, an <Link href="/guides/attractions/arashiyama-rickshaw-tour" style={{ color: "var(--red)", fontWeight: 600 }}>Arashiyama rickshaw tour</Link> leaves from Togetsukyo with no booking needed: ¥10,000 for two for 30 minutes, ¥15,000 for the 45-minute bamboo route.
           </p>
         </section>
         <section className={styles.bodySection}>
