@@ -217,8 +217,8 @@ const faqItems = [
     a: "Not from a machine or counter: Kansai Airport's listing sells physical SIM cards (Terminal 1 has two SIM vending machines open 24 hours) and rental routers, not eSIMs. You can still buy an eSIM online on arrival over the free \"#AirportFreeWiFi-Kansai\" network, or collect a pre-ordered Sakura Mobile eSIM QR code at its Terminal 1 counter (06:00–23:00). Buying before you fly means data the moment you land.",
   },
   {
-    q: "Does the same Japan eSIM work in Kyoto and Nara?",
-    a: "Yes. A Japan eSIM runs on the national networks (docomo, au/KDDI, SoftBank), not a city network, so one plan covers Osaka, Kyoto, Nara and the trains between them. povo's Osaka eSIM is also an au line, and povo's terms limit the service to Japan, not to Osaka.",
+    q: "Which eSIM should I get for Kyoto? Does the Osaka one work there?",
+    a: "The same one: a Japan eSIM runs on the national networks (docomo, au/KDDI, SoftBank), not a city network, so one plan covers Osaka, Kyoto, Nara and the trains between them. povo's Osaka eSIM is also an au line, and povo's terms limit the service to Japan, not to Osaka.",
   },
   {
     q: "Pocket WiFi or eSIM for Osaka?",
@@ -230,10 +230,11 @@ const faqItems = [
   },
 ];
 
-// 54 characters; the brand would take it past 60.
-const TITLE = "Osaka eSIM 2026: Cheapest Plans & Kansai Airport Setup";
-const H1 = "Osaka eSIM (2026): Cheapest Plans and Kansai Airport Setup";
-const DESCRIPTION = `Osaka eSIM: 10 GB for a week from ${usd(S10)}, unlimited from ${usd(S_UNL)}, povo's Osaka eSIM ¥1,540 for 3 days. KIX and Itami setup, Kyoto and Nara.`;
+// 5 Dec 2026 (jtk-20261205-R05): title starts with the query "eSIM Osaka" ("esim osaka" landed on the
+// /guides/esim hub at 24th); "esim kyoto" is answered here too (#esim-kyoto). 52 characters.
+const TITLE = "eSIM Osaka & Kyoto 2026: Cheapest Plans & KIX Setup";
+const H1 = "eSIM Osaka & Kyoto (2026): Cheapest Plans and Kansai Airport Setup";
+const DESCRIPTION = `eSIM Osaka: 10 GB for a week from ${usd(S10)}, unlimited from ${usd(S_UNL)}, povo Osaka eSIM ¥1,540 for 3 days. eSIM Kyoto: the same plan. KIX and Itami setup.`;
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -312,7 +313,7 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Osaka eSIM (2026): <br />Cheapest Plans and Kansai Airport Setup
+            eSIM Osaka &amp; Kyoto (2026): <br />Cheapest Plans and Kansai Airport Setup
           </h1>
           <p className={styles.heroSubtitle}>
             Which travel eSIM to use in Osaka, what a week costs, KDDI&apos;s own Osaka eSIM, and what Kansai and Itami
@@ -345,7 +346,8 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
               covers a 7-day trip, and {S_UNL ? `${S_UNL.name} costs ${formatUsd(S_UNL.priceUsd)}` : "its 7-day unlimited plan is the cheapest"}.
             </strong>{" "}
             KDDI&apos;s own povo Osaka eSIM sells unlimited data for ¥1,540 for 3 days or 15 GB for 15 days at ¥2,630
-            (prices checked {pricesCheckedAt}; povo read {FACTS_CHECKED}). Install the eSIM at home before you fly,
+            (prices checked {pricesCheckedAt}; povo read {FACTS_CHECKED}). For an eSIM in Kyoto, the same plan works:
+            Japan eSIMs run on the national networks, so there is no separate Kyoto eSIM. Install the eSIM at home before you fly,
             then after landing at Kansai (KIX) or Itami (ITM) switch the line on and turn on data roaming for it; both
             airports have free Wi-Fi if you still need to buy one.
           </p>
@@ -478,11 +480,12 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
           </p>
         </section>
 
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Kyoto & Nara</span>
-          <h2 className={styles.sectionTitle}>Does the Same Japan eSIM Work in Kyoto and Nara?</h2>
+        <section className={styles.bodySection} id="esim-kyoto">
+          <span className={styles.sectionLabel}>eSIM Kyoto & Nara</span>
+          <h2 className={styles.sectionTitle}>Which eSIM Should I Get for Kyoto? Does the Osaka Plan Work There?</h2>
           <p className={styles.bodyText}>
-            <strong>Yes — one Japan eSIM covers Osaka, Kyoto, Nara and the trains between them.</strong> Travel eSIMs
+            <strong>The same one as for Osaka: Simbye at {usd(S10)} for 10 GB over a week covers Kyoto, Osaka, Nara and
+            the trains between them.</strong> Travel eSIMs
             run on Japan&apos;s national networks (docomo, au/KDDI and SoftBank), not on a city network, so there is no
             separate &ldquo;Kyoto eSIM&rdquo; to buy. povo&apos;s Osaka eSIM is an au line too, and povo&apos;s terms
             limit the service to Japan, not to Osaka. Going on from Kansai Airport to Kyoto? The fares and

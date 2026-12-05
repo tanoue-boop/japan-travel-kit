@@ -37,8 +37,12 @@ const ROUTE = "/guides/esim";
 // (80–90th in the 28 days to 19 Nov); the 15 Nov city-word version did not move. Setup screens
 // live on how-to-set-up-esim-japan and the provider comparison on best-esim-japan; this page
 // owns the getting-one flow (check, buy, install, switch on) and the airport-vs-pre-buy choice.
-const TITLE = "How to Get an eSIM for Japan (2026): 4 Steps Before You Fly";
-const H1 = "How to Get an eSIM for Japan (2026): 4 Steps Before You Fly";
+// 5 Dec 2026 (jtk-20261205-R05): the step queries did not move here (80th) and "esim osaka" landed
+// on this hub instead of japan-esim-osaka. The hub now answers "Japan eSIM" itself (best pick, price
+// band, pick by use); the step queries go to how-to-set-up-esim-japan and the city queries to
+// japan-esim-osaka through the rows in the first table.
+const TITLE = "Japan eSIM Guide 2026: Best Plans, Prices & How to Get One";
+const H1 = "Japan eSIM Guide 2026: Best Plans, Prices & How to Get One";
 
 /**
  * Facts read on the official pages on this date (15 Nov 2026): Sakura Mobile's travel eSIM
@@ -48,8 +52,14 @@ const H1 = "How to Get an eSIM for Japan (2026): 4 Steps Before You Fly";
  */
 const FACTS_CHECKED = "2026-11-15";
 const SPECS_CHECKED_OTHERS = "2026-10-29";
-/** Apple / Google setup pages, as read for how-to-set-up-esim-japan and does-esim-work-in-japan. */
-const SETUP_CHECKED = "2026-11-17";
+/**
+ * Read on sakuramobile.jp/travel/esim/ on this date (node fetch): "3GB/day Voice+Data eSIM"
+ * 7 days ¥10,340, 90 days ¥38,390; "3GB/day Data eSIM" 90 days ¥26,400 (all tax incl.).
+ * Voice + Data needs in-person ID verification at an airport counter or the Shinjuku office.
+ * povo Osaka eSIM (¥1,540 for 3 days unlimited) as read for japan-esim-osaka on 1 Dec 2026.
+ */
+const TABLE_CHECKED = "2026-12-05";
+const POVO_CHECKED = "2026-12-01";
 /** Airport counters, vending machines and Sakura Mobile prices, as read for japan-airport-sim-cards. */
 const AIRPORT_CHECKED = "2026-11-20";
 
@@ -74,10 +84,18 @@ const UNL_WEEK =
     .filter((p) => p.unlimited && p.days === 7)
     .reduce<(typeof allEsimPlans)[number] | null>((a, b) => (!a || b.priceUsd < a.priceUsd ? b : a), null);
 const UNL_PER_DAY = UNL_WEEK ? formatUsd(Math.round((UNL_WEEK.priceUsd / 7) * 100) / 100) : null;
+const UNL_MONTH =
+  allEsimPlans
+    .filter((p) => p.unlimited && p.days === 30)
+    .reduce<(typeof allEsimPlans)[number] | null>((a, b) => (!a || b.priceUsd < a.priceUsd ? b : a), null);
 const FROM = CHEAPEST ? formatUsd(CHEAPEST.priceUsd) : "a few dollars";
+const SIMBYE_BAND = (() => {
+  const prices = plansFor("simbye").map((p) => p.priceUsd);
+  return prices.length ? `${formatUsd(Math.min(...prices))}–${formatUsd(Math.max(...prices))}` : "—";
+})();
 
 // Meta description: the answer plus where the buttons are. 120–155 characters.
-const DESC = `How to get an eSIM in Japan: buy an eSIM for Japan online before you fly, scan the QR code, turn it on when you land. From ${FROM}; 4 steps and picks.`;
+const DESC = `Japan eSIM guide 2026: the best eSIM for Japan by use and price. Simbye from ${FROM} (${SIMBYE_DISCOUNT_PERCENT}% off code), unlimited, a phone number, and how to get one.`;
 
 // ---------------------------------------------------------------------------
 // Buttons: existing affiliate constants only (Simbye 25%, Klook eSIM 20%, Sakura Mobile).
@@ -141,19 +159,6 @@ const useRows: UseRow[] = [
     cta: "simbye",
   },
   {
-    use: "Osaka or landing at Kansai Airport (KIX)",
-    pick: "Any eSIM bought before you fly; Sakura Mobile pickup at KIX T1",
-    why: "eSIMs run on the national networks, so Osaka needs no special plan. At KIX Terminal 1 (1F), SIM vending machines are open 24 hours and the Sakura Mobile counter (06:00–23:00) hands over pre-ordered SIMs and eSIM QR codes; Terminal 2 has no Sakura counter.",
-    read: (
-      <>
-        <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM for Osaka</Link> ·{" "}
-        <Link href="/guides/transport/osaka-airport-transfer" style={inline}>KIX to Osaka</Link> ·{" "}
-        <Link href="/guides/esim/japan-airport-sim-cards" style={inline}>Airport SIM cards</Link>
-      </>
-    ),
-    cta: "simbye",
-  },
-  {
     use: "Family or group",
     pick: "One eSIM each (Klook keeps the family's bookings in one account) or a shared pocket WiFi",
     why: "Sakura Mobile takes 10% off when you buy 2 or more eSIMs; a pocket WiFi only pays off once several devices share it.",
@@ -189,45 +194,58 @@ function dataRange(id: EsimProviderId): string {
   return parts.join(" or ") || "—";
 }
 
-// (A) The four steps. First row is the whole answer in one line.
-type StepRow = { step: string; todo: ReactNode; time: string; watch: ReactNode; buy?: boolean };
-const stepRows: StepRow[] = [
+// (A) First table: what you need × the page that answers it × price band. First row is the conclusion.
+// The Osaka and Kyoto rows send the city queries to japan-esim-osaka (no separate Kyoto page).
+type GoalRow = { goal: ReactNode; pick: string; band: ReactNode; read: ReactNode; cta: Cta };
+const goalRows: GoalRow[] = [
   {
-    step: "In short",
-    todo: "Buy online before you fly, install from the QR code on Wi-Fi, switch the line on when you land",
-    time: "A few minutes at home",
-    watch: "Do steps 1–3 at home: once you land you have no data until the eSIM is on",
+    goal: "Bottom line: most trips",
+    pick: "Simbye (data only)",
+    band: `${SIMBYE_BAND} across its plans; code ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off`,
+    read: <Link href="/guides/esim/best-esim-japan" style={inline}>Best eSIM for Japan</Link>,
+    cta: "simbye",
   },
   {
-    step: "1. Check your phone",
-    todo: "Confirm it supports eSIM and is carrier-unlocked (iPhone: Settings → General → About; “No SIM restrictions” next to Carrier Lock)",
-    time: "1 minute",
-    watch: (
-      <>
-        Apple lists iPhone XS, XS Max, XR and later; Google Pixel 4 and later; Samsung Galaxy S20 and later. A locked
-        phone cannot install the eSIM — models in{" "}
-        <Link href="/guides/esim/does-esim-work-in-japan" style={inline}>does eSIM work in Japan</Link>
-      </>
-    ),
+    goal: "Cheapest",
+    pick: "Simbye",
+    band: `From ${CHEAPEST ? providerPlan(CHEAPEST) : FROM}; 10 GB from ${label(S10)}`,
+    read: <Link href="/guides/esim/cheapest-esim-japan" style={inline}>Cheapest eSIM for Japan</Link>,
+    cta: "simbye",
   },
   {
-    step: "2. Buy a Japan eSIM",
-    todo: `Pick days and data online: from ${FROM} (${CHEAPEST?.provider ?? ""} ${CHEAPEST?.name ?? ""}); a week with 5 GB from ${providerPlan(WEEK)}`,
-    time: "Any day before you fly",
-    watch: "Data-only plans have no Japanese phone number; only Sakura Mobile's Voice + Data eSIM has one",
-    buy: true,
+    goal: "Unlimited data",
+    pick: "Simbye, or Klook eSIM if your tickets are on Klook",
+    band: `7 days from ${providerPlan(UNL_WEEK)}${UNL_PER_DAY ? `, about ${UNL_PER_DAY} a day` : ""}; 30 days from ${providerPlan(UNL_MONTH)}`,
+    read: <Link href="/guides/esim/japan-esim-unlimited" style={inline}>Unlimited data eSIM for Japan</Link>,
+    cta: "klook",
   },
   {
-    step: "3. Install it from the QR code",
-    todo: "Scan the QR code (or use the provider's app) on Wi-Fi; on iPhone, Settings → Cellular → Add eSIM",
-    time: "A few minutes on Wi-Fi",
-    watch: "Leave the new line switched off until you land; you need Wi-Fi for this step, not mobile data",
+    goal: "With a Japanese phone number",
+    pick: "Sakura Mobile Voice + Data eSIM",
+    band: "¥10,340 for 7 days to ¥38,390 for 90 days (tax incl.); ID check in person at an airport counter or Shinjuku",
+    read: <Link href="/guides/esim/japan-phone-number-for-foreigners" style={inline}>Japanese phone number for foreigners</Link>,
+    cta: "sakura",
   },
   {
-    step: "4. Switch it on when you land",
-    todo: "Turn the eSIM line on for mobile data and turn on data roaming for that line (iPhone: Settings → Cellular → Cellular Data; Pixel: Settings → Network & internet → SIMs)",
-    time: "1 minute after landing",
-    watch: "Turn data roaming off on your home SIM so it does not run up roaming charges",
+    goal: "Long stay (1–6 months)",
+    pick: "Simbye (data only); Sakura Mobile for 90 days on docomo",
+    band: `Simbye ${label(S_LONG)}; Sakura Mobile 3 GB a day for 90 days ¥26,400 (tax incl.)`,
+    read: <Link href="/guides/esim/japan-sim-card-long-term-stay" style={inline}>Japan SIM card for a long stay</Link>,
+    cta: "simbye",
+  },
+  {
+    goal: <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM for Osaka</Link>,
+    pick: "Any Japan eSIM; KDDI's povo Osaka eSIM for 3 days",
+    band: `10 GB for a week from ${label(S10)}; povo Osaka eSIM ¥1,540 for 3 days unlimited`,
+    read: <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM Osaka: plans and Kansai Airport</Link>,
+    cta: "simbye",
+  },
+  {
+    goal: <Link href="/guides/esim/japan-esim-osaka#esim-kyoto" style={inline}>eSIM for Kyoto</Link>,
+    pick: "The same Japan eSIM: there is no Kyoto-only plan",
+    band: `Same prices as anywhere in Japan: from ${FROM}`,
+    read: <Link href="/guides/esim/japan-esim-osaka#esim-kyoto" style={inline}>eSIM Kyoto: same plan as Osaka</Link>,
+    cta: "simbye",
   },
 ];
 
@@ -266,18 +284,15 @@ const SAKURA_NUMBER_ANSWER = `Of the five compared here, only Sakura Mobile sell
 const PHONE_ANSWER =
   "Yes, if it is carrier-unlocked and supports eSIM. Check both before you buy: an eSIM profile cannot be installed on a locked phone or one without eSIM. If yours cannot take an eSIM, buy a physical SIM instead, by post or at the airport.";
 
+const BEST_ANSWER = `Simbye for most trips: its plans run ${SIMBYE_BAND} (prices checked ${pricesChecked}), the lowest list prices of the five compared here, and code ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off. Klook eSIM suits you if your tickets are already on Klook, and Sakura Mobile is the one to pick if you need a Japanese phone number.`;
+const COST_ANSWER = `From ${FROM} for a short data-only plan; a week with 5 GB from ${providerPlan(WEEK)}; unlimited data for a week from ${providerPlan(UNL_WEEK)}${UNL_PER_DAY ? ` (about ${UNL_PER_DAY} a day)` : ""}. With a Japanese phone number, Sakura Mobile's Voice + Data eSIM costs ¥10,340 for 7 days (tax incl., checked ${TABLE_CHECKED}).`;
+
 const faqItems = [
-  {
-    q: "How do I get an eSIM in Japan?",
-    a: `Buy a Japan data eSIM online before you fly, install it from the QR code or the provider's app while you still have Wi-Fi, and switch the line on (and data roaming for it) when you land. On prices checked ${pricesChecked}, plans start from ${FROM} and a week with 5 GB costs from ${providerPlan(WEEK)}.`,
-  },
+  { q: "What is the best eSIM for Japan?", a: BEST_ANSWER },
+  { q: "How much does an eSIM for Japan cost?", a: COST_ANSWER },
   {
     q: "Can I buy an eSIM after I arrive in Japan?",
     a: `Yes, if you have Wi-Fi: an eSIM is bought online, so it can be bought and installed on airport Wi-Fi (Haneda and Kansai Airport both list free Wi-Fi). The Narita, Haneda and Kansai airport listings sell physical SIM cards from counters and vending machines, not eSIMs, and print no prices; KIX Terminal 1 has SIM vending machines open 24 hours. Buying before you fly means you are online the moment you land. Airport listings checked ${AIRPORT_CHECKED}.`,
-  },
-  {
-    q: "How do I buy an eSIM for Japan before I fly?",
-    a: `Choose a plan by days and data on the provider's site or app, pay, and the QR code arrives by email or in the app; install it at home on Wi-Fi. Simbye has the lowest list prices of the five compared here (from ${FROM}, prices checked ${pricesChecked}) and code ${SIMBYE_DISCOUNT_CODE} takes another ${SIMBYE_DISCOUNT_PERCENT}% off.`,
   },
   {
     q: "Will my phone work with a Japan eSIM?",
@@ -342,7 +357,7 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
       <GuideHub
         category={esimCategory}
         heading={H1}
-        heroDesc="Check your phone, buy a Japan eSIM online, install it from the QR code, switch it on when you land — then which eSIM to buy, and every Japan eSIM guide on this site."
+        heroDesc="Which Japan eSIM to buy — cheapest, unlimited, with a phone number or for a long stay — what each costs, how to get one before you fly, and every Japan eSIM guide on this site."
         dates={dates}
         lead={
           <>
@@ -351,62 +366,57 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
 
             <section className={styles.bodySection} style={{ marginBottom: "2rem" }}>
               <p className={styles.bodyText}>
-                To <strong>get an eSIM for Japan</strong>, buy it online before you fly, install it from the QR code on
-                Wi-Fi, and when you land switch the line on and turn on data roaming for it. On prices checked{" "}
-                {pricesChecked}, a Japan eSIM costs from <strong>{FROM}</strong>
+                <strong>The best Japan eSIM for most trips is Simbye: its plans cost {SIMBYE_BAND}, and code{" "}
+                {SIMBYE_DISCOUNT_CODE} takes {SIMBYE_DISCOUNT_PERCENT}% off.</strong> A Japan eSIM costs from{" "}
+                <strong>{FROM}</strong>
                 {CHEAPEST ? ` (${CHEAPEST.provider} ${CHEAPEST.name})` : ""}, a week with 5 GB from{" "}
                 <strong>{providerPlan(WEEK)}</strong>
                 {UNL_WEEK && UNL_PER_DAY ? (
                   <>
                     {" "}and a week of unlimited data from <strong>{providerPlan(UNL_WEEK)}</strong>, about {UNL_PER_DAY} a day
                   </>
-                ) : null}
-                . The only eSIM here with a Japanese phone number is <strong>Sakura Mobile&apos;s Voice + Data eSIM</strong>.
+                ) : null}{" "}
+                (prices checked {pricesChecked}). The only eSIM here with a Japanese phone number is{" "}
+                <strong>Sakura Mobile&apos;s Voice + Data eSIM, ¥10,340 for 7 days</strong> (tax incl.).
               </p>
               <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
-                Prices read off each provider&apos;s own site on {pricesChecked}. Klook prices change by date, so open
-                its listing for yours. Every step, screen by screen for iPhone and Android, is in{" "}
-                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM in Japan</Link>;
+                Klook prices change by date, so open its listing for yours. Buying, installing and switching it on, step
+                by step for iPhone and Android, is in{" "}
+                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>How to get an eSIM in Japan</Link>;
                 every provider side by side is in the{" "}
                 <Link href="/guides/esim/best-esim-japan" style={inline}>best eSIM for Japan</Link> comparison.
               </p>
             </section>
 
-            {/* (A) Four steps */}
+            {/* (A) First table: pick by what you need, with the page that answers it and the price band */}
             <section className={styles.comparisonSection} style={{ marginBottom: "2rem" }}>
-              <span className={styles.sectionLabel}>4 steps</span>
-              <h2 className={styles.sectionTitle}>How do I get an eSIM in Japan?</h2>
+              <span className={styles.sectionLabel}>Pick by need</span>
+              <h2 className={styles.sectionTitle}>Which Japan eSIM should I buy, and what does it cost?</h2>
               <p className={styles.bodyText}>
-                Buy it online, install it from the QR code on Wi-Fi and switch it on with data roaming when you land.
-                Each step for iPhone and Android, with the times and the mistakes to avoid, is in{" "}
-                <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM for Japan: buy, install &amp; activate in 5 steps</Link>.
+                Simbye unless you need a Japanese phone number (Sakura Mobile) or already book on Klook. Each row links to
+                the guide that answers that need; the Osaka and Kyoto rows go to the city guide, because one Japan eSIM
+                covers both.
               </p>
               <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
                 <div className={styles.tableScroll}>
                   <table className={styles.table}>
                     <thead>
                       <tr>
-                        <th>Step</th>
-                        <th>What to do</th>
-                        <th>Time</th>
-                        <th>Watch out for</th>
+                        <th>You want</th>
+                        <th>Pick</th>
+                        <th>Price band</th>
+                        <th>Read next</th>
+                        <th></th>
                       </tr>
                     </thead>
                     <tbody>
-                      {stepRows.map((row) => (
-                        <tr key={row.step}>
-                          <td className={styles.tdProvider} style={{ minWidth: "140px" }}>{row.step}</td>
-                          <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "240px" }}>
-                            {row.todo}
-                            {row.buy ? (
-                              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.5rem" }}>
-                                <CtaLink cta="simbye" />
-                                <CtaLink cta="klook" />
-                              </div>
-                            ) : null}
-                          </td>
-                          <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "110px" }}>{row.time}</td>
-                          <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>{row.watch}</td>
+                      {goalRows.map((row, i) => (
+                        <tr key={i}>
+                          <td className={styles.tdProvider} style={{ minWidth: "150px" }}>{row.goal}</td>
+                          <td className={styles.tdBestFor} style={{ minWidth: "170px" }}>{i === 0 ? <strong>{row.pick}</strong> : row.pick}</td>
+                          <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "230px" }}>{row.band}</td>
+                          <td style={{ fontSize: "0.82rem", minWidth: "160px" }}>{row.read}</td>
+                          <td><CtaLink cta={row.cta} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -414,15 +424,29 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
                 </div>
               </div>
               <p className={styles.bodyText} style={muted}>
-                Last checked: {SETUP_CHECKED} (phone models, carrier lock and settings menus); {pricesCheckedIso}{" "}
-                (prices). Official pages: support.apple.com/en-us/118669 · support.apple.com/en-us/118227 ·
-                support.apple.com/en-us/109316 · support.google.com/pixelphone/answer/9449293 ·
-                simbye.com/products/esim-japan. Affiliate links.
+                Last checked: {TABLE_CHECKED} (Sakura Mobile Voice + Data and 90-day prices); Simbye and the other
+                providers&apos; prices from each provider&apos;s own site, {pricesCheckedIso}; povo Osaka eSIM{" "}
+                {POVO_CHECKED}. Official pages:{" "}
+                <a href="https://simbye.com/products/esim-japan" target="_blank" rel="noopener noreferrer">simbye.com/products/esim-japan</a> ·{" "}
+                <a href="https://www.sakuramobile.jp/travel/esim/" target="_blank" rel="noopener noreferrer">sakuramobile.jp/travel/esim</a> ·{" "}
+                <a href="https://povo.jp/osaka-esim/en/" target="_blank" rel="noopener noreferrer">povo.jp/osaka-esim/en</a>. Affiliate links.
               </p>
             </section>
 
-            {/* Step 2 buttons: Klook eSIM 20%, Simbye 25% */}
-            <BookingEsimCard lead="Step 2: buy your Japan eSIM before you fly" />
+            {/* Getting one: the steps live on how-to-set-up-esim-japan */}
+            <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
+              <h2 className={styles.sectionTitle}>Where are the steps to get one before I fly?</h2>
+              <p className={styles.bodyText}>
+                In <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>How to get an eSIM in Japan</Link>:
+                buy it online before you fly, scan the QR code on Wi-Fi at home, then switch the line on and turn on data
+                roaming for it when you land. Check first that your phone takes an eSIM and is carrier-unlocked; how
+                much data your days need is in{" "}
+                <Link href="/guides/esim/japan-esim-data-plans" style={inline}>Japan eSIM data plans</Link>.
+              </p>
+            </section>
+
+            {/* Buy buttons: Klook eSIM 20%, Simbye 25% */}
+            <BookingEsimCard lead="Buy your Japan eSIM before you fly" />
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", margin: "-1rem 0 2.5rem" }}>
               Need a Japanese phone number?{" "}
               <a href={sakura.affiliateUrl} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
@@ -435,7 +459,7 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
             <section className={styles.comparisonSection} style={{ marginBottom: "2rem" }}>
               <span className={styles.sectionLabel}>Airport or before you fly</span>
               <h2 className={styles.sectionTitle}>Can I buy an eSIM after I arrive in Japan?</h2>
-              <p className={styles.bodyText}>{faqItems[1].a}</p>
+              <p className={styles.bodyText}>{faqItems[2].a}</p>
               <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
                 <div className={styles.tableScroll}>
                   <table className={styles.table}>
@@ -473,21 +497,11 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
               </p>
             </section>
 
-            <section className={styles.bodySection}>
-              <h2 className={styles.sectionTitle}>How do I buy an eSIM for Japan before I fly?</h2>
-              <p className={styles.bodyText}>{faqItems[2].a}</p>
-              <p className={styles.bodyText}>
-                Which provider suits a short trip, a long stay or a family is in the table below; for network, tethering
-                and 7- and 15-day prices side by side, see the{" "}
-                <Link href="/guides/esim/best-esim-japan" style={inline}>best eSIM for Japan</Link> comparison.
-              </p>
-            </section>
-            {/* 1 Dec 2026 (jtk-20261201-02): the city question moved to its own page, which now owns
-                "esim osaka" / "esim kyoto"; this hub keeps the getting-one steps only. */}
+            {/* The city queries ("esim osaka", "esim kyoto") belong to japan-esim-osaka; this hub only routes them. */}
             <p className={styles.bodyText} style={{ fontSize: "0.86rem", marginBottom: "2rem" }}>
-              Landing at Kansai or Itami, or staying in Osaka, Kyoto or Nara? Prices for a week, KDDI&apos;s povo
-              Osaka eSIM and what the two airports sell are in our{" "}
-              <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM for Osaka</Link> guide.
+              Staying in Osaka, Kyoto or Nara, or landing at Kansai or Itami? One Japan eSIM covers all of it; prices
+              for a week and what the two airports sell are in{" "}
+              <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM Osaka and Kyoto</Link>.
             </p>
           </>
         }
@@ -496,7 +510,7 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
           {/* (1) Pick by use */}
           <section className={styles.comparisonSection} style={{ marginTop: "2.5rem" }}>
             <span className={styles.sectionLabel}>Pick by trip</span>
-            <h2 className={styles.sectionTitle}>Which Japan eSIM should I get for my trip?</h2>
+            <h2 className={styles.sectionTitle}>Which Japan eSIM suits a short trip, a student or a family?</h2>
             <p className={styles.bodyText}>
               Simbye if you are not sure, because it has the lowest list prices compared here; Sakura Mobile if you need
               a Japanese phone number. Each row links to the guide that goes deeper, and the{" "}

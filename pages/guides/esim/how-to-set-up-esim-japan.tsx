@@ -3,7 +3,15 @@ import Link from "next/link";
 import EsimPageAnswer from "../../../components/EsimPageAnswer";
 import EsimDaysTable from "../../../components/EsimDaysTable";
 import styles from "../../../styles/BestEsimJapan.module.css";
-import { esimProviders, priceFromLabel, unlimitedFromLabel, type EsimProviderId } from "../../../lib/esim-prices";
+import {
+  esimProviders,
+  formatUsd,
+  priceFromLabel,
+  pricesCheckedLabel,
+  siteCheapest,
+  unlimitedFromLabel,
+  type EsimProviderId,
+} from "../../../lib/esim-prices";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
@@ -18,9 +26,13 @@ const link = (id: EsimProviderId) => esimProviders.find((p) => p.id === id)?.aff
 // japan-esim-android; the /guides/esim hub keeps prices and the airport-vs-pre-buy choice.
 // Title is 60 characters with no site-name suffix; the H1 carries the full step wording.
 const TITLE = "How to Get an eSIM for Japan: Buy, Install & Activate (2026)";
-const H1 = "How to Get an eSIM for Japan (2026): Buy, Install & Activate in 5 Steps";
+// 5 Dec 2026 (jtk-20261205-R05): the hub no longer carries the step table; "how to get an eSIM
+// in/for Japan" is this page's alone, and the hub links here with that anchor.
+const H1 = "How to Get an eSIM in Japan (2026): Buy, Install & Activate in 5 Steps";
 const DESCRIPTION =
-  "How to get an eSIM for Japan in 5 steps: buy it online before you fly, install it from the QR code on Wi-Fi, then turn on data roaming for it as you land.";
+  "How to get an eSIM in Japan: buy an eSIM for Japan online before you fly, scan the QR code on Wi-Fi, then turn on data roaming for it when you land.";
+const CHEAPEST = siteCheapest();
+const FROM = CHEAPEST ? formatUsd(CHEAPEST.priceUsd) : null;
 
 /**
  * The 5 steps, from Apple's and Google's support pages and Simbye's install guide, all read on
@@ -366,12 +378,13 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* First body paragraph: the answer with its numbers, before the step table. */}
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <p className={styles.bodyText}>
-            To <strong>get an eSIM for Japan</strong>, buy one online before you fly, install it from the QR code on
-            Wi-Fi at home, and when you land turn the line on and switch on Data Roaming for that line only.
-            Simbye&apos;s install guide puts the install at about 2 minutes and the switch-on after landing at about
-            30 seconds. Your phone needs to be an eSIM model (iPhone XS or later; Pixel 3a or later) and
-            carrier-unlocked, and the 5 steps below are the same on iPhone and Android. If you are already in
-            Japan, getting an eSIM works the same way: buy it online and install it over Wi-Fi, then switch it on.
+            <strong>How to get an eSIM for Japan: buy it online before you fly, scan the QR code on Wi-Fi at home, and
+            when you land turn the line on with Data Roaming on for that line only.</strong> Simbye&apos;s install guide
+            puts the install at about 2 minutes and the switch-on after landing at about 30 seconds
+            {FROM ? `, and Japan data plans start from ${FROM} (${CHEAPEST?.provider} ${CHEAPEST?.name}, prices checked ${pricesCheckedLabel()})` : ""}.
+            Your phone needs to be an eSIM model (iPhone XS or later; Pixel 3a or later) and carrier-unlocked, and the
+            5 steps below are the same on iPhone and Android. If you are already in Japan, getting an eSIM works the
+            same way: buy it online and install it over Wi-Fi, then switch it on.
           </p>
         </section>
 
