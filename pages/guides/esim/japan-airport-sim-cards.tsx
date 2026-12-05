@@ -289,9 +289,13 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Japan Airport SIM Card & eSIM 2026: Narita, Haneda, KIX";
+// P01 (5 Dec 2026): in the 28 days to 2 Dec the queries were "narita airport sim card" (63),
+// "haneda airport sim card" (55), "sim card japan airport" (47) and "japan sim card haneda
+// airport" (46), all at 0 clicks, so the title now opens with the airport names and the
+// description with the ¥6,600 / 10 GB airport price already in the opening answer.
+const TITLE = "Narita & Haneda Airport SIM Card 2026: Prices vs eSIM";
 const DESCRIPTION =
-  "SIM card at Narita, Haneda or KIX airport: counters, vending machines and hours by terminal, plus airport SIM prices vs an eSIM bought before you fly.";
+  "Narita, Haneda or KIX airport SIM card: ¥6,600 for 10 GB at AnyFone's airport stores, hours by terminal, and the cheaper eSIM to buy before you fly.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 

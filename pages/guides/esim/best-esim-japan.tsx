@@ -122,13 +122,15 @@ const SPECS_CHECKED = "29 Oct 2026";
 // R06 (29 Nov 2026): "best esim for japan" lands on /guides and best-esim-japan-reddit, not here, so
 // this page takes the price-and-spec side of the query — six plans at the same size — and the
 // Reddit page keeps the "what travellers say" side. 51 characters, so no brand suffix.
-const TITLE = "Best eSIM for Japan 2026: 6 Plans Compared by Price";
+// P01 (5 Dec 2026): the English queries landing here were "best esim japan 2026" and "japan esim
+// comparison"; the title now says "Japan eSIMs Compared" (the ko/zh-tw editions carry the bulk).
+const TITLE = "Best eSIM for Japan 2026: 6 Japan eSIMs Compared by Price";
 const SIX = sixCompareFacts();
 const SIX_WEEK = SIX.week;
 const SIX_UNL = SIX.unlimited;
-const DESCRIPTION = `Six Japan eSIMs at 10 GB for 7 days: ${SIX_WEEK.slice(0, 3)
+const DESCRIPTION = `Best eSIM for Japan, six compared. 10 GB for 7 days: ${SIX_WEEK.slice(0, 3)
   .map((r) => `${r.name.replace(/ \(.*\)$/, "")} ${formatUsd(r.plan.priceUsd)}`)
-  .join(", ")}. Unlimited for 10 days, network, tethering and phone number compared.`;
+  .join(", ")}. Unlimited, network, tethering and phone number too.`;
 const OG_TITLE = TITLE;
 
 /** The day the phone-number, network and hotspot terms in the comparison table were re-read. */

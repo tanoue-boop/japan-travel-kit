@@ -457,6 +457,9 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
           </div>
         </div>
 
+        {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <KlookSameDayCards heading="ควรจองอะไรเพิ่มเติมในวันที่ใช้ Kansai Area Pass" cards={sameDayCards} locale={LOCALE} />
 
         <section className={styles.comparisonSection}>
@@ -518,8 +521,6 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
             </KlookLink>
           </div>
         </section>
-
-        <EsimCtaTop />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>ภาพรวม</span>

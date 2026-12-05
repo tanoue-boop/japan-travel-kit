@@ -520,7 +520,7 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/esim/best-pocket-wifi-japan", title: "Pocket WiFi Japan 2026: Japan WiFi Rental Prices (+ eSIM)" },
+              { href: "/guides/esim/best-pocket-wifi-japan", title: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day (+ eSIM)" },
               { href: "/guides/esim/japan-sim-card-vs-esim-2026", title: "Japan SIM Card vs eSIM (2026)" },
               { href: "/guides/esim/best-esim-japan", title: "Best eSIM for Japan 2026" },
               { href: "/guides/esim/japan-esim-family-group", title: "Japan eSIM for Families: Shared Data vs One eSIM Each" },

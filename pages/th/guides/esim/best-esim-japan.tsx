@@ -57,8 +57,9 @@ import BookingEsimCard from "../../../../components/BookingEsimCard";
 const ROUTE = "/th/guides/esim/best-esim-japan";
 // 14 Nov 2026 (R02): same direction as the English page — year, the count compared and
 // "ตารางราคา" in the title, the answer by use in the description.
-const TITLE = "eSIM ญี่ปุ่น 2026: เทียบ 6 เจ้า ตารางราคา";
-const DESC = `eSIM ญี่ปุ่น 2026: เทียบ 6 เจ้า ทั่วไปเลือก Simbye 10 GB ${
+// P01 (5 Dec 2026): 28 days to 2 Dec — "esim ญี่ปุ่น ราคา", "esim ญี่ปุ่น อันไหนดี".
+const TITLE = "eSIM ญี่ปุ่น 2026 อันไหนดี เทียบราคา 6 เจ้า";
+const DESC = `eSIM ญี่ปุ่นอันไหนดี: เทียบ 6 เจ้า ทั่วไปเลือก Simbye 10 GB ${
   cheapestAtLeastGb("simbye", 10) ? formatUsd(cheapestAtLeastGb("simbye", 10)!.priceUsd) : ""
 } ต้องการเบอร์เลือก Sakura`;
 

@@ -424,13 +424,14 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           </div>
         </div>
 
+        {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <KlookTourPicks
           heading="패스에 포함되지 않는 것: 식사와 USJ 인근 숙소"
           intro="패스에는 교통편과 관광시설 입장이 포함되지만, 식사와 USJ 이용은 포함되지 않습니다. 도톤보리 먹거리 투어를 이용하면 톤보리 선착장 인근에서 식사를 즐길 수 있고, 유니버설시티의 호텔에 묵으면 주유패스와 별도로 USJ를 방문하는 날에는 입장 게이트 바로 앞에서 일정을 시작할 수 있습니다. 여행 예정일의 요금은 각 상품 페이지에서 확인하세요."
           tours={topPicks}
         />
-
-        <EsimCtaTop />
 
         {/* Price */}
         <section className={styles.comparisonSection}>

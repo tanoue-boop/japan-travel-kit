@@ -556,7 +556,7 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>Related guides</span>
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
-            <EsimRelatedCard href="/guides/esim/best-esim-japan">Best eSIM for Japan 2026: 6 Plans Compared by Price</EsimRelatedCard>
+            <EsimRelatedCard href="/guides/esim/best-esim-japan">Best eSIM for Japan 2026: 6 Japan eSIMs Compared by Price</EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-airport-sim-cards">Japan Airport SIM Cards &amp; eSIM (2026): Narita, Haneda, KIX</EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-unlimited">Unlimited Data eSIM for Japan 2026</EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/pocket-wifi-vs-esim-japan">Pocket WiFi vs eSIM for Japan (2026)</EsimRelatedCard>

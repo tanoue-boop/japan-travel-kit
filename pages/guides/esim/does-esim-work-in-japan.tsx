@@ -1223,7 +1223,7 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best eSIM for Japan 2026: 6 Plans Compared by Price</p>
+                <p className={styles.relatedTitle}>Best eSIM for Japan 2026: 6 Japan eSIMs Compared by Price</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

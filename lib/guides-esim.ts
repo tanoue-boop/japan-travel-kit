@@ -5,7 +5,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/best-esim-japan",
     badge: "Comparison",
-    title: "Best eSIM for Japan 2026: 6 Plans Compared by Price",
+    title: "Best eSIM for Japan 2026: 6 Japan eSIMs Compared by Price",
     desc: "Simbye, Klook eSIM, eSIM Go, Airalo, Sakura Mobile and Holafly priced at 10 GB / 7 days and unlimited / 10 days, with network, tethering and phone number.",
     group: "compare",
     city: "other",
@@ -86,7 +86,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/best-pocket-wifi-japan",
     badge: "Comparison",
-    title: "Pocket WiFi Japan 2026: Japan WiFi Rental Prices (+ eSIM)",
+    title: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day (+ eSIM)",
     desc: "Pocket WiFi rental prices in Japan per day by company, the total for 5, 7 and 14 days, Narita, Haneda and Kansai pickup, what \"unlimited\" really means, and when an eSIM is cheaper.",
     group: "compare",
     city: "other",
@@ -94,7 +94,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/best-esim-japan-reddit",
     badge: "Comparison",
-    title: "Best eSIM for Japan (Reddit 2026): What Travelers Pick",
+    title: "Best eSIM for Japan Reddit 2026: Airalo, Holafly or eSIM Go?",
     desc: "The Japan eSIMs travellers weigh up on Reddit, checked against official prices: networks, 7- and 15-day costs, common problems and fixes.",
     group: "compare",
     city: "other",
@@ -126,7 +126,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/sakura-mobile-review",
     badge: "Review",
-    title: "Sakura Mobile Review 2026: eSIM & SIM Prices, Is It Legit?",
+    title: "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?",
     desc: "Unlimited on au or 3 GB a day on docomo, as an eSIM or a SIM card you collect at the airport. Plan prices in yen, the hotspot limit, and the one plan that comes with a Japanese phone number.",
     group: "reviews",
     city: "other",

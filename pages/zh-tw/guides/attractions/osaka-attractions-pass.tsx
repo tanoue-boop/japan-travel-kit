@@ -434,13 +434,14 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           </div>
         </div>
 
+        {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <KlookTourPicks
           heading="周遊卡未涵蓋的項目：餐飲及日本環球影城周邊住宿"
           intro="周遊卡包含交通與景點門票，不包含餐點，前往日本環球影城當天的行程也不在適用範圍內。參加道頓堀美食導覽，就能在遊船碼頭附近享用一餐；住在環球城的飯店，另外安排的日本環球影城那天就能從影城門口出發。請前往商品頁面查詢出發當日的最新價格。"
           tours={topPicks}
         />
-
-        <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>

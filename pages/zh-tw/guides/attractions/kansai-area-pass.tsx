@@ -449,6 +449,9 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
           </div>
         </div>
 
+        {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
+        <EsimCtaTop />
+
         {/* R18: the 6.5% tour and hotel and the 20% eSIM, directly under the main pass CTA. */}
         <KlookSameDayCards heading="搭配關西地區鐵路周遊券的預訂推薦" cards={sameDayCards} locale={LOCALE} />
 
@@ -512,8 +515,6 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
         </section>
-
-        <EsimCtaTop />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>概要</span>

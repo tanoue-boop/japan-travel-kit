@@ -235,10 +235,14 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } })
 // top results use; brand dropped from the title to stay within 60 characters.
 // 2026-12-04 (R02): title leads with the head query "pocket WiFi Japan" and carries
 // "Japan WiFi rental"; the main table gains Narita / Haneda / Kansai pickup columns.
-const TITLE = "Pocket WiFi Japan 2026: Japan WiFi Rental Prices (+ eSIM)";
+// 2026-12-05 (P01): in the 28 days to 2 Dec, "pocket wifi japan" (200), "japan pocket wifi" (99),
+// "japan wifi rental" (90) and "pocket wifi in japan" (70) had 0 clicks; the one pocket WiFi
+// query with a click was "pocket wifi japan price". The title now carries the per-day price
+// (¥830 = Sakura Mobile's 14-day ¥11,616 ÷ 14, SAKURA_DAY_LOW below) after the head query.
+const TITLE = "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day (+ eSIM)";
 const HEADLINE = "Pocket WiFi Japan 2026: Japan WiFi Rental Prices Compared (+ eSIM)";
 const DESCRIPTION =
-  "Pocket WiFi Japan: Japan WiFi rental costs ¥830–¥1,980 a day (Sakura Mobile, Ninja WiFi), picked up at Narita, Haneda or Kansai. Solo? An eSIM costs less.";
+  "Pocket WiFi Japan price: WiFi rental costs ¥830–¥1,980 a day (Sakura Mobile, Ninja WiFi), picked up at Narita, Haneda or Kansai. Solo? An eSIM costs less.";
 
 export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpdated }) {
   return (

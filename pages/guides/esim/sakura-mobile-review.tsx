@@ -368,7 +368,12 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/es
 // it is legit — and the opening states who runs it. Google's top three for "sakura mobile
 // review" on 4 Dec were Trustpilot, Cybernews and mybestsim ("Is it reliable?"), all leading
 // with "Review" and a trust question.
-const TITLE = "Sakura Mobile Review 2026: eSIM & SIM Prices, Is It Legit?";
+//
+// P01 (5 Dec 2026): in the 28 days to 2 Dec, the product-word queries landing here were
+// "sakura esim" (216), "sakura sim card" (124), "sakura mobile sim card" (112) and "sakura sim"
+// (99), all at 0 clicks. The title now says "SIM Card" and the description names "Sakura eSIM"
+// and "Sakura SIM card" in those words; the figures are the ones already on the page.
+const TITLE = "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?";
 // Travel SIM card "from 3,500 JPY (3,850 JPY, tax incl.)"; travel eSIM "from 1,250 JPY
 // (1,375 JPY, tax incl.)"; 7 days ¥4,620 / ¥5,775; and /about-us/: "Serving Japan Since
 // 2014", "500,000+ Customers", "Rated 4.8★ on Trustpilot with 1,500+ reviews", "operated by
@@ -377,7 +382,7 @@ const OPENING_CHECKED = "4 December 2026";
 const OPENING_CHECKED_ISO = "2026-12-04";
 const SAKURA_ABOUT_URL = "https://www.sakuramobile.jp/about-us/";
 const SIM_CARD_FROM = "¥3,850";
-const DESCRIPTION = `Sakura Mobile review: Tokyo firm serving travellers since 2014. eSIM from ${verdictPrices.sakuraTravelFrom}; 7 days ${verdictPrices.sakuraTravel7Days3Gb} (3 GB/day) or ${verdictPrices.sakuraTravel7DaysUnlimited} unlimited; SIM card from ${SIM_CARD_FROM}.`;
+const DESCRIPTION = `Sakura Mobile review: Sakura eSIM from ${verdictPrices.sakuraTravelFrom}; 7 days ${verdictPrices.sakuraTravel7Days3Gb} (3 GB/day) or ${verdictPrices.sakuraTravel7DaysUnlimited} unlimited; Sakura SIM card from ${SIM_CARD_FROM}. Tokyo firm since 2014.`;
 
 export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdated }) {
   return (

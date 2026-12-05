@@ -54,8 +54,9 @@ const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/esim/best-esim-japan";
 // 14 Nov 2026 (R02): same direction as the English page — year, the count compared and
 // "价格表" in the title, the answer by use in the description.
-const TITLE = "日本eSIM推荐 2026：6 家流量卡对比（价格表）";
-const DESC = `日本eSIM推荐 2026：6 家 eSIM 对比，多数行程选 Simbye（10 GB ${
+// P01 (5 Dec 2026): aligned with the other editions — the query words first, then "6 家" and price.
+const TITLE = "日本eSIM推荐 2026：日本流量卡 6 家价格对比";
+const DESC = `日本eSIM推荐 2026：6 家日本流量卡价格对比，多数行程选 Simbye（10 GB ${
   cheapestAtLeastGb("simbye", 10) ? formatUsd(cheapestAtLeastGb("simbye", 10)!.priceUsd) : ""
 }），要日本号码选 Sakura Mobile。`;
 /** The day the Sakura Mobile and Holafly phone-number and hotspot terms were re-read (English COMPARE_CHECKED_ISO). */

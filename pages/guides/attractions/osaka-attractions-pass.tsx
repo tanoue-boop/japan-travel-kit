@@ -19,6 +19,7 @@ import {
 import { PRICES } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import { hreflangLinks } from "../../../components/Hreflang";
 
 // CTA links — Klook affiliate redirects (tracking links, both listings confirmed live
@@ -415,6 +416,9 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             </div>
           </div>
         </div>
+
+        {/* P01 (5 Dec 2026): Simbye-first eSIM line directly under the main CTA, before the first H2. */}
+        <EsimQuickLine />
 
         <KlookTourPicks
           heading="What the Pass Does Not Cover: Food and a USJ Bed"

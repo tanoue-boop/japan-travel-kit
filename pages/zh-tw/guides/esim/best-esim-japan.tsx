@@ -60,8 +60,9 @@ const ROUTE = "/zh-tw/guides/esim/best-esim-japan";
 // description gives the 3-, 7- and 14-day prices at 1 GB a day.
 // 1 Dec 2026 (R01): "6款價格比較（Klook・Simbye）" is the shape of the pages above it; the
 // description carries the six-table's two lowest prices (data/esim-prices.json) and Klook's from-price.
-const TITLE = "日本eSIM推薦 2026｜6款價格比較（Klook・Simbye）";
-const DESC = `日本eSIM推薦：7天10GB最低${SIX.week[0].name} ${formatUsd(SIX.week[0].plan.priceUsd)}，吃到飽10天${SIX.unlimited[0].name.replace(/ \(.*\)$/, "")} ${formatUsd(SIX.unlimited[0].plan.priceUsd)}，Klook ${KLOOK_ESIM_FROM}起，東京、北海道通用。`;
+// P01 (5 Dec 2026): 28 days to 2 Dec — "日本 esim 推薦" (63), "日本esim推薦" (48), "日本網卡推薦" (28).
+const TITLE = "日本eSIM推薦 2026｜網卡6款比較（Klook・Simbye）";
+const DESC = `日本eSIM、網卡推薦：7天10GB最低${SIX.week[0].name} ${formatUsd(SIX.week[0].plan.priceUsd)}，吃到飽10天${SIX.unlimited[0].name.replace(/ \(.*\)$/, "")} ${formatUsd(SIX.unlimited[0].plan.priceUsd)}，Klook ${KLOOK_ESIM_FROM}起，東京、北海道通用。`;
 /** The day the Sakura Mobile and Holafly phone-number and hotspot terms were re-read (English COMPARE_CHECKED_ISO). */
 const COMPARE_CHECKED = dateLabel("2026-11-14", LOCALE);
 

@@ -426,13 +426,14 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           </div>
         </div>
 
+        {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <KlookTourPicks
           heading="สิ่งที่ไม่รวมในพาส: อาหารและที่พักใกล้ USJ"
           intro="พาสใช้กับการเดินทางและค่าเข้าชมสถานที่ท่องเที่ยวได้ แต่ไม่รวมค่าอาหารหรือค่าเข้า USJ ทัวร์ชิมอาหารโดทงโบริเป็นตัวเลือกสำหรับมื้ออาหารใกล้ท่าเรือ Tombori และหากพักโรงแรมในย่านยูนิเวอร์แซลซิตี้ จะเริ่มวันเที่ยว USJ (ต้องซื้อตั๋วแยก) ได้จากหน้าทางเข้าสวนสนุก ตรวจสอบราคาล่าสุดสำหรับวันเดินทางของคุณได้ที่หน้ารายละเอียด"
           tours={topPicks}
         />
-
-        <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>

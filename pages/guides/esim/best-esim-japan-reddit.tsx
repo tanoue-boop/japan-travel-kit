@@ -415,7 +415,12 @@ const oneGbSentence = ONE_GB.map((x) => `${formatUsd(x.plan.priceUsd)} at ${x.na
 // same three this page's "claims checked" section has tested since October — and prices each
 // on its own official price (the daily feed). This is a summary of the recurring names, not a
 // count of mentions and not a quotation: Reddit refuses automated reads.
-const TITLE = "Best eSIM for Japan (Reddit 2026): What Travelers Pick";
+//
+// P01 (5 Dec 2026): in the 28 days to 2 Dec the landing queries were typed without brackets —
+// "best esim for japan reddit" (233), "best esim japan reddit" (100), "best japan esim reddit"
+// (75), "best esim for japan reddit 2026" (18) — all at 0 clicks. The title now reads in that
+// order and names the three providers the opening already prices.
+const TITLE = "Best eSIM for Japan Reddit 2026: Airalo, Holafly or eSIM Go?";
 const PICKED_CHECKED_ISO = "2026-12-04";
 function oneGbAndUnlimited(id: EsimProviderId): string {
   const gb = cheapestWithGb(id, 1);
@@ -426,7 +431,7 @@ function oneGbAndUnlimited(id: EsimProviderId): string {
   return parts.length ? parts.join(", ") : "see the table";
 }
 const META_DESCRIPTION =
-  `Best eSIM for Japan on Reddit: Airalo, Holafly and eSIM Go, price-checked. 1 GB costs ${oneGbSentence}. ` +
+  `Best eSIM for Japan Reddit picks: Airalo, Holafly and eSIM Go, price-checked. 1 GB costs ${oneGbSentence}. ` +
   `Caps compared.`;
 
 export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpdated }) {

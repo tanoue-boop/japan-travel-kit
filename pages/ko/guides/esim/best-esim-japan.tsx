@@ -122,11 +122,13 @@ const tenGb = (id: EsimProviderId) => {
 };
 
 // check:i18n requires the contiguous "일본 이심", so eSIM goes in brackets rather than first.
-const TITLE = `일본 이심(eSIM) 추천 2026: 10GB ${tenGb("simbye")}부터`;
-// The H1 starts with the title's exact words and adds the provider count.
-const H1 = `${TITLE}, 6곳 비교`;
+// P01 (5 Dec 2026): in the 28 days to 2 Dec the queries were typed "일본 이심 추천" (138) and
+// "일본 esim 추천" (120) — no brackets — so the title opens with the first as typed and the
+// description carries both. The H1 keeps its earlier wording (titles and descriptions only).
+const TITLE = `일본 이심 추천 2026: eSIM 10GB ${tenGb("simbye")}부터`;
+const H1 = `일본 이심(eSIM) 추천 2026: 10GB ${tenGb("simbye")}부터, 6곳 비교`;
 const DESC =
-  `일본 이심 추천 1순위 Simbye(10GB ${tenGb("simbye")}, 도코모·KDDI·소프트뱅크). eSIM 6곳 가격·통신망 비교와 설정법.`;
+  `일본 이심 추천 1순위 Simbye(10GB ${tenGb("simbye")}, 도코모·KDDI·소프트뱅크). 일본 eSIM 추천 6곳 가격·통신망 비교와 설정법.`;
 
 const topPicks: TopPick[] = [
   {

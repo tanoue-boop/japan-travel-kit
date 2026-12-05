@@ -5,6 +5,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import { bestTravelInsuranceTripPrep } from "../../../lib/klook-links";
 
@@ -590,6 +591,9 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             <SafetyWingButton label="Check SafetyWing for your dates →" className={styles.verdictBtn} />
           </div>
         </div>
+
+        {/* P01 (5 Dec 2026): Simbye-first eSIM line directly under the main CTA, before the first H2. */}
+        <EsimQuickLine />
 
         {/* 4 Dec 2026 (R01): "do I need it" first, one or two sentences, full rules on the requirements page. */}
         <section className={styles.bodySection}>

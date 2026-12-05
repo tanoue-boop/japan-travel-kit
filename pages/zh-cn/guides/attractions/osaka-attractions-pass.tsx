@@ -396,13 +396,14 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           </div>
         </div>
 
+        {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
+        <EsimCtaTop />
+
         <KlookTourPicks
           heading="周游卡未涵盖的费用：餐饮及日本环球影城附近的住宿"
           intro="周游卡包含交通和景点门票，不包含餐饮费用及日本环球影城当天的游玩费用。参加道顿堀美食之旅，可以在游船码头附近享用一餐；住在环球城的酒店，另外安排的日本环球影城那一天出门就是乐园入口。请在商品页面查询所选出行日期的实时价格。"
           tours={tourPicksTop}
         />
-
-        <EsimCtaTop />
 
         {/* Price */}
         <section className={styles.comparisonSection}>
