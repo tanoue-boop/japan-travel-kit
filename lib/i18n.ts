@@ -1060,6 +1060,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "อามาโนะฮาชิดาเตะ อิเนะ ฟุนายะ ไปเช้าเย็นกลับจากเกียวโต 2026: ทัวร์หรือเที่ยวเอง",
     thLabel: "ทริปอามาโนะฮาชิดาเตะและอิเนะ",
   },
+  // Added 2026-12-05 (task jtk-20261205-TR01): Hokuriku Arch Pass (Klook sale on 4 Dec, ¥2,813
+  // commission; English page 962 GSC impressions in 28 days). Titles lead with the pass as JR
+  // West's and JR East's own localized pages write it: 호쿠리쿠 아치 패스 (westjr.co.jp kr,
+  // jreast.co.jp/ko), 北陸拱型鐵路周遊券 (westjr.co.jp tc, jreast.co.jp/zh-CHT, livejapan.com/zh-tw),
+  // 北陆拱型铁路周游券 (westjr.co.jp sc, jreast.co.jp/zh-CHS) and the Latin "Hokuriku Arch Pass"
+  // (westjr.co.jp th and jreast.co.jp/th keep the English name).
+  {
+    en: "/guides/transport/hokuriku-arch-pass",
+    zhTw: "/zh-tw/guides/transport/hokuriku-arch-pass",
+    zhTitle: "北陸拱型鐵路周遊券 2026：¥35,000 價格、範圍與是否划算",
+    zhLabel: "北陸拱型鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/hokuriku-arch-pass",
+    zhCnTitle: "北陆拱型铁路周游券 2026：¥35,000 价格、范围与是否划算",
+    zhCnLabel: "北陆拱型铁路周游券",
+    ko: "/ko/guides/transport/hokuriku-arch-pass",
+    koTitle: "호쿠리쿠 아치 패스 2026: 가격 ¥35,000, 이용 범위, 살 만할까?",
+    koLabel: "호쿠리쿠 아치 패스",
+    th: "/th/guides/transport/hokuriku-arch-pass",
+    thTitle: "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม",
+    thLabel: "Hokuriku Arch Pass",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

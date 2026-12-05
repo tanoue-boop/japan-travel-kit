@@ -441,6 +441,17 @@ const SEARCH_TERMS = {
     ko: "아마노하시다테 이네 후나야",
     th: "อามาโนะฮาชิดาเตะ",
   },
+  // Added 2026-12-05 (TR01): the Hokuriku Arch Pass as JR West's and JR East's own localized pass
+  // pages write it — 호쿠리쿠 아치 패스 (westjr.co.jp kr "호쿠리쿠 아치 패스 안내", jreast.co.jp/ko),
+  // 北陸拱型鐵路周遊券 (westjr.co.jp tc, jreast.co.jp/zh-CHT, livejapan.com/zh-tw), 北陆拱型铁路周游券
+  // (westjr.co.jp sc, jreast.co.jp/zh-CHS). Both operators' Thai pages and Thai results keep the
+  // Latin name.
+  "/guides/transport/hokuriku-arch-pass": {
+    "zh-tw": "北陸拱型鐵路周遊券",
+    "zh-cn": "北陆拱型铁路周游券",
+    ko: "호쿠리쿠 아치 패스",
+    th: "Hokuriku Arch Pass",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

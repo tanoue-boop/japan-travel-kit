@@ -466,7 +466,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ได้เพียงบางช่วง JR East เดินรถชินคันเซ็นสายโฮคุริกุจากโตเกียวถึง <strong>โจเอ็ตสึเมียวโค</strong> และพาสใช้ได้ในช่วงนี้ ซึ่งพอสำหรับ <strong>คารุอิซาวะ</strong> และ <strong>นากาโนะ</strong> ช่วงจากโจเอ็ตสึเมียวโคไปโทยามะและ <strong>คานาซาวะ</strong> เป็นของ JR West จึงใช้ไม่ได้ ถ้าจะไปลานสกีหลังนากาโนะ <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">วิธีเดินทางจากโตเกียวไปฮาคุบะ (ภาษาอังกฤษ)</Link> อธิบายว่าช่วงไหนใช้พาสได้ (ชินคันเซ็นไปนากาโนะ หรือรถไฟ Azusa ไปสถานีฮาคุบะ) และช่วงไหนใช้ไม่ได้ (รถบัส Alpico)
           </p>
           <p className={styles.bodyText}>
-            ถ้าจะไปคานาซาวะ <Link href="/guides/transport/hokuriku-arch-pass" hrefLang="en" style={linkStyle}>Hokuriku Arch Pass (ภาษาอังกฤษ)</Link> (¥35,000 ตรวจสอบเมื่อ {ARCH_CHECKED}) ใช้กับโตเกียว–คานาซาวะ–โอซาก้าได้ <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>คู่มือชินคันเซ็นโตเกียว–คานาซาวะ (ภาษาอังกฤษ)</Link> เทียบพาสนี้กับตั๋วแยกและ JR Pass
+            ถ้าจะไปคานาซาวะ <Link href="/th/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> (¥35,000 ตรวจสอบเมื่อ {ARCH_CHECKED}) ใช้กับโตเกียว–คานาซาวะ–โอซาก้าได้ <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>คู่มือชินคันเซ็นโตเกียว–คานาซาวะ (ภาษาอังกฤษ)</Link> เทียบพาสนี้กับตั๋วแยกและ JR Pass
           </p>
         </section>
 
@@ -613,7 +613,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "ทัวร์กินซังออนเซ็น (2026–27): ไปกลับ ฤดูหนาว และตะเกียงแก๊ส (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "ทัวร์ปีศาจหิมะซาโอ (2026–27): ฤดูกาล กระเช้า และทัวร์ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ราคา ใช้กับอะไรได้ คุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม" },
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ และคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "ชินคันเซ็นโตเกียว–คานาซาวะ (2026): เวลา ราคา พาส (ภาษาอังกฤษ)" },

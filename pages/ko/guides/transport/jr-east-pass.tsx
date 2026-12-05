@@ -505,8 +505,8 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
           </p>
           <p className={styles.bodyText}>
             가나자와에 간다면{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass" hrefLang="en" style={linkStyle}>
-              호쿠리쿠 아치 패스(영어)
+            <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              호쿠리쿠 아치 패스
             </Link>
             (¥35,000, {ARCH_CHECKED} 확인)로 도쿄–가나자와–오사카를 이용할 수 있습니다.{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>
@@ -711,7 +711,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "긴잔 온천 투어(2026–27): 당일치기, 겨울, 가스등(영어)" },
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "자오 수빙 투어(2026–27): 시즌, 로프웨이, 투어(영어)" },
-            { href: "/guides/transport/hokuriku-arch-pass", title: "JR 호쿠리쿠 아치 패스 2026: 가격, 이용 범위, 살 만할까(영어)" },
+            { href: "/ko/guides/transport/hokuriku-arch-pass", title: "호쿠리쿠 아치 패스 2026: 가격 ¥35,000, 이용 범위, 살 만할까?" },
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 새 가격과 살 만할까(영어)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와 신칸센(2026): 시간, 가격, 패스(영어)" },

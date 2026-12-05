@@ -466,7 +466,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
             只能乘一部分。JR 东日本运营北陆新干线东京到<strong>上越妙高</strong>的区间，周游券适用这一段，可以到<strong>轻井泽</strong>和<strong>长野</strong>。从上越妙高到富山和<strong>金泽</strong>属于 JR 西日本，不适用。长野以北的滑雪地区，可以参考<Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">东京到白马交通（英文）</Link>，里面说明了周游券适用的部分（到长野的新干线，或到白马站的梓号特急）和不适用的部分（Alpico 巴士）。
           </p>
           <p className={styles.bodyText}>
-            去金泽的话，<Link href="/guides/transport/hokuriku-arch-pass" hrefLang="en" style={linkStyle}>北陆拱形周游券（英文）</Link>（¥35,000，{ARCH_CHECKED}核实）可乘东京–金泽–大阪。我们的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>东京到金泽新干线攻略（英文）</Link>把它与单程票和 JR Pass 做了比较。
+            去金泽的话，<Link href="/zh-cn/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陆拱型铁路周游券</Link>（¥35,000，{ARCH_CHECKED}核实）可乘东京–金泽–大阪。我们的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>东京到金泽新干线攻略（英文）</Link>把它与单程票和 JR Pass 做了比较。
           </p>
         </section>
 
@@ -613,7 +613,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "银山温泉之旅（2026–27）：一日游、冬季与煤气灯（英文）" },
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "藏王树冰之旅（2026–27）：季节、缆车与一日游（英文）" },
-            { href: "/guides/transport/hokuriku-arch-pass", title: "JR 北陆拱形周游券 2026：价格、范围与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/hokuriku-arch-pass", title: "北陆拱型铁路周游券 2026：¥35,000 价格、范围与是否划算" },
             { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新价格与是否划算（英文）" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "东京到金泽新干线（2026）：时间、价格与周游券（英文）" },

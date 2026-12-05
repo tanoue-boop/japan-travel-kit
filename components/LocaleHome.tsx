@@ -204,6 +204,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/tokyo-subway-ticket",
           "/zh-tw/guides/transport/tokyo-wide-pass",
           "/zh-tw/guides/transport/jr-east-pass",
+          "/zh-tw/guides/transport/hokuriku-arch-pass",
           "/zh-tw/guides/esim/best-esim-japan",
         ],
       },
@@ -301,6 +302,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR東京廣域周遊券連續 3 天成人 ¥16,000、兒童 ¥8,000。河口湖 ¥8,400 加輕井澤 ¥11,860 來回共 ¥20,260，兩趟一日遊就划算。可搭新幹線、富士回遊與往日光的直通特急，不能搭東海道新幹線與地鐵。",
       "/zh-tw/guides/transport/jr-east-pass":
         "JR東日本鐵路周遊券連續 5 天 ¥35,000、10 天 ¥50,000。東北地區與長野、新潟地區周遊券已於 2026 年 3 月 13 日停售，合併為一張。可搭東北、上越新幹線與到上越妙高的北陸新幹線，不含金澤與東海道新幹線。",
+      "/zh-tw/guides/transport/hokuriku-arch-pass":
+        "北陸拱型鐵路周遊券連續 7 天成人 ¥35,000、兒童 ¥17,500。可搭東京–敦賀的北陸新幹線、雷鳥號、HARUKA 與成田特快，不含東海道新幹線。東京 → 金澤 → 京都 → 大阪單獨購票 ¥23,380，加上長程來回才划算。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
     },
@@ -420,6 +423,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/tokyo-subway-ticket",
           "/zh-cn/guides/transport/tokyo-wide-pass",
           "/zh-cn/guides/transport/jr-east-pass",
+          "/zh-cn/guides/transport/hokuriku-arch-pass",
           "/zh-cn/guides/esim/best-esim-japan",
         ],
       },
@@ -517,6 +521,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR东京广域周游券连续 3 天成人 ¥16,000、儿童 ¥8,000。河口湖 ¥8,400 加轻井泽 ¥11,860 往返共 ¥20,260，两趟一日游就划算。可乘新干线、富士回游与前往日光的直通特急，不能乘东海道新干线与地铁。",
       "/zh-cn/guides/transport/jr-east-pass":
         "JR东日本铁路周游券连续 5 天 ¥35,000、10 天 ¥50,000。东北地区与长野、新潟地区周游券已于 2026 年 3 月 13 日停售，合并为一张。可乘东北、上越新干线与到上越妙高的北陆新干线，不含金泽与东海道新干线。",
+      "/zh-cn/guides/transport/hokuriku-arch-pass":
+        "北陆拱型铁路周游券连续 7 天成人 ¥35,000、儿童 ¥17,500。可乘东京–敦贺的北陆新干线、雷鸟号、HARUKA 与成田特快，不含东海道新干线。东京 → 金泽 → 京都 → 大阪单独购票 ¥23,380，加上长途往返才划算。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
     },
@@ -634,6 +640,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-subway-ticket",
           "/ko/guides/transport/tokyo-wide-pass",
           "/ko/guides/transport/jr-east-pass",
+          "/ko/guides/transport/hokuriku-arch-pass",
         ],
       },
     ],
@@ -666,6 +673,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 도쿄 와이드 패스는 연속 3일 성인 ¥16,000, 어린이 ¥8,000입니다. 가와구치코 ¥8,400 + 가루이자와 ¥11,860 왕복이 ¥20,260이므로 당일치기 2회면 더 저렴합니다. 신칸센, 후지카이유 특급, 닛코 직통 특급은 이용할 수 있고 도카이도 신칸센과 지하철은 탈 수 없습니다.",
       "/ko/guides/transport/jr-east-pass":
         "JR 동일본 패스는 연속 5일 ¥35,000, 10일 ¥50,000입니다. 도호쿠 지역 패스와 나가노, 니가타 지역 패스는 2026년 3월 13일에 판매가 끝나고 하나로 통합되었습니다. 도호쿠, 조에쓰 신칸센과 조에쓰묘코까지의 호쿠리쿠 신칸센에 유효하고, 가나자와와 도카이도 신칸센은 제외됩니다.",
+      "/ko/guides/transport/hokuriku-arch-pass":
+        "호쿠리쿠 아치 패스는 연속 7일 성인 ¥35,000, 어린이 ¥17,500입니다. 도쿄–쓰루가 호쿠리쿠 신칸센, 선더버드, 하루카, 나리타 익스프레스에 유효하고 도카이도 신칸센은 제외됩니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권 ¥23,380이라 긴 왕복 구간을 더해야 더 저렴합니다.",
       "/ko/guides/attractions/shirakawago-winter-light-up":
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
@@ -832,6 +841,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/tokyo-subway-ticket",
           "/th/guides/transport/tokyo-wide-pass",
           "/th/guides/transport/jr-east-pass",
+          "/th/guides/transport/hokuriku-arch-pass",
         ],
       },
     ],
@@ -864,6 +874,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR Tokyo Wide Pass 3 วันติดต่อกัน ผู้ใหญ่ ¥16,000 เด็ก ¥8,000 ไปกลับคาวากุจิโกะ ¥8,400 กับคารุอิซาวะ ¥11,860 รวม ¥20,260 จึงเริ่มคุ้มเมื่อเที่ยวแบบไปกลับ 2 วัน ใช้กับชินคันเซ็น Fuji Excursion และรถด่วนพิเศษไปนิกโก้ได้ แต่ใช้กับชินคันเซ็นโทไกโดและรถไฟใต้ดินไม่ได้",
       "/th/guides/transport/jr-east-pass":
         "JR East Pass 5 วันติดต่อกัน ¥35,000 หรือ 10 วัน ¥50,000 พาสพื้นที่โทโฮคุและพื้นที่นากาโนะ นีงาตะเลิกขายเมื่อ 13 มีนาคม 2026 และรวมเป็นใบเดียว ใช้กับชินคันเซ็นโทโฮคุ โจเอ็ตสึ และโฮคุริกุถึงโจเอ็ตสึเมียวโคได้ แต่ไปคานาซาวะและใช้กับชินคันเซ็นโทไกโดไม่ได้",
+      "/th/guides/transport/hokuriku-arch-pass":
+        "Hokuriku Arch Pass 7 วันติดต่อกัน ผู้ใหญ่ ¥35,000 เด็ก ¥17,500 ใช้กับชินคันเซ็นโฮคุริคุโตเกียว–สึรุกะ Thunderbird, HARUKA และนาริตะเอ็กซ์เพรสได้ แต่ใช้กับชินคันเซ็นโทไกโดไม่ได้ โตเกียว → คานาซาวะ → เกียวโต → โอซาก้าซื้อตั๋วแยกรวม ¥23,380 จึงเริ่มคุ้มเมื่อมีทริปช่วงยาวเพิ่ม",
       "/th/guides/attractions/shirakawago-winter-light-up":
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

@@ -587,7 +587,7 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             ]}
           />
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            พาสตู้โดยสารชั้นปกติ 14 และ 21 วันราคา ¥80,000 / ¥100,000 ออนไลน์ และ ¥84,000 / ¥105,000 จากตัวแทน <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link> มีรายละเอียดการขึ้นราคาเดือนตุลาคม 2026 และคำนวณจุดคุ้มทุนตามเส้นทางของคุณ ถ้าจะไปทางอ้อมผ่านคานาซาวะ <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass (ภาษาอังกฤษ)</Link> ใช้เดินทางจากโตเกียวไปโอซาก้าด้วยชินคันเซ็นสายโฮคุริคุและรถไฟด่วนพิเศษธันเดอร์เบิร์ด (Thunderbird) ได้ 7 วัน แต่ใช้กับชินคันเซ็นสายโทไกโดไม่ได้
+            พาสตู้โดยสารชั้นปกติ 14 และ 21 วันราคา ¥80,000 / ¥100,000 ออนไลน์ และ ¥84,000 / ¥105,000 จากตัวแทน <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link> มีรายละเอียดการขึ้นราคาเดือนตุลาคม 2026 และคำนวณจุดคุ้มทุนตามเส้นทางของคุณ ถ้าจะไปทางอ้อมผ่านคานาซาวะ <Link href="/th/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> ใช้เดินทางจากโตเกียวไปโอซาก้าด้วยชินคันเซ็นสายโฮคุริคุและรถไฟด่วนพิเศษธันเดอร์เบิร์ด (Thunderbird) ได้ 7 วัน แต่ใช้กับชินคันเซ็นสายโทไกโดไม่ได้
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

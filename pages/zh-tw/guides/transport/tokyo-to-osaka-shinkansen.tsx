@@ -606,8 +606,8 @@ export default function ZhTwTokyoToOsakaShinkansenPage({ updated }: { updated: P
               JR Pass 價格指南（英文）
             </Link>
             整理了 2026 年 10 月的漲價，並可依您預計搭乘的路段計算划算與否。想經由金澤前往大阪嗎？
-            <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>
-              Hokuriku Arch Pass（英文）
+            <Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              北陸拱型鐵路周遊券（Hokuriku Arch Pass）
             </Link>
             可在 7 天內搭北陸新幹線與雷鳥號從東京到大阪，但不能搭東海道新幹線。
           </p>

@@ -541,8 +541,8 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
               東京到金澤攻略（英文）
             </Link>
             ，而{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass" hrefLang="en" style={linkStyle}>
-              北陸拱型周遊券攻略（英文）
+            <Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              北陸拱型鐵路周遊券攻略
             </Link>
             比較了從東京經金澤前往大阪時，七天周遊券是否比按區間單獨購票划算。
           </p>
@@ -564,7 +564,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "金澤兩日遊：金澤與白川鄉（英文）" },
             { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季行程（2027）：12 天路線逐日安排" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤搭新幹線（英文）" },
-            { href: "/guides/transport/hokuriku-arch-pass", title: "北陸拱型周遊券（英文）" },
+            { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "北陸拱型鐵路周遊券 2026：¥35,000 價格、範圍與是否划算" },
             { href: "/guides/attractions/hokkaido-winter-tours", title: "札幌出發北海道冬季行程（英文）" },
             { href: "/guides/attractions", title: "更多日本景點（英文）→" },
           ]}

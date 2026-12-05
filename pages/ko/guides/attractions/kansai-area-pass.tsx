@@ -938,8 +938,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
               JR 패스 가이드(영어)
             </Link>
             에서 확인하세요. 도쿄에서 출발해 가나자와를 거쳐 간사이로 오는 여행이라면{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>
-              호쿠리쿠 아치 패스(영어)
+            <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              호쿠리쿠 아치 패스
             </Link>
             {" "}7일권으로 호쿠리쿠 신칸센과 선더버드, 하루카를 모두 탈 수 있습니다. 간사이 패스와 간사이 와이드 패스로는 갈 수 없는 히로시마는{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={linkStyle}>

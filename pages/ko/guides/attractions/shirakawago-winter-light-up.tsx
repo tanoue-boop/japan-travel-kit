@@ -580,8 +580,8 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
               도쿄에서 가나자와까지 가는 방법(영어)
             </Link>
             에 있고,{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass" hrefLang="en" style={linkStyle}>
-              호쿠리쿠 아치 패스 가이드(영어)
+            <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              호쿠리쿠 아치 패스 가이드
             </Link>
             에서는 도쿄에서 오사카로 가는 일정에 가나자와를 넣을 때 7일 패스가 개별 승차권보다 저렴한지 계산했습니다.
           </p>
@@ -603,7 +603,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "가나자와 2일 일정: 가나자와와 시라카와고(영어)" },
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정(2027): 일자별 코스" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄에서 가나자와까지 신칸센(영어)" },
-            { href: "/guides/transport/hokuriku-arch-pass", title: "호쿠리쿠 아치 패스(영어)" },
+            { href: "/ko/guides/transport/hokuriku-arch-pass", title: "호쿠리쿠 아치 패스 2026: 가격 ¥35,000, 이용 범위, 살 만할까?" },
             { href: "/guides/attractions/hokkaido-winter-tours", title: "삿포로 출발 홋카이도 겨울 투어(영어)" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}

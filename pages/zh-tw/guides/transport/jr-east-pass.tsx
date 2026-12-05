@@ -466,7 +466,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             只能搭一部分。JR 東日本營運北陸新幹線東京到<strong>上越妙高</strong>的區間，周遊券適用這一段，可到<strong>輕井澤</strong>與<strong>長野</strong>。從上越妙高到富山與<strong>金澤</strong>屬於 JR 西日本，不適用。長野以北的滑雪地區，可參考<Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">東京到白馬交通（英文）</Link>，裡面說明周遊券適用的部分（到長野的新幹線，或到白馬站的梓號特急）與不適用的部分（Alpico 巴士）。
           </p>
           <p className={styles.bodyText}>
-            前往金澤，<Link href="/guides/transport/hokuriku-arch-pass" hrefLang="en" style={linkStyle}>北陸拱型周遊券（英文）</Link>（¥35,000，{ARCH_CHECKED}確認）可搭東京–金澤–大阪。我們的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>東京到金澤新幹線攻略（英文）</Link>將它與單程票和 JR Pass 比較。
+            前往金澤，<Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券</Link>（¥35,000，{ARCH_CHECKED}確認）可搭東京–金澤–大阪。我們的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>東京到金澤新幹線攻略（英文）</Link>將它與單程票和 JR Pass 比較。
           </p>
         </section>
 
@@ -613,7 +613,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/ginzan-onsen-tour", title: "銀山溫泉之旅（2026–27）：一日遊、冬季與瓦斯燈（英文）" },
             { href: "/guides/attractions/zao-snow-monsters-tour", title: "藏王樹冰之旅（2026–27）：季節、纜車與一日遊（英文）" },
-            { href: "/guides/transport/hokuriku-arch-pass", title: "JR 北陸拱型周遊券 2026：價格、範圍與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "北陸拱型鐵路周遊券 2026：¥35,000 價格、範圍與是否划算" },
             { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 價格 2026：新價格與是否划算（英文）" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤新幹線（2026）：時間、價格與周遊券（英文）" },

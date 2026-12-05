@@ -605,8 +605,8 @@ export default function ZhCnTokyoToOsakaShinkansenPage({ updated }: { updated: P
               JR Pass 价格攻略（英文）
             </Link>
             整理了 2026 年 10 月的涨价，并根据你的实际乘车区间计算是否划算。想经由金泽前往大阪吗？
-            <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>
-              Hokuriku Arch Pass（英文）
+            <Link href="/zh-cn/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              北陆拱型铁路周游券（Hokuriku Arch Pass）
             </Link>
             可在 7 天内乘坐北陆新干线与雷鸟号从东京到大阪，但不能乘坐东海道新干线。
           </p>

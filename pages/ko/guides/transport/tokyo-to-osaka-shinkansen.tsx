@@ -617,8 +617,8 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
               JR 패스 가격 가이드(영어)
             </Link>
             에서 2026년 10월 가격 인상과 내 일정 구간별 손익분기점을 확인할 수 있습니다. 가나자와를 경유해 이동한다면{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>
-              호쿠리쿠 아치 패스(영어)
+            <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>
+              호쿠리쿠 아치 패스
             </Link>
             로 7일 동안 호쿠리쿠 신칸센과 선더버드를 이용해 도쿄에서 오사카까지 갈 수 있지만, 도카이도 신칸센에는 사용할 수
             없습니다.
