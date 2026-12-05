@@ -624,9 +624,9 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
             comparison (which one to pick for each kind of trip) or every provider&apos;s price per GB on{" "}
             <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--text)", fontWeight: 600 }}>how much an eSIM costs in Japan</Link>{" "}
             before you buy. Then pick by what matters most: the{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" style={{ color: "var(--text)", fontWeight: 600 }}>cheapest eSIM for Japan</Link>, a{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--text)", fontWeight: 600 }}>Japan eSIM unlimited data</Link> plan
-            (Holafly&apos;s price by day and hotspot limit are in the{" "}
+            <Link href="/guides/esim/cheapest-esim-japan" style={{ color: "var(--text)", fontWeight: 600 }}>cheapest eSIM for Japan</Link>, an{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--text)", fontWeight: 600 }}>unlimited data eSIM for Japan</Link>{" "}
+            (price per day and speed caps; Holafly&apos;s price by day and hotspot limit are in the{" "}
             <Link href="/guides/esim/holafly-japan-review" style={{ color: "var(--text)", fontWeight: 600 }}>Holafly Japan review</Link>), a{" "}
             pocket WiFi rental for a group (per-day prices in{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--text)", fontWeight: 600 }}>pocket WiFi Japan</Link>), or a{" "}

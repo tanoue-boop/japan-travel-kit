@@ -829,7 +829,7 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Unlimited Data eSIM for Japan (2026): Is It Really Unlimited?</p>
+                <p className={styles.relatedTitle}>Japan eSIM Unlimited Data (2026): Price per Day and Real Speed Caps</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

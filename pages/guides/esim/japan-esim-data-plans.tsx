@@ -914,8 +914,8 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
             The case for unlimited is a tethered laptop, daily video calls or a trip you cannot plan the days of. Plans,
-            fair-use limits and networks are compared under{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data</Link>.
+            price per day, fair-use limits and networks are compared on the{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link> page.
           </p>
         </section>
 

@@ -41,8 +41,13 @@ const PRICES_CHECKED_ISO = (latestCheckedAt() ?? "").slice(0, 10) || "not yet ch
 // 2 Mbps; KDDI / NTT Docomo / SoftBank; no 7-day page), Klook 109393 and Simbye via the search
 // index (both return 403/429 to scripts): Klook unlimited = 10 GB a day at high speed, then
 // 128 kbps, SoftBank 5G; Simbye = 2 GB a day, then 1 Mbps, hotspot allowed.
-const TERMS_CHECKED = "27 Nov 2026";
-const TERMS_CHECKED_ISO = "2026-11-27";
+// R02 (5 Dec 2026) re-read: Airalo FUP (3 GB/day, then 1 Mbps; no tethering limit), Holafly (1 GB of
+// shareable data per day purchased; FUP), Sakura Mobile ("High speed: unlimited", au 5G, hotspot
+// available up to a cap) and Ubigi (60 GB full speed on 30 days, then 2 Mbps) by node fetch; Simbye
+// (2 GB/day, then 1 Mbps), eSIM Go / Breeze (1 GB per 24 h, then reduced) and Klook 109393 (10 GB/day,
+// then 128 kbps, SoftBank 5G, hotspot sharing) via the search index (429 / 403 to scripts).
+const TERMS_CHECKED = "5 Dec 2026";
+const TERMS_CHECKED_ISO = "2026-12-05";
 const ESIMGO_NETWORK = "KDDI (au) / NTT Docomo";
 const UBIGI_URL = "https://cellulardata.ubigi.com/rates-and-coverage/japan-data-plans/japan-unlimited-30-days/";
 const TERMS_SOURCES = [
@@ -151,12 +156,24 @@ function unlimitedAt(id: EsimProviderId, days: number): string {
   const plan = plansFor(id).find((p) => p.unlimited && p.days === days);
   return plan ? formatUsd(plan.priceUsd) : "—";
 }
+/** Price per day of one unlimited plan, or "—" where the provider sells none at that length. */
+function perDayAt(id: EsimProviderId, days: number): string {
+  const plan = plansFor(id).find((p) => p.unlimited && p.days === days);
+  return plan ? formatUsd(plan.priceUsd / days) : "—";
+}
+/** Lowest and highest price per day across the feed's unlimited plans of 7 and 15 days. */
+const PER_DAY_VALUES = [7, 15].flatMap((d) => unlimitedPlansAt(d).map((r) => r.price / d));
+const PER_DAY_RANGE = PER_DAY_VALUES.length
+  ? `${formatUsd(Math.min(...PER_DAY_VALUES))}–${formatUsd(Math.max(...PER_DAY_VALUES))}`
+  : "—";
+const SIMBYE_PER_DAY_7 = perDayAt("simbye", 7);
 
 /**
  * The answer table: price by trip length, and what each "unlimited" slows to. Prices are
  * the daily feed; thresholds are the same provider-site read as best-esim-japan.
  */
-const UNLIMITED_DAYS = [7, 15, 30];
+// R02: 7 and 15 days with the price per day of each; the 30-day prices are in the trip-cost table.
+const UNLIMITED_DAYS = [7, 15];
 const unlimitedRows: {
   key: string;
   /** Provider in the daily price feed; rows without one carry fixed `prices`. */
@@ -172,10 +189,10 @@ const unlimitedRows: {
   buyLabel: string;
   klook?: boolean;
 }[] = [
-  { key: "klook", prices: ["By date on Klook", "By date on Klook", "By date on Klook"], name: "Klook eSIM Unlimited — most full speed a day", full: "10 GB a day", after: "128 kbps until the next day", hotspot: "Allowed", network: "SoftBank 5G", buyHref: klookEsim.url, buyLabel: "See Klook eSIM →", klook: true },
   { key: "simbye", id: "simbye", name: "Simbye Unlimited — lowest price", full: "2 GB a day", after: "1 Mbps until the next 24 h", hotspot: "Allowed (counts toward the 2 GB)", network: getProvider("simbye").network, buyHref: getProvider("simbye").affiliateUrl, buyLabel: "Get Simbye →" },
+  { key: "klook", prices: ["By date on Klook", "By date on Klook"], name: "Klook eSIM Unlimited — most full speed a day", full: "10 GB a day", after: "128 kbps until the next day", hotspot: "Allowed", network: "SoftBank 5G", buyHref: klookEsim.url, buyLabel: "See Klook eSIM →", klook: true },
   { key: "sakura", id: "sakura", name: "Sakura Mobile Unlimited — no daily cap", full: "No daily limit (“high speed: unlimited”)", after: "None published", hotspot: "Capped at 30 GB or less, by plan length (2 GB on 1 day)", network: "au (KDDI) 5G", buyHref: "https://p.sakuramobile.jp/idevaffiliate.php?id=486", buyLabel: "Get Sakura Mobile →" },
-  { key: "ubigi", prices: ["—", "US$39", "US$65"], name: "Ubigi Japan Unlimited", full: "30 GB per plan (15 days), 60 GB (30 days)", after: "2 Mbps for the rest of the plan", hotspot: "Data sharing allowed", network: "KDDI / NTT Docomo / SoftBank", buyHref: UBIGI_URL, buyLabel: "Ubigi site →" },
+  { key: "ubigi", prices: ["—", "Not in our price feed"], name: "Ubigi Japan Unlimited", full: "30 GB per plan (15 days), 60 GB (30 days)", after: "2 Mbps for the rest of the plan", hotspot: "Data sharing allowed", network: "KDDI / NTT Docomo / SoftBank", buyHref: UBIGI_URL, buyLabel: "Ubigi site →" },
   { key: "holafly", id: "holafly", name: "Holafly", full: "No published daily threshold", after: "Fair Usage Policy may slow it for up to 1 day", hotspot: "1 GB per day bought (7 GB on a 7-day plan)", network: getProvider("holafly").network, buyHref: ALT_URL, buyLabel: "No link — Airalo instead →" },
   { key: "airalo", id: "airalo", name: "Airalo Unlimited", full: "3 GB a day (24 h from activation)", after: "1 Mbps until the 24-hour reset", hotspot: "Allowed, no device limit; counts toward the 3 GB", network: getProvider("airalo").network, buyHref: getProvider("airalo").affiliateUrl, buyLabel: "Get Airalo →" },
   { key: "esimgo", id: "esimgo", name: "eSIM Go Unlimited", full: "1 GB per 24 hours", after: "Reduced (speed not stated) until the next 24 h", hotspot: "Allowed on every plan", network: ESIMGO_NETWORK, buyHref: getProvider("esimgo").affiliateUrl, buyLabel: "Get eSIM Go →" },
@@ -294,26 +311,35 @@ const comparisonRows = [
   { feature: "English support",  holafly: "24/7 chat",     simbye: "Chat and email", sakura: "Email (Japan)",  airalo: "Chat / app" },
 ];
 
+// Sakura Mobile's Docomo 3 GB/day plan, for the "unlimited vs 3 GB a day" question.
+const sakura3GbAt = (days: number) => {
+  const plan = plansFor("sakura").find((p) => p.dailyCapGb === 3 && p.days === days);
+  return plan ? formatUsd(plan.priceUsd) : "—";
+};
+const SAKURA_3GB_7 = sakura3GbAt(7);
+const AIRALO_UNL_PER_DAY_7 = perDayAt("airalo", 7);
+const UNLIMITED_VS_3GB = `Under 2 GB a day, Simbye Unlimited (${SIMBYE_UNL} for 7 days, ${SIMBYE_PER_DAY_7} a day) already runs at full speed all day; between 2 and 3 GB, a 3 GB-a-day plan fits — Airalo Unlimited is one (3 GB a day at full speed, ${AIRALO_UNL} for 7 days, ${AIRALO_UNL_PER_DAY_7} a day) and Sakura Mobile's Docomo 3 GB/day eSIM costs ${SAKURA_3GB_7} for 7 days. Above 3 GB a day, only Klook eSIM (10 GB a day) or Sakura Mobile's au plan with no daily cap keeps full speed (prices checked ${pricesCheckedAt}).`;
+
 const faqItems = [
   {
-    q: "Is there a truly unlimited eSIM for Japan?",
-    a: `On the phone, Sakura Mobile's unlimited eSIM on au (KDDI) is the one listed as "high speed: unlimited" with no daily limit; Holafly publishes no cap either but says a Fair Usage Policy can slow it for up to one day, and both limit hotspot data. Every other unlimited plan slows after a full-speed allowance: eSIM Go after 1 GB per 24 hours, Simbye after 2 GB a day (then 1 Mbps), Airalo after 3 GB a day (1 Mbps), Klook eSIM after 10 GB a day (128 kbps) and Ubigi after 30 GB on 15 days or 60 GB on 30 days (2 Mbps). Terms read on each provider's own page, ${TERMS_CHECKED}.`,
+    q: "Is there a truly unlimited data eSIM for Japan?",
+    a: `Not on most plans: the data never stops, but full speed does. eSIM Go slows after 1 GB per 24 hours, Simbye after 2 GB a day (then 1 Mbps), Airalo after 3 GB a day (1 Mbps), Klook eSIM after 10 GB a day (128 kbps) and Ubigi after 30 GB on 15 days or 60 GB on 30 days (2 Mbps). On the phone, Sakura Mobile's unlimited eSIM on au (KDDI) is the one listed as "high speed: unlimited" with no daily limit; Holafly publishes no cap but says a Fair Usage Policy can slow it for up to one day, and both limit hotspot data. Terms read on each provider's own page, ${TERMS_CHECKED}.`,
   },
   {
-    q: "How much is an unlimited eSIM for Japan?",
-    a: `${unlimitedRange(7)} for 7 days, ${unlimitedRange(15)} for 15 days and ${unlimitedRange(30)} for 30 days across Simbye, eSIM Go, Airalo, Holafly and Sakura Mobile (list prices checked ${pricesCheckedAt}); Ubigi charges US$39 for 15 days and US$65 for 30, and Klook prices its unlimited eSIM by date. The cheapest 7-day plan is ${CHEAPEST_UNL_7 ? `${CHEAPEST_UNL_7.name} at ${formatUsd(CHEAPEST_UNL_7.price)}` : "—"}; a 10 GB fixed plan such as Simbye's at ${SIMBYE_10} is cheaper if you use under about 1 GB a day.`,
+    q: "How much is an unlimited eSIM for Japan per day?",
+    a: `${PER_DAY_RANGE} a day on 7- and 15-day plans: ${unlimitedRange(7)} for 7 days and ${unlimitedRange(15)} for 15 days across Simbye, eSIM Go, Airalo, Holafly and Sakura Mobile (list prices checked ${pricesCheckedAt}). The cheapest 7-day plan is ${CHEAPEST_UNL_7 ? `${CHEAPEST_UNL_7.name} at ${formatUsd(CHEAPEST_UNL_7.price)} (${SIMBYE_PER_DAY_7} a day)` : "—"}, and Simbye drops to ${perDayAt("simbye", 15)} a day on 15 days; Klook prices its unlimited eSIM by date. A 10 GB fixed plan such as Simbye's at ${SIMBYE_10} is cheaper if you use under about 1 GB a day.`,
+  },
+  {
+    q: "Unlimited eSIM vs 3GB/day — which do you need?",
+    a: UNLIMITED_VS_3GB,
   },
   {
     q: "Which network do unlimited Japan eSIMs use?",
     a: `Japan's own carriers, which one depending on the provider. Klook's unlimited eSIM runs on SoftBank 5G, Sakura Mobile's on au (KDDI) 5G, Holafly on KDDI and SoftBank, Airalo on SoftBank, eSIM Go on KDDI and NTT Docomo, and Simbye and Ubigi list KDDI, NTT Docomo and SoftBank (Simbye adds Rakuten Mobile). All of them cover Tokyo, Kyoto, Osaka and the main rail routes; Docomo reaches furthest in rural areas.`,
   },
   {
-    q: "Can I hotspot with an unlimited Japan eSIM?",
+    q: "Can you hotspot with an unlimited Japan eSIM?",
     a: `Yes, on every plan compared here, with different limits. Airalo states no limit on tethering or devices, though hotspot data counts toward its 3 GB a day at full speed; Klook eSIM, Simbye, eSIM Go and Ubigi allow it; Holafly allows 1 GB of shared data per day bought; and Sakura Mobile caps hotspot use at 30 GB or less depending on plan length. For a laptop, Klook eSIM (10 GB a day) or Airalo is the safer choice (read ${TERMS_CHECKED}).`,
-  },
-  {
-    q: "Do I need unlimited data in Japan?",
-    a: `Only if you use more than about 1 GB a day: an hour of HD video (about 1.2 GB), several hours of video calls, or a laptop on your hotspot. Maps, trains, messaging and social media come to about 1–3 GB a week, so Simbye's 10 GB plan at ${SIMBYE_10} covers a typical trip; the Japan eSIM data plans guide sizes a fixed plan by trip length.`,
   },
 ];
 
@@ -371,11 +397,14 @@ export const getStaticProps = () => ({
 // "is it really unlimited?"). "Cost" stays out of the title and H1 — the cost queries belong to
 // japan-esim-price-tracker, which this page links with a "Japan eSIM cost" anchor. The title drops
 // the parentheses the H1 keeps so it fits 60 characters without the brand.
-const TITLE = "Unlimited Data eSIM for Japan 2026: Is It Really Unlimited?";
-const H1_LEAD = "Unlimited Data eSIM for Japan (2026):";
-const H1_SUB = "Is It Really Unlimited?";
+// R02 (5 Dec 2026): title, H1 and description all carry "japan esim unlimited data" (the largest
+// query here, 63rd) and answer the two things the top results tabulate: price per day and the
+// real speed cap. "Cost" still stays with japan-esim-price-tracker; "best" with best-esim-japan.
+const TITLE = "Japan eSIM Unlimited Data 2026: Price per Day & Speed Caps";
+const H1_LEAD = "Japan eSIM Unlimited Data (2026):";
+const H1_SUB = "Price per Day and Real Speed Caps";
 const H1 = `${H1_LEAD} ${H1_SUB}`;
-const DESCRIPTION = `Unlimited data eSIM for Japan from ${SIMBYE_UNL} for 7 days, but most slow after 1–10 GB a day. Daily caps, networks and hotspot limits for 7 plans.`;
+const DESCRIPTION = `Japan eSIM unlimited data costs ${PER_DAY_RANGE} a day (Simbye ${SIMBYE_UNL} for 7 days), but most slow after 1–3 GB a day. Speed caps, networks and hotspot rules.`;
 
 export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated: PageUpdated; promoLive: boolean }) {
   return (
@@ -509,9 +538,10 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
           route="/guides/esim/japan-esim-unlimited"
           lead={
             <>
-              <strong>Unlimited data: Airalo Unlimited</strong>, from {verdictPrices.airaloUnlimited3Days} for 3 days or{" "}
-              {verdictPrices.airaloUnlimited7Days} for 7 (3 GB a day at full speed, then slower).{" "}
-              <strong>Most travellers: Klook Japan eSIM. Long stay or a Japanese number: Sakura Mobile</strong>, whose
+              <strong>Unlimited data: Simbye Unlimited</strong>, {SIMBYE_UNL} for 7 days ({SIMBYE_PER_DAY_7} a day; 2 GB a
+              day at full speed, then 1 Mbps). Need 3 GB a day with no tethering limit: Airalo Unlimited,{" "}
+              {AIRALO_UNL} for 7 days.{" "}
+              <strong>Most full speed a day: Klook Japan eSIM. Long stay or a Japanese number: Sakura Mobile</strong>, whose
               Unlimited travel eSIM on au has no daily cap on the phone ({verdictPrices.sakuraTravel7DaysUnlimited} for 7
               days).
             </>
@@ -521,13 +551,13 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
         {/* The answer: a pick in the first sentence, then the table the query is asking for. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Most <strong>unlimited data eSIMs for Japan</strong> are unlimited only at a reduced speed: eSIM Go slows
-            after 1 GB per 24 hours, Simbye after 2 GB a day (then 1 Mbps), Airalo after 3 GB a day (1 Mbps), Klook
-            eSIM after 10 GB a day (128 kbps) and Ubigi after 30 GB on a 15-day plan or 60 GB on a 30-day plan (2
-            Mbps). <strong>Sakura Mobile&apos;s unlimited eSIM on au (KDDI) is the one with no daily speed limit on
-            the phone</strong>, with Holafly publishing no cap but reserving a Fair Usage slowdown of up to one day,
-            and both cap hotspot data. Unlimited plans run {unlimitedRange(7)} for 7 days and {unlimitedRange(30)} for
-            30 days (list prices checked {pricesCheckedAt}; terms read {TERMS_CHECKED}).
+            A <strong>Japan eSIM with unlimited data costs {PER_DAY_RANGE} a day</strong> on 7- and 15-day plans,
+            from Simbye at {SIMBYE_UNL} for 7 days ({SIMBYE_PER_DAY_7} a day) to Sakura Mobile at{" "}
+            {unlimitedAt("sakura", 7)} (list prices checked {pricesCheckedAt}).{" "}
+            <strong>Most of them slow down after 1–3 GB a day at full speed</strong>: eSIM Go after 1 GB, Simbye after
+            2 GB and Airalo after 3 GB, the last two to 1 Mbps until the next day. Klook eSIM keeps full speed to 10 GB
+            a day (then 128 kbps), and Sakura Mobile&apos;s au (KDDI) plan states no daily cap on the phone, as does
+            Holafly, which reserves a fair-use slowdown (terms read {TERMS_CHECKED}).
           </p>
           <p className={styles.bodyText}>
             For the most full-speed data a day, buy <strong>Klook eSIM Unlimited (10 GB a day, SoftBank 5G)</strong>;
@@ -535,8 +565,11 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             15 days, {unlimitedAt("simbye", 30)} for 30), with tethering allowed on both.{" "}
             <strong>You need unlimited data in Japan</strong> only if you use more than about 1 GB a day; Maps,
             messaging and social media come to about 1–3 GB a week, so Simbye&apos;s 10 GB plan at {SIMBYE_10} covers
-            a typical trip. What every Japan eSIM costs, fixed plans included, is in the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>Japan eSIM cost</Link> tracker, and
+            a typical trip. This page compares unlimited plans only: what every Japan eSIM costs, fixed plans
+            included, is in the{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>Japan eSIM cost</Link> tracker, the
+            overall ranking is in{" "}
+            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link>, and
             for a ten-day trip the{" "}
             <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>Japan eSIM for 10 days</Link> guide sets the
             cheapest unlimited plan against a 10 GB one. The{" "}
@@ -566,37 +599,49 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
         {/* Answer table: price by trip length, then what each "unlimited" slows to. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compared</span>
-          <h2 className={styles.sectionTitle}>Is There a Truly Unlimited eSIM for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Is There a Truly Unlimited Data eSIM for Japan?</h2>
           <p className={styles.bodyText}>
-            On the phone, yes: Sakura Mobile&apos;s unlimited eSIM on au (KDDI) has no daily speed limit, and Holafly
-            publishes none. Every other plan below is unlimited at a reduced speed once its full-speed allowance is
-            used, so the two numbers to compare are that allowance and the speed it drops to.
+            Not on most plans: the data never stops, but full speed does, after 1 GB (eSIM Go), 2 GB (Simbye), 3 GB
+            (Airalo) or 10 GB (Klook eSIM) a day. Sakura Mobile&apos;s unlimited eSIM on au (KDDI) states no daily
+            speed limit on the phone and Holafly publishes none, so the numbers to compare below are the price per
+            day, the full-speed allowance and the speed it drops to.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Plan", "Network", ...UNLIMITED_DAYS.map((d) => `${d} days`), "Full speed per day", "After that", "Tethering", "Buy"].map((h) => (
+                    {["Plan", ...UNLIMITED_DAYS.map((d) => `${d} days`), "Per day (7 / 15 days)", "Network", "Full speed per day", "After that", "Tethering", "Buy"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td colSpan={UNLIMITED_DAYS.length + 6} style={{ fontSize: "0.86rem", color: "var(--text)", fontWeight: 600 }}>
-                      Bottom line: only Sakura Mobile on au has no daily speed limit on the phone (Holafly publishes
-                      none either); Klook eSIM gives the most full-speed data a day (10 GB); Simbye is the cheapest
-                      unlimited plan at 7 days or more ({SIMBYE_UNL}).
+                    <td colSpan={UNLIMITED_DAYS.length + 7} style={{ fontSize: "0.86rem", color: "var(--text)", fontWeight: 600 }}>
+                      Our pick: Simbye Unlimited — {SIMBYE_UNL} for 7 days ({SIMBYE_PER_DAY_7} a day) or{" "}
+                      {unlimitedAt("simbye", 15)} for 15 ({perDayAt("simbye", 15)} a day), 2 GB a day at full speed
+                      then 1 Mbps, tethering allowed. Over 2 GB a day, Klook eSIM keeps full speed to 10 GB.
+                      <div className={styles.pickCtaRow} style={{ marginTop: "0.6rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="unlimited-table-verdict">
+                        <a href={getProvider("simbye").affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+                          Get Simbye Unlimited — {SIMBYE_UNL} / 7 days →
+                        </a>
+                        <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+                          {klookEsim.ctaLabel}
+                        </KlookLink>
+                      </div>
                     </td>
                   </tr>
                   {unlimitedRows.map((row) => (
                     <tr key={row.key}>
                       <td className={styles.tdProvider} style={{ minWidth: "150px" }}>{row.name}</td>
-                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.network}</td>
                       {UNLIMITED_DAYS.map((d, i) => (
                         <td key={d} className={styles.tdPrice}>{row.id ? unlimitedAt(row.id, d) : row.prices?.[i] ?? "—"}</td>
                       ))}
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "110px" }}>
+                        {row.id ? `${perDayAt(row.id, 7)} / ${perDayAt(row.id, 15)}` : "—"}
+                      </td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.network}</td>
                       <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.full}</td>
                       <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "120px" }}>{row.after}</td>
                       <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.hotspot}</td>
@@ -614,20 +659,24 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             </div>
           </div>
           <SourcesLine what="fair-use, tethering and network terms on each provider's page" />
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="unlimited-table-below">
+            <a href={getProvider("simbye").affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye Unlimited — {SIMBYE_PER_DAY_7} a day →
+            </a>
+            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              {klookEsim.ctaLabel}
+            </KlookLink>
+          </div>
           <p className={styles.bodyText} style={noteStyle}>
-            Sakura Mobile lists its unlimited eSIM at ¥5,775 for 7 days, ¥7,370 for 10, ¥9,240 for 14 and ¥14,575 for
-            30 (tax included); the table shows the USD feed price. Ubigi sells no 7-day unlimited plan for Japan.
+            Per-day prices divide each plan&apos;s USD list price by its days. Sakura Mobile&apos;s row is its au
+            unlimited plan in the USD price feed; Ubigi sells no 7-day unlimited plan for Japan and is not in the
+            daily price feed, so no price is shown for it.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             Unlimited plans from more providers — Maya Mobile, Nomad, Jetpac, aloSIM, Mobal and Japan Wireless — are
             on the <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>how much an eSIM costs in Japan</Link> page,
             with each provider&apos;s unlimited price per day.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
-            <a href={getProvider("simbye").affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Get Simbye Unlimited — {SIMBYE_UNL} / 7 days →
-            </a>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Prices are each provider&apos;s list price in USD, read {pricesCheckedAt} by the job that re-reads them
             daily; &ldquo;—&rdquo; means no plan of that length is on sale. Holafly has no link on this site; our{" "}
@@ -672,12 +721,13 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
         {/* Fair use: the question most "unlimited" searches are really asking. */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Price and fair use</span>
-          <h2 className={styles.sectionTitle}>How Much Is an Unlimited eSIM for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is an Unlimited eSIM for Japan per Day?</h2>
           <p className={styles.bodyText}>
-            An unlimited eSIM for Japan runs {unlimitedRange(7)} for 7 days, {unlimitedRange(15)} for 15 days and{" "}
-            {unlimitedRange(30)} for 30 days across Simbye, eSIM Go, Airalo, Holafly and Sakura Mobile (checked{" "}
-            {pricesCheckedAt}), with Ubigi at US$39 for 15 days and US$65 for 30, and Klook pricing by date. The
-            cheapest per day at a week or more is Simbye ({SIMBYE_UNL} for 7 days).
+            {PER_DAY_RANGE} a day on 7- and 15-day plans: an unlimited eSIM for Japan runs {unlimitedRange(7)} for 7
+            days, {unlimitedRange(15)} for 15 days and {unlimitedRange(30)} for 30 days across Simbye, eSIM Go,
+            Airalo, Holafly and Sakura Mobile (checked {pricesCheckedAt}), with Klook pricing by date. The cheapest per
+            day at a week or more is Simbye ({SIMBYE_PER_DAY_7} a day on 7 days, {perDayAt("simbye", 15)} on 15,{" "}
+            {perDayAt("simbye", 30)} on 30).
           </p>
           <p className={styles.bodyText}>
             What that buys is set by the fair-use terms. The data never stops on these plans, but the full speed usually does:
@@ -695,7 +745,7 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             rule. At 1 Mbps, maps, messaging and web pages still work; HD video does not.
           </p>
           <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>
-            Can I Hotspot With an Unlimited Japan eSIM?
+            Can You Hotspot With an Unlimited Japan eSIM?
           </h2>
           <p className={styles.bodyText}>
             Yes on every plan here, with different limits. Airalo sets no limit on tethering or devices but counts
@@ -707,6 +757,10 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             </Link>{" "}
             sizes a working week at 3–4 GB a day and covers the Japanese-number question.
           </p>
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>
+            Unlimited eSIM vs 3GB/Day — Which Do You Need?
+          </h2>
+          <p className={styles.bodyText}>{UNLIMITED_VS_3GB}</p>
           <h2 className={styles.sectionTitle} style={{ marginTop: "1.75rem" }}>
             Which Network Do Unlimited Japan eSIMs Use?
           </h2>

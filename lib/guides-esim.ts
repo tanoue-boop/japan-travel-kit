@@ -54,8 +54,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-unlimited",
     badge: "Comparison",
-    title: "Unlimited Data eSIM for Japan 2026: Is It Really Unlimited?",
-    desc: "How much of each unlimited Japan eSIM runs at full speed before it slows (1 GB to 10 GB a day), which one has no daily cap, its network, hotspot limit and price for 7, 15 and 30 days.",
+    title: "Japan eSIM Unlimited Data 2026: Price per Day & Speed Caps",
+    desc: "What each unlimited Japan eSIM costs per day on 7 and 15-day plans, how much runs at full speed before it slows (1 GB to 10 GB a day), which one has no daily cap, its network and hotspot limit.",
     group: "compare",
     city: "other",
   },

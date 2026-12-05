@@ -1221,8 +1221,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link> ranking sorts every
             plan by size and price per GB, with the cost of a 1 GB, 10 GB and unlimited plan side by side; the going rate
             across every provider checked — the median price per GB and per day — is in the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM cost</Link> tracker. For a tethered laptop or heavy streaming, go to the{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data</Link> comparison, and for
+            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM cost</Link> tracker. For a tethered laptop or heavy streaming, the{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link> comparison
+            covers unlimited plans only — price per day, the GB a day each keeps at full speed and the hotspot rules — and for
             what travellers themselves report, the{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit advice check</Link>. If your
             phone cannot take an eSIM, see{" "}
@@ -1399,7 +1400,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             is the sixth unlimited seller and caps its hotspot at 1 GB a day; it is in the comparison table
             above and has no link here, because it runs no affiliate programme this site can join.{" "}
             <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
-              Unlimited data eSIM for Japan: is it really unlimited? →
+              Unlimited data eSIM for Japan: price per day and speed caps →
             </Link>
           </p>
         </section>
@@ -1952,7 +1953,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Unlimited Data eSIM for Japan (2026): Is It Really Unlimited?</p>
+                <p className={styles.relatedTitle}>Japan eSIM Unlimited Data (2026): Price per Day and Real Speed Caps</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

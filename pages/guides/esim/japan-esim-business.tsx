@@ -595,7 +595,7 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
               Japan eSIM for Family &amp; Group Travel (2026): Cost Per Head
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-unlimited">
-              Unlimited Data eSIM for Japan (2026): Is It Really Unlimited?
+              Japan eSIM Unlimited Data (2026): Price per Day and Real Speed Caps
             </EsimRelatedCard>
           </div>
         </section>

@@ -661,8 +661,9 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             {UNLIMITED_ANSWER} A 10 GB plan costs from {usd(tenGb.low?.priceUsd)} by comparison. Unlimited plans for 7 days cost {rangeLabel(unl7)} (median{" "}
             {usd(day7.medUnl)}, {usd(day7.medUnlPerDay)} a day); Airalo applies a fair-use policy, and Klook&apos;s listing
-            says its unlimited plans run at high speed up to 10 GB a day. Which unlimited plans slow down, and when, is in the{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data</Link>{" "}
+            says its unlimited plans run at high speed up to 10 GB a day. This page tracks the cost of every plan; which unlimited plans slow down, after how many GB a day, and
+            which allow a hotspot is in the{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>unlimited data eSIM for Japan</Link>{" "}
             comparison; plans for a{" "}
             <Link href="/guides/esim/japan-esim-10-days" className={tools.inlineLink}>10-day Japan eSIM</Link> and a{" "}
             <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>Japan eSIM for 2 weeks</Link> are compared
