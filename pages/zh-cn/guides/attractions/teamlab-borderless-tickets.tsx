@@ -473,7 +473,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
         </p>
         <p className={styles.bodyText}>
           还没决定去哪一座？请看{" "}
-          <Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 与 Borderless 对比</Link>；
+          <Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">Planets vs 无界</Link> 对比；
           本页专门讲怎么预订 Borderless（无界）。其他要先订的东京景点门票，整理在{" "}
           <Link href="/zh-cn/guides/attractions/things-to-do-tokyo">东京必去景点与东京景点门票价格</Link>。
         </p>

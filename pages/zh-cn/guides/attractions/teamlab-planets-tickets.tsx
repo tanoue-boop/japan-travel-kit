@@ -286,7 +286,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <p className={styles.bodyText}>
           还在两间东京美术馆之间犹豫？我们的{" "}
-          <Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 与无界比较</Link>{" "}
+          <Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">Planets vs 无界</Link>{" "}
           把两者并排列出；想把 teamLab 和其他东京必去景点排进同一趟行程，请看{" "}
           <Link href="/zh-cn/guides/attractions/things-to-do-tokyo">东京必去景点与门票价格</Link>。
         </p>
@@ -537,7 +537,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             它们是两座独立的美术馆，需要分别购票。Planets 是赤脚走进水里的那一间；无界是位于麻布台之丘、没有固定参观路线的迷宫式空间。
             票价、开放时间和各自适合谁，请看我们的{" "}
-            <Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">teamLab Planets 与无界比较</Link>；
+            <Link href="/zh-cn/guides/attractions/teamlab-tokyo-tickets">Planets vs 无界</Link>；
             无界的预订方式请看{" "}
             <Link href="/zh-cn/guides/attractions/teamlab-borderless-tickets">teamLab 无界门票攻略</Link>。
           </p>
@@ -597,7 +597,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/zh-cn/guides/attractions/teamlab-tokyo-tickets", title: "teamLab Planets 与无界对比：东京该去哪一馆（2026）" },
+            { href: "/zh-cn/guides/attractions/teamlab-tokyo-tickets", title: "teamLab 东京门票：Planets vs 麻布台无界 选哪个" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking（英文）" },
             { href: "/zh-cn/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Biovortex 京都门票 ¥3,800：开放时间" },
             { href: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 长居植物园门票 ¥1,800：冬季开放时间" },

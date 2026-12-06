@@ -45,10 +45,13 @@ const LOCALE = "zh-cn" as const;
 
 const P = PRICES.teamlabPlanets;
 const B = PRICES.teamlabBorderless;
-const PLANETS_ADULT = priceLabel(P.adult, LOCALE);
 const BORDERLESS_ADULT = priceLabel(B.adult, LOCALE);
 const CHILD = priceLabel(P.child, LOCALE);
 const SOURCE_NOTE = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+/** Planets adult prices on the official store's calendar, 6 Dec 2026–31 Jan 2027 (read 6 Dec 2026). */
+const PLANETS_RANGE = "¥3,600～¥5,800";
+const PLANETS_PAGE = "/zh-cn/guides/attractions/teamlab-planets-tickets";
+const BORDERLESS_PAGE = "/zh-cn/guides/attractions/teamlab-borderless-tickets";
 
 const ROUTE = "/zh-cn/guides/attractions/teamlab-tokyo-tickets";
 // 16 Nov 2026 (C01): the search term 东京teamLab门票 leads, with the Planets price question it is
@@ -56,57 +59,59 @@ const ROUTE = "/zh-cn/guides/attractions/teamlab-tokyo-tickets";
 // 23 Nov 2026 (C01): 14 impressions at 6.3, still 0 clicks after 16 Nov. The title now leads with
 // the official name teamLab and puts the two museums head to head (Planets vs 麻布台), matching the
 // English page's which-to-book intent (W21); the price stays in the meta and the lead.
-const TITLE = "teamLab 东京门票 2026：Planets vs 麻布台价格";
+// 6 Dec 2026 (R01): same pass as English — title/H1 "Planets vs 麻布台无界 选哪个", the Planets
+// adult range from the official store calendar, a "门票攻略" table row linking each single-museum
+// page, the four question H2s and no Planets-only detail (disability tier) repeated here.
+const TITLE = "teamLab 东京门票：Planets vs 麻布台无界 选哪个";
 const H1_LINE = "teamLab 东京门票 2026：";
 const DESC =
-  "teamLab东京门票2026：丰洲Planets成人¥3,800起、麻布台无界¥3,400起，两馆分开买。想赤脚涉水选Planets，想自由漫游选麻布台无界。";
-const CHECKED_ISO = "2026-11-28";
+  "teamLab东京门票：丰洲Planets成人¥3,600～¥5,800、麻布台无界¥3,400起，两馆分开买。想赤脚涉水选Planets，想整天漫游选无界。";
+const CHECKED_ISO = "2026-12-06";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
-// 第一行是结论。
+// 第一行是结论。最后一行把单馆的细节交给各自的门票攻略。
 const compareRows = [
-  { factor: "适合谁", planets: "想赤脚走进水中体验的人（带孩子选这座）", borderless: "想穿鞋、没有固定路线自由漫游作品的人" },
+  { factor: "适合谁", planets: "想赤脚走进水中体验的人（带孩子选这座）", borderless: "想穿鞋、没有固定路线、馆内不限时整天漫游的人" },
   { factor: "地点", planets: "丰洲（江东区）", borderless: "麻布台之丘（港区）" },
   { factor: "最近车站", planets: "新丰洲站（百合海鸥线）1A 出口步行 3 分钟", borderless: "神谷町站（日比谷线）5 号出口步行 2 分钟" },
-  { factor: "成人（18 岁以上）", planets: `${PLANETS_ADULT}，热门日期与时段更贵`, borderless: `${BORDERLESS_ADULT}，热门日期与时段更贵` },
+  { factor: "成人（18 岁以上）", planets: `${PLANETS_RANGE}（2026 年 12 月～2027 年 1 月，按日期与时段）`, borderless: `${BORDERLESS_ADULT}，热门日期与时段更贵` },
   { factor: "13～17 岁／4～12 岁", planets: `¥2,800／${CHILD}；3 岁以下免费`, borderless: `¥2,800／${CHILD}；3 岁以下免费` },
   { factor: "参观时长", planets: "官方未公布；建议预留 1.5～2 小时", borderless: "约 1.5～2 小时（官方 FAQ），馆内不限时" },
   { factor: "着装", planets: "赤脚，水深可达成人膝盖；可免费借短裤", borderless: "穿鞋参观，没有水" },
-  { factor: "开售时间", planets: "官方未公布开售日；网上出售指定时段门票", borderless: "约在参观日期前两个月的 1 日" },
-  { factor: "当天购票", planets: "现场不售票，出发前先在网上购买", borderless: "未售罄时当天可在网上购买，现场购票加收 ¥200" },
+  { factor: "是否需要预约", planets: "需要：只在网上出售指定时段门票", borderless: "指定时段需要：约在参观日期前两个月的 1 日开售" },
+  { factor: "当天购票", planets: "现场不售票", borderless: "未售罄时可网上购买，现场购票加收 ¥200" },
   { factor: "开放时间", planets: "08:00–22:00（12/31–1/2 为 08:00–20:30）", borderless: "08:30–21:00，部分日期不同" },
   { factor: "开放期限", planets: "开放至 2027 年底", borderless: "常设" },
 ];
 
 const costRows = [
-  { who: "成人（18 岁以上）", planets: PLANETS_ADULT, borderless: BORDERLESS_ADULT, both: "¥7,200 起" },
+  { who: "成人（18 岁以上）", planets: PLANETS_RANGE, borderless: BORDERLESS_ADULT, both: "¥7,000 起" },
   { who: "13～17 岁", planets: "¥2,800", borderless: "¥2,800", both: "¥5,600" },
   { who: "4～12 岁", planets: CHILD, borderless: CHILD, both: "¥3,000" },
   { who: "3 岁以下", planets: "免费", borderless: "免费", both: "免费" },
-  { who: "残障人士", planets: "¥1,900 起", borderless: "¥1,700 起", both: "¥3,600 起" },
   { who: "现场购票", planets: "不售票", borderless: "成人加收 ¥200", both: "—" },
 ];
 
 const faqItems: FaqItem[] = [
   {
-    q: "东京 teamLab 哪个更好，Planets 还是麻布台无界？",
-    a: "没有绝对的好坏。Planets 要赤脚走过深及成人膝盖的水，适合带孩子同行；无界没有地图和固定路线，可以穿鞋自由漫游作品。",
+    q: "teamLab Planets vs 无界，哪个更好？",
+    a: "没有绝对的好坏。Planets 要赤脚走过深及成人膝盖的水，适合带孩子同行；无界没有地图和固定路线、馆内不限时，可以穿鞋整天漫游作品。",
   },
   {
-    q: "2026 年东京 teamLab 门票多少钱？",
-    a: `成人票 teamLab Planets ${PLANETS_ADULT}、teamLab 无界 ${BORDERLESS_ADULT}，热门日期与时段更贵（${CHECKED} 查阅 teamlab.art）。13～17 岁 ¥2,800，4～12 岁两座都是 ${CHILD}，3 岁以下免费。如果两座都去，成人门票合计至少 ¥7,200。`,
+    q: "东京 teamLab 门票多少钱？",
+    a: `成人票 teamLab Planets 按日期与时段为 ${PLANETS_RANGE}（官方售票网站，2026 年 12 月～2027 年 1 月），teamLab 无界 ${BORDERLESS_ADULT}、热门日期更贵（${CHECKED} 查阅）。13～17 岁 ¥2,800，4～12 岁两座都是 ${CHILD}，3 岁以下免费。两座都去，成人合计 ¥7,000 起。`,
+  },
+  {
+    q: "一天能去两座 teamLab 吗？",
+    a: "可以，因为每张票都有各自的日期和时间。但两座分别位于丰洲和麻布台之丘，teamLab 官方称无界参观约需 1.5～2 小时。安排两个入场时段时，请至少预留这段参观时间以及两馆之间的交通时间，或者分成两个半天。",
+  },
+  {
+    q: "teamLab 门票会售罄吗？",
+    a: "会。2026 年 12 月 6 日，Planets 官方售票网站把 12 月 7 日至 1 月 4 日的每一天都标为余票不多；teamLab 也提醒约在两个月前的 1 日开售的无界门票可能售罄。Planets 现场不售票，售罄的时段到现场也买不到。",
   },
   {
     q: "teamLab 门票可以当天买吗？",
     a: "只有无界可以。teamLab 无界未售罄时，当天也能在官方售票网站购买，现场购票成人贵 ¥200。teamLab Planets 现场完全不售票，出发前必须先在网上购买。",
-  },
-  {
-    q: "Planets 和无界可以一天都去吗？",
-    a: "可以，因为每张票都有各自的日期和时间。但两座分别位于丰洲和麻布台之丘，teamLab 官方称无界参观约需 1.5～2 小时。安排两个入场时段时，请至少预留这段参观时间以及两馆之间的交通时间，或者分成两个半天。",
-  },
-  {
-    q: "在哪里买 teamLab 门票最便宜？",
-    a: "基础票价以官方售票网站公布为准，teamLab 也把 Klook 列为无界的官方销售渠道。实际影响票价的是参观日期：两座的成人票在热门日期与时段都会涨价，付款前请比较几个日期。无界现场购票比网上贵 ¥200。",
   },
 ];
 
@@ -163,10 +168,10 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle}>
-            {H1_LINE} <br />Planets vs 麻布台无界，价格比较与两馆怎么选
+            {H1_LINE} <br />Planets vs 麻布台无界，该订哪一座
           </h1>
           <p className={styles.heroSubtitle}>
-            东京有两座 teamLab 美术馆，门票需分别购买。这里说明两者的区别，以及该选哪一座。
+            东京有两座常设 teamLab 美术馆，门票需分别购买。这里说明两者的区别，以及该选哪一座。
           </p>
           <div className={styles.heroBadges}>
             {[`更新于 ${updatedLabel}`, "官方票价", "两馆对比"].map((t) => (
@@ -186,8 +191,7 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
         {/* Lead paragraph: the answer, in the body rather than the hero (16 Nov 2026, C01). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>东京 teamLab 门票成人在丰洲的 teamLab Planets {PLANETS_ADULT}、麻布台之丘的 teamLab 无界 {BORDERLESS_ADULT}</strong>，两座在热门日期与时段都会更贵（{CHECKED} 查阅官网）。teamLab 官方称无界参观约需 1.5～2 小时，Planets
-            未公布时长，同样按 1.5～2 小时安排即可。两座都在网上出售指定时段门票，只有无界也能现场购票（加收 ¥200）。
+            <strong>东京两座常设 teamLab 的成人票，丰洲的 teamLab Planets 为 {PLANETS_RANGE}（2026 年 12 月～2027 年 1 月，按日期与时段），麻布台之丘的 teamLab 无界 {BORDERLESS_ADULT}</strong>，各需约 1.5～2 小时（{CHECKED} 查阅官网）。想赤脚涉水选 Planets，想穿鞋、不限时整天漫游选无界。
           </p>
         </section>
 
@@ -197,8 +201,9 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>东京 teamLab 门票</strong>要从两座美术馆中选一座：想赤脚走进水中<strong>选 Planets</strong>，想自由漫游作品<strong>选无界</strong>。各日期票价与预订步骤见{" "}
-              <Link href="/zh-cn/guides/attractions/teamlab-planets-tickets">teamLab Planets 门票</Link>攻略。
+              两座都在网上出售指定时段门票，只有无界也能现场购票（加收 ¥200）。单馆的各日期票价与预订步骤见{" "}
+              <Link href={PLANETS_PAGE}>teamLab Planets 门票</Link>与{" "}
+              <Link href={BORDERLESS_PAGE}>teamLab 无界门票</Link>攻略。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={cnTeamlabPlanets.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -226,8 +231,8 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>两馆对比<span className="sr-only">：</span></span>
-          <h2 className={styles.sectionTitle}>东京 teamLab 哪个更好：Planets 还是麻布台无界？</h2>
-          <p className={styles.bodyText}>想走进水中体验选 Planets（带孩子也选这座），想穿鞋自由漫游选无界；其余区别列在下表。</p>
+          <h2 className={styles.sectionTitle}>teamLab Planets vs 无界，哪个更好？</h2>
+          <p className={styles.bodyText}>想走进水中体验选 Planets（带孩子也选这座），想在麻布台之丘里穿鞋整天漫游选无界；其余区别列在下表。</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -246,6 +251,11 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
                       <td style={{ fontSize: "0.88rem" }}>{row.borderless}</td>
                     </tr>
                   ))}
+                  <tr>
+                    <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>门票攻略</td>
+                    <td style={{ fontSize: "0.88rem" }}><Link href={PLANETS_PAGE}>teamLab Planets 门票</Link></td>
+                    <td style={{ fontSize: "0.88rem" }}><Link href={BORDERLESS_PAGE}>teamLab 无界门票</Link></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -255,7 +265,7 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a>、
             <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>、
             <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>、无界 FAQ{" "}
-            <a href="https://www.teamlab.art/faq/Tokyo/" target="_blank" rel="noopener noreferrer">teamlab.art/faq/Tokyo</a>。两座的成人票都按日期与时段浮动、只公布最低价，请确认所选日期的实际票价。Planets 的参观时长是规划参考，teamLab 未公布。
+            <a href="https://www.teamlab.art/faq/Tokyo/" target="_blank" rel="noopener noreferrer">teamlab.art/faq/Tokyo</a>。两座的成人票都按日期与时段浮动；Planets 的 {PLANETS_RANGE} 是官方售票网站日历上 2026 年 12 月 6 日～2027 年 1 月 31 日所有成人时段的范围，无界只公布最低价，请确认所选日期的实际票价。Planets 的参观时长是规划参考，teamLab 未公布。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={cnTeamlabPlanets.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -282,7 +292,7 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>票价<span className="sr-only">：</span></span>
           <h2 className={styles.sectionTitle}>东京 teamLab 门票多少钱？</h2>
           <p className={styles.bodyText}>
-            成人 Planets {PLANETS_ADULT}、无界 {BORDERLESS_ADULT}；两座门票分开买，都去的话成人 ¥7,200 起、4～12 岁 ¥3,000。
+            成人 Planets {PLANETS_RANGE}、无界 {BORDERLESS_ADULT}；两座门票分开买，都去的话成人 ¥7,000 起、4～12 岁 ¥3,000。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -309,32 +319,36 @@ export default function CnTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
           <p className={styles.bodyText} style={SOURCE_NOTE}>
             最后查阅：{CHECKED_ISO}，
-            <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a>、
-            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>。成人与残障人士票价是最低价，部分日期会上涨；“两座都去”为两个最低价相加。
+            <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>、
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>。“两座都去”为两馆成人最低价相加。各日期票价、Premium Pass 与残障人士票价请看{" "}
+            <Link href={PLANETS_PAGE}>teamLab Planets 门票</Link>与 <Link href={BORDERLESS_PAGE}>teamLab 无界门票</Link>攻略。
           </p>
         </section>
 
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>当天购票<span className="sr-only">：</span></span>
-          <h2 className={styles.sectionTitle}>teamLab 门票可以当天买吗？</h2>
+          <span className={styles.sectionLabel}>售罄<span className="sr-only">：</span></span>
+          <h2 className={styles.sectionTitle}>teamLab 门票会售罄吗？</h2>
           <p className={styles.bodyText}>
-            只有无界可以：未售罄时当天也能在官方售票网站购买，现场购票成人贵 ¥200。Planets 现场不售票，出发前必须先在网上购买。
+            会。{CHECKED}，Planets 官方售票网站把 12 月 7 日至 1 月 4 日的每一天都标为余票不多，teamLab 也提醒无界门票可能售罄；年末年初的日期一确定就先订。
           </p>
           <p className={styles.bodyText}>
-            无界门票约在参观日期前两个月的 1 日开售，官方提醒可能售罄；Planets 未公布开售日。开售日期、Flexible Pass 与现场购票请看{" "}
-            <Link href="/zh-cn/guides/attractions/teamlab-borderless-tickets">teamLab 无界门票</Link>攻略；各日期票价、Premium Pass
-            与涉水着装请看 <Link href="/zh-cn/guides/attractions/teamlab-planets-tickets">teamLab Planets 门票</Link>攻略。
+            无界门票约在参观日期前两个月的 1 日开售，当天若还有时段可在网上购买，现场购票成人加收 ¥200。Planets 现场不售票，售罄的时段到现场也买不到；{CHECKED} 时售票日历已开放到 2027 年 2 月底。
+          </p>
+          <p className={styles.bodyText} style={SOURCE_NOTE}>
+            最后查阅：{CHECKED_ISO}，
+            <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>、
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>。
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>两座都去<span className="sr-only">：</span></span>
-          <h2 className={styles.sectionTitle}>一天可以两座都去吗？</h2>
+          <h2 className={styles.sectionTitle}>一天能去两座 teamLab 吗？</h2>
           <p className={styles.bodyText}>
             可以，只要买两张指定时段门票并留好间隔：每座预留 1.5～2 小时，再加上丰洲与麻布台之丘之间的交通时间，或者分成两个半天。
           </p>
           <p className={styles.bodyText}>
-            两座都去成人 ¥7,200 起。无界的神谷町站在东京地铁日比谷线；Planets 从有乐町线丰洲站步行 10 分钟、从百合海鸥线新丰洲站步行 3 分钟。
+            两座都去成人 ¥7,000 起。无界的神谷町站在东京地铁日比谷线；Planets 从有乐町线丰洲站步行 10 分钟、从百合海鸥线新丰洲站步行 3 分钟。
             teamLab 之外还要排哪些地方，<Link href="/zh-cn/guides/attractions/things-to-do-tokyo">东京必去景点</Link>按门票价格与预约时机列出了 11 个景点。
           </p>
         </section>

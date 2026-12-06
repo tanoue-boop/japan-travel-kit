@@ -471,7 +471,11 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
               <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
                 Japan attraction ticket prices
               </Link>{" "}
-              table.
+              table. Pairing the tower with a digital-art museum? Our{" "}
+              <Link href="/guides/attractions/teamlab-tokyo-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+                teamLab Tokyo tickets
+              </Link>{" "}
+              guide compares Planets vs Borderless on price, time and what to wear.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={skytreeTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

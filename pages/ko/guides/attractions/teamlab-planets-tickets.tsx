@@ -284,7 +284,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <p className={styles.bodyText}>
           도쿄의 두 미술관 중 어디로 갈지 고민이라면{" "}
-          <Link href="/ko/guides/attractions/teamlab-tokyo-tickets">팀랩 플래닛 보더리스 비교</Link>에서 두 곳을
+          <Link href="/ko/guides/attractions/teamlab-tokyo-tickets">팀랩 플래닛 vs 보더리스</Link>에서 두 곳을
           나란히 볼 수 있습니다.
         </p>
 
@@ -548,7 +548,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             두 곳은 별개의 미술관이고 티켓도 따로입니다. 플래닛은 맨발로 물속을 걷는 곳이고, 보더리스는
             아자부다이힐스에 있는, 정해진 관람 동선이 없는 미로 같은 공간입니다.{" "}
-            <Link href="/ko/guides/attractions/teamlab-tokyo-tickets">팀랩 플래닛 보더리스 비교</Link>에서 가격, 운영
+            <Link href="/ko/guides/attractions/teamlab-tokyo-tickets">팀랩 플래닛 vs 보더리스</Link>에서 가격, 운영
             시간, 어울리는 사람을 볼 수 있고, 보더리스 예약은{" "}
             <Link href="/ko/guides/attractions/teamlab-borderless-tickets">팀랩 보더리스 티켓 가이드</Link>에서
             다룹니다.
@@ -612,7 +612,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/ko/guides/attractions/teamlab-tokyo-tickets", title: "팀랩 플래닛 보더리스 비교 2026: 도쿄에서 어디로 갈까" },
+            { href: "/ko/guides/attractions/teamlab-tokyo-tickets", title: "팀랩 플래닛 보더리스 비교: 도쿄 팀랩 티켓 어디를 예약할까" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka 티켓 2026: 가격, 운영 시간, 예약(영어)" },
             { href: "/ko/guides/attractions/teamlab-kyoto-tickets", title: "팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간" },
             { href: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "팀랩 보태니컬 가든 오사카 입장료 ¥1,800, 시간" },

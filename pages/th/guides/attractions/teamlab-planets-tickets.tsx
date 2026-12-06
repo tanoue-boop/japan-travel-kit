@@ -275,7 +275,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <PlanetsSameDay />
 
         <p className={styles.bodyText}>
-          กำลังตัดสินใจเลือกระหว่างพิพิธภัณฑ์สองแห่งในโตเกียวอยู่หรือไม่? <Link href="/th/guides/attractions/teamlab-tokyo-tickets">หน้าเปรียบเทียบ teamLab Planets หรือ Borderless</Link> ของเรารวบรวมทั้งสองแห่งไว้ให้เทียบกัน
+          กำลังตัดสินใจเลือกระหว่างพิพิธภัณฑ์สองแห่งในโตเกียวอยู่หรือไม่? <Link href="/th/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link> ของเรารวบรวมทั้งสองแห่งไว้ให้เทียบกัน
         </p>
 
         {/* C01 (30 Nov 2026): same question H2 as the English page. */}
@@ -526,7 +526,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>Planets หรือ Borderless</span>
           <h2 className={styles.sectionTitle}>ควรจอง Planets หรือ Borderless?</h2>
           <p className={styles.bodyText}>
-            ทั้งสองเป็นพิพิธภัณฑ์แยกกันและตั๋วแยกกัน Planets คือแห่งที่คุณเดินเท้าเปล่าลุยน้ำ ส่วน Borderless ที่อาซาบุไดฮิลส์มีพื้นที่จัดแสดงคล้ายเขาวงกตที่ไม่มีเส้นทางชมตายตัว <Link href="/th/guides/attractions/teamlab-tokyo-tickets">หน้าเปรียบเทียบ teamLab Planets หรือ Borderless</Link> มีราคา เวลาเปิดทำการ และแห่งไหนเหมาะกับใคร ส่วน<Link href="/th/guides/attractions/teamlab-borderless-tickets">ไกด์ตั๋ว teamLab Borderless</Link>อธิบายการจองของแห่งนั้น
+            ทั้งสองเป็นพิพิธภัณฑ์แยกกันและตั๋วแยกกัน Planets คือแห่งที่คุณเดินเท้าเปล่าลุยน้ำ ส่วน Borderless ที่อาซาบุไดฮิลส์มีพื้นที่จัดแสดงคล้ายเขาวงกตที่ไม่มีเส้นทางชมตายตัว <Link href="/th/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link> มีราคา เวลาเปิดทำการ และแห่งไหนเหมาะกับใคร ส่วน<Link href="/th/guides/attractions/teamlab-borderless-tickets">ไกด์ตั๋ว teamLab Borderless</Link>อธิบายการจองของแห่งนั้น
           </p>
         </section>
 
@@ -587,7 +587,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/th/guides/attractions/teamlab-tokyo-tickets", title: "teamLab Planets หรือ Borderless (2026): ไปที่ไหนดี" },
+            { href: "/th/guides/attractions/teamlab-tokyo-tickets", title: "teamLab Planets หรือ Borderless จองแห่งไหนดี" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Fukuoka 2026: ราคา เวลาเปิด และการจอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/teamlab-kyoto-tickets", title: "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด" },
             { href: "/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "ตั๋ว teamLab Botanical Garden Osaka: ราคาและเวลาเปิด (ภาษาอังกฤษ)" },

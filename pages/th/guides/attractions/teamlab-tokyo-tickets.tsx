@@ -44,65 +44,71 @@ const SAME_DAY = teamlabSameDayCards("tokyo", "th");
 
 const P = PRICES.teamlabPlanets;
 const B = PRICES.teamlabBorderless;
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-06";
 const CHECKED = dateLabel(CHECKED_ISO, "th");
-const P_ADULT = priceLabel(P.adult, "th");
+/** Planets adult prices on the official store's calendar, 6 Dec 2026–31 Jan 2027 (read 6 Dec 2026). */
+const P_RANGE = "¥3,600–¥5,800";
 const B_ADULT = priceLabel(B.adult, "th");
 const CHILD = priceLabel(P.child, "th");
 const SOURCE_NOTE = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+const PLANETS_PAGE = "/th/guides/attractions/teamlab-planets-tickets";
+const BORDERLESS_PAGE = "/th/guides/attractions/teamlab-borderless-tickets";
 
+// 6 Dec 2026 (R01): same pass as English — title/H1 "Planets or Borderless, which to book", the
+// Planets adult range from the official store calendar, a ticket-guide table row linking each
+// single-museum page, the four question H2s and no Planets-only detail repeated here.
 const ROUTE = "/th/guides/attractions/teamlab-tokyo-tickets";
+// Thai title limit is 35 characters, so the "which to book" half lives in the H1.
 const TITLE = "teamLab Planets หรือ Borderless";
 const DESC =
-  "teamLab Planets หรือ Borderless? ผู้ใหญ่ ¥3,800/¥3,400 ขึ้นไป ลุยน้ำเลือก Planets";
+  "teamLab Planets หรือ Borderless? ผู้ใหญ่ ¥3,600–¥5,800 กับ ¥3,400 ขึ้นไป";
 
 const PLANETS_URL = thTeamlabPlanets.url;
 const BORDERLESS_URL = thTeamlabBorderless.url;
 
-// แถวแรกคือคำตอบ
+// แถวแรกคือคำตอบ แถวสุดท้ายส่งไปยังคู่มือตั๋วของแต่ละแห่ง
 const compareRows = [
-  { factor: "เหมาะกับ", planets: "อยากเดินเท้าเปล่าลุยน้ำ (มากับเด็กเลือกแห่งนี้)", borderless: "อยากใส่รองเท้าเดินชมงานศิลปะอย่างอิสระ ไม่มีเส้นทางตายตัว" },
+  { factor: "เหมาะกับ", planets: "อยากเดินเท้าเปล่าลุยน้ำ (มากับเด็กเลือกแห่งนี้)", borderless: "อยากใส่รองเท้าเดินชมได้ทั้งวัน ไม่มีเส้นทางตายตัวและไม่จำกัดเวลา" },
   { factor: "ที่ตั้ง", planets: "โทโยสุ (เขตโคโต)", borderless: "อาซาบุไดฮิลส์ (เขตมินาโตะ)" },
   { factor: "สถานีใกล้สุด", planets: "สถานีชินโทโยสุ (สายยูริคาโมเมะ) ทางออก 1A เดิน 3 นาที", borderless: "สถานีคามิยะโจ (สายฮิบิยะ) ทางออก 5 เดิน 2 นาที" },
-  { factor: "ผู้ใหญ่ (18 ปีขึ้นไป)", planets: `${P_ADULT} ราคาสูงขึ้นในวันและรอบเวลาที่มีผู้เข้าชมมาก`, borderless: `${B_ADULT} ราคาสูงขึ้นในวันและรอบเวลาที่มีผู้เข้าชมมาก` },
+  { factor: "ผู้ใหญ่ (18 ปีขึ้นไป)", planets: `${P_RANGE} ตามวันและรอบเวลา (ธ.ค. 2026–ม.ค. 2027)`, borderless: `${B_ADULT} ราคาสูงขึ้นในวันและรอบเวลาที่มีผู้เข้าชมมาก` },
   { factor: "อายุ 13–17 / 4–12 ปี", planets: `¥2,800 / ${CHILD} อายุ 3 ปีลงไปฟรี`, borderless: `¥2,800 / ${CHILD} อายุ 3 ปีลงไปฟรี` },
   { factor: "เวลาที่ใช้", planets: "ทางการไม่ได้ระบุ เผื่อไว้ 1.5–2 ชั่วโมง", borderless: "ประมาณ 1.5–2 ชั่วโมง (FAQ ทางการ) โดยไม่จำกัดเวลาเมื่อเข้าไปแล้ว" },
   { factor: "การแต่งกาย", planets: "เท้าเปล่า น้ำลึกถึงระดับเข่าผู้ใหญ่ ยืมกางเกงขาสั้นได้ฟรี", borderless: "ใส่รองเท้าเดินชม ไม่มีน้ำ" },
-  { factor: "เปิดจอง", planets: "ไม่ได้ประกาศวันเปิดขาย ขายตั๋วระบุรอบเวลาทางออนไลน์", borderless: "ราววันที่ 1 ของเดือน ล่วงหน้า 2 เดือน" },
-  { factor: "ซื้อตั๋ววันเดียวกัน", planets: "ไม่มีขายหน้างาน ต้องซื้อออนไลน์ก่อนไป", borderless: "ซื้อออนไลน์ในวันนั้นได้ถ้ายังไม่หมด หรือซื้อหน้างานแพงกว่า ¥200" },
+  { factor: "ต้องจองล่วงหน้าไหม", planets: "ต้องจอง: ตั๋วระบุรอบเวลา ขายออนไลน์เท่านั้น", borderless: "ต้องจองถ้าต้องการรอบที่แน่นอน: เปิดขายราววันที่ 1 ล่วงหน้า 2 เดือน" },
+  { factor: "ซื้อตั๋ววันเดียวกัน", planets: "ไม่มีขายหน้างาน", borderless: "ซื้อออนไลน์ได้ถ้ายังไม่หมด หรือซื้อหน้างานแพงกว่า ¥200" },
   { factor: "เวลาเปิด", planets: "08:00–22:00 (31 ธ.ค.–2 ม.ค. เปิด 08:00–20:30)", borderless: "08:30–21:00 บางวันต่างออกไป" },
   { factor: "ระยะเวลาจัดแสดง", planets: "ถึงสิ้นปี 2027", borderless: "ถาวร" },
 ];
 
 const costRows = [
-  { who: "ผู้ใหญ่ (18 ปีขึ้นไป)", planets: P_ADULT, borderless: B_ADULT, both: "¥7,200 ขึ้นไป" },
+  { who: "ผู้ใหญ่ (18 ปีขึ้นไป)", planets: P_RANGE, borderless: B_ADULT, both: "¥7,000 ขึ้นไป" },
   { who: "อายุ 13–17 ปี", planets: "¥2,800", borderless: "¥2,800", both: "¥5,600" },
   { who: "อายุ 4–12 ปี", planets: CHILD, borderless: CHILD, both: "¥3,000" },
   { who: "อายุ 3 ปีลงไป", planets: "ฟรี", borderless: "ฟรี", both: "ฟรี" },
-  { who: "ผู้พิการ", planets: "¥1,900 ขึ้นไป", borderless: "¥1,700 ขึ้นไป", both: "¥3,600 ขึ้นไป" },
   { who: "ซื้อหน้างาน", planets: "ไม่มีขาย", borderless: "ผู้ใหญ่ +¥200", both: "—" },
 ];
 
 const faqItems: FaqItem[] = [
   {
-    q: "teamLab ในโตเกียว Planets กับ Borderless แห่งไหนดีกว่า?",
-    a: "ไม่มีแห่งไหนดีกว่าในทุกด้าน Planets ต้องเดินเท้าเปล่าลุยน้ำที่ลึกถึงระดับเข่าผู้ใหญ่ จึงเหมาะกับคนที่มากับเด็ก ส่วน Borderless ไม่มีแผนที่นำชมและไม่มีเส้นทางตายตัว ใส่รองเท้าเดินชมงานศิลปะได้อย่างอิสระ",
+    q: "teamLab Planets กับ Borderless แห่งไหนดีกว่า?",
+    a: "ไม่มีแห่งไหนดีกว่าในทุกด้าน Planets ต้องเดินเท้าเปล่าลุยน้ำที่ลึกถึงระดับเข่าผู้ใหญ่ จึงเหมาะกับคนที่มากับเด็ก ส่วน Borderless ไม่มีแผนที่นำชม ไม่มีเส้นทางตายตัว และไม่จำกัดเวลา ใส่รองเท้าเดินชมงานศิลปะได้ทั้งวัน",
   },
   {
-    q: "ตั๋ว teamLab ในโตเกียวปี 2026 ราคาเท่าไร?",
-    a: `ตั๋วผู้ใหญ่ของ Planets ${P_ADULT} และของ Borderless ${B_ADULT} ราคาสูงขึ้นในวันและรอบเวลาที่มีผู้เข้าชมมาก (ตรวจสอบจาก teamlab.art เมื่อ ${CHECKED}) อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ${CHILD} ทั้งสองแห่ง และอายุ 3 ปีลงไปเข้าฟรี ถ้าไปทั้งสองแห่ง ผู้ใหญ่ต้องจ่ายตั้งแต่ ¥7,200`,
+    q: "ตั๋ว teamLab ในโตเกียวราคาเท่าไร?",
+    a: `ตั๋วผู้ใหญ่ของ Planets ราคา ${P_RANGE} ตามวันและรอบเวลา (เว็บไซต์ขายตั๋วทางการ ธ.ค. 2026–ม.ค. 2027) และของ Borderless ${B_ADULT} ซึ่งแพงขึ้นในวันที่คนเยอะ (ตรวจสอบเมื่อ ${CHECKED}) อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ${CHILD} ทั้งสองแห่ง และอายุ 3 ปีลงไปเข้าฟรี ถ้าไปทั้งสองแห่ง ผู้ใหญ่ตั้งแต่ ¥7,000`,
+  },
+  {
+    q: "ไป teamLab ทั้งสองแห่งในวันเดียวได้ไหม?",
+    a: "ได้ เพราะตั๋วแต่ละแห่งระบุวันและเวลาแยกกัน แต่ทั้งสองแห่งอยู่คนละย่าน คือโทโยสุและอาซาบุไดฮิลส์ และ teamLab ระบุว่า Borderless ใช้เวลาประมาณ 1.5–2 ชั่วโมง ควรเว้นเวลาระหว่างสองรอบอย่างน้อยเท่าระยะเวลาเข้าชมดังกล่าว บวกเวลาเดินทาง หรือแบ่งไปแห่งละครึ่งวัน",
+  },
+  {
+    q: "ตั๋ว teamLab ขายหมดไหม?",
+    a: "ขายหมดได้ เมื่อ 6 ธันวาคม 2026 เว็บไซต์ขายตั๋วทางการของ Planets แสดงว่าทุกวันตั้งแต่ 7 ธันวาคมถึง 4 มกราคมเหลือตั๋วน้อย และ teamLab แจ้งว่าตั๋ว Borderless ซึ่งเปิดขายราววันที่ 1 ล่วงหน้า 2 เดือนอาจขายหมด Planets ไม่มีขายหน้างาน รอบที่ขายหมดแล้วจึงซื้อที่หน้างานไม่ได้",
   },
   {
     q: "ซื้อตั๋ว teamLab ในวันเดียวกันได้ไหม?",
     a: "ได้เฉพาะ Borderless ถ้าตั๋วยังไม่หมดก็ซื้อในวันนั้นผ่านเว็บไซต์ขายตั๋วทางการได้ และซื้อหน้างานได้โดยผู้ใหญ่แพงกว่า ¥200 ส่วน Planets ไม่มีขายตั๋วหน้างานเลย ต้องซื้อออนไลน์ก่อนไป",
-  },
-  {
-    q: "ไป Planets และ Borderless ในวันเดียวได้ไหม?",
-    a: "ได้ เพราะตั๋วแต่ละแห่งระบุวันและเวลาแยกกัน แต่ทั้งสองแห่งอยู่คนละย่าน คือโทโยสุและอาซาบุไดฮิลส์ และ teamLab ระบุว่า Borderless ใช้เวลาประมาณ 1.5–2 ชั่วโมง ควรเว้นเวลาระหว่างสองรอบอย่างน้อยเท่าระยะเวลาเข้าชมดังกล่าว บวกเวลาเดินทาง หรือแบ่งไปแห่งละครึ่งวัน",
-  },
-  {
-    q: "ซื้อตั๋ว teamLab ที่ไหนถูกที่สุด?",
-    a: "ราคาพื้นฐานกำหนดโดยเว็บไซต์ขายตั๋วทางการ และ teamLab ระบุให้ Klook เป็นช่องทางขายทางการของ Borderless ด้วย ปัจจัยที่ทำให้ราคาต่างกันมากกว่าคือวันที่เข้าชม เพราะตั๋วผู้ใหญ่ทั้งสองแห่งแพงขึ้นในวันและรอบที่คนเยอะ ควรเทียบหลายวันก่อนจ่าย และการซื้อหน้างานที่ Borderless แพงกว่าออนไลน์ ¥200",
   },
 ];
 
@@ -156,10 +162,10 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            teamLab Planets หรือ Borderless (2026): <br />ราคาตั๋ว และควรจองแห่งไหน
+            teamLab Planets หรือ Borderless (2026): <br />ตั๋ว teamLab โตเกียว จองแห่งไหนดี
           </h1>
           <p className={styles.heroSubtitle}>
-            โตเกียวมีพิพิธภัณฑ์ teamLab สองแห่ง โดยแต่ละแห่งต้องซื้อตั๋วแยกกัน มาดูความแตกต่างและวิธีเลือกว่าควรจองแห่งไหน
+            โตเกียวมีพิพิธภัณฑ์ teamLab ถาวรสองแห่ง โดยแต่ละแห่งต้องซื้อตั๋วแยกกัน มาดูความแตกต่างและวิธีเลือกว่าควรจองแห่งไหน
           </p>
           <div className={styles.heroBadges}>
             {[`อัปเดต ${updatedLabel}`, "ราคาทางการ", "เปรียบเทียบทุกด้าน"].map((t) => (
@@ -180,11 +186,12 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>ตั๋ว teamLab ในโตเกียว</strong>สำหรับผู้ใหญ่ราคา <strong>{P_ADULT} ที่ teamLab Planets (โทโยสุ)</strong> และ <strong>{B_ADULT} ที่ teamLab Borderless (อาซาบุไดฮิลส์)</strong> และราคาสูงขึ้นในวันและรอบเวลาที่มีผู้เข้าชมมาก (ตรวจสอบจากเว็บไซต์ทางการเมื่อ {CHECKED}) teamLab ระบุว่า Borderless ใช้เวลาประมาณ 1.5–2 ชั่วโมง ส่วน Planets ไม่ได้ระบุไว้ จึงเผื่อไว้ 1.5–2 ชั่วโมงเช่นกัน ทั้งสองแห่งขายตั๋วระบุรอบเวลาทางออนไลน์ และมีเพียง Borderless ที่ซื้อหน้างานได้ (แพงกว่า ¥200)
+              พิพิธภัณฑ์ <strong>teamLab</strong> ถาวรสองแห่งในโตเกียว ตั๋วผู้ใหญ่ราคา <strong>{P_RANGE} ที่ teamLab Planets (โทโยสุ)</strong> ตามวันและรอบเวลา (ธ.ค. 2026–ม.ค. 2027) และ <strong>{B_ADULT} ที่ teamLab Borderless (อาซาบุไดฮิลส์)</strong> ใช้เวลาแห่งละประมาณ 1.5–2 ชั่วโมง (ตรวจสอบจากเว็บไซต์ทางการเมื่อ {CHECKED}) อยากเดินเท้าเปล่าลุยน้ำให้จอง <strong>Planets</strong> อยากใส่รองเท้าเดินชมได้ทั้งวันโดยไม่จำกัดเวลาให้จอง <strong>Borderless</strong>
             </p>
             <p className={styles.bodyText} style={{ marginTop: "0.75rem", marginBottom: 0 }}>
-              อยากเดินเท้าเปล่าลุยน้ำ <strong>เลือก Planets</strong> อยากเดินชมงานศิลปะอย่างอิสระ <strong>เลือก Borderless</strong> ดูราคาตามวันและขั้นตอนจองได้ในคู่มือ{" "}
-              <Link href="/th/guides/attractions/teamlab-planets-tickets">ตั๋ว teamLab Planets</Link>
+              ทั้งสองแห่งขายตั๋วระบุรอบเวลาทางออนไลน์ และมีเพียง Borderless ที่ซื้อหน้างานได้ (แพงกว่า ¥200) ดูราคาตามวันและขั้นตอนจองของแต่ละแห่งได้ในคู่มือ{" "}
+              <Link href={PLANETS_PAGE}>ตั๋ว teamLab Planets</Link> และ{" "}
+              <Link href={BORDERLESS_PAGE}>ตั๋ว teamLab Borderless</Link>
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -212,8 +219,8 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบแบบเคียงข้างกัน</span>
-          <h2 className={styles.sectionTitle}>teamLab ในโตเกียว Planets หรือ Borderless แห่งไหนดีกว่า?</h2>
-          <p className={styles.bodyText}>อยากเดินลุยน้ำให้เลือก Planets (มากับเด็กก็เลือกแห่งนี้) อยากใส่รองเท้าเดินชมอย่างอิสระให้เลือก Borderless ดูความแตกต่างอื่น ๆ ได้จากตารางด้านล่าง</p>
+          <h2 className={styles.sectionTitle}>teamLab Planets กับ Borderless แห่งไหนดีกว่า?</h2>
+          <p className={styles.bodyText}>อยากเดินลุยน้ำให้เลือก Planets (มากับเด็กก็เลือกแห่งนี้) อยากใส่รองเท้าเดินชมได้ทั้งวันในอาซาบุไดฮิลส์ให้เลือก Borderless ดูความแตกต่างอื่น ๆ ได้จากตารางด้านล่าง</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -232,6 +239,11 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
                       <td style={{ fontSize: "0.88rem" }}>{row.borderless}</td>
                     </tr>
                   ))}
+                  <tr>
+                    <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>คู่มือตั๋ว</td>
+                    <td style={{ fontSize: "0.88rem" }}><Link href={PLANETS_PAGE}>ตั๋ว teamLab Planets</Link></td>
+                    <td style={{ fontSize: "0.88rem" }}><Link href={BORDERLESS_PAGE}>ตั๋ว teamLab Borderless</Link></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -243,7 +255,7 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>{" "}
             และ FAQ ของ Borderless{" "}
             <a href="https://www.teamlab.art/faq/Tokyo/" target="_blank" rel="noopener noreferrer">teamlab.art/faq/Tokyo</a>{" "}
-            ตั๋วผู้ใหญ่ของทั้งสองแห่งเปลี่ยนราคาตามวันและเวลา และประกาศเฉพาะราคาต่ำสุด จึงควรตรวจสอบราคาของวันที่คุณจะไป เวลาที่ใช้ใน Planets เป็นตัวเลขสำหรับวางแผน teamLab ไม่ได้ประกาศไว้
+            ตั๋วผู้ใหญ่ของทั้งสองแห่งเปลี่ยนราคาตามวันและเวลา ช่วง {P_RANGE} ของ Planets คือทุกรอบของผู้ใหญ่ในปฏิทินเว็บไซต์ขายตั๋วทางการระหว่าง 6 ธ.ค. 2026–31 ม.ค. 2027 ส่วน Borderless ประกาศเฉพาะราคาต่ำสุด จึงควรตรวจสอบราคาของวันที่คุณจะไป เวลาที่ใช้ใน Planets เป็นตัวเลขสำหรับวางแผน teamLab ไม่ได้ประกาศไว้
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PLANETS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -269,7 +281,7 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>ตั๋ว teamLab ในโตเกียวราคาเท่าไร?</h2>
-          <p className={styles.bodyText}>ผู้ใหญ่ Planets {P_ADULT} และ Borderless {B_ADULT} เนื่องจากต้องซื้อตั๋วแยกกัน ถ้าไปทั้งสองแห่ง ผู้ใหญ่ตั้งแต่ ¥7,200 และเด็กอายุ 4–12 ปี ¥3,000</p>
+          <p className={styles.bodyText}>ผู้ใหญ่ Planets {P_RANGE} และ Borderless {B_ADULT} เนื่องจากต้องซื้อตั๋วแยกกัน ถ้าไปทั้งสองแห่ง ผู้ใหญ่ตั้งแต่ ¥7,000 และเด็กอายุ 4–12 ปี ¥3,000</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -295,29 +307,32 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
           </div>
           <p className={styles.bodyText} style={SOURCE_NOTE}>
             ตรวจสอบล่าสุด: {CHECKED_ISO} จาก{" "}
-            <a href="https://www.teamlab.art/e/planets/" target="_blank" rel="noopener noreferrer">teamlab.art/e/planets</a>{" "}
+            <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>{" "}
             และ{" "}
             <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>{" "}
-            ราคาผู้ใหญ่และผู้พิการเป็นราคาต่ำสุดที่สูงขึ้นในบางวัน ช่อง &quot;ทั้งสองแห่ง&quot; คือผลรวมของราคาต่ำสุดทั้งสอง
+            ช่อง &quot;ทั้งสองแห่ง&quot; คือผลรวมของราคาผู้ใหญ่ต่ำสุดทั้งสอง ราคาตามวัน Premium Pass และตั๋วผู้พิการดูได้ในคู่มือ{" "}
+            <Link href={PLANETS_PAGE}>ตั๋ว teamLab Planets</Link> และ <Link href={BORDERLESS_PAGE}>ตั๋ว teamLab Borderless</Link>
           </p>
         </section>
 
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>ซื้อวันเดียวกัน</span>
-          <h2 className={styles.sectionTitle}>ซื้อตั๋ว teamLab ในวันเดียวกันได้ไหม?</h2>
-          <p className={styles.bodyText}>ได้เฉพาะ Borderless ถ้าตั๋วยังไม่หมดก็ซื้อในวันนั้นผ่านเว็บไซต์ขายตั๋วทางการได้ และซื้อหน้างานได้โดยผู้ใหญ่แพงกว่า ¥200 ส่วน Planets ไม่มีขายหน้างาน ต้องซื้อออนไลน์ก่อนไป</p>
-          <p className={styles.bodyText}>
-            ตั๋ว Borderless เปิดขายราววันที่ 1 ของเดือน ล่วงหน้า 2 เดือน และ teamLab แจ้งว่าอาจขายหมด ส่วน Planets ไม่ได้ประกาศวันเปิดขาย ดูวันเปิดขาย Flexible Pass และการซื้อหน้างานได้ในคู่มือ{" "}
-            <Link href="/th/guides/attractions/teamlab-borderless-tickets">ตั๋ว teamLab Borderless</Link> และดูราคาตามวัน Premium Pass และการแต่งกายสำหรับโซนน้ำได้ในคู่มือ{" "}
-            <Link href="/th/guides/attractions/teamlab-planets-tickets">ตั๋ว teamLab Planets</Link>
+          <span className={styles.sectionLabel}>ตั๋วหมด</span>
+          <h2 className={styles.sectionTitle}>ตั๋ว teamLab ขายหมดไหม?</h2>
+          <p className={styles.bodyText}>ขายหมดได้ เมื่อ {CHECKED} เว็บไซต์ขายตั๋วทางการของ Planets แสดงว่าทุกวันตั้งแต่ 7 ธันวาคมถึง 4 มกราคมเหลือตั๋วน้อย และ teamLab แจ้งว่าตั๋ว Borderless อาจขายหมด ช่วงปีใหม่ควรจองทันทีที่รู้วันเดินทาง</p>
+          <p className={styles.bodyText}>ตั๋ว Borderless เปิดขายราววันที่ 1 ของเดือน ล่วงหน้า 2 เดือน ในวันนั้นถ้ายังมีรอบว่างก็ซื้อออนไลน์ได้ หรือซื้อหน้างานโดยผู้ใหญ่แพงกว่า ¥200 ส่วน Planets ไม่มีขายหน้างาน รอบที่ขายหมดแล้วจึงซื้อที่หน้างานไม่ได้ และเมื่อ {CHECKED} ปฏิทินขายตั๋วเปิดถึงสิ้นเดือนกุมภาพันธ์ 2027 แล้ว</p>
+          <p className={styles.bodyText} style={SOURCE_NOTE}>
+            ตรวจสอบล่าสุด: {CHECKED_ISO} จาก{" "}
+            <a href="https://teamlabplanets.dmm.com/en/ticket" target="_blank" rel="noopener noreferrer">teamlabplanets.dmm.com/en/ticket</a>{" "}
+            และ{" "}
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener noreferrer">teamlab.art/e/borderless-azabudai</a>
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>ไปทั้งสองแห่ง</span>
-          <h2 className={styles.sectionTitle}>ไปทั้งสองแห่งในวันเดียวได้ไหม?</h2>
+          <h2 className={styles.sectionTitle}>ไป teamLab ทั้งสองแห่งในวันเดียวได้ไหม?</h2>
           <p className={styles.bodyText}>ได้ ถ้ามีตั๋วระบุรอบเวลาสองใบและเว้นช่วงให้พอ เผื่อเวลาแห่งละ 1.5–2 ชั่วโมงบวกเวลาเดินทางระหว่างโทโยสุกับอาซาบุไดฮิลส์ หรือแบ่งไปแห่งละครึ่งวัน</p>
-          <p className={styles.bodyText}>ไปทั้งสองแห่ง ผู้ใหญ่ตั้งแต่ ¥7,200 สถานีคามิยะโจของ Borderless อยู่บนสายฮิบิยะของ Tokyo Metro ส่วน Planets เดิน 10 นาทีจากสถานีโทโยสุ (สายยูราคุโจ) หรือ 3 นาทีจากสถานีชินโทโยสุ (สายยูริคาโมเมะ)</p>
+          <p className={styles.bodyText}>ไปทั้งสองแห่ง ผู้ใหญ่ตั้งแต่ ¥7,000 สถานีคามิยะโจของ Borderless อยู่บนสายฮิบิยะของ Tokyo Metro ส่วน Planets เดิน 10 นาทีจากสถานีโทโยสุ (สายยูราคุโจ) หรือ 3 นาทีจากสถานีชินโทโยสุ (สายยูริคาโมเมะ)</p>
         </section>
 
         <BookingEsimCard />

@@ -1251,7 +1251,10 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
             Deck tour. Skytree is the pick for sheer altitude and Mt. Fuji views (our{" "}
             <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> guide has the 350 m
             vs 450 m prices), Tokyo Tower for the retro
-            landmark, and Tocho in Shinjuku if you want a panorama for nothing.
+            landmark, and Tocho in Shinjuku if you want a panorama for nothing. teamLab also sells timed tickets
+            that can sell out; our{" "}
+            <Link href="/guides/attractions/teamlab-tokyo-tickets">teamLab Tokyo tickets</Link> guide sets
+            Planets vs Borderless side by side.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

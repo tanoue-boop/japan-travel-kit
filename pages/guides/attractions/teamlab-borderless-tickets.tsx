@@ -535,9 +535,9 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           (adult +¥200) only while slots remain.
         </p>
         <p className={styles.bodyText}>
-          Still choosing which museum to book? The{" "}
-          <Link href="/guides/attractions/teamlab-tokyo-tickets">teamLab Tokyo tickets comparison</Link>{" "}
-          answers that; this page is about booking Borderless itself.
+          Still choosing which museum to book? Our{" "}
+          <Link href="/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link>{" "}
+          comparison answers that; this page is about booking Borderless itself.
         </p>
 
         {/* How to book — the landing query as a question, answered with two numbered lists
@@ -1041,7 +1041,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             If you have time for both, do them on different days: four hours of digital art in one afternoon is
             the fastest way to stop seeing any of it, and the two venues are 30 minutes apart on opposite sides
             of the city. Still choosing between them? Our{" "}
-            <Link href="/guides/attractions/teamlab-tokyo-tickets">teamLab Tokyo tickets comparison</Link> sets out
+            <Link href="/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link> comparison sets out
             the cost of one museum or both, ticket by ticket.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>

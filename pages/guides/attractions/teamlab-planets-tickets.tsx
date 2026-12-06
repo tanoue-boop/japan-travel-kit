@@ -679,7 +679,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             Book Planets to walk barefoot through water in Toyosu; book Borderless, in Azabudai Hills, to roam
             shoes-on rooms with no fixed route. They are separate museums with separate tickets, and only
             Borderless also sells at the door. Prices, hours and who each suits are side by side in{" "}
-            <Link href="/guides/attractions/teamlab-tokyo-tickets">teamLab Tokyo tickets: Planets vs Borderless</Link>.
+            <Link href="/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link>.
           </p>
         </section>
 
@@ -786,7 +786,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           <div className={styles.relatedGrid}>
             <Link href="/guides/attractions/teamlab-tokyo-tickets" className={styles.relatedCard}>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Tokyo Tickets (2026): Planets or Borderless?</p>
+                <p className={styles.relatedTitle}>teamLab Tokyo Tickets: Planets vs Borderless — Which to Book</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -467,7 +467,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           การจอง<strong>ตั๋ว teamLab Borderless</strong> ให้เลือกวันและ<strong>เวลาเข้าชม (รอบเวลา)</strong>บน teamlab.art หรือ Klook ซึ่งเป็นช่องทางขายทางการทั้งสองแห่ง แล้วชำระเงินออนไลน์ ตั๋ว<strong>เปิดขายราววันที่ 1 ของเดือน ล่วงหน้าสองเดือน</strong>ก่อนวันเข้าชม ผู้ใหญ่<strong>เริ่มต้น ¥3,400</strong>ตามวันและรอบ อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,500 และเด็กอายุต่ำกว่า 4 ปีเข้าฟรี (เว็บไซต์ทางการ ตรวจสอบเมื่อ {CHECKED}) ตั๋ววันเดียวกันขายออนไลน์หรือหน้างาน (ผู้ใหญ่ +¥200) เฉพาะเมื่อยังเหลือรอบ
         </p>
         <p className={styles.bodyText}>
-          ถ้ายังเลือกไม่ได้ว่าจะไปแห่งไหน ลองดู{" "}<Link href="/th/guides/attractions/teamlab-tokyo-tickets">การเปรียบเทียบ teamLab Planets กับ Borderless</Link>{" "}ส่วนหน้านี้ว่าด้วยการจองตั๋ว Borderless โดยเฉพาะ
+          ถ้ายังเลือกไม่ได้ว่าจะไปแห่งไหน ลองดู{" "}<Link href="/th/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link>{" "}ส่วนหน้านี้ว่าด้วยการจองตั๋ว Borderless โดยเฉพาะ
         </p>
 
         <section className={styles.comparisonSection}>

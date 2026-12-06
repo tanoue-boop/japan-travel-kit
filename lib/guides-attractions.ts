@@ -22,7 +22,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/teamlab-tokyo-tickets",
     badge: "Comparison",
-    title: "teamLab Tokyo Tickets (2026): Planets or Borderless?",
+    title: "teamLab Tokyo Tickets: Planets vs Borderless — Which to Book",
     desc: "Tokyo has two teamLab museums with separate tickets. Prices, hours, location and who each one suits, side by side.",
     group: "tickets",
     city: "tokyo",
