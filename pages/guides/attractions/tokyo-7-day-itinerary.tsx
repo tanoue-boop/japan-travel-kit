@@ -276,6 +276,7 @@ const related = [
   { href: "/guides/attractions/kamakura-day-trip", title: "Kamakura Day Trip From Tokyo (2026): Temples and Fares" },
   { href: "/guides/attractions/mt-takao-day-trip", title: "Mt Takao Day Trip (2026): Trains, Trails & Cable Car Fares" },
   { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "Kawaguchiko Day Trip From Tokyo 2026: ¥2,200 Bus or Tour" },
+  { href: "/guides/attractions/mt-fuji-2-day-itinerary", title: "Mt Fuji 2-Day Itinerary 2026: Kawaguchiko & Lake View Ryokan" },
   { href: "/guides/attractions/yokohama-day-trip", title: "Yokohama Day Trip from Tokyo (2026): Trains & Day Passes" },
   { href: "/guides/attractions/kawagoe-day-trip", title: "Kawagoe Day Trip from Tokyo (2026): Seibu vs Tobu & Kimono" },
   { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Price, Worth It?" },
@@ -617,7 +618,10 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             Kawaguchiko if Mt. Fuji is the reason you came — but the mountain is often in cloud, so keep the day
             flexible and look at the forecast the evening before. Kamakura if you want a shorter, easier day after
             Nikko, or if you are travelling with small children. Either way, book the Kawaguchiko return bus
-            before you go; Kamakura needs no booking at all. If the group would rather ride coasters than look
+            before you go; Kamakura needs no booking at all. To give the mountain two mornings instead of one,
+            stay the night at the lake: the{" "}
+            <Link href="/guides/attractions/mt-fuji-2-day-itinerary">Mt Fuji 2-day itinerary</Link> turns Day 6
+            into a Kawaguchiko overnight and Day 7 into the Chureito Pagoda before the train home. If the group would rather ride coasters than look
             at the lake, the same bus stops at Fuji-Q Highland, where entry is free and the 1-Day Pass is ¥6,000 to ¥7,900 by
             date — see
             our <Link href="/guides/attractions/fuji-q-highland-tickets">Fuji-Q Highland tickets</Link> guide.

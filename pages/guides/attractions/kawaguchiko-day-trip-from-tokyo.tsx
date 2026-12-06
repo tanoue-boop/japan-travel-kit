@@ -52,7 +52,7 @@ import HotelStayBlock from "../../../components/HotelStayBlock";
  *       9:28/10:26/11:28/12:24; No. 36 Shimoyoshida 15:12 → Shinjuku 16:59 (16:58 weekends)
  *   jreast.co.jp/en/multi/fuji/about.html   JR East's own Fuji page (Fuji Excursion to
  *       Kawaguchiko Station)
- *   mtfujiropeway.jp   closed 7–18 Dec 2026 for annual inspection; short hours 25–26 Nov
+ *   mtfujiropeway.jp   closed 7–17 Dec 2026 for annual inspection (7–18 until re-read 6 Dec 2026); short hours 25–26 Nov
  *       (last up 15:00); snow or ice can delay opening or close it for the day
  *   eco.mtk.nao.ac.jp/koyomi (NAOJ, Kofu)   sunset 16:39 on 15 Nov, 16:33 on 1 Dec,
  *       16:34 on 15 Dec, 16:55 on 15 Jan, 17:27 on 15 Feb
@@ -184,7 +184,7 @@ const winterRows = [
   },
   {
     item: "Ropeway",
-    detail: "Closed 7–18 December 2026 for inspection; short hours 25–26 November (last ride up 15:00); snow or ice can delay the opening or close it for the day",
+    detail: "Closed 7–17 December 2026 for inspection (operator notice re-read 6 Dec 2026); short hours 25–26 November (last ride up 15:00); snow or ice can delay the opening or close it for the day",
     source: "mtfujiropeway.jp",
   },
   {
@@ -253,7 +253,7 @@ const stopRows = [
   {
     stop: "Mt. Fuji Panoramic Ropeway",
     price: "Round trip ¥1,200 adult and ¥600 child from 1 November 2026",
-    hours: "Closed 7–18 December 2026 for annual inspection",
+    hours: "Closed 7–17 December 2026 for annual inspection (re-read 6 Dec 2026)",
     getting: "Lower station is by the Kawaguchiko lakeside, a Red Line bus stop from the station",
     source: "mtfujiropeway.jp",
   },
@@ -351,7 +351,7 @@ const steps = [
   },
   {
     title: "Check the ropeway before you build an afternoon on it",
-    desc: `The Mt. Fuji Panoramic Ropeway publishes a round-trip fare of ¥1,200 for an adult and ¥600 for a child from 1 November 2026, and it closes entirely from 7 to 18 December 2026 for annual inspection. Occasional maintenance days also cut the last ascent short. Read off the operator's own notice on ${CHECKED}.`,
+    desc: `The Mt. Fuji Panoramic Ropeway publishes a round-trip fare of ¥1,200 for an adult and ¥600 for a child from 1 November 2026, and it closes entirely from 7 to 17 December 2026 for annual inspection. Occasional maintenance days also cut the last ascent short. Read off the operator's own notice on ${CHECKED}; the closure dates re-read on 6 December 2026.`,
   },
   {
     title: "Fix the return leg before you start sightseeing",
@@ -700,9 +700,11 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
             you want the Fuji Subaru Line Fifth Station, on the mountain itself, there is no train to it
             and a coach is the sensible route: our{" "}
             <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo">Mt. Fuji day tour comparison</Link>{" "}
-            covers which itineraries go where. And if one day is not enough, our{" "}
+            covers which itineraries go where. And if one day is not enough, the{" "}
+            <Link href="/guides/attractions/mt-fuji-2-day-itinerary">Mt Fuji 2-day itinerary</Link> spreads the
+            same stops over a night at the lake, and our{" "}
             <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view">Kawaguchiko ryokan guide</Link>{" "}
-            covers the night at the lake. This page is the day.
+            compares the inns. This page is the day.
           </p>
         </section>
 

@@ -202,6 +202,7 @@ const ROUTE = "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const relatedGuides = [
+  { href: "/guides/attractions/mt-fuji-2-day-itinerary", title: "Mt Fuji 2-Day Itinerary 2026: Kawaguchiko & Lake View Ryokan" },
   { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "Tokyo to Kawaguchiko Day Trip (2026): Bus, Train or Tour?" },
   { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "Mt. Fuji Day Trip From Tokyo (2026): How to Get There Yourself" },
   { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "10 Hakone Ryokan with Private Onsen (2026): Prices by Area" },
@@ -598,7 +599,10 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             a day trip gives you one try at the mountain between the bus times. For the day-out version, see our{" "}
             <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo">Tokyo to Kawaguchiko day trip guide</Link> (bus,
             train or tour) and
-            our <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo">Mt Fuji day tour guide</Link>.
+            our <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo">Mt Fuji day tour guide</Link>. For
+            what to do around the night, hour by hour — the ropeway and Oishi Park on Day 1, the Chureito Pagoda
+            and Oshino Hakkai on Day 2 — see the{" "}
+            <Link href="/guides/attractions/mt-fuji-2-day-itinerary">Mt Fuji 2-day itinerary</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kawaguchikoYamanakakoBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

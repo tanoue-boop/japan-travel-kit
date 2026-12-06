@@ -13587,3 +13587,71 @@ export const observationDecksSameDayCards: KlookSameDayCard[] = [
   { ...observationDecksSameDayPrep[1], kind: "Pass" },
   { ...observationDecksSameDayPrep[2], kind: "eSIM" },
 ];
+
+// ---------------------------------------------------------------------------
+// Mt Fuji 2-day itinerary — added 6 Dec 2026 (task-jtk-20261206-01).
+//
+// Existing constants only. 100747 (scenic photography day tour), 159339 (Tokyo – Mt. Fuji
+// highway bus) and 7719 (Mt. Fuji Pass) were re-read as live en-US listings in the
+// www.klook.com search index on 6 Dec 2026; the Fujikawaguchiko hotel page and the inns
+// are the ones kawaguchiko-ryokan-mt-fuji-view confirmed on 12 Nov 2026. Bands: tour and
+// hotel 6.5%, bus and pass 5%, eSIM 20%. No new ad id (spare 0), so ?aid=119070. No prices.
+// ---------------------------------------------------------------------------
+
+/** Under the answer: the night (6.5%), the guided version (6.5%), the bus seat (5%), data (20%). */
+export const mtFuji2DayCards: KlookSameDayCard[] = [
+  {
+    label: fujikawaguchikoHotels.title,
+    ctaLabel: "Check Fujikawaguchiko hotels →",
+    url: fujikawaguchikoHotels.url,
+    kind: "Hotel",
+    why: "The night is what makes this two days: a lakeside room gives you a sunrise and a second morning at the view, when winter skies are clearest.",
+  },
+  {
+    label: fujiPhotographyDayTour.title,
+    ctaLabel: "Check the Fuji viewpoints tour →",
+    url: fujiPhotographyDayTour.url,
+    kind: "Tour",
+    why: "Chureito Pagoda, Oishi Park and Oshino Hakkai on one coach — the Day 2 route without the bus connections.",
+  },
+  {
+    label: tokyoMtFujiHighwayBus.title,
+    ctaLabel: "Check the Fuji highway bus →",
+    url: tokyoMtFujiHighwayBus.url,
+    kind: "Bus",
+    why: "Every seat to Kawaguchiko Station is reserved. Book Day 1 out and Day 2 back together.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "The morning forecast decides whether the pagoda or the lake comes first, and the bus and train seats are on your phone.",
+  },
+];
+
+/** Lower on the page: the room, the pass for both days, and data. */
+export const mtFuji2DayTripPrep: KlookTripPrepItem[] = [
+  {
+    label: fujikawaguchikoHotels.title,
+    ctaLabel: "Check Fujikawaguchiko hotels →",
+    url: fujikawaguchikoHotels.url,
+    why: "Weekend nights during the winter fireworks go first. Check that the room type, not just the hotel, faces Mt Fuji.",
+    guide: { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", label: "Kawaguchiko ryokan with a Mt Fuji view" },
+  },
+  {
+    label: fujiDayTour.title,
+    ctaLabel: "Check the Fifth Station tour →",
+    url: fujiDayTour.url,
+    why: "The coach day that goes up the Subaru Line, when the road is open. In winter it can stop short of the Fifth Station for snow or ice.",
+  },
+  {
+    label: mtFujiPass.title,
+    ctaLabel: "Check the Mt. Fuji Pass →",
+    url: mtFujiPass.url,
+    why: "Buses, the Fujikyu train, the ropeway and the lake cruise for two days, sold to foreign passport holders.",
+    guide: { href: "/guides/transport/mt-fuji-pass", label: "Mt. Fuji Pass guide" },
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "The ropeway can stop for wind with no warning, and the Red Line and Fuji Excursion times are easiest to check on the spot.",
+  },
+];

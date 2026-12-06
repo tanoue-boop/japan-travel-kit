@@ -881,7 +881,12 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" style={{ color: "var(--text)", fontWeight: 600 }}>
               Mt. Fuji day tour comparison
             </Link>{" "}
-            is the route for anyone in the group heading for the Fifth Station instead.
+            is the route for anyone in the group heading for the Fifth Station instead. To pair the park with a
+            night at the lake, the{" "}
+            <Link href="/guides/attractions/mt-fuji-2-day-itinerary" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Mt Fuji 2-day itinerary
+            </Link>{" "}
+            offers Fuji-Q Highland as the Day 2 afternoon.
           </p>
         </section>
 

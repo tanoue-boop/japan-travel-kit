@@ -840,6 +840,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "tokyo",
   },
   {
+    href: "/guides/attractions/mt-fuji-2-day-itinerary",
+    badge: "Itinerary",
+    title: "Mt Fuji 2-Day Itinerary 2026: Kawaguchiko & Lake View Ryokan",
+    desc: "One night at Lake Kawaguchi from Shinjuku: the ¥2,200 bus or ¥4,200 Fuji Excursion, Day 1 the ropeway and Oishi Park, Day 2 the Chureito Pagoda and Oshino Hakkai, the clearest months from JMA data and what winter closes.",
+    group: "cities",
+    // Same call as hakone-2-day-itinerary: an overnight that starts and ends at Shinjuku.
+    city: "tokyo",
+  },
+  {
     href: "/guides/attractions/tokyo-4-day-itinerary",
     badge: "Itinerary",
     title: "Tokyo 4 Day Itinerary (2026): Day by Day, Day Trip & Costs",
