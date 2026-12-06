@@ -161,8 +161,8 @@ const comparisonRows = [
   {
     label: "Where to buy",
     eco: "Osaka Metro stations",
-    oneDay: "SURUTTO QRtto online, or the Kansai Tourist Information Center; a smartphone is required",
-    twoDay: "SURUTTO QRtto online, or the Kansai Tourist Information Center; a smartphone is required",
+    oneDay: "SURUTTO QRtto online only (official FAQ, 6 Dec 2026); a smartphone is required",
+    twoDay: "SURUTTO QRtto online only (official FAQ, 6 Dec 2026); a smartphone is required",
   },
 ];
 
@@ -218,7 +218,7 @@ const chooserRows: { label: string; cells: string[] }[] = [
     label: "Where to buy",
     cells: [
       "Ticket machines at any Osaka Metro station; the QR version in the e METRO app",
-      "SURUTTO QRtto online (smartphone needed), or the counter at the Kansai Tourist Information Center",
+      "SURUTTO QRtto online only (smartphone needed); not sold at ticket offices",
       "e METRO app or SURUTTO QRtto, then start it within 30 days",
       "Station ticket machines, or ICOCA on Apple Pay",
     ],
@@ -797,11 +797,12 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             {yen(AMAZING_2_DAY - ECO_WEEKDAY * 2)} more than two weekday cards. If the admissions you would pay anyway come
             to more than that, take the Amazing Pass; if not, take the Enjoy Eco Card. Check the conditions first: on
             Osaka Amazing Pass&apos;s own list, Umeda Sky Building entry applies only until 15:00, with 10% off after that.
-            Our{" "}
+            This page covers ride-only days; for sightseeing days, the{" "}
             <Link href="/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
-              Osaka Amazing Pass
+              Osaka Amazing Pass free attractions and worth-it sums
             </Link>{" "}
-            guide goes through what is included.
+            give the main free entries with their regular fees and price a Kita day (¥8,020) and a Minami day (¥6,620)
+            against the ¥3,500 pass.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "0.5rem" }}>
             <KlookLink href={osakaAmazingPass.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">

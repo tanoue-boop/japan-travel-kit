@@ -901,8 +901,9 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
             price, checked 9 November 2026), the cruise (¥2,000) plus Osaka Castle&apos;s main tower
             (¥1,200) is ¥3,200 of admissions — just under the pass — and the Umeda deck before 15:00
             takes it to ¥5,200. Our{" "}
-            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> price and break-even
-            table has the full inclusion list, the two-day price and the exclusions, and our{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass free attractions</Link> and
+            break-even table has the inclusion list with regular fees, a Minami day built around this cruise (¥6,620 of
+            admissions and subway rides for the ¥3,500 pass), the two-day price and the exclusions, and our{" "}
             <Link href="/guides/attractions/things-to-do-osaka">things to do in Osaka guide</Link>{" "}
             lays out which parts of a city day the pass pays for and which it does not.
             Conditions read on {CHECKED}.

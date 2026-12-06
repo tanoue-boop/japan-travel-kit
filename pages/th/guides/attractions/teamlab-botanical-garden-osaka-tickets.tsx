@@ -559,7 +559,7 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
             { href: "/guides/attractions/things-to-do-osaka", title: "เที่ยวโอซาก้า (2026): ที่ไหนพาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (2026): รายวันและสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
-            { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา คุ้มไหม" },
+            { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "ที่พักโอซาก้า 2026: เทียบนัมบะ อูเมดะ และย่าน USJ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },

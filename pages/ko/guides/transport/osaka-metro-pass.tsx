@@ -882,7 +882,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
             { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 공중정원 전망대 2026: ¥2,000" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
-            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 1일·2일 코스, 살 만할까" },
+            { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 일차별 코스와 예약할 것(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카·교토 3일 일정(2026): 일차별 코스와 예약(영어)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 위치 2026: 난바, 우메다, 신오사카 비교(영어)" },

@@ -846,7 +846,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
             { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
             { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園展望台 2026：門票 ¥2,000、營業時間" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通指南（2026）：地鐵、電車與 IC 卡（英文）" },
-            { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、1 日／2 日行程與是否划算" },
+            { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、免費景點與是否划算" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：每日路線與預訂（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都三天行程（2026）：每日路線與預訂（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住哪裡 2026：難波、梅田、新大阪比較（英文）" },

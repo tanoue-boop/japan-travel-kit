@@ -199,7 +199,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/attractions/osaka-2-day-itinerary", title: "Osaka 2 Day Itinerary" },
   { href: "/guides/attractions/osaka-3-day-itinerary", title: "Osaka 3 Day Itinerary" },
-  { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: Price, Itinerary & Is It Worth It?" },
+  { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: Price, Free Attractions & Is It Worth It?" },
   { href: "/guides/transport/osaka-metro-pass", title: "Osaka Metro Pass: Enjoy Eco Card vs Amazing Pass" },
   { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs Rapi:t from Kansai Airport" },
   { href: "/guides/attractions/things-to-do-osaka", title: "Things to Do in Osaka" },
@@ -477,8 +477,9 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
             {ext(PASS_LIST_URL, "service_free.html")}; official route on {ext(PASS_ROUTE_URL, "modelcourse.html")}; Enjoy
             Eco Card {ECO} weekdays and {ECO_WEEKEND} weekends and holidays (child ¥310) on{" "}
             {ext(ECO_URL, "subway.osakametro.co.jp")}. &ldquo;Without the pass&rdquo; uses the weekday card; at weekends
-            each figure is ¥200 lower. The same table is in our{" "}
-            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> guide.
+            each figure is ¥200 lower. The same table, the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass free attractions</Link> list with
+            regular fees, and a Kita day (¥8,020) and a Minami day (¥6,620) priced side by side are in our pass guide.
           </p>
           <h3 className={styles.sectionTitle} style={h3}>Enjoy Eco Card or pay per ride?</h3>
           <p className={styles.bodyText}>

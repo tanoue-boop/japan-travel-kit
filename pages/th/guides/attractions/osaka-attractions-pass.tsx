@@ -47,18 +47,22 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Dotonbori and Kaiyukan pages.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 29 Nov 2026, so this page
 // publishes on the ?aid=119070 fallback.
+// Re-mirrored 6 Dec 2026 (task-jtk-20261206-R04) from the English page: official list re-read
+// 6 Dec 2026 (Santa Maria Day Cruise now ¥2,000, 2-day route ¥13,840), the free-attractions table
+// with "time there" moved up, Kita / Minami one-day models (¥8,020 / ¥6,620), and online-only
+// purchase per the official FAQ (no ticket-office sale).
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/osaka-attractions-pass";
-const TITLE = "Osaka Amazing Pass 2026: ราคา คุ้มไหม";
-const H1 = "Osaka Amazing Pass 2026: ราคา แผนเที่ยว 1 วันและ 2 วัน และคุ้มไหม?";
+const TITLE = "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม";
+const H1 = "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี และคุ้มไหม?";
 const DESC =
-  "Osaka Amazing Pass 2026 ราคา 1 วัน ¥3,500 2 วัน ¥5,000 คุ้มเมื่อค่าเข้าชมเกิน ¥2,680";
+  "Osaka Amazing Pass 2026 ราคา 1 วัน ¥3,500 ฟรี 41 แห่ง วัน Kita คุ้ม ¥8,020";
 
 // The 1-day price is owned by lib/attraction-prices.ts, shared with the English page.
 const PASS_1_DAY = priceLabel(PRICES.osakaAmazingPass.adult, LOCALE);
 const PASS_2_DAY = "¥5,000";
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-06";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const METRO_CHECKED = dateLabel("2026-11-19", LOCALE);
 const FARE_CHECKED = dateLabel("2026-11-04", LOCALE);
@@ -81,29 +85,45 @@ const priceRows = [
   { version: "พาสสำหรับสนามบินคันไซ (KIX) แบบ 28 ชั่วโมง", price: "¥5,300", valid: "28 ชั่วโมงนับจากการใช้งานครั้งแรก", note: "จำหน่ายตั้งแต่ 1 ตุลาคม 2026 รวมรถไฟ Nankai เพิ่มอีก 1 เที่ยว เฉพาะจากสนามบินคันไซไปนัมบะ" },
 ];
 
-/** Regular adult fees as printed on the pass's own attraction list, re-read 28 Nov 2026. */
+/**
+ * Regular adult fees as printed on the pass's own attraction list, re-read 6 Dec 2026. "Time there"
+ * is the time the stop gets on the official suggested routes (modelcourse.html); "—" = not on them.
+ */
 const facilityRows = [
-  { attraction: "สรุป: สถานที่ท่องเที่ยวที่รวมในพาสปี 2026 มี 41 แห่ง", fee: "แห่งละ ¥250–¥3,300", pass: "✓ เข้าฟรีแห่งละ 1 ครั้ง", note: "แต่ละแห่ง 1 ครั้งต่อวัน (พาส 2 วันคือ 1 ครั้งตลอด 2 วัน) ไม่มี USJ และไคยูคังในรายชื่อ" },
-  { attraction: "Osaka Castle Museum (หอคอยหลัก)", fee: "¥1,200", pass: "✓ ฟรี", note: "รวมพิพิธภัณฑ์กำแพงหินโทโยโทมิ" },
-  { attraction: "ล่องเรือโกซาบุเนะ (Osaka-jo Gozabune) ในคูเมืองปราสาทโอซาก้า", fee: "¥1,800", pass: "✓ ฟรี", note: "10:00–16:30 น. แลกตั๋วที่เคาน์เตอร์" },
-  { attraction: "สวนนิชิโนมารุ ปราสาทโอซาก้า", fee: "¥300", pass: "✓ ฟรี", note: "9:00–16:30 น. พ.ย.–ก.พ. และ 9:00–17:00 น. มี.ค.–ต.ค. ปิดวันจันทร์" },
-  { attraction: "จุดชมวิว Kuchu Teien ตึก Umeda Sky Building", fee: "¥2,000", pass: "✓ เข้าชมฟรีก่อน 15:00 น.", note: "ตั้งแต่ 15:00 น. ผู้ถือพาสจะได้รับส่วนลด 10% แทน" },
-  { attraction: "ชิงช้าสวรรค์ HEP FIVE", fee: "¥1,000", pass: "✓ ฟรี", note: "HEP FIVE ระบุเวลาให้บริการ 11:00–23:00 น. ขึ้นชิงช้าสวรรค์ได้รอบสุดท้ายเวลา 22:45 น." },
-  { attraction: "Tombori River Cruise (โดทงโบริ)", fee: "¥2,000", pass: "✓ ฟรี", note: "เรือออกทุก 30 นาที ตั้งแต่ 11:00–21:00 น. ต้องใช้พาสแลกรับตั๋วสำหรับรอบที่กำหนด" },
-  { attraction: "จุดชมวิวหอคอยสึเท็นคาคุ", fee: "¥1,500", pass: "✓ ฟรี", note: "9:00–21:45 น. ต้องจองรอบเวลา" },
-  { attraction: "วัดชิเทนโนจิ", fee: "¥800", pass: "✓ ฟรี", note: "ค่าเข้าชมบริเวณวัด ¥500 + ค่าเข้าชมสวน ¥300" },
-  { attraction: "สวนสัตว์เท็นโนจิ โอซาก้า", fee: "¥800", pass: "✓ ฟรี", note: "ปิดวันจันทร์" },
-  { attraction: "ชิงช้าสวรรค์ยักษ์เท็มโปซัน", fee: "¥1,000", pass: "✓ ฟรี", note: "อยู่ข้างไคยูคัง ซึ่งไม่อยู่ในรายชื่อของพาส" },
-  { attraction: "เรือซานตามาเรีย รอบกลางวัน", fee: "¥1,800", pass: "✓ ฟรี", note: "เรือออกทุกชั่วโมง ตั้งแต่ 11:00–16:00 น. งดเดินเรือ 12 มกราคม – 5 กุมภาพันธ์" },
-  { attraction: "เรือข้ามฟาก Captain Line (ฝั่งไคยูคัง ↔ ฝั่ง USJ)", fee: "ไป–กลับ ¥1,700", pass: "✓ ฟรี", note: "9:30–20:00 น. แลกตั๋วก่อนขึ้นเรือ" },
-  { attraction: "จุดชมวิว Sakishima Cosmo Tower", fee: "¥1,200", pass: "✓ ฟรี", note: "11:00–22:00 น. ปิดวันจันทร์" },
-  { attraction: "เรือ Aqua-Liner (Osaka Suijyo Bus)", fee: "¥2,000", pass: "✓ ฟรี", note: "ออกทุกชั่วโมง ประมาณ 10:00–16:30 น. ไม่ให้บริการ 25 มีนาคม – 10 เมษายน" },
-  { attraction: "WONDER CRUISE (โดทงโบริ)", fee: "¥2,000", pass: "✓ ฟรี", note: "16:10–21:30 น. ให้สิทธิ์ผู้ที่จองออนไลน์ก่อน" },
-  { attraction: "KAIYODO FIGURE MUSEUM MIRAIZA OSAKA-JO", fee: "¥1,000", pass: "✓ ฟรี", note: "9:30–17:30 น. อยู่ในสวนปราสาทโอซาก้า" },
-  { attraction: "พิพิธภัณฑ์ประวัติศาสตร์โอซาก้า", fee: "¥600", pass: "✓ ฟรี", note: "เฉพาะนิทรรศการถาวร ปิดวันอังคาร" },
-  { attraction: "พิพิธภัณฑ์ธรรมชาติวิทยาโอซาก้า + สวนพฤกษศาสตร์นางาอิ", fee: "¥300", pass: "✓ ฟรี", note: "ใช้บัตรเข้าชมใบเดียวได้ทั้งสองแห่ง 9:30–16:30 น. พ.ย.–ก.พ. ปิดวันจันทร์" },
-  { attraction: "Universal Studios Japan", fee: "—", pass: "✗ ไม่รวม", note: "ต้องซื้อบัตร Studio Pass แยกต่างหาก" },
-  { attraction: "พิพิธภัณฑ์สัตว์น้ำไคยูคัง โอซาก้า", fee: "—", pass: "✗ ไม่รวม", note: "ต้องซื้อบัตรเข้าชมแยก ราคาขึ้นอยู่กับวันที่เข้าชม" },
+  { attraction: "สรุป: สถานที่ท่องเที่ยวที่รวมในพาสปี 2026 มี 41 แห่ง", fee: "แห่งละ ¥250–¥3,300", stay: "20 นาที–1 ชม. 30 นาที", pass: "✓ เข้าฟรีแห่งละ 1 ครั้ง", note: "แต่ละแห่ง 1 ครั้งต่อวัน (พาส 2 วันคือ 1 ครั้งตลอด 2 วัน) ไม่มี USJ และไคยูคังในรายชื่อ" },
+  { attraction: "จุดชมวิว Kuchu Teien ตึก Umeda Sky Building", fee: "¥2,000", stay: "1 ชม.", pass: "✓ เข้าชมฟรีก่อน 15:00 น.", note: "ย่าน Kita ตั้งแต่ 15:00 น. ผู้ถือพาสจะได้รับส่วนลด 10% แทน" },
+  { attraction: "Tombori River Cruise (โดทงโบริ)", fee: "¥2,000", stay: "30 นาที", pass: "✓ ฟรี", note: "ย่าน Minami เรือออกทุก 30 นาที 11:00–21:00 น. ต้องแลกตั๋วตามรอบเวลา" },
+  { attraction: "เรือ Aqua-Liner (Osaka Suijyo Bus)", fee: "¥2,000", stay: "55 นาที", pass: "✓ ฟรี", note: "โยโดยาบาชิ → ท่าเรือปราสาทโอซาก้า ออกทุกชั่วโมง ไม่ให้บริการ 25 มีนาคม – 10 เมษายน" },
+  { attraction: "WONDER CRUISE (โดทงโบริ)", fee: "¥2,000", stay: "30 นาที", pass: "✓ ฟรี", note: "ย่าน Minami 16:10–21:30 น. ให้สิทธิ์ผู้ที่จองออนไลน์ก่อน" },
+  { attraction: "เรือซานตามาเรีย รอบกลางวัน", fee: "¥2,000", stay: "50 นาที", pass: "✓ ฟรี", note: "ย่านอ่าว เรือออกทุกชั่วโมง 11:00–16:00 น. งดเดินเรือ 12 มกราคม – 5 กุมภาพันธ์" },
+  { attraction: "ล่องเรือโกซาบุเนะ (Osaka-jo Gozabune) ในคูเมืองปราสาทโอซาก้า", fee: "¥1,800", stay: "—", pass: "✓ ฟรี", note: "10:00–16:30 น. แลกตั๋วที่เคาน์เตอร์" },
+  { attraction: "เรือข้ามฟาก Captain Line (ฝั่งไคยูคัง ↔ ฝั่ง USJ)", fee: "ไป–กลับ ¥1,700", stay: "—", pass: "✓ ฟรี", note: "9:30–20:00 น. แลกตั๋วก่อนขึ้นเรือ" },
+  { attraction: "จุดชมวิวหอคอยสึเท็นคาคุ", fee: "¥1,500", stay: "1 ชม. 20 นาที", pass: "✓ ฟรี", note: "ย่าน Minami (ชินเซไก) 9:00–21:45 น. ต้องจองรอบเวลา" },
+  { attraction: "Osaka Castle Museum (หอคอยหลัก)", fee: "¥1,200", stay: "1 ชม. 15 นาที–1 ชม. 20 นาที", pass: "✓ ฟรี", note: "รวมพิพิธภัณฑ์กำแพงหินโทโยโทมิ เข้าได้ถึง 17:30 น." },
+  { attraction: "จุดชมวิว Sakishima Cosmo Tower", fee: "¥1,200", stay: "1 ชม. 30 นาที", pass: "✓ ฟรี", note: "ย่านอ่าว 11:00–22:00 น. ปิดวันจันทร์" },
+  { attraction: "ชิงช้าสวรรค์ HEP FIVE", fee: "¥1,000", stay: "—", pass: "✓ ฟรี", note: "ย่าน Kita 11:00–23:00 น. ขึ้นรอบสุดท้าย 22:45 น." },
+  { attraction: "ชิงช้าสวรรค์ยักษ์เท็มโปซัน", fee: "¥1,000", stay: "20 นาที", pass: "✓ ฟรี", note: "ย่านอ่าว อยู่ข้างไคยูคัง ซึ่งไม่อยู่ในรายชื่อของพาส" },
+  { attraction: "KAIYODO FIGURE MUSEUM MIRAIZA OSAKA-JO", fee: "¥1,000", stay: "50 นาที", pass: "✓ ฟรี", note: "9:30–17:30 น. อยู่ในสวนปราสาทโอซาก้า" },
+  { attraction: "วัดชิเทนโนจิ", fee: "¥800", stay: "—", pass: "✓ ฟรี", note: "ย่าน Minami (เท็นโนจิ) บริเวณวัด ¥500 + สวน ¥300 เปิด 8:30–16:00 น. ต.ค.–มี.ค." },
+  { attraction: "สวนสัตว์เท็นโนจิ โอซาก้า", fee: "¥800", stay: "—", pass: "✓ ฟรี", note: "ย่าน Minami (เท็นโนจิ) 9:30–17:00 น. ปิดวันจันทร์" },
+  { attraction: "พิพิธภัณฑ์ Kamigata Ukiyoe", fee: "¥700", stay: "1 ชม.", pass: "✓ ฟรี", note: "ย่าน Minami (นัมบะ) 11:00–18:00 น. ปิดวันจันทร์" },
+  { attraction: "พิพิธภัณฑ์ประวัติศาสตร์โอซาก้า", fee: "¥600", stay: "1 ชม. 25 นาที", pass: "✓ ฟรี", note: "เฉพาะนิทรรศการถาวร ปิดวันอังคาร" },
+  { attraction: "สวนนิชิโนมารุ ปราสาทโอซาก้า", fee: "¥300", stay: "—", pass: "✓ ฟรี", note: "9:00–16:30 น. พ.ย.–ก.พ. และ 9:00–17:00 น. มี.ค.–ต.ค. ปิดวันจันทร์" },
+  { attraction: "พิพิธภัณฑ์ธรรมชาติวิทยาโอซาก้า + สวนพฤกษศาสตร์นางาอิ", fee: "¥300", stay: "1 ชม.", pass: "✓ ฟรี", note: "ใช้บัตรเข้าชมใบเดียวได้ทั้งสองแห่ง 9:30–16:30 น. พ.ย.–ก.พ. ปิดวันจันทร์" },
+  { attraction: "Universal Studios Japan", fee: "—", stay: "—", pass: "✗ ไม่รวม", note: "ต้องซื้อบัตร Studio Pass แยกต่างหาก" },
+  { attraction: "พิพิธภัณฑ์สัตว์น้ำไคยูคัง โอซาก้า", fee: "—", stay: "—", pass: "✗ ไม่รวม", note: "ต้องซื้อบัตรเข้าชมแยก ราคาขึ้นอยู่กับวันที่เข้าชม" },
+];
+
+/**
+ * Two one-day models, Kita (Umeda and Osaka Castle) and Minami (Tennoji, Shinsekai and Namba):
+ * regular adult fees from service_free.html plus a weekday Enjoy Eco Card (¥820), against the
+ * ¥3,500 pass. Time at each stop as on the official suggested routes.
+ */
+const modelRows = [
+  { route: "สรุป", stops: "คุ้มทั้งสองแบบ วัน Kita คุ้มกว่าวัน Minami ¥1,400", stay: "—", admissions: "¥7,200 กับ ¥5,800", total: "¥8,020 กับ ¥6,620", vs: "พาสคุ้มกว่า ¥4,520 / ¥3,120" },
+  { route: "Kita: อุเมดะและปราสาทโอซาก้า", stops: "Umeda Sky Building ก่อน 15:00 น. ¥2,000 → Aqua-Liner จากโยโดยาบาชิ ¥2,000 → Osaka Castle Museum ¥1,200 → Kaiyodo Figure Museum ¥1,000 → ชิงช้าสวรรค์ HEP FIVE ช่วงค่ำ ¥1,000", stay: "1 ชม. + 55 นาที + 1 ชม. 20 นาที + 50 นาที + ชิงช้าสวรรค์", admissions: "¥7,200", total: "¥8,020", vs: "พาสคุ้มกว่า ¥4,520" },
+  { route: "Minami: เท็นโนจิ ชินเซไก และนัมบะ", stops: "วัดชิเทนโนจิ ¥800 → สวนสัตว์เท็นโนจิ ¥800 → สึเท็นคาคุ ¥1,500 → พิพิธภัณฑ์ Kamigata Ukiyoe ¥700 → Tombori River Cruise ¥2,000", stay: "วัด + สวนสัตว์ + 1 ชม. 20 นาที + 1 ชม. + 30 นาที", admissions: "¥5,800", total: "¥6,620", vs: "พาสคุ้มกว่า ¥3,120" },
+  { route: "ส่วนต่าง", stops: "Kita ลบ Minami", stay: "—", admissions: "¥1,400", total: "¥1,400", vs: "วัน Kita ประหยัดได้มากกว่า ¥1,400" },
 ];
 
 /** What a day costs without the pass: admissions plus a weekday Enjoy Eco Card (¥820). */
@@ -144,13 +164,13 @@ const planRows = [
  * the HEP FIVE wheel added in the evening. None of these repeats a day-1 stop.
  */
 const planDay2Rows = [
-  { time: "รวม 2 วัน", stop: "วันที่ 1 ¥7,520 + วันที่ 2 ¥6,120", stay: "2 วันติดกัน", fee: "ค่าเข้า ¥12,000 + 2 × ¥820", total: "¥13,640", note: "เทียบกับพาส 2 วัน ¥5,000: ประหยัด ¥8,640" },
+  { time: "รวม 2 วัน", stop: "วันที่ 1 ¥7,520 + วันที่ 2 ¥6,320", stay: "2 วันติดกัน", fee: "ค่าเข้า ¥12,200 + 2 × ¥820", total: "¥13,840", note: "เทียบกับพาส 2 วัน ¥5,000: ประหยัด ¥8,840" },
   { time: "9:50–10:50", stop: "สวนพฤกษศาสตร์นางาอิ และพิพิธภัณฑ์ธรรมชาติวิทยาโอซาก้า", stay: "1 ชม.", fee: "¥300", total: "¥300", note: "จากอุเมดะไปสถานีนางาอิ (M26) ใช้บัตรเข้าชมใบเดียวได้ทั้งสองแห่ง ปิดวันจันทร์" },
-  { time: "13:00–13:50", stop: "เรือซานตามาเรีย รอบกลางวัน", stay: "50 นาที", fee: "¥1,800", total: "¥2,100", note: "กินข้าวกลางวันที่เท็มโปซันก่อน สถานีโอซากะโค (C11) แสดง QR Code ที่จุดขึ้นเรือ" },
-  { time: "14:10–14:30", stop: "ชิงช้าสวรรค์ยักษ์เท็มโปซัน", stay: "20 นาที", fee: "¥1,000", total: "¥3,100", note: "อยู่ข้างไคยูคัง ซึ่งไม่อยู่ในรายชื่อของพาส" },
-  { time: "15:20–16:50", stop: "จุดชมวิว Sakishima Cosmo Tower", stay: "1 ชม. 30 นาที", fee: "¥1,200", total: "¥4,300", note: "โอซากะโค → คอสโมสแควร์ (C10) ปิดวันจันทร์" },
-  { time: "ช่วงค่ำ", stop: "ชิงช้าสวรรค์ HEP FIVE อุเมดะ", stay: "—", fee: "¥1,000", total: "¥5,300", note: "เพิ่มเติมจากเส้นทางแนะนำบนเว็บไซต์อย่างเป็นทางการ ขึ้นชิงช้าสวรรค์ได้รอบสุดท้ายเวลา 22:45 น." },
-  { time: "รวมวันที่ 2", stop: "เข้าฟรี 5 แห่ง + รถไฟใต้ดิน", stay: "9:50–ช่วงค่ำ", fee: "¥5,300 + Enjoy Eco Card ¥820", total: "¥6,120", note: "ไม่ควรเป็นวันจันทร์ เพราะนางาอิและ Cosmo Tower ปิด" },
+  { time: "13:00–13:50", stop: "เรือซานตามาเรีย รอบกลางวัน", stay: "50 นาที", fee: "¥2,000", total: "¥2,300", note: "กินข้าวกลางวันที่เท็มโปซันก่อน สถานีโอซากะโค (C11) แสดง QR Code ที่จุดขึ้นเรือ" },
+  { time: "14:10–14:30", stop: "ชิงช้าสวรรค์ยักษ์เท็มโปซัน", stay: "20 นาที", fee: "¥1,000", total: "¥3,300", note: "อยู่ข้างไคยูคัง ซึ่งไม่อยู่ในรายชื่อของพาส" },
+  { time: "15:20–16:50", stop: "จุดชมวิว Sakishima Cosmo Tower", stay: "1 ชม. 30 นาที", fee: "¥1,200", total: "¥4,500", note: "โอซากะโค → คอสโมสแควร์ (C10) ปิดวันจันทร์" },
+  { time: "ช่วงค่ำ", stop: "ชิงช้าสวรรค์ HEP FIVE อุเมดะ", stay: "—", fee: "¥1,000", total: "¥5,500", note: "เพิ่มเติมจากเส้นทางแนะนำบนเว็บไซต์อย่างเป็นทางการ ขึ้นชิงช้าสวรรค์ได้รอบสุดท้ายเวลา 22:45 น." },
+  { time: "รวมวันที่ 2", stop: "เข้าฟรี 5 แห่ง + รถไฟใต้ดิน", stay: "9:50–ช่วงค่ำ", fee: "¥5,500 + Enjoy Eco Card ¥820", total: "¥6,320", note: "ไม่ควรเป็นวันจันทร์ เพราะนางาอิและ Cosmo Tower ปิด" },
 ];
 
 const compareRows = [
@@ -199,7 +219,7 @@ const whoFor = [
 const steps = [
   {
     title: "ซื้อออนไลน์ด้วยบัตรเครดิต",
-    desc: "พาสทางการขายออนไลน์ผ่าน SURUTTO QRtto และจุดจำหน่ายแบบซื้อโดยตรงมีเพียงแห่งเดียว คือ Kansai Tourist Information Center ชำระเงินได้ด้วยบัตรเครดิตเท่านั้น ใช้บัตรเดบิตไม่ได้ และซื้อพาสได้สูงสุด 4 ใบต่อการซื้อหนึ่งครั้ง พาสที่ยังไม่ได้ใช้และยังไม่หมดอายุขอคืนเงินได้โดยไม่มีค่าธรรมเนียม แต่เมื่อใช้แล้วขอคืนไม่ได้ Klook ก็ขายพาสนี้เช่นกัน",
+    desc: "พาสทางการขายออนไลน์ผ่าน SURUTTO QRtto และหน้าคำถามที่พบบ่อยทางการระบุว่าซื้อที่ช่องขายตั๋วไม่ได้ ชำระเงินได้ด้วยบัตรเครดิตเท่านั้น ใช้บัตรเดบิตไม่ได้ และซื้อพาสได้สูงสุด 4 ใบต่อการซื้อหนึ่งครั้ง พาสที่ยังไม่ได้ใช้และยังไม่หมดอายุขอคืนเงินได้โดยไม่มีค่าธรรมเนียม แต่เมื่อใช้แล้วขอคืนไม่ได้ Klook ก็ขายพาสนี้เช่นกัน",
   },
   {
     title: "แสดงพาสผ่านสมาร์ตโฟน ห้ามใช้ภาพหน้าจอ",
@@ -218,23 +238,23 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "Osaka Amazing Pass คุ้มไหมในปี 2026?",
-    a: `คุ้ม ในวันที่มีค่าเข้าสถานที่รวมเกิน ¥2,680 พาสปี 2026 ราคา ${PASS_1_DAY} สำหรับ 1 วัน และ ${PASS_2_DAY} สำหรับ 2 วัน เท่ากับปี 2025 เส้นทางเที่ยว 1 วันที่แนะนำบนเว็บไซต์อย่างเป็นทางการ (Umeda Sky Building ปราสาทโอซาก้า สึเท็นคาคุ และ Tombori River Cruise) มีค่าเข้าชมรวมตามราคาปกติ ¥6,700 หรือ ¥7,520 เมื่อรวมค่า Enjoy Eco Card ¥820 การใช้พาสจึงช่วยประหยัดได้ ¥4,020 แต่หากเข้าชมเพียงปราสาทโอซาก้า (¥1,200) การซื้อพาสจะไม่คุ้มค่า ตรวจสอบที่ osaka-amazing-pass.com เมื่อ ${CHECKED}`,
+    a: `คุ้ม ในวันที่เข้าสถานที่ใหญ่ที่ต้องเสียค่าเข้าตั้งแต่ 2 แห่งขึ้นไป พาสปี 2026 ราคา ${PASS_1_DAY} สำหรับ 1 วัน และ ${PASS_2_DAY} สำหรับ 2 วัน เท่ากับพาสปี 2025 ซึ่งเป็นปีที่พาส 1 วันขึ้นราคาจาก ¥3,300 เมื่อใช้บัตรรถไฟใต้ดินวันธรรมดา ¥820 ค่าเข้าชมที่เกิน ¥2,680 ก็คุ้มแล้ว ปราสาทโอซาก้า (¥1,200) กับสึเท็นคาคุ (¥1,500) ก็เกินแล้ว วัน Kita (Umeda Sky, Aqua-Liner, ปราสาทโอซาก้า, Kaiyodo, HEP FIVE) มีมูลค่า ¥8,020 และวัน Minami (วัดชิเทนโนจิ, สวนสัตว์เท็นโนจิ, สึเท็นคาคุ, Kamigata Ukiyoe, Tombori River Cruise) ¥6,620 ตรวจสอบที่ osaka-amazing-pass.com เมื่อ ${CHECKED}`,
   },
   {
-    q: "Osaka Amazing Pass 2026 รวมอะไรบ้าง?",
-    a: `นั่ง Osaka Metro รถบัสในเมือง (ยกเว้นบางสาย) New Tram และรถไฟ Hankyu, Hanshin, Keihan, Kintetsu, Nankai ส่วนใหญ่ภายในเมืองโอซาก้าได้ไม่จำกัดเที่ยว และเข้าฟรีแห่งละ 1 ครั้งที่สถานที่ 41 แห่งในรายชื่อทางการ (${CHECKED}) เช่น Osaka Castle Museum (¥1,200) จุดชมวิว Umeda Sky ก่อน 15:00 น. (¥2,000) สึเท็นคาคุ (¥1,500) Tombori River Cruise (¥2,000) เรือซานตามาเรีย (¥1,800) และชิงช้าสวรรค์ HEP FIVE (¥1,000) ไม่รวม JR, USJ, ไคยูคัง รถด่วนพิเศษแบบระบุที่นั่ง และนิทรรศการพิเศษ`,
+    q: "Osaka Amazing Pass เข้าสถานที่ไหนได้ฟรีบ้าง?",
+    a: `สถานที่ 41 แห่งในรายชื่อทางการปี 2026 (${CHECKED}) เข้าฟรีแห่งละ 1 ครั้ง และนั่ง Osaka Metro รถบัสในเมือง New Tram และรถไฟเอกชนภายในเมืองโอซาก้าได้ไม่จำกัดเที่ยว ที่มีค่าเข้าปกติสูงที่สุดคือ จุดชมวิว Umeda Sky ก่อน 15:00 น. Tombori River Cruise, Aqua-Liner, WONDER CRUISE และเรือซานตามาเรียรอบกลางวัน (แห่งละ ¥2,000) เรือ Gozabune (¥1,800) Captain Line (¥1,700) และสึเท็นคาคุ (¥1,500) ไม่รวม Universal Studios Japan พิพิธภัณฑ์สัตว์น้ำไคยูคัง และ JR`,
   },
   {
     q: "Osaka Amazing Pass กับพาส 1 วันของ Osaka Metro แบบไหนถูกกว่า?",
     a: `หากเน้นเดินทางโดยไม่เข้าชมสถานที่ที่ต้องเสียค่าเข้า พาส 1 วันของ Osaka Metro (Enjoy Eco Card วันธรรมดา ¥820 วันเสาร์อาทิตย์ ¥620) ถูกกว่า ส่วน Amazing Pass ราคา ${PASS_1_DAY} ถูกกว่าเมื่อค่าเข้าสถานที่ของวันนั้นเกิน ¥2,680 ในวันธรรมดา หรือ ¥2,880 ในวันเสาร์อาทิตย์ Amazing Pass ยังใช้กับรถไฟเอกชนภายในเมืองได้ ซึ่ง Enjoy Eco Card ใช้ไม่ได้`,
   },
   {
-    q: "ควรซื้อ Osaka Amazing Pass 1 วัน หรือ 2 วัน?",
-    a: `พาส 1 วัน (${PASS_1_DAY}) สำหรับวันเที่ยวเต็ม 1 วัน ส่วนพาส 2 วัน (${PASS_2_DAY} ใช้ 2 วันติดกัน) เหมาะเฉพาะเมื่อมีแผนเข้าชมสถานที่ที่ต้องเสียค่าเข้าทั้งสองวัน พาส 2 วันคุ้มกว่าพาส 1 วันบวก Enjoy Eco Card ¥820 ในวันที่สอง เมื่อวันนั้นมีค่าเข้าชมรวมเกิน ¥680 เส้นทางเที่ยว 2 วันที่เข้าชมได้ฟรี 9 แห่ง มีค่าใช้จ่ายรวมตามราคาปกติ ¥13,640 เทียบกับราคาพาส ${PASS_2_DAY} หากวันที่สองวางแผนเที่ยว USJ หรือไคยูคัง ให้ซื้อพาส 1 วัน`,
+    q: "ซื้อ Osaka Amazing Pass ได้ที่ไหน?",
+    a: `ซื้อออนไลน์เป็นตั๋วอิเล็กทรอนิกส์ ผ่านร้านค้าทางการ SURUTTO QRtto (บัตรเครดิตเท่านั้น ซื้อได้สูงสุด 4 ใบต่อครั้ง) หรือ Klook เว็บไซต์ทางการระบุว่าขายออนไลน์เท่านั้น ไม่มีพาสแบบกระดาษ และใช้ภาพหน้าจอไม่ได้ ซื้อก่อนวันเที่ยว แล้วกด "Start Using" หลัง 3:00 น. ในเช้าวันที่ใช้ ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "Osaka Amazing Pass ใช้เข้าไคยูคังได้ไหม?",
-    a: `ไม่ได้ พาสไม่รวมพิพิธภัณฑ์สัตว์น้ำไคยูคัง โอซาก้า ต้องซื้อตั๋วแยก โดยราคาขึ้นอยู่กับวันที่เข้าชม Universal Studios Japan ก็ไม่อยู่ในพาสเช่นกัน สถานที่และกิจกรรม 3 รายการใกล้ไคยูคังที่อยู่ในรายชื่ออย่างเป็นทางการ ได้แก่ ชิงช้าสวรรค์ยักษ์เท็มโปซัน (¥1,000) เรือซานตามาเรียรอบกลางวัน (¥1,800) และเรือ Captain Line ไปฝั่ง USJ (ไป–กลับ ¥1,700) ตรวจสอบเมื่อ ${CHECKED}`,
+    q: "ควรซื้อ Osaka Amazing Pass 1 วัน หรือ 2 วัน?",
+    a: `พาส 1 วัน (${PASS_1_DAY}) สำหรับวันเที่ยวเต็ม 1 วัน ส่วนพาส 2 วัน (${PASS_2_DAY} ใช้ 2 วันติดกัน) เหมาะเฉพาะเมื่อมีแผนเข้าชมสถานที่ที่ต้องเสียค่าเข้าทั้งสองวัน พาส 2 วันคุ้มกว่าพาส 1 วันบวก Enjoy Eco Card ¥820 ในวันที่สอง เมื่อวันนั้นมีค่าเข้าชมรวมเกิน ¥680 เส้นทางเที่ยว 2 วันที่เข้าชมได้ฟรี 9 แห่ง มีค่าใช้จ่ายรวมตามราคาปกติ ¥13,840 เทียบกับราคาพาส ${PASS_2_DAY} หากวันที่สองวางแผนเที่ยว USJ หรือไคยูคัง ให้ซื้อพาส 1 วัน`,
   },
 ];
 
@@ -374,10 +394,10 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>อัปเดตเมื่อเดือน{updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            {PASS_1_DAY} สำหรับ 1 วัน {PASS_2_DAY} สำหรับ 2 วัน นั่งรถไฟและรถบัสในเมืองได้ไม่จำกัดเที่ยว และเข้าสถานที่ท่องเที่ยวฟรีประมาณ 40 แห่ง คุ้มค่าเมื่อค่าเข้าชมสถานที่ท่องเที่ยวรวมกันเกิน ¥2,680 ต่อวัน และใช้กับ USJ หรือไคยูคังไม่ได้
+            {PASS_1_DAY} สำหรับ 1 วัน {PASS_2_DAY} สำหรับ 2 วัน นั่งรถไฟและรถบัสในเมืองได้ไม่จำกัดเที่ยว และเข้าสถานที่ท่องเที่ยวฟรี 41 แห่ง คุ้มค่าเมื่อค่าเข้าชมสถานที่ท่องเที่ยวรวมกันเกิน ¥2,680 ต่อวัน และใช้กับ USJ หรือไคยูคังไม่ได้
           </p>
           <div className={styles.heroBadges}>
-            {[`อัปเดตเมื่อเดือน${updatedLabel}`, "ราคาทางการ", "แผนเที่ยว 1 วันและ 2 วัน"].map((t) => (
+            {[`อัปเดตเมื่อเดือน${updatedLabel}`, "ราคาทางการ", "ตัวอย่างวันเที่ยว Kita และ Minami"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -395,7 +415,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              <strong>Osaka Amazing Pass (โอซาก้า อเมซิ่ง พาส) ราคา {PASS_1_DAY} สำหรับ 1 วัน และ {PASS_2_DAY} สำหรับ 2 วันติดกัน</strong> ในปี 2026 (เว็บไซต์ทางการ ตรวจสอบเมื่อ {CHECKED}) เส้นทางเที่ยว 1 วันที่แนะนำบนเว็บไซต์อย่างเป็นทางการ ได้แก่ Umeda Sky Building ปราสาทโอซาก้า สึเท็นคาคุ และ Tombori River Cruise มีค่าใช้จ่าย ¥7,520 ตามราคาปกติเมื่อรวมบัตรรถไฟใต้ดินวันธรรมดา เทียบกับพาส {PASS_1_DAY} และเส้นทางเที่ยว 2 วันที่เข้าชมสถานที่ท่องเที่ยวได้ฟรี 9 แห่งมีค่าใช้จ่าย ¥13,640 เทียบกับ {PASS_2_DAY} พาสคุ้มค่าเมื่อค่าเข้าชมสถานที่ท่องเที่ยวรวมกันเกิน ¥2,680 ต่อวัน และไม่รวม Universal Studios Japan หรือไคยูคัง
+              <strong>Osaka Amazing Pass (โอซาก้า อเมซิ่ง พาส) ปี 2026 ราคา {PASS_1_DAY} สำหรับ 1 วัน และ {PASS_2_DAY} สำหรับ 2 วันติดกัน</strong> (เว็บไซต์ทางการ ตรวจสอบเมื่อ {CHECKED} ราคาเท่าเดิมตั้งแต่พาสปี 2025 ที่พาส 1 วันขึ้นจาก ¥3,300) <strong>พาสคุ้มเมื่อเข้าสถานที่ใหญ่ที่ต้องเสียค่าเข้า 2 แห่งในวันธรรมดา</strong> คือค่าเข้าชมเกิน ¥2,680 บวกบัตรรถไฟใต้ดิน 1 วัน ¥820 เช่น ปราสาทโอซาก้า (¥1,200) กับสึเท็นคาคุ (¥1,500) ส่วนวันเสาร์อาทิตย์ซึ่งบัตรราคา ¥620 ค่าเข้าชมต้องเกิน ¥2,880 วัน Kita (อุเมดะและปราสาทโอซาก้า) มีมูลค่าตามราคาปกติ ¥8,020 และวัน Minami (เท็นโนจิและนัมบะ) ¥6,620 ทั้งนี้ไม่รวม Universal Studios Japan และไคยูคัง
             </p>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
               <div className={styles.verdictStat}>
@@ -457,9 +477,9 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>คุ้มไหม</span>
-          <h2 className={styles.sectionTitle}>Osaka Amazing Pass คุ้มไหม?</h2>
+          <h2 className={styles.sectionTitle}>Osaka Amazing Pass คุ้มไหมในปี 2026?</h2>
           <p className={styles.bodyText}>
-            คุ้ม ในวันที่มีค่าเข้าสถานที่รวมเกิน ¥2,680 ไม่คุ้ม ในวันที่เข้าแค่ปราสาท ¥1,200 แห่งเดียว ราคาพาสเปลี่ยนแปลงตั้งแต่พาสปี 2025 โดยพาส 1 วันขึ้นจาก ¥3,300 เป็น ¥3,500 และพาส 2 วันลดจาก ¥5,500 เป็น ¥5,000 และพาสปี 2026 ยังคงราคาเดิมทั้งสองแบบ ดังนั้น หากจะให้พาสราคา {PASS_1_DAY} คุ้มค่า ค่าเข้าชมรวมต่อวันต้องสูงกว่าเกณฑ์ปี 2024 อีก ¥200
+            คุ้ม ในวันที่มีค่าเข้าสถานที่รวมเกิน ¥2,680 (สถานที่ใหญ่ที่ต้องเสียค่าเข้า 2 แห่ง) ไม่คุ้ม ในวันที่เข้าแค่ปราสาท ¥1,200 แห่งเดียว ราคาพาสเปลี่ยนแปลงตั้งแต่พาสปี 2025 โดยพาส 1 วันขึ้นจาก ¥3,300 เป็น ¥3,500 และพาส 2 วันลดจาก ¥5,500 เป็น ¥5,000 และพาสปี 2026 ยังคงราคาเดิมทั้งสองแบบ ดังนั้น หากจะให้พาสราคา {PASS_1_DAY} คุ้มค่า ค่าเข้าชมรวมต่อวันต้องสูงกว่าเกณฑ์ปี 2024 อีก ¥200
           </p>
           <p className={styles.bodyText}>
             ตารางคำนวณค่าใช้จ่ายของแต่ละวันโดยไม่ใช้พาส คือค่าเข้าชมราคาปกติบวก Enjoy Eco Card (บัตรโดยสาร 1 วันของ Osaka Metro) วันธรรมดา ¥820 สำหรับรถไฟใต้ดิน ถ้ารวมแล้วเกิน {PASS_1_DAY} ใช้พาสคุ้มกว่า
@@ -494,10 +514,60 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
         </section>
 
         <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>สถานที่เข้าฟรี</span>
+          <h2 className={styles.sectionTitle}>Osaka Amazing Pass เข้าสถานที่ไหนได้ฟรีบ้าง?</h2>
+          <p className={styles.bodyText}>
+            สถานที่ 41 แห่งตามรายชื่ออย่างเป็นทางการปี 2026 (ตรวจสอบเมื่อ {CHECKED}) เข้าฟรีแห่งละ 1 ครั้ง และนั่ง Osaka Metro รถบัสในเมือง (ยกเว้นบางสาย) New Tram และรถไฟ Hankyu, Hanshin, Keihan, Kintetsu, Nankai ส่วนใหญ่ภายในเมืองโอซาก้าได้ไม่จำกัดเที่ยว ตารางแสดงสถานที่ที่ต้องเสียค่าเข้าและมักอยู่ในแผนเที่ยว เรียงจากค่าเข้าสูงไปต่ำ ไม่รวม JR, USJ และไคยูคัง
+          </p>
+          <Table
+            head={["สถานที่", "ค่าเข้าชมราคาปกติสำหรับผู้ใหญ่", "ระยะเวลาเที่ยวชม", "สิทธิ์เมื่อใช้พาส", "ย่านและเงื่อนไข"]}
+            rows={facilityRows.map((r) => [r.attraction, r.fee, r.stay, r.pass, r.note])}
+          />
+          <SourceNote>
+            ตรวจสอบล่าสุด: {CHECKED_ISO} ค่าเข้า เวลาเปิด และเงื่อนไขจากรายชื่อสถานที่ทางการ{" "}
+            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/service_free.html
+            </a>{" "}
+            ระยะเวลาเที่ยวชมจากเส้นทางแนะนำทางการ{" "}
+            <a href="https://osaka-amazing-pass.com/en/modelcourse.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/modelcourse.html
+            </a>{" "}
+            (&ldquo;—&rdquo; คือสถานที่ที่ไม่อยู่ในเส้นทางเหล่านั้น) ปัจจุบันเรือซานตามาเรียรอบกลางวันระบุราคา ¥2,000 รายชื่อสถานที่อาจเปลี่ยนแปลงระหว่างปี จึงควรตรวจสอบตามวันเดินทางของคุณ
+          </SourceNote>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
+            Kita หรือ Minami: ใช้พาส 1 วันประหยัดได้เท่าไร?
+          </h3>
+          <p className={styles.bodyText}>
+            <strong>วัน Kita มีมูลค่า ¥8,020 และวัน Minami ¥6,620 เทียบกับพาส {PASS_1_DAY}</strong> คือค่าเข้าชมราคาปกติบวกบัตรรถไฟใต้ดินวันธรรมดา ¥820 วัน Kita ประหยัดได้มากกว่า ¥1,400 เพราะเรือและจุดชมวิวราคาแห่งละ ¥2,000 ส่วนวัน Minami เหมาะกับผู้ที่พักแถวเท็นโนจิและโดทงโบริ แต่ไม่ควรเป็นวันจันทร์ เพราะสวนสัตว์และพิพิธภัณฑ์ Kamigata Ukiyoe ปิด
+          </p>
+          <Table
+            head={["ตัวอย่างวันเที่ยว", "จุดเที่ยวและค่าเข้าชมราคาปกติสำหรับผู้ใหญ่", "ระยะเวลาเที่ยวชม", "ค่าเข้าชมรวม", "+ บัตรรถไฟใต้ดิน ¥820", `เทียบกับ ${PASS_1_DAY}`]}
+            rows={modelRows.map((r) => [r.route, r.stops, r.stay, r.admissions, r.total, <strong key="v">{r.vs}</strong>])}
+          />
+          <SourceNote>
+            ตรวจสอบล่าสุด: {CHECKED_ISO} ค่าเข้าชมราคาปกติสำหรับผู้ใหญ่จาก{" "}
+            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/service_free.html
+            </a>{" "}
+            ระยะเวลาที่แต่ละจุดจาก{" "}
+            <a href="https://osaka-amazing-pass.com/en/modelcourse.html" target="_blank" rel="noopener noreferrer">
+              เส้นทางแนะนำทางการ
+            </a>{" "}
+            และ Enjoy Eco Card ¥820 (วันธรรมดา) จาก{" "}
+            <a href="https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php" target="_blank" rel="noopener noreferrer">
+              Osaka Metro
+            </a>{" "}
+            ({METRO_CHECKED}) Umeda Sky Building เข้าฟรีเฉพาะก่อน 15:00 น. และ Aqua-Liner ไม่รับพาสตั้งแต่ 25 มีนาคมถึง 10 เมษายน
+          </SourceNote>
+          <PassCta />
+        </section>
+
+        <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>แผนเที่ยว 1 วัน</span>
           <h2 className={styles.sectionTitle}>แผนเที่ยวด้วย Osaka Amazing Pass 1 วันหรือ 2 วันควรเป็นแบบไหน?</h2>
           <p className={styles.bodyText}>
-            <strong>1 วัน: ราคาปกติ ¥7,520 เทียบกับพาส {PASS_1_DAY} และ 2 วัน: ¥13,640 เทียบกับ {PASS_2_DAY}</strong> เส้นทางทั้งสองด้านล่างอ้างอิงจากเส้นทางแนะนำบนเว็บไซต์อย่างเป็นทางการ และคำนวณทีละจุดตามค่าเข้าชมราคาปกติสำหรับผู้ใหญ่ บวก Enjoy Eco Card วันธรรมดาสำหรับรถไฟใต้ดิน
+            <strong>1 วัน: ราคาปกติ ¥7,520 เทียบกับพาส {PASS_1_DAY} และ 2 วัน: ¥13,840 เทียบกับ {PASS_2_DAY}</strong> เส้นทางทั้งสองด้านล่างอ้างอิงจากเส้นทางแนะนำบนเว็บไซต์อย่างเป็นทางการ และคำนวณทีละจุดตามค่าเข้าชมราคาปกติสำหรับผู้ใหญ่ บวก Enjoy Eco Card วันธรรมดาสำหรับรถไฟใต้ดิน
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
             แผนเที่ยว Osaka Amazing Pass 1 วัน: เที่ยวและเดินทางได้ในราคา {PASS_1_DAY} จากค่าใช้จ่ายปกติ ¥7,520
@@ -526,10 +596,10 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
             <Link href="/th/guides/attractions/dotonbori-river-cruise" style={LINK}>คู่มือล่องเรือโดทงโบริ</Link>
           </SourceNote>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
-            แผนเที่ยว Osaka Amazing Pass 2 วัน: เที่ยวและเดินทางได้ในราคา {PASS_2_DAY} จากค่าใช้จ่ายปกติ ¥13,640
+            แผนเที่ยว Osaka Amazing Pass 2 วัน: เที่ยวและเดินทางได้ในราคา {PASS_2_DAY} จากค่าใช้จ่ายปกติ ¥13,840
           </h3>
           <p className={styles.bodyText}>
-            วันที่ 1 คือเส้นทางด้านบน ส่วนวันที่ 2 ไปย่านอ่าว แต่ละสถานที่เข้าฟรีได้ 1 ครั้งตลอด 2 วัน วันที่ 2 จึงไปสถานที่ที่ยังไม่ได้เข้าชมทั้งหมด ได้แก่ สวนพฤกษศาสตร์นางาอิช่วงเช้า ล่องเรือซานตามาเรียและขึ้นชิงช้าสวรรค์เท็มโปซันหลังมื้อกลางวัน Sakishima Cosmo Tower เวลา 15:20 น. และชิงช้าสวรรค์ HEP FIVE ที่อุเมดะในช่วงค่ำ รวมค่าเข้า ¥5,300 หรือ ¥6,120 เมื่อรวมรถไฟใต้ดิน ไม่ควรไปวันจันทร์ เพราะนางาอิและ Cosmo Tower ปิด
+            วันที่ 1 คือเส้นทางด้านบน ส่วนวันที่ 2 ไปย่านอ่าว แต่ละสถานที่เข้าฟรีได้ 1 ครั้งตลอด 2 วัน วันที่ 2 จึงไปสถานที่ที่ยังไม่ได้เข้าชมทั้งหมด ได้แก่ สวนพฤกษศาสตร์นางาอิช่วงเช้า ล่องเรือซานตามาเรียและขึ้นชิงช้าสวรรค์เท็มโปซันหลังมื้อกลางวัน Sakishima Cosmo Tower เวลา 15:20 น. และชิงช้าสวรรค์ HEP FIVE ที่อุเมดะในช่วงค่ำ รวมค่าเข้า ¥5,500 หรือ ¥6,320 เมื่อรวมรถไฟใต้ดิน ไม่ควรไปวันจันทร์ เพราะนางาอิและ Cosmo Tower ปิด
           </p>
           <Table
             head={PLAN_HEAD}
@@ -559,22 +629,6 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
         <BookingEsimCard lead="ต้องใช้ QR Code ของพาสหลายครั้งตลอดทั้งวัน จึงควรเตรียมอินเทอร์เน็ตมือถือไว้ก่อนเดินทาง" />
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>สิ่งที่รวมและไม่รวมในพาส</span>
-          <h2 className={styles.sectionTitle}>Osaka Amazing Pass 2026 รวมอะไรบ้าง?</h2>
-          <p className={styles.bodyText}>
-            เข้าชมสถานที่ท่องเที่ยว 41 แห่งตามรายชื่ออย่างเป็นทางการปี 2026 ได้ฟรี แห่งละ 1 ครั้ง (ตรวจสอบเมื่อ {CHECKED}) และนั่ง Osaka Metro รถบัสในเมือง (ยกเว้นบางสาย) New Tram และรถไฟ Hankyu, Hanshin, Keihan, Kintetsu, Nankai ส่วนใหญ่ภายในเมืองโอซาก้าได้ไม่จำกัดเที่ยว ตารางแสดงสถานที่ท่องเที่ยวที่ต้องเสียค่าเข้าและมักอยู่ในแผนการเที่ยว ไม่รวม JR, USJ และไคยูคัง
-          </p>
-          <Table head={["สถานที่", "ค่าเข้าชมราคาปกติสำหรับผู้ใหญ่", "สิทธิ์เมื่อใช้พาส", "เงื่อนไข"]} rows={facilityRows.map((r) => [r.attraction, r.fee, r.pass, r.note])} />
-          <SourceNote>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} ค่าเข้าและเงื่อนไขจากรายชื่อสถานที่ทางการ{" "}
-            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
-              osaka-amazing-pass.com/en/service_free.html
-            </a>{" "}
-            รายชื่อสถานที่อาจเปลี่ยนแปลงระหว่างปี จึงควรตรวจสอบตามวันเดินทางของคุณ
-          </SourceNote>
-        </section>
-
-        <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบ</span>
           <h2 className={styles.sectionTitle}>ควรซื้อ Osaka Amazing Pass แบบ 1 วัน แบบ 2 วัน หรือไม่ซื้อพาสเลย?</h2>
           <p className={styles.bodyText}>
@@ -597,7 +651,9 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>เปรียบเทียบกับบัตรโดยสารรถไฟใต้ดิน</span>
           <h2 className={styles.sectionTitle}>Osaka Amazing Pass กับพาส 1 วันของ Osaka Metro: แบบไหนถูกกว่า?</h2>
           <p className={styles.bodyText}>
-            หากเน้นเดินทางโดยไม่เข้าชมสถานที่ที่ต้องเสียค่าเข้า พาส 1 วันของ Osaka Metro (Enjoy Eco Card) วันธรรมดา ¥820 (วันเสาร์อาทิตย์ ¥620) เริ่มคุ้มเมื่อนั่งรถไฟใต้ดิน (เที่ยวละ ¥240) ตั้งแต่เที่ยวที่ 4 ส่วน Amazing Pass ราคา {PASS_1_DAY} คุ้มกว่าเมื่อค่าเข้าสถานที่ของวันนั้นเกิน ¥2,680 ในวันธรรมดา (¥2,880 ในวันเสาร์อาทิตย์) และยังใช้กับรถไฟเอกชนในเมืองได้ด้วย หากเดินทางเพียง 1–3 เที่ยว ให้ใช้ ICOCA จ่ายค่าโดยสารเป็นรายเที่ยว
+            หากเน้นเดินทางโดยไม่เข้าชมสถานที่ที่ต้องเสียค่าเข้า พาส 1 วันของ Osaka Metro (Enjoy Eco Card) วันธรรมดา ¥820 (วันเสาร์อาทิตย์ ¥620) เริ่มคุ้มเมื่อนั่งรถไฟใต้ดิน (เที่ยวละ ¥240) ตั้งแต่เที่ยวที่ 4 ส่วน Amazing Pass ราคา {PASS_1_DAY} คุ้มกว่าเมื่อค่าเข้าสถานที่ของวันนั้นเกิน ¥2,680 ในวันธรรมดา (¥2,880 ในวันเสาร์อาทิตย์) และยังใช้กับรถไฟเอกชนในเมืองได้ด้วย หากเดินทางเพียง 1–3 เที่ยว ให้ใช้ ICOCA จ่ายค่าโดยสารเป็นรายเที่ยว หากต้องการแค่นั่งรถไฟใต้ดินไม่จำกัดเที่ยว{" "}
+            <Link href="/th/guides/transport/osaka-metro-pass" style={LINK}>คู่มือพาส 1 วันของ Osaka Metro</Link>{" "}
+            เปรียบเทียบ Enjoy Eco Card, Yoh-okoshi 30h Pass และ ICOCA ไว้ครบ
           </p>
           <Table
             head={["", "Amazing Pass 1 วัน", "Amazing Pass 2 วัน", "Enjoy Eco Card", "ICOCA (บัตร IC)"]}
@@ -653,7 +709,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>ขั้นตอนการซื้อและใช้งานพาส</span>
           <h2 className={styles.sectionTitle}>ซื้อ Osaka Amazing Pass ได้ที่ไหน?</h2>
           <p className={styles.bodyText}>
-            ซื้อออนไลน์ด้วยบัตรเครดิต ผ่านเว็บไซต์ทางการ SURUTTO QRtto หรือ Klook ส่วนจุดจำหน่ายแบบซื้อโดยตรงมีเพียงแห่งเดียว คือ Kansai Tourist Information Center พาสเป็นตั๋วอิเล็กทรอนิกส์ที่ใช้งานผ่านโทรศัพท์มือถือ จึงควรซื้อก่อนวันเที่ยว และเริ่มใช้ในเช้าวันที่จะใช้
+            ซื้อออนไลน์เท่านั้นด้วยบัตรเครดิต ผ่านร้านค้าทางการ SURUTTO QRtto หรือ Klook หน้าคำถามที่พบบ่อยทางการ (ตรวจสอบเมื่อ {CHECKED}) ระบุว่าซื้อที่ช่องขายตั๋วไม่ได้ และพาสเป็นตั๋วอิเล็กทรอนิกส์ที่ใช้งานผ่านโทรศัพท์มือถือ จึงควรซื้อก่อนวันเที่ยว และเริ่มใช้ในเช้าวันที่จะใช้
           </p>
           <div className={styles.stepsList}>
             {steps.map((step, i) => (

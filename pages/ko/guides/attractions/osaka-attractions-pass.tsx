@@ -44,17 +44,20 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // OSAKA AMAZING PASS (never "오사카 어메이징 패스"); facility names follow the existing ko pages
 // (osaka-castle-tickets, umeda-sky-building-tickets, dotonbori-river-cruise, osaka-aquarium-kaiyukan-tickets).
 // Klook ad id: spare list empty on 29 Nov 2026, publishes on the ?aid=119070 fallback.
+// 6 Dec 2026 (R04): mirrors the English re-read — Santa Maria day cruise now ¥2,000 (2-day route
+// ¥13,840), free-attractions table with time at each stop moved up, Kita / Minami one-day models
+// (¥8,020 / ¥6,620), and online-only purchase (official FAQ: not sold at ticket offices).
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/osaka-attractions-pass";
-const TITLE = "오사카 주유패스 2026: 가격, 1일·2일 코스, 살 만할까";
-const H1 = "오사카 주유패스 2026: 가격, 1일·2일 코스, 살 만할까?";
+const TITLE = "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까";
+const H1 = "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까?";
 const DESC =
-  "오사카 주유패스 2026: 1일권 ¥3,500, 2일권 ¥5,000. 공식 1일 코스는 정가 ¥7,520, 2일 코스는 ¥13,640입니다.";
+  "오사카 주유패스 2026: 1일권 ¥3,500, 2일권 ¥5,000, 41곳 무료. 키타 하루 ¥8,020, 미나미 하루 ¥6,620 상당.";
 
 const PASS_1_DAY = PRICES.osakaAmazingPass.adult;
 const PASS_2_DAY = "¥5,000";
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-06";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const METRO_CHECKED = dateLabel("2026-11-19", LOCALE);
 const FARE_CHECKED = dateLabel("2026-11-04", LOCALE);
@@ -76,29 +79,44 @@ const priceRows = [
   { version: "간사이 공항(KIX) 주유패스, 28시간권", price: "¥5,300", valid: "최초 이용 시점부터 28시간", note: "2026년 10월 1일부터 판매. 난카이 전철 간사이 공항 → 난바 방향 1회 승차 포함" },
 ];
 
-/** Regular adult fees as printed on the pass's own attraction list, re-read 28 Nov 2026. */
+/**
+ * Regular adult fees as printed on the pass's own attraction list, re-read 6 Dec 2026. "stay" is the
+ * time the stop gets on the official suggested routes (modelcourse.html); "—" = not on them.
+ */
 const facilityRows = [
-  { attraction: "요약: 2026년 목록 41곳", fee: "1곳당 ¥250~¥3,300", pass: "✓ 시설별 1회 무료 이용", note: "1일 1회(2일권은 2일 동안 1회). USJ와 가이유칸은 목록에 없음" },
-  { attraction: "오사카성 천수각", fee: "¥1,200", pass: "✓ 무료", note: "도요토미 이시가키관 포함" },
-  { attraction: "오사카성 고자부네 유람선(해자 유람선)", fee: "¥1,800", pass: "✓ 무료", note: "10:00~16:30. 매표소에서 승선권 발급" },
-  { attraction: "오사카성 니시노마루 정원", fee: "¥300", pass: "✓ 무료", note: "11~2월 9:00~16:30, 3~10월 9:00~17:00. 월요일 휴무" },
-  { attraction: "우메다 스카이빌딩 공중정원 전망대", fee: "¥2,000", pass: "✓ 15:00까지 무료", note: "15:00부터는 무료 입장 대신 10% 할인 적용" },
-  { attraction: "HEP FIVE 대관람차", fee: "¥1,000", pass: "✓ 무료", note: "HEP FIVE 안내 기준 11:00~23:00, 마지막 탑승 시간 22:45" },
-  { attraction: "톤보리 리버크루즈(도톤보리)", fee: "¥2,000", pass: "✓ 무료", note: "11:00~21:00, 30분 간격. 시간 지정 승선권 발급 필요" },
-  { attraction: "쓰텐카쿠 전망대", fee: "¥1,500", pass: "✓ 무료", note: "9:00~21:45. 입장 시간대 예약 필요" },
-  { attraction: "시텐노지", fee: "¥800", pass: "✓ 무료", note: "중심 가람 ¥500 + 정원 ¥300" },
-  { attraction: "덴노지 동물원", fee: "¥800", pass: "✓ 무료", note: "월요일 휴원" },
-  { attraction: "덴포잔 대관람차", fee: "¥1,000", pass: "✓ 무료", note: "바로 옆의 가이유칸은 패스 대상이 아님" },
-  { attraction: "산타마리아호 주간 크루즈", fee: "¥1,800", pass: "✓ 무료", note: "11:00~16:00 매시 출항. 1월 12일~2월 5일 운항 없음" },
-  { attraction: "캡틴 라인(가이유칸 방면 ↔ USJ 방면)", fee: "왕복 ¥1,700", pass: "✓ 무료", note: "9:30~20:00. 승선 전 승선권 발급" },
-  { attraction: "사키시마 코스모타워 전망대", fee: "¥1,200", pass: "✓ 무료", note: "11:00~22:00. 월요일 휴무" },
-  { attraction: "오사카 수상버스 아쿠아라이너", fee: "¥2,000", pass: "✓ 무료", note: "약 10:00~16:30에 매시간 운항. 3월 25일~4월 10일 제외" },
-  { attraction: "원더 크루즈(도톤보리)", fee: "¥2,000", pass: "✓ 무료", note: "16:10~21:30. 온라인 예약 우선" },
-  { attraction: "카이요도 피규어 뮤지엄(미라이자 오사카성)", fee: "¥1,000", pass: "✓ 무료", note: "9:30~17:30, 오사카성 공원 안" },
-  { attraction: "오사카 역사박물관", fee: "¥600", pass: "✓ 무료", note: "상설 전시만 관람 가능. 화요일 휴관" },
-  { attraction: "오사카 시립 자연사박물관 + 나가이 식물원", fee: "¥300", pass: "✓ 무료", note: "입장료를 1회만 내면 두 곳 모두 관람 가능. 11~2월 9:30~16:30. 월요일 휴관" },
-  { attraction: "유니버설 스튜디오 재팬", fee: "—", pass: "✗ 포함 안 됨", note: "별도로 판매하는 스튜디오 패스가 필요" },
-  { attraction: "오사카 가이유칸", fee: "—", pass: "✗ 포함 안 됨", note: "별도 입장권 필요, 날짜별 가격 상이" },
+  { attraction: "요약: 2026년 목록 41곳", fee: "1곳당 ¥250~¥3,300", stay: "20분~1시간 30분", pass: "✓ 시설별 1회 무료 이용", note: "1일 1회(2일권은 2일 동안 1회). USJ와 가이유칸은 목록에 없음" },
+  { attraction: "우메다 스카이빌딩 공중정원 전망대", fee: "¥2,000", stay: "1시간", pass: "✓ 15:00까지 무료", note: "키타. 15:00부터는 무료 입장 대신 10% 할인 적용" },
+  { attraction: "톤보리 리버크루즈(도톤보리)", fee: "¥2,000", stay: "30분", pass: "✓ 무료", note: "미나미. 11:00~21:00, 30분 간격. 시간 지정 승선권 발급 필요" },
+  { attraction: "오사카 수상버스 아쿠아라이너", fee: "¥2,000", stay: "55분", pass: "✓ 무료", note: "요도야바시 → 오사카성 선착장, 매시간 운항. 3월 25일~4월 10일 제외" },
+  { attraction: "원더 크루즈(도톤보리)", fee: "¥2,000", stay: "30분", pass: "✓ 무료", note: "미나미. 16:10~21:30. 온라인 예약 우선" },
+  { attraction: "산타마리아호 주간 크루즈", fee: "¥2,000", stay: "50분", pass: "✓ 무료", note: "베이 지역. 11:00~16:00 매시 출항. 1월 12일~2월 5일 운항 없음" },
+  { attraction: "오사카성 고자부네 유람선(해자 유람선)", fee: "¥1,800", stay: "—", pass: "✓ 무료", note: "10:00~16:30. 매표소에서 승선권 발급" },
+  { attraction: "캡틴 라인(가이유칸 방면 ↔ USJ 방면)", fee: "왕복 ¥1,700", stay: "—", pass: "✓ 무료", note: "9:30~20:00. 승선 전 승선권 발급" },
+  { attraction: "쓰텐카쿠 전망대", fee: "¥1,500", stay: "1시간 20분", pass: "✓ 무료", note: "미나미(신세카이). 9:00~21:45. 입장 시간대 예약 필요" },
+  { attraction: "오사카성 천수각", fee: "¥1,200", stay: "1시간 15분~1시간 20분", pass: "✓ 무료", note: "도요토미 이시가키관 포함. 입장 마감 17:30" },
+  { attraction: "사키시마 코스모타워 전망대", fee: "¥1,200", stay: "1시간 30분", pass: "✓ 무료", note: "베이 지역. 11:00~22:00. 월요일 휴무" },
+  { attraction: "HEP FIVE 대관람차", fee: "¥1,000", stay: "—", pass: "✓ 무료", note: "키타. 11:00~23:00, 마지막 탑승 22:45" },
+  { attraction: "덴포잔 대관람차", fee: "¥1,000", stay: "20분", pass: "✓ 무료", note: "베이 지역. 바로 옆의 가이유칸은 패스 대상이 아님" },
+  { attraction: "카이요도 피규어 뮤지엄(미라이자 오사카성)", fee: "¥1,000", stay: "50분", pass: "✓ 무료", note: "9:30~17:30, 오사카성 공원 안" },
+  { attraction: "시텐노지", fee: "¥800", stay: "—", pass: "✓ 무료", note: "미나미(덴노지). 중심 가람 ¥500 + 정원 ¥300. 10~3월 8:30~16:00" },
+  { attraction: "덴노지 동물원", fee: "¥800", stay: "—", pass: "✓ 무료", note: "미나미(덴노지). 9:30~17:00. 월요일 휴원" },
+  { attraction: "가미가타 우키요에관", fee: "¥700", stay: "1시간", pass: "✓ 무료", note: "미나미(난바). 11:00~18:00. 월요일 휴관" },
+  { attraction: "오사카 역사박물관", fee: "¥600", stay: "1시간 25분", pass: "✓ 무료", note: "상설 전시만 관람 가능. 화요일 휴관" },
+  { attraction: "오사카성 니시노마루 정원", fee: "¥300", stay: "—", pass: "✓ 무료", note: "11~2월 9:00~16:30, 3~10월 9:00~17:00. 월요일 휴무" },
+  { attraction: "오사카 시립 자연사박물관 + 나가이 식물원", fee: "¥300", stay: "1시간", pass: "✓ 무료", note: "입장료를 1회만 내면 두 곳 모두 관람 가능. 11~2월 9:30~16:30. 월요일 휴관" },
+  { attraction: "유니버설 스튜디오 재팬", fee: "—", stay: "—", pass: "✗ 포함 안 됨", note: "별도로 판매하는 스튜디오 패스가 필요" },
+  { attraction: "오사카 가이유칸", fee: "—", stay: "—", pass: "✗ 포함 안 됨", note: "별도 입장권 필요, 날짜별 가격 상이" },
+];
+
+/**
+ * Two one-day models, Kita (Umeda and Osaka Castle) and Minami (Tennoji, Shinsekai and Namba):
+ * regular adult fees plus a weekday Enjoy Eco Card (¥820), against the ¥3,500 pass.
+ */
+const modelRows = [
+  { route: "결론", stops: "두 코스 모두 패스가 이득이며, 키타 코스가 미나미 코스보다 ¥1,400 더 이득", stay: "—", admissions: "¥7,200 vs ¥5,800", total: "¥8,020 vs ¥6,620", vs: "패스가 ¥4,520 / ¥3,120 저렴" },
+  { route: "키타: 우메다와 오사카성", stops: "15:00 전 우메다 스카이빌딩 ¥2,000 → 요도야바시에서 아쿠아라이너 ¥2,000 → 오사카성 천수각 ¥1,200 → 카이요도 피규어 뮤지엄 ¥1,000 → 해 진 뒤 HEP FIVE 대관람차 ¥1,000", stay: "1시간 + 55분 + 1시간 20분 + 50분 + 관람차", admissions: "¥7,200", total: "¥8,020", vs: "패스가 ¥4,520 저렴" },
+  { route: "미나미: 덴노지, 신세카이, 난바", stops: "시텐노지 ¥800 → 덴노지 동물원 ¥800 → 쓰텐카쿠 ¥1,500 → 가미가타 우키요에관 ¥700 → 톤보리 리버크루즈 ¥2,000", stay: "사찰 + 동물원 + 1시간 20분 + 1시간 + 30분", admissions: "¥5,800", total: "¥6,620", vs: "패스가 ¥3,120 저렴" },
+  { route: "차액", stops: "키타 − 미나미", stay: "—", admissions: "¥1,400", total: "¥1,400", vs: "키타 코스가 ¥1,400 더 절약" },
 ];
 
 /** What a day costs without the pass: admissions plus a weekday Enjoy Eco Card (¥820). */
@@ -139,13 +157,13 @@ const planRows = [
  * the HEP FIVE wheel added in the evening. None of these repeats a day-1 stop.
  */
 const planDay2Rows = [
-  { time: "2일 합계", stop: "1일차 ¥7,520 + 2일차 ¥6,120", stay: "연속 2일", fee: "입장료 ¥12,000 + 2 × ¥820", total: "¥13,640", note: "¥5,000 2일권과 비교하면 ¥8,640 절약" },
+  { time: "2일 합계", stop: "1일차 ¥7,520 + 2일차 ¥6,320", stay: "연속 2일", fee: "입장료 ¥12,200 + 2 × ¥820", total: "¥13,840", note: "¥5,000 2일권과 비교하면 ¥8,840 절약" },
   { time: "9:50~10:50", stop: "나가이 식물원 & 오사카 시립 자연사박물관", stay: "1시간", fee: "¥300", total: "¥300", note: "우메다에서 나가이역(M26)까지 이동. 입장료를 1회만 내면 두 곳 모두 관람 가능. 월요일 휴관" },
-  { time: "13:00~13:50", stop: "산타마리아호 주간 크루즈", stay: "50분", fee: "¥1,800", total: "¥2,100", note: "덴포잔에서 점심을 먹은 뒤 승선. 오사카코역(C11). 승선장에서 QR 코드 제시" },
-  { time: "14:10~14:30", stop: "덴포잔 대관람차", stay: "20분", fee: "¥1,000", total: "¥3,100", note: "바로 옆의 가이유칸은 패스 대상이 아님" },
-  { time: "15:20~16:50", stop: "사키시마 코스모타워 전망대", stay: "1시간 30분", fee: "¥1,200", total: "¥4,300", note: "오사카코 → 코스모스퀘어(C10). 월요일 휴무" },
-  { time: "저녁", stop: "우메다 HEP FIVE 대관람차", stay: "—", fee: "¥1,000", total: "¥5,300", note: "공식 코스에 추가한 곳. 마지막 탑승 시간 22:45" },
-  { time: "2일차 합계", stop: "시설 5곳 무료 이용 + 지하철", stay: "9:50~저녁", fee: "¥5,300 + ¥820 엔조이 에코 카드", total: "¥6,120", note: "월요일 제외: 나가이 식물원과 코스모타워 휴관" },
+  { time: "13:00~13:50", stop: "산타마리아호 주간 크루즈", stay: "50분", fee: "¥2,000", total: "¥2,300", note: "덴포잔에서 점심을 먹은 뒤 승선. 오사카코역(C11). 승선장에서 QR 코드 제시" },
+  { time: "14:10~14:30", stop: "덴포잔 대관람차", stay: "20분", fee: "¥1,000", total: "¥3,300", note: "바로 옆의 가이유칸은 패스 대상이 아님" },
+  { time: "15:20~16:50", stop: "사키시마 코스모타워 전망대", stay: "1시간 30분", fee: "¥1,200", total: "¥4,500", note: "오사카코 → 코스모스퀘어(C10). 월요일 휴무" },
+  { time: "저녁", stop: "우메다 HEP FIVE 대관람차", stay: "—", fee: "¥1,000", total: "¥5,500", note: "공식 코스에 추가한 곳. 마지막 탑승 시간 22:45" },
+  { time: "2일차 합계", stop: "시설 5곳 무료 이용 + 지하철", stay: "9:50~저녁", fee: "¥5,500 + ¥820 엔조이 에코 카드", total: "¥6,320", note: "월요일 제외: 나가이 식물원과 코스모타워 휴관" },
 ];
 
 const compareRows = [
@@ -194,7 +212,7 @@ const whoFor = [
 const steps = [
   {
     title: "신용카드로 온라인 구매",
-    desc: "공식 패스는 SURUTTO QRtto에서 온라인으로 구매할 수 있으며, 현장 판매처는 간사이 투어리스트 인포메이션 센터 한 곳뿐입니다. 결제는 신용카드만 가능하고 직불카드는 사용할 수 없으며, 한 번에 최대 4장까지 살 수 있습니다. 미사용 상태이며 유효 기간이 남아 있는 패스는 수수료 없이 환불되지만, 사용한 뒤에는 환불되지 않습니다. 클룩에서도 판매합니다.",
+    desc: "공식 패스는 SURUTTO QRtto에서 온라인으로만 판매하며, 공식 FAQ는 매표소에서는 살 수 없다고 안내합니다. 결제는 신용카드만 가능하고 직불카드는 사용할 수 없으며, 한 번에 최대 4장까지 살 수 있습니다. 미사용 상태이며 유효 기간이 남아 있는 패스는 수수료 없이 환불되지만, 사용한 뒤에는 환불되지 않습니다. 클룩에서도 판매합니다.",
   },
   {
     title: "스크린샷이 아닌 스마트폰 화면으로 이용",
@@ -213,23 +231,23 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "오사카 주유패스는 2026년에도 살 만한가요?",
-    a: `네, 입장료 합계가 ¥2,680을 넘는 날이라면 살 만합니다. 2026년판 가격은 1일권 ${PASS_1_DAY}, 2일권 ${PASS_2_DAY}으로 2025년과 동일합니다. 공식 1일 코스(우메다 스카이빌딩, 오사카성, 쓰텐카쿠, 톤보리 리버크루즈)는 정가로 ¥6,700, ¥820 엔조이 에코 카드를 더하면 ¥7,520이므로 패스로 ¥4,020을 아낄 수 있습니다. 오사카성 한 곳의 입장료(¥1,200)만으로는 패스 가격에 미치지 못합니다. osaka-amazing-pass.com에서 ${CHECKED}에 확인했습니다.`,
+    a: `네, 유료 주요 시설을 두 곳 이상 가는 날이라면 살 만합니다. 2026년판 가격은 1일권 ${PASS_1_DAY}, 2일권 ${PASS_2_DAY}으로, 1일권을 ¥3,300에서 올린 2025년판과 같습니다. 평일 ¥820 지하철 1일권을 기준으로 입장료 합계가 ¥2,680을 넘으면 이득이며, 오사카성(¥1,200)과 쓰텐카쿠(¥1,500)만으로도 넘습니다. 키타 하루(우메다 스카이빌딩, 아쿠아라이너, 오사카성, 카이요도, HEP FIVE)는 ¥8,020, 미나미 하루(시텐노지, 덴노지 동물원, 쓰텐카쿠, 가미가타 우키요에관, 톤보리 크루즈)는 ¥6,620 상당입니다. osaka-amazing-pass.com에서 ${CHECKED}에 확인했습니다.`,
   },
   {
-    q: "오사카 주유패스 2026에는 무엇이 포함되나요?",
-    a: `오사카 메트로, 시내버스(일부 노선 제외), 뉴트램, 주로 오사카 시내 구간의 한큐, 한신, 게이한, 긴테쓰, 난카이 열차를 무제한으로 탈 수 있고, 공식 목록(${CHECKED})에 있는 41개 시설에 각 1회 무료로 입장할 수 있습니다. 오사카성 천수각(¥1,200), 15:00까지의 우메다 스카이빌딩 공중정원 전망대(¥2,000), 쓰텐카쿠(¥1,500), 톤보리 리버크루즈(¥2,000), 산타마리아호(¥1,800), HEP FIVE 대관람차(¥1,000)가 여기에 들어 있습니다. JR, USJ, 가이유칸, 지정석 특급 열차, 특별 전시는 포함되지 않습니다.`,
+    q: "오사카 주유패스로 무료 입장할 수 있는 시설은 어디인가요?",
+    a: `2026년 공식 목록(${CHECKED})의 41곳에 각 1회 무료로 입장할 수 있고, 오사카 메트로, 시내버스, 뉴트램, 오사카 시내의 사철을 무제한으로 탈 수 있습니다. 정가가 비싼 곳은 15:00까지의 우메다 스카이빌딩 전망대, 톤보리 리버크루즈, 아쿠아라이너, 원더 크루즈, 산타마리아호 주간 크루즈(각 ¥2,000), 고자부네(¥1,800), 캡틴 라인(¥1,700), 쓰텐카쿠(¥1,500)입니다. 유니버설 스튜디오 재팬, 가이유칸, JR은 포함되지 않습니다.`,
   },
   {
     q: "오사카 주유패스와 오사카 메트로 1일권 중 어느 쪽이 저렴한가요?",
     a: `교통만 이용한다면 오사카 메트로 1일권(엔조이 에코 카드, 평일 ¥820, 주말 ¥620)이 저렴하고, 그날 입장료 합계가 평일 ¥2,680, 주말 ¥2,880을 넘으면 ${PASS_1_DAY}인 주유패스가 저렴합니다. 주유패스로는 엔조이 에코 카드로 탈 수 없는 시내 사철도 이용할 수 있습니다.`,
   },
   {
-    q: "오사카 주유패스 1일권과 2일권 중 무엇을 사야 하나요?",
-    a: `하루만 관광한다면 1일권(${PASS_1_DAY}), 이틀 모두 유료 시설을 방문할 때만 2일권(${PASS_2_DAY}, 연속 2일)을 사세요. 둘째 날 입장료가 ¥680을 넘으면 2일권이 1일권 + 둘째 날 ¥820 엔조이 에코 카드보다 저렴합니다. 패스로 무료 이용이 가능한 시설 9곳을 둘러보는 2일 코스는 정가로 ¥13,640이고 2일권은 ${PASS_2_DAY}입니다. 둘째 날에 USJ나 가이유칸을 방문할 예정이라면 1일권을 사세요.`,
+    q: "오사카 주유패스는 어디서 사나요?",
+    a: `온라인에서 전자 티켓으로 삽니다. 공식 SURUTTO QRtto 스토어(신용카드 전용, 1회 최대 4장) 또는 클룩에서 구매할 수 있습니다. 공식 사이트는 온라인 판매만 한다고 안내하며, 종이 패스는 없고 스크린샷은 사용할 수 없습니다. 미리 사 두고 이용 당일 오전 3:00 이후에 "Start Using"을 누르세요. ${CHECKED} 확인.`,
   },
   {
-    q: "오사카 주유패스로 가이유칸에 입장할 수 있나요?",
-    a: `아니요. 오사카 가이유칸은 패스 대상이 아니며, 날짜에 따라 가격이 달라지는 자체 입장권을 판매합니다. 유니버설 스튜디오 재팬도 포함되지 않습니다. 가이유칸 옆의 덴포잔 대관람차(¥1,000), 산타마리아호 주간 크루즈(¥1,800), USJ 방면으로 운항하는 캡틴 라인(왕복 ¥1,700) 3곳은 공식 목록에 있습니다. ${CHECKED} 확인.`,
+    q: "오사카 주유패스 1일권과 2일권 중 무엇을 사야 하나요?",
+    a: `하루만 관광한다면 1일권(${PASS_1_DAY}), 이틀 모두 유료 시설을 방문할 때만 2일권(${PASS_2_DAY}, 연속 2일)을 사세요. 둘째 날 입장료가 ¥680을 넘으면 2일권이 1일권 + 둘째 날 ¥820 엔조이 에코 카드보다 저렴합니다. 패스로 무료 이용이 가능한 시설 9곳을 둘러보는 2일 코스는 정가로 ¥13,840이고 2일권은 ${PASS_2_DAY}입니다. 둘째 날에 USJ나 가이유칸을 방문할 예정이라면 1일권을 사세요.`,
   },
 ];
 
@@ -368,11 +386,11 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            1일권 {PASS_1_DAY}, 2일권 {PASS_2_DAY}으로 시내 전철과 버스를 무제한으로 이용하고 약 40곳에 무료로 입장할 수
+            1일권 {PASS_1_DAY}, 2일권 {PASS_2_DAY}으로 시내 전철과 버스를 무제한으로 이용하고 41곳에 무료로 입장할 수
             있습니다. 하루 입장료 합계가 ¥2,680을 넘으면 이득이며, USJ와 가이유칸은 포함되지 않습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "공식 요금", "1일·2일 코스"].map((t) => (
+            {[`${updatedLabel} 업데이트`, "공식 요금", "키타·미나미 하루 코스"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -390,10 +408,12 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              <strong>오사카 주유패스는 2026년 1일권 {PASS_1_DAY}, 연속 2일권 {PASS_2_DAY}입니다</strong>(공식 사이트,{" "}
-              {CHECKED} 확인). 우메다 스카이빌딩, 오사카성, 쓰텐카쿠, 톤보리 리버크루즈를 도는 공식 1일 코스는 평일 지하철 1일권을 포함한 정상 요금은 ¥7,520이며, 주유패스로는 {PASS_1_DAY}에 이용할 수 있습니다. 패스로 무료 이용이 가능한 시설 9곳을 둘러보는 2일 코스는
-              ¥13,640이고 2일권은 {PASS_2_DAY}입니다. 하루 입장료 합계가 ¥2,680을 넘으면 패스가 이득이며, 유니버설
-              스튜디오 재팬과 가이유칸은 포함되지 않습니다.
+              <strong>오사카 주유패스 2026은 1일권 {PASS_1_DAY}, 연속 2일권 {PASS_2_DAY}입니다</strong>(공식 사이트,{" "}
+              {CHECKED} 확인. 1일권을 ¥3,300에서 올린 2025년판 이후 변동 없음).{" "}
+              <strong>평일에는 유료 주요 시설 두 곳이면 본전을 뽑습니다</strong>. 입장료 합계가 ¥2,680을 넘으면 ¥820 지하철
+              1일권과 합쳐 패스 가격을 넘으며, 오사카성(¥1,200)과 쓰텐카쿠(¥1,500)가 그 예입니다. 주말에는 카드가 ¥620이므로
+              입장료가 ¥2,880을 넘어야 합니다. 키타 하루(우메다와 오사카성)는 정가로 ¥8,020, 미나미 하루(덴노지와 난바)는
+              ¥6,620 상당이며, 유니버설 스튜디오 재팬과 가이유칸은 포함되지 않습니다.
             </p>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
               <div className={styles.verdictStat}>
@@ -459,9 +479,9 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
         {/* Worth it after the price increase */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>살 만할까?</span>
-          <h2 className={styles.sectionTitle}>오사카 주유패스는 살 만한가요?</h2>
+          <h2 className={styles.sectionTitle}>오사카 주유패스는 2026년에도 살 만한가요?</h2>
           <p className={styles.bodyText}>
-            입장료 합계가 ¥2,680을 넘는 날이라면 살 만하고, ¥1,200인 오사카성 한 곳만 가는 날이라면 그렇지 않습니다.
+            입장료 합계가 ¥2,680을 넘는 날(유료 주요 시설 두 곳)이라면 살 만하고, ¥1,200인 오사카성 한 곳만 가는 날이라면 그렇지 않습니다.
             가격 인상은 2025년판부터 적용되었습니다. 1일권은 ¥3,300에서 ¥3,500으로 올랐고 2일권은 ¥5,500에서 ¥5,000으로
             내렸으며, 2026년판도 두 가격을 그대로 유지했습니다. 따라서 {PASS_1_DAY}인 1일권은 하루 입장료 합계가 2024년보다 ¥200 더 많아야 이득입니다.
           </p>
@@ -507,12 +527,71 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           </div>
         </section>
 
+        {/* Free attractions + Kita / Minami day models */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>무료 시설</span>
+          <h2 className={styles.sectionTitle}>오사카 주유패스로 무료 입장할 수 있는 시설은 어디인가요?</h2>
+          <p className={styles.bodyText}>
+            2026년 공식 목록({CHECKED} 확인)의 41곳에 각 1회 무료로 입장할 수 있고, 오사카 메트로, 시내버스(일부 노선 제외),
+            뉴트램, 주로 오사카 시내 구간의 한큐, 한신, 게이한, 긴테쓰, 난카이 열차를 무제한으로 탈 수 있습니다. 아래 표는
+            대부분의 일정에 들어가는 유료 시설을 정가가 비싼 순으로 정리했습니다. JR, USJ, 가이유칸은 포함되지 않습니다.
+          </p>
+          <Table
+            head={["시설", "성인 정가", "머무는 시간", "패스 이용 시", "지역과 조건"]}
+            rows={facilityRows.map((r) => [r.attraction, r.fee, r.stay, r.pass, r.note])}
+            nowrap={[1]}
+          />
+          <SourceNote>
+            최종 확인: {CHECKED_ISO} — 요금, 운영 시간, 조건은 공식 시설 목록(
+            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/service_free.html
+            </a>
+            ), 머무는 시간은 공식 추천 코스(
+            <a href="https://osaka-amazing-pass.com/en/modelcourse.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/modelcourse.html
+            </a>
+            ) 기준이며, 추천 코스에 없는 곳은 &ldquo;—&rdquo;로 표시했습니다. 산타마리아호 주간 크루즈는 현재 ¥2,000으로
+            안내되어 있습니다. 이용 대상 시설 목록은 연중 변경되므로 여행 예정일에 맞춰 확인하세요.
+          </SourceNote>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
+            키타와 미나미: 패스를 쓰는 하루에 얼마나 절약하나요?
+          </h3>
+          <p className={styles.bodyText}>
+            <strong>{PASS_1_DAY} 패스로 키타 하루는 ¥8,020, 미나미 하루는 ¥6,620 상당입니다</strong>(정상 입장료 + 평일
+            ¥820 지하철 1일권). 키타 코스는 유람선과 전망대가 각 ¥2,000이라 ¥1,400 더 절약됩니다. 미나미 코스는 덴노지·도톤보리에
+            묵는 일정에 맞지만, 동물원과 가미가타 우키요에관이 휴관하는 월요일은 피하세요.
+          </p>
+          <Table
+            head={["하루 코스", "시설과 성인 정가", "머무는 시간", "입장료 합계", "+ ¥820 지하철 1일권", `${PASS_1_DAY}과 비교`]}
+            rows={modelRows.map((r) => [r.route, r.stops, r.stay, r.admissions, r.total, <strong key="v">{r.vs}</strong>])}
+            nowrap={[3, 4]}
+          />
+          <SourceNote>
+            최종 확인: {CHECKED_ISO} — 성인 정가는{" "}
+            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/service_free.html
+            </a>
+            , 머무는 시간은{" "}
+            <a href="https://osaka-amazing-pass.com/en/modelcourse.html" target="_blank" rel="noopener noreferrer">
+              공식 추천 코스
+            </a>
+            , 엔조이 에코 카드 ¥820(평일)은{" "}
+            <a href="https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php" target="_blank" rel="noopener noreferrer">
+              오사카 메트로
+            </a>
+            ({METRO_CHECKED}) 기준입니다. 우메다 스카이빌딩은 15:00까지만 무료이고, 아쿠아라이너는 3월 25일부터 4월 10일까지 패스를
+            쓸 수 없습니다.
+          </SourceNote>
+          <PassCta />
+        </section>
+
         {/* 1-day plan */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>1일 코스</span>
           <h2 className={styles.sectionTitle}>오사카 주유패스 1일·2일 코스는 어떻게 짜나요?</h2>
           <p className={styles.bodyText}>
-            <strong>1일 코스는 정가 ¥7,520, 패스 {PASS_1_DAY}이고 2일 코스는 정가 ¥13,640, 패스 {PASS_2_DAY}입니다.</strong>{" "}
+            <strong>1일 코스는 정가 ¥7,520, 패스 {PASS_1_DAY}이고 2일 코스는 정가 ¥13,840, 패스 {PASS_2_DAY}입니다.</strong>{" "}
             아래 두 코스 모두 공식 사이트의 추천 코스를 따랐고, 각 시설의 성인 정가에 평일 지하철 1일권인 엔조이 에코 카드를 더해
             계산했습니다.
           </p>
@@ -551,12 +630,12 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             에 정리했습니다.
           </SourceNote>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
-            오사카 주유패스 2일 코스: {PASS_2_DAY}으로 ¥13,640 상당의 관광 및 교통 혜택
+            오사카 주유패스 2일 코스: {PASS_2_DAY}으로 ¥13,840 상당의 관광 및 교통 혜택
           </h3>
           <p className={styles.bodyText}>
             1일차에는 위 코스를 이용하고, 2일차에는 오사카만 일대를 둘러봅니다. 각 시설은 2일 동안 1회만 무료이므로 2일차에는 다른 시설을
             넣었습니다. 오전에 나가이 식물원, 점심 후 산타마리아호와 덴포잔 대관람차, 15:20에 사키시마 코스모타워, 해가 진
-            뒤 우메다의 HEP FIVE 대관람차입니다. 입장료는 ¥5,300, 지하철을 더하면 ¥6,120입니다. 나가이 식물원과 코스모타워가 휴관하는 월요일은 피하세요.
+            뒤 우메다의 HEP FIVE 대관람차입니다. 입장료는 ¥5,500, 지하철을 더하면 ¥6,320입니다. 나가이 식물원과 코스모타워가 휴관하는 월요일은 피하세요.
           </p>
           <Table head={PLAN_HEAD} rows={planDay2Rows.map((r) => [r.time, r.stop, r.stay, r.fee, <strong key="t">{r.total}</strong>, r.note])} nowrap={[2, 4]} />
           <SourceNote>
@@ -582,25 +661,6 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
         />
 
         <BookingEsimCard lead="하루 종일 패스의 QR 코드를 쓴다면, 도착 전에 모바일 데이터를 준비하세요." />
-
-        {/* Facility table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>포함 시설과 제외 시설</span>
-          <h2 className={styles.sectionTitle}>오사카 주유패스 2026에는 무엇이 포함되나요?</h2>
-          <p className={styles.bodyText}>
-            2026년 공식 목록({CHECKED} 확인)에 있는 41개 시설을 각각 1회씩 무료로 이용할 수 있고, 오사카 메트로, 시내버스(일부
-            노선 제외), 뉴트램, 주로 오사카 시내 구간의 한큐, 한신, 게이한, 긴테쓰, 난카이 열차를 무제한으로 탈 수 있습니다.
-            아래 표는 대부분의 일정에 들어가는 유료 시설입니다. JR, USJ, 가이유칸은 포함되지 않습니다.
-          </p>
-          <Table head={["시설", "성인 정가", "패스 이용 시", "조건"]} rows={facilityRows.map((r) => [r.attraction, r.fee, r.pass, r.note])} nowrap={[1]} />
-          <SourceNote>
-            최종 확인: {CHECKED_ISO} — 요금과 조건은 공식 시설 목록(
-            <a href="https://osaka-amazing-pass.com/en/service_free.html" target="_blank" rel="noopener noreferrer">
-              osaka-amazing-pass.com/en/service_free.html
-            </a>
-            ) 기준입니다. 이용 대상 시설 목록은 연중 변경되므로 여행 예정일에 맞춰 확인하세요.
-          </SourceNote>
-        </section>
 
         {/* 1-day vs 2-day vs no pass */}
         <section className={styles.comparisonSection}>
@@ -631,7 +691,12 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>오사카 주유패스와 오사카 메트로 1일권 중 어느 쪽이 저렴한가요?</h2>
           <p className={styles.bodyText}>
             교통만 이용한다면 오사카 메트로 1일권(엔조이 에코 카드)이 저렴합니다. 평일 ¥820(주말 ¥620)으로, 1회 운임이 ¥240인 지하철을 네 번째 이용할 때부터 이득입니다. 그날 입장료 합계가 평일 ¥2,680(주말 ¥2,880)을 넘으면 {PASS_1_DAY}인 주유패스가 더
-            저렴하고, 시내 사철도 탈 수 있습니다. 하루 1~3회만 이용한다면 ICOCA로 승차할 때마다 요금을 결제하세요.
+            저렴하고, 시내 사철도 탈 수 있습니다. 하루 1~3회만 이용한다면 ICOCA로 승차할 때마다 요금을 결제하세요. 지하철
+            무제한 승차만 필요하다면{" "}
+            <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>
+              오사카 메트로 1일권 가이드
+            </Link>
+            에서 엔조이 에코 카드, 요오코시 30h 패스, ICOCA를 자세히 비교합니다.
           </p>
           <Table
             head={["", "주유패스 1일권", "주유패스 2일권", "엔조이 에코 카드", "ICOCA(IC 카드)"]}
@@ -712,8 +777,8 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>단계별 안내</span>
           <h2 className={styles.sectionTitle}>오사카 주유패스는 어디서 사나요?</h2>
           <p className={styles.bodyText}>
-            공식 SURUTTO QRtto 사이트나 클룩에서 신용카드로 온라인 구매하며, 현장 판매처는 간사이 투어리스트 인포메이션
-            센터뿐입니다. 스마트폰으로 쓰는 전자 티켓이므로 미리 사 두고 사용하는 날 아침에 시작하세요.
+            공식 SURUTTO QRtto 스토어나 클룩에서 신용카드로 온라인 구매만 가능합니다. 공식 FAQ({CHECKED} 확인)는 매표소에서는
+            살 수 없다고 안내하며, 스마트폰으로 쓰는 전자 티켓이므로 미리 사 두고 사용하는 날 아침에 시작하세요.
           </p>
           <div className={styles.stepsList}>
             {steps.map((step, i) => (

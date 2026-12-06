@@ -169,7 +169,11 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             you will ride all day — which is exactly the shape the{" "}
             <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>Osaka Amazing Pass</Link> is built for. At ¥3,500
             for one day (¥5,000 for two) it covers the transport plus free entry to about 40 facilities, and
-            three paid stops gets you there. Prices checked {CHECKED} on the official site.
+            three paid stops gets you there. Prices checked {CHECKED} on the official site. Which sights are on
+            it, and what a day in Kita or Minami saves, is in the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>Osaka Amazing Pass free attractions</Link>{" "}
+            table: ¥8,020 of admissions and subway rides around Umeda and the castle, ¥6,620 around Tennoji and Namba,
+            for the ¥3,500 pass (official list, 6 December 2026).
           </p>
           <p className={styles.bodyText}>
             The exception is the reason most people come. Universal Studios Japan is not on the pass, and
@@ -624,7 +628,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Itinerary & Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Free Attractions & Is It Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

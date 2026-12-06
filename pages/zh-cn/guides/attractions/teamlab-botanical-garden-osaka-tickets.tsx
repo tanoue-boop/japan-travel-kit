@@ -559,7 +559,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless（无界美术馆）门票（2026）：票价、时段预约与购票渠道" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景点（2026）：周游卡划算与不划算的地方（英文）" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪两天行程（2026）：逐日安排与要订的项目（英文）" },
-            { href: "/zh-cn/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：价格、行程与是否划算" },
+            { href: "/zh-cn/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：价格、免费景点与是否划算" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿 2026：难波、梅田、环球影城区域对比（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则（英文）" },

@@ -598,8 +598,9 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             other two Osaka pages on this site. Our{" "}
             <Link href="/guides/attractions/things-to-do-osaka">things to do in Osaka guide</Link> is the
             city-wide list of what exists, and our{" "}
-            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass guide</Link> works
-            through whether the pass pays for itself. Here, each day carries its own table — time of day,
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass worth-it guide</Link> works
+            through whether the pass pays for itself, with its free attractions, their regular fees and a 2-day route
+            worth ¥13,840 against the ¥5,000 2-day pass. Here, each day carries its own table — time of day,
             where, how long to allow, how you get there, and whether it needs booking — with the Klook
             listings for that day&apos;s bookings directly underneath it.
           </p>
@@ -1228,7 +1229,7 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Itinerary & Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Free Attractions & Is It Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

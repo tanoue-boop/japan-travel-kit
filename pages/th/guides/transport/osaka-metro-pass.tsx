@@ -865,7 +865,7 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
             { href: "/th/guides/attractions/osaka-castle-tickets", title: "ตั๋วปราสาทโอซาก้า 2026: ราคาและเวลาเปิดทำการ" },
             { href: "/th/guides/attractions/umeda-sky-building-tickets", title: "ตั๋ว Umeda Sky Building ¥2,000" },
             { href: "/guides/transport/osaka-transportation", title: "คู่มือการเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา คุ้มไหม" },
+            { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "เที่ยวโอซาก้า 2 วัน (2026): แผนเที่ยวแต่ละวันและสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "เที่ยวโอซาก้า–เกียวโต 3 วัน (2026): แผนเที่ยวแต่ละวันและการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "พักย่านไหนในโอซาก้า 2026: นัมบะ อุเมดะ ชินโอซาก้า (ภาษาอังกฤษ)" },
