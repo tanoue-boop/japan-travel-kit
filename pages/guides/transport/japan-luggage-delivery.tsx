@@ -640,6 +640,16 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
             </Link>
             .
           </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            Shipping a case that holds tax-free purchases? From 1 November 2026 the customs confirmation is done at a
+            kiosk before baggage check-in with every item on the receipt in your possession, so collect the case at the
+            counter first and scan your passport before you hand it to the airline — the full procedure is in our guide
+            to{" "}
+            <Link href="/guides/money/tax-free-shopping-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              tax-free shopping in Japan
+            </Link>
+            .
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={osakaKyotoHotelLuggageDelivery.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Osaka / Kyoto hotel → Kansai Airport →

@@ -737,6 +737,16 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
             from a different network is the cheapest insurance on the trip.
           </p>
           <p className={styles.bodyText}>
+            Shopping is where a card matters most from 1 November 2026: tax-free shops now charge the full
+            tax-inclusive price, and a credit-card refund is one of the ways the 10% comes back after the customs
+            check at departure. The ¥5,000 minimum, the 90-day deadline and the airport kiosks are explained in our
+            guide to{" "}
+            <Link href="/guides/money/tax-free-shopping-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              tax-free shopping in Japan
+            </Link>
+            .
+          </p>
+          <p className={styles.bodyText}>
             A third catch is medical: JNTO notes that only major hospitals take credit cards and clinics generally
             take cash only, while a policy with cash-free payment means you do not pay the hospital at all. Our
             guide to <Link href="/guides/money/best-travel-insurance-japan">travel insurance for Japan</Link>{" "}
@@ -1232,7 +1242,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tax-Free Shopping in Japan (2026): How to Get Your Consumption Tax Back</p>
+                <p className={styles.relatedTitle}>Tax-Free Shopping in Japan 2026: How the New Refund Works</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

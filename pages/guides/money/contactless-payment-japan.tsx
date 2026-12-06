@@ -927,7 +927,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tax-Free Shopping in Japan (2026): How to Get Your Consumption Tax Back</p>
+                <p className={styles.relatedTitle}>Tax-Free Shopping in Japan 2026: How the New Refund Works</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

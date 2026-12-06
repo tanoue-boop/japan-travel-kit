@@ -566,7 +566,10 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             </strong>{" "}
             at the 2025 average: {yen(AVG_FOOD)} of food, {yen(AVG_TRANSPORT)} of transport and one paid deck. Shopping
             is the line people forget: the same survey puts it at {yen(TMG_SHOPPING)} per visitor, about{" "}
-            {yen(AVG_SHOPPING)} a night.
+            {yen(AVG_SHOPPING)} a night. Spend ¥5,000 or more before tax in one shop on one day and the 10%
+            consumption tax comes back after a customs check at departure — how that works since 1 November 2026 is
+            in our guide to{" "}
+            <Link href="/guides/money/tax-free-shopping-japan">tax-free shopping in Japan</Link>.
           </p>
           <p className={styles.bodyText}>
             Most of that can go on a card, and the subway pass and timed tickets can be paid before you fly (how

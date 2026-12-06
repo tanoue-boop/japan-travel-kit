@@ -2,7 +2,6 @@ import Head from "next/head";
 import Link from "next/link";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
-import KlookLink from "../../../components/KlookLink";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
@@ -11,6 +10,7 @@ import {
   osakaSkyVistaHalfDayBusTour,
   shoppingDistrictStayAreas,
   taxFreeAirportRunPrep,
+  taxFreeShoppingDayPrep,
   taxFreeTripPrep,
   tokyoPrivateShoppingTour,
   tokyoSightseeingBusTour,
@@ -39,7 +39,70 @@ const WISE_URL = wiseLink("tax-free-shopping-japan", WISE_CARD_URL);
  * sources are silent — above all on when a shop has to pay a refund out — this
  * page says so rather than guessing.
  */
-const OFFICIAL_CHECKED = "28 Oct 2026";
+const OFFICIAL_CHECKED = "6 Dec 2026";
+
+/**
+ * The chain pages in the store table (donki.com, uniqlo.com) were last read on this date;
+ * the official rules above were re-read on 6 Dec 2026 and are dated separately.
+ */
+const STORE_CHECKED = "28 Oct 2026";
+
+/**
+ * Re-read on 6 Dec 2026 (task jtk-20261206-03): the Japan Tourism Agency traveller page
+ * (page01_000001_00028) and departure FAQ (page01_000001_00050), the National Tax Agency's
+ * No.6559 ([令和8年11月1日現在法令等]), Japan Customs' kiosk map JSON
+ * (customs.go.jp/kaigairyoko/taxrefund/js/refund_kioskmap.json), and the three airports'
+ * own tax-refund pages for the cash refund points.
+ */
+const CHECKED_ISO = "2026-12-06";
+const NTA_6559_URL = "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6559.htm";
+const JTA_DEPARTURE_FAQ_URL = "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00050.html";
+const CUSTOMS_MAP_URL = "https://www.customs.go.jp/kaigairyoko/taxrefund/map.htm";
+const NARITA_REFUND_URL = "https://www.narita-airport.jp/en/service/exchange/taxrefund/";
+const HANEDA_REFUND_URL = "https://tokyo-haneda.com/en/service/facilities/tax_refund.html";
+const KIX_REFUND_URL = "https://www.kansai-airport.or.jp/en/tax-refund";
+
+const PAGE_TITLE = "Tax-Free Shopping in Japan 2026: Refunds | Japan Travel Kit";
+const PAGE_H1 = "Tax-Free Shopping in Japan 2026: How the New Refund Works";
+const PAGE_DESCRIPTION =
+  "Tax-free shopping in Japan from 1 Nov 2026: pay the 10% tax in store, get it back after a passport scan at the airport within 90 days. ¥5,000 minimum.";
+
+/**
+ * Where the customs confirmation and the cash refund happen at the main airports. The kiosk
+ * floor is Japan Customs' map; the cash points are each airport's own page. Row 1 is the answer.
+ */
+const airportRows = [
+  {
+    airport: "Answer",
+    kiosk: "A customs kiosk in the international departure lobby, before bag drop and security",
+    cash: "Cash (yen) only if your shop offers it — at kiosks or counters, mostly after security / passport control",
+  },
+  {
+    airport: "Narita T1 / T2 / T3",
+    kiosk: "T1 4F · T2 3F · T3 2F, before security (Visit Japan Web Wi-Fi on the same floors)",
+    cash: "Before security: T1 4F and T2 3F (06:00–24:00). After security: T1 North and South wings 3F, T2 3F and Satellite, T3 3F (24 hours)",
+  },
+  {
+    airport: "Haneda T3 (international)",
+    kiosk: "3F international departure lobby, before security — 13 terminals, 24 hours",
+    cash: "Self Tax Refund kiosks after 3F security, 24 hours",
+  },
+  {
+    airport: "Haneda T2 (international area)",
+    kiosk: "3F, before security — 8 terminals, 06:00–02:00",
+    cash: "Self Tax Refund kiosks after 3F security, 06:45–01:30. Terminal 1 has no tax refund service",
+  },
+  {
+    airport: "Kansai T1 / T2",
+    kiosk: "T1 4F · T2 1F, before security — kiosks 24 hours; customs officers from check-in opening until security closes",
+    cash: "After passport control: T1 3F counter 07:00–24:00 and kiosks; T2 1F kiosks (05:30 until the last departure)",
+  },
+  {
+    airport: "Chubu · Fukuoka · Naha",
+    kiosk: "Chubu T1 3F / T2 2F · Fukuoka international terminal 3F · Naha international area 3F",
+    cash: "Ask the shop — set by its refund operator",
+  },
+];
 
 /**
  * The day the traveller-facing refund rules were re-read for the November 2026 rewrite:
@@ -87,6 +150,11 @@ const VJW_AIRPORTS = "Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose and Na
  */
 const changeRows = [
   {
+    thing: "Answer",
+    before: "Tax taken off at the till",
+    after: "Tax paid at the till, refunded after a passport scan at departure within 90 days",
+  },
+  {
     thing: "What you pay in the shop",
     before: "The tax-free price — the 10% (or 8%) comes off at the till",
     after: "The full tax-inclusive price, the same as a Japanese shopper",
@@ -112,9 +180,14 @@ const changeRows = [
     after: "Customs confirmation within 90 days of the purchase date",
   },
   {
+    thing: "Eligible goods",
+    before: "Split into general goods and consumables, each with its own ¥5,000 minimum",
+    after: "One category: everything in one shop on one day counts toward ¥5,000; gold/platinum bullion and tax-exempt items excluded",
+  },
+  {
     thing: "Food, drink, cosmetics, medicine",
     before: "Sealed by the shop in special packaging you must not open",
-    after: "Special packaging abolished — but using them in Japan still voids the refund",
+    after: "Special packaging abolished — but consuming them in Japan still voids the refund",
   },
   {
     thing: "Upper limit",
@@ -126,7 +199,8 @@ const changeRows = [
 const conditionRows = [
   {
     condition: "Minimum spend",
-    detail: "¥5,000 or more before tax, totalled per shop and per day. Separate shops and separate days do not add up.",
+    detail:
+      "¥5,000 or more before tax, totalled per shop and per day. Separate days never add up; separate shops add up only when they entrust the procedure to the same tax-free procedure counter, which may combine that day's purchases.",
   },
   {
     condition: "Who you have to be",
@@ -151,7 +225,8 @@ const conditionRows = [
   },
   {
     condition: "Using the goods",
-    detail: "Not in Japan. Eat the snacks or open the cosmetics and that purchase record no longer qualifies.",
+    detail:
+      "Consumables, no: eat the snacks or use the cosmetics and that purchase record no longer qualifies. Other goods, such as clothes or a camera, may be used in Japan as long as they leave with you.",
   },
   {
     condition: "Posting things home",
@@ -225,7 +300,7 @@ const refundMethods = [
   },
   {
     method: "Cash at the airport or seaport",
-    detail: "Handed over inside the departure airport or port, after the customs confirmation. The FAQ lists this as possible — it does not say which airports or which shops offer it.",
+    detail: "Handed over inside the departure airport or port, after the customs confirmation. Narita, Haneda and Kansai now list cash refund kiosks and counters (see the airport table), but each airport also warns that some shops are not covered — so the shop still decides.",
   },
   {
     method: "Who decides",
@@ -327,7 +402,7 @@ const taxFreeStores = [
     examples: "Don Quijote",
     howToCheck:
       "Don Quijote's own English tax-free page states that only non-residents qualify, that the minimum is ¥5,000 excluding tax, and that the original passport is required — copies and photos are not accepted (donki.com, checked " +
-      OFFICIAL_CHECKED +
+      STORE_CHECKED +
       "). On that date the page still described the pre-November rules, including the ¥500,000 consumables band, so take the dates from this page and the branch list from theirs.",
   },
   {
@@ -335,24 +410,20 @@ const taxFreeStores = [
     examples: "UNIQLO",
     howToCheck:
       "UNIQLO's own tax-free page lists three conditions — a foreign passport, a stay of less than six months, and a purchase of ¥5,000 or more — and its FAQ sends you to the store locator, because not every branch is eligible (uniqlo.com, checked " +
-      OFFICIAL_CHECKED +
+      STORE_CHECKED +
       ").",
   },
   {
     type: "Homeware",
     examples: "MUJI",
     howToCheck:
-      "MUJI's branch pages and the symbol mark at the entrance. Its tax-free page was not confirmed on " +
-      OFFICIAL_CHECKED +
-      ", so nothing about a particular branch is stated here — ask at the register, which is where the sale is rung up in most MUJI stores.",
+      "MUJI's branch pages and the symbol mark at the entrance. Nothing about a particular branch is stated here — ask at the register, which is where the sale is rung up in most MUJI stores.",
   },
   {
     type: "Electronics",
     examples: "Bic Camera, Yodobashi Camera, the Akihabara chains",
     howToCheck:
-      "The in-store signage and the chain's visitor information counter. Neither chain's tax-free page could be read on " +
-      OFFICIAL_CHECKED +
-      ". This is the category where 10% on one purchase is worth the most, so it is worth asking before you choose a branch.",
+      "The in-store signage and the chain's visitor information counter. This is the category where 10% on one purchase is worth the most, so it is worth asking before you choose a branch.",
   },
   {
     type: "Drugstores",
@@ -369,7 +440,7 @@ const eligibleItems = [
   },
   {
     category: "Clothing, bags and shoes",
-    notes: "Any combination reaching ¥5,000 before tax in one shop on one day. Do not wear the shoes before you fly.",
+    notes: "Any combination reaching ¥5,000 before tax in one shop on one day. Non-consumables may be worn or used in Japan, as long as they leave with you and are in hand at the airport kiosk.",
   },
   {
     category: "Cosmetics and medicine",
@@ -426,8 +497,8 @@ const rules = [
     ),
   },
   {
-    title: "Do not use tax-free goods in Japan",
-    desc: "The exemption exists because the goods are leaving. The special sealed packaging on consumables goes away on 1 November 2026, but the rule behind it does not: if you have used any of it, tell a customs officer rather than using the terminal.",
+    title: "Do not consume tax-free food, drink or cosmetics in Japan",
+    desc: "The exemption exists because the goods are leaving. The special sealed packaging on consumables goes away on 1 November 2026, but the rule behind it does not: if you have eaten, drunk or used any of it, tell a customs officer rather than using the terminal. Non-consumables may be used here as long as they leave with you.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -462,12 +533,16 @@ const rules = [
 
 const faqItems = [
   {
-    q: "How does tax free shopping work in Japan from November 2026?",
-    a: `Spend ¥5,000 or more before tax in one shop on one day and show your original passport, and Japan's consumption tax — 10%, or 8% on food and non-alcoholic drink — is refunded on that purchase. For anything bought from ${REFUND_START} you pay the tax-inclusive price in the shop, then present your passport at a tax-free procedure terminal in the international departure lobby, before you check your bags, and the shop pays the refund once customs has confirmed the goods are leaving Japan — within 90 days of the purchase date. (National Tax Agency and Japan Tourism Agency, checked ${OFFICIAL_CHECKED}.)`,
+    q: "How does tax-free shopping work in Japan from November 2026?",
+    a: `Spend ¥5,000 or more before tax in one shop on one day and show your original passport, and Japan's consumption tax — 10%, or 8% on food and non-alcoholic drink — is refunded on that purchase. For anything bought from ${REFUND_START} you pay the tax-inclusive price in the shop, then present your passport at a tax-free procedure terminal in the international departure lobby, before you check your bags, and the shop pays the refund once customs has confirmed the goods are leaving Japan — within 90 days of the purchase date. (National Tax Agency and Japan Tourism Agency, checked ${CHECKED_ISO}.)`,
   },
   {
-    q: "Do you still get tax-free at the register after November 2026?",
-    a: `No. For anything bought from ${REFUND_START} you pay the same tax-inclusive price as a Japanese shopper at the register, and the consumption tax is refunded only after customs confirms the goods at your departure, which is why the new system is called the refund method. The purchase date decides it, not your travel date: something bought on 31 October 2026 still came off at the till, and something bought the next morning does not. (Japan Tourism Agency traveller page, checked ${REFUND_RECHECKED}.)`,
+    q: "Where do I get the tax refund at the airport?",
+    a: `Two places. The customs confirmation is at a tax-free procedure kiosk in the international departure lobby before bag drop — Narita T1 4F, T2 3F and T3 2F; Haneda T2 and T3 3F; Kansai T1 4F and T2 1F, according to Japan Customs' kiosk map. The money itself comes from the shop's refund operator: by card, bank or app as set up in the shop, or in cash at airport refund kiosks — after security at Haneda, after passport control at Kansai, and before or after security at Narita — only if your shop is covered. (Japan Customs and the airports' tax refund pages, checked ${CHECKED_ISO}.)`,
+  },
+  {
+    q: "Can I still get tax-free at the store?",
+    a: `No. For anything bought from ${REFUND_START} you pay the same tax-inclusive price as a Japanese shopper at the register, and the consumption tax is refunded only after customs confirms the goods at your departure, which is why the new system is called the refund method. The purchase date decides it, not your travel date: something bought on 31 October 2026 still came off at the till, and something bought the next morning does not. The one place the price is still tax-free at the till is the airport duty-free shops after passport control, which need no refund procedure at all. (Japan Tourism Agency traveller page and Kansai Airport, checked ${CHECKED_ISO}.)`,
   },
   {
     q: "How long does the tax refund take?",
@@ -486,8 +561,8 @@ const faqItems = [
     a: `Yes. Nothing about who qualifies or how much you get back has changed: non-residents still get the full 10% consumption tax, or 8% on food and non-alcoholic drink, on purchases of ¥5,000 or more before tax in one shop on one day. What changed on ${REFUND_START} is only where the money comes off — the shop charges the tax-inclusive price and refunds it after a customs confirmation at the airport, instead of discounting it at the till. The date that decides which version applies to you is the purchase date, not your travel date.`,
   },
   {
-    q: "What is the minimum purchase for tax free in Japan?",
-    a: `¥5,000 before tax, per shop, per day. The Japan Tourism Agency states the threshold as purchases totalling 5,000 yen or more excluding tax at a single store on a single day, so two ¥3,000 purchases in two different shops do not qualify and neither do two ¥3,000 days in the same shop. There is no upper limit for purchases made from ${REFUND_START}: the ¥500,000 per-shop-per-day cap on consumables is abolished on that date, along with the general-goods and consumables split itself. (Checked ${OFFICIAL_CHECKED}.)`,
+    q: "What is the minimum purchase for tax-free?",
+    a: `¥5,000 before tax, per shop, per day. The Japan Tourism Agency states the threshold as purchases totalling 5,000 yen or more excluding tax at a single store on a single day, so two ¥3,000 days in the same shop do not qualify, and two ¥3,000 purchases in two different shops qualify only if both shops entrust the procedure to the same tax-free procedure counter, which may combine that day's purchases. There is no upper limit for purchases made from ${REFUND_START}: the ¥500,000 per-shop-per-day cap on consumables is abolished on that date, along with the general-goods and consumables split itself. (Checked ${OFFICIAL_CHECKED}.)`,
   },
   {
     q: "How does the new tax refund system work at the airport?",
@@ -499,7 +574,7 @@ const faqItems = [
   },
   {
     q: "Can I get the refund at Kansai or Fukuoka airport?",
-    a: `The customs confirmation, yes. The Japan Tourism Agency says tax-free procedure terminals are installed in international departure lobbies before baggage check-in, and Kansai and Fukuoka are both named among the seven airports — ${VJW_AIRPORTS} — where the same confirmation can alternatively be done online through Visit Japan Web, in the lobby's dedicated wireless area before security. Whether cash is handed over at that particular airport is a separate question and is not published per airport: cash inside the departure airport or port is one of the methods the Agency's FAQ names, but the method is each shop's choice, so ask in the shop before you pay. (Checked ${OFFICIAL_CHECKED}.)`,
+    a: `The customs confirmation, yes. The Japan Tourism Agency says tax-free procedure terminals are installed in international departure lobbies before baggage check-in, and Kansai and Fukuoka are both named among the seven airports — ${VJW_AIRPORTS} — where the same confirmation can alternatively be done online through Visit Japan Web, in the lobby's dedicated wireless area before security. At Kansai the kiosks are on Terminal 1, 4F and Terminal 2, 1F, and if your shop offers a cash refund at KIX it is paid in yen after passport control (T1 3F counter 07:00–24:00, plus kiosks in both terminals). Fukuoka's kiosk is on 3F of the international terminal; cash there depends on the shop's refund operator, so ask in the shop before you pay. (Japan Customs and Kansai Airport, checked ${CHECKED_ISO}.)`,
   },
   {
     q: "What happens if I pack tax-free items in checked luggage?",
@@ -515,11 +590,11 @@ const faqItems = [
   },
   {
     q: "Can I open or use tax-free purchases in Japan?",
-    a: `No. The exemption is conditional on the goods leaving Japan, and from ${REFUND_START} the check happens at the airport with the goods in front of you. Consumables no longer have to be sealed in the shop's special packaging from that date, but using them here still voids the refund — and because the confirmation is judged per purchase record, one opened item disqualifies everything on that receipt. If you have used something, say so to a customs officer rather than putting the purchase through a terminal.`,
+    a: `Not food, drink, cosmetics or medicine. The exemption is conditional on the goods leaving Japan, and from ${REFUND_START} the check happens at the airport with the goods in front of you. Consumables no longer have to be sealed in the shop's special packaging from that date, but consuming them here still voids the refund — and because the confirmation is judged per purchase record, one used item disqualifies everything on that receipt; say so to a customs officer rather than using a terminal. Non-consumables such as clothes or a camera may be used in Japan, as long as they leave with you. (Japan Tourism Agency departure FAQ, checked ${CHECKED_ISO}.)`,
   },
   {
     q: "Is Don Quijote tax-free for tourists?",
-    a: `Don Quijote's own English tax-free page states that only non-residents qualify, that the minimum is ¥5,000 excluding tax, and that the original passport has to be presented — copies and photos are not accepted (donki.com, checked ${OFFICIAL_CHECKED}). On that date the page still described the pre-November rules, so use the branch information from Don Quijote and the dates from the Japan Tourism Agency. For purchases from ${REFUND_START} the customs confirmation at the airport applies at Don Quijote like anywhere else, and the refund method is that store's choice — ask at the counter.`,
+    a: `Don Quijote's own English tax-free page states that only non-residents qualify, that the minimum is ¥5,000 excluding tax, and that the original passport has to be presented — copies and photos are not accepted (donki.com, checked ${STORE_CHECKED}). On that date the page still described the pre-November rules, so use the branch information from Don Quijote and the dates from the Japan Tourism Agency. For purchases from ${REFUND_START} the customs confirmation at the airport applies at Don Quijote like anywhere else, and the refund method is that store's choice — ask at the counter.`,
   },
   {
     q: "Do I need to declare tax-free goods at customs?",
@@ -533,21 +608,18 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
   return (
     <>
       <Head>
-        <title>Tax-Free Shopping in Japan 2026: New Refund System Explained</title>
-        <meta
-          name="description"
-          content="Tax-free shopping in Japan from 1 Nov 2026: pay the 10% tax in the shop, get it refunded after a customs check at departure within 90 days. Fees, timing."
-        />
+        <title>{PAGE_TITLE}</title>
+        <meta name="description" content={PAGE_DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/tax-free-shopping-japan" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Tax-Free Shopping in Japan 2026: New Refund System Explained" />
+        <meta property="og:title" content={PAGE_H1} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/tax-free-shopping-japan" />
-        <meta property="og:description" content="Tax-free shopping in Japan from 1 Nov 2026: pay the 10% tax in the shop, get it refunded after a customs check at departure within 90 days. Fees, timing." />
+        <meta property="og:description" content={PAGE_DESCRIPTION} />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Japan Travel Kit" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Tax-Free Shopping in Japan 2026: New Refund System Explained" />
-        <meta name="twitter:description" content="Tax-free shopping in Japan from 1 Nov 2026: pay the 10% tax in the shop, get it refunded after a customs check at departure within 90 days. Fees, timing." />
+        <meta name="twitter:title" content={PAGE_H1} />
+        <meta name="twitter:description" content={PAGE_DESCRIPTION} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -567,7 +639,7 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/money/tax-free-shopping-japan",
-              headline: "Tax-Free Shopping in Japan 2026: New Refund System Explained",
+              headline: PAGE_H1,
               description:
                 "Japan tax free shopping under the refund system that applies from 1 November 2026: you pay the tax in the shop, claim it after a customs check at departure, and the shop decides how, when and with what fee it is refunded.",
               updated,
@@ -617,7 +689,7 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tax-Free Shopping in Japan 2026: <br />New Refund System Explained
+            {PAGE_H1}
           </h1>
           <p className={styles.heroSubtitle}>
             From {REFUND_START} you pay the 10% consumption tax in the shop and get it back
@@ -655,22 +727,25 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
           <div className={styles.verdictBody}>
             <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
               <strong>
-                Tax-free shopping in Japan is a refund from {REFUND_START}: you pay the full price
-                including the 10% consumption tax (8% on food and drink) at the register, then get
-                it back after a customs check at departure within 90 days of the purchase.
+                Since {REFUND_START}, tax-free shopping in Japan works as a refund: you pay the full
+                price including the 10% consumption tax (8% on food and drink) in the shop, then get
+                it back after scanning your passport at a customs kiosk at the airport, before bag
+                drop, within 90 days of the purchase.
               </strong>{" "}
-              On departure, before you check your bags, you scan your passport at a tax-free
-              procedure terminal at the airport or seaport with the goods in hand, within 90
-              days of the purchase date. The shop or its refund operator then pays the 10% (8%
-              on food and drink) by card, bank transfer, app or cash at the port, on its own
-              timetable and fee terms — there is no official time limit, and the government
-              charges no fee (Japan Tourism Agency, checked {REFUND_RECHECKED}).
+              <strong>
+                It applies to purchases of ¥5,000 or more before tax in one shop on one day, by
+                non-residents — foreign visitors on short-stay (Temporary Visitor), diplomatic or
+                official status, and Japanese nationals who have lived abroad for 2 years or more.
+              </strong>{" "}
+              The shop or its refund operator then pays the tax back by card, bank transfer, app
+              or cash at the airport, on its own timetable and fee terms — there is no official
+              time limit, and the government charges no fee (National Tax Agency and Japan Tourism
+              Agency, checked {CHECKED_ISO}).
             </p>
             <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-              To qualify at all you need ¥5,000 or more before tax in a single shop on a single
-              day and a non-resident passport (National Tax Agency, checked {OFFICIAL_CHECKED}).
               Purchases made up to 31 October 2026 are the exception and still came off at the
-              till, so a trip that straddles the date has both systems running in it.
+              till, and airport duty-free shops after passport control are still tax-free at the
+              till — no refund procedure needed.
             </p>
             <div className={styles.verdictGrid}>
               <div className={styles.verdictStat}>
@@ -690,85 +765,39 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
                 <p className={styles.verdictStatValue}>The airport, before bag drop, within 90 days</p>
               </div>
             </div>
-            {/* P01 (29 Nov 2026): the first booking button on the page — the shopping-day tour (Klook 6.5% band). */}
-            <p className={styles.bodyText} style={{ marginTop: "1rem", marginBottom: "0.5rem" }}>
-              Planning a whole shopping day in Tokyo? A chartered car with four stops you pick from a list
-              that includes Isetan Shinjuku, Takashimaya and LAOX keeps the bags off the trains.
-            </p>
-            <div className={styles.pickCtaRow}>
-              <KlookLink href={tokyoPrivateShoppingTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Tokyo private shopping day on Klook →
-              </KlookLink>
-            </div>
           </div>
         </div>
 
-        <EsimCtaTop />
+        {/* F (6 Dec 2026): directly under the answer — shopping-district tours (6.5%), airport
+            access (5%), luggage delivery (5%) and the Klook eSIM (20%). */}
+        <KlookTripPrep
+          label="Book before your shopping day"
+          heading="Book Before Your Shopping Day"
+          intro="Guided walks in Ginza, Akihabara and Shinsaibashi, a booked seat to Narita, Haneda or Kansai for the kiosk before check-in, a courier for the cases, and data for Visit Japan Web:"
+          items={taxFreeShoppingDayPrep}
+        />
+        <p className={styles.bodyText} style={{ fontSize: "0.86rem" }}>
+          Sending the cases ahead? Collect them at the airport counter before the kiosk — how hotel-to-airport
+          delivery works, with cut-offs and prices, is in our{" "}
+          <Link href="/guides/transport/japan-luggage-delivery" style={{ color: "var(--text)", fontWeight: 600 }}>
+            Japan luggage delivery guide
+          </Link>
+          .
+        </p>
 
-        {/* Fee question (19 Nov 2026, C01) — the question searchers type, answered first */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Fees</span>
-          <h2 className={styles.sectionTitle}>What Is the Fee for Tax-Free Refunds in Japan?</h2>
-          <p className={styles.bodyText}>
-            <strong>
-              The Japanese government charges no fee for a tax-free refund, but a refund operator&apos;s fee
-              can be deducted from the 10% (or 8%) you get back, because the Japan Tourism Agency leaves it to
-              each shop whether the traveller or the shop pays it.
-            </strong>{" "}
-            So the fee is a shop-by-shop question: ask at the counter whether anything is deducted, and by which
-            method the refund is paid, before you hand over your passport.
-          </p>
-          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Who", "Fee", "What the Japan Tourism Agency states"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {feeRows.map((row, i) => (
-                    <tr key={row.who}>
-                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.who}</strong> : row.who}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.fee}</strong> : row.fee}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {FEE_CHECKED_ISO} · Sources:{" "}
-            <a href={JTA_SHOP_FAQ_URL} target="_blank" rel="noopener">Japan Tourism Agency refund FAQ (Q17)</a>,{" "}
-            <a href={JTA_TRAVELLER_URL} target="_blank" rel="noopener">Japan Tourism Agency traveller page</a>.
-            A card refund also passes through your card issuer&apos;s currency conversion — the{" "}
-            <Link href="/guides/money/best-travel-card-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
-              best travel card for Japan
-            </Link>{" "}
-            guide compares those rates, and{" "}
-            <Link href="/guides/money/cash-vs-card-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
-              cash vs card in Japan
-            </Link>{" "}
-            covers when yen is still needed.
-          </p>
-        </section>
+        <EsimCtaTop />
 
         {/* (1) The before / after comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The 2026 change</span>
-          <h2 className={styles.sectionTitle}>Is Japan Still Tax Free for Tourists?</h2>
+          <h2 className={styles.sectionTitle}>Can I Still Get Tax-Free at the Store?</h2>
           <p className={styles.bodyText}>
-            <strong>Yes — the exemption is intact, and only the mechanics changed.</strong> Who
-            qualifies, the ¥5,000 floor and the 10% (or 8%) you get back are all the same as
-            before. From {REFUND_START} Japan moved from an exemption at the till to a refund
-            at the border, and the date that decides which version applies is the{" "}
-            <strong>purchase date</strong>, not the travel date. Buy on 31 October and the tax
-            never leaves your pocket; buy the next morning and you pay it in the shop and
-            claim it back on the way out. Every row below is from the Japan Tourism Agency and
-            the Ministry of Finance, read {OFFICIAL_CHECKED}.
+            <strong>No — for anything bought from {REFUND_START} you pay the full tax-inclusive
+            price at the store and get the 10% (or 8%) back only after the customs check at
+            departure.</strong> Who qualifies, the ¥5,000 floor and the amount you get back are
+            the same as before; the date that decides which version applies is the{" "}
+            <strong>purchase date</strong>, not the travel date. The one exception is airport
+            duty-free after passport control, which is still tax-free at the till.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -781,17 +810,23 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
                   </tr>
                 </thead>
                 <tbody>
-                  {changeRows.map((row) => (
+                  {changeRows.map((row, i) => (
                     <tr key={row.thing}>
-                      <td className={styles.tdProvider}>{row.thing}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.before}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.after}</td>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.thing}</strong> : row.thing}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{i === 0 ? <strong>{row.before}</strong> : row.before}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{i === 0 ? <strong>{row.after}</strong> : row.after}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {CHECKED_ISO} · Sources:{" "}
+            <a href={JTA_TRAVELLER_URL} target="_blank" rel="noopener">Japan Tourism Agency traveller page</a>,{" "}
+            <a href={JTA_DEPARTURE_FAQ_URL} target="_blank" rel="noopener">Japan Tourism Agency departure FAQ</a>,{" "}
+            <a href={NTA_6559_URL} target="_blank" rel="noopener">National Tax Agency No.6559</a>.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Three things are quietly better under the new system. The ¥500,000 daily cap on
             consumables goes, as does the split between general goods and consumables that
@@ -806,9 +841,11 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
         {/* How it works */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Step by step</span>
-          <h2 className={styles.sectionTitle}>How Does Tax Free Shopping Work in Japan from November 2026?</h2>
+          <h2 className={styles.sectionTitle}>How Does Tax-Free Shopping Work in Japan from November 2026?</h2>
           <p className={styles.bodyText}>
-            Japan charges a 10% consumption tax on most things and 8% on food and
+            <strong>You pay the tax-inclusive price in the shop with your passport, scan the
+            passport at a customs kiosk at the airport before bag drop within 90 days, and the
+            shop&apos;s refund operator then pays the 10% (or 8%) back.</strong> Japan charges a 10% consumption tax on most things and 8% on food and
             non-alcoholic drink. Its tourist exemption covers that tax in full on qualifying
             purchases, and under the refund system the whole procedure fits in six steps — four
             in the shop and two on the way out.
@@ -829,12 +866,15 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
         {/* Minimum spend + conditions table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The conditions</span>
-          <h2 className={styles.sectionTitle}>What Is the Minimum Purchase for Tax Free in Japan?</h2>
+          <h2 className={styles.sectionTitle}>What Is the Minimum Purchase for Tax-Free?</h2>
           <p className={styles.bodyText}>
             <strong>¥5,000 before tax, per shop, per day.</strong> The Japan Tourism Agency
             puts it as purchases totalling 5,000 yen or more excluding tax at a single store
-            on a single day — which is why a ¥3,000 purchase in two different shops gets you
-            nothing, and neither does ¥3,000 today and ¥3,000 tomorrow in the same shop. The
+            on a single day — so ¥3,000 today and ¥3,000 tomorrow in the same shop gets you
+            nothing, and a ¥3,000 purchase in two different shops counts only if both shops
+            entrust the procedure to the same tax-free procedure counter, which may combine
+            that day&apos;s purchases (Japan Tourism Agency and National Tax Agency, checked{" "}
+            {CHECKED_ISO}). The
             practical consequence is that a tax-free day means fewer, larger stops rather
             than browsing everywhere, and that department stores are easy mode: every
             receipt from the same store on the same day counts toward the one total.
@@ -1095,7 +1135,49 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
         {/* (2) The airport procedure, in order */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>At the airport</span>
-          <h2 className={styles.sectionTitle}>How Does the New Tax Refund System Work at the Airport?</h2>
+          <h2 className={styles.sectionTitle}>Where Do I Get the Tax Refund at the Airport?</h2>
+          <p className={styles.bodyText}>
+            <strong>The customs confirmation is at a tax-free procedure kiosk in the
+            international departure lobby before bag drop — Narita T1 4F, T2 3F and T3 2F,
+            Haneda T2 and T3 3F, Kansai T1 4F and T2 1F — and the cash, where your shop offers
+            it, comes from refund kiosks mostly after security.</strong> A card, bank or app
+            refund follows the shop&apos;s own process instead. The scan itself takes a few
+            seconds, according to the Japan Tourism Agency; a red result and a customs
+            inspection is what takes time.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Airport</th>
+                    <th>Customs kiosk (step 1, before bag drop)</th>
+                    <th>Cash refund point (step 2, if your shop offers it)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {airportRows.map((row, i) => (
+                    <tr key={row.airport}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.airport}</strong> : row.airport}</td>
+                      <td style={{ fontSize: "0.83rem" }}>{i === 0 ? <strong>{row.kiosk}</strong> : row.kiosk}</td>
+                      <td style={{ fontSize: "0.83rem" }}>{i === 0 ? <strong>{row.cash}</strong> : row.cash}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {CHECKED_ISO} · Sources:{" "}
+            <a href={CUSTOMS_MAP_URL} target="_blank" rel="noopener">Japan Customs kiosk map</a>,{" "}
+            <a href={NARITA_REFUND_URL} target="_blank" rel="noopener">Narita Airport tax refund</a>,{" "}
+            <a href={HANEDA_REFUND_URL} target="_blank" rel="noopener">Haneda Airport tax refund</a>,{" "}
+            <a href={KIX_REFUND_URL} target="_blank" rel="noopener">Kansai Airport tax refund</a>. Each airport
+            notes that some shops are not covered by its cash kiosks — the refund method is the shop&apos;s.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "2.5rem" }}>
+            How Does the New Tax Refund System Work at the Airport?
+          </h3>
           <p className={styles.bodyText}>
             <strong>Scan your passport at a tax-free procedure terminal in the international
             departure lobby before you check your bags, and go to the customs inspection area
@@ -1162,6 +1244,57 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
           </p>
         </section>
 
+        {/* Fee question (19 Nov 2026, C01) — the question searchers type, answered first */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Fees</span>
+          <h2 className={styles.sectionTitle}>What Is the Fee for Tax-Free Refunds in Japan?</h2>
+          <p className={styles.bodyText}>
+            <strong>
+              The Japanese government charges no fee for a tax-free refund, but a refund operator&apos;s fee
+              can be deducted from the 10% (or 8%) you get back, because the Japan Tourism Agency leaves it to
+              each shop whether the traveller or the shop pays it.
+            </strong>{" "}
+            So the fee is a shop-by-shop question: ask at the counter whether anything is deducted, and by which
+            method the refund is paid, before you hand over your passport.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Who", "Fee", "What the Japan Tourism Agency states"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {feeRows.map((row, i) => (
+                    <tr key={row.who}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.who}</strong> : row.who}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.fee}</strong> : row.fee}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {FEE_CHECKED_ISO} · Sources:{" "}
+            <a href={JTA_SHOP_FAQ_URL} target="_blank" rel="noopener">Japan Tourism Agency refund FAQ (Q17)</a>,{" "}
+            <a href={JTA_TRAVELLER_URL} target="_blank" rel="noopener">Japan Tourism Agency traveller page</a>.
+            A card refund also passes through your card issuer&apos;s currency conversion — the{" "}
+            <Link href="/guides/money/best-travel-card-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              best travel card for Japan
+            </Link>{" "}
+            guide compares those rates, and{" "}
+            <Link href="/guides/money/cash-vs-card-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              cash vs card in Japan
+            </Link>{" "}
+            covers when yen is still needed.
+          </p>
+        </section>
+
         {/* (4) How the refund is paid */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Getting the money</span>
@@ -1195,9 +1328,10 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Two things are <strong>not officially published</strong> and are not stated on this
-            page: how long a shop has to pay a refund out, and which individual shops or
-            airports hand over cash. Any page quoting a number of days for either is not
-            quoting the Japan Tourism Agency.
+            page: how long a shop has to pay a refund out, and which individual shops can
+            be paid in cash at the airport. The airports publish where their cash kiosks
+            are, not which shops they serve, and any page quoting a number of days for a
+            card or bank refund is not quoting the Japan Tourism Agency.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "2.5rem" }}>
             How Long Does the Tax Refund Take, and Is There a Fee?
@@ -1348,7 +1482,9 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>Where These Figures Come From</h2>
           <p className={styles.bodyText}>
             Every rate, threshold and deadline on this page was read off a primary official
-            source on {OFFICIAL_CHECKED}: the <strong>National Tax Agency</strong> for the
+            source — the National Tax Agency, Japan Tourism Agency, Japan Customs and airport
+            pages re-read on {OFFICIAL_CHECKED}, JNTO and the Ministry of Finance on 28 Oct
+            2026: the <strong>National Tax Agency</strong> for the
             consumption tax rates (No.6303) and for the definition of an eligible purchaser
             (No.6559), the{" "}
             <strong>Japan Tourism Agency&apos;s consumption-tax-free shop site</strong> —

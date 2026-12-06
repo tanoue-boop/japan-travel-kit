@@ -13702,3 +13702,65 @@ export const klookVsKkdaySameDayCards: KlookSameDayCard[] = [
     why: "Both platforms deliver vouchers and QR codes to an app, so data from the moment you land is what makes either one usable in Japan.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Tax-free shopping, "Book before your shopping day" (task-jtk-20261206-03, F) —
+// directly under the answer on tax-free-shopping-japan. Shopping-district guided tours
+// (6.5%: Ginza, Akihabara, Shinsaibashi/Namba), airport access (5%: Narita, Haneda,
+// Kansai), luggage delivery (5%, with the japan-luggage-delivery guide) and the Klook
+// eSIM (20%). One new URL: 171316, confirmed as a live en-US listing ("Tokyo Private
+// Tour: Tsukiji Food Tour, Ginza Walk & OxygenSpa") through the www.klook.com search
+// index on 6 Dec 2026; the rest are existing tracking links. No ad id (spare empty),
+// no Klook price.
+// ---------------------------------------------------------------------------
+
+/** Private half day: Tsukiji food stops and a walk through Ginza's shopping streets (6.5%). */
+export const ginzaTsukijiPrivateWalk: KlookTour = {
+  title: "Tokyo private tour: Tsukiji food stops and a Ginza walk",
+  desc: "A private guide for Tsukiji's outer market and the Ginza shopping streets, with a Kabukiza photo stop",
+  url: klookLink("https://www.klook.com/en-US/activity/171316-tokyo-private-tour-tsukiji-food-tour-ginza-walk-oxygenspa/"),
+};
+
+export const taxFreeShoppingDayPrep: KlookTripPrepItem[] = [
+  {
+    label: ginzaTsukijiPrivateWalk.title,
+    ctaLabel: "Check the Ginza walk →",
+    url: ginzaTsukijiPrivateWalk.url,
+    why: "Ginza's department stores each run one tax-free desk for the whole building, so a guided morning there pairs with an afternoon clearing the ¥5,000-per-shop minimum.",
+  },
+  {
+    label: akihabaraElectricTownWalk.title,
+    ctaLabel: "Check the Akihabara walk →",
+    url: akihabaraElectricTownWalk.url,
+    why: "Electronics are where 10% on one purchase is worth most; a guide shows you the district before you pick which store the big purchase comes from.",
+  },
+  {
+    label: osakaPrivateWalkingTour.title,
+    ctaLabel: "Check the Shinsaibashi / Namba guide →",
+    url: osakaPrivateWalkingTour.url,
+    why: "A private guide for the Shinsaibashi-suji arcade and Namba end of Osaka, on a route you set around the shops you want.",
+  },
+  {
+    ...tripPrepProducts.naritaLimousine,
+    why: "Departure day: the refund needs you at the Narita kiosk before check-in with every purchase in hand; the bus takes the cases in the hold.",
+  },
+  {
+    ...tripPrepProducts.hanedaLimousine,
+    why: "The Haneda version — kiosks are on 3F of Terminals 2 and 3, before security. Check the listing's stops match your hotel.",
+  },
+  {
+    ...tripPrepProducts.haruka,
+    why: "Kansai Airport from Kyoto or Osaka with a reserved seat; the kiosks are on Terminal 1, 4F before security.",
+  },
+  {
+    label: tokyoHotelAirportLuggageDelivery.title,
+    ctaLabel: "Check hotel ⇄ airport delivery →",
+    url: tokyoHotelAirportLuggageDelivery.url,
+    why: "Send the case to Narita or Haneda and collect it at the airport counter — then scan your passport with the purchases in hand before you check it in.",
+    guide: { href: "/guides/transport/japan-luggage-delivery", label: "How luggage delivery works" },
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Visit Japan Web can replace the kiosk at Narita, Haneda, Kansai and four other airports, and it needs data on your phone in the departure lobby.",
+  },
+];

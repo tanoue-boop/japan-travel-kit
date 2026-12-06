@@ -628,6 +628,16 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             </Link>
             .
           </p>
+          <p className={styles.bodyText}>
+            Planning a big shopping day? From 1 November 2026 shops charge the full price including the 10%
+            consumption tax and refund it only after a customs check at departure, so you front the tax in yen or on
+            your card — how the refund works, the ¥5,000-per-shop minimum and where to claim it at the airport are in
+            our guide to{" "}
+            <Link href="/guides/money/tax-free-shopping-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              tax-free shopping in Japan
+            </Link>
+            .
+          </p>
         </section>
 
         <EsimCtaBottom />
