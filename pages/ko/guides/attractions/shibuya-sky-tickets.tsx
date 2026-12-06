@@ -26,6 +26,7 @@ import {
   shibuyaSkyDayTripPrep,
   shibuyaSkySameDayCards,
   shibuyaSkySameDayPrep,
+  shibuyaSkySkytreeCard,
   shibuyaSkyTicketUrl,
   tokyoSightseeingBusTour,
   type KlookSameDayCard,
@@ -366,7 +367,15 @@ const dayTripPrepAll: KlookTripPrepItem[] = shibuyaSkyDayTripPrep.map((item, i) 
 // English page — Shibuya hotels (6.5%), the Shibuya go-kart (5%) and the Shinjuku night food
 // tour (6.5%). Labels reuse the blocks below; those blocks drop the two items that moved up.
 // The subway ticket and eSIM go back to the same-day list (the eSIM card stays below the CTA).
+// P01 (2026-12-06): TOKYO SKYTREE (5%) first — the same "Tokyo view ticket" search as the
+// SHIBUYA SKY (2%) button above, for a reader whose slot has gone. lib/klook-links.ts shibuyaSkySkytreeCard.
 const sameDayCards: KlookSameDayCard[] = [
+  withKlookLocale(shibuyaSkySkytreeCard, LOCALE, {
+    kind: "다른 전망대",
+    label: "도쿄 스카이트리 입장권",
+    ctaLabel: "스카이트리 티켓 보기 →",
+    why: "원하는 시부야 스카이 시간대가 매진됐다면: 스카이트리 350m 덴보 데크 일시 지정권이며, 같은 상품에서 450m 덴보 갤러리아도 선택할 수 있습니다.",
+  }),
   { ...withKlookLocale(shibuyaSkySameDayCards[0], LOCALE), label: dayTripPrepAll[0].label, ctaLabel: dayTripPrepAll[0].ctaLabel, kind: "숙소", why: "일몰 시간대 관람은 해가 진 뒤에 끝납니다. 시부야에 묵으면 걸어서 돌아갈 수 있습니다." },
   withKlookLocale(shibuyaSkySameDayCards[1], LOCALE, {
     kind: "체험",

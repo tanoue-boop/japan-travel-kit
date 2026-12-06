@@ -708,7 +708,8 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
           </div>
         </div>
 
-        {/* R01: the 6.5% / 5% / 20% bookings of the same day, directly under the 2% ticket CTA. */}
+        {/* R01: the 6.5% / 5% / 20% bookings of the same day, directly under the 2% ticket CTA.
+            P01 (6 Dec 2026): first card is now TOKYO SKYTREE (5%), the same view-ticket search. */}
         <KlookSameDayCards
           heading="Book the Rest of Your Shibuya Day"
           cards={shibuyaSkyAnswerCards}

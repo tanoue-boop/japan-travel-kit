@@ -6082,7 +6082,21 @@ export const shibuyaSkySameDayCards: KlookSameDayCard[] = [
 // 27 Nov 2026 (R10): the first card is now the Shibuya night tour (6.5%) rather than the
 // Shibuya hotel search — the page's HotelStayBlock sits directly below these cards and
 // already carries the hotels, so the hotel card was the same 6.5% product twice.
+// 6 Dec 2026 (task-jtk-20261206-P01): a fourth card, first in the row — TOKYO SKYTREE
+// (activity 41352, paid at 5% on 29 Oct, 6 Nov, 13 Nov and 15 Nov 2026 in Klook's ticket
+// list) as the same "Tokyo view ticket" search for a reader whose Shibuya Sky (2%) slot is
+// gone. Klook clicks on the page id (1528118) were 54 in 28 Nov–4 Dec, almost all on the
+// 2% button. No price.
+export const shibuyaSkySkytreeCard: KlookSameDayCard = {
+  label: skytreeTicket.title,
+  kind: "Another Tokyo view",
+  ctaLabel: "Check Skytree tickets →",
+  url: skytreeTicket.url,
+  why: "If your Shibuya Sky slot has gone: timed entry to Skytree's 350 m Tembo Deck, with the 450 m Tembo Galleria on the same listing.",
+};
+
 export const shibuyaSkyAnswerCards: KlookSameDayCard[] = [
+  shibuyaSkySkytreeCard,
   {
     ...tripPrepProducts.shibuyaBarTour,
     kind: "Night tour",
