@@ -208,6 +208,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/jr-east-pass",
           "/zh-tw/guides/transport/hokuriku-arch-pass",
           "/zh-tw/guides/transport/kintetsu-rail-pass",
+          "/zh-tw/guides/transport/jr-kyushu-rail-pass",
           "/zh-tw/guides/esim/best-esim-japan",
           "/zh-tw/guides/esim/japan-airport-sim-cards",
         ],
@@ -314,6 +315,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "北陸拱型鐵路周遊券連續 7 天成人 ¥35,000、兒童 ¥17,500。可搭東京–敦賀的北陸新幹線、雷鳥號、HARUKA 與成田特快，不含東海道新幹線。東京 → 金澤 → 京都 → 大阪單獨購票 ¥23,380，加上長程來回才划算。",
       "/zh-tw/guides/transport/kintetsu-rail-pass":
         "近鐵電車周遊券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另購，JR Pass 不能搭近鐵。大阪–奈良來回 ¥1,360 不划算，同一天走大阪、奈良、京都（¥2,580）可省 ¥680。",
+      "/zh-tw/guides/transport/jr-kyushu-rail-pass":
+        "JR九州鐵路周遊券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日後價格不變。從博多來回長崎與由布院單獨購票 ¥25,240，兩趟長程就划算。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
       "/zh-tw/guides/esim/japan-airport-sim-cards":
@@ -439,6 +442,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/jr-east-pass",
           "/zh-cn/guides/transport/hokuriku-arch-pass",
           "/zh-cn/guides/transport/kintetsu-rail-pass",
+          "/zh-cn/guides/transport/jr-kyushu-rail-pass",
           "/zh-cn/guides/esim/best-esim-japan",
           "/zh-cn/guides/esim/japan-airport-sim-cards",
         ],
@@ -545,6 +549,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "北陆拱型铁路周游券连续 7 天成人 ¥35,000、儿童 ¥17,500。可乘东京–敦贺的北陆新干线、雷鸟号、HARUKA 与成田特快，不含东海道新干线。东京 → 金泽 → 京都 → 大阪单独购票 ¥23,380，加上长途往返才划算。",
       "/zh-cn/guides/transport/kintetsu-rail-pass":
         "近铁周游券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另购，仅凭 JR Pass 无法乘坐近铁。大阪–奈良往返 ¥1,360 不划算，同一天游览大阪、奈良、京都（¥2,580）可省 ¥680。",
+      "/zh-cn/guides/transport/jr-kyushu-rail-pass":
+        "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
       "/zh-cn/guides/esim/japan-airport-sim-cards":
@@ -669,6 +675,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/jr-east-pass",
           "/ko/guides/transport/hokuriku-arch-pass",
           "/ko/guides/transport/kintetsu-rail-pass",
+          "/ko/guides/transport/jr-kyushu-rail-pass",
         ],
       },
     ],
@@ -705,6 +712,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "호쿠리쿠 아치 패스는 연속 7일 성인 ¥35,000, 어린이 ¥17,500입니다. 도쿄–쓰루가 호쿠리쿠 신칸센, 선더버드, 하루카, 나리타 익스프레스에 유효하고 도카이도 신칸센은 제외됩니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권 ¥23,380이라 긴 왕복 구간을 더해야 더 저렴합니다.",
       "/ko/guides/transport/kintetsu-rail-pass":
         "긴테쓰 레일 패스는 1day ¥1,900, 2day ¥3,700, 5day ¥4,900, 5day plus ¥6,700이며 특급권은 별도이고 JR 패스로는 탈 수 없습니다. 오사카–나라 왕복(¥1,360)은 개별 승차권이 더 저렴하고, 하루에 오사카, 나라, 교토를 돌면(¥2,580) ¥680을 아낍니다.",
+      "/ko/guides/transport/jr-kyushu-rail-pass":
+        "JR 큐슈 레일패스는 북큐슈 3일 ¥15,000, 전큐슈 3일 ¥22,000, 남큐슈 ¥12,000으로 2026년 10월 1일 이후에도 가격이 같습니다. 하카타에서 나가사키와 유후인을 왕복하면 개별 승차권이 ¥25,240이므로 장거리 왕복 2회부터 패스가 더 저렴합니다.",
       "/ko/guides/attractions/shirakawago-winter-light-up":
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
@@ -882,6 +891,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/jr-east-pass",
           "/th/guides/transport/hokuriku-arch-pass",
           "/th/guides/transport/kintetsu-rail-pass",
+          "/th/guides/transport/jr-kyushu-rail-pass",
         ],
       },
     ],
@@ -918,6 +928,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Hokuriku Arch Pass 7 วันติดต่อกัน ผู้ใหญ่ ¥35,000 เด็ก ¥17,500 ใช้กับชินคันเซ็นโฮคุริคุโตเกียว–สึรุกะ Thunderbird, HARUKA และนาริตะเอ็กซ์เพรสได้ แต่ใช้กับชินคันเซ็นโทไกโดไม่ได้ โตเกียว → คานาซาวะ → เกียวโต → โอซาก้าซื้อตั๋วแยกรวม ¥23,380 จึงเริ่มคุ้มเมื่อมีทริปช่วงยาวเพิ่ม",
       "/th/guides/transport/kintetsu-rail-pass":
         "Kintetsu Rail Pass 1day ¥1,900, 2day ¥3,700, 5day ¥4,900 และ 5day plus ¥6,700 ค่ารถด่วนพิเศษจ่ายแยก และใช้ JR Pass กับคินเท็ตสึไม่ได้ ไปกลับโอซาก้า–นารา ¥1,360 ไม่คุ้ม แต่เที่ยวโอซาก้า นารา เกียวโตในวันเดียว (¥2,580) ประหยัด ¥680",
+      "/th/guides/transport/jr-kyushu-rail-pass":
+        "JR Kyushu Rail Pass คิวชูเหนือ 3 วัน ¥15,000 คิวชูทั้งหมด 3 วัน ¥22,000 คิวชูใต้ ¥12,000 ราคาเดิมหลัง 1 ตุลาคม 2026 นางาซากิและยูฟุอินไปกลับจากฮากาตะ ซื้อตั๋วแยก ¥25,240 จึงเริ่มคุ้มเมื่อเดินทางไกล 2 ทริป",
       "/th/guides/attractions/shirakawago-winter-light-up":
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

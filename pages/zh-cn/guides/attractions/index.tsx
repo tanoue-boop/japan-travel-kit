@@ -140,6 +140,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/jr-east-pass",
       "/zh-cn/guides/transport/hokuriku-arch-pass",
       "/zh-cn/guides/transport/kintetsu-rail-pass",
+      "/zh-cn/guides/transport/jr-kyushu-rail-pass",
       "/zh-cn/guides/esim/best-esim-japan",
       "/zh-cn/guides/esim/japan-airport-sim-cards",
     ],
@@ -232,6 +233,8 @@ const BLURBS: Record<string, string> = {
     "北陆拱型铁路周游券连续 7 天成人 ¥35,000、儿童 ¥17,500。可乘东京–敦贺的北陆新干线、雷鸟号、HARUKA 与成田特快，不含东海道新干线。东京 → 金泽 → 京都 → 大阪单独购票 ¥23,380，加上长途往返才划算。",
   "/zh-cn/guides/transport/kintetsu-rail-pass":
     "近铁周游券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另购，仅凭 JR Pass 无法乘坐近铁。大阪–奈良往返 ¥1,360 不划算，同一天游览大阪、奈良、京都（¥2,580）可省 ¥680。",
+  "/zh-cn/guides/transport/jr-kyushu-rail-pass":
+    "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
   "/zh-cn/guides/esim/japan-airport-sim-cards":

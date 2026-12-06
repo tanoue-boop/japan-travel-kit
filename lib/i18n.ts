@@ -1141,6 +1141,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม",
     thLabel: "Kintetsu Rail Pass",
   },
+  // Added 2026-12-06 (task jtk-20261206-TR03): JR Kyushu Rail Pass (English page 891 GSC impressions
+  // in 28 days, the top untranslated transport pass). Titles lead with the pass as JR Kyushu's own
+  // localized pages write it: JR 큐슈 레일패스 (jrkyushu.co.jp/korean, "JR 큐슈 레일 패스", areas
+  // 전큐슈/북큐슈/남큐슈), JR九州鐵路周遊券 (jrkyushu.co.jp/chinese), JR九州铁路周游券 (jrkyushu.co.jp/cn)
+  // and the Latin "JR Kyushu Rail Pass" for Thai (no Thai JR Kyushu page; Thai results use it).
+  {
+    en: "/guides/transport/jr-kyushu-rail-pass",
+    zhTw: "/zh-tw/guides/transport/jr-kyushu-rail-pass",
+    zhTitle: "JR九州鐵路周遊券 2026：北部九州、全九州、南部九州價格（10/1 後不變）",
+    zhLabel: "JR九州鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/jr-kyushu-rail-pass",
+    zhCnTitle: "JR九州铁路周游券 2026：北部九州、全九州、南部九州价格（10/1 后不变）",
+    zhCnLabel: "JR九州铁路周游券",
+    ko: "/ko/guides/transport/jr-kyushu-rail-pass",
+    koTitle: "JR 큐슈 레일패스 2026: 북큐슈·전큐슈·남큐슈 가격(10월 1일 이후 동결)",
+    koLabel: "JR 큐슈 레일패스",
+    th: "/th/guides/transport/jr-kyushu-rail-pass",
+    thTitle: "JR Kyushu Rail Pass 2026: ราคาพาสรถไฟคิวชู หลัง 1 ต.ค. (ไม่เปลี่ยน)",
+    thLabel: "JR Kyushu Rail Pass",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR02): Tsugaike Kogen (Hakuba) lift ticket 2026-27 (English
   // page 275 GSC impressions and 18 clicks in 28 days, the most of the lift-ticket pages). Titles lead
   // with 츠가이케 리프트권 (haveagood-holiday.com/ko "츠가이케 마운틴 리조트", matcha-jp.com/ko),

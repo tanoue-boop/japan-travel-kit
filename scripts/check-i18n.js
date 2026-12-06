@@ -474,6 +474,17 @@ const SEARCH_TERMS = {
     ko: "긴테쓰 레일 패스",
     th: "Kintetsu Rail Pass",
   },
+  // Added 2026-12-06 (TR03): the pass name as JR Kyushu's localized pages write it — JR 큐슈 레일패스
+  // (jrkyushu.co.jp/korean/railpass "JR 큐슈 레일 패스", pelago.com/ko; blogs also write 규슈, carried
+  // in the description), JR九州鐵路周遊券 (jrkyushu.co.jp/chinese/railpass, funtime.com.tw),
+  // JR九州铁路周游券 (jrkyushu.co.jp/cn/railpass, gltjp.com/zh-hans), and the Latin "JR Kyushu Rail
+  // Pass" that Thai results use (with พาสรถไฟคิวชู in the title).
+  "/guides/transport/jr-kyushu-rail-pass": {
+    "zh-tw": "JR九州鐵路周遊券",
+    "zh-cn": "JR九州铁路周游券",
+    ko: "JR 큐슈 레일패스",
+    th: "JR Kyushu Rail Pass",
+  },
   // Added 2026-12-06 (TR01): airport SIM wording as each market's guides write it — 나리타 공항 유심
   // (esim.holafly.com/ko narita-airport-sim-card, tripstore.kr), 成田機場 SIM 卡 (fun-japan.jp/tw and
   // /hk 13632, haniseoul zh-TW), 成田机场 SIM 卡 (roafly.com/zh, haniseoul zh-CN; 电话卡 in the title
