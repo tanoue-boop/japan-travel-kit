@@ -12,6 +12,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/attractions/klook-vs-kkday-japan",
+    badge: "Compare",
+    title: "Klook vs KKday Japan 2026: Prices, Refunds & Which to Use",
+    desc: "Both platforms sell the JR Pass, Tokyo Disney, USJ, SHIBUYA SKY, airport buses and eSIMs. Booking fees, payment currency, cancellations, KlookCash vs KKday Points and the price guarantee, from each one's own terms.",
+    group: "tickets",
+    // Where the tickets are bought, not one city's sights: nationwide, like the price table above.
+    city: "other",
+  },
+  {
     href: "/guides/attractions/teamlab-planets-tickets",
     badge: "Tickets",
     title: "teamLab Planets Tickets (2026): Price, Hours and How to Book",
@@ -97,6 +106,14 @@ export const attractionArticles: GuideArticle[] = [
     badge: "Where to stay",
     title: "Tokyo Disney Hotels 2026: Disney vs Official vs Partner",
     desc: "The resort's 6 Disney, 6 Official and 4 Partner Hotels compared on how you reach the gates, Happy Entry, park tickets at the hotel and the Haneda limousine bus stops, plus Tokyo Station as a base.",
+    group: "parks",
+    city: "tokyo",
+  },
+  {
+    href: "/guides/attractions/tokyo-disneysea-tickets",
+    badge: "Tickets",
+    title: "Tokyo DisneySea Tickets 2026: Price, How to Book & Best Days",
+    desc: "An adult DisneySea 1-Day Passport is ¥8,900–¥12,400 by date on the official calendar (¥8,900 on 6–8 Jan 2027). Sold online only, two months ahead at 14:00 JST; Fantasy Springs needs no extra ticket; the 2026–27 ride closures.",
     group: "parks",
     city: "tokyo",
   },

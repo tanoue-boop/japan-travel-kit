@@ -882,6 +882,12 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
             leans towards older children and adults. You cannot do both on one ticket: each park is its own
             date-specified passport, and the resort&apos;s FAQ says the one-day Park Hopper is not currently on
             sale (read {DISNEY_CHECKED}). If you want both, it is two days — the six-day version of this plan.
+            For the DisneySea day — its price by date, the Mermaid Lagoon area for small children and Fantasy
+            Springs — see{" "}
+            <Link href="/guides/attractions/tokyo-disneysea-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo DisneySea tickets
+            </Link>
+            .
           </p>
         </section>
 

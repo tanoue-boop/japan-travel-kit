@@ -681,7 +681,9 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Subject to change; confirm with each operator. No Klook price appears on this page, because Klook prices
             change by date. Every airport route is compared in our{" "}
-            <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfer guide</Link>.
+            <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfer guide</Link>; whether to
+            book the tickets on one platform or another is in{" "}
+            <Link href="/guides/attractions/klook-vs-kkday-japan">Klook vs KKday</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={keiseiSkylinerUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

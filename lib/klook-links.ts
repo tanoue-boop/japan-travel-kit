@@ -13655,3 +13655,50 @@ export const mtFuji2DayTripPrep: KlookTripPrepItem[] = [
     why: "The ropeway can stop for wind with no warning, and the Red Line and Fuji Excursion times are easiest to check on the spot.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Tokyo DisneySea tickets and Klook vs KKday — added 6 Dec 2026 (task-jtk-20261206-02).
+//
+// Existing constants only: Maihama and Tokyo Station hotel searches (6.5%), the Haneda
+// limousine bus and the Keisei Skyliner (5%), and the Klook Japan eSIM 109393 (20%). The
+// Disney 1-Day Passport (activity 695) was re-read as a live listing in the www.klook.com
+// search index on 6 Dec 2026. No new ad id (spare 0), so ?aid=119070. No prices.
+// ---------------------------------------------------------------------------
+
+/** tokyo-disneysea-tickets: under the 2% park ticket — the night (6.5%), the airport bus (5%), data (20%). */
+export const tokyoDisneySeaSameDayCards: KlookSameDayCard[] = [
+  {
+    ...tripPrepProducts.hotelMaihama,
+    kind: "Hotel",
+    why: "DisneySea runs 9:00 to 21:00 on most dates. A room at Maihama puts you at the gate for the opening rush to Soaring and Fantasy Springs, and a short ride back after the night show.",
+  },
+  {
+    ...tripPrepProducts.hanedaLimousine,
+    kind: "Airport bus",
+    why: "The Haneda listing names Tokyo Disney Resort among its destinations, so arrival day can end at the resort with the cases in the hold.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "Disney Premier Access, the Standby Pass and Mobile Order all run in the Tokyo Disney Resort App inside the park, so the day runs on mobile data.",
+  },
+];
+
+/** klook-vs-kkday-japan: the bookings to make on Klook — a hotel (6.5%), the airport train (5%), eSIM (20%). */
+export const klookVsKkdaySameDayCards: KlookSameDayCard[] = [
+  {
+    ...tripPrepProducts.hotelTokyoStation,
+    kind: "Hotel",
+    why: "Tokyo Station is the base with the fewest changes to both airports and the Shinkansen. Compare the room rate with the hotel's own site before you pay.",
+  },
+  {
+    ...tripPrepProducts.skyliner,
+    kind: "Airport train",
+    why: "The Narita–Ueno Skyliner ticket is exchanged for a reserved seat on arrival — the first booking most Tokyo trips need.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "Both platforms deliver vouchers and QR codes to an app, so data from the moment you land is what makes either one usable in Japan.",
+  },
+];

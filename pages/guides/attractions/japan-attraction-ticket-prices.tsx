@@ -964,8 +964,10 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
               </span>
             ))}
             . Prices are the operators&apos; own; the Book column goes to Klook, which pays us a commission at no extra
-            cost to you, and no Klook price is quoted because it changes by date. Every other attraction is in the full
-            tables below and on the{" "}
+            cost to you, and no Klook price is quoted because it changes by date. Which reseller to use for these
+            tickets is set out in{" "}
+            <Link href="/guides/attractions/klook-vs-kkday-japan" className={tools.inlineLink}>Klook vs KKday</Link>
+            . Every other attraction is in the full tables below and on the{" "}
             <Link href="/guides/attractions" className={tools.inlineLink}>what to book in advance hub</Link>.
           </p>
         </section>

@@ -1059,6 +1059,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             {COMPARE_CHECKED_ISO}; the other providers&apos; networks, fair-use thresholds and refund rules on{" "}
             {SPECS_CHECKED} (Simbye: {SIMBYE_SPECS_CHECKED_AT}); the Klook rows are from its own listing data
             of {klookEsim.specsCheckedAt}, and Klook prices change by date, so open the listing for yours.
+            Deciding where to buy rather than which plan — the eSIM and the rest of the trip? Our{" "}
+            <Link href="/guides/attractions/klook-vs-kkday-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Klook vs KKday
+            </Link>{" "}
+            comparison sets the two platforms&apos; fees, refunds and payment currency side by side.
           </p>
           <p className={styles.bodyText}>
             Searched Airalo by name? The{" "}

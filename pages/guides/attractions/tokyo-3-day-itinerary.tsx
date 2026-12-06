@@ -779,7 +779,10 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             an operator site that may also reject a foreign card. Our{" "}
             <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link> guide lists
             the same split across the whole city rather than just this itinerary: five free sights, and only
-            teamLab Planets and Tokyo Disney that cannot be bought at the door.
+            teamLab Planets and Tokyo Disney that cannot be bought at the door. If one of the three days goes to
+            the park that exists only in Tokyo, our{" "}
+            <Link href="/guides/attractions/tokyo-disneysea-tickets">Tokyo DisneySea tickets</Link> guide has the
+            price for each date — ¥8,900 to ¥12,400 for an adult — and the ride closures through spring 2027.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={teamlabPlanetsTicketUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

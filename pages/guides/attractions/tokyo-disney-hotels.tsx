@@ -428,6 +428,11 @@ export default function TokyoDisneyHotelsPage({ updated }: { updated: PageUpdate
             Tokyo Disneyland Hotel for Disneyland, and MiraCosta or Fantasy Springs Hotel for DisneySea, which
             they sit inside. These six hotels near Tokyo Disneyland are on Klook in English. The type and the
             route to the gates are from the resort&apos;s site. Prices move by date, so open Klook for yours.
+            The park ticket itself, date by date, is in{" "}
+            <Link href="/guides/attractions/tokyo-disneysea-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo DisneySea tickets
+            </Link>
+            .
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

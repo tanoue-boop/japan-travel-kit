@@ -1096,7 +1096,12 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             One ticket, one park — and with no Park Hopper on sale, this is a real choice rather than a running
             order. Disneyland for the classic castle park and younger children; DisneySea for the park that
-            exists nowhere else, and for its 25th anniversary year.
+            exists nowhere else, and for its 25th anniversary year. DisneySea on its own — its price by date,
+            Fantasy Springs and the 2026–27 ride closures — is in our{" "}
+            <Link href="/guides/attractions/tokyo-disneysea-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo DisneySea tickets
+            </Link>{" "}
+            guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
