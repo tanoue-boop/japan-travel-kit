@@ -498,7 +498,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>东京晴空塔门票包含哪些区域？</h2>
           <p className={styles.bodyText}>
             本文介绍东京晴空塔的门票类型、价格及预订方式；如果还在决定上哪座观景台，
-            <Link href="/guides/attractions/tokyo-observation-decks">东京观景台对比（英文）</Link>
+            <Link href="/zh-cn/guides/attractions/tokyo-observation-decks">东京观景台对比</Link>
             将晴空塔与 SHIBUYA SKY、东京塔及免费的东京都厅展望室放在一起对比。东京晴空塔有两个不同高度的观景区域，门票分开出售。<strong>350 米</strong>处是 Tembo Deck（天望甲板），这是一个由三个楼层组成的观景台，所有门票均包含该区域。<strong>450 米</strong>处是 Tembo Galleria（天望回廊），一条沿玻璃幕墙螺旋上升的空中回廊，
             通往游客在塔内可以到达的最高点。该区域不能单独购票参观。
           </p>
@@ -791,7 +791,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             最后确认：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">晴空塔官方网上购票日历</a>{" "}
             和 <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>。想连同免费的东京都厅展望室和 SHIBUYA SKY 一起比较，请看
-            <Link href="/guides/attractions/tokyo-observation-decks">东京观景台对比（英文）</Link>；东京塔本身的门票，请看
+            <Link href="/zh-cn/guides/attractions/tokyo-observation-decks">东京观景台对比</Link>；东京塔本身的门票，请看
             <Link href="/guides/attractions/tokyo-tower-tickets">东京塔门票攻略（英文）</Link>。
           </p>
         </section>
@@ -848,7 +848,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
             还在选观景台？
-            <Link href="/guides/attractions/tokyo-observation-decks">东京观景台对比（英文）</Link>
+            <Link href="/zh-cn/guides/attractions/tokyo-observation-decks">东京观景台对比</Link>
             把所有观景台并排对比，包括免费观景台——本页只讲怎么买晴空塔门票。
           </p>
         </section>
@@ -912,6 +912,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/tokyo-bay-cruise", title: "东京湾游船（2026）：屋形船与 Symphony 对比、时间和票价（英文）" },
             { href: "/guides/attractions/asakusa-kimono-rental", title: "浅草和服租赁（2026）：归还时间、发型与拍照地点（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-observation-decks", title: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京三日游行程（2026）：要订什么、按什么顺序订（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "东京塔门票（2026）：票价、Main Deck 与 Top Deck 对比及预订方式（英文）" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },

@@ -483,7 +483,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
               日本景點門票價格總表（英文）
             </Link>
             ；想細看各展望台的差別，請看{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>東京展望台比較（英文）</Link>。
+            <Link href="/zh-tw/guides/attractions/tokyo-observation-decks" style={linkStyle}>東京展望台比較</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(SKY.klook.url, "zh-tw")} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -748,7 +748,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             在為任何一個付錢之前，先看看我們的{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>東京展望台比較（英文）</Link>，
+            <Link href="/zh-tw/guides/attractions/tokyo-observation-decks" style={linkStyle}>東京展望台比較</Link>，
             它把四座展望台並排比較——包括新宿的東京都廳，那裡 202 公尺高的展望室是免費的。
           </p>
         </section>
@@ -873,7 +873,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "三麗鷗彩虹樂園門票（2026）：票價、浮動票價與預約方式（英文）" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票（2026）：一日券票價、Q Pack 與交通方式（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：票價、主展望台與頂層展望台比較、預約方式（英文）" },
-            { href: "/guides/attractions/tokyo-observation-decks", title: "東京展望台（2026）：澀谷SKY、晴空塔與東京鐵塔比較（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-observation-decks", title: "東京展望台推薦 2026：澀谷 SKY、晴空塔、東京鐵塔比較" },
             { href: "/guides/attractions/tokyo-food-tour", title: "東京美食導覽（2026）：選哪一區，以及導覽多給你什麼（英文）" },
             { href: "/guides/attractions/tokyo-cooking-class", title: "東京料理教室（2026）：壽司、拉麵與上課內容（英文）" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "東京武士與忍者體驗（2026）：該訂哪一種（英文）" },

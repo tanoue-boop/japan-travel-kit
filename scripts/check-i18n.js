@@ -484,6 +484,16 @@ const SEARCH_TERMS = {
     ko: "나리타 공항 유심",
     th: "สนามบินนาริตะ",
   },
+  // Added 2026-12-06 (TR02): the generic "Tokyo observation deck" term as each market writes it —
+  // 도쿄 전망대 (livejapan.com/ko a0005266 "도쿄 전망대 추천", trvlogue.com/ko "도쿄 전망대 비교"),
+  // 東京展望台 (uptogo.com.tw/旅遊/東京展望台, funtime.com.tw), 东京观景台 (snowmonkeyresorts.com/zh-hans
+  // "东京最佳观景台", gotokyo.org/cn), จุดชมวิวโตเกียว (gotokyo.org/th best-views guide).
+  "/guides/attractions/tokyo-observation-decks": {
+    "zh-tw": "東京展望台",
+    "zh-cn": "东京观景台",
+    ko: "도쿄 전망대",
+    th: "จุดชมวิวโตเกียว",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

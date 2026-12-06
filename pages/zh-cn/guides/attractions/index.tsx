@@ -72,6 +72,7 @@ const groups: CnHubGroup[] = [
     desc: "单个场馆的门票，包括需要预约入场时段的美术馆和观景台。介绍官方票价，以及为什么具体入场时段往往比是否还有余票更值得关注。",
     routes: [
       "/zh-cn/guides/attractions/shibuya-sky-tickets",
+      "/zh-cn/guides/attractions/tokyo-observation-decks",
       "/zh-cn/guides/attractions/teamlab-planets-tickets",
       "/zh-cn/guides/attractions/teamlab-borderless-tickets",
       "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets",
@@ -183,6 +184,8 @@ const BLURBS: Record<string, string> = {
     "大阪梅田蓝天大厦的空中庭园观景台：成人 ¥2,000、9:30–22:30 开放，没有入场时段。大阪周游卡仅在 15:00 前免费，并附各季大阪日落时间。",
   "/zh-cn/guides/attractions/shibuya-sky-tickets":
     "位于涩谷十字路口上方的露天观景台。官方票价、为什么日落时段最先售罄，以及海外信用卡无法付款时怎么订。",
+  "/zh-cn/guides/attractions/tokyo-observation-decks":
+    "涩谷SKY、晴空塔、东京塔与免费的东京都厅并排比较：成人网上 ¥2,700–¥3,400、¥1,800 起、¥1,500 与免费，附 12 月日落时间与最晚入场时间。",
   "/zh-cn/guides/attractions/teamlab-planets-tickets":
     "丰洲的 Planets：官方票价、30 分钟入场时段、赤脚涉水区该穿什么，以及和无界的完整比较。",
   "/zh-cn/guides/attractions/teamlab-borderless-tickets":

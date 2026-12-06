@@ -803,8 +803,8 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               我們的門票價格總表（英文）
             </Link>
             ，每一項都有各自的查核日期。四個展望台逐一、逐時段的完整比較，請見{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={{ color: "var(--text)", fontWeight: 600 }}>
-              東京展望台比較（英文）
+            <Link href="/zh-tw/guides/attractions/tokyo-observation-decks" style={{ color: "var(--text)", fontWeight: 600 }}>
+              東京展望台比較
             </Link>
             。
           </p>
@@ -854,7 +854,7 @@ export default function ZhShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-observation-decks", title: "東京展望台比較（2026）：澀谷 SKY、晴空塔、東京鐵塔（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-observation-decks", title: "東京展望台推薦 2026：澀谷 SKY、晴空塔、東京鐵塔比較" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、照什麼順序訂（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：票價、Main Deck 與 Top Deck、預訂方式（英文）" },
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },

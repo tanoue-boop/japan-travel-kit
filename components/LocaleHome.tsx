@@ -141,6 +141,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-tw/guides/attractions/shibuya-sky-tickets",
           "/zh-tw/guides/attractions/tokyo-skytree-tickets",
+          "/zh-tw/guides/attractions/tokyo-observation-decks",
           "/zh-tw/guides/attractions/teamlab-planets-tickets",
           "/zh-tw/guides/attractions/teamlab-borderless-tickets",
           "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets",
@@ -235,6 +236,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "官方票價、為什麼日落時段最先售罄，以及海外信用卡刷不過時怎麼訂。",
       "/zh-tw/guides/attractions/tokyo-skytree-tickets":
         "350 公尺與 450 公尺怎麼選、套票為什麼比現場加購便宜，以及當天購票多 ¥500。",
+      "/zh-tw/guides/attractions/tokyo-observation-decks":
+        "澀谷 SKY、晴空塔、東京鐵塔與免費的東京都廳並排比較：成人線上 ¥2,700–¥3,400、¥1,800 起、¥1,500 與免費，附 12 月日落時間與最晚入場時間。",
       "/zh-tw/guides/attractions/dotonbori-river-cruise":
         "とんぼり遊船的票價與班次、大阪周遊卡怎麼換票，以及同一條河上五種遊船比較。",
       "/zh-tw/guides/attractions/umeda-sky-building-tickets":
@@ -369,6 +372,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-cn/guides/attractions/shibuya-sky-tickets",
           "/zh-cn/guides/attractions/tokyo-skytree-tickets",
+          "/zh-cn/guides/attractions/tokyo-observation-decks",
           "/zh-cn/guides/attractions/teamlab-planets-tickets",
           "/zh-cn/guides/attractions/teamlab-borderless-tickets",
           "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets",
@@ -463,6 +467,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "官方票价、为什么日落时段最先售罄，以及境外信用卡支付失败时怎么订。",
       "/zh-cn/guides/attractions/tokyo-skytree-tickets":
         "350 米与 450 米观景台怎么选、套票为什么比现场加购便宜，以及当天购票多 ¥500。",
+      "/zh-cn/guides/attractions/tokyo-observation-decks":
+        "涩谷SKY、晴空塔、东京塔与免费的东京都厅并排比较：成人网上 ¥2,700–¥3,400、¥1,800 起、¥1,500 与免费，附 12 月日落时间与最晚入场时间。",
       "/zh-cn/guides/attractions/dotonbori-river-cruise":
         "Tombori River Cruise 的票价与发船时间、大阪周游卡怎么换票，以及同一河道上五种游船的比较。",
       "/zh-cn/guides/attractions/umeda-sky-building-tickets":
@@ -604,6 +610,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/ko/guides/attractions/shibuya-sky-tickets",
           "/ko/guides/attractions/tokyo-skytree-tickets",
+          "/ko/guides/attractions/tokyo-observation-decks",
           "/ko/guides/attractions/teamlab-planets-tickets",
           "/ko/guides/attractions/teamlab-borderless-tickets",
           "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets",
@@ -712,6 +719,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "공식 요금, 일몰 시간대가 가장 먼저 마감되는 이유, 해외 발급 카드 결제가 안 될 때의 예약 방법.",
       "/ko/guides/attractions/tokyo-skytree-tickets":
         "덴보 데크(350m)와 덴보 회랑(450m) 선택 기준, 세트 티켓이 현장 추가 구매보다 저렴한 이유, 당일 구매 ¥500 추가.",
+      "/ko/guides/attractions/tokyo-observation-decks":
+        "시부야 스카이, 스카이트리, 도쿄 타워, 무료 도청 전망대를 비교합니다. 성인 온라인 ¥2,700~¥3,400, ¥1,800부터, ¥1,500, 무료이며 12월 일몰 시각과 마지막 입장 시간을 정리했습니다.",
       "/ko/guides/attractions/teamlab-planets-tickets":
         "도요스 플래닛의 요금과 30분 단위 입장 시간, 물속을 걷는 구역에서의 복장, 보더리스와 비교.",
       "/ko/guides/attractions/teamlab-borderless-tickets":
@@ -815,6 +824,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/th/guides/attractions/shibuya-sky-tickets",
           "/th/guides/attractions/tokyo-skytree-tickets",
+          "/th/guides/attractions/tokyo-observation-decks",
           "/th/guides/attractions/teamlab-planets-tickets",
           "/th/guides/attractions/teamlab-borderless-tickets",
           "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets",
@@ -922,6 +932,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ราคาทางการ เหตุผลที่รอบพระอาทิตย์ตกเต็มก่อน และวิธีจองเมื่อบัตรต่างประเทศถูกปฏิเสธ",
       "/th/guides/attractions/tokyo-skytree-tickets":
         "เลือกชั้น 350 หรือ 450 เหตุผลที่คอมโบถูกกว่าการเพิ่มหน้างาน และค่าบริการ ¥500 เมื่อซื้อวันนั้น",
+      "/th/guides/attractions/tokyo-observation-decks":
+        "เทียบ Shibuya Sky, Tokyo Skytree, Tokyo Tower และจุดชมวิวฟรีที่ศาลาว่าการกรุงโตเกียว ผู้ใหญ่ซื้อออนไลน์ ¥2,700–¥3,400, เริ่มต้น ¥1,800, ¥1,500 และฟรี พร้อมเวลาพระอาทิตย์ตกเดือนธันวาคมและเวลาเข้าชมได้ช้าที่สุด",
       "/th/guides/attractions/teamlab-planets-tickets":
         "ราคาของ Planets ที่โทโยสุ รอบเข้าชมทุก 30 นาที การแต่งตัวสำหรับโซนลุยน้ำ และเทียบกับ Borderless",
       "/th/guides/attractions/teamlab-borderless-tickets":

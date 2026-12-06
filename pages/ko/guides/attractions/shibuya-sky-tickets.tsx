@@ -946,8 +946,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               저희 티켓 가격 표(영어)
             </Link>
             에서 가져왔고 항목마다 확인 날짜가 있습니다. 네 곳을 시간대별로 자세히 비교한 글은{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>
-              도쿄 전망대 가이드(영어)
+            <Link href="/ko/guides/attractions/tokyo-observation-decks" style={linkStyle}>
+              도쿄 전망대 가이드
             </Link>
             입니다.
           </p>
@@ -1005,7 +1005,7 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대(2026): 시부야 스카이 vs 스카이트리 vs 도쿄 타워(영어)" },
+            { href: "/ko/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을, 어떤 순서로 예약할까(영어)" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 티켓(2026): 가격, 메인 덱 vs Top Deck, 예약 방법(영어)" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },

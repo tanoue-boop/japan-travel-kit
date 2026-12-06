@@ -374,7 +374,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
               日本景点门票价格总表（英文）
             </Link>
             ；想细看各观景台的差别，请看{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>东京观景台对比（英文）</Link>。
+            <Link href="/zh-cn/guides/attractions/tokyo-observation-decks" style={linkStyle}>东京观景台对比</Link>。
           </p>
         </section>
 
@@ -721,7 +721,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             在购买任何一处观景台的门票之前，先看看我们的{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>东京观景台对比（英文）</Link>，
+            <Link href="/zh-cn/guides/attractions/tokyo-observation-decks" style={linkStyle}>东京观景台对比</Link>，
             它把四座观景台放在一起比较——包括新宿的东京都厅，那里 202 米高的观景室是免费的。
           </p>
         </section>
@@ -847,7 +847,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票（2026）：票价、浮动票价与预约方式（英文）" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急乐园门票（2026）：一日通票票价、Q Pack 与交通方式（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "东京塔门票（2026）：票价、主观景台与顶层观景台对比、预约方式（英文）" },
-            { href: "/guides/attractions/tokyo-observation-decks", title: "东京观景台（2026）：涩谷SKY、晴空塔与东京塔对比（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-observation-decks", title: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较" },
             { href: "/guides/attractions/tokyo-food-tour", title: "东京美食导览（2026）：选哪个区域，以及导览多给你什么（英文）" },
             { href: "/guides/attractions/tokyo-cooking-class", title: "东京料理课（2026）：寿司、拉面与上课内容（英文）" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "东京武士与忍者体验（2026）：该订哪一种（英文）" },

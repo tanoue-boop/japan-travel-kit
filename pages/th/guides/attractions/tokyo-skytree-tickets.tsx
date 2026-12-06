@@ -494,7 +494,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>ตั๋ว Tokyo Skytree รวมอะไรบ้าง?</h2>
           <p className={styles.bodyText}>
             หน้านี้อธิบายประเภทตั๋ว ราคา และวิธีจองตั๋ว Tokyo Skytree ถ้ายังเลือกไม่ได้ว่าจะไปจุดชมวิวแห่งไหน{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">บทความเปรียบเทียบจุดชมวิวในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/attractions/tokyo-observation-decks">บทความเปรียบเทียบจุดชมวิวในโตเกียว</Link>{" "}
             เปรียบเทียบ Skytree กับ Shibuya Sky, Tokyo Tower และจุดชมวิวฟรีที่ศาลาว่าการ Tokyo Skytree มีจุดชมวิวสองระดับความสูง โดยมีตั๋วให้เลือกตามระดับความสูง <strong>ระดับ 350 ม.</strong> คือ Tembo Deck
             จุดชมวิวที่มี 3 ชั้น และเป็นชั้นที่ตั๋วทุกใบรวมไว้ <strong>ระดับ 450 ม.</strong> คือ Tembo Galleria
             ทางเดินผนังกระจกลาดเอียงที่วนขึ้นไปถึงจุดสูงสุดที่เข้าถึงได้ของหอ และซื้อตั๋วขึ้นเฉพาะส่วนนี้ไม่ได้
@@ -753,7 +753,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
             ตรวจสอบล่าสุด: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">ปฏิทินตั๋วออนไลน์ทางการของ Skytree</a>{" "}
             และ <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>{" "}
             ถ้าต้องการเทียบกับจุดชมวิวฟรีที่ศาลาว่าการและ Shibuya Sky ด้วย ดู{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">เปรียบเทียบจุดชมวิวในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/attractions/tokyo-observation-decks">เปรียบเทียบจุดชมวิวในโตเกียว</Link>{" "}
             ส่วนตั๋วของ Tokyo Tower ดู{" "}
             <Link href="/guides/attractions/tokyo-tower-tickets">คู่มือตั๋ว Tokyo Tower (ภาษาอังกฤษ)</Link>
           </p>
@@ -810,7 +810,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
             ยังเลือกจุดชมวิวไม่ได้?{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">เปรียบเทียบจุดชมวิวในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/attractions/tokyo-observation-decks">เปรียบเทียบจุดชมวิวในโตเกียว</Link>{" "}
             วางทุกแห่งเทียบกัน รวมจุดชมวิวฟรีด้วย หน้านี้เน้นเรื่องการซื้อตั๋ว Skytree
           </p>
         </section>
@@ -875,6 +875,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/tokyo-bay-cruise", title: "ล่องเรืออ่าวโตเกียว (2026): Yakatabune vs Symphony เวลาและราคา (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/asakusa-kimono-rental", title: "เช่ากิโมโนที่อาซากุสะ (2026): เวลาคืนชุด ทำผม และจุดถ่ายรูป (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): จองอะไร และจองตามลำดับไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "ตั๋ว Tokyo Tower (2026): ราคา Main Deck vs Top Deck และวิธีจอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },

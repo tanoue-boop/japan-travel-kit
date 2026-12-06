@@ -689,7 +689,7 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "ที่พักในโอซาก้า 2026: เทียบนัมบะ อุเมดะ และ USJ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
-            { href: "/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวในโตเกียว (2026): ที่ไหนคุ้มค่าที่จะจ่าย (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาจากเว็บไซต์ทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}

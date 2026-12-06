@@ -773,7 +773,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 지역 2026: 난바, 우메다, USJ 비교(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
-            { href: "/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 비교(2026): 입장료를 낼 만한 전망대는 어디인가(영어)" },
+            { href: "/ko/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}

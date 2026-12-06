@@ -230,6 +230,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง",
     thLabel: "ตั๋ว Shibuya Sky",
   },
+  // Added 2026-12-06 (task jtk-20261206-TR02): Tokyo observation deck comparison (English page
+  // 844 GSC impressions in 28 days; the hub between shibuya-sky-tickets and tokyo-skytree-tickets).
+  // Titles lead with each market's generic term: 도쿄 전망대 (livejapan ko, trvlogue ko), 東京展望台
+  // (uptogo.com.tw, funtime.com.tw), 东京观景台 (snowmonkeyresorts zh-hans, gotokyo cn), จุดชมวิวโตเกียว
+  // (gotokyo th).
+  {
+    en: "/guides/attractions/tokyo-observation-decks",
+    zhTw: "/zh-tw/guides/attractions/tokyo-observation-decks",
+    zhTitle: "東京展望台推薦 2026：澀谷 SKY、晴空塔、東京鐵塔比較",
+    zhLabel: "東京展望台比較",
+    zhCn: "/zh-cn/guides/attractions/tokyo-observation-decks",
+    zhCnTitle: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较",
+    zhCnLabel: "东京观景台比较",
+    ko: "/ko/guides/attractions/tokyo-observation-decks",
+    koTitle: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워",
+    koLabel: "도쿄 전망대 비교",
+    th: "/th/guides/attractions/tokyo-observation-decks",
+    thTitle: "จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower",
+    thLabel: "จุดชมวิวโตเกียว",
+  },
   {
     en: "/guides/attractions/teamlab-borderless-tickets",
     zhTw: "/zh-tw/guides/attractions/teamlab-borderless-tickets",

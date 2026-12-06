@@ -488,7 +488,7 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             이 페이지에서는 도쿄 스카이트리 입장권의 종류와 요금, 예매 방법을 안내합니다. 어느 전망대에 오를지
             아직 정하지 못했다면{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교(영어)</Link>에서 시부야
+            <Link href="/ko/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교</Link>에서 시부야
             스카이, 도쿄 타워, 무료 도청 전망대와 나란히 비교합니다. 도쿄 스카이트리는 전망대 높이에 따라 두 가지 입장권을 판매합니다. <strong>플로어 350</strong>은 덴보
             데크(天望デッキ)로, 3개 층으로 이루어진 전망 공간이며 모든 입장권에 포함됩니다. <strong>플로어 450</strong>은 덴보
             회랑(天望回廊)으로, 타워에서 올라갈 수 있는 가장 높은 지점까지 나선형으로 이어지는 유리벽 전망
@@ -786,7 +786,7 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
             Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">스카이트리 공식 웹 티켓 달력</a>,{" "}
             <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>. 무료 도청 전망대와
             시부야 스카이까지 비교하려면{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교(영어)</Link>, 도쿄 타워 티켓은{" "}
+            <Link href="/ko/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교</Link>, 도쿄 타워 티켓은{" "}
             <Link href="/guides/attractions/tokyo-tower-tickets">도쿄 타워 티켓(영어)</Link>을 참고하세요.
           </p>
         </section>
@@ -842,7 +842,7 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
             아직 전망대를 고르는 중이라면{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교(영어)</Link>에서 무료
+            <Link href="/ko/guides/attractions/tokyo-observation-decks">도쿄 전망대 비교</Link>에서 무료
             전망대까지 모두 나란히 비교합니다. 이 페이지는 스카이트리 티켓 구매에 집중합니다.
           </p>
         </section>
@@ -911,6 +911,7 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/tokyo-bay-cruise", title: "도쿄만 크루즈(2026): 야카타부네 vs 심포니, 시간과 요금(영어)" },
             { href: "/guides/attractions/asakusa-kimono-rental", title: "아사쿠사 기모노 대여(2026): 반납 시간, 헤어 세트, 촬영 장소(영어)" },
+            { href: "/ko/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예약해야 할까(영어)" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 티켓(2026): 요금, 메인 데크 vs 톱 데크, 예약 방법(영어)" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약 2026: 티켓 가격·오픈 시간·선셋 팁" },

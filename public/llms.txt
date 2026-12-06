@@ -449,6 +449,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [東京迪士尼門票 2026：價格、兒童票、星光票怎麼買](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-disney-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-tickets
 - [日本環球影城門票與快速通關（2026）：該買哪一種](https://www.japan-travel-kit.com/zh-tw/guides/attractions/usj-tickets-express-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/usj-tickets-express-pass
 - [東京晴空塔門票（2026）：票價、350 與 450 樓怎麼選](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-skytree-tickets): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-skytree-tickets
+- [東京展望台推薦 2026：澀谷 SKY、晴空塔、東京鐵塔比較](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tokyo-observation-decks): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-observation-decks
 - [道頓堀遊船多少錢？2026 成人¥2,000・約20分鐘](https://www.japan-travel-kit.com/zh-tw/guides/attractions/dotonbori-river-cruise): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/dotonbori-river-cruise
 - [富士山一日遊（東京出發．2026）：行程怎麼選、五合目看什麼](https://www.japan-travel-kit.com/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/mt-fuji-day-tour-from-tokyo
 - [成田機場到東京市區交通（2026）：Skyliner、N'EX 與利木津巴士比較](https://www.japan-travel-kit.com/zh-tw/guides/transport/tokyo-airport-transfer): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/tokyo-airport-transfer
@@ -507,6 +508,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [东京迪士尼门票（2026）：迪士尼乐园与迪士尼海洋怎么选、怎么买](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-disney-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-tickets
 - [日本环球影城门票与快速通行证（2026）：该买哪一种](https://www.japan-travel-kit.com/zh-cn/guides/attractions/usj-tickets-express-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/usj-tickets-express-pass
 - [东京晴空塔门票（2026）：票价、350 米与 450 米观景台怎么选](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-skytree-tickets): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-skytree-tickets
+- [东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tokyo-observation-decks): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-observation-decks
 - [道顿堀游船多少钱？2026 成人¥2,000・约20分钟](https://www.japan-travel-kit.com/zh-cn/guides/attractions/dotonbori-river-cruise): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/dotonbori-river-cruise
 - [富士山一日游（东京出发·2026）：行程怎么选、五合目看什么](https://www.japan-travel-kit.com/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/mt-fuji-day-tour-from-tokyo
 - [成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较](https://www.japan-travel-kit.com/zh-cn/guides/transport/tokyo-airport-transfer): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/tokyo-airport-transfer
@@ -565,6 +567,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-disney-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-tickets
 - [유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류](https://www.japan-travel-kit.com/ko/guides/attractions/usj-tickets-express-pass): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/usj-tickets-express-pass
 - [도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-skytree-tickets): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-skytree-tickets
+- [도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워](https://www.japan-travel-kit.com/ko/guides/attractions/tokyo-observation-decks): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tokyo-observation-decks
 - [도톤보리 리버크루즈 가격 2026｜¥2,000・20분](https://www.japan-travel-kit.com/ko/guides/attractions/dotonbori-river-cruise): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/dotonbori-river-cruise
 - [일본 이심 추천(2026): eSIM 요금제 비교와 클룩 일본 eSIM](https://www.japan-travel-kit.com/ko/guides/esim/best-esim-japan): 한국어 version of https://www.japan-travel-kit.com/guides/esim/best-esim-japan
 - [지고쿠다니 원숭이 공원(2027): 도쿄 출발 투어](https://www.japan-travel-kit.com/ko/guides/attractions/jigokudani-snow-monkey-tour): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/jigokudani-snow-monkey-tour
@@ -619,6 +622,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกแลนด์หรือซี](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-disney-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-disney-tickets
 - [บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน](https://www.japan-travel-kit.com/th/guides/attractions/usj-tickets-express-pass): ไทย version of https://www.japan-travel-kit.com/guides/attractions/usj-tickets-express-pass
 - [ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-skytree-tickets): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-skytree-tickets
+- [จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower](https://www.japan-travel-kit.com/th/guides/attractions/tokyo-observation-decks): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tokyo-observation-decks
 - [ล่องเรือโดทงโบริ ราคา ¥2,000 20 นาที](https://www.japan-travel-kit.com/th/guides/attractions/dotonbori-river-cruise): ไทย version of https://www.japan-travel-kit.com/guides/attractions/dotonbori-river-cruise
 - [eSIM ญี่ปุ่น 2026: เทียบแพ็กเกจ และ eSIM ญี่ปุ่นของ Klook](https://www.japan-travel-kit.com/th/guides/esim/best-esim-japan): ไทย version of https://www.japan-travel-kit.com/guides/esim/best-esim-japan
 - [ลิงหิมะจิโกกุดานิ 2027: ทัวร์จากโตเกียว](https://www.japan-travel-kit.com/th/guides/attractions/jigokudani-snow-monkey-tour): ไทย version of https://www.japan-travel-kit.com/guides/attractions/jigokudani-snow-monkey-tour

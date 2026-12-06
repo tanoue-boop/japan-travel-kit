@@ -790,8 +790,8 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
               ตารางราคาตั๋วของเรา (ภาษาอังกฤษ)
             </Link>{" "}
             ซึ่งมีวันที่ตรวจสอบของแต่ละแถว ทั้งสี่แห่งถูกเปรียบเทียบแบบละเอียดทีละรอบเวลาใน{" "}
-            <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>
-              คู่มือจุดชมวิวโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/tokyo-observation-decks" style={linkStyle}>
+              คู่มือจุดชมวิวโตเกียว
             </Link>
           </p>
         </section>
@@ -840,7 +840,7 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
 
         <Related
           items={[
-            { href: "/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวโตเกียว (2026): Shibuya Sky vs Skytree vs Tokyo Tower (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): จองอะไร และตามลำดับไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "ตั๋ว Tokyo Tower (2026): ราคา Main Deck vs Top Deck และวิธีจอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450" },

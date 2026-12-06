@@ -691,7 +691,7 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿区域 2026：难波、梅田、USJ 比较（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与交通卡（英文）" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
-            { href: "/guides/attractions/tokyo-observation-decks", title: "东京观景台比较（2026）：哪一个值得付费（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-observation-decks", title: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较" },
             { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则（英文）" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略 →" },
           ]}

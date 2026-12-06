@@ -443,7 +443,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
         </p>
         <p className={styles.bodyText}>
           還不確定要不要選晴空塔？
-          <Link href="/guides/attractions/tokyo-observation-decks">澀谷SKY 與晴空塔比較（英文）</Link>
+          <Link href="/zh-tw/guides/attractions/tokyo-observation-decks">澀谷SKY 與晴空塔比較</Link>
           把它和澀谷SKY 的露天屋頂、東京鐵塔與新宿的免費展望台並排比較。
         </p>
 
@@ -502,7 +502,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>東京晴空塔門票包含什麼？</h2>
           <p className={styles.bodyText}>
             這一頁介紹晴空塔的門票種類、票價與購票方式；如果還沒決定要去哪一座展望台，
-            <Link href="/guides/attractions/tokyo-observation-decks">東京展望台比較（英文）</Link>
+            <Link href="/zh-tw/guides/attractions/tokyo-observation-decks">東京展望台比較</Link>
             把晴空塔和澀谷SKY、東京鐵塔、免費的都廳展望室並排比較。東京晴空塔提供兩種不同高度的展望台門票。<strong>350 公尺</strong>的 Tembo Deck（天望甲板）是分為三層的主要觀景區，
             所有門票都包含。<strong>450 公尺</strong>是 Tembo Galleria（天望迴廊），沿著玻璃牆面向上延伸的空中迴廊，
             通往塔內最高的參觀樓層——而且不能單獨購票入場。
@@ -801,7 +801,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             最後確認：{SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">晴空塔官方購票網站日期行事曆</a>{" "}
             與 <a href={TOKYO_TOWER_FEE_URL} target="_blank" rel="noopener">{TOKYO_TOWER_FEE_URL}</a>。連免費的都廳展望室與澀谷SKY
             一起比較，請看
-            <Link href="/guides/attractions/tokyo-observation-decks">東京展望台比較（英文）</Link>；
+            <Link href="/zh-tw/guides/attractions/tokyo-observation-decks">東京展望台比較</Link>；
             東京鐵塔本身的門票，請看
             <Link href="/guides/attractions/tokyo-tower-tickets">東京鐵塔門票指南（英文）</Link>。
           </p>
@@ -859,7 +859,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
             還在挑展望台？
-            <Link href="/guides/attractions/tokyo-observation-decks">東京展望台比較（英文）</Link>
+            <Link href="/zh-tw/guides/attractions/tokyo-observation-decks">東京展望台比較</Link>
             把所有展望台並排比較，包括免費的——這一頁只講怎麼買晴空塔門票。
           </p>
         </section>
@@ -921,6 +921,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/attractions/tokyo-bay-cruise", title: "東京灣遊船（2026）：屋形船與 Symphony 比較、時間與票價（英文）" },
             { href: "/guides/attractions/asakusa-kimono-rental", title: "淺草和服租借（2026）：歸還時間、髮型與拍照地點（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-observation-decks", title: "東京展望台推薦 2026：澀谷 SKY、晴空塔、東京鐵塔比較" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、照什麼順序訂（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：票價、Main Deck 與 Top Deck 比較與預約方式（英文）" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
