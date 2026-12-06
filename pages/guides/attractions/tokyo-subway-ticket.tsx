@@ -959,7 +959,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             pass — see <Link href="/guides/transport/tokyo-transportation">how much transport costs in Tokyo</Link> and our{" "}
             <Link href="/guides/transport/ic-cards-japan">guide to Japanese IC cards</Link>. If you are arriving
             at Narita or Haneda, <Link href="/guides/transport/tokyo-airport-transfer">Tokyo airport transfers</Link>{" "}
-            covers the routes into town, several of which are bundled with this pass.
+            covers the routes into town, several of which are bundled with this pass. What the subway, JR, the
+            shinkansen and buses cost across the rest of the country is in our{" "}
+            <Link href="/guides/transport">Japan transportation guide</Link>.
           </p>
         </section>
 

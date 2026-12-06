@@ -656,7 +656,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             price rise and works the break-even against your own legs. Going the long way through Kanazawa
             instead? The{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> covers Tokyo to Osaka by
-            the Hokuriku Shinkansen and the Thunderbird for seven days, but not the Tokaido Shinkansen.
+            the Hokuriku Shinkansen and the Thunderbird for seven days, but not the Tokaido Shinkansen. What the
+            subway, JR local trains and airport trains cost at either end is in our{" "}
+            <Link href="/guides/transport">Japan transportation guide</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

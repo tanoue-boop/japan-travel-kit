@@ -1014,7 +1014,12 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
               IC card
             </Link>{" "}
-            options you will still need on top.
+            options you will still need on top. For fares outside the Kansai — the Tokyo subway, the shinkansen and
+            the airport trains — see our{" "}
+            <Link href="/guides/transport" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Japan transportation guide
+            </Link>
+            .
           </p>
         </section>
 

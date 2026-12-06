@@ -1278,11 +1278,11 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/transport/tokyo-airport-transfer" style={{ color: "var(--text)", fontWeight: 600 }}>
               Tokyo airport transfer guide
             </Link>{" "}
-            for the N&apos;EX and the other airport routes, and the rest of our{" "}
+            for the N&apos;EX and the other airport routes, and our{" "}
             <Link href="/guides/transport" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Japan transport guides
+              Japan transportation guide
             </Link>{" "}
-            for the other regional passes.
+            for what the subway, JR and the shinkansen cost and the other regional passes.
           </p>
         </section>
 

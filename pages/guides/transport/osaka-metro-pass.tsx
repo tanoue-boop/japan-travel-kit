@@ -682,7 +682,9 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             </a>{" "}
             (PDF, in Japanese). Only taking two or three rides? Pay as you go on an ICOCA instead — where to buy one
             and how the deposit works is in our{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={{ fontWeight: 600 }}>Japan IC card</Link> guide.
+            <Link href="/guides/transport/ic-cards-japan" style={{ fontWeight: 600 }}>Japan IC card</Link> guide. How
+            Osaka&apos;s fares compare with Tokyo, the shinkansen and the airport trains is in our{" "}
+            <Link href="/guides/transport" style={{ fontWeight: 600 }}>Japan transportation guide</Link>.
           </p>
         </section>
 

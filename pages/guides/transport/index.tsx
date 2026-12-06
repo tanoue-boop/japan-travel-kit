@@ -2,11 +2,20 @@ import Head from "next/head";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import GuideHub from "../../../components/GuideHub";
+import KlookLink from "../../../components/KlookLink";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import NextStepCards from "../../../components/NextStepCards";
 import PartnerPick, { PartnerTextLink } from "../../../components/PartnerPick";
 import { transportArticles, transportCategory } from "../../../lib/guides-transport";
-import { jrPassWholeJapan, tokyoSubwayTicket, transportHubArrivalPrep } from "../../../lib/klook-links";
+import {
+  jrHarukaUrl,
+  jrPassWholeJapan,
+  keiseiSkylinerUrl,
+  klookEsim,
+  naritaExpressRoundTripUrl,
+  tokyoSubwayTicket,
+  transportHubArrivalPrep,
+} from "../../../lib/klook-links";
 import { articleDates, pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, hubItemListJsonLd } from "../../../lib/structured-data";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -26,10 +35,19 @@ const td = { fontSize: "0.82rem", color: "var(--text)" } as const;
 // guide the row links to; the Tokyo Metro, N'EX, JR Tokyo Wide Pass and JAPAN RAIL PASS
 // figures were re-read on the official sites on 16 Nov 2026. Title ≤ 60 characters
 // without the site-name suffix.
+//
+// task-jtk-20261206-R05: landing terms are "transport japan" and "how much does public
+// transport cost in japan". The lead now answers with the subway, JR and Tokyo–Osaka
+// shinkansen base fares, a 1-day pass and a per-day figure; the fare table is grouped by
+// mode (subway → JR local → shinkansen → bus → airport → IC card); question H2s follow the
+// landing questions; pass / airport (5%) and eSIM (20%) buttons sit under the tables.
+// Re-read on the official sites on 6 Dec 2026: Tokyo Metro single fares and the Tokyo
+// Subway Ticket (tokyometro.jp), the Enjoy Eco Card (subway.osakametro.co.jp) and the
+// ICOCA price with its ¥500 deposit (westjr.co.jp/global/en/howto/icoca/).
 const TITLE = "Japan Transportation Guide 2026: Costs, Passes & IC Cards";
-const H1 = "Japan Transportation Guide 2026: Costs, Passes and IC Cards";
+const H1 = "Japan Transportation Guide 2026: Public Transport Costs, Passes and IC Cards";
 const DESC =
-  "Transportation in Japan cost, 2026: subway ¥178, Tokyo–Kyoto shinkansen ¥13,970, JR Pass ¥53,000. Japan transportation fare table, which pass to buy.";
+  "How much does public transport cost in Japan? Subway ¥178, JR ¥155, Tokyo–Osaka shinkansen ¥14,720, day pass ¥1,000. Japan transportation fares by mode.";
 
 /**
  * Sources, and the date each was read:
@@ -55,7 +73,14 @@ const DESC =
  *   - West JR Bus — Tokyo–Kyoto night bus ¥3,300–¥12,500, limited fare from ¥2,500, about
  *     7–8 hours (tokyo-to-kyoto, 7 Nov 2026).
  */
-const CHECKED = "2026-11-16";
+const CHECKED = "2026-12-06";
+const METRO_FARES = "https://www.tokyometro.jp/en/ticket/regular/index.html";
+const METRO_PASS = "https://www.tokyometro.jp/en/ticket/value/travel/index.html";
+const OSAKA_PASS = "https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php";
+const JR_EAST_FARES = "https://www.jreast.co.jp/press/2025/20250801_ho03.pdf";
+const JR_CENTRAL_FARES = "https://jr-central.co.jp/news/release/_pdf/000046069.pdf";
+const TOEI_BUS_FARES = "https://www.kotsu.metro.tokyo.jp/bus/fare/regular.html";
+const ICOCA = "https://www.westjr.co.jp/global/en/howto/icoca/";
 
 type FareRow = {
   mode: string;
@@ -73,7 +98,15 @@ const fareRows: FareRow[] = [
     fare: "¥178 on an IC card, ¥180 ticket (up to ¥324 / ¥330 for 28–40 km)",
     time: "A few minutes per hop",
     guide: <Link href="/guides/transport/tokyo-transportation" style={L}>Tokyo transport cost</Link>,
-    source: { href: "https://www.tokyometro.jp/en/ticket/regular/index.html", label: "tokyometro.jp", checked: "2026-11-16" },
+    source: { href: METRO_FARES, label: "tokyometro.jp", checked: "2026-12-06" },
+  },
+  {
+    mode: "Subway day pass, Tokyo",
+    route: "Tokyo Subway Ticket — all Tokyo Metro and Toei Subway lines",
+    fare: "¥1,000 / ¥1,500 / ¥2,000 for 24 / 48 / 72 hours",
+    time: "From first use",
+    guide: <Link href="/guides/attractions/tokyo-subway-ticket" style={L}>Tokyo Subway Ticket worth it?</Link>,
+    source: { href: METRO_PASS, label: "tokyometro.jp", checked: "2026-12-06" },
   },
   {
     mode: "Subway, Osaka",
@@ -81,15 +114,31 @@ const fareRows: FareRow[] = [
     fare: "¥240",
     time: "About 7 min",
     guide: <Link href="/guides/transport/osaka-transportation" style={L}>Osaka transportation</Link>,
-    source: { href: "https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php", label: "subway.osakametro.co.jp", checked: "2026-11-11" },
+    source: { href: OSAKA_PASS, label: "subway.osakametro.co.jp", checked: "2026-11-11" },
   },
   {
-    mode: "City bus, Kyoto",
-    route: "Kyoto City Bus, anywhere in the flat-fare area",
-    fare: "¥230 adult, ¥120 child",
-    time: "Traffic-dependent",
-    guide: <Link href="/guides/transport/kyoto-transportation" style={L}>Kyoto transportation</Link>,
-    source: { href: "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/", label: "city.kyoto.lg.jp", checked: "2026-11-05" },
+    mode: "Subway day pass, Osaka",
+    route: "Enjoy Eco Card — all Osaka Metro lines for one calendar day",
+    fare: "¥820 weekdays, ¥620 weekends and holidays",
+    time: "Day of use",
+    guide: <Link href="/guides/transport/osaka-metro-pass" style={L}>Osaka Metro 1-day pass</Link>,
+    source: { href: OSAKA_PASS, label: "subway.osakametro.co.jp", checked: "2026-12-06" },
+  },
+  {
+    mode: "JR local train",
+    route: "JR East in Tokyo (Yamanote, Chuo, Sobu), 1–3 km",
+    fare: "¥155 on an IC card, ¥160 ticket (¥199 / ¥200 for 4–6 km) since 14 March 2026",
+    time: "2–3 min a stop",
+    guide: <Link href="/guides/transport/tokyo-transportation" style={L}>Getting around Tokyo</Link>,
+    source: { href: JR_EAST_FARES, label: "jreast.co.jp (fare table PDF)", checked: "2026-11-16" },
+  },
+  {
+    mode: "Shinkansen",
+    route: "Tokyo → Shin-Osaka, Nozomi, reserved seat",
+    fare: "¥14,720 one way at the ticket office (¥13,870 non-reserved)",
+    time: "About 2 h 27 min",
+    guide: <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={L}>Tokyo to Osaka shinkansen</Link>,
+    source: { href: JR_CENTRAL_FARES, label: "jr-central.co.jp · smart-ex.jp", checked: "2026-11-30" },
   },
   {
     mode: "Shinkansen",
@@ -98,6 +147,22 @@ const fareRows: FareRow[] = [
     time: "About 2 h 15 min, no change",
     guide: <Link href="/guides/transport/tokyo-to-kyoto" style={L}>Tokyo to Kyoto</Link>,
     source: { href: "https://smart-ex.jp/en/", label: "smart-ex.jp", checked: "2026-11-07" },
+  },
+  {
+    mode: "City bus, Tokyo",
+    route: "Toei Bus, 23-ward flat-fare routes",
+    fare: "¥210 (IC or cash)",
+    time: "Traffic-dependent",
+    guide: <Link href="/guides/transport/tokyo-transportation" style={L}>Tokyo transport cost</Link>,
+    source: { href: TOEI_BUS_FARES, label: "kotsu.metro.tokyo.jp", checked: "2026-11-23" },
+  },
+  {
+    mode: "City bus, Kyoto",
+    route: "Kyoto City Bus, anywhere in the flat-fare area",
+    fare: "¥230 adult, ¥120 child",
+    time: "Traffic-dependent",
+    guide: <Link href="/guides/transport/kyoto-transportation" style={L}>Kyoto transportation</Link>,
+    source: { href: "https://www2.city.kyoto.lg.jp/kotsu/webguide/en/", label: "city.kyoto.lg.jp", checked: "2026-11-05" },
   },
   {
     mode: "Airport train, Narita",
@@ -132,6 +197,25 @@ const fareRows: FareRow[] = [
     source: { href: "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/", label: "westjr.co.jp · nankai.co.jp", checked: "2026-11-16" },
   },
   {
+    mode: "Airport bus, Narita ⇄ Haneda",
+    route: "Airport Limousine, Narita T1 → Haneda T2",
+    fare: "¥3,600 (through train ¥1,800, 89 min)",
+    time: "65–85 min",
+    guide: <Link href="/guides/transport/narita-to-haneda-transfer" style={L}>Narita to Haneda transfer</Link>,
+    source: { href: "https://www.limousinebus.co.jp/en/line/detail/Narita-Haneda/", label: "limousinebus.co.jp · keisei.co.jp", checked: "2026-12-04" },
+  },
+  {
+    mode: "IC card",
+    route: "Suica, PASMO or ICOCA — one card for subway, JR, private rail and buses nationwide",
+    fare: "ICOCA ¥2,000 incl. ¥500 refundable deposit; IC fares a few yen under the ticket (¥178 vs ¥180 Tokyo Metro, ¥155 vs ¥160 JR East)",
+    time: "Tap in, tap out",
+    guide: <Link href="/guides/transport/ic-cards-japan" style={L}>IC cards in Japan</Link>,
+    source: { href: ICOCA, label: "westjr.co.jp · tokyometro.jp", checked: "2026-12-06" },
+  },
+];
+
+const busRows: FareRow[] = [
+  {
     mode: "Highway bus",
     route: "Tokyo → Kyoto overnight (West JR Bus Seishun Eco Dream)",
     fare: "¥3,300–¥12,500 by date; limited fare from ¥2,500",
@@ -147,14 +231,14 @@ const fareRows: FareRow[] = [
     guide: <Link href="/guides/transport/tokyo-to-osaka-night-bus" style={L}>Tokyo to Osaka night bus</Link>,
     source: { href: "https://timetable.nishinihonjrbus.co.jp/faretable/1-2-N.html", label: "West JR Bus · WILLER TRAVEL", checked: "2026-12-04" },
   },
-  {
-    mode: "Airport bus, Narita ⇄ Haneda",
-    route: "Airport Limousine, Narita T1 → Haneda T2",
-    fare: "¥3,600 (through train ¥1,800, 89 min)",
-    time: "65–85 min",
-    guide: <Link href="/guides/transport/narita-to-haneda-transfer" style={L}>Narita to Haneda transfer</Link>,
-    source: { href: "https://www.limousinebus.co.jp/en/line/detail/Narita-Haneda/", label: "limousinebus.co.jp · keisei.co.jp", checked: "2026-12-04" },
-  },
+];
+
+// Table order: subway → JR local → shinkansen → city and highway bus → airport → IC card.
+const AIRPORT_START = fareRows.findIndex((r) => r.mode.startsWith("Airport"));
+const orderedFareRows: FareRow[] = [
+  ...fareRows.slice(0, AIRPORT_START),
+  ...busRows,
+  ...fareRows.slice(AIRPORT_START),
 ];
 
 type PassRow = { trip: string; pass: string; price: string; guide: ReactNode };
@@ -224,11 +308,11 @@ const passRows: PassRow[] = [
 
 const faqItems = [
   {
-    q: "How much does transportation in Japan cost per day?",
-    a: "Inside one city, a few hundred yen to about ¥1,000: a Tokyo Metro hop is ¥178 on an IC card, an Osaka Metro ride from Umeda to Namba ¥240 and a Kyoto city bus ¥230, so three or four rides come to roughly ¥550–¥1,000. A city day pass caps it — ¥1,000 for the 24-hour Tokyo Subway Ticket, ¥820 for Osaka's Enjoy Eco Card on a weekday, ¥1,100 for Kyoto's Subway & Bus 1-Day Pass. A day that includes a shinkansen leg is far more: Tokyo to Kyoto is ¥13,970 one way on a reserved Nozomi. Fares from the operators, read 5–16 Nov 2026.",
+    q: "How much does public transport cost in Japan?",
+    a: "About ¥620–¥840 a day inside a city: the shortest JR East ride is ¥155 and a Tokyo Metro ride ¥178 on an IC card, and most central hops are ¥155–¥209, so four rides land in that range. A day pass caps it — ¥1,000 for the 24-hour Tokyo Subway Ticket, ¥820 for Osaka's Enjoy Eco Card on a weekday (¥620 at weekends), ¥1,100 for Kyoto's Subway & Bus 1-Day Pass; a city bus is a flat ¥210 in Tokyo and ¥230 in Kyoto. A day with a shinkansen leg is far more: Tokyo to Shin-Osaka is ¥14,720 one way on a reserved Nozomi. Tokyo Metro, Tokyo Subway Ticket and Enjoy Eco Card prices re-read on the official sites on 2026-12-06.",
   },
   {
-    q: "Is the JR Pass worth it in 2026?",
+    q: "Is a JR Pass worth it in 2026?",
     a: "Only for a week of long JR legs. The 7-day Ordinary pass is ¥53,000 as an Exchange Order from an overseas agency (¥50,000 bought on the official site, read on japanrailpass.net on 2026-11-16), while a Tokyo–Kyoto–Osaka–Tokyo loop on the Hikari is ¥27,850 in shinkansen fares on smartEX (read 2026-11-19). The pass pays off when the covered JR fares in that week pass ¥53,000 — for example Tokyo ⇄ Hiroshima plus Tokyo ⇄ Kanazawa.",
   },
   {
@@ -236,8 +320,8 @@ const faqItems = [
     a: "Yes, for almost every trip a JR Pass or a shinkansen ticket does not cover. A Suica, PASMO or ICOCA pays subways, private railways and city buses with one tap, and all ten national IC cards have been usable in each other's areas since 23 March 2013. On an iPhone you can add one in Apple Wallet with no deposit; a plastic Suica or PASMO takes a ¥500 deposit, refunded when you hand it in.",
   },
   {
-    q: "What is the cheapest way to get from the airport to Tokyo?",
-    a: "From Haneda, the Keikyu Airport Line: ¥330 to Shinagawa in 11 minutes from Terminal 3 (¥327 on an IC card). From Narita, the Keisei Main Line Limited Express is cheapest at ¥1,060 to Keisei-Ueno (the Access Express is ¥1,280); the Skyliner is ¥2,580 in 41 minutes and the N'EX ¥3,140 to Tokyo Station from 53 minutes (N'EX re-read on jreast.co.jp on 2026-11-16).",
+    q: "How do I get from the airport to Tokyo or Osaka?",
+    a: "By train, for ¥330 to ¥3,140. From Haneda, the Keikyu Airport Line runs to Shinagawa in 11 minutes from Terminal 3 for ¥330 (¥327 on an IC card). From Narita, the Keisei Main Line Limited Express is cheapest at ¥1,060 to Keisei-Ueno, the Skyliner is ¥2,580 in 41 minutes and the N'EX ¥3,140 to Tokyo Station from 53 minutes (N'EX re-read on jreast.co.jp on 2026-11-16). From Kansai Airport, the Nankai Rapi:t reaches Namba from 34 minutes for ¥1,410 and the JR Haruka Osaka Station in about 45 minutes for ¥1,900 with the HARUKA One-way Ticket.",
   },
   {
     q: "Which Japan rail pass should I buy?",
@@ -310,19 +394,24 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
             <NextStepCards />
             <section className={styles.bodySection} style={{ marginBottom: "2rem" }}>
               <p className={styles.bodyText}>
-                A Tokyo subway ride costs <strong>¥178</strong> on an IC card, a reserved Nozomi shinkansen from{" "}
-                <strong>Tokyo to Kyoto ¥13,970</strong> one way (about 2 hours 15 minutes), and the airport train into
-                Tokyo <strong>¥330</strong> from Haneda or <strong>¥2,580–¥3,140</strong> from Narita on the Skyliner or
-                N&apos;EX. The 7-day <strong>JAPAN RAIL PASS is ¥53,000</strong> from an overseas agency since the
-                1 October 2026 revision (¥50,000 bought on the official site). For one week on Tokyo, Kyoto and Osaka,
-                buy single shinkansen tickets plus an IC card; buy the JR Pass only when the week adds long legs such as
-                the{" "}
+                Public transport in Japan costs <strong>¥178</strong> for the shortest Tokyo Metro ride and{" "}
+                <strong>¥155</strong> for the shortest JR ride on an IC card, <strong>¥14,720</strong> for a reserved
+                Nozomi shinkansen seat from Tokyo to Osaka, and <strong>¥1,000</strong> for a 24-hour Tokyo Subway
+                Ticket (¥820 for Osaka&apos;s Enjoy Eco Card on a weekday). A city sightseeing day of four rides comes to
+                about <strong>¥620–¥840</strong> on an IC card, and a day with a shinkansen leg over ¥15,000. The
+                7-day JAPAN RAIL PASS is ¥53,000 from an overseas agency since the 1 October 2026 revision, so for one
+                week on Tokyo, Kyoto and Osaka buy the{" "}
+                <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka shinkansen</Link> as a single
+                ticket plus an{" "}
+                <Link href="/guides/transport/ic-cards-japan">IC card for Japan</Link>; the pass pays off only when the
+                week adds long legs such as the{" "}
                 <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima shinkansen</Link>{" "}
-                or Kanazawa, and a regional pass when you stay in one area.
+                or Kanazawa.
               </p>
               <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
-                Tokyo Metro, N&apos;EX and JR Pass prices re-read on the official sites on {CHECKED}; the other fares are
-                the dated figures on the guide each row links to.
+                Tokyo Metro fares, the Tokyo Subway Ticket and the Enjoy Eco Card re-read on tokyometro.jp and
+                subway.osakametro.co.jp on {CHECKED}; the JR East fare from its fare-table PDF (2026-11-16) and the
+                Nozomi fare from JR Central (2026-11-30). Other fares are dated in the table below.
               </p>
               <p className={styles.bodyText}>
                 This page covers Japan as a whole. For the trains inside one city — JR from ¥155 and Tokyo Metro
@@ -344,10 +433,10 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
             {/* Fare table — first row is the conclusion. */}
             <section className={styles.comparisonSection} style={{ marginTop: "2.5rem" }}>
               <span className={styles.sectionLabel}>Fares</span>
-              <h2 className={styles.sectionTitle}>How much does transportation in Japan cost?</h2>
+              <h2 className={styles.sectionTitle}>How much does public transport cost in Japan?</h2>
               <p className={styles.bodyText}>
-                City rides are a few hundred yen; the shinkansen and the airport trains are where the money goes. Each
-                row is one typical leg, with the guide that explains it.
+                {faqItems[0].a} The table lists one typical fare per mode — subway, JR local train, shinkansen, bus,
+                airport train and IC card — with the guide that explains it.
               </p>
               <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
                 <div className={styles.tableScroll}>
@@ -365,9 +454,10 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                     <tbody>
                       <tr>
                         <td className={styles.tdProvider} style={{ minWidth: "150px" }}>In short</td>
-                        <td style={{ ...td, minWidth: "200px" }}>City ride vs long distance</td>
+                        <td style={{ ...td, minWidth: "200px" }}>City day vs long distance</td>
                         <td style={{ ...td, minWidth: "200px" }}>
-                          ¥178–¥240 a city ride; ¥13,970 Tokyo–Kyoto by shinkansen; ¥330–¥3,140 from the airport
+                          ¥155–¥240 a city ride, about ¥620–¥840 for four (or a ¥1,000 day pass); ¥14,720 Tokyo–Osaka by
+                          shinkansen; ¥330–¥3,140 from the airport
                         </td>
                         <td style={{ ...td, minWidth: "120px" }}>—</td>
                         <td style={{ fontSize: "0.82rem", minWidth: "140px" }}>
@@ -375,7 +465,7 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                         </td>
                         <td style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>Rows below</td>
                       </tr>
-                      {fareRows.map((row) => (
+                      {orderedFareRows.map((row) => (
                         <tr key={row.route}>
                           <td className={styles.tdProvider} style={{ minWidth: "150px" }}>{row.mode}</td>
                           <td style={{ ...td, minWidth: "200px" }}>{row.route}</td>
@@ -395,11 +485,29 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                 </div>
               </div>
               <p className={styles.bodyText} style={muted}>
-                Last checked: {CHECKED}. Official pages: tokyometro.jp/en/ticket/regular/ · jreast.co.jp/multi/en/nex/tickets/ ·
-                westjr.co.jp (HARUKA One-way Ticket) · nankai.co.jp (Rapi:t Digital Ticket) · japanrailpass.net/en/purchase/price/
-                (re-read {CHECKED}); smart-ex.jp · keisei.co.jp · Keikyu · subway.osakametro.co.jp · city.kyoto.lg.jp/kotsu ·
-                West JR Bus, on the date in each row. Adult fares, one way. Shinkansen fares rise in peak season; the bus fare depends on the date.
+                Last checked: {CHECKED} — {METRO_FARES} · {METRO_PASS} · {OSAKA_PASS} · {ICOCA} re-read that day; the
+                other rows on the date shown in the row: {JR_EAST_FARES} · {JR_CENTRAL_FARES} · https://smart-ex.jp/en/ ·{" "}
+                {TOEI_BUS_FARES} · https://www2.city.kyoto.lg.jp/kotsu/webguide/en/ · https://www.nishinihonjrbus.co.jp/ ·
+                https://www.keisei.co.jp/keisei/tetudou/skyliner/us/ · https://www.jreast.co.jp/multi/en/nex/tickets/ ·
+                https://www.haneda-tokyo-access.com/en/ · https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/
+                · https://www.limousinebus.co.jp/en/line/detail/Narita-Haneda/. Adult fares, one way. Shinkansen
+                reserved fares rise in peak season; the highway bus fare depends on the date.
               </p>
+              <p className={styles.bodyText}>
+                Booking the airport leg or a pass before the flight fixes the two biggest transport costs; data on your
+                phone pays for itself on the first route search.
+              </p>
+              <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+                <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                  Tokyo Subway Ticket (24/48/72 h) →
+                </KlookLink>
+                <KlookLink href={naritaExpressRoundTripUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                  N&apos;EX round trip from Narita →
+                </KlookLink>
+                <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                  Japan eSIM on Klook →
+                </KlookLink>
+              </div>
               <p className={styles.bodyText}>
                 To see where these fares sit in a whole day — room, meals and one sight included — our{" "}
                 <Link href="/guides/money/japan-travel-budget" style={L}>Japan travel budget per day</Link> adds them
@@ -450,7 +558,7 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
                 </div>
               </div>
               <p className={styles.bodyText} style={muted}>
-                Last checked: {CHECKED} for the JAPAN RAIL PASS (japanrailpass.net/en/purchase/price/) and the JR TOKYO Wide
+                Last checked: 2026-11-16 for the JAPAN RAIL PASS (japanrailpass.net/en/purchase/price/) and the JR TOKYO Wide
                 Pass (jreast.co.jp/multi/en/nex/tickets/); the JR EAST PASS on 2026-11-17
                 (jreast.co.jp/en/multi/pass/eastpass.html). Other prices as dated on each linked guide: tokyometro.jp,
                 westjr.co.jp, jrkyushu.co.jp, subway.osakametro.co.jp, city.kyoto.lg.jp/kotsu. The ¥27,850 loop is
@@ -461,9 +569,13 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
 
             {/* Question sections, each answered in the first sentence */}
             <section className={styles.bodySection}>
-              <h2 className={styles.sectionTitle}>Is the JR Pass worth it in 2026?</h2>
+              <h2 className={styles.sectionTitle}>Is a JR Pass worth it in 2026?</h2>
               <p className={styles.bodyText}>
-                {faqItems[1].a} The{" "}
+                {faqItems[1].a} The break-even against your own legs, with the October 2026 price rise, is in our{" "}
+                <Link href="/guides/transport/jr-pass-guide" style={L}>JR Pass worth it 2026</Link> guide; for Tokyo
+                plus Nikko or Karuizawa, the{" "}
+                <Link href="/guides/transport/tokyo-wide-pass" style={L}>JR Tokyo Wide Pass</Link> at ¥16,000 for 3 days
+                is the cheaper fit. The{" "}
                 <Link href="/guides/transport/shinkansen-guide" style={L}>shinkansen guide</Link> explains Nozomi, Hikari
                 and reserved seats; the pass only covers the Nozomi with the extra NOZOMI MIZUHO Ticket. Its table of{" "}
                 <Link href="/guides/transport/shinkansen-guide" style={L}>how to buy shinkansen tickets</Link> sets
@@ -478,13 +590,27 @@ export default function GuidesTransportPage({ updated, dates }: { updated: PageU
               </p>
             </section>
             <section className={styles.bodySection}>
-              <h2 className={styles.sectionTitle}>What is the cheapest way to get from the airport to Tokyo?</h2>
+              <h2 className={styles.sectionTitle}>How do I get from the airport to Tokyo or Osaka?</h2>
               <p className={styles.bodyText}>
                 {faqItems[3].a} Every option from both airports, with the hotel area each suits, is in the{" "}
                 <Link href="/guides/transport/tokyo-airport-transfer" style={L}>Tokyo airport transfer</Link> guide; for
                 Kansai Airport, see{" "}
-                <Link href="/guides/transport/osaka-airport-transfer" style={L}>Osaka airport transfer</Link>.
+                <Link href="/guides/transport/osaka-airport-transfer" style={L}>Osaka airport transfer</Link>. Staying
+                around Osaka, Kyoto and Nara, the{" "}
+                <Link href="/guides/attractions/kansai-area-pass" style={L}>Kansai Area Pass</Link> includes the Haruka
+                from the airport.
               </p>
+              <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+                <KlookLink href={keiseiSkylinerUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                  Skyliner from Narita →
+                </KlookLink>
+                <KlookLink href={naritaExpressRoundTripUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                  N&apos;EX round trip →
+                </KlookLink>
+                <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                  Haruka from Kansai Airport →
+                </KlookLink>
+              </div>
             </section>
 
             <PartnerPick
