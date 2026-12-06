@@ -46,7 +46,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/teamlab-kyoto-tickets",
     badge: "Tickets",
-    title: "teamLab Kyoto Tickets: Prices, Hours & Booking",
+    title: "teamLab Kyoto Tickets 2026: Biovortex ¥3,800 Price & Hours",
     desc: "teamLab Biovortex Kyoto is the largest of the four teamLab museums in Japan and the only one seven minutes' walk from a shinkansen station. ¥3,800 adult and ¥1,800 for ages 4–12, variable by slot, with a ¥12,000 Flexible Pass.",
     group: "tickets",
     city: "kyoto",
@@ -773,7 +773,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/japan-5-day-itinerary",
     badge: "Itinerary",
-    title: "Japan 5 Day Itinerary: Tokyo and Kyoto, Day by Day (2026)",
+    title: "5-Day Japan Itinerary: Tokyo and Kyoto (2026)",
     desc: "Tokyo on Days 1 to 3, Kyoto on Days 4 and 5, out from Kansai: a morning, afternoon and night table for each day, what to book for it, where to stay, and why a JR Pass loses on this route.",
     group: "cities",
     // Nationwide: the trip runs Tokyo → Kyoto and flies out of Kansai.
@@ -930,7 +930,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/dotonbori-river-cruise",
     badge: "Experience",
-    title: "Dotonbori River Cruise 2026: Price, Times and the Tombori Boat",
+    title: "Dotonbori Boat Ride Price 2026: Tombori River Cruise ¥2,000",
     desc: "¥2,000 for an adult, about 20 minutes, and a departure every half hour from Tazaemonbashi Pier between 11:00 and 21:00 — free on the Osaka Amazing Pass if you exchange the voucher before the evening boats fill. Plus the ¥1,000 Wonder Cruise alternative.",
     group: "experiences",
     city: "osaka",
@@ -1300,8 +1300,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/gunkanjima-tour",
     badge: "Tour",
-    title: "Gunkanjima Tour 2026: Battleship Island Price & Times",
-    desc: "The landing cruise from Nagasaki: ¥5,500 on weekdays, ¥6,000 on weekends, sailing about 10:30 and 13:40 from Tokiwa pier.",
+    title: "Gunkanjima Tour 2026: Battleship Island Cruise & Landing",
+    desc: "The landing cruise from Nagasaki: ¥5,500 on weekdays, ¥6,000 on weekends, plus a ¥650 landing fee; about 60% of tours land since 2020.",
     group: "daytrips",
     city: "other",
   },

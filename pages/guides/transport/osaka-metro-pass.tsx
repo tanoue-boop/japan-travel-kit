@@ -43,12 +43,18 @@ const PRICE_CHECKED_ISO = "2026-11-20";
  * the route-search legs were not re-read (the English fare page's table is not in its text), so they keep
  * PRICE_CHECKED.
  */
-const ECO_CHECKED = "28 November 2026";
-const ECO_CHECKED_ISO = "2026-11-28";
+/**
+ * Re-read on 6 Dec 2026 (task C01): the same Enjoy Eco Card prices and exclusions on enjoy-eco.php; the
+ * digital-tickets page for the 1-day pass ¥820/¥620/¥310, the 30h Pass ¥1,200/¥600, the Amazing Pass
+ * ¥3,500/¥5,000, the ONE KANSAI Osaka Smart Access Pass ¥1,000 (Metro incl. Yumeshima + JR Loop/Sakurajima
+ * lines, adults only, to 31 Mar 2027) and the Keihan & Osaka Metro 1-day ticket ¥2,160.
+ */
+const ECO_CHECKED = "6 December 2026";
+const ECO_CHECKED_ISO = "2026-12-06";
 
-const TITLE = "Osaka Metro Day Pass 2026 (Enjoy Eco Card): ¥820, Worth It?";
+const TITLE = "Osaka Metro Pass 2026: ¥820 Enjoy Eco Card vs Amazing Pass";
 const DESCRIPTION =
-  "Osaka Metro day pass (Enjoy Eco Card): ¥820 weekdays, ¥620 weekends, child ¥310. What the one-day pass covers, when it pays off, and vs the Amazing Pass.";
+  "Osaka Metro pass 2026: the Osaka subway day pass (Enjoy Eco Card) is ¥820 weekdays, ¥620 weekends, child ¥310 and pays off on ride 4, vs the Amazing Pass.";
 
 const OFFICIAL_ECO_URL = "https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php";
 const OFFICIAL_AMAZING_URL = "https://osaka-amazing-pass.com/en/";
@@ -265,11 +271,11 @@ const passPoints = [
 const faqItems = [
   {
     q: "How much is the Osaka Metro day pass in 2026?",
-    a: "The Osaka Metro day pass, the Enjoy Eco Card, costs ¥820 for adults on weekdays and ¥620 on Saturdays, Sundays and public holidays, and ¥310 for children on any day. The adult prices include a ¥20 station barrier-free fee, and the QR-code version in the e METRO app costs the same. Osaka Metro ended sales of the old 26-hour (¥1,000) and 48-hour (¥1,800) tickets on 30 September 2026; the nearest longer option is the Yoh-okoshi 30h Pass at ¥1,200. Prices checked 28 November 2026 on subway.osakametro.co.jp.",
+    a: "The Osaka Metro day pass, the Enjoy Eco Card, costs ¥820 for adults on weekdays and ¥620 on Saturdays, Sundays and public holidays, and ¥310 for children on any day. The adult prices include a ¥20 station barrier-free fee, and the QR-code version in the e METRO app costs the same. Osaka Metro ended sales of the old 26-hour (¥1,000) and 48-hour (¥1,800) tickets on 30 September 2026; the nearest longer option is the Yoh-okoshi 30h Pass at ¥1,200. Prices checked 6 December 2026 on subway.osakametro.co.jp.",
   },
   {
     q: "What does the Osaka Metro one-day pass cover?",
-    a: "Unlimited rides for one calendar day on every Osaka Metro line except Yumeshima Station, and on Osaka City Bus except buses bound for IKEA Tsuruhama and other routes named in the bus regulations. It does not cover JR (the Osaka Loop Line or the train to Universal Studios Japan) or the Hankyu, Kita-Osaka Kyuko and Kintetsu trains that run through onto the subway beyond the Osaka Metro section. It also gives admission discounts at about 20 sights in Osaka City on the day of use. Checked 28 November 2026 on subway.osakametro.co.jp.",
+    a: "Unlimited rides for one calendar day on every Osaka Metro line except Yumeshima Station, and on Osaka City Bus except buses bound for IKEA Tsuruhama and other routes named in the bus regulations. It does not cover JR (the Osaka Loop Line or the train to Universal Studios Japan) or the Hankyu, Kita-Osaka Kyuko and Kintetsu trains that run through onto the subway beyond the Osaka Metro section. It also gives admission discounts at about 20 sights in Osaka City on the day of use. For the JR Osaka Loop Line as well, Osaka Metro sells the ONE KANSAI Osaka Smart Access Pass at ¥1,000 (adults only, no buses). Checked 6 December 2026 on subway.osakametro.co.jp.",
   },
   {
     q: "Is the Osaka Metro pass worth it?",
@@ -277,7 +283,7 @@ const faqItems = [
   },
   {
     q: "Enjoy Eco Card vs Osaka Amazing Pass: which should I buy?",
-    a: "Buy the Enjoy Eco Card if the day is mostly rides, and the Osaka Amazing Pass only if the paid sights you will enter add up to more than the difference. The Amazing Pass is ¥3,500 for one day and ¥5,000 for two, with about 40 attractions included and no child price, so it costs ¥2,680 more than a weekday Enjoy Eco Card. It also covers Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City, which the Enjoy Eco Card does not. Prices checked 28 November 2026 on osaka-amazing-pass.com.",
+    a: "Buy the Enjoy Eco Card if the day is mostly rides, and the Osaka Amazing Pass only if the paid sights you will enter add up to more than the difference. The Amazing Pass is ¥3,500 for one day and ¥5,000 for two, with about 40 attractions included and no child price, so it costs ¥2,680 more than a weekday Enjoy Eco Card. It also covers Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City, which the Enjoy Eco Card does not. Prices checked 6 December 2026 on Osaka Metro's digital tickets page.",
   },
   {
     q: "Where do I buy the Osaka Metro pass?",
@@ -372,7 +378,7 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Osaka Metro Day Pass 2026 (Enjoy Eco Card): <br />¥820 Price, Coverage &amp; Is It Worth It?
+            Osaka Metro Pass 2026: ¥820 Enjoy Eco Card <br />(1-Day Subway Pass) vs Amazing Pass
           </h1>
           <p className={styles.heroSubtitle}>
             The Osaka Metro day pass, often called the Osaka subway pass, is the Enjoy Eco Card. What it costs, what it
@@ -392,13 +398,13 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
       <div className={styles.content}>
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
-          The Osaka Metro day pass, the Enjoy Eco Card, costs <strong>{yen(ECO_WEEKDAY)} for adults on weekdays and{" "}
-          {yen(ECO_WEEKEND)} on Saturdays, Sundays and holidays</strong> (children {yen(ECO_CHILD)}) and covers every
-          Osaka Metro line except Yumeshima Station, plus Osaka City Bus, for one calendar day (Osaka Metro&apos;s
-          official page, checked {ECO_CHECKED}). It pays for itself on the {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th{" "}
-          {yen(FARE_2KU)} ride on a weekday or the {ridesToBeat(ECO_WEEKEND, FARE_2KU)}rd at the weekend, so a day of
-          Namba, Osaka Castle, Umeda and Tennoji ({yen(routeRows[0].total)} in single fares) saves{" "}
-          {yen(routeRows[0].total - ECO_WEEKDAY)} on a weekday. Choose the{" "}
+          The Osaka Metro pass for one day, the Enjoy Eco Card, costs <strong>{yen(ECO_WEEKDAY)} for adults on weekdays and{" "}
+          {yen(ECO_WEEKEND)} on Saturdays, Sundays and holidays</strong> (children {yen(ECO_CHILD)}) and gives unlimited
+          rides on every Osaka Metro line except Yumeshima Station, plus Osaka City Bus, for one calendar day (Osaka
+          Metro&apos;s official page, checked {ECO_CHECKED}). The Osaka subway day pass pays for itself on the{" "}
+          {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th {yen(FARE_2KU)} ride on a weekday or the{" "}
+          {ridesToBeat(ECO_WEEKEND, FARE_2KU)}rd at the weekend, so a day of Namba, Osaka Castle, Umeda and Tennoji
+          ({yen(routeRows[0].total)} in single fares) saves {yen(routeRows[0].total - ECO_WEEKDAY)} on a weekday. Choose the{" "}
           <Link href="/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>Osaka Amazing Pass</Link>{" "}
           ({yen(AMAZING_1_DAY)} for one day, {yen(AMAZING_2_DAY)} for two) only if your paid admissions that day exceed
           the {yen(AMAZING_1_DAY - ECO_WEEKDAY)} it adds, and an ICOCA for just two or three rides.
@@ -948,6 +954,17 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             So the Osaka Loop Line, JR to Universal City and JR out to Kyoto, Nara or Kobe go on an ICOCA or a separate
             ticket. If most of a day is on JR, a JR West pass may be the better fit — see the{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={{ fontWeight: 600 }}>Kansai Area Pass guide</Link>.
+          </p>
+          <p className={styles.bodyText}>
+            The one day ticket that does mix the two is the <strong>ONE KANSAI Osaka Smart Access Pass at ¥1,000</strong>{" "}
+            (adults only, sold in the KANSAI MaaS app until 31 March 2027): every Osaka Metro line including Yumeshima,
+            plus the JR Osaka Loop Line, the Sakurajima Line to Universal City, Shin-Osaka and JR Namba, but no buses.
+            For a day that ends in Kyoto, Osaka Metro also sells the Keihan &amp; Osaka Metro 1-day ticket at ¥2,160
+            (subway, Osaka City Bus and the Keihan Line). Last checked: 2026-12-06,{" "}
+            <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              Osaka Metro digital tickets (in Japanese)
+            </a>
+            .
           </p>
         </section>
 

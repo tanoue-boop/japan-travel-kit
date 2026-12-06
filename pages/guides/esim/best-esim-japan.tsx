@@ -1354,7 +1354,10 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             way to put them beside a fixed allowance.{" "}
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
               Every plan, sorted by price per GB →
-            </Link>
+            </Link>{" "}
+            Staying a fortnight? Most plans expire on day 7 or day 15, so the{" "}
+            <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>Japan eSIM for 2 weeks</Link>{" "}
+            guide lists only the plans valid for all 14 days.
           </p>
           <KlookEsimSlot why="Klook&rsquo;s own Japan eSIM is sold in tiers from 500 MB to 50 GB plus an unlimited option, so it covers the same sizing. Its US$1.05 is a from-price before you choose days and data, so no plan price is quoted here." />
         </section>

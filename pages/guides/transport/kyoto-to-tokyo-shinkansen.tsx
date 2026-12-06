@@ -1120,7 +1120,9 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
             <Link href="/guides/transport/kyoto-subway-bus-pass">Kyoto Subway &amp; Bus pass verdict</Link>,
             and if this train ends a short Kyoto stay, our{" "}
             <Link href="/guides/attractions/kyoto-3-day-itinerary">3-day Kyoto itinerary</Link> plans the
-            days before it.
+            days before it. With only five days for both cities, the{" "}
+            <Link href="/guides/attractions/japan-5-day-itinerary">5-day Japan itinerary for Tokyo and Kyoto</Link>{" "}
+            puts three nights in Tokyo first and flies home from Kansai instead.
           </p>
         </section>
 

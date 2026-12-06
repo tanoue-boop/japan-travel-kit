@@ -562,7 +562,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
           items={[
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山與白川鄉行程：從哪裡出發（英文）" },
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "金澤兩日遊：金澤與白川鄉（英文）" },
-            { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季行程（2027）：12 天路線逐日安排" },
+            { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季自由行 2026-27：12 月・1 月行程" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤搭新幹線（英文）" },
             { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "北陸拱型鐵路周遊券 2026：¥35,000 價格、範圍與是否划算" },
             { href: "/guides/attractions/hokkaido-winter-tours", title: "札幌出發北海道冬季行程（英文）" },

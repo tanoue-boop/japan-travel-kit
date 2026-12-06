@@ -682,7 +682,11 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
             not. Yufuin is not on the Shinkansen at all — from Hakata it is the Yufuin no Mori limited express or a{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={{ color: "var(--red)", fontWeight: 600 }}>
               Yufuin and Beppu day tour from Fukuoka
-            </Link>.
+            </Link>. At the Nagasaki end, the{" "}
+            <Link href="/guides/attractions/gunkanjima-tour" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Gunkanjima tour
+            </Link>{" "}
+            to Battleship Island sails twice a day from ¥5,500 plus a ¥650 landing fee.
           </p>
           <p className={styles.bodyText}>
             What makes the Shinkansen remarkable isn&apos;t just speed: it&apos;s reliability.

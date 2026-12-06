@@ -49,12 +49,14 @@ const ROUTE = "/zh-cn/guides/attractions/dotonbori-river-cruise";
 // fares, times and pier re-read on osaka-info.jp/en/spot/tombori-river-cruise/ the same day.
 // 28 Nov 2026 (CTR pass): price and duration moved into the title; fares, 約20分／便, 11:00–21:00
 // every :00/:30 and DOTON号 capacity 70 re-read on the operator's own page (OPERATOR_URL).
-const TITLE = "道顿堀游船 2026：¥2,000、约20分钟、班次时刻";
+// 6 Dec 2026 (task-jtk-20261206-C01, third CTR pass): the price question leads the title and H1,
+// and the fare H2 is now the first H2 with the one-sentence answer under it, as on the English page.
+const TITLE = "道顿堀游船多少钱？2026 成人¥2,000・约20分钟";
 const DESC =
-  "道顿堀游船（とんぼりリバークルーズ）成人 ¥2,000、儿童 ¥500，航程约 20 分钟，11:00–21:00 每 30 分钟一班，大阪周游卡免费。";
+  "道顿堀游船多少钱？とんぼりリバークルーズ成人 ¥2,000、儿童 ¥500，航程约 20 分钟，11:00–21:00 每 30 分钟一班，大阪周游卡免费。";
 
 const L = "zh-cn" as const;
-const CHECKED_ISO = "2026-11-28"; // re-read 28 Nov 2026 on the operator's own page, unchanged
+const CHECKED_ISO = "2026-12-06"; // re-read 6 Dec 2026 on the operator's own page by node fetch, unchanged
 const CHECKED = dateLabel(CHECKED_ISO, L);
 const ROOF_CHECKED = dateLabel("2026-11-01", L);
 const OSAKA_INFO_URL = "https://osaka-info.jp/en/spot/tombori-river-cruise/";
@@ -201,7 +203,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "道顿堀游船票价（价格）多少？",
-    a: `成人 ¥2,000。Tombori River Cruise（由该运营方经营、从太左卫门桥码头出发的游船）成人 ¥2,000，初中及以上学生 ¥1,000，小学生 ¥500，每位付费成人可带一位学龄前儿童免费。大阪官方旅游机构与大阪周游卡运营方发布的设施清单，列出的是同样这三个价格。持大阪周游卡或大阪 e-Pass 均可免费乘坐，但都要先在换票柜台兑换成注明发船时间的船票。这条河上的其他游船各自定价：日本桥码头的 Wonder Cruise 20 分钟道顿堀航线是 ¥1,000，Klook 上销售的几种游船则以各自商品页的标价为准。全部核查日 ${CHECKED}。`,
+    a: `成人 ¥2,000，航程约 20 分钟。Tombori River Cruise（由该运营方经营、从太左卫门桥码头出发的游船）成人 ¥2,000，初中及以上学生 ¥1,000，小学生 ¥500，每位付费成人可带一位学龄前儿童免费。大阪官方旅游机构与大阪周游卡运营方发布的设施清单，列出的是同样这三个价格。持大阪周游卡或大阪 e-Pass 均可免费乘坐，但都要先在换票柜台兑换成注明发船时间的船票。这条河上的其他游船各自定价：日本桥码头的 Wonder Cruise 20 分钟道顿堀航线是 ¥1,000，Klook 上销售的几种游船则以各自商品页的标价为准。全部核查日 ${CHECKED}。`,
   },
   {
     q: "道顿堀游船的开船时间是几点到几点？",
@@ -301,7 +303,7 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            道顿堀游船（とんぼりリバークルーズ）2026： <br />¥2,000、约 20 分钟、开船时间与码头
+            道顿堀游船多少钱？2026： <br />成人 ¥2,000、约 20 分钟、开船时间与码头
           </h1>
           <p className={styles.heroSubtitle}>
             成人 ¥2,000、约 20 分钟，11:00 到 21:00 之间从太左卫门桥码头每半小时一班。持大阪周游卡可免费乘船，
@@ -322,8 +324,8 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>道顿堀游船（とんぼりリバークルーズ）</strong>成人 <strong>¥2,000</strong>、学生{" "}
-            <strong>¥1,000</strong>、儿童 <strong>¥500</strong>，航程<strong>约 20 分钟</strong>。从
+            道顿堀游船（官方名称 <strong>とんぼりリバークルーズ</strong>）成人票价 <strong>¥2,000</strong>，
+            航程<strong>约 20 分钟</strong>。学生 <strong>¥1,000</strong>、小学生 <strong>¥500</strong>，从
             <strong>太左卫门桥码头</strong>出发，<strong>11:00–21:00 每 30 分钟一班</strong>；持大阪周游卡换成指定时间的船票后
             <strong>免费</strong>。数据来自运营方一本松海运的官方网站，最后核对 {CHECKED_ISO}。
           </p>
@@ -389,38 +391,14 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <EsimCtaTop />
 
-        {/* Intro */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>游船介绍<span className="sr-only">：</span></span>
-          <h2 className={styles.sectionTitle}>道顿堀游船是什么？</h2>
-          <p className={styles.bodyText}>
-            一趟 <strong>20 分钟、¥2,000</strong> 的航程，船身较低，没有顶棚，名称为
-            <strong>Tombori River Cruise</strong>，由<strong>一本松海运</strong>运营，
-            从<strong>太左卫门桥码头</strong>在 <strong>11:00 到 21:00</strong> 之间每半小时开一班，
-            持<strong>大阪周游卡可免费乘坐</strong>。「道顿堀游船」是游客搜索时常用的叫法；
-            <strong>Tombori River Cruise（とんぼりリバークルーズ）</strong>才是船票、码头指示牌及通票运营方免费设施清单上使用的名称，
-            也是你在现场要找的名字。
-          </p>
-          <p className={styles.bodyText}>
-            游船行驶在几百米长的河段上，格力高广告牌、戎桥上的人群以及巨型机械螃蟹招牌都集中在这段河道两岸，船上有导游以大阪特有的轻松幽默风格讲解。
-          </p>
-          <p className={styles.bodyText}>
-            这 20 分钟的看点在于从水上欣赏道顿堀的视角。道顿堀街上人流拥挤：站在戎桥上，你周围挤满了游客，想拍下招牌全景，却很难退后找到合适的拍摄距离。在水面上，从船上看，视角比岸边行人更低，可以毫无遮挡地正面欣赏沿河店铺，桥从头顶近距离经过，这也解释了
-            这些船为什么没有顶棚。
-          </p>
-          <p className={styles.bodyText}>
-            这里不需要抢购分时段船票，也没有固定的开售日，工作日下午也没有售罄的风险。需要注意的是
-            <strong>通票持有人的换票规则</strong>，以及比白天更早满员的傍晚班次，大多数人的行程安排
-            就取决于这两点。本页其余部分介绍票价、时刻、码头，以及在同一河段运营的另外四种游船。
-          </p>
-        </section>
-
-        {/* Fares */}
+        {/* Fares — first H2 since Dec 6 (C01); Intro follows it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>门票价格<span className="sr-only">：</span></span>
           <h2 className={styles.sectionTitle}>道顿堀游船票价多少？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>成人 ¥2,000、学生 ¥1,000、儿童 ¥500。</strong>各年龄段票价固定，所有班次价格相同：
+            <strong>道顿堀游船（とんぼりリバークルーズ）成人票价 ¥2,000，航程约 20 分钟。</strong>学生 ¥1,000、
+            小学生 ¥500，11:00–21:00 所有班次同价。其他网站若写着 ¥900／¥400，那不是运营方官网目前的票价——官网写的是
+            ¥2,000／¥1,000／¥500（含税，核查日 {CHECKED_ISO}）。各年龄段票价固定，所有班次价格相同：
             夜间班次不加价，这种定价方式并不常见，也是这趟游船性价比高却容易被忽略的原因：
           </p>
           <div className={styles.tableWrap}>
@@ -459,6 +437,31 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
               日本景点门票价格总表（英文）
             </Link>。
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>游船介绍<span className="sr-only">：</span></span>
+          <h2 className={styles.sectionTitle}>道顿堀游船是什么？</h2>
+          <p className={styles.bodyText}>
+            一趟 <strong>20 分钟、¥2,000</strong> 的航程，船身较低，没有顶棚，名称为
+            <strong>Tombori River Cruise</strong>，由<strong>一本松海运</strong>运营，
+            从<strong>太左卫门桥码头</strong>在 <strong>11:00 到 21:00</strong> 之间每半小时开一班，
+            持<strong>大阪周游卡可免费乘坐</strong>。「道顿堀游船」是游客搜索时常用的叫法；
+            <strong>Tombori River Cruise（とんぼりリバークルーズ）</strong>才是船票、码头指示牌及通票运营方免费设施清单上使用的名称，
+            也是你在现场要找的名字。
+          </p>
+          <p className={styles.bodyText}>
+            游船行驶在几百米长的河段上，格力高广告牌、戎桥上的人群以及巨型机械螃蟹招牌都集中在这段河道两岸，船上有导游以大阪特有的轻松幽默风格讲解。
+          </p>
+          <p className={styles.bodyText}>
+            这 20 分钟的看点在于从水上欣赏道顿堀的视角。道顿堀街上人流拥挤：站在戎桥上，你周围挤满了游客，想拍下招牌全景，却很难退后找到合适的拍摄距离。在水面上，从船上看，视角比岸边行人更低，可以毫无遮挡地正面欣赏沿河店铺，桥从头顶近距离经过，这也解释了
+            这些船为什么没有顶棚。
+          </p>
+          <p className={styles.bodyText}>
+            这里不需要抢购分时段船票，也没有固定的开售日，工作日下午也没有售罄的风险。需要注意的是
+            <strong>通票持有人的换票规则</strong>，以及比白天更早满员的傍晚班次，大多数人的行程安排
+            就取决于这两点。本页其余部分介绍时刻、码头，以及在同一河段运营的其他游船（包括 30 分钟的航线）。
           </p>
         </section>
 

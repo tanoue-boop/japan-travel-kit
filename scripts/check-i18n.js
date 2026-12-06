@@ -177,7 +177,7 @@ const SEARCH_TERMS = {
     th: "เที่ยวฮอกไกโด 7 วัน",
   },
   "/guides/attractions/japan-winter-itinerary": {
-    "zh-tw": "日本冬季行程",
+    "zh-tw": "日本冬季自由行", // GSC landing query, switched 2026-12-06 (C01; was 日本冬季行程)
     "zh-cn": "日本冬季行程",
     ko: "일본 겨울 여행",
     th: "เที่ยวญี่ปุ่นหน้าหนาว",

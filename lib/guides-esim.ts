@@ -222,7 +222,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-2-weeks",
     badge: "Guide",
-    title: "Japan eSIM for 2 Weeks (2026): Cheapest 14-Day Plans",
+    title: "Japan eSIM for 2 Weeks (14 Days): Best Plans by Validity",
     desc: "Almost nobody sells a 14-day plan, so the usual mistake is buying on allowance and landing on one that expires at day 7. Every plan filtered by validity, cheapest first.",
     group: "trip",
     city: "other",

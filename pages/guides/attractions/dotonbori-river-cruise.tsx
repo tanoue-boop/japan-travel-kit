@@ -108,8 +108,16 @@ const SAME_DAY = dotonboriSameDayCards("en");
  * course Tazaemonbashi -> turn at Nipponbashi -> turn at Minatomachi River Place -> back. osaka-info.jp
  * spot page and the Amazing Pass free list agree; spot/396 Wonder Cruise ¥1,000 / ¥500 (20 min) and
  * ¥1,800 / ¥900 (30-40 min) unchanged. Retitled to lead with the official name.
+ *
+ * Re-checked 6 Dec 2026 (task-jtk-20261206-C01, third CTR pass) by node fetch: ipponmatsu.co.jp
+ * tombori.html "約20分／便 11:00便 ～ 21:00便まで 毎時00分、30分に出航", おとな 2,000円 / 学生 1,000円 /
+ * こども（小学生）500円 (税込), "乗船券の発券は当日のみ"; osaka-info.jp spot page "Time required 20 minutes",
+ * same fares; Amazing Pass free list item 7 "Departs every half hour from 11:00 - 21:00", Jul. 13/24/25.
+ * Title changes alone did not move CTR twice, so this pass puts the landing query itself first:
+ * "Dotonbori boat ride price" in the title and H1, and "How much is the Dotonbori boat ride?" as the
+ * first H2 with the one-sentence numeric answer directly under it.
  */
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-06";
 const CHECKED = checkedLabel(CHECKED_ISO);
 const OSAKA_INFO_URL = "https://osaka-info.jp/en/spot/tombori-river-cruise/";
 const OPERATOR_URL = "https://www.ipponmatsu.co.jp/cruise/tombori.html";
@@ -271,7 +279,7 @@ const FAQ_SCHEMA_COUNT = 5;
 const faqItems = [
   {
     q: "How much is the Dotonbori boat ride?",
-    a: `¥2,000 for an adult. The Tombori River Cruise — the operator's boat from Tazaemonbashi Pier — is ¥2,000 for an adult, ¥1,000 for a student from junior high school age up, and ¥500 for an elementary-school child, tax included, with one preschooler free per paying adult. The operator's own page, Osaka's official tourism body and the Osaka Amazing Pass facility list all publish the same three figures. It is free with the Osaka Amazing Pass and free with the Osaka e-Pass, in both cases after you exchange the pass for a timed ticket at the reception desk. The other Dotonbori boats price themselves separately — the Wonder Cruise from Nipponbashi Pier is ¥1,000 for its 20-minute Dotonbori course, and the Klook-sold boats publish their own fares on their listings. All read on ${CHECKED}.`,
+    a: `¥2,000 for an adult, for about 20 minutes on the water. The Tombori River Cruise — the operator's boat from Tazaemonbashi Pier — is ¥2,000 for an adult, ¥1,000 for a student from junior high school age up, and ¥500 for an elementary-school child, tax included, with one preschooler free per paying adult. The operator's own page, Osaka's official tourism body and the Osaka Amazing Pass facility list all publish the same three figures. It is free with the Osaka Amazing Pass and free with the Osaka e-Pass, in both cases after you exchange the pass for a timed ticket at the reception desk. The other Dotonbori boats price themselves separately — the Wonder Cruise from Nipponbashi Pier is ¥1,000 for its 20-minute Dotonbori course, and the Klook-sold boats publish their own fares on their listings. All read on ${CHECKED}.`,
   },
   {
     q: "How long is the Dotonbori River Cruise?",
@@ -331,9 +339,9 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/dotonbori-river-cruise") },
 });
 
-const TITLE = "Tombori River Cruise 2026: ¥2,000, 20 Min & Dotonbori Times";
+const TITLE = "Dotonbori Boat Ride Price 2026: Tombori River Cruise ¥2,000";
 const DESC =
-  "Dotonbori boat ride price: the Tombori River Cruise is ¥2,000 adult, ¥500 child, about 20 min, every 30 min 11:00–21:00. Free with the Osaka Amazing Pass.";
+  "How much is the Dotonbori boat ride? The Tombori River Cruise is ¥2,000 adult, ¥500 child, about 20 min, every 30 min 11:00–21:00. Amazing Pass: free.";
 
 export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpdated }) {
   return (
@@ -423,7 +431,7 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tombori River Cruise 2026: <br />¥2,000 Dotonbori Boat Ride, 20 Minutes and Times
+            Dotonbori Boat Ride Price 2026: <br />Tombori River Cruise, ¥2,000 and 20 Minutes
           </h1>
           <p className={styles.heroSubtitle}>
             ¥2,000 for an adult, about 20 minutes, and a departure from Tazaemonbashi Pier
@@ -453,14 +461,13 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
         {/* Lead — the numeric answer in the first body paragraph, official name first. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The <strong>Tombori River Cruise</strong> — the boat most people mean by the
-            Dotonbori river cruise — costs <strong>¥2,000</strong> for an adult,{" "}
-            <strong>¥1,000</strong> for a student and <strong>¥500</strong> for a child, and
-            takes <strong>about 20 minutes</strong>. It leaves{" "}
-            <strong>Tazaemonbashi Pier</strong> (reception on the 1F of Don Quijote Dotonbori){" "}
-            <strong>every 30 minutes from 11:00 to 21:00</strong>, and it is{" "}
-            <strong>free with the Osaka Amazing Pass</strong> once you exchange the pass for a
-            timed ticket. Figures from the operator&apos;s own page, last checked {CHECKED_ISO}.
+            The Dotonbori boat ride — officially the <strong>Tombori River Cruise</strong> —
+            costs <strong>¥2,000 for an adult</strong> and takes <strong>about 20 minutes</strong>.
+            Students pay <strong>¥1,000</strong> and elementary-school children{" "}
+            <strong>¥500</strong>, and boats leave <strong>Tazaemonbashi Pier</strong> (reception
+            on the 1F of Don Quijote Dotonbori) <strong>every 30 minutes from 11:00 to 21:00</strong>.
+            The ride is <strong>free with the Osaka Amazing Pass</strong> once you exchange the
+            pass for a timed ticket. Figures from the operator&apos;s own page, last checked {CHECKED_ISO}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginBottom: "0.5rem" }}>
             <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -533,50 +540,17 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
 
         <EsimCtaTop />
 
-        {/* Intro */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Overview</span>
-          <h2 className={styles.sectionTitle}>What Is the Dotonbori River Cruise?</h2>
-          <p className={styles.bodyText}>
-            A <strong>20-minute, ¥2,000</strong> ride on a low, open boat called the{" "}
-            <strong>Tombori River Cruise</strong>, run by <strong>Ipponmatsu Kaiun</strong>{" "}
-            from <strong>Tazaemonbashi Pier</strong> every half hour from{" "}
-            <strong>11:00 to 21:00</strong>, and{" "}
-            <strong>free on the Osaka Amazing Pass</strong>. &ldquo;Dotonbori river
-            cruise&rdquo; is what visitors search for; <strong>Tombori River Cruise</strong>{" "}
-            is the name on the ticket, the pier sign and the pass operator&apos;s free-admission
-            list, so it is the one to look for on the ground.
-          </p>
-          <p className={styles.bodyText}>
-            It runs the few hundred metres of water that the Glico sign, the Ebisubashi crowds
-            and the giant mechanical crab all face onto, with a guide on board doing the
-            commentary in the brisk Osaka register the city is known for.
-          </p>
-          <p className={styles.bodyText}>
-            The reason it is worth twenty minutes is sightlines. Dotonbori at street level is
-            a crush — you are shoulder to shoulder on Ebisubashi trying to photograph a sign
-            you cannot stand back from. From the water you are below the crowd with a clear
-            run at the frontages, and the bridges pass close enough overhead to explain why
-            the boats have no roof.
-          </p>
-          <p className={styles.bodyText}>
-            There is no timed-entry system to fight over, no release date, and no sell-out
-            risk on a weekday afternoon. What there is instead is a{" "}
-            <strong>voucher-exchange rule for pass holders</strong> and an evening that fills
-            before the day does — and between them those two lines decide how most people
-            should plan this. The rest of the page is the fares, the schedule, the pier, and
-            the four boats that work the same stretch of river.
-          </p>
-        </section>
-
-        {/* Fares */}
+        {/* Fares — the landing question as the first H2, numeric answer in the next sentence (Dec 6 C01). */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How Much Is the Dotonbori Boat Ride?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>¥2,000 for an adult, ¥1,000 for a student, ¥500 for a child.</strong> One
-            fare per age band, the same at every departure — there is no premium for a night
-            sailing, which is unusual and is the quiet reason this is good value:
+            <strong>The Dotonbori boat ride (Tombori River Cruise) is ¥2,000 for an adult and
+            lasts about 20 minutes.</strong> Students pay ¥1,000 and elementary-school children
+            ¥500, the same at every departure from 11:00 to 21:00 — there is no premium for a
+            night sailing. If you see ¥900 / ¥400 quoted elsewhere, that is not the fare on the
+            operator&apos;s own page, which reads ¥2,000 / ¥1,000 / ¥500 (tax included) as of{" "}
+            {CHECKED_ISO}:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -630,6 +604,43 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
             cruise&rdquo; and &ldquo;Tombori River Cruise&rdquo; all point at this one boat; the
             Wonder Cruise from Nipponbashi Pier is a different operator with its own fares,
             compared further down. Operator name as listed on Osaka&apos;s city cruise portal.
+          </p>
+        </section>
+
+        {/* Intro — moved below the price answer on Dec 6 (C01). */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Overview</span>
+          <h2 className={styles.sectionTitle}>What Is the Dotonbori River Cruise?</h2>
+          <p className={styles.bodyText}>
+            A <strong>20-minute, ¥2,000</strong> ride on a low, open boat called the{" "}
+            <strong>Tombori River Cruise</strong>, run by <strong>Ipponmatsu Kaiun</strong>{" "}
+            from <strong>Tazaemonbashi Pier</strong> every half hour from{" "}
+            <strong>11:00 to 21:00</strong>, and{" "}
+            <strong>free on the Osaka Amazing Pass</strong>. &ldquo;Dotonbori river
+            cruise&rdquo; is what visitors search for; <strong>Tombori River Cruise</strong>{" "}
+            is the name on the ticket, the pier sign and the pass operator&apos;s free-admission
+            list, so it is the one to look for on the ground.
+          </p>
+          <p className={styles.bodyText}>
+            It runs the few hundred metres of water that the Glico sign, the Ebisubashi crowds
+            and the giant mechanical crab all face onto, under nine bridges from Nipponbashi to
+            Minatomachi River Place, with a guide on board doing the commentary in the brisk
+            Osaka register the city is known for.
+          </p>
+          <p className={styles.bodyText}>
+            The reason it is worth twenty minutes is sightlines. Dotonbori at street level is
+            a crush — you are shoulder to shoulder on Ebisubashi trying to photograph a sign
+            you cannot stand back from. From the water you are below the crowd with a clear
+            run at the frontages, and the bridges pass close enough overhead to explain why
+            the boats have no roof.
+          </p>
+          <p className={styles.bodyText}>
+            There is no timed-entry system to fight over, no release date, and no sell-out
+            risk on a weekday afternoon. What there is instead is a{" "}
+            <strong>voucher-exchange rule for pass holders</strong> and an evening that fills
+            before the day does — and between them those two lines decide how most people
+            should plan this. The rest of the page is the schedule, the pier, and the other
+            boats that work the same stretch of river, including the 30-minute ones.
           </p>
         </section>
 

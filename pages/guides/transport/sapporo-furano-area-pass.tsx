@@ -214,7 +214,7 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
         },
       ]}
       related={[
-        { href: "/guides/transport/sapporo-noboribetsu-area-pass", title: "Sapporo-Noboribetsu Area Pass 2026: Price, Area & Is It Worth It?" },
+        { href: "/guides/transport/sapporo-noboribetsu-area-pass", title: "JR Sapporo-Noboribetsu Area Pass 2026: Price & Worth It" },
         { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass" },
         { href: "/guides/attractions/furano-biei-tour", title: "Furano and Biei Tour" },
         { href: "/guides/attractions/sapporo-3-day-itinerary", title: "Sapporo 3 Day Itinerary" },

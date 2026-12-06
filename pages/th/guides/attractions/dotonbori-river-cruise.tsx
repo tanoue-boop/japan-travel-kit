@@ -49,11 +49,13 @@ const ROUTE = "/th/guides/attractions/dotonbori-river-cruise";
 // fares, times and pier re-read on osaka-info.jp/en/spot/tombori-river-cruise/ the same day.
 // 28 Nov 2026 (CTR pass): price and duration moved into the title; fares, 約20分／便, 11:00–21:00
 // every :00/:30 and DOTON号 capacity 70 re-read on the operator's own page (OPERATOR_URL).
-const TITLE = "ล่องเรือโดทงโบริ ¥2,000 20 นาที";
+// 6 Dec 2026 (task-jtk-20261206-C01, third CTR pass): the price question leads the title and H1,
+// and the fare H2 is now the first H2 with the one-sentence answer under it, as on the English page.
+const TITLE = "ล่องเรือโดทงโบริ ราคา ¥2,000 20 นาที";
 const DESC =
-  "Tombori ล่องเรือโดทงโบริ ¥2,000 20 นาที ทุก 30 นาที 11:00–21:00 ฟรีด้วย Amazing Pass";
+  "ล่องเรือโดทงโบริราคาเท่าไร? ผู้ใหญ่ ¥2,000 ราว 20 นาที 11:00–21:00 ฟรีด้วย Amazing Pass";
 
-const CHECKED_ISO = "2026-11-28"; // re-read 28 Nov 2026 on the operator's own page, unchanged
+const CHECKED_ISO = "2026-12-06"; // re-read 6 Dec 2026 on the operator's own page by node fetch, unchanged
 const CHECKED = dateLabel(CHECKED_ISO, "th");
 const ROOF_CHECKED = dateLabel("2026-11-01", "th");
 const OSAKA_INFO_URL = "https://osaka-info.jp/en/spot/tombori-river-cruise/";
@@ -198,7 +200,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "ล่องเรือโดทงโบริราคาเท่าไร? (ราคาตั๋วเรือ)",
-    a: `ผู้ใหญ่ ¥2,000 — Tombori River Cruise ซึ่งเป็นเรือของผู้ให้บริการที่ออกจากท่าทาซาเอมงบาชิ มีราคาตั๋วผู้ใหญ่ ¥2,000 นักเรียนตั้งแต่ ม.ต้นขึ้นไป ¥1,000 และเด็กประถม ¥500 โดยผู้ใหญ่ที่จ่ายเงินหนึ่งคนพาเด็กก่อนวัยเรียนขึ้นฟรีได้หนึ่งคน ทั้งหน่วยงานท่องเที่ยวทางการของโอซาก้าและรายการสถานที่ของผู้ให้บริการ Osaka Amazing Pass ประกาศตัวเลขสามตัวเดียวกันนี้ เรือลำนี้ฟรีด้วย Osaka Amazing Pass และฟรีด้วย Osaka e-Pass โดยทั้งสองกรณีต้องนำบัตรพาสไปแลกเป็นตั๋วระบุเวลาที่เคาน์เตอร์ต้อนรับก่อน เรือลำอื่นในโดทงโบริตั้งราคาแยก — Wonder Cruise จากท่านิปปงบาชิอยู่ที่ ¥1,000 สำหรับเส้นทางโดทงโบริ 20 นาที และเรือที่ขายบน Klook ประกาศราคาไว้บนหน้าสินค้าของตัวเอง ข้อมูลทั้งหมดตรวจสอบเมื่อ ${CHECKED}`,
+    a: `ผู้ใหญ่ ¥2,000 ใช้เวลาราว 20 นาที — Tombori River Cruise ซึ่งเป็นเรือของผู้ให้บริการที่ออกจากท่าทาซาเอมงบาชิ มีราคาตั๋วผู้ใหญ่ ¥2,000 นักเรียนตั้งแต่ ม.ต้นขึ้นไป ¥1,000 และเด็กประถม ¥500 โดยผู้ใหญ่ที่จ่ายเงินหนึ่งคนพาเด็กก่อนวัยเรียนขึ้นฟรีได้หนึ่งคน ทั้งหน่วยงานท่องเที่ยวทางการของโอซาก้าและรายการสถานที่ของผู้ให้บริการ Osaka Amazing Pass ประกาศตัวเลขสามตัวเดียวกันนี้ เรือลำนี้ฟรีด้วย Osaka Amazing Pass และฟรีด้วย Osaka e-Pass โดยทั้งสองกรณีต้องนำบัตรพาสไปแลกเป็นตั๋วระบุเวลาที่เคาน์เตอร์ต้อนรับก่อน เรือลำอื่นในโดทงโบริตั้งราคาแยก — Wonder Cruise จากท่านิปปงบาชิอยู่ที่ ¥1,000 สำหรับเส้นทางโดทงโบริ 20 นาที และเรือที่ขายบน Klook ประกาศราคาไว้บนหน้าสินค้าของตัวเอง ข้อมูลทั้งหมดตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
     q: "เรือล่องโดทงโบริให้บริการตั้งแต่กี่โมงถึงกี่โมง?",
@@ -298,7 +300,7 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            ล่องเรือโดทงโบริ (Tombori River Cruise) 2026: <br />ราคา ¥2,000 ใช้เวลา 20 นาที และเวลาออกเรือ
+            ล่องเรือโดทงโบริราคาเท่าไร? 2026: <br />Tombori River Cruise ¥2,000 ใช้เวลา 20 นาที และเวลาออกเรือ
           </h1>
           <p className={styles.heroSubtitle}>
             ผู้ใหญ่ ¥2,000 ราว 20 นาที และออกจากท่าทาซาเอมงบาชิทุกครึ่งชั่วโมงระหว่าง 11:00 ถึง 21:00 —
@@ -319,8 +321,9 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Tombori River Cruise</strong> (ล่องเรือโดทงโบริ) ผู้ใหญ่ <strong>¥2,000</strong> นักเรียน{" "}
-            <strong>¥1,000</strong> เด็ก <strong>¥500</strong> ใช้เวลา<strong>ราว 20 นาที</strong>{" "}
+            ล่องเรือโดทงโบริ (ชื่อทางการ <strong>Tombori River Cruise</strong>) ราคาผู้ใหญ่{" "}
+            <strong>¥2,000</strong> ใช้เวลา<strong>ราว 20 นาที</strong> นักเรียน{" "}
+            <strong>¥1,000</strong> เด็กประถม <strong>¥500</strong>{" "}
             ออกจาก<strong>ท่าทาซาเอมงบาชิ</strong>ทุก 30 นาที <strong>11:00–21:00</strong> และ
             <strong>ขึ้นฟรีด้วย Osaka Amazing Pass</strong> หลังจากแลกเป็นตั๋วที่ระบุเวลาออกเรือแล้ว ตัวเลขจากเว็บไซต์ทางการของผู้ให้บริการเรือ Ipponmatsu Kaiun
             ตรวจสอบล่าสุด {CHECKED_ISO}
@@ -391,37 +394,14 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <EsimCtaTop />
 
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>ภาพรวม</span>
-          <h2 className={styles.sectionTitle}>ล่องเรือโดทงโบริคืออะไร?</h2>
-          <p className={styles.bodyText}>
-            การล่องเรือด้วยเรือลำเตี้ยแบบเปิดโล่ง ใช้เวลา <strong>20 นาที ราคา ¥2,000</strong> ชื่อว่า{" "}
-            <strong>Tombori River Cruise</strong> ดำเนินการโดย <strong>Ipponmatsu Kaiun</strong>{" "}
-            ออกจาก <strong>ท่าทาซาเอมงบาชิ</strong> ทุกครึ่งชั่วโมงระหว่าง{" "}
-            <strong>11:00 ถึง 21:00</strong> และ <strong>ฟรีด้วย Osaka Amazing Pass</strong>{" "}
-            &ldquo;ล่องเรือโดทงโบริ&rdquo; เป็นคำที่นักท่องเที่ยวส่วนใหญ่ใช้ค้นหา แต่{" "}
-            <strong>Tombori River Cruise</strong> คือชื่อบนตั๋ว บนป้ายท่าเรือ และในรายชื่อสถานที่ที่ใช้บัตรพาสเข้าฟรีได้
-            จึงเป็นชื่อที่ควรมองหาเมื่ออยู่หน้างาน
-          </p>
-          <p className={styles.bodyText}>
-            เส้นทางล่องเรือยาวเพียงไม่กี่ร้อยเมตร ผ่านหน้าป้ายกูลิโกะ ผู้คนบนสะพานเอบิสึบาชิ และป้ายปูยักษ์ที่หันหน้าเข้าหาลำน้ำ โดยมีไกด์บนเรือบรรยายอย่างสนุกสนานและมีชีวิตชีวาตามสไตล์โอซาก้า
-          </p>
-          <p className={styles.bodyText}>
-            สิ่งที่ทำให้การล่องเรือยี่สิบนาทีนี้คุ้มค่าคือมุมมองจากบนเรือ เมื่อเดินอยู่บนถนน โดทงโบริแออัดมาก คุณต้องยืนเบียดกับผู้คนบนสะพานเอบิสึบาชิเพื่อถ่ายรูปป้าย โดยแทบไม่มีที่ให้ถอยออกมา เมื่ออยู่บนเรือ คุณจะมองวิวจากระดับที่ต่ำกว่าผู้คนบนฝั่งและมองเห็นด้านหน้าอาคารได้ชัดเจนไม่มีอะไรบัง เมื่อเรือลอดใต้สะพานที่อยู่เหนือศีรษะเพียงเล็กน้อย ก็จะเข้าใจทันทีว่าทำไมเรือเหล่านี้ไม่มีหลังคา
-          </p>
-          <p className={styles.bodyText}>
-            ที่นี่ไม่ต้องแย่งจองรอบ และไม่ต้องรอวันเปิดขายตั๋ว และบ่ายวันธรรมดาไม่มีความเสี่ยงที่จะเต็ม
-            สิ่งที่มีแทนคือ <strong>กฎการแลกตั๋วสำหรับผู้ถือบัตรพาส</strong> และช่วงเย็นที่เต็มก่อนช่วงกลางวัน —
-            และสองเรื่องนี้จึงเป็นตัวกำหนดว่าคนส่วนใหญ่ควรวางแผนอย่างไร ส่วนที่เหลือของหน้านี้คือราคา
-            ตารางเวลา ท่าเรือ และเรืออีกสี่ลำที่วิ่งบนผิวน้ำช่วงเดียวกัน
-          </p>
-        </section>
-
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>ล่องเรือโดทงโบริราคาเท่าไร?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>ผู้ใหญ่ ¥2,000 นักเรียน ¥1,000 เด็ก ¥500</strong> ราคาแยกตามช่วงอายุ
+            <strong>ล่องเรือโดทงโบริ (Tombori River Cruise) ราคาผู้ใหญ่ ¥2,000 และใช้เวลาราว 20 นาที</strong>{" "}
+            นักเรียน ¥1,000 เด็กประถม ¥500 ทุกรอบตั้งแต่ 11:00 ถึง 21:00 ราคาเดียวกัน หากเห็นราคา ¥900／¥400
+            ในที่อื่น นั่นไม่ใช่ราคาบนหน้าเว็บทางการของผู้ให้บริการ ซึ่งระบุ ¥2,000／¥1,000／¥500 (รวมภาษี)
+            ณ {CHECKED_ISO} ราคาแยกตามช่วงอายุ
             และเท่ากันทุกรอบ — ไม่มีการคิดค่าใช้จ่ายเพิ่มสำหรับรอบกลางคืน ซึ่งพบได้ไม่บ่อย และเป็นอีกเหตุผลที่ทำให้คุ้มค่าแต่มักถูกมองข้าม:
           </p>
           <div className={styles.tableWrap}>
@@ -461,6 +441,32 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={LINK_STYLE}>
               ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (ภาษาอังกฤษ)
             </Link>
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ภาพรวม</span>
+          <h2 className={styles.sectionTitle}>ล่องเรือโดทงโบริคืออะไร?</h2>
+          <p className={styles.bodyText}>
+            การล่องเรือด้วยเรือลำเตี้ยแบบเปิดโล่ง ใช้เวลา <strong>20 นาที ราคา ¥2,000</strong> ชื่อว่า{" "}
+            <strong>Tombori River Cruise</strong> ดำเนินการโดย <strong>Ipponmatsu Kaiun</strong>{" "}
+            ออกจาก <strong>ท่าทาซาเอมงบาชิ</strong> ทุกครึ่งชั่วโมงระหว่าง{" "}
+            <strong>11:00 ถึง 21:00</strong> และ <strong>ฟรีด้วย Osaka Amazing Pass</strong>{" "}
+            &ldquo;ล่องเรือโดทงโบริ&rdquo; เป็นคำที่นักท่องเที่ยวส่วนใหญ่ใช้ค้นหา แต่{" "}
+            <strong>Tombori River Cruise</strong> คือชื่อบนตั๋ว บนป้ายท่าเรือ และในรายชื่อสถานที่ที่ใช้บัตรพาสเข้าฟรีได้
+            จึงเป็นชื่อที่ควรมองหาเมื่ออยู่หน้างาน
+          </p>
+          <p className={styles.bodyText}>
+            เส้นทางล่องเรือยาวเพียงไม่กี่ร้อยเมตร ผ่านหน้าป้ายกูลิโกะ ผู้คนบนสะพานเอบิสึบาชิ และป้ายปูยักษ์ที่หันหน้าเข้าหาลำน้ำ โดยมีไกด์บนเรือบรรยายอย่างสนุกสนานและมีชีวิตชีวาตามสไตล์โอซาก้า
+          </p>
+          <p className={styles.bodyText}>
+            สิ่งที่ทำให้การล่องเรือยี่สิบนาทีนี้คุ้มค่าคือมุมมองจากบนเรือ เมื่อเดินอยู่บนถนน โดทงโบริแออัดมาก คุณต้องยืนเบียดกับผู้คนบนสะพานเอบิสึบาชิเพื่อถ่ายรูปป้าย โดยแทบไม่มีที่ให้ถอยออกมา เมื่ออยู่บนเรือ คุณจะมองวิวจากระดับที่ต่ำกว่าผู้คนบนฝั่งและมองเห็นด้านหน้าอาคารได้ชัดเจนไม่มีอะไรบัง เมื่อเรือลอดใต้สะพานที่อยู่เหนือศีรษะเพียงเล็กน้อย ก็จะเข้าใจทันทีว่าทำไมเรือเหล่านี้ไม่มีหลังคา
+          </p>
+          <p className={styles.bodyText}>
+            ที่นี่ไม่ต้องแย่งจองรอบ และไม่ต้องรอวันเปิดขายตั๋ว และบ่ายวันธรรมดาไม่มีความเสี่ยงที่จะเต็ม
+            สิ่งที่มีแทนคือ <strong>กฎการแลกตั๋วสำหรับผู้ถือบัตรพาส</strong> และช่วงเย็นที่เต็มก่อนช่วงกลางวัน —
+            และสองเรื่องนี้จึงเป็นตัวกำหนดว่าคนส่วนใหญ่ควรวางแผนอย่างไร ส่วนที่เหลือของหน้านี้คือ
+            ตารางเวลา ท่าเรือ และเรือลำอื่นที่วิ่งบนผิวน้ำช่วงเดียวกัน รวมถึงเส้นทาง 30 นาที
           </p>
         </section>
 

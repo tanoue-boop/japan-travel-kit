@@ -660,7 +660,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            On your own in winter, <Link href="/guides/attractions/noboribetsu-bear-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Noboribetsu Bear Park</Link> opens 9:30–16:30 and <Link href="/guides/attractions/shiroi-koibito-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Shiroi Koibito Park</Link> 10:00–17:30.
+            On your own in winter, <Link href="/guides/attractions/noboribetsu-bear-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Noboribetsu Bear Park</Link> opens 9:30–16:30 and <Link href="/guides/attractions/shiroi-koibito-park-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Shiroi Koibito Park</Link> 10:00–17:30. By train, the <Link href="/guides/transport/sapporo-noboribetsu-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Noboribetsu Area Pass</Link> (¥10,000 for 4 days bought ahead) covers New Chitose Airport, Otaru and Noboribetsu.
           </p>
         </section>
         <section className={styles.bodySection}>

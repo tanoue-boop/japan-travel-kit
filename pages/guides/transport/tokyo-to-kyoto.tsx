@@ -583,8 +583,10 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
             trains. Only have one day? This page compares ways to travel, while our{" "}
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo">Kyoto day trip from Tokyo</Link> plans the
             sightseeing. With five days for both cities, our{" "}
-            <Link href="/guides/attractions/japan-5-day-itinerary">5-day Japan itinerary</Link> puts this train on
-            Day 4, after three nights in Tokyo.
+            <Link href="/guides/attractions/japan-5-day-itinerary">5-day Japan itinerary for Tokyo and Kyoto</Link> puts this train on
+            Day 4, after three nights in Tokyo. Stopping halfway? Every Nozomi calls at Nagoya, and the{" "}
+            <Link href="/guides/transport/tokyo-to-nagoya-shinkansen">Tokyo to Nagoya Shinkansen</Link> guide
+            gives the 93-minute fastest time and the ¥11,100 reserved fare.
           </p>
         </section>
 
@@ -625,6 +627,8 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
               <p className={styles.whoForDesc}>
                 Use a takkyubin (宅急便) courier to forward large bags from your Tokyo hotel to Kyoto a day
                 ahead. You&apos;ll travel light and avoid dragging suitcases through busy stations.
+                A size-160 case is ¥2,630 with Yamato TA-Q-BIN — see{" "}
+                <Link href="/guides/transport/japan-luggage-delivery" style={{ color: "var(--red)", fontWeight: 600 }}>luggage shipping in Japan</Link>.
               </p>
             </div>
             <div className={styles.whoForCard}>

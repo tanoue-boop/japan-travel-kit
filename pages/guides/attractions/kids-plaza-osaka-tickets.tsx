@@ -97,7 +97,9 @@ export default function KidsPlazaOsakaTicketsPage({ updated }: { updated: PageUp
               It is closed on the second and third Mondays (the next day if the Monday is a holiday; the fourth Monday in
               August) and from 28 December to 2 January. In December 2026 that means 14 and 21 December and the year-end
               break. The museum is at exit 2 of Ogimachi Station (Osaka Metro Sakaisuji Line) and about 3 minutes on foot
-              west of JR Tenma Station. There is no parking.{" "}
+              west of JR Tenma Station. There is no parking. For a day of subway hops with children, the{" "}
+              <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>Osaka subway day pass</Link> is ¥310 for
+              a child.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
             </p>
           ),

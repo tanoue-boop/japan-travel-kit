@@ -60,7 +60,10 @@ const DESC =
 
 const CHECKED_ISO = "2026-11-11";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
-const RECHECKED_ISO = "2026-11-28";
+// 2026-12-06 (task jtk-20261206-C01): re-read teamlab.art/e/kyoto/ and /faq/kyoto/ — prices unchanged;
+// closed days now include 2027-02-09; FAQ "most visits around 2.5 hours" and "on sale around the 1st of
+// the month, two months before". Price H2 moved directly under the lead, as on the English page.
+const RECHECKED_ISO = "2026-12-06";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const OFFICIAL_URL = "https://www.teamlab.art/e/kyoto/";
 const OFFICIAL_FAQ_URL = "https://www.teamlab.art/faq/kyoto/";
@@ -116,7 +119,7 @@ const hoursRows = [
   },
   {
     item: "공개된 휴관일",
-    value: "2026년 12월 15일(화), 2027년 1월 19일(화)(11월 17일과 19일은 지났습니다)",
+    value: "2026년 12월 15일(화), 2027년 1월 19일(화), 2027년 2월 9일(화)",
     note: "요일이 아니라 날짜별로 공개되고 변경될 수 있다고 안내되어 있으므로, 매주 쉬는 요일이 있다고 짐작하지 말고 방문 날짜를 확인하세요",
   },
   {
@@ -130,13 +133,17 @@ const hoursRows = [
     note: "Graffiti Nature와 Sketch Ocean 작품에서 그린 그림을 배지, 자석, 티셔츠, 에코백으로 만들어 주는 곳입니다",
   },
   {
-    item: "권장 관람 시간",
-    value: "1~2시간",
-    note: "클룩 상품 페이지에 적힌 시간입니다. 4개 층에 50점이 넘는 작품이 있으므로 최소한의 시간으로 생각하세요",
+    item: "일반적인 관람 시간",
+    value: "약 2.5시간",
+    note: "teamLab 공식 FAQ 기준으로 대부분 약 2.5시간 머뭅니다. 클룩 상품 페이지는 1~2시간을 권장하지만 더 긴 쪽으로 계획하세요",
   },
 ];
 
 const bookingRows = [
+  {
+    q: "입장권은 언제부터 판매하나요?",
+    a: "입장일 2개월 전 달의 1일 무렵부터 판매합니다. 예를 들어 2월 방문 입장권은 12월 1일 무렵에 열립니다. teamLab 공식 FAQ는 주말과 공휴일은 매진될 수 있으니 날짜가 정해지면 바로 사라고 안내합니다.",
+  },
   {
     q: "입장 시간이 정해져 있나요?",
     a: "네. 일반 Entrance Pass는 날짜와 입장 시간을 지정해서 사므로, 고른 입장 시간에 따라 안내되는 요금이 달라집니다. 예외는 Flexible Pass로, 날짜만 지정하고 운영 시간 중 원하는 때에 입장할 수 있습니다.",
@@ -193,7 +200,7 @@ const venueRows = [
 const steps = [
   {
     title: "방문 날짜가 휴관일인지 확인하기",
-    desc: "가장 먼저, 가장 쉽게 피할 수 있는 실수부터 확인하세요. teamLab은 2026년 11월 17일, 11월 19일, 12월 15일과 2027년 1월 19일을 휴관일로 공개하고 휴관일은 변경될 수 있다고 안내하므로, 매주 쉬는 요일을 짐작하지 말고 공식 일정표에서 방문 날짜를 확인하세요.",
+    desc: "가장 먼저, 가장 쉽게 피할 수 있는 실수부터 확인하세요. teamLab은 2026년 12월 15일, 2027년 1월 19일, 2월 9일을 휴관일로 공개하고 휴관일은 변경될 수 있다고 안내하므로, 매주 쉬는 요일을 짐작하지 말고 공식 일정표에서 방문 날짜를 확인하세요.",
   },
   {
     title: "요금을 비교하기 전에 입장 시간 정하기",
@@ -219,12 +226,12 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "팀랩 바이오보텍스 교토 입장료는 얼마인가요?",
-    a: `${RECHECKED}에 확인한 teamLab 공식 요금은 18세 이상 성인 ¥3,800, 13~17세 ¥2,800, 4~12세 ¥1,800, 3세 이하 무료입니다. 성인 요금은 주의해서 봐야 합니다. teamLab은 성인 입장료에 변동 요금제를 적용한다고 밝히고 있어 선택한 날짜와 입장 시간에 따라 달라지며, ¥3,800은 최저 요금입니다. 성인과 어린이 공통으로 ¥12,000인 Flexible Pass도 있으며, 날짜만 지정하고 운영 시간 중 언제든 입장할 수 있습니다. 13~17세는 입장 게이트에서 신분증을 보여 줘야 하므로, 일행 중 해당하는 사람이 있다면 여권을 챙기세요.`,
+    q: "팀랩 교토 입장료는 얼마인가요?",
+    a: `${RECHECKED}에 확인한 팀랩 바이오보텍스 교토의 공식 요금은 18세 이상 성인 ¥3,800, 13~17세 ¥2,800, 4~12세 ¥1,800, 3세 이하 무료이며, 현장에서 사면 ¥200이 추가됩니다. 성인 요금은 주의해서 봐야 합니다. teamLab은 성인 입장료에 변동 요금제를 적용한다고 밝히고 있어 선택한 날짜와 입장 시간에 따라 달라지며, ¥3,800은 최저 요금입니다. 성인과 어린이 공통으로 ¥12,000인 Flexible Pass도 있으며, 날짜만 지정하고 운영 시간 중 언제든 입장할 수 있습니다. 13~17세는 입장 게이트에서 신분증을 보여 줘야 하므로, 일행 중 해당하는 사람이 있다면 여권을 챙기세요.`,
   },
   {
     q: "팀랩 바이오보텍스 교토 운영 시간은 어떻게 되나요?",
-    a: `팀랩 교토는 9:00~21:00에 운영하고 입장 마감은 19:30입니다. ${RECHECKED}에 확인한 teamLab 공식 시간이며 변경될 수 있다고 안내되어 있습니다. 공식 FAQ에 따르면 입장한 뒤에는 관람 시간에 제한이 없고, 클룩 상품 페이지는 1~2시간을 권장하므로 19:30에 입장해도 폐관까지 90분이 남습니다. 남은 공개 휴관일은 2026년 12월 15일과 2027년 1월 19일입니다. 관내의 Teahouse in a Sea of Light는 10:30~20:45(라스트 오더 20:00), Sketch Factory 상점은 11:00~21:00에 운영합니다. 재입장은 할 수 없으므로 관람은 한 번에 이어서 하도록 계획하세요.`,
+    a: `팀랩 교토는 9:00~21:00에 운영하고 입장 마감은 19:30입니다. ${RECHECKED}에 확인한 teamLab 공식 시간이며 변경될 수 있다고 안내되어 있습니다. 공식 FAQ에 따르면 입장한 뒤에는 관람 시간에 제한이 없고 대부분 약 2.5시간 머무르므로, 모두 둘러보려면 18:30 무렵까지 입장하세요. 공개된 휴관일은 2026년 12월 15일, 2027년 1월 19일, 2027년 2월 9일입니다. 관내의 Teahouse in a Sea of Light는 10:30~20:45(라스트 오더 20:00), Sketch Factory 상점은 11:00~21:00에 운영합니다. 재입장은 할 수 없으므로 관람은 한 번에 이어서 하도록 계획하세요.`,
   },
   {
     q: "온라인과 현장 요금이 같나요?",
@@ -232,7 +239,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "팀랩 바이오보텍스 교토는 미리 예매해야 하나요?",
-    a: `네. 다만 다른 관광지와 이유가 다릅니다. 일반 Entrance Pass는 날짜와 입장 시간을 지정해서 사므로, 미리 예매하는 것은 돈을 아끼기 위해서가 아니라 원하는 입장 시간을 고르기 위해서입니다. teamLab은 개관 후 9개월 동안 방문객이 100만 명을 넘었다고 발표했으므로, 주말이나 공휴일 입장 시간은 미리 확보해 두는 것이 좋습니다. 일찍 예매해도 일정 변경 부담이 적습니다. teamLab 공식 티켓 사이트에서 산 입장권은 QR 입장권에서 최대 3회 날짜를 바꿀 수 있습니다. ${CHECKED} 확인.`,
+    a: `네. 입장권은 입장일 2개월 전 달의 1일 무렵부터 판매하며, teamLab 공식 FAQ는 주말과 공휴일은 매진될 수 있다고 안내합니다(${RECHECKED} 확인). 일반 Entrance Pass는 날짜와 입장 시간을 지정해서 사므로, 미리 예매하는 것은 돈을 아끼기 위해서가 아니라 원하는 입장 시간을 고르기 위해서입니다. teamLab은 개관 후 9개월 동안 방문객이 100만 명을 넘었다고 발표했으므로, 주말이나 공휴일 입장 시간은 미리 확보해 두는 것이 좋습니다. 일찍 예매해도 일정 변경 부담이 적습니다. teamLab 공식 티켓 사이트에서 산 입장권은 QR 입장권에서 최대 3회 날짜를 바꿀 수 있습니다. ${CHECKED} 확인.`,
   },
   {
     q: "교토역에서 팀랩 교토까지 어떻게 가나요?",
@@ -358,7 +365,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            2026년 11월 28일에 다시 확인한 공식 요금, 운영 시간, 휴관일입니다. 교토역에서 걸어서 7분 거리에 있는 일본 최대 규모의 teamLab 미술관입니다.
+            2026년 12월 6일에 다시 확인한 공식 요금, 운영 시간, 휴관일입니다. 교토역에서 걸어서 7분 거리에 있는 일본 최대 규모의 teamLab 미술관입니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel} 업데이트`, "공식 요금 확인", "9:00~21:00, 입장 마감 19:30", "플래닛, 보더리스와 비교"].map((t) => (
@@ -375,7 +382,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>팀랩 바이오보텍스 교토(teamLab Biovortex Kyoto, 팀랩 교토)</strong> 입장료는 18세 이상 성인 <strong>¥3,800</strong>, 13~17세 <strong>¥2,800</strong>, 4~12세 <strong>¥1,800</strong>, 3세 이하 무료이며, 온라인으로 사면 현장보다 <strong>¥200</strong> 저렴합니다. 운영 시간은 <strong>9:00~21:00</strong>, <strong>입장 마감 19:30</strong>이고, <strong>교토역 하치조히가시구치에서 걸어서 7분</strong>입니다. 다음 공개 휴관일은 2026년 12월 15일과 2027년 1월 19일입니다. 성인 요금은 날짜와 입장 시간에 따라 달라지므로 ¥3,800은 최저 요금이고, <strong>¥12,000 Flexible Pass</strong>는 날짜만 지정합니다. 공식 정보 기준이며 최종 확인일은 {RECHECKED_ISO}입니다.
+            <strong>팀랩 교토 입장료</strong>(공식 명칭 <strong>팀랩 바이오보텍스 교토</strong>, teamLab Biovortex Kyoto)는 18세 이상 성인 <strong>¥3,800</strong>, 13~17세 <strong>¥2,800</strong>, 4~12세 <strong>¥1,800</strong>, 3세 이하 무료이며, 현장에서 사면 <strong>¥200</strong>이 추가됩니다. 성인 요금은 날짜와 입장 시간에 따라 달라지므로 ¥3,800은 최저 요금이고, <strong>¥12,000 Flexible Pass</strong>는 날짜만 지정합니다. 운영 시간은 <strong>9:00~21:00(입장 마감 19:30)</strong>, 관람은 대부분 <strong>약 2.5시간</strong>, <strong>교토역 하치조히가시구치에서 걸어서 7분</strong>이며, 입장권은 입장일 2개월 전 달의 1일 무렵부터 판매합니다. teamLab 공식 정보 기준, 최종 확인일 {RECHECKED_ISO}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginBottom: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -383,61 +390,23 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             </KlookLink>
           </div>
           <p className={styles.bodyText}>
-            <strong>팀랩 바이오보텍스 교토</strong>는 <strong>2025년 10월 7일</strong> 미나미구 히가시쿠조 히가시이와모토초 21-5에 문을 열었습니다. 일본에서 가장 큰 teamLab 미술관으로, 4개 층 10,000m² 이상에 작품 50점 이상이 있으며, 교토역 하치조히가시구치에서 <strong>걸어서 7분</strong> 거리입니다. 관람 시간에 제한은 없지만 재입장은 할 수 없습니다. 도쿄의 두 곳과는 다른 미술관이며, 같은 전시를 옮겨 온 것이 아닙니다. 요금과 운영 시간은 {CHECKED}에 teamLab 공식 페이지에서 확인했습니다.
+            <strong>팀랩 바이오보텍스 교토</strong>는 <strong>2025년 10월 7일</strong> 미나미구 히가시쿠조 히가시이와모토초 21-5에 문을 열었습니다. 일본에서 가장 큰 teamLab 미술관으로, 4개 층 10,000m² 이상에 작품 50점 이상이 있으며, 교토역 하치조히가시구치에서 <strong>걸어서 7분</strong> 거리입니다. 관람 시간에 제한은 없지만 재입장은 할 수 없고, 공개된 휴관일은 2026년 12월 15일, 2027년 1월 19일, 2월 9일입니다. 도쿄의 두 곳과는 다른 미술관이며, 같은 전시를 옮겨 온 것이 아닙니다.
           </p>
         </section>
 
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>결론부터</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>성인 / 4~12세</p>
-                <p className={styles.verdictStatValue}>¥3,800 / ¥1,800</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>운영 시간</p>
-                <p className={styles.verdictStatValue}>9:00~21:00, 입장 마감 19:30</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>가는 방법</p>
-                <p className={styles.verdictStatValue}>교토역에서 도보 7분</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Flexible Pass</p>
-                <p className={styles.verdictStatValue}>¥12,000, 날짜만 지정</p>
-              </div>
-            </div>
-            <p className={styles.verdictText}>
-              <strong>요약:</strong> 날짜만이 아니라 입장 시간까지 정해서 예매하세요. 성인 요금은 변동 요금이라 방문 날짜의 일정표에 표시되는 금액이 실제 요금입니다. 교토 일정이 바뀔 수 있다면 teamLab 공식 사이트에서 사세요. 날짜를 3회까지 바꿀 수 있는 입장권입니다.
-            </p>
-            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-              <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-                팀랩 교토 티켓 예매 →
-              </KlookLink>
-              <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
-            </div>
-          </div>
-        </div>
-
-        <KlookSameDayCards heading="입장 시간 앞뒤로 함께 예약할 것: 가는 길, 낮 일정, 숙소" cards={sameDayCards} />
-
-        <EsimCtaTop />
-
+        {/* Q1 — price, directly under the lead answer (C01, 2026-12-06) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>요금</span>
-          <h2 className={styles.sectionTitle}>팀랩 바이오보텍스 교토 입장료는 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>팀랩 교토 입장료는 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            성인 ¥3,800, 4~12세 ¥1,800입니다. 성인 요금은 변동 요금이므로 확정된 요금이 아니라 최저 요금입니다. 일본에 있는 teamLab 미술관 4곳 가운데 가장 비싼 곳 중 하나이며, 규모도 가장 큽니다.
+            팀랩 교토 입장료는 성인 ¥3,800(날짜와 시간에 따른 변동 요금), 13~17세 ¥2,800, 4~12세 ¥1,800, 3세 이하 무료이고, 현장 구매는 ¥200이 추가됩니다. teamLab 공식 요금, {RECHECKED_ISO} 확인.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["입장권", "요금", `설명(${CHECKED} 확인)`].map((h) => (
+                    {["입장권", "요금", `설명(${RECHECKED} 확인)`].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -478,6 +447,45 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
 
         <BookingEsimCard lead="팀랩 교토를 예매했다면, 일본에 도착하기 전에 모바일 데이터도 준비하세요." />
 
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>결론부터</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>성인 / 4~12세</p>
+                <p className={styles.verdictStatValue}>¥3,800 / ¥1,800</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>운영 시간</p>
+                <p className={styles.verdictStatValue}>9:00~21:00, 입장 마감 19:30</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>가는 방법</p>
+                <p className={styles.verdictStatValue}>교토역에서 도보 7분</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Flexible Pass</p>
+                <p className={styles.verdictStatValue}>¥12,000, 날짜만 지정</p>
+              </div>
+            </div>
+            <p className={styles.verdictText}>
+              <strong>요약:</strong> 날짜만이 아니라 입장 시간까지 정해서 예매하세요. 성인 요금은 변동 요금이라 방문 날짜의 일정표에 표시되는 금액이 실제 요금입니다. 교토 일정이 바뀔 수 있다면 teamLab 공식 사이트에서 사세요. 날짜를 3회까지 바꿀 수 있는 입장권입니다.
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                팀랩 교토 티켓 예매 →
+              </KlookLink>
+              <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
+            </div>
+          </div>
+        </div>
+
+        <KlookSameDayCards heading="입장 시간 앞뒤로 함께 예약할 것: 가는 길, 낮 일정, 숙소" cards={sameDayCards} />
+
+        <EsimCtaTop />
+
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>위치</span>
           <h2 className={styles.sectionTitle}>팀랩 바이오보텍스 교토는 어디에 있나요?</h2>
@@ -504,7 +512,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>운영 시간</span>
           <h2 className={styles.sectionTitle}>팀랩 바이오보텍스 교토 운영 시간은 어떻게 되나요?</h2>
           <p className={styles.bodyText}>
-            팀랩 바이오보텍스 교토는 9:00~21:00에 운영하고 입장 마감은 19:30이며, 입장한 뒤에는 관람 시간에 제한이 없습니다. 다음 공개 휴관일은 2026년 12월 15일과 2027년 1월 19일입니다. 저녁 일정은 폐관 시간이 아니라 입장 마감 시간을 기준으로 짜세요.
+            팀랩 바이오보텍스 교토는 9:00~21:00에 운영하고 입장 마감은 19:30이며, 입장한 뒤에는 관람 시간에 제한이 없고 대부분 약 2.5시간 머뭅니다. 공개된 휴관일은 2026년 12월 15일, 2027년 1월 19일, 2월 9일입니다. 저녁 일정은 폐관 시간이 아니라 입장 마감 시간을 기준으로 짜세요.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -531,7 +539,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={noteStyle}>
             <strong>최종 확인: {RECHECKED_ISO}</strong>, 출처:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener">팀랩 바이오보텍스 교토 공식 페이지</a>(운영 시간, 입장 마감, 재입장, 휴관일, Sketch Factory, 모두 변경될 수 있다고 안내)와{" "}
-            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">공식 FAQ</a>(관람 시간 제한 없음, &ldquo;운영 시간은 계절에 따라 다름&rdquo;). 1~2시간은 클룩 상품 페이지에 적힌 시간입니다. 공개된 휴관일 4일 외의 휴관일은 아직 발표되지 않았으므로 방문 날짜를 일정표에서 확인하세요.
+            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">공식 FAQ</a>(관람 시간 제한 없음, 대부분 약 2.5시간, &ldquo;운영 시간은 계절에 따라 다름&rdquo;). 1~2시간은 클룩 상품 페이지에 적힌 시간입니다. 공개된 휴관일 3일 외의 휴관일은 아직 발표되지 않았으므로 방문 날짜를 일정표에서 확인하세요.
           </p>
         </section>
 

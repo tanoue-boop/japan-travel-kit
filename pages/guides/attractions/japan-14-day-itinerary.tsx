@@ -422,6 +422,9 @@ const legs: Leg[] = [
             the fares and the two temple admissions are in our{" "}
             <Link href="/guides/attractions/kamakura-day-trip">Kamakura day trip guide</Link>. If you
             would rather not plan the day, the guided Kamakura-and-Enoshima coach does it for you.
+            Sending the big case on to Kyoto instead of carrying it? Yamato&apos;s TA-Q-BIN is ¥2,630
+            for a size-160 suitcase, Tokyo to Kyoto, in our{" "}
+            <Link href="/guides/transport/japan-luggage-delivery">Japan luggage delivery guide</Link>.
           </>
         ),
         picks: [

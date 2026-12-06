@@ -353,14 +353,28 @@ const passRows = [
  *  "130 minutes from Tokyo to Kyoto" on global.jr-central.co.jp/en/onlinebooking/contents/shinkansen/;
  *  ¥13,970 Nozomi reserved seat from the smartEX Ordinary Car price list (smart-ex.jp/en/product/plan/
  *  service/), the same-day read carried in kyoto-to-tokyo-shinkansen. Not re-read on 28 Nov 2026
- *  (CTR retitle only), so the 18 Nov check date stands. */
-const RAIL_CHECKED_ISO = "2026-11-18";
+ *  (CTR retitle only), so the 18 Nov check date stands.
+ *  Re-read 6 Dec 2026 (task jtk-20261206-C01): service_fares_reserved.pdf still ¥13,970 Tokyo→Kyoto
+ *  Nozomi ("As of April 1, 2025"); JR Central traininfo departure_info_1_2.json for 6 Dec 2026 had
+ *  145 Nozomi from Tokyo calling at Kyoto, 127–136 min, median 132, first 06:00. */
+const RAIL_CHECKED_ISO = "2026-12-06";
 const SMARTEX_NOZOMI = 13970;
+const KYOTO_FASTEST_MIN = 127;
+
+/** The one-line-per-day answer table under the first H2. First row is the conclusion. */
+const dayLineRows = [
+  { day: "In one line", plan: "Tokyo Days 1–3, Nozomi to Kyoto on Day 4, Kyoto Day 5, fly home from Kansai Airport" },
+  { day: "Day 1 — Tokyo", plan: "Land, airport train to the hotel, an evening on foot in Shinjuku or Asakusa" },
+  { day: "Day 2 — Tokyo", plan: "Meiji Jingu, Harajuku, Shibuya Crossing, SHIBUYA SKY at sunset, Shinjuku alleys" },
+  { day: "Day 3 — Tokyo", plan: "Senso-ji early, Tsukiji Outer Market, teamLab Planets in Toyosu, then pack" },
+  { day: "Day 4 — Tokyo → Kyoto", plan: "Nozomi to Kyoto (127–136 min, ¥13,970), Kiyomizu-dera, Gion and Pontocho at night" },
+  { day: "Day 5 — Kyoto", plan: "Fushimi Inari at dawn, Arashiyama, Haruka to Kansai Airport (about 80 min)" },
+];
 
 const faqItems = [
   {
     q: "What is a good 5-day itinerary for Japan including Tokyo and Kyoto?",
-    a: `Three nights in Tokyo and one in Kyoto, flying in to Tokyo and home from Kansai, with the Day 4 Nozomi reserved seat at ${yen(SMARTEX_NOZOMI)} on smartEX. Days 1 to 3 are Tokyo (arrival, then Harajuku and Shibuya, then Senso-ji and teamLab Planets), Day 4 is the Tokaido Shinkansen to Kyoto, which JR Central gives as 130 minutes, with Kiyomizu-dera and Gion in the afternoon, and Day 5 is Fushimi Inari and Arashiyama before the Haruka to Kansai Airport.`,
+    a: `Three nights in Tokyo and one in Kyoto, flying in to Tokyo and home from Kansai, with the Day 4 Nozomi reserved seat at ${yen(SMARTEX_NOZOMI)} on smartEX. Days 1 to 3 are Tokyo (arrival, then Harajuku and Shibuya, then Senso-ji and teamLab Planets), Day 4 is the Tokaido Shinkansen to Kyoto, which JR Central gives as about 130 minutes (${KYOTO_FASTEST_MIN} at the fastest), with Kiyomizu-dera and Gion in the afternoon, and Day 5 is Fushimi Inari and Arashiyama before the Haruka to Kansai Airport.`,
   },
   {
     q: "Is 5 days enough for Japan?",
@@ -380,9 +394,9 @@ const faqItems = [
   },
 ];
 
-const TITLE = "5-Day Japan Itinerary: Tokyo & Kyoto (2026 Day-by-Day)";
+const TITLE = "5-Day Japan Itinerary: Tokyo and Kyoto (2026)";
 const DESCRIPTION =
-  "5-day Japan itinerary for Tokyo and Kyoto, day by day: Days 1–3 Tokyo, Day 4 shinkansen to Kyoto (130 min, ¥13,970), Day 5 Fushimi Inari and Arashiyama.";
+  "A 5-day itinerary for Japan including Tokyo and Kyoto: Days 1–3 Tokyo, Day 4 Nozomi to Kyoto (130 min, ¥13,970), Day 5 Fushimi Inari, fly out of Kansai.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -463,7 +477,7 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            5-Day Japan Itinerary: Tokyo &amp; Kyoto <br />(2026 Day-by-Day)
+            5-Day Japan Itinerary: <br />Tokyo and Kyoto (2026)
           </h1>
           <p className={styles.heroSubtitle}>
             Three nights in Tokyo, one in Kyoto, out from Kansai: what to do each day and what to book for it.
@@ -490,7 +504,7 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              A 5-day Japan itinerary for Tokyo and Kyoto works best as 3 nights in Tokyo and 1 in Kyoto, flying
+              A 5-day itinerary for Japan including Tokyo and Kyoto works best as 3 nights in Tokyo and 1 in Kyoto, flying
               in to Tokyo and home from Kansai Airport. Days 1–3 cover Shinjuku or Asakusa, Harajuku, Shibuya and
               SHIBUYA SKY, then Senso-ji and teamLab Planets; Day 4 is the 130-minute Tokaido Shinkansen to Kyoto
               for Kiyomizu-dera and Gion, and Day 5 is Fushimi Inari and Arashiyama before the Haruka. Transport
@@ -513,19 +527,44 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The answer</span>
-          <h2 className={styles.sectionTitle}>What Is a Good 5-Day Itinerary for Japan Including Tokyo and Kyoto?</h2>
+          <h2 className={styles.sectionTitle}>What is a good 5-day itinerary for Japan including Tokyo and Kyoto?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Three nights in Tokyo and one in Kyoto, flying in to Tokyo and home from Kansai, so the only long
-            move is one 130-minute shinkansen on Day 4. A Nozomi reserved seat is {yen(SMARTEX_NOZOMI)} on
-            JR Central&apos;s smartEX price list, which leaves Days 1 to 3 for Tokyo and Days 4 and 5 for Kyoto.
+            <strong>3 days in Tokyo and 2 in Kyoto</strong>: fly in to Tokyo, take the Nozomi to Kyoto on Day 4
+            ({KYOTO_FASTEST_MIN}–136 minutes, {yen(SMARTEX_NOZOMI)} reserved on smartEX) and fly home from Kansai
+            Airport on Day 5, so the trip has only one long train.
           </p>
-          <ul className={styles.bodyText} style={{ marginBottom: "1rem", paddingLeft: "1.25rem" }}>
-            <li><strong>Day 1 — Tokyo:</strong> land, airport train to the hotel, an evening on foot in Shinjuku or Asakusa.</li>
-            <li><strong>Day 2 — Tokyo:</strong> Meiji Jingu, Harajuku and Shibuya Crossing, SHIBUYA SKY at sunset, Shinjuku alleys at night.</li>
-            <li><strong>Day 3 — Tokyo:</strong> Senso-ji early, the Tsukiji Outer Market, teamLab Planets in Toyosu, then pack.</li>
-            <li><strong>Day 4 — Tokyo to Kyoto:</strong> the 130-minute Tokaido Shinkansen, Kiyomizu-dera in the afternoon, Gion and Pontocho at night.</li>
-            <li><strong>Day 5 — Kyoto:</strong> Fushimi Inari at dawn, Arashiyama if your flight is in the evening, the Haruka to Kansai Airport (about 80 minutes).</li>
-          </ul>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Day", "Plan in one line"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {dayLineRows.map((row) => (
+                    <tr key={row.day}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.day}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.plan}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ margin: "0.75rem 0 1.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RAIL_CHECKED_ISO}. Train times from{" "}
+            <a href="https://traininfo.jr-central.co.jp/shinkansen/pc/en/ti04.html?station=1&bound=2" target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>
+              JR Central train information
+            </a>
+            , fare from the{" "}
+            <a href="https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf" target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>
+              smartEX reserved-seat fare table
+            </a>
+            . Prefer 2 nights in each city? The split table below shows what that costs you.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -544,7 +583,7 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
                   </tr>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Tokyo to Kyoto, Tokaido Shinkansen</td>
-                    <td className={styles.tdPrice}>130 minutes</td>
+                    <td className={styles.tdPrice}>About 130 minutes ({KYOTO_FASTEST_MIN} at the fastest)</td>
                     <td style={{ fontSize: "0.82rem" }}>JR Central</td>
                   </tr>
                   <tr>

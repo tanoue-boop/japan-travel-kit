@@ -60,7 +60,10 @@ const DESC =
 
 const CHECKED_ISO = "2026-11-11";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
-const RECHECKED_ISO = "2026-11-28";
+// 2026-12-06 (task jtk-20261206-C01): re-read teamlab.art/e/kyoto/ and /faq/kyoto/ — prices unchanged;
+// closed days now include 2027-02-09; FAQ "most visits around 2.5 hours" and "on sale around the 1st of
+// the month, two months before". Price H2 moved directly under the lead, as on the English page.
+const RECHECKED_ISO = "2026-12-06";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const OFFICIAL_URL = "https://www.teamlab.art/e/kyoto/";
 const OFFICIAL_FAQ_URL = "https://www.teamlab.art/faq/kyoto/";
@@ -116,7 +119,7 @@ const hoursRows = [
   },
   {
     item: "已公布的闭馆日",
-    value: "2026 年 12 月 15 日（周二）、2027 年 1 月 19 日（周二）（11 月 17 日和 19 日已过）",
+    value: "2026 年 12 月 15 日（周二）、2027 年 1 月 19 日（周二）、2027 年 2 月 9 日（周二）",
     note: "按具体日期公布，并注明可能变动，请确认出行日期是否开馆，不要假设每周固定闭馆",
   },
   {
@@ -130,13 +133,17 @@ const hoursRows = [
     note: "可以把你在 Graffiti Nature 和 Sketch Ocean 作品中画的图，做成徽章、磁贴、T 恤和帆布包",
   },
   {
-    item: "建议参观时间",
-    value: "1～2 小时",
-    note: "Klook 商品页上的建议时间。馆内四层共有 50 多件作品，请把它当作最少需要的时间",
+    item: "一般参观时长",
+    value: "约 2.5 小时",
+    note: "teamLab 官方 FAQ：大多数人参观约 2.5 小时。Klook 商品页建议 1～2 小时，请按较长的时间安排",
   },
 ];
 
 const bookingRows = [
+  {
+    q: "门票什么时候开售？",
+    a: "大约在入场日两个月前那个月的 1 日开售，例如 2 月入场的门票约在 12 月 1 日开放。teamLab 官方 FAQ 提醒周末和节假日可能售罄，建议日期一定就购买。",
+  },
   {
     q: "需要指定入场时间吗？",
     a: "需要。普通的 Entrance Pass 需指定日期和入场时间购买，所以显示的票价会随你选的时段而变化。Flexible Pass 是例外：只需指定日期，开放时间内随时可以入场。",
@@ -193,7 +200,7 @@ const venueRows = [
 const steps = [
   {
     title: "先确认出行日期是否为已公布的闭馆日",
-    desc: "这是最容易避免的错误，所以放在第一步。teamLab 公布 2026 年 11 月 17 日、11 月 19 日、12 月 15 日和 2027 年 1 月 19 日闭馆，并注明闭馆日可能变动，请在官方日历上确认你的日期，不要按每周固定闭馆来推算。",
+    desc: "这是最容易避免的错误，所以放在第一步。teamLab 公布 2026 年 12 月 15 日、2027 年 1 月 19 日和 2 月 9 日闭馆，并注明闭馆日可能变动，请在官方日历上确认你的日期，不要按每周固定闭馆来推算。",
   },
   {
     title: "比较票价前先选入场时段",
@@ -219,12 +226,12 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "teamLab Biovortex 京都门票多少钱？",
-    a: `按 ${RECHECKED} 确认的 teamLab 官方票价：18 岁及以上成人 ¥3,800，13～17 岁 ¥2,800，4～12 岁 ¥1,800，3 岁及以下免费。成人票价要特别注意：teamLab 说明成人门票采用浮动票价制，会随你选择的日期和入场时间而变化，¥3,800 是最低价格，不是固定票价。另有成人和儿童同价 ¥12,000 的 Flexible Pass，只需指定日期，开放时间内随时可以入场。13～17 岁需在入场闸机处出示身份证件，如果同行者中有这个年龄段的人，请携带护照。`,
+    q: "teamLab 京都门票多少钱？",
+    a: `按 ${RECHECKED} 确认的 teamLab Biovortex 京都官方票价：18 岁及以上成人 ¥3,800，13～17 岁 ¥2,800，4～12 岁 ¥1,800，3 岁及以下免费；现场购票加收 ¥200。成人票价要特别注意：teamLab 说明成人门票采用浮动票价制，会随你选择的日期和入场时间而变化，¥3,800 是最低价格，不是固定票价。另有成人和儿童同价 ¥12,000 的 Flexible Pass，只需指定日期，开放时间内随时可以入场。13～17 岁需在入场闸机处出示身份证件，如果同行者中有这个年龄段的人，请携带护照。`,
   },
   {
     q: "teamLab Biovortex 京都的开放时间是几点？",
-    a: `teamLab 京都开放时间为 9:00～21:00，最晚入场时间 19:30。这是 ${RECHECKED} 确认的 teamLab 官方时间，并注明可能变动。官方 FAQ 说明入场后停留时间不限，Klook 商品页建议 1～2 小时，所以 19:30 入场也还有 90 分钟才闭馆。尚未到来的已公布闭馆日为 2026 年 12 月 15 日和 2027 年 1 月 19 日。馆内的 Teahouse in a Sea of Light 营业时间为 10:30～20:45（最后点单 20:00），Sketch Factory 商店为 11:00～21:00。不能再次入场，请把参观安排成一段连续的时间。`,
+    a: `teamLab 京都开放时间为 9:00～21:00，最晚入场时间 19:30。这是 ${RECHECKED} 确认的 teamLab 官方时间，并注明可能变动。官方 FAQ 说明入场后停留时间不限，大多数人参观约 2.5 小时，想全部看完请在 18:30 左右之前入场。已公布的闭馆日为 2026 年 12 月 15 日、2027 年 1 月 19 日和 2027 年 2 月 9 日。馆内的 Teahouse in a Sea of Light 营业时间为 10:30～20:45（最后点单 20:00），Sketch Factory 商店为 11:00～21:00。不能再次入场，请把参观安排成一段连续的时间。`,
   },
   {
     q: "网上购票和现场购票价格一样吗？",
@@ -232,7 +239,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "teamLab Biovortex 京都需要提前购票吗？",
-    a: `需要，但原因和大多数景点不同：普通 Entrance Pass 需指定日期和入场时间购买，提前购票是为了选到想要的时段，而不是为了省钱。teamLab 公布开馆后 9 个月参观人数超过 100 万人，所以周末或节假日的时段最好提前确保。在这里提早购票也不太怕行程变动：在 teamLab 官方售票网站购买的门票，可以直接在二维码门票上更改日期最多 3 次。${CHECKED} 确认。`,
+    a: `需要。门票约在入场日两个月前那个月的 1 日开售，teamLab 官方 FAQ 提醒周末和节假日可能售罄（${RECHECKED} 确认）。普通 Entrance Pass 需指定日期和入场时间购买，提前购票是为了选到想要的时段，而不是为了省钱。teamLab 公布开馆后 9 个月参观人数超过 100 万人，所以周末或节假日的时段最好提前确保。在这里提早购票也不太怕行程变动：在 teamLab 官方售票网站购买的门票，可以直接在二维码门票上更改日期最多 3 次。${CHECKED} 确认。`,
   },
   {
     q: "从京都站怎么去 teamLab 京都？",
@@ -358,7 +365,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            2026 年 11 月 28 日再次核实的官方票价、开放时间和闭馆日。teamLab 在日本规模最大的美术馆，距京都站步行 7 分钟。
+            2026 年 12 月 6 日再次核实的官方票价、开放时间和闭馆日。teamLab 在日本规模最大的美术馆，距京都站步行 7 分钟。
           </p>
           <div className={styles.heroBadges}>
             {[`更新于 ${updatedLabel}`, "官方票价已核实", "9:00～21:00，最晚入场 19:30", "与 Planets、无界比较"].map((t) => (
@@ -375,7 +382,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Biovortex 京都（teamLab Biovortex Kyoto，teamLab 京都）</strong>门票：18 岁及以上成人 <strong>¥3,800</strong>、13～17 岁 <strong>¥2,800</strong>、4～12 岁 <strong>¥1,800</strong>，3 岁及以下免费，网上购票比现场便宜 <strong>¥200</strong>。开放时间 <strong>9:00～21:00</strong>，<strong>最晚入场时间 19:30</strong>，<strong>从京都站八条东口步行 7 分钟</strong>；接下来已公布的闭馆日为 2026 年 12 月 15 日和 2027 年 1 月 19 日。成人票价随日期和时段浮动，所以 ¥3,800 是最低价格；<strong>¥12,000 的 Flexible Pass</strong> 只需指定日期。以上为官方信息，最近核实日期 {RECHECKED_ISO}。
+            <strong>teamLab 京都门票</strong>（正式名称 <strong>teamLab Biovortex 京都</strong>，teamLab Biovortex Kyoto）：18 岁及以上成人 <strong>¥3,800</strong>、13～17 岁 <strong>¥2,800</strong>、4～12 岁 <strong>¥1,800</strong>，3 岁及以下免费，现场购票加收 <strong>¥200</strong>。成人票价随日期和时段浮动，所以 ¥3,800 是最低价格；<strong>¥12,000 的 Flexible Pass</strong> 只需指定日期。开放时间 <strong>9:00～21:00（最晚入场 19:30）</strong>，大多数人参观<strong>约 2.5 小时</strong>，<strong>从京都站八条东口步行 7 分钟</strong>，门票约在入场日两个月前那个月的 1 日开售。以上为 teamLab 官方信息，最近核实日期 {RECHECKED_ISO}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginBottom: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -383,61 +390,23 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
             </KlookLink>
           </div>
           <p className={styles.bodyText}>
-            这家美术馆是 <strong>teamLab Biovortex 京都</strong>，于 <strong>2025 年 10 月 7 日</strong>在南区东九条东岩本町 21-5 开馆：teamLab 在日本规模最大的美术馆，四层、超过 10,000 平方米，展出 50 多件作品，距京都站八条东口<strong>步行 7 分钟</strong>。停留时间不限，但不能再次入场。它和东京的两家是不同的美术馆，不是同一个展览搬过来。票价和开放时间于 {CHECKED} 根据 teamLab 官方页面核实。
+            这家美术馆是 <strong>teamLab Biovortex 京都</strong>，于 <strong>2025 年 10 月 7 日</strong>在南区东九条东岩本町 21-5 开馆：teamLab 在日本规模最大的美术馆，四层、超过 10,000 平方米，展出 50 多件作品，距京都站八条东口<strong>步行 7 分钟</strong>。停留时间不限，但不能再次入场；已公布的闭馆日为 2026 年 12 月 15 日、2027 年 1 月 19 日和 2 月 9 日。它和东京的两家是不同的美术馆，不是同一个展览搬过来。
           </p>
         </section>
 
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>快速解答</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>成人／4～12 岁</p>
-                <p className={styles.verdictStatValue}>¥3,800 / ¥1,800</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>开放时间</p>
-                <p className={styles.verdictStatValue}>9:00～21:00，最晚入场 19:30</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>交通</p>
-                <p className={styles.verdictStatValue}>京都站步行 7 分钟</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Flexible Pass</p>
-                <p className={styles.verdictStatValue}>¥12,000，只指定日期</p>
-              </div>
-            </div>
-            <p className={styles.verdictText}>
-              <strong>要点：</strong>购票时要选定时段，而不只是日期。成人票是浮动票价，出行日期在日历上显示的金额才是实际票价。如果京都的行程还可能变动，请在 teamLab 官方网站购买，那是可以改日期 3 次的门票。
-            </p>
-            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-              <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-                购买 teamLab 京都门票 →
-              </KlookLink>
-              <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
-            </div>
-          </div>
-        </div>
-
-        <KlookSameDayCards heading="入场时段前后：前往美术馆、白天行程与住宿" cards={sameDayCards} />
-
-        <EsimCtaTop />
-
+        {/* Q1 — price, directly under the lead answer (C01, 2026-12-06) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票价</span>
-          <h2 className={styles.sectionTitle}>teamLab Biovortex 京都门票多少钱？</h2>
+          <h2 className={styles.sectionTitle}>teamLab 京都门票多少钱？</h2>
           <p className={styles.bodyText}>
-            成人 ¥3,800、4～12 岁儿童 ¥1,800；成人票是浮动票价，所以这是起价，不是固定价格。在日本的四家 teamLab 美术馆中，这里和另一家并列票价最高，但它也是规模最大的一家。
+            teamLab 京都门票成人 ¥3,800（随日期和时段浮动）、13～17 岁 ¥2,800、4～12 岁 ¥1,800，3 岁及以下免费，现场购票加收 ¥200。teamLab 官方票价，{RECHECKED_ISO} 核实。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["票种", "票价", `说明（${CHECKED} 核实）`].map((h) => (
+                    {["票种", "票价", `说明（${RECHECKED} 核实）`].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -478,6 +447,45 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
 
         <BookingEsimCard lead="买好 teamLab 京都门票了吗？出发前先准备好上网。" />
 
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>快速解答</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>成人／4～12 岁</p>
+                <p className={styles.verdictStatValue}>¥3,800 / ¥1,800</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>开放时间</p>
+                <p className={styles.verdictStatValue}>9:00～21:00，最晚入场 19:30</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>交通</p>
+                <p className={styles.verdictStatValue}>京都站步行 7 分钟</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Flexible Pass</p>
+                <p className={styles.verdictStatValue}>¥12,000，只指定日期</p>
+              </div>
+            </div>
+            <p className={styles.verdictText}>
+              <strong>要点：</strong>购票时要选定时段，而不只是日期。成人票是浮动票价，出行日期在日历上显示的金额才是实际票价。如果京都的行程还可能变动，请在 teamLab 官方网站购买，那是可以改日期 3 次的门票。
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                购买 teamLab 京都门票 →
+              </KlookLink>
+              <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBiovortexKyoto} />
+            </div>
+          </div>
+        </div>
+
+        <KlookSameDayCards heading="入场时段前后：前往美术馆、白天行程与住宿" cards={sameDayCards} />
+
+        <EsimCtaTop />
+
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>位置</span>
           <h2 className={styles.sectionTitle}>teamLab Biovortex 京都在哪里？</h2>
@@ -504,7 +512,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>开放时间</span>
           <h2 className={styles.sectionTitle}>teamLab Biovortex 京都的开放时间是几点？</h2>
           <p className={styles.bodyText}>
-            teamLab Biovortex 京都开放时间为 9:00～21:00，最晚入场时间 19:30，入场后停留时间不限；接下来已公布的闭馆日为 2026 年 12 月 15 日和 2027 年 1 月 19 日。安排晚上行程时，应以最晚入场时间为准，而不是闭馆时间。
+            teamLab Biovortex 京都开放时间为 9:00～21:00，最晚入场时间 19:30，入场后停留时间不限，大多数人参观约 2.5 小时；已公布的闭馆日为 2026 年 12 月 15 日、2027 年 1 月 19 日和 2 月 9 日。安排晚上行程时，应以最晚入场时间为准，而不是闭馆时间。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -531,7 +539,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
           <p className={styles.bodyText} style={noteStyle}>
             <strong>最近核实日期：{RECHECKED_ISO}</strong>，来源：
             <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab Biovortex 京都官方页面</a>（开放时间、最晚入场时间、再次入场、闭馆日、Sketch Factory，均注明可能变动）和
-            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">官方 FAQ</a>（停留时间不限；「开放时间因季节而异」）。1～2 小时是 Klook 商品页上的建议时间。已公布的 4 个闭馆日之外尚未公布，请在日历上确认出行日期。
+            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">官方 FAQ</a>（停留时间不限；大多数人约 2.5 小时；「开放时间因季节而异」）。1～2 小时是 Klook 商品页上的建议时间。已公布的 3 个闭馆日之外尚未公布，请在日历上确认出行日期。
           </p>
         </section>
 

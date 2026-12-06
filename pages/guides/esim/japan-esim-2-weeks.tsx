@@ -7,6 +7,7 @@ import tools from "../../../styles/Tools.module.css";
 import SimbyeOffer from "../../../components/SimbyeOffer";
 import {
   allEsimPlans,
+  cheapestUnlimited,
   findPlansForTrip,
   formatUsd,
   getProvider,
@@ -50,12 +51,22 @@ const planLabel = (p?: EsimPlanRow) => (p ? `${p.name} — ${formatUsd(p.priceUs
 // Nov 29 C01: still 0% at 7.2 (73 impressions). Top results are single-plan pages ("Japan 10GB
 // 15 days"); the title now uses the query's own words ("Japan eSIM for 2 Weeks") and the cheapest
 // plan that lasts 14 days. The feed is in US dollars, so the figure is in dollars, not yen.
+// Dec 6 C01 (third pass, 0% at 7.5; "esim for two weeks in japan" at 1.0): the top results lead with
+// "14-Day" and "Best", so the title carries both "2 Weeks" and "(14 Days)" and says "Best Plans".
 const unlimited14 = fitsTrip.find((p) => p.unlimited);
-const TITLE = `Japan eSIM for 2 Weeks: Cheapest 14-Day Plans from ${bestValue ? formatUsd(bestValue.priceUsd) : "$12"}`;
+const TITLE = `Japan eSIM for 2 Weeks (14 Days): Best Plans from ${bestValue ? formatUsd(bestValue.priceUsd) : "$12"}`;
 // The figure comes from the daily feed, so the description cannot outlive the plan it names.
-const DESC = `Japan eSIM for 2 weeks: the cheapest 10 GB plan valid all 14 days is ${
+const DESC = `eSIM for two weeks in Japan: 14 days uses 4–9 GB, so 10 GB is enough. Cheapest plan valid all 14 days: ${
   bestValue ? `${bestValue.provider} ${formatUsd(bestValue.priceUsd)}` : "listed below"
-}${unlimited14 ? `, unlimited from ${formatUsd(unlimited14.priceUsd)}` : ""}. 2 weeks uses 4–9 GB; many plans expire on day 7.`;
+}${unlimited14 ? `; unlimited from ${formatUsd(unlimited14.priceUsd)}` : ""}.`;
+
+/** Unlimited plans that last the whole trip, one per provider, cheapest first. Row 1 is the answer. */
+const unlimitedRows = (["simbye", "airalo", "esimgo", "holafly"] as EsimProviderId[])
+  .flatMap((id) => {
+    const plan = cheapestUnlimited(id, TRIP_DAYS);
+    return plan ? [{ id, plan }] : [];
+  })
+  .sort((a, b) => a.plan.priceUsd - b.plan.priceUsd);
 
 const dataTable = [
   { usageType: "Light",             perDay: "~300MB", total: "~4.2GB"  },
@@ -334,6 +345,67 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
             tracker.
           </p>
         </section>
+
+        {/* Unlimited plans long enough for 14 days — added Dec 6 C01 (the top results compare 14-day unlimited prices). */}
+        {unlimitedRows.length > 0 && (
+          <section className={styles.comparisonSection}>
+            <span className={styles.sectionLabel}>Unlimited</span>
+            <h2 className={styles.sectionTitle}>How much is an unlimited eSIM for 2 weeks in Japan?</h2>
+            <p className={styles.bodyText}>
+              <strong>
+                From {formatUsd(unlimitedRows[0].plan.priceUsd)} for {getProvider(unlimitedRows[0].id).name}&apos;s{" "}
+                {unlimitedRows[0].plan.name}, the cheapest unlimited plan that lasts all {TRIP_DAYS} days
+              </strong>{" "}
+              ({unlimitedRows[0].plan.days}-day validity). That is{" "}
+              {bestValue ? formatUsd(unlimitedRows[0].plan.priceUsd - bestValue.priceUsd) : "more"} more than the
+              cheapest 10 GB plan for the same trip, so it pays only if you stream video daily or share a hotspot.
+            </p>
+            <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+              <div className={styles.tableScroll}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th>Provider</th>
+                      <th>Plan</th>
+                      <th>Network</th>
+                      <th>Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {unlimitedRows.map((r, i) => (
+                      <tr key={r.id} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                        <td className={styles.tdProvider}>{i === 0 ? `Cheapest: ${getProvider(r.id).name}` : getProvider(r.id).name}</td>
+                        <td>{r.plan.name}</td>
+                        <td className={styles.tdNetwork}>{getProvider(r.id).network}</td>
+                        <td className={styles.tdPrice}>{formatUsd(r.plan.priceUsd)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+              Last checked: {pricesCheckedAt}, on each provider&apos;s own Japan page (
+              {unlimitedRows.map((r, i) => (
+                <span key={r.id}>
+                  {i > 0 ? ", " : ""}
+                  <a href={getProvider(r.id).sourceUrl} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)" }}>
+                    {getProvider(r.id).sourceUrl.replace(/[?#].*$/, "").replace(/^https?:\/\/(www\.)?/, "")}
+                  </a>
+                </span>
+              ))}
+              ) by the daily price feed. Unlimited plans compared for every trip length:{" "}
+              <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                Japan unlimited eSIM
+              </Link>.
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <a href={link("simbye")} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+                Get Simbye {unlimitedRows.find((r) => r.id === "simbye")?.plan.name ?? "Unlimited"} →
+              </a>
+            </div>
+          </section>
+        )}
 
         {/* How Much Data */}
         <section className={styles.comparisonSection}>

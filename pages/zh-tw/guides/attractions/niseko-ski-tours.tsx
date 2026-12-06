@@ -722,7 +722,7 @@ Rhythm 私人課 →
 二世谷可以搭配什麼？
 </h2>
           <p className={styles.bodyText}>
-2 月的旅程可以同時有城市和雪。<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>介紹 2027 年 2 月 4–11 日的八天，<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">札幌出發小樽一日遊（英文）</Link>是回機場路上最輕鬆的休息日。如果雪只是一週的一部分，<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 天行程</Link>有改成滑雪的版本，<Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>則把北海道當成全國旅程的一段。
+2 月的旅程可以同時有城市和雪。<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>介紹 2027 年 2 月 4–11 日的八天，<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">札幌出發小樽一日遊（英文）</Link>是回機場路上最輕鬆的休息日。如果雪只是一週的一部分，<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 天行程</Link>有改成滑雪的版本，<Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季自由行 12 月・1 月行程</Link>則把北海道當成全國旅程的一段。
 </p>
           <p className={styles.bodyText}>
 會經過東京？如果沒滑過雪，想在決定去北海道前試試，<Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" hrefLang="en">東京出發 GALA 湯澤滑雪（英文）</Link>是負擔較小的版本。同行不滑雪的人可以選<Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour">地獄谷雪猴行程</Link>和<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en">高山與白川鄉行程（英文）</Link>，都是不用滑雪的雪地之旅，<Link href="/guides/attractions/tokyo-illumination-tours" hrefLang="en">東京燈飾（英文）</Link>攻略則適合航班前後的夜晚。

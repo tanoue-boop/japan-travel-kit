@@ -45,17 +45,17 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/osaka-metro-pass";
-const TITLE = "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม";
-const H1 = "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ราคา ¥820 ใช้กับอะไรได้บ้าง และคุ้มไหม";
+const TITLE = "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม";
+const H1 = "Osaka Metro Pass 2026: Enjoy Eco Card ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 เทียบกับ Amazing Pass";
 const DESC =
-  "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน (Enjoy Eco Card) วันธรรมดา ¥820 เสาร์–อาทิตย์ ¥620 เด็ก ¥310 ใช้กับอะไรได้บ้าง เริ่มคุ้มเมื่อนั่งกี่รอบ และเทียบกับ Osaka Amazing Pass";
+  "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน วันธรรมดา ¥820 วันหยุด ¥620 เด็ก ¥310 นั่ง 4 รอบก็คุ้ม";
 
 const CHECKED = dateLabel("2026-11-04", LOCALE);
 const EARLIER_CHECK = dateLabel("2026-10-20", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-20", LOCALE);
 const PRICE_CHECKED_ISO = "2026-11-20";
-const ECO_CHECKED = dateLabel("2026-11-28", LOCALE);
-const ECO_CHECKED_ISO = "2026-11-28";
+const ECO_CHECKED = dateLabel("2026-12-06", LOCALE);
+const ECO_CHECKED_ISO = "2026-12-06";
 
 const METRO_URL = klookFor(osakaMetroDayPass.url, LOCALE);
 const AMAZING_URL = klookFor(osakaAmazingPassUrl, LOCALE);
@@ -125,8 +125,8 @@ const comparisonRows = [
   {
     label: "ช่องทางซื้อ",
     eco: "สถานี Osaka Metro",
-    oneDay: "ซื้อออนไลน์ที่ SURUTTO QRtto หรือที่ Kansai Tourist Information Center ต้องใช้สมาร์ตโฟน",
-    twoDay: "ซื้อออนไลน์ที่ SURUTTO QRtto หรือที่ Kansai Tourist Information Center ต้องใช้สมาร์ตโฟน",
+    oneDay: "ซื้อออนไลน์ที่ SURUTTO QRtto เท่านั้น (FAQ ทางการ 6 ธันวาคม 2026) ต้องใช้สมาร์ตโฟน",
+    twoDay: "ซื้อออนไลน์ที่ SURUTTO QRtto เท่านั้น (FAQ ทางการ 6 ธันวาคม 2026) ต้องใช้สมาร์ตโฟน",
   },
 ];
 
@@ -176,7 +176,7 @@ const chooserRows: { label: string; cells: string[] }[] = [
     label: "ช่องทางซื้อ",
     cells: [
       "เครื่องขายตั๋วในสถานี Osaka Metro ทุกสถานี ส่วนแบบ QR Code ซื้อผ่านแอป e METRO",
-      "ซื้อออนไลน์ที่ SURUTTO QRtto (ต้องใช้สมาร์ตโฟน) หรือเคาน์เตอร์ Kansai Tourist Information Center",
+      "ซื้อออนไลน์ที่ SURUTTO QRtto เท่านั้น (ต้องใช้สมาร์ตโฟน) ไม่ขายที่เคาน์เตอร์",
       "ซื้อผ่านแอป e METRO หรือ SURUTTO QRtto และต้องเริ่มใช้ภายใน 30 วัน",
       "เครื่องขายตั๋วในสถานี หรือ ICOCA บน Apple Pay",
     ],
@@ -218,11 +218,11 @@ const passPoints = [
 const faqItems: FaqItem[] = [
   {
     q: "ตั๋ว 1 วันของ Osaka Metro ปี 2026 ราคาเท่าไร?",
-    a: "ตั๋ว 1 วันของ Osaka Metro คือ Enjoy Eco Card ผู้ใหญ่ ¥820 ในวันธรรมดา และ ¥620 ในวันเสาร์ วันอาทิตย์ และวันหยุดนักขัตฤกษ์ เด็ก ¥310 ทุกวัน ราคาผู้ใหญ่รวมค่าธรรมเนียมสิ่งอำนวยความสะดวกเพื่อการเข้าถึงในสถานี (barrier-free) ¥20 แล้ว และตั๋วแบบ QR Code ในแอป e METRO มีราคาเท่ากัน Osaka Metro เลิกขายตั๋ว 26 ชั่วโมง (¥1,000) และ 48 ชั่วโมง (¥1,800) แบบเดิมเมื่อ 30 กันยายน 2026 ตัวเลือกที่ใช้ได้นานกว่าและใกล้เคียงที่สุดคือ Yoh-okoshi 30h Pass ราคา ¥1,200 ตรวจสอบราคาเมื่อ 28 พฤศจิกายน 2026 ที่ subway.osakametro.co.jp",
+    a: "ตั๋ว 1 วันของ Osaka Metro คือ Enjoy Eco Card ผู้ใหญ่ ¥820 ในวันธรรมดา และ ¥620 ในวันเสาร์ วันอาทิตย์ และวันหยุดนักขัตฤกษ์ เด็ก ¥310 ทุกวัน ราคาผู้ใหญ่รวมค่าธรรมเนียมสิ่งอำนวยความสะดวกเพื่อการเข้าถึงในสถานี (barrier-free) ¥20 แล้ว และตั๋วแบบ QR Code ในแอป e METRO มีราคาเท่ากัน Osaka Metro เลิกขายตั๋ว 26 ชั่วโมง (¥1,000) และ 48 ชั่วโมง (¥1,800) แบบเดิมเมื่อ 30 กันยายน 2026 ตัวเลือกที่ใช้ได้นานกว่าและใกล้เคียงที่สุดคือ Yoh-okoshi 30h Pass ราคา ¥1,200 ตรวจสอบราคาเมื่อ 6 ธันวาคม 2026 ที่ subway.osakametro.co.jp",
   },
   {
     q: "ตั๋ว 1 วันของ Osaka Metro ใช้กับอะไรได้บ้าง?",
-    a: "นั่งได้ไม่จำกัดเที่ยวตลอด 1 วันตามปฏิทิน บน Osaka Metro ทุกสายยกเว้นสถานียูเมชิมะ รวมถึงรถบัส Osaka City Bus ยกเว้นสายที่ไป IKEA Tsuruhama และสายอื่นที่ระบุในข้อบังคับของผู้ให้บริการรถบัส ใช้กับ JR (สาย Osaka Loop Line และรถไฟไป Universal Studios Japan) ไม่ได้ และใช้กับรถไฟฮันคิว คิตะโอซาก้าคิวโก และคินเท็ตสึที่วิ่งต่อเนื่องเข้าสายรถไฟใต้ดิน ในช่วงที่อยู่นอกเขตของ Osaka Metro ไม่ได้ ในวันที่ตั๋วใช้งานได้ ยังได้ส่วนลดค่าเข้าชมสถานที่ท่องเที่ยวราว 20 แห่งในเมืองโอซาก้า ตรวจสอบเมื่อ 28 พฤศจิกายน 2026 ที่ subway.osakametro.co.jp",
+    a: "นั่งได้ไม่จำกัดเที่ยวตลอด 1 วันตามปฏิทิน บน Osaka Metro ทุกสายยกเว้นสถานียูเมชิมะ รวมถึงรถบัส Osaka City Bus ยกเว้นสายที่ไป IKEA Tsuruhama และสายอื่นที่ระบุในข้อบังคับของผู้ให้บริการรถบัส ใช้กับ JR (สาย Osaka Loop Line และรถไฟไป Universal Studios Japan) ไม่ได้ และใช้กับรถไฟฮันคิว คิตะโอซาก้าคิวโก และคินเท็ตสึที่วิ่งต่อเนื่องเข้าสายรถไฟใต้ดิน ในช่วงที่อยู่นอกเขตของ Osaka Metro ไม่ได้ ในวันที่ตั๋วใช้งานได้ ยังได้ส่วนลดค่าเข้าชมสถานที่ท่องเที่ยวราว 20 แห่งในเมืองโอซาก้า หากต้องการนั่ง JR สาย Osaka Loop ด้วย Osaka Metro ขาย ONE KANSAI Osaka Smart Access Pass ราคา ¥1,000 (เฉพาะผู้ใหญ่ ไม่รวมรถบัส) ตรวจสอบเมื่อ 6 ธันวาคม 2026 ที่ subway.osakametro.co.jp",
   },
   {
     q: "ตั๋ว Osaka Metro คุ้มไหม?",
@@ -230,7 +230,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "Enjoy Eco Card กับ Osaka Amazing Pass ควรซื้อแบบไหน?",
-    a: "เลือก Enjoy Eco Card หากวันนั้นเน้นการเดินทางด้วยรถไฟ และเลือก Osaka Amazing Pass เฉพาะเมื่อค่าเข้าชมสถานที่ตามแผนรวมกันเกินส่วนต่างราคา Amazing Pass ราคา 1 วัน ¥3,500 และ 2 วัน ¥5,000 เข้าชมสถานที่ฟรีราว 40 แห่ง และไม่มีราคาพิเศษสำหรับเด็ก ตั๋ว 1 วันแพงกว่า Enjoy Eco Card วันธรรมดา ¥2,680 นอกจากนี้ยังใช้กับรถไฟฮันคิว ฮันชิน เคฮัน คินเท็ตสึ และนันไกส่วนใหญ่ภายในเมืองโอซาก้าได้ ซึ่ง Enjoy Eco Card ใช้ไม่ได้ ตรวจสอบราคาเมื่อ 28 พฤศจิกายน 2026 ที่ osaka-amazing-pass.com",
+    a: "เลือก Enjoy Eco Card หากวันนั้นเน้นการเดินทางด้วยรถไฟ และเลือก Osaka Amazing Pass เฉพาะเมื่อค่าเข้าชมสถานที่ตามแผนรวมกันเกินส่วนต่างราคา Amazing Pass ราคา 1 วัน ¥3,500 และ 2 วัน ¥5,000 เข้าชมสถานที่ฟรีราว 40 แห่ง และไม่มีราคาพิเศษสำหรับเด็ก ตั๋ว 1 วันแพงกว่า Enjoy Eco Card วันธรรมดา ¥2,680 นอกจากนี้ยังใช้กับรถไฟฮันคิว ฮันชิน เคฮัน คินเท็ตสึ และนันไกส่วนใหญ่ภายในเมืองโอซาก้าได้ ซึ่ง Enjoy Eco Card ใช้ไม่ได้ ตรวจสอบราคาเมื่อ 6 ธันวาคม 2026 ที่หน้าตั๋วดิจิทัลของ Osaka Metro",
   },
   {
     q: "ซื้อตั๋ว Osaka Metro ได้ที่ไหน?",
@@ -810,6 +810,13 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
             <Link href="/th/guides/attractions/kansai-area-pass" style={{ fontWeight: 600 }}>
               คู่มือ JR Kansai Area Pass
             </Link>
+          </p>
+          <p className={styles.bodyText}>
+            ตั๋ว 1 วันที่ใช้ได้ทั้งรถไฟใต้ดินและ JR คือ <strong>ONE KANSAI Osaka Smart Access Pass ราคา ¥1,000</strong> (เฉพาะผู้ใหญ่
+            ขายในแอป KANSAI MaaS ถึง 31 มีนาคม 2027) ใช้ได้กับ Osaka Metro ทุกสายรวมถึงสถานียูเมชิมะ และ JR สาย Osaka Loop
+            สาย Sakurajima ไป Universal City สถานี Shin-Osaka และ JR Namba แต่ไม่รวมรถบัส หากจะไปเกียวโต Osaka Metro ยังขายตั๋ว 1
+            วัน Keihan &amp; Osaka Metro ราคา ¥2,160 (รถไฟใต้ดิน รถบัส Osaka City Bus และสาย Keihan) ตรวจสอบล่าสุด: 2026-12-06,{" "}
+            <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>หน้าตั๋วดิจิทัลของ Osaka Metro (ภาษาญี่ปุ่น)</a>
           </p>
         </section>
 

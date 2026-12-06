@@ -656,7 +656,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 依日本氣象廳 1991–2020 年札幌平年值，2 月月均溫 <strong>{FEB_MEAN}</strong>，<strong>平均最高 {FEB_MAX}</strong>，<strong>平均最低 {FEB_MIN}</strong>，全月降雪量 <strong>{FEB_SNOW}</strong>。查核日：{JMA_CHECKED}。
 </p>
           <p className={styles.bodyText}>
-這些數字帶來三個實際結論。第一，最高溫約在冰點，腳下的積雪被踩得又硬又滑，而不是濕軟的，所以鞋底的防滑比防水更重要，這一點最不能馬虎。第二，札幌的建築、列車和地下通道暖氣都很強，方便穿脫的多層次穿搭，比一件厚外套更好；札幌站到大通的地下通道正是為了冬季而建，也是規劃雪祭夜晚的一部分。第三，雪雕在天黑後最美，這時氣溫接近最低，所以您最想在外面的時間就是一天中最冷的時候，手套、帽子和遮臉衣物不是可有可無。<Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>把東京、京都、大阪和札幌的氣象廳平年值放在一起，可以看出北海道為什麼要穿得不一樣。
+這些數字帶來三個實際結論。第一，最高溫約在冰點，腳下的積雪被踩得又硬又滑，而不是濕軟的，所以鞋底的防滑比防水更重要，這一點最不能馬虎。第二，札幌的建築、列車和地下通道暖氣都很強，方便穿脫的多層次穿搭，比一件厚外套更好；札幌站到大通的地下通道正是為了冬季而建，也是規劃雪祭夜晚的一部分。第三，雪雕在天黑後最美，這時氣溫接近最低，所以您最想在外面的時間就是一天中最冷的時候，手套、帽子和遮臉衣物不是可有可無。<Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季自由行行程</Link>把東京、京都、大阪和札幌的氣象廳平年值放在一起，可以看出北海道為什麼要穿得不一樣。
 </p>
         </section>
 

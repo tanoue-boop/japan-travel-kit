@@ -808,8 +808,8 @@ const hokkaidoRows = [
 // R15 (27 Nov 2026): five questions, mirrored from the English page.
 const faqItems = [
   {
-    q: "日本冬季行程怎麼排最好？",
-    a: `7 天：東京 3 晚、金澤 2 晚、京都 1 晚，加上 GALA 湯澤玩雪日與金澤出發的白川鄉。10 天：經北陸新幹線停靠的長野，加 2 晚白馬滑雪。GALA 滑雪期為 2026 年 12 月 19 日至 2027 年 5 月 5 日，白川鄉點燈只有 2027 年 1 月 11、17、24、31 日（2026 年 11 月 27 日查核）。`,
+    q: "日本冬季自由行（12 月、1 月）怎麼排最好？",
+    a: `7 天：東京 3 晚、金澤 2 晚、京都 1 晚，加上 GALA 湯澤玩雪日與金澤出發的白川鄉；12 月去以滑雪開季和燈飾為主，2027 年 1 月去可排白川鄉點燈。10 天：經北陸新幹線停靠的長野，加 2 晚白馬滑雪。GALA 滑雪期為 2026 年 12 月 19 日至 2027 年 5 月 5 日，白川鄉點燈只有 2027 年 1 月 11、17、24、31 日（2026 年 11 月 27 日查核）。`,
   },
   {
     q: "滑雪、溫泉和金澤可以排進同一趟冬季旅行嗎？",
@@ -831,10 +831,21 @@ const faqItems = [
 
 // C01 (29 Nov 2026): title leads with 「日本冬季行程 2026」 and the day counts, and the snow
 // season for Hokkaido / Tohoku / Nagano goes into the first paragraph and its own H2.
-const TITLE = "日本冬季行程 2026：7天・10天＋北海道・東北・長野雪季";
-const H1 = "日本冬季行程 2026–27：7 天・10 天路線＋北海道・東北・長野雪季";
+// C01 (6 Dec 2026): the landing queries are 「日本冬季自由行」「12月日本旅遊」 and 2027 年 1 月,
+// so title and H1 lead with 日本冬季自由行 2026-27, the first H2 is the December / January
+// question, and 2027 Sapporo Snow Festival dates were re-read on snowfes.com (2/4–2/11).
+const TITLE = "日本冬季自由行 2026-27：12月・1月 7天/10天行程＋雪季";
+const H1 = "日本冬季自由行 2026-27：12 月・1 月 7 天・10 天行程＋北海道・東北・長野雪季";
 const DESC =
-  "日本冬季行程：7 天走東京、金澤、京都，10 天加白馬滑雪。雪季二世谷 11/28、白馬 12/1、安比 12/5 開滑到 5/5，附過年休息清單。";
+  "日本冬季自由行：12月到2027年1月走東京、金澤、京都7天，10天加白馬滑雪。雪季11/28起，白川鄉點燈1月4晚，札幌雪祭2/4–11。";
+
+/** 12 月與 2027 年 1 月各有什麼：第一列就是答案。 */
+const monthRows = [
+  { month: "答案：12 月中旬到 1 月底", what: "12 月 19 日起 GALA 湯澤可滑、1 月有白川鄉點燈 4 晚，兩者都能排進 7–10 天", watch: "12 月 31 日–1 月 3 日銀行休息" },
+  { month: "2026 年 12 月", what: "二世谷 11/28、白馬八方尾根 12/1、安比 12/5 開滑；GALA 湯澤 12/19 開滑；東京燈飾", watch: "嵯峨野觀光小火車 12/29 最後營運；年末住宿與新幹線早訂" },
+  { month: "2027 年 1 月", what: "白川鄉點燈 1 月 11、17、24、31 日（17:30–19:30），只售預約票", watch: "點燈當天不售票；金澤–白川鄉巴士為預約制" },
+  { month: "2027 年 2 月（延伸）", what: "札幌雪祭 2 月 4–11 日（大通、薄野、Tsudome 三會場）", watch: "住宿與機票和雪祭同一天確定" },
+];
 
 /** 雪季：各雪場官網 2026–27 年營業期間（2026 年 11 月 29 日查核）。第一列就是答案。 */
 const SNOW_CHECKED = "2026-11-29";
@@ -902,7 +913,41 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
         {/* R15 (27 Nov 2026): answer first — the 7- and 10-day routes and the winter closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>日本冬季行程</strong>最推薦 <strong>7 天</strong>：東京 3 晚、金澤 2 晚、京都 1 晚；<strong>10 天</strong>則在前往金澤途中加 2 晚白馬滑雪。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>開滑、長野白馬八方尾根 <strong>12 月 1 日</strong>、東北岩手安比高原 <strong>12 月 5 日</strong>，三處都營業到 <strong>2027 年 5 月 5 日</strong>（各雪場官網，2026年11月29日查核）。三個日期決定行程：<strong>白川鄉點燈只在 2027 年 1 月 11、17、24、31 日</strong>，<strong>京都嵯峨野觀光小火車 2026 年 12 月 29 日最後營運，2027 年 3 月 1 日才恢復</strong>，<strong>GALA 湯澤 2026 年 12 月 19 日開滑</strong>（12 月 12 日起僅觀光營業）。過年期間銀行 12 月 31 日至 1 月 3 日休息，但神社、新幹線和滑雪場照常。Last checked：2026年11月27日，以各表下方的官方頁面為準。
+<strong>日本冬季自由行</strong>（2026 年 12 月到 2027 年 1 月）最推薦 <strong>7 天</strong>：東京 3 晚、金澤 2 晚、京都 1 晚；<strong>10 天</strong>則在前往金澤途中加 2 晚白馬滑雪。12 月去可從 12 月 19 日起排 GALA 湯澤滑雪日，2027 年 1 月去則能看白川鄉點燈（1 月 11、17、24、31 日）。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>開滑、長野白馬八方尾根 <strong>12 月 1 日</strong>、東北岩手安比高原 <strong>12 月 5 日</strong>，三處都營業到 <strong>2027 年 5 月 5 日</strong>（各雪場官網，2026年11月29日查核）。三個日期決定行程：<strong>白川鄉點燈只在 2027 年 1 月 11、17、24、31 日</strong>，<strong>京都嵯峨野觀光小火車 2026 年 12 月 29 日最後營運，2027 年 3 月 1 日才恢復</strong>，<strong>GALA 湯澤 2026 年 12 月 19 日開滑</strong>（12 月 12 日起僅觀光營業）。過年期間銀行 12 月 31 日至 1 月 3 日休息，但神社、新幹線和滑雪場照常。Last checked：2026年11月27日，以各表下方的官方頁面為準。
+</p>
+        </section>
+
+        {/* C01 (6 Dec 2026): the December / January question as the first H2, answer first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>12 月・1 月</span>
+          <h2 className={styles.sectionTitle}>12 月和 2027 年 1 月去日本自由行，各能排什麼？</h2>
+          <p className={styles.bodyText}>
+12 月去的重點是滑雪開季與燈飾：GALA 湯澤 12 月 19 日開滑，北海道、長野、東北的雪場 11 月 28 日到 12 月 5 日陸續開滑。2027 年 1 月去的重點是白川鄉點燈，只有 1 月 11、17、24、31 日四晚，而且當天不售票。
+</p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["月份", "能排的冬季活動", "要注意"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {monthRows.map((row) => (
+                    <tr key={row.month}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.month}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.what}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.watch}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+Last checked: 2026-12-06（札幌雪祭）；雪場與白川鄉點燈為 2026-11-27～29 查核。官方出處：<a href="https://www.snowfes.com/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>snowfes.com</a>、<a href="https://shirakawa-go.gr.jp/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>shirakawa-go.gr.jp</a>、<a href="https://gala.co.jp/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>gala.co.jp</a>、<a href="https://www.happo-one.jp/en/ticket/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp</a>。
 </p>
         </section>
 

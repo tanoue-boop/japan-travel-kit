@@ -47,12 +47,14 @@ const ROUTE = "/zh-tw/guides/attractions/dotonbori-river-cruise";
 // fares, times and pier re-read on osaka-info.jp/en/spot/tombori-river-cruise/ the same day.
 // 28 Nov 2026 (CTR pass): price and duration moved into the title; fares, 約20分／便, 11:00–21:00
 // every :00/:30 and DOTON号 capacity 70 re-read on the operator's own page (OPERATOR_URL).
-const TITLE = "道頓堀遊船 2026：¥2,000、約20分鐘、班次時刻";
+// 6 Dec 2026 (task-jtk-20261206-C01, third CTR pass): the price question leads the title and H1,
+// and the fare H2 is now the first H2 with the one-sentence answer under it, as on the English page.
+const TITLE = "道頓堀遊船多少錢？2026 成人¥2,000・約20分鐘";
 const DESC =
-  "道頓堀遊船（とんぼりリバークルーズ）成人 ¥2,000、兒童 ¥500，航程約 20 分鐘，11:00–21:00 每 30 分鐘一班，大阪周遊卡免費。";
+  "道頓堀遊船多少錢？とんぼりリバークルーズ成人 ¥2,000、兒童 ¥500，航程約 20 分鐘，11:00–21:00 每 30 分鐘一班，大阪周遊卡免費。";
 
 const L = "zh-tw" as const;
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-06"; // re-read 6 Dec 2026 on the operator's own page by node fetch
 const CHECKED = dateLabel(CHECKED_ISO, L);
 const OPERATOR_URL = "https://www.ipponmatsu.co.jp/cruise/tombori.html";
 // The pass price is owned by lib/attraction-prices.ts, shared with the English pages.
@@ -197,7 +199,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "道頓堀遊船票價多少？",
-    a: `成人 ¥2,000。とんぼり遊船——業者從太左衛門橋碼頭開出的那一艘——成人 ¥2,000、國中以上學生 ¥1,000、小學生兒童 ¥500，每位付費成人可帶一位學齡前兒童免費。大阪官方觀光機構與大阪周遊卡業者自己的設施清單，印的是同樣這三個數字。它在大阪周遊卡與大阪 e-Pass 都免費，兩種情況都要先在接待櫃台換成指定時間的票。這條河上其他的船各自定價——日本橋碼頭的 Wonder Cruise 20 分鐘道頓堀航線是 ¥1,000，Klook 上販售的幾艘則在各自的商品頁標價。全部查核日 ${CHECKED}。`,
+    a: `成人 ¥2,000，航程約 20 分鐘。とんぼり遊船——業者從太左衛門橋碼頭開出的那一艘——成人 ¥2,000、國中以上學生 ¥1,000、小學生兒童 ¥500，每位付費成人可帶一位學齡前兒童免費。大阪官方觀光機構與大阪周遊卡業者自己的設施清單，印的是同樣這三個數字。它在大阪周遊卡與大阪 e-Pass 都免費，兩種情況都要先在接待櫃台換成指定時間的票。這條河上其他的船各自定價——日本橋碼頭的 Wonder Cruise 20 分鐘道頓堀航線是 ¥1,000，Klook 上販售的幾艘則在各自的商品頁標價。全部查核日 ${CHECKED}。`,
   },
   {
     q: "道頓堀遊船要搭多久？",
@@ -297,7 +299,7 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新於 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            道頓堀遊船（とんぼりリバークルーズ）2026： <br />¥2,000、約 20 分鐘、航班時刻與碼頭
+            道頓堀遊船多少錢？2026： <br />成人 ¥2,000、約 20 分鐘、航班時刻與碼頭
           </h1>
           <p className={styles.heroSubtitle}>
             成人 ¥2,000、約 20 分鐘，11:00 到 21:00 之間從太左衛門橋碼頭每半小時一班——持大阪周遊卡可免費搭乘，但須趁傍晚班次額滿前先換好船票。
@@ -317,8 +319,8 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>道頓堀遊船（とんぼりリバークルーズ）</strong>成人 <strong>¥2,000</strong>、學生{" "}
-            <strong>¥1,000</strong>、兒童 <strong>¥500</strong>，航程<strong>約 20 分鐘</strong>。從
+            道頓堀遊船（官方名稱 <strong>とんぼりリバークルーズ</strong>）成人票價 <strong>¥2,000</strong>，
+            航程<strong>約 20 分鐘</strong>。學生 <strong>¥1,000</strong>、小學生 <strong>¥500</strong>，從
             <strong>太左衛門橋碼頭</strong>出發，<strong>11:00–21:00 每 30 分鐘一班</strong>；持大阪周遊卡換成指定時間的船票後
             <strong>免費</strong>。數據來自營運業者一本松海運的官方網站，最後查核 {CHECKED_ISO}。
           </p>
@@ -384,38 +386,14 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <EsimCtaTop />
 
-        {/* Intro */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>總覽</span>
-          <h2 className={styles.sectionTitle}>道頓堀遊船到底是什麼？</h2>
-          <p className={styles.bodyText}>
-            一趟 <strong>20 分鐘、¥2,000</strong> 的航程，船身低矮、沒有頂棚，名字叫
-            <strong>とんぼりリバークルーズ</strong>，由<strong>一本松海運</strong>營運，
-            從<strong>太左衛門橋碼頭</strong>在 <strong>11:00 到 21:00</strong> 之間每半小時開一班，
-            而且<strong>大阪周遊卡免費</strong>。「道頓堀遊船」是旅客搜尋的說法；
-            <strong>とんぼりリバークルーズ</strong>才是票上、碼頭指標與周遊卡業者免費設施清單上的名字，
-            也是你到現場時應該找的名稱。
-          </p>
-          <p className={styles.bodyText}>
-            它行駛的，是固力果招牌、戎橋人潮與那隻巨大機械蟹全都面對著的那幾百公尺水面，船上有導覽員
-            用大阪出了名的那種節奏明快的口吻解說。
-          </p>
-          <p className={styles.bodyText}>
-            這 20 分鐘值得搭，是因為能從水面看道頓堀。街上的道頓堀是一團擠：你肩並肩站在戎橋上，想拍招牌，卻連往後退一步取景的空間都沒有。坐在船上，視線低於岸上的人群，能毫無遮擋地看見沿岸店面，而橋從頭上近距離經過，也順便解釋
-            了這些船為什麼沒有屋頂。
-          </p>
-          <p className={styles.bodyText}>
-            這裡不需要搶預約，也沒有固定的開賣日，平日下午的班次也不用擔心售罄。取而代之的是
-            <strong>周遊卡持有人的換票規則</strong>，以及比白天更早額滿的傍晚班次——大多數人該怎麼安排，
-            就由這兩點決定。本頁其餘部分是票價、時刻、碼頭，以及在同一段河上營運的另外四艘船。
-          </p>
-        </section>
-
-        {/* Fares */}
+        {/* Fares — first H2 since Dec 6 (C01) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>
           <h2 className={styles.sectionTitle}>道頓堀遊船票價多少？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>道頓堀遊船（とんぼりリバークルーズ）成人票價 ¥2,000，航程約 20 分鐘。</strong>學生 ¥1,000、
+            小學生 ¥500，11:00–21:00 所有班次同價。其他網站若寫著 ¥900／¥400，那不是營運業者官網目前的票價——官網寫的是
+            ¥2,000／¥1,000／¥500（含稅，查核日 {CHECKED_ISO}）。
             <strong>成人 ¥2,000、學生 ¥1,000、兒童 ¥500。</strong>每個年齡層一個價，每一班都一樣——
             夜間班次不加價，這種不分日夜同價的安排並不常見，也是這趟遊船划算卻容易被忽略的原因：
           </p>
@@ -449,6 +427,33 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
               日本景點門票價格總表（英文）
             </Link>。
+          </p>
+        </section>
+
+        {/* Intro */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>總覽</span>
+          <h2 className={styles.sectionTitle}>道頓堀遊船到底是什麼？</h2>
+          <p className={styles.bodyText}>
+            一趟 <strong>20 分鐘、¥2,000</strong> 的航程，船身低矮、沒有頂棚，名字叫
+            <strong>とんぼりリバークルーズ</strong>，由<strong>一本松海運</strong>營運，
+            從<strong>太左衛門橋碼頭</strong>在 <strong>11:00 到 21:00</strong> 之間每半小時開一班，
+            而且<strong>大阪周遊卡免費</strong>。「道頓堀遊船」是旅客搜尋的說法；
+            <strong>とんぼりリバークルーズ</strong>才是票上、碼頭指標與周遊卡業者免費設施清單上的名字，
+            也是你到現場時應該找的名稱。
+          </p>
+          <p className={styles.bodyText}>
+            它行駛的，是固力果招牌、戎橋人潮與那隻巨大機械蟹全都面對著的那幾百公尺水面，船上有導覽員
+            用大阪出了名的那種節奏明快的口吻解說。
+          </p>
+          <p className={styles.bodyText}>
+            這 20 分鐘值得搭，是因為能從水面看道頓堀。街上的道頓堀是一團擠：你肩並肩站在戎橋上，想拍招牌，卻連往後退一步取景的空間都沒有。坐在船上，視線低於岸上的人群，能毫無遮擋地看見沿岸店面，而橋從頭上近距離經過，也順便解釋
+            了這些船為什麼沒有屋頂。
+          </p>
+          <p className={styles.bodyText}>
+            這裡不需要搶預約，也沒有固定的開賣日，平日下午的班次也不用擔心售罄。取而代之的是
+            <strong>周遊卡持有人的換票規則</strong>，以及比白天更早額滿的傍晚班次——大多數人該怎麼安排，
+            就由這兩點決定。本頁其餘部分是時刻、碼頭，以及在同一段河上營運的其他船（包括 30 分鐘的航線）。
           </p>
         </section>
 

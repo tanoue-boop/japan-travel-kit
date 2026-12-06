@@ -1025,7 +1025,7 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             { href: "/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：如何依需求選擇保障方案（英文）" },
             { href: "/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅遊保險：一般保單不保障哪些項目？（英文）" },
             { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪行程 2026-27" },
-            { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季 12 天行程（2027）" },
+            { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季自由行 2026-27：12 月・1 月行程" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山與白川鄉行程（2027）：出發地點與交通方式（英文）" },
             { href: "/zh-tw/guides/attractions/sapporo-snow-festival-tours", title: "札幌雪祭行程（2027）" },
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "札幌出發小樽一日遊（2027）（英文）" },

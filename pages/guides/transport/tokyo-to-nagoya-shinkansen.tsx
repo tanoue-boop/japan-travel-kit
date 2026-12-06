@@ -102,14 +102,25 @@ const FARE_AS_OF = new Date(`${fares.asOf}-01T00:00:00Z`).toLocaleDateString("en
   timeZone: "UTC",
 });
 
+/*
+ * Re-checked 6 Dec 2026 (task jtk-20261206-C01): service_fares_reserved.pdf still
+ * ¥11,100 Nozomi / ¥10,890 Hikari-Kodama Tokyo→Nagoya and ¥5,550 Nozomi child;
+ * service_fares_non_reserved.pdf ¥10,560 adult non-reserved (all "As of April 1,
+ * 2025"). traininfo departure_info_1_2.json for Sun 6 Dec 2026: 146 Nozomi from
+ * Tokyo calling at Nagoya at 93–101 min (median 97, fastest 93, first 06:00),
+ * 31 Hikari at 101–119 min and 29 Kodama at 156–166 min. Counts are a Sunday's,
+ * so the weekday count of 119 from 18 Nov stays.
+ */
 const SMART_EX_NOZOMI = "¥11,100";
 const SMART_EX_HIKARI = "¥10,890";
+const SMART_EX_NON_RESERVED = "¥10,560";
+const SMART_EX_NON_RESERVED_PDF_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf";
 const NOZOMI_TICKET = "¥4,180";
 const JR_PASS_7 = "¥50,000";
 const KINTETSU_PASS_1 = "¥1,900";
 
-/** Re-checked on 28 Nov 2026 against JR Central and smart-ex.jp (see header). */
-const LAST_CHECKED = "2026-11-28";
+/** Re-checked on 6 Dec 2026 against JR Central and smart-ex.jp (see header). */
+const LAST_CHECKED = "2026-12-06";
 const JRC_TRAININFO_URL = "https://traininfo.jr-central.co.jp/shinkansen/pc/en/ti04.html?station=1&bound=2";
 const SMART_EX_PDF_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf";
 const NOZOMI_FASTEST = "1h 33m";
@@ -138,6 +149,12 @@ const answerRows = [
     time: `${KODAMA_RANGE}, direct`,
     fare: SMART_EX_HIKARI,
     note: "29 a day from Tokyo; stops at every station",
+  },
+  {
+    train: "Any train, non-reserved car",
+    time: "Same as the train you board",
+    fare: SMART_EX_NON_RESERVED,
+    note: "smartEX non-reserved fare. No non-reserved cars on the NOZOMI from 25 Dec 2026 to 5 Jan 2027",
   },
 ];
 
@@ -320,12 +337,12 @@ const fromNagoyaRows = [
 
 const faqItems = [
   {
-    q: "How long is the bullet train from Tokyo to Nagoya?",
-    a: `${NOZOMI_FASTEST_MIN} minutes (${NOZOMI_FASTEST}) at the fastest, direct, on a NOZOMI — and ${NOZOMI_RANGE} across the ${NOZOMI_PER_DAY} NOZOMI that leave Tokyo for Nagoya each day, on JR Central's own train information checked ${LAST_CHECKED}. The HIKARI, which a JAPAN RAIL PASS covers, takes ${HIKARI_RANGE} and also needs no change; the all-stations KODAMA takes ${KODAMA_RANGE}.`,
+    q: "How long is the Shinkansen from Tokyo to Nagoya and how much?",
+    a: `${NOZOMI_FASTEST_MIN} minutes at the fastest and ${SMART_EX_NOZOMI} for a reserved seat: the direct NOZOMI takes ${NOZOMI_RANGE} on JR Central's own train information, and JR's smartEX fare for one adult in a reserved Ordinary seat is ${SMART_EX_NOZOMI} one way (${SMART_EX_HIKARI} on a HIKARI or KODAMA, ${SMART_EX_NON_RESERVED} non-reserved). Checked ${LAST_CHECKED}.`,
   },
   {
-    q: "How much is the bullet train from Tokyo to Nagoya?",
-    a: `${SMART_EX_NOZOMI} one way for a reserved Ordinary seat on a NOZOMI, on JR's own smartEX fare table (one adult, checked ${LAST_CHECKED}). The same seat on a HIKARI or KODAMA is ${SMART_EX_HIKARI}, ¥210 less. Two NOZOMI singles come to ¥22,200, against ${JR_PASS_7} for a 7-day Ordinary JAPAN RAIL PASS bought online.`,
+    q: "How much is a non-reserved ticket from Tokyo to Nagoya?",
+    a: `${SMART_EX_NON_RESERVED} one way for an adult on smartEX's non-reserved fare table, ¥540 less than a reserved NOZOMI seat. On JR Central's all-reserved NOZOMI dates (the next is 25 December 2026 to 5 January 2027) a non-reserved ticket only works on the HIKARI and KODAMA.`,
   },
   {
     q: "Which train should I take — Nozomi, Hikari or Kodama?",
@@ -341,9 +358,9 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Tokyo to Nagoya Bullet Train: 93 Min, ¥11,100 (2026)";
+const TITLE = "Tokyo to Nagoya Shinkansen: 93 Min, ¥11,100 (2026)";
 const DESCRIPTION =
-  "Tokyo to Nagoya bullet train: the Nozomi takes 93 min direct and a reserved seat is ¥11,100 (JR Central, Nov 2026). JR Pass covers the Hikari, 101 min+.";
+  "How long is the Shinkansen from Tokyo to Nagoya and how much? 93 min on the Nozomi, ¥11,100 reserved, ¥10,560 non-reserved (JR, Dec 2026). Hikari: 101 min.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/transport/tokyo-to-nagoya-shinkansen") },
@@ -442,7 +459,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo to Nagoya Bullet Train: <br />93 Minutes and ¥11,100 on the Nozomi
+            Tokyo to Nagoya Shinkansen: <br />93 Minutes and ¥11,100 on the Nozomi
           </h1>
           <p className={styles.heroSubtitle}>
             A direct NOZOMI every few minutes, and the one Tokaido leg where a rail pass costs you minutes
@@ -494,7 +511,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
             </div>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>bullet train from Tokyo to Nagoya</strong> takes <strong>{NOZOMI_FASTEST_MIN} minutes
+              The <strong>Shinkansen (bullet train) from Tokyo to Nagoya</strong> takes <strong>{NOZOMI_FASTEST_MIN} minutes
               ({NOZOMI_FASTEST})</strong> at the fastest on a direct NOZOMI, and a reserved Ordinary seat costs{" "}
               <strong>{SMART_EX_NOZOMI}</strong> one way at JR&apos;s own smartEX fare. A JAPAN RAIL PASS does
               not cover the NOZOMI, but the HIKARI it does cover runs straight through in{" "}
@@ -516,18 +533,17 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
             JR Central's own timetable and the smartEX fare table, before anything else. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The answer</span>
-          <h2 className={styles.sectionTitle}>How Long Is the Bullet Train From Tokyo to Nagoya?</h2>
+          <h2 className={styles.sectionTitle}>How long is the Shinkansen from Tokyo to Nagoya and how much?</h2>
           <p className={styles.bodyText}>
-            {NOZOMI_FASTEST_MIN} minutes ({NOZOMI_FASTEST}) at the fastest and {NOZOMI_RANGE} on almost every NOZOMI, with no change of
-            train — JR Central&apos;s own timetable shows {NOZOMI_PER_DAY} NOZOMI from Tokyo calling at Nagoya
-            on {LAST_CHECKED}, the first at 06:00. The HIKARI takes {HIKARI_RANGE} and the all-stations KODAMA{" "}
-            {KODAMA_RANGE}.
+            <strong>{NOZOMI_FASTEST_MIN} minutes at the fastest and {SMART_EX_NOZOMI} one way for a reserved seat</strong>{" "}
+            on a direct NOZOMI ({NOZOMI_RANGE} on almost every train; adult smartEX fare, regular season).
           </p>
-          <h2 className={styles.sectionTitle}>How Much Is the Bullet Train From Tokyo to Nagoya?</h2>
           <p className={styles.bodyText}>
-            {SMART_EX_NOZOMI} one way for a reserved Ordinary seat on a NOZOMI, and {SMART_EX_HIKARI} for the
-            same seat on a HIKARI or KODAMA — JR&apos;s own smartEX fares for one adult. A return on the NOZOMI
-            is therefore ¥22,200, less than half the {JR_PASS_7} of a 7-day JAPAN RAIL PASS.
+            JR Central&apos;s own timetable shows {NOZOMI_PER_DAY} NOZOMI a weekday from Tokyo calling at Nagoya,
+            the first at 06:00. The HIKARI takes {HIKARI_RANGE} for {SMART_EX_HIKARI}, the all-stations KODAMA{" "}
+            {KODAMA_RANGE}, and a non-reserved seat on any of them is {SMART_EX_NON_RESERVED}. A NOZOMI return is
+            ¥22,200, less than half the {JR_PASS_7} of a 7-day JAPAN RAIL PASS; smartEX adds ¥200 in peak season
+            (¥400 in super peak) and takes ¥200 off off-peak.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -556,7 +572,9 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
             Last checked: {LAST_CHECKED}. Times:{" "}
             <a href={JRC_TRAININFO_URL} target="_blank" rel="noopener">JR Central train information (Tokyo, westbound)</a>;
             fares:{" "}
-            <a href={SMART_EX_PDF_URL} target="_blank" rel="noopener">smartEX reserved-seat fare table (smart-ex.jp)</a>.
+            <a href={SMART_EX_PDF_URL} target="_blank" rel="noopener">smartEX reserved-seat fare table (smart-ex.jp)</a>{" "}
+            and{" "}
+            <a href={SMART_EX_NON_RESERVED_PDF_URL} target="_blank" rel="noopener">non-reserved fare table</a>.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Staying the night? Our{" "}

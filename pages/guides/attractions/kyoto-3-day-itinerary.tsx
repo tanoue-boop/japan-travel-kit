@@ -649,7 +649,10 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
             read our{" "}
             <Link href="/guides/attractions/where-to-stay-in-kyoto">where to stay in Kyoto guide</Link>; the
             train and bus from each base to the sights, with fares, are in our{" "}
-            <Link href="/guides/transport/kyoto-transportation">Kyoto transportation</Link> guide.
+            <Link href="/guides/transport/kyoto-transportation">Kyoto transportation</Link> guide. A Kyoto
+            Station base also puts teamLab Biovortex Kyoto 7 minutes away on foot (last entry 19:30); see our{" "}
+            <Link href="/guides/attractions/teamlab-kyoto-tickets">teamLab Kyoto tickets</Link> guide for the
+            official prices.
           </p>
         </section>
 

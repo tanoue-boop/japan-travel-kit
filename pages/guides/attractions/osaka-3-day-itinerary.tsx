@@ -921,7 +921,9 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>What is the best time for Dotonbori and the Umeda deck?</h3>
           <p className={styles.bodyText}>
             Both after dark. The Tombori boats in the evening go first, so pass holders should exchange the
-            pass at the desk during the day. The Umeda deck is open until 22:30, with last admission at 22:00.
+            pass at the desk during the day; the{" "}
+            <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori boat ride price and times</Link>{" "}
+            (¥2,000, about 20 minutes, 11:00–21:00) are in our cruise guide. The Umeda deck is open until 22:30, with last admission at 22:00.
           </p>
         </section>
 

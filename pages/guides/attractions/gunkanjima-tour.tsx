@@ -17,9 +17,18 @@ import { gunkanjimaCruiseTour, huisTenBoschTicket } from "../../../lib/klook-lin
 // 13:40, landing 11:35-12:20 / 14:40-15:25, back about 13:05 / 16:10; free museum
 // re-entry after the tour). The Klook listing 127726 checks in at the same museum
 // with the same sailing times in the search index. No Klook price is printed.
+// Task jtk-20261206-C01, re-read 6 Dec 2026 by node fetch: same fares; landing fee
+// adult ¥650, junior high to elementary ¥320, preschool free (plan_joriku/premium.html,
+// visible block; the ¥310 block on the top page is inside an HTML comment); no-landing
+// refund table on plan_joriku/notes.html (weekday adult ¥6,150 → circuit ¥4,500, refund
+// ¥1,650); museum visit about 1 hour (top page); landing record on /uw/achievement/
+// (to March 2020: sailed 91.9%, landed 94.0%; since April 2020 Nagasaki City's rule of
+// 0.5 m on the Iojima wave gauge, "about 60%" for every operator).
 const ROUTE = "/guides/attractions/gunkanjima-tour";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-06");
 const OFFICIAL = "https://www.gunkanjima-concierge.com/";
+const NOTES_URL = "https://www.gunkanjima-concierge.com/plan_joriku/notes.html";
+const RATE_URL = "https://www.gunkanjima-concierge.com/uw/achievement/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -31,40 +40,41 @@ export default function GunkanjimaTourPage({ updated }: { updated: PageUpdated }
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Gunkanjima Tour"
-      title="Gunkanjima Tour 2026: Battleship Island Price & Times"
-      description="Battleship Island landing cruise from Nagasaki: ¥5,500 on weekdays, ¥6,000 on weekends, sailing 10:30 and 13:40 from Tokiwa pier. Plans and booking."
-      h1={<>Gunkanjima Tour 2026: <br />Battleship Island Price, Times &amp; Booking</>}
-      subtitle="The landing cruise to Hashima (Battleship Island) from Nagasaki: what each plan costs, when the boats sail and how to book."
-      badges={[`Checked ${CHECKED}`, "From ¥5,500", "2 sailings a day"]}
+      title="Gunkanjima Tour 2026: Battleship Island Cruise & Landing"
+      description="Gunkanjima tour from Nagasaki: the Battleship Island landing cruise is ¥5,500 on weekdays plus a ¥650 landing fee, about 4 hours in all. About 60% land."
+      h1={<>Gunkanjima Tour 2026: <br />Battleship Island Cruise Prices &amp; Landing</>}
+      subtitle="The landing cruise to Hashima (Battleship Island) from Nagasaki: what each plan costs, when the boats sail and how often they land."
+      badges={[`Checked ${CHECKED}`, "From ¥5,500 + ¥650", "2 sailings a day"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Gunkanjima Concierge&apos;s <strong>Standard landing tour costs ¥5,500 for adults on weekdays</strong>{" "}
-            (junior and senior high ¥4,500, elementary ¥3,000, preschool ¥2,000) and{" "}
-            <strong>¥6,000 on weekends, holidays and school holidays</strong>. Every plan includes the Gunkanjima
-            Digital Museum; the island&apos;s own landing fee is charged separately. Children under 3 cannot board.
+            A Gunkanjima landing tour with Gunkanjima Concierge costs <strong>¥5,500 for adults on weekdays and ¥6,000
+            on weekends and holidays, plus the island&apos;s ¥650 landing fee</strong> (¥6,150 in total on a weekday).
+            It takes <strong>about 4 hours</strong>: about an hour in the Gunkanjima Digital Museum, then a cruise
+            from Tokiwa pier at about 10:30 or 13:40 with roughly 45 minutes on the island, back about 13:05 or 16:10.
+            The operator puts the landing rate at <strong>about 60% for every company since April 2020</strong>, when
+            Nagasaki City began closing the pier whenever its wave gauge reads over 0.5 m.
           </p>
           <p className={styles.bodyText}>
-            There are <strong>two sailings a day from Tokiwa pier, about 10:30 and 13:40</strong>. You check in at
-            the Digital Museum first (9:00–10:10 or 12:00–13:20), land on the island for about 45 minutes and are
-            back about 13:05 or 16:10. Tours are booked online in advance; Klook sells the cruise as well. Operator
-            site, checked {CHECKED}.
+            If the boat sails but cannot land, the tour becomes a round-the-island cruise and the difference is
+            refunded (¥1,650 for a weekday adult); if it does not sail, the whole fare is refunded. Children under 3
+            cannot board. Operator site, checked {CHECKED}.
           </p>
         </>
       }
       main={{ href: gunkanjimaCruiseTour.url, label: "Check the Battleship Island cruise on Klook →" }}
       stats={[
-        { label: "Standard, weekday (adult)", value: "¥5,500" },
-        { label: "Standard, weekend/holiday", value: "¥6,000" },
-        { label: "Sailings", value: "about 10:30 and 13:40" },
-        { label: "Landing fee", value: "Separate" },
+        { label: "Standard, weekday (adult)", value: "¥5,500 + ¥650 landing fee" },
+        { label: "Standard, weekend/holiday", value: "¥6,000 + ¥650" },
+        { label: "Time, check-in to return", value: "about 4 hours" },
+        { label: "Landing rate (since 2020)", value: "about 60%" },
       ]}
       verdict={
         <>
           <strong>In short:</strong> book a sailing, not just a day — there are only two, and you must check in at
-          the museum before you walk to the pier. Landings depend on the sea, so keep a spare day if the island
-          matters to you.
+          the museum before you walk to the pier. With about four tours in ten unable to land, book an early day of your
+          Nagasaki stay so a cancelled landing can be retried.
         </>
       }
       sections={[
@@ -73,25 +83,58 @@ export default function GunkanjimaTourPage({ updated }: { updated: PageUpdated }
           title: "How much is the Gunkanjima tour?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              The three plans differ in where you sit on the boat; all of them include the museum and the landing.
+              The Standard plan is ¥5,500 for an adult on a weekday, and every plan adds the island&apos;s landing fee
+              (¥650 adult, ¥320 for junior high and elementary, preschool free). The three plans differ only in where
+              you sit on the boat; all include the Digital Museum.
             </p>
           ),
           table: {
             head: ["Plan", "Seat", "Adult", "Junior/senior high", "Elementary"],
             rows: [
+              ["Cheapest: Standard weekday + landing fee", "1st floor, unreserved", "¥6,150 in total", "¥4,820", "¥3,320"],
               ["Standard (weekday)", "1st floor, unreserved", "¥5,500", "¥4,500", "¥3,000"],
               ["Standard (weekend, holiday, school holiday)", "1st floor, unreserved", "¥6,000", "¥5,000", "¥3,500"],
               ["Premium", "2nd floor, reserved centre", "from ¥9,000", "from ¥8,000", "from ¥6,000"],
               ["Super Premium", "2nd floor, reserved window", "from ¥11,000", "from ¥10,000", "from ¥8,000"],
+              ["Landing fee (all plans)", "—", "¥650", "¥320", "¥320"],
             ],
             note: (
               <>
-                Gunkanjima Concierge, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source (Japanese)</a>.
-                Prices include tax; the island&apos;s landing fee is extra. Klook sells the tour at its own price.
+                Last checked: 2026-12-06.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Gunkanjima Concierge (Japanese)</a>.
+                Prices include tax; weekend rates also apply on holidays and school holidays. Klook sells the tour at its own price.
               </>
             ),
           },
+        },
+        {
+          label: "Landing",
+          title: "What are the chances of landing on Gunkanjima?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              About 60%. Since April 2020 the pier has been closed whenever Nagasaki City&apos;s wave gauge off Iojima
+              reads over 0.5 m, whatever the sea looks like at the island, and the operator says every company now
+              lands at roughly that rate.
+            </p>
+          ),
+          table: {
+            head: ["What happens", "Rate or refund"],
+            rows: [
+              ["Landing rate since April 2020 (all operators)", "about 60%"],
+              ["Gunkanjima Concierge to March 2020", "sailed 91.9%, landed 94.0%"],
+              ["Sails but cannot land", "Round-the-island cruise; weekday adult refund ¥1,650 (¥6,150 → ¥4,500)"],
+              ["Cancelled for weather", "Full refund; the Digital Museum is half price that day"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-06.{" "}
+                <a href={RATE_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Landing record</a>
+                {" · "}
+                <a href={NOTES_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Refund rules</a> (Gunkanjima Concierge, Japanese).
+              </>
+            ),
+          },
+          ctas: [{ href: gunkanjimaCruiseTour.url, label: "Pick a Battleship Island sailing on Klook →" }],
         },
         {
           label: "Times",
@@ -105,7 +148,12 @@ export default function GunkanjimaTourPage({ updated }: { updated: PageUpdated }
               ["On the island", "11:35–12:20", "14:40–15:25"],
               ["Back at Tokiwa", "about 13:05", "about 16:10"],
             ],
-            note: <>Gunkanjima Concierge, checked {CHECKED}. Times are a guide and change with the day&apos;s sailing conditions.</>,
+            note: (
+              <>
+                Times are a guide and change with the day&apos;s sailing conditions. Last checked: 2026-12-06.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Gunkanjima Concierge (Japanese)</a>.
+              </>
+            ),
           },
           ctas: [{ href: gunkanjimaCruiseTour.url, label: "Book the Gunkanjima cruise on Klook →" }],
         },
@@ -115,7 +163,7 @@ export default function GunkanjimaTourPage({ updated }: { updated: PageUpdated }
           body: (
             <p className={styles.bodyText}>
               Landing depends on the sea. The operator gives an earlier return when the boat cannot land (about
-              12:15 for the morning sailing, 15:20 for the afternoon). Before landing, the boat circles the island
+              12:15 for the morning sailing, 15:30 for the afternoon). Before landing, the boat circles the island
               so you can photograph the west side. After the tour you can go back into the Digital Museum free (last entry 16:30).
             </p>
           ),
@@ -141,23 +189,23 @@ export default function GunkanjimaTourPage({ updated }: { updated: PageUpdated }
       faq={[
         {
           q: "How much is the Gunkanjima tour?",
-          a: `Gunkanjima Concierge's Standard plan is ¥5,500 for adults on weekdays and ¥6,000 on weekends, holidays and school holidays; Premium seats from ¥9,000 and Super Premium from ¥11,000. The island's landing fee is extra. Checked ${CHECKED}.`,
+          a: `Gunkanjima Concierge's Standard plan is ¥5,500 for adults on weekdays and ¥6,000 on weekends, holidays and school holidays, plus the island's ¥650 landing fee (¥6,150 on a weekday). Premium seats start at ¥9,000 and Super Premium at ¥11,000. Checked ${CHECKED}.`,
         },
         {
-          q: "What time does the Battleship Island boat leave?",
-          a: "About 10:30 and 13:40 from Tokiwa pier in Nagasaki, after check-in at the Gunkanjima Digital Museum.",
+          q: "How often do Gunkanjima tours actually land?",
+          a: "About 60% of the time. The operator says every company has landed at roughly that rate since April 2020, when Nagasaki City began closing the pier if its wave gauge off Iojima reads over 0.5 m. If the boat cannot land, it circles the island and the difference is refunded.",
         },
         {
           q: "How long is the Gunkanjima tour?",
-          a: "About three to four hours from check-in to return, with roughly 45 minutes on the island when the boat can land.",
+          a: "About 4 hours from check-in to return: about an hour in the Gunkanjima Digital Museum, then roughly 2.5 hours on the cruise with about 45 minutes on the island when the boat can land.",
+        },
+        {
+          q: "What time does the Battleship Island boat leave?",
+          a: "About 10:30 and 13:40 from Tokiwa pier in Nagasaki, after check-in at the Gunkanjima Digital Museum (9:00–10:10 or 12:00–13:20).",
         },
         {
           q: "Can small children join?",
-          a: "Children under 3 cannot board on any plan, for safety reasons. Preschoolers from 3 pay the preschool fare.",
-        },
-        {
-          q: "Is the Gunkanjima tour on Klook?",
-          a: "Yes. Klook sells a Battleship Island cruise from Nagasaki that checks in at the Gunkanjima Digital Museum.",
+          a: "Children under 3 cannot board on any plan, for safety reasons. Preschoolers from 3 pay the preschool fare and no landing fee.",
         },
       ]}
       related={[

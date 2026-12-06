@@ -526,7 +526,9 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             Train for the long part, bus or walking for the last stretch. A single route on this page uses two to four
             bus rides, so pay per ride with an IC card; the {PASS} pass only pays from the fifth ride. For the
             train-or-bus choice to each sight from Kyoto Station, with ride times and fares, see{" "}
-            <Link href="/guides/transport/kyoto-transportation">how to get around Kyoto</Link>.
+            <Link href="/guides/transport/kyoto-transportation">how to get around Kyoto</Link>. If the day ends at
+            Kyoto Station, teamLab Biovortex Kyoto is a 7-minute walk with last entry at 19:30 — prices are in our{" "}
+            <Link href="/guides/attractions/teamlab-kyoto-tickets">teamLab Kyoto tickets price guide</Link>.
           </p>
           <SimpleTable
             head={["Route", "What you pay for", "Adult total"]}

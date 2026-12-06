@@ -1400,7 +1400,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             consecutive days is the one that pays: Days 4 and 6 alone are {INLAND_WINTER} of fares in winter
             ({INLAND_SUMMER} in summer), and the pass also covers New Chitose, Sapporo, Otaru and Biei, so laid over Days 3 to
             6 it clears its cost with the Otaru return on top. (It does not cover Tomamu.) The{" "}
-            <strong>Sapporo–Noboribetsu Area Pass</strong> at {AREA_NOBORIBETSU} is the equivalent for a
+            <Link href="/guides/transport/sapporo-noboribetsu-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR Sapporo-Noboribetsu Area Pass</Link> at {AREA_NOBORIBETSU} is the equivalent for a
             route that goes south rather than inland, covering New Chitose, Sapporo, Otaru and Noboribetsu
             but not Toya. And the national <strong>JR Pass</strong> — ¥53,000 for seven days, ¥84,000 for
             fourteen and ¥105,000 for twenty-one after the 1 October 2026 revision — has no place on an

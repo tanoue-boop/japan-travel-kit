@@ -103,7 +103,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/sapporo-noboribetsu-area-pass",
     badge: "Pass",
-    title: "Sapporo-Noboribetsu Area Pass 2026: Price & Is It Worth It?",
+    title: "JR Sapporo-Noboribetsu Area Pass 2026: Price & Worth It",
     desc: "¥10,000 for 4 days bought ahead (¥11,000 at a station) between New Chitose Airport, Sapporo, Otaru and Noboribetsu. JR Hokkaido's Noboribetsu plus Otaru example costs ¥13,380.",
     group: "passes",
     city: "other",
@@ -327,8 +327,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/tokyo-to-nagoya-shinkansen",
     badge: "Guide",
-    title: "Tokyo to Nagoya Shinkansen: Times, Fares, JR Pass",
-    desc: "1h26m direct and 451 trains a day, at ¥11,100 reserved on JR's own smartEX price. The one Tokaido leg a rail pass barely slows down — plus what Nagoya actually reaches: Ghibli Park, LEGOLAND, Shirakawa-go and Ise.",
+    title: "Tokyo to Nagoya Shinkansen: 93 Min, ¥11,100 (2026)",
+    desc: "93 minutes on the fastest Nozomi, at ¥11,100 reserved on JR's own smartEX price. The one Tokaido leg a rail pass barely slows down — plus what Nagoya actually reaches: Ghibli Park, LEGOLAND, Shirakawa-go and Ise.",
     group: "passes",
     city: "other",
   },
@@ -441,7 +441,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/japan-luggage-delivery",
     badge: "Guide",
-    title: "Japan Luggage Delivery 2026: Takkyubin Prices & Deadlines",
+    title: "Japan Luggage Delivery 2026: TA-Q-BIN from ¥1,600, Same-Day",
     desc: "Send luggage to the airport two days before you fly: Yamato's TA-Q-BIN from Tokyo to Narita or Haneda is ¥2,510 (size 120) to ¥4,380 (size 200), Tokyo to Kyoto ¥2,630 for size 160, plus same-day services and every airport pick-up counter.",
     // Airports group: most sends end at Narita, Haneda or Kansai Airport.
     group: "airports",
@@ -482,7 +482,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/osaka-metro-pass",
     badge: "Comparison",
-    title: "Osaka Metro Pass 2026: Enjoy Eco Card ¥820/¥620, Is It Worth It?",
+    title: "Osaka Metro Pass 2026: ¥820 Enjoy Eco Card vs Amazing Pass",
     desc: "The 1-day Osaka Metro Pass is ¥820, or ¥620 at weekends and ¥310 for children. The two-day option is now a ¥1,200 30-hour pass. With pick-up points and the buses it skips.",
     group: "fares",
     city: "osaka",

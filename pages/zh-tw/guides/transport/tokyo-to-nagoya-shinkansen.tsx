@@ -56,7 +56,10 @@ const DESC =
 const OWN_ISO = "2026-10-28";
 const OWN = dateLabel(OWN_ISO, LOCALE);
 const PARKS = dateLabel("2026-10-26", LOCALE);
-const LAST_CHECKED = "2026-11-28";
+// 2026-12-06 (task jtk-20261206-C01): merged time-and-price first H2, smartEX non-reserved ¥10,560, as English.
+const LAST_CHECKED = "2026-12-06";
+const SMART_EX_NON_RESERVED = "¥10,560";
+const SMART_EX_NON_RESERVED_PDF_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 
 const tokyoNagoya = fares.segments.find((s) => s.id === "tokyo-nagoya")!;
@@ -107,6 +110,12 @@ const answerRows = [
     time: `${KODAMA_RANGE}，直達`,
     fare: SMART_EX_HIKARI,
     note: "每天從東京出發 29 班，每站皆停",
+  },
+  {
+    train: "任一列車，自由席",
+    time: "與所搭列車相同",
+    fare: SMART_EX_NON_RESERVED,
+    note: "smartEX 自由席票價。2026 年 12 月 25 日至 2027 年 1 月 5 日希望號沒有自由席",
   },
 ];
 
@@ -280,12 +289,12 @@ const fromNagoyaRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "東京到名古屋新幹線要多久？",
-    a: `搭希望號最快 ${NOZOMI_FASTEST_MIN}（${NOZOMI_FASTEST}），直達不用轉車。依 ${CHECKED} 查核的 JR東海列車資訊，每天從東京出發前往名古屋的 ${NOZOMI_PER_DAY} 班希望號車程為 ${NOZOMI_RANGE}。JAPAN RAIL PASS 可搭的光號需 ${HIKARI_RANGE}，同樣不用轉車；每站皆停的回聲號需 ${KODAMA_RANGE}。`,
+    q: "東京到名古屋新幹線要多久、票價多少？",
+    a: `搭希望號最快 ${NOZOMI_FASTEST_MIN}，指定席單程 ${SMART_EX_NOZOMI}。依 JR東海列車資訊，直達的希望號車程為 ${NOZOMI_RANGE}；JR smartEX 成人普通車指定席單程 ${SMART_EX_NOZOMI}（光號・回聲號 ${SMART_EX_HIKARI}，自由席 ${SMART_EX_NON_RESERVED}）。${CHECKED}查核。`,
   },
   {
-    q: "東京到名古屋新幹線票價多少？",
-    a: `依 JR 的 smartEX 票價表，希望號普通車指定席單程 ${SMART_EX_NOZOMI}（成人 1 人，${CHECKED} 查核）。光號或回聲號的同等座位為 ${SMART_EX_HIKARI}，便宜 ¥210。希望號單程兩張合計 ¥22,200，7 日普通車 JAPAN RAIL PASS 線上購買為 ${JR_PASS_7}。`,
+    q: "東京到名古屋新幹線自由席多少錢？",
+    a: `依 smartEX 自由席票價表，成人單程 ${SMART_EX_NON_RESERVED}，比希望號指定席便宜 ¥540。在 JR東海公布的希望號全車指定席期間（下一次為 2026 年 12 月 25 日至 2027 年 1 月 5 日），自由席車票只能搭光號與回聲號。`,
   },
   {
     q: "希望號、光號、回聲號要搭哪一種？",
@@ -492,15 +501,12 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>答案</span>
-          <h2 className={styles.sectionTitle}>東京到名古屋新幹線要多久？</h2>
+          <h2 className={styles.sectionTitle}>東京到名古屋新幹線要多久、票價多少？</h2>
           <p className={styles.bodyText}>
-            最快 {NOZOMI_FASTEST_MIN}（{NOZOMI_FASTEST}），幾乎所有希望號都是 {NOZOMI_RANGE}，不用轉車。JR東海的時刻表顯示，{CHECKED}從東京出發、停靠名古屋的希望號共{" "}
-            {NOZOMI_PER_DAY} 班，首班車 06:00。光號需 {HIKARI_RANGE}，每站皆停的回聲號需 {KODAMA_RANGE}。
+            <strong>直達的希望號最快 {NOZOMI_FASTEST_MIN}，指定席單程 {SMART_EX_NOZOMI}</strong>（幾乎所有希望號都是 {NOZOMI_RANGE}，smartEX 成人一般期票價）。
           </p>
-          <h2 className={styles.sectionTitle}>東京到名古屋新幹線票價多少？</h2>
           <p className={styles.bodyText}>
-            希望號普通車指定席單程 {SMART_EX_NOZOMI}，光號或回聲號的同等座位 {SMART_EX_HIKARI}，皆為 JR smartEX 的成人 1
-            人票價。希望號來回為 ¥22,200，不到 7 日 JAPAN RAIL PASS（{JR_PASS_7}）的一半。
+            JR東海的時刻表顯示，平日從東京出發、停靠名古屋的希望號共 {NOZOMI_PER_DAY} 班，首班車 06:00。光號需 {HIKARI_RANGE}、{SMART_EX_HIKARI}，每站皆停的回聲號需 {KODAMA_RANGE}，自由席不分車種為 {SMART_EX_NON_RESERVED}。希望號來回為 ¥22,200，不到 7 日 JAPAN RAIL PASS（{JR_PASS_7}）的一半。smartEX 旺季加 ¥200（最旺季加 ¥400），淡季減 ¥200。
           </p>
           <Table
             head={["列車", "東京 → 名古屋車程", "指定席（smartEX）", "備註"]}
@@ -511,6 +517,7 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
             sources={[
               { label: "JR東海列車資訊（東京，往西方向）", href: JRC_TRAININFO_URL },
               { label: "smartEX 指定席票價表（smart-ex.jp）", href: SMART_EX_PDF_URL },
+              { label: "smartEX 自由席票價表", href: SMART_EX_NON_RESERVED_PDF_URL },
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>

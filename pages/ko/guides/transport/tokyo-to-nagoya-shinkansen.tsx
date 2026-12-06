@@ -59,7 +59,11 @@ const DESC =
 const OWN_ISO = "2026-10-28";
 const OWN = dateLabel(OWN_ISO, LOCALE);
 const PARKS = dateLabel("2026-10-26", LOCALE);
-const LAST_CHECKED = "2026-11-28";
+// 2026-12-06 (task jtk-20261206-C01): first H2 is now the merged time-and-price question with the
+// answer in one sentence; smartEX non-reserved ¥10,560 added (service_fares_non_reserved.pdf), same as English.
+const LAST_CHECKED = "2026-12-06";
+const SMART_EX_NON_RESERVED = "¥10,560";
+const SMART_EX_NON_RESERVED_PDF_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 
 const tokyoNagoya = fares.segments.find((s) => s.id === "tokyo-nagoya")!;
@@ -110,6 +114,12 @@ const answerRows = [
     time: `${KODAMA_RANGE}, 환승 없음`,
     fare: SMART_EX_HIKARI,
     note: "도쿄에서 하루 29편, 모든 역에 정차합니다",
+  },
+  {
+    train: "모든 열차, 자유석",
+    time: "탑승한 열차와 같음",
+    fare: SMART_EX_NON_RESERVED,
+    note: "smartEX 자유석 요금. 2026년 12월 25일~2027년 1월 5일에는 노조미에 자유석이 없습니다",
   },
 ];
 
@@ -283,12 +293,12 @@ const fromNagoyaRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "도쿄에서 나고야까지 신칸센은 몇 분 걸리나요?",
-    a: `노조미로 최단 ${NOZOMI_FASTEST_MIN}(${NOZOMI_FASTEST})이며 환승은 없습니다. ${CHECKED}에 확인한 JR 도카이 열차 운행 정보에서 도쿄를 출발해 나고야에 정차하는 노조미 ${NOZOMI_PER_DAY}편은 ${NOZOMI_RANGE}이었습니다. JAPAN RAIL PASS로 탈 수 있는 히카리는 ${HIKARI_RANGE}으로 역시 환승이 없고, 모든 역에 정차하는 고다마는 ${KODAMA_RANGE}입니다.`,
+    q: "도쿄에서 나고야까지 신칸센은 몇 분 걸리고 가격은 얼마인가요?",
+    a: `노조미로 최단 ${NOZOMI_FASTEST_MIN}, 지정석 편도 ${SMART_EX_NOZOMI}입니다. JR 도카이 열차 운행 정보에서 환승 없는 노조미는 ${NOZOMI_RANGE}이고, JR smartEX 성인 일반실 지정석 요금은 편도 ${SMART_EX_NOZOMI}(히카리·고다마 ${SMART_EX_HIKARI}, 자유석 ${SMART_EX_NON_RESERVED})입니다. ${CHECKED} 확인.`,
   },
   {
-    q: "도쿄에서 나고야 신칸센 가격은?",
-    a: `노조미 일반실 지정석 편도 요금은 JR smartEX 기준 ${SMART_EX_NOZOMI}입니다(성인 1명, ${CHECKED} 확인). 히카리나 고다마의 같은 좌석은 ${SMART_EX_HIKARI}으로 ¥210 저렴합니다. 노조미 편도 2장은 ¥22,200이고, 7일 일반실 JAPAN RAIL PASS는 온라인 ${JR_PASS_7}입니다.`,
+    q: "도쿄에서 나고야 신칸센 자유석 가격은?",
+    a: `smartEX 자유석 요금표 기준 성인 편도 ${SMART_EX_NON_RESERVED}으로, 노조미 지정석보다 ¥540 저렴합니다. JR 도카이가 노조미 전석 지정석으로 운행하는 기간(다음은 2026년 12월 25일~2027년 1월 5일)에는 자유석 승차권으로 히카리·고다마만 탈 수 있습니다.`,
   },
   {
     q: "노조미, 히카리, 고다마 중 어떤 열차를 타야 하나요?",
@@ -481,7 +491,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               <strong>도쿄 나고야 신칸센 가격</strong>은 노조미 일반실 지정석 편도 JR smartEX 기준 <strong>{SMART_EX_NOZOMI}</strong>이고,
               소요 시간은 환승 없는 노조미로 최단 <strong>{NOZOMI_FASTEST}({NOZOMI_FASTEST_MIN})</strong>입니다. JAPAN RAIL PASS로는 노조미를
               탈 수 없지만, 패스로 이용할 수 있는 히카리는 환승 없이 <strong>{HIKARI_RANGE}</strong>이 걸리며, 패스 없이 승차권을 구매하면{" "}
-              {SMART_EX_HIKARI}입니다. Last checked: 2026-12-03(smartEX 지정석 요금표, JR 도카이 열차 운행 정보).
+              {SMART_EX_HIKARI}입니다. Last checked: 2026-12-06(smartEX 지정석 요금표, JR 도카이 열차 운행 정보).
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -496,16 +506,15 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>핵심 정보</span>
-          <h2 className={styles.sectionTitle}>도쿄에서 나고야까지 신칸센은 몇 분 걸리나요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 나고야까지 신칸센은 몇 분 걸리고 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            최단 {NOZOMI_FASTEST_MIN}({NOZOMI_FASTEST}), 거의 모든 노조미의 소요 시간은 {NOZOMI_RANGE}이며 환승은 없습니다. JR 도카이 시각표에서 {CHECKED}에 도쿄를
-            출발해 나고야에 정차하는 노조미는 {NOZOMI_PER_DAY}편이었고 첫차는 06:00였습니다. 히카리는 {HIKARI_RANGE}, 모든 역에 정차하는
-            고다마는 {KODAMA_RANGE}입니다.
+            <strong>환승 없는 노조미로 최단 {NOZOMI_FASTEST_MIN}, 지정석 편도 {SMART_EX_NOZOMI}</strong>입니다(거의 모든 노조미가 {NOZOMI_RANGE}, smartEX 성인 정규 시즌 요금).
           </p>
-          <h2 className={styles.sectionTitle}>도쿄에서 나고야 신칸센 가격은?</h2>
           <p className={styles.bodyText}>
-            노조미 일반실 지정석은 편도 {SMART_EX_NOZOMI}, 히카리나 고다마의 같은 좌석은 {SMART_EX_HIKARI}이며, JR smartEX
-            기준 성인 1인 요금입니다. 노조미 왕복은 ¥22,200으로 7일권 JAPAN RAIL PASS({JR_PASS_7})의 절반이 안 됩니다.
+            JR 도카이 시각표에서 평일 도쿄를 출발해 나고야에 정차하는 노조미는 {NOZOMI_PER_DAY}편이고 첫차는 06:00입니다. 히카리는{" "}
+            {HIKARI_RANGE}에 {SMART_EX_HIKARI}, 모든 역에 정차하는 고다마는 {KODAMA_RANGE}이며, 자유석은 어느 열차든{" "}
+            {SMART_EX_NON_RESERVED}입니다. 노조미 왕복은 ¥22,200으로 7일권 JAPAN RAIL PASS({JR_PASS_7})의 절반이 안 됩니다. smartEX는
+            성수기에 ¥200(최성수기 ¥400)을 더하고 비수기에 ¥200을 뺍니다.
           </p>
           <Table
             head={["열차", "도쿄 → 나고야 소요 시간", "지정석(smartEX)", "참고"]}
@@ -516,6 +525,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             sources={[
               { label: "JR 도카이 열차 운행 정보(도쿄, 서쪽 방면)", href: JRC_TRAININFO_URL },
               { label: "smartEX 지정석 요금표(smart-ex.jp)", href: SMART_EX_PDF_URL },
+              { label: "smartEX 자유석 요금표", href: SMART_EX_NON_RESERVED_PDF_URL },
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>

@@ -124,7 +124,9 @@ export default function ScmaglevRailwayParkTicketsPage({ updated }: { updated: P
           <Link href="/guides/attractions/port-of-nagoya-aquarium-tickets" style={linkStyle}>Port of Nagoya Public Aquarium</Link>{" "}
           is the other big family stop by the port, and the{" "}
           <Link href="/guides/attractions/nagoya-castle-tickets" style={linkStyle}>Nagoya Castle tickets</Link> guide
-          covers the city centre.
+          covers the city centre. Coming from Tokyo, the{" "}
+          <Link href="/guides/transport/tokyo-to-nagoya-shinkansen" style={linkStyle}>Tokyo to Nagoya Shinkansen</Link>{" "}
+          is 93 minutes at the fastest on a Nozomi.
           {" "}In the Tokyo area, the <Link href="/guides/attractions/railway-museum-saitama-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Railway Museum in Saitama</Link> is ¥1,500 in advance or ¥1,600 on the day for adults.
         </p>
       }

@@ -64,7 +64,9 @@ export default function SunqPassPage({ updated }: { updated: PageUpdated }) {
         <>
           <strong>In short:</strong> Northern Kyushu covers Fukuoka, Nagasaki, Saga, Oita and Kumamoto — enough for
           Fukuoka, Yufuin, Beppu and Nagasaki. Take All Kyushu only if you are also heading to Kagoshima or
-          Miyazaki. The pass covers buses, not JR trains.
+          Miyazaki. The pass covers buses, not JR trains. In Nagasaki, the{" "}
+          <Link href="/guides/attractions/gunkanjima-tour" style={{ color: "var(--red)", fontWeight: 600 }}>Gunkanjima tour</Link>{" "}
+          (Battleship Island) is a separate booking.
         </>
       }
       sections={[

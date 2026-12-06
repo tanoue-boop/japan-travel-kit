@@ -51,13 +51,16 @@ const ROUTE = "/ko/guides/attractions/dotonbori-river-cruise";
 // the title, the GSC query 도톤보리 리버크루즈 follows it verbatim; fares re-read the same day.
 // 28 Nov 2026 (CTR pass): 2026 added to the title, the child fare to the description; fares,
 // 約20分／便, 11:00–21:00 every :00/:30 and DOTON号 capacity 70 re-read on the operator's own page.
-const TITLE = "도톤보리 리버크루즈 2026｜톤보리 ¥2,000・20분";
+// 6 Dec 2026 (task-jtk-20261206-C01, third CTR pass): same move as the English page — the
+// landing query 도톤보리 리버크루즈 가격 leads the title and H1, the price question is the first H2
+// with the one-sentence answer under it; fares and 約20分 re-read on ipponmatsu.co.jp by node fetch.
+const TITLE = "도톤보리 리버크루즈 가격 2026｜¥2,000・20분";
 const DESC =
-  "도톤보리 리버크루즈(톤보리) 가격 성인 ¥2,000·어린이 ¥500, 약 20분, 11:00~21:00 30분 간격. 오사카 주유패스 무료.";
+  "도톤보리 리버크루즈 가격은? 톤보리 크루즈 성인 ¥2,000·어린이 ¥500, 약 20분, 11:00~21:00 30분 간격. 주유패스 무료.";
 
 // 27 Nov 2026 (task-jtk-20261127-04): fares, times, 20 minutes and the pier re-read on
 // osaka-info.jp and osaka-amazing-pass.com — unchanged, same values as the English page.
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-06";
 const CHECKED = dateLabel(CHECKED_ISO, "ko");
 const ROOF_CHECKED = dateLabel("2026-11-01", "ko");
 const OSAKA_INFO_URL = "https://osaka-info.jp/en/spot/tombori-river-cruise/";
@@ -203,7 +206,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "도톤보리 리버크루즈 가격(요금)은 얼마인가요?",
-    a: `성인 ¥2,000입니다. 다자에몬바시 선착장에서 출항하는 운항사의 배인 톤보리 리버크루즈는 성인 ¥2,000, 중학생 이상 학생 ¥1,000, 초등학생 어린이 ¥500이고, 유료 성인 1명당 미취학 아동 1명이 무료입니다. 오사카시 공식 관광 기관과 오사카 주유패스 운영사의 시설 목록이 같은 세 금액을 싣고 있습니다. 오사카 주유패스와 오사카 e-패스로는 무료이며, 두 경우 모두 접수 데스크에서 패스를 시간이 지정된 티켓으로 교환한 뒤입니다. 도톤보리의 다른 배들은 요금이 따로입니다. 닛폰바시 선착장의 원더 크루즈는 20분 도톤보리 코스가 ¥1,000이고, 클룩에서 파는 배들은 각 상품 페이지에 요금을 싣고 있습니다. 모두 확인일 ${CHECKED}.`,
+    a: `성인 ¥2,000이고 승선 시간은 약 20분입니다. 다자에몬바시 선착장에서 출항하는 운항사의 배인 톤보리 리버크루즈는 성인 ¥2,000, 중학생 이상 학생 ¥1,000, 초등학생 어린이 ¥500이고, 유료 성인 1명당 미취학 아동 1명이 무료입니다. 오사카시 공식 관광 기관과 오사카 주유패스 운영사의 시설 목록이 같은 세 금액을 싣고 있습니다. 오사카 주유패스와 오사카 e-패스로는 무료이며, 두 경우 모두 접수 데스크에서 패스를 시간이 지정된 티켓으로 교환한 뒤입니다. 도톤보리의 다른 배들은 요금이 따로입니다. 닛폰바시 선착장의 원더 크루즈는 20분 도톤보리 코스가 ¥1,000이고, 클룩에서 파는 배들은 각 상품 페이지에 요금을 싣고 있습니다. 모두 확인일 ${CHECKED}.`,
   },
   {
     q: "도톤보리 리버크루즈 운항 시간은 몇 시부터 몇 시까지인가요?",
@@ -267,7 +270,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>
-            톤보리 리버크루즈(도톤보리 리버크루즈) 2026: <br />요금 ¥2,000, 소요 시간 약 20분, 다자에몬바시 선착장
+            도톤보리 리버크루즈 가격 2026: <br />톤보리 리버크루즈 ¥2,000, 소요 시간 약 20분
           </h1>
           <p className={styles.heroSubtitle}>
             성인 ¥2,000, 약 20분, 11:00부터 21:00까지 다자에몬바시 선착장에서 30분마다 출항합니다. 오사카 주유패스로 무료로 탈 수
@@ -288,9 +291,10 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>톤보리 리버크루즈</strong>(도톤보리 리버크루즈)는 성인 <strong>¥2,000</strong>, 학생{" "}
-            <strong>¥1,000</strong>, 어린이 <strong>¥500</strong>이고 <strong>약 20분</strong> 운항합니다.{" "}
-            <strong>다자에몬바시 선착장</strong>에서 <strong>11:00~21:00, 30분마다</strong> 출항하며,
+            도톤보리 리버크루즈(공식 명칭 <strong>톤보리 리버크루즈</strong>) 가격은{" "}
+            <strong>성인 ¥2,000</strong>이고 <strong>약 20분</strong> 운항합니다. 학생은{" "}
+            <strong>¥1,000</strong>, 초등학생 어린이는 <strong>¥500</strong>이며,{" "}
+            <strong>다자에몬바시 선착장</strong>에서 <strong>11:00~21:00, 30분마다</strong> 출항합니다.
             오사카 주유패스를 시간 지정 티켓으로 교환하면 <strong>무료</strong>입니다. 운항사 잇폰마쓰 해운 공식
             사이트 기준, 마지막 확인 {CHECKED_ISO}.
           </p>
@@ -358,40 +362,14 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
 
         <EsimCtaTop />
 
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>개요</span>
-          <h2 className={styles.sectionTitle}>도톤보리 리버크루즈란?</h2>
-          <p className={styles.bodyText}>
-            <strong>잇폰마쓰 해운</strong>이 <strong>다자에몬바시 선착장</strong>에서{" "}
-            <strong>11:00부터 21:00까지</strong> 30분마다 운항하는 <strong>톤보리 리버크루즈</strong>는
-            지붕이 없는 낮은 유람선을 타고 <strong>약 20분</strong> 동안 도톤보리강을 둘러보는 코스로, 요금은{" "}
-            <strong>¥2,000</strong>이며 <strong>오사카 주유패스로 무료</strong>로 탈 수 있습니다. &lsquo;도톤보리 리버크루즈&rsquo;는 여행자가
-            검색할 때 쓰는 이름이고, 티켓과 선착장 안내판과 패스 운영사의 무료 시설 목록에 적힌 이름은{" "}
-            <strong>톤보리 리버크루즈</strong>입니다. 현장에서 찾아야 할 이름은 후자입니다.
-          </p>
-          <p className={styles.bodyText}>
-            배가 지나는 구간은 글리코 간판과 에비스바시의 인파, 거대한 움직이는 게 간판이 모두 물길을 향해 있는 몇백
-            미터의 수로입니다. 배에는 가이드가 함께 타서 오사카 특유의 활기찬 말투로 주변을 안내합니다.
-          </p>
-          <p className={styles.bodyText}>
-            이 크루즈에 20분을 쓸 만한 이유는 물 위에서 바라보는 풍경에 있습니다. 거리에서 보는 도톤보리는 사람들로 북적이고,
-            에비스바시에서는 사람들에 둘러싸여 뒤로 물러설 공간도 없이 간판 사진을 찍게 됩니다. 배에서는 인파보다 낮은 위치에서
-            건물 정면을 가림 없이 볼 수 있고, 다리가 머리 위로 바짝 지나가는 것을 보면 이 배에 지붕이 없는 이유를 알 수 있습니다.
-          </p>
-          <p className={styles.bodyText}>
-            서둘러 예약해야 하는 시간 지정 티켓도, 판매 시작일도, 평일 오후 회차가 매진될 걱정도 없습니다. 대신 있는
-            것은 <strong>패스 소지자의 교환 규칙</strong>과, 낮보다 먼저 매진되는 저녁 시간대입니다. 대부분의 계획은
-            이 두 가지를 기준으로 정하면 됩니다. 이 페이지에서는 이어서 요금, 운항 시간, 선착장, 그리고 같은 구간을
-            오가는 다른 배 네 종류를 소개합니다.
-          </p>
-        </section>
-
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>도톤보리 리버크루즈 가격은 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>성인 ¥2,000, 학생 ¥1,000, 어린이 ¥500.</strong> 연령대별로 요금이 하나씩 정해져 있으며 출항
-            시간에 따른 차이는 없습니다. 야간 출항에도 할증이 없다는 점은 드문 일이며, 이 크루즈의 가성비가 좋은 이유이기도 합니다.
+            <strong>도톤보리 리버크루즈(톤보리 리버크루즈) 가격은 성인 ¥2,000이고 약 20분 운항합니다.</strong>{" "}
+            학생 ¥1,000, 초등학생 어린이 ¥500이며, 11:00~21:00 모든 출항편이 같은 요금입니다. 다른 곳에서
+            ¥900／¥400이라는 금액을 보더라도 운항사 공식 페이지의 현재 요금은 ¥2,000／¥1,000／¥500(세금 포함)입니다
+            (확인일 {CHECKED_ISO}). 연령대별로 요금이 하나씩 정해져 있으며 출항 시간에 따른 차이는 없습니다. 야간 출항에도 할증이 없다는 점은 드문 일이며, 이 크루즈의 가성비가 좋은 이유이기도 합니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -430,6 +408,34 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
               일본 명소 티켓 가격 표(영어)
             </Link>
             에 있습니다.
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>개요</span>
+          <h2 className={styles.sectionTitle}>도톤보리 리버크루즈란?</h2>
+          <p className={styles.bodyText}>
+            <strong>잇폰마쓰 해운</strong>이 <strong>다자에몬바시 선착장</strong>에서{" "}
+            <strong>11:00부터 21:00까지</strong> 30분마다 운항하는 <strong>톤보리 리버크루즈</strong>는
+            지붕이 없는 낮은 유람선을 타고 <strong>약 20분</strong> 동안 도톤보리강을 둘러보는 코스로, 요금은{" "}
+            <strong>¥2,000</strong>이며 <strong>오사카 주유패스로 무료</strong>로 탈 수 있습니다. &lsquo;도톤보리 리버크루즈&rsquo;는 여행자가
+            검색할 때 쓰는 이름이고, 티켓과 선착장 안내판과 패스 운영사의 무료 시설 목록에 적힌 이름은{" "}
+            <strong>톤보리 리버크루즈</strong>입니다. 현장에서 찾아야 할 이름은 후자입니다.
+          </p>
+          <p className={styles.bodyText}>
+            배가 지나는 구간은 글리코 간판과 에비스바시의 인파, 거대한 움직이는 게 간판이 모두 물길을 향해 있는 몇백
+            미터의 수로입니다. 배에는 가이드가 함께 타서 오사카 특유의 활기찬 말투로 주변을 안내합니다.
+          </p>
+          <p className={styles.bodyText}>
+            이 크루즈에 20분을 쓸 만한 이유는 물 위에서 바라보는 풍경에 있습니다. 거리에서 보는 도톤보리는 사람들로 북적이고,
+            에비스바시에서는 사람들에 둘러싸여 뒤로 물러설 공간도 없이 간판 사진을 찍게 됩니다. 배에서는 인파보다 낮은 위치에서
+            건물 정면을 가림 없이 볼 수 있고, 다리가 머리 위로 바짝 지나가는 것을 보면 이 배에 지붕이 없는 이유를 알 수 있습니다.
+          </p>
+          <p className={styles.bodyText}>
+            서둘러 예약해야 하는 시간 지정 티켓도, 판매 시작일도, 평일 오후 회차가 매진될 걱정도 없습니다. 대신 있는
+            것은 <strong>패스 소지자의 교환 규칙</strong>과, 낮보다 먼저 매진되는 저녁 시간대입니다. 대부분의 계획은
+            이 두 가지를 기준으로 정하면 됩니다. 이 페이지에서는 이어서 운항 시간, 선착장, 그리고 같은 구간을
+            오가는 30분 코스를 포함한 다른 배들을 소개합니다.
           </p>
         </section>
 

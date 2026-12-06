@@ -642,7 +642,11 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
             <Link href="/guides/transport/osaka-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
               getting around Osaka guide
             </Link>{" "}
-            covers the line and the IC-card fares, and our{" "}
+            covers the line and the IC-card fares, the{" "}
+            <Link href="/guides/transport/osaka-metro-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Osaka Metro pass
+            </Link>{" "}
+            guide shows when the ¥820 one-day subway pass beats single fares, and our{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={{ color: "var(--red)", fontWeight: 600 }}>
               where to stay in Osaka guide
             </Link>{" "}

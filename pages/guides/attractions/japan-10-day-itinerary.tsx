@@ -738,8 +738,9 @@ const days: Day[] = [
     ],
     book: (
       <>
-        The torokko, if your date is in autumn colour or blossom season, and the Dotonbori cruise if
-        you want it. Kinkaku-ji was ¥500 for an adult and ¥300 for elementary and junior-high
+        The torokko, if your date is in autumn colour or blossom season, and the{" "}
+        <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori boat ride</Link> (¥2,000, about
+        20 minutes) if you want it. Kinkaku-ji was ¥500 for an adult and ¥300 for elementary and junior-high
         children on the figures read on {KINKAKUJI_CHECKED}, and it is 9:00 to 17:00 — so a late
         Arashiyama morning quietly rules it out, which is fine. The Sagano Romantic Train is the one
         booking on this day that can be impossible rather than inconvenient: its reserved seats go a
@@ -2765,7 +2766,9 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/esim/japan-esim-data-plans">Japan eSIM data plans guide</Link> works
             out how much data ten days of maps, tickets and messaging actually needs, and our{" "}
             <Link href="/guides/esim/best-esim-japan">best eSIM for Japan guide</Link> compares the
-            providers in full. Travelling as a family or group with tablets and laptops? One router
+            providers in full; stretching the trip to a fortnight, the{" "}
+            <Link href="/guides/esim/japan-esim-2-weeks">Japan eSIM for 2 weeks</Link> guide lists the
+            plans that stay valid all 14 days. Travelling as a family or group with tablets and laptops? One router
             can be cheaper than an eSIM each — see{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan">best pocket WiFi in Japan</Link>.
           </p>

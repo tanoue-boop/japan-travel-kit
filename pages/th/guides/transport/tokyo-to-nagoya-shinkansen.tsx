@@ -56,7 +56,10 @@ const DESC =
 const OWN_ISO = "2026-10-28";
 const OWN = dateLabel(OWN_ISO, LOCALE);
 const PARKS = dateLabel("2026-10-26", LOCALE);
-const LAST_CHECKED = "2026-11-28";
+// 2026-12-06 (task jtk-20261206-C01): merged time-and-price first H2, smartEX non-reserved ¥10,560, as English.
+const LAST_CHECKED = "2026-12-06";
+const SMART_EX_NON_RESERVED = "¥10,560";
+const SMART_EX_NON_RESERVED_PDF_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 
 const tokyoNagoya = fares.segments.find((s) => s.id === "tokyo-nagoya")!;
@@ -107,6 +110,12 @@ const answerRows = [
     time: `${KODAMA_RANGE} ไม่ต้องเปลี่ยนขบวน`,
     fare: SMART_EX_HIKARI,
     note: "วันละ 29 ขบวนจากโตเกียว จอดทุกสถานี",
+  },
+  {
+    train: "ทุกขบวน ตู้ไม่ระบุที่นั่ง",
+    time: "เท่ากับขบวนที่ขึ้น",
+    fare: SMART_EX_NON_RESERVED,
+    note: "ค่าโดยสารไม่ระบุที่นั่งของ smartEX ช่วง 25 ธ.ค. 2026 – 5 ม.ค. 2027 โนโซมิไม่มีตู้ไม่ระบุที่นั่ง",
   },
 ];
 
@@ -280,12 +289,12 @@ const fromNagoyaRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "ชินคันเซ็นจากโตเกียวไปนาโกย่าใช้เวลากี่นาที",
-    a: `เร็วสุด ${NOZOMI_FASTEST_MIN} (${NOZOMI_FASTEST}) ด้วยโนโซมิ ไม่ต้องเปลี่ยนขบวน และ ${NOZOMI_RANGE} สำหรับโนโซมิ ${NOZOMI_PER_DAY} ขบวนที่ออกจากโตเกียวไปนาโกย่าในแต่ละวัน ตามข้อมูลการเดินรถของ JR Central ที่ตรวจสอบเมื่อ ${CHECKED} ฮิคาริซึ่งใช้ JAPAN RAIL PASS ได้ใช้เวลา ${HIKARI_RANGE} และไม่ต้องเปลี่ยนขบวนเช่นกัน ส่วนโคดามะที่จอดทุกสถานีใช้เวลา ${KODAMA_RANGE}`,
+    q: "ชินคันเซ็นจากโตเกียวไปนาโกย่าใช้เวลากี่นาทีและราคาเท่าไร",
+    a: `เร็วสุด ${NOZOMI_FASTEST_MIN} และที่นั่งแบบระบุที่นั่ง ${SMART_EX_NOZOMI} เที่ยวเดียวด้วยโนโซมิ ตามข้อมูลการเดินรถของ JR Central โนโซมิสายตรงใช้เวลา ${NOZOMI_RANGE} และค่าโดยสาร smartEX ของ JR สำหรับผู้ใหญ่ในตู้ชั้นปกติแบบระบุที่นั่งคือ ${SMART_EX_NOZOMI} (ฮิคาริ・โคดามะ ${SMART_EX_HIKARI} ไม่ระบุที่นั่ง ${SMART_EX_NON_RESERVED}) ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "ชินคันเซ็นโตเกียวไปนาโกย่าราคาเท่าไร",
-    a: `${SMART_EX_NOZOMI} เที่ยวเดียว สำหรับที่นั่งแบบระบุที่นั่งในตู้โดยสารชั้นปกติบนโนโซมิ ตามตารางค่าโดยสาร smartEX ของ JR (ผู้ใหญ่ 1 คน ตรวจสอบเมื่อ ${CHECKED}) ที่นั่งประเภทเดียวกันบนฮิคาริหรือโคดามะมีราคา ${SMART_EX_HIKARI} ถูกกว่า ¥210 โนโซมิเที่ยวเดียว 2 ใบรวม ¥22,200 เทียบกับ JAPAN RAIL PASS สำหรับตู้โดยสารชั้นปกติ 7 วันที่ซื้อออนไลน์ ${JR_PASS_7}`,
+    q: "ตั๋วชินคันเซ็นโตเกียวไปนาโกย่าแบบไม่ระบุที่นั่งราคาเท่าไร",
+    a: `${SMART_EX_NON_RESERVED} เที่ยวเดียวสำหรับผู้ใหญ่ ตามตารางค่าโดยสารไม่ระบุที่นั่งของ smartEX ถูกกว่าที่นั่งแบบระบุที่นั่งบนโนโซมิ ¥540 ในช่วงที่ JR Central ให้โนโซมิเป็นที่นั่งแบบระบุที่นั่งทั้งขบวน (ครั้งถัดไปคือ 25 ธันวาคม 2026 ถึง 5 มกราคม 2027) ตั๋วไม่ระบุที่นั่งใช้ได้เฉพาะฮิคาริและโคดามะ`,
   },
   {
     q: "ควรนั่งโนโซมิ ฮิคาริ หรือโคดามะ",
@@ -491,16 +500,12 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>คำตอบ</span>
-          <h2 className={styles.sectionTitle}>ชินคันเซ็นจากโตเกียวไปนาโกย่าใช้เวลากี่นาที</h2>
+          <h2 className={styles.sectionTitle}>ชินคันเซ็นจากโตเกียวไปนาโกย่าใช้เวลากี่นาทีและราคาเท่าไร</h2>
           <p className={styles.bodyText}>
-            เร็วสุด {NOZOMI_FASTEST_MIN} ({NOZOMI_FASTEST}) และโนโซมิเกือบทุกขบวนใช้เวลา {NOZOMI_RANGE} ไม่ต้องเปลี่ยนขบวน ตารางเวลาของ JR Central แสดงโนโซมิ{" "}
-            {NOZOMI_PER_DAY} ขบวนที่ออกจากโตเกียวและจอดนาโกย่าในวันที่ {CHECKED} ขบวนแรก 06:00 น. ฮิคาริใช้เวลา {HIKARI_RANGE} และโคดามะที่จอดทุกสถานีใช้เวลา{" "}
-            {KODAMA_RANGE}
+            <strong>โนโซมิสายตรงเร็วสุด {NOZOMI_FASTEST_MIN} และที่นั่งแบบระบุที่นั่ง {SMART_EX_NOZOMI} เที่ยวเดียว</strong> (โนโซมิเกือบทุกขบวน {NOZOMI_RANGE} ราคา smartEX ผู้ใหญ่ ช่วงปกติ)
           </p>
-          <h2 className={styles.sectionTitle}>ชินคันเซ็นโตเกียวไปนาโกย่าราคาเท่าไร</h2>
           <p className={styles.bodyText}>
-            {SMART_EX_NOZOMI} เที่ยวเดียวสำหรับที่นั่งแบบระบุที่นั่งในตู้โดยสารชั้นปกติบนโนโซมิ และ {SMART_EX_HIKARI} สำหรับที่นั่งประเภทเดียวกันบนฮิคาริหรือโคดามะ เป็นราคา smartEX
-            ของ JR สำหรับผู้ใหญ่ 1 คน ค่าเดินทางไปกลับด้วยโนโซมิจึงอยู่ที่ ¥22,200 ไม่ถึงครึ่งหนึ่งของ JAPAN RAIL PASS 7 วัน ({JR_PASS_7})
+            ตารางเวลาของ JR Central แสดงโนโซมิวันธรรมดา {NOZOMI_PER_DAY} ขบวนที่ออกจากโตเกียวและจอดนาโกย่า ขบวนแรก 06:00 น. ฮิคาริใช้เวลา {HIKARI_RANGE} ราคา {SMART_EX_HIKARI} โคดามะที่จอดทุกสถานีใช้เวลา {KODAMA_RANGE} และตั๋วไม่ระบุที่นั่งทุกขบวนราคา {SMART_EX_NON_RESERVED} ค่าเดินทางไปกลับด้วยโนโซมิอยู่ที่ ¥22,200 ไม่ถึงครึ่งหนึ่งของ JAPAN RAIL PASS 7 วัน ({JR_PASS_7}) smartEX บวก ¥200 ช่วงพีค (¥400 ช่วงพีคสุด) และลด ¥200 ช่วงนอกฤดู
           </p>
           <Table
             head={["ขบวน", "เวลาโตเกียว → นาโกย่า", "ที่นั่งแบบระบุที่นั่ง (smartEX)", "หมายเหตุ"]}
@@ -511,6 +516,7 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
             sources={[
               { label: "ข้อมูลการเดินรถของ JR Central (โตเกียว มุ่งหน้าตะวันตก)", href: JRC_TRAININFO_URL },
               { label: "ตารางค่าโดยสารที่นั่งแบบระบุที่นั่ง smartEX (smart-ex.jp)", href: SMART_EX_PDF_URL },
+              { label: "ตารางค่าโดยสารไม่ระบุที่นั่ง smartEX", href: SMART_EX_NON_RESERVED_PDF_URL },
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>

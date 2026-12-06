@@ -73,7 +73,7 @@ const CHECKED = checkedLabel(CHECKED_ISO);
  * search index (the FAQ host returned 429 to node fetch). JR Central and the Klook terms were not
  * re-read and keep CHECKED_ISO.
  */
-const YAMATO_CHECKED_ISO = "2026-12-01";
+const YAMATO_CHECKED_ISO = "2026-12-06";
 const YAMATO_CHECKED = checkedLabel(YAMATO_CHECKED_ISO);
 const COUNTERS_CHECKED_ISO = "2026-12-01";
 const YAMATO_HOLIDAY_FAQ_URL = "https://faq.kuronekoyamato.co.jp/app/answers/detail/a_id/1578";
@@ -197,6 +197,15 @@ const priceRows: ReactNode[][] = [
   ["Size 200 (200 cm, 30 kg)", AIR_200, "¥4,390"],
 ];
 
+// (1c) Same-day options. Row 1 is the answer. Added 6 Dec 2026 (task-jtk-20261206-C01).
+const sameDayRows: ReactNode[][] = [
+  ["Short answer", "Same-day costs more: ¥5,780 Haneda → Tokyo hotel", "Airport TA-Q-BIN itself is never same-day: 2 days before"],
+  ["Yamato Same-day Delivery: Haneda Airport → Tokyo 23 wards hotel", "¥5,780", "Hand in at the Haneda counter on arrival; delivered to the hotel the same day"],
+  ["Yamato Same-day Delivery: Kyoto Station counter → Kyoto city hotel", "¥3,470", "Hand in at Kyoto Station; delivered to the hotel the same day"],
+  ["Klook: Tokyo hotel → Narita / Haneda (Airporter)", "Per bag, fixed when you book", "At the hotel by 9:00; ready at the airport after 16:00"],
+  ["Yamato Airport TA-Q-BIN: hotel → airport", `${AIR_160} — not same-day`, "Hand in 2 days before departure (3 in some areas)"],
+];
+
 // (2) Where you collect a bag you sent to the airport.
 const counterRows: ReactNode[][] = [
   ["Short answer", "Departure floor, before security — Yamato, JAL ABC or Sagawa, whichever the slip names", "Kansai Airport Terminal 2 has no counter: collect in Terminal 1"],
@@ -224,7 +233,7 @@ const faqItems = [
   },
   {
     q: "Can I send luggage to the airport on the same day?",
-    a: `Not with Yamato's Airport TA-Q-BIN: the bag has to be handed in two days before your departure date (three in some areas), by the sending deadline of the counter you use, and it reaches the airport the day before you fly (checked ${YAMATO_CHECKED}). For the same day, book a hotel-to-airport service in advance — the Airporter listing on Klook takes the bag at a Tokyo hotel by 9:00 and has it at Narita or Haneda after 16:00, which suits an evening flight.`,
+    a: `Not with Yamato's Airport TA-Q-BIN: the bag has to be handed in two days before your departure date (three in some areas), by the sending deadline of the counter you use, and it reaches the airport the day before you fly (checked ${YAMATO_CHECKED}). For the same day, book a hotel-to-airport service in advance — the Airporter listing on Klook takes the bag at a Tokyo hotel by 9:00 and has it at Narita or Haneda after 16:00, which suits an evening flight. In the other direction, Yamato's Same-day Delivery from Haneda Airport to a hotel in the Tokyo 23 wards is ¥5,780 for a size-160 case.`,
   },
   {
     q: "Can you send luggage from Tokyo to Kyoto?",
@@ -242,9 +251,14 @@ const faqItems = [
 
 // The primary query leads the title, H1 and description word for word.
 // 28 Nov 2026: was "Japan Luggage Delivery 2026: Takkyubin Prices & Deadlines".
-const TITLE = "Japan Luggage Delivery: TA-Q-BIN from ¥1,600 & Cut-off Times";
+// 6 Dec 2026 (task-jtk-20261206-C01, 0.4% CTR at 9.4): the year back in, and "Same-Day" for the
+// searchers who need the bag gone today. Every Yamato figure re-read by node fetch on 6 Dec 2026:
+// services-calc06 / services-calc01 unchanged (Kanto → NRT/HND ¥1,600–¥4,380, size 160 ¥3,170;
+// Kanto → Kansai TA-Q-BIN size 160 ¥2,630), the airport page (2 days before, 3 in some areas;
+// ¥660 fee; 30 kg) and the same-day page (Haneda → 23 wards ¥5,780, Kyoto Station → Kyoto ¥3,470).
+const TITLE = "Japan Luggage Delivery 2026: TA-Q-BIN from ¥1,600, Same-Day";
 const DESCRIPTION =
-  "How much is luggage shipping in Japan? Yamato TA-Q-BIN to Narita or Haneda costs ¥1,600–¥4,380 by size; hand it in 2 days before your flight.";
+  "How much is luggage shipping in Japan? Yamato TA-Q-BIN (takkyubin) is ¥3,170 for a suitcase to Narita or Haneda; send 2 days ahead or same-day from ¥5,780.";
 const ROUTE = "/guides/transport/japan-luggage-delivery";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -367,7 +381,7 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Japan Luggage Delivery (TA-Q-BIN) 2026: <br />Prices from {AIR_60} &amp; Cut-off Times
+            Japan Luggage Delivery 2026: <br />TA-Q-BIN Prices from {AIR_60}, Cut-offs &amp; Same-Day
           </h1>
           <p className={styles.heroSubtitle}>
             Luggage shipping in Japan, from Yamato&apos;s own rate tables: what it costs by size, how far ahead to
@@ -397,18 +411,18 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              To send luggage from your hotel to the airport in Japan, hand it to Yamato&apos;s TA-Q-BIN (takkyubin)
-              two days before your flight (three in some areas) and collect it at the airport counter on departure
-              day.
+              Luggage shipping in Japan with Yamato&apos;s TA-Q-BIN (takkyubin) costs {AIR_160} for a typical
+              size-160 suitcase from the Tokyo area to Narita or Haneda, and {AIR_60} to {AIR_200} per bag by size.
             </strong>{" "}
             <strong>
-              It costs from {AIR_60} to {AIR_200} per bag by size, and {AIR_160} for a typical size-160 suitcase
-              from the Tokyo area to Narita or Haneda
+              Hand the bag in two days before your flight (three in some areas), by the counter&apos;s sending
+              deadline, and collect it at the airport counter on departure day.
             </strong>{" "}
-            (cash, the {AIRPORT_FEE} airport fee included; the same from Kansai to Kansai Airport). Yamato&apos;s
-            Airport TA-Q-BIN needs those two days, so the same-day route is a booked service such as Airporter on
-            Klook, which takes the bag at a Tokyo hotel by 9:00 and has it at Narita or Haneda after 16:00 (Yamato
-            checked {YAMATO_CHECKED}).
+            Prices are cash, one way, with the {AIRPORT_FEE} airport fee included, and the same from Kansai to Kansai
+            Airport; hotel to hotel, Tokyo to Kyoto or Osaka is {TK_160} for size 160. Same-day options cost more:
+            Yamato&apos;s Same-day Delivery from Haneda to the Tokyo 23 wards is ¥5,780 for size 160, and a booked
+            service such as Airporter on Klook takes the bag at a Tokyo hotel by 9:00 and has it at Narita or Haneda
+            after 16:00 (Yamato checked {YAMATO_CHECKED}).
           </p>
           <p className={styles.bodyText}>
             Moving between cities rather than flying out? A case over 160 cm (length + width + height) needs a
@@ -580,7 +594,18 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
             </Link>{" "}
             compares the N&apos;EX, the Skyliner and the limousine bus, which puts up to two bags in the hold.
           </p>
+          <div style={{ marginTop: "1rem" }}>
+            <Table head={["Same-day route", "Price, size 160", "When"]} rows={sameDayRows} />
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {YAMATO_CHECKED_ISO} — <Source href={YAMATO_SAMEDAY_URL}>Yamato Same-day Delivery Service</Source>{" "}
+            and <Source href={YAMATO_AIRPORT_URL}>Yamato Airport TA-Q-BIN</Source>. Yamato&apos;s fees vary by
+            counter and size; the Klook row is the listing&apos;s own terms as read on {CHECKED_ISO}.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={tokyoHotelAirportLuggageDelivery.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Book same-day Tokyo hotel → airport →
+            </KlookLink>
             <KlookLink href={naritaLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Narita limousine bus →
             </KlookLink>
@@ -638,7 +663,7 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
             search before carrying a bag in, and ask your hotel when its courier collects at the weekend.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {YAMATO_CHECKED_ISO} —{" "}
+            Last checked: {COUNTERS_CHECKED_ISO} —{" "}
             <Source href={YAMATO_HOLIDAY_FAQ_URL}>Yamato FAQ, weekends and holidays</Source>.
           </p>
         </section>

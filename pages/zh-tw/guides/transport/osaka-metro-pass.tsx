@@ -44,17 +44,17 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/osaka-metro-pass";
-const TITLE = "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算";
-const H1 = "大阪地鐵一日券 2026（Enjoy Eco Card）：¥820 票價、適用範圍與是否划算";
+const TITLE = "大阪地鐵一日券 2026：¥820 划算嗎？vs 大阪周遊卡";
+const H1 = "大阪地鐵一日券 2026：¥820 Enjoy Eco Card（地鐵一日乘車券）vs 大阪周遊卡";
 const DESC =
-  "大阪地鐵一日券（Enjoy Eco Card）平日 ¥820、週末 ¥620、兒童 ¥310。適用範圍、搭幾次才划算，以及與大阪周遊卡的比較。";
+  "大阪地鐵一日券（Enjoy Eco Card）平日 ¥820、週末 ¥620、兒童 ¥310，平日搭 4 次就划算。適用範圍與大阪周遊卡比較。";
 
 const CHECKED = dateLabel("2026-11-04", LOCALE);
 const EARLIER_CHECK = dateLabel("2026-10-20", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-20", LOCALE);
 const PRICE_CHECKED_ISO = "2026-11-20";
-const ECO_CHECKED = dateLabel("2026-11-28", LOCALE);
-const ECO_CHECKED_ISO = "2026-11-28";
+const ECO_CHECKED = dateLabel("2026-12-06", LOCALE);
+const ECO_CHECKED_ISO = "2026-12-06";
 
 const METRO_URL = klookFor(osakaMetroDayPass.url, LOCALE);
 const AMAZING_URL = klookFor(osakaAmazingPassUrl, LOCALE);
@@ -124,8 +124,8 @@ const comparisonRows = [
   {
     label: "購票管道",
     eco: "大阪地鐵各車站",
-    oneDay: "SURUTTO QRtto 線上購票，或關西旅遊資訊中心（Kansai Tourist Information Center）；需要智慧型手機",
-    twoDay: "SURUTTO QRtto 線上購票，或關西旅遊資訊中心（Kansai Tourist Information Center）；需要智慧型手機",
+    oneDay: "僅限 SURUTTO QRtto 線上購買（官方 FAQ，2026 年 12 月 6 日）；需要智慧型手機",
+    twoDay: "僅限 SURUTTO QRtto 線上購買（官方 FAQ，2026 年 12 月 6 日）；需要智慧型手機",
   },
 ];
 
@@ -175,7 +175,7 @@ const chooserRows: { label: string; cells: string[] }[] = [
     label: "購票管道",
     cells: [
       "大阪地鐵各站售票機；QR Code 版可透過 e METRO App 購買",
-      "SURUTTO QRtto 線上購票（需要智慧型手機），或關西旅遊資訊中心的售票櫃檯",
+      "僅限 SURUTTO QRtto 線上購買（需要智慧型手機）；售票處不販售",
       "e METRO App 或 SURUTTO QRtto，購買後 30 天內開始使用",
       "車站售票機，或 Apple Pay 的 ICOCA",
     ],
@@ -217,11 +217,11 @@ const passPoints = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年大阪地鐵一日券多少錢？",
-    a: "大阪地鐵一日券 Enjoy Eco Card，成人平日 ¥820，週六、週日與國定假日 ¥620，兒童不分日期 ¥310。成人票價已包含 ¥20 的車站無障礙設施費，e METRO App 的 QR Code 版價格相同。Osaka Metro 已於 2026 年 9 月 30 日停售舊的 26 小時券（¥1,000）與 48 小時券（¥1,800），較長天數最接近的選擇是 ¥1,200 的 Yoh-okoshi 30h Pass。票價於 2026 年 11 月 28 日在 subway.osakametro.co.jp 查核。",
+    a: "大阪地鐵一日券 Enjoy Eco Card，成人平日 ¥820，週六、週日與國定假日 ¥620，兒童不分日期 ¥310。成人票價已包含 ¥20 的車站無障礙設施費，e METRO App 的 QR Code 版價格相同。Osaka Metro 已於 2026 年 9 月 30 日停售舊的 26 小時券（¥1,000）與 48 小時券（¥1,800），較長天數最接近的選擇是 ¥1,200 的 Yoh-okoshi 30h Pass。票價於 2026 年 12 月 6 日在 subway.osakametro.co.jp 查核。",
   },
   {
     q: "大阪地鐵一日券可以搭哪些交通工具？",
-    a: "使用當天可無限次搭乘大阪地鐵全線（夢洲站除外），以及大阪市巴士（往 IKEA 鶴濱等巴士規章所列路線除外）。不適用 JR（大阪環狀線、前往日本環球影城的列車），也不適用與地鐵直通運行的阪急、北大阪急行、近鐵列車在大阪地鐵區間以外的部分。使用當天在大阪市內約 20 處景點還能享門票折扣。2026 年 11 月 28 日在 subway.osakametro.co.jp 查核。",
+    a: "使用當天可無限次搭乘大阪地鐵全線（夢洲站除外），以及大阪市巴士（往 IKEA 鶴濱等巴士規章所列路線除外）。不適用 JR（大阪環狀線、前往日本環球影城的列車），也不適用與地鐵直通運行的阪急、北大阪急行、近鐵列車在大阪地鐵區間以外的部分。使用當天在大阪市內約 20 處景點還能享門票折扣。要連 JR 大阪環狀線一起搭，Osaka Metro 另售 ¥1,000 的 ONE KANSAI 大阪 Smart Access Pass（僅限成人，不含巴士）。2026 年 12 月 6 日在 subway.osakametro.co.jp 查核。",
   },
   {
     q: "大阪地鐵一日券划算嗎？",
@@ -229,7 +229,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "Enjoy Eco Card 和大阪周遊卡該買哪一種？",
-    a: "當天主要需要交通票券就買 Enjoy Eco Card；只有要去的收費景點門票合計超過價差時，才買大阪周遊卡。大阪周遊卡 1 日 ¥3,500、2 日 ¥5,000，約 40 處景點免費入場，沒有兒童票，比平日 Enjoy Eco Card 貴 ¥2,680。周遊卡也可搭阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段，Enjoy Eco Card 則不行。票價於 2026 年 11 月 28 日在 osaka-amazing-pass.com 查核。",
+    a: "當天主要需要交通票券就買 Enjoy Eco Card；只有要去的收費景點門票合計超過價差時，才買大阪周遊卡。大阪周遊卡 1 日 ¥3,500、2 日 ¥5,000，約 40 處景點免費入場，沒有兒童票，比平日 Enjoy Eco Card 貴 ¥2,680。周遊卡也可搭阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段，Enjoy Eco Card 則不行。票價於 2026 年 12 月 6 日在 Osaka Metro 數位車票頁面查核。",
   },
   {
     q: "大阪地鐵一日券在哪裡買？",
@@ -794,6 +794,12 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
               JR 關西地區鐵路周遊券指南
             </Link>
             。
+          </p>
+          <p className={styles.bodyText}>
+            能同時搭地鐵與 JR 的一日券是 <strong>ONE KANSAI 大阪 Smart Access Pass（¥1,000）</strong>：僅限成人，在 KANSAI MaaS App
+            販售至 2027 年 3 月 31 日，可搭大阪地鐵全線（含夢洲站）及 JR 大阪環狀線、櫻島線（往環球影城站）、新大阪站與 JR
+            難波站，但不含巴士。若當天要去京都，Osaka Metro 也販售京阪・Osaka Metro 一日券 ¥2,160（地鐵、大阪市巴士與京阪線）。
+            最後查核：2026-12-06，<a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro 數位車票（日文）</a>。
           </p>
         </section>
 

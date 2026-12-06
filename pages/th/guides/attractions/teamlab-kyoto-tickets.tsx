@@ -59,7 +59,10 @@ const DESC =
 
 const CHECKED_ISO = "2026-11-11";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
-const RECHECKED_ISO = "2026-11-28";
+// 2026-12-06 (task jtk-20261206-C01): re-read teamlab.art/e/kyoto/ and /faq/kyoto/ — prices unchanged;
+// closed days now include 2027-02-09; FAQ "most visits around 2.5 hours" and "on sale around the 1st of
+// the month, two months before". Price H2 moved directly under the lead, as on the English page.
+const RECHECKED_ISO = "2026-12-06";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const OFFICIAL_URL = "https://www.teamlab.art/e/kyoto/";
 const OFFICIAL_FAQ_URL = "https://www.teamlab.art/faq/kyoto/";
@@ -115,7 +118,7 @@ const hoursRows = [
   },
   {
     item: "วันปิดทำการที่ประกาศแล้ว",
-    value: "อังคาร 15 ธ.ค. 2026 และอังคาร 19 ม.ค. 2027 (17 และ 19 พ.ย. ผ่านไปแล้ว)",
+    value: "อังคาร 15 ธ.ค. 2026, อังคาร 19 ม.ค. 2027 และอังคาร 9 ก.พ. 2027",
     note: "ประกาศเป็นรายวันและระบุว่าอาจเปลี่ยนแปลงได้ ควรตรวจสอบวันที่คุณจะไป อย่าคิดว่าปิดเป็นวันประจำทุกสัปดาห์",
   },
   {
@@ -129,13 +132,17 @@ const hoursRows = [
     note: "นำภาพที่วาดในผลงาน Graffiti Nature และ Sketch Ocean ไปทำเป็นเข็มกลัด แม่เหล็ก เสื้อยืด และกระเป๋าผ้า",
   },
   {
-    item: "เวลาชมที่แนะนำ",
-    value: "1–2 ชั่วโมง",
-    note: "ตัวเลขจากหน้าจองของ Klook มีผลงานกว่า 50 ชิ้นใน 4 ชั้น จึงควรถือเป็นเวลาขั้นต่ำ",
+    item: "เวลาชมโดยทั่วไป",
+    value: "ประมาณ 2.5 ชั่วโมง",
+    note: "FAQ อย่างเป็นทางการของ teamLab ระบุว่าผู้เข้าชมส่วนใหญ่ใช้เวลาประมาณ 2.5 ชั่วโมง หน้าจองของ Klook แนะนำ 1–2 ชั่วโมง จึงควรเผื่อเวลาตามตัวเลขที่ยาวกว่า",
   },
 ];
 
 const bookingRows = [
+  {
+    q: "ตั๋วเปิดขายเมื่อไร?",
+    a: "เปิดขายราววันที่ 1 ของเดือน ล่วงหน้า 2 เดือนก่อนวันเข้าชม เช่น ตั๋วเข้าชมเดือนกุมภาพันธ์เปิดขายราว 1 ธันวาคม FAQ อย่างเป็นทางการของ teamLab เตือนว่าวันเสาร์อาทิตย์และวันหยุดอาจขายหมด จึงแนะนำให้ซื้อทันทีที่กำหนดวันได้",
+  },
   {
     q: "ต้องระบุเวลาเข้าชมไหม?",
     a: "ต้องระบุ Entrance Pass แบบปกติซื้อโดยระบุวันและเวลาเข้าชม ราคาที่แสดงจึงขึ้นอยู่กับเวลาที่เลือก ยกเว้น Flexible Pass ที่ระบุแค่วัน แล้วเข้าได้ทุกเวลาในช่วงเปิดทำการ",
@@ -192,7 +199,7 @@ const venueRows = [
 const steps = [
   {
     title: "ตรวจสอบวันที่จะไปกับวันปิดทำการที่ประกาศไว้",
-    desc: "ทำเป็นอย่างแรก เพราะเป็นความผิดพลาดที่หลีกเลี่ยงได้ง่ายที่สุด teamLab ประกาศวันปิดทำการ 17 พฤศจิกายน 19 พฤศจิกายน และ 15 ธันวาคม 2026 และ 19 มกราคม 2027 และระบุว่าวันปิดอาจเปลี่ยนแปลงได้ จึงควรตรวจสอบวันที่ของคุณในปฏิทินอย่างเป็นทางการ แทนการเดาจากวันประจำสัปดาห์",
+    desc: "ทำเป็นอย่างแรก เพราะเป็นความผิดพลาดที่หลีกเลี่ยงได้ง่ายที่สุด teamLab ประกาศวันปิดทำการ 15 ธันวาคม 2026, 19 มกราคม 2027 และ 9 กุมภาพันธ์ 2027 และระบุว่าวันปิดอาจเปลี่ยนแปลงได้ จึงควรตรวจสอบวันที่ของคุณในปฏิทินอย่างเป็นทางการ แทนการเดาจากวันประจำสัปดาห์",
   },
   {
     title: "เลือกเวลาเข้าชมก่อนเทียบราคา",
@@ -218,12 +225,12 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "ตั๋ว teamLab Biovortex Kyoto ราคาเท่าไร?",
-    a: `ตามราคาอย่างเป็นทางการของ teamLab ที่ตรวจสอบเมื่อ ${RECHECKED}: ผู้ใหญ่อายุ 18 ปีขึ้นไป ¥3,800 อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,800 และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ราคาผู้ใหญ่ต้องดูให้ดี เพราะ teamLab ระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปร ราคาจึงเปลี่ยนตามวันและเวลาเข้าชมที่เลือก ¥3,800 คือราคาขั้นต่ำ ไม่ใช่ราคาตายตัว นอกจากนี้ยังมี Flexible Pass ราคา ¥12,000 ทั้งผู้ใหญ่และเด็ก ระบุแค่วันและเข้าได้ทุกเวลาในช่วงเปิดทำการ ผู้ที่อายุ 13–17 ปีต้องแสดงบัตรประจำตัวที่ประตูทางเข้า ถ้ามีผู้ร่วมเดินทางในช่วงอายุนี้ ควรพกพาสปอร์ตไปด้วย`,
+    q: "ตั๋ว teamLab เกียวโตราคาเท่าไร?",
+    a: `ตามราคาอย่างเป็นทางการของ teamLab Biovortex Kyoto ที่ตรวจสอบเมื่อ ${RECHECKED}: ผู้ใหญ่อายุ 18 ปีขึ้นไป ¥3,800 อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,800 และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ซื้อหน้างานเพิ่ม ¥200 ราคาผู้ใหญ่ต้องดูให้ดี เพราะ teamLab ระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปร ราคาจึงเปลี่ยนตามวันและเวลาเข้าชมที่เลือก ¥3,800 คือราคาขั้นต่ำ ไม่ใช่ราคาตายตัว นอกจากนี้ยังมี Flexible Pass ราคา ¥12,000 ทั้งผู้ใหญ่และเด็ก ระบุแค่วันและเข้าได้ทุกเวลาในช่วงเปิดทำการ ผู้ที่อายุ 13–17 ปีต้องแสดงบัตรประจำตัวที่ประตูทางเข้า ถ้ามีผู้ร่วมเดินทางในช่วงอายุนี้ ควรพกพาสปอร์ตไปด้วย`,
   },
   {
     q: "teamLab Biovortex Kyoto เปิดกี่โมง?",
-    a: `teamLab เกียวโตเปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 เป็นเวลาอย่างเป็นทางการของ teamLab ที่ตรวจสอบเมื่อ ${RECHECKED} และระบุว่าอาจเปลี่ยนแปลงได้ FAQ อย่างเป็นทางการระบุว่าเมื่อเข้าไปแล้วไม่จำกัดเวลา และหน้าจองของ Klook แนะนำ 1–2 ชั่วโมง ถ้าเข้า 19:30 ก็ยังมีเวลา 90 นาทีก่อนปิด วันปิดทำการที่ประกาศและยังมาไม่ถึงคือ 15 ธันวาคม 2026 และ 19 มกราคม 2027 ภายในมี Teahouse in a Sea of Light เปิด 10:30–20:45 (สั่งรอบสุดท้าย 20:00) และร้าน Sketch Factory เปิด 11:00–21:00 กลับเข้าใหม่ไม่ได้ จึงควรวางแผนชมให้จบในรอบเดียว`,
+    a: `teamLab เกียวโตเปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 เป็นเวลาอย่างเป็นทางการของ teamLab ที่ตรวจสอบเมื่อ ${RECHECKED} และระบุว่าอาจเปลี่ยนแปลงได้ FAQ อย่างเป็นทางการระบุว่าเมื่อเข้าไปแล้วไม่จำกัดเวลา และผู้เข้าชมส่วนใหญ่ใช้เวลาประมาณ 2.5 ชั่วโมง ถ้าอยากชมให้ครบควรเข้าภายในราว 18:30 วันปิดทำการที่ประกาศไว้คือ 15 ธันวาคม 2026, 19 มกราคม 2027 และ 9 กุมภาพันธ์ 2027 ภายในมี Teahouse in a Sea of Light เปิด 10:30–20:45 (สั่งรอบสุดท้าย 20:00) และร้าน Sketch Factory เปิด 11:00–21:00 กลับเข้าใหม่ไม่ได้ จึงควรวางแผนชมให้จบในรอบเดียว`,
   },
   {
     q: "ซื้อออนไลน์กับซื้อหน้างานราคาเท่ากันไหม?",
@@ -231,7 +238,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "ต้องจองตั๋ว teamLab Biovortex Kyoto ล่วงหน้าไหม?",
-    a: `ควรจอง แต่ด้วยเหตุผลที่ต่างจากสถานที่ท่องเที่ยวส่วนใหญ่ Entrance Pass แบบปกติซื้อโดยระบุวันและเวลาเข้าชม การจองล่วงหน้าจึงเป็นการเลือกเวลาที่ต้องการ ไม่ใช่การประหยัดเงิน teamLab รายงานว่ามีผู้เข้าชมกว่าหนึ่งล้านคนใน 9 เดือนแรกหลังเปิด ถ้าไปวันเสาร์อาทิตย์หรือวันหยุดจึงควรจองเวลาไว้ก่อน การจองเร็วที่นี่ก็ยืดหยุ่นกว่าที่อื่น เพราะตั๋วที่ซื้อจากเว็บไซต์ขายตั๋วอย่างเป็นทางการของ teamLab เปลี่ยนวันจากตั๋ว QR ได้สูงสุด 3 ครั้ง ตรวจสอบเมื่อ ${CHECKED}`,
+    a: `ควรจอง ตั๋วเปิดขายราววันที่ 1 ของเดือน ล่วงหน้า 2 เดือนก่อนวันเข้าชม และ FAQ อย่างเป็นทางการเตือนว่าวันเสาร์อาทิตย์และวันหยุดอาจขายหมด (ตรวจสอบเมื่อ ${RECHECKED}) Entrance Pass แบบปกติซื้อโดยระบุวันและเวลาเข้าชม การจองล่วงหน้าจึงเป็นการเลือกเวลาที่ต้องการ ไม่ใช่การประหยัดเงิน teamLab รายงานว่ามีผู้เข้าชมกว่าหนึ่งล้านคนใน 9 เดือนแรกหลังเปิด ถ้าไปวันเสาร์อาทิตย์หรือวันหยุดจึงควรจองเวลาไว้ก่อน การจองเร็วที่นี่ก็ยืดหยุ่นกว่าที่อื่น เพราะตั๋วที่ซื้อจากเว็บไซต์ขายตั๋วอย่างเป็นทางการของ teamLab เปลี่ยนวันจากตั๋ว QR ได้สูงสุด 3 ครั้ง ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
     q: "จากสถานีเกียวโตไป teamLab เกียวโตอย่างไร?",
@@ -357,7 +364,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            ราคา เวลาเปิด และวันปิดทำการอย่างเป็นทางการ ตรวจสอบอีกครั้งเมื่อ 28 พฤศจิกายน 2026 สำหรับพิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น ห่างจากสถานีเกียวโต 7 นาทีเดิน
+            ราคา เวลาเปิด และวันปิดทำการอย่างเป็นทางการ ตรวจสอบอีกครั้งเมื่อ 6 ธันวาคม 2026 สำหรับพิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น ห่างจากสถานีเกียวโต 7 นาทีเดิน
           </p>
           <div className={styles.heroBadges}>
             {[`อัปเดต ${updatedLabel}`, "ตรวจสอบราคาอย่างเป็นทางการแล้ว", "9:00–21:00 เข้าชมได้ช้าที่สุด 19:30", "เทียบกับ Planets และ Borderless"].map((t) => (
@@ -374,7 +381,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            ตั๋ว <strong>teamLab Biovortex Kyoto (teamLab เกียวโต)</strong> ราคา <strong>¥3,800</strong> สำหรับผู้ใหญ่อายุ 18 ปีขึ้นไป <strong>¥2,800</strong> สำหรับอายุ 13–17 ปี <strong>¥1,800</strong> สำหรับอายุ 4–12 ปี และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ซื้อออนไลน์ถูกกว่าซื้อหน้างาน <strong>¥200</strong> เปิด <strong>9:00–21:00</strong> <strong>เข้าชมได้ช้าที่สุด 19:30</strong> <strong>เดิน 7 นาทีจากประตู Hachijo East ของสถานีเกียวโต</strong> และวันปิดทำการที่ประกาศครั้งถัดไปคือ 15 ธันวาคม 2026 และ 19 มกราคม 2027 ราคาผู้ใหญ่เปลี่ยนตามวันและเวลาเข้าชม ¥3,800 จึงเป็นราคาขั้นต่ำ ส่วน <strong>Flexible Pass ¥12,000</strong> ระบุแค่วัน ข้อมูลอย่างเป็นทางการ ตรวจสอบล่าสุด {RECHECKED_ISO}
+            <strong>ตั๋ว teamLab เกียวโต</strong> (ชื่อทางการ <strong>teamLab Biovortex Kyoto</strong>) ราคา <strong>¥3,800</strong> สำหรับผู้ใหญ่อายุ 18 ปีขึ้นไป <strong>¥2,800</strong> สำหรับอายุ 13–17 ปี <strong>¥1,800</strong> สำหรับอายุ 4–12 ปี และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ซื้อหน้างานเพิ่ม <strong>¥200</strong> ราคาผู้ใหญ่เปลี่ยนตามวันและเวลาเข้าชม ¥3,800 จึงเป็นราคาขั้นต่ำ ส่วน <strong>Flexible Pass ¥12,000</strong> ระบุแค่วัน เปิด <strong>9:00–21:00 (เข้าชมได้ช้าที่สุด 19:30)</strong> ผู้เข้าชมส่วนใหญ่ใช้เวลา<strong>ประมาณ 2.5 ชั่วโมง</strong> <strong>เดิน 7 นาทีจากประตู Hachijo East ของสถานีเกียวโต</strong> และตั๋วเปิดขายราววันที่ 1 ของเดือน ล่วงหน้า 2 เดือน ข้อมูลอย่างเป็นทางการของ teamLab ตรวจสอบล่าสุด {RECHECKED_ISO}
           </p>
           <div className={styles.pickCtaRow} style={{ marginBottom: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -382,9 +389,61 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             </KlookLink>
           </div>
           <p className={styles.bodyText}>
-            สถานที่นี้คือ <strong>teamLab Biovortex Kyoto</strong> เปิดเมื่อ <strong>7 ตุลาคม 2025</strong> ที่ 21-5 Higashikujo Higashi-Iwamotocho เขตมินามิ เป็นพิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น มีผลงานกว่า 50 ชิ้นใน 4 ชั้น พื้นที่กว่า 10,000 ตารางเมตร และอยู่ห่างจากประตู Hachijo East ของสถานีเกียวโต<strong>เพียง 7 นาทีเดิน</strong> ไม่จำกัดเวลาอยู่ภายใน แต่กลับเข้าใหม่ไม่ได้ ที่นี่เป็นคนละพิพิธภัณฑ์กับสองแห่งในโตเกียว ไม่ใช่นิทรรศการเดียวกันที่ย้ายมา ราคาและเวลาเปิดตรวจสอบเมื่อ {CHECKED} จากหน้าเว็บไซต์อย่างเป็นทางการของ teamLab
+            สถานที่นี้คือ <strong>teamLab Biovortex Kyoto</strong> เปิดเมื่อ <strong>7 ตุลาคม 2025</strong> ที่ 21-5 Higashikujo Higashi-Iwamotocho เขตมินามิ เป็นพิพิธภัณฑ์ teamLab ที่ใหญ่ที่สุดในญี่ปุ่น มีผลงานกว่า 50 ชิ้นใน 4 ชั้น พื้นที่กว่า 10,000 ตารางเมตร และอยู่ห่างจากประตู Hachijo East ของสถานีเกียวโต<strong>เพียง 7 นาทีเดิน</strong> ไม่จำกัดเวลาอยู่ภายใน แต่กลับเข้าใหม่ไม่ได้ วันปิดทำการที่ประกาศไว้คือ 15 ธันวาคม 2026, 19 มกราคม 2027 และ 9 กุมภาพันธ์ 2027 ที่นี่เป็นคนละพิพิธภัณฑ์กับสองแห่งในโตเกียว ไม่ใช่นิทรรศการเดียวกันที่ย้ายมา
           </p>
         </section>
+
+        {/* Q1 — price, directly under the lead answer (C01, 2026-12-06) */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ราคา</span>
+          <h2 className={styles.sectionTitle}>ตั๋ว teamLab เกียวโตราคาเท่าไร?</h2>
+          <p className={styles.bodyText}>
+            ตั๋ว teamLab เกียวโตราคาผู้ใหญ่ ¥3,800 (เปลี่ยนตามวันและเวลา) อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,800 เด็กอายุไม่เกิน 3 ปีเข้าฟรี และซื้อหน้างานเพิ่ม ¥200 ราคาอย่างเป็นทางการของ teamLab ตรวจสอบเมื่อ {RECHECKED_ISO}
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ประเภทตั๋ว", "ราคา", `รายละเอียด (ตรวจสอบเมื่อ ${RECHECKED})`].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row) => (
+                    <tr key={row.ticket}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>ตรวจสอบล่าสุด: {RECHECKED_ISO}</strong> ที่มา:{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าเว็บไซต์อย่างเป็นทางการของ teamLab Biovortex Kyoto</a> ซึ่งระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปรตามวันและเวลา ตัวเลขในตารางมาจากข้อมูลตั๋วที่ฝังอยู่ในหน้านั้น ยอดที่ต้องจ่ายจริงดูได้จากหน้าชำระเงินเท่านั้น ราคาอย่างเป็นทางการของสถานที่อื่นดูได้ใน{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            </Link>
+          </p>
+
+          <h2 className={styles.pickName} style={{ marginTop: "1.75rem", marginBottom: "0.6rem" }}>
+            ซื้อออนไลน์กับซื้อหน้างานราคาเท่ากันไหม?
+          </h2>
+          <p className={styles.bodyText}>
+            <strong>ไม่เท่ากัน ต่างกัน ¥200</strong> teamLab เก็บค่าธรรมเนียมเพิ่ม ¥200 จากราคาออนไลน์สำหรับตั๋วที่ซื้อหน้างาน ทั้ง Entrance Pass และ Flexible Pass ในวันเข้าชมยังซื้อได้จากเว็บไซต์ขายตั๋วอย่างเป็นทางการหรือเครื่องขายตั๋วที่พิพิธภัณฑ์ แต่เฉพาะเมื่อเวลานั้นยังไม่ขายหมด การซื้อออนไลน์ล่วงหน้าจึงทั้งถูกกว่าและแน่นอนกว่า ตรวจสอบเมื่อ {CHECKED}
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              จองตั๋ว teamLab เกียวโตออนไลน์ →
+            </KlookLink>
+          </div>
+        </section>
+
+        <BookingEsimCard lead="จองตั๋ว teamLab เกียวโตแล้วใช่ไหม? เตรียมอินเทอร์เน็ตมือถือไว้ก่อนเดินทาง" />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -425,57 +484,6 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
 
         <EsimCtaTop />
 
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>ตั๋ว teamLab Biovortex Kyoto ราคาเท่าไร?</h2>
-          <p className={styles.bodyText}>
-            ผู้ใหญ่ ¥3,800 เด็กอายุ 4–12 ปี ¥1,800 และราคาผู้ใหญ่เป็นราคาผันแปร จึงเป็นราคาเริ่มต้น ไม่ใช่ราคาตายตัว ในบรรดาพิพิธภัณฑ์ teamLab 4 แห่งในญี่ปุ่น ที่นี่มีราคาสูงสุดเท่ากับอีกแห่งหนึ่ง และก็เป็นแห่งที่ใหญ่ที่สุดด้วย
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["ประเภทตั๋ว", "ราคา", `รายละเอียด (ตรวจสอบเมื่อ ${CHECKED})`].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice}>{row.price}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={noteStyle}>
-            <strong>ตรวจสอบล่าสุด: {RECHECKED_ISO}</strong> ที่มา:{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าเว็บไซต์อย่างเป็นทางการของ teamLab Biovortex Kyoto</a> ซึ่งระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปรตามวันและเวลา ตัวเลขในตารางมาจากข้อมูลตั๋วที่ฝังอยู่ในหน้านั้น ยอดที่ต้องจ่ายจริงดูได้จากหน้าชำระเงินเท่านั้น ราคาอย่างเป็นทางการของสถานที่อื่นดูได้ใน{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
-            </Link>
-          </p>
-
-          <h2 className={styles.pickName} style={{ marginTop: "1.75rem", marginBottom: "0.6rem" }}>
-            ซื้อออนไลน์กับซื้อหน้างานราคาเท่ากันไหม?
-          </h2>
-          <p className={styles.bodyText}>
-            <strong>ไม่เท่ากัน ต่างกัน ¥200</strong> teamLab เก็บค่าธรรมเนียมเพิ่ม ¥200 จากราคาออนไลน์สำหรับตั๋วที่ซื้อหน้างาน ทั้ง Entrance Pass และ Flexible Pass ในวันเข้าชมยังซื้อได้จากเว็บไซต์ขายตั๋วอย่างเป็นทางการหรือเครื่องขายตั๋วที่พิพิธภัณฑ์ แต่เฉพาะเมื่อเวลานั้นยังไม่ขายหมด การซื้อออนไลน์ล่วงหน้าจึงทั้งถูกกว่าและแน่นอนกว่า ตรวจสอบเมื่อ {CHECKED}
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              จองตั๋ว teamLab เกียวโตออนไลน์ →
-            </KlookLink>
-          </div>
-        </section>
-
-        <BookingEsimCard lead="จองตั๋ว teamLab เกียวโตแล้วใช่ไหม? เตรียมอินเทอร์เน็ตมือถือไว้ก่อนเดินทาง" />
-
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>ที่ตั้ง</span>
           <h2 className={styles.sectionTitle}>teamLab Biovortex Kyoto อยู่ที่ไหน?</h2>
@@ -502,7 +510,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>เวลาเปิด</span>
           <h2 className={styles.sectionTitle}>teamLab Biovortex Kyoto เปิดกี่โมง?</h2>
           <p className={styles.bodyText}>
-            teamLab Biovortex Kyoto เปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 และเมื่อเข้าไปแล้วไม่จำกัดเวลา วันปิดทำการที่ประกาศครั้งถัดไปคือ 15 ธันวาคม 2026 และ 19 มกราคม 2027 ควรวางแผนช่วงเย็นตามเวลาเข้าชมได้ช้าที่สุด ไม่ใช่เวลาปิด
+            teamLab Biovortex Kyoto เปิด 9:00–21:00 เข้าชมได้ช้าที่สุด 19:30 และเมื่อเข้าไปแล้วไม่จำกัดเวลา ผู้เข้าชมส่วนใหญ่ใช้เวลาประมาณ 2.5 ชั่วโมง วันปิดทำการที่ประกาศไว้คือ 15 ธันวาคม 2026, 19 มกราคม 2027 และ 9 กุมภาพันธ์ 2027 ควรวางแผนช่วงเย็นตามเวลาเข้าชมได้ช้าที่สุด ไม่ใช่เวลาปิด
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -529,7 +537,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={noteStyle}>
             <strong>ตรวจสอบล่าสุด: {RECHECKED_ISO}</strong> ที่มา:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าเว็บไซต์อย่างเป็นทางการของ teamLab Biovortex Kyoto</a> (เวลาเปิด เวลาเข้าชมได้ช้าที่สุด การกลับเข้าใหม่ วันปิดทำการ และ Sketch Factory ซึ่งระบุว่าอาจเปลี่ยนแปลงได้ทั้งหมด) และ{" "}
-            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">FAQ อย่างเป็นทางการ</a> (ไม่จำกัดเวลาอยู่ภายใน และ &ldquo;เวลาเปิดเปลี่ยนตามฤดูกาล&rdquo;) ส่วน 1–2 ชั่วโมงเป็นตัวเลขจากหน้าจองของ Klook วันปิดทำการนอกจาก 4 วันที่ประกาศไว้ยังไม่มีการประกาศ ควรตรวจสอบวันที่ของคุณในปฏิทิน
+            <a href={OFFICIAL_FAQ_URL} target="_blank" rel="noopener">FAQ อย่างเป็นทางการ</a> (ไม่จำกัดเวลาอยู่ภายใน ส่วนใหญ่ใช้เวลาประมาณ 2.5 ชั่วโมง และ &ldquo;เวลาเปิดเปลี่ยนตามฤดูกาล&rdquo;) ส่วน 1–2 ชั่วโมงเป็นตัวเลขจากหน้าจองของ Klook วันปิดทำการนอกจาก 3 วันที่ประกาศไว้ยังไม่มีการประกาศ ควรตรวจสอบวันที่ของคุณในปฏิทิน
           </p>
         </section>
 
