@@ -689,7 +689,9 @@ export default function KoWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
             대표적입니다. 테마파크가 아니므로 놀이기구는 없고, 줄을 서기보다 읽고, 보고, 사진을 찍으며 시간을 보냅니다. 미리
             예매해야 하는 몇 안 되는 도쿄 명소 가운데 하나이며,{" "}
             <Link href="/guides/attractions/things-to-do-tokyo">도쿄에서 즐길 거리 가이드(영어)</Link>에서 날짜 지정 입장권이
-            필요한 다른 곳을 소개합니다.
+            필요한 다른 곳을 소개합니다. 놀이기구가 있는 테마파크를 원한다면{" "}
+            <Link href="/ko/guides/attractions/tokyo-disney-tickets">도쿄 디즈니랜드·디즈니씨 티켓 가격·예약 방법</Link>
+            에서 날짜별 1데이 패스포트 가격(어른 ¥8,900~12,400)과 공식 사이트 예약 방법을 볼 수 있습니다.
           </p>
         </section>
 
@@ -975,7 +977,7 @@ export default function KoWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권(2026): 가격, 날짜별 요금, 예매 방법(영어)" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
-            { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드, 디즈니씨 티켓 2026: 가격, 예매 방법" },
+            { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
             { href: "/ko/guides/attractions/teamlab-planets-tickets", title: "팀랩 플래닛 예약 2026: 티켓 가격, 운영 시간, 가는 법" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 1일 투어(2026): 어떤 투어를 고를까(영어)" },
             { href: "/ko", title: "일본 여행 준비 가이드 한국어판 →" },

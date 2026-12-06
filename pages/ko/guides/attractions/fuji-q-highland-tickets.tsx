@@ -594,7 +594,10 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
             <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en">
               일본 관광지 입장료 표(영어)
             </Link>
-            에서 후지큐를 다른 대형 테마파크와 비교할 수 있습니다.
+            에서 후지큐를 다른 대형 테마파크와 비교할 수 있습니다. 같은 여행에 디즈니도 넣는다면{" "}
+            <Link href="/ko/guides/attractions/tokyo-disney-tickets">도쿄 디즈니랜드·디즈니씨 티켓 가격·예약 방법</Link>
+            에서 날짜별 1데이 패스포트 가격(어른 ¥8,900~12,400)과 2개월 전 판매 시작 시각을 확인하세요. 디즈니는 게이트에서
+            티켓을 팔지 않습니다.
           </p>
         </section>
 
@@ -739,7 +742,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "도쿄 출발 가와구치코 당일치기(2026): 경로, 요금, 하루 일정 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄 출발 후지산 당일치기(2026): 직접 가는 방법 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까 (영어)" },
-            { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니 입장권: 가격과 예매 방법" },
+            { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스" },
             { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권(2026): 가격, 변동 요금, 예매 (영어)" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 데크와 탑 데크 (영어)" },

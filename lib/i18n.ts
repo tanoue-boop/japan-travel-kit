@@ -289,7 +289,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCnTitle: "东京迪士尼门票（2026）：迪士尼乐园与迪士尼海洋怎么选、怎么买",
     zhCnLabel: "东京迪士尼门票",
     ko: "/ko/guides/attractions/tokyo-disney-tickets",
-    koTitle: "도쿄 디즈니랜드·디즈니씨 티켓 2026: 가격·예약 방법",
+    koTitle: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법",
     koLabel: "도쿄 디즈니 티켓",
     th: "/th/guides/attractions/tokyo-disney-tickets",
     thTitle: "ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกแลนด์หรือซี",
