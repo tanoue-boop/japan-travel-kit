@@ -474,6 +474,16 @@ const SEARCH_TERMS = {
     ko: "긴테쓰 레일 패스",
     th: "Kintetsu Rail Pass",
   },
+  // Added 2026-12-06 (TR01): airport SIM wording as each market's guides write it — 나리타 공항 유심
+  // (esim.holafly.com/ko narita-airport-sim-card, tripstore.kr), 成田機場 SIM 卡 (fun-japan.jp/tw and
+  // /hk 13632, haniseoul zh-TW), 成田机场 SIM 卡 (roafly.com/zh, haniseoul zh-CN; 电话卡 in the title
+  // for Haneda), สนามบินนาริตะ (fun-japan.jp/th 13632, haniseoul th "ซิมการ์ด").
+  "/guides/esim/japan-airport-sim-cards": {
+    "zh-tw": "成田機場 SIM 卡",
+    "zh-cn": "成田机场 SIM 卡",
+    ko: "나리타 공항 유심",
+    th: "สนามบินนาริตะ",
+  },
 };
 
 /** Klook's own locale path each edition must link. */

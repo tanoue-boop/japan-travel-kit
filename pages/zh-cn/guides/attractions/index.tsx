@@ -140,6 +140,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/hokuriku-arch-pass",
       "/zh-cn/guides/transport/kintetsu-rail-pass",
       "/zh-cn/guides/esim/best-esim-japan",
+      "/zh-cn/guides/esim/japan-airport-sim-cards",
     ],
   },
 ];
@@ -230,6 +231,8 @@ const BLURBS: Record<string, string> = {
     "近铁周游券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另购，仅凭 JR Pass 无法乘坐近铁。大阪–奈良往返 ¥1,360 不划算，同一天游览大阪、奈良、京都（¥2,580）可省 ¥680。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
+  "/zh-cn/guides/esim/japan-airport-sim-cards":
+    "成田机场 SIM 卡在三座航站楼的出境审查前都能买到，柜台多数 07:00–21:00，各航站楼都有 GPA 自动售货机；羽田第1、第2航站楼售货机 05:00–24:00，第3航站楼有 24 小时 eSIM 售货机。AnyFone JAPAN 机场价目 ¥3,300 起，出发前买 eSIM 更便宜。",
 };
 
 /** The rows for this hub's own routes, keyed by route for title lookup. */

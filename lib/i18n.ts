@@ -1081,6 +1081,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม",
     thLabel: "Hokuriku Arch Pass",
   },
+  // Added 2026-12-06 (task jtk-20261206-TR01): Narita & Haneda airport SIM cards by terminal
+  // (English page 1,447 GSC impressions and 14 clicks in 28 days). Titles lead with the airport
+  // + SIM wording each market's guides use: 나리타 공항 유심 (Holafly ko, tripstore.kr), 成田機場
+  // SIM 卡 (fun-japan tw/hk), 成田机场 SIM 卡 + 羽田机场电话卡 (roafly zh, JAL zhcn), ซิมการ์ด
+  // สนามบินนาริตะ (fun-japan th, haniseoul th).
+  {
+    en: "/guides/esim/japan-airport-sim-cards",
+    zhTw: "/zh-tw/guides/esim/japan-airport-sim-cards",
+    zhTitle: "成田機場 SIM 卡、羽田機場 SIM 卡 2026：各航廈購買地點與價格",
+    zhLabel: "成田、羽田機場 SIM 卡",
+    zhCn: "/zh-cn/guides/esim/japan-airport-sim-cards",
+    zhCnTitle: "成田机场 SIM 卡、羽田机场电话卡 2026：各航站楼购买地点与价格",
+    zhCnLabel: "成田、羽田机场 SIM 卡",
+    ko: "/ko/guides/esim/japan-airport-sim-cards",
+    koTitle: "나리타 공항 유심, 하네다 공항 유심 2026: 터미널별 구매 장소와 가격",
+    koLabel: "나리타, 하네다 공항 유심",
+    th: "/th/guides/esim/japan-airport-sim-cards",
+    thTitle: "ซิมการ์ด สนามบินนาริตะ ฮาเนดะ 2026: จุดซื้อแต่ละอาคารและราคา",
+    thLabel: "ซิมการ์ดสนามบินนาริตะ ฮาเนดะ",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR03): Kintetsu Rail Pass (English page 870 GSC
   // impressions in 28 days; linked from the translated kansai-area-pass and hokuriku-arch-pass).
   // Titles lead with the pass as Kintetsu's own localized pass pages write it: 긴테쓰 레일 패스

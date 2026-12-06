@@ -141,6 +141,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/hokuriku-arch-pass",
       "/zh-tw/guides/transport/kintetsu-rail-pass",
       "/zh-tw/guides/esim/best-esim-japan",
+      "/zh-tw/guides/esim/japan-airport-sim-cards",
     ],
   },
 ];
@@ -233,6 +234,8 @@ const BLURBS: Record<string, string> = {
     "近鐵電車周遊券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另購，JR Pass 不能搭近鐵。大阪–奈良來回 ¥1,360 不划算，同一天走大阪、奈良、京都（¥2,580）可省 ¥680。",
   "/zh-tw/guides/esim/best-esim-japan":
     "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格與網路比較。每天查核價格。",
+  "/zh-tw/guides/esim/japan-airport-sim-cards":
+    "成田機場 SIM 卡在三座航廈的出境審查前都買得到，櫃檯多數 07:00–21:00，GPA 自動販賣機各航廈都有；羽田第1、第2航廈販賣機 05:00–24:00，第3航廈有 24 小時 eSIM 販賣機。AnyFone JAPAN 機場價目 ¥3,300 起，出發前買 eSIM 更便宜。",
 };
 
 /** The pair rows for this hub's own routes, keyed by route for title lookup. */
