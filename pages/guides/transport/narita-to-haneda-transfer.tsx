@@ -483,6 +483,13 @@ export default function NaritaToHanedaTransferPage({ updated }: { updated: PageU
             {ext(LIMO_TT_URL, "Airport Limousine timetable")}. After the last bus (20:35 from Narita) the options
             are the train, a taxi or a booked car.
           </p>
+          <p className={styles.bodyText} style={note}>
+            Need data for the ride? Every Narita terminal has a SIM vending machine before passport control: the{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#narita">Narita airport SIM card</Link> table lists each
+            counter and its hours, and the{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#haneda">Haneda airport SIM card</Link> section covers
+            Haneda&apos;s terminals.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoPrivateAirportTransfer.url} {...kBtn} className={styles.pickCta}>
               Private transfer between the airports →

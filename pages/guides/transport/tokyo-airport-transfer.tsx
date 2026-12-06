@@ -1664,10 +1664,14 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             Need mobile data before you board the train? Narita and Haneda both list SIM vending machines and
             counters in the arrivals areas; our{" "}
-            <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Narita and Haneda airport SIM card guide
+            <Link href="/guides/esim/japan-airport-sim-cards#narita" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Narita airport SIM card
             </Link>{" "}
-            has each terminal&apos;s locations and opening hours. Travelling as a group? Where to{" "}
+            and{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#haneda" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Haneda airport SIM card
+            </Link>{" "}
+            tables have each terminal&apos;s locations and opening hours. Travelling as a group? Where to{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               pick up pocket WiFi at Narita or Haneda
             </Link>

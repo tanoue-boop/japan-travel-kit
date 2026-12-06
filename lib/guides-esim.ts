@@ -29,7 +29,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-airport-sim-cards",
     badge: "Comparison",
-    title: "Japan Airport SIM Cards & eSIM (2026): Narita, Haneda, KIX",
+    title: "Narita & Haneda Airport SIM Card 2026: Where to Buy & Prices",
     desc: "SIM counters and vending machines at Narita, Haneda and Kansai by terminal and opening hours, and why an eSIM bought before you fly beats the airport queue.",
     group: "compare",
     city: "other",

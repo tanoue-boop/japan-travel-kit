@@ -80,6 +80,20 @@ export const klookEsim = {
     "Klook sells a Japan eSIM of its own, rated 4.6 (50K+ reviews) with 2M+ booked, on SoftBank 5G and IIJ (Docomo). Tethering is allowed, and unlimited plans run at high speed up to 10 GB a day. It is worth a look if you are already booking tickets or transport there: one checkout, one account. Klook shows from US$1.05 before you choose days and data, and does not say which plan that is, so we list it unranked. Listing read 6 Nov 2026.",
 } as const;
 
+/**
+ * Physical SIM collected at a Japanese airport counter, sold on Klook
+ * ("Japan Unlimited 4G/5G SIM Card : Airport Pickup in Japan by Sakura Mobile",
+ * activity 28305, found in Klook's search index 6 Dec 2026 — the product page
+ * itself returns 403, so no price is printed). Klook's SIM band is 20%.
+ * The index names pickup at Narita T1/T2, Haneda T3, Kansai and Fukuoka;
+ * data-only, 5–31 days.
+ */
+export const klookAirportPickupSim = {
+  name: "Klook airport-pickup SIM (Sakura Mobile)",
+  url: klookLink("https://www.klook.com/activity/28305-4g-sim-japan/"),
+  ctaLabel: "Physical SIM, collect at the airport (Klook) →",
+} as const;
+
 // ---------------------------------------------------------------------------
 // Hotels (6.5%, 7-day cookie)
 // ---------------------------------------------------------------------------

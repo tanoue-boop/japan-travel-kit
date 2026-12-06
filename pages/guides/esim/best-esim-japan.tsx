@@ -1227,7 +1227,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             what travellers themselves report, the{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit advice check</Link>. If your
             phone cannot take an eSIM, see{" "}
-            <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>buying an airport SIM card at Narita or Haneda</Link> or{" "}
+            where to buy a{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#narita" className={tools.inlineLink}>Narita airport SIM card</Link> or{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#haneda" className={tools.inlineLink}>Haneda airport SIM card</Link>, or{" "}
             a router — how much pocket WiFi costs per day is compared in{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan rental prices</Link>. Travelling as
             a group of three or four? The{" "}
