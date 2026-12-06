@@ -719,8 +719,9 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             JR EAST PASS read {CHECKED}; Tokyo Wide Pass from our{" "}
             <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
-              Tokyo Wide Pass guide
+              JR Tokyo Wide Pass price and coverage map
             </Link>{" "}
+            guide
             ({WIDE_CHECKED}); JAPAN RAIL PASS overseas-agency prices since 1 October 2026 from our{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
               JR Pass guide
@@ -897,7 +898,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
               </div>
             </Link>
             {[
-              { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: Price, Map & Is It Worth It?" },
+              { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ¥16,000 Price, Map & Worth It?" },
               { href: "/guides/transport/jr-pass-guide", title: "JR Pass Cost 2026: New Prices & Is It Worth It?" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
               { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },

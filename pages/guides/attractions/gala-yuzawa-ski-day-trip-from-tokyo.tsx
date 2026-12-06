@@ -1022,7 +1022,9 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             through to GALA Yuzawa on your date: the extra early Tanigawa 71 runs only on selected January
             and February weekends and holidays. Book the seat by date, or price a pass in the{" "}
             <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass</Link> guide if GALA is one of
-            two day trips.
+            two day trips: the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass price</Link> is ¥16,000 for three
+            consecutive days against ¥14,260 for the GALA Yuzawa round trip alone.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoGalaYuzawa.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -1657,7 +1659,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Tokyo Wide Pass 2026: Price, Map &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Tokyo Wide Pass 2026: ¥16,000 Price, Map &amp; Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

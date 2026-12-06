@@ -50,10 +50,13 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/tokyo-wide-pass";
-const TITLE = "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算";
-const H1 = "JR东京广域周游券 2026：价格、适用范围与是否划算？";
+const TITLE = "JR东京广域周游券2026：¥16,000价格、线路图与是否划算";
+const H1 = "JR东京广域周游券 2026：¥16,000 价格、适用范围线路图与是否划算？";
 const DESC =
-  "JR东京广域周游券价格为 3 天 ¥16,000。河口湖 ¥8,400 + 轻井泽 ¥11,860 往返共 ¥20,260，两趟一日游就划算。新干线、日光与滑雪一并整理。";
+  "JR东京广域周游券价格为 3 天 ¥16,000，附适用范围线路图。河口湖 ¥8,400 + 轻井泽 ¥11,860 往返共 ¥20,260，两趟一日游就划算。";
+/** R06: pass price and Fuji Excursion re-checked 6 Dec 2026, as on the English page. */
+const R06 = dateLabel("2026-12-06", LOCALE);
+const R06_ISO = "2026-12-06";
 
 const CHECKED = dateLabel("2026-10-30", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-10", LOCALE);
@@ -103,21 +106,21 @@ const destinationRows = [
     dest: "推荐",
     line: "从河口湖、轻井泽、日光、越后汤泽／GALA汤泽这 4 个目的地中任选两处安排一日游",
     rt: "¥20,260 起",
-    vs: "✓ 买周游券",
+    vs: "+¥4,260 以上——✓ 买周游券",
     note: "已确认票价的最便宜组合是河口湖 ¥8,400 + 轻井泽 ¥11,860，比 3 日周游券 ¥16,000 多 ¥4,260。只安排一趟往返行程，车费不到 ¥16,000，最贵的 GALA汤泽也只有 ¥14,260。",
   },
   {
     dest: "河口湖（富士山）",
     line: "富士回游，新宿 ⇄ 河口湖。JR 线路和富士急行线路均可使用周游券乘坐",
     rt: "¥8,400",
-    vs: "相当于周游券的 53%",
+    vs: "−¥7,600——单独买票",
     note: "按富士急行票价单程 ¥4,200（¥2,580 + ¥1,620），最快 1 小时 53 分。没有自由席，请先预订指定席。",
   },
   {
     dest: "轻井泽",
     line: "北陆新干线，东京 ⇄ 轻井泽",
     rt: "¥11,860",
-    vs: "相当于周游券的 74%",
+    vs: "−¥4,140——单独买票",
     note: "单程 ¥5,930：乘车券 ¥2,750 + 特急费 ¥3,180，指定席，平常期。",
   },
   {
@@ -131,49 +134,49 @@ const destinationRows = [
     dest: "越后汤泽",
     line: "上越新干线，东京 ⇄ 越后汤泽",
     rt: "¥13,400",
-    vs: "相当于周游券的 84%",
+    vs: "−¥2,600——单独买票",
     note: "单程 ¥6,700：¥3,520 + ¥3,180。该站全年开放，位于 GALA汤泽的前一站。",
   },
   {
     dest: "GALA汤泽（滑雪）",
     line: "上越新干线，东京 ⇄ GALA汤泽",
     rt: "¥14,260",
-    vs: "相当于周游券的 89%",
+    vs: "−¥1,740——单独买票",
     note: "单程 ¥7,130：¥3,850 + ¥3,280。GALA汤泽站仅在冬季和春季开放。",
   },
   {
     dest: "两趟：河口湖 + 轻井泽",
     line: "富士回游往返 + 北陆新干线往返",
     rt: "¥20,260",
-    vs: "比周游券多 ¥4,260",
+    vs: "+¥4,260——买周游券",
     note: "超过 ¥16,000 的最便宜组合。",
   },
   {
     dest: "两趟：河口湖 + GALA汤泽",
     line: "富士回游往返 + 上越新干线往返（冬季）",
     rt: "¥22,660",
-    vs: "比周游券多 ¥6,660",
+    vs: "+¥6,660——买周游券",
     note: "连续 3 天内安排一天富士山、一天滑雪。",
   },
   {
     dest: "两趟：GALA汤泽 + 日光",
     line: "JR 东日本官方公布的费用测算示例，指定席",
     rt: `约 ${MODEL_ROUTE}`,
-    vs: "比周游券多约 ¥5,500",
+    vs: "约 +¥5,500——买周游券",
     note: "JR 东日本为这张周游券公开的比较。",
   },
   {
     dest: "成田机场",
     line: "N'EX，成田机场 ⇄ 东京",
     rt: "¥5,200",
-    vs: "相当于周游券的 33%",
+    vs: "−¥10,800——买 N'EX 往返票",
     note: "按 N'EX 往返票计算。买两张单程票的话，到东京站单程 ¥3,140。",
   },
   {
     dest: "羽田机场",
     line: "东京单轨电车，羽田 ⇄ 滨松町",
     rt: "¥1,040",
-    vs: "相当于周游券的 7%",
+    vs: "−¥14,960",
     note: `单程 ¥520，13 分钟（东京单轨电车，${MONORAIL_CHECKED}核实）。`,
   },
 ];
@@ -511,15 +514,15 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年 JR东京广域周游券多少钱？",
-    a: "连续 3 天，12 岁及以上成人 ¥16,000，6～11 岁儿童 ¥8,000。JR 东日本自 2026 年 3 月 14 日起从 ¥15,000 和 ¥7,500 调整为现价，所以为 2026 年旅行写 ¥15,000 的页面是旧信息。0～5 岁儿童不单独占座就不需要购票。价格于 2026 年 11 月 28 日在 JR 东日本周游券页面再次核实。",
+    a: "连续 3 天，12 岁及以上成人 ¥16,000，6～11 岁儿童 ¥8,000。JR 东日本自 2026 年 3 月 14 日起从 ¥15,000 和 ¥7,500 调整为现价，所以为 2026 年旅行写 ¥15,000 的页面是旧信息。0～5 岁儿童不单独占座就不需要购票。价格于 2026 年 12 月 6 日在 JR 东日本周游券页面再次核实。",
   },
   {
     q: "JR东京广域周游券是否划算？",
-    a: "连续 3 天里有两趟长途一日游就划算，只有一趟就不划算。按 JR 东日本和富士急行的票价，从东京出发的往返是：乘富士回游到河口湖 ¥8,400，轻井泽 ¥11,860，越后汤泽 ¥13,400，GALA汤泽 ¥14,260（新干线电子票，指定席，平常期）。最便宜的组合河口湖 + 轻井泽是 ¥20,260，比 ¥16,000 的周游券多 ¥4,260；上述任一目的地的往返车费均不到 ¥16,000。周游券不能乘坐东京Metro、都营地铁和市区公交车，所以在东京市内度过的日子用不上。票价于 2026 年 11 月 28 日核实。",
+    a: "连续 3 天里有两趟长途一日游就划算，只有一趟就不划算。按 JR 东日本和富士急行的票价，从东京出发的往返是：乘富士回游到河口湖 ¥8,400，轻井泽 ¥11,860，越后汤泽 ¥13,400，GALA汤泽 ¥14,260（新干线电子票，指定席，平常期）。最便宜的组合河口湖 + 轻井泽是 ¥20,260，比 ¥16,000 的周游券多 ¥4,260；上述任一目的地的往返车费均不到 ¥16,000。周游券不能乘坐东京Metro、都营地铁和市区公交车，所以在东京市内度过的日子用不上。周游券价格和富士回游票价于 2026 年 12 月 6 日核实，新干线票价于 2026 年 11 月 28 日核实。",
   },
   {
     q: "东京广域周游券能去富士山和河口湖吗？",
-    a: "可以乘坐列车直达河口湖站。富士急行全线都包含在周游券内，所以可以使用周游券乘坐从新宿直达河口湖的富士回游特急普通车厢指定席。单独买票的话，按富士急行票价单程 ¥4,200（乘车券 ¥2,580 + 特急券 ¥1,620），最快 1 小时 53 分。富士回游没有自由席，请在上车前取得指定席券。周游券不能坐开往五合目的巴士，富士山特急、富士山景观特急（Fujisan View Express）和富士登山电车的指定席需另付费用。富士急行票价于 2026 年 11 月 10 日核实。",
+    a: "可以乘坐列车直达河口湖站。富士急行全线都包含在周游券内，所以可以使用周游券乘坐从新宿直达河口湖的富士回游特急普通车厢指定席。单独买票的话，按富士急行票价单程 ¥4,200（乘车券 ¥2,580 + 特急券 ¥1,620），最快 1 小时 53 分。富士回游没有自由席，请在上车前取得指定席券。周游券不能坐开往五合目的巴士，富士山特急、富士山景观特急（Fujisan View Express）和富士登山电车的指定席需另付费用。富士急行票价于 2026 年 12 月 6 日核实。",
   },
   {
     q: "JR东京广域周游券能坐新干线吗？",
@@ -596,7 +599,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             连续 3 天乘坐东京周边的 JR 东日本列车，河口湖、日光、轻井泽和 GALA汤泽都在周游券的适用范围内。本文整理了 JR 东日本的官方票价、周游券的适用范围，以及哪些往返行程使用周游券更划算。
           </p>
           <div className={styles.heroBadges}>
-            {[`${FARE_CHECKED}核实票价`, "JR 东日本官方票价", "是否划算的计算"].map((t) => (
+            {[`${R06}核实票价`, "JR 东日本官方票价", "是否划算的计算"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -632,7 +635,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR东京广域周游券</strong>2026 年成人 <strong>{ADULT}</strong>，6～11 岁儿童 {CHILD}（JR 东日本，{TODAY}核实），有效期为<strong>连续 3 天</strong>。可以乘坐东京周边的 JR 东日本列车（含新干线），一直到<strong>富士山与河口湖</strong>（富士急行）、<strong>日光</strong>、<strong>轻井泽</strong>、<strong>越后汤泽与 GALA汤泽</strong>、伊豆，以及<strong>成田和羽田</strong>两个机场。有<strong>两趟一日游</strong>就划算：最便宜的往返组合河口湖（¥8,400）加轻井泽（¥11,860）已经是 <strong>¥20,260</strong>，而上述任一目的地的往返车费均不到 {ADULT}。
+              <strong>JR东京广域周游券</strong>成人 <strong>{ADULT}</strong>（6～11 岁儿童 {CHILD}），可在<strong>连续 3 天</strong>内乘坐东京周边的 JR 东日本列车（含新干线），范围到<strong>富士山与河口湖</strong>、<strong>轻井泽</strong>、<strong>日光</strong>、<strong>GALA汤泽</strong>、伊豆和两个机场（JR 东日本，{R06}核实）。任何一趟往返都回不了本——最贵的东京–GALA汤泽往返是 <strong>¥14,260</strong>——但任意两趟就够：河口湖（¥8,400）加轻井泽（¥11,860）是 <strong>¥20,260</strong>，比周游券多 ¥4,260。
             </p>
             <p className={styles.verdictText}>
               这张周游券不能用于乘坐东海道新干线、东京Metro 和市区公交车，仅限持外国护照的旅客购买，并须在日本凭该护照领取。本页介绍的是 3 天的关东周游券；如果计划安排 5 天或 10 天的东北、新潟或长野长途旅行，<Link href="/zh-cn/guides/transport/jr-east-pass" style={textLink}>JR东日本铁路周游券</Link>连续 5 天 ¥35,000，10 天 ¥50,000（JR 东日本，{EAST_PASS_CHECKED}核实）。
@@ -669,7 +672,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             周游券区域从东京往西到河口湖，往北到日光，往西北到轻井泽和 GALA汤泽，往南到伊豆，并包括两个机场。下表列出根据各铁路运营商公布的票价计算，从东京出发、单独购票的成人往返车费。
           </p>
-          <Table head={["目的地", "从东京出发的线路", "不用周游券的往返票价", `与 ${ADULT} 周游券比较`, "详情"]}>
+          <Table head={["目的地", "从东京出发的线路", "普通往返票价", `与 ${ADULT} 周游券的差额`, "详情"]}>
             {destinationRows.map((row) => (
               <tr key={row.dest}>
                 <td className={styles.tdProvider}>{row.dest}</td>
@@ -681,7 +684,10 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{TODAY_ISO}。依据：<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>（周游券价格）、<a href={FUJIKYU_EXCURSION} target="_blank" rel="noopener noreferrer">fujikyu-railway.jp/fujikaiyuu/</a>（富士回游）与<a href={EKINET_HOKURIKU} target="_blank" rel="noopener noreferrer">eki-net 北陆新干线票价表</a>。新干线票价为 JR 东日本新干线电子票平常期普通车厢指定席的价格（特急附加费在旺季增加 ¥200，淡季减少 ¥200），乘车券采用 2026 年 3 月 14 日票价调整后的金额。出处：<a href={EKINET_JOETSU} target="_blank" rel="noopener noreferrer">eki-net 上越新干线票价表</a>、<a href={FARE_REVISION} target="_blank" rel="noopener noreferrer">JR 东日本 2026 年票价调整</a>与<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">JR 东日本周游券页面及区域图</a>。富士回游和 N&apos;EX 票价于{PRICE_CHECKED}核实。富士山、轻井泽或滑雪一日游的详细安排，请看<Link href="/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={textLink}>河口湖一日游</Link>、<Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={textLink}>轻井泽一日游（英文）</Link>和<Link href="/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={textLink}>GALA汤泽滑雪一日游</Link>攻略。
+            最近核实日期：{R06_ISO}。依据：<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>（周游券价格，{R06}核实）、<a href={FUJIKYU_EXCURSION} target="_blank" rel="noopener noreferrer">fujikyu-railway.jp/fujikaiyuu/</a>（富士回游，{R06}核实）与<a href={EKINET_HOKURIKU} target="_blank" rel="noopener noreferrer">eki-net 北陆新干线票价表</a>。新干线票价为{TODAY}读取的数据，是 JR 东日本新干线电子票平常期普通车厢指定席的价格（特急附加费在旺季增加 ¥200，淡季减少 ¥200），乘车券采用 2026 年 3 月 14 日票价调整后的金额。出处：<a href={EKINET_JOETSU} target="_blank" rel="noopener noreferrer">eki-net 上越新干线票价表</a>、<a href={FARE_REVISION} target="_blank" rel="noopener noreferrer">JR 东日本 2026 年票价调整</a>与<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">JR 东日本周游券页面及区域图</a>。富士回游和 N&apos;EX 票价于{PRICE_CHECKED}核实。富士山、轻井泽或滑雪一日游的详细安排，请看<Link href="/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={textLink}>河口湖一日游</Link>、<Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={textLink}>轻井泽一日游（英文）</Link>和<Link href="/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={textLink}>GALA汤泽滑雪一日游</Link>攻略。
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>2026 年的变化。</strong>JR 东日本 2026 年 1 月 28 日的新闻稿（JNTO 在<a href="https://www.japan.travel/en/ca/news/certain-jr-passes-are-about-to-get-more-convenient/" target="_blank" rel="noopener noreferrer">“Certain JR Passes Are About to Get More Convenient!”</a>中做了整理）将这张周游券从 ¥15,000 上调为 {ADULT}，适用于 2026 年 3 月 14 日起使用的周游券（与购买日期无关），N&apos;EX 往返票也从 ¥5,000 调为 ¥5,200。文中提到 2026 年 4 月 1 日起可在带护照读取器的售票机领取，对象是全国版 JAPAN RAIL PASS；JR东京广域周游券此前已可在这些售票机领取。关于这张周游券的座位预订，没有写明任何变化。{R06}读取。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -749,9 +755,9 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>价格</span>
-          <h2 className={styles.sectionTitle}>2026 年 JR东京广域周游券多少钱？</h2>
+          <h2 className={styles.sectionTitle}>JR东京广域周游券多少钱？</h2>
           <p className={styles.bodyText}>
-            连续 3 天，成人 {ADULT}，儿童 {CHILD}。你会看到其他金额，是因为价格调整：JR 东日本在推出新 JR EAST PASS 的同一轮调整中，于 <strong>2026 年 3 月 14 日</strong>上调了这张周游券的价格。
+            连续 3 天，成人 {ADULT}，6～11 岁儿童 {CHILD}（JR 东日本，{R06}核实）。你会看到其他金额，是因为价格调整：JR 东日本在推出新 JR EAST PASS 的同一轮调整中，于 <strong>2026 年 3 月 14 日</strong>上调了这张周游券的价格。
           </p>
           <Table head={["项目", "金额", "附带条件"]}>
             {priceRows.map((row) => (
@@ -763,14 +769,17 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{TODAY_ISO}。依据：<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>。价格于{TODAY}在 JR 东日本周游券页面再次核实，有效期和购买资格于{CHECKED}核实；¥15,000 调整为 {ADULT} 出自 2026 年 1 月 28 日关于新设与调整周游券的新闻稿。6 岁以下的规定以 Klook 商品页为准。全国版周游券、2026 年 10 月涨价以及是否划算的计算，请看<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 价格攻略（英文）</Link>。
+            最近核实日期：{R06_ISO}。依据：<a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>。价格于{R06}在 JR 东日本周游券页面再次核实，有效期和购买资格于{CHECKED}核实；¥15,000 调整为 {ADULT} 出自 2026 年 1 月 28 日关于新设与调整周游券的新闻稿。6 岁以下的规定以 Klook 商品页为准。全国版周游券、2026 年 10 月涨价以及是否划算的计算，请看<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 价格攻略（英文）</Link>。
           </p>
         </section>
 
         {/* Coverage */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>适用范围</span>
-          <h2 className={styles.sectionTitle}>JR东京广域周游券实际能坐哪些车？</h2>
+          <h2 className={styles.sectionTitle}>JR东京广域周游券的适用范围是什么？（线路图）</h2>
+          <p className={styles.bodyText}>
+            关东地区的 JR 东日本列车（含新干线），范围到河口湖、轻井泽、GALA汤泽、日光、草津和伊豆，另含富士急行、伊豆急行、东京单轨电车、临海线和上信电铁；不含东海道新干线、隼号（Hayabusa）和小町号（Komachi），也不含任何地铁。JR 东日本周游券页面上的线路图标出了边界车站，一日游目的地靠近边缘时请打开确认。
+          </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             按 JR 东日本的说明，周游券适用于路线图区域内 JR 东日本线路上普通、快速、急行、特急列车（含新干线）普通车厢的指定席与自由席，以及富士急行、伊豆急行、东京临海高速铁道（临海线）、东京单轨电车、上信电铁<strong>全线</strong>，还有大宫至铁道博物馆之间的埼玉新都市交通（New Shuttle）。是否值得购买，往往取决于行程中有哪些线路不适用这张周游券，所以请先看表格下半部分。
           </p>
@@ -989,7 +998,10 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
         {/* Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比较</span>
-          <h2 className={styles.sectionTitle}>该买东京广域周游券、JR EAST PASS 还是 JR Pass？</h2>
+          <h2 className={styles.sectionTitle}>JR东京广域周游券和 JR Pass 比，该买哪个？</h2>
+          <p className={styles.bodyText}>
+            行程只在东京周边，就买 3 天 {ADULT} 的 JR东京广域周游券；7 天的 JAPAN RAIL PASS 网上购买 ¥50,000，只有路线包含京都或大阪时才划算，因为东海道新干线从不在 JR 东日本的周游券范围内。要去仙台、青森、新潟或长野并用 5 天或 10 天，则介于两者之间的 JR EAST PASS（¥35,000／¥50,000）更合适。
+          </p>
           <Table head={["周游券", "价格（成人）", "有效期", "适用范围", "适合谁"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>

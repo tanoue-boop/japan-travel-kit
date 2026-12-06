@@ -106,6 +106,19 @@ import { hreflangLinks } from "../../../components/Hreflang";
  * The map table became the "which day trips pay it back" table, with the
  * Klook pass and a same-day block straight under it; a winter ski section
  * (GALA Yuzawa + Karuizawa Prince) was added.
+ *
+ * Rank fix, 6 Dec 2026 (task-jtk-20261206-R06). Title now carries the ¥16,000
+ * price; the map table's comparison column is the yen difference against the
+ * pass rather than a percentage. Re-checked that day: ¥16,000 / ¥8,000 (jreast.co.jp
+ * search index: pass page and the 28 Jan 2026 press release) and Fujikyu's
+ * Fuji Kaiyu page (¥4,200 = ¥2,580 + ¥1,620, 4 round trips a day). JNTO's
+ * "Certain JR Passes Are About to Get More Convenient!" (6 Feb 2026) was read
+ * by node fetch: for this pass it lists only the ¥15,000 → ¥16,000 revision
+ * (valid from 14 Mar 2026 regardless of purchase date); the passport-reader
+ * machine pick-up it announces from 1 Apr 2026 is for the nationwide JAPAN
+ * RAIL PASS. No change to seat reservation is stated. eki-net PDFs returned 403
+ * that day, so the shinkansen fares stay as read on 28 Nov and Nikko is still
+ * priced only inside JR East's ¥21,500 example.
  * ---------------------------------------------------------------------------
  */
 
@@ -129,9 +142,13 @@ const FARE_CHECKED = checkedLabel(FARE_CHECKED_ISO);
 const TODAY_ISO = "2026-11-28";
 const TODAY = checkedLabel(TODAY_ISO);
 
-const TITLE = "JR Tokyo Wide Pass 2026: Price, Map & Is It Worth It?";
+/** R06 (6 Dec 2026): pass price via the jreast.co.jp search index, Fujikyu's Fuji Kaiyu page (node fetch) and JNTO's note on the 2026 changes. */
+const R06_ISO = "2026-12-06";
+const R06 = checkedLabel(R06_ISO);
+
+const TITLE = "JR Tokyo Wide Pass 2026: ¥16,000 Price, Map & Worth It?";
 const DESCRIPTION =
-  "JR Tokyo Wide Pass 2026: ¥16,000 for 3 days. Kawaguchiko ¥8,400 + Karuizawa ¥11,860 return = ¥20,260, so two day trips pay it back. Shinkansen, Nikko, ski.";
+  "JR Tokyo Wide Pass 2026 price: ¥16,000 for 3 days. Coverage map and fares: Kawaguchiko ¥8,400 + Karuizawa ¥11,860 return = ¥20,260, so two day trips pay.";
 
 /**
  * The map table: each named destination, its line, and the round trip it
@@ -142,21 +159,21 @@ const destinationRows = [
     dest: "Bottom line",
     line: "Any two of the four day trips — Kawaguchiko, Karuizawa, Nikko, Echigo-Yuzawa / GALA Yuzawa",
     rt: "¥20,260 or more",
-    vs: "✓ Buy the pass",
+    vs: "+¥4,260 or more — ✓ buy the pass",
     note: "The cheapest priced pair — Kawaguchiko ¥8,400 + Karuizawa ¥11,860 — is ¥4,260 over the ¥16,000 3-day pass. One round trip on its own never reaches ¥16,000; the dearest, GALA Yuzawa, is ¥14,260.",
   },
   {
     dest: "Kawaguchiko (Mt Fuji)",
     line: "Fuji Excursion, Shinjuku ⇄ Kawaguchiko — JR plus Fujikyu, both on the pass",
     rt: "¥8,400",
-    vs: "53% of the pass",
+    vs: "−¥7,600 — buy the ticket",
     note: "¥4,200 each way on Fujikyu's fares (¥2,580 + ¥1,620), 1 hr 53 min at the fastest. No non-reserved car, so reserve first.",
   },
   {
     dest: "Karuizawa",
     line: "Hokuriku Shinkansen, Tokyo ⇄ Karuizawa",
     rt: "¥11,860",
-    vs: "74% of the pass",
+    vs: "−¥4,140 — buy the ticket",
     note: "¥5,930 one way: ¥2,750 fare + ¥3,180 limited express charge, reserved seat, regular season.",
   },
   {
@@ -170,49 +187,49 @@ const destinationRows = [
     dest: "Echigo-Yuzawa",
     line: "Joetsu Shinkansen, Tokyo ⇄ Echigo-Yuzawa",
     rt: "¥13,400",
-    vs: "84% of the pass",
+    vs: "−¥2,600 — buy the ticket",
     note: "¥6,700 one way: ¥3,520 + ¥3,180. A year-round station, one stop short of GALA.",
   },
   {
     dest: "GALA Yuzawa (ski)",
     line: "Joetsu Shinkansen, Tokyo ⇄ GALA Yuzawa",
     rt: "¥14,260",
-    vs: "89% of the pass",
+    vs: "−¥1,740 — buy the ticket",
     note: "¥7,130 one way: ¥3,850 + ¥3,280. GALA Yuzawa station opens in winter and spring only.",
   },
   {
     dest: "Two trips: Kawaguchiko + Karuizawa",
     line: "Fuji Excursion return + Hokuriku Shinkansen return",
     rt: "¥20,260",
-    vs: "+¥4,260 vs the pass",
+    vs: "+¥4,260 — buy the pass",
     note: "The cheapest pair that clears ¥16,000.",
   },
   {
     dest: "Two trips: Kawaguchiko + GALA Yuzawa",
     line: "Fuji Excursion return + Joetsu Shinkansen return (winter)",
     rt: "¥22,660",
-    vs: "+¥6,660 vs the pass",
+    vs: "+¥6,660 — buy the pass",
     note: "A Fuji day and a ski day in the same three days.",
   },
   {
     dest: "Two trips: GALA Yuzawa + Nikko",
     line: "JR East's own worked example, reserved seats",
     rt: `About ${MODEL_ROUTE}`,
-    vs: "About +¥5,500 vs the pass",
+    vs: "About +¥5,500 — buy the pass",
     note: "The comparison JR East itself publishes for this pass.",
   },
   {
     dest: "Narita Airport",
     line: "N'EX, Narita Airport ⇄ Tokyo",
     rt: "¥5,200",
-    vs: "33% of the pass",
+    vs: "−¥10,800 — buy the N'EX round trip",
     note: "The N'EX round-trip ticket. As two singles it is ¥3,140 each way to Tokyo Station.",
   },
   {
     dest: "Haneda Airport",
     line: "Tokyo Monorail, Haneda ⇄ Hamamatsucho",
     rt: "¥1,040",
-    vs: "7% of the pass",
+    vs: "−¥14,960",
     note: `¥520 each way, 13 minutes (Tokyo Monorail, read ${MONORAIL_CHECKED}).`,
   },
 ];
@@ -606,15 +623,15 @@ const buySteps = [
 const faqItems = [
   {
     q: "How much is the JR Tokyo Wide Pass in 2026?",
-    a: "¥16,000 for an adult aged 12 or over and ¥8,000 for a child aged 6 to 11, for three consecutive days. JR East has charged that since 14 March 2026, when the pass went up from ¥15,000 and ¥7,500, so a page quoting ¥15,000 for 2026 travel is out of date. Children aged 0 to 5 need no ticket unless they occupy a separate seat. The price was re-checked on JR East's pass page on 28 November 2026.",
+    a: "¥16,000 for an adult aged 12 or over and ¥8,000 for a child aged 6 to 11, for three consecutive days. JR East has charged that since 14 March 2026, when the pass went up from ¥15,000 and ¥7,500, so a page quoting ¥15,000 for 2026 travel is out of date. Children aged 0 to 5 need no ticket unless they occupy a separate seat. The price was re-checked on JR East's pass page on 6 December 2026.",
   },
   {
     q: "Is the JR Tokyo Wide Pass worth it?",
-    a: "Yes, if your three consecutive days hold two long day trips; no, if they hold one. On JR East's and Fujikyu's own fares, the round trips from Tokyo are ¥8,400 to Kawaguchiko on the Fuji Excursion, ¥11,860 to Karuizawa, ¥13,400 to Echigo-Yuzawa and ¥14,260 to GALA Yuzawa (shinkansen e-ticket, reserved seat, regular season). The cheapest pair, Kawaguchiko plus Karuizawa, is ¥20,260 — ¥4,260 more than the ¥16,000 pass — while no single round trip reaches ¥16,000. The pass covers no Tokyo Metro, Toei subway or city bus, so it does nothing for days spent inside Tokyo. Fares checked 28 November 2026.",
+    a: "Yes, if your three consecutive days hold two long day trips; no, if they hold one. On JR East's and Fujikyu's own fares, the round trips from Tokyo are ¥8,400 to Kawaguchiko on the Fuji Excursion, ¥11,860 to Karuizawa, ¥13,400 to Echigo-Yuzawa and ¥14,260 to GALA Yuzawa (shinkansen e-ticket, reserved seat, regular season). The cheapest pair, Kawaguchiko plus Karuizawa, is ¥20,260 — ¥4,260 more than the ¥16,000 pass — while no single round trip reaches ¥16,000. The pass covers no Tokyo Metro, Toei subway or city bus, so it does nothing for days spent inside Tokyo. Pass price and Fuji Excursion fare checked 6 December 2026; shinkansen fares 28 November 2026.",
   },
   {
     q: "Does the Tokyo Wide Pass cover Mt Fuji / Kawaguchiko?",
-    a: "Yes, as far as Kawaguchiko station. The whole Fujikyu Railway is on the pass, so the Fuji Excursion limited express from Shinjuku through to Kawaguchiko is covered in a reserved ordinary-car seat; bought separately it is ¥4,200 each way on Fujikyu's fares (¥2,580 basic fare plus ¥1,620 limited express ticket), fastest 1 hour 53 minutes. The Fuji Excursion has no non-reserved car, so get the seat ticket issued before boarding. The pass does not cover the buses up to the Fifth Station, and reserved seats on the Fujisan Express, Fujisan View Express and Fuji Tozan Densha carry an extra fee. Fujikyu fares checked 10 November 2026.",
+    a: "Yes, as far as Kawaguchiko station. The whole Fujikyu Railway is on the pass, so the Fuji Excursion limited express from Shinjuku through to Kawaguchiko is covered in a reserved ordinary-car seat; bought separately it is ¥4,200 each way on Fujikyu's fares (¥2,580 basic fare plus ¥1,620 limited express ticket), fastest 1 hour 53 minutes. The Fuji Excursion has no non-reserved car, so get the seat ticket issued before boarding. The pass does not cover the buses up to the Fifth Station, and reserved seats on the Fujisan Express, Fujisan View Express and Fuji Tozan Densha carry an extra fee. Fujikyu fares checked 6 December 2026.",
   },
   {
     q: "Does the JR Tokyo Wide Pass cover the Shinkansen?",
@@ -716,14 +733,14 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            JR Tokyo Wide Pass 2026: <br />Price, Map &amp; Is It Worth It?
+            JR Tokyo Wide Pass 2026: <br />¥16,000 Price, Coverage Map &amp; Is It Worth It?
           </h1>
           <p className={styles.heroSubtitle}>
             Three consecutive days of JR East trains around Tokyo — Kawaguchiko, Nikko, Karuizawa and GALA Yuzawa
             included. Here is what JR East charges, where the pass goes, and the round trips that pay it back.
           </p>
           <div className={styles.heroBadges}>
-            {[`Prices checked ${FARE_CHECKED}`, "Official JR East fares", "Break-even arithmetic"].map((t) => (
+            {[`Prices checked ${R06}`, "Official JR East fares", "Break-even arithmetic"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -768,14 +785,13 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>JR Tokyo Wide Pass</strong> costs <strong>{ADULT}</strong> for an adult and {CHILD} for a
-              child aged 6 to 11 in 2026 (JR East, checked {TODAY}), and it is valid for <strong>three
-              consecutive days</strong>. It covers JR East trains around Tokyo, shinkansen included, out to
-              <strong> Mt Fuji and Kawaguchiko</strong> (Fujikyu Railway), <strong>Nikko</strong>,{" "}
-              <strong>Karuizawa</strong>, <strong>Echigo-Yuzawa and GALA Yuzawa</strong>, Izu, and both{" "}
-              <strong>Narita and Haneda</strong> airports. It pays off on <strong>two day trips</strong>: the cheapest
-              pair of round trips, Kawaguchiko (¥8,400) plus Karuizawa (¥11,860), already comes to{" "}
-              <strong>¥20,260</strong>, while no single round trip reaches {ADULT}.
+              The <strong>JR Tokyo Wide Pass</strong> costs <strong>{ADULT}</strong> for an adult ({CHILD} for a
+              child aged 6 to 11) for <strong>three consecutive days</strong> of JR East trains around Tokyo, shinkansen
+              included, out to <strong>Mt Fuji and Kawaguchiko</strong>, <strong>Karuizawa</strong>,{" "}
+              <strong>Nikko</strong>, <strong>GALA Yuzawa</strong>, Izu and both airports (JR East, checked {R06}). No
+              single round trip pays it back — the dearest, Tokyo–GALA Yuzawa, is <strong>¥14,260</strong> — but any
+              two do: Kawaguchiko (¥8,400) plus Karuizawa (¥11,860) is <strong>¥20,260</strong>, ¥4,260 more than the
+              pass.
             </p>
             <p className={styles.verdictText}>
               It never covers the Tokaido Shinkansen, the Tokyo Metro or a city bus, and it is sold only to holders of a
@@ -858,7 +874,7 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Destination", "Line from Tokyo", "Round trip without the pass", `vs the ${ADULT} pass`, "Detail"].map((h) => (
+                    {["Destination", "Line from Tokyo", "Normal round-trip fare", `Difference vs the ${ADULT} pass`, "Detail"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -878,19 +894,19 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {TODAY_ISO} —{" "}
+            Last checked: {R06_ISO} —{" "}
             <a href="https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html" target="_blank" rel="noopener noreferrer">
               jreast.co.jp/en/multi/pass/tokyowidepass.html
             </a>{" "}
-            (pass price),{" "}
+            (pass price, checked {R06}),{" "}
             <a href="https://www.fujikyu-railway.jp/fujikaiyuu/" target="_blank" rel="noopener noreferrer">
               fujikyu-railway.jp/fujikaiyuu/
             </a>{" "}
-            (Fuji Excursion) and{" "}
+            (Fuji Excursion, checked {R06}) and{" "}
             <a href="https://www.eki-net.com/top/e-ticket/pdf/hokuriku_normal.pdf" target="_blank" rel="noopener noreferrer">
               eki-net Hokuriku Shinkansen fare table
             </a>
-            . Shinkansen fares are JR East&apos;s Shinkansen e-ticket price for a
+            . Shinkansen fares as read on {TODAY}; they are JR East&apos;s Shinkansen e-ticket price for a
             reserved ordinary seat in the regular season (the charge is ¥200 more in peak season and ¥200 less in the
             off-peak), using the basic fares in force since the 14 March 2026 fare revision — sources:{" "}
             <a href="https://www.eki-net.com/top/e-ticket/pdf_pr/joetsu_normal.pdf" target="_blank" rel="noopener noreferrer">
@@ -918,6 +934,16 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
               GALA Yuzawa ski day trip
             </Link>{" "}
             guides.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>What changed in 2026.</strong> JR East&apos;s 28 January 2026 press release, summarised by JNTO in{" "}
+            <a href="https://www.japan.travel/en/ca/news/certain-jr-passes-are-about-to-get-more-convenient/" target="_blank" rel="noopener noreferrer">
+              &quot;Certain JR Passes Are About to Get More Convenient!&quot;
+            </a>
+            , raised this pass from ¥15,000 to {ADULT} for passes valid from 14 March 2026, whatever the purchase date,
+            and the N&apos;EX round trip from ¥5,000 to ¥5,200. The passport-reader ticket machines it announces for
+            pick-up from 1 April 2026 are for the nationwide JAPAN RAIL PASS; the JR Tokyo Wide Pass could already be
+            collected at them. No change to seat reservations on this pass is stated. Read {R06}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrTokyoWidePass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -955,9 +981,9 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How Much Is the JR Tokyo Wide Pass in 2026?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is the JR Tokyo Wide Pass?</h2>
           <p className={styles.bodyText}>
-            {ADULT} for an adult, {CHILD} for a child, three consecutive days. The reason you will see other numbers
+            {ADULT} for an adult and {CHILD} for a child aged 6 to 11, for three consecutive days (JR East, checked {R06}). The reason you will see other numbers
             quoted is a price revision: JR East raised the pass on <strong>14 March 2026</strong>, in the same round of
             changes that created the new JR EAST PASS.
           </p>
@@ -984,11 +1010,11 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {TODAY_ISO} —{" "}
+            Last checked: {R06_ISO} —{" "}
             <a href="https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html" target="_blank" rel="noopener noreferrer">
               jreast.co.jp/en/multi/pass/tokyowidepass.html
             </a>
-            . Prices re-checked on JR East&apos;s own pass page on {TODAY}; validity and eligibility read on {CHECKED}; the ¥15,000 to{" "}
+            . Prices re-checked on JR East&apos;s own pass page on {R06}; validity and eligibility read on {CHECKED}; the ¥15,000 to{" "}
             {ADULT} change comes from its 28 January 2026 press release on new and revised passes. The under-six rule is
             as Klook&apos;s listing states it. For the nationwide pass, its October 2026 price rise and its break-even calculator, see our{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
@@ -1002,7 +1028,13 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
         {/* Coverage */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>What it covers</span>
-          <h2 className={styles.sectionTitle}>What Does the JR Tokyo Wide Pass Actually Cover?</h2>
+          <h2 className={styles.sectionTitle}>What Does the JR Tokyo Wide Pass Cover? (Coverage Map)</h2>
+          <p className={styles.bodyText}>
+            JR East trains in the Kanto area — shinkansen included — out to Kawaguchiko, Karuizawa, GALA Yuzawa, Nikko,
+            Kusatsu and Izu, plus Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai and Joshin Dentetsu; not the Tokaido
+            Shinkansen, the Hayabusa or Komachi, or any subway. The coverage map on JR East&apos;s pass page marks the
+            boundary stations, so open it if a day trip sits near the edge.
+          </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             JR East&apos;s own wording is that the pass is valid for reserved and non-reserved seats in ordinary cars of
             local, rapid, express and limited express trains — shinkansen included — on JR East lines inside the area on
@@ -1471,7 +1503,13 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
         {/* Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Should I Get the Tokyo Wide Pass, the JR EAST PASS or the JR Pass?</h2>
+          <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass vs JR Pass: Which Should I Buy?</h2>
+          <p className={styles.bodyText}>
+            The JR Tokyo Wide Pass at {ADULT} for 3 days, if the trip stays around Tokyo; the 7-day JAPAN RAIL PASS
+            costs ¥50,000 online and only pays once Kyoto or Osaka is on the route, because the Tokaido Shinkansen is
+            never on a JR East pass. For Sendai, Aomori, Niigata or Nagano over 5 or 10 days, the JR EAST PASS
+            (¥35,000 / ¥50,000) sits in between.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

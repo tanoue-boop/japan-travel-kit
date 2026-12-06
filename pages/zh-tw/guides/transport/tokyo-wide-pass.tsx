@@ -51,10 +51,10 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/tokyo-wide-pass";
-const TITLE = "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算";
-const H1 = "JR東京廣域周遊券 2026：價格、適用範圍與是否划算？";
+const TITLE = "JR東京廣域周遊券 2026：¥16,000 價格、路線圖與是否划算";
+const H1 = "JR東京廣域周遊券 2026：¥16,000 價格、適用範圍路線圖與是否划算？";
 const DESC =
-  "JR東京廣域周遊券價格為 3 天 ¥16,000。河口湖 ¥8,400 + 輕井澤 ¥11,860 來回 = ¥20,260，兩趟一日遊就划算。新幹線、日光與滑雪一次整理。";
+  "JR東京廣域周遊券價格 3 天 ¥16,000。範圍路線圖與票價：河口湖 ¥8,400 + 輕井澤 ¥11,860 來回 = ¥20,260，兩趟一日遊就划算。";
 
 const CHECKED = dateLabel("2026-10-30", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-10", LOCALE);
@@ -65,6 +65,9 @@ const FARE_CHECKED = dateLabel("2026-11-19", LOCALE);
 const FARE_CHECKED_ISO = "2026-11-19";
 const TODAY = dateLabel("2026-11-28", LOCALE);
 const TODAY_ISO = "2026-11-28";
+/** R06 (6 Dec 2026): pass price, Fuji Excursion fare and JNTO's note on the 2026 changes re-read. */
+const R06 = dateLabel("2026-12-06", LOCALE);
+const R06_ISO = "2026-12-06";
 const EAST_PASS_CHECKED = dateLabel("2026-11-17", LOCALE);
 
 const ADULT = "¥16,000";
@@ -104,21 +107,21 @@ const destinationRows = [
     dest: "結論",
     line: "河口湖、輕井澤、日光、越後湯澤／GALA湯澤 4 個目的地中任選兩處安排一日遊",
     rt: "¥20,260 以上",
-    vs: "✓ 買周遊券",
+    vs: "+¥4,260 以上，✓ 買周遊券",
     note: "已確認票價中最便宜的組合「河口湖 ¥8,400 + 輕井澤 ¥11,860」，比 3 日券 ¥16,000 多 ¥4,260。只安排一趟來回行程，車資不會達到 ¥16,000，最貴的 GALA湯澤也只有 ¥14,260。",
   },
   {
     dest: "河口湖（富士山）",
     line: "富士回遊，新宿 ⇄ 河口湖。JR 路段與富士急行線路段皆可使用周遊券搭乘",
     rt: "¥8,400",
-    vs: "周遊券的 53%",
+    vs: "−¥7,600，買單程車票",
     note: "依富士急行票價，單程 ¥4,200（¥2,580 + ¥1,620），最快 1 小時 53 分。沒有自由席，請先劃指定席。",
   },
   {
     dest: "輕井澤",
     line: "北陸新幹線，東京 ⇄ 輕井澤",
     rt: "¥11,860",
-    vs: "周遊券的 74%",
+    vs: "−¥4,140，買單程車票",
     note: "單程 ¥5,930：基本票價 ¥2,750 + 特急費用 ¥3,180，指定席、一般期間。",
   },
   {
@@ -132,49 +135,49 @@ const destinationRows = [
     dest: "越後湯澤",
     line: "上越新幹線，東京 ⇄ 越後湯澤",
     rt: "¥13,400",
-    vs: "周遊券的 84%",
+    vs: "−¥2,600，買單程車票",
     note: "單程 ¥6,700：¥3,520 + ¥3,180。車站全年開放，位於 GALA湯澤的前一站。",
   },
   {
     dest: "GALA湯澤（滑雪）",
     line: "上越新幹線，東京 ⇄ GALA湯澤",
     rt: "¥14,260",
-    vs: "周遊券的 89%",
+    vs: "−¥1,740，買單程車票",
     note: "單程 ¥7,130：¥3,850 + ¥3,280。GALA湯澤站僅於冬季及春季開放。",
   },
   {
     dest: "兩趟：河口湖 + 輕井澤",
     line: "富士回遊來回 + 北陸新幹線來回",
     rt: "¥20,260",
-    vs: "比周遊券多 ¥4,260",
+    vs: "+¥4,260，買周遊券",
     note: "超過 ¥16,000 的最便宜組合。",
   },
   {
     dest: "兩趟：河口湖 + GALA湯澤",
     line: "富士回遊來回 + 上越新幹線來回（冬季）",
     rt: "¥22,660",
-    vs: "比周遊券多 ¥6,660",
+    vs: "+¥6,660，買周遊券",
     note: "在連續 3 天內，安排一天遊覽富士山、一天滑雪。",
   },
   {
     dest: "兩趟：GALA湯澤 + 日光",
     line: "JR 東日本官方公布的車資試算範例，指定席",
     rt: `約 ${MODEL_ROUTE}`,
-    vs: "比周遊券多約 ¥5,500",
+    vs: "約 +¥5,500，買周遊券",
     note: "JR 東日本針對這張周遊券公開的比較。",
   },
   {
     dest: "成田機場",
     line: "N'EX，成田機場 ⇄ 東京",
     rt: "¥5,200",
-    vs: "周遊券的 33%",
+    vs: "−¥10,800，買 N'EX 來回車票",
     note: "以 N'EX 來回車票計算。分開買兩張單程票，到東京車站單程 ¥3,140。",
   },
   {
     dest: "羽田機場",
     line: "東京單軌電車，羽田 ⇄ 濱松町",
     rt: "¥1,040",
-    vs: "周遊券的 7%",
+    vs: "−¥14,960",
     note: `單程 ¥520，13 分鐘（東京單軌電車，${MONORAIL_CHECKED}確認）。`,
   },
 ];
@@ -512,15 +515,15 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年 JR東京廣域周遊券的價格是多少？",
-    a: "連續 3 天，12 歲以上成人 ¥16,000，6～11 歲兒童 ¥8,000。JR 東日本自 2026 年 3 月 14 日起由 ¥15,000 與 ¥7,500 調漲為此價格，因此寫著 2026 年旅行 ¥15,000 的頁面是舊資訊。0～5 歲不單獨占用座位就不需購票。價格已於 2026 年 11 月 28 日在 JR 東日本周遊券頁面再次確認。",
+    a: "連續 3 天，12 歲以上成人 ¥16,000，6～11 歲兒童 ¥8,000。JR 東日本自 2026 年 3 月 14 日起由 ¥15,000 與 ¥7,500 調漲為此價格，因此寫著 2026 年旅行 ¥15,000 的頁面是舊資訊。0～5 歲不單獨占用座位就不需購票。價格已於 2026 年 12 月 6 日在 JR 東日本周遊券頁面再次確認。",
   },
   {
     q: "JR東京廣域周遊券划算嗎？",
-    a: "連續 3 天內有兩趟長程一日遊就划算，只有一趟則不划算。依 JR 東日本與富士急行的票價，從東京出發的來回票價為：搭富士回遊到河口湖 ¥8,400、輕井澤 ¥11,860、越後湯澤 ¥13,400、GALA湯澤 ¥14,260（新幹線電子車票、指定席、一般期間）。最便宜的組合河口湖 + 輕井澤為 ¥20,260，比 ¥16,000 的周遊券多 ¥4,260；上述任一目的地的來回車資都不到 ¥16,000。周遊券不能搭東京地下鐵、都營地下鐵或市區公車，在東京市區度過的日子用不上。票價於 2026 年 11 月 28 日確認。",
+    a: "連續 3 天內有兩趟長程一日遊就划算，只有一趟則不划算。依 JR 東日本與富士急行的票價，從東京出發的來回票價為：搭富士回遊到河口湖 ¥8,400、輕井澤 ¥11,860、越後湯澤 ¥13,400、GALA湯澤 ¥14,260（新幹線電子車票、指定席、一般期間）。最便宜的組合河口湖 + 輕井澤為 ¥20,260，比 ¥16,000 的周遊券多 ¥4,260；上述任一目的地的來回車資都不到 ¥16,000。周遊券不能搭東京地下鐵、都營地下鐵或市區公車，在東京市區度過的日子用不上。周遊券價格與富士回遊票價於 2026 年 12 月 6 日確認，新幹線票價於 2026 年 11 月 28 日確認。",
   },
   {
     q: "東京廣域周遊券可以去富士山、河口湖嗎？",
-    a: "可以，到河口湖站為止。富士急行全線都在周遊券範圍內，因此從新宿直通河口湖的富士回遊特急可搭普通車廂指定席；單獨購買依富士急行票價為單程 ¥4,200（基本票價 ¥2,580 + 特急券 ¥1,620），最快 1 小時 53 分。富士回遊沒有自由席車廂，請在上車前取得指定席券。上五合目的巴士不適用，富士山特急、富士山景觀特急（Fujisan View Express）與富士登山電車的指定席需另付費用。富士急行票價於 2026 年 11 月 10 日確認。",
+    a: "可以，到河口湖站為止。富士急行全線都在周遊券範圍內，因此從新宿直通河口湖的富士回遊特急可搭普通車廂指定席；單獨購買依富士急行票價為單程 ¥4,200（基本票價 ¥2,580 + 特急券 ¥1,620），最快 1 小時 53 分。富士回遊沒有自由席車廂，請在上車前取得指定席券。上五合目的巴士不適用，富士山特急、富士山景觀特急（Fujisan View Express）與富士登山電車的指定席需另付費用。富士急行票價於 2026 年 12 月 6 日確認。",
   },
   {
     q: "JR東京廣域周遊券可以搭新幹線嗎？",
@@ -598,7 +601,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             東日本的官方票價、周遊券的適用範圍，以及哪些來回行程使用周遊券更划算。
           </p>
           <div className={styles.heroBadges}>
-            {[`${FARE_CHECKED}確認票價`, "JR 東日本官方票價", "是否划算的計算"].map((t) => (
+            {[`${R06}確認票價`, "JR 東日本官方票價", "是否划算的計算"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -634,12 +637,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR東京廣域周遊券</strong> 2026 年成人 <strong>{ADULT}</strong>、6～11 歲兒童 {CHILD}（JR 東日本，
-              {TODAY}確認），<strong>連續 3 天</strong>有效。可搭東京周邊含新幹線的 JR 東日本列車，前往
-              <strong>富士山與河口湖</strong>（富士急行）、<strong>日光</strong>、<strong>輕井澤</strong>、
-              <strong>越後湯澤與 GALA湯澤</strong>、伊豆，以及<strong>成田與羽田</strong>兩座機場。
-              <strong>兩趟一日遊</strong>就划算：最便宜的來回組合河口湖（¥8,400）加輕井澤（¥11,860）已達{" "}
-              <strong>¥20,260</strong>，而上述任一目的地的來回車資都不到 {ADULT}。
+              <strong>JR東京廣域周遊券</strong>成人 <strong>{ADULT}</strong>（6～11 歲兒童 {CHILD}），<strong>連續 3 天</strong>可搭東京周邊含新幹線的 JR 東日本列車，前往<strong>富士山與河口湖</strong>、<strong>輕井澤</strong>、<strong>日光</strong>、<strong>GALA湯澤</strong>、伊豆與兩座機場（JR 東日本，{R06}確認）。只跑一趟來回回不了本——最貴的東京–GALA湯澤為 <strong>¥14,260</strong>——但任兩趟就划算：河口湖（¥8,400）加輕井澤（¥11,860）為 <strong>¥20,260</strong>，比周遊券多 ¥4,260。
             </p>
             <p className={styles.verdictText}>
               不能搭東海道新幹線、東京地下鐵或市區公車，僅限持非日本護照的旅客購買，並在日本憑該護照兌換。本頁介紹的是 3
@@ -682,7 +680,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             周遊券範圍從東京往西到河口湖、往北到日光、往西北到輕井澤與 GALA湯澤、往南到伊豆，以及兩座機場。下表列出依各鐵路公司公布的票價計算，從東京出發、單獨購票的成人來回車資。
           </p>
-          <Table head={["目的地", "從東京出發的路線", "不用周遊券的來回票價", `與 ${ADULT} 周遊券比較`, "說明"]}>
+          <Table head={["目的地", "從東京出發的路線", "一般來回票價", `與 ${ADULT} 周遊券的差額`, "說明"]}>
             {destinationRows.map((row) => (
               <tr key={row.dest}>
                 <td className={styles.tdProvider}>{row.dest}</td>
@@ -694,13 +692,13 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核實日期：{TODAY_ISO}。依據{" "}
+            最近核實日期：{R06_ISO}。依據{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>
-            （周遊券價格）、
+            （周遊券價格，{R06}確認）、
             <a href={FUJIKYU_EXCURSION} target="_blank" rel="noopener noreferrer">fujikyu-railway.jp/fujikaiyuu/</a>
-            （富士回遊）與{" "}
+            （富士回遊，{R06}確認）與{" "}
             <a href={EKINET_HOKURIKU} target="_blank" rel="noopener noreferrer">eki-net 北陸新幹線票價表</a>。
-            新幹線票價為 JR 東日本新幹線電子車票價格，一般期間普通車廂指定席（特急費用於旺季加收 ¥200、淡季減收
+            新幹線票價為{TODAY}讀取的 JR 東日本新幹線電子車票價格，一般期間普通車廂指定席（特急費用於旺季加收 ¥200、淡季減收
             ¥200），基本票價採 2026 年 3 月 14 日票價調整後的金額。出處：
             <a href={EKINET_JOETSU} target="_blank" rel="noopener noreferrer">eki-net 上越新幹線票價表</a>、
             <a href={FARE_REVISION} target="_blank" rel="noopener noreferrer">JR 東日本 2026 年票價調整</a>與
@@ -718,6 +716,9 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
               GALA湯澤滑雪一日遊
             </Link>
             攻略。
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>2026 年的變更：</strong>JR 東日本 2026 年 1 月 28 日的新聞稿（JNTO 整理於「<a href="https://www.japan.travel/en/ca/news/certain-jr-passes-are-about-to-get-more-convenient/" target="_blank" rel="noopener noreferrer">Certain JR Passes Are About to Get More Convenient!</a>」）將這張周遊券由 ¥15,000 調漲為 {ADULT}，適用於 2026 年 3 月 14 日起使用的周遊券，與購買日期無關；N&apos;EX 來回車票由 ¥5,000 調為 ¥5,200。文中 2026 年 4 月 1 日起可在附護照讀取器的售票機兌換，指的是全國版 JAPAN RAIL PASS；JR東京廣域周遊券原本就能在這些售票機領取。關於這張周遊券的劃位方式，並未提到任何變更。{R06}讀取。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -785,9 +786,9 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>價格</span>
-          <h2 className={styles.sectionTitle}>2026 年 JR東京廣域周遊券多少錢？</h2>
+          <h2 className={styles.sectionTitle}>JR東京廣域周遊券多少錢？</h2>
           <p className={styles.bodyText}>
-            連續 3 天，成人 {ADULT}、兒童 {CHILD}。您會看到其他金額，是因為價格調整：JR 東日本於{" "}
+            連續 3 天，成人 {ADULT}、6～11 歲兒童 {CHILD}（JR 東日本，{R06}確認）。您會看到其他金額，是因為價格調整：JR 東日本於{" "}
             <strong>2026 年 3 月 14 日</strong>調漲這張周遊券，與推出新 JR EAST PASS 屬於同一波調整。
           </p>
           <Table head={["項目", "金額", "附帶條件"]}>
@@ -800,9 +801,9 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核實日期：{TODAY_ISO}。依據{" "}
+            最近核實日期：{R06_ISO}。依據{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>。
-            價格於{TODAY}在 JR 東日本周遊券頁面再次確認；有效期間與購買資格於{CHECKED}確認；¥15,000 調整為 {ADULT}{" "}
+            價格於{R06}在 JR 東日本周遊券頁面再次確認；有效期間與購買資格於{CHECKED}確認；¥15,000 調整為 {ADULT}{" "}
             出自 2026 年 1 月 28 日新推出與調整周遊券的新聞稿。未滿 6 歲的規定依 Klook 商品頁說明。全國版周遊券、2026 年 10
             月的漲價與是否划算的計算，請見
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
@@ -815,7 +816,10 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
         {/* Coverage */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>適用範圍</span>
-          <h2 className={styles.sectionTitle}>JR東京廣域周遊券實際可以搭哪些車？</h2>
+          <h2 className={styles.sectionTitle}>JR東京廣域周遊券適用範圍有哪些？（路線圖）</h2>
+          <p className={styles.bodyText}>
+            關東地區的 JR 東日本列車（含新幹線），可到河口湖、輕井澤、GALA湯澤、日光、草津與伊豆，另含富士急行、伊豆急行、東京單軌電車、臨海線與上信電鐵；不含東海道新幹線、隼號與小町號，也不含地下鐵。JR 東日本周遊券頁面的路線圖標有範圍邊界的車站，一日遊目的地靠近邊界時請打開確認。
+          </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             依 JR 東日本的說明，周遊券適用於路線圖範圍內 JR 東日本路線上普通、快速、急行、特急列車（含新幹線）普通車廂的指定席與自由席，加上富士急行、伊豆急行、東京臨海高速鐵道（臨海線）、東京單軌電車與上信電鐵的
             <strong>全線</strong>，以及大宮到鐵道博物館之間的埼玉新都市交通（New Shuttle）。是否值得購買，往往要看行程中有哪些路線不適用這張周遊券，請先看表格下半部。
@@ -1135,7 +1139,10 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
         {/* Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
-          <h2 className={styles.sectionTitle}>該買東京廣域周遊券、JR EAST PASS 還是 JR Pass？</h2>
+          <h2 className={styles.sectionTitle}>JR東京廣域周遊券與 JR Pass 比較：該買哪一張？</h2>
+          <p className={styles.bodyText}>
+            行程以東京周邊為主就買 3 天 {ADULT} 的 JR東京廣域周遊券；7 天的 JAPAN RAIL PASS 線上購買 ¥50,000，要等行程包含京都或大阪才划算，因為 JR 東日本的周遊券都不含東海道新幹線。若 5 天或 10 天要去仙台、青森、新潟或長野，介於兩者之間的 JR EAST PASS（¥35,000／¥50,000）較合適。
+          </p>
           <Table head={["周遊券", "價格（成人）", "有效期間", "適用範圍", "適合誰"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>

@@ -280,7 +280,7 @@ const related = [
   { href: "/guides/attractions/kawagoe-day-trip", title: "Kawagoe Day Trip from Tokyo (2026): Seibu vs Tobu & Kimono" },
   { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Price, Worth It?" },
   { href: "/guides/attractions/hakone-free-pass", title: "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?" },
-  { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: Price, Map & Is It Worth It?" },
+  { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ¥16,000 Price, Map & Worth It?" },
   { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas Compared" },
   { href: "/guides/money/tokyo-trip-cost", title: "Trip to Tokyo Cost (2026): Per Day, 5-Day and 7-Day Totals" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },

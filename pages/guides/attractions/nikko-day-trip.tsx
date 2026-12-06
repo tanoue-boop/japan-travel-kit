@@ -428,7 +428,10 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
             <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass</Link> (¥16,000 for three
             consecutive days, JR East): it covers the Nikko, Kinugawa and SPACIA Kinugawa limited expresses that run
             through from JR Shinjuku onto Tobu, reserved seat included, but not a limited express that starts at a
-            Tobu station such as Asakusa.
+            Tobu station such as Asakusa. Whether it beats single tickets depends on a second day trip in the same three
+            days — the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass price and coverage map</Link> guide
+            works that out trip by trip.
           </p>
         </section>
 
@@ -527,7 +530,7 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Tokyo Wide Pass 2026: Price, Map &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Tokyo Wide Pass 2026: ¥16,000 Price, Map &amp; Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

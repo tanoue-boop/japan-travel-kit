@@ -49,10 +49,10 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/tokyo-wide-pass";
-const TITLE = "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까";
-const H1 = "JR 도쿄 와이드 패스 2026: 가격, 이용 범위, 살 만할까?";
+const TITLE = "JR 도쿄 와이드 패스 2026: ¥16,000 가격, 노선도, 살 만할까";
+const H1 = "JR 도쿄 와이드 패스 2026: ¥16,000 가격, 이용 범위 노선도, 살 만할까?";
 const DESC =
-  "JR 도쿄 와이드 패스 가격은 3일 ¥16,000입니다. 가와구치코 ¥8,400 + 가루이자와 ¥11,860 왕복 = ¥20,260이므로 당일치기 2회면 더 저렴합니다. 신칸센, 닛코, 스키 정리.";
+  "JR 도쿄 와이드 패스 가격은 3일 ¥16,000. 이용 범위 노선도와 요금: 가와구치코 ¥8,400 + 가루이자와 ¥11,860 왕복 = ¥20,260이라 당일치기 2회면 이득입니다.";
 
 const CHECKED = dateLabel("2026-10-30", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-10", LOCALE);
@@ -64,6 +64,9 @@ const FARE_CHECKED_ISO = "2026-11-19";
 const TODAY = dateLabel("2026-11-28", LOCALE);
 const TODAY_ISO = "2026-11-28";
 const EAST_PASS_CHECKED = dateLabel("2026-11-17", LOCALE);
+/** R06 (6 Dec 2026): pass price, Fuji Excursion fare and JNTO's note on the 2026 changes — same as the English page. */
+const R06 = dateLabel("2026-12-06", LOCALE);
+const R06_ISO = "2026-12-06";
 
 const ADULT = "¥16,000";
 const CHILD = "¥8,000";
@@ -102,21 +105,21 @@ const destinationRows = [
     dest: "추천",
     line: "가와구치코, 가루이자와, 닛코, 에치고유자와 / 갈라유자와 4곳 중 당일치기 2곳",
     rt: "¥20,260 이상",
-    vs: "✓ 패스 구매",
+    vs: "+¥4,260 이상, ✓ 패스 구매",
     note: "요금이 확인된 가장 저렴한 조합인 가와구치코 ¥8,400 + 가루이자와 ¥11,860의 합계는 3일권 ¥16,000보다 ¥4,260 비쌉니다. 왕복 1회만으로는 ¥16,000을 넘지 않으며, 가장 비싼 갈라유자와도 ¥14,260입니다.",
   },
   {
     dest: "가와구치코(후지산)",
     line: "후지카이유 특급, 신주쿠 ⇄ 가와구치코. JR과 후지큐 모두 패스로 이용 가능",
     rt: "¥8,400",
-    vs: "패스의 53%",
+    vs: "−¥7,600, 승차권 구매",
     note: "후지큐 요금으로 편도 ¥4,200(¥2,580 + ¥1,620), 최단 1시간 53분입니다. 자유석이 없으므로 먼저 지정석을 예매하세요.",
   },
   {
     dest: "가루이자와",
     line: "호쿠리쿠 신칸센, 도쿄 ⇄ 가루이자와",
     rt: "¥11,860",
-    vs: "패스의 74%",
+    vs: "−¥4,140, 승차권 구매",
     note: "편도 ¥5,930: 운임 ¥2,750 + 특급 요금 ¥3,180, 지정석, 평상시 기준.",
   },
   {
@@ -130,49 +133,49 @@ const destinationRows = [
     dest: "에치고유자와",
     line: "조에쓰 신칸센, 도쿄 ⇄ 에치고유자와",
     rt: "¥13,400",
-    vs: "패스의 84%",
+    vs: "−¥2,600, 승차권 구매",
     note: "편도 ¥6,700: ¥3,520 + ¥3,180. 연중 운영하는 역으로, 갈라유자와역 바로 앞 정거장입니다.",
   },
   {
     dest: "갈라유자와(스키)",
     line: "조에쓰 신칸센, 도쿄 ⇄ 갈라유자와",
     rt: "¥14,260",
-    vs: "패스의 89%",
+    vs: "−¥1,740, 승차권 구매",
     note: "편도 ¥7,130: ¥3,850 + ¥3,280. 갈라유자와역은 겨울과 봄에만 운영합니다.",
   },
   {
     dest: "2회: 가와구치코 + 가루이자와",
     line: "후지카이유 특급 왕복 + 호쿠리쿠 신칸센 왕복",
     rt: "¥20,260",
-    vs: "패스 대비 +¥4,260",
+    vs: "+¥4,260, 패스 구매",
     note: "¥16,000을 넘는 가장 저렴한 조합입니다.",
   },
   {
     dest: "2회: 가와구치코 + 갈라유자와",
     line: "후지카이유 특급 왕복 + 조에쓰 신칸센 왕복(겨울)",
     rt: "¥22,660",
-    vs: "패스 대비 +¥6,660",
+    vs: "+¥6,660, 패스 구매",
     note: "패스 이용 기간인 3일 안에 후지산과 스키를 하루씩 넣는 일정입니다.",
   },
   {
     dest: "2회: 갈라유자와 + 닛코",
     line: "JR 동일본이 직접 제시한 계산 예시, 지정석",
     rt: `약 ${MODEL_ROUTE}`,
-    vs: "패스 대비 약 +¥5,500",
+    vs: "약 +¥5,500, 패스 구매",
     note: "JR 동일본이 이 패스에 대해 직접 공개한 비교입니다.",
   },
   {
     dest: "나리타 공항",
     line: "N'EX, 나리타 공항 ⇄ 도쿄",
     rt: "¥5,200",
-    vs: "패스의 33%",
+    vs: "−¥10,800, N'EX 왕복 티켓 구매",
     note: "N'EX 왕복 티켓 기준입니다. 편도 승차권을 따로 사면 도쿄역까지 편도 ¥3,140입니다.",
   },
   {
     dest: "하네다 공항",
     line: "도쿄 모노레일, 하네다 ⇄ 하마마쓰초",
     rt: "¥1,040",
-    vs: "패스의 7%",
+    vs: "−¥14,960",
     note: `편도 ¥520, 13분(도쿄 모노레일, ${MONORAIL_CHECKED} 확인).`,
   },
 ];
@@ -510,15 +513,15 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026년 JR 도쿄 와이드 패스 가격은 얼마인가요?",
-    a: "연속 3일에 12세 이상 성인 ¥16,000, 6~11세 어린이 ¥8,000입니다. JR 동일본은 2026년 3월 14일에 기존 ¥15,000과 ¥7,500에서 현재 가격으로 인상했으므로, 2026년 여행에 ¥15,000으로 안내하는 페이지는 예전 정보를 싣고 있습니다. 0~5세는 좌석을 따로 이용하지 않으면 티켓이 필요 없습니다. 가격은 2026년 11월 28일에 JR 동일본 패스 페이지에서 다시 확인했습니다.",
+    a: "연속 3일에 12세 이상 성인 ¥16,000, 6~11세 어린이 ¥8,000입니다. JR 동일본은 2026년 3월 14일에 기존 ¥15,000과 ¥7,500에서 현재 가격으로 인상했으므로, 2026년 여행에 ¥15,000으로 안내하는 페이지는 예전 정보를 싣고 있습니다. 0~5세는 좌석을 따로 이용하지 않으면 티켓이 필요 없습니다. 가격은 2026년 12월 6일에 JR 동일본 패스 페이지에서 다시 확인했습니다.",
   },
   {
     q: "JR 도쿄 와이드 패스는 살 만한가요?",
-    a: "3일 연속 기간 안에 장거리 당일치기 여행을 2번 한다면 살 만하고, 1번이라면 그렇지 않습니다. JR 동일본과 후지큐의 요금으로 도쿄 출발 왕복은 후지카이유 특급으로 가와구치코 ¥8,400, 가루이자와 ¥11,860, 에치고유자와 ¥13,400, 갈라유자와 ¥14,260입니다(신칸센 e티켓, 지정석, 평상시). 가장 저렴한 조합인 가와구치코 + 가루이자와 왕복 합계는 ¥20,260으로 ¥16,000 패스보다 ¥4,260 비싸고, 왕복 1회만으로는 ¥16,000을 넘지 않습니다. 도쿄 메트로, 도에이 지하철, 시내버스는 이용할 수 없으므로 도쿄 시내에서 보내는 날에는 도움이 되지 않습니다. 요금은 2026년 11월 28일 확인.",
+    a: "3일 연속 기간 안에 장거리 당일치기 여행을 2번 한다면 살 만하고, 1번이라면 그렇지 않습니다. JR 동일본과 후지큐의 요금으로 도쿄 출발 왕복은 후지카이유 특급으로 가와구치코 ¥8,400, 가루이자와 ¥11,860, 에치고유자와 ¥13,400, 갈라유자와 ¥14,260입니다(신칸센 e티켓, 지정석, 평상시). 가장 저렴한 조합인 가와구치코 + 가루이자와 왕복 합계는 ¥20,260으로 ¥16,000 패스보다 ¥4,260 비싸고, 왕복 1회만으로는 ¥16,000을 넘지 않습니다. 도쿄 메트로, 도에이 지하철, 시내버스는 이용할 수 없으므로 도쿄 시내에서 보내는 날에는 도움이 되지 않습니다. 패스 가격과 후지카이유 특급 요금은 2026년 12월 6일, 신칸센 요금은 2026년 11월 28일 확인.",
   },
   {
     q: "도쿄 와이드 패스로 후지산과 가와구치코에 갈 수 있나요?",
-    a: "네, 가와구치코역까지 갈 수 있습니다. 후지큐 전철 전 노선이 패스에 포함되므로, 신주쿠에서 가와구치코까지 직통 운행하는 후지카이유 특급을 일반실 지정석으로 이용할 수 있습니다. 따로 사면 후지큐 요금으로 편도 ¥4,200(운임 ¥2,580 + 특급 요금 ¥1,620), 최단 1시간 53분입니다. 후지카이유 특급에는 자유석이 없으므로 타기 전에 지정석 승차권을 발급받으세요. 5합목까지 가는 버스는 패스로 탈 수 없고, 후지산 특급, 후지산 뷰 특급, 후지 등산 열차의 지정석은 추가 요금이 있습니다. 후지큐 요금은 2026년 11월 10일 확인.",
+    a: "네, 가와구치코역까지 갈 수 있습니다. 후지큐 전철 전 노선이 패스에 포함되므로, 신주쿠에서 가와구치코까지 직통 운행하는 후지카이유 특급을 일반실 지정석으로 이용할 수 있습니다. 따로 사면 후지큐 요금으로 편도 ¥4,200(운임 ¥2,580 + 특급 요금 ¥1,620), 최단 1시간 53분입니다. 후지카이유 특급에는 자유석이 없으므로 타기 전에 지정석 승차권을 발급받으세요. 5합목까지 가는 버스는 패스로 탈 수 없고, 후지산 특급, 후지산 뷰 특급, 후지 등산 열차의 지정석은 추가 요금이 있습니다. 후지큐 요금은 2026년 12월 6일 확인.",
   },
   {
     q: "JR 도쿄 와이드 패스로 신칸센을 탈 수 있나요?",
@@ -596,7 +599,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             동일본이 정한 가격, 패스로 갈 수 있는 곳, 개별 왕복 요금이 패스 가격을 넘는 일정을 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${FARE_CHECKED} 요금 확인`, "JR 동일본 공식 요금", "몇 번 이용해야 이득인지 계산"].map((t) => (
+            {[`${R06} 요금 확인`, "JR 동일본 공식 요금", "몇 번 이용해야 이득인지 계산"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -632,12 +635,12 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 도쿄 와이드 패스</strong>는 2026년 기준 성인 <strong>{ADULT}</strong>, 6~11세 어린이 {CHILD}이며(JR
-              동일본, {TODAY} 확인), <strong>연속 3일</strong> 동안 유효합니다. 신칸센을 포함한 도쿄 주변 JR 동일본 열차로{" "}
-              <strong>후지산과 가와구치코</strong>(후지큐 전철), <strong>닛코</strong>, <strong>가루이자와</strong>,{" "}
-              <strong>에치고유자와, 갈라유자와</strong>, 이즈, <strong>나리타 공항과 하네다 공항</strong>까지 갈 수 있습니다.{" "}
-              <strong>당일치기 2회</strong>면 패스가 더 저렴합니다. 가장 저렴한 왕복 조합인 가와구치코(¥8,400)와
-              가루이자와(¥11,860)만으로 <strong>¥20,260</strong>이고, 왕복 1회만으로는 {ADULT}을 넘지 않습니다.
+              <strong>JR 도쿄 와이드 패스</strong>는 성인 <strong>{ADULT}</strong>(6~11세 어린이 {CHILD})로, 신칸센을 포함한
+              도쿄 주변 JR 동일본 열차를 <strong>연속 3일</strong> 동안 탈 수 있으며 <strong>후지산과 가와구치코</strong>,{" "}
+              <strong>가루이자와</strong>, <strong>닛코</strong>, <strong>갈라유자와</strong>, 이즈, 두 공항까지 갑니다(JR
+              동일본, {R06} 확인). 왕복 1회로는 본전을 뽑을 수 없지만(가장 비싼 도쿄–갈라유자와도{" "}
+              <strong>¥14,260</strong>), 두 곳이면 충분합니다. 가와구치코(¥8,400)와 가루이자와(¥11,860)를 합치면{" "}
+              <strong>¥20,260</strong>으로 패스보다 ¥4,260 비쌉니다.
             </p>
             <p className={styles.verdictText}>
               도카이도 신칸센, 도쿄 메트로, 시내버스는 이용할 수 없고, 외국 여권 소지자에게만 판매하며, 일본에서 해당 여권을
@@ -683,7 +686,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             패스 이용 범위는 도쿄에서 서쪽으로 가와구치코, 북쪽으로 닛코, 북서쪽으로 가루이자와와 갈라유자와, 남쪽으로 이즈와 두
             공항까지입니다. 아래 표는 각 운영사의 요금으로 계산한 도쿄 출발 성인 왕복 개별 승차권 가격입니다.
           </p>
-          <Table head={["목적지", "도쿄에서 가는 노선", "패스 미사용 시 왕복 요금", `${ADULT} 패스와 비교`, "자세히"]}>
+          <Table head={["목적지", "도쿄에서 가는 노선", "일반 왕복 요금", `${ADULT} 패스와의 차액`, "자세히"]}>
             {destinationRows.map((row) => (
               <tr key={row.dest}>
                 <td className={styles.tdProvider}>{row.dest}</td>
@@ -695,13 +698,13 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {TODAY_ISO}.{" "}
+            최종 확인: {R06_ISO}.{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a>
-            (패스 가격),{" "}
+            (패스 가격, {R06} 확인),{" "}
             <a href={FUJIKYU_EXCURSION} target="_blank" rel="noopener noreferrer">fujikyu-railway.jp/fujikaiyuu/</a>
-            (후지카이유 특급),{" "}
+            (후지카이유 특급, {R06} 확인),{" "}
             <a href={EKINET_HOKURIKU} target="_blank" rel="noopener noreferrer">eki-net 호쿠리쿠 신칸센 요금표</a> 기준.
-            신칸센 요금은 JR 동일본의 신칸센 e티켓 가격으로, 평상시 일반실 지정석 기준입니다(특급 요금은 성수기에 ¥200 비싸고
+            신칸센 요금은 {TODAY}에 확인한 금액으로, JR 동일본의 신칸센 e티켓 가격으로, 평상시 일반실 지정석 기준입니다(특급 요금은 성수기에 ¥200 비싸고
             비수기에 ¥200 저렴). 운임은 2026년 3월 14일 운임 개정 이후의 금액입니다. 출처:{" "}
             <a href={EKINET_JOETSU} target="_blank" rel="noopener noreferrer">eki-net 조에쓰 신칸센 요금표</a>,{" "}
             <a href={FARE_REVISION} target="_blank" rel="noopener noreferrer">JR 동일본 2026년 운임 개정</a>,{" "}
@@ -719,6 +722,16 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
               갈라유자와 스키 당일치기
             </Link>{" "}
             가이드를 참고하세요.
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>2026년에 달라진 점.</strong> JR 동일본의 2026년 1월 28일 보도자료(JNTO 요약:{" "}
+            <a href="https://www.japan.travel/en/ca/news/certain-jr-passes-are-about-to-get-more-convenient/" target="_blank" rel="noopener noreferrer">
+              Certain JR Passes Are About to Get More Convenient!
+            </a>
+            )에 따라 이 패스는 구매일과 관계없이 2026년 3월 14일 이후 이용분부터 ¥15,000에서 {ADULT}으로, N&apos;EX 왕복
+            티켓은 ¥5,000에서 ¥5,200으로 올랐습니다. 2026년 4월 1일부터 시작된 여권 리더기 발권기 수령은 전국용 JAPAN RAIL
+            PASS에 관한 것이며, JR 도쿄 와이드 패스는 이전부터 이 발권기에서 받을 수 있었습니다. 이 패스의 좌석 예약 방식이
+            바뀐다는 내용은 없습니다. {R06} 확인.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -787,9 +800,9 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>2026년 JR 도쿄 와이드 패스 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            연속 3일에 성인 {ADULT}, 어린이 {CHILD}입니다. 다른 금액이 보이는 이유는 가격 개정 때문입니다. JR 동일본은
+            연속 3일에 성인 {ADULT}, 6~11세 어린이 {CHILD}입니다(JR 동일본, {R06} 확인). 다른 금액이 보이는 이유는 가격 개정 때문입니다. JR 동일본은
             <strong>2026년 3월 14일</strong> 새 JR EAST PASS를 도입하면서 이 패스 가격도 올렸습니다.
           </p>
           <Table head={["항목", "금액", "조건"]}>
@@ -802,9 +815,9 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {TODAY_ISO}.{" "}
+            최종 확인: {R06_ISO}.{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> 기준.
-            가격은 {TODAY}에 JR 동일본 패스 페이지에서 다시 확인했고, 이용 기간과 구매 자격은 {CHECKED}에 확인했습니다.
+            가격은 {R06}에 JR 동일본 패스 페이지에서 다시 확인했고, 이용 기간과 구매 자격은 {CHECKED}에 확인했습니다.
             ¥15,000에서 {ADULT}으로의 변경은 2026년 1월 28일 신규·개정 패스 보도자료에 따른 것입니다. 6세 미만 규정은 클룩 상품
             페이지의 안내입니다. 전국용 패스, 2026년 10월 가격 인상, 몇 번 이용해야 이득인지는{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>
@@ -817,7 +830,12 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
         {/* Coverage */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>이용 범위</span>
-          <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스로 어떤 열차를 탈 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스 이용 범위는 어디까지인가요? (노선도)</h2>
+          <p className={styles.bodyText}>
+            신칸센을 포함한 간토 지역의 JR 동일본 열차로 가와구치코, 가루이자와, 갈라유자와, 닛코, 구사쓰, 이즈까지 가며, 후지큐
+            전철, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철도 포함됩니다. 도카이도 신칸센, 하야부사·고마치, 지하철은 제외되며,
+            경계 역은 JR 동일본 패스 페이지의 노선도에서 확인할 수 있습니다.
+          </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             JR 동일본의 안내에 따르면, 공식 노선도에 표시된 이용 범위 안의 JR 동일본 노선에서 보통, 쾌속, 급행, 특급 열차(신칸센
             포함)의 일반실 지정석과 자유석을 이용할 수 있고, 후지큐 전철, 이즈 급행, 도쿄 임해고속철도(린카이선), 도쿄 모노레일,
@@ -1162,7 +1180,12 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
         {/* Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교</span>
-          <h2 className={styles.sectionTitle}>도쿄 와이드 패스, JR EAST PASS, JR 패스 중 무엇을 사야 할까요?</h2>
+          <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스와 JR 패스, 무엇을 사야 할까요?</h2>
+          <p className={styles.bodyText}>
+            도쿄 주변만 다닌다면 3일 {ADULT}의 JR 도쿄 와이드 패스입니다. 7일권 JAPAN RAIL PASS는 온라인 ¥50,000으로, 도카이도
+            신칸센이 JR 동일본 패스에 포함되지 않기 때문에 교토나 오사카가 일정에 있을 때만 이득입니다. 센다이, 아오모리, 니가타,
+            나가노를 5일이나 10일 동안 다닌다면 그 중간인 JR EAST PASS(¥35,000 / ¥50,000)가 맞습니다.
+          </p>
           <Table head={["패스", "가격(성인)", "이용 기간", "이용 범위", "추천 대상"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>

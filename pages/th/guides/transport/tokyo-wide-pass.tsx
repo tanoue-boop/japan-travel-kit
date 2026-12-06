@@ -50,10 +50,10 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/tokyo-wide-pass";
-const TITLE = "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม";
-const H1 = "JR Tokyo Wide Pass 2026: ราคา เส้นทางที่ใช้ได้ และคุ้มไหม";
+const TITLE = "JR Tokyo Wide Pass 2026: ราคา ¥16,000 แผนที่ คุ้มไหม";
+const H1 = "JR Tokyo Wide Pass 2026: ราคา ¥16,000 แผนที่พื้นที่ครอบคลุม และคุ้มไหม";
 const DESC =
-  "บัตร JR Tokyo Wide Pass ราคา 3 วัน ¥16,000 คาวากุจิโกะ ¥8,400 + คารุอิซาวะ ¥11,860 ไปกลับ = ¥20,260 เที่ยว 2 วันก็เริ่มคุ้ม พร้อมชินคันเซ็น นิกโก้ และสกี";
+  "JR Tokyo Wide Pass ราคา ¥16,000 ใช้ได้ 3 วัน คาวากุจิโกะ ¥8,400 + คารุอิซาวะ ¥11,860 = ¥20,260 เที่ยว 2 ทริปก็คุ้ม";
 
 const CHECKED = dateLabel("2026-10-30", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-10", LOCALE);
@@ -64,6 +64,9 @@ const FARE_CHECKED = dateLabel("2026-11-19", LOCALE);
 const FARE_CHECKED_ISO = "2026-11-19";
 const TODAY = dateLabel("2026-11-28", LOCALE);
 const TODAY_ISO = "2026-11-28";
+/** R06 (6 Dec 2026): pass price and Fuji Excursion fare re-checked, as on the English page. */
+const R06 = dateLabel("2026-12-06", LOCALE);
+const R06_ISO = "2026-12-06";
 const EAST_PASS_CHECKED = dateLabel("2026-11-17", LOCALE);
 
 const ADULT = "¥16,000";
@@ -103,21 +106,21 @@ const destinationRows = [
     dest: "สรุป",
     line: "เที่ยวแบบไปเช้าเย็นกลับ 2 แห่งจาก 4 แห่ง ได้แก่ คาวากุจิโกะ คารุอิซาวะ นิกโก้ เอจิโกะยูซาวะ / GALA Yuzawa",
     rt: "¥20,260 ขึ้นไป",
-    vs: "✓ ซื้อพาส",
+    vs: "+¥4,260 ขึ้นไป — ✓ ซื้อพาส",
     note: "ทริป 2 แห่งที่มีค่าเดินทางรวมถูกที่สุดจากค่าโดยสารอย่างเป็นทางการ คือ คาวากุจิโกะ ¥8,400 + คารุอิซาวะ ¥11,860 สูงกว่าพาส 3 วัน ¥16,000 อยู่ ¥4,260 ส่วนค่าเดินทางไปกลับเพียงแห่งเดียวยังไม่ถึง ¥16,000 แม้แต่ GALA Yuzawa ซึ่งมีค่าเดินทางสูงที่สุดก็อยู่ที่ ¥14,260",
   },
   {
     dest: "คาวากุจิโกะ (ภูเขาไฟฟูจิ)",
     line: "Fuji Excursion ชินจูกุ ⇄ คาวากุจิโกะ ใช้พาสได้ทั้งช่วงที่วิ่งบนสาย JR และสาย Fujikyu",
     rt: "¥8,400",
-    vs: "53% ของราคาพาส",
+    vs: "−¥7,600 — ซื้อตั๋วแยก",
     note: "ตามค่าโดยสารของ Fujikyu เที่ยวละ ¥4,200 (¥2,580 + ¥1,620) เร็วที่สุด 1 ชม. 53 นาที ไม่มีตู้โดยสารแบบไม่ระบุที่นั่ง จึงต้องจองที่นั่งก่อน",
   },
   {
     dest: "คารุอิซาวะ",
     line: "ชินคันเซ็นสายโฮคุริกุ โตเกียว ⇄ คารุอิซาวะ",
     rt: "¥11,860",
-    vs: "74% ของราคาพาส",
+    vs: "−¥4,140 — ซื้อตั๋วแยก",
     note: "เที่ยวละ ¥5,930: ค่าโดยสาร ¥2,750 + ค่าธรรมเนียมรถด่วนพิเศษ ¥3,180 แบบระบุที่นั่ง ช่วงปกติ",
   },
   {
@@ -131,49 +134,49 @@ const destinationRows = [
     dest: "เอจิโกะยูซาวะ",
     line: "ชินคันเซ็นสายโจเอ็ตสึ โตเกียว ⇄ เอจิโกะยูซาวะ",
     rt: "¥13,400",
-    vs: "84% ของราคาพาส",
+    vs: "−¥2,600 — ซื้อตั๋วแยก",
     note: "เที่ยวละ ¥6,700: ¥3,520 + ¥3,180 สถานีนี้เปิดให้บริการตลอดทั้งปี และอยู่ก่อนสถานี GALA หนึ่งสถานี",
   },
   {
     dest: "GALA Yuzawa (สกี)",
     line: "ชินคันเซ็นสายโจเอ็ตสึ โตเกียว ⇄ GALA Yuzawa",
     rt: "¥14,260",
-    vs: "89% ของราคาพาส",
+    vs: "−¥1,740 — ซื้อตั๋วแยก",
     note: "เที่ยวละ ¥7,130: ¥3,850 + ¥3,280 สถานี GALA Yuzawa เปิดให้บริการเฉพาะฤดูหนาวและฤดูใบไม้ผลิ",
   },
   {
     dest: "2 ทริป: คาวากุจิโกะ + คารุอิซาวะ",
     line: "Fuji Excursion ไปกลับ + ชินคันเซ็นสายโฮคุริกุ ไปกลับ",
     rt: "¥20,260",
-    vs: "มากกว่าพาส ¥4,260",
+    vs: "+¥4,260 — ซื้อพาส",
     note: "ทริป 2 แห่งที่มีค่าเดินทางรวมถูกที่สุดที่เกิน ¥16,000",
   },
   {
     dest: "2 ทริป: คาวากุจิโกะ + GALA Yuzawa",
     line: "Fuji Excursion ไปกลับ + ชินคันเซ็นสายโจเอ็ตสึ ไปกลับ (ฤดูหนาว)",
     rt: "¥22,660",
-    vs: "มากกว่าพาส ¥6,660",
+    vs: "+¥6,660 — ซื้อพาส",
     note: "เที่ยวฟูจิ 1 วัน และเล่นสกี 1 วัน ภายใน 3 วันเดียวกัน",
   },
   {
     dest: "2 ทริป: GALA Yuzawa + นิกโก้",
     line: "ตัวอย่างการคำนวณของ JR East เอง แบบระบุที่นั่ง",
     rt: `ประมาณ ${MODEL_ROUTE}`,
-    vs: "มากกว่าพาสประมาณ ¥5,500",
+    vs: "ประมาณ +¥5,500 — ซื้อพาส",
     note: "เป็นการเปรียบเทียบที่ JR East เผยแพร่เองสำหรับพาสนี้",
   },
   {
     dest: "สนามบินนาริตะ",
     line: "N'EX สนามบินนาริตะ ⇄ โตเกียว",
     rt: "¥5,200",
-    vs: "33% ของราคาพาส",
+    vs: "−¥10,800 — ซื้อตั๋ว N'EX ไปกลับ",
     note: "ราคาตั๋ว N'EX ไปกลับ หากซื้อตั๋วเที่ยวเดียว 2 ใบ ค่าโดยสารไปสถานีโตเกียวจะอยู่ที่เที่ยวละ ¥3,140",
   },
   {
     dest: "สนามบินฮาเนดะ",
     line: "Tokyo Monorail ฮาเนดะ ⇄ ฮามามัตสึโจ",
     rt: "¥1,040",
-    vs: "7% ของราคาพาส",
+    vs: "−¥14,960",
     note: `เที่ยวละ ¥520 ใช้เวลา 13 นาที (ตรวจสอบข้อมูลจาก Tokyo Monorail เมื่อ ${MONORAIL_CHECKED})`,
   },
 ];
@@ -511,15 +514,15 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "JR Tokyo Wide Pass ปี 2026 ราคาเท่าไร",
-    a: "ราคา ¥16,000 สำหรับผู้ใหญ่อายุ 12 ปีขึ้นไป และ ¥8,000 สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน JR East เริ่มใช้ราคานี้ตั้งแต่ 14 มีนาคม 2026 โดยปรับขึ้นจาก ¥15,000 และ ¥7,500 ตามลำดับ หน้าเว็บที่ยังระบุ ¥15,000 สำหรับการเดินทางปี 2026 จึงเป็นข้อมูลเก่า เด็กอายุ 0–5 ปีไม่ต้องซื้อพาสถ้าไม่ใช้ที่นั่งแยก ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ 28 พฤศจิกายน 2026",
+    a: "ราคา ¥16,000 สำหรับผู้ใหญ่อายุ 12 ปีขึ้นไป และ ¥8,000 สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน JR East เริ่มใช้ราคานี้ตั้งแต่ 14 มีนาคม 2026 โดยปรับขึ้นจาก ¥15,000 และ ¥7,500 ตามลำดับ หน้าเว็บที่ยังระบุ ¥15,000 สำหรับการเดินทางปี 2026 จึงเป็นข้อมูลเก่า เด็กอายุ 0–5 ปีไม่ต้องซื้อพาสถ้าไม่ใช้ที่นั่งแยก ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ 6 ธันวาคม 2026",
   },
   {
     q: "JR Tokyo Wide Pass คุ้มไหม",
-    a: "คุ้มถ้ามีทริปเดินทางไกลแบบไปเช้าเย็นกลับ 2 ทริปภายใน 3 วันติดต่อกัน ไม่คุ้มถ้ามีแค่ทริปเดียว ค่าโดยสารไปกลับจากโตเกียวตามข้อมูลของ JR East และ Fujikyu ได้แก่ คาวากุจิโกะด้วย Fuji Excursion ¥8,400 คารุอิซาวะ ¥11,860 เอจิโกะยูซาวะ ¥13,400 และ GALA Yuzawa ¥14,260 (ตั๋วชินคันเซ็นอิเล็กทรอนิกส์ แบบระบุที่นั่ง ช่วงปกติ) ทริป 2 แห่งที่มีค่าเดินทางรวมถูกที่สุดคือคาวากุจิโกะ + คารุอิซาวะ ¥20,260 มากกว่าพาส ¥16,000 อยู่ ¥4,260 ส่วนค่าเดินทางไปกลับเพียงทริปเดียวยังไม่ถึง ¥16,000 พาสใช้กับ Tokyo Metro, Toei Subway และรถบัสในเมืองไม่ได้ จึงไม่ช่วยประหยัดค่าเดินทางในวันที่เที่ยวในโตเกียว ตรวจสอบค่าโดยสารเมื่อ 28 พฤศจิกายน 2026",
+    a: "คุ้มถ้ามีทริปเดินทางไกลแบบไปเช้าเย็นกลับ 2 ทริปภายใน 3 วันติดต่อกัน ไม่คุ้มถ้ามีแค่ทริปเดียว ค่าโดยสารไปกลับจากโตเกียวตามข้อมูลของ JR East และ Fujikyu ได้แก่ คาวากุจิโกะด้วย Fuji Excursion ¥8,400 คารุอิซาวะ ¥11,860 เอจิโกะยูซาวะ ¥13,400 และ GALA Yuzawa ¥14,260 (ตั๋วชินคันเซ็นอิเล็กทรอนิกส์ แบบระบุที่นั่ง ช่วงปกติ) ทริป 2 แห่งที่มีค่าเดินทางรวมถูกที่สุดคือคาวากุจิโกะ + คารุอิซาวะ ¥20,260 มากกว่าพาส ¥16,000 อยู่ ¥4,260 ส่วนค่าเดินทางไปกลับเพียงทริปเดียวยังไม่ถึง ¥16,000 พาสใช้กับ Tokyo Metro, Toei Subway และรถบัสในเมืองไม่ได้ จึงไม่ช่วยประหยัดค่าเดินทางในวันที่เที่ยวในโตเกียว ตรวจสอบราคาพาสและค่าโดยสาร Fuji Excursion เมื่อ 6 ธันวาคม 2026 ค่าโดยสารชินคันเซ็นเมื่อ 28 พฤศจิกายน 2026",
   },
   {
     q: "Tokyo Wide Pass ใช้ไปภูเขาไฟฟูจิและคาวากุจิโกะได้ไหม",
-    a: "ได้ ใช้เดินทางไปถึงสถานีคาวากุจิโกะได้ ใช้พาสกับ Fujikyu Railway ได้ทุกสาย จึงนั่ง Fuji Excursion จากชินจูกุตรงไปคาวากุจิโกะในตู้โดยสารชั้นปกติแบบระบุที่นั่งได้ หากซื้อตั๋วแยก ค่าโดยสารตามอัตราของ Fujikyu อยู่ที่เที่ยวละ ¥4,200 (ค่าโดยสาร ¥2,580 + ตั๋วรถด่วนพิเศษ ¥1,620) เร็วที่สุด 1 ชั่วโมง 53 นาที Fuji Excursion ไม่มีตู้โดยสารแบบไม่ระบุที่นั่ง จึงต้องรับตั๋วระบุที่นั่งก่อนขึ้นรถไฟ พาสใช้กับรถบัสที่ขึ้นไปสถานีที่ 5 ของภูเขาไฟฟูจิไม่ได้ และที่นั่งแบบระบุที่นั่งบน Fujisan Express, Fujisan View Express และ Fuji Tozan Densha มีค่าธรรมเนียมเพิ่ม ตรวจสอบค่าโดยสารจาก Fujikyu เมื่อ 10 พฤศจิกายน 2026",
+    a: "ได้ ใช้เดินทางไปถึงสถานีคาวากุจิโกะได้ ใช้พาสกับ Fujikyu Railway ได้ทุกสาย จึงนั่ง Fuji Excursion จากชินจูกุตรงไปคาวากุจิโกะในตู้โดยสารชั้นปกติแบบระบุที่นั่งได้ หากซื้อตั๋วแยก ค่าโดยสารตามอัตราของ Fujikyu อยู่ที่เที่ยวละ ¥4,200 (ค่าโดยสาร ¥2,580 + ตั๋วรถด่วนพิเศษ ¥1,620) เร็วที่สุด 1 ชั่วโมง 53 นาที Fuji Excursion ไม่มีตู้โดยสารแบบไม่ระบุที่นั่ง จึงต้องรับตั๋วระบุที่นั่งก่อนขึ้นรถไฟ พาสใช้กับรถบัสที่ขึ้นไปสถานีที่ 5 ของภูเขาไฟฟูจิไม่ได้ และที่นั่งแบบระบุที่นั่งบน Fujisan Express, Fujisan View Express และ Fuji Tozan Densha มีค่าธรรมเนียมเพิ่ม ตรวจสอบค่าโดยสารจาก Fujikyu เมื่อ 6 ธันวาคม 2026",
   },
   {
     q: "JR Tokyo Wide Pass ใช้กับชินคันเซ็นได้ไหม",
@@ -596,7 +599,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             พาสรถไฟ JR East รอบโตเกียว 3 วันติดต่อกัน ใช้ไปคาวากุจิโกะ นิกโก้ คารุอิซาวะ และ GALA Yuzawa ได้ คู่มือนี้สรุปราคาที่ JR East กำหนด พื้นที่ที่พาสใช้ได้ และทริปไปกลับที่ทำให้พาสเริ่มคุ้ม
           </p>
           <div className={styles.heroBadges}>
-            {[`ตรวจสอบราคาเมื่อ ${FARE_CHECKED}`, "ค่าโดยสารอย่างเป็นทางการของ JR East", "คำนวณจุดที่เริ่มคุ้ม"].map((t) => (
+            {[`ตรวจสอบราคาเมื่อ ${R06}`, "ค่าโดยสารอย่างเป็นทางการของ JR East", "คำนวณจุดที่เริ่มคุ้ม"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -632,7 +635,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR Tokyo Wide Pass</strong> ปี 2026 ราคาผู้ใหญ่ <strong>{ADULT}</strong> เด็กอายุ 6–11 ปี {CHILD} (ตรวจสอบข้อมูลจาก JR East เมื่อ {TODAY}) ใช้ได้ <strong>3 วันติดต่อกัน</strong> ใช้เดินทางด้วยรถไฟ JR East รอบโตเกียว รวมถึงชินคันเซ็น ไปยัง <strong>ภูเขาไฟฟูจิและคาวากุจิโกะ</strong> (Fujikyu Railway) <strong>นิกโก้</strong> <strong>คารุอิซาวะ</strong> <strong>เอจิโกะยูซาวะและ GALA Yuzawa</strong> อิซุ รวมถึง<strong>สนามบินนาริตะและสนามบินฮาเนดะ</strong> พาสเริ่มคุ้มเมื่อมี <strong>ทริปไปเช้าเย็นกลับ 2 ทริป</strong> ทริปไปกลับ 2 แห่งที่มีค่าเดินทางรวมถูกที่สุด ได้แก่ คาวากุจิโกะ (¥8,400) และคารุอิซาวะ (¥11,860) รวมเป็น <strong>¥20,260</strong> ส่วนค่าเดินทางไปกลับเพียงทริปเดียวยังไม่ถึง {ADULT}
+              <strong>JR Tokyo Wide Pass</strong> ราคาผู้ใหญ่ <strong>{ADULT}</strong> (เด็กอายุ 6–11 ปี {CHILD}) ใช้รถไฟ JR East รอบโตเกียวรวมชินคันเซ็นได้ <strong>3 วันติดต่อกัน</strong> ไปถึง<strong>ภูเขาไฟฟูจิและคาวากุจิโกะ</strong> <strong>คารุอิซาวะ</strong> <strong>นิกโก้</strong> <strong>GALA Yuzawa</strong> อิซุ และสนามบินทั้งสองแห่ง (ตรวจสอบข้อมูลจาก JR East เมื่อ {R06}) ค่าเดินทางไปกลับเพียงทริปเดียวยังไม่คุ้มค่าพาส ทริปที่แพงที่สุดคือโตเกียว–GALA Yuzawa ก็ยังอยู่ที่ <strong>¥14,260</strong> แต่ 2 ทริปใดก็ได้คุ้ม: คาวากุจิโกะ (¥8,400) + คารุอิซาวะ (¥11,860) รวม <strong>¥20,260</strong> มากกว่าพาส ¥4,260
             </p>
             <p className={styles.verdictText}>
               พาสนี้ใช้กับชินคันเซ็นสายโทไกโด Tokyo Metro และรถบัสในเมืองไม่ได้ จำหน่ายเฉพาะผู้ถือหนังสือเดินทางต่างประเทศ โดยต้องแสดงหนังสือเดินทางเล่มดังกล่าวเมื่อรับพาสในญี่ปุ่น คู่มือนี้กล่าวถึงพาสสำหรับเดินทางในภูมิภาคคันโตเป็นเวลา 3 วัน หากต้องการเดินทางไกลไปยังโทโฮคุ นีงาตะ หรือนากาโนะ เป็นเวลา 5 หรือ 10 วัน{" "}
@@ -673,7 +676,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             พื้นที่ของพาสเริ่มจากโตเกียว ไปทางตะวันตกถึงคาวากุจิโกะ ทางเหนือถึงนิกโก้ ทางตะวันตกเฉียงเหนือถึงคารุอิซาวะและ GALA Yuzawa ทางใต้ถึงอิซุ และสนามบินทั้งสองแห่ง ค่าโดยสารในแต่ละแถวเป็นค่าเดินทางไปกลับจากโตเกียวสำหรับผู้ใหญ่เมื่อซื้อตั๋วแยก โดยอ้างอิงอัตราค่าโดยสารของผู้ให้บริการแต่ละราย
           </p>
-          <Table head={["ปลายทาง", "สายจากโตเกียว", "ค่าโดยสารไปกลับเมื่อไม่ใช้พาส", `เทียบกับพาส ${ADULT}`, "รายละเอียด"]}>
+          <Table head={["ปลายทาง", "สายจากโตเกียว", "ค่าโดยสารไปกลับปกติ", `ส่วนต่างเทียบกับพาส ${ADULT}`, "รายละเอียด"]}>
             {destinationRows.map((row) => (
               <tr key={row.dest}>
                 <td className={styles.tdProvider}>{row.dest}</td>
@@ -685,7 +688,10 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {TODAY_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> (ราคาพาส) <a href={FUJIKYU_EXCURSION} target="_blank" rel="noopener noreferrer">fujikyu-railway.jp/fujikaiyuu/</a> (Fuji Excursion) และ <a href={EKINET_HOKURIKU} target="_blank" rel="noopener noreferrer">ตารางค่าโดยสารชินคันเซ็นสายโฮคุริกุของ eki-net</a> ค่าโดยสารชินคันเซ็นเป็นราคาตั๋วชินคันเซ็นอิเล็กทรอนิกส์ของ JR East แบบระบุที่นั่งในตู้โดยสารชั้นปกติ ช่วงปกติ (ค่าธรรมเนียมในช่วงไฮซีซันเพิ่มขึ้น ¥200 และในช่วงโลว์ซีซันลดลง ¥200) ใช้ค่าโดยสารพื้นฐานหลังการปรับค่าโดยสารเมื่อ 14 มีนาคม 2026 แหล่งข้อมูล: <a href={EKINET_JOETSU} target="_blank" rel="noopener noreferrer">ตารางค่าโดยสารชินคันเซ็นสายโจเอ็ตสึของ eki-net</a> <a href={FARE_REVISION} target="_blank" rel="noopener noreferrer">การปรับค่าโดยสารปี 2026 ของ JR East</a> และ <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">หน้าพาสและแผนที่พื้นที่ของ JR East</a> ค่าโดยสาร Fuji Excursion และ N&apos;EX ตรวจสอบเมื่อ {PRICE_CHECKED} หากต้องการวางแผนเที่ยวฟูจิ คารุอิซาวะ หรือไปเล่นสกีอย่างละเอียด ดูคู่มือ <Link href="/th/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={textLink}>เที่ยวคาวากุจิโกะ</Link> <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={textLink}>เที่ยวคารุอิซาวะ (ภาษาอังกฤษ)</Link> และ <Link href="/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={textLink}>ไปเล่นสกีที่ GALA Yuzawa จากโตเกียว</Link>
+            ตรวจสอบล่าสุด: {R06_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> (ราคาพาส ตรวจสอบเมื่อ {R06}) <a href={FUJIKYU_EXCURSION} target="_blank" rel="noopener noreferrer">fujikyu-railway.jp/fujikaiyuu/</a> (Fuji Excursion ตรวจสอบเมื่อ {R06}) และ <a href={EKINET_HOKURIKU} target="_blank" rel="noopener noreferrer">ตารางค่าโดยสารชินคันเซ็นสายโฮคุริกุของ eki-net</a> ค่าโดยสารชินคันเซ็นตามที่อ่านเมื่อ {TODAY} เป็นราคาตั๋วชินคันเซ็นอิเล็กทรอนิกส์ของ JR East แบบระบุที่นั่งในตู้โดยสารชั้นปกติ ช่วงปกติ (ค่าธรรมเนียมในช่วงไฮซีซันเพิ่มขึ้น ¥200 และในช่วงโลว์ซีซันลดลง ¥200) ใช้ค่าโดยสารพื้นฐานหลังการปรับค่าโดยสารเมื่อ 14 มีนาคม 2026 แหล่งข้อมูล: <a href={EKINET_JOETSU} target="_blank" rel="noopener noreferrer">ตารางค่าโดยสารชินคันเซ็นสายโจเอ็ตสึของ eki-net</a> <a href={FARE_REVISION} target="_blank" rel="noopener noreferrer">การปรับค่าโดยสารปี 2026 ของ JR East</a> และ <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">หน้าพาสและแผนที่พื้นที่ของ JR East</a> ค่าโดยสาร Fuji Excursion และ N&apos;EX ตรวจสอบเมื่อ {PRICE_CHECKED} หากต้องการวางแผนเที่ยวฟูจิ คารุอิซาวะ หรือไปเล่นสกีอย่างละเอียด ดูคู่มือ <Link href="/th/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={textLink}>เที่ยวคาวากุจิโกะ</Link> <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={textLink}>เที่ยวคารุอิซาวะ (ภาษาอังกฤษ)</Link> และ <Link href="/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={textLink}>ไปเล่นสกีที่ GALA Yuzawa จากโตเกียว</Link>
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            <strong>สิ่งที่เปลี่ยนในปี 2026</strong> ข่าวประชาสัมพันธ์ของ JR East เมื่อ 28 มกราคม 2026 ซึ่ง JNTO สรุปไว้ใน <a href="https://www.japan.travel/en/ca/news/certain-jr-passes-are-about-to-get-more-convenient/" target="_blank" rel="noopener noreferrer">&quot;Certain JR Passes Are About to Get More Convenient!&quot;</a> ปรับราคาพาสนี้จาก ¥15,000 เป็น {ADULT} สำหรับพาสที่ใช้ตั้งแต่ 14 มีนาคม 2026 ไม่ว่าจะซื้อเมื่อใด และปรับตั๋ว N&apos;EX ไปกลับจาก ¥5,000 เป็น ¥5,200 ส่วนการรับพาสที่เครื่องขายตั๋วที่มีเครื่องอ่านหนังสือเดินทางตั้งแต่ 1 เมษายน 2026 เป็นของ JAPAN RAIL PASS ทั่วประเทศ ซึ่ง JR Tokyo Wide Pass รับที่เครื่องเหล่านี้ได้อยู่แล้ว และไม่มีการระบุการเปลี่ยนแปลงเรื่องการจองที่นั่งของพาสนี้ อ่านเมื่อ {R06}
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -753,9 +759,9 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass ปี 2026 ราคาเท่าไร</h2>
+          <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass ราคาเท่าไร</h2>
           <p className={styles.bodyText}>
-            ราคา {ADULT} สำหรับผู้ใหญ่ และ {CHILD} สำหรับเด็ก ใช้ได้ 3 วันติดต่อกัน หากพบราคาที่แตกต่างออกไป เป็นเพราะมีการปรับราคา JR East ขึ้นราคาพาสนี้เมื่อ <strong>14 มีนาคม 2026</strong> พร้อมกับการเปิดตัว JR EAST PASS รูปแบบใหม่
+            ราคา {ADULT} สำหรับผู้ใหญ่ และ {CHILD} สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน (ตรวจสอบข้อมูลจาก JR East เมื่อ {R06}) หากพบราคาที่แตกต่างออกไป เป็นเพราะมีการปรับราคา JR East ขึ้นราคาพาสนี้เมื่อ <strong>14 มีนาคม 2026</strong> พร้อมกับการเปิดตัว JR EAST PASS รูปแบบใหม่
           </p>
           <Table head={["รายการ", "ราคา", "เงื่อนไข"]}>
             {priceRows.map((row) => (
@@ -767,14 +773,17 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {TODAY_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ {TODAY} ระยะเวลาใช้งานและผู้มีสิทธิ์ซื้อตรวจสอบเมื่อ {CHECKED} การเปลี่ยนจาก ¥15,000 เป็น {ADULT} มาจากข่าวประชาสัมพันธ์เกี่ยวกับพาสใหม่และการปรับปรุงพาสเดิมเมื่อ 28 มกราคม 2026 ส่วนเงื่อนไขเด็กอายุต่ำกว่า 6 ปีอ้างอิงจากหน้าจองของ Klook สำหรับพาสทั่วประเทศ การขึ้นราคาเดือนตุลาคม 2026 และการคำนวณความคุ้ม ดู <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link>
+            ตรวจสอบล่าสุด: {R06_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/tokyowidepass.html</a> ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ {R06} ระยะเวลาใช้งานและผู้มีสิทธิ์ซื้อตรวจสอบเมื่อ {CHECKED} การเปลี่ยนจาก ¥15,000 เป็น {ADULT} มาจากข่าวประชาสัมพันธ์เกี่ยวกับพาสใหม่และการปรับปรุงพาสเดิมเมื่อ 28 มกราคม 2026 ส่วนเงื่อนไขเด็กอายุต่ำกว่า 6 ปีอ้างอิงจากหน้าจองของ Klook สำหรับพาสทั่วประเทศ การขึ้นราคาเดือนตุลาคม 2026 และการคำนวณความคุ้ม ดู <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link>
           </p>
         </section>
 
         {/* Coverage */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ใช้กับอะไรได้บ้าง</span>
-          <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass ใช้กับอะไรได้บ้าง</h2>
+          <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass ใช้กับอะไรได้บ้าง (แผนที่พื้นที่ครอบคลุม)</h2>
+          <p className={styles.bodyText}>
+            รถไฟ JR East ในภูมิภาคคันโตรวมชินคันเซ็น ไปถึงคาวากุจิโกะ คารุอิซาวะ GALA Yuzawa นิกโก้ คุซัตสึ และอิซุ รวมถึง Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai และ Joshin Dentetsu แต่ใช้กับชินคันเซ็นสายโทไกโด ขบวน Hayabusa หรือ Komachi และรถไฟใต้ดินไม่ได้ แผนที่พื้นที่ครอบคลุมในหน้าพาสของ JR East ระบุสถานีที่เป็นขอบเขต จึงควรเปิดดูหากปลายทางอยู่ใกล้ขอบพื้นที่
+          </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ตามข้อมูลที่ JR East ระบุ พาสนี้ใช้กับที่นั่งแบบระบุที่นั่งและไม่ระบุที่นั่งในตู้โดยสารชั้นปกติของรถไฟธรรมดา รถเร็ว รถด่วน และรถด่วนพิเศษ รวมชินคันเซ็น บนสาย JR East ภายในพื้นที่ในแผนที่ได้ รวมถึง Fujikyu Railway, Izu Kyuko, Tokyo Waterfront Area Rapid Transit (Rinkai Line), Tokyo Monorail และ Joshin Dentetsu <strong>ทุกสาย</strong> รวมถึง Saitama New Urban Transit (New Shuttle) ระหว่างสถานีโอมิยะกับสถานีพิพิธภัณฑ์รถไฟ ข้อยกเว้นในการใช้พาสมักมีผลต่อการตัดสินใจซื้อมากกว่าบริการที่ใช้ได้ จึงควรตรวจสอบข้อยกเว้นในส่วนล่างของตารางก่อน
           </p>
@@ -993,7 +1002,10 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
         {/* Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบ</span>
-          <h2 className={styles.sectionTitle}>ควรเลือก Tokyo Wide Pass, JR EAST PASS หรือ JR Pass</h2>
+          <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass กับ JR Pass ควรซื้อแบบไหน</h2>
+          <p className={styles.bodyText}>
+            เลือก JR Tokyo Wide Pass ราคา {ADULT} สำหรับ 3 วัน หากเที่ยวรอบโตเกียว ส่วน JAPAN RAIL PASS 7 วันราคา ¥50,000 เมื่อซื้อออนไลน์ จะคุ้มก็ต่อเมื่อมีเกียวโตหรือโอซาก้าในเส้นทาง เพราะชินคันเซ็นสายโทไกโดไม่อยู่ในพาสของ JR East ใด ๆ หากไปเซนได อาโอโมริ นีงาตะ หรือนากาโนะเป็นเวลา 5 หรือ 10 วัน JR EAST PASS (¥35,000 / ¥50,000) อยู่ระหว่างสองพาสนี้
+          </p>
           <Table head={["พาส", "ราคา (ผู้ใหญ่)", "ระยะเวลาใช้งาน", "ใช้กับอะไรได้บ้าง", "เหมาะสำหรับ"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>
