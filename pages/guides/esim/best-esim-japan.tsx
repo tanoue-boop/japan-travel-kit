@@ -33,7 +33,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
-import EsimSixCompare, { sixCompareFacts, tenGbWeek } from "../../../components/EsimSixCompare";
+import EsimSixCompare, { SIX_COMPARE_COPY, sixCompareFacts, tenGbWeek } from "../../../components/EsimSixCompare";
 
 /**
  * Rank pass, 29 Oct 2026.
@@ -92,6 +92,16 @@ import EsimSixCompare, { sixCompareFacts, tenGbWeek } from "../../../components/
  * (same size for all six, network, tethering, number) with Simbye and Klook eSIM buttons below;
  * the same buttons under "Which eSIM should you buy for Japan?". Split with the Reddit page:
  * this one = price and spec comparison, that one = traveller opinion, linked both ways.
+ *
+ * Rank pass, 6 Dec 2026 (jtk-20261206-R08). 549 impressions, 6 clicks, average 15.4 over 6 Nov –
+ * 3 Dec; "best esim for japan" 32.6, "best esim japan 2026" 23.1. Title "Best eSIM for Japan 2026:
+ * 7 Plans by Price & Network"; the opening answer names Simbye (cheapest), the lowest 10-day
+ * unlimited and Sakura Mobile (phone number) with prices; Ubigi added as the seventh plan and a
+ * speed-limit column added to the shared table, which now carries the H2 "What is the best eSIM
+ * for Japan in 2026?"; the network, unlimited and phone-number sections are re-headed as the
+ * questions the task set, and those four plus the 10 GB price question are the FAQPage. Split:
+ * best-esim-japan-reddit = what Reddit says, japan-esim-price-tracker = how much, japan-esim-
+ * unlimited = unlimited only; anchors both ways.
  */
 
 // "Price From" / "Cheapest Plan" in the quick comparison come from data/esim-prices.json,
@@ -124,13 +134,23 @@ const SPECS_CHECKED = "29 Oct 2026";
 // Reddit page keeps the "what travellers say" side. 51 characters, so no brand suffix.
 // P01 (5 Dec 2026): the English queries landing here were "best esim japan 2026" and "japan esim
 // comparison"; the title now says "Japan eSIMs Compared" (the ko/zh-tw editions carry the bulk).
-const TITLE = "Best eSIM for Japan 2026: 6 Japan eSIMs Compared by Price";
+// R08 (6 Dec 2026): GSC 28 days to 3 Dec — 15.4 average, 549 impressions, 6 clicks; "best esim for
+// japan" 32.6 and "best esim japan 2026" 23.1. The pages above it (techradar, cybernews, jetpac,
+// japan-wireless) compare by price table, network, what "unlimited" slows to and phone number. So:
+// the query first, seven plans (Ubigi added, read on its own site 6 Dec 2026), "Price & Network".
+// The task's wording "7 Plans Compared by Price & Network" is 61 characters before any suffix, so
+// "Compared" is dropped from the title (52 characters, no brand suffix as before) and kept in the H1.
+const TITLE = "Best eSIM for Japan 2026: 7 Plans by Price & Network";
 const SIX = sixCompareFacts();
 const SIX_WEEK = SIX.week;
 const SIX_UNL = SIX.unlimited;
-const DESCRIPTION = `Best eSIM for Japan, six compared. 10 GB for 7 days: ${SIX_WEEK.slice(0, 3)
+/** Sakura Mobile Voice + Data eSIM, tax incl., read on sakuramobile.jp/travel/esim on 6 Dec 2026. */
+const SAKURA_VOICE_10D = "¥12,155";
+const SAKURA_VOICE_7D = "¥10,340";
+const SAKURA_VOICE_CHECKED = "2026-12-06";
+const DESCRIPTION = `Best eSIM for Japan 2026, 7 compared. 10 GB for 7 days: ${SIX_WEEK.slice(0, 3)
   .map((r) => `${r.name.replace(/ \(.*\)$/, "")} ${formatUsd(r.plan.priceUsd)}`)
-  .join(", ")}. Unlimited, network, tethering and phone number too.`;
+  .join(", ")}. Network, unlimited speed cap and phone number.`;
 const OG_TITLE = TITLE;
 
 /** The day the phone-number, network and hotspot terms in the comparison table were re-read. */
@@ -312,7 +332,7 @@ const itineraryPicks = [
     trip: "You need a Japanese phone number",
     pick: "Sakura Mobile Voice + Data eSIM",
     detail: () =>
-      "The only plan of the six with a Japanese number, calls and SMS: au (KDDI) 5G, 3 GB a day, and 120 call minutes on 1–10 day plans, 240 on 11–30, 360 on 31–60 and 480 on 61–90 days. It needs an in-person ID check in Japan, and the usage period starts after that check rather than on arrival.",
+      "The only plan of the seven with a Japanese number, calls and SMS: au (KDDI) 5G, 3 GB a day, and 120 call minutes on 1–10 day plans, 240 on 11–30, 360 on 31–60 and 480 on 61–90 days. It needs an in-person ID check in Japan, and the usage period starts after that check rather than on arrival.",
   },
   {
     trip: "Japan plus South Korea or Taiwan on one trip",
@@ -380,6 +400,12 @@ const networkRows = [
     carriers: "au (KDDI) 5G",
     how: "Unlimited is data only; Voice + Data adds a Japanese number and needs an in-person ID check.",
     checked: SPECS_CHECKED,
+  },
+  {
+    provider: "Ubigi",
+    carriers: "KDDI, NTT Docomo, Softbank",
+    how: "The three networks listed under \"Show networks & coverage\" on each Japan plan page. \"Data sharing allowed.\" Data only.",
+    checked: "6 Dec 2026",
   },
   {
     provider: klookEsim.name,
@@ -531,7 +557,7 @@ const useCaseRows = [
   {
     use: "You need a Japanese phone number",
     pick: "Sakura Mobile Voice + Data",
-    why: () => "The only plan of the six with a Japanese number; in-person ID check in Japan before use.",
+    why: () => "The only plan of the seven with a Japanese number; in-person ID check in Japan before use.",
     esimId: "sakura" as EsimProviderId,
   },
   {
@@ -545,7 +571,7 @@ const useCaseRows = [
     use: "iPhone",
     pick: "Any of them — Simbye on price",
     why: () =>
-      "All six install as a standard eSIM profile on iPhone XS or later; the handset must be carrier-unlocked.",
+      "All seven install as a standard eSIM profile on iPhone XS or later; the handset must be carrier-unlocked.",
     esimId: "simbye" as EsimProviderId,
   },
 ];
@@ -598,6 +624,14 @@ const unlimitedRows = [
     after: "A “Fair Usage Policy” applied for no more than one day at a time, then the original speed returns",
     hotspot: "1 GB of shareable data per day",
     checked: GUIDE_CHECKED_AT,
+  },
+  {
+    // R08: read on cellulardata.ubigi.com (japan-unlimited-8-days / -15-days) on 6 Dec 2026.
+    plan: "Ubigi Unlimited",
+    full: "5 GB a day on the 8-day plan; 30 GB in total on the 15-day plan",
+    after: "“Optimized to 2 Mbps” under its Fair Use Policy",
+    hotspot: "“Data sharing allowed”",
+    checked: "6 Dec 2026",
   },
   {
     plan: `${klookEsim.name} — unlimited tier`,
@@ -659,35 +693,39 @@ const timingRows = [
 const SIMBYE_PLANS = allEsimPlans.filter((p) => p.providerId === "simbye" && !p.unlimited);
 
 /**
- * The first five go into FAQPage — since 21 Nov 2026 (R03) the five questions that task set,
- * each also a question heading on the page. The rest stay visible on the page only.
+ * The first five go into FAQPage — since 6 Dec 2026 (R08) the four questions that task set plus
+ * the 10 GB price, each also a question heading or table on the page. The rest stay visible only.
  */
 const FAQ_SCHEMA_COUNT = 5;
 
 const faqItems = [
   {
     q: "What is the best eSIM for Japan in 2026?",
-    a: `For most trips, Simbye: ${planLabel(tenGbWeek("simbye"))} is the lowest 10 GB price for a 7-day trip of the six providers compared here (prices checked 2026-11-29), on NTT docomo, KDDI/au, SoftBank and Rakuten Mobile with tethering allowed. If you need a Japanese phone number, the only choice is Sakura Mobile's Voice + Data eSIM. For unlimited data with a tethered laptop, Airalo's unlimited plan runs at full speed to 3 GB a day and states no limit on tethering.`,
+    a: `For most trips, Simbye: ${planLabel(tenGbWeek("simbye"))} is the lowest 10 GB price for a 7-day trip of the seven providers compared here (prices checked ${pricesCheckedAt}), on NTT docomo, KDDI/au, SoftBank and Rakuten Mobile with tethering allowed. For unlimited data over 10 days the lowest is ${SIX_UNL[0].name} at ${planLabel(SIX_UNL[0].plan)}. If you need a Japanese phone number, the only choice is Sakura Mobile's Voice + Data eSIM, ${SAKURA_VOICE_10D} for 10 days (tax incl., checked ${SAKURA_VOICE_CHECKED}).`,
+  },
+  {
+    q: "Which network is best in Japan — docomo, SoftBank or KDDI?",
+    a: "For a tourist route it makes no practical difference: docomo, au (KDDI) and SoftBank all cover Tokyo, Kyoto, Osaka, Hiroshima and the shinkansen corridor. Away from them, a plan that rides docomo or picks among several carriers is the safer choice — Simbye and eSIM Go name four Japanese carriers and pick one automatically, Ubigi names KDDI, NTT docomo and SoftBank, Sakura Mobile's 3 GB/day plans run on docomo 5G, and Airalo's Japan page shows SoftBank as the primary network. None of these providers publishes a coverage percentage on the pages read.",
+  },
+  {
+    q: "Is unlimited eSIM really unlimited in Japan?",
+    a: `Unlimited in data, not in speed. Simbye gives 2 GB a day at full speed, then 1 Mbps; Airalo 3 GB a day, then 1 Mbps until the 24-hour reset; Ubigi 5 GB a day on its 8-day plan (30 GB in total on the 15-day plan), then 2 Mbps; eSIM Go's Premium Unlimited 60 GB over 10 days, then a reduced speed; the Klook listing 10 GB a day, then 128 kbps. Sakura Mobile's au 5G Unlimited states no daily speed cap on the phone but caps the hotspot by plan length. Ubigi read ${SAKURA_VOICE_CHECKED}; the others on the dates in the table on this page.`,
+  },
+  {
+    q: "Do I need a Japanese phone number?",
+    a: `Not for a normal trip: maps, LINE, WhatsApp and FaceTime run on a data-only eSIM, and your home SIM can stay on for bank codes. If you do need one, Sakura Mobile's Voice + Data eSIM is the only one of the seven compared here: ${SAKURA_VOICE_7D} for 7 days or ${SAKURA_VOICE_10D} for 10 (tax incl., checked ${SAKURA_VOICE_CHECKED}), au (KDDI) 5G, 3 GB a day, up to 120 call minutes on 1–10 day plans, and an in-person ID check in Japan. Simbye, Airalo, eSIM Go, Holafly, Ubigi and the Klook listing are data only.`,
   },
   {
     q: "How much is a 10 GB eSIM for Japan for a week?",
-    a: `${SIX_WEEK.map((r) => `${r.name} ${planLabel(r.plan)}`).join(", ")}, cheapest first (prices from each provider's own site, checked 2026-11-29). Sakura Mobile's figure is its 3 GB-a-day plan, counted as 3 GB × 7 days; Holafly sells unlimited only. Klook eSIM's per-plan price changes by date, so open the listing for yours.`,
+    a: `${SIX_WEEK.map((r) => `${r.name} ${planLabel(r.plan)}`).join(", ")}, cheapest first (prices from each provider's own site, checked ${pricesCheckedAt}; Ubigi ${SAKURA_VOICE_CHECKED}). Sakura Mobile's figure is its 3 GB-a-day plan, counted as 3 GB × 7 days; Holafly sells unlimited only. Klook eSIM's per-plan price changes by date, so open the listing for yours.`,
   },
   {
     q: "What is the cheapest unlimited eSIM for Japan for 10 days?",
-    a: `${SIX_UNL[0].name} at ${planLabel(SIX_UNL[0].plan)}, then ${SIX_UNL.slice(1).map((r) => `${r.name} ${planLabel(r.plan)}`).join(", ")} (checked 2026-11-29). Every unlimited plan has a published fair-use line: Simbye 2 GB a day at full speed then 1 Mbps, Airalo 3 GB a day then 1 Mbps, eSIM Go Premium Unlimited 60 GB over 10 days at full speed.`,
-  },
-  {
-    q: "Which Japan eSIM comes with a phone number?",
-    a: `Of the six compared here, only Sakura Mobile's Voice + Data eSIM: au (KDDI) 5G, up to 3 GB a day at high speed, a Japanese phone number with domestic calls — up to 120 minutes on 1–10 day plans, 240 on 11–30, 360 on 31–60 and 480 on 61–90 days — and an in-person ID check in Japan. Simbye, Airalo, eSIM Go, Holafly and the Klook listing are data only. Checked on sakuramobile.jp and esim.holafly.com on 2026-11-21.`,
+    a: `${SIX_UNL[0].name} at ${planLabel(SIX_UNL[0].plan)}, then ${SIX_UNL.slice(1).map((r) => `${r.name} ${planLabel(r.plan)}`).join(", ")} (checked ${pricesCheckedAt}; Ubigi ${SAKURA_VOICE_CHECKED}). Every unlimited plan has a published fair-use line: Simbye 2 GB a day at full speed then 1 Mbps, Airalo 3 GB a day then 1 Mbps, Ubigi 30 GB over 15 days then 2 Mbps, eSIM Go Premium Unlimited 60 GB over 10 days at full speed.`,
   },
   {
     q: "Is a SIM card or eSIM better for tourists in Japan?",
-    a: "An eSIM, unless your phone cannot take one or is carrier-locked. An eSIM installs from a QR code before you fly and connects when you land; a physical SIM has to be posted to you, collected at the airport or bought at a counter after arrival, where counter hours apply. Of the six compared here, Sakura Mobile is the only one that also sells a physical SIM.",
-  },
-  {
-    q: "Which network is best in Japan for eSIM?",
-    a: "On the Tokyo–Kyoto–Osaka–Hiroshima route it makes no practical difference: docomo, au (KDDI) and SoftBank all cover the cities and the shinkansen corridor. Away from them, a plan that rides docomo or picks among several carriers is the safer choice — Simbye and eSIM Go name four Japanese carriers and pick one automatically, Sakura Mobile's 3 GB/day plans run on docomo 5G, and Airalo's Japan page shows SoftBank as the primary network. None of these providers publishes a coverage percentage on the pages read.",
+    a: "An eSIM, unless your phone cannot take one or is carrier-locked. An eSIM installs from a QR code before you fly and connects when you land; a physical SIM has to be posted to you, collected at the airport or bought at a counter after arrival, where counter hours apply. Sakura Mobile, one of the seven compared here, also sells a physical SIM.",
   },
   {
     q: "Can I buy an eSIM at a Japan airport?",
@@ -949,14 +987,14 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             Prices checked {pricesCheckedAt}
           </p>
           <h1 className={styles.heroTitle}>
-            Best eSIM for Japan 2026: <br />6 Plans Compared by Price
+            Best eSIM for Japan 2026: <br />7 Plans Compared by Price &amp; Network
           </h1>
           <p className={styles.heroSubtitle}>
-            Six Japan eSIMs priced at the same size — 10 GB for 7 days and unlimited for 10 days — with
-            the network, tethering and phone number beside each price.
+            Seven Japan eSIMs priced at the same size — 10 GB for 7 days and unlimited for 10 days — with
+            the network, what &ldquo;unlimited&rdquo; slows to, tethering and phone number beside each price.
           </p>
           <div className={styles.heroBadges}>
-            {["Prices checked daily", "6 Providers Compared", "Independent Review"].map((t) => (
+            {["Prices checked daily", "7 Providers Compared", "Independent Review"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -982,28 +1020,34 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* R06: the answer in numbers first, then the six plans at the same size right under it. */}
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <p className={styles.bodyText}>
-            As of November 2026, the six Japan eSIMs compared here start at{" "}
-            <strong>{formatUsd(SIX_WEEK[0].plan.priceUsd)} for 10 GB over 7 days</strong> ({SIX_WEEK[0].name},{" "}
-            {SIX_WEEK[0].plan.name}), against {formatUsd(SIX_WEEK[1].plan.priceUsd)} on {SIX_WEEK[1].name} and{" "}
-            {formatUsd(SIX_WEEK[2].plan.priceUsd)} on {SIX_WEEK[2].name}. For unlimited data over 10 days the lowest
-            is <strong>{SIX_UNL[0].name}&apos;s {formatUsd(SIX_UNL[0].plan.priceUsd)}</strong> ({SIX_UNL[0].plan.name}),
-            and if you need a Japanese phone number, <strong>Sakura Mobile</strong> is the only one of the six that
-            sells one.
+            The best eSIM for Japan on price is <strong>{SIX_WEEK[0].name}</strong>:{" "}
+            <strong>{formatUsd(SIX_WEEK[0].plan.priceUsd)}</strong> buys 10 GB lasting at least 7 days (
+            {SIX_WEEK[0].plan.name}), the lowest of the seven eSIMs compared here, against{" "}
+            {formatUsd(SIX_WEEK[1].plan.priceUsd)} on {SIX_WEEK[1].name} and {formatUsd(SIX_WEEK[2].plan.priceUsd)} on{" "}
+            {SIX_WEEK[2].name}. For unlimited data over 10 days the lowest is{" "}
+            <strong>{SIX_UNL[0].name} at {formatUsd(SIX_UNL[0].plan.priceUsd)}</strong> ({SIX_UNL[0].plan.name}; {SIX_COMPARE_COPY.en.throttle[SIX_UNL[0].id].replace(/^./, (c) => c.toLowerCase())}),
+            and for a Japanese phone number <strong>Sakura Mobile&apos;s Voice + Data eSIM</strong> is the only one of the
+            seven, at <strong>{SAKURA_VOICE_10D} for 10 days</strong> (tax incl.). Prices as of {pricesCheckedAt};
+            Sakura Mobile&apos;s voice price and Ubigi read on their own sites on {SAKURA_VOICE_CHECKED}.
           </p>
         </section>
 
-        <EsimSixCompare pageTag="best-esim-japan" />
+        <EsimSixCompare
+          pageTag="best-esim-japan"
+          heading="What is the best eSIM for Japan in 2026?"
+          intro={`${SIX_WEEK[0].name} for most trips — the lowest 10 GB / 7-day price of the seven at ${formatUsd(SIX_WEEK[0].plan.priceUsd)}; ${SIX_UNL[0].name} for the lowest 10-day unlimited price (${formatUsd(SIX_UNL[0].plan.priceUsd)}); Sakura Mobile if you need a Japanese number. The seven side by side, conclusion in the first row:`}
+        />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>Cheapest:</strong> the best eSIM for Japan on price is <strong>Simbye</strong>, whose{" "}
             <strong>{planLabel(SHORT_TRIP_PLAN)}</strong> covers a 7-day trip at a gigabyte a day and is the
-            lowest of the six providers compared here (prices checked {pricesCheckedAt}).{" "}
+            lowest of the seven providers compared here (prices checked {pricesCheckedAt}).{" "}
             <strong>Unlimited:</strong> Simbye&apos;s <strong>{planLabel(SIMBYE_UNLIMITED)}</strong> is the lowest
             unlimited price for a week, and Airalo&apos;s <strong>{planLabel(AIRALO_UNLIMITED)}</strong> is the one
             to tether a laptop to, with no tethering limit stated.{" "}
             <strong>With a phone number:</strong> <strong>Sakura Mobile&apos;s Voice + Data eSIM</strong> is the
-            only one of the six with a Japanese number — au 5G, 3 GB a day and up to 120 call minutes on a
+            only one of the seven with a Japanese number — au 5G, 3 GB a day and up to 120 call minutes on a
             1–10 day plan, after an in-person ID check in Japan (checked 2026-11-21).{" "}
             <strong>Long stay:</strong> Simbye&apos;s <strong>{planLabel(cheapestAtLeastGb("simbye", 50))}</strong>{" "}
             is the data-only pick for a month or more, and Sakura Mobile&apos;s Voice + Data plans run to 90 days
@@ -1129,7 +1173,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           <span className={styles.sectionLabel}>How to choose</span>
           <h2 className={styles.sectionTitle}>Which eSIM should you buy for Japan?</h2>
           <p className={styles.bodyText}>
-            Simbye for most trips, because it has the lowest 10 GB / 7-day price of the six; Klook eSIM if your
+            Simbye for most trips, because it has the lowest 10 GB / 7-day price of the seven; Klook eSIM if your
             tickets are already in a Klook basket; Sakura Mobile if you need a Japanese phone number; Airalo if a
             laptop or a family shares one unlimited hotspot.
           </p>
@@ -1318,10 +1362,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* Q: Which network is best in Japan? — carrier table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Networks</span>
-          <h2 className={styles.sectionTitle}>Which network is best in Japan for eSIM: docomo, au or SoftBank?</h2>
+          <h2 className={styles.sectionTitle}>Which network is best in Japan — docomo, SoftBank or KDDI?</h2>
           <p className={styles.bodyText}>
-            On the Tokyo–Kyoto–Osaka–Hiroshima route it makes no practical difference — all three cover the
-            cities and the shinkansen corridor. The choice matters away from them, where Docomo&apos;s network
+            For a tourist route none of the three is a wrong choice: on Tokyo–Kyoto–Osaka–Hiroshima all three cover
+            the cities and the shinkansen corridor, and a plan that switches between carriers (Simbye and eSIM Go
+            name four, Ubigi three) removes the choice altogether. The choice matters away from them, where Docomo&apos;s network
             is the one the Japan-based operators build their rural plans on; and none of these providers
             publishes a coverage percentage on the pages read, so the honest way to choose is by what the
             plan actually rides rather than by a claim. (Staying in Osaka? Our{" "}
@@ -1364,10 +1409,12 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* "Unlimited", throttling and hotspot */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The small print</span>
-          <h2 className={styles.sectionTitle}>What &ldquo;unlimited&rdquo; actually means, and whether you can tether</h2>
+          <h2 className={styles.sectionTitle}>Is unlimited eSIM really unlimited in Japan?</h2>
           <p className={styles.bodyText}>
-            No unlimited Japan plan is unlimited at full speed. Each one publishes a threshold and a reduced
-            speed after it, and the hotspot is where they differ most — one provider puts no limit on
+            Unlimited in data, not in speed: Simbye slows to 1 Mbps after 2 GB a day, Airalo to 1 Mbps after 3 GB a
+            day, Ubigi to 2 Mbps after 5 GB a day (8-day plan) and the Klook listing to 128 kbps after 10 GB a day.
+            Only Sakura Mobile&apos;s au 5G plan states no daily speed cap on the phone itself. Each one publishes a
+            threshold and a reduced speed after it, and the hotspot is where they differ most — one provider puts no limit on
             tethering, another caps it in gigabytes. If a tethered laptop is the reason you are buying
             unlimited, this is the column that decides it:
           </p>
@@ -1399,7 +1446,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Wording in quotation marks is the provider&apos;s own, read on the date in the last column. Holafly
-            is the sixth unlimited seller and caps its hotspot at 1 GB a day; it is in the comparison table
+            is another unlimited seller and caps its hotspot at 1 GB a day; it is in the comparison table
             above and has no link here, because it runs no affiliate programme this site can join.{" "}
             <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
               Unlimited data eSIM for Japan: price per day and speed caps →
@@ -1410,13 +1457,17 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* Phone numbers, SMS and voice */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Calls and SMS</span>
-          <h2 className={styles.sectionTitle}>Which Japan eSIM comes with a phone number?</h2>
+          <h2 className={styles.sectionTitle}>Do I need a Japanese phone number?</h2>
           <p className={styles.bodyText}>
-            Only <strong>Sakura Mobile&apos;s Voice + Data eSIM</strong>, of the six compared here: a Japanese
-            number with domestic calls on au 5G, after an in-person ID check in Japan.
+            Not for a normal trip: maps, LINE, WhatsApp and FaceTime run on a data-only eSIM, and your home SIM can
+            stay on for bank codes. If you do need one — a booking form that asks for a Japanese number, or a long
+            stay — <strong>Sakura Mobile&apos;s Voice + Data eSIM</strong> is the only one of the
+            seven compared here: {SAKURA_VOICE_7D} for 7 days or {SAKURA_VOICE_10D} for 10 (tax incl., read{" "}
+            {SAKURA_VOICE_CHECKED}), a Japanese number on au 5G, after an in-person ID check in Japan.
           </p>
           <p className={styles.bodyText}>
-            The other five are data only — no Japanese number, no SMS, no voice. Holafly&apos;s Japan page says
+            The other six are data only — no Japanese number, no SMS, no voice. Ubigi&apos;s Japan plans are sold as
+            data plans only (read {SAKURA_VOICE_CHECKED}). Holafly&apos;s Japan page says
             its eSIM &ldquo;does not include a local phone number&rdquo; (read {COMPARE_CHECKED_ISO}); eSIM Go states it
             outright (&ldquo;No SMS or voice calls included. Data only.&rdquo;), Simbye&apos;s Japan page says
             &ldquo;Calls and texts: Not included&rdquo;, Airalo&apos;s Japan packages
@@ -1534,7 +1585,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             or bought at a counter after arrival.
           </p>
           <p className={styles.bodyText}>
-            Of the six compared here, Sakura Mobile is the only one that also sells a physical SIM. If your phone
+            Of the seven compared here, Sakura Mobile also sells a physical SIM. If your phone
             takes an eSIM, the comparison table above is the shorter route.{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" className={tools.inlineLink}>Japan SIM card vs eSIM →</Link>{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>Airport SIM cards →</Link>
@@ -1552,7 +1603,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           </p>
           <p className={styles.bodyText}>
             Counters close in the evening and an eSIM bought at home has no opening hours, so the quicker route is
-            to install one of the six above over your own WiFi before the flight and switch it on when you land;
+            to install one of the seven above over your own WiFi before the flight and switch it on when you land;
             the 5 steps are in{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM for Japan</Link>.
             Terminal-by-terminal counters and hours are in{" "}

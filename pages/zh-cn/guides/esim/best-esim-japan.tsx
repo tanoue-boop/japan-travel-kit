@@ -55,8 +55,8 @@ const ROUTE = "/zh-cn/guides/esim/best-esim-japan";
 // 14 Nov 2026 (R02): same direction as the English page — year, the count compared and
 // "价格表" in the title, the answer by use in the description.
 // P01 (5 Dec 2026): aligned with the other editions — the query words first, then "6 家" and price.
-const TITLE = "日本eSIM推荐 2026：日本流量卡 6 家价格对比";
-const DESC = `日本eSIM推荐 2026：6 家日本流量卡价格对比，多数行程选 Simbye（10 GB ${
+const TITLE = "日本eSIM推荐 2026：日本流量卡 7 家价格对比";
+const DESC = `日本eSIM推荐 2026：7 家日本流量卡价格对比，多数行程选 Simbye（10 GB ${
   cheapestAtLeastGb("simbye", 10) ? formatUsd(cheapestAtLeastGb("simbye", 10)!.priceUsd) : ""
 }），要日本号码选 Sakura Mobile。`;
 /** The day the Sakura Mobile and Holafly phone-number and hotspot terms were re-read (English COMPARE_CHECKED_ISO). */
@@ -568,13 +568,13 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>价格核查时间 {pricesCheckedAt}</p>
           <h1 className={styles.heroTitle}>
-            日本eSIM推荐 2026： <br />6 家流量卡对比（价格表）
+            日本eSIM推荐 2026： <br />7 家流量卡对比（价格表）
           </h1>
           <p className={styles.heroSubtitle}>
-            6 家日本 eSIM 的网络、10 GB 价格、无限流量、电话号码与热点共享一次对比，并告诉你哪种行程该选哪一家。
+            7 家日本 eSIM 的网络、10 GB 价格、无限流量、电话号码与热点共享一次对比，并告诉你哪种行程该选哪一家。
           </p>
           <div className={styles.heroBadges}>
-            {["价格每天核查", "6 款 eSIM 比较", "独立评测"].map((t) => (
+            {["价格每天核查", "7 款 eSIM 比较", "独立评测"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -593,22 +593,22 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              截至 2026 年 11 月，本页比较的 6 款日本 eSIM，10 GB／7 天最低是 {SIX.week[0].name} 的{" "}
+              截至 2026 年 12 月，本页比较的 7 款日本 eSIM，10 GB／7 天最低是 {SIX.week[0].name} 的{" "}
               {formatUsd(SIX.week[0].plan.priceUsd)}（{planName(SIX.week[0].plan.name)}）。
             </strong>
             其次是 {SIX.week[1].name} {formatUsd(SIX.week[1].plan.priceUsd)}、{SIX.week[2].name} {formatUsd(SIX.week[2].plan.priceUsd)}；
-            无限流量 10 天最便宜的是 {SIX.unlimited[0].name} 的 {formatUsd(SIX.unlimited[0].plan.priceUsd)}，需要日本电话号码则 6 款中只有 Sakura Mobile 提供。
+            无限流量 10 天最便宜的是 {SIX.unlimited[0].name} 的 {formatUsd(SIX.unlimited[0].plan.priceUsd)}，需要日本电话号码则 7 款中只有 Sakura Mobile 提供。
           </p>
         </section>
 
         {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
-        <EsimSixCompare locale="zh-cn" pageTag="zh-cn-best-esim-japan" formatPlan={planName} />
+        <EsimSixCompare locale="zh-cn" pageTag="zh-cn-best-esim-japan" formatPlan={planName} heading="2026 年日本 eSIM 哪个最好？7 家价格与网络对比" />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>日本eSIM推荐</strong>：多数行程选 <strong>Simbye</strong>，它的 <strong>{planLabel(SHORT_TRIP_PLAN)}</strong>{" "}
-            是本页 6 家中 10 GB 最便宜的套餐，使用 NTT docomo、KDDI/au、SoftBank 与 Rakuten Mobile 网络（价格核查 {pricesCheckedAt}）。
-            需要<strong>日本电话号码</strong>的话，6 家中只有 <strong>Sakura Mobile 的语音＋数据 eSIM</strong> 提供——au 5G、每天最多 3 GB，需在日本现场完成身份核验。
+            是本页 7 家中 10 GB 最便宜的套餐，使用 NTT docomo、KDDI/au、SoftBank 与 Rakuten Mobile 网络（价格核查 {pricesCheckedAt}）。
+            需要<strong>日本电话号码</strong>的话，7 家中只有 <strong>Sakura Mobile 的语音＋数据 eSIM</strong> 提供——au 5G、每天最多 3 GB，需在日本现场完成身份核验。
             要<strong>无限流量</strong>，一周套餐最便宜的是 Simbye 的 <strong>{planLabel(SIMBYE_UNLIMITED)}</strong>；要给笔记本电脑开热点，选 Airalo 的{" "}
             <strong>{planLabel(AIRALO_UNLIMITED)}</strong>，官方未设热点共享上限。
           </p>

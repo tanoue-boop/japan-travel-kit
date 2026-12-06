@@ -126,9 +126,9 @@ const tenGb = (id: EsimProviderId) => {
 // "일본 esim 추천" (120) — no brackets — so the title opens with the first as typed and the
 // description carries both. The H1 keeps its earlier wording (titles and descriptions only).
 const TITLE = `일본 이심 추천 2026: eSIM 10GB ${tenGb("simbye")}부터`;
-const H1 = `일본 이심(eSIM) 추천 2026: 10GB ${tenGb("simbye")}부터, 6곳 비교`;
+const H1 = `일본 이심(eSIM) 추천 2026: 10GB ${tenGb("simbye")}부터, 7곳 비교`;
 const DESC =
-  `일본 이심 추천 1순위 Simbye(10GB ${tenGb("simbye")}, 도코모·KDDI·소프트뱅크). 일본 eSIM 추천 6곳 가격·통신망 비교와 설정법.`;
+  `일본 이심 추천 1순위 Simbye(10GB ${tenGb("simbye")}, 도코모·KDDI·소프트뱅크). 일본 eSIM 추천 7곳 가격·통신망 비교와 설정법.`;
 
 const topPicks: TopPick[] = [
   {
@@ -592,7 +592,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             docomo, KDDI/au, SoftBank, Rakuten Mobile 네 통신망을 쓰며 테더링도 됩니다.
           </p>
           <div className={styles.heroBadges}>
-            {["가격 매일 확인", "eSIM 6곳 비교", "독립 평가"].map((t) => (
+            {["가격 매일 확인", "eSIM 7곳 비교", "독립 평가"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -611,18 +611,18 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              2026년 11월 기준, 일본 eSIM 6곳의 10GB / 7일 가격은 {SIX.week[0].name}의{" "}
+              2026년 12월 기준, 일본 eSIM 7곳의 10GB / 7일 가격은 {SIX.week[0].name}의{" "}
               {formatUsd(SIX.week[0].plan.priceUsd)}({planName(SIX.week[0].plan.name)})부터입니다.
             </strong>{" "}
             그다음은 {SIX.week[1].name} {formatUsd(SIX.week[1].plan.priceUsd)}, {SIX.week[2].name}{" "}
             {formatUsd(SIX.week[2].plan.priceUsd)}입니다. 무제한 10일은 {SIX.unlimited[0].name}의{" "}
-            {formatUsd(SIX.unlimited[0].plan.priceUsd)}가 가장 싸고, 일본 전화번호가 필요하다면 6곳 중 Sakura
+            {formatUsd(SIX.unlimited[0].plan.priceUsd)}가 가장 싸고, 일본 전화번호가 필요하다면 7곳 중 Sakura
             Mobile만 판매합니다. 가격 확인일 {pricesCheckedAt}, 페이지 업데이트 {updatedLabel}.
           </p>
         </section>
 
         {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
-        <EsimSixCompare locale="ko" pageTag="ko-best-esim-japan" formatPlan={planName} />
+        <EsimSixCompare locale="ko" pageTag="ko-best-esim-japan" formatPlan={planName} heading="2026년 일본 eSIM 추천 1위는? 7곳 가격·통신망 비교" />
 
         <EsimUseCaseTable copy={esimPicksCopy["ko"]} checkedLabel={pricesCheckedAt} formatPlan={planName} klookLocale="ko" />
 

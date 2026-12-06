@@ -61,7 +61,7 @@ const ROUTE = "/zh-tw/guides/esim/best-esim-japan";
 // 1 Dec 2026 (R01): "6款價格比較（Klook・Simbye）" is the shape of the pages above it; the
 // description carries the six-table's two lowest prices (data/esim-prices.json) and Klook's from-price.
 // P01 (5 Dec 2026): 28 days to 2 Dec — "日本 esim 推薦" (63), "日本esim推薦" (48), "日本網卡推薦" (28).
-const TITLE = "日本eSIM推薦 2026｜網卡6款比較（Klook・Simbye）";
+const TITLE = "日本eSIM推薦 2026｜網卡7款比較（Klook・Simbye）";
 const DESC = `日本eSIM、網卡推薦：7天10GB最低${SIX.week[0].name} ${formatUsd(SIX.week[0].plan.priceUsd)}，吃到飽10天${SIX.unlimited[0].name.replace(/ \(.*\)$/, "")} ${formatUsd(SIX.unlimited[0].plan.priceUsd)}，Klook ${KLOOK_ESIM_FROM}起，東京、北海道通用。`;
 /** The day the Sakura Mobile and Holafly phone-number and hotspot terms were re-read (English COMPARE_CHECKED_ISO). */
 const COMPARE_CHECKED = dateLabel("2026-11-14", LOCALE);
@@ -527,7 +527,7 @@ const faqItems: FaqItem[] = [
   // R01 (1 Dec 2026): the first five are the FAQPage set and match the four question H2s plus price.
   {
     q: "日本 eSIM 推薦哪一款？",
-    a: `只看價格選 Simbye：本頁比較的 6 款中，10 GB／7 天最便宜是 ${SIX.week[0].name} 的 ${formatUsd(SIX.week[0].plan.priceUsd)}（${planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 ${SIX.unlimited[0].name} 的 ${formatUsd(SIX.unlimited[0].plan.priceUsd)}（價格查詢日期：${pricesCheckedAt}）。已經在 Klook 訂門票或交通的人選 Klook eSIM，商品頁顯示 ${KLOOK_ESIM_FROM} 起（未選天數與流量前的起價，${KLOOK_SPECS_CHECKED} 商品頁），可同一個帳號結帳。需要日本電話號碼，只有 Sakura Mobile 的語音＋數據 eSIM。`,
+    a: `只看價格選 Simbye：本頁比較的 7 款中，10 GB／7 天最便宜是 ${SIX.week[0].name} 的 ${formatUsd(SIX.week[0].plan.priceUsd)}（${planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 ${SIX.unlimited[0].name} 的 ${formatUsd(SIX.unlimited[0].plan.priceUsd)}（價格查詢日期：${pricesCheckedAt}）。已經在 Klook 訂門票或交通的人選 Klook eSIM，商品頁顯示 ${KLOOK_ESIM_FROM} 起（未選天數與流量前的起價，${KLOOK_SPECS_CHECKED} 商品頁），可同一個帳號結帳。需要日本電話號碼，只有 Sakura Mobile 的語音＋數據 eSIM。`,
   },
   {
     q: "日本網卡和 eSIM 哪個好？",
@@ -682,13 +682,13 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>價格查詢日期：{pricesCheckedAt}</p>
           <h1 className={styles.heroTitle}>
-            日本eSIM推薦 2026： <br />6 款價格比較（Klook・Simbye）
+            日本eSIM推薦 2026： <br />7 款價格比較（Klook・Simbye）
           </h1>
           <p className={styles.heroSubtitle}>
-            6 款日本 eSIM 的 10 GB／7 天與吃到飽／10 天價格、電信網路、熱點分享與日本電話號碼，加上日本網卡和 eSIM 的差別、Klook 日本網卡的買法，以及東京、北海道的收訊。
+            7 款日本 eSIM 的 10 GB／7 天與吃到飽／10 天價格、電信網路、熱點分享與日本電話號碼，加上日本網卡和 eSIM 的差別、Klook 日本網卡的買法，以及東京、北海道的收訊。
           </p>
           <div className={styles.heroBadges}>
-            {["每日更新價格", "6 家 eSIM 業者比較", "獨立比較評測"].map((t) => (
+            {["每日更新價格", "7 家 eSIM 業者比較", "獨立比較評測"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -707,17 +707,17 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              日本 eSIM 推薦：截至 2026 年 12 月 1 日，本頁比較的 6 款日本 eSIM 中，10 GB／7 天最便宜是 {SIX.week[0].name} 的{" "}
+              日本 eSIM 推薦：截至 2026 年 12 月 1 日，本頁比較的 7 款日本 eSIM 中，10 GB／7 天最便宜是 {SIX.week[0].name} 的{" "}
               {formatUsd(SIX.week[0].plan.priceUsd)}（{planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 {SIX.unlimited[0].name} 的{" "}
               {formatUsd(SIX.unlimited[0].plan.priceUsd)}。
             </strong>
-            Klook eSIM 的商品頁顯示 {KLOOK_ESIM_FROM} 起（尚未選擇天數與流量前的起價，{KLOOK_SPECS_CHECKED} 商品頁），已在 Klook 訂門票的人可以同一個帳號結帳；需要日本電話號碼則 6 款中只有 Sakura Mobile 提供。
+            Klook eSIM 的商品頁顯示 {KLOOK_ESIM_FROM} 起（尚未選擇天數與流量前的起價，{KLOOK_SPECS_CHECKED} 商品頁），已在 Klook 訂門票的人可以同一個帳號結帳；需要日本電話號碼則 7 款中只有 Sakura Mobile 提供。
             日本 eSIM 沒有東京版、北海道版之分：同一張 eSIM 在東京、北海道、大阪都連到同樣的全國電信網路（docomo、SoftBank 等）。
           </p>
         </section>
 
         {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
-        <EsimSixCompare locale="zh-tw" pageTag="zh-tw-best-esim-japan" formatPlan={planName} />
+        <EsimSixCompare locale="zh-tw" pageTag="zh-tw-best-esim-japan" formatPlan={planName} heading="2026 日本 eSIM 哪家最好？7 款價格與網路比較" />
         <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
           Last checked: 2026-12-01。Simbye、Airalo、Sakura Mobile、Holafly 的價格於 2026-12-01 重新讀取官方網站，與上表相同；eSIM Go 的官方網站當天限制讀取，表中為 2026-11-30 讀取的價格。
           官方頁面：https://simbye.com/products/esim-japan · https://www.airalo.com/japan-esim · https://breezesim.com/products/esim-japan ·
@@ -729,7 +729,7 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
             <strong>日本 eSIM 推薦</strong>：以每天 1 GB 計，<strong>3 天</strong>最便宜是 <strong>{tripPlanLabel(3, 3)}</strong>、<strong>7 天</strong>是{" "}
             <strong>{tripPlanLabel(7, 7)}</strong>、<strong>14 天</strong>是 <strong>{tripPlanLabel(14, 14)}</strong>（美元定價，價格查詢日期：{pricesCheckedAt}）；
             <strong>無限流量</strong>的一週方案最便宜是 <strong>{rowLabel(cheapestUnlimitedForTrip(7))}</strong>。
-            如果已經在 Klook 預訂門票或交通票券，選 <strong>Klook 網卡（Klook 日本 eSIM）</strong>同一個帳號結帳——以 QR Code 安裝，使用 SoftBank 5G／IIJ（Docomo）網路，可分享熱點（商品資料 {KLOOK_SPECS_CHECKED}），價格依天數與流量在商品頁顯示；需要<strong>日本電話號碼</strong>，6 家中只有 <strong>Sakura Mobile 的語音＋數據 eSIM</strong> 提供。
+            如果已經在 Klook 預訂門票或交通票券，選 <strong>Klook 網卡（Klook 日本 eSIM）</strong>同一個帳號結帳——以 QR Code 安裝，使用 SoftBank 5G／IIJ（Docomo）網路，可分享熱點（商品資料 {KLOOK_SPECS_CHECKED}），價格依天數與流量在商品頁顯示；需要<strong>日本電話號碼</strong>，7 家中只有 <strong>Sakura Mobile 的語音＋數據 eSIM</strong> 提供。
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
             價格由每日自動更新資料的程式，於 {pricesCheckedAt} 從各業者官網取得。Sakura Mobile 與 Holafly 的電話號碼、網路與熱點條件查核日為 {COMPARE_CHECKED}；

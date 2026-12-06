@@ -461,8 +461,9 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
             {INTRO} {INTRO_2} {INTRO_3}
           </p>
           <p className={styles.bodyText}>
-            This page answers how much an eSIM costs; to choose a provider by network, phone number and tethering, see the{" "}
-            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link> comparison, and
+            This page answers how much an eSIM costs; to choose a provider by network, unlimited speed limit, phone number
+            and tethering, see the{" "}
+            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan 2026 (7 plans by price &amp; network)</Link> comparison, and
             for the single cheapest plan at each data size with a pick, the{" "}
             <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>.
           </p>

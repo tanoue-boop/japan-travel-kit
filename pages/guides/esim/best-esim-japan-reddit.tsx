@@ -306,10 +306,10 @@ const askedQuestions = [
         Our pick is Simbye, from {priceFrom("simbye")}, data only. eSIM Go starts at {priceFrom("esimgo")};
         Airalo starts at {priceFrom("airalo")}, on SoftBank as its primary
         network, with its own app for installation. If you want a Japanese phone number, Sakura Mobile is the
-        only provider here that sells one. This page is about what Reddit says; the six plans priced at the
-        same size (10 GB / 7 days, unlimited / 10 days) with network, tethering and phone number side by side
-        are on our{" "}
-        <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan compared</Link>{" "}
+        only provider here that sells one. This page is about what Reddit says; the seven plans priced at the
+        same size (10 GB / 7 days, unlimited / 10 days) with network, unlimited speed limit, tethering and phone
+        number side by side are on our{" "}
+        <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan 2026 by price &amp; network</Link>{" "}
         page.
       </>
     ),

@@ -58,8 +58,8 @@ const ROUTE = "/th/guides/esim/best-esim-japan";
 // 14 Nov 2026 (R02): same direction as the English page — year, the count compared and
 // "ตารางราคา" in the title, the answer by use in the description.
 // P01 (5 Dec 2026): 28 days to 2 Dec — "esim ญี่ปุ่น ราคา", "esim ญี่ปุ่น อันไหนดี".
-const TITLE = "eSIM ญี่ปุ่น 2026 อันไหนดี เทียบราคา 6 เจ้า";
-const DESC = `eSIM ญี่ปุ่นอันไหนดี: เทียบ 6 เจ้า ทั่วไปเลือก Simbye 10 GB ${
+const TITLE = "eSIM ญี่ปุ่น 2026 อันไหนดี เทียบราคา 7 เจ้า";
+const DESC = `eSIM ญี่ปุ่นอันไหนดี: เทียบ 7 เจ้า ทั่วไปเลือก Simbye 10 GB ${
   cheapestAtLeastGb("simbye", 10) ? formatUsd(cheapestAtLeastGb("simbye", 10)!.priceUsd) : ""
 } ต้องการเบอร์เลือก Sakura`;
 
@@ -574,13 +574,13 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>ตรวจสอบราคา {pricesCheckedAt}｜อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            eSIM ญี่ปุ่น 2026: <br />เทียบ 6 เจ้า (ตารางราคา)
+            eSIM ญี่ปุ่น 2026: <br />เทียบ 7 เจ้า (ตารางราคา)
           </h1>
           <p className={styles.heroSubtitle}>
-            เทียบเครือข่าย ราคา 10 GB เน็ตไม่จำกัด เบอร์โทรญี่ปุ่น และการแชร์เน็ตของ eSIM ญี่ปุ่น 6 เจ้า พร้อมบอกว่าทริปแบบไหนควรเลือกเจ้าไหน
+            เทียบเครือข่าย ราคา 10 GB เน็ตไม่จำกัด เบอร์โทรญี่ปุ่น และการแชร์เน็ตของ eSIM ญี่ปุ่น 7 เจ้า พร้อมบอกว่าทริปแบบไหนควรเลือกเจ้าไหน
           </p>
           <div className={styles.heroBadges}>
-            {["ตรวจสอบราคาทุกวัน", "เทียบ eSIM 6 รายการ", "ประเมินอย่างเป็นอิสระ"].map((t) => (
+            {["ตรวจสอบราคาทุกวัน", "เทียบ eSIM 7 รายการ", "ประเมินอย่างเป็นอิสระ"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -599,22 +599,22 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              ณ เดือนพฤศจิกายน 2026 eSIM ญี่ปุ่น 6 เจ้าที่เทียบในหน้านี้ แพ็ก 10 GB / 7 วัน เริ่มที่ {SIX.week[0].name}{" "}
+              ณ เดือนธันวาคม 2026 eSIM ญี่ปุ่น 7 เจ้าที่เทียบในหน้านี้ แพ็ก 10 GB / 7 วัน เริ่มที่ {SIX.week[0].name}{" "}
               {formatUsd(SIX.week[0].plan.priceUsd)} ({planName(SIX.week[0].plan.name)})
             </strong>{" "}
             รองลงมาคือ {SIX.week[1].name} {formatUsd(SIX.week[1].plan.priceUsd)} และ {SIX.week[2].name} {formatUsd(SIX.week[2].plan.priceUsd)}
-            ส่วนแพ็กไม่จำกัด 10 วันที่ถูกที่สุดคือ {SIX.unlimited[0].name} {formatUsd(SIX.unlimited[0].plan.priceUsd)} และถ้าต้องการเบอร์โทรญี่ปุ่น ใน 6 เจ้ามีเพียง Sakura Mobile
+            ส่วนแพ็กไม่จำกัด 10 วันที่ถูกที่สุดคือ {SIX.unlimited[0].name} {formatUsd(SIX.unlimited[0].plan.priceUsd)} และถ้าต้องการเบอร์โทรญี่ปุ่น ใน 7 เจ้ามีเพียง Sakura Mobile
           </p>
         </section>
 
         {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
-        <EsimSixCompare locale="th" pageTag="th-best-esim-japan" formatPlan={planName} />
+        <EsimSixCompare locale="th" pageTag="th-best-esim-japan" formatPlan={planName} heading="eSIM ญี่ปุ่นอันไหนดีที่สุดในปี 2026? เทียบ 7 เจ้า ราคาและเครือข่าย" />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>eSIM ญี่ปุ่น</strong>ที่เหมาะกับทริปส่วนใหญ่คือ <strong>Simbye</strong>: แพ็ก{" "}
-            <strong>{planLabel(SHORT_TRIP_PLAN)}</strong> เป็นราคา 10 GB ที่ถูกที่สุดใน 6 เจ้าที่เทียบในหน้านี้ ใช้เครือข่าย NTT docomo, KDDI/au,
-            SoftBank และ Rakuten Mobile (ตรวจราคาเมื่อ {pricesCheckedAt}) ถ้าต้องการ<strong>เบอร์โทรญี่ปุ่น</strong> ใน 6 เจ้ามีเพียง{" "}
+            <strong>{planLabel(SHORT_TRIP_PLAN)}</strong> เป็นราคา 10 GB ที่ถูกที่สุดใน 7 เจ้าที่เทียบในหน้านี้ ใช้เครือข่าย NTT docomo, KDDI/au,
+            SoftBank และ Rakuten Mobile (ตรวจราคาเมื่อ {pricesCheckedAt}) ถ้าต้องการ<strong>เบอร์โทรญี่ปุ่น</strong> ใน 7 เจ้ามีเพียง{" "}
             <strong>eSIM Voice + Data ของ Sakura Mobile</strong> — au 5G วันละไม่เกิน 3 GB และต้องยืนยันตัวตนแบบพบหน้าในญี่ปุ่น
             ถ้าต้องการ<strong>เน็ตไม่จำกัด</strong> แพ็ก 1 สัปดาห์ที่ถูกที่สุดคือ <strong>{planLabel(SIMBYE_UNLIMITED)}</strong> ของ Simbye
             และถ้าจะแชร์เน็ตให้แล็ปท็อป เลือก <strong>{planLabel(AIRALO_UNLIMITED)}</strong> ของ Airalo ซึ่งไม่ได้ระบุขีดจำกัดการแชร์เน็ต
