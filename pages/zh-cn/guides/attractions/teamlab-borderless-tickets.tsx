@@ -14,7 +14,8 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { cnTeamlabBorderless } from "../../../../lib/klook-links-zh-cn";
 import {
@@ -512,13 +513,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </div>
         </section>
 
-        <KlookTripPrep
-          label="同一天可以一起预订的"
-          heading="去 teamLab 无界那天，还要订什么？"
-          headingLevel={3}
-          intro="选好入场时段，也就确定了几点要到场。以下几项可以用同一个 Klook 账号和门票一起预订：白天时段之后的东京夜游、覆盖麻布台之丘两个车站（神谷町与六本木一丁目）的地铁通票、查看电子门票所需的移动数据，以及六本木一带的住宿。"
-          items={tripPrep}
-        />
+        <KlookSameDayCards heading="去 teamLab 无界那天，还要订什么？" cards={borderlessSameDayCards("zh-cn", tripPrep)} />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>

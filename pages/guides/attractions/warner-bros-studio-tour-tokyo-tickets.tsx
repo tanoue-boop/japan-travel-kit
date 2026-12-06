@@ -12,6 +12,14 @@ import {
   warnerBrosStudioTourHotels,
   tokyoSubwayTicket,
 } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { notInCards, studioTourSameDay } from "../../../lib/same-day-cards-1206";
+
+// Same-day cards directly under the first Klook button (task-jtk-20261206-04): hotels near
+// the studio and in Ikebukuro 6.5%, Tokyo Subway Ticket and Haneda bus 5%, eSIM 20%. The
+// lower list keeps the products not already shown as cards.
+const SAME_DAY = studioTourSameDay("en", warnerBrosStudioTourSameDayPrep);
+const LOWER_PREP = warnerBrosStudioTourSameDayPrep.filter(notInCards(SAME_DAY.cards));
 import { gygWarnerBrosStudioTourTokyo } from "../../../lib/gyg-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
@@ -531,6 +539,8 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
           </div>
         </div>
 
+        <KlookSameDayCards heading={SAME_DAY.heading} cards={SAME_DAY.cards} />
+
         {/* Package comparison — the R03 (1 Dec 2026) format: half the ranking results are
             sales pages comparing ticket-only, guide and transport packages. */}
         <section className={styles.comparisonSection}>
@@ -603,7 +613,7 @@ export default function WarnerBrosStudioTourTokyoTicketsPage({ updated }: { upda
           label="Same day, same booking"
           heading="What should you book for the rest of the studio tour day?"
           intro="Three to four hours in Nerima leaves the rest of the day open, and Shinjuku and Ikebukuro are each one direct train from Toshimaen. These book on the same Klook account as the ticket."
-          items={warnerBrosStudioTourSameDayPrep}
+          items={LOWER_PREP}
         />
 
         {/* How to get tickets — official channels, prices, release dates */}

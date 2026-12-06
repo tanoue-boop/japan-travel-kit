@@ -27,6 +27,8 @@ import {
   tokyoSubwayTicket,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { notInCards, studioTourSameDay } from "../../../../lib/same-day-cards-1206";
 import { gygWarnerBrosStudioTourTokyo } from "../../../../lib/gyg-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -374,6 +376,9 @@ const tripPrep: KlookTripPrepItem[] = [
   }),
 ];
 
+// Same-day cards under the first Klook button (task-jtk-20261206-04).
+const SAME_DAY = studioTourSameDay(LOCALE, tripPrep);
+
 const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ตั๋ว Warner Bros. Studio Tour Tokyo" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -494,6 +499,8 @@ export default function ThWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
           </div>
         </div>
 
+        <KlookSameDayCards {...SAME_DAY} />
+
         {/* Package comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>แพ็กเกจ</span>
@@ -537,7 +544,7 @@ export default function ThWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
           label="วันเดียวกัน จองในบัญชีเดียว"
           heading="วันไปสตูดิโอทัวร์ ควรจองอะไรเพิ่ม"
           intro="ใช้เวลาที่เนริมะ 3–4 ชั่วโมงแล้วยังเหลือเวลาอีกครึ่งวัน และจากโทชิมะเอ็งนั่งรถไฟขบวนเดียวถึงชินจูกุหรืออิเคบุคุโระ รายการเหล่านี้จองในบัญชี Klook เดียวกับตั๋วได้"
-          items={tripPrep}
+          items={tripPrep.filter(notInCards(SAME_DAY.cards))}
         />
 
         {/* How to get tickets */}

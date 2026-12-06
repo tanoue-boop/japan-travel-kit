@@ -27,6 +27,8 @@ import {
   tokyoSubwayTicket,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { notInCards, studioTourSameDay } from "../../../../lib/same-day-cards-1206";
 import { gygWarnerBrosStudioTourTokyo } from "../../../../lib/gyg-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -374,6 +376,9 @@ const tripPrep: KlookTripPrepItem[] = [
   }),
 ];
 
+// Same-day cards under the first Klook button (task-jtk-20261206-04).
+const SAME_DAY = studioTourSameDay(LOCALE, tripPrep);
+
 const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "도쿄 해리포터 스튜디오 티켓" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -501,6 +506,8 @@ export default function KoWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
           </div>
         </div>
 
+        <KlookSameDayCards {...SAME_DAY} />
+
         {/* Package comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>패키지</span>
@@ -550,7 +557,7 @@ export default function KoWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
           label="같은 날, 같은 계정으로 예약"
           heading="스튜디오 투어 날에 함께 예약할 것"
           intro="네리마에서 3~4시간을 보내도 나머지 시간이 남고, 신주쿠와 이케부쿠로는 도시마엔에서 각각 열차 한 번이면 됩니다. 모두 입장권과 같은 클룩 계정으로 예약할 수 있습니다."
-          items={tripPrep}
+          items={tripPrep.filter(notInCards(SAME_DAY.cards))}
         />
 
         {/* How to get tickets */}

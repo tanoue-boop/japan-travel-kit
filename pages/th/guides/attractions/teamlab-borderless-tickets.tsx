@@ -15,7 +15,8 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { thTeamlabBorderless } from "../../../../lib/klook-links-th";
 import {
@@ -502,13 +503,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </div>
         </section>
 
-        <KlookTripPrep
-          label="จองไว้สำหรับวันเดียวกัน"
-          heading="วันไป teamLab Borderless ควรจองอะไรอีก?"
-          headingLevel={3}
-          intro="รอบเวลาที่จองไว้กำหนดว่าคุณต้องอยู่ที่ไหนและเมื่อไร รายการเหล่านี้จองได้ในบัญชี Klook เดียวกับตั๋ว: ทัวร์ช่วงค่ำหลังเข้าชมรอบกลางวัน ตั๋วรถไฟใต้ดินที่ครอบคลุมทั้งสองสถานีของอาซาบุไดฮิลส์ (คามิยะโจและร็อปปงหงิอิตโจเมะ) อินเทอร์เน็ตสำหรับตั๋วอิเล็กทรอนิกส์ และที่พักใกล้ร็อปปงหงิ"
-          items={tripPrep}
-        />
+        <KlookSameDayCards heading="วันไป teamLab Borderless ควรจองอะไรอีก?" cards={borderlessSameDayCards("th", tripPrep)} />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>

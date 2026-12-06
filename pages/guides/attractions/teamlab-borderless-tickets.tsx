@@ -6,8 +6,9 @@ import KlookLink from "../../../components/KlookLink";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { hreflangLinks } from "../../../components/Hreflang";
-import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { teamlabBorderlessTicketUrl, teamlabBorderlessTripPrep } from "../../../lib/klook-links";
+import { borderlessSameDayCards } from "../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../components/GygCompare";
 import { gygTeamlabBorderless, GYG_CHECKED_AT } from "../../../lib/gyg-links";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
@@ -16,6 +17,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // CTA link — Klook affiliate redirect (teamLab Borderless admission ticket), shared with
 // the ticket price table.
 const BORDERLESS_URL = teamlabBorderlessTicketUrl;
+const SAME_DAY_CARDS = borderlessSameDayCards("en", teamlabBorderlessTripPrep());
 
 // The adult and child figures are owned by lib/attraction-prices.ts, which also feeds
 // the ticket price table. On 20 November 2026 (task-jtk-20261120-R02) the ticket
@@ -581,14 +583,10 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        {/* Directly under the booking steps and the Borderless CTA: what else to book for the same day. */}
-        <KlookTripPrep
-          label="Book the same day"
-          heading="What else should you book for a teamLab Borderless day?"
-          headingLevel={3}
-          intro="A timed slot fixes where you need to be and when. These book on the same Klook account as the ticket: an evening tour for after a daytime slot, the subway pass for both Azabudai Hills stations (Kamiyacho and Roppongi-itchome), data for the e-ticket, and a room near Roppongi."
-          items={teamlabBorderlessTripPrep()}
-        />
+        {/* Directly under the booking steps and the Borderless CTA: what else to book for the same day.
+            Cards since 6 Dec 2026 (task-jtk-20261206-04): night tour and Roppongi hotels 6.5%,
+            Tokyo Subway Ticket 5%, eSIM 20%; GA4 placement "same-day-cards". */}
+        <KlookSameDayCards heading="What else should you book for a teamLab Borderless day?" cards={SAME_DAY_CARDS} />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>

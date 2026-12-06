@@ -15,7 +15,8 @@ import {
   type FaqItem,
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
-import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import { GygCompareButton } from "../../../../components/GygCompare";
 import { koTeamlabBorderless } from "../../../../lib/klook-links-ko";
 import {
@@ -513,13 +514,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </div>
         </section>
 
-        <KlookTripPrep
-          label="같은 날 예약할 것"
-          heading="팀랩 보더리스 가는 날, 그 밖에 무엇을 예약할까?"
-          headingLevel={3}
-          intro="시간 지정 티켓을 예약하면 정해진 시간에 미술관에 도착해야 합니다. 아래는 티켓과 같은 클룩 계정으로 예약할 수 있습니다. 낮 회차 뒤의 저녁 투어, 아자부다이힐스의 두 역(가미야초・롯폰기잇초메)을 모두 이용할 수 있는 지하철 패스, 전자 티켓을 확인하는 데 필요한 모바일 데이터, 그리고 롯폰기 주변 숙소입니다."
-          items={tripPrep}
-        />
+        <KlookSameDayCards heading="팀랩 보더리스 가는 날, 그 밖에 무엇을 예약할까?" cards={borderlessSameDayCards("ko", tripPrep)} />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>

@@ -26,6 +26,8 @@ import {
   umedaSkyBuildingTicket,
   umedaSkySameDayPrep,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { umedaSameDay } from "../../../../lib/same-day-cards-1206";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { PRICES } from "../../../../lib/attraction-prices";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -274,6 +276,9 @@ const tripPrepItems = [
   }),
 ];
 
+// Same-day cards under the first Klook button (task-jtk-20261206-04).
+const SAME_DAY = umedaSameDay(LOCALE, tripPrepItems);
+
 const tourPicks = [
   withKlookLocale(osakaCastleUmedaTonboriDayTour, LOCALE, {
     title: "ทัวร์ 1 วัน ปราสาทโอซาก้า Umeda Sky Building และล่องเรือทงโบริ (Tombori River Cruise)",
@@ -401,6 +406,8 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             </div>
           </div>
         </div>
+
+        <KlookSameDayCards {...SAME_DAY} />
 
         <EsimCtaTop />
 

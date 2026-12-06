@@ -27,6 +27,8 @@ import {
   tokyoSubwayTicket,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { notInCards, studioTourSameDay } from "../../../../lib/same-day-cards-1206";
 import { gygWarnerBrosStudioTourTokyo } from "../../../../lib/gyg-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -375,6 +377,9 @@ const tripPrep: KlookTripPrepItem[] = [
   }),
 ];
 
+// Same-day cards under the first Klook button (task-jtk-20261206-04).
+const SAME_DAY = studioTourSameDay(LOCALE, tripPrep);
+
 const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "东京哈利波特影城门票" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -498,6 +503,8 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           </div>
         </div>
 
+        <KlookSameDayCards {...SAME_DAY} />
+
         {/* Package comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>套票</span>
@@ -541,7 +548,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           label="同一天，同一账户预订"
           heading="参观影城当天还可以预订什么？"
           intro="在练马区参观 3–4 小时后，当天还有不少空闲时间，而新宿和池袋都能从丰岛园乘一趟车直达。以下项目都可以用购买门票的同一个 Klook 账户预订。"
-          items={tripPrep}
+          items={tripPrep.filter(notInCards(SAME_DAY.cards))}
         />
 
         {/* How to get tickets */}

@@ -15,7 +15,8 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import { GygCompareButton } from "../../../../components/GygCompare";
-import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import { borderlessSameDayCards } from "../../../../lib/same-day-cards-1206";
 import {
   klookEsim,
   roppongiHotels,
@@ -506,13 +507,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </div>
         </section>
 
-        <KlookTripPrep
-          label="同一天要訂的"
-          heading="teamLab 無界那天還要訂什麼？"
-          headingLevel={3}
-          intro="指定時段決定了你必須幾點抵達美術館。以下都能和門票用同一個 Klook 帳號預訂：白天時段之後的夜間導覽、麻布台之丘兩個車站（神谷町、六本木一丁目）都能用的地鐵通票、出示電子票需要的網路，以及六本木附近的住宿。"
-          items={tripPrep}
-        />
+        <KlookSameDayCards heading="teamLab 無界那天還要訂什麼？" cards={borderlessSameDayCards("zh-tw", tripPrep)} />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>

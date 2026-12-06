@@ -17,6 +17,13 @@ import {
   umedaSkySameDayPrep,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import { umedaSameDay } from "../../../lib/same-day-cards-1206";
+
+// Same-day cards directly under the first Klook button (task-jtk-20261206-04): Osaka food
+// tour 6.5%, Osaka Amazing Pass and Haruka 5%, eSIM 20%. The lower list ("these four",
+// with the Umeda hotels) stays whole further down the page.
+const SAME_DAY = umedaSameDay("en", umedaSkySameDayPrep);
 
 /**
  * Umeda Sky Building — the Kuchu Teien Observatory, and the one Osaka admission where
@@ -459,6 +466,8 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
             </KlookLink>
           </div>
         </section>
+
+        <KlookSameDayCards heading={SAME_DAY.heading} cards={SAME_DAY.cards} />
 
         {/* Disclosure */}
         <div className={styles.disclosure}>
