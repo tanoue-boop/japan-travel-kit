@@ -133,7 +133,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/japan-ski-travel-insurance",
     badge: "Comparison",
-    title: "Travel Insurance for Skiing & Snowboarding in Japan (2026)",
+    title: "Best Travel Insurance for Skiing in Japan (2026): Snowboarding & Off-Piste",
     desc: "On-piste vs off-piste cover, helicopter rescue, gear and lift-pass refunds, compared on published policy wording, with the pick for a family ski trip to Hokkaido.",
     group: "planning",
     city: "other",

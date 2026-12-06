@@ -91,7 +91,16 @@ const CHECKED = checkedLabel("2026-10-25");
 // Chinese and Korean, the medical-institution search with language and "Emergency room 24 hours" filters,
 // cash-only clinics, and the two Tokio Marine International Assistance cost cases of ¥7.5m and ¥10m).
 // The home-country and resort-rule tables were not re-read that day and keep R04_CHECKED.
-const SW_CHECKED = checkedLabel("2026-11-28");
+// Re-read 6 Dec 2026 (task jtk-20261206-R02) by node fetch: safetywing.com/nomad-insurance/faq and /policy (prices,
+// off-piste wording, helicopter exclusion, Complete's ski-resort rescue, luggage limits, age limits 69 / under 64,
+// free children 14 days–9 years); worldnomads.com/usa ski page (Standard on/off piste within resort boundaries,
+// Explorer backcountry, US$125k/150k/250k medical, US$400k/500k/700k evacuation, US$1k/2k/3k gear, lift-ticket
+// reimbursement on Explorer/Epic when 50%+ of slopes close 8 hours) and its family-plan help page (adults 69 or younger,
+// up to 7 dependent children under 25); heymondo.com international (US$10m medical, US$2,500 baggage, US$10,000 search
+// and rescue, age 69 up to 29 days / 49 for 30+ days, sledding in ski resorts only) and the US Gallagher annual page
+// (downhill skiing and snowboarding named, search and rescue up to US$5,000). These now feed the comparison table.
+const SW_CHECKED = checkedLabel("2026-12-06");
+const R02_CHECKED = "2026-12-06";
 const LAST_CHECKED = "2026-11-28";
 const R04_CHECKED = "2026-11-20";
 const JNTO_MEDICAL_URL = "https://www.jnto.go.jp/emergency/eng/mi_guide.html";
@@ -267,48 +276,99 @@ const resortRows = [
   },
 ];
 
+// R02 (6 Dec 2026): the comparison table, now with lift pass and age columns, every cell from the insurer's own
+// page read that day (see the R02 note at SW_CHECKED). Row 1 is the conclusion row.
 const skiRows = [
   {
-    provider: "SafetyWing Nomad Insurance Essential",
-    skiing: "Named in the covered-activities list — skiing and snowboarding both. Appropriate safety equipment, such as a helmet, must be worn as the sport requires.",
-    offPiste: "Excluded. The list says skiing \"not covered off-piste and/or against the advice of the local ski school or local authoritative body\" — and the add-on does not change it.",
-    rescue: "Not covered. The plan's own answer is \"This plan doesn't cover search and rescue.\"",
-    gear: "Lost checked luggage up to US$3,000 per period (US$500 per item); no separate winter-sports equipment benefit.",
+    provider: "Bottom line",
+    skiing: "Standard on SafetyWing and World Nomads; Heymondo's international plan page does not name skiing.",
+    offPiste: "Only World Nomads names it: inside resort boundaries on Standard, backcountry on Explorer.",
+    rescue: "Heymondo is the only one with a named search-and-rescue limit; SafetyWing Essential has none.",
+    gear: "Only World Nomads names gear limits (US$1,000–3,000).",
+    lift: "Only World Nomads Explorer and Epic name lift-ticket reimbursement.",
+    age: "SafetyWing Essential to 69; Heymondo to 69 for trips up to 29 days.",
   },
   {
-    provider: "SafetyWing Adventure Sports Add-On (US$10 / 28 days, subscriptions only)",
-    skiing: "Adds free-style skiing, ski and snowboard jumping, ski-flying and skiing/snowboarding acrobatics to the Essential plan.",
-    offPiste: "Still excluded — the add-on's own exclusion list names heli-skiing and off-piste skiing/snowboarding. Cover is up to US$100,000 lifetime.",
-    rescue: "Unchanged: no search and rescue.",
-    gear: "Unchanged.",
+    provider: "SafetyWing Nomad Insurance Essential",
+    skiing: "Standard: skiing and snowboarding are in the covered-activities list, with a helmet worn as the sport requires. Jumps and acrobatics need the US$10 per 28 days Adventure Sports Add-On (subscriptions only).",
+    offPiste: "Excluded: \"not covered off-piste and/or against the advice of the local ski school or local authoritative body\". The add-on keeps off-piste and heli-skiing excluded.",
+    rescue: "No search and rescue, including by helicopter. Medical evacuation to the nearest adequate hospital up to US$100,000 lifetime.",
+    gear: "No named ski-equipment benefit. Lost checked luggage up to US$3,000 per period, US$500 per item.",
+    lift: "Not listed in the description of cover.",
+    age: "14 days to 69 at purchase. One child aged 14 days to 9 years per adult (two per group) at no extra cost.",
   },
   {
     provider: "SafetyWing Nomad Insurance Complete",
-    skiing: "Sports covered without an add-on, with leisure sports and activities to US$250,000. Professional and high-risk activities are excepted.",
-    offPiste: "Not stated on the FAQ; check the policy wording. Search and rescue during off-site winter sports is not covered.",
-    rescue: "Covered at a recognised ski resort or similar winter sports resort. Not covered at sea, and not during off-site winter sports.",
-    gear: "Check the policy wording.",
+    skiing: "Standard: sports covered without an add-on; professional and high-risk activities are excepted.",
+    offPiste: "Not stated on the FAQ. Search and rescue during off-site winter sports is not covered.",
+    rescue: "Search and rescue covered at a recognised ski resort or similar winter sports resort, under the evacuation benefit; no separate limit stated on the FAQ.",
+    gear: "Lost luggage up to US$500 per item, US$6,000 lifetime; no named ski-equipment benefit.",
+    lift: "Not listed on the FAQ.",
+    age: "Available under 64; 12-month commitment.",
   },
   {
-    provider: "World Nomads Standard",
-    skiing: "Skiing and snowboarding listed, including dry slope, heli and snowblading; nordic skiing on marked trails.",
-    offPiste: "Covered off piste when you are inside resort boundaries — that is the wording. Outside the boundary is not on this plan.",
-    rescue: "Emergency evacuation US$400,000–700,000 across the range; US$125,000 emergency medical on this plan.",
-    gear: "US$1,000 of gear.",
+    provider: "World Nomads Standard (US residents)",
+    skiing: "Standard: skiing (including heli and snowblading) and snowboarding on every plan.",
+    offPiste: "On piste or off piste within resort boundaries. Backcountry outside the boundary is not on this plan.",
+    rescue: "Emergency evacuation up to US$400,000; emergency medical up to US$125,000.",
+    gear: "Up to US$1,000 for bags, tech and gear. Unattended gear and damage while in use are not covered.",
+    lift: "No: lift-ticket reimbursement is on Explorer and Epic only.",
+    age: "Family plan: 1–2 adults aged 69 or younger at purchase, up to 7 dependent children under 25.",
   },
   {
-    provider: "World Nomads Explorer",
-    skiing: "Adds the more extreme end: acrobatics, free-style, jumping, racing, terrain park.",
-    offPiste: "This is the plan that names backcountry, outside-resort-boundary and alpine ski touring, plus helicopter and snowcat access.",
-    rescue: "US$150,000 emergency medical on this plan, same evacuation range.",
-    gear: "US$2,000 of gear.",
+    provider: "World Nomads Explorer (US residents)",
+    skiing: "Standard, plus acrobatics, free-style, jumping, racing and terrain parks.",
+    offPiste: "Backcountry, outside the resort boundary and alpine ski touring, plus helicopter and snowcat access.",
+    rescue: "Emergency evacuation up to US$500,000; emergency medical up to US$150,000 (Epic: US$700,000 / US$250,000).",
+    gear: "Up to US$2,000 (Epic: US$3,000).",
+    lift: "Yes: if at least 50% of the resort's slopes close for at least 8 consecutive hours, under Trip Interruption.",
+    age: "As Standard; travellers 70 and over go to the separate Silver Nomads product.",
   },
   {
-    provider: "Heymondo",
-    skiing: "Its published standard cover names sledding in ski resorts; its Adventure sports add-on list does not name downhill skiing either way.",
-    offPiste: "Not addressed on the published pages checked, so treat it as unconfirmed rather than covered.",
-    rescue: "The only one of the three with a named search-and-rescue benefit: up to US$10,000 if you are lost during the trip.",
-    gear: "Baggage cover, with an electronic-equipment add-on; no named ski-equipment benefit.",
+    provider: "Heymondo International (single trip)",
+    skiing: "Not named. The standard list names sledding in ski resorts; the Adventure sports add-on list does not name downhill skiing.",
+    offPiste: "Not addressed on the plan page, so treat it as unconfirmed rather than covered.",
+    rescue: "Search and rescue up to US$10,000 if you are lost during the trip; medical up to US$10,000,000.",
+    gear: "Baggage up to US$2,500; no named ski-equipment benefit.",
+    lift: "Not listed on the plan page.",
+    age: "Up to 69 for trips up to 29 days; up to 49 for 30 days or more.",
+  },
+  {
+    provider: "Heymondo Annual (US residents, with Gallagher)",
+    skiing: "Standard: downhill and cross-country skiing and snowboarding are named among included activities.",
+    offPiste: "Not addressed on the plan page.",
+    rescue: "One organised search and rescue up to US$5,000, for an activity within your abilities; medical up to US$100,000.",
+    gear: "Luggage theft and damage up to US$2,000; no named ski-equipment benefit.",
+    lift: "Not listed on the plan page.",
+    age: "Not stated on the plan page.",
+  },
+];
+
+// R02 (6 Dec 2026): the family answer as a table, for the 1.6-position, 0%-CTR family query.
+const familyRows = [
+  {
+    plan: "Bottom line",
+    kids: "SafetyWing Essential adds children under 10 free; World Nomads' US family plan takes up to 7 children under 25.",
+    ski: "On-piste for both; the backcountry only on World Nomads Explorer.",
+    rescue: "No search and rescue on SafetyWing Essential; Niseko bills backcountry rescue from ¥100,000.",
+  },
+  {
+    plan: "SafetyWing Nomad Insurance Essential",
+    kids: "One child aged 14 days to 9 years per adult, two per group, at no extra cost; older children pay their age price. Add everyone at purchase.",
+    ski: "Skiing and snowboarding on marked runs, helmet worn; not off-piste.",
+    rescue: "Not covered; medical evacuation to hospital up to US$100,000 lifetime.",
+  },
+  {
+    plan: "World Nomads family plan (US residents)",
+    kids: "1–2 adults aged 69 or younger at purchase and up to 7 dependent children under 25, travelling together.",
+    ski: "Standard: on and off piste inside resort boundaries. Explorer: backcountry and terrain parks.",
+    rescue: "Emergency evacuation up to US$400,000 (Standard) or US$500,000 (Explorer).",
+  },
+  {
+    plan: "Heymondo International",
+    kids: "No child rate stated on the plan page; age limit 69 for trips up to 29 days.",
+    ski: "Skiing not named on the plan page; confirm in writing before buying for a ski trip.",
+    rescue: "Search and rescue up to US$10,000 if lost during the trip.",
   },
 ];
 
@@ -428,27 +488,28 @@ const medicalRows = [
   },
 ];
 
-// R04 (20 Nov 2026): the five questions the GSC queries ask, in the task's order.
+// R02 (6 Dec 2026): the task's four questions plus the rescue-cost question, in that order.
+const OTHER_CHECKED = checkedLabel(LAST_CHECKED);
 const faqItems = [
   {
-    q: "Do I need ski insurance for Japan?",
-    a: `Japan does not require it for entry, but the costs are real: a rescue outside the Niseko boundaries is billed to you at a minimum of ¥100,000 under the resorts' own Niseko Rules, and a standard policy only covers skiing if it names it. Check that skiing and snowboarding are listed, where the off-piste line is drawn, and whether search and rescue is a separate benefit. SafetyWing Nomad Insurance Essential names both sports on marked runs. Read on ${SW_CHECKED}.`,
-  },
-  {
-    q: "Does travel insurance cover off-piste skiing in Niseko?",
-    a: `Not on most standard policies. SafetyWing excludes off-piste skiing and snowboarding on every plan — outside marked territory or against the advice of the ski school or authority — and its US$10 Adventure Sports Add-On keeps off-piste and heli-skiing on its exclusion list (read ${SW_CHECKED}). Niseko's backcountry is reached only through the resorts' gates, which close in dangerous conditions; going through a closed gate or under a rope breaks the Niseko Rules. For the gates, buy a plan whose activity list names backcountry before you travel.`,
-  },
-  {
-    q: "What is the best travel insurance for a family ski trip to Hokkaido?",
-    a: `For a family skiing marked runs, SafetyWing Nomad Insurance Essential. One child aged 14 days to 9 years per adult, up to two per group, is added at no extra cost; older children pay their own age price, and group members can only be added at purchase. It covers on-piste skiing and snowboarding but not search and rescue or off-piste, and the Niseko Rules bar elementary-school children from backcountry areas unless accompanied. In an emergency call 119; JNTO's Japan Visitor Hotline (050-3816-2787, 24 hours) and its medical-institution search, filterable by Hokkaido and English, find a hospital that takes foreign patients. Read on ${SW_CHECKED}.`,
-  },
-  {
     q: "Does travel insurance cover snowboarding in Japan?",
-    a: `On marked runs, usually yes if the policy names it, but not always as standard. SafetyWing Nomad Insurance lists snowboarding as a covered activity on the same terms as skiing — not off-piste, not against local advice, and with safety equipment such as a helmet worn as the sport requires; jumping and acrobatics need its US$10 per 28 days Adventure Sports Add-On, on subscriptions only. Many policies sold in Australia, Singapore and the UK put skiing and snowboarding in a separate winter-sports add-on, so check the activity list before you buy. Read on ${SW_CHECKED}.`,
+    a: `On marked runs, usually yes if the policy names it, but not always as standard. SafetyWing Nomad Insurance lists snowboarding as a covered activity on the same terms as skiing — not off-piste, not against local advice, and with safety equipment such as a helmet worn as the sport requires; jumping and acrobatics need its US$10 per 28 days Adventure Sports Add-On, on subscriptions only. Many policies sold in Australia, Singapore and the UK put skiing and snowboarding in a separate winter-sports add-on, so check the activity list before you buy. World Nomads' US plans list snowboarding on piste or off piste within resort boundaries on every plan. Read on ${SW_CHECKED}.`,
+  },
+  {
+    q: "Is off-piste or backcountry skiing covered by travel insurance in Japan?",
+    a: `Only on some plans. World Nomads' US Standard plan covers skiing and snowboarding off piste within resort boundaries, and only its Explorer and Epic plans name the backcountry, outside the resort boundary, and helicopter or snowcat access. SafetyWing excludes off-piste on every plan, and its US$10 Adventure Sports Add-On keeps off-piste and heli-skiing excluded. Niseko's backcountry is reached only through the resorts' gates; going through a closed gate or under a rope breaks the Niseko Rules, and rescue outside the boundaries is billed from ¥100,000. Insurers read on ${SW_CHECKED}; Niseko Rules on ${OTHER_CHECKED}.`,
+  },
+  {
+    q: "What is the best ski insurance for a family trip to Hokkaido?",
+    a: `For a family skiing marked runs, SafetyWing Nomad Insurance Essential: one child aged 14 days to 9 years per adult, up to two per group, is added at no extra cost, so two adults and two young children pay two adult prices, from US$62.72 each per 4 weeks at ages 10–39. It covers on-piste skiing and snowboarding but not search and rescue or off-piste, and group members can only be added at purchase. For teenagers riding the backcountry gates, World Nomads' US family plan covers 1–2 adults aged 69 or younger and up to 7 dependent children under 25, with the backcountry on Explorer. Insurers read on ${SW_CHECKED}.`,
+  },
+  {
+    q: "How much does ski insurance for Japan cost?",
+    a: `SafetyWing Nomad Insurance Essential costs US$62.72 per 4 weeks at ages 10–39 and covers on-piste skiing and snowboarding; its Adventure Sports Add-On for jumps and acrobatics is US$10 per 28 days, and its Complete plan is US$177.50 a month at ages 18–39 on a 12-month commitment. World Nomads and Heymondo publish no list price and quote per trip by age, dates and residence. Read on ${SW_CHECKED}.`,
   },
   {
     q: "How much does ski rescue cost in Japan?",
-    a: `It depends on who rescues you. The Niseko resorts charge a minimum of ¥100,000 for a rescue outside the boundaries, and Happo-one in Hakuba lists patrol rescue at ¥20,000 per rescuer per hour. Saitama Prefecture charges ¥8,000 per 5 minutes of prefectural helicopter flight in designated mountain areas, while Nagano Prefecture currently does not bill individuals for fire or police rescue; private rescue teams bill separately. SafetyWing Essential does not cover search and rescue, including by helicopter; its Complete plan covers it at a recognised ski resort. Read on official pages on ${SW_CHECKED}.`,
+    a: `It depends on who rescues you. The Niseko resorts charge a minimum of ¥100,000 for a rescue outside the boundaries, and Happo-one in Hakuba lists patrol rescue at ¥20,000 per rescuer per hour. Saitama Prefecture charges ¥8,000 per 5 minutes of prefectural helicopter flight in designated mountain areas, while Nagano Prefecture currently does not bill individuals for fire or police rescue; private rescue teams bill separately. SafetyWing Essential does not cover search and rescue, including by helicopter; its Complete plan covers it at a recognised ski resort. SafetyWing read on ${SW_CHECKED}; resort and prefecture pages between 20 and 28 Nov 2026.`,
   },
 ];
 
@@ -460,9 +521,13 @@ const faqItems = [
 // Retitled 28 Nov 2026 (R03 of that day): "Ski & Snowboard" up front for the snowboarding queries (33rd and
 // 27th position), brand dropped to stay under 60 characters; the description now names a family ski trip to
 // Hokkaido (95 impressions at position 1.3 with no clicks).
-const TITLE = "Ski & Snowboard Travel Insurance for Japan (2026)";
+// Retitled 6 Dec 2026 (R02): the exact head query "best travel insurance for skiing in japan" (92 impressions,
+// 36.6th) first, "snowboarding" kept; the year moves to the H1 to stay under 60 characters. The description names
+// the three insurers compared and the family ski trip to Hokkaido (1.6th position, 0% CTR).
+const TITLE = "Best Travel Insurance for Skiing in Japan & Snowboarding";
+const H1 = "Best Travel Insurance for Skiing in Japan (2026): Snowboarding, Off-Piste & Family Trips to Hokkaido";
 const DESCRIPTION =
-  "Ski & snowboard travel insurance for Japan: off-piste, helicopter rescue, gear and lift-pass cover, 119 and hospitals, and a family ski trip to Hokkaido.";
+  "Best travel insurance for skiing in Japan: SafetyWing, World Nomads and Heymondo on snowboarding, off-piste, rescue and a family ski trip to Hokkaido.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/money/japan-ski-travel-insurance") },
@@ -522,7 +587,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Travel Insurance for Skiing in Japan",
+                  name: "Best Travel Insurance for Skiing in Japan",
                   item: "https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance",
                 },
               ],
@@ -554,9 +619,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Ski &amp; Snowboard Travel Insurance for Japan (2026): What Skiing in Japan Needs Covered
-          </h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             On-piste skiing is standard cover almost everywhere. One gate at Niseko or Hakuba moves you
             outside every standard policy — and into a published ¥100,000 rescue bill.
@@ -591,17 +654,21 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             <span className={styles.verdictLabel}>Quick Answer</span>
           </div>
           <div className={styles.verdictBody}>
-            {/* Answer-first (R03, 28 Nov 2026): three sentences, each complete with its subject and number. */}
+            {/* Answer-first (R02, 6 Dec 2026): the four checks, then the insurers' published positions, with numbers. */}
             <p className={styles.verdictText} style={{ marginTop: 0, marginBottom: "1rem" }}>
-              <strong>Ski and snowboard travel insurance for Japan</strong> has to name both sports and cover
-              medical evacuation, and it should say where its <strong>off-piste</strong> line and its search and
-              rescue cover stop, because most standard policies exclude both.{" "}
-              <strong>SafetyWing Nomad Insurance Essential</strong> costs <strong>US$62.72 per 4 weeks</strong>{" "}
-              (ages 10–39) and covers on-piste skiing and snowboarding, but not off-piste riding or search and
-              rescue, including by helicopter.{" "}
-              A rescue outside the Niseko boundaries is billed at a <strong>minimum of ¥100,000</strong>, and
-              Saitama Prefecture charges <strong>¥8,000 per 5 minutes</strong> of rescue-helicopter flight
-              (SafetyWing, Niseko and Saitama pages read on {SW_CHECKED}).
+              The <strong>best travel insurance for skiing in Japan</strong> settles four things: whether skiing
+              and snowboarding are covered <strong>on piste and off piste</strong>, how much it pays for{" "}
+              <strong>search, rescue and helicopter evacuation</strong>, whether <strong>skis, boards and rental
+              gear</strong> are covered, and whether an unused <strong>lift pass</strong> is refunded.{" "}
+              <strong>SafetyWing Nomad Insurance Essential</strong> (<strong>US$62.72 per 4 weeks</strong>, ages
+              10–39) covers on-piste skiing and snowboarding but not off-piste or search and rescue;{" "}
+              <strong>World Nomads</strong>&apos; US Standard plan covers off piste inside resort boundaries with{" "}
+              <strong>US$400,000</strong> of emergency evacuation, and its Explorer plan adds the backcountry and
+              lift-ticket reimbursement; <strong>Heymondo</strong> pays search and rescue up to{" "}
+              <strong>US$10,000</strong> but does not name skiing on its international plan page (all read on the
+              insurers&apos; own pages on {SW_CHECKED}).{" "}
+              A rescue outside the Niseko boundaries is billed at a <strong>minimum of ¥100,000</strong> under the
+              resorts&apos; own rules.
             </p>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
@@ -648,6 +715,73 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
         {/* P01 (1 Dec 2026): one eSIM line under the answer; the first eSIM link was ~4,400 px down. */}
         <EsimQuickLine />
 
+        {/* R02 (6 Dec 2026): the insurer comparison moved up under the answer, with lift pass and age columns. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Side by side</span>
+          <h2 className={styles.sectionTitle}>Which Travel Insurance Is Best for Skiing in Japan?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            For skiing on marked runs, SafetyWing Essential is the cheapest plan with a published price that names
+            skiing and snowboarding; for off piste inside the resort boundary, World Nomads Standard, and for
+            the backcountry gates, World Nomads Explorer. Every cell is the insurer&apos;s own published wording
+            or figure; where a page does not address something, the cell says so.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Plan", "Skiing: standard or add-on", "Off-piste / backcountry", "Search, rescue & evacuation", "Ski gear", "Lift pass", "Age"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {skiRows.map((row) => (
+                    <tr key={row.provider}>
+                      <td className={styles.tdProvider}>{row.provider}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.skiing}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.offPiste}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.rescue}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.gear}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.lift}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.age}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R02_CHECKED}. Sources: SafetyWing FAQ (https://safetywing.com/nomad-insurance/faq) and
+            description of cover (https://safetywing.com/nomad-insurance/policy); World Nomads ski and snowboard page
+            (https://www.worldnomads.com/usa/travel-insurance/activities/ski-snowboard-travel-insurance) and family plan
+            page (https://www.worldnomads.com/usa/help/insurance/buying-travel-insurance/what-is-a-family); Heymondo
+            international plan (https://heymondo.com/travel-insurance-international/) and US annual plan
+            (https://heymondo.com/usa/gallagher/annual-travel-insurance/). World Nomads figures are for US residents;
+            cover varies by country of residence and policy version, so the document attached to your quote is the
+            one that counts.
+          </p>
+          {/* R03 (28 Nov 2026): insurance CTA directly under the comparison, then the same-day ski bookings. */}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={SAFETYWING_URL} target="_blank" rel={SPONSORED_REL} className={styles.verdictBtn}>
+              Get a SafetyWing ski quote →
+            </a>
+          </div>
+          <KlookSameDayCards
+            heading="Insured? Book the Lift, Rental and Transfer for the Same Days"
+            cards={SAME_DAY_CARDS}
+            adPlacement="ski-same-day"
+            footnote={
+              <>
+                Lift prices by resort are on the{" "}
+                <Link href="/guides/attractions/niseko-lift-ticket">Niseko</Link>,{" "}
+                <Link href="/guides/attractions/rusutsu-lift-ticket">Rusutsu</Link> and{" "}
+                <Link href="/guides/attractions/hakuba-happo-one-lift-ticket">Hakuba Happo-one</Link> lift ticket pages.
+              </>
+            }
+          />
+        </section>
+
         {/* Cover checklist (R03 13 Nov; moved directly under the answer and extended 28 Nov 2026). */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Cover checklist</span>
@@ -682,7 +816,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {LAST_CHECKED}. Sources: SafetyWing&apos;s Essential description of cover
+            Last checked: {R02_CHECKED}. Sources: SafetyWing&apos;s Essential description of cover
             (https://safetywing.com/nomad-insurance/policy) and FAQ
             (https://safetywing.com/nomad-insurance/faq). Cover varies by country of residence and policy
             version; the document attached to your quote is the one that counts.
@@ -790,73 +924,19 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
           </p>
         </section>
 
-        {/* Comparison table */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Side by side</span>
-          <h2 className={styles.sectionTitle}>How Each Insurer Treats Skiing, Off-Piste, Rescue and Gear</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Every cell below is the provider&apos;s own published wording or figure, not our interpretation
-            of it. Where a provider does not address something, the cell says so rather than guessing.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Plan", "How skiing is treated", "Off-piste", "Search & rescue", "Equipment"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {skiRows.map((row) => (
-                    <tr key={row.provider}>
-                      <td className={styles.tdProvider}>{row.provider}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.skiing}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.offPiste}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.rescue}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.gear}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            SafetyWing rows from safetywing.com — the Nomad Insurance page, its FAQ and the Nomad Insurance
-            Complete page. World Nomads rows from worldnomads.com&apos;s own ski and snowboard activity page
-            and its covered-activities help page. Heymondo rows from heymondo.com&apos;s own international
-            and annual travel insurance pages. All read on {CHECKED}; SafetyWing rows re-read on {SW_CHECKED}. Cover varies by country of residence
-            and by the version of the policy you are sold, so the document attached to your quote is the one
-            that counts.
-          </p>
-          {/* R03 (28 Nov 2026): insurance CTA directly under the comparison, then the same-day ski bookings. */}
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <a href={SAFETYWING_URL} target="_blank" rel={SPONSORED_REL} className={styles.verdictBtn}>
-              Get a SafetyWing ski quote →
-            </a>
-          </div>
-          <KlookSameDayCards
-            heading="Insured? Book the Lift, Rental and Transfer for the Same Days"
-            cards={SAME_DAY_CARDS}
-            adPlacement="ski-same-day"
-            footnote={
-              <>
-                Lift prices by resort are on the{" "}
-                <Link href="/guides/attractions/niseko-lift-ticket">Niseko</Link>,{" "}
-                <Link href="/guides/attractions/rusutsu-lift-ticket">Rusutsu</Link> and{" "}
-                <Link href="/guides/attractions/hakuba-happo-one-lift-ticket">Hakuba Happo-one</Link> lift ticket pages.
-              </>
-            }
-          />
-        </section>
-
         {/* Off-piste */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The exclusion</span>
-          <h2 className={styles.sectionTitle}>Is Off-Piste Skiing Covered?</h2>
+          <h2 className={styles.sectionTitle}>Is Off-Piste or Backcountry Skiing Covered?</h2>
           <p className={styles.bodyText}>
-            Not as standard, and the useful way to think about it is not &quot;on-piste versus off-piste&quot;
+            Off piste inside the resort boundary is covered on World Nomads&apos; US Standard plan, and the
+            backcountry beyond a resort gate only on its Explorer and Epic plans; SafetyWing excludes off-piste on
+            every plan, even with its add-on (both read on {SW_CHECKED}). A closed area inside the resort counts
+            as well: riding past a closed rope or gate is skiing &quot;against the advice of the local ski school or
+            local authoritative body&quot;, which SafetyWing excludes.
+          </p>
+          <p className={styles.bodyText}>
+            The useful way to think about it is not &quot;on-piste versus off-piste&quot;
             but <strong>inside versus outside the resort boundary</strong> — because that is the line the two
             providers with published ski wording actually draw, and they draw it differently.
           </p>
@@ -877,7 +957,9 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             later.
           </p>
           <p className={styles.bodyText}>
-            <strong>Heymondo</strong> is not resolved by its published pages: its standard cover names
+            <strong>Heymondo</strong> depends on where you buy it. The annual plan sold to US residents with
+            Gallagher names downhill skiing and snowboarding and pays one organised search and rescue up to
+            US$5,000; the international plan page is not resolved by its published wording: its standard cover names
             sledding in ski resorts and its Adventure sports add-on list names rafting, canyoning, diving
             under 20 m, bouldering to 8 m and trekking to 5,000 m, but not downhill skiing in either
             direction. That is not the same as an exclusion, and it is not reported as one here — but
@@ -907,7 +989,40 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             For a family skiing marked runs at Niseko, Rusutsu or Teine, SafetyWing Nomad Insurance Essential is
             our pick, because young children ride free: one child aged 14 days to 9 years per adult, up to two
             children per group, is included at no extra cost. On-piste skiing and snowboarding are covered for
-            every member, and it does not cover search and rescue or off-piste. Read on {SW_CHECKED}.
+            every member, and it does not cover search and rescue or off-piste. A family of two adults and two
+            children under 10 therefore pays two adult prices, from US$62.72 each per 4 weeks at ages 10–39. If a
+            teenager will ride the Niseko or Hakuba backcountry gates, World Nomads&apos; US family plan (Explorer
+            for the backcountry) covers 1–2 adults aged 69 or younger and up to 7 dependent children under 25 on
+            one plan. Read on {SW_CHECKED}.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Family ski trip to Hokkaido", "Children", "Skiing covered", "Rescue"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {familyRows.map((row) => (
+                    <tr key={row.plan}>
+                      <td className={styles.tdProvider}>{row.plan}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.kids}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.ski}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.rescue}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R02_CHECKED}. Sources: https://safetywing.com/nomad-insurance/faq;
+            https://www.worldnomads.com/usa/help/insurance/buying-travel-insurance/what-is-a-family and
+            https://www.worldnomads.com/usa/travel-insurance/activities/ski-snowboard-travel-insurance;
+            https://heymondo.com/travel-insurance-international/.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.25rem" }}>
             Family ski trip to Hokkaido: what to check
@@ -1004,8 +1119,8 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             the gaps show. The resorts&apos; own Niseko Rules charge a <strong>minimum of ¥100,000</strong> for a
             rescue outside the boundaries, and a lift pass can be confiscated for ducking a rope. SafetyWing
             Essential excludes search and rescue, including by helicopter, so for the backcountry gates you need
-            a plan whose activity list names backcountry. Niseko Rules and SafetyWing wording read on{" "}
-            {SW_CHECKED}.
+            a plan whose activity list names backcountry. Niseko Rules read on {OTHER_CHECKED}; SafetyWing wording
+            on {SW_CHECKED}.
           </p>
           <p className={styles.bodyText}>
             Lessons, transfers and lift passes are the bookings that fill first in peak weeks; see{" "}
@@ -1151,10 +1266,12 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
         {/* Cost table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Cost</span>
-          <h2 className={styles.sectionTitle}>What Does Ski Insurance Cost for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How Much Does Ski Insurance for Japan Cost?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             SafetyWing Essential costs US$62.72 per 4 weeks at ages 10–39 and covers on-piste skiing and
-            snowboarding; World Nomads and Heymondo quote per trip. Last checked: {LAST_CHECKED}, on
+            snowboarding, with one child aged 14 days to 9 years per adult added at no extra cost; jumps and
+            acrobatics add US$10 per 28 days. World Nomads and Heymondo publish no list price and quote per trip
+            from your age, dates and residence. Last checked: {R02_CHECKED}, on
             https://safetywing.com/nomad-insurance/faq.
           </p>
           <div className={styles.tableWrap}>

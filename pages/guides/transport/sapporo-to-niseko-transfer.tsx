@@ -217,7 +217,7 @@ const related = [
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },
   { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip" },
   { href: "/guides/transport/new-chitose-airport-to-sapporo", title: "New Chitose Airport to Sapporo: Train vs Bus" },
-  { href: "/guides/money/japan-ski-travel-insurance", title: "Ski & Snowboard Travel Insurance for Japan" },
+  { href: "/guides/money/japan-ski-travel-insurance", title: "Best Travel Insurance for Skiing in Japan (2026)" },
   { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary" },
   { href: "/guides/attractions/rusutsu-lift-ticket", title: "Rusutsu Lift Ticket" },
   { href: "/guides/attractions/kiroro-lift-ticket", title: "Kiroro Lift Ticket" },

@@ -168,7 +168,7 @@ const related = [
   { href: "/guides/attractions/tsugaike-kogen-lift-ticket", title: "Tsugaike Lift Ticket Prices" },
   { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary" },
   { href: "/guides/attractions/where-to-stay-in-niseko", title: "Where to Stay in Niseko" },
-  { href: "/guides/money/japan-ski-travel-insurance", title: "Ski & Snowboard Travel Insurance for Japan" },
+  { href: "/guides/money/japan-ski-travel-insurance", title: "Best Travel Insurance for Skiing in Japan (2026)" },
 ];
 
 function SimpleTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {

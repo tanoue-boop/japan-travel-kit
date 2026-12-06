@@ -1557,7 +1557,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             helmet, while off-piste is outside that wording, and other policies may need an add-on. A single
             day on snow is the day of a Japan trip most likely to produce a hospital bill, which is why this is the one thing on the page that matters more
             than the ¥1,000 you save buying the pass online. Our{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance</Link>{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link>{" "}
             guide sets out what the common exclusions actually say and what counts as off-piste.
           </p>
           <p className={styles.bodyText}>
@@ -1675,7 +1675,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan Ski Travel Insurance: What Standard Policies Exclude</p>
+                <p className={styles.relatedTitle}>Best Travel Insurance for Skiing in Japan (2026)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

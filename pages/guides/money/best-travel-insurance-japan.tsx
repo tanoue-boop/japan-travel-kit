@@ -854,7 +854,7 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             rescue; World Nomads covers skiing inside resort boundaries on every US plan and the backcountry on
             Explorer. Heymondo&apos;s plan page does not name skiing. Off-piste rules, rescue, resort gate rules and
             Hokkaido family trips are compared in our{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance</Link> guide.
+            <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link> guide.
           </p>
           <p className={styles.bodyText}>
             Planning the trip itself? See our guides to{" "}

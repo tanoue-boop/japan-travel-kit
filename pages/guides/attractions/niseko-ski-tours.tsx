@@ -1095,7 +1095,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan Ski Travel Insurance: What Standard Policies Exclude</p>
+                <p className={styles.relatedTitle}>Best Travel Insurance for Skiing in Japan (2026)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
