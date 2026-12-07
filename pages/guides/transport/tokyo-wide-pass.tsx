@@ -1507,7 +1507,10 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText}>
             The JR Tokyo Wide Pass at {ADULT} for 3 days, if the trip stays around Tokyo; the 7-day JAPAN RAIL PASS
             costs ¥50,000 online and only pays once Kyoto or Osaka is on the route, because the Tokaido Shinkansen is
-            never on a JR East pass. For Sendai, Aomori, Niigata or Nagano over 5 or 10 days, the JR EAST PASS
+            never on a JR East pass. For Sendai, Aomori, Niigata or Nagano over 5 or 10 days, the{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              JR East Pass 2026
+            </Link>{" "}
             (¥35,000 / ¥50,000) sits in between.
           </p>
           <div className={styles.tableWrap}>
@@ -1699,7 +1702,7 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR East Pass (2026): Price, Coverage and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

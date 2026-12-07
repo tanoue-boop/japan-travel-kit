@@ -21,7 +21,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/jr-east-pass",
     badge: "Pass",
-    title: "JR East Pass (2026): Price, Coverage and Is It Worth It?",
+    title: "JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?",
     desc: "¥35,000 for 5 consecutive days or ¥50,000 for 10 — one pass for Tohoku, Niigata and Nagano since the two area passes ended on 13 March 2026. The Hokuriku Shinkansen stops at Joetsumyoko, so Kanazawa is not on it.",
     group: "passes",
     city: "other",

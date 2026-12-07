@@ -41,15 +41,17 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // livejapan.com/ko also uses "JR 이스트 패스(도호쿠)".
 // Klook ad id: the spare list in data/klook-adids.json was empty on 3 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// R05 (7 Dec 2026): synced with the English rewrite — new title, old-vs-new table, area map, Hayabusa/N'EX,
+// eki-net break-even table with the Klook CTA under it, 5 FAQs; same numbers and sources as the English page.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/jr-east-pass";
-const TITLE = "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위";
-const H1 = "JR 동일본 패스 2026: 가격 ¥35,000, 이용 범위, 살 만할까?";
+const TITLE = "JR 동일본 패스 2026: 새 가격 ¥35,000·노선도·살 만할까";
+const H1 = TITLE;
 const DESC =
-  "JR 동일본 패스(JR EAST PASS)는 2026년 3월부터 하나로 통합되어 5일 ¥35,000, 10일 ¥50,000입니다. 도호쿠, 니가타, 나가노 신칸센에 유효하고 가나자와는 제외됩니다.";
+  "JR 동일본 패스 2026: 5일 ¥35,000, 10일 ¥50,000. 도호쿠·나가노 니가타 패스를 통합한 새 패스의 노선도와 본전 계산.";
 
-const CHECKED_ISO = "2026-11-30";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const FIRST_READ = dateLabel("2026-11-03", LOCALE);
 const WIDE_CHECKED = dateLabel("2026-10-30", LOCALE);
@@ -58,6 +60,20 @@ const ARCH_CHECKED = dateLabel("2026-10-26", LOCALE);
 const PASS_5 = "¥35,000";
 const PASS_10 = "¥50,000";
 const MODEL_ROUTE = "¥52,000";
+const OLD_TOHOKU = "¥30,000";
+const OLD_NAGANO = "¥27,000";
+const TOKYO_SENDAI = "¥11,430";
+const SENDAI_AOMORI = "¥11,440";
+const AOMORI_TOKYO = "¥17,910";
+const LOOP_TOTAL = "¥40,780";
+const LOOP_SAVING = "¥5,780";
+const NEX = "¥3,140";
+const LOOP_NEX_TOTAL = "¥47,060";
+const LOOP_NEX_SAVING = "¥12,060";
+
+const OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/eastpass.html";
+const PRESS_URL = "https://www.jreast.co.jp/e/press/pdf/0128_pass_en.pdf";
+const EKI_URL = "https://www.eki-net.com/top/e-ticket/pdf/pr_tohoku_hokkaido_hayabusa_normal.pdf";
 
 const PASS_URL = klookFor(jrEastPass.url, LOCALE);
 const WIDE_URL = klookFor(jrTokyoWidePass.url, LOCALE);
@@ -87,33 +103,60 @@ const priceRows = [
   },
 ];
 
-/** 판매가 끝난 지역 패스와 현재 패스. */
+/** 판매가 끝난 지역 패스와 새 패스 — 결론 행이 먼저. */
 const areaRows = [
   {
+    pass: "새 JR 동일본 패스(2026년 3월 14일부터)",
+    price: `${PASS_5}(5일) / ${PASS_10}(10일)`,
+    covered: "JR 동일본 전 노선(예전 두 지역을 패스 하나로), 제휴 철도, JR·도부 닛코 특급, 일부 JR 버스",
+    status: "✓ 판매 중",
+  },
+  {
     pass: "JR 동일본 패스(도호쿠 지역)",
-    status: "✗ 2026년 3월 13일 판매 종료",
+    price: `${OLD_TOHOKU}(5일) / ¥48,000(10일)`,
     covered: "도호쿠, 아키타, 야마가타 신칸센과 JR 동일본 북부 노선",
-    now: "통합된 JR 동일본 패스에 포함",
+    status: "✗ 2026년 3월 13일 판매 종료",
   },
   {
     pass: "JR 동일본 패스(나가노, 니가타 지역)",
-    status: "✗ 2026년 3월 13일 판매 종료",
+    price: `${OLD_NAGANO}(5일)`,
     covered: "조에쓰 신칸센, 조에쓰묘코까지의 호쿠리쿠 신칸센, 나가노와 니가타의 노선",
-    now: "통합된 JR 동일본 패스에 포함",
+    status: "✗ 2026년 3월 13일 판매 종료",
   },
   {
-    pass: "JR 동일본 패스(현재)",
-    status: "✓ 2026년 3월 14일부터 판매",
-    covered: "JR 동일본 전 노선, 두 지역 모두, 아래 제휴 철도",
-    now: `연속 5일 ${PASS_5} 또는 10일 ${PASS_10}`,
+    pass: "달라진 점",
+    price: "예전 도호쿠 5일권보다 +¥5,000, 나가노·니가타 패스보다 +¥8,000",
+    covered: "예전에는 2장이 필요했던 여행을 패스 하나로. 5일 동안 도호쿠와 니가타·나가노를 모두 가면 예전 두 패스 합계(¥57,000)보다 저렴합니다",
+    status: "예전 패스와 새 패스 모두 연속 사용",
   },
+];
+
+/** 패스로 탈 수 있는 신칸센 노선(표로 정리한 노선도). */
+const mapRows = [
+  { line: "도호쿠 신칸센(하야부사, 야마비코, 나스노)", ends: "도쿄 – 센다이 – 모리오카 – 신아오모리", on: "✓ JR 동일본 구간 전체" },
+  { line: "아키타 신칸센(고마치)", ends: "모리오카 – 가쿠노다테 – 아키타", on: "✓ 전 구간" },
+  { line: "야마가타 신칸센(쓰바사)", ends: "후쿠시마 – 야마가타 – 신조", on: "✓ 전 구간" },
+  { line: "조에쓰 신칸센(도키, 다니가와)", ends: "도쿄 – 에치고유자와(시즌에는 갈라유자와) – 니가타", on: "✓ 전 구간" },
+  { line: "호쿠리쿠 신칸센(가가야키, 하쿠타카, 아사마)", ends: "도쿄 – 가루이자와 – 나가노 – 조에쓰묘코", on: "✓ 조에쓰묘코까지만(도야마, 가나자와 불가)" },
+  { line: "홋카이도 신칸센", ends: "신아오모리 – 신하코다테호쿠토", on: "✗ JR 홋카이도" },
+  { line: "도카이도 신칸센", ends: "도쿄 – 교토 – 오사카", on: "✗ JR 도카이" },
 ];
 
 const coverageRows = [
   {
+    service: "하야부사, 고마치(도호쿠, 아키타 신칸센)",
+    allowed: "✓ 도쿄–신아오모리 이용 가능",
+    note: "전석 지정석이므로 타기 전에 지정석권을 받으세요. 신아오모리부터는 JR 홋카이도 노선이라 이용할 수 없습니다.",
+  },
+  {
     service: "도호쿠, 아키타, 야마가타, 조에쓰 신칸센",
     allowed: "✓ 이용 가능",
     note: "JR 동일본 신칸센의 일반실 지정석과 자유석을 이용할 수 있어 센다이, 모리오카, 아오모리, 아키타, 야마가타, 니가타 모두 패스로 갈 수 있습니다.",
+  },
+  {
+    service: "JR·도부 특급 닛코, 스페이시아 닛코, 기누가와, 스페이시아 기누가와",
+    allowed: "✓ 이용 가능",
+    note: "신주쿠에서 닛코, 기누가와 온천으로 가는 직통 특급의 일반실 지정석으로, JR 동일본 보도자료에 나와 있습니다. 일부 JR 버스 노선도 포함됩니다.",
   },
   {
     service: "호쿠리쿠 신칸센, 도쿄–조에쓰묘코",
@@ -152,24 +195,24 @@ const coverageRows = [
   },
 ];
 
+/** 공식 개별 요금(일반실 지정석, 통상기)으로 본 본전 계산 — 결론 행이 먼저. */
 const fareRows = [
+  { journey: "5일 동안 도쿄 → 센다이 → 신아오모리 → 도쿄", fare: LOOP_TOTAL, pass: PASS_5, note: `✓ 5일권이 ${LOOP_SAVING} 이득` },
+  { journey: "도쿄 → 센다이(하야부사)", fare: TOKYO_SENDAI, pass: "—", note: "운임 ¥6,270 + 지정석 특급요금 ¥5,160" },
+  { journey: "센다이 → 신아오모리(하야부사)", fare: SENDAI_AOMORI, pass: "—", note: "운임 ¥6,600 + 특급요금 ¥4,840" },
+  { journey: "신아오모리 → 도쿄(하야부사)", fare: AOMORI_TOKYO, pass: "—", note: "운임 ¥10,780 + 특급요금 ¥7,130" },
   {
-    journey: "JR 동일본의 예시: 나리타 익스프레스 + 센다이 경유 아오모리까지 도호쿠 신칸센, 지정석",
+    journey: "같은 일정 + 나리타 익스프레스 왕복",
+    fare: LOOP_NEX_TOTAL,
+    pass: PASS_5,
+    note: `✓ ${LOOP_NEX_SAVING} 이득(N'EX 편도 ${NEX}, ${WIDE_CHECKED} 확인)`,
+  },
+  { journey: "도쿄 ⇄ 센다이 왕복만", fare: "¥22,860", pass: PASS_5, note: "✗ 패스가 ¥12,140 손해 — 개별 승차권 구매" },
+  {
+    journey: "JR 동일본의 예시: N'EX + 센다이 경유 아오모리까지 도호쿠 신칸센",
     fare: `약 ${MODEL_ROUTE}`,
-    source: `JR 동일본, ${FIRST_READ} 확인`,
-    note: `5일권 ${PASS_5}과 비교하면 약 ¥17,000 절약됩니다.`,
-  },
-  {
-    journey: "나리타 공항 → 도쿄, N'EX 편도",
-    fare: "¥3,140",
-    source: `JR 동일본, ${WIDE_CHECKED} 확인`,
-    note: "공항 이동이 패스 이용 기간 안에 있으면 패스로 탈 수 있습니다.",
-  },
-  {
-    journey: "도쿄 ⇄ 센다이, 나가노, 에치고유자와 개별 승차권",
-    fare: "싣지 않음",
-    source: "—",
-    note: "JR 동일본이 이 구간의 영어 요금표를 확인할 수 있는 형태로 공개하지 않아, 추정하지 않고 뺐습니다. 여행 날짜로 JR 동일본 경로 검색에서 확인하세요.",
+    pass: PASS_5,
+    note: `JR 동일본의 수치, ${FIRST_READ} 확인`,
   },
 ];
 
@@ -177,7 +220,12 @@ const worthRows = [
   {
     plan: "5일 동안 도쿄 → 센다이 → 아오모리 왕복",
     verdict: "✓ 패스 구매",
-    why: `JR 동일본의 예시로는 북쪽으로 가는 편도만 약 ${MODEL_ROUTE}이고, 패스는 ${PASS_5}입니다.`,
+    why: `하야부사 3구간을 개별로 사면 ${LOOP_TOTAL}, 패스는 ${PASS_5}입니다. N'EX 왕복을 더하면 ${LOOP_NEX_TOTAL}입니다.`,
+  },
+  {
+    plan: "도쿄 ⇄ 센다이만",
+    verdict: "✗ 개별 승차권",
+    why: `왕복 ${TOKYO_SENDAI} × 2 = ¥22,860으로 ${PASS_5}보다 훨씬 저렴합니다.`,
   },
   {
     plan: "10일 동안 도쿄, 도호쿠 일주, 니가타나 나가노",
@@ -230,16 +278,16 @@ const passRows = [
 
 const buySteps = [
   {
-    title: "출발 전에 온라인으로 구매",
-    desc: `JR 동일본의 JR-EAST Train Reservation 사이트나 클룩 같은 판매처에서 삽니다. 클룩 바우처는 JR 동일본 주요 역에서 패스로 교환합니다. ${FIRST_READ} 확인.`,
+    title: "출발 전 온라인 또는 일본에서 구매",
+    desc: `JR 동일본은 JR-EAST Train Reservation, 이용 구역 안의 JR EAST TRAVEL SERVICE CENTER, 일부 역, 제휴 해외 여행사에서 판매합니다(보도자료, ${CHECKED} 확인). 클룩 같은 판매처는 바우처를 발행하며, JR 동일본 주요 역에서 패스로 교환합니다.`,
   },
   {
-    title: "여권 원본으로 수령",
-    desc: "JR EAST Travel Service Center나 여권 리더기가 달린 지정석 발매기에서 수령합니다. 사본은 사용할 수 없습니다.",
+    title: "외국 여권이면 일본 거주자도 가능",
+    desc: "외국 여권 소지자라면 누구나 살 수 있고, 호쿠리쿠 아치 패스와 달리 ‘단기 체류’ 자격은 확인하지 않습니다. 여권 원본을 가지고 Travel Service Center나 여권 리더기가 달린 지정석 발매기에서 수령합니다. 사본은 사용할 수 없습니다.",
   },
   {
     title: "연속 일수 선택",
-    desc: "5일이나 10일은 시작일부터 연속으로 이어집니다. 예전 지역 패스의 ‘14일 중 원하는 5일’ 방식은 지역 패스와 함께 없어졌습니다.",
+    desc: "5일이나 10일은 시작일부터 연속으로 이어집니다. 예전 지역 패스도 연속 사용이었으므로, 원하는 날을 고르는 방식은 없습니다.",
   },
   {
     title: "타기 전에 좌석 예매",
@@ -249,40 +297,24 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "JR 동일본 패스는 얼마인가요?",
-    a: "JR 동일본 패스는 연속 5일 ¥35,000(어린이 ¥17,500), 연속 10일 ¥50,000(어린이 ¥25,000)입니다. 2026년 3월 14일부터 적용된 JR 동일본의 가격이며, 2026년 11월 17일에 확인했습니다.",
+    q: "2026년 JR 동일본 패스는 얼마인가요?",
+    a: "새 JR 동일본 패스는 연속 5일 ¥35,000(어린이 ¥17,500), 연속 10일 ¥50,000(어린이 ¥25,000)이며 2026년 3월 14일부터 판매합니다. 판매가 2026년 3월 13일에 끝난 도호쿠 지역 패스(5일 ¥30,000)와 나가노, 니가타 지역 패스(¥27,000)를 대신합니다. 2026년 12월 7일 확인.",
+  },
+  {
+    q: "JR 동일본 패스는 JR 패스와 비교해 살 만한가요?",
+    a: "도쿄 북쪽에서만 다닌다면 그렇습니다. 도쿄 → 센다이 → 신아오모리 왕복은 개별 승차권으로 ¥40,780이라 ¥35,000인 5일권이 ¥5,780 이득입니다(나리타 익스프레스 왕복을 더하면 ¥12,060). 도쿄–센다이 왕복(¥22,860)만으로는 본전이 안 됩니다. JR 동일본 패스는 도카이도 신칸센을 탈 수 없으므로, JR 패스는 교토나 오사카까지 갈 때만 맞습니다.",
+  },
+  {
+    q: "JR 동일본 패스로 하야부사와 나리타 익스프레스를 탈 수 있나요?",
+    a: "네. 하야부사와 고마치는 도쿄–신아오모리에서 탈 수 있고(전석 지정석이므로 먼저 지정석권을 받으세요), 나리타 익스프레스는 JR 동일본 열차입니다. 신아오모리부터의 홋카이도 신칸센과 그란 클래스는 이용할 수 없습니다.",
+  },
+  {
+    q: "JR 동일본 패스는 어디서 사나요?",
+    a: "JR 동일본의 JR-EAST Train Reservation 사이트, 이용 구역 안의 JR EAST TRAVEL SERVICE CENTER, 일부 역, 제휴 해외 여행사나 클룩 같은 판매처에서 살 수 있습니다. 일본 거주자를 포함해 외국 여권 소지자라면 누구나 살 수 있고, 여권 원본으로 수령합니다.",
   },
   {
     q: "JR 동일본 패스는 도호쿠와 나가노·니가타 중 어느 것을 사야 하나요?",
-    a: "둘 다 이제 판매하지 않습니다. JR 동일본은 2026년 3월 13일에 도호쿠 지역 패스와 나가노, 니가타 지역 패스의 판매를 끝내고, JR 동일본 전 노선에 유효한 JR 동일본 패스 하나로 바꿨습니다. 지금은 5일권(¥35,000)과 10일권(¥50,000) 중에서 고르면 됩니다.",
-  },
-  {
-    q: "JR 동일본 패스는 살 만한가요?",
-    a: "도쿄 북쪽으로 길게 다닌다면 그렇습니다. JR 동일본의 예시인 나리타 익스프레스 + 센다이 경유 아오모리까지 도호쿠 신칸센 지정석은 따로 사면 약 ¥52,000이고, 5일권은 ¥35,000입니다. 도쿄에서 당일치기만 한다면 ¥16,000인 JR 도쿄 와이드 패스가 더 저렴합니다.",
-  },
-  {
-    q: "JR 동일본 패스로 가나자와까지 호쿠리쿠 신칸센을 탈 수 있나요?",
-    a: "아니요. 호쿠리쿠 신칸센은 JR 동일본 구간인 도쿄–조에쓰묘코만 유효해서 가루이자와와 나가노는 갈 수 있지만 도야마와 가나자와는 갈 수 없습니다. 가나자와에 간다면 호쿠리쿠 아치 패스(¥35,000)를 확인하거나 승차권을 따로 사세요.",
-  },
-  {
-    q: "JR 동일본 패스로 좌석을 예매할 수 있나요?",
-    a: "네, 일반실 지정석이 추가 요금 없이 포함됩니다. 타기 전에 지정석 발매기나 JR 매표소에서 지정석권을 발권하세요. 그린카와 그란 클래스는 추가 요금이 있습니다.",
-  },
-  {
-    q: "JR 동일본 패스는 연속 사용인가요, 원하는 날 사용인가요?",
-    a: "연속 사용입니다. 현재 패스는 선택한 시작일부터 5일 또는 10일 연속으로 유효합니다. ‘14일 중 원하는 5일’ 방식은 예전 지역 패스의 것으로, 2026년 3월에 지역 패스와 함께 끝났습니다.",
-  },
-  {
-    q: "JR 동일본 패스와 도쿄 와이드 패스는 무엇이 다른가요?",
-    a: "JR 도쿄 와이드 패스는 3일 ¥16,000으로 가와구치코, 닛코, 가루이자와, 갈라유자와를 포함한 간토 지역에 유효합니다. JR 동일본 패스는 5일 ¥35,000으로 센다이, 아오모리, 아키타, 야마가타, 니가타, 나가노를 포함한 JR 동일본 전 노선에 유효합니다.",
-  },
-  {
-    q: "JR 동일본 패스로 나리타 익스프레스와 도쿄 모노레일을 탈 수 있나요?",
-    a: "네. 나리타 익스프레스는 JR 동일본 열차이고, 하네다로 가는 도쿄 모노레일은 이 패스의 제휴 철도입니다.",
-  },
-  {
-    q: "JR 동일본 패스로 홋카이도까지 갈 수 있나요?",
-    a: "아니요. 신아오모리부터의 홋카이도 신칸센은 JR 홋카이도가 운행합니다. 이 구간에는 JR 동일본이 판매하는 JR 동일본·미나미홋카이도 레일 패스가 따로 있고, 홋카이도 안에서는 홋카이도 레일 패스를 사용할 수 있습니다.",
+    a: "둘 다 이제 판매하지 않습니다. JR 동일본은 2026년 3월 13일에 두 지역 패스의 판매를 끝내고, JR 동일본 전 노선에 유효한 JR 동일본 패스 하나로 바꿨습니다. 지금은 5일권(¥35,000)과 10일권(¥50,000) 중에서 고르면 됩니다.",
   },
 ];
 
@@ -352,7 +384,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             와이드 패스나 JR 패스가 더 나은 경우를 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${CHECKED} 가격 확인`, "JR 동일본 공식 수치", "예전 지역 패스 설명"].map((t) => (
+            {[`${CHECKED} 가격 확인`, "JR 동일본 공식 요금", "예전 패스와 새 패스"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -388,19 +420,19 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 동일본 패스</strong>(JR EAST PASS)는 도쿄에서 아오모리, 니가타, 나가노까지 JR 동일본 전 노선에
-              유효한 패스이며, 연속 5일 <strong>{PASS_5}</strong>, 10일 <strong>{PASS_10}</strong>입니다(어린이 ¥17,500,
-              ¥25,000). 2026년 3월 14일부터 하나의 패스로 통합되었고, 예전{" "}
-              <strong>도호쿠 지역 패스와 나가노, 니가타 지역 패스는 2026년 3월 13일에 판매가 끝났으며</strong>, 원하는 날
-              5일을 고르는 방식도 함께 없어졌습니다. JR 동일본 전 노선의 일반실 지정석과 자유석을 이용할 수 있고,{" "}
+              새 <strong>JR 동일본 패스</strong>(JR EAST PASS)는 연속 5일 <strong>{PASS_5}</strong>, 10일{" "}
+              <strong>{PASS_10}</strong>(어린이 ¥17,500, ¥25,000)이며, 2026년 3월 14일부터 도쿄에서 아오모리, 아키타,
+              야마가타, 니가타, 나가노까지 JR 동일본 전 노선에 유효한 패스 하나가 되었습니다. 이 패스는{" "}
+              <strong>도호쿠 지역 패스({OLD_TOHOKU})와 나가노, 니가타 지역 패스({OLD_NAGANO})</strong>를 대신하며, 두
+              패스의 판매는 2026년 3월 13일에 끝났습니다. JR 동일본 전 노선의 일반실 지정석과 자유석을 이용할 수 있고,{" "}
               <strong>도호쿠, 아키타, 야마가타, 조에쓰 신칸센</strong>과 <strong>조에쓰묘코까지의 호쿠리쿠 신칸센</strong>
               (가루이자와와 나가노는 가능, 가나자와는 불가)에 더해 나리타 익스프레스, 도쿄 모노레일, 제휴 철도 6곳도 탈 수
               있습니다(패스 없이 나리타와 하네다에서 도쿄까지 가는 요금은{" "}
               <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>
                 도쿄 공항 이동 가이드(영어)
               </Link>
-              참고). 도카이도 신칸센과 홋카이도 신칸센은 탈 수 없습니다. JR 동일본이 든 예시인 N&apos;EX + 센다이 경유
-              아오모리까지 도호쿠 신칸센은 따로 사면 약 <strong>{MODEL_ROUTE}</strong>입니다. 도호쿠와 장거리 이동에는 이
+              참고). 도카이도 신칸센과 홋카이도 신칸센은 탈 수 없습니다. 도쿄 → 센다이 → 신아오모리 왕복은 개별
+              승차권으로 <strong>{LOOP_TOTAL}</strong>이므로 5일권이 {LOOP_SAVING} 이득입니다. 도호쿠와 장거리 이동에는 이
               패스가 맞고, 도쿄에서 3일 동안 간토 당일치기를 한다면 ¥16,000인{" "}
               <Link href="/ko/guides/transport/tokyo-wide-pass" style={textLink}>
                 JR 도쿄 와이드 패스
@@ -422,9 +454,10 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>JR 동일본 패스는 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>2026년 JR 동일본 패스는 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            연속 5일 {PASS_5}, 10일 {PASS_10}입니다. 6~11세 어린이는 반값입니다.
+            연속 5일 {PASS_5}, 10일 {PASS_10}으로, JR 동일본이 2026년 3월 14일 새 패스에 정한 가격입니다. 6~11세
+            어린이는 반값입니다.
           </p>
           <Table head={["패스", "성인", "어린이(6~11세)", "참고"]}>
             {priceRows.map((row) => (
@@ -437,31 +470,43 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {CHECKED_ISO}. JR 동일본의 패스 페이지(jreast.co.jp/en/multi/pass/eastpass.html)와 2026년 1월 28일
-            보도자료(jreast.co.jp/e/press/pdf/0128_pass_en.pdf) 기준입니다. 6세 미만 규정은 클룩 상품 페이지의 안내입니다.
+            Last checked: {CHECKED_ISO} —{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a>
+            과 JR 동일본의 2026년 1월 28일 보도자료(
+            <a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>) 기준입니다. 6세 미만
+            규정은 클룩 상품 페이지의 안내입니다.
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>도호쿠 또는 나가노·니가타</span>
-          <h2 className={styles.sectionTitle}>JR 동일본 패스는 도호쿠와 나가노·니가타 중 어느 것을 사야 하나요?</h2>
+          <span className={styles.sectionLabel}>예전 패스와 새 패스</span>
+          <h2 className={styles.sectionTitle}>2026년에 무엇이 바뀌었나요? 도호쿠·나가노 니가타 패스와 새 패스 비교</h2>
           <p className={styles.bodyText}>
-            둘 다 판매가 끝났습니다. JR 동일본은 2026년 3월 13일에 두 지역 패스의 판매를 끝내고, 다음 날부터 두 지역
-            모두에 유효한 JR 동일본 패스 하나로 바꿨습니다. 두 패스를 비교하는 예전 가이드는 이제 살 수 없는 패스를
-            설명하고 있습니다.
+            두 지역 패스는 없어졌습니다. JR 동일본은 2026년 3월 13일에 판매를 끝내고, 다음 날부터 두 지역 모두에
+            유효한 JR 동일본 패스 하나로 바꿨습니다. 새 패스는 5일 {PASS_5}이고, 예전 5일 지역 패스는 {OLD_TOHOKU}과{" "}
+            {OLD_NAGANO}이었습니다. 3월 13일까지 산 패스는 유효기간까지 쓸 수 있습니다.
           </p>
-          <Table head={["패스", "판매 상태", "구역", "현재"]}>
+          <Table head={["패스", "가격(성인)", "구역", "판매 상태"]}>
             {areaRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.covered}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.now}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
               </tr>
             ))}
           </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — 새 패스와 판매 종료는 JR 동일본의{" "}
+            <a href={PRESS_URL} target="_blank" rel="noopener noreferrer">2026년 1월 28일 보도자료</a>, 예전 가격은
+            JR 동일본의 예전 패스 페이지(jreast.co.jp/en/multi/pass/eastpass_t.html, eastpass_n.html, 2026년 1~2월
+            보관본) 기준입니다.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            JR 동일본 패스는 도호쿠와 나가노·니가타 중 어느 것을 사야 하나요?
+          </h3>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            그래서 실제로 고를 것은 <strong>5일이냐 10일이냐</strong>입니다. 한 지역(도호쿠 일주, 또는 니가타와 나가노)만
+            둘 다 아닙니다. 이제 고를 것은 <strong>5일이냐 10일이냐</strong>입니다. 한 지역(도호쿠 일주, 또는 니가타와 나가노)만
             간다면 5일권을, 두 지역 모두 가거나 여유 있게 다닌다면 10일권을 고르세요. 차이는 ¥15,000뿐입니다. 짧은
             일정이라면 둘 다 필요 없을 수 있습니다. 4일짜리{" "}
             <Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">
@@ -472,8 +517,36 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>이용 범위</span>
-          <h2 className={styles.sectionTitle}>JR 동일본 패스로 무엇을 탈 수 있나요?</h2>
+          <span className={styles.sectionLabel}>노선도</span>
+          <h2 className={styles.sectionTitle}>JR 동일본 패스 노선도: 어느 신칸센을 탈 수 있나요?</h2>
+          <p className={styles.bodyText}>
+            JR 동일본의 신칸센은 모두 끝에서 끝까지 탈 수 있고, 호쿠리쿠 신칸센만 조에쓰묘코까지입니다. 아래 표를
+            노선도처럼 보면 되며, 탈 수 없는 두 노선은 다른 JR 회사의 노선입니다.
+          </p>
+          <Table head={["신칸센 노선", "구간(끝에서 끝)", "패스 이용"]}>
+            {mapRows.map((row) => (
+              <tr key={row.line}>
+                <td className={styles.tdProvider}>{row.line}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.ends}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.on}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — 이용 범위는 JR 동일본의{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS 페이지</a>(공식 노선도 있음)와{" "}
+            <a href={PRESS_URL} target="_blank" rel="noopener noreferrer">2026년 1월 28일 보도자료</a> 기준입니다.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>열차</span>
+          <h2 className={styles.sectionTitle}>JR 동일본 패스로 하야부사와 나리타 익스프레스를 탈 수 있나요?</h2>
+          <p className={styles.bodyText}>
+            둘 다 탈 수 있습니다. 하야부사와 고마치는 도쿄–신아오모리에서 일반실 지정석으로 이용할 수 있고, 나리타
+            공항에서 출발하는 나리타 익스프레스는 패스에 포함된 JR 동일본 특급입니다. 신아오모리부터의 홋카이도 신칸센,
+            그린카와 그란 클래스, 도카이도 신칸센은 이용할 수 없습니다.
+          </p>
           <Table head={["노선", "패스 이용", "설명"]}>
             {coverageRows.map((row) => (
               <tr key={row.service}>
@@ -484,8 +557,9 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            노선과 제휴 철도는 JR 동일본의 안내 기준이며 {FIRST_READ}에 확인했습니다. 여행 경로가 이용 구역의 끝에
-            가깝다면 JR 동일본 공식 노선도에서 경계 역을 확인하세요.
+            Last checked: {CHECKED_ISO} — 노선, 제휴 철도, 닛코 특급은 JR 동일본{" "}
+            <a href={PRESS_URL} target="_blank" rel="noopener noreferrer">보도자료</a> 기준입니다. 여행 경로가 이용
+            구역의 끝에 가깝다면 JR 동일본 공식 노선도에서 경계 역을 확인하세요.
           </p>
         </section>
 
@@ -518,22 +592,33 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>살 만할까</span>
-          <h2 className={styles.sectionTitle}>JR 동일본 패스는 살 만한가요?</h2>
+          <h2 className={styles.sectionTitle}>JR 동일본 패스는 JR 패스와 비교해 살 만한가요?</h2>
           <p className={styles.bodyText}>
-            북쪽으로 길게 다닌다면 확실히 그렇습니다. JR 동일본의 예시인 나리타 익스프레스 + 센다이 경유 아오모리까지
-            도호쿠 신칸센 지정석은 따로 사면 약 {MODEL_ROUTE}이고, 5일권은 {PASS_5}입니다. 도쿄–센다이, 도쿄–나가노,
-            도쿄–에치고유자와의 개별 승차권 요금은 JR 동일본이 확인할 수 있는 영어 요금표를 공개하지 않아 싣지 않았습니다.
+            아오모리까지 간다면 그렇습니다. 도쿄 → 센다이 → 신아오모리 왕복은 개별 승차권으로 {LOOP_TOTAL}, 5일권은{" "}
+            {PASS_5}이라 {LOOP_SAVING} 이득입니다. 7일 JR 패스(온라인 ¥50,000, 대리점 ¥53,000)는 JR 동일본 패스가
+            도카이도 신칸센을 탈 수 없기 때문에 교토나 오사카까지 갈 때만 더 낫습니다.
           </p>
-          <Table head={["구간", "일반 요금", "출처", "설명"]}>
+          <Table head={["구간", "개별 승차권", "패스", "결과"]}>
             {fareRows.map((row) => (
               <tr key={row.journey}>
                 <td className={styles.tdProvider}>{row.journey}</td>
                 <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.fare}</td>
-                <td style={{ fontSize: "0.82rem" }}>{row.source}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.pass}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
               </tr>
             ))}
           </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — 편도 운임 + 지정석 특급요금, 성인, 통상기. 2026년 3월 14일 이후 구매분 JR
+            동일본 에키넷 가격표(
+            <a href={EKI_URL} target="_blank" rel="noopener noreferrer">pr_tohoku_hokkaido_hayabusa_normal.pdf</a>)
+            기준입니다. 성수기에는 구간마다 ¥200~¥400 비싸져 패스가 조금 더 유리합니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              클룩에서 JR 동일본 패스 예약 →
+            </KlookLink>
+          </div>
           <div style={{ marginTop: "1.5rem" }}>
             <Table head={["여행 일정", "추천", "이유"]}>
               {worthRows.map((row) => (
@@ -587,7 +672,12 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>구매</span>
-          <h2 className={styles.sectionTitle}>JR 동일본 패스는 어디서 사고 어디서 수령하나요?</h2>
+          <h2 className={styles.sectionTitle}>JR 동일본 패스는 어디서 사나요?</h2>
+          <p className={styles.bodyText}>
+            출발 전에 JR-EAST Train Reservation이나 판매처에서 온라인으로 사거나, 일본에서 이용 구역 안의 JR EAST
+            TRAVEL SERVICE CENTER와 일부 역에서 삽니다. 외국 여권이 필요하며(일본 거주자도 가능), 수령할 때 여권 원본이
+            필요합니다.
+          </p>
           <div className={styles.stepsList}>
             {buySteps.map((step, i) => (
               <div key={i} className={styles.stepCard}>

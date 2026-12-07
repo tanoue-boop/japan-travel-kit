@@ -515,7 +515,10 @@ export default function Nagano2DayItineraryPage({ updated }: { updated: PageUpda
             (adult {SNOW_MONKEY_PASS}, child ¥2,550, day of purchase only, no refund if the monkeys do not come); fares as in
             the tables above; JR EAST PASS {EAST_PASS} for 5 days on {ext(EAST_PASS_URL, "jreast.co.jp")} (re-read
             30 Nov 2026), whose coverage and the end of the area passes are in our{" "}
-            <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> guide.
+            <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> guide. The old 5-day Nagano, Niigata area
+            pass was ¥27,000; its replacement, the{" "}
+            <Link href="/guides/transport/jr-east-pass">JR East Pass for Nagano and Niigata</Link>, is ¥35,000 and also
+            covers Tohoku.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrEastPass.url} {...btn} className={styles.pickCta}>

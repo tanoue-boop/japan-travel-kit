@@ -1646,7 +1646,7 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR East Pass (2026): Price, Coverage and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -177,7 +177,7 @@ const related = [
   { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours (2026-27): Tokyo Access, Lifts & Resorts" },
   { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass Price 2026-27 (+ Early Bird)" },
   { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba47 & Goryu Lift Ticket Prices" },
-  { href: "/guides/transport/jr-east-pass", title: "JR East Pass 2026: Price, Coverage & Is It Worth It" },
+  { href: "/guides/transport/jr-east-pass", title: "JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery" },
   { href: "/guides/attractions/nozawa-onsen-ski", title: "Nozawa Onsen Ski (2026-27): Tokyo Access, Lifts & Onsen" },
   { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary" },

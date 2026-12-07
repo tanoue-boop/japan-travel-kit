@@ -1151,7 +1151,12 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             line, including the Tohoku, Akita, Yamagata and Joetsu shinkansen and the Hokuriku Shinkansen as far as
             Joetsumyoko. The old Tohoku-area and Nagano/Niigata-area passes stopped being sold on 13 March 2026. It does
             not cover the Tokaido Shinkansen, so it is the cheaper choice only when the trip stays in eastern Japan
-            (JR East, checked 2026-11-17).
+            (JR East, checked 2026-12-07). Tokyo → Sendai → Shin-Aomori and back on single tickets is ¥40,780 in
+            reserved seats, so the 5-day pass saves ¥5,780 — the{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR East Pass worth-it calculation
+            </Link>{" "}
+            has the leg-by-leg fares.
           </p>
           <p className={styles.bodyText}>
             In winter the JR Pass also covers a ski day out of Tokyo: the Joetsu Shinkansen runs direct
@@ -1485,7 +1490,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR East Pass (2026): Price, Coverage and Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

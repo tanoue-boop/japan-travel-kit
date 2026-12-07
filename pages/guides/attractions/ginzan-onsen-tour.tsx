@@ -659,7 +659,7 @@ export default function GinzanOnsenTourPage({ updated }: { updated: PageUpdated 
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
               { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Jigokudani Snow Monkey Tour" },
               { href: "/guides/attractions/kusatsu-onsen-day-trip", title: "Kusatsu Onsen Day Trip from Tokyo: Bus, Baths & Winter" },
-              { href: "/guides/transport/jr-east-pass", title: "JR East Pass (2026): Price, Coverage and Is It Worth It?" },
+              { href: "/guides/transport/jr-east-pass", title: "JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className={styles.relatedCard}>

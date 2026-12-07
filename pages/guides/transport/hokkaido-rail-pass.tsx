@@ -820,7 +820,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
               { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo" },
               { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
               { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },
-              { href: "/guides/transport/jr-east-pass", title: "JR East Pass (2026): Price and Is It Worth It?" },
+              { href: "/guides/transport/jr-east-pass", title: "JR East Pass 2026: New ¥35,000 Price, Area Map & Worth It?" },
               { href: "/guides/transport/jr-pass-guide", title: "JR Pass Cost 2026: New Prices & Is It Worth It?" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
               { href: "/guides/transport", title: "More Transport Guides →" },

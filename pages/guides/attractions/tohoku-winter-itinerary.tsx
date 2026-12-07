@@ -530,7 +530,9 @@ export default function TohokuWinterItineraryPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             No: the JR legs of this route cost {JR_TOTAL}, and the JR EAST PASS is {EAST_PASS} for 5 days, so it loses
             ¥9,180. The Tohoku-area pass no longer exists; add Aomori, Akita or Morioka and the sums change — see the{" "}
-            <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> guide.
+            <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> guide. Going on to Aomori, Tokyo →
+            Sendai → Shin-Aomori and back is ¥40,780 in reserved seats (eki-net, 7 Dec 2026), and the{" "}
+            <Link href="/guides/transport/jr-east-pass">JR East Pass for Tohoku</Link> saves ¥5,780 on that loop.
           </p>
           <SimpleTable
             head={["Trip", "Normal fares", "With a pass", "Verdict"]}

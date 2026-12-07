@@ -39,15 +39,16 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // นากาโนะ / นีงาตะ.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 3 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// R05 (7 Dec 2026, task jtk-20261207-R05): synced with the English rewrite — same tables, numbers and 5 FAQs.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/jr-east-pass";
-const TITLE = "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม";
-const H1 = "JR East Pass 2026: ราคา ¥35,000 ใช้ที่ไหนได้ และคุ้มไหม?";
+const TITLE = "JR East Pass 2026 ราคาใหม่ ¥35,000 แผนที่ คุ้มไหม";
+const H1 = TITLE;
 const DESC =
-  "JR East Pass รวมเป็นใบเดียวตั้งแต่มีนาคม 2026 ราคา 5 วัน ¥35,000 หรือ 10 วัน ¥50,000 ใช้กับชินคันเซ็นไปโทโฮคุ นีงาตะ และนากาโนะได้ แต่ไปคานาซาวะไม่ได้";
+  "JR East Pass ใหม่ 5 วัน ¥35,000 / 10 วัน ¥50,000 แทนพาสโทโฮคุ นากาโนะ นีงาตะ";
 
-const CHECKED_ISO = "2026-11-30";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const FIRST_READ = dateLabel("2026-11-03", LOCALE);
 const WIDE_CHECKED = dateLabel("2026-10-30", LOCALE);
@@ -56,6 +57,20 @@ const ARCH_CHECKED = dateLabel("2026-10-26", LOCALE);
 const PASS_5 = "¥35,000";
 const PASS_10 = "¥50,000";
 const MODEL_ROUTE = "¥52,000";
+const OLD_TOHOKU = "¥30,000";
+const OLD_NAGANO = "¥27,000";
+const TOKYO_SENDAI = "¥11,430";
+const SENDAI_AOMORI = "¥11,440";
+const AOMORI_TOKYO = "¥17,910";
+const LOOP_TOTAL = "¥40,780";
+const LOOP_SAVING = "¥5,780";
+const NEX = "¥3,140";
+const LOOP_NEX_TOTAL = "¥47,060";
+const LOOP_NEX_SAVING = "¥12,060";
+
+const PRESS_URL = "https://www.jreast.co.jp/e/press/pdf/0128_pass_en.pdf";
+const OFFICIAL_URL = "https://www.jreast.co.jp/en/multi/pass/eastpass.html";
+const EKI_URL = "https://www.eki-net.com/top/e-ticket/pdf/pr_tohoku_hokkaido_hayabusa_normal.pdf";
 
 const PASS_URL = klookFor(jrEastPass.url, LOCALE);
 const WIDE_URL = klookFor(jrTokyoWidePass.url, LOCALE);
@@ -85,29 +100,56 @@ const priceRows = [
   },
 ];
 
-/** พาสรายภูมิภาคที่เลิกขายแล้ว เทียบกับพาสปัจจุบัน */
+/** พาสรายภูมิภาคที่เลิกขายแล้ว เทียบกับพาสใหม่ — แถวแรกคือข้อสรุป */
 const areaRows = [
   {
+    pass: "JR EAST PASS ใหม่ (ตั้งแต่ 14 มีนาคม 2026)",
+    price: `${PASS_5} (5 วัน) / ${PASS_10} (10 วัน)`,
+    covered: "JR East ทุกสาย รวมสองภูมิภาคเดิมในใบเดียว พร้อมรถไฟพันธมิตร รถไฟ JR/Tobu ไปนิกโก้ และรถบัส JR บางสาย",
+    status: "✓ วางขายอยู่",
+  },
+  {
     pass: "JR EAST PASS (Tohoku area)",
-    status: "✗ เลิกขาย 13 มีนาคม 2026",
+    price: `${OLD_TOHOKU} (5 วัน) / ¥48,000 (10 วัน)`,
     covered: "ชินคันเซ็นโทโฮคุ อากิตะ ยามากาตะ และสาย JR East ทางเหนือ",
-    now: "รวมอยู่ใน JR EAST PASS ใบเดียว",
+    status: "✗ เลิกขาย 13 มีนาคม 2026",
   },
   {
     pass: "JR EAST PASS (Nagano, Niigata area)",
-    status: "✗ เลิกขาย 13 มีนาคม 2026",
+    price: `${OLD_NAGANO} (5 วัน)`,
     covered: "ชินคันเซ็นโจเอ็ตสึ ชินคันเซ็นสายโฮคุริกุถึงโจเอ็ตสึเมียวโค และสายในนากาโนะกับนีงาตะ",
-    now: "รวมอยู่ใน JR EAST PASS ใบเดียว",
+    status: "✗ เลิกขาย 13 มีนาคม 2026",
   },
   {
-    pass: "JR EAST PASS (ปัจจุบัน)",
-    status: "✓ วางขายตั้งแต่ 14 มีนาคม 2026",
-    covered: "JR East ทุกสาย ทั้งสองภูมิภาคเดิม และรถไฟพันธมิตรด้านล่าง",
-    now: `${PASS_5} สำหรับ 5 วัน หรือ ${PASS_10} สำหรับ 10 วัน ติดต่อกัน`,
+    pass: "สิ่งที่เปลี่ยนไป",
+    price: "แพงขึ้น ¥5,000 จากพาสโทโฮคุ 5 วันเดิม และ ¥8,000 จากพาสนากาโนะ นีงาตะเดิม",
+    covered: "ใบเดียวทำได้เท่ากับพาสเดิม 2 ใบ ทริปโทโฮคุ + นีงาตะ/นากาโนะใน 5 วันจ่ายน้อยกว่าพาสเดิมสองใบรวมกัน (¥57,000)",
+    status: "ทั้งพาสเดิมและพาสใหม่ใช้วันติดต่อกัน",
   },
 ];
 
+/** ชินคันเซ็นที่ใช้พาสได้ ตั้งแต่ต้นสายถึงปลายสาย — แผนที่พื้นที่ในรูปแบบตาราง */
+const mapRows = [
+  { line: "ชินคันเซ็นโทโฮคุ (Hayabusa, Yamabiko, Nasuno)", ends: "โตเกียว – เซ็นได – โมริโอกะ – ชินอาโอโมริ", on: "✓ ตลอดสายของ JR East" },
+  { line: "ชินคันเซ็นอากิตะ (Komachi)", ends: "โมริโอกะ – คาคุโนดาเตะ – อากิตะ", on: "✓ ตลอดสาย" },
+  { line: "ชินคันเซ็นยามากาตะ (Tsubasa)", ends: "ฟุกุชิมะ – ยามากาตะ – ชินโจ", on: "✓ ตลอดสาย" },
+  { line: "ชินคันเซ็นโจเอ็ตสึ (Toki, Tanigawa)", ends: "โตเกียว – เอจิโกะยูซาวะ (GALA Yuzawa ตามฤดูกาล) – นีงาตะ", on: "✓ ตลอดสาย" },
+  { line: "ชินคันเซ็นสายโฮคุริกุ (Kagayaki, Hakutaka, Asama)", ends: "โตเกียว – คารุอิซาวะ – นากาโนะ – โจเอ็ตสึเมียวโค", on: "✓ ถึงโจเอ็ตสึเมียวโคเท่านั้น ไม่ถึงโทยามะหรือคานาซาวะ" },
+  { line: "ชินคันเซ็นฮอกไกโด", ends: "ชินอาโอโมริ – ชินฮาโกดาเตะโฮคุโตะ", on: "✗ JR Hokkaido" },
+  { line: "ชินคันเซ็นโทไกโด", ends: "โตเกียว – เกียวโต – โอซาก้า", on: "✗ JR Central" },
+];
+
 const coverageRows = [
+  {
+    service: "Hayabusa และ Komachi (ชินคันเซ็นโทโฮคุและอากิตะ)",
+    allowed: "✓ ใช้ได้ โตเกียว – ชินอาโอโมริ",
+    note: "เป็นขบวนระบุที่นั่งทั้งขบวน จึงต้องรับตั๋วที่นั่งก่อนขึ้น หลังชินอาโอโมริ Hayabusa วิ่งบนรางของ JR Hokkaido ซึ่งใช้พาสไม่ได้",
+  },
+  {
+    service: "รถด่วนพิเศษ JR/Tobu: Nikko, SPACIA Nikko, Kinugawa, SPACIA Kinugawa",
+    allowed: "✓ ใช้ได้",
+    note: "ที่นั่งระบุที่นั่งชั้นปกติบนขบวนวิ่งตรงจากชินจูกุไปนิกโก้และคินุกาวะออนเซ็น ตามที่ข่าวประชาสัมพันธ์ของ JR East ระบุ รถบัส JR บางสายก็ใช้ได้ด้วย",
+  },
   {
     service: "ชินคันเซ็นโทโฮคุ อากิตะ ยามากาตะ และโจเอ็ตสึ",
     allowed: "✓ ใช้ได้",
@@ -150,24 +192,34 @@ const coverageRows = [
   },
 ];
 
+/** จุดคุ้มทุนจากค่าโดยสารทางการ (ที่นั่งระบุชั้นปกติ ช่วงปกติ) — แถวแรกคือข้อสรุป */
 const fareRows = [
   {
-    journey: "ตัวอย่างของ JR East: Narita Express + ชินคันเซ็นโทโฮคุไปอาโอโมริผ่านเซ็นได แบบระบุที่นั่ง",
+    journey: "โตเกียว → เซ็นได → ชินอาโอโมริ → โตเกียว ใน 5 วัน",
+    fare: LOOP_TOTAL,
+    pass: PASS_5,
+    note: `✓ พาส 5 วันประหยัด ${LOOP_SAVING}`,
+  },
+  { journey: "โตเกียว → เซ็นได (Hayabusa)", fare: TOKYO_SENDAI, pass: "—", note: "ค่าโดยสาร ¥6,270 + ค่าด่วนพิเศษระบุที่นั่ง ¥5,160" },
+  { journey: "เซ็นได → ชินอาโอโมริ (Hayabusa)", fare: SENDAI_AOMORI, pass: "—", note: "ค่าโดยสาร ¥6,600 + ค่าด่วนพิเศษ ¥4,840" },
+  { journey: "ชินอาโอโมริ → โตเกียว (Hayabusa)", fare: AOMORI_TOKYO, pass: "—", note: "ค่าโดยสาร ¥10,780 + ค่าด่วนพิเศษ ¥7,130" },
+  {
+    journey: "เส้นทางเดียวกัน + Narita Express ไปกลับ",
+    fare: LOOP_NEX_TOTAL,
+    pass: PASS_5,
+    note: `✓ ประหยัด ${LOOP_NEX_SAVING} (N'EX เที่ยวละ ${NEX} ตรวจสอบเมื่อ ${WIDE_CHECKED})`,
+  },
+  {
+    journey: "โตเกียว ⇄ เซ็นได ไปกลับอย่างเดียว",
+    fare: "¥22,860",
+    pass: PASS_5,
+    note: "✗ ใช้พาสขาดทุน ¥12,140 — ซื้อตั๋วแยกดีกว่า",
+  },
+  {
+    journey: "ตัวอย่างของ JR East: N'EX + ชินคันเซ็นโทโฮคุไปอาโอโมริผ่านเซ็นได",
     fare: `ประมาณ ${MODEL_ROUTE}`,
-    source: `JR East ตรวจสอบเมื่อ ${FIRST_READ}`,
-    note: `เทียบกับพาส 5 วัน ${PASS_5} ประหยัดได้ประมาณ ¥17,000`,
-  },
-  {
-    journey: "สนามบินนาริตะ → โตเกียว, N'EX เที่ยวเดียว",
-    fare: "¥3,140",
-    source: `JR East ตรวจสอบเมื่อ ${WIDE_CHECKED}`,
-    note: "ใช้พาสได้ถ้าการเดินทางจากสนามบินอยู่ในวันที่พาสใช้ได้",
-  },
-  {
-    journey: "ตั๋วแยกโตเกียว ⇄ เซ็นได นากาโนะ หรือเอจิโกะยูซาวะ",
-    fare: "ไม่ได้ระบุ",
-    source: "—",
-    note: "JR East ไม่ได้เผยแพร่ตารางค่าโดยสารภาษาอังกฤษที่ตรวจสอบได้สำหรับเส้นทางเหล่านี้ เราจึงไม่ใส่ตัวเลขแทนการคาดเดา ตรวจสอบได้ในระบบค้นหาเส้นทางของ JR East ตามวันเดินทางของคุณ",
+    pass: PASS_5,
+    note: `ตัวเลขของ JR East ตรวจสอบเมื่อ ${FIRST_READ}`,
   },
 ];
 
@@ -175,7 +227,12 @@ const worthRows = [
   {
     plan: "โตเกียว → เซ็นได → อาโอโมริ ไปกลับใน 5 วัน",
     verdict: "✓ ซื้อพาส",
-    why: `ตัวอย่างของ JR East คิดเฉพาะขาไปทางเหนือก็ประมาณ ${MODEL_ROUTE} เทียบกับพาส ${PASS_5}`,
+    why: `Hayabusa 3 ช่วงซื้อแยกรวม ${LOOP_TOTAL} เทียบกับพาส ${PASS_5} ถ้ารวม N'EX ไปกลับเป็น ${LOOP_NEX_TOTAL}`,
+  },
+  {
+    plan: "โตเกียว ⇄ เซ็นได อย่างเดียว",
+    verdict: "✗ ซื้อตั๋วแยก",
+    why: `ไปกลับ ${TOKYO_SENDAI} × 2 = ¥22,860 ต่ำกว่า ${PASS_5} มาก`,
   },
   {
     plan: "โตเกียว เที่ยวรอบโทโฮคุ และแวะนีงาตะหรือนากาโนะใน 10 วัน",
@@ -228,16 +285,16 @@ const passRows = [
 
 const buySteps = [
   {
-    title: "ซื้อออนไลน์ก่อนเดินทาง",
-    desc: `ผ่านเว็บไซต์ JR-EAST Train Reservation ของ JR East หรือช่องทางซื้ออย่าง Klook ซึ่งต้องนำใบยืนยันการจองไปแลกที่สถานีหลักของ JR East ตรวจสอบเมื่อ ${FIRST_READ}`,
+    title: "ซื้อออนไลน์ก่อนเดินทาง หรือซื้อในญี่ปุ่น",
+    desc: `JR East ขายผ่าน JR-EAST Train Reservation, JR EAST TRAVEL SERVICE CENTER ในพื้นที่พาส บางสถานี และบริษัทนำเที่ยวต่างประเทศที่ร่วมรายการ (ข่าวประชาสัมพันธ์ ตรวจสอบเมื่อ ${CHECKED}) ช่องทางอย่าง Klook จะออกใบยืนยันการจองที่นำไปแลกที่สถานีหลักของ JR East`,
   },
   {
-    title: "รับพาสด้วยหนังสือเดินทางฉบับจริง",
-    desc: "รับได้ที่ JR EAST Travel Service Center หรือเครื่องขายตั๋วแบบระบุที่นั่งที่มีเครื่องอ่านหนังสือเดินทาง ใช้สำเนาไม่ได้",
+    title: "ใช้หนังสือเดินทางที่ไม่ใช่ของญี่ปุ่น — ผู้พำนักในญี่ปุ่นก็ซื้อได้",
+    desc: "ผู้ถือหนังสือเดินทางที่ไม่ใช่ของญี่ปุ่นซื้อได้ทุกคน JR East ไม่ตรวจสถานะ ‘temporary visitor’ ต่างจาก Hokuriku Arch Pass รับพาสด้วยหนังสือเดินทางฉบับจริงที่ Travel Service Center หรือเครื่องขายตั๋วแบบระบุที่นั่งที่มีเครื่องอ่านหนังสือเดินทาง ใช้สำเนาไม่ได้",
   },
   {
     title: "เลือกวันติดต่อกัน",
-    desc: "5 หรือ 10 วันนับต่อเนื่องจากวันเริ่มต้น ไม่มีแบบเลือกวันเองแล้ว เพราะแบบ ‘5 วันใดก็ได้ภายใน 14 วัน’ ของพาสรายภูมิภาคเดิมยกเลิกไปพร้อมกัน",
+    desc: "5 หรือ 10 วันนับต่อเนื่องจากวันเริ่มต้น พาสรายภูมิภาคเดิมก็ใช้วันติดต่อกันเช่นกัน จึงไม่มีแบบเลือกวันเองให้มองหา",
   },
   {
     title: "จองที่นั่งก่อนขึ้นรถไฟ",
@@ -247,40 +304,24 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "JR East Pass ราคาเท่าไหร่?",
-    a: "JR EAST PASS ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน (เด็ก ¥17,500) หรือ ¥50,000 สำหรับ 10 วันติดต่อกัน (เด็ก ¥25,000) เป็นราคาของ JR East ตั้งแต่ 14 มีนาคม 2026 ตรวจสอบเมื่อ 17 พฤศจิกายน 2026",
+    q: "JR East Pass ปี 2026 ราคาเท่าไหร่?",
+    a: "JR EAST PASS ใหม่ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน (เด็ก ¥17,500) หรือ ¥50,000 สำหรับ 10 วันติดต่อกัน (เด็ก ¥25,000) วางขายตั้งแต่ 14 มีนาคม 2026 แทนพาสพื้นที่โทโฮคุ (¥30,000 สำหรับ 5 วัน) และพาสพื้นที่นากาโนะ นีงาตะ (¥27,000) ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ตรวจสอบเมื่อ 7 ธันวาคม 2026",
+  },
+  {
+    q: "JR East Pass คุ้มไหมเมื่อเทียบกับ JR Pass?",
+    a: "คุ้มถ้าเที่ยวอยู่ทางเหนือของโตเกียว โตเกียว → เซ็นได → ชินอาโอโมริ แล้วกลับโตเกียว ซื้อตั๋วแยกรวม ¥40,780 พาส 5 วัน ¥35,000 จึงประหยัด ¥5,780 (¥12,060 ถ้ารวม Narita Express ไปกลับ) แต่ถ้าไปกลับโตเกียว–เซ็นไดอย่างเดียว (¥22,860) ไม่คุ้ม JR Pass คุ้มกว่าก็ต่อเมื่อมีเกียวโตหรือโอซาก้าในเส้นทาง เพราะ JR East Pass ใช้กับชินคันเซ็นโทไกโดไม่ได้",
+  },
+  {
+    q: "JR East Pass ใช้กับ Hayabusa และ Narita Express ได้ไหม?",
+    a: "ได้ทั้งคู่ Hayabusa และ Komachi ใช้ได้ระหว่างโตเกียวถึงชินอาโอโมริ (เป็นขบวนระบุที่นั่งทั้งขบวน ต้องรับตั๋วที่นั่งก่อน) และ Narita Express เป็นรถไฟของ JR East ส่วนชินคันเซ็นฮอกไกโดหลังชินอาโอโมริและ GranClass ใช้ไม่ได้",
+  },
+  {
+    q: "ซื้อ JR East Pass ได้ที่ไหน?",
+    a: "ซื้อได้ที่เว็บไซต์ JR-EAST Train Reservation ของ JR East, JR EAST TRAVEL SERVICE CENTER ในพื้นที่พาส บางสถานี หรือผ่านบริษัทนำเที่ยวต่างประเทศที่ร่วมรายการและช่องทางอย่าง Klook ผู้ถือหนังสือเดินทางที่ไม่ใช่ของญี่ปุ่นซื้อได้ทุกคน รวมถึงชาวต่างชาติที่พำนักในญี่ปุ่น รับพาสด้วยหนังสือเดินทางฉบับจริง",
   },
   {
     q: "ควรซื้อ JR East Pass แบบโทโฮคุ หรือแบบนากาโนะ นีงาตะ?",
-    a: "ทั้งสองแบบไม่มีขายแล้ว JR East เลิกขายพาสพื้นที่โทโฮคุและพื้นที่นากาโนะ นีงาตะเมื่อ 13 มีนาคม 2026 และแทนด้วย JR EAST PASS ใบเดียวที่ใช้ได้กับ JR East ทุกสาย ตอนนี้ให้เลือกระหว่างแบบ 5 วัน (¥35,000) กับ 10 วัน (¥50,000)",
-  },
-  {
-    q: "JR East Pass คุ้มไหม?",
-    a: "คุ้มสำหรับการเดินทางไกลขึ้นเหนือจากโตเกียว ตัวอย่างของ JR East คือ Narita Express + ชินคันเซ็นโทโฮคุไปอาโอโมริผ่านเซ็นไดแบบระบุที่นั่ง ซื้อแยกประมาณ ¥52,000 เทียบกับพาส 5 วัน ¥35,000 ถ้าเที่ยวไปกลับจากโตเกียวอย่างเดียว JR Tokyo Wide Pass ¥16,000 ถูกกว่า",
-  },
-  {
-    q: "JR East Pass ใช้กับชินคันเซ็นสายโฮคุริกุไปคานาซาวะได้ไหม?",
-    a: "ไม่ได้ ใช้ได้เฉพาะช่วงของ JR East คือโตเกียวถึงโจเอ็ตสึเมียวโค จึงไปคารุอิซาวะและนากาโนะได้ แต่ไปโทยามะและคานาซาวะไม่ได้ ถ้าจะไปคานาซาวะ ลองดู Hokuriku Arch Pass (¥35,000) หรือซื้อตั๋วแยก",
-  },
-  {
-    q: "JR East Pass จองที่นั่งได้ไหม?",
-    a: "ได้ พาสรวมที่นั่งแบบระบุที่นั่งในตู้โดยสารชั้นปกติโดยไม่มีค่าใช้จ่ายเพิ่ม ให้รับตั๋วที่นั่งที่เครื่องขายตั๋วแบบระบุที่นั่งหรือสำนักงานขายตั๋ว JR ก่อนขึ้นรถไฟ ส่วน Green Car และ GranClass ต้องจ่ายเพิ่ม",
-  },
-  {
-    q: "JR East Pass ใช้วันติดต่อกัน หรือเลือกวันเองได้?",
-    a: "ใช้วันติดต่อกัน พาสปัจจุบันใช้ได้ 5 หรือ 10 วันต่อเนื่องจากวันเริ่มต้นที่คุณเลือก แบบ ‘5 วันใดก็ได้ภายใน 14 วัน’ เป็นของพาสรายภูมิภาคเดิม ซึ่งยกเลิกไปเมื่อมีนาคม 2026",
-  },
-  {
-    q: "JR East Pass ต่างจาก Tokyo Wide Pass อย่างไร?",
-    a: "JR Tokyo Wide Pass ราคา ¥16,000 สำหรับ 3 วัน ใช้ได้ในภูมิภาคคันโต รวมคาวากุจิโกะ นิกโก้ คารุอิซาวะ และ GALA Yuzawa ส่วน JR EAST PASS ราคา ¥35,000 สำหรับ 5 วัน ใช้ได้กับ JR East ทุกสาย รวมเซ็นได อาโอโมริ อากิตะ ยามากาตะ นีงาตะ และนากาโนะ",
-  },
-  {
-    q: "JR East Pass ใช้กับ Narita Express และ Tokyo Monorail ได้ไหม?",
-    a: "ได้ Narita Express เป็นรถไฟของ JR East และ Tokyo Monorail ไปฮาเนดะเป็นหนึ่งในรถไฟพันธมิตรของพาสนี้",
-  },
-  {
-    q: "JR East Pass ไปฮอกไกโดได้ไหม?",
-    a: "ไม่ได้ ชินคันเซ็นฮอกไกโดหลังชินอาโอโมริเดินรถโดย JR Hokkaido เส้นทางนี้ JR East ขาย JR East–South Hokkaido Rail Pass แยกต่างหาก และเมื่อถึงฮอกไกโดแล้ว ใช้ Hokkaido Rail Pass เที่ยวทั่วเกาะได้",
+    a: "ทั้งสองแบบไม่มีขายแล้ว JR East เลิกขายพาสรายภูมิภาคทั้งสองแบบเมื่อ 13 มีนาคม 2026 และแทนด้วย JR EAST PASS ใบเดียวที่ใช้ได้กับ JR East ทุกสาย ตอนนี้ให้เลือกระหว่างแบบ 5 วัน (¥35,000) กับ 10 วัน (¥50,000)",
   },
 ];
 
@@ -349,7 +390,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ตั้งแต่มีนาคม 2026 ญี่ปุ่นตะวันออกทั้งหมดใช้พาสใบเดียว สรุปราคาของ JR East พาสใช้ได้ถึงไหน และเมื่อไหร่ที่ Tokyo Wide Pass หรือ JR Pass คุ้มกว่า
           </p>
           <div className={styles.heroBadges}>
-            {[`ตรวจสอบราคาเมื่อ ${CHECKED}`, "ตัวเลขทางการของ JR East", "อธิบายพาสรายภูมิภาคเดิม"].map((t) => (
+            {[`ตรวจสอบราคาเมื่อ ${CHECKED}`, "ค่าโดยสารทางการของ JR East", "พาสเดิมเทียบพาสใหม่"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -385,7 +426,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR East Pass</strong> (JR EAST PASS) คือพาสใบเดียวที่ใช้ได้กับ JR East ทุกสายจากโตเกียวไปอาโอโมริ นีงาตะ และนากาโนะ ราคา <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 และ ¥25,000) ตั้งแต่ 14 มีนาคม 2026 เหลือพาสใบเดียว <strong>พาสพื้นที่โทโฮคุและพื้นที่นากาโนะ นีงาตะเดิมเลิกขายเมื่อ 13 มีนาคม 2026</strong> และแบบเลือก 5 วันเองก็ยกเลิกไปด้วย ใช้ได้กับ JR East ทุกสายทั้งแบบระบุที่นั่งและไม่ระบุที่นั่งในตู้โดยสารชั้นปกติ ได้แก่ <strong>ชินคันเซ็นโทโฮคุ อากิตะ ยามากาตะ และโจเอ็ตสึ</strong> และ <strong>ชินคันเซ็นสายโฮคุริกุถึงโจเอ็ตสึเมียวโค</strong> (ไปคารุอิซาวะและนากาโนะได้ แต่ไปคานาซาวะไม่ได้) รวมถึง Narita Express, Tokyo Monorail และรถไฟพันธมิตร 6 สาย (ค่าโดยสารจากนาริตะและฮาเนดะเข้าโตเกียวโดยไม่ใช้พาส ดูได้ใน <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link>) ใช้กับชินคันเซ็นโทไกโดและฮอกไกโดไม่ได้ ตัวอย่างของ JR East คือ N&apos;EX + ชินคันเซ็นโทโฮคุไปอาโอโมริผ่านเซ็นได ซื้อแยกประมาณ <strong>{MODEL_ROUTE}</strong> พาสนี้เหมาะกับโทโฮคุและการเดินทางไกล ถ้าเที่ยวไปกลับในคันโตจากโตเกียว 3 วัน <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ราคา ¥16,000 ถูกกว่า ถ้าเที่ยวทั่วญี่ปุ่น เลือก JR Pass 7 วัน ¥53,000 ตรวจสอบเมื่อ {CHECKED}
+              <strong>JR East Pass</strong> (JR EAST PASS) ใหม่ราคา <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 และ ¥25,000) และตั้งแต่ 14 มีนาคม 2026 เป็นพาสใบเดียวที่ใช้ได้กับ JR East ทุกสายจากโตเกียวไปอาโอโมริ อากิตะ ยามากาตะ นีงาตะ และนากาโนะ พาสนี้มาแทน <strong>พาสพื้นที่โทโฮคุ ({OLD_TOHOKU}) และพาสพื้นที่นากาโนะ นีงาตะ ({OLD_NAGANO})</strong> ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ใช้ได้กับ JR East ทุกสายทั้งแบบระบุที่นั่งและไม่ระบุที่นั่งในตู้โดยสารชั้นปกติ ได้แก่ <strong>ชินคันเซ็นโทโฮคุ อากิตะ ยามากาตะ และโจเอ็ตสึ</strong> และ <strong>ชินคันเซ็นสายโฮคุริกุถึงโจเอ็ตสึเมียวโค</strong> (ไปคารุอิซาวะและนากาโนะได้ แต่ไปคานาซาวะไม่ได้) รวมถึง Narita Express, Tokyo Monorail และรถไฟพันธมิตร 6 สาย (ค่าโดยสารจากนาริตะและฮาเนดะเข้าโตเกียวโดยไม่ใช้พาส ดูได้ใน <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link>) ใช้กับชินคันเซ็นโทไกโดและฮอกไกโดไม่ได้ โตเกียว → เซ็นได → ชินอาโอโมริ แล้วกลับโตเกียว ซื้อตั๋วแยกรวม <strong>{LOOP_TOTAL}</strong> พาส 5 วันจึงประหยัด {LOOP_SAVING} พาสนี้เหมาะกับโทโฮคุและการเดินทางไกล ถ้าเที่ยวไปกลับในคันโตจากโตเกียว 3 วัน <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ราคา ¥16,000 ถูกกว่า ถ้าเที่ยวทั่วญี่ปุ่น เลือก JR Pass 7 วัน ¥53,000 ตรวจสอบเมื่อ {CHECKED}
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -402,9 +443,9 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>JR East Pass ราคาเท่าไหร่?</h2>
+          <h2 className={styles.sectionTitle}>JR East Pass ปี 2026 ราคาเท่าไหร่?</h2>
           <p className={styles.bodyText}>
-            {PASS_5} สำหรับ 5 วันติดต่อกัน หรือ {PASS_10} สำหรับ 10 วัน เด็กอายุ 6–11 ปีจ่ายครึ่งราคา
+            {PASS_5} สำหรับ 5 วันติดต่อกัน หรือ {PASS_10} สำหรับ 10 วัน เป็นราคาที่ JR East กำหนดสำหรับพาสใหม่ตั้งแต่ 14 มีนาคม 2026 เด็กอายุ 6–11 ปีจ่ายครึ่งราคา
           </p>
           <Table head={["พาส", "ผู้ใหญ่", "เด็ก (6–11 ปี)", "หมายเหตุ"]}>
             {priceRows.map((row) => (
@@ -417,34 +458,63 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} จากหน้าพาสของ JR East (jreast.co.jp/en/multi/pass/eastpass.html) และข่าวประชาสัมพันธ์วันที่ 28 มกราคม 2026 (jreast.co.jp/e/press/pdf/0128_pass_en.pdf) กติกาเด็กอายุต่ำกว่า 6 ปีอ้างอิงตามหน้าจองของ Klook
+            Last checked: {CHECKED_ISO} — <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a> และข่าวประชาสัมพันธ์ของ JR East วันที่ 28 มกราคม 2026 (<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>) กติกาเด็กอายุต่ำกว่า 6 ปีอ้างอิงตามหน้าจองของ Klook
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>โทโฮคุ หรือนากาโนะ นีงาตะ?</span>
-          <h2 className={styles.sectionTitle}>ควรซื้อ JR East Pass แบบโทโฮคุ หรือแบบนากาโนะ นีงาตะ?</h2>
+          <span className={styles.sectionLabel}>พาสเดิมเทียบพาสใหม่</span>
+          <h2 className={styles.sectionTitle}>ปี 2026 อะไรเปลี่ยนไป: พาสโทโฮคุและนากาโนะ นีงาตะ เทียบกับพาสใหม่</h2>
           <p className={styles.bodyText}>
-            ไม่ต้องเลือก เพราะทั้งสองแบบเลิกขายแล้ว JR East หยุดขายพาสรายภูมิภาคทั้งสองแบบเมื่อ 13 มีนาคม 2026 และวันถัดมาแทนด้วย JR EAST PASS ใบเดียวที่ใช้ได้ทั้งสองภูมิภาคเดิม คู่มือเก่าที่เทียบสองแบบนี้กำลังพูดถึงพาสที่ซื้อไม่ได้แล้ว
+            พาสรายภูมิภาคทั้งสองแบบเลิกขายแล้ว JR East หยุดขายเมื่อ 13 มีนาคม 2026 และวันถัดมาแทนด้วย JR EAST PASS ใบเดียวที่ใช้ได้ทั้งสองภูมิภาคเดิม ราคา {PASS_5} สำหรับ 5 วัน เทียบกับ {OLD_TOHOKU} และ {OLD_NAGANO} ของพาสรายภูมิภาค 5 วันเดิม พาสที่ซื้อภายใน 13 มีนาคมยังใช้ได้จนหมดอายุ
           </p>
-          <Table head={["พาส", "สถานะ", "พื้นที่", "ตอนนี้"]}>
+          <Table head={["พาส", "ราคา (ผู้ใหญ่)", "พื้นที่", "สถานะ"]}>
             {areaRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.covered}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.now}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
               </tr>
             ))}
           </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — พาสใหม่และการเลิกขายจาก<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">ข่าวประชาสัมพันธ์ของ JR East วันที่ 28 มกราคม 2026</a> ราคาเดิมจากหน้าพาสเดิมของ JR East (jreast.co.jp/en/multi/pass/eastpass_t.html และ eastpass_n.html ฉบับเก็บถาวรช่วงมกราคม–กุมภาพันธ์ 2026)
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            ควรซื้อ JR East Pass แบบโทโฮคุ หรือแบบนากาโนะ นีงาตะ?
+          </h3>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            สิ่งที่ต้องเลือกจริง ๆ คือ <strong>5 วัน หรือ 10 วัน</strong> ถ้าเที่ยวภูมิภาคเดียว (รอบโทโฮคุ หรือนีงาตะกับนากาโนะ) เลือกพาส 5 วัน ถ้าเที่ยวทั้งสองภูมิภาคหรืออยากเที่ยวช้า ๆ เลือกพาส 10 วัน แพงกว่าเพียง ¥15,000 ทริปสั้นอาจไม่ต้องใช้พาสเลย <Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">แผนการเดินทางโทโฮคุฤดูหนาว 4 วัน (ภาษาอังกฤษ)</Link> (เซ็นได ซาโอ กินซังออนเซ็น) ใช้ตั๋ว JR รวม ¥25,820
+            ไม่ต้องเลือกแล้ว สิ่งที่ต้องเลือกตอนนี้คือ <strong>5 วัน หรือ 10 วัน</strong> ถ้าเที่ยวภูมิภาคเดียว (รอบโทโฮคุ หรือนีงาตะกับนากาโนะ) เลือกพาส 5 วัน ถ้าเที่ยวทั้งสองภูมิภาคหรืออยากเที่ยวช้า ๆ เลือกพาส 10 วัน แพงกว่าเพียง ¥15,000 ทริปสั้นอาจไม่ต้องใช้พาสเลย <Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">แผนการเดินทางโทโฮคุฤดูหนาว 4 วัน (ภาษาอังกฤษ)</Link> (เซ็นได ซาโอ กินซังออนเซ็น) ใช้ตั๋ว JR รวม ¥25,820
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>ใช้กับอะไรได้</span>
-          <h2 className={styles.sectionTitle}>JR East Pass ใช้กับอะไรได้บ้าง?</h2>
+          <span className={styles.sectionLabel}>แผนที่พื้นที่</span>
+          <h2 className={styles.sectionTitle}>แผนที่พื้นที่ JR East Pass: ใช้กับชินคันเซ็นสายไหนได้บ้าง?</h2>
+          <p className={styles.bodyText}>
+            ชินคันเซ็นของ JR East ทุกสายใช้พาสได้ตลอดสาย ยกเว้นชินคันเซ็นสายโฮคุริกุที่ใช้ได้ถึงโจเอ็ตสึเมียวโค อ่านตารางนี้แทนแผนที่ได้เลย สองสายที่ใช้ไม่ได้เป็นของบริษัท JR อื่น
+          </p>
+          <Table head={["ชินคันเซ็น", "สถานี ต้นสาย–ปลายสาย", "ใช้พาสได้ไหม"]}>
+            {mapRows.map((row) => (
+              <tr key={row.line}>
+                <td className={styles.tdProvider}>{row.line}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.ends}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.on}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — พื้นที่ใช้งานตามที่ JR East ระบุใน<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">หน้า JR EAST PASS</a> (มีแผนที่พื้นที่ทางการ) และ<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">ข่าวประชาสัมพันธ์วันที่ 28 มกราคม 2026</a>
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>รถไฟ</span>
+          <h2 className={styles.sectionTitle}>JR East Pass ใช้กับ Hayabusa และ Narita Express ได้ไหม?</h2>
+          <p className={styles.bodyText}>
+            ได้ทั้งคู่ Hayabusa และ Komachi ใช้ได้ระหว่างโตเกียวถึงชินอาโอโมริในที่นั่งระบุที่นั่งชั้นปกติ และ Narita Express จากสนามบินนาริตะเป็นรถด่วนพิเศษของ JR East ที่ใช้พาสได้ ส่วนที่ใช้ไม่ได้คือชินคันเซ็นฮอกไกโดหลังชินอาโอโมริ Green Car กับ GranClass และชินคันเซ็นโทไกโด
+          </p>
           <Table head={["บริการ", "ใช้พาสได้ไหม", "รายละเอียด"]}>
             {coverageRows.map((row) => (
               <tr key={row.service}>
@@ -455,7 +525,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            สายรถไฟและรถไฟพันธมิตรตามที่ JR East ระบุ ตรวจสอบเมื่อ {FIRST_READ} ถ้าแผนการเดินทางใกล้ขอบพื้นที่ ให้ตรวจสอบสถานีปลายเขตในแผนที่เส้นทางอย่างเป็นทางการของ JR East
+            Last checked: {CHECKED_ISO} — สายรถไฟ รถไฟพันธมิตร และรถไฟไปนิกโก้ตามที่ JR East ระบุใน<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">ข่าวประชาสัมพันธ์</a> ถ้าแผนการเดินทางใกล้ขอบพื้นที่ ให้ตรวจสอบสถานีปลายเขตในแผนที่เส้นทางอย่างเป็นทางการของ JR East
           </p>
         </section>
 
@@ -472,20 +542,28 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>คุ้มไหม</span>
-          <h2 className={styles.sectionTitle}>JR East Pass คุ้มไหม?</h2>
+          <h2 className={styles.sectionTitle}>JR East Pass คุ้มไหมเมื่อเทียบกับ JR Pass?</h2>
           <p className={styles.bodyText}>
-            ถ้าเดินทางไกลขึ้นเหนือ คุ้มแน่นอน ตัวอย่างของ JR East คือ Narita Express + ชินคันเซ็นโทโฮคุไปอาโอโมริผ่านเซ็นไดแบบระบุที่นั่ง ซื้อแยกประมาณ {MODEL_ROUTE} เทียบกับพาส 5 วัน {PASS_5} เราไม่ได้ใส่ค่าโดยสารตั๋วแยกโตเกียว–เซ็นได โตเกียว–นากาโนะ และโตเกียว–เอจิโกะยูซาวะ เพราะ JR East ไม่ได้เผยแพร่ตารางค่าโดยสารภาษาอังกฤษที่ตรวจสอบได้
+            ถ้าไปถึงอาโอโมริ คุ้ม โตเกียว → เซ็นได → ชินอาโอโมริ แล้วกลับโตเกียว ซื้อตั๋วแยกรวม {LOOP_TOTAL} เทียบกับพาส 5 วัน {PASS_5} ประหยัด {LOOP_SAVING} ส่วน JR Pass 7 วัน (¥50,000 ซื้อออนไลน์ ¥53,000 ผ่านตัวแทน) คุ้มกว่าก็ต่อเมื่อมีเกียวโตหรือโอซาก้าในเส้นทาง เพราะ JR East Pass ใช้กับชินคันเซ็นโทไกโดไม่ได้
           </p>
-          <Table head={["เส้นทาง", "ค่าโดยสารปกติ", "แหล่งข้อมูล", "รายละเอียด"]}>
+          <Table head={["เส้นทาง", "ตั๋วแยก", "พาส", "ผลลัพธ์"]}>
             {fareRows.map((row) => (
               <tr key={row.journey}>
                 <td className={styles.tdProvider}>{row.journey}</td>
                 <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.fare}</td>
-                <td style={{ fontSize: "0.82rem" }}>{row.source}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.pass}</td>
                 <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
               </tr>
             ))}
           </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — ค่าโดยสารเที่ยวเดียว + ค่าด่วนพิเศษระบุที่นั่ง ผู้ใหญ่ ช่วงปกติ จากตารางราคา eki-net ของ JR East สำหรับการซื้อตั้งแต่ 14 มีนาคม 2026 (<a href={EKI_URL} target="_blank" rel="noopener noreferrer">pr_tohoku_hokkaido_hayabusa_normal.pdf</a>) ช่วงเทศกาลค่าด่วนพิเศษแพงขึ้นช่วงละ ¥200–¥400 พาสจึงยิ่งคุ้มขึ้นเล็กน้อย
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              จอง JR East Pass บน Klook →
+            </KlookLink>
+          </div>
           <div style={{ marginTop: "1.5rem" }}>
             <Table head={["แผนการเดินทางของคุณ", "คำแนะนำ", "เหตุผล"]}>
               {worthRows.map((row) => (
@@ -530,7 +608,10 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
 
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>วิธีซื้อ</span>
-          <h2 className={styles.sectionTitle}>ซื้อและรับ JR East Pass ได้ที่ไหน?</h2>
+          <h2 className={styles.sectionTitle}>ซื้อ JR East Pass ได้ที่ไหน?</h2>
+          <p className={styles.bodyText}>
+            ซื้อออนไลน์ที่ JR-EAST Train Reservation หรือช่องทางจำหน่ายก่อนเดินทาง หรือซื้อในญี่ปุ่นที่ JR EAST TRAVEL SERVICE CENTER ในพื้นที่พาสและบางสถานี ต้องใช้หนังสือเดินทางที่ไม่ใช่ของญี่ปุ่น (ชาวต่างชาติที่พำนักในญี่ปุ่นก็ซื้อได้) และนำหนังสือเดินทางฉบับจริงไปรับพาส
+          </p>
           <div className={styles.stepsList}>
             {buySteps.map((step, i) => (
               <div key={i} className={styles.stepCard}>
