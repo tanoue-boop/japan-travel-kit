@@ -251,6 +251,39 @@ export const esimArticles: GuideArticle[] = [
     group: "trip",
     city: "other",
   },
+  // A42 (8 Dec 2026): Japan plus another country, SilkRoam as the main button.
+  {
+    href: "/guides/esim/japan-china-esim",
+    badge: "Comparison",
+    title: "eSIM for Japan and China 2026: No-VPN Plans & Prices",
+    desc: "One trip through Japan and mainland China: two SilkRoam eSIMs with China data routed via Hong Kong or Singapore, against Airalo's Asialink, priced at 5 GB per country.",
+    group: "trip",
+    city: "other",
+  },
+  {
+    href: "/guides/esim/china-esim-from-japan",
+    badge: "Guide",
+    title: "China eSIM from Japan 2026: No-VPN Setup Before You Fly",
+    desc: "Going on to China after Japan: which China eSIM to buy, how to install it on hotel Wi-Fi before you fly, and the two China plans that will not get you Google.",
+    group: "trip",
+    city: "other",
+  },
+  {
+    href: "/guides/esim/japan-korea-esim",
+    badge: "Comparison",
+    title: "Japan and Korea eSIM 2026: One eSIM or Two? Prices",
+    desc: "One eSIM for Japan and South Korea, or one per country: SilkRoam's Japan + Korea plan, two single-country plans and Airalo Asialink at 3, 5 and 10 GB.",
+    group: "trip",
+    city: "other",
+  },
+  {
+    href: "/guides/esim/asia-esim-japan-trip",
+    badge: "Comparison",
+    title: "Asia eSIM for a Japan Trip 2026: Taiwan, HK, Thailand",
+    desc: "Japan plus Hong Kong, Thailand, Vietnam, Korea, China, Taiwan or Singapore: the cheapest eSIM for each pair, and where one regional eSIM is the better buy.",
+    group: "trip",
+    city: "other",
+  },
 ];
 
 export const esimCategory: GuideCategory = {
@@ -282,7 +315,7 @@ export const esimCategory: GuideCategory = {
     {
       key: "trip",
       label: "By trip length & traveller",
-      desc: "Picks for a specific trip: two weeks, a study term, or a family travelling together.",
+      desc: "Picks for a specific trip: two weeks, a study term, a family travelling together, or Japan plus China, Korea or another stop in Asia.",
     },
   ],
   articles: esimArticles,

@@ -4,7 +4,7 @@ import styles from "../styles/LegalPage.module.css";
 import PartnerPick, { PartnerTextLink } from "../components/PartnerPick";
 import { klookEsim } from "../lib/klook-links";
 
-const UPDATED = "November 28, 2026";
+const UPDATED = "December 8, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -108,6 +108,10 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Trip.com:</strong> Our &ldquo;Compare prices on Trip.com&rdquo; hotel links are Trip.com affiliate links. Trip.com may set cookies to track referrals under{" "}
               <a href="https://www.trip.com/contents/service-guideline/privacy-policy.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Trip.com&apos;s Privacy Policy</a>.
+            </li>
+            <li>
+              <strong>SilkRoam:</strong> Our SilkRoam eSIM links carry a referral code. When you open one, SilkRoam sets a cookie (sr_ref) on its own site to apply the reader discount and credit the referral, under{" "}
+              <a href="https://silkroamesim.com/en/legal/privacy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>SilkRoam&apos;s Privacy Policy</a>.
             </li>
             <li>
               <strong>Stay22:</strong> Our hotel maps and some hotel links are provided by Stay22, whose script may turn links to Booking.com, Expedia, Agoda and similar booking sites into affiliate links, and which may set cookies to track referrals under{" "}

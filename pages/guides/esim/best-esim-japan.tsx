@@ -1285,6 +1285,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>eSIM vs pocket WiFi in Japan</Link>{" "}
             comparison works out the cost per person for a week, eSIM each against one shared router.
           </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Going on to China or South Korea as well? →{" "}
+            <Link href="/guides/esim/japan-china-esim" className={tools.inlineLink}>eSIM for Japan and China (no VPN)</Link> ·{" "}
+            <Link href="/guides/esim/japan-korea-esim" className={tools.inlineLink}>Japan and Korea eSIM</Link>
+          </p>
           <KlookEsimSlot why="If the tickets and transport for this trip are already in a Klook basket, its own Japan eSIM goes on the same checkout — per-day plans on SoftBank 5G, total-data plans on IIJ (Docomo) 4G LTE, tethering allowed. It is unranked here because its US$1.05 from-price names no plan, so open it to see the current options." />
         </section>
 

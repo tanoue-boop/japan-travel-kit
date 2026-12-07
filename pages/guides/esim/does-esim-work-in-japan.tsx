@@ -1026,6 +1026,11 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
               </div>
             ))}
           </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Travelling on to China or South Korea? → A Japan-only plan does not cover them:{" "}
+            <Link href="/guides/esim/japan-china-esim" style={{ color: "var(--accent)", fontWeight: 600 }}>eSIM for Japan and China</Link> and{" "}
+            <Link href="/guides/esim/japan-korea-esim" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan and Korea eSIM</Link> cover the second country.
+          </p>
         </section>
 
         {/* Best eSIMs */}

@@ -30,6 +30,8 @@ const PARTNERS = [
   ["Klook", (u) => /^https:\/\/affiliate\.klook\.com\/redirect\?/.test(u) && /[?&]aff_adid=\d+/.test(u)],
   ["GetYourGuide", (u) => /getyourguide\.com/.test(u) && /[?&]partner_id=EFTLTCP(&|$)/.test(u)],
   ["Airalo", (u) => /^https:\/\/airalo\.pxf\.io\//.test(u)],
+  // SilkRoam (A42, 8 Dec 2026): lib/silkroam.ts adds the referral code to every link.
+  ["SilkRoam", (u) => /^https:\/\/silkroamesim\.com\//.test(u) && /[?&]ref=blog_japantravelgui(&|$)/.test(u)],
   ["Breeze", (u) => /breezesim\.com/.test(u) && /[?&]sca_ref=/.test(u)],
   ["Sakura Mobile", (u) => /^https:\/\/p\.sakuramobile\.jp\/idevaffiliate\.php/.test(u)],
   ["Wise", (u) => /^https:\/\/wise\.prf\.hn\//.test(u)],
@@ -88,7 +90,7 @@ function writeReport(rows) {
     "数えるのは .next/server/pages の HTML の `<a href>` のみ（JSON-LD と __NEXT_DATA__ は数えない）。",
     "対象：affiliate.klook.com の aff_adid 付き redirect、getyourguide.com（partner_id=EFTLTCP）、airalo.pxf.io、",
     "breezesim.com の sca_ref、p.sakuramobile.jp/idevaffiliate.php、wise.prf.hn、",
-    "safetywing.com/nomad-insurance（referenceID=26614156）、Simbye（ref=eqvmffxd）。",
+    "safetywing.com/nomad-insurance（referenceID=26614156）、Simbye（ref=eqvmffxd）、SilkRoam（ref=blog_japantravelgui）。",
     "/404 と /500 はエラーページのため対象外。",
     "",
     `全 ${rows.length} ページ：0本 ${zero.length}／1本 ${one.length}／2本以上 ${rest.length}`,

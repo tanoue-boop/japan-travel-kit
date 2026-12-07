@@ -1041,6 +1041,17 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             </Link>
             : networks, tethering and setup.
           </p>
+          <p className={styles.bodyText}>
+            Also going to China or South Korea? →{" "}
+            <Link href="/guides/esim/japan-china-esim" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM for Japan and China
+            </Link>{" "}
+            prices both legs, with China data that works without a VPN, and{" "}
+            <Link href="/guides/esim/japan-korea-esim" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan and Korea eSIM
+            </Link>{" "}
+            compares one eSIM for both with one per country.
+          </p>
         </section>
 
         {/* FAQ */}

@@ -24,6 +24,8 @@ const AFFILIATE_PARTNERS: { partner: string; hosts: string[] }[] = [
   { partner: "holafly", hosts: ["holafly.com"] },
   { partner: "esimgo", hosts: ["esimgo", "esim-go"] },
   { partner: "simbye", hosts: ["simbye.com"] },
+  // SilkRoam (A42): Japan + China / Korea / Asia eSIM pages, see lib/silkroam.ts.
+  { partner: "silkroam", hosts: ["silkroamesim.com"] },
   // wise.prf.hn is the approved Partnerize click host (see lib/wise-links.ts);
   // wise.com stays listed so any stray plain link is still attributed.
   { partner: "wise", hosts: ["wise.prf.hn", "wise.com"] },
@@ -47,7 +49,7 @@ const resolvePartner = (hostname: string): string | null => {
 };
 
 // eSIM 送客を GA4 だけで数えるための区分。管理画面にログインできない週でも週次の eSIM 送客数を出せるようにする。
-const ESIM_PARTNERS = new Set(["simbye", "airalo", "sakura", "breeze", "holafly", "esimgo"]);
+const ESIM_PARTNERS = new Set(["simbye", "silkroam", "airalo", "sakura", "breeze", "holafly", "esimgo"]);
 const ESIM_CARD_SELECTOR = '[data-cta="booking-esim-card"], [data-placement="booking-esim-card"]';
 const HOTEL_BLOCK_SELECTOR = '[data-product-type="hotel"]';
 
