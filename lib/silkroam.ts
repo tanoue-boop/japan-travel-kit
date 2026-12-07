@@ -151,6 +151,20 @@ export function silkPlan(list: SilkPlan[], name: string): SilkPlan {
 export const usd = (n: number) => `$${n.toFixed(2)}`;
 
 /**
+ * Cheapest fixed-size SilkRoam Japan plan lasting at least `days` with at least `gb`
+ * (the "7-day / 15-day trip" columns of the best-esim-japan comparison, task A42b).
+ */
+export function silkJapanFor(days: number, gb: number): SilkPlan | undefined {
+  const parse = (name: string) => name.match(/^(\d+) GB \/ (\d+) days$/);
+  return SILKROAM_PLANS.japan
+    .filter((p) => {
+      const m = parse(p.name);
+      return m && Number(m[1]) >= gb && Number(m[2]) >= days;
+    })
+    .sort((a, b) => a.usd - b.usd)[0];
+}
+
+/**
  * SilkRoam's refund policy (/en/legal/refund, read 8 Dec 2026), in our words: full
  * refund within 30 days if the QR code was never scanned, installed or activated; none
  * once installed, or for a locked or incompatible phone; verified network failures with

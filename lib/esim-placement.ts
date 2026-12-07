@@ -15,6 +15,8 @@ export const ESIM_PLACEMENT = {
   brandCompare: "brand-compare-table",
   /** components/EsimVerdictBox.tsx — the conclusion box at the top of six eSIM pages (task jtk-20261127-A31). */
   verdict: "esim-verdict",
+  /** The verdict box's fourth row, SilkRoam for Japan + China / Korea trips (task jtk-20261207-A42b). */
+  verdictMulti: "esim-verdict-multi",
   /** components/EsimPromoLine.tsx — a partner's time-limited offer, one line near the top. */
   promo: "esim-promo",
   /** components/EsimQuickLine.tsx — one Simbye-first line under the opening answer (task jtk-20261201-P01). */

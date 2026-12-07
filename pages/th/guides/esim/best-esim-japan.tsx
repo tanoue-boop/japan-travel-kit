@@ -42,6 +42,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
+import { SilkroamCompareNote, SilkroamCompareRow, SilkroamJapanOnlyCell, silkroamColumn } from "../../../../components/SilkroamCompareRow";
 import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
 
 const SIX = sixCompareFacts();
@@ -638,7 +639,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["ผู้ให้บริการ", "เหมาะกับ", "ราคาเริ่มต้น", "แพ็กที่ถูกที่สุด", "เครือข่าย", "โทร / SMS", "ซิมจริง", "คะแนน", ""].map((h) => (
+                    {["ผู้ให้บริการ", "เหมาะกับ", "ราคาเริ่มต้น", "แพ็กที่ถูกที่สุด", "เครือข่าย", "โทร / SMS", "ซิมจริง", "คะแนน", silkroamColumn("th"), ""].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -666,6 +667,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
                             {sim.rating ?? "—"}
                           </span>
                         </td>
+                        <SilkroamJapanOnlyCell locale="th" />
                         <td>
                           {isExternal ? (
                             <a
@@ -695,16 +697,19 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
                     <td><span className={styles.no}>✗</span></td>
                     <td><span className={styles.no}>✗</span></td>
                     <td className={tools.tdMuted}>ไม่จัดอันดับ</td>
+                    <SilkroamJapanOnlyCell locale="th" />
                     <td>
                       <KlookLink href={thKlookEsim.url} className={styles.tdLink} target="_blank" rel={KLOOK_REL}>
                         ดูราคา eSIM ของ Klook →
                       </KlookLink>
                     </td>
                   </tr>
+                  <SilkroamCompareRow locale="th" />
                 </tbody>
               </table>
             </div>
           </div>
+          <SilkroamCompareNote locale="th" />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
             แถวของ Klook อยู่นอกการจัดอันดับโดยตั้งใจ ห้ารายด้านบนจัดอันดับจากราคาที่อ่านจากเว็บไซต์ของพวกเขาเองทุกวัน
             แต่ราคา eSIM ของ Klook เปลี่ยนตามวันที่ (ตรวจสอบเมื่อ {KLOOK_CHECKED}) จึงไม่มีราคาหรือ

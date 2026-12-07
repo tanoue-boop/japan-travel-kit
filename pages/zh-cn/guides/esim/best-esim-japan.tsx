@@ -38,6 +38,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
+import { SilkroamCompareNote, SilkroamCompareRow, SilkroamJapanOnlyCell, silkroamColumn } from "../../../../components/SilkroamCompareRow";
 import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
 
 const SIX = sixCompareFacts();
@@ -630,7 +631,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["服务商", "适用人群", "最低价", "最便宜套餐", "网络", "语音／短信", "实体SIM", "评分", ""].map((h) => (
+                    {["服务商", "适用人群", "最低价", "最便宜套餐", "网络", "语音／短信", "实体SIM", "评分", silkroamColumn("zh-cn"), ""].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -658,6 +659,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
                             {sim.rating ?? "—"}
                           </span>
                         </td>
+                        <SilkroamJapanOnlyCell locale="zh-cn" />
                         <td>
                           {isExternal ? (
                             <a
@@ -687,16 +689,19 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
                     <td><span className={styles.no}>✗</span></td>
                     <td><span className={styles.no}>✗</span></td>
                     <td className={tools.tdMuted}>未排名</td>
+                    <SilkroamJapanOnlyCell locale="zh-cn" />
                     <td>
                       <KlookLink href={cnKlookEsim.url} className={styles.tdLink} target="_blank" rel={KLOOK_REL}>
                         查看 Klook eSIM 价格 →
                       </KlookLink>
                     </td>
                   </tr>
+                  <SilkroamCompareRow locale="zh-cn" />
                 </tbody>
               </table>
             </div>
           </div>
+          <SilkroamCompareNote locale="zh-cn" />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
             Klook 单独列出，不参与排名。上面五家是按每天从各自官网读取的价格排名；Klook 的 eSIM 价格随日期变化（核查日 {KLOOK_CHECKED}），
             所以没有价格或流量档位可以拿来和它们比较。请打开商品页查看当前的套餐。

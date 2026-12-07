@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { klookEsim } from "../lib/klook-links";
+import { SILKROAM_CHECKED_AT, SILKROAM_DISCOUNT, SILKROAM_PLANS, silkPlan, silkroamLink, usd } from "../lib/silkroam";
 import { airaloTrackedUrl, ESIM_PLACEMENT, pageTag } from "../lib/esim-placement";
 import { cheapestAtLeastGb, cheapestPlan, formatUsd, getProvider, latestCheckedAt, type EsimPlan } from "../lib/esim-prices";
 import { VERDICT_CHECKED, VERDICT_CHECKED_ISO, verdictPrices as P, verdictSources as S } from "../lib/esim-verdict";
@@ -17,6 +19,8 @@ import styles from "../styles/BestEsimJapan.module.css";
  *   Short trip  -> Klook Japan eSIM (activity 109393; KlookLink adds the page's aff_adid)
  *   Unlimited   -> Airalo Unlimited (Impact link, subId1 = esim-verdict, subId2 = page)
  *   Long stay   -> Sakura Mobile (its affiliate link)
+ *   Multi-country -> SilkRoam (?ref= link; the button alone carries
+ *                  data-placement="esim-verdict-multi", task jtk-20261207-A42b)
  *
  * Every yen figure is in lib/esim-verdict.ts with the page it was read on. GA4 tells the
  * box apart by `data-placement="esim-verdict"` (esim_click / affiliate_click `placement`).
@@ -45,6 +49,8 @@ export default function EsimVerdictBox({
   const placement = ESIM_PLACEMENT.verdict;
   const sakuraUrl = getProvider("sakura").affiliateUrl;
   const airaloUrl = airaloTrackedUrl(placement, pageTag(route));
+  const japan5 = silkPlan(SILKROAM_PLANS.japan, "5 GB / 30 days");
+  const china5 = silkPlan(SILKROAM_PLANS.greaterChina, "5 GB / 30 days");
   const btn = { padding: "0.55rem 1rem", fontSize: "0.8rem", whiteSpace: "nowrap" as const };
   const cell = { fontSize: "0.82rem", color: "var(--text)", lineHeight: 1.55 };
   return (
@@ -123,6 +129,32 @@ export default function EsimVerdictBox({
                     </a>
                   </td>
                 </tr>
+                <tr>
+                  <td className={styles.tdProvider}>Japan + China, Korea or more (multi-country / China without VPN)</td>
+                  <td style={{ ...cell, minWidth: "190px" }}>
+                    <strong>SilkRoam</strong> — Japan, China + Hong Kong + Macao, Korea and Japan + Korea eSIMs, data
+                    only, hotspot allowed. Its China plans route through Hong Kong or Singapore, so Google and WhatsApp
+                    work without a VPN app, SilkRoam says
+                  </td>
+                  <td style={{ ...cell, minWidth: "170px" }}>
+                    Japan {japan5.name} {usd(japan5.usd)} · China + HK + Macao {china5.name} {usd(china5.usd)} (list
+                    price, read {SILKROAM_CHECKED_AT})
+                    <br />
+                    <strong>Our link: {SILKROAM_DISCOUNT}</strong>
+                  </td>
+                  <td>
+                    <a
+                      href={silkroamLink("/")}
+                      className={styles.pickCta}
+                      style={btn}
+                      target="_blank"
+                      rel="sponsored nofollow noopener"
+                      data-placement={ESIM_PLACEMENT.verdictMulti}
+                    >
+                      Get SilkRoam →
+                    </a>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -133,7 +165,13 @@ export default function EsimVerdictBox({
           Affiliate links. Prices read on {VERDICT_CHECKED}: Airalo on {host(S.airalo)} (shown in yen; your
           currency may differ) with its speed terms on {host(S.airaloFairUse)}; Sakura Mobile on{" "}
           {host(S.sakuraMonthly)} (tax included). Klook&apos;s network and hotspot terms are from its listing, read{" "}
-          {klookEsim.specsCheckedAt}.
+          {klookEsim.specsCheckedAt}. SilkRoam prices are the US-dollar list prices in its store pages&apos; plan
+          data on silkroamesim.com, read {SILKROAM_CHECKED_AT}, before the reader discount; two China Mainland
+          plans (50 GB / 30 days and 3 GB a day) leave the network in China itself, so skip those if you need
+          Google without a VPN. Plans and routes country by country:{" "}
+          <Link href="/guides/esim/japan-china-esim" style={{ color: "var(--accent)" }}>eSIM for Japan and China</Link>
+          {" · "}
+          <Link href="/guides/esim/japan-korea-esim" style={{ color: "var(--accent)" }}>Japan and Korea eSIM</Link>.
         </p>
       </div>
     </div>

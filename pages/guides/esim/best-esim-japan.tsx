@@ -24,6 +24,7 @@ import {
   type EsimProviderId,
 } from "../../../lib/esim-prices";
 import { klookEsim } from "../../../lib/klook-links";
+import { SILKROAM_CHECKED_AT, SILKROAM_DISCOUNT, SILKROAM_PLANS, SILKROAM_URLS, silkJapanFor, usd } from "../../../lib/silkroam";
 import { SIMBYE_SPECS_CHECKED_AT } from "../../../lib/esim-specs";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import tools from "../../../styles/Tools.module.css";
@@ -422,7 +423,11 @@ const networkRows = [
  * sites on COMPARE_CHECKED_ISO, the rest on the dates in the network and unlimited tables below.
  * Klook carries no price here — its from-price names no plan.
  */
-type CompareCta = { kind: "provider"; esimId: EsimProviderId; label: string } | { kind: "klook" } | { kind: "holafly" };
+type CompareCta =
+  | { kind: "provider"; esimId: EsimProviderId; label: string }
+  | { kind: "klook" }
+  | { kind: "holafly" }
+  | { kind: "silkroam" };
 type CompareRow = {
   provider: string;
   verdict: string;
@@ -435,6 +440,8 @@ type CompareRow = {
   data: string;
   number: string;
   tethering: string;
+  /** Other countries on the same eSIM, and China without a VPN (task jtk-20261207-A42b). */
+  multi: string;
   cta: CompareCta;
 };
 
@@ -464,16 +471,38 @@ function fixedRange(id: EsimProviderId): string {
   return gbs.length ? `${Math.min(...gbs)}–${Math.max(...gbs)} GB plans` : "";
 }
 
+/**
+ * SilkRoam (task jtk-20261207-A42b): the row for a trip that goes on to China or Korea. Its
+ * plans are not in the daily price data, so the figures are the list prices in lib/silkroam.ts
+ * (store plan data read 8 Dec 2026, before the reader discount).
+ */
+const silkWeek = silkJapanFor(7, 7);
+const silkFortnight = silkJapanFor(15, 15);
+const SILK_GB = SILKROAM_PLANS.japan.map((p) => parseInt(p.name, 10)).sort((a, b) => a - b);
+const SILKROAM_ROW: CompareRow = {
+  provider: "SilkRoam",
+  verdict: "Japan plus China, Korea or more — China without a VPN",
+  network: "SoftBank / KDDI / Docomo / Rakuten (which plan uses which is not stated)",
+  week: silkWeek ? `${usd(silkWeek.usd)} (${silkWeek.name})` : "—",
+  fortnight: silkFortnight ? `${usd(silkFortnight.usd)} (${silkFortnight.name})` : "—",
+  data: `${SILK_GB[0]}–${SILK_GB[SILK_GB.length - 1]} GB plans;${SILKROAM_PLANS.japanDaily.name}, ${usd(SILKROAM_PLANS.japanDaily.usdPerDay)} a day`,
+  number: "No — data only",
+  tethering: "Allowed",
+  multi: `Same store sells China + Hong Kong + Macao, Korea and Japan + Korea eSIMs; China plans route via Hong Kong / Singapore, so no VPN app is needed, SilkRoam says (not its ${SILKROAM_PLANS.chinaLocal.map((p) => p.split(" (")[0]).join(" or ")} China plans)`,
+  cta: { kind: "silkroam" },
+};
+
 const compareRows: CompareRow[] = [
   {
     provider: "Simbye",
-    verdict: "Best eSIM for Japan for most trips — lowest price at 7 and 15 days",
+    verdict: "Best eSIM for Japan for most trips — lowest Japan-only price at 7 and 15 days",
     network: getProvider("simbye").network,
     week: providerTripLabel("simbye", 7),
     fortnight: providerTripLabel("simbye", 15),
     data: `${fixedRange("simbye")}; unlimited ${planLabel(SIMBYE_UNLIMITED)}, 2 GB/day full speed, then 1 Mbps`,
     number: "No — data only",
     tethering: "Allowed",
+    multi: "Japan only",
     cta: { kind: "provider", esimId: "simbye" as EsimProviderId, label: "Get Simbye eSIM →" },
   },
   {
@@ -485,6 +514,7 @@ const compareRows: CompareRow[] = [
     data: "500 MB–50 GB tiers; unlimited tier 10 GB/day at high speed, then 128 kbps",
     number: klookEsim.specPhoneNumber,
     tethering: klookEsim.specTethering,
+    multi: "Japan only",
     cta: { kind: "klook" },
   },
   {
@@ -496,6 +526,7 @@ const compareRows: CompareRow[] = [
     data: `${fixedRange("airalo")}; unlimited ${planLabel(AIRALO_UNLIMITED)}, 3 GB/day full speed, then 1 Mbps`,
     number: "No — data only",
     tethering: "No limit stated on its unlimited plans",
+    multi: "Japan only; Airalo sells Asialink (18 places including China) as a separate eSIM",
     cta: { kind: "provider", esimId: "airalo" as EsimProviderId, label: "Get Airalo eSIM →" },
   },
   {
@@ -507,6 +538,7 @@ const compareRows: CompareRow[] = [
     data: `${fixedRange("esimgo")}; Premium Unlimited ${planLabel(ESIMGO_UNLIMITED)}; full speed to 30 GB over 5 days, 60 GB over 10, 90 GB over 15`,
     number: "No — data only",
     tethering: "On every plan",
+    multi: "Japan only",
     cta: { kind: "provider", esimId: "esimgo" as EsimProviderId, label: "Get eSIM Go →" },
   },
   {
@@ -518,6 +550,7 @@ const compareRows: CompareRow[] = [
     data: "3 GB a day (docomo 5G), or unlimited on au 5G with no daily speed cap on the phone",
     number: "Yes — Voice + Data eSIM, in-person ID check in Japan",
     tethering: "Yes; on Unlimited, capped by plan length (2 GB on 1–3 day plans)",
+    multi: "Japan only",
     cta: { kind: "provider", esimId: "sakura" as EsimProviderId, label: "Get Sakura Mobile →" },
   },
   {
@@ -529,8 +562,10 @@ const compareRows: CompareRow[] = [
     data: `Unlimited only, from ${unlimitedFromLabel("holafly")}`,
     number: "No — data only",
     tethering: "1 GB of shareable data a day",
+    multi: "Japan only",
     cta: { kind: "holafly" },
   },
+  SILKROAM_ROW,
 ];
 
 const USE_CASE_CTA: Partial<Record<EsimProviderId, string>> = {
@@ -844,6 +879,13 @@ function KlookEsimSlot({ why }: { why: string }) {
  * through KlookLink.
  */
 function CompareCtaLink({ cta }: { cta: CompareCta }) {
+  if (cta.kind === "silkroam") {
+    return (
+      <a href={SILKROAM_URLS.japan} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">
+        Get SilkRoam →
+      </a>
+    );
+  }
   if (cta.kind === "klook") {
     return (
       <KlookLink href={klookEsim.url} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">
@@ -1081,16 +1123,19 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           <span className={styles.sectionLabel}>Japan eSIM comparison</span>
           <h2 className={styles.sectionTitle}>How much is a Japan eSIM for a 7-day or 15-day trip?</h2>
           <p className={styles.bodyText}>
-            At a gigabyte a day, Simbye is the lowest at both lengths: {providerTripLabel("simbye", 7)} for 7 days and{" "}
-            {providerTripLabel("simbye", 15)} for 15. The other five rows are there for one reason each — a
-            Klook basket, unrestricted tethering, very large allowances, a Japanese number, or unlimited only.
+            At a gigabyte a day, Simbye is the lowest of the six Japan-only eSIMs at both lengths:{" "}
+            {providerTripLabel("simbye", 7)} for 7 days and {providerTripLabel("simbye", 15)} for 15. The next five
+            rows are there for one reason each — a Klook basket, unrestricted tethering, very large allowances, a
+            Japanese number, or unlimited only. The last row, SilkRoam, is for a trip that goes on to China or Korea:
+            its Japan plans are {SILKROAM_ROW.week} and {SILKROAM_ROW.fortnight} at list price, and the same store
+            sells the China and Korea eSIMs, with {SILKROAM_DISCOUNT} through our link.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["eSIM", "Pick it for", "7-day trip (7 GB)", "15-day trip (15 GB)", "Data", "Network (docomo / SoftBank / KDDI)", "Japanese phone number", "Tethering", ""].map((h) => (
+                    {["eSIM", "Pick it for", "7-day trip (7 GB)", "15-day trip (15 GB)", "Data", "Network (docomo / SoftBank / KDDI)", "Japanese phone number", "Tethering", "Other countries / China without VPN", ""].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -1106,6 +1151,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                       <td className={styles.tdNetwork} style={{ minWidth: "170px" }}>{row.network}</td>
                       <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "150px" }}>{row.number}</td>
                       <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "150px" }}>{row.tethering}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>{row.multi}</td>
                       <td>
                         <CompareCtaLink cta={row.cta} />
                       </td>
@@ -1125,6 +1171,10 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             no affiliate programme this site can join, so its row links to Airalo&apos;s unlimited plans instead; its
             price by day, networks and hotspot limit are in the{" "}
             <Link href="/guides/esim/holafly-japan-review" className={tools.inlineLink}>Holafly Japan review</Link>.
+            SilkRoam&apos;s figures are US-dollar list prices in the plan data of its store pages
+            (silkroamesim.com/en/store/japan, china-mainland and greater-china), read {SILKROAM_CHECKED_AT}, before
+            the reader discount; its China routing is SilkRoam&apos;s own statement, not our test. Plans by country:{" "}
+            <Link href="/guides/esim/japan-china-esim" className={tools.inlineLink}>eSIM for Japan and China</Link>.
           </p>
           {/* R03: the three partners side by side, right under the verdict — Klook eSIM for a Klook
               basket, Simbye on price, Sakura Mobile for a number or a long stay. */}

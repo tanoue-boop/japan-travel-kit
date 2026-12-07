@@ -42,6 +42,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
+import { SilkroamCompareNote, SilkroamCompareRow, SilkroamJapanOnlyCell, silkroamColumn } from "../../../../components/SilkroamCompareRow";
 import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
 
 const SIX = sixCompareFacts();
@@ -661,7 +662,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["사업자", "어울리는 경우", "최저가", "가장 저렴한 요금제", "통신망", "음성 통화·문자", "유심(물리 SIM)", "평점", ""].map((h) => (
+                    {["사업자", "어울리는 경우", "최저가", "가장 저렴한 요금제", "통신망", "음성 통화·문자", "유심(물리 SIM)", "평점", silkroamColumn("ko"), ""].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -689,6 +690,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
                             {sim.rating ?? "—"}
                           </span>
                         </td>
+                        <SilkroamJapanOnlyCell locale="ko" />
                         <td>
                           {isExternal ? (
                             <a
@@ -718,16 +720,19 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
                     <td><span className={styles.no}>✗</span></td>
                     <td><span className={styles.no}>✗</span></td>
                     <td className={tools.tdMuted}>순위 외</td>
+                    <SilkroamJapanOnlyCell locale="ko" />
                     <td>
                       <KlookLink href={koKlookEsim.url} className={styles.tdLink} target="_blank" rel={KLOOK_REL}>
                         클룩 eSIM 가격 보기 →
                       </KlookLink>
                     </td>
                   </tr>
+                  <SilkroamCompareRow locale="ko" />
                 </tbody>
               </table>
             </div>
           </div>
+          <SilkroamCompareNote locale="ko" />
           <p className={styles.bodyText} style={{ marginTop: "0.6rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             마지막 확인: {latest ? latest.slice(0, 10) : "—"}. 공식 요금 페이지: simbye.com/products/esim-japan,
             www.airalo.com/japan-esim, esim.holafly.com/esim-japan/, breezesim.com/products/esim-japan,
