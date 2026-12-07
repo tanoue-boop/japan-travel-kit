@@ -2042,7 +2042,9 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             <strong>The same Route A works from December to February, with five days moved earlier
             because Tokyo&apos;s sunset is 16:28 and the Hakone Ropeway stops at 16:15.</strong> For
             snow, take Route C instead: Takayama and Shirakawa-go replace the fourth Tokyo day, Hakone
-            and Nara, and the light-up runs on 11, 17, 24 and 31 January 2027.
+            and Nara, and the light-up runs on 11, 17, 24 and 31 January 2027. For a winter-only route with
+            ski days in Hakuba and Kanazawa, see our{" "}
+            <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary for 7 or 10 days</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

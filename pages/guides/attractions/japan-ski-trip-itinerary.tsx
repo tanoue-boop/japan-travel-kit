@@ -256,7 +256,7 @@ const related = [
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours (2027): Transfers, Lessons & 4 Areas" },
   { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },
   { href: "/guides/attractions/sapporo-ski-day-trip", title: "Sapporo Ski Day Trip 2026-27: Teine, Kiroro & Rusutsu Tours" },
-  { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)" },
+  { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days, Snow & Onsen" },
   { href: "/guides/money/japan-ski-travel-insurance", title: "Best Travel Insurance for Skiing in Japan (2026)" },
   { href: "/guides/esim/best-esim-japan", title: "Best eSIM for Japan (2026): Providers, Prices and Which to Pick" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },

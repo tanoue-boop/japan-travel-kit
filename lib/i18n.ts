@@ -481,10 +481,10 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCnTitle: "日本冬季行程 2026｜7天路线・札幌雪祭2/4–11・滑雪温泉",
     zhCnLabel: "日本冬季行程",
     ko: "/ko/guides/attractions/japan-winter-itinerary",
-    koTitle: "일본 겨울 여행 일정 2026~27: 7일·10일 코스",
+    koTitle: "일본 겨울 여행 일정 2026~27: 7일·10일 눈·온천 코스",
     koLabel: "일본 겨울 여행",
     th: "/th/guides/attractions/japan-winter-itinerary",
-    thTitle: "เที่ยวญี่ปุ่นหน้าหนาว 2026-27: 7 และ 10 วัน",
+    thTitle: "เที่ยวญี่ปุ่นหน้าหนาว 2026-27: 7 และ 10 วัน หิมะ ออนเซ็น",
     thLabel: "เที่ยวญี่ปุ่นหน้าหนาว",
   },
   // Added 2026-11-24 (task jtk-20261124-TR01): Klook's best-converting English page that had no

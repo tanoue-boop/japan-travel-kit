@@ -60,6 +60,7 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { WinterClosuresSection, WinterRoutesSection } from "../../../components/WinterRouteTables";
+import { WinterDayPlansSection, WinterSnowMonthSection } from "../../../components/WinterDayPlans";
 
 /**
  * Japan in winter, as a twelve-day route — written 28 Oct 2026 for the exact phrase
@@ -982,37 +983,37 @@ const hokkaidoRows = [
   { leg: "Day 12", plan: "Out of New Chitose, or back down to Tokyo. The one risk on this version is a February snow day closing the airport, so do not book the last flight of the day" },
 ];
 
-// R15 (27 Nov 2026): five questions, the ones the GSC queries ask, each answered in its first sentence.
-const R15 = checkedLabel("2026-11-27");
+// R08 (7 Dec 2026): five questions — the four question H2s and New Year — each answered in its first sentence.
+const R08 = checkedLabel("2026-12-07");
 const faqItems = [
   {
-    q: "What is the best Japan itinerary for winter?",
-    a: `For 7 days: Tokyo (3 nights), Kanazawa (2) and Kyoto (1), with a snow day at GALA Yuzawa and a Shirakawa-go day from Kanazawa. For 10 days: add 2 nights of skiing in Hakuba on the way to Kanazawa, since the Hokuriku Shinkansen stops at Nagano. The 12-day version adds Takayama and Osaka. GALA's slopes run 19 December 2026 to 5 May 2027 and the Shirakawa-go light-up is on 11, 17, 24 and 31 January 2027 only (checked ${R15}).`,
+    q: "What is the best 7-day winter itinerary for Japan?",
+    a: `Tokyo (3 nights), Kanazawa (2) and Kyoto (1): a GALA Yuzawa snow day from Tokyo (71 minutes by shinkansen, slopes from 19 December 2026), Kenroku-en and a Shirakawa-go bus day (1 hour 15 minutes, ¥2,900) from Kanazawa, then Kyoto and a flight home from Kansai. The rail legs cost about ¥22,800 on single tickets. For 4–11 February 2027, swap the second half for Sapporo's Snow Festival and Otaru (checked ${R08}).`,
   },
   {
-    q: "Can I combine skiing, onsen and Kanazawa in one winter trip?",
-    a: `Yes, in 10 days. Nagano (for Hakuba and Nozawa Onsen) and Kanazawa are on the same Hokuriku Shinkansen line from Tokyo: about 80 minutes to Nagano, then the Alpico bus to Hakuba in 70 minutes. Ginzan Onsen is on the Yamagata Shinkansen instead — about 3 hours 20 minutes to Oishida plus a 35–40 minute bus — so adding it costs a night and a return through Tokyo, which makes a Tokyo, Ginzan, Nagano and Kanazawa trip about 12 days.`,
+    q: "How should you spend 10 days in Japan in winter?",
+    a: `Tokyo (3 nights), Hakuba (2), Kanazawa (2) and Kyoto (2): a Hakone onsen day from Tokyo, two ski days in Hakuba (about 80 minutes to Nagano plus a 70-minute Alpico bus), Shirakawa-go from Kanazawa and two Kyoto days. Hakuba and Kanazawa share the Hokuriku Shinkansen, so the ski stop adds no extra rail leg; in December and January the Hakone Ropeway runs 9:00–16:15.`,
+  },
+  {
+    q: "Where can you see snow near Tokyo?",
+    a: `GALA Yuzawa in Niigata is the closest by train — 71 minutes from Tokyo Station on the Joetsu Shinkansen, with slopes open 19 December 2026 to 5 May 2027 and a 1-day gondola and lift ticket at ¥7,000 online. On Mt. Fuji, Fujiyama Snow Resort Yeti's liner bus from Shinjuku takes 2 hours 30 minutes, and Fujiten plans to open in mid-December 2026.`,
+  },
+  {
+    q: "Is it worth going to Japan in January or February?",
+    a: `Yes. They are the snowiest months — Sapporo's normal snowfall is 137 cm in January and 116 cm in February — and each has a fixed event: the Shirakawa-go light-up on 11, 17, 24 and 31 January 2027, and the Sapporo Snow Festival on 4–11 February 2027. Choose January for central Japan and early February for Hokkaido.`,
   },
   {
     q: "What closes in Japan over New Year?",
     a: `Bank branches close 31 December – 3 January and national government offices 29 December – 3 January; the Tokyo National Museum closes 26–31 December 2026 and reopens on 1 January 2027 (12:00–20:00). Shrines, temples such as Kinkaku-ji (open every day, 9:00–17:00), the shinkansen and the ski resorts stay open. In Kyoto, the Sagano Romantic Train's last run is 29 December 2026 and the new train starts on 1 March 2027.`,
   },
-  {
-    q: "Is a JR Pass worth it for a winter trip?",
-    a: `Usually not. Tokyo → Kanazawa → Kyoto → Kansai Airport is about ¥22,800 on single tickets (¥14,400 + ¥6,500 + ¥1,900), against ¥35,000 for the 7-day Hokuriku Arch Pass and ¥50,000 for a 7-day JR Pass bought online. A pass pays only when you add long legs — Hokuriku Shinkansen side trips for the Arch Pass, or the Yamagata and Joetsu lines (Ginzan, GALA) for the ¥35,000 5-day JR EAST PASS. Private buses to Shirakawa-go, Hakuba and Ginzan are never covered.`,
-  },
-  {
-    q: "Do I need to book winter tours in advance?",
-    a: `For the Shirakawa-go light-up, yes: entry is by advance ticket only and the Shirakawa-go Tourist Association sells nothing on the day. The Kanazawa–Shirakawa-go bus is reserved-seating and must be booked before boarding, every seat on a Kagayaki shinkansen is reserved, and ski rental runs out of sizes first. Kyoto's temples, Kenroku-en and the free Tokyo illuminations are walk-in.`,
-  },
 ];
 
-// R15 (27 Nov 2026): the title leads with the 7- and 10-day lengths searchers ask for; the
-// 12-day day-by-day plan stays below as the long version.
-const TITLE = "Japan Winter Itinerary 2026-27: 7/10 Days (Snow, Onsen, Ski)";
-const H1 = "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)";
+// R08 (7 Dec 2026): title = H1 = og:title = headline, with the 7- and 10-day lengths the top results
+// carry and "snow & onsen"; the 12-day day-by-day plan stays below as the long version.
+const TITLE = "Japan Winter Itinerary 2026-27: 7 & 10 Days, Snow & Onsen";
+const H1 = TITLE;
 const DESCRIPTION =
-  "Japan winter itinerary for 7 or 10 days: Tokyo, Hakuba skiing, onsen, Kanazawa and Kyoto, plus what closes over New Year and whether a JR Pass pays.";
+  "Japan winter itinerary for 7 or 10 days: Tokyo, Kanazawa, Shirakawa-go and Kyoto, or Sapporo in Snow Festival week (4–11 Feb 2027), with day-by-day tables.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/japan-winter-itinerary") },
@@ -1135,22 +1136,25 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
           </p>
         </div>
 
-        {/* R15: answer first — the 7- and 10-day routes and the three winter closures, in numbers. */}
+        {/* R08: answer first — the 7- and 10-day routes, the two fixed 2027 dates, the closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The best <strong>Japan winter itinerary</strong> is <strong>7 days</strong> of Tokyo (3 nights),
-            Kanazawa (2) and Kyoto (1), or <strong>10 days</strong> that add 2 nights of skiing in Hakuba on
-            the way to Kanazawa. Three winter dates shape both: the{" "}
-            <strong>Shirakawa-go light-up runs only on 11, 17, 24 and 31 January 2027</strong>, the{" "}
-            <strong>Sagano Romantic Train in Kyoto makes its last run on 29 December 2026 and does not return
-            until 1 March 2027</strong>, and <strong>GALA Yuzawa&apos;s slopes open on 19 December 2026</strong>{" "}
-            (sightseeing only from 12 December). Over New Year, banks close 31 December – 3 January, while
-            shrines, the shinkansen and the ski resorts stay open. Last checked: {checkedLabel("2026-11-27")}, on
-            the operators&apos; own pages cited under each table.
+            The best <strong>Japan winter itinerary</strong> for <strong>7 days</strong> is Tokyo (3 nights) →
+            Kanazawa (2, with a Shirakawa-go day) → Kyoto (1), and for <strong>10 days</strong> it adds 2 nights
+            of skiing in Hakuba and a Hakone onsen day; in Snow Festival week, the 7-day version swaps the second
+            half for Sapporo and Otaru. Two dates fix the plan: the{" "}
+            <strong>Shirakawa-go light-up runs only on 11, 17, 24 and 31 January 2027</strong> (advance tickets
+            only, none sold on the day), and the <strong>77th Sapporo Snow Festival runs 4–11 February 2027</strong>.
+            In Kyoto the Sagano Romantic Train does not run from 30 December 2026 to 28 February 2027, GALA
+            Yuzawa&apos;s slopes open on 19 December 2026, and over New Year banks close 31 December – 3 January
+            while shrines, the shinkansen and the ski resorts stay open. Last checked: {checkedLabel("2026-12-07")},
+            on the operators&apos; own pages cited under each table.
           </p>
         </section>
 
         <WinterRoutesSection locale="en" />
+
+        <WinterDayPlansSection locale="en" />
 
         {/* Winter booking block (task A21): the bookable tours, ahead of the long read. */}
         <WinterBookingTop
@@ -1283,6 +1287,8 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
 
         {/* R15: what closes over New Year, and which pass pays. */}
         <WinterClosuresSection locale="en" />
+
+        <WinterSnowMonthSection locale="en" />
 
         {/* How the days split */}
         <section className={styles.comparisonSection}>

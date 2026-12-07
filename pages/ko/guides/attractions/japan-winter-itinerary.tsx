@@ -71,6 +71,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import { WinterClosuresSection, WinterRoutesSection } from "../../../../components/WinterRouteTables";
+import { WinterDayPlansSection, WinterSnowMonthSection } from "../../../../components/WinterDayPlans";
 
 // Mirrors the English guide (pages/guides/attractions/japan-winter-itinerary.tsx) as of 6 November 2026,
 // section for section. Every figure comes from that page; none was added for this edition.
@@ -805,35 +806,35 @@ const hokkaidoRows = [
   { leg: "12일차", plan: "신치토세에서 출국하거나 도쿄로 복귀. 이 버전의 위험은 2월 폭설로 공항이 폐쇄되는 것이니 마지막 편은 예약하지 마세요" },
 ];
 
-// R15 (27 Nov 2026): five questions, mirrored from the English page.
+// R08 (7 Dec 2026): five questions, mirrored from the English page (the four question H2s and New Year).
 const faqItems = [
   {
-    q: "겨울 일본 여행 일정은 어떻게 짜는 게 가장 좋나요?",
-    a: `7일은 도쿄 3박, 가나자와 2박, 교토 1박에 갈라 유자와 눈 체험과 가나자와 출발 시라카와고를 넣습니다. 10일은 호쿠리쿠 신칸센이 서는 나가노를 거쳐 하쿠바 스키 2박을 더합니다. 갈라 활주는 2026년 12월 19일~2027년 5월 5일, 시라카와고 라이트업은 2027년 1월 11·17·24·31일뿐입니다(2026년 11월 27일 확인).`,
+    q: "일본 겨울 7일 일정은 어떻게 짜는 게 가장 좋나요?",
+    a: `도쿄 3박, 가나자와 2박, 교토 1박입니다. 도쿄에서 갈라 유자와 눈 체험(신칸센 71분, 2026년 12월 19일부터 활주), 가나자와에서 겐로쿠엔과 시라카와고 버스 당일치기(1시간 15분, ¥2,900), 마지막은 교토와 간사이공항 출국이며 철도는 개별 승차권으로 약 ¥22,800입니다. 2027년 2월 4~11일이라면 후반을 삿포로 눈축제와 오타루로 바꾸세요(2026년 12월 7일 확인).`,
   },
   {
-    q: "스키, 온천, 가나자와를 한 번의 겨울 여행에 넣을 수 있나요?",
-    a: `네, 10일이면 됩니다. 나가노(하쿠바·노자와 온천)와 가나자와는 같은 호쿠리쿠 신칸센 노선입니다. 도쿄–나가노 약 80분, 하쿠바까지 알피코 버스 70분입니다. 긴잔 온천은 야마가타 신칸센(도쿄–오이시다 약 3시간 20분 + 버스 35~40분)이라 1박과 도쿄 경유가 더 필요해 약 12일이 됩니다.`,
+    q: "겨울 일본 10일은 어떻게 보내야 하나요?",
+    a: `도쿄 3박, 하쿠바 2박, 가나자와 2박, 교토 2박입니다. 도쿄에서 하코네 온천 당일치기, 하쿠바 스키 2일(나가노까지 약 80분 + 알피코 버스 70분), 가나자와에서 시라카와고, 교토 2일입니다. 하쿠바와 가나자와는 같은 호쿠리쿠 신칸센 위라 철도 구간이 늘지 않고, 12~1월 하코네 로프웨이는 9:00~16:15입니다.`,
+  },
+  {
+    q: "도쿄 근처에서 눈을 볼 수 있는 곳은 어디인가요?",
+    a: `기차로 가장 가까운 곳은 니가타의 갈라 유자와로, 도쿄역에서 조에쓰 신칸센 71분, 활주 기간은 2026년 12월 19일~2027년 5월 5일, 곤돌라·리프트 1일권은 웹 ¥7,000입니다. 후지산 쪽은 Yeti의 신주쿠발 전용 버스가 2시간 30분이고, 후지텐은 2026년 12월 중순 개장 예정입니다.`,
+  },
+  {
+    q: "1월이나 2월에 일본에 가는 것은 좋은가요?",
+    a: `네. 눈이 가장 많은 달이고(삿포로 평년 강설량 1월 137cm, 2월 116cm), 시라카와고 라이트업은 2027년 1월 11·17·24·31일, 삿포로 눈축제는 2027년 2월 4~11일입니다. 혼슈 중부는 1월, 홋카이도는 2월 초를 고르세요.`,
   },
   {
     q: "일본은 연말연시에 무엇이 문을 닫나요?",
     a: `은행 창구는 12월 31일~1월 3일, 관공서는 12월 29일~1월 3일 쉬고, 도쿄 국립박물관은 2026년 12월 26~31일 휴관 후 2027년 1월 1일(12:00~20:00) 엽니다. 신사·절(긴카쿠지는 매일 9:00~17:00), 신칸센, 스키장은 엽니다. 교토 사가노 도롯코 열차는 2026년 12월 29일이 마지막 운행이고 신형은 2027년 3월 1일부터입니다.`,
   },
-  {
-    q: "겨울 여행에 JR 패스가 이득인가요?",
-    a: `대개 아닙니다. 도쿄→가나자와→교토→간사이공항은 개별 승차권으로 약 ¥22,800(¥14,400 + ¥6,500 + ¥1,900)으로, 호쿠리쿠 아치 패스 7일 ¥35,000, 온라인 JR 패스 7일 ¥50,000보다 저렴합니다. 호쿠리쿠 신칸센 왕복을 더하면 아치 패스, 야마가타·조에쓰 노선(긴잔, 갈라)을 더하면 5일 ¥35,000 JR 동일본 패스가 이득일 수 있습니다. 민영 버스는 어느 패스도 안 됩니다.`,
-  },
-  {
-    q: "겨울 투어는 미리 예약해야 하나요?",
-    a: `시라카와고 라이트업은 반드시 미리 예약해야 합니다. 사전 티켓만 있고 당일 판매가 없습니다. 가나자와–시라카와고 버스는 예약제, 가가야키 신칸센은 전 좌석 지정석이고 스키 렌탈은 사이즈부터 동납니다. 교토의 절, 겐로쿠엔, 도쿄의 무료 일루미네이션은 예약 없이 갈 수 있습니다.`,
-  },
 ];
 
 // The H1 opens with the title's exact words and adds the trip length.
-const TITLE = "일본 겨울 여행 일정 2026~27: 7일·10일 코스";
-const H1 = "일본 겨울 여행 일정 2026~27: 7일·10일 코스 (눈·온천·스키)";
+const TITLE = "일본 겨울 여행 일정 2026~27: 7일·10일 눈·온천 코스";
+const H1 = TITLE;
 const DESC =
-  "일본 겨울 여행 일정: 7일은 도쿄·가나자와·교토, 10일은 하쿠바 스키 추가. 연말연시 휴무와 JR 패스 손익까지 정리.";
+  "일본 겨울 여행 일정: 7일은 도쿄·가나자와·시라카와고·교토, 10일은 하쿠바 스키·하코네 온천 추가. 삿포로 눈축제 2/4~11 일정표.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -880,14 +881,16 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
       <div className={styles.content}>
                 <Disclosure />
 
-        {/* R15 (27 Nov 2026): answer first — the 7- and 10-day routes and the winter closures. */}
+        {/* R08 (7 Dec 2026): answer first — the 7- and 10-day routes, the two fixed 2027 dates, the closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>일본 겨울 여행 일정</strong>은 <strong>7일</strong>이면 도쿄 3박·가나자와 2박·교토 1박, <strong>10일</strong>이면 가나자와로 가는 길에 하쿠바 스키 2박을 더하는 구성이 가장 무난합니다. 날짜 세 가지가 일정을 좌우합니다. <strong>시라카와고 라이트업은 2027년 1월 11·17·24·31일에만</strong> 열리고, <strong>교토 사가노 도롯코 열차는 2026년 12월 29일 마지막 운행 후 2027년 3월 1일까지 쉬며</strong>, <strong>갈라 유자와 활주는 2026년 12월 19일 시작</strong>합니다(12월 12일부터는 관광 영업만). 연말연시에는 은행이 12월 31일~1월 3일 쉬지만 신사·신칸센·스키장은 엽니다. Last checked: 2026년 11월 27일, 각 표 아래 공식 페이지 기준.
+<strong>일본 겨울 여행 일정</strong>은 <strong>7일</strong>이면 도쿄 3박 → 가나자와 2박(시라카와고 당일치기 포함) → 교토 1박, <strong>10일</strong>이면 여기에 하쿠바 스키 2박과 하코네 온천 당일치기를 더하는 구성이 가장 좋고, 눈축제 주간에는 7일 일정의 후반을 삿포로·오타루로 바꿉니다. 날짜 두 가지가 일정을 정합니다. <strong>시라카와고 라이트업은 2027년 1월 11·17·24·31일에만</strong> 열리고(사전 티켓만, 당일 판매 없음), <strong>제77회 삿포로 눈축제는 2027년 2월 4~11일</strong>입니다. 교토 사가노 도롯코 열차는 2026년 12월 30일~2027년 2월 28일 운행하지 않고, 갈라 유자와 활주는 2026년 12월 19일 시작하며, 연말연시에는 은행이 12월 31일~1월 3일 쉬지만 신사·신칸센·스키장은 엽니다. Last checked: 2026년 12월 7일, 각 표 아래 공식 페이지 기준.
 </p>
         </section>
 
         <WinterRoutesSection locale="ko" />
+
+        <WinterDayPlansSection locale="ko" />
 
         {/* Answer first: the first body paragraph, ahead of the booking box. */}
         <section className={styles.bodySection}>
@@ -1013,6 +1016,8 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
         <EsimCtaTop />
 
         <WinterClosuresSection locale="ko" />
+
+        <WinterSnowMonthSection locale="ko" />
 
                 <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>

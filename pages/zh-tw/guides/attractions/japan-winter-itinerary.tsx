@@ -71,6 +71,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import { WinterClosuresSection, WinterRoutesSection } from "../../../../components/WinterRouteTables";
+import { WinterDayPlansSection, WinterSnowMonthSection } from "../../../../components/WinterDayPlans";
 
 // Mirrors the English guide (pages/guides/attractions/japan-winter-itinerary.tsx) as of 6 November 2026,
 // section for section. Every figure comes from that page; none was added for this edition.
@@ -805,27 +806,27 @@ const hokkaidoRows = [
   { leg: "第 12 天", plan: "從新千歲離開，或回到東京。這個版本唯一的風險是 2 月下雪關閉機場，所以不要訂當天最後一班" },
 ];
 
-// R15 (27 Nov 2026): five questions, mirrored from the English page.
+// R08 (7 Dec 2026): five questions, mirrored from the English page (the four question H2s and New Year).
 const faqItems = [
   {
-    q: "日本冬季自由行（12 月、1 月）怎麼排最好？",
-    a: `7 天：東京 3 晚、金澤 2 晚、京都 1 晚，加上 GALA 湯澤玩雪日與金澤出發的白川鄉；12 月去以滑雪開季和燈飾為主，2027 年 1 月去可排白川鄉點燈。10 天：經北陸新幹線停靠的長野，加 2 晚白馬滑雪。GALA 滑雪期為 2026 年 12 月 19 日至 2027 年 5 月 5 日，白川鄉點燈只有 2027 年 1 月 11、17、24、31 日（2026 年 11 月 27 日查核）。`,
+    q: "日本冬季 7 天行程怎麼排最好？",
+    a: `東京 3 晚、金澤 2 晚、京都 1 晚：從東京去 GALA 湯澤玩雪（新幹線 71 分鐘，2026 年 12 月 19 日起開滑），在金澤逛兼六園並搭巴士一日遊白川鄉（1 小時 15 分，¥2,900），最後京都、關西機場出境，鐵路單程票約 ¥22,800。2027 年 2 月 4–11 日去的話，後半段改成札幌雪祭和小樽（2026 年 12 月 7 日查核）。`,
   },
   {
-    q: "滑雪、溫泉和金澤可以排進同一趟冬季旅行嗎？",
-    a: `可以，10 天就夠。長野（白馬、野澤溫泉）和金澤在同一條北陸新幹線上：東京到長野約 80 分鐘，再搭 Alpico 巴士 70 分鐘到白馬。銀山溫泉在山形新幹線（東京–大石田約 3 小時 20 分＋巴士 35–40 分），要多住一晚並經東京往返，整趟約 12 天。`,
+    q: "冬天去日本 10 天怎麼玩？",
+    a: `東京 3 晚、白馬 2 晚、金澤 2 晚、京都 2 晚：從東京去箱根泡溫泉一日遊，白馬滑雪 2 天（到長野約 80 分鐘＋Alpico 巴士 70 分鐘），金澤出發白川鄉，京都 2 天。白馬和金澤在同一條北陸新幹線上，不必多一段鐵路；12–1 月箱根空中纜車營運 9:00–16:15。`,
+  },
+  {
+    q: "東京附近哪裡可以看到雪？",
+    a: `搭火車最近的是新潟的 GALA 湯澤：東京站搭上越新幹線 71 分鐘，滑雪期 2026 年 12 月 19 日至 2027 年 5 月 5 日，纜車＋吊椅 1 日券網路 ¥7,000。富士山這邊，Yeti 從新宿出發的專車 2 小時 30 分，Fujiten 預計 2026 年 12 月中旬開放。`,
+  },
+  {
+    q: "1 月或 2 月去日本值得嗎？",
+    a: `值得。這兩個月雪最多（札幌平年降雪 1 月 137 公分、2 月 116 公分），白川鄉點燈在 2027 年 1 月 11、17、24、31 日，札幌雪祭在 2027 年 2 月 4–11 日。本州中部選 1 月，北海道選 2 月上旬。`,
   },
   {
     q: "日本過年期間哪些地方會休息？",
     a: `銀行櫃台 12 月 31 日至 1 月 3 日、政府機關 12 月 29 日至 1 月 3 日休息；東京國立博物館 2026 年 12 月 26–31 日休館，2027 年 1 月 1 日（12:00–20:00）開館。神社寺院（金閣寺每天 9:00–17:00）、新幹線和滑雪場照常。京都嵯峨野觀光小火車 2026 年 12 月 29 日最後營運，新車 2027 年 3 月 1 日起。`,
-  },
-  {
-    q: "冬季旅行買 JR Pass 划算嗎？",
-    a: `通常不划算。東京→金澤→京都→關西機場用單程票約 ¥22,800（¥14,400＋¥6,500＋¥1,900），低於北陸拱型周遊券 7 天 ¥35,000 和線上 JR Pass 7 天 ¥50,000。加上北陸新幹線來回時拱型周遊券可能划算，加上山形、上越路線（銀山、GALA）時 5 天 ¥35,000 的 JR 東日本鐵路周遊券可能划算。民營巴士都不包含。`,
-  },
-  {
-    q: "冬季行程需要提前預訂嗎？",
-    a: `白川鄉點燈一定要：只售預約門票，當天不售票。金澤–白川鄉巴士為預約制，Kagayaki 新幹線全車對號，滑雪裝備租借會先缺尺寸。京都寺院、兼六園和東京免費燈飾都可直接前往。`,
   },
 ];
 
@@ -910,10 +911,10 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
       <div className={styles.content}>
                 <Disclosure />
 
-        {/* R15 (27 Nov 2026): answer first — the 7- and 10-day routes and the winter closures. */}
+        {/* R08 (7 Dec 2026): answer first — the 7- and 10-day routes, the two fixed 2027 dates, the closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>日本冬季自由行</strong>（2026 年 12 月到 2027 年 1 月）最推薦 <strong>7 天</strong>：東京 3 晚、金澤 2 晚、京都 1 晚；<strong>10 天</strong>則在前往金澤途中加 2 晚白馬滑雪。12 月去可從 12 月 19 日起排 GALA 湯澤滑雪日，2027 年 1 月去則能看白川鄉點燈（1 月 11、17、24、31 日）。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>開滑、長野白馬八方尾根 <strong>12 月 1 日</strong>、東北岩手安比高原 <strong>12 月 5 日</strong>，三處都營業到 <strong>2027 年 5 月 5 日</strong>（各雪場官網，2026年11月29日查核）。三個日期決定行程：<strong>白川鄉點燈只在 2027 年 1 月 11、17、24、31 日</strong>，<strong>京都嵯峨野觀光小火車 2026 年 12 月 29 日最後營運，2027 年 3 月 1 日才恢復</strong>，<strong>GALA 湯澤 2026 年 12 月 19 日開滑</strong>（12 月 12 日起僅觀光營業）。過年期間銀行 12 月 31 日至 1 月 3 日休息，但神社、新幹線和滑雪場照常。Last checked：2026年11月27日，以各表下方的官方頁面為準。
+<strong>日本冬季自由行</strong>最推薦 <strong>7 天</strong>：東京 3 晚 → 金澤 2 晚（含白川鄉一日遊）→ 京都 1 晚；<strong>10 天</strong>再加 2 晚白馬滑雪和箱根溫泉一日遊，若遇上札幌雪祭則把 7 天行程的後半段換成札幌和小樽。兩個日期決定行程：<strong>白川鄉點燈只在 2027 年 1 月 11、17、24、31 日</strong>（只售預約票，當天不售票），<strong>第 77 屆札幌雪祭為 2027 年 2 月 4–11 日</strong>。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>開滑、長野白馬八方尾根 <strong>12 月 1 日</strong>、東北岩手安比高原 <strong>12 月 5 日</strong>，三處都營業到 <strong>2027 年 5 月 5 日</strong>（各雪場官網，2026年11月29日查核）。京都嵯峨野觀光小火車 2026 年 12 月 30 日至 2027 年 2 月 28 日不行駛，GALA 湯澤 2026 年 12 月 19 日開滑，過年期間銀行 12 月 31 日至 1 月 3 日休息，但神社、新幹線和滑雪場照常。Last checked：2026年12月7日，以各表下方的官方頁面為準。
 </p>
         </section>
 
@@ -994,6 +995,8 @@ Last checked: {SNOW_CHECKED} —{" "}
         </section>
 
         <WinterRoutesSection locale="zh-tw" />
+
+        <WinterDayPlansSection locale="zh-tw" />
 
                 <WinterBookingTop
           heading={"日本冬季行程要先訂什麼？"}
@@ -1141,6 +1144,8 @@ Last checked: {SNOW_CHECKED} —{" "}
         <EsimCtaTop />
 
         <WinterClosuresSection locale="zh-tw" />
+
+        <WinterSnowMonthSection locale="zh-tw" />
 
                 <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>

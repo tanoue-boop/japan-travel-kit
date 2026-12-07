@@ -611,7 +611,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/japan-winter-itinerary",
     badge: "Itinerary",
-    title: "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)",
+    title: "Japan Winter Itinerary 2026-27: 7 & 10 Days, Snow & Onsen",
     desc: "7 days of Tokyo, Kanazawa and Kyoto, or 10 with skiing in Hakuba on the way — plus what closes over New Year, the four Shirakawa-go light-up evenings, the Sagano train's winter break and whether a JR Pass pays. A 12-day day-by-day plan follows.",
     group: "cities",
     // Nationwide: the twelve days run Tokyo → Kanazawa → Shirakawa-go → Takayama → Kyoto → Osaka,

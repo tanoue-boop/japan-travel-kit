@@ -589,7 +589,9 @@ export default function SapporoSnowFestivalItineraryPage({ updated }: { updated:
             <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">Hokkaido winter itinerary</Link>. For a
             winter trip outside festival week, the{" "}
             <Link href="/guides/attractions/sapporo-3-day-itinerary">Sapporo 3-day itinerary</Link> swaps the festival
-            sites for Nijo Market and Asahiyama Zoo.
+            sites for Nijo Market and Asahiyama Zoo. To fit the festival into a whole-country trip — Tokyo first,
+            then Sapporo and Otaru in 7 days, or Kanazawa and Kyoto instead — use our{" "}
+            <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>.
           </p>
         </section>
 

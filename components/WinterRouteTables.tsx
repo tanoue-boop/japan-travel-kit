@@ -34,6 +34,10 @@ import type { Locale } from "../lib/i18n";
  * 12:00–20:00, Kinkaku-ji open every day 9:00–17:00, 449 Tokaido Shinkansen trains a day 25 Dec – 5 Jan.
  * Journey times carried from ginzan-onsen-tour (JNTO: Tokyo–Oishida about 3 h 20 min, bus 35–40 min)
  * and japan-ski-trip-itinerary (Tokyo–Nagano about 80 min, Alpico bus to Hakuba 70 min).
+ *
+ * Re-read 7 Dec 2026 (task jtk-20261207-R08): Sagano, Shirakawa-go, snowfes.com (4–11 Feb 2027) and
+ * GALA (web 1-day gondola & lift now ¥7,000, counter ¥8,000). Added winter short-hours rows: Hakone
+ * Ropeway (from japan-10-day-itinerary, 7 Dec) and Kenroku-en (from hokuriku-winter-itinerary, 13 Nov).
  */
 
 const URLS = {
@@ -76,7 +80,10 @@ const ext = (href: string, label: string) => (
 
 const SOURCES_TODAY = (
   <>
-    {ext(URLS.sagano, "sagano-kanko.co.jp")}, {ext(URLS.gala, "gala.co.jp")}, {ext(URLS.shirakawa, "shirakawa-go.gr.jp")}
+    {ext(URLS.sagano, "sagano-kanko.co.jp")}, {ext(URLS.gala, "gala.co.jp")}, {ext(URLS.shirakawa, "shirakawa-go.gr.jp")},{" "}
+    {ext("https://www.snowfes.com/news/948.html", "snowfes.com")},{" "}
+    {ext("https://www.hakonenavi.jp/international/en/transportation/hakone-ropeway", "hakonenavi.jp")},{" "}
+    {ext("https://www.shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/info.html", "shiro-niwa.pref.ishikawa.lg.jp")}
   </>
 );
 const SOURCES_NY = (
@@ -145,7 +152,7 @@ const COPY: Record<Locale, Copy> = {
         <Link href="/guides/attractions/zao-snow-monsters-tour">Zao snow monsters tour guide</Link>.
       </>
     ),
-    closedH2: "What Closes in Japan Over New Year?",
+    closedH2: "What Closes or Runs Shorter Hours in Japan in Winter?",
     closedAnswer: (
       <>
         Banks close 31 December – 3 January and government offices 29 December – 3 January; most museums shut for
@@ -156,16 +163,20 @@ const COPY: Record<Locale, Copy> = {
     ),
     closedHead: ["What", "Dates", "What it means for the trip", "Source"],
     closed: [
+      ["In short", "30 Dec – 3 Jan is the only week with wide closures", "Shrines, temples, the shinkansen and ski resorts stay open; banks and many museums shut; the Sagano train is off until 28 Feb", "Rows below"],
       ["Bank branches / government offices", "Closed 31 Dec – 3 Jan / 29 Dec – 3 Jan", "Use ATMs at 7-Eleven or Japan Post; carry cash for buses", "e-Gov (law)"],
       ["Sagano Romantic Train (Kyoto)", "Last run of the current train 29 Dec 2026; new train from 1 Mar 2027", "No trains 30 Dec 2026 – 28 Feb 2027 — Arashiyama without it", "Sagano Scenic Railway"],
       ["Shirakawa-go light-up", "11, 17, 24, 31 Jan 2027, 17:30–19:30", "Not in December; advance tickets only, none sold on the day", "Shirakawa-go Tourist Association"],
-      ["GALA Yuzawa", "Sightseeing only 12–18 Dec 2026; slopes 19 Dec 2026 – 5 May 2027", "Open over New Year; gondola & lift ¥8,000 adult (¥7,500 online)", "GALA Yuzawa"],
+      ["GALA Yuzawa", "Sightseeing only 12–18 Dec 2026; slopes 19 Dec 2026 – 5 May 2027", "Open over New Year; gondola & lift ¥8,000 adult (¥7,000 online)", "GALA Yuzawa"],
+      ["Hakone Ropeway", "9:00–16:15 in December and January; Sounzan–Owakudani shut for inspection to 24 Dec 2026", "Start Hakone by 10:00; reach Owakudani from Togendai until the 24th", "Hakone Navi (read 7 Dec)"],
+      ["Kenroku-en (Kanazawa)", "8:00–17:00 (last entry 16:30) to the end of February", "Free early entry from 6:00 through two gates, November–February", "Ishikawa Prefecture (read 13 Nov)"],
+      ["Sapporo Snow Festival", "4–11 Feb 2027 (Odori, Susukino, Tsudome)", "Free; Sapporo beds and flights sell out first", "Sapporo Snow Festival Executive Committee"],
       ["Tokyo National Museum", "Closed 26–31 Dec 2026; open 1 Jan 2027 12:00–20:00", "Plan museums for 1 Jan or later", "Tokyo National Museum"],
       ["Tokaido Shinkansen / Kinkaku-ji", "449 trains a day 25 Dec – 5 Jan / open every day 9:00–17:00", "Runs and opens through the holiday — book seats a month ahead", "JR Central; Shokoku-ji"],
     ],
     closedNote: (
       <>
-        Last checked: 27 November 2026 for the Sagano, Shirakawa-go and GALA rows ({SOURCES_TODAY}). The bank,
+        Last checked: 7 December 2026 for the Sagano, Shirakawa-go, GALA and Snow Festival rows ({SOURCES_TODAY}). The bank,
         museum, shinkansen and Kinkaku-ji rows are the values our{" "}
         <Link href="/guides/attractions/japan-new-year-itinerary">Japan New Year itinerary</Link> read on 20
         November 2026 ({SOURCES_NY}).
@@ -230,7 +241,7 @@ const COPY: Record<Locale, Copy> = {
         네, 10일이면 됩니다. 나가노(하쿠바·노자와 온천)와 가나자와가 도쿄에서 같은 호쿠리쿠 신칸센 노선 위에 있기 때문입니다. 긴잔 온천은 예외로 다른 노선인 야마가타 신칸센이라 1박과 도쿄 경유 왕복이 필요하고, 그래서 위 표의 12/20~1/1 일정이 12일입니다.
       </>
     ),
-    closedH2: "일본은 연말연시에 무엇이 문을 닫나요?",
+    closedH2: "겨울 일본에서 문을 닫거나 영업시간이 짧아지는 곳은?",
     closedAnswer: (
       <>
         은행은 12월 31일~1월 3일, 관공서는 12월 29일~1월 3일에 쉬고 박물관도 대부분 며칠 휴관합니다. 신사·절, 신칸센, 스키장은 엽니다. 12/20~1/1 여행에서 놓치기 쉬운 것은 두 가지입니다. 사가노 도롯코 열차는 12월 29일 이후 운행하지 않고, 시라카와고 라이트업은 1월에만 열립니다.
@@ -238,16 +249,20 @@ const COPY: Record<Locale, Copy> = {
     ),
     closedHead: ["항목", "날짜", "여행에 미치는 영향", "출처"],
     closed: [
+      ["요약", "넓게 쉬는 건 12/30~1/3 한 주뿐", "신사·사찰·신칸센·스키장은 영업, 은행과 박물관 다수 휴무, 사가노 열차는 2/28까지 운휴", "아래 행"],
       ["은행 창구 / 관공서", "12/31~1/3 휴무 / 12/29~1/3 휴무", "세븐일레븐·우체국 ATM 이용, 버스용 현금 준비", "e-Gov(법령)"],
       ["사가노 도롯코 열차(교토)", "현행 차량 마지막 운행 2026/12/29, 신형 2027/3/1부터", "2026/12/30~2027/2/28 운행 없음 — 아라시야마는 열차 없이", "사가노 관광철도"],
       ["시라카와고 라이트업", "2027/1/11·17·24·31, 17:30~19:30", "12월에는 없음. 사전 예약 티켓만, 당일 판매 없음", "시라카와고 관광협회"],
-      ["갈라 유자와", "관광 영업 2026/12/12~18, 활주 2026/12/19~2027/5/5", "연말연시 영업. 곤돌라·리프트권 성인 ¥8,000(웹 ¥7,500)", "갈라 유자와"],
+      ["갈라 유자와", "관광 영업 2026/12/12~18, 활주 2026/12/19~2027/5/5", "연말연시 영업. 곤돌라·리프트권 성인 ¥8,000(웹 ¥7,000)", "갈라 유자와"],
+      ["하코네 로프웨이", "12~1월 9:00~16:15, 소운잔~오와쿠다니 2026/12/24까지 점검 운휴", "하코네는 10시 전 출발, 24일까지는 도겐다이에서 오와쿠다니로", "Hakone Navi(12/7 확인)"],
+      ["겐로쿠엔(가나자와)", "2월 말까지 8:00~17:00(입장 16:30까지)", "11~2월 6:00부터 문 2곳으로 무료 조기 입장", "이시카와현(11/13 확인)"],
+      ["삿포로 눈축제", "2027/2/4~11(오도리·스스키노·쓰도무)", "무료, 삿포로 숙소·항공권이 먼저 매진", "삿포로 눈축제 실행위원회"],
       ["도쿄 국립박물관", "2026/12/26~31 휴관, 2027/1/1 12:00~20:00 개관", "박물관은 1/1 이후로", "도쿄 국립박물관"],
       ["도카이도 신칸센 / 긴카쿠지", "12/25~1/5 하루 449편 / 매일 9:00~17:00", "연휴에도 운행·개관 — 좌석은 1개월 전에 예약", "JR 도카이, 쇼코쿠지"],
     ],
     closedNote: (
       <>
-        Last checked: 2026년 11월 27일(사가노·시라카와고·갈라 행, {SOURCES_TODAY}). 은행·박물관·신칸센·긴카쿠지 행은 영어판 New Year 일정 가이드가 2026년 11월 20일에 확인한 값입니다({SOURCES_NY}).
+        Last checked: 2026년 12월 7일(사가노·시라카와고·갈라·눈축제 행, {SOURCES_TODAY}). 은행·박물관·신칸센·긴카쿠지 행은 영어판 New Year 일정 가이드가 2026년 11월 20일에 확인한 값입니다({SOURCES_NY}).
       </>
     ),
     passH2: "겨울 여행에 JR 패스가 이득인가요?",
@@ -299,7 +314,7 @@ const COPY: Record<Locale, Copy> = {
         可以，10 天就夠。長野（白馬、野澤溫泉）和金澤都在東京出發的同一條北陸新幹線上。銀山溫泉是例外：它在另一條山形新幹線上，需要多住一晚並經東京往返，所以上表 12/20–1/1 的行程是 12 天。
       </>
     ),
-    closedH2: "日本過年期間哪些地方會休息？",
+    closedH2: "日本冬天哪些地方休息或縮短營業？",
     closedAnswer: (
       <>
         銀行 12 月 31 日至 1 月 3 日、政府機關 12 月 29 日至 1 月 3 日休息，多數博物館也會休館幾天；神社寺院、新幹線和滑雪場照常營業。12/20–1/1 的旅程容易踩雷的有兩個：嵯峨野觀光小火車 12 月 29 日後停駛，白川鄉點燈只在 1 月。
@@ -307,16 +322,20 @@ const COPY: Record<Locale, Copy> = {
     ),
     closedHead: ["項目", "日期", "對行程的影響", "來源"],
     closed: [
+      ["摘要", "大範圍休息只有 12/30–1/3 這一週", "神社寺院、新幹線、滑雪場照常；銀行與許多博物館休息；嵯峨野小火車停駛到 2/28", "見下列"],
       ["銀行櫃台／政府機關", "12/31–1/3 休／12/29–1/3 休", "用 7-Eleven 或郵局 ATM，備好搭巴士的現金", "e-Gov（法令）"],
       ["嵯峨野觀光小火車（京都）", "現行車輛 2026/12/29 最後營運，新車 2027/3/1 起", "2026/12/30–2027/2/28 不行駛，嵐山改走不搭車的路線", "嵯峨野觀光鐵道"],
       ["白川鄉點燈", "2027/1/11、17、24、31，17:30–19:30", "12 月沒有；只售預約門票，當天不售票", "白川鄉觀光協會"],
-      ["GALA 湯澤", "觀光營業 2026/12/12–18；滑雪 2026/12/19–2027/5/5", "過年照常營業；纜車＋吊椅票成人 ¥8,000（網路 ¥7,500）", "GALA 湯澤"],
+      ["GALA 湯澤", "觀光營業 2026/12/12–18；滑雪 2026/12/19–2027/5/5", "過年照常營業；纜車＋吊椅票成人 ¥8,000（網路 ¥7,000）", "GALA 湯澤"],
+      ["箱根空中纜車", "12–1 月 9:00–16:15；早雲山–大涌谷檢修停駛至 2026/12/24", "10 點前開始箱根行程；24 日前從桃源台上大涌谷", "Hakone Navi（12/7 查核）"],
+      ["兼六園（金澤）", "至 2 月底 8:00–17:00（16:30 最後入園）", "11–2 月 6:00 起兩個門免費提早入園", "石川縣（11/13 查核）"],
+      ["札幌雪祭", "2027/2/4–11（大通、薄野、Tsudome）", "免費；札幌住宿和機票最先賣完", "札幌雪祭執行委員會"],
       ["東京國立博物館", "2026/12/26–31 休館；2027/1/1 12:00–20:00 開館", "博物館排在 1/1 以後", "東京國立博物館"],
       ["東海道新幹線／金閣寺", "12/25–1/5 每天 449 班／每天 9:00–17:00", "連假照常行駛、開放，座位一個月前預訂", "JR 東海、相國寺"],
     ],
     closedNote: (
       <>
-        Last checked：2026年11月27日（嵯峨野、白川鄉、GALA 各列，{SOURCES_TODAY}）。銀行、博物館、新幹線、金閣寺各列為英文版過年行程指南 2026年11月20日確認的數值（{SOURCES_NY}）。
+        Last checked：2026年12月7日（嵯峨野、白川鄉、GALA、雪祭各列，{SOURCES_TODAY}）。銀行、博物館、新幹線、金閣寺各列為英文版過年行程指南 2026年11月20日確認的數值（{SOURCES_NY}）。
       </>
     ),
     passH2: "冬季旅行買 JR Pass 划算嗎？",
@@ -368,7 +387,7 @@ const COPY: Record<Locale, Copy> = {
         可以，10 天就够。长野（白马、野泽温泉）和金泽都在东京出发的同一条北陆新干线上。银山温泉是例外：它在另一条山形新干线上，需要多住一晚并经东京往返，所以上表 12/20–1/1 的行程是 12 天。
       </>
     ),
-    closedH2: "日本过年期间哪些地方会休息？",
+    closedH2: "日本冬天哪些地方休息或缩短营业？",
     closedAnswer: (
       <>
         银行 12 月 31 日至 1 月 3 日、政府机关 12 月 29 日至 1 月 3 日休息，多数博物馆也会闭馆几天；神社寺院、新干线和滑雪场照常营业。12/20–1/1 的行程容易踩坑的有两个：嵯峨野观光小火车 12 月 29 日后停运，白川乡点灯只在 1 月。
@@ -376,16 +395,20 @@ const COPY: Record<Locale, Copy> = {
     ),
     closedHead: ["项目", "日期", "对行程的影响", "来源"],
     closed: [
+      ["摘要", "大范围休息只有 12/30–1/3 这一周", "神社寺院、新干线、滑雪场照常；银行和许多博物馆休息；嵯峨野小火车停运到 2/28", "见下列"],
       ["银行柜台／政府机关", "12/31–1/3 休／12/29–1/3 休", "用 7-Eleven 或邮局 ATM，备好坐巴士的现金", "e-Gov（法令）"],
       ["嵯峨野观光小火车（京都）", "现行车辆 2026/12/29 最后运营，新车 2027/3/1 起", "2026/12/30–2027/2/28 不运行，岚山改走不坐车的路线", "嵯峨野观光铁道"],
       ["白川乡点灯", "2027/1/11、17、24、31，17:30–19:30", "12 月没有；只售预约门票，当天不售票", "白川乡观光协会"],
-      ["GALA 汤泽", "观光营业 2026/12/12–18；滑雪 2026/12/19–2027/5/5", "过年照常营业；缆车＋吊椅票成人 ¥8,000（网购 ¥7,500）", "GALA 汤泽"],
+      ["GALA 汤泽", "观光营业 2026/12/12–18；滑雪 2026/12/19–2027/5/5", "过年照常营业；缆车＋吊椅票成人 ¥8,000（网购 ¥7,000）", "GALA 汤泽"],
+      ["箱根空中缆车", "12–1 月 9:00–16:15；早云山–大涌谷检修停运至 2026/12/24", "10 点前开始箱根行程；24 日前从桃源台上大涌谷", "Hakone Navi（12/7 核实）"],
+      ["兼六园（金泽）", "至 2 月底 8:00–17:00（16:30 停止入园）", "11–2 月 6:00 起两个门免费提早入园", "石川县（11/13 核实）"],
+      ["札幌雪祭", "2027/2/4–11（大通、薄野、Tsudome）", "免费；札幌住宿和机票最先售罄", "札幌雪祭执行委员会"],
       ["东京国立博物馆", "2026/12/26–31 闭馆；2027/1/1 12:00–20:00 开馆", "博物馆排在 1/1 以后", "东京国立博物馆"],
       ["东海道新干线／金阁寺", "12/25–1/5 每天 449 班／每天 9:00–17:00", "假期照常运行、开放，座位提前一个月预订", "JR 东海、相国寺"],
     ],
     closedNote: (
       <>
-        Last checked：2026年11月27日（嵯峨野、白川乡、GALA 各行，{SOURCES_TODAY}）。银行、博物馆、新干线、金阁寺各行为英文版过年行程指南 2026年11月20日确认的数值（{SOURCES_NY}）。
+        Last checked：2026年12月7日（嵯峨野、白川乡、GALA、雪祭各行，{SOURCES_TODAY}）。银行、博物馆、新干线、金阁寺各行为英文版过年行程指南 2026年11月20日确认的数值（{SOURCES_NY}）。
       </>
     ),
     passH2: "冬季旅行买 JR Pass 划算吗？",
@@ -437,7 +460,7 @@ const COPY: Record<Locale, Copy> = {
         ได้ 10 วันก็พอ เพราะนากาโนะ (ฮาคุบะ, โนซาวะออนเซ็น) กับคานาซาวะอยู่บนชินคันเซ็นโฮคุริคุสายเดียวกันจากโตเกียว ยกเว้นกินซังออนเซ็นที่อยู่บนชินคันเซ็นยามากาตะซึ่งเป็นคนละสาย ต้องเพิ่ม 1 คืนและย้อนผ่านโตเกียว แผน 20 ธ.ค. – 1 ม.ค. ในตารางจึงเป็น 12 วัน
       </>
     ),
-    closedH2: "ช่วงปีใหม่ที่ญี่ปุ่นอะไรปิดบ้าง?",
+    closedH2: "หน้าหนาวที่ญี่ปุ่นอะไรปิดหรือลดเวลาเปิดบ้าง?",
     closedAnswer: (
       <>
         ธนาคารปิด 31 ธ.ค. – 3 ม.ค. หน่วยงานราชการปิด 29 ธ.ค. – 3 ม.ค. พิพิธภัณฑ์ส่วนใหญ่ปิดบางวัน ส่วนศาลเจ้า วัด ชินคันเซ็น และลานสกีเปิดตามปกติ ทริป 20 ธ.ค. – 1 ม.ค. มักพลาดสองอย่าง: รถไฟสายโรแมนติกซางาโนะหยุดหลัง 29 ธ.ค. และไลต์อัปชิราคาวาโกะมีเฉพาะเดือนมกราคม
@@ -445,16 +468,20 @@ const COPY: Record<Locale, Copy> = {
     ),
     closedHead: ["อะไร", "วันที่", "ผลต่อทริป", "แหล่งที่มา"],
     closed: [
+      ["สรุป", "ปิดกว้างเฉพาะสัปดาห์ 30 ธ.ค. – 3 ม.ค.", "ศาลเจ้า วัด ชินคันเซ็น ลานสกีเปิด ธนาคารและพิพิธภัณฑ์หลายแห่งปิด รถไฟซางาโนะหยุดถึง 28 ก.พ.", "ดูแถวด้านล่าง"],
       ["เคาน์เตอร์ธนาคาร / ราชการ", "ปิด 31 ธ.ค. – 3 ม.ค. / ปิด 29 ธ.ค. – 3 ม.ค.", "ใช้ ATM ที่ 7-Eleven หรือไปรษณีย์ เตรียมเงินสดสำหรับรถบัส", "e-Gov (กฎหมาย)"],
       ["รถไฟโรแมนติกซางาโนะ (เกียวโต)", "ขบวนปัจจุบันวิ่งวันสุดท้าย 29 ธ.ค. 2026 ขบวนใหม่เริ่ม 1 มี.ค. 2027", "ไม่มีรถไฟ 30 ธ.ค. 2026 – 28 ก.พ. 2027 เที่ยวอาราชิยามะโดยไม่นั่งรถไฟ", "Sagano Scenic Railway"],
       ["ไลต์อัปชิราคาวาโกะ", "11, 17, 24, 31 ม.ค. 2027 เวลา 17:30–19:30", "ไม่มีในเดือนธันวาคม ตั๋วจองล่วงหน้าเท่านั้น ไม่ขายหน้างาน", "สมาคมการท่องเที่ยวชิราคาวาโกะ"],
-      ["GALA Yuzawa", "ชมวิวอย่างเดียว 12–18 ธ.ค. 2026; ลานสกี 19 ธ.ค. 2026 – 5 พ.ค. 2027", "เปิดช่วงปีใหม่ ตั๋วกระเช้า+ลิฟต์ผู้ใหญ่ ¥8,000 (ออนไลน์ ¥7,500)", "GALA Yuzawa"],
+      ["GALA Yuzawa", "ชมวิวอย่างเดียว 12–18 ธ.ค. 2026; ลานสกี 19 ธ.ค. 2026 – 5 พ.ค. 2027", "เปิดช่วงปีใหม่ ตั๋วกระเช้า+ลิฟต์ผู้ใหญ่ ¥8,000 (ออนไลน์ ¥7,000)", "GALA Yuzawa"],
+      ["กระเช้าฮาโกเนะ", "ธ.ค.–ม.ค. 9:00–16:15; โซอุนซัง–โอวาคุดานิปิดตรวจสอบถึง 24 ธ.ค. 2026", "เริ่มฮาโกเนะก่อน 10:00 ก่อนวันที่ 24 ขึ้นโอวาคุดานิจากโทเก็นได", "Hakone Navi (ตรวจ 7 ธ.ค.)"],
+      ["เคนโรคุเอ็น (คานาซาวะ)", "8:00–17:00 (เข้าได้ถึง 16:30) ถึงสิ้น ก.พ.", "พ.ย.–ก.พ. เข้าฟรีช่วงเช้าตั้งแต่ 6:00 ผ่าน 2 ประตู", "จังหวัดอิชิกาวะ (ตรวจ 13 พ.ย.)"],
+      ["เทศกาลหิมะซัปโปโร", "4–11 ก.พ. 2027 (โอโดริ สุสุกิโนะ สึโดมุ)", "เข้าฟรี ที่พักและตั๋วเครื่องบินซัปโปโรเต็มก่อน", "คณะกรรมการเทศกาลหิมะซัปโปโร"],
       ["พิพิธภัณฑ์แห่งชาติโตเกียว", "ปิด 26–31 ธ.ค. 2026; เปิด 1 ม.ค. 2027 เวลา 12:00–20:00", "วางพิพิธภัณฑ์ไว้ตั้งแต่ 1 ม.ค.", "Tokyo National Museum"],
       ["ชินคันเซ็นโทไกโด / คินคาคุจิ", "449 ขบวนต่อวัน 25 ธ.ค. – 5 ม.ค. / เปิดทุกวัน 9:00–17:00", "วิ่งและเปิดตลอดวันหยุด จองที่นั่งล่วงหน้า 1 เดือน", "JR Central; Shokoku-ji"],
     ],
     closedNote: (
       <>
-        Last checked: 27 พฤศจิกายน 2026 สำหรับแถวซางาโนะ ชิราคาวาโกะ และ GALA ({SOURCES_TODAY}) แถวธนาคาร พิพิธภัณฑ์ ชินคันเซ็น และคินคาคุจิเป็นค่าที่คู่มือปีใหม่ภาษาอังกฤษตรวจเมื่อ 20 พฤศจิกายน 2026 ({SOURCES_NY})
+        Last checked: 7 ธันวาคม 2026 สำหรับแถวซางาโนะ ชิราคาวาโกะ GALA และเทศกาลหิมะ ({SOURCES_TODAY}) แถวธนาคาร พิพิธภัณฑ์ ชินคันเซ็น และคินคาคุจิเป็นค่าที่คู่มือปีใหม่ภาษาอังกฤษตรวจเมื่อ 20 พฤศจิกายน 2026 ({SOURCES_NY})
       </>
     ),
     passH2: "ทริปหน้าหนาวคุ้มไหมที่จะซื้อ JR Pass?",

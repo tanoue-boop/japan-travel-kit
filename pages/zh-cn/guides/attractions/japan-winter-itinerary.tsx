@@ -71,6 +71,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import { WinterClosuresSection, WinterRoutesSection } from "../../../../components/WinterRouteTables";
+import { WinterDayPlansSection, WinterSnowMonthSection } from "../../../../components/WinterDayPlans";
 
 // Mirrors the English guide (pages/guides/attractions/japan-winter-itinerary.tsx) as of 6 November 2026,
 // section for section. Every figure comes from that page; none was added for this edition.
@@ -805,27 +806,27 @@ const hokkaidoRows = [
   { leg: "第 12 天", plan: "从新千岁离开，或回到东京。这个版本唯一的风险是 2 月降雪导致机场关闭，所以不要订当天最后一班" },
 ];
 
-// R15 (27 Nov 2026): five questions, mirrored from the English page.
+// R08 (7 Dec 2026): five questions, mirrored from the English page (the four question H2s and New Year).
 const faqItems = [
   {
-    q: "日本冬季行程怎么排最好？",
-    a: `7 天：东京 3 晚、金泽 2 晚、京都 1 晚，加上 GALA 汤泽玩雪日和金泽出发的白川乡。10 天：经北陆新干线停靠的长野，加 2 晚白马滑雪。GALA 滑雪期为 2026 年 12 月 19 日至 2027 年 5 月 5 日，白川乡点灯只有 2027 年 1 月 11、17、24、31 日（2026 年 11 月 27 日核实）。`,
+    q: "日本冬季 7 天行程怎么排最好？",
+    a: `东京 3 晚、金泽 2 晚、京都 1 晚：从东京去 GALA 汤泽玩雪（新干线 71 分钟，2026 年 12 月 19 日起开滑），在金泽逛兼六园并坐巴士一日游白川乡（1 小时 15 分，¥2,900），最后京都、关西机场出境，铁路单程票约 ¥22,800。2027 年 2 月 4–11 日去的话，后半段换成札幌雪祭和小樽（2026 年 12 月 7 日核实）。`,
   },
   {
-    q: "滑雪、温泉和金泽可以排进同一趟冬季旅行吗？",
-    a: `可以，10 天就够。长野（白马、野泽温泉）和金泽在同一条北陆新干线上：东京到长野约 80 分钟，再坐 Alpico 巴士 70 分钟到白马。银山温泉在山形新干线（东京–大石田约 3 小时 20 分＋巴士 35–40 分），要多住一晚并经东京往返，整趟约 12 天。`,
+    q: "冬天去日本 10 天怎么玩？",
+    a: `东京 3 晚、白马 2 晚、金泽 2 晚、京都 2 晚：从东京去箱根泡温泉一日游，白马滑雪 2 天（到长野约 80 分钟＋Alpico 巴士 70 分钟），金泽出发白川乡，京都 2 天。白马和金泽在同一条北陆新干线上，不用多一段铁路；12–1 月箱根空中缆车运营 9:00–16:15。`,
+  },
+  {
+    q: "东京附近哪里能看到雪？",
+    a: `坐火车最近的是新潟的 GALA 汤泽：东京站坐上越新干线 71 分钟，滑雪期 2026 年 12 月 19 日至 2027 年 5 月 5 日，缆车＋吊椅 1 日票网购 ¥7,000。富士山这边，Yeti 从新宿出发的专线巴士 2 小时 30 分，Fujiten 预计 2026 年 12 月中旬开放。`,
+  },
+  {
+    q: "1 月或 2 月去日本值得吗？",
+    a: `值得。这两个月雪最多（札幌平年降雪 1 月 137 厘米、2 月 116 厘米），白川乡点灯在 2027 年 1 月 11、17、24、31 日，札幌雪祭在 2027 年 2 月 4–11 日。本州中部选 1 月，北海道选 2 月上旬。`,
   },
   {
     q: "日本过年期间哪些地方会休息？",
     a: `银行柜台 12 月 31 日至 1 月 3 日、政府机关 12 月 29 日至 1 月 3 日休息；东京国立博物馆 2026 年 12 月 26–31 日闭馆，2027 年 1 月 1 日（12:00–20:00）开馆。神社寺院（金阁寺每天 9:00–17:00）、新干线和滑雪场照常。京都嵯峨野观光小火车 2026 年 12 月 29 日最后运营，新车 2027 年 3 月 1 日起。`,
-  },
-  {
-    q: "冬季旅行买 JR Pass 划算吗？",
-    a: `通常不划算。东京→金泽→京都→关西机场用单程票约 ¥22,800（¥14,400＋¥6,500＋¥1,900），低于北陆拱形周游券 7 天 ¥35,000 和线上 JR Pass 7 天 ¥50,000。加上北陆新干线往返时拱形周游券可能划算，加上山形、上越线路（银山、GALA）时 5 天 ¥35,000 的 JR 东日本铁路周游券可能划算。民营巴士都不包含。`,
-  },
-  {
-    q: "冬季行程需要提前预订吗？",
-    a: `白川乡点灯一定要：只售预约门票，当天不售票。金泽–白川乡巴士为预约制，Kagayaki 新干线全车对号入座，滑雪装备租赁会先缺尺码。京都寺院、兼六园和东京免费灯饰都可直接前往。`,
   },
 ];
 
@@ -933,10 +934,10 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
       <div className={styles.content}>
                 <Disclosure />
 
-        {/* R15 (27 Nov 2026): answer first — the 7- and 10-day routes and the winter closures. */}
+        {/* R08 (7 Dec 2026): answer first — the 7- and 10-day routes, the two fixed 2027 dates, the closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>日本冬季行程</strong>最推荐 <strong>7 天</strong>：东京 3 晚、金泽 2 晚、京都 1 晚；<strong>10 天</strong>则在去金泽途中加 2 晚白马滑雪（东京到长野北陆新干线约 80 分钟，再坐 Alpico 巴士 70 分钟到白马），想泡雪景温泉可再加 1 晚银山温泉（东京–大石田山形新干线约 3 小时 20 分＋巴士 35–40 分）。<strong>2027 札幌雪祭（第 77 届）在 2027 年 2 月 4 日至 11 日</strong>共 8 天，三个会场都免费（札幌雪祭官网 snowfes.com，2026年12月1日核实），想去的话改走下文的北海道 12 天版本。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>开滑、长野白马八方尾根 <strong>12 月 1 日</strong>、东北岩手安比高原 <strong>12 月 5 日</strong>，三处都营业到 <strong>2027 年 5 月 5 日</strong>（各雪场官网，2026年11月29日核实）。三个日期决定行程：<strong>白川乡点灯只在 2027 年 1 月 11、17、24、31 日</strong>，<strong>京都嵯峨野观光小火车 2026 年 12 月 29 日最后运营，2027 年 3 月 1 日才恢复</strong>，<strong>GALA 汤泽 2026 年 12 月 19 日开滑</strong>（12 月 12 日起仅观光营业）。过年期间银行 12 月 31 日至 1 月 3 日休息，但神社、新干线和滑雪场照常。Last checked：2026年11月27日，以各表下方的官方页面为准。
+<strong>日本冬季行程</strong>最推荐 <strong>7 天</strong>：东京 3 晚 → 金泽 2 晚（含白川乡一日游）→ 京都 1 晚；<strong>10 天</strong>再加 2 晚白马滑雪和箱根温泉一日游，如果赶上札幌雪祭就把 7 天行程的后半段换成札幌和小樽。两个日期决定行程：<strong>白川乡点灯只在 2027 年 1 月 11、17、24、31 日</strong>（只售预约票，当天不售票），<strong>第 77 届札幌雪祭为 2027 年 2 月 4–11 日</strong>。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>开滑、长野白马八方尾根 <strong>12 月 1 日</strong>、东北岩手安比高原 <strong>12 月 5 日</strong>，三处都营业到 <strong>2027 年 5 月 5 日</strong>（各雪场官网，2026年11月29日核实）。京都嵯峨野观光小火车 2026 年 12 月 30 日至 2027 年 2 月 28 日不运行，GALA 汤泽 2026 年 12 月 19 日开滑，过年期间银行 12 月 31 日至 1 月 3 日休息，但神社、新干线和滑雪场照常。Last checked：2026年12月7日，以各表下方的官方页面为准。
 </p>
         </section>
 
@@ -983,6 +984,8 @@ Last checked: {SNOW_CHECKED} —{" "}
         </section>
 
         <WinterRoutesSection locale="zh-cn" />
+
+        <WinterDayPlansSection locale="zh-cn" />
 
                 <WinterBookingTop
           heading={"日本冬季旅行需要提前预订什么？"}
@@ -1141,6 +1144,8 @@ Last checked: {SNOW_CHECKED} —{" "}
         <EsimCtaTop />
 
         <WinterClosuresSection locale="zh-cn" />
+
+        <WinterSnowMonthSection locale="zh-cn" />
 
                 <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>
