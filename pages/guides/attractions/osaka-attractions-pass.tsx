@@ -76,6 +76,11 @@ const KAIYUKAN_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1
  * 2-day total ¥13,840. The "Time there" column uses the time each stop gets on the official
  * suggested routes (modelcourse.html); stops not on those routes show "—". The Kita and Minami
  * one-day models below add the regular fees from service_free.html to a weekday Enjoy Eco Card.
+ *
+ * CTA check, 7 Dec 2026 (task-jtk-20261207-04): Klook 82312 is live in the www.klook.com search
+ * index. The block under the main button already carried a Dotonbori food tour and two USJ
+ * official hotels (6.5%) in all five languages; the only gap was a link to the usj-hotels guide,
+ * added directly under it with where-to-stay-in-osaka.
  */
 const PASS_1_DAY = PRICES.osakaAmazingPass.adult;
 const PASS_2_DAY = "¥5,000";
@@ -452,6 +457,10 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
           intro="The pass covers rides and admissions, not meals or the USJ day. A Dotonbori food tour covers the meal near the Tombori pier, and a hotel at Universal City puts the separate USJ day at the gate. Open a listing for the current price on your date."
           tours={[dotonboriDaytimeFoodTour, hotelKintetsuUniversalCityKlook, parkFrontHotelUsjKlook]}
         />
+        {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>The USJ day is not on the pass: the official hotels at the gate are compared in our <Link href="/guides/attractions/usj-hotels" style={officialLink}>USJ hotels guide</Link>, and Namba, Umeda and the bay as a base in <Link href="/guides/attractions/where-to-stay-in-osaka" style={officialLink}>where to stay in Osaka</Link>.</p>
+        </section>
 
         <EsimCtaTop />
 

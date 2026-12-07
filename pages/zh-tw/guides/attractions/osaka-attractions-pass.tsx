@@ -461,6 +461,10 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           intro="周遊卡包含交通與景點門票，不包含餐點，前往日本環球影城當天的行程也不在適用範圍內。參加道頓堀美食導覽，就能在遊船碼頭附近享用一餐；住在環球城的飯店，另外安排的日本環球影城那天就能從影城門口出發。請前往商品頁面查詢出發當日的最新價格。"
           tours={topPicks}
         />
+        {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>USJ 那一天不在周遊卡範圍內：園區門口的官方飯店比較請見 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={LINK}>USJ 飯店指南（英文）</Link>，難波、梅田等住宿區域請見 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={LINK}>大阪住宿區域（英文）</Link>。</p>
+        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>票價</span>

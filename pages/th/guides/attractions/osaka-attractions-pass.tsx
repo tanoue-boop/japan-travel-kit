@@ -454,6 +454,10 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           intro="พาสใช้กับการเดินทางและค่าเข้าชมสถานที่ท่องเที่ยวได้ แต่ไม่รวมค่าอาหารหรือค่าเข้า USJ ทัวร์ชิมอาหารโดทงโบริเป็นตัวเลือกสำหรับมื้ออาหารใกล้ท่าเรือ Tombori และหากพักโรงแรมในย่านยูนิเวอร์แซลซิตี้ จะเริ่มวันเที่ยว USJ (ต้องซื้อตั๋วแยก) ได้จากหน้าทางเข้าสวนสนุก ตรวจสอบราคาล่าสุดสำหรับวันเดินทางของคุณได้ที่หน้ารายละเอียด"
           tours={topPicks}
         />
+        {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>วันที่ไป USJ ไม่รวมในพาส เปรียบเทียบโรงแรมทางการหน้าประตูสวนได้ใน <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={LINK}>คู่มือโรงแรม USJ (ภาษาอังกฤษ)</Link> และย่านที่พักอย่างนัมบะและอุเมดะใน <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={LINK}>ย่านที่พักในโอซาก้า (ภาษาอังกฤษ)</Link></p>
+        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>

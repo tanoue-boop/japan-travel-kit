@@ -17,13 +17,16 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hokkaidoPrivateCarCharterNiseko,
   japanWinterStayAreas,
   klookEsim,
+  nisekoLiftTicketGearDelivery,
   nisekoResortShuttleBus,
   nisekoTransferTripPrep,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -62,6 +65,15 @@ const SHUTTLE_URL = klookFor(nisekoResortShuttleBus.url, LOCALE);
 const CAR_URL = klookFor(hokkaidoPrivateCarCharterNiseko.url, LOCALE);
 const ESIM_URL = klookFor(klookEsim.url, LOCALE);
 const HOTELS_URL = klookFor(japanWinterStayAreas[7].url, LOCALE);
+const GEAR_URL = klookFor(nisekoLiftTicketGearDelivery.url, LOCALE);
+
+// Same-day cards under the shuttle CTA, as on the English page (task-jtk-20261207-04): lift ticket
+// with gear delivery (131157), Niseko hotels, eSIM. Live in Klook's search index on 7 Dec 2026. No price.
+const sameDayCards: KlookSameDayCard[] = [
+  { kind: "บัตรลิฟต์ + เช่าอุปกรณ์", label: "บัตรลิฟต์สกีนิเซโกะ + ส่งอุปกรณ์ถึงโรงแรม", ctaLabel: "ดูบัตรลิฟต์และเช่าอุปกรณ์ →", url: GEAR_URL, why: "รถบัสพาคุณและกระเป๋าไป ส่วนรายการนี้ส่งบัตรลิฟต์และชุดสกีหรือสโนว์บอร์ดถึงโรงแรมในนิเซโกะ ไม่ต้องแบกสกีจากซัปโปโร" },
+  { kind: "โรงแรม", label: "โรงแรมในนิเซโกะ", ctaLabel: "ดูโรงแรมในนิเซโกะ →", url: HOTELS_URL, why: "รถบัสสกีและ Resort Liner จอดที่โรงแรมใน Hirafu และ Village โรงแรมที่จองจึงเป็นตัวกำหนดป้ายที่คุณลง" },
+  { kind: "eSIM", label: "Klook eSIM ญี่ปุ่น", ctaLabel: "ดู eSIM →", url: ESIM_URL, why: "ดูการจองรถบัส ประกาศหิมะ และเบอร์รถรับส่งของโรงแรมบนมือถือได้ตั้งแต่ลงเครื่องที่สนามบินชินชิโตเสะ" },
+];
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
@@ -299,6 +311,13 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
             </div>
           </div>
         </div>
+
+        <KlookSameDayCards
+          heading="จองอะไรอีกพร้อมรถบัสไปนิเซโกะ?"
+          cards={sameDayCards}
+          locale={LOCALE}
+          footnote={<>เลือกย่านที่พักได้ใน <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>ย่านที่พักในนิเซโกะ (ภาษาอังกฤษ)</Link> และดูราคาบัตรลิฟต์ 1 วันและหลายวันใน <Link href="/th/guides/attractions/niseko-lift-ticket" style={linkStyle}>บัตรลิฟต์สกีนิเซโกะ</Link></>}
+        />
 
         <EsimCtaTop />
 

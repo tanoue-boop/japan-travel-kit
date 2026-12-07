@@ -13539,6 +13539,65 @@ export const hakoneFreepassPriceSameDayCards: KlookSameDayCard[] = [
   },
 ];
 
+/**
+ * hakone-ryokan-private-onsen, directly under the main "Compare Hakone ryokan" button
+ * (task-jtk-20261207-04): the Romancecar seat (5%) and two guided Hakone day tours (6.5%),
+ * placed above every Freepass (2%) link on the page. All three listings were live in the
+ * www.klook.com search index on 7 Dec 2026 (rail page Shinjuku → Hakone-Yumoto, 87293,
+ * 38220). No price.
+ */
+export const hakoneRyokanSameDayCards: KlookSameDayCard[] = [
+  {
+    label: romancecarShinjukuHakoneYumoto.title,
+    kind: "Train seat",
+    ctaLabel: "Check Romancecar seats →",
+    url: romancecarShinjukuHakoneYumoto.url,
+    why: "Every Romancecar seat is reserved. The fastest train is 75 minutes from Shinjuku to Hakone-Yumoto, where the buses and the Hakone Tozan Train up to the inns start.",
+  },
+  {
+    label: hakoneLoopBusTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the Hakone day tour →",
+    url: hakoneLoopBusTour.url,
+    why: "For the day before check-in, or if the inns are full: a guided coach out of Tokyo to Owakudani, the ropeway and the Lake Ashi cruise.",
+  },
+  {
+    label: hakoneCruiseCableCarTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the cruise and cable car tour →",
+    url: hakoneCruiseCableCarTour.url,
+    why: "Lake Ashi by boat and the cable car over Owakudani on one booking, for travellers who want the Hakone sights guided and the night at the inn free.",
+  },
+];
+
+/**
+ * sapporo-to-niseko-transfer, directly under the shuttle and private-car buttons
+ * (task-jtk-20261207-04): lift ticket with gear delivery (6.5%), Niseko hotels (6.5%),
+ * eSIM (20%). 131157 and the Niseko hotel page p50340243 were live in the www.klook.com
+ * search index on 7 Dec 2026. No price.
+ */
+export const sapporoNisekoSameDayCards: KlookSameDayCard[] = [
+  {
+    label: nisekoLiftTicketGearDelivery.title,
+    kind: "Lift ticket + rental",
+    ctaLabel: "Check lift ticket and rental →",
+    url: nisekoLiftTicketGearDelivery.url,
+    why: "The bus brings you and your bag; this puts the lift ticket and a ski or snowboard set at your Niseko hotel, so you do not carry skis from Sapporo.",
+  },
+  {
+    label: "Hotels in Niseko",
+    kind: "Hotel",
+    ctaLabel: "Check Niseko hotels →",
+    url: japanWinterStayAreas[7].url,
+    why: "The ski bus and the Resort Liner stop at the Hirafu and Village hotels, so the room you book decides where you get off.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "The bus booking, snow notices and the hotel's shuttle number are all on your phone from the moment you land at New Chitose.",
+  },
+];
+
 /** tokyo-disney-tickets: Maihama hotels (6.5%), the Haneda limousine bus to the resort (5%), eSIM (20%). */
 export const tokyoDisneySameDayCards: KlookSameDayCard[] = [
   {

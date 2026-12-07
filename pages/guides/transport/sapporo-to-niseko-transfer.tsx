@@ -14,7 +14,9 @@ import {
   klookEsim,
   nisekoResortShuttleBus,
   nisekoTransferTripPrep,
+  sapporoNisekoSameDayCards,
 } from "../../../lib/klook-links";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 
@@ -86,6 +88,11 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *   klook.com/en-US/activity/82391  live in Klook's search index on 3 Dec 2026, "Niseko
  *     Ski Resort - New Chitose Airport & Sapporo Shuttle Bus"; skis or board plus one
  *     bag. No price is printed.
+ *
+ * CTA check, 7 Dec 2026 (task-jtk-20261207-04): Klook returns 403 to scripts and to a headless
+ * browser, so the links were checked in the www.klook.com search index: the shuttle 82391
+ * (main button) and the private car 147120 are both live, nothing swapped. A same-day block
+ * (lift ticket + gear delivery 131157, Niseko hotels, eSIM) sits under the main button.
  */
 
 const CHECKED = checkedLabel("2026-12-03");
@@ -396,6 +403,20 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             </div>
           </div>
         </div>
+
+        {/* Same-day cards directly under the shuttle CTA (task-jtk-20261207-04). */}
+        <KlookSameDayCards
+          heading="What Else Do You Book With the Niseko Bus?"
+          cards={sapporoNisekoSameDayCards}
+          footnote={
+            <>
+              Which village to sleep in is in{" "}
+              <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>; day and
+              multi-day prices for the mountain are in the{" "}
+              <Link href="/guides/attractions/niseko-lift-ticket">Niseko United lift pass</Link> guide.
+            </>
+          }
+        />
 
         <EsimCtaTop />
 

@@ -17,13 +17,16 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hokkaidoPrivateCarCharterNiseko,
   japanWinterStayAreas,
   klookEsim,
+  nisekoLiftTicketGearDelivery,
   nisekoResortShuttleBus,
   nisekoTransferTripPrep,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -62,6 +65,15 @@ const SHUTTLE_URL = klookFor(nisekoResortShuttleBus.url, LOCALE);
 const CAR_URL = klookFor(hokkaidoPrivateCarCharterNiseko.url, LOCALE);
 const ESIM_URL = klookFor(klookEsim.url, LOCALE);
 const HOTELS_URL = klookFor(japanWinterStayAreas[7].url, LOCALE);
+const GEAR_URL = klookFor(nisekoLiftTicketGearDelivery.url, LOCALE);
+
+// Same-day cards under the shuttle CTA, as on the English page (task-jtk-20261207-04): lift ticket
+// with gear delivery (131157), Niseko hotels, eSIM. Live in Klook's search index on 7 Dec 2026. No price.
+const sameDayCards: KlookSameDayCard[] = [
+  { kind: "缆车票＋雪具租赁", label: "二世谷缆车票＋雪具送到酒店", ctaLabel: "查看缆车票与雪具租赁 →", url: GEAR_URL, why: "巴士载人和行李；这款商品把缆车票和双板或单板雪具送到你在二世谷的酒店，不用从札幌扛雪具。" },
+  { kind: "酒店", label: "二世谷酒店", ctaLabel: "查看二世谷酒店 →", url: HOTELS_URL, why: "滑雪巴士和 Resort Liner 停靠比罗夫与 Village 的酒店，订哪家酒店就决定在哪一站下车。" },
+  { kind: "eSIM", label: "Klook 日本 eSIM", ctaLabel: "查看 eSIM →", url: ESIM_URL, why: "从抵达新千岁机场起，就能用手机查看巴士预约、大雪通知和酒店接驳电话。" },
+];
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
@@ -299,6 +311,13 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
             </div>
           </div>
         </div>
+
+        <KlookSameDayCards
+          heading="坐巴士去二世谷，还要预订什么？"
+          cards={sameDayCards}
+          locale={LOCALE}
+          footnote={<>住哪一区请见 <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿区域（英文）</Link>；雪场 1 日与多日价格请见 <Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={linkStyle}>二世谷缆车票</Link>。</>}
+        />
 
         <EsimCtaTop />
 

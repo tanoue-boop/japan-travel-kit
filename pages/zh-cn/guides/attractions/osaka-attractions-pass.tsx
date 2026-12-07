@@ -423,6 +423,10 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           intro="周游卡包含交通和景点门票，不包含餐饮费用及日本环球影城当天的游玩费用。参加道顿堀美食之旅，可以在游船码头附近享用一餐；住在环球城的酒店，另外安排的日本环球影城那一天出门就是乐园入口。请在商品页面查询所选出行日期的实时价格。"
           tours={tourPicksTop}
         />
+        {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>USJ 那一天不在周游卡范围内：园区门口的官方酒店比较请见 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={officialLink}>USJ 酒店指南（英文）</Link>，难波、梅田等住宿区域请见 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={officialLink}>大阪住宿区域（英文）</Link>。</p>
+        </section>
 
         {/* Price */}
         <section className={styles.comparisonSection}>

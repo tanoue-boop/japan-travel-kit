@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookLink from "../../../components/KlookLink";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -16,6 +17,7 @@ import {
   hakoneKowakienMikawaya,
   hakoneKowakienTenyu,
   hakoneRyokanKyuan,
+  hakoneRyokanSameDayCards,
   hakoneRyokanTripPrep,
   hakoneSusukinoharaIchinoyu,
   hakoneYoshiikeRyokan,
@@ -72,6 +74,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * Yoshiike, Gora Kadan, KAI Sengokuhara and Susukinohara Ichinoyu show prices only inside
  * a booking calendar, so the table sends readers to Klook for those. Klook's own hotel
  * prices are not quoted.
+ *
+ * CTA check, 7 Dec 2026 (task-jtk-20261207-04): Klook answers 403 to scripts and to a
+ * headless browser, so the links were checked in the www.klook.com search index. The main
+ * button's Hakone hotel page (destination c441, 3-hotel) and the inn pages used in the
+ * buttons (Hakone Ginyu 915438 and the rest) are live; nothing was swapped. A same-day
+ * block (Romancecar seat, two Hakone day tours) now sits under the main button, above every
+ * Freepass link.
  */
 
 const CHECKED = "2026-11-23";
@@ -529,6 +538,21 @@ export default function HakoneRyokanPrivateOnsenPage({ updated }: { updated: Pag
             </KlookLink>
           </div>
         </section>
+
+        {/* Same-day cards directly under the main hotel CTA (task-jtk-20261207-04): the Romancecar (5%)
+            and two Hakone tours (6.5%) sit above every Freepass (2%) link on the page. */}
+        <KlookSameDayCards
+          heading="How Do You Get to the Ryokan, and What Else Do You Book?"
+          cards={hakoneRyokanSameDayCards}
+          footnote={
+            <>
+              The Romancecar reaches Hakone-Yumoto in 75 to about 90 minutes from Shinjuku; the{" "}
+              <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone day trip from Tokyo</Link> guide times
+              the loop, and the <Link href="/guides/attractions/hakone-2-day-itinerary">Hakone 2 day itinerary</Link>{" "}
+              fits the night at the inn around it.
+            </>
+          }
+        />
 
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>

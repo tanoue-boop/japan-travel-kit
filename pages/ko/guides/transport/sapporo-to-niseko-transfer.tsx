@@ -17,13 +17,16 @@ import {
 } from "../../../../components/IntlChrome";
 import KlookLink from "../../../../components/KlookLink";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import {
   hokkaidoPrivateCarCharterNiseko,
   japanWinterStayAreas,
   klookEsim,
+  nisekoLiftTicketGearDelivery,
   nisekoResortShuttleBus,
   nisekoTransferTripPrep,
+  type KlookSameDayCard,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -61,6 +64,15 @@ const SHUTTLE_URL = klookFor(nisekoResortShuttleBus.url, LOCALE);
 const CAR_URL = klookFor(hokkaidoPrivateCarCharterNiseko.url, LOCALE);
 const ESIM_URL = klookFor(klookEsim.url, LOCALE);
 const HOTELS_URL = klookFor(japanWinterStayAreas[7].url, LOCALE);
+const GEAR_URL = klookFor(nisekoLiftTicketGearDelivery.url, LOCALE);
+
+// Same-day cards under the shuttle CTA, as on the English page (task-jtk-20261207-04): lift ticket
+// with gear delivery (131157), Niseko hotels, eSIM. Live in Klook's search index on 7 Dec 2026. No price.
+const sameDayCards: KlookSameDayCard[] = [
+  { kind: "리프트권 + 장비 대여", label: "니세코 리프트권 + 장비 호텔 배달", ctaLabel: "리프트권·장비 대여 확인 →", url: GEAR_URL, why: "버스는 사람과 짐을 실어 나르고, 이 상품은 리프트권과 스키·스노보드 세트를 니세코 호텔로 배달합니다. 삿포로에서 스키를 들고 갈 필요가 없습니다." },
+  { kind: "호텔", label: "니세코 호텔", ctaLabel: "니세코 호텔 확인 →", url: HOTELS_URL, why: "스키 버스와 리조트 라이너는 히라후와 빌리지의 호텔 앞에 서므로, 예약한 숙소가 내리는 정류장을 정합니다." },
+  { kind: "eSIM", label: "Klook 일본 eSIM", ctaLabel: "eSIM 확인 →", url: ESIM_URL, why: "버스 예약, 폭설 안내, 호텔 셔틀 전화번호를 신치토세 공항에 내린 순간부터 휴대폰으로 확인할 수 있습니다." },
+];
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
@@ -298,6 +310,13 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             </div>
           </div>
         </div>
+
+        <KlookSameDayCards
+          heading="니세코 버스와 함께 무엇을 예약할까요?"
+          cards={sameDayCards}
+          locale={LOCALE}
+          footnote={<>어느 지역에 묵을지는 <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>니세코 숙박 지역 가이드(영어)</Link>, 산의 1일·다일권 가격은 <Link href="/ko/guides/attractions/niseko-lift-ticket" style={linkStyle}>니세코 리프트권</Link>에 있습니다.</>}
+        />
 
         <EsimCtaTop />
 

@@ -452,6 +452,10 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
           intro="패스에는 교통편과 관광시설 입장이 포함되지만, 식사와 USJ 이용은 포함되지 않습니다. 도톤보리 먹거리 투어를 이용하면 톤보리 선착장 인근에서 식사를 즐길 수 있고, 유니버설시티의 호텔에 묵으면 주유패스와 별도로 USJ를 방문하는 날에는 입장 게이트 바로 앞에서 일정을 시작할 수 있습니다. 여행 예정일의 요금은 각 상품 페이지에서 확인하세요."
           tours={topPicks}
         />
+        {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>USJ 방문일은 패스에 포함되지 않습니다. 입구 앞 공식 호텔 비교는 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>USJ 호텔 가이드(영어)</Link>, 난바·우메다 등 숙박 지역은 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙박 지역 가이드(영어)</Link>에 있습니다.</p>
+        </section>
 
         {/* Price */}
         <section className={styles.comparisonSection}>
