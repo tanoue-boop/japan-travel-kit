@@ -1102,7 +1102,11 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             <Link href="/guides/attractions/osaka-2-day-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
               two days in Osaka itinerary
             </Link>{" "}
-            shows where a park day fits around the rest of the city. For the official hotels by the gates
+            shows where a park day fits around the rest of the city; with longer, the{" "}
+            <Link href="/guides/attractions/osaka-4-day-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Osaka 4-day itinerary
+            </Link>{" "}
+            puts USJ on Day 2 between a Minami pass day and two day trips. For the official hotels by the gates
             compared one by one, see our{" "}
             <Link href="/guides/attractions/usj-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
               USJ hotels guide

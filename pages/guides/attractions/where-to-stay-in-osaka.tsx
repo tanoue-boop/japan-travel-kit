@@ -589,7 +589,9 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link> keeps both
             evenings in Minami, which is the case for Namba or Shinsaibashi; the{" "}
             <Link href="/guides/attractions/osaka-3-day-itinerary">Osaka 3 day itinerary</Link> adds a USJ
-            day and a day trip, which is where an Umeda base starts to earn its place. And if you are still
+            day and a day trip, which is where an Umeda base starts to earn its place; and the{" "}
+            <Link href="/guides/attractions/osaka-4-day-itinerary">Osaka 4-day itinerary</Link> keeps one hotel
+            for four nights with two day trips (Kyoto or Nara, then Kobe or Himeji). And if you are still
             deciding what the days hold, our{" "}
             <Link href="/guides/attractions/things-to-do-osaka">things to do in Osaka guide</Link> lists the sights and
             which of them the{" "}

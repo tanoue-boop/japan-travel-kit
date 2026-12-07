@@ -643,6 +643,14 @@ export const attractionArticles: GuideArticle[] = [
     city: "osaka",
   },
   {
+    href: "/guides/attractions/osaka-4-day-itinerary",
+    badge: "Itinerary",
+    title: "Osaka 4-Day Itinerary 2026: USJ, Kyoto, Nara & Kobe",
+    desc: "One Osaka hotel for four nights: Minami on the ¥3,500 Amazing Pass, a USJ day, Kyoto or Nara, then Kobe or Himeji — with a table for each day, winter closures and when the ¥2,700 Kansai Area Pass pays.",
+    group: "cities",
+    city: "osaka",
+  },
+  {
     href: "/guides/attractions/kansai-5-day-itinerary",
     badge: "Itinerary",
     title: "Kansai 5 Day Itinerary (2026): Osaka, Kyoto, Nara & Kobe",

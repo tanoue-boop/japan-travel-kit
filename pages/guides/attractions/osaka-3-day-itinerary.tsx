@@ -909,8 +909,9 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>Is 3 Days in Osaka Enough?</h2>
           <p className={styles.bodyText}>
             Yes for the city plus USJ or a day trip. Three days fit the castle and Minami, a full park day
-            and one more day, but not USJ, the bay and a day trip together. With four days, do both Day 3
-            options.
+            and one more day, but not USJ, the bay and a day trip together. With four days, follow the{" "}
+            <Link href="/guides/attractions/osaka-4-day-itinerary">Osaka 4-day itinerary</Link>: the same
+            Minami pass day and USJ day, then Kyoto or Nara and Kobe or Himeji as two day trips.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>What if it rains, or I have kids?</h3>
           <p className={styles.bodyText}>

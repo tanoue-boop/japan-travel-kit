@@ -948,7 +948,11 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/osaka-2-day-itinerary" style={officialLink}>
               Osaka 2-day itinerary
             </Link>{" "}
-            puts the stops in that order.
+            puts the stops in that order, and the{" "}
+            <Link href="/guides/attractions/osaka-4-day-itinerary" style={officialLink}>
+              Osaka 4-day itinerary
+            </Link>{" "}
+            uses the 1-day pass on Day 1 only, around a USJ day and two day trips.
           </p>
         </section>
 
