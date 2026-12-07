@@ -444,8 +444,10 @@ const moreQuestions = [
   },
 ];
 
-const TITLE = "Travel Insurance Japan 2026: Do You Need It & Best Picks";
-const H1 = "Best Travel Insurance for Japan 2026: Do You Need It & What It Costs";
+// 7 Dec 2026 (task-jtk-20261207-I01): "Do You Need It" left the title and H1 — that question is
+// japan-travel-insurance's, which had no impressions in GSC 11/07–12/04 while this page held it.
+const TITLE = "Travel Insurance Japan 2026: Best Picks & Prices Compared";
+const H1 = TITLE;
 const DESCRIPTION =
   "Travel insurance Japan: not required for tourists, but visitors pay the full hospital bill. Best travel insurance for Japan from US$15.68 for 7 days.";
 const ROUTE = "/guides/money/best-travel-insurance-japan";

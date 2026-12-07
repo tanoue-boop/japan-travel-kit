@@ -1111,7 +1111,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Travel Insurance Japan 2026: Do You Need It &amp; Best Picks</p>
+                <p className={styles.relatedTitle}>Travel Insurance Japan 2026: Best Picks &amp; Prices Compared</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

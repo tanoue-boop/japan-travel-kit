@@ -2023,7 +2023,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Okinawa 3-Day Itinerary (2026): Naha, Churaumi &amp; Kouri</p>
+                <p className={styles.relatedTitle}>3 Days in Okinawa: Naha, Churaumi &amp; Kouri Island Itinerary</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -809,7 +809,7 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/okinawa-day-tours", title: "Okinawa Day Tours from Naha: North vs South Compared (2026)" },
-              { href: "/guides/attractions/okinawa-3-day-itinerary", title: "Okinawa 3-Day Itinerary (2026): Naha, Churaumi & Kouri" },
+              { href: "/guides/attractions/okinawa-3-day-itinerary", title: "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary" },
               { href: "/guides/attractions/okinawa-whale-watching", title: "Okinawa Whale Watching 2027: Season, Kerama & Naha Tours" },
               { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "Osaka Aquarium Kaiyukan Tickets (2026): Prices, Hours and Time Slots" },
               { href: "/guides/attractions/japan-attraction-ticket-prices", title: "Japan Attraction Ticket Prices 2026: Official Prices and Booking Rules" },

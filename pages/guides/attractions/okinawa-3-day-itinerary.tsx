@@ -83,6 +83,15 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * The title now leads with "Okinawa 3-Day Itinerary" and leaves single tickets to the one-product
  * pages, which each day links to in context.
  *
+ * Re-read on 7 Dec 2026 (task-jtk-20261207-I01, GSC 11/07–12/04 still 0 impressions; Google showed
+ * the slug-like "okinawa 3 day itinerary" as the result title while title and H1 differed): oki-park.jp
+ * info/14 (¥1,000 / ¥760 / ¥370), info/15 (paid area 8:30–18:00 Dec–Mar, last 17:30) and ticket_guide
+ * (Nov 2026 – Jan 2027 on sale, Feb 2027 from 1 Dec, Mar 2027 from 13:00 on 1 Jan 2027),
+ * churaumi.okinawa info / hour / access (¥2,180; 8:30–18:30; about two hours by car, three by express
+ * bus), vill.tokashiki (¥3,300 / ¥2,200, winter 9:00 → 9:40, back 17:00; ferry back 15:30) and
+ * vill.zamami (¥3,950 / ¥2,900) — all unchanged. Title = H1 = og:title = headline is now
+ * "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary"; okinawa-day-tours keeps "day tours".
+ *
  * Carried with their own dates: Emerald Beach swimming 1 Apr – 31 Oct 2026 (oki-park.jp,
  * 3 Nov 2026, read for okinawa-churaumi-aquarium-tickets), and the Klook tour durations
  * (5 Nov 2026, read for okinawa-day-tours).
@@ -96,8 +105,8 @@ const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const OWN = checkedLabel("2026-11-14");
 /** Shuri Castle, Churaumi and the Kerama boats, re-read on the official sites. */
-const NOW = checkedLabel("2026-11-28");
-const LAST_CHECKED = "Last checked: 2026-11-28";
+const NOW = checkedLabel("2026-12-07");
+const LAST_CHECKED = "Last checked: 2026-12-07";
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const BEACH = checkedLabel("2026-11-03");
 const TOURS = checkedLabel("2026-11-05");
@@ -119,9 +128,9 @@ const overviewRows: Row[] = [
   {
     day: "Day 1",
     area: "Naha",
-    sights: "Shuri Castle (the rebuilt Seiden opens inside from 23 Nov 2026), Kokusai-dori, Makishi market area",
+    sights: "Shuri Castle (the rebuilt Seiden has been open inside since 23 Nov 2026), Kokusai-dori, Makishi market area",
     move: "Yui Rail monorail: airport → Makishi 16 min, → Shuri 27 min",
-    book: `Hotel; Shuri Castle Seiden time slot (${SHURI_NEW} from 23 Nov 2026)`,
+    book: `Hotel; Shuri Castle Seiden time slot (${SHURI_NEW} adult)`,
   },
   {
     day: "Day 2",
@@ -159,7 +168,7 @@ const day1: Stop[] = [
     ),
     allow: "90–120 minutes including the Seiden (the park's figure)",
     getting: "Yui Rail to Shuri (27 min from the airport), then about 20 min on foot to the Suimui-kan entrance",
-    booking: "Yes, for the Seiden interior from 23 Nov 2026 — a timed ticket; the paid area alone needs no slot",
+    booking: "Yes, for the Seiden interior — a timed ticket; the paid area alone needs no slot",
   },
   {
     time: "Afternoon",
@@ -296,14 +305,14 @@ const transportRows = [
     time: "About 70 min",
     fare: `${FERRY_TOKASHIKI} adult, ¥1,100 child one way + ¥100 tax`,
     book: "10:00 out; 15:30 back in winter (16:00 Mar–Sep)",
-    source: `vill.tokashiki.okinawa.jp, ${OWN}`,
+    source: `vill.tokashiki.okinawa.jp, ${NOW}`,
   },
   {
     route: "Tomari Port → Zamami (Queen Zamami / Ferry Zamami)",
     time: "50–70 min / 90–120 min",
     fare: `${QUEEN_ZAMAMI} / ${FERRY_ZAMAMI} adult one way + ¥100 tax`,
-    book: "Reservations from the same date one month before. Queen Zamami out of service 20 Oct – 3 Dec 2026",
-    source: `vill.zamami.okinawa.jp, ${OWN}`,
+    book: "Reservations from the same date one month before. Queen Zamami's dry dock ran 20 Oct – 3 Dec 2026",
+    source: `vill.zamami.okinawa.jp, ${NOW}`,
   },
 ];
 
@@ -327,7 +336,7 @@ const ticketRows = [
 const bookingRows = [
   {
     what: "Shuri Castle Seiden time slot",
-    when: "Nov 2026 – Jan 2027 on sale now; Feb 2027 from 13:00 on 1 Dec 2026 (13:00 on the 1st, two months ahead)",
+    when: "Up to Feb 2027 on sale; Mar 2027 from 13:00 on 1 Jan 2027 (13:00 on the 1st, two months ahead)",
     why: "The interior is by timed reservation; same-day slots are sold only if any are left",
   },
   {
@@ -372,7 +381,7 @@ const faqItems = [
   },
   {
     q: "How do I get to the Kerama Islands from Naha?",
-    a: `From Tomari Port. To Tokashiki: the Marine Liner takes about 40 minutes (${MARINE_LINER} adult one way) and Ferry Tokashiki about 70 (${FERRY_TOKASHIKI}). To Zamami: Queen Zamami 50–70 minutes (${QUEEN_ZAMAMI}) or Ferry Zamami 90–120 (${FERRY_ZAMAMI}). Queen Zamami is out of service from 20 October to 3 December 2026.`,
+    a: `From Tomari Port. To Tokashiki: the Marine Liner takes about 40 minutes (${MARINE_LINER} adult one way) and Ferry Tokashiki about 70 (${FERRY_TOKASHIKI}). To Zamami: Queen Zamami 50–70 minutes (${QUEEN_ZAMAMI}) or Ferry Zamami 90–120 (${FERRY_ZAMAMI}). Queen Zamami's dry-dock break ran from 20 October to 3 December 2026.`,
   },
   {
     q: "Is Okinawa worth visiting in winter?",
@@ -380,9 +389,9 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Okinawa 3-Day Itinerary (2026): Naha, Churaumi & Kouri";
+const TITLE = "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary";
 const DESCRIPTION =
-  "Okinawa 3-day itinerary from one Naha hotel: Shuri Castle by monorail, Churaumi and Kouri Island 2 h north by car or tour, then Kerama by 40-min boat.";
+  "3 days in Okinawa from one Naha hotel: Shuri Castle (¥1,000) by monorail, Churaumi (¥2,180) and Kouri Island 2 h north, then Kerama by 40-min boat.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -466,7 +475,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Okinawa 3-Day Itinerary", item: URL },
+                { "@type": "ListItem", position: 4, name: "3 Days in Okinawa", item: URL },
               ],
             }),
           }}
@@ -488,7 +497,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Okinawa 3-Day Itinerary</span>
+          <span className={styles.breadCurrent}>3 Days in Okinawa</span>
         </div>
       </div>
 
@@ -496,9 +505,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Okinawa 3-Day Itinerary (2026): <br />Naha, Churaumi &amp; Kouri by Car or Tour
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             One Naha hotel, three different days: the castle and the main street, the aquarium and Kouri Island
             in the north, and the Kerama Islands across the water.
@@ -549,7 +556,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              An <strong>Okinawa 3-day itinerary</strong> runs from one Naha hotel: <strong>Day 1</strong> is Shuri
+              <strong>3 days in Okinawa</strong> work from one Naha hotel: <strong>Day 1</strong> is Shuri
               Castle ({SHURI_NEW}) and Kokusai-dori by Yui Rail monorail, 27 minutes from the airport to Shuri.{" "}
               <strong>Day 2</strong> is Churaumi Aquarium ({CHURAUMI}) and Kouri Island, about{" "}
               <strong>2 hours north by rental car</strong> or on a day tour of about 10 hours from Naha — the
@@ -614,6 +621,16 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
             monorail times from{" "}
             <a href="https://www.yui-rail.co.jp/" target="_blank" rel="noopener">yui-rail.co.jp</a>, {OWN}.
           </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
+            What If You Land Late or Fly Out Early?
+          </h3>
+          <p className={styles.bodyText}>
+            Then plan two days, not three: Naha plus one day away. Keep Shuri Castle and Kokusai-dori for the
+            evening of arrival or the morning of departure — the castle&apos;s paid area is open until 18:00 from
+            December to March (last entry 17:30), and the monorail reaches the airport from Shuri in 27 minutes. Use
+            the one full day for the north (Churaumi and Kouri Island) or for Tokashiki, whichever the weather
+            allows.
+          </p>
         </section>
 
         {/* Day 1 */}
@@ -643,12 +660,12 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
             Do I Need to Book Shuri Castle?
           </h3>
           <p className={styles.bodyText}>
-            Only to go inside the Seiden. From <strong>23 November 2026</strong> the rebuilt main hall opens to the
-            public, and its interior is by timed ticket at no extra charge; a ticket without a slot still covers the
-            rest of the paid area and the Seiden from outside. For entry from 1 January 2027, slots go on sale at
-            13:00 on the 1st of the month two months before. Official tickets bought on Webket can change date until
-            the day before and be refunded until two days before. The park is closed all day on 22 November 2026,
-            and on 23 November the paid area opens at 12:00. Shoes come off inside the Seiden.
+            Only to go inside the Seiden. Since <strong>23 November 2026</strong> the rebuilt main hall has been open
+            to the public, and its interior is by timed ticket at no extra charge; a ticket without a slot still
+            covers the rest of the paid area and the Seiden from outside. Slots go on sale at 13:00 on the 1st of
+            the month two months before: February 2027 is on sale, and March 2027 opens at 13:00 on 1 January 2027.
+            Official tickets bought on Webket can change date until the day before and be refunded until two days
+            before. Shoes come off inside the Seiden.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>What to book for Day 1.</strong> The hotel, and the Seiden slot if you want the interior. A

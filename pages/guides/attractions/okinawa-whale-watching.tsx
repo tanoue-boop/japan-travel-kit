@@ -560,7 +560,7 @@ export default function OkinawaWhaleWatchingPage({ updated }: { updated: PageUpd
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/okinawa-day-tours", title: "Okinawa Day Tours from Naha: North vs South Compared (2026)" },
-              { href: "/guides/attractions/okinawa-3-day-itinerary", title: "Okinawa 3-Day Itinerary (2026): Naha, Churaumi & Kouri" },
+              { href: "/guides/attractions/okinawa-3-day-itinerary", title: "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary" },
               { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },

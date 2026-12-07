@@ -377,7 +377,9 @@ export default function GuidesAttractionsPage({ updated, dates }: { updated: Pag
               <Link href="/guides/attractions/tokyo-observation-decks" style={L}>best observation deck in Tokyo</Link>.
               Outside Tokyo,{" "}
               <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets" style={L}>Churaumi Aquarium tickets</Link>{" "}
-              are sold at the door every day it is open.
+              are sold at the door every day it is open; the{" "}
+              <Link href="/guides/attractions/okinawa-3-day-itinerary" style={L}>Okinawa 3-day itinerary</Link>{" "}
+              puts the aquarium on Day 2, between Shuri Castle in Naha and a Kerama Islands boat day.
             </p>
           </section>
           <section className={styles.bodySection}>

@@ -109,7 +109,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/japan-travel-insurance",
     badge: "Guide",
-    title: "Japan Travel Insurance (2026): Is It Required, What to Cover & Cost",
+    title: "Do You Need Travel Insurance for Japan? 2026 Rules & Cost",
     desc: "Not an entry requirement for tourists, but JNTO lists hospital cases of ¥7.5 million and ¥10 million and uninsured visitors may be charged the full amount. What to cover, and what it costs.",
     group: "planning",
     city: "other",
@@ -117,8 +117,8 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/best-travel-insurance-japan",
     badge: "Comparison",
-    title: "Travel Insurance Japan 2026: Do You Need It & Best Picks",
-    desc: "Not required for tourists, but visitors pay the full hospital bill. Insurers compared by cover, age limit and country, from US$15.68 for 7 days.",
+    title: "Travel Insurance Japan 2026: Best Picks & Prices Compared",
+    desc: "Which policy to buy: insurers compared by cover, age limit and country, from US$15.68 for 7 days.",
     group: "planning",
     city: "other",
   },

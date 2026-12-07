@@ -556,8 +556,10 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
             Southern day tours are the shorter option, built around Cape Chinen, the Nirai Kanai Bridge and
             Okinawa World&apos;s Gyokusendo Cave. A half-day southern bus with Sefa-Utaki also exists, and Klook
             lists a Shuri Castle and Okinawa World sightseeing-bus course on its Naha tour page. Shuri Castle is
-            the one with a date on it: the rebuilt Seiden main hall opens to the public on{" "}
-            <strong>23 November 2026</strong>, and the fees change the same day.
+            the one with a date on it: the rebuilt Seiden main hall opened to the public on{" "}
+            <strong>23 November 2026</strong>, when the adult fee rose to ¥1,000. On an{" "}
+            <Link href="/guides/attractions/okinawa-3-day-itinerary" style={linkStyle}>Okinawa 3-day itinerary</Link>,
+            a southern tour is the rough-sea swap for a Kerama Islands boat day.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -789,7 +791,7 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
-              { href: "/guides/attractions/okinawa-3-day-itinerary", title: "Okinawa 3-Day Itinerary (2026): Naha, Churaumi & Kouri" },
+              { href: "/guides/attractions/okinawa-3-day-itinerary", title: "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary" },
               { href: "/guides/attractions/okinawa-whale-watching", title: "Okinawa Whale Watching 2027: Season, Kerama & Naha Tours" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
               { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days 2026: Tokyo, Kyoto, Osaka Day by Day" },

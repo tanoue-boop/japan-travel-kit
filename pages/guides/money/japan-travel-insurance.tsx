@@ -88,10 +88,22 @@ const PLAIN_REL = "noopener noreferrer nofollow";
  * rendered client-side and cannot be re-read by fetch); the 4-week price was re-read on 29 Nov.
  * No official source found says Japanese hospitals ask visitors for proof of insurance, so the page
  * does not say so.
+ *
+ * Checked 7 Dec 2026 (task-jtk-20261207-I01): GSC 11/07–12/04 showed no impressions for this URL.
+ * It is not a 301 (lib/redirects.js has no entry; production answers 200 with a self canonical,
+ * index,follow, and the URL is in sitemap.xml), so the page stays and is narrowed to the one question
+ * "Do you need travel insurance for Japan?". Title = H1 = og:title = headline; the best page dropped
+ * "Do You Need It" from its title and H1 so the two stop sharing that query. Re-read on 7 Dec:
+ * jnto mi_guide (full amount, cash-only clinics, ¥7.5m / ¥10m, ¥10m after-arrival policy),
+ * japan.travel ("strongly recommended", "one in twenty"), mofa novisa (74), MOFA Long Stay (private
+ * medical travel insurance) and Digital Nomad (medical cover JPY 10 million or more), MHLW ("strongly
+ * recommend", stricter immigration procedures), JTA (very high, refused entry), JTA survey (3,069,
+ * about 4%, about 73%), Tokyo (30%, more than three months), safetywing.com (US$62.72 / 4 weeks,
+ * US$250,000, US$100,000) and its FAQ (364 days, off-piste, direct billing) — all unchanged.
  */
-const CHECKED = checkedLabel("2026-11-29");
+const CHECKED = checkedLabel("2026-12-07");
 const CALC_CHECKED = checkedLabel("2026-11-09");
-const LAST_CHECKED = "2026-11-29";
+const LAST_CHECKED = "2026-12-07";
 
 const requiredRows = [
   {
@@ -250,10 +262,10 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Do You Need Japan Travel Insurance? 2026 Requirements & Cost";
-const H1 = "Do You Need Travel Insurance for Japan? (2026 Requirements & Cost)";
+const TITLE = "Do You Need Travel Insurance for Japan? 2026 Rules & Cost";
+const H1 = TITLE;
 const DESCRIPTION =
-  "Japan does not require travel insurance for tourists, but JNTO strongly recommends it: uninsured visitors pay the full bill, which can reach ¥10 million.";
+  "Do you need travel insurance for Japan? Not to enter as a tourist, but JNTO strongly recommends it: uninsured visitors pay the full bill, up to ¥10m.";
 const ROUTE = "/guides/money/japan-travel-insurance";
 const PAGE_URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -313,7 +325,7 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Money & Payment", item: "https://www.japan-travel-kit.com/guides/money" },
-                { "@type": "ListItem", position: 4, name: "Japan Travel Insurance", item: PAGE_URL },
+                { "@type": "ListItem", position: 4, name: "Do You Need Travel Insurance for Japan?", item: PAGE_URL },
               ],
             }),
           }}
@@ -335,7 +347,7 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Japan Travel Insurance</span>
+          <span className={styles.breadCurrent}>Do You Need Travel Insurance for Japan?</span>
         </div>
       </div>
 
@@ -349,7 +361,7 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
             you buy, from the government&apos;s own pages.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "MOFA, MHLW, JTA and JNTO sources", "Requirements, cost and cover"].map((t) => (
+            {["MOFA, MHLW, JTA and JNTO sources", "Requirements, cost and cover"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -375,7 +387,7 @@ export default function JapanTravelInsurancePage({ updated }: { updated: PageUpd
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              Japan does not require travel insurance for entry: visa-exempt visitors from MOFA&apos;s 74 countries
+              No — Japan does not require travel insurance for entry: visa-exempt visitors from MOFA&apos;s 74 countries
               and regions face no insurance condition. JNTO still says it is strongly recommended that all travelers
               to Japan get travel insurance, because a visitor without it may be charged the full hospital bill.
               JNTO&apos;s published cases came to <strong>¥7.5 million</strong> and <strong>¥10 million</strong>{" "}
