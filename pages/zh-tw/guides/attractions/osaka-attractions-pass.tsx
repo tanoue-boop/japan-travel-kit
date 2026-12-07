@@ -644,7 +644,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             清單上有些設施休館或只在特定季節開放。{CHECKED}的官方清單顯示：大阪生活今昔館（大阪市立住まいのミュージアム）2026 年 9 月 1 日至 2027 年 1 月 5 日休館，國立國際美術館 2026 年 11 月 4 日至 2027 年 3 月 31 日不適用，OSAKA WHEEL（僅限伊丹機場周遊卡）因維修暫停營運，尚未公布恢復營運日期，大川櫻花遊船只在 3 月 24 日至 4 月 12 日航行。特別展、對號座特急列車、機場利木津巴士，以及適用範圍外的交通，都須另外付費。
           </p>
           <p className={styles.bodyText}>
-            主題樂園請見<Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={LINK}>日本環球影城門票與快速通關攻略</Link>；水族館請見<Link href="/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={LINK}>大阪海遊館門票攻略</Link>。<Link href="/guides/attractions/things-to-do-osaka" hrefLang="en" style={LINK}>大阪景點總整理（英文）</Link>將行程分為使用周遊卡觀光的日子，以及前往日本環球影城或海遊館的日子，<Link href="/zh-tw/guides/attractions" style={LINK}>日本景點門票攻略</Link>則整理其他城市。
+            主題樂園請見<Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={LINK}>環球影城快速通關怎麼買：快通4・快通7 種類與價錢</Link>；水族館請見<Link href="/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={LINK}>大阪海遊館門票攻略</Link>。<Link href="/guides/attractions/things-to-do-osaka" hrefLang="en" style={LINK}>大阪景點總整理（英文）</Link>將行程分為使用周遊卡觀光的日子，以及前往日本環球影城或海遊館的日子，<Link href="/zh-tw/guides/attractions" style={LINK}>日本景點門票攻略</Link>則整理其他城市。
           </p>
         </section>
 
@@ -666,7 +666,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
             { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈門票 2026：票價、營業時間與日落" },
             { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海遊館門票 2026：票價、入場時段與最佳時間" },
-            { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "日本環球影城快速通關 2026：價格與種類比較" },
+            { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 與南海 Rapi:t 比較（2026）：關西機場出發的最佳列車（英文）" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點總整理（2026）：哪些景點適合使用周遊卡？（英文）" },

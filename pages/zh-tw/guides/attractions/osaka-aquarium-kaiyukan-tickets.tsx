@@ -797,7 +797,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             也請留意<strong>未包含</strong>在海遊館官方套票內的景點。<strong>天保山大摩天輪</strong>高 112.5 公尺，是全球規模最大的摩天輪之一，與水族館同在 Harbor Village，但由其他公司營運，所以沒有官方的水族館 + 摩天輪組合，摩天輪請當天購票。如果您的行程包含日本環球影城，可以考慮購買 <strong>Captain Line</strong> 套票：從環球城碼頭搭船 10 分鐘就到水族館門口，可將海灣兩側的景點安排在同一個下午造訪。日本環球影城需要事先預訂的門票與相關項目，請見
             <Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
-              日本環球影城門票與快速通關攻略
+              環球影城快速通關（fast pass）種類與價錢
             </Link>
             ；搭乘渡輪即可抵達海遊館的環球城周邊飯店比較，請見
             <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>
@@ -910,7 +910,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
             { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈門票（2026）：票價、開放時間與最佳時段" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：¥3,500 值得買嗎？附一日行程（英文）" },
-            { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "日本環球影城門票與快速通關（2026）" },
+            { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景點（2026）：哪些景點適合使用大阪周遊卡（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },

@@ -766,9 +766,9 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             最容易產生額外交通費的是前往日本環球影城，因為前往園區要搭 JR 到環球影城站（Universal City），完全不經過大阪地鐵。任何大阪地鐵票都不包含這一段，請用
-            ICOCA 付款，並另外預留交通費；樂園當天的花費見
+            ICOCA 付款，並另外預留交通費；樂園當天的門票與加購花費見
             <Link href="/zh-tw/guides/attractions/usj-tickets-express-pass" style={{ fontWeight: 600 }}>
-              日本環球影城門票與快速通關指南
+              環球影城快速通關種類、價錢與購買方式
             </Link>
             。
           </p>

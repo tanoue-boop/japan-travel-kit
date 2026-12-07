@@ -30,7 +30,7 @@ const DESC =
 
 /** The five zh-tw guides readers open most, linked at the top of the hub. */
 const popularLinks = [
-  { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", label: "大阪：日本環球影城門票與快速通關" },
+  { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", label: "大阪：環球影城快速通關（種類、價錢、購買方式）" },
   { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", label: "東京：澀谷SKY 門票" },
   { href: "/zh-tw/guides/attractions/tokyo-disney-tickets", label: "東京：東京迪士尼門票價格與兒童票" },
   { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", label: "東京：晴空塔門票" },
