@@ -33,6 +33,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import { BorderlessPriceBands, BorderlessTicketRules } from "../../../../components/BorderlessTicketFacts";
 
 // Mirrors the English page (pages/guides/attractions/teamlab-borderless-tickets.tsx) section
 // by section as of 2026-11-20 (task-jtk-20261120-R02). The adult and child figures come from
@@ -48,18 +49,20 @@ const ROUTE = "/ko/guides/attractions/teamlab-borderless-tickets";
 // The English title leads with "teamLab Borderless Tickets 2026" and then "How to Book
 // Timed Entry" (28 Nov 2026), so this one leads with "팀랩 보더리스 티켓 2026" and then the
 // timed-entry booking words. "Planets or Borderless?" belongs to teamlab-tokyo-tickets.
-const TITLE = "팀랩 보더리스 티켓 2026: 시간 지정 입장 예약 방법·가격";
-const H1 = "팀랩 보더리스 티켓 2026: 시간 지정 입장 예약 방법과 가격";
+// 7 Dec 2026 (R01): follows the English title — the adult band off the official ticket
+// calendar, then "how to book"; the H1 is the same string.
+const TITLE = "팀랩 보더리스 티켓 2026: ¥3,400~¥5,800·예약";
+const H1 = TITLE;
 const DESC =
-  "팀랩 보더리스 티켓 2026: 공식 사이트 5단계·클룩 4단계로 시간 지정 입장 예약. 성인 ¥3,400부터, 2개월 전 1일경 판매 시작.";
+  "팀랩 보더리스 티켓: 성인 ¥3,400~¥5,800(날짜·시간별), 4~12세 ¥1,500. 시간 지정 입장 사전 예약, 당일권은 잔여분만.";
 
 const BORDERLESS_URL = koTeamlabBorderless.url;
 const GYG_SLUG = "ko-teamlab-borderless-tickets";
 
 const P = PRICES.teamlabBorderless;
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, "ko");
-const HOURS_CHECKED_ISO = "2026-11-28";
+const HOURS_CHECKED_ISO = "2026-12-07";
 const HOURS_CHECKED = dateLabel(HOURS_CHECKED_ISO, "ko");
 const OFFICIAL_URL = "https://www.teamlab.art/e/tokyo/";
 const FAQ_URL = "https://www.teamlab.art/faq/tokyo/";
@@ -80,7 +83,7 @@ const priceRows = [
     ticket: "성인(만 18세 이상)",
     price: ADULT,
     varies: "예 — 날짜와 입장 시간대에 따라",
-    note: "¥3,400은 최저 요금이며, 실제 요금은 방문 날짜에 따라 달라집니다. 결제 전에 본인 날짜의 금액을 확인하세요",
+    note: "2027년 2월 28일까지 ¥3,400~¥5,800(공식 달력). 결제 전에 본인 날짜의 금액을 확인하세요",
   },
   { ticket: "만 13~17세", price: "¥2,800", varies: "아니요 — 고정", note: "연령 확인이 필요할 수 있으니 신분증을 지참하세요" },
   { ticket: "만 4~12세", price: CHILD, varies: "아니요 — 고정", note: "어느 날짜를 골라도 같습니다" },
@@ -155,12 +158,12 @@ const hoursRows = [
   { item: "마지막 입장", detail: "폐관 1시간 전 — 21:00 폐관이면 20:00까지 입장", source: `teamlab.art, ${HOURS_CHECKED}` },
   {
     item: "단축・연장 운영일",
-    detail: "2026년 12월 26~30일은 22:00 폐관, 2027년 1월 26일은 17:00 폐관",
+    detail: "2026년 12월 26~30일은 22:00 폐관, 2027년 2월 9일·16일은 17:00 폐관",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
     item: "휴관일",
-    detail: "2026년 11월 24일(화), 12월 8일(화), 2027년 1월 13일(수), 1월 19일(화)",
+    detail: "2026년 12월 8일(화), 2027년 1월 13일(수), 1월 19일(화), 2월 2일(화), 2월 17일(수)~18일(목)",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
@@ -277,7 +280,7 @@ const whoFor = [
   },
   {
     title: "클룩을 고른다면",
-    desc: "자국 통화로 결제할 수 있는 이해하기 쉬운 예약 화면을 원하고, 일본 외 발급 카드로 지불하며, 전자 티켓을 다른 예약과 같은 앱에 두고 싶은 경우입니다. 클룩은 팀랩의 공식 티켓 판매 파트너이므로 같은 입장권이고, 구매 경로만 다릅니다.",
+    desc: "자국 통화로 결제할 수 있는 이해하기 쉬운 예약 화면을 원하고, 일본 외 발급 카드로 지불하며, 전자 티켓을 다른 예약과 같은 앱에 두고 싶은 경우입니다. 팀랩은 공식 사이트와 온라인 예약 사이트에서 티켓을 판다고 안내하며, 클룩은 그중 하나입니다. 결제 전에 옵션별 변경 조건을 확인하세요.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="6" width="20" height="12" rx="2" />
@@ -309,7 +312,7 @@ const officialSteps = [
 ];
 
 const klookSteps = [
-  { name: "클룩의 팀랩 보더리스 상품 페이지 열기", text: "클룩은 팀랩이 안내하는 또 하나의 공식 판매처입니다. 아래 버튼을 이용하세요." },
+  { name: "클룩의 팀랩 보더리스 상품 페이지 열기", text: "팀랩은 온라인 예약 사이트에서도 티켓을 판다고 안내하며, 클룩은 그중 하나입니다. 아래 버튼을 이용하세요." },
   { name: "날짜와 티켓 옵션 고르기", text: "상품 페이지에 나오는 날짜와 옵션을 고릅니다. 요금은 자국 통화로 표시됩니다." },
   { name: "시간을 고르고 조건 읽기", text: "옵션이 요구하면 입장 시간을 고르고, 결제 전에 해당 옵션의 변경・취소 조건을 읽으세요." },
   { name: "결제하고 바우처 보관", text: "결제하면 예약이 클룩 계정에 남습니다. 바우처의 입장 안내를 따르세요." },
@@ -390,26 +393,28 @@ const tripPrep: KlookTripPrepItem[] = [
 
 // The five questions mirror the English page (Search Console queries, 28 days to 25 Nov
 // 2026). Time needed, children and Klook vs official are answered in the body.
+// 7 Dec 2026: same five questions as the English page (price first, cancel/change added,
+// the at-the-door answer folded into the sold-out one).
 const faqItems: FaqItem[] = [
   {
+    q: "팀랩 보더리스 티켓은 얼마인가요?",
+    a: `${CHECKED}에 확인한 공식 티켓 달력 기준으로 2026년 12월 1일~2027년 2월 28일 성인(만 18세 이상)은 날짜와 입장 시간에 따라 ¥3,400~¥5,800입니다. 가장 싼 구간은 1월 25일~2월 7일, 가장 비싼 구간은 12월 26일~1월 2일입니다. 만 13~17세 ¥2,800, 만 4~12세 ¥1,500, 만 3세 이하 무료는 날짜와 관계없이 같습니다. Flexible Pass는 ¥12,000이고, 현장에서 사면 성인은 ¥200이 더 붙습니다.`,
+  },
+  {
     q: "팀랩 보더리스 시간 지정 티켓은 어떻게 예약하나요?",
-    a: `공식 사이트에서는 5단계입니다. teamlab.art/e/tokyo에서 티켓 달력을 열고, 날짜를 골라 성인 요금(¥3,400부터)을 확인하고, 입장 시간이 있는 Entrance Pass(또는 시간 지정이 없는 ¥12,000 Flexible Pass)를 고르고, 카드나 PayPay로 결제한 뒤, 확인 메일의 티켓을 입구에서 보여 줍니다. 또 하나의 공식 판매처인 클룩에서는 상품 페이지 열기, 날짜・옵션 선택, 시간 선택과 조건 확인, 결제의 4단계입니다. 요금과 규정은 ${CHECKED} 공식 사이트 기준입니다.`,
+    a: `공식 사이트에서는 5단계입니다. teamlab.art/e/tokyo에서 티켓 달력을 열고, 날짜를 골라 성인 요금 구간을 확인하고, 입장 시간이 있는 Entrance Pass(또는 시간 지정이 없는 ¥12,000 Flexible Pass)를 고르고, 카드나 PayPay로 결제한 뒤, 확인 메일의 티켓을 입구에서 보여 줍니다. 팀랩이 티켓을 판다고 안내하는 온라인 예약 사이트 중 하나인 클룩에서는 상품 페이지 열기, 날짜・옵션 선택, 시간 선택과 조건 확인, 결제의 4단계입니다. 요금과 규정은 ${CHECKED} 공식 사이트 기준입니다.`,
   },
   {
     q: "팀랩 보더리스 티켓은 언제부터 예매할 수 있나요?",
-    a: `입장일 2개월 전, 매월 1일경에 판매가 시작됩니다. 2027년 1월 방문이라면 2026년 11월 1일경입니다. ${CHECKED}에 확인한 팀랩 FAQ는 티켓이 매진될 수 있으니 일정이 정해지는 대로 구매하라고 권합니다. 당일 티켓은 남아 있을 때만 온라인이나 현장에서 살 수 있습니다.`,
+    a: `입장일 2개월 전, 매월 1일경에 판매가 시작됩니다. 지금은 2027년 2월까지 판매 중이며, 공식 티켓 스토어에 따르면 2027년 3월분은 2026년 12월 24일 12:00에 판매를 시작합니다(예정). ${CHECKED}에 확인한 팀랩 FAQ는 티켓이 매진될 수 있으니 일정이 정해지는 대로 구매하라고 권합니다.`,
   },
   {
-    q: "팀랩 보더리스 티켓은 온라인으로 얼마인가요?",
-    a: `${CHECKED}에 확인한 공식 티켓 사이트 기준으로 성인(만 18세 이상) ¥3,400부터, 만 13~17세 ¥2,800, 만 4~12세 ¥1,500, 만 3세 이하 무료, 장애인 ¥1,700부터(동반 1명 같은 요금)입니다. 성인과 장애인 요금은 날짜와 시간대에 따라 바뀌므로 ¥3,400은 최저 금액입니다. Flexible Pass는 ¥12,000이고, 현장에서 사면 성인은 ¥200이 더 붙습니다.`,
-  },
-  {
-    q: "팀랩 보더리스 티켓을 현장에서 살 수 있나요?",
-    a: `남은 자리가 있으면 살 수 있습니다. ${CHECKED}에 확인한 팀랩 FAQ에 따르면 당일 티켓은 매진되지 않았을 때 공식 티켓 사이트에서 팔고, 현장에서도 다른 요금(성인 ¥200 추가)으로 팝니다. 티켓은 매진될 수 있으므로 현장 구매는 계획이 아니라 대안입니다.`,
+    q: "팀랩 보더리스 티켓은 취소나 변경이 되나요?",
+    a: `취소는 할 수 없습니다. 공식 사이트에서 산 티켓은 날짜·시간을 최대 3회 바꿀 수 있으며, 엔트런스 패스는 입장 시간 2시간 전, 플렉서블 패스는 최종 입장 2시간 전까지입니다. 매진된 날짜나 다른 티켓 종류로는 바꿀 수 없고, 가격이 다른 날로 바꾸면 새 가격을 결제한 뒤 원래 금액을 환불받습니다. 재입장은 불가입니다(팀랩 FAQ, ${CHECKED}).`,
   },
   {
     q: "팀랩 보더리스가 매진이면 어떻게 하나요?",
-    a: `공식 달력에서 다른 날짜나 입장 시간을 찾고, 팀랩이 안내하는 또 하나의 공식 판매처인 클룩도 확인하세요. ${CHECKED}에 확인한 팀랩 FAQ에 따르면 당일 티켓은 남아 있을 때만 온라인이나 현장에서 팔고, 공식 티켓의 날짜 변경은 새 날짜・시간이 매진이면 할 수 없습니다.`,
+    a: `공식 달력에서 다른 날짜나 입장 시간을 찾고, 클룩 같은 온라인 예약 사이트도 확인하세요. 당일 티켓은 남아 있을 때만 공식 티켓 사이트와 현장(성인 +¥200)에서 팝니다. ${CHECKED} 기준 공식 달력에는 2026년 12월 7일~2027년 2월 28일 중 매진 표시된 날짜가 없었고, 12월 7일은 '잔여 적음'이었습니다.`,
   },
 ];
 
@@ -464,11 +469,11 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>팀랩 보더리스 티켓</strong>은 공식 판매처인 teamlab.art나 클룩에서 날짜와{" "}
-          <strong>입장 시간(시간 지정 입장)</strong>을 골라 온라인으로 결제하며, 판매는{" "}
-          <strong>입장일 2개월 전, 매월 1일경</strong>에 시작됩니다. 성인은 날짜와 회차에 따라{" "}
-          <strong>¥3,400부터</strong>, 만 13~17세 ¥2,800, 만 4~12세 ¥1,500이고 만 4세 미만은 무료입니다(공식 사이트,{" "}
-          {CHECKED} 확인). 당일 티켓은 남은 자리가 있을 때만 온라인이나 현장(성인 +¥200)에서 팝니다.
+          <strong>팀랩 보더리스 티켓</strong>은 성인 <strong>¥3,400~¥5,800</strong>으로 날짜와 입장 시간에 따라
+          정해집니다(2026년 12월 1일~2027년 2월 28일 공식 달력, {CHECKED} 확인. 내 날짜는 teamlab.art에서 확인).
+          티켓은 <strong>날짜·시간 지정이며 온라인으로 미리 구매</strong>하고, 판매는 입장일 2개월 전 매월 1일경에
+          시작됩니다. <strong>당일 티켓</strong>은 남은 자리가 있을 때만 온라인이나 현장(성인 +¥200)에서 팔며, 만
+          13~17세 ¥2,800, 만 4~12세 ¥1,500, 만 4세 미만은 무료입니다.
         </p>
         <p className={styles.bodyText}>
           어느 미술관으로 갈지 아직 고민 중이라면{" "}
@@ -502,7 +507,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             최종 확인: {CHECKED_ISO} —{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a>(티켓 종류,
-            요금, 결제, 공식 판매처)와{" "}
+            요금, 결제, 판매처)와{" "}
             <a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a>(판매 시작,
             티켓 수령, 인쇄, 날짜 변경). 기본 요금과 최대 3회 날짜 변경을 원하면 공식 사이트, 자국 통화 결제를
             원하면 클룩이며 클룩에서는 옵션별 변경 조건이 적용됩니다.
@@ -524,7 +529,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>성인 티켓</p>
-                <p className={styles.verdictStatValue}>¥3,400부터</p>
+                <p className={styles.verdictStatValue}>¥3,400~¥5,800</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>입장 방식</p>
@@ -608,14 +613,20 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             가지고 들어갈 수 없어 짐 보관 공간에 맡깁니다(공식 FAQ, {CHECKED}).
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>성인 요금의 변동 폭은 공개되지 않습니다.</strong> 팀랩이 내놓는 것은 가격표가
-            아니라 시작 금액과 달력이므로, 정직한 가이드라면 팀랩 보더리스의 토요일 저녁이 얼마인지 말할 수
-            없습니다. 그 가격 범위를 제시하는 페이지가 있다면 근거 없이 지어낸 수치입니다. ¥3,400을 최저 요금으로 보고, 여행에
-            넣을 수 있는 모든 날짜로 공식 달력을 열어 금액을 비교한 뒤 결제하세요. 가격을 낮추려면 더 저렴한
+            <strong>성인 요금의 변동 폭은 공식 티켓 달력에 나와 있습니다.</strong> 날짜마다 ¥3,400~¥4,600부터
+            ¥4,600~¥5,800까지 7개 구간 중 하나로 색이 칠해져 있습니다({CHECKED} 확인). 어느 날짜가 어느 구간인지는
+            아래 표에 정리했습니다. 여행에 넣을 수 있는 모든 날짜로 공식 달력을 열어 금액을 비교한 뒤 결제하세요. 가격을 낮추려면 더 저렴한
             판매처를 찾기보다 방문 날짜를 하루 옮겨 보세요. 가격을 정하는 것은 날짜와
             시간대이기 때문입니다.
           </p>
         </section>
+
+        <BorderlessPriceBands locale="ko" />
+        <div className={styles.pickCtaRow} style={{ marginTop: "-0.5rem", marginBottom: "2rem" }}>
+          <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+            내 날짜의 팀랩 보더리스 가격 확인 →
+          </KlookLink>
+        </div>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>예약 전에</span>
@@ -749,7 +760,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBorderless} />
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            클룩은 팀랩의 공식 티켓 판매 파트너이고, GetYourGuide는 원하던 시간대가 사라졌을 때 한 번 더
+            팀랩은 공식 사이트와 온라인 예약 사이트에서 티켓을 판다고 안내합니다. 클룩은 그중 하나이고, GetYourGuide는 원하던 시간대가 사라졌을 때 한 번 더
             찾아볼 곳입니다. 이 페이지에는 둘 다 가격을 적지 않았습니다. 둘 다 날짜별로 가격이 매겨지므로,
             이 페이지의 금액을 포함해 대표 금액을 믿지 말고 달력을 여세요.
           </p>
@@ -759,7 +770,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>매진</span>
           <h2 className={styles.sectionTitle}>팀랩 보더리스가 매진이면 어떻게 하나요?</h2>
           <p className={styles.bodyText}>
-            공식 달력에서 다른 날짜나 입장 시간을 찾고, 또 하나의 공식 판매처인 클룩도 확인하세요. 당일 티켓은 남은
+            공식 달력에서 다른 날짜나 입장 시간을 찾고, 클룩 같은 온라인 예약 사이트도 확인하세요. 당일 티켓은 남은
             자리가 있을 때만 온라인이나 현장에서 팝니다. 팀랩은 대기 명단도, 회차가 언제 마감되는지도 공개하지 않습니다(FAQ,{" "}
             {CHECKED}).
           </p>
@@ -769,6 +780,8 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <li><strong>이미 티켓이 있다면:</strong> 새 날짜・시간이 매진이면 공식 티켓의 날짜 변경은 할 수 없습니다.</li>
           </ul>
         </section>
+
+        <BorderlessTicketRules locale="ko" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>회차</span>
@@ -804,7 +817,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             최종 확인: {CHECKED_ISO} —{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a>(티켓 안내)와{" "}
             <a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a>. 원하는 회차가 한
-            공식 판매처에서 사라졌다면, 현장에 기대기 전에 다른 공식 판매처도 확인하세요.
+            판매처에서 사라졌다면, 현장에 기대기 전에 다른 판매처도 확인하세요.
           </p>
         </section>
 
@@ -813,7 +826,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>팀랩 보더리스는 클룩과 공식 사이트 중 어디가 더 좋나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             어느 쪽도 원래 더 싸지 않습니다. 같은 입장권이고 같은 날짜・회차 달력으로 가격이 정해집니다. 유연성(최대
-            3회 날짜 변경)은 공식 사이트, 결제 편의(자국 통화, 해외 카드, 앱 하나로 관리)는 클룩이 낫습니다. 클룩은 팀랩의 공식 티켓 판매 파트너이므로 어느 구매 경로를 거쳐도 입장권은 같습니다. 차이가 나는 것은
+            3회 날짜 변경)은 공식 사이트, 결제 편의(자국 통화, 해외 카드, 앱 하나로 관리)는 클룩이 낫습니다. 팀랩 티켓 안내에 따르면 티켓은 공식 사이트와 온라인 예약 사이트에서 팔며, 어느 구매 경로를 거쳐도 입장권은 같습니다. 차이가 나는 것은
             결제 절차, 날짜 변경 조건, 당일까지 미뤘을 때의 가격입니다. GetYourGuide에서도 팀랩 보더리스를 팔지만 아래
             열은 일부러 비워 두었습니다. 무엇이 확인되었고 무엇이 확인되지 않았는지는 표 아래 주석을 보세요.
           </p>
@@ -882,8 +895,8 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </p>
           <ul className={styles.bodyList}>
             <li><strong>여기서 공식 사이트가 중요한 이유:</strong> 기본 요금은 팀랩 자체 달력에 있고, 3회 무료 날짜 변경은 직접 산 티켓에만 있습니다. 판매 플랫폼은 같은 입장권을 자체 조건으로 팝니다.</li>
-            <li><strong>그 밖의 정식 경로:</strong> 클룩은 팀랩의 공식 티켓 판매 파트너이므로, 클룩 티켓은 다른 구매 경로에서 산 같은 입장권입니다. 비공식 경로도 아니고 정가에 웃돈을 붙여 파는 것도 아닙니다.</li>
-            <li><strong>직접 사도 얻지 못하는 것:</strong> 할인입니다. 성인 금액은 날짜와 시간대가 정하고, 그 달력은 모든 공식 판매처 뒤에 있는 같은 달력입니다.</li>
+            <li><strong>그 밖의 정식 경로:</strong> 팀랩 티켓 안내에 따르면 온라인 예약 사이트에서도 티켓을 팝니다. 클룩 티켓은 다른 구매 경로에서 산 같은 입장권이며, 클룩 자체 약관이 적용됩니다.</li>
+            <li><strong>직접 사도 얻지 못하는 것:</strong> 할인입니다. 성인 금액은 날짜와 시간대가 정하고, 그 달력은 모든 판매처 뒤에 있는 같은 달력입니다.</li>
             <li><strong>직접 구매할 때 생길 수 있는 문제:</strong> 카드 결제 거절입니다. 일본식 결제 화면은 방문객이 판매 플랫폼으로 가는 흔한 이유이고, 해외 카드로 결제할 수 있는 판매처를 쓰는 것은 실수가 아니라 합리적인 해결책입니다.</li>
           </ul>
           <p className={styles.bodyText}>
@@ -980,8 +993,8 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>팀랩 보더리스 시간대를 예약하세요</h2>
             <p className={styles.ctaBannerDesc}>
-              시간 지정 입장이라는 것은, 원하는 시간대가 매진될 수 있다는 뜻입니다. 클룩은 팀랩의
-              공식 티켓 판매 파트너로, 자국 통화로 결제하고 전자 티켓을 휴대폰으로 받습니다.
+              시간 지정 입장이라는 것은, 원하는 시간대가 매진될 수 있다는 뜻입니다. 클룩에서도 같은
+              시간 지정 입장권을 팔며, 자국 통화로 결제하고 전자 티켓을 휴대폰으로 받습니다.
             </p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

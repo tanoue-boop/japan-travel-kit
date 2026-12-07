@@ -481,7 +481,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           <ul className={styles.bodyList}>
             <li><strong>What you pay per hour is high.</strong> ¥3,600–¥5,800 for 1.5–2 hours is more than twice the ¥1,500 Tokyo Tower Main Deck and well above Shibuya Sky&apos;s {PRICES.shibuyaSky.adult.split(" / ")[0]} daytime online ticket, both of which you can linger in. You are paying for something you cannot see anywhere else, not for length — compare the figures on our <Link href="/guides/attractions/japan-attraction-ticket-prices">Japan attraction ticket prices</Link> table.</li>
             <li><strong>The entry cost is time, not just money.</strong> The official store warns of a 30 to 60 minute wait to be admitted, on top of the barefoot changeover.</li>
-            <li><strong>It is the most physical museum in Tokyo.</strong> Barefoot throughout, water to adult knee height, mirrored floors. If that sounds like an ordeal rather than an experience, Borderless in Azabudai is the same collective without the water.</li>
+            <li><strong>It is the most physical museum in Tokyo.</strong> Barefoot throughout, water to adult knee height, mirrored floors. If that sounds like an ordeal rather than an experience, Borderless in Azabudai is the same collective without the water — prices by date and booking steps are in our <Link href="/guides/attractions/teamlab-borderless-tickets">teamLab Borderless tickets</Link> guide.</li>
             <li><strong>It is weatherproof and it suits children.</strong> Indoors, under-4s free, and the thing children remember from the trip more often than the temples.</li>
             <li><strong>It cannot be rescued on the day.</strong> No on-site sales means a full calendar is final. The cost of getting this wrong is the whole plan for that afternoon, which is the real argument for booking it first.</li>
           </ul>
@@ -864,7 +864,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Borderless Tickets (2026): Price, How to Book and Time Slots</p>
+                <p className={styles.relatedTitle}>teamLab Borderless Tickets 2026: ¥3,400–¥5,800 & How to Book</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

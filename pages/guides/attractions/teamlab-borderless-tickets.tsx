@@ -13,6 +13,7 @@ import { GygCompareButton } from "../../../components/GygCompare";
 import { gygTeamlabBorderless, GYG_CHECKED_AT } from "../../../lib/gyg-links";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { BorderlessPriceBands, BorderlessTicketRules } from "../../../components/BorderlessTicketFacts";
 
 // CTA link — Klook affiliate redirect (teamLab Borderless admission ticket), shared with
 // the ticket price table.
@@ -29,11 +30,15 @@ const SAME_DAY_CARDS = borderlessSameDayCards("en", teamlabBorderlessTripPrep())
 // carry that date. On 28 November 2026 (task-jtk-20261128-R02) the same __NEXT_DATA__ and
 // the FAQ were read again: every segment, the hours (08:30–21:00, 17:00 on 26 Jan, 22:00
 // on 26–30 Dec), the four closed days and the FAQ answers were unchanged, so every table
-// on the page now carries 28 Nov 2026.
+// on the page now carries 28 Nov 2026. On 7 December 2026 (task-jtk-20261207-R01) both were
+// read again: the segments were unchanged; the hours now list 17:00 closes on 9 and 16 Feb
+// (26 Jan is gone) and six closed days to 18 Feb; and teamlab.art no longer names Klook —
+// the ticket notes say "the official website and online booking sites", so the page no
+// longer calls Klook an official partner. Price bands and ticket rules: components/BorderlessTicketFacts.
 const P = PRICES.teamlabBorderless;
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = checkedLabel(CHECKED_ISO);
-const HOURS_CHECKED_ISO = "2026-11-28";
+const HOURS_CHECKED_ISO = "2026-12-07";
 const HOURS_CHECKED = checkedLabel(HOURS_CHECKED_ISO);
 const OFFICIAL_URL = "https://www.teamlab.art/e/tokyo/";
 const FAQ_URL = "https://www.teamlab.art/faq/tokyo/";
@@ -55,19 +60,25 @@ const ADDRESS_CHECKED = checkedLabel("2026-10-26");
 // "& Price", because the full H1 runs to 64 characters and the 60-character limit
 // keeps "How to Book Timed Entry" — the 86-impression query — over the price word,
 // which the description carries instead.
-const TITLE = "teamLab Borderless Tickets 2026: How to Book Timed Entry";
-const H1 = "teamLab Borderless Tickets 2026: How to Book Timed Entry & Price";
+// 7 Dec 2026 (R01, fourth pass): Google was showing the page under its slug ("teamlab
+// borderless tickets") although the built <title> was correct and single, so the title and
+// the H1 are now the same string, and it carries the adult price band read off the official
+// ticket calendar (¥3,400–¥5,800 for 1 Dec 2026–28 Feb 2027). 60 characters; the site adds
+// no " | Japan Travel Kit" suffix.
+const TITLE = "teamLab Borderless Tickets 2026: ¥3,400–¥5,800 & How to Book";
+const H1 = TITLE;
 const DESC =
-  "teamLab Borderless tickets 2026: book timed entry in 5 steps on teamlab.art or 4 on Klook. Adults from ¥3,400; sales open ~1st of month, 2 months ahead.";
+  "teamLab Borderless tickets 2026: adults ¥3,400–¥5,800 by date and time slot, ages 4–12 ¥1,500. Book timed entry ahead; same-day only if not sold out.";
 
 // `varies` is the column that stops the ¥3,400 being read as a price: only the adult and
-// disability tiers move with the date, and teamLab publishes no range for how far.
+// disability tiers move with the date; the range per date is on the ticket calendar
+// (components/BorderlessTicketFacts, 7 Dec 2026).
 const priceRows = [
   {
     ticket: "Adult (18 and over)",
     price: P.adult,
     varies: "Yes — by date and admission slot",
-    note: "¥3,400 is the floor, not the price: check the figure for your own date before you pay",
+    note: "¥3,400–¥5,800 on dates to 28 Feb 2027 (official calendar); check your own date before you pay",
   },
   { ticket: "Ages 13–17", price: "¥2,800", varies: "No — flat", note: "Bring ID if you look older" },
   { ticket: "Ages 4–12", price: P.child, varies: "No — flat", note: "Fixed whatever date you pick" },
@@ -106,6 +117,11 @@ const saleRows = [
     source: "The FAQ rule applied",
   },
   {
+    item: "March 2027 dates",
+    detail: "On sale at 12:00 on 24 December 2026 (tentative), per the official ticket store on 7 December 2026",
+    source: "Ticket store",
+  },
+  {
     item: "Do they sell out?",
     detail: "Yes — teamLab says tickets can sell out and recommends buying as soon as your dates are set",
     source: "teamlab.art FAQ",
@@ -126,7 +142,7 @@ const saleRows = [
     source: "teamlab.art FAQ",
   },
   {
-    item: "Bought on Klook or elsewhere",
+    item: "Bought on Klook or another booking site",
     detail: "The reseller's own terms apply — teamLab says to check them",
     source: "teamlab.art FAQ",
   },
@@ -145,12 +161,12 @@ const hoursRows = [
   { item: "Last entry", detail: "One hour before closing — a 21:00 close means in by 20:00", source: `teamlab.art, ${HOURS_CHECKED}` },
   {
     item: "Shorter and longer days",
-    detail: "22:00 close on 26–30 December 2026; 17:00 close on 26 January 2027",
+    detail: "22:00 close on 26–30 December 2026; 17:00 close on 9 and 16 February 2027",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
     item: "Closed days",
-    detail: "Tuesday 24 November and Tuesday 8 December 2026; Wednesday 13 January and Tuesday 19 January 2027",
+    detail: "Tuesday 8 December 2026; Wednesday 13 January, Tuesday 19 January, Tuesday 2 February, and Wednesday 17–Thursday 18 February 2027",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
@@ -277,7 +293,7 @@ const whoFor = [
   },
   {
     title: "Buy on Klook if…",
-    desc: "You'd rather check out in your own currency, in English, with a card issued outside Japan and an e-ticket in the app alongside your other bookings. Klook is an official teamLab ticketing partner, so it's the same admission — just a different counter.",
+    desc: "You'd rather check out in your own currency, in English, with a card issued outside Japan and an e-ticket in the app alongside your other bookings. teamLab's ticket notes say tickets are sold on its official website and on online booking sites, and Klook is one of those sites — check the option's own change terms before paying.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="6" width="20" height="12" rx="2" />
@@ -329,7 +345,7 @@ const officialSteps = [
 const klookSteps = [
   {
     name: "Open the teamLab Borderless listing on Klook",
-    text: "Klook is the other official sales site teamLab names; use the button below these steps.",
+    text: "teamLab says tickets are also sold on online booking sites, and Klook is one; use the button below these steps.",
   },
   {
     name: "Pick the date and the ticket option",
@@ -393,26 +409,28 @@ const slotRows = [
 
 // Five questions, matching the queries that land on this page in Search Console (28 days
 // to 25 Nov 2026). Time needed, children and Klook vs official are answered in the body.
+// 7 Dec 2026: the at-the-door answer moved into the sold-out one, and "Can I cancel or
+// change…" took its place (official FAQ point; the body answers it in a table).
 const faqItems = [
   {
+    q: "How much do teamLab Borderless tickets cost?",
+    a: `On the official ticket calendar, checked on ${CHECKED}: adults (18+) pay ¥3,400–¥5,800 depending on the date and admission time for dates from 1 December 2026 to 28 February 2027 — cheapest 25 January–7 February, dearest 26 December–2 January. Ages 13–17 pay ¥2,800, ages 4–12 ¥1,500 and children 3 and under are free on every date. The Flexible Pass is ¥12,000, and buying on site costs ¥200 more for an adult.`,
+  },
+  {
     q: "How do I book teamLab Borderless timed entry tickets?",
-    a: `In five steps on the official site: open the ticket calendar at teamlab.art/e/tokyo, pick a date and read its adult price (from ¥3,400), choose an Entrance Pass with an admission time (or the ¥12,000 Flexible Pass with none), pay by card or PayPay, and show the ticket from your confirmation email at the entrance. On Klook, the other official sales site, it is four: open the listing, pick the date and option, pick the time and read the terms, then pay. Prices and rules as listed on the official site on ${CHECKED}.`,
+    a: `In five steps on the official site: open the ticket calendar at teamlab.art/e/tokyo, pick a date and read its adult price band, choose an Entrance Pass with an admission time (or the ¥12,000 Flexible Pass with none), pay by card or PayPay, and show the ticket from your confirmation email at the entrance. On Klook, one of the online booking sites teamLab says also sell tickets, it is four: open the listing, pick the date and option, pick the time and read the terms, then pay. Prices and rules as listed on the official site on ${CHECKED}.`,
   },
   {
     q: "When do teamLab Borderless tickets go on sale?",
-    a: `Around the 1st of the month, two months before your admission date — so a January 2027 visit goes on sale around 1 November 2026. teamLab's FAQ, read on ${CHECKED}, says tickets can sell out and recommends buying as soon as your dates are set; same-day tickets are sold online or on site only if any remain.`,
+    a: `Around the 1st of the month, two months before your admission date — February 2027 is on sale now, and the official ticket store says March 2027 goes on sale at 12:00 on 24 December 2026 (tentative). teamLab's FAQ, read on ${CHECKED}, says tickets can sell out and recommends buying as soon as your dates are set.`,
   },
   {
-    q: "How much do teamLab Borderless tickets cost online?",
-    a: `On the official ticket site, checked on ${CHECKED}: adults (18+) from ¥3,400, ages 13–17 ¥2,800, ages 4–12 ¥1,500, children 3 and under free, and visitors with a disability from ¥1,700 (one companion at the same rate). Adult and disability prices change with the date and time slot, so ¥3,400 is the floor. The Flexible Pass is ¥12,000, and buying on site costs ¥200 more for an adult.`,
-  },
-  {
-    q: "Can I buy teamLab Borderless tickets at the door?",
-    a: `Yes, while slots remain. teamLab's FAQ, read on ${CHECKED}, says same-day tickets are sold on the official ticket site if not sold out, and on site at a different price — an adult pays ¥200 more. Tickets can sell out, so the door is a fallback rather than a plan.`,
+    q: "Can I cancel or change a teamLab Borderless ticket?",
+    a: `Tickets cannot be cancelled. A ticket bought on the official site can be moved to another date and time up to 3 times — an Entrance Pass until 2 hours before its entry time, a Flexible Pass until 2 hours before last entry — but not to a sold-out date or another ticket type; if the new date's price differs, you pay the new price and the original is refunded. Re-entry is not permitted (teamLab FAQ, ${CHECKED}).`,
   },
   {
     q: "What if teamLab Borderless is sold out?",
-    a: `Check the official calendar for another date or admission time, and check Klook, the other official sales site teamLab names. teamLab's FAQ (${CHECKED}) says same-day tickets are sold online or on site only if any remain, and a date change on an official ticket is refused when the new slot is sold out.`,
+    a: `Check the official calendar for another date or admission time, and check an online booking site such as Klook. Same-day tickets are sold on the official ticket site and at the door (adult +¥200) only if any remain. On ${CHECKED} no date from 7 December 2026 to 28 February 2027 was marked sold out on the official calendar, and 7 December showed "A few left".`,
   },
 ];
 
@@ -529,12 +547,12 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
         {/* The answer, in one paragraph, before anything else in the body — the hero
             subtitle above describes the page, it does not answer the question. */}
         <p className={styles.bodyText}>
-          To book <strong>teamLab Borderless tickets</strong>, pick a date and an <strong>admission time (timed
-          entry)</strong> on teamlab.art or Klook, the two official sales sites, and pay online; tickets{" "}
-          <strong>go on sale around the 1st of the month, two months before</strong> the visit. Adults pay{" "}
-          <strong>from ¥3,400</strong> depending on the date and slot, ages 13–17 ¥2,800, ages 4–12 ¥1,500, and
-          under-4s enter free (official site, checked {CHECKED}). Same-day tickets are sold online or at the door
-          (adult +¥200) only while slots remain.
+          An adult <strong>teamLab Borderless ticket costs ¥3,400–¥5,800</strong>, set by the date and admission
+          time (official calendar for 1 December 2026–28 February 2027, checked {CHECKED}; confirm your date on
+          teamlab.art). Tickets are <strong>date- and time-specified and bought online in advance</strong>, with
+          sales opening around the 1st of the month two months ahead. <strong>Same-day tickets</strong> are sold
+          online or at the door (adult +¥200) only if any remain; ages 13–17 pay ¥2,800, ages 4–12 ¥1,500 and
+          under-4s enter free.
         </p>
         <p className={styles.bodyText}>
           Still choosing which museum to book? Our{" "}
@@ -571,7 +589,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {CHECKED_ISO} —{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a> (ticket
-            types, prices, payment, official sales sites) and{" "}
+            types, prices, payment, where tickets are sold) and{" "}
             <a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a> (sale date,
             ticket delivery, printing, date changes). Use the official site for the base price and up to 3 date
             changes; use Klook for an own-currency checkout, where the option&apos;s own change terms apply.
@@ -597,7 +615,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Adult ticket</p>
-                <p className={styles.verdictStatValue}>from ¥3,400</p>
+                <p className={styles.verdictStatValue}>¥3,400–¥5,800</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Entry</p>
@@ -688,14 +706,22 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             (official FAQ, {CHECKED}).
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>How far the adult price moves is not published.</strong> teamLab prints a starting figure
-            and a calendar, not a price list, so no honest guide can tell you what a Saturday evening in
-            Borderless costs — and any page that quotes you a range for one has made it up. Treat ¥3,400 as the
-            floor, open the official calendar for every date your trip could absorb, and compare the figures
-            before you pay. Shifting the visit by a day is the lever here; shopping for a cheaper seller is
-            not, because the date and the slot set the price.
+            <strong>How far the adult price moves is on the official ticket calendar.</strong> It colours each
+            date with one of seven bands, from ¥3,400–¥4,600 to ¥4,600–¥5,800 (checked {CHECKED}); the table
+            below lists which dates fall in which band. Open the calendar for every date your trip could absorb
+            and compare before you pay. Shifting the visit by a day is the lever here; shopping for a cheaper
+            seller is not, because the date and the slot set the price.
           </p>
         </section>
+
+        {/* 7 Dec 2026: the adult band for every date on sale, off the official ticket calendar,
+            with the Klook button directly under it. */}
+        <BorderlessPriceBands locale="en" />
+        <div className={styles.pickCtaRow} style={{ marginTop: "-0.5rem", marginBottom: "2rem" }}>
+          <KlookLink href={BORDERLESS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+            Check teamLab Borderless prices for your date →
+          </KlookLink>
+        </div>
 
         {/* Hours, the calendar and how long to allow — the table the rest of the day is
             built on, with each row's source and read date in its own column. */}
@@ -839,7 +865,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             <GygCompareButton slug="teamlab-borderless-tickets" listing={gygTeamlabBorderless} />
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Klook is an official teamLab ticketing partner; GetYourGuide is there as a second place to look when
+            teamLab says tickets are sold on its official website and on online booking sites; Klook is one, and GetYourGuide is there as a second place to look when
             the slot you wanted has gone. Neither carries a price on this page — both price by date, so open the
             calendar rather than trusting a headline figure, including the one on this page.
           </p>
@@ -851,8 +877,8 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>Sold out</span>
           <h2 className={styles.sectionTitle}>What if teamLab Borderless is sold out?</h2>
           <p className={styles.bodyText}>
-            Check the official calendar for another date or admission time, and check Klook, the other official
-            sales site; same-day tickets are sold online or at the door only if any remain. teamLab publishes no
+            Check the official calendar for another date or admission time, and check an online booking site
+            such as Klook; same-day tickets are sold online or at the door only if any remain. teamLab publishes no
             waitlist and no figure for when a slot fills (FAQ, {CHECKED}).
           </p>
           <ul className={styles.bodyList}>
@@ -861,6 +887,10 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
             <li><strong>Holding a ticket already?</strong> A date change on an official ticket is not permitted when the new date or time is sold out.</li>
           </ul>
         </section>
+
+        {/* 7 Dec 2026: the official FAQ's ticket rules — cancel, change, slot, re-entry, time,
+            children, Planets — as one question and one table. */}
+        <BorderlessTicketRules locale="en" />
 
         {/* Time slots, same-day sales and selling out — teamLab's own notes only. */}
         <section className={styles.comparisonSection}>
@@ -909,8 +939,8 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Neither is cheaper by design: it is the same admission, priced by the same date-and-slot calendar.
             The official site wins on flexibility (up to three date changes); Klook wins on checkout (your own
-            currency, foreign cards, one app). Klook is an official teamLab ticketing partner, so the admission is identical whichever counter you
-            use. What differs is the checkout, the flexibility, and — if you leave it to the day — the price.
+            currency, foreign cards, one app). teamLab&apos;s ticket notes say tickets are sold on the official
+            website and on online booking sites, so the admission is the same whichever counter you use. What differs is the checkout, the flexibility, and — if you leave it to the day — the price.
             GetYourGuide sells Borderless too, and the column below is thin on purpose: see the note under the
             table for what is and is not confirmed about it.
           </p>
@@ -983,7 +1013,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           </p>
           <ul className={styles.bodyList}>
             <li><strong>Why &ldquo;official&rdquo; matters here:</strong> the base price lives on teamLab&apos;s own calendar, and the three free date changes only exist on a ticket bought direct. A reseller sells the same admission under its own terms.</li>
-            <li><strong>Who else is legitimate:</strong> Klook is an official teamLab ticketing partner, so a Klook ticket is the same admission at a different counter — not a workaround and not a markup on the gate price.</li>
+            <li><strong>Who else is legitimate:</strong> teamLab&apos;s ticket notes say tickets are also sold on online booking sites; a Klook ticket is the same admission bought at a different counter, under Klook&apos;s own terms.</li>
             <li><strong>What direct does not buy you:</strong> a discount. The date and the slot set the adult figure, and that calendar is the same one behind every official channel.</li>
             <li><strong>What it can cost you:</strong> a refused card. A Japanese checkout is the usual reason visitors end up on a reseller, and an international checkout is a reasonable answer to that rather than a mistake.</li>
           </ul>
@@ -1210,8 +1240,8 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>Book your Borderless slot</h2>
             <p className={styles.ctaBannerDesc}>
-              Timed entry means the slot you want is the one that sells out. Klook is an official teamLab
-              ticketing partner, with an English checkout in your own currency and an e-ticket on your phone.
+              Timed entry means the slot you want is the one that sells out. Klook sells the same timed
+              admission, with an English checkout in your own currency and an e-ticket on your phone.
             </p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={BORDERLESS_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>

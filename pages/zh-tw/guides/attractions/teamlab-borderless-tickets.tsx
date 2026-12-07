@@ -32,6 +32,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import { BorderlessPriceBands, BorderlessTicketRules } from "../../../../components/BorderlessTicketFacts";
 
 // Mirrors the English guide (pages/guides/attractions/teamlab-borderless-tickets.tsx) as of
 // 2026-11-20 (task-jtk-20261120-R02), section by section. The ticket segments and purchase
@@ -46,18 +47,19 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 const ROUTE = "/zh-tw/guides/attractions/teamlab-borderless-tickets";
 // Taiwanese searchers type "teamLab 無界 門票" plus 預約 / 指定時段, so those lead, followed —
 // like the English title of 28 Nov 2026 — by how to book the timed entry.
-const TITLE = "teamLab 無界 門票 2026：指定時段怎麼預約與票價";
-const H1 = "teamLab 無界 門票 2026：指定時段入場怎麼預約與票價";
+// 7 Dec 2026 (R01): follows the English title — the adult band, then how to book; H1 = title.
+const TITLE = "teamLab 無界 門票 2026：¥3,400–¥5,800 預約";
+const H1 = TITLE;
 const DESC =
-  "teamLab 無界門票 2026：官網 5 步驟、Klook 4 步驟預約指定時段。成人 ¥3,400 起，約入場日兩個月前的 1 號開賣，含售完與現場購票。";
+  "teamLab 無界門票：成人 ¥3,400–¥5,800（依日期與時段），4～12 歲 ¥1,500。指定時段須事先線上預約，當天票僅在尚有名額時販售。";
 
 const BORDERLESS_URL = zhTeamlabBorderless.url;
 const GYG_SLUG = "zh-tw-teamlab-borderless-tickets";
 
 const P = PRICES.teamlabBorderless;
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, "zh-tw");
-const HOURS_CHECKED_ISO = "2026-11-28";
+const HOURS_CHECKED_ISO = "2026-12-07";
 const HOURS_CHECKED = dateLabel(HOURS_CHECKED_ISO, "zh-tw");
 const OFFICIAL_URL = "https://www.teamlab.art/e/tokyo/";
 const FAQ_URL = "https://www.teamlab.art/faq/tokyo/";
@@ -77,7 +79,7 @@ const priceRows = [
     ticket: "成人（18 歲以上）",
     price: ADULT,
     varies: "會——依日期與入場時段",
-    note: "¥3,400 是最低票價，不代表你實際要付的金額：付款前請確認你那天的金額",
+    note: "2027 年 2 月 28 日前為 ¥3,400–¥5,800（官方行事曆）：付款前請確認你那天的金額",
   },
   { ticket: "13～17 歲", price: "¥2,800", varies: "不會——固定價", note: "入場時請攜帶可證明年齡的證件" },
   { ticket: "4～12 歲", price: CHILD, varies: "不會——固定價", note: "不論選哪一天都一樣" },
@@ -152,12 +154,12 @@ const hoursRows = [
   { item: "最後入場", detail: "閉館前一小時——21:00 閉館就得在 20:00 前進場", source: `teamlab.art，${HOURS_CHECKED}` },
   {
     item: "提早與延長",
-    detail: "2026 年 12 月 26～30 日開到 22:00；2027 年 1 月 26 日 17:00 閉館",
+    detail: "2026 年 12 月 26～30 日開到 22:00；2027 年 2 月 9 日、16 日 17:00 閉館",
     source: `teamlab.art，${HOURS_CHECKED}`,
   },
   {
     item: "休館日",
-    detail: "2026 年 11 月 24 日（二）、12 月 8 日（二）；2027 年 1 月 13 日（三）、1 月 19 日（二）",
+    detail: "2026 年 12 月 8 日（二）；2027 年 1 月 13 日（三）、1 月 19 日（二）、2 月 2 日（二）、2 月 17 日（三）～18 日（四）",
     source: `teamlab.art，${HOURS_CHECKED}`,
   },
   {
@@ -276,7 +278,7 @@ const whoFor = [
   },
   {
     title: "選 Klook 的話…",
-    desc: "你希望用自己的幣別、看得懂的介面結帳，用非日本發行的信用卡付款，並把電子票和其他預訂放在同一個 App 裡。Klook 是 teamLab 的官方售票合作夥伴，票是同一張，只是換一個購票管道。",
+    desc: "你希望用自己的幣別、看得懂的介面結帳，用非日本發行的信用卡付款，並把電子票和其他預訂放在同一個 App 裡。teamLab 表示門票在官網與線上訂票網站販售，Klook 是其中之一；付款前請確認該方案的改期條件。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="6" width="20" height="12" rx="2" />
@@ -308,7 +310,7 @@ const officialSteps = [
 ];
 
 const klookSteps = [
-  { name: "打開 Klook 的 teamLab 無界商品頁", text: "Klook 是 teamLab 公布的另一個官方售票網站；請用下方按鈕。" },
+  { name: "打開 Klook 的 teamLab 無界商品頁", text: "teamLab 表示門票也在線上訂票網站販售，Klook 是其中之一；請用下方按鈕。" },
   { name: "選日期與票種方案", text: "選商品頁上列出的日期與方案；價格以你自己的幣別顯示。" },
   { name: "選時段並看清條件", text: "方案需要時選入場時間，付款前先看清楚該方案的變更與取消條件。" },
   { name: "付款並保存憑證", text: "付款後訂單會存在你的 Klook 帳號裡；依憑證上的入場說明進場。" },
@@ -392,24 +394,24 @@ const tripPrep: KlookTripPrepItem[] = [
 // 25 Nov 2026). Time needed, children and Klook vs official are answered in the body.
 const faqItems: FaqItem[] = [
   {
+    q: "teamLab Borderless 門票多少錢？",
+    a: `依官方售票行事曆（查核日 ${CHECKED}），2026 年 12 月 1 日至 2027 年 2 月 28 日的成人（18 歲以上）票價依日期與入場時段為 ¥3,400–¥5,800；最便宜是 1 月 25 日至 2 月 7 日，最貴是 12 月 26 日至 1 月 2 日。13～17 歲 ¥2,800、4～12 歲 ${CHILD}、3 歲以下免費，每天相同。彈性入場券 ¥12,000，現場購票成人多 ¥200。`,
+  },
+  {
     q: "teamLab 無界指定時段門票怎麼預約？",
-    a: `官網共 5 個步驟：在 teamlab.art/e/tokyo 打開售票行事曆、選日期並看成人票價（¥3,400 起）、選有入場時間的指定時段入場券（或不指定時間的 ¥12,000 彈性入場券）、用信用卡或 PayPay 付款，再於入口出示確認信裡的門票。在另一個官方售票網站 Klook 則是 4 個步驟：打開商品頁、選日期與方案、選時段並看清條件、付款。價格與規定依官方網站 ${CHECKED} 的公告。`,
+    a: `官網共 5 個步驟：在 teamlab.art/e/tokyo 打開售票行事曆、選日期並看成人票價區間、選有入場時間的指定時段入場券（或不指定時間的 ¥12,000 彈性入場券）、用信用卡或 PayPay 付款，再於入口出示確認信裡的門票。在 teamLab 表示也有販售的線上訂票網站之一 Klook 則是 4 個步驟：打開商品頁、選日期與方案、選時段並看清條件、付款。價格與規定依官方網站 ${CHECKED} 的公告。`,
   },
   {
     q: "teamLab Borderless 門票什麼時候開賣？",
-    a: `約在入場日兩個月前的 1 號左右——所以 2027 年 1 月的票約在 2026 年 11 月 1 日開賣。依 teamLab 官方 FAQ（查核日 ${CHECKED}），門票可能售完，建議日期一確定就購買；當天票僅在尚有名額時於線上或現場販售。`,
+    a: `約在入場日兩個月前的 1 號左右——目前已開賣到 2027 年 2 月，官方售票網站顯示 2027 年 3 月的票於 2026 年 12 月 24 日 12:00 開賣（暫定）。依 teamLab 官方 FAQ（查核日 ${CHECKED}），門票可能售完，建議日期一確定就購買。`,
   },
   {
-    q: "teamLab Borderless 門票線上買多少錢？",
-    a: `依官方售票網站（查核日 ${CHECKED}）：成人（18 歲以上）${ADULT}，13～17 歲 ¥2,800，4～12 歲 ${CHILD}，3 歲以下免費，身心障礙者 ¥1,700 起（一位陪同者同價）。成人票與身心障礙者票會依日期與入場時段變動，所以 ¥3,400 是最低票價。彈性入場券 ¥12,000，現場購票成人多 ¥200。`,
-  },
-  {
-    q: "teamLab 無界門票可以在現場買嗎？",
-    a: `還有名額就可以。依 teamLab 官方 FAQ（查核日 ${CHECKED}），沒售完的話當天可在官方售票網站購買；現場也賣，但價格不同（成人多 ¥200）。門票可能售完，所以現場購票只能當備案，不能當計畫。`,
+    q: "teamLab 無界門票可以取消或改期嗎？",
+    a: `不能取消。在官網購買的門票最多可改 3 次日期與時段——指定時段入場券須在入場時間 2 小時前、彈性入場券須在最後入場 2 小時前——但不能改到已售完的日期或其他票種；改到票價不同的日子時，先付新日期的票價，再退還原本的金額。不可再入場（teamLab 官方 FAQ，${CHECKED}）。`,
   },
   {
     q: "teamLab 無界門票售完了怎麼辦？",
-    a: `在官方行事曆找其他日期或入場時間，也看看 teamLab 公布的另一個官方售票網站 Klook。依 teamLab 官方 FAQ（查核日 ${CHECKED}），當天票僅在尚有名額時於線上或現場販售；新日期或時段已售完時，官網門票也無法改期。`,
+    a: `在官方行事曆找其他日期或入場時間，也看看 Klook 等線上訂票網站。當天票僅在尚有名額時於官方售票網站或現場（成人 +¥200）販售。${CHECKED} 時，官方行事曆上 2026 年 12 月 7 日至 2027 年 2 月 28 日沒有標示售完的日期，12 月 7 日顯示「剩餘不多」。`,
   },
 ];
 
@@ -467,7 +469,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
         <Disclosure />
 
         <p className={styles.bodyText}>
-          預約 <strong>teamLab 無界門票</strong>（Borderless），就是在 teamlab.art 或 Klook 這兩個官方售票網站選好日期與<strong>入場時間（指定時段）</strong>並線上付款；門票<strong>約在入場日兩個月前的 1 號左右開賣</strong>。成人依日期與時段 <strong>¥3,400 起</strong>，13～17 歲 ¥2,800、4～12 歲 ¥1,500，未滿 4 歲免費（官方網站，查核日 {CHECKED}）。當天票僅在尚有名額時於線上或現場（成人 +¥200）販售。
+          <strong>teamLab 無界門票</strong>（Borderless）成人 <strong>¥3,400–¥5,800</strong>，依日期與入場時段決定（2026 年 12 月 1 日至 2027 年 2 月 28 日的官方行事曆，查核日 {CHECKED}；你的日期請在 teamlab.art 確認）。門票<strong>指定日期與時段，須事先線上購買</strong>，約在入場日兩個月前的 1 號左右開賣。<strong>當天票</strong>僅在尚有名額時於線上或現場（成人 +¥200）販售；13～17 歲 ¥2,800、4～12 歲 ¥1,500，未滿 4 歲免費。
         </p>
         <p className={styles.bodyText}>
           還在猶豫該去哪一間？請看{" "}
@@ -498,7 +500,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             ))}
           </ol>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後查核：{CHECKED_ISO}——<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a>（票種、票價、付款方式、官方售票管道）與<a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a>（開賣日、門票寄送、列印、改期）。想要基本票價與最多 3 次改期就用官網；想用自己的幣別結帳就用 Klook，改期條件依該方案而定。
+            最後查核：{CHECKED_ISO}——<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a>（票種、票價、付款方式、販售管道）與<a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a>（開賣日、門票寄送、列印、改期）。想要基本票價與最多 3 次改期就用官網；想用自己的幣別結帳就用 Klook，改期條件依該方案而定。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -517,7 +519,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>成人票</p>
-                <p className={styles.verdictStatValue}>¥3,400 起</p>
+                <p className={styles.verdictStatValue}>¥3,400–¥5,800</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>入場方式</p>
@@ -598,12 +600,18 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             1 名大人，免費的 3 歲以下幼兒也算在內。嬰兒車不能進入館內，須寄放在行李寄放處（官方 FAQ，{CHECKED}）。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>成人票價最高會到多少，官方沒有公布。</strong>teamLab 給的是起價和一份票價行事曆，不是價目表，
-            所以沒有任何攻略能如實告訴你週六傍晚的無界要多少錢；列出票價區間的網頁，數字都是自行編造的。
-            把 ¥3,400 當成最低票價，把你行程能容納的每一天都在官方行事曆上打開來看，比較過金額再付款。
+            <strong>成人票價的浮動範圍寫在官方售票行事曆上。</strong>每一天會以 7 個區間之一標色，從 ¥3,400–¥4,600
+            到 ¥4,600–¥5,800（查核日 {CHECKED}），哪些日期屬於哪個區間整理在下表。把你行程能容納的每一天都在官方行事曆上打開來看，比較過金額再付款。
             這裡真正有用的是把參觀日挪一天；換一家較便宜的售票平台也無法降低票價，因為價格是日期和時段決定的。
           </p>
         </section>
+
+        <BorderlessPriceBands locale="zh-tw" />
+        <div className={styles.pickCtaRow} style={{ marginTop: "-0.5rem", marginBottom: "2rem" }}>
+          <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+            查看你那天的 teamLab 無界票價 →
+          </KlookLink>
+        </div>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>訂票前</span>
@@ -729,7 +737,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBorderless} />
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Klook 是 teamLab 的官方售票合作夥伴；GetYourGuide 則是你想要的時段沒了時，第二個可以查的地方。
+            teamLab 表示門票在官網與線上訂票網站販售，Klook 是其中之一；GetYourGuide 則是你想要的時段沒了時，第二個可以查的地方。
             本頁不替兩者標價——兩邊都依日期定價，所以請打開行事曆，不要相信任何標題上的金額，包括本頁的。
           </p>
         </section>
@@ -738,7 +746,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>售完</span>
           <h2 className={styles.sectionTitle}>teamLab 無界門票售完了怎麼辦？</h2>
           <p className={styles.bodyText}>
-            在官方行事曆找其他日期或入場時間，也看看另一個官方售票網站 Klook；當天票僅在尚有名額時於線上或現場販售。teamLab 沒有候補名單，也沒有公布時段多久會賣完（FAQ，查核日 {CHECKED}）。
+            在官方行事曆找其他日期或入場時間，也看看 Klook 等線上訂票網站；當天票僅在尚有名額時於線上或現場販售。teamLab 沒有候補名單，也沒有公布時段多久會賣完（FAQ，查核日 {CHECKED}）。
           </p>
           <ul className={styles.bodyList}>
             <li><strong>不只換日期，也換時間：</strong>看看同一天的其他入場時間，或不指定入場時間的彈性入場券（¥12,000）。</li>
@@ -746,6 +754,8 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <li><strong>已經有票的話：</strong>新日期或時段已售完時，官網門票無法改期。</li>
           </ul>
         </section>
+
+        <BorderlessTicketRules locale="zh-tw" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>指定時段</span>
@@ -790,7 +800,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>teamLab 無界門票在 Klook 買還是官網買比較好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             兩邊都不會比較便宜：是同一個入場資格，由同一份日期與時段行事曆定價。官網勝在彈性（最多改期三次）；
-            Klook 勝在結帳（自己的幣別、海外信用卡、同一個 App）。Klook 是 teamLab 的官方售票合作夥伴，所以不論透過哪個購票管道，入場資格都一樣。差別在結帳流程、改期彈性，
+            Klook 勝在結帳（自己的幣別、海外信用卡、同一個 App）。teamLab 的購票說明寫明門票在官網與線上訂票網站販售，所以不論透過哪個購票管道，入場資格都一樣。差別在結帳流程、改期彈性，
             以及拖到當天才買時的價格。GetYourGuide 也賣無界的票，下表中它那一欄刻意寫得很少：
             已確認與未確認的內容，請看表格下方的說明。
           </p>
@@ -856,7 +866,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </p>
           <ul className={styles.bodyList}>
             <li><strong>為什麼這裡要找官方管道：</strong>基本票價在 teamLab 自己的行事曆上，三次免費改期也只有直接購買的票才有。售票平台賣的是同一個入場資格，但用自己的條件。</li>
-            <li><strong>還有哪些正規購票管道：</strong>Klook 是 teamLab 的官方售票合作夥伴，所以 Klook 的票就是透過另一個購票管道買到的同一個入場資格——不是非正規管道，也不是在門票價上加價。</li>
+            <li><strong>還有哪些正規購票管道：</strong>teamLab 的購票說明寫明門票也在線上訂票網站販售；Klook 的票就是透過另一個購票管道買到的同一個入場資格，適用 Klook 自己的條款。</li>
             <li><strong>直接買不會讓你得到的：</strong>折扣。成人票價由日期與時段決定，而每個官方管道背後都是同一份行事曆。</li>
             <li><strong>直接買可能讓你付出的：</strong>信用卡被拒。遊客常因日文結帳頁面，最後改用售票平台，而改用國際化的結帳流程是合理的解法，不是錯誤。</li>
           </ul>
@@ -950,7 +960,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>先預訂無界的入場時段</h2>
             <p className={styles.ctaBannerDesc}>
-              指定時段入場的意思是：你想要的入場時段可能會售罄。Klook 是 teamLab 的官方售票合作夥伴，
+              指定時段入場的意思是：你想要的入場時段可能會售罄。Klook 也販售同樣的指定時段門票，
               可以用繁體中文介面、自己的幣別結帳，電子票直接存在手機裡。
             </p>
             <div className={styles.pickCtaRow}>

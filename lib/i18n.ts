@@ -253,19 +253,19 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/attractions/teamlab-borderless-tickets",
     zhTw: "/zh-tw/guides/attractions/teamlab-borderless-tickets",
-    zhTitle: "teamLab 無界 門票（2026）：票價、時段預約與購票管道",
+    zhTitle: "teamLab 無界 門票 2026：¥3,400–¥5,800 預約",
     zhLabel: "teamLab 無界 門票",
     zhCn: "/zh-cn/guides/attractions/teamlab-borderless-tickets",
-    zhCnTitle: "teamLab Borderless（无界美术馆）门票（2026）：票价、时段预约与购票渠道",
+    zhCnTitle: "teamLab 无界美术馆门票：¥3,400–¥5,800、预约方法",
     zhCnLabel: "teamLab 无界 门票",
     // Korean and Thai added 2026-11-01: a Borderless booking came through the
     // Korean edition of the Planets page on 25 October, so the museum it spends
     // half its comparison table on now has a page of its own in both.
     ko: "/ko/guides/attractions/teamlab-borderless-tickets",
-    koTitle: "팀랩 보더리스 티켓(2026): 가격, 지정 시간 입장, 구매 경로",
+    koTitle: "팀랩 보더리스 티켓 2026: ¥3,400~¥5,800·예약",
     koLabel: "팀랩 보더리스 티켓",
     th: "/th/guides/attractions/teamlab-borderless-tickets",
-    thTitle: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ",
+    thTitle: "ตั๋ว teamLab Borderless ¥3,400–¥5,800",
     thLabel: "ตั๋ว teamLab Borderless",
   },
   // Split 2026-11-06 (task jtk-20261106-A24): Planets has its own page and the old URL

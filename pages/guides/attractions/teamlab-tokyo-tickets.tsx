@@ -419,7 +419,9 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Can you do both teamLab museums in one day?</h2>
           <p className={styles.bodyText}>
             Yes, with two timed tickets and a gap between them: allow 1.5–2 hours inside each museum plus the trip
-            between Toyosu and Azabudai Hills, or split them across two half-days.
+            between Toyosu and Azabudai Hills, or split them across two half-days. For the Borderless side on its
+            own — the adult price for each date, cancel and change rules, and sold-out days — see{" "}
+            <Link href={BORDERLESS_PAGE} style={BTN_LINK}>teamLab Borderless tickets</Link>.
           </p>
           <p className={styles.bodyText}>
             Both together cost from ¥7,000 for an adult. Kamiyacho, for Borderless, is on the Tokyo Metro Hibiya
@@ -467,7 +469,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets Tickets (2026): Price, Hours and How to Book" },
-              { href: "/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless Tickets 2026: How to Book Timed Entry & Price" },
+              { href: "/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless Tickets 2026: ¥3,400–¥5,800 & How to Book" },
               { href: "/guides/attractions", title: "Japan Attraction Tickets 2026: What to Book in Advance, When" },
               { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking" },
               { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },

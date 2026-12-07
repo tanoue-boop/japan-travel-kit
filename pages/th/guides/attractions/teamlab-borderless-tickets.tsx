@@ -33,6 +33,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import { BorderlessPriceBands, BorderlessTicketRules } from "../../../../components/BorderlessTicketFacts";
 
 // Mirrors the English page (pages/guides/attractions/teamlab-borderless-tickets.tsx) section
 // by section as of 2026-11-20 (task-jtk-20261120-R02): booking-steps table (official site /
@@ -49,18 +50,19 @@ const ROUTE = "/th/guides/attractions/teamlab-borderless-tickets";
 // The English title leads with "teamLab Borderless Tickets 2026" and then "How to Book
 // Timed Entry" (28 Nov 2026), so this one leads with "ตั๋ว teamLab Borderless 2026" and
 // then "วิธีจองรอบเวลา" (how to book timed entry).
-const TITLE = "ตั๋ว teamLab Borderless 2026 จองรอบ";
-const H1 = "ตั๋ว teamLab Borderless 2026: วิธีจองรอบเวลาและราคา";
+// 7 Dec 2026 (R01): follows the English title — the adult band, then how to book; H1 = title.
+const TITLE = "ตั๋ว teamLab Borderless ¥3,400–¥5,800";
+const H1 = TITLE;
 const DESC =
-  "จองรอบเวลา teamLab Borderless ทางการ 5 ขั้น Klook 4 ขั้น ผู้ใหญ่ ¥3,400+ ขายก่อน 2 เดือน";
+  "ตั๋ว teamLab Borderless ผู้ใหญ่ ¥3,400–¥5,800 ตามวันและรอบ จองรอบเวลาล่วงหน้า";
 
 const BORDERLESS_URL = thTeamlabBorderless.url;
 const GYG_SLUG = "th-teamlab-borderless-tickets";
 
 const P = PRICES.teamlabBorderless;
-const CHECKED_ISO = "2026-11-28";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, "th");
-const HOURS_CHECKED_ISO = "2026-11-28";
+const HOURS_CHECKED_ISO = "2026-12-07";
 const HOURS_CHECKED = dateLabel(HOURS_CHECKED_ISO, "th");
 const OFFICIAL_URL = "https://www.teamlab.art/e/tokyo/";
 const FAQ_URL = "https://www.teamlab.art/faq/tokyo/";
@@ -81,7 +83,7 @@ const priceRows = [
     ticket: "ผู้ใหญ่ (18 ปีขึ้นไป)",
     price: ADULT,
     varies: "ใช่ — ตามวันและรอบเข้าชม",
-    note: "¥3,400 เป็นราคาเริ่มต้น ไม่ใช่ราคาที่ต้องจ่ายในทุกวัน ตรวจสอบยอดของวันที่คุณจะไปก่อนชำระเงิน",
+    note: "¥3,400–¥5,800 ในวันจนถึง 28 ก.พ. 2027 (ปฏิทินทางการ) ตรวจสอบยอดของวันที่คุณจะไปก่อนชำระเงิน",
   },
   { ticket: "อายุ 13–17 ปี", price: "¥2,800", varies: "ไม่ — ราคาคงที่", note: "ควรพกเอกสารยืนยันอายุไปด้วย" },
   { ticket: "อายุ 4–12 ปี", price: CHILD, varies: "ไม่ — ราคาคงที่", note: "เลือกวันไหนก็ราคาเดิม" },
@@ -156,12 +158,12 @@ const hoursRows = [
   { item: "รับเข้าครั้งสุดท้าย", detail: "หนึ่งชั่วโมงก่อนปิด — ปิด 21:00 ต้องเข้าก่อน 20:00", source: `teamlab.art, ${HOURS_CHECKED}` },
   {
     item: "วันปิดเร็วและปิดดึก",
-    detail: "ปิด 22:00 วันที่ 26–30 ธันวาคม 2026 ปิด 17:00 วันที่ 26 มกราคม 2027",
+    detail: "ปิด 22:00 วันที่ 26–30 ธันวาคม 2026 ปิด 17:00 วันที่ 9 และ 16 กุมภาพันธ์ 2027",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
     item: "วันปิด",
-    detail: "วันอังคารที่ 24 พฤศจิกายน และวันอังคารที่ 8 ธันวาคม 2026 วันพุธที่ 13 มกราคม และวันอังคารที่ 19 มกราคม 2027",
+    detail: "วันอังคารที่ 8 ธันวาคม 2026 วันพุธที่ 13 มกราคม วันอังคารที่ 19 มกราคม วันอังคารที่ 2 กุมภาพันธ์ และวันพุธที่ 17–วันพฤหัสบดีที่ 18 กุมภาพันธ์ 2027",
     source: `teamlab.art, ${HOURS_CHECKED}`,
   },
   {
@@ -278,7 +280,7 @@ const whoFor = [
   },
   {
     title: "ซื้อผ่าน Klook ถ้า…",
-    desc: "คุณอยากชำระเงินด้วยสกุลเงินของตัวเองบนหน้าจอที่อ่านเข้าใจ จ่ายด้วยบัตรที่ออกนอกญี่ปุ่น และเก็บตั๋วอิเล็กทรอนิกส์ไว้ในแอปเดียวกับการจองอื่น ๆ Klook เป็นพาร์ตเนอร์ขายตั๋วทางการของ teamLab บัตรจึงมีสิทธิ์เข้าชมเหมือนกัน ต่างกันที่ช่องทางการซื้อ",
+    desc: "คุณอยากชำระเงินด้วยสกุลเงินของตัวเองบนหน้าจอที่อ่านเข้าใจ จ่ายด้วยบัตรที่ออกนอกญี่ปุ่น และเก็บตั๋วอิเล็กทรอนิกส์ไว้ในแอปเดียวกับการจองอื่น ๆ teamLab ระบุว่าตั๋วขายบนเว็บไซต์ทางการและเว็บไซต์จองออนไลน์ และ Klook เป็นหนึ่งในนั้น ตรวจสอบเงื่อนไขการเปลี่ยนวันของแพ็กเกจก่อนชำระเงิน",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="6" width="20" height="12" rx="2" />
@@ -310,7 +312,7 @@ const officialSteps = [
 ];
 
 const klookSteps = [
-  { name: "เปิดหน้า teamLab Borderless บน Klook", text: "Klook คือช่องทางขายทางการอีกแห่งที่ teamLab ระบุไว้ ใช้ปุ่มใต้ขั้นตอนเหล่านี้" },
+  { name: "เปิดหน้า teamLab Borderless บน Klook", text: "teamLab ระบุว่าตั๋วขายบนเว็บไซต์จองออนไลน์ด้วย และ Klook เป็นหนึ่งในนั้น ใช้ปุ่มใต้ขั้นตอนเหล่านี้" },
   { name: "เลือกวันและแพ็กเกจตั๋ว", text: "เลือกวันและแพ็กเกจที่แสดงบนหน้าสินค้า ราคาแสดงเป็นสกุลเงินของคุณ" },
   { name: "เลือกเวลาและอ่านเงื่อนไข", text: "เลือกเวลาเข้าชมถ้าแพ็กเกจให้เลือก และอ่านเงื่อนไขเปลี่ยนวันและยกเลิกของแพ็กเกจนั้นก่อนชำระเงิน" },
   { name: "ชำระเงินและเก็บเวาเชอร์", text: "ชำระเงินแล้วการจองจะอยู่ในบัญชี Klook ของคุณ ทำตามคำแนะนำการเข้าชมในเวาเชอร์" },
@@ -393,24 +395,24 @@ const tripPrep: KlookTripPrepItem[] = [
 // Five questions, matching the English page (28 Nov 2026).
 const faqItems: FaqItem[] = [
   {
+    q: "ตั๋ว teamLab Borderless ราคาเท่าไร?",
+    a: `ตามปฏิทินขายตั๋วทางการ (ตรวจสอบเมื่อ ${CHECKED}) ผู้ใหญ่ (18 ปีขึ้นไป) ราคา ¥3,400–¥5,800 ตามวันและเวลาเข้าชม สำหรับวันที่ 1 ธันวาคม 2026–28 กุมภาพันธ์ 2027 ถูกที่สุดคือ 25 มกราคม–7 กุมภาพันธ์ แพงที่สุดคือ 26 ธันวาคม–2 มกราคม อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,500 และอายุไม่เกิน 3 ปีเข้าฟรีทุกวัน Flexible Pass ราคา ¥12,000 และถ้าซื้อหน้างาน ผู้ใหญ่จ่ายแพงกว่า ¥200`,
+  },
+  {
     q: "จองตั๋ว teamLab Borderless แบบระบุรอบเวลาอย่างไร?",
-    a: `บนเว็บไซต์ทางการมี 5 ขั้นตอน: เปิดปฏิทินตั๋วที่ teamlab.art/e/tokyo เลือกวันและดูราคาผู้ใหญ่ (เริ่มต้น ¥3,400) เลือก Entrance Pass พร้อมเวลาเข้าชม (หรือ Flexible Pass ราคา ¥12,000 ที่ไม่กำหนดเวลา) ชำระด้วยบัตรหรือ PayPay แล้วแสดงตั๋วจากอีเมลยืนยันที่ทางเข้า บน Klook ซึ่งเป็นช่องทางขายทางการอีกแห่งมี 4 ขั้นตอน: เปิดหน้าสินค้า เลือกวันและแพ็กเกจ เลือกเวลาและอ่านเงื่อนไข แล้วชำระเงิน ราคาและเงื่อนไขตามเว็บไซต์ทางการเมื่อ ${CHECKED}`,
+    a: `บนเว็บไซต์ทางการมี 5 ขั้นตอน: เปิดปฏิทินตั๋วที่ teamlab.art/e/tokyo เลือกวันและดูช่วงราคาผู้ใหญ่ เลือก Entrance Pass พร้อมเวลาเข้าชม (หรือ Flexible Pass ราคา ¥12,000 ที่ไม่กำหนดเวลา) ชำระด้วยบัตรหรือ PayPay แล้วแสดงตั๋วจากอีเมลยืนยันที่ทางเข้า บน Klook ซึ่งเป็นหนึ่งในเว็บไซต์จองออนไลน์ที่ teamLab ระบุว่าขายตั๋วด้วย มี 4 ขั้นตอน: เปิดหน้าสินค้า เลือกวันและแพ็กเกจ เลือกเวลาและอ่านเงื่อนไข แล้วชำระเงิน ราคาและเงื่อนไขตามเว็บไซต์ทางการเมื่อ ${CHECKED}`,
   },
   {
     q: "ตั๋ว teamLab Borderless เปิดขายเมื่อไร?",
-    a: `ราววันที่ 1 ของเดือน ล่วงหน้าสองเดือนก่อนวันเข้าชม — ถ้าไปเดือนมกราคม 2027 ตั๋วจะเปิดขายราว 1 พฤศจิกายน 2026 FAQ ของ teamLab (อ่านเมื่อ ${CHECKED}) ระบุว่าตั๋วขายหมดได้ และแนะนำให้ซื้อทันทีที่กำหนดวันได้ ส่วนตั๋ววันเดียวกันมีขายออนไลน์หรือหน้างานเฉพาะเมื่อยังเหลือ`,
+    a: `ราววันที่ 1 ของเดือน ล่วงหน้าสองเดือนก่อนวันเข้าชม — ตอนนี้เปิดขายถึงกุมภาพันธ์ 2027 แล้ว และร้านขายตั๋วทางการระบุว่าเดือนมีนาคม 2027 จะเปิดขาย 12:00 วันที่ 24 ธันวาคม 2026 (กำหนดการเบื้องต้น) FAQ ของ teamLab (อ่านเมื่อ ${CHECKED}) ระบุว่าตั๋วขายหมดได้ และแนะนำให้ซื้อทันทีที่กำหนดวันได้`,
   },
   {
-    q: "ตั๋ว teamLab Borderless ซื้อออนไลน์ราคาเท่าไร?",
-    a: `บนเว็บไซต์ขายตั๋วทางการ ตรวจสอบเมื่อ ${CHECKED}: ผู้ใหญ่ (18 ปีขึ้นไป) เริ่มต้น ¥3,400 อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,500 เด็กอายุไม่เกิน 3 ปีเข้าฟรี และผู้พิการเริ่มต้น ¥1,700 (ผู้ติดตามหนึ่งคนได้ราคาเดียวกัน) ราคาผู้ใหญ่และผู้พิการเปลี่ยนตามวันและรอบเวลา ¥3,400 จึงเป็นราคาเริ่มต้น Flexible Pass ราคา ¥12,000 และถ้าซื้อหน้างาน ผู้ใหญ่จ่ายแพงกว่า ¥200`,
-  },
-  {
-    q: "ซื้อตั๋ว teamLab Borderless หน้างานได้ไหม?",
-    a: `ได้ ถ้ายังเหลือรอบ FAQ ของ teamLab (อ่านเมื่อ ${CHECKED}) ระบุว่าตั๋ววันเดียวกันซื้อได้บนเว็บไซต์ขายตั๋วทางการถ้ายังไม่หมด และซื้อหน้างานได้ในราคาที่ต่างออกไป (ผู้ใหญ่แพงกว่า ¥200) ตั๋วขายหมดได้ การซื้อหน้างานจึงเป็นแผนสำรอง ไม่ใช่แผนหลัก`,
+    q: "ตั๋ว teamLab Borderless ยกเลิกหรือเปลี่ยนวันได้ไหม?",
+    a: `ยกเลิกไม่ได้ ตั๋วที่ซื้อจากเว็บไซต์ทางการเปลี่ยนวันและเวลาได้สูงสุด 3 ครั้ง — Entrance Pass จนถึง 2 ชั่วโมงก่อนเวลาเข้าชม Flexible Pass จนถึง 2 ชั่วโมงก่อนรอบเข้าสุดท้าย — แต่เปลี่ยนไปวันที่ขายหมดหรือเป็นตั๋วประเภทอื่นไม่ได้ ถ้าวันใหม่ราคาต่างกัน ให้ชำระราคาใหม่แล้วได้เงินเดิมคืน กลับเข้าใหม่ไม่ได้ (FAQ ของ teamLab, ${CHECKED})`,
   },
   {
     q: "ถ้าตั๋ว teamLab Borderless ขายหมดควรทำอย่างไร?",
-    a: `ดูวันหรือเวลาเข้าชมอื่นในปฏิทินทางการ และเช็ก Klook ซึ่งเป็นช่องทางขายทางการอีกแห่งที่ teamLab ระบุไว้ FAQ ของ teamLab (${CHECKED}) ระบุว่าตั๋ววันเดียวกันขายออนไลน์หรือหน้างานเฉพาะเมื่อยังเหลือ และตั๋วทางการเปลี่ยนวันไม่ได้ถ้าวันหรือเวลาใหม่ขายหมดแล้ว`,
+    a: `ดูวันหรือเวลาเข้าชมอื่นในปฏิทินทางการ และเช็กเว็บไซต์จองออนไลน์อย่าง Klook ตั๋ววันเดียวกันขายบนเว็บไซต์ขายตั๋วทางการหรือหน้างาน (ผู้ใหญ่ +¥200) เฉพาะเมื่อยังเหลือ เมื่อ ${CHECKED} ปฏิทินทางการไม่มีวันใดระหว่าง 7 ธันวาคม 2026–28 กุมภาพันธ์ 2027 แสดงว่าขายหมด และวันที่ 7 ธันวาคมแสดง "เหลือน้อย"`,
   },
 ];
 
@@ -465,7 +467,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
         <Disclosure />
 
         <p className={styles.bodyText}>
-          การจอง<strong>ตั๋ว teamLab Borderless</strong> ให้เลือกวันและ<strong>เวลาเข้าชม (รอบเวลา)</strong>บน teamlab.art หรือ Klook ซึ่งเป็นช่องทางขายทางการทั้งสองแห่ง แล้วชำระเงินออนไลน์ ตั๋ว<strong>เปิดขายราววันที่ 1 ของเดือน ล่วงหน้าสองเดือน</strong>ก่อนวันเข้าชม ผู้ใหญ่<strong>เริ่มต้น ¥3,400</strong>ตามวันและรอบ อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,500 และเด็กอายุต่ำกว่า 4 ปีเข้าฟรี (เว็บไซต์ทางการ ตรวจสอบเมื่อ {CHECKED}) ตั๋ววันเดียวกันขายออนไลน์หรือหน้างาน (ผู้ใหญ่ +¥200) เฉพาะเมื่อยังเหลือรอบ
+          <strong>ตั๋ว teamLab Borderless</strong> สำหรับผู้ใหญ่ราคา <strong>¥3,400–¥5,800</strong> ขึ้นกับวันและเวลาเข้าชม (ปฏิทินทางการสำหรับ 1 ธันวาคม 2026–28 กุมภาพันธ์ 2027 ตรวจสอบเมื่อ {CHECKED} ดูวันของคุณที่ teamlab.art) ตั๋ว<strong>ระบุวันและรอบเวลา และซื้อออนไลน์ล่วงหน้า</strong> โดยเปิดขายราววันที่ 1 ของเดือน ล่วงหน้าสองเดือน <strong>ตั๋ววันเดียวกัน</strong>ขายออนไลน์หรือหน้างาน (ผู้ใหญ่ +¥200) เฉพาะเมื่อยังเหลือรอบ อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,500 และเด็กอายุต่ำกว่า 4 ปีเข้าฟรี
         </p>
         <p className={styles.bodyText}>
           ถ้ายังเลือกไม่ได้ว่าจะไปแห่งไหน ลองดู{" "}<Link href="/th/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link>{" "}ส่วนหน้านี้ว่าด้วยการจองตั๋ว Borderless โดยเฉพาะ
@@ -494,7 +496,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
             ))}
           </ol>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} —{" "}<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a> (ประเภทตั๋ว ราคา การชำระเงิน ช่องทางขายทางการ) และ{" "}<a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a> (วันเปิดขาย การรับตั๋ว การพิมพ์ตั๋ว การเปลี่ยนวัน) ซื้อจากเว็บไซต์ทางการถ้าต้องการราคาพื้นฐานและเปลี่ยนวันได้สูงสุด 3 ครั้ง ซื้อผ่าน Klook ถ้าต้องการชำระด้วยสกุลเงินของตัวเอง โดยใช้เงื่อนไขเปลี่ยนวันของแพ็กเกจนั้น
+            ตรวจสอบล่าสุด: {CHECKED_ISO} —{" "}<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">teamlab.art/e/tokyo</a> (ประเภทตั๋ว ราคา การชำระเงิน ช่องทางขาย) และ{" "}<a href={FAQ_URL} target="_blank" rel="noopener noreferrer">teamlab.art/faq/tokyo</a> (วันเปิดขาย การรับตั๋ว การพิมพ์ตั๋ว การเปลี่ยนวัน) ซื้อจากเว็บไซต์ทางการถ้าต้องการราคาพื้นฐานและเปลี่ยนวันได้สูงสุด 3 ครั้ง ซื้อผ่าน Klook ถ้าต้องการชำระด้วยสกุลเงินของตัวเอง โดยใช้เงื่อนไขเปลี่ยนวันของแพ็กเกจนั้น
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -597,13 +599,16 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
             ต้องฝากไว้ที่ห้องเก็บสัมภาระ (FAQ ทางการ, {CHECKED})
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>teamLab ไม่ได้ประกาศว่าราคาผู้ใหญ่เปลี่ยนได้มากน้อยเพียงใด</strong> teamLab แสดงราคาเริ่มต้นและปฏิทิน
-            ไม่ใช่ตารางราคา ไม่มีใครบอกราคาที่แน่นอนของเย็นวันเสาร์ที่ Borderless ได้ เพราะราคาขึ้นอยู่กับวันและรอบเข้าชม และหากเว็บไซต์ใดระบุช่วงราคา
-            ให้ ก็เป็นตัวเลขที่แต่งขึ้นเอง ให้ถือว่า ¥3,400 เป็นราคาเริ่มต้น เปิดปฏิทินทางการเพื่อดูราคาของทุกวันที่คุณปรับแผนได้
-            แล้วเทียบตัวเลขก่อนชำระเงิน การเลื่อนวันเข้าชมเพียงหนึ่งวันช่วยให้ราคาถูกลงได้ แต่การหาผู้ขายที่ถูกกว่าไม่ช่วย
-            เพราะวันและรอบเป็นตัวกำหนดราคา
+            <strong>ช่วงราคาผู้ใหญ่อยู่ในปฏิทินขายตั๋วทางการ</strong> แต่ละวันมีสีของช่วงราคาหนึ่งในเจ็ดช่วง ตั้งแต่ ¥3,400–¥4,600 ถึง ¥4,600–¥5,800 (ตรวจสอบเมื่อ {CHECKED}) ตารางด้านล่างสรุปว่าวันไหนอยู่ช่วงใด เปิดปฏิทินทางการเพื่อดูราคาของทุกวันที่คุณปรับแผนได้ แล้วเทียบตัวเลขก่อนชำระเงิน การเลื่อนวันเข้าชมเพียงหนึ่งวันช่วยให้ราคาถูกลงได้ แต่การหาผู้ขายที่ถูกกว่าไม่ช่วย เพราะวันและรอบเป็นตัวกำหนดราคา
           </p>
         </section>
+
+        <BorderlessPriceBands locale="th" />
+        <div className={styles.pickCtaRow} style={{ marginTop: "-0.5rem", marginBottom: "2rem" }}>
+          <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+            ดูราคา teamLab Borderless ของวันที่คุณจะไป →
+          </KlookLink>
+        </div>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ก่อนจอง</span>
@@ -733,7 +738,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <GygCompareButton slug={GYG_SLUG} listing={gygTeamlabBorderless} />
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Klook เป็นพาร์ตเนอร์ขายตั๋วทางการของ teamLab ส่วน GetYourGuide เป็นช่องทางที่สองที่ควรลองดูเมื่อรอบที่คุณต้องการหมดแล้ว
+            teamLab ระบุว่าตั๋วขายบนเว็บไซต์ทางการและเว็บไซต์จองออนไลน์ Klook เป็นหนึ่งในนั้น ส่วน GetYourGuide เป็นช่องทางที่สองที่ควรลองดูเมื่อรอบที่คุณต้องการหมดแล้ว
             หน้านี้ไม่ได้ใส่ราคาของทั้งสองแห่ง — ทั้งคู่ตั้งราคาตามวัน จึงควรเปิดปฏิทิน แทนที่จะยึดราคาที่ระบุเป็นหัวข้อ
             รวมถึงตัวเลขในหน้านี้ด้วย
           </p>
@@ -743,7 +748,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>ขายหมด</span>
           <h2 className={styles.sectionTitle}>ถ้าตั๋ว teamLab Borderless ขายหมดควรทำอย่างไร?</h2>
           <p className={styles.bodyText}>
-            ดูวันหรือเวลาเข้าชมอื่นในปฏิทินทางการ และเช็ก Klook ซึ่งเป็นช่องทางขายทางการอีกแห่ง ตั๋ววันเดียวกันขายออนไลน์หรือหน้างานเฉพาะเมื่อยังเหลือรอบ teamLab ไม่ได้ประกาศรายชื่อรอคิวหรือว่ารอบจะหมดเมื่อไร (FAQ, {CHECKED})
+            ดูวันหรือเวลาเข้าชมอื่นในปฏิทินทางการ และเช็กเว็บไซต์จองออนไลน์อย่าง Klook ตั๋ววันเดียวกันขายออนไลน์หรือหน้างานเฉพาะเมื่อยังเหลือรอบ teamLab ไม่ได้ประกาศรายชื่อรอคิวหรือว่ารอบจะหมดเมื่อไร (FAQ, {CHECKED})
           </p>
           <ul className={styles.bodyList}>
             <li><strong>เปลี่ยนเวลา ไม่ใช่แค่เปลี่ยนวัน:</strong> ลองเวลาเข้าชมอื่นในวันเดียวกัน หรือ Flexible Pass (¥12,000) ที่ไม่กำหนดเวลาเข้า</li>
@@ -751,6 +756,8 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <li><strong>มีตั๋วอยู่แล้ว?</strong> ตั๋วทางการเปลี่ยนวันไม่ได้ถ้าวันหรือเวลาใหม่ขายหมดแล้ว</li>
           </ul>
         </section>
+
+        <BorderlessTicketRules locale="th" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>รอบเวลา</span>
@@ -794,7 +801,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ไม่มีที่ไหนถูกกว่าโดยโครงสร้าง: เป็นสิทธิ์เข้าชมเดียวกัน ตั้งราคาด้วยปฏิทินวันและรอบเดียวกัน
             เว็บไซต์ทางการได้เปรียบเรื่องความยืดหยุ่น (เปลี่ยนวันได้สูงสุดสามครั้ง) ส่วน Klook ได้เปรียบเรื่องการชำระเงิน
-            (สกุลเงินของคุณ บัตรต่างประเทศ แอปเดียว) Klook เป็นพาร์ตเนอร์ขายตั๋วทางการของ teamLab สิทธิ์เข้าชมจึงเหมือนกันไม่ว่าคุณจะซื้อผ่านช่องทางใด
+            (สกุลเงินของคุณ บัตรต่างประเทศ แอปเดียว) ข้อมูลตั๋วของ teamLab ระบุว่าตั๋วขายบนเว็บไซต์ทางการและเว็บไซต์จองออนไลน์ สิทธิ์เข้าชมจึงเหมือนกันไม่ว่าคุณจะซื้อผ่านช่องทางใด
             สิ่งที่ต่างกันคือขั้นตอนชำระเงิน เงื่อนไขการเปลี่ยนวัน และราคาหากรอซื้อถึงวันเข้าชม GetYourGuide ก็ขาย
             Borderless เช่นกัน และคอลัมน์ด้านล่างแสดงเฉพาะข้อมูลที่ teamLab ระบุไว้ ดูหมายเหตุใต้ตารางว่าข้อมูลใดยืนยันแล้วและข้อมูลใดยังไม่ได้ยืนยัน
           </p>
@@ -863,7 +870,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </p>
           <ul className={styles.bodyList}>
             <li><strong>ทำไมการซื้อผ่านช่องทางทางการจึงสำคัญ:</strong> ราคาพื้นฐานอยู่บนปฏิทินของ teamLab เอง และสิทธิ์เปลี่ยนวันฟรีสามครั้งมีเฉพาะตั๋วที่ซื้อตรง ตัวแทนขายสิทธิ์เข้าชมเดียวกันภายใต้เงื่อนไขของตัวเอง</li>
-            <li><strong>มีช่องทางจำหน่ายอย่างเป็นทางการอื่นอีกไหม:</strong> Klook เป็นพาร์ตเนอร์ขายตั๋วทางการของ teamLab ตั๋ว Klook จึงเป็นสิทธิ์เข้าชมเดียวกันผ่านอีกช่องทางหนึ่ง — ไม่ใช่ทางลัดและไม่ใช่การบวกราคาจากหน้าประตู</li>
+            <li><strong>มีช่องทางจำหน่ายอย่างเป็นทางการอื่นอีกไหม:</strong> ข้อมูลตั๋วของ teamLab ระบุว่าตั๋วขายบนเว็บไซต์จองออนไลน์ด้วย ตั๋ว Klook จึงเป็นสิทธิ์เข้าชมเดียวกันผ่านอีกช่องทางหนึ่ง ภายใต้เงื่อนไขของ Klook เอง</li>
             <li><strong>สิ่งที่การซื้อโดยตรงไม่ได้ให้:</strong> ส่วนลด วันและรอบเป็นตัวกำหนดราคาผู้ใหญ่ และปฏิทินนั้นคือปฏิทินเดียวกันที่อยู่เบื้องหลังทุกช่องทางทางการ</li>
             <li><strong>ปัญหาที่อาจเจอ:</strong> บัตรถูกปฏิเสธ หน้าชำระเงินแบบญี่ปุ่นเป็นเหตุผลที่พบบ่อยที่นักท่องเที่ยวหันไปซื้อผ่านตัวแทน และการชำระเงินแบบสากลก็เป็นคำตอบที่สมเหตุสมผล ไม่ใช่ความผิดพลาด</li>
           </ul>
@@ -964,8 +971,8 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>จองรอบ Borderless ของคุณ</h2>
             <p className={styles.ctaBannerDesc}>
-              เพราะเป็นการเข้าชมแบบระบุเวลา รอบที่คุณต้องการจึงอาจเต็มได้ Klook เป็นพาร์ตเนอร์ขายตั๋วทางการของ
-              teamLab ชำระเงินด้วยสกุลเงินของคุณเอง และรับตั๋วอิเล็กทรอนิกส์บนมือถือ
+              เพราะเป็นการเข้าชมแบบระบุเวลา รอบที่คุณต้องการจึงอาจเต็มได้ Klook ขายตั๋วเข้าชมแบบระบุเวลาเดียวกัน
+              ชำระเงินด้วยสกุลเงินของคุณเอง และรับตั๋วอิเล็กทรอนิกส์บนมือถือ
             </p>
             <div className={styles.pickCtaRow}>
               <KlookLink href={BORDERLESS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

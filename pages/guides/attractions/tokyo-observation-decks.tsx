@@ -1020,7 +1020,9 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
             shows the Hills House Sky Room Cafe &amp; Bar on the 34th floor of Mori JP Tower, open 9:00–21:00 with
             no reservations and a view of Tokyo Tower. Treat it as a cafe with a view. Kamiyacho Station Exit 5
             connects directly. Checked {CHECKED}. Tokyo City View, Ebisu and the Bunkyo Civic Center are in the
-            alternatives table above.
+            alternatives table above. The ticketed sight at Azabudai Hills is teamLab Borderless, on B1 of Garden
+            Plaza B — date-by-date prices and booking are in our{" "}
+            <Link href="/guides/attractions/teamlab-borderless-tickets">teamLab Borderless tickets</Link> guide.
           </p>
         </section>
 
@@ -1288,7 +1290,7 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Borderless Tickets (2026): Price, How to Book and Time Slots</p>
+                <p className={styles.relatedTitle}>teamLab Borderless Tickets 2026: ¥3,400–¥5,800 & How to Book</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
