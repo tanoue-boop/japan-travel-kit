@@ -109,10 +109,10 @@ export default function KobeSumaSeaworldTicketsPage({ updated }: { updated: Page
       }}
       links={
         <p className={styles.bodyText}>
-          For the rest of Kobe, see the <Link href="/guides/attractions/kobe-day-trip-from-osaka" style={linkStyle}>Kobe day trip from Osaka</Link>,
-          <Link href="/guides/attractions/kobe-animal-kingdom-tickets" style={linkStyle}>Kobe Animal Kingdom</Link> and the
-          <Link href="/guides/attractions/kobe-nunobiki-herb-gardens-ropeway" style={linkStyle}>Nunobiki Herb Gardens ropeway</Link>; for rail, see the
-          <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai Wide Area Pass</Link>.
+          For the rest of Kobe, see the <Link href="/guides/attractions/kobe-day-trip-from-osaka" style={linkStyle}>Kobe day trip from Osaka</Link>,{" "}
+          <Link href="/guides/attractions/kobe-animal-kingdom-tickets" style={linkStyle}>Kobe Animal Kingdom</Link> and the{" "}
+          <Link href="/guides/attractions/kobe-nunobiki-herb-gardens-ropeway" style={linkStyle}>Nunobiki Herb Gardens ropeway</Link>; for rail, see the{" "}
+          <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>.
         </p>
       }
       faq={[

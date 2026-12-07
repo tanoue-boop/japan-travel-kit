@@ -36,8 +36,16 @@ import { JRWEST_PASS_BASE, jrWestBuyRows, jrWestRuleRows } from "../../../lib/jr
 //   Shin-Osaka -> Okayama ¥6,260, Himeji -> Okayama ¥3,930.
 //   Osaka -> Himeji ordinary fare ¥1,460 (JR West Keihanshin fare press PDF, as used on our kansai-area-pass page).
 // No Klook price is printed.
+// Task jtk-20261207-21, re-read 7 Dec 2026 by node fetch: the kansai_wide page still shows 5-day ¥12,000 / ¥6,000,
+//   "Take an excursion from Kansai to Okayama, Takamatsu, Kinosaki Onsen, Amanohashidate, Tottori and Shirahama",
+//   reserved seats on the Sanyo Shinkansen (Shin-Osaka-Okayama) and on "HARUKA, KUROSHIO, KONOTORI, SUPER HAKUTO, etc.".
+//   westqr/kansaiarea: 1-4 days ¥2,700 / ¥4,700 / ¥5,500 / ¥6,700 (child ¥1,350 / ¥2,350 / ¥2,750 / ¥3,350); HARUKA
+//   non-reserved unlimited and an ordinary reserved seat twice; "You cannot use the Shinkansen". The single fares
+//   above are the 3 Dec readings (FARES_CHECKED_ISO).
 const ROUTE = "/guides/transport/kansai-wide-area-pass";
-const CHECKED = checkedLabel("2026-12-03");
+const CHECKED_ISO = "2026-12-07";
+const CHECKED = checkedLabel(CHECKED_ISO);
+const FARES_CHECKED_ISO = "2026-12-03";
 const OFFICIAL = `${JRWEST_PASS_BASE}kansai_wide/`;
 const MAP = "https://www.westjr.co.jp/travel-information/en/assets/img/tickets-passes/jrwest-rail-pass/kansai_wide_map.jpg";
 const RULES_BOOK = "https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index15.html";
@@ -59,7 +67,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
       category={{ name: "Transport", href: "/guides/transport" }}
       crumb="Kansai WIDE Area Pass"
       title="JR Kansai WIDE Area Pass 2026: Price, Map & Is It Worth It?"
-      description="JR Kansai WIDE Area Pass 2026: ¥12,000 for 5 days, shinkansen to Okayama, HARUKA, Kinosaki, Shirahama, Takamatsu. Kansai wide pass map and when it pays."
+      description="JR Kansai WIDE Area Pass 2026: ¥12,000 adult, ¥6,000 child for 5 days. Station map from Okayama to Kinosaki, Shirahama and Takamatsu, and when it pays."
       h1={<>JR Kansai WIDE Area Pass 2026: <br />Price, Map &amp; Is It Worth It?</>}
       subtitle="The Kansai wide pass in one page: what five days cost, how far the map reaches, which trains count, and the trip where it pays for itself twice over."
       badges={[`Checked ${CHECKED}`, "¥12,000 · 5 days", "Foreign visitors only"]}
@@ -67,16 +75,17 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
       answer={
         <>
           <p className={styles.bodyText}>
-            The JR Kansai WIDE Area Pass costs <strong>¥12,000 for adults and ¥6,000 for children (6–11)</strong> for
-            5 consecutive days, at JR West&apos;s own price. It reaches <strong>Okayama by Sanyo Shinkansen</strong>{" "}
-            (reserved seats from Shin-Osaka, Nozomi included), <strong>Kinosaki Onsen</strong> and Amanohashidate on the
-            Sea of Japan side, <strong>Shirahama</strong> on the Kuroshio, and <strong>Takamatsu</strong> in Shikoku. One
-            Shin-Osaka–Okayama return by shinkansen costs ¥12,520 at smartEX prices, so that ride alone covers the pass.
+            The JR Kansai WIDE Area Pass costs <strong>¥12,000 for adults and ¥6,000 for children (6–11)</strong> and
+            runs for <strong>5 consecutive days</strong> (JR West, checked {CHECKED}). It covers JR around Kyoto, Osaka,
+            Kobe and Nara plus <strong>Okayama by Sanyo Shinkansen</strong>, <strong>Kinosaki Onsen</strong>,{" "}
+            <strong>Amanohashidate</strong>, Tottori, <strong>Shirahama</strong> and <strong>Takamatsu</strong>. Buy it
+            online before you fly — an exchange order from Klook or another overseas agency, or a booking on JR-WEST
+            ONLINE TRAIN RESERVATION — and collect it at a JR West station with your passport.
           </p>
           <p className={styles.bodyText}>
-            The Tokaido Shinkansen (Kyoto–Shin-Osaka) and the shinkansen west of Okayama are not covered. Buy an exchange
-            order from an agency such as Klook and swap it at a JR West station with your passport; Temporary Visitors
-            only. JR West&apos;s pass page and map, checked {CHECKED}.
+            The shinkansen part is reserved seats Shin-Osaka–Okayama only (Nozomi included); one return costs ¥12,520 at
+            smartEX prices, more than the pass. The Tokaido Shinkansen (Kyoto–Shin-Osaka) and the shinkansen west of
+            Okayama are not covered, and only Temporary Visitors can use it.
           </p>
         </>
       }
@@ -110,7 +119,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
             rows: [["Kansai WIDE Area Pass", "¥12,000", "¥6,000", "5 consecutive", "¥2,400"]],
             note: (
               <>
-                Last checked: 2026-12-03. Source: {ext(OFFICIAL, "JR West, Kansai WIDE Area Pass")}. Klook sells the
+                Last checked: {CHECKED_ISO}. Source: {ext(OFFICIAL, "JR West, Kansai WIDE Area Pass")}. Klook sells the
                 pass at its own price; open the listing for your date.
               </>
             ),
@@ -121,36 +130,68 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           ],
         },
         {
-          label: "Map",
-          title: "Where does the Kansai WIDE Area Pass map reach?",
+          label: "Which pass",
+          title: "Kansai Area Pass vs Kansai WIDE Area Pass: which one do I need?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              West to Okayama, Kurashiki and Takamatsu, north to Kinosaki Onsen, Amanohashidate and Tottori, south to
-              Shirahama and Shingu, and east to Tsuruga and Maibara. JR West&apos;s{" "}
-              <a href={MAP} target="_blank" rel="noopener" style={linkStyle}>official Kansai WIDE Area Pass map</a>{" "}
-              draws every line; the table below lists the routes and trains on it. Reserve each seat (free) before boarding
-              a reserved-only train.
+              The Kansai Area Pass if every day stays between Kyoto, Osaka, Nara, Kobe and Himeji; the Kansai WIDE Area
+              Pass once a day goes to Okayama, Kinosaki Onsen, Amanohashidate, Shirahama or Takamatsu, because the Area
+              Pass has no shinkansen and no limited express except the HARUKA.
             </p>
           ),
           table: {
-            head: ["Route on the map", "Trains", "Covered?"],
+            head: ["", "Price (adult / child)", "Days", "Area", "Shinkansen Shin-Osaka–Okayama", "HARUKA", "Best for"],
             rows: [
-              ["Shin-Osaka ⇔ Shin-Kobe ⇔ Himeji ⇔ Okayama", "Sanyo Shinkansen, incl. NOZOMI and MIZUHO", "Yes, reserved seats"],
-              ["Kansai Airport ⇔ Tennoji ⇔ Shin-Osaka ⇔ Kyoto", "HARUKA limited express", "Yes, reserved seats"],
-              ["Osaka ⇔ Fukuchiyama ⇔ Toyooka ⇔ Kinosaki Onsen", "KONOTORI limited express", "Yes, reserved seats"],
-              ["Osaka / Kyoto ⇔ Wakayama ⇔ Shirahama ⇔ Shingu", "KUROSHIO limited express", "Yes, reserved seats"],
-              ["Kamigori ⇔ Chizu ⇔ Tottori (Chizu Express)", "SUPER HAKUTO limited express", "Yes, reserved seats"],
-              ["Fukuchiyama / Nishi-Maizuru ⇔ Amanohashidate ⇔ Toyooka", "Kyoto Tango Railway (on the map)", "Yes"],
-              ["Okayama ⇔ Takamatsu, Okayama ⇔ Uno / Kurashiki", "JR West and JR Shikoku rapid and local trains", "Yes"],
-              ["Kyoto, Osaka, Kobe, Nara, Otsu, Maibara, Tsuruga", "JR special rapid, rapid and local trains", "Yes (“A Seat” extra)"],
-              ["Shin-Osaka ⇔ Kyoto ⇔ Tokyo", "Tokaido Shinkansen", "No"],
-              ["Okayama ⇔ Hiroshima ⇔ Hakata", "Sanyo Shinkansen west of Okayama", "No"],
-              ["West Japan JR Bus", "Local routes in the area (Omi-Imazu ⇔ Obama on the map)", "Local only, no expressway buses"],
+              ["Bottom line", "Kansai core only → Kansai Area Pass", "—", "Okayama, Kinosaki, Amanohashidate, Shirahama or Takamatsu on the plan → WIDE", "—", "—", "—"],
+              ["Kansai WIDE Area Pass", "¥12,000 / ¥6,000", "5 consecutive", "Kansai plus Okayama, Takamatsu, Kinosaki Onsen, Amanohashidate, Tottori, Shirahama", "Yes, reserved seats (Nozomi included)", "Yes, reserved seats; KUROSHIO, KONOTORI, SUPER HAKUTO too", "Five days with at least one long run out of Kansai"],
+              ["WEST QR Kansai Area Pass", "¥2,700 / ¥1,350 (1 day) to ¥6,700 / ¥3,350 (4 days)", "1, 2, 3 or 4", "Kyoto, Osaka, Nara, Kobe, Himeji, Wakayama", "No — “You cannot use the Shinkansen”", "Non-reserved unlimited, reserved seat twice; no other limited express", "1–4 days inside Kansai from Kansai Airport"],
             ],
             note: (
               <>
-                Last checked: 2026-12-03. JR West lists the limited expresses as &ldquo;HARUKA, KUROSHIO, KONOTORI, SUPER
-                HAKUTO, etc.&rdquo; Sources: {ext(OFFICIAL, "JR West pass page")}, {ext(MAP, "JR West pass map")}.
+                Last checked: {CHECKED_ISO}. Sources: {ext(OFFICIAL, "JR West, Kansai WIDE Area Pass")},{" "}
+                {ext(KANSAI_AREA, "JR West, WEST QR Kansai Area Pass")}. Full guide to the shorter pass:{" "}
+                <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link>. For Hiroshima
+                and Miyajima, the{" "}
+                <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>; for
+                Matsue and the San&apos;in coast, the{" "}
+                <Link href="/guides/transport/kansai-sanin-area-pass" style={linkStyle}>Kansai-San&apos;in Area Pass</Link>.
+              </>
+            ),
+          },
+          ctas: [
+            { href: jrKansaiWideAreaPass.url, label: "Kansai WIDE Area Pass on Klook →" },
+            { href: jrHarukaUrl, label: "HARUKA airport train on Klook →" },
+          ],
+        },
+        {
+          label: "Map",
+          title: "Where does the JR Kansai WIDE Area Pass map reach?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              West to Okayama, Kurashiki and Takamatsu, north to Kinosaki Onsen, Amanohashidate and Tottori, south to
+              Shirahama and Shingu, east to Maibara and Tsuruga. The table lists the main stations by area; JR West&apos;s{" "}
+              <a href={MAP} target="_blank" rel="noopener" style={linkStyle}>official Kansai WIDE Area Pass map</a> draws every line.
+            </p>
+          ),
+          table: {
+            head: ["Area", "Main stations", "Trains the pass covers"],
+            rows: [
+              ["Kansai core", "Kyoto, Osaka, Shin-Osaka, Kobe (Sannomiya), Nara, Otsu, Himeji", "JR special rapid, rapid and local trains (“A Seat” extra)"],
+              ["Kansai Airport", "Kansai Airport, Tennoji, Shin-Osaka, Kyoto", "HARUKA limited express, reserved seats"],
+              ["West: Okayama", "Shin-Osaka, Shin-Kobe, Himeji, Okayama", "Sanyo Shinkansen incl. NOZOMI and MIZUHO, reserved seats"],
+              ["West: Kurashiki and Shikoku", "Okayama, Kurashiki, Uno, Takamatsu", "JR West and JR Shikoku rapid and local trains"],
+              ["North: Kinosaki", "Osaka, Fukuchiyama, Toyooka, Kinosaki Onsen", "KONOTORI limited express, reserved seats"],
+              ["North: Amanohashidate", "Fukuchiyama, Nishi-Maizuru, Miyazu, Amanohashidate, Toyooka", "Kyoto Tango Railway (on JR West's map)"],
+              ["North: Tottori", "Kamigori, Chizu, Tottori", "SUPER HAKUTO limited express via the Chizu Express, reserved seats"],
+              ["South: Shirahama", "Tennoji, Wakayama, Shirahama, Shingu", "KUROSHIO limited express, reserved seats"],
+              ["East", "Maibara, Omi-Imazu, Tsuruga, Obama", "JR local trains; West Japan JR Bus local route Omi-Imazu ⇔ Obama"],
+              ["Not covered", "Kyoto ⇔ Shin-Osaka ⇔ Tokyo; Okayama ⇔ Hiroshima ⇔ Hakata", "Tokaido Shinkansen; Sanyo Shinkansen west of Okayama; expressway buses"],
+            ],
+            note: (
+              <>
+                Last checked: {CHECKED_ISO} (pass page), map read {FARES_CHECKED_ISO}. JR West lists the limited
+                expresses as &ldquo;HARUKA, KUROSHIO, KONOTORI, SUPER HAKUTO, etc.&rdquo; Reserve each seat (free) before
+                boarding a reserved-only train. Sources: {ext(OFFICIAL, "JR West pass page")}, {ext(MAP, "JR West pass map")}.
               </>
             ),
           },
@@ -160,30 +201,25 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           title: "Is the Kansai WIDE Area Pass worth it?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Yes on a five-day loop that leaves the Kansai core twice: the same trips bought one by one come to ¥25,860,
-              more than twice the ¥12,000 pass. Every single price below is the cheapest official one we could confirm
-              (the visitor HARUKA ticket, smartEX on the shinkansen, the local train to Himeji), so the gap is if anything
-              larger at the ticket window.
+              Only when the five days include a long run: a Kinosaki Onsen return alone just covers it, an Okayama and
+              Himeji day alone does not, and a five-day loop doing both costs more than twice the pass in single tickets.
             </p>
           ),
           table: {
-            head: ["Day · ride (adult, one way)", "Single ticket", "Source"],
+            head: ["Itinerary (adult, one-way tickets added up)", "Single tickets", "Pass ¥12,000"],
             rows: [
-              ["Total for the 5-day loop vs the pass", "¥25,860 vs ¥12,000 — the pass saves ¥13,860", "—"],
-              ["Day 1 · Kansai Airport → Kyoto, HARUKA", "¥2,700", "HARUKA One-way Ticket (visitors); regular reserved fare ¥3,590"],
-              ["Day 2 · Kyoto → Kinosaki Onsen, limited express", "¥5,370", "Fare ¥2,640 + reserved limited express ¥2,730"],
-              ["Day 3 · Kinosaki Onsen → Osaka, KONOTORI", "¥6,140", "Fare ¥3,410 + reserved limited express ¥2,730"],
-              ["Day 4 · Osaka → Himeji, JR Special Rapid", "¥1,460", "Ordinary fare"],
-              ["Day 4 · Himeji → Okayama, Sanyo Shinkansen", "¥3,930", "smartEX, reserved, Nozomi"],
-              ["Day 5 · Okayama → Shin-Osaka, Sanyo Shinkansen", "¥6,260", "smartEX, reserved, Nozomi"],
-              ["For comparison: WEST QR Kansai Area Pass, 4 days", "¥6,700", "Covers day 1 and Osaka–Himeji only; no Kinosaki limited express, no shinkansen"],
+              ["1 · Osaka → Kinosaki Onsen → Osaka, KONOTORI both ways", "¥6,140 + ¥6,140 = ¥12,280", "Pass saves ¥280"],
+              ["2 · Shin-Osaka → Okayama (shinkansen) → Himeji (shinkansen) → Osaka (JR Special Rapid)", "¥6,260 + ¥3,930 + ¥1,460 = ¥11,650", "Singles ¥350 cheaper"],
+              ["3 · 5-day loop: Kansai Airport → Kyoto (HARUKA) → Kinosaki Onsen → Osaka → Himeji → Okayama → Shin-Osaka", "¥2,700 + ¥5,370 + ¥6,140 + ¥1,460 + ¥3,930 + ¥6,260 = ¥25,860", "Pass saves ¥13,860"],
+              ["Fares used", "Kyoto → Kinosaki Onsen ¥2,640 + limited express ¥2,730; Osaka ⇔ Kinosaki Onsen ¥3,410 + ¥2,730; Osaka ⇔ Himeji ¥1,460", "Shinkansen at smartEX reserved prices (Shin-Osaka ⇔ Okayama ¥6,260, Himeji ⇔ Okayama ¥3,930); HARUKA One-way Ticket ¥2,700"],
             ],
             note: (
               <>
-                Last checked: 2026-12-03. Regular season, ordinary reserved seats. Sources:{" "}
+                Last checked: {FARES_CHECKED_ISO} for fares, {CHECKED_ISO} for the pass price. Regular season, ordinary
+                reserved seats; peak-season limited express charges are ¥200–¥400 higher. Sources:{" "}
                 {ext(RULES_BOOK, "JR West “きっぷのルール” Dec 2026, fare tables")},{" "}
                 {ext(SMARTEX, "smartEX reserved-seat prices (PDF)")}, {ext(HARUKA_ONE_WAY, "JR West HARUKA One-way Ticket")},{" "}
-                {ext(OFFICIAL, "JR West Kansai WIDE Area Pass")}. Peak-season limited express charges are ¥200–¥400 higher.
+                {ext(OFFICIAL, "JR West Kansai WIDE Area Pass")}.
               </>
             ),
           },
@@ -192,39 +228,6 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
             { href: kinosakiCrabLunchDayTour.url, label: "Kinosaki Onsen crab-lunch day tour →" },
             { href: amanohashidateIneFullDayTour.url, label: "Amanohashidate & Ine day tour →" },
             { href: klookEsim.url, label: "Klook Japan eSIM for the trip →" },
-          ],
-        },
-        {
-          label: "Which pass",
-          title: "Kansai Area Pass vs Kansai WIDE Area Pass: which one do I need?",
-          body: (
-            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              The Kansai Area Pass if you stay in Kyoto, Osaka, Nara, Kobe and Himeji; the Kansai WIDE Area Pass if you
-              add Okayama, Kinosaki Onsen, Shirahama or Takamatsu. The Kansai Area Pass has no shinkansen and no limited
-              express except the HARUKA. For Hiroshima and Miyajima, the Kansai-Hiroshima Area Pass is the one.
-            </p>
-          ),
-          table: {
-            head: ["Pass", "Adult", "Days", "Long-distance trains", "Best for"],
-            rows: [
-              ["Kansai WIDE Area Pass", "¥12,000", "5", "Shinkansen Shin-Osaka–Okayama; HARUKA, KONOTORI, KUROSHIO, SUPER HAKUTO", "Kansai plus Okayama, Kinosaki, Shirahama, Takamatsu"],
-              ["WEST QR Kansai Area Pass", "¥2,700 / ¥4,700 / ¥5,500 / ¥6,700", "1 / 2 / 3 / 4", "HARUKA only; no shinkansen", "Kyoto, Osaka, Nara, Kobe, Himeji"],
-              ["Kansai-Hiroshima Area Pass", "¥17,000", "5", "Shinkansen Shin-Osaka–Hiroshima; Miyajima ferry", "Adding Hiroshima and Miyajima"],
-              ["Kansai-San'in Area Pass", "¥18,000", "7", "Adds the YAKUMO to Matsue and the San'in coast", "A week out to Tottori and Matsue"],
-            ],
-            note: (
-              <>
-                Last checked: 2026-12-03. Sources: {ext(KANSAI_AREA, "JR West WEST QR Kansai Area Pass")},{" "}
-                {ext(OFFICIAL, "JR West Kansai WIDE Area Pass")} and the JR-WEST RAIL PASS pages for the other two. Full
-                guides: <Link href="/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link>,{" "}
-                <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>,{" "}
-                <Link href="/guides/transport/kansai-sanin-area-pass" style={linkStyle}>Kansai-San&apos;in Area Pass</Link>.
-              </>
-            ),
-          },
-          ctas: [
-            { href: jrKansaiWideAreaPass.url, label: "Kansai WIDE Area Pass on Klook →" },
-            { href: jrHarukaUrl, label: "HARUKA airport train on Klook →" },
           ],
         },
         {
@@ -239,7 +242,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           table: {
             head: ["Where", "What you get", "Then"],
             rows: jrWestBuyRows,
-            note: <>Last checked: 2026-12-03. Source: {ext(OFFICIAL, "JR West pass page, “Purchasing a Rail Pass”")}.</>,
+            note: <>Last checked: {CHECKED_ISO}. Source: {ext(OFFICIAL, "JR West pass page, “Purchasing a Rail Pass”")}.</>,
           },
           ctas: [{ href: jrKansaiWideAreaPass.url, label: "Book the exchange order on Klook →" }],
         },
@@ -255,7 +258,7 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
           table: {
             head: ["Rule", "What JR West says"],
             rows: jrWestRuleRows,
-            note: <>Last checked: 2026-12-03. Source: {ext(OFFICIAL, "JR West Kansai WIDE Area Pass")}.</>,
+            note: <>Last checked: {CHECKED_ISO}. Source: {ext(OFFICIAL, "JR West Kansai WIDE Area Pass")}.</>,
           },
         },
       ]}
@@ -290,11 +293,11 @@ export default function KansaiWideAreaPassPage({ updated }: { updated: PageUpdat
         },
         {
           q: "Is the Kansai WIDE Area Pass worth it?",
-          a: "Yes if the five days include a long run: one Shin-Osaka–Okayama shinkansen return is ¥12,520 at smartEX prices, and a loop of Kansai Airport–Kyoto–Kinosaki Onsen–Osaka–Himeji–Okayama–Shin-Osaka is ¥25,860 in single tickets. For Kyoto, Osaka and Nara only, the Kansai Area Pass (¥2,700–¥6,700) is cheaper.",
+          a: "Yes if the five days include a long run: a Kinosaki Onsen return from Osaka is ¥12,280 in single tickets, one Shin-Osaka–Okayama shinkansen return is ¥12,520 at smartEX prices, and a loop of Kansai Airport–Kyoto–Kinosaki Onsen–Osaka–Himeji–Okayama–Shin-Osaka is ¥25,860 in single tickets. For Kyoto, Osaka and Nara only, the Kansai Area Pass (¥2,700–¥6,700) is cheaper.",
         },
         {
           q: "Where is the Kansai WIDE Area Pass map?",
-          a: "On JR West's Kansai WIDE Area Pass page. The area runs to Okayama, Kurashiki and Takamatsu in the west, Kinosaki Onsen, Amanohashidate and Tottori in the north, Shirahama and Shingu in the south, and Tsuruga in the east.",
+          a: "On JR West's Kansai WIDE Area Pass page; the station table on this page lists the same area by line. The area runs to Okayama, Kurashiki and Takamatsu in the west, Kinosaki Onsen, Amanohashidate and Tottori in the north, Shirahama and Shingu in the south, and Tsuruga in the east.",
         },
         {
           q: "Does the Kansai WIDE Area Pass cover the shinkansen?",

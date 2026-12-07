@@ -144,15 +144,15 @@ const HIMEJI_FARE_URL = "https://www.westjr.co.jp/press/article/items/260225_00_
 const KOP_NOTICE_URL = "https://www.hanshin.co.jp/press/docs/20241223-toshikotsu-wanpasssyuryo2.pdf";
 const OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/";
 const HARUKA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/westqr/haruka/";
-const WIDE_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/ticket/pass/kansai_wide/";
 const ICOCA_OFFICIAL_URL = "https://www.westjr.co.jp/global/en/howto/icoca/";
 
-// Kansai Area Pass vs Kansai WIDE Area Pass vs ICOCA — first row is the verdict.
+// Kansai Area Pass vs ICOCA — first row is the verdict. The WIDE pass row moved to
+// /guides/transport/kansai-wide-area-pass (task jtk-20261207-21); only the verdict line mentions it here.
 const vsWideRows = [
   {
     option: "Bottom line",
     area: "Kyoto, Osaka, Nara, Kobe, Himeji and Kansai Airport by JR → Kansai Area Pass",
-    shinkansen: "Need the shinkansen to Okayama, or Kinosaki Onsen / Amanohashidate / Shirahama → WIDE",
+    shinkansen: "Need the shinkansen to Okayama, or Kinosaki Onsen / Amanohashidate / Shirahama → Kansai WIDE Area Pass",
     price: "Staying inside one city on the subway → ICOCA",
     who: "",
   },
@@ -162,13 +162,6 @@ const vsWideRows = [
     shinkansen: "✗ No shinkansen; no limited express except the HARUKA",
     price: "¥2,700 (1 day) · ¥4,700 (2) · ¥5,500 (3) · ¥6,700 (4), adult",
     who: "A 1–4 day Kansai trip that starts or ends at Kansai Airport",
-  },
-  {
-    option: "JR West Kansai WIDE Area Pass",
-    area: "Everything in the Area Pass plus Okayama, Takamatsu, Kinosaki Onsen, Amanohashidate, Tottori and Shirahama; reserved seats on the HARUKA, KUROSHIO, KONOTORI, SUPER HAKUTO and others",
-    shinkansen: "✓ Sanyo Shinkansen reserved seats, Shin-Osaka ⇔ Okayama only (not Tokaido to Tokyo)",
-    price: "¥12,000 for 5 consecutive days, adult (¥6,000 child)",
-    who: "Five days with at least one long day trip beyond Himeji",
   },
   {
     option: "ICOCA (JR West IC card)",
@@ -337,12 +330,6 @@ const compareRows = [
     pick: "Not an alternative to the rail pass. For pay-as-you-go, any IC card such as ICOCA does the same job",
   },
   {
-    option: "Kansai WIDE Area Pass",
-    price: `¥12,000 for 5 consecutive days, adult (¥6,000 child)`,
-    covers: "Everything above plus reserved Sanyo Shinkansen seats Shin-Osaka ⇄ Okayama, and Takamatsu, Kinosaki Onsen, Amanohashidate, Tottori and Shirahama",
-    pick: "If Himeji is not the far edge of your trip — day trips beyond Kansai change the answer",
-  },
-  {
     option: "OSAKA AMAZING PASS",
     price: `¥3,500 for 1 day, ¥5,000 for 2 days (read ${PREV_CHECKED})`,
     covers: "Free rides on the buses and trains on its Osaka network map plus entry to its listed attractions — a city pass, not a regional rail pass",
@@ -421,10 +408,6 @@ const faqItems = [
   {
     q: "Is the Kansai Thru Pass still sold in 2026?",
     a: `No. Surutto KANSAI announced on 22 February 2024 that the KANSAI THRU PASS ended with its fiscal 2023 sales. The private-railway pass sold now is the KANSAI RAILWAY PASS LITE: ¥5,200 for 2 days and ¥6,500 for 3 days (adult), online only, on sale 1 October 2026 to 31 March 2027. It covers the Osaka Metro and private railways but not JR, so it does not include the HARUKA; for JR and the HARUKA the JR Kansai Area Pass (${QR_1_DAY}–${QR_4_DAY}) is the one. Checked ${CHECKED} on surutto.com.`,
-  },
-  {
-    q: "Kansai Area Pass vs Kansai WIDE Area Pass: which is better?",
-    a: `The Kansai Area Pass for most first trips; the Kansai WIDE Area Pass only if you go beyond Himeji. The Area Pass is ${QR_1_DAY}–${QR_4_DAY} for 1 to 4 days and has no shinkansen. The WIDE pass is ¥12,000 for 5 consecutive days and adds reserved Sanyo Shinkansen seats between Shin-Osaka and Okayama plus Kinosaki Onsen, Amanohashidate, Tottori, Shirahama and Takamatsu. If your plan is Kyoto, Osaka, Nara, Kobe and Himeji, the 4-day Area Pass at ${QR_4_DAY} costs ¥5,300 less. Both read off westjr.co.jp on ${CHECKED}.`,
   },
   {
     q: "Kansai Area Pass vs Kansai One Pass: was the One Pass discontinued?",
@@ -544,7 +527,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           </h1>
           <p className={styles.heroSubtitle}>
             The 1- to 4-day price, the area map, what the HARUKA from Kansai Airport covers, and whether the
-            Kansai Thru Pass, the Kansai WIDE Area Pass or the KANSAI ONE PASS is the better buy.
+            Kansai Thru Pass or the KANSAI ONE PASS is the better buy.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Official JR West prices", "Break-even by itinerary"].map((t) => (
@@ -576,8 +559,7 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             single to Kyoto alone equals the 1-day pass) but <strong>not the shinkansen</strong>, the subway or the
             Kintetsu, Hankyu, Keihan and Nankai lines. A Kansai Airport → Kyoto → Nara → Osaka → Kansai Airport trip
             over 3 days is ¥6,620 in JR singles against ¥5,500 for the 3-day pass; the Kansai Thru Pass is no
-            longer sold, and the <strong>Kansai WIDE Area Pass</strong> (¥12,000, 5 days) only pays beyond
-            Himeji.
+            longer sold.
           </p>
         </section>
 
@@ -879,18 +861,17 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           </p>
         </section>
 
-        {/* Kansai Area Pass vs Kansai WIDE Area Pass vs ICOCA (R07) */}
+        {/* Kansai Area Pass vs ICOCA (R07); WIDE details live on the WIDE page since jtk-20261207-21 */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Area vs WIDE vs ICOCA</span>
-          <h2 className={styles.sectionTitle}>Kansai Area Pass vs Kansai WIDE Area Pass: which should you buy?</h2>
+          <span className={styles.sectionLabel}>Pass vs ICOCA</span>
+          <h2 className={styles.sectionTitle}>Kansai Area Pass or ICOCA, and when do you need a longer pass?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The Kansai Area Pass, for a trip that stays between Kyoto, Osaka, Nara, Kobe and Himeji: its 4-day
-            price ({QR_4_DAY}) is ¥5,300 less than the 5-day Kansai Wide Area Pass (¥12,000). The Wide pass
-            earns its price only with a long day out — the Sanyo Shinkansen to Okayama, or Kinosaki Onsen,
-            Amanohashidate or Shirahama by reserved limited express; its map and a five-day value table are in
-            our{" "}
+            The Kansai Area Pass, for a trip that stays between Kyoto, Osaka, Nara, Kobe and Himeji; ICOCA is not
+            a pass at all and pays each fare, which suits a stay inside one city. Once a day goes on to Okayama by
+            shinkansen or to Kinosaki Onsen, Amanohashidate or Shirahama by limited express, the Area Pass no longer
+            covers it — the five-day{" "}
             <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
-            guide. ICOCA is not a pass at all; it pays each fare, which suits a stay inside one city.
+            guide has its price, station map and break-even.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -930,20 +911,14 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <a href={OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
               JR West, WEST QR Kansai Area Pass
             </a>
-            ,{" "}
-            <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
-              JR West, Kansai WIDE Area Pass
-            </a>{" "}
+{" "}
             and{" "}
             <a href={ICOCA_OFFICIAL_URL} target="_blank" rel="noopener" style={{ color: "var(--text)" }}>
               JR West, ICOCA guide
             </a>
             . How you get each one differs: the Area Pass is a WEST QR voucher sold only by overseas travel
-            agencies, with no exchange step; the Wide pass is an exchange order from an overseas agency, or a
-            booking on JR-WEST ONLINE TRAIN RESERVATION collected at a JR West station with your passport; the
-            visitor-design ICOCA is bought at the JR ticket office at Kansai-airport Station. The Wide pass
-            runs from 00:00 on its first day, the Area Pass from 04:00. Neither pass covers the Tokaido
-            Shinkansen to Tokyo.
+            agencies, with no exchange step, valid from 04:00 on its first day; the visitor-design ICOCA is
+            bought at the JR ticket office at Kansai-airport Station.
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.88rem" }}>
             Whichever you pick, a day trip is where the pass is paid back: the{" "}
@@ -954,7 +929,8 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
               Amanohashidate day trip
             </Link>{" "}
-            is one that needs the Wide pass.
+            is one that needs the{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>.
           </p>
         </section>
 
@@ -1035,8 +1011,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem" }}>Can I use the Kansai Area Pass on the shinkansen?</h3>
           <p className={styles.bodyText}>
             No. JR West states the pass &quot;cannot be used on the Shinkansen, even if you pay an additional
-            fare&quot;. The Kansai Wide Area Pass is the Kansai pass that includes one — reserved Sanyo
-            Shinkansen seats between Shin-Osaka and Okayama.
+            fare&quot;. For the shinkansen to Okayama, see the{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
+            guide.
           </p>
           <p className={styles.bodyText}>
             On arrival day, press &quot;Use ticket&quot; (after 04:00), scan the QR code at the JR gate at Kansai
@@ -1182,8 +1159,8 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {CHECKED_ISO} for JR West&apos;s Kansai Area, HARUKA One-way, Kansai Mini and Kansai
-            WIDE Area Pass and Kansai-Hiroshima Area Pass pages (westjr.co.jp) and the KANSAI ONE PASS notice;
+            Last checked: {CHECKED_ISO} for JR West&apos;s Kansai Area, HARUKA One-way, Kansai Mini and
+            Kansai-Hiroshima Area Pass pages (westjr.co.jp) and the KANSAI ONE PASS notice;
             Kintetsu (kintetsu.co.jp/foreign/english/ticket/) on {R04_CHECKED}; the nationwide pass
             off japanrailpass.net and the OSAKA AMAZING PASS off its official site on {PREV_CHECKED}. If Nara is your main day out,
             our{" "}
@@ -1195,8 +1172,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
               Osaka Amazing Pass
             </Link>{" "}
             guide covers the city pass the Kansai Area Pass does not replace. For Kinosaki Onsen, the Kansai Area
-            Pass cannot be used on the Konotori limited express, while the WIDE pass includes its reserved
-            seats; our{" "}
+            Pass cannot be used on the Konotori limited express, while the{" "}
+            <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
+            includes its reserved seats; our{" "}
             <Link href="/guides/attractions/kinosaki-onsen-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
               Kinosaki Onsen day trip guide
             </Link>{" "}

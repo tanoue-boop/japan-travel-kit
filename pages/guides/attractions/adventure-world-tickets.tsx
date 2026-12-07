@@ -116,7 +116,9 @@ export default function AdventureWorldTicketsPage({ updated }: { updated: PageUp
           To combine Shirahama with Kumano, see the{" "}
           <Link href="/guides/attractions/kumano-kodo-tour" style={linkStyle}>Kumano Kodo tour guide</Link> and the{" "}
           <Link href="/guides/transport/ise-kumano-wakayama-area-pass" style={linkStyle}>Ise-Kumano-Wakayama Area Pass</Link>,
-          which covers the JR line to Shirahama. For the rest of Kansai, see{" "}
+          which covers the JR line to Shirahama. From Osaka or Kyoto, the five-day{" "}
+          <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>{" "}
+          includes reserved seats on the KUROSHIO limited express to Shirahama. For the rest of Kansai, see{" "}
           <Link href="/guides/attractions/things-to-do-osaka" style={linkStyle}>things to do in Osaka</Link> and the{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>Kansai 5-day itinerary</Link>.
         </p>

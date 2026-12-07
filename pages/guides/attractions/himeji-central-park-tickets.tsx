@@ -116,8 +116,8 @@ export default function HimejiCentralParkTicketsPage({ updated }: { updated: Pag
       }}
       links={
         <p className={styles.bodyText}>
-          For the castle, see the <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>Himeji Castle day trip</Link>. The
-          <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai Wide Area Pass</Link> covers the train to Himeji, and in Kobe there is
+          For the castle, see the <Link href="/guides/attractions/himeji-castle-day-trip" style={linkStyle}>Himeji Castle day trip</Link>. The{" "}
+          <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link> covers the train to Himeji, and in Kobe there is{" "}
           <Link href="/guides/attractions/kobe-animal-kingdom-tickets" style={linkStyle}>Kobe Animal Kingdom</Link> for another animal day.
         </p>
       }
