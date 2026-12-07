@@ -763,7 +763,7 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             Tokyo and the run to Kansai — but not the Tokaido Shinkansen back — and even then it needs side trips
             on top to beat single tickets. It does not cover the Shirakawa-go bus. Read {RAIL}. Price, coverage
             and the break-even sums are in our{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> guide.
+            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass coverage and price</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hokurikuArchPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -907,7 +907,7 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
               { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour: Which Departure to Book" },
               { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
-              { href: "/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?" },
+              { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary 2026-27: 7 & 10 Days (Snow, Onsen, Ski)" },
               { href: "/guides/attractions/japan-3-week-itinerary", title: "Japan 3 Week Itinerary: 21 Days, Day by Day" },
               { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },

@@ -46,13 +46,21 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/transport/hokuriku-arch-pass";
-const TITLE = "北陆拱型铁路周游券 2026：¥35,000 价格、范围与是否划算";
-const H1 = "JR 北陆拱型铁路周游券 2026：价格 ¥35,000 与是否划算";
+// 7 Dec 2026 (Rank R03): title = H1 (one string, as in the English edition), first paragraph and the
+// Tokyo → Kanazawa → Kyoto → Osaka ¥21,480 row match the English page; Kurobe Gorge benefit (ended
+// 30 Nov) and the eki-net ¥7,200 paragraph (sale window closed) removed; FAQ now price / coverage /
+// worth it / vs JR Pass / where to buy. Official pages re-read on 7 Dec 2026.
+const TITLE = "JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算";
+const H1 = TITLE;
 const DESC =
-  "北陆拱型铁路周游券（Hokuriku Arch Pass）成人 ¥35,000、儿童 ¥17,500，连续 7 天，可乘新干线与雷鸟号往返东京–金泽–大阪。与按区间单独购票及 JR Pass 比较是否划算。";
+  "JR 北陆拱型铁路周游券价格：成人 ¥35,000、儿童 ¥17,500，连续 7 天，乘北陆新干线往返东京–金泽–大阪。适用范围与 JR Pass 比较。";
+const E5489_URL = "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000391";
+const HOKURIKU_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/";
+const HARUKA_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
+const PRESS_CHECKED_ISO = "2026-11-30";
 
 const CHECKED = dateLabel("2026-11-04", LOCALE);
-const RECHECKED_ISO = "2026-11-30";
+const RECHECKED_ISO = "2026-12-07";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const WEST_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/";
 const WEST_ETICKET_URL = "https://www.westjr.co.jp/global/en/howto/guide/emco/";
@@ -276,9 +284,16 @@ const scenarioRows = [
   {
     plan: "要点：一般的东京 → 金泽 → 京都 → 大阪行程",
     sum: "下列所有没有长途往返加程的路线",
-    total: "¥23,380–¥36,200",
+    total: "¥21,480–¥36,200",
     arch: "✗ 按区间单独购票",
     jrp: "✗ 按区间单独购票",
+  },
+  {
+    plan: "只走东京 → 金泽 → 京都 → 大阪",
+    sum: "¥14,400 + ¥6,500 + ¥580",
+    total: yen(21480),
+    arch: archVerdict(21480),
+    jrp: jrpVerdict(21480),
   },
   {
     plan: "东京 → 金泽 → 京都 → 大阪 → 关西机场（不含东京机场列车）",
@@ -329,7 +344,7 @@ const worthRows = [
   {
     plan: "从东京经金泽直接到关西",
     verdict: "✗ 单独购票",
-    why: "按运营公司票价，单独购票合计 ¥23,380，从成田出发为 ¥26,520，周游券则是 ¥35,000。金泽–京都使用外国游客优惠车票让单独购票的总额偏低；即使按普通票价计算，也很难补上 ¥8,480 的差额。",
+    why: "按运营公司票价，东京 → 金泽 → 京都 → 大阪单独购票合计 ¥21,480，续行到关西机场为 ¥23,380，从成田出发为 ¥26,520，周游券则是 ¥35,000。金泽–京都使用外国游客优惠车票让单独购票的总额偏低；即使按普通票价计算，也很难补上 ¥8,480 的差额。",
   },
   {
     plan: "同一路线再加上北陆新干线往返",
@@ -372,11 +387,6 @@ const benefitRows = [
     place: "优惠内容",
     perk: "出示周游券享折扣或赠品",
     detail: "富山、石川、福井的数十处博物馆、商店与景点，2026 年 10 月 1 日至 2027 年 5 月 5 日。无需另外购票。各设施的期间可能不同。",
-  },
-  {
-    place: "黑部峡谷铁道（富山）",
-    perk: "往返票价 9 折",
-    detail: "宇奈月–钟钓或宇奈月–榉平往返，仅至 2026 年 11 月 30 日，限当日票（不可提前预订）。",
   },
   {
     place: "金泽汤涌江户村、汤涌梦二馆（金泽）",
@@ -464,24 +474,24 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "北陆拱型铁路周游券多少钱？",
+    q: "2026 年 JR 北陆拱型铁路周游券多少钱？",
     a: `12 岁及以上成人 ${ADULT}，6 至 11 岁儿童 ${CHILD}，连续 7 天，只销售这一种天数。2026 年 3 月 14 日起售出的周游券由 ¥30,000 与 ¥15,000 上调。通过海外旅行社、JR-WEST Online Train Reservation、JR-EAST Train Reservation 或日本国内旅行社购买都是同一价格，每位持有人最多可带 2 名 1 至 5 岁幼儿免费乘车。${RECHECKED}在 westjr.co.jp 与 jreast.co.jp 核实。`,
+  },
+  {
+    q: "北陆拱型铁路周游券的适用范围包括哪些？",
+    a: "可乘东京–敦贺北陆新干线的指定席、敦贺到京都与大阪的特急雷鸟号、往关西机场的 HARUKA、成田特快、往羽田的东京单轨电车，以及线路图范围内的 JR 普通与快速列车。东海道与山阳新干线、绿色车厢与 GranClass 不适用，Hayabusa（隼号）与 Komachi（小町号）需另购车票。",
+  },
+  {
+    q: "东京 → 金泽 → 京都 → 大阪，买北陆拱型铁路周游券划算吗？",
+    a: `只走这条路线并不划算。按区间单独购票合计 ¥21,480（东京–金泽电子车票 ¥14,400、到京都的 HOKURIKU One-way ¥6,500、京都–大阪 ¥580），比 ${ADULT} 的周游券便宜 ¥13,520；加上成田的 N'EX 与往关西机场的 HARUKA 也只有 ¥26,520。要加上像金泽 ⇄ 长野往返（单程 ¥8,970）这样的长途新干线加程，周游券才划算。${RECHECKED}根据 JR 西日本页面核实。`,
+  },
+  {
+    q: "北陆拱型铁路周游券比 JR Pass 便宜吗？",
+    a: "便宜。比官网 7 天 JAPAN RAIL PASS ¥50,000 便宜 ¥15,000，比代理价 ¥53,000 便宜 ¥18,000。如果这一周还要乘东海道或山阳新干线（例如东京 ⇄ 大阪直达或去广岛），就该买 JR Pass，因为北陆拱型铁路周游券不能乘这些线路。",
   },
   {
     q: "北陆拱型铁路周游券在哪里买？",
     a: "可通过海外旅行社（兑换券或 E-TICKET，Klook 销售的就是这种）、JR-WEST Online Train Reservation、JR-EAST Train Reservation 或日本国内旅行社购买。无论哪种方式，都要在日本凭护照原件领取周游券。JR-WEST Online 在乘车日 1 个月前开始售票，兑换券须在开具后 3 个月内兑换。",
-  },
-  {
-    q: "使用北陆拱型铁路周游券需要预订座位吗？",
-    a: `乘坐指定席需要，而且不用另付费。JR 西日本的周游券包含北陆新干线（敦贺–东京）与 HARUKA、雷鸟号等特急的指定席，并请乘客在乘车前到售票机或售票处预订。Kagayaki（光辉号）没有自由席车厢，请先预订。在线预订座位只限通过 JR-WEST ONLINE TRAIN RESERVATION 购买的周游券。${RECHECKED}在 westjr.co.jp 核实。`,
-  },
-  {
-    q: "北陆拱型铁路周游券可以乘雷鸟号吗？",
-    a: "可以。JR 西日本把特急 Thunderbird（雷鸟号）列为周游券可乘的指定席列车。从金泽乘北陆新干线到敦贺，再换乘雷鸟号前往京都与大阪，两段都在周游券范围内。东京–新大阪的东海道新干线不适用。",
-  },
-  {
-    q: "北陆拱型铁路周游券可以乘成田与关西机场的列车吗？",
-    a: "可以。JR 东日本的运输条款适用成田机场–东京的成田特快，JR 西日本明确列出往关西机场的 HARUKA，往羽田的东京单轨电车也包括在内。因此常见的用法是从东京入境、从关西离境，或者反过来。",
   },
 ];
 
@@ -500,7 +510,7 @@ const tours = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "北陆拱型铁路周游券" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { label: "JR 北陆拱型铁路周游券" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -586,7 +596,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>北陆拱型铁路周游券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 岁儿童 <strong>{CHILD}</strong>，<strong>连续 7 天</strong>有效；向 JR 西日本、JR 东日本、海外旅行社或日本国内旅行社购买都是同一价格。可乘<strong>从东京经金泽到敦贺的北陆新干线</strong>与<strong>从敦贺到京都、大阪的雷鸟号</strong>，另含成田特快、往羽田的东京单轨电车与往关西机场的 HARUKA，但不能乘东海道与山阳新干线。东京 → 金泽 → 京都 → 大阪 → 关西机场一路直行，按区间单独购票合计 ¥23,380（从成田出发 ¥26,520），所以要加上像金泽 ⇄ 长野往返这样的长途加程，周游券才划算。
+              <strong>JR 北陆拱型铁路周游券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 岁儿童 <strong>{CHILD}</strong>，<strong>连续 7 天</strong>有效（JR 西日本、JR 东日本，{RECHECKED}核实）。它是<strong>从北边绕行往返东京与大阪的周游券</strong>：可乘<strong>从东京经金泽到敦贺的北陆新干线</strong>与<strong>从敦贺到京都、大阪的雷鸟号</strong>，另含成田特快、往羽田的东京单轨电车与往关西机场的 HARUKA，但不能乘东海道与山阳新干线。东京 → 金泽 → 京都 → 大阪按区间单独购票合计 <strong>¥21,480</strong>（含成田与关西机场列车为 ¥26,520），所以要加上像金泽 ⇄ 长野往返这样的长途加程，周游券才划算。
             </p>
             <p className={styles.verdictText}>
               这是一张经北陆往返东京与大阪的周游券；如果只在北陆地区内移动，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陆地区铁路周游券（英文）</Link>（只含富山、石川、福井）与<Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en">关西&北陆地区铁路周游券（英文）</Link>（关西到金泽与富山，不含东京）是更便宜的 JR 西日本周游券。它比 7 天 JR Pass（官网 ¥50,000，代理 ¥53,000；见 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 价格攻略（英文）</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日为止，还能在富山、石川、福井的景点享受 JR 东日本的持有人优惠。{RECHECKED}根据 JR 西日本与 JR 东日本页面核实。
@@ -606,7 +616,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>价格</span>
-          <h2 className={styles.sectionTitle}>2026 年北陆拱型铁路周游券多少钱？</h2>
+          <h2 className={styles.sectionTitle}>2026 年 JR 北陆拱型铁路周游券价格是多少？</h2>
           <p className={styles.bodyText}>
             无论在哪里买，成人 {ADULT}、儿童 {CHILD}，连续 7 天。比 2026 年 3 月 14 日以前的 ¥30,000 贵 ¥5,000；JR 东日本 1 月的新闻稿也以同一天为准，把东京地区、中央线与大糸线加入线路图。只有一种天数、一种价格。JR 西日本的条款说明价格以购买日为准，因此与其指望在车站买到更便宜的价格，不如在日期确定后就购买。
           </p>
@@ -645,7 +655,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>适用范围</span>
-          <h2 className={styles.sectionTitle}>北陆拱型铁路周游券可以乘哪些列车？</h2>
+          <h2 className={styles.sectionTitle}>北陆拱型铁路周游券可以乘哪些列车？适用范围与路线</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             经金泽从东京到大阪，两端的机场列车也包括在内：北陆新干线到敦贺，雷鸟号续行到京都与大阪，HARUKA 到关西机场，东京则有 N&apos;EX 或东京单轨电车。可以把它想成横跨本州北侧的拱形：东京在一端，金泽在拱顶，大阪与关西机场在另一端。从拱形下方经过的东海道新干线不适用。
           </p>
@@ -665,9 +675,9 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>是否划算</span>
-          <h2 className={styles.sectionTitle}>北陆拱型铁路周游券划算吗？</h2>
+          <h2 className={styles.sectionTitle}>东京 → 金泽 → 京都 → 大阪，北陆拱型铁路周游券划算吗？</h2>
           <p className={styles.bodyText}>
-            只有乘得比一趟直行更多时才划算：东京 → 金泽 → 京都 → 大阪 → 关西机场按区间单独购票为 ¥23,380，周游券是 {ADULT}，而 ¥50,000 的 7 天 JR Pass 在每条常见路线上也都不划算。下表只用运营公司公布的票价，加总经典路线的费用。其中两项是外国游客优惠车票，因为能查到的公开票价只有这些，若改用普通票价计算，总额会略高。旺季新干线票价未列入。如果想看逐日使用周游券列车的冬季路线（东京、长野、金泽、白川乡、京都、大阪），<Link href="/guides/attractions/hokuriku-winter-itinerary" hrefLang="en">北陆冬季行程（英文）</Link>以 5 天单向行程做了同样的测算。
+            只有乘得比一趟直行更多时才划算：东京 → 金泽 → 京都 → 大阪按区间单独购票为 ¥21,480（续行到关西机场为 ¥23,380），周游券是 {ADULT}，而 ¥50,000 的 7 天 JR Pass 在每条常见路线上也都不划算。下表只用运营公司公布的票价，加总经典路线的费用。其中两项是外国游客优惠车票，因为能查到的公开票价只有这些，若改用普通票价计算，总额会略高。旺季新干线票价未列入。如果想看逐日使用周游券列车的冬季路线（东京、长野、金泽、白川乡、京都、大阪），<Link href="/guides/attractions/hokuriku-winter-itinerary" hrefLang="en">北陆冬季行程（英文）</Link>以 5 天单向行程做了同样的测算。
           </p>
           <Table head={["区间（成人 1 名，单向）", "票价", "数据来源", "说明"]}>
             {fareRows.map((row) => (
@@ -691,6 +701,14 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
                 </tr>
               ))}
             </Table>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{RECHECKED_ISO}。东京–金泽 ¥14,400、金泽–长野 ¥8,970：<a href={E5489_URL} target="_blank" rel="noopener noreferrer">JR 西日本 e5489 新干线电子车票</a>。金泽–京都 ¥6,500：<a href={HOKURIKU_ONEWAY_URL} target="_blank" rel="noopener noreferrer">{HOKURIKU_ONEWAY_URL}</a>。大阪–关西机场 ¥1,900：<a href={HARUKA_ONEWAY_URL} target="_blank" rel="noopener noreferrer">{HARUKA_ONEWAY_URL}</a>。周游券：<a href={WEST_URL} target="_blank" rel="noopener noreferrer">{WEST_URL}</a>。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看 JR 北陆拱型铁路周游券 →
+            </KlookLink>
           </div>
           <div style={{ marginTop: "1.5rem" }}>
             <Table head={["你的行程", "建议", "原因"]}>
@@ -726,9 +744,6 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             无论选哪一种，付款前请先确认两件事。<strong>你的出行日期落在 JR 西日本的哪个季节</strong>，因为 ¥14,400 是普通时期的价格。还有<strong>商品页的取消规定</strong>，因为优惠车票与周游券的退票规定不同，周游券兑换后，这一周的日期就很难更改。
           </p>
-          <p className={styles.bodyText}>
-            <strong>12 月工作日按区间单独购票更便宜。</strong>JR 东日本 2026 年 10 月 1 日的新闻稿列出 eki-net“Tokuda-ne Special 28”票价：2026 年 12 月 7 日至 17 日工作日的 Kagayaki（光辉号）与 Hakutaka（白鹰号），东京–金泽 ¥7,200（普通电子车票 ¥14,400 的一半），在乘车日 1 个月前至 28 天前销售，座位有限，变更规定也更严格。最近核实日期：{RECHECKED_ISO}，<a href={EAST_PRESS_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp 新闻稿</a>。
-          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               查看北陆拱型铁路周游券 →
@@ -741,7 +756,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比较</span>
-          <h2 className={styles.sectionTitle}>北陆拱型铁路周游券比 JR Pass 划算吗？</h2>
+          <h2 className={styles.sectionTitle}>北陆拱型铁路周游券 vs JR Pass，哪个更便宜？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             东京–金泽–大阪的一周行程是划算的：北陆拱型铁路周游券比官网的 JR Pass 便宜 ¥15,000，比海外代理的便宜 ¥18,000。只有这一周还要乘东海道或山阳线时，JR Pass 多出的价格才值得。同一张线路图的东侧，<Link href="/zh-cn/guides/transport/jr-east-pass" style={linkStyle}>JR东日本铁路周游券</Link>适用东北、新潟与长野，5 天 ¥35,000，但北陆新干线只到上越妙高，到不了金泽（JR 东日本，2026-11-17 核实）。
           </p>
@@ -796,7 +811,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{RECHECKED_ISO}。JR 东日本 2026 年 10 月 1 日新闻稿，<a href={EAST_PRESS_URL} target="_blank" rel="noopener noreferrer">{EAST_PRESS_URL}</a>；完整列表可从 JR 东日本的周游券页面链接查看。各设施的优惠内容或开放时间可能变动，前往前请先确认。
+            最近核实日期：{PRESS_CHECKED_ISO}。JR 东日本 2026 年 10 月 1 日新闻稿，<a href={EAST_PRESS_URL} target="_blank" rel="noopener noreferrer">{EAST_PRESS_URL}</a>；完整列表可从 JR 东日本的周游券页面链接查看。各设施的优惠内容或开放时间可能变动，前往前请先确认。
           </p>
         </section>
 

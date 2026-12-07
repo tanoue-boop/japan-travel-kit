@@ -801,7 +801,7 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)" },
-            { href: "/th/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม" },
+            { href: "/th/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass ราคา ¥35,000" },
             { href: "/guides/transport", title: "คู่มือการเดินทางอื่น ๆ (ภาษาอังกฤษ)" },
           ]}
         />

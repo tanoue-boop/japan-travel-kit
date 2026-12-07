@@ -804,7 +804,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 天行程（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都 3 天行程（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（英文）" },
-            { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "北陸拱型鐵路周遊券 2026：¥35,000 價格、範圍與是否划算" },
+            { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "JR 北陸拱型鐵路周遊券 2026：¥35,000 價格與是否划算" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },
           ]}
         />

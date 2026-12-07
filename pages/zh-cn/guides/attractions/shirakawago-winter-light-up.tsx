@@ -560,7 +560,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
             { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "金泽两日游：金泽与白川乡（英文）" },
             { href: "/zh-cn/guides/attractions/japan-winter-itinerary", title: "日本冬季行程 2026-27：北海道、雪景、滑雪与 12 天路线" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "东京到金泽的新干线攻略（英文）" },
-            { href: "/zh-cn/guides/transport/hokuriku-arch-pass", title: "北陆拱型铁路周游券 2026：¥35,000 价格、范围与是否划算" },
+            { href: "/zh-cn/guides/transport/hokuriku-arch-pass", title: "JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算" },
             { href: "/guides/attractions/hokkaido-winter-tours", title: "从札幌出发的北海道冬季行程（英文）" },
             { href: "/guides/attractions", title: "更多日本景点（英文）→" },
           ]}

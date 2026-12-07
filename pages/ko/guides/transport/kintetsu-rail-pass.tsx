@@ -807,7 +807,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 여행 일정(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 여행 일정(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(영어)" },
-            { href: "/ko/guides/transport/hokuriku-arch-pass", title: "호쿠리쿠 아치 패스 2026: 가격 ¥35,000, 이용 범위, 살 만할까?" },
+            { href: "/ko/guides/transport/hokuriku-arch-pass", title: "JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까" },
             { href: "/guides/transport", title: "일본 교통 가이드 더 보기(영어)" },
           ]}
         />

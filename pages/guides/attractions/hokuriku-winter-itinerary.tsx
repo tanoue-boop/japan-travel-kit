@@ -243,7 +243,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/transport/hokuriku-arch-pass", title: "Hokuriku Arch Pass 2026: ¥35,000 Price & Is It Worth It?" },
+  { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
   { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "Kanazawa 2 Day Itinerary: Kanazawa and Shirakawa-go" },
   { href: "/guides/attractions/nagano-2-day-itinerary", title: "2-Day Nagano Itinerary in Winter" },
   { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Jigokudani Snow Monkey Park: Tour or DIY" },

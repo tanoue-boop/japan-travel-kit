@@ -870,7 +870,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             if your trip stays in one region, the cheaper pass is usually a regional one: the{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> for Kyoto, Osaka and Nara,
             the <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass</Link> ({"¥16,000"}, 3 consecutive days) for Kanto day trips to Kawaguchiko, Nikko or Karuizawa, or
-            the <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> ({"¥35,000"}, 7 days) for a Tokyo → Kanazawa → Kyoto and Osaka loop, which
+            the <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> ({"¥35,000"}, 7 days) for a Tokyo → Kanazawa → Kyoto and Osaka loop, which
             skips the Tokaido Shinkansen, or the <Link href="/guides/transport/jr-east-pass">JR East Pass</Link>{" "}
             ({"¥35,000"} for 5 consecutive days, {"¥50,000"} for 10) for Tohoku, Niigata and Nagano.
           </p>
@@ -1108,8 +1108,9 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             (¥16,000, 3 days) around Tokyo, the{" "}
             <Link href="/guides/attractions/kansai-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai Area Pass</Link>{" "}
             in Kyoto and Osaka, the{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Hokuriku Arch Pass</Link>{" "}
-            (¥35,000, 7 days) for Tokyo → Kanazawa → Osaka. If the pass doesn&apos;t pay off for your route, you
+            Hokuriku Arch Pass (¥35,000, 7 days) for Tokyo → Kanazawa → Osaka, where our{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Hokuriku Arch Pass vs JR Pass</Link>{" "}
+            sums show the regional pass is ¥15,000 cheaper than the official-site JR Pass. If the pass doesn&apos;t pay off for your route, you
             have three options — often a mix is best:
           </p>
           <div className={styles.stepsList}>

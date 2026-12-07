@@ -45,13 +45,21 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/hokuriku-arch-pass";
-const TITLE = "Hokuriku Arch Pass 2026: ราคา ¥35,000 ใช้กับอะไรได้ คุ้มไหม";
-const H1 = "JR Hokuriku Arch Pass 2026: ราคา ¥35,000 และคุ้มไหม?";
+// 7 Dec 2026 (Rank R03): title = H1 (one string, as in the English edition), first paragraph and the
+// Tokyo → Kanazawa → Kyoto → Osaka ¥21,480 row match the English page; Kurobe Gorge benefit (ended
+// 30 Nov) and the eki-net ¥7,200 paragraph (sale window closed) removed; FAQ now price / coverage /
+// worth it / vs JR Pass / where to buy. Official pages re-read on 7 Dec 2026.
+const TITLE = "JR Hokuriku Arch Pass ราคา ¥35,000";
+const H1 = TITLE;
 const DESC =
-  "Hokuriku Arch Pass ผู้ใหญ่ ¥35,000 เด็ก ¥17,500 ใช้ได้ 7 วัน เดินทางโตเกียว–คานาซาวะ–โอซาก้าด้วยชินคันเซ็นและ Thunderbird เทียบกับตั๋วแยกและ JR Pass ว่าเริ่มคุ้มเมื่อไร";
+  "ผู้ใหญ่ ¥35,000 เด็ก ¥17,500 7 วัน ชินคันเซ็นโฮคุริคุ โตเกียว–โอซาก้า ใช้กับอะไรได้ เทียบ JR Pass";
+const E5489_URL = "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=125000391";
+const HOKURIKU_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/";
+const HARUKA_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
+const PRESS_CHECKED_ISO = "2026-11-30";
 
 const CHECKED = dateLabel("2026-11-04", LOCALE);
-const RECHECKED_ISO = "2026-11-30";
+const RECHECKED_ISO = "2026-12-07";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const WEST_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/";
 const WEST_ETICKET_URL = "https://www.westjr.co.jp/global/en/howto/guide/emco/";
@@ -275,9 +283,16 @@ const scenarioRows = [
   {
     plan: "สรุป: ทริปปกติ โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า",
     sum: "ทุกเส้นทางด้านล่างที่ไม่มีทริปไป–กลับระยะไกลเพิ่ม",
-    total: "¥23,380–¥36,200",
+    total: "¥21,480–¥36,200",
     arch: "✗ ซื้อตั๋วแยก",
     jrp: "✗ ซื้อตั๋วแยก",
+  },
+  {
+    plan: "โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า เท่านั้น",
+    sum: "¥14,400 + ¥6,500 + ¥580",
+    total: yen(21480),
+    arch: archVerdict(21480),
+    jrp: jrpVerdict(21480),
   },
   {
     plan: "โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า → สนามบินคันไซ (ไม่รวมรถไฟสนามบินโตเกียว)",
@@ -328,7 +343,7 @@ const worthRows = [
   {
     plan: "เดินทางรวดเดียวจากโตเกียวผ่านคานาซาวะไปคันไซ",
     verdict: "✗ ซื้อตั๋วแยก",
-    why: "ตามค่าโดยสารของผู้ให้บริการ ตั๋วแยกรวม ¥23,380 หรือ ¥26,520 ถ้าเริ่มจากนาริตะ ส่วนพาสราคา ¥35,000 ตั๋วราคาพิเศษสำหรับนักท่องเที่ยวช่วงคานาซาวะ–เกียวโตทำให้ตั๋วแยกถูก และถึงจะใช้ค่าโดยสารปกติก็ไม่น่าจะชดเชยส่วนต่าง ¥8,480 ได้",
+    why: "ตามค่าโดยสารของผู้ให้บริการ โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า ตั๋วแยกรวม ¥21,480 ถึงสนามบินคันไซ ¥23,380 หรือ ¥26,520 ถ้าเริ่มจากนาริตะ ส่วนพาสราคา ¥35,000 ตั๋วราคาพิเศษสำหรับนักท่องเที่ยวช่วงคานาซาวะ–เกียวโตทำให้ตั๋วแยกถูก และถึงจะใช้ค่าโดยสารปกติก็ไม่น่าจะชดเชยส่วนต่าง ¥8,480 ได้",
   },
   {
     plan: "เส้นทางเดียวกัน แต่เพิ่มทริปด้วยชินคันเซ็นโฮคุริคุ",
@@ -371,11 +386,6 @@ const benefitRows = [
     place: "สิทธิพิเศษ",
     perk: "แสดงพาสเพื่อรับส่วนลดและของที่ระลึก",
     detail: "พิพิธภัณฑ์ ร้านค้า และสถานที่ท่องเที่ยวหลายสิบแห่งในโทยามะ อิชิกาวะ และฟุกุอิ ตั้งแต่ 1 ตุลาคม 2026 ถึง 5 พฤษภาคม 2027 ไม่ต้องซื้อตั๋วเพิ่ม ช่วงเวลาอาจต่างกันตามสถานที่",
-  },
-  {
-    place: "รถไฟหุบเขาคุโรเบะ (โทยามะ)",
-    perk: "ลด 10% ค่าโดยสารไป–กลับ",
-    detail: "อุนาซึกิ–คาเนตสึริ หรืออุนาซึกิ–เคยากิไดระ ไป–กลับ ถึง 30 พฤศจิกายน 2026 เท่านั้น สำหรับตั๋วที่ซื้อในวันเดินทาง (จองล่วงหน้าไม่ได้)",
   },
   {
     place: "Kanazawa Yuwaku Edo-mura และ Yumeji-kan (คานาซาวะ)",
@@ -463,24 +473,24 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "Hokuriku Arch Pass ราคาเท่าไร?",
+    q: "JR Hokuriku Arch Pass ปี 2026 ราคาเท่าไร?",
     a: `ผู้ใหญ่อายุ 12 ปีขึ้นไป ${ADULT} และเด็กอายุ 6–11 ปี ${CHILD} ใช้ได้ 7 วันติดต่อกัน ซึ่งเป็นแบบเดียวที่ขาย ขึ้นจาก ¥30,000 และ ¥15,000 สำหรับพาสที่ขายตั้งแต่ 14 มีนาคม 2026 ราคาเท่ากันไม่ว่าจะซื้อผ่านบริษัทท่องเที่ยวต่างประเทศ JR-WEST Online Train Reservation, JR-EAST Train Reservation หรือบริษัทท่องเที่ยวในญี่ปุ่น และเด็กอายุ 1–5 ปีเดินทางฟรีได้สูงสุด 2 คนต่อผู้ถือพาส 1 คน ตรวจสอบข้อมูลจาก westjr.co.jp และ jreast.co.jp เมื่อ ${RECHECKED}`,
+  },
+  {
+    q: "Hokuriku Arch Pass ใช้กับรถไฟอะไรได้บ้าง?",
+    a: "ใช้ที่นั่งแบบระบุที่นั่งของชินคันเซ็นโฮคุริคุระหว่างโตเกียวกับสึรุกะ รถไฟด่วนพิเศษ Thunderbird จากสึรุกะไปเกียวโตและโอซาก้า HARUKA ไปสนามบินคันไซ นาริตะเอ็กซ์เพรส โมโนเรลโตเกียวไปฮาเนดะ และรถไฟ JR ธรรมดาและรถเร็วภายในพื้นที่บนแผนที่ ใช้กับชินคันเซ็นโทไกโดและซันโย ตู้ Green Car และ GranClass ไม่ได้ ส่วน Hayabusa และ Komachi ต้องซื้อตั๋วเพิ่ม",
+  },
+  {
+    q: "เดินทางโตเกียว → คานาซาวะ → เกียวโต → โอซาก้า ซื้อ Hokuriku Arch Pass คุ้มไหม?",
+    a: `ถ้าเดินทางแค่เส้นทางนี้ไม่คุ้ม ตั๋วแยกรวม ¥21,480 (e-ticket โตเกียว–คานาซาวะ ¥14,400, HOKURIKU One-way ถึงเกียวโต ¥6,500, เกียวโต–โอซาก้า ¥580) ถูกกว่าพาส ${ADULT} อยู่ ¥13,520 และถึงจะรวม N'EX จากนาริตะและ HARUKA ไปสนามบินคันไซก็ยังเป็น ¥26,520 พาสจะคุ้มเมื่อมีทริปชินคันเซ็นช่วงยาวเพิ่ม เช่น คานาซาวะ ⇄ นากาโนะ ไป–กลับ (เที่ยวละ ¥8,970) ตรวจสอบค่าโดยสารจากหน้าเว็บของ JR West เมื่อ ${RECHECKED}`,
+  },
+  {
+    q: "Hokuriku Arch Pass ถูกกว่า JR Pass ไหม?",
+    a: "ถูกกว่า ถูกกว่า JAPAN RAIL PASS 7 วันราคา ¥50,000 บนเว็บไซต์อย่างเป็นทางการ ¥15,000 และถูกกว่าราคาตัวแทนจำหน่าย ¥53,000 อยู่ ¥18,000 ควรซื้อ JR Pass เฉพาะเมื่อสัปดาห์นั้นใช้ชินคันเซ็นโทไกโดหรือซันโยด้วย เช่น โตเกียว ⇄ โอซาก้าแบบตรง หรือฮิโรชิมะ ซึ่ง Arch Pass ใช้ไม่ได้",
   },
   {
     q: "ซื้อ Hokuriku Arch Pass ได้ที่ไหน?",
     a: "จากบริษัทท่องเที่ยวต่างประเทศ (ใบแลกหรือ E-TICKET ซึ่ง Klook ขายแบบนี้), JR-WEST Online Train Reservation, JR-EAST Train Reservation หรือบริษัทท่องเที่ยวในญี่ปุ่น ทุกช่องทางต้องรับพาสในญี่ปุ่นด้วยพาสปอร์ตตัวจริง JR-WEST Online เปิดจอง 1 เดือนก่อนวันเดินทาง และใบแลกต้องนำไปแลกภายใน 3 เดือนนับจากวันออก",
-  },
-  {
-    q: "ใช้ Hokuriku Arch Pass ต้องจองที่นั่งไหม?",
-    a: `ต้องจองถ้าจะนั่งแบบระบุที่นั่ง และไม่เสียเงินเพิ่ม JR West ให้ใช้ที่นั่งแบบระบุที่นั่งของชินคันเซ็นโฮคุริคุ (สึรุกะ–โตเกียว) และรถไฟด่วนพิเศษอย่าง HARUKA และ Thunderbird และขอให้จองก่อนขึ้นรถที่เครื่องขายตั๋วหรือช่องขายตั๋ว Kagayaki ไม่มีตู้แบบไม่ระบุที่นั่ง จึงควรจองก่อน การจองที่นั่งออนไลน์ใช้ได้เฉพาะพาสที่ซื้อผ่าน JR-WEST ONLINE TRAIN RESERVATION ตรวจสอบข้อมูลจาก westjr.co.jp เมื่อ ${RECHECKED}`,
-  },
-  {
-    q: "Hokuriku Arch Pass ใช้กับ Thunderbird ได้ไหม?",
-    a: "ได้ JR West ระบุรถไฟด่วนพิเศษ Thunderbird เป็นขบวนแบบระบุที่นั่งที่ใช้พาสได้ จากคานาซาวะนั่งชินคันเซ็นโฮคุริคุไปสึรุกะ แล้วเปลี่ยนขบวนเป็น Thunderbird ไปเกียวโตและโอซาก้า ใช้พาสได้ทั้งสองช่วง แต่ใช้กับชินคันเซ็นโทไกโดระหว่างโตเกียวกับชินโอซาก้าไม่ได้",
-  },
-  {
-    q: "Hokuriku Arch Pass ใช้กับรถไฟสนามบินนาริตะและคันไซได้ไหม?",
-    a: "ได้ เงื่อนไขของ JR East ให้ใช้นาริตะเอ็กซ์เพรสระหว่างสนามบินนาริตะกับโตเกียว JR West ระบุ HARUKA ไปสนามบินคันไซ และใช้โมโนเรลโตเกียวไปฮาเนดะได้ด้วย คนส่วนใหญ่จึงบินเข้าโตเกียวแล้วบินออกจากคันไซ หรือกลับกัน",
   },
 ];
 
@@ -499,7 +509,7 @@ const tours = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.th, { label: "Hokuriku Arch Pass" }];
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: "JR Hokuriku Arch Pass" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -585,7 +595,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>Hokuriku Arch Pass</strong> ราคา <strong>{ADULT}</strong> สำหรับผู้ใหญ่ และ <strong>{CHILD}</strong> สำหรับเด็กอายุ 6–11 ปี ใช้ได้ <strong>7 วันติดต่อกัน</strong> ราคาเท่ากันไม่ว่าจะซื้อจาก JR West, JR East, บริษัทท่องเที่ยวต่างประเทศ หรือบริษัทท่องเที่ยวในญี่ปุ่น ใช้กับ<strong>ชินคันเซ็นโฮคุริคุจากโตเกียวผ่านคานาซาวะถึงสึรุกะ</strong> และ<strong>ธันเดอร์เบิร์ด (Thunderbird) จากสึรุกะไปเกียวโตและโอซาก้า</strong> รวมถึงนาริตะเอ็กซ์เพรส โมโนเรลโตเกียวไปฮาเนดะ และ HARUKA ไปสนามบินคันไซ แต่ใช้กับชินคันเซ็นโทไกโดและซันโยไม่ได้ ถ้าเดินทางรวดเดียว โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า → สนามบินคันไซ ตั๋วแยกรวม ¥23,380 (¥26,520 ถ้าเริ่มจากนาริตะ) พาสจึงเริ่มคุ้มเมื่อมีทริปช่วงยาวเพิ่ม เช่น คานาซาวะ ⇄ นากาโนะ ไป–กลับ
+              <strong>JR Hokuriku Arch Pass</strong> ราคา <strong>{ADULT}</strong> สำหรับผู้ใหญ่ และ <strong>{CHILD}</strong> สำหรับเด็กอายุ 6–11 ปี ใช้ได้ <strong>7 วันติดต่อกัน</strong> (JR West และ JR East ตรวจสอบเมื่อ {RECHECKED}) เป็น<strong>พาสเดินทางระหว่างโตเกียวกับโอซาก้าทางเหนือ</strong> ใช้กับ<strong>ชินคันเซ็นโฮคุริคุจากโตเกียวผ่านคานาซาวะถึงสึรุกะ</strong> แล้วต่อ<strong>ธันเดอร์เบิร์ด (Thunderbird) ไปเกียวโตและโอซาก้า</strong> รวมถึงนาริตะเอ็กซ์เพรส โมโนเรลโตเกียวไปฮาเนดะ และ HARUKA ไปสนามบินคันไซ แต่ใช้กับชินคันเซ็นโทไกโดและซันโยไม่ได้ โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า ตั๋วแยกรวม <strong>¥21,480</strong> (¥26,520 ถ้ารวมรถไฟสนามบินนาริตะและคันไซ) พาสจึงเริ่มคุ้มเมื่อมีทริปช่วงยาวเพิ่ม เช่น คานาซาวะ ⇄ นากาโนะ ไป–กลับ
             </p>
             <p className={styles.verdictText}>
               พาสนี้ใช้เดินทางโตเกียว ⇄ โอซาก้าโดยผ่านโฮคุริคุ ถ้าจะเที่ยวเฉพาะในภูมิภาคนี้ <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR Hokuriku Area Pass (ภาษาอังกฤษ)</Link> (โทยามะ อิชิกาวะ และฟุกุอิเท่านั้น) และ <Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en">Kansai-Hokuriku Area Pass (ภาษาอังกฤษ)</Link> (คันไซถึงคานาซาวะและโทยามะ ไม่รวมโตเกียว) เป็นพาสของ JR West ที่ถูกกว่า พาสนี้ถูกกว่า JR Pass 7 วัน (ออนไลน์ ¥50,000 หรือ ¥53,000 จากตัวแทน ดู<Link href="/guides/transport/jr-pass-guide" hrefLang="en">คู่มือราคา JR Pass (ภาษาอังกฤษ)</Link>) ¥15,000 ถึง ¥18,000 และจนถึง 5 พฤษภาคม 2027 ยังได้สิทธิ์ส่วนลดสำหรับผู้ถือพาสของ JR East ที่สถานที่ท่องเที่ยวในโทยามะ อิชิกาวะ และฟุกุอิ ตรวจสอบข้อมูลจากหน้าเว็บของ JR West และ JR East เมื่อ {RECHECKED}
@@ -605,7 +615,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>Hokuriku Arch Pass ปี 2026 ราคาเท่าไร?</h2>
+          <h2 className={styles.sectionTitle}>JR Hokuriku Arch Pass ปี 2026 ราคาเท่าไร?</h2>
           <p className={styles.bodyText}>
             ผู้ใหญ่ {ADULT} และเด็ก {CHILD} ใช้ได้ 7 วันติดต่อกัน ไม่ว่าจะซื้อที่ไหน แพงกว่าราคา ¥30,000 ก่อน 14 มีนาคม 2026 อยู่ ¥5,000 ซึ่งข่าวประชาสัมพันธ์เดือนมกราคมของ JR East ใช้วันเดียวกันนี้ในการเพิ่มพื้นที่โตเกียว สาย Chuo และสาย Oito ลงในแผนที่ มีแบบเดียวและราคาเดียว เงื่อนไขของ JR West ระบุว่าราคาเป็นไปตามวันที่ซื้อ จึงควรซื้อเมื่อวันเดินทางแน่นอนแล้ว ไม่ต้องรอหวังราคาที่ถูกกว่าที่สถานี
           </p>
@@ -644,7 +654,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ใช้กับอะไรได้</span>
-          <h2 className={styles.sectionTitle}>Hokuriku Arch Pass ใช้กับรถไฟอะไรได้บ้าง?</h2>
+          <h2 className={styles.sectionTitle}>Hokuriku Arch Pass ใช้กับรถไฟอะไรได้บ้าง? พื้นที่ใช้งานและเส้นทาง</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             โตเกียวไปโอซาก้าโดยผ่านคานาซาวะ รวมรถไฟสนามบินทั้งสองฝั่ง: ชินคันเซ็นโฮคุริคุถึงสึรุกะ, Thunderbird ต่อไปเกียวโตและโอซาก้า, HARUKA ไปสนามบินคันไซ และ N&apos;EX หรือโมโนเรลโตเกียวในโตเกียว ลองนึกภาพเป็นซุ้มโค้งพาดผ่านด้านบนของเกาะฮนชู โดยมีโตเกียวอยู่ปลายด้านหนึ่ง คานาซาวะอยู่ยอดโค้ง และโอซาก้ากับสนามบินคันไซอยู่ปลายอีกด้าน ชินคันเซ็นโทไกโดวิ่งอยู่ใต้โค้งนี้และใช้พาสไม่ได้
           </p>
@@ -664,9 +674,9 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>จุดที่เริ่มคุ้ม</span>
-          <h2 className={styles.sectionTitle}>Hokuriku Arch Pass คุ้มไหม?</h2>
+          <h2 className={styles.sectionTitle}>เดินทางโตเกียว → คานาซาวะ → เกียวโต → โอซาก้า Hokuriku Arch Pass คุ้มไหม?</h2>
           <p className={styles.bodyText}>
-            คุ้มเฉพาะเมื่อนั่งมากกว่าการเดินทางรวดเดียว: โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า → สนามบินคันไซ ตั๋วแยกรวม ¥23,380 เทียบกับพาส {ADULT} และ JR Pass 7 วันราคา ¥50,000 ก็ไม่คุ้มในทุกเส้นทางทั่วไปเช่นกัน ตารางด้านล่างรวมค่าโดยสารของเส้นทางยอดนิยมโดยใช้เฉพาะตัวเลขที่ผู้ให้บริการเผยแพร่ สองรายการเป็นตั๋วราคาพิเศษสำหรับนักท่องเที่ยว เพราะเป็นตัวเลขที่เผยแพร่ไว้ ถ้าคิดด้วยค่าโดยสารปกติยอดรวมจะสูงขึ้นเล็กน้อย ไม่ได้รวมราคาชินคันเซ็นช่วงไฮซีซัน แผนการเดินทางหน้าหนาวที่ใช้รถไฟของพาสทีละวัน ทั้งโตเกียว นากาโนะ คานาซาวะ ชิราคาวาโกะ เกียวโต และโอซาก้า ดูได้ที่<Link href="/guides/attractions/hokuriku-winter-itinerary" hrefLang="en">แผนเที่ยวโฮคุริคุหน้าหนาว (ภาษาอังกฤษ)</Link> ซึ่งคำนวณแบบเดียวกันสำหรับทริปขาเดียว 5 วัน
+            คุ้มเฉพาะเมื่อนั่งมากกว่าการเดินทางรวดเดียว: โตเกียว → คานาซาวะ → เกียวโต → โอซาก้า ตั๋วแยกรวม ¥21,480 (ถึงสนามบินคันไซ ¥23,380) เทียบกับพาส {ADULT} และ JR Pass 7 วันราคา ¥50,000 ก็ไม่คุ้มในทุกเส้นทางทั่วไปเช่นกัน ตารางด้านล่างรวมค่าโดยสารของเส้นทางยอดนิยมโดยใช้เฉพาะตัวเลขที่ผู้ให้บริการเผยแพร่ สองรายการเป็นตั๋วราคาพิเศษสำหรับนักท่องเที่ยว เพราะเป็นตัวเลขที่เผยแพร่ไว้ ถ้าคิดด้วยค่าโดยสารปกติยอดรวมจะสูงขึ้นเล็กน้อย ไม่ได้รวมราคาชินคันเซ็นช่วงไฮซีซัน แผนการเดินทางหน้าหนาวที่ใช้รถไฟของพาสทีละวัน ทั้งโตเกียว นากาโนะ คานาซาวะ ชิราคาวาโกะ เกียวโต และโอซาก้า ดูได้ที่<Link href="/guides/attractions/hokuriku-winter-itinerary" hrefLang="en">แผนเที่ยวโฮคุริคุหน้าหนาว (ภาษาอังกฤษ)</Link> ซึ่งคำนวณแบบเดียวกันสำหรับทริปขาเดียว 5 วัน
           </p>
           <Table head={["เส้นทาง (ผู้ใหญ่ 1 คน เที่ยวเดียว)", "ค่าโดยสาร", "ที่มา", "รายละเอียด"]}>
             {fareRows.map((row) => (
@@ -690,6 +700,14 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
                 </tr>
               ))}
             </Table>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            ตรวจสอบล่าสุด: {RECHECKED_ISO} โตเกียว–คานาซาวะ ¥14,400 และคานาซาวะ–นากาโนะ ¥8,970: <a href={E5489_URL} target="_blank" rel="noopener noreferrer">JR West e5489 Shinkansen e-Ticket</a> คานาซาวะ–เกียวโต ¥6,500: <a href={HOKURIKU_ONEWAY_URL} target="_blank" rel="noopener noreferrer">{HOKURIKU_ONEWAY_URL}</a> โอซาก้า–สนามบินคันไซ ¥1,900: <a href={HARUKA_ONEWAY_URL} target="_blank" rel="noopener noreferrer">{HARUKA_ONEWAY_URL}</a> พาส: <a href={WEST_URL} target="_blank" rel="noopener noreferrer">{WEST_URL}</a>
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ดู JR Hokuriku Arch Pass บน Klook →
+            </KlookLink>
           </div>
           <div style={{ marginTop: "1.5rem" }}>
             <Table head={["ทริปของคุณ", "คำแนะนำ", "เหตุผล"]}>
@@ -725,9 +743,6 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             ก่อนจ่ายเงินไม่ว่าจะเลือกแบบไหน ให้ตรวจสอบ 2 เรื่อง ตรวจสอบว่า<strong>วันเดินทางของคุณอยู่ในช่วงไหนตามการแบ่งช่วงของ JR West</strong> เพราะ ¥14,400 เป็นราคาช่วงปกติ และตรวจสอบ<strong>เงื่อนไขการยกเลิกในหน้าจอง</strong> เพราะตั๋วราคาพิเศษกับพาสมีเงื่อนไขคืนเงินต่างกัน และเมื่อแลกพาสแล้วจะเปลี่ยนสัปดาห์ที่เลือกไว้ได้ยาก
           </p>
-          <p className={styles.bodyText}>
-            <strong>วันธรรมดาในเดือนธันวาคม ตั๋วแยกจะถูกลงอีก</strong> ข่าวประชาสัมพันธ์ของ JR East วันที่ 1 ตุลาคม 2026 ระบุค่าโดยสาร eki-net &quot;Tokuda-ne Special 28&quot; โตเกียว–คานาซาวะ ¥7,200 (ครึ่งหนึ่งของ e-ticket ปกติ ¥14,400) สำหรับ Kagayaki และ Hakutaka ในวันธรรมดา 7–17 ธันวาคม 2026 ขายตั้งแต่ 1 เดือนถึง 28 วันก่อนเดินทาง ที่นั่งมีจำกัด และเงื่อนไขการเปลี่ยนแปลงเข้มงวดกว่า ตรวจสอบล่าสุด: {RECHECKED_ISO} <a href={EAST_PRESS_URL} target="_blank" rel="noopener noreferrer">ข่าวประชาสัมพันธ์ jreast.co.jp</a>
-          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               ดูรายละเอียด Hokuriku Arch Pass →
@@ -740,7 +755,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เปรียบเทียบ</span>
-          <h2 className={styles.sectionTitle}>Hokuriku Arch Pass คุ้มกว่า JR Pass ไหม?</h2>
+          <h2 className={styles.sectionTitle}>Hokuriku Arch Pass vs JR Pass แบบไหนถูกกว่า?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             คุ้มกว่าสำหรับสัปดาห์ที่เดินทางโตเกียว–คานาซาวะ–โอซาก้า Arch Pass ถูกกว่า JR Pass จากเว็บไซต์อย่างเป็นทางการ ¥15,000 และถูกกว่าที่ซื้อจากตัวแทนต่างประเทศ ¥18,000 JR Pass จะคุ้มกับเงินที่จ่ายเพิ่มก็ต่อเมื่อสัปดาห์นั้นใช้สายโทไกโดหรือซันโยด้วย สำหรับฝั่งตะวันออกของแผนที่เดียวกัน <Link href="/th/guides/transport/jr-east-pass" style={linkStyle}>JR East Pass</Link> ใช้กับโทโฮคุ นีงาตะ และนากาโนะได้ ราคา ¥35,000 (5 วัน) แต่ใช้กับชินคันเซ็นโฮคุริคุได้ถึงโจเอ็ตสึเมียวโคเท่านั้น จึงไปคานาซาวะไม่ได้ (JR East ตรวจสอบเมื่อ 2026-11-17)
           </p>
@@ -795,7 +810,7 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {RECHECKED_ISO} ข่าวประชาสัมพันธ์ของ JR East วันที่ 1 ตุลาคม 2026 <a href={EAST_PRESS_URL} target="_blank" rel="noopener noreferrer">{EAST_PRESS_URL}</a> รายชื่อทั้งหมดลิงก์ไว้ในหน้าพาสของ JR East สถานที่อาจเปลี่ยนสิทธิพิเศษหรือเวลาเปิดทำการ จึงควรตรวจสอบก่อนไป
+            ตรวจสอบล่าสุด: {PRESS_CHECKED_ISO} ข่าวประชาสัมพันธ์ของ JR East วันที่ 1 ตุลาคม 2026 <a href={EAST_PRESS_URL} target="_blank" rel="noopener noreferrer">{EAST_PRESS_URL}</a> รายชื่อทั้งหมดลิงก์ไว้ในหน้าพาสของ JR East สถานที่อาจเปลี่ยนสิทธิพิเศษหรือเวลาเปิดทำการ จึงควรตรวจสอบก่อนไป
           </p>
         </section>
 
