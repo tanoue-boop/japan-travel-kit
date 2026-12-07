@@ -725,7 +725,11 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             Four things: Tokyo Disney, teamLab Planets, the Warner Bros. Studio Tour and Sanrio Puroland&apos;s visit
             reservation — plus Shibuya Sky if you want sunset. Skytree, Tokyo Tower and every free sight can be
-            decided on the day.
+            decided on the day. For Puroland, the official e-Passport includes that reservation, and our{" "}
+            <Link href="/guides/attractions/sanrio-puroland-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sanrio Puroland tickets
+            </Link>{" "}
+            guide says when the ¥1,500 skip-the-line PUROPASS is worth adding.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1347,7 +1351,7 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sanrio Puroland Tickets 2026: Online vs Gate Price &amp; Hours</p>
+                <p className={styles.relatedTitle}>Sanrio Puroland Tickets: Price, Skip-the-Line, Online/Gate</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

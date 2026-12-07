@@ -81,11 +81,36 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *    and closed days published to 31 Mar 2027, prices not yet for Feb–Mar 2027;
  *  - the Klook listing (activity 2276) returned 403, so no Klook price or discount is
  *    printed.
+ *
+ * Re-checked 7 Dec 2026 (task jtk-20261207-R06, title moved to "Price, Skip-the-Line,
+ * Online vs Gate"):
+ *  - calendar month files 202612–202703 (updated 7 Dec 2026): the same ten price tiers
+ *    (adult Day ¥3,900–¥6,900, child/senior ¥2,800–¥5,800, Afternoon ¥2,800–¥4,600 /
+ *    ¥2,500–¥4,300). 7 Dec 2026 – 28 Feb 2027: adult weekdays ¥3,900–¥5,600 (25 Dec the
+ *    only weekday at ¥5,600), weekends/holidays and 28 Dec – 5 Jan ¥5,600–¥6,600. February
+ *    2027 is now priced; March 2027 has hours only. Hours changed since 28 Nov: January
+ *    weekends/holidays 8:30–18:00 and weekdays 9:30–17:00; February–March 10:00–17:00 or
+ *    10:00–18:00. Closed 9, 10 Dec; 6, 7, 13, 14 Jan; 10, 17, 18, 24, 25 Feb; 10, 11, 17,
+ *    18 Mar. 7 Dec 2026 (Mon) 9:00–18:00;
+ *  - day schedules 20261207 and 20261212: identical show times — parade 11:00 and 15:00
+ *    (25 min), KAWAII KABUKI 9:45, 12:20, 13:45, 16:00, 17:20 (40 min), beyond words
+ *    10:00, 12:15, 13:45, 16:10, 17:35 (25 min);
+ *  - puroland.jp/puropass/: advance PUROPASS (Lawson Ticket, membership) — priority entry
+ *    ¥1,500, pair ¥2,500 (adult and child the same price); parade seats front row ¥3,000,
+ *    S ¥2,000, A / standing / wheelchair ¥1,000; Cinnamoroll "Fluffy Time" seats ¥2,000 /
+ *    ¥1,500. In-park PUROPASS for the theatres, boat ride and greetings sold on the day.
+ *    Limited numbers, void after the set time, no refunds, not admission;
+ *  - puroland.jp/language/plan-vip/: VIP Tours, one group a day, up to 5 hours, Japanese
+ *    or English guide, priority lanes, parade seats, buffet; from ¥400,000 for up to 3,
+ *    ¥120,000 per extra person, up to 10; request only;
+ *  - puroland.jp/language/: Klook (activity 2276), KKday and MyRealTrip are listed as
+ *    sales partners; questions about those tickets go to the seller. Klook itself still
+ *    returns 403, so no Klook price is printed.
  */
 const P = PRICES.sanrioPuroland;
 const CHECKED = checkedLabel(P.checked);
-const CHECKED_ISO = "2026-11-28";
-const OPEN_TODAY = "8:30 to 18:00";
+const CHECKED_ISO = "2026-12-07";
+const OPEN_TODAY = "9:00 to 18:00";
 
 const officialLink = { color: "var(--text)", fontWeight: 600 } as const;
 
@@ -107,8 +132,55 @@ function LastChecked({ sources }: { sources: { label: string; href: string }[] }
 }
 
 /**
+ * R06 (7 Dec 2026): every ticket type, its official price band and where it is sold.
+ * The answer row first. Prices from puroland.jp (calendar, /puropass/, /language/plan-vip/).
+ */
+const ticketTypeRows = [
+  {
+    ticket: "Bottom line: Day Passport as the official e-Passport",
+    price: "Adult ¥3,800 – ¥6,800, child/senior ¥2,700 – ¥5,700 (¥100 below the gate)",
+    where: "puroland.jp with a Sanrio+ account; the arrival reservation is included",
+  },
+  {
+    ticket: "Day Passport at the gate",
+    price: "Adult ¥3,900 – ¥6,900, child (3–17) / senior (65+) ¥2,800 – ¥5,800; under 3 free",
+    where: "Ticket window, from 30 min before opening to 90 min before closing",
+  },
+  {
+    ticket: "Afternoon Passport (entry from 14:00)",
+    price: "Adult ¥2,800 – ¥4,600, child/senior ¥2,500 – ¥4,300",
+    where: "Official e-Passport or the ticket window",
+  },
+  {
+    ticket: "Reseller ticket (Klook, KKday, MyRealTrip)",
+    price: "The seller's own price for your date, shown at checkout",
+    where: "Listed as sales partners on puroland.jp's overseas page; contact the seller about the ticket",
+  },
+  {
+    ticket: "PUROPASS priority entry — the skip-the-line ticket",
+    price: "¥1,500 per person or ¥2,500 for a pair, adult and child the same",
+    where: "Lawson Ticket in advance (membership needed); not admission",
+  },
+  {
+    ticket: "Parade PUROPASS (reserved seat)",
+    price: "Front row ¥3,000, S ¥2,000, A or standing ¥1,000",
+    where: "Lawson Ticket in advance; limited numbers",
+  },
+  {
+    ticket: "In-park PUROPASS (theatres, boat ride, greetings)",
+    price: "Price shown in the park on the day",
+    where: "Sold inside Puroland on your visit date",
+  },
+  {
+    ticket: "VIP Tours (private guide, priority lanes, parade seats, lunch)",
+    price: "From ¥400,000 for up to 3 people, +¥120,000 per extra person (max 10)",
+    where: "Request form on puroland.jp/language/plan-vip/; one group a day, up to 5 hours",
+  },
+];
+
+/**
  * Table 1: ticket × weekday / weekend × adult / child / senior. The answer row first.
- * Weekday and weekend ranges are the official calendar's prices for 19 Nov 2026 – 31 Jan 2027.
+ * Weekday and weekend ranges are the official calendar's prices for 7 Dec 2026 – 28 Feb 2027.
  */
 const priceRows = [
   {
@@ -128,7 +200,7 @@ const priceRows = [
 /**
  * Online vs at the gate (R08). The calendar is the gate price; the e-Passport is ¥100 off
  * it and the overseas coupon ¥200 off it, both stated on puroland.jp. Ranges are adult Day
- * Passports for 28 Nov 2026 – 31 Jan 2027.
+ * Passports for 7 Dec 2026 – 28 Feb 2027 (re-read 7 Dec, R06).
  */
 const gateRows = [
   {
@@ -166,23 +238,27 @@ const hoursRows = [
   {
     period: "Bottom line",
     weekday: "Opens 9:00–10:00, closes 17:00 or 18:00",
-    weekend: "Opens 8:30 (Dec) or 10:00 (Jan), closes 18:00",
+    weekend: "8:30–18:00 to January, 10:00–18:00 from February",
   },
   {
-    period: "28 Nov – 27 Dec 2026",
+    period: "7 – 27 Dec 2026",
     weekday: "9:00–18:00 or 9:30–17:00 (8:30–18:00 on 11 and 25 Dec)",
     weekend: "8:30–18:00",
   },
-  { period: "28 – 31 Dec 2026", weekday: "8:30–18:00 every day", weekend: "8:30–18:00" },
-  { period: "1 – 5 Jan 2027", weekday: "10:00–18:00 every day", weekend: "10:00–18:00" },
+  { period: "28 Dec 2026 – 5 Jan 2027", weekday: "8:30–18:00 every day", weekend: "8:30–18:00" },
   {
     period: "8 – 31 Jan 2027",
-    weekday: "10:00–17:00",
-    weekend: "10:00–18:00 (also Mon 11 Jan, a holiday)",
+    weekday: "9:30–17:00 (8:30–18:00 on Mon 18 and 25 Jan)",
+    weekend: "8:30–18:00 (also Mon 11 Jan, a holiday)",
+  },
+  {
+    period: "February – March 2027",
+    weekday: "10:00–17:00 (10:00–18:00 on 16 Feb and daily from 25 Mar)",
+    weekend: "10:00–18:00 (also the 11 Feb, 23 Feb and 22 Mar holidays)",
   },
   {
     period: "Closed days",
-    weekday: "3, 9, 10 Dec · 6, 7, 13, 14 Jan · 10, 17, 18, 24, 25 Feb · 10, 11, 17, 18 Mar",
+    weekday: "9, 10 Dec · 6, 7, 13, 14 Jan · 10, 17, 18, 24, 25 Feb · 10, 11, 17, 18 Mar",
     weekend: "None on weekends to 31 Mar 2027",
   },
   {
@@ -283,37 +359,30 @@ const accessRows = [
   },
 ];
 
-/** Table 5: a day plan built from the official schedules for 19 Nov (Thu) and 21 Nov (Sat) 2026. */
+/**
+ * Table 5 (R06): how long a visit takes, built from the official day schedules for Mon 7 Dec
+ * (9:00–18:00) and Sat 12 Dec 2026 (8:30–18:00), which list the same show times.
+ */
 const dayPlanRows = [
   {
-    slot: "Bottom line",
-    weekday: "Build the day around the 2 parades and one showing each of the 2 theatre shows",
-    weekend: "Same plan; the longer weekend hours add evening showings",
+    slot: "Bottom line: about 4 hours",
+    plan: "One parade (25 min), KAWAII KABUKI (40 min) and beyond words (25 min), with time for a greeting and the boat ride",
+    ticket: "Day Passport in the morning, or the Afternoon Passport from 14:00",
   },
   {
-    slot: "Opening",
-    weekday: "9:30 — take a greeting ticket (digital, issued from opening), then the boat ride",
-    weekend: "8:30 — the same, an hour earlier",
+    slot: "Morning, opening to about 13:00",
+    plan: "KAWAII KABUKI 9:45 → parade 11:00 → beyond words 12:15; take a digital greeting ticket at opening",
+    ticket: "Day Passport",
   },
   {
-    slot: "Morning shows",
-    weekday: "beyond words 10:05 · KAWAII KABUKI 11:00",
-    weekend: "KAWAII KABUKI 9:45 · beyond words 10:00",
+    slot: "Afternoon, 14:00 to closing (about 4 hours)",
+    plan: "Parade 15:00 → KAWAII KABUKI 16:00 → beyond words 17:35, park closes 18:00",
+    ticket: "Afternoon Passport, adult from ¥2,800",
   },
   {
-    slot: "The Quest of Wonders Parade",
-    weekday: "12:30 and 16:15",
-    weekend: "11:00 and 15:00",
-  },
-  {
-    slot: "Afternoon shows",
-    weekday: "KAWAII KABUKI 13:30, 14:50 · beyond words 13:35, 15:00",
-    weekend: "KAWAII KABUKI 12:20, 13:45, 16:00, 17:20 · beyond words 12:15, 13:45, 16:10, 17:35",
-  },
-  {
-    slot: "With an Afternoon Passport (from 14:00)",
-    weekday: "KAWAII KABUKI 14:50 or beyond words 15:00, then the 16:15 parade — park closes 17:00",
-    weekend: "Parade 15:00, KAWAII KABUKI 16:00 or 17:20, beyond words 16:10 or 17:35 — closes 18:00",
+    slot: "Full day (8 to 9 hours)",
+    plan: "Both parades (11:00 and 15:00), both theatre shows, greetings, the boat ride and the shops",
+    ticket: "Day Passport; add a PUROPASS for a set show or ride time",
   },
 ];
 
@@ -371,31 +440,31 @@ const steps = [
 const faqItems = [
   {
     q: "How much are Sanrio Puroland tickets in 2026?",
-    a: `A Day Passport at the gate is ¥3,900 to ¥6,900 for an adult aged 18–64 and ¥2,800 to ¥5,800 for a child aged 3–17 or a senior aged 65 and over, depending on the date; from 28 November 2026 to 31 January 2027 adult weekdays are ¥3,900 to ¥5,600 and weekends and holidays ¥5,600 to ¥6,600. The Afternoon Passport, entry from 14:00, is ¥2,800 to ¥4,600 for an adult. Children under 3 are free. Checked on puroland.jp, ${CHECKED}.`,
+    a: `A Day Passport at the gate is ¥3,900 to ¥6,900 for an adult aged 18–64 and ¥2,800 to ¥5,800 for a child aged 3–17 or a senior aged 65 and over, depending on the date; from 7 December 2026 to 28 February 2027 adult weekdays are ¥3,900 to ¥5,600 and weekends and holidays ¥5,600 to ¥6,600. The Afternoon Passport, entry from 14:00, is ¥2,800 to ¥4,600 for an adult. Children under 3 are free. Checked on puroland.jp, ${CHECKED}.`,
   },
   {
-    q: "Is it cheaper to buy Sanrio Puroland tickets online or at the gate?",
-    a: `Online, slightly: the official e-Passport is ¥100 below the gate price and is the only ticket with the arrival reservation included. Overseas visitors can also show the official discount coupon from puroland.jp's overseas page at the window for ¥200 off, for up to 5 people, valid to 31 March 2027, but they still need to book the arrival reservation separately. Checked on puroland.jp, ${CHECKED}.`,
+    q: "Should you buy Sanrio Puroland tickets online or at the gate?",
+    a: `Online: the official e-Passport is ¥100 below the gate price and is the only ticket with the arrival reservation included, which you need to get in. Overseas visitors can instead show the official discount coupon at the window for ¥200 off, for up to 5 people, valid to 31 March 2027, but they still queue and book the arrival reservation separately. Checked on puroland.jp, ${CHECKED}.`,
+  },
+  {
+    q: "Is the Sanrio Puroland skip-the-line ticket worth it?",
+    a: `On weekends and holidays, usually yes. The official skip-the-line ticket is PUROPASS priority entry, ¥1,500 per person or ¥2,500 for a pair, sold in advance through Lawson Ticket; theatre, ride and greeting passes are sold in the park on the day. A PUROPASS is not admission, so you still need a passport and an arrival reservation, and it cannot be refunded. Checked on puroland.jp, ${CHECKED}.`,
+  },
+  {
+    q: "How long do you need at Sanrio Puroland?",
+    a: `About 4 hours covers one parade and both theatre shows: on 7 and 12 December 2026 KAWAII KABUKI starts at 9:45, the parade at 11:00 and beyond words at 12:15, and from 14:00 the same set runs parade 15:00, KAWAII KABUKI 16:00 and beyond words 17:35. Stay the full day to see both parades. Checked on the puroland.jp schedule, ${CHECKED}.`,
   },
   {
     q: "Do you need to book Sanrio Puroland tickets in advance?",
     a: `In practice, yes: entry needs an arrival reservation for your date as well as a passport, and without one you are refused entry. The window still sells passports on the day, from 30 minutes before opening to 90 minutes before closing, but same-day reservations exist only while slots remain. Checked on puroland.jp, ${CHECKED}.`,
   },
-  {
-    q: "What are Sanrio Puroland's opening hours?",
-    a: `Hours change by date: in December 2026 weekends run 8:30–18:00 and weekdays 9:00–18:00 or 9:30–17:00, and in January 2027 the park opens at 10:00 and closes at 17:00 on weekdays or 18:00 on weekends and holidays. It is closed on some Wednesdays and Thursdays, including 3, 9 and 10 December and 6, 7, 13 and 14 January. Checked on the puroland.jp calendar, ${CHECKED}.`,
-  },
-  {
-    q: "Is Sanrio Puroland worth it for adults?",
-    a: "Yes, if you like the Sanrio characters: the day is theatre shows such as KAWAII KABUKI, a parade twice a day and character greetings rather than thrill rides, all indoors. An adult aged 18–64 pays the full ¥3,900 to ¥6,900 Day Passport, so a weekday date or the Afternoon Passport from ¥2,800 is the way to keep the cost down.",
-  },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/sanrio-puroland-tickets") } });
 
-const TITLE = "Sanrio Puroland Tickets 2026: Online vs Gate Price & Hours";
+const TITLE = "Sanrio Puroland Tickets: Price, Skip-the-Line, Online/Gate";
 const DESCRIPTION =
-  "Sanrio Puroland tickets: adult ¥3,900–¥6,900 at the gate by date, ¥100 less as the official e-Passport. Opening hours, closed days, 30 min from Shinjuku.";
+  "Sanrio Puroland tickets 2026: adult ¥3,900–¥6,900 at the gate by date, ¥100 less online. Skip-the-line PUROPASS ¥1,500, and how long you need.";
 
 export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -478,11 +547,11 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Sanrio Puroland Tickets 2026: <br />Online vs Gate Price &amp; Opening Hours
+            Sanrio Puroland Tickets: <br />Price, Skip-the-Line, Online/Gate
           </h1>
           <p className={styles.heroSubtitle}>
-            The gate price by date, what the official e-Passport and the overseas coupon take off it,
-            the opening hours and closed days, and the arrival reservation you also need.
+            Every ticket type with its official 2026 price, what the PUROPASS skip-the-line ticket gets
+            you, whether to buy online or at the gate, and how long a visit takes.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Official prices", "Indoor park"].map((t) => (
@@ -498,14 +567,13 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
         {/* Answer first */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Sanrio Puroland tickets cost ¥3,900 to ¥6,900 for an adult Day Passport at the gate and ¥2,800
-            to ¥5,800 for a child (3–17) or senior (65+), set by the visit date, and the official e-Passport
-            bought online is ¥100 less and includes the arrival reservation every visitor needs. From 28
-            November 2026 to 31 January 2027 the official calendar prices adult weekdays at ¥3,900 to ¥5,600
-            and weekends, holidays and 28 December to 5 January at ¥5,600 to ¥6,600. The park is open{" "}
-            {OPEN_TODAY} on Saturday 28 November, 10:00 to 17:00 or 18:00 through January, and is a 5-minute
-            walk from Keio Tama Center, about 30 minutes from Shinjuku on the Keio Line. Official figures,
-            checked {CHECKED}.
+            Sanrio Puroland tickets in 2026 cost ¥3,900 to ¥6,900 for an adult Day Passport and ¥2,800 to
+            ¥5,800 for a child (3–17) or senior (65+), set by the visit date on the official calendar. Bought
+            online, the official e-Passport is ¥100 below the gate price and includes the arrival reservation
+            every visitor needs, while a gate ticket bought on the day still needs a reservation slot that
+            may have run out. The skip-the-line ticket is PUROPASS priority entry at ¥1,500 per person, sold
+            on top of the passport, and about 4 hours covers one parade and both theatre shows. The park is
+            open {OPEN_TODAY} on Monday 7 December. Official figures, checked {CHECKED}.
           </p>
         </section>
 
@@ -572,13 +640,52 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
         {/* Price table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How much are Sanrio Puroland tickets in 2026?</h2>
+          <h2 className={styles.sectionTitle}>How much are Sanrio Puroland tickets?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             An adult Day Passport is ¥3,900 to ¥6,900 at the gate and a child or senior Day Passport ¥2,800
-            to ¥5,800, set by the date you visit. These are the calendar&apos;s same-day window prices; the
-            two middle columns are the ranges it shows for 28 November 2026 to 31 January 2027, with 28
-            December to 5 January counted as weekend. February and March 2027 prices are not on the calendar
-            yet.
+            to ¥5,800, set by the date you visit; everything else, from the skip-the-line PUROPASS to the VIP
+            tour, is sold on top of a passport.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Ticket type", "Official price band", "Where to buy"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ticketTypeRows.map((row) => (
+                    <tr key={row.ticket}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.price}</td>
+                      <td>{row.where}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <LastChecked
+            sources={[
+              { label: "puroland.jp price calendar", href: "https://www.puroland.jp/ticket/" },
+              { label: "puroland.jp official e-Passport", href: "https://www.puroland.jp/passport/e-passport/" },
+              { label: "puroland.jp PUROPASS", href: "https://www.puroland.jp/puropass/" },
+              { label: "puroland.jp overseas visitors page (sales partners)", href: "https://www.puroland.jp/language/" },
+              { label: "puroland.jp VIP Tours", href: "https://www.puroland.jp/language/plan-vip/" },
+            ]}
+          />
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={sanrioPurolandTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Sanrio Puroland tickets for your date on Klook →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ margin: "1.5rem 0 1rem" }}>
+            By day of the week, the calendar&apos;s same-day window prices for 7 December 2026 to 28 February
+            2027 are below, with 28 December to 5 January counted as weekend. March 2027 prices are not on
+            the calendar yet.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -620,7 +727,7 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
         {/* Online vs at the gate — added 28 Nov 2026 (R08) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Online vs gate</span>
-          <h2 className={styles.sectionTitle}>Is it cheaper to buy Sanrio Puroland tickets online or at the gate?</h2>
+          <h2 className={styles.sectionTitle}>Should you buy Sanrio Puroland tickets online or at the gate?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Online, by ¥100: the official e-Passport costs ¥100 less than the gate price for the same date and
             is the only ticket with the arrival reservation built in. The biggest saving on the gate price is
@@ -659,7 +766,7 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Adult Day Passport ranges for 28 November 2026 to 31 January 2027. The e-Passport needs a Sanrio+
+            Adult Day Passport ranges for 7 December 2026 to 28 February 2027. The e-Passport needs a Sanrio+
             account; the coupon is for one Day or Afternoon purchase at the window and cannot be combined with
             other coupons. A Klook voucher suits you if the Japanese checkout refuses an overseas card.
           </p>
@@ -681,8 +788,8 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>What are Sanrio Puroland&apos;s opening hours?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Sanrio Puroland opens between 8:30 and 10:00 and closes at 17:00 or 18:00, depending on the date:
-            December weekends run 8:30–18:00 and January 2027 days start at 10:00. The park closes on some
-            Wednesdays and Thursdays, so check the date before you buy.
+            weekends and holidays run 8:30–18:00 through January 2027, and from February the park opens at
+            10:00. It closes on some Wednesdays and Thursdays, so check the date before you buy.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -780,16 +887,18 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             Three things to know before you pay. PUROPASS is not admission, so you still need a passport and
             an arrival reservation. The advance passes are sold through Lawson Ticket, which needs a member
-            account, in limited numbers and with no refunds. And parade seats are a separate PUROPASS at ¥1,000
-            to ¥3,000. If a reseller bundles priority access with the passport, check exactly which pass the
-            listing includes. Puroland also runs a VIP Plan with a multilingual guide, priority attractions and
-            reserved parade seats; see its overseas visitors page for the current plan. Checked on puroland.jp,{" "}
-            {CHECKED}.
+            account, in limited numbers, void after the set time and with no refunds. And parade seats are a
+            separate PUROPASS at ¥1,000 (A seat or standing) to ¥3,000 (front row). Resellers now list
+            &quot;skip-the-line&quot; Puroland tickets too: before you pay, check whether the listing includes
+            PUROPASS priority entry or only the passport, and whether it covers the arrival reservation.
+            The top tier is VIP Tours, marked new on the official overseas page: a private Japanese- or English-speaking
+            guide for up to 5 hours with priority lanes, a reserved parade seat and a buffet meal, from
+            ¥400,000 for up to 3 people, one group a day, by request. Checked on puroland.jp, {CHECKED}.
           </p>
           <LastChecked
             sources={[
               { label: "puroland.jp PUROPASS", href: "https://www.puroland.jp/puropass/" },
-              { label: "puroland.jp overseas visitors page", href: "https://www.puroland.jp/language/" },
+              { label: "puroland.jp VIP Tours", href: "https://www.puroland.jp/language/plan-vip/" },
             ]}
           />
         </section>
@@ -934,20 +1043,20 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
 
         {/* Day plan — added 19 Nov 2026 (R03) */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Day plan</span>
-          <h2 className={styles.sectionTitle}>How should you plan a day at Sanrio Puroland?</h2>
+          <span className={styles.sectionLabel}>Time needed</span>
+          <h2 className={styles.sectionTitle}>How long do you need at Sanrio Puroland?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Plan around the parade, which runs twice a day, and the two theatre shows, KAWAII KABUKI and
-            beyond words, which repeat through the day. The times below are the official schedules for a
-            weekday (Thursday 19 November 2026, open 9:30–17:00) and a Saturday (21 November, 8:30–18:00);
-            they change by date, so open the schedule for your own day.
+            About 4 hours is enough for one parade and both theatre shows, KAWAII KABUKI and beyond words;
+            stay the full day if you want both parades. The times below are the official schedules for
+            Monday 7 December 2026 (open 9:00–18:00) and Saturday 12 December (8:30–18:00), which list the
+            same show times; they change by date, so open the schedule for your own day.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["When", "Weekday example (19 Nov)", "Weekend example (21 Nov)"].map((h) => (
+                    {["Visit length", "What fits (7 and 12 Dec 2026 schedule)", "Ticket"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -956,8 +1065,8 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
                   {dayPlanRows.map((row) => (
                     <tr key={row.slot}>
                       <td className={styles.tdProvider}>{row.slot}</td>
-                      <td>{row.weekday}</td>
-                      <td>{row.weekend}</td>
+                      <td>{row.plan}</td>
+                      <td>{row.ticket}</td>
                     </tr>
                   ))}
                 </tbody>

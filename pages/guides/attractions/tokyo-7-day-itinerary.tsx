@@ -748,7 +748,10 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             Yes, with Kamakura rather than Kawaguchiko on Day 6. The bay day (teamLab Planets, Odaiba) and Hakone&apos;s
             ropeway and pirate-ship boat are the strongest days for children; Nikko is the longest, and a private
             tour makes it easier with small children than two trains and a bus. Child prices for the passes are
-            about half the adult price.
+            about half the adult price. For a Hello Kitty fan, swap a city half-day for{" "}
+            <Link href="/guides/attractions/sanrio-puroland-tickets">Sanrio Puroland tickets</Link>: a child
+            Day Passport is ¥2,800 to ¥5,800 by date, under-3s are free, and about 4 hours covers a parade and
+            both theatre shows.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>What should I wear on the day trips?</h3>
           <p className={styles.bodyText}>

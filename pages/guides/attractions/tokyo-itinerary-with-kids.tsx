@@ -790,7 +790,12 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             Three tickets on this route are sold by date, and one of them can sell out completely. In order:
             Disney the day your date opens, then Puroland and LEGOLAND once the Disney day is fixed, then the
-            hotels around them.
+            hotels around them. Buy{" "}
+            <Link href="/guides/attractions/sanrio-puroland-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sanrio Puroland tickets
+            </Link>{" "}
+            online as the official e-Passport, ¥100 below the gate price and the only ticket with the arrival
+            reservation included.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1061,7 +1066,7 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
             {[
               { href: "/guides/attractions/tokyo-disney-tickets", title: "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy" },
               { href: "/guides/attractions/tokyo-disney-hotels", title: "Tokyo Disney Hotels 2026: Disney vs Official vs Partner" },
-              { href: "/guides/attractions/sanrio-puroland-tickets", title: "Sanrio Puroland Tickets 2026: Online vs Gate Price & Hours" },
+              { href: "/guides/attractions/sanrio-puroland-tickets", title: "Sanrio Puroland Tickets: Price, Skip-the-Line, Online/Gate" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },
               { href: "/guides/attractions/tokyo-5-day-itinerary", title: "Tokyo 5-Day Itinerary (2026): 5 Days in Tokyo, Day by Day" },
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },

@@ -169,8 +169,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sanrio-puroland-tickets",
     badge: "Tickets",
-    title: "Sanrio Puroland Tickets 2026: Price, Skip-the-Line & Booking",
-    desc: "Sanrio Puroland tickets: adult Day Passport ¥3,900–¥6,900 by date (weekends ¥5,600–¥6,600 to Jan 2027), PUROPASS priority entry ¥1,500, and 30 minutes from Shinjuku on the Keio Line.",
+    title: "Sanrio Puroland Tickets: Price, Skip-the-Line, Online/Gate",
+    desc: "Sanrio Puroland tickets: adult Day Passport ¥3,900–¥6,900 by date, ¥100 less online as the official e-Passport, skip-the-line PUROPASS ¥1,500, and about 4 hours for a parade and both shows.",
     group: "parks",
     city: "tokyo",
   },

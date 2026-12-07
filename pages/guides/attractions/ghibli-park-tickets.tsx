@@ -984,7 +984,7 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sanrio Puroland Tickets 2026: Prices by Date &amp; How to Book</p>
+                <p className={styles.relatedTitle}>Sanrio Puroland Tickets: Price, Skip-the-Line, Online/Gate</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

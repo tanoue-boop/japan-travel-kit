@@ -970,7 +970,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sanrio Puroland Tickets 2026: Price, Skip-the-Line &amp; Booking</p>
+                <p className={styles.relatedTitle}>Sanrio Puroland Tickets: Price, Skip-the-Line, Online/Gate</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
