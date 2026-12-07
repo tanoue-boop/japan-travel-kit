@@ -119,7 +119,7 @@ export default function KidsPlazaOsakaTicketsPage({ updated }: { updated: PageUp
           <Link href="/guides/attractions/hirakata-park-tickets" style={linkStyle}>Hirakata Park</Link>.
           {" "}For another indoor day, <Link href="/guides/attractions/legoland-discovery-center-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>LEGOLAND Discovery Center Osaka</Link> at Tempozan has dated tickets from ¥2,900 for everyone aged 3 and over, and next door the{" "}
           <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Osaka Aquarium Kaiyukan tickets</Link>{" "}
-          guide has the ¥2,700–¥3,200 adult band and which dates are busiest.
+          guide has the ¥2,700–¥3,500 adult price by date and which dates are window-only.
         </p>
       }
       faq={[

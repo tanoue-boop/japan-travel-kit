@@ -615,7 +615,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/attractions/teamlab-tokyo-tickets", title: "팀랩 플래닛 보더리스 비교: 도쿄 팀랩 티켓 어디를 예약할까" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka 티켓 2026: 가격, 운영 시간, 예약(영어)" },
             { href: "/ko/guides/attractions/teamlab-kyoto-tickets", title: "팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간" },
-            { href: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "팀랩 보태니컬 가든 오사카 입장료 ¥1,800, 시간" },
+            { href: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "팀랩 보태니컬 가든 오사카 입장료 얼마? 성인 ¥1,800" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
             { href: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지" },
             { href: "/ko/guides/attractions/teamlab-borderless-tickets", title: "팀랩 보더리스 티켓(2026): 가격, 지정 시간 입장, 구매 경로" },

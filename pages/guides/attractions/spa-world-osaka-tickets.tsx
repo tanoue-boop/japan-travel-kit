@@ -16,10 +16,20 @@ import { spaWorldTicket } from "../../../lib/klook-links-a35";
 // /info/eigyo/ (baths 10:00 to 8:45 next morning; pool from 1 October weekdays
 // 10:00-19:00, weekends and holidays 10:00-22:00) and /about/access.html (Dobutsuen-mae
 // exit 5, JR Shin-Imamiya east exit). No Klook price is printed (Klook answers with 403).
+//
+// 7 Dec 2026 (task-jtk-20261207-C01): /info/ryokin/, /info/eigyo/ and /english/info/ryokin/ re-read by node
+// fetch. Prices unchanged; new: the pool area is fully closed for maintenance 30 Nov–13 Dec 2026, the
+// with-pool ticket is ¥2,700 / ¥1,700 every day 25 Dec–3 Jan, pool 10:00–22:00 every day 25 Dec–11 Jan,
+// the late-night window is 24:00–5:00 and the ¥150 bathing tax applies to junior high and up only, and
+// tickets bought in advance can be settled in the app at exit (no queue at the exit machines).
 const ROUTE = "/guides/attractions/spa-world-osaka-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-07");
+const CHECKED_ISO = "2026-12-07";
 const OFFICIAL = "https://www.spaworld.co.jp/info/ryokin/";
 const HOURS = "https://www.spaworld.co.jp/info/eigyo/";
+// C01 (7 Dec 2026): "spa world osaka tickets" + the official price and hours lead; the Google top 3 are
+// Headout / Klook listings titled "Spa World Osaka Tickets" / "Admission Ticket".
+const TITLE = "Spa World Osaka Tickets: ¥1,500 Onsen, Hours 10:00–8:45";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -31,23 +41,26 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Spa World Osaka Tickets"
-      title="Spa World Osaka 2026: Prices, Hours & Tattoo Rules"
-      description="Spa World Osaka is ¥1,500 for the onsen, or ¥2,000 weekdays / ¥2,700 weekends with the pool. Baths open 10:00 to 8:45, late-night fee, no tattoos."
-      h1={<>Spa World Osaka 2026: <br />Prices, Hours &amp; Tattoo Rules</>}
+      title={TITLE}
+      description="Spa World Osaka tickets: ¥1,500 onsen; ¥2,000 weekdays or ¥2,700 weekends with the pool (pool shut to 13 Dec). Baths 10:00 to 8:45 next day; no tattoos."
+      h1={TITLE}
       subtitle="The 24-hour onsen and pool complex by Shinsekai: what each ticket covers, the late-night charge, opening hours and the tattoo ban."
       badges={[`Checked ${CHECKED}`, "From ¥1,500", "Shinsekai, Osaka"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Spa World is <strong>¥1,500 for the onsen only</strong> (junior high school and up; ¥1,000 for
-            elementary age and younger), any day. With the pool it is <strong>¥2,000 on weekdays</strong> and ¥2,700
-            on weekends and holidays. Towels and loungewear are included.
+            <strong>Spa World Osaka tickets cost ¥1,500 for the onsen only</strong> (junior high school and up;
+            ¥1,000 for elementary age and younger) on any day, and the baths are open{" "}
+            <strong>10:00 until 8:45 the next morning</strong>. With the pool it is ¥2,000 on weekdays and ¥2,700 on
+            weekends and holidays, and ¥2,700 every day from 25 December to 3 January; the pool area is closed for
+            maintenance until 13 December 2026. You can buy the ticket at the counter on the day, and entering,
+            leaving or staying between 24:00 and 5:00 adds ¥1,300 plus ¥150 bathing tax.
           </p>
           <p className={styles.bodyText}>
-            The baths are open <strong>10:00 until 8:45 the next morning</strong>; entering, leaving or staying
-            between 0:00 and 5:00 adds ¥1,300 plus ¥150 bathing tax. People with tattoos, including stickers, are not
-            admitted. Klook sells the ticket. Spa World, checked {CHECKED}.
+            Towels and loungewear are included. People with tattoos, including tattoo stickers, are not admitted.
+            Spa World says tickets bought in advance can be settled in its app when you leave, skipping the queue at
+            the exit machines. Spa World, checked {CHECKED}.
           </p>
         </>
       }
@@ -56,7 +69,7 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
         { label: "Onsen only", value: "¥1,500" },
         { label: "With pool (weekday)", value: "¥2,000" },
         { label: "Baths", value: "10:00–8:45" },
-        { label: "0:00–5:00", value: "+¥1,450" },
+        { label: "24:00–5:00", value: "+¥1,450" },
       ]}
       verdict={
         <>
@@ -67,37 +80,67 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
       sections={[
         {
           label: "Price",
-          title: "How much is Spa World?",
+          title: "How much are Spa World Osaka tickets?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Prices include tax. The stone saunas (ganban-yoku) cost extra: ¥800 on weekdays and ¥1,000 on weekends,
-              holidays and special days. Water slides and swimsuit rental are also extra.
+              ¥1,500 for the onsen on any day is the ticket most visitors need; the pool ticket adds ¥500 on weekdays
+              and ¥1,200 on weekends. Prices include tax. The stone saunas (ganban-yoku) cost extra: ¥800 on weekdays
+              and ¥1,000 on weekends, holidays and special days. Water slides and swimsuit rental (¥650) are also extra.
             </p>
           ),
           table: {
             head: ["Ticket", "Junior high +", "Elementary and younger"],
             rows: [
-              ["Onsen only (any day)", "¥1,500", "¥1,000"],
+              ["Answer: onsen only, any day", "¥1,500", "¥1,000"],
               ["With pool, weekdays", "¥2,000", "¥1,200"],
               ["With pool, weekends & holidays", "¥2,700", "¥1,700"],
-              ["Stay 0:00–5:00", "+¥1,300 + ¥150 tax", "+¥1,300"],
+              ["With pool, 25 Dec–3 Jan (every day)", "¥2,700", "¥1,700"],
+              ["In the building 24:00–5:00", "+¥1,300 + ¥150 bathing tax", "+¥1,300"],
             ],
             note: (
               <>
-                Spa World prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
-                Klook sells the ticket at its own price; exchange the voucher for a wristband at the counter.
+                Last checked: {CHECKED_ISO} —{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>spaworld.co.jp/info/ryokin/</a>.
+                The pool area is closed 30 November–13 December 2026. Klook sells the ticket at its own price; exchange
+                the voucher for a wristband at the counter.
               </>
             ),
           },
         },
         {
-          label: "Hours and access",
-          title: "When is it open and how do you get there?",
+          label: "Hours",
+          title: "What are Spa World's opening hours?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              The baths run 10:00 to 8:45 the next morning every day (closed 8:45–10:00 for checks; to 7:45 on the
+              day the men&apos;s and women&apos;s floors swap, 5 January in January 2027). The pool keeps shorter,
+              seasonal hours.
+            </p>
+          ),
+          table: {
+            head: ["Area", "Hours"],
+            rows: [
+              ["Answer: baths (onsen)", "10:00 to 8:45 the next morning"],
+              ["Stone saunas", "10:00 to 5:00 (last entry 4:00)"],
+              ["Pool, to 24 Dec", "Closed 30 Nov–13 Dec; then weekdays 10:00–19:00, weekends and holidays 10:00–22:00"],
+              ["Pool, 25 Dec–11 Jan", "10:00–22:00 every day"],
+              ["Pool, 12–31 Jan", "Weekdays 10:00–19:00, weekends and holidays 10:00–22:00"],
+            ],
+            note: (
+              <>
+                Last checked: {CHECKED_ISO} —{" "}
+                <a href={HOURS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>spaworld.co.jp/info/eigyo/</a>.
+                Water-slide last entry is one hour before the pool closes.
+              </>
+            ),
+          },
+          ctas: [{ href: spaWorldTicket.url, label: "Check Spa World tickets on Klook →" }],
+        },
+        {
+          label: "Access",
+          title: "How do you get to Spa World?",
           body: (
             <p className={styles.bodyText}>
-              Baths: 10:00 to 8:45 the next morning (closed 8:45–10:00 for checks). Pool, from 1 October: 10:00–19:00
-              on weekdays and 10:00–22:00 on weekends and holidays. Stone saunas: 10:00 to 5:00 (last entry 4:00).
               Spa World is right by exit 5 of Dobutsuen-mae Station (Midosuji and Sakaisuji lines) and the east exit
               of JR Shin-Imamiya Station.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Hours page</a>. On a winter
@@ -125,31 +168,31 @@ export default function SpaWorldOsakaTicketsPage({ updated }: { updated: PageUpd
           onsen town rather than a city spa, see the{" "}
           <Link href="/guides/attractions/arima-onsen-taiko-no-yu" style={linkStyle}>Taiko no Yu</Link> guide.
           {" "}For a family morning before the baths, <Link href="/guides/attractions/kids-plaza-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kids Plaza Osaka</Link> opens at 9:30 (¥1,500 for adults). For another indoor half-day in Osaka, the{" "}
-          <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Osaka Aquarium Kaiyukan tickets</Link>{" "}
-          guide has the ¥2,700–¥3,200 adult band by date.
+          <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Kaiyukan tickets</Link>{" "}
+          guide has the adult price by date (¥2,700–¥3,200 online, ¥3,500 on window-only peak dates).
           {" "}For a second bathhouse, <Link href="/guides/attractions/solaniwa-onsen-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Solaniwa Onsen</Link> at Osaka Bay Tower is ¥2,310–3,630 for adults by date, ¥1,980 after 5 p.m. on A and B days.
         </p>
       }
       faq={[
         {
-          q: "How much is Spa World Osaka?",
-          a: `¥1,500 for the onsen only (¥1,000 for children), or ¥2,000 on weekdays and ¥2,700 on weekends with the pool. Checked ${CHECKED}.`,
+          q: "How much are Spa World Osaka tickets?",
+          a: `¥1,500 for the onsen only (¥1,000 for elementary age and younger) on any day, or with the pool ¥2,000 on weekdays and ¥2,700 on weekends and holidays (¥2,700 every day 25 December–3 January). Checked on spaworld.co.jp, ${CHECKED}.`,
         },
         {
-          q: "Is Spa World open 24 hours?",
-          a: "Almost: the baths are open from 10:00 to 8:45 the next morning. Staying between 0:00 and 5:00 adds a ¥1,300 late-night charge and ¥150 bathing tax.",
+          q: "Is Spa World Osaka open 24 hours?",
+          a: "Almost: the baths are open from 10:00 to 8:45 the next morning, closing 8:45–10:00 for checks. Entering, leaving or staying between 24:00 and 5:00 adds a ¥1,300 late-night charge and, for junior high and up, ¥150 bathing tax.",
+        },
+        {
+          q: "Can you buy Spa World tickets at the door?",
+          a: "Yes, admission is sold at the counter on the day. Spa World says tickets bought in advance can be settled in its app when you leave, which skips the queue at the exit machines on busy days; Klook's voucher is exchanged for a wristband at the counter.",
+        },
+        {
+          q: "Is the Spa World pool open in December?",
+          a: "Not until 14 December 2026: the pool area is closed for maintenance from 30 November to 13 December. After that it runs 10:00–19:00 on weekdays and 10:00–22:00 on weekends and holidays, and 10:00–22:00 every day from 25 December to 11 January. The baths stay open throughout.",
         },
         {
           q: "Does Spa World allow tattoos?",
-          a: "No. Spa World's rules say people with tattoos, including tattoo stickers, are not admitted.",
-        },
-        {
-          q: "What are the pool hours?",
-          a: "From 1 October: 10:00–19:00 on weekdays and 10:00–22:00 on weekends and holidays.",
-        },
-        {
-          q: "Can I buy Spa World tickets on Klook?",
-          a: "Yes. Klook sells onsen-only and pool tickets; show the voucher at the counter to get your wristband.",
+          a: "No. Spa World's rules say people with tattoos, including tattoo ink and seals, are not admitted.",
         },
       ]}
       related={[

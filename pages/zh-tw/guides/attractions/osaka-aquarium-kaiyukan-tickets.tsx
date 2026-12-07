@@ -52,21 +52,25 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets";
 // C01 (30 Nov 2026): official name and price band lead, as on the English page.
-const TITLE = "大阪海遊館門票 2026：¥2,700–¥3,200 與人潮時段";
-const H1 = "大阪海遊館門票 2026：¥2,700–¥3,200、人潮時段與是否需預購";
+// C01 (7 Dec 2026): "海遊館門票" + the official adult and child prices lead, as on the English page.
+const TITLE = "海遊館門票：成人 ¥2,700–3,500、兒童 ¥1,400 起";
+const H1 = TITLE;
 const DESC =
-  "大阪海遊館門票成人依日期 ¥2,700–¥3,200（¥3,500 的日子不接受預約）、中小學生 ¥1,400–¥1,650。哪天最擁擠、是否需要提前購票。";
+  "大阪海遊館門票：網路預約成人 ¥2,700–¥3,200，旺日 ¥3,500 僅限現場售票；兒童 ¥1,400–¥1,800。售票櫃檯販售當日票。";
+/** 7 Dec 2026 (C01): price and hours calendars Dec 2026–Feb 2027, as on the English page. */
+const RECHECKED_ISO = "2026-12-07";
 
 const CHECKED_ISO = "2026-11-19";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 /** The 15-minute entry unit and the 10:00 / 20:00 hours pattern: last read on this date. */
 const SET_CHECKED = dateLabel("2026-10-22", LOCALE);
-const BANDS_CHECKED_ISO = "2026-11-23";
+const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 
 const OFFICIAL = {
   bands: "https://www.kaiyukan.com/info/group/",
   ticket: "https://www.kaiyukan.com/info/ticket/",
   calendar: "https://www.kaiyukan.com/info/ticket/kaiyukan/",
+  hours: "https://www.kaiyukan.com/info/hours/",
   night: "https://www.kaiyukan.com/program/night/",
   harbor: "https://www.kaiyukan.com/thv/general/",
   captainLine: "https://www.kaiyukan.com/thv/captline/",
@@ -87,22 +91,28 @@ const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--tex
 
 const priceRows = [
   {
-    ticket: "最推薦：入館電子票（指定日期與時段）",
-    who: "成人：高中生或 16 歲以上",
+    ticket: "結論：入館電子票（指定日期與時段）",
+    who: "成人 ¥2,700–¥3,200／兒童 ¥1,400–¥1,650",
     price: "¥2,700–¥3,200",
-    what: "票價依日期而定，電子票約 30 天前開賣。官方預約說明：票價 ¥3,200 的日子只能預約 15:00 以後入場，¥3,500 的日子不接受預約",
+    what: "票價依日期而定，電子票約 30 天前開賣。票價 ¥3,200 的日子只能預約 15:00 以後入場",
+  },
+  {
+    ticket: "旺日：只能現場購票",
+    who: "成人／兒童／幼兒",
+    price: "¥3,500／¥1,800／¥900",
+    what: "¥3,500 的日子不接受預約，只能當天在售票櫃檯購買（日曆上為 2026 年 12 月 29–31 日與 2027 年 2 月 23 日）",
   },
   {
     ticket: "入館門票",
     who: "兒童：國小與國中學生",
-    price: "¥1,400–¥1,650",
-    what: "各日期的兒童票價約為成人票價的一半",
+    price: "¥1,400–¥1,800",
+    what: "成人 ¥2,700–¥2,800 的日子 ¥1,400，¥2,900 的日子 ¥1,500，¥3,200 的日子 ¥1,650，¥3,500 的日子 ¥1,800",
   },
   {
     ticket: "入館門票",
     who: "幼兒：3 歲以上",
-    price: "¥700–¥800",
-    what: "成人票價的四分之一",
+    price: "¥700–¥900",
+    what: "多數日子 ¥700，¥3,200 的日子 ¥800，¥3,500 的日子 ¥900",
   },
   {
     ticket: "入館門票",
@@ -122,6 +132,16 @@ const priceRows = [
     price: "¥4,200／¥2,900／¥2,150 起",
     what: "若以最低入館票價計算，分開購票的總價則為 ¥4,700／¥3,400／¥2,400；遊船營運公司註明旺季套票價格可能調整",
   },
+];
+
+/** Dec 2026 – Feb 2027, as on the English page (read RECHECKED_ISO). Row 1 is the answer. */
+const winterRows = [
+  { dates: "最便宜：12 月 15–18 日、1 月 12 日、1 月 15–29 日的平日（13–14 日除外）", adult: "¥2,700", child: "¥1,400", hours: "10:00–20:00，最晚入場 19:00", booking: "約 30 天前起購買電子票，或當天在售票櫃檯購買" },
+  { dates: "其他多數 12 月、1 月、2 月日期", adult: "¥2,800", child: "¥1,400", hours: "依日期 9:30–10:30 開館，20:00 閉館", booking: "電子票或售票櫃檯" },
+  { dates: "12 月 25 日、1 月 3 日、1 月 9 日、2 月 12 日、2 月 22 日", adult: "¥2,900", child: "¥1,500", hours: "8:30–9:30 開館，20:00 閉館", booking: "電子票或售票櫃檯" },
+  { dates: "12 月 26–28 日、1 月 1–2 日、1 月 10–11 日、2 月 11 日、2 月 13–14 日、2 月 20–21 日", adult: "¥3,200", child: "¥1,650", hours: "8:30–9:00 開館，20:00 閉館", booking: "電子票僅限 15:00 以後入場，之前的時段請在售票櫃檯購買" },
+  { dates: "2026 年 12 月 29–31 日、2027 年 2 月 23 日", adult: "¥3,500", child: "¥1,800", hours: "12 月 29–31 日 8:30–20:30（最晚入場 19:30）；2 月 23 日 9:00–20:00", booking: "不接受預約——只能當天在售票櫃檯購買" },
+  { dates: "2027 年 1 月 13–14 日", adult: "休館", child: "休館", hours: "休館", booking: "—" },
 ];
 
 const timingRows = [
@@ -291,19 +311,19 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "海遊館門票多少錢？",
-    a: `海遊館門票成人（高中生或 16 歲以上）¥2,700–¥3,200，國小與國中學生 ¥1,400–¥1,650，3 歲以上幼兒 ¥700–¥800，2 歲以下免費。水族館採用浮動票價，實際金額依票價日曆逐日訂定，越擁擠的日子越接近區間上限。持身心障礙手冊者與 1 名陪同者半價。海遊館 + 聖瑪麗亞號遊船套票成人 ¥4,200 起。${CHECKED} 於 kaiyukan.com 與 suijo-bus.osaka 查核。`,
+    a: `海遊館門票在可預約的日子為成人（高中生或 16 歲以上）¥2,700–¥3,200、國小與國中學生 ¥1,400–¥1,650；只能現場購票的旺日（目前日曆上為 2026 年 12 月 29–31 日與 2027 年 2 月 23 日）為 ¥3,500／¥1,800。3 歲以上幼兒 ¥700–¥900，2 歲以下免費。票價依水族館日曆逐日訂定。${RECHECKED} 於 kaiyukan.com 查核。`,
   },
   {
-    q: "大阪海遊館門票需要事先購買嗎？",
-    a: `不一定要事先購買，但建議提前購票。入館需指定日期與時段；售票櫃檯只賣當日票，並提醒可能買不到想要的時段、也可能需要等候，而購買官方電子票時即可選定入場時段，約在參觀日 30 天前開賣。票價最高的日子預約規定更嚴格：成人 ¥3,200 的日子只能預約 15:00 以後入場，¥3,500 的日子不接受預約。${CHECKED} 查核。`,
+    q: "海遊館門票可以當天在售票櫃檯買嗎？",
+    a: `可以。售票櫃檯從開館到最晚入場時間只賣當日票，但官方提醒可能買不到想要的入場時段、也可能需要等候；官方指定日期與時段的電子票約 30 天前開賣。¥3,500 的旺日不接受預約，只能在售票櫃檯購買；¥3,200 的日子電子票只有 15:00 以後的時段。${RECHECKED} 查核。`,
   },
   {
     q: "參觀海遊館需要多久？",
     a: `水族館表示單向參觀路線逛一圈約 90–120 分鐘。參觀路線從頂樓開始，再沿著水槽螺旋往下，途中會經過有鯨鯊的太平洋水槽，因此只需走一次。自 2026 年 6 月 15 日起，離館後不得再次入場，請預留完整且連續的參觀時間，再另外預留聖瑪麗亞號遊船（約 45 分鐘）或隔壁摩天輪的時間。${CHECKED} 查核。`,
   },
   {
-    q: "什麼時候去海遊館最好？",
-    a: `選擇票價日曆上票價較低的平日，下午三點左右以後入場。官方未公布人潮預測，但票價依需求訂定，票價最高（¥3,200）的日子只接受 15:00 以後的預約，夜間節目為 17:00–20:00、最晚入場時間 19:00（時間依季節調整）。${CHECKED} 查核。`,
+    q: "海遊館冬季營業時間是幾點到幾點？",
+    a: `2026 年 12 月到 2027 年 2 月，海遊館依日期在 8:30–10:30 開館（新年與國定假日最早），20:00 閉館，最晚入場 19:00；12 月 29–31 日營業到 20:30（最晚入場 19:30）。2027 年 1 月 13–14 日休館。成人 ¥2,700 最便宜的日子是 12 月中旬與 1 月下旬的平日。${RECHECKED} 於 kaiyukan.com 營業時間與票價日曆查核。`,
   },
   {
     q: "可以使用大阪周遊卡進入海遊館嗎？",
@@ -318,8 +338,8 @@ const moreFaqItems: FaqItem[] = [
     a: `因為海遊館採用浮動票價制。海遊館表示導入浮動票價制（価格変動制），是為了依需求訂定「合理的價格」，讓更多遊客入館。實際上，二月人潮較少的週二與日本黃金週的週六，票價並不相同，任何第三方網站所列的單一票價，都不可能同時適用於這兩天。票價本身也反映擁擠程度：如果預計參觀日期的票價接近票價範圍上限，當天人潮就會較多。採用浮動票價制的原因與相關說明於 ${CHECKED} 查核。`,
   },
   {
-    q: "大阪海遊館的營業時間是幾點到幾點？",
-    a: `依日期而異。官方透過日曆公布各日期的營業時間，並無固定營業時段表，並請遊客自行確認參觀日期，這也是最正確的建議。一般營業時間為 10:00 開館、20:00 閉館，最晚入場時間為閉館前 1 小時，休館日是一月與二月的幾天（${SET_CHECKED} 查核）。夜間節目頁面寫的是 17:00–20:00、最晚入場時間 19:00，時間依季節調整（${CHECKED} 查核）。安排行程前，請先在日曆上確認您的日期。`,
+    q: "什麼時候去海遊館最好？",
+    a: `選擇票價日曆上票價較低的平日，下午三點左右以後入場。官方未公布人潮預測，但票價依需求訂定，票價最高（¥3,200）的日子只接受 15:00 以後的預約，夜間節目為 17:00–20:00、最晚入場時間 19:00（時間依季節調整）。${CHECKED} 查核。`,
   },
   {
     q: "海遊館有投幣式置物櫃嗎？",
@@ -327,7 +347,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "年末年初的海遊館門票比較貴嗎？",
-    a: `請在票價日曆上查詢預計參觀日期的票價，因為 ${CHECKED} 查核的官方頁面沒有以文字列出 11 月到新年期間的票價，每天的金額只顯示在票價日曆上。官方公布了高票價日期的預約規定：成人 ¥3,200 的日子只接受 15:00 以後的預約，成人 ¥3,500 的日子完全不接受預約。如果預計參觀日期正值假期，請在電子票約 30 天前開賣時就馬上查詢。`,
+    a: `是的。${RECHECKED} 查核的日曆上，12 月 26–28 日與 1 月 1–2 日成人 ¥3,200（兒童 ¥1,650），網路只能預約 15:00 以後入場；12 月 29–31 日為 ¥3,500（兒童 ¥1,800），不接受預約，只能當天在售票櫃檯購買，營業時間 8:30–20:30。12 月 25 日與 1 月 3 日為 ¥2,900。`,
   },
   {
     q: "怎麼去大阪海遊館？",
@@ -343,7 +363,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "帶小孩去海遊館值得嗎？",
-    a: `海遊館是大阪主要景點中相當適合親子同遊的景點之一，需要留意的是親子行程的安排，而非景點本身的趣味性。未滿 3 歲免費，3 歲以上 ¥700–800；參觀路線是一條單向路線，不會迷路；鯨鯊所在的太平洋水槽與南極企鵝這些主要展示，也是深受小朋友喜愛的展區。館內有附尿布更換台與沖泡奶粉用熱水機的育嬰室，另有哺乳室。需要事先安排的是：離館後不得再次入場，參觀必須一次完成；官方表示逛一圈需 90–120 分鐘。查核的官方頁面沒有說明嬰兒車規定，若需要確認相關規定，請在入口詢問。票價與設施於 ${CHECKED} 查核。`,
+    a: `海遊館是大阪主要景點中相當適合親子同遊的景點之一，需要留意的是親子行程的安排，而非景點本身的趣味性。未滿 3 歲免費，3 歲以上依日期 ¥700–900；參觀路線是一條單向路線，不會迷路；鯨鯊所在的太平洋水槽與南極企鵝這些主要展示，也是深受小朋友喜愛的展區。館內有附尿布更換台與沖泡奶粉用熱水機的育嬰室，另有哺乳室。需要事先安排的是：離館後不得再次入場，參觀必須一次完成；官方表示逛一圈需 90–120 分鐘。查核的官方頁面沒有說明嬰兒車規定，若需要確認相關規定，請在入口詢問。票價與設施於 ${CHECKED} 查核。`,
   },
   {
     q: "大阪下雨天適合去海遊館嗎？",
@@ -448,7 +468,7 @@ const tourPicks = [osakaSkyVistaHalfDayBusTour, osakaPrivateWalkingTour].filter(
   ),
 );
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "大阪海遊館門票" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "海遊館門票" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -522,7 +542,10 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>大阪海遊館成人門票為 ¥2,700–¥3,200、國小與國中學生 ¥1,400–¥1,650、3 歲以上幼兒 ¥700–¥800，未滿 3 歲免費</strong>。海遊館採浮動票價制，每日票價依日期而異，越擁擠的日子越接近區間上限（kaiyukan.com，2026-11-30 查核）。海遊館未公布人潮預測，但最擁擠的日子可從預約規則看出：成人 ¥3,200 的日子只能預約 15:00 以後的時段，¥3,500 的日子不接受預約。入館需指定日期與時段：不一定要預約，但售票櫃檯只賣當日票，也可能買不到您想要的入場時段，所以約 30 天前開賣的官方電子票是最穩妥的選擇。海遊館距大阪地鐵中央線大阪港站 1 號出口步行約 5 分鐘，水族館表示單向參觀路線逛一圈約 90–120 分鐘。
+            <strong>海遊館門票網路預約時成人 ¥2,700–¥3,200、國小與國中學生 ¥1,400–¥1,650；12 月 29–31 日等旺日為 ¥3,500／¥1,800，只在當天售票櫃檯販售。</strong>售票櫃檯從開館到最晚入場時間都賣當日票，但可能買不到想要的入場時段，所以約 30 天前開賣的官方指定日期與時段電子票較穩妥。3 歲以上幼兒 ¥700–¥900、未滿 3 歲免費；12 月至 2 月依日期在 8:30–10:30 開館、20:00 閉館（kaiyukan.com 票價與營業時間日曆，{RECHECKED} 查核）。
+          </p>
+          <p className={styles.bodyText}>
+            海遊館未公布人潮預測，但最擁擠的日子可從預約規則看出：成人 ¥3,200 的日子只能預約 15:00 以後的時段。海遊館距大阪地鐵中央線大阪港站 1 號出口步行約 5 分鐘，水族館表示單向參觀路線逛一圈約 90–120 分鐘。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -564,7 +587,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>成人門票</p>
-                <p className={styles.verdictStatValue}>¥2,700–3,200，依日期而定</p>
+                <p className={styles.verdictStatValue}>¥2,700–3,500，依日期而定</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>預留時間</p>
@@ -580,7 +603,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>重點整理：</strong>大阪海遊館門票沒有固定票價。水族館採用浮動票價，成人票價依日期為 <strong>¥2,700 到 ¥3,200</strong>，國小與國中學生 <strong>¥1,400–1,650</strong>，3 歲以上幼兒 <strong>¥700–800</strong>，未滿 3 歲免費。請購買官方指定日期與時段的電子票，入場時間固定，約在參觀日 <strong>30 天</strong>前開賣；售票櫃檯只賣當日票，所以購買電子票也能省去在售票櫃檯排隊的時間。請預留 <strong>90–120 分鐘</strong>（水族館公布的逛一圈時間），並一次參觀完畢：<strong>自 2026 年 6 月 15 日起，離館後不得再次入場</strong>。從中央線大阪港站 1 號出口步行 5 分鐘，大阪周遊卡<strong>不</strong>包含海遊館。以上皆於 {CHECKED} 在 kaiyukan.com 查核。
+              <strong>重點整理：</strong>大阪海遊館門票沒有固定票價。水族館採用浮動票價，成人票價依日期為 <strong>¥2,700 到 ¥3,200</strong>（只能現場購票的旺日 ¥3,500），國小與國中學生 <strong>¥1,400–1,800</strong>，3 歲以上幼兒 <strong>¥700–900</strong>，未滿 3 歲免費。請購買官方指定日期與時段的電子票，入場時間固定，約在參觀日 <strong>30 天</strong>前開賣；售票櫃檯只賣當日票，所以購買電子票也能省去在售票櫃檯排隊的時間。請預留 <strong>90–120 分鐘</strong>（水族館公布的逛一圈時間），並一次參觀完畢：<strong>自 2026 年 6 月 15 日起，離館後不得再次入場</strong>。從中央線大阪港站 1 號出口步行 5 分鐘，大阪周遊卡<strong>不</strong>包含海遊館。以上皆於 {CHECKED} 在 kaiyukan.com 查核。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -608,17 +631,17 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           <span className={styles.sectionLabel}>票價</span>
           <h2 className={styles.sectionTitle}>2026 年海遊館門票多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            海遊館成人門票依日期為 ¥2,700 到 ¥3,200，兒童 ¥1,400 到 ¥1,650。海遊館說明入館費為浮動價格（入館料は変動価格），預計參觀日期的票價會顯示在票價日曆上。各年齡的門票如下：
+            海遊館成人門票在可預約的日子為 ¥2,700 到 ¥3,200，兒童 ¥1,400 到 ¥1,650；只能現場購票的旺日為 ¥3,500／¥1,800。海遊館說明入館費為浮動價格（入館料は変動価格），預計參觀日期的票價會顯示在票價日曆上。各年齡的門票如下：
           </p>
           <Table
             head={["門票", "對象", "票價（官方）", "備註"]}
             rows={priceRows.map((r) => [r.ticket, r.who, <span key="p" style={{ whiteSpace: "nowrap" }}>{r.price}</span>, r.what])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            最後查核：{BANDS_CHECKED_ISO}——<a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>（價格區間與預約說明）；{CHECKED_ISO}——<a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>（浮動票價、票價日曆、身心障礙優惠）與 <a href={OFFICIAL.santaMaria} target="_blank" rel="noopener">suijo-bus.osaka/intro/santamaria/</a>（套票）。
+            最後查核：{RECHECKED_ISO}——<a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>（價格區間與預約說明）與 <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>（含 ¥3,500 票價的票價日曆）；{CHECKED_ISO}——身心障礙優惠與 <a href={OFFICIAL.santaMaria} target="_blank" rel="noopener">suijo-bus.osaka/intro/santamaria/</a>（套票）。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
-            以文字列出價格區間的是團體預約頁面，一般門票頁面要在日曆上選日期後才會顯示確切金額。查核的頁面沒有以文字列出 11 月到新年期間的票價，假期日期請直接在日曆上查詢。票價可能變動，購票前請確認預計參觀日期的票價。日本其他景點的門票與各自的查核日期，請見
+            團體預約頁面以文字列出可預約的 ¥2,700–¥3,200 區間，票價日曆則顯示每天的金額，包括只能現場購票的 ¥3,500 日子。票價可能變動，購票前請確認預計參觀日期的票價。日本其他景點的門票與各自的查核日期，請見
             <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
               日本景點門票價格總表（英文）
             </Link>
@@ -632,6 +655,32 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           <p className={styles.bodyText} style={noteStyle}>
             Klook 的價格也依日期變動，付款前請先確認所選日期的商品資訊與取消規定。
           </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>冬季日期</span>
+          <h2 className={styles.sectionTitle}>12 月、1 月、2 月的海遊館門票多少錢？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            多數日子成人 ¥2,800、兒童 ¥1,400，最冷清的平日 ¥2,700；2026 年 12 月 29–31 日與 2027 年 2 月 23 日為 ¥3,500（只能現場購票）。2027 年 1 月 13–14 日休館。
+          </p>
+          <Table
+            head={["日期", "成人", "兒童", "營業時間", "購票方式"]}
+            rows={winterRows.map((r, i) => [
+              i === 0 ? <strong key="d">{r.dates}</strong> : r.dates,
+              <span key="a" style={{ whiteSpace: "nowrap" }}>{r.adult}</span>,
+              <span key="c" style={{ whiteSpace: "nowrap" }}>{r.child}</span>,
+              r.hours,
+              r.booking,
+            ])}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            最後查核：{RECHECKED_ISO}——<a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>（票價日曆）與 <a href={OFFICIAL.hours} target="_blank" rel="noopener">kaiyukan.com/info/hours/</a>（營業時間日曆）。2027 年 3 月尚未公布。3 歲以上幼兒 ¥700，¥3,200 的日子 ¥800，¥3,500 的日子 ¥900。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看預計參觀日期的海遊館門票 →
+            </KlookLink>
+          </div>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -688,7 +737,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             最後查核：{CHECKED_ISO}——<a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>、<a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>（預約說明與逛一圈 90–120 分鐘）、<a href={OFFICIAL.ticket} target="_blank" rel="noopener">kaiyukan.com/info/ticket/</a>（售票櫃檯販售）與 <a href={OFFICIAL.night} target="_blank" rel="noopener">kaiyukan.com/program/night/</a>。
           </p>
           <p className={styles.bodyText}>
-            營業時間與票價在同一個日曆上逐日公布，官網請遊客自行確認日期。一般營業時間為 <strong>10:00 開館、20:00 閉館，最晚入場時間為閉館前 1 小時</strong>，休館日是一月與二月的少數幾天（{SET_CHECKED} 查核）。17:00 起燈光與音樂改為夜間節目：同一張門票、同樣的水槽，也正是票價日曆在高票價日期所安排的下午預約時段。
+            營業時間與票價在同一個日曆上逐日公布，官網請遊客自行確認日期。2026 年 12 月至 2027 年 2 月的日曆為 <strong>8:30–10:30 開館、20:00 閉館，最晚入場時間為閉館前 1 小時</strong>（12 月 29–31 日至 20:30），休館日只有 2027 年 1 月 13–14 日（{RECHECKED} 查核）。17:00 起燈光與音樂改為夜間節目：同一張門票、同樣的水槽，也正是票價日曆在高票價日期所安排的下午預約時段。
           </p>
         </section>
 

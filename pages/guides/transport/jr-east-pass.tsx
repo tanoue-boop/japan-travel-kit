@@ -671,6 +671,12 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             Yes to both. The Hayabusa and Komachi are covered between Tokyo and Shin-Aomori in ordinary-car reserved
             seats, and the Narita Express from Narita Airport is a JR East limited express on the pass. What is not
             covered: the Hokkaido Shinkansen past Shin-Aomori, Green Car and GranClass, and the Tokaido Shinkansen.
+            The Keisei Skyliner is a private railway and is not on the pass; whether it or the N&apos;EX suits your
+            hotel is set out in{" "}
+            <Link href="/guides/transport/skyliner-vs-nex" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Skyliner or N&apos;EX: which is faster and cheaper
+            </Link>
+            .
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

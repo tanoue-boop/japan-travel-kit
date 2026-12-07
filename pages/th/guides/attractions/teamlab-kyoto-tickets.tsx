@@ -690,7 +690,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Fukuoka 2026: ราคา เวลา และการจอง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets 2026 ราคา เวลา" },
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
-            { href: "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "ตั๋ว teamLab Botanical Garden Osaka" },
+            { href: "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "ตั๋ว teamLab Botanical Garden Osaka ราคาเท่าไร? ¥1,800" },
             { href: "/guides/attractions/things-to-do-kyoto", title: "เที่ยวเกียวโต (2026): ที่ไหนควรจองก่อน ที่ไหนไปได้เลย (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "ที่พักเกียวโต (2026): เทียบย่านตามสายรถไฟและรถบัส (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "เช่ากิโมโนเกียวโต (2026): ราคา ร้าน และสิ่งที่รวมอยู่ (ภาษาอังกฤษ)" },

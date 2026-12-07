@@ -551,9 +551,9 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             back in. One night out there and the rest nearer the station usually beats it. If the Sagano
             Romantic Train is in your plan, book that before you book the room — our{" "}
             <Link href="/guides/attractions/sagano-romantic-train-tickets">
-              Sagano Romantic Train guide
+              Sagano Romantic Train tickets guide
             </Link>{" "}
-            explains why its reserved seats go first.
+            explains why its reserved seats go first, and that it does not run from 30 December to 28 February.
           </p>
         </section>
 

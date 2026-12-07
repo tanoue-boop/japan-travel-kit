@@ -371,8 +371,21 @@ const cardFineRows = [
  * 20 Nov 2026 (F): cut to five, one per question heading plus the Wise one, so the
  * FAQPage mirrors the four questions the page now answers in its H2s. The trains,
  * tax-free and ATM-cap answers still sit in the body sections below.
+ * 7 Dec 2026 (C01): "How much yen should I bring to Japan for 7 days?" leads; "Can I pay by card
+ * everywhere in Japan?" left the FAQ (its H2 stays) — /guides/money/contactless-payment-japan owns it.
  */
+/**
+ * 7 Dec 2026 (C01): Seven Bank's intlcard/service.html (¥100,000 per withdrawal, ¥30,000 by
+ * magnetic stripe), Japan Post Bank's en_ias_index.html (¥220, ¥50,000), JNTO's credit-card and
+ * cashless pages and Japan Customs' FAQ 7305 (declare over ¥1,000,000) re-read by node fetch.
+ */
+const RECHECK_ISO = "2026-12-07";
+const RECHECK = checkedLabel(RECHECK_ISO);
 const faqItems = [
+  {
+    q: "How much yen should I bring to Japan for 7 days?",
+    a: `About ¥21,000–¥35,000 in cash for a mid-range week (¥14,000–¥21,000 on a budget, ¥35,000–¥56,000 eating out), plus ¥10,000–¥20,000 in hand on arrival. The room, convenience stores, chain restaurants and shinkansen go on a card. A 7-Eleven ATM allows ¥100,000 per withdrawal by chip (¥30,000 by magnetic stripe), so one withdrawal covers the week; Japan Customs only asks you to declare cash over ¥1,000,000. Checked ${RECHECK}.`,
+  },
   {
     q: "How much yen per day do I need in Japan?",
     a: `About ${DAILY.budget} in cash a day on a budget trip, ${DAILY.mid} mid-range and ${DAILY.eatOut} on a comfortable trip that eats out — a float for the things that only take cash, not the whole daily budget. The room, convenience stores, chain restaurants, department stores and shinkansen fares take cards, so on an all-in Tokyo day of ${yen(ALLIN.midLow)}–${yen(ALLIN.midHigh)} mid-range (room included, prices read ${BUDGET_PAGE_CHECKED}) roughly ${share(5000, ALLIN.midLow)}–${share(3000, ALLIN.midHigh)}% can go on a card. The lowest tier is built from a ¥420–¥490 counter meal, a ¥200–¥800 temple gate, a ¥230 bus ride and a ¥300–¥600 coin locker.`,
@@ -384,10 +397,6 @@ const faqItems = [
   {
     q: "Is it better to bring yen or withdraw in Japan?",
     a: `Withdraw in Japan, and bring only ¥10,000–¥20,000 for arrival. An exchange counter's cost is built into its rate, while an ATM withdrawal on a debit card with a free allowance costs nothing on the card side — Wise is free up to 250 GBP a month then 2.69% (UK account), Revolut Standard up to £200 then 2%. On the ATM side Japan Post Bank publishes ¥220 per use on certain overseas cards; Seven Bank publishes no amount and shows any fee on screen. All checked ${TODAY}.`,
-  },
-  {
-    q: "Can I pay by card everywhere in Japan?",
-    a: `No. JNTO states that international credit, debit and prepaid cards “are generally accepted throughout the country”, but also that you “can’t always use them for short distance train/subway fares” and that “many places, especially in rural areas, may still only accept cash, even hotels”. Temple and shrine gates, street stalls, small counter restaurants, coin lockers and local buses are where cash or an IC card is still needed. METI puts Japan's cashless share of consumer spending at 58.0% for 2025 (published 31 March 2026). Checked ${TODAY}.`,
   },
   {
     q: "Can I use Wise to withdraw money in Japan?",
@@ -407,12 +416,31 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/money/how-much-yen-to-bring-japan") },
 });
 
-/** 20 Nov 2026 (F): short exact-match title for Bing, where this is the site's most-shown page. */
-const TITLE = "How Much Yen to Bring to Japan (2026): Cash Per Day";
+/**
+ * 20 Nov 2026 (F): short exact-match title for Bing, where this is the site's most-shown page.
+ * 7 Dec 2026 (task jtk-20261207-C01): the yen figure moves into the title after the same
+ * "How Much Yen to Bring to Japan" opening Bing rewards (233 impressions, CTR 5.15%), and the
+ * H1, og:title and headline now use the same string. The Google query with a click is
+ * "how much yen should i bring to japan for 7 days", so the 7-day total leads the description.
+ */
+const TITLE = "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day";
 const DESCRIPTION =
-  "How much yen to bring to Japan: ¥10,000–¥20,000 on arrival, then ¥2,000–¥8,000 cash per day by style. Where cash is needed, ATM fees, what to prepay.";
+  "How much yen to bring to Japan: ¥3,000–¥5,000 cash per day mid-range, ¥21,000–¥35,000 for 7 days, plus ¥10,000–¥20,000 on arrival. ATM limits and fees.";
 const CANONICAL = "https://www.japan-travel-kit.com/guides/money/how-much-yen-to-bring-japan";
-const H1 = "How Much Yen to Bring to Japan (2026): Cash Per Day by Travel Style";
+const H1 = TITLE;
+
+const SEVEN_BANK_URL = "https://www.sevenbank.co.jp/intlcard/service.html";
+const CUSTOMS_URL = "https://www.customs.go.jp/english/c-answer_e/keitaibetsuso/7305_e.htm";
+
+/** "How much yen should I bring to Japan for 7 days?" — the 7-day row of tripFloat, answer first. */
+const sevenDayRows = [
+  { item: "Answer: mid-range week", amount: "¥21,000–¥35,000 in cash, plus ¥10,000–¥20,000 on arrival", note: "One 7-Eleven ATM withdrawal covers it", conclusion: true },
+  { item: "Budget week", amount: "¥14,000–¥21,000", note: "Counter meals, temple gates, buses and lockers", conclusion: false },
+  { item: "Eating-out week", amount: "¥35,000–¥56,000", note: "Adds restaurant bills that may be cash-only", conclusion: false },
+  { item: "Seven Bank ATM (7-Eleven)", amount: "Up to ¥100,000 per withdrawal (¥30,000 by magnetic stripe)", note: "A week at any tier is one withdrawal", conclusion: false },
+  { item: "Japan Post Bank ATM", amount: "Up to ¥50,000 per withdrawal; ¥220 per use may apply", note: "Two withdrawals for an eating-out week", conclusion: false },
+  { item: "Japan Customs", amount: "Declare cash over ¥1,000,000", note: "Far above any week's float", conclusion: false },
+];
 
 const H3_STYLE = { fontSize: "1.05rem", fontWeight: 700, margin: "1.25rem 0 0.4rem" } as const;
 
@@ -529,17 +557,59 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              A tourist in Japan needs about {DAILY.budget} in cash per day on a budget trip,{" "}
-              {DAILY.mid} on a mid-range trip and {DAILY.eatOut} on a comfortable trip that eats out —
-              the room, convenience stores, chain restaurants and shinkansen fares go on a card. Land
-              with ¥10,000–¥20,000 in yen for the train in and the first day, then withdraw the rest
-              from a 7-Eleven ATM, which allows ¥100,000 per withdrawal (Seven Bank, checked {TODAY}).
-              Over two weeks that is ¥42,000–¥70,000 in cash on a mid-range trip, taken out a week at a
-              time.
+              Bring about {DAILY.mid} in yen per day to Japan on a mid-range trip ({DAILY.budget} on a
+              budget, {DAILY.eatOut} eating out), which is ¥21,000–¥35,000 in cash for 7 days and
+              ¥42,000–¥70,000 for two weeks — the room, convenience stores, chain restaurants and
+              shinkansen fares go on a card. Land with ¥10,000–¥20,000 for the train in and the first
+              day, then withdraw the rest from a 7-Eleven ATM, which allows ¥100,000 per withdrawal
+              (Seven Bank, checked {RECHECK}).
             </strong>{" "}
             How the cash fits with the card, tax-free shopping and insurance is laid out in our{" "}
             <Link href="/guides/money" style={{ color: "var(--text)", fontWeight: 600 }}>money in Japan</Link> guide.
           </p>
+        </section>
+
+        {/* 7 Dec 2026 (C01): the Google query with a click, as a question H2 with the number first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>7 days</span>
+          <h2 className={styles.sectionTitle}>How much yen should I bring to Japan for 7 days?</h2>
+          <p className={styles.bodyText}>
+            ¥21,000–¥35,000 in cash for a mid-range week, plus ¥10,000–¥20,000 on arrival — ¥14,000–¥21,000 on
+            a budget and ¥35,000–¥56,000 if you eat out a lot. One 7-Eleven ATM withdrawal (up to ¥100,000)
+            covers a whole week at every tier, so there is no need to carry it all from home.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["7-day trip", "Yen in cash", "What it means"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sevenDayRows.map((row) => (
+                    <tr key={row.item} style={row.conclusion ? { fontWeight: 700, background: "var(--paper)" } : {}}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td className={styles.tdPrice}>{row.amount}</td>
+                      <td style={{ fontSize: "0.84rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECK_ISO} ·{" "}
+            <a href={SEVEN_BANK_URL} target="_blank" rel="noopener noreferrer">sevenbank.co.jp/intlcard/service.html</a> ·{" "}
+            <a href="https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.html" target="_blank" rel="noopener noreferrer">jp-bank.japanpost.jp/en/ias/</a> ·{" "}
+            <a href={CUSTOMS_URL} target="_blank" rel="noopener noreferrer">customs.go.jp (FAQ 7305)</a>. The weekly
+            figures are 7 × the daily float below; the room, intercity trains and booked tickets are assumed paid by card.
+          </p>
+          <a href={WISE_CARD_CTA} className={styles.verdictBtn} target="_blank" rel={WISE_REL}>
+            Get a Wise card for yen at 7-Eleven ATMs →
+          </a>
         </section>
 
         {/* Klook — directly after the answer, because every item on it shrinks the float. */}
@@ -758,7 +828,12 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
             No — cards are &ldquo;generally accepted throughout the country&rdquo; (JNTO), but temple
             gates, small restaurants, street stalls, coin lockers, local buses and rural businesses still
             want cash or an IC card. JNTO&apos;s own advice is to &ldquo;always have some cash on
-            hand&rdquo;. At a glance, where you need cash and where a card is enough:
+            hand&rdquo;. At a glance, where you need cash and where a card is enough — and for which ticket
+            gates and shops take a tap, see{" "}
+            <Link href="/guides/money/contactless-payment-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
+              can you use contactless cards in Japan
+            </Link>
+            :
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -1197,7 +1272,7 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Revolut in Japan 2026: Fees, ATMs &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Can I Use Revolut in Japan? Yes — Fees &amp; ATMs 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

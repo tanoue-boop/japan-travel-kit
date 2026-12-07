@@ -40,15 +40,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // is the English page's (teamlab.art exhibition page and FAQ, metronine.osaka, JMA normals, read
 // 29 Nov 2026); nothing first-hand. Title term: 팀랩 보태니컬 가든 오사카 — the name osaka-info.jp/ko
 // and Korean ticket sellers (waug, interpark) use, with 나가이 식물원 as the venue.
+// 7 Dec 2026 (task-jtk-20261207-C01): same change as the English page — question title = H1, price
+// and winter-hours tables at the top with a conclusion row, JR Hanwa Line access; teamlab.art re-read
+// 7 Dec, figures unchanged.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets";
-const TITLE = "팀랩 보태니컬 가든 오사카 입장료 ¥1,800, 시간";
-const H1 = "팀랩 보태니컬 가든 오사카 입장료 ¥1,800, 겨울 운영 시간 18:00~21:30(2026)";
+const TITLE = "팀랩 보태니컬 가든 오사카 입장료 얼마? 성인 ¥1,800";
+const H1 = TITLE;
 const DESC =
-  "팀랩 보태니컬 가든 오사카 성인 ¥1,800, 6~15세 ¥500. 2027년 1월 31일까지 18:00~21:30, 2월 1~8일 휴원.";
+  "팀랩 보태니컬 가든 오사카 입장료는 성인 ¥1,800, 6~15세 ¥500(현장 +¥200). 겨울 18:00~21:30, 2027/2/1~8 휴원.";
 
-const CHECKED_ISO = "2026-11-29";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL_URL = "https://www.teamlab.art/e/botanicalgarden/";
 
@@ -59,6 +62,7 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
 const priceRows = [
+  { ticket: "결론: 성인 입장권", advance: "¥1,800(변동 요금)", door: "¥2,000, 당일권만, 매진될 수 있음" },
   { ticket: "성인(16세 이상)", advance: "¥1,800", door: "¥2,000(+¥200)" },
   { ticket: "6~15세", advance: "¥500", door: "¥600(+¥100)" },
   { ticket: "장애인 할인", advance: "¥900", door: "¥1,000(+¥100)" },
@@ -238,7 +242,7 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             사전 예매 입장료는 성인 ¥1,800, 6~15세 ¥500이고, 2026년 11월 9일부터 2027년 1월 31일까지 18:00~21:30(입장 마감 20:30)에 운영합니다. 가장 가까운 역은 오사카 메트로 미도스지선 나가이역이며, 3번 출구에서 걸어서 약 10분입니다(teamLab, {CHECKED} 확인).
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "공식 요금, 확인일 표시", "야간 운영 시간", "플래닛, 보더리스와 비교"].map((t) => (
+            {[`${updatedLabel} 업데이트`, "공식 요금", "야간 운영 시간", "플래닛, 보더리스와 비교"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -252,7 +256,54 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>팀랩 보태니컬 가든 오사카</strong>는 2026년 11월 9일부터 2027년 1월 31일까지 매일 저녁 <strong>18:00~21:30(입장 마감 20:30)</strong>에 운영하며, 성인 입장료는 <strong>¥1,800</strong>입니다(6~15세 <strong>¥500</strong>, 변동 요금제, 현장 구매 시 ¥200/¥100 추가). 2027년 2월 9일부터는 18:30에 열고, 2026년 12월 14일, 2027년 1월 18일, <strong>2027년 2월 1~8일</strong>은 휴원합니다. 요금과 운영 시간은 {CHECKED_ISO}에 teamLab 공식 페이지에서 확인했습니다.
+            <strong>팀랩 보태니컬 가든 오사카 입장료는 사전 예매 시 성인(16세 이상) ¥1,800, 6~15세 ¥500</strong>이고, 현장에서는 ¥2,000/¥600이며 당일 입장권만 팔고 매진될 수 있습니다. 겨울에는 2026년 11월 9일부터 2027년 1월 31일까지 <strong>18:00~21:30(입장 마감 20:30)</strong>, 2027년 2월 9일부터 18:30~21:30에 운영합니다. 2026년 12월 14일, 2027년 1월 18일, <strong>2027년 2월 1~8일</strong>은 휴원하며, teamLab은 변동 요금제를 적용하므로 방문 날짜의 요금은 결제 화면에서 확인하세요.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["입장권", "사전 예매", "현장 구매"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row, i) => (
+                    <tr key={row.ticket} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.advance}</td>
+                      <td className={styles.tdPrice}>{row.door}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["겨울 기간", "운영 시간", "입장 마감"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {hoursRows.map((row, i) => (
+                    <tr key={row.period} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            최종 확인: {CHECKED_ISO}, <a href={OFFICIAL_URL} target="_blank" rel="noopener">{OFFICIAL_URL}</a>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -301,32 +352,7 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>팀랩 보태니컬 가든 오사카 입장료는 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            성인(16세 이상) ¥1,800, 6~15세 ¥500, 장애인 수첩 소지자 ¥900, 미취학 아동은 무료이며, 당일 현장에서 사면 ¥200 또는 ¥100이 추가됩니다. teamLab은 모든 유료 요금을 변동 요금으로 표시하므로 방문 날짜의 요금은 결제 화면에서 확인하세요.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["입장권", "사전 예매", "현장 구매"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice}>{row.advance}</td>
-                      <td className={styles.tdPrice}>{row.door}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: {CHECKED_ISO}, <a href={OFFICIAL_URL} target="_blank" rel="noopener">팀랩 보태니컬 가든 오사카 공식 페이지(teamlab.art)</a>.
+            성인(16세 이상) ¥1,800, 6~15세 ¥500, 장애인 수첩 소지자 ¥900, 미취학 아동은 무료이며, 당일 현장에서 사면 ¥200 또는 ¥100이 추가됩니다. teamLab은 모든 유료 요금을 변동 요금으로 표시하므로 방문 날짜의 요금은 결제 화면에서 확인하세요. 전체 요금표는 이 페이지 맨 위에 있습니다.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             요금은 {CHECKED}에 teamLab의 전시 공식 페이지에서 확인했습니다. 같은 페이지에 변동 요금제를 적용한다고 적혀 있어 성인 요금은 날짜에 따라 다를 수 있고, 실제 결제 금액은 결제 화면에서만 확인할 수 있습니다. 현장 구매 요금은 같은 페이지에 안내된 추가 요금(성인 +¥200, 어린이와 장애인 할인 +¥100)을 더한 금액이며, 현장에서는 당일 입장권만 팔고 매진될 수 있다고 같은 페이지에 안내되어 있습니다. 확인한 다른 관광지 요금은{" "}
@@ -343,32 +369,10 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>운영 시간</span>
           <h2 className={styles.sectionTitle}>팀랩 보태니컬 가든 오사카 운영 시간은 어떻게 되나요?</h2>
           <p className={styles.bodyText}>
-            2026년 11월 9일부터 2027년 1월 31일까지 18:00~21:30이고 입장 마감은 20:30입니다. 일몰에 맞춰 문을 여는 야간 시설이라 운영 시간은 기간별로 공개되며, 2027년 2월 9~28일에는 18:30에 엽니다.
+            2026년 11월 9일부터 2027년 1월 31일까지 18:00~21:30이고 입장 마감은 20:30입니다. 일몰에 맞춰 문을 여는 야간 시설이라 운영 시간은 기간별로 공개되며, 2027년 2월 9~28일에는 18:30에 엽니다. 기간별 표는 이 페이지 맨 위에 있습니다.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["기간", "운영 시간", "입장 마감"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {hoursRows.map((row) => (
-                    <tr key={row.period}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            최종 확인: {CHECKED_ISO}, <a href={OFFICIAL_URL} target="_blank" rel="noopener">팀랩 보태니컬 가든 오사카 공식 페이지(teamlab.art)</a>. 공식 페이지에는 휴원일이 비정기적이라고 안내되어 있고 운영 시간은 계절에 따라 달라진다고 밝힙니다. 2027년 2월 28일 이후 일정은 아직 공개되지 않았으므로 방문 날짜를 일정표에서 확인하세요.
+            공식 페이지에는 휴원일이 비정기적이라고 안내되어 있고 운영 시간은 계절에 따라 달라진다고 밝힙니다. 2027년 2월 28일 이후 일정은 아직 공개되지 않았으므로 방문 날짜를 일정표에서 확인하세요.
           </p>
         </section>
 
@@ -497,7 +501,7 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>가는 방법</span>
           <h2 className={styles.sectionTitle}>팀랩 보태니컬 가든 오사카는 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            미도스지선 나가이역(M26)에서 내려 3번 출구에서 걸어서 약 10분이며, 오사카 메트로가 공개한 도보 시간입니다. 전시는 시내 남쪽 끝 히가시스미요시구 나가이코엔 1-23, 나가이 공원 안의 나가이 식물원에 있습니다.
+            미도스지선 나가이역(M26)에서 내려 3번 출구에서 걸어서 약 10분이며, 오사카 메트로가 공개한 도보 시간입니다. teamLab은 JR 한와선 나가이역에서 도보 12분도 안내합니다({CHECKED_ISO} 확인). 전시는 시내 남쪽 끝 히가시스미요시구 나가이코엔 1-23, 나가이 공원 안의 나가이 식물원에 있습니다.
           </p>
           <p className={styles.bodyText}>
             미도스지선을 이용하면 저녁에도 편하게 이동할 수 있습니다. 난바, 신사이바시, 우메다가 모두 이 노선에 있어서, 오가는 길 모두 갈아타지 않고 열차 한 번으로 이동할 수 있습니다.{" "}

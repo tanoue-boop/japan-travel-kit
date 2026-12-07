@@ -600,7 +600,11 @@ export default function TokyoIlluminationsPage({ updated }: { updated: PageUpdat
             season: the operator says it will pause from next season for the racecourse rebuild, and
             the last night is 10 January 2027. Tokyo Dome City is the free
             equivalent, lit across the whole site until midnight, which is the latest finish of the
-            ten and the easiest with children.
+            ten and the easiest with children; the rides there are paid separately (see{" "}
+            <Link href="/guides/attractions/tokyo-dome-city-attractions-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tokyo Dome City Attractions tickets
+            </Link>
+            ).
           </p>
           <p className={styles.bodyText}>
             And if what you are actually picturing is the lit skyline rather than lit trees, that is a

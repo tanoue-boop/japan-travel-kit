@@ -1310,7 +1310,11 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/transport/tokyo-airport-transfer" style={{ color: "var(--text)", fontWeight: 600 }}>
               Tokyo airport transfer guide
             </Link>{" "}
-            for the N&apos;EX and the other airport routes, and our{" "}
+            for the N&apos;EX and the other airport routes, the{" "}
+            <Link href="/guides/transport/skyliner-vs-nex" style={{ color: "var(--text)", fontWeight: 600 }}>
+              N&apos;EX vs Skyliner comparison
+            </Link>{" "}
+            if your hotel is near Ueno, and our{" "}
             <Link href="/guides/transport" style={{ color: "var(--text)", fontWeight: 600 }}>
               Japan transportation guide
             </Link>{" "}

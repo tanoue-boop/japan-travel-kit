@@ -104,7 +104,7 @@ export default function ShikokuAquariumTicketsPage({ updated }: { updated: PageU
       links={
         <p className={styles.bodyText}>
           For getting around Shikoku, see the <Link href="/guides/transport/all-shikoku-rail-pass" style={linkStyle}>All Shikoku Rail Pass</Link>. For other aquariums in
-          western Japan, compare <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Osaka Aquarium Kaiyukan</Link> and
+          western Japan, compare <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Osaka Aquarium Kaiyukan tickets</Link> and
           <Link href="/guides/attractions/kyoto-aquarium-tickets" style={linkStyle}>Kyoto Aquarium</Link>.
         </p>
       }

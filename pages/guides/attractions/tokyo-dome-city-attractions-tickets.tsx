@@ -12,91 +12,157 @@ import { tokyoDomeCityAttractionsTicket, spaLaquaTicket } from "../../../lib/klo
 // 2,600 / 3,000 / 3,500; Night Discount Passport adult 3,900-4,800, sold from 17:00 when the park closes at 21:00
 // or 22:00; Thunder Dolphin 1,800, Big-O 1,000; November hours 10:00-20:00 on most days) and /en/ticket, which
 // links to this Klook activity. No Klook price is printed (Klook answers with 403).
+//
+// 7 Dec 2026 (task jtk-20261207-C01, CTR pass): same page re-read by node fetch. Prices unchanged. The December
+// 2026 calendar (page "Updated on November 28, 2026"): weekdays 11:00-19:00 band A; Sat/Sun 5-6, 12-13, 19-20 Dec
+// 10:00-20:00 band B; 24-25 Dec 10:00-21:00 C; 26-30 Dec 10:00-20:00 C; 31 Dec 10:00-19:00 C. Single rides: Thunder
+// Dolphin 1,800, Haunted House 1,300, GODZILLA AR 1,300, XR MISSION 1,300, Big-O 1,000, Viking 1,000, BACK DAAAN
+// 1,000. Tickets sold at machines and the Attractions Ticket Counter (opposite Gate 21 of Tokyo Dome); some online
+// tickets need exchanging there. The official one-day passport price now leads the title.
 const ROUTE = "/guides/attractions/tokyo-dome-city-attractions-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED_ISO = "2026-12-07";
+const CHECKED = checkedLabel(CHECKED_ISO);
 const OFFICIAL = "https://www.tokyo-dome.co.jp/en/at-raku/schedule-price";
 const HOURS = "https://www.tokyo-dome.co.jp/en/schedule";
+
+const TITLE = "¥4,900–5,800 Passport: Tokyo Dome City Attractions Tickets";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+
+const lastChecked = (
+  <>
+    Last checked: {CHECKED_ISO} ·{" "}
+    <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>{OFFICIAL}</a>
+  </>
+);
 
 export default function TokyoDomeCityAttractionsTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Tokyo Dome City Attractions"
-      title="Tokyo Dome City Attractions 2026: Passport Price & Hours"
-      description="Tokyo Dome City Attractions is free to enter; a one-day ride passport is ¥4,900–5,800 for adults by date. Thunder Dolphin ¥1,800; open 10:00–20:00."
-      h1={<>Tokyo Dome City Attractions 2026: <br />Passport Price &amp; Hours</>}
-      subtitle="The free-entry amusement park beside Tokyo Dome: one-day and night passports, single-ride prices and opening hours."
-      badges={[`Checked ${CHECKED}`, "Free entry", "Passport ¥4,900+"]}
+      crumb="Tokyo Dome City Attractions Tickets"
+      title={TITLE}
+      description="Tokyo Dome City Attractions tickets: free entry, one-day passport ¥4,900–5,800 for adults by date, Thunder Dolphin ¥1,800. December hours, night pass, FAQ."
+      h1={<>¥4,900–5,800 Passport: <br />Tokyo Dome City Attractions Tickets</>}
+      subtitle="The free-entry amusement park beside Tokyo Dome: one-day and night passports, single-ride prices and December opening hours, from the park's own price calendar."
+      badges={[`Checked ${CHECKED}`, "Free entry", "Sold on the day"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Tokyo Dome City Attractions is <strong>free to enter</strong>; you pay per ride or buy a passport. The
-            one-day passport is <strong>¥4,900–5,800 for adults</strong> (18 and over) depending on the date&apos;s price
-            band, ¥3,600–4,500 for elementary pupils. A single ride on the Thunder Dolphin coaster is ¥1,800.
+            <strong>Tokyo Dome City Attractions is free to enter, and its one-day passport costs ¥4,900, ¥5,300 or
+            ¥5,800 for adults (18+) depending on the date&apos;s price band A, B or C.</strong> In December 2026
+            weekdays are band A (¥4,900, open 11:00–19:00), weekends band B (¥5,300, 10:00–20:00) and 24–31 December
+            band C (¥5,800). A single ride costs ¥1,800 on the Thunder Dolphin and ¥1,000 on the Big-O Ferris wheel,
+            and passports and ride tickets are sold on the day at the Attractions Ticket Counter and machines.
           </p>
           <p className={styles.bodyText}>
-            In late November 2026 it opens <strong>10:00–20:00</strong> on most days. The park is next to Korakuen and
-            Suidobashi stations. Klook sells a ride ticket, linked from the official site. Tokyo Dome City, checked{" "}
-            {CHECKED}.
+            Elementary pupils pay ¥3,600–4,500 and seniors (60+) and junior / senior high students ¥4,300–5,200. The
+            park is next to Korakuen, Kasuga and JR Suidobashi stations. Klook sells a ride ticket, linked from the
+            official site. Tokyo Dome City price calendar, checked {CHECKED}.
           </p>
         </>
       }
       main={{ href: tokyoDomeCityAttractionsTicket.url, label: "Check ride tickets on Klook →" }}
       stats={[
         { label: "Entry", value: "Free" },
-        { label: "Passport (adult)", value: "¥4,900–5,800" },
+        { label: "One-day passport (adult)", value: "¥4,900–5,800" },
         { label: "Thunder Dolphin", value: "¥1,800" },
-        { label: "Hours (Nov)", value: "10:00–20:00" },
+        { label: "Hours (Dec weekdays)", value: "11:00–19:00" },
       ]}
       verdict={
         <>
-          <strong>In short:</strong> for two or three rides, pay per ride; for a day of rides, the passport pays off.
-          Check the date&apos;s band (A, B or C) on the price calendar.
+          <strong>In short:</strong> four or more of the bigger rides (¥1,000–1,800 each) cost more than the
+          passport, so buy the passport for a day of rides and pay per ride for two or three.
         </>
       }
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is the Tokyo Dome City one-day passport?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Each date has a price band, A to C, on the park calendar; late November is mostly B. Seniors are 60 and
-              over. When the park closes at 21:00 or 22:00, a night passport is sold from 17:00.
+              ¥4,900 for an adult on a band-A date, ¥5,300 on band B and ¥5,800 on band C. Each date&apos;s band is on
+              the park&apos;s price calendar; in December 2026 that means weekdays A, weekends B and 24–31 December C.
             </p>
           ),
           table: {
             head: ["One-day passport", "A", "B", "C"],
             rows: [
-              ["Adult (18+)", "¥4,900", "¥5,300", "¥5,800"],
-              ["Senior / junior & senior high", "¥4,300", "¥4,700", "¥5,200"],
+              ["Answer: adult (18+)", "¥4,900", "¥5,300", "¥5,800"],
+              ["December 2026 dates", "Weekdays to 23 Dec", "Sat & Sun 5–20 Dec", "24–31 Dec"],
+              ["Senior (60+) / junior & senior high", "¥4,300", "¥4,700", "¥5,200"],
               ["Elementary", "¥3,600", "¥4,000", "¥4,500"],
               ["Preschool (3+)", "¥2,600", "¥3,000", "¥3,500"],
+              ["Night Discount Passport, adult", "¥3,900", "¥4,300", "¥4,800"],
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
-                Night Discount Passport, adult: ¥3,900 / ¥4,300 / ¥4,800. Single rides: Thunder Dolphin ¥1,800, Big-O ¥1,000. Klook sells a ride ticket at its own price.
+                {lastChecked}. The night passport is sold from 17:00 only on days the park closes at 21:00 or 22:00 —
+                in December 2026, 24 and 25 December. Passports are valid on the day of issue.
               </>
             ),
           },
         },
         {
-          label: "Hours and access",
-          title: "When is it open and how do you get there?",
+          label: "Single rides",
+          title: "Is the passport cheaper than paying per ride?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Only from about four rides: the Thunder Dolphin, the Haunted House and GODZILLA AR together come to
+              ¥4,400, still under the ¥4,900 band-A passport.
+            </p>
+          ),
+          table: {
+            head: ["Ride", "Single-ride price"],
+            rows: [
+              ["Answer: 4+ big rides → passport", "Passport ¥4,900–5,800"],
+              ["Thunder Dolphin (roller coaster)", "¥1,800"],
+              ["The Haunted House", "¥1,300"],
+              ["GODZILLA AR Godzilla vs. Tokyo Dome", "¥1,300"],
+              ["XR MISSION", "¥1,300"],
+              ["Big-O (Ferris wheel)", "¥1,000"],
+              ["Viking", "¥1,000"],
+              ["BACK DAAAN", "¥1,000"],
+            ],
+            note: <>{lastChecked}. Single-ride tickets are sold at ticket machines and the Attractions Ticket Counter.</>,
+          },
+          ctas: [{ href: tokyoDomeCityAttractionsTicket.url, label: "Compare the Klook ride ticket →" }],
+        },
+        {
+          label: "Hours",
+          title: "What are the opening hours in December?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              11:00–19:00 on December 2026 weekdays and 10:00–20:00 at weekends, with the latest closing (21:00) on 24
+              and 25 December. Hours change with the weather and events, so check the day on the{" "}
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>official calendar</a>.
+            </p>
+          ),
+          table: {
+            head: ["December 2026", "Hours", "Price band"],
+            rows: [
+              ["Answer: most days (weekdays)", "11:00–19:00", "A"],
+              ["Sat & Sun 5–6, 12–13, 19–20 Dec", "10:00–20:00", "B"],
+              ["24–25 Dec", "10:00–21:00", "C"],
+              ["26–30 Dec", "10:00–20:00", "C"],
+              ["31 Dec", "10:00–19:00", "C"],
+            ],
+            note: <>{lastChecked} (calendar updated by the park on 28 November 2026).</>,
+          },
+        },
+        {
+          label: "Buying",
+          title: "Do you need to buy Tokyo Dome City tickets in advance?",
           body: (
             <p className={styles.bodyText}>
-              In late November 2026 the park opens 10:00–20:00 on most days; hours change with the weather and the date, so
-              check the daily calendar. Single-ride tickets are sold at machines and the Attractions Ticket Counter.
-              Tokyo Dome City is reached from Korakuen Station (Tokyo Metro), Kasuga Station (Toei Subway) and JR
-              Suidobashi Station.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              No — entry is free, and passports and single-ride tickets are sold on the day at the Attractions Ticket
+              Counter, opposite Gate 21 of Tokyo Dome, and at the machines in front of it. Some tickets bought online
+              have to be exchanged at that counter first. Tokyo Dome City is reached from Korakuen Station (Tokyo
+              Metro), Kasuga Station (Toei Subway) and JR Suidobashi Station. Checked {CHECKED}.
             </p>
           ),
           ctas: [{ href: tokyoDomeCityAttractionsTicket.url, label: "Book rides on Klook →" }],
@@ -111,30 +177,32 @@ export default function TokyoDomeCityAttractionsTicketsPage({ updated }: { updat
         <p className={styles.bodyText}>
           For a family day, see the <Link href="/guides/attractions/tokyo-itinerary-with-kids" style={linkStyle}>Tokyo itinerary with kids</Link>,
           <Link href="/guides/attractions/things-to-do-tokyo" style={linkStyle}>things to do in Tokyo</Link>,
+          <Link href="/guides/attractions/spa-laqua-tokyo-tickets" style={linkStyle}>Spa LaQua tickets</Link>,
           <Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>Tokyo Joypolis tickets</Link> and
-          <Link href="/guides/attractions/yomiuriland-tickets" style={linkStyle}>Yomiuriland tickets</Link>.
+          <Link href="/guides/attractions/yomiuriland-tickets" style={linkStyle}>Yomiuriland tickets</Link>. The winter light-up
+          across the site is in <Link href="/guides/attractions/tokyo-illumination-tours" style={linkStyle}>Tokyo illuminations</Link>.
         </p>
       }
       faq={[
         {
-          q: "Is Tokyo Dome City Attractions free?",
-          a: `Entry is free; rides are paid one by one or with a passport. Checked ${CHECKED}.`,
+          q: "How much are Tokyo Dome City Attractions tickets?",
+          a: `Entry is free. The one-day passport is ¥4,900, ¥5,300 or ¥5,800 for adults by the date's price band (¥3,600–4,500 for elementary pupils), and single rides are paid one by one — ¥1,800 on the Thunder Dolphin, ¥1,000 on the Big-O. Checked ${CHECKED} on tokyo-dome.co.jp.`,
         },
         {
-          q: "How much is the one-day passport?",
-          a: "¥4,900, ¥5,300 or ¥5,800 for adults depending on the date's price band, and ¥3,600–4,500 for elementary pupils.",
+          q: "Is Tokyo Dome City Attractions free to enter?",
+          a: "Yes. There is no gate fee; you pay per ride or buy a one-day or night passport.",
         },
         {
           q: "How much is the Thunder Dolphin?",
-          a: "¥1,800 per ride.",
+          a: "¥1,800 per ride. The one-day passport (from ¥4,900 for adults) includes it.",
         },
         {
-          q: "What are the opening hours?",
-          a: "In late November 2026, 10:00–20:00 on most days; check the daily calendar for each date.",
+          q: "What are Tokyo Dome City Attractions' opening hours in December?",
+          a: "In December 2026, 11:00–19:00 on weekdays and 10:00–20:00 at weekends; 10:00–21:00 on 24–25 December, 10:00–20:00 on 26–30 December and 10:00–19:00 on 31 December.",
         },
         {
-          q: "Which station is closest?",
-          a: "Korakuen (Tokyo Metro), Kasuga (Toei Subway) and JR Suidobashi are all next to Tokyo Dome City.",
+          q: "Can you buy Tokyo Dome City tickets on the day?",
+          a: "Yes. Passports and ride tickets are sold on the day at the Attractions Ticket Counter opposite Gate 21 of Tokyo Dome and at ticket machines.",
         },
       ]}
       related={[

@@ -170,7 +170,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/attractions/arashiyama-bamboo-forest-tour", title: "Arashiyama Bamboo Forest Tour (2026): Best Time, Tours and Routes From Kyoto" },
-  { href: "/guides/attractions/sagano-romantic-train-tickets", title: "Sagano Romantic Train Tickets 2026: When to Book & Seats" },
+  { href: "/guides/attractions/sagano-romantic-train-tickets", title: "Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28" },
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/asakusa-rickshaw-tour", title: "Asakusa Rickshaw Tour: Prices & Courses" },

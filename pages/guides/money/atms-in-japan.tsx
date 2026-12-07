@@ -694,9 +694,13 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/money/wise-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
               Wise card in Japan
             </Link>{" "}
-            for the allowance and the ATMs that take it, and{" "}
+            for the allowance and the ATMs that take it,{" "}
+            <Link href="/guides/money/revolut-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
+              can I use Revolut in Japan
+            </Link>{" "}
+            for Revolut&apos;s free ATM cash on each plan, and{" "}
             <Link href="/guides/money/best-travel-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
-              best travel card for Japan
+              the best travel card for Japan from Australia, the UK or the US
             </Link>{" "}
             for the comparison against UK app banks, prepaid cards and no-foreign-transaction-fee credit
             cards. One rule holds whatever you carry: a cash withdrawal on a credit card is a cash advance,
@@ -854,7 +858,7 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Can I Use Revolut in Japan? Yes — Fees, ATMs &amp; Limits (2026)</p>
+                <p className={styles.relatedTitle}>Can I Use Revolut in Japan? Yes — Fees &amp; ATMs 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -867,7 +871,7 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan 2026: Cash per Day</p>
+                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -893,7 +897,7 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Card for Japan (2026): Fees and ATM Limits Compared</p>
+                <p className={styles.relatedTitle}>What Is the Best Travel Card for Japan in 2026? AU, UK, US</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

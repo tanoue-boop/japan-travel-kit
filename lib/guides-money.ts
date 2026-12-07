@@ -13,7 +13,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/best-travel-card-japan",
     badge: "Guide",
-    title: "Best Travel Card for Japan 2026: Wise vs Revolut vs Starling",
+    title: "What Is the Best Travel Card for Japan in 2026? AU, UK, US",
     desc: "Debit, prepaid and credit compared on card cost, foreign transaction fees, exchange rate and Japanese ATM fees — plus which card to carry from the US, UK, Australia, Canada and the Eurozone.",
     group: "cards",
     city: "other",
@@ -29,7 +29,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/revolut-card-japan",
     badge: "Guide",
-    title: "Can I Use Revolut in Japan? Yes — Fees, ATMs & Limits (2026)",
+    title: "Can I Use Revolut in Japan? Yes — Fees & ATMs 2026",
     desc: "Yes: Revolut works on Visa/Mastercard and at 7-Eleven ATMs. Free ATM cash by plan, then 2%; the 1% weekend exchange fee on Standard, and what to pay before you land.",
     group: "cards",
     city: "other",
@@ -53,7 +53,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/how-much-yen-to-bring-japan",
     badge: "Guide",
-    title: "How Much Yen to Bring to Japan 2026: Cash per Day",
+    title: "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day",
     desc: "A cash float of ¥2,000–¥3,000 a day on a budget trip and ¥5,000–¥8,000 if you eat out — not the whole budget. 3, 7 and 14-day totals, and the gates, lockers and buses that take nothing else.",
     group: "cash",
     city: "other",
@@ -69,7 +69,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/contactless-payment-japan",
     badge: "Guide",
-    title: "Contactless Payment in Japan (2026): What Actually Works",
+    title: "Can You Use Contactless Cards in Japan? Subway, JR & Shops",
     desc: "Japan runs three contactless systems and they are not interchangeable — your tap-to-pay Visa will not open a ticket gate. Which tap works where, and why you should skip QR pay.",
     group: "paying",
     city: "other",

@@ -443,7 +443,9 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
           <p className={styles.bodyText}>
             <strong>Kyoto Station for the south and west, Kawaramachi or Gion-Shijo for the centre and east.</strong> JR and
             the shinkansen stop at Kyoto Station, where Fushimi Inari is about 5 minutes away on the JR Nara Line,
-            Arashiyama is on the JR Sagano Line and the main city buses start. Hankyu ends at Kyoto-kawaramachi under
+            Arashiyama is on the JR Sagano Line (the stop for{" "}
+            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets</Link>, closed
+            30 December 2026 to 28 February 2027) and the main city buses start. Hankyu ends at Kyoto-kawaramachi under
             Shijo-dori, a short walk from Nishiki Market and Pontocho. Keihan runs up the east bank of the Kamo River to
             Gion-Shijo and Sanjo, for Gion, Yasaka Shrine and the walk to Kiyomizu-dera; Keihan also reaches
             Fushimi-Inari from Gion-Shijo for ¥240. Routes from each station to each sight are in{" "}

@@ -355,7 +355,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Two more tickets: <Link href="/guides/attractions/spa-world-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Spa World</Link> by Shinsekai (onsen from ¥1,500; no tattoos) and <Link href="/guides/attractions/nifrel-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>NIFREL</Link> at Expocity (¥2,400 for adults, 10:00–18:00 on December weekdays).
+            Two more tickets: <Link href="/guides/attractions/spa-world-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Spa World Osaka tickets</Link> by Shinsekai (onsen ¥1,500, baths 10:00 to 8:45 next morning; no tattoos) and <Link href="/guides/attractions/nifrel-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>NIFREL</Link> at Expocity (¥2,400 for adults, 10:00–18:00 on December weekdays).
           </p>
         </section>
         <section className={styles.bodySection}>
@@ -440,7 +440,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Botanical Garden Osaka Tickets: Prices &amp; Hours</p>
+                <p className={styles.relatedTitle}>How Much Is teamLab Botanical Garden Osaka? ¥1,800 Tickets</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -590,7 +590,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Aquarium Kaiyukan Tickets 2026: Price, Best Time to Go</p>
+                <p className={styles.relatedTitle}>Kaiyukan Tickets: Adult ¥2,700–3,500, Child ¥1,400–1,800</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

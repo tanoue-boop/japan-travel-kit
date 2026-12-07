@@ -94,7 +94,9 @@ export default function SpaLaquaTokyoTicketsPage({ updated }: { updated: PageUpd
               The spa calendar shows 11:00 to 9:00 the next morning; the baths close at 8:30 (open-air bath 7:30) and last
               entry is 8:00. Spa LaQua is in the LaQua building at Tokyo Dome City, reached from Korakuen Station (Tokyo
               Metro), Kasuga Station (Toei Subway) or JR Suidobashi Station.{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>. The amusement
+              park in the same complex is free to walk into; prices and December hours are in{" "}
+              <Link href="/guides/attractions/tokyo-dome-city-attractions-tickets" style={linkStyle}>Tokyo Dome City Attractions tickets</Link>.
             </p>
           ),
           ctas: [{ href: spaLaquaTicket.url, label: "Book Spa LaQua on Klook →" }],

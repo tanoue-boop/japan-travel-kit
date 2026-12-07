@@ -1117,7 +1117,7 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Aquarium Kaiyukan Tickets 2026: Price, Best Time to Go</p>
+                <p className={styles.relatedTitle}>Kaiyukan Tickets: Adult ¥2,700–3,500, Child ¥1,400–1,800</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

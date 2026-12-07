@@ -147,7 +147,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/transport/tokyo-airport-transfer", title: "Tokyo Airport Transfer Guide (2026): Narita & Haneda to the City" },
   { href: "/guides/transport/tokyo-airport-limousine-bus", title: "Airport Limousine Bus Tokyo 2026: Fares, Times & Booking" },
-  { href: "/guides/transport/skyliner-vs-nex", title: "Skyliner vs N'EX (NEX) 2026: Which Narita Train for Your Hotel?" },
+  { href: "/guides/transport/skyliner-vs-nex", title: "Skyliner or N'EX: Which Is Faster and Cheaper? (2026)" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery 2026: Takkyubin Prices & Deadlines" },
   { href: "/guides/transport/ic-cards-japan", title: "Suica vs PASMO vs ICOCA vs TOICA: Which IC Card in Japan?" },
   { href: "/guides/transport/tokyo-transportation", title: "How to Get Around Tokyo: Subway vs JR vs Pass, Cost per Day" },

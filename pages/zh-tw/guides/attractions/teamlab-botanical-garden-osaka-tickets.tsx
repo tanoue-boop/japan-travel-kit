@@ -42,15 +42,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // and Hong Kong guides (bring-you.info, funliday) put in their titles; osaka-info.jp/zh-hant and
 // gltjp.com write 大阪長居植物園 teamLab Botanical Garden OSAKA. Borderless is teamLab 無界 as on the
 // other zh-tw teamLab pages.
+// 7 Dec 2026 (task-jtk-20261207-C01): same change as the English page — question title = H1, price
+// and winter-hours tables at the top with a conclusion row, JR Hanwa Line access; teamlab.art re-read
+// 7 Dec, figures unchanged.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets";
-const TITLE = "teamLab 長居植物園門票 ¥1,800：冬季營業時間";
-const H1 = "teamLab 長居植物園（大阪）門票 ¥1,800，冬季營業時間 18:00–21:30（2026）";
+const TITLE = "teamLab 長居植物園門票多少錢？成人 ¥1,800";
+const H1 = TITLE;
 const DESC =
-  "teamLab 長居植物園門票成人 ¥1,800、6～15 歲 ¥500。2027 年 1 月 31 日前 18:00–21:30，2 月 1～8 日休園。";
+  "teamLab 長居植物園門票成人 ¥1,800、6～15 歲 ¥500（現場 +¥200）。冬季 18:00–21:30，2027年2月1～8日休園。";
 
-const CHECKED_ISO = "2026-11-29";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL_URL = "https://www.teamlab.art/e/botanicalgarden/";
 
@@ -61,6 +64,7 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
 const priceRows = [
+  { ticket: "結論：成人門票", advance: "¥1,800（浮動票價）", door: "¥2,000，只賣當天票，可能售罄" },
   { ticket: "成人（16 歲以上）", advance: "¥1,800", door: "¥2,000（+¥200）" },
   { ticket: "6～15 歲", advance: "¥500", door: "¥600（+¥100）" },
   { ticket: "身心障礙者優惠", advance: "¥900", door: "¥1,000（+¥100）" },
@@ -240,7 +244,7 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             預購票價為成人 ¥1,800、6～15 歲兒童 ¥500；2026 年 11 月 9 日至 2027 年 1 月 31 日的營業時間為 18:00–21:30（最後入場 20:30）。最近的車站是大阪地鐵御堂筋線長居站，從 3 號出口步行約 10 分鐘（teamLab，{CHECKED}查核）。
           </p>
           <div className={styles.heroBadges}>
-            {[`更新於 ${updatedLabel}`, "官方票價，已查核", "只在夜間開放", "與 teamLab Planets、teamLab 無界比較"].map((t) => (
+            {[`更新於 ${updatedLabel}`, "官方票價", "只在夜間開放", "與 teamLab Planets、teamLab 無界比較"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -254,7 +258,54 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab 長居植物園（teamLab Botanical Garden Osaka）</strong>2026 年 11 月 9 日至 2027 年 1 月 31 日的冬季開放時間為 <strong>18:00–21:30（最後入場 20:30）</strong>，成人門票 <strong>¥1,800</strong>（6～15 歲 <strong>¥500</strong>；浮動票價，現場購票加 ¥200／¥100）。2027 年 2 月 9 日起改為 18:30 開放入園，2026 年 12 月 14 日、2027 年 1 月 18 日與 <strong>2027 年 2 月 1～8 日</strong>休園。以上數字取自 teamLab 官方頁面，{CHECKED_ISO} 查核。
+            <strong>teamLab 長居植物園（teamLab Botanical Garden Osaka）門票事先購買為成人（16 歲以上）¥1,800、6～15 歲 ¥500</strong>，現場購票為 ¥2,000／¥600，現場只賣當天門票且可能售罄。冬季開放時間為 2026 年 11 月 9 日至 2027 年 1 月 31 日 <strong>18:00–21:30（最後入場 20:30）</strong>，2027 年 2 月 9 日起為 18:30–21:30。2026 年 12 月 14 日、2027 年 1 月 18 日與 <strong>2027 年 2 月 1～8 日</strong>休園；teamLab 採浮動票價，入園當天的票價以結帳頁面為準。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["票種", "事先購票", "現場購票"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row, i) => (
+                    <tr key={row.ticket} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.advance}</td>
+                      <td className={styles.tdPrice}>{row.door}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["冬季期間", "營業時間", "最後入場"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {hoursRows.map((row, i) => (
+                    <tr key={row.period} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最後查核：{CHECKED_ISO}，<a href={OFFICIAL_URL} target="_blank" rel="noopener">{OFFICIAL_URL}</a>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -303,32 +354,7 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>票價</span>
           <h2 className={styles.sectionTitle}>teamLab 長居植物園門票多少錢？</h2>
           <p className={styles.bodyText}>
-            成人（16 歲以上）¥1,800、6～15 歲 ¥500、持身心障礙證明者 ¥900、學齡前兒童免費；當天在現場購票則須加付 ¥200 或 ¥100。teamLab 官網註明，所有付費票種皆採浮動定價，實際入園日期的票價請於結帳時確認。
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["票種", "事先購票", "現場購票"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice}>{row.advance}</td>
-                      <td className={styles.tdPrice}>{row.door}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後查核：{CHECKED_ISO}，<a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab 長居植物園官方頁面（teamlab.art）</a>。
+            成人（16 歲以上）¥1,800、6～15 歲 ¥500、持身心障礙證明者 ¥900、學齡前兒童免費；當天在現場購票則須加付 ¥200 或 ¥100。teamLab 官網註明，所有付費票種皆採浮動定價，實際入園日期的票價請於結帳時確認。完整票價表在本頁最上方。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             票價於 {CHECKED} 查詢自 teamLab 展覽官網，同一頁也說明採用浮動票價制度，因此成人票價可能因日期而異，實際金額以結帳頁面為準。「現場購票」欄是該頁公布的加價（成人 +¥200，兒童與身心障礙者優惠 +¥100），該頁也說明現場只賣當天門票且可能售罄。其他已查核的景點請看{" "}
@@ -345,32 +371,10 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>營業時間</span>
           <h2 className={styles.sectionTitle}>teamLab 長居植物園幾點開放？</h2>
           <p className={styles.bodyText}>
-            2026 年 11 月 9 日至 2027 年 1 月 31 日為 18:00–21:30，最後入場 20:30。這是配合日落時間開放的夜間展覽，開放時間依不同期間公告；2027 年 2 月 9～28 日改為 18:30 開放入園。
+            2026 年 11 月 9 日至 2027 年 1 月 31 日為 18:00–21:30，最後入場 20:30。這是配合日落時間開放的夜間展覽，開放時間依不同期間公告；2027 年 2 月 9～28 日改為 18:30 開放入園。各期間的時間表在本頁最上方。
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["期間", "營業時間", "最後入場"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {hoursRows.map((row) => (
-                    <tr key={row.period}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            最後查核：{CHECKED_ISO}，<a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab 長居植物園官方頁面（teamlab.art）</a>。官網註明休園日期不固定，並說明營業時間依季節調整；2027 年 2 月 28 日以後的時間尚未公布，請查看官方行事曆，確認預計入園當天是否開放。
+            官網註明休園日期不固定，並說明營業時間依季節調整；2027 年 2 月 28 日以後的時間尚未公布，請查看官方行事曆，確認預計入園當天是否開放。
           </p>
         </section>
 
@@ -499,7 +503,7 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           <span className={styles.sectionLabel}>交通</span>
           <h2 className={styles.sectionTitle}>怎麼去 teamLab 長居植物園？</h2>
           <p className={styles.bodyText}>
-            搭御堂筋線到長居站（M26），從 3 號出口步行約 10 分鐘，以上步行時間為 Osaka Metro 官網公布的資訊。展覽位於大阪市區南端的長居公園內，地址為東住吉區長居公園 1-23，展出地點為長居植物園。
+            搭御堂筋線到長居站（M26），從 3 號出口步行約 10 分鐘，以上步行時間為 Osaka Metro 官網公布的資訊；teamLab 官網另列出 JR 阪和線長居站步行 12 分鐘（{CHECKED_ISO} 查核）。展覽位於大阪市區南端的長居公園內，地址為東住吉區長居公園 1-23，展出地點為長居植物園。
           </p>
           <p className={styles.bodyText}>
             搭乘御堂筋線往返，夜間行程也很方便：難波、心齋橋、梅田都在這條線上，去程與回程皆可直達，不用轉車，夜間回程也很方便。

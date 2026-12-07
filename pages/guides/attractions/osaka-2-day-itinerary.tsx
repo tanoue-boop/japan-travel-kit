@@ -1045,7 +1045,10 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            To end a Shinsekai evening in the baths, <Link href="/guides/attractions/spa-world-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Spa World</Link> is ¥1,500 for the onsen; leave before midnight to avoid the ¥1,300 late-night charge.
+            To end a Shinsekai evening in the baths, <Link href="/guides/attractions/spa-world-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Spa World Osaka tickets</Link> are ¥1,500 for the onsen; leave before midnight to avoid the ¥1,300 late-night charge.
+          </p>
+          <p className={styles.bodyText}>
+            For an outdoor evening instead, <Link href="/guides/attractions/teamlab-botanical-garden-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>teamLab Botanical Garden Osaka tickets</Link> are ¥1,800 for an adult in advance (¥2,000 at the gate), and the garden at Nagai on the Midosuji Line opens 18:00–21:30 through 31 January 2027 (teamLab, checked 2026-12-07).
           </p>
         </section>
         <section className={styles.bodySection}>
@@ -1154,7 +1157,7 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Botanical Garden Osaka Tickets: Prices &amp; Hours</p>
+                <p className={styles.relatedTitle}>How Much Is teamLab Botanical Garden Osaka? ¥1,800 Tickets</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

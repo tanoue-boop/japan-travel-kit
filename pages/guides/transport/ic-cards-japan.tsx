@@ -1623,7 +1623,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Contactless Payment in Japan: Where a Tap Actually Works</p>
+                <p className={styles.relatedTitle}>Can You Use Contactless Cards in Japan? Subway, JR &amp; Shops</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -1165,7 +1165,7 @@ export default function TeamLabBorderlessTicketsPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Botanical Garden Osaka Tickets: Prices &amp; Hours</p>
+                <p className={styles.relatedTitle}>How Much Is teamLab Botanical Garden Osaka? ¥1,800 Tickets</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

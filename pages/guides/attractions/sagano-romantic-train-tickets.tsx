@@ -85,8 +85,20 @@ const SAGANO_SAME_DAY: KlookSameDayCard[] = [
 // Nov-Dec 2026 running days are from the light-up release: lights 24 Oct - 29 Dec
 // except closed 16 Dec; 81/82 on 24 Oct - 13 Dec and 26-27 Dec; 91/92 on 14-30 Nov
 // and 5-6 Dec.
-const CHECKED = checkedLabel("2026-11-16");
-const LAST_CHECKED = "2026-11-16";
+//
+// Read again on 7 December 2026 (C01): the fare page (group ¥800/¥400, student group
+// ¥710/¥360, same-day counters 08:35/08:50/09:10, standing tickets after seats sell out),
+// FAQ 1-10, 1-15 and 5-18 (A/D window, C/D forward to Kameoka, free cancellation and three
+// seat changes to 23:59 the day before, JR PASS and Seishun 18 not valid, PiTaPa not
+// accepted), the 23 Oct 2026 release PDF (¥880/¥440 fare + ¥620/¥310 seat fee, 30-day
+// window, 1 Mar on sale 1 Feb about 10:00, Rankyo ¥9,000, no advance sales at the
+// counters), the 25 Nov 2026 last-run release PDF (news/6056: last service 29 Dec with
+// Sagano No. 15/16, farewell ceremony 15:20 at Torokko Saga) and the 17 Nov 2026 Christmas
+// Romantic Train release PDF (news/6040: 19-20 Dec, Saga-Hozukyo round trip from 17:10,
+// ¥6,700 per four-seat box, web only, on sale to 16 Dec 23:59).
+const CHECKED = checkedLabel("2026-12-07");
+const LAST_CHECKED = "2026-12-07";
+const XMAS_URL = "https://www.sagano-kanko.co.jp/news/6040/";
 // Read 25 Oct 2026: Kameoka City's 保津川下り page, and Kyoto City's 7.3 km line length
 // (the operator rounds it to about 7 km). Neither was read again on 7 Nov, so they keep
 // their own date.
@@ -286,19 +298,19 @@ const directionRows = [
 
 // Table 3: November and December 2026 running days, from the operator's 18 Sep 2026
 // light-up release and 2026 calendar. "On sale" is the one-month rule applied.
+// 7 Dec 2026 (C01): every 2026 date is now on sale (29 Dec opened on 29 Nov), so the past
+// November rows were dropped and the Christmas train added.
 const calendarRows = [
-  { dates: "1 Nov – 29 Dec 2026", runs: "Runs every day except Wednesday 16 December", trains: "Regular trains 09:02 – 16:02 from Torokko Saga", sale: "Rides to 16 Dec are on sale now; 17 – 29 Dec open at 00:00 JST on 17 – 29 Nov" },
-  { dates: "1 – 13 Nov", runs: "Running", trains: "Regular + extra 81/82 (17:10 from Saga)", sale: "On sale" },
-  { dates: "14 – 30 Nov", runs: "Running", trains: "Regular + 81/82 + 91/92 (18:26 from Saga)", sale: "On sale" },
-  { dates: "1 – 4 Dec", runs: "Running", trains: "Regular + 81/82", sale: "On sale" },
-  { dates: "5 – 6 Dec (Sat – Sun)", runs: "Running", trains: "Regular + 81/82 + 91/92", sale: "On sale" },
-  { dates: "7 – 13 Dec", runs: "Running", trains: "Regular + 81/82", sale: "On sale" },
+  { dates: "7 – 29 Dec 2026", runs: "Runs every day except Wednesday 16 December", trains: "Regular trains 09:02 – 16:02 from Torokko Saga", sale: "Every date is on sale now; 29 Dec opened at 00:00 JST on 29 Nov" },
+  { dates: "7 – 13 Dec", runs: "Running", trains: "Regular + extra 81/82 (17:10 from Saga)", sale: "On sale" },
   { dates: "14 – 15 Dec", runs: "Running", trains: "Regular trains only", sale: "On sale" },
   { dates: "16 Dec (Wed)", runs: "Closed", trains: "No trains", sale: "—" },
-  { dates: "17 – 25 Dec", runs: "Running", trains: "Regular trains only", sale: "00:00 JST on 17 – 25 Nov" },
-  { dates: "26 – 27 Dec (Sat – Sun)", runs: "Running", trains: "Regular + 81/82", sale: "00:00 JST on 26 – 27 Nov" },
-  { dates: "28 – 29 Dec", runs: "Running; 29 Dec is the last day of the current cars", trains: "Regular trains only", sale: "00:00 JST on 28 – 29 Nov" },
+  { dates: "17 – 25 Dec", runs: "Running", trains: "Regular trains only", sale: "On sale" },
+  { dates: "19 – 20 Dec (Sat – Sun)", runs: "Running, plus the Christmas Romantic Train", trains: "Regular trains + a Saga–Hozukyo return at 17:10 (¥6,700 per four-seat box, web only)", sale: "Christmas train on sale to 23:59 on 16 Dec" },
+  { dates: "26 – 27 Dec (Sat – Sun)", runs: "Running", trains: "Regular + 81/82", sale: "On sale" },
+  { dates: "28 – 29 Dec", runs: "Running; 29 Dec is the last day of the current cars", trains: "Regular trains only; the last run is Sagano No. 15/16", sale: "On sale" },
   { dates: "30 Dec 2026 – 28 Feb 2027", runs: "Winter closure", trains: "No trains", sale: "—" },
+  { dates: "From 1 Mar 2027", runs: "New train", trains: "From Sagano No. 3 (10:02) on 1 Mar", sale: "30 days ahead; 1 Mar opens 1 Feb 2027, about 10:00" },
 ];
 
 const steps = [
@@ -330,22 +342,24 @@ const steps = [
 
 // The five questions in FAQPage (rule: 3 to 5). The older questions stay on the page
 // as "More questions" below, but are not repeated in the structured data.
+// 7 Dec 2026 (C01): the price question moves into FAQPage first (the query is "sagano
+// romantic train tickets"), the direction question moves down to More Questions.
 const faqItems = [
   {
+    q: "How much are Sagano Romantic Train tickets?",
+    a: `${ADULT} for an adult and ${CHILD} for a child aged 6 to 11, one way on any section of the 7.3 km line, until the current train's last run on 29 December 2026. From 1 March 2027 a ${SEAT_FEE_ADULT} seat fee (child ${SEAT_FEE_CHILD}) is added, so a seat on the new train is ${ADULT_2027} for an adult and ${CHILD_2027} for a child; the covered deck of each car is the fare alone. The line is closed from 30 December 2026 to 28 February 2027. Checked ${CHECKED} on sagano-kanko.co.jp.`,
+  },
+  {
     q: "When should I book the Sagano Romantic Train?",
-    a: `At 00:00 Japan time one month before your ride, on the operator's website — tickets for a date go on sale on the same date the month before, so 29 December 2026 opens at 00:00 on 29 November. Book at that moment for the autumn colour, which the operator puts at mid-November to early December, because every seat is reserved and the operator does not say how fast a date sells. For rides from 1 March 2027 the window becomes 30 days, and 1 March itself goes on sale on 1 February 2027 at about 10:00. Cancellation is free until 23:59 the day before. Checked ${CHECKED}.`,
+    a: `At 00:00 Japan time one month before your ride, on the operator's website — tickets for a date go on sale on the same date the month before, so every date to 29 December 2026 is already on sale. For rides from 1 March 2027 the window becomes 30 days, and 1 March itself goes on sale on 1 February 2027 at about 10:00. The station counters do not sell tickets in advance. Cancellation is free until 23:59 the day before. Checked ${CHECKED}.`,
   },
   {
     q: "Can I buy Sagano Romantic Train tickets on the day?",
     a: `Yes, at the Torokko Saga, Torokko Arashiyama and Torokko Kameoka counters, first come first served, but not at Torokko Hozukyo. The operator gives sales start times of about 08:35, 08:50 and 09:10, with all three opening around 08:35 at busy times, and sells a limited number of standing tickets per car once the reserved seats have gone. When those are gone the train is full. Counters take cash, credit cards and IC cards other than PiTaPa. Checked ${CHECKED}.`,
   },
   {
-    q: "Which direction is better on the Sagano Romantic Train?",
-    a: `Torokko Saga to Torokko Kameoka for most people, because the Hozugawa boat runs the other way, from Kameoka back down to Arashiyama, so the two make one loop. Ride Kameoka to Saga instead if you want to finish at the bamboo grove or catch the light-up, which the operator says can be seen from the 16:30 train out of Kameoka. The fare is the same ${ADULT} either way. The operator's FAQ says seats C and D face forward on trains to Kameoka, and A and B on trains to Saga. Checked ${CHECKED}.`,
-  },
-  {
-    q: "Is the Sagano train running in winter 2026-27?",
-    a: `Only until 29 December 2026. It runs every day from 1 November to 29 December except Wednesday 16 December, then closes from 30 December 2026 to 28 February 2027 and reopens on 1 March 2027 with the new train. The operator's 2026 calendar marks 30 and 31 December as winter closure, and its 2027 schedule starts on 1 March. Checked ${CHECKED}.`,
+    q: "Is the Sagano Romantic Train running in winter 2026-27?",
+    a: `Only until 29 December 2026. It runs every day to 29 December except Wednesday 16 December, then closes from 30 December 2026 to 28 February 2027 and reopens on 1 March 2027 with the new train. The operator's 2026 calendar marks 30 and 31 December as winter closure, its 25 November 2026 release confirms 29 December as the current cars' last service, and its 2027 schedule starts on 1 March. Checked ${CHECKED}.`,
   },
   {
     q: "What changes with the new Sagano train in 2027?",
@@ -355,8 +369,12 @@ const faqItems = [
 
 const moreFaqItems = [
   {
-    q: "How much are Sagano Romantic Train tickets?",
-    a: `Until 29 December 2026, ${ADULT} for an adult and ${CHILD} for a child aged 6 to 11, one way, for the whole 7.3 km line between Torokko Saga and Torokko Kameoka — the fare is flat rather than by distance. Groups of 15 or more pay ¥800 and ¥400, and student groups ¥710 and ¥360, on the operator's own fare table; there is no group discount on same-day tickets. A pet in a carrier is a ¥260 hand-luggage charge. Figures checked ${CHECKED}.`,
+    q: "Which direction is better on the Sagano Romantic Train?",
+    a: `Torokko Saga to Torokko Kameoka for most people, because the Hozugawa boat runs the other way, from Kameoka back down to Arashiyama, so the two make one loop. Ride Kameoka to Saga instead if you want to finish at the bamboo grove or catch the light-up, which the operator says can be seen from the 16:30 train out of Kameoka. The fare is the same ${ADULT} either way. The operator's FAQ says seats C and D face forward on trains to Kameoka, and A and B on trains to Saga. Checked ${CHECKED}.`,
+  },
+  {
+    q: "Are there group fares on the Sagano Romantic Train?",
+    a: `Yes. Groups of 15 or more pay ¥800 adult and ¥400 child, and student groups ¥710 and ¥360, on the operator's own fare table; there is no group discount on same-day tickets. A pet in a carrier is a ¥260 hand-luggage charge. Figures checked ${CHECKED}.`,
   },
   {
     q: "How long is the Sagano Romantic Train ride, and how far does it go?",
@@ -395,9 +413,12 @@ const moreFaqItems = [
 // C01 (30 Nov 2026): the winter closure and the 2027 train lead the title — the top results (Klook,
 // Headout, AAA) are listings that state neither. Re-read the same day: the operator's 25 Nov 2026
 // release (news/6056) — new train debuts 1 Mar 2027, current cars' last service 29 Dec 2026.
-const TITLE = "Sagano Romantic Train 2026: Winter Closure & Tickets";
+// C01 (7 Dec 2026, 2nd round): the query is "sagano romantic train tickets" and the top three
+// (AAA, Booking.com, Klook) are all titled "Sagano Romantic Train Ticket" with no dates, so the
+// title keeps the query verbatim and makes the winter closure its subject. H1 = TITLE.
+const TITLE = "Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28";
 const DESCRIPTION =
-  "Sagano Romantic Train: ¥880 until the last run on 29 Dec 2026, closed 30 Dec–28 Feb, then a new train from 1 Mar 2027 at ¥1,500 with the seat fee.";
+  "Sagano Romantic Train tickets: ¥880 adult to the last run on 29 Dec 2026, closed 30 Dec–28 Feb, then a new train from 1 Mar 2027 at ¥1,500 with a seat.";
 const RELEASE_1125_URL = "https://www.sagano-kanko.co.jp/news/6056/";
 
 export const getStaticProps = () => ({
@@ -491,15 +512,13 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Sagano Romantic Train 2026: <br />Winter Closure, Tickets &amp; the New Train From March 2027
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Kyoto&apos;s torokko train up the Hozugawa gorge. Seats open a month ahead, the current cars
             retire on 29 December, the line closes until March, and a new train starts on 1 March 2027.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official operator fares", "New train from 1 March 2027"].map((t) => (
+            {["Official operator fares", "Last run 29 Dec 2026", "New train from 1 March 2027"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -521,24 +540,51 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
         {/* Answer-first: the first body paragraph, ahead of the Quick Answer box. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>The Sagano Romantic Train runs until 29 December 2026, is closed from 30 December 2026 to 28
-            February 2027, and restarts on 1 March 2027 with a new train</strong>, when a {SEAT_FEE_ADULT} seat fee
-            takes an adult seat from {ADULT} to {ADULT_2027}. The operator&apos;s 25 November 2026 release confirms
-            the current cars&apos; last service on 29 December and the new train&apos;s debut on 1 March (re-read 30
-            November 2026).
+            <strong>Sagano Romantic Train tickets cost {ADULT} for an adult and {CHILD} for a child one way
+            until the current train&apos;s last run on 29 December 2026, and every date to then is already on
+            sale on the operator&apos;s website.</strong> The line is <strong>closed for winter from 30 December
+            2026 to 28 February 2027</strong>. From <strong>1 March 2027</strong> a new train adds a{" "}
+            {SEAT_FEE_ADULT} seat fee, so an adult seat is <strong>{ADULT_2027}</strong>, sold 30 days ahead (1
+            March itself goes on sale on 1 February 2027 at about 10:00).
           </p>
           <p className={styles.bodyText}>
-            <strong>When to book the Sagano Romantic Train:</strong> tickets go on sale on the operator&apos;s
-            website at <strong>00:00 Japan time one month before you ride</strong>, so 29 December 2026, the
-            last day of the current train, opens at 00:00 on 29 November. In the autumn colour, which the
-            operator puts at <strong>mid-November to early December</strong>, book at that midnight: the
-            operator does not publish a sell-out time, and once web seats are gone only same-day seats and a
-            limited number of standing tickets are left at the station counters. The fare is{" "}
-            <strong>{ADULT}</strong> adult and <strong>{CHILD}</strong> child one way, the line is{" "}
-            <strong>closed from 30 December 2026 to 28 February 2027</strong>, and from{" "}
-            <strong>1 March 2027</strong> a new train runs with a {SEAT_FEE_ADULT} seat fee, making a seat{" "}
-            <strong>{ADULT_2027}</strong>, sold <strong>30 days</strong> ahead. Official figures checked{" "}
-            {CHECKED}.
+            Once web seats are gone, the Torokko Saga, Arashiyama and Kameoka counters sell same-day seats from
+            about 08:35, then a limited number of standing tickets. The Japan Rail Pass is not valid on this
+            train. Official figures checked {CHECKED}.
+          </p>
+          {/* 7 Dec 2026 (C01): conclusion-first table straight under the answer. */}
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Sagano Romantic Train tickets", "Until 29 Dec 2026", "From 1 Mar 2027"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { item: "Answer", now: `Ride by 29 Dec: ${ADULT} adult, on sale now`, next: `New train: ${ADULT_2027} adult seat, 30 days ahead` },
+                    { item: "Adult / child (6–11)", now: `${ADULT} / ${CHILD}, seat included`, next: `${ADULT_2027} / ${CHILD_2027} with a seat; deck ${ADULT} / ${CHILD}` },
+                    { item: "Online sales open", now: "00:00 JST one month before the ride", next: "00:00 JST 30 days before; 1 Mar opens 1 Feb, about 10:00" },
+                    { item: "Same day at the station", now: "Saga, Arashiyama and Kameoka counters from about 08:35; standing tickets once seats sell out", next: "Same-day sales continue (not at Hozukyo); no advance sales at counters" },
+                    { item: "Winter closure", now: "Closed 16 Dec, then 30 Dec 2026 – 28 Feb 2027", next: "First train Sagano No. 3, 10:02 from Torokko Saga on 1 Mar" },
+                    { item: "Special trains", now: "Christmas Romantic Train 19–20 Dec: ¥6,700 per four-seat box, web only, on sale to 16 Dec", next: "Premium Cabin Rankyo: ¥9,000 a room (up to 6) plus fares" },
+                  ].map((r, i) => (
+                    <tr key={r.item} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{r.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r.now}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r.next}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-07 · https://www.sagano-kanko.co.jp/ticket/ ·
+            https://www.sagano-kanko.co.jp/news/5535/ · {RELEASE_1125_URL} · {XMAS_URL}
           </p>
         </section>
 
@@ -679,10 +725,11 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
         {/* Table 3: Nov-Dec 2026 running days */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Running days</span>
-          <h2 className={styles.sectionTitle}>Is the Sagano Romantic Train Running in November and December 2026?</h2>
+          <h2 className={styles.sectionTitle}>Is the Sagano Romantic Train Running in December 2026?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes, every day from 1 November to 29 December 2026 except Wednesday 16 December. Evening extra
-            trains run on most autumn dates, and the line closes for winter from 30 December.
+            Yes, every day to 29 December 2026 except Wednesday 16 December, with evening extra trains to 13
+            December and on 26–27 December, and a Christmas Romantic Train on 19–20 December. The line closes
+            for winter from 30 December.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -719,7 +766,12 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
             . Extra trains: 81 leaves Torokko Saga at 17:10 and 82 leaves Torokko Kameoka at 17:43; 91
             leaves Saga at 18:26 and 92 leaves Kameoka at 18:59. The operator says closed dates and extra
             trains can be added or changed, and that if a booked train is cancelled the fare goes back to your
-            card automatically.
+            card automatically — on 27 November 2026, for example, trains from Sagano No. 15 were cancelled
+            for a vehicle inspection. The Christmas Romantic Train (19–20 December) is from the operator&apos;s{" "}
+            <a href={XMAS_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", fontWeight: 600 }}>
+              17 November 2026 release
+            </a>
+            : Torokko Saga 17:10 to Torokko Hozukyo and back, a 30-minute stop at Hozukyo, sold only on the web.
           </p>
         </section>
 
@@ -884,7 +936,7 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
             lists a further release as coming soon, so check its site before you plan around those.
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-30 · {RELEASE_1125_URL} (current cars retire after 29 December 2026; new train
+            Last checked: 2026-12-07 · {RELEASE_1125_URL} (current cars retire after 29 December 2026; new train
             from 1 March 2027) · https://www.sagano-kanko.co.jp/news/5535/
           </p>
         </section>
@@ -1146,7 +1198,7 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
             are gone, and what the cancellation terms are if the Hozugawa boats are suspended for high water.
             The boat fares above are Kameoka City&apos;s published figures (¥6,000 adult, ¥4,500 child aged 4
             to elementary school, about two hours), checked {BOAT_CHECKED}; what they do not tell you is the
-            availability on 18 November.
+            availability on your date.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TOUR_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

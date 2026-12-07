@@ -393,7 +393,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/skyliner-vs-nex",
     badge: "Comparison",
-    title: "Skyliner vs N'EX (NEX) 2026: Which Narita Train for Your Hotel?",
+    title: "Skyliner or N'EX: Which Is Faster and Cheaper? (2026)",
     desc: "Skyliner ¥2,580 and 36 minutes to Nippori, or N'EX ¥3,140 and 53 minutes to Tokyo Station with a ¥5,200 round trip. Pick by the station you need without a change — with a destination table and JR Pass rules.",
     group: "airports",
     city: "tokyo",

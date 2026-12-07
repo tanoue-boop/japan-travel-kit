@@ -693,7 +693,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福冈门票 2026：票价、时间与购票（英文）" },
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票（2026）：票价、时间与预约方式" },
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless（无界美术馆）门票（2026）：票价、时段预约与购票渠道" },
-            { href: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 长居植物园门票 ¥1,800：冬季开放时间" },
+            { href: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 长居植物园门票多少钱？成人 ¥1,800" },
             { href: "/guides/attractions/things-to-do-kyoto", title: "京都必去景点（2026）：哪些要提前预订、哪些到了再去（英文）" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "京都住宿（2026）：按线路和公交车比较住宿区域（英文）" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "京都和服租赁（2026）：价格、店铺与包含项目（英文）" },

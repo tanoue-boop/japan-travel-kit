@@ -226,7 +226,7 @@ const ROUTE = "/guides/attractions/arashiyama-bamboo-forest-tour";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const relatedGuides = [
-  { href: "/guides/attractions/sagano-romantic-train-tickets", title: "Sagano Romantic Train Tickets 2026: When to Book & Seats" },
+  { href: "/guides/attractions/sagano-romantic-train-tickets", title: "Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28" },
   { href: "/guides/attractions/things-to-do-kyoto", title: "Things to Do in Kyoto (2026): Temples, Timing and What to Book" },
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary (2026): Day by Day, and What to Book" },
@@ -539,7 +539,7 @@ export default function ArashiyamaBambooForestTourPage({ updated }: { updated: P
           </p>
           <p className={styles.bodyText}>
             A full day needs the train and the boat. The Hozugawa boat alone is about 2 hours. Our{" "}
-            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train guide</Link> covers
+            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets and winter closure</Link> guide covers
             the seats and the booking window, and this page stays with the grove and the walk. The train is closed
             from 30 December 2026 to 28 February 2027, and from 1 March 2027 a new train adds a seat fee (adult
             ¥1,500 in total). If you want both held in one booking, use the train and boat day below.

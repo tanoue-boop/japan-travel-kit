@@ -77,6 +77,18 @@ const notInTopCards = (item: { url: string }) => !kaiyukanSameDayCards.some((c) 
  */
 const CHECKED_ISO = "2026-11-19";
 const CHECKED = checkedLabel(CHECKED_ISO);
+/**
+ * 7 Dec 2026 (task-jtk-20261207-C01): /info/group/ and /info/ticket/ re-read (bands, booking notes and
+ * "window sells same-day tickets only" unchanged), and the per-date calendars behind /info/hours/ and
+ * /info/ticket/kaiyukan/ read from the operator's own API (api.kaiyukan.com calender/business_hours and
+ * calender/prices, Dec 2026–Feb 2027; March not published yet). Tiers seen: A ¥2,700 / ¥1,400 / ¥700,
+ * B ¥2,800 / ¥1,400 / ¥700, C ¥2,900 / ¥1,500 / ¥700, D ¥3,200 / ¥1,650 / ¥800, E ¥3,500 / ¥1,800 / ¥900
+ * (adult / child / infant). E dates: 29–31 Dec 2026 and 23 Feb 2027 — not bookable, window only.
+ * Opening 8:30–10:30 by date, closing 20:00 (20:30 on 29–31 Dec), last admission an hour before; closed
+ * 13–14 Jan 2027.
+ */
+const RECHECKED_ISO = "2026-12-07";
+const RECHECKED = checkedLabel(RECHECKED_ISO);
 /** The 15-minute entry unit and the 10:00 / 20:00 hours pattern: last read on this date. */
 const SET_CHECKED = checkedLabel("2026-10-22");
 
@@ -84,6 +96,7 @@ const OFFICIAL = {
   bands: "https://www.kaiyukan.com/info/group/",
   ticket: "https://www.kaiyukan.com/info/ticket/",
   calendar: "https://www.kaiyukan.com/info/ticket/kaiyukan/",
+  hours: "https://www.kaiyukan.com/info/hours/",
   night: "https://www.kaiyukan.com/program/night/",
   access: "https://www.kaiyukan.com/info/access/",
   harbor: "https://www.kaiyukan.com/thv/general/",
@@ -95,22 +108,28 @@ const OFFICIAL = {
 /** Ticket type × age × price. Row 1 is the answer most readers need. */
 const priceRows = [
   {
-    ticket: "Best buy: admission e-ticket (date and time)",
-    who: "Adult (大人) — high-school age or 16 and over",
+    ticket: "Answer: admission e-ticket (date and time)",
+    who: "Adult ¥2,700–¥3,200 / child ¥1,400–¥1,650",
     price: "¥2,700 – ¥3,200",
-    what: "Price set per date; e-tickets on sale from about 30 days before. The operator's booking notes: ¥3,200 dates take reservations from 15:00 only, ¥3,500 dates take none",
+    what: "Price set per date; e-tickets on sale from about 30 days before. ¥3,200 dates take reservations from 15:00 only",
+  },
+  {
+    ticket: "Peak dates: window ticket only",
+    who: "Adult / child / infant",
+    price: "¥3,500 / ¥1,800 / ¥900",
+    what: "No reservations on ¥3,500 dates — buy at the window on the day (29–31 Dec 2026 and 23 Feb 2027 on the calendar)",
   },
   {
     ticket: "Admission",
     who: "Child (こども) — elementary and junior-high pupils",
-    price: "¥1,400 – ¥1,650",
-    what: "Roughly half the adult rate across the band",
+    price: "¥1,400 – ¥1,800",
+    what: "¥1,400 on ¥2,700–¥2,800 dates, ¥1,500 on ¥2,900, ¥1,650 on ¥3,200, ¥1,800 on ¥3,500",
   },
   {
     ticket: "Admission",
     who: "Infant (幼児) — 3 and over",
-    price: "¥700 – ¥800",
-    what: "A quarter of the adult rate",
+    price: "¥700 – ¥900",
+    what: "¥700 on most dates, ¥800 on ¥3,200 dates, ¥900 on ¥3,500 dates",
   },
   {
     ticket: "Admission",
@@ -129,6 +148,52 @@ const priceRows = [
     who: "Adult / junior high / elementary",
     price: "From ¥4,200 / ¥2,900 / ¥2,150",
     what: "Against ¥4,700 / ¥3,400 / ¥2,400 bought separately at the lowest admission; the cruise operator notes the set price may change in busy periods",
+  },
+];
+
+/** Dec 2026 – Feb 2027 from the operator's own date calendars, read RECHECKED_ISO. Row 1 is the answer. */
+const winterRows = [
+  {
+    dates: "Cheapest: weekdays 15–18 Dec, 12 Jan and 15–29 Jan (not 13–14)",
+    adult: "¥2,700",
+    child: "¥1,400",
+    hours: "10:00–20:00, last admission 19:00",
+    booking: "E-ticket from about 30 days before, or the window on the day",
+  },
+  {
+    dates: "Most other December, January and February dates",
+    adult: "¥2,800",
+    child: "¥1,400",
+    hours: "Opens 9:30–10:30 by date, closes 20:00",
+    booking: "E-ticket or window",
+  },
+  {
+    dates: "25 Dec, 3 Jan, 9 Jan, 12 Feb, 22 Feb",
+    adult: "¥2,900",
+    child: "¥1,500",
+    hours: "Opens 8:30–9:30, closes 20:00",
+    booking: "E-ticket or window",
+  },
+  {
+    dates: "26–28 Dec, 1–2 Jan, 10–11 Jan, 11 Feb, 13–14 Feb, 20–21 Feb",
+    adult: "¥3,200",
+    child: "¥1,650",
+    hours: "Opens 8:30–9:00, closes 20:00",
+    booking: "E-ticket for entry from 15:00 only; window for earlier",
+  },
+  {
+    dates: "29–31 Dec 2026, 23 Feb 2027",
+    adult: "¥3,500",
+    child: "¥1,800",
+    hours: "29–31 Dec 8:30–20:30 (last 19:30); 23 Feb 9:00–20:00",
+    booking: "No reservations — window ticket on the day only",
+  },
+  {
+    dates: "13–14 Jan 2027",
+    adult: "Closed",
+    child: "Closed",
+    hours: "Closed",
+    booking: "—",
   },
 ];
 
@@ -311,19 +376,19 @@ const steps = [
 const faqItems = [
   {
     q: "How much are Kaiyukan tickets?",
-    a: `Kaiyukan tickets cost ¥2,700–¥3,200 for an adult (high-school age or 16 and over), ¥1,400–¥1,650 for an elementary or junior-high child and ¥700–¥800 for an infant aged 3 and over; anyone 2 or under is free. The aquarium uses dynamic pricing, so the exact figure is set per date on its price calendar and busier dates sit at the top of the band. Disability certificate holders and one carer pay half. The Kaiyukan + Santa Maria cruise set starts at ¥4,200 for an adult. Read off kaiyukan.com and suijo-bus.osaka on ${CHECKED}.`,
+    a: `Kaiyukan tickets cost ¥2,700–¥3,200 for an adult (high-school age or 16 and over) and ¥1,400–¥1,650 for an elementary or junior-high child on bookable dates, and ¥3,500 / ¥1,800 on peak dates sold only at the window (29–31 December 2026 and 23 February 2027 on the current calendar). Infants aged 3 and over pay ¥700–¥900; anyone 2 or under is free. The price is set per date on the aquarium's calendar. Read off kaiyukan.com on ${RECHECKED}.`,
   },
   {
-    q: "Do you need to book Osaka Aquarium tickets in advance?",
-    a: `Not compulsory, but advised. Entry is by date and time; the ticket window sells same-day tickets only and warns that you may not get your preferred time and may have to wait, while the official e-ticket fixes your slot and goes on sale from about 30 days before your visit. On its top-priced dates the operator's booking notes are stricter: ¥3,200 adult dates take reservations from 15:00 only and ¥3,500 dates take none. Read on ${CHECKED}.`,
+    q: "Can you buy Kaiyukan tickets at the gate on the day?",
+    a: `Yes. The ticket window sells same-day tickets only, from opening to last admission, but warns that you may not get your preferred entry time and may have to wait; the official date-and-time e-ticket goes on sale about 30 days before. On ¥3,500 peak dates the window is the only way in, as no reservations are taken, and on ¥3,200 dates e-tickets cover entry from 15:00 only. Read on ${RECHECKED}.`,
   },
   {
     q: "How long do you need at Kaiyukan?",
     a: `The aquarium itself puts one lap of its one-way route at 90–120 minutes. The route takes you to the top floor and spirals down past the tanks, including the Pacific tank with the whale sharks, so you walk it once. Since re-entry ended on 15 June 2026, plan it as one unbroken block and add time for the Santa Maria cruise (about 45 minutes) or the Ferris wheel next door. Read on ${CHECKED}.`,
   },
   {
-    q: "What is the best time to visit Kaiyukan?",
-    a: `A weekday date at the low end of the price calendar, entering from mid-afternoon. The operator does not publish a crowd forecast, but the price is set to match demand, its top-priced (¥3,200) dates take reservations from 15:00 only, and the evening programme runs 17:00–20:00 with last admission at 19:00 (times change by season). Read on ${CHECKED}.`,
+    q: "What are Kaiyukan's opening hours in winter?",
+    a: `From December 2026 to February 2027 Kaiyukan opens between 8:30 and 10:30 depending on the date (earliest on New Year and holiday dates) and closes at 20:00, with last admission at 19:00; on 29–31 December it stays open to 20:30 (last admission 19:30). It is closed on 13–14 January 2027. The cheapest ¥2,700 adult dates are weekdays in mid-December and the second half of January. Read off the kaiyukan.com hours and price calendars on ${RECHECKED}.`,
   },
   {
     q: "Is the Osaka Amazing Pass valid at Kaiyukan?",
@@ -338,8 +403,8 @@ const moreFaqItems = [
     a: `Because the aquarium chose to. Kaiyukan states that it has introduced 価格変動制 — dynamic pricing — in order to set a "fair price" matching demand and so admit more visitors. In practice that means a quiet Tuesday in February and a Golden Week Saturday are different products at different prices, and no fixed figure on any third-party page can be right for both. It also means the price itself is a crowd signal: if your date is at the top of the band, it is going to be busy. The stated reason and the variable-price notice read on ${CHECKED}.`,
   },
   {
-    q: "What are the Osaka Aquarium Kaiyukan opening hours?",
-    a: `They vary by date, and the operator publishes them on a calendar rather than as a fixed schedule — it asks visitors to check their own date, which is the honest instruction to pass on. The pattern to expect is a 10:00 opening and a 20:00 close, with last admission one hour before closing, and closing days are a handful in January and February (read on ${SET_CHECKED}). The evening programme page gives 17:00–20:00 with last admission at 19:00 and notes that times change by season (read on ${CHECKED}). Confirm your date on the calendar before you build a day around it.`,
+    q: "What is the best time to visit Kaiyukan?",
+    a: `A weekday date at the low end of the price calendar, entering from mid-afternoon. The operator does not publish a crowd forecast, but the price is set to match demand, its top-priced (¥3,200) dates take reservations from 15:00 only, and the evening programme runs 17:00–20:00 with last admission at 19:00 (times change by season). Read on ${CHECKED}.`,
   },
   {
     q: "Are there coin lockers at Kaiyukan?",
@@ -347,7 +412,7 @@ const moreFaqItems = [
   },
   {
     q: "Are Kaiyukan tickets more expensive over the New Year holidays?",
-    a: `Check the calendar for your date, because the official pages checked on ${CHECKED} do not print November-to-New-Year prices as text — each date's figure appears only on the price calendar. What the operator does publish is the shape of the top end: adult dates at ¥3,200 accept bookings from 15:00 only, and adult dates at ¥3,500 accept no bookings at all. If your date is in a holiday period, look it up as soon as e-tickets open, about 30 days ahead.`,
+    a: `Yes. On the calendar read on ${RECHECKED}, 26–28 December and 1–2 January are ¥3,200 for an adult (¥1,650 child), bookable online for entry from 15:00 only, and 29–31 December are ¥3,500 (¥1,800 child) with no reservations — window tickets on the day only, with the aquarium open 8:30–20:30. 25 December and 3 January are ¥2,900.`,
   },
   {
     q: "How do you get to Osaka Aquarium Kaiyukan?",
@@ -363,7 +428,7 @@ const moreFaqItems = [
   },
   {
     q: "Is Kaiyukan worth it with small children?",
-    a: `It is one of the easier major attractions in Osaka for a family, with the caveats being practical rather than about enjoyment. Entry is free under 3 and ¥700–800 for a 3-year-old and up, the route is a single one-way walk rather than a maze, and the headline exhibits — the whale sharks in the Pacific tank, the Antarctic penguins — are the ones small children actually want. The building has a baby care room with changing beds and a formula-water dispenser, plus a nursing room. The things to plan around are the end of re-entry, which makes the visit one unbroken block, and the operator's own 90–120 minutes for one lap. The official pages checked do not set out stroller rules, so ask at the entrance if you need to know before you go. Prices and facilities read on ${CHECKED}.`,
+    a: `It is one of the easier major attractions in Osaka for a family, with the caveats being practical rather than about enjoyment. Entry is free under 3 and ¥700–900 for a 3-year-old and up (by date), the route is a single one-way walk rather than a maze, and the headline exhibits — the whale sharks in the Pacific tank, the Antarctic penguins — are the ones small children actually want. The building has a baby care room with changing beds and a formula-water dispenser, plus a nursing room. The things to plan around are the end of re-entry, which makes the visit one unbroken block, and the operator's own 90–120 minutes for one lap. The official pages checked do not set out stroller rules, so ask at the entrance if you need to know before you go. Prices and facilities read on ${CHECKED}.`,
   },
   {
     q: "Is Kaiyukan a good rainy-day option in Osaka?",
@@ -378,9 +443,12 @@ export const getStaticProps = () => ({
 // C01 (30 Nov 2026): the official name and price band lead (Bing 59 impressions at 5.1 with no click; the
 // top results are reseller listings). /info/group/ and /info/ticket/ re-read the same day: bands
 // unchanged, ¥3,200 dates bookable from 15:00 only, ¥3,500 dates not bookable, window same-day only.
-const TITLE = "Osaka Aquarium Kaiyukan 2026: ¥2,700–¥3,200 Tickets, Crowds";
+// C01 (7 Dec 2026): "kaiyukan tickets" + the official adult and child prices lead (Google top 3 for the query
+// are Klook / Rakuten / Headout listings titled "Osaka Aquarium Kaiyukan Ticket"); the ¥3,500 window-only tier and
+// the child range up to ¥1,800 read off the operator's date calendar the same day.
+const TITLE = "Kaiyukan Tickets: Adult ¥2,700–3,500, Child ¥1,400–1,800";
 const DESC =
-  "Osaka Aquarium Kaiyukan tickets: adults ¥2,700–¥3,200 by date (¥3,500 days walk-in only), kids ¥1,400–¥1,650. When it is busy and whether to book ahead.";
+  "Osaka Aquarium Kaiyukan tickets: adult ¥2,700–¥3,200 online, ¥3,500 on peak days (window only); child ¥1,400–¥1,800. Same-day tickets are sold at the gate.";
 
 export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -437,7 +505,7 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Osaka Aquarium Kaiyukan Tickets",
+                  name: "Kaiyukan Tickets",
                   item: "https://www.japan-travel-kit.com/guides/attractions/osaka-aquarium-kaiyukan-tickets",
                 },
               ],
@@ -461,7 +529,7 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Osaka Aquarium Kaiyukan Tickets</span>
+          <span className={styles.breadCurrent}>Kaiyukan Tickets</span>
         </div>
       </div>
 
@@ -470,10 +538,10 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Osaka Aquarium Kaiyukan 2026: <br />¥2,700–¥3,200 Tickets, Crowds &amp; Booking Ahead
+            {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
-            Kaiyukan tickets by age, the official signals on when it is busy, how long one lap takes,
+            Osaka Aquarium Kaiyukan tickets by age and date, the official signals on when it is busy, how long one lap takes,
             and what to pair with it at Tempozan — the Ferris wheel, the Santa Maria cruise and the
             boat to Universal Studios.
           </p>
@@ -500,17 +568,20 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
         {/* Answer-first opening paragraph */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Osaka Aquarium Kaiyukan tickets cost ¥2,700–¥3,200 for an adult, ¥1,400–¥1,650
-            for an elementary or junior-high child and ¥700–¥800 for an infant aged 3 and over, and
-            under-3s go free</strong> — the price is set per date under the aquarium&apos;s dynamic
-            pricing, so busier dates sit at the top of the band (kaiyukan.com, re-read 30 November 2026).
+            <strong>Kaiyukan tickets cost ¥2,700–¥3,200 for an adult and ¥1,400–¥1,650 for an elementary
+            or junior-high child when booked online, and ¥3,500 / ¥1,800 on peak dates such as 29–31
+            December, which are sold only at the window on the day.</strong> Same-day tickets are always
+            on sale at the gate from opening to last admission, but the window may not have your entry
+            time, so the official date-and-time e-ticket, on sale about 30 days ahead, is the safer
+            route. Infants of 3 and over pay ¥700–¥900 and under-3s go free; December–February opening
+            runs from 8:30 to 10:30 depending on the date, with closing at 20:00 (kaiyukan.com price and
+            hours calendars, read {RECHECKED}).
+          </p>
+          <p className={styles.bodyText}>
             Kaiyukan publishes no crowd forecast, but its busiest dates show in the booking rules: on
-            ¥3,200 adult dates online booking opens only from 15:00, and on ¥3,500 dates no booking is
-            taken at all. Entry is by date and time: booking is not compulsory, but the window sells
-            same-day tickets only and may not have your time, so the official e-ticket, on sale from
-            about 30 days before, is the safe route. Kaiyukan is about a 5-minute walk from Exit 1 of Osakako Station
-            on the Osaka Metro Chuo Line, and the aquarium puts one lap of its one-way route at 90–120
-            minutes.
+            ¥3,200 adult dates online booking opens only from 15:00. Kaiyukan is about a 5-minute walk from
+            Exit 1 of Osakako Station on the Osaka Metro Chuo Line, and the aquarium puts one lap of its
+            one-way route at 90–120 minutes.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={osakaAquariumKaiyukanTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -553,7 +624,7 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Adult admission</p>
-                <p className={styles.verdictStatValue}>¥2,700–3,200, by date</p>
+                <p className={styles.verdictStatValue}>¥2,700–3,500, by date</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>How long to allow</p>
@@ -571,9 +642,9 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
             <p className={styles.verdictText}>
               <strong>In short:</strong> Osaka Aquarium Kaiyukan tickets do not have one price. The
               aquarium runs dynamic pricing, so an adult pays somewhere between{" "}
-              <strong>¥2,700 and ¥3,200</strong> depending on the date, a school-age child{" "}
-              <strong>¥1,400–1,650</strong>, an infant of 3 and over <strong>¥700–800</strong>, and
-              under-3s nothing. Buy the official date-and-time e-ticket, which fixes your entry time
+              <strong>¥2,700 and ¥3,200</strong> depending on the date (¥3,500 on window-only peak
+              dates), a school-age child <strong>¥1,400–1,800</strong>, an infant of 3 and over{" "}
+              <strong>¥700–900</strong>, and under-3s nothing. Buy the official date-and-time e-ticket, which fixes your entry time
               and opens about <strong>30 days</strong> before your visit — the ticket window sells
               same-day only, so that is also how you skip the queue.
               Allow <strong>90–120 minutes</strong> (the aquarium&apos;s own figure for one lap) and plan
@@ -619,9 +690,10 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How Much Are Kaiyukan Tickets in 2026?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            An adult Kaiyukan ticket costs ¥2,700 to ¥3,200 and a child&apos;s ¥1,400 to ¥1,650,
-            depending on the date — Kaiyukan states that admission is a variable price (入館料は変動価格),
-            and the figure for your day appears on its price calendar. Ticket type by age:
+            An adult Kaiyukan ticket costs ¥2,700 to ¥3,200 and a child&apos;s ¥1,400 to ¥1,650 on
+            bookable dates, and ¥3,500 / ¥1,800 on the window-only peak dates — Kaiyukan states that
+            admission is a variable price (入館料は変動価格), and the figure for your day appears on its
+            price calendar. Ticket type by age:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -647,16 +719,15 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-30 — <a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>{" "}
-            (price bands and booking notes); {CHECKED_ISO} — <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>{" "}
-            (dynamic pricing, price calendar, disability rule) and{" "}
+            Last checked: {RECHECKED_ISO} — <a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>{" "}
+            (price bands and booking notes) and <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>{" "}
+            (price calendar, including the ¥3,500 tier); {CHECKED_ISO} — disability rule and{" "}
             <a href={OFFICIAL.santaMaria} target="_blank" rel="noopener">suijo-bus.osaka/intro/santamaria/</a> (set ticket).
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            The group-booking page is the one that prints the bands as text, while the main ticket
-            page shows the exact figure only once you pick a date on its calendar. The pages checked
-            do not print November-to-New-Year prices as text, so look up holiday dates on the calendar
-            itself. Subject to change — confirm your own date before you buy. For admissions across
+            The group-booking page prints the ¥2,700–¥3,200 bookable band as text; the price calendar
+            shows each date&apos;s figure, including the ¥3,500 window-only dates. Subject to change —
+            confirm your own date before you buy. For admissions across
             the rest of Japan, each with its own check date, see our{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
               Japan attraction ticket prices table
@@ -671,6 +742,52 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
             Klook&apos;s price also moves by date, so check the listing for your day and its
             cancellation terms before you pay.
           </p>
+        </section>
+
+        {/* C01 (7 Dec 2026): the winter calendar, read off the operator's own date calendars. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Winter dates</span>
+          <h2 className={styles.sectionTitle}>How Much Is Kaiyukan in December, January and February?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Mostly ¥2,800 for an adult and ¥1,400 for a child, ¥2,700 on the quietest weekdays, and
+            ¥3,500 (window only) on 29–31 December 2026 and 23 February 2027. Kaiyukan is closed on 13–14
+            January 2027.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Dates", "Adult", "Child", "Hours", "How to buy"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {winterRows.map((row, i) => (
+                    <tr key={row.dates} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.dates}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
+                      <td style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>{row.child}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.hours}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.booking}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED_ISO} — <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>{" "}
+            (price calendar) and <a href={OFFICIAL.hours} target="_blank" rel="noopener">kaiyukan.com/info/hours/</a>{" "}
+            (hours calendar). March 2027 was not yet published. Infants of 3 and over pay ¥700, rising to ¥800 on ¥3,200
+            dates and ¥900 on ¥3,500 dates.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={osakaAquariumKaiyukanTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Check Kaiyukan tickets for your date on Klook →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Official facts table */}
@@ -779,9 +896,10 @@ export default function OsakaAquariumKaiyukanTicketsPage({ updated }: { updated:
           </p>
           <p className={styles.bodyText}>
             Opening hours sit on the same calendar as the prices, published per date, and the site asks
-            you to check your own day. The shape to expect is a <strong>10:00 opening and a 20:00 close,
-            with last admission an hour before</strong>, and closing days are a small number of dates in
-            January and February (read on {SET_CHECKED}). From 17:00 the lighting and music change for the
+            you to check your own day. From December 2026 to February 2027 the calendar shows an{" "}
+            <strong>opening between 8:30 and 10:30 and a 20:00 close, with last admission an hour
+            before</strong> (20:30 on 29–31 December), and the only closing days are 13–14 January 2027
+            (read on {RECHECKED}). From 17:00 the lighting and music change for the
             evening programme — the same ticket and the same tanks, in the half of the day the price
             calendar steers you towards on its busiest dates.
           </p>

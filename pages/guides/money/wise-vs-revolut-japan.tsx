@@ -315,7 +315,9 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
               Comparing more than these two? See our{" "}
               <Link href="/guides/money/best-travel-card-japan" style={{ fontWeight: 600 }}>best travel card for Japan</Link>{" "}
-              roundup, which also covers Charles Schwab, Starling, and Monzo.
+              roundup, which also covers Charles Schwab, Starling, and Monzo. Only need the Revolut answer?{" "}
+              <Link href="/guides/money/revolut-card-japan" style={{ fontWeight: 600 }}>Can I use Revolut in Japan</Link>{" "}
+              sets out its free ATM cash by plan and the weekend fee.
             </p>
           </div>
         </div>
@@ -632,7 +634,7 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Revolut in Japan (2026): Fees, ATMs &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>Can I Use Revolut in Japan? Yes — Fees &amp; ATMs 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -645,7 +647,7 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Card for Japan (2026): Fees and ATM Limits Compared</p>
+                <p className={styles.relatedTitle}>What Is the Best Travel Card for Japan in 2026? AU, UK, US</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -672,7 +674,7 @@ export default function WiseVsRevolutJapanPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan 2026: Cash per Day</p>
+                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

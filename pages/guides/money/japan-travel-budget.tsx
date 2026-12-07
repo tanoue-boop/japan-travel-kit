@@ -782,7 +782,11 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
               how much yen to bring to Japan
             </Link>
-            .
+            ; for the card side, see{" "}
+            <Link href="/guides/money/best-travel-card-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              what is the best travel card for Japan
+            </Link>{" "}
+            by the country your account is in.
           </p>
         </section>
 
@@ -1672,7 +1676,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan 2026: Cash per Day</p>
+                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -1789,7 +1793,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Card for Japan (2026): Fees and ATM Limits Compared</p>
+                <p className={styles.relatedTitle}>What Is the Best Travel Card for Japan in 2026? AU, UK, US</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

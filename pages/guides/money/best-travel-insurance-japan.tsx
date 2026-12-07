@@ -1019,7 +1019,7 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
             {[
               { href: "/guides/money/japan-ski-travel-insurance", title: "Best Travel Insurance for Skiing in Japan (2026)" },
               { href: "/guides/money/safetywing-vs-heymondo-japan", title: "SafetyWing vs Heymondo for Japan (2026): Which to Pick" },
-              { href: "/guides/money/best-travel-card-japan", title: "Best Travel Card for Japan (2026): Fees and ATM Limits" },
+              { href: "/guides/money/best-travel-card-japan", title: "What Is the Best Travel Card for Japan in 2026? AU, UK, US" },
               { href: "/guides/money/japan-travel-budget", title: "Japan Travel Budget 2026: Trip to Tokyo Cost, Day by Day" },
               { href: "/guides/money", title: "All Japan Money & Payment Guides →" },
             ].map((item) => (

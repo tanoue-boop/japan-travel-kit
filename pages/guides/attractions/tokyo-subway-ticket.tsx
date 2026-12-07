@@ -644,7 +644,13 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
           </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             These are Tokyo Metro&apos;s published single fares by distance band. The IC-card column is what a
-            Suica or Pasmo charges, marginally less than a paper ticket at every band.
+            Suica or Pasmo charges, marginally less than a paper ticket at every band. A contactless credit
+            card tapped at the gate (Tokyo Metro&apos;s Tap to Ride) is charged the paper-ticket fare — the
+            answer to{" "}
+            <Link href="/guides/money/contactless-payment-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              can I purchase a subway ticket with a credit card in Japan
+            </Link>
+            .
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -693,7 +693,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "팀랩 후쿠오카 입장권 2026: 요금, 운영 시간, 예매(영어)" },
             { href: "/ko/guides/attractions/teamlab-planets-tickets", title: "팀랩 플래닛 예약 2026: 티켓 가격, 운영 시간, 가는 법" },
             { href: "/ko/guides/attractions/teamlab-borderless-tickets", title: "팀랩 보더리스 티켓(2026): 가격, 지정 시간 입장, 구매 경로" },
-            { href: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "팀랩 보태니컬 가든 오사카 입장료 ¥1,800, 시간" },
+            { href: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "팀랩 보태니컬 가든 오사카 입장료 얼마? 성인 ¥1,800" },
             { href: "/guides/attractions/things-to-do-kyoto", title: "교토에서 즐길 거리(2026): 미리 예약할 곳과 바로 가도 되는 곳(영어)" },
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "교토 숙소(2026): 노선과 버스로 비교한 숙박 지역(영어)" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "교토 기모노 렌털(2026): 요금, 매장, 포함 사항(영어)" },

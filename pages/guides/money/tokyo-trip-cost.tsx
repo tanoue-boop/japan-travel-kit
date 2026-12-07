@@ -829,7 +829,7 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/money/japan-travel-budget", title: "Japan Travel Budget per Day 2026: Costs & Train Fares" },
-              { href: "/guides/money/how-much-yen-to-bring-japan", title: "How Much Yen to Bring to Japan 2026: Cash per Day" },
+              { href: "/guides/money/how-much-yen-to-bring-japan", title: "How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day" },
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },
               { href: "/guides/attractions/tokyo-5-day-itinerary", title: "Tokyo 5-Day Itinerary (2026): 5 Days in Tokyo, Day by Day" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },

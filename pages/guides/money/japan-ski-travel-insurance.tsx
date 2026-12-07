@@ -1533,7 +1533,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Card for Japan (2026): Fees and ATM Limits Compared</p>
+                <p className={styles.relatedTitle}>What Is the Best Travel Card for Japan in 2026? AU, UK, US</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

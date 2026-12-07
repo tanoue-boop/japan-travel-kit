@@ -1153,7 +1153,7 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Skyliner vs N&apos;EX (2026): Which Narita Train Is Better?</p>
+                <p className={styles.relatedTitle}>Skyliner or N&apos;EX: Which Is Faster and Cheaper? (2026)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

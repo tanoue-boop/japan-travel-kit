@@ -450,7 +450,7 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             Last checked: 2026-11-28 — Tenryu-ji on {ext(TENRYUJI_URL, "tenryuji.com")} (garden 8:30–17:00, last entry
             16:50, ¥500 adult and ¥300 child, buildings ¥300 extra; early opening at 7:30 from 14 to 30 November 2026);
             Hozugawa boat {TODAY}. Sagano fare and closure {SAGANO}, as in our{" "}
-            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train guide</Link>.
+            <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets guide</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={saganoHozugawaGuaranteedTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

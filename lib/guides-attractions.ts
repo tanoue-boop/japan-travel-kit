@@ -47,7 +47,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/teamlab-botanical-garden-osaka-tickets",
     badge: "Tickets",
-    title: "teamLab Botanical Garden Osaka Tickets: Prices & Hours",
+    title: "How Much Is teamLab Botanical Garden Osaka? ¥1,800 Tickets",
     desc: "¥1,800 for an adult and ¥500 for ages 6–15, ¥200 more at the gate — the cheapest teamLab in Japan, and the only one that is outdoors and opens only after dark. Dated hours, the rain rule and the walk from Nagai.",
     group: "tickets",
     city: "osaka",
@@ -120,8 +120,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets",
     badge: "Tickets",
-    title: "Osaka Aquarium Kaiyukan Tickets 2026: Price, Best Time to Go",
-    desc: "The admission moves by date — ¥2,700 to ¥3,200 for an adult — and the e-ticket books a 15-minute entry slot from 30 days out. Plus the hours, the walk from Osakako, and the re-entry rule that ended in June 2026.",
+    title: "Kaiyukan Tickets: Adult ¥2,700–3,500, Child ¥1,400–1,800",
+    desc: "The admission moves by date — ¥2,700 to ¥3,200 for an adult online, ¥3,500 on window-only peak dates — and same-day tickets are sold at the gate. Plus the winter hours, the walk from Osakako, and the re-entry rule that ended in June 2026.",
     group: "tickets",
     city: "osaka",
   },
@@ -1195,7 +1195,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sagano-romantic-train-tickets",
     badge: "Ticket",
-    title: "Sagano Romantic Train Tickets 2026: When to Book & Seats",
+    title: "Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28",
     desc: "Seats go on sale at midnight Japan time one month ahead. ¥880 one way to 29 December 2026, closed to 28 February, then a new train from 1 March 2027 at ¥1,500 with a seat. Running days and which direction to ride.",
     group: "tickets",
     city: "kyoto",
@@ -1634,8 +1634,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/spa-world-osaka-tickets",
     badge: "Tickets",
-    title: "Spa World Osaka 2026: Prices, Hours & Tattoo Rules",
-    desc: "Shinsekai: onsen ¥1,500, with pool ¥2,000 weekdays / ¥2,700 weekends; baths 10:00 to 8:45 next morning; no tattoos.",
+    title: "Spa World Osaka Tickets: ¥1,500 Onsen, Hours 10:00–8:45",
+    desc: "Shinsekai: onsen ¥1,500, with pool ¥2,000 weekdays / ¥2,700 weekends (¥2,700 every day 25 Dec–3 Jan); baths 10:00 to 8:45 next morning; no tattoos.",
     group: "tickets",
     city: "osaka",
   },
@@ -1763,8 +1763,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-dome-city-attractions-tickets",
     badge: "Tickets",
-    title: "Tokyo Dome City Attractions 2026: Passport Price & Hours",
-    desc: "Free entry beside Tokyo Dome; one-day passport ¥4,900–5,800 for adults by date; Thunder Dolphin ¥1,800; 10:00–20:00.",
+    title: "¥4,900–5,800 Passport: Tokyo Dome City Attractions Tickets",
+    desc: "Free entry beside Tokyo Dome; one-day passport ¥4,900–5,800 for adults by date; Thunder Dolphin ¥1,800; December weekdays 11:00–19:00.",
     group: "parks",
     city: "tokyo",
   },

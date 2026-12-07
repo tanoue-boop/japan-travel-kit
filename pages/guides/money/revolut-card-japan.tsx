@@ -42,12 +42,21 @@ const REVOLUT_CONVERTER_URL = "https://www.revolut.com/currency-converter/";
  * figures as atms-in-japan (Seven Bank no amount, Japan Post ¥220 "may apply", AEON ¥880 on
  * Visa/Mastercard/UnionPay from 16 Dec 2026, UnionPay ¥75 until then). E-net keeps 4 Nov.
  */
-const CHECKED = "22 November 2026";
-const LAST_CHECKED_ISO = "2026-11-22";
+/**
+ * 7 Dec 2026 (task jtk-20261207-C01): re-checked in the search index of revolut.com /
+ * help.revolut.com — UK Standard £200 or 5 withdrawals a rolling month then 2% (£1 minimum),
+ * weekend exchange 1% on Standard, £1,000 weekday exchange on Standard; Japan account
+ * Standard ¥25,000 (en-JP/legal/standard-fees), Premium ¥50,000 (en-JP/revolut-premium),
+ * Metal ¥100,000 (en-JP/metal), then 2%. Japan Post Bank ¥50,000 per withdrawal and AEON Bank
+ * ¥50,000 per withdrawal re-read directly the same day.
+ */
+const CHECKED = "7 December 2026";
+const LAST_CHECKED_ISO = "2026-12-07";
 
-const TITLE = "Can I Use Revolut in Japan? Yes — Fees, ATMs & Limits (2026)";
+// 7 Dec 2026 (C01): "can i use revolut in japan" verbatim at the front (Bing 4.0), shortened to 50 chars.
+const TITLE = "Can I Use Revolut in Japan? Yes — Fees & ATMs 2026";
 const DESCRIPTION =
-  "Revolut Japan: yes, on Visa/Mastercard and tap-to-pay. Revolut ATM Japan: free to £200 (UK Standard) or ¥25,000, then 2%; weekend FX +1%. Prepay on Klook.";
+  "Can I use Revolut in Japan? Yes, on Visa/Mastercard and Apple Pay. ATM cash is free to £200 (UK Standard) or ¥25,000, then 2%; weekend FX +1%.";
 
 const planRows = [
   {
@@ -185,8 +194,8 @@ const faqItems = [
     a: "Weigh the monthly fee against how much you expect to withdraw and exchange. Both remove the weekend fee and double or quadruple Standard's free ATM allowance in the same currency schedule, but a Standard user who exchanges on weekdays and withdraws within the allowance pays Revolut nothing on those transactions. Confirm the current plan price in your app.",
   },
   {
-    q: "Wise or Revolut for Japan?",
-    a: "Wise has no weekend markup, which makes it the simpler choice if you do not want to think about the calendar. Revolut suits travellers who can exchange on weekdays, or who already pay for a plan with no weekend fee: Premium and Metal add nothing at the weekend and give £400 and £800 of free ATM cash a month on a UK account. See our Wise vs Revolut for Japan comparison for the full breakdown.",
+    q: "Revolut vs Wise in Japan: which is cheaper?",
+    a: `On a UK account, Wise gives 250 GBP of free ATM cash a month (then 2.69%) with no weekend markup; Revolut Standard gives £200 or 5 withdrawals (then 2%, £1 minimum) and adds 1% to weekend exchanges. Wise is the simpler choice if you do not want to think about the calendar; Revolut suits travellers who exchange on weekdays, or who already pay for Premium or Metal, which add nothing at the weekend and give £400 and £800 of free ATM cash a month. Checked ${CHECKED}.`,
   },
   {
     q: "Can I use Revolut for Suica or train tickets?",
@@ -200,7 +209,8 @@ const FAQ_SCHEMA_QUESTIONS = [
   "Does Revolut work at 7-Eleven ATMs in Japan?",
   "Does Revolut charge ATM fees in Japan?",
   "Can I use Revolut for Suica or train tickets?",
-  "Wise or Revolut for Japan?",
+  // 7 Dec 2026 (C01): the "revolut vs wise japan" wording.
+  "Revolut vs Wise in Japan: which is cheaper?",
 ];
 const faqSchemaItems = FAQ_SCHEMA_QUESTIONS.map((q) => {
   const item = faqItems.find((f) => f.q === q);
@@ -293,9 +303,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
           <p className={styles.eyebrow}>
             Updated {updated.label}
           </p>
-          <h1 className={styles.heroTitle}>
-            Can I Use Revolut in Japan? <br />Yes — Fees, ATMs &amp; Limits (2026)
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Free ATM allowance by plan, what 7-Eleven, Japan Post and AEON ATMs add, and the weekend exchange fee.
           </p>
@@ -312,13 +320,14 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
       <div className={styles.content}>
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
-          <strong>Yes — Revolut works in Japan</strong> wherever Visa or Mastercard is accepted, including tap-to-pay
-          through Apple Pay or Google Pay, and at Seven Bank (7-Eleven), Japan Post Bank and AEON Bank ATMs. Revolut&apos;s
-          free ATM allowance is <strong>£200 or 5 withdrawals a month on UK Standard, £400 on Premium and £800 on
-          Metal</strong> (¥25,000, ¥50,000 and ¥100,000 on a Japan-registered account), then <strong>2%</strong>, and the
-          ATM may add its own fee: ¥220 at Japan Post Bank, ¥880 at AEON Bank from 16 December 2026. Exchanges between
-          5pm Friday and 6pm Sunday US Eastern Time cost <strong>1% extra on Standard</strong> and 0.5% on Plus, with
-          nothing added on Premium or Metal. Figures checked {CHECKED}.
+          <strong>Yes — you can use Revolut in Japan</strong> wherever Visa or Mastercard is accepted, including
+          tap-to-pay through Apple Pay or Google Pay, and at Seven Bank (7-Eleven), Japan Post Bank and AEON Bank ATMs.
+          Revolut&apos;s ATM cash is free to <strong>£200 or 5 withdrawals a month on UK Standard</strong> (£400 on
+          Premium, £800 on Metal; ¥25,000, ¥50,000 and ¥100,000 on a Japan-registered account), then{" "}
+          <strong>2%</strong>, and the ATM may add its own fee: ¥220 at Japan Post Bank, ¥880 at AEON Bank from 16
+          December 2026. On Standard, exchanges between 5pm Friday and 6pm Sunday US Eastern Time cost{" "}
+          <strong>1% extra</strong> (0.5% on Plus, nothing on Premium or Metal), so move money into yen on a weekday.
+          Figures checked {CHECKED}.
         </p>
 
         {/* Pay before you land (task jtk-20261122-03): directly under the answer. */}
@@ -517,10 +526,47 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
         {/* Wise */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Compared</span>
-          <h2 className={styles.sectionTitle}>Wise or Revolut for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Revolut vs Wise in Japan: which is cheaper?</h2>
           <p className={styles.bodyText}>
-            Wise is the simpler choice because it has no weekend markup; Revolut suits you if you can exchange on weekdays
-            or already pay for a plan without the weekend fee. Our{" "}
+            On a UK account, Wise gives more free ATM cash — 250 GBP a month against Revolut Standard&apos;s £200 or 5
+            withdrawals — and has no weekend markup, while Revolut Standard adds 1% to weekend exchanges. Above the
+            free amount Revolut&apos;s 2% is lower than Wise&apos;s 2.69%, so Revolut suits you if you exchange on
+            weekdays and take out more cash, or already pay for Premium (£400 free) or Metal (£800).
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["UK account", "Wise", "Revolut Standard"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { item: "Answer: simpler for Japan", wise: "Wise, if you do not want to watch the calendar", revolut: "Revolut, if you exchange Mon–Fri" },
+                    { item: "Free ATM cash a month", wise: "250 GBP", revolut: "£200 or 5 withdrawals" },
+                    { item: "Above the free amount", wise: "2.69% of the excess", revolut: "2% (£1 minimum)" },
+                    { item: "Weekend exchange", wise: "No markup", revolut: "+1%" },
+                    { item: "Card cost", wise: "7 GBP one-off", revolut: "Free plan" },
+                  ].map((r, i) => (
+                    <tr key={r.item} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{r.item}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{r.wise}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{r.revolut}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED_ISO} · https://wise.com/gb/pricing/card-fees · {REVOLUT_ATM_LOCATOR_URL}. The
+            Japanese ATM&apos;s own fee is extra on both.
+          </p>
+          <p className={styles.bodyText}>
+            Our{" "}
             <Link href="/guides/money/wise-vs-revolut-japan" style={{ fontWeight: 600 }}>Wise vs Revolut comparison</Link>{" "}
             has the full breakdown, and the{" "}
             <Link href="/guides/money/wise-card-japan" style={{ fontWeight: 600 }}>Wise card in Japan guide</Link>{" "}
@@ -673,7 +719,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Card for Japan (2026): Fees and ATM Limits Compared</p>
+                <p className={styles.relatedTitle}>What Is the Best Travel Card for Japan in 2026? AU, UK, US</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
@@ -700,7 +746,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan 2026: Cash per Day</p>
+                <p className={styles.relatedTitle}>How Much Yen to Bring to Japan: ¥3,000–¥5,000 per Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

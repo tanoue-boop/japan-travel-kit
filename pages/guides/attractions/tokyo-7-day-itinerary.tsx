@@ -737,7 +737,9 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             {ROMANCECAR_SURCHARGE} each way), the NIKKO PASS ({NIKKO_PASS_WHA}) and Toshogu (
             {TOSHOGU_ADULT}), and either the Kamakura temples ({PRICES.kotokuin.adult} and{" "}
             {PRICES.hasedera.adult}) or the Kawaguchiko bus ({KAWAGUCHIKO_BUS} each way). Tour prices change by
-            date on Klook and are not listed here.
+            date on Klook and are not listed here. For the cash part of that week — temple gates, lockers,
+            buses and small restaurants — see{" "}
+            <Link href="/guides/money/how-much-yen-to-bring-japan">how much yen to bring to Japan for 7 days</Link>.
           </p>
         </section>
 

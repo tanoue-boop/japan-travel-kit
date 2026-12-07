@@ -324,6 +324,18 @@ const howToUseSteps = [
 
 const faqItems = [
   {
+    q: "What is the best travel card for Japan in 2026?",
+    a: "Wise, for most visitors: it converts at the mid-market rate and its ATM cash is free up to 400 AUD a month on an Australian account, 250 GBP in the UK and 250 USD in the US. From the UK, Starling charges no fee of its own on spending or withdrawing abroad (cash up to £300 a day); from the US, add a no-foreign-transaction-fee credit card for hotels and rail passes. Pay in yen at every terminal; the Japanese ATM's own fee (¥220 per use at Japan Post Bank for certain overseas cards) is separate. Re-read on wise.com, starlingbank.com and jp-bank.japanpost.jp, 7 December 2026.",
+  },
+  {
+    q: "What is the best travel card for Japan from Australia?",
+    a: "Wise: an Australian account gets 400 AUD of free ATM cash a month, the largest allowance Wise publishes, then 2.69% of the excess, and the card costs 10 AUD one-off. Carry an Australian card with no international transaction fee on the other network as a backup, and pay in yen rather than AUD at every terminal. Read on wise.com/au/pricing/card-fees, 7 December 2026.",
+  },
+  {
+    q: "What are the top-rated multi-currency cards for expats in Japan?",
+    a: "For someone with a Japanese address, Wise and Revolut both publish Japan-resident fees and both give 25,000 JPY of free ATM cash a month. Wise's Japanese card costs 1,200 JPY with no overseas transaction fee and charges 100 JPY + 1.75% above the allowance; Revolut's free Standard plan charges 2% above it and 0.5% on exchanges over 300,000 JPY a month (1% at weekends). Read on wise.com/jp and revolut.com/en-JP, 30 November 2026; Revolut's ¥25,000 and 2% re-checked 7 December 2026.",
+  },
+  {
     q: "What are the top-rated multi-currency cards for expats and students in Japan?",
     a: "For someone with a Japanese address, Wise and Revolut both publish Japan-resident fees and both give 25,000 JPY of free ATM cash a month. Wise's Japanese card costs 1,200 JPY with no overseas transaction fee and charges 100 JPY + 1.75% above the allowance; Revolut's free Standard plan charges 2% above it and 0.5% on exchanges over 300,000 JPY a month (1% at weekends). Read on wise.com/jp and revolut.com/en-JP, 30 November 2026.",
   },
@@ -378,13 +390,14 @@ const faqItems = [
  * Monzo, US credit card, forex card, ATM-amount, notify-bank and contactless answers live in
  * the sections above; the five kept are the ones the search terms ask.
  */
+// 7 Dec 2026 (C01): re-cut to the search terms — "best travel card for japan", "... from australia",
+// "top-rated multi-currency cards for expats in japan?" — plus Starling and the Japanese ATM fee.
 const FAQ_KEEP = [
-  "Which is better for Japan — Wise or Revolut?",
+  "What is the best travel card for Japan in 2026?",
+  "What is the best travel card for Japan from Australia?",
+  "What are the top-rated multi-currency cards for expats in Japan?",
   "Does Starling work in Japan?",
-  "Does Wise charge for ATM withdrawals in Japan?",
   "How much does a Japanese ATM charge a foreign card?",
-  // 30 Nov 2026 (C01): the expat/student AI-mode question replaces the generic credit-card one.
-  "What are the top-rated multi-currency cards for expats and students in Japan?",
 ];
 const faqShown = FAQ_KEEP.map((q) => {
   const item = faqItems.find((f) => f.q === q);
@@ -396,9 +409,13 @@ const faqShown = FAQ_KEEP.map((q) => {
 // queries carry (best travel card for japan / starling bank in japan) — lead after the year.
 // 30 Nov 2026 (C01): "0% FX Cards Compared" leads — the top results are credit-card roundups
 // (FinanceBuzz, WalletHub, ShopBack); this page's angle is the fee-free debit cards by country.
-const TITLE = "Best Travel Card for Japan 2026: 0% FX Cards Compared";
+// 7 Dec 2026 (C01, 3rd CTR pass, 1,826 impressions at 7.3, CTR 0.9%): the question form of the
+// main query as title = H1 = og:title = headline, with the three countries the queries name
+// ("best travel card for japan from australia") in the title. The top 3 (FinanceBuzz, ShopBack,
+// WalletHub) are all US credit-card roundups; the country answer is what this page has that they lack.
+const TITLE = "What Is the Best Travel Card for Japan in 2026? AU, UK, US";
 const META =
-  "Best travel card for Japan 2026: Starling and Monzo add no FX fee, Wise from 0.24%. Free ATM cash by country (400 AUD, 250 USD) and Revolut for expats.";
+  "Best travel card for Japan 2026: Wise for most (free ATM cash 400 AUD, 250 GBP or 250 USD a month), Starling from the UK, a no-FX credit card from the US.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/money/best-travel-card-japan") } });
 
@@ -485,16 +502,14 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
           <p className={styles.eyebrow}>
             Updated <time dateTime={updated.iso}>{fullDate(updated.iso)}</time>
           </p>
-          <h1 className={styles.heroTitle}>
-            Best Travel Card for Japan 2026: <br />0% FX Cards Compared — Wise, Revolut, Starling and Monzo
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Japan still runs partly on cash — so the card that suits a trip here is the one with the
             real exchange rate and a free ATM allowance that fits. Every fee below is from
             the issuer&apos;s or the bank&apos;s own page, checked {CHECKED}.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${fullDate(updated.iso)}`, "US · UK · AU · CA · SG · MY", `Figures checked ${CHECKED}`].map((t) => (
+            {[`Updated ${fullDate(updated.iso)}`, "US · UK · AU · CA · SG · MY", "AU · UK · US answer checked 7 December 2026"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -520,17 +535,15 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              The best travel card for Japan, for most visitors, is Wise: it converts at the mid-market rate
-              with a conversion fee from 0.24%, and Seven Bank and Japan Post Bank ATMs take it free up to 250
-              USD, 250 GBP or 250 EUR a month (400 AUD on an Australian account). From the UK, Starling states
-              no fees of its own on spending or withdrawing abroad, with cash capped at £300 a day, and Monzo
-              makes card payments abroad fee-free; Revolut&apos;s allowance depends on the plan you pay for. At
-              every terminal and ATM, choose to pay in yen (JPY).
+              The best travel card for Japan in 2026 is Wise for most visitors: it converts at the mid-market
+              rate, and its ATM cash is free up to 400 AUD a month on an Australian account, 250 GBP in the UK
+              and 250 USD in the US. From the UK, Starling charges no fee of its own on spending or withdrawing
+              abroad (cash up to £300 a day); from the US, carry Wise plus a no-foreign-transaction-fee credit
+              card such as Chase Sapphire Preferred ($95 a year) for hotels and rail passes.
             </strong>{" "}
-            The Japanese machine can add a fee of its own — Japan Post Bank publishes ¥220 including tax per
-            use for certain overseas cards — so take cash out in larger amounts and less often. Which card
-            suits you depends on where your account is and how much cash you will use; the tables below set
-            out each condition. All figures checked {CHECKED}. For the detail on one card, see the{" "}
+            At every terminal and ATM, pay in yen (JPY): the Japanese machine&apos;s own fee — ¥220 per use at
+            Japan Post Bank for certain overseas cards — is separate from your card&apos;s. Wise, Starling and
+            Japan Post Bank figures re-read 7 December 2026. For the detail on one card, see the{" "}
             <Link href="/guides/money/wise-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise card in Japan</Link>{" "}
             and{" "}
             <Link href="/guides/money/revolut-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Revolut in Japan</Link>{" "}
@@ -554,8 +567,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
                 </thead>
                 <tbody>
                   {[
+                    { from: "Answer: anywhere", card: "Wise first, a second card on the other network (Visa + Mastercard)", atm: "Free to your account country's allowance; the Japanese ATM's own fee is extra", cost: "Pay in yen (JPY) at every terminal" },
                     { from: "Australia", card: "Wise", atm: "400 AUD a month, then 2.69% of the excess", cost: "10 AUD one-off" },
-                    { from: "United Kingdom", card: "Starling (or Wise as a second card)", atm: "Starling: no Starling fee, up to £300 a day; Wise: 250 GBP a month", cost: "Starling: free · Wise: 7 GBP" },
+                    { from: "United Kingdom", card: "Starling or Monzo (Wise as a second card)", atm: "Starling: no Starling fee, up to £300 a day; Wise: 250 GBP a month, then 2.69%", cost: "Starling: free · Wise: 7 GBP" },
                     { from: "United States", card: "Wise + a no-foreign-transaction-fee credit card", atm: "Wise: 250 USD a month, then 1.95 USD + 1.95% per withdrawal", cost: "Wise: 9 USD one-off" },
                   ].map((r, i) => (
                     <tr key={r.from} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
@@ -570,9 +584,10 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-30 · https://wise.com/au/pricing/card-fees · https://wise.com/gb/pricing/card-fees ·
-            https://wise.com/us/pricing/card-fees · https://www.starlingbank.com/travel/. The Japanese ATM
-            operator&apos;s own fee is separate in every row.
+            Last checked: 2026-12-07 · https://wise.com/au/pricing/card-fees · https://wise.com/gb/pricing/card-fees ·
+            https://wise.com/us/pricing/card-fees · https://www.starlingbank.com/travel/ ·
+            https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.html. The Japanese ATM operator&apos;s own fee is
+            separate in every row.
           </p>
           <a href={WISE_CARD_CTA} className={styles.verdictBtn} target="_blank" rel={WISE_REL}>
             Get a Wise card before you fly →
@@ -614,7 +629,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
         {/* Q1 — the comparison table the pages ranking above this one lead with. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Types compared</span>
-          <h2 className={styles.sectionTitle}>What is the best travel card for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Debit, prepaid or credit: which type of travel card is best for Japan?</h2>
           <p className={styles.bodyText}>
             A multi-currency debit card — Wise for most people, Monzo or Starling if you bank in the UK —
             because those are the cards that combine the mid-market rate with a free ATM allowance, and Japan
@@ -797,9 +812,9 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
         {/* Q2 — country picks, the question asked as "best travel card for Japan from the US / UK". */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>By country</span>
-          <h2 className={styles.sectionTitle}>Which travel card is best for Japan from the US, UK, Australia, Canada, Singapore or Malaysia?</h2>
+          <h2 className={styles.sectionTitle}>What is the best travel card for Japan from Australia, the UK or the US?</h2>
           <p className={styles.bodyText}>
-            From the US and Australia, Wise — the allowance is 250 USD and 400 AUD a month respectively, and
+            From Australia and the US, Wise — its free ATM cash is 400 AUD and 250 USD a month respectively, and
             the Australian one is the largest Wise publishes. From the UK the answer is a UK app bank first,
             Monzo or Starling, with Wise as a second card, because Monzo states card payments abroad are
             fee-free and Starling states no fees of its own on spending or withdrawing abroad.
@@ -1272,7 +1287,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Contactless Payment in Japan (2026): What Actually Works</p>
+                <p className={styles.relatedTitle}>Can You Use Contactless Cards in Japan? Subway, JR &amp; Shops</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

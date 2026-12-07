@@ -1363,6 +1363,9 @@ export default function TokyoKyotoOsaka7DayItineraryPage({ updated }: { updated:
             </Link>. For what a trip costs beyond tickets, see our{" "}
             <Link href="/guides/money/japan-travel-budget" style={{ color: "var(--text)", fontWeight: 600 }}>
               Japan travel budget guide
+            </Link>, and for the yen in your pocket,{" "}
+            <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
+              how much yen to bring to Japan for 7 days
             </Link>.
           </p>
         </section>
@@ -1723,7 +1726,7 @@ export default function TokyoKyotoOsaka7DayItineraryPage({ updated }: { updated:
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sagano Romantic Train Tickets 2026: When to Book &amp; Seats</p>
+                <p className={styles.relatedTitle}>Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

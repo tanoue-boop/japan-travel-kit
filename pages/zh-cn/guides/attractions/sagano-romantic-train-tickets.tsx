@@ -48,12 +48,16 @@ const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/sagano-romantic-train-tickets";
 const SLUG = "sagano-romantic-train-tickets";
 // C01 (30 Nov 2026): winter closure and the 2027 train lead, as on the English page.
-const TITLE = "嵯峨野小火车 2026：冬季停运与车票";
-const H1 = "嵯峨野小火车（岚山小火车）2026：冬季停运、车票与 2027 年 3 月新列车";
+// C01 (7 Dec 2026, 2nd round): same direction as the English title — the ticket query, with the
+// winter closure dates as the subject. H1 = TITLE. Figures re-read 7 Dec on sagano-kanko.co.jp.
+const TITLE = "嵯峨野小火车车票：12/30～2/28 冬季停运";
+const H1 = TITLE;
 const DESC =
-  "嵯峨野小火车 12 月 29 日前单程 ¥880，12 月 30 日至 2 月 28 日停运，2027 年 3 月 1 日起新列车座位 ¥1,500。";
+  "嵯峨野小火车车票：12 月 29 日前单程 ¥880，12 月 30 日至 2 月 28 日冬季停运，2027 年 3 月 1 日起新列车座位 ¥1,500。";
 
-const LAST_CHECKED = "2026-11-16";
+const LAST_CHECKED = "2026-12-07";
+const RELEASE_1125_URL = "https://www.sagano-kanko.co.jp/news/6056/";
+const XMAS_URL = "https://www.sagano-kanko.co.jp/news/6040/";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 const BOAT_CHECKED = dateLabel("2026-10-25", LOCALE);
 
@@ -136,18 +140,16 @@ const bookingRows = [
 ];
 
 const calendarRows = [
-  { dates: "2026 年 11 月 1 日～12 月 29 日", runs: "除 12 月 16 日（周三）外每天运行", trains: "小火车嵯峨站发车的常规班次 09:02～16:02", sale: "12 月 16 日以前的车票已开售；12 月 17～29 日的车票分别于 11 月 17～29 日日本时间 00:00 开售" },
-  { dates: "11 月 1～13 日", runs: "运行", trains: "常规班次＋加开 81/82 号列车（嵯峨 17:10 发车）", sale: "已开售" },
-  { dates: "11 月 14～30 日", runs: "运行", trains: "常规班次＋81/82＋91/92（嵯峨 18:26 发车）", sale: "已开售" },
-  { dates: "12 月 1～4 日", runs: "运行", trains: "常规班次＋81/82", sale: "已开售" },
-  { dates: "12 月 5～6 日（周六～周日）", runs: "运行", trains: "常规班次＋81/82＋91/92", sale: "已开售" },
-  { dates: "12 月 7～13 日", runs: "运行", trains: "常规班次＋81/82", sale: "已开售" },
-  { dates: "12 月 14～15 日", runs: "运行", trains: "只有常规班次", sale: "已开售" },
+  { dates: "2026 年 12 月 7 日～12 月 29 日", runs: "除 12 月 16 日（周三）外每天运行", trains: "小火车嵯峨站发车的常规班次 09:02～16:02", sale: "所有日期均已开售；12 月 29 日的车票于 11 月 29 日日本时间 00:00 开售" },
+  { dates: "12 月 7～13 日", runs: "运行", trains: "常规班次＋加开 81／82 号（嵯峨 17:10 发车）", sale: "已开售" },
+  { dates: "12 月 14～15 日", runs: "运行", trains: "仅常规班次", sale: "已开售" },
   { dates: "12 月 16 日（周三）", runs: "停运", trains: "无班次", sale: "—" },
-  { dates: "12 月 17～25 日", runs: "运行", trains: "只有常规班次", sale: "11 月 17～25 日日本时间 00:00" },
-  { dates: "12 月 26～27 日（周六～周日）", runs: "运行", trains: "常规班次＋81/82", sale: "11 月 26～27 日日本时间 00:00" },
-  { dates: "12 月 28～29 日", runs: "运行；12 月 29 日是现有车厢的最后一个运营日", trains: "只有常规班次", sale: "11 月 28～29 日日本时间 00:00" },
+  { dates: "12 月 17～25 日", runs: "运行", trains: "仅常规班次", sale: "已开售" },
+  { dates: "12 月 19～20 日（周六～周日）", runs: "运行＋圣诞浪漫列车", trains: "常规班次＋嵯峨～保津峡往返 17:10 发车（4 人包厢座 ¥6,700，仅限网上）", sale: "圣诞列车销售至 12 月 16 日 23:59" },
+  { dates: "12 月 26～27 日（周六～周日）", runs: "运行", trains: "常规班次＋81/82", sale: "已开售" },
+  { dates: "12 月 28～29 日", runs: "运行；12 月 29 日是现有车厢的最后一天", trains: "仅常规班次；末班为嵯峨野 15／16 号", sale: "已开售" },
   { dates: "2026 年 12 月 30 日～2027 年 2 月 28 日", runs: "冬季停运", trains: "无班次", sale: "—" },
+  { dates: "2027 年 3 月 1 日起", runs: "新列车", trains: "3 月 1 日从嵯峨野 3 号（10:02）开始运行", sale: "乘车日 30 天前；3 月 1 日的车票于 2 月 1 日 10:00 左右开售" },
 ];
 
 const directionRows = [
@@ -215,20 +217,20 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "嵯峨野小火车车票多少钱？",
+    a: `现有列车最后运营日 2026 年 12 月 29 日以前，单程成人 ${ADULT}、6～11 岁儿童 ${CHILD}，7.3 公里线路的任何区间都同价。2027 年 3 月 1 日起另加座位费 ${SEAT_FEE_ADULT}（儿童 ${SEAT_FEE_CHILD}），新列车座位成人 ${ADULT_2027}、儿童 ${CHILD_2027}；各车厢的观景平台只需支付车费。2026 年 12 月 30 日至 2027 年 2 月 28 日停运。${CHECKED}在 sagano-kanko.co.jp 核实。`,
+  },
+  {
     q: "嵯峨野小火车应该什么时候购票？",
-    a: `在乘车日 1 个月前的日本时间 00:00，在运营方官网购票。每个乘车日的车票在上个月的同一天开售，所以 2026 年 12 月 29 日的车票在 11 月 29 日 00:00 开售。据运营方介绍，红叶观赏期约为 11 月中旬至 12 月上旬，如果在这段时间乘车，请在开售时立刻购票：全车均为指定席，运营方也未公布车票通常在开售后多久售罄。2027 年 3 月 1 日起的乘车日改为 30 天前开售，3 月 1 日当天的车票在 2027 年 2 月 1 日 10:00 左右开售。前一天 23:59 前可以免费取消。${CHECKED}核实。`,
+    a: `在乘车日 1 个月前的日本时间 00:00，在运营方官网购票。每个乘车日的车票在上个月的同一天开售，所以 2026 年 12 月 29 日以前的所有日期均已开售。车站窗口不提前售票。2027 年 3 月 1 日起的乘车日改为 30 天前开售，3 月 1 日当天的车票在 2027 年 2 月 1 日 10:00 左右开售。前一天 23:59 前可以免费取消。${CHECKED}核实。`,
   },
   {
     q: "嵯峨野小火车可以当天买票吗？",
     a: `可以，在小火车嵯峨站、小火车岚山站和小火车龟冈站的售票处先到先得购票，小火车保津峡站不出售。运营方公布的开始出售时间分别约为 08:35、08:50 和 09:10，旺季时三站都在 08:35 左右开始；指定席售罄后，每节车厢会限量出售站票，站票也售罄时该班列车即满员。售票处可以使用现金、信用卡，以及 PiTaPa 以外的 IC 卡。${CHECKED}核实。`,
   },
   {
-    q: "嵯峨野小火车坐哪个方向比较好？",
-    a: `大多数游客适合小火车嵯峨 → 小火车龟冈，因为保津川游船是反方向从龟冈顺流而下到岚山，两者可以连成一圈。如果想在竹林结束行程，或想看夜间亮灯，请改坐龟冈 → 嵯峨；运营方表示从龟冈 16:30 发车的班次起可以看到夜间亮灯。两个方向都是 ${ADULT}。运营方的常见问题说明，开往龟冈的班次 C、D 座位面向前进方向，开往嵯峨的班次则是 A、B。${CHECKED}核实。`,
-  },
-  {
     q: "2026～27 年冬天嵯峨野小火车运行吗？",
-    a: `只运行到 2026 年 12 月 29 日。11 月 1 日至 12 月 29 日除 12 月 16 日（周三）外每天运行，之后在 2026 年 12 月 30 日至 2027 年 2 月 28 日停运，2027 年 3 月 1 日由新列车恢复运行。运营方 2026 年日历把 12 月 30、31 日标为冬季停运，2027 年的时刻表从 3 月 1 日开始。${CHECKED}核实。`,
+    a: `只运行到 2026 年 12 月 29 日。12 月 29 日以前除 12 月 16 日（周三）外每天运行，之后在 2026 年 12 月 30 日至 2027 年 2 月 28 日停运，2027 年 3 月 1 日由新列车恢复运行。运营方 2026 年日历把 12 月 30、31 日标为冬季停运，2026 年 11 月 25 日的新闻稿确认 12 月 29 日是现有车厢最后运营日，2027 年的时刻表从 3 月 1 日开始。${CHECKED}核实。`,
   },
   {
     q: "2027 年嵯峨野小火车新列车有什么变化？",
@@ -238,8 +240,12 @@ const faqItems: FaqItem[] = [
 
 const moreFaqItems: FaqItem[] = [
   {
-    q: "嵯峨野小火车票价多少？",
-    a: `2026 年 12 月 29 日以前，单程成人 ${ADULT}、6～11 岁儿童 ${CHILD}，适用于小火车嵯峨站至小火车龟冈站之间 7.3 公里的全线，不按距离计价。按运营方的票价表，15 人以上团体为 ¥800 和 ¥400，学生团体为 ¥710 和 ¥360；当天购票没有团体折扣。放入宠物携带箱的宠物按随身行李收费 ¥260。${CHECKED}核实。`,
+    q: "嵯峨野小火车坐哪个方向比较好？",
+    a: `大多数游客适合小火车嵯峨 → 小火车龟冈，因为保津川游船是反方向从龟冈顺流而下到岚山，两者可以连成一圈。如果想在竹林结束行程，或想看夜间亮灯，请改坐龟冈 → 嵯峨；运营方表示从龟冈 16:30 发车的班次起可以看到夜间亮灯。两个方向都是 ${ADULT}。运营方的常见问题说明，开往龟冈的班次 C、D 座位面向前进方向，开往嵯峨的班次则是 A、B。${CHECKED}核实。`,
+  },
+  {
+    q: "嵯峨野小火车有团体票价吗？",
+    a: `有。按运营方的票价表，15 人以上团体为成人 ¥800、儿童 ¥400，学生团体为 ¥710 和 ¥360；当天购票没有团体折扣。放入宠物携带箱的宠物按随身行李收费 ¥260。${CHECKED}核实。`,
   },
   {
     q: "嵯峨野小火车要坐多久、到哪里？",
@@ -384,7 +390,7 @@ export default function ZhCnSaganoRomanticTrainTicketsPage({ updated }: { update
             沿保津川峡谷行驶的京都观光小火车。车票 1 个月前开售，现有车厢在 12 月 29 日退役，随后停运，2027 年 3 月 1 日起启用新列车。
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "运营方公布的官方票价", "2027 年 3 月 1 日起启用新列车"].map((t) => (
+            {["运营方公布的官方票价", "最后运营 2026 年 12 月 29 日", "2027 年 3 月 1 日起启用新列车"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -398,10 +404,25 @@ export default function ZhCnSaganoRomanticTrainTicketsPage({ updated }: { update
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>嵯峨野小火车运营至 2026 年 12 月 29 日，2026 年 12 月 30 日至 2027 年 2 月 28 日停运，2027 年 3 月 1 日起以新列车恢复运营。</strong>届时加收 {SEAT_FEE_ADULT} 座位费，成人座位由 {ADULT} 变为 {ADULT_2027}。运营方 2026 年 11 月 25 日的新闻稿确认现有列车于 12 月 29 日最后运营、新列车 3 月 1 日首发（2026-11-30 核实，https://www.sagano-kanko.co.jp/news/6056/）。
+            <strong>嵯峨野小火车车票在现有列车最后运营日 2026 年 12 月 29 日以前为单程成人 {ADULT}、儿童 {CHILD}，到该日为止的所有日期都已在运营方官网开售。</strong><strong>2026 年 12 月 30 日至 2027 年 2 月 28 日冬季停运。</strong><strong>2027 年 3 月 1 日</strong>起新列车另加 {SEAT_FEE_ADULT} 座位费，成人座位为 <strong>{ADULT_2027}</strong>，在乘车日 30 天前开售（3 月 1 日的车票于 2027 年 2 月 1 日 10:00 左右开售）。
           </p>
           <p className={styles.bodyText}>
-            <strong>嵯峨野小火车（嵯峨野观光小火车／Sagano Romantic Train）的购票时间：</strong>运营方嵯峨野观光铁道的官网在<strong>乘车日 1 个月前的日本时间 00:00</strong> 开售，所以现有列车最后一个运营日 2026 年 12 月 29 日的车票，在 11 月 29 日 00:00 开售。据运营方介绍，红叶观赏期约为<strong>11 月中旬至 12 月上旬</strong>，如果在这段时间乘车，请在开售当天 00:00 购票：运营方未公布车票通常在开售后多久售罄，网上车票售罄后，只能在车站售票处购买当日座位票或限量站票。票价为单程成人 <strong>{ADULT}</strong>、儿童 <strong>{CHILD}</strong>，<strong>2026 年 12 月 30 日至 2027 年 2 月 28 日停运</strong>；<strong>2027 年 3 月 1 日</strong>起改由新列车运营，加收 {SEAT_FEE_ADULT} 座位费，成人座位票为 <strong>{ADULT_2027}</strong>，并改为 <strong>30 天前</strong>开售。以上官方票价及日期已于 {CHECKED}核实。
+            网上座位售罄后，小火车嵯峨、岚山、龟冈三站窗口约 08:35 起出售当日座位，之后限量出售站票。JR Pass 不能乘坐这趟列车。以上官方资料于 {CHECKED}核实。
+          </p>
+          <Table
+            head={["嵯峨野小火车车票", "至 2026 年 12 月 29 日", "2027 年 3 月 1 日起"]}
+            boldFirst
+            rows={[
+              ["结论", `12 月 29 日前乘车：成人 ${ADULT}，已开售`, `新列车：成人座位 ${ADULT_2027}，30 天前开售`],
+              ["成人／儿童（6～11 岁）", `${ADULT}／${CHILD}，含座位`, `座位 ${ADULT_2027}／${CHILD_2027}；观景平台 ${ADULT}／${CHILD}`],
+              ["网上开售", "乘车日 1 个月前日本时间 00:00", "乘车日 30 天前 00:00；3 月 1 日的车票于 2 月 1 日 10:00 左右"],
+              ["当天车站购票", "嵯峨、岚山、龟冈站约 08:35 起；座位售罄后出售站票", "继续出售当日票（保津峡站除外）；窗口不提前售票"],
+              ["冬季停运", "12 月 16 日，以及 2026 年 12 月 30 日～2027 年 2 月 28 日", "3 月 1 日首班为小火车嵯峨 10:02 的嵯峨野 3 号"],
+              ["特别列车／包厢", "圣诞浪漫列车 12 月 19～20 日：4 人包厢座 ¥6,700，仅限网上，销售至 12 月 16 日", "Premium Cabin Rankyo：每间 ¥9,000（最多 6 人）＋车费"],
+            ]}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            最后核实：2026-12-07 · {TICKET_PAGE_URL} · {RELEASE_URL} · {RELEASE_1125_URL} · {XMAS_URL}
           </p>
         </section>
 
@@ -487,13 +508,13 @@ export default function ZhCnSaganoRomanticTrainTicketsPage({ updated }: { update
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>运营日期</span>
-          <h2 className={styles.sectionTitle}>嵯峨野小火车 2026 年 11 月和 12 月运营吗？</h2>
+          <h2 className={styles.sectionTitle}>嵯峨野小火车 2026 年 12 月运营吗？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            运营，2026 年 11 月 1 日至 12 月 29 日除 12 月 16 日（周三）外每天运行。秋季大部分日期都会在傍晚加开班次，12 月 30 日起进入冬季停运。
+            运营，2026 年 12 月 29 日以前除 12 月 16 日（周三）外每天运行。傍晚加开班次运行至 12 月 13 日及 12 月 26～27 日，12 月 19～20 日加开圣诞浪漫列车，12 月 30 日起进入冬季停运。
           </p>
           <Table head={["日期", "运行情况", "班次", "开售时间"]} rows={calendarRows.map((r) => [r.dates, r.runs, r.trains, r.sale])} />
           <p className={styles.bodyText} style={noteStyle}>
-            最后核实：{LAST_CHECKED}。资料来源：运营方的<Src href={LIGHTUP_URL}>2026 年 9 月 18 日夜间亮灯新闻稿</Src>和<Src href={CALENDAR_URL}>运营日历表</Src>。加开班次：81 号列车于 17:10 从小火车嵯峨站发车、82 号列车于 17:43 从小火车龟冈站发车；91 号列车于 18:26 从嵯峨发车、92 号列车于 18:59 从龟冈发车。运营方表示停运日和加开班次可能增加或变更，如果已购票的班次停运，票款将自动退回付款信用卡。
+            最后核实：{LAST_CHECKED}。资料来源：运营方的<Src href={LIGHTUP_URL}>2026 年 9 月 18 日夜间亮灯新闻稿</Src>和<Src href={CALENDAR_URL}>运营日历表</Src>。加开班次：81 号列车于 17:10 从小火车嵯峨站发车、82 号列车于 17:43 从小火车龟冈站发车；91 号列车于 18:26 从嵯峨发车、92 号列车于 18:59 从龟冈发车。运营方表示停运日和加开班次可能增加或变更，如果已购票的班次停运，票款将自动退回付款信用卡；例如 2026 年 11 月 27 日因车辆检查，嵯峨野 15 号以后的班次停运。圣诞浪漫列车（12 月 19～20 日）依据运营方 <Src href={XMAS_URL}>2026 年 11 月 17 日新闻稿</Src>：小火车嵯峨 17:10 发车往返保津峡，在保津峡站停靠 30 分钟，仅限网上销售。
           </p>
         </section>
 
@@ -682,7 +703,7 @@ export default function ZhCnSaganoRomanticTrainTicketsPage({ updated }: { update
           <h2 className={styles.sectionTitle}>只坐小火车、加上游船，还是参加导览行程？</h2>
           <Table head={["选项", "费用", "时间", "适合选择的情况"]} rows={combinationRows.map((r) => [r.option, r.cost, r.time, r.pick])} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            有三件事任何汇总都无法针对所选日期回答，所以需要直接打开商品页面：那天小火车是否运行、指定席是否已售罄，以及保津川游船因水位过高停航时的取消规定。上方的游船票价是龟冈市公布的金额（成人 ¥6,000、4 岁至小学生 ¥4,500，约两小时），在 {BOAT_CHECKED}核实；但这些数字无法告诉你 11 月 18 日的可预订名额。
+            有三件事任何汇总都无法针对所选日期回答，所以需要直接打开商品页面：那天小火车是否运行、指定席是否已售罄，以及保津川游船因水位过高停航时的取消规定。上方的游船票价是龟冈市公布的金额（成人 ¥6,000、4 岁至小学生 ¥4,500，约两小时），在 {BOAT_CHECKED}核实；但这些数字无法告诉你出行日期的可预订名额。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>

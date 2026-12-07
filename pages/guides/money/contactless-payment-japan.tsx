@@ -54,12 +54,46 @@ const SOURCES = {
  */
 const TAP_CHECKED_ISO = "2026-11-28";
 const VISA_TRANSIT_URL = "https://www.visa.co.jp/pay-with-visa/featured-technologies/contactless/merchants-transit.html";
-const PAGE_TITLE = "Can You Tap to Pay in Japan? (2026) Which Cards Work Where";
+/**
+ * 7 Dec 2026 (task jtk-20261207-C01, third CTR pass): title = H1 = og:title = headline = the question
+ * "Can You Use Contactless Cards in Japan?", answered Yes/No place by place in the first table. The
+ * query with impressions is "can i purchase a subway ticket with a credit card in japan", so the
+ * subway ticket-machine and gate rows sit in that table and in the FAQ word for word.
+ */
+const PAGE_TITLE = "Can You Use Contactless Cards in Japan? Subway, JR & Shops";
 const PAGE_DESCRIPTION =
-  "Yes: Visa, Mastercard, JCB and Amex tap at konbini and open the gates at 729 stations of Tokyo Metro, Toei and 9 more Kanto lines, but not JR East.";
+  "Can you use contactless cards in Japan? Yes: Visa, Mastercard, JCB and Amex tap at konbini and 729 Tokyo subway and rail gates, but not JR East gates.";
 
-/** The two questions searchers type word for word, re-checked on this date (task jtk-20261119-C01). */
-const QUESTIONS_CHECKED_ISO = "2026-11-19";
+/**
+ * Re-read 7 Dec 2026 by node fetch: Tokyo Metro's Tap to Ride page (all Tokyo Metro lines, not when
+ * boarding at Nakano, adult fare only, ¥70 off a Tokyo Metro–Toei connection), its 11-operator
+ * announcement (54 lines, 729 stations, 25 March 2026), 7-Eleven's in-store payment page (UnionPay
+ * takes no contactless) and JNTO's credit-card page. Tokyo Metro's ticket-machine FAQ answers a
+ * plain fetch with a certificate error, so it was read through the search index the same day.
+ */
+const SITUATION_CHECKED_ISO = "2026-12-07";
+const TAP_TO_RIDE_URL = "https://www.tokyometro.jp/en/ticket/tap-to-ride/index.html";
+const JNTO_CARDS_URL = "https://www.japan.travel/en/plan/credit-cards/";
+
+/** "Can you use contactless cards in Japan?" — Yes/No by situation. The first row is the answer. */
+const situationRows: { where: string; yes: string; detail: string; conclusion?: boolean }[] = [
+  {
+    where: "Answer",
+    yes: "Yes, in shops and on most Tokyo subway gates",
+    detail: "No at JR East gates, at subway ticket machines for a single ticket, and at most temples, stalls and local buses",
+    conclusion: true,
+  },
+  { where: "Convenience stores (7-Eleven, Lawson, FamilyMart)", yes: "Yes", detail: "7-Eleven lists Visa, Mastercard, JCB, American Express, Diners Club and Discover, plus Apple Pay and Google Pay for contactless; UnionPay takes no contactless" },
+  { where: "Tokyo Metro and Toei Subway ticket gates", yes: "Yes", detail: "Tap to Ride on every Tokyo Metro line (not when boarding at Nakano), adult fare only, one card per person; 11 Kanto operators, 729 stations since 25 March 2026" },
+  { where: "Buying a subway ticket at a Tokyo Metro machine", yes: "No", detail: "A credit card buys only a railway pass there — not a regular ticket and not an IC card top-up. Tap the card at the gate instead" },
+  { where: "JR East gates (Yamanote Line, Chuo Line, Narita Express)", yes: "No", detail: "JR East is not one of the 11 operators; use Suica, PASMO or a paper ticket" },
+  { where: "Shinkansen and Narita Express tickets", yes: "Card, not a tap", detail: "JNTO: you can use cards to pay these fares — at a machine, counter or online, not at the gate" },
+  { where: "Osaka Metro, Nankai, Fukuoka City Subway gates", yes: "Yes", detail: "Osaka Metro at all stations, Nankai at 97 of 105, Fukuoka at all 36 (operator figures, 23 Oct 2026)" },
+  { where: "Department stores, chain restaurants, hotels", yes: "Usually", detail: "JNTO: international cards are generally accepted throughout the country" },
+  { where: "Local buses", yes: "Mostly no", detail: "IC card or exact cash; tap only on the routes in the stera transit list" },
+  { where: "Temples, shrines, street stalls, small restaurants", yes: "No — plan on yen", detail: "JNTO: smaller shops may accept only cash; most temple fees are a couple of hundred yen" },
+];
+
 
 /** Which way of paying for a subway ride takes a credit card. First row is the answer. */
 const subwayCardRows = [
@@ -238,7 +272,7 @@ const suicaSteps = [
 
 const faqItems = [
   {
-    q: "Can you tap to pay in Japan?",
+    q: "Can you use contactless cards in Japan?",
     a: `Yes. Convenience stores and large chains take contactless Visa, Mastercard, JCB and American Express — 7-Eleven's own payment page lists those four plus Diners Club and Discover, and Apple Pay and Google Pay for contactless. On trains, the same card opens the ticket gates at 729 stations of Tokyo Metro, Toei and nine other Kanto operators (since 25 March 2026), and Visa Japan's tap-to-ride list also names Osaka Metro, Nankai, JR Kyushu and Fukuoka City Subway — but not JR East. JNTO notes that smaller shops may accept only yen in cash. Shops checked ${CHECKED_NOV}; railway lists checked ${TAP_CHECKED_ISO}.`,
   },
   {
@@ -246,8 +280,8 @@ const faqItems = [
     a: `Any card with the contactless mark and no foreign-transaction fee. The brand matters less than the fee: 7-Eleven's payment page lists Visa, Mastercard, JCB, American Express, Diners Club and Discover (checked ${CHECKED_NOV}), and Tokyo Metro's Tap to Ride takes a credit, debit or prepaid card, or a smartphone with one registered (checked ${TAP_CHECKED_ISO}). Every tap is charged in yen, so a card that adds a currency margin adds it on every ride.`,
   },
   {
-    q: "Can you buy a subway ticket with a credit card in Japan?",
-    a: `Not a paper ticket from a Tokyo Metro machine: Tokyo Metro's FAQ says a credit card can be used at its ticket machines only to buy a railway pass, not regular or discount tickets or an IC card top-up. Instead, the contactless card itself works as the ticket — tap it at the gate on Tokyo Metro, Toei and 9 other Kanto railways (729 stations since 25 March 2026), on Osaka Metro and on Fukuoka City Subway. Checked ${QUESTIONS_CHECKED_ISO}.`,
+    q: "Can I purchase a subway ticket with a credit card in Japan?",
+    a: `Not a regular ticket from a Tokyo Metro machine: Tokyo Metro's FAQ says a credit card can be used at its ticket machines only to buy a railway pass, not regular or discount tickets or an IC card top-up. Instead, the contactless card itself is the ticket — tap it at the gate on every Tokyo Metro line (adult fare, same as a paper ticket), on Toei and 9 other Kanto railways (729 stations since 25 March 2026), on Osaka Metro and on Fukuoka City Subway. The Tokyo Subway Ticket (24/48/72 hours) can be paid by card when booked online in advance. Checked ${SITUATION_CHECKED_ISO}.`,
   },
   {
     q: "Can you tap a Visa card on Japanese trains?",
@@ -317,7 +351,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Money", item: "https://www.japan-travel-kit.com/guides/money" },
-                { "@type": "ListItem", position: 4, name: "Contactless Payment in Japan", item: canonicalUrl },
+                { "@type": "ListItem", position: 4, name: "Can You Use Contactless Cards in Japan?", item: canonicalUrl },
               ],
             }),
           }}
@@ -339,7 +373,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Contactless Payment in Japan</span>
+          <span className={styles.breadCurrent}>Can You Use Contactless Cards in Japan?</span>
         </div>
       </div>
 
@@ -349,9 +383,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
           <p className={styles.eyebrow}>
             Updated {updated.label}
           </p>
-          <h1 className={styles.heroTitle}>
-            Can You Tap to Pay in Japan? <br />Which Cards Work on Trains &amp; in Shops (2026)
-          </h1>
+          <h1 className={styles.heroTitle}>{PAGE_TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Visa, Mastercard, JCB, Amex and Suica — which tap works at the konbini, which ticket gates
             open to a credit card, and where you still need yen.
@@ -381,22 +413,62 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
 
         {/* Answer first */}
         <section className={styles.bodySection} style={{ marginBottom: "2.5rem" }}>
-          <h2 className={styles.sectionTitle}>Can You Tap to Pay in Japan?</h2>
           <p className={styles.bodyText}>
             <strong>
-              Yes: you can tap to pay in Japan with a contactless Visa, Mastercard, JCB or American Express card
-              at convenience stores and big chains, and the same card opens the ticket gates at 729 stations of
-              11 Kanto railways, including Tokyo Metro and Toei, since 25 March 2026 — but not on JR East.
+              Yes — you can use contactless Visa, Mastercard, JCB and American Express cards in Japan at
+              convenience stores and big chains, and since 25 March 2026 the same card opens the ticket gates at
+              729 stations of 11 Kanto railways, including every Tokyo Metro line and Toei Subway. You cannot
+              tap one at JR East gates (Yamanote Line, Narita Express), and a Tokyo Metro ticket machine will not
+              sell you a regular ticket on a credit card — the card itself is the ticket at the gate.
             </strong>{" "}
-            Visa Japan&apos;s tap-to-ride list (May 2026) also names Osaka Metro, Nankai, JR Kyushu and Fukuoka
-            City Subway, with no ticket to buy and nothing to top up. For JR East and most buses you still need
-            an IC card (Suica or PASMO; visitors can buy a Welcome Suica or TOURIST PASMO), and JNTO notes that
-            smaller shops may accept only yen in cash.
+            Temples, street stalls and most local buses still want yen or an IC card.
           </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Where", "Contactless card?", "What the operator states"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {situationRows.map((row) => (
+                    <tr key={row.where} style={row.conclusion ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{row.where}</td>
+                      <td className={styles.tdPrice}>{row.yes}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {SITUATION_CHECKED_ISO} ·{" "}
+            <a href={TAP_TO_RIDE_URL} target="_blank" rel="noopener">tokyometro.jp Tap to Ride</a> ·{" "}
+            <a href={SOURCES.tokyoMetro} target="_blank" rel="noopener">Tokyo Metro (11 operators, 729 stations)</a> ·{" "}
+            <a href={SOURCES.tokyoMetroCardFaq} target="_blank" rel="noopener">Tokyo Metro FAQ (ticket machines)</a> ·{" "}
+            <a href={SOURCES.sevenEleven} target="_blank" rel="noopener">7-Eleven in-store payment</a> ·{" "}
+            <a href={JNTO_CARDS_URL} target="_blank" rel="noopener">JNTO credit cards</a>. The Osaka, Nankai and
+            Fukuoka rows carry the operators&apos; figures read {CHECKED}.
+          </p>
+          <KlookLink
+            href={SUICA_URL}
+            className={styles.pickCta}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+          >
+            For JR East and buses: get Suica on Klook →
+          </KlookLink>
+
+          <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>Which Payment Works Where in Japan?</h2>
           <p className={styles.bodyText}>
-            So the working kit is a contactless card for shops and most of Tokyo&apos;s subway, an IC card for
-            JR East and buses, and some yen for temples, stalls and small restaurants. The table below sets
-            it out place by place, and the{" "}
+            A contactless card for shops and most of Tokyo&apos;s subway, an IC card for JR East and buses, and
+            some yen for temples, stalls and small restaurants. Visa Japan&apos;s tap-to-ride list (May 2026) also
+            names Osaka Metro, Nankai, JR Kyushu and Fukuoka City Subway. The table below sets
+            it out by payment method, and the{" "}
             <Link href="/guides/money/cash-vs-card-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               cash vs card guide
             </Link>{" "}
@@ -464,15 +536,18 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
         {/* The two questions as searchers type them (19 Nov 2026, C01), each answered in its first line */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Subway tickets</span>
-          <h2 className={styles.sectionTitle}>Can You Buy a Subway Ticket With a Credit Card in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Can I Purchase a Subway Ticket With a Credit Card in Japan?</h2>
           <p className={styles.bodyText}>
             <strong>
-              Not a paper ticket from a Tokyo Metro machine — but you rarely need one, because on 729 stations
-              of 11 Kanto railways the contactless credit card itself is the ticket.
+              Not a regular ticket from a Tokyo Metro machine — but you rarely need one, because on 729 stations
+              of 11 Kanto railways the contactless credit card itself is the ticket, charged the same adult fare
+              as a paper ticket.
             </strong>{" "}
             Tokyo Metro&apos;s FAQ states that a credit card can be used at its ticket machines only to buy a
             railway pass, not regular or discount tickets and not an IC card top-up; tapping the card at the
-            gate (Tap to Ride) is how you pay the fare with it.
+            gate (Tap to Ride) is how you pay the fare with it. Tokyo Metro adds that child fares are not
+            covered, that one card pays for one person, that ¥70 comes off when you connect between a Tokyo
+            Metro and a Toei line, and that the service cannot be used when boarding at Nakano.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -497,7 +572,8 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {QUESTIONS_CHECKED_ISO}. Sources:{" "}
+            Last checked: {SITUATION_CHECKED_ISO}. Sources:{" "}
+            <a href={TAP_TO_RIDE_URL} target="_blank" rel="noopener">Tokyo Metro Tap to Ride (fares and conditions)</a>,{" "}
             <a href={SOURCES.tokyoMetroCardFaq} target="_blank" rel="noopener">Tokyo Metro FAQ (credit cards at ticket machines)</a>,{" "}
             <a href={SOURCES.tokyoMetroTapToRide} target="_blank" rel="noopener">Tokyo Metro tickets and Tap to Ride</a>,{" "}
             <a href={SOURCES.tokyoMetro} target="_blank" rel="noopener">Tokyo Metro (11 operators, 729 stations)</a>.
@@ -866,7 +942,7 @@ export default function ContactlessPaymentJapanPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Best Travel Card for Japan (2026): Fees and ATM Limits Compared</p>
+                <p className={styles.relatedTitle}>What Is the Best Travel Card for Japan in 2026? AU, UK, US</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

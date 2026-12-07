@@ -567,6 +567,11 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Suica vs PASMO IC card Japan guide
             </Link>
+            . A contactless Visa or Mastercard also opens Tokyo Metro and Toei gates, but not JR East ones —
+            the place-by-place answer is in{" "}
+            <Link href="/guides/money/contactless-payment-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              can you use contactless cards in Japan
+            </Link>
             .
           </p>
           <div style={{ margin: "1.5rem 0" }}>

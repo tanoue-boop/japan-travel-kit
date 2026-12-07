@@ -42,15 +42,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Garden Osaka" (the Thai phrase ทีมแล็บ โอซาก้า สวนพฤกษศาสตร์ returned only English listings), so the
 // title is ตั๋ว + the Latin name, with สวนพฤกษศาสตร์นากาอิ in the H1 and description. Nagai is นากาอิ
 // and the line สาย Midosuji, as on the Thai winter itinerary.
+// 7 Dec 2026 (task-jtk-20261207-C01): same change as the English page — question title = H1, price
+// and winter-hours tables at the top with a conclusion row, JR Hanwa Line access; teamlab.art re-read
+// 7 Dec, figures unchanged.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets";
-const TITLE = "ตั๋ว teamLab Botanical Garden Osaka";
-const H1 = "ตั๋ว teamLab Botanical Garden Osaka (สวนพฤกษศาสตร์นากาอิ): ¥1,800 เวลาเปิดหน้าหนาว 18:00–21:30 (2026)";
+const TITLE = "ตั๋ว teamLab Botanical Garden Osaka ราคาเท่าไร? ¥1,800";
+const H1 = TITLE;
 const DESC =
-  "ผู้ใหญ่ ¥1,800 เด็ก 6–15 ปี ¥500 เปิด 18:00–21:30 ถึง 31 ม.ค. 2027 ปิด 1–8 ก.พ. 2027";
+  "ตั๋ว teamLab Botanical Garden Osaka ผู้ใหญ่ ¥1,800 เด็ก 6–15 ปี ¥500 (หน้างาน +¥200) หน้าหนาวเปิด 18:00–21:30 ปิด 1–8 ก.พ. 2027";
 
-const CHECKED_ISO = "2026-11-29";
+const CHECKED_ISO = "2026-12-07";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL_URL = "https://www.teamlab.art/e/botanicalgarden/";
 
@@ -61,6 +64,7 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
 const priceRows = [
+  { ticket: "สรุป: ตั๋วผู้ใหญ่", advance: "¥1,800 (ราคาตามวัน)", door: "¥2,000 เฉพาะตั๋ววันนั้น อาจขายหมด" },
   { ticket: "ผู้ใหญ่ (16 ปีขึ้นไป)", advance: "¥1,800", door: "¥2,000 (+¥200)" },
   { ticket: "เด็กอายุ 6–15 ปี", advance: "¥500", door: "¥600 (+¥100)" },
   { ticket: "ส่วนลดผู้พิการ", advance: "¥900", door: "¥1,000 (+¥100)" },
@@ -240,7 +244,7 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             ตั๋วล่วงหน้าสำหรับผู้ใหญ่ ¥1,800 และเด็กอายุ 6–15 ปี ¥500 สวนเปิด 18:00–21:30 น. (เข้าได้ถึง 20:30 น.) ตั้งแต่ 9 พฤศจิกายน 2026 ถึง 31 มกราคม 2027 สถานีที่ใกล้ที่สุดคือนากาอิ สาย Midosuji ของ Osaka Metro เดินประมาณ 10 นาทีจากทางออก 3 (ข้อมูลจาก teamLab ตรวจสอบเมื่อ {CHECKED})
           </p>
           <div className={styles.heroBadges}>
-            {[`อัปเดต ${updatedLabel}`, "ตรวจสอบราคาจากเว็บไซต์อย่างเป็นทางการแล้ว", "เปิดเฉพาะกลางคืน", "เทียบกับ Planets และ Borderless"].map((t) => (
+            {[`อัปเดต ${updatedLabel}`, "ราคาทางการ", "เปิดเฉพาะกลางคืน", "เทียบกับ Planets และ Borderless"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -254,7 +258,54 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Botanical Garden Osaka</strong> เปิด <strong>18:00–21:30 น. (เข้าได้ถึง 20:30 น.)</strong> ทุกคืนในช่วงฤดูหนาวตั้งแต่ 9 พฤศจิกายน 2026 ถึง 31 มกราคม 2027 ตั๋วผู้ใหญ่ <strong>¥1,800</strong> (อายุ 6–15 ปี <strong>¥500</strong> ราคาตามวัน ซื้อหน้างานเพิ่ม ¥200 / ¥100) ตั้งแต่ 9 กุมภาพันธ์ 2027 เปิด 18:30 น. และปิดวันที่ 14 ธันวาคม 2026, 18 มกราคม 2027 และ <strong>1–8 กุมภาพันธ์ 2027</strong> ข้อมูลจากเว็บไซต์อย่างเป็นทางการของ teamLab ตรวจสอบเมื่อ {CHECKED_ISO}
+            <strong>ตั๋ว teamLab Botanical Garden Osaka ซื้อล่วงหน้าราคาผู้ใหญ่ (16 ปีขึ้นไป) ¥1,800 และเด็กอายุ 6–15 ปี ¥500</strong> ส่วนหน้างานราคา ¥2,000 / ¥600 ขายเฉพาะตั๋ววันนั้นและอาจขายหมด ช่วงฤดูหนาวเปิด <strong>18:00–21:30 น. (เข้าได้ถึง 20:30 น.)</strong> ตั้งแต่ 9 พฤศจิกายน 2026 ถึง 31 มกราคม 2027 และ 18:30–21:30 น. ตั้งแต่ 9 กุมภาพันธ์ 2027 ปิดวันที่ 14 ธันวาคม 2026, 18 มกราคม 2027 และ <strong>1–8 กุมภาพันธ์ 2027</strong> และ teamLab ใช้ระบบราคาตามวัน จึงควรดูราคาของวันที่จะไปตอนชำระเงิน
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ประเภทตั๋ว", "ซื้อล่วงหน้า", "ซื้อหน้างาน"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row, i) => (
+                    <tr key={row.ticket} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.advance}</td>
+                      <td className={styles.tdPrice}>{row.door}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ช่วงหน้าหนาว", "เวลาเปิด", "เข้าได้ถึง"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {hoursRows.map((row, i) => (
+                    <tr key={row.period} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {CHECKED_ISO} จาก <a href={OFFICIAL_URL} target="_blank" rel="noopener">{OFFICIAL_URL}</a>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -303,32 +354,7 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>ตั๋ว teamLab Botanical Garden Osaka ราคาเท่าไร</h2>
           <p className={styles.bodyText}>
-            ผู้ใหญ่ (16 ปีขึ้นไป) ¥1,800 เด็กอายุ 6–15 ปี ¥500 ผู้ถือบัตรประจำตัวคนพิการ ¥900 และเด็กก่อนวัยเรียนเข้าฟรี ถ้าซื้อหน้างานในวันนั้นเพิ่ม ¥200 หรือ ¥100 teamLab ระบุว่าตั๋วแบบเสียเงินทุกประเภทมีราคาแตกต่างกันตามวันเข้าชม จึงควรดูราคาของวันที่คุณจะไปตอนชำระเงิน
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["ประเภทตั๋ว", "ซื้อล่วงหน้า", "ซื้อหน้างาน"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice}>{row.advance}</td>
-                      <td className={styles.tdPrice}>{row.door}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} จาก <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าทางการของ teamLab Botanical Garden Osaka (teamlab.art)</a>
+            ผู้ใหญ่ (16 ปีขึ้นไป) ¥1,800 เด็กอายุ 6–15 ปี ¥500 ผู้ถือบัตรประจำตัวคนพิการ ¥900 และเด็กก่อนวัยเรียนเข้าฟรี ถ้าซื้อหน้างานในวันนั้นเพิ่ม ¥200 หรือ ¥100 teamLab ระบุว่าตั๋วแบบเสียเงินทุกประเภทมีราคาแตกต่างกันตามวันเข้าชม จึงควรดูราคาของวันที่คุณจะไปตอนชำระเงิน ตารางราคาทั้งหมดอยู่ด้านบนสุดของหน้านี้
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             ตรวจสอบราคาเมื่อ {CHECKED} จากหน้านิทรรศการอย่างเป็นทางการของ teamLab ซึ่งระบุด้วยว่าใช้ระบบราคาตามวัน ราคาผู้ใหญ่จึงอาจต่างกันตามวันที่ และยอดที่ต้องจ่ายจริงดูได้จากหน้าชำระเงินเท่านั้น ราคาในคอลัมน์ซื้อหน้างานรวมค่าธรรมเนียมเพิ่มที่หน้าเดียวกันประกาศไว้แล้ว (ผู้ใหญ่ +¥200 เด็กและส่วนลดผู้พิการ +¥100) และหน้าเดียวกันระบุว่าหน้างานจำหน่ายเฉพาะตั๋วสำหรับวันนั้นและอาจขายหมด สถานที่อื่นที่เราตรวจสอบแล้วดูได้ใน{" "}
@@ -344,32 +370,10 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>เวลาเปิด</span>
           <h2 className={styles.sectionTitle}>teamLab Botanical Garden Osaka เปิดกี่โมง</h2>
           <p className={styles.bodyText}>
-            18:00–21:30 น. เข้าได้ถึง 20:30 น. ตั้งแต่ 9 พฤศจิกายน 2026 ถึง 31 มกราคม 2027 ที่นี่เปิดให้เข้าชมเฉพาะกลางคืน โดยเวลาเปิดขึ้นอยู่กับเวลาพระอาทิตย์ตก จึงประกาศเวลาเปิดแยกตามช่วงวันที่ และตั้งแต่ 9–28 กุมภาพันธ์ 2027 จะเปิด 18:30 น.
+            18:00–21:30 น. เข้าได้ถึง 20:30 น. ตั้งแต่ 9 พฤศจิกายน 2026 ถึง 31 มกราคม 2027 ที่นี่เปิดให้เข้าชมเฉพาะกลางคืน โดยเวลาเปิดขึ้นอยู่กับเวลาพระอาทิตย์ตก จึงประกาศเวลาเปิดแยกตามช่วงวันที่ และตั้งแต่ 9–28 กุมภาพันธ์ 2027 จะเปิด 18:30 น. ตารางเวลาแต่ละช่วงอยู่ด้านบนสุดของหน้านี้
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["ช่วงเวลา", "เวลาเปิด", "เข้าชมได้ถึง"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {hoursRows.map((row) => (
-                    <tr key={row.period}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} จาก <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าทางการของ teamLab Botanical Garden Osaka (teamlab.art)</a> เว็บไซต์อย่างเป็นทางการระบุว่าวันปิดไม่มีกำหนดตายตัวและเวลาเปิดเปลี่ยนตามฤดูกาล ยังไม่มีการประกาศเวลาหลัง 28 กุมภาพันธ์ 2027 จึงควรตรวจสอบวันที่ต้องการเข้าชมในปฏิทิน
+            เว็บไซต์อย่างเป็นทางการระบุว่าวันปิดไม่มีกำหนดตายตัวและเวลาเปิดเปลี่ยนตามฤดูกาล ยังไม่มีการประกาศเวลาหลัง 28 กุมภาพันธ์ 2027 จึงควรตรวจสอบวันที่ต้องการเข้าชมในปฏิทิน
           </p>
         </section>
 
@@ -498,7 +502,7 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           <span className={styles.sectionLabel}>การเดินทาง</span>
           <h2 className={styles.sectionTitle}>ไป teamLab Botanical Garden Osaka อย่างไร</h2>
           <p className={styles.bodyText}>
-            นั่งสาย Midosuji ไปสถานีนากาอิ (M26) แล้วเดินประมาณ 10 นาทีจากทางออก 3 ตามเวลาเดินที่ Osaka Metro ประกาศ นิทรรศการอยู่ในสวนพฤกษศาสตร์นากาอิ ภายในสวนสาธารณะนากาอิ เลขที่ 1-23 Nagaikoen เขตฮิงาชิซูมิโยชิ ทางตอนใต้ของเมือง
+            นั่งสาย Midosuji ไปสถานีนากาอิ (M26) แล้วเดินประมาณ 10 นาทีจากทางออก 3 ตามเวลาเดินที่ Osaka Metro ประกาศ และ teamLab ระบุสถานีนากาอิ สาย JR Hanwa เดิน 12 นาทีด้วย (ตรวจสอบเมื่อ {CHECKED_ISO}) นิทรรศการอยู่ในสวนพฤกษศาสตร์นากาอิ ภายในสวนสาธารณะนากาอิ เลขที่ 1-23 Nagaikoen เขตฮิงาชิซูมิโยชิ ทางตอนใต้ของเมือง
           </p>
           <p className={styles.bodyText}>
             รถไฟสาย Midosuji ช่วยให้เดินทางช่วงค่ำได้สะดวก นัมบะ ชินไซบาชิ และอูเมดะอยู่บนสายนี้ทั้งหมด ทั้งขาไปและขากลับจึงเดินทางได้โดยไม่ต้องเปลี่ยนขบวนในช่วงค่ำ{" "}

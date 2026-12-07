@@ -914,7 +914,7 @@ export default function ArimaOnsenDayTripPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Sagano Romantic Train Tickets 2026: When to Book &amp; Seats</p>
+                <p className={styles.relatedTitle}>Sagano Romantic Train Tickets: Winter Closure Dec 30–Feb 28</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

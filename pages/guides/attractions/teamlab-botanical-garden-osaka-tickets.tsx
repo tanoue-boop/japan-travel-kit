@@ -72,15 +72,25 @@ import { hreflangLinks } from "../../../components/Hreflang";
  * hours, closed days, access, the rain answer, three date changes until 21:00 and
  * "re-entry is not permitted" are all unchanged from 18 Nov. Title and H1 now lead
  * with the official name, the adult price and the winter hours.
+ *
+ * Re-checked 7 Dec 2026 (task-jtk-20261207-C01, 4th CTR pass): __NEXT_DATA__ read again —
+ * segments 1800 / 500 (isFeeFluctuation), on-site +¥200 / +¥100, hours 9 Nov 2026 – 31 Jan
+ * 2027 18:00–21:30 and 9–28 Feb 2027 18:30–21:30 (last entry 20:30), closed "Irregular"
+ * 14 Dec 2026, 18 Jan 2027, 1–8 Feb 2027 — all unchanged. New from the access block: JR
+ * Hanwa Line Nagai Station, 12 minutes. The search results above this page are reseller
+ * product listings (AAA, Expedia, Klook, KKday), so the title and H1 now ask the question
+ * the query carries — "How much is teamLab Botanical Garden Osaka?" — and the price and
+ * winter-hours tables move to the very top.
  */
-const CHECKED = checkedLabel("2026-11-29");
-const LAST_CHECKED = "2026-11-29";
+const CHECKED = checkedLabel("2026-12-07");
+const LAST_CHECKED = "2026-12-07";
 const OFFICIAL_URL = "https://www.teamlab.art/e/botanicalgarden/";
 
 const TEAMLAB_URL = teamlabBotanicalGardenOsakaTicket.url;
 
 /** What each ticket costs, advance against on site. */
 const priceRows = [
+  { ticket: "Answer: an adult ticket", advance: "¥1,800 (dynamic pricing)", door: "¥2,000, same day only, may sell out" },
   { ticket: "Adult (16 and over)", advance: "¥1,800", door: "¥2,000 (+¥200)" },
   { ticket: "Child, ages 6–15", advance: "¥500", door: "¥600 (+¥100)" },
   { ticket: "Disability discount", advance: "¥900", door: "¥1,000 (+¥100)" },
@@ -169,7 +179,7 @@ const steps = [
 
 const faqItems = [
   {
-    q: "How much are teamLab Botanical Garden Osaka tickets?",
+    q: "How much is teamLab Botanical Garden Osaka?",
     a: `¥1,800 for an adult aged 16 or over and ¥500 for a child aged 6 to 15 on teamLab's official page, with a ¥900 disability rate and free entry for preschool children. teamLab runs dynamic pricing, so the figure can move with the date, and buying at the venue costs ¥200 more per adult and ¥100 more per child. Checked ${LAST_CHECKED}.`,
   },
   {
@@ -190,9 +200,10 @@ const faqItems = [
   },
 ];
 
-const TITLE = "teamLab Botanical Garden Osaka: ¥1,800 Tickets, 18:00–21:30";
+// 7 Dec 2026 (C01): the question form of the main query, with the answer's number, 58 chars.
+const TITLE = "How Much Is teamLab Botanical Garden Osaka? ¥1,800 Tickets";
 const DESCRIPTION =
-  "teamLab Botanical Garden Osaka tickets: adult ¥1,800, ages 6–15 ¥500 (dynamic, +¥200 at the gate). Open 18:00–21:30 to 31 Jan 2027; closed 1–8 Feb 2027.";
+  "teamLab Botanical Garden Osaka tickets: adult ¥1,800, ages 6–15 ¥500, +¥200 at the gate. Winter hours 18:00–21:30 to 31 Jan 2027; closed 1–8 Feb.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/teamlab-botanical-garden-osaka-tickets") },
@@ -296,9 +307,7 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            teamLab Botanical Garden Osaka Tickets: ¥1,800, <br />Winter Hours 18:00–21:30 (2026)
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Tickets are ¥1,800 for an adult and ¥500 for ages 6–15 when bought in advance, and the garden is open
             18:00–21:30 (last entry 20:30) from 9 November 2026 to 31 January 2027. The nearest station is
@@ -306,7 +315,7 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
             {CHECKED}).
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Official prices, checked", "Night-only hours", "vs Planets & Borderless"].map((t) => (
+            {[`Updated ${updated.label}`, "Official prices", "Night-only hours", "vs Planets & Borderless"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -328,12 +337,60 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Botanical Garden Osaka</strong> is open <strong>18:00–21:30 (last entry 20:30)</strong>{" "}
-            every winter evening from 9 November 2026 to 31 January 2027, and an adult ticket costs{" "}
-            <strong>¥1,800</strong> (ages 6–15 <strong>¥500</strong>; dynamic pricing, ¥200 / ¥100 more at the
-            gate). From 9 February 2027 it opens at 18:30, and it is closed on 14 December 2026, 18 January
-            2027 and <strong>1–8 February 2027</strong>. Figures from teamLab&apos;s official page, checked{" "}
-            {LAST_CHECKED}.
+            <strong>teamLab Botanical Garden Osaka costs ¥1,800 for an adult (16+) and ¥500 for ages 6–15</strong>{" "}
+            when booked in advance, and ¥2,000 / ¥600 at the gate, where only same-day tickets are sold and may
+            sell out. In winter it is open <strong>18:00–21:30 (last entry 20:30)</strong> from 9 November 2026 to
+            31 January 2027, then 18:30–21:30 from 9 February 2027. It is closed on 14 December 2026, 18 January
+            2027 and <strong>1–8 February 2027</strong>, and teamLab runs dynamic pricing, so the figure for your
+            own date is the one at checkout.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Ticket", "Bought in advance", "Bought on site"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {priceRows.map((row, i) => (
+                    <tr key={row.ticket} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice}>{row.advance}</td>
+                      <td className={styles.tdPrice}>{row.door}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Winter period", "Open", "Last entry"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {hoursRows.map((row, i) => (
+                    <tr key={row.period} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED} —{" "}
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener">{OFFICIAL_URL}</a>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TEAMLAB_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -393,33 +450,8 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
           <p className={styles.bodyText}>
             ¥1,800 for an adult (16+), ¥500 for a child aged 6 to 15, ¥900 with a disability certificate and free
             for preschool children — and ¥200 or ¥100 more if you buy at the venue on the day. teamLab marks
-            every paid tier as dynamically priced, so confirm your own date at checkout.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Ticket", "Bought in advance", "Bought on site"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.ticket}>
-                      <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice}>{row.advance}</td>
-                      <td className={styles.tdPrice}>{row.door}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {LAST_CHECKED} —{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab Botanical Garden Osaka official page (teamlab.art)</a>.
+            every paid tier as dynamically priced, so confirm your own date at checkout. The full price table
+            is at the top of this page.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Prices read on {CHECKED} off teamLab&apos;s own exhibition page for the venue, which also states
@@ -443,34 +475,10 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
           <p className={styles.bodyText}>
             18:00–21:30 with last entry at 20:30, from 9 November 2026 to 31 January 2027. The garden is a
             night venue whose opening follows sunset, so hours are published period by period — from 9 to 28
-            February 2027 it opens at 18:30 instead.
+            February 2027 it opens at 18:30 instead. The period-by-period table is at the top of this page.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Period", "Open", "Last entry"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {hoursRows.map((row) => (
-                    <tr key={row.period}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.period}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.open}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.last}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {LAST_CHECKED} —{" "}
-            <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab Botanical Garden Osaka official page (teamlab.art)</a>.
-            The page lists closures as irregular and states that hours vary with the season; nothing after 28
+            The official page lists closures as irregular and states that hours vary with the season; nothing after 28
             February 2027 is published yet, so check the calendar for your own date.
           </p>
         </section>
@@ -631,7 +639,8 @@ export default function TeamlabBotanicalGardenOsakaTicketsPage({ updated }: { up
           <h2 className={styles.sectionTitle}>How Do I Get to teamLab Botanical Garden Osaka?</h2>
           <p className={styles.bodyText}>
             Nagai Station on the Midosuji Line — M26 — then about ten minutes on foot from Exit 3, which is
-            Osaka Metro&apos;s own published walking time for the venue. The exhibition is inside Nagai
+            Osaka Metro&apos;s own published walking time for the venue; teamLab also lists Nagai Station on the
+            JR Hanwa Line, 12 minutes on foot (checked {LAST_CHECKED}). The exhibition is inside Nagai
             Botanical Garden in Nagai Park, at 1-23 Nagaikoen in Higashisumiyoshi-ku, on the far south side of
             the city.
           </p>

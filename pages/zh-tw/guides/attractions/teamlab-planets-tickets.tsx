@@ -613,7 +613,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/zh-tw/guides/attractions/teamlab-tokyo-tickets", title: "東京teamLab門票：Planets vs Borderless比較" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Fukuoka Tickets 2026: Price, Hours & Booking（英文）" },
             { href: "/zh-tw/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Biovortex 京都門票 ¥3,800：營業時間" },
-            { href: "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 長居植物園門票 ¥1,800：冬季營業時間" },
+            { href: "/zh-tw/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 長居植物園門票多少錢？成人 ¥1,800" },
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺怎麼選" },
             { href: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京哈利波特影城門票 2026：價格、套票與購票方式" },
             { href: "/zh-tw/guides/attractions/teamlab-borderless-tickets", title: "teamLab 無界 門票（2026）：票價、時段預約與購票管道" },

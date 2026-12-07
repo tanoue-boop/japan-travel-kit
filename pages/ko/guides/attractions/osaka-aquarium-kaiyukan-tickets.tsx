@@ -52,22 +52,26 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets";
-// C01 (30 Nov 2026): official name and price band lead, as on the English page.
-const TITLE = "오사카 가이유칸 입장권 2026: ¥2,700~¥3,200·혼잡";
-const H1 = "오사카 가이유칸 입장권 2026: ¥2,700~¥3,200, 혼잡 시간과 사전 예매";
+// C01 (7 Dec 2026): "가이유칸 입장권" + the official adult and child prices lead, as on the English page
+// (¥3,500 window-only tier and child up to ¥1,800 from the operator's date calendar, read 7 Dec).
+const TITLE = "가이유칸 입장권: 성인 ¥2,700~3,500";
+const H1 = TITLE;
 const DESC =
-  "오사카 가이유칸 입장권 성인 ¥2,700~¥3,200(날짜별), 초·중학생 ¥1,400~¥1,650. 붐비는 날과 사전 예매 필요 여부.";
+  "가이유칸 입장권: 성인 ¥2,700~¥3,200(온라인), 성수일 ¥3,500(매표소), 어린이 ¥1,400~¥1,800. 당일권 매표소 판매.";
 
 const CHECKED_ISO = "2026-11-19";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
+/** 7 Dec 2026 (C01): price and hours calendars Dec 2026–Feb 2027, as on the English page. */
+const RECHECKED_ISO = "2026-12-07";
+const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 /** The 15-minute entry unit and the 10:00 / 20:00 hours pattern: last read on this date. */
 const SET_CHECKED = dateLabel("2026-10-22", LOCALE);
-const BANDS_CHECKED_ISO = "2026-11-23";
 
 const OFFICIAL = {
   bands: "https://www.kaiyukan.com/info/group/",
   ticket: "https://www.kaiyukan.com/info/ticket/",
   calendar: "https://www.kaiyukan.com/info/ticket/kaiyukan/",
+  hours: "https://www.kaiyukan.com/info/hours/",
   night: "https://www.kaiyukan.com/program/night/",
   harbor: "https://www.kaiyukan.com/thv/general/",
   captainLine: "https://www.kaiyukan.com/thv/captline/",
@@ -88,22 +92,28 @@ const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--tex
 
 const priceRows = [
   {
-    ticket: "추천: 전자 입장권(날짜·시간 지정)",
-    who: "성인 — 고등학생 또는 16세 이상",
+    ticket: "결론: 전자 입장권(날짜·시간 지정)",
+    who: "성인 ¥2,700~¥3,200 / 어린이 ¥1,400~¥1,650",
     price: "¥2,700~¥3,200",
-    what: "날짜마다 요금이 정해지며, 전자 티켓은 약 30일 전부터 판매합니다. 운영사 예약 안내에 따르면 ¥3,200인 날은 15:00 이후 입장분만 예약할 수 있고, ¥3,500인 날은 예약을 받지 않습니다",
+    what: "날짜마다 요금이 정해지며, 전자 티켓은 약 30일 전부터 판매합니다. ¥3,200인 날은 15:00 이후 입장분만 예약할 수 있습니다",
+  },
+  {
+    ticket: "성수일: 매표소 입장권만",
+    who: "성인 / 어린이 / 유아",
+    price: "¥3,500 / ¥1,800 / ¥900",
+    what: "¥3,500인 날은 예약을 받지 않으므로 당일 매표소에서 사야 합니다(캘린더상 2026년 12월 29~31일, 2027년 2월 23일)",
   },
   {
     ticket: "입장권",
     who: "초·중학생(어린이)",
-    price: "¥1,400~¥1,650",
-    what: "날짜별로 성인 입장료의 약 절반입니다",
+    price: "¥1,400~¥1,800",
+    what: "¥2,700~¥2,800인 날 ¥1,400, ¥2,900인 날 ¥1,500, ¥3,200인 날 ¥1,650, ¥3,500인 날 ¥1,800",
   },
   {
     ticket: "입장권",
     who: "유아 — 3세 이상",
-    price: "¥700~¥800",
-    what: "성인 요금의 4분의 1입니다",
+    price: "¥700~¥900",
+    what: "대부분 ¥700, ¥3,200인 날 ¥800, ¥3,500인 날 ¥900",
   },
   {
     ticket: "입장권",
@@ -123,6 +133,16 @@ const priceRows = [
     price: "¥4,200 / ¥2,900 / ¥2,150부터",
     what: "가장 낮은 입장료 기준으로 따로 사면 ¥4,700 / ¥3,400 / ¥2,400입니다. 크루즈 운영사는 성수기에 세트 요금이 바뀔 수 있다고 안내합니다",
   },
+];
+
+/** Dec 2026 – Feb 2027, as on the English page (read RECHECKED_ISO). Row 1 is the answer. */
+const winterRows = [
+  { dates: "가장 저렴: 12월 15~18일, 1월 12일, 1월 15~29일 평일(13~14일 제외)", adult: "¥2,700", child: "¥1,400", hours: "10:00~20:00, 입장 마감 19:00", booking: "약 30일 전부터 전자 티켓, 또는 당일 매표소" },
+  { dates: "그 밖의 12월·1월·2월 대부분", adult: "¥2,800", child: "¥1,400", hours: "날짜별 9:30~10:30 개관, 20:00 폐관", booking: "전자 티켓 또는 매표소" },
+  { dates: "12월 25일, 1월 3일, 1월 9일, 2월 12일, 2월 22일", adult: "¥2,900", child: "¥1,500", hours: "8:30~9:30 개관, 20:00 폐관", booking: "전자 티켓 또는 매표소" },
+  { dates: "12월 26~28일, 1월 1~2일, 1월 10~11일, 2월 11일, 2월 13~14일, 2월 20~21일", adult: "¥3,200", child: "¥1,650", hours: "8:30~9:00 개관, 20:00 폐관", booking: "전자 티켓은 15:00 이후 입장분만, 그 전은 매표소" },
+  { dates: "2026년 12월 29~31일, 2027년 2월 23일", adult: "¥3,500", child: "¥1,800", hours: "12월 29~31일 8:30~20:30(입장 마감 19:30), 2월 23일 9:00~20:00", booking: "예약 불가 — 당일 매표소에서만 판매" },
+  { dates: "2027년 1월 13~14일", adult: "휴관", child: "휴관", hours: "휴관", booking: "—" },
 ];
 
 const timingRows = [
@@ -292,19 +312,19 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "가이유칸 입장권은 얼마인가요?",
-    a: `가이유칸 입장권은 성인(고등학생 또는 16세 이상) ¥2,700~¥3,200, 초·중학생 ¥1,400~¥1,650, 3세 이상 유아 ¥700~¥800이고 2세 이하는 무료입니다. 변동 요금제를 운영하므로 정확한 요금은 입장료 캘린더에서 날짜마다 정해지며, 혼잡한 날일수록 입장료가 상한선에 가까워집니다. 장애인 수첩 소지자와 보호자 1명은 절반 요금입니다. 가이유칸 + 산타마리아호 크루즈 세트는 성인 ¥4,200부터입니다. kaiyukan.com과 suijo-bus.osaka에서 ${CHECKED}에 확인했습니다.`,
+    a: `가이유칸 입장권은 예약 가능한 날 성인(고등학생 또는 16세 이상) ¥2,700~¥3,200, 초·중학생 ¥1,400~¥1,650이고, 매표소에서만 파는 성수일(현재 캘린더상 2026년 12월 29~31일, 2027년 2월 23일)은 ¥3,500 / ¥1,800입니다. 3세 이상 유아는 ¥700~¥900, 2세 이하는 무료입니다. 요금은 수족관 캘린더에서 날짜마다 정해집니다. kaiyukan.com에서 ${RECHECKED}에 확인했습니다.`,
   },
   {
-    q: "가이유칸 입장권은 미리 예매해야 하나요?",
-    a: `필수는 아니지만 미리 예매하는 것이 좋습니다. 날짜와 시간을 지정해 입장하며, 매표소는 당일 입장권만 판매하고 원하는 시간에 입장하지 못하거나 기다려야 할 수 있다고 안내합니다. 공식 전자 티켓은 입장 시간이 확정되고 방문일 약 30일 전부터 판매합니다. 요금이 가장 높은 날에는 예약 조건이 더 제한적이어서, 성인 ¥3,200인 날은 15:00 이후 입장분만 예약할 수 있고 ¥3,500인 날은 예약을 받지 않습니다. ${CHECKED} 확인.`,
+    q: "가이유칸 입장권은 당일 매표소에서 살 수 있나요?",
+    a: `네. 매표소는 개관부터 입장 마감까지 당일 입장권만 판매하지만, 원하는 입장 시간이 없거나 기다려야 할 수 있다고 안내합니다. 공식 날짜·시간 지정 전자 티켓은 약 30일 전부터 판매합니다. ¥3,500인 성수일은 예약을 받지 않아 매표소가 유일한 방법이고, ¥3,200인 날 전자 티켓은 15:00 이후 입장분만 있습니다. ${RECHECKED} 확인.`,
   },
   {
     q: "가이유칸 관람에는 시간이 얼마나 걸리나요?",
     a: `수족관은 정해진 관람 동선을 따라 전체를 둘러보는 데 90~120분이 걸린다고 안내합니다. 꼭대기 층으로 올라간 뒤 수조를 따라 나선형으로 내려오며, 고래상어가 있는 태평양 수조도 이 동선에 포함되어 있어 한 번의 관람으로 둘러볼 수 있습니다. 2026년 6월 15일부터 재입장이 불가능해졌으므로 관람을 한 번에 끝내는 일정으로 잡고, 산타마리아호 크루즈(약 45분)나 바로 옆 대관람차에 쓸 시간을 더하세요. ${CHECKED} 확인.`,
   },
   {
-    q: "가이유칸은 언제 가는 것이 가장 좋나요?",
-    a: `입장료 캘린더에서 요금이 저렴한 평일을 골라 오후 늦은 시간대에 입장하는 것이 가장 좋습니다. 운영사는 혼잡도 예측 정보를 제공하지 않지만, 요금은 수요에 맞춰 정해지고, 요금이 가장 높은(¥3,200) 날은 15:00 이후 입장분만 예약을 받으며, 야간 프로그램은 17:00~20:00, 입장 마감 19:00입니다(시간은 계절에 따라 바뀝니다). ${CHECKED} 확인.`,
+    q: "겨울 가이유칸 운영 시간은 어떻게 되나요?",
+    a: `2026년 12월부터 2027년 2월까지 가이유칸은 날짜에 따라 8:30~10:30에 문을 열고(연말연시와 공휴일이 가장 이름) 20:00에 닫으며 입장 마감은 19:00입니다. 12월 29~31일은 20:30까지(입장 마감 19:30) 운영합니다. 2027년 1월 13~14일은 휴관입니다. 가장 저렴한 성인 ¥2,700인 날은 12월 중순과 1월 후반의 평일입니다. kaiyukan.com 운영 시간·입장료 캘린더에서 ${RECHECKED}에 확인했습니다.`,
   },
   {
     q: "오사카 주유패스로 가이유칸에 입장할 수 있나요?",
@@ -319,8 +339,8 @@ const moreFaqItems: FaqItem[] = [
     a: `수족관이 그렇게 정했기 때문입니다. 가이유칸은 수요에 따른 ‘적정 가격’을 책정해 더 많은 방문객을 받기 위해 변동 요금제(価格変動制)를 도입했다고 밝혔습니다. 실제로는 2월의 한산한 화요일과 골든위크 토요일의 요금이 다르며, 다른 사이트에 적힌 하나의 요금이 두 날짜에 모두 맞을 수는 없습니다. 입장료를 통해 혼잡도를 파악할 수도 있습니다. 방문 날짜의 요금이 범위의 위쪽이라면 붐빌 것입니다. 도입 이유와 변동 요금 안내는 ${CHECKED}에 확인했습니다.`,
   },
   {
-    q: "가이유칸 운영 시간은 어떻게 되나요?",
-    a: `날짜마다 다릅니다. 운영사는 고정된 운영 시간표 대신 캘린더로 운영 시간을 공개하고 방문 날짜를 직접 확인하라고 안내하므로, 이 안내를 그대로 따르세요. 일반적으로 10:00에 문을 열고 20:00에 닫으며 입장 마감은 폐관 1시간 전이고, 1월과 2월에는 일부 휴관일이 있습니다(${SET_CHECKED} 확인). 야간 프로그램 페이지에는 17:00~20:00, 입장 마감 19:00이며 시간은 계절에 따라 바뀐다고 적혀 있습니다(${CHECKED} 확인). 하루 일정을 짜기 전에 캘린더에서 방문 날짜를 확인하세요.`,
+    q: "가이유칸은 언제 가는 것이 가장 좋나요?",
+    a: `입장료 캘린더에서 요금이 저렴한 평일을 골라 오후 늦은 시간대에 입장하는 것이 가장 좋습니다. 운영사는 혼잡도 예측 정보를 제공하지 않지만, 요금은 수요에 맞춰 정해지고, 요금이 가장 높은(¥3,200) 날은 15:00 이후 입장분만 예약을 받으며, 야간 프로그램은 17:00~20:00, 입장 마감 19:00입니다(시간은 계절에 따라 바뀝니다). ${CHECKED} 확인.`,
   },
   {
     q: "가이유칸에 물품보관함이 있나요?",
@@ -328,7 +348,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "연말연시에는 가이유칸 입장료가 더 비싼가요?",
-    a: `방문 날짜의 요금을 캘린더에서 확인하세요. ${CHECKED}에 확인한 공식 페이지에는 11월부터 연말연시까지의 요금이 별도로 명시되어 있지 않고, 날짜별 요금은 입장료 캘린더에만 표시됩니다. 운영사가 공개하는 것은 요금이 높은 날의 규칙입니다. 성인 ¥3,200인 날은 15:00 이후 입장분만 예약할 수 있고, 성인 ¥3,500인 날은 예약을 받지 않습니다. 방문 날짜가 연휴 기간이라면 약 30일 전 전자 티켓 예매가 시작되는 대로 확인하세요.`,
+    a: `네. ${RECHECKED}에 확인한 캘린더에서 12월 26~28일과 1월 1~2일은 성인 ¥3,200(어린이 ¥1,650)이며 온라인 예약은 15:00 이후 입장분만 가능하고, 12월 29~31일은 ¥3,500(어린이 ¥1,800)으로 예약을 받지 않아 당일 매표소에서만 살 수 있으며 운영 시간은 8:30~20:30입니다. 12월 25일과 1월 3일은 ¥2,900입니다.`,
   },
   {
     q: "가이유칸까지 어떻게 가나요?",
@@ -344,7 +364,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "어린아이와 함께 가이유칸에 가도 괜찮을까요?",
-    a: `오사카의 주요 관광지 중에서 가족이 방문하기 쉬운 곳이며, 주의할 점은 즐길 거리보다 실용적인 부분입니다. 3세 미만은 무료이고 3세 이상은 ¥700~800이며, 관람 동선은 복잡하지 않은 단방향 한 코스이고, 태평양 수조의 고래상어와 남극 펭귄처럼 대표 전시가 어린아이들이 실제로 보고 싶어 하는 것들입니다. 건물에는 기저귀 교환대와 분유 조제용 온수기가 있는 베이비 케어 룸과 수유실이 있습니다. 일정에 반영할 점은 재입장 불가로 관람을 한 번에 끝내야 한다는 것과, 운영사가 안내하는 전체 관람 소요 시간 90~120분입니다. 확인한 공식 페이지에는 유모차 규정이 없으므로, 미리 알아야 한다면 입구에서 문의하세요. 요금과 시설은 ${CHECKED}에 확인했습니다.`,
+    a: `오사카의 주요 관광지 중에서 가족이 방문하기 쉬운 곳이며, 주의할 점은 즐길 거리보다 실용적인 부분입니다. 3세 미만은 무료이고 3세 이상은 날짜에 따라 ¥700~900이며, 관람 동선은 복잡하지 않은 단방향 한 코스이고, 태평양 수조의 고래상어와 남극 펭귄처럼 대표 전시가 어린아이들이 실제로 보고 싶어 하는 것들입니다. 건물에는 기저귀 교환대와 분유 조제용 온수기가 있는 베이비 케어 룸과 수유실이 있습니다. 일정에 반영할 점은 재입장 불가로 관람을 한 번에 끝내야 한다는 것과, 운영사가 안내하는 전체 관람 소요 시간 90~120분입니다. 확인한 공식 페이지에는 유모차 규정이 없으므로, 미리 알아야 한다면 입구에서 문의하세요. 요금과 시설은 ${CHECKED}에 확인했습니다.`,
   },
   {
     q: "비 오는 날 오사카에서 가이유칸에 가도 괜찮을까요?",
@@ -525,15 +545,17 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              오사카 가이유칸 입장권은 성인 ¥2,700~¥3,200, 초·중학생 ¥1,400~¥1,650, 3세 이상 유아 ¥700~¥800이고 3세
-              미만은 무료입니다
-            </strong>
-            . 수족관의 변동 요금제에 따라 날짜마다 요금이 정해지므로 혼잡한 날일수록 입장료가 상한선에 가까워집니다(kaiyukan.com,{" "}
-            2026-11-30 확인). 가이유칸은 혼잡도 예측 정보를 제공하지 않지만, 성인 ¥3,200인 날은 15:00 이후 입장분만 온라인으로 예약할 수 있고
-            ¥3,500인 날은 예약을 받지 않아 가장 붐비는 날을 알 수 있습니다. 날짜와 시간을 지정해 입장하며, 예매가 필수는 아니지만 매표소는 당일 입장권만 판매하고 원하는
-            시간대의 입장권이 매진될 수 있으므로, 약 30일 전부터 판매하는 공식 전자 티켓을 사는 것이 안전합니다. 가이유칸은
-            오사카 메트로 주오선 오사카코역 1번 출구에서 걸어서 약 5분이고, 수족관은 정해진 관람 동선을 따라 전체를 둘러보는 데
-            90~120분이 걸린다고 안내합니다.
+              가이유칸 입장권은 온라인 예약 시 성인 ¥2,700~¥3,200, 초·중학생 ¥1,400~¥1,650이고, 12월 29~31일 같은
+              성수일은 ¥3,500 / ¥1,800으로 당일 매표소에서만 판매합니다.
+            </strong>{" "}
+            당일 입장권은 개관부터 입장 마감까지 매표소에서 항상 팔지만 원하는 입장 시간이 없을 수 있으므로, 약 30일 전부터
+            판매하는 공식 날짜·시간 지정 전자 티켓이 더 안전합니다. 3세 이상 유아는 ¥700~¥900, 3세 미만은 무료이며, 12월~2월에는
+            날짜에 따라 8:30~10:30에 문을 열고 20:00에 닫습니다(kaiyukan.com 입장료·운영 시간 캘린더, {RECHECKED} 확인).
+          </p>
+          <p className={styles.bodyText}>
+            가이유칸은 혼잡도 예측 정보를 제공하지 않지만, 성인 ¥3,200인 날은 15:00 이후 입장분만 온라인으로 예약할 수 있어 가장
+            붐비는 날을 알 수 있습니다. 가이유칸은 오사카 메트로 주오선 오사카코역 1번 출구에서 걸어서 약 5분이고, 수족관은 정해진
+            관람 동선을 따라 전체를 둘러보는 데 90~120분이 걸린다고 안내합니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -577,7 +599,7 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>성인 입장료</p>
-                <p className={styles.verdictStatValue}>¥2,700~3,200, 날짜별</p>
+                <p className={styles.verdictStatValue}>¥2,700~3,500, 날짜별</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>관람 소요 시간</p>
@@ -594,8 +616,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             </div>
             <p className={styles.verdictText}>
               <strong>요약:</strong> 오사카 가이유칸 입장료는 고정 요금이 아닙니다. 변동 요금제를 운영하므로
-              성인은 날짜에 따라 <strong>¥2,700~¥3,200</strong>, 초·중학생은 <strong>¥1,400~1,650</strong>, 3세 이상
-              유아는 <strong>¥700~800</strong>을 내고, 3세 미만은 무료입니다. 입장 시간이 정해지고 방문일 약{" "}
+              성인은 날짜에 따라 <strong>¥2,700~¥3,200</strong>(매표소 전용 성수일 ¥3,500), 초·중학생은{" "}
+              <strong>¥1,400~1,800</strong>, 3세 이상 유아는 <strong>¥700~900</strong>을 내고, 3세 미만은 무료입니다. 입장 시간이 정해지고 방문일 약{" "}
               <strong>30일</strong> 전부터 판매하는 공식 날짜·시간 지정 전자 티켓을 사세요. 매표소는 당일 입장권만 판매하므로,
               전자 티켓을 이용하면 매표소에 줄을 서지 않고 입장할 수 있습니다. 관람 시간은 <strong>90~120분</strong>(수족관이
               안내하는 전체 관람 소요 시간)을 잡고, <strong>2026년 6월 15일부터 재입장이 불가능</strong>해졌으므로 관람을 한 번에 끝내는
@@ -633,7 +655,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           <span className={styles.sectionLabel}>요금</span>
           <h2 className={styles.sectionTitle}>2026년 가이유칸 입장료는 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            가이유칸 입장료는 날짜에 따라 성인 ¥2,700~¥3,200, 어린이 ¥1,400~¥1,650입니다. 가이유칸은 입장료가 변동
+            가이유칸 입장료는 예약 가능한 날 성인 ¥2,700~¥3,200, 어린이 ¥1,400~¥1,650이고, 매표소 전용 성수일은 ¥3,500 /
+            ¥1,800입니다. 가이유칸은 입장료가 변동
             요금(入館料は変動価格)이라고 안내하며, 방문 날짜의 요금은 입장료 캘린더에 표시됩니다. 연령별 입장권 종류는
             다음과 같습니다.
           </p>
@@ -642,16 +665,15 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             rows={priceRows.map((r) => [r.ticket, r.who, <span key="p" style={{ whiteSpace: "nowrap" }}>{r.price}</span>, r.what])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {BANDS_CHECKED_ISO} —{" "}
+            최종 확인: {RECHECKED_ISO} —{" "}
             <a href={OFFICIAL.bands} target="_blank" rel="noopener">kaiyukan.com/info/group/</a>(요금 범위와 예약 안내),{" "}
-            {CHECKED_ISO} — <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>
-            (변동 요금, 입장료 캘린더, 장애인 요금),{" "}
+            <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>
+            (¥3,500 요금을 포함한 입장료 캘린더). {CHECKED_ISO} — 장애인 요금,{" "}
             <a href={OFFICIAL.santaMaria} target="_blank" rel="noopener">suijo-bus.osaka/intro/santamaria/</a>(세트 입장권).
           </p>
           <p className={styles.bodyText} style={noteStyle}>
-            요금 범위가 명시된 페이지는 단체 예약 안내 페이지이며, 일반 입장권 페이지는 캘린더에서 날짜를 골라야 정확한 요금을
-            보여 줍니다. 확인한 페이지에는 11월부터 연말연시까지의 요금이 별도로 명시되어 있지 않으므로, 연휴 날짜는 캘린더에서
-            직접 확인하세요. 요금은 바뀔 수 있으니 구매 전에 방문 날짜의 요금을 확인하세요. 일본 각지의 입장료는 확인 날짜와
+            단체 예약 안내 페이지에는 예약 가능한 ¥2,700~¥3,200 범위가 적혀 있고, 입장료 캘린더에는 매표소 전용 ¥3,500인 날을
+            포함해 날짜별 요금이 표시됩니다. 요금은 바뀔 수 있으니 구매 전에 방문 날짜의 요금을 확인하세요. 일본 각지의 입장료는 확인 날짜와
             함께{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
               일본 관광지 입장권 가격표(영어)
@@ -666,6 +688,35 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           <p className={styles.bodyText} style={noteStyle}>
             클룩 요금도 날짜에 따라 달라지므로, 결제 전에 방문 날짜의 상품 페이지와 취소 규정을 확인하세요.
           </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>겨울 날짜</span>
+          <h2 className={styles.sectionTitle}>12월·1월·2월 가이유칸 입장료는 얼마인가요?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            대부분 성인 ¥2,800, 어린이 ¥1,400이고, 가장 한산한 평일은 ¥2,700, 2026년 12월 29~31일과 2027년 2월 23일은
+            ¥3,500(매표소 전용)입니다. 2027년 1월 13~14일은 휴관입니다.
+          </p>
+          <Table
+            head={["날짜", "성인", "어린이", "운영 시간", "구매 방법"]}
+            rows={winterRows.map((r, i) => [
+              i === 0 ? <strong key="d">{r.dates}</strong> : r.dates,
+              <span key="a" style={{ whiteSpace: "nowrap" }}>{r.adult}</span>,
+              <span key="c" style={{ whiteSpace: "nowrap" }}>{r.child}</span>,
+              r.hours,
+              r.booking,
+            ])}
+          />
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {RECHECKED_ISO} — <a href={OFFICIAL.calendar} target="_blank" rel="noopener">kaiyukan.com/info/ticket/kaiyukan/</a>
+            (입장료 캘린더), <a href={OFFICIAL.hours} target="_blank" rel="noopener">kaiyukan.com/info/hours/</a>(운영 시간 캘린더).
+            2027년 3월은 아직 공개되지 않았습니다. 3세 이상 유아는 ¥700이며, ¥3,200인 날 ¥800, ¥3,500인 날 ¥900입니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              클룩에서 원하는 날짜의 가이유칸 티켓 보기 →
+            </KlookLink>
+          </div>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -730,9 +781,9 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             <a href={OFFICIAL.night} target="_blank" rel="noopener">kaiyukan.com/program/night/</a>.
           </p>
           <p className={styles.bodyText}>
-            운영 시간은 요금과 같은 캘린더에 날짜별로 공개되며, 사이트는 방문 날짜를 직접 확인하라고 안내합니다. 일반적으로{" "}
-            <strong>10:00에 문을 열고 20:00에 닫으며 입장 마감은 1시간 전</strong>이고, 1월과 2월에는 일부 휴관일이
-            있습니다({SET_CHECKED} 확인). 17:00부터는 야간 프로그램으로 조명과 음악이 바뀝니다. 같은 입장권으로 같은 수조를
+            운영 시간은 요금과 같은 캘린더에 날짜별로 공개되며, 사이트는 방문 날짜를 직접 확인하라고 안내합니다. 2026년 12월~2027년 2월
+            캘린더에서는 <strong>8:30~10:30에 문을 열고 20:00에 닫으며 입장 마감은 1시간 전</strong>(12월 29~31일은 20:30)이고,
+            휴관일은 2027년 1월 13~14일뿐입니다({RECHECKED} 확인). 17:00부터는 야간 프로그램으로 조명과 음악이 바뀝니다. 같은 입장권으로 같은 수조를
             보는 시간이며, 가장 붐비는 날에 입장료 캘린더가 안내하는 오후 시간대입니다.
           </p>
         </section>

@@ -85,9 +85,18 @@ const CHECKED = checkedLabel(CHECKED_ISO);
  * jreast.co.jp en/multi/nex/tickets/ (Tōkyō ¥3,140; Shinagawa/Shibuya/Shinjuku ¥3,330; Yokohama ¥4,480;
  * Round Trip ¥5,200 within 14 days), multi/en/nex/ ("takes just 53 minutes" to Tōkyō). All unchanged.
  */
-const SKYLINER_CHECKED_ISO = "2026-11-28";
+/**
+ * 7 Dec 2026 re-read (task jtk-20261207-C01, CTR pass 4): keisei.co.jp us/tickets/coupon.php (¥2,580 standard,
+ * ¥2,310 / ¥4,500 discount, ¥5,160 standard return, child ¥1,290 / ¥1,150, "as little as 36 minutes"),
+ * jp/skyliner/ticket.php ([IC]¥1,267 / [磁気]¥1,280 + ライナー料金 ¥1,300), us/skyliner/ ("in just 41 minutes").
+ * jreast.co.jp en/multi/nex/tickets/ (Tōkyō ¥3,140; Shinagawa/Shibuya/Shinjuku ¥3,330; Yokohama ¥4,480;
+ * Ōfuna ¥4,810), en/multi/nex/ ("takes just 53 minutes"), multi/pass/nex.html (¥5,200 / ¥2,600, 14 days;
+ * regular returns ¥6,280 / ¥6,660 / ¥8,960). All unchanged. The 6–8 Nov service notice is past and was removed.
+ * Question H1 + conclusion table at the top; title = H1 = og:title = headline.
+ */
+const SKYLINER_CHECKED_ISO = "2026-12-07";
 const SKYLINER_CHECKED = checkedLabel(SKYLINER_CHECKED_ISO);
-const NEX_CHECKED_ISO = "2026-11-28";
+const NEX_CHECKED_ISO = "2026-12-07";
 const NEX_CHECKED = checkedLabel(NEX_CHECKED_ISO);
 const KEISEI_TICKET_URL = "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php";
 const KEISEI_DISCOUNT_URL = "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/tickets/coupon.php";
@@ -227,15 +236,15 @@ const FAQ_SCHEMA_COUNT = 5;
 
 const faqItems = [
   {
-    q: "Which is faster, Skyliner or N'EX?",
+    q: "Skyliner or N'EX: which is faster?",
     a: `The Skyliner, to its own stops: Keisei puts it at as little as 36 minutes from Narita Airport Terminal 2·3 to Nippori and 41 minutes to Keisei-Ueno, with three services an hour. JR East's fastest Narita Express (N'EX) takes 53 minutes from Narita Airport to Tokyo Station. For Tokyo Station, Shinjuku, Shibuya or Yokohama the N'EX arrives with no change, while the Skyliner needs a transfer to JR at Nippori, so the time saved can disappear in the change. Checked on keisei.co.jp and jreast.co.jp on ${NEX_CHECKED}.`,
   },
   {
-    q: "Is the Skyliner or N'EX better from Narita?",
+    q: "NEX vs Skyliner: which is better from Narita?",
     a: `It depends on your station: the Skyliner for Ueno and Nippori, the N'EX for Tokyo Station, Shinjuku, Shibuya and Yokohama. To its own two stops the Skyliner is faster: Keisei puts it at 36 minutes from Narita Terminal 2·3 to Nippori and 41 minutes to Keisei-Ueno, against JR East's 53 minutes from Narita Airport to Tokyo Station on the Narita Express (N'EX, often typed NEX). For Tokyo Station, Shinjuku, Shibuya or Yokohama the N'EX arrives with no change, while the Skyliner needs a transfer to JR at Nippori — Keisei's own Skyliner + JR figure to Tokyo Station is 47 minutes, excluding the change. JR East publishes no single N'EX time to Shinjuku or Shibuya. The 36-, 41- and 53-minute figures checked on keisei.co.jp and jreast.co.jp on ${NEX_CHECKED}; the Skyliner + JR figure on Keisei's route page on ${CHECKED}.`,
   },
   {
-    q: "Which is cheaper, Skyliner or N'EX?",
+    q: "Skyliner or N'EX: which is cheaper?",
     a: `One way, the Skyliner: ¥2,580 to Ueno or Nippori, or ¥2,310 with Keisei's online discount, against ¥3,140 for the N'EX to Tokyo Station and ¥3,330 to Shinjuku or Shibuya. For a round trip by a foreign passport holder the gap closes: Keisei's online return is ¥4,500, and JR East's N'EX TOKYO Round Trip Ticket is ¥5,200 for one ride in and one ride out within 14 days, to or from any JR station in its Tokyo area. If your hotel is on the west side, the Skyliner plus a JR or subway ride from Nippori adds a fare the N'EX ticket already includes. Fares checked on keisei.co.jp and jreast.co.jp on ${NEX_CHECKED}.`,
   },
   {
@@ -255,10 +264,6 @@ const faqItems = [
     a: `By train, Keisei's Access Express: it uses the same Narita Sky Access line as the Skyliner without the ¥1,300 Liner ticket, and reaches Asakusa in 50 minutes with no change. The trade-off is ordinary commuter seating with no guaranteed seat or dedicated luggage space. If you want a guaranteed seat, the cheapest is the Skyliner at ¥2,310 with Keisei's online discount. The Airport Limousine Bus is ¥3,100 to Tokyo Station and ¥3,600 to Shinjuku (read on ${BUS_CHECKED}), dearer than either train but with your bags in the hold.`,
   },
   {
-    q: "Is the N'EX running normally in November 2026?",
-    a: `Not on every day. JR East's N'EX pages carry a notice that some Narita Express services are cancelled from Friday 6 November to Sunday 8 November 2026, linked to its Yokosuka tunnel works page. If you land on those dates, check that page before you book; the Skyliner is not affected by that notice. Read on ${CHECKED}.`,
-  },
-  {
     q: "Can I use the N'EX TOKYO Round Trip Ticket to go Tokyo → Narita first?",
     a: `No. JR East states the first ride must be Narita Airport → the Tokyo area and the second the Tokyo area → Narita Airport, within 14 days; the reverse order is not allowed. The two stations do not have to match, so you can arrive at Shinjuku and leave from Tokyo Station, and you can change to another JR train within the area without leaving the gates. Pick-up is only at Narita Airport Terminal 1 or Terminal 2·3 station, with your passport. Read on ${CHECKED}.`,
   },
@@ -270,9 +275,12 @@ const faqItems = [
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
-const TITLE = "Skyliner vs N'EX (2026): Which Is Faster & Cheaper to Tokyo?";
+// 7 Dec 2026 (C01, 4th CTR pass): the question form, as the H1. The query is "nex vs skyliner", carried in
+// the description and the first sentence; the top results lead with "N'EX vs Skyliner" / "Narita Express vs
+// Keisei Skyliner: which is better".
+const TITLE = "Skyliner or N'EX: Which Is Faster and Cheaper? (2026)";
 const DESC =
-  "Skyliner vs N'EX (NEX) from Narita: Skyliner ¥2,580, 41 min to Ueno; N'EX ¥3,140, 53 min to Tokyo Station, ¥3,330 to Shinjuku. Which train for your hotel.";
+  "NEX vs Skyliner from Narita: Skyliner ¥2,580, 41 min to Ueno; N'EX ¥3,140, 53 min to Tokyo Station, ¥3,330 to Shinjuku. Fare, time and stops in one table.";
 
 export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -321,7 +329,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport", item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "Skyliner vs N'EX", item: URL },
+                { "@type": "ListItem", position: 4, name: "Skyliner or N'EX", item: URL },
               ],
             }),
           }}
@@ -343,7 +351,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Skyliner vs N&apos;EX</span>
+          <span className={styles.breadCurrent}>Skyliner or N&apos;EX</span>
         </div>
       </div>
 
@@ -352,7 +360,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Skyliner vs N&apos;EX (2026): <br />Which Is Faster and Cheaper to Tokyo?
+            Skyliner or N&apos;EX: <br />Which Is Faster and Cheaper? (2026)
           </h1>
           <p className={styles.heroSubtitle}>
             NEX vs Skyliner, settled by hotel area: one runs to Ueno, the other to Tokyo Station, Shinjuku, Shibuya and Yokohama. The
@@ -382,13 +390,46 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         {/* Lead — one destination per sentence, numbers first. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>The Keisei Skyliner is both faster and cheaper to its own stops: 41 minutes from
-            Narita Terminal 2·3 to Ueno for ¥2,580 (¥2,310 bought online), against 53 minutes and
-            ¥3,140 on the Narita Express (N&apos;EX) to Tokyo Station.</strong> Take the Skyliner if
-            your hotel is near Ueno or Nippori; take the N&apos;EX for Tokyo Station, Shinjuku or
-            Shibuya (¥3,330 with no change, where the Skyliner needs a JR transfer at Nippori),
-            Yokohama (¥4,480), or if you hold a JR Pass. Fares and times from keisei.co.jp and
-            jreast.co.jp, last checked {NEX_CHECKED_ISO}.
+            <strong>NEX vs Skyliner: the Keisei Skyliner is both faster and cheaper to its own stops,
+            41 minutes from Narita Terminal 2·3 to Ueno for ¥2,580 (¥2,310 bought online), against 53
+            minutes and ¥3,140 on the Narita Express (N&apos;EX) to Tokyo Station.</strong> The N&apos;EX
+            is the one to take for Tokyo Station, Shinjuku or Shibuya (¥3,330 with no change, where the
+            Skyliner needs a JR transfer at Nippori), Yokohama (¥4,480), or with a JR Pass, which covers
+            the N&apos;EX but not the Skyliner. For a round trip on a foreign passport, the Skyliner
+            online return is ¥4,500 and the N&apos;EX TOKYO Round Trip Ticket ¥5,200.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Narita → Tokyo", "Adult fare, one way", "Fastest time", "Goes to, no change", "JR Pass"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Answer", "Skyliner, ¥560 less than N'EX to Tokyo", "Skyliner, to its own stops (41 vs 53 min)","Ueno side: Skyliner · Tokyo Stn, Shinjuku, Shibuya, Yokohama: N'EX", "N'EX only"],
+                    ["Keisei Skyliner", "¥2,580 (¥2,310 online)", "41 min to Ueno; 36 min to Nippori", "Nippori, Keisei-Ueno", "Not valid"],
+                    ["Narita Express (N'EX)", "¥3,140 Tokyo; ¥3,330 Shinjuku / Shibuya; ¥4,480 Yokohama", "53 min to Tokyo Station", "Tokyo, Shinagawa, Shibuya, Shinjuku, Yokohama", "Valid, reserved seat free"],
+                  ].map((r, i) => (
+                    <tr key={r[0]} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : undefined}>
+                      {r.map((c, j) => (
+                        <td key={j} className={j === 0 ? styles.tdProvider : undefined} style={j === 0 ? undefined : { fontSize: "0.86rem" }}>
+                          {c}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {NEX_CHECKED_ISO} ·{" "}
+            <a href={KEISEI_DISCOUNT_URL} target="_blank" rel="noopener">{KEISEI_DISCOUNT_URL}</a> ·{" "}
+            <a href={JR_NEX_TICKETS_URL} target="_blank" rel="noopener">{JR_NEX_TICKETS_URL}</a>
           </p>
           <div className={styles.pickCtaRow} style={{ marginBottom: "0.5rem" }}>
             <KlookLink href={keiseiSkylinerUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -461,16 +502,6 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
           </div>
         </div>
 
-        {/* Notice */}
-        <div className={styles.disclosure}>
-          <p className={styles.disclosureText}>
-            <strong>6–8 November 2026:</strong> JR East&apos;s N&apos;EX pages carry a notice that
-            some Narita Express services are cancelled from Friday 6 to Sunday 8 November 2026
-            because of tunnel works. Landing on those dates? Check JR East&apos;s notice before you
-            book. Read on {CHECKED}.
-          </p>
-        </div>
-
         <EsimCtaTop />
 
         <section className={styles.bodySection}>
@@ -508,7 +539,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         {/* Head-to-head table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Head-to-head</span>
-          <h2 className={styles.sectionTitle}>Skyliner vs N&apos;EX: Which Is Faster and Cheaper?</h2>
+          <h2 className={styles.sectionTitle}>How Do the Skyliner and N&apos;EX Compare Side by Side?</h2>
           <p className={styles.bodyText}>
             The Skyliner, on both counts, as far as Ueno: 41 minutes for ¥2,580 against the
             N&apos;EX&apos;s 53 minutes for ¥3,140 to Tokyo Station. The N&apos;EX wins only where
@@ -577,7 +608,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         {/* By destination */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>By destination</span>
-          <h2 className={styles.sectionTitle}>Which Train for Your Hotel?</h2>
+          <h2 className={styles.sectionTitle}>Which Train Should You Take for Your Hotel?</h2>
           <p className={styles.bodyText}>
             Ueno and Nippori: the Skyliner. Tokyo Station, Shinjuku, Shibuya and Yokohama: the N&apos;EX.
             Ikebukuro and Asakusa are the two where the cheaper Keisei options win even though neither
@@ -622,7 +653,11 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         {/* Alternatives */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The other options</span>
-          <h2 className={styles.sectionTitle}>Skyliner vs N&apos;EX vs Access Express vs Limousine Bus</h2>
+          <h2 className={styles.sectionTitle}>What Else Runs from Narita: Access Express or Limousine Bus?</h2>
+          <p className={styles.bodyText}>
+            The Access Express is the cheapest train (no ¥1,300 Liner ticket, 50 minutes to Asakusa) and the
+            Limousine Bus the only option that takes your cases in the hold (¥3,100 to Tokyo Station).
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

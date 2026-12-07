@@ -109,7 +109,7 @@ export default function LegolandDiscoveryOsakaTicketsPage({ updated }: { updated
         <p className={styles.bodyText}>
           For more with children in Osaka, see <Link href="/guides/attractions/kids-plaza-osaka-tickets" style={linkStyle}>Kids Plaza Osaka</Link> and
           <Link href="/guides/attractions/things-to-do-osaka" style={linkStyle}>things to do in Osaka</Link>. The aquarium next door is
-          <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Kaiyukan</Link>; compare the
+          Kaiyukan (<Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={linkStyle}>Kaiyukan tickets: adult ¥2,700–3,500 by date</Link>); compare the
           <Link href="/guides/attractions/legoland-discovery-center-tokyo-tickets" style={linkStyle}>Tokyo centre</Link> and <Link href="/guides/attractions/legoland-japan-tickets" style={linkStyle}>LEGOLAND Japan</Link>.
         </p>
       }
