@@ -836,8 +836,8 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
             works the break-even for longer trips, and{" "}
             <Link href="/guides/transport/tokyo-to-kyoto" style={{ color: "var(--text)", fontWeight: 600 }}>Tokyo to Kyoto</Link>{" "}
             compares the train with the bus. With five more days, our{" "}
-            <Link href="/guides/attractions/japan-10-day-itinerary" style={{ color: "var(--text)", fontWeight: 600 }}>10-day Japan itinerary</Link>{" "}
-            adds Osaka and a choice of Hiroshima, Kanazawa or Takayama, and sums each route&apos;s JR fares
+            <Link href="/guides/attractions/japan-10-day-itinerary" style={{ color: "var(--text)", fontWeight: 600 }}>Japan itinerary 10 days</Link>{" "}
+            plan adds Osaka, Hakone, Nara and a choice of Hiroshima, Kanazawa or Takayama, and sums each route&apos;s JR fares
             against the ¥53,000 pass.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -923,7 +923,7 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
               { href: "/guides/attractions/tokyo-5-day-itinerary", title: "Tokyo 5-Day Itinerary (2026): 5 Days in Tokyo, Day by Day" },
               { href: "/guides/attractions/japan-first-time-itinerary", title: "First Time Japan Itinerary (2026): 9 Days, Day by Day" },
               { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "Tokyo Kyoto Osaka Itinerary (2026): 7 Days in Japan, Day by Day" },
-              { href: "/guides/attractions/japan-10-day-itinerary", title: "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math" },
+              { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days 2026: Tokyo, Kyoto, Osaka Day by Day" },
               { href: "/guides/attractions/where-to-stay-in-kyoto", title: "Where to Stay in Kyoto" },
               { href: "/guides/money/japan-travel-budget", title: "Japan Travel Budget" },
             ].map((r) => (

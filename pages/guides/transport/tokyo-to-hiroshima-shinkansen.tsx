@@ -1308,7 +1308,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka &amp; Hakone (2026)</p>
+                <p className={styles.relatedTitle}>Japan Itinerary 10 Days 2026: Tokyo, Kyoto, Osaka Day by Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

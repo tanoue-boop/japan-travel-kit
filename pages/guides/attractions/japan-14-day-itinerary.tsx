@@ -1625,8 +1625,8 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
             If your trip is shorter, our{" "}
             <Link href="/guides/attractions/tokyo-3-day-itinerary">Tokyo 3 day itinerary</Link> is the
             first five days of this plan compressed into three. With ten days rather than fourteen, our{" "}
-            <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link>{" "}
-            keeps Tokyo, Hakone, Kyoto, Nara and Osaka on three hotel bases, turns Hiroshima into a
+            <Link href="/guides/attractions/japan-10-day-itinerary">Japan itinerary 10 days</Link>{" "}
+            plan keeps Tokyo, Hakone, Kyoto, Nara and Osaka on three hotel bases (nine nights: 4 / 3 / 2), turns Hiroshima into a
             shinkansen day trip from Osaka and drops the mountain night. The city round-ups for{" "}
             <Link href="/guides/attractions/things-to-do-tokyo">Tokyo</Link>,{" "}
             <Link href="/guides/attractions/things-to-do-kyoto">Kyoto</Link> and{" "}
@@ -2346,7 +2346,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka &amp; Hakone (2026)</p>
+                <p className={styles.relatedTitle}>Japan Itinerary 10 Days 2026: Tokyo, Kyoto, Osaka Day by Day</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

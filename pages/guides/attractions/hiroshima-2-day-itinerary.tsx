@@ -962,7 +962,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
               { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct" },
               { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "Osaka to Hiroshima Shinkansen (2026): Time and Price" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
-              { href: "/guides/attractions/japan-10-day-itinerary", title: "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math" },
+              { href: "/guides/attractions/japan-10-day-itinerary", title: "Japan Itinerary 10 Days 2026: Tokyo, Kyoto, Osaka Day by Day" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className={styles.relatedCard}>

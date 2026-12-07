@@ -120,7 +120,9 @@ const OWN = checkedLabel(OWN_CHECKED);
 // ¥53,000 / ¥84,000 (the post-1-October-2026 figures), Green ¥70,000 / ¥74,000 — unchanged.
 // Re-read 29 Nov 2026 (task-jtk-20261129-R02): Exchange Order ¥53,000 / ¥84,000 / ¥105,000,
 // online ¥50,000 / ¥80,000 / ¥100,000, Green ¥74,000 / ¥70,000 — unchanged.
-const PASS_CHECKED_ISO = "2026-11-29";
+// Re-read 7 Dec 2026 (task-jtk-20261207-R07): Exchange Order ¥53,000 / ¥84,000 / ¥105,000,
+// online ¥50,000 / ¥80,000 / ¥100,000 — unchanged.
+const PASS_CHECKED_ISO = "2026-12-07";
 const PASS_CHECKED = checkedLabel(PASS_CHECKED_ISO);
 
 /** JR Central's Tokaido figures and the Kyoto–Osaka times, from the 25 Oct 2026 read. */
@@ -1502,6 +1504,79 @@ const seasonRows = [
   },
 ];
 
+/**
+ * Winter (December–February) swap rows for the day-by-day table, added 7 Dec 2026
+ * (task-jtk-20261207-R07). Read that day: Hakone Ropeway hours and the Sounzan–Owakudani
+ * inspection closure (hakonenavi.jp ropeway page and status_information), Todai-ji's
+ * Daibutsu-den hours (todaiji.or.jp/en/information/), Tokyo sunset (NAOJ koyomi s1312).
+ * The other rows reuse this page's dated season reads.
+ */
+const winterRows = [
+  {
+    day: "Days 1–10 (the route)",
+    base: "Same three bases",
+    swap: "Keep Route A, or take Route C for snow: Takayama and Shirakawa-go, with the Shirakawa-go light-up on 11, 17, 24 and 31 January 2027 (advance reservation only; the village's extra light-up lodging sold out on 26 November 2026)",
+    move: "Nozomi and every Hida seat are reserved-only 25 Dec 2026 – 5 Jan 2027",
+    book: "Shinkansen seats; on Route C the Hida and the Shirakawa-go bus seats, or a light-up tour",
+    source: "railway.jr-central.co.jp / shirakawa-go.gr.jp",
+    checked: "2026-12-07",
+  },
+  {
+    day: "Day 2",
+    base: "Tokyo (west)",
+    swap: "Tokyo sunset is 16:28 in early December (16:32 on 22 December), so the SHIBUYA SKY sunset slot is mid-afternoon; Meiji Jingu first, the rest after dark",
+    move: "Unchanged",
+    book: "A SHIBUYA SKY slot ending before about 16:30",
+    source: "eco.mtk.nao.ac.jp (NAOJ)",
+    checked: "2026-12-07",
+  },
+  {
+    day: "Day 3",
+    base: "Tokyo (east)",
+    swap: "Senso-ji's main hall opens at 06:30 from October to March, not 06:00",
+    move: "Unchanged",
+    book: "Unchanged — teamLab Planets slot",
+    source: "senso-ji.jp",
+    checked: "2026-10-21",
+  },
+  {
+    day: "Day 5",
+    base: "Hakone → Kyoto",
+    swap: "Hakone Ropeway runs 9:00–16:15 in December and January (17:00 the rest of the year); Sounzan–Owakudani is shut for inspection until 24 December 2026 with a substitute bus, so reach Owakudani from Togendai on Lake Ashi. Start Hakone by 10:00 and take the shinkansen west after dark",
+    move: "Romancecar, then Odawara → Kyoto; the substitute bus may stop for wind or snow",
+    book: "Hakone Freepass; Romancecar and shinkansen seats",
+    source: "hakonenavi.jp",
+    checked: "2026-12-07",
+  },
+  {
+    day: "Day 7",
+    base: "Nara (day trip)",
+    swap: "Todai-ji's Daibutsu-den is open 8:00–17:00 in December, so Nara before Kasuga Taisha and back to Kyoto by dark",
+    move: "Unchanged",
+    book: "Nothing",
+    source: "todaiji.or.jp",
+    checked: "2026-12-07",
+  },
+  {
+    day: "Day 8",
+    base: "Kyoto → Osaka",
+    swap: "No Sagano Romantic Train 30 December 2026 – 28 February 2027: Arashiyama is the bamboo grove, Tenryu-ji and the bridge",
+    move: "Unchanged",
+    book: "Nothing for Arashiyama in those weeks",
+    source: "sagano-kanko.co.jp",
+    checked: "2026-10-29",
+  },
+  {
+    day: "Day 9",
+    base: "Hiroshima or Osaka",
+    swap: "The Peace Memorial Museum closes at 18:00 from December to February and is shut 30–31 December; Osaka Castle's keep is shut 28 December – 1 January, so on those dates Day 9 is Hiroshima or Universal Studios Japan",
+    move: "Unchanged",
+    book: "Shinkansen seats or the Kansai-Hiroshima Area Pass",
+    source: "hpmmuseum.jp / osakacastle.net",
+    checked: "2026-11-08",
+  },
+];
+
 /** The five bookings to settle first, all existing Klook constants. */
 const bookFirstItems: KlookTripPrepItem[] = [
   {
@@ -1555,7 +1630,10 @@ const bookFirstItems: KlookTripPrepItem[] = [
 ];
 
 /**
- * FAQ set to the five questions in task-jtk-20261129-R02 (29 Nov 2026): enough /
+ * 7 Dec 2026 (task-jtk-20261207-R07): enough / JR Pass / winter route / cost / pre-book,
+ * the task's four question H2s plus the booking list; "best month" moved into the winter
+ * answer and "where to stay" left to the nights table.
+ * Was: the five questions in task-jtk-20261129-R02 (29 Nov 2026): enough /
  * best month / budget per day / where to stay / pre-book list. The R06 questions on
  * the JR Pass and on Hiroshima or Hakone are now answered by the route and JR Pass
  * sections, which carry the same figures.
@@ -1566,16 +1644,16 @@ const faqItems = [
     a: `Yes for Tokyo, Kyoto and Osaka plus one more region. The 10-day Japan itinerary on this page is nine nights split Tokyo 4, Kyoto 3 and Osaka 2, with Hakone on the way west, Nara as a day trip and Hiroshima and Miyajima as a shinkansen day trip from Osaka (Route A). Kanazawa (Route B) or Takayama and Shirakawa-go (Route C) fit instead of Hiroshima by taking one Tokyo night and one Kyoto night, not on top of it. The long trains are Tokyo to Kyoto, about 130 minutes, and Shin-Osaka to Hiroshima, about 1 hour 20 minutes each way. Fitting two of the three extra regions needs our 14-day plan.`,
   },
   {
-    q: "What is the best month for a 10-day Japan itinerary?",
-    a: `Late October to early December for Route A: the official Kyoto City guide lists past peak autumn colour between 30 October and 11 December (kyoto.travel, read 9 November 2026). January suits Routes B and C if you want the winter light-up at Shirakawa-go, which 2027 light-up runs on 11, 17, 24 and 31 January with advance reservation only. Avoid building the trip around 25 December – 5 January unless you book early: every Nozomi and every Hida seat is reserved-only then, Osaka Castle's keep is shut 28 December – 1 January, and the Sagano Romantic Train does not run from 30 December to 28 February.`,
+    q: "Do you need a JR Pass for 10 days in Japan?",
+    a: `No. On Route A the JR trains cost ${fmtYen(PASS_A)} per adult as single tickets, against ¥53,000 for the 7-day JAPAN RAIL PASS as an Exchange Order (¥50,000 online, japanrailpass.net, checked 7 December 2026). Cheaper still is the ¥13,970 Tokyo–Kyoto shinkansen plus the ¥17,000 5-day Kansai-Hiroshima Area Pass for Days 6 to 10, ${fmtYen(F.tokyoKyoto + KANSAI_HIROSHIMA_PASS)} in all. The Kanazawa route's JR legs come to ${fmtYen(PASS_B)}, so the pass does not pay there either.`,
+  },
+  {
+    q: "What is the best 10-day Japan route in winter?",
+    a: "Route A still works from December to February, with the days moved earlier: Tokyo's sunset is 16:28 in early December (NAOJ) and the Hakone Ropeway runs 9:00–16:15 in December and January, with Sounzan–Owakudani shut for inspection until 24 December 2026 (hakonenavi.jp, read 7 December 2026). For snow, take Route C through Takayama and Shirakawa-go; the 2027 Shirakawa-go light-up is on 11, 17, 24 and 31 January with advance reservation only. Every Nozomi and Hida seat is reserved-only from 25 December 2026 to 5 January 2027, and the Sagano Romantic Train does not run from 30 December to 28 February.",
   },
   {
     q: "How much does 10 days in Japan cost per day?",
     a: `About ${yen(Math.round(STYLE_TOTAL.standardLow / 1000) * 100)}–${yen(Math.round(STYLE_TOTAL.standardHigh / 1000) * 100)} per person per day on a standard budget, or ${yen(STYLE_TOTAL.standardLow)}–${yen(STYLE_TOTAL.standardHigh)} (${usd(STYLE_TOTAL.standardLow)}–${usd(STYLE_TOTAL.standardHigh)}) for the ten days, excluding international flights. That is nine nights in ¥10,000–¥15,000 rooms, food, city transport and one paid sight a day on the same inputs as our Japan travel budget guide, plus ${yen(LONG_TRAINS)} for Route A's long trains (the Tokyo–Kyoto shinkansen, the Hakone Freepass and Romancecar surcharge, and the 5-day Kansai-Hiroshima Area Pass). A saving trip in rooms under ¥10,000 is under about ${yen(STYLE_TOTAL.save)}, and a comfort trip from about ${yen(STYLE_TOTAL.comfort)}.`,
-  },
-  {
-    q: "Where should you stay for 10 days in Japan?",
-    a: "Beside a station in each city, chosen around the moving days. On Route A: Shinjuku for the four Tokyo nights (the Romancecar to Hakone leaves from under it), Kyoto Station for three (the shinkansen arrives there and the Nara trains leave from it) and Namba for two (the Nankai terminus for Kansai Airport, and the Midosuji Line to Shin-Osaka for the Hiroshima day). Route B adds two nights by Kanazawa Station, where the Shirakawa-go bus leaves from the West Exit; Route C adds two in Takayama, near the station and the Nohi Bus Center.",
   },
   {
     q: "What should you book before a 10-day trip to Japan?",
@@ -1597,9 +1675,14 @@ export const getStaticProps = () => ({
 // and the JR Pass sum per route, which is what the top results share. The task's title
 // "10-Day Japan Itinerary (2026): 3 Routes, Costs & JR Pass Math" is 61 characters, so the
 // year loses its brackets (59). Was "Japan Itinerary 10 Days: Tokyo, Kyoto, Osaka & Hakone (2026)".
-const TITLE = "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math";
+// 7 Dec 2026 (task-jtk-20261207-R07): fourth attempt — the search order "japan itinerary
+// 10 days" first and "day by day" in the title, and H1 = TITLE as one string (Google was
+// showing the slug-like "japan 10 day itinerary" while title and H1 differed). The task's
+// "…Tokyo, Kyoto & Osaka Day by Day" is 61 characters, so "&" becomes a comma (60).
+// Was "10-Day Japan Itinerary 2026: 3 Routes, Costs & JR Pass Math".
+const TITLE = "Japan Itinerary 10 Days 2026: Tokyo, Kyoto, Osaka Day by Day";
 const DESC =
-  "Japan itinerary 10 days: Tokyo 4 nights, Kyoto 3, Osaka 2 + a Hiroshima day trip, or Kanazawa or Takayama. 10 day Japan itinerary tables and JR Pass math.";
+  "Japan itinerary 10 days: Tokyo 4 nights, Kyoto 3, Osaka 2 with Hakone, Nara and Hiroshima, a day-by-day table, winter swaps, costs and the JR Pass sum.";
 const ROUTE = "/guides/attractions/japan-10-day-itinerary";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
@@ -1685,15 +1768,14 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            10-Day Japan Itinerary (2026): <br />3 Routes, Costs &amp; JR Pass Math
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            Tokyo, Kyoto and Osaka plus Hiroshima, Kanazawa or Takayama &mdash; nine nights, day by
-            day, with the official fares for each route added up against the JR Pass.
+            Ten days in Japan for a first trip &mdash; nine nights, day by day, with a winter version,
+            the cost and the official fares added up against the JR Pass. Kanazawa and Takayama
+            routes included.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "3 routes compared", "JR Pass sum per route"].map((t) => (
+            {[`Updated ${updated.label}`, "Day-by-day table", "Winter swaps"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -1719,14 +1801,15 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>The best 10-day Japan itinerary for a first trip is Tokyo for 4 nights, Kyoto for 3
-              and Osaka for 2, with a Hiroshima and Miyajima day trip from Osaka on Day 9 (Route A).</strong>{" "}
-              Its JR legs add up to <strong>{fmtYen(PASS_A)}</strong> per adult on official single
-              fares &mdash; Tokyo to Kyoto ¥13,970, Shin-Osaka to Hiroshima ¥10,750 each way, plus Nara,
-              Osaka, Miyajima and the HARUKA &mdash; against <strong>¥53,000</strong> for a 7-day JR
-              Pass bought as an Exchange Order (¥50,000 online, japanrailpass.net, checked 29 November
-              2026), so the national pass does not pay. The 5-day Kansai-Hiroshima Area Pass at{" "}
-              <strong>¥17,000</strong> does: it covers the Day 6 to Day 10 trains, which cost {fmtYen(PASS_A - F.tokyoKyoto)} as single tickets.
+              <strong>A first 10-day Japan itinerary is 9 nights split Tokyo 4, Kyoto 3 and Osaka 2:
+              Days 1–4 in Tokyo, Hakone on Day 5 on the way west, Nara as a day trip on Day 7 and
+              Hiroshima and Miyajima as a day trip on Day 9, flying out from Kansai on Day 10 (Route A).</strong>{" "}
+              <strong>Its JR trains cost {fmtYen(PASS_A)} per adult as single tickets against ¥53,000
+              for a 7-day JR Pass, so buying separately is cheaper &mdash; and cheaper still at{" "}
+              {fmtYen(F.tokyoKyoto + KANSAI_HIROSHIMA_PASS)}: the ¥13,970 Tokyo&ndash;Kyoto shinkansen plus
+              the ¥17,000 5-day Kansai-Hiroshima Area Pass for Days 6 to 10.</strong>{" "}
+              The JR Pass price is the Exchange Order (¥50,000 online, japanrailpass.net, checked 7 December
+              2026); the Area Pass replaces {fmtYen(PASS_A - F.tokyoKyoto)} of single tickets.
               Swap Hiroshima for Kanazawa (Route B, JR legs {fmtYen(PASS_B)}) or Takayama and
               Shirakawa-go (Route C) and the answer on the JR Pass is still no.
             </p>
@@ -1786,15 +1869,16 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
           <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem", lineHeight: 1.9, margin: 0 }}>
             {[
               ["#which-route", "Which 10-day route to pick: A, B or C"],
-              ["#ten-days-at-a-glance", "Route A, the 10 days at a glance"],
+              ["#ten-days-at-a-glance", "Route A, the 10 days day by day"],
+              ["#winter", "The best 10-day route in winter"],
               ["#book-first", "What to book first"],
               ["#cost", "How much 10 days in Japan costs, by travel style"],
               ["#seasons", "November, December and New Year"],
-              ["#split", "Nights per base"],
+              ["#split", "Is 10 days enough? Nights per base"],
               ["#day-1", "Day 1 to Day 10, hour by hour"],
               ["#route-options", "Routes B and C: the days that change"],
               ["#legs", "Journey times between the bases"],
-              ["#jr-pass", "Is the JR Pass worth it? The sum per route"],
+              ["#jr-pass", "Do you need a JR Pass? The sum per route"],
               ["#ticket-prices", "Every ticket price, dated"],
               ["#booking-window", "How far ahead to book"],
               ["#faq", "FAQ"],
@@ -1842,7 +1926,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-29 (JR Pass, Hida and Takayama-Hokuriku pass); the other fares and
+            Last checked: 2026-12-07 (JR Pass) and 2026-11-29 (Hida and Takayama-Hokuriku pass); the other fares and
             times carry their own read dates in the{" "}
             <a href="#jr-pass" style={{ color: "var(--accent)", fontWeight: 600 }}>JR Pass table</a>. Official sources:{" "}
             <a href="https://japanrailpass.net/en/purchase/price/" target="_blank" rel="noopener noreferrer">japanrailpass.net</a>,{" "}
@@ -1937,6 +2021,75 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             Kyoto to Nara approx. 34 minutes by Kintetsu (visitnara.jp, checked {OWN}); Namba to
             Kansai Airport a minimum of 34 minutes by Rapi:t (nankai.co.jp, checked {RAIL_CHECKED}).
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={japanTenDayStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Shinjuku hotels (Days 1–4) →
+            </KlookLink>
+            <KlookLink href={kyotoNaraArashiyamaTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kyoto &amp; Nara day tour (Day 7) →
+            </KlookLink>
+            <KlookLink href={hakoneFreepass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Hakone Freepass (Day 5) →
+            </KlookLink>
+          </div>
+        </section>
+
+        {/* Winter swaps — added 7 Dec 2026 (R07) */}
+        <section id="winter" className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Winter version</span>
+          <h2 className={styles.sectionTitle}>What Is the Best 10-Day Japan Route in Winter?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>The same Route A works from December to February, with five days moved earlier
+            because Tokyo&apos;s sunset is 16:28 and the Hakone Ropeway stops at 16:15.</strong> For
+            snow, take Route C instead: Takayama and Shirakawa-go replace the fourth Tokyo day, Hakone
+            and Nara, and the light-up runs on 11, 17, 24 and 31 January 2027.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Day", "Base", "Winter swap (Dec–Feb)", "Getting there", "Book ahead", "Source & date checked"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {winterRows.map((row, i) => (
+                    <tr key={row.day}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.day}</strong> : row.day}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.base}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.swap}</strong> : row.swap}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.move}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.book}</td>
+                      <td style={{ fontSize: "0.82rem" }}>{row.source}, {checkedLabel(row.checked)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-07. Official sources:{" "}
+            <a href="https://www.hakonenavi.jp/international/en/transportation/hakone-ropeway" target="_blank" rel="noopener noreferrer">hakonenavi.jp</a>,{" "}
+            <a href="https://www.todaiji.or.jp/en/information/" target="_blank" rel="noopener noreferrer">todaiji.or.jp</a>,{" "}
+            <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" target="_blank" rel="noopener noreferrer">eco.mtk.nao.ac.jp</a>,{" "}
+            <a href="https://shirakawa-go.gr.jp/en/" target="_blank" rel="noopener noreferrer">shirakawa-go.gr.jp</a>,{" "}
+            <a href="https://railway.jr-central.co.jp/" target="_blank" rel="noopener noreferrer">railway.jr-central.co.jp</a>,{" "}
+            <a href="https://www.hpmmuseum.jp/?lang=eng" target="_blank" rel="noopener noreferrer">hpmmuseum.jp</a>,{" "}
+            <a href="https://www.osakacastle.net/" target="_blank" rel="noopener noreferrer">osakacastle.net</a>.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={takayamaShirakawagoOneDayBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Takayama &amp; Shirakawa-go tour →
+            </KlookLink>
+            <KlookLink href={fujiHakoneDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Mt. Fuji &amp; Hakone day tour →
+            </KlookLink>
+            <KlookLink href={hakoneFreepass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Hakone Freepass →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Bookings to settle before anything else */}
@@ -1954,8 +2107,10 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>Cost</span>
           <h2 className={styles.sectionTitle}>How Much Does 10 Days in Japan Cost?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>Transport and tickets on Route A: from {COST_TOTAL_LABEL} per adult.</strong>{" "}
-            That is the sum of the official prices below, with the Hiroshima day on the 5-day
+            <strong>About {yen(STYLE_TOTAL.standardLow)}–{yen(STYLE_TOTAL.standardHigh)} per person
+            on a standard budget, excluding flights; the long trains and paid tickets on Route A
+            alone are from {COST_TOTAL_LABEL} per adult.</strong>{" "}
+            The transport figure is the sum of the official prices below, with the Hiroshima day on the 5-day
             Kansai-Hiroshima Area Pass, which also carries the Nara, Kyoto&ndash;Osaka and airport
             trains. It leaves out the arrival transfer, Tokyo&apos;s JR rides, Kyoto buses and whatever
             Day 4 becomes. Hotels and food are in the travel-style table that follows.
@@ -2108,9 +2263,16 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
         {/* Route overview */}
         <section id="split" className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Overview</span>
-          <h2 className={styles.sectionTitle}>How Should You Split 10 Days in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Is 10 Days Enough for Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            By nights, into three bases rather than four &mdash; and then by making one day carry two
+            <strong>Yes for Tokyo, Kyoto and Osaka plus one more region: 9 nights on three bases (Tokyo
+            4, Kyoto 3, Osaka 2) leave room for Hakone, Nara and Hiroshima as day stops.</strong>{" "}
+            A night in Hakone also works (Tokyo 3, Hakone 1, Kyoto 3, Osaka 2), at the price of a fourth
+            check-in. A second extra region (Hiroshima and a mountain night, say) needs our{" "}
+            <Link href="/guides/attractions/japan-14-day-itinerary">14-day Japan itinerary</Link>.
+          </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Split it by nights, into three bases rather than four &mdash; and then by making one day carry two
             jobs. Ten days is the length where a fourth hotel becomes tempting and is still the wrong
             answer: packing up, checking out and checking in again costs most of a day whatever the
             train does. Here is the split this itinerary uses and what each base is actually for.
@@ -2426,9 +2588,10 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
         {/* Pass vs singles */}
         <section id="jr-pass" className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pass or singles</span>
-          <h2 className={styles.sectionTitle}>Is the JR Pass Worth It for 10 Days in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Do You Need a JR Pass for 10 Days in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>No, on all three routes.</strong> The JR legs on official single fares come to{" "}
+            <strong>No, on all three routes: single tickets and a regional pass cost less than the
+            ¥53,000 7-day JR Pass.</strong> The JR legs on official single fares come to{" "}
             {fmtYen(PASS_A)} on Route A, {fmtYen(PASS_B)} on Route B and {fmtYen(PASS_C)} plus the Hida
             basic fare on Route C, against {fmtYen(JR_PASS_7_EO)} for the 7-day JAPAN RAIL PASS as an
             Exchange Order (¥50,000 online) after the 1 October 2026 price change.
