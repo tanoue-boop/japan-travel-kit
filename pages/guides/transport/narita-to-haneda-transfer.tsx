@@ -146,7 +146,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/transport/tokyo-airport-transfer", title: "Tokyo Airport Transfer Guide (2026): Narita & Haneda to the City" },
-  { href: "/guides/transport/tokyo-airport-limousine-bus", title: "Airport Limousine Bus Tokyo 2026: Fares, Times & Booking" },
+  { href: "/guides/transport/tokyo-airport-limousine-bus", title: "Airport Limousine Bus Tokyo: Narita & Haneda Fares 2026" },
   { href: "/guides/transport/skyliner-vs-nex", title: "Skyliner or N'EX: Which Is Faster and Cheaper? (2026)" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery 2026: Takkyubin Prices & Deadlines" },
   { href: "/guides/transport/ic-cards-japan", title: "Suica vs PASMO vs ICOCA vs TOICA: Which IC Card in Japan?" },
@@ -350,7 +350,7 @@ export default function NaritaToHanedaTransferPage({ updated }: { updated: PageU
             the same{" "}
             <KlookLink href={naritaHanedaLimousineBus.url} {...kBtn}>limousine bus between Haneda and Narita</KlookLink>{" "}
             as a QR code. Fares for every other limousine route are in our{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus</Link> guide, with the
+            <Link href="/guides/transport/tokyo-airport-limousine-bus">limousine bus Tokyo fares from Narita and Haneda</Link> guide, with the
             first and last buses from each airport.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>

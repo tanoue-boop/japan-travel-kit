@@ -1074,7 +1074,7 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Airport Limousine Bus Tokyo 2026: Fares, Times &amp; Booking</p>
+                <p className={styles.relatedTitle}>Airport Limousine Bus Tokyo: Narita &amp; Haneda Fares 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

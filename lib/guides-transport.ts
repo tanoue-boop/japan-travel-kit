@@ -377,7 +377,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/tokyo-airport-limousine-bus",
     badge: "Guide",
-    title: "Airport Limousine Bus Tokyo 2026: Fares, Times & Booking",
+    title: "Airport Limousine Bus Tokyo: Narita & Haneda Fares 2026",
     desc: "A fare per route, not per airport: ¥3,600 Narita to Shinjuku, ¥2,900 to the Disney resort, ¥1,400 from Haneda. With the two-bag hold rule, which routes need a reserved seat, and the ¥2,800 late-night bus.",
     group: "airports",
     city: "tokyo",

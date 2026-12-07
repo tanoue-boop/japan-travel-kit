@@ -9136,25 +9136,45 @@ export const limousineBusTripPrep: KlookTripPrepItem[] = [
 ];
 
 /**
- * "Pay before you land" directly under the times-and-fares table on
- * tokyo-airport-limousine-bus (task jtk-20261204-03). All 5%: the Narita bus (2274),
- * the Haneda bus (150434) and the Narita bus + Tokyo Subway 24-hour ticket (177493,
- * Klook's version of the operator's Limousine & Subway Pass). All three confirmed as live
- * listings in the klook.com search index on 4 Dec 2026 (direct fetch is 403). No prices.
+ * "Book before you land" directly under the times-and-fares table on
+ * tokyo-airport-limousine-bus (task jtk-20261207-03; replaces the 4 Dec "Pay before you
+ * land" trio). No new Klook id. The three buses — Narita (2274), Haneda (150434) and
+ * Narita ⇔ Haneda (167353) — were re-confirmed as live listings in the klook.com search
+ * index on 7 Dec 2026 (direct fetch is 403). Skyliner, N'EX and the Tokyo Subway Ticket
+ * are the existing pass slots (5%), the eSIM is 20%. The page appends the luggage card
+ * (luggageDeliveryCards.limousineBus, 5%), which is declared further down this file.
+ * No prices.
  */
-export const limousineBusPayBeforeLand: KlookTripPrepItem[] = [
+export const limousineBusBookBeforeLand: KlookTripPrepItem[] = [
   {
     ...tripPrepProducts.naritaLimousine,
     why: "Narita to Shinjuku, Tokyo Station, Ikebukuro, Ginza or a hotel stop, as a QR code bought in English before you fly.",
   },
   {
     ...tripPrepProducts.hanedaLimousine,
-    why: "From Haneda's terminals to Shinjuku, Ikebukuro or the Disney resort — the shorter, cheaper ride on the same network.",
+    why: "From Haneda's terminals to Shinjuku, Tokyo Station, Ikebukuro or the Disney resort — the shorter, cheaper ride on the same network.",
   },
   {
-    ...tripPrepProducts.naritaBusSubway,
-    label: "Limousine & Subway: Narita bus + Tokyo Subway 24-hour ticket",
-    why: "The bus in and a day of unlimited Tokyo Metro and Toei rides in one checkout; the listing also offers the bus with a Hakone Freepass instead.",
+    label: "Limousine bus between Narita and Haneda",
+    ctaLabel: "Check the airport-to-airport bus →",
+    url: naritaHanedaLimousineBus.url,
+    why: "The direct coach for a trip that lands at one Tokyo airport and leaves from the other, with the bags in the hold the whole way.",
+  },
+  {
+    ...tripPrepProducts.skyliner,
+    why: "If the hotel is near Ueno or Nippori, or the expressway peak is the risk, the Skyliner is the fixed-time alternative from Narita.",
+  },
+  {
+    ...tripPrepProducts.naritaExpress,
+    why: "The no-change train from Narita to Tokyo Station, Shinjuku and Shibuya, for travellers light enough to manage the station at the other end.",
+  },
+  {
+    ...tripPrepProducts.subway,
+    why: "The bus ends at the hotel; the days after are on Tokyo Metro and Toei lines, which a 24, 48 or 72-hour ticket covers.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Departure times, the stop and the QR ticket all live on your phone, so data that works at the kerb comes first.",
   },
 ];
 

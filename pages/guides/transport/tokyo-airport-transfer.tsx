@@ -804,7 +804,9 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
           <strong>Shinagawa in 11 minutes for ¥330</strong> and the <strong>Tokyo Monorail</strong> reaches{" "}
           <strong>Hamamatsucho in 13 minutes for ¥520</strong>, while the{" "}
           <strong>Airport Limousine Bus</strong> runs to Tokyo Station for <strong>¥1,200</strong> in about 40
-          minutes from Terminal 1. All are one-way adult fares checked on the operators&apos; own sites on{" "}
+          minutes from Terminal 1 (every stop is in our{" "}
+          <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus Narita &amp; Haneda fares</Link>{" "}
+          guide). All are one-way adult fares checked on the operators&apos; own sites on{" "}
           {CHECKED_TODAY}; a flat-fare taxi from Narita is <strong>¥23,500–¥38,500</strong> by zone with tolls on
           top (Narita Airport, {CHECKED_TAXI}).
         </p>
@@ -1327,7 +1329,7 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             Every route fare, the first and last buses, the baggage allowance and the reservation rules are in our{" "}
-            <Link href="/guides/transport/tokyo-airport-limousine-bus">Airport Limousine Bus</Link> guide, which
+            <Link href="/guides/transport/tokyo-airport-limousine-bus">limousine bus Tokyo fares and timetable</Link> guide, which
             reads the same operator pages. Bus fares above read on {CHECKED}. Landing at one airport and flying
             out of the other? Our{" "}
             <Link href="/guides/transport/narita-to-haneda-transfer">Narita to Haneda transfer</Link> guide covers the
@@ -1766,7 +1768,7 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Airport Limousine Bus Tokyo 2026: Fares, Times &amp; Booking</p>
+                <p className={styles.relatedTitle}>Airport Limousine Bus Tokyo: Narita &amp; Haneda Fares 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

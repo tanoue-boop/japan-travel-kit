@@ -1367,7 +1367,7 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Airport Limousine Bus Tokyo (2026): Narita &amp; Haneda Fares, Times and Stops</p>
+                <p className={styles.relatedTitle}>Airport Limousine Bus Tokyo: Narita &amp; Haneda Fares 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
