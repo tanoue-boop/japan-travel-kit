@@ -429,7 +429,9 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
           <h2 className={styles.sectionTitle}>What Todai-ji Costs if the Tour Does Not Include It</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Nara Park is free and the deer cost nothing to look at, but the Great Buddha is inside a building
-            with a ticket desk. These are Todai-ji&apos;s own published rates.
+            with a ticket desk. These are Todai-ji&apos;s own published rates. If Nara alone is enough, a{" "}
+            <Link href="/guides/attractions/nara-deer-park-tour">Nara deer park tour</Link> covers Todai-ji, the
+            deer and Kasuga Taisha in an afternoon from Kyoto or Osaka.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

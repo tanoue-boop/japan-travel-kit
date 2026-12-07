@@ -667,7 +667,9 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.5rem", marginBottom: "1rem" }}>
-            <strong>Option B: Nara.</strong> The classic day trip, with no booking needed.
+            <strong>Option B: Nara.</strong> The classic day trip, with no booking needed. For an English-speaking
+            guide at Todai-ji and Kasuga Taisha, compare the afternoon coaches from Osaka in the{" "}
+            <Link href="/guides/attractions/nara-deer-park-tour">Nara deer park tour</Link> guide.
           </p>
           <StopTable rows={day3Nara} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>

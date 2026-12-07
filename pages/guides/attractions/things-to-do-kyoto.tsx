@@ -350,7 +350,9 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
             <strong>Gion</strong> is Kyoto&apos;s historic geisha district, a maze of wooden machiya, teahouses,
             and lantern-lit lanes where you may glimpse a geiko or maiko heading to an appointment (always observe
             respectfully). The covered <strong>Nishiki Market</strong> — &ldquo;Kyoto&apos;s kitchen&rdquo; — is
-            the place to graze on local specialities. Kyoto is also the best city for traditional experiences:
+            the place to graze on local specialities; a guided{" "}
+            <Link href="/guides/attractions/kyoto-nishiki-market-food-tour" style={linkStyle}>Nishiki Market food tour</Link>{" "}
+            takes 2 to 3 hours, and many of the shops close on Wednesdays. Kyoto is also the best city for traditional experiences:
             slip into a{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>kimono rental in Kyoto</Link>{" "}
             (base plans from ¥2,980 before tax at the shops by Kiyomizu-dera) to wander the old streets, or

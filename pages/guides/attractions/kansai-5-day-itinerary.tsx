@@ -619,7 +619,9 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             <K href={kyotoNaraArashiyamaTour.url}>Kyoto, Nara &amp; Arashiyama day tour</K> or the{" "}
             <K href={himejiCastleOsakaBusTour.url}>Himeji Castle tour from Osaka</K>; ready-made Kyoto and Nara
             days are compared in{" "}
-            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tours from Osaka</Link>.
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tours from Osaka</Link>,
+            and Nara-only guided afternoons in the{" "}
+            <Link href="/guides/attractions/nara-deer-park-tour">Nara deer park tour</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kyotoNaraArashiyamaTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

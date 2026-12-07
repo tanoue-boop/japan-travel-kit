@@ -460,6 +460,9 @@ export default function KyotoCookingClassPage({ updated }: { updated: PageUpdate
             Take it where you have a free half-day. The sushi and ramen formats exist in both cities; wagashi
             by Fushimi Inari and Kyoto-style sushi with dashi are the Kyoto-specific picks. For Tokyo&apos;s
             options, see our <Link href="/guides/attractions/tokyo-cooking-class">Tokyo cooking class guide</Link>.
+            To taste rather than cook, a guided{" "}
+            <Link href="/guides/attractions/kyoto-nishiki-market-food-tour">Nishiki Market food tour</Link> walks the
+            market in 2 to 3 hours.
           </p>
         </section>
 

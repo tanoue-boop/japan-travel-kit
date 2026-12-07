@@ -13764,3 +13764,51 @@ export const taxFreeShoppingDayPrep: KlookTripPrepItem[] = [
     why: "Visit Japan Web can replace the kiosk at Narita, Haneda, Kansai and four other airports, and it needs data on your phone in the departure lobby.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Nishiki Market food tours and Nara deer park tours (task jtk-20261207-02).
+// Every URL was found in a www.klook.com-only search on 7 Dec 2026; the desc
+// fields repeat only what the indexed listing shows. No prices.
+// ---------------------------------------------------------------------------
+
+export const nishikiDepachikaFoodTour: KlookTour = {
+  title: "Kyoto Nishiki Market & Depachika small-group food tour",
+  desc: "2 hours with an English-speaking guide: Nishiki Market, a depachika food hall and Nishiki Tenmangu, with three tasting items listed (yuba sashimi with a soy-milk doughnut, Nishiki gyoza, tempura hamo)",
+  url: klookLink("https://www.klook.com/en-US/activity/88016-kyoto-nishiki-market-depachika-small-group-guided-food-tour/"),
+};
+
+export const nishikiGionMorningFoodTour: KlookTour = {
+  title: "Nishiki Market half-day morning walking food tour",
+  desc: "A 3-hour join-in morning in English or Japanese that walks Gion first, then eats breakfast through Nishiki Market; vegan and gluten-free requests cannot be met",
+  url: klookLink("https://www.klook.com/en-US/activity/92999-nishiki-market-gion-join-half-day-food-tour/"),
+};
+
+export const kyotoEatLikeLocalPrivateTour: KlookTour = {
+  title: "Eat like a local: private half-day walking food tour in Kyoto",
+  desc: "A 3-hour private walk where a local host picks dishes to your taste and orders and translates for you, from street food to a sit-down meal",
+  url: klookLink("https://www.klook.com/en-US/activity/45503-kyoto-eat-like-a-local-walking-food-tour/"),
+};
+
+export const nishikiTeramachiTour: KlookTour = {
+  title: "Kyoto Nishiki Market tour (Nishiki & Teramachi)",
+  desc: "Klook's older Nishiki Market walk that takes in the Teramachi shopping arcade next to the market",
+  url: klookLink("https://www.klook.com/en-US/activity/882-nishiki-market-teramachi-street-kyoto/"),
+};
+
+export const naraAfternoonGuidedTour: KlookTour = {
+  title: "Nara afternoon tour from Kyoto & Osaka: Todai-ji, Nara Park & Kasuga",
+  desc: "A licensed English-speaking guide and a coach from Kyoto Station (Kyoto Avanti B1F) or Hotel Granvia Osaka, listed at 5 hours 40 minutes",
+  url: klookLink("https://www.klook.com/en-US/activity/625-nara-afternoon-tour-kyoto/"),
+};
+
+export const naraHalfDayBusTourWakakusa: KlookTour = {
+  title: "Nara, Todai-ji & Kasuga Taisha half-day bus tour (Mt. Wakakusa optional)",
+  desc: "Starts at the JR Nara bus information center, 3 h 15 min to 4 h 10 min; the guide speaks Japanese, with a free English or Chinese audio guide",
+  url: klookLink("https://www.klook.com/en-US/activity/84876-nara-todaiji-kasuga-taisha-half-day-bus-tour-mt-wakakusa/"),
+};
+
+export const naraHalfDayBusTourOsaka: KlookTour = {
+  title: "Todai-ji, Nara Park & Kasuga Taisha half-day bus tour from Osaka",
+  desc: "A guided group bus tour from Osaka listed at 4 hours 40 minutes, with a minimum of 10 people per booking",
+  url: klookLink("https://www.klook.com/en-US/activity/89482-todaiji-nara-park-kasuga-taisha-shrine-half-day-bus-tour-osaka/"),
+};

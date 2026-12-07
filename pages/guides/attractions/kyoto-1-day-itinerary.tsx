@@ -592,7 +592,10 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
             Kinkaku-ji north-west, and each route on this page keeps to one or two of them. A second day adds Arashiyama
             or Kinkaku-ji without rushing — the <Link href="/guides/attractions/kyoto-2-day-itinerary">2 days in Kyoto</Link>{" "}
             plan pairs them that way. For the full list of sights, see{" "}
-            <Link href="/guides/attractions/things-to-do-kyoto">things to do in Kyoto</Link>.
+            <Link href="/guides/attractions/things-to-do-kyoto">things to do in Kyoto</Link>. If the 16:00 stop at
+            Nishiki Market is the part you want to linger over, a guided{" "}
+            <Link href="/guides/attractions/kyoto-nishiki-market-food-tour">Nishiki Market food tour</Link> fills 2 to
+            3 hours with the tastings chosen for you.
           </p>
         </section>
 

@@ -373,6 +373,11 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             Taisha&apos;s inner sanctuary (¥700, 9:00–16:00). Times from Nara Prefecture&apos;s travel guide
             ({TIMES_CHECKED}); fares and admissions from Kintetsu, JR West and each temple and shrine ({R04_CHECKED}).
           </p>
+          <p className={styles.bodyText}>
+            Would rather have a guide at Todai-ji and Kasuga Taisha? Our{" "}
+            <Link href="/guides/attractions/nara-deer-park-tour">Nara deer park tour</Link> comparison sets the
+            English-guided afternoon coach from Kyoto or Osaka against the half-day bus that starts at JR Nara.
+          </p>
         </section>
 
         {/* Quick Answer Box */}

@@ -713,7 +713,10 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> comparison puts
             eight shops side by side — base plans from ¥2,980 before tax and the 17:30 return — and the{" "}
             <Link href="/guides/attractions/kyoto-tea-ceremony">Kyoto tea ceremony guide</Link> lists the
-            Higashiyama and Gion rooms with their official prices.
+            Higashiyama and Gion rooms with their official prices. If the Nishiki Market stop is the part you
+            want explained, a guided{" "}
+            <Link href="/guides/attractions/kyoto-nishiki-market-food-tour">Nishiki Market food tour</Link> runs 2
+            to 3 hours; avoid Wednesdays, when many of its shops close.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kyotoGionNightWalkingTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
