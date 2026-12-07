@@ -566,8 +566,8 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             <strong>You need unlimited data in Japan</strong> only if you use more than about 1 GB a day; Maps,
             messaging and social media come to about 1–3 GB a week, so Simbye&apos;s 10 GB plan at {SIMBYE_10} covers
             a typical trip. This page compares unlimited plans only: what every Japan eSIM costs, fixed plans
-            included, is in the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>Japan eSIM cost</Link> tracker, the
+            included, is on the{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>how much does an eSIM cost in Japan</Link> page, the
             overall ranking is in{" "}
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link>, and
             for a ten-day trip the{" "}

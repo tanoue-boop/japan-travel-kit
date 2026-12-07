@@ -796,7 +796,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             Sakura Mobile&apos;s 3 GB/day plans are shown with their total high-speed allowance (3 GB × days). Prices at
             checkout can differ slightly due to your local currency or promotions. All providers&apos; prices — these five plus
             nine more, filtered by 7, 15 and 30 days — are on the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much an eSIM costs in Japan</Link> page, with the price per GB and per day and the date each price was last updated.
+            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much does an eSIM cost in Japan</Link> page, with the price per GB and per day and the date each price was last updated.
           </p>
         </section>
 

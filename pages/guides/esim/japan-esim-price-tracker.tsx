@@ -7,7 +7,6 @@ import raw from "../../../data/esim-prices.json";
 import { buildRows, median, summarize, type TrackerRow } from "../../../lib/esim-tracker-core";
 import { formatDate, getProvider } from "../../../lib/esim-prices";
 import { klookEsim } from "../../../lib/klook-links";
-import { KLOOK_ESIM_FROM } from "../../../lib/klook-esim-facts";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { ORGANIZATION_ID, SITE_NAME, SITE_URL, articleJsonLd } from "../../../lib/structured-data";
 import BookingEsimCard from "../../../components/BookingEsimCard";
@@ -118,7 +117,7 @@ const cheapest7Fixed = minBy(rows.filter((r) => r.days === 7 && !r.unlimited), (
 const ANSWER = `Lowest price per GB: ${perGbTop ? `${perGbTop.provider} ${perGbTop.plan} at ${usd(perGbTop.perGbUsd)}/GB` : "—"}. Cheapest 7-day unlimited: ${
   unl7Top.length ? `${names(unl7Top)} at ${usd(unl7Top[0].priceUsd)}` : "—"
 } (checked ${d(sum.lastChecked)}).`;
-const CITE = `${SITE_NAME}, "Japan eSIM Price Tracker", ${PAGE_URL} (prices checked ${d(sum.firstChecked)}–${d(sum.lastChecked)}).`;
+const CITE = `${SITE_NAME}, "How Much Does an eSIM Cost in Japan? 2026 Price per GB & Day", ${PAGE_URL} (prices checked ${d(sum.firstChecked)}–${d(sum.lastChecked)}).`;
 
 const rowLabel = (r: TrackerRow | null) => (r ? `${r.provider} ${r.plan} at ${usd(r.priceUsd)}` : "—");
 const perDay = (r: TrackerRow) => r.priceUsd / r.days;
@@ -197,14 +196,38 @@ const day30 = dayLines[4];
 const cheapestAll = sum.cheapestPlan;
 
 /**
- * Pocket WiFi and airport SIM, as sakuramobile.jp printed them on 22 Nov 2026: Pocket WiFi
- * unlimited ¥9,900 for 7 days (travel/wifi/), Travel SIM ¥3,850 and Travel eSIM ¥1,375,
- * tax included (travel/sim/, travel/esim/).
+ * Pocket WiFi and airport SIM, as sakuramobile.jp printed them on 7 Dec 2026: Pocket WiFi
+ * unlimited ¥8,558 for 7 days, tax included (travel/wifi/ price simulator; the regular ¥9,900 is
+ * struck through), Travel SIM from ¥3,850 and Travel eSIM from ¥1,375, tax included
+ * (travel/sim/, travel/esim/).
  */
-const SAKURA_CHECKED = "2026-11-22";
+const SAKURA_CHECKED = "2026-12-07";
 const JPY = fx.perUsd.JPY;
 const yenUsd = (yen: number) => `¥${yen.toLocaleString("en-US")}${JPY ? ` (about ${usd(yen / JPY)})` : ""}`;
-const WIFI_7 = 9900;
+const WIFI_7 = 8558;
+
+/**
+ * R02 (7 Dec 2026). The day of the last price read: the daily refresh writes the date into
+ * data/esim-prices.json, and on 7 Dec 2026 a dry run of scripts/fetch-esim-prices.mjs re-read
+ * Simbye, Sakura Mobile, Airalo and Holafly with every plan unchanged from 6 Dec.
+ */
+const RECHECKED = sum.lastChecked && sum.lastChecked > "2026-12-07" ? sum.lastChecked : "2026-12-07";
+
+/**
+ * Sakura Mobile Travel eSIM, tax included, from the price table on sakuramobile.jp/travel/esim/
+ * (7 Dec 2026): [3 GB/day Data eSIM, Unlimited Data eSIM]. 3- and 5-day prices exist only inside the
+ * Checkfront date picker, which cannot be read, so those cells say so. These differ slightly from
+ * the USD rows in data/esim-prices.json, which come from Sakura's blog table.
+ */
+const SAKURA_ESIM_URL = "https://www.sakuramobile.jp/travel/esim/";
+const SAKURA_ESIM_YEN: Record<number, [number, number]> = { 7: [4620, 5775], 10: [5610, 7370], 14: [6930, 9240] };
+const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
+
+/**
+ * AnyFone JAPAN's airport-store price list (anyfone.jp/en/pages/japan-physical-sim), tax included,
+ * read 7 Dec 2026: from ¥3,300 (1 GB, 4 days), eSIM plans from ¥5,610, 10 GB for 20 days ¥6,600.
+ */
+const ANYFONE_URL = "https://anyfone.jp/en/pages/japan-physical-sim";
 
 /**
  * Price ranges (R04, 30 Nov 2026). The landing queries are "how much is an eSIM in Japan", and the
@@ -296,24 +319,76 @@ const breakEvenGb = day7.medUnl !== null && tenGb.medPerGb ? Math.round(day7.med
 // Split from cheapest-esim-japan (R04, 14 Nov 2026): this page owns the market price ("how much
 // does it cost"), the cheapest page owns the single cheapest plan. R03 (22 Nov 2026): title and H1
 // lead with the question. R04 (30 Nov 2026): the title fits 60 characters without the brand; the H1
-// keeps the parentheses, and "price tracker" moves to the hero subtitle.
-const TITLE = "How Much Does an eSIM Cost in Japan? 2026 Prices per GB/Day";
-const H1 = "How Much Does an eSIM Cost in Japan? (2026 Prices per GB & Day)";
-const DESCRIPTION = `A Japan eSIM costs ${rangeLabel(week3to10)} for 7 days (3–10 GB) and ${rangeLabel(
-  unl10
-)} for 10 days unlimited. Cheapest 10 GB: ${cheap10 ? `${cheap10.provider} ${usd(cheap10.priceUsd)}` : "—"}. Price per GB and day.`;
-
-const INTRO = `A Japan eSIM costs about ${rangeLabel(week3to10)} for 7 days with 3–10 GB of data and ${rangeLabel(
-  unl10
-)} for 10 days of unlimited data, on ${sum.plans} plans checked on the providers' official sites (${d(sum.firstChecked)}–${d(
-  sum.lastChecked
-)}).`;
-const INTRO_2 = `The cheapest 10 GB plan that lasts a week or more is ${
-  cheap10 ? `${cheap10.provider} ${cheap10.plan} at ${usd(cheap10.priceUsd)} (${usd(cheap10.perGbUsd)} per GB)` : "—"
-}, and the cheapest plan of all is ${rowLabel(cheapestAll)}.`;
-const INTRO_3 = `Across all ${fixedCount} fixed-data plans the median is ${usd(sum.medianPerGb)} per GB, and 7 days of unlimited data costs ${rangeLabel(
+// keeps the parentheses, and "price tracker" moves to the hero subtitle. R02 (7 Dec 2026): Google
+// still showed the page under its slug ("japan esim price tracker"), so the title and the H1 are
+// now one string (60 characters, the site adds no brand suffix), the Dataset name, citation and
+// breadcrumb carry the same words, and "price tracker" stays only in the hero subtitle.
+const TITLE = "How Much Does an eSIM Cost in Japan? 2026 Price per GB & Day";
+const H1 = TITLE;
+const unlDay = (x: ReturnType<typeof range>, days: number) => (x ? `${usd(x.lo / days)}–${usd(x.hi / days)}` : "—");
+const DESCRIPTION = `How much does an eSIM cost in Japan? ${rangeLabel(week3to10)} for 1 week with 3–10 GB, ${rangeLabel(
   unl7
-)}.`;
+)} unlimited, from ${usd(perGbTop?.perGbUsd)}/GB. Prices by day and trip length.`;
+
+// R02 (7 Dec 2026): the first two sentences give a week, a GB and unlimited in numbers, dated.
+const INTRO = `As of ${d(RECHECKED)}, an eSIM for Japan costs ${rangeLabel(week3to10)} for one week with 3–10 GB of data and ${rangeLabel(
+  unl7
+)} for one week of unlimited data.`;
+const INTRO_2 = `Per GB, fixed-data plans start at ${usd(perGbTop?.perGbUsd)} (median ${usd(sum.medianPerGb)} across ${fixedCount} plans), and unlimited data costs ${unlDay(
+  unl7,
+  7
+)} a day on a 7-day plan.`;
+const INTRO_3 = `The cheapest 10 GB plan that lasts a week or more is ${
+  cheap10 ? `${cheap10.provider} ${cheap10.plan} at ${usd(cheap10.priceUsd)}` : "—"
+}; ${sum.plans} plans from ${sum.providers} providers are priced here from their official sites (Simbye, Sakura Mobile, Airalo and Holafly re-read ${d(
+  RECHECKED
+)}, the others ${d(sum.firstChecked)}).`;
+
+/**
+ * Table (0), R02 (7 Dec 2026): trip length × data for the cheapest plan of any provider, Simbye,
+ * Sakura Mobile and Klook eSIM. A plan counts for a trip when it lasts at least that many days.
+ */
+const TRIP_DAYS = [3, 5, 7, 10, 14];
+const covering = (days: number, match: (r: TrackerRow) => boolean) =>
+  minBy(rows.filter((r) => r.days >= days && match(r)), (r) => r.priceUsd);
+const is10 = (r: TrackerRow) => isFixed(r) && r.gb !== null && r.gb >= 10;
+const tripLines = TRIP_DAYS.map((days) => ({
+  days,
+  fixed: covering(days, is10),
+  unl: covering(days, (r) => r.unlimited),
+  simbyeFixed: covering(days, (r) => r.providerId === "simbye" && is10(r)),
+  simbyeUnl: covering(days, (r) => r.providerId === "simbye" && r.unlimited),
+  sakura: SAKURA_ESIM_YEN[days] ?? null,
+}));
+const trip7 = tripLines.find((t) => t.days === 7)!;
+const trip14 = tripLines.find((t) => t.days === 14)!;
+const planCell = (r: TrackerRow | null, withProvider = true) =>
+  r ? `${usd(r.priceUsd)} · ${withProvider ? `${r.provider} ` : ""}${r.plan}` : "—";
+
+/** Per day by trip length, unlimited plans sold for exactly that many days (14 also takes 15). */
+const perDayLines = [
+  { label: "3 days", days: [3] },
+  { label: "5 days", days: [5] },
+  { label: "7 days", days: [7] },
+  { label: "10 days", days: [10] },
+  { label: "14–15 days", days: [14, 15] },
+  { label: "30 days", days: [30] },
+].map(({ label, days }) => {
+  const unl = rows.filter((r) => r.unlimited && days.includes(r.days));
+  const low = minBy(unl, perDay);
+  return { label, plans: unl.length, low, med: median(unl.map(perDay)) };
+});
+const perDay7 = perDayLines.find((l) => l.label === "7 days")!;
+const perDay30 = perDayLines.find((l) => l.label === "30 days")!;
+const PER_DAY_ANSWER = `Unlimited data in Japan costs ${unlDay(unl7, 7)} a day on a 7-day plan (median ${usd(
+  perDay7.med
+)}) and from ${usd(perDay30.low ? perDay(perDay30.low) : null)} a day on a 30-day plan (median ${usd(perDay30.med)}); a 10 GB plan works out at ${
+  cheap10 ? usd(cheap10.priceUsd / 7) : "—"
+} a day over a one-week trip.`;
+
+const AIRPORT_ANSWER = `At Narita and Haneda, AnyFone JAPAN's airport stores sell eSIM plans from ¥5,610 and 10 GB for 20 days at ¥6,600, tax included, against ${
+  cheap10 ? `${usd(cheap10.priceUsd)} for ${cheap10.provider}'s 10 GB plan bought online` : "less online"
+}. Haneda Terminal 3 has a 24-hour eSIM GATE vending machine, and Sakura Mobile hands over its Travel eSIM (from ¥1,375, tax included) at airport pickup counters if ordered ahead.`;
 
 const UNLIMITED_ANSWER = breakEvenGb
   ? `Only if you will use more than about ${breakEvenGb} GB in a week: the median 7-day unlimited plan costs ${usd(
@@ -323,14 +398,12 @@ const UNLIMITED_ANSWER = breakEvenGb
 
 const faqItems = [
   {
-    q: "How much is an eSIM for Japan?",
+    q: "How much does an eSIM cost in Japan?",
     a: `${INTRO} ${INTRO_2} ${INTRO_3}`,
   },
   {
-    q: "What is the cheapest eSIM for Japan per GB?",
-    a: `${perGbTop ? `${perGbTop.provider} ${perGbTop.plan} at ${usd(perGbTop.perGbUsd)} per GB` : "—"} is the lowest price per GB of all ${sum.plans} plans. Among Simbye, eSIM Go, Airalo, Holafly, Sakura Mobile and Klook eSIM, the lowest is ${
-      unitPerGbTop.bestPerGb ? `${unitPerGbTop.name} ${unitPerGbTop.bestPerGb.plan} at ${usd(unitPerGbTop.bestPerGb.perGbUsd)} per GB` : "—"
-    }; Klook eSIM shows only a from-price of ${KLOOK_ESIM_FROM} that names no plan, so no price per GB is given for it.`,
+    q: "How much is an eSIM in Japan per day?",
+    a: `${PER_DAY_ANSWER} Most unlimited plans slow down after a daily allowance: Sakura Mobile's 3 GB/day plan drops to 200 Kbps after 3 GB, and Klook's listing says its unlimited plans run at high speed up to 10 GB a day.`,
   },
   {
     q: "Is an unlimited eSIM worth it in Japan?",
@@ -338,11 +411,11 @@ const faqItems = [
   },
   {
     q: "Is an eSIM cheaper than pocket WiFi in Japan?",
-    a: `For one or two people, yes. Sakura Mobile's unlimited pocket WiFi is ${yenUsd(WIFI_7)} for 7 days per router, against ${usd(day7.medUnl)} for a median 7-day unlimited eSIM per person; split three ways, the router costs less per head. At the airport, Sakura Mobile's Travel SIM card is ¥3,850 against ¥1,375 for its Travel eSIM, tax included (sakuramobile.jp, ${SAKURA_CHECKED}).`,
+    a: `For one or two people, yes. Sakura Mobile's unlimited pocket WiFi is ${yenUsd(WIFI_7)} for 7 days per router, tax included, against ${usd(day7.medUnl)} for a median 7-day unlimited eSIM per person; split three ways, the router costs less per head (sakuramobile.jp, ${SAKURA_CHECKED}).`,
   },
   {
-    q: "When were these Japan eSIM prices last updated?",
-    a: `The latest price check was ${d(sum.lastChecked)}. ${data.tracker.updatePolicy} Each row in the table carries its own check date and a link to the official page it was read from, so a row read on ${d(sum.firstChecked)} shows that date rather than today's.`,
+    q: "Where can you buy an eSIM at the airport in Japan, and what does it cost?",
+    a: `${AIRPORT_ANSWER} Prices checked ${d(SAKURA_CHECKED)}.`,
   },
 ];
 
@@ -352,7 +425,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
   const datasetJsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Japan eSIM Price Tracker",
+    name: TITLE,
     description: `Prices of ${sum.plans} Japan eSIM plans from ${sum.providers} providers, read from each provider's official Japan page, with data allowance, validity, price in the original currency, USD conversion, USD per GB, network, tethering, phone number, check date and source PAGE_URL for every plan.`,
     url: PAGE_URL,
     keywords: ["Japan eSIM", "eSIM prices", "price per GB", "travel eSIM", "Japan mobile data"],
@@ -416,7 +489,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
                 { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
                 { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: `${SITE_URL}/guides/esim` },
-                { "@type": "ListItem", position: 4, name: "Japan eSIM Cost", item: PAGE_URL },
+                { "@type": "ListItem", position: 4, name: "How Much Does an eSIM Cost in Japan?", item: PAGE_URL },
               ],
             }),
           }}
@@ -431,7 +504,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
           <span className={styles.breadSep}>›</span>
           <Link href="/guides/esim" className={styles.breadLink}>eSIM</Link>
           <span className={styles.breadSep}>›</span>
-          <span className={styles.breadCurrent}>Japan eSIM Cost</span>
+          <span className={styles.breadCurrent}>How Much Does an eSIM Cost in Japan?</span>
         </div>
       </div>
 
@@ -463,11 +536,99 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             This page answers how much an eSIM costs; to choose a provider by network, unlimited speed limit, phone number
             and tethering, see the{" "}
-            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan 2026 (7 plans by price &amp; network)</Link> comparison, and
+            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan 2026 (7 plans by price &amp; network)</Link> comparison;
             for the single cheapest plan at each data size with a pick, the{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>.
+            <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>; and
+            for speed caps on unlimited plans, the{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data</Link> comparison.
           </p>
         </section>
+
+        {/* Table (0), R02 (7 Dec 2026): trip length × data, cheapest of any provider next to the
+            three partners, with the Simbye (25%) / Klook eSIM (20%) card directly under it. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>By trip length</span>
+          <h2 className={styles.sectionTitle}>How much is an eSIM in Japan for 3, 5, 7, 10 or 14 days?</h2>
+          <p className={styles.bodyText}>
+            For one week, the cheapest 10 GB plan is {trip7.fixed ? `${usd(trip7.fixed.priceUsd)} (${trip7.fixed.provider})` : "—"} and the
+            cheapest unlimited plan {trip7.unl ? `${usd(trip7.unl.priceUsd)} (${trip7.unl.provider})` : "—"}; for two weeks,{" "}
+            {trip14.fixed ? usd(trip14.fixed.priceUsd) : "—"} and {trip14.unl ? usd(trip14.unl.priceUsd) : "—"}. A plan counts for a trip when
+            it lasts at least that many days, so one long plan can be the cheapest for several trip lengths.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {[
+                      "Trip",
+                      "Cheapest 10 GB or more",
+                      "Cheapest unlimited",
+                      "Simbye (10 GB / unlimited)",
+                      "Sakura Mobile (3 GB a day / unlimited, tax incl.)",
+                      "Klook eSIM",
+                    ].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>Answer</td>
+                    <td colSpan={4} style={{ fontSize: "0.88rem" }}>
+                      {`1 week: ${trip7.fixed ? usd(trip7.fixed.priceUsd) : "—"} for 10 GB, ${trip7.unl ? usd(trip7.unl.priceUsd) : "—"} unlimited. ${
+                        trip7.simbyeFixed ? `Simbye's ${trip7.simbyeFixed.plan} at ${usd(trip7.simbyeFixed.priceUsd)} covers any trip up to ${trip7.simbyeFixed.days} days.` : ""
+                      }`}
+                    </td>
+                    <td>
+                      <TrackerBuyButton link={links.klook} />
+                    </td>
+                  </tr>
+                  {tripLines.map((t) => (
+                    <tr key={t.days}>
+                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{t.days} days</td>
+                      <td className={styles.tdPrice}>{planCell(t.fixed)}</td>
+                      <td className={styles.tdPrice}>{planCell(t.unl)}</td>
+                      <td className={styles.tdPrice}>
+                        {t.simbyeFixed ? usd(t.simbyeFixed.priceUsd) : "—"} / {t.simbyeUnl ? usd(t.simbyeUnl.priceUsd) : "—"}
+                        <span className={tools.tdNote}>
+                          {[t.simbyeFixed?.plan, t.simbyeUnl?.plan].filter(Boolean).join(" · ")}
+                        </span>
+                      </td>
+                      <td className={styles.tdPrice}>
+                        {t.sakura ? `${yen(t.sakura[0])} / ${yen(t.sakura[1])}` : "By date on Sakura's site"}
+                        {t.sakura && JPY && (
+                          <span className={tools.tdNote}>
+                            about {usd(t.sakura[0] / JPY)} / {usd(t.sakura[1] / JPY)}
+                          </span>
+                        )}
+                      </td>
+                      <td className={tools.tdMuted}>Price shown on Klook after choosing days and data</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED} (Simbye, Sakura Mobile, Airalo and Holafly; other providers in the cheapest columns{" "}
+            {sum.firstChecked}). Cheapest columns: every fixed plan of 10 GB or more, and every unlimited plan, that lasts at
+            least the trip length, list prices before any discount code. Sakura Mobile prices are from its official price table
+            (3- and 5-day prices appear only after picking dates). Klook eSIM shows its price only after days and data are chosen,
+            so it is not ranked. Official pages:{" "}
+            <a href={providerLines.find((p) => p.id === "simbye")?.sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Simbye
+            </a>
+            ,{" "}
+            <a href={SAKURA_ESIM_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Sakura Mobile Travel eSIM
+            </a>
+            ; every other plan links to its source in the full table below.
+          </p>
+        </section>
+
+        {/* Simbye (25%) and Klook eSIM (20%) directly under the trip-length table (R02, 7 Dec 2026). */}
+        <BookingEsimCard lead="Picked a trip length? Set your eSIM up before you fly." />
 
         <div className={styles.disclosure}>
           <p className={styles.disclosureText}>
@@ -482,7 +643,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
         {/* Table (a): trip length × data size (R04, 30 Nov 2026). */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>By trip length and data</span>
-          <h2 className={styles.sectionTitle}>How much is an eSIM for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How much is a Japan eSIM by data size?</h2>
           <p className={styles.bodyText}>
             {rangeLabel(week3to10)} for a week with 3–10 GB and {rangeLabel(unl7)} for a week of unlimited data. Each cell
             below is the lowest–highest price of the plans sold for that many days with that much data; how much data a trip
@@ -544,7 +705,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
         {/* Table (b): unit prices for the six compared providers, buttons directly under it. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Per GB and per day</span>
-          <h2 className={styles.sectionTitle}>What is the cheapest eSIM for Japan per GB?</h2>
+          <h2 className={styles.sectionTitle}>How much does a Japan eSIM cost per GB?</h2>
           <p className={styles.bodyText}>
             {perGbTop ? `${perGbTop.provider} ${perGbTop.plan}, at ${usd(perGbTop.perGbUsd)} per GB,` : "—"} is the lowest of
             all {sum.plans} plans. Of the six providers below,{" "}
@@ -619,15 +780,12 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
                   <tr>
                     <td className={styles.tdProvider} style={{ fontWeight: 700 }}>
                       Klook eSIM
-                      <span className={tools.tdNote}>From-price names no plan</span>
+                      <span className={tools.tdNote}>Priced after days and data are chosen</span>
                     </td>
                     <td className={tools.tdMuted}>Not shown per plan</td>
                     <td className={tools.tdMuted}>Not shown per plan</td>
                     <td className={tools.tdMuted}>Not shown per plan</td>
-                    <td className={styles.tdPrice}>
-                      From {KLOOK_ESIM_FROM}
-                      <span className={tools.tdNote}>Before days and data are chosen</span>
-                    </td>
+                    <td className={tools.tdMuted}>Shown on Klook</td>
                     <td>
                       <TrackerBuyButton link={links.klook} />
                     </td>
@@ -638,8 +796,8 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {sum.lastChecked}. Price per GB is price ÷ GB; price per day is price ÷ days. Sakura Mobile&apos;s
-            3 GB-a-day plans have no single data total, so they get no price per GB. Klook eSIM shows {KLOOK_ESIM_FROM} before
-            days and data are chosen and does not say which plan that is, so it is not ranked; its unlimited plans run at high
+            3 GB-a-day plans have no single data total, so they get no price per GB. Klook eSIM shows a price only after days
+            and data are chosen, so it is not ranked; its unlimited plans run at high
             speed up to 10 GB a day (listing read {klookEsim.specsCheckedAt}). Official pages:{" "}
             {unitLines.map((l, i) => (
               <span key={l.id}>
@@ -653,8 +811,58 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
           </p>
         </section>
 
-        {/* Simbye (25%) and Klook eSIM (20%) directly under the unit-price table (R04, 30 Nov 2026). */}
-        <BookingEsimCard lead="Picked a price? Set your eSIM up before you fly." />
+        {/* R02 (7 Dec 2026): per-day question, with the per-day table. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Per day</span>
+          <h2 className={styles.sectionTitle}>How much is an eSIM in Japan per day?</h2>
+          <p className={styles.bodyText}>
+            {PER_DAY_ANSWER} Most unlimited plans slow down after a daily allowance: Sakura Mobile&apos;s 3 GB/day plan drops
+            to 200 Kbps after 3 GB until the next day, and Klook&apos;s listing says its unlimited plans run at high speed up to
+            10 GB a day.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Unlimited plan length", "Lowest per day", "Median per day", "Plans"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>Answer</td>
+                    <td colSpan={3} style={{ fontSize: "0.88rem" }}>
+                      {`Unlimited: ${unlDay(unl7, 7)} a day for 7 days (median ${usd(perDay7.med)}); from ${usd(
+                        perDay30.low ? perDay(perDay30.low) : null
+                      )} a day for 30 days. Longer plans cost less per day.`}
+                    </td>
+                  </tr>
+                  {perDayLines.map((l) => (
+                    <tr key={l.label}>
+                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{l.label}</td>
+                      <td className={styles.tdPrice}>
+                        {l.low ? usd(perDay(l.low)) : "—"}
+                        {l.low && <span className={tools.tdNote}>{`${l.low.provider} ${l.low.plan}`}</span>}
+                      </td>
+                      <td className={styles.tdPrice}>{usd(l.med)}</td>
+                      <td className={styles.tdNetwork}>{l.plans}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {RECHECKED} (other providers {sum.firstChecked}). Price per day is the plan price ÷ its days; the 14–15
+            row takes both lengths because few providers sell 14 days. Sakura Mobile&apos;s speed after the daily allowance is from{" "}
+            <a href={SAKURA_ESIM_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              its Travel eSIM page
+            </a>
+            ; every plan links to its own source in the full table below.
+          </p>
+        </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Unlimited</span>
@@ -691,23 +899,83 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
           <h2 className={styles.sectionTitle}>Is an eSIM cheaper than pocket WiFi in Japan?</h2>
           <p className={styles.bodyText}>
             For one or two people, yes. Sakura Mobile&apos;s unlimited pocket WiFi is {yenUsd(WIFI_7)} for 7 days per
-            router, against {usd(day7.medUnl)} per person for a median 7-day unlimited eSIM; split three ways, the router
-            costs less per head. At the airport, Sakura Mobile&apos;s Travel SIM card is ¥3,850 against ¥1,375 for its
-            Travel eSIM, tax included (
+            router, tax included, against {usd(day7.medUnl)} per person for a median 7-day unlimited eSIM; split three ways,
+            the router costs less per head (
             <a href="https://www.sakuramobile.jp/travel/wifi/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
-              pocket WiFi
+              Sakura Mobile pocket WiFi
+            </a>
+            , checked {SAKURA_CHECKED}). Rental prices per day from other companies are in{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan</Link>.
+          </p>
+        </section>
+
+        {/* R02 (7 Dec 2026): airport question, AnyFone's airport-store list and Sakura's pickup. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Airport</span>
+          <h2 className={styles.sectionTitle}>Where can you buy an eSIM at the airport in Japan, and what does it cost?</h2>
+          <p className={styles.bodyText}>{AIRPORT_ANSWER}</p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Where", "What", "Price (tax incl.)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>Answer</td>
+                    <td colSpan={2} style={{ fontSize: "0.88rem" }}>
+                      {`Bought at an airport store, eSIMs cost ¥5,610 and up; 10 GB bought online costs ${
+                        cheap10 ? `${usd(cheap10.priceUsd)} (${cheap10.provider})` : "less"
+                      }.`}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>AnyFone JAPAN airport stores (New Chitose, Narita, Haneda, Chubu)</td>
+                    <td className={styles.tdNetwork}>eSIM or SIM: unlimited 4 days, or 3 GB for 10 days</td>
+                    <td className={styles.tdPrice}>¥5,610</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>AnyFone JAPAN airport stores (New Chitose, Narita, Haneda, Chubu)</td>
+                    <td className={styles.tdNetwork}>eSIM or SIM: 10 GB for 20 days</td>
+                    <td className={styles.tdPrice}>¥6,600</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>AnyFone JAPAN airport stores (New Chitose, Narita, Haneda, Chubu)</td>
+                    <td className={styles.tdNetwork}>eSIM or SIM: unlimited 7 days (6 GB hotspot)</td>
+                    <td className={styles.tdPrice}>¥7,700</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Haneda Terminal 3, 2F arrival lobby</td>
+                    <td className={styles.tdNetwork}>eSIM GATE eSIM vending machine, 24 hours</td>
+                    <td className={tools.tdMuted}>Not listed</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Sakura Mobile pickup counters (order ahead)</td>
+                    <td className={styles.tdNetwork}>Travel eSIM / Travel SIM card</td>
+                    <td className={styles.tdPrice}>from ¥1,375 / from ¥3,850</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SAKURA_CHECKED} (Haneda vending machine 2026-12-06). Sources:{" "}
+            <a href={ANYFONE_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              AnyFone JAPAN price list
             </a>
             ,{" "}
-            <a href="https://www.sakuramobile.jp/travel/sim/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
-              SIM
+            <a href={SAKURA_ESIM_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Sakura Mobile Travel eSIM
             </a>{" "}
             and{" "}
-            <a href="https://www.sakuramobile.jp/travel/esim/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
-              eSIM
-            </a>{" "}
-            pages, checked {SAKURA_CHECKED}). Rental prices per day from other companies are in{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan</Link>, and the
-            counters and vending machines at Narita, Haneda and Kansai in{" "}
+            <a href="https://www.sakuramobile.jp/travel/sim/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Travel SIM
+            </a>
+            . Counters, machines and opening hours for each terminal at Narita, Haneda and Kansai are in{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>SIM card at the airport</Link>.
           </p>
         </section>
