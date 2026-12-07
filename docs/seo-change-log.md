@@ -2,6 +2,8 @@
 
 新しい記録を上に追記する。
 
+- 2026-12-07 W22：best-pocket-wifi-japan、改善前 28日 wifi を含む語 2,100表示・0クリック（本ページ 1,918・24.3位）。日次は 12/21 まで対象外（best-pocket-wifi-japan・pocket-wifi-vs-esim-japan）
+
 - 2026-12-07 W21：kansai-wide-area-pass、改善前 28日 439表示・0クリック・15.4位、kansai wide を含む語 386表示（kansai-area-pass 233・20.8位／専用 198・18.7位）。日次は 12/21 まで対象外（kansai-wide-area-pass・kansai-area-pass 英語版）
 
 - 2026-11-27（task-jtk-20261127-R04、順位改善・再投入分）/guides/transport/ic-cards-japan（GSC 28日 10/27–11/23：664表示・4クリック・13.8位。Bing 66表示・1クリック・6.61位）：title・H1「IC Card Japan 2026: Suica vs PASMO vs ICOCA for Tourists」→「Japan IC Cards 2026: Suica vs PASMO vs ICOCA (Which to Get)」（59字・ブランド名なし）。冒頭段落を「2026年に買える物理カード・モバイル版＋デポジット¥500／払い戻し（残額−¥220）＋どれを選ぶか」に。カード表に発行会社列と PASMO PASSPORT（販売終了）行、Last checked 2026-11-27。H2 を質問5本（Which IC card should tourists get in Japan in 2026?／Can I use Suica in Osaka and Kyoto?／Can I add Suica to iPhone or Android?／What is the difference between ICOCA and TOICA?（新設）／Can I get my IC card deposit back?）にそろえ、FAQPage も同じ5問。冒頭直下に「Pay before you land」ブロック（Tokyo Subway Ticket・Skyliner・N'EX・Haruka 5%、Klook eSIM 20%、lib/klook-links.ts の icCardsPayBeforeLand）。被リンクのアンカーを「Japan IC card」「Suica vs PASMO」に：contactless-payment-japan・tokyo-subway-ticket（2本）・kyoto-transportation・osaka-metro-pass・japan-first-time-itinerary。効果測定は 12/4 以降。

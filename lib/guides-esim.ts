@@ -86,7 +86,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/best-pocket-wifi-japan",
     badge: "Comparison",
-    title: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day (+ eSIM)",
+    title: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared",
     desc: "Pocket WiFi rental prices in Japan per day by company, the total for 5, 7 and 14 days, Narita, Haneda and Kansai pickup, what \"unlimited\" really means, and when an eSIM is cheaper.",
     group: "compare",
     city: "other",

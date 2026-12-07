@@ -1,12 +1,10 @@
 import Head from "next/head";
 import Link from "next/link";
 import EsimPageAnswer from "../../../components/EsimPageAnswer";
-import StarRating from "../../../components/StarRating";
 import styles from "../../../styles/BestEsimJapan.module.css";
-import cardStyles from "../../../styles/SIMCardCard.module.css";
 import KlookLink from "../../../components/KlookLink";
 import { cheapestUnlimited, formatUsd, getProvider, priceFrom, pricesCheckedLabel } from "../../../lib/esim-prices";
-import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../lib/pocket-wifi";
+import { pocketWifi, specsCheckedAt } from "../../../lib/pocket-wifi";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
@@ -73,12 +71,6 @@ const TITLE = "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared";
 const DESCRIPTION =
   `eSIM vs pocket WiFi in Japan: for 1–2 people an eSIM is cheaper (${usd(ESIM_EACH)} a week, unlimited). ` +
   `A ${yen(ROUTER_JPY)} router wins from ${BREAK_EVEN} sharing. Cost per day table.`;
-
-const badgeColorMap: Record<string, string> = {
-  "bg-blue-500": cardStyles.badgeBlue,
-  "bg-green-500": cardStyles.badgeGreen,
-  "bg-orange-500": cardStyles.badgeOrange,
-};
 
 const linkStyle = { color: "var(--accent)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" } as const;
@@ -391,7 +383,7 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             This page decides router or eSIM. To choose which router to rent, company by company with the
             total for 5, 7 and 14 days, see{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>pocket WiFi rental prices in Japan</Link>;
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>pocket WiFi in Japan</Link>;
             for the eSIM plans themselves, the{" "}
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison; and for
             how many GB a day the eSIM side needs,{" "}
@@ -402,100 +394,31 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
           </p>
         </section>
 
-        {/* Klook pocket WiFi rentals (specs only; Klook prices are on the listings) */}
-        <section className={styles.picksSection}>
-          <span className={styles.sectionLabel}>Pocket WiFi on Klook</span>
-          <h2 className={styles.sectionTitle}>Which Klook Pocket WiFi Should a Group Book?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1.5rem" }}>
-            Book {AIRPORT.name} to have data from arrivals, or the hotel-delivery router for more devices.
-            Both give unlimited data on {AIRPORT.network}; what separates them is the device limit
-            ({AIRPORT.maxDevices} against {HOTEL.maxDevices}) and where the router meets you. Specs are what each
-            Klook listing states (read {specsCheckedAt}); prices change by date and currency, so check them on
-            the listing.
+        {/* Router rental in 2–3 sentences; prices, counters and the Klook cards live on best-pocket-wifi-japan (Dec 7 W22) */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Renting a router</span>
+          <h2 className={styles.sectionTitle}>Which Pocket WiFi Should a Group Book?</h2>
+          <p className={styles.bodyText}>
+            Book {AIRPORT.name} on Klook to collect the router at an airport counter ({AIRPORT.maxDevices} devices),
+            or the Klook hotel-delivery router for up to {HOTEL.maxDevices} devices; both are unlimited on{" "}
+            {AIRPORT.network} (Klook listings, read {specsCheckedAt}). Per-day prices by company, the Narita, Haneda
+            and Kansai counters with their hours, and how each router goes back are compared in{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>Japan WiFi rental</Link>.
           </p>
-          <div className={styles.picksList}>
-            {pocketWifis.map((item) => {
-              const badgeCls = badgeColorMap[item.badgeColor] ?? cardStyles.badgeBlue;
-              return (
-                <article key={item.id} id={item.id} className={cardStyles.card}>
-                  <div className={cardStyles.header}>
-                    <div className={cardStyles.nameBlock}>
-                      <div className={cardStyles.badgeRow}>
-                        <span className={`${cardStyles.badge} ${badgeCls}`}>{item.badge}</span>
-                      </div>
-                      <h3 className={cardStyles.name}>{item.name}</h3>
-                      <StarRating rating={item.rating} />
-                    </div>
-                    <div className={cardStyles.priceBlock}>
-                      <p className={cardStyles.priceFrom}>Data</p>
-                      <p className={cardStyles.price}>{item.data}</p>
-                      <p className={cardStyles.priceCurrency}>{item.collect}</p>
-                    </div>
-                  </div>
-
-                  <div className={cardStyles.specs}>
-                    <div>
-                      <p className={cardStyles.specLabel}>Network</p>
-                      <p className={cardStyles.specValue}>{item.network}</p>
-                    </div>
-                    <div>
-                      <p className={cardStyles.specLabel}>Devices</p>
-                      <p className={cardStyles.specValue}>Up to {item.maxDevices}</p>
-                    </div>
-                    <div>
-                      <p className={cardStyles.specLabel}>Battery</p>
-                      <p className={cardStyles.specValue}>{item.batteryHours}</p>
-                    </div>
-                  </div>
-
-                  <div className={cardStyles.proscons}>
-                    <div>
-                      <p className={`${cardStyles.pcLabel} ${cardStyles.prosLabel}`}>✓ Pros</p>
-                      <ul className={cardStyles.pcList}>
-                        {item.pros.map((p) => (
-                          <li key={p} className={cardStyles.pcItem}>
-                            <span className={cardStyles.iconPro}>+</span>{p}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <p className={`${cardStyles.pcLabel} ${cardStyles.consLabel}`}>✗ Cons</p>
-                      <ul className={cardStyles.pcList}>
-                        {item.cons.map((c) => (
-                          <li key={c} className={cardStyles.pcItem}>
-                            <span className={cardStyles.iconCon}>−</span>{c}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className={cardStyles.cta}>
-                    <KlookLink
-                      href={item.affiliateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className={cardStyles.ctaBtn}
-                    >
-                      {item.ctaText}
-                      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </KlookLink>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
           <div style={btnRow}>
+            <KlookLink href={AIRPORT.affiliateUrl} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
+              {AIRPORT.ctaText} →
+            </KlookLink>
+            <KlookLink href={HOTEL.affiliateUrl} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
+              {HOTEL.ctaText} →
+            </KlookLink>
             <a href={SAKURA_URL} target="_blank" rel={SPONSORED_REL} className={styles.pickCta}>
               Check Sakura Mobile pocket WiFi →
             </a>
           </div>
         </section>
 
-        {/* FAQ */}
+{/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
           <h2 className={styles.sectionTitle}>Common Questions</h2>
@@ -520,7 +443,7 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/esim/best-pocket-wifi-japan", title: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day (+ eSIM)" },
+              { href: "/guides/esim/best-pocket-wifi-japan", title: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
               { href: "/guides/esim/japan-sim-card-vs-esim-2026", title: "Japan SIM Card vs eSIM (2026)" },
               { href: "/guides/esim/best-esim-japan", title: "Best eSIM for Japan 2026" },
               { href: "/guides/esim/japan-esim-family-group", title: "Japan eSIM for Families: Shared Data vs One eSIM Each" },

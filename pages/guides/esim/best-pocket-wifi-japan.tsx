@@ -1,6 +1,5 @@
 import Head from "next/head";
 import Link from "next/link";
-import EsimPageAnswer from "../../../components/EsimPageAnswer";
 import StarRating from "../../../components/StarRating";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import cardStyles from "../../../styles/SIMCardCard.module.css";
@@ -9,22 +8,16 @@ import { cheapestUnlimited, formatUsd, pricesCheckedLabel } from "../../../lib/e
 import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../lib/pocket-wifi";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
-import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
-import { klookEsim } from "../../../lib/klook-links";
-import { KLOOK_ESIM_FROM } from "../../../lib/klook-esim-facts";
-import { ESIM_PLACEMENT, pageTag } from "../../../lib/esim-placement";
-import { simbyeTrackedUrl } from "../../../lib/simbye";
 
 // Rental specs for the two Klook products come from lib/pocket-wifi.ts (what each Klook
 // listing states). Klook rental prices are deliberately NOT shown on this page (site rule
 // since 2026-11: Klook prices are per-locale and drift) — only prices printed on a
 // company's own site are, with the date they were read. eSIM prices come from
-// data/esim-prices.json; the Klook eSIM figure is its listing's from-price only.
-// "Router or eSIM" in depth belongs to pocket-wifi-vs-esim-japan; this page answers it in
-// one short section and links there with the "pocket WiFi vs eSIM" anchor.
+// data/esim-prices.json. "Router or eSIM" in depth belongs to pocket-wifi-vs-esim-japan;
+// this page answers it in one short section (#esim-instead, the page's only eSIM CTA) and
+// links there with the "eSIM vs pocket WiFi in Japan" anchor.
 const ROUTE = "/guides/esim/best-pocket-wifi-japan";
-const TAG = pageTag(ROUTE);
 const AIRPORT = pocketWifi("ninja-wifi");
 const HOTEL = pocketWifi("hotel-delivery");
 const pricesCheckedAt = pricesCheckedLabel();
@@ -32,7 +25,6 @@ const pricesCheckedAt = pricesCheckedLabel();
 const SIMBYE_WEEK = cheapestUnlimited("simbye", 7);
 const SIMBYE_WEEK_PRICE = SIMBYE_WEEK ? formatUsd(SIMBYE_WEEK.discountedUsd ?? SIMBYE_WEEK.priceUsd) : "—";
 const SIMBYE_WEEK_DAYS = SIMBYE_WEEK?.days ?? 7;
-const SIMBYE_URL = simbyeTrackedUrl(ESIM_PLACEMENT.brandCompare, TAG);
 
 const badgeColorMap: Record<string, string> = {
   "bg-blue-500": cardStyles.badgeBlue,
@@ -44,13 +36,22 @@ const badgeColorMap: Record<string, string> = {
 const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
 const SAKURA_REL = "sponsored noopener noreferrer nofollow";
 
-/** Date the official rental pages below were read (Sakura Mobile, Japan Wireless, Ninja WiFi). */
-const OFFICIAL_CHECKED = "2026-12-04";
+/**
+ * Date the official rental pages below were read (Sakura Mobile, Japan Wireless, Ninja WiFi).
+ * 2026-12-07: Sakura Mobile's price simulator (pricing3.1.js?20261202, unchanged) and its
+ * pickup-return page (counter names, floors, hours); Japan Wireless's /en/pocket-wifi page
+ * and the price call its order page makes (/api/booking-info, airport pickup, tax included:
+ * 5 days ¥8,068, 7 days ¥9,960, 14 days ¥13,623, each including a ¥500 delivery fee — the
+ * 14-day figure is the US$88.17 its pocket WiFi page prints) and its how-to-rent counter list;
+ * Ninja WiFi through the search index of ninjawifi.com (site returns 403).
+ */
+const OFFICIAL_CHECKED = "2026-12-07";
+const SAKURA_PICKUP_SRC = "https://www.sakuramobile.jp/travel/pickup-return/";
+const JW_PICKUP_SRC = "https://www.japan-wireless.com/en/how-to-rent";
 const SAKURA_SRC = "https://www.sakuramobile.jp/travel/wifi/";
 const SAKURA_FUP_SRC =
   "https://support.sakuramobile.jp/hc/en-us/articles/29139634752921--Travel-Pocket-WiFi-I-am-confused-about-unlimited-data-What-does-unlimited-data-service-mean";
-const JW_SRC = "https://www.japan-wireless.com/";
-const JW_RATES_SRC = "https://www.japan-wireless.com/en/rates";
+const JW_RATES_SRC = "https://www.japan-wireless.com/en/pocket-wifi";
 /**
  * Ninja WiFi's own site refuses automated page loads (HTTP 403), so its plan and pickup
  * pages were read through the search index of ninjawifi.com (2026-11-27, re-read
@@ -58,16 +59,17 @@ const JW_RATES_SRC = "https://www.japan-wireless.com/en/rates";
  * ¥1,320, 5G unlimited (docomo) ¥2,200; "unlimited plans" may be suspended temporarily
  * above 15GB a day (home page); counter pickup free. Airport counter page (12/4): Narita
  * Terminal 1 06:30–21:30, Terminal 2 07:00–21:00; Haneda Terminal 3 06:30–23:00 (2F);
- * Kansai Terminal 1 06:30–22:30 with a return box.
+ * Kansai Terminal 1 06:30–22:30 with a return box. Re-read through the index 2026-12-07:
+ * same price and counter hours.
  */
-const NINJA_CHECKED = "2026-12-04";
+const NINJA_CHECKED = "2026-12-07";
 const NINJA_PLAN_SRC = "https://ninjawifi.com/en/plan";
 const NINJA_HOME_SRC = "https://ninjawifi.com/en";
 const NINJA_PICKUP_SRC = "https://ninjawifi.com/en/receive/airport.html";
 
 /**
  * Sakura Mobile travel pocket WiFi, as sakuramobile.jp/travel/wifi/ priced it on
- * 2026-11-27 and again on 2026-12-04 (unchanged; its price simulator, pricing3.1.js
+ * 2026-11-27 and again on 2026-12-04 and 2026-12-07 (unchanged; its price simulator, pricing3.1.js
  * ?20261202): the regular prices ¥7,500 / ¥9,900 /
  * ¥18,300 are now struck through and the long-term discount brings 5 days to ¥6,380, 7
  * days to ¥7,780 and 14 days to ¥10,560 before tax. `yen` below is the tax-included
@@ -88,40 +90,62 @@ const perDay = (p: { days: number; yen: number }) => yen(Math.round(p.yen / p.da
 const SAKURA_5 = yen(SAKURA_PRICES[0].yen);
 const SAKURA_7 = yen(SAKURA_PRICES[1].yen);
 const SAKURA_14 = yen(SAKURA_PRICES[2].yen);
-/** Sakura Mobile per-day cost, 14-day and 5-day rentals (its own totals ÷ days). */
+/** Sakura Mobile per-day cost on its 14-day rental (its own total ÷ 14) — the "from ¥830" in the title. */
 const SAKURA_DAY_LOW = perDay(SAKURA_PRICES[2]);
-const SAKURA_DAY_HIGH = perDay(SAKURA_PRICES[0]);
 const NINJA_DAY = yen(1980);
-/** Japan Wireless: site headline and the 14-day estimate its rates page printed (taxes included). */
+/** Japan Wireless: site headline (short-term plan) and its own airport-pickup totals, tax and ¥500 delivery included. */
 const JW_FROM = "US$4.64";
-const JW_14 = "US$88.05";
+const JW_PRICES: { days: number; yen: number }[] = [
+  { days: 5, yen: 8068 },
+  { days: 7, yen: 9960 },
+  { days: 14, yen: 13623 },
+];
+const JW_7 = yen(JW_PRICES[1].yen);
+const JW_14 = yen(JW_PRICES[2].yen);
+const NINJA_7 = yen(1980 * 7);
 
-/** One row per option for the main comparison table. First row is the conclusion. */
+/**
+ * Main comparison: rental routers only — the two Klook products and the companies whose own
+ * site gave a price on 2026-12-07. Price column is the 7-day rental ÷ 7. First row is the
+ * conclusion (lowest confirmed 7-day price, unlimited data, counters at all three airports).
+ * A blank ("—") is a value no official page or Klook listing states.
+ */
 const compareRows = [
   {
     name: "Sakura Mobile",
-    verdict: "Cheapest per day for a group: 15 devices, 20-hour battery",
-    price: `${SAKURA_DAY_LOW}–${SAKURA_DAY_HIGH} a day (${SAKURA_7} for 7 days, tax incl.)`,
-    data: "Unlimited · docomo 4G/LTE · 10GB a day guaranteed at high speed",
-    devices: "Up to 15",
-    narita: "Yes · T1 South Wing, T2",
-    haneda: "Yes · T2, T3",
-    kansai: "Yes · T1",
-    other: "Fukuoka airport; hotel, home or post office delivery",
+    verdict: "Cheapest 7 days · unlimited · Narita, Haneda & Kansai counters",
+    price: `${perDay(SAKURA_PRICES[1])} (${SAKURA_7} for 7 days, tax incl.)`,
+    data: "Unlimited · docomo 4G/LTE · 10GB a day guaranteed at high speed · 15 devices",
+    narita: "T1 South Wing, T2",
+    haneda: "T2, T3",
+    kansai: "T1",
+    hotel: "Yes (anywhere in Japan)",
     ret: "Prepaid envelope in any Japan Post box by midnight on the last day",
     href: SAKURA_URL,
     kind: "sakura" as const,
   },
   {
+    name: "Japan Wireless",
+    verdict: "No daily cap or fair-usage policy",
+    price: `${perDay(JW_PRICES[1])} (${JW_7} for 7 days incl. ¥500 delivery, tax incl.)`,
+    data: "Unlimited, no daily cap · SoftBank 4G · 8 devices",
+    narita: "T1, T2",
+    haneda: "T3",
+    kansai: "Kansai Airport Station",
+    hotel: "Yes",
+    ret: "Prepaid envelope in a post box by noon the day after the rental ends",
+    href: JW_RATES_SRC,
+    kind: "official" as const,
+  },
+  {
     name: `${AIRPORT.name} (Klook WiFi)`,
     verdict: "Airport counter pickup, most booked on Klook",
-    price: `${NINJA_DAY} a day on its own site; Klook price on the listing`,
-    data: `${AIRPORT.data} · ${AIRPORT.network}`,
-    devices: `Up to ${AIRPORT.maxDevices}`,
-    narita: "Yes · T1 06:30–21:30, T2 07:00–21:00",
-    haneda: "Yes · T3 06:30–23:00",
-    kansai: "Yes · T1 06:30–22:30",
-    other: "Chubu, New Chitose, Fukuoka, Naha and other airport counters",
+    price: `${NINJA_DAY} on ninjawifi.com (Infinite Unlimited); Klook price on the listing`,
+    data: `${AIRPORT.data} · ${AIRPORT.network} · ${AIRPORT.maxDevices} devices (Klook listing)`,
+    narita: "T1, T2",
+    haneda: "T3",
+    kansai: "T1",
+    hotel: "—",
     ret: `${AIRPORT.returnBy} (Kansai also has a return box)`,
     href: AIRPORT.affiliateUrl,
     kind: "klook" as const,
@@ -129,68 +153,45 @@ const compareRows = [
   {
     name: `${HOTEL.name} (Klook WiFi)`,
     verdict: "Waiting at your hotel, posted back",
-    price: "See current price on Klook",
-    data: `${HOTEL.data} · ${HOTEL.network}`,
-    devices: `Up to ${HOTEL.maxDevices}`,
+    price: "— (Klook price on the listing; changes by date)",
+    data: `${HOTEL.data} · ${HOTEL.network} · ${HOTEL.maxDevices} devices`,
     narita: "No",
     haneda: "No",
     kansai: "No",
-    other: "Hotel delivery in Tokyo, Osaka, Nagoya, Fukuoka and Hokkaido only",
+    hotel: "Tokyo, Osaka, Nagoya, Fukuoka, Hokkaido",
     ret: HOTEL.returnBy,
     href: HOTEL.affiliateUrl,
     kind: "klook" as const,
   },
-  {
-    name: "Japan Wireless",
-    verdict: "No fair-usage policy stated",
-    price: `From ${JW_FROM} a day (${JW_14} for 14 days, taxes incl.)`,
-    data: "Unlimited, no daily cap · SoftBank 4G",
-    devices: "Up to 8",
-    narita: "Yes · counter",
-    haneda: "Yes · counter",
-    kansai: "Yes · counter",
-    other: "Hotel or home delivery",
-    ret: "Prepaid envelope in a post box by noon the day after the rental ends",
-    href: JW_RATES_SRC,
-    kind: "official" as const,
-  },
-  {
-    name: "Klook eSIM (no router)",
-    verdict: "Solo traveller: cheaper than any router",
-    price: `From ${KLOOK_ESIM_FROM} (Klook's from-price; plan not stated)`,
-    data: "Unlimited plans: high speed up to 10GB a day · SoftBank 5G / IIJ (Docomo)",
-    devices: "1 phone (tethering allowed)",
-    narita: "Not needed",
-    haneda: "Not needed",
-    kansai: "Not needed",
-    other: "QR code by email, before you fly",
-    ret: "Nothing to return",
-    href: klookEsim.url,
-    kind: "klook" as const,
-  },
-  {
-    name: "Simbye eSIM (no router)",
-    verdict: "Cheapest unlimited eSIM for a week",
-    price: `${SIMBYE_WEEK_PRICE} for ${SIMBYE_WEEK_DAYS} days unlimited, with our code`,
-    data: "Unlimited: 2GB a day at full speed, then 1 Mbps · all four networks",
-    devices: "1 phone (tethering allowed)",
-    narita: "Not needed",
-    haneda: "Not needed",
-    kansai: "Not needed",
-    other: "QR code by email, before you fly",
-    ret: "Nothing to return",
-    href: SIMBYE_URL,
-    kind: "simbye" as const,
-  },
 ];
 
-/** What "unlimited" means at each company, in its own words. First row is the conclusion. */
+/**
+ * Pickup counters at the three main airports, from each company's own counter page
+ * (Sakura Mobile and Japan Wireless read 2026-12-07; Ninja WiFi through the search index of
+ * ninjawifi.com, 2026-12-07). "—" = the page does not state it clearly.
+ */
+const pickupRows = [
+  { airport: "Narita", terminal: "Terminal 1", company: "Sakura Mobile", counter: "JAL ABC counter, South Wing arrivals 1F (not the North Wing)", hours: "06:30 – 1 hour after the last international arrival" },
+  { airport: "Narita", terminal: "Terminal 1", company: "Japan Wireless", counter: "JAL ABC counter, central building 1F, South Wing", hours: "06:30 – 1 hour after the last arrival" },
+  { airport: "Narita", terminal: "Terminal 1", company: "Ninja WiFi", counter: "Ninja WiFi pickup counter", hours: "06:30–21:30" },
+  { airport: "Narita", terminal: "Terminal 2", company: "Sakura Mobile", counter: "JAL ABC counter, arrivals 1F", hours: "06:30 – 1 hour after the last international arrival" },
+  { airport: "Narita", terminal: "Terminal 2", company: "Japan Wireless", counter: "JAL ABC counter, main building 1F", hours: "06:30 – 1 hour after the last arrival" },
+  { airport: "Narita", terminal: "Terminal 2", company: "Ninja WiFi", counter: "Ninja WiFi pickup counter", hours: "07:00–21:00" },
+  { airport: "Narita", terminal: "Terminal 3", company: "Sakura Mobile", counter: "No counter — pick up at Terminal 2 (8–10 min walk or free shuttle)", hours: "—" },
+  { airport: "Haneda", terminal: "Terminal 2", company: "Sakura Mobile", counter: "Mobile Center, international departure lobby 3F", hours: "07:00–22:00" },
+  { airport: "Haneda", terminal: "Terminal 3", company: "Sakura Mobile", counter: "JAL ABC counter, arrival lobby 2F", hours: "Open except 01:00–04:00" },
+  { airport: "Haneda", terminal: "Terminal 3", company: "Ninja WiFi (also hands over Japan Wireless orders)", counter: "Ninja WiFi counter, 2F", hours: "06:30–23:00" },
+  { airport: "Kansai", terminal: "Terminal 1", company: "Sakura Mobile", counter: "Sakura Mobile counter, arrival lobby 1F", hours: "06:00–23:00" },
+  { airport: "Kansai", terminal: "Terminal 1", company: "Ninja WiFi", counter: "Ninja WiFi counter, with a return box", hours: "06:30–22:30" },
+  { airport: "Kansai", terminal: "Kansai Airport Station", company: "Japan Wireless", counter: "n・e・s・t counter", hours: "—" },
+  { airport: "Kansai", terminal: "Terminal 2", company: "Sakura Mobile", counter: "No counter — pick up at Terminal 1 (free shuttle bus)", hours: "—" },
+];
+
+/** What "unlimited" means at each rental company, in its own words. First row is the conclusion. */
 const unlimitedRows = [
-  { name: "Japan Wireless", rule: "No fair-usage policy, no daily cap and no throttling; it credits the rental if policy throttling ever happens", src: JW_RATES_SRC, srcLabel: "japan-wireless.com/en/rates" },
+  { name: "Japan Wireless", rule: "No fair-usage policy, no daily cap and no throttling; it credits the rental if policy throttling ever happens", src: JW_RATES_SRC, srcLabel: "japan-wireless.com/en/pocket-wifi" },
   { name: "Sakura Mobile", rule: "10GB a day guaranteed at high speed; above that the speed may drop, and the allowance resets at midnight", src: SAKURA_FUP_SRC, srcLabel: "Sakura Mobile support" },
   { name: "Ninja WiFi", rule: "Unlimited plans may be suspended temporarily above 15GB in a day; the 10GB-a-day plan (¥1,320) slows after 10GB", src: NINJA_HOME_SRC, srcLabel: "ninjawifi.com" },
-  { name: "Simbye eSIM", rule: "2GB a day at full speed, then unlimited at 1 Mbps", src: SIMBYE_URL, srcLabel: "Simbye Japan eSIM" },
-  { name: "Klook eSIM", rule: "Unlimited plans run at high speed up to 10GB a day", src: klookEsim.url, srcLabel: "Klook listing (read 6 Nov 2026)" },
 ];
 
 /** Who rents at the three main gateways, off each airport's own listing. */
@@ -203,16 +204,16 @@ const counterRows = [
 
 const faqItems = [
   {
-    q: "Do I need WiFi in Japan in 2026?",
-    a: `You need mobile data for maps, train routes and translation, but not necessarily a pocket WiFi: a solo traveller is better served by an eSIM, from ${KLOOK_ESIM_FROM} on Klook or ${SIMBYE_WEEK_PRICE} for ${SIMBYE_WEEK_DAYS} days of unlimited data on Simbye (checked ${pricesCheckedAt}). A pocket WiFi pays off when three or more people or devices share it — Sakura Mobile's router is ${SAKURA_7} for 7 days in total, tax included, for up to 15 devices (sakuramobile.jp, ${OFFICIAL_CHECKED}).`,
-  },
-  {
-    q: "How much is pocket WiFi in Japan?",
-    a: `About ${SAKURA_DAY_LOW} to ${NINJA_DAY} a day for unlimited data. Sakura Mobile charges ${SAKURA_5} for 5 days, ${SAKURA_7} for 7 and ${SAKURA_14} for 14 (tax included, ${SAKURA_DAY_LOW}–${SAKURA_DAY_HIGH} a day), Ninja WiFi lists ${NINJA_DAY} a day for its Infinite Unlimited plan, and Japan Wireless advertises from ${JW_FROM} a day (all on the companies' own sites, ${OFFICIAL_CHECKED}). The price is per router, not per person.`,
+    q: "How much does pocket WiFi rental cost in Japan?",
+    a: `From ${SAKURA_DAY_LOW} to ${NINJA_DAY} a day for unlimited data, tax included. For 7 days, Sakura Mobile charges ${SAKURA_7} (${perDay(SAKURA_PRICES[1])} a day), Japan Wireless ${JW_7} including its ¥500 delivery fee (${perDay(JW_PRICES[1])} a day) and Ninja WiFi ${NINJA_DAY} a day, ${NINJA_7} for the week (each company's own site, ${OFFICIAL_CHECKED}). The price is per router, not per person.`,
   },
   {
     q: "Where do I pick up pocket WiFi at Narita, Haneda or Kansai?",
-    a: `At the rental company's counter in arrivals, booked before you fly. Ninja WiFi hands over at Narita Terminal 1 (06:30–21:30) and Terminal 2 (07:00–21:00), Haneda Terminal 3 (2F, 06:30–23:00) and Kansai Terminal 1 (06:30–22:30) (ninjawifi.com, ${NINJA_CHECKED}); Sakura Mobile at Narita Terminal 1 South Wing and Terminal 2, Haneda Terminals 2 and 3 and Kansai Terminal 1; Japan Wireless at Narita, Haneda and Kansai, or by hotel delivery (official sites, ${OFFICIAL_CHECKED}).`,
+    a: `At the rental company's airport counter, booked before you fly. Sakura Mobile uses the JAL ABC counters at Narita Terminal 1 (South Wing) and Terminal 2 from 06:30, Haneda's Mobile Center (Terminal 2, 07:00–22:00) and JAL ABC counter (Terminal 3) and its own counter at Kansai Terminal 1 (06:00–23:00); Ninja WiFi has counters at Narita Terminals 1 and 2, Haneda Terminal 3 (06:30–23:00) and Kansai Terminal 1 (06:30–22:30) (official sites, ${OFFICIAL_CHECKED}).`,
+  },
+  {
+    q: "How do I return a pocket WiFi in Japan?",
+    a: `Sakura Mobile and Japan Wireless send a prepaid return envelope: drop it in any Japan Post box, including the ones in the airport departure lobbies before security — Sakura Mobile by midnight on the last day, Japan Wireless by noon the next day. ${AIRPORT.name} on Klook goes back at an airport counter, and Kansai Terminal 1 also has a return box (official sites and Klook listing).`,
   },
   {
     q: "Is unlimited pocket WiFi really unlimited?",
@@ -220,7 +221,7 @@ const faqItems = [
   },
   {
     q: "Pocket WiFi or eSIM — which is better for Japan?",
-    a: `For one or two people, an eSIM: Simbye's ${SIMBYE_WEEK_DAYS}-day unlimited plan is ${SIMBYE_WEEK_PRICE} with our code (checked ${pricesCheckedAt}) against ${SAKURA_7} for a 7-day Sakura Mobile router, and there is nothing to collect, charge or return. A pocket WiFi is better when three or more people or devices share it, or when a phone cannot take an eSIM.`,
+    a: `For one or two people with eSIM phones, an eSIM: Simbye's ${SIMBYE_WEEK_DAYS}-day unlimited plan is ${SIMBYE_WEEK_PRICE} with our code (checked ${pricesCheckedAt}) against ${SAKURA_7} for a 7-day Sakura Mobile router, and there is nothing to collect, charge or return. A pocket WiFi is better when three or more people or devices share it, or when a phone cannot take an eSIM.`,
   },
 ];
 
@@ -239,11 +240,14 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } })
 // "japan wifi rental" (90) and "pocket wifi in japan" (70) had 0 clicks; the one pocket WiFi
 // query with a click was "pocket wifi japan price". The title now carries the per-day price
 // (¥830 = Sakura Mobile's 14-day ¥11,616 ÷ 14, SAKURA_DAY_LOW below) after the head query.
-const TITLE = "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day (+ eSIM)";
-const HEADLINE = "Pocket WiFi Japan 2026: Japan WiFi Rental Prices Compared (+ eSIM)";
+// 2026-12-07 (W22): "wifi" queries 2,100 impressions, 0 clicks, 26.1 avg (this page 1,918 at
+// 24.3). H1 now matches the title word for word; the first paragraph answers price, pickup
+// and return for a rental; the eSIM is one line there and one CTA in its own section; the
+// first H2 is the rental price table (routers only), then the airport counter table.
+const TITLE = "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared";
+const HEADLINE = TITLE;
 const DESCRIPTION =
-  "Pocket WiFi Japan price: WiFi rental costs ¥830–¥1,980 a day (Sakura Mobile, Ninja WiFi), picked up at Narita, Haneda or Kansai. Solo? An eSIM costs less.";
-
+  "Pocket WiFi Japan: WiFi rental costs ¥830–¥1,980 a day for unlimited data. Compare Sakura Mobile, Japan Wireless and Ninja WiFi, airport pickup and return.";
 export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpdated }) {
   return (
     <>
@@ -339,12 +343,11 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Pocket WiFi Japan 2026: <br />Japan WiFi Rental Prices Compared (+ eSIM)
+            Pocket WiFi Japan 2026: <br />WiFi Rental from ¥830/Day Compared
           </h1>
           <p className={styles.heroSubtitle}>
             Unlimited-data routers from Sakura Mobile, Japan Wireless and Ninja WiFi (on Klook),
-            compared on price per day, devices, airport pickup and return — with the eSIM a solo
-            traveller should buy instead.
+            compared on price per day, airport pickup at Narita, Haneda and Kansai, and return.
           </p>
           <div className={styles.heroBadges}>
             {[`Official prices checked ${OFFICIAL_CHECKED}`, `Klook listings read ${specsCheckedAt}`, "All options unlimited data"].map((t) => (
@@ -367,50 +370,38 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
           </p>
         </div>
 
-        {/* Lead answer: price per day, pickup/return, router or eSIM — in numbers */}
+        {/* Lead answer for a reader who wants to rent: price per day, pickup, return. eSIM is one line after it. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A pocket WiFi rental in Japan costs {SAKURA_DAY_LOW}–{NINJA_DAY} a day for unlimited data at
-            Sakura Mobile ({SAKURA_7} for 7 days, {SAKURA_14} for 14, tax included) and Ninja WiFi
-            ({NINJA_DAY} a day), and from {JW_FROM} a day at Japan Wireless, on each company&apos;s own
-            site (checked {OFFICIAL_CHECKED}). For one person on a trip of 7 days or less, an eSIM is
-            cheaper: Simbye&apos;s {SIMBYE_WEEK_DAYS}-day unlimited eSIM is {SIMBYE_WEEK_PRICE} with our code
-            against {SAKURA_7} for the cheapest 7-day router, and a Klook eSIM starts from {KLOOK_ESIM_FROM}.
-            All three rental companies hand routers over at Narita, Haneda and Kansai airports; Sakura Mobile
-            and Japan Wireless also deliver to your hotel and take the router back in a prepaid envelope in a
-            Japan Post box.
+            Pocket WiFi rental in Japan costs from {SAKURA_DAY_LOW} a day (Sakura Mobile, {SAKURA_14} for 14 days)
+            to {NINJA_DAY} a day (Ninja WiFi) for unlimited data, tax included, and a 7-day rental is{" "}
+            {SAKURA_7}–{NINJA_7} on the companies&apos; own sites (checked {OFFICIAL_CHECKED}). You book online
+            before you fly and collect the router at an airport counter at Narita, Haneda or Kansai, or have it
+            delivered to your hotel. You return it by dropping the prepaid envelope in any Japan Post box — the
+            airports have post boxes before security — or, with Ninja WiFi, at the airport counter.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
-            <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Book Klook WiFi: airport pickup →
-            </KlookLink>
-            <KlookLink href={HOTEL.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Book Klook WiFi: hotel delivery →
-            </KlookLink>
-            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Solo? Check Klook eSIM →
-            </KlookLink>
-          </div>
+          <p className={styles.bodyText}>
+            Travelling alone with an iPhone or another eSIM phone? An eSIM costs less than any router —{" "}
+            <a href="#esim-instead" style={{ color: "var(--accent)", fontWeight: 600 }}>who should buy an eSIM instead</a>.
+          </p>
         </section>
 
-        <EsimPageAnswer route={ROUTE} />
-
-        {/* Main comparison — first row is the conclusion */}
+        {/* Main comparison — routers only; first row is the conclusion */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Comparison</span>
-          <h2 className={styles.sectionTitle}>Which Pocket WiFi Rental in Japan Is Cheapest?</h2>
+          <span className={styles.sectionLabel}>Prices</span>
+          <h2 className={styles.sectionTitle}>How Much Does Pocket WiFi Rental Cost in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Sakura Mobile is the cheapest pocket WiFi rental per day for a group in Japan: {SAKURA_DAY_LOW}–
-            {SAKURA_DAY_HIGH} a day, tax included, for up to 15 devices. For one phone, either eSIM in the
-            last two rows costs less than any router.
+            A week of unlimited pocket WiFi costs {perDay(SAKURA_PRICES[1])}–{NINJA_DAY} a day: Sakura Mobile is the
+            cheapest 7-day rental at {SAKURA_7} ({perDay(SAKURA_PRICES[1])} a day, tax included) and has counters at
+            Narita, Haneda and Kansai. The price is for the router, however many people share it.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Company", "Best for", "Price per day", "Data · network", "Devices", "Narita pickup", "Haneda pickup", "Kansai pickup", "Other pickup", "Return", ""].map((h, i) => (
-                      <th key={h || `c${i}`}>{h}</th>
+                    {["Company", "Best for", "Per day (7-day rental)", "Data", "Narita", "Haneda", "Kansai", "Hotel delivery", "Return", "Book"].map((h) => (
+                      <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -421,11 +412,10 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                       <td style={{ fontSize: "0.88rem" }}>{row.verdict}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.data}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.devices}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.narita}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.haneda}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.kansai}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.other}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.hotel}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
                         {row.kind === "klook" ? (
@@ -438,7 +428,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                           </a>
                         ) : (
                           <a href={row.href} target="_blank" rel={SAKURA_REL} style={{ color: "var(--accent)", fontWeight: 600 }}>
-                            {row.kind === "sakura" ? "Sakura Mobile →" : "Simbye →"}
+                            Sakura Mobile →
                           </a>
                         )}
                       </td>
@@ -450,22 +440,27 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
             Last checked: {OFFICIAL_CHECKED}. Sources:{" "}
-            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">Sakura Mobile pocket WiFi</a>{" "}
-            (price simulator, long-term discount applied) and{" "}
-            <a href={SAKURA_FUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its unlimited-data FAQ</a>,{" "}
-            <a href={JW_SRC} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless</a> and{" "}
-            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">its rates page</a>,{" "}
-            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">Ninja WiFi plans</a> and{" "}
-            <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">airport counters</a>. Sakura
-            Mobile&apos;s per-day figures are its 14-day and 5-day tax-included totals divided by the days; its
-            terminals are from its pickup FAQ. Ninja WiFi&apos;s counter hours are from its own counter page; devices
-            and return for the two Klook WiFi rows are what their Klook listings state (read {specsCheckedAt});
-            Klook rental prices change by date and currency, so check them on the listing. The Klook eSIM figure is
-            the listing&apos;s from-price (read 6 Nov 2026); the Simbye price is from our daily price check ({pricesCheckedAt}).
+            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp/travel/wifi/</a>{" "}
+            (price simulator, long-term discount applied),{" "}
+            <a href={SAKURA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its pickup and return page</a> and{" "}
+            <a href={SAKURA_FUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its unlimited-data FAQ</a>;{" "}
+            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com/en/pocket-wifi</a>{" "}
+            (7-day total from its order page for an airport pickup, including the ¥500 delivery fee; site headline from{" "}
+            {JW_FROM} a day) and{" "}
+            <a href={JW_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its counter list</a>;{" "}
+            <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com/en/plan</a> and{" "}
+            <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">its airport counters</a>{" "}
+            (read through the search index, {NINJA_CHECKED}). Per-day figures are each 7-day total divided by 7.
+            Devices, data and return for the two Klook WiFi rows are what their Klook listings state (read{" "}
+            {specsCheckedAt}); Klook rental prices change by date and currency, so they are not shown here. &ldquo;—&rdquo;
+            means the company&apos;s own page does not state it.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
             <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              {AIRPORT.ctaText} →
+              Book Klook WiFi: airport pickup →
+            </KlookLink>
+            <KlookLink href={HOTEL.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+              Book Klook WiFi: hotel delivery →
             </KlookLink>
             <a href={SAKURA_URL} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
               Check Sakura Mobile pocket WiFi →
@@ -473,113 +468,16 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
           </div>
         </section>
 
-        {/* Do I need it at all */}
+        {/* Totals by rental length — official prices only (no Klook prices on this page) */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Do you need one?</span>
-          <h2 className={styles.sectionTitle}>Do I Need WiFi in Japan in 2026?</h2>
-          <p className={styles.bodyText}>
-            You need mobile data in Japan for maps, train routes and translation, but a pocket WiFi only
-            pays off when three or more people or devices share it. Free WiFi in stations, hotels and
-            convenience stores does not cover the walk between them, so one or two travellers are better
-            off with an eSIM on each phone and a group with a router it splits.
-          </p>
-        </section>
-
-        <BookingEsimCard lead="Travelling alone or as a couple? One eSIM per phone is cheaper than a router and there is nothing to collect or return." />
-
-        <EsimCtaTop />
-
-        {/* Quick Answer */}
-        <section className={styles.choiceSection}>
-          <span className={styles.sectionLabel}>Quick Answer</span>
-          <h2 className={styles.sectionTitle}>Airport Pickup or Hotel Delivery?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1.5rem" }}>
-            Pick up at the airport if you want data before you leave arrivals; take hotel delivery
-            if your flight lands late or you would rather post the router back than queue. The
-            two Klook rentals split exactly that way. Both run unlimited data on {AIRPORT.network},
-            both are rated at {AIRPORT.batteryHours} of battery and both include a power bank.{" "}
-            {AIRPORT.name} is collected at an airport counter and allows up to {AIRPORT.maxDevices}{" "}
-            devices; the hotel-delivery rental allows up to {HOTEL.maxDevices}, but nothing meets you
-            at arrivals. Sakura Mobile and Japan Wireless offer both routes — airport pickup or
-            hotel delivery — with a post-box return. Klook listings read {specsCheckedAt}.
-          </p>
-          <div className={styles.choiceGrid}>
-            <div className={styles.choiceCard}>
-              <div className={`${styles.choiceCardHeader} ${styles.choiceCardHeaderSim}`}>
-                <div className={styles.choiceCardIcon}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2 16h20l-8-5V4a2 2 0 0 0-4 0v7z" />
-                    <path d="M6 20h12" />
-                  </svg>
-                </div>
-                <div>
-                  <p className={styles.choiceCardTitle}>Airport pickup if…</p>
-                  <p className={styles.choiceCardSubtitle}>{AIRPORT.name}</p>
-                </div>
-              </div>
-              <div className={styles.choiceCardBody}>
-                <ul className={styles.choiceList}>
-                  <li><span className={styles.choiceCheck}>✓</span> You want data before you leave arrivals</li>
-                  <li><span className={styles.choiceCheck}>✓</span> {AIRPORT.maxDevices} devices is enough</li>
-                  <li><span className={styles.choiceCheck}>✓</span> You fly out of a Japanese airport with a counter</li>
-                  <li><span className={styles.choiceCheck}>✓</span> You are not staying in one of the five delivery regions</li>
-                </ul>
-                <KlookLink
-                  href={AIRPORT.affiliateUrl}
-                  className={styles.pickCta}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  style={{ marginTop: "1rem", display: "inline-flex" }}
-                >
-                  {AIRPORT.ctaText} →
-                </KlookLink>
-              </div>
-            </div>
-            <div className={styles.choiceCard}>
-              <div className={`${styles.choiceCardHeader} ${styles.choiceCardHeaderEsim}`}>
-                <div className={styles.choiceCardIcon}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
-                    <path d="M9 21v-7h6v7" />
-                  </svg>
-                </div>
-                <div>
-                  <p className={styles.choiceCardTitle}>Hotel delivery if…</p>
-                  <p className={styles.choiceCardSubtitle}>{HOTEL.name}</p>
-                </div>
-              </div>
-              <div className={styles.choiceCardBody}>
-                <ul className={styles.choiceList}>
-                  <li><span className={styles.choiceCheck}>✓</span> You need up to {HOTEL.maxDevices} devices connected</li>
-                  <li><span className={styles.choiceCheck}>✓</span> You stay in Tokyo, Osaka, Nagoya, Fukuoka or Hokkaido</li>
-                  <li><span className={styles.choiceCheck}>✓</span> You would rather post it back than queue</li>
-                  <li><span className={styles.choiceCheck}>✓</span> Your flight lands late or leaves early</li>
-                </ul>
-                <KlookLink
-                  href={HOTEL.affiliateUrl}
-                  className={styles.pickCta}
-                  target="_blank"
-                  rel="noopener noreferrer nofollow"
-                  style={{ marginTop: "1rem", display: "inline-flex" }}
-                >
-                  {HOTEL.ctaText} →
-                </KlookLink>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Prices — official price list only (no Klook prices on this page) */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Prices</span>
-          <h2 className={styles.sectionTitle}>How Much Is Pocket WiFi in Japan?</h2>
+          <span className={styles.sectionLabel}>By trip length</span>
+          <h2 className={styles.sectionTitle}>How Much Is Pocket WiFi for 5, 7 or 14 Days?</h2>
           <p className={styles.bodyText}>
             A week of pocket WiFi from Sakura Mobile costs {SAKURA_7} in total, 5 days cost{" "}
-            {SAKURA_5} and two weeks cost {SAKURA_14}, tax included, on its own price list; Ninja WiFi&apos;s
-            unlimited plan at {NINJA_DAY} a day comes to {yen(1980 * 7)} for a week, and Japan Wireless
-            quotes {JW_14} for 14 days. That is one price for the router, not per person:
-            the total is the same whether one phone uses it or 15 devices do, which is the whole
-            economic case for renting one — the break-even headcount is worked out in our{" "}
+            {SAKURA_5} and two weeks cost {SAKURA_14}, tax included; Japan Wireless charges {JW_7} for a week
+            and {JW_14} for two, delivery included, and Ninja WiFi&apos;s unlimited plan at {NINJA_DAY} a day
+            comes to {NINJA_7} for a week. That is one price for the router, not per person: the total is the
+            same whether one phone uses it or 15 devices do — the break-even headcount is worked out in our{" "}
             <Link href="/guides/esim/japan-esim-family-group" style={{ color: "var(--accent)", fontWeight: 600 }}>
               family and group guide
             </Link>
@@ -590,7 +488,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Rental length", "Sakura Mobile total (tax incl.)", "Per day", "Per person, 3 sharing", "Per person, 4 sharing", `Ninja WiFi at ${NINJA_DAY}/day`].map((h) => (
+                    {["Rental length", "Sakura Mobile (tax incl.)", "Per day", "Per person, 3 sharing", "Per person, 4 sharing", "Japan Wireless (incl. delivery)", `Ninja WiFi at ${NINJA_DAY}/day`].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -603,6 +501,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                       <td>{perDay(p)}</td>
                       <td>{yen(Math.round(p.yen / 3))}</td>
                       <td>{yen(Math.round(p.yen / 4))}</td>
+                      <td>{yen(JW_PRICES.find((j) => j.days === p.days)?.yen ?? 0)}</td>
                       <td>{yen(1980 * p.days)}</td>
                     </tr>
                   ))}
@@ -611,48 +510,65 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Last checked: {OFFICIAL_CHECKED}. Source:{" "}
-            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">sakuramobile.jp/travel/wifi/</a>{" "}
-            (tax-included totals from its price simulator, after the long-term discount on regular prices of{" "}
-            {SAKURA_PRICES.map((p) => `${yen(p.regular)} for ${p.days} days`).join(", ")} before tax; payment in
-            JPY only; 10% off when renting two or more devices) and{" "}
+            Last checked: {OFFICIAL_CHECKED}. Sakura Mobile: tax-included totals from its{" "}
+            <a href={SAKURA_SRC} target="_blank" rel="noopener noreferrer nofollow">price simulator</a>, after the
+            long-term discount on regular prices of{" "}
+            {SAKURA_PRICES.map((p) => `${yen(p.regular)} for ${p.days} days`).join(", ")} before tax; JPY only; 10% off
+            when renting two or more devices; a shipping fee applies to hotel or home delivery ordered less than 3 days
+            ahead. Japan Wireless: totals its order page quotes for an airport pickup, tax and the ¥500 delivery fee
+            included, without its optional cover plan; it lists a ¥40,000 charge for a lost router and SIM without
+            cover (
+            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com</a>). Ninja WiFi:{" "}
             <a href={NINJA_PLAN_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com/en/plan</a>{" "}
-            (Infinite Unlimited, SoftBank, {NINJA_DAY} a day tax included, checked {NINJA_CHECKED}; options
-            cost extra). Per-day, per-person and Ninja WiFi totals are our arithmetic on those
-            figures. Japan Wireless advertises
-            from {JW_FROM} a day and printed {JW_14} for 14 days, taxes included, on{" "}
-            <a href={JW_SRC} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com</a>{" "}
-            and lists a ¥40,000 charge for a lost router and SIM without its cover plan (
-            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">rates page</a>
-            , read {OFFICIAL_CHECKED}) — check any company&apos;s loss and damage terms before you decline cover.
+            (Infinite Unlimited, SoftBank, {NINJA_DAY} a day tax included, {NINJA_CHECKED}; options cost extra).
+            Per-day, per-person and Ninja WiFi totals are our arithmetic on those figures — check any company&apos;s
+            loss and damage terms before you decline cover.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
-            <a href={SAKURA_URL} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
-              Book Sakura Mobile pocket WiFi →
-            </a>
-            <KlookLink href={HOTEL.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              {HOTEL.ctaText} →
-            </KlookLink>
-          </div>
         </section>
 
-        {/* Pickup and return */}
+        {/* Pickup — airport × terminal × counter × hours */}
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Pickup &amp; return</span>
           <h2 className={styles.sectionTitle}>Where Do I Pick Up Pocket WiFi at Narita, Haneda or Kansai?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1.5rem" }}>
-            You pick up pocket WiFi at the rental company&apos;s counter in the arrivals area of Narita, Haneda
-            or Kansai, booked before you fly, or have it delivered to your hotel instead. Ninja WiFi&apos;s
-            counters are at Narita Terminal 1 (06:30–21:30) and Terminal 2 (07:00–21:00), Haneda Terminal 3,
-            2nd floor (06:30–23:00) and Kansai Terminal 1 (06:30–22:30, with a return box), and counter pickup
-            is free (
-            <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">ninjawifi.com airport counters</a>,
-            checked {NINJA_CHECKED}). Sakura Mobile hands over at Narita Terminal 1 South Wing and Terminal 2,
-            Haneda Terminals 2 and 3, Kansai Terminal 1 and Fukuoka, or delivers to a hotel, home or post office,
-            with a post-box return by midnight on the return date; Japan Wireless has counters at Narita, Haneda
-            and Kansai or delivers to your hotel (official sites, {OFFICIAL_CHECKED}).
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            At the rental company&apos;s counter in the airport, booked before you fly: Sakura Mobile, Japan Wireless
+            and Ninja WiFi all hand over at Narita Terminals 1 and 2, Haneda Terminal 3 and Kansai. Narita Terminal 3
+            and Kansai Terminal 2 have no Sakura Mobile counter, so you collect at the neighbouring terminal.
           </p>
-          <div className={styles.stepsList}>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Airport", "Terminal", "Company", "Counter", "Hours"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {pickupRows.map((row) => (
+                    <tr key={`${row.airport}-${row.terminal}-${row.company}`}>
+                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.airport}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.terminal}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.company}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.counter}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.hours}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", marginBottom: "1.5rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
+            Last checked: {OFFICIAL_CHECKED}. Sources:{" "}
+            <a href={SAKURA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">Sakura Mobile pickup and return</a>,{" "}
+            <a href={JW_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless counters</a> (Haneda
+            orders are handed over at the Ninja WiFi counter; its Kansai counter hours are not stated clearly) and{" "}
+            <a href={NINJA_PICKUP_SRC} target="_blank" rel="noopener noreferrer nofollow">Ninja WiFi airport counters</a>{" "}
+            (search index; its pages show some hours differently, so check the counter page for your date). The
+            post boxes for returns are in the departure lobbies, before security.
+          </p>
+<div className={styles.stepsList}>
             {[
               {
                 title: "Book before you fly, not on arrival",
@@ -786,11 +702,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
                       <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.name}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.rule}</td>
                       <td style={{ fontSize: "0.88rem" }}>
-                        {row.src.includes("klook.com") ? (
-                          <KlookLink href={row.src} target="_blank" rel="noopener noreferrer nofollow">{row.srcLabel}</KlookLink>
-                        ) : (
-                          <a href={row.src} target="_blank" rel={row.src === SIMBYE_URL ? SAKURA_REL : "noopener noreferrer nofollow"}>{row.srcLabel}</a>
-                        )}
+                        <a href={row.src} target="_blank" rel="noopener noreferrer nofollow">{row.srcLabel}</a>
                       </td>
                     </tr>
                   ))}
@@ -799,13 +711,12 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Last checked: {OFFICIAL_CHECKED}. Sources:{" "}
-            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless rates and FAQ</a>,{" "}
+            Last checked: {OFFICIAL_CHECKED} (Japan Wireless) and 2026-12-04 (Sakura Mobile, Ninja WiFi). Sources:{" "}
+            <a href={JW_RATES_SRC} target="_blank" rel="noopener noreferrer nofollow">Japan Wireless pocket WiFi and FAQ</a>,{" "}
             <a href={SAKURA_FUP_SRC} target="_blank" rel="noopener noreferrer nofollow">Sakura Mobile unlimited-data FAQ</a>,{" "}
             <a href={NINJA_HOME_SRC} target="_blank" rel="noopener noreferrer nofollow">Ninja WiFi</a> (its pages
-            give different thresholds for different plans, so check the plan you book). The Simbye rule is from our
-            daily price feed ({pricesCheckedAt}); the Klook eSIM rule is from its listing (read 6 Nov 2026).
-            Every unlimited eSIM plan&apos;s price per day, daily full-speed cap, network and hotspot limit is
+            give different thresholds for different plans, so check the plan you book). What
+            &ldquo;unlimited&rdquo; means on each eSIM — daily full-speed cap, network and hotspot limit — is
             compared on the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" style={{ color: "var(--accent)", fontWeight: 600 }}>unlimited data eSIM for Japan</Link>{" "}
             page.
@@ -910,21 +821,24 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
         </section>
 
         {/* Router or eSIM — short answer only; the full comparison lives on pocket-wifi-vs-esim-japan */}
-        <section className={styles.bodySection}>
+        {/* The page's only eSIM CTA lives in this section. */}
+        <section className={styles.bodySection} id="esim-instead">
           <span className={styles.sectionLabel}>The other option</span>
-          <h2 className={styles.sectionTitle}>Pocket WiFi or eSIM — Which Is Better for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Who Is Better Off With an eSIM Than a Pocket WiFi?</h2>
           <p className={styles.bodyText}>
-            Get a pocket WiFi if three or more people or devices will share one connection; get an eSIM if
-            you travel alone or as a couple with one phone each. A {SIMBYE_WEEK_DAYS}-day unlimited Simbye
-            eSIM is {SIMBYE_WEEK_PRICE} with our code (checked {pricesCheckedAt}) against {SAKURA_7} for a
-            7-day Sakura Mobile router, and an eSIM has nothing to collect, charge or return. The full{" "}
+            Anyone travelling alone or as a couple whose phones take an eSIM: one eSIM per phone costs less than a router and there is nothing to collect,
+            charge or return. A {SIMBYE_WEEK_DAYS}-day unlimited Simbye eSIM is {SIMBYE_WEEK_PRICE} with our code
+            (checked {pricesCheckedAt}) against {SAKURA_7} for a 7-day Sakura Mobile router. A pocket WiFi wins
+            when three or more people or devices share one connection, or when a phone cannot take an eSIM. You
+            need mobile data in Japan either way: free WiFi in stations, hotels and convenience stores does not
+            cover the walk between them. The full{" "}
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               eSIM vs pocket WiFi in Japan
             </Link>{" "}
             comparison works out the cost per person for 1 to 4 people, battery and what happens when you split up.
           </p>
           <div style={{ marginTop: "1rem" }}>
-            <BookingEsimCard lead="One or two of you? An eSIM per phone:" />
+            <BookingEsimCard lead="Travelling alone or as a couple? One eSIM per phone:" />
           </div>
           <p className={styles.bodyText}>
             If you land on the eSIM side,{" "}

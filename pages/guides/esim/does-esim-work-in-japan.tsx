@@ -947,9 +947,9 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             </Link>
             ; if a group will share one connection instead, the{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              best pocket WiFi in Japan
+              pocket WiFi in Japan
             </Link>{" "}
-            compares the rentals on devices, battery and pickup.
+            guide compares the rentals on price per day, devices and airport pickup.
           </p>
 
           <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>How Does an eSIM Work in Japan?</h2>

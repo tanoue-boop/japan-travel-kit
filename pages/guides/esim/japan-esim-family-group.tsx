@@ -568,7 +568,7 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
             </Link>{" "}
             and{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              the two router rentals
+              Japan WiFi rental prices
             </Link>
             .
           </p>

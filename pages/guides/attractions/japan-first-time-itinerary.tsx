@@ -852,9 +852,9 @@ export default function JapanFirstTimeItineraryPage({ updated }: { updated: Page
               </Link>{" "}
               Three or more of you sharing one connection? Compare{" "}
               <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "inherit", fontWeight: 600 }}>
-                pocket WiFi rental in Japan
+                pocket WiFi in Japan
               </Link>{" "}
-              prices and airport pickup.
+              — rental prices and airport pickup.
             </p>
           </div>
         </div>
