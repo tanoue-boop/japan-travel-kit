@@ -117,7 +117,9 @@ export default function NozawaOnsenLiftTicketPage({ updated }: { updated: PageUp
           Nagano, see the <Link href="/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>snow monkey tour</Link>, the{" "}
           <Link href="/guides/attractions/nagano-2-day-itinerary" style={linkStyle}>2-day Nagano itinerary</Link>,{" "}
           <Link href="/guides/attractions/hakuba-ski-tours" style={linkStyle}>Hakuba ski tours</Link> and the{" "}
-          <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. Before you go, see{" "}
+          <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. Other resorts nearby:{" "}
+          <Link href="/guides/attractions/shiga-kogen-lift-ticket" style={linkStyle}>Shiga Kogen lift ticket prices</Link> and{" "}
+          <Link href="/guides/attractions/lotte-arai-lift-ticket" style={linkStyle}>Lotte Arai lift ticket prices</Link>. Before you go, see{" "}
           <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski travel insurance for Japan</Link>.
         </p>
       }

@@ -665,7 +665,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            For ski days, see <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift ticket prices</Link>, <Link href="/guides/attractions/kiroro-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Kiroro lift ticket</Link> (¥9,200 a day from 12 December) and <Link href="/guides/attractions/furano-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Furano Ski Resort</Link> (¥9,000 a day, free for children up to elementary school age).
+            For ski days, see <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift ticket prices</Link>, <Link href="/guides/attractions/kiroro-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Kiroro lift ticket</Link> (¥9,200 a day from 12 December) and <Link href="/guides/attractions/furano-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Furano Ski Resort</Link> (¥9,000 a day, free for children up to elementary school age). For Hoshino Resorts Tomamu, home of the Ice Village, see <Link href="/guides/attractions/tomamu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Tomamu lift ticket prices</Link> (¥9,200 online).
           </p>
         </section>
         <EsimCtaBottom />

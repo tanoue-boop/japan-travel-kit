@@ -759,7 +759,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            To ski on the same trip, see <Link href="/guides/attractions/nozawa-onsen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Nozawa Onsen lift ticket prices</Link> (¥7,800 a day) or <Link href="/guides/attractions/hakuba-happo-one-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Happo-one</Link> in Hakuba (¥9,800 at peak).
+            To ski on the same trip, see <Link href="/guides/attractions/nozawa-onsen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Nozawa Onsen lift ticket prices</Link> (¥7,800 a day) or <Link href="/guides/attractions/hakuba-happo-one-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Happo-one</Link> in Hakuba (¥9,800 at peak). Shiga Kogen is on the same road above the monkeys: see <Link href="/guides/attractions/shiga-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Shiga Kogen lift ticket prices</Link> (¥9,500 a day for all 18 areas).
           </p>
         </section>
         <section className={styles.bodySection}>

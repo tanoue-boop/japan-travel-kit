@@ -1954,6 +1954,47 @@ export const attractionArticles: GuideArticle[] = [
     group: "daytrips",
     city: "other",
   },
+  // Added 8 Dec 2026 (task jtk-20261207-A43, day 1); prices from each resort's own page that day.
+  {
+    href: "/guides/attractions/shiga-kogen-lift-ticket",
+    badge: "Ski",
+    title: "Shiga Kogen Lift Ticket Price 2026-27: All 18 Areas",
+    desc: "One ticket for all 18 areas: ¥9,500 a day for adults, ¥4,000 for children, ¥7,500 early and spring; multi-day passes need not be consecutive.",
+    group: "daytrips",
+    city: "other",
+  },
+  {
+    href: "/guides/attractions/zao-onsen-lift-ticket",
+    badge: "Ski",
+    title: "Zao Onsen Lift Ticket Price 2026-27: Peak & Night",
+    desc: "¥8,000 a day for adults, ¥9,000 at peak, ¥4,800 at the start and end of the season; night skiing at Uenodai ¥3,000; bus from Yamagata ¥1,200.",
+    group: "daytrips",
+    city: "other",
+  },
+  {
+    href: "/guides/attractions/tomamu-lift-ticket",
+    badge: "Ski",
+    title: "Tomamu Lift Ticket Price 2026-27: Window vs Online",
+    desc: "¥9,500 a day at the window or ¥9,200 online for adults, ¥5,000 early and spring, under-7s free; ¥500 off for resort hotel guests.",
+    group: "daytrips",
+    city: "other",
+  },
+  {
+    href: "/guides/attractions/hakuba-iwatake-lift-ticket",
+    badge: "Ski",
+    title: "Hakuba Iwatake Lift Ticket Price 2026-27: Day & Online",
+    desc: "¥7,500 a day for adults, ¥6,800 online in advance, early bird ¥5,700 to 13 Dec; season 18 Dec–28 Mar; ¥1,000 refundable deposit.",
+    group: "daytrips",
+    city: "other",
+  },
+  {
+    href: "/guides/attractions/lotte-arai-lift-ticket",
+    badge: "Ski",
+    title: "Lotte Arai Lift Ticket Price 2026-27: Day & Multi-Day",
+    desc: "Economy ¥7,777 a day for adults, ¥5,555 for ages 7–18, under-7s free, 5 days ¥36,000; free shuttle from Joetsumyoko for guests.",
+    group: "daytrips",
+    city: "other",
+  },
   // Added 28 Nov 2026 (task jtk-20261207-A35, day 11); prices from each operator's own page that day.
   {
     href: "/guides/attractions/naeba-lift-ticket",

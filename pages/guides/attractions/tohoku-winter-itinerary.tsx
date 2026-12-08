@@ -406,7 +406,8 @@ export default function TohokuWinterItineraryPage({ updated }: { updated: PageUp
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Only want one sight with a guide? The <Link href="/guides/attractions/zao-snow-monsters-tour">Zao snow
               monsters tour</Link> and <Link href="/guides/attractions/ginzan-onsen-tour">Ginzan Onsen tour</Link> guides
-              compare the packaged days. Planning all of Japan in winter? See the{" "}
+              compare the packaged days. Skiing at Zao too? See{" "}
+              <Link href="/guides/attractions/zao-onsen-lift-ticket">Zao Onsen lift ticket prices</Link>. Planning all of Japan in winter? See the{" "}
               <Link href="/guides/attractions/japan-winter-itinerary">Japan winter itinerary</Link>.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

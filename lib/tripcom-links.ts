@@ -41,6 +41,11 @@ export const TRIPCOM_CITY = {
   fukuoka: 248,
   beppu: 4828,
   yufu: 62275, // Yufuin
+  // Checked 8 Dec 2026 with .a36tmp/verify-cities.mjs (task jtk-20261207-A43, ski lift ticket pages).
+  yamanouchi: 35756, // Shiga Kogen, Yudanaka and Shibu Onsen
+  yamagata: 6776, // "Yamagata City", includes Zao Onsen
+  shimukappu: 50387, // Hoshino Resorts Tomamu
+  myoko: 50127, // Lotte Arai Resort, Akakura
 } as const;
 
 export type TripcomCity = keyof typeof TRIPCOM_CITY;

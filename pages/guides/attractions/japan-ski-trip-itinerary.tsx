@@ -833,6 +833,11 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             More lift prices for 2026-27: <Link href="/guides/attractions/appi-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>APPI Kogen</Link> ¥9,500 a day from 19 December, <Link href="/guides/attractions/shizukuishi-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Shizukuishi</Link> ¥6,800, <Link href="/guides/attractions/myoko-suginohara-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Myoko Suginohara</Link> ¥9,000 and <Link href="/guides/attractions/naeba-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Naeba</Link> ¥9,800, for adults.
           </p>
         </section>
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            Five more resorts, adult day tickets for 2026-27: <Link href="/guides/attractions/shiga-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Shiga Kogen</Link> ¥9,500 for all 18 areas, <Link href="/guides/attractions/zao-onsen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Zao Onsen</Link> ¥8,000 (¥9,000 at peak), <Link href="/guides/attractions/tomamu-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Tomamu</Link> ¥9,200 online, <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Hakuba Iwatake</Link> ¥7,500 and <Link href="/guides/attractions/lotte-arai-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Lotte Arai</Link> ¥7,777.
+          </p>
+        </section>
         <EsimCtaBottom />
 
         {/* FAQ */}

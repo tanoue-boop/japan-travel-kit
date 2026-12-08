@@ -113,7 +113,8 @@ export default function MyokoSuginoharaLiftTicketPage({ updated }: { updated: Pa
           For the snow monkeys and Nozawa nearby, see the <Link href="/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>Jigokudani snow monkey tour</Link> and{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" style={linkStyle}>skiing Nozawa Onsen</Link>. For Hakuba and a full trip plan, see{" "}
           <Link href="/guides/attractions/hakuba-ski-tours" style={linkStyle}>Hakuba ski tours</Link> and the{" "}
-          <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>.
+          <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. For the other big resort in Myoko, see{" "}
+          <Link href="/guides/attractions/lotte-arai-lift-ticket" style={linkStyle}>Lotte Arai lift ticket prices</Link>.
         </p>
       }
       faq={[

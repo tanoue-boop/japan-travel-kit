@@ -729,7 +729,7 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Lift prices by resort for 2026-27: <Link href="/guides/attractions/hakuba-happo-one-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Happo-one</Link> ¥9,800 a day at peak, <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Hakuba47 and Goryu</Link> ¥9,500 online and <Link href="/guides/attractions/tsugaike-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Tsugaike</Link> ¥9,800 at the window.
+            Lift prices by resort for 2026-27: <Link href="/guides/attractions/hakuba-happo-one-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Happo-one</Link> ¥9,800 a day at peak, <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Hakuba47 and Goryu</Link> ¥9,500 online, <Link href="/guides/attractions/tsugaike-kogen-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Tsugaike</Link> ¥9,800 at the window and <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Hakuba Iwatake</Link> ¥7,500 (opens 18 December).
           </p>
         </section>
         <section className={styles.bodySection}>
