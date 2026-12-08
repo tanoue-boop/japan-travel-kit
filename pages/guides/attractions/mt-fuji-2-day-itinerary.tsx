@@ -127,7 +127,7 @@ const day1Rows: ReactNode[][] = [
     "Mt. Fuji Panoramic Ropeway, up Mt. Tenjo (closed 7–17 Dec 2026)",
     "Red Line to the boat / ropeway entrance, 11 min; ropeway ¥1,200 return",
     "No: tickets at the lower station",
-    <Link key="r" href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>Ropeway ticket guide</Link>,
+    <Link key="r" href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>Mt. Fuji Panoramic Ropeway: price & hours</Link>,
   ],
   [
     "12:00",
@@ -430,7 +430,9 @@ export default function MtFuji2DayItineraryPage({ updated }: { updated: PageUpda
             The highway bus from Busta Shinjuku to Kawaguchiko Station takes <strong>about 1 hour 45 minutes for
             ¥2,200</strong> (¥2,000 paid online), and the Fuji Excursion train from Shinjuku takes{" "}
             <strong>1 hour 53 minutes for ¥4,200</strong>. A <strong>Mt Fuji 2-day itinerary</strong> spends{" "}
-            <strong>Day 1</strong> at Kawaguchiko — the Mt. Fuji Panoramic Ropeway (¥1,200 return), Oishi Park at
+            <strong>Day 1</strong> at Kawaguchiko — the{" "}
+            <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={linkStyle}>Mt. Fuji Panoramic Ropeway</Link>{" "}
+            (¥1,200 return; last ride up 16:20 in winter), Oishi Park at
             sunset and a night at a lakeside inn — and <strong>Day 2</strong> at the Chureito Pagoda (398 steps,
             free) and Oshino Hakkai, then Gotemba Premium Outlets or Fuji-Q Highland, with the 15:12 Fuji Excursion
             from Shimoyoshida back to Shinjuku at 16:59. Fares and times checked on Fujikyu Bus and Fujikyu
@@ -745,7 +747,7 @@ export default function MtFuji2DayItineraryPage({ updated }: { updated: PageUpda
             {[
               ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View & Private Onsen 2026"],
               ["/guides/attractions/kawaguchiko-day-trip-from-tokyo", "Tokyo to Kawaguchiko Day Trip 2026: Bus, Train or Tour?"],
-              ["/guides/attractions/mt-fuji-panoramic-ropeway-tickets", "Mt. Fuji Panoramic Ropeway 2026: Price, Closure & Access"],
+              ["/guides/attractions/mt-fuji-panoramic-ropeway-tickets", "Mt. Fuji Panoramic Ropeway 2026: Price, Hours & Closures"],
               ["/guides/attractions/fuji-q-highland-tickets", "Fuji-Q Highland Tickets 2026: Price, Free Pass, Entrance Fee"],
               ["/guides/attractions/mt-fuji-day-trip-tokyo", "Mt. Fuji Day Trip From Tokyo (2026): Doing It Yourself"],
               ["/guides/attractions/mt-fuji-day-tour-from-tokyo", "Mt. Fuji Day Tour From Tokyo (2026): Which Tour, and What You Actually See"],

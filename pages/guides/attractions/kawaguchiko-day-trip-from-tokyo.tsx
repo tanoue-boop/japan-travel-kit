@@ -689,7 +689,9 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
             photograph of Mt. Fuji you have seen was taken from. That is the whole appeal: you are
             looking at the mountain across water or over a pagoda roof, not standing on it. The five
             things worth the trip are the Chureito Pagoda in Arakurayama Sengen Park, the lakeside at
-            Oishi Park, the Mt. Fuji Panoramic Ropeway up Mt. Tenjo, the sightseeing boat on the lake,
+            Oishi Park, the{" "}
+            <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji Panoramic Ropeway</Link>{" "}
+            up Mt. Tenjo, the sightseeing boat on the lake,
             and the spring-water ponds at Oshino Hakkai, inland.
           </p>
           <p className={styles.bodyText}>
@@ -1006,7 +1008,7 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Two single tickets for the lake: the <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji Panoramic Ropeway</Link> (¥1,200 return, closed 7–17 December 2026) and the <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kawaguchiko Music Forest Museum</Link> (¥1,800 weekdays, 10:00–17:30).
+            Two single tickets for the lake: the <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji Panoramic Ropeway</Link> (¥1,200 return, closed 7–17 December 2026, last ride up 16:20 from December to February) and the <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kawaguchiko Music Forest Museum</Link> (¥1,800 weekdays, 10:00–17:30).
           </p>
         </section>
         <section className={styles.bodySection}>

@@ -602,7 +602,10 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             our <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo">Mt Fuji day tour guide</Link>. For
             what to do around the night, hour by hour — the ropeway and Oishi Park on Day 1, the Chureito Pagoda
             and Oshino Hakkai on Day 2 — see the{" "}
-            <Link href="/guides/attractions/mt-fuji-2-day-itinerary">Mt Fuji 2-day itinerary</Link>.
+            <Link href="/guides/attractions/mt-fuji-2-day-itinerary">Mt Fuji 2-day itinerary</Link>. The{" "}
+            <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets">Mt. Fuji Panoramic Ropeway</Link> by the
+            lake is ¥1,200 return for adults; it is closed 7–17 December 2026, and from December to February the last
+            ride up is 16:20.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kawaguchikoYamanakakoBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

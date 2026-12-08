@@ -493,7 +493,7 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            At Lake Kawaguchi, the <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji Panoramic Ropeway</Link> is ¥1,200 return for adults; it is closed for inspection from 7 to 17 December 2026.
+            At Lake Kawaguchi, the <Link href="/guides/attractions/mt-fuji-panoramic-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Mt. Fuji Panoramic Ropeway</Link> is ¥1,200 return for adults; it is closed for inspection from 7 to 17 December 2026, and from December to February the last ride up is 16:20.
           </p>
         </section>
         <section className={styles.bodySection}>

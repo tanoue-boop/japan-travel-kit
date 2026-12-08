@@ -1771,8 +1771,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/mt-fuji-panoramic-ropeway-tickets",
     badge: "Tickets",
-    title: "Mt. Fuji Panoramic Ropeway 2026: Price, Closure & Access",
-    desc: "Lake Kawaguchi: ¥1,200 return, ¥800 one way for adults from 1 Nov 2026; closed 7–17 Dec 2026 for inspection.",
+    title: "Mt. Fuji Panoramic Ropeway 2026: Price, Hours & Closures",
+    desc: "Lake Kawaguchi: ¥1,200 return, ¥800 one way for adults; closed 7–17 Dec 2026; winter last ride up 16:20.",
     group: "tickets",
     city: "other",
   },
