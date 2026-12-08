@@ -508,8 +508,8 @@ export default function ThTokyoJoypolisTicketsPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             ถ้ากลุ่มของคุณอยากดูโชว์และพบตัวละครมากกว่าเล่นเครื่องเล่น สวนสนุกในร่มขนาดใหญ่อีกแห่งของโตเกียวคือ Sanrio Puroland ที่ทามะเซ็นเตอร์ ต่างจาก Joypolis ตรงที่จำหน่าย Passport แบบระบุวัน และต้องจองรอบเข้าชมด้วย ก่อนเลือกวันให้อ่าน{" "}
-            <Link href="/guides/attractions/sanrio-puroland-tickets" hrefLang="en" style={linkStyle}>
-              คู่มือตั๋ว Sanrio Puroland (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>
+              คู่มือตั๋ว Sanrio Puroland
             </Link>
           </p>
         </section>
@@ -716,7 +716,7 @@ export default function ThTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets: ราคา เวลาเปิด และวิธีจอง" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "ล่องเรืออ่าวโตเกียว (2026): ยากาตะบุเนะกับ Symphony เวลาและราคา (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless: ราคา วิธีจอง และรอบเข้าชม" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "ตั๋ว Sanrio Puroland 2026: ราคาและการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sanrio-puroland-tickets", title: "ตั๋ว Sanrio Puroland 2026: ราคา PUROPASS ซื้อออนไลน์หรือหน้างาน" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "ตั๋ว Fuji-Q Highland (2026): ราคา Free Pass และการเดินทาง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): จองอะไร ตามลำดับไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "สิ่งที่ต้องทำในโตเกียว (2026): จองล่วงหน้าหรือเดินเข้าได้เลย (ภาษาอังกฤษ)" },

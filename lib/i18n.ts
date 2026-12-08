@@ -1181,6 +1181,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27: ราคา",
     thLabel: "บัตรลิฟต์สกี Tsugaike",
   },
+  // Added 2026-12-08 (task jtk-20261207-TR01): Sanrio Puroland, 540 impressions in 28 days on
+  // the English page. Titles lead with the park's name as each market searches it:
+  // 산리오 퓨로랜드 입장권 (MyRealTrip, WAUG), 三麗鷗彩虹樂園門票 (Rakuten Travel zh-tw, TVBS,
+  // funtime), 三丽鸥彩虹乐园门票 (Ctrip, Rakuten Travel zh-cn, LIVE JAPAN) and the Latin
+  // "Sanrio Puroland" in Thai, as Thai sellers list it.
+  {
+    en: "/guides/attractions/sanrio-puroland-tickets",
+    zhTw: "/zh-tw/guides/attractions/sanrio-puroland-tickets",
+    zhTitle: "三麗鷗彩虹樂園門票 2026：價格、優先入場券、線上與現場購票",
+    zhLabel: "三麗鷗彩虹樂園門票",
+    zhCn: "/zh-cn/guides/attractions/sanrio-puroland-tickets",
+    zhCnTitle: "三丽鸥彩虹乐园门票 2026：价格、优先入场券、线上与现场购票",
+    zhCnLabel: "三丽鸥彩虹乐园门票",
+    ko: "/ko/guides/attractions/sanrio-puroland-tickets",
+    koTitle: "산리오 퓨로랜드 입장권 2026: 가격, 우선 입장, 온라인과 현장",
+    koLabel: "산리오 퓨로랜드 입장권",
+    th: "/th/guides/attractions/sanrio-puroland-tickets",
+    thTitle: "ตั๋ว Sanrio Puroland 2026: ราคา PUROPASS ซื้อออนไลน์หรือหน้างาน",
+    thLabel: "ตั๋ว Sanrio Puroland",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

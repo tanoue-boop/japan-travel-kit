@@ -655,7 +655,7 @@ export default function ThFujiQHighlandTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหนดี (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-disney-tickets", title: "ตั๋วโตเกียวดิสนีย์: ราคาและวิธีซื้อ" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "ตั๋ว USJ และ Express Pass" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "ตั๋ว Sanrio Puroland (2026): ราคาและวิธีจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sanrio-puroland-tickets", title: "ตั๋ว Sanrio Puroland 2026: ราคา PUROPASS ซื้อออนไลน์หรือหน้างาน" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "ตั๋วโตเกียวทาวเวอร์ (2026): ราคาและวิธีจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "เที่ยวโตเกียว (2026): ที่ไหนต้องจองล่วงหน้า (ภาษาอังกฤษ)" },
             { href: "/th", title: "คู่มือเที่ยวญี่ปุ่นทั้งหมด" },

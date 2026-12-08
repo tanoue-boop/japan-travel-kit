@@ -20,6 +20,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel, PRICES } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Rebuilt 12 Nov 2026 (task jtk-20261112-R03) around the searches that land here:
@@ -473,6 +474,7 @@ export default function SanrioPurolandTicketsPage({ updated }: { updated: PageUp
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/sanrio-puroland-tickets" />
+        {hreflangLinks("/guides/attractions/sanrio-puroland-tickets")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/sanrio-puroland-tickets" />

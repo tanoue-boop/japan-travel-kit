@@ -164,6 +164,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/tokyo-disney-tickets",
           "/zh-tw/guides/attractions/usj-tickets-express-pass",
           "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
+          "/zh-tw/guides/attractions/sanrio-puroland-tickets",
           "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -271,6 +272,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "成人 ¥6,600–¥7,300、兒童 ¥4,000–¥4,400，依日期浮動，須指定日期與入場時段。官網與 Klook 比較、導覽與交通套票、售罄情況，以及從新宿搭都營大江戶線 20 分鐘到豐島園站。",
       "/zh-tw/guides/attractions/tokyo-joypolis-tickets":
         "入場券 ¥1,700、設施無限暢玩的通行證 ¥6,000，玩到第 5 項就回本。21 項設施中 13 項有身高限制。",
+      "/zh-tw/guides/attractions/sanrio-puroland-tickets":
+        "三麗鷗彩虹樂園一日護照現場 ¥3,900–¥6,900（依日期），線上 e-Passport 便宜 ¥100 且含入園預約。優先入場 PUROPASS ¥1,500，從新宿搭京王線約 30 分鐘。",
       "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo":
         "四種行程比較：只去富士山，還是加上箱根、五合目是什麼，以及一天要多久。",
       "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo":
@@ -398,6 +401,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/tokyo-disney-tickets",
           "/zh-cn/guides/attractions/usj-tickets-express-pass",
           "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
+          "/zh-cn/guides/attractions/sanrio-puroland-tickets",
           "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -505,6 +509,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "成人 ¥6,600–¥7,300、儿童 ¥4,000–¥4,400，价格随日期变化，须指定日期和入场时段。官网与 Klook 比较、导览与交通套票、售罄情况，以及从新宿乘都营大江户线 20 分钟到丰岛园站。",
       "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
         "入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000，玩到第 5 项就回本。21 项设施中 13 项有身高限制。",
+      "/zh-cn/guides/attractions/sanrio-puroland-tickets":
+        "三丽鸥彩虹乐园一日护照现场 ¥3,900–¥6,900（按日期），线上 e-Passport 便宜 ¥100 且含入园预约。优先入场 PUROPASS ¥1,500，从新宿乘京王线约 30 分钟。",
       "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo":
         "四种行程比较：富士山周边游还是加箱根、五合目是什么，以及行程总时长。",
       "/zh-cn/guides/attractions/kawaguchiko-day-trip-from-tokyo":
@@ -642,6 +648,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-disney-tickets",
           "/ko/guides/attractions/usj-tickets-express-pass",
           "/ko/guides/attractions/tokyo-joypolis-tickets",
+          "/ko/guides/attractions/sanrio-puroland-tickets",
           "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -766,6 +773,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "성인 ¥6,600~¥7,300, 어린이 ¥4,000~¥4,400이며 날짜에 따라 달라지고, 날짜와 입장 시간을 지정합니다. 공식과 클룩 비교, 가이드와 교통 패키지, 매진 정보, 신주쿠에서 도에이 오에도선으로 20분.",
       "/ko/guides/attractions/tokyo-joypolis-tickets":
         "입장권 ¥1,700, 전 어트랙션 패스포트 ¥6,000으로 5번째 어트랙션부터 이득. 21개 중 13개에 키 제한이 있습니다.",
+      "/ko/guides/attractions/sanrio-puroland-tickets":
+        "성인 1일 패스포트 현장 ¥3,900~¥6,900(날짜별), 온라인 e-Passport는 ¥100 저렴하고 입장 예약 포함. 우선 입장 PUROPASS ¥1,500, 신주쿠에서 게이오선 약 30분.",
       "/ko/guides/attractions/hakone-free-pass":
         "신주쿠 출발 2일권 ¥7,100, 하코네를 하루에 일주해도 이득입니다. 로망스카 별도, 디지털과 종이 티켓 비교.",
       "/ko/guides/attractions/kansai-area-pass":
@@ -858,6 +867,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/tokyo-disney-tickets",
           "/th/guides/attractions/usj-tickets-express-pass",
           "/th/guides/attractions/tokyo-joypolis-tickets",
+          "/th/guides/attractions/sanrio-puroland-tickets",
           "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
         ],
       },
@@ -980,6 +990,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ผู้ใหญ่ ¥6,600–¥7,300 เด็ก ¥4,000–¥4,400 ราคาขึ้นอยู่กับวัน ต้องระบุวันและเวลาเข้าชม เทียบเว็บไซต์ทางการกับ Klook แพ็กเกจรวมการเดินทาง ช่วงที่ตั๋วขายหมด และนั่งรถไฟใต้ดินโทเอสายโอเอโดะจากชินจูกุ 20 นาที",
       "/th/guides/attractions/tokyo-joypolis-tickets":
         "ค่าเข้า ¥1,700 และ Passport เล่นไม่จำกัด ¥6,000 คุ้มตั้งแต่เครื่องที่ 5 และ 13 จาก 21 เครื่องเล่นมีเกณฑ์ส่วนสูง",
+      "/th/guides/attractions/sanrio-puroland-tickets":
+        "Day Passport ผู้ใหญ่ที่หน้างาน ¥3,900–¥6,900 ตามวัน e-Passport ออนไลน์ถูกกว่า ¥100 และรวมการจองเวลาเข้าชม PUROPASS เข้าก่อน ¥1,500 จากชินจูกุสาย Keio ประมาณ 30 นาที",
       "/th/guides/attractions/hakone-free-pass":
         "2 วันจากชินจูกุ ¥7,100 เที่ยวฮาโกเน่ครบวงในวันเดียวก็คุ้ม Romancecar จ่ายแยก และเทียบตั๋วดิจิทัลกับกระดาษ",
       "/th/guides/attractions/kansai-area-pass":

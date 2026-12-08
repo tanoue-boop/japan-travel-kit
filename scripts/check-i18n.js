@@ -238,6 +238,16 @@ const SEARCH_TERMS = {
     ko: "도쿄 조이폴리스",
     th: "Tokyo Joypolis",
   },
+  // Added 2026-12-08 (2026-12-07 TR01): the park's name with "tickets" as Korean sellers
+  // (MyRealTrip 산리오 퓨로랜드 입장권), Taiwan / Hong Kong (Rakuten Travel, TVBS 三麗鷗彩虹樂園
+  // 門票) and Simplified Chinese results (Ctrip, LIVE JAPAN 三丽鸥彩虹乐园 门票) write it; Thai
+  // sellers list the Latin name.
+  "/guides/attractions/sanrio-puroland-tickets": {
+    "zh-tw": "三麗鷗彩虹樂園門票",
+    "zh-cn": "三丽鸥彩虹乐园门票",
+    ko: "산리오 퓨로랜드 입장권",
+    th: "ตั๋ว Sanrio Puroland",
+  },
   // Added 2026-11-26 (TR02): the keep's name as Korean, Taiwan / Hong Kong and Simplified
   // Chinese results write it, and the Thai name of the castle.
   "/guides/attractions/osaka-castle-tickets": {

@@ -1240,7 +1240,7 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/legoland-japan-tickets", title: "레고랜드 재팬 티켓(2026): 가격, 운영 시간, 가 볼 만한가(영어)" },
             { href: "/guides/attractions/ghibli-park-tickets", title: "지브리 파크 티켓(2026): 가격, 판매 시작 시점, 해외에서 사는 방법(영어)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "도쿄 공항 리무진 버스(2026): 나리타·하네다 요금, 시간, 정류장(영어)" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 티켓(2026): 가격, 변동 가격제, 예약 방법(영어)" },
+            { href: "/ko/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권 2026: 가격, 우선 입장, 온라인과 현장" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 티켓(2026): 프리패스 가격, Q 팩, 가는 방법(영어)" },
             { href: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약 2026: 티켓 가격·오픈 시간·선셋 팁" },

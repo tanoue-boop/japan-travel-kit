@@ -96,6 +96,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/tokyo-disney-tickets",
       "/zh-cn/guides/attractions/usj-tickets-express-pass",
       "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
+      "/zh-cn/guides/attractions/sanrio-puroland-tickets",
       "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets",
     ],
   },
@@ -173,6 +174,8 @@ const BLURBS: Record<string, string> = {
     "白马栂池高原滑雪场缆车票 2026-27：成人一日票 ¥9,800、小学生 ¥7,000、60 岁以上 ¥8,000，两日票（连续两天）¥17,400，上午票或下午票 ¥7,800，初学者区域一日票 ¥5,900；季初与春季一日票 ¥8,000。每位成人可带 1 名学龄前儿童免费乘坐，本季无夜间滑雪，线上票只能给以前领取的 IC 卡充值。",
   "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
     "台场的世嘉室内主题乐园东京JOYPOLIS：入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000（15:00 起傍晚通票 ¥5,000），玩到第 5 项就回本。21 项设施中 13 项有身高限制，以及与 teamLab Planets 排在同一天的台场行程。",
+  "/zh-cn/guides/attractions/sanrio-puroland-tickets":
+    "多摩中心的室内乐园三丽鸥彩虹乐园：成人一日护照现场 ¥3,900–¥6,900（按日期），线上 e-Passport 便宜 ¥100 且含入园预约。优先入场 PUROPASS ¥1,500、所需时间，以及从新宿乘京王线约 30 分钟。",
   "/zh-cn/guides/attractions/shirakawago-winter-light-up":
     "白川乡冬季夜间亮灯：2027 年 1 月 11、17、24、31 日，17:30–19:30，完全预约制、当天不售入场券。五种参加方式、浓飞巴士（¥13,000 起）与北陆铁道（¥18,500）亮灯巴士，以及观景台入场券怎么获得。",
   "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

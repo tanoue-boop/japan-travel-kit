@@ -1114,7 +1114,7 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/legoland-japan-tickets", title: "ตั๋วเลโกแลนด์ญี่ปุ่น (2026): ราคา เวลาทำการ และคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/ghibli-park-tickets", title: "ตั๋วจิบลิพาร์ค (2026): ราคา เปิดขายเมื่อไร และวิธีซื้อจากต่างประเทศ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "รถบัสลีมูซีนสนามบินโตเกียว (2026): ค่าโดยสาร เวลา และป้าย นาริตะ & ฮาเนดะ (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "ตั๋วซานริโอพูโรแลนด์ (2026): ราคา ราคาผันแปร และวิธีจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sanrio-puroland-tickets", title: "ตั๋ว Sanrio Puroland 2026: ราคา PUROPASS ซื้อออนไลน์หรือหน้างาน" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "ตั๋วฟูจิคิว ไฮแลนด์ (2026): ราคา Free Pass, Q Pack และวิธีเดินทาง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },

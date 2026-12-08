@@ -509,8 +509,8 @@ export default function ZhCnTokyoJoypolisTicketsPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             如果同行的人比起体验游乐项目，更喜欢观看演出或与角色互动，东京另一个大型室内乐园是多摩中心的三丽鸥彩虹乐园。和 JOYPOLIS 不同，它出售指定日期的通票，还需要预约入园时间，选日期前请先看{" "}
-            <Link href="/guides/attractions/sanrio-puroland-tickets" hrefLang="en" style={linkStyle}>
-              三丽鸥彩虹乐园门票攻略（英文）
+            <Link href="/zh-cn/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>
+              三丽鸥彩虹乐园门票攻略
             </Link>
             。
           </p>
@@ -719,7 +719,7 @@ export default function ZhCnTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票：票价、开放时间与购票方式" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "东京湾游船（2026）：屋形船与 Symphony 号的班次及票价（英文）" },
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless 门票：票价、购票方式与入场时段" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票 2026：票价及购票方式（英文）" },
+            { href: "/zh-cn/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票 2026：价格、优先入场券、线上与现场购票" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急乐园门票（2026）：一日券价格与交通（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 日游攻略（2026）：购票建议及游览顺序（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必玩清单：哪些要提前购票、哪些可以直接去" },

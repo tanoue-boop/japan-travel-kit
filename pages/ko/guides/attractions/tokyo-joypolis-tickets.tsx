@@ -525,8 +525,8 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             어트랙션보다 공연과 캐릭터를 보고 싶은 일행이라면, 도쿄의 다른 큰 실내 테마파크는 다마센터의 산리오 퓨로랜드입니다.
             조이폴리스와 달리 날짜 지정 패스포트뿐 아니라 입장 시간 예약도 필요하므로, 날짜를 정하기 전에{" "}
-            <Link href="/guides/attractions/sanrio-puroland-tickets" hrefLang="en" style={linkStyle}>
-              산리오 퓨로랜드 입장권 가이드(영어)
+            <Link href="/ko/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>
+              산리오 퓨로랜드 입장권 가이드
             </Link>
             를 읽어 보세요.
           </p>
@@ -772,7 +772,7 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 입장권: 가격, 운영시간, 예매 방법" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "도쿄만 크루즈(2026): 야카타부네와 심포니, 시간과 요금 (영어)" },
             { href: "/ko/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless 입장권: 가격, 예매 방법, 입장 시간대" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권 2026: 가격, 예매 (영어)" },
+            { href: "/ko/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권 2026: 가격, 우선 입장, 온라인과 현장" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 입장권(2026): 프리패스 가격과 가는 방법 (영어)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예매할까 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 할 것(2026): 미리 예매할 곳과 그냥 갈 곳 (영어)" },

@@ -576,7 +576,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           <ul className={styles.bodyList}>
             <li><strong>高處的視野：</strong>日落時的<Link href="/zh-tw/guides/attractions/shibuya-sky-tickets" style={linkStyle}>澀谷SKY</Link>，或不必預訂的<Link href="/guides/attractions/tokyo-tower-tickets" style={linkStyle}>東京鐵塔（英文）</Link>。</li>
             <li><strong>數位藝術：</strong><Link href="/zh-tw/guides/attractions/teamlab-planets-tickets" style={linkStyle}>teamLab Planets</Link> 或 <Link href="/zh-tw/guides/attractions/teamlab-borderless-tickets" style={linkStyle}>teamLab 無界</Link>。</li>
-            <li><strong>一天樂園：</strong><Link href="/zh-tw/guides/attractions/tokyo-disney-tickets" style={linkStyle}>東京迪士尼門票</Link>（一日護照依日期定價）、<Link href="/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三麗鷗彩虹樂園（英文）</Link>或室內的<Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>東京 Joypolis（英文）</Link>。</li>
+            <li><strong>一天樂園：</strong><Link href="/zh-tw/guides/attractions/tokyo-disney-tickets" style={linkStyle}>東京迪士尼門票</Link>（一日護照依日期定價）、<Link href="/zh-tw/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三麗鷗彩虹樂園</Link>或室內的<Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>東京 Joypolis（英文）</Link>。</li>
             <li><strong>夜晚：</strong>走回憶橫丁與黃金街的<Link href="/guides/attractions/tokyo-night-food-tour" style={linkStyle}>夜間美食導覽（英文）</Link>。</li>
             <li><strong>動手體驗：</strong>持有合格駕照文件的話，可以參加<Link href="/guides/attractions/tokyo-go-kart" style={linkStyle}>東京卡丁車（英文）</Link>。</li>
           </ul>
@@ -870,7 +870,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             { href: "/guides/attractions/asakusa-kimono-rental", title: "淺草和服租借（2026）：歸還時間、髮型造型與拍照地點（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、依什麼順序（英文）" },
             { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "從東京出發的河口湖一日遊（2026）：路線、車資與一天排得下什麼（英文）" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "三麗鷗彩虹樂園門票（2026）：票價、浮動票價與預約方式（英文）" },
+            { href: "/zh-tw/guides/attractions/sanrio-puroland-tickets", title: "三麗鷗彩虹樂園門票 2026：價格、優先入場券、線上與現場購票" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票（2026）：一日券票價、Q Pack 與交通方式（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：票價、主展望台與頂層展望台比較、預約方式（英文）" },
             { href: "/zh-tw/guides/attractions/tokyo-observation-decks", title: "東京展望台推薦 2026：澀谷 SKY、晴空塔、東京鐵塔比較" },

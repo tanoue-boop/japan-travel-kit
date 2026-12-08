@@ -981,7 +981,7 @@ export default function KoWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
 
         <Related
           items={[
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권(2026): 가격, 날짜별 요금, 예매 방법(영어)" },
+            { href: "/ko/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권 2026: 가격, 우선 입장, 온라인과 현장" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },

@@ -744,7 +744,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까 (영어)" },
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권(2026): 가격, 변동 요금, 예매 (영어)" },
+            { href: "/ko/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권 2026: 가격, 우선 입장, 온라인과 현장" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 데크와 탑 데크 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 사전 예약이 필요한 곳과 예약 없이 방문할 수 있는 곳 (영어)" },
             { href: "/ko", title: "일본 여행 준비 가이드 전체 보기" },

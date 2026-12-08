@@ -1075,7 +1075,7 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/legoland-japan-tickets", title: "日本乐高乐园门票（2026）：票价、营业时间与值不值得（英文）" },
             { href: "/guides/attractions/ghibli-park-tickets", title: "吉卜力公园门票（2026）：票价、开售时间与境外购买方式（英文）" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "东京机场利木津巴士（2026）：成田与羽田的票价、时间与停靠站（英文）" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票（2026）：票价、浮动定价与预订方式（英文）" },
+            { href: "/zh-cn/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票 2026：价格、优先入场券、线上与现场购票" },
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急乐园门票（2026）：一日券票价、Q Pack 与交通方式（英文）" },
             { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利波特影城门票 2026：价格、套票与购票方式" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },

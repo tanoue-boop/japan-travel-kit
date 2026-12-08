@@ -657,7 +657,7 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
             { href: "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "东京出发富士山一日游比较" },
             { href: "/zh-cn/guides/attractions/tokyo-disney-tickets", title: "东京迪士尼门票：票价与购票方式" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证" },
-            { href: "/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票（2026）：票价与购票方式（英文）" },
+            { href: "/zh-cn/guides/attractions/sanrio-puroland-tickets", title: "三丽鸥彩虹乐园门票 2026：价格、优先入场券、线上与现场购票" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "东京塔门票（2026）：票价与购票方式（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必去景点：哪些要提前订、哪些直接去" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点门票攻略" },
