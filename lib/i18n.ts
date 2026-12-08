@@ -1121,6 +1121,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ซิมการ์ด สนามบินนาริตะ ฮาเนดะ 2026: จุดซื้อแต่ละอาคารและราคา",
     thLabel: "ซิมการ์ดสนามบินนาริตะ ฮาเนดะ",
   },
+  // Added 2026-12-09 (task jtk-20261208-TR02): pocket WiFi rental (English page 2,382 GSC
+  // impressions in 28 days). Titles lead with each market's word for the rental router:
+  // 일본 포켓와이파이 (saily.com/ko, kr.trip.com/blog/japan-pocket-wifi), 日本 WiFi 分享器 (LIVE JAPAN
+  // zh-tw, Klook zh-HK), 日本随身 WiFi (japan-wireless.com/zh-cn, travelclassroom.net/zh-cn) and
+  // Pocket WiFi ญี่ปุ่น (th.trip.com, japan-wireless.com/th).
+  {
+    en: "/guides/esim/best-pocket-wifi-japan",
+    zhTw: "/zh-tw/guides/esim/best-pocket-wifi-japan",
+    zhTitle: "日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較",
+    zhLabel: "日本 WiFi 分享器",
+    zhCn: "/zh-cn/guides/esim/best-pocket-wifi-japan",
+    zhCnTitle: "日本随身 WiFi 租赁 2026：每天 ¥830 起价格比较",
+    zhCnLabel: "日本随身 WiFi",
+    ko: "/ko/guides/esim/best-pocket-wifi-japan",
+    koTitle: "일본 포켓와이파이 대여 2026: 하루 ¥830부터 가격 비교",
+    koLabel: "일본 포켓와이파이",
+    th: "/th/guides/esim/best-pocket-wifi-japan",
+    thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
+    thLabel: "Pocket WiFi ญี่ปุ่น",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR03): Kintetsu Rail Pass (English page 870 GSC
   // impressions in 28 days; linked from the translated kansai-area-pass and hokuriku-arch-pass).
   // Titles lead with the pass as Kintetsu's own localized pass pages write it: 긴테쓰 레일 패스

@@ -504,6 +504,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/jr-east-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [JR 北陸拱型鐵路周遊券 2026：¥35,000 價格與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/hokuriku-arch-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [成田機場 SIM 卡、羽田機場 SIM 卡 2026：各航廈購買地點與價格](https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-airport-sim-cards): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
+- [日本 WiFi 分享器租借 2026：每天 ¥830 起價格比較](https://www.japan-travel-kit.com/zh-tw/guides/esim/best-pocket-wifi-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [近鐵電車周遊券 2026：1、2、5 日券價格與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/kintetsu-rail-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR九州鐵路周遊券 2026：北部九州、全九州、南部九州價格（10/1 後不變）](https://www.japan-travel-kit.com/zh-tw/guides/transport/jr-kyushu-rail-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
 - [白馬栂池高原滑雪場纜車票 2026-27：一日票與早鳥票價格](https://www.japan-travel-kit.com/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
@@ -568,6 +569,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/jr-east-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [JR 北陆拱型铁路周游券 2026 价格 ¥35,000 是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/hokuriku-arch-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [成田机场 SIM 卡、羽田机场电话卡 2026：各航站楼购买地点与价格](https://www.japan-travel-kit.com/zh-cn/guides/esim/japan-airport-sim-cards): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
+- [日本随身 WiFi 租赁 2026：每天 ¥830 起价格比较](https://www.japan-travel-kit.com/zh-cn/guides/esim/best-pocket-wifi-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [近铁周游券 2026：1、2、5 日券价格与是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/kintetsu-rail-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR九州铁路周游券 2026：北部九州、全九州、南部九州价格（10/1 后不变）](https://www.japan-travel-kit.com/zh-cn/guides/transport/jr-kyushu-rail-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
 - [白马栂池高原滑雪场缆车票 2026-27：一日票与早鸟票价格](https://www.japan-travel-kit.com/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
@@ -629,6 +631,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위](https://www.japan-travel-kit.com/ko/guides/transport/jr-east-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/hokuriku-arch-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [나리타 공항 유심, 하네다 공항 유심 2026: 터미널별 구매 장소와 가격](https://www.japan-travel-kit.com/ko/guides/esim/japan-airport-sim-cards): 한국어 version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
+- [일본 포켓와이파이 대여 2026: 하루 ¥830부터 가격 비교](https://www.japan-travel-kit.com/ko/guides/esim/best-pocket-wifi-japan): 한국어 version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/kintetsu-rail-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR 큐슈 레일패스 2026: 북큐슈·전큐슈·남큐슈 가격(10월 1일 이후 동결)](https://www.japan-travel-kit.com/ko/guides/transport/jr-kyushu-rail-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
 - [츠가이케 리프트권 2026-27: 하쿠바 1일권 요금](https://www.japan-travel-kit.com/ko/guides/attractions/tsugaike-kogen-lift-ticket): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket
@@ -689,6 +692,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/jr-east-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/jr-east-pass
 - [JR Hokuriku Arch Pass ราคา ¥35,000](https://www.japan-travel-kit.com/th/guides/transport/hokuriku-arch-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/hokuriku-arch-pass
 - [ซิมการ์ด สนามบินนาริตะ ฮาเนดะ 2026: จุดซื้อแต่ละอาคารและราคา](https://www.japan-travel-kit.com/th/guides/esim/japan-airport-sim-cards): ไทย version of https://www.japan-travel-kit.com/guides/esim/japan-airport-sim-cards
+- [เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา](https://www.japan-travel-kit.com/th/guides/esim/best-pocket-wifi-japan): ไทย version of https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan
 - [Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/kintetsu-rail-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR Kyushu Rail Pass 2026: ราคาพาสรถไฟคิวชู หลัง 1 ต.ค. (ไม่เปลี่ยน)](https://www.japan-travel-kit.com/th/guides/transport/jr-kyushu-rail-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
 - [บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27: ราคา](https://www.japan-travel-kit.com/th/guides/attractions/tsugaike-kogen-lift-ticket): ไทย version of https://www.japan-travel-kit.com/guides/attractions/tsugaike-kogen-lift-ticket

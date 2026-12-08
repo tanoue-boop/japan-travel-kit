@@ -671,7 +671,7 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             多人同行時，每天 ${WIFI.fromUsdPerDay.toFixed(2)} 起的 {WIFI.name} 分享器（機場櫃檯領取）平均每人可能更便宜；詳見{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本 WiFi 分享器租借價格與成田、羽田、關西櫃檯（英文）</Link>。
+            <Link href="/zh-tw/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本 WiFi 分享器租借價格與成田、羽田、關西櫃檯</Link>。
           </p>
         </section>
 
@@ -744,7 +744,7 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
               Sakura Mobile
             </a>{" "}
             提供成田、羽田、關西與福岡櫃檯，以及新千歲與中部國際機場郵局的機場領取服務。多人都需要行動數據時，租用 WiFi 分享器整體可能更便宜，機場領取櫃檯與每日價格見{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本 WiFi 分享器租借（英文）</Link>，兩者怎麼選見{" "}
+            <Link href="/zh-tw/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本 WiFi 分享器租借</Link>，兩者怎麼選見{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={linkStyle}>日本 SIM 卡與 eSIM 比較（英文）</Link>。
           </p>
           <p className={styles.bodyText}>

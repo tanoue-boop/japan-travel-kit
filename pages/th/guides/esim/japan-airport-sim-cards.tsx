@@ -674,7 +674,7 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             ถ้าเดินทางเป็นกลุ่ม พ็อกเก็ตไวไฟ {WIFI.name} เริ่มที่วันละ ${WIFI.fromUsdPerDay.toFixed(2)} (รับที่เคาน์เตอร์สนามบิน) อาจถูกกว่าต่อคน ดูที่{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>ราคาเช่า WiFi ในญี่ปุ่นและเคาน์เตอร์ที่นาริตะ ฮาเนดะ คันไซ (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/esim/best-pocket-wifi-japan" style={linkStyle}>ราคาเช่า WiFi ในญี่ปุ่นและเคาน์เตอร์ที่นาริตะ ฮาเนดะ คันไซ</Link>
           </p>
         </section>
 
@@ -747,7 +747,7 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
               Sakura Mobile
             </a>{" "}
             ให้รับที่สนามบินได้ที่เคาน์เตอร์ในนาริตะ ฮาเนดะ คันไซ และฟุกุโอกะ และที่ไปรษณีย์ในชินชิโตเสะและจูบุเซ็นแทรร์ ถ้าหลายคนต้องใช้อินเทอร์เน็ตมือถือ การเช่าพ็อกเก็ตไวไฟอาจถูกกว่าโดยรวม เคาน์เตอร์รับในสนามบินและราคารายวันอยู่ใน{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>เช่าพ็อกเก็ตไวไฟในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/esim/best-pocket-wifi-japan" style={linkStyle}>เช่าพ็อกเก็ตไวไฟในญี่ปุ่น</Link>{" "}
             และการเลือกระหว่างสองแบบอยู่ใน{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={linkStyle}>ซิมการ์ด vs eSIM ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
           </p>

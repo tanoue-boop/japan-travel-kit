@@ -532,6 +532,18 @@ const SEARCH_TERMS = {
   // (esim.holafly.com/ko narita-airport-sim-card, tripstore.kr), 成田機場 SIM 卡 (fun-japan.jp/tw and
   // /hk 13632, haniseoul zh-TW), 成田机场 SIM 卡 (roafly.com/zh, haniseoul zh-CN; 电话卡 in the title
   // for Haneda), สนามบินนาริตะ (fun-japan.jp/th 13632, haniseoul th "ซิมการ์ด").
+  // Added 2026-12-09 (2026-12-08 TR02): each market's word for the rental router —
+  // 일본 포켓와이파이 (saily.com/ko "일본 포켓와이파이 추천", kr.trip.com/blog/japan-pocket-wifi; 와이파이
+  // 도시락 is one company's product and is not used), 日本 WiFi 分享器 (livejapan.com/zh-tw a0006067,
+  // klook.com/zh-HK 18874, tokyocheapo zh_hk; WiFi 機 in the description), 日本随身 WiFi
+  // (japan-wireless.com/zh-cn pocket-wifi, travelclassroom.net/zh-cn) and Pocket WiFi ญี่ปุ่น
+  // (th.trip.com "Pocket Wifi ญี่ปุ่น", japan-wireless.com/th "เช่า Pocket WiFi สำหรับญี่ปุ่น").
+  "/guides/esim/best-pocket-wifi-japan": {
+    "zh-tw": "日本 WiFi 分享器",
+    "zh-cn": "日本随身 WiFi",
+    ko: "일본 포켓와이파이",
+    th: "Pocket WiFi ญี่ปุ่น",
+  },
   "/guides/esim/japan-airport-sim-cards": {
     "zh-tw": "成田機場 SIM 卡",
     "zh-cn": "成田机场 SIM 卡",

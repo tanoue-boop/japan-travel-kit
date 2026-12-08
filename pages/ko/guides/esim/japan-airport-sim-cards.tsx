@@ -711,7 +711,7 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={noteStyle}>
             여러 명이라면 하루 ${WIFI.fromUsdPerDay.toFixed(2)}부터인 {WIFI.name} 포켓 와이파이(공항 카운터 수령)가 1인당 더
             저렴할 수 있습니다.{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>일본 와이파이 대여 가격과 나리타, 하네다, 간사이 카운터(영어)</Link>를
+            <Link href="/ko/guides/esim/best-pocket-wifi-japan" style={linkStyle}>일본 와이파이 대여 가격과 나리타, 하네다, 간사이 카운터</Link>를
             참고하세요.
           </p>
         </section>
@@ -797,7 +797,7 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
             </a>
             은 나리타, 하네다, 간사이, 후쿠오카 카운터와 신치토세, 주부 센트레아 우체국에서 공항 수령을 제공합니다. 여러 명이
             모바일 데이터를 써야 한다면 포켓 와이파이 대여가 전체적으로 더 저렴할 수 있습니다. 공항 수령 카운터와 하루 가격은{" "}
-            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>일본 포켓 와이파이 대여(영어)</Link>에, 둘 중 어느
+            <Link href="/ko/guides/esim/best-pocket-wifi-japan" style={linkStyle}>일본 포켓와이파이 대여</Link>에, 둘 중 어느
             쪽을 고를지는{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={linkStyle}>일본 SIM 카드 vs eSIM(영어)</Link>에 있습니다.
           </p>

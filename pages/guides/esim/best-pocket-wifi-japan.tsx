@@ -9,6 +9,7 @@ import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../lib/pocket-wif
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
 import BookingEsimCard from "../../../components/BookingEsimCard";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Rental specs for the two Klook products come from lib/pocket-wifi.ts (what each Klook
 // listing states). Klook rental prices are deliberately NOT shown on this page (site rule
@@ -255,6 +256,7 @@ export default function BestPocketWifiJapanPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan" />
+        {hreflangLinks("/guides/esim/best-pocket-wifi-japan")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/best-pocket-wifi-japan" />
         <meta property="og:description" content={DESCRIPTION} />

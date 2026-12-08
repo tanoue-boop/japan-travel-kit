@@ -215,6 +215,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/ic-cards-japan",
           "/zh-tw/guides/esim/best-esim-japan",
           "/zh-tw/guides/esim/japan-airport-sim-cards",
+          "/zh-tw/guides/esim/best-pocket-wifi-japan",
         ],
       },
     ],
@@ -331,6 +332,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "西瓜卡 Suica、PASMO、ICOCA、TOICA 全國通用。觀光客買哪張、免押金的 Welcome Suica 與 TOURIST PASMO（28 天）、¥500 押金怎麼退，以及用 iPhone 加卡。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
+      "/zh-tw/guides/esim/best-pocket-wifi-japan":
+        "日本 WiFi 分享器租借，行動數據吃到飽每天 ¥830～¥1,980（含稅）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、關西機場櫃檯取機，郵筒歸還。",
       "/zh-tw/guides/esim/japan-airport-sim-cards":
         "成田機場 SIM 卡在三座航廈的出境審查前都買得到，櫃檯多數 07:00–21:00，GPA 自動販賣機各航廈都有；羽田第1、第2航廈販賣機 05:00–24:00，第3航廈有 24 小時 eSIM 販賣機。AnyFone JAPAN 機場價目 ¥3,300 起，出發前買 eSIM 更便宜。",
     },
@@ -461,6 +464,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/ic-cards-japan",
           "/zh-cn/guides/esim/best-esim-japan",
           "/zh-cn/guides/esim/japan-airport-sim-cards",
+          "/zh-cn/guides/esim/best-pocket-wifi-japan",
         ],
       },
     ],
@@ -577,6 +581,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "西瓜卡 Suica、PASMO、ICOCA、TOICA 全国通用。游客买哪张、免押金的 Welcome Suica 与 TOURIST PASMO（28 天）、¥500 押金怎么退，以及用 iPhone 添加。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
+      "/zh-cn/guides/esim/best-pocket-wifi-japan":
+        "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980（含税）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、关西机场柜台取件，邮筒归还。",
       "/zh-cn/guides/esim/japan-airport-sim-cards":
         "成田机场 SIM 卡在三座航站楼的出境审查前都能买到，柜台多数 07:00–21:00，各航站楼都有 GPA 自动售货机；羽田第1、第2航站楼售货机 05:00–24:00，第3航站楼有 24 小时 eSIM 售货机。AnyFone JAPAN 机场价目 ¥3,300 起，出发前买 eSIM 更便宜。",
     },
@@ -688,6 +694,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/ko/guides/esim/best-esim-japan",
           "/ko/guides/esim/japan-airport-sim-cards",
+          "/ko/guides/esim/best-pocket-wifi-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/sapporo-to-niseko-transfer",
@@ -814,6 +821,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "공식 요금표 기준 1인 ¥5,000~¥25,000입니다. 1949년 제네바 협약 국제운전면허증, 본국 면허증, 여권 원본이 필요합니다.",
       "/ko/guides/esim/best-esim-japan":
         "클룩 일본 eSIM과 Airalo·Holafly·eSIM Go·Sakura Mobile의 요금·회선 비교.",
+      "/ko/guides/esim/best-pocket-wifi-japan":
+        "일본 포켓와이파이 대여는 무제한 모바일 데이터 기준 하루 ¥830~¥1,980(세금 포함)입니다. Sakura Mobile 7일 ¥8,558, Japan Wireless ¥9,960, Ninja WiFi 하루 ¥1,980이며 나리타, 하네다, 간사이 공항 카운터에서 받고 우체통으로 반납합니다.",
       "/ko/guides/esim/japan-airport-sim-cards":
         "나리타 공항 유심은 세 터미널 모두 출국 심사 전 구역에서 팔며 카운터는 대부분 07:00~21:00, GPA 자판기는 모든 터미널에 있습니다. 하네다는 제1, 제2터미널 자판기 05:00~24:00, 제3터미널에 24시간 eSIM 자판기가 있습니다. AnyFone JAPAN 공항 가격 ¥3,300부터이며, 출국 전에 산 eSIM이 더 저렴합니다.",
     },
@@ -916,6 +925,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/th/guides/esim/best-esim-japan",
           "/th/guides/esim/japan-airport-sim-cards",
+          "/th/guides/esim/best-pocket-wifi-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/sapporo-to-niseko-transfer",
@@ -1040,6 +1050,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ราคา ¥5,000–¥25,000 ต่อคนตามตารางราคาทางการ ต้องมีใบขับขี่สากลตามอนุสัญญาเจนีวา 1949 ใบขับขี่ และพาสปอร์ตตัวจริง",
       "/th/guides/esim/best-esim-japan":
         "eSIM ญี่ปุ่นของ Klook พร้อมเทียบราคาและเครือข่ายกับ Airalo, Holafly, eSIM Go และ Sakura Mobile",
+      "/th/guides/esim/best-pocket-wifi-japan":
+        "เช่า Pocket WiFi ญี่ปุ่นอินเทอร์เน็ตไม่จำกัดวันละ ¥830–¥1,980 รวมภาษี Sakura Mobile 7 วัน ¥8,558 Japan Wireless ¥9,960 Ninja WiFi วันละ ¥1,980 รับที่เคาน์เตอร์สนามบินนาริตะ ฮาเนดะ คันไซ และคืนทางตู้ไปรษณีย์",
       "/th/guides/esim/japan-airport-sim-cards":
         "ซิมการ์ดสนามบินนาริตะมีขายทั้ง 3 อาคารก่อนผ่านตรวจคนเข้าเมือง เคาน์เตอร์ส่วนใหญ่เปิด 07:00–21:00 น. และมีตู้ GPA ทุกอาคาร ฮาเนดะมีตู้ที่อาคาร 1, 2 เปิด 05:00–24:00 น. และตู้ขาย eSIM 24 ชั่วโมงที่อาคาร 3 ราคาที่สนามบินของ AnyFone JAPAN เริ่ม ¥3,300 และ eSIM ที่ซื้อก่อนเดินทางถูกกว่า",
     },
