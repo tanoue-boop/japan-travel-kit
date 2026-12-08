@@ -550,7 +550,7 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
           <div className={styles.relatedGrid}>
             {[
               ["/guides/attractions/tokyo-disney-tickets", "Tokyo Disneyland Tickets 2026-27: Price by Date & How to Buy"],
-              ["/guides/attractions/tokyo-disney-hotels", "Tokyo Disney Hotels 2026: Disney vs Official vs Partner"],
+              ["/guides/attractions/tokyo-disney-hotels", "Tokyo Disney Hotels 2026: 16 Disney, Official & Partner"],
               ["/guides/attractions/tokyo-3-day-itinerary", "Tokyo 3-Day Itinerary"],
               ["/guides/attractions/tokyo-itinerary-with-kids", "Tokyo Itinerary with Kids"],
               ["/guides/attractions/japan-attraction-ticket-prices", "Japan Attraction Ticket Prices"],

@@ -1029,6 +1029,11 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             Entry). Happy Entry does not guarantee 15 minutes in the park: the resort notes entry at the
             hotel&apos;s special entrance can take time on busy days.
           </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Happy Entry comes with all 6 Disney Hotels but none of the 6 Official or 4 Partner Hotels; which
+            of the 16 <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> sit
+            inside a park or on the airport bus is in our hotel table.
+          </p>
         </section>
 
         {/* Q4 — the booking window, sell-outs and refunds, then the CTA stack.

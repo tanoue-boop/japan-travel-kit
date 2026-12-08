@@ -621,7 +621,7 @@ export default function WhereToStayInTokyoPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Disney Hotels 2026: Disney vs Official vs Partner</p>
+                <p className={styles.relatedTitle}>Tokyo Disney Hotels 2026: 16 Disney, Official &amp; Partner</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

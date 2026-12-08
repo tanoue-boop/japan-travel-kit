@@ -701,8 +701,8 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
             <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disney tickets guide</Link>{" "}
             covers the dated park tickets the Disney resort bus drops you next to, and our{" "}
             <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> guide lists which
-            Disney and Official Hotels are stops on the Haneda line (MiraCosta, Disney Ambassador, Hilton Tokyo
-            Bay and more).
+            Disney and Official Hotels are stops on the Haneda and Narita lines (MiraCosta, Disney Ambassador,
+            Hilton Tokyo Bay and more).
           </p>
         </section>
 
@@ -870,6 +870,12 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
             <strong>9:05 — one hour forty</strong>. Narita Terminal 3 at 7:50 reaches Tokyo
             Disneyland at <strong>8:56, about an hour</strong>. Haneda Terminal 1 at 11:35 is into
             Shinjuku Station at <strong>12:15, about forty minutes</strong>.
+          </p>
+          <p className={styles.bodyText}>
+            After the park stops, the Narita and Haneda Disney buses go on to 11 hotels in the resort; the
+            minutes from Terminal 1 to each one are in our{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> table, read on
+            8 December 2026.
           </p>
           <p className={styles.bodyText}>
             Those are scheduled times on a coach that shares the Shuto Expressway with everyone else.
