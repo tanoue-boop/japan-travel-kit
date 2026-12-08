@@ -706,7 +706,9 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
             Generally yes, though the north is a long day to spend on a coach. One northern listing says under-3s
             are free if you tell customer service in advance, and rules differ, so check before you book. If your
             children are small, the southern trip is the shorter day, and a car means you can stop when you need
-            to. Churaumi admission is ¥710 for elementary and junior-high students and free under 6.
+            to. Churaumi admission is ¥710 for elementary and junior-high students and free under 6; the other{" "}
+            <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets" style={linkStyle}>Churaumi Aquarium tickets</Link>{" "}
+            (¥2,180 adult, ¥1,440 high school) cost the same at the door and online, with no 4pm discount since 2023.
           </p>
         </section>
 
@@ -790,7 +792,7 @@ export default function OkinawaDayToursPage({ updated }: { updated: PageUpdated 
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
+              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: Price, 4pm Rate & Web Ticket" },
               { href: "/guides/attractions/okinawa-3-day-itinerary", title: "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary" },
               { href: "/guides/attractions/okinawa-whale-watching", title: "Okinawa Whale Watching 2027: Season, Kerama & Naha Tours" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },

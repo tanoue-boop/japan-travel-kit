@@ -9,6 +9,7 @@ import {
   churaumiAquariumTicket,
   churaumiKouriNorthernDayTour,
   churaumiSameDayPrep,
+  klookEsim,
   nahaAirportCarRental,
   nahaAirportLimousineBus,
   okinawaChuraumiStayAreas,
@@ -70,16 +71,39 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *   Klook 1421 returns 403 to fetch; the search index shows the listing's terms (QR at the
  *   gate, activate within 30 days). Klook's Naha Airport car-rental POI page exists (index).
  *
+ * Third rank pass 8 Dec 2026 (task jtk-20261208-R04). Re-read that day:
+ *   churaumi.okinawa/en/guide/info/ and /guide/info/ (ja)  prices unchanged; after-16:00 ticket
+ *                                     still marked as not sold; the English page's "Special Evening
+ *                                     Discount Ticket – Online Only from August 1 to 31" banner is
+ *                                     commented out. The ja page adds a web-only set with the
+ *                                     Okinawa International Orchid Show 2027 (use 23–31 Jan 2027).
+ *   asoview ticket0000019316 (rendered with Playwright) — the official web ticket: ¥2,180 / ¥1,440 /
+ *                                     ¥710, under 6 free; use within one month of purchase; no
+ *                                     cancellation for the buyer's reasons; QR scanned at the gate;
+ *                                     ticket holders may still queue when entry is restricted; card,
+ *                                     Paidy or PayPay.
+ *   asoview j8US6YeiFy/ticket0000059098 — orchid-show set ¥2,280 / ¥1,690 / ¥560 (listed as 22%,
+ *                                     23%, 21% off ¥2,940 / ¥2,200 / ¥710); valid 23–31 Jan 2027;
+ *                                     sold 1 Dec 2026 – 31 Jan 2027.
+ *   web.archive.org id_ copy of churaumi.okinawa/en/topics/1751095639/ (10 Jul 2025, now 404) — the
+ *                                     August 2025 online-only evening ticket: entry 17:00–20:00,
+ *                                     ¥1,730 / ¥1,140 / ¥560, sold until the day before.
+ *   churaumi.okinawa/faq/1694326222/  tickets at the aquarium desk or on asoview; group and annual
+ *                                     passport at the desk only.
+ *   hour/ page unchanged; yanbaru-expressbus time-d.pdf last modified 23 Jul 2026 (unchanged).
+ *   Klook 134350 and the Naha Airport car-rental POI page confirmed in the search index.
+ *
  * Nothing here is first-hand. No Klook price appears. The Klook JUNGLIA listing that bundles
  * the aquarium (141671) surfaced only without a locale, so it is not linked.
  */
-const CHECKED = checkedLabel("2026-11-30");
-const CHECKED_ISO = "2026-11-30";
+const CHECKED = checkedLabel("2026-12-08");
+const CHECKED_ISO = "2026-12-08";
 const PROGRAMMES = checkedLabel("2026-11-03");
 const ROUTE = "/guides/attractions/okinawa-churaumi-aquarium-tickets";
 const SLUG = "okinawa-churaumi-aquarium-tickets";
 
 const priceRows = [
+  { ticket: "In short: the price most visitors pay", standard: "¥2,180 adult", after16: "No 4pm rate", group: "20+ only", annual: "2 visits' price" },
   { ticket: "Adult", standard: "¥2,180", after16: "Not sold", group: "¥1,730", annual: "¥4,360" },
   { ticket: "High-school student", standard: "¥1,440", after16: "Not sold", group: "¥1,140", annual: "¥2,880" },
   { ticket: "Elementary & junior-high student", standard: "¥710", after16: "Not sold", group: "¥560", annual: "¥1,420" },
@@ -88,28 +112,28 @@ const priceRows = [
 
 const ticketTypeRows = [
   {
-    type: "Standard ticket — the one most visitors need",
-    price: "¥2,180 adult · ¥1,440 high school · ¥710 child",
-    where: "Aquarium ticket desk on the day (card or cash), the official web ticket, or a reseller such as Klook",
-    note: "No time slot; same-day re-entry with the ticket",
+    type: "Answer: door or web ticket — same price",
+    price: "¥2,180 adult · ¥1,440 high school · ¥710 child · under 6 free",
+    where: "Buy at the door on the day, or the web ticket if you want the QR on your phone",
+    note: "No time slot either way; same-day re-entry with the ticket",
   },
   {
-    type: "After-16:00 ticket",
+    type: "Ticket desk (on the day)",
+    price: "¥2,180 adult · ¥1,440 high school · ¥710 child",
+    where: "Aquarium ticket desk, by card or cash",
+    note: "ID may be asked for student prices; the only place to buy group and annual-passport tickets",
+  },
+  {
+    type: "Official web ticket (asoview)",
+    price: "¥2,180 adult · ¥1,440 high school · ¥710 child — no online discount",
+    where: "asoview, linked from the aquarium's fee page; card, Paidy or PayPay",
+    note: "Use within 1 month of purchase; no refunds or changes; QR scanned at the gate; you may still queue when entry is restricted",
+  },
+  {
+    type: "After-16:00 (4pm) ticket",
     price: "Not sold (was ¥1,510 adult)",
     where: "—",
     note: "Ended 31 March 2023, per the fee page",
-  },
-  {
-    type: "Official web ticket",
-    price: "Shown at checkout on asoview",
-    where: "asoview, linked from the aquarium's fee page",
-    note: "Skips the ticket-desk queue; check validity at checkout",
-  },
-  {
-    type: "Klook e-ticket",
-    price: "Shown in your currency on Klook",
-    where: "Klook",
-    note: "Mobile QR scanned at the gate; Klook's listing says activate within 30 days",
   },
   {
     type: "Annual passport",
@@ -117,9 +141,22 @@ const ticketTypeRows = [
     where: "Annual-passport counter in the entrance lobby only",
     note: "Price of two visits; named holder, photo taken on the spot, valid one year",
   },
+  {
+    type: "Orchid Show set (web only, 23–31 Jan 2027)",
+    price: "¥2,280 adult · ¥1,690 high school · ¥560 child",
+    where: "asoview only, on sale 1 Dec 2026 – 31 Jan 2027",
+    note: "Aquarium + Okinawa International Orchid Show at the Tropical Dream Center; ¥660 less than the two adult tickets bought separately",
+  },
+  {
+    type: "Klook e-ticket",
+    price: "Shown in your currency on Klook",
+    where: "Klook",
+    note: "Mobile QR scanned at the gate; Klook's listing says activate within 30 days",
+  },
 ];
 
 const hoursRows = [
+  { season: "In short: December to March, including New Year", hours: "8:30–18:30", last: "17:30" },
   { season: "Off season (most of the year)", hours: "8:30–18:30", last: "17:30" },
   { season: "Peak ① — 25 Apr – 6 May and 18 – 31 Jul 2026", hours: "8:30–20:00", last: "19:00" },
   { season: "Peak ② — 1 – 31 Aug 2026", hours: "8:30–21:00", last: "20:00" },
@@ -128,6 +165,12 @@ const hoursRows = [
 ];
 
 const accessRows = [
+  {
+    how: "In short: car if anyone drives, Yanbaru Express Bus if not",
+    time: "About 2 h by car; 2 h 17 min on the 10:10 bus",
+    fare: "Bus ¥2,000 adult; parking free",
+    note: "No train or monorail reaches the aquarium.",
+  },
   {
     how: "Rental car from Naha Airport (fastest)",
     time: "About 2 hours, via the Okinawa Expressway",
@@ -172,30 +215,29 @@ const comboRows = [
 ];
 
 const compareRows = [
+  { factor: "In short", tour: "Pick the tour if nobody drives", self: "Pick the car for families or a night in Motobu" },
   { factor: "Who drives", tour: "Nobody in your group", self: "One of you, on the left, for about 2 hours each way" },
   { factor: "Time at the aquarium", tour: "Fixed — about 3 to 3.5 hours", self: "As long as you like, from 8:30" },
   { factor: "Kouri Island & Bise", tour: "Kouri Island and Cape Manzamo on the route", self: "Both, in the order you choose" },
   { factor: "Aquarium ticket", tour: "Check the option — some include it, some do not", self: "Buy separately (¥2,180 adult)" },
-  { factor: "Paperwork", tour: "None", self: "Your licence plus an International Driving Permit, passport and a credit card" },
-  { factor: "Best for", tour: "Non-drivers, solo travellers, one day in the north", self: "Families, and anyone staying a night in Motobu" },
-];
+  { factor: "Paperwork", tour: "None", self: "Your licence plus an International Driving Permit, passport and a credit card" },];
 
 const faqItems = [
   {
-    q: "How much is the Churaumi Aquarium ticket?",
-    a: `The Churaumi Aquarium ticket is ¥2,180 for an adult, ¥1,440 for a high-school student, ¥710 for elementary and junior-high students, and free under 6 — the aquarium's own prices, tax included, read on ${CHECKED}. Groups of 20 or more pay ¥1,730 / ¥1,140 / ¥560 on the day only, and an annual passport is ¥4,360 for an adult, the price of two visits.`,
+    q: "How much is Churaumi Aquarium in 2026?",
+    a: `Churaumi Aquarium is ¥2,180 for an adult, ¥1,440 for a high-school student, ¥710 for elementary and junior-high students, and free under 6 — the aquarium's own prices, tax included, read on ${CHECKED}. Groups of 20 or more pay ¥1,730 / ¥1,140 / ¥560 on the day only, and an annual passport is ¥4,360 for an adult, the price of two visits.`,
   },
   {
-    q: "Is there a discount after 4pm at Churaumi Aquarium?",
-    a: `No. The aquarium's fee page states that the after-16:00 ticket (¥1,510 adult) stopped being sold after 31 March 2023, so the standard ¥2,180 applies whatever time you arrive. Read ${CHECKED}.`,
+    q: "Is it cheaper to buy Churaumi tickets online?",
+    a: `No. The official web ticket on asoview is the same ¥2,180 adult, ¥1,440 high-school and ¥710 child price as the ticket desk, must be used within one month of purchase and cannot be refunded. The one online saving is the web-only Orchid Show set (¥2,280 adult, valid 23–31 January 2027), which adds the orchid show for ¥660 less than two separate adult tickets. Read ${CHECKED}.`,
   },
   {
-    q: "Should I buy Churaumi tickets online?",
-    a: "Only to skip the ticket-desk queue or to pay in your own currency. Standard tickets are sold at the aquarium ticket desk on the day by card or cash, with no time slot, and the official fee page lists no online discount on the ¥2,180 adult price. The official web ticket is sold through asoview, and Klook sells an e-ticket scanned at the gate.",
+    q: "What time is the 4pm discount at Churaumi Aquarium?",
+    a: `There is no 4pm discount now. The after-16:00 ticket (¥1,510 adult, from 16:00 to last entry) stopped being sold after 31 March 2023, so ¥2,180 applies whatever time you arrive. The last evening offer was an online-only ticket for August 2025 (entry 17:00–20:00, ¥1,730 adult), and none is on the fee page for 2026–27. Read ${CHECKED}.`,
   },
   {
-    q: "Can you do Churaumi Aquarium as a day trip from Naha?",
-    a: `Yes. Churaumi Aquarium is about 2 hours from Naha Airport by car, and the Yanbaru Express Bus leaving Naha Airport at 10:10 reaches the aquarium stop at 12:27 for ¥2,000 on its current timetable. A northern day tour from Naha runs about 10 hours and adds Kouri Island. Read ${CHECKED}.`,
+    q: "How do you get to Churaumi from Naha?",
+    a: `By rental car in about 2 hours from Naha Airport, or on the Yanbaru Express Bus: the 10:10 from Naha Airport reaches the aquarium stop at 12:27 for ¥2,000 on its current timetable. A northern day tour from Naha runs about 10 hours and adds Kouri Island. Read ${CHECKED}.`,
   },
   {
     q: "What are Churaumi Aquarium's opening hours?",
@@ -203,10 +245,10 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket";
-const H1 = "Churaumi Aquarium Tickets 2026: ¥2,180 Price, 4pm Discount & Web Ticket";
+const TITLE = "Churaumi Aquarium Tickets 2026: Price, 4pm Rate & Web Ticket";
+const H1 = "Churaumi Aquarium Tickets 2026: Price, 4pm Discount & Web Ticket";
 const DESCRIPTION =
-  "Churaumi Aquarium tickets are ¥2,180 adult, ¥1,440 high school, ¥710 child; the 4pm discount ended in 2023. Web ticket, annual pass, hours and ¥2,000 bus.";
+  "Churaumi Aquarium tickets 2026: ¥2,180 adult, ¥1,440 high school, ¥710 child. The 4pm discount ended in 2023 and the web ticket costs the same. Hours, bus.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -323,17 +365,17 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>Okinawa Churaumi Aquarium tickets</strong> cost <strong>¥2,180</strong> for an adult,{" "}
-            <strong>¥1,440</strong> for a high-school student and <strong>¥710</strong> for elementary and
-            junior-high students (under 6 free), and the after-4pm discount ended in March 2023.
-            Churaumi Aquarium is open <strong>8:30–18:30</strong> (last entry 17:30) for most of the year, and later
-            over Golden Week, late July and August. Churaumi Aquarium is <strong>about 2 hours by car</strong> from Naha
-            Airport, or 2 hours 17 minutes on the Yanbaru Express Bus (10:10 → 12:27) for <strong>¥2,000</strong>.
+            <strong>¥1,440</strong> for a high-school student, <strong>¥710</strong> for elementary and junior-high
+            students and nothing for under-6s in 2026. The after-4pm ticket (<strong>¥1,510</strong> adult) stopped
+            being sold on 31 March 2023, so the full price applies at any time of day. The official web ticket on
+            asoview costs the same <strong>¥2,180</strong> as the ticket desk and must be used within one month of
+            purchase.
           </p>
           <p className={styles.bodyText}>
-            The door ticket, the official web ticket (sold through asoview) and a Klook e-ticket give the same entry,
-            and the aquarium&apos;s fee page lists no online discount, so buying ahead mainly saves the ticket-desk queue.
-            Prices, hours and the bus
-            fare are the operators&apos; own, read on {CHECKED}.
+            Churaumi Aquarium is open <strong>8:30–18:30</strong> (last entry 17:30) for most of the year, including
+            New Year, and later over Golden Week, late July and August. It is <strong>about 2 hours by car</strong> from
+            Naha Airport, or 2 hours 17 minutes on the Yanbaru Express Bus (10:10 → 12:27) for <strong>¥2,000</strong>.
+            Prices, hours and the bus fare are the operators&apos; own, read on {CHECKED}.
           </p>
         </section>
 
@@ -357,17 +399,24 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
                 <p className={styles.verdictStatValue}>~2 h by car · ¥2,000 bus</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>JUNGLIA combo</p>
-                <p className={styles.verdictStatValue}>From ¥5,150 adult</p>
+                <p className={styles.verdictStatLabel}>Web ticket vs door</p>
+                <p className={styles.verdictStatValue}>Same ¥2,180 · no 4pm rate</p>
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>In short:</strong> the ticket sells at the door, so the decision is how you get there. Drive if
-              you are a family or staying in Motobu; book a northern day tour from Naha if nobody wants to drive.
+              <strong>In short:</strong> the ticket costs the same at the door and online, so the decision is how you get
+              there. Drive if you are a family or staying in Motobu; book a northern day tour from Naha if nobody wants
+              to drive.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={churaumiKouriNorthernDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check the northern day tour →
+              </KlookLink>
+              <KlookLink href={nahaAirportCarRental.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                Naha Airport car rental →
+              </KlookLink>
+              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                Japan eSIM for maps on the drive →
               </KlookLink>
               <KlookLink href={churaumiAquariumTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
                 Aquarium ticket on Klook →
@@ -382,11 +431,11 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price</span>
-          <h2 className={styles.sectionTitle}>How Much Is the Churaumi Aquarium Ticket?</h2>
+          <h2 className={styles.sectionTitle}>How Much Is Churaumi Aquarium in 2026?</h2>
           <p className={styles.bodyText}>
-            ¥2,180 for an adult and ¥710 for an elementary or junior-high child; under-6s are free. There is no
-            after-16:00 rate any more, group rates need 20 or more people paying together on the day, and the annual
-            passport costs the same as two visits.
+            ¥2,180 for an adult, ¥1,440 for a high-school student and ¥710 for an elementary or junior-high child;
+            under-6s are free. There is no after-16:00 rate any more, group rates need 20 or more people paying together
+            on the day, and the annual passport costs the same as two visits.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -423,23 +472,34 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
         {/* After 4pm */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>After 4pm</span>
-          <h2 className={styles.sectionTitle}>Is There a Discount After 4pm at Churaumi Aquarium?</h2>
+          <h2 className={styles.sectionTitle}>What Time Is the 4pm Discount at Churaumi Aquarium?</h2>
           <p className={styles.bodyText}>
-            No — the after-16:00 ticket (¥1,510 adult, ¥1,000 high school, ¥490 child) was sold until 31 March 2023,
-            and the fee page now marks it as not for sale, so ¥2,180 applies whatever time you arrive. A late start
-            still works in practice: last entry is 17:30 for most of the year and 19:00–20:00 in the summer peak, and
-            the whale shark feeding is at 15:00 and 17:00.
+            There is no 4pm discount now: the after-16:00 ticket (¥1,510 adult, ¥1,000 high school, ¥490 child, valid
+            from 16:00 to last entry) was sold until 31 March 2023, and the fee page marks it as not for sale, so
+            ¥2,180 applies whatever time you arrive.
+          </p>
+          <p className={styles.bodyText}>
+            The last evening offer was a one-month, online-only &ldquo;Evening Discount Ticket&rdquo; for August 2025 —
+            entry 17:00–20:00 for ¥1,730 adult, ¥1,140 high school and ¥560 child, bought by the day before. The fee
+            page lists no evening ticket for 2026–27. A late start still works in practice: last entry is 17:30 for most
+            of the year and 19:00–20:00 in the summer peak, and the whale shark feeding is at 15:00 and 17:00.
+          </p>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} —{" "}
+            <a href="https://churaumi.okinawa/en/guide/info/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/en/guide/info/</a>{" "}
+            (after-16:00 ticket) and the aquarium&apos;s 10 July 2025 notice of the August 2025 evening ticket, now
+            removed from its site and read in the Wayback Machine copy.
           </p>
         </section>
 
         {/* Ticket types and where to buy */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Where to buy</span>
-          <h2 className={styles.sectionTitle}>Should I Buy Churaumi Tickets Online?</h2>
+          <h2 className={styles.sectionTitle}>Is It Cheaper to Buy Churaumi Tickets Online?</h2>
           <p className={styles.bodyText}>
-            Only to skip the ticket-desk queue or pay in your own currency — the standard ticket is sold at the door on
-            the day with no time slot, and the fee page lists no online discount. The annual passport is the one ticket
-            that is only sold at the aquarium.
+            No — the official web ticket is ¥2,180 for an adult, the same as the ticket desk, and it cannot be refunded
+            once bought. Buy online for the QR code on your phone or to pay in your own currency; the one online saving
+            is the web-only Orchid Show set for 23–31 January 2027.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -467,13 +527,25 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
           <p className={styles.bodyText} style={noteStyle}>
             Last checked: {CHECKED_ISO} —{" "}
             <a href="https://churaumi.okinawa/en/guide/info/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/en/guide/info/</a>{" "}
-            (prices, after-16:00 ticket, web-ticket link, same-day re-entry) and{" "}
+            (prices, after-16:00 ticket, web-ticket link, same-day re-entry),{" "}
+            <a href="https://churaumi.okinawa/guide/info/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/guide/info/</a>{" "}
+            (Japanese page: the Orchid Show set),{" "}
             <a href="https://churaumi.okinawa/en/guide/passport/" target="_blank" rel="noopener" style={linkStyle}>churaumi.okinawa/en/guide/passport/</a>{" "}
-            (annual passport). The web-ticket and Klook prices are set on those sites at checkout. What does need booking
-            ahead is the paid Kuroshio Sea backyard tour, by advance reservation only from 1 November 2026, opening 30
-            days ahead at 10:00.
+            (annual passport) and the aquarium&apos;s asoview ticket pages (web-ticket price, one-month validity, no
+            refunds; Orchid Show set). The Klook price is set on Klook at checkout. What does need booking ahead is the
+            paid Kuroshio Sea backyard tour, by advance reservation only from 1 November 2026, opening 30 days ahead at
+            10:00.
           </p>
           <div className={styles.pickCtaRow}>
+            <KlookLink href={churaumiKouriNorthernDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Churaumi &amp; Kouri Island tour from Naha →
+            </KlookLink>
+            <KlookLink href={nahaAirportCarRental.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Naha Airport car rental →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Japan eSIM →
+            </KlookLink>
             <KlookLink href={churaumiAquariumTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Churaumi Aquarium ticket on Klook →
             </KlookLink>
@@ -528,7 +600,7 @@ export default function OkinawaChuraumiAquariumTicketsPage({ updated }: { update
         {/* Getting there */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do I Get to Churaumi Aquarium from Naha?</h2>
+          <h2 className={styles.sectionTitle}>How Do You Get to Churaumi from Naha?</h2>
           <p className={styles.bodyText}>
             Fastest by rental car, about 2 hours from Naha Airport; cheapest without driving on the Yanbaru Express
             Bus, ¥2,000 and about 2 hours 20 minutes. No train goes there — the Okinawa Monorail stays in the Naha

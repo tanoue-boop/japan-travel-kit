@@ -841,7 +841,8 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>Admission</span>
           <h2 className={styles.sectionTitle}>How Much Are Shuri Castle and Churaumi Aquarium?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Shuri Castle is {SHURI_NEW} for an adult from 23 November 2026, and Churaumi Aquarium is {CHURAUMI}.
+            Shuri Castle is {SHURI_NEW} for an adult from 23 November 2026, and Churaumi Aquarium is {CHURAUMI} —
+            the same price for the official web ticket as at the door, with no 4pm discount since March 2023.
             On Day 3, the boat fare is the main cost. Child prices, the JUNGLIA combo ticket and the bus fare north
             are on the{" "}
             <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets">Churaumi Aquarium tickets</Link> page.
@@ -1007,7 +1008,7 @@ export default function Okinawa3DayItineraryPage({ updated }: { updated: PageUpd
           <div className={styles.relatedGrid}>
             {[
               { href: "/guides/attractions/okinawa-day-tours", title: "Okinawa Day Tours from Naha: North vs South Compared (2026)" },
-              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
+              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: Price, 4pm Rate & Web Ticket" },
               { href: "/guides/attractions/okinawa-whale-watching", title: "Okinawa Whale Watching 2027: Season, Kerama & Naha Tours" },
               { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: Kanazawa, Shirakawa-go and Takayama" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },

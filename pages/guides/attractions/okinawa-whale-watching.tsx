@@ -470,8 +470,8 @@ export default function OkinawaWhaleWatchingPage({ updated }: { updated: PageUpd
             A wind-proof layer, seasickness tablets taken before you board, and sunglasses — winter seas off Okinawa can
             be rough and the deck is exposed. Leave the morning of your last day free if you can, so a boat cancelled for
             weather can be moved. If the sea stays rough, the indoor alternative is the north: buy{" "}
-            <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets">Churaumi Aquarium tickets</Link> and see
-            the whale sharks instead.
+            <Link href="/guides/attractions/okinawa-churaumi-aquarium-tickets">Churaumi Aquarium tickets</Link> (¥2,180
+            adult at the door or online, open 8:30–18:30 in winter) and see the whale sharks instead.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
             Do You Need to Book Ahead?
@@ -561,7 +561,7 @@ export default function OkinawaWhaleWatchingPage({ updated }: { updated: PageUpd
             {[
               { href: "/guides/attractions/okinawa-day-tours", title: "Okinawa Day Tours from Naha: North vs South Compared (2026)" },
               { href: "/guides/attractions/okinawa-3-day-itinerary", title: "3 Days in Okinawa: Naha, Churaumi & Kouri Island Itinerary" },
-              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket" },
+              { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "Churaumi Aquarium Tickets 2026: Price, 4pm Rate & Web Ticket" },
               { href: "/guides/attractions/japan-14-day-itinerary", title: "Japan 14-Day Itinerary (2026): 2 Weeks in Japan, Day by Day" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (

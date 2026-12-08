@@ -128,8 +128,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/okinawa-churaumi-aquarium-tickets",
     badge: "Tickets",
-    title: "Churaumi Aquarium Tickets 2026: ¥2,180, 4pm & Web Ticket",
-    desc: "¥2,180 for an adult, ¥710 for a child, free under 6; the after-4pm ticket ended in 2023. Door vs web ticket vs annual passport, 8:30–18:30 hours, and about two hours by car from Naha Airport or ¥2,000 by bus.",
+    title: "Churaumi Aquarium Tickets 2026: Price, 4pm Rate & Web Ticket",
+    desc: "¥2,180 for an adult, ¥1,440 high school, ¥710 for a child, free under 6; the after-4pm ticket ended in 2023 and the web ticket costs the same as the door. Annual passport, 8:30–18:30 hours, and about two hours by car from Naha Airport or ¥2,000 by bus.",
     group: "tickets",
     // Okinawa is outside the three city hubs, so it reads as nationwide.
     city: "other",
