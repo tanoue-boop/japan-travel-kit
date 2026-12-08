@@ -725,7 +725,9 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             Ferry fares and times from jr-miyajimaferry.co.jp and miyajima-matsudai.co.jp; journey times, the
             ¥620 JR route and the ¥2,200 sea route fare from dive-hiroshima.com, Hiroshima&apos;s official
             tourism site. All read {OWN}. The sea route operator&apos;s own fare page should be checked before
-            you travel.
+            you travel. Both ferries&apos; first and last boats, the JR Pass rule and the ropeway&apos;s 18 January –
+            1 March 2027 inspection closure are on our{" "}
+            <Link href="/guides/attractions/miyajima-ferry-and-ropeway">Miyajima ferry and ropeway</Link> page.
           </p>
         </section>
 

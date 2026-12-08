@@ -548,7 +548,11 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
             West lines in the valid area — Miyajimaguchi is on the JR Sanyo Line west of Hiroshima; confirm it on
             JR West&apos;s area map. The Miyajima Visitor Tax of ¥100 is paid separately when you board the ferry. The
             other operator&apos;s ferry from the same pier is not JR West and is not covered, so follow the JR signs.
-            How to fit the Peace Memorial Park and the island into one day is on the{" "}
+            Both ferries&apos; fares and last boats and the ¥2,000 ropeway are compared on our{" "}
+            <Link href="/guides/attractions/miyajima-ferry-and-ropeway" style={linkStyle}>
+              Miyajima ferry and ropeway
+            </Link>{" "}
+            page. How to fit the Peace Memorial Park and the island into one day is on the{" "}
             <Link href="/guides/attractions/hiroshima-miyajima-day-trip" style={linkStyle}>
               Hiroshima and Miyajima day trip
             </Link>{" "}

@@ -587,6 +587,8 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             entrance fee, hours and year-end closure are under{" "}
             <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets</Link>{" "}
             and the cruise is in the <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise guide</Link>.
+            Kuromon&apos;s shops mostly close by 18:00, so eat there at lunch; the shop hours and guided walks are in
+            our <Link href="/guides/attractions/osaka-kuromon-market-tour">Kuromon Market food tour</Link> guide.
             Drivers with a 1949 Geneva International Driving Permit can add an{" "}
             <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour after dark: about an hour
             past the Dotonbori signs and through Namba, from ¥7,000 per person. From November to January

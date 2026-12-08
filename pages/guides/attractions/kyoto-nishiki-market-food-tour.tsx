@@ -193,6 +193,7 @@ const relatedGuides = [
   { href: "/guides/attractions/things-to-do-kyoto", title: "Things to Do in Kyoto (2026): Temples, Timing and What to Book" },
   { href: "/guides/attractions/where-to-stay-in-kyoto", title: "Where to Stay in Kyoto (2026): Best Areas, Compared by Line and Travel Time" },
   { href: "/guides/attractions/nara-deer-park-tour", title: "Nara Deer Park Tour 2026: Guided Tours from Kyoto & Osaka" },
+  { href: "/guides/attractions/osaka-kuromon-market-tour", title: "Kuromon Market Food Tour Osaka 2026: Hours & What to Eat" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -468,6 +469,11 @@ export default function KyotoNishikiMarketFoodTourPage({ updated }: { updated: P
               Gion night foodie tour
             </KlookLink>{" "}
             with nine-plus dishes and three sake tastings, which does not centre on Nishiki.
+          </p>
+          <p className={styles.bodyText}>
+            Going on to Osaka? Its market is bigger and has the opposite rule on eating as you walk: see our{" "}
+            <Link href="/guides/attractions/osaka-kuromon-market-tour">Kuromon Market food tour</Link> guide for the
+            shop hours and the Kuromon vs Nishiki comparison.
           </p>
         </section>
 

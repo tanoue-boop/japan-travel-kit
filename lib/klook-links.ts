@@ -13897,3 +13897,40 @@ export const naraHalfDayBusTourOsaka: KlookTour = {
   desc: "A guided group bus tour from Osaka listed at 4 hours 40 minutes, with a minimum of 10 people per booking",
   url: klookLink("https://www.klook.com/en-US/activity/89482-todaiji-nara-park-kasuga-taisha-shrine-half-day-bus-tour-osaka/"),
 };
+
+// ---------------------------------------------------------------------------
+// Kuromon Market food tours (task jtk-20261208-02). Every URL was found in a
+// www.klook.com-only search on 8 Dec 2026; the desc fields repeat only what the
+// indexed listing shows. No prices. No ad id (spare empty), so aid=119070 only.
+// The 92805 half-day walk is `kuromonMarketFoodTour`, defined further up.
+// ---------------------------------------------------------------------------
+
+export const kuromonWagyuSennichimaeFoodTour: KlookTour = {
+  title: "Kuromon Market & Sennichimae food tour with wagyu (2 hours)",
+  desc: "2 hours from Kintetsu Nipponbashi Station exit 10 through Kuromon, Sennichimae and Dotonbori, with wagyu, mochi, a seafood cracker, takoyaki and gyoza listed as tastings; small-group or private",
+  url: klookLink("https://www.klook.com/en-US/activity/145513-osaka-kuromon-market-and-sennichimae-shopping-street-food-tour-2-h/"),
+};
+
+export const kuromonDotonboriSmallGroupTour: KlookTour = {
+  title: "Kuromon Market & Dotonbori small-group food tour",
+  desc: "2 hours in a group of up to 12, with 10:00 and 13:00 starts and English or Chinese guiding; check on the listing what food the price includes",
+  url: klookLink("https://www.klook.com/en-US/activity/181340-osaka-kuromon-market-dotonbori-half-day-small-group-food-tour/"),
+};
+
+export const kuromonDoguyasujiFoodTour: KlookTour = {
+  title: "Osaka city, Kuromon Market & Sennichimae Doguyasuji food tour",
+  desc: "A 3.5-hour walk that adds the Sennichimae Doguyasuji kitchenware street to the market",
+  url: klookLink("https://www.klook.com/en-US/activity/116651-osaka-city-kuromon-market-sennichimae-doguyasuji-food-tour/"),
+};
+
+export const kuromonTakoyakiClassTour: KlookTour = {
+  title: "Kuromon Market walk and takoyaki-making class",
+  desc: "A private market walk followed by a hands-on takoyaki class",
+  url: klookLink("https://www.klook.com/en-US/activity/114602-exploring-kuromon-market-and-experiencing-takoyaki-making-class/"),
+};
+
+/** Miyajima island hotels (6.5% band) — the same destination search the Hiroshima 2-day page uses. */
+export const miyajimaHotels = {
+  title: "Hotels near Itsukushima Shrine on Miyajima",
+  url: klookLink("https://www.klook.com/en-US/destination/p50001702-miyajima-itsukushima-shrine/3-hotel/"),
+};

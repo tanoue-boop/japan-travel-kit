@@ -432,7 +432,9 @@ export default function OsakaFoodTourPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText}>
             Three areas carry almost every Osaka food tour. These rows are the operators&apos; and the city&apos;s
             own published figures rather than a tour description — useful because they tell you what you could do on
-            your own, and therefore what a guide is actually adding.
+            your own, and therefore what a guide is actually adding. For the market on its own — shop hours, its
+            rubbish rules and five tours compared — see our{" "}
+            <Link href="/guides/attractions/osaka-kuromon-market-tour">Kuromon Market food tour</Link> guide.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

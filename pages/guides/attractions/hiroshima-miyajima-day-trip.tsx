@@ -381,7 +381,10 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Read off itsukushimajinja.jp, miyajima-ropeway.info and hpmmuseum.jp on {CHECKED}. The ropeway
             one-way fare is ¥1,100 for an adult and ¥550 for a child, and it runs up only until 16:00.
-            Group and other discounts exist at all three. Subject to change — confirm before you go.
+            Group and other discounts exist at all three. Subject to change — confirm before you go. The ropeway
+            is closed for inspection from 18 January to 1 March 2027 (miyajima-ropeway.info, 8 December 2026);
+            the two ferries, the ¥100 visitor tax and the ropeway hours are on our{" "}
+            <Link href="/guides/attractions/miyajima-ferry-and-ropeway">Miyajima ferry and ropeway</Link> page.
           </p>
         </section>
 

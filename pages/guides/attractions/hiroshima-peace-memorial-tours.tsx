@@ -607,7 +607,10 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
           <p className={styles.bodyText}>
             Yes, with an early start. Do the park and museum first, then take the ferry of about 10 minutes to
             Miyajima. Our <Link href="/guides/attractions/hiroshima-miyajima-day-trip" style={LINK}>Hiroshima
-            and Miyajima day trip guide</Link> has the plan. If you would rather not organise it, both of
+            and Miyajima day trip guide</Link> has the plan, and the{" "}
+            <Link href="/guides/attractions/miyajima-ferry-and-ropeway" style={LINK}>Miyajima ferry and ropeway</Link>{" "}
+            page has the ¥200 ferry fares, the ¥100 visitor tax and the ropeway&apos;s last ride up (16:00). If you
+            would rather not organise it, both of
             these tours cover the two sites. Back in the city for the evening, a{" "}
             <Link href="/guides/attractions/hiroshima-okonomiyaki-class" style={LINK}>Hiroshima okonomiyaki
             class</Link> by the station runs 18:30–20:00 for ¥2,500.

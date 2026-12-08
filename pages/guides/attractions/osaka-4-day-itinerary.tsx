@@ -655,6 +655,8 @@ export default function Osaka4DayItineraryPage({ updated }: { updated: PageUpdat
             {ext(AMAZING_URL, "osaka-amazing-pass.com")}). Times are a planning guide. The keep&apos;s hours and
             year-end closure are in <Link href="/guides/attractions/osaka-castle-tickets">Osaka Castle tickets</Link>,
             and the boat in the <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise</Link> guide.
+            For the lunch stop, Kuromon&apos;s shop hours and guided walks are in our{" "}
+            <Link href="/guides/attractions/osaka-kuromon-market-tour">Kuromon Market food tour</Link> guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
