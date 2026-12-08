@@ -1437,7 +1437,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 与使用方法（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程（2026）：要订什么、按什么顺序（英文）" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京 5 天行程（2026）：五天行程与每天要订的票（英文）" },
-            { href: "/guides/transport/osaka-airport-transfer", title: "大阪机场交通（2026）：关西与伊丹机场到市区比较（英文）" },
+            { href: "/zh-cn/guides/transport/osaka-airport-transfer", title: "关西机场到大阪市区交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、周游券与新手须知（英文）" },
             { href: "/guides/transport", title: "所有日本交通攻略（英文）→" },
           ]}

@@ -519,8 +519,8 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
               道頓堀遊船
             </Link>
             自 11:00 起每 30 分鐘從太左衛門橋碼頭出發，航程 20 分鐘。如果當天從關西機場抵達，
-            <Link href="/guides/transport/osaka-airport-transfer" hrefLang="en" style={linkStyle}>
-              大阪機場交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/osaka-airport-transfer" style={linkStyle}>
+              大阪機場交通攻略
             </Link>
             比較了 HARUKA 與 Rapi:t；Klook 也有這張門票搭配 HARUKA 單程車票的套票，適合抵達當天使用。
           </p>

@@ -1233,8 +1233,8 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             規劃路線可參考我們的{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>
-              大阪機場交通指南（英文）
+            <Link href="/zh-tw/guides/transport/osaka-airport-transfer" style={linkStyle}>
+              大阪機場交通指南
             </Link>
             （含 HARUKA 與南海 Rapi:t 比較）、{" "}
             <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
@@ -1284,7 +1284,7 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必做清單（2026）：周遊卡划算與不划算的地方（英文）" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡（2026）：一天 ¥3,500 值得嗎？（英文）" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出發京都奈良一日遊（2026）：該訂哪個行程（英文）" },
-            { href: "/guides/transport/osaka-airport-transfer", title: "大阪機場交通指南（2026）：關西機場與伊丹機場到市區（英文）" },
+            { href: "/zh-tw/guides/transport/osaka-airport-transfer", title: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：每日安排與要預訂的項目（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪市區交通（2026）：地鐵、電車與 IC 卡（英文）" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },

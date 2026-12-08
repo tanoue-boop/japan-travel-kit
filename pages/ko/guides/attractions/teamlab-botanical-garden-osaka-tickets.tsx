@@ -517,8 +517,8 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
               도톤보리 리버크루즈
             </Link>
             가 11:00부터 30분마다 다자에몬바시 선착장에서 출발합니다. 같은 날 간사이 공항에 도착한다면{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" hrefLang="en" style={linkStyle}>
-              오사카 공항 교통 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-airport-transfer" style={linkStyle}>
+              오사카 공항 교통 가이드
             </Link>
             에서 하루카와 라피트를 비교했습니다. 클룩은 이 입장권을 하루카 편도 승차권과 묶어서 판매하며, 도착하는 날에 맞는 조합입니다.
           </p>

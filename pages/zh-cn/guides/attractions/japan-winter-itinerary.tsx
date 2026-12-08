@@ -691,7 +691,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-只需预订机场交通。选哪一个看你住哪里：HARUKA 从天王寺和新大阪出发，Rapi:t 从难波出发，<Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en">HARUKA 与南海 Rapi:t 比较（英文）</Link>把时间和价格并列。巴士和伊丹机场请看<Link href="/guides/transport/osaka-airport-transfer" hrefLang="en">大阪机场交通攻略（英文）</Link>。
+只需预订机场交通。选哪一个看你住哪里：HARUKA 从天王寺和新大阪出发，Rapi:t 从难波出发，<Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en">HARUKA 与南海 Rapi:t 比较（英文）</Link>把时间和价格并列。巴士和伊丹机场请看<Link href="/zh-cn/guides/transport/osaka-airport-transfer">大阪机场交通攻略</Link>。
 </>
     ),
     picks: [

@@ -691,7 +691,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-공항 구간뿐입니다. 어느 쪽이 맞는지는 어디서 잤느냐에 달려 있습니다. 하루카는 덴노지와 신오사카, 라피트는 난바에서 출발하며 <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en">하루카와 난카이 라피트 비교(영어)</Link>에서 시간과 가격을 나란히 볼 수 있습니다. 버스와 이타미 쪽은 <Link href="/guides/transport/osaka-airport-transfer" hrefLang="en">오사카 공항 이동 가이드(영어)</Link>에 있습니다.
+공항 구간뿐입니다. 어느 쪽이 맞는지는 어디서 잤느냐에 달려 있습니다. 하루카는 덴노지와 신오사카, 라피트는 난바에서 출발하며 <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en">하루카와 난카이 라피트 비교(영어)</Link>에서 시간과 가격을 나란히 볼 수 있습니다. 버스와 이타미 쪽은 <Link href="/ko/guides/transport/osaka-airport-transfer">오사카 공항 이동 가이드</Link>에 있습니다.
 </>
     ),
     picks: [

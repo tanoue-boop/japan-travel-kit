@@ -518,8 +518,8 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
               ล่องเรือโดทงโบริ
             </Link>{" "}
             20 นาทีออกจากท่าเรือทาซาเอมอนบาชิทุกครึ่งชั่วโมงตั้งแต่ 11:00 น. ถ้าคุณเดินทางถึงสนามบินคันไซในวันเดียวกัน{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" hrefLang="en" style={linkStyle}>
-              คู่มือเดินทางจากสนามบินโอซาก้า (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-airport-transfer" style={linkStyle}>
+              คู่มือเดินทางจากสนามบินโอซาก้า
             </Link>{" "}
             เปรียบเทียบ HARUKA กับ Rapi:t และ Klook ขายบัตรเข้าชมนี้แบบรวมตั๋ว HARUKA เที่ยวเดียว ซึ่งเหมาะกับวันที่เดินทางถึง
           </p>

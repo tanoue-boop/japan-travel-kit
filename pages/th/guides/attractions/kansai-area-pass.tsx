@@ -594,7 +594,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
             ควรใช้สิทธิ์จองที่นั่ง 2 ครั้งในวันที่เดินทางพร้อมกระเป๋าเดินทาง JR West ระบุว่าจองได้บนเว็บไซต์ WEST-QR ตั้งแต่ 30 วันก่อนขึ้นรถ และจองที่นั่งบนขบวนรถ ที่เครื่องขายตั๋ว หรือที่เคาน์เตอร์ขายตั๋วไม่ได้ จึงควรจองก่อนเดินทาง ตรวจสอบ {CHECKED}
           </p>
           <p className={styles.bodyText}>
-            หากต้องการไปย่านนัมบะและโดทงโบริในโอซาก้า HARUKA ไม่เหมาะกับเส้นทางนี้ เพราะต้องใช้รถไฟ Nankai ซึ่งพาสใช้ไม่ได้ <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>เทียบ HARUKA กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link> เปรียบเทียบทั้งสองเส้นทางตามจุดหมายปลายทาง ไม่ใช่ค่าโดยสาร และ <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>คู่มือเดินทางจากสนามบินโอซาก้า (ภาษาอังกฤษ)</Link> รวมสนามบินอิตามิด้วย สรุปคือ ทำเลที่พักเป็นตัวกำหนดว่าพาสนี้เหมาะกับการเดินทางจากสนามบินหรือไม่
+            หากต้องการไปย่านนัมบะและโดทงโบริในโอซาก้า HARUKA ไม่เหมาะกับเส้นทางนี้ เพราะต้องใช้รถไฟ Nankai ซึ่งพาสใช้ไม่ได้ <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>เทียบ HARUKA กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link> เปรียบเทียบทั้งสองเส้นทางตามจุดหมายปลายทาง ไม่ใช่ค่าโดยสาร และ <Link href="/th/guides/transport/osaka-airport-transfer" style={linkStyle}>คู่มือเดินทางจากสนามบินโอซาก้า</Link> รวมสนามบินอิตามิด้วย สรุปคือ ทำเลที่พักเป็นตัวกำหนดว่าพาสนี้เหมาะกับการเดินทางจากสนามบินหรือไม่
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -771,7 +771,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "ทัวร์เกียวโตและนารา 1 วันจากโอซาก้า (2026): ควรจองแบบไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "ทริปโกเบ 1 วันจากโอซาก้า (2026): เส้นทาง เนื้อโกเบ และแผนหนึ่งวัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Nankai Rapi:t (2026): รถไฟจากสนามบินคันไซแบบไหนดี (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-airport-transfer", title: "คู่มือเดินทางจากสนามบินโอซาก้า (2026): KIX และ ITM เข้าเมือง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-airport-transfer", title: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน" },
             { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): รถบัส รถไฟ และแท็กซี่ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },

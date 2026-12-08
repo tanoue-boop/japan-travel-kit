@@ -839,8 +839,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
               하루카와 난카이 라피트 비교(영어)
             </Link>
             는 두 열차를 운임이 아니라 목적지 기준으로 비교하고,{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>
-              오사카 공항 이동 가이드(영어)
+            <Link href="/ko/guides/transport/osaka-airport-transfer" style={linkStyle}>
+              오사카 공항 이동 가이드
             </Link>
             는 이타미 공항까지 다룹니다. 공항 이동에 이 패스가 맞는지는 숙소 위치에 따라 달라집니다. 난바에 묵는다면
             저녁에는{" "}
@@ -1131,7 +1131,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026): 어떤 투어를 예약할까(영어)" },
             { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "오사카 출발 고베 당일치기(2026): 경로, 고베 소고기, 하루 일정(영어)" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026): 간사이 공항 이동에 가장 좋은 열차(영어)" },
-            { href: "/guides/transport/osaka-airport-transfer", title: "오사카 공항 이동 가이드(2026): 간사이 공항과 이타미 공항에서 시내까지(영어)" },
+            { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법(영어)" },

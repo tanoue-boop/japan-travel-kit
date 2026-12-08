@@ -691,7 +691,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-การไปสนามบินเท่านั้น เลือกตามที่พัก HARUKA ออกจากเท็นโนจิและชินโอซาก้า Rapi:t ออกจากนัมบะ <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en">เปรียบเทียบ HARUKA กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link>แสดงเวลาและราคาเคียงกัน <Link href="/guides/transport/osaka-airport-transfer" hrefLang="en">คู่มือเดินทางจากสนามบินโอซาก้า (ภาษาอังกฤษ)</Link>ครอบคลุมรถบัสและฝั่งอิตามิด้วย
+การไปสนามบินเท่านั้น เลือกตามที่พัก HARUKA ออกจากเท็นโนจิและชินโอซาก้า Rapi:t ออกจากนัมบะ <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en">เปรียบเทียบ HARUKA กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link>แสดงเวลาและราคาเคียงกัน <Link href="/th/guides/transport/osaka-airport-transfer">คู่มือเดินทางจากสนามบินโอซาก้า</Link>ครอบคลุมรถบัสและฝั่งอิตามิด้วย
 </>
     ),
     picks: [

@@ -131,6 +131,7 @@ const groups: ZhHubGroup[] = [
     routes: [
       "/zh-tw/guides/transport/tokyo-airport-transfer",
       "/zh-tw/guides/transport/new-chitose-airport-to-sapporo",
+      "/zh-tw/guides/transport/osaka-airport-transfer",
       "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
       "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
@@ -217,6 +218,8 @@ const BLURBS: Record<string, string> = {
     "從成田與羽田機場前往市區的各種交通方式，比較價格、所需時間與便利性，附上 2026 年車資，以及根據飯店位置提供的建議。",
   "/zh-tw/guides/transport/new-chitose-airport-to-sapporo":
     "新千歲機場到札幌：JR 快速 Airport 37 分鐘 ¥1,230、末班車 23:21，機場巴士約 70 分鐘 ¥1,500、停靠薄野與大通。12 月 11 日起的巴士新路線、千歲計程車的冬季與夜間加成，以及 JR Pass 與北海道鐵路周遊券是否划算。",
+  "/zh-tw/guides/transport/osaka-airport-transfer":
+    "關西機場到大阪市區：到難波搭南海 Rapi:t 最快 34 分鐘 ¥1,410，到梅田搭 JR 關西機場快速 ¥1,210 或 HARUKA ¥1,900，利木津巴士到難波 ¥1,400。伊丹機場巴士 ¥650、兩機場間巴士 ¥2,200，以及深夜抵達時的末班巴士與包車。",
   "/zh-tw/guides/transport/sapporo-to-niseko-transfer":
     "札幌到二世谷：滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
   "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":

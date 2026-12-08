@@ -1201,6 +1201,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋ว Sanrio Puroland 2026: ราคา PUROPASS ซื้อออนไลน์หรือหน้างาน",
     thLabel: "ตั๋ว Sanrio Puroland",
   },
+  // Added 2026-12-08 (task jtk-20261207-TR02): Osaka airport transfer, 709 impressions in 28 days
+  // on the English page. Titles lead with the trip as each market's guides write it:
+  // 간사이 공항에서 오사카 가는 법 (gltjp.com/ko, trvlogue.com/ko, kr.trip.com), 關西機場到大阪市區
+  // (livejapan.com/zh-tw, trvlogue.com/zh-Hant), 关西机场到大阪市区 (bring-you.info/zh-hans 关西机场到难波,
+  // ekitan.com/zh-cn) and สนามบินคันไซ ไปโอซาก้า (gltjp.com/th, enjoy-osaka-kyoto-kobe.com/th).
+  {
+    en: "/guides/transport/osaka-airport-transfer",
+    zhTw: "/zh-tw/guides/transport/osaka-airport-transfer",
+    zhTitle: "關西機場到大阪市區交通 2026：南海 Rapi:t、HARUKA、利木津巴士",
+    zhLabel: "關西機場到大阪市區",
+    zhCn: "/zh-cn/guides/transport/osaka-airport-transfer",
+    zhCnTitle: "关西机场到大阪市区交通 2026：南海 Rapi:t、HARUKA、利木津巴士",
+    zhCnLabel: "关西机场到大阪市区",
+    ko: "/ko/guides/transport/osaka-airport-transfer",
+    koTitle: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스",
+    koLabel: "간사이 공항에서 오사카 가는 법",
+    th: "/th/guides/transport/osaka-airport-transfer",
+    thTitle: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน",
+    thLabel: "สนามบินคันไซ ไปโอซาก้า",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

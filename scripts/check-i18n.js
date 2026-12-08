@@ -248,6 +248,17 @@ const SEARCH_TERMS = {
     ko: "산리오 퓨로랜드 입장권",
     th: "ตั๋ว Sanrio Puroland",
   },
+  // Added 2026-12-08 (2026-12-07 TR02): the airport-to-city trip as each market's guides write it —
+  // 간사이 공항에서 오사카 가는 법 (gltjp.com/ko 20839, trvlogue.com/ko, kr.trip.com, tsunagujapan.com/ko),
+  // 關西機場到大阪市區 (livejapan.com/zh-tw a2000334 "關空 KIX 到大阪市區", trvlogue.com/zh-Hant),
+  // 关西机场到大阪市区 (bring-you.info/zh-hans "大阪关西机场到难波", ekitan.com/zh-cn HARUKA 特急) and
+  // สนามบินคันไซ ไปโอซาก้า (gltjp.com/th 20839, enjoy-osaka-kyoto-kobe.com/th, fun-japan.jp/th 13484).
+  "/guides/transport/osaka-airport-transfer": {
+    "zh-tw": "關西機場到大阪市區",
+    "zh-cn": "关西机场到大阪市区",
+    ko: "간사이 공항에서 오사카 가는 법",
+    th: "สนามบินคันไซ ไปโอซาก้า",
+  },
   // Added 2026-11-26 (TR02): the keep's name as Korean, Taiwan / Hong Kong and Simplified
   // Chinese results write it, and the Thai name of the castle.
   "/guides/attractions/osaka-castle-tickets": {

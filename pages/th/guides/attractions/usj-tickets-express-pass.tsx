@@ -1282,8 +1282,8 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             วางเส้นทางด้วย{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>
-              ไกด์เดินทางจากสนามบินโอซาก้า (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/osaka-airport-transfer" style={linkStyle}>
+              ไกด์เดินทางจากสนามบินโอซาก้า
             </Link>{" "}
             (รวมการเทียบ HARUKA กับ Nankai Rapi:t) และ{" "}
             <Link href="/guides/transport/osaka-transportation" style={linkStyle}>
@@ -1334,7 +1334,7 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             { href: "/guides/attractions/things-to-do-osaka", title: "เที่ยวโอซาก้าทำอะไรดี (2026): ที่ไหนพาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass (2026): วันละ ¥3,500 คุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "ทัวร์วันเดียวเกียวโตและนาราจากโอซาก้า (2026): ควรจองแผนไหน (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/osaka-airport-transfer", title: "ไกด์เดินทางจากสนามบินโอซาก้า (2026): KIX และ ITM เข้าเมือง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/osaka-airport-transfer", title: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (2026): แผนเที่ยวรายวันและสิ่งที่ควรจอง (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "เดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ)" },

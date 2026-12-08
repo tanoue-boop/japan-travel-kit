@@ -495,7 +495,7 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={noteStyle}>
             路線、所需時間與適合您飯店的列車，請見{" "}
             <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={linkStyle}>成田機場到東京市區交通</Link>與{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>大阪機場交通（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/osaka-airport-transfer" style={linkStyle}>大阪機場交通</Link>。
           </p>
         </section>
 
