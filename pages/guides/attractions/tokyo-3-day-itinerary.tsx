@@ -608,7 +608,10 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             worth booking for a different reason: the same-day counter adds a service fee per ticket, so
             buying ahead is cheaper rather than safer: ¥2,200 online on a weekday for the 350 m deck, ¥2,700
             at the counter. Weekend and New Year dates are on the{" "}
-            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> page.
+            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> page,
+            and its{" "}
+            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree 350 vs 450 price</Link> table
+            shows the 450 m skywalk adds ¥1,200 in the online combo against ¥1,400 added on the day.
             Day 2 is also the day for a{" "}
             <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link>: the kimono
             sessions are in Asakusa, and one private-room session is in Toyosu near teamLab Planets.
@@ -1175,7 +1178,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Skytree Tickets 2026: Prices, 350 vs 450 Deck &amp; Booking</p>
+                <p className={styles.relatedTitle}>Tokyo Skytree Tickets 2026: 350 vs 450 Price &amp; Where to Buy</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

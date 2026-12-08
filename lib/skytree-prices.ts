@@ -14,7 +14,10 @@
  * to 7 (congested): 1, 2, 3, 5, 7.
  */
 
-export const SKYTREE_PRICES_CHECKED = "2026-11-29";
+// R01 (8 Dec 2026): calendar re-read 8 Dec 2026 – 28 Feb 2027. December and January unchanged;
+// February 2027 is now on sale, ¥1,800 (3 Feb only) to ¥2,800 for the Tembo Deck and ¥3,000 to
+// ¥4,000 for the combo. FAQ, timeline and crowd forecast re-read the same day (unchanged).
+export const SKYTREE_PRICES_CHECKED = "2026-12-08";
 export const SKYTREE_WEB_TICKET_URL =
   "https://official-ticket.tokyo-skytree.jp/ja/skytree/product/prod_agohj36oxb2vvei5jvjfwaowhu";
 export const SKYTREE_CONGESTION_URL = "https://en.tokyo-skytree.jp/ticket/congestion/";
@@ -29,6 +32,15 @@ export const WEEKDAY_LOW: SkytreeBand = { deck: 2000, deckChild: 1000, combo: 32
 export const WEEKEND: SkytreeBand = { deck: 2800, deckChild: 1400, combo: 4000, comboChild: 2000 };
 export const SHOULDER: SkytreeBand = { deck: 2600, deckChild: 1300, combo: 3800, comboChild: 1900 };
 export const PEAK: SkytreeBand = { deck: 3200, deckChild: 1600, combo: 4400, comboChild: 2200 };
+/** The lowest band on the calendar: 3 Feb 2027 only (the ticket page's "from ¥1,800 / ¥3,000"). */
+export const LOWEST: SkytreeBand = { deck: 1800, deckChild: 900, combo: 3000, comboChild: 1500 };
+
+/**
+ * Sunset in Tokyo, December 2026, from the National Astronomical Observatory of Japan
+ * (eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html), read 8 Dec 2026.
+ */
+export const NAOJ_DEC_SUNSET_URL = "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html";
+export const DEC_SUNSET = { early: "16:28", earlyDates: "1–13", mid: "16:31", midDate: "20", late: "16:37", lateDate: "31" };
 
 /** Per-ticket fee at the 4F counter and the ticket machines (not on the Tembo Galleria add-on). */
 export const ON_SITE_FEE = 500;

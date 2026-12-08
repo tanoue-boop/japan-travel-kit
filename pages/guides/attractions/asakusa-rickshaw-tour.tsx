@@ -155,7 +155,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/attractions/asakusa-kimono-rental", title: "Asakusa Kimono Rental (2026): Return Times, Hair Sets and Where to Photograph" },
-  { href: "/guides/attractions/tokyo-skytree-tickets", title: "Tokyo Skytree Tickets 2026: Prices, 350 vs 450 Deck & Booking" },
+  { href: "/guides/attractions/tokyo-skytree-tickets", title: "Tokyo Skytree Tickets 2026: 350 vs 450 Price & Where to Buy" },
   { href: "/guides/attractions/tokyo-photoshoot", title: "Tokyo Photoshoot (2026): Spots, Kimono Shoots & How to Book" },
   { href: "/guides/attractions/tea-ceremony-japan", title: "Tea Ceremony in Tokyo: Best Experiences, Prices & Kyoto Options" },
   { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },

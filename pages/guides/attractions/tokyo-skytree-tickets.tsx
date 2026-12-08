@@ -21,7 +21,10 @@ import {
 import {
   CROWD_HOURS,
   GALLERIA_ADD_ON,
+  DEC_SUNSET,
   HOURS_ON_CHECK,
+  LOWEST,
+  NAOJ_DEC_SUNSET_URL,
   ON_SITE_FEE,
   PEAK,
   SHOULDER,
@@ -39,7 +42,8 @@ import {
 // R05 (29 Nov 2026): same-day cards in the order kimono, rickshaw (6.5%), subway pass (5%),
 // walking tour, cruise; the eSIM card (20%) follows directly. The array itself keeps its
 // order because the translated pages read it by index.
-const sameDayCards = [1, 4, 2, 0, 3].map((i) => skytreeSameDayCards[i]);
+// R01 (8 Dec 2026): the eSIM card (index 5, 20%) closes the block.
+const sameDayCards = [1, 4, 2, 0, 3, 5].map((i) => skytreeSameDayCards[i]);
 
 // P01 (14 Nov 2026): the subway ticket moved up into the same-day cards under the main CTA,
 // so the Around-the-tower block drops it rather than list it twice.
@@ -68,9 +72,52 @@ const SKYTREE_HOURS_URL = "https://en.tokyo-skytree.jp/open-hours/day_hours/";
 const TOKYO_TOWER_FEE_URL = "https://www.tokyotower.co.jp/fee/";
 const SHIBUYA_SKY_CHECKED = checkedLabel(PRICES.shibuyaSky.checked);
 
+const SKYTREE_CANCEL_URL = "https://en.tokyo-skytree.jp/ticket/cancel/";
+const plusFee = (n: number) => yen(n + ON_SITE_FEE);
+
+// R01 (8 Dec 2026): ticket types side by side. Official prices from the web-ticket calendar,
+// cancellation from /ticket/cancel/, Fast Skytree Ticket from /about/timeline/ and /inquiry/faq/,
+// all read 8 Dec 2026. Reseller rows carry no price (house rule: no Klook prices in the copy).
+const ticketTypeRows = [
+  {
+    ticket: "Bottom line: Tembo Deck (350 m), online, weekday",
+    price: `${yen(WEEKDAY.deck)} (${yen(WEEKDAY_LOW.deck)} on a few dates)`,
+    slot: "Date and entry time fixed when you book",
+    cancel: "No changes; cancel free to 31 days out, 20% from 30 days",
+    bestFor: "Most first visits: the full 360° view for the least money",
+  },
+  {
+    ticket: "Combo: Tembo Deck + Tembo Galleria (350 m + 450 m), online",
+    price: `${yen(WEEKDAY.combo)} weekday / ${yen(WEEKEND.combo)} weekend`,
+    slot: "Date and entry time fixed",
+    cancel: "Same official rules",
+    bestFor: "Height as the point; 450 m costs +¥1,200 here against +¥1,400 added on the day",
+  },
+  {
+    ticket: "Same-day ticket at the tower (4F counter, machines)",
+    price: `Online price + ¥500 (${plusFee(WEEKDAY.deck)} / ${plusFee(WEEKEND.deck)} for 350 m)`,
+    slot: "Whatever times are left that day; possible queue",
+    cancel: "Bought for immediate entry",
+    bestFor: "Deciding on the spot in clear weather",
+  },
+  {
+    ticket: "Fast Skytree Ticket (priority entry)",
+    price: "Not sold",
+    slot: "—",
+    cancel: "—",
+    bestFor: "Discontinued; the official FAQ says there is no priority admission",
+  },
+  {
+    ticket: "Reseller e-ticket (Klook and similar)",
+    price: "Check the listing",
+    slot: "Date and time chosen at checkout, as on the official site",
+    cancel: "The seller's own terms, not the official 31-day rule",
+    bestFor: "An English checkout on a foreign card",
+  },
+];
+
 // R05 (29 Nov 2026): the official web-ticket calendar (lib/skytree-prices.ts) gives the price
 // per date, so the weekday and weekend columns now carry real figures instead of "from".
-const plusFee = (n: number) => yen(n + ON_SITE_FEE);
 const priceRows = [
   {
     ticket: "Bottom line: combo (350 m + 450 m) online, adult",
@@ -115,7 +162,8 @@ const dateRows = [
   { dates: "Saturdays, Sundays, 25 Dec, 11 Jan", deck: yen(WEEKEND.deck), combo: yen(WEEKEND.combo) },
   { dates: "23–24 Dec, 4–6 Jan", deck: yen(SHOULDER.deck), combo: yen(SHOULDER.combo) },
   { dates: "26 Dec – 3 Jan, 9–10 Jan", deck: yen(PEAK.deck), combo: yen(PEAK.combo) },
-  { dates: "February 2027", deck: "Not on sale yet (29 Nov)", combo: "Not on sale yet (29 Nov)" },
+  // R01: February went on sale between 29 Nov and 8 Dec.
+  { dates: "February 2027 (3 Feb cheapest; Fridays and holidays higher)", deck: `${yen(LOWEST.deck)}–${yen(WEEKEND.deck)}`, combo: `${yen(LOWEST.combo)}–${yen(WEEKEND.combo)}` },
 ];
 
 const floorRows = [
@@ -140,7 +188,7 @@ const vsTowerRows = [
   { item: "Lower deck, adult", skytree: `${yen(WEEKDAY.deck)} weekday / ${yen(WEEKEND.deck)} weekend (350 m)`, tower: "¥1,500 Main Deck (150 m), any day" },
   { item: "Both decks, adult", skytree: `${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)} (350 m + 450 m)`, tower: "¥3,300 web / ¥3,500 counter Top Deck Tour (150 m + 250 m)" },
   { item: "Buying on the day", skytree: `+${yen(ON_SITE_FEE)} per ticket`, tower: "Main Deck the same price; Top Deck +¥200 at the counter" },
-  { item: "Child", skytree: `${yen(WEEKDAY.deckChild)} / ${yen(WEEKEND.deckChild)} (6–14); 5 and under free`, tower: "¥900 (elementary and junior high), ¥600 from age 4" },
+  { item: "Child", skytree: `${yen(WEEKDAY.deckChild)} / ${yen(WEEKEND.deckChild)} (6–14); 5 and under free`, tower: "¥1,200 high school; ¥900 elementary and junior high; ¥600 from age 4" },
   { item: "Last entry", skytree: `${HOURS_ON_CHECK.last} (29 Nov 2026; set per date)`, tower: "22:30 Main Deck, 22:15 Top Deck Tour" },
 ];
 
@@ -224,7 +272,7 @@ const steps = [
   },
   {
     title: "Book a date-specified ticket online",
-    desc: `The official web-ticket site prices each date: ${yen(WEEKDAY.deck)} / ${yen(WEEKDAY.combo)} on most weekdays, ${yen(WEEKEND.deck)} / ${yen(WEEKEND.combo)} at weekends, ${yen(PEAK.deck)} / ${yen(PEAK.combo)} over New Year. Buying on the day at the 4th-floor counter or the ticket machines adds a ¥500 service fee per ticket — the single clearest reason to book ahead. Checked 29 Nov 2026.`,
+    desc: `The official web-ticket site prices each date: ${yen(WEEKDAY.deck)} / ${yen(WEEKDAY.combo)} on most weekdays, ${yen(WEEKEND.deck)} / ${yen(WEEKEND.combo)} at weekends, ${yen(PEAK.deck)} / ${yen(PEAK.combo)} over New Year. Buying on the day at the 4th-floor counter or the ticket machines adds a ¥500 service fee per ticket — the single clearest reason to book ahead. Checked 8 Dec 2026.`,
   },
   {
     title: "Use a reseller if your card is issued abroad",
@@ -241,34 +289,34 @@ const steps = [
 const faqItems = [
   {
     q: "How much are Tokyo Skytree tickets in 2026?",
-    a: `An adult Tokyo Skytree ticket booked online costs ${yen(WEEKDAY.deck)} for the Tembo Deck (350 m) and ${yen(WEEKDAY.combo)} for the Tembo Deck + Tembo Galleria (450 m) combo on most weekdays, and ${yen(WEEKEND.deck)} / ${yen(WEEKEND.combo)} at weekends, per the official web-ticket calendar for December 2026 and January 2027. A few weekdays are ${yen(WEEKDAY_LOW.deck)} / ${yen(WEEKDAY_LOW.combo)}, and 26 Dec – 3 Jan is ${yen(PEAK.deck)} / ${yen(PEAK.combo)}. Children aged 6–14 pay half; 5 and under are free. Buying on the day at the tower adds ¥500 per ticket. Checked 29 Nov 2026.`,
+    a: `An adult Tokyo Skytree ticket booked online costs ${yen(WEEKDAY.deck)} for the Tembo Deck (350 m) and ${yen(WEEKDAY.combo)} for the Tembo Deck + Tembo Galleria (450 m) combo on most weekdays, and ${yen(WEEKEND.deck)} / ${yen(WEEKEND.combo)} at weekends, per the official web-ticket calendar for December 2026 and January 2027. A few weekdays are ${yen(WEEKDAY_LOW.deck)} / ${yen(WEEKDAY_LOW.combo)}, and 26 Dec – 3 Jan is ${yen(PEAK.deck)} / ${yen(PEAK.combo)}. Children aged 6–14 pay half; 5 and under are free. Buying on the day at the tower adds ¥500 per ticket. Checked 8 Dec 2026.`,
   },
   {
     q: "Is the 450m Tembo Galleria worth it?",
-    a: `Worth it if height itself is why you are going up: it adds a sloping glass skywalk at 445–450 m, with the highest point at 451.2 m, for ¥1,200 more than the Tembo Deck alone in the online combo (${yen(WEEKDAY.combo)} against ${yen(WEEKDAY.deck)} for an adult on a weekday). If the view is the point, the 350 m deck already covers it. If you are unsure, buy the combo: adding the 450 m on the day costs ¥1,400 and the official site says that sale can be paused for capacity. Checked 29 Nov 2026.`,
+    a: `Worth it if height itself is why you are going up: it adds a sloping glass skywalk at 445–450 m, with the highest point at 451.2 m, for ¥1,200 more than the Tembo Deck alone in the online combo (${yen(WEEKDAY.combo)} against ${yen(WEEKDAY.deck)} for an adult on a weekday). If the view is the point, the 350 m deck already covers it. If you are unsure, buy the combo: adding the 450 m on the day costs ¥1,400 and the official site says that sale can be paused for capacity. Checked 8 Dec 2026.`,
   },
   {
-    q: "Should you book Tokyo Skytree tickets in advance?",
-    a: `Yes. Buying on the day at the 4th-floor counter or the ticket machines adds a ¥500 service fee per ticket — ¥2,000 for a family of four — and the official site says the times available on the day depend on the day. A date- and time-specified ticket booked online skips both the fee and the counter queue. Note the change rule: official tickets cannot be changed, only cancelled, free up to 31 days before the visit and at 20% from 30 days before. Checked 29 Nov 2026.`,
+    q: "Should you buy Tokyo Skytree tickets online or at the door?",
+    a: `Online. Buying on the day at the 4th-floor counter or the ticket machines adds a ¥500 service fee per ticket — ¥2,000 for a family of four — and the official site says the times available on the day depend on the day. A date- and time-specified ticket booked online skips both the fee and the counter queue. Note the change rule: official tickets cannot be changed, only cancelled, free up to 31 days before the visit and at 20% from 30 days before. Checked 8 Dec 2026.`,
   },
   {
-    q: "What time is best to visit Tokyo Skytree?",
-    a: `The official crowd forecast rates 17:00–19:00 the busiest hours every day, and weekends busy from 11:00; the quietest are 21:00 and, Tuesday to Thursday, 10:00. For the light change without the peak, take a 16:00 slot on a weekday — sunset was ${HOURS_ON_CHECK.sunset} on 29 Nov 2026 — or go after 20:00 for the night view. Hours are set per date (${HOURS_ON_CHECK.open}–${HOURS_ON_CHECK.close}, last admission ${HOURS_ON_CHECK.last} on 29 Nov), so check yours.`,
+    q: "What time is best for sunset at Tokyo Skytree in December?",
+    a: `A weekday entry around 15:30–16:00. Sunset in Tokyo is ${DEC_SUNSET.early} from 1 to 13 December, ${DEC_SUNSET.mid} on the 20th and ${DEC_SUNSET.late} on the 31st (National Astronomical Observatory of Japan), and the official crowd forecast puts the daily peak at 17:00–19:00; on Fridays and weekends the 16:00 hour is already busy. The quietest hours are 21:00 and, Tuesday to Thursday, 10:00. On 8 Dec 2026 the decks were open 10:00–22:00 with last admission at 21:00; hours are set per date, so check yours.`,
   },
   {
     q: "Is there a Fast Skytree Ticket or priority entry?",
-    a: `No. The official FAQ says "We do not offer priority admission", and the official timeline says the Fast Skytree Ticket — launched for foreign visitors on 19 February 2015 — is currently not available for purchase. Klook still lists a 350 m + 450 m ticket under the "Fast Ticket" name; treat it as a regular combo ticket. The way to skip the line is a timed ticket booked online, which avoids the 4th-floor ticket queue and the ¥500 fee. Checked 29 Nov 2026.`,
+    a: `No. The official FAQ says "We do not offer priority admission", and the official timeline says the Fast Skytree Ticket — launched for foreign visitors on 19 February 2015 — is currently not available for purchase. Klook still lists a 350 m + 450 m ticket under the "Fast Ticket" name; treat it as a regular combo ticket. The way to skip the line is a timed ticket booked online, which avoids the 4th-floor ticket queue and the ¥500 fee. Checked 8 Dec 2026.`,
   },
 ];
 
 const moreQuestions = [
   {
     q: "Tokyo Skytree or Shibuya Sky?",
-    a: `Skytree for height and reach — 350 m and 450 m decks indoors behind glass, ${yen(WEEKDAY.deck)} for an adult on a weekday. SHIBUYA SKY for the open-air rooftop 229 m above the Scramble Crossing at sunset, at ${PRICES.shibuyaSky.adult} online depending on entry time. If you are picking one for a first visit with clear weather, Skytree gives the wider panorama; for the photo everyone recognises, Shibuya Sky. Skytree prices checked 29 Nov 2026; Shibuya Sky ${SHIBUYA_SKY_CHECKED}.`,
+    a: `Skytree for height and reach — 350 m and 450 m decks indoors behind glass, ${yen(WEEKDAY.deck)} for an adult on a weekday. SHIBUYA SKY for the open-air rooftop 229 m above the Scramble Crossing at sunset, at ${PRICES.shibuyaSky.adult} online depending on entry time. If you are picking one for a first visit with clear weather, Skytree gives the wider panorama; for the photo everyone recognises, Shibuya Sky. Skytree prices checked 8 Dec 2026; Shibuya Sky ${SHIBUYA_SKY_CHECKED}.`,
   },
   {
     q: "Is Tokyo Skytree more expensive than Tokyo Tower?",
-    a: `Yes. Tokyo Tower's Main Deck (150 m) is ¥1,500 for an adult on any day; Skytree's Tembo Deck (350 m) is ${yen(WEEKDAY.deck)} on most weekdays and ${yen(WEEKEND.deck)} at weekends online. For both upper decks, Tokyo Tower's Top Deck Tour is ¥3,300 on the web and Skytree's combo is ${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)}. Checked 29 Nov 2026.`,
+    a: `Yes. Tokyo Tower's Main Deck (150 m) is ¥1,500 for an adult on any day; Skytree's Tembo Deck (350 m) is ${yen(WEEKDAY.deck)} on most weekdays and ${yen(WEEKEND.deck)} at weekends online. For both upper decks, Tokyo Tower's Top Deck Tour is ¥3,300 on the web and Skytree's combo is ${yen(WEEKDAY.combo)} / ${yen(WEEKEND.combo)}. Checked 8 Dec 2026.`,
   },
   {
     q: "What is the difference between Floor 350 and Floor 450?",
@@ -306,10 +354,12 @@ const moreQuestions = [
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/tokyo-skytree-tickets") } });
 
-// R05 (29 Nov 2026): 59 characters, so the brand name is left off.
-const TITLE = "Tokyo Skytree Tickets 2026: Price, 350 vs 450 & Fast Ticket";
+// R01 (8 Dec 2026): the page stops competing with the sales listings and becomes "which ticket to
+// buy". 59 characters, so the brand name is left off (as since R05); H1, og:title and the
+// Article headline use the same string.
+const TITLE = "Tokyo Skytree Tickets 2026: 350 vs 450 Price & Where to Buy";
 const DESC =
-  "Tokyo Skytree ticket price for 2026: 350 m ¥2,200 weekday / ¥2,800 weekend, 350 + 450 m ¥3,400 / ¥4,000 online, +¥500 on the day. No Fast Ticket now.";
+  "Tokyo Skytree ticket price 2026: 350 m ¥2,200 weekday / ¥2,800 weekend, 350+450 m ¥3,400 / ¥4,000 online, +¥500 at the door. Which ticket to buy.";
 
 export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -394,16 +444,14 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
           <p className={styles.eyebrow}>
             Updated {updated.label}
           </p>
-          <h1 className={styles.heroTitle}>
-            Tokyo Skytree Tickets 2026: <br />Price, 350 vs 450 Floor &amp; Fast Ticket
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            Weekday and weekend prices from the official date calendar, the 350 m deck against the 450 m
-            Tembo Galleria, what happened to the Fast Skytree Ticket, and the hours the official crowd
-            forecast marks as busiest.
+            Which ticket to buy, not where to click: the 350 m deck against the 350 m + 450 m combo, online
+            against the door, the official site against a reseller e-ticket, and Skytree against Tokyo Tower
+            and Shibuya Sky on price.
           </p>
           <div className={styles.heroBadges}>
-            {["Official date prices", "350 m vs 450 m", "Crowd forecast"].map((t) => (
+            {["Official date prices", "Ticket-type comparison", "December sunset"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -422,16 +470,59 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
           </p>
         </div>
 
-        {/* R05: the answer in the first body paragraph, ahead of the boxes */}
+        {/* R01 (8 Dec 2026): the answer in the first body paragraph, ahead of the boxes */}
         <p className={styles.bodyText}>
-          An adult Tokyo Skytree ticket booked online with a date and time costs {yen(WEEKDAY.deck)} on a weekday
-          and {yen(WEEKEND.deck)} at weekends for the Tembo Deck (350 m), and {yen(WEEKDAY.combo)} /{" "}
-          {yen(WEEKEND.combo)} for the Tembo Deck + Tembo Galleria (450 m) combo, per the official web-ticket
-          calendar for December 2026 and January 2027 (read 29 Nov 2026). The same ticket bought on the day at the
-          tower costs ¥500 more — {plusFee(WEEKDAY.deck)} / {plusFee(WEEKEND.deck)} for the 350 m deck and{" "}
-          {plusFee(WEEKDAY.combo)} / {plusFee(WEEKEND.combo)} for the combo. There is no Fast Skytree Ticket or
-          priority entry any more, so the timed online ticket is the fastest way in.
+          A Tokyo Skytree ticket booked online with a date and time costs an adult (15 and over, high-school
+          students included) {yen(WEEKDAY.deck)} on a weekday and {yen(WEEKEND.deck)} at weekends for the Tembo
+          Deck (350 m), and {yen(WEEKDAY.combo)} / {yen(WEEKEND.combo)} for the Tembo Deck + Tembo Galleria (450 m)
+          combo; a child aged 6–14 (elementary and junior-high) pays half — {yen(WEEKDAY.deckChild)} /{" "}
+          {yen(WEEKEND.deckChild)} and {yen(WEEKDAY.comboChild)} / {yen(WEEKEND.comboChild)} — per the official
+          web-ticket calendar read 8 Dec 2026. Bought on the day at the tower every ticket costs ¥500 more, and
+          the Fast Skytree Ticket is no longer sold. For most visitors the right buy is the 350 m Tembo Deck,
+          booked online for a weekday; take the combo only if standing at 450 m is the point.
         </p>
+
+        {/* R01: the ticket-type comparison, bottom line first */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Which ticket</span>
+          <h2 className={styles.sectionTitle}>Which Tokyo Skytree Ticket Should You Buy?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            The Tembo Deck (350 m) booked online for a weekday — {yen(WEEKDAY.deck)} for an adult — suits most
+            people; every other option costs more or adds nothing the official online ticket lacks.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Ticket", "Adult price (official)", "Date and time", "Change / cancel", "Best for"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ticketTypeRows.map((row, i) => (
+                    <tr key={row.ticket} style={i === 0 ? { fontWeight: 700 } : undefined}>
+                      <td className={styles.tdProvider}>{row.ticket}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.slot}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cancel}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.bestFor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">official web-ticket calendar</a>,{" "}
+            <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>,{" "}
+            <a href={SKYTREE_CANCEL_URL} target="_blank" rel="noopener">{SKYTREE_CANCEL_URL}</a> and{" "}
+            <a href={SKYTREE_TIMELINE_URL} target="_blank" rel="noopener">{SKYTREE_TIMELINE_URL}</a>. The ticket
+            page&apos;s &ldquo;from ¥1,800 / from ¥3,000&rdquo; is the cheapest date on the calendar (3 Feb 2027
+            only); December weekdays are {yen(WEEKDAY_LOW.deck)}–{yen(WEEKDAY.deck)}.
+          </p>
+        </section>
         <p className={styles.bodyText}>
           Not sure Skytree is the right deck? The{" "}
           <Link href="/guides/attractions/tokyo-observation-decks">Shibuya Sky vs Skytree</Link> comparison sets
@@ -466,7 +557,7 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
               <strong>In short:</strong> book a date-specified ticket online. Skytree charges a ¥500 service fee
               per ticket at the same-day counter, so advance booking is cheaper by a published amount rather
               than by luck. If you might want the Floor 450 skywalk, buy the combo up front — adding it on site
-              afterwards costs ¥1,400 instead of ¥1,200. Prices from the official date calendar, read 29 Nov 2026.
+              afterwards costs ¥1,400 instead of ¥1,200. Prices from the official date calendar, read 8 Dec 2026.
               Against Shibuya Sky, teamLab and Disney — which of them sell out and which sell at the gate — see our{" "}
               <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
                 Japan attraction ticket prices
@@ -570,13 +661,13 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">official web-ticket site (date calendar)</a>{" "}
             and <a href={SKYTREE_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_TICKET_URL}</a>. Prices are
-            for 29 Nov 2026 – 31 Jan 2027; the ticket page lists &ldquo;from ¥1,800 / from ¥3,000&rdquo;, a figure
-            no date in that window was priced at. The ¥500 on-site service fee applies per ticket at the
+            for December 2026 and January 2027; the ticket page lists &ldquo;from ¥1,800 / from ¥3,000&rdquo;, which
+            on the calendar read 8 Dec applies to 3 Feb 2027 only. The ¥500 on-site service fee applies per ticket at the
             4th-floor counter and the ticket machines; the Tembo Galleria add-on carries no fee.
           </p>
 
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
-            What does a Skytree ticket cost on your date (Dec 2026 – Jan 2027)?
+            What does a Skytree ticket cost on your date (Dec 2026 – Feb 2027)?
           </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             A weekday is the cheapest: {yen(WEEKDAY.deck)} for the 350 m deck on most of them and{" "}
@@ -606,15 +697,15 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {SKYTREE_PRICES_CHECKED} — <a href={SKYTREE_WEB_TICKET_URL} target="_blank" rel="noopener">{SKYTREE_WEB_TICKET_URL}</a>.
-            Online, date- and time-specified; child (6–14) half the adult price. February 2027 dates were not yet
-            on sale on 29 Nov.
+            Online, date- and time-specified; child (6–14) half the adult price. February 2027 went on sale after
+            29 Nov; on 8 Dec it ran from {yen(LOWEST.deck)} on 3 Feb to {yen(WEEKEND.deck)} at weekends and on 11 and 23 Feb.
           </p>
         </section>
 
         {/* Which ticket */}
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>Which ticket</span>
-          <h2 className={styles.sectionTitle}>350 vs 450: Is the Tembo Galleria Worth It?</h2>
+          <h2 className={styles.sectionTitle}>Is the 450m Tembo Galleria Worth It? (350 vs 450)</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Only if height itself is the point: the combo costs ¥1,200 more than the Tembo Deck alone for an adult
             on any date ({yen(WEEKDAY.combo)} against {yen(WEEKDAY.deck)} on a weekday) and lifts you from 350 m to a glass ramp running 445–450 m, with the
@@ -690,9 +781,9 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
         {/* At the door */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>On the day</span>
-          <h2 className={styles.sectionTitle}>Should You Book Tokyo Skytree Tickets in Advance?</h2>
+          <h2 className={styles.sectionTitle}>Should You Buy Skytree Tickets Online or at the Door?</h2>
           <p className={styles.bodyText}>
-            Yes: the same ticket costs ¥500 more at the tower — {plusFee(WEEKDAY.deck)} instead of{" "}
+            Online: the same ticket costs ¥500 more at the tower — {plusFee(WEEKDAY.deck)} instead of{" "}
             {yen(WEEKDAY.deck)} for the 350 m deck on a weekday — and the official site says the times available
             on the day depend on the day, with a possible queue at the 4th-floor counter and the ticket machines.
             The Tembo Galleria add-on is sold at machines inside the Tembo Deck, with no fee, and its sale can be
@@ -726,7 +817,20 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
         {/* Best time */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Timing</span>
-          <h2 className={styles.sectionTitle}>What Time Is Best to Visit Tokyo Skytree?</h2>
+          <h2 className={styles.sectionTitle}>What Time Is Best at Tokyo Skytree (Sunset) in December?</h2>
+          <p className={styles.bodyText}>
+            Book an entry around 15:30–16:00 on a weekday: Tokyo&apos;s sunset is {DEC_SUNSET.early} from 1 to 13
+            December, {DEC_SUNSET.mid} on the 20th and {DEC_SUNSET.late} on the 31st (National Astronomical
+            Observatory of Japan), and the official crowd forecast only reaches its peak from 17:00. On Fridays
+            and weekends the 16:00 hour is already at the second-highest level, so take the earlier slot or go
+            after 20:00 for the night view instead.
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {SKYTREE_PRICES_CHECKED} — <a href={NAOJ_DEC_SUNSET_URL} target="_blank" rel="noopener">{NAOJ_DEC_SUNSET_URL}</a>{" "}
+            (sunset, Tokyo) and <a href={SKYTREE_CONGESTION_URL} target="_blank" rel="noopener">{SKYTREE_CONGESTION_URL}</a>.
+            On 8 Dec 2026 the decks opened 10:00–22:00, last admission 21:00, per the{" "}
+            <a href={SKYTREE_HOURS_URL} target="_blank" rel="noopener">official day-hours page</a>.
+          </p>
           <p className={styles.bodyText}>
             The quietest hours in the official crowd forecast are 21:00 and, Tuesday to Thursday, 10:00; the
             busiest are 17:00–19:00 every day, when the sunset and early-evening slots fill. A weekday 16:00
@@ -811,7 +915,7 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
         {/* R05: Skytree vs Tokyo Tower, price only */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price check</span>
-          <h2 className={styles.sectionTitle}>Tokyo Skytree vs Tokyo Tower: Which Is Cheaper?</h2>
+          <h2 className={styles.sectionTitle}>Tokyo Tower vs Skytree Price: Which Is Cheaper?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Tokyo Tower: its ¥1,500 Main Deck is {yen(WEEKDAY.deck - 1500)} cheaper than Skytree&apos;s 350 m deck on a weekday
             ({yen(WEEKDAY.deck)}) and {yen(WEEKEND.deck - 1500)} cheaper at weekends ({yen(WEEKEND.deck)}). Skytree is more than
@@ -851,7 +955,7 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
         {/* vs other decks */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Tokyo Skytree vs Shibuya Sky vs Tokyo Tower: Which Ticket?</h2>
+          <h2 className={styles.sectionTitle}>Shibuya Sky vs Skytree: Which Deck Should You Buy?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Skytree is the altitude pick, at {yen(WEEKDAY.deck)} for the 350 m deck on a weekday. If what you actually want is the
             open-air Scramble Crossing sunset,{" "}

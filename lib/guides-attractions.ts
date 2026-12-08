@@ -193,8 +193,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-skytree-tickets",
     badge: "Tickets",
-    title: "Tokyo Skytree Tickets 2026: Prices, 350 vs 450 Deck & Booking",
-    desc: "Tokyo Skytree tickets price: Tembo Deck (350 m) from ¥1,800, 350 + 450 m combo from ¥3,000 online, +¥500 on the day — and whether the 450 m skywalk is worth it.",
+    title: "Tokyo Skytree Tickets 2026: 350 vs 450 Price & Where to Buy",
+    desc: "Tokyo Skytree tickets price: Tembo Deck (350 m) ¥2,200 weekday / ¥2,800 weekend, 350 + 450 m combo ¥3,400 / ¥4,000 online, +¥500 on the day — and which ticket to buy.",
     group: "tickets",
     city: "tokyo",
   },

@@ -671,7 +671,9 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
             river and stays open long after the kimono is back (book{" "}
             <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link> online — ¥2,200
             for the 350 m deck on most weekdays, and the counter adds ¥500 a ticket; a 16:00 weekday slot
-            misses the 17:00–19:00 peak on the official crowd forecast); the Samurai Ninja Museum in
+            misses the 17:00–19:00 peak on the official crowd forecast, and the{" "}
+            <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree price, 350 vs 450</Link>{" "}
+            table says whether the 450 m combo is worth it); the Samurai Ninja Museum in
             Nishi-Asakusa is the other indoor hour nearby, and our{" "}
             <Link href="/guides/attractions/samurai-ninja-experience-tokyo">samurai and ninja experience in Tokyo</Link>{" "}
             guide compares its sessions by length and minimum age; once the kimono is back, an Asakusa
@@ -813,7 +815,7 @@ export default function AsakusaKimonoRentalPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Skytree Tickets 2026: Prices, 350 vs 450 Deck &amp; Booking</p>
+                <p className={styles.relatedTitle}>Tokyo Skytree Tickets 2026: 350 vs 450 Price &amp; Where to Buy</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

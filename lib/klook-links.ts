@@ -6176,6 +6176,12 @@ export const skytreeSameDayCards: KlookSameDayCard[] = [
     url: asakusaRickshawTour.url,
     why: "A rickshaw from Kaminarimon past Senso-ji, 30 minutes to 2 hours, two stops from the tower on the Asakusa Line.",
   },
+  // Index 5 (added R01, 8 Dec 2026): the eSIM (20%) inside the same-day block.
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "Skytree tickets are e-tickets with a timed entry — data from the airport onwards keeps the QR code, the map to Oshiage and the weather check on your phone.",
+  },
 ];
 
 /**

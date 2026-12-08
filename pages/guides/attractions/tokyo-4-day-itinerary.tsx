@@ -491,7 +491,10 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             <strong>Day 1</strong> is old Tokyo: Senso-ji before the crowds, Nakamise-dori, Ueno Park and Ameyoko,
             then Tokyo Skytree ({PRICES.tokyoSkytree.adult}, cheaper booked ahead than at the same-day counter — see{" "}
             <Link href="/guides/attractions/tokyo-skytree-tickets">Tokyo Skytree tickets</Link>) for
-            the evening view. With an hour to spare in Asakusa, a{" "}
+            the evening view; in December sunset is about 16:28–16:37, so a weekday 15:30–16:00 entry catches
+            it before the 17:00 peak — the{" "}
+            <Link href="/guides/attractions/tokyo-skytree-tickets">which Tokyo Skytree ticket to buy</Link>{" "}
+            table compares the 350 m deck, the 450 m combo and the door price. With an hour to spare in Asakusa, a{" "}
             <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link> near Senso-ji
             takes about 90 minutes with a kimono included, and{" "}
             <Link href="/guides/attractions/asakusa-kimono-rental">Asakusa kimono rental</Link> shops near
