@@ -567,6 +567,13 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
           </p>
         </section>
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            Staying for a semester or a language course? The <Link href="/guides/esim/japan-esim-students" style={{ color: "var(--red)", fontWeight: 600 }}>Japan eSIM for students (1–3 months)</Link> guide prices a study month and a 2-month stay.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>

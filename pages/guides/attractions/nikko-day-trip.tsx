@@ -457,6 +457,13 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
         </section>
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            For a shorter ride out, a <Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" style={{ color: "var(--red)", fontWeight: 600 }}>Karuizawa day trip from Tokyo</Link> takes 61–64 minutes on a Hakutaka shinkansen (¥5,930 one way) and has an outlet mall and ski slopes at the station.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -543,7 +550,7 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Karuizawa Day Trip From Tokyo (2026): 1 Hour by Shinkansen, ¥5,930 One Way</p>
+                <p className={styles.relatedTitle}>Karuizawa Day Trip from Tokyo: 61 Min, ¥5,930 &amp; Winter Plan</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

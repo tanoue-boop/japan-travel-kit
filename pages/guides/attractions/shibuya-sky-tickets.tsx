@@ -1351,6 +1351,13 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
 
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            For an indoor booking on the same trip, <Link href="/guides/attractions/teamlab-planets-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>teamLab Planets tickets</Link> run ¥3,600–¥5,800 for an adult by date and admission time on the official store (December 2026 to January 2027), sold online only.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -1476,7 +1483,7 @@ export default function ShibuyaSkyTicketsPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Planets Tickets (2026): Price, Hours and How to Book</p>
+                <p className={styles.relatedTitle}>teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

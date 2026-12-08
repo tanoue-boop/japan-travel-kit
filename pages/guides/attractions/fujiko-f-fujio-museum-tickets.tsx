@@ -12,10 +12,18 @@ import { fujikoMuseumTicket, yomiurilandTicket, ghibliMuseumTicket } from "../..
 // with a one-hour entry window, not a time-limited session; official tickets can be cancelled up to 3 days before;
 // no parking; shuttle bus from Noborito Station every 10-15 minutes, about 9 minutes, 220 yen adult, 110 child).
 // No Klook price is printed (Klook answers 403).
+// C01 (8 Dec 2026): re-read fujiko-museum.com/ticket/, /english.html and the official ticket site
+// www.e-tix.jp/fujiko-museum/ — prices unchanged; tickets are sold only on e-tix ("当サイトからのみ予約可能",
+// in Japanese, English, Chinese and Korean), not Lawson; QR ticket by card or d払い, or pay and print at
+// 7-Eleven; 16th–end of month on sale on the 5th at 10:00, 1st–15th of next month on the 20th at 10:00;
+// closed every Tuesday and over the New Year; up to 6 tickets per purchase. Title leads on "Doraemon
+// Museum" (the GSC queries at 5.5–7.8) with the museum's own name in brackets.
 const ROUTE = "/guides/attractions/fujiko-f-fujio-museum-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-08");
 const OFFICIAL = "https://fujiko-museum.com/ticket/";
 const HOURS = "https://fujiko-museum.com/ticket/";
+const ETIX = "https://www.e-tix.jp/fujiko-museum/";
+const TITLE = "Doraemon Museum (Fujiko F. Fujio Museum) Tickets 2026: Price";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -26,24 +34,27 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Fujiko F Fujio Museum tickets"
-      title="Fujiko F Fujio Museum Tickets 2026: Price & Entry Times"
-      description="Fujiko F Fujio (Doraemon) Museum 2026: ¥1,000 for adults, ¥700 for teens, ¥500 from age 4. Timed entry only, no door sales; shuttle bus from Noborito."
-      h1={<>Fujiko F Fujio Museum Tickets 2026: <br />Price &amp; Entry Times</>}
-      subtitle="What the Doraemon museum in Kawasaki costs, how the timed entry works, and how to get there from Shinjuku."
+      crumb={TITLE}
+      title={TITLE}
+      description="Doraemon Museum (Fujiko F. Fujio Museum) tickets: ¥1,000 adults, ¥700 teens, ¥500 from 4. Timed entry, online only on e-tix (not Lawson); closed Tuesdays."
+      h1={TITLE}
+      subtitle="What the Doraemon museum in Kawasaki costs, where the official tickets are sold, how the timed entry works, and how to get there from Shinjuku."
       badges={[`Checked ${CHECKED}`, "Adults ¥1,000", "Timed entry"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Tickets for the Kawasaki City Fujiko F Fujio Museum are <strong>¥1,000 for adults</strong> and university
-            students, ¥700 for high and junior high school students and ¥500 from age 4; children 3 and under are free.
-            There is <strong>no ticket sale at the museum</strong>: every visitor needs a timed ticket bought in advance.
+            Doraemon Museum (Kawasaki City Fujiko F. Fujio Museum) tickets are <strong>¥1,000 for adults</strong> and
+            university students, ¥700 for high and junior high school students and ¥500 from age 4; children 3 and under
+            are free. Every ticket is for a set date and one-hour entry slot, sold only on the museum&apos;s official
+            online ticket site (e-tix.jp, in English too) — <strong>not at Lawson and not at the museum</strong>; you pay
+            by card or at a 7-Eleven.
           </p>
           <p className={styles.bodyText}>
-            The museum is open 10 a.m. to 6 p.m., with seven entry times from 10 a.m. to 4 p.m.; once inside you can stay
-            until closing. A shuttle bus runs from Noborito Station. Klook sells a timed ticket. Fujiko F Fujio Museum,
-            checked {CHECKED}.
+            Tickets for the 16th to the end of a month go on sale on the 5th at 10:00, and for the 1st to 15th of the next
+            month on the 20th. The museum is open 10 a.m. to 6 p.m. and closed every Tuesday and over the New Year, with
+            seven entry times from 10 a.m. to 4 p.m.; once inside you can stay until closing. Klook also sells a timed
+            ticket. Fujiko F. Fujio Museum and its ticket site, checked {CHECKED}.
           </p>
         </>
       }
@@ -87,6 +98,37 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
           },
         },
         {
+          label: "Booking",
+          title: "Where do you buy Doraemon Museum tickets — Lawson or online?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Online only, on the museum&apos;s official ticket site at e-tix.jp, which the museum says is the only place it
+              takes reservations; Lawson no longer appears anywhere on the official pages. Up to 6 tickets per purchase.
+            </p>
+          ),
+          table: {
+            head: ["Question", "Official answer"],
+            rows: [
+              ["Where to buy (answer)", "e-tix.jp/fujiko-museum only — Japanese, English, Chinese, Korean"],
+              ["Lawson / Loppi", "Not a sales channel on the official pages"],
+              ["Pay and receive", "QR ticket by credit card or d払い (no fee), or pay and print at 7-Eleven"],
+              ["Sale dates", "16th–end of month: on sale the 5th, 10:00 · 1st–15th of next month: on sale the 20th, 10:00"],
+              ["Door sales", "None"],
+              ["Closed", "Every Tuesday, and the New Year holidays (some special openings)"],
+              ["Cancel or change", "Cancel up to 3 days before; or move to the same weekday and time within a month"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-08.{" "}
+                <a href={ETIX} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official ticket site (e-tix.jp)</a>{" "}
+                ·{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>fujiko-museum.com/ticket</a>.
+              </>
+            ),
+          },
+          ctas: [{ href: fujikoMuseumTicket.url, label: "Or book the Doraemon Museum ticket on Klook →" }],
+        },
+        {
           label: "Hours and access",
           title: "Entry times and getting there",
           body: (
@@ -114,16 +156,16 @@ export default function FujikoFFujioMuseumTicketsPage({ updated }: { updated: Pa
       }
       faq={[
         {
-          q: "How much is the Fujiko F Fujio Museum?",
+          q: "How much are Doraemon Museum (Fujiko F. Fujio Museum) tickets?",
           a: `Adults and university students pay ¥1,000, high and junior high school students ¥700, and children from 4 ¥500. Children 3 and under are free. Checked ${CHECKED}.`,
         },
         {
-          q: "Can I buy tickets at the museum?",
-          a: "No. The museum sells no tickets on site; every visit needs a timed ticket bought in advance.",
+          q: "Are Doraemon Museum tickets sold only at Lawson?",
+          a: `No. The official tickets are sold only online on the museum's ticket site, e-tix.jp, in English as well as Japanese; you pay by card or d払い for a QR ticket, or pay and print at a 7-Eleven. Lawson is not a sales channel on the official pages, and nothing is sold at the museum. Checked ${CHECKED}.`,
         },
         {
-          q: "How long can I stay?",
-          a: "As long as you like until closing at 18:00. The time on the ticket is only your entry window.",
+          q: "When do Doraemon Museum tickets go on sale?",
+          a: "Tickets for the 16th to the end of a month go on sale on the 5th of that month at 10:00, and tickets for the 1st to 15th of the next month on the 20th at 10:00. The museum is closed every Tuesday and over the New Year.",
         },
         {
           q: "How do I get there?",

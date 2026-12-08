@@ -863,7 +863,7 @@ export default function TeamlabKyotoTicketsPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Planets Tickets (2026): Price, Hours and How to Book</p>
+                <p className={styles.relatedTitle}>teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -1103,6 +1103,13 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
           </p>
         </section>
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            On a study stay rather than a trip, the <Link href="/guides/esim/japan-esim-students" style={{ color: "var(--red)", fontWeight: 600 }}>Japan eSIM for students (1–3 months)</Link> guide compares monthly plans with unlimited ones.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>

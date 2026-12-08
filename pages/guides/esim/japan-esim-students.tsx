@@ -78,11 +78,16 @@ const withCode = (p: EsimPlan | null) => (p?.discountedUsd ? formatUsd(p.discoun
  */
 const RESIDENT_CHECKED = "2026-11-17";
 
-const TITLE = `Japan eSIM for Students (2026): Study Abroad, from ${priceLabel(SIMBYE_MONTH)}/mo`;
-const H1 = `Japan eSIM for Students (2026): Study Abroad Plans from ${priceLabel(SIMBYE_MONTH)} a Month`;
+// C01 (8 Dec 2026): "(1–3 Months)" and the monthly price in the title, title = H1 — the landing
+// queries were "student" and "how about 2months", and the top results (Sakura Mobile, Airalo,
+// CDJapan) answer by stay length. The 2-month question gets its own H2 below.
+const TITLE = `Japan eSIM for Students (1–3 Months) 2026: ${priceLabel(SIMBYE_MONTH)}/Month`;
+const H1 = TITLE;
+/** Two 30-day months bought separately, against the one 180-day plan. */
+const TWO_MONTHS_USD = SIMBYE_MONTH ? formatUsd(SIMBYE_MONTH.priceUsd * 2) : "—";
 const DESCRIPTION =
-  `Japan eSIM for students and study abroad: ${dataLabel(SIMBYE_MONTH)} for a month is ${priceLabel(SIMBYE_MONTH)} ` +
-  `on Simbye, a 3-month term ${priceLabel(SIMBYE_TERM)}. Staying 3+ months? Get a monthly SIM.`;
+  `Japan eSIM for students, 1–3 months: ${dataLabel(SIMBYE_MONTH)} a month is ${priceLabel(SIMBYE_MONTH)} on Simbye; ` +
+  `2 months or a term ${priceLabel(SIMBYE_TERM)} (${SIMBYE_TERM?.name ?? "50 GB"}). Sakura Mobile adds a number.`;
 
 const linkStyle = { color: "var(--accent)", fontWeight: 600 } as const;
 const lastChecked = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 } as const;
@@ -125,6 +130,11 @@ const faqItems = [
     a: `For a one-term exchange, usually not: university WiFi, a messaging app and a data eSIM cover it. You do need one to open most bank accounts, to sign a phone contract and for many part-time job applications, because those forms want a domestic number. No data eSIM here provides one — eSIM Go's Japan plans state "No SMS or voice calls included. Data only.", and Simbye's, Airalo's and Holafly's are data only too. Sakura Mobile's separate Voice + Data eSIM adds a Japanese number and domestic calls (read off sakuramobile.jp on ${SAKURA_OFFICIAL_CHECKED}); a student staying longer on a residence card gets one on a monthly Voice + Data plan instead.`,
   },
   {
+    // C01 (8 Dec 2026): the 2-month question joins FAQPage; "without a residence card" moved to moreFaq.
+    q: "What is the best eSIM for a 2-month study in Japan?",
+    a: `Simbye's ${SIMBYE_TERM?.name ?? "50 GB / 180 days"} plan at ${priceLabel(SIMBYE_TERM)}: about ${SIMBYE_TERM?.gb ? Math.floor(SIMBYE_TERM.gb / 2) : 25} GB a month over 2 months, installed once. Two ${dataLabel(SIMBYE_MONTH)} / 30-day plans cost ${TWO_MONTHS_USD} but need a second install. Both are data only; Sakura Mobile's Voice + Data eSIM adds a Japanese number (prices checked ${pricesCheckedAt}).`,
+  },
+  {
     q: "Is an eSIM enough for a 3-month study abroad in Japan?",
     a: `Yes, if you need data and not a Japanese number. Simbye's ${SIMBYE_TERM?.name ?? "50 GB"} plan at ${priceLabel(SIMBYE_TERM)} is about ${SIMBYE_TERM?.gb ? Math.floor(SIMBYE_TERM.gb / 3) : 15} GB a month over 3 months, bought once and topped up if you run low; Sakura Mobile sells its travel eSIM for any length from 1 to 90 days (read ${RESIDENT_CHECKED}). It stops being enough when a bank, a landlord or a part-time job asks for a Japanese number, or when the stay runs past 3 months — then a monthly SIM on your residence card is cheaper.`,
   },
@@ -132,13 +142,13 @@ const faqItems = [
     q: "How much data do students need per month?",
     a: `About 10–15 GB a month when lectures, downloads and streaming go over campus or dorm WiFi — a study-and-social day off campus is roughly 1–2 GB. That is why ${dataLabel(SIMBYE_MONTH)} a month (${priceLabel(SIMBYE_MONTH)} on Simbye) is the tier to buy. Attending classes or streaming over mobile data pushes past 30 GB, where an unlimited month (Simbye ${priceLabel(cheapestUnlimited("simbye", 30))}) is the cheaper answer.`,
   },
+];
+
+const moreFaq = [
   {
     q: "Can students get a cheap SIM without a residence card?",
     a: `Not a monthly plan: resident plans such as Sakura Mobile's need a residence card showing a registered address, and the Immigration Services Agency issues residence cards only to mid- to long-term residents — for a student, a stay of more than 3 months. Without one, the cheap option is a prepaid data eSIM — ${dataLabel(SIMBYE_MONTH)} for ${priceLabel(SIMBYE_MONTH)} on Simbye, no contract and nothing to cancel. With a residence card, Sakura Mobile's monthly Data Only plan starts at ¥2,728 and Voice + Data at ¥3,278 a month (tax incl.), plus a ¥5,500 activation fee that the student coupon cuts by ¥1,100 (read ${RESIDENT_CHECKED}).`,
   },
-];
-
-const moreFaq = [
   {
     q: "Is there a student discount on Japan eSIMs?",
     a: `Not on travel eSIMs. None of the five providers publishes a student rate for its data eSIMs, so a student pays what anyone else pays; the saving comes from buying by the month or the term rather than the week. The one student discount in this market is on Sakura Mobile's resident monthly plans: ¥1,100 off the ¥5,500 activation fee with its student coupon (read ${RESIDENT_CHECKED}).`,
@@ -210,7 +220,7 @@ export default function JapanEsimStudentsPage({ updated }: { updated: PageUpdate
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Japan eSIM for Students", item: "https://www.japan-travel-kit.com/guides/esim/japan-esim-students" },
+                { "@type": "ListItem", position: 4, name: TITLE, item: "https://www.japan-travel-kit.com/guides/esim/japan-esim-students" },
               ],
             }),
           }}
@@ -232,7 +242,7 @@ export default function JapanEsimStudentsPage({ updated }: { updated: PageUpdate
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Japan eSIM for Students</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -269,8 +279,14 @@ export default function JapanEsimStudentsPage({ updated }: { updated: PageUpdate
         <EsimPageAnswer route="/guides/esim/japan-esim-students" />
 
         <p className={styles.bodyText}>
-          This page is for a study trip, exchange semester or language course of up to 3 months,
-          where a travel eSIM is usually enough. Staying longer than 3 months on a residence card?
+          <strong>
+            A Japan eSIM for a student staying 1–3 months costs {priceLabel(SIMBYE_MONTH)} a month for{" "}
+            {dataLabel(SIMBYE_MONTH)} on Simbye, or {priceLabel(SIMBYE_TERM)} for its{" "}
+            {SIMBYE_TERM?.name ?? "50 GB / 180 days"} plan, which covers a 2- or 3-month stay with one install
+          </strong>{" "}
+          (prices checked {pricesCheckedAt}). Both are data only; Sakura Mobile&apos;s Voice + Data eSIM is the
+          one that adds a Japanese phone number. This page is for a study trip, exchange semester or language
+          course of up to 3 months, where a travel eSIM is usually enough. Staying longer than 3 months on a residence card?
           Our{" "}
           <Link href="/guides/esim/japan-sim-card-for-students" style={linkStyle}>
             Japan SIM card for students
@@ -279,6 +295,73 @@ export default function JapanEsimStudentsPage({ updated }: { updated: PageUpdate
         </p>
 
         <BookingEsimCard lead="Studying in Japan? Get your student eSIM before you fly" />
+
+        {/* C01 (8 Dec 2026): the "how about 2 months" landing query, answered under its own question. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>2 months</span>
+          <h2 className={styles.sectionTitle}>What is the best eSIM for a 2-month study in Japan?</h2>
+          <p className={styles.bodyText}>
+            Simbye&apos;s {SIMBYE_TERM?.name ?? "50 GB / 180 days"} plan at {priceLabel(SIMBYE_TERM)}: about{" "}
+            {SIMBYE_TERM?.gb ? Math.floor(SIMBYE_TERM.gb / 2) : 25} GB a month over 2 months, installed once and
+            still valid if the course runs long. Two {dataLabel(SIMBYE_MONTH)} / 30-day plans cost {TWO_MONTHS_USD}{" "}
+            for {SIMBYE_MONTH?.gb ? SIMBYE_MONTH.gb * 2 : 40} GB but need a second install on day 31.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["2-month option", "Data", "Price", "Phone number"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Answer: Simbye {SIMBYE_TERM?.name ?? "50 GB / 180 days"}</td>
+                    <td>{SIMBYE_TERM?.gb ?? 50} GB, one install</td>
+                    <td>
+                      {priceLabel(SIMBYE_TERM)}
+                      {withCode(SIMBYE_TERM) && ` (${withCode(SIMBYE_TERM)} with code ${SIMBYE_DISCOUNT_CODE})`}
+                    </td>
+                    <td>No — data only</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>2 × Simbye {SIMBYE_MONTH?.name ?? "20 GB / 30 days"}</td>
+                    <td>{SIMBYE_MONTH?.gb ? SIMBYE_MONTH.gb * 2 : 40} GB, two installs</td>
+                    <td>{TWO_MONTHS_USD}</td>
+                    <td>No — data only</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Sakura Mobile travel eSIM</td>
+                    <td>Sold for any length from 1 to 90 days</td>
+                    <td>On sakuramobile.jp</td>
+                    <td>Only on the separate Voice + Data eSIM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style={lastChecked}>
+            Last checked: 2026-12-08 · Simbye prices from the daily feed of{" "}
+            <a href="https://simbye.com/products/esim-japan" target="_blank" rel="noopener noreferrer nofollow" style={linkStyle}>
+              simbye.com/products/esim-japan
+            </a>{" "}
+            ({pricesCheckedAt}) · Sakura Mobile plan lengths on{" "}
+            <a href="https://www.sakuramobile.jp/travel/esim/" target="_blank" rel="noopener noreferrer nofollow" style={linkStyle}>
+              sakuramobile.jp/travel/esim
+            </a>{" "}
+            ({RESIDENT_CHECKED}).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={esimLink("simbye")} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye {SIMBYE_TERM?.name ?? "50 GB"} for 2 months →
+            </a>
+            <a href={esimLink("sakura")} className={styles.pickCtaInternal} target="_blank" rel="sponsored nofollow noopener">
+              Sakura Mobile (Japanese number) →
+            </a>
+          </div>
+        </section>
 
         {/* Table 1 — study length × pick × price × phone number, conclusion first */}
         <section className={styles.comparisonSection}>

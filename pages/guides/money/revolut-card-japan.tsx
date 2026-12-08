@@ -662,6 +662,13 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
 
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            For the same cash question on the other card, see <Link href="/guides/money/wise-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise at 7-Eleven (Seven Bank) ATMs</Link>: free to 250 GBP, EUR or USD a month, then 2.69%.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -782,7 +789,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Wise Card in Japan (2026): ATM Fees, Free Limits &amp; Which ATMs Take It</p>
+                <p className={styles.relatedTitle}>Wise Card in Japan 2026: ATM Fees, 7-Eleven &amp; Free Limit</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

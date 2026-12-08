@@ -60,12 +60,13 @@ const CHILD = priceLabel(P.child, LOCALE);
 
 const ROUTE = "/zh-cn/guides/attractions/teamlab-planets-tickets";
 // C01 (30 Nov 2026): the official store's Dec–Jan range leads, as on the English page.
-const TITLE = "teamLab Planets 门票官方价 ¥3,600～¥5,800";
-const DESC = "teamLab Planets 门票官方价：成人 ¥3,600～¥5,800（按日期与时段），4～12 岁 ¥1,500，现场不售票，附 Klook 比较。";
+// C01 (8 Dec 2026): "按日期票价" as on the English page ("Price by Date").
+const TITLE = "teamLab Planets 门票按日期 ¥3,600～¥5,800";
+const DESC = "teamLab Planets 门票按日期票价：成人 ¥3,600～¥5,800，4～12 岁 ¥1,500，参观约 1.5～2 小时，现场不售票。";
 const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 // 2026-11-13（task-jtk-20261113-C01）：用 teamLab 的镜像页 art.team-lab.cn/en/e/planets 重新查阅，
 // 票价、开放时间、闭馆日与「水深可达成人膝盖」均未变动。详见英文版。
-const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
+const RECHECKED_ISO = "2026-12-08"; // C01: store calendar and teamlab.art re-read, unchanged
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 
 const priceRows = [
@@ -154,7 +155,7 @@ const prepRows = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年 teamLab Planets 门票多少钱？",
-    a: `按 teamLab Planets 官方售票网站（${CHECKED} 查阅）：成人票 ${ADULT}，初中生和高中生 ¥2,800，4～12 岁儿童 ${CHILD}，3 岁及以下免费。残障人士 ¥1,900 起，另有 ¥12,000 的 Premium Pass（4 岁以上）。成人票价随日期与时段变动，付款前请确认你自己时段的金额。优惠票需要出示资格证明——请带学生证、护照或残障证明。`,
+    a: `按 teamLab Planets 官方售票网站日历（2026-12-08 查阅）：2026 年 12 月 10 日至 2027 年 1 月 31 日成人票按日期与时段为 ¥3,600～¥5,800（12 月 26 日至 1 月 2 日 ¥4,600～¥5,800，1 月 25 日起 ¥3,600～¥4,800），初中生和高中生 ¥2,800，4～12 岁儿童 ${CHILD}，3 岁及以下免费。残障人士 ¥1,900 起，另有 ¥12,000 的 Premium Pass（4 岁以上）。成人票价随日期与时段变动，付款前请确认你自己时段的金额。优惠票需要出示资格证明——请带学生证、护照或残障证明。`,
   },
   {
     q: "teamLab Planets 官网购票网站在哪里？",
@@ -206,7 +207,7 @@ const dayTrips = [
 
 const trail: Crumb[] = [
   { href: "/zh-cn/guides/attractions", label: "日本景点门票" },
-  { label: "teamLab Planets 门票" },
+  { label: TITLE },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -252,7 +253,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            teamLab Planets 门票 2026： <br />官方价 ¥3,600～¥5,800、官方售票网站与 Klook
+            {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
             丰洲 teamLab Planets 的门票多少钱、什么时候开放、怎么预约，以及从新丰洲站或丰洲站怎么走。
@@ -272,7 +273,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Planets 门票</strong>在官方售票网站的日历上，2026 年 12 月至 2027 年 1 月成人为 <strong>¥3,600～¥5,800</strong>（按日期与入场时间，平日周末不分）、初中生和高中生 ¥2,800、4～12 岁 <strong>¥1,500</strong>，3 岁及以下免费。官方售票网站是 <strong>{STORE_URL}</strong>，Klook 是官方列出的销售渠道之一。每张票都要指定日期与入场时间，美术馆现场不售票；
+            <strong>teamLab Planets 门票</strong>在 2026 年 12 月 8 日查阅的官方售票网站日历上，成人为 <strong>¥3,600～¥5,800</strong>（按日期与入场时间）：12 月与 1 月一般日期 ¥3,800～¥5,000，12 月 19～25 日 ¥4,200～¥5,400，12 月 26 日至 1 月 2 日 ¥4,600～¥5,800，1 月 25 日起 ¥3,600～¥4,800；初中生和高中生 ¥2,800、4～12 岁 <strong>¥1,500</strong>，3 岁及以下免费。同日日历上 12 月 10 日至 1 月 13 日几乎每天都标为「余票不多」。官方售票网站是 <strong>{STORE_URL}</strong>，Klook 是官方列出的销售渠道之一。每张票都要指定日期与入场时间，美术馆现场不售票；
             官方未公布参观时长，建议馆内预留 <strong>1.5～2 小时</strong>，再加上官方售票网站提醒的 30～60 分钟入场等候。
             全程赤脚，涉水作品的水深可达<strong>成人膝盖</strong>，请穿短裤或裤腿可以卷到膝盖以上的长裤。
           </p>

@@ -23,7 +23,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/teamlab-planets-tickets",
     badge: "Tickets",
-    title: "teamLab Planets Tickets (2026): Price, Hours and How to Book",
+    title: "teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date",
     desc: "Adult tickets from ¥3,800 by date and time, opening hours and closed days, how to book, and the walk from Shin-Toyosu and Toyosu stations.",
     group: "tickets",
     city: "tokyo",
@@ -436,7 +436,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/karuizawa-day-trip-from-tokyo",
     badge: "Day trip",
-    title: "Karuizawa Day Trip From Tokyo (2026): Shinkansen Times, the Five Stops and Tour vs DIY",
+    title: "Karuizawa Day Trip from Tokyo: 61 Min, ¥5,930 & Winter Plan",
     desc: "The shortest mountain day trip out of Tokyo — 60 to 75 minutes on the Hokuriku Shinkansen, or ¥2,600 and about 3 hr 20 min by Seibu bus. Plus the tourism association's own one-day bus course, and why three stops is a realistic day.",
     group: "daytrips",
     // Nagano, not Tokyo: the day is spent in Karuizawa, like kawaguchiko-day-trip-from-tokyo.
@@ -1536,7 +1536,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kamogawa-sea-world-tickets",
     badge: "Tickets",
-    title: "Kamogawa Sea World Tickets 2026: Price, Hours & Access",
+    title: "Kamogawa Sea World Tickets 2026: ¥3,300 & Orca Show Times",
     desc: "Chiba, about 2 hours from Tokyo: ¥3,300 for adults with all shows; closed 2, 9 and 15–17 December 2026.",
     group: "tickets",
     city: "tokyo",
@@ -1617,7 +1617,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/marine-world-uminonakamichi-tickets",
     badge: "Tickets",
-    title: "Marine World Uminonakamichi Tickets 2026: Price & Hours",
+    title: "Marine World Fukuoka (Uminonakamichi) Tickets 2026: Price",
     desc: "Fukuoka: ¥2,500 for adults, ¥1,200 for pupils; 10:00–17:00 in winter; dolphin show paused 12 January – 9 April 2027.",
     group: "tickets",
     city: "other",
@@ -1715,7 +1715,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/sagamiko-illumillion-tickets",
     badge: "Tickets",
-    title: "Sagamiko Illumillion 2026-27: Tickets, Hours & Access",
+    title: "Sagamiko MORI MORI Illumillion 2026-27: Dates & Tickets",
     desc: "Sagamiko MORI MORI, Kanagawa: entry ¥2,000–2,400, Free Pass ¥4,700 for adults; lights from 16:00 until 9 May 2027.",
     group: "parks",
     city: "tokyo",
@@ -2136,7 +2136,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/fujiko-f-fujio-museum-tickets",
     badge: "Museum",
-    title: "Fujiko F Fujio Museum Tickets 2026: Price & Entry Times",
+    title: "Doraemon Museum (Fujiko F. Fujio Museum) Tickets 2026: Price",
     desc: "Doraemon museum in Kawasaki: ¥1,000 for adults, ¥700 for teens, ¥500 from age 4; timed entry only, no tickets at the door.",
     group: "tickets",
     city: "tokyo",

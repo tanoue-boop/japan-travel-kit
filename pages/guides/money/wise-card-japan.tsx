@@ -289,8 +289,9 @@ const faqItems = [
     a: "Wise charges nothing up to a monthly allowance set by the country your card was issued in: 250 GBP on a UK card, 250 EUR in the Eurozone, 250 USD on a US card, 400 AUD in Australia and 25,000 JPY on a Japan-issued card. Above that it is 2.69% of the excess (UK, Eurozone, Australia), 1.95 USD + 1.95% per withdrawal on a US card, or 100 JPY + 1.75% on a Japanese card. The ATM operator can add its own fee: Japan Post Bank publishes ¥220 including tax per use. Wise card-fee pages checked 30 November 2026.",
   },
   {
-    q: "Should I hold yen or my home currency on Wise in Japan?",
-    a: "Either works. Spending a yen balance is free, and converting pounds to yen in the account cost about 0.40% on Wise's calculator on 30 November 2026 (0.36% from USD, 0.51% from EUR). If you do not hold yen, Wise converts at the time of payment. Holding yen fixes your rate before the trip; it does not avoid the conversion fee, which is paid when you convert.",
+    // C01 (8 Dec 2026): replaces "Should I hold yen…" (moved to moreFaqItems).
+    q: "Can you use Wise at 7-Eleven (Seven Bank) ATMs?",
+    a: "Yes. Seven Bank ATMs inside 7-Eleven accept overseas Visa and Mastercard cards, including Wise, 00:00–24:00, up to ¥100,000 per withdrawal (¥30,000 on a magnetic-stripe read). Wise charges nothing up to 250 GBP, EUR or USD a month (400 AUD) and 2.69% of the excess on UK, Eurozone and Australian cards. Seven Bank may charge its own per-transaction fee but publishes no amount, and it offers to bill in your home currency: decline and pay in yen. Checked 8 December 2026.",
   },
   {
     q: "Can I top up Suica with a Wise card?",
@@ -304,6 +305,10 @@ const faqItems = [
 
 /** Earlier questions, still shown on the page but outside FAQPage. */
 const moreFaqItems = [
+  {
+    q: "Should I hold yen or my home currency on Wise in Japan?",
+    a: "Either works. Spending a yen balance is free, and converting pounds to yen in the account cost about 0.40% on Wise's calculator on 30 November 2026 (0.36% from USD, 0.51% from EUR). If you do not hold yen, Wise converts at the time of payment. Holding yen fixes your rate before the trip; it does not avoid the conversion fee, which is paid when you convert.",
+  },
   {
     q: "Which ATMs in Japan work with the Wise card?",
     a: "Use a Seven Bank ATM inside 7-Eleven first. Seven Bank lists Visa, Mastercard (including Maestro and Cirrus), UnionPay, American Express, JCB, Discover and Diners Club for cards issued abroad, allows ¥100,000 per withdrawal (¥30,000 on a magnetic-stripe read) and runs Visa and Mastercard withdrawals 00:00–24:00. Japan Post Bank ATMs at post offices also take Visa and Mastercard cards issued abroad, up to ¥50,000 per withdrawal. Checked 11 November 2026.",
@@ -321,9 +326,12 @@ const moreFaqItems = [
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/money/wise-card-japan") } });
 
 // Title and description (task jtk-20261130-03); no brand suffix, which would pass 60 characters.
-const TITLE = "Wise Card in Japan (2026): ATM Fees, Suica & Where It Works";
+// C01 (8 Dec 2026): 7-Eleven (Seven Bank) and the free limit lead — the one landing query GSC
+// shows is "セブン銀行は？", and 7-Eleven is where the card is used for cash.
+const TITLE = "Wise Card in Japan 2026: ATM Fees, 7-Eleven & Free Limit";
 const DESCRIPTION =
-  "Yes, the Wise card works in Japan: free ATM cash to 250 GBP/EUR/USD a month, then 2.69%; about 0.4% to convert to yen. Suica, 7-Eleven and Japan Post.";
+  "Wise card in Japan: 7-Eleven (Seven Bank) ATMs take it, ¥100,000 a time. Free to 250 GBP/EUR/USD a month, then 2.69%; Seven Bank may add its own fee.";
+const SEVEN_BANK_EN_URL = "https://www.sevenbank.co.jp/intlcard/service2.html";
 
 export default function WiseCardJapanPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -351,7 +359,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
                 { "@type": "ListItem", position: 1, name: "Home",            item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides",          item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Money & Payment", item: "https://www.japan-travel-kit.com/guides/money" },
-                { "@type": "ListItem", position: 4, name: "Wise Card in Japan", item: "https://www.japan-travel-kit.com/guides/money/wise-card-japan" },
+                { "@type": "ListItem", position: 4, name: TITLE, item: "https://www.japan-travel-kit.com/guides/money/wise-card-japan" },
               ],
             }),
           }}
@@ -398,7 +406,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Wise Card in Japan</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -409,7 +417,7 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Wise Card in Japan (2026): <br />ATM Fees, Suica &amp; Where It Works
+            {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
             Free withdrawals to 250 USD, GBP or EUR a month, 2.69% above that, and a separate fee from the
@@ -451,14 +459,84 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
               payments convert at the mid-market rate with a fee of about 0.40% from GBP (0.36% from USD, 0.51%
               from EUR), or nothing if you already hold yen.
             </strong>{" "}
-            It withdraws yen at Seven Bank ATMs inside 7-Eleven (up to ¥100,000 a time) and at Japan Post Bank
-            ATMs (up to ¥50,000), where Japan Post Bank adds its own ¥220 including tax per withdrawal, per
-            Wise&apos;s and the operators&apos; own pages checked {LAST_CHECKED}. A physical Suica card can only be
+            The Wise card works at the Seven Bank ATM in every 7-Eleven, up to ¥100,000 a withdrawal and 24 hours
+            a day for Visa; Seven Bank may add its own per-withdrawal fee but publishes no amount, and Wise&apos;s
+            free limit is the same 250 a month whichever machine you use (checked 8 Dec 2026). Japan Post Bank
+            ATMs take it too (up to ¥50,000), where Japan Post Bank adds its own ¥220 including tax per
+            withdrawal, per Wise&apos;s and the operators&apos; own pages checked {LAST_CHECKED}. A physical Suica card can only be
             topped up with cash, according to JR East, but Wise&apos;s own Suica guide shows the Welcome Suica app
             topped up with a Wise card through Apple Pay.
           </p>
           <a href={WISE_URL} className={styles.verdictBtn} target="_blank" rel={WISE_REL} style={{ display: "inline-block", marginTop: "0.5rem" }}>
             Order a Wise card →
+          </a>
+        </section>
+
+        {/* C01 (8 Dec 2026): the 7-Eleven / Seven Bank question as its own H2, answer first. */}
+        <section className={styles.comparisonSection} id="seven-eleven">
+          <span className={styles.sectionLabel}>7-Eleven</span>
+          <h2 className={styles.sectionTitle}>Can you use Wise at 7-Eleven (Seven Bank) ATMs?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Yes. Seven Bank, the ATM inside every 7-Eleven, accepts overseas Visa and Mastercard cards such as
+            Wise 24 hours a day and pays out up to ¥100,000 per withdrawal; Wise charges nothing up to 250 GBP,
+            EUR or USD a month and 2.69% of the excess (UK and Eurozone cards). Choose to be charged in yen when
+            the machine offers your home currency.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["At a 7-Eleven ATM", "With a Wise card", "Source"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>The answer</td>
+                    <td>Works; take larger amounts less often and pay in yen</td>
+                    <td>Seven Bank · Wise</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Per withdrawal</td>
+                    <td>Up to ¥100,000 (¥30,000 if the stripe is read instead of the chip)</td>
+                    <td>Seven Bank</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Hours</td>
+                    <td>Visa and Mastercard 00:00–24:00</td>
+                    <td>Seven Bank</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Seven Bank&apos;s own fee</td>
+                    <td>Charged per transaction where one applies; no amount published</td>
+                    <td>Seven Bank</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Wise free limit</td>
+                    <td>250 GBP / EUR / USD a month (400 AUD, 25,000 JPY), then 2.69% (UK, EU, AU)</td>
+                    <td>Wise card-fees pages</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Currency offer on screen</td>
+                    <td>Seven Bank offers to bill Visa and Mastercard in your home currency; decline and pay in yen</td>
+                    <td>Seven Bank</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-08 ·{" "}
+            <a href={SEVEN_BANK_EN_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Seven Bank: withdrawing cash with a foreign card</a>{" "}
+            ·{" "}
+            <a href={WISE_CARD_FEES_GB_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)", fontWeight: 600 }}>Wise card fees (UK)</a>.
+            Other ATMs and their limits are compared in{" "}
+            <Link href="/guides/money/atms-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>ATMs in Japan for foreign cards</Link>.
+          </p>
+          <a href={WISE_URL} className={styles.verdictBtn} target="_blank" rel={WISE_REL} style={{ display: "inline-block", marginTop: "0.75rem" }}>
+            Get the Wise card for 7-Eleven ATMs →
           </a>
         </section>
 

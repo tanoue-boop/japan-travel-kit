@@ -1050,6 +1050,13 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
         </section>
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            Booking Toyosu as well? <Link href="/guides/attractions/teamlab-planets-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>teamLab Planets tickets by date</Link> cost an adult ¥3,600–¥5,800 on the official calendar for December 2026 to January 2027, and nothing is sold at the door.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -1214,7 +1221,7 @@ export default function TokyoSkytreeTicketsPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Planets Tickets (2026): Price, Hours and How to Book</p>
+                <p className={styles.relatedTitle}>teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

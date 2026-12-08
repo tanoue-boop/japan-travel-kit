@@ -16,8 +16,12 @@ import { marineWorldUminonakamichiTicket } from "../../../lib/klook-links-a35";
 // dolphin show suspended 12 January - 9 April 2027 for pool repairs) and /access/ (JR
 // Kashii Line to Uminonakamichi Station; from Hakata change at Kashii, 11 + 20 min).
 // No Klook price is printed (Klook answers with 403).
+// C01 (8 Dec 2026): regular-fees, hours and the show-pause notice re-read on marine-world.jp —
+// unchanged (today's hours 10:00-17:00, entry to 16:00). Title leads on "Marine World Fukuoka", the
+// landing query ("marine world fukuoka ticket price"), with the official name in brackets.
 const ROUTE = "/guides/attractions/marine-world-uminonakamichi-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-08");
+const TITLE = "Marine World Fukuoka (Uminonakamichi) Tickets 2026: Price";
 const OFFICIAL = "https://marine-world.jp/general-guide/regular-fees/";
 const HOURS = "https://marine-world.jp/general-guide/hours/";
 
@@ -30,19 +34,20 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Marine World Uminonakamichi Tickets"
-      title="Marine World Uminonakamichi Tickets 2026: Price & Hours"
-      description="Marine World Uminonakamichi in Fukuoka is ¥2,500 for adults and ¥1,200 for pupils, open 10:00–17:00 in winter. The 2027 show pause and JR access."
-      h1={<>Marine World Uminonakamichi Tickets 2026: <br />Price, Hours &amp; Access</>}
+      crumb={TITLE}
+      title={TITLE}
+      description="Marine World Fukuoka (Uminonakamichi) tickets: ¥2,500 adults, ¥1,200 pupils, ¥700 from 3. Open 10:00–17:00 in winter; dolphin show paused 12 Jan–9 Apr."
+      h1={TITLE}
       subtitle="Fukuoka's aquarium at Uminonakamichi: prices by age, winter hours, the January closure and the show-pool repairs."
       badges={[`Checked ${CHECKED}`, "¥2,500 adult", "Fukuoka"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A Marine World Uminonakamichi ticket is <strong>¥2,500 for adults</strong> and for high school and
-            college students, ¥2,200 for over-65s, ¥1,200 for elementary and junior high pupils and ¥700 for
-            children from age 3.
+            A Marine World Fukuoka (Uminonakamichi) ticket is <strong>¥2,500 for adults</strong> and for high school
+            and college students, ¥2,200 for over-65s, ¥1,200 for elementary and junior high pupils and ¥700 for
+            children from age 3. The aquarium is open <strong>10:00–17:00</strong> (last entry 16:00) from December
+            to February, about 30 minutes from Hakata by JR.
           </p>
           <p className={styles.bodyText}>
             From December to February it is open <strong>10:00–17:00</strong> (otherwise 9:30–17:30), with entry
@@ -68,7 +73,7 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
       sections={[
         {
           label: "Price",
-          title: "How much is Marine World Uminonakamichi?",
+          title: "How much is a Marine World Fukuoka ticket?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               The senior rate applies from age 65. Parking is ¥600 per car.
@@ -77,7 +82,7 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
           table: {
             head: ["Ticket", "Individual", "Group"],
             rows: [
-              ["Adult", "¥2,500", "¥2,200"],
+              ["Answer: adult", "¥2,500", "¥2,200"],
               ["Senior (65+)", "¥2,200", "¥2,200"],
               ["High school / college", "¥2,500", "¥2,200"],
               ["Elementary and junior high", "¥1,200", "¥1,000"],
@@ -85,8 +90,8 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
             ],
             note: (
               <>
-                Marine World prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
+                Last checked: 2026-12-08.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official fees page (marine-world.jp)</a>.
                 Klook sells the ticket at its own price.
               </>
             ),
@@ -94,7 +99,7 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
         },
         {
           label: "Hours and access",
-          title: "When is it open and how do you get there?",
+          title: "What are Marine World Fukuoka's opening hours, and how do you get there?",
           body: (
             <p className={styles.bodyText}>
               Normally 9:30–17:30, later in Golden Week and summer, and 10:00–17:00 from December to February. From
@@ -126,7 +131,7 @@ export default function MarineWorldUminonakamichiTicketsPage({ updated }: { upda
       }
       faq={[
         {
-          q: "How much is Marine World Uminonakamichi?",
+          q: "How much is a Marine World Fukuoka (Uminonakamichi) ticket?",
           a: `¥2,500 for adults and high school or college students, ¥2,200 for over-65s, ¥1,200 for elementary and junior high pupils and ¥700 from age 3. Checked ${CHECKED}.`,
         },
         {

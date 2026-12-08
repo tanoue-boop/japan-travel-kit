@@ -21,7 +21,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/wise-card-japan",
     badge: "Guide",
-    title: "Wise Card in Japan (2026): Fees, Free ATM Limits & Where It Works",
+    title: "Wise Card in Japan 2026: ATM Fees, 7-Eleven & Free Limit",
     desc: "Yes, the Wise card works in Japan. Free ATM cash to 250 USD/GBP/EUR or 400 AUD a month, then 2.69%; about 0.4% to convert to yen; physical Suica takes cash only.",
     group: "cards",
     city: "other",
@@ -101,7 +101,7 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/tokyo-trip-cost",
     badge: "Guide",
-    title: "Tokyo Trip Cost 2026: Per Day by Budget Style, 5 and 7-Day Totals",
+    title: "How Much Does a Tokyo Trip Cost? 2026 Budget per Day & Week",
     desc: "About ¥19,500–¥21,400 per person per day at the 2025 average for room, food and transport plus one deck, on the Tokyo government's own visitor survey, with saving and top-end tiers, 3, 5 and 7-day totals and the fixed airport and ticket costs.",
     group: "planning",
     city: "tokyo",

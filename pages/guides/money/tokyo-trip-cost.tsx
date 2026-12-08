@@ -266,11 +266,15 @@ const WEEK_HIGH = yen(round100(MID_HIGH * 7));
 // Nov 29 C01: still 0% at 7.7 (80 impressions). The top results quote one dollar range per travel
 // style; the title now opens with the per-day yen figure and promises the three styles, and the
 // first paragraph gives all three daily budgets before the week totals.
-const TITLE = `Tokyo Trip Cost 2026: ${yen(round100(MID_LOW))}/Day, 3 Budget Styles Compared`;
-const H1 = `Tokyo Trip Cost 2026: ${yen(round100(MID_LOW))}–${yen(round100(MID_HIGH))} per Day, ${WEEK_LOW}–${WEEK_HIGH} a Week`;
+// Dec 8 C01: 0% at 7.4 (87 impressions); the landing queries are "tokyo price", "tokyo trip cost" and
+// "how much does it cost to go to tokyo for a week" (position 1). The top results (ShopBack,
+// BudgetYourTrip, Tokyo Cheapo) are question-led with per-day and per-week figures, so the title is
+// now the question with "per Day & Week", title = H1 = crumb, and the numbers lead the description.
+const TITLE = "How Much Does a Tokyo Trip Cost? 2026 Budget per Day & Week";
+const H1 = TITLE;
 const DESCRIPTION =
-  `Tokyo trip cost 2026 per person per day: about ${yen(round10(SAVE_DAY))} plus the room on a budget, ${yen(round100(MID_LOW))}–${yen(round100(MID_HIGH))} standard, ` +
-  `from ${yen(round100(TOP_DAY_LOW))} top end; a week ${WEEK_LOW}–${WEEK_HIGH}.`;
+  `How much does a Tokyo trip cost? About ${yen(round100(MID_LOW))}–${yen(round100(MID_HIGH))} per person per day, ${WEEK_LOW}–${WEEK_HIGH} a week; ` +
+  `budget ${yen(round10(SAVE_DAY))}/day plus room, top end from ${yen(round100(TOP_DAY_LOW))}.`;
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -322,7 +326,7 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Money & Payment", item: "https://www.japan-travel-kit.com/guides/money" },
-                { "@type": "ListItem", position: 4, name: "Trip to Tokyo Cost", item: URL },
+                { "@type": "ListItem", position: 4, name: TITLE, item: URL },
               ],
             }),
           }}
@@ -344,7 +348,7 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Trip to Tokyo Cost</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 

@@ -136,14 +136,16 @@ const prepRows = [
 // to knee height even for adults" — all unchanged. The ticket-store Help-page facts keep CHECKED.
 // Re-read 30 Nov 2026 (W21): same prices; New Year closing now 20:30; 4 Feb 2027 closed;
 // Premium Pass changes until 08:00 on the day (store Help page).
-const RECHECKED_ISO = "2026-11-30";
+// Re-read 8 Dec 2026 (C01): store calendar ¥3,600–¥5,800 for 10 Dec–31 Jan, most dates to
+// 13 Jan marked "few left"; teamlab.art hours, closed days and ¥3,800 headline unchanged.
+const RECHECKED_ISO = "2026-12-08";
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 
 const faqItems = [
   {
     q: "How much are teamLab Planets tickets in 2026?",
-    a: "On the official ticket store's calendar, checked on 30 Nov 2026, an adult pays ¥3,600–¥5,800 between December 2026 and January 2027 depending on the date and admission time: ¥3,800–¥5,000 on most early-December and January dates, ¥4,600–¥5,800 from 26 December to 2 January, and from ¥3,600 on 25–31 January. Children aged 4–12 pay ¥1,500 and junior and senior high school students ¥2,800 on every date; children 3 and under are free, and the Premium Pass is ¥12,000.",
+    a: "On the official ticket store's calendar, checked on 8 Dec 2026, an adult pays ¥3,600–¥5,800 between 10 December 2026 and 31 January 2027 depending on the date and admission time: ¥3,800–¥5,000 on most December and January dates, ¥4,200–¥5,400 from 19 to 25 December, ¥4,600–¥5,800 from 26 December to 2 January, and ¥3,600–¥4,800 on 25–31 January. Children aged 4–12 pay ¥1,500 and junior and senior high school students ¥2,800 on every date; children 3 and under are free, and the Premium Pass is ¥12,000.",
   },
   {
     q: "Can you buy teamLab Planets tickets at the door?",
@@ -155,7 +157,7 @@ const faqItems = [
   },
   {
     q: "Do teamLab Planets tickets sell out?",
-    a: "Individual admission times do. On 30 Nov 2026 the official calendar already showed at least one sold-out slot on most December dates — 10:00 and 10:30 on 1 and 31 December — and there is no door sale to fall back on. Book once your dates are fixed; an Entrance Pass can be moved up to 2 hours before its admission time, three changes at most.",
+    a: "Individual admission times do. On 8 Dec 2026 the official calendar marked almost every date from 10 December to 13 January as \"few left\", and 14 January (a closed day) had no stock; there is no door sale to fall back on. Book once your dates are fixed; an Entrance Pass can be moved up to 2 hours before its admission time, three changes at most.",
   },
   {
     // C01 (30 Nov 2026): replaces "How long do you need" (still answered in the hours table).
@@ -171,9 +173,12 @@ const ROUTE = "/guides/attractions/teamlab-planets-tickets";
 // comparison page teamlab-tokyo-tickets keeps Planets vs Borderless.
 // C01 (30 Nov 2026): the official price range leads — the top results (Rakuten, Headout, Tiqets)
 // are reseller listings without it; "official ticket store" is the landing query.
-const TITLE = "teamLab Planets Tickets 2026: ¥3,600–¥5,800 Official Price";
+// C01 (8 Dec 2026): "Price by Date" — the official calendar re-read on 8 Dec still runs
+// ¥3,600–¥5,800 for 10 Dec–31 Jan. teamlab-tokyo-tickets keeps "Planets vs Borderless";
+// this page is "how to buy Planets on its own".
+const TITLE = "teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date";
 const DESC =
-  "teamLab Planets tickets on the official store: adults ¥3,600–¥5,800 by date and slot, ages 4–12 ¥1,500. Klook vs official, no door sales.";
+  "teamLab Planets tickets 2026 by date: adults ¥3,600–¥5,800 on the official store, ages 4–12 ¥1,500. Plan 1.5–2 hours; slots run low, no door sales.";
 
 export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -226,7 +231,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "teamLab Planets Tickets", item: "https://www.japan-travel-kit.com/guides/attractions/teamlab-planets-tickets" },
+                { "@type": "ListItem", position: 4, name: TITLE, item: "https://www.japan-travel-kit.com/guides/attractions/teamlab-planets-tickets" },
               ],
             }),
           }}
@@ -259,7 +264,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>teamLab Planets Tickets</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -270,7 +275,7 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            teamLab Planets Tickets 2026: <br />¥3,600–¥5,800 Official Price, Store &amp; Klook
+            {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
             What a ticket to teamLab Planets in Toyosu costs, when it is open, how to book and how to get
@@ -299,14 +304,16 @@ export default function TeamLabPlanetsTicketsPage({ updated }: { updated: PageUp
         {/* Lead paragraph — the answer in plain sentences before the answer table. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>teamLab Planets tickets</strong> cost an adult <strong>¥3,600–¥5,200</strong> on ordinary
-            December and January dates, weekdays and weekends alike, <strong>¥4,200–¥5,400</strong> from 19 to
-            25 December and <strong>¥4,600–¥5,800</strong> from 26 December to 2 January, on the official ticket
-            store&apos;s calendar checked on 30 Nov 2026. Ages 4–12 pay a flat <strong>¥1,500</strong>, junior and
-            senior high school students ¥2,800, and children 3 and under are free. Every ticket is for a set date
-            and 30-minute admission time, booked online — nothing is sold at the museum. The official teamLab
-            Planets TOKYO ticket store is <strong>{STORE_URL}</strong>, and Klook is one of the three other
-            sellers it names.
+            <strong>teamLab Planets tickets</strong> cost an adult <strong>¥3,600–¥5,800</strong> by date and
+            admission time on the official ticket store&apos;s calendar checked on 8 Dec 2026:{" "}
+            <strong>¥3,800–¥5,000</strong> on ordinary December and January dates, <strong>¥4,200–¥5,400</strong>{" "}
+            from 19 to 25 December, <strong>¥4,600–¥5,800</strong> from 26 December to 2 January and{" "}
+            <strong>¥3,600–¥4,800</strong> from 25 January. Ages 4–12 pay a flat <strong>¥1,500</strong>, junior
+            and senior high school students ¥2,800, and children 3 and under are free. A visit takes about 1.5–2
+            hours (our planning figure — teamLab states none), and on 8 Dec the store marked nearly every date from
+            10 December to 13 January as &ldquo;few left&rdquo;, so book once your date is fixed: nothing is sold at
+            the museum. The official teamLab Planets TOKYO ticket store is <strong>{STORE_URL}</strong>, and Klook
+            is one of the three other sellers it names.
           </p>
         </section>
 

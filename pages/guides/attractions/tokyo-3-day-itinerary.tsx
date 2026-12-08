@@ -889,6 +889,13 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            To price these three days, <Link href="/guides/money/tokyo-trip-cost" style={{ color: "var(--red)", fontWeight: 600 }}>how much a Tokyo trip costs per day and per week</Link> is set out by budget style, room included.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -1190,7 +1197,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Planets Tickets (2026): Price, Hours and How to Book</p>
+                <p className={styles.relatedTitle}>teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

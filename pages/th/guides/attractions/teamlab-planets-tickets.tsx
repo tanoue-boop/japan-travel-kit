@@ -53,12 +53,13 @@ const CHILD = priceLabel(P.child, "th");
 
 const ROUTE = "/th/guides/attractions/teamlab-planets-tickets";
 // C01 (30 Nov 2026): the official store's Dec–Jan range leads, as on the English page.
+// C01 (8 Dec 2026): "ราคาตามวัน" as on the English page ("Price by Date").
 const TITLE = "ตั๋ว teamLab Planets ¥3,600–¥5,800";
-const DESC = "ตั๋ว teamLab Planets ราคาทางการ ผู้ใหญ่ ¥3,600–¥5,800 เด็ก ¥1,500 เทียบ Klook";
+const DESC = "ตั๋ว teamLab Planets ราคาตามวัน ผู้ใหญ่ ¥3,600–¥5,800 เด็ก ¥1,500 ไม่ขายหน้างาน";
 const STORE_URL = "https://teamlabplanets.dmm.com/en/ticket";
 // 2026-11-13 (task-jtk-20261113-C01): re-read on teamLab's mirror art.team-lab.cn/en/e/planets —
 // prices, hours, closed days and the knee-height water line unchanged. See the English page.
-const RECHECKED_ISO = "2026-11-30"; // W21: prices unchanged on teamlab.art
+const RECHECKED_ISO = "2026-12-08"; // C01: store calendar and teamlab.art re-read, unchanged
 const OFFICIAL_URL = "https://www.teamlab.art/e/planets/";
 
 const PLANETS_URL = thTeamlabPlanets.url;
@@ -144,7 +145,7 @@ const ticketChoice = [
 const faqItems: FaqItem[] = [
   {
     q: "ตั๋ว teamLab Planets ปี 2026 ราคาเท่าไร?",
-    a: `ตามเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการของ teamLab Planets ที่ตรวจสอบเมื่อ ${CHECKED} ตั๋วผู้ใหญ่เริ่มต้น ¥3,800 นักเรียนมัธยมต้นและปลาย ¥2,800 เด็กอายุ 4–12 ปี ${CHILD} และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ผู้พิการเริ่มต้น ¥1,900 และมี Premium Pass ราคา ¥12,000 สำหรับอายุ 4 ปีขึ้นไป ราคาผู้ใหญ่เปลี่ยนตามวันและรอบเข้าชม จึงควรเช็กยอดของรอบตัวเองก่อนจ่าย ตั๋วลดราคาต้องมีหลักฐาน พกบัตรนักเรียน พาสปอร์ต หรือเอกสารรับรองความพิการไปด้วย`,
+    a: `ตามเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการของ teamLab Planets ที่ตรวจสอบปฏิทินเมื่อ 2026-12-08 ตั๋วผู้ใหญ่วันที่ 10 ธ.ค. 2026–31 ม.ค. 2027 ราคา ¥3,600–¥5,800 ตามวันและรอบ (26 ธ.ค.–2 ม.ค. ¥4,600–¥5,800 และตั้งแต่ 25 ม.ค. ¥3,600–¥4,800) นักเรียนมัธยมต้นและปลาย ¥2,800 เด็กอายุ 4–12 ปี ${CHILD} และเด็กอายุไม่เกิน 3 ปีเข้าฟรี ผู้พิการเริ่มต้น ¥1,900 และมี Premium Pass ราคา ¥12,000 สำหรับอายุ 4 ปีขึ้นไป ราคาผู้ใหญ่เปลี่ยนตามวันและรอบเข้าชม จึงควรเช็กยอดของรอบตัวเองก่อนจ่าย ตั๋วลดราคาต้องมีหลักฐาน พกบัตรนักเรียน พาสปอร์ต หรือเอกสารรับรองความพิการไปด้วย`,
   },
   {
     q: "เว็บไซต์ทางการสำหรับซื้อตั๋ว teamLab Planets คือที่ไหน?",
@@ -195,7 +196,7 @@ const dayTrips = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ตั๋ว teamLab Planets" }];
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: TITLE }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -240,7 +241,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            ตั๋ว teamLab Planets 2026: <br />ราคาทางการ ¥3,600–¥5,800 เว็บไซต์ทางการและ Klook
+            {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
             ตั๋ว teamLab Planets ที่โทโยสุราคาเท่าไร เปิดกี่โมง จองอย่างไร และเดินทางจากสถานีชินโทโยสุหรือสถานีโทโยสุอย่างไร
@@ -260,7 +261,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>ตั๋ว teamLab Planets</strong> บนปฏิทินของเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการ ช่วงธันวาคม 2026–มกราคม 2027 ราคาผู้ใหญ่ <strong>¥3,600–¥5,800</strong> ตามวันและเวลาเข้าชม (ไม่แยกวันธรรมดากับวันหยุด) นักเรียนมัธยมต้นและปลาย ¥2,800 เด็กอายุ 4–12 ปี <strong>¥1,500</strong>{" "}
+            <strong>ตั๋ว teamLab Planets</strong> บนปฏิทินของเว็บไซต์จำหน่ายบัตรอย่างเป็นทางการที่ตรวจสอบเมื่อ 8 ธ.ค. 2026 ราคาผู้ใหญ่ <strong>¥3,600–¥5,800</strong> ตามวันและเวลาเข้าชม: วันทั่วไปของเดือนธันวาคมและมกราคม ¥3,800–¥5,000 วันที่ 19–25 ธ.ค. ¥4,200–¥5,400 วันที่ 26 ธ.ค.–2 ม.ค. ¥4,600–¥5,800 และตั้งแต่ 25 ม.ค. ¥3,600–¥4,800 ในวันเดียวกันปฏิทินแสดง &ldquo;เหลือน้อย&rdquo; เกือบทุกวันตั้งแต่ 10 ธ.ค. ถึง 13 ม.ค. นักเรียนมัธยมต้นและปลาย ¥2,800 เด็กอายุ 4–12 ปี <strong>¥1,500</strong>{" "}
             และเด็กอายุไม่เกิน 3 ปีเข้าฟรี เว็บไซต์จำหน่ายบัตรอย่างเป็นทางการคือ <strong>{STORE_URL}</strong> และ Klook เป็นหนึ่งในผู้จำหน่ายที่เว็บไซต์ทางการระบุไว้ ตั๋วทุกใบต้องระบุวันและเวลาเข้าชม และไม่มีขายที่พิพิธภัณฑ์ teamLab
             ไม่ได้ระบุเวลาเข้าชม จึงควรเผื่อไว้ราว <strong>1.5–2 ชั่วโมง</strong> บวกเวลารอเข้า 30–60
             นาทีที่เว็บไซต์ทางการเตือนไว้ ต้องเดินชมทั้งพิพิธภัณฑ์โดยไม่สวมรองเท้า และในผลงานที่เป็นน้ำ

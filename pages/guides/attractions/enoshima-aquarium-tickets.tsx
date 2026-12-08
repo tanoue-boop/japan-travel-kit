@@ -115,6 +115,7 @@ export default function EnoshimaAquariumTicketsPage({ updated }: { updated: Page
           has more ideas, and{" "}
           <Link href="/guides/attractions/hakkeijima-sea-paradise-tickets" style={linkStyle}>Hakkeijima Sea Paradise</Link>{" "}
           is the aquarium island in Yokohama.
+          {" "}For orcas, <Link href="/guides/attractions/kamogawa-sea-world-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Kamogawa Sea World orca show times</Link> are 11:00 and 14:00 on December weekdays and 10:30, 13:00 and 15:00 at weekends (¥3,300 adults).
         </p>
       }
       faq={[

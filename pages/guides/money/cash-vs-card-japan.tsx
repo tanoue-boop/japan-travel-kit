@@ -1150,7 +1150,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Wise Card in Japan (2026): ATM Fees, Free Limits &amp; Which ATMs Take It</p>
+                <p className={styles.relatedTitle}>Wise Card in Japan 2026: ATM Fees, 7-Eleven &amp; Free Limit</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

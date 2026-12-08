@@ -906,7 +906,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Another Fukuoka ticket: <Link href="/guides/attractions/marine-world-uminonakamichi-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Marine World Uminonakamichi</Link> (¥2,500 for adults; the dolphin show pauses 12 January – 9 April 2027).
+            Another Fukuoka ticket: <Link href="/guides/attractions/marine-world-uminonakamichi-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Marine World Fukuoka (Uminonakamichi) tickets</Link> (¥2,500 for adults; the dolphin show pauses 12 January – 9 April 2027).
           </p>
         </section>
         <section className={styles.bodySection}>
@@ -1009,7 +1009,7 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>teamLab Planets Tickets (2026): Price, Hours and How to Book</p>
+                <p className={styles.relatedTitle}>teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

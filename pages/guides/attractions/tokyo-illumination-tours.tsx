@@ -816,7 +816,7 @@ export default function TokyoIlluminationsPage({ updated }: { updated: PageUpdat
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Without a tour, the <Link href="/guides/attractions/sagamiko-illumillion-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Sagamiko Illumillion</Link> in western Kanagawa runs to 9 May 2027 (entry from ¥2,000, lights from 16:00), and near Nagoya <Link href="/guides/attractions/nabana-no-sato-illumination-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Nabana no Sato</Link> is ¥3,200 at the gate.
+            Without a tour, the <Link href="/guides/attractions/sagamiko-illumillion-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Sagamiko MORI MORI Illumillion 2026-27</Link> in western Kanagawa runs to 9 May 2027 (entry from ¥2,000, lights from 16:00), and near Nagoya <Link href="/guides/attractions/nabana-no-sato-illumination-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Nabana no Sato</Link> is ¥3,200 at the gate.
           </p>
         </section>
         <EsimCtaBottom />

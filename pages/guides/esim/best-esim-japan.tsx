@@ -1886,6 +1886,13 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
 
         <EsimBuyGuide copy={esimPicksCopy.en} />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            Sizing a plan for a ten-day trip? <Link href="/guides/esim/japan-esim-10-days" style={{ color: "var(--red)", fontWeight: 600 }}>How much data you need for 10 days in Japan</Link> is about 10 GB — 5 GB for maps and messaging, 15 GB with a tethered laptop.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -1995,7 +2002,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan eSIM 10 Days: How Much Data Do You Need?</p>
+                <p className={styles.relatedTitle}>Japan eSIM for 10 Days 2026: How Much Data (GB) You Need</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

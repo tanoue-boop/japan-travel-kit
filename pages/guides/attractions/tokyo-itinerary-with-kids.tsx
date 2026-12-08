@@ -1033,6 +1033,13 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
         </section>
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            Doraemon fans: <Link href="/guides/attractions/fujiko-f-fujio-museum-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Doraemon Museum (Fujiko F. Fujio Museum) tickets</Link> are ¥1,000 for adults and ¥500 from age 4, sold online only for a set entry time.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>

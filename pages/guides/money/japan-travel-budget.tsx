@@ -1617,6 +1617,13 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
 
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            Taking cash out on a Wise card? The <Link href="/guides/money/wise-card-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Wise card at 7-Eleven ATMs</Link> guide covers the free monthly limit (250 GBP, EUR or USD) and Seven Bank&apos;s ¥100,000 per-withdrawal cap.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>

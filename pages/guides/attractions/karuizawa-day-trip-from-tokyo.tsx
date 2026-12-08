@@ -218,7 +218,7 @@ const faqItems = [
   },
   {
     q: "How long does the shinkansen take from Tokyo to Karuizawa, and what does it cost?",
-    a: `About 1 hour and ¥5,930 one way. Nagano Prefecture's tourism database gives 60 minutes and the Karuizawa Tourism Association about 1 hour 15 minutes from Tokyo Station, direct on the Asama or Hakutaka with no transfer. JR East's eki-net e-ticket table and its 2026 fare revision put a reserved ordinary seat at ¥5,930 one way in the regular season (¥2,750 fare + ¥3,180 limited express charge), ¥11,860 return, with the charge ¥200 higher in peak season and ¥200 lower off-peak. Fare checked ${FARE_CHECKED}; journey times ${CHECKED}.`,
+    a: `61–64 minutes on a Hakutaka and ¥5,930 one way. On JR East's December 2026 timetable, checked 8 Dec 2026, the fastest train is Hakutaka 556 (Karuizawa 10:19 → Tokyo 11:20, 61 minutes); the Asama services take up to about 1 hour 25 minutes, all direct with no transfer, and the Kagayaki does not stop at Karuizawa. JR East's eki-net e-ticket table and its 2026 fare revision put a reserved ordinary seat at ¥5,930 one way in the regular season (¥2,750 fare + ¥3,180 limited express charge), ¥11,860 return, with the charge ¥200 higher in peak season and ¥200 lower off-peak. Fare checked ${FARE_CHECKED}; journey times ${CHECKED}.`,
   },
   {
     q: "Is there a cheaper way to get to Karuizawa than the shinkansen?",
@@ -266,9 +266,14 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/karuizawa-day-trip-from-tokyo") },
 });
 
-const TITLE = "Tokyo to Karuizawa: 1 Hour by Shinkansen, ¥5,930 – Day Trip";
+// C01 (8 Dec 2026): JR East's December 2026 timetable read on 8 Dec — fastest Karuizawa → Tokyo is
+// Hakutaka 556 (10:19 → 11:20, 61 min); Hakutaka services 61–64 min, Asama up to about 1 hr 26 min.
+// Title = H1 = crumb, with the fastest time, the fare and the winter (December) angle.
+const TITLE = "Karuizawa Day Trip from Tokyo: 61 Min, ¥5,930 & Winter Plan";
 const DESC =
-  "Karuizawa day trip from Tokyo: about 1 hour on the Hokuriku Shinkansen, ¥5,930 one way (e-ticket, reserved), or ¥2,600 by bus. Outlet, falls, pond, ski.";
+  "Karuizawa day trip from Tokyo: 61–64 min by Hakutaka shinkansen, ¥5,930 one way (reserved). Winter: skiing by the station from ¥8,000, the outlet, falls.";
+const TIMETABLE_URL = "https://timetables.jreast.co.jp/2612/timetable/tt0518/0518020.html";
+const SKI_URL = "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/";
 
 export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -327,7 +332,7 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Karuizawa Day Trip From Tokyo",
+                  name: TITLE,
                   item: "https://www.japan-travel-kit.com/guides/attractions/karuizawa-day-trip-from-tokyo",
                 },
               ],
@@ -351,7 +356,7 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Karuizawa Day Trip From Tokyo</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -360,7 +365,7 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Karuizawa Day Trip From Tokyo (2026): <br />1 Hour by Shinkansen, ¥5,930 One Way
+            {TITLE}
           </h1>
           <p className={styles.heroSubtitle}>
             An hour or so up the Hokuriku Shinkansen for an outlet mall, an old shopping street, a
@@ -389,13 +394,14 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
         {/* Lead paragraph — the whole answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A <strong>Karuizawa day trip from Tokyo</strong> takes <strong>about 1 hour</strong> each way on
-            the Hokuriku Shinkansen from Tokyo Station (60 minutes on Nagano Prefecture&apos;s tourism site,
-            about 1 hour 15 minutes on the Karuizawa Tourism Association&apos;s), and a reserved e-ticket costs{" "}
+            A <strong>Karuizawa day trip from Tokyo</strong> takes <strong>61–64 minutes</strong> each way on a
+            Hakutaka shinkansen and up to about 1 hour 25 minutes on an Asama (JR East&apos;s December 2026
+            timetable, checked 8 Dec 2026), and a reserved e-ticket costs{" "}
             <strong>¥5,930 one way, ¥11,860 return</strong> in the regular season (JR East, checked{" "}
-            {FARE_CHECKED}). The outlet mall is at the station, and in winter{" "}
+            {FARE_CHECKED}). In December the outlet mall is at the station and{" "}
             <Link href="/guides/attractions/karuizawa-prince-ski-lift-ticket">Karuizawa Prince Hotel Ski Resort</Link>{" "}
-            next to it has been open since 31 October 2026, so skiing fits into the same day.
+            next to it is open, at ¥8,000 a day to 18 December and ¥10,000 from 19 December, so skiing fits into the
+            same day.
           </p>
         </section>
 
@@ -408,7 +414,7 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Tokyo → Karuizawa</p>
-                <p className={styles.verdictStatValue}>60–75 min, Hokuriku Shinkansen</p>
+                <p className={styles.verdictStatValue}>61–64 min (Hakutaka), Hokuriku Shinkansen</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Highway bus</p>
@@ -670,7 +676,58 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
         {/* Seasons */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Seasons</span>
-          <h2 className={styles.sectionTitle}>When Should You Go — Autumn or Winter?</h2>
+          <h2 className={styles.sectionTitle}>What is there to do in Karuizawa in winter (December)?</h2>
+          <p className={styles.bodyText}>
+            <strong>Ski by the station, shop the outlet, and see the falls in daylight.</strong> Karuizawa Prince
+            Hotel Ski Resort, next to the station, is open all December: ¥8,000 for an adult day ticket to 18 December
+            and ¥10,000 from 19 December, when the West area opens and the slopes run 8:00–17:00.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["December in Karuizawa", "What the official sources say", "Checked"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Best winter day</td>
+                    <td>Early Hakutaka out, ski or shop by the station, falls before dark</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Getting there</td>
+                    <td>Fastest 61 min (Hakutaka 556, Karuizawa 10:19 → Tokyo 11:20); ¥5,930 one way reserved</td>
+                    <td>2026-12-08 (timetable) · {FARE_CHECKED} (fare)</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Ski, to 18 Dec</td>
+                    <td>8:30–16:30, adult day ¥8,000 at the window (¥500 less online)</td>
+                    <td>2026-12-03</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Ski, from 19 Dec</td>
+                    <td>8:00–17:00, adult day ¥10,000; West area open 19 Dec 2026–22 Mar 2027</td>
+                    <td>2026-12-03</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Shiraito Falls</td>
+                    <td>About 23 min by bus; the winter light-up dates are set each year by the tourism association</td>
+                    <td>{CHECKED_ISO}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-08 ·{" "}
+            <a href={TIMETABLE_URL} target="_blank" rel="noopener">JR East timetable, Karuizawa (Hokuriku Shinkansen)</a>{" "}
+            ·{" "}
+            <a href={SKI_URL} target="_blank" rel="noopener">Karuizawa Prince Snow Resort lift tickets</a> (read 2026-12-03).
+          </p>
           <p className={styles.bodyText}>
             <strong>Autumn is the obvious answer.</strong> Karuizawa is high enough that its colour
             turns earlier than Tokyo&apos;s, and Kumoba Pond — the pond with the 1 km path, which the

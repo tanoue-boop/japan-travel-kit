@@ -134,6 +134,7 @@ export default function FukuokaTouristCityPassPage({ updated }: { updated: PageU
           and, for travel beyond the city, the{" "}
           <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link> and{" "}
           <Link href="/guides/transport/sunq-pass" style={linkStyle}>SUNQ Pass</Link>.
+          {" "}By the bay, <Link href="/guides/attractions/marine-world-uminonakamichi-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Marine World Fukuoka (Uminonakamichi) tickets</Link> are ¥2,500 for adults, open 10:00–17:00 in winter.
         </p>
       }
       faq={[

@@ -468,7 +468,7 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              { href: "/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets Tickets (2026): Price, Hours and How to Book" },
+              { href: "/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets Tickets 2026: ¥3,600–¥5,800 Price by Date" },
               { href: "/guides/attractions/teamlab-borderless-tickets", title: "teamLab Borderless Tickets 2026: ¥3,400–¥5,800 & How to Book" },
               { href: "/guides/attractions", title: "Japan Attraction Tickets 2026: What to Book in Advance, When" },
               { href: "/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Kyoto Tickets: Prices, Hours & Booking" },

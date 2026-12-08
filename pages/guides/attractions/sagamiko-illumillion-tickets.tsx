@@ -14,10 +14,15 @@ import { sagamikoMoriMoriTicket, mtFujiPanoramicRopewayTicket } from "../../../l
 // 10:00-16:00 and 16:00-20:30 on B days, 16:00-21:00 on C days; some Wednesdays and Thursdays illumination
 // only from 16:00) and /illumillion/access/ (JR Sagamiko Station, Kanachu bus for Mikagi, about 8 minutes;
 // name changed from Sagamiko Pleasure Forest in 2024). No Klook price is printed (Klook answers with 403).
+// C01 (8 Dec 2026): summary page and /calender/index.html re-read — season, prices and December hours
+// unchanged (C days 5–6, 12–13, 19–20 and 24–31 Dec to 21:00, other days to 20:30; illumination only from
+// 16:00 on 2, 3, 9 and 10 Dec). The 2026-12.html calendar URL now 404s, so HOURS points at the index.
+// Title leads on "Sagamiko MORI MORI" + "Illumillion 2026-27", the landing queries.
 const ROUTE = "/guides/attractions/sagamiko-illumillion-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+const CHECKED = checkedLabel("2026-12-08");
 const OFFICIAL = "https://www.sagamiko-resort.jp/illumillion/summary/index.html";
-const HOURS = "https://www.sagamiko-resort.jp/calender/2026-12.html";
+const HOURS = "https://www.sagamiko-resort.jp/calender/index.html";
+const TITLE = "Sagamiko MORI MORI Illumillion 2026-27: Dates & Tickets";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -28,24 +33,26 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Sagamiko Illumillion"
-      title="Sagamiko Illumillion 2026-27: Tickets, Hours & Access"
-      description="Sagamiko Illumillion runs to 9 May 2027: entry ¥2,000–2,400 for adults, Free Pass ¥4,700. Lights from 16:00, to 20:30 or 21:00 in December; bus access."
-      h1={<>Sagamiko Illumillion 2026-27: <br />Tickets, Hours &amp; Access</>}
-      subtitle="The winter light show at Sagamiko MORI MORI, the hillside park in western Kanagawa: ticket prices, December hours, and the train and bus from Tokyo."
+      crumb={TITLE}
+      title={TITLE}
+      description="Sagamiko MORI MORI Illumillion 2026-27 runs 14 Nov 2026–9 May 2027. Tickets: entry ¥2,000–2,400 adults, Night Free Pass ¥3,000. Lights 16:00–20:30/21:00."
+      h1={TITLE}
+      subtitle="The winter light show at Sagamiko MORI MORI (formerly Sagamiko Resort Pleasure Forest), the hillside park in western Kanagawa: dates, ticket prices, December hours, and the train and bus from Tokyo."
       badges={[`Checked ${CHECKED}`, "¥2,000 entry", "Lights from 16:00"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            The Illumillion is included in entry to <strong>Sagamiko MORI MORI</strong> (the park formerly called
-            Sagamiko Pleasure Forest): <strong>¥2,000 for adults</strong> on ordinary days and ¥2,400 on high-season
-            days; children and seniors pay ¥1,300 / ¥1,700. The Free Pass with unlimited rides is ¥4,700.
+            The 2026-27 Sagamiko Illumillion runs from <strong>14 November 2026 to 9 May 2027</strong> (weekends and
+            holidays only from 5 April), with the lights on from <strong>16:00</strong> to 20:30, or 21:00 at weekends
+            and from 24 December. It is included in entry to <strong>Sagamiko MORI MORI</strong> (the park formerly
+            called Sagamiko Resort Pleasure Forest): <strong>¥2,000 for adults</strong> on ordinary days and ¥2,400 on
+            high-season days, ¥1,300 / ¥1,700 for children and seniors.
           </p>
           <p className={styles.bodyText}>
-            The season runs from 14 November 2026 to 9 May 2027. The lights come on from 16:00; in December the
-            park stays open to 20:30, or 21:00 at weekends and from 24 December. The nearest station is JR Sagamiko
-            on the Chuo Line. Klook sells admission tickets. Sagamiko MORI MORI, checked {CHECKED}.
+            The Night Free Pass (entry from 14:00 plus rides) is ¥3,000 / ¥3,400 and the all-day Free Pass ¥4,700.
+            On 2, 3, 9 and 10 December only the illumination opens, from 16:00. The nearest station is JR Sagamiko on
+            the Chuo Line. Klook sells admission tickets. Sagamiko MORI MORI, checked {CHECKED}.
           </p>
         </>
       }
@@ -65,7 +72,7 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much are Sagamiko MORI MORI Illumillion tickets?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Blue days on the park calendar are ordinary (B) prices, red days are high season (C). If you enter in
@@ -76,15 +83,15 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
           table: {
             head: ["Ticket", "Ordinary (B)", "High season (C)"],
             rows: [
-              ["Entry, adult", "¥2,000", "¥2,400"],
+              ["Answer: entry (lights included), adult", "¥2,000", "¥2,400"],
               ["Entry, child / senior", "¥1,300", "¥1,700"],
               ["Free Pass, adult", "¥4,700", "¥4,700"],
               ["Night Free Pass (from 14:00), adult", "¥3,000", "¥3,400"],
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-08.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official prices (sagamiko-resort.jp)</a>.{" "}
                 Klook sells admission at its own price; check which ticket type the option includes.
               </>
             ),
@@ -92,12 +99,13 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
         },
         {
           label: "Hours and access",
-          title: "When are the lights on and how do you get there?",
+          title: "What are the Sagamiko Illumillion 2026-27 dates and hours?",
           body: (
             <p className={styles.bodyText}>
-              In December 2026 the park opens 10:00–16:00 and the Illumillion runs 16:00–20:30, or to 21:00 on
-              weekends and from 24 to 31 December. On some Wednesdays and Thursdays (for example 9 and 10 December)
-              only the illumination opens, from 16:00. About 20 of the 30 rides close at 16:00, and the lights run in
+              14 November 2026 to 9 May 2027. In December 2026 the park opens 10:00–16:00 (9:30 on some Sundays and
+              from 26 December) and the Illumillion runs 16:00–20:30, or to 21:00 on 5–6, 12–13 and 19–20 December
+              and from 24 to 31 December. On 2, 3, 9 and 10 December only the illumination opens, from 16:00. Last
+              entry is 30 minutes before closing. About 20 of the 30 rides close at 16:00, and the lights run in
               the rain. From 5 April 2027 the park opens on weekends and holidays only. From JR Sagamiko Station, the
               Kanachu bus for Mikagi takes about 8 minutes to Sagamiko MORI MORI-mae. Parking is ¥1,000–2,000.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
@@ -121,7 +129,7 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
       }
       faq={[
         {
-          q: "How much is Sagamiko Illumillion?",
+          q: "How much are Sagamiko MORI MORI Illumillion tickets?",
           a: `Entry to Sagamiko MORI MORI, which includes the Illumillion, is ¥2,000 for adults on ordinary days and ¥2,400 on high-season days. The Free Pass with rides is ¥4,700. Checked ${CHECKED}.`,
         },
         {
@@ -129,8 +137,8 @@ export default function SagamikoIllumillionTicketsPage({ updated }: { updated: P
           a: "From 16:00, adjusted to sunset. In December 2026 the park closes at 20:30, or 21:00 on weekends and from 24 to 31 December.",
         },
         {
-          q: "When does the 2026-27 Illumillion end?",
-          a: "On 9 May 2027. From 5 April 2027 the park opens on weekends and holidays only.",
+          q: "What are the Sagamiko Illumillion 2026-27 dates?",
+          a: "14 November 2026 to 9 May 2027. From 5 April 2027 the park opens on weekends and holidays only, and weekdays are closed.",
         },
         {
           q: "How do I get to Sagamiko from Tokyo?",

@@ -549,7 +549,7 @@ export default function KamakuraDayTripPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Karuizawa Day Trip From Tokyo (2026): Shinkansen Times and the Five Stops</p>
+                <p className={styles.relatedTitle}>Karuizawa Day Trip from Tokyo: 61 Min, ¥5,930 &amp; Winter Plan</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

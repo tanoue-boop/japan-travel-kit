@@ -127,13 +127,18 @@ const heavyPick = cheapestForTrip(HEAVY_GB);
  * non-Holafly plan of any size that stays valid all ten days, read from the daily feed.
  */
 const tenDayFrom = cheapestForTrip(0);
-const TITLE = `Japan eSIM for 10 Days: Cheapest Plans from ${tenDayFrom ? formatUsd(tenDayFrom.priceUsd) : "$5"} (2026)`;
+/**
+ * 8 Dec 2026 (task-jtk-20261208-C01): the landing queries are "how much data do i need for 10 days
+ * in japan" and "esim japan 10 days"; the top results (Sakura Mobile, upesim, Tokyo Cheapo) answer
+ * in GB, so the title now carries the data question and the description the GB and the price.
+ */
+const TITLE = "Japan eSIM for 10 Days 2026: How Much Data (GB) You Need";
 const H1 = TITLE;
 
 // Read from the daily feed, so the plan named in the snippet is always the one on sale.
-const DESCRIPTION = `Japan eSIM for 10 days: from ${planPriceOf(tenDayFrom)} (${tenDayFrom?.name ?? "small plan"}); 10GB, enough for most trips, from ${
+const DESCRIPTION = `Japan eSIM for 10 days: 5 GB for maps and chat, 10 GB for most trips, 15 GB with a laptop. 10 GB valid all 10 days from ${
   normalPick ? `${normalPick.provider} ${formatUsd(normalPick.priceUsd)}` : "see below"
-}. Validity checked, not just GB.`;
+}; plans from ${planPriceOf(tenDayFrom)}.`;
 
 function planPriceOf(p: EsimPlanRow | null): string {
   return p ? formatUsd(p.priceUsd) : "—";
@@ -314,12 +319,13 @@ const timingRows = [
 
 const faqItems = [
   {
-    q: "Is 10GB enough for 10 days in Japan?",
-    a: `Yes for most travellers: 10 GB is 1 GB a day, which covers maps, messaging, photo uploads, video calls and some streaming over ten days. Maps and messaging alone use about ${LIGHT_GB} GB; tethering a laptop or watching video on trains takes a trip to about ${HEAVY_GB} GB. The cheapest 10 GB plan that stays valid for all ten days is ${planName(normalPick)} at ${planPrice(normalPick)} (prices checked ${pricesCheckedAt}).`,
-  },
-  {
+    // C01 (8 Dec 2026): the data question leads, matching the title.
     q: "How much data do I need for 10 days in Japan?",
     a: `Budget ${LIGHT_GB} GB for ten days if your phone is doing maps, messaging and a few photo uploads, ${NORMAL_GB} GB once you add video calls and some streaming, and ${HEAVY_GB} GB if you tether a laptop or watch video on trains. ${NORMAL_GB} GB is the figure to buy on if you are not sure, and it is what the cheapest ten-day-capable plan on sale carries: ${planName(normalPick)} at ${planPrice(normalPick)} (prices checked ${pricesCheckedAt}). Those per-day figures are planning arithmetic rather than a provider claim, but they sit well inside what the providers treat as heavy use — Airalo's fair-use threshold is 3 GB in a day and Sakura Mobile's daily cap is 3 GB (checked ${SPECS_CHECKED}).`,
+  },
+  {
+    q: "Is 10GB enough for 10 days in Japan?",
+    a: `Yes for most travellers: 10 GB is 1 GB a day, which covers maps, messaging, photo uploads, video calls and some streaming over ten days. Maps and messaging alone use about ${LIGHT_GB} GB; tethering a laptop or watching video on trains takes a trip to about ${HEAVY_GB} GB. The cheapest 10 GB plan that stays valid for all ten days is ${planName(normalPick)} at ${planPrice(normalPick)} (prices checked ${pricesCheckedAt}).`,
   },
   {
     q: "What is the cheapest Japan eSIM for 10 days?",
@@ -407,7 +413,7 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Japan eSIM 10 Days", item: `https://www.japan-travel-kit.com${ROUTE}` },
+                { "@type": "ListItem", position: 4, name: TITLE, item: `https://www.japan-travel-kit.com${ROUTE}` },
               ],
             }),
           }}
@@ -450,7 +456,7 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Japan eSIM 10 Days</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -495,12 +501,15 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              The cheapest Japan eSIM for 10 days is {planName(tenDayFrom)} at {planPrice(tenDayFrom)}, and the
-              cheapest unlimited plan still valid on day ten is{" "}
-              {cheapestUnlimitedRow
-                ? `${getProvider(cheapestUnlimitedRow.id).name}'s ${cheapestUnlimitedRow.plan.name} at ${formatUsd(cheapestUnlimitedRow.plan.priceUsd)}`
-                : "listed in the unlimited table below"}
+              A Japan eSIM for 10 days needs about {NORMAL_GB} GB of data: {LIGHT_GB} GB for maps and messaging
+              only, {NORMAL_GB} GB with video calls and some streaming, {HEAVY_GB} GB if you tether a laptop.
             </strong>{" "}
+            The cheapest {NORMAL_GB} GB plan valid for all ten days is {planName(normalPick)} at{" "}
+            {planPrice(normalPick)}, plans of any size start at {planPrice(tenDayFrom)} ({planName(tenDayFrom)}),
+            and the cheapest unlimited plan still valid on day ten is{" "}
+            {cheapestUnlimitedRow
+              ? `${getProvider(cheapestUnlimitedRow.id).name}'s ${cheapestUnlimitedRow.plan.name} at ${formatUsd(cheapestUnlimitedRow.plan.priceUsd)}`
+              : "listed in the unlimited table below"}{" "}
             (prices checked {pricesCheckedAt}).
           </p>
           <p className={styles.bodyText}>
@@ -613,9 +622,10 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
         {/* Sizing */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The arithmetic</span>
-          <h2 className={styles.sectionTitle}>Is 10GB enough for 10 days in Japan?</h2>
+          <h2 className={styles.sectionTitle}>How much data do I need for 10 days in Japan?</h2>
           <p className={styles.bodyText}>
-            <strong>Yes, for most trips.</strong> 10 GB is 1 GB a day — enough for maps, messaging,
+            <strong>About {NORMAL_GB} GB for most trips</strong> ({LIGHT_GB} GB light, {HEAVY_GB} GB heavy) — so
+            yes, 10 GB is enough for 10 days in Japan. 10 GB is 1 GB a day — enough for maps, messaging,
             photo uploads, video calls and some streaming. Only a tethered laptop or daily video on
             trains needs more ({HEAVY_GB} GB); the cheapest 10 GB plan that lasts all ten days is{" "}
             {planName(normalPick)} at {planPrice(normalPick)}.

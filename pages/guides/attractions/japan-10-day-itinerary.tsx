@@ -2941,6 +2941,13 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
 
         <EsimCtaBottom />
 
+        {/* C01 (8 Dec 2026): contextual link. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            For data on this route, <Link href="/guides/esim/japan-esim-10-days" style={{ color: "var(--red)", fontWeight: 600 }}>how much data you need for 10 days in Japan</Link> works out at about 10 GB, with the cheapest plans that stay valid all ten days.
+          </p>
+        </section>
+
         {/* FAQ */}
         <section id="faq" className={styles.faqSection}>
           <span className={styles.sectionLabel}>FAQ</span>
@@ -3105,7 +3112,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan eSIM 10 Days: How Much Data Do You Need?</p>
+                <p className={styles.relatedTitle}>Japan eSIM for 10 Days 2026: How Much Data (GB) You Need</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

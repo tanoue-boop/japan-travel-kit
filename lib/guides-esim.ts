@@ -214,7 +214,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-10-days",
     badge: "Guide",
-    title: "Japan eSIM 10 Days: How Much Data Do You Need?",
+    title: "Japan eSIM for 10 Days 2026: How Much Data (GB) You Need",
     desc: "5 GB for maps and messaging, 10 GB for normal use, 15 GB with a tethered laptop — and the plans that cover ten days on validity as well as on data, since 3, 5, 7, 15 and 30 days is what providers actually sell.",
     group: "trip",
     city: "other",
@@ -230,7 +230,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-students",
     badge: "Guide",
-    title: "Japan eSIM for Students (2026): Cheapest Data for Study Trips",
+    title: "Japan eSIM for Students (1–3 Months) 2026: Price per Month",
     desc: "For study trips, exchanges and language courses up to 3 months: how many GB, what it costs for 1, 3 or 6 months, and when you need a Japanese number or a monthly SIM instead.",
     group: "trip",
     city: "other",
