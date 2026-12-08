@@ -334,8 +334,8 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
           <h2 className={styles.sectionTitle}>삿포로까지 JR 패스나 홋카이도 레일패스를 쓸 수 있나요?</h2>
           <p className={styles.bodyText}>
             네. 쾌속 에어포트는 JR 홋카이도 열차이므로 두 패스 모두 사용할 수 있지만, 민간 회사가 운행하는 공항버스에는 쓸 수 없습니다. 패스가 이득인지는 따로 따져 봐야 합니다.{" "}
-            <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>
-              홋카이도 레일패스(영어)
+            <Link href="/ko/guides/transport/hokkaido-rail-pass" style={linkStyle}>
+              홋카이도 레일패스
             </Link>
             는 미리 구매하면 5일 ¥22,000(JR 홋카이도, {CHECKED})이고 공항 구간은 편도 ¥1,230이므로, 오타루, 아사히카와, 하코다테, 또는 오타루를 거쳐 니세코 방면으로 가는 열차처럼 JR 열차로 장거리 이동하는 일정이 있어야 경제적입니다. 전국 JAPAN RAIL PASS는 7일 ¥53,000({JRP_CHECKED})으로, 같은 주에 혼슈에서 신칸센을 이용할 일정이 있을 때만 경제적입니다.
           </p>
@@ -411,7 +411,7 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
           items={[
             { href: "/ko/guides/transport/sapporo-to-niseko-transfer", title: "겨울철 삿포로에서 니세코 가는 법: 스키 버스, 열차, 픽업" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "삿포로 3일 일정(영어)" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스(2026): 가격과 이득인 경우(영어)" },
+            { href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스(2026): 가격과 이득인 경우" },
             { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제 투어" },
             { href: "/ko/guides/attractions/hokkaido-7-day-itinerary", title: "홋카이도 7일 일정" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일치기(영어)" },

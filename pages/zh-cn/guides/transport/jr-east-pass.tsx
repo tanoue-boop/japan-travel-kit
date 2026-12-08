@@ -691,7 +691,7 @@ export default function ZhCnJrEastPassPage({ updated }: { updated: PageUpdated }
             { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：新价格与是否划算（英文）" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "东京到金泽新干线（2026）：时间、价格与周游券（英文）" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券（2026）：价格与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券（2026）：价格与是否划算" },
             { href: "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "东京到GALA汤泽 2026-27：新干线时间・票价・开放日" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "东京出发轻井泽一日游（英文）" },
             { href: "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour", title: "地狱谷野猿公苑（2027）：东京出发一日游与交通" },

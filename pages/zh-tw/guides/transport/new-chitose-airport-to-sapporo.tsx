@@ -332,8 +332,8 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
           <h2 className={styles.sectionTitle}>到札幌可以用 JR Pass 或北海道鐵路周遊券嗎？</h2>
           <p className={styles.bodyText}>
             可以。兩者都適用於機場快速列車，因為它是 JR 北海道的列車；但都不適用於民營公司經營的機場巴士。划不划算則要另外計算。
-            <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>
-              北海道鐵路周遊券（英文）
+            <Link href="/zh-tw/guides/transport/hokkaido-rail-pass" style={linkStyle}>
+              北海道鐵路周遊券
             </Link>
             事先購買 5 日券 ¥22,000（JR 北海道，{CHECKED}），而機場單程是 ¥1,230，所以要有較長的 JR 行程才划算：小樽、旭川、函館，或經小樽搭 JR 列車前往二世古方向。全國版 JAPAN RAIL PASS 7 日券 ¥53,000（{JRP_CHECKED}），只有同一週還要在本州搭新幹線時才值得考慮。
           </p>
@@ -409,7 +409,7 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
           items={[
             { href: "/zh-tw/guides/transport/sapporo-to-niseko-transfer", title: "冬季札幌到二世谷：滑雪巴士、JR 列車與接送" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "札幌 3 天行程（英文）" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "北海道鐵路周遊券（2026）：價格與是否划算（英文）" },
+            { href: "/zh-tw/guides/transport/hokkaido-rail-pass", title: "北海道鐵路周遊券（2026）：價格與是否划算" },
             { href: "/zh-tw/guides/attractions/sapporo-snow-festival-tours", title: "札幌雪祭" },
             { href: "/zh-tw/guides/attractions/hokkaido-7-day-itinerary", title: "北海道 7 天行程" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日遊（英文）" },

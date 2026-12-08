@@ -713,7 +713,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Forest ฟุกุโอกะ 2026: ราคาและเวลาที่ใช้ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: 7, 14 และ 21 วัน และคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "ชินคันเซ็นโอซาก้า–ฮิโรชิมา (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass 2026: ราคาและคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass 2026: ราคาและคุ้มไหม" },
             { href: "/guides/transport", title: "คู่มือการเดินทางเพิ่มเติม (ภาษาอังกฤษ)" },
           ]}
         />

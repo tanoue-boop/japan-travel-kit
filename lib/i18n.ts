@@ -1221,6 +1221,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน",
     thLabel: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-08 (task jtk-20261207-TR03): Hokkaido Rail Pass, 39 impressions / position 9.5
+  // in 28 days on the English page. Pass names as JR Hokkaido's own localized pages write them:
+  // 홋카이도 레일 패스 (jrhokkaido.co.jp/global/korean), 北海道鐵路周遊券 (global/chinese),
+  // 北海道铁路周游券 (global/cn); Thai guides keep the Latin name (trvlogue.com/th, th.trip.com).
+  {
+    en: "/guides/transport/hokkaido-rail-pass",
+    zhTw: "/zh-tw/guides/transport/hokkaido-rail-pass",
+    zhTitle: "JR 北海道鐵路周遊券 2026：5 日 ¥22,000，價格與是否划算",
+    zhLabel: "JR 北海道鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/hokkaido-rail-pass",
+    zhCnTitle: "JR 北海道铁路周游券 2026：5 日 ¥22,000，价格与是否划算",
+    zhCnLabel: "JR 北海道铁路周游券",
+    ko: "/ko/guides/transport/hokkaido-rail-pass",
+    koTitle: "JR 홋카이도 레일패스 2026: 5일 ¥22,000, 가격과 본전 계산",
+    koLabel: "JR 홋카이도 레일패스",
+    th: "/th/guides/transport/hokkaido-rail-pass",
+    thTitle: "JR Hokkaido Rail Pass 2026: ราคา 5 วัน ¥22,000 คุ้มไหม",
+    thLabel: "JR Hokkaido Rail Pass",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

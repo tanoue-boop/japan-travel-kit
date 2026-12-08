@@ -327,8 +327,8 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
           <h2 className={styles.sectionTitle}>ใช้ JR Pass หรือ Hokkaido Rail Pass ไปซัปโปโรได้ไหม?</h2>
           <p className={styles.bodyText}>
             ได้ ทั้งสองพาสใช้กับ Rapid Airport ได้เพราะเป็นรถไฟของ JR Hokkaido แต่ใช้กับรถบัสสนามบินซึ่งเป็นของบริษัทเอกชนไม่ได้ ส่วนจะคุ้มค่าหรือไม่เป็นอีกเรื่องหนึ่ง{" "}
-            <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>
-              Hokkaido Rail Pass (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/hokkaido-rail-pass" style={linkStyle}>
+              Hokkaido Rail Pass
             </Link>{" "}
             ราคา ¥22,000 สำหรับ 5 วันเมื่อซื้อล่วงหน้า (JR Hokkaido, {CHECKED}) เมื่อเทียบกับค่าโดยสารไปสนามบินเที่ยวละ ¥1,230 จึงคุ้มค่าเฉพาะเมื่อมีแผนเดินทางด้วยรถไฟ JR ในระยะทางที่ไกลกว่านั้น เช่น โอตารุ อาซาฮิกาวะ ฮาโกดาเตะ หรือรถไฟผ่านโอตารุไปทางนิเซโกะ ส่วน Japan Rail Pass ทั่วประเทศ ¥53,000 สำหรับ 7 วัน ({JRP_CHECKED}) เหมาะเฉพาะเมื่อสัปดาห์เดียวกันมีการนั่งชินคันเซ็นบนเกาะฮอนชูด้วย
           </p>
@@ -399,7 +399,7 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
           items={[
             { href: "/th/guides/transport/sapporo-to-niseko-transfer", title: "ซัปโปโรไปนิเซโกะในฤดูหนาว: รถบัสสกี รถไฟ และรถรับส่ง" },
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "แผนเที่ยวซัปโปโร 3 วัน (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคาและคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคาและคุ้มไหม" },
             { href: "/th/guides/attractions/sapporo-snow-festival-tours", title: "เทศกาลหิมะซัปโปโร" },
             { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "เที่ยวฮอกไกโด 7 วัน" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "ทริปสกีหนึ่งวันจากซัปโปโร (ภาษาอังกฤษ)" },

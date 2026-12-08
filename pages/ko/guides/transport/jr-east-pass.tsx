@@ -805,7 +805,7 @@ export default function KoJrEastPassPage({ updated }: { updated: PageUpdated }) 
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 새 가격과 살 만할까(영어)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄–가나자와 신칸센(2026): 시간, 가격, 패스(영어)" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일 패스(2026): 가격과 살 만할까(영어)" },
+            { href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일 패스(2026): 가격과 살 만할까" },
             { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(영어)" },
             { href: "/ko/guides/attractions/jigokudani-snow-monkey-tour", title: "지고쿠다니 원숭이 공원(2027): 도쿄 출발 투어" },

@@ -715,7 +715,7 @@ export default function ZhCnJrKyushuRailPassPage({ updated }: { updated: PageUpd
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福冈森林门票 2026：价格与参观时长（英文）" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 价格 2026：7、14、21 天费用与是否划算（英文）" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "大阪到广岛新干线（英文）" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券 2026：价格与是否划算（英文）" },
+            { href: "/zh-cn/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券 2026：价格与是否划算" },
             { href: "/guides/transport", title: "更多交通攻略（英文）" },
           ]}
         />

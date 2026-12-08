@@ -698,7 +698,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่ และคุ้มไหม (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "ชินคันเซ็นโตเกียว–คานาซาวะ (2026): เวลา ราคา พาส (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคา และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคา และคุ้มไหม" },
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะไปกลับจากโตเกียว (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/jigokudani-snow-monkey-tour", title: "ลิงหิมะจิโกกุดานิ 2027: ทัวร์จากโตเกียว" },

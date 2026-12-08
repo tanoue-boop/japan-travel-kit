@@ -369,7 +369,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <h2 className={styles.sectionTitle}>삿포로에서 니세코까지 열차가 있나요?</h2>
           <p className={styles.bodyText}>
             있지만 직통 열차는 없으며 오타루에서 환승해야 합니다. 삿포로에서 오타루까지 쾌속 열차로 약 32분, 이어서 보통열차로 약 90분 가면 굿찬역과 니세코역에 도착하며, 두 역에서 스키장까지는 버스나 택시로 이동합니다. Niseko United는 오타루 이후 열차 운행 편수가 적다고 안내하므로 출발 전에 환승 시각을 확인하세요. JR 홋카이도는 굿찬과 니세코까지 가는 승차권에 IC 카드를 사용할 수 없다고 안내합니다. 종이 승차권을 사거나{" "}
-            <Link href="/guides/transport/hokkaido-rail-pass" hrefLang="en" style={linkStyle}>홋카이도 레일패스(영어)</Link>로 탑승하세요. JR 홋카이도 운임표에 굿찬과 니세코가 없어 이 페이지에는 열차 운임을 싣지 않았습니다. 폭설이 내리는 날에는 출발 전에 {ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 홋카이도 운행 정보")}를 확인하세요.
+            <Link href="/ko/guides/transport/hokkaido-rail-pass" style={linkStyle}>홋카이도 레일패스</Link>로 탑승하세요. JR 홋카이도 운임표에 굿찬과 니세코가 없어 이 페이지에는 열차 운임을 싣지 않았습니다. 폭설이 내리는 날에는 출발 전에 {ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 홋카이도 운행 정보")}를 확인하세요.
           </p>
         </section>
 

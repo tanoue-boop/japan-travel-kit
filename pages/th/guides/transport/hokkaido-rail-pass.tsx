@@ -1,0 +1,647 @@
+import type { ReactNode } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import styles from "../../../../styles/BestEsimJapan.module.css";
+import { seoTags } from "../../../../components/IntlSeo";
+import {
+  KLOOK_REL,
+  Breadcrumb,
+  Disclosure,
+  FaqList,
+  Related,
+  TRAIL_BASE,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  type Crumb,
+  type FaqItem,
+} from "../../../../components/IntlChrome";
+import KlookLink from "../../../../components/KlookLink";
+import KlookTourPicks from "../../../../components/KlookTourPicks";
+import HotelStayBlock from "../../../../components/HotelStayBlock";
+import {
+  furanoBieiBluePondDayTour,
+  japanWinterStayAreas,
+  jrHokkaidoRailPass,
+  klookEsim,
+  newChitoseAirportTransfers,
+  otaruSnowParkDayTour,
+  sapporoFuranoAreaPass,
+} from "../../../../lib/klook-links";
+import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
+import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
+import { articleJsonLd } from "../../../../lib/structured-data";
+import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+
+// Thai edition of /guides/transport/hokkaido-rail-pass, as of 2026-12-08 (task
+// jtk-20261207-TR03). Same sections, tables, FAQ (10) and Klook CTAs as the English page, in the
+// same order. Every price, date and source is the English page's (JR Hokkaido, checked 3 Nov 2026);
+// nothing added and no first-hand claims.
+// Title term: JR Hokkaido Rail Pass, kept in Latin script the way Thai guides write it
+// (trvlogue.com/th "JR Pass Hokkaido ... คุ้มไหม", th.trip.com "JR PASS ฮอกไกโด",
+// 12go.asia/th "บัตรโดยสารรถไฟ JR Hokkaido"), with บัตรรถไฟเจอาร์ฮอกไกโด alongside and คุ้มไหม as
+// the question Thai results ask.
+// Klook ad id: the spare list in data/klook-adids.json was empty on 8 Dec 2026, so the page
+// publishes on the ?aid=119070 fallback.
+
+const LOCALE = "th" as const;
+const ROUTE = "/th/guides/transport/hokkaido-rail-pass";
+const TITLE = "JR Hokkaido Rail Pass 2026: ราคา 5 วัน ¥22,000 คุ้มไหม";
+const H1 = "JR Hokkaido Rail Pass (2026): ราคา รถไฟที่ใช้ได้ และคุ้มไหม";
+const DESC =
+  "JR Hokkaido Rail Pass (บัตรรถไฟเจอาร์ฮอกไกโด) ซื้อล่วงหน้า 5 วัน ¥22,000 7 วัน ¥28,000 10 วัน ¥37,000 ใช้กับรถไฟขบวนไหนได้ ทำไมใช้กับชินคันเซ็นไม่ได้ และแผนการเดินทางแบบไหนที่เริ่มคุ้ม";
+
+const CHECKED_ISO = "2026-11-03";
+const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
+
+const PASS_5 = "¥22,000";
+const PASS_7 = "¥28,000";
+const PASS_10 = "¥37,000";
+
+const PASS_URL = klookFor(jrHokkaidoRailPass.url, LOCALE);
+const AREA_URL = klookFor(sapporoFuranoAreaPass.url, LOCALE);
+const ESIM_URL = klookFor(klookEsim.url, LOCALE);
+const TRANSFER_URL = klookFor(newChitoseAirportTransfers.url, LOCALE);
+const FURANO_TOUR_URL = klookFor(furanoBieiBluePondDayTour.url, LOCALE);
+const SAPPORO_HOTELS_URL = klookFor(japanWinterStayAreas[6].url, LOCALE);
+
+const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+const sourceLink = { color: "var(--text)", fontWeight: 600 } as const;
+const muted = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+
+/** ตาราง 1: ราคาอย่างเป็นทางการของ JR Hokkaido */
+const priceRows = [
+  { type: "5 วันติดต่อกัน", adultPre: PASS_5, adultStation: "¥23,000", childPre: "¥11,000", childStation: "¥11,500" },
+  { type: "7 วันติดต่อกัน", adultPre: PASS_7, adultStation: "¥29,000", childPre: "¥14,000", childStation: "¥14,500" },
+  { type: "10 วันติดต่อกัน", adultPre: PASS_10, adultStation: "¥38,000", childPre: "¥18,500", childStation: "¥19,000" },
+];
+
+/** ตาราง 2: พาสใช้กับอะไรได้บ้าง */
+const coverageRows = [
+  {
+    service: "รถไฟด่วนพิเศษ รถไฟเร็ว และรถไฟท้องถิ่นของ JR Hokkaido",
+    allowed: "✓ ใช้ได้",
+    note: "นั่งตู้โดยสารชั้นปกติได้ทั้งแบบระบุที่นั่งและไม่ระบุที่นั่ง ตอนนี้รถไฟด่วนพิเศษเป็นแบบระบุที่นั่งทั้งหมด จึงต้องรับตั๋วที่นั่งก่อนขึ้นรถ โดยไม่มีค่าใช้จ่ายเพิ่ม",
+  },
+  {
+    service: "Rapid Airport (สนามบินนิวชิโตเสะ ⇄ ซัปโปโร ⇄ โอตารุ)",
+    allowed: "✓ ใช้ได้",
+    note: "ช่วงสนามบินราคาปกติเที่ยวละ ¥1,230 แบบไม่ระบุที่นั่ง จึงเริ่มใช้พาสได้ตั้งแต่เดินทางถึงสนามบิน",
+  },
+  {
+    service: "รถบัส JR Hokkaido บางสาย",
+    allowed: "△ บางสาย",
+    note: "JR Hokkaido ระบุสายที่ใช้ได้ไว้ในไฟล์ PDF ไม่รวมรถบัสระหว่างเมืองและรถบัสเสริมพิเศษ",
+  },
+  {
+    service: "ฮอกไกโดชินคันเซ็น (สถานีชินฮาโกดาเตะโฮคุโตะลงไปทางใต้)",
+    allowed: "✗ ใช้ไม่ได้",
+    note: "JR Hokkaido ระบุชัดว่าไม่รวม ชินฮาโกดาเตะโฮคุโตะไปโตเกียวต้องซื้อตั๋วแยก ราคาปกติ ¥23,760",
+  },
+  {
+    service: "Green Car (ตู้ชั้นหนึ่ง)",
+    allowed: "✗ จ่ายเพิ่ม",
+    note: "ต้องจ่ายค่ารถไฟด่วนพิเศษและค่า Green Car เพิ่มจากพาส",
+  },
+  {
+    service: "รถไฟใต้ดินซัปโปโร รถราง และ South Hokkaido Railway",
+    allowed: "✗ ใช้ไม่ได้",
+    note: "พาสใช้ได้เฉพาะภายในประตูตรวจตั๋วของ JR ในตัวเมืองซัปโปโรยังต้องใช้บัตร Kitaca/Suica หรือตั๋วรถไฟใต้ดิน 1 วัน",
+  },
+  {
+    service: "SL Fuyu-no-Shitsugen (รถไฟจักรไอน้ำฤดูหนาว)",
+    allowed: "✗ จ่ายค่าที่นั่งเพิ่ม",
+    note: "JR Hokkaido กำหนดค่าที่นั่งแบบระบุที่นั่งแยกสำหรับขบวนนี้",
+  },
+];
+
+/** ตาราง 3: ค่าโดยสารปกติที่ใช้คำนวณ ทั้งหมดเป็นเที่ยวเดียว */
+const fareRows = [
+  { journey: "สนามบินนิวชิโตเสะ → ซัปโปโร (Rapid Airport ไม่ระบุที่นั่ง)", fare: "¥1,230", note: "ตู้ u-Seat แบบระบุที่นั่ง ¥2,230" },
+  { journey: "ซัปโปโร → โอตารุ (Rapid Airport ไม่ระบุที่นั่ง)", fare: "¥800", note: "แบบระบุที่นั่ง ¥1,800" },
+  { journey: "ซัปโปโร → อาซาฮิคาวะ (รถไฟด่วนพิเศษ Lilac / Kamui)", fare: "¥5,440", note: "1 ชม. 25 นาทีตามเส้นทางตัวอย่างของ JR Hokkaido" },
+  { journey: "ซัปโปโร → ฟุราโนะ (Furano Lavender Express)", fare: "¥5,440", note: "วิ่งเฉพาะฤดูร้อน ราว 2 ชม. รถไฟท้องถิ่นอาซาฮิคาวะ–ฟุราโนะ ¥1,380 อาซาฮิคาวะ–บิเอะ ¥680" },
+  { journey: "ซัปโปโร → โนโบริเบ็ตสึ (รถไฟด่วนพิเศษ Hokuto / Suzuran)", fare: "¥4,890", note: "โทยะ ¥6,690" },
+  { journey: "ซัปโปโร → ฮาโกดาเตะ (รถไฟด่วนพิเศษ Hokuto)", fare: "¥9,770", note: "เส้นทางเดียวที่ช่วยให้พาสคุ้มได้มากที่สุด" },
+  { journey: "ซัปโปโร → คุชิโระ (รถไฟด่วนพิเศษ Ozora)", fare: "¥10,320", note: "โอบิฮิโระ ¥8,120" },
+  { journey: "ซัปโปโร → อาบาชิริ (รถไฟด่วนพิเศษ Okhotsk)", fare: "¥10,870", note: "ไปชายฝั่งน้ำแข็งลอยในฤดูหนาว" },
+  { journey: "ซัปโปโร → วักกาไน (รถไฟด่วนพิเศษ Soya)", fare: "¥14,420", note: "เหนือสุดของฮอกไกโด เที่ยวเดียวก็เท่ากับสองในสามของราคาพาส 5 วันแล้ว" },
+];
+
+/** ตาราง 4: คำนวณความคุ้มจากแผนการเดินทางจริง 4 แบบ */
+const worthRows = [
+  {
+    plan: "5 วัน: ไปกลับสนามบิน ไปกลับฮาโกดาเตะ ไปกลับอาซาฮิคาวะ",
+    normal: "¥32,880",
+    pass: `${PASS_5} (พาส 5 วัน)`,
+    verdict: "✓ ประหยัด ¥10,880",
+    why: "¥1,230 × 2 + ¥9,770 × 2 + ¥5,440 × 2 แค่ไปกลับฮาโกดาเตะก็ ¥19,540 แล้ว",
+  },
+  {
+    plan: "7 วัน: ไปกลับสนามบิน ไปกลับฮาโกดาเตะ ไปกลับคุชิโระ ไปกลับอาซาฮิคาวะ",
+    normal: "¥53,520",
+    pass: `${PASS_7} (พาส 7 วัน)`,
+    verdict: "✓ ประหยัด ¥25,520",
+    why: "ถ้ามีเส้นทางไกลไปทางตะวันออกและทางใต้ พาสทั้งเกาะคุ้มที่สุด",
+  },
+  {
+    plan: "พักซัปโปโร 4 วัน: สนามบิน โอตารุ ฟุราโนะและบิเอะ อาซาฮิคาวะ",
+    normal: "¥29,270",
+    pass: "¥11,000 (Sapporo–Furano Area Pass)",
+    verdict: "Area Pass คุ้มกว่า",
+    why: "ตัวอย่างการคำนวณของ JR Hokkaido เอง พาสทั้งเกาะ 5 วันก็คุ้ม แต่ Area Pass ราคาเพียงครึ่งเดียว",
+  },
+  {
+    plan: "พักซัปโปโร สนามบินกับเที่ยวโอตารุ 1 วัน",
+    normal: "¥4,060",
+    pass: `${PASS_5} (พาส 5 วัน)`,
+    verdict: "✗ ไม่ต้องซื้อ",
+    why: "¥1,230 × 2 + ¥800 × 2 จ่ายตามจริงด้วยบัตร IC ถูกกว่า",
+  },
+];
+
+/** ตาราง 5: พาสที่มักสับสนกัน */
+const passRows = [
+  {
+    pass: "JR Hokkaido Rail Pass",
+    price: `${PASS_5} / ${PASS_7} / ${PASS_10} (5 / 7 / 10 วัน)`,
+    covers: "JR Hokkaido ทุกสายยกเว้นฮอกไกโดชินคันเซ็น และรถบัส JR Hokkaido บางสาย",
+    pick: "แผนการเดินทางที่ไปไกลกว่าเส้นทางซัปโปโร–อาซาฮิคาวะ เช่น ฮาโกดาเตะ คุชิโระ อาบาชิริ วักกาไน",
+  },
+  {
+    pass: "Sapporo–Furano Area Pass",
+    price: "4 วัน ¥11,000",
+    covers: "สนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิคาวะ บิเอะ ฟุราโนะ ไม่รวมโทมามุและรถบัส JR",
+    pick: "พักซัปโปโรแล้วไปฟุราโนะ บิเอะ หรืออาซาฮิคาวะ",
+  },
+  {
+    pass: "Sapporo–Noboribetsu Area Pass",
+    price: "4 วัน ¥10,000",
+    covers: "สนามบินนิวชิโตเสะ ซัปโปโร โอตารุ โนโบริเบ็ตสึ ไม่รวมโทยะและรถบัส JR",
+    pick: "พักซัปโปโรแล้วไปค้างออนเซ็นโนโบริเบ็ตสึ 1 คืน",
+  },
+  {
+    pass: "JAPAN RAIL PASS (ทั่วประเทศ)",
+    price: "¥53,000 / ¥84,000 / ¥105,000 (7 / 14 / 21 วัน)",
+    covers: "JR ทั่วประเทศ รวมฮอกไกโดชินคันเซ็น",
+    pick: "เฉพาะเมื่อเดินทางทางบกจากฮนชูมาฮอกไกโดในทริปเดียวกัน",
+  },
+];
+
+const buySteps = [
+  {
+    title: "ซื้อก่อนเดินทาง หรือซื้อที่สถานีในฮอกไกโด",
+    desc: `ถ้าซื้อล่วงหน้าผ่านเว็บไซต์ JR-EAST Train Reservation บริษัทนำเที่ยวนอกญี่ปุ่น หรือช่องทางซื้ออย่าง Klook จะถูกกว่าซื้อที่สถานี ¥1,000 (เด็ก ¥500) JR Hokkaido ยังขายที่เคาน์เตอร์ที่กำหนดและเครื่องขายตั๋วที่อ่านพาสปอร์ตได้ในสถานีสนามบินนิวชิโตเสะและสถานีซัปโปโร ตรวจสอบข้อมูลเมื่อ ${CHECKED}`,
+  },
+  {
+    title: "รับพาสด้วยพาสปอร์ตตัวจริง",
+    desc: "JR Hokkaido กำหนดให้แสดงพาสปอร์ตที่ยังไม่หมดอายุ ใช้บัตรผู้พำนักหรือสำเนาพาสปอร์ตไม่ได้ ใบยืนยันการจองที่ซื้อล่วงหน้าต้องนำไปแลกที่เคาน์เตอร์หรือเครื่องที่กำหนด นักเดินทางส่วนใหญ่แลกที่สถานีสนามบินนิวชิโตเสะ",
+  },
+  {
+    title: "เลือกวันเริ่มใช้ให้ดี เพราะเปลี่ยนภายหลังไม่ได้",
+    desc: "พาส 5, 7 หรือ 10 วันนับต่อเนื่องจากวันเริ่มใช้ที่คุณเลือก และ JR Hokkaido ระบุว่าเปลี่ยนวันเริ่มใช้ไม่ได้ ไม่มีแบบเลือกวันใช้เอง",
+  },
+  {
+    title: "รับตั๋วที่นั่งก่อนขึ้นรถไฟด่วนพิเศษทุกขบวน",
+    desc: "รถไฟด่วนพิเศษเป็นแบบระบุที่นั่งทั้งหมด ต้องมีตั๋วที่นั่งก่อนขึ้นรถ ผู้ถือพาสไม่ต้องจ่ายเพิ่ม รับได้ที่เครื่องขายตั๋วหรือเคาน์เตอร์",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  {
+    q: "JR Hokkaido Rail Pass ราคาเท่าไร?",
+    a: "ผู้ใหญ่ซื้อล่วงหน้า 5 วันติดต่อกัน ¥22,000 7 วัน ¥28,000 และ 10 วัน ¥37,000 ถ้าซื้อที่สถานีในฮอกไกโดจะแพงขึ้น ¥1,000 เป็น ¥23,000, ¥29,000 และ ¥38,000 เด็กอายุ 6 ถึง 11 ปีซื้อล่วงหน้า ¥11,000, ¥14,000 และ ¥18,500 ราคาอย่างเป็นทางการของ JR Hokkaido ตรวจสอบข้อมูลเมื่อ 3 พฤศจิกายน 2026",
+  },
+  {
+    q: "JR Hokkaido Rail Pass คุ้มไหม?",
+    a: "คุ้มถ้าเดินทางออกไปไกลจากซัปโปโร ไปกลับซัปโปโร–ฮาโกดาเตะราคาปกติ ¥19,540 ถ้า 5 วันรวมไปกลับอาซาฮิคาวะและช่วงสนามบินด้วย จะเป็น ¥32,880 มากกว่าพาส ¥22,000 อยู่ ¥10,880 แต่ไม่คุ้มถ้าเที่ยวแค่เส้นทางซัปโปโร–โอตารุ–ฟุราโนะ–อาซาฮิคาวะ เพราะ Sapporo–Furano Area Pass ราคา ¥11,000 ถูกกว่า ตัวอย่างของ JR Hokkaido เองคำนวณ 4 วันแบบนี้ไว้ที่ ¥29,270 ตามราคาปกติ",
+  },
+  {
+    q: "JR Hokkaido Rail Pass ใช้กับชินคันเซ็นได้ไหม?",
+    a: "ไม่ได้ JR Hokkaido ระบุชัดว่าไม่รวมฮอกไกโดชินคันเซ็น ชินฮาโกดาเตะโฮคุโตะไปชินอาโอโมริหรือโตเกียวจึงต้องซื้อตั๋วแยก ไปโตเกียวราคาปกติ ¥23,760 ส่วน JAPAN RAIL PASS แบบทั่วประเทศใช้กับฮอกไกโดชินคันเซ็นได้",
+  },
+  {
+    q: "ซื้อและรับ JR Hokkaido Rail Pass ได้ที่ไหน?",
+    a: "ซื้อล่วงหน้าผ่าน JR-EAST Train Reservation บริษัทนำเที่ยวนอกญี่ปุ่น หรือช่องทางซื้ออย่าง Klook หรือซื้อที่สถานีในฮอกไกโดโดยจ่ายเพิ่ม ¥1,000 รับหรือซื้อได้ที่เคาน์เตอร์ที่กำหนดหรือเครื่องขายตั๋วที่อ่านพาสปอร์ตได้ JR Hokkaido ระบุว่าเครื่องเหล่านี้อยู่ที่สถานีสนามบินนิวชิโตเสะและสถานีซัปโปโร ต้องใช้พาสปอร์ตตัวจริง ใช้สำเนาหรือบัตรผู้พำนักไม่ได้",
+  },
+  {
+    q: "ควรเลือก JR Hokkaido Rail Pass หรือ Sapporo–Furano Area Pass?",
+    a: "เลือก Sapporo–Furano Area Pass ราคา ¥11,000 ถ้าทุกการเดินทางใน 4 วันอยู่บนเส้นทางระหว่างสนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิคาวะ บิเอะ และฟุราโนะ เลือก JR Hokkaido Rail Pass ถ้าแผนการเดินทางมีฮาโกดาเตะ โนโบริเบ็ตสึ โทยะ คุชิโระ อาบาชิริ หรือวักกาไน หรือต้องใช้มากกว่า 4 วัน",
+  },
+  {
+    q: "JR Hokkaido Rail Pass ใช้ติดต่อกันหรือเลือกวันได้?",
+    a: "ใช้ติดต่อกัน JR Hokkaido ขายเฉพาะแบบ 5, 7 และ 10 วันติดต่อกัน เริ่มจากวันที่คุณเลือก และเปลี่ยนวันเริ่มใช้ภายหลังไม่ได้",
+  },
+  {
+    q: "JR Hokkaido Rail Pass รวมการจองที่นั่งไหม?",
+    a: "รวม นั่งตู้โดยสารชั้นปกติแบบระบุที่นั่งได้โดยไม่ต้องจ่ายเพิ่ม รถไฟด่วนพิเศษในฮอกไกโดเป็นแบบระบุที่นั่งทั้งหมด จึงต้องมีตั๋วที่นั่งก่อนขึ้นรถ ที่นั่ง Green Car ต้องจ่ายค่ารถไฟด่วนพิเศษและค่า Green Car เพิ่ม",
+  },
+  {
+    q: "ใช้กับรถไฟใต้ดินซัปโปโรหรือรถบัสได้ไหม?",
+    a: "ใช้กับรถไฟใต้ดินซัปโปโร รถราง และ South Hokkaido Railway ไม่ได้ รถบัส JR Hokkaido บางสายใช้ได้ แต่รถบัสระหว่างเมืองและรถบัสเสริมพิเศษใช้ไม่ได้ ส่วน Area Pass ทั้งสองแบบใช้กับรถบัส JR Hokkaido ไม่ได้เลย",
+  },
+  {
+    q: "ใครซื้อได้ และเด็กเล็กต้องมีพาสไหม?",
+    a: "JR Hokkaido ขายให้ผู้ถือพาสปอร์ตที่ไม่ใช่ญี่ปุ่นทุกคน หน้าจองของ Klook ระบุเพิ่มว่าผู้มีถิ่นพำนักถาวรในญี่ปุ่นซื้อผ่าน Klook ไม่ได้ เด็กอายุ 6 ถึง 11 ปีจ่ายราคาเด็ก และหน้าจองของ Klook ระบุว่าเด็กอายุ 0 ถึง 5 ปีเดินทางฟรีถ้าไม่ใช้ที่นั่ง",
+  },
+  {
+    q: "JR Hokkaido Rail Pass ถูกกว่า JR Pass ไหม?",
+    a: "ถูกกว่ามากถ้าเที่ยวแค่ฮอกไกโด พาส 7 วัน ¥28,000 เทียบกับ JAPAN RAIL PASS ทั่วประเทศ 7 วัน ¥53,000 หลังปรับราคา 1 ตุลาคม 2026 JR Pass จะคุ้มก็ต่อเมื่อเดินทางทางบกจากฮนชูด้วย เพราะใช้กับฮอกไกโดชินคันเซ็นได้",
+  },
+];
+
+const tours = [
+  withKlookLocale(jrHokkaidoRailPass, LOCALE, {
+    title: "JR Hokkaido Rail Pass",
+    desc: "พาสทั้งเกาะของ JR Hokkaido ทั้งแบบใช้ติดต่อกันและแบบเลือกวัน เหมาะสำหรับเทียบราคาเมื่อบินเข้านิวชิโตเสะและเดินทางภายในฮอกไกโดโดยไม่ลงไปฮนชู",
+  }),
+  withKlookLocale(furanoBieiBluePondDayTour, LOCALE, {
+    title: "ทัวร์ 1 วันจากซัปโปโร: ฟุราโนะ บิเอะ บ่อน้ำสีฟ้า และชิกิไซโนะโอกะ",
+    desc: "ทัวร์ 1 วันในแผ่นดินที่ไปบ่อน้ำสีฟ้าชิโรกาเนะและเนินดอกไม้ชิกิไซโนะโอกะ มีนั่งรถแทรกเตอร์และเวิร์กช็อปทำหมอนลาเวนเดอร์รวมอยู่ในการจอง",
+  }),
+  withKlookLocale(otaruSnowParkDayTour, LOCALE, {
+    title: "ทัวร์ 1 วัน โอตารุ Shiroi Koibito Park และสวนหิมะ",
+    desc: "ทัวร์ 1 วันในฮอกไกโดที่รวมคลองโอตารุและนาฬิกาไอน้ำ Shiroi Koibito Park และจุดเล่นหิมะ",
+  }),
+];
+
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: "JR Hokkaido Rail Pass" }];
+
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
+
+function Table({ head, children }: { head: string[]; children: ReactNode }) {
+  return (
+    <div className={styles.tableWrap}>
+      <div className={styles.tableScroll}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              {head.map((h) => (
+                <th key={h}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>{children}</tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default function ThHokkaidoRailPassPage({ updated }: { updated: PageUpdated }) {
+  const updatedLabel = monthLabel(updated.iso, LOCALE);
+
+  return (
+    <>
+      <Head>
+        {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: articleJsonLd({ route: ROUTE, headline: TITLE, description: DESC, updated, inLanguage: JSONLD_LANG.th }),
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(trail, ROUTE) }} />
+      </Head>
+
+      <Breadcrumb trail={trail} />
+
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
+          <h1 className={styles.heroTitle}>{H1}</h1>
+          <p className={styles.heroSubtitle}>
+            เทียบพาสทั้งเกาะของ JR Hokkaido กับค่าโดยสารปกติที่ต้องจ่ายแทน และกับ Area Pass ราคาถูกกว่าอีกสองแบบที่คุ้มกว่าเมื่อพักซัปโปโร
+          </p>
+          <div className={styles.heroBadges}>
+            {[`ตรวจสอบราคาเมื่อ ${CHECKED}`, "ข้อมูลอย่างเป็นทางการของ JR Hokkaido", "คำนวณความคุ้มจากเส้นทางจริง"].map((t) => (
+              <span key={t} className={styles.heroBadge}>
+                <span className={styles.heroBadgeCheck}>✓</span> {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.content}>
+        <Disclosure />
+
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>คำตอบสั้น ๆ</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>5 / 7 / 10 วัน</p>
+                <p className={styles.verdictStatValue}>{PASS_5} / {PASS_7} / {PASS_10}</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>ซื้อที่สถานี</p>
+                <p className={styles.verdictStatValue}>แพงขึ้น ¥1,000</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>รถไฟด่วนพิเศษ</p>
+                <p className={styles.verdictStatValue}>ใช้ได้ รวมที่นั่ง</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>ฮอกไกโดชินคันเซ็น</p>
+                <p className={styles.verdictStatValue}>ใช้ไม่ได้</p>
+              </div>
+            </div>
+            <p className={styles.verdictText}>
+              <strong>JR Hokkaido Rail Pass</strong> (บัตรรถไฟเจอาร์ฮอกไกโด) ซื้อล่วงหน้าราคา <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน <strong>{PASS_7}</strong> สำหรับ 7 วัน และ <strong>{PASS_10}</strong> สำหรับ 10 วัน หรือ ¥23,000, ¥29,000 และ ¥38,000 ถ้าซื้อที่สถานีในฮอกไกโด (เด็กอายุ 6–11 ปีครึ่งราคา) ใช้กับรถไฟด่วนพิเศษ รถไฟเร็ว และรถไฟท้องถิ่นของ JR Hokkaido ได้ทุกขบวน รวมถึง Rapid Airport จากนิวชิโตเสะ จองที่นั่งได้โดยไม่ต้องจ่ายเพิ่ม และใช้กับรถบัส JR Hokkaido บางสายได้ แต่<strong>ใช้กับฮอกไกโดชินคันเซ็นไม่ได้</strong>ตั้งแต่ชินฮาโกดาเตะโฮคุโตะลงไปทางใต้ รวมถึงรถไฟใต้ดินซัปโปโรและที่นั่ง Green Car พาสเริ่มคุ้มเมื่อแผนการเดินทางมีฮาโกดาเตะหรือเส้นทางไกลทางตะวันออก แค่ไปกลับซัปโปโร–ฮาโกดาเตะก็ <strong>¥19,540</strong> แล้ว ถ้า 5 วันรวมไปกลับอาซาฮิคาวะและช่วงสนามบินด้วย ราคาปกติจะเป็น ¥32,880 ถ้าพักซัปโปโรและไปแค่โอตารุ ฟุราโนะ บิเอะ และอาซาฮิคาวะ <strong>Sapporo–Furano Area Pass ราคา ¥11,000</strong> คุ้มกว่า ตรวจสอบราคาจาก jrhokkaido.co.jp เมื่อ {CHECKED}
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
+              <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
+                ดู JR Hokkaido Rail Pass บน Klook →
+              </KlookLink>
+              <KlookLink href={AREA_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
+                Sapporo–Furano Area Pass →
+              </KlookLink>
+            </div>
+          </div>
+        </div>
+
+        <EsimCtaTop />
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ราคา</span>
+          <h2 className={styles.sectionTitle}>JR Hokkaido Rail Pass ราคาเท่าไร?</h2>
+          <p className={styles.bodyText}>
+            ผู้ใหญ่ {PASS_5}, {PASS_7} หรือ {PASS_10} ตามจำนวนวันติดต่อกัน 5, 7 หรือ 10 วัน ซื้อก่อนเดินทางถึงญี่ปุ่นจะถูกลงผู้ใหญ่คนละ ¥1,000 และเด็กคนละ ¥500
+          </p>
+          <Table head={["พาส", "ผู้ใหญ่ ซื้อล่วงหน้า", "ผู้ใหญ่ ซื้อที่สถานี", "เด็ก (6–11 ปี) ซื้อล่วงหน้า", "เด็ก ซื้อที่สถานี"]}>
+            {priceRows.map((row) => (
+              <tr key={row.type}>
+                <td className={styles.tdProvider}>{row.type}</td>
+                <td className={styles.tdPrice}>{row.adultPre}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.adultStation}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.childPre}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.childStation}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            ราคาอย่างเป็นทางการของ JR Hokkaido ตรวจสอบข้อมูลเมื่อ {CHECKED} ขายตลอดปี กฎสำหรับเด็กอายุต่ำกว่า 6 ปีอ้างอิงจากหน้าจองของ Klook: เด็กอายุ 0 ถึง 5 ปีเดินทางฟรีถ้าไม่ใช้ที่นั่ง
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ใช้กับอะไรได้</span>
+          <h2 className={styles.sectionTitle}>JR Hokkaido Rail Pass ใช้กับรถไฟขบวนไหนได้บ้าง?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            JR Hokkaido ทุกสายยกเว้นฮอกไกโดชินคันเซ็น ทั้งรถไฟด่วนพิเศษ รถไฟเร็ว และรถไฟท้องถิ่น ในตู้โดยสารชั้นปกติแบบระบุที่นั่งหรือไม่ระบุที่นั่ง สิ่งที่ไม่รวมในพาสมักเป็นตัวตัดสินว่าควรซื้อหรือไม่
+          </p>
+          <Table head={["บริการ", "ใช้พาสได้ไหม", "หมายความว่าอย่างไร"]}>
+            {coverageRows.map((row) => (
+              <tr key={row.service}>
+                <td className={styles.tdProvider}>{row.service}</td>
+                <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.allowed}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบข้อมูลจากหน้าพาสของ JR Hokkaido เมื่อ {CHECKED} สำหรับรถไฟใต้ดินและบัตร IC ที่พาสไม่รวม ดู{" "}
+            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={sourceLink}>
+              คู่มือบัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)
+            </Link>
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ชินคันเซ็น</span>
+          <h2 className={styles.sectionTitle}>JR Hokkaido Rail Pass ใช้กับชินคันเซ็นได้ไหม?</h2>
+          <p className={styles.bodyText}>
+            ไม่ได้ JR Hokkaido ระบุชัดว่าไม่รวม<strong>ฮอกไกโดชินคันเซ็น</strong> เส้นทางจากชินฮาโกดาเตะโฮคุโตะลงใต้ผ่านอุโมงค์เซกังไปชินอาโอโมริและโตเกียวจึงต้องซื้อตั๋วแยกเสมอ ราคาปกติของ JR Hokkaido จากชินฮาโกดาเตะโฮคุโตะไปโตเกียวเที่ยวเดียว ¥23,760
+          </p>
+          <p className={styles.bodyText}>
+            ถ้าเดินทางทางบกมาจากโตเกียว มีสองวิธี คือซื้อตั๋วชินคันเซ็นช่วงนั้นช่วงเดียวแล้วเริ่มใช้พาสฮอกไกโดที่ฮาโกดาเตะ หรือเทียบราคาพาสที่ใช้ข้ามช่องแคบได้{" "}
+            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
+              JAPAN RAIL PASS (ภาษาอังกฤษ)
+            </Link>{" "}
+            แบบทั่วประเทศใช้กับฮอกไกโดชินคันเซ็นได้ ส่วนฝั่ง JR East ดูได้ใน{" "}
+            <Link href="/th/guides/transport/jr-east-pass" style={linkStyle}>
+              คู่มือ JR East Pass
+            </Link>
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>คุ้มไหม</span>
+          <h2 className={styles.sectionTitle}>JR Hokkaido Rail Pass คุ้มไหม?</h2>
+          <p className={styles.bodyText}>
+            ลองรวมค่าตั๋วที่ต้องซื้ออยู่แล้ว ค่าโดยสารด้านล่างทั้งหมดเป็นราคาปกติเที่ยวเดียวของ JR Hokkaido รวมที่นั่งรถไฟด่วนพิเศษแล้ว เส้นทางสั้นที่ไม่มีในหน้าค่าโดยสารภาษาอังกฤษของ JR Hokkaido (เช่น ซัปโปโร–บิเอะ ตรง) ไม่ได้ประมาณการแต่ตัดออกไป จึงทำให้พาสดูคุ้มน้อยกว่าความจริงเล็กน้อย
+          </p>
+          <Table head={["เส้นทาง (เที่ยวเดียว)", "ราคาปกติ", "รายละเอียด"]}>
+            {fareRows.map((row) => (
+              <tr key={row.journey}>
+                <td className={styles.tdProvider}>{row.journey}</td>
+                <td className={styles.tdPrice}>{row.fare}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบข้อมูลค่าโดยสารจากหน้าตั๋วปกติของ JR Hokkaido เมื่อ {CHECKED} เด็กอายุ 6 ถึง 11 ปีจ่ายครึ่งราคา
+          </p>
+          <div style={{ marginTop: "1.5rem" }}>
+            <Table head={["แผนการเดินทาง", "ราคาปกติ", "พาส", "สรุป", "วิธีคำนวณ"]}>
+              {worthRows.map((row) => (
+                <tr key={row.plan}>
+                  <td className={styles.tdProvider}>{row.plan}</td>
+                  <td className={styles.tdPrice}>{row.normal}</td>
+                  <td style={{ fontSize: "0.85rem" }}>{row.pass}</td>
+                  <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.verdict}</td>
+                  <td style={{ fontSize: "0.85rem" }}>{row.why}</td>
+                </tr>
+              ))}
+            </Table>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>หลักคิดง่าย ๆ</strong> ไปกลับซัปโปโร–ฮาโกดาเตะ 1 ครั้ง (¥19,540) ก็เกือบเท่าราคาพาส 5 วันแล้ว การไปคุชิโระ อาบาชิริ หรือวักกาไน 1 ครั้งก็เช่นกัน ถ้าแผนการเดินทางไม่มีทั้งสองอย่าง ให้เทียบกับ Area Pass ด้านล่างก่อนซื้อ
+          </p>
+          <p className={styles.bodyText}>
+            ก่อนจ่ายเงิน ให้เช็กสองเรื่องในหน้าจองที่ไม่ใช่ค่าโดยสาร คือ<strong>เงื่อนไขการยกเลิก</strong> (เปลี่ยนวันเริ่มใช้ไม่ได้หลังออกพาสแล้ว) และ<strong>สถานีที่ใช้แลกใบยืนยันการจอง</strong> ถ้าถึงนิวชิโตเสะดึก อาจต้องรับพาสในเช้าวันถัดไป
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              เช็ก JR Hokkaido Rail Pass →
+            </KlookLink>
+            <KlookLink href={AREA_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              เทียบกับ Sapporo–Furano Area Pass →
+            </KlookLink>
+          </div>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เปรียบเทียบ</span>
+          <h2 className={styles.sectionTitle}>JR Hokkaido Rail Pass หรือ Sapporo–Furano Area Pass?</h2>
+          <p className={styles.bodyText}>
+            Sapporo–Furano Area Pass ราคา ¥11,000 สำหรับ 4 วัน ใช้กับสนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิคาวะ บิเอะ และฟุราโนะได้ ถ้าทุกการเดินทางอยู่บนเส้นทางนี้ จะถูกกว่าพาสทั้งเกาะ 5 วันครึ่งหนึ่ง ตัวอย่างของ JR Hokkaido เอง (สนามบินไปซัปโปโร ฟุราโนะและบิเอะ 1 วัน อาซาฮิคาวะ 1 วัน แล้วแวะโอตารุก่อนกลับสนามบิน) รวมราคาปกติเป็น ¥29,270
+          </p>
+          <Table head={["พาส", "ราคา (ผู้ใหญ่ ซื้อล่วงหน้า)", "ใช้กับอะไรได้", "เหมาะกับใคร"]}>
+            {passRows.map((row) => (
+              <tr key={row.pass}>
+                <td className={styles.tdProvider}>{row.pass}</td>
+                <td className={styles.tdPrice} style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.covers}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.pick}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบข้อมูลราคาพาสฮอกไกโดจาก jrhokkaido.co.jp เมื่อ {CHECKED} Area Pass แพงขึ้น ¥1,000 ถ้าซื้อที่สถานี และขายหรือแลกได้เฉพาะบางสถานี (สนามบินนิวชิโตเสะ ซัปโปโร และอาซาฮิคาวะหรือโนโบริเบ็ตสึ) ราคา JAPAN RAIL PASS เป็นราคาจากช่องทางซื้อนอกญี่ปุ่นหลังปรับราคา 1 ตุลาคม 2026 จาก{" "}
+            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={sourceLink}>
+              คู่มือ JR Pass (ภาษาอังกฤษ)
+            </Link>
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>JR Pass</span>
+          <h2 className={styles.sectionTitle}>ควรใช้ JR Pass ในฮอกไกโดแทนไหม?</h2>
+          <p className={styles.bodyText}>
+            ควรก็ต่อเมื่อฮอกไกโดเป็นส่วนหนึ่งของทริปรถไฟที่ยาวกว่านั้น ถ้าเดินทางภายในฮอกไกโด JR Hokkaido Rail Pass 7 วันราคา {PASS_7} เทียบกับ JAPAN RAIL PASS ทั่วประเทศ 7 วัน <strong>¥53,000</strong> JR Pass จะคุ้มราคาก็ต่อเมื่อเดินทางทางบกจากฮนชูด้วย เพราะรวมช่วงฮอกไกโดชินคันเซ็น (ชินฮาโกดาเตะโฮคุโตะ–โตเกียว เที่ยวเดียว ¥23,760) ถ้าบินเข้านิวชิโตเสะ ให้ซื้อพาสฮอกไกโด
+          </p>
+        </section>
+
+        <section className={styles.installSection}>
+          <span className={styles.sectionLabel}>วิธีซื้อ</span>
+          <h2 className={styles.sectionTitle}>ซื้อและรับ JR Hokkaido Rail Pass ได้ที่ไหน?</h2>
+          <div className={styles.stepsList}>
+            {buySteps.map((step, i) => (
+              <div key={i} className={styles.stepCard}>
+                <span className={styles.stepNum}>{i + 1}</span>
+                <div className={styles.stepBody}>
+                  <p className={styles.stepTitle}>{step.title}</p>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
+            สิทธิ์การซื้อต่างกันเล็กน้อยตามช่องทางซื้อ <strong>JR Hokkaido</strong> ขายให้ผู้ถือพาสปอร์ตที่ไม่ใช่ญี่ปุ่นทุกคน ส่วน<strong>หน้าจองของ Klook</strong> ระบุเพิ่มว่าผู้มีถิ่นพำนักถาวรในญี่ปุ่นซื้อไม่ได้ ถ้าคุณอาศัยอยู่ในญี่ปุ่นด้วยพาสปอร์ตต่างชาติ ให้เช็กก่อนจ่ายเงิน
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ดู JR Hokkaido Rail Pass →
+            </KlookLink>
+            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ดู eSIM ญี่ปุ่นของ Klook →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+            การจองที่นั่ง ข้อมูลรถไฟล่าช้า และใบยืนยันการจองอยู่ในโทรศัพท์ทั้งหมด จึงต้องมีอินเทอร์เน็ตมือถือที่ใช้ได้ตั้งแต่เดินทางถึง{" "}
+            <Link href="/th/guides/esim/best-esim-japan" style={sourceLink}>
+              คู่มือ eSIM ญี่ปุ่น
+            </Link>{" "}
+            เทียบแต่ละตัวเลือกจากราคาที่ตรวจสอบแล้ว
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>การจองที่นั่ง</span>
+          <h2 className={styles.sectionTitle}>ใช้ JR Hokkaido Rail Pass ต้องจองที่นั่งไหม?</h2>
+          <p className={styles.bodyText}>
+            ต้องจองสำหรับรถไฟด่วนพิเศษ JR Hokkaido ระบุว่ารถไฟด่วนพิเศษเป็นแบบระบุที่นั่งทั้งหมด และต้องมีตั๋วที่นั่งก่อนขึ้นรถ ผู้ถือพาสรับได้ฟรีที่เครื่องขายตั๋วหรือเคาน์เตอร์ ส่วนรถไฟเร็วและรถไฟท้องถิ่น รวมถึง Rapid Airport ไม่ต้องจอง
+          </p>
+          <p className={styles.bodyText}>
+            ถ้ามีอุปกรณ์สกีหรือพักโรงแรมที่รถไฟไปไม่ถึง การจองรถรับส่งจากนิวชิโตเสะเป็นอีกทางเลือกแทน Rapid Airport ดูการเทียบรถบัสไปรีสอร์ตได้ใน{" "}
+            <Link href="/th/guides/attractions/niseko-ski-tours" style={linkStyle}>
+              คู่มือเล่นสกีนิเซโกะ
+            </Link>
+          </p>
+          <KlookLink
+            href={TRANSFER_URL}
+            className={styles.pickCta}
+            target="_blank"
+            rel={KLOOK_REL}
+            style={{ marginTop: "0.5rem", display: "inline-block" }}
+          >
+            เทียบรถรับส่งสนามบินนิวชิโตเสะบน Klook →
+          </KlookLink>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ไปเช้าเย็นกลับ</span>
+          <h2 className={styles.sectionTitle}>ไปฟุราโนะ บิเอะ และโอตารุ นั่งรถไฟหรือไปกับทัวร์ดี?</h2>
+          <p className={styles.bodyText}>
+            พาสพาไปถึงสถานีอาซาฮิคาวะ บิเอะ และฟุราโนะได้ แต่บ่อน้ำสีฟ้าและเนินดอกไม้รอบบิเอะต้องนั่งรถต่อจากสถานี ทัวร์รถบัส 1 วันจากซัปโปโรรวมจุดเหล่านี้ไว้ในการจองเดียว{" "}
+            <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>
+              คู่มือทัวร์ฟุราโนะและบิเอะจากซัปโปโร (ภาษาอังกฤษ)
+            </Link>{" "}
+            เทียบเส้นทางชมไฟประดับฤดูหนาว เส้นทางลาเวนเดอร์ฤดูร้อน และการนั่งรถไฟ ส่วนโอตารุต่างออกไป นั่ง Rapid Airport ระยะสั้น ¥800 ไปเองได้ง่ายโดยไม่ต้องใช้ทัวร์ ดู{" "}
+            <Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en" style={linkStyle}>
+              คู่มือเที่ยวโอตารุไปเช้าเย็นกลับ (ภาษาอังกฤษ)
+            </Link>{" "}
+            และ{" "}
+            <Link href="/th/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>
+              แผนเที่ยวฮอกไกโด 7 วัน
+            </Link>{" "}
+            ที่คำนวณความคุ้มของพาสรายวัน
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={FURANO_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ทัวร์ 1 วัน ฟุราโนะและบิเอะ →
+            </KlookLink>
+            <KlookLink href={SAPPORO_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              โรงแรมใกล้สถานีซัปโปโร →
+            </KlookLink>
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            พาสเล็กอีกสองแบบมีคู่มือแยก ได้แก่ <Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Furano Area Pass (ภาษาอังกฤษ)</Link> สำหรับอาซาฮิคาวะ บิเอะ และฟุราโนะ และ <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Noboribetsu Area Pass (ภาษาอังกฤษ)</Link> สำหรับโอตารุและโนโบริเบ็ตสึ ถ้าเพิ่งเดินทางถึงสนามบิน <Link href="/th/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>สนามบินนิวชิโตเสะ ไปซัปโปโร</Link> ใช้เวลา 37 นาที ¥1,230 ด้วย Rapid Airport ซึ่งพาสทุกแบบในหน้านี้ใช้ได้
+          </p>
+        </section>
+        <EsimCtaBottom />
+
+        {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
+        <HotelStayBlock city="sapporo" />
+
+        <FaqList items={faqItems} heading="คำถามที่พบบ่อย" />
+
+        <KlookTourPicks
+          heading="จองอะไรต่อสำหรับทริปรถไฟฮอกไกโด"
+          intro="พาสใช้สำหรับรถไฟ ส่วนรายการเหล่านี้สำหรับวันเที่ยวที่ปลายทาง เปิดหน้าจองเพื่อดูราคาปัจจุบันในวันที่คุณเดินทาง"
+          tours={tours}
+        />
+
+        <Related
+          items={[
+            { href: "/guides/attractions/furano-biei-tour", title: "ทัวร์ฟุราโนะและบิเอะจากซัปโปโร (2026): ชมไฟประดับฤดูหนาว (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "เที่ยวฮอกไกโด 7 วัน 2027: แผนรายวัน" },
+            { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "เที่ยวโอตารุไปเช้าเย็นกลับจากซัปโปโร (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sapporo-snow-festival-tours", title: "เทศกาลหิมะซัปโปโร 2027: 4–11 ก.พ." },
+            { href: "/th/guides/attractions/niseko-ski-tours", title: "เล่นสกีนิเซโกะ 2027: รถรับส่ง คลาส 4 พื้นที่" },
+            { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
+            { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และคุ้มไหม (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-winter-itinerary", title: "เที่ยวญี่ปุ่นหน้าหนาว 2026-27: 7 และ 10 วัน หิมะ ออนเซ็น" },
+            { href: "/guides/transport", title: "คู่มือการเดินทางอื่น ๆ (ภาษาอังกฤษ)" },
+          ]}
+        />
+
+        <div className={styles.ctaBanner}>
+          <div className={styles.ctaBannerInner}>
+            <h2 className={styles.ctaBannerTitle}>ไปกลับฮาโกดาเตะ 1 ครั้งก็เกือบเท่าราคาพาสแล้ว</h2>
+            <p className={styles.ctaBannerDesc}>
+              {PASS_5} สำหรับรถไฟ JR Hokkaido 5 วัน รวมที่นั่ง ถ้าเที่ยวแค่ระหว่างซัปโปโรกับฟุราโนะ Area Pass ราคา ¥11,000 ถูกกว่า
+            </p>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+              <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                ดู JR Hokkaido Rail Pass →
+              </KlookLink>
+              <KlookLink href={AREA_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                ดู Sapporo–Furano Area Pass →
+              </KlookLink>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

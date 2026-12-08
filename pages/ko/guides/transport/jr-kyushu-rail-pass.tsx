@@ -715,7 +715,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "팀랩 포레스트 후쿠오카 입장권 2026: 요금과 소요 시간(영어)" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 7일, 14일, 21일권과 이득 여부(영어)" },
             { href: "/guides/transport/osaka-to-hiroshima-shinkansen", title: "오사카–히로시마 신칸센(영어)" },
-            { href: "/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스 2026: 가격과 이득 여부(영어)" },
+            { href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스 2026: 가격과 이득 여부" },
             { href: "/guides/transport", title: "교통 가이드 더 보기(영어)" },
           ]}
         />

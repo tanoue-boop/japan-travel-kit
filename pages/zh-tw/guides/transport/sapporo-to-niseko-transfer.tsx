@@ -370,7 +370,7 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
           <h2 className={styles.sectionTitle}>札幌到二世谷有火車嗎？</h2>
           <p className={styles.bodyText}>
             有，但沒有直達車，須在小樽轉車。從札幌搭快速列車到小樽約 32 分鐘，再搭普通列車約 90 分鐘到俱知安站與二世谷站，從兩站到雪場都要搭巴士或計程車。Niseko United 表示小樽以後的列車班次少，出發前請先確認轉乘時間。JR 北海道到俱知安與二世谷的車程不能使用 IC 卡，請購買紙本車票，或使用{" "}
-            <Link href="/guides/transport/hokkaido-rail-pass" hrefLang="en" style={linkStyle}>北海道鐵路周遊券（英文）</Link>搭乘。JR 北海道的票價表未列出俱知安與二世谷，因此本頁不列出火車票價。大雪時請在出發前查看{ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 北海道運行資訊")}。
+            <Link href="/zh-tw/guides/transport/hokkaido-rail-pass" style={linkStyle}>北海道鐵路周遊券</Link>搭乘。JR 北海道的票價表未列出俱知安與二世谷，因此本頁不列出火車票價。大雪時請在出發前查看{ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 北海道運行資訊")}。
           </p>
         </section>
 

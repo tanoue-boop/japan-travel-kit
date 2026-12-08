@@ -259,6 +259,17 @@ const SEARCH_TERMS = {
     ko: "간사이 공항에서 오사카 가는 법",
     th: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-08 (2026-12-07 TR03): the pass name as JR Hokkaido's localized pages and each
+  // market's results write it — JR 홋카이도 레일패스 (jrhokkaido.co.jp/global/korean "홋카이도 레일 패스",
+  // 12go.asia/ko, waug), JR 北海道鐵路周遊券 (jrhokkaido.co.jp/global/chinese, travel.yam.com,
+  // vivianexplore.tw), JR 北海道铁路周游券 (jrhokkaido.co.jp/global/cn, jreast.co.jp/zh-CHS) and
+  // JR Hokkaido Rail Pass (trvlogue.com/th "JR Pass Hokkaido 2026: คุ้มไหม", 12go.asia/th, th.trip.com).
+  "/guides/transport/hokkaido-rail-pass": {
+    "zh-tw": "北海道鐵路周遊券",
+    "zh-cn": "北海道铁路周游券",
+    ko: "홋카이도 레일패스",
+    th: "JR Hokkaido Rail Pass",
+  },
   // Added 2026-11-26 (TR02): the keep's name as Korean, Taiwan / Hong Kong and Simplified
   // Chinese results write it, and the Thai name of the castle.
   "/guides/attractions/osaka-castle-tickets": {

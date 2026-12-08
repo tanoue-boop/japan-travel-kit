@@ -370,7 +370,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <h2 className={styles.sectionTitle}>มีรถไฟจากซัปโปโรไปนิเซโกะไหม?</h2>
           <p className={styles.bodyText}>
             มี แต่ไม่มีขบวนตรง ต้องเปลี่ยนขบวนที่โอตารุ รถไฟเร็วจากซัปโปโรถึงโอตารุใช้เวลาราว 32 นาที จากนั้นนั่งรถไฟธรรมดาอีกราว 90 นาทีไปสถานีคุจจังและสถานีนิเซโกะ จากทั้งสองสถานีต้องนั่งรถบัสหรือแท็กซี่ต่อไปลานสกี Niseko United ระบุว่าหลังโอตารุมีรถไฟน้อย จึงควรเช็กเวลาเปลี่ยนขบวนก่อนออกเดินทาง JR Hokkaido ไม่รับบัตร IC สำหรับการเดินทางไปคุจจังหรือนิเซโกะ ให้ซื้อตั๋วกระดาษหรือใช้{" "}
-            <Link href="/guides/transport/hokkaido-rail-pass" hrefLang="en" style={linkStyle}>Hokkaido Rail Pass (ภาษาอังกฤษ)</Link> ตารางค่าโดยสารของ JR Hokkaido ไม่มีคุจจังและนิเซโกะ หน้านี้จึงไม่ระบุค่าโดยสารรถไฟ ถ้าหิมะตกหนัก ให้เช็ก{ext("https://www3.jrhokkaido.co.jp/webunkou/", "สถานะการเดินรถของ JR Hokkaido")}ก่อนออกเดินทาง
+            <Link href="/th/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass</Link> ตารางค่าโดยสารของ JR Hokkaido ไม่มีคุจจังและนิเซโกะ หน้านี้จึงไม่ระบุค่าโดยสารรถไฟ ถ้าหิมะตกหนัก ให้เช็ก{ext("https://www3.jrhokkaido.co.jp/webunkou/", "สถานะการเดินรถของ JR Hokkaido")}ก่อนออกเดินทาง
           </p>
         </section>
 
