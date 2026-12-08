@@ -432,7 +432,9 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Which Niseko village to sleep in — Grand Hirafu, Niseko Village, Annupuri or Kutchan — is in{" "}
-            <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>.
+            <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>. To spend
+            all five days on the snow instead — three ski days across the four areas — see the{" "}
+            <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>.
           </p>
         </section>
 

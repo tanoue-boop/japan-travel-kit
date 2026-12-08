@@ -661,7 +661,9 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             a night in the city first starts with{" "}
             <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>. For the
             Niseko nights, <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link> compares
-            Hirafu, Niseko Village, Annupuri and Kutchan. If the trip strings Nagano, Niigata and Tohoku resorts
+            Hirafu, Niseko Village, Annupuri and Kutchan, and a 5-day{" "}
+            <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link> sets out the ski
+            days area by area, with the night-skiing hours and the 3-day pass. If the trip strings Nagano, Niigata and Tohoku resorts
             together by shinkansen, the ¥35,000 5-day{" "}
             <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> covers the JR East lines to all three.
           </p>

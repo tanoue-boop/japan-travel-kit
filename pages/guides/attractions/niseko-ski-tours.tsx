@@ -645,7 +645,9 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link> guide; the first
             leg into the city is <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>.
             Which village to sleep in — Hirafu, Niseko Village, Annupuri or Kutchan — is in{" "}
-            <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>.
+            <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>, and the
+            day-by-day plan for five days at the resort — arrival coach, three ski days, Otaru on the way out — is
+            the <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nisekoResortShuttleBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

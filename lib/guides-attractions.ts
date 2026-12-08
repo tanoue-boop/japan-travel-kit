@@ -408,6 +408,16 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 8 Dec 2026 (task jtk-20261208-01).
+    href: "/guides/attractions/niseko-5-day-itinerary",
+    badge: "Ski itinerary",
+    title: "Niseko Itinerary 2026-27: 5 Days of Skiing from New Chitose",
+    desc: "Day 1 New Chitose to Niseko by booked coach (about 2.5–3 h, ¥6,000); Days 2–4 Grand Hirafu, Hanazono and Niseko Village, Annupuri on a 3-day All Mountain Pass (¥39,500 at peak); Day 5 via Otaru and Sapporo. Night skiing and gondola hours.",
+    group: "daytrips",
+    // Same group and city as japan-ski-trip-itinerary: a Hokkaido ski stay, outside the city hubs.
+    city: "other",
+  },
+  {
     href: "/guides/attractions/tokyo-snow-day-trip",
     badge: "Snow day trip",
     title: "Tokyo Snow Day Trip 2026-27: Fujiten, Yeti & Gala Compared",

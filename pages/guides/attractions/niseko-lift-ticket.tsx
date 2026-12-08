@@ -218,7 +218,8 @@ export default function NisekoLiftTicketPage({ updated }: { updated: PageUpdated
           Getting there from the airport or the city: <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>Sapporo to Niseko bus</Link>, with the winter ski bus times.{" "}
           Where to sleep near the lifts: <Link href="/guides/attractions/where-to-stay-in-niseko" style={linkStyle}>where to stay in Niseko</Link>, Hirafu, Village, Annupuri or Kutchan.{" "}
           For lessons and the four areas, see <Link href="/guides/attractions/niseko-ski-tours" style={linkStyle}>Niseko ski tours</Link> and the{" "}
-          <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. For other winter days in Hokkaido, see{" "}
+          <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. Which area to ski on each day of a 3-day pass is in the 5-day{" "}
+          <Link href="/guides/attractions/niseko-5-day-itinerary" style={linkStyle}>Niseko itinerary</Link>. For other winter days in Hokkaido, see{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" style={linkStyle}>Hokkaido winter tours</Link> and{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>ski day trips from Sapporo</Link>. Before you go, see{" "}
           <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski travel insurance for Japan</Link>.
