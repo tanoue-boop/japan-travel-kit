@@ -539,6 +539,11 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
             All plans are data-only — there are no voice calls or SMS included.
           </p>
           <p className={styles.bodyText}>
+            Holafly, the other big unlimited brand, sells unlimited data only, on KDDI (au) and SoftBank with 1 GB of
+            hotspot data per day; its price per day and network are in the{" "}
+            <Link href="/guides/esim/holafly-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>Holafly Japan review</Link>.
+          </p>
+          <p className={styles.bodyText}>
             The key appeal is simplicity: buy and install before you fly, and the plan starts when the eSIM first
             connects to a network in Japan. There is nothing to collect at the airport.
           </p>

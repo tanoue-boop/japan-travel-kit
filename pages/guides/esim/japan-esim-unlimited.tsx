@@ -1149,7 +1149,7 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Holafly Japan eSIM Review 2026: Price, Network &amp; Limits</p>
+                <p className={styles.relatedTitle}>Holafly Japan eSIM Review 2026: Price per Day &amp; Network</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

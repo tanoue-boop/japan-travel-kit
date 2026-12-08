@@ -1094,6 +1094,8 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             Airalo from {unlimitedFromLabel("airalo")} and Holafly from {unlimitedFromLabel("holafly")}.
             Neither is unmetered in the strict sense — Airalo applies a fair-use policy and Holafly
             caps hotspot use at 1 GB/day — so read the plan note before buying if you intend to tether.
+            Holafly&apos;s price per day and its KDDI / SoftBank network (not docomo) are in the{" "}
+            <Link href="/guides/esim/holafly-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>Holafly Japan review</Link>.
           </p>
           <a
             href={link("airalo")}

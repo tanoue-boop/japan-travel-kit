@@ -118,8 +118,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/holafly-japan-review",
     badge: "Review",
-    title: "Holafly Japan eSIM Review 2026: Price, Network & Limits",
-    desc: "Holafly's Japan eSIM is unlimited only, priced by the day, on KDDI and SoftBank, with no phone number. Price, hotspot limit and the Klook eSIM / Simbye alternatives side by side.",
+    title: "Holafly Japan eSIM Review 2026: Price per Day & Network",
+    desc: "Holafly's Japan eSIM is unlimited only, sold for 1 to 90 days, on KDDI and SoftBank (not docomo), with no phone number. Price per day, hotspot limit and the Klook eSIM / Simbye / Sakura Mobile alternatives side by side.",
     group: "reviews",
     city: "other",
   },

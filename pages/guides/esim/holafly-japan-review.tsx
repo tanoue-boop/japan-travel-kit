@@ -5,7 +5,6 @@ import EsimPageAnswer from "../../../components/EsimPageAnswer";
 import EsimBrandCompare from "../../../components/EsimBrandCompare";
 import KlookLink from "../../../components/KlookLink";
 import styles from "../../../styles/BestEsimJapan.module.css";
-import ProviderPlanTable from "../../../components/ProviderPlanTable";
 import {
   cheapestUnlimited,
   formatUsd,
@@ -23,7 +22,6 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, SIMBYE_JAPAN_DISCOUNT_URL } from "../../../lib/simbye";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
-import BookingEsimCard from "../../../components/BookingEsimCard";
 
 const ROUTE = "/guides/esim/holafly-japan-review";
 
@@ -54,12 +52,39 @@ const ROUTE = "/guides/esim/holafly-japan-review";
  * Holafly's Japan page re-read 30 Nov 2026: prices unchanged ($11.90 3d … $73.90 30d), networks
  * "KDDI / Softbank", 1 GB of shareable data per day purchased, Fair Usage Policy max one day, no number.
  */
-const TITLE = "Holafly Japan eSIM Review 2026: Price, Network & Limits";
-const H1 = "Holafly Japan eSIM Review 2026: Price, Network & Limits";
+/*
+ * 2026-12-08 (task-jtk-20261208-R05): title is "Holafly Japan eSIM Review 2026: Price per Day & Network"
+ * (55 chars; "& Alternatives" would push it past 60). Holafly's Japan page re-read 8 Dec 2026: the plan
+ * picker now sells any length from 1 to 90 days (USD and EUR read from the page's plan data), so a
+ * price-per-day table with the official 1/3/5/7/10/15/30/90-day prices sits under the at-a-glance
+ * table. The comparison is now the task's four: Holafly vs Klook eSIM vs Simbye vs Sakura Mobile at
+ * 7 and 15 days, conclusion row first, with Simbye / Klook eSIM / Sakura Mobile buttons under it.
+ * FAQ: Is Holafly good for Japan / Does Holafly work on Docomo, SoftBank or au / Is Holafly
+ * unlimited really unlimited / hotspot / price per day.
+ */
+const TITLE = "Holafly Japan eSIM Review 2026: Price per Day & Network";
+const H1 = "Holafly Japan eSIM Review 2026: Price per Day & Network";
 
 /** Holafly's Japan page (esim.holafly.com/esim-japan/) re-read on this date; Simbye and Sakura Mobile terms 15 Nov. */
-const FACTS_CHECKED = "2026-11-30";
-const FACTS_CHECKED_LABEL = "30 Nov 2026";
+const FACTS_CHECKED = "2026-12-08";
+const FACTS_CHECKED_LABEL = "8 Dec 2026";
+
+/**
+ * Holafly's own Japan prices by plan length, from the plan data on esim.holafly.com/esim-japan/
+ * (USD and EUR fields), read 8 Dec 2026. Any whole number of days from 1 to 90 can be bought;
+ * these are the lengths travellers search for. First table row is the conclusion.
+ */
+const HOLAFLY_DAY_PRICES = [
+  { days: 1, usd: 3.9, eur: 3.79 },
+  { days: 3, usd: 11.9, eur: 11.37 },
+  { days: 5, usd: 20.5, eur: 18.5 },
+  { days: 7, usd: 27.5, eur: 25.5 },
+  { days: 10, usd: 36.5, eur: 33.9 },
+  { days: 15, usd: 50.5, eur: 46.9 },
+  { days: 30, usd: 73.9, eur: 68.9 },
+  { days: 90, usd: 138.9, eur: 128.9 },
+];
+const eur = (n: number) => `€${n.toFixed(2)}`;
 const HOLAFLY_OFFICIAL = "esim.holafly.com/esim-japan";
 const HOTSPOT = "1 GB of hotspot data per day purchased (7 GB on a 7-day plan), shareable at any pace";
 
@@ -86,7 +111,7 @@ const withCode = (p: EsimPlan | null) =>
   p?.discountedUsd ? ` (${formatUsd(p.discountedUsd)} with code ${SIMBYE_DISCOUNT_CODE})` : "";
 
 // Meta description: answer + where the buttons are. 120–155 characters.
-const DESC = `Holafly Japan eSIM review: Holafly's digital SIM for Japan is unlimited on KDDI/SoftBank from ${usd(H_MIN)}, ${usd(H7)} for 7 days, no number. Cheaper picks below.`;
+const DESC = `Holafly Japan eSIM review: unlimited data on KDDI/SoftBank (not docomo), $3.90 for 1 day, ${usd(H7)} for 7 days, 1 GB/day hotspot, no number. Cheaper picks.`;
 
 const inline = { color: "var(--accent)", fontWeight: 600 } as const;
 const muted = { marginTop: "0.9rem", fontSize: "0.82rem", color: "var(--text-muted)", lineHeight: 1.6 } as const;
@@ -141,12 +166,9 @@ const glanceRows: { item: string; value: ReactNode }[] = [
     item: "Who it suits",
     value: `One phone that streams or uploads all day and wants no daily full-speed threshold. For most trips Simbye's unlimited plan costs less (${usd(S7)} vs ${usd(H7)} for 7 days), and for a tethered laptop the 1 GB-a-day hotspot allowance is tight.`,
   },
-  ...holaflyPlans.map((p) => ({
-    item: `${p.days} days`,
-    value: `${formatUsd(p.priceUsd)} — unlimited data (${formatUsd(p.priceUsd / p.days)} a day)`,
-  })),
+  { item: "Price", value: `Any 1 to 90 days: $3.90 for 1 day, ${usd(H7)} for 7, ${usd(H15)} for 15, ${usd(H30)} for 30 (per-day table below)` },
   { item: "Data", value: "Unlimited only — Holafly sells no fixed-GB Japan plan" },
-  { item: "Network", value: `${getProvider("holafly").network}; 5G where available, otherwise 4G/LTE` },
+  { item: "Network", value: `KDDI (au) and SoftBank, not NTT docomo; 5G where available, otherwise 4G/LTE` },
   {
     item: "Fair usage",
     value: "No daily full-speed threshold published; a Fair Usage Policy can reduce speed for no more than one day, then it resets",
@@ -156,31 +178,28 @@ const glanceRows: { item: string; value: ReactNode }[] = [
   { item: "Plan starts", value: "When the eSIM first connects to a supported network in Japan; each day runs a full 24 hours" },
 ];
 
-// (2) Holafly vs cheaper Japan eSIMs, same 7 and 15 days of unlimited. First row = the conclusion.
+// (2) Holafly vs Klook eSIM vs Simbye vs Sakura Mobile, same 7 and 15 days. A conclusion row precedes these.
 type AltRow = {
   name: string;
   d7: ReactNode;
   d15: ReactNode;
-  perDay: string;
+  data: string;
   network: string;
-  speed: string;
   hotspot: string;
   number: string;
   cta: Cta;
 };
 const A7 = unlimitedFor("airalo", 7);
-const A15 = unlimitedFor("airalo", 15);
 const G7 = unlimitedFor("esimgo", 7);
-const G15 = unlimitedFor("esimgo", 15);
-const perDay = (p: EsimPlan | null) => (p ? `${formatUsd(p.priceUsd / p.days)}/day` : "—");
+const K7 = unlimitedFor("sakura", 7);
+const K15 = unlimitedFor("sakura", 15);
 const altRows: AltRow[] = [
   {
-    name: "Cheapest unlimited: Simbye",
+    name: "Simbye",
     d7: `${usd(S7)}${withCode(S7)}`,
     d15: `${usd(S15)}${withCode(S15)}`,
-    perDay: perDay(S7),
-    network: getProvider("simbye").network,
-    speed: "2 GB a day at full speed, then unlimited at 1 Mbps",
+    data: "Unlimited: 2 GB a day at full speed, then 1 Mbps",
+    network: "NTT docomo, KDDI (au), SoftBank, Rakuten Mobile",
     hotspot: "Allowed on every Japan plan",
     number: "No — data only",
     cta: "simbye",
@@ -189,42 +208,28 @@ const altRows: AltRow[] = [
     name: "Klook eSIM",
     d7: klookEsim.priceUnknownLabel,
     d15: klookEsim.priceUnknownLabel,
-    perDay: "—",
+    data: "Unlimited plans: high speed up to 10 GB a day, then 128 kbps",
     network: klookEsim.specNetwork,
-    speed: "Unlimited plans: high speed up to 10 GB a day, then 128 kbps",
     hotspot: klookEsim.specTethering,
     number: klookEsim.specPhoneNumber,
     cta: "klook",
   },
   {
-    name: "eSIM Go (Breeze)",
-    d7: usd(G7),
-    d15: usd(G15),
-    perDay: perDay(G7),
-    network: getProvider("esimgo").network,
-    speed: "Unlimited Essential: speed reduced after a daily high-speed allowance",
-    hotspot: esimSpec("esimgo").tetheringShort,
-    number: "No — data only",
-    cta: "esimgo",
-  },
-  {
-    name: "Airalo",
-    d7: usd(A7),
-    d15: usd(A15),
-    perDay: perDay(A7),
-    network: getProvider("airalo").network,
-    speed: "Unlimited plans: full speed to 3 GB a day; fair-use policy applies",
-    hotspot: "Yes, where the device allows",
-    number: "No — data only",
-    cta: "airalo",
+    name: "Sakura Mobile",
+    d7: usd(K7),
+    d15: usd(K15),
+    data: "Unlimited on the phone (au plan)",
+    network: "au (KDDI) on unlimited; docomo on 3 GB-a-day plans",
+    hotspot: esimSpec("sakura").tetheringShort + " (6 GB on 7 days, 15 GB on 15)",
+    number: "Only on the separate Voice + Data eSIM",
+    cta: "sakura",
   },
   {
     name: "Holafly",
     d7: usd(H7),
     d15: usd(H15),
-    perDay: perDay(H7),
-    network: getProvider("holafly").network,
-    speed: "No daily threshold published; Fair Usage Policy can slow it for up to 1 day",
+    data: "Unlimited; Fair Usage Policy can slow it for up to 1 day",
+    network: "KDDI (au), SoftBank",
     hotspot: "1 GB per day purchased (7 GB on 7 days)",
     number: "No — data only",
     cta: "none",
@@ -234,18 +239,18 @@ const altRows: AltRow[] = [
 // Question headings: each answered in the first one or two sentences.
 const HOLAFLY_DIGITAL_SIM = `Holafly's digital SIM card for Japan is its Japan eSIM: a SIM profile you install from a QR code or the Holafly app instead of a plastic card, with unlimited data on ${getProvider("holafly").network}, ${HOTSPOT}, and no Japanese phone number. It costs ${usd(H_MIN)} for ${H_MIN?.days ?? 3} days to ${usd(H_MAX)} for ${H_MAX?.days ?? 30} days (Holafly's Japan page, checked ${FACTS_CHECKED_LABEL}).`;
 const HOLAFLY_GOOD = `Yes, for a phone that uses a lot of data: Holafly's Japan eSIM is unlimited, runs on ${getProvider("holafly").network} with 5G where available, and publishes no daily full-speed threshold. Its weak points are price (${usd(H7)} for 7 days against ${usd(S7)} on Simbye), 1 GB of hotspot data per day purchased and no phone number (Holafly's Japan page, checked ${FACTS_CHECKED_LABEL}).`;
-const HOLAFLY_NETWORK = `Holafly uses KDDI (au) and SoftBank in Japan — its Japan page lists "Networks: KDDI / Softbank", on 5G where available and 4G/LTE elsewhere (checked ${FACTS_CHECKED_LABEL}). It does not use NTT docomo or Rakuten Mobile; Simbye connects to all four.`;
+const HOLAFLY_NETWORK = `Holafly works on SoftBank and au (KDDI) in Japan, not on NTT docomo — its Japan page lists "Networks: KDDI / Softbank", on 5G where available and 4G/LTE elsewhere (checked ${FACTS_CHECKED_LABEL}). Older reviews that name only SoftBank predate the KDDI listing; for docomo coverage, Simbye connects to docomo, au, SoftBank and Rakuten Mobile.`;
+const HOLAFLY_PER_DAY = `Holafly costs $3.90 for 1 day, $27.50 for 7 days ($3.93 a day), $50.50 for 15 ($3.37 a day), $73.90 for 30 ($2.46 a day) and $138.90 for 90 ($1.54 a day), all unlimited (USD, Holafly's Japan page, checked ${FACTS_CHECKED_LABEL}). Any whole number of days from 1 to 90 can be bought, and the per-day price falls on longer plans.`;
 const HOLAFLY_HOTSPOT = `Yes, but with a limit: Holafly gives 1 GB of shareable hotspot data for each day purchased, with no daily cap on how fast you use it, so a 7-day plan has 7 GB to share and a 15-day plan 15 GB (Holafly's Japan page, checked ${FACTS_CHECKED_LABEL}). Data used on the phone itself stays unlimited.`;
-const HOLAFLY_PRICE = `Holafly charges ${usd(H_MIN)} for ${H_MIN?.days ?? 3} days, ${usd(unlimitedFor("holafly", 5))} for 5, ${usd(H7)} for 7, ${usd(H15)} for 15 and ${usd(H30)} for 30 days (USD, checked ${pricesCheckedAt}). Every plan is unlimited, and longer plans cost less per day.`;
 const HOLAFLY_UNLIMITED = `On the phone itself, yes, with two limits: hotspot sharing is ${HOTSPOT}, and Holafly's Japan page says a Fair Usage Policy can reduce speed for no more than one day before it resets (checked ${FACTS_CHECKED_LABEL}).`;
 const HOLAFLY_WORTH = `Only if you want unlimited data with no daily full-speed threshold and will pay more for it: 7 days is ${usd(H7)} on Holafly against ${usd(S7)} on Simbye${withCode(S7)} and ${usd(G7)} on eSIM Go (prices checked ${pricesCheckedAt}). For maps, messaging and social media, a fixed-data plan covers most trips for less.`;
 
 const faqItems = [
-  { q: "Is Holafly good in Japan?", a: HOLAFLY_GOOD },
-  { q: "Which network does Holafly use in Japan?", a: HOLAFLY_NETWORK },
+  { q: "Is Holafly good for Japan?", a: HOLAFLY_GOOD },
+  { q: "Does Holafly work on Docomo, SoftBank or au?", a: HOLAFLY_NETWORK },
+  { q: "Is Holafly unlimited really unlimited in Japan?", a: HOLAFLY_UNLIMITED },
   { q: "Can you hotspot with Holafly in Japan?", a: HOLAFLY_HOTSPOT },
-  { q: "Is Holafly worth it for Japan?", a: HOLAFLY_WORTH },
-  { q: "How much is Holafly for Japan?", a: HOLAFLY_PRICE },
+  { q: "How much is Holafly per day in Japan?", a: HOLAFLY_PER_DAY },
 ];
 
 const setupSteps = [
@@ -400,41 +405,88 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
-        {/* Q — Holafly vs cheaper Japan eSIMs, same days. Row 1 is the conclusion. */}
+        {/* Price per day — Holafly's own prices, first row is the conclusion */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Pricing</span>
+          <h2 className={styles.sectionTitle}>How much is Holafly per day in Japan?</h2>
+          <p className={styles.bodyText}>{HOLAFLY_PER_DAY}</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th style={th}>Holafly Japan plan (unlimited)</th>
+                    <th>USD</th>
+                    <th>EUR</th>
+                    <th>Per day (USD)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Conclusion</td>
+                    <td colSpan={3}>
+                      A week is $27.50 ($3.93 a day); the per-day price only drops below $3.40 from 15 days, and 90 days
+                      is the lowest at $1.54 a day.
+                    </td>
+                  </tr>
+                  {HOLAFLY_DAY_PRICES.map((p) => (
+                    <tr key={p.days}>
+                      <td className={styles.tdProvider}>{p.days} {p.days === 1 ? "day" : "days"}</td>
+                      <td className={styles.tdPrice}>{formatUsd(p.usd)}</td>
+                      <td>{eur(p.eur)}</td>
+                      <td>{formatUsd(p.usd / p.days)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style={muted}>
+            <strong>Last checked: {FACTS_CHECKED}</strong> (plan prices in USD and EUR on Holafly&apos;s Japan page; any
+            length from 1 to 90 days can be chosen). Official page: https://{HOLAFLY_OFFICIAL}/
+          </p>
+        </section>
+
+        {/* Holafly vs Klook eSIM vs Simbye vs Sakura Mobile, same days. Conclusion row first. */}
         <section className={styles.comparisonFeature}>
           <span className={styles.sectionLabel}>Alternatives</span>
-          <h2 className={styles.sectionTitle}>Holafly vs cheaper Japan eSIMs: which costs less for the same days?</h2>
+          <h2 className={styles.sectionTitle}>Is there a cheaper alternative to Holafly for Japan?</h2>
           <p className={styles.bodyText}>
-            Simbye costs less for the same days: {usd(S7)} for 7 days of unlimited and {usd(S15)} for 15, against{" "}
-            {usd(H7)} and {usd(H15)} on Holafly, on four networks, and code {SIMBYE_DISCOUNT_CODE} takes{" "}
-            {SIMBYE_DISCOUNT_PERCENT}% off. eSIM Go&apos;s week of unlimited is {usd(G7)} and Airalo&apos;s {usd(A7)};
-            Klook eSIM fits if your tickets are already on Klook.
+            Yes: Simbye&apos;s unlimited plan is {usd(S7)} for 7 days and {usd(S15)} for 15, against {usd(H7)} and{" "}
+            {usd(H15)} on Holafly, on all four Japanese networks, and code {SIMBYE_DISCOUNT_CODE} takes{" "}
+            {SIMBYE_DISCOUNT_PERCENT}% off. Sakura Mobile costs more but is the only one of the four with a Japanese
+            number (Voice + Data eSIM); Klook eSIM fits if your tickets are already on Klook.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th>Holafly vs cheaper Japan eSIMs (unlimited)</th>
+                    <th>Holafly vs Klook eSIM vs Simbye vs Sakura Mobile</th>
                     <th>7 days</th>
                     <th>15 days</th>
-                    <th>Per day (7 days)</th>
+                    <th>Data</th>
                     <th>Network</th>
-                    <th>Full speed</th>
                     <th>Hotspot / tethering</th>
                     <th>Phone number</th>
                     <th></th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Conclusion</td>
+                    <td colSpan={7}>
+                      Simbye is the cheapest unlimited plan and the only one on docomo, au, SoftBank and Rakuten; Sakura
+                      Mobile for a Japanese number; Holafly only if you want no daily full-speed threshold on one phone.
+                    </td>
+                  </tr>
                   {altRows.map((row) => (
                     <tr key={row.name}>
                       <td className={styles.tdProvider}>{row.name}</td>
                       <td className={styles.tdPrice}>{row.d7}</td>
                       <td className={styles.tdPrice}>{row.d15}</td>
-                      <td>{row.perDay}</td>
+                      <td>{row.data}</td>
                       <td>{row.network}</td>
-                      <td>{row.speed}</td>
                       <td>{row.hotspot}</td>
                       <td>{row.number}</td>
                       <td><CtaLink cta={row.cta} /></td>
@@ -445,20 +497,29 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p style={muted}>
-            <strong>Last checked: {FACTS_CHECKED}</strong> (Holafly&apos;s Japan page; Simbye terms on its Japan page
-            15 Nov 2026); prices in USD, re-read daily from each provider&apos;s site, latest {pricesCheckedIso}. Klook
-            eSIM terms from its listing &ldquo;{klookEsim.listingTitle}&rdquo;, read {klookEsim.specsCheckedAt}; Klook
-            prices change by plan and date, so open the listing for today&apos;s price. Official pages:
-            https://{HOLAFLY_OFFICIAL}/ · https://simbye.com/products/esim-japan · https://breezesim.com/products/esim-japan
-            · https://www.airalo.com/japan-esim ·
+            <strong>Last checked: 2026-12-08</strong> (Holafly&apos;s Japan page; Simbye and Sakura Mobile terms on their
+            Japan pages 15 Nov 2026); USD prices re-read daily from each provider&apos;s site, latest {pricesCheckedIso}.
+            Klook eSIM terms from its listing &ldquo;{klookEsim.listingTitle}&rdquo;, read {klookEsim.specsCheckedAt};
+            Klook prices change by plan and date, so open the listing for today&apos;s price. Official pages:
+            https://{HOLAFLY_OFFICIAL}/ · https://simbye.com/products/esim-japan ·
+            https://www.sakuramobile.jp/travel/esim/ ·
             https://www.klook.com/en-US/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/. Affiliate links
             except Holafly.
           </p>
-          <BookingEsimCard lead="Cheaper than Holafly for the same trip" />
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "1rem" }}>
+            <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye ({SIMBYE_DISCOUNT_PERCENT}% off with {SIMBYE_DISCOUNT_CODE}) →
+            </a>
+            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              {klookEsim.ctaLabel}
+            </KlookLink>
+            <a href={sakura.affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Get Sakura Mobile →
+            </a>
+          </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Which to pick: Simbye for the lowest unlimited price on four networks; Klook eSIM if the rest of the trip is
-            booked there; eSIM Go for tethering with no separate hotspot allowance; Airalo if a small fixed-data plan from {priceFromLabel("airalo")} is enough; Sakura Mobile for
-            a phone number (Voice + Data eSIM) or a bigger hotspot. All six providers are ranked in the{" "}
+            Outside these four, eSIM Go&apos;s week of unlimited is {usd(G7)} and Airalo&apos;s {usd(A7)}, with Airalo
+            fixed-data plans from {priceFromLabel("airalo")}. All six providers are ranked in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={inline}>best eSIM for Japan</Link> guide.
           </p>
         </section>
@@ -466,14 +527,14 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
         {/* Q1 */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Review</span>
-          <h2 className={styles.sectionTitle}>Is Holafly good in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Is Holafly good for Japan?</h2>
           <p className={styles.bodyText}>{HOLAFLY_GOOD}</p>
           <p className={styles.bodyText}>
             It works across Japan without switching eSIMs; Holafly&apos;s own page notes coverage can be weaker in
             mountains, forests and outlying islands such as parts of the Yakushima hiking trails. If a common problem
             comes up, the fix is usually in the table below.
           </p>
-          <h2 className={styles.sectionTitle} style={{ marginTop: "1.6rem" }}>Which network does Holafly use in Japan?</h2>
+          <h2 className={styles.sectionTitle} style={{ marginTop: "1.6rem" }}>Does Holafly work on Docomo, SoftBank or au?</h2>
           <p className={styles.bodyText}>{HOLAFLY_NETWORK}</p>
           <p className={styles.bodyText}>
             KDDI (au) and SoftBank cover the cities and the main tourist routes. Simbye adds NTT docomo and Rakuten
@@ -523,14 +584,6 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
             hotspot allowance by plan length. Every unlimited plan&apos;s threshold is in the{" "}
             <Link href="/guides/esim/japan-esim-unlimited" style={inline}>unlimited data eSIM for Japan</Link> comparison.
           </p>
-        </section>
-
-        {/* Q3 */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How much is Holafly for Japan?</h2>
-          <p className={styles.bodyText}>{HOLAFLY_PRICE}</p>
-          <ProviderPlanTable providerId="holafly" />
         </section>
 
         {/* Q4 */}
