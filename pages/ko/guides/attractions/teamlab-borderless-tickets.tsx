@@ -964,7 +964,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             <li>두 역 모두 지하 통로로 아자부다이힐스와 연결되어 있어, 지상으로 올라가지 않고 안내판만 따라가면 됩니다.</li>
           </ul>
           <p className={styles.bodyText}>
-            <Link href="/guides/transport/ic-cards-japan">스이카나 파스모 같은 IC 카드(영어)</Link>로 개찰구를
+            <Link href="/ko/guides/transport/ic-cards-japan">스이카나 파스모 같은 IC 카드</Link>로 개찰구를
             통과하면 두 역 모두 별도로 준비할 것이 없습니다. 노선에 대한 자세한 내용은{" "}
             <Link href="/guides/transport/tokyo-transportation">도쿄 교통 가이드(영어)</Link>에 있습니다.
           </p>

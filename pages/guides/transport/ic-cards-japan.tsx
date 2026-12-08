@@ -21,6 +21,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Answer-first pass, 28 Oct 2026.
@@ -788,6 +789,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/ic-cards-japan" />
+        {hreflangLinks("/guides/transport/ic-cards-japan")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/ic-cards-japan" />
         <meta property="og:description" content={DESCRIPTION} />

@@ -765,7 +765,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             JR 서일본은 간사이공항역 JR 매표소에서 외국인 여행자용 디자인 ICOCA를 보증금 ¥500 포함 ¥2,000에 판매합니다. 외국 여권과 단기 체류 자격이 필요하며 1인 1장입니다. 최종 확인: 2026-11-23,{" "}
             {ext("https://www.westjr.co.jp/global/en/howto/icoca/", "JR 서일본 ICOCA 페이지")}. 충전 방법과 사용할 수 있는 곳은{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={linkStyle}>일본 IC 카드 가이드(영어)</Link>에 있습니다.
+            <Link href="/ko/guides/transport/ic-cards-japan" style={linkStyle}>일본 IC 카드 가이드</Link>에 있습니다.
           </p>
         </section>
 
@@ -875,7 +875,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 일정(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 교통 가이드(2026): 나리타, 하네다에서 시내까지(영어)" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 살 만할까(영어)" },
-            { href: "/guides/transport/ic-cards-japan", title: "일본 IC 카드 2026: 스이카, 파스모 사용법(영어)" },
+            { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
         />

@@ -800,8 +800,8 @@ export default function ZhCnTokyoToNagoyaShinkansenPage({ updated }: { updated: 
               日本 eSIM 推荐指南
             </Link>
             对比了其他 eSIM 服务，
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              IC 卡指南（英文）
+            <Link href="/zh-cn/guides/transport/ic-cards-japan" style={linkStyle}>
+              IC 卡指南
             </Link>
             则说明下了新干线之后，如何使用 IC 卡通过名古屋地铁、青波线和名铁的检票闸机。
           </p>

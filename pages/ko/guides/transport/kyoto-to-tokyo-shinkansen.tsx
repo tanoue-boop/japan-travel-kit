@@ -1027,8 +1027,8 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               일본 eSIM 추천 가이드
             </Link>
             에서 다른 선택지와 비교했고,{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              IC 카드 가이드(영어)
+            <Link href="/ko/guides/transport/ic-cards-japan" style={linkStyle}>
+              IC 카드 가이드
             </Link>
             에서는 ICOCA로 도쿄의 야마노테선 개찰구를 통과할 수 있지만 신칸센에는 쓸 수 없는 이유를 설명합니다.
           </p>

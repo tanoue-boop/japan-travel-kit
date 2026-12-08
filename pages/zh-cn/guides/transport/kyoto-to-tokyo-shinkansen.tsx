@@ -1000,8 +1000,8 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
               日本 eSIM 推荐
             </Link>
             攻略对比了其他可选方案；
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              IC 卡攻略（英文）
+            <Link href="/zh-cn/guides/transport/ic-cards-japan" style={linkStyle}>
+              IC 卡攻略
             </Link>
             说明了为什么 ICOCA 可以在东京刷卡进出山手线，却不能用来乘新干线。
           </p>

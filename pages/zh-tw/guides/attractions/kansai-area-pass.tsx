@@ -575,7 +575,7 @@ export default function ZhTwKansaiAreaPassPage({ updated }: { updated: PageUpdat
             rows={lineRows.map((r) => [r.service, r.allowed, r.note])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>（可搭乘列車一覽）。周遊券不含的市區交通，請看 <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略（英文）</Link>與 <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>，兩篇攻略都整理了須另外付費的地鐵、公車與 <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>IC 卡（英文）</Link>選擇。
+            最後確認：{CHECKED_ISO}。官方來源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 關西地區鐵路周遊券</a>（可搭乘列車一覽）。周遊券不含的市區交通，請看 <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>與 <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>，兩篇攻略都整理了須另外付費的地鐵、公車與 <Link href="/zh-tw/guides/transport/ic-cards-japan" style={linkStyle}>IC 卡（英文）</Link>選擇。
           </p>
         </section>
 

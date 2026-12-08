@@ -636,7 +636,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             <a href={OFFICIAL_1DAY} target="_blank" rel="noopener">東京地下鐵 24 小時車票與共通一日券</a>、
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">單程車資</a>；JR 東日本：
             <a href={JR_WIDE} target="_blank" rel="noopener">JR東京廣域周遊券</a>。共通一日券在 2026 年 3 月 13 日前為 ¥900。旅客如何使用 Suica 與 PASMO，請看
-            <Link href="/guides/transport/ic-cards-japan">日本 IC 卡攻略（英文）</Link>；JR 周遊卡是否划算，請看
+            <Link href="/zh-tw/guides/transport/ic-cards-japan">日本 IC 卡攻略</Link>；JR 周遊卡是否划算，請看
             <Link href="/zh-tw/guides/transport/tokyo-wide-pass">JR東京廣域周遊券攻略</Link>。
           </p>
         </section>
@@ -742,7 +742,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           </p>
           <p className={styles.bodyText}>
             只搭 JR 的區間，請用 Suica 或 PASMO 支付單程車資；該選哪一張，請看
-            <Link href="/guides/transport/ic-cards-japan">Suica 與 PASMO 比較（英文）</Link>。許多 JR 車站附近步行即可抵達地鐵站，付 JR 車資前，先用地圖 App 查地鐵路線。如果您的行程以山手線而不是地鐵為主，
+            <Link href="/zh-tw/guides/transport/ic-cards-japan">Suica 與 PASMO 比較</Link>。許多 JR 車站附近步行即可抵達地鐵站，付 JR 車資前，先用地圖 App 查地鐵路線。如果您的行程以山手線而不是地鐵為主，
             <Link href="/guides/transport/tokyo-transportation">東京交通攻略（英文）</Link>說明 JR、東京地下鐵與都營地下鐵各自涵蓋的範圍。
           </p>
         </section>
@@ -795,7 +795,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             東京地下鐵、都營地下鐵與 JR 各自涵蓋的範圍，以及什麼情況下 IC 卡比周遊卡划算，請看
             <Link href="/guides/transport/tokyo-transportation">東京交通費用攻略（英文）</Link>與
-            <Link href="/guides/transport/ic-cards-japan">日本 IC 卡攻略（英文）</Link>。若從成田或羽田入境，
+            <Link href="/zh-tw/guides/transport/ic-cards-japan">日本 IC 卡攻略</Link>。若從成田或羽田入境，
             <Link href="/zh-tw/guides/transport/tokyo-airport-transfer">成田機場到東京交通</Link>攻略整理了前往市區的路線，其中幾種可與這張周遊卡搭配成套票。
           </p>
         </section>
@@ -842,7 +842,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             { href: "/zh-tw/guides/attractions/tokyo-go-kart", title: "東京卡丁車 2026：價格、國際駕照與路線" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },
-            { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 使用方式（英文）" },
+            { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
             { href: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京哈利波特影城門票 2026：價格、套票與購票方式" },
             { href: "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日遊（東京出發．2026）：行程怎麼選、五合目看什麼" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷SKY 門票（2026）：票價、最佳時段與預約方式" },

@@ -816,8 +816,8 @@ export default function ThTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               คู่มือ eSIM ญี่ปุ่น
             </Link>{" "}
             เปรียบเทียบกับตัวเลือกอื่น และ{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              คู่มือบัตร IC (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/ic-cards-japan" style={linkStyle}>
+              คู่มือบัตร IC
             </Link>{" "}
             อธิบายการผ่านประตูตรวจตั๋วของรถไฟใต้ดินนาโกย่า Aonami Line และ Meitetsu หลังลงจากชินคันเซ็น
           </p>

@@ -583,7 +583,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
           </p>
           <Table head={["交通工具", "是否适用", "具体说明"]} lead={{ label: "结论", text: LINES_LEAD }} rows={lineRows.map((r) => [r.service, r.allowed, r.note])} />
           <p className={styles.bodyText} style={noteStyle}>
-            最后确认：{CHECKED_ISO}。官方来源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 关西地区铁路周游券</a>（可乘车种一览）。周游券不含的市内交通，请看 <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略（英文）</Link>与 <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>，两篇攻略均介绍了仍需另外付费的地铁、公交及可选的 <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>交通 IC 卡（英文）</Link>。
+            最后确认：{CHECKED_ISO}。官方来源：<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR 西日本，WEST QR 关西地区铁路周游券</a>（可乘车种一览）。周游券不含的市内交通，请看 <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略</Link>与 <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>，两篇攻略均介绍了仍需另外付费的地铁、公交及可选的 <Link href="/zh-cn/guides/transport/ic-cards-japan" style={linkStyle}>交通 IC 卡（英文）</Link>。
           </p>
         </section>
 

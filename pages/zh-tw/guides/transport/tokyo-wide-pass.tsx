@@ -842,8 +842,8 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
               東京交通攻略（英文）
             </Link>
             與
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>
-              日本 IC 卡（英文）
+            <Link href="/zh-tw/guides/transport/ic-cards-japan" style={textLink}>
+              日本 IC 卡
             </Link>
             。
           </p>

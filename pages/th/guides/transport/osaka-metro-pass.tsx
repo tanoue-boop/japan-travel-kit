@@ -604,8 +604,8 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
               ตารางเขตค่าโดยสารของ Osaka Metro
             </a>{" "}
             (PDF ภาษาญี่ปุ่น) ถ้านั่งแค่ 2–3 รอบ ใช้ ICOCA จ่ายทีละรอบแทน ดูสถานที่ซื้อและค่ามัดจำได้ใน{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={{ fontWeight: 600 }}>
-              คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/ic-cards-japan" style={{ fontWeight: 600 }}>
+              คู่มือบัตร IC ญี่ปุ่น
             </Link>
           </p>
         </section>
@@ -877,7 +877,7 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "เที่ยวโอซาก้า–เกียวโต 3 วัน (2026): แผนเที่ยวแต่ละวันและการจอง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "พักย่านไหนในโอซาก้า 2026: นัมบะ อุเมดะ ชินโอซาก้า (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: ราคา" },
-            { href: "/guides/transport/ic-cards-japan", title: "บัตร IC ญี่ปุ่น 2026: Suica, PASMO และวิธีใช้ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
           ]}
         />
 

@@ -405,8 +405,8 @@ export default function ThHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </Table>
           <p className={styles.bodyText} style={muted}>
             ตรวจสอบข้อมูลจากหน้าพาสของ JR Hokkaido เมื่อ {CHECKED} สำหรับรถไฟใต้ดินและบัตร IC ที่พาสไม่รวม ดู{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={sourceLink}>
-              คู่มือบัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/ic-cards-japan" style={sourceLink}>
+              คู่มือบัตร IC ในญี่ปุ่น
             </Link>
           </p>
         </section>

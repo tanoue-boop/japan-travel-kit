@@ -577,7 +577,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
           </p>
           <Table head={["บริการ", "ใช้พาสได้ไหม", "รายละเอียดการใช้งาน"]} lead={{ label: "สรุป", text: lineLead }} rows={lineRows.map((r) => [r.service, r.allowed, r.note])} />
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {CHECKED_ISO} — แหล่งข้อมูลทางการ: <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, WEST QR Kansai Area Pass</a> (ตารางการใช้กับขบวนรถ) การเดินทางในเมืองที่พาสไม่รวมอยู่ใน <Link href="/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า (ภาษาอังกฤษ)</Link> และ <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)</Link> คู่มือทั้งสองฉบับมีข้อมูลรถไฟใต้ดิน รถบัส และตัวเลือก <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>บัตร IC (ภาษาอังกฤษ)</Link> ที่คุณยังต้องใช้เพิ่ม
+            ตรวจสอบล่าสุด: {CHECKED_ISO} — แหล่งข้อมูลทางการ: <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, WEST QR Kansai Area Pass</a> (ตารางการใช้กับขบวนรถ) การเดินทางในเมืองที่พาสไม่รวมอยู่ใน <Link href="/guides/transport/osaka-transportation" style={linkStyle}>คู่มือการเดินทางในโอซาก้า</Link> และ <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>คู่มือการเดินทางในเกียวโต (ภาษาอังกฤษ)</Link> คู่มือทั้งสองฉบับมีข้อมูลรถไฟใต้ดิน รถบัส และตัวเลือก <Link href="/th/guides/transport/ic-cards-japan" style={linkStyle}>บัตร IC (ภาษาอังกฤษ)</Link> ที่คุณยังต้องใช้เพิ่ม
           </p>
         </section>
 

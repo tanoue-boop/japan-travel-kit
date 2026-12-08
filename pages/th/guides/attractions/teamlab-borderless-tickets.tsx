@@ -938,7 +938,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </ul>
           <p className={styles.bodyText}>
             ใช้{" "}
-            <Link href="/guides/transport/ic-cards-japan">บัตร IC เช่น Suica หรือ PASMO (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/ic-cards-japan">บัตร IC เช่น Suica หรือ PASMO</Link>{" "}
             แตะเข้าออกได้ทั้งสองสถานี ไม่ต้องซื้อตั๋วแยก —{" "}
             <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
             อธิบายสายรถไฟอย่างละเอียดกว่า

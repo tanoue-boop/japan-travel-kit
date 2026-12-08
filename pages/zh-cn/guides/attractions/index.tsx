@@ -144,6 +144,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/kintetsu-rail-pass",
       "/zh-cn/guides/transport/jr-kyushu-rail-pass",
       "/zh-cn/guides/transport/hokkaido-rail-pass",
+      "/zh-cn/guides/transport/ic-cards-japan",
       "/zh-cn/guides/esim/best-esim-japan",
       "/zh-cn/guides/esim/japan-airport-sim-cards",
     ],
@@ -244,6 +245,8 @@ const BLURBS: Record<string, string> = {
     "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
   "/zh-cn/guides/transport/hokkaido-rail-pass":
     "JR 北海道铁路周游券：预购连续 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，车站购买贵 ¥1,000。可以乘特急与快速 Airport，不含北海道新干线与札幌地铁。札幌–函馆往返 ¥19,540；只去小樽、富良野、美瑛、旭川时，4 日 ¥11,000 的札幌–富良野区域周游券更划算。",
+  "/zh-cn/guides/transport/ic-cards-japan":
+    "日本交通卡：西瓜卡 Suica、PASMO、ICOCA、TOICA 都能在全国的电车、地铁与巴士使用。iPhone 用钱包 App（免押金），成田与羽田买 Welcome Suica 或 TOURIST PASMO（¥1,000～¥10,000、28 天、不退款），关西机场买 ICOCA（¥2,000 含 ¥500 押金）。押金退卡扣 ¥220 手续费。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
   "/zh-cn/guides/esim/japan-airport-sim-cards":

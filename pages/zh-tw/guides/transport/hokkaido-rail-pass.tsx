@@ -405,8 +405,8 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           </Table>
           <p className={styles.bodyText} style={muted}>
             適用範圍依 JR 北海道周遊券頁面，確認日期：{CHECKED}。周遊券不包含的地下鐵與 IC 卡，請見{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={sourceLink}>
-              日本 IC 卡攻略（英文）
+            <Link href="/zh-tw/guides/transport/ic-cards-japan" style={sourceLink}>
+              日本 IC 卡攻略
             </Link>
             。
           </p>

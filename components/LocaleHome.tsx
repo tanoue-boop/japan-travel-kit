@@ -212,6 +212,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/kintetsu-rail-pass",
           "/zh-tw/guides/transport/jr-kyushu-rail-pass",
           "/zh-tw/guides/transport/hokkaido-rail-pass",
+          "/zh-tw/guides/transport/ic-cards-japan",
           "/zh-tw/guides/esim/best-esim-japan",
           "/zh-tw/guides/esim/japan-airport-sim-cards",
         ],
@@ -326,6 +327,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR九州鐵路周遊券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日後價格不變。從博多來回長崎與由布院單獨購票 ¥25,240，兩趟長程就划算。",
       "/zh-tw/guides/transport/hokkaido-rail-pass":
         "JR 北海道鐵路周遊券預購 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，不能搭北海道新幹線。札幌–函館來回 ¥19,540，只在札幌、富良野、旭川之間移動時 ¥11,000 的區域周遊券更划算。",
+      "/zh-tw/guides/transport/ic-cards-japan":
+        "西瓜卡 Suica、PASMO、ICOCA、TOICA 全國通用。觀光客買哪張、免押金的 Welcome Suica 與 TOURIST PASMO（28 天）、¥500 押金怎麼退，以及用 iPhone 加卡。",
       "/zh-tw/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格比較。",
       "/zh-tw/guides/esim/japan-airport-sim-cards":
@@ -455,6 +458,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/kintetsu-rail-pass",
           "/zh-cn/guides/transport/jr-kyushu-rail-pass",
           "/zh-cn/guides/transport/hokkaido-rail-pass",
+          "/zh-cn/guides/transport/ic-cards-japan",
           "/zh-cn/guides/esim/best-esim-japan",
           "/zh-cn/guides/esim/japan-airport-sim-cards",
         ],
@@ -569,6 +573,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
       "/zh-cn/guides/transport/hokkaido-rail-pass":
         "JR 北海道铁路周游券预购 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，不能乘北海道新干线。札幌–函馆往返 ¥19,540，只在札幌、富良野、旭川之间移动时 ¥11,000 的区域周游券更划算。",
+      "/zh-cn/guides/transport/ic-cards-japan":
+        "西瓜卡 Suica、PASMO、ICOCA、TOICA 全国通用。游客买哪张、免押金的 Welcome Suica 与 TOURIST PASMO（28 天）、¥500 押金怎么退，以及用 iPhone 添加。",
       "/zh-cn/guides/esim/best-esim-japan":
         "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格比较。",
       "/zh-cn/guides/esim/japan-airport-sim-cards":
@@ -697,6 +703,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/kintetsu-rail-pass",
           "/ko/guides/transport/jr-kyushu-rail-pass",
           "/ko/guides/transport/hokkaido-rail-pass",
+          "/ko/guides/transport/ic-cards-japan",
         ],
       },
     ],
@@ -739,6 +746,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 큐슈 레일패스는 북큐슈 3일 ¥15,000, 전큐슈 3일 ¥22,000, 남큐슈 ¥12,000으로 2026년 10월 1일 이후에도 가격이 같습니다. 하카타에서 나가사키와 유후인을 왕복하면 개별 승차권이 ¥25,240이므로 장거리 왕복 2회부터 패스가 더 저렴합니다.",
       "/ko/guides/transport/hokkaido-rail-pass":
         "JR 홋카이도 레일패스는 사전 구매 시 5일 ¥22,000, 7일 ¥28,000, 10일 ¥37,000이며 홋카이도 신칸센은 이용할 수 없습니다. 삿포로–하코다테 왕복이 ¥19,540이고, 삿포로, 후라노, 아사히카와 사이만 다닌다면 ¥11,000 에리어 패스가 더 저렴합니다.",
+      "/ko/guides/transport/ic-cards-japan":
+        "Suica, PASMO, ICOCA, TOICA는 전국에서 사용할 수 있습니다. 여행자에게 맞는 카드, 보증금 없는 Welcome Suica와 TOURIST PASMO(28일), 보증금 ¥500 환불, 아이폰 등록 방법을 정리했습니다.",
       "/ko/guides/attractions/shirakawago-winter-light-up":
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
@@ -922,6 +931,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/kintetsu-rail-pass",
           "/th/guides/transport/jr-kyushu-rail-pass",
           "/th/guides/transport/hokkaido-rail-pass",
+          "/th/guides/transport/ic-cards-japan",
         ],
       },
     ],
@@ -964,6 +974,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR Kyushu Rail Pass คิวชูเหนือ 3 วัน ¥15,000 คิวชูทั้งหมด 3 วัน ¥22,000 คิวชูใต้ ¥12,000 ราคาเดิมหลัง 1 ตุลาคม 2026 นางาซากิและยูฟุอินไปกลับจากฮากาตะ ซื้อตั๋วแยก ¥25,240 จึงเริ่มคุ้มเมื่อเดินทางไกล 2 ทริป",
       "/th/guides/transport/hokkaido-rail-pass":
         "JR Hokkaido Rail Pass ซื้อล่วงหน้า 5 วัน ¥22,000 7 วัน ¥28,000 10 วัน ¥37,000 ใช้กับฮอกไกโดชินคันเซ็นไม่ได้ ไปกลับซัปโปโร–ฮาโกดาเตะ ¥19,540 ถ้าเที่ยวแค่ซัปโปโร ฟุราโนะ อาซาฮิคาวะ Area Pass ราคา ¥11,000 ถูกกว่า",
+      "/th/guides/transport/ic-cards-japan":
+        "บัตร Suica, PASMO, ICOCA, TOICA ใช้ได้ทั่วประเทศ นักท่องเที่ยวควรซื้อใบไหน Welcome Suica กับ TOURIST PASMO ไม่มีเงินมัดจำ (28 วัน) การขอคืนเงินมัดจำ ¥500 และการเพิ่มบัตรใน iPhone",
       "/th/guides/attractions/shirakawago-winter-light-up":
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":

@@ -766,7 +766,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             JR 西日本在關西機場站的 JR 售票櫃檯販售外國旅客專用設計的 ICOCA，¥2,000（含 ¥500 押金）；須持外國護照與「短期滯在」身分，每人限購一張。最後確認：2026-11-23，{" "}
             {ext("https://www.westjr.co.jp/global/en/howto/icoca/", "JR 西日本 ICOCA 頁面")}。儲值方式與其他可用地點請看{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={linkStyle}>日本 IC 卡攻略（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/ic-cards-japan" style={linkStyle}>日本 IC 卡攻略</Link>。
           </p>
         </section>
 
@@ -876,7 +876,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪、京都 3 天行程（英文）" },
             { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京：成田與羽田機場交通比較" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：是否划算（英文）" },
-            { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 使用方式（英文）" },
+            { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
             { href: "/zh-tw", title: "繁體中文版所有攻略 →" },
           ]}
         />

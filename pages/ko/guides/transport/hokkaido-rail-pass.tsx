@@ -405,8 +405,8 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
           </Table>
           <p className={styles.bodyText} style={muted}>
             {CHECKED}에 JR 홋카이도 패스 페이지에서 확인한 이용 범위입니다. 패스로 탈 수 없는 지하철과 IC 카드는{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={sourceLink}>
-              일본 IC 카드 가이드(영어)
+            <Link href="/ko/guides/transport/ic-cards-japan" style={sourceLink}>
+              일본 IC 카드 가이드
             </Link>
             를 참고하세요.
           </p>

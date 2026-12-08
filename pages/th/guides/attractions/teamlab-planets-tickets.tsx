@@ -563,7 +563,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             <li><strong>ที่จอดรถ:</strong> ไม่มีที่พิพิธภัณฑ์</li>
           </ul>
           <p className={styles.bodyText}>
-            <Link href="/guides/transport/ic-cards-japan">บัตร IC อย่าง Suica หรือ PASMO (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/ic-cards-japan">บัตร IC อย่าง Suica หรือ PASMO</Link>{" "}
             ใช้ได้ทั้งช่วงสายยูรากุโจและยูริคาโมเมะ —{" "}
             <Link href="/guides/transport/tokyo-transportation">ไกด์การเดินทางในโตเกียวของเรา (ภาษาอังกฤษ)</Link>{" "}
             อธิบายสายรถไฟถ้าคุณยังไม่คุ้นกับโทโยสุ
@@ -597,7 +597,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
             { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/ic-cards-japan", title: "บัตร IC ในญี่ปุ่น 2026: Suica, PASMO และวิธีใช้ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
           ]}
         />
 

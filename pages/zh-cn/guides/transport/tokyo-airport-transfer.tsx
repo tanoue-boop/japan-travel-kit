@@ -1089,7 +1089,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             京急的预估车程，查询于 {CHECKED}。不含换乘时间，其中几个目的地需要换乘一次。¥330（IC ¥327）是 3 号航站楼到
             品川的票价；之后的票价按换乘线路而定，用{" "}
-            <Link href="/guides/transport/ic-cards-japan">IC 卡（英文攻略）</Link>就能全部搞定，不必用售票机。
+            <Link href="/zh-cn/guides/transport/ic-cards-japan">IC 卡攻略</Link>就能全部搞定，不必用售票机。
           </p>
         </section>
 
@@ -1434,7 +1434,7 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：电车、地铁与 IC 卡（英文）" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略 2026：去日本旅游值得买吗？（英文）" },
-            { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 与使用方法（英文）" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程（2026）：要订什么、按什么顺序（英文）" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京 5 天行程（2026）：五天行程与每天要订的票（英文）" },
             { href: "/zh-cn/guides/transport/osaka-airport-transfer", title: "关西机场到大阪市区交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },

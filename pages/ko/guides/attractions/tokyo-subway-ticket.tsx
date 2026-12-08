@@ -649,7 +649,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             <a href={OFFICIAL_FARES} target="_blank" rel="noopener">1회 운임</a>. JR 동일본:{" "}
             <a href={JR_WIDE} target="_blank" rel="noopener">JR 도쿄 와이드 패스</a>. 공통 1일 승차권은 2026년 3월 13일까지
             ¥900이었습니다. 여행자를 위한 Suica와 PASMO 사용법은{" "}
-            <Link href="/guides/transport/ic-cards-japan">일본 IC 카드 가이드(영어)</Link>, JR 패스를 몇 번 이상 타야 이득인지는{" "}
+            <Link href="/ko/guides/transport/ic-cards-japan">일본 IC 카드 가이드</Link>, JR 패스를 몇 번 이상 타야 이득인지는{" "}
             <Link href="/ko/guides/transport/tokyo-wide-pass">JR 도쿄 와이드 패스 가이드</Link>에 있습니다.
           </p>
         </section>
@@ -777,7 +777,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           </p>
           <p className={styles.bodyText}>
             JR만 타는 구간은 Suica나 PASMO로 1회 운임을 내세요. 어느 카드를 살지는{" "}
-            <Link href="/guides/transport/ic-cards-japan">Suica와 PASMO 비교(영어)</Link>를 참고하세요. JR 역 가까이에 지하철역이
+            <Link href="/ko/guides/transport/ic-cards-japan">Suica와 PASMO 비교</Link>를 참고하세요. JR 역 가까이에 지하철역이
             있는 경우가 많으므로, JR 요금을 내기 전에 지도 앱에서 지하철 경로를 먼저 확인하세요. 지하철보다 야마노테선을
             중심으로 다닌다면{" "}
             <Link href="/guides/transport/tokyo-transportation">도쿄 교통 가이드(영어)</Link>에서 JR, 도쿄 메트로, 도에이 지하철의
@@ -837,7 +837,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             도쿄 메트로, 도에이 지하철, JR의 운행 구역과 노선별 특징, 어떤 경우에 IC 카드가 패스보다 나은지는{" "}
             <Link href="/guides/transport/tokyo-transportation">도쿄 교통비 가이드(영어)</Link>와{" "}
-            <Link href="/guides/transport/ic-cards-japan">일본 IC 카드 가이드(영어)</Link>를 보세요. 나리타나 하네다로 도착한다면{" "}
+            <Link href="/ko/guides/transport/ic-cards-japan">일본 IC 카드 가이드</Link>를 보세요. 나리타나 하네다로 도착한다면{" "}
             <Link href="/guides/transport/tokyo-airport-transfer">도쿄 공항 이동 가이드(영어)</Link>에서 시내로 가는 경로를
             다루며, 그중 일부 교통편은 이 패스와 세트로 판매됩니다.
           </p>
@@ -886,7 +886,7 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             { href: "/ko/guides/attractions/tokyo-go-kart", title: "도쿄 고카트 2026: 가격, 국제운전면허증, 코스" },
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드(영어)" },
             { href: "/ko/guides/attractions/tokyo-skytree-tickets", title: "도쿄 스카이트리 티켓(2026): 요금과 플로어 350·450 선택" },
-            { href: "/guides/transport/ic-cards-japan", title: "일본 IC 카드 2026: Suica, PASMO 사용법(영어)" },
+            { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
             { href: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 1일 투어(2026): 어떤 투어를 고를까(영어)" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약(2026): 티켓 가격, 추천 시간대, 예약 방법" },

@@ -598,8 +598,8 @@ export default function ZhCnOsakaMetroPassPage({ updated }: { updated: PageUpdat
               Osaka Metro 票价分区表
             </a>
             （PDF，日文）。只乘两三次的话，改用 ICOCA 每次扣费；在哪里买、押金怎么算，见
-            <Link href="/guides/transport/ic-cards-japan" style={{ fontWeight: 600 }}>
-              日本 IC 卡指南（英文）
+            <Link href="/zh-cn/guides/transport/ic-cards-japan" style={{ fontWeight: 600 }}>
+              日本 IC 卡指南
             </Link>
             。
           </p>
@@ -858,7 +858,7 @@ export default function ZhCnOsakaMetroPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都三天行程（2026）：每日路线与预订（英文）" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住哪里 2026：难波、梅田、新大阪比较（英文）" },
             { href: "/zh-cn/guides/attractions/kansai-area-pass", title: "JR关西地区周游券 2026 价格：1日¥2,700～4日¥6,700" },
-            { href: "/guides/transport/ic-cards-japan", title: "日本 IC 卡 2026：Suica、PASMO 使用方法（英文）" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
           ]}
         />
 

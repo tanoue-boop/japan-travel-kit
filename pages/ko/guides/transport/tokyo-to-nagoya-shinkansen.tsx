@@ -835,8 +835,8 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               일본 eSIM 추천 가이드
             </Link>
             에서 다른 선택지와 비교했고,{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              IC 카드 가이드(영어)
+            <Link href="/ko/guides/transport/ic-cards-japan" style={linkStyle}>
+              IC 카드 가이드
             </Link>
             에서 신칸센에서 내린 뒤 나고야 지하철, 아오나미선, 메이테쓰의 개찰구를 IC 카드로 통과하는 방법을 다룹니다.
           </p>

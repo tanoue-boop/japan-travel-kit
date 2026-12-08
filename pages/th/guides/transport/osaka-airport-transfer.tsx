@@ -771,7 +771,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             JR West ขาย ICOCA ลายสำหรับนักท่องเที่ยวราคา ¥2,000 รวมค่ามัดจำ ¥500 ที่สำนักงานจำหน่ายตั๋ว JR สถานีคันไซแอร์พอร์ต ต้องใช้หนังสือเดินทางต่างประเทศและสถานะผู้พำนักระยะสั้น คนละ 1 ใบ ตรวจสอบข้อมูลจาก{" "}
             {ext("https://www.westjr.co.jp/global/en/howto/icoca/", "หน้า ICOCA ของ JR West")} เมื่อ 2026-11-23 วิธีเติมเงินและที่อื่นที่ใช้ได้อยู่ใน{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={linkStyle}>คู่มือบัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/transport/ic-cards-japan" style={linkStyle}>คู่มือบัตร IC ในญี่ปุ่น</Link>
           </p>
         </section>
 
@@ -884,7 +884,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือเดินทางจากสนามบินโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
             { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มไหมสำหรับทริปญี่ปุ่น (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/ic-cards-japan", title: "บัตร IC ในญี่ปุ่น 2026: Suica, Pasmo และวิธีใช้ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },
           ]}
         />

@@ -793,7 +793,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{FARE_CHECKED_ISO}。依据：<a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR东京广域周游券使用条件</a>。适用范围和不包含的线路于{CHECKED}首次从 JR 东日本周游券页面和使用条件中核实；隼号、小町号和东海道的排除条件于{FARE_CHECKED}再次核实。JR 东日本官方为这张周游券列出的目的地是河口湖、草津、日光、伊豆、GALA汤泽和轻井泽；准确的边界车站在官方路线图上，如果你的一日游目的地靠近区域边缘，请先查看官方线路图。周游券不包含的市内交通，请看<Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={textLink}>东京交通指南（英文）</Link>和<Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>日本交通卡（英文）</Link>。
+            最近核实日期：{FARE_CHECKED_ISO}。依据：<a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR东京广域周游券使用条件</a>。适用范围和不包含的线路于{CHECKED}首次从 JR 东日本周游券页面和使用条件中核实；隼号、小町号和东海道的排除条件于{FARE_CHECKED}再次核实。JR 东日本官方为这张周游券列出的目的地是河口湖、草津、日光、伊豆、GALA汤泽和轻井泽；准确的边界车站在官方路线图上，如果你的一日游目的地靠近区域边缘，请先查看官方线路图。周游券不包含的市内交通，请看<Link href="/guides/transport/tokyo-transportation" style={textLink}>东京交通指南</Link>和<Link href="/zh-cn/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>日本交通卡（英文）</Link>。
           </p>
         </section>
 

@@ -606,7 +606,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED} แหล่งข้อมูล (Tokyo Metro): <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket</a>, <a href={OFFICIAL_1DAY} target="_blank" rel="noopener">Tokyo Metro 24-hour Ticket และ Common One-day Ticket</a>, <a href={OFFICIAL_FARES} target="_blank" rel="noopener">ค่าโดยสารเที่ยวเดียว</a> และ JR East: <a href={JR_WIDE} target="_blank" rel="noopener">JR TOKYO Wide Pass</a> Common One-day Ticket ราคา ¥900 จนถึง 13 มีนาคม 2026 วิธีใช้ Suica และ PASMO สำหรับนักท่องเที่ยวอยู่ใน<Link href="/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> และการคำนวณความคุ้มของพาส JR อยู่ใน<Link href="/th/guides/transport/tokyo-wide-pass">คู่มือ JR TOKYO Wide Pass</Link>
+            ตรวจสอบล่าสุด: {LAST_CHECKED} แหล่งข้อมูล (Tokyo Metro): <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket</a>, <a href={OFFICIAL_1DAY} target="_blank" rel="noopener">Tokyo Metro 24-hour Ticket และ Common One-day Ticket</a>, <a href={OFFICIAL_FARES} target="_blank" rel="noopener">ค่าโดยสารเที่ยวเดียว</a> และ JR East: <a href={JR_WIDE} target="_blank" rel="noopener">JR TOKYO Wide Pass</a> Common One-day Ticket ราคา ¥900 จนถึง 13 มีนาคม 2026 วิธีใช้ Suica และ PASMO สำหรับนักท่องเที่ยวอยู่ใน<Link href="/th/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น</Link> และการคำนวณความคุ้มของพาส JR อยู่ใน<Link href="/th/guides/transport/tokyo-wide-pass">คู่มือ JR TOKYO Wide Pass</Link>
           </p>
         </section>
 
@@ -696,7 +696,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ไม่ได้ ใช้ได้เฉพาะ Tokyo Metro และ Toei Subway ดังนั้น หากนั่งรถไฟ JR รวมถึงสาย Yamanote หรือรถไฟเอกชน ต้องจ่ายค่าโดยสารแยกต่างหาก ข้อจำกัดนี้มีผลมากต่อการเดินทางในโตเกียว สาย Yamanote ที่เชื่อมชิบุยะ ชินจูกุ ชินางาวะ โตเกียว และอุเอโนะเป็นของ JR สายชูโอและสายโซบุก็เป็นของ JR สาย Seibu Ikebukuro ก็เป็นรถไฟเอกชน ซึ่งควรทราบไว้หากคุณมี<Link href="/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets">ตั๋ว Warner Bros. Studio Tour Tokyo</Link> เพราะใช้พาสนั่งรถไฟ Seibu จากอิเคบุคุโระไปโทชิมะเอ็นไม่ได้ แต่ใช้นั่งรถไฟใต้ดินสายโอเอโดะของ Toei จากชินจูกุไปสถานีเดียวกันได้ โทโยสุก็เช่นกัน พาสใช้ไปสถานีโทโยสุบนสายยูราคุโจได้ ซึ่งเดินไป teamLab Planets 10 นาที แต่ใช้กับยูริคาโมเมะไปชินโทโยสุไม่ได้ ดูเส้นทางเดินและราคาตามวันเข้าชมได้ที่<Link href="/th/guides/attractions/teamlab-planets-tickets">คู่มือตั๋ว teamLab Planets</Link>
           </p>
           <p className={styles.bodyText}>
-            ถ้านั่งแค่ JR ให้แตะ Suica หรือ PASMO และจ่ายค่าโดยสารเที่ยวเดียว ส่วนจะเลือกบัตรไหนดูได้ที่<Link href="/guides/transport/ic-cards-japan">เปรียบเทียบ Suica กับ PASMO (ภาษาอังกฤษ)</Link> สถานี JR หลายแห่งมีสถานีรถไฟใต้ดินอยู่ใกล้ ๆ จึงควรเช็กเส้นทางรถไฟใต้ดินในแอปแผนที่ก่อนจ่ายค่า JR ถ้าแผนการเดินทางของคุณใช้สาย Yamanote มากกว่ารถไฟใต้ดิน <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> อธิบายว่าเส้นทางของ JR, Tokyo Metro และ Toei ให้บริการพื้นที่ใดบ้างในเมือง
+            ถ้านั่งแค่ JR ให้แตะ Suica หรือ PASMO และจ่ายค่าโดยสารเที่ยวเดียว ส่วนจะเลือกบัตรไหนดูได้ที่<Link href="/th/guides/transport/ic-cards-japan">เปรียบเทียบ Suica กับ PASMO</Link> สถานี JR หลายแห่งมีสถานีรถไฟใต้ดินอยู่ใกล้ ๆ จึงควรเช็กเส้นทางรถไฟใต้ดินในแอปแผนที่ก่อนจ่ายค่า JR ถ้าแผนการเดินทางของคุณใช้สาย Yamanote มากกว่ารถไฟใต้ดิน <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> อธิบายว่าเส้นทางของ JR, Tokyo Metro และ Toei ให้บริการพื้นที่ใดบ้างในเมือง
           </p>
         </section>
 
@@ -743,7 +743,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             ))}
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            ภาพรวมว่าเส้นทางของ Tokyo Metro, Toei และ JR ให้บริการพื้นที่ใดบ้างในเมือง และเมื่อไรบัตร IC คุ้มกว่าพาสทุกแบบ ดูได้ที่<Link href="/guides/transport/tokyo-transportation">ค่าเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> และ<Link href="/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าเดินทางถึงนาริตะหรือฮาเนดะ <Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> อธิบายเส้นทางเข้าเมือง ซึ่งบางเส้นทางขายรวมกับพาสนี้
+            ภาพรวมว่าเส้นทางของ Tokyo Metro, Toei และ JR ให้บริการพื้นที่ใดบ้างในเมือง และเมื่อไรบัตร IC คุ้มกว่าพาสทุกแบบ ดูได้ที่<Link href="/guides/transport/tokyo-transportation">ค่าเดินทางในโตเกียว</Link> และ<Link href="/th/guides/transport/ic-cards-japan">คู่มือบัตร IC ญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าเดินทางถึงนาริตะหรือฮาเนดะ <Link href="/guides/transport/tokyo-airport-transfer">คู่มือเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)</Link> อธิบายเส้นทางเข้าเมือง ซึ่งบางเส้นทางขายรวมกับพาสนี้
           </p>
         </section>
 
@@ -785,7 +785,7 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             { href: "/th/guides/attractions/tokyo-go-kart", title: "โกคาร์ทโตเกียว 2026: ราคา ใบขับขี่สากล" },
             { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกระดับ 350 ม. หรือ 450 ม." },
-            { href: "/guides/transport/ic-cards-japan", title: "บัตร IC ญี่ปุ่น 2026: Suica, PASMO และวิธีใช้ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
             { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหนดี (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },

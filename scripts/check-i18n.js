@@ -253,6 +253,17 @@ const SEARCH_TERMS = {
   // 關西機場到大阪市區 (livejapan.com/zh-tw a2000334 "關空 KIX 到大阪市區", trvlogue.com/zh-Hant),
   // 关西机场到大阪市区 (bring-you.info/zh-hans "大阪关西机场到难波", ekitan.com/zh-cn HARUKA 特急) and
   // สนามบินคันไซ ไปโอซาก้า (gltjp.com/th 20839, enjoy-osaka-kyoto-kobe.com/th, fun-japan.jp/th 13484).
+  // Added 2026-12-09 (2026-12-08 TR01): each market's word for the transit card —
+  // 일본 교통카드 (haniseoul.com/ko japan-ic-card-guide "일본 교통카드", kr.trip.com/blog/suica),
+  // 日本交通卡 in both Chinese editions (funliday.com p=82783, tw.trip.com/blog/japan_traffic_card,
+  // money101.com.tw "日本交通卡怎麼選"; haniseoul.com/zh-CN, gltjp.com/zh-hans 西瓜卡) and
+  // บัตร Suica (Thai travel results for "บัตร Suica", "บัตร ICOCA").
+  "/guides/transport/ic-cards-japan": {
+    "zh-tw": "日本交通卡",
+    "zh-cn": "日本交通卡",
+    ko: "일본 교통카드",
+    th: "บัตร Suica",
+  },
   "/guides/transport/osaka-airport-transfer": {
     "zh-tw": "關西機場到大阪市區",
     "zh-cn": "关西机场到大阪市区",

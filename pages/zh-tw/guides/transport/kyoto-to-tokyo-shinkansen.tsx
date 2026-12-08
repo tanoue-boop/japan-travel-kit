@@ -983,8 +983,8 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
               日本網卡推薦
             </Link>
             比較了其他選擇，
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              日本 IC 卡指南（英文）
+            <Link href="/zh-tw/guides/transport/ic-cards-japan" style={linkStyle}>
+              日本 IC 卡指南
             </Link>
             說明為什麼在東京也能使用 ICOCA 進出 JR 山手線的驗票閘門，但不能用來搭新幹線。
           </p>

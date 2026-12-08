@@ -798,8 +798,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
               교토 교통 가이드(영어)
             </Link>
             를 보세요. 두 가이드 모두 패스와 함께 필요한 지하철, 버스,{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>
-              IC 카드(영어)
+            <Link href="/ko/guides/transport/ic-cards-japan" style={linkStyle}>
+              IC 카드
             </Link>{" "}
             선택지를 정리했습니다.
           </p>

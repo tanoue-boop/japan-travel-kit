@@ -573,7 +573,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           </ul>
           <p className={styles.bodyText}>
             使用{" "}
-            <Link href="/guides/transport/ic-cards-japan">Suica 或 PASMO 等 IC 卡（英文）</Link>{" "}
+            <Link href="/zh-cn/guides/transport/ic-cards-japan">Suica 或 PASMO 等 IC 卡</Link>{" "}
             即可乘坐有乐町线和百合海鸥线——如果你对丰洲不熟，{" "}
             <Link href="/guides/transport/tokyo-transportation">我们的东京交通攻略（英文）</Link>{" "}
             有各线路的说明。
@@ -607,7 +607,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab 无界 门票（2026）：票价、时段预约与购票渠道" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "涩谷 SKY 门票（2026）：票价、最佳时段与预约方式" },
             { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards Explained（英文）" },
-            { href: "/guides/transport/ic-cards-japan", title: "IC Cards in Japan 2026: Suica, Pasmo & How to Use Them（英文）" },
+            { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
           ]}
         />
 

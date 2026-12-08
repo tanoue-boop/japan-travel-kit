@@ -862,8 +862,8 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
               도쿄 교통 가이드(영어)
             </Link>
             와{" "}
-            <Link href="/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>
-              일본 IC 카드(영어)
+            <Link href="/ko/guides/transport/ic-cards-japan" style={textLink}>
+              일본 IC 카드
             </Link>
             를 참고하세요.
           </p>

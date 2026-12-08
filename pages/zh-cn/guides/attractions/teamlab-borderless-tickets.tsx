@@ -935,7 +935,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
           </ul>
           <p className={styles.bodyText}>
             可使用{" "}
-            <Link href="/guides/transport/ic-cards-japan">Suica、Pasmo 等交通卡（英文）</Link>
+            <Link href="/zh-cn/guides/transport/ic-cards-japan">Suica、Pasmo 等交通卡</Link>
             刷卡进出站，前往两站都无需额外规划交通——
             <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>有更详细的线路说明。
           </p>

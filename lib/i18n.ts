@@ -1240,6 +1240,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "JR Hokkaido Rail Pass 2026: ราคา 5 วัน ¥22,000 คุ้มไหม",
     thLabel: "JR Hokkaido Rail Pass",
   },
+  // Added 2026-12-09 (task jtk-20261208-TR01): IC cards (Suica / PASMO / ICOCA / TOICA), 1,677
+  // impressions in 28 days on the English page. Titles lead with each market's word for the card:
+  // 일본 교통카드 (haniseoul.com/ko japan-ic-card-guide, kr.trip.com/blog/suica), 日本交通卡 with
+  // 西瓜卡 for Suica (funliday.com, tw.trip.com/blog/japan_traffic_card, gltjp.com/zh-hant and
+  // zh-hans) and บัตร Suica (Thai travel results).
+  {
+    en: "/guides/transport/ic-cards-japan",
+    zhTw: "/zh-tw/guides/transport/ic-cards-japan",
+    zhTitle: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦",
+    zhLabel: "日本交通卡",
+    zhCn: "/zh-cn/guides/transport/ic-cards-japan",
+    zhCnTitle: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选",
+    zhCnLabel: "日本交通卡",
+    ko: "/ko/guides/transport/ic-cards-japan",
+    koTitle: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천",
+    koLabel: "일본 교통카드",
+    th: "/th/guides/transport/ic-cards-japan",
+    thTitle: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026",
+    thLabel: "บัตร IC ญี่ปุ่น",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",

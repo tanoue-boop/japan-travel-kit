@@ -917,7 +917,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             </KlookLink>{" "}
             <Link href="/th/guides/esim/best-esim-japan" style={linkStyle}>คู่มือเลือก eSIM ญี่ปุ่น</Link>{" "}
             เปรียบเทียบกับตัวเลือกอื่น และ{" "}
-            <Link href="/guides/transport/ic-cards-japan" style={linkStyle}>คู่มือบัตร IC (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/ic-cards-japan" style={linkStyle}>คู่มือบัตร IC</Link>{" "}
             อธิบายว่าทำไม ICOCA ยังใช้ผ่านประตูตรวจตั๋วสายยามาโนเตะที่โตเกียวได้ แต่ใช้ขึ้นชินคันเซ็นไม่ได้
           </p>
         </section>
