@@ -44,28 +44,28 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
       description="二世谷缆车票：全山通票 All Mountain Pass 旺季一日 ¥13,500、常规季 ¥12,600，Hirafu＋Hanazono ¥12,500。"
       h1="二世谷缆车票 2026-27：全山通票 All Mountain Pass 与单一雪场比较"
       subtitle="2026-27 雪季二世谷（新雪谷）缆车票：四区通用的 All Mountain Pass 与 Hirafu＋Hanazono、Annupuri 缆车票比较，分一日、两日、五日、下午和夜间。"
-      badges={[`${CHECKED} 核实`, "旺季一日 ¥13,500", "四区相连"]}
+      badges={[`${CHECKED} 核实`, "旺季一日票 ¥13,500", "四区相连"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            Niseko United 全山通票 All Mountain Pass 一日票，售票柜台价格为<strong>旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）成人 ¥13,500</strong>、<strong>常规季（12 月 12～23 日、3 月 1～22 日）¥12,600</strong>。单一雪场的 Grand Hirafu＋Hanazono 缆车票旺季 ¥12,500，便宜 ¥1,000；Annupuri 单区一日票 ¥7,800，便宜 ¥5,700。在线购买 All Mountain Pass，旺季一日票为 ¥12,800。
+            Niseko United 全山通票 All Mountain Pass 一日票，售票柜台价格为<strong>旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）成人 ¥13,500</strong>、<strong>常规季（12 月 12～23 日、3 月 1～22 日）¥12,600</strong>。单一雪场的 Grand Hirafu＋Hanazono 缆车票旺季 ¥12,500，便宜 ¥1,000；Annupuri 单独一日票 ¥7,800，便宜 ¥5,700。在线购买 All Mountain Pass，旺季一日票为 ¥12,800。
           </p>
           <p className={styles.bodyText}>
-            4～12 岁儿童的 All Mountain Pass 旺季一日票 ¥8,100，未满 4 岁免费。早季（2026 年 11 月 28 日至 12 月 11 日）缆车票只在雪场现场销售。Klook 销售附滑雪装备租赁、并把装备送到酒店的 Hirafu 与 Hanazono 缆车票。资料出自 Niseko United 和各雪场官方网站，核实日期：{CHECKED}。
+            4～12 岁儿童的 All Mountain Pass 旺季一日票 ¥8,100，未满 4 岁免费。雪季初期（2026 年 11 月 28 日至 12 月 11 日）缆车票只在雪场现场销售。Klook 提供 Hirafu 与 Hanazono 缆车票套餐，包含滑雪装备租赁及酒店配送服务。资料出自 Niseko United 和各雪场官方网站，核实日期：{CHECKED}。
           </p>
         </>
       }
       main={{ href: TICKET_URL, label: "在 Klook 查看二世谷缆车票 →" }}
       stats={[
-        { label: "All Mountain 旺季一日", value: "¥13,500" },
-        { label: "All Mountain 常规季一日", value: "¥12,600" },
-        { label: "Hirafu＋Hanazono 旺季一日", value: "¥12,500" },
-        { label: "4～12 岁旺季一日", value: "¥8,100" },
+        { label: "All Mountain 旺季一日票", value: "¥13,500" },
+        { label: "All Mountain 常规季一日票", value: "¥12,600" },
+        { label: "Hirafu＋Hanazono 旺季一日票", value: "¥12,500" },
+        { label: "4～12 岁儿童旺季一日票", value: "¥8,100" },
       ]}
       verdict={
         <>
-          <strong>要点：</strong>All Mountain Pass 每天比 Hirafu＋Hanazono 缆车票贵 ¥1,000，可以多滑 Niseko Village 和 Annupuri。住在 Hirafu、行程较短的话，较便宜的缆车票可以使用约 60% 的雪场范围。
+          <strong>要点：</strong>All Mountain Pass 每天比 Hirafu＋Hanazono 缆车票贵 ¥1,000，还可以在 Niseko Village 和 Annupuri 滑雪。住在 Hirafu、行程较短的话，购买价格较低的缆车票即可在约 60% 的滑雪区域内滑雪。
         </>
       }
       sections={[
@@ -74,7 +74,7 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
           title: "2026-27 二世谷缆车票多少钱？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              售票柜台价格：All Mountain Pass 成人一日票旺季 ¥13,500、常规季 ¥12,600。13～15 岁和 65 岁以上旺季 ¥11,500。早季和春季一日票降至 ¥8,800（All Mountain）和 ¥7,800（Hirafu＋Hanazono），最后一季（2027 年 4 月 5 日至 5 月 5 日）为 ¥6,300。All Mountain 季票成人 ¥184,400，请见{" "}
+              售票柜台价格：All Mountain Pass 成人一日票旺季 ¥13,500、常规季 ¥12,600。13～15 岁青少年及 65 岁以上人士的旺季票价为 ¥11,500。雪季初期及春季一日票价格降至 ¥8,800（All Mountain）和 ¥7,800（Hirafu＋Hanazono），雪季末期（2027 年 4 月 5 日至 5 月 5 日）为 ¥6,300。All Mountain 成人季票价格为 ¥184,400，请见{" "}
               <a href={SEASON} target="_blank" rel="noopener" style={linkStyle}>官方季票页面</a>。
             </p>
           ),
@@ -89,14 +89,14 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
               ["五日票，4～12 岁", "¥39,300", "¥36,600", "¥36,300", "¥33,600"],
               ["下午 4 小时票，成人", "不销售", "不销售", "¥8,900", "¥8,300"],
               ["下午 4 小时票，儿童", "不销售", "不销售", "¥5,300", "¥5,000"],
-              ["夜间专用，成人", "含在一日票内", "含在一日票内", "¥6,900", "¥6,400"],
-              ["夜间专用，儿童", "含在一日票内", "含在一日票内", "¥4,100", "¥3,800"],
+              ["夜间滑雪票，成人", "含在一日票内", "含在一日票内", "¥6,900", "¥6,400"],
+              ["夜间滑雪票，儿童", "含在一日票内", "含在一日票内", "¥4,100", "¥3,800"],
               ["50 小时票，成人（仅限在线）", "¥121,200", "¥121,200", "¥103,300", "¥103,300"],
             ],
             note: (
               <>
-                核实日期：{CHECKED}。在线价格约便宜 5%。Grand Hirafu 的售票柜台不销售 4～7 日的 Hirafu＋Hanazono 缆车票。资料来源：{ext(OFFICIAL, "niseko.ne.jp/en/lift/")}、
-                {ext(HANAZONO, "hanazononiseko.com 缆车票")}。Klook 按自定价格销售附装备租赁的 Hirafu 与 Hanazono 缆车票，请确认各套餐适用的区域。
+                核实日期：{CHECKED}。网上购票比柜台购票便宜约 5%。Grand Hirafu 的售票柜台不销售 Hirafu＋Hanazono 的 4～7 日缆车票。资料来源：{ext(OFFICIAL, "niseko.ne.jp/en/lift/")}、
+                {ext(HANAZONO, "hanazononiseko.com 缆车票")}。Klook 自行定价销售包含装备租赁服务的 Hirafu 与 Hanazono 缆车票套餐，请确认各套餐适用的区域。
               </>
             ),
           },
@@ -112,14 +112,14 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
           body: (
             <>
               <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-                除了 Hirafu，还想滑 Niseko Village 或 Annupuri 的话，请买 All Mountain Pass；旺季每天比 Hirafu＋Hanazono 缆车票贵 ¥1,000。Hanazono 表示自家缆车票可使用约 60% 的雪场范围。往返各区之间的 Niseko United Shuttle 可凭 All Mountain Pass 乘坐；Niseko United 表示，各雪场自己的缆车票不能乘坐这班接驳车。
+                如果除了 Hirafu，还想去 Niseko Village 或 Annupuri 滑雪，请买 All Mountain Pass；旺季每天比 Hirafu＋Hanazono 缆车票贵 ¥1,000。据 Hanazono 介绍，持其缆车票可在约 60% 的滑雪区域内滑雪。持 All Mountain Pass 可乘坐往返各滑雪区域的 Niseko United Shuttle 接驳巴士；Niseko United 表示，持各雪场单独发行的缆车票无法乘坐该接驳巴士。
               </p>
             </>
           ),
           table: {
             head: ["成人一日票", "适用区域", "旺季", "常规季"],
             rows: [
-              ["All Mountain Pass", "Hirafu、Hanazono、Village、Annupuri", "¥13,500", "¥12,600"],
+              ["All Mountain Pass", "Hirafu、Hanazono、Niseko Village、Annupuri", "¥13,500", "¥12,600"],
               ["Hirafu＋Hanazono", "Grand Hirafu、Hanazono", "¥12,500", "¥11,600"],
               ["Annupuri＋Niseko Village", "Annupuri、Niseko Village", "¥11,600", "¥11,100"],
               ["Annupuri 单区", "Annupuri", "¥7,800", "¥7,500"],
@@ -144,8 +144,8 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
           title: "二世谷缆车票可以在线购买吗？",
           body: (
             <p className={styles.bodyText}>
-              可以，12 月 12 日以后的日期都可在线购买：1～12 日票、50 小时票和季票，当天也能买，比柜台便宜约 5%。第一次在线购买时每人加收 ¥500 的 IC 卡费用，不退还，且只能用信用卡付款。在四区任一处的售票机扫描二维码领取卡片，付款 15 分钟后即可使用。早季缆车票和未满 4 岁的票只在柜台销售，在线购买的缆车票不能取消。{" "}
-              <a href={ONLINE} target="_blank" rel="noopener" style={linkStyle}>官方在线缆车票</a>。
+              可以，12 月 12 日及之后使用的缆车票都可在线购买：1～12 日票、50 小时票和季票，当天也能买，比柜台便宜约 5%。首次在线购票时，每人需额外支付 ¥500 的 IC 卡费用，该费用不予退还；在线购票仅支持信用卡支付。在四个滑雪区域中任一区域的售票机上扫描二维码领取缆车卡，付款 15 分钟后即可使用。雪季初期的缆车票及未满 4 岁儿童的免费缆车票仅可在柜台购买或领取，在线购买的缆车票不能取消。{" "}
+              <a href={ONLINE} target="_blank" rel="noopener" style={linkStyle}>官方网上购票页面</a>。
             </p>
           ),
         },
@@ -154,7 +154,7 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
           title: "缆车票包含夜间滑雪吗？",
           body: (
             <p className={styles.bodyText}>
-              一日票包含。2026 年 12 月 12 日至 2027 年 3 月 22 日，All Mountain 一日票在最后一天可使用到夜间滑雪结束。All Mountain Pass 没有夜间专用票。Hirafu＋Hanazono 夜间专用票（16:00–19:00）旺季 ¥6,900，Annupuri 销售 16:30–19:30 的夜间票，¥3,700。{" "}
+              一日票包含。2026 年 12 月 12 日至 2027 年 3 月 22 日，All Mountain 一日票可使用至有效期最后一天的夜间滑雪结束。All Mountain Pass 不提供夜间滑雪专用票。Hirafu＋Hanazono 夜间滑雪票（16:00–19:00）旺季 ¥6,900，Annupuri 销售 16:30–19:30 的夜间票，¥3,700。{" "}
               <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>官方缆车票页面</a>。
             </p>
           ),
@@ -164,7 +164,7 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
           title: "2026-27 各区开放到什么时候？",
           body: (
             <p className={styles.bodyText}>
-              四区都在 2026 年 11 月 28 日开放。Grand Hirafu 和 Annupuri 预定开放到 2027 年 5 月 5 日，Hanazono 到 4 月 11 日，Niseko Village 到 4 月 4 日。多日票须连续使用，购票人与使用者必须是同一人。日期可能因积雪情况变动。{" "}
+              四区都在 2026 年 11 月 28 日开放。Grand Hirafu 和 Annupuri 计划开放至 2027 年 5 月 5 日，Hanazono 到 4 月 11 日，Niseko Village 到 4 月 4 日。多日票须连续使用，购票人与使用者必须是同一人。日期可能因积雪情况变动。{" "}
               <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>官方开放日程</a>。
             </p>
           ),
@@ -172,16 +172,16 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
         },
       ]}
       sameDay={{
-        heading: "同一趟旅程：二世谷装备租赁与交通",
-        intro: "多数二世谷行程还需要预订滑雪装备租赁和雪场接驳巴士。",
+        heading: "二世谷滑雪配套服务：装备租赁与交通",
+        intro: "大多数前往二世谷滑雪的游客还需要预订滑雪装备租赁服务和雪场接驳巴士。",
         tours: [
           withKlookLocale(nisekoSkiSnowboardRental, LOCALE, {
             title: "二世谷双板与单板装备租赁（Rhythm，Hirafu）",
-            desc: "出发前预约双板或单板、雪鞋和滑雪服，在二世谷缆车山脚的 Hirafu 取件",
+            desc: "出发前预订双板或单板滑雪装备、滑雪靴及滑雪服，在二世谷缆车山脚的 Hirafu 领取装备",
           }),
           withKlookLocale(nisekoResortShuttleBus, LOCALE, {
             title: "二世谷接驳巴士（新千岁机场与札幌）",
-            desc: "往返二世谷与新千岁机场或札幌的直达巴士，预订内含每人滑雪装备和一件行李",
+            desc: "往返二世谷与新千岁机场或札幌的直达巴士，预订包含每人携带滑雪装备及一件行李的运输服务",
           }),
           withKlookLocale(rusutsuLiftPassBusSapporo, LOCALE, {
             title: "留寿都一日缆车票＋札幌出发巴士",
@@ -191,9 +191,9 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
       }}
       links={
         <p className={styles.bodyText}>
-          从机场或市区前往：<Link href="/zh-cn/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>札幌到二世谷巴士</Link>，附冬季滑雪巴士时刻。{" "}
-          缆车附近的住宿：<Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿区域（英文）</Link>，比较 Hirafu、Village、Annupuri 和俱知安。{" "}
-          滑雪课程和四大区域，请见 <Link href="/zh-cn/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>和{" "}
+          从机场或市区前往：<Link href="/zh-cn/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>札幌到二世谷巴士</Link>，附冬季滑雪巴士时刻表。{" "}
+          缆车附近的住宿：<Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿区域（英文）</Link>，比较 Hirafu、Niseko Village、Annupuri 和俱知安。{" "}
+          有关滑雪课程及四大滑雪区域的信息，请参阅 <Link href="/zh-cn/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>和{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>日本滑雪行程（英文）</Link>。北海道其他冬季行程，请见{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en" style={linkStyle}>北海道冬季一日游（英文）</Link>和{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={linkStyle}>札幌出发滑雪一日游（英文）</Link>。出发前请参考{" "}
@@ -203,23 +203,23 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
       faq={[
         {
           q: "2026-27 二世谷缆车票多少钱？",
-          a: `Niseko United 全山通票 All Mountain Pass 成人一日票，柜台价格旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）¥13,500、常规季 ¥12,600、早季和春季 ¥8,800；在线购买约便宜 5%。核实日期：${CHECKED}。`,
+          a: `Niseko United 全山通票 All Mountain Pass 成人一日票，柜台价格旺季（2026 年 12 月 24 日至 2027 年 2 月 28 日）¥13,500、常规季 ¥12,600、雪季初期和春季 ¥8,800；在线购买约便宜 5%。核实日期：${CHECKED}。`,
         },
         {
           q: "该买 All Mountain Pass 还是单一雪场缆车票？",
-          a: "All Mountain Pass 旺季每天 ¥13,500，可使用 Grand Hirafu、Hanazono、Niseko Village 和 Annupuri。Hirafu＋Hanazono 缆车票 ¥12,500、Annupuri 单区一日票 ¥7,800，但单一雪场缆车票不能乘坐 Niseko United Shuttle。",
+          a: "All Mountain Pass 旺季每天 ¥13,500，可使用 Grand Hirafu、Hanazono、Niseko Village 和 Annupuri。Hirafu＋Hanazono 缆车票 ¥12,500、Annupuri 单独一日票 ¥7,800，但持单一雪场缆车票的游客无法乘坐 Niseko United Shuttle。",
         },
         {
           q: "二世谷缆车票可以在线购买吗？",
-          a: "可以，早季（2026 年 11 月 28 日至 12 月 11 日）除外。在线缆车票约便宜 5%，第一次购买需支付 ¥500 的 IC 卡费用，可在四区任一处的售票机领取。",
+          a: "可以，雪季初期（2026 年 11 月 28 日至 12 月 11 日）除外。在线缆车票约便宜 5%，第一次购买需支付 ¥500 的 IC 卡费用，可在四区任一处的售票机领取。",
         },
         {
           q: "二世谷缆车票包含夜间滑雪吗？",
-          a: "包含。2026 年 12 月 12 日至 2027 年 3 月 22 日，All Mountain 一日票在最后一天可使用到夜间滑雪结束。Hirafu＋Hanazono 夜间专用票旺季 ¥6,900。",
+          a: "包含。2026 年 12 月 12 日至 2027 年 3 月 22 日，All Mountain 一日票可使用至有效期最后一天的夜间滑雪结束。Hirafu＋Hanazono 夜间滑雪票旺季 ¥6,900。",
         },
         {
           q: "二世谷儿童缆车票多少钱？",
-          a: "All Mountain Pass 的 4～12 岁儿童票旺季每天 ¥8,100、常规季 ¥7,600；13～15 岁为 ¥11,500 和 ¥10,700。3 岁以下在柜台免费。",
+          a: "All Mountain Pass 的 4～12 岁儿童票旺季每天 ¥8,100、常规季 ¥7,600；13～15 岁为 ¥11,500 和 ¥10,700。3 岁及以下儿童可在柜台免费领取缆车票。",
         },
       ]}
       related={[
@@ -229,8 +229,8 @@ export default function ZhCnNisekoLiftTicketPage({ updated }: { updated: PageUpd
         { href: "/guides/attractions/japan-ski-trip-itinerary", title: "日本滑雪行程（英文）" },
       ]}
       banner={{
-        title: "装备送到酒店，轻松滑二世谷",
-        desc: "附装备送到酒店租赁的二世谷缆车票。",
+        title: "滑雪装备送到酒店，轻松畅滑二世谷",
+        desc: "包含滑雪装备租赁及酒店配送服务的二世谷缆车票。",
         label: "查看二世谷缆车票 →",
       }}
     />

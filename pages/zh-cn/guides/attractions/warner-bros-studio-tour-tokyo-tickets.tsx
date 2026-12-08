@@ -89,14 +89,14 @@ const priceRows = [
   { ticket: "下午茶套票", adult: "¥14,000–¥14,700", junior: "¥12,900–¥13,400", child: "¥11,400–¥11,800", from: "2026 年 7 月 1 日起入场；仅销售 2027 年 1 月 11 日前的参观日期" },
   { ticket: "傍晚茶点套票（Evening High Tea）", adult: "¥16,500–¥16,800", junior: "¥15,300–¥15,500", child: "¥13,700–¥13,900", from: "价目表；仅销售 2027 年 1 月 10 日前的参观日期" },
   { ticket: "导览团 Basic / Advance", adult: "¥10,800 / ¥14,800", junior: "¥9,600 / ¥13,600", child: "¥9,400 / ¥12,000", from: "价目表" },
-  { ticket: "团体（20 人以上）", adult: "¥6,000", junior: "¥5,000", child: "¥3,600", from: "2026 年 7 月调价未变" },
+  { ticket: "团体（20 人以上）", adult: "¥6,000", junior: "¥5,000", child: "¥3,600", from: "2026 年 7 月调价时维持原价" },
   { ticket: "练马区居民（13:00 以后的场次）", adult: "¥5,000", junior: "¥4,150", child: "¥3,000", from: "价目表" },
   { ticket: "普通门票此前价格", adult: "¥7,000", junior: "¥5,800", child: "¥4,200", from: "2025 年 4 月 1 日至 2026 年 6 月 30 日（统一价格）" },
 ];
 
 const accessRows = [
   { from: "新宿站", route: "都营大江户线直达丰岛园站", time: "20 分钟", pass: "可以，都营地铁线路" },
-  { from: "池袋（西武池袋站）", route: "西武池袋线直达丰岛园站", time: "17 分钟", pass: "不能，西武是私铁" },
+  { from: "池袋站（西武线）", route: "西武池袋线直达丰岛园站", time: "17 分钟", pass: "不能，西武是私铁" },
   { from: "东京站", route: "没有直达线路：先到新宿或池袋，再走上面两条路线之一", time: "官方未提供", pass: "仅大江户线区间可用" },
   { from: "羽田机场", route: "机场利木津巴士（羽田 ⇔ 光丘／练马线）到 \"WARNER BROS. STUDIO TOUR TOKYO\" 站，2026 年 3 月 1 日起", time: "交通页面未提供", pass: "不能" },
   { from: "丰岛园站", route: "步行到入口", time: "2 分钟", pass: "—" },
@@ -107,9 +107,9 @@ const buyRows = [
   { item: "3 岁及以下", value: "免费，选择免费婴幼儿票", source: "价目表" },
   { item: "门票类型", value: "指定日期和入场时间；须在所选时间起 30 分钟内入场", source: "门票常见问题" },
   { item: "目前开售", value: "2027 年 3 月 31 日前的参观日期", source: "开放时间页面" },
-  { item: "下一批开售", value: "官方没有公布提前几个月开售或几点开售的固定规则；新日期会在官方 X、Instagram、Facebook、TikTok 以及电子报中公布", source: "开放时间页面、门票页面" },
-  { item: "当天门票", value: "现场售票处只出售尚未售罄的时段；现金仅在现场售票处可用", source: "门票页面、门票常见问题" },
-  { item: "在日本境外购票", value: "官网有英文版，可用 Amex、Mastercard、Visa、JCB、UnionPay、Discover、Diners、Apple Pay 或 Google Pay；没有 3D Secure 的银行卡可能支付失败。中国游客可使用微信小程序", source: "门票页面、门票常见问题" },
+  { item: "下一批门票开售时间", value: "官方没有公布提前几个月开售或几点开售的固定规则；新日期会在官方 X、Instagram、Facebook、TikTok 以及电子报中公布", source: "开放时间页面、门票页面" },
+  { item: "当天门票", value: "现场售票处仅出售仍有余票的场次门票；仅现场售票处接受现金支付", source: "门票页面、门票常见问题" },
+  { item: "在日本境外购票", value: "官网有英文版，可用 Amex、Mastercard、Visa、JCB、银联（UnionPay）、Discover、Diners、Apple Pay 或 Google Pay；不支持 3D Secure 验证的银行卡可能无法完成支付。中国游客可使用微信小程序", source: "门票页面、门票常见问题" },
   { item: "其他官方渠道", value: "7-Eleven 多功能复印机或 7ticket 网站（仅日文）；包括 Klook 与 GetYourGuide 在内的授权经销商", source: "门票常见问题、授权经销商页面" },
   { item: "当天出示", value: "在手机上出示确认邮件即可，无需打印", source: "门票常见问题" },
 ];
@@ -118,27 +118,27 @@ const packageCompareRows = [
   {
     option: "官网普通门票（wbstudiotour.jp）",
     price: "成人 ¥6,600–¥7,300、青少年 ¥5,500–¥6,000、儿童 ¥4,000–¥4,400",
-    includes: "完整的自助参观，指定一个日期和入场时间",
+    includes: "可自行参观全部展区，须指定参观日期和入场时间",
     sellOut: "心仪的日期和时段可能售罄（官方说法）",
     url: null as string | null,
   },
   {
     option: "Klook 普通门票（授权经销商）",
-    price: "选择日期后，在 Klook 页面以你选择的货币显示",
-    includes: "同样的指定日期和时段门票；电子票，简体中文结账",
-    sellOut: "与官方日历的时段相同",
+    price: "选择日期后，Klook 页面将以所选币种显示价格",
+    includes: "同样的指定日期和时段门票；电子票，支持简体中文购票",
+    sellOut: "入场时段与官网预约日历一致",
     url: WB_URL as string | null,
   },
   {
     option: "官网套票",
     price: "成人 ¥10,080–¥10,780（2026 年 7 月公告）；价目表 ¥9,780 起",
     includes: "门票 + 数字导览 + 纪念导览手册",
-    sellOut: "与同一入场时段绑定",
+    sellOut: "与所选入场时段绑定",
     url: null,
   },
   {
     option: "单独购买数字导览",
-    price: "每台设备 ¥1,480，可加在任何门票上",
+    price: "每台设备 ¥1,480，可搭配任意类型的门票购买",
     includes: "日语、英语、中文（简体与繁体）和韩语语音导览",
     sellOut: "未说明",
     url: null,
@@ -153,15 +153,15 @@ const packageCompareRows = [
   {
     option: PREMIUM_NAME,
     price: "以 Klook 页面显示为准",
-    includes: "影城作为 Premium A 景点 + 东京地铁通票 24 小时券（可乘大江户线到丰岛园）",
+    includes: "可将影城选为 Premium A 类景点 + 东京地铁通票 24 小时券（可乘大江户线到丰岛园）",
     sellOut: "影城入场时段仍需另行预约",
     url: PREMIUM_URL as string | null,
   },
   {
     option: "Klook 门票 + 东京地铁通票（两个商品，同一账户）",
     price: "以各 Klook 页面显示为准",
-    includes: "门票 + 东京Metro 与都营地铁 24、48 或 72 小时券",
-    sellOut: "与官方日历的时段相同",
+    includes: "门票 + 适用于东京地铁（Tokyo Metro）及都营地铁的 24、48 或 72 小时通票",
+    sellOut: "入场时段与官网预约日历一致",
     url: SUBWAY_URL as string | null,
   },
   {
@@ -172,7 +172,7 @@ const packageCompareRows = [
     url: null,
   },
   {
-    option: "含巴士接送的门票行程",
+    option: "含巴士接送及门票的旅游套餐",
     price: "—",
     includes: "截至 2026 年 12 月 1 日，未找到将影城门票与巴士接送打包的 Klook 商品",
     sellOut: "—",
@@ -183,7 +183,7 @@ const packageCompareRows = [
 const packageRows = [
   {
     option: PREMIUM_NAME,
-    ticket: "包含，选择影城作为 Premium A 景点",
+    ticket: "包含，选择可将影城选为 Premium A 类景点",
     transport: "包含，选择东京地铁通票 24 小时券作为 Premium B 项目，可乘都营大江户线到丰岛园",
     hotel: "不含",
     url: PREMIUM_URL,
@@ -191,7 +191,7 @@ const packageRows = [
   {
     option: "影城门票 + 东京地铁通票（两笔预订，同一 Klook 账户）",
     ticket: "包含，指定日期和时段的门票",
-    transport: "包含，东京Metro 与都营地铁 24、48 或 72 小时券，含大江户线",
+    transport: "包含，适用于东京地铁（Tokyo Metro）及都营地铁的 24、48 或 72 小时通票，含大江户线",
     hotel: "不含",
     url: SUBWAY_URL,
   },
@@ -213,17 +213,17 @@ const packageRows = [
     option: "门票 + 酒店 + 接送一次预订",
     ticket: "—",
     transport: "—",
-    hotel: "2026 年 11 月 23 日的 Klook 搜索索引中没有此类商品",
+    hotel: "截至 2026 年 11 月 23 日，在 Klook 上未搜索到此类商品",
     url: null,
   },
 ];
 
 const sellOutRows = [
   { item: "目前开售的日期", value: "2027 年 3 月 31 日前的参观日期；之后的日期会在官方 X、Instagram、Facebook、TikTok 上公布", source: "开放时间页面" },
-  { item: "周末、节假日、年末", value: "官方没有公布按日期的售罄情况，只说明心仪的日期和时段可能售罄，且价格因日期而异", source: "门票页面" },
+  { item: "周末、节假日、年末", value: "官方未公布各日期的门票售罄情况，只说明心仪的日期和时段可能售罄，且价格因日期而异", source: "门票页面" },
   { item: "Magical Winter 季", value: "2026 年 11 月 13 日至 2027 年 1 月 11 日", source: "Dinner at Hogwarts 页面" },
-  { item: "Dinner at Hogwarts ~Magical Winter~（2026 年 12 月 2、3、10、11 日）", value: "电子报预售已售罄；目前无票，之后可能追加放票", source: "Magical Winter 晚宴页面" },
-  { item: "Dinner at Hogwarts ~A Magical Feast to Share~（2026 年 12 月 5、12 日）", value: "目前无票，之后可能追加放票", source: "门票页面" },
+  { item: "Dinner at Hogwarts ~Magical Winter~（2026 年 12 月 2、3、10、11 日）", value: "面向电子报订阅者的预售门票已售罄；目前无票，后续可能增放门票", source: "Magical Winter 晚宴页面" },
+  { item: "Dinner at Hogwarts ~A Magical Feast to Share~（2026 年 12 月 5、12 日）", value: "目前无票，后续可能增放门票", source: "门票页面" },
   { item: "现场售票处", value: "只出售尚未售罄的时段", source: "门票页面" },
 ];
 
@@ -234,7 +234,7 @@ const ruleRows = [
   { item: "3 岁及以下", value: "免费，选择免费婴幼儿票", source: "价目表" },
   { item: "退款", value: "不可退款，不可转让", source: "门票常见问题" },
   { item: "更改日期或时段", value: "每次 ¥1,500；须在原定时段前联系 Visitor Services", source: "门票页面" },
-  { item: "入场时限", value: "须在预订时间起 30 分钟内入场", source: "门票常见问题" },
+  { item: "入场时限", value: "须在预约的入场时间开始后的 30 分钟内入场", source: "门票常见问题" },
   { item: "建议参观时间", value: "3–4 小时（无时间限制）", source: "设施常见问题" },
   { item: "最近车站", value: "丰岛园站，步行 2 分钟", source: "交通页面" },
 ];
@@ -251,7 +251,7 @@ const whoFor = [
     ),
   },
   {
-    title: "茶点套票多的是一顿餐，参观范围不变",
+    title: "茶点套票额外包含餐饮，参观范围不变",
     desc: "选择下午茶，成人票价会从 ¥6,600 起变为 ¥14,000 起；选择傍晚茶点则为 ¥16,500 起。多出的约 ¥7,400–¥9,900 是餐费，并不能多参观任何区域。如果用餐本身就是目的，可以选择；否则买普通门票即可。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -283,24 +283,24 @@ const sellerRows = [
   },
   {
     where: "Klook（授权经销商）",
-    lang: "简体中文结账，手机电子票",
-    change: "适用 Klook 自己的条款，选择日期后在商品页面显示",
+    lang: "支持简体中文购票，手机电子票",
+    change: "适用 Klook 的相关条款，选择日期后在商品页面显示",
   },
   {
     where: "GetYourGuide（授权经销商）",
     lang: "以你 GetYourGuide 账户的语言结账",
-    change: "适用 GetYourGuide 自己的条款，请在商品页面确认",
+    change: "适用 GetYourGuide 的相关条款，请在商品页面确认",
   },
   {
     where: "现场售票处",
-    lang: "位于练马区的入口处",
+    lang: "位于练马区的影城入口处",
     change: "仅限你选择的日期和时段尚未售罄时",
   },
 ];
 
 const steps = [
   {
-    title: "先确定日期和到达时间",
+    title: "先确定参观日期和入场时间",
     desc: "入场需指定时段，官网提醒热门时段可能售罄。官方常见问题建议预留 3–4 小时，所以选择下午时段的话，晚上的时间也会被占用。须在门票上的时间起 30 分钟内入场。",
   },
   {
@@ -309,11 +309,11 @@ const steps = [
   },
   {
     title: "结账前决定是否选择茶点套票",
-    desc: "下午茶和傍晚茶点需要与门票一起购买，之后不能追加。它们会让成人票价大约翻倍，所以请在预订时就决定，不要到了现场才发现这个选项。",
+    desc: "下午茶和傍晚茶点需要与门票一起购买，之后不能追加。它们会让成人票价大约翻倍，所以请在预订时就决定，不要等到抵达现场后才考虑购买。",
   },
   {
     title: "只在官网或授权经销商购买",
-    desc: "官网说明，只有直接购买或从授权经销商购买的门票才有效，从包括拍卖网站在内的非授权第三方购买的门票无法入场。Klook 和 GetYourGuide 都在官方授权经销商名单上；Klook 以简体中文结账和电子票的形式出售同样的指定日期和时段门票。",
+    desc: "官网说明，只有直接购买或从授权经销商购买的门票才有效，从包括拍卖网站在内的非授权第三方购买的门票无法入场。Klook 和 GetYourGuide 都在官方授权经销商名单上；Klook 以支持简体中文购票和电子票的形式出售同样的指定日期和时段门票。",
   },
   {
     title: "付款前确认好日期",
@@ -340,7 +340,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "东京哈利波特影城可以现场买票吗？",
-    a: "只能买尚未售罄的时段。官网在现场售票处售票，现金也只能在这里使用，但建议提前预订，因为心仪的日期和时段可能售罄。2026 年 12 月 1 日核实。",
+    a: "只能买尚未售罄的时段。影城设有现场售票处，现金也只能在这里使用，但建议提前预订，因为心仪的日期和时段可能售罄。2026 年 12 月 1 日核实。",
   },
 ];
 
@@ -353,12 +353,12 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(warnerBrosStudioTourSameDayPrep[1], LOCALE, {
     label: "池袋酒店",
     ctaLabel: "在 Klook 查看池袋酒店 →",
-    why: "西武池袋线从池袋直达丰岛园只需 17 分钟，是官方公布的前往影城最短的车程。",
+    why: "西武池袋线从池袋直达丰岛园只需 17 分钟，是官方公布的前往影城用时最短的乘车路线。",
   }),
   withKlookLocale(warnerBrosStudioTourSameDayPrep[2], LOCALE, {
     label: "新宿夜间美食步行游：回忆横丁、歌舞伎町、黄金街",
     ctaLabel: "查看新宿夜间行程 →",
-    why: "选择上午或下午较早的时段，晚上就有空闲，从丰岛园乘都营大江户线可直接回到新宿。这是一个 3 小时的小组步行游，走遍回忆横丁、歌舞伎町和黄金街。",
+    why: "选择上午或下午较早的时段，晚上就有空闲，从丰岛园乘都营大江户线可直接回到新宿。这是为期 3 小时的小团徒步游，走遍回忆横丁、歌舞伎町和黄金街。",
   }),
   withKlookLocale(warnerBrosStudioTourSameDayPrep[3], LOCALE, {
     label: "东京观光巴士一日游",
@@ -373,7 +373,7 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(warnerBrosStudioTourSameDayPrep[5], LOCALE, {
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
-    why: "须在所选时段起 30 分钟内入场，而 Klook 门票是手机上的电子票。从机场开始就能上网，凭证和前往丰岛园的路线都能随时查看。",
+    why: "须在所选入场时间开始后的 30 分钟内入场，而 Klook 提供可在手机上出示的电子门票。从机场开始就能上网，凭证和前往丰岛园的路线都能随时查看。",
   }),
 ];
 
@@ -464,8 +464,8 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
         {/* Answer first */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            在华纳兄弟东京影城官网，东京哈利波特影城门票按日期而定：成人（18 岁及以上）<strong>¥6,600–¥7,300</strong>，青少年（12–17
-            岁）¥5,500–¥6,000，儿童（4–11 岁）¥4,000–¥4,400。所有门票都需指定日期和入场时间，当天不一定能买到票：现场售票处只出售尚未售罄的时段，2026
+            在华纳兄弟东京影城官网，东京哈利波特影城的门票价格因日期而异：成人（18 岁及以上）<strong>¥6,600–¥7,300</strong>，青少年（12–17
+            岁）¥5,500–¥6,000，儿童（4–11 岁）¥4,000–¥4,400。所有门票都需指定日期和入场时间，当天不一定能买到票：现场售票处仅出售仍有余票的场次门票，2026
             年 12 月 1 日官网在售 2027 年 3 月 31 日前的参观日期。影城距丰岛园站步行 2 分钟，从新宿乘都营大江户线 20 分钟，从池袋乘西武池袋线 17 分钟。
           </p>
         </section>
@@ -494,8 +494,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>简而言之：</strong>在官网或 Klook 等授权经销商提前预订指定日期和时段的门票。热门时段会售罄，门票不可退款，每次更改日期需
-              ¥1,500。转售票和拍卖票无效。价格于{CHECKED}核实。
+              <strong>简而言之：</strong>在官网或 Klook 等授权经销商提前预订指定日期和时段的门票。热门时段会售罄，门票不可退款，每次更改日期需支付 ¥1,500。转售门票及通过拍卖渠道购买的门票均无效。价格于{CHECKED}核实。
             </p>
             <KlookLink href={WB_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
               在 Klook 查看影城门票 →
@@ -510,13 +509,13 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>套票</span>
           <h2 className={styles.sectionTitle}>东京哈利波特影城应该买哪种套票？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            买指定日期和时段的普通门票即可：成人 ¥6,600–¥7,300 就能参观全程，更贵的套票多的是导览、导览手册或餐食，而不是更多参观区域。没有套票包含巴士接送，所以从新宿出发的话，再加一张东京地铁通票。
+            买指定日期和时段的普通门票即可：成人 ¥6,600–¥7,300 就能参观全程，价格更高的套票额外包含导览服务、导览手册或餐饮，而不是更多参观区域。没有套票包含巴士接送，所以从新宿出发的话，再加一张东京地铁通票。
           </p>
           <Table head={["套票", "价格（未注明则为成人）", "包含内容", "会售罄吗"]}>
             <tr>
               <td className={styles.tdProvider}>结论</td>
               <td colSpan={3} style={{ fontSize: "0.88rem" }}>
-                <strong>普通门票（官网或 Klook）+ 乘大江户线用的东京地铁通票；只有同时需要数字导览和导览手册时才选套票。</strong>
+                <strong>普通门票（官网或 Klook）+ 可搭乘大江户线的东京地铁通票；只有同时需要数字导览和导览手册时才选套票。</strong>
               </td>
             </tr>
             {packageCompareRows.map((row) => (
@@ -596,7 +595,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
             年 3 月以后的日期，要等影城在官方 X、Instagram、Facebook、TikTok 账号以及电子报中公布后才开售。
           </p>
           <p className={styles.bodyText}>
-            特别活动另行开售。同一天，2026 年 12 月的两场 Dinner at Hogwarts 均显示无票，官方注明之后可能追加放票；下午茶套票销售到 2027 年 1 月 11
+            特别活动另行开售。同一天，2026 年 12 月的两场 Dinner at Hogwarts 均显示无票，官方注明后续可能增放门票；下午茶套票销售到 2027 年 1 月 11
             日的参观日期，傍晚茶点销售到 2027 年 1 月 10 日。出处：wbstudiotour.jp 的{" "}
             <a href={OFFICIAL.openingTimes} target="_blank" rel="noopener">开放时间</a>与
             <a href={OFFICIAL.tickets} target="_blank" rel="noopener">门票页面</a>，最近核实日期 2026-12-01。
@@ -610,7 +609,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>票价</span>
           <h2 className={styles.sectionTitle}>东京哈利波特影城门票多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            2026 年 7 月 1 日起入场的普通门票，成人按日期为 ¥6,600–¥7,300。此前从 2025 年 4 月 1 日到 2026 年 6 月 30 日，是统一价格 ¥7,000。
+            2026 年 7 月 1 日起入场的普通门票，成人按日期为 ¥6,600–¥7,300。此前，2025 年 4 月 1 日至 2026 年 6 月 30 日的成人门票统一售价为 ¥7,000。
           </p>
           <Table head={["门票", "成人（18 岁及以上）", "青少年（12–17 岁）", "儿童（4–11 岁）", "适用范围"]}>
             <tr>
@@ -649,7 +648,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>规定</span>
           <h2 className={styles.sectionTitle}>东京哈利波特影城门票有哪些规定？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            门票需指定日期和入场时间，不可退款，更改需 ¥1,500。下表每一项均来自华纳兄弟东京影城官网，于{CHECKED}核实。
+            门票须指定参观日期和入场时间，不可退款，更改手续费为 ¥1,500。下表每一项均来自华纳兄弟东京影城官网，于{CHECKED}核实。
           </p>
           <Table head={["项目", `官方规定（${CHECKED}核实）`, "出处"]}>
             {ruleRows.map((row) => (
@@ -670,10 +669,10 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>概况</span>
           <h2 className={styles.sectionTitle}>华纳兄弟东京影城是什么地方？</h2>
           <p className={styles.bodyText}>
-            华纳兄弟东京影城（Warner Bros. Studio Tour Tokyo – The Making of Harry Potter）位于练马区原丰岛园游乐园旧址，是一处室内设施，你可以按自己的节奏参观电影布景、服装和道具。这是亚洲第一座华纳兄弟影城，大多数游客想看的礼堂、对角巷和九又四分之三站台的霍格沃茨特快列车都在这里。
+            华纳兄弟东京影城（Warner Bros. Studio Tour Tokyo – The Making of Harry Potter）位于练马区丰岛园游乐园旧址，是一处室内设施，你可以按自己的节奏参观电影布景、服装和道具。这是亚洲第一座华纳兄弟影城，大多数游客想看的礼堂、对角巷和九又四分之三站台的霍格沃茨特快列车都在这里。
           </p>
           <p className={styles.bodyText}>
-            东京还有伦敦没有的区域，包括设有飞路网壁炉的魔法部中庭，以及绿幕魁地奇体验。这里不是主题乐园，没有游乐设施，时间主要花在阅读、观看和拍照上，而不是排队。它是东京少数必须提前预订的景点之一，
+            东京影城还设有伦敦影城没有的展区，包括设有飞路网壁炉的魔法部中庭，以及绿幕魁地奇体验。这里不是主题乐园，没有游乐设施，时间主要花在阅读、观看和拍照上，而不是排队。它是东京少数必须提前预订的景点之一，
             <Link href="/zh-cn/guides/attractions/things-to-do-tokyo">东京自由行景点攻略</Link>列出了其他需要指定日期门票的景点。
           </p>
         </section>
@@ -685,8 +684,8 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <p className={styles.bodyText}>
             官网没有说明哪些日子最先售罄，只说心仪的日期和时段可能售罄。2026 年 12 月 1 日，门票页面上显示&quot;目前无票&quot;的只有 12 月的 Dinner at
             Hogwarts 活动。如果你想要的时段已售罄，先查看同一天的其他入场时间，再查看授权经销商。Klook 出售同样的指定日期和时段门票，它的 Premium Pass
-            和行程商品在下一节比较。现场售票处只出售尚未售罄的时段，所以不预订直接去只能作为备选，不能当作计划。对于 12 月的 Dinner at Hogwarts
-            活动，官网表示之后可能追加放票。
+            和行程商品在下一节比较。现场售票处仅出售仍有余票的场次门票，所以不提前预订、直接到现场购票只能作为备选方案，而不应作为主要安排。。对于 12 月的 Dinner at Hogwarts
+            活动，官网表示后续可能增放门票。
           </p>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             官网提醒心仪的日期和时段可能售罄，但没有公布哪些日子最先售罄，所以下表只列出官网写明的内容。
@@ -724,7 +723,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>套票</span>
           <h2 className={styles.sectionTitle}>华纳兄弟东京影城有含交通的套票吗？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            官网门票不含交通。在 Klook 上，Have Fun in Tokyo Premium Pass 可以同时选择影城和东京地铁通票 24 小时券；否则就在同一个账户中把门票和地铁通票作为两个商品分别预订。影城附近的酒店只售客房。从羽田机场出发，机场利木津巴士停靠影城入口（2026
+            官网门票不含交通。在 Klook 上，Have Fun in Tokyo Premium Pass 可以同时选择影城和东京地铁通票 24 小时券；否则就在同一个账户中把门票和地铁通票作为两个商品分别预订。影城附近的酒店预订仅包含住宿。从羽田机场出发，机场利木津巴士停靠影城入口（2026
             年 3 月 1 日起），需另行预订；截至 2026 年 12 月 1 日，未找到将门票与巴士接送打包的 Klook 商品。
           </p>
           <Table head={["Klook 商品", "影城门票", "交通", "酒店"]}>
@@ -766,11 +765,10 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>特别活动</span>
           <h2 className={styles.sectionTitle}>Dinner at Hogwarts 是什么？</h2>
           <p className={styles.bodyText}>
-            Dinner at Hogwarts 是限定日期在礼堂举行的晚宴，单独售票，票中包含影城入场。2026 年 12 月有两场，{CHECKED}官网显示两场均无票，并注明之后可能追加放票。
+            Dinner at Hogwarts 是限定日期在礼堂举行的晚宴，单独售票，票中包含影城入场。2026 年 12 月有两项晚宴活动，{CHECKED}官网显示两项活动均无余票，并注明后续可能增放门票。
           </p>
           <p className={styles.bodyText}>
-            <strong>~Magical Winter~</strong>（2026 年 12 月 2、3、10、11 日）每人 ¥58,000，仅限 18 岁及以上：包括多道菜晚餐、啤酒、葡萄酒和软饮无限畅饮、在格兰芬多公共休息室享用一杯饮品，以及闭馆后的影城参观，16:45
-            登记，22:00 结束。<strong>~A Magical Feast to Share~</strong>（2026 年 12 月 5、12 日）是家庭版：20 岁及以上 ¥29,000，小学生至 19 岁
+            <strong>~Magical Winter~</strong>（2026 年 12 月 2、3、10、11 日）每人 ¥58,000，仅限 18 岁及以上：包括多道菜晚餐、啤酒、葡萄酒和软饮无限畅饮、在格兰芬多公共休息室享用一杯饮品，以及闭馆后的影城参观，16:45 签到，22:00 结束。<strong>~A Magical Feast to Share~</strong>（2026 年 12 月 5、12 日）是面向家庭游客的晚宴活动：20 岁及以上 ¥29,000，小学生至 19 岁
             ¥15,000，以 3–4 人为一组预订的分享式晚餐，17:30–20:00，没有闭馆后参观。两场都在 2026 年 11 月 13 日至 2027 年 1 月 11 日的 Magical Winter 季内。
           </p>
         </section>
@@ -815,7 +813,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <span className={styles.sectionLabel}>更改</span>
           <h2 className={styles.sectionTitle}>东京哈利波特影城门票可以取消或更改吗？</h2>
           <p className={styles.bodyText}>
-            不能取消退款：官网写明门票不可退款、不可转让。在原定入场时间前联系 Visitor Services，可以更改日期或时段，每次 ¥1,500。{CHECKED}核实。
+            取消后无法获得退款：官网写明门票不可退款、不可转让。在原定入场时间前联系 Visitor Services，可以更改日期或时段，每次 ¥1,500。{CHECKED}核实。
           </p>
           <p className={styles.bodyText}>
             在授权经销商购买的门票，适用该经销商在商品页面上写明的更改条款，付款前请确认你所选日期的条款。
@@ -875,7 +873,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
         {/* What to bring */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>行李与婴儿车</span>
-          <h2 className={styles.sectionTitle}>有寄存柜吗？可以带婴儿车吗？</h2>
+          <h2 className={styles.sectionTitle}>有储物柜吗？可以带婴儿车吗？</h2>
           <p className={styles.bodyText}>
             馆内外都有投币式寄存柜，官方常见问题请游客把大型行李箱放在室外寄存柜。可以带婴儿车入场，服务台也提供数量有限的免费租借；手推车型等非标准婴儿车不能带入。大部分区域可以用手机和手持相机拍照、录像，但开场影片放映厅和绿幕区域不能拍摄。{CHECKED}核实。
           </p>
@@ -906,7 +904,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           </Table>
           <p className={styles.bodyText} style={muted}>
             最近核实日期：{LAST_CHECKED}。所需时间、利木津巴士站和地址来自 wbstudiotour.jp 的官方
-            <a href={OFFICIAL.location} target="_blank" rel="noopener">交通页面</a>；官网没有提供从东京站或羽田机场出发的时间。这里不列单程票价，售票机和各运营公司的路线查询会显示你所用卡的票价。
+            <a href={OFFICIAL.location} target="_blank" rel="noopener">交通页面</a>；官网没有提供从东京站或羽田机场出发的时间。这里不列单程票价，可通过售票机或各运营公司的路线查询系统查看所用交通卡对应的票价。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             新宿路线乘的是都营大江户线，属于地铁线路，所以如果你有
@@ -936,7 +934,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>指定时段入场，先选好时段</h2>
             <p className={styles.ctaBannerDesc}>
-              官方建议提前预订，因为心仪的日期和时段会售罄。Klook 以简体中文结账和电子票的形式出售同样的指定日期和时段门票。
+              官方建议提前预订，因为心仪的日期和时段会售罄。Klook 以支持简体中文购票和电子票的形式出售同样的指定日期和时段门票。
             </p>
             <KlookLink href={WB_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
               在 Klook 查看影城门票 →

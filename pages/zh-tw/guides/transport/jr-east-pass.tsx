@@ -86,13 +86,13 @@ const textLink = { color: "var(--text)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
 const priceRows = [
-  { item: "連續 5 天", adult: PASS_5, child: "¥17,500", note: "從您選擇的日期開始。" },
-  { item: "連續 10 天", adult: PASS_10, child: "¥25,000", note: "只比 5 天券多 ¥15,000。" },
+  { item: "連續 5 天", adult: PASS_5, child: "¥17,500", note: "自您選擇的使用起始日開始計算。" },
+  { item: "連續 10 天", adult: PASS_10, child: "¥25,000", note: "與 5 天券的價差僅為 ¥15,000。" },
   {
     item: "0–5 歲",
     adult: "—",
     child: "免費",
-    note: "Klook 商品頁說明，未滿 6 歲且不占座位者免費。",
+    note: "Klook 商品頁說明，未滿 6 歲且不另占座位的兒童可免費搭乘。",
   },
   {
     item: "購買資格",
@@ -107,7 +107,7 @@ const areaRows = [
   {
     pass: "新 JR東日本鐵路周遊券（2026 年 3 月 14 日起）",
     price: `${PASS_5}（5 天）/ ${PASS_10}（10 天）`,
-    covered: "JR 東日本全線（原本兩個地區合為一張），加上合作鐵道、JR／東武直通日光的特急與部分 JR 巴士",
+    covered: "JR 東日本全線（原有兩個地區整合至同一張周遊券），另包含合作鐵路業者的路線、JR／東武直通日光的特急與部分 JR 巴士",
     status: "✓ 販售中",
   },
   {
@@ -125,17 +125,17 @@ const areaRows = [
   {
     pass: "改變了什麼",
     price: "比舊東北 5 天券貴 ¥5,000，比舊長野新潟券貴 ¥8,000",
-    covered: "以前要兩張才能做到的事，現在一張就夠；5 天內走東北加新潟／長野，比兩張舊券合計（¥57,000）便宜",
-    status: "新舊都是連續天數",
+    covered: "原本需要兩張周遊券的行程，現在只要一張就夠；5 天內走東北加新潟／長野，比兩張舊券合計（¥57,000）便宜",
+    status: "新舊版周遊券皆須連續使用",
   },
 ];
 
 /** 周遊券適用的新幹線路線（以表格呈現的路線圖）。 */
 const mapRows = [
-  { line: "東北新幹線（隼號、山彥號、那須野號）", ends: "東京 – 仙台 – 盛岡 – 新青森", on: "✓ JR 東日本全段" },
+  { line: "東北新幹線（隼號、山彥號、那須野號）", ends: "東京 – 仙台 – 盛岡 – 新青森", on: "✓ JR 東日本全區間" },
   { line: "秋田新幹線（小町號）", ends: "盛岡 – 角館 – 秋田", on: "✓ 全段" },
   { line: "山形新幹線（翼號）", ends: "福島 – 山形 – 新庄", on: "✓ 全段" },
-  { line: "上越新幹線（朱鷺號、谷川號）", ends: "東京 – 越後湯澤（季節營業的 GALA湯澤）– 新潟", on: "✓ 全段" },
+  { line: "上越新幹線（朱鷺號、谷川號）", ends: "東京 – 越後湯澤（季節限定停靠的 GALA湯澤）– 新潟", on: "✓ 全段" },
   { line: "北陸新幹線（光輝號、白鷹號、淺間號）", ends: "東京 – 輕井澤 – 長野 – 上越妙高", on: "✓ 只到上越妙高，不含富山、金澤" },
   { line: "北海道新幹線", ends: "新青森 – 新函館北斗", on: "✗ JR 北海道" },
   { line: "東海道新幹線", ends: "東京 – 京都 – 大阪", on: "✗ JR 東海" },
@@ -145,7 +145,7 @@ const coverageRows = [
   {
     service: "隼號與小町號（東北、秋田新幹線）",
     allowed: "✓ 適用，東京 – 新青森",
-    note: "全車指定席，上車前請先取得指定席券。隼號過了新青森就進入 JR 北海道路段，不適用。",
+    note: "全車指定席，上車前請先取得指定席券。隼號駛過新青森站後即進入 JR 北海道的營運區間，無法使用這張周遊券。",
   },
   {
     service: "東北、秋田、山形、上越新幹線",
@@ -160,7 +160,7 @@ const coverageRows = [
   {
     service: "北陸新幹線，東京–上越妙高",
     allowed: "✓ 僅 JR 東日本區間",
-    note: "輕井澤與長野適用。上越妙高以西由 JR 西日本營運，富山與金澤不適用。",
+    note: "可使用周遊券前往輕井澤與長野。上越妙高以西由 JR 西日本營運，富山與金澤不適用。",
   },
   {
     service: "JR 東日本特急、急行、快速、普通列車（含 BRT）",
@@ -168,9 +168,9 @@ const coverageRows = [
     note: "包括從成田機場出發的成田特快（N'EX）。",
   },
   {
-    service: "東京單軌電車、青森鐵道、IGR 岩手銀河鐵道、仙台機場鐵道、三陸鐵道、北越急行、越後心動鐵道（直江津–新井）",
+    service: "東京單軌電車、青い森鐵道（Aoimori Railway）、IGR 岩手銀河鐵道、仙台機場鐵道、三陸鐵道、北越急行、越後心動鐵道（直江津–新井）",
     allowed: "✓ 適用",
-    note: "JR 東日本為此周遊券列出的合作鐵道。",
+    note: "以上為 JR 東日本公告可使用這張周遊券搭乘的合作鐵路路線。",
   },
   {
     service: "北海道新幹線（新青森–新函館北斗）",
@@ -215,10 +215,10 @@ const fareRows = [
     journey: "只有東京 ⇄ 仙台來回",
     fare: "¥22,860",
     pass: PASS_5,
-    note: "✗ 周遊券虧 ¥12,140，請買單程票",
+    note: "✗ 購買周遊券會多花 ¥12,140，建議按區間單獨購票",
   },
   {
-    journey: "JR 東日本自己的範例：N'EX + 經仙台到青森的東北新幹線",
+    journey: "JR 東日本提供的行程範例：N'EX + 經仙台到青森的東北新幹線",
     fare: `約 ${MODEL_ROUTE}`,
     pass: PASS_5,
     note: `JR 東日本的數字，${FIRST_READ}確認`,
@@ -229,7 +229,7 @@ const worthRows = [
   {
     plan: "5 天內東京 → 仙台 → 青森來回",
     verdict: "✓ 購買",
-    why: `三段隼號單買共 ${LOOP_TOTAL}，周遊券為 ${PASS_5}；加上成田特快來回則是 ${LOOP_NEX_TOTAL}。`,
+    why: `隼號三個區間分別購票，合計 ${LOOP_TOTAL}，周遊券為 ${PASS_5}；加上成田特快來回則是 ${LOOP_NEX_TOTAL}。`,
   },
   {
     plan: "只有東京 ⇄ 仙台",
@@ -239,12 +239,12 @@ const worthRows = [
   {
     plan: "10 天內東京、東北一圈，再加新潟或長野",
     verdict: "✓ 購買 10 天券",
-    why: `${PASS_10} 涵蓋原本兩個地區；2026 年 3 月以前需要兩張周遊券。`,
+    why: `${PASS_10} 即可搭乘原有兩個地區的路線；2026 年 3 月以前需要兩張周遊券。`,
   },
   {
-    plan: "只從東京一日遊到日光、輕井澤或 GALA湯澤",
+    plan: "僅安排從東京出發，前往日光、輕井澤或 GALA湯澤的一日遊",
     verdict: "✗ 選其他周遊券",
-    why: "3 天 ¥16,000 的 JR東京廣域周遊券就能完成這些一日遊，不到一半的價格。",
+    why: "3 天 ¥16,000 的 JR東京廣域周遊券就能以不到一半的價格完成這些一日遊。",
   },
   {
     plan: "東京到金澤",
@@ -288,15 +288,15 @@ const passRows = [
 const buySteps = [
   {
     title: "出發前線上購買，或到日本再買",
-    desc: `JR 東日本在 JR-EAST Train Reservation 網站、適用範圍內的 JR EAST TRAVEL SERVICE CENTER、部分車站與合作的海外旅行社販售（新聞稿，${CHECKED}確認）。Klook 等代理商發行兌換券，在 JR 東日本主要車站兌換。`,
+    desc: `JR 東日本在 JR-EAST Train Reservation 網站、適用範圍內的 JR EAST TRAVEL SERVICE CENTER、部分車站與合作的海外旅行社販售（新聞稿，${CHECKED}確認）。透過 Klook 等代理商購買後會取得兌換券，可至 JR 東日本主要車站兌換周遊券。`,
   },
   {
     title: "持非日本護照即可，居民也可以",
-    desc: "持非日本護照者都能購買；JR 東日本不確認「短期滯在」身分，這點與北陸拱型周遊券不同。請攜帶護照正本，在 Travel Service Center 或附護照讀取器的指定席售票機兌換。不接受影本。",
+    desc: "持非日本護照者都能購買；JR 東日本不要求持有「短期滯在」在留資格，這點與北陸拱型周遊券不同。請攜帶護照正本，在 Travel Service Center 或具備護照讀取功能的指定席售票機兌換。不接受影本。",
   },
   {
-    title: "選擇連續天數",
-    desc: "5 天或 10 天從開始日起連續計算。舊地區周遊券也是連續天數，因此沒有可彈性選日的版本。",
+    title: "選擇使用天數",
+    desc: "5 天或 10 天從開始日起連續計算。舊版地區周遊券也須連續使用，因此沒有可彈性選日的版本。",
   },
   {
     title: "上車前劃位",
@@ -307,11 +307,11 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "JR東日本鐵路周遊券 2026 年多少錢？",
-    a: "新的 JR東日本鐵路周遊券連續 5 天 ¥35,000（兒童 ¥17,500），連續 10 天 ¥50,000（兒童 ¥25,000），2026 年 3 月 14 日起販售。它取代了東北地區周遊券（5 天 ¥30,000）與長野新潟地區周遊券（¥27,000），兩者已於 2026 年 3 月 13 日停售。2026 年 12 月 7 日確認。",
+    a: "新的 JR東日本鐵路周遊券連續 5 天 ¥35,000（兒童 ¥17,500），連續 10 天 ¥50,000（兒童 ¥25,000），2026 年 3 月 14 日起販售。它取代了東北地區周遊券（5 天 ¥30,000）與長野、新潟地區周遊券（¥27,000），兩者已於 2026 年 3 月 13 日停售。2026 年 12 月 7 日確認。",
   },
   {
     q: "JR東日本鐵路周遊券和 JR Pass 相比划算嗎？",
-    a: "行程都在東京以北就划算。東京 → 仙台 → 新青森再回東京，單買共 ¥40,780，¥35,000 的 5 天券省 ¥5,780（加上成田特快來回則省 ¥12,060）。只有東京–仙台來回（¥22,860）不划算。JR 東日本鐵路周遊券不能搭東海道新幹線，所以只有行程包含京都或大阪時，JR Pass 才合理。",
+    a: "行程都在東京以北就划算。東京 → 仙台 → 新青森再回東京，單買共 ¥40,780，¥35,000 的 5 天券省 ¥5,780（加上成田特快來回則省 ¥12,060）。若只搭乘東京–仙台來回（¥22,860），購買周遊券並不划算。JR 東日本鐵路周遊券不能搭東海道新幹線，因此只有行程包含京都或大阪時，選擇 JR Pass 才比較合適。",
   },
   {
     q: "JR東日本鐵路周遊券可以搭隼號和成田特快嗎？",
@@ -330,7 +330,7 @@ const faqItems: FaqItem[] = [
 const tours = [
   withKlookLocale(jrEastPass, LOCALE, {
     title: "JR東日本鐵路周遊券（連續 5 天或 10 天）",
-    desc: "Klook 販售的 JR 東日本單一地區周遊券，適用 JR 東日本全線，含東北、上越、秋田、山形與北陸（到上越妙高）新幹線，在 JR 東日本主要車站兌換",
+    desc: "Klook 販售的 JR 東日本整合版鐵路周遊券，適用 JR 東日本全線，含東北、上越、秋田、山形與北陸（到上越妙高）新幹線，在 JR 東日本主要車站兌換",
   }),
   withKlookLocale(galaNaebaSkiDayTripTokyo, LOCALE, {
     title: "東京出發 GALA湯澤／苗場滑雪場一日遊",
@@ -389,7 +389,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            自 2026 年 3 月起，整個東日本只用一張周遊券。這裡整理 JR 東日本的票價、周遊券適用到哪裡，以及什麼情況下東京廣域周遊券或 JR Pass 更適合。
+            自 2026 年 3 月起，只要一張周遊券就能暢遊東日本。本篇整理 JR 東日本周遊券的票價、適用範圍，以及哪些行程更適合使用東京廣域周遊券或 JR Pass。
           </p>
           <div className={styles.heroBadges}>
             {[`${CHECKED}確認價格`, "JR 東日本官方票價", "新舊周遊券比較"].map((t) => (
@@ -424,18 +424,18 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>金澤</p>
-                <p className={styles.verdictStatValue}>不適用</p>
+                <p className={styles.verdictStatValue}>不在適用範圍內</p>
               </div>
             </div>
             <p className={styles.verdictText}>
-              新的<strong>JR東日本鐵路周遊券</strong>（JR EAST PASS）連續 5 天 <strong>{PASS_5}</strong>，10 天 <strong>{PASS_10}</strong>（兒童 ¥17,500 與 ¥25,000），自 2026 年 3 月 14 日起是一張適用從東京到青森、秋田、山形、新潟、長野的 JR 東日本全線的周遊券。它取代了<strong>東北地區周遊券（{OLD_TOHOKU}）與長野新潟地區周遊券（{OLD_NAGANO}）</strong>，兩者已於 2026 年 3 月 13 日停售。JR 東日本全線的普通車廂指定席與自由席都可搭乘，包括<strong>東北、秋田、山形、上越新幹線</strong>與<strong>到上越妙高為止的北陸新幹線</strong>（輕井澤與長野可以，金澤不行），另外還有成田特快、東京單軌電車與 6 家合作鐵道（不用周遊券時成田、羽田到東京的票價，請見<Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={textLink}>成田機場到東京交通</Link>）。東海道與北海道新幹線不適用。東京 → 仙台 → 新青森再回東京，單買共 <strong>{LOOP_TOTAL}</strong>，5 天券省 {LOOP_SAVING}。這張周遊券適合東北與長途移動；若在東京安排 3 天關東一日遊，¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券</Link>較便宜；若要走遍全日本，則是 7 天 ¥53,000 的 JR Pass。{CHECKED}確認。
+              新的<strong>JR東日本鐵路周遊券</strong>（JR EAST PASS）連續 5 天 <strong>{PASS_5}</strong>，10 天 <strong>{PASS_10}</strong>（兒童 ¥17,500 與 ¥25,000），自 2026 年 3 月 14 日起是一張適用從東京到青森、秋田、山形、新潟、長野的 JR 東日本全線的周遊券。它取代了<strong>東北地區周遊券（{OLD_TOHOKU}）與長野、新潟地區周遊券（{OLD_NAGANO}）</strong>，兩者已於 2026 年 3 月 13 日停售。JR 東日本全線的普通車廂指定席與自由席都可搭乘，包括<strong>東北、秋田、山形、上越新幹線</strong>與<strong>到上越妙高為止的北陸新幹線</strong>（可前往輕井澤與長野，但無法前往金澤），另外還有成田特快、東京單軌電車與 6 家合作鐵道（不用周遊券時成田、羽田到東京的票價，請見<Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={textLink}>成田機場到東京交通</Link>）。無法使用這張周遊券搭乘東海道及北海道新幹線。東京 → 仙台 → 新青森再回東京，單買共 <strong>{LOOP_TOTAL}</strong>，5 天券省 {LOOP_SAVING}。這張周遊券適合前往東北地區及安排長途鐵路旅行；若以東京為住宿地點，連續 3 天安排關東一日遊，¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券</Link>較便宜；若計畫暢遊全日本，則適合選擇 7 天 ¥53,000 的 JR Pass。{CHECKED}確認。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
                 在 Klook 查看 JR東日本鐵路周遊券 →
               </KlookLink>
               <KlookLink href={WIDE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                改看 JR東京廣域周遊券 →
+                查看 JR東京廣域周遊券 →
               </KlookLink>
             </div>
           </div>
@@ -447,7 +447,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>價格</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券 2026 年多少錢？</h2>
           <p className={styles.bodyText}>
-            連續 5 天 {PASS_5}，10 天 {PASS_10}，這是 JR 東日本於 2026 年 3 月 14 日為新周遊券訂的價格。6–11 歲兒童半價。
+            連續 5 天 {PASS_5}，10 天 {PASS_10}，這是 JR 東日本自 2026 年 3 月 14 日起實施的新周遊券官方票價。6–11 歲兒童半價。
           </p>
           <Table head={["周遊券", "成人", "兒童（6–11 歲）", "備註"]}>
             {priceRows.map((row) => (
@@ -460,7 +460,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} — <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a> 與 JR 東日本 2026 年 1 月 28 日的新聞稿（<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>）。未滿 6 歲的規定依 Klook 商品頁的說明。
+            最後確認日期： {CHECKED_ISO} — <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp/en/multi/pass/eastpass.html</a> 與 JR 東日本 2026 年 1 月 28 日的新聞稿（<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">0128_pass_en.pdf</a>）。未滿 6 歲的規定依 Klook 商品頁的說明。
           </p>
         </section>
 
@@ -468,7 +468,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>新舊比較</span>
           <h2 className={styles.sectionTitle}>2026 年改了什麼？東北、長野新潟周遊券與新周遊券比較</h2>
           <p className={styles.bodyText}>
-            兩張地區周遊券已經停售。JR 東日本於 2026 年 3 月 13 日停售，隔天起改為一張涵蓋原本兩個地區的 JR東日本鐵路周遊券：5 天 {PASS_5}，舊的 5 天地區券則是 {OLD_TOHOKU} 與 {OLD_NAGANO}。3 月 13 日前購買的周遊券可用到有效期限為止。
+            原有的兩款地區周遊券均已停售。JR 東日本於 2026 年 3 月 13 日停售，隔天起改為一張涵蓋原本兩個地區的 JR東日本鐵路周遊券：5 天 {PASS_5}，舊的 5 天地區券則是 {OLD_TOHOKU} 與 {OLD_NAGANO}。3 月 13 日（含）前購買的周遊券，仍可使用至有效期限屆滿。
           </p>
           <Table head={["周遊券", "價格（成人）", "地區", "販售狀態"]}>
             {areaRows.map((row) => (
@@ -481,13 +481,13 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} — 新周遊券與停售依 JR 東日本的<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">2026 年 1 月 28 日新聞稿</a>；舊價格依 JR 東日本已撤下的周遊券頁面（jreast.co.jp/en/multi/pass/eastpass_t.html 與 eastpass_n.html，2026 年 1–2 月的存檔）。
+            最後確認日期： {CHECKED_ISO} — 新周遊券與停售依 JR 東日本的<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">2026 年 1 月 28 日新聞稿</a>；舊價格依 JR 東日本已撤下的周遊券頁面（jreast.co.jp/en/multi/pass/eastpass_t.html 與 eastpass_n.html，2026 年 1–2 月的存檔）。
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
             JR東日本鐵路周遊券該買東北地區還是長野新潟地區？
           </h3>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            兩者都不用選，現在真正要選的是 <strong>5 天或 10 天</strong>。只去一個地區（東北一圈，或新潟與長野）選 5 天券；兩個地區都去，或想放慢行程，選 10 天券，只多 ¥15,000。短程行程可能兩者都不需要：4 天的<Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">東北冬季行程（英文）</Link>（仙台、藏王、銀山溫泉）JR 車票共 ¥25,820。
+            兩款舊版周遊券均已停售，現在只需在 <strong>5 天券與 10 天券</strong>之間選擇。只去一個地區（東北一圈，或新潟與長野）選 5 天券；兩個地區都去，或想放慢行程，選 10 天券，只多 ¥15,000。短程行程可能兩者都不需要：4 天的<Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">東北冬季行程（英文）</Link>（仙台、藏王、銀山溫泉）JR 車票共 ¥25,820。
           </p>
         </section>
 
@@ -495,7 +495,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>路線圖</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券路線圖：哪些新幹線可以搭？</h2>
           <p className={styles.bodyText}>
-            JR 東日本的新幹線全部適用到底，只有北陸新幹線停在上越妙高。把下表當成路線圖來看：不適用的兩條線屬於其他 JR 公司。
+            JR 東日本的新幹線皆可搭乘全線，只有北陸新幹線停在上越妙高。各路線的適用區間可參考下表：不適用的兩條路線由其他 JR 公司營運。
           </p>
           <Table head={["新幹線路線", "起訖車站", "可否使用"]}>
             {mapRows.map((row) => (
@@ -507,7 +507,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} — 適用範圍依 JR 東日本的<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS 頁面</a>（附官方路線圖）與<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">2026 年 1 月 28 日新聞稿</a>。
+            最後確認日期： {CHECKED_ISO} — 適用範圍依 JR 東日本的<a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR EAST PASS 頁面</a>（附官方路線圖）與<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">2026 年 1 月 28 日新聞稿</a>。
           </p>
         </section>
 
@@ -515,7 +515,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>列車</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券可以搭隼號和成田特快嗎？</h2>
           <p className={styles.bodyText}>
-            兩者都可以。隼號與小町號在東京–新青森之間可搭普通車廂指定席，從成田機場出發的成田特快是 JR 東日本的特急，也在範圍內。不適用的是：新青森以北的北海道新幹線、綠色車廂與 GranClass，以及東海道新幹線。
+            兩者都可以。隼號與小町號在東京–新青森之間可搭普通車廂指定席，從成田機場出發的成田特快是 JR 東日本營運的特急列車，也在周遊券的適用範圍內。不適用的是：新青森以北的北海道新幹線、綠色車廂與 GranClass，以及東海道新幹線。
           </p>
           <Table head={["路線", "可否使用", "說明"]}>
             {coverageRows.map((row) => (
@@ -527,7 +527,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} — 路線、合作鐵道與日光特急依 JR 東日本的<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">新聞稿</a>。若行程接近適用範圍的邊界，請在 JR 東日本官方路線圖確認邊界車站。
+            最後確認日期： {CHECKED_ISO} — 路線、合作鐵道與日光特急依 JR 東日本的<a href={PRESS_URL} target="_blank" rel="noopener noreferrer">新聞稿</a>。若行程接近適用範圍的邊界，請參考 JR 東日本官方路線圖，確認周遊券可使用至哪一站。
           </p>
         </section>
 
@@ -535,7 +535,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>金澤</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券可以搭北陸新幹線到金澤嗎？</h2>
           <p className={styles.bodyText}>
-            只能搭一部分。JR 東日本營運北陸新幹線東京到<strong>上越妙高</strong>的區間，周遊券適用這一段，可到<strong>輕井澤</strong>與<strong>長野</strong>。從上越妙高到富山與<strong>金澤</strong>屬於 JR 西日本，不適用。長野以北的滑雪地區，可參考<Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">東京到白馬交通（英文）</Link>，裡面說明周遊券適用的部分（到長野的新幹線，或到白馬站的梓號特急）與不適用的部分（Alpico 巴士）。
+            只能搭一部分。JR 東日本營運北陸新幹線東京到<strong>上越妙高</strong>的區間，這個區間可使用周遊券，因此可前往<strong>輕井澤</strong>與<strong>長野</strong>。從上越妙高到富山與<strong>金澤</strong>屬於 JR 西日本，不適用。長野更遠處的滑雪地區，可參考<Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en">東京到白馬交通（英文）</Link>，裡面說明周遊券適用的部分（到長野的新幹線，或到白馬站的梓號特急）與不適用的部分（Alpico 巴士）。
           </p>
           <p className={styles.bodyText}>
             前往金澤，<Link href="/zh-tw/guides/transport/hokuriku-arch-pass" style={linkStyle}>北陸拱型鐵路周遊券</Link>（¥35,000，{ARCH_CHECKED}確認）可搭東京–金澤–大阪。我們的<Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>東京到金澤新幹線攻略（英文）</Link>將它與單程票和 JR Pass 比較。
@@ -546,7 +546,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>是否划算</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券和 JR Pass 相比划算嗎？</h2>
           <p className={styles.bodyText}>
-            行程到青森就划算：東京 → 仙台 → 新青森再回東京，單買共 {LOOP_TOTAL}，5 天券為 {PASS_5}，省 {LOOP_SAVING}。7 天的 JR Pass（線上 ¥50,000，代理商 ¥53,000）要等行程包含京都或大阪才會比較划算，因為 JR東日本鐵路周遊券不能搭東海道新幹線。
+            若行程包含青森，購買周遊券就很划算：東京 → 仙台 → 新青森再回東京，單買共 {LOOP_TOTAL}，5 天券為 {PASS_5}，省 {LOOP_SAVING}。7 天的 JR Pass（線上 ¥50,000，代理商 ¥53,000）要等行程包含京都或大阪才會比較划算，因為 JR東日本鐵路周遊券不能搭東海道新幹線。
           </p>
           <Table head={["行程", "單買票價", "周遊券", "結果"]}>
             {fareRows.map((row) => (
@@ -559,7 +559,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked: {CHECKED_ISO} — 單程車資 + 指定席特急費，成人、通常期，依 JR 東日本 eki-net 2026 年 3 月 14 日起購票適用的價格表（<a href={EKI_URL} target="_blank" rel="noopener noreferrer">pr_tohoku_hokkaido_hayabusa_normal.pdf</a>）。旺季每段特急費多 ¥200–¥400，周遊券會更划算一些。
+            最後確認日期： {CHECKED_ISO} — 單程車資 + 指定席特急費，成人、一般期間，依 JR 東日本 eki-net 2026 年 3 月 14 日起購票適用的價格表（<a href={EKI_URL} target="_blank" rel="noopener noreferrer">pr_tohoku_hokkaido_hayabusa_normal.pdf</a>）。旺季每段特急費多 ¥200–¥400，周遊券會更划算一些。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -578,7 +578,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             </Table>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            付款前請在商品頁確認兩件事：<strong>取消條件</strong>，以及<strong>兌換券要在哪個車站兌換</strong>。滑雪季的新幹線與東北賞楓季的週末很早就會客滿，拿到周遊券後請盡早劃位。
+            付款前請在商品頁確認兩件事：<strong>取消條件</strong>，以及<strong>可兌換周遊券的車站</strong>。滑雪季及東北賞楓季週末的新幹線座位很早就會額滿，領取周遊券後請盡早劃位。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -593,7 +593,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券、東京廣域周遊券與 JR Pass 比較</h2>
-          <Table head={["周遊券", "價格（成人）", "適用範圍", "適合誰"]}>
+          <Table head={["周遊券", "價格（成人）", "適用範圍", "適合的行程"]}>
             {passRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
@@ -612,7 +612,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>購票</span>
           <h2 className={styles.sectionTitle}>JR東日本鐵路周遊券在哪裡買？</h2>
           <p className={styles.bodyText}>
-            出發前可在 JR-EAST Train Reservation 或代理商線上購買，也可以到日本後在適用範圍內的 JR EAST TRAVEL SERVICE CENTER 與部分車站購買。需要非日本護照（在日外國居民也可以），兌換時請帶護照正本。
+            出發前可在 JR-EAST Train Reservation 或代理商線上購買，也可以到日本後在適用範圍內的 JR EAST TRAVEL SERVICE CENTER 與部分車站購買。需要非日本護照（居住在日本的外國人也可購買），兌換時請帶護照正本。
           </p>
           <div className={styles.stepsList}>
             {buySteps.map((step, i) => (
@@ -634,7 +634,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-            劃位與兌換券都在手機上，抵達日本時就需要可用的行動數據。請參考我們的<Link href="/zh-tw/guides/esim/best-esim-japan" style={textLink}>日本網卡推薦</Link>比較。
+            劃位與兌換券都要用手機處理，抵達日本時就需要可用的行動數據。請參考我們的<Link href="/zh-tw/guides/esim/best-esim-japan" style={textLink}>日本網卡推薦</Link>比較。
           </p>
         </section>
 
@@ -650,7 +650,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>一日遊</span>
           <h2 className={styles.sectionTitle}>GALA湯澤與輕井澤，用周遊券還是參加一日遊？</h2>
           <p className={styles.bodyText}>
-            兩地都在 JR東日本鐵路周遊券範圍內，但如果這是您從東京出發的唯一行程，¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>JR東京廣域周遊券</Link>（3 天；不用周遊券時輕井澤來回 ¥11,860、GALA湯澤來回 ¥14,260）或預訂一日遊更便宜。我們的<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={linkStyle}>東京到 GALA湯澤交通</Link>、<Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={linkStyle}>輕井澤一日遊（英文）</Link>與<Link href="/guides/attractions/nikko-day-trip" hrefLang="en" style={linkStyle}>日光一日遊（英文）</Link>攻略比較了各種方式。
+            兩地都在 JR東日本鐵路周遊券範圍內，但如果從東京出發的一日遊只有這兩個地方，¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={linkStyle}>JR東京廣域周遊券</Link>（3 天；不用周遊券時輕井澤來回 ¥11,860、GALA湯澤來回 ¥14,260）或預訂一日遊更便宜。我們的<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={linkStyle}>東京到 GALA湯澤交通</Link>、<Link href="/guides/attractions/karuizawa-day-trip-from-tokyo" hrefLang="en" style={linkStyle}>輕井澤一日遊（英文）</Link>與<Link href="/guides/attractions/nikko-day-trip" hrefLang="en" style={linkStyle}>日光一日遊（英文）</Link>攻略比較了各種方式。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={GALA_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -664,7 +664,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            東北這一側，<Link href="/guides/attractions/nasu-safari-park-tickets" hrefLang="en" style={linkStyle}>那須野生動物園（Nasu Safari Park，英文）</Link>從那須鹽原站或黑磯站搭巴士前往（成人 ¥3,200，Safari 巴士另計）。
+            往東北方向，<Link href="/guides/attractions/nasu-safari-park-tickets" hrefLang="en" style={linkStyle}>那須野生動物園（Nasu Safari Park，英文）</Link>，可從那須鹽原站或黑磯站搭乘巴士前往（成人 ¥3,200，園內 Safari 巴士須另外付費）。
           </p>
         </section>
         <section className={styles.bodySection}>
@@ -679,7 +679,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            在大宮，<Link href="/guides/attractions/railway-museum-saitama-tickets" hrefLang="en" style={linkStyle}>埼玉鐵道博物館（英文）</Link>前一天前購票成人 ¥1,500，當天 ¥1,600。
+            在大宮，<Link href="/guides/attractions/railway-museum-saitama-tickets" hrefLang="en" style={linkStyle}>埼玉鐵道博物館（英文）</Link>最晚於前一天購票，成人票價為 ¥1,500；當天購票則為 ¥1,600。
           </p>
         </section>
         <EsimCtaBottom />
@@ -687,8 +687,8 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
         <FaqList items={faqItems} heading="常見問題" />
 
         <KlookTourPicks
-          heading="JR 東日本之旅接著預訂什麼"
-          intro="周遊券負責列車，以下商品負責目的地的那一天。請打開商品頁查看您日期的目前價格。"
+          heading="搭配 JR東日本鐵路周遊券可預訂的行程"
+          intro="周遊券用於搭乘列車，以下商品可用來安排抵達目的地後的行程。請至商品頁面查看所選日期的價格。"
           tours={tours}
         />
 
@@ -713,7 +713,7 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>一張周遊券走東北、新潟與長野</h2>
             <p className={styles.ctaBannerDesc}>
-              5 天 {PASS_5}，10 天 {PASS_10}，含新幹線指定席。只從東京一日遊？<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={{ color: "inherit", fontWeight: 700 }}>JR東京廣域周遊券</Link>不到一半的價格。
+              5 天 {PASS_5}，10 天 {PASS_10}，含新幹線指定席。若只安排從東京出發的一日遊<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={{ color: "inherit", fontWeight: 700 }}>JR東京廣域周遊券</Link>不到一半的價格。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
