@@ -601,8 +601,8 @@ export default function KoSaganoRomanticTrainTicketsPage({ updated }: { updated:
             요금은 {CHECKED}에 운영사의 요금 페이지와 2026년 10월 23일 보도자료로 확인했습니다. 2026년 12월 29일까지의
             요금입니다. 표에 따로 적지 <em>않은</em> 요금도 확인하세요. 개방형 5호차에는 추가 요금이 없어 요금은 같은{" "}
             {ADULT}이므로 예매가 시작되면 가장 먼저 매진됩니다. 토롯코 열차와 함께 들르는 교토 관광지의 입장료는{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={srcStyle}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={srcStyle}>
+              일본 관광지 입장권 가격표
             </Link>
             에 확인 날짜와 함께 정리했습니다.
           </p>

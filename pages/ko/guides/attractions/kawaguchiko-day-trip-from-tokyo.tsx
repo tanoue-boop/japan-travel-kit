@@ -583,8 +583,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
           <p className={styles.bodyText} style={noteStyle}>
             5곳 모두 {CHECKED}에 각 운영사 사이트에서 확인했으며 변경될 수 있습니다. 위의 로프웨이 요금은 운영사가 2026년 11월
             1일부터 적용한다고 공개한 금액이니, 가기 전에 현재 요금을 확인하세요. 일본 다른 지역의 입장료는 확인 날짜와 함께{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={textLink}>
-              일본 관광지 입장료 표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={textLink}>
+              일본 관광지 입장료 표
             </Link>
             에 정리했습니다.
           </p>

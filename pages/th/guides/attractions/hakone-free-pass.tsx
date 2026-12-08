@@ -445,7 +445,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
             {" "}ราคาเด็กใช้สำหรับเด็กอายุ 6–11 ปี ส่วนเด็กอายุต่ำกว่า 6 ปีเดินทางฟรี ราคานี้ใช้ตั้งแต่ 1 ตุลาคม 2025 ค่าที่นั่งรถไฟ Romancecar ต้องจ่ายเพิ่ม: {ROMANCECAR} / ¥600 จากชินจูกุ และ ¥200 / ¥100 จากโอดาวาระ ไปฮาโกเน่ยุโมโตะ
           </LastChecked>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            ควรซื้อพาสแบบเริ่มต้นจากชินจูกุหรือโอดาวาระ? ส่วนต่าง ¥1,100 คือค่าโดยสารรถไฟสายโอดะคิวไปกลับระหว่างชินจูกุกับโอดาวาระเท่านั้น ทั้งสองแบบใช้กับระบบขนส่ง 8 ประเภทในฮาโกเน่ได้เหมือนกัน เรารวบรวมพาสอื่น ๆ ทั้งหมดในเว็บไซต์นี้ไว้ใน <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+            ควรซื้อพาสแบบเริ่มต้นจากชินจูกุหรือโอดาวาระ? ส่วนต่าง ¥1,100 คือค่าโดยสารรถไฟสายโอดะคิวไปกลับระหว่างชินจูกุกับโอดาวาระเท่านั้น ทั้งสองแบบใช้กับระบบขนส่ง 8 ประเภทในฮาโกเน่ได้เหมือนกัน เรารวบรวมพาสอื่น ๆ ทั้งหมดในเว็บไซต์นี้ไว้ใน <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น</Link>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={HAKONE_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -589,7 +589,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "แผนเที่ยวโตเกียว 5 วัน (2026): โปรแกรมเที่ยวรายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 14 วัน (2026): โปรแกรมเที่ยวรายวันตลอด 2 สัปดาห์ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/shinkansen-guide", title: "คู่มือชินคันเซ็น 2026: ตั๋ว พาส และเคล็ดลับสำหรับผู้ใช้ครั้งแรก (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง" },
             { href: "/guides/attractions", title: "กิจกรรมน่าสนใจอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ) →" },
           ]}
         />

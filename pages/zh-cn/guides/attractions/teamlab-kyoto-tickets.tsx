@@ -426,8 +426,8 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
           <p className={styles.bodyText} style={noteStyle}>
             <strong>最近核实日期：{RECHECKED_ISO}</strong>，来源：
             <a href={OFFICIAL_URL} target="_blank" rel="noopener">teamLab Biovortex 京都官方页面</a>，页面上说明成人门票采用浮动票价制，随日期和时间而变化。表中金额取自页面内嵌的门票数据，实际付款金额以结账页面为准。其他景点的官方票价请看{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景点门票价格表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景点门票价格表
             </Link>
             。
           </p>
@@ -698,7 +698,7 @@ export default function ZhCnTeamlabKyotoTicketsPage({ updated }: { updated: Page
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "京都住宿（2026）：按线路和公交车比较住宿区域（英文）" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "京都和服租赁（2026）：价格、店铺与包含项目（英文）" },
             { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：各景点路线与票价（英文）" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则（英文）" },
+            { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点 →" },
           ]}
         />

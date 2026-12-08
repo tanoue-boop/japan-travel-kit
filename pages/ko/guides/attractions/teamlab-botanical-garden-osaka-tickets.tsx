@@ -356,8 +356,8 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             요금은 {CHECKED}에 teamLab의 전시 공식 페이지에서 확인했습니다. 같은 페이지에 변동 요금제를 적용한다고 적혀 있어 성인 요금은 날짜에 따라 다를 수 있고, 실제 결제 금액은 결제 화면에서만 확인할 수 있습니다. 현장 구매 요금은 같은 페이지에 안내된 추가 요금(성인 +¥200, 어린이와 장애인 할인 +¥100)을 더한 금액이며, 현장에서는 당일 입장권만 팔고 매진될 수 있다고 같은 페이지에 안내되어 있습니다. 확인한 다른 관광지 요금은{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              일본 관광지 입장권 가격표
             </Link>
             에서 볼 수 있습니다.
           </p>
@@ -565,7 +565,7 @@ export default function KoTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 2026: 난바, 우메다, USJ 지역 비교(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

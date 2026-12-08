@@ -509,7 +509,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
           <h2 className={styles.sectionTitle}>ที่คาวากุจิโกะเที่ยวอะไรได้บ้างใน 1 วัน</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>สถานที่ท่องเที่ยวหลักในพื้นที่มี 5 แห่ง และ 1 วันไปได้ 2–3 แห่ง ราคาและเวลาทั้งหมดในตารางด้านล่างอ้างอิงจากข้อมูลของผู้ให้บริการโดยตรง พร้อมระบุเว็บไซต์ที่มา</p>
           <Table head={["สถานที่", "ค่าเข้าชม", "เวลาเปิด / วันปิด", "การเดินทาง", "แหล่งข้อมูล"]} rows={stopRows} />
-          <p className={styles.bodyText} style={noteStyle}>ข้อมูลของทั้ง 5 แห่งตรวจสอบจากเว็บไซต์ของผู้ให้บริการเมื่อ {CHECKED} และอาจมีการเปลี่ยนแปลง ราคากระเช้าข้างต้นเป็นราคาที่ผู้ให้บริการประกาศว่ามีผลตั้งแต่ 1 พฤศจิกายน 2026 โปรดตรวจสอบราคาปัจจุบันก่อนไป ค่าเข้าชมสถานที่อื่นทั่วญี่ปุ่นพร้อมวันที่ตรวจสอบ ดู <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={textLink}>ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (ภาษาอังกฤษ)</Link></p>
+          <p className={styles.bodyText} style={noteStyle}>ข้อมูลของทั้ง 5 แห่งตรวจสอบจากเว็บไซต์ของผู้ให้บริการเมื่อ {CHECKED} และอาจมีการเปลี่ยนแปลง ราคากระเช้าข้างต้นเป็นราคาที่ผู้ให้บริการประกาศว่ามีผลตั้งแต่ 1 พฤศจิกายน 2026 โปรดตรวจสอบราคาปัจจุบันก่อนไป ค่าเข้าชมสถานที่อื่นทั่วญี่ปุ่นพร้อมวันที่ตรวจสอบ ดู <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={textLink}>ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น</Link></p>
         </section>
 
         <section className={styles.comparisonSection}>

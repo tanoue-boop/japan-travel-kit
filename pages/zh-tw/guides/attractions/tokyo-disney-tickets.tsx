@@ -705,8 +705,8 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             <strong>最後確認：{LAST_CHECKED_PRICES}</strong> · 出處：https://www.tokyodisneyresort.jp/en/ticket/index.html（公布的最低價與開賣時間）、https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 及 https://www.tokyodisneyresort.jp/en/ticket/index/202701/（每日價格日曆，2026 年 12 月 5 日下午 12:35 的狀態）。{" "}
             成人一日護照的區間是日曆上 {CALENDAR_SPAN}的最低價與最高價。之後的日期可能不同，購買前請確認你自己的日期。票價以日圓計、由度假區訂定；多日護照一列依據票種相關的 FAQ，查閱於 {CHECKED}。
             東京其他指定日期的門票（每項都附查閱日期）請見我們的{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景點門票價格總表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景點門票價格總表
             </Link>
             。
           </p>

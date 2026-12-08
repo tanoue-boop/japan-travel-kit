@@ -358,8 +358,8 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             ตรวจสอบราคาเมื่อ {CHECKED} จากหน้านิทรรศการอย่างเป็นทางการของ teamLab ซึ่งระบุด้วยว่าใช้ระบบราคาตามวัน ราคาผู้ใหญ่จึงอาจต่างกันตามวันที่ และยอดที่ต้องจ่ายจริงดูได้จากหน้าชำระเงินเท่านั้น ราคาในคอลัมน์ซื้อหน้างานรวมค่าธรรมเนียมเพิ่มที่หน้าเดียวกันประกาศไว้แล้ว (ผู้ใหญ่ +¥200 เด็กและส่วนลดผู้พิการ +¥100) และหน้าเดียวกันระบุว่าหน้างานจำหน่ายเฉพาะตั๋วสำหรับวันนั้นและอาจขายหมด สถานที่อื่นที่เราตรวจสอบแล้วดูได้ใน{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น
             </Link>
           </p>
         </section>
@@ -566,7 +566,7 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
             { href: "/th/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: ราคา ที่เที่ยวฟรี คุ้มไหม" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "ที่พักโอซาก้า 2026: เทียบนัมบะ อูเมดะ และย่าน USJ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง" },
             { href: "/guides/attractions", title: "ดูสถานที่เที่ยวอื่นในญี่ปุ่น → (ภาษาอังกฤษ)" },
           ]}
         />

@@ -358,8 +358,8 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             票價於 {CHECKED} 查詢自 teamLab 展覽官網，同一頁也說明採用浮動票價制度，因此成人票價可能因日期而異，實際金額以結帳頁面為準。「現場購票」欄是該頁公布的加價（成人 +¥200，兒童與身心障礙者優惠 +¥100），該頁也說明現場只賣當天門票且可能售罄。其他已查核的景點請看{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景點門票價格表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景點門票價格表
             </Link>
             。
           </p>
@@ -567,7 +567,7 @@ export default function ZhTwTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、免費景點與是否划算" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿 2026：難波、梅田、環球影城區域比較（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與購票規則（英文）" },
+            { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與購票規則" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點 →" },
           ]}
         />

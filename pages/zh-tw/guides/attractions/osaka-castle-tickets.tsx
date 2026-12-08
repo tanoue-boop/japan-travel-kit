@@ -573,8 +573,8 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
             </a>
             （¥1,200／¥600／免費，9:00–18:00，最後入場 17:30）。學生票與團體票價格於{CHECKED}查詢自 osakacastle.net
             與大阪官方觀光網站。票價可能變動，購票前請再確認。日本其他景點的門票與各自的查核日期，請看{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              日本景點門票價格總表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景點門票價格總表
             </Link>
             。
           </p>
@@ -777,7 +777,7 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與購票規則（英文）" },
+            { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與購票規則" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點門票攻略 →" },
           ]}
         />

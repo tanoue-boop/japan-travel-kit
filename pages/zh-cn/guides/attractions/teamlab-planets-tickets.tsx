@@ -417,7 +417,7 @@ export default function CnTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             花费相当于半天行程，参观时间却只相当于吃一顿悠闲午餐的时间。以下列出计算方式，方便自行比较：
           </p>
           <ul className={styles.bodyList}>
-            <li><strong>按小时计算，参观费用很高。</strong>1.5–2 小时 {ADULT}，是东京塔主展望台 ¥1,500 的两倍以上，也明显高于涩谷 SKY 白天网上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而这两处你都可以多待一会儿。你花钱买的是别处体验不到的内容，而不是参观时长——数字可以对照我们的<Link href="/guides/attractions/japan-attraction-ticket-prices">日本景点门票价格总表（英文）</Link>。</li>
+            <li><strong>按小时计算，参观费用很高。</strong>1.5–2 小时 {ADULT}，是东京塔主展望台 ¥1,500 的两倍以上，也明显高于涩谷 SKY 白天网上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而这两处你都可以多待一会儿。你花钱买的是别处体验不到的内容，而不是参观时长——数字可以对照我们的<Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices">日本景点门票价格总表</Link>。</li>
             <li><strong>入场的成本不仅是金钱，还有时间。</strong>官方售票网站提醒入场可能要等 30 到 60 分钟，还要加上赤脚换装的时间。</li>
             <li><strong>它是东京最耗费体力的美术馆。</strong>全程赤脚、水深可达成人膝盖、镜面地板。如果你不喜欢赤脚或涉水，麻布台的无界是同一个团体、但没有水。</li>
             <li><strong>不怕下雨，也适合小孩。</strong>室内、未满 4 岁免费，而且往往比寺庙更能让孩子留下深刻印象。</li>

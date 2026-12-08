@@ -139,6 +139,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         label: "門票與景點",
         desc: "單一場館的入場券——東京的美術館與展望台，以及大阪的道頓堀遊船、梅田藍天大廈、大阪城天守閣與海遊館、富士山腳下的富士急樂園，以及廣島和平紀念資料館。",
         routes: [
+          "/zh-tw/guides/attractions/japan-attraction-ticket-prices",
           "/zh-tw/guides/attractions/shibuya-sky-tickets",
           "/zh-tw/guides/attractions/tokyo-skytree-tickets",
           "/zh-tw/guides/attractions/tokyo-observation-decks",
@@ -238,6 +239,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "12 天的冬季路線：東京、金澤、京都、大阪，以及 2 月的北海道版本。",
       "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour":
         "從東京出發看泡湯雪猴：一日遊、自行前往的交通與入苑資訊。",
+      "/zh-tw/guides/attractions/japan-attraction-ticket-prices":
+        "日本景點門票價格總表：東京鐵塔 ¥1,500、澀谷 SKY ¥2,700、teamLab ¥3,400 起、USJ ¥8,400–¥11,900、東京迪士尼 ¥8,900–¥12,400，以及東京、大阪、京都與其他地區共 73 處的官方票價、兒童票、現場購票與預約規則。",
       "/zh-tw/guides/attractions/shibuya-sky-tickets":
         "官方票價、為什麼日落時段最先售罄，以及海外信用卡刷不過時怎麼訂。",
       "/zh-tw/guides/attractions/tokyo-skytree-tickets":
@@ -388,6 +391,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         label: "门票与景点",
         desc: "单个场馆的门票——东京的美术馆与观景台，以及大阪的道顿堀游船、梅田蓝天大厦、大阪城天守阁与海游馆、富士山脚下的富士急乐园，以及广岛和平纪念资料馆。",
         routes: [
+          "/zh-cn/guides/attractions/japan-attraction-ticket-prices",
           "/zh-cn/guides/attractions/shibuya-sky-tickets",
           "/zh-cn/guides/attractions/tokyo-skytree-tickets",
           "/zh-cn/guides/attractions/tokyo-observation-decks",
@@ -487,6 +491,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "12 天的冬季路线：东京、金泽、京都、大阪，以及 2 月的北海道版本。",
       "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour":
         "从东京出发，观赏泡温泉的雪猴：一日游、自行前往的交通与入苑信息。",
+      "/zh-cn/guides/attractions/japan-attraction-ticket-prices":
+        "日本景点门票价格汇总：东京塔 ¥1,500、涩谷SKY ¥2,700、teamLab ¥3,400 起、USJ ¥8,400–¥11,900、东京迪士尼 ¥8,900–¥12,400，以及东京、大阪、京都与其他地区共 73 处的官方票价、儿童票、现场购票与预约规则。",
       "/zh-cn/guides/attractions/shibuya-sky-tickets":
         "官方票价、为什么日落时段最先售罄，以及境外信用卡支付失败时怎么订。",
       "/zh-cn/guides/attractions/tokyo-skytree-tickets":
@@ -644,6 +650,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         label: "입장권",
         desc: "도쿄의 전망대, 미술관, 고카트, 그리고 오사카의 도톤보리 리버크루즈, 우메다 스카이빌딩, 오사카성 천수각, 가이유칸, 후지산 기슭의 후지큐 하이랜드, 히로시마 평화기념자료관 — 공식 요금과 예약 방법.",
         routes: [
+          "/ko/guides/attractions/japan-attraction-ticket-prices",
           "/ko/guides/attractions/shibuya-sky-tickets",
           "/ko/guides/attractions/tokyo-skytree-tickets",
           "/ko/guides/attractions/tokyo-observation-decks",
@@ -765,6 +772,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "도쿄, 가나자와, 교토, 오사카를 잇는 12일 겨울 일정과 2월 홋카이도 버전.",
       "/ko/guides/attractions/jigokudani-snow-monkey-tour":
         "도쿄에서 온천에 들어간 원숭이를 보러 가는 당일 투어, 직접 가는 교통편, 입장 정보.",
+      "/ko/guides/attractions/japan-attraction-ticket-prices":
+        "일본 관광지 입장료 비교: 도쿄 타워 ¥1,500, 시부야 스카이 ¥2,700, 팀랩 ¥3,400부터, USJ ¥8,400~¥11,900, 도쿄 디즈니 ¥8,900~¥12,400. 도쿄, 오사카, 교토, 그 밖의 지역 73곳의 공식 요금, 어린이 요금, 당일 입장권, 예매 규칙을 정리했습니다.",
       "/ko/guides/attractions/shibuya-sky-tickets":
         "공식 요금, 일몰 시간대가 가장 먼저 마감되는 이유, 해외 발급 카드 결제가 안 될 때의 예약 방법.",
       "/ko/guides/attractions/tokyo-skytree-tickets":
@@ -876,6 +885,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         label: "ตั๋วเข้าชม",
         desc: "จุดชมวิว พิพิธภัณฑ์ และโกคาร์ทในโตเกียว ล่องเรือโดทงโบริ Umeda Sky Building และปราสาทโอซาก้าที่โอซาก้า — ราคาทางการและวิธีจอง",
         routes: [
+          "/th/guides/attractions/japan-attraction-ticket-prices",
           "/th/guides/attractions/shibuya-sky-tickets",
           "/th/guides/attractions/tokyo-skytree-tickets",
           "/th/guides/attractions/tokyo-observation-decks",
@@ -996,6 +1006,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "เส้นทาง 12 วันผ่านโตเกียว คานาซาวะ เกียวโต และโอซาก้า พร้อมแบบฮอกไกโดช่วงกุมภาพันธ์",
       "/th/guides/attractions/jigokudani-snow-monkey-tour":
         "ไปดูลิงแช่ออนเซ็นจากโตเกียว: ทัวร์วันเดียว การเดินทางเอง และข้อมูลการเข้าชม",
+      "/th/guides/attractions/japan-attraction-ticket-prices":
+        "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น: Tokyo Tower ¥1,500, Shibuya Sky ¥2,700, teamLab เริ่มต้น ¥3,400, USJ ¥8,400–¥11,900, Tokyo Disney ¥8,900–¥12,400 พร้อมราคาทางการ ราคาเด็ก ตั๋ววันเดียวกัน และเงื่อนไขการจองของ 73 แห่งในโตเกียว โอซาก้า เกียวโต และเมืองอื่น",
       "/th/guides/attractions/shibuya-sky-tickets":
         "ราคาทางการ เหตุผลที่รอบพระอาทิตย์ตกเต็มก่อน และวิธีจองเมื่อบัตรต่างประเทศถูกปฏิเสธ",
       "/th/guides/attractions/tokyo-skytree-tickets":

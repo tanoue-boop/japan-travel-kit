@@ -748,8 +748,8 @@ export default function KoTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             https://www.tokyodisneyresort.jp/en/ticket/index/202701/(날짜별 가격 캘린더, {CALENDAR_ASOF}). 어른 1데이
             패스포트 범위는 {CALENDAR_SPAN} 캘린더에 표시된 최저·최고가입니다. 멀티데이 행은 티켓 종류에 관한 FAQ({CHECKED} 확인)
             기준입니다. 도쿄의 다른 날짜 지정 티켓은 확인일과 함께{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              일본 관광지 티켓 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              일본 관광지 티켓 가격표
             </Link>
             에 정리되어 있습니다.
           </p>

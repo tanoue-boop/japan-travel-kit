@@ -404,8 +404,8 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             </a>
             , 오사카 주유패스 운영사의 무료 입장 시설 목록과도 대조했고, 세 곳이 같은 세 금액을 싣고 있습니다. 변경될 수 있으니 결제 전에 확인하세요.
             일본 각지의 다른 입장료를 확인일과 함께 정리한 표는{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={LINK_STYLE}>
-              일본 명소 티켓 가격 표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={LINK_STYLE}>
+              일본 명소 티켓 가격 표
             </Link>
             에 있습니다.
           </p>
@@ -708,7 +708,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "도쿄만 크루즈(2026): 야카타부네 vs 심포니, 시간과 요금(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 시내 교통(2026): 지하철, 전철, IC 카드 정리(영어)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 명소 티켓 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 명소 티켓 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 할 일 더 보기(영어) →" },
           ]}
         />

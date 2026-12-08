@@ -72,6 +72,7 @@ const groups: ZhHubGroup[] = [
     desc: "單一景點的入場門票，包括需預約指定時段的美術館與觀景台。介紹官方票價，以及為什麼入場時段往往比門票本身更需要留意。",
     routes: [
       "/zh-tw/guides/attractions/shibuya-sky-tickets",
+      "/zh-tw/guides/attractions/japan-attraction-ticket-prices",
       "/zh-tw/guides/attractions/tokyo-observation-decks",
       "/zh-tw/guides/attractions/teamlab-planets-tickets",
       "/zh-tw/guides/attractions/teamlab-borderless-tickets",
@@ -193,6 +194,8 @@ const BLURBS: Record<string, string> = {
     "大阪梅田藍天大廈的空中庭園展望台：成人 ¥2,000、9:30–22:30 開放，沒有入場時段。大阪周遊卡只在 15:00 前免費，並附各季大阪日落時間。",
   "/zh-tw/guides/attractions/shibuya-sky-tickets":
     "位於澀谷十字路口上方的露天觀景台。官方票價、為什麼日落時段最先售罄，以及海外信用卡無法在官網付款時怎麼購票。",
+  "/zh-tw/guides/attractions/japan-attraction-ticket-prices":
+    "日本景點門票價格總表：東京鐵塔 ¥1,500、澀谷 SKY ¥2,700、teamLab ¥3,400 起、USJ ¥8,400–¥11,900、東京迪士尼 ¥8,900–¥12,400，以及東京、大阪、京都與其他地區共 73 處的官方票價、兒童票、現場購票與預約規則。",
   "/zh-tw/guides/attractions/tokyo-observation-decks":
     "澀谷 SKY、晴空塔、東京鐵塔與免費的東京都廳並排比較：成人線上 ¥2,700–¥3,400、¥1,800 起、¥1,500 與免費，附 12 月日落時間與最晚入場時間。",
   "/zh-tw/guides/attractions/teamlab-planets-tickets":
@@ -402,7 +405,7 @@ export default function ZhAttractionsHubPage({ dates }: { dates: Record<string, 
                     <td style={{ fontSize: "0.82rem", minWidth: "180px" }}>吉卜力美術館、吉卜力公園、東京迪士尼、日本環球影城</td>
                     <td style={{ fontSize: "0.82rem", minWidth: "160px" }}>現場不售票——出發前就要買好</td>
                     <td style={{ fontSize: "0.82rem" }}>
-                      <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={inline}>門票價格總表（英文）</Link>
+                      <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={inline}>門票價格總表</Link>
                     </td>
                     <td style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>見下列各行</td>
                   </tr>
@@ -461,8 +464,8 @@ export default function ZhAttractionsHubPage({ dates }: { dates: Record<string, 
             本站目前已查核 {attractionPrices.length} 項日本景點、主題樂園、通票與一日遊景點的官方門票價格，
             最近一次查核是 {zhDateLabel(latestChecked())}（英文版記為 {checkedLabel(latestChecked())}）。
             完整的總表目前只有英文版：{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景點門票價格總表（英文）→
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景點門票價格總表→
             </Link>
           </p>
         </section>

@@ -538,6 +538,17 @@ const SEARCH_TERMS = {
   // klook.com/zh-HK 18874, tokyocheapo zh_hk; WiFi 機 in the description), 日本随身 WiFi
   // (japan-wireless.com/zh-cn pocket-wifi, travelclassroom.net/zh-cn) and Pocket WiFi ญี่ปุ่น
   // (th.trip.com "Pocket Wifi ญี่ปุ่น", japan-wireless.com/th "เช่า Pocket WiFi สำหรับญี่ปุ่น").
+  // Added 2026-12-09 (2026-12-08 TR03): the official attraction price table — 일본 관광지 입장료
+  // (v.daum.net 2026-05-07 "日 관광시설 이중 가격제", reportera.co.kr "일본 주요 관광지, 입장료·숙박세 인상"),
+  // 日本景點門票價格 (Rakuten Travel zh-tw attractions-tickets, supertaste.tvbs.com.tw 342692), 日本景点门票价格
+  // (Rakuten Travel zh-cn attractions-tickets) and ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (japantravel.navitime.com,
+  // tickadoo.com/th japan).
+  "/guides/attractions/japan-attraction-ticket-prices": {
+    "zh-tw": "日本景點門票價格",
+    "zh-cn": "日本景点门票价格",
+    ko: "일본 관광지 입장료",
+    th: "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น",
+  },
   "/guides/esim/best-pocket-wifi-japan": {
     "zh-tw": "日本 WiFi 分享器",
     "zh-cn": "日本随身 WiFi",

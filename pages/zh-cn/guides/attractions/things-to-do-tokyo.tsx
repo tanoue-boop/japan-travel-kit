@@ -370,8 +370,8 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             这一页只谈东京。京都、大阪与儿童票价请看{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景点门票价格总表
             </Link>
             ；想细看各观景台的差别，请看{" "}
             <Link href="/zh-cn/guides/attractions/tokyo-observation-decks" style={linkStyle}>东京观景台对比</Link>。

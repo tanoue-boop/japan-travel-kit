@@ -357,8 +357,8 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             票价信息于 {CHECKED} 从 teamLab 展览官方网站获取，同一页面还说明采用浮动票价制度，因此成人票价可能因日期而不同，实际金额以结算页面为准。“现场购票”一栏是该页面公布的加价（成人 +¥200，儿童与残疾人优惠票 +¥100），官网还说明，现场仅出售当天门票，且门票可能售罄。其他已核实的景点请看
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景点门票价格表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景点门票价格表
             </Link>
             。
           </p>
@@ -566,7 +566,7 @@ export default function ZhCnTeamlabBotanicalGardenOsakaPage({ updated }: { updat
             { href: "/zh-cn/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：价格、免费景点与是否划算" },
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿 2026：难波、梅田、环球影城区域对比（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则（英文）" },
+            { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与购票规则" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点 →" },
           ]}
         />

@@ -426,8 +426,8 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={noteStyle}>
             <strong>최종 확인: {RECHECKED_ISO}</strong>, 출처:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener">팀랩 바이오보텍스 교토 공식 페이지</a>. 이 페이지에는 성인 입장료에 변동 요금제를 적용하며 날짜와 시간에 따라 달라진다고 적혀 있습니다. 표의 금액은 페이지에 포함된 입장권 데이터의 금액이며, 실제 결제 금액은 결제 화면에서만 확인할 수 있습니다. 다른 관광지의 공식 요금은{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              일본 관광지 입장권 가격표
             </Link>
             에서 볼 수 있습니다.
           </p>
@@ -698,7 +698,7 @@ export default function KoTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "교토 숙소(2026): 노선과 버스로 비교한 숙박 지역(영어)" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "교토 기모노 렌털(2026): 요금, 매장, 포함 사항(영어)" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통(2026): 관광지별 이동 방법과 요금(영어)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

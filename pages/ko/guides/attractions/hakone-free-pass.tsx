@@ -470,8 +470,8 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
             신주쿠 출발과 오다와라 출발 중 어느 쪽을 살까요? ¥1,100의 차이는 신주쿠 ⇄ 오다와라 간 오다큐선 왕복 운임에 해당하며,
             두 패스 모두 하코네 안의 교통수단 8종을 똑같이 이용할 수 있습니다. 이 사이트에서 다루는 다른 패스와
             입장권은{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 관광지 입장권 가격표
             </Link>
             에 함께 정리했습니다.
           </p>
@@ -697,7 +697,7 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 일정(2026): 날짜별 코스(영어)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "일본 14일 일정(2026): 2주 일자별 코스(영어)" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

@@ -479,8 +479,8 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           </p>
           <p className={styles.bodyText}>
             這一頁只談東京。京都、大阪與兒童票價請看{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景點門票價格總表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景點門票價格總表
             </Link>
             ；想細看各展望台的差別，請看{" "}
             <Link href="/zh-tw/guides/attractions/tokyo-observation-decks" style={linkStyle}>東京展望台比較</Link>。

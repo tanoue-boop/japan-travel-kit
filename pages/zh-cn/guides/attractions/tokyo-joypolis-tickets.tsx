@@ -535,8 +535,8 @@ export default function ZhCnTokyoJoypolisTicketsPage({ updated }: { updated: Pag
               </span>
             ))}
             表中的回本项目数量是根据上述票价计算的：通票与入场券的差价为成人 ¥4,300、学生 ¥3,600，所以选 ¥1,000 的设施时从第 5 项（学生第 4 项）起回本，选 ¥700 的设施时从第 7 项（第 6 项）起。票价可能调整，购买时请再确认，且园方不退票。可免费入场的有四类：身高不足 110 厘米的学龄前儿童、出示年龄证明的 60 岁以上游客、出示母子健康手册的孕妇，以及残障人士手册持有人及最多 2 名陪同者。日本各地景点的门票价格及各自的核实日期，请看{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景点门票价格总表
             </Link>
             。
           </p>

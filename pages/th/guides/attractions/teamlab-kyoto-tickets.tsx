@@ -425,8 +425,8 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={noteStyle}>
             <strong>ตรวจสอบล่าสุด: {RECHECKED_ISO}</strong> ที่มา:{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener">หน้าเว็บไซต์อย่างเป็นทางการของ teamLab Biovortex Kyoto</a> ซึ่งระบุว่าตั๋วผู้ใหญ่ใช้ระบบราคาผันแปรตามวันและเวลา ตัวเลขในตารางมาจากข้อมูลตั๋วที่ฝังอยู่ในหน้านั้น ยอดที่ต้องจ่ายจริงดูได้จากหน้าชำระเงินเท่านั้น ราคาอย่างเป็นทางการของสถานที่อื่นดูได้ใน{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={{ color: "var(--text)", fontWeight: 600 }}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น
             </Link>
           </p>
 
@@ -695,7 +695,7 @@ export default function ThTeamlabKyotoTicketsPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/where-to-stay-in-kyoto", title: "ที่พักเกียวโต (2026): เทียบย่านตามสายรถไฟและรถบัส (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kyoto-kimono-rental", title: "เช่ากิโมโนเกียวโต (2026): ราคา ร้าน และสิ่งที่รวมอยู่ (ภาษาอังกฤษ)" },
             { href: "/guides/transport/kyoto-transportation", title: "การเดินทางในเกียวโต (2026): เส้นทางไปแต่ละที่และค่าโดยสาร (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาอย่างเป็นทางการและเงื่อนไขการจอง" },
             { href: "/guides/attractions", title: "ดูสถานที่เที่ยวอื่นในญี่ปุ่น → (ภาษาอังกฤษ)" },
           ]}
         />

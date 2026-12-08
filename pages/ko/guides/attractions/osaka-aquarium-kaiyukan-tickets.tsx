@@ -675,8 +675,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             단체 예약 안내 페이지에는 예약 가능한 ¥2,700~¥3,200 범위가 적혀 있고, 입장료 캘린더에는 매표소 전용 ¥3,500인 날을
             포함해 날짜별 요금이 표시됩니다. 요금은 바뀔 수 있으니 구매 전에 방문 날짜의 요금을 확인하세요. 일본 각지의 입장료는 확인 날짜와
             함께{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 관광지 입장권 가격표
             </Link>
             에 정리했습니다.
           </p>
@@ -1048,7 +1048,7 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

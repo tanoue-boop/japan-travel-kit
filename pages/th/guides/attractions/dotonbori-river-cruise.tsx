@@ -438,8 +438,8 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
             และรายการสถานที่เข้าฟรีของผู้ให้บริการ Osaka Amazing Pass ซึ่งพิมพ์ตัวเลขสามตัวเดียวกัน อาจเปลี่ยนแปลง —
             ควรยืนยันก่อนจ่ายเงิน สำหรับค่าเข้าสถานที่อื่น ๆ ทั่วญี่ปุ่นที่เว็บไซต์นี้รวบรวมไว้ พร้อมวันที่ตรวจสอบ
             ของแต่ละรายการ ดูได้ที่{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={LINK_STYLE}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={LINK_STYLE}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น
             </Link>
           </p>
         </section>
@@ -739,7 +739,7 @@ export default function ThDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋วพิพิธภัณฑ์สัตว์น้ำไคยูคัง (2026): ราคา เวลาเปิด และรอบเข้าชม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "ล่องเรืออ่าวโตเกียว (2026): ยากาตะบุเนะ vs Symphony เวลาและราคา (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น 2026: ราคาทางการและกฎการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น 2026: ราคาทางการและกฎการจอง" },
             { href: "/guides/attractions", title: "ที่เที่ยวอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ) →" },
           ]}
         />

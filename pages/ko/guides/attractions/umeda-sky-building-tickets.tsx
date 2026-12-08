@@ -483,8 +483,8 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
               오사카·교토 3일 일정(영어)
             </Link>
             에서 오사카를 관광하는 날에 전망대를 넣었고,{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 관광지 입장권 가격표
             </Link>
             에서는 입장권이 일찍 매진되는 다른 관광지를 확인할 수 있습니다.
           </p>
@@ -508,8 +508,8 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={noteStyle}>
             패스 관련 항목은 {CHECKED}에 확인한 오사카 주유패스 운영사의 이용 시설 목록과 같습니다. 요금은 바뀔 수 있으니 구매
             전에 확인하세요. 이 사이트에서 다루는 일본 각지의 입장권은 확인 날짜와 함께{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 관광지 입장권 가격표
             </Link>
             에 정리했습니다.
           </p>
@@ -774,7 +774,7 @@ export default function KoUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/ko/guides/attractions/tokyo-observation-decks", title: "도쿄 전망대 추천 2026: 시부야 스카이 vs 스카이트리 vs 도쿄 타워" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

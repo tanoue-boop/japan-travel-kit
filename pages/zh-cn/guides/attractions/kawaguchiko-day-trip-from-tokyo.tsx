@@ -508,7 +508,7 @@ export default function ZhCnKawaguchikoDayTripFromTokyoPage({ updated }: { updat
           <h2 className={styles.sectionTitle}>河口湖一天可以玩什么？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>这一带的代表景点有五个，一天可以去两三个。下表的票价及开放时间均由各运营方官方公布，并附上信息来源。</p>
           <Table head={["景点", "门票", "开放时间／停运", "交通方式", "来源"]} rows={stopRows} />
-          <p className={styles.bodyText} style={noteStyle}>五个景点都在{CHECKED}于各运营方网站确认，信息可能变动。上表的缆车票价是运营方公布自 2026 年 11 月 1 日起适用的金额，出发前请确认最新票价。日本其他地方的门票价格与各自的确认日期，请看我们的<Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={textLink}>日本景点门票价格表（英文）</Link>。</p>
+          <p className={styles.bodyText} style={noteStyle}>五个景点都在{CHECKED}于各运营方网站确认，信息可能变动。上表的缆车票价是运营方公布自 2026 年 11 月 1 日起适用的金额，出发前请确认最新票价。日本其他地方的门票价格与各自的确认日期，请看我们的<Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={textLink}>日本景点门票价格表</Link>。</p>
         </section>
 
         <section className={styles.comparisonSection}>

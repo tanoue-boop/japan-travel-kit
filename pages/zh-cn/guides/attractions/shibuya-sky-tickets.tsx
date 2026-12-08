@@ -559,8 +559,8 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             票价核查日期 {CHECKED}，依据涩谷 Scramble Square 2025 年 2 月 27 日的公告“SHIBUYA SKY
             入場チケットの改定について”，自 2025 年 4 月 1 日入场起适用。儿童票价与仅限窗口售票的规定出自运营方的票务页面。
             预订时请再确认。这些票价信息以及本攻略涉及的其他景点票价，都整理在{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景点门票价格总表
             </Link>
             ，每一项都附有核查日期。
           </p>
@@ -812,8 +812,8 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             高度为估算值；每个票价都是运营方公布的价格，取自{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              我们的门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              我们的门票价格总表
             </Link>
             ，每一项都有各自的核查日期。四个观景台逐一、逐时段的完整比较，请见{" "}
             <Link href="/zh-cn/guides/attractions/tokyo-observation-decks" style={{ color: "var(--text)", fontWeight: 600 }}>

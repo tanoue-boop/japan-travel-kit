@@ -6,6 +6,7 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import tools from "../../../styles/Tools.module.css";
 import KlookLink from "../../../components/KlookLink";
 import BookingEsimCard from "../../../components/BookingEsimCard";
+import { hreflangLinks } from "../../../components/Hreflang";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { ORGANIZATION_ID, SITE_NAME, SITE_URL, articleJsonLd } from "../../../lib/structured-data";
 import {
@@ -856,6 +857,7 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
         <title>{TITLE}</title>
         <meta name="description" content={DESC} />
         <link rel="canonical" href={PAGE_URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={PAGE_URL} />

@@ -633,8 +633,8 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             <strong>最后确认：{LAST_CHECKED_PRICES}</strong> · 出处：https://www.tokyodisneyresort.jp/en/ticket/index.html（公布的最低价与开售时间）、https://www.tokyodisneyresort.jp/en/ticket/index/202612/ 与 https://www.tokyodisneyresort.jp/en/ticket/index/202701/（每日票价日历，2026 年 12 月 4 日上午 10:35 的状态）。{" "}
             成人一日票的区间是日历上{CALENDAR_SPAN}显示的最低价与最高价。之后的日期可能不同，购票前请确认你自己的日期。票价以日元计、由度假区设定；多日票一行依据票种相关的 FAQ，查阅于 {CHECKED}。{" "}
             东京其他指定日期的门票（每项都附查阅日期）请见我们的{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              日本景点门票价格总表
             </Link>
             。
           </p>

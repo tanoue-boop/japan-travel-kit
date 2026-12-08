@@ -566,8 +566,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             적용됩니다. 중학생 이상이 성인 요금이라는 연령 구분은 같은 공지 기준이고, 초등학생 창구 전용 판매와
             만 5세 이하 무료는 도쿄도 공식 관광 사이트 기준입니다. 결제 전에 다시 확인하세요
             — 이 수치는 이 가이드에서 다루는 다른 모든 명소와 함께{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              일본 명소 티켓 가격 표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 명소 티켓 가격 표
             </Link>
             에 정리되어 있으며, 항목마다 확인 날짜가 붙어 있습니다.
           </p>
@@ -942,8 +942,8 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             높이는 개략값이며, 가격은 모두 각 운영사의 공식 가격을{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              저희 티켓 가격 표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              저희 티켓 가격 표
             </Link>
             에서 가져왔고 항목마다 확인 날짜가 있습니다. 네 곳을 시간대별로 자세히 비교한 글은{" "}
             <Link href="/ko/guides/attractions/tokyo-observation-decks" style={linkStyle}>

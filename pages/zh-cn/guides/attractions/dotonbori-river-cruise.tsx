@@ -434,8 +434,8 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
             </a>
             、大阪周游卡运营方发布的免费设施清单核对，核查日 {CHECKED}，三者列出的是同样三个价格。
             可能变动，付款前请确认。本站整理的日本其他景点门票（各自附核查日），请见{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景点门票价格总表
             </Link>。
           </p>
         </section>
@@ -724,7 +724,7 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海游馆门票（2026）：票价、开放时间与入场时段（英文）" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "东京湾游船（2026）：屋形船与 Symphony 比较、时间与票价（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格总表（2026）：官方票价与预约规则（英文）" },
+            { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格总表（2026）：官方票价与预约规则" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
           ]}
         />

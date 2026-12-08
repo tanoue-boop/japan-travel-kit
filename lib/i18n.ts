@@ -1121,6 +1121,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ซิมการ์ด สนามบินนาริตะ ฮาเนดะ 2026: จุดซื้อแต่ละอาคารและราคา",
     thLabel: "ซิมการ์ดสนามบินนาริตะ ฮาเนดะ",
   },
+  // Added 2026-12-09 (task jtk-20261208-TR03): the official attraction price table (English page
+  // 1,399 GSC impressions in 28 days, the hub that links every translated ticket guide). Titles lead
+  // with each market's wording for admission prices: 일본 관광지 입장료 (v.daum.net 2026-05-07,
+  // reportera.co.kr), 日本景點門票價格 (Rakuten Travel zh-tw attractions-tickets, supertaste.tvbs.com.tw),
+  // 日本景点门票价格 (Rakuten Travel zh-cn attractions-tickets) and ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น
+  // (japantravel.navitime.com attraction booking, tickadoo.com/th).
+  {
+    en: "/guides/attractions/japan-attraction-ticket-prices",
+    zhTw: "/zh-tw/guides/attractions/japan-attraction-ticket-prices",
+    zhTitle: "日本景點門票價格 2026：70 張以上門票官方票價比較",
+    zhLabel: "日本景點門票價格",
+    zhCn: "/zh-cn/guides/attractions/japan-attraction-ticket-prices",
+    zhCnTitle: "日本景点门票价格 2026：70 多张门票官方票价汇总",
+    zhCnLabel: "日本景点门票价格",
+    ko: "/ko/guides/attractions/japan-attraction-ticket-prices",
+    koTitle: "일본 관광지 입장료 2026: 입장권 70개 이상 가격 비교",
+    koLabel: "일본 관광지 입장료",
+    th: "/th/guides/attractions/japan-attraction-ticket-prices",
+    thTitle: "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น 2026: เทียบตั๋ว 70+ รายการ",
+    thLabel: "ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น",
+  },
   // Added 2026-12-09 (task jtk-20261208-TR02): pocket WiFi rental (English page 2,382 GSC
   // impressions in 28 days). Titles lead with each market's word for the rental router:
   // 일본 포켓와이파이 (saily.com/ko, kr.trip.com/blog/japan-pocket-wifi), 日本 WiFi 分享器 (LIVE JAPAN

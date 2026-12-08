@@ -597,8 +597,8 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             (¥1,200 / ¥600 / 무료, 9:00~18:00, 입장 마감 17:30). 학생과 단체 요금은 {CHECKED}에 osakacastle.net과
             오사카 공식 관광 사이트에서 확인했습니다. 요금은 바뀔 수 있으니 구매 전에 확인하세요. 일본 각지의 입장료는
             확인 날짜와 함께{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              일본 관광지 입장권 가격표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 관광지 입장권 가격표
             </Link>
             에 정리했습니다.
           </p>
@@ -832,7 +832,7 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스(2026)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, 교통카드(영어)" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙(영어)" },
+            { href: "/ko/guides/attractions/japan-attraction-ticket-prices", title: "일본 관광지 입장권 가격 2026: 공식 요금과 예약 규칙" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

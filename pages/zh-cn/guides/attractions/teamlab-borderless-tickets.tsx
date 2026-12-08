@@ -681,7 +681,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
             门票价格不低，停留时间却不长。与其直接给结论，不如把具体情况列出来：
           </p>
           <ul className={styles.bodyList}>
-            <li><strong>每小时的花费偏高。</strong>¥3,400 换 1.5～2 小时，是东京塔主展望台 ¥1,500 的两倍多，也高于 SHIBUYA SKY 白天网上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而那两处都可以待很久——数字可以在我们的<Link href="/guides/attractions/japan-attraction-ticket-prices">日本景点门票价格表（英文）</Link>比较。门票的价值在于别处看不到的体验，而不是时长。</li>
+            <li><strong>每小时的花费偏高。</strong>¥3,400 换 1.5～2 小时，是东京塔主展望台 ¥1,500 的两倍多，也高于 SHIBUYA SKY 白天网上票的 {PRICES.shibuyaSky.adult.split(" / ")[0]}，而那两处都可以待很久——数字可以在我们的<Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices">日本景点门票价格表</Link>比较。门票的价值在于别处看不到的体验，而不是时长。</li>
             <li><strong>没有地图的设计是价值，也是风险。</strong>约 70 件作品、没有参观路线，也没有编号的参观点，意味着如果只安排一小时，只能看到几个知名展区。如果你只有一小时，这张票就不划算，而不是「缩短版的好体验」。</li>
             <li><strong>它是两座当中最不费体力的。</strong>可以穿鞋参观，也不用蹚水，不必带替换衣物。如果不喜欢 Planets 赤脚涉水的形式，这里就是同一团队打造、但没有这些要求的美术馆。</li>
             <li><strong>不怕下雨，又在市中心。</strong>麻布台之丘离神谷町站走地下 2 分钟，下雨的下午也不用在路上淋雨——东京大多数雨天行程可做不到。</li>

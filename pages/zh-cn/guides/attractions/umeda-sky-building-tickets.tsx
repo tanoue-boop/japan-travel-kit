@@ -453,8 +453,8 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
               大阪京都 3 天行程（英文）
             </Link>
             将它安排在游览大阪的当天；
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景点门票价格总表
             </Link>
             则列出了哪些景点确实会提前售罄。
           </p>
@@ -475,8 +475,8 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/（官方）" />
           <p className={styles.bodyText} style={noteStyle}>
             表中与周游卡有关的两项信息，与{CHECKED}核实的大阪周游卡运营方设施名单一致。票价可能变动，购票前请再次确认。本站介绍的日本各地门票及各自的核实日期，整理在
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景点门票价格总表
             </Link>
             。
           </p>
@@ -692,7 +692,7 @@ export default function ZhCnUmedaSkyBuildingTicketsPage({ updated }: { updated: 
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与交通卡（英文）" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/zh-cn/guides/attractions/tokyo-observation-decks", title: "东京观景台推荐 2026：涩谷SKY、晴空塔、东京塔比较" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则（英文）" },
+            { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略 →" },
           ]}
         />

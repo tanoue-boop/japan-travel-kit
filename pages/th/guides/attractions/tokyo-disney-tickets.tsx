@@ -649,8 +649,8 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <strong>ตรวจสอบล่าสุด: {LAST_CHECKED_PRICES}</strong> · ที่มา: https://www.tokyodisneyresort.jp/en/ticket/index.html (ราคาขั้นต่ำและกำหนดการเปิดขาย), https://www.tokyodisneyresort.jp/en/ticket/index/202612/ และ https://www.tokyodisneyresort.jp/en/ticket/index/202701/ (ปฏิทินราคารายวัน ณ 10:35 น. วันที่ 4 ธันวาคม 2026){" "}
             ช่วงราคา 1-Day Passport ผู้ใหญ่คือราคาต่ำสุดและสูงสุดที่แสดงในปฏิทินช่วง {CALENDAR_SPAN} วันหลังจากนี้อาจต่างออกไป จึงควรเช็กวันของคุณเองก่อนซื้อ ราคาเป็นเงินเยนและกำหนดโดยรีสอร์ท แถวบัตรหลายวันอ้างอิง FAQ เรื่องประเภทบัตร ตรวจสอบเมื่อ {CHECKED} บัตรระบุวันอื่น ๆ ในโตเกียวพร้อมวันที่ตรวจสอบ อยู่ใน{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={{ color: "var(--text)", fontWeight: 600 }}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น
             </Link>
             {" "}ของเรา
           </p>

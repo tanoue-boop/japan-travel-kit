@@ -424,8 +424,8 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
             <a href={OPERATOR_URL} target="_blank" rel="noopener">一本松海運 とんぼりリバークルーズ官方頁面</a>
             （含稅票價），並與大阪官方觀光網站、大阪周遊卡業者的免費設施清單核對，三個來源列出的三項票價一致。
             可能變動——付款前請確認。本站整理的日本其他景點門票（各自附查核日），請見{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景點門票價格總表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景點門票價格總表
             </Link>。
           </p>
         </section>
@@ -707,7 +707,7 @@ export default function ZhDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海遊館門票（2026）：票價、營業時間與入場時段（英文）" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "東京灣遊船（2026）：屋形船與 Symphony 比較、時間與票價（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格總表（2026）：官方票價與預約規則（英文）" },
+            { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格總表（2026）：官方票價與預約規則" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },
           ]}
         />

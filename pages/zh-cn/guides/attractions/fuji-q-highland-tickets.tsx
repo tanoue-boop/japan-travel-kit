@@ -554,7 +554,7 @@ export default function ZhCnFujiQHighlandTicketsPage({ updated }: { updated: Pag
             官方网站另有仅限在线购买的提前入园一日通票与含线上排队服务的一日通票（最晚可在入园前一天购买）。通过官方渠道购买的门票不支持退款或部分取消，购票后也不能更改游客人数或门票年龄类别。{CHECKED}确认。
           </p>
           <p className={styles.bodyText}>
-            Klook 发售一日通票、入园券与 Q Pack（一日通票加上新宿或上野出发的往返高速巴士），支持通过中文页面预订及付款。富士急乐园一日游也可以安排在东京一周的行程中：<Link href="/guides/attractions/tokyo-7-day-itinerary" hrefLang="en">东京 7 天行程（英文）</Link>将富士山一日游安排在行程的第 6 天，<Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en">日本景点门票价格表（英文）</Link>则把富士急和其他大型乐园放在一起比较。
+            Klook 发售一日通票、入园券与 Q Pack（一日通票加上新宿或上野出发的往返高速巴士），支持通过中文页面预订及付款。富士急乐园一日游也可以安排在东京一周的行程中：<Link href="/guides/attractions/tokyo-7-day-itinerary" hrefLang="en">东京 7 天行程（英文）</Link>将富士山一日游安排在行程的第 6 天，<Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices">日本景点门票价格表</Link>则把富士急和其他大型乐园放在一起比较。
           </p>
         </section>
 

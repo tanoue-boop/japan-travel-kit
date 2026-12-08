@@ -642,8 +642,8 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             หน้าการจองแบบกลุ่มระบุช่วงราคา ¥2,700–¥3,200 ที่จองได้ไว้เป็นข้อความ ส่วนปฏิทินราคาแสดงราคาของแต่ละวัน รวมถึงวันที่ราคา ¥3,500 ซึ่งขายเฉพาะหน้างาน ราคาอาจเปลี่ยนแปลง โปรดตรวจสอบวันที่ต้องการเข้าชมก่อนซื้อตั๋ว ราคาค่าเข้าชมทั่วญี่ปุ่นพร้อมวันที่ตรวจสอบของแต่ละแห่งดูได้ใน{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น
             </Link>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -959,7 +959,7 @@ export default function ThOsakaAquariumKaiyukanTicketsPage({ updated }: { update
             { href: "/guides/attractions/things-to-do-osaka", title: "สิ่งที่น่าทำในโอซาก้า (2026): ที่ไหนพาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}
         />

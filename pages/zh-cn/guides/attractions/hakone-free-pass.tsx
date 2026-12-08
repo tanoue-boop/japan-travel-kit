@@ -454,8 +454,8 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
           </LastChecked>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
             新宿出发还是小田原出发？两者的 ¥1,100 价差仅对应新宿 ⇄ 小田原的小田急线往返车费，两种周游券在箱根地区均可乘坐相同的 8 种交通工具。本站介绍的其他周游券及门票价格，可参阅
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              日本景点门票价格总表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景点门票价格总表
             </Link>
             。
           </p>
@@ -633,7 +633,7 @@ export default function ZhCnHakoneFreePassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京 5 天行程（2026）：每日安排（英文）" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "日本 14 天行程（2026）：两周每日安排（英文）" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、周游券与首次乘坐须知（英文）" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则（英文）" },
+            { href: "/zh-cn/guides/attractions/japan-attraction-ticket-prices", title: "日本景点门票价格 2026：官方票价与预约规则" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略 →" },
           ]}
         />

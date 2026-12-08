@@ -564,8 +564,8 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             ตรวจสอบล่าสุด: {LAST_CHECKED_ISO} —{" "}
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">osakacastle.net/guide/</a>{" "}
             (¥1,200 / ¥600 / ฟรี, 9:00–18:00 น., เข้าได้ถึง 17:30 น.) ราคานักศึกษาและราคากลุ่มจาก osakacastle.net และเว็บไซต์ท่องเที่ยวทางการของโอซาก้า ตรวจสอบเมื่อ {CHECKED} ราคาอาจเปลี่ยนแปลง ตรวจสอบก่อนซื้อ ค่าเข้าสถานที่อื่นทั่วญี่ปุ่นพร้อมวันที่ตรวจสอบดูได้ที่{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น
             </Link>
           </p>
         </section>
@@ -761,7 +761,7 @@ export default function ThOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน" },
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาทางการและกฎการจอง" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}
         />

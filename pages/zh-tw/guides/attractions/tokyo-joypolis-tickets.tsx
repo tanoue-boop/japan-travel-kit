@@ -537,8 +537,8 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
               </span>
             ))}
             表中的回本門檻是依上述票價計算：通行證扣除入場費後，成人為 ¥4,300、學生為 ¥3,600，所以選 ¥1,000 的設施時從第 5 項（學生第 4 項）起回本，選 ¥700 的設施時從第 7 項（第 6 項）起。票價可能調整，購買時請再確認，且園方不退票。可免費入場的有四類：未滿 110 公分的學齡前兒童、出示年齡證明的 60 歲以上旅客、出示母子手冊的孕婦，以及持有身心障礙證明者與最多 2 名陪同者。日本各地景點門票與各自的查核日期，請見{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              日本景點門票價格總表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景點門票價格總表
             </Link>
             。
           </p>

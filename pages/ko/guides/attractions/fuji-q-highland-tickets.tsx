@@ -591,8 +591,8 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
               도쿄 7일 일정(영어)
             </Link>
             은 후지산 하루를 6일째에 넣었고,{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en">
-              일본 관광지 입장료 표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices">
+              일본 관광지 입장료 표
             </Link>
             에서 후지큐를 다른 대형 테마파크와 비교할 수 있습니다. 같은 여행에 디즈니도 넣는다면{" "}
             <Link href="/ko/guides/attractions/tokyo-disney-tickets">도쿄 디즈니랜드·디즈니씨 티켓 가격·예약 방법</Link>

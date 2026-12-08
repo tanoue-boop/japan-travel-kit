@@ -576,8 +576,8 @@ export default function ZhTwFujiQHighlandTicketsPage({ updated }: { updated: Pag
               東京 7 天行程（英文）
             </Link>
             把富士山之旅排在第 6 天，
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en">
-              日本景點門票價格表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices">
+              日本景點門票價格表
             </Link>
             則把富士急和其他大型樂園放在一起比較。
           </p>

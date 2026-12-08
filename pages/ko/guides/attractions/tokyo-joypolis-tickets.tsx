@@ -558,8 +558,8 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             바뀔 수 있으니 구매할 때 확인하세요. 파크는 입장권을 환불하지 않습니다. 무료 입장 대상은 네 가지입니다. 키 110cm
             미만 미취학 아동, 연령 확인 서류를 보여 주는 60세 이상, 모자건강수첩(산모수첩)을 제시하는 임산부, 장애인 수첩 소지자와
             동반자 2명까지입니다. 일본 각지의 입장료를 확인일과 함께 정리한{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              일본 관광지 입장료 표(영어)
+            <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              일본 관광지 입장료 표
             </Link>
             도 참고하세요.
           </p>

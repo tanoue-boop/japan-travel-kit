@@ -642,8 +642,8 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             團體預約頁面以文字列出可預約的 ¥2,700–¥3,200 區間，票價日曆則顯示每天的金額，包括只能現場購票的 ¥3,500 日子。票價可能變動，購票前請確認預計參觀日期的票價。日本其他景點的門票與各自的查核日期，請見
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" hrefLang="en" style={linkStyle}>
-              日本景點門票價格總表（英文）
+            <Link href="/zh-tw/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              日本景點門票價格總表
             </Link>
             。
           </p>
@@ -963,7 +963,7 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景點（2026）：哪些景點適合使用大阪周遊卡（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地鐵、電車與 IC 卡（英文）" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與預約規定（英文）" },
+            { href: "/zh-tw/guides/attractions/japan-attraction-ticket-prices", title: "日本景點門票價格 2026：官方票價與預約規定" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點門票攻略 →" },
           ]}
         />

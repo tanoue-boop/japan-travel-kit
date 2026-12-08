@@ -454,8 +454,8 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
               แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)
             </Link>{" "}
             จัดไว้ในวันที่เที่ยวโอซาก้า และ{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น
             </Link>{" "}
             บอกว่าสถานที่ใดบ้างที่ตั๋วขายหมดล่วงหน้าจริง
           </p>
@@ -476,8 +476,8 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/ (ทางการ)" />
           <p className={styles.bodyText} style={noteStyle}>
             ข้อมูลเกี่ยวกับพาสตรงกับรายชื่อสถานที่ที่ใช้ Osaka Amazing Pass ได้ ซึ่งตรวจสอบเมื่อ {CHECKED} ราคาเปลี่ยนแปลงได้ ควรตรวจสอบก่อนซื้อ ตั๋วเข้าชมทั่วญี่ปุ่นที่เว็บไซต์นี้รวบรวมไว้ พร้อมวันที่ตรวจสอบของแต่ละรายการ ดูได้ที่{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น
             </Link>
           </p>
           <h3 className={styles.pickName} style={{ marginTop: "1.5rem", marginBottom: "0.6rem" }}>
@@ -690,7 +690,7 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             { href: "/guides/transport/osaka-transportation", title: "การเดินทางในโอซาก้า (2026): รถไฟใต้ดิน รถไฟ และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/th/guides/attractions/tokyo-observation-decks", title: "จุดชมวิวโตเกียว 2026: Shibuya Sky vs Skytree vs Tokyo Tower" },
-            { href: "/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาจากเว็บไซต์ทางการและเงื่อนไขการจอง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/japan-attraction-ticket-prices", title: "ราคาตั๋วสถานที่ท่องเที่ยวในญี่ปุ่น 2026: ราคาจากเว็บไซต์ทางการและเงื่อนไขการจอง" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}
         />

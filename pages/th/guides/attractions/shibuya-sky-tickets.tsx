@@ -526,8 +526,8 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             เอง &ldquo;SHIBUYA SKY 入場チケットの改定について&rdquo; (เรื่องการปรับตั๋วเข้าชม SHIBUYA SKY) วันที่ 27
             กุมภาพันธ์ 2025 ราคาเด็กและกฎขายเฉพาะเคาน์เตอร์มาจากหน้าตั๋วของผู้ให้บริการ โปรดตรวจสอบอีกครั้งตอนจอง —
             ตัวเลขเหล่านี้รวมอยู่กับสถานที่อื่นทุกแห่งที่คู่มือนี้ครอบคลุมใน{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              ตารางราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น
             </Link>
             {" "}ซึ่งระบุวันที่ตรวจสอบของแต่ละรายการ
           </p>
@@ -786,8 +786,8 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             ความสูงเป็นค่าประมาณ ราคาทุกรายการเป็นราคาทางการของผู้ให้บริการ นำมาจาก{" "}
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
-              ตารางราคาตั๋วของเรา (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              ตารางราคาตั๋วของเรา
             </Link>{" "}
             ซึ่งมีวันที่ตรวจสอบของแต่ละแถว ทั้งสี่แห่งถูกเปรียบเทียบแบบละเอียดทีละรอบเวลาใน{" "}
             <Link href="/th/guides/attractions/tokyo-observation-decks" style={linkStyle}>

@@ -561,8 +561,8 @@ export default function ZhCnSaganoRomanticTrainTicketsPage({ updated }: { update
           <Table head={["票种", "票价", "说明"]} rows={fareRows.map((r) => [r.ticket, r.price, r.note])} />
           <p className={styles.bodyText} style={noteStyle}>
             票价在 {CHECKED}对照运营方的票价页面和 2026 年 10 月 23 日新闻稿核实，为 2026 年 12 月 29 日以前的票价。还有一项<em>未在</em>表中列出的费用：开放式的 5 号车厢不加价，同样是 {ADULT}，因此每个乘车日开售后，5 号车厢的车票最先售罄。小火车行程常会搭配的京都景点门票，请看
-            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={srcStyle}>
-              日本景点门票价格表（英文）
+            <Link href="/zh-cn/guides/attractions/japan-attraction-ticket-prices" style={srcStyle}>
+              日本景点门票价格表
             </Link>
             ，每一项都附有核实日期。
           </p>
