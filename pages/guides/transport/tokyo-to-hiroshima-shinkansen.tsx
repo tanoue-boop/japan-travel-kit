@@ -664,7 +664,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               At nearly four hours each way, most trips from Tokyo stay overnight: our{" "}
-              <Link href="/guides/attractions/hiroshima-2-day-itinerary">2 days in Hiroshima itinerary</Link>{" "}
+              <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link>{" "}
               plans the two days after you arrive.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
@@ -1200,7 +1200,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hiroshima 2 Day Itinerary (2026): Peace Park and Miyajima</p>
+                <p className={styles.relatedTitle}>Hiroshima &amp; Miyajima 2-Day Itinerary 2026 (1 Night)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

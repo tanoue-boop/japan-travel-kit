@@ -2102,7 +2102,7 @@ export default function Japan14DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>2 Days in Hiroshima: Day-by-Day Itinerary (2026)</p>
+                <p className={styles.relatedTitle}>Hiroshima &amp; Miyajima 2-Day Itinerary 2026 (1 Night)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

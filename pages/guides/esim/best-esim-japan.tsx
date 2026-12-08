@@ -1203,7 +1203,8 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
               page (nine more providers included); for what travellers recommend, the{" "}
               <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best eSIM for Japan Reddit</Link> page; and for every
               eSIM and SIM guide on this site, the{" "}
-              <Link href="/guides/esim" className={tools.inlineLink}>how to get an eSIM for Japan</Link> (the 4 steps from checking your phone to switching the line on, and every eSIM guide on this site).
+              <Link href="/guides/esim" className={tools.inlineLink}>Japan eSIM guide</Link>; for buying, installing and switching one on, the 5 steps in{" "}
+              <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM in Japan</Link>.
             </span>
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
@@ -1668,7 +1669,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             Counters close in the evening and an eSIM bought at home has no opening hours, so the quicker route is
             to install one of the seven above over your own WiFi before the flight and switch it on when you land;
             the 5 steps are in{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM for Japan</Link>.
+            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM in Japan</Link>.
             Terminal-by-terminal counters and hours are in{" "}
             <Link href="/guides/esim/japan-airport-sim-cards" className={tools.inlineLink}>Japan airport SIM cards and eSIM</Link>.
           </p>
@@ -2088,7 +2089,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps</p>
+                <p className={styles.relatedTitle}>How to Get an eSIM in Japan (2026): Buy, Install &amp; Activate</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -393,7 +393,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Staying a night in Hiroshima on the pass? Our{" "}
-              <Link href="/guides/attractions/hiroshima-2-day-itinerary">2 days in Hiroshima itinerary</Link>{" "}
+              <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link>{" "}
               plans the city on Day 1 and Miyajima on Day 2.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
@@ -644,7 +644,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
               ["/guides/attractions/kansai-area-pass", "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It"],
               ["/guides/transport/osaka-to-hiroshima-shinkansen", "Osaka to Hiroshima Shinkansen (2026): Time and Price"],
               ["/guides/attractions/hiroshima-miyajima-day-trip", "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?"],
-              ["/guides/attractions/hiroshima-2-day-itinerary", "2 Days in Hiroshima: Day-by-Day Itinerary (2026)"],
+              ["/guides/attractions/hiroshima-2-day-itinerary", "Hiroshima & Miyajima 2-Day Itinerary 2026 (1 Night)"],
               ["/guides/transport/jr-pass-guide", "JR Pass Price 2026: New Prices From Oct 1 & Is It Worth It?"],
               ["/guides/transport/haruka-vs-nankai-rapit", "HARUKA vs Nankai Rapi:t 2026: Fares, Time & Which to Take"],
               ["/guides/transport", "More Transport Guides →"],

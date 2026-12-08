@@ -182,7 +182,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/how-to-set-up-esim-japan",
     badge: "Guide",
-    title: "How to Get an eSIM for Japan: Buy, Install & Activate in 5 Steps",
+    title: "How to Get an eSIM in Japan (2026): Buy, Install & Activate",
     desc: "Buy it online before you fly, install it from the QR code on Wi-Fi, then turn on data roaming for it when you land. iPhone and Android side by side, plus roaming and APN fixes.",
     group: "setup",
     city: "other",

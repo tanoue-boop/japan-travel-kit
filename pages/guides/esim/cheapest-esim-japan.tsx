@@ -461,7 +461,7 @@ export default function CheapestEsimJapanPage({ updated }: { updated: PageUpdate
             need a Japanese number as well, read the{" "}
             <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>Sakura Mobile review</Link>.
             New to eSIMs?{" "}
-            <Link href="/guides/esim" className={tools.inlineLink}>How to get an eSIM for Japan</Link> covers the 4 steps
+            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>How to get an eSIM in Japan</Link> covers the 5 steps
             (check your phone, buy, install from the QR code, switch it on when you land), with a pick for each kind of trip.
           </p>
         </section>

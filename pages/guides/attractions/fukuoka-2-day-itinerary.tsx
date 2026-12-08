@@ -898,7 +898,7 @@ export default function Fukuoka2DayItineraryPage({ updated }: { updated: PageUpd
               { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab Forest Fukuoka Tickets 2026: Price & How Long" },
               { href: "/guides/attractions/kyushu-5-day-itinerary", title: "Kyushu 5-Day Itinerary 2026: Fukuoka, Beppu & Nagasaki by JR" },
               { href: "/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: Prices After Oct 1 (Unchanged)" },
-              { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "2 Days in Hiroshima: Day-by-Day Itinerary (2026)" },
+              { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima & Miyajima 2-Day Itinerary 2026 (1 Night)" },
               { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (

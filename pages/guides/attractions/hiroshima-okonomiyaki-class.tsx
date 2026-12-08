@@ -154,7 +154,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima 2 Day Itinerary (2026): Peace Park and Miyajima" },
+  { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima & Miyajima 2-Day Itinerary 2026 (1 Night)" },
   { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "Hiroshima Peace Memorial Tour: Guides, Museum & Tickets" },
   { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?" },
   { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "Tokyo to Hiroshima Shinkansen 2026: ¥19,560, 3h47m Direct" },

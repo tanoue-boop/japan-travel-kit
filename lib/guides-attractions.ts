@@ -733,7 +733,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hiroshima-2-day-itinerary",
     badge: "Itinerary",
-    title: "Hiroshima 2 Day Itinerary (2026): Peace Park and Miyajima",
+    title: "Hiroshima & Miyajima 2-Day Itinerary 2026 (1 Night)",
     desc: "The Peace Memorial Park and the ¥200 museum on Day 1, Miyajima on Day 2: three ways to the island compared, the ¥100 visitor tax, the tide table, where to stay, and what to book before you go.",
     group: "cities",
     // Hiroshima sits outside the three city hubs, same call as hiroshima-peace-memorial-tours.

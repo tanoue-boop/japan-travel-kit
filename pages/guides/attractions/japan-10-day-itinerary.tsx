@@ -847,7 +847,7 @@ const days: Day[] = [
         on a Temporary Visitor entry), which also covers the JR Nara Line on Days 6 and 7, the Day 8 Kyoto–Osaka
         train, the Miyajima ferry and the Day 10 HARUKA. The order of the day, the tide and where to
         eat are in our{" "}
-        <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2 day itinerary</Link>, and
+        <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link>, and
         the train choices in our{" "}
         <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima shinkansen guide</Link>;
         a guided day from Shin-Osaka with the bullet train included is the hands-off version.
@@ -1938,7 +1938,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Each extra region has a plan of its own: our{" "}
-            <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2 day itinerary</Link>{" "}
+            <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link>{" "}
             for Route A&apos;s Day 9, our{" "}
             <Link href="/guides/attractions/kanazawa-2-day-itinerary">Kanazawa 2 day itinerary</Link>{" "}
             for Route B and our{" "}
@@ -2981,7 +2981,7 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hiroshima 2 Day Itinerary (2026): Peace Park and Miyajima</p>
+                <p className={styles.relatedTitle}>Hiroshima &amp; Miyajima 2-Day Itinerary 2026 (1 Night)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

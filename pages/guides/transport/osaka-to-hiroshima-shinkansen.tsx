@@ -688,7 +688,7 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             island around the tide. Our{" "}
             <Link href="/guides/attractions/hiroshima-miyajima-day-trip">Hiroshima and Miyajima day trip guide</Link>{" "}
             has the admissions and the ferry detail, our{" "}
-            <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2 day itinerary</Link>{" "}
+            <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link>{" "}
             splits the park and the island across two days if you stay the night, and our{" "}
             <Link href="/guides/attractions/osaka-3-day-itinerary">Osaka 3 day itinerary</Link> shows
             where a Hiroshima day fits in a Kansai base. The{" "}
@@ -842,7 +842,7 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hiroshima 2 Day Itinerary (2026): Peace Park and Miyajima</p>
+                <p className={styles.relatedTitle}>Hiroshima &amp; Miyajima 2-Day Itinerary 2026 (1 Night)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

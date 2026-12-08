@@ -294,7 +294,7 @@ const bookingWindow = [
 const faqItems = [
   {
     q: "Is 2 days enough for Hiroshima and Miyajima?",
-    a: `Yes. Two days lets you give the Peace Memorial Park and museum a full Day 1 and Miyajima a full Day 2, including Mt. Misen. In one day you usually have to drop the ropeway or rush the museum. The museum is ${MUSEUM_ADULT} for an adult and Itsukushima Shrine ${SHRINE_ADULT}, read ${OWN}.`,
+    a: `Yes. Two days with 1 night lets you give the Peace Memorial Park and museum a full Day 1 and Miyajima a full Day 2, including Mt. Misen (ropeway up 9:00–16:00). As a day trip with no night you usually have to drop the ropeway or rush the museum. The museum is ${MUSEUM_ADULT} for an adult and Itsukushima Shrine ${SHRINE_ADULT}; museum and ropeway re-read 8 Dec 2026.`,
   },
   {
     q: "How do you get from Hiroshima to Miyajima?",
@@ -333,9 +333,12 @@ const faqItems = [
 // Rebuilt 22 Nov 2026 (task jtk-20261122-I01): indexed but 0 impressions, so the title makes
 // "2 days" the subject and drops "Peace Park and Miyajima", which hiroshima-miyajima-day-trip
 // and hiroshima-peace-memorial-tours already rank for (48 chars).
-const TITLE = "2 Days in Hiroshima: Day-by-Day Itinerary (2026)";
+// 8 Dec 2026 (jtk-20261208-I01): still 0 impressions. Title = H1 = breadcrumb in the "Hiroshima
+// (and Miyajima) 2-day itinerary" word order (52 characters), and "1 night" separates it from
+// hiroshima-miyajima-day-trip (one day, no night) in the title, the opening and an H2 with a table.
+const TITLE = "Hiroshima & Miyajima 2-Day Itinerary 2026 (1 Night)";
 const DESCRIPTION =
-  "2 days in Hiroshima, day by day: Day 1 the Peace Park and ¥200 museum, Day 2 Miyajima by 10-min JR ferry (¥200 + ¥100 tax). Where to sleep, what to book.";
+  "Hiroshima & Miyajima 2-day itinerary with 1 night: Day 1 Peace Park and ¥200 museum, Day 2 Miyajima by 10-min ferry (¥200 + ¥100 tax). About ¥1,840 each.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -387,7 +390,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Hiroshima 2 Day Itinerary", item: URL },
+                { "@type": "ListItem", position: 4, name: TITLE, item: URL },
               ],
             }),
           }}
@@ -409,7 +412,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Hiroshima 2 Day Itinerary</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -417,12 +420,10 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            2 Days in Hiroshima (2026): <br />A Day-by-Day Itinerary With a Night in Between
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            One day for the city and its memorial, one day for the island. The ferry, the tide and where you
-            sleep decide how the two days go.
+            One day for the city and its memorial, a night in Hiroshima, one day for the island. Not the one-day
+            trip: this is the version with a night in between.
           </p>
           <div className={styles.heroBadges}>
             {[`Updated ${updated.label}`, "Official prices & hours, dated", "A table for each day", "Three ways to Miyajima compared"].map((t) => (
@@ -470,12 +471,14 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>2 days in Hiroshima</strong>, with a night in the city, cost about{" "}
-              <strong>¥1,840 a person</strong> in sights and the Miyajima round trip ({MUSEUM_ADULT} museum,{" "}
-              {SHRINE_ADULT} shrine, ¥1,240 JR and ferry return, {VISITOR_TAX} visitor tax), or{" "}
-              <strong>¥3,840</strong> with the Mt. Misen ropeway, before the hotel, food and trams. The shinkansen
-              adds <strong>¥19,560</strong> one way from Tokyo on Smart EX, and the plan gives each site its own
-              day — unlike a one-day Hiroshima and Miyajima trip, which fits both into a single day. On{" "}
+              <strong>This Hiroshima &amp; Miyajima 2-day itinerary spends 1 night in Hiroshima: Day 1 is the Peace
+              Park and the {MUSEUM_ADULT} museum, Day 2 is Miyajima, about 45 minutes away by JR and a 10-minute
+              ferry.</strong> It costs about <strong>¥1,840 a person</strong> in sights and the Miyajima round trip
+              ({MUSEUM_ADULT} museum, {SHRINE_ADULT} shrine, ¥1,240 JR and ferry return, {VISITOR_TAX} visitor tax),
+              or <strong>¥3,840</strong> with the Mt. Misen ropeway, before the hotel, food and trams. Doing both in
+              one day with no night is a different plan, covered in the{" "}
+              <Link href="/guides/attractions/hiroshima-miyajima-day-trip">Hiroshima and Miyajima day trip</Link>{" "}
+              guide; the shinkansen adds <strong>¥19,560</strong> one way from Tokyo on Smart EX. On{" "}
               <strong>Day 1</strong>, walk the Peace Memorial Park and the Atomic Bomb Dome, then give the{" "}
               <strong>Peace Memorial Museum</strong> about two hours (<strong>{MUSEUM_ADULT}</strong> for an
               adult, open from <strong>7:30</strong>). On <strong>Day 2</strong>, go to{" "}
@@ -503,14 +506,62 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
 
         {/* Overview */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Overview</span>
-          <h2 className={styles.sectionTitle}>Is 2 Days Enough for Hiroshima and Miyajima?</h2>
+          <span className={styles.sectionLabel}>2 days (1 night) or a day trip</span>
+          <h2 className={styles.sectionTitle}>Should You Do Hiroshima and Miyajima in 2 Days With 1 Night, or as a Day Trip?</h2>
           <p className={styles.bodyText}>
-            Yes, and it is the comfortable length. The two UNESCO World Heritage sites are about 45 minutes
-            apart, and each fills a day well: the Peace Memorial Park and museum need time and quiet, and
-            Miyajima has a ropeway, a mountain and a tide to plan around. Our{" "}
-            <Link href="/guides/attractions/hiroshima-miyajima-day-trip">Hiroshima and Miyajima day trip guide</Link>{" "}
-            covers doing both in one day; this page is for the version with a night in between.
+            Take 2 days with 1 night if you want the museum for about 2 hours and Mt. Misen by ropeway; a day trip
+            fits both sites only by dropping the ropeway or shortening the museum. The two UNESCO World Heritage
+            sites are about 45 minutes apart, and the ropeway&apos;s last car up leaves at 16:00, which is what
+            decides it.
+          </p>
+          <div className={styles.tableWrap} style={{ margin: "1rem 0" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["", "2 days, 1 night (this page)", "Day trip, no night"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Which to pick</td>
+                    <td><strong>A full day each for the Peace Park and Miyajima, ropeway included</strong></td>
+                    <td>Only one day free, e.g. out of Osaka (1h 20m by shinkansen at the fastest)</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Peace Memorial Museum ({MUSEUM_ADULT})</td>
+                    <td>About 2 hours on Day 1; open from 7:30 (to 18:00 in December–February)</td>
+                    <td>Usually cut short to fit the island in</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Mt. Misen ropeway ({ROPEWAY_RETURN} return)</td>
+                    <td>Fits on Day 2: up 9:00–16:00, last car down 16:30</td>
+                    <td>Usually dropped</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>The torii at low and high tide</td>
+                    <td>Two chances, one each day</td>
+                    <td>Whichever tide your hour on the island falls on</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Where you sleep</td>
+                    <td>Hiroshima (Peace Park area or the station), or Miyajima</td>
+                    <td>Back in Osaka, Kyoto or onward; the JR ferry runs until 22:42 from Miyajimaguchi</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-08 —{" "}
+            <a href="https://hpmmuseum.jp/?page_id=47&lang=eng" target="_blank" rel="noopener">hpmmuseum.jp</a>,{" "}
+            <a href="https://miyajima-ropeway.info/english/fare/" target="_blank" rel="noopener">miyajima-ropeway.info</a>,{" "}
+            <a href="https://jr-miyajimaferry.co.jp/en/timetable/" target="_blank" rel="noopener">jr-miyajimaferry.co.jp</a>.
+            The one-day version, timed hour by hour, is our{" "}
+            <Link href="/guides/attractions/hiroshima-miyajima-day-trip">Hiroshima and Miyajima day trip guide</Link>;
+            this page is the version with a night in between.
           </p>
           <p className={styles.bodyText}>
             The order matters. Do the city first, because you arrive there by shinkansen and the museum is the
@@ -522,7 +573,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
         {/* Day 1 */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Day 1</span>
-          <h2 className={styles.sectionTitle}>Day 1 — What to Do in Hiroshima City</h2>
+          <h2 className={styles.sectionTitle}>Day 1: What Do You Do in Hiroshima City?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The Peace Memorial Park, the Atomic Bomb Dome and the museum, with a garden in the late afternoon
             and okonomiyaki for dinner. The museum is the anchor: it names about 11:00–15:00 as its busiest
@@ -584,7 +635,7 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
         {/* Day 2 */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Day 2</span>
-          <h2 className={styles.sectionTitle}>Day 2 — What to Do on Miyajima</h2>
+          <h2 className={styles.sectionTitle}>Day 2: What Do You Do on Miyajima?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Itsukushima Shrine and the great torii, Mt. Misen and the Omotesando street, then back to the
             mainland. The hard edge is the ropeway: the last car up leaves at <strong>16:00</strong>, so go up

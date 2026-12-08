@@ -282,7 +282,7 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Staying overnight? Our{" "}
-              <Link href="/guides/attractions/hiroshima-2-day-itinerary">2 days in Hiroshima itinerary</Link>{" "}
+              <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima and Miyajima 2-day itinerary (1 night)</Link>{" "}
               gives the city and the museum Day 1 and Miyajima Day 2, with a night in between.
             </p>
             <KlookLink href={HIROSHIMA_TOUR_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
@@ -504,7 +504,7 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Hiroshima 2 Day Itinerary (2026): Peace Park and Miyajima</p>
+                <p className={styles.relatedTitle}>Hiroshima &amp; Miyajima 2-Day Itinerary 2026 (1 Night)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

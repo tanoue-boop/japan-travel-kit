@@ -409,7 +409,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             The whole flow on any phone — buy, install, switch on — is in{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>
-              how to get an eSIM for Japan
+              how to get an eSIM in Japan
             </Link>
             ; on a Pixel or Galaxy, see{" "}
             <Link href="/guides/esim/japan-esim-android" style={linkStyle}>
@@ -689,7 +689,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
               Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/how-to-set-up-esim-japan">
-              How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps
+              How to Get an eSIM in Japan (2026): Buy, Install &amp; Activate
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/simbye-japan-review">
               Simbye Japan eSIM Review

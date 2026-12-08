@@ -1321,7 +1321,7 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>How to Get an eSIM for Japan: Buy, Install &amp; Activate in 5 Steps</p>
+                <p className={styles.relatedTitle}>How to Get an eSIM in Japan (2026): Buy, Install &amp; Activate</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

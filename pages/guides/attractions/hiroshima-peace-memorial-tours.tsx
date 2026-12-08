@@ -145,7 +145,7 @@ const faqItems = [
 ];
 
 const relatedLinks = [
-  { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima 2 Day Itinerary" },
+  { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima & Miyajima 2-Day Itinerary (1 Night)" },
   { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima & Miyajima Day Trip" },
   { href: "/guides/attractions/hiroshima-okonomiyaki-class", title: "Hiroshima Okonomiyaki Class" },
   { href: "/guides/transport/tokyo-to-hiroshima-shinkansen", title: "Tokyo to Hiroshima by Shinkansen" },
@@ -350,7 +350,7 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Staying overnight? Our{" "}
-              <Link href="/guides/attractions/hiroshima-2-day-itinerary">2 days in Hiroshima itinerary</Link>{" "}
+              <Link href="/guides/attractions/hiroshima-2-day-itinerary">Hiroshima 2-day itinerary</Link>{" "}
               puts the park and museum on Day 1 and Miyajima on Day 2.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

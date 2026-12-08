@@ -523,7 +523,7 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={noteStyle}>
             Buying before you fly takes 4 steps — check the phone, buy, install from the QR code, switch it on after
             landing — set out in{" "}
-            <Link href="/guides/esim" style={linkStyle}>how to get an eSIM for Japan</Link>.
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM in Japan</Link>.
           </p>
         </section>
 
@@ -614,7 +614,7 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             install is in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison of six
             providers. Our{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>eSIM setup guide</Link> walks through
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM in Japan</Link> guide walks through
             it, and{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>does eSIM work in Japan?</Link> covers
             which phones take one.
