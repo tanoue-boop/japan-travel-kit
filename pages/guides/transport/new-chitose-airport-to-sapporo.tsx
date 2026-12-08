@@ -18,7 +18,7 @@ import {
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 import EsimQuickLine from "../../../components/EsimQuickLine";
-import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
+import ChitoseSkiResortAccess from "../../../components/ChitoseSkiResortAccess";
 
 /**
  * New Chitose Airport to Sapporo, added 28 Nov 2026 (task-jtk-20261128-02).
@@ -131,8 +131,8 @@ const faqItems = [
     a: "The train for speed and snow: it is about half an hour faster, ¥270 cheaper and does not sit in road traffic. The bus if your hotel is by a bus stop in Susukino or Odori, or if your cases are too heavy to lift — they ride in the trunk.",
   },
   {
-    q: "Can I use the JR Pass or the Hokkaido Rail Pass to Sapporo?",
-    a: `Yes. Both cover JR Hokkaido's Rapid Airport, and so does the 4-day Sapporo-Furano Area Pass (¥11,000). The Hokkaido Rail Pass starts at ¥22,000 for 5 days bought in advance, so it pays only when the trip also uses JR to Otaru, Asahikawa, Hakodate or towards Niseko; the airport run alone is ¥1,230. The airport buses are private companies and take neither pass.`,
+    q: "How do I get from New Chitose Airport to Niseko, Rusutsu or Furano?",
+    a: "By a booked ski bus straight from the airport: the Hokkaido Resort Liner is ¥6,000 to Niseko (about 2 hours 30 minutes to Hirafu), ¥5,500 to Rusutsu and ¥6,000 to Furano, daily from 1 December 2026 to 30 March 2027. Leave 45 minutes after a domestic landing and 90 after an international one. Without a booking, Niseko is about 3 hours by JR via Otaru and a local bus (about ¥6,200). Checked 9 Dec 2026.",
   },
   {
     q: "What time is the last train from New Chitose Airport to Sapporo?",
@@ -347,8 +347,8 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
           </div>
         </div>
 
-        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
-        <WinterSkiSameDayCards page="chitose" />
+        {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        <ChitoseSkiResortAccess />
 
         <EsimCtaTop />
 

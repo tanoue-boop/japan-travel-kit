@@ -116,7 +116,8 @@ export default function RusutsuLiftTicketPage({ updated }: { updated: PageUpdate
       }}
       links={
         <p className={styles.bodyText}>
-          For the neighbouring resort, the <Link href="/guides/attractions/niseko-lift-ticket" style={linkStyle}>Niseko lift pass</Link> (All Mountain Pass) is ¥13,500 a day for adults at peak; lessons are in <Link href="/guides/attractions/niseko-ski-tours" style={linkStyle}>Niseko ski tours</Link>. For days out from the city, see{" "}
+          For the neighbouring resort, the <Link href="/guides/attractions/niseko-lift-ticket" style={linkStyle}>Niseko lift pass</Link> (All Mountain Pass) is ¥13,500 a day for adults at peak; lessons are in <Link href="/guides/attractions/niseko-ski-tours" style={linkStyle}>Niseko ski tours</Link>. The ski bus from the airport (¥5,500 to Rusutsu, booked ahead) is in{" "}
+          <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>New Chitose Airport to Rusutsu, Niseko or Sapporo</Link>. For days out from the city, see{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>ski day trips from Sapporo</Link>; for a longer trip, see the{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link> and the{" "}
           <Link href="/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>Hokkaido 7-day itinerary</Link>. Before you go, see{" "}

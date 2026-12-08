@@ -31,7 +31,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
-import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ChitoseSkiResortAccess from "../../../../components/ChitoseSkiResortAccess";
 
 // Mirrors the English page (/guides/transport/new-chitose-airport-to-sapporo) section by section as
 // of 2026-11-28 (task jtk-20261128-TR03): same sections, table, FAQ (5) and Klook CTAs in the same
@@ -116,8 +116,8 @@ const faqItems: FaqItem[] = [
     a: "หากต้องการเดินทางให้เร็วขึ้น หรือเดินทางในวันที่หิมะตก ให้เลือกนั่งรถไฟ เร็วกว่ารถบัสราวครึ่งชั่วโมง ถูกกว่า ¥270 และไม่ได้รับผลกระทบจากการจราจรบนถนน เลือกรถบัสเมื่อโรงแรมอยู่ใกล้ป้ายรถบัสในซูซูกิโนะหรือโอโดริ หรือเมื่อกระเป๋าหนักเกินกว่าจะยกขึ้นรถไฟ เพราะรถบัสเก็บกระเป๋าไว้ในช่องสัมภาระใต้รถ",
   },
   {
-    q: "ใช้ JR Pass หรือ Hokkaido Rail Pass ไปซัปโปโรได้ไหม?",
-    a: "ได้ ทั้งสองพาสใช้กับรถไฟ Rapid Airport ของ JR Hokkaido ได้ Hokkaido Rail Pass เริ่มต้นที่ ¥22,000 สำหรับ 5 วันเมื่อซื้อล่วงหน้า จึงคุ้มค่าเฉพาะเมื่อทริปนั้นนั่ง JR ไปโอตารุ อาซาฮิกาวะ ฮาโกดาเตะ หรือไปทางนิเซโกะด้วย หากเดินทางด้วยรถไฟเฉพาะระหว่างสนามบินกับซัปโปโร ค่าโดยสารอยู่ที่ ¥1,230 รถบัสสนามบินเป็นของบริษัทเอกชนจึงใช้พาสทั้งสองไม่ได้",
+    q: "จากสนามบินนิวชิโตเสะไปนิเซโกะ รุสุทสึ หรือฟุราโนะอย่างไร?",
+    a: "ขึ้นรถบัสสกีแบบจองล่วงหน้าจากสนามบินได้เลย: Hokkaido Resort Liner ไปนิเซโกะ ¥6,000 (ถึงฮิราฟุราว 2 ชั่วโมง 30 นาที) ไปรุสุทสึ ¥5,500 และไปฟุราโนะ ¥6,000 วิ่งทุกวัน 1 ธันวาคม 2026 – 30 มีนาคม 2027 เผื่อเวลา 45 นาทีหลังเที่ยวบินในประเทศถึง และ 90 นาทีหลังเที่ยวบินระหว่างประเทศ ถ้าไม่จอง ไปนิเซโกะด้วย JR เปลี่ยนที่โอตารุแล้วต่อรถบัสท้องถิ่นราว 3 ชั่วโมง (ราว ¥6,200) ตรวจสอบเมื่อ 9 ธันวาคม 2026",
   },
   {
     q: "รถไฟเที่ยวสุดท้ายจากสนามบินนิวชิโตเสะไปซัปโปโรกี่โมง?",
@@ -279,8 +279,8 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
           </div>
         </div>
 
-        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
-        <WinterSkiSameDayCards page="chitose" />
+        {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        <ChitoseSkiResortAccess />
 
         <EsimCtaTop />
 

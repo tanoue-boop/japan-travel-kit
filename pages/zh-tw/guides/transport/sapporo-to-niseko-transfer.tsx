@@ -47,8 +47,9 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/sapporo-to-niseko-transfer";
-const TITLE = "札幌到二世谷交通 2026-27：巴士、JR 與接駁車比較";
-const H1 = "札幌到二世谷交通 2026-27：巴士、JR 列車與接駁車比較";
+// 2026-12-09 (jtk-20261208-04): 札幌到二世谷巴士 (GSC 1 click, position 7.0) leads the title and H1.
+const TITLE = "札幌到二世谷巴士 2026-27：滑雪巴士、JR 與接駁車比較";
+const H1 = "札幌到二世谷巴士 2026-27：滑雪巴士、JR 列車與接駁車比較";
 const DESC =
   "札幌到二世谷巴士：滑雪巴士 ¥6,000、3 小時 6 分可載雪具，中央巴士到俱知安 ¥2,320 免預約，JR 經小樽轉車，包車約 2 小時。";
 
@@ -201,7 +202,7 @@ const tripPrepItems = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "札幌到二世谷交通" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "札幌到二世谷巴士" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 

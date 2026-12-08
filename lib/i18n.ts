@@ -1028,8 +1028,8 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/transport/sapporo-to-niseko-transfer",
     zhTw: "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
-    zhTitle: "札幌到二世谷交通 2026-27：巴士、JR 與接駁車比較",
-    zhLabel: "札幌到二世谷交通",
+    zhTitle: "札幌到二世谷巴士 2026-27：滑雪巴士、JR 與接駁車比較",
+    zhLabel: "札幌到二世谷巴士",
     zhCn: "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
     zhCnTitle: "札幌到二世谷交通 2026-27：巴士、JR 与接驳车比较",
     zhCnLabel: "札幌到二世谷交通",

@@ -31,7 +31,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
-import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ChitoseSkiResortAccess from "../../../../components/ChitoseSkiResortAccess";
 
 // Mirrors the English page (/guides/transport/new-chitose-airport-to-sapporo) section by section as
 // of 2026-11-28 (task jtk-20261128-TR03): same sections, table, FAQ (5) and Klook CTAs in the same
@@ -118,8 +118,8 @@ const faqItems: FaqItem[] = [
     a: "빠르게 가고 싶거나 눈이 온다면 열차가 낫습니다. 버스보다 약 30분 빠르고 ¥270 저렴하며 도로 정체의 영향을 받지 않습니다. 호텔이 스스키노나 오도리의 버스 정류장 근처이거나, 캐리어가 무거워 들어 올리기 어렵다면 버스가 낫습니다. 버스는 캐리어를 짐칸에 싣습니다.",
   },
   {
-    q: "삿포로까지 JR 패스나 홋카이도 레일패스를 쓸 수 있나요?",
-    a: "네. 두 패스 모두 JR 홋카이도의 쾌속 에어포트에 사용할 수 있습니다. 홋카이도 레일패스는 미리 구매하면 5일 ¥22,000부터이므로, 같은 여행에서 오타루, 아사히카와, 하코다테 또는 니세코 방면으로도 JR을 탈 때만 경제적입니다. 공항 구간만 타면 ¥1,230입니다. 공항버스는 민간 회사가 운행하므로 두 패스 모두 사용할 수 없습니다.",
+    q: "신치토세 공항에서 니세코·루스츠·후라노는 어떻게 가나요?",
+    a: "공항에서 예약제 스키 버스를 바로 타면 됩니다. 홋카이도 리조트 라이너는 니세코 ¥6,000(히라후까지 약 2시간 30분), 루스츠 ¥5,500, 후라노 ¥6,000이며 2026년 12월 1일부터 2027년 3월 30일까지 매일 운행합니다. 국내선 도착 후 45분, 국제선 도착 후 90분 여유를 두세요. 예약 없이 가려면 니세코는 JR 오타루 환승과 현지 버스로 약 3시간(약 ¥6,200)입니다. 2026년 12월 9일 확인.",
   },
   {
     q: "신치토세 공항에서 삿포로로 가는 막차는 몇 시인가요?",
@@ -286,8 +286,8 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
           </div>
         </div>
 
-        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
-        <WinterSkiSameDayCards page="chitose" />
+        {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        <ChitoseSkiResortAccess />
 
         <EsimCtaTop />
 

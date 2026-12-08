@@ -31,7 +31,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
-import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ChitoseSkiResortAccess from "../../../../components/ChitoseSkiResortAccess";
 
 // Mirrors the English page (/guides/transport/new-chitose-airport-to-sapporo) section by section as
 // of 2026-11-28 (task jtk-20261128-TR03): same sections, table, FAQ (5) and Klook CTAs in the same
@@ -116,8 +116,8 @@ const faqItems: FaqItem[] = [
     a: "重視速度或遇到下雪天，選 JR 列車：比巴士快約半小時、便宜 ¥270，也不會卡在車陣中。如果飯店就在薄野或大通的巴士站附近，或行李太重搬不上車，則選巴士，行李箱會放進行李艙。",
   },
   {
-    q: "到札幌可以用 JR Pass 或北海道鐵路周遊券嗎？",
-    a: "可以。兩者都適用於 JR 北海道的機場快速列車。北海道鐵路周遊券事先購買 5 日券 ¥22,000 起，只有行程中也要搭 JR 前往小樽、旭川、函館或二世古方向時才划算；若只搭乘機場至札幌這一段，車資為 ¥1,230。機場巴士由民營公司經營，兩種周遊卡都不適用。",
+    q: "新千歲機場到二世谷、留壽都或富良野怎麼去？",
+    a: "從機場直接搭預約制滑雪巴士：北海道 Resort Liner 到二世谷 ¥6,000（到比羅夫約 2 小時 30 分）、到留壽都 ¥5,500、到富良野 ¥6,000，2026 年 12 月 1 日至 2027 年 3 月 30 日每天行駛。國內線抵達後預留 45 分鐘，國際線 90 分鐘。不想預約的話，二世谷可搭 JR 經小樽轉乘再接當地巴士，約 3 小時、約 ¥6,200。2026 年 12 月 9 日確認。",
   },
   {
     q: "新千歲機場到札幌的末班車是幾點？",
@@ -265,7 +265,7 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               要直接前往滑雪場？請參考
               <Link href="/zh-tw/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>
-                冬季札幌到二世谷交通
+                冬季札幌到二世谷巴士與交通
               </Link>
               ，有從機場出發的滑雪巴士。把北海道排進全國冬季旅程，可參考
               <Link href="/zh-tw/guides/attractions/japan-winter-itinerary" style={linkStyle}>
@@ -284,8 +284,8 @@ export default function ZhTwNewChitoseAirportToSapporoPage({ updated }: { update
           </div>
         </div>
 
-        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
-        <WinterSkiSameDayCards page="chitose" />
+        {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        <ChitoseSkiResortAccess />
 
         <EsimCtaTop />
 

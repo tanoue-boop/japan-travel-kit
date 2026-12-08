@@ -31,7 +31,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
-import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ChitoseSkiResortAccess from "../../../../components/ChitoseSkiResortAccess";
 
 // Mirrors the English page (/guides/transport/new-chitose-airport-to-sapporo) section by section as
 // of 2026-11-28 (task jtk-20261128-TR03): same sections, table, FAQ (5) and Klook CTAs in the same
@@ -116,8 +116,8 @@ const faqItems: FaqItem[] = [
     a: "看重速度或遇到下雪天，选 JR 列车：比巴士快约半小时、便宜 ¥270，也不会堵在路上。如果酒店就在薄野或大通的巴士站附近，或者行李太重搬不上车，就选巴士，行李箱会放进行李舱。",
   },
   {
-    q: "去札幌能用 JR Pass 或北海道铁路周游券吗？",
-    a: "可以。两者都可用于 JR 北海道的机场快速列车。北海道铁路周游券提前购买 5 日券 ¥22,000 起，只有行程中还要乘 JR 去小樽、旭川、函馆或二世古方向时才划算；如果只乘坐机场至札幌这一段，车费为 ¥1,230。机场巴士由民营公司运营，两种周游券都不能用。",
+    q: "新千岁机场到二世谷、留寿都或富良野怎么走？",
+    a: "从机场直接坐预约制滑雪巴士：北海道 Resort Liner 到二世谷 ¥6,000（到比罗夫约 2 小时 30 分）、到留寿都 ¥5,500、到富良野 ¥6,000，2026 年 12 月 1 日至 2027 年 3 月 30 日每天运行。国内航班抵达后预留 45 分钟，国际航班 90 分钟。不想预约的话，二世谷可坐 JR 经小樽换乘再接当地巴士，约 3 小时、约 ¥6,200。2026 年 12 月 9 日确认。",
   },
   {
     q: "新千岁机场到札幌的末班车是几点？",
@@ -280,8 +280,8 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
           </div>
         </div>
 
-        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
-        <WinterSkiSameDayCards page="chitose" />
+        {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        <ChitoseSkiResortAccess />
 
         <EsimCtaTop />
 

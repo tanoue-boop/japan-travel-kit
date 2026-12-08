@@ -217,7 +217,9 @@ const CARDS: Record<Page, string[]> = {
   winter: ["echigoRental", "nakazatoSet", "happoOne", "nisekoShuttle", "hakubaShuttle", "esim"],
   niseko: ["nisekoShuttle", "nisekoSet", "nisekoRental"],
   hokkaido7: ["asahiyama", "chitoseTransfer", "esim"],
-  chitose: ["nisekoShuttle", "rusutsuShuttle", "teineBusLift"],
+  // jtk-20261208-04: under the "Going to Niseko / Furano / Rusutsu?" table — the 5% shuttle,
+  // the 6.5% lift + rental and the 20% eSIM; Rusutsu kept, the Teine city day dropped.
+  chitose: ["nisekoShuttle", "nisekoSet", "esim", "rusutsuShuttle"],
   nisekoTransfer: ["nisekoLiftBus", "nisekoRental"],
   nisekoLift: ["nisekoShuttle", "nisekoRental", "nisekoLiftBus"],
   hakuba: ["hakubaShuttle", "happoOne", "hakubaRental"],
@@ -247,11 +249,11 @@ const HEADING: Record<Page, Record<Locale, string>> = {
     th: "ถ้าไปฤดูหนาว: จองทัวร์อาซาฮิยามะและรถรับส่งสนามบินไว้พร้อมกัน",
   },
   chitose: {
-    en: "Skiing From New Chitose? The Resort Coaches and a Sapporo Ski Day",
-    ko: "신치토세에서 스키장으로: 리조트 직행 버스와 삿포로 스키 당일치기",
-    "zh-tw": "從新千歲去滑雪：雪場直達巴士與札幌滑雪一日遊",
-    "zh-cn": "从新千岁去滑雪：雪场直达巴士与札幌滑雪一日游",
-    th: "ไปเล่นสกีจากนิวชิโตเสะ: รถบัสตรงถึงรีสอร์ตและทริปสกีวันเดียวจากซัปโปโร",
+    en: "Skiing From New Chitose? The Niseko Coach, Lift + Rental and Data",
+    ko: "신치토세에서 스키장으로: 니세코 직행 버스, 리프트＋렌털, 데이터",
+    "zh-tw": "從新千歲去滑雪：二世谷直達巴士、纜車＋租借與上網",
+    "zh-cn": "从新千岁去滑雪：二世谷直达巴士、缆车＋租赁与上网",
+    th: "ไปเล่นสกีจากนิวชิโตเสะ: รถบัสตรงไปนิเซโกะ ลิฟต์ + เช่าอุปกรณ์ และเน็ตมือถือ",
   },
   nisekoTransfer: {
     en: "Skiing Niseko From Sapporo? The Day Pass With the Bus, and the Rental",

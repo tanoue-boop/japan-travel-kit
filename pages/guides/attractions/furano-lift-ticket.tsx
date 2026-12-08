@@ -115,7 +115,8 @@ export default function FuranoLiftTicketPage({ updated }: { updated: PageUpdated
       links={
         <p className={styles.bodyText}>
           For the area, see the <Link href="/guides/attractions/furano-biei-tour" style={linkStyle}>Furano and Biei tour guide</Link> and the{" "}
-          <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo–Furano Area Pass</Link>. For a longer winter trip, see{" "}
+          <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo–Furano Area Pass</Link>; the booked ski bus from the airport (¥6,000 to Furano) is compared with the train in{" "}
+          <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>New Chitose Airport to Furano, Niseko or Sapporo</Link>. For a longer winter trip, see{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" style={linkStyle}>Hokkaido winter tours</Link> and the{" "}
           <Link href="/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>Hokkaido 7-day itinerary</Link>. For the resort one stop further on the same line, see{" "}
           <Link href="/guides/attractions/tomamu-lift-ticket" style={linkStyle}>Tomamu lift ticket prices</Link>. Before you go, see{" "}

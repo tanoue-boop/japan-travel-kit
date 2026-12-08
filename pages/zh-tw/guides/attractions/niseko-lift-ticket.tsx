@@ -132,7 +132,7 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
               <>
                 確認日：{CHECKED}。以上為售票櫃檯價格。資料來源：{ext(OFFICIAL, "niseko.ne.jp/en/lift/")}、
                 {ext(HANAZONO, "hanazononiseko.com 纜車票")}、{ext(ANNUPURI, "annupuri.info/en/lift-tickets/")}。
-                交通方式：<Link href="/zh-tw/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>札幌到二世谷交通</Link>；
+                交通方式：<Link href="/zh-tw/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>札幌到二世谷巴士</Link>；
                 住宿區域：<Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿區域（英文）</Link>；
                 滑雪課程與導覽行程：<Link href="/zh-tw/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>。
               </>
