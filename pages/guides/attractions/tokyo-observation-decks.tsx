@@ -686,7 +686,9 @@ export default function TokyoObservationDecksPage({ updated }: { updated: PageUp
             <a href="https://www.city.bunkyo.lg.jp/b014/p003985.html" target="_blank" rel="noopener noreferrer">Bunkyo Civic Center lounge</a>,{" "}
             <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="noopener noreferrer">Tokyo Tower</a>,{" "}
             <a href="https://art-view.roppongihills.com/en/info/index.html" target="_blank" rel="noopener noreferrer">Tokyo City View</a>.
-            Only places whose own site says entry is free are listed as free.
+            Only places whose own site says entry is free are listed as free. For how the decks compare with
+            teamLab, Disney and USJ tickets, see{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices">Japan attraction ticket prices and what to book ahead</Link>.
           </p>
         </section>
 

@@ -383,7 +383,13 @@ export default function TokyoTowerTicketsPage({ updated }: { updated: PageUpdate
             <Link href="/guides/attractions/tokyo-observation-decks" style={linkStyle}>
               Shibuya Sky vs Skytree
             </Link>{" "}
-            comparison adds Tokyo Tower and the free Tokyo Metropolitan Government Building to the same table.
+            comparison adds Tokyo Tower and the free Tokyo Metropolitan Government Building to the same table,
+            and the{" "}
+            <Link href="/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
+              Japan attraction ticket prices
+            </Link>{" "}
+            table sets the tower&apos;s ¥1,500 against Skytree, Shibuya Sky, teamLab, Disney and USJ, with which of
+            them to book ahead.
           </p>
         </section>
 

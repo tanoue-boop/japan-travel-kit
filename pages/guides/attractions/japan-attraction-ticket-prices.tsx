@@ -23,6 +23,7 @@ import {
   type PriceGroup,
 } from "../../../lib/attraction-prices";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import {
   attractionPricesSameTripPrep,
   attractionsHubSameTripPrep,
@@ -35,6 +36,7 @@ import {
   tokyoDisneyOneDayPassport,
   tokyoTowerTicket,
   usjStudioPassUrl,
+  type KlookSameDayCard,
   hakoneFreepass,
   hakoneLoopBusTour,
   hiroshimaMiyajimaMultiCityDayTour,
@@ -85,7 +87,7 @@ const TICKET_COUNT_ROUNDED = `${Math.floor(ROW_COUNT / 10) * 10}+`;
 const TITLE = `Japan Attraction Ticket Prices 2026: ${TICKET_COUNT_ROUNDED} Tickets Compared`;
 const H1 = `Japan Attraction Ticket Prices 2026: ${ROW_COUNT} Tickets Compared by City`;
 const DESC =
-  "Japan attraction ticket prices 2026 by city: Tokyo Tower ¥1,500, Shibuya Sky ¥2,700, teamLab from ¥3,400, Disney ¥8,900–¥12,400 — and which to book ahead.";
+  "Japan attraction ticket prices 2026: Tokyo Tower ¥1,500, Shibuya Sky ¥2,700, teamLab from ¥3,400, USJ ¥8,400+, Disney ¥8,900+ — and which to book ahead.";
 
 /**
  * The headline tickets, added 18 Nov 2026 (task-jtk-20261118-03) for the question
@@ -113,16 +115,38 @@ const DESC =
  * ¥3,700 counter through the shibuya-scramble-square.com search index; the Disney range is
  * the one the ko Disney guide read off the official calendar the same day (af3807e).
  */
-const MAJOR_CHECKED = "2026-11-29";
-const MAJOR_ROWS = [
+/*
+ * Re-read 9 Dec 2026 (task-jtk-20261208-03; the reads ran past midnight JST, so the date is the 9th) on the
+ * operators' own pages: the Tokyo Disney Resort calendar's ticketPopup data for 9 Dec 2026 – 6 Mar 2027
+ * (1-Day Passport adult ¥8,900 on 6–8 Jan 2027 up to ¥12,400 on 12, 19, 25 and 26 Dec 2026); the USJ
+ * WEB Ticket Store calendar for the 1-Day Studio Pass, 9 Dec 2026 – 9 Feb 2027 (¥8,400 on 7 Jan 2027 up
+ * to ¥11,900 on 11–12 and 25–30 Dec 2026); teamlab.art Planets (JPY 3,800, "not sold on-site") and
+ * Borderless (JPY 3,400, "+200 yen if purchased on site"); Shibuya Sky's ticket-page bundle (¥2,700 /
+ * ¥3,400 web, counter ¥3,000 / ¥3,700, child counter-only ¥1,200, two weeks ahead); en.tokyo-skytree.jp
+ * (Floor 350 from JPY 1,800, +¥500 at the 4th-floor counter); tokyotower.co.jp/fee/ (Main Deck ¥1,500
+ * web and counter; Top Deck Tour ¥3,300 web / ¥3,500 counter). Ghibli rows keep their earlier reads.
+ */
+const MAJOR_CHECKED = "2026-12-09";
+type MajorRow = {
+  name: string;
+  href: string;
+  ticket: string;
+  adult: string;
+  bookAhead: string;
+  sellsOut: string;
+  sameDay: string;
+  klookUrl: string;
+  klookLabel: string;
+};
+const MAJOR_ROWS: MajorRow[] = [
   {
     name: "Tokyo Disneyland / DisneySea",
     href: "/guides/attractions/tokyo-disney-tickets",
     ticket: "1-Day Passport, one park",
     adult: "¥8,900–¥12,400 by date",
-    gate: "No — no gate sales",
-    sellOut:
-      "Dates open 2 months ahead at 14:00 JST on the official site; the ¥12,400 top price falls on some weekends and on 25–26 December.",
+    bookAhead: "Yes — dates open 2 months ahead at 14:00 JST",
+    sellsOut: "Can — popular dates sell out; the ¥12,400 top price is on 12, 19, 25 and 26 Dec 2026",
+    sameDay: "No — no gate sales",
     klookUrl: tokyoDisneyOneDayPassport.url,
     klookLabel: "Disney 1-Day Passport",
   },
@@ -130,10 +154,10 @@ const MAJOR_ROWS = [
     name: "Universal Studios Japan",
     href: "/guides/attractions/usj-tickets-express-pass",
     ticket: "1-Day Studio Pass",
-    adult: "Priced by date — no fixed figure published",
-    gate: "Date-specified tickets only",
-    sellOut:
-      "On sale about 2 months ahead (USJ's own release); the price for your date shows at checkout.",
+    adult: "¥8,400–¥11,900 by date",
+    bookAhead: "Yes — date-specified tickets only, about 2 months ahead",
+    sellsOut: "¥11,900 on 11–12 and 25–30 Dec 2026; Express Passes sell out first",
+    sameDay: "No — date-specified tickets only",
     klookUrl: usjStudioPassUrl,
     klookLabel: "USJ Studio Pass",
   },
@@ -142,8 +166,9 @@ const MAJOR_ROWS = [
     href: "/guides/attractions/ghibli-park-tickets",
     ticket: "O-Sanpo Day Pass Standard",
     adult: "¥3,300 weekday / ¥3,800 weekend",
-    gate: "No — nothing sold in the park",
-    sellOut: "One release a month: every date in the month opens on the 10th at 14:00 JST, two months ahead.",
+    bookAhead: "Yes — each month opens on the 10th at 14:00 JST, two months ahead",
+    sellsOut: "Yes — dates sell out after each release",
+    sameDay: "No — nothing sold in the park",
     klookUrl: ghibliParkTicket.url,
     klookLabel: "Ghibli Park ticket",
   },
@@ -152,18 +177,20 @@ const MAJOR_ROWS = [
     href: "/guides/attractions/ghibli-museum-tickets",
     ticket: "Date and entry-time ticket",
     adult: "¥1,000",
-    gate: "No — nothing sold at the museum",
-    sellOut: "Overseas visitors buy on Lawson Ticket; the next month opens on the 10th at 10:00 JST.",
+    bookAhead: "Yes — Lawson Ticket, next month opens on the 10th at 10:00 JST",
+    sellsOut: "Yes",
+    sameDay: "No — nothing sold at the museum",
     klookUrl: ghibliMuseumTicket.url,
     klookLabel: "Ghibli Museum ticket",
   },
   {
     name: "teamLab Planets TOKYO",
     href: "/guides/attractions/teamlab-planets-tickets",
-    ticket: "30-minute entry slot",
+    ticket: "Date and time slot",
     adult: "from ¥3,800 (dynamic)",
-    gate: "No — official store sells nothing on site",
-    sellOut: "Slots are date and time-specific; teamLab warns they may sell out.",
+    bookAhead: "Yes — once your dates are fixed",
+    sellsOut: "Can — teamLab says slots may sell out",
+    sameDay: "Online only, while slots last — not sold on site",
     klookUrl: teamlabPlanetsTicketUrl,
     klookLabel: "teamLab Planets ticket",
   },
@@ -172,8 +199,9 @@ const MAJOR_ROWS = [
     href: "/guides/attractions/teamlab-borderless-tickets",
     ticket: "Date and time slot",
     adult: "from ¥3,400 (dynamic)",
-    gate: "Yes if not sold out, at a higher price on site",
-    sellOut: "On sale around the 1st of the month, two months ahead; teamLab advises buying once your dates are fixed.",
+    bookAhead: "Yes — once your dates are fixed",
+    sellsOut: "Can — teamLab says slots may sell out",
+    sameDay: "Yes if not sold out — ¥200 more on site",
     klookUrl: teamlabBorderlessTicketUrl,
     klookLabel: "teamLab Borderless ticket",
   },
@@ -182,8 +210,9 @@ const MAJOR_ROWS = [
     href: "/guides/attractions/shibuya-sky-tickets",
     ticket: "20-minute entry slot",
     adult: "¥2,700 before 15:00 / ¥3,400 from 15:00 online",
-    gate: "Counter ¥3,000 / ¥3,700 — none once online is sold out",
-    sellOut: "Each date opens at 00:00 JST two weeks ahead. Sunset slots sell out first; the rest of the day usually does not.",
+    bookAhead: "For sunset — each date opens at 00:00 JST two weeks ahead",
+    sellsOut: "Sunset slots, first; the rest of the day usually not",
+    sameDay: "Counter ¥3,000 / ¥3,700 — none once online is sold out",
     klookUrl: shibuyaSkyTicketUrl,
     klookLabel: "Shibuya Sky ticket",
   },
@@ -192,8 +221,9 @@ const MAJOR_ROWS = [
     href: "/guides/attractions/tokyo-skytree-tickets",
     ticket: "Floor 350 deck",
     adult: "from ¥1,800",
-    gate: "Yes — same-day counter adds ¥500",
-    sellOut: "Rarely sells out; booking ahead avoids the counter fee.",
+    bookAhead: "Optional — online avoids the ¥500 counter fee",
+    sellsOut: "Rarely",
+    sameDay: "Yes — the 4th-floor counter adds ¥500",
     klookUrl: skytreeTicket.url,
     klookLabel: "Skytree ticket",
   },
@@ -201,17 +231,63 @@ const MAJOR_ROWS = [
     name: "Tokyo Tower",
     href: "/guides/attractions/tokyo-tower-tickets",
     ticket: "Main Deck (150 m)",
-    adult: "¥1,500",
-    gate: "Yes — same price at the door",
-    sellOut: "Walk up; open to 23:00.",
+    adult: "¥1,500 (Top Deck Tour ¥3,300 web / ¥3,500 counter)",
+    bookAhead: "No — walk up, open to 23:00",
+    sellsOut: "No",
+    sameDay: "Yes — Main Deck the same ¥1,500 at the door",
     klookUrl: tokyoTowerTicket.url,
     klookLabel: "Tokyo Tower ticket",
   },
 ];
 
+/** "Book before you go" — directly under the 2% ticket table: tour 6.5%, passes 5%, Klook eSIM 20%. */
+const BOOK_BEFORE_CARDS: KlookSameDayCard[] = [
+  {
+    label: fujiHakoneDayTour.title,
+    kind: "Day tour · from Tokyo",
+    ctaLabel: "Check the Fuji & Hakone day →",
+    url: fujiHakoneDayTour.url,
+    why: "Sold by date like Disney and teamLab, so it goes into the same booking session as the dated tickets above.",
+  },
+  {
+    label: tokyoSubwayTicket.title,
+    kind: "Pass · Tokyo subway",
+    ctaLabel: "Check the Tokyo Subway Ticket →",
+    url: tokyoSubwayTicket.url,
+    why: "Shibuya Sky, Skytree, Tokyo Tower and both teamLab museums are Tokyo Metro or Toei rides apart; the pass covers every line.",
+  },
+  {
+    label: osakaAmazingPass.title,
+    kind: "Pass · Osaka",
+    ctaLabel: "Check the Osaka Amazing Pass →",
+    url: osakaAmazingPass.url,
+    why: "Osaka Castle, the Umeda Sky Building and the river cruises are on it with the subway — USJ is not, so it fills the other Osaka day.",
+  },
+  {
+    label: klookEsim.name,
+    kind: "Data",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+    why: "Disney, USJ, Ghibli Park and teamLab tickets open as QR codes on your phone at the gate, so data has to work from the day you land.",
+  },
+];
+
+/**
+ * "Is it cheaper to buy attraction tickets online?" — the online and counter prices each operator publishes,
+ * read 9 Dec 2026 on the pages listed under the ticket table. First row is the conclusion.
+ */
+const ONLINE_VS_GATE = [
+  { name: "Shibuya Sky (adult)", online: "¥2,700 / ¥3,400", gate: "¥3,000 / ¥3,700", diff: "¥300 cheaper online (before / from 15:00)" },
+  { name: "Tokyo Skytree (Floor 350)", online: "from ¥1,800", gate: "online price + ¥500", diff: "¥500 cheaper online" },
+  { name: "teamLab Borderless", online: "from ¥3,400", gate: "online price + ¥200", diff: "¥200 cheaper online" },
+  { name: "Tokyo Tower Top Deck Tour", online: "¥3,300", gate: "¥3,500", diff: "¥200 cheaper online" },
+  { name: "Tokyo Tower Main Deck", online: "¥1,500", gate: "¥1,500", diff: "Same price" },
+  { name: "Tokyo Disney, USJ, Ghibli Park, teamLab Planets", online: "Date-specified tickets", gate: "None sold at the gate", diff: "Online is the only way in" },
+];
+
 const MAJOR_SOURCES = [
   { label: "tokyodisneyresort.jp", url: "https://www.tokyodisneyresort.jp/en/ticket/index.html" },
-  { label: "usj.co.jp", url: "https://www.usj.co.jp/web/en/us/tickets" },
+  { label: "store.usj.co.jp (price calendar)", url: "https://store.usj.co.jp/ja/jp/c/ticket" },
   { label: "ghibli-park.jp", url: "https://ghibli-park.jp/en/ticket/" },
   { label: "ghibli-museum.jp", url: "https://www.ghibli-museum.jp/en/tickets/" },
   { label: "teamlab.art (Planets)", url: "https://www.teamlab.art/e/planets/" },
@@ -503,12 +579,12 @@ function groupRange(group: PriceGroup): string {
 
 const faqItems = [
   {
-    q: "How much do attraction tickets cost in Japan?",
-    a: `The headline tickets run from ¥1,500 to ¥12,400 for an adult: Tokyo Tower ¥1,500, Tokyo Skytree from ¥1,800, Shibuya Sky ¥2,700 online before 15:00, Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400 and teamLab Planets from ¥3,800, and a Tokyo Disneyland or DisneySea 1-Day Passport ¥8,900–¥12,400 by date (official sites, checked ${checkedLabel(MAJOR_CHECKED)}); Universal Studios Japan prices its Studio Pass by date and publishes no fixed figure. Across the ${S.paidCount} paid attractions in the full table on this page, the median lowest adult ticket is ${yen(S.medianAdultYen)}, read off each operator's own site (most recently on ${AS_OF}). The cheapest is ${names(S.cheapestPaid)} at ${yen(S.minPaidYen)}; the highest starting price is ${names(S.dearest)} at ${yen(S.maxPaidYen)}${S.dearest[0]?.pricing === "variable" ? " and up, priced by date" : ""}. By type: ${GROUP_ORDER.map((g) => `${PRICE_GROUP_LABELS[g].label.toLowerCase()} ${groupRange(g)}`).join("; ")}. ${S.freeCount} attractions here charge nothing at all, and many public museums, zoos, gardens and castles let children in free.`,
+    q: "How much do attractions cost in Japan in 2026?",
+    a: `The headline tickets run from ¥1,500 to ¥12,400 for an adult: Tokyo Tower ¥1,500, Tokyo Skytree from ¥1,800, Shibuya Sky ¥2,700 online before 15:00, Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400 and teamLab Planets from ¥3,800, a Universal Studios Japan 1-Day Studio Pass ¥8,400–¥11,900 by date and a Tokyo Disneyland or DisneySea 1-Day Passport ¥8,900–¥12,400 by date (official sites, checked ${checkedLabel(MAJOR_CHECKED)}). Across the ${S.paidCount} paid attractions in the full table on this page, the median lowest adult ticket is ${yen(S.medianAdultYen)}, read off each operator's own site (most recently on ${AS_OF}). The cheapest is ${names(S.cheapestPaid)} at ${yen(S.minPaidYen)}; the highest starting price is ${names(S.dearest)} at ${yen(S.maxPaidYen)}${S.dearest[0]?.pricing === "variable" ? " and up, priced by date" : ""}. By type: ${GROUP_ORDER.map((g) => `${PRICE_GROUP_LABELS[g].label.toLowerCase()} ${groupRange(g)}`).join("; ")}. ${S.freeCount} attractions here charge nothing at all, and many public museums, zoos, gardens and castles let children in free.`,
   },
   {
-    q: "Which Japan attractions need advance tickets?",
-    a: "Five of the best-known need a ticket bought before you arrive: Tokyo Disneyland and DisneySea, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets, which sell date- or time-specified tickets only. teamLab Borderless is worth booking once your dates are fixed — tickets bought on site cost ¥200 more — and Shibuya Sky needs booking only for a sunset slot; Tokyo Skytree is ¥500 cheaper booked ahead. Tokyo Tower, and most temples, castles, gardens and museums, are walk-up at the same price.",
+    q: "Which Japan attractions need advance booking?",
+    a: "Five of the best-known need a ticket bought before you arrive: Tokyo Disneyland and DisneySea (dates open two months ahead at 14:00 JST), Universal Studios Japan, Ghibli Park (each month opens on the 10th at 14:00 JST), the Ghibli Museum and teamLab Planets, which sell date- or time-specified tickets only and nothing at the gate. teamLab Borderless is worth booking once your dates are fixed — tickets bought on site cost ¥200 more — and Shibuya Sky needs booking only for a sunset slot, two weeks ahead; Tokyo Skytree is ¥500 cheaper booked ahead. Tokyo Tower, and most temples, castles, gardens and museums, are walk-up at the same price.",
   },
   {
     q: "How much does a day of sightseeing in Tokyo cost?",
@@ -520,7 +596,7 @@ const faqItems = [
   },
   {
     q: "Do I need to book Japan attraction tickets in advance?",
-    a: `For the big ones, yes: Tokyo Disneyland and DisneySea, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets sell only date-specified tickets or nothing at the gate, so book them before you fly. Shibuya Sky needs booking only for a sunset slot, and Tokyo Skytree is ¥500 cheaper booked ahead. ${S.mustBook.length} of the ${ROW_COUNT} here sell only a date- or time-specified ticket that has to be bought before you arrive: ${names(S.mustBook)}. ${S.noSameDay.length ? `${names(S.noSameDay)} sell no same-day tickets at the gate at all. ` : ""}Another ${attractionPrices.filter((p) => p.booking === "Advised").length} are worth booking — slots sell out or online is cheaper — and the other ${S.noBooking.length} are walk-up. Universal Studios Japan also sells date-specified Studio Passes only; it is listed below the table because its official price calendar could not be read.`,
+    a: `For the big ones, yes: Tokyo Disneyland and DisneySea, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets sell only date-specified tickets or nothing at the gate, so book them before you fly. Shibuya Sky needs booking only for a sunset slot, and Tokyo Skytree is ¥500 cheaper booked ahead. ${S.mustBook.length} of the ${ROW_COUNT} here sell only a date- or time-specified ticket that has to be bought before you arrive: ${names(S.mustBook)}. ${S.noSameDay.length ? `${names(S.noSameDay)} sell no same-day tickets at the gate at all. ` : ""}Another ${attractionPrices.filter((p) => p.booking === "Advised").length} are worth booking — slots sell out or online is cheaper — and the other ${S.noBooking.length} are walk-up. Universal Studios Japan also sells date-specified Studio Passes only, at ¥8,400–¥11,900 by date in its official store calendar.`,
   },
   {
     q: "Which Japanese attractions raised prices in 2026?",
@@ -528,7 +604,7 @@ const faqItems = [
   },
   {
     q: "Is it cheaper to buy attraction tickets online?",
-    a: `Sometimes, and the difference is smaller than people expect. Shibuya Sky is ${PRICES.shibuyaSky.adult} online against ${PRICES.shibuyaSky.atDoor} at the counter (before / from 15:00). Tokyo Skytree's same-day counter adds a ¥500 fee, the Hakone Open-Air Museum is ¥200 cheaper online, and Matsumoto Castle's e-ticket is ¥100 below paper. But Tokyo Tower's Main Deck is ${PRICES.tokyoTower.adult} either way, and most temple and museum admissions have no online price at all. Online booking is usually about securing a slot, not saving money.`,
+    a: `Sometimes, by ¥100 to ¥500 a ticket. Shibuya Sky is ${PRICES.shibuyaSky.adult} online against ${PRICES.shibuyaSky.atDoor} at the counter (before / from 15:00), Tokyo Skytree's counter adds a ¥500 fee, and teamLab Borderless and Tokyo Tower's Top Deck Tour are ¥200 more on site; the Hakone Open-Air Museum is ¥200 cheaper online and Matsumoto Castle's e-ticket ¥100 below paper. Tokyo Tower's Main Deck is ${PRICES.tokyoTower.adult} either way, and most temple and museum admissions have no online price at all. For Tokyo Disney, USJ, Ghibli Park and teamLab Planets, online is not cheaper — it is the only way in.`,
   },
   {
     q: "Is it cheaper to buy a pass or individual attraction tickets in Japan?",
@@ -550,11 +626,11 @@ const faqItems = [
 
 /** FAQPage carries the five questions this page is built to answer; the visible list keeps all of them. */
 const FAQ_SCHEMA_QS = new Set([
-  "How much do attraction tickets cost in Japan?",
-  "Which Japan attractions need advance tickets?",
-  "How much does a day of sightseeing in Tokyo cost?",
+  "How much do attractions cost in Japan in 2026?",
+  "Which Japan attractions need advance booking?",
   "Is it cheaper to buy attraction tickets online?",
-  "Is it cheaper to buy a pass or individual attraction tickets in Japan?",
+  "Which Japan attractions sell out?",
+  "How much does a day of sightseeing in Tokyo cost?",
 ]);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -641,7 +717,7 @@ function PriceRow({ price }: { price: AttractionPrice }) {
  */
 function PassComparison() {
   return (
-    <section className={styles.comparisonSection}>
+    <section id="pass-or-single-tickets" className={styles.comparisonSection}>
       <span className={styles.sectionLabel}>Pass or single tickets</span>
       <h2 className={styles.sectionTitle}>Should I buy a city pass instead of single tickets?</h2>
       <p className={styles.bodyText}>
@@ -872,11 +948,12 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
         <p className={styles.bodyText} style={{ fontSize: "1.02rem" }}>
           Japan&apos;s best-known attraction tickets cost ¥1,500 to ¥12,400 for an adult in 2026, from Tokyo Tower
           (¥1,500) to a Tokyo Disneyland or DisneySea 1-Day Passport (¥8,900–¥12,400 by date), on each operator&apos;s
-          own site on {checkedLabel(MAJOR_CHECKED)}; Tokyo Skytree is from ¥1,800, Shibuya Sky ¥2,700 (¥3,400 from 15:00),
-          Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400 and teamLab Planets from ¥3,800. Tokyo Disney,
-          Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets must be booked before you fly,
-          because all five sell date-specified tickets only; teamLab Borderless and Shibuya Sky&apos;s sunset slots are
-          worth booking as soon as your dates are fixed, and Tokyo Tower and Skytree can be bought on the day. The{" "}
+          own site on {checkedLabel(MAJOR_CHECKED)}. Tokyo Skytree is from ¥1,800, Shibuya Sky ¥2,700 (¥3,400 from 15:00),
+          Ghibli Park ¥3,300 on a weekday, teamLab Borderless from ¥3,400, teamLab Planets from ¥3,800 and a Universal
+          Studios Japan 1-Day Studio Pass ¥8,400–¥11,900 by date. Tokyo Disney, USJ, Ghibli Park, the Ghibli Museum and
+          teamLab Planets must be booked before you fly, because all five sell date-specified tickets only; teamLab
+          Borderless and Shibuya Sky&apos;s sunset slots are worth booking as soon as your dates are fixed, and Tokyo
+          Tower and Skytree can be bought on the day. The{" "}
           {ROW_COUNT} official prices are compared by city below — Tokyo, Osaka, Kyoto and the rest of Japan — with{" "}
           {A35_EXTRA_COUNT} more single-ticket pages linked under each city. For what these add up to across a whole trip, see the{" "}
           <Link href="/guides/money/japan-travel-budget" className={tools.inlineLink}>Japan travel budget</Link> and{" "}
@@ -897,29 +974,32 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
         {/* Headline tickets (task-jtk-20261118-03) */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The big tickets</span>
-          <h2 className={styles.sectionTitle}>How much are attraction tickets in Japan?</h2>
+          <h2 className={styles.sectionTitle}>How much do attractions cost in Japan in 2026?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ¥1,500 for Tokyo Tower up to ¥8,900–¥12,400 for a Tokyo Disney 1-Day Passport, with the deck and teamLab
-            tickets in between at ¥1,800–¥3,800. The price is the easy part; what decides your plans is the last two
-            columns — whether the gate sells anything, and when your date opens.
+            ¥1,500 for Tokyo Tower up to ¥8,400–¥11,900 for a USJ Studio Pass and ¥8,900–¥12,400 for a Tokyo Disney
+            1-Day Passport, with the deck and teamLab tickets in between at ¥1,800–¥3,800. The price is the easy part;
+            what decides your plans is the three booking columns — whether to book ahead, whether it sells out, and
+            whether the gate sells anything on the day.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Attraction", "Adult (official)", "Ticket on the day?", "When it opens / what sells out", "Book"].map((h) => (
+                    {["Attraction", "Adult (official)", "Book ahead?", "Sells out?", "Same-day ticket?", "Book"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td colSpan={5} style={{ fontSize: "0.9rem", background: "var(--paper-alt, #f6f5f2)" }}>
-                      <strong>Bottom line: what sells out is the sunset slots, the weekends and Ghibli.</strong> Shibuya
-                      Sky&apos;s sunset entries go first, teamLab warns its slots can sell out (in Kyoto especially on weekends and holidays), and
-                      both Ghibli venues sell nothing at the door — so book those the day your date opens, and buy the
-                      towers on the day.
+                    <td colSpan={6} style={{ fontSize: "0.9rem", background: "var(--paper-alt, #f6f5f2)" }}>
+                      <strong>
+                        Bottom line — what most people should book in advance: Tokyo Disney, Universal Studios Japan,
+                        Ghibli Park, the Ghibli Museum and teamLab Planets.
+                      </strong>{" "}
+                      None of the five sells a ticket at the gate. Book teamLab Borderless and a Shibuya Sky sunset slot
+                      once your dates are fixed; buy Tokyo Tower and Skytree on the day.
                     </td>
                   </tr>
                   {MAJOR_ROWS.map((row) => (
@@ -931,8 +1011,9 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
                         <span style={muted}>{row.ticket}</span>
                       </td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.9rem" }}>{row.adult}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.gate}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.sellOut}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.bookAhead}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.sellsOut}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.sameDay}</td>
                       <td style={{ fontSize: "0.82rem" }}>
                         {row.klookUrl ? (
                           <KlookLink
@@ -954,7 +1035,9 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Last checked: {MAJOR_CHECKED}</strong> (Ghibli Museum 2026-11-11). Official pages:{" "}
+            <strong>Last checked: {MAJOR_CHECKED}</strong> (Ghibli Park and Ghibli Museum: release rules as read on
+            2026-11-29 and 2026-11-11). Disney range for 9 Dec 2026 – 6 Mar 2027 and USJ range for 9 Dec 2026 – 9 Feb
+            2027, from each park&apos;s own price calendar. Official pages:{" "}
             {MAJOR_SOURCES.map((s, i) => (
               <span key={s.url}>
                 {i > 0 && " · "}
@@ -972,14 +1055,20 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
           </p>
         </section>
 
-        {/* R03 (29 Nov 2026): moved up to sit directly under the ticket table — the tickets above pay 2%, so the
-            same-day block carries the hotel and the Fuji day tour (6.5%), the subway and Osaka passes (5%) and Klook eSIM (20%). */}
-        <KlookTripPrep
-          label="Book on the same day"
-          heading="What to Book on the Same Day as Your Tickets"
-          intro="The tickets above fix your dates. These are the other parts of the same days that can be booked online before you fly:"
-          items={attractionPricesSameTripPrep}
-          headingLevel={3}
+        {/* F (task-jtk-20261208-03): directly under the 2% ticket table — the Fuji day tour (6.5%), the Tokyo
+            subway and Osaka passes (5%) and Klook eSIM (20%), as compact same-day cards. The longer hotel list
+            (attractionPricesSameTripPrep) moved below the advance-booking table. */}
+        <KlookSameDayCards
+          heading="Book before you go: the rest of the days your tickets fix"
+          cards={BOOK_BEFORE_CARDS}
+          footnote={
+            <>
+              The passes against single tickets are worked out in{" "}
+              <a href="#pass-or-single-tickets" className={tools.inlineLink}>Should I buy a city pass instead of single tickets?</a>{" "}
+              below, and the subway pass itself in the{" "}
+              <Link href="/guides/attractions/tokyo-subway-ticket" className={tools.inlineLink}>Tokyo Subway Ticket guide</Link>.
+            </>
+          }
         />
 
         {/* A29 (27 Nov 2026): the next step right under the answer — this page sent 0 affiliate_click
@@ -988,7 +1077,7 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Book ahead or not</span>
-          <h2 className={styles.sectionTitle}>Which Japan attractions need advance tickets?</h2>
+          <h2 className={styles.sectionTitle}>Which Japan attractions need advance booking?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Tokyo Disney, Universal Studios Japan, Ghibli Park, the Ghibli Museum and teamLab Planets do — book them
             before you fly. For the observation decks it is only for a sunset slot or to skip a counter fee, and most
@@ -1032,6 +1121,73 @@ export default function JapanAttractionTicketPricesPage({ updated }: { updated: 
             before you fix that day.
           </p>
         </section>
+
+        {/* F (task-jtk-20261208-03): the online-vs-counter question as its own H2, official prices read 9 Dec 2026. */}
+        <section id="online-vs-gate" className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Online or at the gate</span>
+          <h2 className={styles.sectionTitle}>Is it cheaper to buy attraction tickets online?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Sometimes, by ¥200 to ¥500 a ticket: Tokyo Skytree&apos;s counter adds ¥500, Shibuya Sky is ¥300 more at
+            the counter, and teamLab Borderless and Tokyo Tower&apos;s Top Deck Tour are ¥200 more on site. For Tokyo
+            Disney, USJ, Ghibli Park and teamLab Planets online is not the cheaper option but the only one, and Tokyo
+            Tower&apos;s Main Deck is ¥1,500 either way.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Ticket", "Online (official)", "At the counter", "Difference"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={4} style={{ fontSize: "0.9rem", background: "var(--paper-alt, #f6f5f2)" }}>
+                      <strong>Bottom line: buying online saves ¥200–¥500 at most; it is booking the slot that matters.</strong>
+                    </td>
+                  </tr>
+                  {ONLINE_VS_GATE.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider}>{row.name}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.online}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{row.gate}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.diff}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {MAJOR_CHECKED}</strong> on{" "}
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              shibuya-scramble-square.com
+            </a>
+            ,{" "}
+            <a href="https://en.tokyo-skytree.jp/ticket/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              tokyo-skytree.jp
+            </a>
+            ,{" "}
+            <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              teamlab.art
+            </a>{" "}
+            and{" "}
+            <a href="https://www.tokyotower.co.jp/fee/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              tokyotower.co.jp
+            </a>
+            . The full tables below carry the at-the-door price for every other attraction that publishes one.
+          </p>
+        </section>
+
+        <KlookTripPrep
+          label="Book on the same day"
+          heading="What to Book on the Same Day as Your Tickets"
+          intro="The tickets above fix your dates. These are the other parts of the same days that can be booked online before you fly:"
+          items={attractionPricesSameTripPrep}
+          headingLevel={3}
+        />
 
         {/* R03 (29 Nov 2026): the Tokyo day-cost question, from rows of the Tokyo table below. */}
         <section id="tokyo-sightseeing-day-cost" className={styles.comparisonSection}>
