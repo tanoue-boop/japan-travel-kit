@@ -820,7 +820,9 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>Booking window</span>
           <h2 className={styles.sectionTitle}>What Should I Book Before Visiting Kanazawa?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The Shirakawa-go bus or tour first, then the train and the hotel. Day 1 needs nothing booked.
+            The Shirakawa-go bus or tour first, then the train and the hotel. Day 1 needs nothing booked. The{" "}
+            <Link href="/guides/transport/shirakawa-go-bus" style={{ color: "var(--red)", fontWeight: 600 }}>Kanazawa to Shirakawa-go bus</Link>{" "}
+            runs 11 times a day each way, all reservation-only, with seats on sale one month ahead.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

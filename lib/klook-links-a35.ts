@@ -1057,3 +1057,14 @@ export const kenrokuenGardenTicket: KlookTour = {
   desc: "Admission to Kenrokuen, the landscape garden next to Kanazawa Castle Park",
   url: klookLink("https://www.klook.com/en-US/activity/205683-kenrokuen-garden-admission-ticket/"),
 };
+
+/**
+ * Task jtk-20261208-R08: the reserved-seat highway bus between Takayama and Shirakawa-go
+ * (Klook 187732, "One-Way Highway Bus Ticket: Takayama <> Shirakawa-go", confirmed live in
+ * the klook.com search index on 8 Dec 2026). Pass/transfer band (5%). No Klook price is printed.
+ */
+export const takayamaShirakawagoHighwayBusTicket: KlookTour = {
+  title: "One-way highway bus ticket: Takayama ⇄ Shirakawa-go",
+  desc: "A reserved seat on the direct highway bus between Takayama and Shirakawa-go, booked ahead",
+  url: klookLink("https://www.klook.com/en-US/activity/187732-one-way-highway-bus-ticket-takayama-shirakawa-go/"),
+};

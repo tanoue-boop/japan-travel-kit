@@ -248,7 +248,7 @@ const related = [
   { href: "/guides/attractions/nagano-2-day-itinerary", title: "2-Day Nagano Itinerary in Winter" },
   { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Jigokudani Snow Monkey Park: Tour or DIY" },
   { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa by Shinkansen" },
-  { href: "/guides/transport/shirakawa-go-bus", title: "Shirakawa-go Bus 2026: Fares & Tickets" },
+  { href: "/guides/transport/shirakawa-go-bus", title: "Shirakawa-go Bus 2026: Kanazawa & Takayama Timetable & Fare" },
   { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Light-Up 2027" },
   { href: "/guides/attractions/takayama-3-day-itinerary", title: "Takayama Itinerary 3 Days" },
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary" },
@@ -487,6 +487,8 @@ export default function HokurikuWinterItineraryPage({ updated }: { updated: Page
             Last checked: 2026-12-04 — timetable and fare on {ext(SKG_BUS_URL, "Hokutetsu's Shirakawa-go line page")}{" "}
             (Nohi Bus prints ¥2,900 from 1 December 2026 on {ext(NOHI_URL, "nouhibus.co.jp")}); light-up on{" "}
             {ext(LIGHTUP_URL, "shirakawa-go.gr.jp")} and {ext(LIGHTUP_BUS_URL, "Hokutetsu's light-up bus notice")}.
+            All 11 daily departures each way, how to book them and the Takayama leg are on the{" "}
+            <Link href="/guides/transport/shirakawa-go-bus">Kanazawa to Shirakawa-go bus</Link> timetable page.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shirakawagoGokayamaKanazawaBusTour.url} {...btn} className={styles.pickCta}>

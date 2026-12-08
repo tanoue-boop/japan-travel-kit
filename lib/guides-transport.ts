@@ -219,8 +219,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/shirakawa-go-bus",
     badge: "Bus",
-    title: "Shirakawa-go Bus 2026: Takayama & Kanazawa Fares, Tickets",
-    desc: "Nohi Bus from 1 December 2026: Takayama – Shirakawa-go ¥2,900 (about 50 min), Shirakawa-go – Kanazawa ¥2,900, Toyama ¥2,400.",
+    title: "Shirakawa-go Bus 2026: Kanazawa & Takayama Timetable & Fare",
+    desc: "Kanazawa – Shirakawa-go ¥2,900, 75–85 min, 11 buses a day, all reserved; Takayama – Shirakawa-go ¥2,900, about 50 min. JR Pass and light-up buses.",
     group: "fares",
     city: "other",
   },
