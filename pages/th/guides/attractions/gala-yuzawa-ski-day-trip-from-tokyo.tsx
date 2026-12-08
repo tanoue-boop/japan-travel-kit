@@ -42,6 +42,8 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 
 // Mirrors the English page (/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo) section by
 // section as of 2026-11-25 (task-jtk-20261125-TR03): same sections, tables, FAQ and Klook CTAs in
@@ -499,6 +501,9 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
       <div className={styles.content}>
         <Disclosure />
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         <section className={styles.bodySection}>
           <p className={styles.bodyText}><strong>GALA Yuzawa ฤดูกาล 2026-27 เปิด {SIGHTSEEING_OPEN}</strong> (ถึง 18 ธันวาคมเปิดเฉพาะกอนโดลาเพื่อชมวิว ยังเล่นสกีไม่ได้) และ<strong>ลานสกีเปิด {SLOPES_OPEN} ถึง {SLOPES_CLOSE}</strong> ตามปฏิทินของ GALA Yuzawa เอง <strong>ชินคันเซ็นขบวนตรงจากสถานีโตเกียวไป GALA Yuzawa ใช้เวลาเร็วที่สุด {FASTEST} ค่าโดยสารเที่ยวเดียว {FARE_ONE_WAY}</strong> (ตั๋วอิเล็กทรอนิกส์แบบระบุที่นั่ง ช่วงปกติ) ตามข้อมูลของ JR East และศูนย์บริการลานสกีอยู่ในอาคารสถานี</p>
           <p className={styles.bodyText}>JAPAN RAIL PASS, JR EAST PASS และ JR TOKYO Wide Pass ใช้กับรถไฟขบวนนี้ได้ทั้งหมด ส่วนแพ็กเกจ JR SKISKI ของ JR East รวมรถไฟไป-กลับกับบัตรลิฟต์สกี 1 วันในราคา {SKISKI_DAY} ตรวจสอบเมื่อ {OWN}</p>
@@ -571,6 +576,9 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             </>
           }
         />
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="gala" />
 
         <KlookSameDayCards heading="บริการที่ควรจองสำหรับทริปไป GALA Yuzawa" cards={sameDayCards} />
 

@@ -34,6 +34,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
 
 // Mirrors the English page (/guides/attractions/shirakawago-winter-light-up) section by section as
 // of 2026-11-26 (task-jtk-20261126-TR03): same sections, tables, FAQ and Klook CTAs in the same
@@ -321,6 +322,9 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
 
       <div className={styles.content}>
         <Disclosure />
+
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
 
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>

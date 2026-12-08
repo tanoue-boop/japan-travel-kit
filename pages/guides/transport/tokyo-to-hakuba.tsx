@@ -20,6 +20,8 @@ import {
   tokyoHakubaSameDayPrep,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
 /**
  * Tokyo to Hakuba, added 30 Nov 2026 (task-jtk-20261130-02).
@@ -279,6 +281,9 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
           </p>
         </div>
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>Quick Answer</span>
@@ -318,6 +323,9 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
             </div>
           </div>
         </div>
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="hakuba" />
 
         <KlookTripPrep
           headingLevel={3}

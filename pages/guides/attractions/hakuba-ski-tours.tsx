@@ -27,6 +27,8 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import EsimQuickLine from "../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
 /**
  * Hakuba as an overnight ski trip from Tokyo, for the reader searching "Hakuba Ski
@@ -378,6 +380,9 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
           </p>
         </div>
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         {/* Quick Answer Box */}
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
@@ -424,6 +429,9 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
         </div>
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="hakuba" />
 
         <WinterBookingTop
           heading="Which Hakuba Ski Trip Should You Book for 2026-27?"

@@ -33,6 +33,8 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-04 (task jtk-20261204-TR01): same sections, three tables, FAQ (5) and Klook CTAs in the
@@ -272,6 +274,9 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
       <div className={styles.content}>
         <Disclosure />
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>결론부터</span>
@@ -310,6 +315,9 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             </div>
           </div>
         </div>
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="nisekoTransfer" />
 
         <KlookSameDayCards
           heading="니세코 버스와 함께 무엇을 예약할까요?"

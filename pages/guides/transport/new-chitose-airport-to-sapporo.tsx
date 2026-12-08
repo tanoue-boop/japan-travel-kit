@@ -17,6 +17,8 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import EsimQuickLine from "../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
 /**
  * New Chitose Airport to Sapporo, added 28 Nov 2026 (task-jtk-20261128-02).
@@ -297,6 +299,9 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
           </p>
         </div>
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>Quick Answer</span>
@@ -341,6 +346,9 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
             </div>
           </div>
         </div>
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="chitose" />
 
         <EsimCtaTop />
 

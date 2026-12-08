@@ -5,6 +5,7 @@ import styles from "../styles/BestEsimJapan.module.css";
 import KlookLink from "./KlookLink";
 import { hreflangLinks } from "./Hreflang";
 import { EsimCtaBottom, EsimCtaTop } from "./EsimCta";
+import EsimQuickLine from "./EsimQuickLine";
 import { articleJsonLd } from "../lib/structured-data";
 import type { PageUpdated } from "../lib/page-dates";
 import type { KlookTour } from "../lib/klook-links";
@@ -77,6 +78,13 @@ export type ProductTicketGuideProps = {
    * that language. Left unset, every English page renders exactly as before.
    */
   locale?: TranslatedLocale;
+  /**
+   * Task jtk-20261208-P01: a one-line Simbye-first eSIM link right under the affiliate
+   * disclosure (the first screen), and a card block directly under the Quick Answer
+   * button. Both unset on every other page, which renders exactly as before.
+   */
+  quickEsim?: boolean;
+  underMainCta?: ReactNode;
 };
 
 /** The fixed words this component owns, per translated edition. English stays inline below. */
@@ -214,6 +222,8 @@ function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labe
           </div>
         )}
 
+        {p.quickEsim ? <EsimQuickLine /> : null}
+
         <section className={styles.bodySection}>
           {p.answer}
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -242,6 +252,8 @@ function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labe
             </KlookLink>
           </div>
         </div>
+
+        {p.underMainCta}
 
         <EsimCtaTop />
 

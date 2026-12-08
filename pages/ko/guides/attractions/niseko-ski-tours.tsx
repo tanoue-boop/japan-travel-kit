@@ -39,6 +39,7 @@ import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
 
 // Mirrors the English guide (pages/guides/attractions/niseko-ski-tours.tsx) as of 6 November 2026,
 // section for section. Every figure comes from that page; none was added for this edition.
@@ -328,6 +329,9 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
 
       <div className={styles.content}>
                 <Disclosure />
+
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
 
         {/* Answer first: the first body paragraph, ahead of the booking box. */}
         <section className={styles.bodySection}>

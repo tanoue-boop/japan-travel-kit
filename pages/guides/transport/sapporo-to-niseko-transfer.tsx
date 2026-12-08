@@ -19,6 +19,8 @@ import {
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import EsimQuickLine from "../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
 /**
  * Sapporo / New Chitose Airport to Niseko, added 28 Nov 2026 (task-jtk-20261128-02).
@@ -357,6 +359,9 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
           </p>
         </div>
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>Quick Answer</span>
@@ -403,6 +408,9 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             </div>
           </div>
         </div>
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="nisekoTransfer" />
 
         {/* Same-day cards directly under the shuttle CTA (task-jtk-20261207-04). */}
         <KlookSameDayCards

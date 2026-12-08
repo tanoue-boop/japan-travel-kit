@@ -13,8 +13,13 @@ import {
   nisekoResortShuttleBus,
   nisekoSkiSnowboardRental,
   yuzawaNakazatoLiftRental,
+  hakubaSkiSnowboardRental,
+  nisekoHirafuLiftPassBusTour,
+  rusutsuResortShuttleBus,
   type KlookSameDayCard,
 } from "../lib/klook-links";
+import { teineBusLiftTicket } from "../lib/klook-links-a35";
+import { iwapparaSkiDayTripTokyo, sakuraYuzawaStationRental } from "../lib/klook-links-p1208";
 import { klookFor } from "../lib/klook-locale";
 import type { Locale } from "../lib/i18n";
 
@@ -32,8 +37,16 @@ import type { Locale } from "../lib/i18n";
  * five languages carry the same cards. Every fact on a card is from the Klook
  * listing, confirmed through the www.klook.com index (see lib/klook-links.ts). No
  * prices. Translated pages get the edition's own Klook locale path via klookFor().
+ *
+ * Task jtk-20261208-P01 (8 Dec 2026) added five sets for the ski and airport pages that
+ * had no ski product under their main button — New Chitose to Sapporo, Sapporo to Niseko,
+ * the Niseko lift pass, the Hakuba pages and GALA Yuzawa (whose block under the lift
+ * ticket was the shinkansen and the TOKYO Wide Pass, the 2% band). Every card is a Klook
+ * activity (shuttle, lift + rental, rental or ski day tour), not a rail ticket; the Niseko
+ * shuttle booked at 5.00% on 7 Dec. The six new listings were live in the www.klook.com
+ * search index on 8 Dec 2026.
  */
-type Page = "winter" | "niseko" | "hokkaido7";
+type Page = "winter" | "niseko" | "hokkaido7" | "chitose" | "nisekoTransfer" | "nisekoLift" | "hakuba" | "gala";
 type Text = { kind: string; label: string; why: string; ctaLabel: string };
 type Product = { url: string; text: Record<Locale, Text> };
 
@@ -128,6 +141,66 @@ const P: Record<string, Product> = {
       th: { kind: "รถรับส่งสนามบิน", label: "รถรับส่งแบบรวมสนามบินนิวชิโตเสะ (ซัปโปโร)", ctaLabel: "ดูรถรับส่งสนามบิน →", why: "รถรับส่งแบบรวมระหว่างนิวชิโตเสะกับซัปโปโร หน้าสินค้ากำหนดเวลารับ 45 นาทีหลังเที่ยวบินในประเทศถึง และ 90 นาทีหลังเที่ยวบินระหว่างประเทศถึง" },
     },
   },
+  rusutsuShuttle: {
+    url: rusutsuResortShuttleBus.url,
+    text: {
+      en: { kind: "Airport transfer", label: "Rusutsu shuttle bus from New Chitose", ctaLabel: "Check the Rusutsu shuttle →", why: "A direct coach between New Chitose Airport, Sapporo and Rusutsu, stopping at the Rusutsu Resort Hotel and The Westin Rusutsu, with ski equipment and one bag per person included." },
+      ko: { kind: "공항 이동", label: "신치토세 공항–루스츠 셔틀버스", ctaLabel: "루스츠 셔틀 보기 →", why: "신치토세 공항·삿포로와 루스츠를 잇는 직행 버스로, 루스츠 리조트 호텔과 웨스틴 루스츠에서 타고 내리며 스키 장비와 1인 1개 짐이 포함됩니다." },
+      "zh-tw": { kind: "機場接送", label: "新千歲機場–留壽都接駁巴士", ctaLabel: "查看留壽都接駁 →", why: "新千歲機場、札幌與留壽都之間的直達巴士，停靠留壽都度假村飯店與留壽都威斯汀，含滑雪裝備與每人 1 件行李。" },
+      "zh-cn": { kind: "机场接送", label: "新千岁机场–留寿都接驳巴士", ctaLabel: "查看留寿都接驳 →", why: "新千岁机场、札幌与留寿都之间的直达巴士，停靠留寿都度假村酒店与留寿都威斯汀，含滑雪装备与每人 1 件行李。" },
+      th: { kind: "รถรับส่งสนามบิน", label: "รถบัสรับส่งนิวชิโตเสะ–รุสุทสึ", ctaLabel: "ดูรถรับส่งรุสุทสึ →", why: "รถบัสตรงระหว่างสนามบินนิวชิโตเสะ ซัปโปโร และรุสุทสึ จอดที่ Rusutsu Resort Hotel และ The Westin Rusutsu รวมอุปกรณ์สกีและกระเป๋า 1 ใบต่อคน" },
+    },
+  },
+  teineBusLift: {
+    url: teineBusLiftTicket.url,
+    text: {
+      en: { kind: "Ski day trip", label: "Sapporo Teine bus & lift ticket", ctaLabel: "Check the Teine ski day →", why: "The round-trip bus from Sapporo and a Sapporo Teine lift ticket in one booking — a ski day from the city on the first or last day of the trip." },
+      ko: { kind: "스키 당일치기", label: "삿포로 테이네 왕복 버스＋리프트권", ctaLabel: "테이네 스키 당일치기 보기 →", why: "삿포로 왕복 버스와 삿포로 테이네 리프트권을 한 번에 예약합니다. 여행 첫날이나 마지막 날 시내에서 다녀오는 스키 하루입니다." },
+      "zh-tw": { kind: "滑雪一日遊", label: "札幌手稻 來回巴士＋纜車券", ctaLabel: "查看手稻滑雪一日遊 →", why: "札幌來回巴士與札幌手稻纜車券一次訂好，適合在行程第一天或最後一天從市區出發滑雪一天。" },
+      "zh-cn": { kind: "滑雪一日游", label: "札幌手稻 往返巴士＋缆车券", ctaLabel: "查看手稻滑雪一日游 →", why: "札幌往返巴士与札幌手稻缆车券一次订好，适合在行程第一天或最后一天从市区出发滑雪一天。" },
+      th: { kind: "ทริปสกีวันเดียว", label: "รถบัสไปกลับ + ตั๋วลิฟต์ซัปโปโรเทเนะ", ctaLabel: "ดูทริปสกีเทเนะ →", why: "รถบัสไปกลับจากซัปโปโรและตั๋วลิฟต์ซัปโปโรเทเนะในการจองเดียว สำหรับวันเล่นสกีจากในเมืองในวันแรกหรือวันสุดท้ายของทริป" },
+    },
+  },
+  nisekoLiftBus: {
+    url: nisekoHirafuLiftPassBusTour.url,
+    text: {
+      en: { kind: "Ski day trip", label: "Niseko Grand Hirafu 6-hour lift pass + bus from Sapporo", ctaLabel: "Check the Niseko ski day →", why: "A 6-hour Grand Hirafu lift pass and the round-trip bus from central Sapporo in one booking, with ten pick-up points in the city and the return the same day." },
+      ko: { kind: "스키 당일치기", label: "니세코 그랑 히라후 6시간 리프트권＋삿포로 왕복 버스", ctaLabel: "니세코 스키 당일치기 보기 →", why: "그랑 히라후 6시간 리프트권과 삿포로 시내 왕복 버스를 한 번에 예약합니다. 시내 승차 지점이 10곳이고 당일에 돌아옵니다." },
+      "zh-tw": { kind: "滑雪一日遊", label: "二世谷 Grand Hirafu 6 小時纜車券＋札幌來回巴士", ctaLabel: "查看二世谷滑雪一日遊 →", why: "Grand Hirafu 6 小時纜車券與札幌市區來回巴士一次訂好，市區有 10 個上車地點，當天返回。" },
+      "zh-cn": { kind: "滑雪一日游", label: "二世谷 Grand Hirafu 6 小时缆车券＋札幌往返巴士", ctaLabel: "查看二世谷滑雪一日游 →", why: "Grand Hirafu 6 小时缆车券与札幌市区往返巴士一次订好，市区有 10 个上车地点，当天返回。" },
+      th: { kind: "ทริปสกีวันเดียว", label: "ตั๋วลิฟต์ Grand Hirafu 6 ชั่วโมง + รถบัสจากซัปโปโร", ctaLabel: "ดูทริปสกีนิเซโกะ →", why: "ตั๋วลิฟต์ Grand Hirafu 6 ชั่วโมงและรถบัสไปกลับจากใจกลางซัปโปโรในการจองเดียว มีจุดขึ้นรถในเมือง 10 จุด และกลับในวันเดียวกัน" },
+    },
+  },
+  hakubaRental: {
+    url: hakubaSkiSnowboardRental.url,
+    text: {
+      en: { kind: "Rental", label: "Hakuba ski & snowboard rental, 1–7 days", ctaLabel: "Check Hakuba rental →", why: "Skis or a snowboard with boots, bindings and poles, rented for one to seven days in Hakuba, with pick-up and drop-off offered." },
+      ko: { kind: "렌털", label: "하쿠바 스키·스노보드 렌털(1~7일)", ctaLabel: "하쿠바 렌털 보기 →", why: "스키 또는 스노보드와 부츠, 바인딩, 폴을 하쿠바에서 1~7일 빌리며, 픽업·반납 서비스가 있습니다." },
+      "zh-tw": { kind: "裝備租借", label: "白馬滑雪・單板裝備租借（1～7 天）", ctaLabel: "查看白馬裝備租借 →", why: "在白馬租雙板或單板、雪靴、固定器與雪杖 1～7 天，提供取送服務。" },
+      "zh-cn": { kind: "装备租赁", label: "白马滑雪及单板装备租赁（1～7 天）", ctaLabel: "查看白马装备租赁 →", why: "在白马租双板或单板、雪靴、固定器与雪杖 1～7 天，提供取送服务。" },
+      th: { kind: "เช่าอุปกรณ์", label: "เช่าชุดสกีและสโนว์บอร์ดฮาคุบะ 1–7 วัน", ctaLabel: "ดูร้านเช่าที่ฮาคุบะ →", why: "เช่าสกีหรือสโนว์บอร์ดพร้อมรองเท้า บินดิง และไม้โพลที่ฮาคุบะ 1–7 วัน มีบริการรับส่งอุปกรณ์" },
+    },
+  },
+  yuzawaRental: {
+    url: sakuraYuzawaStationRental.url,
+    text: {
+      en: { kind: "Rental", label: "Echigo-Yuzawa ski & snowboard rental (by the station)", ctaLabel: "Check the Yuzawa rental →", why: "A shop at the west exit of Echigo-Yuzawa Station; some plans include pick-up and drop-off at the resorts, and multi-day plans are sold." },
+      ko: { kind: "렌털", label: "에치고유자와 스키·스노보드 렌털(역 앞)", ctaLabel: "유자와 렌털 보기 →", why: "에치고유자와역 서쪽 출구의 대여점입니다. 일부 플랜은 스키장 픽업·반납이 포함되고 여러 날 플랜도 있습니다." },
+      "zh-tw": { kind: "裝備租借", label: "越後湯澤 滑雪・單板裝備租借（車站前）", ctaLabel: "查看湯澤裝備租借 →", why: "位於越後湯澤站西口的租借店；部分方案含雪場接送，也有多日方案。" },
+      "zh-cn": { kind: "装备租赁", label: "越后汤泽双板及单板装备租赁（车站前）", ctaLabel: "查看汤泽装备租赁 →", why: "位于越后汤泽站西口的租赁店；部分方案含雪场接送，也有多日方案。" },
+      th: { kind: "เช่าอุปกรณ์", label: "เช่าชุดสกีและสโนว์บอร์ดเอจิโกะยูซาวะ (หน้าสถานี)", ctaLabel: "ดูร้านเช่าที่ยูซาวะ →", why: "ร้านที่ทางออกฝั่งตะวันตกของสถานีเอจิโกะยูซาวะ บางแพ็กเกจมีรับส่งที่ลานสกี และมีแพ็กเกจหลายวัน" },
+    },
+  },
+  iwapparaDay: {
+    url: iwapparaSkiDayTripTokyo.url,
+    text: {
+      en: { kind: "Ski day tour", label: "Yuzawa Iwappara ski day trip from Tokyo", ctaLabel: "Check the Tokyo ski day tour →", why: "Round-trip transport from Tokyo to Iwappara, in the same Yuzawa valley as GALA, with ski rental as an option — the coach alternative if the shinkansen seats are gone." },
+      ko: { kind: "스키 당일 투어", label: "도쿄 출발 유자와 이왓파라 스키 당일치기", ctaLabel: "도쿄 출발 스키 투어 보기 →", why: "갈라와 같은 유자와 지역의 이왓파라까지 도쿄 왕복 교통이 포함되고 스키 렌털은 선택입니다. 신칸센 좌석이 없을 때의 버스 대안입니다." },
+      "zh-tw": { kind: "滑雪一日遊", label: "東京出發 湯澤岩原滑雪一日遊", ctaLabel: "查看東京出發滑雪行程 →", why: "含東京來回交通，前往與 GALA 同在湯澤的岩原滑雪場，滑雪裝備租借可加購；新幹線座位訂不到時的巴士選擇。" },
+      "zh-cn": { kind: "滑雪一日游", label: "东京出发 汤泽岩原滑雪一日游", ctaLabel: "查看东京出发滑雪行程 →", why: "含东京往返交通，前往与 GALA 同在汤泽的岩原滑雪场，滑雪装备租赁可加购；新干线座位订不到时的巴士选择。" },
+      th: { kind: "ทัวร์สกีวันเดียว", label: "ทริปสกีอิวัปปาระ ยูซาวะ จากโตเกียว", ctaLabel: "ดูทัวร์สกีจากโตเกียว →", why: "รวมการเดินทางไปกลับจากโตเกียวไปอิวัปปาระ ในยูซาวะเช่นเดียวกับ GALA เช่าอุปกรณ์สกีได้เป็นตัวเลือก เป็นทางเลือกรถบัสเมื่อที่นั่งชินคันเซ็นเต็ม" },
+    },
+  },
   esim: {
     url: klookEsim.url,
     text: {
@@ -144,6 +217,11 @@ const CARDS: Record<Page, string[]> = {
   winter: ["echigoRental", "nakazatoSet", "happoOne", "nisekoShuttle", "hakubaShuttle", "esim"],
   niseko: ["nisekoShuttle", "nisekoSet", "nisekoRental"],
   hokkaido7: ["asahiyama", "chitoseTransfer", "esim"],
+  chitose: ["nisekoShuttle", "rusutsuShuttle", "teineBusLift"],
+  nisekoTransfer: ["nisekoLiftBus", "nisekoRental"],
+  nisekoLift: ["nisekoShuttle", "nisekoRental", "nisekoLiftBus"],
+  hakuba: ["hakubaShuttle", "happoOne", "hakubaRental"],
+  gala: ["yuzawaRental", "iwapparaDay"],
 };
 
 const HEADING: Record<Page, Record<Locale, string>> = {
@@ -168,6 +246,41 @@ const HEADING: Record<Page, Record<Locale, string>> = {
     "zh-cn": "走冬季版本：旭山一日游与机场接送一起订",
     th: "ถ้าไปฤดูหนาว: จองทัวร์อาซาฮิยามะและรถรับส่งสนามบินไว้พร้อมกัน",
   },
+  chitose: {
+    en: "Skiing From New Chitose? The Resort Coaches and a Sapporo Ski Day",
+    ko: "신치토세에서 스키장으로: 리조트 직행 버스와 삿포로 스키 당일치기",
+    "zh-tw": "從新千歲去滑雪：雪場直達巴士與札幌滑雪一日遊",
+    "zh-cn": "从新千岁去滑雪：雪场直达巴士与札幌滑雪一日游",
+    th: "ไปเล่นสกีจากนิวชิโตเสะ: รถบัสตรงถึงรีสอร์ตและทริปสกีวันเดียวจากซัปโปโร",
+  },
+  nisekoTransfer: {
+    en: "Skiing Niseko From Sapporo? The Day Pass With the Bus, and the Rental",
+    ko: "삿포로에서 니세코 스키: 버스 포함 당일 리프트권과 장비 렌털",
+    "zh-tw": "從札幌去二世谷滑雪：含巴士的一日纜車券與裝備租借",
+    "zh-cn": "从札幌去二世谷滑雪：含巴士的一日缆车券与装备租赁",
+    th: "เล่นสกีนิเซโกะจากซัปโปโร: ตั๋วลิฟต์พร้อมรถบัสและการเช่าอุปกรณ์",
+  },
+  nisekoLift: {
+    en: "With the Lift Pass: the Airport Coach, the Rental and the Sapporo Day Option",
+    ko: "리프트권과 함께: 공항 버스, 장비 렌털, 삿포로 출발 당일 옵션",
+    "zh-tw": "和纜車券一起：機場巴士、裝備租借與札幌出發一日方案",
+    "zh-cn": "和缆车券一起：机场巴士、装备租赁与札幌出发一日方案",
+    th: "พร้อมบัตรลิฟต์: รถบัสสนามบิน การเช่าอุปกรณ์ และทริปวันเดียวจากซัปโปโร",
+  },
+  hakuba: {
+    en: "Hakuba Ski Trip: the Airport Coach, Bus + Lift + Rental, and Gear",
+    ko: "하쿠바 스키 여행: 공항 버스, 버스＋리프트＋렌털, 장비",
+    "zh-tw": "白馬滑雪：機場巴士、巴士＋纜車＋租借與裝備",
+    "zh-cn": "白马滑雪：机场巴士、巴士＋缆车＋租赁与装备",
+    th: "ทริปสกีฮาคุบะ: รถบัสสนามบิน รถบัส + ลิฟต์ + เช่าอุปกรณ์ และชุดสกี",
+  },
+  gala: {
+    en: "Skiing in Yuzawa: the Rental by the Station, or the Coach Day From Tokyo",
+    ko: "유자와 스키: 역 앞 장비 렌털, 또는 도쿄 출발 버스 당일치기",
+    "zh-tw": "湯澤滑雪：車站前的裝備租借，或東京出發巴士一日遊",
+    "zh-cn": "汤泽滑雪：车站前的装备租赁，或东京出发巴士一日游",
+    th: "เล่นสกีที่ยูซาวะ: เช่าอุปกรณ์หน้าสถานี หรือทัวร์รถบัสวันเดียวจากโตเกียว",
+  },
 };
 
 /** A link to an English-only guide, marked as English on the translated editions. */
@@ -176,6 +289,8 @@ function EnLink({ href, locale, children }: { href: string; locale: Locale; chil
 }
 
 function footnote(page: Page, locale: Locale): ReactNode {
+  // The P01 sets sit on pages whose own body already links the related guides.
+  if (page !== "winter" && page !== "niseko" && page !== "hokkaido7") return null;
   const nisekoHref = locale === "en" ? "/guides/attractions/niseko-ski-tours" : `/${locale}/guides/attractions/niseko-ski-tours`;
   const gala = "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo";
   const winterTours = "/guides/attractions/hokkaido-winter-tours";

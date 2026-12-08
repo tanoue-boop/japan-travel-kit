@@ -42,6 +42,8 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 
 // Mirrors the English page (/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo) section by
 // section as of 2026-11-25 (task-jtk-20261125-TR03): same sections, tables, FAQ and Klook CTAs in
@@ -503,6 +505,9 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
       <div className={styles.content}>
         <Disclosure />
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         {/* Lead (task jtk-20261204-R07): the whole answer before anything else, as on the English page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
@@ -580,6 +585,9 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             </>
           }
         />
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="gala" />
 
         <KlookSameDayCards heading="GALA 湯澤一日遊的搭配預訂推薦" cards={sameDayCards} />
 

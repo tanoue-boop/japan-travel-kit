@@ -29,6 +29,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 
 /**
  * Niseko as the thing you book rather than the place you read about, written
@@ -491,6 +492,9 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
           </p>
         </div>
+
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
 
         <WinterBookingTop
           heading="Which Niseko Ski Tours Should You Book for Winter 2026-27?"

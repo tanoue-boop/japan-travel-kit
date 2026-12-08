@@ -19,6 +19,8 @@ import {
 } from "../../../lib/klook-links";
 import { hakubaGoryu47LiftRental } from "../../../lib/klook-links-a35";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import EsimQuickLine from "../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
 /**
  * Where to Stay in Hakuba, added 30 Nov 2026 (task-jtk-20261130-02).
@@ -296,6 +298,9 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
           </p>
         </div>
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         <div className={styles.verdictBox}>
           <div className={styles.verdictHeader}>
             <span className={styles.verdictLabel}>Quick Answer</span>
@@ -335,6 +340,9 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
             </div>
           </div>
         </div>
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="hakuba" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { nisekoLiftTicketGearDelivery, nisekoSkiSnowboardRental, nisekoResortShuttleBus } from "../../../lib/klook-links";
@@ -47,6 +48,9 @@ const ext = (href: string, label: string) => (
 export default function NisekoLiftTicketPage({ updated }: { updated: PageUpdated }) {
   return (
     <ProductTicketGuide
+      // Task jtk-20261208-P01: Simbye-first eSIM line on the first screen, ski cards under the main CTA.
+      quickEsim
+      underMainCta={<WinterSkiSameDayCards page="nisekoLift" />}
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Niseko lift pass"

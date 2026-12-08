@@ -35,6 +35,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { PRICES } from "../../../../lib/attraction-prices";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
 
 // Mirrors the English page (/guides/attractions/kawaguchiko-day-trip-from-tokyo) section by
 // section as of 2026-11-29 (task-jtk-20261129-TR03): same sections, tables, FAQ (5 in FAQPage +
@@ -386,6 +387,9 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>從新宿高速巴士總站（Busta新宿）到河口湖站的高速巴士約 1 小時 45 分，單程 ¥2,200（線上付款 ¥2,000），首班車 06:45，河口湖出發的末班車為 20:15。直通 JR 與富士急行線的特急列車「富士回遊」（Fuji Excursion）從新宿到河口湖最快 1 小時 53 分，¥4,200，每天 4 班，全車指定席。東京出發的河口湖一日遊行程一天約走 5 個景點，例如新倉山淺間公園（忠靈塔）、大石公園與忍野八海，自由行則可安排兩、三個景點。票價與時間為{NOW}於富士急巴士、京王與富士急行確認。</p>
         </section>
+
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
 
         <KlookSameDayCards
           heading="預訂這趟行程：一日遊或巴士、湖畔住一晚，以及行動數據"

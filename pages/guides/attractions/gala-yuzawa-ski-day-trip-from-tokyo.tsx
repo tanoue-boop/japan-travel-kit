@@ -28,6 +28,8 @@ import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 import { hreflangLinks } from "../../../components/Hreflang";
+import EsimQuickLine from "../../../components/EsimQuickLine";
+import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
 
 /**
  * GALA Yuzawa as a day out of Tokyo, written for the reader searching "Gala
@@ -773,6 +775,9 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
           </p>
         </div>
 
+        {/* One Simbye-first eSIM line on the first screen (task jtk-20261208-P01). */}
+        <EsimQuickLine />
+
         {/* Lead paragraph (task jtk-20261204-R07): the whole answer before anything else. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
@@ -889,6 +894,9 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             </>
           }
         />
+
+        {/* Ski cards under the main CTA (task jtk-20261208-P01). */}
+        <WinterSkiSameDayCards page="gala" />
 
         <KlookSameDayCards
           heading="What to Book for the Same GALA Day"
