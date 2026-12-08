@@ -11,6 +11,8 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   hokurikuArchPass,
+  jrEastPass,
+  klookEsim,
   jrTokyoWidePass,
   jrKansaiAreaPass3276,
   jrKansaiMiniPass,
@@ -89,8 +91,8 @@ const PASS_CHECKED = checkedLabel("2026-10-26");
  * pre-revision prices as what the official website still charges. The "before" column is JNTO's
  * record of the announcement, labelled as such in the table footnote.
  */
-// First read 30 Oct 2026; re-read unchanged on 12 Nov, 19 Nov (R04) and 29 Nov 2026 (R07), the date shown.
-const PRICE_CHECKED = checkedLabel("2026-11-29");
+// First read 30 Oct 2026; re-read unchanged on 12 Nov, 19 Nov (R04), 29 Nov (R07) and 8 Dec 2026 (R02), the date shown.
+const PRICE_CHECKED = checkedLabel("2026-12-08");
 
 /**
  * 12 Nov 2026 (task-jtk-20261112-R05, rank fix for "jr pass price" / "jr rail pass price").
@@ -175,8 +177,40 @@ const PRICE_CHECKED = checkedLabel("2026-11-29");
  * official channel rather than a wrong figure, and tokyo-kyoto 13970 is smartEX's own Nozomi
  * price. The table on this page uses smartEX throughout.
  */
-const TODAY_ISO = "2026-11-29";
+/**
+ * 8 Dec 2026 (task-jtk-20261208-R02, rank fix 5: the price change itself is the subject).
+ * Title and H1 now lead with "New Prices from Oct 1"; the question H2s are the four the task set.
+ * Read on 8 December 2026:
+ *   japanrailpass.net/en/purchase/price/        both tables unchanged (online ¥50,000 / ¥80,000 /
+ *                                               ¥100,000, overseas agency ¥53,000 / ¥84,000 / ¥105,000)
+ *   global.jr-central.co.jp/en/news/_pdf/2026/0001.pdf
+ *                                               the JR Group release of 9 April 2026 itself: current vs
+ *                                               new price for all twelve passes, "for purchases made on
+ *                                               or after October 1, 2026" (local time where bought), and
+ *                                               online prices "will remain unchanged for a limited time";
+ *                                               the end of that freeze "will be announced ... as soon as
+ *                                               it is decided". Until now the page quoted JNTO for this.
+ *   smart-ex.jp service_fares_reserved.pdf      unchanged ("As of April 1, 2025"): Tokyo–Kyoto ¥13,650,
+ *                                               Tokyo–Shin-Osaka ¥14,200, Tokyo–Hiroshima ¥18,710,
+ *                                               Kyoto–Hiroshima ¥11,100, Shin-Osaka–Hiroshima ¥10,220
+ *   jreast.co.jp eastpass / hokurikuarch / tokyowidepass   ¥35,000 (5 days) / ¥50,000 (10 days);
+ *                                               ¥35,000 (7 days); ¥16,000 (3 days); child half
+ *   westjr.co.jp westqr/kansaiarea, pass/kansai_wide        ¥2,700 / ¥4,700 / ¥5,500 / ¥6,700
+ *                                               (1–4 days); ¥12,000 (5 days)
+ */
+const TODAY_ISO = "2026-12-08";
 const TODAY = checkedLabel(TODAY_ISO);
+const RELEASE_URL = "https://global.jr-central.co.jp/en/news/_pdf/2026/0001.pdf";
+
+/** "How much is a train pass in Japan?" — the JR companies' own prices, read TODAY. */
+const trainPassRows = [
+  { pass: "JAPAN RAIL PASS (nationwide), Ordinary", price: "¥53,000 (agency) / ¥50,000 (official site)", days: "7 days", href: "#jr-pass-price-table", where: "All JR lines and most shinkansen" },
+  { pass: "JR EAST PASS", price: "¥35,000 / ¥50,000", days: "5 / 10 days", href: "/guides/transport/jr-east-pass", where: "Tohoku, Niigata, Nagano, Kanto" },
+  { pass: "Hokuriku Arch Pass", price: "¥35,000", days: "7 days", href: "/guides/transport/hokuriku-arch-pass", where: "Tokyo → Kanazawa → Kyoto/Osaka" },
+  { pass: "JR TOKYO Wide Pass", price: "¥16,000", days: "3 days", href: "/guides/transport/tokyo-wide-pass", where: "Kanto day trips (Nikko, Karuizawa, Kawaguchiko)" },
+  { pass: "Kansai WIDE Area Pass", price: "¥12,000", days: "5 days", href: "/guides/transport/kansai-wide-area-pass", where: "Kansai plus Shin-Osaka–Okayama shinkansen" },
+  { pass: "WEST QR Kansai Area Pass", price: "¥2,700 / ¥4,700 / ¥5,500 / ¥6,700", days: "1 / 2 / 3 / 4 days", href: "/guides/attractions/kansai-area-pass", where: "Kyoto, Osaka, Nara, Kobe, HARUKA" },
+];
 
 function LastChecked({ date = TODAY_ISO, sources }: { date?: string; sources: { label: string; href: string }[] }) {
   return (
@@ -465,16 +499,21 @@ const faqItems: { q: string; a: string; links?: { href: string; label: string }[
     a: `The adult Ordinary JR Pass costs ¥53,000 for 7 days, ¥84,000 for 14 days and ¥105,000 for 21 days from a JR-designated agency abroad, the prices in force since 1 October 2026 (up from ¥50,000, ¥80,000 and ¥100,000); the Green Car pass is ¥74,000, ¥116,000 and ¥147,000, and children aged 6 to 11 pay about half. The JR Group's own website still sells the same passes for ¥50,000, ¥80,000 and ¥100,000 (Green ¥70,000, ¥110,000 and ¥140,000) and publishes no end date for that. Read on japanrailpass.net, ${TODAY}.`,
   },
   {
-    q: "How much is the JR Pass for children?",
-    a: `A child JR Pass costs ¥27,000 for 7 days, ¥42,000 for 14 days and ¥53,000 for 21 days in an Ordinary car from a JR-designated agency (Green Car ¥37,000, ¥58,000 and ¥74,000), and ¥25,000, ¥40,000 and ¥50,000 on the official website (Green ¥35,000, ¥55,000 and ¥70,000). The JR Group counts children as aged 6 to 11 at the time of use; 12 and over pay the adult price, though a child who is 11 on the payment or Exchange Order issue date keeps the child price. Read on japanrailpass.net, ${TODAY}.`,
+    q: "Did the JR Pass price go up?",
+    a: `Yes, on 1 October 2026 (local time where you buy), by ¥3,000 to ¥7,000, about 5 to 6 per cent: the 7-day Ordinary pass went from ¥50,000 to ¥53,000, 14 days from ¥80,000 to ¥84,000 and 21 days from ¥100,000 to ¥105,000; Green Car went from ¥70,000 / ¥110,000 / ¥140,000 to ¥74,000 / ¥116,000 / ¥147,000. The rise applies to passes bought from an overseas agency. The JR Group's release of 9 April 2026 says prices on its own online purchasing service "will remain unchanged for a limited time", and the end of that freeze will be announced when decided. Read ${TODAY}.`,
   },
   {
-    q: "How much is the Green Car JR Pass?",
-    a: `The Green Car JR Pass costs ¥74,000 for 7 days, ¥116,000 for 14 days and ¥147,000 for 21 days from a JR-designated agency since 1 October 2026, ¥21,000 to ¥42,000 more than the Ordinary pass, and ¥70,000, ¥110,000 and ¥140,000 on the JR Group's own website. Child Green passes are ¥37,000, ¥58,000 and ¥74,000 (agency) or ¥35,000, ¥55,000 and ¥70,000 (official site). Read ${TODAY}.`,
+    q: "Is the JR Pass still worth it after the price increase?",
+    a: `Not for the usual first trip. Tokyo → Kyoto → Osaka → Hiroshima → Tokyo costs ¥43,160 in one-way smartEX Hikari and Sakura fares plus the JR local fare Kyoto–Osaka, less than both the ¥53,000 agency price and the ¥50,000 official-site price of the 7-day pass. The pass pays when a week holds two long returns from Tokyo, such as Hiroshima and Kanazawa (¥66,220). Fares read on smart-ex.jp and westjr.co.jp, ${TODAY}.`,
   },
   {
-    q: "Do you pay extra for the Nozomi with a JR Pass?",
-    a: `Yes. The pass does not cover the Nozomi or Mizuho; a pass holder buys a NOZOMI MIZUHO Ticket for each ride, ¥4,180 Tokyo–Nagoya, ¥4,960 Tokyo–Kyoto or Tokyo–Shin-Osaka, ¥6,500 Tokyo–Hiroshima and ¥4,960 Shin-Osaka–Hakata, the same price for reserved, non-reserved and Green seats. It is sold only in Japan, from one month before the day of travel. The Hikari, Kodama and Sakura on the same lines need nothing extra. Read on japanrailpass.net, ${TODAY}.`,
+    q: "What is cheaper than the JR Pass?",
+    a: `Single shinkansen tickets for one or two long trips (Tokyo–Kyoto is ¥13,650 one way on smartEX's Hikari price), or a regional JR pass when the trip stays in one area: the JR EAST PASS ¥35,000 for 5 days, the Hokuriku Arch Pass ¥35,000 for 7 days, the JR TOKYO Wide Pass ¥16,000 for 3 days, the Kansai WIDE Area Pass ¥12,000 for 5 days and the WEST QR Kansai Area Pass from ¥2,700 for 1 day. Prices read on jreast.co.jp and westjr.co.jp, ${TODAY}.`,
+    links: [
+      { href: "/guides/transport/jr-east-pass", label: "JR East Pass" },
+      { href: "/guides/transport/hokuriku-arch-pass", label: "Hokuriku Arch Pass" },
+      { href: "/guides/transport/tokyo-wide-pass", label: "JR Tokyo Wide Pass" },
+    ],
   },
   {
     q: "Where is the cheapest place to buy a JR Pass?",
@@ -487,9 +526,9 @@ const faqItems: { q: string; a: string; links?: { href: string; label: string }[
   },
 ];
 
-const TITLE = "JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table";
+const TITLE = "JR Pass Price 2026: New Prices from Oct 1 (¥53,000 7-Day)";
 const DESC =
-  "JR Pass price 2026: ¥53,000 for 7 days, ¥84,000 for 14 and ¥105,000 for 21 since 1 Oct; Green, child and official-site prices (¥50,000) in one table.";
+  "JR Pass price 2026: new prices from 1 Oct, ¥53,000 for 7 days (was ¥50,000), ¥84,000 for 14, ¥105,000 for 21. Green, child, old vs new and is it worth it.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/transport/jr-pass-guide") } });
 
@@ -543,7 +582,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport", item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "JR Pass Guide", item: "https://www.japan-travel-kit.com/guides/transport/jr-pass-guide" },
+                { "@type": "ListItem", position: 4, name: "JR Pass Price 2026", item: "https://www.japan-travel-kit.com/guides/transport/jr-pass-guide" },
               ],
             }),
           }}
@@ -565,7 +604,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>JR Pass Guide</span>
+          <span className={styles.breadCurrent}>JR Pass Price 2026</span>
         </div>
       </div>
 
@@ -576,14 +615,14 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            JR Pass Price 2026: ¥53,000 (7 Days) <br />– Full Price Table
+            JR Pass Price 2026: New Prices from Oct 1 <br />(¥53,000 7-Day)
           </h1>
           <p className={styles.heroSubtitle}>
             Every JAPAN RAIL PASS price after the 1 October 2026 revision — 7, 14 and 21 days, Ordinary and
             Green, adult and child — and where the old price is still on sale.
           </p>
           <div className={styles.heroBadges}>
-            {["7, 14 & 21 Days", "Adult & Child", "Old vs New Price"].map((t) => (
+            {["Old vs New Prices", "Adult & Child", "Break-Even Routes"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -600,15 +639,16 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              Since the price revision of 1 October 2026, the JR Pass costs ¥53,000 for 7 days, ¥84,000 for 14
-              days and ¥105,000 for 21 days in an Ordinary car (child ¥27,000, ¥42,000 and ¥53,000), and ¥74,000,
-              ¥116,000 and ¥147,000 in the Green Car (child ¥37,000, ¥58,000 and ¥74,000), bought from a
-              JR-designated agency.
+              The JR Pass price went up on 1 October 2026: from a JR-designated agency the 7-, 14- and 21-day
+              passes now cost ¥53,000, ¥84,000 and ¥105,000 in an Ordinary car (child ¥27,000, ¥42,000 and
+              ¥53,000) and ¥74,000, ¥116,000 and ¥147,000 in the Green Car (child ¥37,000, ¥58,000 and ¥74,000).
             </strong>{" "}
-            The JR Group&apos;s own website still sells every pass at the pre-revision price, ¥50,000 for the
-            7-day Ordinary, and has published no end date for it. A Tokyo → Kyoto → Osaka → Hiroshima → Tokyo
-            loop costs {yen(LOOP_HIROSHIMA)} in smartEX Hikari and Sakura fares, so the 7-day pass does not pay
-            for it at either price. Prices from japanrailpass.net and smart-ex.jp, checked {TODAY}.
+            That is ¥3,000 to ¥7,000 more than the old ¥50,000, ¥80,000 and ¥100,000 (Green ¥70,000, ¥110,000
+            and ¥140,000), while the JR Group&apos;s own website still sells every pass at the old price
+            &ldquo;for a limited time&rdquo;, with no end date announced. A Tokyo → Kyoto → Osaka → Hiroshima →
+            Tokyo loop costs {yen(LOOP_HIROSHIMA)} in smartEX Hikari and Sakura fares, so the 7-day pass does not
+            pay for it at either price. Prices from japanrailpass.net, the JR Group&apos;s 9 April 2026 release and
+            smart-ex.jp, checked {TODAY}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
             {/* P01 (29 Nov 2026): the Kansai Area Pass (Klook 5% band) leads; the JR Pass and shinkansen buttons (2%) stay below it. */}
@@ -706,7 +746,63 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           <LastChecked
             sources={[
               { label: "JAPAN RAIL PASS prices (JR Group)", href: "https://japanrailpass.net/en/purchase/price/" },
-              { label: "JNTO: 2026 price increase", href: "https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/" },
+              { label: "JR Group release, 9 April 2026 (PDF)", href: RELEASE_URL },
+            ]}
+          />
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
+            How much is a train pass in Japan?
+          </h3>
+          <p className={styles.bodyText}>
+            <strong>A nationwide JR Pass is ¥53,000 for 7 days (¥50,000 on the official site); a regional JR pass
+            costs ¥2,700 to ¥50,000</strong>, from a one-day Kansai Area Pass to a 10-day JR EAST PASS. The
+            regional passes did not change on 1 October 2026, so the gap to the nationwide pass is wider than it
+            was. Each pass has its own page with the coverage map and the worth-it sums.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Pass (adult, Ordinary)", "Price", "Length", "Where it goes"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Answer</td>
+                    <td colSpan={3} style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>
+                      Whole of Japan: ¥53,000 for 7 days. One region: ¥35,000 or less for the JR East, Hokuriku
+                      Arch, Tokyo Wide and Kansai passes.
+                    </td>
+                  </tr>
+                  {trainPassRows.map((row) => (
+                    <tr key={row.pass}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>
+                        {row.href.startsWith("#") ? row.pass : <Link href={row.href}>{row.pass}</Link>}
+                      </td>
+                      <td style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--sumi)" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.days}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.where}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Children aged 6 to 11 pay half on the five regional passes; JR Pass child prices are in the table
+            above. Kansai Area Pass prices from 19 December
+            2025 for the 1-, 2- and 4-day versions, as JR West lists them.
+          </p>
+          <LastChecked
+            sources={[
+              { label: "JR EAST PASS", href: "https://www.jreast.co.jp/en/multi/pass/eastpass.html" },
+              { label: "Hokuriku Arch Pass", href: "https://www.jreast.co.jp/en/multi/pass/hokurikuarch.html" },
+              { label: "JR TOKYO Wide Pass", href: "https://www.jreast.co.jp/en/multi/pass/tokyowidepass.html" },
+              { label: "Kansai WIDE Area Pass", href: "https://www.westjr.co.jp/global/en/ticket/pass/kansai_wide/" },
+              { label: "WEST QR Kansai Area Pass", href: "https://www.westjr.co.jp/global/en/ticket/westqr/kansaiarea/" },
             ]}
           />
           {/* R07 (29 Nov 2026): the regional passes (Klook 5%) beside the JR Pass (2%), directly under the price table. */}
@@ -727,14 +823,16 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           </p>
           <KlookSameDayCards heading="Book With Your JR Pass" cards={jrPassSameDayCards} />
 
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
-            Did the JR Pass price go up in October 2026?
-          </h3>
+          <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>
+            Did the JR Pass price go up?
+          </h2>
           <p className={styles.bodyText}>
             <strong>Yes, by ¥3,000 to ¥7,000 — about 5 to 6 per cent across the range — on 1 October 2026,
-            local time where you buy.</strong> The JR Group announced it on 9 April 2026 (JNTO&apos;s notice of
-            20 April 2026). The table below is the whole revision: what each pass cost until 30 September 2026,
-            what an agency charges for it now, and what the official site is still charging.
+            local time where you buy: the 7-day Ordinary pass went from ¥50,000 to ¥53,000.</strong> The JR
+            Group announced it on 9 April 2026, the first revision since October 2023, and the same release says
+            prices on its online purchasing service &ldquo;will remain unchanged for a limited time&rdquo;. The
+            table below is the whole revision: what each pass cost until 30 September 2026, what an agency
+            charges for it now, and what the official site is still charging.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -769,14 +867,16 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Adult price first, child (6–11) in brackets. The last two columns are the JR Group&apos;s own two
             price tables on japanrailpass.net, read {PRICE_CHECKED} — one for an Exchange Order issued at an
-            overseas sales office, one for buying online. The &ldquo;until 30 Sep 2026&rdquo; column is JNTO&apos;s
-            record of the JR Group announcement of the revision, since the official page only ever shows
-            today&apos;s price. The official page carries no revision notice and no deadline of its own; its
-            only caveat is that &ldquo;prices are subject to change&rdquo;, in which case &ldquo;the price
+            overseas sales office, one for buying online. The &ldquo;until 30 Sep 2026&rdquo; column is the
+            &ldquo;current price&rdquo; column of the JR Group&apos;s release of 9 April 2026, since the official
+            price page only ever shows today&apos;s price. The release promises to announce the end of the online
+            price freeze &ldquo;as soon as it is decided&rdquo;; none had been announced on {TODAY}. The price
+            page&apos;s only caveat is that &ldquo;prices are subject to change&rdquo;, in which case &ldquo;the price
             indicated as of purchasing online or issuing the Exchange Order will apply&rdquo;.
           </p>
           <LastChecked
             sources={[
+              { label: "JR Group release: Price Changes for the Japan Rail Pass (PDF)", href: RELEASE_URL },
               { label: "JAPAN RAIL PASS prices (JR Group)", href: "https://japanrailpass.net/en/purchase/price/" },
               { label: "JNTO: 2026 price increase", href: "https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/" },
             ]}
@@ -800,8 +900,8 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           <p className={styles.bodyText}>
             <strong>On the JR Group&apos;s own site, yes — as things stand on {PRICE_CHECKED}.</strong> The
             online column above is the pre-revision price, and the JR Group has published no closing date for
-            it; JNTO describes the arrangement as the official website holding the pre-October prices &ldquo;for
-            a limited time&rdquo;. Treat it as exactly that. The price that applies is the one shown on the day
+            it; its own release of 9 April 2026 says online prices &ldquo;will remain unchanged for a limited
+            time&rdquo; and that the end will be announced once decided. Treat it as exactly that. The price that applies is the one shown on the day
             you pay — the official page says so in as many words — so it is not a rate you can reserve and come
             back to. From an overseas agency the old price is already gone: that channel moved on 1 October,
             local time where you buy.
@@ -900,7 +1000,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
         {/* Worth it — rebuilt 29 Nov 2026 (R07) as whole routes, one-way smartEX / JR West fares summed. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Worth it?</span>
-          <h2 className={styles.sectionTitle}>Is the JR Pass worth it at the new price?</h2>
+          <h2 className={styles.sectionTitle}>Is the JR Pass still worth it after the price increase?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Not for the usual first trip: Tokyo → Kyoto → Osaka → Hiroshima → Tokyo costs{" "}
             {yen(LOOP_HIROSHIMA)} in one-way fares, {yen(PASS_7 - LOOP_HIROSHIMA)} less than the ¥53,000 7-day
@@ -1095,12 +1195,34 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
               </ul>
             </div>
           </div>
+          {/* R02 (8 Dec 2026): the pass decision ends here, so the passes (Klook 5%) and the eSIM (20%) sit directly under it. */}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
+            <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Buy-it list? JR Pass on Klook →
+            </KlookLink>
+            <KlookLink href={jrEastPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              North of Tokyo? JR East Pass →
+            </KlookLink>
+            <KlookLink href={hokurikuArchPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Tokyo–Kanazawa–Osaka? Hokuriku Arch Pass →
+            </KlookLink>
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kansai only? Kansai Area Pass →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Japan eSIM for seat bookings on the go →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Klook links pay us a commission at no extra cost to you. Klook&apos;s prices change by date and
+            currency, so the only prices on this page are the JR companies&apos; own.
+          </p>
         </section>
 
         {/* Alternatives */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>If you skip it</span>
-          <h2 className={styles.sectionTitle}>What are cheaper alternatives to the JR Pass?</h2>
+          <h2 className={styles.sectionTitle}>What is cheaper than the JR Pass?</h2>
           <p className={styles.bodyText}>
             <strong>Single shinkansen tickets for one or two long trips, or a regional pass when the trip stays
             in one area</strong> — the{" "}

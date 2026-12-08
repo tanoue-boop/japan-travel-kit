@@ -740,7 +740,8 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             On a trip as far as Aomori, yes: Tokyo → Sendai → Shin-Aomori and back costs {LOOP_TOTAL} on single
             tickets against {PASS_5} for the 5-day pass, a saving of {LOOP_SAVING}. The 7-day JR Pass (¥50,000 online,
             ¥53,000 through an agency) only beats it once Kyoto or Osaka is on the route, because the JR East Pass does
-            not cover the Tokaido Shinkansen.
+            not cover the Tokaido Shinkansen. Every length, Green Car and child price is in our{" "}
+            <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> table, old against new.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -848,7 +849,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             guide
             ({WIDE_CHECKED}); JAPAN RAIL PASS overseas-agency prices since 1 October 2026 from our{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--text)", fontWeight: 600 }}>
-              JR Pass guide
+              JR Pass price 2026
             </Link>
             .
           </p>
@@ -1028,7 +1029,7 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </Link>
             {[
               { href: "/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ¥16,000 Price, Map & Worth It?" },
-              { href: "/guides/transport/jr-pass-guide", title: "JR Pass Cost 2026: New Prices & Is It Worth It?" },
+              { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: New Prices from Oct 1 (¥53,000 7-Day)" },
               { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa Shinkansen (2026): Time, Price, Passes" },
               { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): Price and Is It Worth It?" },
               { href: "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "Tokyo to GALA Yuzawa 2026-27: Direct Shinkansen, Time & Fare" },

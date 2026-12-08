@@ -421,7 +421,9 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
             the fastest{" "}
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima bullet train</Link>, JR
             Central timetable, 27 Nov 2026). The
-            7-day JR Pass is now <strong>¥50,000</strong> online and leaves out the Nozomi, so a Tokyo–Kyoto return
+            7-day JR Pass is now <strong>¥50,000</strong> online (¥53,000 from an overseas agency since 1 October
+            2026, in our{" "}
+            <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> table) and leaves out the Nozomi, so a Tokyo–Kyoto return
             (¥27,940) and even a Tokyo–Kyoto–Hiroshima–Tokyo loop (¥45,270) cost less as single tickets. Fares
             checked on smart-ex.jp and japanrailpass.net, 17 Nov 2026.
           </p>
@@ -994,7 +996,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: New Prices from Oct 1 (¥53,000 7-Day)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

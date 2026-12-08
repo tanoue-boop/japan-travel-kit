@@ -1261,7 +1261,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Price 2026: ¥53,000 (7 Days) – Full Price Table</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: New Prices from Oct 1 (¥53,000 7-Day)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

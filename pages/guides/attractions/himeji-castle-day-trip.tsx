@@ -826,7 +826,7 @@ export default function HimejiCastleDayTripPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Pass Cost 2026: New Prices &amp; Is It Worth It?</p>
+                <p className={styles.relatedTitle}>JR Pass Price 2026: New Prices from Oct 1 (¥53,000 7-Day)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
