@@ -1,104 +1,199 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { jrWestAllAreaPass } from "../../../lib/klook-links-a35";
-import { hiroshimaMiyajimaJoinDayTour, kanazawaKenrokuenHigashiChayaDayTour, amanohashidateIneFullDayTour } from "../../../lib/klook-links";
-import { JRWEST_CHECKED_ISO, JRWEST_PASS_BASE, jrWestBuyRows, jrWestRuleRows } from "../../../lib/jrwest-pass-facts";
+import { jrWestAllAreaPass, jrKansaiHokurikuAreaPass } from "../../../lib/klook-links-a35";
+import {
+  hiroshimaMiyajimaJoinDayTour,
+  kanazawaKenrokuenHigashiChayaDayTour,
+  amanohashidateIneFullDayTour,
+  jrSanyoSaninAreaPass,
+  jrKansaiHiroshimaAreaPass,
+  jrHarukaUrl,
+  klookEsim,
+} from "../../../lib/klook-links";
+import { JRWEST_PASS_BASE, jrWestBuyRows, jrWestRuleRows } from "../../../lib/jrwest-pass-facts";
 
-// Task jtk-20261127-A35. Every figure is from JR West's own page for the pass,
-// read by node fetch on 27 Nov 2026: JRWEST_PASS_BASE + "all/". The other passes
-// compared below were read the same day from their own JR West / JR Central pages.
+// Task jtk-20261127-A35 built the page. Rank pass jtk-20261208-R07: every figure below
+// was re-read by node fetch on 8 Dec 2026.
+//  - JR West pass page (OFFICIAL; westjr.co.jp/global/en/ticket/pass/all/ redirects here):
+//    7-day ¥26,000 / child ¥13,000; Sanyo Shinkansen Shin-Osaka ⇔ Hakata and Hokuriku
+//    Shinkansen Tsuruga ⇔ Joetsu-Myoko, reserved and non-reserved, no train type excluded;
+//    "Trains below cannot be used" lists only the Tokaido and Kyushu Shinkansen; HARUKA,
+//    THUNDERBIRD, KUROSHIO, KONOTORI, YAKUMO; IR Ishikawa / Ainokaze / Hapi-Line through
+//    trips; Miyajima ferry; WEST JAPAN JR BUS local routes; rules and buying blocks.
+//  - Sibling pages: sanyo_sanin ¥23,000 / ¥11,500 (7), kansai_hiroshima ¥17,000 / ¥8,500 (5),
+//    kansai_hokuriku ¥19,000 / ¥9,500 (7), other/hokuriku-arch-pass ¥35,000 / ¥17,500 (7),
+//    other/ssnk (Sanyo-San'in Northern Kyushu Pass) ¥26,000 / ¥13,000 (7; Kyushu Shinkansen
+//    Hakata ⇔ Kumamoto and Nishi-Kyushu Takeo-Onsen ⇔ Nagasaki, no Hokuriku).
+//  - HOKURIKU One-way Ticket (visitor discount): Kyoto City → Kanazawa ¥6,500, Osaka City →
+//    Kanazawa ¥8,000. HARUKA One-way Ticket: Kansai Airport → Kyoto ¥2,700.
+//  - Smart EX table (SMARTEX), NOZOMI/MIZUHO reserved, regular season: Shin-Osaka–Hiroshima
+//    ¥10,750, Hiroshima–Hakata ¥9,430, Shin-Osaka–Hakata ¥15,820.
+//  - japanrailpass.net price page: 7-day Ordinary ¥50,000 online / ¥53,000 via an overseas
+//    agency; NOZOMI and MIZUHO need a special ticket for pass holders.
+// No Klook price is printed.
 const ROUTE = "/guides/transport/jr-west-all-area-pass";
-const CHECKED = checkedLabel(JRWEST_CHECKED_ISO);
+const CHECKED_ISO = "2026-12-08";
+const CHECKED = checkedLabel(CHECKED_ISO);
 const OFFICIAL = `${JRWEST_PASS_BASE}all/`;
+const SIBLINGS = `${JRWEST_PASS_BASE}`;
+const ARCH = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/";
+const SSNK = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/ssnk/";
+const HOKURIKU_OW = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/hokuriku/";
+const HARUKA_OW = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/";
+const SMARTEX = "https://tickets.jr-odekake.net/shohindb/view/consumer/tokutoku/detail.html?shnId=126000198&depArea=02";
+const JRP_PRICE = "https://japanrailpass.net/en/purchase/price/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+const srcStyle = { color: "var(--text-muted)" } as const;
+
+function Src({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener" style={srcStyle}>
+      {children}
+    </a>
+  );
+}
+
+const lastChecked = (sources: { href: string; label: string }[]) => (
+  <>
+    Last checked: {CHECKED_ISO} —{" "}
+    {sources.map((s, i) => (
+      <span key={s.href}>
+        {i ? ", " : ""}
+        <Src href={s.href}>{s.label}</Src>
+      </span>
+    ))}
+    .
+  </>
+);
+
+const OFFICIAL_SRC = { href: OFFICIAL, label: "JR West, JR-WEST All Area Pass" };
+
+const chooseCtas = [
+  { href: jrWestAllAreaPass.url, label: "JR-WEST All Area Pass on Klook →" },
+  { href: jrSanyoSaninAreaPass.url, label: "Sanyo-San'in Area Pass on Klook →" },
+  { href: jrKansaiHokurikuAreaPass.url, label: "Kansai-Hokuriku Area Pass on Klook →" },
+  { href: jrKansaiHiroshimaAreaPass.url, label: "Kansai-Hiroshima Area Pass on Klook →" },
+  { href: jrHarukaUrl, label: "HARUKA from Kansai Airport on Klook →" },
+  { href: klookEsim.url, label: "Japan eSIM on Klook →" },
+];
 
 export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdated }) {
   return (
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Transport", href: "/guides/transport" }}
-      crumb="JR West All Area Pass"
-      title="JR West All Area Pass 2026: Price, Coverage & How to Buy"
-      description="The JR-WEST All Area Pass is ¥26,000 for 7 days (child ¥13,000): Sanyo Shinkansen to Hakata plus Hokuriku Shinkansen, no Tokaido. How to buy it on Klook."
-      h1={<>JR West All Area Pass 2026: <br />Price, Coverage &amp; How to Buy</>}
-      subtitle="One seven-day JR West pass from Kansai Airport to Hakata and up to Kanazawa and Toyama — what it covers, what it does not, and how to buy it before you fly."
-      badges={[`Checked ${CHECKED}`, "¥26,000 · 7 days", "Foreign visitors only"]}
+      crumb="JR-WEST All Area Pass"
+      title="JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It"
+      description="JR-WEST All Area Pass price: ¥26,000 for 7 days (child ¥13,000). Map of what it covers from Hakata to Kanazawa, Nozomi included, worth it vs the JR Pass."
+      h1="JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It"
+      subtitle="One seven-day JR West pass from Hakata through Hiroshima and Kansai up to Kanazawa and Toyama — the price, the map of what it covers, the break-even maths and which JR West pass to buy instead."
+      badges={[`Checked ${CHECKED}`, "7 consecutive days", "Foreign visitors only"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            The JR-WEST All Area Pass costs <strong>¥26,000 for adults and ¥13,000 for children (6–11)</strong> and
-            runs for <strong>7 consecutive days</strong>. It covers the Sanyo Shinkansen between Shin-Osaka and Hakata,
-            the Hokuriku Shinkansen between Tsuruga and Joetsu-Myoko, reserved seats on limited expresses such as
-            the HARUKA, THUNDERBIRD, KUROSHIO, KONOTORI and YAKUMO, JR West local lines, the JR Miyajima ferry and
-            West Japan JR Bus local routes. It does <strong>not</strong> cover the Tokaido Shinkansen (Shin-Osaka to
-            Tokyo) or the Kyushu Shinkansen beyond Hakata.
+            The JR-WEST All Area Pass costs <strong>¥26,000 for adults and ¥13,000 for children (6–11) for 7
+            consecutive days</strong>. It covers JR West from Hakata through Hiroshima and Kansai to Kanazawa and
+            Toyama: the <strong>Sanyo Shinkansen Shin-Osaka–Hakata with Nozomi and Mizuho included</strong>, the{" "}
+            <strong>Hokuriku Shinkansen Tsuruga–Joetsu-Myoko</strong>, the HARUKA, THUNDERBIRD and other limited
+            expresses.
           </p>
           <p className={styles.bodyText}>
-            Book it as an exchange order from an agency such as Klook before you fly and swap it for the pass at a
-            JR West station with your passport, or reserve it on JR-WEST ONLINE TRAIN RESERVATION from one month
-            ahead. Only foreign passport holders entering Japan as Temporary Visitors can use it. Prices from JR
-            West&apos;s pass page, checked {CHECKED}.
+            A week of Kansai Airport → Kyoto → Kanazawa → Osaka → Hiroshima → Hakata costs ¥37,380 on single tickets,
+            so the pass saves ¥11,380. Choose the ¥50,000 (online) 7-day JAPAN RAIL PASS only when Tokyo is in the same
+            week, because the All Area Pass does not cover the Tokaido Shinkansen to Tokyo. JR West&apos;s pass page,
+            checked {CHECKED}.
           </p>
         </>
       }
-      main={{ href: jrWestAllAreaPass.url, label: "Check the JR West All Area Pass on Klook →" }}
+      main={{ href: jrWestAllAreaPass.url, label: "Check the JR-WEST All Area Pass on Klook →" }}
       stats={[
         { label: "Adult / child (6–11)", value: "¥26,000 / ¥13,000" },
         { label: "Validity", value: "7 consecutive days" },
-        { label: "Shinkansen covered", value: "Sanyo (Shin-Osaka–Hakata), Hokuriku (Tsuruga–Joetsu-Myoko)" },
-        { label: "Not covered", value: "Tokaido Shinkansen, Kyushu Shinkansen" },
+        { label: "Shinkansen covered", value: "Sanyo (Shin-Osaka–Hakata, Nozomi incl.), Hokuriku (Tsuruga–Joetsu-Myoko)" },
+        { label: "Not covered", value: "Tokaido Shinkansen to Tokyo, Kyushu Shinkansen" },
       ]}
       verdict={
         <>
-          <strong>In short:</strong> buy it for a week that uses both ends of JR West — Hiroshima or Hakata on
-          one side, Kanazawa or Toyama on the other. If your week only runs one way from Osaka, a smaller JR West
-          pass covers it for less: ¥23,000 to Hakata, ¥19,000 to Kanazawa and Toyama, ¥12,000 as far as Okayama.
+          <strong>In short:</strong> buy it for a week that reaches both ends of JR West — Hiroshima or Hakata on
+          one side, Kanazawa or Toyama on the other. One end only: the Sanyo-San&apos;in Area Pass (¥23,000) or the
+          Kansai-Hokuriku Area Pass (¥19,000). Tokyo in the same week: the JAPAN RAIL PASS.
         </>
       }
       sections={[
         {
           label: "Price",
-          title: "How much is the JR West All Area Pass?",
+          title: "How much is the JR-WEST All Area Pass?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              One length, one price: ¥26,000 for seven consecutive days. Age is set on the day the exchange order is
-              issued or the pass is bought, and up to two children aged 1–5 ride free with each pass holder if they
-              do not take a reserved seat of their own.
+              <strong>¥26,000 for an adult and ¥13,000 for a child, for 7 consecutive days — the only length.</strong>{" "}
+              JR West shows one price whether you reserve on JR-WEST ONLINE TRAIN RESERVATION or buy an exchange order
+              from an agency, and the price is set by the purchase date, not the date you use it.
             </p>
           ),
           table: {
             head: ["Pass", "Adult (12+)", "Child (6–11)", "Days"],
-            rows: [["JR-WEST All Area Pass", "¥26,000", "¥13,000", "7 consecutive"]],
+            rows: [
+              ["Short answer: JR-WEST All Area Pass", "¥26,000", "¥13,000", "7 consecutive"],
+              ["Children aged 1–5", "Free", "Up to two per pass holder without their own reserved seat", "—"],
+              ["Refund before first use", "Price minus 10% (min. ¥220)", "Same rule", "None once started"],
+            ],
             note: (
               <>
-                JR West, JR-WEST All Area Pass page, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
-                Klook sells the same pass at its own price; open the listing for the figure on your date.
+                {lastChecked([OFFICIAL_SRC])} Klook sells the exchange order at its own price; open the listing for
+                your date.
               </>
             ),
           },
+          ctas: [{ href: jrWestAllAreaPass.url, label: "Book the JR-WEST All Area Pass on Klook →" }],
         },
         {
-          label: "Coverage",
-          title: "What does the JR West All Area Pass cover?",
+          label: "Map",
+          title: "What does the All Area Pass cover (map)?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              It is the only JR West pass that puts both of JR West&apos;s shinkansen lines in one week. Seats on
-              both shinkansen can be reserved or non-reserved; on a train that is reserved-only, you need a seat
-              reservation before boarding (free with the pass).
+              <strong>All of JR West&apos;s rail network: Hakata to Kansai on the Sanyo Shinkansen, Kansai to Kanazawa
+              and Toyama via Tsuruga, plus the San&apos;in coast and Wakayama.</strong> The table runs the map from west
+              to east; JR West&apos;s own map is on the{" "}
+              <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>official pass page</a>.
+            </p>
+          ),
+          table: {
+            head: ["Area on the map", "Main stops", "How the pass gets you there"],
+            rows: [
+              ["Short answer: Hakata ⇔ Kansai ⇔ Kanazawa / Toyama in one pass", "Hakata, Hiroshima, Okayama, Osaka, Kyoto, Kanazawa, Toyama", "Sanyo Shinkansen, THUNDERBIRD, Hokuriku Shinkansen"],
+              ["Fukuoka (west end)", "Hakata (Kokura on the way)", "Sanyo Shinkansen; Kyushu Shinkansen south of Hakata not covered"],
+              ["Hiroshima & Yamaguchi", "Hiroshima, Miyajima, Shin-Yamaguchi", "Sanyo Shinkansen, JR Miyajima Ferry"],
+              ["San'in coast", "Tottori, Matsue, Izumo, Hagi", "YAKUMO from Okayama and other limited expresses"],
+              ["Okayama & Himeji", "Okayama, Himeji", "Sanyo Shinkansen and local lines"],
+              ["Kansai", "Kansai Airport, Osaka, Kyoto, Nara, Kobe, Kinosaki Onsen, Shirahama", "HARUKA, KONOTORI, KUROSHIO, local and special rapid trains"],
+              ["Hokuriku (east end)", "Tsuruga, Fukui, Kanazawa, Toyama", "THUNDERBIRD to Tsuruga, Hokuriku Shinkansen Tsuruga ⇔ Joetsu-Myoko"],
+              ["Outside the map", "Tokyo, Nagoya, Kumamoto, Kagoshima", "Tokaido and Kyushu Shinkansen are not covered"],
+            ],
+            note: <>{lastChecked([OFFICIAL_SRC])}</>,
+          },
+        },
+        {
+          label: "Trains",
+          title: "Which trains does it cover — is the Nozomi included?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              <strong>Yes: JR West does not exclude any train type on the Sanyo Shinkansen, so the Nozomi and Mizuho
+              are covered between Shin-Osaka and Hakata.</strong> Seats can be reserved or non-reserved; on an
+              all-reserved train, reserve a seat (free) before boarding.
             </p>
           ),
           table: {
             head: ["Service", "Covered?", "Detail"],
             rows: [
-              ["Sanyo Shinkansen", "Yes", "Shin-Osaka ⇔ Hakata, reserved and non-reserved seats"],
+              ["Short answer: Sanyo Shinkansen incl. Nozomi & Mizuho", "Yes", "Shin-Osaka ⇔ Hakata, reserved and non-reserved seats"],
               ["Hokuriku Shinkansen", "Yes", "Tsuruga ⇔ Joetsu-Myoko, reserved and non-reserved; GranClass and Green cars need extra tickets"],
               ["Limited expresses", "Yes", "Reserved seats on the HARUKA, THUNDERBIRD, KUROSHIO, KONOTORI, YAKUMO and others"],
               ["JR West local, rapid and special rapid trains", "Yes", "Paid “A Seat” cars are charged separately"],
@@ -108,64 +203,127 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
               ["Tokaido Shinkansen", "No", "Shin-Osaka ⇔ Tokyo"],
               ["Kyushu Shinkansen", "No", "Hakata ⇔ Kagoshima-Chuo"],
             ],
-            note: <>JR West, JR-WEST All Area Pass page, checked {CHECKED}.</>,
+            note: <>{lastChecked([OFFICIAL_SRC])}</>,
           },
         },
         {
-          label: "Which pass",
-          title: "JR West All Area Pass vs the smaller JR West passes",
+          label: "Worth it",
+          title: "Is it worth it vs the JR Pass?",
           body: (
             <>
+              <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+                <strong>Yes for a west-only week that reaches both Kanazawa and Hiroshima or Hakata: it is ¥11,380
+                under single tickets and ¥24,000 under the online JAPAN RAIL PASS.</strong> The single tickets below
+                are the cheapest a visitor can buy — JR West&apos;s HARUKA and HOKURIKU One-way Tickets for visitors and
+                Smart EX online shinkansen prices — so the saving is the smallest it will be.
+              </p>
               <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-                The All Area Pass is the sum of the regional passes. If one of the rows below already contains your
-                whole route, that pass is cheaper. The ¥3,000 step up from the{" "}
-                <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>{" "}
-                (¥23,000, Hakata and the San&apos;in coast but no Kanazawa) buys the Hokuriku side; the ¥7,000 step up from the Kansai-Hokuriku pass buys everything west of Okayama.
-                Only Kansai and Hiroshima, no Hakata or Kanazawa? The five-day{" "}
-                <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>JR Kansai-Hiroshima Area Pass</Link>{" "}
-                is ¥17,000 — ¥9,000 less than this pass. Staying between Okayama, Kinosaki Onsen and Shirahama, the{" "}
-                <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>{" "}
-                is ¥12,000 for five days.
+                The national pass costs ¥50,000 online (¥53,000 through an overseas agency) for 7 days and needs a
+                separate special ticket for the Nozomi and Mizuho; the All Area Pass includes them. The JR Pass wins
+                only when the same week adds Tokyo, Nagoya or Kyushu south of Hakata — see the{" "}
+                <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass price guide</Link>.
               </p>
             </>
           ),
           table: {
-            head: ["Pass", "Adult", "Days", "Reaches"],
+            head: ["Trip (adult, one way each leg)", "Single tickets", "All Area Pass", "Result"],
             rows: [
-              ["JR-WEST All Area Pass", "¥26,000", "7", "Hakata, Hiroshima, San'in, Kansai, Kanazawa, Toyama"],
-              ["Sanyo-San'in Area Pass", "¥23,000", "7", "Hakata, Hiroshima, Okayama, Tottori, Matsue, Kansai — no Hokuriku"],
-              ["Kansai-Hokuriku Area Pass", "¥19,000", "7", "Kansai, Fukui, Kanazawa, Toyama, Okayama — no Hiroshima"],
-              ["Kansai-San'in Area Pass", "¥18,000", "7", "Kansai, Okayama, Tottori, Matsue, Hagi"],
-              ["Kansai-Hiroshima Area Pass", "¥17,000", "5", "Kansai, Okayama, Hiroshima, Miyajima ferry — no Hakata"],
-              ["Kansai WIDE Area Pass", "¥12,000", "5", "Kansai, Okayama, Takamatsu, Kinosaki Onsen, Tottori, Shirahama"],
+              ["Short answer: Kansai Airport → Kyoto → Kanazawa → Osaka → Hiroshima → Hakata", "¥37,380", "¥26,000", "Pass ¥11,380 cheaper"],
+              ["Kansai Airport → Kyoto, HARUKA One-way Ticket", "¥2,700", "Included", "—"],
+              ["Kyoto → Kanazawa, HOKURIKU One-way Ticket (THUNDERBIRD + Hokuriku Shinkansen)", "¥6,500", "Included", "—"],
+              ["Kanazawa → Osaka, HOKURIKU One-way Ticket", "¥8,000", "Included", "—"],
+              ["Shin-Osaka → Hiroshima, Sanyo Shinkansen (Smart EX)", "¥10,750", "Included", "—"],
+              ["Hiroshima → Hakata, Sanyo Shinkansen (Smart EX)", "¥9,430", "Included", "—"],
+              ["Same week on a 7-day JAPAN RAIL PASS", "¥50,000 online / ¥53,000 agency", "¥26,000", "All Area ¥24,000 cheaper; JR Pass also needs the Nozomi special ticket"],
+              ["Shin-Osaka ⇄ Hakata return only", "¥31,640", "¥26,000", "Pass ¥5,640 cheaper; the ¥23,000 Sanyo-San'in pass is cheaper still"],
+              ["Kansai Airport → Kyoto → Kanazawa → Osaka only", "¥17,200", "¥26,000", "Singles ¥8,800 cheaper"],
             ],
-            note: <>Each pass&apos;s own JR West page, checked {CHECKED}.</>,
+            note: (
+              <>
+                {lastChecked([
+                  OFFICIAL_SRC,
+                  { href: HARUKA_OW, label: "JR West, HARUKA One-way Ticket" },
+                  { href: HOKURIKU_OW, label: "JR West, HOKURIKU One-way Ticket" },
+                  { href: SMARTEX, label: "JR West, Smart EX prices (NOZOMI/MIZUHO reserved, regular season)" },
+                  { href: JRP_PRICE, label: "JAPAN RAIL PASS prices" },
+                ])}{" "}
+                The Osaka → Shin-Osaka hop between the Kanazawa and Hiroshima legs is not counted.
+              </>
+            ),
           },
         },
         {
-          label: "Buying",
-          title: "How do I buy the JR West All Area Pass?",
+          label: "Which pass",
+          title: "Which JR West pass should I buy?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              JR West lists three routes. Buying from Klook is the first one: you get an exchange order, and the pass
-              itself is printed when you exchange it in Japan with your passport.
+              <strong>Match the pass to the two ends of your week.</strong> Hakata and Kanazawa: this pass. Hakata or
+              Matsue but no Kanazawa: the{" "}
+              <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>.
+              Kanazawa but no Hiroshima: the{" "}
+              <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
+              Hiroshima and back in five days: the{" "}
+              <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>.
+              Arriving in Tokyo and leaving from Osaka via Kanazawa: the{" "}
+              <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>. Kansai
+              only: the{" "}
+              <Link href="/guides/transport/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link> or the{" "}
+              <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>.
+            </p>
+          ),
+          table: {
+            head: ["Pass", "Adult / child", "Days", "Range"],
+            rows: [
+              ["Short answer: Hakata and Kanazawa in one week → JR-WEST All Area Pass", "¥26,000 / ¥13,000", "7", "Hakata, Hiroshima, San'in, Kansai, Kanazawa, Toyama"],
+              ["Sanyo-San'in Area Pass", "¥23,000 / ¥11,500", "7", "Hakata, Hiroshima, Okayama, Tottori, Matsue, Kansai — no Hokuriku"],
+              ["Sanyo-San'in Northern Kyushu Pass", "¥26,000 / ¥13,000", "7", "As above plus Kyushu Shinkansen to Kumamoto and Nagasaki — no Hokuriku"],
+              ["Kansai-Hokuriku Area Pass", "¥19,000 / ¥9,500", "7", "Kansai, Fukui, Kanazawa, Toyama, Okayama — no Hiroshima"],
+              ["Kansai-Hiroshima Area Pass", "¥17,000 / ¥8,500", "5", "Kansai, Okayama, Hiroshima, Miyajima ferry — no Hakata"],
+              ["Hokuriku Arch Pass (JR East + JR West)", "¥35,000 / ¥17,500", "7", "Tokyo ⇔ Kanazawa ⇔ Kyoto ⇔ Osaka in one line"],
+            ],
+            note: (
+              <>
+                {lastChecked([
+                  OFFICIAL_SRC,
+                  { href: SIBLINGS, label: "JR-WEST RAIL PASS pages" },
+                  { href: SSNK, label: "Sanyo-San'in Northern Kyushu Pass" },
+                  { href: ARCH, label: "Hokuriku Arch Pass" },
+                ])}
+              </>
+            ),
+          },
+          ctas: chooseCtas,
+        },
+        {
+          label: "Buying",
+          title: "How do I buy the JR-WEST All Area Pass?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              <strong>Buy an exchange order from an agency such as Klook, or reserve on JR-WEST ONLINE TRAIN
+              RESERVATION from one month ahead.</strong> Either way, the pass itself is issued in Japan against your
+              passport.
             </p>
           ),
           table: {
             head: ["Where", "What you get", "Then"],
             rows: jrWestBuyRows,
-            note: <>JR West, pass page &ldquo;Purchasing a Rail Pass&rdquo;, checked {CHECKED}.</>,
+            note: <>{lastChecked([OFFICIAL_SRC])}</>,
           },
           ctas: [{ href: jrWestAllAreaPass.url, label: "Book the exchange order on Klook →" }],
         },
         {
           label: "Rules",
-          title: "Who can use the JR West All Area Pass, and what are the rules?",
-          body: null,
+          title: "Who can use the JR-WEST All Area Pass, and what are the rules?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              <strong>Only foreign passport holders entering Japan as Temporary Visitors.</strong> Seat reservations
+              are free; from the seventh, they are made at a JR ticket office.
+            </p>
+          ),
           table: {
             head: ["Rule", "What JR West says"],
             rows: jrWestRuleRows,
-            note: <>JR West, JR-WEST All Area Pass page, checked {CHECKED}.</>,
+            note: <>{lastChecked([OFFICIAL_SRC])}</>,
           },
         },
       ]}
@@ -181,39 +339,34 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
           <Link href="/guides/attractions/hiroshima-2-day-itinerary" style={linkStyle}>Hiroshima 2 day itinerary</Link>{" "}
           and{" "}
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" style={linkStyle}>Kanazawa 2 day itinerary</Link>{" "}
-          cover the two ends of the pass, and the{" "}
+          cover the two ends of the pass, the{" "}
+          <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={linkStyle}>Osaka to Hiroshima shinkansen</Link>{" "}
+          guide has the times, and the{" "}
           <Link href="/guides/attractions/japan-14-day-itinerary" style={linkStyle}>Japan 14 day itinerary</Link>{" "}
-          shows where a seven-day regional pass fits inside a longer trip. If you also need Tokyo, compare the
-          national pass in our{" "}
-          <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>JR Pass guide</Link>, and the{" "}
-          <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>{" "}
-          for a Tokyo–Kanazawa–Osaka line. For one way only, see the{" "}
-          <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>{" "}
-          or the{" "}
-          <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
-          {" "}Along the way, <Link href="/guides/attractions/matsue-castle-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Matsue Castle</Link> is ¥1,200 for adults and <Link href="/guides/attractions/okayama-castle-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Okayama Castle</Link> ¥500 (¥800 with Korakuen Garden).
+          shows where a seven-day regional pass fits inside a longer trip.
+          {" "}Along the way, <Link href="/guides/attractions/matsue-castle-tickets" style={linkStyle}>Matsue Castle</Link> is ¥1,200 for adults and <Link href="/guides/attractions/okayama-castle-tickets" style={linkStyle}>Okayama Castle</Link> ¥500 (¥800 with Korakuen Garden).
         </p>
       }
       faq={[
         {
-          q: "How much is the JR West All Area Pass?",
-          a: `¥26,000 for adults and ¥13,000 for children aged 6 to 11, for 7 consecutive days. JR West's pass page, checked ${CHECKED}.`,
+          q: "How much is the JR-WEST All Area Pass?",
+          a: `¥26,000 for adults and ¥13,000 for children aged 6 to 11, for 7 consecutive days — the only length. Children aged 1–5 ride free without their own reserved seat. JR West's pass page, checked ${CHECKED}.`,
         },
         {
-          q: "Does the JR West All Area Pass cover the Hokuriku Shinkansen?",
-          a: "Yes, between Tsuruga and Joetsu-Myoko, in reserved or non-reserved ordinary seats. It does not cover the Hokuriku Shinkansen between Joetsu-Myoko and Tokyo, which is JR East.",
+          q: "What does the JR-WEST All Area Pass cover?",
+          a: "All of JR West: the Sanyo Shinkansen from Shin-Osaka to Hakata (Nozomi and Mizuho included), the Hokuriku Shinkansen from Tsuruga to Joetsu-Myoko, limited expresses such as the HARUKA, THUNDERBIRD and YAKUMO, local trains, the Miyajima ferry and West Japan JR Bus local routes. Not the Tokaido Shinkansen to Tokyo or the Kyushu Shinkansen.",
         },
         {
-          q: "Can I ride the Nozomi with the JR West All Area Pass?",
-          a: "The pass covers the Sanyo Shinkansen between Shin-Osaka and Hakata without naming train types, so seats on that line are covered. The Tokaido Shinkansen between Shin-Osaka and Tokyo is not covered by this pass at all.",
+          q: "Is the JR-WEST All Area Pass worth it vs the JR Pass?",
+          a: "For a week that stays in western Japan, yes. Kansai Airport → Kyoto → Kanazawa → Osaka → Hiroshima → Hakata costs ¥37,380 on single tickets, against ¥26,000 for the pass and ¥50,000 online for the 7-day JAPAN RAIL PASS. The JR Pass is the one to buy only when Tokyo is in the same week.",
         },
         {
-          q: "Can residents of Japan use the JR West All Area Pass?",
-          a: "No. It is for holders of a foreign passport entering Japan as a Temporary Visitor (短期滞在). Japanese nationals cannot use it, including those with permanent residence abroad.",
+          q: "Which JR West pass should I buy?",
+          a: "Hakata and Kanazawa in one week: the All Area Pass (¥26,000). Hakata or Matsue without Kanazawa: the Sanyo-San'in Area Pass (¥23,000). Kanazawa without Hiroshima: the Kansai-Hokuriku Area Pass (¥19,000). Hiroshima and back: the 5-day Kansai-Hiroshima Area Pass (¥17,000). Tokyo to Osaka via Kanazawa: the Hokuriku Arch Pass (¥35,000).",
         },
         {
-          q: "How many seat reservations can I make with the pass?",
-          a: "Seat reservations are free. The first six can be made at a ticket machine; from the seventh, reservations must be made at a JR ticket office.",
+          q: "Can I ride the Nozomi with the JR-WEST All Area Pass?",
+          a: "Yes. JR West does not exclude any train type on the Sanyo Shinkansen between Shin-Osaka and Hakata, so the Nozomi and Mizuho are covered, reserved or non-reserved. The Tokaido Shinkansen between Shin-Osaka and Tokyo is not covered at all.",
         },
       ]}
       related={[
@@ -225,7 +378,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
       banner={{
         title: "Seven days, both shinkansen lines",
         desc: "Book the exchange order before you fly, then swap it for the pass at a JR West station with your passport.",
-        label: "View the JR West All Area Pass →",
+        label: "View the JR-WEST All Area Pass →",
       }}
     />
   );

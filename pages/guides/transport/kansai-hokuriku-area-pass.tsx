@@ -59,6 +59,9 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           <strong>In short:</strong> the pass for a trip that flies into Kansai and goes up to Kanazawa or Toyama
           and back. If you arrive in Tokyo and leave from Osaka, the Hokuriku Arch Pass covers that line instead;
           if Kanazawa is a side trip from Nagoya with Takayama and Shirakawa-go, look at the Takayama-Hokuriku pass.
+          Adding Hiroshima or Hakata to the same week? The{" "}
+          <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>{" "}
+          (¥26,000, 7 days) adds the Sanyo Shinkansen to Hakata for ¥7,000 more.
         </>
       }
       sections={[
@@ -211,7 +214,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
         { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
         { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
-        { href: "/guides/transport/jr-west-all-area-pass", title: "JR West All Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/jr-west-all-area-pass", title: "JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It" },
       ]}
       banner={{
         title: "Kansai to Kanazawa, seven days",

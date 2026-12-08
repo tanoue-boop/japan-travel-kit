@@ -39,8 +39,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/jr-west-all-area-pass",
     badge: "Pass",
-    title: "JR West All Area Pass 2026: Price, Coverage & How to Buy",
-    desc: "¥26,000 adult, ¥13,000 child for 7 days: the Sanyo Shinkansen to Hakata and the Hokuriku Shinkansen to Joetsu-Myoko in one JR West pass. No Tokaido Shinkansen. Compared with the four smaller JR West passes.",
+    title: "JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It",
+    desc: "¥26,000 adult, ¥13,000 child for 7 days: the Sanyo Shinkansen to Hakata (Nozomi included) and the Hokuriku Shinkansen to Kanazawa in one JR West pass. Map, ¥11,380 break-even trip, and which JR West pass to buy.",
     group: "passes",
     city: "other",
   },
