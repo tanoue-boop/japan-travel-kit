@@ -129,7 +129,7 @@ export const esimPicksCopy: Record<"en" | "ko" | "zh-tw" | "zh-cn" | "th", EsimP
       klook: { need: "클룩에서 예약하는 다른 상품과 함께 결제", why: "QR 코드가 담긴 바우처로 판매되며, 상품 설명에 테더링 지원이 명시되어 있습니다." },
       iphone: { need: "아이폰에서 eSIM을 처음 사용하는 분도 쉽게 이용할 수 있습니다", why: "Airalo 앱에서 바로 설치할 수 있고, 문제가 생기면 실시간 채팅으로 도움을 받을 수 있습니다." },
       tether: { need: "노트북 테더링이 가능한 무제한 요금제", why: "하루 3 GB까지 최고 속도, 이후 1 Mbps. 테더링에 제한이 없습니다." },
-      number: { need: "일본 전화번호", why: "음성+데이터(Voice + Data) 요금제에서만 제공됩니다. 일본에서 대면 신분 확인이 필요합니다." },
+      number: { need: "일본 전화번호", why: "음성+데이터(Voice + Data) 요금제에서만 제공됩니다. 일본 현지에서 대면 본인 확인이 필요합니다." },
     },
     cta: { simbye: "Simbye 보기 →", klook: "클룩 eSIM 보기 →", airalo: "Airalo 보기 →", sakura: "Sakura Mobile 보기 →" },
     noPrice: { klook: "상품 페이지 참고", sakura: "요금제 참고" },

@@ -115,7 +115,7 @@ const P: Record<string, Product> = {
     url: nisekoSkiSnowboardRental.url,
     text: {
       en: { kind: "Rental", label: "Niseko ski & snowboard rental (Hirafu)", ctaLabel: "Check Niseko rental →", why: "Ski or snowboard, boots and outerwear reserved before you fly, collected in Hirafu at the foot of the lifts." },
-      ko: { kind: "렌털", label: "니세코 스키·스노보드 렌털(히라후)", ctaLabel: "니세코 렌털 보기 →", why: "스키 또는 스노보드, 부츠, 스키복을 출국 전에 예약하고 히라후 리프트 승강장 근처 대여점에서 받습니다." },
+      ko: { kind: "렌털", label: "니세코 스키·스노보드 렌털(히라후)", ctaLabel: "니세코 렌털 보기 →", why: "스키 또는 스노보드, 부츠, 스키복을 출국 전에 예약하고 히라후 리프트 탑승장 인근 대여점에서 수령합니다." },
       "zh-tw": { kind: "裝備租借", label: "二世谷滑雪・單板裝備租借（比羅夫）", ctaLabel: "查看二世谷租借 →", why: "出發前訂好雙板或單板、雪靴與雪衣，在纜車下方的比羅夫取件。" },
       "zh-cn": { kind: "装备租赁", label: "二世谷滑雪及单板装备租赁（比罗夫）", ctaLabel: "查看二世谷租赁 →", why: "滑雪板或单板、雪靴与雪服出发前订好，在比罗夫缆车站下方领取装备。" },
       th: { kind: "เช่าอุปกรณ์", label: "เช่าชุดสกีและสโนว์บอร์ดนิเซโกะ (ฮิราฟุ)", ctaLabel: "ดูร้านเช่านิเซโกะ →", why: "จองเช่าสกีหรือสโนว์บอร์ด รองเท้า และชุดกันหนาวก่อนบิน แล้วรับที่ฮิราฟุใกล้ลิฟต์" },
@@ -165,7 +165,7 @@ const P: Record<string, Product> = {
     url: nisekoHirafuLiftPassBusTour.url,
     text: {
       en: { kind: "Ski day trip", label: "Niseko Grand Hirafu 6-hour lift pass + bus from Sapporo", ctaLabel: "Check the Niseko ski day →", why: "A 6-hour Grand Hirafu lift pass and the round-trip bus from central Sapporo in one booking, with ten pick-up points in the city and the return the same day." },
-      ko: { kind: "스키 당일치기", label: "니세코 그랑 히라후 6시간 리프트권＋삿포로 왕복 버스", ctaLabel: "니세코 스키 당일치기 보기 →", why: "그랑 히라후 6시간 리프트권과 삿포로 시내 왕복 버스를 한 번에 예약합니다. 시내 승차 지점이 10곳이고 당일에 돌아옵니다." },
+      ko: { kind: "스키 당일치기", label: "니세코 그랑 히라후 6시간 리프트권＋삿포로 왕복 버스", ctaLabel: "니세코 스키 당일치기 보기 →", why: "그랑 히라후 6시간 리프트권과 삿포로 시내 왕복 버스를 한 번에 예약합니다. 삿포로 시내 10곳에서 탑승할 수 있으며 당일에 돌아옵니다." },
       "zh-tw": { kind: "滑雪一日遊", label: "二世谷 Grand Hirafu 6 小時纜車券＋札幌來回巴士", ctaLabel: "查看二世谷滑雪一日遊 →", why: "Grand Hirafu 6 小時纜車券與札幌市區來回巴士一次訂好，市區有 10 個上車地點，當天返回。" },
       "zh-cn": { kind: "滑雪一日游", label: "二世谷 Grand Hirafu 6 小时缆车券＋札幌往返巴士", ctaLabel: "查看二世谷滑雪一日游 →", why: "Grand Hirafu 6 小时缆车券与札幌市区往返巴士一次订好，市区有 10 个上车地点，当天返回。" },
       th: { kind: "ทริปสกีวันเดียว", label: "ตั๋วลิฟต์ Grand Hirafu 6 ชั่วโมง + รถบัสจากซัปโปโร", ctaLabel: "ดูทริปสกีนิเซโกะ →", why: "ตั๋วลิฟต์ Grand Hirafu 6 ชั่วโมงและรถบัสไปกลับจากใจกลางซัปโปโรในการจองเดียว มีจุดขึ้นรถในเมือง 10 จุด และกลับในวันเดียวกัน" },

@@ -72,9 +72,9 @@ const GEAR_URL = klookFor(nisekoLiftTicketGearDelivery.url, LOCALE);
 // Same-day cards under the shuttle CTA, as on the English page (task-jtk-20261207-04): lift ticket
 // with gear delivery (131157), Niseko hotels, eSIM. Live in Klook's search index on 7 Dec 2026. No price.
 const sameDayCards: KlookSameDayCard[] = [
-  { kind: "缆车票＋雪具租赁", label: "二世谷缆车票＋雪具送到酒店", ctaLabel: "查看缆车票与雪具租赁 →", url: GEAR_URL, why: "巴士载人和行李；这款商品把缆车票和双板或单板雪具送到你在二世谷的酒店，不用从札幌扛雪具。" },
-  { kind: "酒店", label: "二世谷酒店", ctaLabel: "查看二世谷酒店 →", url: HOTELS_URL, why: "滑雪巴士和 Resort Liner 停靠比罗夫与 Village 的酒店，订哪家酒店就决定在哪一站下车。" },
-  { kind: "eSIM", label: "Klook 日本 eSIM", ctaLabel: "查看 eSIM →", url: ESIM_URL, why: "从抵达新千岁机场起，就能用手机查看巴士预约、大雪通知和酒店接驳电话。" },
+  { kind: "缆车票＋雪具租赁", label: "二世谷缆车票＋雪具送到酒店", ctaLabel: "查看缆车票与雪具租赁 →", url: GEAR_URL, why: "巴士载人和行李；这款商品把缆车票和双板或单板雪具送到你在二世谷的酒店，无需从札幌携带雪具。" },
+  { kind: "酒店", label: "二世谷酒店", ctaLabel: "查看二世谷酒店 →", url: HOTELS_URL, why: "滑雪巴士和 Resort Liner 停靠比罗夫与 新雪谷村（Niseko Village）的酒店，下车站点取决于你预订的酒店。" },
+  { kind: "eSIM", label: "Klook 日本 eSIM", ctaLabel: "查看 eSIM →", url: ESIM_URL, why: "从抵达新千岁机场起，就能用手机查看巴士预约、暴雪通知及酒店接驳车联系电话。" },
 ];
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
@@ -90,16 +90,16 @@ type ModeRow = { mode: string; time: string; fare: string; runs: string; booking
 
 const modeRows: ModeRow[] = [
   {
-    mode: "带滑雪装备首选：二世谷滑雪巴士（中央巴士，札幌站北口发车）",
+    mode: "携带雪具的首选：二世谷滑雪巴士（中央巴士，札幌站北口发车）",
     time: "到 Hirafu 3 小时 6 分钟，之后继续开往 Niseko Village 与 Annupuri",
     fare: "¥6,000（往返 ¥10,000）",
     runs: "每天 2 班（7:50、9:20），2026 年 12 月 12 日至 2027 年 3 月 22 日",
     booking: "需预约",
-    skis: "可以，是开到各酒店站的滑雪巴士",
+    skis: "可以，是开到各酒店停靠站的滑雪巴士",
   },
   {
     mode: "Hokkaido Resort Liner（札幌各酒店发车）",
-    time: "取决于酒店上车时间",
+    time: "视酒店上车时间而定",
     fare: "¥6,000（儿童 ¥5,000）",
     runs: "每天，2026 年 12 月 2 日至 2027 年 3 月 31 日",
     booking: "需预约，只停靠已预约的站点",
@@ -116,26 +116,26 @@ const modeRows: ModeRow[] = [
   {
     mode: "JR 列车，经小樽换乘到俱知安站或二世谷站",
     time: "约 32 分钟＋约 90 分钟，另加小樽的候车时间",
-    fare: "不在 JR 北海道票价表内；可使用北海道铁路周游券",
-    runs: "小樽以后班次少",
+    fare: "JR 北海道公布的票价表中未列出该区间；可使用北海道铁路周游券",
+    runs: "小樽往俱知安、二世谷方向的列车班次较少",
     booking: "无需预约；购买纸质车票（到俱知安、二世谷不能用 IC 卡）",
-    skis: "换乘时须自己搬运",
+    skis: "换乘时需自行搬运行李",
   },
   {
     mode: "最快：包车",
     time: "约 2–2.5 小时，雪天更久",
     fare: "每车 ¥25,000 起（机场出发）",
-    runs: "自选时间",
+    runs: "可自行选择出发时间",
     booking: "需预约",
-    skis: "直达住宿门口",
+    skis: "直达住宿地点门口",
   },
   {
     mode: "租车自驾",
     time: "约 2–2.5 小时（国道 230 号，到 Hirafu 约 92 公里）",
     fare: "每天 ¥8,000 起，油费另计",
-    runs: "自选时间",
+    runs: "可自行选择出发时间",
     booking: "需预约",
-    skis: "取决于车辆后备箱空间",
+    skis: "可携带的行李量取决于车辆后备箱空间",
   },
 ];
 
@@ -153,11 +153,11 @@ const airportBusRows = [
 const faqItems: FaqItem[] = [
   {
     q: "从札幌坐巴士到二世谷怎么走？",
-    a: `有两种方式。需预约的二世谷滑雪巴士（中央巴士）于 7:50 和 9:20 从札幌站北口发车，3 小时 6 分钟到达 Hirafu，票价 ¥6,000，运行时间为 2026 年 12 月 12 日至 2027 年 3 月 22 日；Hokkaido Resort Liner 每天到札幌各酒店接客，票价 ¥6,000。不预约的话，可乘每天 3 班的中央巴士高速二世谷号：到俱知安 2 小时 39 分钟、¥2,320，到 Iroha ¥2,820。确认日期：${CHECKED}。`,
+    a: `有两种方式。需预约的二世谷滑雪巴士（中央巴士）于 7:50 和 9:20 从札幌站北口发车，3 小时 6 分钟到达 Hirafu，票价 ¥6,000，运行时间为 2026 年 12 月 12 日至 2027 年 3 月 22 日；Hokkaido Resort Liner 每天到札幌各指定酒店接送乘客，票价 ¥6,000。不预约的话，可乘每天 3 班的中央巴士高速二世谷号：到俱知安 2 小时 39 分钟、¥2,320，到 Iroha ¥2,820。确认日期：${CHECKED}。`,
   },
   {
     q: "札幌到二世谷有火车吗？",
-    a: "有，但须在小樽换乘：到小樽约 32 分钟，再乘普通列车约 90 分钟到俱知安站或二世谷站，然后坐巴士或出租车到雪场。小樽以后的班次少，到俱知安和二世谷不能使用 IC 卡，可使用北海道铁路周游券乘坐。",
+    a: "有，但须在小樽换乘：到小樽约 32 分钟，再乘普通列车约 90 分钟到俱知安站或二世谷站，然后坐巴士或出租车到雪场。小樽往俱知安、二世谷方向的列车班次较少，到俱知安和二世谷不能使用 IC 卡，可使用北海道铁路周游券乘坐。",
   },
   {
     q: "新千岁机场有直达二世谷的巴士吗？",
@@ -169,7 +169,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "二世谷滑雪巴士要提前多久预约？",
-    a: "Niseko United 建议至少提前 3 天预约，座位最快订满的 12 月下旬至 1 月上旬请更早预约。北海道 Access Network 的取消费为：出发前 7–2 天 30%、前一天 40%、当天 50%，未乘车且未取消 100%。",
+    a: "Niseko United 建议至少提前 3 天预约，12 月下旬至 1 月上旬座位最快订满，请更早预约。北海道 Access Network 的取消费用规定如下：出发前 7–2 天 30%、前一天 40%、当天 50%，未乘车且未取消 100%。",
   },
 ];
 
@@ -197,7 +197,7 @@ const tripPrepItems = [
   withKlookLocale(nisekoTransferTripPrep[4], LOCALE, {
     label: "二世谷包车",
     ctaLabel: "查看包车 →",
-    why: "7–14 座车辆，按你选的时间出发，适合带单板袋的团体，或航班时间与巴士对不上的旅客。",
+    why: "7–14 座车辆，按你选的时间出发，适合携带单板滑雪装备的团体游客，或航班时间与巴士班次无法衔接的旅客。",
   }),
 ];
 
@@ -260,7 +260,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            札幌到二世谷（新雪谷）的所有巴士、经小樽的 JR 列车和包车接驳：冬季时刻、单程票价、每天班次、预约规定，以及每种方式如何放滑雪装备。
+            札幌到二世谷（新雪谷）的所有巴士、经小樽的 JR 列车和包车接驳：冬季时刻、单程票价、每天班次、预约规定，以及各种交通方式的雪具携带规定。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "运营公司公布的 2026-27 冬季时刻表", "Klook 价格请按日期确认"].map((t) => (
@@ -298,12 +298,12 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
               </div>
             </div>
             <p className={styles.verdictText}>
-              最便宜的<strong>札幌到二世谷巴士</strong>是中央巴士高速二世谷号：到俱知安 <strong>¥2,320</strong>、<strong>2 小时 39 分钟</strong>，每天 3 班，无需预约。带着滑雪装备和行李箱的话，请改为预约冬季<strong>滑雪巴士</strong>：从札幌站到 Hirafu（比罗夫）各酒店站 <strong>¥6,000</strong>、<strong>3 小时 6 分钟</strong>（2026 年 12 月 12 日至 2027 年 3 月 22 日），或从札幌各酒店出发的 Hokkaido Resort Liner，同样 ¥6,000。最快的是包车，约 2 至 2.5 小时；<strong>札幌到二世谷的 JR 列车</strong>须在小樽换乘（约 32 分钟＋90 分钟），每天班次不多。资料来自中央巴士、二世谷巴士、北海道 Access Network 与 Niseko United，确认日期：{CHECKED}。
+              最便宜的<strong>札幌到二世谷巴士</strong>是中央巴士高速二世谷号：到俱知安 <strong>¥2,320</strong>、<strong>2 小时 39 分钟</strong>，每天 3 班，无需预约。如果携带雪具和行李箱，请预约冬季<strong>滑雪巴士</strong>：从札幌站到 Hirafu（比罗夫）各酒店停靠站 <strong>¥6,000</strong>、<strong>3 小时 6 分钟</strong>（2026 年 12 月 12 日至 2027 年 3 月 22 日），或从札幌各酒店出发的 Hokkaido Resort Liner，同样 ¥6,000。最快的是包车，约 2 至 2.5 小时；<strong>札幌到二世谷的 JR 列车</strong>须在小樽换乘（约 32 分钟＋90 分钟），每日班次较少。资料来自中央巴士、二世谷巴士、北海道 Access Network 与 Niseko United，确认日期：{CHECKED}。
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
-              想比较滑雪行程和滑雪课程，而不是交通方式？请看{" "}
+              想了解的是滑雪行程和滑雪课程，而非交通方式？请看{" "}
               <Link href="/zh-cn/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>；缆车票价格请看{" "}
-              <Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={linkStyle}>二世谷缆车票</Link>；住哪个区域请看{" "}
+              <Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={linkStyle}>二世谷缆车票</Link>；不知道住哪个区域？请参阅{" "}
               <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿区域（英文）</Link>。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -331,9 +331,9 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>所有方式</span>
-          <h2 className={styles.sectionTitle}>札幌到二世谷，巴士、火车和接驳车哪个最好？</h2>
+          <h2 className={styles.sectionTitle}>从札幌到二世谷，坐巴士、火车还是包车最合适？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            大多数滑雪旅客适合需预约的滑雪巴士：从札幌站到 Hirafu 各酒店站 ¥6,000，滑雪装备放在行李舱。下表为各交通方式从札幌出发的成人单程票价，推荐第一项。
+            大多数滑雪旅客适合需预约的滑雪巴士：从札幌站到 Hirafu 各酒店停靠站 ¥6,000，滑雪装备放在行李舱。下表为各交通方式从札幌出发的成人单程票价，推荐第一项。
           </p>
           <SimpleTable
             head={["交通方式", "所需时间", "单程票价", "班次", "预约", "滑雪装备与行李"]}
@@ -354,7 +354,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            住在哪里决定在哪一站下车：先在{" "}
+            下车站点取决于住宿地点：先在{" "}
             <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>二世谷住宿区域（英文）</Link>选好区域，再到{" "}
             <Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={linkStyle}>二世谷缆车票</Link>确认缆车票价格。有了 eSIM，从抵达日本起就能在手机上查看巴士预约、降雪通知和酒店接驳车电话。
           </p>
@@ -364,12 +364,12 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>巴士</span>
           <h2 className={styles.sectionTitle}>从札幌坐巴士到二世谷怎么走？</h2>
           <p className={styles.bodyText}>
-            要到酒店站就预约滑雪巴士，不想预约就乘中央巴士高速二世谷号。<strong>二世谷滑雪巴士</strong>（中央巴士运营）于 7:50 和 9:20 从札幌站北口发车，停靠真驹内，3 小时 6 分钟到达 Hirafu，再继续开往 Hilton Niseko Village 和 Annupuri，单程 ¥6,000、往返 ¥10,000，运行时间为 2026 年 12 月 12 日至 2027 年 3 月 22 日。<strong>Hokkaido Resort Liner</strong> 于 2026 年 12 月 2 日至 2027 年 3 月 31 日每天到札幌各酒店接客，同样 ¥6,000，只停靠已预约的站点。<strong>高速二世谷号</strong>全年从札幌站前发车，每天 3 班，到俱知安 ¥2,320、到 Iroha ¥2,820，下车时付款（可用 IC 卡）。这班车不停靠 Hirafu，住在 Hirafu 的旅客须在俱知安换乘公共巴士或出租车。在 Klook 可以预订从札幌酒店或机场出发的座位，商品名为<K href={SHUTTLE_URL}>二世谷接驳巴士</K>。
+            要到酒店站就预约滑雪巴士，不想预约就乘中央巴士高速二世谷号。<strong>二世谷滑雪巴士</strong>（中央巴士运营）于 7:50 和 9:20 从札幌站北口发车，停靠真驹内，3 小时 6 分钟到达 Hirafu，再继续开往 Hilton Niseko Village 和 Annupuri，单程 ¥6,000、往返 ¥10,000，运行时间为 2026 年 12 月 12 日至 2027 年 3 月 22 日。<strong>Hokkaido Resort Liner</strong> 于 2026 年 12 月 2 日至 2027 年 3 月 31 日每天到札幌各指定酒店接送乘客，同样 ¥6,000，只停靠已预约的站点。<strong>高速二世谷号</strong>全年从札幌站前发车，每天 3 班，到俱知安 ¥2,320、到 Iroha ¥2,820，下车时付款（可用 IC 卡）。这班车不停靠 Hirafu，住在 Hirafu 的旅客须在俱知安换乘公共巴士或出租车。在 Klook 可以预订从札幌酒店或机场出发的座位，商品名为<K href={SHUTTLE_URL}>二世谷接驳巴士</K>。
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>札幌 ⇔ 二世谷巴士时刻，2026-27 冬季</h3>
           <SimpleTable head={["线路", "发车", "到达", "成人单程"]} rows={sapporoBusRows} />
           <p className={styles.bodyText} style={note}>
-            最近核实日期：2026-12-03。资料来源：{ext(SKIBUS_URL, "二世谷巴士 2026-27 滑雪巴士与高速二世谷号时刻表")}、{ext(NU_SAPPORO_URL, "Niseko United（英文）")}。滑雪巴士通过中央巴士札幌总站（0570-200-600）预约，开始和结束日期会根据积雪情况调整。高速二世谷号冬季时刻自 2026 年 12 月 11 日起适用；周末开往札幌的第一班车于 13:18 到达。Niseko United 提醒，12 月至 3 月可能因大雪导致巴士延误或停运。
+            最近核实日期：2026-12-03。资料来源：{ext(SKIBUS_URL, "二世谷巴士 2026-27 滑雪巴士与高速二世谷号时刻表")}、{ext(NU_SAPPORO_URL, "Niseko United（英文）")}。滑雪巴士通过中央巴士札幌总站（0570-200-600）预约，运营起止日期将根据积雪情况调整。高速二世谷号冬季时刻自 2026 年 12 月 11 日起适用；周末开往札幌的第一班车于 13:18 到达。Niseko United 提醒，12 月至 3 月可能因大雪导致巴士延误或停运。
           </p>
         </section>
 
@@ -377,7 +377,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>火车</span>
           <h2 className={styles.sectionTitle}>札幌到二世谷有火车吗？</h2>
           <p className={styles.bodyText}>
-            有，但没有直达车，须在小樽换乘。从札幌乘快速列车到小樽约 32 分钟，再乘普通列车约 90 分钟到俱知安站和二世谷站，从这两站到雪场都要坐巴士或出租车。Niseko United 表示小樽以后的列车班次少，出发前请先确认换乘时间。JR 北海道到俱知安和二世谷的行程不能使用 IC 卡，请购买纸质车票，或使用{" "}
+            有，但没有直达车，须在小樽换乘。从札幌乘快速列车到小樽约 32 分钟，再乘普通列车约 90 分钟到俱知安站和二世谷站，从这两个车站前往雪场，均需换乘巴士或出租车。Niseko United 表示小樽往俱知安、二世谷方向的列车班次较少，出发前请先确认换乘时间。乘坐 JR 北海道列车前往俱知安或二世谷时，不能使用 IC 卡，请购买纸质车票，或使用{" "}
             <Link href="/zh-cn/guides/transport/hokkaido-rail-pass" style={linkStyle}>北海道铁路周游券</Link>乘坐。JR 北海道的票价表未列出俱知安和二世谷，因此本页不列出火车票价。大雪时请在出发前查看{ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 北海道运行信息")}。
           </p>
         </section>
@@ -386,7 +386,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>机场出发</span>
           <h2 className={styles.sectionTitle}>从新千岁机场出发怎么走？</h2>
           <p className={styles.bodyText}>
-            请直接从机场坐滑雪巴士，不必先进札幌市区。<strong>Hokkaido Resort Liner</strong> 于 2026 年 12 月 1 日至 2027 年 3 月 30 日每天运行，¥6,000（儿童 ¥5,000），直达班次到 Hirafu 第 1 停车场约 2 小时 30 分钟，经留寿都的班次约多 10 分钟。<strong>二世谷滑雪巴士</strong>于 2026 年 12 月 12 日至 2027 年 3 月 22 日从国内线航站楼（8 号巴士乘车处）每天 4 班，¥6,000，途中会在休息站停靠。国内线到达请预留至少 45 分钟，国际线到达请预留 90 分钟，Resort Liner 表示不会等候迟到的乘客。想先在市区住一晚的话，机场到市区的交通请看{" "}
+            请直接从机场坐滑雪巴士，无需先到札幌市区。<strong>Hokkaido Resort Liner</strong> 于 2026 年 12 月 1 日至 2027 年 3 月 30 日每天运行，¥6,000（儿童 ¥5,000），直达班次到 Hirafu 第 1 停车场约 2 小时 30 分钟，经由留寿都的班次约需多花 10 分钟。<strong>二世谷滑雪巴士</strong>于 2026 年 12 月 12 日至 2027 年 3 月 22 日从国内线航站楼（8 号巴士乘车处）每天 4 班，¥6,000，途中会在休息站停靠。国内线到达请预留至少 45 分钟，国际线到达请预留 90 分钟，Resort Liner 明确规定，巴士不会等候迟到的乘客。想先在市区住一晚的话，机场到市区的交通请看{" "}
             <Link href="/zh-cn/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千岁机场到札幌</Link>。
           </p>
           <SimpleTable head={["线路", "发车", "到达", "成人单程"]} rows={airportBusRows} />
@@ -403,7 +403,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
         <KlookTripPrep
           label="出发前预订"
           heading="去二世谷滑雪前要先预订什么？"
-          intro="住在哪里决定在哪个巴士站下车，所以请先订酒店，再预订座位。Klook 的价格随日期变化，请打开商品页查看出行日期的价格。"
+          intro="住在哪里决定在哪个巴士站下车，所以请先订酒店，再预订座位。Klook 的价格随日期变化，请在商品详情页查询所选出行日期的价格。"
           items={tripPrepItems}
         />
 
@@ -411,7 +411,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>行李</span>
           <h2 className={styles.sectionTitle}>巴士能带滑雪装备吗？</h2>
           <p className={styles.bodyText}>
-            滑雪巴士可以，滑雪装备须装袋并放在行李舱。北海道 Access Network 的 Resort Liner 每人可放滑雪装备和其他行李 1 件，双板和单板须装在雪具袋或箱内，且不能穿雪靴上车。Klook 的<K href={SHUTTLE_URL}>二世谷接驳巴士</K>同样允许双板或单板加一件行李。中央巴士高速二世谷号的大件行李放在行李舱，但它是普通公共巴士；如果每人都有单板袋和行李箱，团体旅客选择按自己时间出发的<K href={CAR_URL}>包车</K>会更方便。Niseko United 公布的机场出发包车参考价为每车 ¥25,000 起。坐火车的话，在小樽换乘时所有行李都要自己搬。
+            滑雪巴士可以，滑雪装备须装袋并放在行李舱。北海道 Access Network 的 Resort Liner 每人可放滑雪装备和其他行李 1 件，双板和单板须装在雪具袋或箱内，且不能穿雪靴上车。Klook 的<K href={SHUTTLE_URL}>二世谷接驳巴士</K>同样允许双板或单板加一件行李。中央巴士高速二世谷号的大件行李放在行李舱，但它是普通公共巴士；如果每位乘客都携带单板雪具袋和行李箱，团体旅客选择可自行安排出发时间的<K href={CAR_URL}>包车</K>会更方便。Niseko United 公布的机场出发包车参考价为每车 ¥25,000 起。坐火车的话，在小樽换乘时所有行李都要自己搬。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -427,7 +427,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
             缆车票、滑雪装备租赁和保险。Niseko United 的一日和多日缆车票价格请看{" "}
             <Link href="/zh-cn/guides/attractions/niseko-lift-ticket" style={linkStyle}>二世谷缆车票</Link>；滑雪课程、装备租赁和札幌出发的缆车票＋巴士一日游比较请看{" "}
             <Link href="/zh-cn/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>；规定雪道以外滑雪、救援和滑雪装备的保障请看{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>日本滑雪旅游保险（英文）</Link>。同一个 Resort Liner 线路网也开往留寿都，请看{" "}
+            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>日本滑雪旅游保险（英文）</Link>。Resort Liner 也有前往留寿都的巴士线路，请看{" "}
             <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={linkStyle}>留寿都缆车票价格（英文）</Link>；另有从札幌出发的冬季滑雪巴士开往{" "}
             <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={linkStyle}>喜乐乐（英文）</Link>。
           </p>
@@ -446,7 +446,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
 
         <Related
           items={[
-            { href: "/zh-cn/guides/attractions/niseko-lift-ticket", title: "二世谷缆车票 2026-27：全山通票与单区票比较" },
+            { href: "/zh-cn/guides/attractions/niseko-lift-ticket", title: "二世谷缆车票 2026-27：全山通票与单一雪场通票对比" },
             { href: "/guides/attractions/where-to-stay-in-niseko", title: "二世谷住宿区域（英文）" },
             { href: "/zh-cn/guides/attractions/niseko-ski-tours", title: "二世谷滑雪" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌出发滑雪一日游（英文）" },
@@ -455,7 +455,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
             { href: "/guides/attractions/japan-ski-trip-itinerary", title: "日本滑雪行程（英文）" },
             { href: "/guides/attractions/rusutsu-lift-ticket", title: "留寿都缆车票价格（英文）" },
             { href: "/guides/attractions/kiroro-lift-ticket", title: "喜乐乐缆车票价格（英文）" },
-            { href: "/zh-cn", title: "简体中文版全部攻略 →" },
+            { href: "/zh-cn", title: "全部简体中文攻略 →" },
           ]}
         />
 
@@ -463,7 +463,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>札幌到二世谷，雪季前先预订</h2>
             <p className={styles.ctaBannerDesc}>
-              先预订滑雪巴士座位或包车，再订酒店。冬季座位从 12 月下旬开始很快订满。
+              先预订滑雪巴士座位或包车，再订酒店。冬季巴士车票从 12 月下旬起很快订满。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

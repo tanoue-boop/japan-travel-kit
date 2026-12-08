@@ -110,7 +110,7 @@ export default function EsimQuickLine() {
     );
   }
   const line = copy.line
-    .replace("{plan}", plan.name)
+    .replace("{plan}", locale === "ko" ? plan.name.replace(/(\d+) days?\b/, "$1일") : plan.name)
     .replace("{price}", formatUsd(plan.priceUsd))
     .replace("{discounted}", formatUsd(plan.discountedUsd))
     .replace("{code}", SIMBYE_DISCOUNT_CODE)

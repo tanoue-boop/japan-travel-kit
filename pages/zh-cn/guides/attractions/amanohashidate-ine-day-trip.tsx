@@ -79,7 +79,7 @@ const tourRows = [
     time: "商品页标示 07:30～18:30",
     stops: "智恩寺、天桥立缆车、伊根舟屋",
     tickets: "缆车或单轨列车、伊根游览船需另付费，套餐包含的除外",
-    lunch: "不含，有自由活动时间可自行购买",
+    lunch: "不含午餐，可在自由活动时间自行用餐",
   },
   {
     url: INE_BAY_URL,
@@ -195,10 +195,10 @@ const tourVsSelfRows = [
     train: "特急 2 小时 14 分，再乘公共巴士约 1 小时；合计约 3 小时",
   },
   {
-    item: "一天的时长",
+    item: "全程所需时间",
     tour: "商品页标示 9～11 小时（伊根湾一日游为 07:30 至约 17:30）",
     bus: "07:20 出发，18:30 或 19:20 回到京都站",
-    train: "取决于你选的列车；其中约 6 小时在路上",
+    train: "取决于所选列车班次；其中约 6 小时为交通时间",
   },
   {
     item: "交通费（成人往返）",
@@ -215,8 +215,8 @@ const tourVsSelfRows = [
   {
     item: "伊根湾游览船（¥1,200）",
     tour: "部分套餐包含，其他套餐需加购",
-    bus: "在日出码头付费",
-    train: "在日出码头付费",
+    bus: "在日出码头现场购票",
+    train: "在日出码头现场购票",
   },
 ];
 
@@ -261,7 +261,7 @@ const dayPlanRows = [
 const fromCityRows = [
   {
     item: "推荐",
-    kyoto: "更容易出发：有直达列车和 07:20 的巴士",
+    kyoto: "交通更便利：有直达列车和 07:20 发车的巴士",
     osaka: "搭火车或参加一日游；首班巴士到得太晚，来不及去伊根",
   },
   {
@@ -312,18 +312,18 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "伊根游览船要坐多久？",
-    a: `绕伊根湾一圈约 25 分钟。游览船从日出码头出发，9:00～16:00 每个整点和半点开船，全年无休；成人 ¥1,200，6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童。个人游客不需要提前预约。风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m 时可能停航。${NOW} 核实。`,
+    a: `绕伊根湾一圈约 25 分钟。游览船从日出码头出发，9:00～16:00 每个整点和半点开船，全年运营；成人 ¥1,200，6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童。个人游客不需要提前预约。风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m 时可能停航。${NOW} 核实。`,
   },
   {
     q: "冬天的天桥立是什么样的？",
-    a: `游客较少，开放时间也较短。笠松公园缆车 12 月和 1 月运行至 17:00；吊椅在 12 月 1 日至 1 月 5 日 10:00～16:00 运行，之后到 2 月底仅在周末和节假日运行。11 月 16 日至 2 月 15 日，View Land 16:30 关闭。伊根游览船全年运营。开往伊根的观光急行巴士于 2026 年 12 月 20 日结束运行，之后自由行前往伊根要乘公共巴士。下雪无法预订，所以冬天去是为了清静，而不是为了一定能看到雪景。`,
+    a: `游客较少，开放时间也较短。笠松公园缆车 12 月和 1 月运行至 17:00；吊椅在 12 月 1 日至 1 月 5 日 10:00～16:00 运行，之后到 2 月底仅在周末和节假日运行。11 月 16 日至 2 月 15 日，View Land 16:30 关闭。伊根游览船全年运营。开往伊根的观光急行巴士于 2026 年 12 月 20 日结束运行，之后自由行前往伊根要乘公共巴士。降雪无法提前确定，所以冬天去是为了清静，而不是为了一定能看到雪景。`,
   },
 ];
 
 const moreFaqItems: FaqItem[] = [
   {
     q: "从京都去天桥立一日游值得吗？",
-    a: `值得，前提是加上伊根，并接受一天很长。天桥立本身是一条长 3.6 公里、长满松树的沙洲，JR 西日本统计上面有 5,000 多棵松树。再加上伊根约 230 间舟屋，你能看到京都府里京都市区没有的一面。代价是时间：特急单程 2 小时 14 分，或一日游 9～11 小时。如果在京都只有两天，请留在市区。如果有三天或更多，这是空出来那一天的有力候选。${OWN} 查阅。`,
+    a: `值得，前提是把伊根也纳入行程，并能接受较长的一日游时间。天桥立本身是一条长 3.6 公里、长满松树的沙洲，根据 JR 西日本的数据，沙洲上有 5,000 多棵松树。再加上伊根约 230 座舟屋，你能看到京都府里京都市区没有的一面。需要考虑的是较长的往返时间：特急单程 2 小时 14 分，或一日游 9～11 小时。如果在京都只有两天，请留在市区。如果有三天或更多，天桥立与伊根很适合安排在预留的那一天。${OWN} 查阅。`,
   },
   {
     q: "从天桥立怎么去伊根？",
@@ -331,19 +331,19 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "什么时候去天桥立最好？",
-    a: `没有哪个月份是最好的。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。实际要注意的是冬季开放时间。缆车全年运行，但 12 月和 1 月 17:00 停运；11 月 16 日至 2 月 15 日，View Land 16:30 关闭；1 月 6 日至 2 月底，笠松公园的吊椅仅在周末和节假日运行。下雪无法预订，所以冬天去是为了清静，而不是为了一定能看到雪景。${OWN} 查阅。`,
+    a: `没有哪个月份是最好的。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。实际要注意的是冬季开放时间。缆车全年运行，但 12 月和 1 月每日运营至 17:00；11 月 16 日至 2 月 15 日，View Land 16:30 关闭；1 月 6 日至 2 月底，笠松公园的吊椅仅在周末和节假日运行。降雪无法提前确定，所以冬天去是为了清静，而不是为了一定能看到雪景。${OWN} 查阅。`,
   },
   {
     q: "下雨天会怎么样？",
-    a: `大部分行程照常进行，只是从观景台能看到的景色少一些。官方公布的伊根游览船停航条件不包括单纯下雨：条件是风速达 10 m/s、浪高达 0.8 m 和能见度低于 300 m。笠松公园的吊椅可能因天气或检修停运，View Land 的吊椅也有另行公布的停运安排。各一日游商品页的退款规定不同。其中一个写明，如运营方因极端天气取消，可以改期或全额退款；另一个则写明部分取消的行程不予退款。请看清你所预订商品页上的说明。`,
+    a: `大部分行程照常进行，只是从观景台能看到的景色少一些。官方公布的伊根游览船停航条件不包括单纯下雨：条件是风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m。笠松公园的吊椅可能因天气或检修停运，View Land 的吊椅也有另行公布的停运安排。各一日游商品页的退款规定不同。其中一个写明，如运营方因极端天气取消，可以改期或全额退款；另一个则写明部分取消的行程不予退款。请看清你所预订商品页上的说明。`,
   },
   {
     q: "可以带孩子参加这个一日游吗？",
-    a: `可以，但真正的问题是时长。预计 9～11 小时，其中很多时间在旅游大巴上。游览船 6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童；缆车儿童往返 ¥400。View Land 小学生 ¥500，并有摩天轮，带孩子去这个观景台更轻松。请先确认一日游自己的规定：京都出发天桥立与伊根舟屋一日游的商品页写明 0～2 岁不占座位免费，2 岁起按成人价收费。`,
+    a: `可以，但需要重点考虑全天行程的时长。预计 9～11 小时，其中很多时间在旅游大巴上。游览船 6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童；缆车儿童往返 ¥400。View Land 小学生 ¥500，并有摩天轮，带孩子去这个观景台更轻松。请先确认所选一日游线路的儿童收费规定：京都出发天桥立与伊根舟屋一日游的商品页写明 0～2 岁不占座位免费，2 岁起按成人价收费。`,
   },
   {
     q: "这些一日游的取消规定是什么？",
-    a: `各商品页显示，按一日游不同，在活动日期前 24 小时或 48 小时通知可以免费取消。部分美山线路的商品要求 48 小时。迟到和未出现不予退款；至少有一个京都出发的商品，如参加人数不足最低 10 人会取消，并提供改期或退款。以上是各商品页自身的条款，${OWN} 查阅，付款前请看清所选日期显示的条款。`,
+    a: `各商品页显示，因一日游线路而异，在活动日期前 24 小时或 48 小时通知可以免费取消。部分美山线路的商品要求 48 小时。迟到或未按时到场不予退款；至少有一个京都出发的商品，如报名人数未达到最低成团人数 10 人，行程将取消，并提供改期或退款。以上为各一日游线路适用的预订条款，${OWN} 查阅，付款前请看清所选日期显示的条款。`,
   },
   {
     q: "关西广域铁路周游券（Kansai WIDE Area Pass）可以去天桥立吗？",
@@ -356,13 +356,13 @@ const ANSWER_CARDS_ZH: Partial<KlookSameDayCard>[] = [
     label: "京都站周边酒店",
     kind: "酒店",
     ctaLabel: "在 Klook 查看京都站酒店 →",
-    why: "07:20 的高速巴士和特急列车都从京都站出发，伊根湾一日游商品页标示约 17:30 回到这里，所以前一晚最好住在步行可到京都站的地方。",
+    why: "07:20 的高速巴士和特急列车都从京都站出发，伊根湾一日游商品页标示约 17:30 回到这里，所以前一晚最好入住步行即可到达京都站的酒店。",
   },
   {
     label: "Klook 日本 eSIM",
     kind: "eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
-    why: "自由行的话，一整天要靠伊根发车的三班巴士；参加一日游，则要在集合地点找到旅游大巴。这两件事都要用手机查看。",
+    why: "自由行的话，一整天要靠伊根发车的三班巴士；参加一日游，则要在集合地点找到旅游大巴。无论哪种方式，都需要通过手机查询相关信息。",
   },
 ];
 const answerCards: KlookSameDayCard[] = amanohashidateAnswerCards.map((card, i) =>
@@ -388,7 +388,7 @@ const TRIP_PREP_ZH: Partial<KlookTripPrepItem>[] = [
   {
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
-    why: "7:30 的集合地点很容易错过；自由行的话，前往伊根的巴士时刻表也需要随时在手机上打开查看。",
+    why: "7:30 就要集合，请提前确认集合地点；自由行的话，前往伊根的巴士时刻表也需要随时在手机上打开查看。",
   },
 ];
 const tripPrepItems: KlookTripPrepItem[] = amanohashidateTripPrep.map((item, i) =>
@@ -442,10 +442,10 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            日本海边的一条松树沙洲，和一片排满舟屋的海湾。最难的是旅程的最后一小时，所以这篇攻略就围绕这一段来写。
+            日本海边的一条松树沙洲，和一片排满舟屋的海湾。这趟行程最难安排的是最后一小时的交通，因此本攻略重点介绍这一段路线。
           </p>
           <div className={styles.heroBadges}>
-            {["官方票价与时间，标明核实日期", "跟团与火车比较表", "按小时排列的一日行程", "京都或大阪出发"].map((t) => (
+            {["官方票价与时间，标明核实日期", "跟团与火车比较表", "附具体时间的一日游行程表", "京都或大阪出发"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -466,7 +466,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
               <strong>从京都搭特急“桥立号”到天桥立需 2 小时 14 分，指定席单程 {RAIL_ONE_WAY}、往返 {RAIL_RETURN}。</strong>天桥立与伊根一日游从出发到返回需 <strong>9～11 小时</strong>，部分方案的游览船和缆车需另付费。自由行乘高速巴士，交通费约 ¥8,300～¥9,300，另加 ¥1,200 的伊根湾游览船（海之京都与丹海，最近核实日期：{RAIL_CHECKED_ISO}）。
             </p>
             <p className={styles.verdictText}>
-              <strong>天桥立</strong>从京都站乘特急“桥立号”（はしだて）<strong>2 小时 14 分</strong>，无需换乘（约 <strong>¥4,790</strong>）；乘丹海（Tankai）高速巴士 2 小时 5 分（<strong>¥3,400～¥3,900</strong>）。从天桥立到<strong>伊根</strong>，乘丹海公共巴士还要约 1 小时，或乘 <strong>¥1,200</strong> 的观光急行巴士，每天 3 班，运行至 2026 年 12 月 20 日。从京都或大阪出发的<strong>天桥立一日游</strong>，游览天桥立沙洲、伊根舟屋，并乘 25 分钟的伊根湾游览船（<strong>¥1,200</strong>），全程 <strong>9～11 小时</strong>，不用换乘，所以只有一天时这是更简单的选择。{NOW} 核实。
+              <strong>天桥立</strong>从京都站乘特急“桥立号”（はしだて）<strong>2 小时 14 分</strong>，无需换乘（约 <strong>¥4,790</strong>）；乘丹海（Tankai）高速巴士 2 小时 5 分（<strong>¥3,400～¥3,900</strong>）。从天桥立到<strong>伊根</strong>，乘丹海公共巴士还要约 1 小时，或乘 <strong>¥1,200</strong> 的观光急行巴士，每天 3 班，运行至 2026 年 12 月 20 日。从京都或大阪出发的<strong>天桥立一日游</strong>，游览天桥立沙洲、伊根舟屋，并乘 25 分钟的伊根湾游览船（<strong>¥1,200</strong>），全程 <strong>9～11 小时</strong>，不用换乘，因此如果只有一天时间，参加一日游更省心。{NOW} 核实。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -590,10 +590,10 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <span className={styles.sectionLabel}>概览</span>
           <h2 className={styles.sectionTitle}>从京都去天桥立一日游值得吗？</h2>
           <p className={styles.bodyText}>
-            值得，前提是你有一天空闲，并把伊根一起安排进去。按 JR 西日本的数据，天桥立是一条长约 <strong>3.6 公里</strong>、有 <strong>5,000 多棵松树</strong>的沙洲，伊根湾沿岸约有 <strong>230 间舟屋</strong>。这两处都和京都市区的景色完全不同，这正是去的理由。
+            值得，前提是你有一天空闲，并把伊根一起安排进去。按 JR 西日本的数据，天桥立是一条长约 <strong>3.6 公里</strong>、有 <strong>5,000 多棵松树</strong>的沙洲，伊根湾沿岸约有 <strong>230 座舟屋</strong>。这两处景点的景观都与京都市区截然不同，这正是值得前往的原因。
           </p>
           <p className={styles.bodyText}>
-            代价是距离。如果在京都只有两天，请按{" "}
+            需要考虑的是往返路程较长。如果在京都只有两天，请按{" "}
             <Link href="/guides/attractions/kyoto-2-day-itinerary" hrefLang="en">京都两日游行程（英文）</Link>留在市区。如果有三天或更多，在{" "}
             <Link href="/guides/attractions/kyoto-3-day-itinerary" hrefLang="en">京都三日游行程（英文）</Link>中空出来的那一天，可以用这里代替奈良或宇治。
           </p>
@@ -603,7 +603,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <span className={styles.sectionLabel}>比较一日游</span>
           <h2 className={styles.sectionTitle}>天桥立与伊根一日游应该订哪一个？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            想要最基本的行程，先看京都出发天桥立与伊根舟屋一日游；想提前把门票安排好，或需要在另一个城市结束行程，选伊根湾一日游。只有当美山茅草屋之里对你来说比在伊根的时间更重要时，才选含美山的行程。
+            如果想体验经典的一日游路线，先看京都出发天桥立与伊根舟屋一日游；想提前把门票安排好，或需要在另一个城市结束行程，选伊根湾一日游。只有当美山茅草屋之里对你来说比在伊根的时间更重要时，才选含美山的行程。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -658,7 +658,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
             可以，这些一日游就是为此安排的。伊根湾一日游的商品页标示 7:30 出发，13:30 左右乘游览船，约 17:30 回到京都站，或约 18:30 回到道顿堀。自由行的话，从京都单程约 3 小时，一天中约 6 小时在路上；上面的行程表列出了各班巴士怎么衔接。
           </p>
           <p className={styles.bodyText}>
-            三个时间决定了这一天的安排：伊根游览船末班 <strong>16:00</strong>、笠松公园吊椅 <strong>16:00</strong> 停运、View Land <strong>17:00</strong> 停止售票（11 月 16 日起 <strong>16:30</strong> 关闭）。参加一日游的话，这些由团方安排。自由行的话，请从这几个时间倒推安排一天的行程。
+            三个时间决定了这一天的安排：伊根游览船末班 <strong>16:00</strong>、笠松公园吊椅 <strong>16:00</strong> 结束运营、View Land <strong>17:00</strong> 停止售票（11 月 16 日起 <strong>16:30</strong> 关闭）。参加一日游的话，上述时间均由旅行团统一安排。自由行的话，请从这几个时间倒推安排一天的行程。
           </p>
         </section>
 
@@ -666,7 +666,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <span className={styles.sectionLabel}>交通</span>
           <h2 className={styles.sectionTitle}>从京都怎么去天桥立？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            从京都站搭特急“桥立号”：2 小时 14 分，无需换乘，约 ¥4,790。到天桥立很容易，难的是伊根。那里没有铁路，所以要按伊根观光协会的建议，乘观光急行巴士（运行至 2026 年 12 月 20 日），或乘开往<strong>蒲入</strong>或<strong>伊根邮便局前</strong>的公共巴士。如果使用铁路周游券，{" "}
+            从京都站搭特急“桥立号”：2 小时 14 分，无需换乘，约 ¥4,790。前往天桥立的交通较为便利，难点在于如何前往伊根。那里没有铁路，所以要按伊根观光协会的建议，乘观光急行巴士（运行至 2026 年 12 月 20 日），或乘开往<strong>蒲入</strong>或<strong>伊根邮便局前</strong>的公共巴士。如果使用铁路周游券，{" "}
             <Link href="/guides/transport/kansai-wide-area-pass" hrefLang="en" style={linkStyle}>关西广域铁路周游券 Kansai WIDE Area Pass（英文）</Link>
             （5 天 ¥12,000）把天桥立列为目的地之一，JR 西日本的周游券地图上，通往天桥立的京都丹后铁道也在适用范围内。
           </p>
@@ -742,7 +742,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
             一日游的出发城市是 {OWN} 查阅的 Klook 商品页内容。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            如果你想在旅游大巴离开后继续停留，或在当地住一晚，自由行更合适。Klook 的两日通票适合这种安排：包含天桥立观光船、笠松公园和 View Land 两处观景台、伊根湾游览船以及当地巴士。看起来不包含从京都出发的火车。
+            如果你想在旅游大巴离开后继续停留，或在当地住一晚，自由行更合适。Klook 上的两日通票适合这类自由行安排：包含天桥立观光船、笠松公园和 View Land 两处观景台、伊根湾游览船以及当地巴士。从商品页面来看，不包含从京都出发的火车票。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TWO_DAY_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -787,7 +787,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>笠松公园还是 View Land？</strong>按你想看的景色和你乘坐的旅游大巴来选。View Land 从车站步行可到，位于沙洲南侧的文殊山上，有摩天轮和单轨列车。笠松公园在海湾对岸，乘缆车上去。有些一日游已经定好去哪一个，请查看商品页。个人游客不需要提前预订游览船或任一观景台，两家运营方的页面都没有这样要求。
+            <strong>笠松公园还是 View Land？</strong>按你想看的景色和你乘坐的旅游大巴来选。View Land 从车站步行可到，位于沙洲南侧的文殊山上，有摩天轮和单轨列车。笠松公园在海湾对岸，乘缆车上去。有些一日游已经定好去哪一个，请查看商品页。自由行游客无需提前预订游览船船票或任一观景台门票，两家运营方的页面都没有这样要求。
           </p>
         </section>
 
@@ -795,10 +795,10 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <span className={styles.sectionLabel}>何时去</span>
           <h2 className={styles.sectionTitle}>什么时候去天桥立最好？</h2>
           <p className={styles.bodyText}>
-            哪个季节都可以，选你想看的景色就好。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。会影响行程安排的是冬天，因为开放时间缩短：缆车 12 月和 1 月 <strong>17:00</strong> 停运；11 月 16 日至 2 月 15 日，View Land <strong>16:30</strong> 关闭；<strong>1 月 6 日至 2 月底</strong>，笠松公园的吊椅仅在周末和节假日运行，时间为 10:00～16:00。
+            哪个季节都可以，选你想看的景色就好。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。会影响行程安排的是冬天，因为开放时间缩短：缆车 12 月和 1 月运营至 <strong>17:00</strong>；11 月 16 日至 2 月 15 日，View Land <strong>16:30</strong> 关闭；<strong>1 月 6 日至 2 月底</strong>，笠松公园的吊椅仅在周末和节假日运行，时间为 10:00～16:00。
           </p>
           <p className={styles.bodyText}>
-            这一季有两个日期要注意：丹海已发布 <strong>12 月 18 日</strong>笠松公园闭园的通知；开往伊根的观光急行巴士于 <strong>2026 年 12 月 20 日</strong>后停运，之后只能乘公共巴士（{NOW} 查阅）。缆车和伊根游览船全年运营，所以冬季一日游也可以安排。下雪本身无法计划，所以不要只为看雪而预订。如果一日游日期可以调整，确定前请查看京都北部的天气预报，并选择可免费取消的商品。
+            这一季有两个日期要注意：丹海已发布 <strong>12 月 18 日</strong>笠松公园闭园的通知；开往伊根的观光急行巴士于 <strong>2026 年 12 月 20 日</strong>后停运，之后只能乘公共巴士（{NOW} 查阅）。缆车和伊根游览船全年运营，所以冬季一日游也可以安排。降雪无法提前确定，因此不要仅为了欣赏雪景而预订行程。如果一日游日期可以调整，确定前请查看京都北部的天气预报，并选择可免费取消的商品。
           </p>
         </section>
 
@@ -806,10 +806,10 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <span className={styles.sectionLabel}>天气与家庭</span>
           <h2 className={styles.sectionTitle}>下雨怎么办？可以带孩子去吗？</h2>
           <p className={styles.bodyText}>
-            <strong>下雨时，</strong>行程通常照常进行。官方公布的伊根游览船停航条件是风速达 10 m/s、浪高达 0.8 m 和能见度低于 300 m，不包括下雨。缆车比露天吊椅更合适；有一个商品页写明，如缆车和吊椅都停运，会退还缆车费用，这一站改为步行游览。
+            <strong>下雨时，</strong>行程通常照常进行。官方公布的伊根游览船停航条件是风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m，不包括下雨。缆车比露天吊椅更合适；有一个商品页写明，如缆车和吊椅都停运，会退还缆车费用，这一站改为步行游览。
           </p>
           <p className={styles.bodyText}>
-            <strong>带孩子的话，</strong>票价不高，但一天很长。游览船 6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童；缆车往返 ¥400；View Land 小学生 ¥500。一日游的规定与此不同：京都出发天桥立与伊根舟屋一日游的商品页写明 2 岁起按成人价收费。以上票价均为 {OWN} 查阅。
+            <strong>带孩子的话，</strong>儿童票价不高，但全天行程较长。游览船 6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童；缆车往返 ¥400；View Land 小学生 ¥500。一日游的规定与此不同：京都出发天桥立与伊根舟屋一日游的商品页写明 2 岁起按成人价收费。以上票价均为 {OWN} 查阅。
           </p>
         </section>
 
@@ -817,10 +817,10 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <span className={styles.sectionLabel}>预订</span>
           <h2 className={styles.sectionTitle}>什么时候预订？可以取消吗？</h2>
           <p className={styles.bodyText}>
-            京都的日期确定后就可以预订，周末或旺季要更早。没有固定的售罄日期，因为余位按一日游和日期分别计算，所以请现在就查看你的日期，不要等到前一天。这些是拼团旅游大巴一日游，不要指望当天还能预订。
+            确定前往京都的日期后即可预订，周末或旺季要更早。并无固定的售罄时间，因为余位按一日游和日期分别计算，所以请现在就查看你的日期，不要等到前一天。这些是拼团旅游大巴一日游，不要等到出发当天才预订。
           </p>
           <p className={styles.bodyText}>
-            按一日游不同，各商品页允许在活动日期前 <strong>24 小时或 48 小时</strong>通知免费取消。迟到和未出现不予退款；至少有一个京都出发的商品，参加人数不足最低 10 人时可能取消。关于天气的说明也各不相同，付款前请确认。条款于 {OWN} 查阅。
+            因一日游线路而异，各商品页允许在活动日期前 <strong>24 小时或 48 小时</strong>通知免费取消。迟到或未按时到场不予退款；至少有一个京都出发的商品，报名人数未达到最低成团人数 10 人时可能取消。关于天气的说明也各不相同，付款前请确认。条款于 {OWN} 查阅。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -835,7 +835,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
         <KlookTripPrep
           label="出发前"
           heading="天桥立一日游前后还要预订什么？"
-          intro="7:30 出发，意味着前一晚也是行程的一部分。以下是一日游之外需要预订的项目。请打开商品页查看所选日期的价格。"
+          intro="行程 7:30 出发，因此前一晚的住宿安排也需要提前考虑。以下是一日游之外需要预订的项目。请打开商品页查看所选日期的价格。"
           items={tripPrepItems}
         />
 
@@ -892,7 +892,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>一天、一辆旅游大巴，不用看巴士时刻表</h2>
+            <h2 className={styles.ctaBannerTitle}>一天游览两地，全程乘坐同一辆旅游大巴，无需自行查询巴士时刻表</h2>
             <p className={styles.ctaBannerDesc}>
               天桥立沙洲和伊根舟屋之间乘巴士约 1 小时。参加一日游，从京都或大阪出发只需预订一次。
             </p>
