@@ -55,7 +55,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kansai-hokuriku-area-pass",
     badge: "Pass",
-    title: "Kansai-Hokuriku Area Pass 2026: Price, Coverage & How to Buy",
+    title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It",
     desc: "¥19,000 for 7 days from Kansai Airport, Osaka and Kyoto to Fukui, Kanazawa and Toyama: THUNDERBIRD to Tsuruga, then the Hokuriku Shinkansen. Not the Tokyo side.",
     group: "passes",
     city: "other",

@@ -157,8 +157,9 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
           guide covers the bus side trip the pass does not include, and on other days a{" "}
           <Link href="/guides/attractions/takayama-shirakawago-tour" style={linkStyle}>Shirakawa-go &amp; Takayama day tour</Link>{" "}
           from Kanazawa covers both in 8 to 10 hours. Getting there from Tokyo is in{" "}
-          <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa</Link>; from Osaka, compare the{" "}
-          <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
+          <Link href="/guides/transport/tokyo-to-kanazawa" style={linkStyle}>Tokyo to Kanazawa</Link>; from Osaka, read{" "}
+          <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass vs Hokuriku Area Pass</Link>{" "}
+          (¥19,000 for 7 days with reserved seats from Kansai, against ¥7,000 for 4 days inside Hokuriku).
           {" "}This pass is for riding around inside Hokuriku; to travel Tokyo ⇄ Osaka by way of Hokuriku, the{" "}
           <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link> (¥35,000, 7
           days) adds the Hokuriku Shinkansen to Tokyo, the Thunderbird to Kyoto and Osaka, and the Narita, Haneda
@@ -189,7 +190,7 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
         },
       ]}
       related={[
-        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
         { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
         { href: "/guides/attractions/kanazawa-2-day-itinerary", title: "Kanazawa 2 Day Itinerary" },

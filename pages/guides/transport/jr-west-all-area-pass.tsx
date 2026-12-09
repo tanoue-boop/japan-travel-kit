@@ -371,7 +371,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
       ]}
       related={[
         { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
-        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It" },
         { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR Kansai-Hiroshima Area Pass" },
         { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: Is It Worth It?" },
       ]}

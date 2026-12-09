@@ -646,7 +646,10 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
             Hokuriku Shinkansen&rdquo;, with the shinkansen part valid &ldquo;Between Tsuruga and Toyama&rdquo; — at{" "}
             <strong>¥6,500</strong> adult from Kyoto city and <strong>¥8,000</strong> from Osaka city (read {FIRST}).
             The shinkansen to Tsuruga and the Thunderbird are both on the{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> as well.
+            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> as well. Flying into Kansai
+            instead and going up to Kanazawa and back? The 7-day{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (¥19,000)
+            covers the Thunderbird and the shinkansen from Tsuruga to Toyama without the Tokyo side.
           </p>
           <p className={styles.bodyText}>
             Coming back to Tokyo the same way you came? Buy singles. Leaving Japan from Kansai instead? That loop

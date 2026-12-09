@@ -182,7 +182,9 @@ export default function ShirakawaGoBusPage({ updated }: { updated: PageUpdated }
               <p className={styles.bodyText}>
                 No. The nationwide JR Pass covers JR local bus lines only, not highway buses, and the Shirakawa-go buses
                 are run by Nohi Bus, Hokutetsu and other non-JR companies, so you pay ¥2,900 each way. The Hokuriku Arch
-                Pass covers trains only. The pass that includes the bus is the{" "}
+                Pass covers trains only, and so does the{" "}
+                <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>,
+                which gets you from Osaka or Kyoto to Kanazawa but not onto the bus. The pass that includes the bus is the{" "}
                 <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku Area Pass</Link>{" "}
                 (¥19,800 for 5 days), which covers the buses between Takayama, Shirakawa-go, Kanazawa and Toyama.
               </p>

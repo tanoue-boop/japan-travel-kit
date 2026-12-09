@@ -61,7 +61,8 @@ export default function TakayamaHokurikuAreaPassPage({ updated }: { updated: Pag
         <>
           <strong>In short:</strong> this is the pass if Shirakawa-go is on the route, because the buses are
           included, and neither JR West Hokuriku pass below includes them. For Kanazawa and Toyama without the mountain
-          side, JR West&apos;s Kansai-Hokuriku Area Pass (¥19,000, 7 days) gives two more days for less.
+          side, JR West&apos;s Kansai-Hokuriku Area Pass (¥19,000, 7 days) gives two more days for less; see{" "}
+          <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass vs Takayama-Hokuriku</Link>.
         </>
       }
       sections={[
@@ -200,7 +201,7 @@ export default function TakayamaHokurikuAreaPassPage({ updated }: { updated: Pag
       ]}
       related={[
         { href: "/guides/attractions/takayama-shirakawago-tour", title: "Takayama and Shirakawa-go Tour" },
-        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It" },
         { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/attractions/shirakawago-winter-light-up", title: "Shirakawa-go Winter Light-Up" },
       ]}
