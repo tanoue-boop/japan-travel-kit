@@ -1048,8 +1048,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/osaka-go-kart",
     badge: "Experience",
-    title: "Osaka Go Kart 2026: Shops, Routes, Prices & License Rules",
-    desc: "From ¥7,000 for about an hour through Dotonbori, Namba and Shinsaibashi, on a Japanese licence or a 1949 Geneva IDP issued before you fly — Akiba Kart, JAPANKART and three more shops compared on route, price and costume.",
+    title: "Osaka Go Kart 2026: 4 Companies, Price, License & Route",
+    desc: "From ¥7,000 for about an hour through Dotonbori, Namba and Shinsaibashi, on a Japanese licence or a 1949 Geneva IDP issued before you fly — Street Kart, Akiba Kart, Monkey Kart and Future Kart compared on start point, route, price and licence rules.",
     group: "experiences",
     // The Osaka version of tokyo-go-kart, same group.
     city: "osaka",

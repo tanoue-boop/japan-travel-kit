@@ -16,6 +16,7 @@ import {
   monkeyKartOsakaCostumeTour,
   osakaGoKartTripPrep,
   osakaGoKartingListUrl,
+  streetKartOsakaGoKart,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 
@@ -26,112 +27,97 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * countries and SOFA, from the National Police Agency, JAF and Street Kart, read
  * 7 Nov 2026 for that page.
  *
- * Official reads on 11 Nov 2026:
- *   streetkart.com/en/osaka.html      shop 1-14-19 Minami-Horie, Nishi-ku, about 4 min
- *                                     from Yotsubashi Station Exit 6; Osaka-S course
- *                                     Amerikamura, Shinsaibashi, Dotonbori, Namba, about
- *                                     1 hour; daytime slots from 10:30, evening slots
- *                                     16:30–19:30 plus 20:00 and 21:00 starts (vary by
- *                                     month); costume chosen at the shop; usually runs
- *                                     whatever the weather; arrive 30 min early; changes
- *                                     within 6 days fall under the cancellation policy.
- *   streetkart.com/license_osaka.html Japanese licence, 1949 Geneva IDP, SOFA, or a
- *                                     licence plus an official Japanese translation for
- *                                     Switzerland, Germany, France, Taiwan, Belgium and
- *                                     Monaco; the IDP must show category A–E with a stamp
- *                                     in section B, within one year of issue and of
- *                                     entering Japan; "1968" on the cover → contact first.
- * Klook listings (search-indexed text, 11 Nov 2026): 8590, 91213, 119916, 163321 and
- * 152539 — see the block comment in lib/klook-links.ts. Street Kart Osaka's own Klook
- * listing (112246) had no en-US page in the index, so it is described from the
- * operator's site and not linked.
+ * Rank fix 27 Nov 2026 (task-jtk-20261127-R13): akiba-kart.com/en/osaka.html redirects
+ * to osaka-go-kart.com/en/osaka.html, the Street Kart Osaka page (same Minami-Horie shop).
  *
- * Rank fix 27 Nov 2026 (task-jtk-20261127-R13, re-run of 20261125-R05). Official reads:
- *   akiba-kart.com/en/osaka.html      redirects to osaka-go-kart.com/en/osaka.html, the
- *                                     Street Kart Osaka page (same Minami-Horie shop, signed
- *                                     "Street Kart Tour"). November and December tabs:
- *                                     10:30–16:00 ¥7,000~, 17:00–19:30 ¥7,800~, 20:00
- *                                     ¥8,500~, 21:00 ¥9,000~ ("Early Bird Review Price"),
- *                                     Standard Regular Price ¥12,000~ per person. Every
- *                                     month from January to December has a price tab.
- *   streetkart.com/en/osaka.html      same table; standard insurance included, ¥50,000
- *                                     kart-damage deductible; "usually proceed despite
- *                                     the weather".
- *   japankart.com                     "Osaka Castle 90min Tour : 10,000yen", departing
- *                                     Namba; Osaka branch 1-11-17 Shikitsunishi, Naniwa-ku;
- *                                     each tour accompanied by two staff vehicles;
- *                                     complimentary costume rental. No 2-hour Osaka course.
- *   japankart.com/driving-requirements 1949 Geneva IDP + licence + passport (originals),
- *                                     JAF translation for the six countries, SOFA 4EJ;
- *                                     1968 Vienna IDPs not accepted.
- * Minimum age 18: Klook's go-kart guide and its Street Kart Osaka / Future Kart listings
- * (search-indexed text). Monkey Kart and Future Kart have no operator site in the index,
- * so they are described from their Klook listings only.
+ * Rank fix 9 Dec 2026 (task-jtk-20261209-R04). Official reads that day:
+ *   streetkart.com/en/osaka.html      shop 1-14-19 Minami-Horie, Nishi-ku, Yotsubashi Sta.
+ *                                     4 min; Osaka-S course Amerikamura, Shinsaibashi,
+ *                                     Dotonbori, Namba, about 1 hour. Price tabs by month
+ *                                     ("Early Bird Review Price"): Jan–Mar 10:30–15:00
+ *                                     ¥7,000~, 16:30–19:30 ¥7,800~; Apr–Jun adds 20:00
+ *                                     ¥8,500~; Jul–Dec 10:30–16:00 ¥7,000~, 17:00–19:30
+ *                                     ¥7,800~, 20:00 ¥8,500~, 21:00 ¥9,000~. Standard
+ *                                     Regular Price ¥12,000~ in every month. "We usually
+ *                                     proceed our tour despite the weather." ¥50,000
+ *                                     deductible. Arrive 30 min early. No heels, sandals or
+ *                                     long skirts. akiba-kart.com/en/osaka.html shows the
+ *                                     same tabs.
+ *   japankart.com/destinations/osaka/ "JAPANKART Osaka (Namba) closed at the end of
+ *                                     November 2026." Tokyo tours continue.
+ * Klook (search index, 9 Dec): 112246 Street Kart Osaka, 8590 Akiba Kart, 163321 Monkey
+ * Kart, 152539 Future Kart and 119916 JAPANKART all indexed on www.klook.com. Monkey Kart
+ * and Future Kart have no operator site in the index, so they are described from their
+ * Klook listings only. Minimum age 18: Klook's go-kart guide and listings.
  */
 
 const ROUTE = "/guides/attractions/osaka-go-kart";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const OWN = checkedLabel("2026-11-27");
+const OWN = checkedLabel("2026-12-09");
 
-// The first row is the pick for a reader who has not decided.
-const operatorRows = [
+// Company comparison. The first row is the conclusion for a reader who has not decided.
+const companyRows = [
   {
-    op: "Pick if unsure: Akiba Kart Osaka (Klook)",
-    start: "The shop on your voucher; the listing places it about 5 min on foot from Tsutenkaku (Shinsekai). A separate Shinsekai listing exists",
+    op: "Pick if unsure: Street Kart Osaka",
+    start: "Minami-Horie shop, 4 min on foot from Yotsubashi Station (between Namba and Shinsaibashi)",
+    route: "Amerikamura → Shinsaibashi → Dotonbori → Namba (Osaka-S course)",
+    time: "About 1 hour; arrive 30 min early",
+    licence: "1949 Geneva IDP, Japanese or SOFA licence, or a licence + official translation (6 countries)",
+    price: "¥7,000–¥9,000 by start time (review price); regular ¥12,000",
+    url: streetKartOsakaGoKart.url,
+    cta: "Street Kart Osaka →",
+  },
+  {
+    op: "Akiba Kart Osaka (Klook)",
+    start: "The shop on your voucher (the listing is the Nipponbashi shop; a separate Shinsekai listing starts near Tsutenkaku)",
     route: "Dotonbori, Namba and Osaka Castle",
     time: "From 1 hour, longer by package",
-    price: "Klook price by date; the Akiba Kart site's Osaka page lists from ¥7,000",
-    costume: "Yes",
+    licence: "Japanese licence, SOFA licence or IDP (listing)",
+    price: "Set by Klook by date; the Akiba Kart site's Osaka page opens Street Kart Osaka (from ¥7,000)",
     url: akibaKartOsakaGoKart.url,
-  },
-  {
-    op: "Street Kart Osaka (akiba-kart.com's Osaka page)",
-    start: "1-14-19 Minami-Horie, Nishi-ku; about 4 min from Yotsubashi Station",
-    route: "Amerikamura, Shinsaibashi, Dotonbori, Namba (Osaka-S course)",
-    time: "About 1 hour",
-    price: "¥7,000 (10:30–16:00) to ¥9,000 (21:00); regular ¥12,000",
-    costume: "Chosen at the shop",
-    url: "",
-  },
-  {
-    op: "JAPANKART Osaka",
-    start: "JAPANKART Osaka branch, 1-11-17 Shikitsunishi, Naniwa-ku (Namba)",
-    route: "Tsutenkaku, Shinsekai, Osaka Castle, Midosuji, Amerikamura and Namba, with two staff vehicles",
-    time: "90 minutes",
-    price: "¥10,000 (official site)",
-    costume: "Free rental",
-    url: japanKartOsakaGoKart.url,
+    cta: "Akiba Kart →",
   },
   {
     op: "Monkey Kart (Klook only)",
     start: "Check the listing",
     route: "Dotonbori, the Glico sign, Shinsaibashi, Nipponbashi and Tsutenkaku",
     time: "1 hour, private group",
-    price: "Klook price by date",
-    costume: "Optional add-on",
+    licence: "Paper 1949 Geneva IDP booklet, Japanese translation or SOFA licence (listing)",
+    price: "No operator site; set by Klook by date",
     url: monkeyKartOsakaCostumeTour.url,
+    cta: "Monkey Kart →",
   },
   {
     op: "Future Kart, electric (Klook only)",
     start: "Check the listing",
     route: "Custom routes on request",
     time: "Check the listing",
-    price: "Klook price by date",
-    costume: "Free",
+    licence: "Check the listing; the same Japanese road rules apply",
+    price: "No operator site; set by Klook by date",
     url: futureKartOsakaElectricGoKart.url,
+    cta: "Future Kart →",
+  },
+  {
+    op: "JAPANKART Osaka (Namba)",
+    start: "Closed at the end of November 2026 (operator's site)",
+    route: "Was Tsutenkaku, Osaka Castle, Midosuji and Namba",
+    time: "Was 90 minutes",
+    licence: "—",
+    price: "—",
+    url: "",
+    cta: "",
   },
 ];
 
-// Street Kart Osaka's November–December 2026 price tab (osaka-go-kart.com / streetkart.com).
+// Street Kart Osaka's monthly price tabs (streetkart.com / akiba-kart.com), read 9 Dec 2026.
 // The first row answers "how much": the cheapest one-hour slot.
 const priceRows = [
-  { slot: "Cheapest: 1 hour, 10:30–16:00 start", shop: "Street Kart Osaka (Akiba Kart site)", price: "¥7,000~" },
-  { slot: "1 hour, 17:00–19:30 start", shop: "Street Kart Osaka", price: "¥7,800~" },
-  { slot: "1 hour, 20:00 start", shop: "Street Kart Osaka", price: "¥8,500~" },
-  { slot: "1 hour, 21:00 start", shop: "Street Kart Osaka", price: "¥9,000~" },
-  { slot: "1 hour, standard regular price", shop: "Street Kart Osaka", price: "¥12,000~" },
-  { slot: "90 minutes, Osaka Castle tour", shop: "JAPANKART Osaka", price: "¥10,000" },
+  { slot: "Cheapest: 1 hour, daytime start", months: "Every month (10:30–15:00 Jan–Jun, 10:30–16:00 Jul–Dec)", price: "¥7,000~" },
+  { slot: "1 hour, early evening start", months: "Every month (16:30–19:30 Jan–Jun, 17:00–19:30 Jul–Dec)", price: "¥7,800~" },
+  { slot: "1 hour, 20:00 start", months: "April to December only", price: "¥8,500~" },
+  { slot: "1 hour, 21:00 start", months: "July to December only", price: "¥9,000~" },
+  { slot: "1 hour, standard regular price", months: "Every month", price: "¥12,000~" },
 ];
 
 const requirementRows = [
@@ -158,39 +144,45 @@ const requirementRows = [
 ];
 
 const bookingRows = [
+  { op: "Street Kart Osaka (direct or Klook)", cancel: "Direct: changes by availability; inside 6 days the operator's cancellation policy applies. Klook: per listing", weather: "Usually runs whatever the weather", note: "Arrive 30 min early; late arrivals cannot join and get no refund" },
   { op: "Akiba Kart Osaka (Klook)", cancel: "Free cancellation shown on the listing", weather: "Check the listing", note: "If your licence or IDP is invalid or missing, the tour is cancelled with no refund" },
-  { op: "JAPANKART Osaka (Klook)", cancel: "Free cancellation and instant confirmation shown on the listing", weather: "Check the listing", note: "Licence valid in Japan required" },
-  { op: "Future Kart (Klook)", cancel: "The listing text says both that no cancellations or changes are possible and that a full refund applies 24 hours ahead; read the terms before paying", weather: "Check the listing", note: "Accident insurance included, per the listing" },
   { op: "Monkey Kart (Klook)", cancel: "Check the listing", weather: "Check the listing", note: "Hard-copy IDP booklet required" },
-  { op: "Street Kart Osaka (direct)", cancel: "Changes by availability; inside 6 days the operator's cancellation policy applies", weather: "Usually runs whatever the weather", note: "Arrive 30 min early; late arrivals cannot join and get no refund" },
+  { op: "Future Kart (Klook)", cancel: "The listing text says both that no cancellations or changes are possible and that a full refund applies 24 hours ahead; read the terms before paying", weather: "Check the listing", note: "Accident insurance included, per the listing" },
 ];
 
 const faqItems = [
   {
     q: "Do you need an international driving permit for go-karting in Osaka?",
-    a: "Yes, unless you hold a Japanese licence or a SOFA licence. Most visitors need their home licence, a paper 1949 Geneva Convention International Driving Permit and their passport, all as originals; 1968 Vienna Convention permits are not accepted. Licences from Switzerland, Germany, France, Taiwan, Belgium and Monaco take an authorised Japanese translation instead. An IDP cannot be issued in Japan, so get it at home before you fly.",
+    a: "Yes, unless you hold a Japanese licence or a SOFA licence. Most visitors need their home licence, a paper 1949 Geneva Convention International Driving Permit and their passport, all as originals; 1968 Vienna Convention permits are not valid in Japan. Licences from Switzerland, Germany, France, Taiwan, Belgium and Monaco take an authorised Japanese translation instead. An IDP cannot be issued in Japan, so get it at home before you fly.",
+  },
+  {
+    q: "Which Osaka go-kart company is best?",
+    a: "Street Kart Osaka if you want a published price and route: about 1 hour from its Minami-Horie shop through Amerikamura, Shinsaibashi, Dotonbori and Namba, from ¥7,000. Akiba Kart's Klook listing adds Osaka Castle, Monkey Kart runs private groups past the Glico sign and Tsutenkaku, and Future Kart uses electric karts. JAPANKART's Osaka branch closed at the end of November 2026.",
   },
   {
     q: "How much is go-karting in Osaka?",
-    a: `From ¥7,000 per person for about 1 hour. Street Kart Osaka (the Osaka page of the Akiba Kart site) lists ¥7,000 for 10:30–16:00 starts, ¥7,800 to ¥9,000 in the evening and a ¥12,000 regular price, and JAPANKART's 90-minute Osaka Castle tour is ¥10,000. Klook listings have their own price by date. Checked ${OWN}.`,
+    a: `From ¥7,000 per person for about 1 hour. Street Kart Osaka lists ¥7,000 for daytime starts, ¥7,800 for early-evening starts, ¥8,500 at 20:00 and ¥9,000 at 21:00 (in the months those slots run), and a ¥12,000 regular price. Klook listings have their own price by date. Checked ${OWN}.`,
   },
   {
-    q: "Which Osaka go-kart route passes Dotonbori?",
-    a: "Street Kart Osaka's Osaka-S course (Amerikamura, Shinsaibashi, Dotonbori, Namba), Akiba Kart's Klook listing (Dotonbori, Namba, Osaka Castle) and Monkey Kart's (Dotonbori, the Glico sign, Shinsaibashi, Tsutenkaku) all pass Dotonbori. JAPANKART's 90-minute course goes via Tsutenkaku, Osaka Castle, Midosuji, Amerikamura and Namba.",
+    q: "How long is the Osaka go-kart tour?",
+    a: "About 1 hour of driving at Street Kart Osaka, Akiba Kart and Monkey Kart, plus 30 minutes before the slot for the document check, costume and briefing, so plan about 1.5 hours in total.",
   },
   {
-    q: "Is street go-karting in Osaka safe in winter or rain?",
-    a: "The tours run all year with a guide leading the group: Street Kart Osaka has price tabs for every month from January to December and says it usually runs whatever the weather, and JAPANKART sends two staff vehicles with each group. The karts are open, so dress warmly in winter. Standard insurance is included at Street Kart, with a ¥50,000 deductible if the kart is damaged.",
+    q: "Can you go-kart in Osaka in winter?",
+    a: "Yes. Street Kart Osaka has price tabs for every month and usually runs whatever the weather. From January to March the slots run 10:30–15:00 (¥7,000) and 16:30–19:30 (¥7,800), with no 20:00 or 21:00 start; December still has both. The karts are open, so wear warm layers and gloves.",
   },
 ];
 
-const TITLE = "Osaka Go Kart 2026: Shops, Routes, Prices & License Rules";
+const TITLE = "Osaka Go Kart 2026: 4 Companies, Price, License & Route";
 const DESCRIPTION =
-  "Osaka go kart from ¥7,000 for 1 hour: Akiba Kart, JAPANKART, Monkey Kart and Future Kart compared on route past Dotonbori, price, costume and IDP rules.";
+  "Osaka go kart from ¥7,000 for 1 hour: Street Kart, Akiba Kart, Monkey Kart and Future Kart compared by start point, route, length, price and IDP rules.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
 });
+
+const mutedLink = { color: "var(--text-muted)" };
+const redLink = { color: "var(--red)", fontWeight: 600 };
 
 export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -238,7 +230,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Osaka Go Kart", item: URL },
+                { "@type": "ListItem", position: 4, name: TITLE, item: URL },
               ],
             }),
           }}
@@ -260,7 +252,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Osaka Go Kart</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -268,15 +260,13 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Osaka Go Kart 2026: <br />Shops, Routes, Prices &amp; License Rules
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            A street-legal kart through Dotonbori and Namba, in costume if you like. The documents decide whether
-            you can drive, and the IDP can only be issued at home.
+            A street-legal kart past the Dotonbori signs, in costume if you like. The documents decide whether you
+            can drive, and the IDP can only be issued at home.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "From ¥7,000 / 1 hour", "1949 Geneva IDP", "5 shops compared"].map((t) => (
+            {[`Updated ${updated.label}`, "From ¥7,000 / 1 hour", "1949 Geneva IDP", "4 companies compared"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -303,16 +293,16 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Price</p>
-                <p className={styles.verdictStatValue}>From ¥7,000 / 1 hour; ¥10,000 / 90 min</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Route</p>
-                <p className={styles.verdictStatValue}>Dotonbori, Namba, Shinsaibashi</p>
-              </div>
-              <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>To drive you need</p>
                 <p className={styles.verdictStatValue}>1949 Geneva IDP + home licence + passport</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Price</p>
+                <p className={styles.verdictStatValue}>From ¥7,000 / about 1 hour</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>Companies</p>
+                <p className={styles.verdictStatValue}>Street Kart, Akiba Kart, Monkey Kart, Future Kart</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Minimum age</p>
@@ -321,25 +311,99 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              An <strong>Osaka go kart</strong> tour costs <strong>from ¥7,000 per person for about 1 hour</strong>{" "}
-              at Street Kart Osaka, the Osaka shop on the Akiba Kart site (¥12,000 regular price), and JAPANKART&apos;s
-              90-minute Osaka Castle tour costs <strong>¥10,000</strong>; no Osaka shop lists a 2-hour course on its
-              own site. To drive you need a Japanese or SOFA licence, or your home licence with a{" "}
-              <strong>1949 Geneva Convention International Driving Permit</strong> and your passport, and licences
-              from Switzerland, Germany, France, Taiwan, Belgium and Monaco take an authorised Japanese translation
-              instead. The minimum age on Klook&apos;s Osaka go-kart listings is <strong>18</strong>. Checked on the
-              operators&apos; sites and Klook, {OWN}.
+              An <strong>Osaka go kart</strong> tour needs a Japanese licence or your home licence with a{" "}
+              <strong>1949 Geneva Convention International Driving Permit</strong> (Swiss, German, French,
+              Taiwanese, Belgian and Monegasque licences take an official Japanese translation instead), plus your
+              passport. The four companies running in Osaka are <strong>Street Kart Osaka</strong> (from its
+              Minami-Horie shop, 4 minutes from Yotsubashi Station, about 1 hour through Dotonbori and Namba from{" "}
+              <strong>¥7,000</strong>), <strong>Akiba Kart</strong> (Nipponbashi, with a Shinsekai shop near
+              Tsutenkaku), <strong>Monkey Kart</strong> and the electric <strong>Future Kart</strong>; JAPANKART
+              closed its Namba branch at the end of November 2026. Checked on the operators&apos; sites and Klook,{" "}
+              {OWN}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                Book Street Kart Osaka on Klook →
+              </KlookLink>
               <KlookLink href={akibaKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Book Akiba Kart Osaka on Klook →
-              </KlookLink>
-              <KlookLink href={japanKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-                Check JAPANKART Osaka →
               </KlookLink>
             </div>
           </div>
         </div>
+
+        {/* Company comparison */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Compare</span>
+          <h2 className={styles.sectionTitle}>Which Osaka Go-Kart Company Is Best?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>Street Kart Osaka if you want a published price and route; Akiba Kart for Osaka Castle; Monkey
+            Kart for a private group; Future Kart for an electric kart.</strong> All four drive on public roads, so
+            the licence rules are the same everywhere.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Company", "Where you start", "Route", "Length", "Licence accepted", "Official price per person", ""].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {companyRows.map((row) => (
+                    <tr key={row.op}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.op}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.start}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.licence}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.85rem" }}>
+                        {row.url ? (
+                          <KlookLink href={row.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
+                            {row.cta}
+                          </KlookLink>
+                        ) : (
+                          "Closed"
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-09. Street Kart Osaka from{" "}
+            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>{" "}
+            and{" "}
+            <a href="https://akiba-kart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>akiba-kart.com/en/osaka.html</a>{" "}
+            (which opens the same Street Kart Osaka page); the JAPANKART closure from{" "}
+            <a href="https://japankart.com/destinations/osaka/" target="_blank" rel="noopener" style={mutedLink}>japankart.com/destinations/osaka</a>
+            ; Akiba Kart, Monkey Kart and Future Kart from their Klook listings (Monkey Kart and Future Kart have no
+            operator site of their own). The lower Street Kart prices are labelled &quot;Early Bird Review
+            Price&quot;. Klook prices change by date and slot, and age, height and weight limits differ by listing.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Street Kart Osaka on Klook →
+            </KlookLink>
+            <KlookLink href={akibaKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Akiba Kart Osaka on Klook →
+            </KlookLink>
+            <KlookLink href={monkeyKartOsakaCostumeTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Monkey Kart on Klook →
+            </KlookLink>
+            <KlookLink href={futureKartOsakaElectricGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Future Kart (electric) on Klook →
+            </KlookLink>
+            <KlookLink href={japanKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              JAPANKART Osaka listing (branch closed; check dates) →
+            </KlookLink>
+          </div>
+        </section>
 
         <KlookTripPrep
           label="Book with the kart"
@@ -382,19 +446,19 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-27 on{" "}
-            <a href="https://streetkart.com/license_osaka.html" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>streetkart.com/license_osaka.html</a>{" "}
+            Last checked: 2026-12-09 on{" "}
+            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>{" "}
             and{" "}
-            <a href="https://japankart.com/driving-requirements/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>japankart.com/driving-requirements</a>
+            <a href="https://streetkart.com/license_osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/license_osaka.html</a>
             ; the National Police Agency and JAF rules were read for the Tokyo page. An IDP or foreign licence is
             valid in Japan for one year from entry or until it expires, whichever comes first. Street Kart adds that
             the IDP must show category A to E with a stamp in section B, and asks you to contact it first if the
-            cover says 1968; JAPANKART does not accept 1968 Vienna Convention permits. All documents must be
-            originals: photocopies and phone photos are not accepted.
+            cover says 1968. All documents must be originals: photocopies and phone photos are not accepted, and
+            without them you cannot join and get no refund.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             The translation route takes time: JAF accepts applications online from inside Japan only, and the{" "}
-            <Link href="/guides/attractions/tokyo-go-kart" style={{ color: "var(--red)", fontWeight: 600 }}>
+            <Link href="/guides/attractions/tokyo-go-kart" style={redLink}>
               Tokyo go kart guide
             </Link>{" "}
             explains it step by step. If you use JAF, book the kart for later in the trip.
@@ -406,8 +470,8 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
           <span className={styles.sectionLabel}>Price</span>
           <h2 className={styles.sectionTitle}>How Much Is Go-Karting in Osaka?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>From ¥7,000 per person for about 1 hour, and ¥10,000 for JAPANKART&apos;s 90-minute tour.</strong>{" "}
-            At Street Kart Osaka the start time sets the price: evening slots cost ¥7,800 to ¥9,000, and the
+            <strong>From ¥7,000 per person for about 1 hour at Street Kart Osaka.</strong> The start time sets the
+            price: early-evening slots cost ¥7,800, the 20:00 start ¥8,500 and the 21:00 start ¥9,000, and the
             standard regular price is ¥12,000.
           </p>
           <div className={styles.tableWrap}>
@@ -415,7 +479,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Course and start time", "Shop", "Price per person"].map((h) => (
+                    {["Course and start time", "Months", "Price per person"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -424,7 +488,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
                   {priceRows.map((row) => (
                     <tr key={row.slot}>
                       <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.slot}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.shop}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.months}</td>
                       <td style={{ fontSize: "0.85rem" }}>{row.price}</td>
                     </tr>
                   ))}
@@ -433,91 +497,17 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-27. Street Kart rows from the November and December tabs on{" "}
-            <a href="https://akiba-kart.com/en/osaka.html" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>akiba-kart.com/en/osaka.html</a>{" "}
-            (which opens osaka-go-kart.com) and{" "}
-            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>streetkart.com/en/osaka.html</a>
-            , where the lower prices are labelled &quot;Early Bird Review Price&quot;; JAPANKART from{" "}
-            <a href="https://japankart.com/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>japankart.com</a>
-            . Optional full-coverage insurance costs extra. Klook sets its own price by date and slot.
+            Last checked: 2026-12-09, Street Kart Osaka&apos;s January-to-December price tabs on{" "}
+            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>
+            . The lower prices are labelled &quot;Early Bird Review Price&quot;. Optional full-coverage insurance
+            costs extra. Klook sets its own price by date and slot.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Street Kart Osaka price on your date →
+            </KlookLink>
             <KlookLink href={akibaKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Akiba Kart Osaka price on your date →
-            </KlookLink>
-            <KlookLink href={japanKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              JAPANKART Osaka on Klook →
-            </KlookLink>
-          </div>
-        </section>
-
-        {/* Operators */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Shops</span>
-          <h2 className={styles.sectionTitle}>Which Osaka Go Kart Shop Should You Book?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>Akiba Kart for the most-reviewed Osaka street go kart on Klook, JAPANKART for a 90-minute drive
-            to Osaka Castle with staff cars, Monkey Kart for a private group.</strong> All of them need the same
-            documents.
-          </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Shop", "Where you start", "Route", "Length", "Price per person", "Costume", ""].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {operatorRows.map((row) => (
-                    <tr key={row.op}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.op}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.start}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.route}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.time}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.price}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.costume}</td>
-                      <td style={{ fontSize: "0.85rem" }}>
-                        {row.url ? (
-                          <KlookLink href={row.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                            Check dates →
-                          </KlookLink>
-                        ) : (
-                          "Book with the operator"
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-11-27. Street Kart and JAPANKART from{" "}
-            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>streetkart.com/en/osaka.html</a>{" "}
-            and{" "}
-            <a href="https://japankart.com/destinations/osaka/" target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>japankart.com/destinations/osaka</a>
-            ; Akiba Kart, Monkey Kart and Future Kart from their Klook listings (Monkey Kart and Future Kart have
-            no operator site of their own). The Akiba Kart site&apos;s Osaka page opens Street Kart Osaka, while the
-            Klook Akiba Kart listing names a start near Tsutenkaku, so check the shop on your voucher. Klook prices
-            change by date and slot. Age, height and weight limits differ by listing, so check yours before you pay.
-          </p>
-          <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            Driving in Tokyo too? The{" "}
-            <Link href="/guides/attractions/tokyo-go-kart" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Tokyo go kart
-            </Link>{" "}
-            route table lists each start point there, from Shibuya and Akihabara to Tokyo Bay, with the official
-            price for each course.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={osakaGoKartingListUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              All Osaka go karting on Klook →
-            </KlookLink>
-            <KlookLink href={akibaKartShinsekaiGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Akiba Kart Shinsekai →
             </KlookLink>
           </div>
         </section>
@@ -530,10 +520,17 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             <strong>Street Kart Osaka, Akiba Kart and Monkey Kart all drive through Dotonbori.</strong> Street Kart
             Osaka&apos;s Osaka-S course leaves its Minami-Horie shop for Amerikamura, then Shinsaibashi, under the
             Dotonbori signs and finishes through Namba. Akiba Kart&apos;s Klook listing adds Osaka Castle; Monkey
-            Kart&apos;s names the Glico sign, Nipponbashi and Tsutenkaku in Shinsekai. JAPANKART&apos;s 90-minute
-            course heads from Namba to Tsutenkaku, Shinsekai and Osaka Castle, then back along Midosuji through
-            Amerikamura and Namba. You follow the guide the whole way, and Japan drives on the left.
+            Kart&apos;s names the Glico sign, Nipponbashi and Tsutenkaku in Shinsekai. You follow the guide the
+            whole way, and Japan drives on the left.
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={osakaGoKartingListUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              All Osaka go karting on Klook →
+            </KlookLink>
+            <KlookLink href={akibaKartShinsekaiGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Akiba Kart Shinsekai →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Duration */}
@@ -541,18 +538,37 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
           <span className={styles.sectionLabel}>Time</span>
           <h2 className={styles.sectionTitle}>How Long Is the Osaka Go-Kart Tour?</h2>
           <p className={styles.bodyText}>
-            <strong>About 1 hour of driving, about 90 minutes with check-in.</strong> Street Kart asks you to be at
-            the shop 30 minutes before your slot for the document check and briefing, and late arrivals cannot join.
-            JAPANKART&apos;s Osaka course is 90 minutes on its own site. Pair it with a{" "}
-            <Link href="/guides/attractions/dotonbori-river-cruise" style={{ color: "var(--red)", fontWeight: 600 }}>
+            <strong>About 1 hour of driving, about 1.5 hours with check-in.</strong> Street Kart asks you to be at
+            the shop 30 minutes before your slot for the document check, costume and briefing, and late arrivals
+            cannot join; Monkey Kart&apos;s private tour is also 1 hour. Pair it with a{" "}
+            <Link href="/guides/attractions/dotonbori-river-cruise" style={redLink}>
               Dotonbori river cruise
             </Link>{" "}
             or a food walk in the same streets, or fit it into an{" "}
-            <Link href="/guides/attractions/osaka-2-day-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
+            <Link href="/guides/attractions/osaka-2-day-itinerary" style={redLink}>
               Osaka 2-day itinerary
             </Link>
             .
           </p>
+        </section>
+
+        {/* Winter */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Winter</span>
+          <h2 className={styles.sectionTitle}>Can You Go-Kart in Osaka in Winter?</h2>
+          <p className={styles.bodyText}>
+            <strong>Yes: Street Kart Osaka sells slots in every month and usually runs whatever the weather.</strong>{" "}
+            In December the starts run 10:30–16:00 (¥7,000), 17:00–19:30 (¥7,800), 20:00 (¥8,500) and 21:00
+            (¥9,000); from January to March they run 10:30–15:00 (¥7,000) and 16:30–19:30 (¥7,800), with no 20:00
+            or 21:00 start. The karts are open, so wear warm layers and gloves, but no heels, sandals or long
+            skirts. Standard insurance is included, with a ¥50,000 deductible if the kart is damaged and an
+            optional full-coverage plan.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check winter slots →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Night */}
@@ -560,30 +576,19 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
           <span className={styles.sectionLabel}>Night</span>
           <h2 className={styles.sectionTitle}>Can You Go-Kart in Osaka at Night?</h2>
           <p className={styles.bodyText}>
-            <strong>Yes.</strong> Street Kart Osaka&apos;s November and December tables list 17:00 to 19:30 starts
-            from ¥7,800, a 20:00 start from ¥8,500 and a 21:00 start from ¥9,000 (the times vary by month), so the
-            Dotonbori signs are lit as you drive past. On Klook, open the
-            listing&apos;s calendar for the evening times on your date. Bring a warm layer in winter: the karts are
-            open.
+            <strong>Yes, until 19:30 starts all year and 21:00 starts from July to December.</strong> The Dotonbori
+            signs are lit as you drive past. On Klook, open the listing&apos;s calendar for the evening times on
+            your date.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={akibaKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Check evening slots →
-            </KlookLink>
-          </div>
         </section>
 
-        {/* Rain + booking */}
+        {/* Booking */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Booking and weather</span>
-          <h2 className={styles.sectionTitle}>Is Street Go-Karting in Osaka Safe in Winter or Rain?</h2>
+          <h2 className={styles.sectionTitle}>What Happens If It Rains or You Cancel?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>The tours run all year, rain included, with a guide leading every group.</strong> Street Kart
-            Osaka has price tabs for every month from January to December and says it usually goes ahead whatever
-            the weather; JAPANKART sends two staff vehicles with each group. The karts are open, so wear warm layers
-            in winter and no heels, sandals or long skirts. Standard insurance is included at Street Kart, with a
-            ¥50,000 deductible if the kart is damaged and an optional full-coverage plan. On Klook the rain and
-            cancellation terms are set per listing, and missing documents never earn a refund.
+            <strong>Street Kart Osaka usually goes ahead in the rain; on Klook the rain and cancellation terms are
+            set per listing, and missing documents never earn a refund.</strong>
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -609,8 +614,10 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            From the Klook listings&apos; search-indexed text and streetkart.com, checked {OWN}. Terms change, so
-            read the cancellation section on the listing before you pay. Book once your documents are in hand.
+            Last checked: 2026-12-09 on{" "}
+            <a href="https://streetkart.com/en/osaka.html" target="_blank" rel="noopener" style={mutedLink}>streetkart.com/en/osaka.html</a>{" "}
+            and the Klook listings&apos; search-indexed text. Terms change, so read the cancellation section on the
+            listing before you pay. Book once your documents are in hand.
           </p>
         </section>
 
@@ -622,17 +629,21 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
             <strong>Osaka for one compact hour at the centre of the city, Tokyo for choice.</strong> Go karting in
             Osaka is a short loop of Dotonbori, Namba and Shinsaibashi. Tokyo has more shops and courses, including
             the one through Shibuya Crossing and the one over the Rainbow Bridge; see the{" "}
-            <Link href="/guides/attractions/tokyo-go-kart" style={{ color: "var(--red)", fontWeight: 600 }}>
+            <Link href="/guides/attractions/tokyo-go-kart" style={redLink}>
               Tokyo go kart guide
             </Link>
             . The documents are identical, so if you can drive in one city you can drive in the other. For the rest
             of an Osaka day, see{" "}
-            <Link href="/guides/attractions/things-to-do-osaka" style={{ color: "var(--red)", fontWeight: 600 }}>
+            <Link href="/guides/attractions/things-to-do-osaka" style={redLink}>
               things to do in Osaka
+            </Link>
+            , the{" "}
+            <Link href="/guides/attractions/osaka-3-day-itinerary" style={redLink}>
+              Osaka 3-day itinerary
             </Link>{" "}
             and the{" "}
-            <Link href="/guides/attractions/osaka-3-day-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Osaka 3-day itinerary
+            <Link href="/guides/attractions/osaka-4-day-itinerary" style={redLink}>
+              Osaka 4-day itinerary
             </Link>
             .
           </p>
@@ -655,7 +666,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            In the same Shinsekai area, <Link href="/guides/attractions/spa-world-osaka-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Spa World</Link> has onsen-only tickets from ¥1,500 for adults.
+            In the same Shinsekai area, <Link href="/guides/attractions/spa-world-osaka-tickets" style={redLink}>Spa World</Link> has onsen-only tickets from ¥1,500 for adults.
           </p>
         </section>
         <EsimCtaBottom />
@@ -682,7 +693,7 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
         <KlookTourPicks
           heading="Osaka Go Kart Tours on Klook"
           intro="Five Osaka street kart listings. Routes, slots and document rules are on each listing."
-          tours={[akibaKartOsakaGoKart, japanKartOsakaGoKart, monkeyKartOsakaCostumeTour, akibaKartShinsekaiGoKart, futureKartOsakaElectricGoKart]}
+          tours={[streetKartOsakaGoKart, akibaKartOsakaGoKart, monkeyKartOsakaCostumeTour, akibaKartShinsekaiGoKart, futureKartOsakaElectricGoKart]}
         />
 
         {/* Related */}
@@ -723,11 +734,11 @@ export default function OsakaGoKartPage({ updated }: { updated: PageUpdated }) {
               Sort the IDP at home, then book the slot. Bring the licence, the IDP and your passport on the day.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
+              <KlookLink href={streetKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
+                Street Kart Osaka →
+              </KlookLink>
               <KlookLink href={akibaKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
                 Akiba Kart Osaka →
-              </KlookLink>
-              <KlookLink href={japanKartOsakaGoKart.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>
-                JAPANKART Osaka →
               </KlookLink>
             </div>
           </div>

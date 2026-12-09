@@ -1283,7 +1283,7 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Go Kart 2026: IDP Rules, Routes and Which Tour to Book</p>
+                <p className={styles.relatedTitle}>Osaka Go Kart 2026: 4 Companies, Price, License &amp; Route</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

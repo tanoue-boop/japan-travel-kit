@@ -420,7 +420,7 @@ export default function TokyoGoKartPage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/attractions/osaka-go-kart" style={{ color: "var(--red)", fontWeight: 600 }}>
               Osaka go kart guide
             </Link>{" "}
-            compares the routes through Dotonbori and Namba.
+            compares the four Osaka companies, their start points and routes through Dotonbori and Namba.
           </p>
         </section>
 

@@ -9541,9 +9541,21 @@ export const tokyoSnowDayTripPrep: KlookTripPrepItem[] = [
 //   152539  Osaka: Electric Go-Kart by Future Kart (EV karts, Bluetooth speakers,
 //           free costumes, custom routes on request).
 //   experiences/list/osaka-go-karting/c29-cate178  the Osaka go-karting list.
-// Dropped: 112246 (Street Kart Osaka; only en-HK, en-GB and no-locale pages in the
-// index). Experiences are 6.5%. No Klook price appears on the page.
+// 112246 (Street Kart Osaka) was dropped on 11 Nov because only en-HK, en-GB and
+// no-locale pages were in the index. Re-checked 9 Dec 2026 (task-jtk-20261209-R04):
+// "Osaka Street Go-Kart Experience by the Original Street Kart Osaka" is live on
+// www.klook.com (en-HK, en-AU and no-locale pages; the en-US page is not indexed), so it
+// is linked through the no-locale URL, which Klook localises. The same day japankart.com
+// /destinations/osaka/ says "JAPANKART Osaka (Namba) closed at the end of November 2026";
+// 119916 is still indexed, so it is kept only as a last, labelled link.
+// Go-kart is 5%. No Klook price appears on the page.
 // ---------------------------------------------------------------------------
+
+export const streetKartOsakaGoKart: KlookTour = {
+  title: "Osaka street go-kart by the original Street Kart Osaka",
+  desc: "About 1 hour from the Minami-Horie shop through Amerikamura, Shinsaibashi, Dotonbori and Namba, on a 1949 Geneva IDP, a Japanese or SOFA licence, or a licence with an official translation",
+  url: klookLink("https://www.klook.com/activity/112246-street-go-kart-experience-in-osaka-by-the-original-street-kart/"),
+};
 
 export const akibaKartOsakaGoKart: KlookTour = {
   title: "Osaka go karting by Akiba Kart",
@@ -9559,7 +9571,7 @@ export const akibaKartShinsekaiGoKart: KlookTour = {
 
 export const japanKartOsakaGoKart: KlookTour = {
   title: "Go kart experience in Osaka by JAPANKART",
-  desc: "A 1 to 2 hour guided drive through central Osaka with a lead car in front and a second car behind; a licence valid in Japan is required",
+  desc: "JAPANKART's own site says its Osaka (Namba) branch closed at the end of November 2026; check the listing still has dates before booking",
   url: klookLink("https://www.klook.com/en-US/activity/119916-go-kart-experience-in-osaka-by-japankart/"),
 };
 

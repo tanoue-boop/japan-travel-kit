@@ -657,6 +657,9 @@ export default function Osaka4DayItineraryPage({ updated }: { updated: PageUpdat
             and the boat in the <Link href="/guides/attractions/dotonbori-river-cruise">Dotonbori river cruise</Link> guide.
             For the lunch stop, Kuromon&apos;s shop hours and guided walks are in our{" "}
             <Link href="/guides/attractions/osaka-kuromon-market-tour">Kuromon Market food tour</Link> guide.
+            Drivers with a 1949 Geneva International Driving Permit can end Day 1 on an{" "}
+            <Link href="/guides/attractions/osaka-go-kart">Osaka go kart</Link> tour: about an hour past the
+            Dotonbori signs and through Namba, from ¥7,000 per person.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

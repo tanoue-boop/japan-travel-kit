@@ -404,7 +404,7 @@ const related = [
   { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "Kyoto and Nara Day Tour from Osaka" },
   { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },
   { href: "/guides/attractions/things-to-do-osaka", title: "Things to Do in Osaka (2026)" },
-  { href: "/guides/attractions/osaka-go-kart", title: "Osaka Go Kart 2026: Shops, Routes, Prices & License Rules" },
+  { href: "/guides/attractions/osaka-go-kart", title: "Osaka Go Kart 2026: 4 Companies, Price, License & Route" },
   { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs Nankai Rapi:t: Kansai Airport to Osaka" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];

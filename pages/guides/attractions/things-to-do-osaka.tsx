@@ -204,11 +204,11 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/attractions/dotonbori-river-cruise" style={linkStyle}>Dotonbori River Cruise guide</Link>.
           </p>
           <p className={styles.bodyText}>
-            Dotonbori can also be seen from the road: street go-kart tours from Akiba Kart (Street Kart), JAPANKART
-            and others drive past the Glico sign and through Namba, starting from ¥7,000 per person for about an
-            hour, and every driver needs a 1949 Geneva International Driving Permit. Shops, routes and licence rules
-            are in the{" "}
-            <Link href="/guides/attractions/osaka-go-kart" style={linkStyle}>Osaka go kart guide</Link>.
+            Dotonbori can also be seen from the road: street go-kart tours from Street Kart Osaka, Akiba Kart,
+            Monkey Kart and Future Kart drive past the Glico sign and through Namba, starting from ¥7,000 per person
+            for about an hour, and every driver needs a 1949 Geneva International Driving Permit. The four companies
+            are compared by start point, route and licence rules in the{" "}
+            <Link href="/guides/attractions/osaka-go-kart" style={linkStyle}>Osaka go kart</Link> guide.
           </p>
         </section>
 
@@ -539,7 +539,7 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Go Kart 2026: IDP Rules, Routes and Which Tour to Book</p>
+                <p className={styles.relatedTitle}>Osaka Go Kart 2026: 4 Companies, Price, License &amp; Route</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
