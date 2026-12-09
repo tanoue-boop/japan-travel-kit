@@ -4,9 +4,13 @@ import styles from "../styles/LegalPage.module.css";
 import PartnerPick, { PartnerTextLink } from "../components/PartnerPick";
 import { klookEsim } from "../lib/klook-links";
 
-const UPDATED = "December 8, 2026";
+const UPDATED = "December 9, 2026";
 
 const affiliateNetworks = [
+  {
+    name: "Agoda",
+    desc: "Hotel booking site, through the CJ affiliate network. Commissions are earned on hotel bookings made via our Agoda links.",
+  },
   {
     name: "Airalo",
     desc: "eSIM marketplace. We earn a commission on eSIM purchases made through our Airalo links.",
@@ -42,7 +46,7 @@ export default function DisclaimerPage() {
     <>
       <Head>
         <title>Affiliate Disclaimer | Japan Travel Kit</title>
-        <meta name="description" content="Affiliate disclosure for Japan Travel Kit: our affiliate relationships with Airalo, Klook, IIJmio, Sakura Mobile, Simbye, SilkRoam and Trip.com." />
+        <meta name="description" content="Affiliate disclosure for Japan Travel Kit: our affiliate relationships with Airalo, Klook, IIJmio, Sakura Mobile, Simbye, SilkRoam, Trip.com and Agoda." />
         <meta name="robots" content="noindex" />
       </Head>
 

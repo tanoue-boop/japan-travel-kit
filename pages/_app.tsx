@@ -38,6 +38,9 @@ const AFFILIATE_PARTNERS: { partner: string; hosts: string[] }[] = [
   { partner: "stay22", hosts: ["stay22.com"] },
   // Trip.com (A36): hotel lists from components/HotelStayBlock.tsx, see lib/tripcom-links.ts.
   { partner: "tripcom", hosts: ["trip.com"] },
+  // Agoda via CJ (A45): HotelStayBlock on translated pages, see lib/agoda-links.ts.
+  // jdoqocy.com is CJ's click host; agoda.com catches any plain link.
+  { partner: "agoda", hosts: ["jdoqocy.com", "agoda.com"] },
 ];
 
 const resolvePartner = (hostname: string): string | null => {
@@ -61,6 +64,7 @@ const resolveProductType = (partner: string, url: URL, anchor: Element): Affilia
   // Stay22 itself, or a hotel site its script swapped in (booking, expedia, agoda, …).
   if (partner === "stay22" || (url.hostname.includes("stay22.com") && partner !== "getyourguide")) return "hotel";
   if (partner === "tripcom" && url.pathname.startsWith("/hotels")) return "hotel";
+  if (partner === "agoda") return "hotel";
   if (partner === "klook") {
     // Klook のリンクは affiliate.klook.com/redirect?k_site=<商品URL>。商品URL（無ければリンク自体）に esim を含めば eSIM 商品。
     const product = (url.searchParams.get("k_site") ?? url.href).toLowerCase();

@@ -22,6 +22,7 @@
  */
 import { klookLink } from "./klook-links";
 import type { TripcomCity } from "./tripcom-links";
+import type { AgodaCity } from "./agoda-links";
 import type { Locale } from "./i18n";
 
 /** English is required; a missing translation falls back to it. */
@@ -700,6 +701,58 @@ export const HOTEL_AREA_TRIPCOM: Record<HotelAreaKey, TripcomCity> = {
   niseko: "kutchan",
   hakuba: "hakuba",
   nozawa: "nozawaonsen",
+  nagano: "nagano",
+  yuzawa: "yuzawa",
+  gala: "yuzawa",
+  arima: "kobe",
+  kobe: "kobe",
+  hakata: "fukuoka",
+  tenjin: "fukuoka",
+  beppu: "beppu",
+  yufuin: "yufu",
+};
+
+/**
+ * The Agoda city page next to each area's Klook button on translated pages (task
+ * jtk-20261209-A45). null where Agoda has no city page that was confirmed for the area
+ * (Miyajima, Fuji-Q / Fujiyoshida, Nozawa Onsen): those cards keep Klook and Trip.com
+ * only. Niseko covers Hirafu, Urayasu covers Maihama. Slugs: lib/agoda-links.ts.
+ */
+export const HOTEL_AREA_AGODA: Record<HotelAreaKey, AgodaCity | null> = {
+  shinjuku: "tokyo",
+  tokyoStation: "tokyo",
+  ueno: "tokyo",
+  shibuya: "tokyo",
+  ginza: "tokyo",
+  odaiba: "tokyo",
+  roppongi: "tokyo",
+  disneyResort: "urayasu",
+  maihama: "urayasu",
+  hakone: "hakone",
+  hakoneOnsen: "hakone",
+  lakeAshi: "hakone",
+  kawaguchikoStation: "fujikawaguchiko",
+  lakeKawaguchi: "fujikawaguchiko",
+  fujiQ: null,
+  kyotoStation: "kyoto",
+  karasumaOike: "kyoto",
+  gion: "kyoto",
+  umeda: "osaka",
+  namba: "osaka",
+  tennoji: "osaka",
+  hiroshimaStation: "hiroshima",
+  peacePark: "hiroshima",
+  miyajima: null,
+  kanazawa: "kanazawa",
+  kenrokuen: "kanazawa",
+  higashiChaya: "kanazawa",
+  sapporoStation: "sapporo",
+  susukino: "sapporo",
+  odori: "sapporo",
+  hirafu: "niseko",
+  niseko: "niseko",
+  hakuba: "hakuba",
+  nozawa: null,
   nagano: "nagano",
   yuzawa: "yuzawa",
   gala: "yuzawa",

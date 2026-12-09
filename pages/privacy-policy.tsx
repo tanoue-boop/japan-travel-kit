@@ -4,7 +4,7 @@ import styles from "../styles/LegalPage.module.css";
 import PartnerPick, { PartnerTextLink } from "../components/PartnerPick";
 import { klookEsim } from "../lib/klook-links";
 
-const UPDATED = "December 8, 2026";
+const UPDATED = "December 9, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -108,6 +108,11 @@ export default function PrivacyPolicyPage() {
             <li>
               <strong>Trip.com:</strong> Our &ldquo;Compare prices on Trip.com&rdquo; hotel links are Trip.com affiliate links. Trip.com may set cookies to track referrals under{" "}
               <a href="https://www.trip.com/contents/service-guideline/privacy-policy.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Trip.com&apos;s Privacy Policy</a>.
+            </li>
+            <li>
+              <strong>Agoda (via CJ):</strong> Our Agoda hotel links are affiliate links through the CJ network (Commission Junction). When you open one, CJ and Agoda may set cookies to track referrals, under{" "}
+              <a href="https://www.cj.com/legal/privacy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>CJ&apos;s Privacy Policy</a> and{" "}
+              <a href="https://www.agoda.com/info/privacy.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Agoda&apos;s Privacy Policy</a>.
             </li>
             <li>
               <strong>SilkRoam:</strong> Our SilkRoam eSIM links carry a referral code. When you open one, SilkRoam sets a cookie (sr_ref) on its own site to apply the reader discount and credit the referral, under{" "}

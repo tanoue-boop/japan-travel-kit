@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import styles from "../styles/BestEsimJapan.module.css";
@@ -5,6 +6,7 @@ import KlookLink from "./KlookLink";
 import Stay22Map from "./Stay22Map";
 import { useComponentLocale } from "./componentLocale";
 import {
+  HOTEL_AREA_AGODA,
   HOTEL_AREA_MAP,
   HOTEL_AREA_TRIPCOM,
   HOTEL_AREAS,
@@ -16,6 +18,7 @@ import {
   type HotelCityKey,
 } from "../lib/hotel-stay";
 import { tripcomHotelListUrl, tripcomSub1 } from "../lib/tripcom-links";
+import { agodaCityUrl } from "../lib/agoda-links";
 import type { Locale } from "../lib/i18n";
 
 /**
@@ -48,7 +51,22 @@ type Props = {
   mapArea?: HotelAreaKey | false;
 };
 
-const COPY: Record<Locale, { label: string; heading: (city: string) => string; cta: string; tripcom: string; station: string; guide: (city: string) => string; note: string }> = {
+type Copy = {
+  label: string;
+  heading: (city: string) => string;
+  cta: string;
+  tripcom: string;
+  station: string;
+  guide: (city: string) => string;
+  note: string;
+  /** Translated pages (A45): the two equal buttons, Agoda first. */
+  agodaBtn?: string;
+  klookBtn?: string;
+  /** Disclosure when an Agoda button is shown. */
+  noteAgoda?: string;
+};
+
+const COPY: Record<Locale, Copy> = {
   en: {
     label: "Where to stay",
     heading: (c) => `Where to stay in ${c}`,
@@ -66,6 +84,9 @@ const COPY: Record<Locale, { label: string; heading: (city: string) => string; c
     station: "車站",
     guide: (c) => `${c}住宿區域詳細選擇指南（英文）`,
     note: "飯店連結將導向 Klook 該區域的搜尋結果或 Trip.com 該城市的飯店列表，若透過連結預訂，我們會獲得分潤，您支付的價格不變。房價與空房狀況以各網站顯示為準。",
+    agodaBtn: "Agoda 飯店 →",
+    klookBtn: "Klook 飯店 →",
+    noteAgoda: "飯店連結將導向 Agoda 該城市的中文頁面、Klook 該區域的搜尋結果或 Trip.com 該城市的飯店列表，若透過連結預訂，我們會獲得分潤，您支付的價格不變。房價與空房狀況以各網站顯示為準。",
   },
   "zh-cn": {
     label: "住哪里",
@@ -75,6 +96,9 @@ const COPY: Record<Locale, { label: string; heading: (city: string) => string; c
     station: "车站",
     guide: (c) => `${c}住宿区域选择指南（英文）`,
     note: "酒店链接前往 Klook 该区域的搜索结果或 Trip.com 该城市的酒店列表，为推广联盟链接。如果你通过这些链接预订，我们可能获得佣金，你无需支付额外费用。价格及空房情况以各网站公布的信息为准。",
+    agodaBtn: "Agoda 酒店 →",
+    klookBtn: "Klook 酒店 →",
+    noteAgoda: "酒店链接前往 Agoda 该城市的中文页面、Klook 该区域的搜索结果或 Trip.com 该城市的酒店列表，为推广联盟链接。如果你通过这些链接预订，我们可能获得佣金，你无需支付额外费用。价格及空房情况以各网站公布的信息为准。",
   },
   ko: {
     label: "어디에 묵을까",
@@ -84,6 +108,9 @@ const COPY: Record<Locale, { label: string; heading: (city: string) => string; c
     station: "역",
     guide: (c) => `${c} 숙소 지역 고르는 법 자세히 보기(영어)`,
     note: "호텔 링크는 해당 지역의 클룩 검색 결과 또는 해당 도시의 Trip.com 호텔 목록으로 연결되며, 추가 비용 없이 저희가 수수료를 받습니다. 가격과 객실 현황은 각 사이트 기준입니다.",
+    agodaBtn: "아고다 호텔 →",
+    klookBtn: "클룩 호텔 →",
+    noteAgoda: "호텔 링크는 해당 도시의 아고다 한국어 페이지, 해당 지역의 클룩 검색 결과 또는 해당 도시의 Trip.com 호텔 목록으로 연결되며, 추가 비용 없이 저희가 수수료를 받습니다. 가격과 객실 현황은 각 사이트 기준입니다.",
   },
   th: {
     label: "พักที่ไหนดี",
@@ -93,7 +120,36 @@ const COPY: Record<Locale, { label: string; heading: (city: string) => string; c
     station: "สถานี",
     guide: (c) => `วิธีเลือกย่านที่พักใน${c}แบบละเอียด (ภาษาอังกฤษ)`,
     note: "ลิงก์โรงแรมไปที่หน้าค้นหาของ Klook สำหรับย่านนั้น หรือรายการโรงแรมของ Trip.com ในเมืองนั้น ซึ่งจ่ายค่าคอมมิชชันให้เราโดยคุณไม่ต้องจ่ายเพิ่ม ราคาและข้อมูลห้องว่างเป็นไปตามที่แต่ละเว็บไซต์ระบุ",
+    agodaBtn: "โรงแรม Agoda →",
+    klookBtn: "โรงแรม Klook →",
+    noteAgoda: "ลิงก์โรงแรมไปที่หน้าเมืองนั้นบน Agoda (ภาษาไทย) หน้าค้นหาของ Klook สำหรับย่านนั้น หรือรายการโรงแรมของ Trip.com ในเมืองนั้น ซึ่งจ่ายค่าคอมมิชชันให้เราโดยคุณไม่ต้องจ่ายเพิ่ม ราคาและข้อมูลห้องว่างเป็นไปตามที่แต่ละเว็บไซต์ระบุ",
   },
+};
+
+/** One of the two equal buttons on translated cards (A45). */
+const PAIR_BTN: CSSProperties = {
+  display: "block",
+  padding: "0.5rem 0.4rem",
+  border: "1px solid var(--accent)",
+  borderRadius: 4,
+  fontSize: "0.8rem",
+  fontWeight: 600,
+  color: "var(--accent)",
+  textDecoration: "none",
+  textAlign: "center",
+  lineHeight: 1.3,
+};
+
+const TRIPCOM_BTN: CSSProperties = {
+  margin: "0 1rem 0.9rem",
+  padding: "0.35rem 0.6rem",
+  border: "1px solid var(--rule)",
+  borderRadius: 4,
+  fontSize: "0.76rem",
+  fontWeight: 600,
+  color: "var(--text-muted)",
+  textDecoration: "none",
+  textAlign: "center",
 };
 
 export default function HotelStayBlock({ city, areas, heading, intro, locale, as = "h2", mapArea }: Props) {
@@ -105,6 +161,9 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
   const mapKey = mapArea === false ? null : mapArea ?? keys[0];
   const Heading = as;
   const sub1 = tripcomSub1(useRouter().asPath, loc);
+  // Translated pages get Agoda and Klook as two equal buttons (task jtk-20261209-A45);
+  // English pages keep the Klook card with Trip.com under it, unchanged.
+  const withAgoda = loc !== "en" && keys.some((k) => HOTEL_AREA_AGODA[k]);
   return (
     <section className={styles.bodySection} data-placement="hotel-stay" data-product-type="hotel">
       <span className={styles.sectionLabel}>{copy.label}</span>
@@ -115,6 +174,49 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
       <div className={styles.sameDayGrid}>
         {keys.map((key) => {
           const area = HOTEL_AREAS[key];
+          const agoda = loc !== "en" ? HOTEL_AREA_AGODA[key] : null;
+          if (agoda) {
+            return (
+              <div key={key} className={styles.sameDayCard} style={{ padding: 0, gap: 0 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem", padding: "0.9rem 1rem 0.6rem", flexGrow: 1 }}>
+                  <span className={styles.sameDayKind}>
+                    {copy.station}: {pickText(area.station, loc)}
+                  </span>
+                  <span className={styles.sameDayTitle}>{pickText(area.name, loc)}</span>
+                  <span className={styles.sameDayWhy}>{pickText(area.feature, loc)}</span>
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.4rem", margin: "0 1rem 0.5rem" }}>
+                  <a
+                    href={agodaCityUrl(agoda, loc, sub1)}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    data-partner="agoda"
+                    style={PAIR_BTN}
+                  >
+                    {copy.agodaBtn}
+                  </a>
+                  <KlookLink
+                    href={hotelAreaUrl(area, loc)}
+                    adPlacement="hotel-stay"
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    style={PAIR_BTN}
+                  >
+                    {copy.klookBtn}
+                  </KlookLink>
+                </div>
+                <a
+                  href={tripcomHotelListUrl(HOTEL_AREA_TRIPCOM[key], sub1)}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  data-partner="tripcom"
+                  style={{ ...TRIPCOM_BTN, border: "none", padding: "0.1rem 0.6rem", fontWeight: 500 }}
+                >
+                  {copy.tripcom}
+                </a>
+              </div>
+            );
+          }
           return (
             <div key={key} className={styles.sameDayCard} style={{ padding: 0, gap: 0 }}>
               <KlookLink
@@ -137,17 +239,7 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
                 target="_blank"
                 rel="sponsored nofollow noopener"
                 data-partner="tripcom"
-                style={{
-                  margin: "0 1rem 0.9rem",
-                  padding: "0.35rem 0.6rem",
-                  border: "1px solid var(--rule)",
-                  borderRadius: 4,
-                  fontSize: "0.76rem",
-                  fontWeight: 600,
-                  color: "var(--text-muted)",
-                  textDecoration: "none",
-                  textAlign: "center",
-                }}
+                style={TRIPCOM_BTN}
               >
                 {copy.tripcom}
               </a>
@@ -173,7 +265,7 @@ export default function HotelStayBlock({ city, areas, heading, intro, locale, as
         </p>
       )}
       <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
-        {copy.note}
+        {withAgoda && copy.noteAgoda ? copy.noteAgoda : copy.note}
       </p>
     </section>
   );
