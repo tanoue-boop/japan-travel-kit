@@ -825,7 +825,7 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
         <Related
           items={[
             { href: "/ko/guides/attractions/dotonbori-river-cruise", title: "도톤보리 리버크루즈(2026): 요금, 운항 시간, 선착장" },
-            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 입장료 2026: 공중정원 시간, 일몰" },
+            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: ¥3,500, 살 만할까? 1일 일정(영어)" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 입장권(2026): 요금, 운영 시간, 입장 시간대(영어)" },

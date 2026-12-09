@@ -854,7 +854,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 일차별 추천 코스 및 예약 안내(영어)" },
             { href: "/ko/guides/attractions/dotonbori-river-cruise", title: "도톤보리 리버크루즈 2026: 톤보리 ¥2,000, 20분" },
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
-            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 입장료 2026: 공중정원 시간, 일몰" },
+            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 입장권: 성인 ¥2,700~3,500" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026): 간사이 공항 이동에 가장 좋은 열차(영어)" },

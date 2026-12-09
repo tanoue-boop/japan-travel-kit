@@ -51,7 +51,7 @@ const H1 = "ตั๋ว Umeda Sky Building: จุดชมวิว Floating G
 const DESC =
   "Umeda Sky Building ผู้ใหญ่ ¥2,000 เด็ก ¥500 เปิด 9:30–22:30 ธ.ค. อาทิตย์ตก 16:47";
 
-const LAST_CHECKED_ISO = "2026-12-01";
+const LAST_CHECKED_ISO = "2026-12-09";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -368,6 +368,21 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
       </section>
 
       <div className={styles.content}>
+        {/* Answer first (9 Dec 2026, I01, same structure as ko / zh-tw / zh-cn). */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            ตั๋วจุดชมวิว Floating Garden (Kuchu Teien) ของ Umeda Sky Building ราคา<strong>ผู้ใหญ่ ¥2,000 เด็กอายุ 4–12 ปี ¥500</strong> เด็กต่ำกว่า 4 ปีเข้าฟรี และเปิด<strong>ทุกวัน 9:30–22:30 น. (เข้าได้ถึง 22:00 น.)</strong> ในเดือนธันวาคมพระอาทิตย์ตกที่โอซาก้าเวลา 16:47–16:57 น. จึงควร<strong>เข้าประมาณ 16:15 น.</strong> เพื่อดูทั้งวิวกลางวัน พระอาทิตย์ตก และวิวกลางคืนด้วยตั๋วใบเดียว ไม่ต้องจองรอบเข้าชม ซื้อตั๋ววันเดียวกันได้ที่เคาน์เตอร์ชั้น 39 และ Osaka Amazing Pass เข้าฟรีเฉพาะก่อน 15:00 น.
+          </p>
+          <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/ (ราคาและเวลาเปิดทางการ)" />
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ดูตั๋ว Umeda Sky Building บน Klook →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookSameDayCards {...SAME_DAY} />
+
         <Disclosure />
 
         <div className={styles.verdictBox}>
@@ -406,8 +421,6 @@ export default function ThUmedaSkyBuildingTicketsPage({ updated }: { updated: Pa
             </div>
           </div>
         </div>
-
-        <KlookSameDayCards {...SAME_DAY} />
 
         <EsimCtaTop />
 

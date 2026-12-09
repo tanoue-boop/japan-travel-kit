@@ -558,7 +558,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             빛이 실제로 바뀌는 순간을 잡고 싶다면 날짜에 맞춰 회차를 고르세요.{" "}
-            <Link href="/guides/attractions/umeda-sky-building-tickets">우메다 스카이빌딩 가이드(영어)</Link>에
+            <Link href="/ko/guides/attractions/umeda-sky-building-tickets" style={LINK_STYLE}>우메다 스카이 빌딩 전망대 입장권 가격과 일몰 시간</Link>에
             계절별로 공개된 오사카 일몰 시각이 있고, 1년 동안 약 2시간 30분 폭으로 움직입니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
@@ -702,7 +702,7 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 날짜별 동선과 예약할 것(영어)" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스(2026): 1일 ¥3,500, 본전을 뽑을까(영어)" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 할 일(2026): 패스가 이득인 곳과 아닌 곳(영어)" },
-            { href: "/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 티켓(2026): 요금, 운영 시간, 추천 시간대(영어)" },
+            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/guides/attractions/osaka-castle-tickets", title: "오사카성 티켓(2026): 요금, 운영 시간, 패스 적용 범위(영어)" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 티켓(2026): 요금, 운영 시간, 입장 시간대(영어)" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },

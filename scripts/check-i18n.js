@@ -209,7 +209,7 @@ const SEARCH_TERMS = {
   "/guides/attractions/umeda-sky-building-tickets": {
     "zh-tw": "梅田藍天大廈",
     "zh-cn": "梅田蓝天大厦",
-    ko: "우메다 스카이빌딩",
+    ko: "우메다 스카이 빌딩",
     th: "ตั๋ว Umeda Sky Building",
   },
   // Added 2026-11-25 (TR02): JR West's own name for the pass in Korean, Traditional and

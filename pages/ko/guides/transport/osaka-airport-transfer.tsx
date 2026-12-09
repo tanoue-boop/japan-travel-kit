@@ -603,7 +603,8 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>간사이 국제공항(KIX)</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 오사카까지 갈 수 있는 방법은 무엇이 있나요?</h2>
           <p className={styles.bodyText}>
-            난바에 묵는다면 난카이 라피트, 우메다, 덴노지, 신오사카에 묵는다면 JR 하루카를 타세요. 짐이 무겁다면 리무진 버스가 좋고, 택시는 호텔 앞까지 가지만 요금이 비쌉니다.
+            난바에 묵는다면 난카이 라피트, 우메다, 덴노지, 신오사카에 묵는다면 JR 하루카를 타세요. 짐이 무겁다면 리무진 버스가 좋고, 택시는 호텔 앞까지 가지만 요금이 비쌉니다. 하루카로 오사카역에 도착한 날 저녁이라면 역에서 도보 7분인{" "}
+            <Link href="/ko/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>우메다 스카이 빌딩 전망대 입장권 가격과 야경 시간</Link>(성인 ¥2,000, 입장 마감 22:00)도 확인해 두세요.
           </p>
           <SimpleTable
             head={["교통수단", "소요 시간", "성인 요금", "추천 대상"]}

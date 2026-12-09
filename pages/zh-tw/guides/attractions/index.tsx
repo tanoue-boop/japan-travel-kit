@@ -191,7 +191,7 @@ const BLURBS: Record<string, string> = {
   "/zh-tw/guides/attractions/amanohashidate-ine-day-trip":
     "天橋立與伊根舟屋一日遊：從京都搭特急「橋立號」到天橋立 2 小時 14 分、單程 ¥4,790（來回 ¥9,580），丹海高速巴士 ¥3,400–3,900。伊根沒有鐵路，自由行要再轉乘巴士約 1 小時；一日遊行程 9–11 小時。附跟團與自由行比較、一日行程表、伊根灣遊覽船 ¥1,200 與冬季營業時間。",
   "/zh-tw/guides/attractions/umeda-sky-building-tickets":
-    "大阪梅田藍天大廈的空中庭園展望台：成人 ¥2,000、9:30–22:30 開放，沒有入場時段。大阪周遊卡只在 15:00 前免費，並附各季大阪日落時間。",
+    "梅田藍天大廈空中庭園門票：成人 ¥2,000、9:30–22:30 開放，沒有入場時段。大阪周遊卡只在 15:00 前免費，並附各季大阪日落時間。",
   "/zh-tw/guides/attractions/shibuya-sky-tickets":
     "位於澀谷十字路口上方的露天觀景台。官方票價、為什麼日落時段最先售罄，以及海外信用卡無法在官網付款時怎麼購票。",
   "/zh-tw/guides/attractions/japan-attraction-ticket-prices":

@@ -724,7 +724,7 @@ export default function ZhCnOsakaCastleTicketsPage({ updated }: { updated: PageU
         <Related
           items={[
             { href: "/zh-cn/guides/attractions/dotonbori-river-cruise", title: "道顿堀游船（2026）：票价、时间、码头与周游卡" },
-            { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦门票 2026：票价、开放时间与日落" },
+            { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：¥3,500 值不值得买？附一日行程（英文）" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景点攻略（2026）：哪些景点用周游卡更划算（英文）" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海游馆门票（2026）：票价、开放时间与入场时段（英文）" },

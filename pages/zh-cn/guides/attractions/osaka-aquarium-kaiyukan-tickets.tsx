@@ -878,7 +878,7 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           <span className={styles.sectionLabel}>周游卡问题</span>
           <h2 className={styles.sectionTitle}>持大阪周游卡可以进入海游馆吗？</h2>
           <p className={styles.bodyText}>
-            <strong>不可以。</strong>海游馆不在周游卡的合作设施清单上（osaka-amazing-pass.com，{CHECKED} 确认），也是大阪周游卡不包含的设施中票价最高的一处。周游卡（1 日券 ¥3,500、2 日券 ¥5,000）可无限次乘坐大阪地铁和市营巴士，并可免费进入约 40 个景点及设施，包括大阪城、梅田蓝天大厦观景台和各条河上游船（其中的
+            <strong>不可以。</strong>海游馆不在周游卡的合作设施清单上（osaka-amazing-pass.com，{CHECKED} 确认），也是大阪周游卡不包含的设施中票价最高的一处。周游卡（1 日券 ¥3,500、2 日券 ¥5,000）可无限次乘坐大阪地铁和市营巴士，并可免费进入约 40 个景点及设施，包括大阪城、<Link href="/zh-cn/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>梅田蓝天大厦空中庭园（门票 ¥2,000）</Link>和各条河上游船（其中的
             <Link href="/zh-cn/guides/attractions/dotonbori-river-cruise" style={linkStyle}>
               道顿堀游船
             </Link>
@@ -956,7 +956,7 @@ export default function ZhCnOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           items={[
             { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "冲绳美丽海水族馆门票 2026：票价、开放时间与交通（英文）" },
             { href: "/zh-cn/guides/attractions/osaka-castle-tickets", title: "大阪城天守阁门票 2026：票价、开放时间与御座船" },
-            { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦门票（2026）：票价、开放时间与最佳时段" },
+            { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周游卡 2026：¥3,500 值得买吗？附一日行程（英文）" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证（2026）" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景点攻略（2026）：周游卡划算与不划算的地方（英文）" },

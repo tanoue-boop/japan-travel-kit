@@ -44,13 +44,16 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/umeda-sky-building-tickets";
-// 1 Dec 2026 (C01, same direction as the English page): the observatory's official name and price lead.
-const TITLE = "梅田藍天大廈空中庭園展望台 2026：門票 ¥2,000・營業時間";
-const H1 = "梅田藍天大廈空中庭園展望台：門票 ¥2,000、營業時間與夜景時段";
+// 9 Dec 2026 (I01): 0 impressions in GSC 28 days. The title now carries the query word for word —
+// 梅田藍天大廈空中庭園門票 (the order the Traditional Chinese top results use) — and title = H1 =
+// og = JSON-LD = breadcrumb start with it.
+const NAME = "梅田藍天大廈空中庭園門票";
+const TITLE = `${NAME} 2026：¥2,000・營業時間`;
+const H1 = `${NAME}：成人 ¥2,000、營業時間與夜景時段`;
 const DESC =
-  "梅田藍天大廈空中庭園展望台門票：成人 ¥2,000、4–12 歲 ¥500，9:30–22:30 開放。12 月日落 16:47–16:57。";
+  "梅田藍天大廈空中庭園門票成人 ¥2,000、4–12 歲 ¥500，9:30–22:30 開放，12 月約 16:15 入場可看夕陽與夜景。";
 
-const LAST_CHECKED_ISO = "2026-12-01";
+const LAST_CHECKED_ISO = "2026-12-09";
 const LAST_CHECKED = dateLabel(LAST_CHECKED_ISO, LOCALE);
 const CHECKED_ISO = "2026-11-03";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -231,8 +234,8 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "梅田藍天大廈門票多少錢？",
-    a: `梅田藍天大廈門票成人 ¥2,000、4–12 歲兒童 ¥500，未滿 4 歲免費。持身心障礙證明者 ¥1,000／¥250，10 人以上團體 ¥1,800／¥450。大阪周遊卡 9:30 至 15:00 可免費入場，15:00 至 22:00 為 9 折。以上為 skybldg.co.jp 官方票價，最後確認日 ${LAST_CHECKED}。`,
+    q: "梅田藍天大廈空中庭園門票多少錢？",
+    a: `梅田藍天大廈空中庭園展望台門票成人 ¥2,000、4–12 歲兒童 ¥500，未滿 4 歲免費。持身心障礙證明者 ¥1,000／¥250，10 人以上團體 ¥1,800／¥450。大阪周遊卡 9:30 至 15:00 可免費入場，15:00 至 22:00 為 9 折。以上為 skybldg.co.jp 官方票價，最後確認日 ${LAST_CHECKED}。`,
   },
   {
     q: "梅田藍天大廈幾點開放？建議停留多久？",
@@ -289,7 +292,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "梅田藍天大廈" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: NAME }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -367,6 +370,21 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
       </section>
 
       <div className={styles.content}>
+        {/* Answer first (9 Dec 2026, I01): price, hours and the night-view window in the first two sentences. */}
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            梅田藍天大廈空中庭園展望台門票為<strong>成人 ¥2,000、4–12 歲兒童 ¥500</strong>，未滿 4 歲免費，開放時間為<strong>9:30 至 22:30（最後入場 22:00）</strong>。12 月大阪的日落時間在 16:47 至 16:57 之間，<strong>16:15 左右入場</strong>，一張門票就能看到白天景色、夕陽與夜景。展望台不需預約入場時段，當天在 39 樓售票櫃檯即可購票；大阪周遊卡只在 15:00 前免費入場。
+          </p>
+          <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/（官方票價與營業時間）" />
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看梅田藍天大廈空中庭園門票 →
+            </KlookLink>
+          </div>
+        </section>
+
+        <KlookSameDayCards {...SAME_DAY} />
+
         <Disclosure />
 
         <div className={styles.verdictBox}>
@@ -406,8 +424,6 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
           </div>
         </div>
 
-        <KlookSameDayCards {...SAME_DAY} />
-
         <EsimCtaTop />
 
         <section className={styles.bodySection}>
@@ -418,8 +434,8 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
           </p>
           <p className={styles.bodyText}>
             您可以<strong>當天在 39 樓售票櫃檯</strong>購票，或<strong>事先在線上購票</strong>：營運公司英文官網提供連結的 Klook（中文介面），或營運公司透過 asoview 販售的指定日期線上門票（日文）（{CHECKED}確認）。<strong>大阪周遊卡在 9:30 至 15:00 可免費入場</strong>，15:00 至 22:00 為 9 折，因此白天可憑周遊卡免費參觀，日落時段則無法免費入場。周遊卡在什麼情況下划算，請看
-            <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>
-              大阪周遊卡費用試算表（英文）
+            <Link href="/zh-tw/guides/attractions/osaka-attractions-pass" style={linkStyle}>
+              大阪周遊卡費用試算表
             </Link>
             。票價與營業時間於{LAST_CHECKED}在營運公司網站確認。
           </p>
@@ -620,8 +636,8 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/（官方）" />
           <p className={styles.bodyText} style={{ marginTop: "0.5rem" }}>
             周遊卡可用的完整設施名單，以及 1 日券與 2 日券的試算，請看
-            <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>
-              大阪周遊卡攻略（英文）
+            <Link href="/zh-tw/guides/attractions/osaka-attractions-pass" style={linkStyle}>
+              大阪周遊卡攻略
             </Link>
             。
           </p>
@@ -653,12 +669,12 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
           </p>
           <p className={styles.bodyText}>
             以周遊卡 1 日券 {PASS_1_DAY}（官方價格，2026 年 11 月 9 日確認）來計算：<strong>15:00 前入場的這座展望台（¥2,000）</strong>加上<strong>大阪城天守閣（¥1,200）</strong>，門票合計 ¥3,200，略低於周遊卡價格，需要再加上當天的地鐵車資才划算。再加上距梅田藍天大廈 5 分鐘的<strong>HEP FIVE 摩天輪（¥1,000）</strong>，合計 ¥4,200，不算車資就已超過周遊卡價格。反過來說，若只是為了晚上參觀梅田藍天大廈而購買周遊卡，一定不划算。周遊卡的完整設施名單、2 日券價格與不適用的項目，請看
-            <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>
-              大阪周遊卡價格與費用試算表（英文）
+            <Link href="/zh-tw/guides/attractions/osaka-attractions-pass" style={linkStyle}>
+              大阪周遊卡價格與費用試算表
             </Link>
             ；
-            <Link href="/guides/attractions/osaka-castle-tickets" style={linkStyle}>
-              大阪城門票攻略（英文）
+            <Link href="/zh-tw/guides/attractions/osaka-castle-tickets" style={linkStyle}>
+              大阪城門票攻略
             </Link>
             則以參觀大阪城為例，做相同的費用試算，城牆內就有三處付費設施。設施使用條件於{CHECKED}確認。
           </p>
@@ -685,9 +701,9 @@ export default function ZhTwUmedaSkyBuildingTicketsPage({ updated }: { updated: 
         <Related
           items={[
             { href: "/zh-tw/guides/attractions/dotonbori-river-cruise", title: "道頓堀遊船（2026）：票價、班次時間與搭船處" },
-            { href: "/guides/attractions/osaka-castle-tickets", title: "大阪城門票（2026）：票價、開放時間與周遊卡適用範圍（英文）" },
-            { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、是否划算與一日行程（英文）" },
-            { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海遊館門票（2026）：票價、開放時間與入場時段（英文）" },
+            { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城門票（2026）：票價、開放時間與周遊卡適用範圍" },
+            { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、是否划算與一日行程" },
+            { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海遊館門票（2026）：票價、開放時間與入場時段" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點攻略（2026）：哪些景點適合使用周遊卡、哪些不適合（英文）" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 天行程（2026）：每日安排與預訂（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪京都 3 天行程（2026）：每日安排與預訂（英文）" },

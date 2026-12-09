@@ -668,7 +668,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             計算方式：大阪周遊卡 1 日比平日 Enjoy Eco Card 貴 {yen(AMAZING_1_DAY - ECO_WEEKDAY)}，比週末 Enjoy Eco Card 貴{" "}
             {yen(AMAZING_1_DAY - ECO_WEEKEND)}；2 日比兩張平日卡貴 {yen(AMAZING_2_DAY - ECO_WEEKDAY * 2)}。若原本預計支付的景點門票總額超過此金額，就選大阪周遊卡；若未超過，則選
-            Enjoy Eco Card。請先確認條件：依大阪周遊卡官方列表，梅田藍天大廈僅限 15：00 前免費入場，15：00 後可享 9 折。包含哪些景點，詳見
+            Enjoy Eco Card。請先確認條件：依大阪周遊卡官方列表，<Link href="/zh-tw/guides/attractions/umeda-sky-building-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>梅田藍天大廈空中庭園門票</Link>（成人 ¥2,000）僅限 15：00 前免費入場，15：00 後可享 9 折。包含哪些景點，詳見
             <Link href="/zh-tw/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
               大阪周遊卡指南
             </Link>
@@ -850,7 +850,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         <Related
           items={[
             { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
-            { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園展望台 2026：門票 ¥2,000、營業時間" },
+            { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園門票 2026：¥2,000・營業時間" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通指南（2026）：地鐵、電車與 IC 卡（英文）" },
             { href: "/zh-tw/guides/attractions/osaka-attractions-pass", title: "大阪周遊卡 2026：價格、免費景點與是否划算" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：每日路線與預訂（英文）" },

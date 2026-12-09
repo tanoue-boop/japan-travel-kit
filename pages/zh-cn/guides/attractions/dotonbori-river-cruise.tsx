@@ -575,7 +575,7 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             如果想刚好赶上天色转暗，请按日期挑班次：我们的{" "}
-            <Link href="/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>梅田蓝天大厦攻略（英文）</Link>{" "}
+            <Link href="/zh-cn/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>梅田蓝天大厦空中庭园门票与日落时间</Link>{" "}
             列有大阪各季节公布的日落时间，全年日落时间前后相差约两个半小时。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
@@ -719,7 +719,7 @@ export default function CnDotonboriRiverCruisePage({ updated }: { updated: PageU
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪两日游行程（2026）：每日安排与该订什么（英文）" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "大阪周游卡（2026）：一日 ¥3,500 值得买吗？（英文）" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景点（2026）：通票划算与不划算的地方（英文）" },
-            { href: "/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦门票（2026）：票价、开放时间与最佳时段（英文）" },
+            { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/guides/attractions/osaka-castle-tickets", title: "大阪城门票（2026）：票价、开放时间与通票涵盖范围（英文）" },
             { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "大阪海游馆门票（2026）：票价、开放时间与入场时段（英文）" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "东京湾游船（2026）：屋形船与 Symphony 比较、时间与票价（英文）" },

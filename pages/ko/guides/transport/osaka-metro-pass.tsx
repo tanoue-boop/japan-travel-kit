@@ -687,7 +687,8 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
             계산 방법은 이렇습니다. 주유패스 1일권은 평일 엔조이 에코 카드보다 {yen(AMAZING_1_DAY - ECO_WEEKDAY)}, 주말
             카드보다 {yen(AMAZING_1_DAY - ECO_WEEKEND)} 비쌉니다. 2일권은 평일 카드 2장보다{" "}
             {yen(AMAZING_2_DAY - ECO_WEEKDAY * 2)} 비쌉니다. 방문 예정인 시설의 입장료 합계가 이 차액보다 크면 오사카 주유패스를, 적으면
-            엔조이 에코 카드를 고르세요. 조건도 먼저 확인하세요. 오사카 주유패스 공식 목록에 따르면 우메다 스카이빌딩은
+            엔조이 에코 카드를 고르세요. 조건도 먼저 확인하세요. 오사카 주유패스 공식 목록에 따르면{" "}
+            <Link href="/ko/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>우메다 스카이 빌딩 전망대</Link>(입장권 가격 성인 ¥2,000)는
             15:00까지만 무료이고, 그 이후에는 10% 할인입니다. 포함 시설은{" "}
             <Link href="/ko/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
               오사카 주유패스 가이드
@@ -887,7 +888,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
         <Related
           items={[
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
-            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 공중정원 전망대 2026: ¥2,000" },
+            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },
             { href: "/ko/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: 가격, 무료 시설, 살 만할까" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(2026): 일차별 코스와 예약할 것(영어)" },

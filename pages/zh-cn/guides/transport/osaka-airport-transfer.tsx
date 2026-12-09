@@ -603,7 +603,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>关西国际机场（KIX）</span>
           <h2 className={styles.sectionTitle}>从关西机场到大阪有哪些方式？</h2>
           <p className={styles.bodyText}>
-            住难波就坐南海 Rapi:t，住梅田、天王寺或新大阪就坐 JR HARUKA。行李重适合坐利木津巴士，出租车能到酒店门口但费用高。
+            住难波就坐南海 Rapi:t，住梅田、天王寺或新大阪就坐 JR HARUKA。行李重适合坐利木津巴士，出租车能到酒店门口但费用高。坐 HARUKA 到达大阪站的当晚，可以步行 7 分钟去梅田看夜景，<Link href="/zh-cn/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>梅田蓝天大厦空中庭园门票与夜景时段</Link>（成人 ¥2,000，最后入场 22:00）请先确认。
           </p>
           <SimpleTable
             head={["交通方式", "时间", "成人票价", "适合"]}

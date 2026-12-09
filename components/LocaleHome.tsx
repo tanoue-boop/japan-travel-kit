@@ -250,7 +250,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/zh-tw/guides/attractions/dotonbori-river-cruise":
         "とんぼり遊船的票價與班次、大阪周遊卡怎麼換票，以及同一條河上五種遊船比較。",
       "/zh-tw/guides/attractions/umeda-sky-building-tickets":
-        "空中庭園展望台成人 ¥2,000，9:30–22:30 開放、不需預約。大阪周遊卡只在 15:00 前免費，附大阪日落時間表。",
+        "梅田藍天大廈空中庭園門票成人 ¥2,000，9:30–22:30 開放、不需預約。大阪周遊卡只在 15:00 前免費，附大阪日落時間表。",
       "/zh-tw/guides/attractions/osaka-castle-tickets":
         "天守閣成人 ¥1,200，9:00–18:00 開放、最後入場 17:30。城內另有御座船等 4 項收費設施，5 項合計 ¥5,200，持大阪周遊卡全部免費。",
       "/zh-tw/guides/attractions/kenrokuen-garden-tickets":
@@ -502,7 +502,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/zh-cn/guides/attractions/dotonbori-river-cruise":
         "Tombori River Cruise 的票价与发船时间、大阪周游卡怎么换票，以及同一河道上五种游船的比较。",
       "/zh-cn/guides/attractions/umeda-sky-building-tickets":
-        "空中庭园观景台成人 ¥2,000，9:30–22:30 开放，不需要预约。大阪周游卡仅在 15:00 前免费，附大阪日落时间表。",
+        "梅田蓝天大厦空中庭园门票成人 ¥2,000，9:30–22:30 开放，不需要预约。大阪周游卡仅在 15:00 前免费，附大阪日落时间表。",
       "/zh-cn/guides/attractions/osaka-castle-tickets":
         "天守阁成人 ¥1,200，9:00–18:00 开放，最后入场 17:30。城内还有御座船等 4 项收费设施，5 项合计 ¥5,200，持大阪周游卡全部免费。",
       "/zh-cn/guides/attractions/kenrokuen-garden-tickets":
@@ -789,7 +789,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/ko/guides/attractions/dotonbori-river-cruise":
         "톤보리 리버크루즈의 요금과 운항 시간, 오사카 주유패스 교환 규칙, 배 5종 비교.",
       "/ko/guides/attractions/umeda-sky-building-tickets":
-        "공중정원 전망대 입장료는 성인 ¥2,000, 9:30~22:30 운영하며 예약은 필요 없습니다. 주유패스 무료 입장은 15:00 전까지이고, 오사카 일몰 시간표도 정리했습니다.",
+        "우메다 스카이 빌딩 전망대 입장권 가격은 성인 ¥2,000, 9:30~22:30 운영하며 예약은 필요 없습니다. 주유패스 무료 입장은 15:00 전까지이고, 오사카 일몰 시간표도 정리했습니다.",
       "/ko/guides/attractions/osaka-castle-tickets":
         "천수각 입장료는 성인 ¥1,200, 9:00~18:00 운영하고 입장 마감은 17:30입니다. 고자부네 놀잇배 등 성 안의 유료 시설 5곳은 합계 ¥5,200이고, 오사카 주유패스로는 모두 무료입니다.",
       "/ko/guides/attractions/kenrokuen-garden-tickets":

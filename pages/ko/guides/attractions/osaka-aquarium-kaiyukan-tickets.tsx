@@ -959,7 +959,8 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           <p className={styles.bodyText}>
             <strong>아니요.</strong> 가이유칸은 패스 이용 시설 목록에 없으며(osaka-amazing-pass.com, {CHECKED} 확인), 패스에
             포함되지 않는 시설 중 입장료가 가장 비쌉니다. 패스(1일권 ¥3,500, 2일권 ¥5,000)로는 오사카 메트로와 시내버스를 무제한으로 탈 수 있고
-            약 40곳의 시설에 무료로 입장할 수 있습니다. 여기에는 오사카성, 우메다 스카이빌딩 전망대, 리버크루즈(패스 없이
+            약 40곳의 시설에 무료로 입장할 수 있습니다. 여기에는 오사카성,{" "}
+            <Link href="/ko/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>우메다 스카이 빌딩 전망대(입장권 가격 ¥2,000)</Link>, 리버크루즈(패스 없이
             ¥2,000인{" "}
             <Link href="/ko/guides/attractions/dotonbori-river-cruise" style={linkStyle}>
               도톤보리 리버크루즈
@@ -1042,7 +1043,7 @@ export default function KoOsakaAquariumKaiyukanTicketsPage({ updated }: { update
           items={[
             { href: "/guides/attractions/okinawa-churaumi-aquarium-tickets", title: "오키나와 추라우미 수족관 입장권 2026: 요금, 운영 시간, 가는 방법(영어)" },
             { href: "/ko/guides/attractions/osaka-castle-tickets", title: "오사카성 천수각 입장료 2026: 시간, 주유패스" },
-            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이빌딩 입장료 2026: 공중정원 시간, 일몰" },
+            { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/guides/attractions/osaka-attractions-pass", title: "오사카 주유패스 2026: ¥3,500, 살 만할까? 1일 일정(영어)" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스(2026)" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 패스가 이득인 곳과 아닌 곳(영어)" },

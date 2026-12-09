@@ -668,7 +668,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪兩天行程（2026）：逐日安排與要預訂的項目（英文）" },
             { href: "/zh-tw/guides/attractions/dotonbori-river-cruise", title: "道頓堀遊船 2026：¥2,000、約20分鐘、班次時刻" },
             { href: "/zh-tw/guides/attractions/osaka-castle-tickets", title: "大阪城天守閣門票 2026：票價、開放時間與御座船" },
-            { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈門票 2026：票價、營業時間與日落" },
+            { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園門票 2026：¥2,000・營業時間" },
             { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海遊館門票：成人 ¥2,700–3,500、兒童 ¥1,400 起" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
             { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 與南海 Rapi:t 比較（2026）：關西機場出發的最佳列車（英文）" },
