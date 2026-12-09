@@ -61,8 +61,8 @@ export const moneyArticles: GuideArticle[] = [
   {
     href: "/guides/money/currency-exchange-japan",
     badge: "Guide",
-    title: "Currency Exchange in Japan (2026): Best Rates & Where",
-    desc: "Airport counter, city bureau, bank or ATM: same-day posted rates (1 Dec 2026: $1 = ¥155.12 at Narita, ¥155.62 in Tokyo, ¥159.8 mid-market) and the ATM limits and fees.",
+    title: "Currency Exchange in Japan 2026: Best Way",
+    desc: "Airport counter, city bureau, bank or ATM: same-day posted rates (9 Dec 2026: $1 = ¥156.49 at Narita, ¥156.98 in Tokyo, ¥161.3 mid-market) and the ATM limits and fees.",
     group: "cash",
     city: "other",
   },

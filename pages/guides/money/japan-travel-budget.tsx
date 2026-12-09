@@ -1706,7 +1706,7 @@ export default function JapanTravelBudgetPage({ updated }: { updated: PageUpdate
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Currency Exchange in Japan (2026): How Much Yen to Bring &amp; Where to Change It</p>
+                <p className={styles.relatedTitle}>Currency Exchange in Japan 2026: Best Way</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

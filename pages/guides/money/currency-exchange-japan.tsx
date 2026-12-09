@@ -16,10 +16,12 @@ const WISE_FEES_URL = wiseLink("currency-exchange-japan", WISE_PRICING_URL);
 // F (28 Nov 2026, task jtk-20261128-03): Bing shows this page 155 times a week at 5.79 (CTR
 // 0.65%), so a short exact-match title (brand dropped to stay inside 60 characters) and a
 // meta that carries the same-day airport / city / mid-market figures.
-const TITLE = "Currency Exchange in Japan (2026): Best Rates & Where";
-const H1_TEXT = "Currency Exchange in Japan (2026): Best Rates & Where to Exchange";
+// F (9 Dec 2026, task jtk-20261209-03): title = H1 = og = JSON-LD = breadcrumb on one phrase,
+// with the brand back inside 60 characters.
+const H1_TEXT = "Currency Exchange in Japan 2026: Best Way";
+const TITLE = `${H1_TEXT} | Japan Travel Kit`;
 const DESCRIPTION =
-  "Currency exchange in Japan: on 1 Dec 2026 $1 bought ¥155.12 at Narita and ¥155.62 in Tokyo vs ¥159.8 mid-market. Best rate: a 7-Eleven ATM + a Wise card.";
+  "Currency exchange in Japan on 9 Dec 2026: $1 bought ¥156.49 at Narita and ¥156.98 in Tokyo vs ¥161.3 mid-market. A 7-Eleven ATM + Wise card beats both.";
 
 /**
  * Date the official pages behind the options table were read: narita-airport.jp
@@ -30,9 +32,11 @@ const DESCRIPTION =
  * answers automated reads with 403, so its figures stay the ones the Revolut guide on
  * this site carries, with that guide's own date.
  */
-// Re-read 1 Dec 2026 (task jtk-20261201-I01): same hours, limits and fees; new same-day rates below.
-const CHECKED = "1 December 2026";
-const CHECKED_ISO = "2026-12-01";
+// Re-read 1 Dec 2026 (task jtk-20261201-I01) and 9 Dec 2026 (task jtk-20261209-03): same hours,
+// limits and fees; new same-day rates below. Haneda T3 also lists Shinhan Bank Japan 24 hours
+// after security.
+const CHECKED = "9 December 2026";
+const CHECKED_ISO = "2026-12-09";
 const REVOLUT_CHECKED = "4 November 2026";
 
 const NARITA_EXCHANGE_URL = "https://www.narita-airport.jp/en/service/exchange/currency";
@@ -45,15 +49,19 @@ const JAPAN_POST_URL = "https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.htm
 
 /**
  * Same-day rates for buying yen with foreign cash. GPA (the Narita Airport group's own
- * exchange stores) posted its board at 2026-12-01 10:52 and World Currency Shop (Tokyo
- * city stores) at 2026-12-01 10:56; the mid-market figure is Wise's converter as read the
- * same morning. Gaps are 1 − rate ÷ mid-market. (27 Nov boards: $1 ¥154.86 / ¥155.39 vs ¥159.5.)
+ * exchange stores) posted its board at 2026-12-09 10:59 and World Currency Shop (Tokyo
+ * city stores) at 2026-12-09 11:00; the mid-market figure is Wise's converter as read the
+ * same morning. Gaps are 1 − rate ÷ mid-market. (1 Dec boards: $1 ¥155.12 / ¥155.62 vs ¥159.8;
+ * 27 Nov: ¥154.86 / ¥155.39 vs ¥159.5.)
  */
 const RATES = {
-  usd: { airport: "¥155.12", city: "¥155.62", mid: "¥159.8", airportGap: "2.9%", cityGap: "2.6%" },
-  eur: { airport: "¥167.81", city: "¥168.39", mid: "¥174.4", airportGap: "3.8%", cityGap: "3.4%" },
-  gbp: { airport: "¥195.21", city: "¥195.44", mid: "¥208.9", airportGap: "6.6%", cityGap: "6.4%" },
+  usd: { airport: "¥156.49", city: "¥156.98", mid: "¥161.3", airportGap: "3.0%", cityGap: "2.7%" },
+  eur: { airport: "¥168.85", city: "¥169.46", mid: "¥175.3", airportGap: "3.7%", cityGap: "3.3%" },
+  gbp: { airport: "¥196.56", city: "¥196.75", mid: "¥210.1", airportGap: "6.4%", cityGap: "6.4%" },
 } as const;
+const RATE_DAY = "9 Dec";
+/** Range of every counter gap above, for the prose. */
+const GAP_RANGE = "2.7–6.4%";
 
 /**
  * The options table, best first. Rates and gaps are the operators' own posted figures
@@ -62,39 +70,41 @@ const RATES = {
  */
 const optionRows = [
   {
+    option: "Bottom line",
+    conclusion: true,
+    cost: `ATM + mid-market card: the card's own fee plus the ATM's (¥220 at Japan Post where it applies). Any counter: ${GAP_RANGE} inside the rate (${RATE_DAY}).`,
+    hours: "7-Eleven ATMs take Visa and Mastercard 24 hours",
+    bestFor: "Everyone: withdraw the bulk at an ATM, change cash at a counter only for a small float",
+  },
+  {
     option: "Wise or Revolut card at a 7-Eleven / Japan Post ATM",
-    verdict: "Best rate",
-    rate: `Mid-market (${RATES.usd.mid} per $1 on Wise, 1 Dec) plus the card's conversion fee shown in the app`,
-    fees: `Wise UK: ATM withdrawals free up to 250 GBP a month, then 2.69%. Revolut UK Standard: £200 or 5 withdrawals a month, then 2% (Revolut's figures, ${REVOLUT_CHECKED}). The ATM's own fee is separate.`,
+    cost: `Mid-market rate (${RATES.usd.mid} per $1 on Wise, ${RATE_DAY}) plus the card's fee. Wise UK: free up to 250 GBP a month, then 2.69%. Revolut UK Standard: £200 or 5 withdrawals a month, then 2% (Revolut's figures, ${REVOLUT_CHECKED}).`,
     hours: "As the ATM below",
+    bestFor: "Anyone who can get the card before the trip — the lowest cost on every amount",
   },
   {
     option: "Seven Bank ATM (7-Eleven), any foreign card",
-    verdict: "Best place to get cash",
-    rate: "Billed in yen, your card converts it at its own rate; on Visa and Mastercard the ATM also offers to fix the amount in your home currency (DCC) at its own rate",
-    fees: "A fee per withdrawal where one applies; Seven Bank publishes no single figure. Limit ¥100,000 per withdrawal (¥30,000 on a magnetic stripe).",
-    hours: "Visa and Mastercard 00:00–24:00; more than 28,000 ATMs",
+    cost: "A fee per withdrawal where one applies; Seven Bank publishes no single figure. Your card converts at its own rate — choose yen, not the home-currency (DCC) offer. Limit ¥100,000 per withdrawal (¥30,000 on a magnetic stripe).",
+    hours: "Visa and Mastercard 00:00–24:00; more than 28,000 ATMs, including Narita, Haneda and Kansai airports",
+    bestFor: "Late arrivals and anyone outside post-office hours",
   },
   {
     option: "Japan Post Bank ATM",
-    verdict: "Second ATM network",
-    rate: "Your card network's rate",
-    fees: "¥220 (tax included) per use may apply on overseas cards. Limit ¥50,000 per transaction.",
+    cost: "¥220 (tax included) per use may apply on overseas cards. Limit ¥50,000 per transaction.",
     hours: "Post office ATMs: Mon–Sat 7:00–23:00, Sundays and holidays 7:00–21:00 (hours vary by machine)",
+    bestFor: "Rural areas where a post office is closer than a 7-Eleven",
   },
   {
     option: "City exchange bureau (World Currency Shop, Tokyo)",
-    verdict: "Cash only if you must",
-    rate: `${RATES.usd.city} per $1 — ${RATES.usd.cityGap} under mid-market (1 Dec, 10:56)`,
-    fees: "No separate commission; the cost is the rate. Board not updated on weekends and holidays.",
+    cost: `${RATES.usd.city} per $1 — ${RATES.usd.cityGap} under mid-market (${RATE_DAY}, 11:00). No separate commission; the cost is the rate. Board not updated on weekends and holidays.`,
     hours: "Shop hours vary by store",
+    bestFor: "Changing leftover home-currency notes you already carry",
   },
   {
-    option: "Airport counter (GPA, Narita)",
-    verdict: "Small arrival float only",
-    rate: `${RATES.usd.airport} per $1 — ${RATES.usd.airportGap} under mid-market (1 Dec, 10:52)`,
-    fees: "GPA states it charges no commission; the cost is the rate. Other Narita and Haneda operators post rates at the counter only.",
-    hours: "Narita T1 1F GPA 07:00–22:00; Haneda T3 arrival lobby (Japan Airport Terminal) 24 hours",
+    option: "Airport counter (GPA Narita; Haneda T3)",
+    cost: `${RATES.usd.airport} per $1 at GPA — ${RATES.usd.airportGap} under mid-market (${RATE_DAY}, 10:59). GPA states it charges no commission; other Narita and Haneda operators post rates at the counter only.`,
+    hours: "Narita T1 1F GPA 07:00–22:00; Haneda T3 2F arrival lobby (Japan Airport Terminal) 24 hours",
+    bestFor: "A ¥10,000–¥20,000 arrival float if your card fails at the ATM",
   },
 ];
 
@@ -102,7 +112,7 @@ const bestWays = [
   {
     rank: 1,
     title: "ATM Withdrawal (Best Rate)",
-    body: "A Japanese ATM pays out yen and your card converts it, so with a card that converts at mid-market the cost is the card's published fee plus the ATM's own, not a 2.6–6.6% rate margin. The two networks for foreign cards are Seven Bank (inside 7-Eleven, more than 28,000 ATMs, Visa and Mastercard 00:00–24:00, ¥100,000 per withdrawal) and Japan Post Bank (¥50,000 per transaction, ¥220 per use may apply).",
+    body: "A Japanese ATM pays out yen and your card converts it, so with a card that converts at mid-market the cost is the card's published fee plus the ATM's own, not a 2.7–6.4% rate margin. The two networks for foreign cards are Seven Bank (inside 7-Eleven, more than 28,000 ATMs, Visa and Mastercard 00:00–24:00, ¥100,000 per withdrawal) and Japan Post Bank (¥50,000 per transaction, ¥220 per use may apply).",
   },
   {
     rank: 2,
@@ -112,12 +122,12 @@ const bestWays = [
   {
     rank: 3,
     title: "Currency Exchange Counters (Last Resort)",
-    body: "Banks, post offices, and authorised exchange bureaux (both in your home country and in Japan) can exchange cash, but the cost is inside the rate. On 1 December 2026 GPA at Narita paid ¥155.12 for $1 and World Currency Shop in Tokyo ¥155.62 — 2.9% and 2.6% under the ¥159.8 mid-market rate — and for pounds both were about 6.4–6.6% under. The airport-to-city gap was 0.1–0.4%, so a counter is a counter wherever it is: use one only for a small float.",
+    body: "Banks, post offices, and authorised exchange bureaux (both in your home country and in Japan) can exchange cash, but the cost is inside the rate. On 9 December 2026 GPA at Narita paid ¥156.49 for $1 and World Currency Shop in Tokyo ¥156.98 — 3.0% and 2.7% under the ¥161.3 mid-market rate — and for pounds both were about 6.4% under. The airport-to-city gap was 0.1–0.4%, so a counter is a counter wherever it is: use one only for a small float.",
   },
 ];
 
 const avoidTable = [
-  { location: "Airport exchange counters",   why: "2.9% under mid-market on the dollar and 6.6% on the pound at GPA Narita (1 Dec 2026) — the cost is in the rate" },
+  { location: "Airport exchange counters",   why: "3.0% under mid-market on the dollar and 6.4% on the pound at GPA Narita (9 Dec 2026) — the cost is in the rate" },
   { location: "Hotel front desk",            why: "The hotel sets its own rate; ask for it and compare it with the mid-market figure before you hand over cash" },
   { location: '"No commission" booths',      why: "No commission line does not mean no cost: the margin is in the rate" },
   { location: "Department store exchanges",  why: "Same counter model — the cost is in the posted rate" },
@@ -131,23 +141,23 @@ const avoidTable = [
 const faqItems = [
   {
     q: "Where is the best place to exchange money in Japan?",
-    a: "A 7-Eleven (Seven Bank) or Japan Post ATM, used with a card such as Wise or Revolut that converts at the mid-market rate. On 1 December 2026 an exchange counter paid ¥155.12 (GPA, Narita Airport) or ¥155.62 (World Currency Shop, Tokyo) for $1, against a mid-market rate of ¥159.8 on Wise's converter the same morning — 2.6–2.9% less. Japan Post Bank charges up to ¥220 per withdrawal on overseas cards; Seven Bank publishes no single fee.",
+    a: "A 7-Eleven (Seven Bank) or Japan Post ATM, used with a card such as Wise or Revolut that converts at the mid-market rate. On 9 December 2026 an exchange counter paid ¥156.49 (GPA, Narita Airport) or ¥156.98 (World Currency Shop, Tokyo) for $1, against a mid-market rate of ¥161.3 on Wise's converter the same morning — 2.7–3.0% less. Japan Post Bank charges up to ¥220 per withdrawal on overseas cards; Seven Bank publishes no single fee.",
   },
   {
     q: "Is it cheaper to exchange money at the airport in Japan?",
-    a: "Barely different from the city, and both cost more than an ATM. On 1 December 2026 GPA's Narita counters paid ¥155.12 per $1 and World Currency Shop in Tokyo ¥155.62 — a 0.3% gap, or ¥500 on $1,000. For euros the gap was 0.3% and for pounds 0.1%, while both counters sat 2.6–6.6% under the mid-market rate depending on the currency.",
+    a: "Barely different from the city, and both cost more than an ATM. On 9 December 2026 GPA's Narita counters paid ¥156.49 per $1 and World Currency Shop in Tokyo ¥156.98 — a 0.3% gap, or about ¥490 on $1,000. For euros the gap was 0.4% and for pounds 0.1%, while both counters sat 2.7–6.4% under the mid-market rate depending on the currency.",
   },
   {
     q: "Can I exchange money at the airport in Japan at night?",
-    a: "At Haneda, yes: Haneda's own page lists the Japan Airport Terminal Foreign Currency Exchange shops in the Terminal 3 arrival and departure lobbies as open 24 hours, though even 24-hour counters close briefly overnight for maintenance. At Narita the GPA counter in Terminal 1 North Wing 1F opens 07:00–22:00, and an automated exchange machine in the Terminal 2 main building runs 00:00–24:00 (checked 1 December 2026). A Seven Bank ATM takes Visa and Mastercard 24 hours.",
+    a: "At Haneda, yes: Haneda's own page lists the Japan Airport Terminal Foreign Currency Exchange shop in the Terminal 3 arrival lobby (2F) as open 24 hours, though even 24-hour counters close briefly overnight for maintenance. At Narita the GPA counter in Terminal 1 North Wing 1F opens 07:00–22:00, and an automated exchange machine in the Terminal 2 main building runs 00:00–24:00 (checked 9 December 2026). A Seven Bank ATM takes Visa and Mastercard 24 hours.",
   },
   {
     q: "How much can I withdraw at a 7-Eleven ATM in Japan with a foreign card?",
-    a: "Seven Bank states the limit per withdrawal for an overseas-issued card is ¥100,000, or ¥30,000 for a magnetic-stripe transaction, and that Visa and Mastercard can be used 00:00–24:00. A fee is charged per transaction where one applies, with no single figure published. At a Japan Post Bank ATM the single-transaction limit is ¥50,000 and a ¥220 (tax included) fee per use may apply. Both checked 1 December 2026; your card issuer's own limits and fees apply as well.",
+    a: "Seven Bank states the limit per withdrawal for an overseas-issued card is ¥100,000, or ¥30,000 for a magnetic-stripe transaction, and that Visa and Mastercard can be used 00:00–24:00. A fee is charged per transaction where one applies, with no single figure published. At a Japan Post Bank ATM the single-transaction limit is ¥50,000 and a ¥220 (tax included) fee per use may apply. Both checked 9 December 2026; your card issuer's own limits and fees apply as well.",
   },
   {
     q: "Should I get yen before going to Japan?",
-    a: "Only a float of ¥10,000–¥20,000 for the first hours, then withdraw the rest at a 7-Eleven or Japan Post ATM. Counters charge through the rate — 2.6–6.6% under mid-market on 1 December 2026 in both Narita and Tokyo — while a mid-market card at an ATM adds only the card's fee and the ATM's. Airport trains, passes, tours and an eSIM can be paid by card before you fly, which shrinks the float further.",
+    a: "Only a float of ¥10,000–¥20,000 for the first hours, then withdraw the rest at a 7-Eleven or Japan Post ATM. Counters charge through the rate — 2.7–6.4% under mid-market on 9 December 2026 in both Narita and Tokyo — while a mid-market card at an ATM adds only the card's fee and the ATM's. Airport trains, passes, tours and an eSIM can be paid by card before you fly, which shrinks the float further.",
   },
 ];
 
@@ -179,7 +189,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Money & Payment", item: "https://www.japan-travel-kit.com/guides/money" },
-                { "@type": "ListItem", position: 4, name: "Currency Exchange", item: "https://www.japan-travel-kit.com/guides/money/currency-exchange-japan" },
+                { "@type": "ListItem", position: 4, name: H1_TEXT, item: "https://www.japan-travel-kit.com/guides/money/currency-exchange-japan" },
               ],
             }),
           }}
@@ -225,7 +235,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Currency Exchange</span>
+          <span className={styles.breadCurrent}>{H1_TEXT}</span>
         </div>
       </div>
 
@@ -236,10 +246,10 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Currency Exchange in Japan (2026): <br />Best Rates &amp; Where to Exchange
+            {H1_TEXT}
           </h1>
           <p className={styles.heroSubtitle}>
-            Same-day airport and city rates, the ATM limits and fees the banks themselves publish — and what to
+            9 December airport and city rates, the ATM limits and fees the banks themselves publish — and what to
             pay for before you land so you need less yen at all.
           </p>
           <div className={styles.heroBadges}>
@@ -266,20 +276,22 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           </p>
         </div>
 
-        {/* Answer first (task jtk-20261128-03): same-day posted rates, then the ATM route. */}
+        {/* Answer first (task jtk-20261128-03, re-dated 9 Dec 2026 jtk-20261209-03): same-day
+            posted rates, then the ATM route. */}
         <section className={styles.bodySection} style={{ marginBottom: "2rem" }}>
           <p className={styles.bodyText}>
             <strong>
-              The best rate for currency exchange in Japan is a 7-Eleven (Seven Bank) or Japan Post ATM used
-              with a mid-market card such as Wise, not a counter: on 1 December 2026 $1 in cash bought{" "}
+              The cheapest currency exchange in Japan is not a counter but a 7-Eleven (Seven Bank) or Japan
+              Post ATM used with a mid-market card such as Wise: on 9 December 2026 $1 in cash bought{" "}
               {RATES.usd.airport} at GPA&apos;s Narita Airport counters and {RATES.usd.city} at World Currency
               Shop in Tokyo, {RATES.usd.airportGap} and {RATES.usd.cityGap} under the {RATES.usd.mid} mid-market
-              rate.
+              rate, while the ATM route costs the card&apos;s own fee plus at most ¥220 per Japan Post
+              withdrawal.
             </strong>{" "}
-            A city exchange bureau beats the airport by only about 0.3% on the dollar (¥500 on $1,000) and 0.1%
-            on the pound, where both counters sat about 6.4–6.6% under mid-market. At the ATM the card converts
-            at mid-market plus its own fee, and Japan Post Bank adds up to ¥220 per withdrawal on overseas
-            cards.
+            A city exchange bureau beats the airport by only about 0.3% on the dollar (about ¥490 on $1,000)
+            and 0.1% on the pound, where both counters sat 6.4% under mid-market. At the ATM, choose to be
+            charged in yen: the home-currency (DCC) offer converts at the ATM operator&apos;s rate instead of
+            your card&apos;s.
           </p>
           <p className={styles.bodyText}>
             The cash itself is needed mainly for small restaurants, temples, coin lockers and IC card top-ups.
@@ -301,10 +313,20 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           <KlookTripPrep
             label="Pay before you land"
             heading="What Can You Pay For Before You Change Any Money?"
-            intro="Every one of these is booked on Klook in your own currency before you fly, so none of it comes out of the yen you change at a 2.6–6.6% counter margin. Pick the airport line for the airport you land at:"
+            intro="Every one of these is booked on Klook in your own currency before you fly, so none of it comes out of the yen you change at a 2.7–6.4% counter margin. Pick the airport line for the airport you land at:"
             items={currencyExchangePayBeforeLand}
             headingLevel={3}
           />
+          {/* Wise CTA in the same block (9 Dec 2026): the card for the cash that is left. */}
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            For the cash you still need, a Wise card converts at the mid-market rate ({RATES.usd.mid} per $1 on{" "}
+            {RATE_DAY}) and withdraws at the 7-Eleven and Japan Post ATMs below.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <a href={WISE_URL} className={styles.pickCta} target="_blank" rel={WISE_REL}>
+              Get a Wise card →
+            </a>
+          </div>
         </div>
 
         <EsimCtaTop />
@@ -312,29 +334,30 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
         {/* Options compared — official figures only, dated, best first */}
         <section className={styles.comparisonSection} id="options">
           <span className={styles.sectionLabel}>Options compared</span>
-          <h2 className={styles.sectionTitle}>Airport, City Bureau or ATM: Which Gives the Best Rate in Japan?</h2>
+          <h2 className={styles.sectionTitle}>Is It Better to Use an ATM or a Currency Exchange in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-            An ATM with a mid-market card, then a counter only for a float. The ATMs publish their limits and
-            fees; the counters charge through the rate, which GPA and World Currency Shop post daily.
+            An ATM, used with a mid-market card: a counter&apos;s cost sat {GAP_RANGE} inside its rate on{" "}
+            {RATE_DAY} 2026, while the ATM route costs the card&apos;s published fee plus the ATM&apos;s own. The
+            ATMs publish their limits and fees; the counters charge through the rate, which GPA and World
+            Currency Shop post daily.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Option", "Verdict", "Rate (USD cash → yen)", "Fees and limits", "Hours"].map((h) => (
+                    {["Way to get yen", "Cost (fees and rate)", "Hours", "Best for"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {optionRows.map((row) => (
-                    <tr key={row.option}>
+                    <tr key={row.option} style={row.conclusion ? { fontWeight: 700 } : undefined}>
                       <td className={styles.tdProvider}>{row.option}</td>
-                      <td style={{ fontSize: "0.86rem", fontWeight: 700 }}>{row.verdict}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.rate}</td>
-                      <td style={{ fontSize: "0.86rem" }}>{row.fees}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.cost}</td>
                       <td style={{ fontSize: "0.86rem" }}>{row.hours}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.bestFor}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -342,7 +365,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Last checked: {CHECKED_ISO}. Same-day counter rates for other currencies (1 Dec, about 10:55): euro{" "}
+            Last checked: {CHECKED_ISO}. Same-day counter rates for other currencies ({RATE_DAY}, about 11:00): euro{" "}
             {RATES.eur.airport} at GPA Narita and {RATES.eur.city} at World Currency Shop against {RATES.eur.mid}{" "}
             mid-market ({RATES.eur.airportGap} and {RATES.eur.cityGap} under); pound {RATES.gbp.airport} and{" "}
             {RATES.gbp.city} against {RATES.gbp.mid} ({RATES.gbp.airportGap} and {RATES.gbp.cityGap} under). Both
@@ -408,8 +431,8 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>Fee comparison</span>
           <h2 className={styles.sectionTitle}>How Much Does Each Way of Getting Yen Actually Cost?</h2>
           <p className={styles.bodyText}>
-            A counter cost 2.6–6.6% of what you convert — the range the GPA and World Currency Shop boards
-            showed on 1 December 2026 for the dollar, euro and pound — against the card&apos;s own published fee
+            A counter cost 2.7–6.4% of what you convert — the range the GPA and World Currency Shop boards
+            showed on 9 December 2026 for the dollar, euro and pound — against the card&apos;s own published fee
             at an ATM. The
             tool below works from typical published fees (September 2026) rather than that day&apos;s boards:
             enter what you plan to convert in USD, EUR or GBP and see how much each method gives you, and how
@@ -424,7 +447,8 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           <h2 className={styles.sectionTitle}>Where Is the Best Place to Exchange Money in Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
             A 7-Eleven or Japan Post ATM, used with a card that charges no foreign transaction fee — that
-            combination lands closest to the mid-market rate of anything available to a visitor. Pre-loading a
+            combination lands closest to the mid-market rate of anything available to a visitor, while the
+            best counter on 9 December 2026 still paid {RATES.usd.cityGap} under it on the dollar. Pre-loading a
             Wise or Revolut card is the next best option, and a counter of any kind is the last.
           </p>
           <div className={styles.stepsList}>
@@ -447,7 +471,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             Yes — Narita and Haneda both have staffed counters and automated machines, and Haneda&apos;s Terminal 3
             arrival-lobby counter is open 24 hours; the cost is the rate, which at GPA&apos;s Narita stores was{" "}
-            {RATES.usd.airport} per $1 on 1 December 2026, {RATES.usd.airportGap} under mid-market.
+            {RATES.usd.airport} per $1 on 9 December 2026, {RATES.usd.airportGap} under mid-market.
           </p>
           <p className={styles.bodyText}>
             Narita&apos;s page lists GPA, Chiba Bank, Keiyo Bank and Travelex (GPA in Terminal 1 North Wing 1F
@@ -480,7 +504,7 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Airport and city counters were within 0.1–0.4% of each other on 1 December 2026; the real gap is
+            Airport and city counters were within 0.1–0.4% of each other on 9 December 2026; the real gap is
             between any counter and an ATM with a mid-market card.
           </p>
         </section>
@@ -524,13 +548,14 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
         {/* How Much Yen — summary only; the tables live in how-much-yen-to-bring-japan (28 Nov 2026). */}
         <section className={styles.bodySection} id="how-much-yen">
           <span className={styles.sectionLabel}>Planning</span>
-          <h2 className={styles.sectionTitle}>How Much Yen Should I Change for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How Much Cash Do You Need in Japan?</h2>
           <p className={styles.bodyText}>
-            About ¥10,000–¥20,000 on arrival, then roughly ¥2,000–¥8,000 a day in cash depending on travel style,
-            topped up from ATMs rather than changed all at once. The per-day table and the places that still
-            want cash are in our{" "}
+            About ¥10,000–¥20,000 on arrival, then ¥3,000–¥5,000 a day in cash on a mid-range trip (¥2,000–¥3,000
+            on a budget, ¥5,000–¥8,000 if you eat out a lot), topped up from ATMs rather than changed all at
+            once. The per-day table, the 3, 7 and 14-day totals and the places that still want cash are in
+            our guide to{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how much yen to bring to Japan
+              how much cash you need in Japan
             </Link>{" "}
             guide; a Tokyo trip priced line by line is in the{" "}
             <Link href="/guides/money/tokyo-trip-cost" style={{ color: "var(--accent)", fontWeight: 600 }}>
@@ -569,10 +594,12 @@ export default function CurrencyExchangeJapanPage({ updated }: { updated: PageUp
         {/* Before or After */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Strategy</span>
-          <h2 className={styles.sectionTitle}>Is It Better to Exchange Money Before Going to Japan?</h2>
+          <h2 className={styles.sectionTitle}>Should You Exchange Money Before Going to Japan?</h2>
           <p className={styles.bodyText}>
             Only a small float — ¥10,000 to ¥20,000 — and only so you are not hunting for an ATM in the first
-            hour. Changing the bulk of your money before you fly costs you several percent for nothing. Our{" "}
+            hour. Changing the bulk of your money before you fly puts all of it through a counter margin
+            (2.7–6.4% in Japan on 9 December 2026; check your home bureau&apos;s rate against mid-market),
+            when 7-Eleven ATMs at Narita, Haneda and Kansai airports pay out yen on arrival. Our{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               how much yen to bring guide
             </Link>{" "}

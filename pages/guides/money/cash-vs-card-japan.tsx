@@ -628,11 +628,11 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/money/atms-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               which ATMs take a foreign card
             </Link>{" "}
-            and{" "}
+            and whether{" "}
             <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              where exchanging actually beats withdrawing
+              currency exchange in Japan
             </Link>{" "}
-            are the two decisions worth making before you fly. The amount itself — a float per day and a
+            or an ATM costs less are the two decisions worth making before you fly. The amount itself — a float per day and a
             total for 3, 7 or 14 days — is sized in{" "}
             <Link href="/guides/money/how-much-yen-to-bring-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               how much yen to bring to Japan
@@ -1218,7 +1218,7 @@ export default function CashVsCardJapanPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Currency Exchange in Japan: Where to Get the Best Rate</p>
+                <p className={styles.relatedTitle}>Currency Exchange in Japan 2026: Best Way</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

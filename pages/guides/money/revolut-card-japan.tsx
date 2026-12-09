@@ -777,7 +777,7 @@ export default function RevolutCardJapanPage({ updated }: { updated: PageUpdated
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Currency Exchange in Japan (2026): Best Ways to Get Yen</p>
+                <p className={styles.relatedTitle}>Currency Exchange in Japan 2026: Best Way</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -536,7 +536,7 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
             of the three prints an amount, which is why none appears here.
             Checked {RECHECKED}. To set these fees against the rate an exchange counter builds in, see{" "}
             <Link href="/guides/money/currency-exchange-japan" style={{ color: "var(--red)", fontWeight: 600 }}>
-              where to exchange money in Japan
+              currency exchange in Japan: ATM vs counter
             </Link>.
           </p>
           <div className={styles.tableWrap}>
@@ -922,7 +922,7 @@ export default function AtmsInJapanPage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Currency Exchange in Japan (2026): Best Ways to Get Yen</p>
+                <p className={styles.relatedTitle}>Currency Exchange in Japan 2026: Best Way</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
