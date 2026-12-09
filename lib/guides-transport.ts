@@ -177,8 +177,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/koyasan-world-heritage-ticket",
     badge: "Pass",
-    title: "Koyasan World Heritage Ticket 2026: Price & How to Use",
-    desc: "¥3,980 from Namba (¥4,910 with an outbound Koya limited express seat): train round trip, two days of Koyasan buses including Okunoin, and temple coupons, on your phone.",
+    title: "Koyasan World Heritage Digital Ticket 2026: Price & Perks",
+    desc: "¥3,980 from Namba, ¥4,880 from Kansai Airport: train and cable car round trip, two days of Koyasan buses including Okunoin, and temple coupons. Pays off from the second bus ride.",
     group: "passes",
     city: "osaka",
   },

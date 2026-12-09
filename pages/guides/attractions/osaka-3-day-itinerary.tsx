@@ -693,6 +693,9 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             and some tours leave from Osaka; the{" "}
             <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate day trip</Link> guide
             compares the tour with the train from Osaka.
+            Southwards, Mt. Koya is a Nankai train and cable car ride from Namba; the{" "}
+            <Link href="/guides/transport/koyasan-world-heritage-ticket">Koyasan World Heritage Ticket</Link>{" "}
+            guide has the ¥3,980 round trip with two days of Koyasan buses, and when it beats single fares.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kyotoNaraKiyomizuTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

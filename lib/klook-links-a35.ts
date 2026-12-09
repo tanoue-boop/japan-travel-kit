@@ -161,6 +161,23 @@ export const nikkoPassTobu: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/activity/79476-nikko-pass-dynamic-voucher/"),
 };
 
+/**
+ * Task jtk-20261209-R07: a temple lodging (shukubo) and a temple-life day at Eko-in for the
+ * Koyasan ticket page. Both listings were found in Klook's search index on 9 Dec 2026
+ * (Klook product pages answer automated reads with 403); no price is printed.
+ */
+export const koyasanShukuboFudouin: KlookTour = {
+  title: "Koyasan Syukubou Fudouin (temple lodging)",
+  desc: "A shukubo on Koyasan, bookable as a hotel on Klook — stay the night between the ticket's two days",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/133652-koyasan-syukubou-fudouin/"),
+};
+
+export const koyasanEkoinTempleLife: KlookTour = {
+  title: "Eko-in temple life experience, Koyasan",
+  desc: "A private day at Eko-in, one of Koyasan's pilgrims' lodgings, with an English-speaking guide",
+  url: klookLink("https://www.klook.com/en-US/activity/84218-1-day-private-eko-temple-pilgrims-lodging-temple-life-experience/"),
+};
+
 /** Koyasan & Okunoin small-group day tour from Osaka. */
 export const koyasanOkunoinDayTour: KlookTour = {
   title: "Koyasan & Okunoin small-group day tour from Osaka",

@@ -176,7 +176,7 @@ export default function IseKumanoWakayamaAreaPassPage({ updated }: { updated: Pa
       ]}
       related={[
         { href: "/guides/attractions/kumano-kodo-tour", title: "Kumano Kodo Tour" },
-        { href: "/guides/transport/koyasan-world-heritage-ticket", title: "Koyasan World Heritage Ticket 2026: Price & How to Use" },
+        { href: "/guides/transport/koyasan-world-heritage-ticket", title: "Koyasan World Heritage Digital Ticket 2026: Price & Perks" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Tourist Pass 2026" },
         { href: "/guides/attractions/nagoya-2-day-itinerary", title: "Nagoya 2 Day Itinerary" },
       ]}
