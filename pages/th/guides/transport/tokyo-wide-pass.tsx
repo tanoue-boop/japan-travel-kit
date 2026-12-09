@@ -1119,7 +1119,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือการเดินทางจากสนามบินในโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/hakone-free-pass", title: "Hakone Free Pass 2026: ราคา คุ้มไหม" },
-            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000" },
+            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },
             { href: "/guides/transport", title: "คู่มือการเดินทางในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ)" },
           ]}
         />

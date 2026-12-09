@@ -1221,10 +1221,10 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           items={[
             { href: "/guides/money/contactless-payment-japan", title: "일본에서 비접촉식 결제 카드를 쓸 수 있을까? 지하철, JR, 매장(영어)" },
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드: 지하철, JR, 패스의 하루 비용(영어)" },
-            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
+            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: ¥820 vs 주유패스" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 내 여행에 맞을까(영어)" },
-            { href: "/ko/guides/esim/best-esim-japan", title: "일본 이심 추천(2026): eSIM 요금제 비교와 클룩 일본 eSIM" },
+            { href: "/ko/guides/esim/best-esim-japan", title: "일본 이심 추천 2026: eSIM 7곳 비교·7일 가격" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}
         />

@@ -708,7 +708,7 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
               { href: "/guides/esim/best-esim-japan", title: "Best eSIM for Japan 2026" },
               { href: "/guides/esim/japan-esim-unlimited", title: "Japan eSIM with unlimited data, compared" },
               { href: "/guides/esim/airalo-vs-holafly-japan", title: "Airalo vs Holafly Japan" },
-              { href: "/guides/esim/simbye-japan-review", title: "Simbye Japan review" },
+              { href: "/guides/esim/simbye-japan-review", title: "Simbye Japan Review 2026: Prices, Discount Code & Speed" },
               { href: "/guides/esim/sakura-mobile-review", title: "Sakura Mobile review" },
               { href: "/guides/esim", title: "Japan eSIM guide" },
             ].map((r) => (

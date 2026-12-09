@@ -449,7 +449,7 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             Transportation Bureau&apos;s Subway &amp; Bus 1-Day Pass is ¥1,100 for an adult and ¥550 for a
             child, with a Subway 1-Day Pass at ¥800 and ¥400 — read on {OWN}. Neither pass covers JR or the
             Keifuku Randen. Our{" "}
-            <Link href="/guides/transport/kyoto-subway-bus-pass">Kyoto subway and bus pass guide</Link> works
+            <Link href="/guides/transport/kyoto-subway-bus-pass">Kyoto subway and bus pass (is it worth it?)</Link> guide works
             the break-even against single fares.
           </p>
         </section>

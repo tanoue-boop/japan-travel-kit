@@ -50,12 +50,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/tokyo-joypolis-tickets";
-const TITLE = "ตั๋ว Tokyo Joypolis 2026: ราคา";
-const H1 = "ตั๋ว Tokyo Joypolis 2026: ราคา Joypolis Passport และคุ้มไหม?";
+const TITLE = "ตั๋ว Tokyo Joypolis 2026: ราคา Passport และเวลาเปิด";
+const H1 = "ตั๋ว Tokyo Joypolis 2026: ราคา Passport และเวลาเปิด";
 const DESC =
   "ตั๋ว Tokyo Joypolis: ค่าเข้า ¥1,700 Passport ¥6,000 คุ้มตั้งแต่เครื่องที่ 5 และแผนเที่ยวโอไดบะ";
 
-const CHECKED_ISO = "2026-11-17";
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
 const PASSPORT_URL = klookFor(tokyoJoypolisPassport.url, LOCALE);
@@ -268,7 +268,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "Tokyo Joypolis เปิดกี่โมง?",
-    a: `ไม่มีคำตอบเดียว และนั่นคือคำตอบของทางการเอง tokyo-joypolis.com ประกาศเวลาเปิดในปฏิทินเป็นช่วง ๆ และระบุว่าอาจเปลี่ยนโดยไม่แจ้งล่วงหน้า กฎสองข้อใช้ทุกวัน คือเข้าชมได้จนถึง 45 นาทีก่อนเวลาปิด และกลับเข้าชมได้จนถึง 45 นาทีก่อนเวลาปิดเช่นกัน ตั๋วเย็นขึ้นกับเวลาปิด (Evening Passport 15:00 หรือ 16:00 ตั๋วกลางคืน 17:00 หรือ 18:00) การดูวันที่ในปฏิทินจึงบอกด้วยว่าวันนั้นมีตั๋วเย็นแบบไหน ตรวจสอบเมื่อ ${CHECKED}`,
+    a: `ช่วง 1–15 ธันวาคม 2026 เปิด 11:00–19:00 ในวันธรรมดา 10:00–19:00 วันที่ 5, 7 และ 14 ธ.ค. และ 10:00–20:00 วันที่ 6, 12 และ 13 ธ.ค. ส่วนตั้งแต่ 16 ธ.ค. ยังไม่ประกาศ เวลาเปิดไม่ตายตัว tokyo-joypolis.com ประกาศเวลาเปิดในปฏิทินเป็นช่วง ๆ และระบุว่าอาจเปลี่ยนโดยไม่แจ้งล่วงหน้า กฎสองข้อใช้ทุกวัน คือเข้าชมได้จนถึง 45 นาทีก่อนเวลาปิด และกลับเข้าชมได้จนถึง 45 นาทีก่อนเวลาปิดเช่นกัน ตั๋วเย็นขึ้นกับเวลาปิด (Evening Passport 15:00 หรือ 16:00 ตั๋วกลางคืน 17:00 หรือ 18:00) การดูวันที่ในปฏิทินจึงบอกด้วยว่าวันนั้นมีตั๋วเย็นแบบไหน ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
     q: "Tokyo Joypolis มีข้อจำกัดส่วนสูงไหม?",

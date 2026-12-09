@@ -1020,7 +1020,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、照什麼順序訂（英文）" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：票價、Main Deck 與 Top Deck 比較與預約方式（英文）" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
-            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京哈利波特影城門票 2026：價格、套票與購票方式" },
             { href: "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日遊（東京出發．2026）：行程怎麼選、五合目看什麼" },
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑一日遊 2026：東京出發雪猴交通・門票 ¥1,000" },

@@ -525,7 +525,7 @@ const days: Day[] = [
     ],
     book: (
       <>
-고른 오후 일정, 그리고 여름이라면 돌아오는 라벤더 익스프레스 좌석입니다. 스키를 타고 싶다면 <Link href="/ko/guides/attractions/niseko-ski-tours">니세코 스키 투어 가이드</Link>에서 삿포로 출발 당일 리프트권 + 버스 상품을 보세요. 2027년 1월 30일~2월 23일에는 시코쓰호 얼음 축제가 좋은 대안이며, 아래 반나절 투어로 쉽게 갈 수 있습니다. 무엇을 예약하든 취소 조건을 읽으세요. 홋카이도에서 폭설로 일정이 틀어지기 쉬운 날이 바로 이날입니다. 무료 축제 행사장은 닫지 않지만 시외 도로는 닫힙니다.
+고른 오후 일정, 그리고 여름이라면 돌아오는 라벤더 익스프레스 좌석입니다. 스키를 타고 싶다면 <Link href="/ko/guides/attractions/niseko-ski-tours">니세코 스키 투어 2026-27: 셔틀·리프트·렌탈</Link>에서 삿포로 출발 당일 리프트권 + 버스 상품을 보세요. 2027년 1월 30일~2월 23일에는 시코쓰호 얼음 축제가 좋은 대안이며, 아래 반나절 투어로 쉽게 갈 수 있습니다. 무엇을 예약하든 취소 조건을 읽으세요. 홋카이도에서 폭설로 일정이 틀어지기 쉬운 날이 바로 이날입니다. 무료 축제 행사장은 닫지 않지만 시외 도로는 닫힙니다.
 </>
     ),
     picks: [
@@ -1140,7 +1140,7 @@ JR 홋카이도 패스 보기 →
           tours={[withKlookLocale(furanoBieiBluePondDayTour, LOCALE, { title: "삿포로 출발 후라노, 비에이 청의 호수, 시키사이노오카 당일 여행", desc: "시로가네 청의 호수와 시키사이노오카 꽃 언덕을 포함한 내륙 일정으로, 트랙터 승차와 라벤더 베개 만들기가 포함됩니다" }), withKlookLocale(yoichiOtaruWalkingTour, LOCALE, { title: "삿포로 출발 요이치와 오타루 도보 당일 투어", desc: "영어 가능 어시스턴트가 동행하는 소규모 전철·버스 일정으로, 닛카 요이치 증류소, 사케 양조장, 오타루 운하 크루즈를 약 4 km 걸으며 돕니다" }), withKlookLocale(asahiyamaBieiHighlightsTour, LOCALE, { title: "삿포로 출발 아사히야마 동물원, 비에이 청의 호수, 닝글 테라스 당일 투어", desc: "삿포로에서 아사히야마 동물원, 비에이 청의 호수, 닝글 테라스를 도는 당일 버스로, 여러 경로로 판매되며 겨울에는 스노모빌 옵션이 추가 요금으로 있습니다" }), withKlookLocale(noboribetsuToyaOtaruDayTour, LOCALE, { title: "삿포로 출발 노보리베쓰, 도야호, 오타루 당일 투어", desc: "시내 남서쪽을 도는 합류형 당일 투어로, 축제 여행에 하루 여유가 있고 오도리에서 네 번째 저녁을 보낼 생각이 없을 때 맞습니다" })]}
         />
 
-                <Related items={[{ href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일 패스(2026): 가격과 이득 여부" }, { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어 2026-27: 삿포로 출발·렌탈·리프트권" }, { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 출발 오타루 당일 여행(2027): ¥800, JR 33분 (영어)" }, { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제(2027): 2월 4~11일, 무료 행사장" }, { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정(2027): 일자별 코스" }, { href: "/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 누구에게 무엇이 필요한가 (영어)" }, { href: "/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험(2027): 무엇을 보장받아야 할까 (영어)" }, { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드(2026): 가격, 범위, 이득 여부 (영어)" }, { href: "/ko/guides/esim/best-esim-japan", title: "일본 eSIM 추천(2026): 업체, 가격, 선택법" }]} />
+                <Related items={[{ href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일 패스(2026): 가격과 이득 여부" }, { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어 2026-27: 셔틀·리프트·렌탈" }, { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 출발 오타루 당일 여행(2027): ¥800, JR 33분 (영어)" }, { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제(2027): 2월 4~11일, 무료 행사장" }, { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정(2027): 일자별 코스" }, { href: "/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 누구에게 무엇이 필요한가 (영어)" }, { href: "/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험(2027): 무엇을 보장받아야 할까 (영어)" }, { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드(2026): 가격, 범위, 이득 여부 (영어)" }, { href: "/ko/guides/esim/best-esim-japan", title: "일본 eSIM 추천(2026): 업체, 가격, 선택법" }]} />
 
                 <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>

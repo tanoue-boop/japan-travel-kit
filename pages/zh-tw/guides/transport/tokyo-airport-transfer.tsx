@@ -1430,7 +1430,7 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域指南（2026）：依路線與機場比較最佳區域（英文）" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "東京機場利木津巴士（2026）：成田與羽田的車資、時間與站點（英文）" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通指南 2026：電車、地鐵與 IC 卡（英文）" },
-            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：去日本旅遊值得買嗎？（英文）" },
             { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京 3 天行程（2026）：要訂什麼、依什麼順序（英文）" },

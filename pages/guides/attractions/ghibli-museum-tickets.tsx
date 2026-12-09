@@ -319,7 +319,7 @@ export default function GhibliMuseumTicketsPage({ updated }: { updated: PageUpda
       links={
         <p className={styles.bodyText}>
           Weighing the two Ghibli sites? Our{" "}
-          <Link href="/guides/attractions/ghibli-park-tickets" style={linkStyle}>Ghibli Park tickets</Link> guide covers
+          <Link href="/guides/attractions/ghibli-park-tickets" style={linkStyle}>Ghibli Museum vs Ghibli Park tickets</Link> guide covers
           the park near Nagoya, its Standard and Premium passes and its own release dates. For the rest of the Tokyo
           days, see{" "}
           <Link href="/guides/attractions/things-to-do-tokyo" style={linkStyle}>things to do in Tokyo</Link>, the{" "}
@@ -355,7 +355,7 @@ export default function GhibliMuseumTicketsPage({ updated }: { updated: PageUpda
         },
       ]}
       related={[
-        { href: "/guides/attractions/ghibli-park-tickets", title: "Ghibli Park Tickets 2026: Price & When They Go on Sale" },
+        { href: "/guides/attractions/ghibli-park-tickets", title: "Ghibli Park Tickets 2026: Price & How to Buy from Overseas" },
         { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo" },
         { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "Tokyo Itinerary with Kids" },
         { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo" },

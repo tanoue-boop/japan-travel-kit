@@ -61,7 +61,9 @@ const weekPlan = (id: EsimProviderId): EsimPlan | null =>
 // Dec 1 C01: 0% CTR at 9.5 with "simbye discount code" the main landing query (24 of 70
 // impressions). The code is Simbye's own partner code: Simbye's price feed links every Japan plan
 // to simbye.com/discount/ROEBHIOM and prints the discounted price, so the code name goes in the title.
-const TITLE = `Simbye Japan eSIM Review 2026: Prices & ${SIMBYE_DISCOUNT_PERCENT}% Code ${SIMBYE_DISCOUNT_CODE}`;
+// Dec 9 C01: still 0% at 9.3 (simbye 58, simbye discount code 24). The title now names the three
+// things the landing queries ask about; the code itself stays in the description and the H2 below.
+const TITLE = "Simbye Japan Review 2026: Prices, Discount Code & Speed";
 const DESCRIPTION =
   `Simbye discount code ${SIMBYE_DISCOUNT_CODE}: ${SIMBYE_DISCOUNT_PERCENT}% off every Japan eSIM plan (10 GB ${priceLabel(TEN_GB)} → ${TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : ""}). ` +
   `Data only on docomo, au, SoftBank, Rakuten; no Japanese number.`;
@@ -225,7 +227,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Simbye Review", item: "https://www.japan-travel-kit.com/guides/esim/simbye-japan-review" },
+                { "@type": "ListItem", position: 4, name: "Simbye Japan Review", item: "https://www.japan-travel-kit.com/guides/esim/simbye-japan-review" },
               ],
             }),
           }}
@@ -307,7 +309,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
         {/* Discount — moved up on 1 Dec 2026 (C01): the main landing query is "simbye discount code". */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Discount</span>
-          <h2 className={styles.sectionTitle}>Is There a Simbye Discount Code?</h2>
+          <h2 className={styles.sectionTitle}>Is there a Simbye discount code?</h2>
           <p className={styles.bodyText}>
             <strong>Yes: {SIMBYE_DISCOUNT_CODE} takes {SIMBYE_DISCOUNT_PERCENT}% off every Simbye eSIM plan</strong>,
             so 10 GB costs {TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : "—"} instead of{" "}
@@ -412,7 +414,12 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
         {/* Networks and terms */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Coverage</span>
-          <h2 className={styles.sectionTitle}>Which Networks, and How Long Does a Plan Last?</h2>
+          <h2 className={styles.sectionTitle}>How fast is Simbye in Japan, and which networks does it use?</h2>
+          <p className={styles.bodyText}>
+            <strong>Full 4G/5G speed on {NETWORK}</strong> on the fixed-GB plans until the data runs out; on
+            unlimited, the feed states &ldquo;{FAIR_USE}&rdquo;. Simbye publishes no speed-test figure, so the
+            networks and the throttle are the published facts on speed.
+          </p>
           <p className={styles.bodyText}>
             <strong>Networks.</strong> The feed lists {NETWORK} for Japan, and marks the plans as
             5G-capable. Simbye&apos;s Japan page says &ldquo;You never pick a network by hand&rdquo; and

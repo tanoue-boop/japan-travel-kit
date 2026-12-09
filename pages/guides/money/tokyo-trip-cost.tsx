@@ -837,7 +837,7 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },
               { href: "/guides/attractions/tokyo-5-day-itinerary", title: "Tokyo 5-Day Itinerary (2026): 5 Days in Tokyo, Day by Day" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },
-              { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000" },
+              { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000" },
               { href: "/guides/money", title: "More Money & Payment Guides →" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className={styles.relatedCard}>

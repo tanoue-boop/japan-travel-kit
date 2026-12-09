@@ -66,9 +66,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  */
 
 /** Everything on this page was read off tokyo-joypolis.com on this date. */
-const CHECKED_ISO = "2026-11-17";
+// Re-read 9 Dec 2026 (task jtk-20261209-C01): /ticket/ prices unchanged; /calendar/ links the hours
+// PDF pdf/202612_fh.pdf — 1–15 Dec 2026: 11:00–19:00 on 1–4, 8–11 and 15 Dec; 10:00–19:00 on 5, 7 and
+// 14 Dec; 10:00–20:00 on 6, 12 and 13 Dec; hours from 16 Dec "to be announced".
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = checkedLabel(CHECKED_ISO);
-const LAST_CHECKED = "2026-11-17";
+const LAST_CHECKED = "2026-12-09";
+const HOURS_PDF = "https://tokyo-joypolis.com/calendar/pdf/202612_fh.pdf";
 
 const OFFICIAL = [
   { label: "tokyo-joypolis.com ticket page", href: "https://tokyo-joypolis.com/ticket/" },
@@ -264,8 +268,8 @@ const faqItems = [
     a: `Yes, if your group will ride at least five attractions and everyone clears the height limits. Rides cost ¥700 to ¥1,000 each on an admission ticket, so the adult Passport's ¥4,300 of rides pays off from the 5th ride (if you choose the ¥1,000 rides) to the 7th (if you choose ¥700 ones). It is less worth it for a child under 110 cm, who can use only the attractions with no height limit. Prices read on ${CHECKED}.`,
   },
   {
-    q: "How long do you need at Joypolis?",
-    a: `Allow 2 to 4 hours, the figure Klook's listing gives. There are twenty-one attractions across three floors, and last entry is 45 minutes before closing, so arrive at least 90 minutes before closing for a short visit. Same-day re-entry is allowed until last entry, so you can leave for lunch and come back. Checked ${CHECKED}.`,
+    q: "What are Tokyo Joypolis hours, and how long do you need?",
+    a: `Hours are set by date on the official calendar: from 1 to 15 December 2026 the park opens 11:00–19:00 on weekdays, 10:00–19:00 on 5, 7 and 14 December and 10:00–20:00 on 6, 12 and 13 December, with later dates not yet published. Allow 2 to 4 hours, the figure Klook's listing gives. There are twenty-one attractions across three floors, and last entry is 45 minutes before closing, so arrive at least 90 minutes before closing for a short visit. Same-day re-entry is allowed until last entry, so you can leave for lunch and come back. Checked ${CHECKED}.`,
   },
   {
     q: "Is Joypolis good for adults?",
@@ -325,9 +329,10 @@ export const getStaticProps = () => ({
   props: { updated: pageUpdated("/guides/attractions/tokyo-joypolis-tickets") },
 });
 
-const TITLE = "Tokyo Joypolis Tickets 2026: Passport Price & Worth It?";
+// 9 Dec 2026 (C01): 0% CTR at 10.0; "Passport Price & Hours" answers the two things searchers check.
+const TITLE = "Tokyo Joypolis Tickets 2026: Passport Price & Hours";
 const DESC =
-  "Tokyo Joypolis tickets: admission ¥1,700, the all-ride Joypolis Passport ¥6,000 (¥5,000 from 15:00). It pays off from your 5th ride. Odaiba plan + Klook.";
+  "Tokyo Joypolis tickets 2026: Joypolis Passport ¥6,000 (student ¥5,000), Evening Passport ¥5,000, admission ¥1,700. Hours 11:00–19:00 on December weekdays.";
 
 export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -417,7 +422,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Tokyo Joypolis Tickets 2026: <br />Joypolis Passport Price, and Is It Worth It?
+            Tokyo Joypolis Tickets 2026: <br />Passport Price &amp; Hours
           </h1>
           <p className={styles.heroSubtitle}>
             Sega&apos;s indoor park sits three floors up in Odaiba, two minutes from the Yurikamome.
@@ -447,11 +452,13 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
         {/* Answer first (R07) */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Tokyo Joypolis tickets cost ¥1,700 for admission only and ¥6,000 for the all-ride Joypolis
-            Passport for an adult (¥1,400 and ¥5,000 for a school-age student), and rides are ¥700–¥1,000
+            The Joypolis Passport, admission plus unlimited rides, costs <strong>¥6,000 for an adult and
+            ¥5,000 for a school-age student</strong>, and admission alone is ¥1,700 (¥1,400 for a student). Rides are ¥700–¥1,000
             each on an admission ticket, so the Passport pays off from about the 5th ride. There is a
             night price: the Evening Passport is ¥5,000 from 15:00 (16:00 on 22:00-closing days), and a
-            two-ride CHOI-NORI-NIGHT ticket is ¥3,100 from 17:00. Allow 2 to 4 hours, and take the
+            two-ride CHOI-NORI-NIGHT ticket is ¥3,100 from 17:00. Hours change by date: from 1 to 15 December
+            2026 the park opens <strong>11:00–19:00 on weekdays</strong> and 10:00–19:00 or 10:00–20:00 at weekends,
+            with last entry 45 minutes before closing. Allow 2 to 4 hours, and take the
             Yurikamome to Odaiba-Kaihinkoen (2 minutes on foot, about 13 minutes from Shimbashi) or the
             Rinkai Line to Tokyo Teleport (5 minutes on foot). Prices and access read off
             tokyo-joypolis.com on {CHECKED}.
@@ -549,7 +556,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
         {/* Price table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
-          <h2 className={styles.sectionTitle}>How Much Is a Tokyo Joypolis Passport?</h2>
+          <h2 className={styles.sectionTitle}>How much is the Joypolis Passport?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ¥6,000 for an adult and ¥5,000 for a student, or ¥5,000 and ¥4,000 for the Evening Passport
             from 15:00. Every Tokyo Joypolis ticket is below, with the ride count where the Passport
@@ -689,7 +696,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
             By the Yurikamome to Odaiba-Kaihinkoen Station, 2 minutes on foot, or the Rinkai Line to Tokyo
             Teleport Station, 5 minutes on foot — the full route list is at the end of this section.
           </p>
-          <h2 className={styles.sectionTitle}>How Long Do You Need at Joypolis?</h2>
+          <h2 className={styles.sectionTitle}>What are Tokyo Joypolis opening hours, and how long do you need?</h2>
           <p className={styles.bodyText}>
             Allow 2 to 4 hours, as Klook&apos;s listing suggests, and arrive at least 90 minutes before
             closing. Joypolis publishes no fixed opening hours. The official site runs a calendar, releases
@@ -699,6 +706,42 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
             minutes before closing</strong>, and re-entry is possible until 45 minutes before closing
             as well, with the English edition of the site stating that re-entry on the day of issue is
             unlimited for Joypolis card holders.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Dates (December 2026)", "Park hours"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={2} style={{ fontSize: "0.9rem" }}>
+                      <strong>Weekdays 11:00–19:00; weekends 10:00 to 19:00 or 20:00.</strong> Last entry 45 min before closing.
+                    </td>
+                  </tr>
+                  {[
+                    ["1–4, 8–11 and 15 Dec", "11:00–19:00"],
+                    ["5, 7 and 14 Dec", "10:00–19:00"],
+                    ["6, 12 and 13 Dec", "10:00–20:00"],
+                    ["From 16 Dec", "Not yet published (check the calendar)"],
+                  ].map(([d, h]) => (
+                    <tr key={d}>
+                      <td className={styles.tdProvider}>{d}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{h}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED}. Official source:{" "}
+            <a href={HOURS_PDF} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>Tokyo Joypolis hours, 1–15 December 2026 (PDF)</a>{" "}
+            on the <a href="https://tokyo-joypolis.com/calendar/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>official calendar page</a>.
           </p>
           <p className={styles.bodyText}>
             The closing time also decides your evening ticket. On a normal day the Evening Passport
@@ -1020,7 +1063,7 @@ export default function TokyoJoypolisTicketsPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000</p>
+                <p className={styles.relatedTitle}>Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

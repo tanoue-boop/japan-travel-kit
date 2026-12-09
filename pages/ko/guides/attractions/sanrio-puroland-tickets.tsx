@@ -907,7 +907,7 @@ export default function KoSanrioPurolandTicketsPage({ updated }: { updated: Page
             { href: "/ko/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 티켓 2026: 자유이용권 가격, 무료 입장" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 덱과 톱 덱 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 할 것(2026): 미리 예매할 곳과 그냥 갈 곳 (영어)" },
-            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
+            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드 (영어)" },
           ]}
         />

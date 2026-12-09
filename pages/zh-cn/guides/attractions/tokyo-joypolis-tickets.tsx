@@ -51,12 +51,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/tokyo-joypolis-tickets";
-const TITLE = "东京JOYPOLIS门票 2026：世嘉室内乐园通票价格";
-const H1 = "东京JOYPOLIS门票 2026：JOYPOLIS通票价格，值不值得买？";
+const TITLE = "东京JOYPOLIS门票 2026：通票价格与营业时间";
+const H1 = "东京JOYPOLIS门票 2026：通票价格与营业时间";
 const DESC =
   "东京JOYPOLIS门票：入场券 ¥1,700，设施无限次乘坐的通票 ¥6,000（15:00 后 ¥5,000），玩到第 5 项就回本。附台场一日行程。";
 
-const CHECKED_ISO = "2026-11-17";
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
 const PASSPORT_URL = klookFor(tokyoJoypolisPassport.url, LOCALE);
@@ -269,7 +269,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "东京 JOYPOLIS 的营业时间是什么时候？",
-    a: `营业时间并不固定，这也是官方的说明：tokyo-joypolis.com 通过营业日历公布各日期的营业时间，并说明营业时间如有调整，恕不另行通知。以下两项规定适用于所有营业日：最晚入园时间为闭园前 45 分钟，再次入园的截止时间同样为闭园前 45 分钟。傍晚票的开售时间取决于闭园时间（傍晚通票 15:00 或 16:00，夜间券 17:00 或 18:00），因此，查看营业日历上当天的闭园时间，就能知道当天傍晚票几点开售。${CHECKED} 核实。`,
+    a: `2026 年 12 月 1–15 日：平日 11:00–19:00，12 月 5、7、14 日 10:00–19:00，12 月 6、12、13 日 10:00–20:00；16 日以后尚未公布。营业时间并不固定，这也是官方的说明：tokyo-joypolis.com 通过营业日历公布各日期的营业时间，并说明营业时间如有调整，恕不另行通知。以下两项规定适用于所有营业日：最晚入园时间为闭园前 45 分钟，再次入园的截止时间同样为闭园前 45 分钟。傍晚票的开售时间取决于闭园时间（傍晚通票 15:00 或 16:00，夜间券 17:00 或 18:00），因此，查看营业日历上当天的闭园时间，就能知道当天傍晚票几点开售。${CHECKED} 核实。`,
   },
   {
     q: "东京JOYPOLIS有身高限制吗？",
@@ -723,7 +723,7 @@ export default function ZhCnTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急乐园门票（2026）：一日券价格与交通（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 日游攻略（2026）：购票建议及游览顺序（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必玩清单：哪些要提前购票、哪些可以直接去" },
-            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
+            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡（英文）" },
           ]}
         />

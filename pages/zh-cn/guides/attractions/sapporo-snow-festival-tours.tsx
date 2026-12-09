@@ -643,7 +643,7 @@ export default function SapporoSnowFestivalToursPage({ updated }: { updated: Pag
 根据日本气象厅 1991–2020 年札幌平年值，2 月月均气温 <strong>{FEB_MEAN}</strong>，<strong>平均最高 {FEB_MAX}</strong>，<strong>平均最低 {FEB_MIN}</strong>，全月降雪 <strong>{FEB_SNOW}</strong>。核查日期：{JMA_CHECKED}。
 </p>
           <p className={styles.bodyText}>
-这些数字带来三个实际结论。第一，最高气温约在冰点，脚下的积雪被踩得又硬又滑，而不是湿软的，所以防滑比防水重要，这是最不能出错的一点。第二，札幌的建筑、列车和地下通道暖气都很足，方便穿脱的多层次穿搭，比一件厚外套更好；札幌站到大通的地下通道正是为了冬季而建，也是规划雪祭夜晚的一部分。第三，雪雕天黑后最美，这时气温接近最低，所以你最想在外面的时间就是一天中最冷的时候，手套、帽子和遮脸衣物不是可有可无。<Link href="/zh-cn/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>把东京、京都、大阪和札幌的气象厅平年值放在一起，可以看出北海道为什么要穿得不一样。
+这些数字带来三个实际结论。第一，最高气温约在冰点，脚下的积雪被踩得又硬又滑，而不是湿软的，所以防滑比防水重要，这是最不能出错的一点。第二，札幌的建筑、列车和地下通道暖气都很足，方便穿脱的多层次穿搭，比一件厚外套更好；札幌站到大通的地下通道正是为了冬季而建，也是规划雪祭夜晚的一部分。第三，雪雕天黑后最美，这时气温接近最低，所以你最想在外面的时间就是一天中最冷的时候，手套、帽子和遮脸衣物不是可有可无。<Link href="/zh-cn/guides/attractions/japan-winter-itinerary">日本冬季行程 7天/10天</Link>把东京、京都、大阪和札幌的气象厅平年值放在一起，可以看出北海道为什么要穿得不一样。
 </p>
         </section>
 

@@ -1115,7 +1115,7 @@ export default function ZhCnTokyoWidePassPage({ updated }: { updated: PageUpdate
             { href: "/guides/transport/tokyo-transportation", title: "东京交通指南（2026）：火车、地铁与交通卡（英文）" },
             { href: "/zh-cn/guides/transport/tokyo-airport-transfer", title: "成田机场到东京市区交通（2026）：Skyliner、N'EX 与利木津巴士比较" },
             { href: "/zh-cn/guides/attractions/hakone-free-pass", title: "箱根周游券 2026：新宿出发价格与是否划算" },
-            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
+            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/guides/transport", title: "更多日本交通攻略（英文）" },
           ]}
         />

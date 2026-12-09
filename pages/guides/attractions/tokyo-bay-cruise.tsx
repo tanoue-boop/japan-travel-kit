@@ -550,7 +550,7 @@ export default function TokyoBayCruisePage({ updated }: { updated: PageUpdated }
             The water bus lands at Odaiba Seaside Park, in front of DECKS Tokyo Beach, and that is where a
             boat pairs with an afternoon indoors: Joypolis sells an Evening Passport from 15:00, so the park
             and an evening sailing fit into one day. Our{" "}
-            <Link href="/guides/attractions/tokyo-joypolis-tickets">Tokyo Joypolis tickets</Link> guide has
+            <Link href="/guides/attractions/tokyo-joypolis-tickets">Tokyo Joypolis Passport price and hours</Link> guide has
             the Passport prices and an Odaiba day plan.
           </p>
         </section>

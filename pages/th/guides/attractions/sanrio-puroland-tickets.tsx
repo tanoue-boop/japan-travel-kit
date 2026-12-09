@@ -868,7 +868,7 @@ export default function ThSanrioPurolandTicketsPage({ updated }: { updated: Page
             { href: "/th/guides/attractions/fuji-q-highland-tickets", title: "ตั๋วฟูจิคิว ไฮแลนด์ 2026: ราคา" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "ตั๋วโตเกียวทาวเวอร์ (2026): ราคา Main Deck กับ Top Deck (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "เที่ยวโตเกียว (2026): ที่ไหนต้องจองก่อน ที่ไหนเดินเข้าได้เลย (ภาษาอังกฤษ)" },
-            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000" },
+            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },
             { href: "/guides/transport/tokyo-transportation", title: "คู่มือการเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
           ]}
         />

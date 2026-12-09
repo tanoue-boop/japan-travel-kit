@@ -1344,7 +1344,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드(2026): 나리타, 하네다에서 시내로(영어)" },
             { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스 2026: 신주쿠 출발 가격, 살 만할까?" },
-            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
+            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/guides/transport", title: "일본 교통 가이드 더 보기(영어)" },
           ]}
         />

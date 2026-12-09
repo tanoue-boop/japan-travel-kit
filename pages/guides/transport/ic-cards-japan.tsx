@@ -1651,7 +1651,7 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000</p>
+                <p className={styles.relatedTitle}>Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -870,7 +870,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
             { href: "/zh-tw/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票 2026：一日券價格、免費入園與優先券" },
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：價格、主展望台與頂層展望台（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京自由行景點（2026）：必去景點哪些要先訂票、哪些可以現場去" },
-            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通指南：地鐵、JR 與周遊券，每天花費比較（英文）" },
           ]}
         />

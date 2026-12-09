@@ -50,12 +50,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/tokyo-joypolis-tickets";
-const TITLE = "도쿄 조이폴리스 입장권 2026: 패스포트 가격";
-const H1 = "도쿄 조이폴리스 입장권 2026: 패스포트 가격, 가볼 만할까?";
+const TITLE = "도쿄 조이폴리스 입장권 2026: 패스포트 가격·영업시간";
+const H1 = "도쿄 조이폴리스 입장권 2026: 패스포트 가격·영업시간";
 const DESC =
   "도쿄 조이폴리스 입장권 ¥1,700, 패스포트 ¥6,000(15시부터 ¥5,000). 5번째 어트랙션부터 이득. 오다이바 일정과 클룩 예매.";
 
-const CHECKED_ISO = "2026-11-17";
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
 const PASSPORT_URL = klookFor(tokyoJoypolisPassport.url, LOCALE);
@@ -268,7 +268,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "도쿄 조이폴리스 영업시간은 어떻게 되나요?",
-    a: `영업시간은 날짜마다 다르며, 공식 사이트도 날짜별로 안내합니다. tokyo-joypolis.com은 영업시간을 기간별 캘린더로 공개하고, 예고 없이 바뀔 수 있다고 안내합니다. 방문 날짜와 관계없이 적용되는 규칙은 두 가지입니다. 입장 마감은 폐장 45분 전이고, 재입장도 폐장 45분 전까지 가능합니다. 저녁 입장권의 판매 시작 시간은 폐장 시간에 따라 달라지므로(이브닝 패스포트 15:00 또는 16:00, 야간권 17:00 또는 18:00), 캘린더에서 날짜를 확인하면 어떤 저녁 입장권이 있는지도 알 수 있습니다. ${CHECKED} 확인.`,
+    a: `2026년 12월 1~15일은 평일 11:00~19:00, 12월 5·7·14일 10:00~19:00, 12월 6·12·13일 10:00~20:00이며, 16일 이후는 아직 발표되지 않았습니다. 영업시간은 날짜마다 다르며, 공식 사이트도 날짜별로 안내합니다. tokyo-joypolis.com은 영업시간을 기간별 캘린더로 공개하고, 예고 없이 바뀔 수 있다고 안내합니다. 방문 날짜와 관계없이 적용되는 규칙은 두 가지입니다. 입장 마감은 폐장 45분 전이고, 재입장도 폐장 45분 전까지 가능합니다. 저녁 입장권의 판매 시작 시간은 폐장 시간에 따라 달라지므로(이브닝 패스포트 15:00 또는 16:00, 야간권 17:00 또는 18:00), 캘린더에서 날짜를 확인하면 어떤 저녁 입장권이 있는지도 알 수 있습니다. ${CHECKED} 확인.`,
   },
   {
     q: "도쿄 조이폴리스에 신장 제한이 있나요?",
@@ -776,7 +776,7 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 입장권(2026): 프리패스 가격과 가는 방법 (영어)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예매할까 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 할 것(2026): 미리 예매할 곳과 그냥 갈 곳 (영어)" },
-            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000" },
+            { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드 (영어)" },
           ]}
         />

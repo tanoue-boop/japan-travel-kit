@@ -1108,7 +1108,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/guides/money/contactless-payment-japan", title: "日本可以用感應式信用卡嗎？地鐵、JR 與商店（英文）" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略：地鐵、JR 與周遊卡的每日花費（英文）" },
-            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：¥820 划算嗎？vs 大阪周遊卡" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行買 JR Pass 划算嗎？（英文）" },
             { href: "/zh-tw/guides/esim/best-esim-japan", title: "日本網卡推薦（2026）：eSIM 方案比較與 Klook 日本 eSIM" },

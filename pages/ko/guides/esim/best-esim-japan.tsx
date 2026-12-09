@@ -126,10 +126,12 @@ const tenGb = (id: EsimProviderId) => {
 // P01 (5 Dec 2026): in the 28 days to 2 Dec the queries were typed "일본 이심 추천" (138) and
 // "일본 esim 추천" (120) — no brackets — so the title opens with the first as typed and the
 // description carries both. The H1 keeps its earlier wording (titles and descriptions only).
-const TITLE = `일본 이심 추천 2026: eSIM 10GB ${tenGb("simbye")}부터`;
-const H1 = `일본 이심(eSIM) 추천 2026: 10GB ${tenGb("simbye")}부터, 7곳 비교`;
+// C01 (9 Dec 2026): 0.9% CTR at 9.6. The title opens "일본 이심 추천 2026: eSIM 7곳 비교" (both spellings),
+// and the H1 now matches it word for word; the description carries "일본 esim 추천" as typed.
+const TITLE = "일본 이심 추천 2026: eSIM 7곳 비교·7일 가격";
+const H1 = TITLE;
 const DESC =
-  `일본 이심 추천 1순위 Simbye(10GB ${tenGb("simbye")}, 도코모·KDDI·소프트뱅크). 일본 eSIM 추천 7곳 가격·통신망 비교와 설정법.`;
+  `일본 이심 추천·일본 esim 추천 1위 Simbye(10GB ${tenGb("simbye")}부터). 7곳의 7일 가격·통신망·무제한 조건 비교.`;
 
 const topPicks: TopPick[] = [
   {
@@ -611,6 +613,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* The answer in two sentences, before any table. The price date lives here rather than in the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
+            결론부터: 일본 이심 추천 1순위는 Simbye입니다.{" "}
             <strong>
               2026년 12월 기준, 일본 eSIM 7곳의 10GB / 7일 가격은 {SIX.week[0].name}의{" "}
               {formatUsd(SIX.week[0].plan.priceUsd)}({planName(SIX.week[0].plan.name)})부터입니다.

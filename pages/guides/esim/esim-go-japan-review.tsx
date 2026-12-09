@@ -492,7 +492,7 @@ export default function EsimGoJapanReviewPage({ updated }: { updated: PageUpdate
             eSIM Go is a strong budget option, from {priceLabel(ENTRY)} on {NETWORK}, with larger
             allowances than anyone else here and tethering at no extra cost. On list price alone,{" "}
             <Link href="/guides/esim/simbye-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Simbye
+              Simbye (prices and discount code)
             </Link>{" "}
             now comes in lower.
           </p>
@@ -551,7 +551,7 @@ export default function EsimGoJapanReviewPage({ updated }: { updated: PageUpdate
               Best eSIM for Japan 2026: Compared by Price &amp; Network
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/simbye-japan-review">
-              Simbye Japan eSIM Review 2026: Prices & 15% Code ROEBHIOM
+              Simbye Japan Review 2026: Prices, Discount Code & Speed
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/sakura-mobile-review">
               Sakura Mobile Review 2026: Prices, Plans &amp; Is It Worth It?

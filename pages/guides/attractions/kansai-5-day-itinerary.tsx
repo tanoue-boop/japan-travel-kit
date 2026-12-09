@@ -697,7 +697,7 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            An anime day on Awaji Island: <Link href="/guides/attractions/nijigen-no-mori-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Nijigen no Mori tickets</Link> explains the per-attraction prices.
+            An anime day on Awaji Island: <Link href="/guides/attractions/nijigen-no-mori-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Nijigen no Mori (Awaji Island) tickets and access</Link> explains the per-attraction prices and the direct bus from Umeda.
           </p>
         </section>
         <section className={styles.bodySection}>

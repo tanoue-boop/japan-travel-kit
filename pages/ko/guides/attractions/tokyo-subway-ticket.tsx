@@ -50,12 +50,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/tokyo-subway-ticket";
-const TITLE = "도쿄 서브웨이 티켓 2026: 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000";
+const TITLE = "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~";
 const DESC =
   "도쿄 서브웨이 티켓은 24시간 ¥1,000, 48시간 ¥1,500, 72시간 ¥2,000입니다. 몇 회부터 이득인지, 구매처, JR 불가를 정리했습니다.";
 
-const CHECKED = dateLabel("2026-12-01", LOCALE);
-const LAST_CHECKED = "2026-12-01";
+const CHECKED = dateLabel("2026-12-09", LOCALE);
+const LAST_CHECKED = "2026-12-09";
 const PRICE_CHANGE = dateLabel("2026-03-14", LOCALE);
 const OFFICIAL = "https://www.tokyometro.jp/en/ticket/travel/index.html";
 const OFFICIAL_1DAY = "https://www.tokyometro.jp/en/ticket/1day/index.html";
@@ -371,11 +371,9 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>
-            {TITLE}{" "}
-            <span style={{ display: "block", fontSize: "0.55em", fontWeight: 600, marginTop: "0.5rem" }}>
-              2026년 3월 14일부터의 가격, 도쿄 지하철 패스는 살 만한가, 몇 회부터 이득인지, Suica와 JR 도쿄 와이드 패스 비교
-            </span>
+            {TITLE}
           </h1>
+          <p className={styles.heroSubtitle} style={{ fontWeight: 600 }}>2026년 3월 14일부터의 가격, 도쿄 지하철 패스는 살 만한가, 몇 회부터 이득인지, Suica와 JR 도쿄 와이드 패스 비교</p>
           <p className={styles.heroSubtitle}>
             처음 개찰구를 통과한 시점부터 24, 48, 72시간 동안 도쿄 메트로와 도에이 지하철 전 노선을 무제한으로 탈 수 있는
             패스로, 2026년 3월 가격 인상 이후 성인 요금은 각각 ¥1,000, ¥1,500, ¥2,000입니다. 나리타, 하네다, 빅카메라 중 어디서 사는지,
@@ -518,6 +516,57 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             14:00까지 유효합니다. 도쿄 메트로 일본어 페이지에 따르면 구매할 수 있는 매수는 체류 일수를 넘을 수 없고, 일본 현지에서 구매할 때는
             여권을 확인합니다. 가격 출처:{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener">도쿄 서브웨이 티켓 공식 페이지</a>, {CHECKED} 확인.
+          </p>
+        </section>
+
+        {/* 24-hour destinations (C01, 9 Dec 2026), same table as the English page */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>24시간</span>
+          <h2 className={styles.sectionTitle}>도쿄 서브웨이 티켓 24시간권으로 어디까지 갈 수 있나요?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            아사쿠사, 스카이트리, 우에노, 아키하바라, 긴자, 쓰키지, 롯폰기, 시부야, 하라주쿠, 신주쿠 등 처음 가는 도쿄 명소는 대부분 도쿄 메트로나 도에이 지하철역 바로 앞에 있습니다. 24시간권(¥1,000) 한 장으로 동쪽 하루(아사쿠사 → 스카이트리 → 우에노 → 아키하바라)나 서쪽 하루(메이지 신궁 → 시부야 → 신주쿠)를 충분히 돌 수 있습니다. 오다이바의 유리카모메와 JR 야마노테선은 포함되지 않습니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["명소","역","노선"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={3} style={{ fontSize: "0.9rem" }}>
+                      <strong>24시간이면: 동쪽(아사쿠사·스카이트리·우에노·아키하바라) 또는 서쪽(메이지 신궁·시부야·신주쿠), 저녁은 긴자나 롯폰기 — 모두 메트로·도에이로 이동합니다.</strong>
+                    </td>
+                  </tr>
+                  {[
+                    ["센소지(아사쿠사)", "Asakusa", "Tokyo Metro Ginza Line, Toei Asakusa Line"],
+                    ["도쿄 스카이트리", "Oshiage", "Tokyo Metro Hanzomon Line, Toei Asakusa Line"],
+                    ["우에노 공원·박물관", "Ueno", "Tokyo Metro Ginza / Hibiya lines"],
+                    ["아키하바라", "Akihabara", "Tokyo Metro Hibiya Line"],
+                    ["긴자", "Ginza", "Tokyo Metro Ginza / Marunouchi / Hibiya lines"],
+                    ["쓰키지 장외시장", "Tsukiji / Tsukijishijo", "Tokyo Metro Hibiya Line / Toei Oedo Line"],
+                    ["롯폰기 힐스", "Roppongi", "Tokyo Metro Hibiya Line, Toei Oedo Line"],
+                    ["메이지 신궁·하라주쿠", "Meiji-jingumae", "Tokyo Metro Chiyoda / Fukutoshin lines"],
+                    ["시부야 스크램블 교차로", "Shibuya", "Tokyo Metro Ginza / Hanzomon / Fukutoshin lines"],
+                    ["신주쿠", "Shinjuku / Shinjuku-sanchome", "Tokyo Metro Marunouchi Line, Toei Shinjuku / Oedo lines"],
+                  ].map(([sight, station, lines]) => (
+                    <tr key={sight}>
+                      <td className={styles.tdProvider}>{sight}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{station}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{lines}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            최종 확인: {LAST_CHECKED}. 유효 노선(도쿄 메트로·도에이 지하철 전 노선)은{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener">도쿄 서브웨이 티켓 공식 페이지</a>, 역과 노선은 도쿄 메트로·도에이 노선도 기준입니다.
           </p>
         </section>
 

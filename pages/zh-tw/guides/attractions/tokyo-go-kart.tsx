@@ -620,7 +620,7 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京必去景點：哪些要先購票、哪些可以直接去" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "東京武士與忍者體驗（2026）：該訂哪一種（英文）" },
             { href: "/guides/attractions/tokyo-food-tour", title: "東京美食導覽（2026）：推薦區域及參加導覽的好處（英文）" },
-            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點門票攻略 →" },
           ]}
         />

@@ -818,7 +818,7 @@ export default function KobeDayTripFromOsakaPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Across the strait on Awaji Island, the anime park has its own guide: <Link href="/guides/attractions/nijigen-no-mori-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Nijigen no Mori tickets</Link> (NARUTO, Godzilla, Dragon Quest).
+            Across the strait on Awaji Island, the anime park has its own guide: <Link href="/guides/attractions/nijigen-no-mori-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Nijigen no Mori (Awaji Island) tickets: price and access</Link> (NARUTO, Godzilla, Dragon Quest; direct bus from Sannomiya about 45 minutes).
           </p>
         </section>
         <section className={styles.bodySection}>

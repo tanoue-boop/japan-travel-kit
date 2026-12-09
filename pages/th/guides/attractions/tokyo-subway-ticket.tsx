@@ -50,13 +50,13 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/tokyo-subway-ticket";
-const TITLE = "Tokyo Subway Ticket 2026: ตั๋วรถไฟใต้ดินโตเกียว 24 ชม. ¥1,000 72 ชม. ¥2,000";
-const H1 = "Tokyo Subway Ticket 2026: 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000";
+const TITLE = "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000";
+const H1 = TITLE;
 const DESC =
   "Tokyo Subway Ticket 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000 นั่งกี่รอบถึงคุ้ม และซื้อที่ไหน";
 
-const CHECKED = dateLabel("2026-12-01", LOCALE);
-const LAST_CHECKED = "2026-12-01";
+const CHECKED = dateLabel("2026-12-09", LOCALE);
+const LAST_CHECKED = "2026-12-09";
 const PRICE_CHANGE = dateLabel("2026-03-14", LOCALE);
 const OFFICIAL = "https://www.tokyometro.jp/en/ticket/travel/index.html";
 const OFFICIAL_1DAY = "https://www.tokyometro.jp/en/ticket/1day/index.html";
@@ -372,11 +372,9 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
           <h1 className={styles.heroTitle}>
-            {H1}{" "}
-            <span style={{ display: "block", fontSize: "0.55em", fontWeight: 600, marginTop: "0.5rem" }}>
-              ตั๋วรถไฟใต้ดินโตเกียว ราคาตั้งแต่ 14 มีนาคม 2026 คุ้มไหม นั่งกี่รอบถึงคุ้ม เทียบกับ Suica และ JR TOKYO Wide Pass
-            </span>
+            {H1}
           </h1>
+          <p className={styles.heroSubtitle} style={{ fontWeight: 600 }}>ตั๋วรถไฟใต้ดินโตเกียว ราคาตั้งแต่ 14 มีนาคม 2026 คุ้มไหม นั่งกี่รอบถึงคุ้ม เทียบกับ Suica และ JR TOKYO Wide Pass</p>
           <p className={styles.heroSubtitle}>
             นั่ง Tokyo Metro และ Toei Subway ได้ทุกสายไม่จำกัดรอบเป็นเวลา 24, 48 หรือ 72 ชั่วโมงนับจากเวลาที่ผ่านประตูตรวจตั๋วครั้งแรก หลังปรับราคาเดือนมีนาคม 2026 ราคาผู้ใหญ่ ¥1,000, ¥1,500 หรือ ¥2,000 ซื้อได้ที่นาริตะ ฮาเนดะ หรือ BicCamera และควรเลือกแบบไหนสำหรับทริปโตเกียว 2, 3, 4, 5 หรือ 7 วัน
           </p>
@@ -497,6 +495,57 @@ export default function ThTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           </p>
           <p className={styles.bodyText}>
             ระยะเวลา 72 ชั่วโมงเริ่มนับจากเวลาที่ผ่านประตูตรวจตั๋วครั้งแรก ไม่ใช่เวลาที่ซื้อ ตั๋วที่ใช้ครั้งแรกเวลา 14:00 วันจันทร์จึงใช้ได้ถึง 14:00 วันพฤหัสบดี เว็บไซต์ภาษาญี่ปุ่นของ Tokyo Metro ระบุว่าจำนวนตั๋วที่ซื้อได้ต้องไม่เกินจำนวนวันที่พำนัก และจะตรวจพาสปอร์ตเมื่อซื้อในญี่ปุ่น ราคาจาก<a href={OFFICIAL} target="_blank" rel="noopener">หน้า Tokyo Subway Ticket อย่างเป็นทางการ</a> ตรวจสอบเมื่อ {CHECKED}
+          </p>
+        </section>
+
+        {/* 24-hour destinations (C01, 9 Dec 2026), same table as the English page */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>24 ชม.</span>
+          <h2 className={styles.sectionTitle}>Tokyo Subway Ticket 24 ชม. ไปเที่ยวที่ไหนได้บ้าง?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            สถานที่เที่ยวยอดนิยมของโตเกียวแทบทั้งหมดมีสถานี Tokyo Metro หรือ Toei อยู่ใกล้ ๆ ทั้งอาซากุสะ สกายทรี อุเอโนะ อากิฮาบาระ กินซ่า สึกิจิ รปปงหงิ ชิบูย่า ฮาราจูกุ และชินจูกุ ตั๋ว 24 ชม. (¥1,000) ใบเดียวเที่ยวฝั่งตะวันออก (อาซากุสะ → สกายทรี → อุเอโนะ → อากิฮาบาระ) หรือฝั่งตะวันตก (ศาลเจ้าเมจิ → ชิบูย่า → ชินจูกุ) ได้สบาย แต่ไม่รวมยูริคาโมเมะไปโอไดบะและ JR สาย Yamanote
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["สถานที่","สถานี","สาย"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={3} style={{ fontSize: "0.9rem" }}>
+                      <strong>ใน 24 ชม.: ฝั่งตะวันออก (อาซากุสะ สกายทรี อุเอโนะ อากิฮาบาระ) หรือฝั่งตะวันตก (ศาลเจ้าเมจิ ชิบูย่า ชินจูกุ) แล้วไปกินซ่าหรือรปปงหงิตอนเย็น ทั้งหมดใช้ Metro และ Toei</strong>
+                    </td>
+                  </tr>
+                  {[
+                    ["วัดเซ็นโซจิ (อาซากุสะ)", "Asakusa", "Tokyo Metro Ginza Line, Toei Asakusa Line"],
+                    ["โตเกียวสกายทรี", "Oshiage", "Tokyo Metro Hanzomon Line, Toei Asakusa Line"],
+                    ["สวนอุเอโนะและพิพิธภัณฑ์", "Ueno", "Tokyo Metro Ginza / Hibiya lines"],
+                    ["อากิฮาบาระ", "Akihabara", "Tokyo Metro Hibiya Line"],
+                    ["กินซ่า", "Ginza", "Tokyo Metro Ginza / Marunouchi / Hibiya lines"],
+                    ["ตลาดนอกสึกิจิ", "Tsukiji / Tsukijishijo", "Tokyo Metro Hibiya Line / Toei Oedo Line"],
+                    ["รปปงหงิฮิลส์", "Roppongi", "Tokyo Metro Hibiya Line, Toei Oedo Line"],
+                    ["ศาลเจ้าเมจิและฮาราจูกุ", "Meiji-jingumae", "Tokyo Metro Chiyoda / Fukutoshin lines"],
+                    ["ทางม้าลายชิบูย่า", "Shibuya", "Tokyo Metro Ginza / Hanzomon / Fukutoshin lines"],
+                    ["ชินจูกุ", "Shinjuku / Shinjuku-sanchome", "Tokyo Metro Marunouchi Line, Toei Shinjuku / Oedo lines"],
+                  ].map(([sight, station, lines]) => (
+                    <tr key={sight}>
+                      <td className={styles.tdProvider}>{sight}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{station}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{lines}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            ตรวจสอบล่าสุด: {LAST_CHECKED} สายที่ใช้ได้ (Tokyo Metro และ Toei Subway ทุกสาย) จาก{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener">หน้าทางการของ Tokyo Subway Ticket</a> สถานีและสายจากแผนที่เส้นทางของ Tokyo Metro และ Toei
           </p>
         </section>
 

@@ -530,7 +530,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>What to book for Day 1.</strong> The subway ticket, if your three days look like
             these — the 72-hour{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket</Link> covers all three
+            <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket (72-hour price ¥2,000)</Link> covers all three
             days on Metro and Toei, and its break-even is worked out ride by ride; the Shibuya Sky slot, if you want sunset. Shibuya Sky is also the one stop here where
             the booking route matters as much as the ticket — the official site has rejected many
             foreign-issued cards since July 2024, which is covered in full in our{" "}
@@ -1223,7 +1223,7 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000</p>
+                <p className={styles.relatedTitle}>Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

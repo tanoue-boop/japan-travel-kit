@@ -209,7 +209,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tokyo-subway-ticket",
     badge: "Pass",
-    title: "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000",
+    title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000",
     desc: "The 24/48/72-hour prices from Tokyo Metro (¥1,000 / ¥1,500 / ¥2,000 since 14 March 2026), the break-even worked against official single fares, and the exclusion that catches people out — JR, including the Yamanote Line.",
     group: "passes",
     city: "tokyo",
@@ -1368,7 +1368,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/huis-ten-bosch-tickets",
     badge: "Tickets",
-    title: "Huis Ten Bosch Tickets 2026: Price, Passports & Booking",
+    title: "Huis Ten Bosch Tickets 2026: 1-Day Passport & Illumination",
     desc: "1 DAY Passport from ¥7,600 for adults, After 3 Passport from ¥5,900, with higher prices on set days. Nagasaki.",
     group: "parks",
     city: "other",
@@ -1424,7 +1424,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/nijigen-no-mori-tickets",
     badge: "Tickets",
-    title: "Nijigen no Mori Tickets 2026: Naruto, Godzilla Prices",
+    title: "Nijigen no Mori (Awaji Island) Tickets 2026: Price & Access",
     desc: "Free entry on Awaji Island, a ticket per attraction: NARUTO from ¥3,300, Godzilla from ¥2,800, Dragon Quest from ¥3,400.",
     group: "parks",
     city: "other",
@@ -2348,7 +2348,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/ghibli-park-tickets",
     badge: "Tickets",
-    title: "Ghibli Park Tickets 2026: Price & When They Go on Sale",
+    title: "Ghibli Park Tickets 2026: Price & How to Buy from Overseas",
     desc: "Tickets go on sale on the 10th at 14:00 JST, two months ahead (February 2027 on 10 December 2026), from LAWSON TICKET or Klook overseas, with no gate sales. Standard ¥3,300–¥3,800, Premium ¥7,300–¥7,800; 40 minutes by direct bus from Nagoya Station.",
     group: "parks",
     // Nagakute, Aichi — east of Nagoya, so none of the three city buckets.

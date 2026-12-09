@@ -51,12 +51,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/tokyo-joypolis-tickets";
-const TITLE = "東京JOYPOLIS門票 2026：通行證價格與值不值得";
-const H1 = "東京JOYPOLIS門票 2026：JOYPOLIS通行證價格，值不值得買？";
+const TITLE = "東京JOYPOLIS門票 2026：通行證價格與營業時間";
+const H1 = "東京JOYPOLIS門票 2026：通行證價格與營業時間";
 const DESC =
   "東京JOYPOLIS門票：入場券 ¥1,700，設施無限暢玩的通行證 ¥6,000（15:00 後 ¥5,000），玩到第 5 項就回本。附台場一日行程。";
 
-const CHECKED_ISO = "2026-11-17";
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 
 const PASSPORT_URL = klookFor(tokyoJoypolisPassport.url, LOCALE);
@@ -269,7 +269,7 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "東京JOYPOLIS的營業時間為何？",
-    a: `官方並未設定統一的營業時間：tokyo-joypolis.com 依期間以營業日曆公布營業時間，並說明營業時間如有變更，恕不另行通知。每天都適用的規則有兩條：最後入場為閉園前 45 分鐘，再入場也是到閉園前 45 分鐘為止。傍晚票的開賣時間取決於閉園時間（傍晚通行證 15:00 或 16:00，夜間券 17:00 或 18:00），所以在營業日曆確認當天的閉園時間，也就能確認當天傍晚票的販售時間。${CHECKED} 查核。`,
+    a: `2026 年 12 月 1–15 日：平日 11:00–19:00，12 月 5、7、14 日 10:00–19:00，12 月 6、12、13 日 10:00–20:00；16 日以後尚未公布。官方並未設定統一的營業時間：tokyo-joypolis.com 依期間以營業日曆公布營業時間，並說明營業時間如有變更，恕不另行通知。每天都適用的規則有兩條：最後入場為閉園前 45 分鐘，再入場也是到閉園前 45 分鐘為止。傍晚票的開賣時間取決於閉園時間（傍晚通行證 15:00 或 16:00，夜間券 17:00 或 18:00），所以在營業日曆確認當天的閉園時間，也就能確認當天傍晚票的販售時間。${CHECKED} 查核。`,
   },
   {
     q: "東京JOYPOLIS有身高限制嗎？",
@@ -725,7 +725,7 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             { href: "/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票（2026）：一日券價格與交通（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京 3 天行程（2026）：要買什麼票、依什麼順序（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京必做清單：哪些要提前購票、哪些可以直接去" },
-            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24小時 ¥1,000、48小時 ¥1,500、72小時 ¥2,000" },
+            { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
           ]}
         />

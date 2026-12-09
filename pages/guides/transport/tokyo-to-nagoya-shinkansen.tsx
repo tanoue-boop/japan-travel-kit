@@ -854,7 +854,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
             Two of these have a booking rule that matters more than the train. Ghibli Park sells date- and
             time-specified passes that go on sale two months ahead, with a designated entry time for Ghibli&apos;s
             Grand Warehouse — our{" "}
-            <Link href="/guides/attractions/ghibli-park-tickets">Ghibli Park tickets guide</Link> has the
+            <Link href="/guides/attractions/ghibli-park-tickets">Ghibli Park tickets: price and how to buy from overseas</Link> has the
             calendar, the two pass tiers and the park&apos;s own prices. LEGOLAND Japan prices by date, which
             our{" "}
             <Link href="/guides/attractions/legoland-japan-tickets">LEGOLAND Japan tickets guide</Link>{" "}

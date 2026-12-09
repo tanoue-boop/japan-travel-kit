@@ -48,9 +48,11 @@ import { hreflangLinks } from "../../../components/Hreflang";
 // The 24-hour adult and child prices are shared with lib/attraction-prices.ts.
 // Re-read on 1 December 2026 (task jtk-20261201-C01): /en/ticket/travel/ still prints
 // 24-hour ¥1,000 / ¥500, 48-hour ¥1,500 / ¥750, 72-hour ¥2,000 / ¥1,000 (adult / child).
+// Re-read on 9 December 2026 (task jtk-20261209-C01): /en/ticket/travel/ unchanged —
+// 24-hour ¥1,000 / ¥500, 48-hour ¥1,500 / ¥750, 72-hour ¥2,000 / ¥1,000 (adult / child).
 const P = PRICES.tokyoSubwayTicket;
-const CHECKED = "1 December 2026";
-const LAST_CHECKED = "2026-12-01";
+const CHECKED = "9 December 2026";
+const LAST_CHECKED = "2026-12-09";
 const OFFICIAL = "https://www.tokyometro.jp/en/ticket/travel/index.html";
 const OFFICIAL_1DAY = "https://www.tokyometro.jp/en/ticket/1day/index.html";
 const OFFICIAL_FARES = "https://www.tokyometro.jp/en/ticket/regular/index.html";
@@ -265,9 +267,11 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/at
 // 23 Nov 2026: the 14 March 2026 price rise is the subject (price-change rule).
 // 1 Dec 2026 (C01): page one but 0.3% CTR; the landing query is "how much is the 72 hour tokyo
 // subway pass", so all three prices lead the title (brand left off to stay at 60 characters).
-const TITLE = "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000";
+// 9 Dec 2026 (C01): 0.4% CTR at 9.3; "24/48/72-Hour Prices" leads so the 72-hour query and the
+// price range both show in the snippet. The task's "¥800–¥1,500" is the pre-March 2026 price.
+const TITLE = "Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000";
 const DESC =
-  "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000 (child half) since 14 March, up from ¥800–¥1,500. Break-even rides, where to buy, no JR.";
+  "Tokyo Subway Ticket 2026 prices: 24-hour ¥1,000, 48-hour ¥1,500, 72-hour ¥2,000 (child half) since March. Where to go in 24 hours, break-even rides, no JR.";
 
 export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -353,11 +357,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000{" "}
-            <span style={{ display: "block", fontSize: "0.55em", fontWeight: 600, marginTop: "0.5rem" }}>
-              Prices since 14 March 2026, is it worth it, break-even by rides, vs Suica and the JR TOKYO Wide Pass
-            </span>
+            Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000
           </h1>
+          <p className={styles.heroSubtitle} style={{ fontWeight: 600 }}>Prices since 14 March 2026, is it worth it, break-even by rides, vs Suica and the JR TOKYO Wide Pass</p>
           <p className={styles.heroSubtitle}>
             Unlimited rides on every Tokyo Metro and Toei Subway line for 24, 48 or 72 hours from the first gate,
             now ¥1,000, ¥1,500 or ¥2,000 for adults after the March 2026 price rise. Where to buy it at Narita,
@@ -377,9 +379,9 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
         {/* Answer first (23 Nov 2026) */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The Tokyo Subway Ticket, the Tokyo subway pass sold to visitors by Tokyo Metro and Toei, costs{" "}
+            The Tokyo Subway Ticket costs{" "}
             <strong>¥1,000 for 24 hours, ¥1,500 for 48 hours and ¥2,000 for 72 hours</strong> for adults (children ¥500 / ¥750 / ¥1,000) since 14 March 2026, up from ¥800, ¥1,200 and
-            ¥1,500. On the 72-hour ticket, about ¥667 a day, it pays off from <strong>three subway rides a day</strong>{" "}
+            ¥1,500. The 72-hour ticket, about ¥667 a day, pays off from <strong>three subway rides a day</strong>{" "}
             if they are 12 km or longer (¥252 each on an IC card) and from four short ones (¥178 each). It covers all
             9 Tokyo Metro and all 4 Toei Subway lines, but not JR, private railways or buses.
           </p>
@@ -544,6 +546,65 @@ export default function TokyoSubwayTicketPage({ updated }: { updated: PageUpdate
             sold at the number of days of your stay, and a passport is checked when you buy one in Japan. Prices from the{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener">official Tokyo Subway Ticket page</a>, checked{" "}
             {CHECKED}.
+          </p>
+        </section>
+
+        {/* 24-hour destinations (9 Dec 2026, C01): landing queries ask where 24 hours on the pass reaches */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>24 hours</span>
+          <h2 className={styles.sectionTitle}>Where can you go in 24 hours with the Tokyo Subway Ticket?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Almost every first-time Tokyo sight has a Tokyo Metro or Toei station at the door: Asakusa, Skytree,
+            Ueno, Akihabara, Ginza, Tsukiji, Roppongi, Shibuya, Harajuku and Shinjuku are all on the pass. One
+            24-hour ticket (¥1,000) comfortably covers an east-side day (Asakusa → Skytree → Ueno → Akihabara) or a
+            west-side day (Meiji Jingu → Shibuya → Shinjuku); Odaiba&apos;s Yurikamome and the JR Yamanote Line are not
+            included.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Sight", "Station on the pass", "Lines"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={3} style={{ fontSize: "0.9rem" }}>
+                      <strong>In 24 hours:</strong> east side (Asakusa, Skytree, Ueno, Akihabara) or west side (Meiji
+                      Jingu, Shibuya, Shinjuku), with Ginza or Roppongi for the evening — all on Metro and Toei.
+                    </td>
+                  </tr>
+                  {[
+                    ["Senso-ji (Asakusa)", "Asakusa", "Tokyo Metro Ginza Line, Toei Asakusa Line"],
+                    ["Tokyo Skytree", "Oshiage", "Tokyo Metro Hanzomon Line, Toei Asakusa Line"],
+                    ["Ueno Park and museums", "Ueno", "Tokyo Metro Ginza and Hibiya lines"],
+                    ["Akihabara", "Akihabara", "Tokyo Metro Hibiya Line"],
+                    ["Ginza", "Ginza", "Tokyo Metro Ginza, Marunouchi and Hibiya lines"],
+                    ["Tsukiji Outer Market", "Tsukiji / Tsukijishijo", "Tokyo Metro Hibiya Line / Toei Oedo Line"],
+                    ["Roppongi Hills", "Roppongi", "Tokyo Metro Hibiya Line, Toei Oedo Line"],
+                    ["Meiji Jingu and Harajuku", "Meiji-jingumae", "Tokyo Metro Chiyoda and Fukutoshin lines"],
+                    ["Shibuya Crossing", "Shibuya", "Tokyo Metro Ginza, Hanzomon and Fukutoshin lines"],
+                    ["Shinjuku", "Shinjuku / Shinjuku-sanchome", "Tokyo Metro Marunouchi Line, Toei Shinjuku and Oedo lines"],
+                  ].map(([sight, station, lines]) => (
+                    <tr key={sight}>
+                      <td className={styles.tdProvider}>{sight}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{station}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{lines}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED}. Validity (all Tokyo Metro and Toei Subway lines) from the{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener">official Tokyo Subway Ticket page</a>; stations and
+            lines from the Tokyo Metro and Toei route maps. Day-by-day routes are in the{" "}
+            <Link href="/guides/attractions/tokyo-1-day-itinerary">Tokyo 1-day itinerary</Link> and the{" "}
+            <Link href="/guides/attractions/tokyo-3-day-itinerary">3-day plan</Link>.
           </p>
         </section>
 

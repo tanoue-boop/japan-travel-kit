@@ -685,7 +685,7 @@ export default function Tokyo2DayItineraryPage({ updated }: { updated: PageUpdat
             both {OWN}. &ldquo;Rides to pass&rdquo; is the number of rides at that fare that cost more than the
             48-hour ticket. Toei Subway sets its own fares; the official sources checked do not give a current
             Toei table, so none is printed. Our{" "}
-            <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket</Link> guide covers
+            <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket 24/48/72-hour prices</Link> guide covers
             collection and the 24- and 72-hour versions. For the JR side — the Yamanote Line, which the pass
             does not cover, starts at ¥155 on an IC card since March 2026 — see our guide on{" "}
             <Link href="/guides/transport/tokyo-transportation">how to get around Tokyo</Link>.
@@ -972,7 +972,7 @@ export default function Tokyo2DayItineraryPage({ updated }: { updated: PageUpdat
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },
               { href: "/guides/attractions/tokyo-5-day-itinerary", title: "Tokyo 5-Day Itinerary (2026): 5 Days in Tokyo, Day by Day" },
               { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },
-              { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000" },
+              { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000" },
               { href: "/guides/attractions/tokyo-sightseeing-bus-tour", title: "Tokyo Bus Tours 2026: Hop-On Hop-Off SKY HOP BUS vs Hato Bus" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas, Compared by Line and Airport" },
               { href: "/guides/transport/tokyo-airport-transfer", title: "Tokyo Airport Transfer Guide (2026): Narita & Haneda to the City" },

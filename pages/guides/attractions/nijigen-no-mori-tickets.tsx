@@ -16,8 +16,13 @@ import { nijigenNarutoTicket, nijigenGodzillaTicket, nijigenDragonQuestTicket } 
 // children must be with someone 12+; prices vary by season; park hours 10:00-20:30
 // weekdays and weekends, varying by season). No Klook price is printed (403).
 const ROUTE = "/guides/attractions/nijigen-no-mori-tickets";
-const CHECKED = checkedLabel("2026-11-28");
+// Re-read 9 Dec 2026 (task jtk-20261209-C01): /en/price/ same ranges and hours; /en/access/ (Japanese
+// text): about 1 h from Osaka and 30 min from Kobe by car, 3 min from Awaji IC; highway bus from Umeda
+// from about 1h30m (direct bus 3 round trips a day), from Sannomiya from about 45 min (direct bus 2
+// round trips a day), from Shin-Kobe from about 1 h; from Tokyo by shinkansen + bus from about 4 h.
+const CHECKED = checkedLabel("2026-12-09");
 const OFFICIAL = "https://nijigennomori.com/en/price/";
+const ACCESS = "https://nijigennomori.com/en/access/";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -29,11 +34,11 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="Nijigen no Mori Tickets"
-      title="Nijigen no Mori Tickets 2026: Naruto, Godzilla Prices"
-      description="Nijigen no Mori on Awaji Island is free to enter; each attraction has its own ticket. NARUTO from ¥3,300, Godzilla from ¥2,800, Dragon Quest from ¥3,400."
-      h1={<>Nijigen no Mori Tickets 2026: <br />NARUTO, Godzilla &amp; Dragon Quest Prices</>}
+      title="Nijigen no Mori (Awaji Island) Tickets 2026: Price & Access"
+      description="Nijigen no Mori (Awaji Island) tickets 2026: free entry, then per attraction — NARUTO from ¥3,300, Godzilla ¥2,800, Dragon Quest ¥3,400. Osaka bus 1h30m."
+      h1={<>Nijigen no Mori (Awaji Island) Tickets 2026: <br />Price &amp; Access</>}
       subtitle="The anime park on Awaji Island: how its per-attraction tickets work, what the Light and Golden tickets cost, and its hours."
-      badges={[`Checked ${CHECKED}`, "Free entry", "Awaji Island"]}
+      badges={[`Checked ${CHECKED}`, "Free entry", "NARUTO, Godzilla, Dragon Quest"]}
       updated={updated}
       answer={
         <>
@@ -44,9 +49,11 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
             Island at ¥3,400. Prices move within those ranges by season.
           </p>
           <p className={styles.bodyText}>
-            The park is open <strong>10:00–20:30</strong>, with hours varying by season. Advance tickets are for a
-            time slot and sold online; same-day tickets are sold at each attraction&apos;s desk. Klook sells the
-            NARUTO, Godzilla and Dragon Quest tickets. Nijigen no Mori price page, checked {CHECKED}.
+            To get there, take the <strong>direct highway bus from Umeda (Osaka), about 1h30m</strong>, or from
+            Sannomiya (Kobe), about 45 minutes; by car it is about 1 hour from Osaka and 3 minutes from Awaji IC. The
+            park is open <strong>10:00–20:30</strong>, with hours varying by season. Advance tickets are for a time
+            slot and sold online; same-day tickets are sold at each attraction&apos;s desk. Nijigen no Mori price and
+            access pages, checked {CHECKED}.
           </p>
         </>
       }
@@ -82,10 +89,37 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
             ],
             note: (
               <>
-                Nijigen no Mori price page, checked {CHECKED}.{" "}
+                Last checked: 2026-12-09. Nijigen no Mori price page.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.
                 Prices vary by season. Godzilla tickets bought at the on-site counter cost ¥500 more. Klook sells
                 the tickets at its own price.
+              </>
+            ),
+          },
+        },
+        {
+          label: "Access",
+          title: "How do I get to Nijigen no Mori on Awaji Island?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              By highway bus across the Akashi Kaikyo Bridge: about 1h30m from Umeda in Osaka and about 45 minutes
+              from Sannomiya in Kobe, with direct Nijigen no Mori buses on both routes.
+            </p>
+          ),
+          table: {
+            head: ["From", "How", "Time (official, from)"],
+            rows: [
+              ["Umeda (Osaka) — easiest", "Direct highway bus, 3 round trips a day", "About 1h30m"],
+              ["Sannomiya (Kobe)", "Direct highway bus, 2 round trips a day", "About 45 min"],
+              ["Shin-Kobe", "Highway bus", "About 1 h"],
+              ["By car", "Kobe-Awaji-Naruto Expressway, Awaji IC", "About 1 h from Osaka, 30 min from Kobe; 3 min from the IC"],
+              ["Tokyo", "Shinkansen to Shin-Kobe + highway bus", "About 4 h"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-09.{" "}
+                <a href={ACCESS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Nijigen no Mori access page</a>.
+                Bus operators vary by time of day; check the timetable linked there before you travel.
               </>
             ),
           },
@@ -151,8 +185,8 @@ export default function NijigenNoMoriTicketsPage({ updated }: { updated: PageUpd
           a: "10:00–20:30 on weekdays and weekends, varying by season. Each attraction has its own last admission time.",
         },
         {
-          q: "Can I buy Nijigen no Mori tickets on Klook?",
-          a: "Yes. Klook sells separate tickets for NARUTO & BORUTO Shinobi-Zato, Godzilla Interception Operation and Dragon Quest Island.",
+          q: "How do I get to Nijigen no Mori from Osaka or Kobe?",
+          a: `By highway bus: from Umeda (Osaka) about 1h30m, with a direct Nijigen no Mori bus three round trips a day, or from Sannomiya (Kobe) about 45 minutes, two direct round trips a day. By car it is about 1 hour from Osaka and 30 minutes from Kobe, 3 minutes from Awaji IC. From Tokyo, shinkansen to Shin-Kobe plus the bus takes about 4 hours. Nijigen no Mori access page, checked ${CHECKED}.`,
         },
       ]}
       related={[

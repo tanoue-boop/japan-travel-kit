@@ -110,7 +110,7 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/simbye-japan-review",
     badge: "Review",
-    title: "Simbye Japan eSIM Review 2026: Prices & 15% Code ROEBHIOM",
+    title: "Simbye Japan Review 2026: Prices, Discount Code & Speed",
     desc: "Every Simbye Japan plan from its daily price feed, the 15% discount code ROEBHIOM, the four carriers it lists, tethering, and why its US, UK, Dutch and Australian numbers are not Japanese ones.",
     group: "reviews",
     city: "other",

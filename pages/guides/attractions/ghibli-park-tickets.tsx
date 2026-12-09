@@ -72,7 +72,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * 0–3 free), "This pass goes on sale two months in advance, on the 10th at 2 p.m. (Japan time)",
  * and "Tickets for February 2027 On sale Thursday December 10th 2026 at 2 p.m.".
  */
-const CHECKED_ISO = "2026-12-01";
+// 9 Dec 2026 (task jtk-20261209-C01): /en/ticket/ re-read — same prices (Standard ¥3,300 / ¥3,800,
+// Premium ¥7,300 / ¥7,800, ages 4–12 half, 0–3 free) and "Tickets for February 2027 On sale Thursday
+// December 10th 2026 at 2 p.m.".
+const CHECKED_ISO = "2026-12-09";
 const OWN = checkedLabel(CHECKED_ISO);
 /** The earlier read of the Meitetsu bus figures. */
 const OPERATOR = checkedLabel("2026-10-26");
@@ -259,8 +262,8 @@ const faqItems = [
     a: `On the 10th of the month, two months before the month you want to visit, at 14:00 Japan time. February 2027 dates go on sale on Thursday 10 December 2026 at 14:00 JST, and January 2027 dates have been on sale since 10 November. It is one release per month, not a rolling daily one, and the park notes that sale dates may change. Checked on ${OWN}.`,
   },
   {
-    q: "Which Ghibli Park ticket should I buy?",
-    a: `Buy the Premium O-Sanpo Day Pass (¥7,300 weekday / ¥7,800 weekend for an adult) if you want to go inside Howl's Castle, Satsuki and Mei's House or the other building interiors, or to see Hill of Youth and Dondoko Forest at all. Buy the Standard pass (¥3,300 / ¥3,800) if Ghibli's Grand Warehouse, Mononoke Village and Valley of Witches are enough; Standard holders can add same-day tickets for three buildings inside Valley of Witches, but those are limited and first come, first served. Checked on ${OWN}.`,
+    q: "How much are Ghibli Park tickets, and which should I buy?",
+    a: `An adult O-Sanpo Day Pass Standard costs ¥3,300 on a weekday and ¥3,800 at a weekend or holiday; Premium costs ¥7,300 / ¥7,800; ages 4–12 pay half and 0–3 are free, plus a service charge when the ticket is issued. Buy the Premium O-Sanpo Day Pass (¥7,300 weekday / ¥7,800 weekend for an adult) if you want to go inside Howl's Castle, Satsuki and Mei's House or the other building interiors, or to see Hill of Youth and Dondoko Forest at all. Buy the Standard pass (¥3,300 / ¥3,800) if Ghibli's Grand Warehouse, Mononoke Village and Valley of Witches are enough; Standard holders can add same-day tickets for three buildings inside Valley of Witches, but those are limited and first come, first served. Checked on ${OWN}.`,
   },
   {
     q: "How do you get to Ghibli Park from Nagoya?",
@@ -273,9 +276,10 @@ const faqItems = [
 ];
 
 // 1 Dec 2026 (C01): "when do ghibli park tickets go on sale" lands here, so the sale rule moved into the title.
-const TITLE = "Ghibli Park Tickets 2026: Price & When They Go on Sale";
+// 9 Dec 2026 (C01): 0% CTR at 9.1; the overseas-purchase wording of the official page leads the title.
+const TITLE = "Ghibli Park Tickets 2026: Price & How to Buy from Overseas";
 const DESCRIPTION =
-  "Ghibli Park tickets go on sale on the 10th at 14:00 JST, two months ahead (Feb 2027: 10 Dec). Standard ¥3,300–¥3,800, Premium ¥7,300–¥7,800 via Klook.";
+  "Ghibli Park tickets: Standard pass ¥3,300–¥3,800, Premium ¥7,300–¥7,800. How to buy from overseas (LAWSON TICKET, Klook); sales open the 10th, 14:00 JST.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/attractions/ghibli-park-tickets") } });
 
@@ -367,7 +371,7 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Ghibli Park Tickets 2026: <br />Price &amp; When They Go on Sale
+            Ghibli Park Tickets 2026: <br />Price &amp; How to Buy from Overseas
           </h1>
           <p className={styles.heroSubtitle}>
             The Standard and Premium pass prices, the release date for each month, how to buy from overseas,
@@ -387,15 +391,14 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
         {/* Answer first */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Ghibli Park tickets go on sale at <strong>14:00 Japan time on the 10th, two months before the
-            visit month</strong>: February 2027 dates open on Thursday 10 December 2026 at 14:00 JST (January
-            2027 has been on sale since 10 November), and no tickets are sold at the park. The Standard O-Sanpo
-            Day Pass costs <strong>¥3,300 on a weekday and ¥3,800 at a weekend</strong> for an adult (¥1,650 /
-            ¥1,900 for ages 4–12), and Premium, which adds every building interior, costs{" "}
-            <strong>¥7,300 / ¥7,800</strong> (¥3,650 / ¥3,900 for children), with under-4s free. From overseas, buy
-            from LAWSON TICKET or Klook, the two sellers the park&apos;s English page names, or as a
-            ticket-plus-hotel package arranged by Sunrise Tours (JTB) and sold through JTB, Viator, KKday and
-            other agencies. Official figures, checked {OWN}.
+            Ghibli Park sells two day tickets: the O-Sanpo Day Pass Standard at <strong>¥3,300 on a weekday and
+            ¥3,800 at a weekend</strong> for an adult (¥1,650 / ¥1,900 for ages 4–12), and the Premium pass, which
+            adds all five areas and every building interior, at <strong>¥7,300 / ¥7,800</strong> (¥3,650 / ¥3,900
+            for children), with under-4s free. From overseas, buy online from <strong>LAWSON TICKET or Klook</strong>,
+            the two sellers the park&apos;s English page names, or as a ticket-plus-hotel package arranged by Sunrise
+            Tours (JTB); no tickets are sold at the park. Sales open at <strong>14:00 Japan time on the 10th, two
+            months before the visit month</strong>: February 2027 dates open on Thursday 10 December 2026 at 14:00
+            JST. Official figures, checked {OWN}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={ghibliParkTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

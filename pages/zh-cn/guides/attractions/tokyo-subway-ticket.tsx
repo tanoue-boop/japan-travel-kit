@@ -50,12 +50,12 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/tokyo-subway-ticket";
-const TITLE = "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000";
+const TITLE = "东京地铁通票 2026：24/48/72小时价格 ¥1,000起";
 const DESC =
   "东京地铁通票 24 小时 ¥1,000、48 小时 ¥1,500、72 小时 ¥2,000（儿童半价）。乘几次才划算、购票渠道，以及不能乘坐 JR。";
 
-const CHECKED = dateLabel("2026-12-01", LOCALE);
-const LAST_CHECKED = "2026-12-01";
+const CHECKED = dateLabel("2026-12-09", LOCALE);
+const LAST_CHECKED = "2026-12-09";
 const PRICE_CHANGE = dateLabel("2026-03-14", LOCALE);
 const OFFICIAL = "https://www.tokyometro.jp/en/ticket/travel/index.html";
 const OFFICIAL_1DAY = "https://www.tokyometro.jp/en/ticket/1day/index.html";
@@ -371,11 +371,9 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>
-            {TITLE}{" "}
-            <span style={{ display: "block", fontSize: "0.55em", fontWeight: 600, marginTop: "0.5rem" }}>
-              2026 年 3 月 14 日起的价格、是否划算、乘几次才划算，以及与 Suica、JR 东京广域周游券的比较
-            </span>
+            {TITLE}
           </h1>
+          <p className={styles.heroSubtitle} style={{ fontWeight: 600 }}>2026 年 3 月 14 日起的价格、是否划算、乘几次才划算，以及与 Suica、JR 东京广域周游券的比较</p>
           <p className={styles.heroSubtitle}>
             从首次进站起 24、48 或 72 小时内，可无限次乘坐东京Metro 与都营地铁全线；2026 年 3 月涨价后，成人票价为
             ¥1,000、¥1,500 或 ¥2,000。在成田机场、羽田机场还是 Bic Camera 购买更合适，以及东京 2、3、4、5、7 天的行程该选择哪种通票。
@@ -513,6 +511,57 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             72 小时从首次通过检票闸机起计算，不是从购买起，所以周一 14:00 首次使用的车票可用到周四 14:00。东京Metro 日文页面写明，可购买的通票数量不得超过停留天数，在日本购买时会查验护照。价格依据
             <a href={OFFICIAL} target="_blank" rel="noopener">Tokyo Subway Ticket 官方页面</a>，{CHECKED}核实。
+          </p>
+        </section>
+
+        {/* 24-hour destinations (C01, 9 Dec 2026), same table as the English page */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>24 小时</span>
+          <h2 className={styles.sectionTitle}>东京地铁通票 24 小时能去哪些地方？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            浅草、晴空塔、上野、秋叶原、银座、筑地、六本木、涩谷、原宿、新宿等东京热门景点，几乎都在东京 Metro 或都营地铁站附近。一张 24 小时券（¥1,000）足够走完东线（浅草 → 晴空塔 → 上野 → 秋叶原）或西线（明治神宫 → 涩谷 → 新宿）；去台场的百合海鸥线和 JR 山手线不含在内。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["景点","车站","线路"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan={3} style={{ fontSize: "0.9rem" }}>
+                      <strong>24 小时内：东线（浅草、晴空塔、上野、秋叶原）或西线（明治神宫、涩谷、新宿），晚上去银座或六本木——全程都是 Metro 和都营地铁。</strong>
+                    </td>
+                  </tr>
+                  {[
+                    ["浅草寺（浅草）", "Asakusa", "Tokyo Metro Ginza Line, Toei Asakusa Line"],
+                    ["东京晴空塔", "Oshiage", "Tokyo Metro Hanzomon Line, Toei Asakusa Line"],
+                    ["上野公园和博物馆", "Ueno", "Tokyo Metro Ginza / Hibiya lines"],
+                    ["秋叶原", "Akihabara", "Tokyo Metro Hibiya Line"],
+                    ["银座", "Ginza", "Tokyo Metro Ginza / Marunouchi / Hibiya lines"],
+                    ["筑地场外市场", "Tsukiji / Tsukijishijo", "Tokyo Metro Hibiya Line / Toei Oedo Line"],
+                    ["六本木新城", "Roppongi", "Tokyo Metro Hibiya Line, Toei Oedo Line"],
+                    ["明治神宫和原宿", "Meiji-jingumae", "Tokyo Metro Chiyoda / Fukutoshin lines"],
+                    ["涩谷十字路口", "Shibuya", "Tokyo Metro Ginza / Hanzomon / Fukutoshin lines"],
+                    ["新宿", "Shinjuku / Shinjuku-sanchome", "Tokyo Metro Marunouchi Line, Toei Shinjuku / Oedo lines"],
+                  ].map(([sight, station, lines]) => (
+                    <tr key={sight}>
+                      <td className={styles.tdProvider}>{sight}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{station}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{lines}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最后核实：{LAST_CHECKED}。适用线路（东京 Metro 和都营地铁全线）见{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener">东京地铁通票官方页面</a>，车站和线路依据东京 Metro 与都营地铁线路图。
           </p>
         </section>
 

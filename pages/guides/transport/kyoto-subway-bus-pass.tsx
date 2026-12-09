@@ -38,7 +38,9 @@ import { kyotoSubwayBusPassTripPrep } from "../../../lib/klook-links";
  *   www2.city.kyoto.lg.jp/kotsu/webguide    fare_bus ¥230 / ¥120, EX ¥500 / ¥250; fare_tika
  *                                            ¥220–¥360 (child ¥110–¥180) from 1 Oct 2025
  */
-const LAST_CHECKED = "2026-11-15";
+// Re-read 9 Dec 2026 (task jtk-20261209-C01): 0000028378 still ¥1,100 / ¥550; 0000351261 unchanged
+// (flat-fare area within FY2027, ¥350–¥400 non-residents, ¥200 residents).
+const LAST_CHECKED = "2026-12-09";
 const CHECKED = checkedLabel(LAST_CHECKED);
 const OFFICIAL_REL = "noopener noreferrer";
 const KOTSU = "https://www.city.kyoto.lg.jp/kotsu/page/";
@@ -122,10 +124,10 @@ const faqItems = [
   },
   {
     q: "How much is the Kyoto subway and bus one-day pass in 2026?",
-    a: "¥1,100 for adults and ¥550 for children, per Kyoto City Transportation Bureau on 15 November 2026. The Subway 1-Day Pass, which covers the two subway lines but no buses, is ¥800 (¥400 for children). Kyoto City plans a higher non-resident bus fare within fiscal 2027, but the price of the day pass under that plan has not been decided.",
+    a: "¥1,100 for adults and ¥550 for children, per Kyoto City Transportation Bureau on 9 December 2026. The Subway 1-Day Pass, which covers the two subway lines but no buses, is ¥800 (¥400 for children). Kyoto City plans a higher non-resident bus fare within fiscal 2027, but the price of the day pass under that plan has not been decided.",
   },
   {
-    q: "Is the Kyoto one-day pass worth it?",
+    q: "Is the Kyoto subway and bus pass worth it?",
     a: "Yes, from five rides. A city-bus ride is ¥230, so four rides cost ¥920 and five cost ¥1,150, against ¥1,100 for the Subway & Bus 1-Day Pass. On a subway-only day the ¥800 Subway 1-Day Pass pays from the fourth ride at the lowest ¥220 fare. For four rides or fewer, pay per ride with an IC card.",
   },
   {
@@ -144,21 +146,21 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
   return (
     <>
       <Head>
-        <title>Kyoto Subway and Bus Pass 2026: ¥1,100, Worth It at 5 Rides</title>
+        <title>Kyoto Subway & Bus Pass 2026: Is It Worth It? (1-Day ¥1,100)</title>
         <meta
           name="description"
-          content="Kyoto subway and bus pass: ¥1,100 a day, worth it from the 5th ¥230 bus ride. The bus-only pass ended in 2023; see when ICOCA is cheaper, then book."
+          content="Kyoto subway and bus pass 2026: the 1-day pass is ¥1,100 (child ¥550) and worth it from the 5th ¥230 bus ride. The bus-only pass ended in 2023."
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/kyoto-subway-bus-pass" />
-        <meta property="og:title" content="Kyoto Subway and Bus Pass 2026: ¥1,100, Worth It at 5 Rides" />
+        <meta property="og:title" content="Kyoto Subway & Bus Pass 2026: Is It Worth It? (1-Day ¥1,100)" />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/kyoto-subway-bus-pass" />
-        <meta property="og:description" content="Kyoto subway and bus pass: ¥1,100 a day, worth it from the 5th ¥230 bus ride. The bus-only pass ended in 2023; see when ICOCA is cheaper, then book." />
+        <meta property="og:description" content="Kyoto subway and bus pass 2026: the 1-day pass is ¥1,100 (child ¥550) and worth it from the 5th ¥230 bus ride. The bus-only pass ended in 2023." />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Japan Travel Kit" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Kyoto Subway and Bus Pass 2026: ¥1,100, Worth It at 5 Rides" />
-        <meta name="twitter:description" content="Kyoto subway and bus pass: ¥1,100 a day, worth it from the 5th ¥230 bus ride. The bus-only pass ended in 2023; see when ICOCA is cheaper, then book." />
+        <meta name="twitter:title" content="Kyoto Subway & Bus Pass 2026: Is It Worth It? (1-Day ¥1,100)" />
+        <meta name="twitter:description" content="Kyoto subway and bus pass 2026: the 1-day pass is ¥1,100 (child ¥550) and worth it from the 5th ¥230 bus ride. The bus-only pass ended in 2023." />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -179,7 +181,7 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
           dangerouslySetInnerHTML={{
             __html: articleJsonLd({
               route: "/guides/transport/kyoto-subway-bus-pass",
-              headline: "Kyoto Subway and Bus Pass (2026): Is the ¥1,100 1-Day Pass Worth It?",
+              headline: "Kyoto Subway & Bus Pass 2026: Is It Worth It? (1-Day ¥1,100)",
               updated,
             }),
           }}
@@ -226,7 +228,7 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Kyoto Subway and Bus Pass (2026): <br />Is the ¥1,100 1-Day Pass Worth It?
+            Kyoto Subway &amp; Bus Pass 2026: <br />Is It Worth It? (1-Day ¥1,100)
           </h1>
           <p className={styles.heroSubtitle}>
             A good deal on a five-ride temple day and a waste on a quiet one. Here is where the line falls.
@@ -354,9 +356,9 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
         {/* Break-even */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>How many rides make the Kyoto one-day pass worth it?</h2>
+          <h2 className={styles.sectionTitle}>Is the Kyoto subway and bus pass worth it?</h2>
           <p className={styles.bodyText}>
-            Five bus rides for the ¥1,100 pass, four subway rides for the ¥800 one. The table prices each day at the
+            Yes from the fifth ride: five ¥230 bus rides cost ¥1,150 against ¥1,100 for the pass, and a subway-only day of four rides beats the ¥800 Subway 1-Day Pass. The table prices each day at the
             adult city-bus fare of ¥230 and the lowest subway fare of ¥220; longer subway rides (up to ¥360) and the
             ¥500 EX100 / EX101 buses bring the break-even forward. In our{" "}
             <Link href="/guides/attractions/kyoto-2-day-itinerary" style={{ fontWeight: 600 }}>2-day Kyoto itinerary</Link>,

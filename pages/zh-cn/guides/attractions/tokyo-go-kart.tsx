@@ -620,7 +620,7 @@ export default function ZhCnTokyoGoKartPage({ updated }: { updated: PageUpdated 
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必去景点：哪些要提前购票、哪些可以直接去" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "东京武士和忍者体验（2026）：该订哪一种（英文）" },
             { href: "/guides/attractions/tokyo-food-tour", title: "东京美食之旅（2026）：选哪个区，以及导览能带来什么（英文）" },
-            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
+            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点门票攻略 →" },
           ]}
         />

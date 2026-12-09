@@ -826,7 +826,7 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
               { href: "/guides/transport/jr-pass-guide", title: "JR Pass Guide 2026: Is It Worth It for Your Japan Trip?" },
               { href: "/guides/attractions/where-to-stay-in-tokyo", title: "Where to Stay in Tokyo (2026): Best Areas Compared" },
               { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, in What Order" },
-              { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24h ¥1,000, 48h ¥1,500, 72h ¥2,000" },
+              { href: "/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24/48/72-Hour Prices ¥1,000–¥2,000" },
               { href: "/guides/transport", title: "All Japan Transport Guides →" },
             ].map((g) => (
               <Link key={g.href} href={g.href} className={styles.relatedCard}>

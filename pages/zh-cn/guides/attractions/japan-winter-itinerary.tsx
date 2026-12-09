@@ -835,10 +835,12 @@ const faqItems = [
 // snow season for Hokkaido / Tohoku / Nagano in the first paragraph and its own H2.
 // C01 (1 Dec 2026): 0% CTR at 7.9 — 「日本冬季行程 2026｜7天路线」 first (the check-i18n term
 // 日本冬季行程 stays at the front), then the 2027 Sapporo Snow Festival dates and the ski + onsen route.
-const TITLE = "日本冬季行程 2026｜7天路线・札幌雪祭2/4–11・滑雪温泉";
-const H1 = "日本冬季行程 2026-27｜7 天路线、札幌雪祭 2027 日程与滑雪温泉路线";
+// C01 (9 Dec 2026): 0% CTR at 6.0. "7天/10天" leads with the simplified-Chinese 冬季・行程・天, and the
+// H1 is now the same string as the title.
+const TITLE = "日本冬季行程 7天/10天 2026-27｜东京・金泽・京都・札幌雪祭";
+const H1 = TITLE;
 const DESC =
-  "日本冬季行程：7 天走东京、金泽、京都，10 天加白马滑雪。2027 札幌雪祭 2 月 4–11 日，白川乡点灯 1 月 11、17、24、31 日。";
+  "日本冬季行程 7天：东京3晚、金泽2晚（白川乡）、京都1晚；10天加白马滑雪。2027札幌雪祭2月4–11日，白川乡点灯1月11、17、24、31日。";
 
 /** 雪季：各雪场官网 2026-27 年营业期间（2026 年 11 月 29 日核实）。第一行就是答案。 */
 const SNOW_CHECKED = "2026-11-29";
@@ -937,7 +939,7 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
         {/* R08 (7 Dec 2026): answer first — the 7- and 10-day routes, the two fixed 2027 dates, the closures. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>日本冬季行程</strong>最推荐 <strong>7 天</strong>：东京 3 晚 → 金泽 2 晚（含白川乡一日游）→ 京都 1 晚；<strong>10 天</strong>再加 2 晚白马滑雪和箱根温泉一日游，如果赶上札幌雪祭就把 7 天行程的后半段换成札幌和小樽。两个日期决定行程：<strong>白川乡点灯只在 2027 年 1 月 11、17、24、31 日</strong>（只售预约票，当天不售票），<strong>第 77 届札幌雪祭为 2027 年 2 月 4–11 日</strong>。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>开滑、长野白马八方尾根 <strong>12 月 1 日</strong>、东北岩手安比高原 <strong>12 月 5 日</strong>，三处都营业到 <strong>2027 年 5 月 5 日</strong>（各雪场官网，2026年11月29日核实）。京都嵯峨野观光小火车 2026 年 12 月 30 日至 2027 年 2 月 28 日不运行，GALA 汤泽 2026 年 12 月 19 日开滑，过年期间银行 12 月 31 日至 1 月 3 日休息，但神社、新干线和滑雪场照常。Last checked：2026年12月7日，以各表下方的官方页面为准。
+<strong>日本冬季行程 7 天</strong>的城市分配：<strong>东京 3 晚 → 金泽 2 晚（含白川乡一日游）→ 京都 1 晚</strong>；<strong>10 天</strong>再加 2 晚白马滑雪和箱根温泉一日游，如果赶上札幌雪祭就把 7 天行程的后半段换成札幌和小樽。两个日期决定行程：<strong>白川乡点灯只在 2027 年 1 月 11、17、24、31 日</strong>（只售预约票，当天不售票），<strong>第 77 届札幌雪祭为 2027 年 2 月 4–11 日</strong>。雪季方面，北海道二世谷（Niseko United）<strong>2026 年 11 月 28 日</strong>开滑、长野白马八方尾根 <strong>12 月 1 日</strong>、东北岩手安比高原 <strong>12 月 5 日</strong>，三处都营业到 <strong>2027 年 5 月 5 日</strong>（各雪场官网，2026年11月29日核实）。京都嵯峨野观光小火车 2026 年 12 月 30 日至 2027 年 2 月 28 日不运行，GALA 汤泽 2026 年 12 月 19 日开滑，过年期间银行 12 月 31 日至 1 月 3 日休息，但神社、新干线和滑雪场照常。Last checked：2026年12月7日，以各表下方的官方页面为准。
 </p>
         </section>
 

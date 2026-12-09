@@ -1108,7 +1108,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
           items={[
             { href: "/guides/money/contactless-payment-japan", title: "日本可以用闪付银行卡吗？地铁、JR 与商店（英文）" },
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略：地铁、JR 与通票的每日花费（英文）" },
-            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24小时 ¥1,000、48小时 ¥1,500、72小时 ¥2,000" },
+            { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：¥820 划算吗？vs 大阪周游卡" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行买 JR Pass 划算吗？（英文）" },
             { href: "/zh-cn/guides/esim/best-esim-japan", title: "日本eSIM推荐（2026）：上网卡方案比较与 Klook 日本 eSIM" },

@@ -572,7 +572,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
 冬季旅行中，雪猴可以和什么搭配？
 </h2>
           <p className={styles.bodyText}>
-地狱谷最适合排进较长的路线，而不是单独成行，我们的<Link href="/zh-cn/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>列出了 12 天的版本。以东京为住宿地点时，最搭的是<Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" hrefLang="en">GALA 汤泽滑雪一日游（英文）</Link>：JR EAST PASS 两者都覆盖，两个长途日可以共用一张票。回到东京的晚上可以留给<Link href="/guides/attractions/tokyo-illumination-tours" hrefLang="en">东京灯饰（英文）</Link>，比起 12 小时的行程轻松得多。送你到长野的北陆新干线继续开往金泽，那里是<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en">高山与白川乡行程（英文）</Link>常见的出发点；1 月的行程请先确定点灯日，再排雪猴。
+地狱谷最适合排进较长的路线，而不是单独成行，我们的<Link href="/zh-cn/guides/attractions/japan-winter-itinerary">日本冬季行程 7天/10天</Link>列出了 12 天的版本。以东京为住宿地点时，最搭的是<Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" hrefLang="en">GALA 汤泽滑雪一日游（英文）</Link>：JR EAST PASS 两者都覆盖，两个长途日可以共用一张票。回到东京的晚上可以留给<Link href="/guides/attractions/tokyo-illumination-tours" hrefLang="en">东京灯饰（英文）</Link>，比起 12 小时的行程轻松得多。送你到长野的北陆新干线继续开往金泽，那里是<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en">高山与白川乡行程（英文）</Link>常见的出发点；1 月的行程请先确定点灯日，再排雪猴。
 </p>
           <p className={styles.bodyText}>
 再往北就是另一趟旅行，如果目的是雪，这是不错的替代方案。滑雪的游客可以把这座山谷和<Link href="/zh-cn/guides/attractions/niseko-ski-tours">二世谷滑雪行程</Link>比较一下。2 月的<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌雪祭行程</Link>的日期固定在 2027 年 2 月 4–11 日，雪猴要排在前后。从札幌出发，<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">小樽一日游（英文）</Link>是最容易加上的行程，<Link href="/zh-cn/guides/attractions/hokkaido-7-day-itinerary">北海道 7 日游</Link>则呈现完整一周的安排。

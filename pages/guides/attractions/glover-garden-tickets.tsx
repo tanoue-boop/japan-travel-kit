@@ -106,7 +106,7 @@ export default function GloverGardenTicketsPage({ updated }: { updated: PageUpda
       links={
         <p className={styles.bodyText}>
           From the harbour below, the <Link href="/guides/attractions/gunkanjima-tour" style={linkStyle}>Gunkanjima tour</Link> leaves for Battleship Island, and
-          <Link href="/guides/attractions/huis-ten-bosch-tickets" style={linkStyle}>Huis Ten Bosch</Link> is the other big Nagasaki day. For a route, see the
+          <Link href="/guides/attractions/huis-ten-bosch-tickets" style={linkStyle}>Huis Ten Bosch tickets (1-Day Passport and winter illumination)</Link> is the other big Nagasaki day. For a route, see the
           <Link href="/guides/attractions/kyushu-5-day-itinerary" style={linkStyle}>Kyushu 5-day itinerary</Link> and the <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link>.
         </p>
       }

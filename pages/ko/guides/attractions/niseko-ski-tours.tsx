@@ -74,7 +74,8 @@ const EARLY_DAY = "¥8,800";
 // Season dates and every lift-pass price re-read on niseko.ne.jp/en/lift/ on 22 Nov 2026 (C01), and again
 // on 30 Nov 2026 (task-jtk-20261130-C01): all four areas from 28 Nov 2026, 1-day ¥13,500 peak — unchanged;
 // Grand Hirafu's notice of 28 Nov 2026 (grand-hirafu.jp/news/2026-27-season-open/) confirms the opening.
-const REREAD_ISO = "2026-11-30";
+// 9 Dec 2026: lift (1-Day peak ¥13,500), Chuo Bus (one-way ¥6,000) and getting-to-niseko re-read.
+const REREAD_ISO = "2026-12-09";
 const REREAD = dateLabel(REREAD_ISO, LOCALE);
 const SAPPORO_BUS = "3시간 6분";
 const SAPPORO_BUS_FARE = "¥6,000";
@@ -280,10 +281,14 @@ const nisekoSameTrip: KlookTripPrepItem[] = [
 // three things the query asks about follow in search order (리프트권・렌탈・셔틀).
 // 30 Nov 2026 (task-jtk-20261130-C01): the landing queries are 삿포로 니세코 스키장 / 니세코 스키장 개장일, so
 // the opening date and the Sapporo transfer lead; the top Korean results are news items on the opening.
-const TITLE = "니세코 스키 2026｜개장일·리프트권·삿포로 이동";
-const H1 = "니세코 스키 2026｜개장일 11월 28일, 리프트권 ¥13,500, 삿포로에서 3시간 6분";
+// 9 Dec 2026 (task-jtk-20261209-C01): 0% CTR at 7.3, and the airport shuttle is what converts (5% on
+// 7 Dec), so the title is "스키 투어 + 셔틀·리프트·렌탈" and the H1 is the same string. Airport figures
+// re-read on niseko.ne.jp/en/getting-to-niseko/ on 9 Dec 2026: direct bus 2.5 hrs ¥6,000, train +
+// local bus 3 hrs ¥6,200, private transfer 2 hrs from ¥25,000.
+const TITLE = "니세코 스키 투어 2026-27: 셔틀·리프트·렌탈";
+const H1 = TITLE;
 const DESC =
-  "니세코 스키장 2026-27 개장일은 11월 28일, 리프트권 1일 ¥8,800~¥13,500, 삿포로역에서 스키 버스 3시간 6분.";
+  "니세코 스키 투어 2026-27: 신치토세 공항→니세코 셔틀버스 2.5시간 ¥6,000, 리프트권 1일 성수기 ¥13,500, 렌탈·강습.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -336,7 +341,7 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
         {/* Answer first: the first body paragraph, ahead of the booking box. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-<strong>니세코의 4개 스키장은 모두 {SEASON_OPEN}</strong>에 개장했으며(그랜드 히라후 11월 28일 개장 공지, {REREAD} 확인), 삿포로역에서 니세코 히라후까지는 예약제 스키 버스로 <strong>{SAPPORO_BUS}</strong>(편도 {SAPPORO_BUS_FARE}, {SAPPORO_BUS_PERIOD} 운행)이 걸립니다. 신치토세 공항에서는 예약제 직행버스로 {AIRPORT_BUS}이고, 올 마운틴 리프트권(올 마운틴 패스) 1일권은 성인 성수기 {PEAK_DAY}입니다. 삿포로에 숙박한다면 왕복 버스와 그랜드 히라후 6시간 리프트권이 포함된 당일 투어를, 니세코에 숙박한다면 공항 셔틀버스·장비 대여·강습을 각각 예약하는 편이 좋습니다.
+<strong>신치토세 공항에서 니세코까지는 예약제 셔틀버스(직행버스)로 {AIRPORT_BUS}, {AIRPORT_BUS_FARE}</strong>이고(예약 없는 전철+버스는 3시간 ¥6,200, 전용 차량은 2시간 ¥25,000부터), 인천에서 신치토세까지 직항은 2시간 15분입니다. <strong>니세코의 4개 스키장은 모두 {SEASON_OPEN}</strong>에 개장했으며(그랜드 히라후 11월 28일 개장 공지, {REREAD} 확인), 삿포로역에서 니세코 히라후까지는 예약제 스키 버스로 <strong>{SAPPORO_BUS}</strong>(편도 {SAPPORO_BUS_FARE}, {SAPPORO_BUS_PERIOD} 운행)이 걸립니다. 올 마운틴 리프트권(올 마운틴 패스) 1일권은 성인 성수기 {PEAK_DAY}입니다. 삿포로에 숙박한다면 왕복 버스와 그랜드 히라후 6시간 리프트권이 포함된 당일 투어를, 니세코에 숙박한다면 공항 셔틀버스·장비 대여·강습을 각각 예약하는 편이 좋습니다.
 </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
