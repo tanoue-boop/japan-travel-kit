@@ -640,6 +640,12 @@ export default function Osaka4DayItineraryPage({ updated }: { updated: PageUpdat
             from central Osaka by train. Putting USJ on Day 2 leaves Days 3 and 4 free to swap with the weather:
             Kyoto and Himeji are mostly outdoors, Kobe&apos;s harbour less so.
           </p>
+          <p className={styles.bodyText}>
+            Coming from Tokyo overnight? The{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-night-bus">Tokyo to Osaka night bus</Link> reaches Osaka
+            Station from 5:59 and Namba around 7:30, which turns Day 1 into a full day: bag at the hotel, breakfast at
+            Kuromon, the castle at its 9:00 opening.
+          </p>
         </section>
 
         <section className={styles.comparisonSection}>

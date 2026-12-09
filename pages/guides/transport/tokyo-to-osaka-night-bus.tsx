@@ -13,6 +13,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { shinkansenTokyoOsaka } from "../../../lib/klook-links";
 import {
   disneyAreaOsakaNightBus,
+  nightBusArrivalCards,
   nightBusSameDayCards,
   nightBusTripPrep,
   tokyoOsakaBusRoute,
@@ -55,6 +56,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * Carried from tokyo-to-osaka-shinkansen (checked 30 Nov 2026): Nozomi ¥14,720 reserved at
  * the window, ¥14,520 on smartEX; median Nozomi 147 min. Klook VIP Liner listing (17274):
  * one suitcase up to 30 kg, seat and time assigned. No Klook price.
+ *
+ * Arrival morning, added 9 Dec 2026 (task-jtk-20261209-04; the page's one sale was a 2% bus
+ * seat, so the 5%/6.5% arrival-day block sits under the first bus buttons). Read that day:
+ *   vipliner.biz/bus-list/vip3/ — VIP Liner 3rd: Busta Shinjuku 4F 21:15 → Shin-Osaka 6:50,
+ *     Umeda 7:10 (get off only), Namba 7:30.
+ *   vipliner.biz/lounge/osaka/ — Osaka VIP Lounge (Umeda) 6:30–11:00 / 13:00–23:30, general
+ *     use for a fee, "Naniwa plan" one hour + baggage custody ¥1,500.
+ *   vipliner.biz/lounge/namba/ — VIP villa Namba 7:00–11:00 / 16:00–23:00.
+ *   kuromon.com/jp/information-center/ — 9:00–18:00, open every day, free rest space and toilets.
+ *   osakacastle.net/guide/ — 9:00–18:00 (entry to 17:30); no coin lockers inside, the ticket
+ *     office keeps bags at ¥100 each, 9:00–17:30.
+ *   Kuromon's earliest stall (Uomaru 6:00) carried from osaka-kuromon-market-tour (8 Dec).
  */
 
 const CHECKED = checkedLabel("2026-12-04");
@@ -68,6 +81,51 @@ const JRBUS_BAG_URL = "https://www.nishinihonjrbus.co.jp/trans/express/guide/cau
 const WILLER_SEARCH_URL = "https://travel.willer.co.jp/en/bus_search/tokyo/all/osaka/all/";
 const WILLER_BAG_URL = "https://willerexpress.com/st/3/en/pc/guide/departure.php";
 const SMARTEX_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_non_reserved.pdf";
+const VIP3_URL = "https://vipliner.biz/bus-list/vip3/?lang=ENG";
+const VIP_OSAKA_URL = "https://vipliner.biz/lounge/osaka/?lang=ENG";
+const VIP_NAMBA_URL = "https://vipliner.biz/lounge/namba/?lang=ENG";
+const KUROMON_INFO_URL = "https://kuromon.com/jp/information-center/";
+const OSAKA_CASTLE_URL = "https://www.osakacastle.net/guide/";
+
+/** The first morning after the bus, in the order the places open. Read 9 Dec 2026 (see top). */
+const morningRows: { place: string; open: string; why: string; cost: string }[] = [
+  {
+    place: "Bus arrives",
+    open: "5:59 Osaka Station (JR Dream); 6:50 Shin-Osaka, 7:10 Umeda, 7:30 Namba (VIP Liner 3rd)",
+    why: "Times are per bus — check yours on the operator's timetable",
+    cost: "—",
+  },
+  {
+    place: "Kuromon Market (Namba / Nippombashi)",
+    open: "First fish stall 6:00 (closed Sun & holidays); most shops 8:30–10:00",
+    why: "Breakfast of grilled seafood and fruit while the city wakes up",
+    cost: "Pay per stall",
+  },
+  {
+    place: "Osaka VIP Lounge (Umeda)",
+    open: "6:30–11:00 (and 13:00–23:30)",
+    why: "Wash, change and leave the case; open to non-VIP Liner passengers for a fee",
+    cost: "Lounge 1 hour + bag-keeping plan ¥1,500",
+  },
+  {
+    place: "VIP villa Namba",
+    open: "7:00–11:00 (and 16:00–23:00)",
+    why: "The same idea at the Namba stop",
+    cost: "Paid; see the lounge page",
+  },
+  {
+    place: "Kuromon Information Center",
+    open: "9:00–18:00, every day",
+    why: "Free rest space where you may eat, with toilets",
+    cost: "Free",
+  },
+  {
+    place: "Osaka Castle main tower",
+    open: "9:00–18:00 (last entry 17:30); the park grounds are free",
+    why: "The ticket office keeps bags, as there are no coin lockers inside",
+    cost: "¥1,200 adult; bags ¥100 each (9:00–17:30)",
+  },
+];
 
 const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
@@ -134,10 +192,6 @@ const faqItems = [
     a: `From about ¥3,000 to ¥15,000 one way for a standard or 3-across seat, by date (up to ¥19,000 for a semi-private one). On WILLER TRAVEL's search the cheapest seat on each December night ran ¥3,000–¥8,900, and JR's 4-across Seishun Eco Dream is ¥3,300–¥12,500 by date, its 3-across Grand Dream ¥5,000–¥14,500. Weekend and holiday nights cost the most. Checked ${CHECKED}.`,
   },
   {
-    q: "Is the overnight bus worth it vs the shinkansen?",
-    a: "On price, yes: a non-reserved shinkansen seat is ¥13,870, so a ¥3,000–¥8,900 bus seat saves about ¥5,000–¥10,900 and a hotel night. The cost is sleep — about 8 to 10 hours sitting up, arriving between about 6:00 and 9:00 — against about 2½ hours on the Nozomi.",
-  },
-  {
     q: "Where does the Tokyo–Osaka night bus leave from?",
     a: "Mostly Busta Shinjuku (the expressway bus terminal at Shinjuku Station's New South Exit) and Tokyo Station (JR buses from the Yaesu South Exit, others from Bus Terminal Tokyo Yaesu), with some buses from Ikebukuro and the Tokyo Disney resort. In Osaka they set down at Osaka Station, Umeda and Namba.",
   },
@@ -147,14 +201,19 @@ const faqItems = [
   },
   {
     q: "What time does the night bus arrive in Osaka?",
-    a: "Between about 6:00 and 9:00. JR's first Dream from Tokyo Station at 21:30 reaches Osaka Station at 5:59; a WILLER bus leaving Shinjuku at 24:55 reaches Umeda at 08:50. Hotel check-in is usually in the afternoon, so plan for the morning with your bag.",
+    a: "Between about 6:00 and 9:00. JR's first Dream from Tokyo Station at 21:30 reaches Osaka Station at 5:59; VIP Liner's 21:15 bus from Busta Shinjuku reaches Namba at 7:30; a WILLER bus leaving Shinjuku at 24:55 reaches Umeda at 08:50. Times are per bus, so check yours on the operator's timetable. Checked 9 December 2026.",
+  },
+  {
+    q: "What can you do in Osaka early in the morning after a night bus?",
+    a: "Leave the bag, eat, and start sightseeing at 9:00. The Osaka VIP Lounge in Umeda opens at 6:30 and sells a one-hour lounge and bag-keeping plan for ¥1,500; Kuromon Market's first fish stall opens at 6:00 and most shops by 10:00; Osaka Castle's tower opens at 9:00 and its ticket office keeps bags for ¥100 each. Checked 9 December 2026 on the lounge, market and castle sites.",
   },
 ];
 
-// 40 characters + " | Japan Travel Kit" = 59.
-const TITLE = "Tokyo to Osaka Night Bus: Prices & Seats | Japan Travel Kit";
+// 40 characters + " | Japan Travel Kit" = 59. H1, Article headline and the breadcrumb use H1 verbatim.
+const H1 = "Tokyo to Osaka Night Bus: Prices & Seats";
+const TITLE = `${H1} | Japan Travel Kit`;
 const DESCRIPTION =
-  "Tokyo to Osaka night bus: about 8–10 hours and ¥3,000–¥8,900 a seat on December nights vs ¥13,870 by shinkansen. Overnight bus firms, stops, suitcases.";
+  "Tokyo to Osaka night bus: 8–10 hours, ¥3,000–¥8,900 a seat on December nights vs ¥13,870 by shinkansen, in Osaka 6:00–7:30. Stops, bags, the first morning.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -211,7 +270,7 @@ export default function TokyoToOsakaNightBusPage({ updated }: { updated: PageUpd
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: articleJsonLd({ route: ROUTE, headline: TITLE, description: DESCRIPTION, updated }),
+            __html: articleJsonLd({ route: ROUTE, headline: H1, description: DESCRIPTION, updated }),
           }}
         />
         <script
@@ -224,7 +283,7 @@ export default function TokyoToOsakaNightBusPage({ updated }: { updated: PageUpd
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport & Getting Around", item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "Tokyo to Osaka Night Bus", item: URL },
+                { "@type": "ListItem", position: 4, name: H1, item: URL },
               ],
             }),
           }}
@@ -239,16 +298,14 @@ export default function TokyoToOsakaNightBusPage({ updated }: { updated: PageUpd
           {crumbSep}
           <Link href="/guides/transport" className={styles.breadLink}>Transport</Link>
           {crumbSep}
-          <span className={styles.breadCurrent}>Tokyo to Osaka Night Bus</span>
+          <span className={styles.breadCurrent}>{H1}</span>
         </div>
       </div>
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Tokyo to Osaka Night Bus: <br />Fares, Seats and Where It Leaves
-          </h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             The cheapest way from Tokyo to Osaka is a seat on an overnight coach. What it costs on which night, which
             seat to book, and what happens to your suitcase.
@@ -298,6 +355,13 @@ export default function TokyoToOsakaNightBusPage({ updated }: { updated: PageUpd
               on WILLER TRAVEL&apos;s search, and JR&apos;s 4-across Seishun Eco Dream is ¥3,300–¥12,500 by date —
               against ¥13,870 for a non-reserved shinkansen seat, so the <strong>overnight bus</strong> saves about
               ¥5,000–¥10,900 and a hotel night. Operators&apos; figures, checked {CHECKED}.
+            </p>
+            <p className={styles.verdictText} style={{ marginTop: "0.6rem" }}>
+              <strong>Arrival:</strong> JR&apos;s Dream reaches Osaka Station at 5:59 and VIP Liner&apos;s 21:15 bus from
+              Busta Shinjuku reaches Namba at 7:30 (check your own bus on the operator&apos;s timetable). Open that early:
+              the Osaka VIP Lounge in Umeda from 6:30 (paid, with a bag-keeping plan), Kuromon Market&apos;s first fish
+              stall from 6:00, and Osaka Castle&apos;s ticket office, which keeps bags for ¥100 each, from 9:00 —{" "}
+              <a href="#osaka-early-morning">what to do on the first morning</a>.
             </p>
           </div>
         </div>
@@ -360,6 +424,77 @@ export default function TokyoToOsakaNightBusPage({ updated }: { updated: PageUpd
               Compare Tokyo → Osaka buses →
             </KlookLink>
           </div>
+        </section>
+
+        <section className={styles.bodySection} id="osaka-early-morning">
+          <span className={styles.sectionLabel}>First morning</span>
+          <h2 className={styles.sectionTitle}>What Can You Do in Osaka Early in the Morning After a Night Bus?</h2>
+          <p className={styles.bodyText}>
+            <strong>Leave the bag first, then eat and walk until the sights open at 9:00.</strong> Night buses set down
+            between 5:59 (JR at Osaka Station) and about 7:30 (VIP Liner at Namba), hours before an afternoon check-in, so
+            the morning goes on a hotel or lounge that keeps your case, breakfast at Kuromon Market and the free Osaka
+            Castle grounds — or straight to Universal Studios Japan.
+          </p>
+        </section>
+
+        <KlookSameDayCards
+          heading="Arriving in Osaka at 6–7am? Book these the day before"
+          cards={nightBusArrivalCards}
+          adPlacement="arrival-cards"
+          footnote={
+            <>
+              Plans for the first morning:{" "}
+              <Link href="/guides/attractions/osaka-kuromon-market-tour">Kuromon Market food tour and opening hours</Link>,{" "}
+              <Link href="/guides/attractions/usj-hotels">hotels near Universal Studios Japan</Link> and the day-by-day{" "}
+              <Link href="/guides/attractions/osaka-4-day-itinerary">Osaka 4-day itinerary</Link>.
+            </>
+          }
+        />
+
+        <section className={styles.bodySection}>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Place", "Open from", "Why go first", "Cost"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Verdict</td>
+                    <td style={cell}><strong>Bag at 6:30–7:00, sights from 9:00</strong></td>
+                    <td style={cell}>Drop the case, eat, then the castle or USJ</td>
+                    <td style={cell}>Book the hotel that will hold your bag the day before</td>
+                  </tr>
+                  {morningRows.map((r) => (
+                    <tr key={r.place}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{r.place}</td>
+                      <td style={cell}>{r.open}</td>
+                      <td style={cell}>{r.why}</td>
+                      <td style={cell}>{r.cost}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={note}>
+            Last checked: 2026-12-09 — {ext(VIP3_URL, "VIP Liner 3rd timetable")} (Busta Shinjuku 21:15 → Namba 7:30);{" "}
+            {ext(VIP_OSAKA_URL, "Osaka VIP Lounge")}; {ext(VIP_NAMBA_URL, "VIP villa Namba")};{" "}
+            {ext(KUROMON_INFO_URL, "Kuromon Information Center")}; {ext(OSAKA_CASTLE_URL, "Osaka Castle Museum guide")}{" "}
+            (hours and bag-keeping); {ext(JRBUS_TT_URL, "JR Bus Kanto, Dream timetable")}. Year-end hours differ; the
+            castle tower closes 28 Dec – 1 Jan.
+          </p>
+          <p className={styles.bodyText}>
+            The rest of the stay — Namba, Umeda and day trips — is laid out in the{" "}
+            <Link href="/guides/attractions/osaka-4-day-itinerary">Osaka 4-day itinerary</Link>; if the bus is
+            your way into a park day, compare{" "}
+            <Link href="/guides/attractions/usj-hotels">Universal Studios Japan hotels</Link> by the walk to the
+            gates.
+          </p>
         </section>
 
         <section className={styles.bodySection}>

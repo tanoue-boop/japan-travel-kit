@@ -377,6 +377,11 @@ export default function OsakaKuromonMarketTourPage({ updated }: { updated: PageU
             {ext(KUROMON_INFO_URL, "Kuromon Information Center")}). The first row is our reading of those hours,
             not an official market time.
           </p>
+          <p className={styles.bodyText}>
+            The early stalls suit an early arrival: the{" "}
+            <Link href="/guides/transport/tokyo-to-osaka-night-bus">Tokyo to Osaka night bus</Link> sets down in
+            Namba around 7:30, a short walk from the market.
+          </p>
         </section>
 
         {/* Compare tours */}

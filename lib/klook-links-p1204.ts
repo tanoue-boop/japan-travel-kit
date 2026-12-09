@@ -1,8 +1,13 @@
 import {
+  kantoKansaiLuggageDelivery,
   klookEsim,
   klookLink,
+  kuromonDotonboriSmallGroupTour,
   naritaHanedaLimousineBus,
+  osakaAmazingPass,
+  osakaCastleNishinomaruWalkingTour,
   osakaStayAreas,
+  whereToStayOsakaAreas,
   shinkansenTokyoOsaka,
   tokyoHotelAirportLuggageDelivery,
   tokyoPrivateAirportTransfer,
@@ -121,6 +126,64 @@ export const nightBusSameDayCards: KlookSameDayCard[] = [
     why: "If the bus is sold out on your date, the Nozomi does the trip in about 2½ hours with no booking deadline.",
   },
   { ...esim, kind: "Data", why: "Stop numbers at Busta Shinjuku, the bus's live location and the route to your hotel at 6 a.m. are all on the phone." },
+];
+
+// ---------------------------------------------------------------------------
+// Arrival-morning block for tokyo-to-osaka-night-bus, added 9 Dec 2026
+// (task-jtk-20261209-04). The page's only sale so far was a 2% bus seat; the same reader
+// lands in Osaka at 6:00–7:30 with a bag and a free morning, which is when the 5% pass and
+// delivery and the 6.5% tours and hotels are decided. Every listing was found in the
+// www.klook.com search index on 9 Dec 2026: 82312 Osaka Amazing Pass; 181340 Kuromon Market
+// & Dotonbori small-group food tour (10:00 and 13:00 starts); 84795 Osaka Castle &
+// Nishinomaru Garden join-in walking tour; 141959 LuggAgent same-day Kanto ⇄ Kansai hotel
+// delivery; the Namba and Universal Studios Japan hotel searches. No Klook prices.
+// ---------------------------------------------------------------------------
+
+/** Directly under the night-bus buttons (2%): 5% pass and delivery, 6.5% tours and hotels, 20% data. */
+export const nightBusArrivalCards: KlookSameDayCard[] = [
+  {
+    label: osakaAmazingPass.title,
+    kind: "Pass · 1st day",
+    ctaLabel: "Check the Osaka Amazing Pass →",
+    url: osakaAmazingPass.url,
+    why: "Subway and city buses from the bus stop, plus the Osaka Castle tower (from 9:00) and the Tombori river cruise — the whole arrival day on one pass.",
+  },
+  {
+    label: kuromonDotonboriSmallGroupTour.title,
+    kind: "Tour · morning",
+    ctaLabel: "Check the Kuromon & Dotonbori tour →",
+    url: kuromonDotonboriSmallGroupTour.url,
+    why: "A 10:00 start a short walk from the Namba stops — breakfast in the market instead of waiting for check-in.",
+  },
+  {
+    label: osakaCastleNishinomaruWalkingTour.title,
+    kind: "Tour · morning",
+    ctaLabel: "Check the Osaka Castle walk →",
+    url: osakaCastleNishinomaruWalkingTour.url,
+    why: "The castle grounds are open before the 9:00 tower opening; a guided walk fills the first morning with the bag left at the hotel.",
+  },
+  {
+    label: "Hotels around Namba",
+    kind: "Hotel · arrival",
+    ctaLabel: "Check Namba hotels →",
+    url: osakaStayAreas[1].url,
+    why: "VIP Liner and several low-cost buses end at Namba; a hotel there holds your bag from the morning — ask about early check-in when you book.",
+  },
+  {
+    label: "Hotels near Universal Studios Japan",
+    kind: "Hotel · USJ",
+    ctaLabel: "Check USJ-area hotels →",
+    url: whereToStayOsakaAreas[3].url,
+    why: "Straight from the bus to the park: leave the case at a Universal City hotel and be at the gates for the morning.",
+  },
+  {
+    label: kantoKansaiLuggageDelivery.title,
+    kind: "Luggage · 5%",
+    ctaLabel: "Check same-day luggage delivery →",
+    url: kantoKansaiLuggageDelivery.url,
+    why: "The fix for the bus's one-case hold limit: hand the big case to your Tokyo hotel before 11:00 and it reaches the Osaka hotel by 21:00 the same day.",
+  },
+  { ...esim, kind: "Data", why: "Maps to the luggage counter, the hotel and the first train at 6 a.m. — and the bus company's boarding email the night before." },
 ];
 
 /** Before-you-go block lower on the night-bus page. */
