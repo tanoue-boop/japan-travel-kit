@@ -241,7 +241,7 @@ const tourPicks = [
   }),
   withKlookLocale(shirakawagoLightUp2027NagoyaTour, LOCALE, {
     title: "ทัวร์ชมไฟประดับชิราคาวาโกะ สี่คืนในปี 2027 (จากนาโกย่า)",
-    desc: "ทัวร์ 10–12 ชั่วโมงจากนาโกย่า ให้บริการทั้งสี่คืนที่จัดงานในเดือนมกราคม 2027 ชมไฟประดับภายในหมู่บ้านเท่านั้น เลือกบริการรับจากโรงแรมได้",
+    desc: "ทัวร์ 10–12 ชั่วโมงจากนาโกย่า ให้บริการทั้งสี่คืนที่จัดงานในเดือนมกราคม 2027 ชมไฟประดับภายในหมู่บ้านเท่านั้น เลือกบริการรับจากโรงแรมได้ ไกด์บรรยายเป็นภาษาจีน และหากผู้เข้าร่วมไม่ครบ 8 คน ทัวร์จะยกเลิกพร้อมคืนเงิน",
   }),
   withKlookLocale(shirakawagoTakayamaKanazawaDayTour, LOCALE, {
     title: "ทัวร์รถบัสชิราคาวาโกะและทาคายามะ 1 วัน จากคานาซาวะ",
@@ -402,7 +402,7 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
               ชมไฟประดับและทาคายามะจากนาโกย่า →
             </KlookLink>
             <KlookLink href={SMALL_GROUP_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              ทัวร์กลุ่มเล็กชมไฟประดับ →
+              ทัวร์กลุ่มเล็กชมไฟประดับ (ไกด์ภาษาจีน) →
             </KlookLink>
           </div>
         </section>

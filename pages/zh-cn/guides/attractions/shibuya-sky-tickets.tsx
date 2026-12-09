@@ -25,6 +25,7 @@ import {
   shibuyaSkyDayTripPrep,
   shibuyaSkySameDayCards,
   shibuyaSkySameDayPrep,
+  shibuyaSkySkytreeCard,
   shibuyaSkyTicketUrl,
   tokyoSightseeingBusTour,
   type KlookTour,
@@ -347,7 +348,16 @@ const dayTripPrep: KlookTripPrepItem[] = [
 // P01 (14 Nov 2026): the same-day cards under the main CTA — Shibuya hotels (6.5%), the Shibuya
 // go-kart (5%) and the Shinjuku night food tour (6.5%). Labels reuse the blocks below; those
 // blocks drop the two items that moved up (see inTopCards).
+// P01 (9 Dec 2026): TOKYO SKYTREE (5%) first, as on the English and Korean pages since 6 Dec —
+// the same "Tokyo view ticket" search for a reader whose SHIBUYA SKY (2%) slot is gone or not
+// yet on sale. 1528188: 15 clicks, 0 bookings in 2–8 Dec. lib/klook-links.ts shibuyaSkySkytreeCard.
 const sameDayCards: KlookSameDayCard[] = [
+  withKlookLocale(shibuyaSkySkytreeCard, LOCALE, {
+    kind: "另一座观景台",
+    label: "东京晴空塔门票",
+    ctaLabel: "查看晴空塔门票 →",
+    why: "如果想要的 SHIBUYA SKY 时段已经售罄，或你的日期要到入场前两周才开售：晴空塔 350 米天望甲板的指定时段门票，同一商品也能选 450 米天望回廊。",
+  }),
   { ...withKlookLocale(shibuyaSkySameDayCards[0], LOCALE), label: dayTripPrep[0].label, ctaLabel: dayTripPrep[0].ctaLabel, kind: "住宿", why: "看完日落时天已经黑了；如果住在涩谷，步行就能返回酒店。" },
   withKlookLocale(shibuyaSkySameDayCards[1], LOCALE, {
     kind: "体验",

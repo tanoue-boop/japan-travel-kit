@@ -2521,7 +2521,11 @@ export const tokyoDisneyTripPrep: KlookTripPrepItem[] = [
 export const jrKansaiAreaPass: KlookTour = {
   title: "JR-West Kansai Rail Pass (1–4 day)",
   desc: "The Kansai Area Pass as Klook sells it — unlimited JR West local, rapid and special rapid trains around Osaka, Kyoto, Kobe, Nara and Himeji, plus the Haruka from Kansai Airport",
-  url: klookLink("https://www.klook.com/en-US/activity/1107-jr-west-kansai-rail-pass-osaka/"),
+  // 9 Dec 2026 (task-jtk-20261209-P01): was 1107, whose en-US page still shows "not
+  // currently available" in the www.klook.com index on 9 Dec 2026 (Hong Kong pick-up
+  // variant, reviews 2016–2019). Every page that read this constant — ko/usj among them
+  // (1528179: 16 clicks, 0 bookings, 2–8 Dec) — now sends the click to the live 3276.
+  url: klookLink("https://www.klook.com/en-US/activity/3276-4-day-jr-west-kansai-rail-pass-jr-pass/"),
 };
 
 /**
@@ -6106,7 +6110,7 @@ export const shibuyaSkySkytreeCard: KlookSameDayCard = {
   kind: "Another Tokyo view",
   ctaLabel: "Check Skytree tickets →",
   url: skytreeTicket.url,
-  why: "If your Shibuya Sky slot has gone: timed entry to Skytree's 350 m Tembo Deck, with the 450 m Tembo Galleria on the same listing.",
+  why: "If your Shibuya Sky slot has gone, or your date is not on sale yet (it opens two weeks ahead): timed entry to Skytree's 350 m Tembo Deck, with the 450 m Tembo Galleria on the same listing.",
 };
 
 export const shibuyaSkyAnswerCards: KlookSameDayCard[] = [
