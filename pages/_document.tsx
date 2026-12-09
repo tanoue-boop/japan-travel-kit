@@ -16,6 +16,9 @@ export default function MyDocument({ lang }: Props) {
         <meta name="theme-color" content="#23211f" />
         <meta name="google-site-verification" content="RzJ62Gbm4Ng2tGuEyIW1CV4-UjWKOpZRkskuAGP52Gc" />
         <meta name="p:domain_verify" content="b19b8412b9f4b81b3f13cce113b3df3f" />
+        {/* impact.com site verification (Omio). impact reads `value`, not `content`;
+            React's <meta> type has no `value`, hence the spread. */}
+        <meta name="impact-site-verification" {...{ value: "14898d5c-d33d-46e8-9f56-f05f44a26fff" }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
