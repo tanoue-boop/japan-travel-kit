@@ -1306,7 +1306,12 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
               JR Kyushu Rail Pass
             </Link>{" "}
             is ¥15,000 for 3 days of Northern Kyushu or ¥22,000 for 3 days of All Kyushu, prices JR Kyushu has not
-            changed in 2026.
+            changed in 2026; the 5- and 7-day prices and the break-even against Hakata–Kagoshima-Chuo and Nagasaki
+            fares are in our{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR Kyushu Rail Pass prices
+            </Link>{" "}
+            table.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

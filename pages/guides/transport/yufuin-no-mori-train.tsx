@@ -157,7 +157,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: Prices After Oct 1 (Unchanged)" },
+  { href: "/guides/transport/jr-kyushu-rail-pass", title: "JR Kyushu Rail Pass 2026: All, Northern & Southern Prices" },
   { href: "/guides/attractions/yufuin-beppu-tour-from-fukuoka", title: "Yufuin and Beppu Tour from Fukuoka (2026): Tours, Trains and Onsen Time" },
   { href: "/guides/attractions/beppu-hells-tickets", title: "Hells of Beppu Tickets 2026: Price, Hours & 7 Hells Pass" },
   { href: "/guides/attractions/kyushu-5-day-itinerary", title: "Kyushu 5 Day Itinerary (2026): Fukuoka, Beppu, Kumamoto and Takachiho" },
@@ -371,7 +371,9 @@ export default function YufuinNoMoriTrainPage({ updated }: { updated: PageUpdate
             <strong>Yes — the JAPAN RAIL PASS and the All Kyushu and Northern Kyushu Rail Passes all cover it, seat
             included.</strong> The JAPAN RAIL PASS covers every JR limited express train and ordinary-car reserved
             seats without extra fees. On the JR Kyushu Rail Pass, the All Kyushu pass (¥22,000 for 3 days) has
-            unlimited free seat reservations and the Northern Kyushu pass (¥15,000 for 3 days) up to six, each Yufuin
+            unlimited free seat reservations and the{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass Northern Kyushu pass</Link>{" "}
+            (¥15,000 for 3 days) up to six, each Yufuin
             no Mori seat using one; JR Kyushu says there is no extra charge to reserve it inside the pass area. The
             Southern Kyushu pass does not cover the line, and the Kyushu de Aou pass (valid to 24 December 2026)
             cannot be used alone on an all-reserved train. With a pass, the seat still has to be reserved before you

@@ -93,11 +93,28 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *     (¥3,800 per ticket, saving ¥3,110 per ticket), so the regular reserved-seat one-way
  *     fare Hakata–Beppu is ¥6,910.
  *
+ * Re-read on 9 December 2026 (task-jtk-20261209-R02):
+ *
+ *   - railpass.html — All 3/5/7 days ¥22,000/¥24,000/¥26,000 (child ¥11,000/¥12,000/¥13,000),
+ *     Northern 3/5 days ¥15,000/¥17,000 (child ¥7,500/¥8,500), Southern 3 days ¥12,000 (child
+ *     ¥6,000); revision notice still 1 April 2025. Passport needs the temporary-visitor stamp or seal.
+ *   - railpass/howtopurchase_index.html — four ways to buy (Online Booking, overseas travel agency
+ *     voucher, in Japan); every route ends at a designated JR Kyushu counter with the passport
+ *     (no photo or copy); online buyers also bring the credit card and the QR exchange order;
+ *     agency vouchers are valid 3 months from issue; in Japan pay by cash, card or Alipay.
+ *   - railpass/how_to_purchase/reception_place.html — pick-up counters: Hakata 7:00–22:00 (counters
+ *     2 and 3 by the Central Gate, foreign languages), Fukuoka Airport JR KYUSHU RAIL PASS Exchange
+ *     Counter 9:00–17:00 (exchange of vouchers / online bookings only), Kokura, Saga, Nagasaki 7:00–21:00,
+ *     Mojiko, Sasebo 7:30–19:00, Beppu 7:00–19:00 (All and Northern only); Oita, Kumamoto 7:00–21:00 (all
+ *     three); Kagoshima-Chuo, Miyazaki 7:00–21:00 and Miyazaki Airport (All and Southern only).
+ *   - 241217_unchinkaitei_guidebook.pdf — the same price + saving lines as above (Hakata–Kagoshima-Chuo
+ *     ¥11,420 ▲¥530; Hakata–Nagasaki ¥4,500 ▲¥1,990; Hakata–Yufuin ¥5,600 ▲¥530).
+ *
  * Nothing here is first-hand, and no Klook price appears.
  * ---------------------------------------------------------------------------
  */
 
-const CHECKED_ISO = "2026-12-01";
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = checkedLabel(CHECKED_ISO);
 const OFFICIAL = "https://www.jrkyushu.co.jp/english/railpass/railpass.html";
 const GUIDEBOOK = "https://www.jrkyushu.co.jp/english/pdf/railpass_guidebook.pdf";
@@ -107,45 +124,83 @@ const FARE_SOURCE = "https://www.jrkyushu.co.jp/railway/kaitei/pdf/241217_unchin
 
 const JR_PASS_REVISION = "https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/04/16/20260409_Price_revision_for_the_Japan_Rail_Pass.pdf";
 
-const TITLE = "JR Kyushu Rail Pass 2026: Prices After Oct 1 (Unchanged)";
+const TITLE = "JR Kyushu Rail Pass 2026: All, Northern & Southern Prices";
 const DESCRIPTION =
-  "JR Kyushu Rail Pass after 1 Oct 2026: Northern 3 days ¥15,000, All Kyushu 3 days ¥22,000, Southern ¥12,000 - unchanged; only the nationwide JR Pass rose.";
+  "JR Kyushu Rail Pass 2026: All Kyushu ¥22,000–¥26,000 for 3/5/7 days, Northern Kyushu pass ¥15,000/¥17,000, Southern ¥12,000. Which to buy, is it worth it?";
 
-/** Table 1 — the three passes, JR Kyushu's own list. First row is the default pick. */
+/**
+ * Table 1 — type × 3 / 5 / 7 days × adult / child, JR Kyushu's own list. First row is the conclusion.
+ * Cells are "adult / child"; "—" where JR Kyushu does not sell that length.
+ */
 const priceRows = [
   {
-    pass: "Verdict: Fukuoka → Yufuin → Beppu (and Nagasaki) = Northern Kyushu",
-    days: "3 days",
-    adult: "¥15,000",
-    online: "¥14,000",
-    child: "¥7,500",
-    area: "Add Kagoshima-Chuo or Miyazaki and you need All Kyushu",
+    pass: "Verdict: Hakata ⇄ Kagoshima-Chuo = All Kyushu; Fukuoka, Beppu, Yufuin, Nagasaki = Northern Kyushu pass",
+    d3: "All ¥22,000 · Northern ¥15,000",
+    d5: "All ¥24,000 · Northern ¥17,000",
+    d7: "All ¥26,000",
+    online: "¥1,000 less on JR Kyushu's online booking",
   },
   {
-    pass: "Northern Kyushu (Fukuoka, Yufuin, Nagasaki)",
-    days: "3 days / 5 days",
-    adult: "¥15,000 / ¥17,000",
-    online: "¥14,000 / ¥16,000",
-    child: "¥7,500 / ¥8,500",
-    area: "Fukuoka, Saga, Nagasaki, Oita (Yufuin, Beppu) and Kumamoto; Kyushu Shinkansen Hakata–Kumamoto only",
-  },
-  {
-    pass: "All Kyushu (Hakata ⇄ Kagoshima-Chuo)",
-    days: "3 / 5 / 7 days",
-    adult: "¥22,000 / ¥24,000 / ¥26,000",
+    pass: "All Kyushu Rail Pass",
+    d3: "¥22,000 / ¥11,000",
+    d5: "¥24,000 / ¥12,000",
+    d7: "¥26,000 / ¥13,000",
     online: "¥21,000 / ¥23,000 / ¥25,000",
-    child: "¥11,000 / ¥12,000 / ¥13,000",
-    area: "Every JR Kyushu line, including Shimonoseki; the whole Kyushu Shinkansen Hakata–Kagoshima-Chuo",
   },
   {
-    pass: "Southern Kyushu",
-    days: "3 days",
-    adult: "¥12,000",
+    pass: "Northern Kyushu Rail Pass",
+    d3: "¥15,000 / ¥7,500",
+    d5: "¥17,000 / ¥8,500",
+    d7: "—",
+    online: "¥14,000 / ¥16,000",
+  },
+  {
+    pass: "Southern Kyushu Rail Pass",
+    d3: "¥12,000 / ¥6,000",
+    d5: "—",
+    d7: "—",
     online: "¥11,000",
-    child: "¥6,000",
-    area: "Kumamoto, Oita, Miyazaki and Kagoshima south of Kumamoto and Oita; Kyushu Shinkansen Kumamoto–Kagoshima-Chuo only",
   },
 ];
+
+/** Table 1b — what each pass's area is. */
+const areaRows = [
+  { pass: "All Kyushu", area: "Every JR Kyushu line, including Shimonoseki; the whole Kyushu Shinkansen Hakata–Kagoshima-Chuo and the Nishi-Kyushu Shinkansen to Nagasaki" },
+  { pass: "Northern Kyushu", area: "Fukuoka, Saga, Nagasaki, Oita (Yufuin, Beppu) and Kumamoto; Kyushu Shinkansen Hakata–Kumamoto only, Nishi-Kyushu Shinkansen included" },
+  { pass: "Southern Kyushu", area: "Kumamoto, Oita, Miyazaki and Kagoshima south of Kumamoto and Oita; Kyushu Shinkansen Kumamoto–Kagoshima-Chuo only" },
+];
+
+/** Table 1c — one-way regular fare × number of rides against the pass. First row is the conclusion. */
+const breakEvenRows = [
+  {
+    trip: "Verdict: one long return pays only for All Kyushu (Kagoshima); the Northern pass needs two returns",
+    fare: "—",
+    rides: "—",
+    total: "—",
+    pass: "—",
+    result: "Nagasaki + Yufuin returns: pass saves ¥10,240",
+  },
+  { trip: "Hakata ⇄ Kagoshima-Chuo (Kyushu Shinkansen)", fare: "¥11,950", rides: "× 2", total: "¥23,900", pass: "All Kyushu 3 days ¥22,000", result: "✓ Pass saves ¥1,900" },
+  { trip: "Hakata ⇄ Nagasaki (Relay Kamome + Nishi-Kyushu Shinkansen)", fare: "¥6,490", rides: "× 2", total: "¥12,980", pass: "Northern 3 days ¥15,000", result: "✗ Tickets ¥2,020 cheaper" },
+  { trip: "Hakata ⇄ Yufuin (Yufuin no Mori)", fare: "¥6,130", rides: "× 2", total: "¥12,260", pass: "Northern 3 days ¥15,000", result: "✗ Tickets ¥2,740 cheaper" },
+  { trip: "Hakata ⇄ Nagasaki and Hakata ⇄ Yufuin", fare: "¥6,490 + ¥6,130", rides: "× 2 each", total: "¥25,240", pass: "Northern 3 days ¥15,000", result: "✓ Pass saves ¥10,240" },
+];
+
+/** Table — where the pass is exchanged or bought in Kyushu. First row is the conclusion. */
+const exchangeRows = [
+  { place: "Verdict: flying into Fukuoka, exchange at the airport or Hakata", all: "✓", north: "✓", south: "✗", hours: "Fukuoka Airport 9:00–17:00 · Hakata 7:00–22:00" },
+  { place: "Hakata (counters 2 and 3 by the Central Gate, foreign languages)", all: "✓", north: "✓", south: "✗", hours: "7:00–22:00" },
+  { place: "Fukuoka Airport JR KYUSHU RAIL PASS Exchange Counter (exchange only)", all: "✓", north: "✓", south: "✗", hours: "9:00–17:00" },
+  { place: "Kokura, Saga, Nagasaki", all: "✓", north: "✓", south: "✗", hours: "7:00–21:00" },
+  { place: "Mojiko, Sasebo", all: "✓", north: "✓", south: "✗", hours: "7:30–19:00" },
+  { place: "Beppu", all: "✓", north: "✓", south: "✗", hours: "7:00–19:00" },
+  { place: "Oita, Kumamoto", all: "✓", north: "✓", south: "✓", hours: "7:00–21:00" },
+  { place: "Kagoshima-Chuo, Miyazaki", all: "✓", north: "✗", south: "✓", hours: "7:00–21:00" },
+  { place: "Miyazaki Airport", all: "✓", north: "✗", south: "✓", hours: "10:00–12:10, 12:50–17:30" },
+];
+
+const RECEPTION = "https://www.jrkyushu.co.jp/english/railpass/how_to_purchase/reception_place.html";
+const HOW_TO_BUY = "https://www.jrkyushu.co.jp/english/railpass/howtopurchase_index.html";
 
 /** Table — what changed. First row is the conclusion. */
 const changeRows = [
@@ -263,23 +318,23 @@ const coverageRows = [
 const faqItems = [
   {
     q: "How much is the JR Kyushu Rail Pass in 2026?",
-    a: "All Kyushu is ¥22,000 for 3 days, ¥24,000 for 5 and ¥26,000 for 7; Northern Kyushu ¥15,000 for 3 days and ¥17,000 for 5; Southern Kyushu ¥12,000 for 3 days (JR Kyushu, checked 1 December 2026; children 6–11 half). These prices have applied since 1 April 2025, and JR Kyushu's own Rail Pass Online Booking sells each one for ¥1,000 less.",
+    a: "All Kyushu is ¥22,000 for 3 days, ¥24,000 for 5 and ¥26,000 for 7; the Northern Kyushu pass ¥15,000 for 3 days and ¥17,000 for 5; Southern Kyushu ¥12,000 for 3 days (JR Kyushu, checked 9 December 2026; children 6–11 half). These prices have applied since 1 April 2025 and did not change on 1 October 2026, when only the nationwide Japan Rail Pass rose; JR Kyushu's own Rail Pass Online Booking sells each one for ¥1,000 less.",
   },
   {
-    q: "Can you ride the Yufuin no Mori with the JR Kyushu Rail Pass?",
+    q: "All Kyushu or Northern Kyushu pass — which one?",
+    a: "Buy All Kyushu (from ¥22,000) if the route includes Kagoshima-Chuo or Miyazaki, for example a Hakata ⇄ Kagoshima-Chuo shinkansen return. Buy the Northern Kyushu pass (¥15,000 for 3 days) for Fukuoka, Beppu, Yufuin, Nagasaki, Saga and Kumamoto; it covers the Kyushu Shinkansen only as far as Kumamoto.",
+  },
+  {
+    q: "Is the JR Kyushu Pass worth it?",
+    a: "Yes for two long returns: Hakata ⇄ Nagasaki plus Hakata ⇄ Yufuin is ¥25,240 at JR Kyushu's regular fares against ¥15,000 for the 3-day Northern pass, and a Hakata ⇄ Kagoshima-Chuo return (¥23,900) beats the ¥22,000 All Kyushu pass by ¥1,900. A single Nagasaki or Yufuin return (¥12,980 or ¥12,260) is cheaper on tickets.",
+  },
+  {
+    q: "Can you ride the Yufuin no Mori with the JR Kyushu Pass?",
     a: "Yes, with the All Kyushu or Northern Kyushu pass; the Southern pass does not cover it. Every seat on the Yufuin no Mori is reserved: the seat is free and unlimited on All Kyushu and uses one of the six free reservations on Northern Kyushu. Without a pass, Hakata to Yufuin costs ¥6,130 one way at JR Kyushu's regular reserved-seat fare.",
   },
   {
-    q: "Did the JR Kyushu Rail Pass price change on 1 October 2026?",
-    a: "No. The price revision of 1 October 2026 is for the nationwide Japan Rail Pass (7 days ¥50,000 → ¥53,000), announced by the JR Group on 9 April 2026. The JR Kyushu Rail Pass keeps the prices set on 1 April 2025: Northern Kyushu ¥15,000 and All Kyushu ¥22,000 for 3 days.",
-  },
-  {
-    q: "Is the Northern Kyushu Pass worth it?",
-    a: "Yes if the 3 days include Yufuin or Beppu and a Nagasaki return: Hakata → Yufuin → Beppu → Hakata plus Hakata ⇄ Nagasaki is ¥26,020 on JR Kyushu's regular fares against ¥15,000 for the pass. For the Yufuin and Beppu loop alone (¥13,040 on the JR legs), single tickets are cheaper.",
-  },
-  {
-    q: "Where can I buy the official JR Kyushu Rail Pass?",
-    a: "On JR Kyushu's own JR KYUSHU RAIL PASS Online Booking (¥1,000 less than the station price), at JR Kyushu ticket offices in Kyushu, or through overseas agencies JR Kyushu names, including JTB, Nippon Travel Agency, JALPAK, KKday, Klook and Ctrip. It is only for non-Japanese passport holders on a temporary visitor stay.",
+    q: "Where do you buy and exchange the JR Kyushu Rail Pass?",
+    a: "Buy it on JR Kyushu's JR KYUSHU RAIL PASS Online Booking (¥1,000 less), as a voucher from overseas agencies JR Kyushu names (including JTB, JALPAK, KKday, Klook and Ctrip), or at a JR Kyushu counter after arrival. Every pass is collected at a designated JR Kyushu counter with the passport: Hakata (7:00–22:00) and the Fukuoka Airport exchange counter (9:00–17:00) handle All Kyushu and Northern passes.",
   },
 ];
 
@@ -317,7 +372,7 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "JR Kyushu Rail Pass",
+                  name: TITLE,
                   item: "https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass",
                 },
               ],
@@ -366,7 +421,7 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>JR Kyushu Rail Pass</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -374,12 +429,10 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            JR Kyushu Rail Pass 2026: <br />All Kyushu, Northern &amp; Southern Prices After 1 October
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            The three passes side by side, what the 1 October 2026 revision did and did not change, and the
-            break-even against JR Kyushu&apos;s own fares to Yufuin, Beppu, Nagasaki and Kagoshima.
+            The three passes by 3, 5 and 7 days, which one fits your route, the break-even against JR Kyushu&apos;s
+            own fares to Kagoshima, Nagasaki and Yufuin, and where to exchange the voucher.
           </p>
           <div className={styles.heroBadges}>
             {[`Prices checked ${CHECKED}`, "Official JR Kyushu figures", "Break-even on real routes"].map((t) => (
@@ -427,13 +480,13 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>JR Kyushu Rail Pass</strong> costs <strong>¥15,000 / ¥17,000</strong> for 3 / 5 days of
-              Northern Kyushu, <strong>¥22,000 / ¥24,000 / ¥26,000</strong> for 3 / 5 / 7 days of All Kyushu and{" "}
-              <strong>¥12,000</strong> for 3 days of Southern Kyushu, the same prices as before 1 October 2026 (JR
-              Kyushu, checked {CHECKED}). The 1 October 2026 price revision raised only the nationwide Japan Rail Pass,
-              from ¥50,000 to ¥53,000 for 7 days; the Kyushu passes last rose on 1 April 2025, by ¥1,000 to ¥3,000.
-              JR Kyushu&apos;s own online booking sells each pass for ¥1,000 less than stations, and Klook sells the
-              same pass as a voucher.
+              The <strong>JR Kyushu Rail Pass</strong> costs <strong>¥22,000 / ¥24,000 / ¥26,000</strong> for 3 / 5 /
+              7 days of All Kyushu, <strong>¥15,000 / ¥17,000</strong> for 3 / 5 days of the Northern Kyushu pass and{" "}
+              <strong>¥12,000</strong> for 3 days of Southern Kyushu, with children 6–11 at half price (JR Kyushu,
+              checked {CHECKED}). Buy <strong>All Kyushu</strong> if you ride Hakata ⇄ Kagoshima-Chuo and back
+              (¥23,900 on tickets), and the <strong>Northern Kyushu pass</strong> for Fukuoka, Beppu, Yufuin and
+              Nagasaki. The prices are unchanged since 1 April 2025 — the 1 October 2026 rise was the nationwide Japan
+              Rail Pass only — and JR Kyushu&apos;s own online booking sells each pass for ¥1,000 less.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink
@@ -473,7 +526,7 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Pass", "Days", "Adult (station / agency)", "Adult (JR Kyushu online booking)", "Child (6–11)", "Area"].map((h) => (
+                    {["Pass", "3 days (adult / child)", "5 days (adult / child)", "7 days (adult / child)", "Adult, JR Kyushu online booking"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -482,11 +535,10 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
                   {priceRows.map((row) => (
                     <tr key={row.pass}>
                       <td className={styles.tdProvider}>{row.pass}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.days}</td>
-                      <td className={styles.tdPrice}>{row.adult}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.online}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.child}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.area}</td>
+                      <td className={styles.tdPrice}>{row.d3}</td>
+                      <td className={styles.tdPrice}>{row.d5}</td>
+                      <td className={styles.tdPrice}>{row.d7}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.online}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -502,8 +554,65 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             <a href={GUIDEBOOK} target="_blank" rel="noopener" style={sourceLink}>
               JR Kyushu&apos;s rail pass guidebook
             </a>{" "}
-            (dated 1 April 2026). JR Kyushu also sells a 2-day JR Kyushu Mobile Pass for Fukuoka and its suburbs at
-            ¥3,500.
+            (dated 1 April 2026). Children are 6–11; the days run consecutively. JR Kyushu also sells a 2-day JR
+            Kyushu Mobile Pass for Fukuoka and its suburbs at ¥3,500.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Pass", "Area"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {areaRows.map((row) => (
+                    <tr key={row.pass}>
+                      <td className={styles.tdProvider}>{row.pass}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.area}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.5rem" }}>
+            Does it pay for itself? One-way regular fare × the rides you take, against the cheapest pass that covers
+            them:
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Trip", "One-way regular fare", "Rides", "Tickets total", "Pass", "Result"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {breakEvenRows.map((row) => (
+                    <tr key={row.trip}>
+                      <td className={styles.tdProvider}>{row.trip}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.rides}</td>
+                      <td className={styles.tdPrice}>{row.total}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.pass}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.result}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED_ISO}. Regular adult fares (ticket plus reserved seat, normal season) from{" "}
+            <a href={FARE_SOURCE} target="_blank" rel="noopener" style={sourceLink}>
+              JR Kyushu&apos;s April 2025 fare revision guidebook
+            </a>{" "}
+            ({FARE_SOURCE}); pass prices from {OFFICIAL}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrKyushuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -614,12 +723,12 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
         {/* Which pass */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Which pass</span>
-          <h2 className={styles.sectionTitle}>Is the Northern Kyushu Pass Worth It?</h2>
+          <h2 className={styles.sectionTitle}>All Kyushu or Northern Kyushu Pass — Which One?</h2>
           <p className={styles.bodyText}>
-            Yes for a 3-day trip that adds a Nagasaki return to Yufuin and Beppu: those JR journeys cost ¥26,020 at
-            regular fares against ¥15,000 for the Northern Kyushu pass. <strong>All Kyushu</strong> (¥22,000 for 3
-            days) is the one to buy as soon as Kagoshima-Chuo or Miyazaki is on the route — a Hakata ⇄ Kagoshima-Chuo
-            return alone is ¥23,900 on regular tickets.
+            <strong>All Kyushu</strong> (¥22,000 for 3 days) as soon as Kagoshima-Chuo or Miyazaki is on the route —
+            a Hakata ⇄ Kagoshima-Chuo return alone is ¥23,900 on regular tickets. The <strong>Northern Kyushu
+            pass</strong> (¥15,000 for 3 days) for Fukuoka, Beppu, Yufuin and Nagasaki: a 3-day trip that adds a
+            Nagasaki return to Yufuin and Beppu costs ¥26,020 at regular fares.
           </p>
           <p className={styles.bodyText}>
             In detail: <strong>Northern Kyushu</strong> if your trip is Fukuoka plus Nagasaki, Yufuin, Beppu, Saga or Kumamoto.{" "}
@@ -632,6 +741,17 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             Yufuin no Mori — is Northern. South of it — the shinkansen to Kagoshima-Chuo — is Southern. Riding Hakata
             to Kagoshima in one go needs All Kyushu.
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrKyushuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              JR Kyushu Rail Pass (All, Northern, Southern) →
+            </KlookLink>
+            <KlookLink href={yufuinBeppuNoMoriTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Yufuin &amp; Beppu day tour from Fukuoka →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Klook Japan eSIM →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Break-even */}
@@ -792,7 +912,7 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
         {/* Reservations */}
         <section className={styles.comparisonSection} id="seats">
           <span className={styles.sectionLabel}>Yufuin no Mori &amp; seats</span>
-          <h2 className={styles.sectionTitle}>Can You Ride the Yufuin no Mori With the JR Kyushu Rail Pass?</h2>
+          <h2 className={styles.sectionTitle}>Can You Ride the Yufuin no Mori With the JR Kyushu Pass?</h2>
           <p className={styles.bodyText}>
             Yes — the All Kyushu and Northern Kyushu passes cover the Yufuin no Mori, the Southern pass does not. Every
             seat on it is reserved, so book one: free and unlimited on All Kyushu, one of six free reservations on
@@ -843,12 +963,55 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
         {/* Buying */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Buying it</span>
-          <h2 className={styles.sectionTitle}>Where to Buy the Official JR Kyushu Rail Pass?</h2>
+          <h2 className={styles.sectionTitle}>Where Do You Buy and Exchange the JR Kyushu Rail Pass?</h2>
           <p className={styles.bodyText}>
-            JR Kyushu sells it on its rail pass online booking site (¥1,000 below the station price), through overseas travel agencies — it names JTB,
-            Nippon Travel Agency, JALPAK, KKday, Klook and Ctrip — and at JR Kyushu ticket offices (Midori-no-madoguchi)
-            in Kyushu. It is for non-Japanese passport holders on a temporary visitor stay who live outside Japan. Carry
-            the passport when you ride; only the buyer can use the pass.
+            Buy it on JR Kyushu&apos;s rail pass online booking site (¥1,000 below the station price), as a voucher
+            from overseas travel agencies — JR Kyushu names JTB, Nippon Travel Agency, JALPAK, KKday, Klook and Ctrip —
+            or at a JR Kyushu counter after you arrive (cash, card or Alipay). Every version is then collected at a
+            designated JR Kyushu counter: Hakata and the Fukuoka Airport exchange counter handle All Kyushu and
+            Northern passes, Kagoshima-Chuo and Miyazaki handle All Kyushu and Southern.
+          </p>
+          <p className={styles.bodyText}>
+            Bring the passport of everyone using a pass (a photo or copy is not accepted) with the temporary-visitor
+            stamp or seal from arrival. Online buyers also bring the credit card used and the QR-code exchange
+            order; agency vouchers are valid for three months from issue. The pass is for non-Japanese passport
+            holders living outside Japan, and only the buyer can use it.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Exchange counter", "All Kyushu", "Northern", "Southern", "Hours (daily)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {exchangeRows.map((row) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider}>{row.place}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.all}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.north}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.south}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.hours}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED_ISO} on{" "}
+            <a href={RECEPTION} target="_blank" rel="noopener" style={sourceLink}>
+              JR Kyushu&apos;s pass reception places
+            </a>{" "}
+            ({RECEPTION}) and{" "}
+            <a href={HOW_TO_BUY} target="_blank" rel="noopener" style={sourceLink}>
+              how to purchase
+            </a>{" "}
+            ({HOW_TO_BUY}). The Fukuoka Airport counter only exchanges passes bought from an agency or online, and
+            issues seat tickets.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrKyushuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>

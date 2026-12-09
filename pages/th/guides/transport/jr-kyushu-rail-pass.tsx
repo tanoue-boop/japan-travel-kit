@@ -45,15 +45,16 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // names คิวชูเหนือ / คิวชูทั้งหมด / คิวชูใต้ follow the Thai wording in those results.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 6 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// Re-synced with the English page on 2026-12-09 (task jtk-20261209-R02): new title/H1, price table
+// by 3/5/7 days, area and break-even tables, exchange counters, "which pass" CTA row and FAQ.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/jr-kyushu-rail-pass";
-const TITLE = "JR Kyushu Rail Pass 2026: ราคาพาสรถไฟคิวชู หลัง 1 ต.ค. (ไม่เปลี่ยน)";
-const H1 = "JR Kyushu Rail Pass 2026: ราคาคิวชูทั้งหมด คิวชูเหนือ และคิวชูใต้ หลังวันที่ 1 ตุลาคม";
+const TITLE = "JR Kyushu Rail Pass 2026: ราคาทุกแบบ";
 const DESC =
-  "พาสรถไฟคิวชู JR Kyushu Rail Pass หลัง 1 ต.ค. 2026: คิวชูเหนือ 3 วัน ¥15,000 คิวชูทั้งหมด 3 วัน ¥22,000 คิวชูใต้ ¥12,000 ราคาเดิม มีเพียง JR Pass ทั่วประเทศที่ขึ้นราคา";
+  "ทั้งคิวชู 3/5/7 วัน ¥22,000–¥26,000 เหนือ ¥15,000/¥17,000 ใต้ ¥12,000 แบบไหนคุ้ม";
 
-const CHECKED_ISO = "2026-12-01";
+const CHECKED_ISO = "2026-12-09";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL = "https://www.jrkyushu.co.jp/english/railpass/railpass.html";
 const GUIDEBOOK = "https://www.jrkyushu.co.jp/english/pdf/railpass_guidebook.pdf";
@@ -72,41 +73,79 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const sourceLink = { color: "var(--text)", fontWeight: 600 } as const;
 const muted = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
-/** ตาราง 1: พาส 3 แบบ (รายการของ JR Kyushu) แถวแรกคือคำแนะนำ */
+/**
+ * ตาราง 1: ประเภท × 3 / 5 / 7 วัน × ผู้ใหญ่ / เด็ก (รายการของ JR Kyushu) แถวแรกคือคำแนะนำ
+ * ช่องเป็น "ผู้ใหญ่ / เด็ก" และ "—" เมื่อ JR Kyushu ไม่ได้ขายจำนวนวันนั้น
+ */
 const priceRows = [
   {
-    pass: "แนะนำ: ฟุกุโอกะ → ยูฟุอิน → เบปปุ (และนางาซากิ) = คิวชูเหนือ",
-    days: "3 วัน",
-    adult: "¥15,000",
-    online: "¥14,000",
-    child: "¥7,500",
-    area: "ถ้าเพิ่มคาโกชิมะจูโอหรือมิยาซากิ ต้องใช้คิวชูทั้งหมด",
+    pass: "แนะนำ: ฮากาตะ ⇄ คาโกชิมะจูโอ = คิวชูทั้งหมด ส่วนฟุกุโอกะ เบปปุ ยูฟุอิน นางาซากิ = พาสคิวชูเหนือ",
+    d3: "ทั้งหมด ¥22,000 · เหนือ ¥15,000",
+    d5: "ทั้งหมด ¥24,000 · เหนือ ¥17,000",
+    d7: "ทั้งหมด ¥26,000",
+    online: "จองออนไลน์กับ JR Kyushu ถูกกว่า ¥1,000",
   },
   {
-    pass: "คิวชูเหนือ (ฟุกุโอกะ ยูฟุอิน นางาซากิ)",
-    days: "3 วัน / 5 วัน",
-    adult: "¥15,000 / ¥17,000",
-    online: "¥14,000 / ¥16,000",
-    child: "¥7,500 / ¥8,500",
-    area: "ฟุกุโอกะ ซากะ นางาซากิ โออิตะ (ยูฟุอิน เบปปุ) และคุมาโมโตะ ชินคันเซ็นคิวชูเฉพาะช่วงฮากาตะ–คุมาโมโตะ",
-  },
-  {
-    pass: "คิวชูทั้งหมด (ฮากาตะ ⇄ คาโกชิมะจูโอ)",
-    days: "3 / 5 / 7 วัน",
-    adult: "¥22,000 / ¥24,000 / ¥26,000",
+    pass: "พาสคิวชูทั้งหมด",
+    d3: "¥22,000 / ¥11,000",
+    d5: "¥24,000 / ¥12,000",
+    d7: "¥26,000 / ¥13,000",
     online: "¥21,000 / ¥23,000 / ¥25,000",
-    child: "¥11,000 / ¥12,000 / ¥13,000",
-    area: "JR Kyushu ทุกสาย รวมชิโมโนเซกิ และชินคันเซ็นคิวชูตลอดสายฮากาตะ–คาโกชิมะจูโอ",
   },
   {
-    pass: "คิวชูใต้",
-    days: "3 วัน",
-    adult: "¥12,000",
+    pass: "พาสคิวชูเหนือ",
+    d3: "¥15,000 / ¥7,500",
+    d5: "¥17,000 / ¥8,500",
+    d7: "—",
+    online: "¥14,000 / ¥16,000",
+  },
+  {
+    pass: "พาสคิวชูใต้",
+    d3: "¥12,000 / ¥6,000",
+    d5: "—",
+    d7: "—",
     online: "¥11,000",
-    child: "¥6,000",
-    area: "คุมาโมโตะ โออิตะ มิยาซากิ และคาโกชิมะ ทางใต้ของคุมาโมโตะและโออิตะ ชินคันเซ็นคิวชูเฉพาะช่วงคุมาโมโตะ–คาโกชิมะจูโอ",
   },
 ];
+
+/** ตาราง 1b: พื้นที่ของพาสแต่ละแบบ */
+const areaRows = [
+  { pass: "คิวชูทั้งหมด", area: "JR Kyushu ทุกสาย รวมชิโมโนเซกิ ชินคันเซ็นคิวชูตลอดสายฮากาตะ–คาโกชิมะจูโอ และชินคันเซ็นนิชิคิวชูไปนางาซากิ" },
+  { pass: "คิวชูเหนือ", area: "ฟุกุโอกะ ซากะ นางาซากิ โออิตะ (ยูฟุอิน เบปปุ) และคุมาโมโตะ ชินคันเซ็นคิวชูเฉพาะช่วงฮากาตะ–คุมาโมโตะ รวมชินคันเซ็นนิชิคิวชู" },
+  { pass: "คิวชูใต้", area: "คุมาโมโตะ โออิตะ มิยาซากิ และคาโกชิมะ ทางใต้ของคุมาโมโตะและโออิตะ ชินคันเซ็นคิวชูเฉพาะช่วงคุมาโมโตะ–คาโกชิมะจูโอ" },
+];
+
+/** ตาราง 1c: ค่าโดยสารปกติเที่ยวเดียว × จำนวนเที่ยว เทียบกับพาส แถวแรกคือข้อสรุป */
+const breakEvenRows = [
+  {
+    trip: "แนะนำ: ไปกลับระยะไกลเที่ยวเดียวคุ้มเฉพาะคิวชูทั้งหมด (คาโกชิมะ) ส่วนพาสคิวชูเหนือต้องไปกลับ 2 เที่ยว",
+    fare: "—",
+    rides: "—",
+    total: "—",
+    pass: "—",
+    result: "นางาซากิ + ยูฟุอิน ไปกลับ: พาสประหยัด ¥10,240",
+  },
+  { trip: "ฮากาตะ ⇄ คาโกชิมะจูโอ (ชินคันเซ็นคิวชู)", fare: "¥11,950", rides: "× 2", total: "¥23,900", pass: "คิวชูทั้งหมด 3 วัน ¥22,000", result: "✓ พาสประหยัด ¥1,900" },
+  { trip: "ฮากาตะ ⇄ นางาซากิ (Relay Kamome + ชินคันเซ็นนิชิคิวชู)", fare: "¥6,490", rides: "× 2", total: "¥12,980", pass: "คิวชูเหนือ 3 วัน ¥15,000", result: "✗ ซื้อตั๋วแยกถูกกว่า ¥2,020" },
+  { trip: "ฮากาตะ ⇄ ยูฟุอิน (Yufuin no Mori)", fare: "¥6,130", rides: "× 2", total: "¥12,260", pass: "คิวชูเหนือ 3 วัน ¥15,000", result: "✗ ซื้อตั๋วแยกถูกกว่า ¥2,740" },
+  { trip: "ฮากาตะ ⇄ นางาซากิ และฮากาตะ ⇄ ยูฟุอิน", fare: "¥6,490 + ¥6,130", rides: "× 2 แต่ละเส้นทาง", total: "¥25,240", pass: "คิวชูเหนือ 3 วัน ¥15,000", result: "✓ พาสประหยัด ¥10,240" },
+];
+
+/** ตาราง: จุดแลกหรือซื้อพาสในคิวชู แถวแรกคือข้อสรุป */
+const exchangeRows = [
+  { place: "แนะนำ: ถ้าบินเข้าฟุกุโอกะ ให้แลกที่สนามบินหรือฮากาตะ", all: "✓", north: "✓", south: "✗", hours: "สนามบินฟุกุโอกะ 9:00–17:00 · ฮากาตะ 7:00–22:00" },
+  { place: "ฮากาตะ (ช่อง 2 และ 3 ข้างประตู Central Gate รองรับภาษาต่างประเทศ)", all: "✓", north: "✓", south: "✗", hours: "7:00–22:00" },
+  { place: "JR KYUSHU RAIL PASS Exchange Counter สนามบินฟุกุโอกะ (แลกเท่านั้น)", all: "✓", north: "✓", south: "✗", hours: "9:00–17:00" },
+  { place: "โคคุระ ซากะ นางาซากิ", all: "✓", north: "✓", south: "✗", hours: "7:00–21:00" },
+  { place: "โมจิโกะ ซาเซโบะ", all: "✓", north: "✓", south: "✗", hours: "7:30–19:00" },
+  { place: "เบปปุ", all: "✓", north: "✓", south: "✗", hours: "7:00–19:00" },
+  { place: "โออิตะ คุมาโมโตะ", all: "✓", north: "✓", south: "✓", hours: "7:00–21:00" },
+  { place: "คาโกชิมะจูโอ มิยาซากิ", all: "✓", north: "✗", south: "✓", hours: "7:00–21:00" },
+  { place: "สนามบินมิยาซากิ", all: "✓", north: "✗", south: "✓", hours: "10:00–12:10, 12:50–17:30" },
+];
+
+const RECEPTION = "https://www.jrkyushu.co.jp/english/railpass/how_to_purchase/reception_place.html";
+const HOW_TO_BUY = "https://www.jrkyushu.co.jp/english/railpass/howtopurchase_index.html";
 
 /** ตาราง: อะไรเปลี่ยนไป แถวแรกคือข้อสรุป */
 const changeRows = [
@@ -224,23 +263,23 @@ const coverageRows = [
 const faqItems: FaqItem[] = [
   {
     q: "JR Kyushu Rail Pass ปี 2026 ราคาเท่าไร",
-    a: "คิวชูทั้งหมด 3 วัน ¥22,000, 5 วัน ¥24,000 และ 7 วัน ¥26,000 คิวชูเหนือ 3 วัน ¥15,000 และ 5 วัน ¥17,000 คิวชูใต้ 3 วัน ¥12,000 (ตรวจสอบข้อมูลจาก JR Kyushu เมื่อ 1 ธันวาคม 2026 เด็กอายุ 6–11 ปีครึ่งราคา) ราคานี้ใช้ตั้งแต่ 1 เมษายน 2025 และ Rail Pass Online Booking ของ JR Kyushu ขายถูกกว่าแบบละ ¥1,000",
+    a: "คิวชูทั้งหมด 3 วัน ¥22,000, 5 วัน ¥24,000 และ 7 วัน ¥26,000 พาสคิวชูเหนือ 3 วัน ¥15,000 และ 5 วัน ¥17,000 คิวชูใต้ 3 วัน ¥12,000 (ตรวจสอบข้อมูลจาก JR Kyushu เมื่อ 9 ธันวาคม 2026 เด็กอายุ 6–11 ปีครึ่งราคา) ราคานี้ใช้ตั้งแต่ 1 เมษายน 2025 และไม่เปลี่ยนในวันที่ 1 ตุลาคม 2026 ซึ่งมีเพียง Japan Rail Pass ทั่วประเทศที่ขึ้นราคา ส่วน Rail Pass Online Booking ของ JR Kyushu เองขายถูกกว่าแบบละ ¥1,000",
+  },
+  {
+    q: "คิวชูทั้งหมดหรือพาสคิวชูเหนือ เลือกแบบไหนดี",
+    a: "ซื้อคิวชูทั้งหมด (เริ่มต้น ¥22,000) ถ้าเส้นทางมีคาโกชิมะจูโอหรือมิยาซากิ เช่น ชินคันเซ็นฮากาตะ ⇄ คาโกชิมะจูโอไปกลับ ซื้อพาสคิวชูเหนือ (3 วัน ¥15,000) สำหรับฟุกุโอกะ เบปปุ ยูฟุอิน นางาซากิ ซากะ และคุมาโมโตะ พาสนี้ใช้กับชินคันเซ็นคิวชูได้ถึงคุมาโมโตะเท่านั้น",
+  },
+  {
+    q: "พาส JR Kyushu คุ้มไหม",
+    a: "คุ้มถ้าไปกลับระยะไกล 2 เที่ยว ฮากาตะ ⇄ นางาซากิ บวกฮากาตะ ⇄ ยูฟุอิน รวม ¥25,240 ตามค่าโดยสารปกติของ JR Kyushu เทียบกับพาสคิวชูเหนือ 3 วัน ¥15,000 และฮากาตะ ⇄ คาโกชิมะจูโอไปกลับ (¥23,900) แพงกว่าพาสคิวชูทั้งหมด ¥22,000 อยู่ ¥1,900 ถ้าไปกลับนางาซากิหรือยูฟุอินแค่เที่ยวเดียว (¥12,980 หรือ ¥12,260) ซื้อตั๋วแยกจะถูกกว่า",
   },
   {
     q: "ใช้ JR Kyushu Rail Pass นั่ง Yufuin no Mori ได้ไหม",
     a: "ได้ ใช้ได้กับพาสคิวชูทั้งหมดและคิวชูเหนือ แต่พาสคิวชูใต้ใช้ไม่ได้ Yufuin no Mori เป็นแบบระบุที่นั่งทั้งขบวน คิวชูทั้งหมดจองฟรีไม่จำกัด ส่วนคิวชูเหนือใช้ 1 ใน 6 ครั้งของการจองฟรี ถ้าไม่มีพาส ฮากาตะไปยูฟุอินราคาเที่ยวเดียว ¥6,130 ตามค่าโดยสารแบบระบุที่นั่งปกติของ JR Kyushu",
   },
   {
-    q: "JR Kyushu Rail Pass เปลี่ยนราคาวันที่ 1 ตุลาคม 2026 หรือไม่",
-    a: "ไม่เปลี่ยน การปรับราคาวันที่ 1 ตุลาคม 2026 เป็นของ Japan Rail Pass ทั่วประเทศ (7 วัน ¥50,000 → ¥53,000) ซึ่ง JR Group ประกาศเมื่อ 9 เมษายน 2026 ส่วน JR Kyushu Rail Pass ยังใช้ราคาที่กำหนดเมื่อ 1 เมษายน 2025 คือ 3 วัน คิวชูเหนือ ¥15,000 และคิวชูทั้งหมด ¥22,000",
-  },
-  {
-    q: "พาสคิวชูเหนือคุ้มไหม",
-    a: "คุ้มถ้า 3 วันนั้นมียูฟุอินหรือเบปปุ และนางาซากิไปกลับ ฮากาตะ → ยูฟุอิน → เบปปุ → ฮากาตะ รวมกับฮากาตะ ⇄ นางาซากิ เท่ากับ ¥26,020 ตามค่าโดยสารปกติของ JR Kyushu ส่วนพาสราคา ¥15,000 ถ้าเที่ยวแค่วงยูฟุอินและเบปปุ (ช่วง JR รวม ¥13,040) ซื้อตั๋วแยกจะถูกกว่า",
-  },
-  {
-    q: "ซื้อ JR Kyushu Rail Pass ของแท้ได้ที่ไหน",
-    a: "ซื้อได้ที่ JR KYUSHU RAIL PASS Online Booking ของ JR Kyushu เอง (ถูกกว่าราคาสถานี ¥1,000) ที่ช่องขายตั๋ว JR Kyushu ในคิวชู หรือผ่านบริษัททัวร์ต่างประเทศที่ JR Kyushu ระบุชื่อ เช่น JTB, Nippon Travel Agency, JALPAK, KKday, Klook และ Ctrip พาสนี้ใช้ได้เฉพาะผู้ถือหนังสือเดินทางต่างชาติที่เข้าญี่ปุ่นแบบพำนักระยะสั้น (Temporary Visitor)",
+    q: "ซื้อและแลก JR Kyushu Rail Pass ได้ที่ไหน",
+    a: "ซื้อได้ที่ JR KYUSHU RAIL PASS Online Booking ของ JR Kyushu (ถูกกว่า ¥1,000) ซื้อเป็นใบแลกจากบริษัททัวร์ต่างประเทศที่ JR Kyushu ระบุชื่อ (เช่น JTB, JALPAK, KKday, Klook และ Ctrip) หรือซื้อที่ช่องขายตั๋ว JR Kyushu หลังเดินทางถึง พาสทุกแบบต้องรับที่ช่องของ JR Kyushu ที่กำหนดโดยแสดงหนังสือเดินทาง ฮากาตะ (7:00–22:00) และจุดแลกพาสสนามบินฟุกุโอกะ (9:00–17:00) รับพาสคิวชูทั้งหมดและคิวชูเหนือ",
   },
 ];
 
@@ -315,7 +354,7 @@ const tours = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.th, { label: "JR Kyushu Rail Pass" }];
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: TITLE }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -360,9 +399,9 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
-          <h1 className={styles.heroTitle}>{H1}</h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            เทียบพาส 3 แบบ สิ่งที่การปรับราคาวันที่ 1 ตุลาคม 2026 เปลี่ยนและไม่เปลี่ยน และจุดที่พาสเริ่มคุ้มเมื่อเทียบกับค่าโดยสารของ JR Kyushu ไปยูฟุอิน เบปปุ นางาซากิ และคาโกชิมะ
+            ราคาพาส 3 แบบตามจำนวนวัน 3, 5 และ 7 วัน แบบไหนเหมาะกับเส้นทางของคุณ จุดคุ้มทุนเมื่อเทียบกับค่าโดยสารของ JR Kyushu เองไปคาโกชิมะ นางาซากิ และยูฟุอิน และจุดแลกใบยืนยันเป็นพาส
           </p>
           <div className={styles.heroBadges}>
             {[`ตรวจสอบราคาเมื่อ ${CHECKED}`, "ตัวเลขจาก JR Kyushu อย่างเป็นทางการ", "คำนวณความคุ้มค่าจากเส้นทางจริง"].map((t) => (
@@ -401,7 +440,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR Kyushu Rail Pass</strong> (พาสรถไฟคิวชู) ราคา <strong>¥15,000 / ¥17,000</strong> สำหรับคิวชูเหนือ 3 / 5 วัน <strong>¥22,000 / ¥24,000 / ¥26,000</strong> สำหรับคิวชูทั้งหมด 3 / 5 / 7 วัน และ <strong>¥12,000</strong> สำหรับคิวชูใต้ 3 วัน เท่ากับราคาก่อนวันที่ 1 ตุลาคม 2026 (ตรวจสอบข้อมูลจาก JR Kyushu เมื่อ {CHECKED}) การปรับราคาวันที่ 1 ตุลาคม 2026 ขึ้นราคาเฉพาะ Japan Rail Pass ทั่วประเทศ จาก ¥50,000 เป็น ¥53,000 สำหรับ 7 วัน ส่วนพาสคิวชูขึ้นราคาครั้งล่าสุดเมื่อ 1 เมษายน 2025 ครั้งละ ¥1,000 ถึง ¥3,000 การจองออนไลน์ของ JR Kyushu เองขายถูกกว่าสถานีแบบละ ¥1,000 และ Klook ขายพาสเดียวกันในรูปแบบใบยืนยันการจอง
+              <strong>JR Kyushu Rail Pass</strong> (พาสรถไฟคิวชู) ราคา <strong>¥22,000 / ¥24,000 / ¥26,000</strong> สำหรับคิวชูทั้งหมด 3 / 5 / 7 วัน <strong>¥15,000 / ¥17,000</strong> สำหรับพาสคิวชูเหนือ 3 / 5 วัน และ <strong>¥12,000</strong> สำหรับคิวชูใต้ 3 วัน เด็กอายุ 6–11 ปีครึ่งราคา (ตรวจสอบข้อมูลจาก JR Kyushu เมื่อ {CHECKED}) ซื้อ<strong>คิวชูทั้งหมด</strong>ถ้านั่งฮากาตะ ⇄ คาโกชิมะจูโอไปกลับ (ซื้อตั๋วแยก ¥23,900) และซื้อ<strong>พาสคิวชูเหนือ</strong>สำหรับฟุกุโอกะ เบปปุ ยูฟุอิน และนางาซากิ ราคานี้ไม่เปลี่ยนตั้งแต่ 1 เมษายน 2025 การขึ้นราคาวันที่ 1 ตุลาคม 2026 เป็นของ Japan Rail Pass ทั่วประเทศเท่านั้น และการจองออนไลน์ของ JR Kyushu เองขายพาสแต่ละแบบถูกกว่า ¥1,000
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -421,22 +460,50 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             ผู้ใหญ่ ¥12,000 ถึง ¥26,000 ขึ้นอยู่กับพื้นที่และจำนวนวัน เด็กอายุ 6–11 ปีครึ่งราคา ถ้าไปฟุกุโอกะ ยูฟุอิน และเบปปุ ให้ซื้อ<strong>พาสคิวชูเหนือ</strong> (3 วัน ¥15,000, 5 วัน ¥17,000) ส่วนชินคันเซ็นฮากาตะ ⇄ คาโกชิมะจูโอไปกลับต้องใช้<strong>คิวชูทั้งหมด</strong> เริ่มต้น ¥22,000
           </p>
-          <Table head={["พาส", "จำนวนวัน", "ผู้ใหญ่ (สถานี / บริษัททัวร์)", "ผู้ใหญ่ (จองออนไลน์กับ JR Kyushu)", "เด็ก (6–11 ปี)", "พื้นที่"]}>
+          <Table head={["พาส", "3 วัน (ผู้ใหญ่ / เด็ก)", "5 วัน (ผู้ใหญ่ / เด็ก)", "7 วัน (ผู้ใหญ่ / เด็ก)", "ผู้ใหญ่ จองออนไลน์กับ JR Kyushu"]}>
             {priceRows.map((row) => (
               <tr key={row.pass}>
                 <td className={styles.tdProvider}>{row.pass}</td>
-                <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.days}</td>
-                <td className={styles.tdPrice}>{row.adult}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.online}</td>
-                <td style={{ fontSize: "0.88rem" }}>{row.child}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.area}</td>
+                <td className={styles.tdPrice}>{row.d3}</td>
+                <td className={styles.tdPrice}>{row.d5}</td>
+                <td className={styles.tdPrice}>{row.d7}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.online}</td>
               </tr>
             ))}
           </Table>
           <p className={styles.bodyText} style={muted}>
             ตรวจสอบข้อมูลจาก{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>หน้าพาสของ JR Kyushu</a> ({OFFICIAL}) และราคาจองออนไลน์ใน{" "}
-            <a href={GUIDEBOOK} target="_blank" rel="noopener" style={sourceLink}>คู่มือพาสของ JR Kyushu</a> (ฉบับวันที่ 1 เมษายน 2026) เมื่อ {CHECKED_ISO} JR Kyushu ยังขาย JR Kyushu Mobile Pass 2 วันสำหรับฟุกุโอกะและบริเวณใกล้เคียงในราคา ¥3,500
+            <a href={GUIDEBOOK} target="_blank" rel="noopener" style={sourceLink}>คู่มือพาสของ JR Kyushu</a> (ฉบับวันที่ 1 เมษายน 2026) เมื่อ {CHECKED_ISO} เด็กหมายถึงอายุ 6–11 ปี และวันใช้งานต้องต่อเนื่องกัน JR Kyushu ยังขาย JR Kyushu Mobile Pass 2 วันสำหรับฟุกุโอกะและบริเวณใกล้เคียงในราคา ¥3,500
+          </p>
+          <div style={{ marginTop: "1rem" }}>
+            <Table head={["พาส", "พื้นที่"]}>
+              {areaRows.map((row) => (
+                <tr key={row.pass}>
+                  <td className={styles.tdProvider}>{row.pass}</td>
+                  <td style={{ fontSize: "0.85rem" }}>{row.area}</td>
+                </tr>
+              ))}
+            </Table>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.5rem" }}>
+            พาสคุ้มไหม ลองคำนวณค่าโดยสารปกติเที่ยวเดียว × จำนวนเที่ยวที่นั่ง เทียบกับพาสราคาถูกที่สุดที่ครอบคลุมเส้นทางนั้น:
+          </p>
+          <Table head={["ทริป", "ค่าโดยสารปกติเที่ยวเดียว", "จำนวนเที่ยว", "รวมค่าตั๋ว", "พาส", "ผลลัพธ์"]}>
+            {breakEvenRows.map((row) => (
+              <tr key={row.trip}>
+                <td className={styles.tdProvider}>{row.trip}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.fare}</td>
+                <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.rides}</td>
+                <td className={styles.tdPrice}>{row.total}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.pass}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.result}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบข้อมูลเมื่อ {CHECKED_ISO} ค่าโดยสารผู้ใหญ่ปกติ (ตั๋วโดยสารบวกที่นั่งแบบระบุที่นั่ง ช่วงปกติ) จาก{" "}
+            <a href={FARE_SOURCE} target="_blank" rel="noopener" style={sourceLink}>คู่มือการปรับค่าโดยสารเดือนเมษายน 2025 ของ JR Kyushu</a> ({FARE_SOURCE}) ราคาพาสจาก {OFFICIAL}
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -501,9 +568,9 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>เลือกพาสแบบไหน</span>
-          <h2 className={styles.sectionTitle}>พาสคิวชูเหนือคุ้มไหม</h2>
+          <h2 className={styles.sectionTitle}>คิวชูทั้งหมดหรือพาสคิวชูเหนือ เลือกแบบไหนดี</h2>
           <p className={styles.bodyText}>
-            คุ้มสำหรับทริป 3 วันที่ไปยูฟุอินและเบปปุ แล้วเพิ่มนางาซากิไปกลับ เพราะการเดินทาง JR เหล่านี้รวมกันเป็น ¥26,020 ตามค่าโดยสารปกติ ส่วนพาสคิวชูเหนือราคา ¥15,000 ถ้าเส้นทางมีคาโกชิมะจูโอหรือมิยาซากิ ควรซื้อ<strong>คิวชูทั้งหมด</strong> (3 วัน ¥22,000) เพราะแค่ฮากาตะ ⇄ คาโกชิมะจูโอไปกลับ ตั๋วปกติก็ ¥23,900 แล้ว
+            เลือก<strong>คิวชูทั้งหมด</strong> (3 วัน ¥22,000) ทันทีที่มีคาโกชิมะจูโอหรือมิยาซากิในเส้นทาง เพราะแค่ฮากาตะ ⇄ คาโกชิมะจูโอไปกลับ ตั๋วปกติก็ ¥23,900 แล้ว เลือก<strong>พาสคิวชูเหนือ</strong> (3 วัน ¥15,000) สำหรับฟุกุโอกะ เบปปุ ยูฟุอิน และนางาซากิ ทริป 3 วันที่ไปยูฟุอินและเบปปุแล้วเพิ่มนางาซากิไปกลับ ค่าโดยสารปกติรวมเป็น ¥26,020
           </p>
           <p className={styles.bodyText}>
             โดยละเอียด: เลือก<strong>คิวชูเหนือ</strong>ถ้าทริปคือฟุกุโอกะ บวกนางาซากิ ยูฟุอิน เบปปุ ซากะ หรือคุมาโมโตะ เลือก<strong>คิวชูทั้งหมด</strong>ถ้ามีคาโกชิมะหรือมิยาซากิในเส้นทาง หรือต้องการ 7 วัน เลือก<strong>คิวชูใต้</strong>เฉพาะเมื่อเริ่มที่คุมาโมโตะหรือคาโกชิมะและเที่ยวแต่ทางใต้ เพราะพาสนี้ไปไม่ถึงฮากาตะ และใช้กับรถด่วนพิเศษได้เพียงไม่กี่ขบวน
@@ -511,6 +578,17 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             เส้นแบ่งระหว่างพาสเล็ก 2 แบบคือคุมาโมโตะ ทางเหนือของคุมาโมโตะ รวมถึง Kamome ไปนางาซากิและ Yufuin no Mori เป็นของคิวชูเหนือ ทางใต้ของคุมาโมโตะ คือชินคันเซ็นไปคาโกชิมะจูโอ เป็นของคิวชูใต้ ถ้าจะนั่งจากฮากาตะไปคาโกชิมะรวดเดียว ต้องใช้คิวชูทั้งหมด
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              JR Kyushu Rail Pass (คิวชูทั้งหมด เหนือ ใต้) →
+            </KlookLink>
+            <KlookLink href={YUFUIN_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              ทัวร์ยูฟุอินและเบปปุ 1 วันจากฟุกุโอกะ →
+            </KlookLink>
+            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              eSIM ญี่ปุ่นของ Klook →
+            </KlookLink>
+          </div>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -628,9 +706,28 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>วิธีซื้อ</span>
-          <h2 className={styles.sectionTitle}>ซื้อ JR Kyushu Rail Pass ของแท้ได้ที่ไหน</h2>
+          <h2 className={styles.sectionTitle}>ซื้อและแลก JR Kyushu Rail Pass ได้ที่ไหน</h2>
           <p className={styles.bodyText}>
-            JR Kyushu ขายผ่านเว็บจองพาสออนไลน์ของตัวเอง (ถูกกว่าราคาสถานี ¥1,000) บริษัททัวร์ต่างประเทศ (ระบุชื่อ JTB, Nippon Travel Agency, JALPAK, KKday, Klook และ Ctrip) และช่องขายตั๋ว JR Kyushu (Midori-no-madoguchi) ในคิวชู พาสนี้สำหรับผู้ถือหนังสือเดินทางต่างชาติที่เข้าญี่ปุ่นแบบพำนักระยะสั้นและอาศัยอยู่นอกญี่ปุ่น ควรพกหนังสือเดินทางทุกครั้งที่นั่งรถไฟ และใช้พาสได้เฉพาะผู้ซื้อเท่านั้น
+            ซื้อได้ที่เว็บจองพาสออนไลน์ของ JR Kyushu (ถูกกว่าราคาสถานี ¥1,000) ซื้อเป็นใบแลกจากบริษัททัวร์ต่างประเทศ (JR Kyushu ระบุชื่อ JTB, Nippon Travel Agency, JALPAK, KKday, Klook และ Ctrip) หรือซื้อที่ช่องขายตั๋ว JR Kyushu หลังเดินทางถึง (เงินสด บัตร หรือ Alipay) จากนั้นพาสทุกแบบต้องรับที่ช่องของ JR Kyushu ที่กำหนด ฮากาตะและจุดแลกพาสสนามบินฟุกุโอกะรับพาสคิวชูทั้งหมดและคิวชูเหนือ ส่วนคาโกชิมะจูโอและมิยาซากิรับพาสคิวชูทั้งหมดและคิวชูใต้
+          </p>
+          <p className={styles.bodyText}>
+            นำหนังสือเดินทางตัวจริงของทุกคนที่ใช้พาสไปด้วย (ไม่รับรูปถ่ายหรือสำเนา) ซึ่งต้องมีตราประทับหรือสติกเกอร์ Temporary Visitor จากตอนเข้าประเทศ ผู้ที่ซื้อออนไลน์ต้องนำบัตรเครดิตที่ใช้ชำระและคำสั่งแลกแบบ QR code ไปด้วย ใบแลกจากบริษัททัวร์ใช้ได้ 3 เดือนนับจากวันที่ออก พาสนี้สำหรับผู้ถือหนังสือเดินทางต่างชาติที่อาศัยอยู่นอกญี่ปุ่น และใช้ได้เฉพาะผู้ซื้อเท่านั้น
+          </p>
+          <Table head={["จุดแลกพาส", "คิวชูทั้งหมด", "คิวชูเหนือ", "คิวชูใต้", "เวลาทำการ (ทุกวัน)"]}>
+            {exchangeRows.map((row) => (
+              <tr key={row.place}>
+                <td className={styles.tdProvider}>{row.place}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.all}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.north}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.south}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.hours}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            ตรวจสอบข้อมูลจาก{" "}
+            <a href={RECEPTION} target="_blank" rel="noopener" style={sourceLink}>จุดรับพาสของ JR Kyushu</a> ({RECEPTION}) และ{" "}
+            <a href={HOW_TO_BUY} target="_blank" rel="noopener" style={sourceLink}>วิธีซื้อพาส</a> ({HOW_TO_BUY}) เมื่อ {CHECKED_ISO} จุดแลกที่สนามบินฟุกุโอกะแลกได้เฉพาะพาสที่ซื้อจากบริษัททัวร์หรือซื้อออนไลน์ และออกตั๋วที่นั่งได้
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
