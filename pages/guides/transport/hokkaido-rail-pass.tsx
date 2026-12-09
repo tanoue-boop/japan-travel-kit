@@ -766,7 +766,7 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The two smaller passes have their own guides: the <Link href="/guides/transport/sapporo-furano-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Furano Area Pass</Link> for Asahikawa, Biei and Furano, and the <Link href="/guides/transport/sapporo-noboribetsu-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Noboribetsu Area Pass</Link> for Otaru and Noboribetsu. Landing first? <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={{ color: "var(--red)", fontWeight: 600 }}>New Chitose Airport to Sapporo</Link> is 37 minutes and ¥1,230 on the Rapid Airport, which every pass here covers.
+            The two smaller passes have their own guides: the <Link href="/guides/transport/sapporo-furano-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Furano Area Pass</Link> for Asahikawa, Biei and Furano (the bus and both JR routes are in <Link href="/guides/transport/sapporo-to-furano" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo to Furano</Link>), and the <Link href="/guides/transport/sapporo-noboribetsu-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Noboribetsu Area Pass</Link> for Otaru and Noboribetsu. Landing first? <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={{ color: "var(--red)", fontWeight: 600 }}>New Chitose Airport to Sapporo</Link> is 37 minutes and ¥1,230 on the Rapid Airport, which every pass here covers.
           </p>
         </section>
         <EsimCtaBottom />

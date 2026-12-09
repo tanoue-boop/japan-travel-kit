@@ -721,7 +721,9 @@ export default function FuranoBieiTourPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Going by train? The <Link href="/guides/transport/sapporo-furano-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Furano Area Pass</Link> covers Sapporo to Asahikawa, Biei and Furano for four days.
+            Going by train? The <Link href="/guides/transport/sapporo-furano-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo-Furano Area Pass</Link> covers Sapporo to Asahikawa, Biei and Furano for four days. Going on your own without a pass?{" "}
+            <Link href="/guides/transport/sapporo-to-furano" style={{ color: "var(--red)", fontWeight: 600 }}>Sapporo to Furano</Link>{" "}
+            compares the Chuo Bus express (2 h 37 min, ¥2,700) with JR via Takikawa or Asahikawa.
           </p>
         </section>
         <section className={styles.bodySection}>

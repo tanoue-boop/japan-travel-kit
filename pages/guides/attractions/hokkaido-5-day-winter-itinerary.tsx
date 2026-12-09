@@ -434,7 +434,10 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
             Which Niseko village to sleep in — Grand Hirafu, Niseko Village, Annupuri or Kutchan — is in{" "}
             <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link>. To spend
             all five days on the snow instead — three ski days across the four areas — see the{" "}
-            <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>.
+            <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link>. For a resort night
+            without Niseko, the <Link href="/guides/attractions/tomamu-ice-village">Tomamu Ice Village</Link> (20
+            December – 10 March, 17:00–22:00, free for Tomamu hotel guests) is about 100 minutes from Sapporo on the
+            limited express Tokachi or Ozora.
           </p>
         </section>
 

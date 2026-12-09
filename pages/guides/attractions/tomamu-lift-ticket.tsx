@@ -172,7 +172,10 @@ export default function TomamuLiftTicketPage({ updated }: { updated: PageUpdated
       }}
       links={
         <p className={styles.bodyText}>
-          For more Hokkaido snow, see <Link href="/guides/attractions/furano-lift-ticket" style={linkStyle}>Furano lift ticket prices</Link>, the{" "}
+          After the slopes, the{" "}
+          <Link href="/guides/attractions/tomamu-ice-village" style={linkStyle}>Tomamu Ice Village</Link> opens at
+          17:00 (20 December 2026 – 10 March 2027; free for resort hotel guests, ¥600 for day visitors). For more
+          Hokkaido snow, see <Link href="/guides/attractions/furano-lift-ticket" style={linkStyle}>Furano lift ticket prices</Link>, the{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" style={linkStyle}>Hokkaido winter tours</Link> and the{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" style={linkStyle}>Japan ski trip itinerary</Link>. Before you go, see{" "}
           <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski travel insurance for Japan</Link>.

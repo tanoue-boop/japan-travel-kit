@@ -431,6 +431,15 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 9 Dec 2026 (task jtk-20261209-02). Same group and city as sapporo-to-niseko-transfer.
+    href: "/guides/transport/sapporo-to-furano",
+    badge: "Guide",
+    title: "Sapporo to Furano: Bus, JR & Winter Tours (2026-27)",
+    desc: "Sapporo to Furano by the Chuo Bus express (2 h 37 min, ¥2,700, 7 a day, no booking) or JR via Takikawa (about 2 h) or Asahikawa (¥6,760); the Lavender Express is summer only, so winter skiers take the booked ski buses.",
+    group: "airports",
+    city: "other",
+  },
+  {
     href: "/guides/transport/haruka-vs-nankai-rapit",
     badge: "Comparison",
     title: "HARUKA vs Nankai Rapi:t 2026: Fares, Time & Which to Take",

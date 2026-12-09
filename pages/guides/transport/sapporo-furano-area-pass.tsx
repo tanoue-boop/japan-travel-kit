@@ -178,7 +178,9 @@ export default function SapporoFuranoAreaPassPage({ updated }: { updated: PageUp
         <p className={styles.bodyText}>
           The{" "}
           <Link href="/guides/attractions/furano-biei-tour" style={linkStyle}>Furano and Biei tour guide</Link>{" "}
-          compares going by train on this pass with a coach day. Our{" "}
+          compares going by train on this pass with a coach day, and{" "}
+          <Link href="/guides/transport/sapporo-to-furano" style={linkStyle}>Sapporo to Furano</Link> compares the train
+          with the ¥2,700 highway bus, which the pass does not cover. Our{" "}
           <Link href="/guides/attractions/sapporo-3-day-itinerary" style={linkStyle}>Sapporo 3 day itinerary</Link>{" "}
           and{" "}
           <Link href="/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>Hokkaido 7 day itinerary</Link>{" "}

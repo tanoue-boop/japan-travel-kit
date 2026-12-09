@@ -609,6 +609,15 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 9 Dec 2026 (task jtk-20261209-02). Same group and city as hokkaido-winter-tours.
+    href: "/guides/attractions/tomamu-ice-village",
+    badge: "Winter night",
+    title: "Tomamu Ice Village 2026-27: Dates, Hours & How to Get There",
+    desc: "Open 20 December 2026 to 10 March 2027, 17:00–22:00, ¥600 for day visitors and free for Tomamu resort hotel guests; Ice Bar, Ice Hotel from 20 January; JR from Sapporo about 100 min (¥5,880).",
+    group: "daytrips",
+    city: "other",
+  },
+  {
     href: "/guides/attractions/shirakawago-winter-light-up",
     badge: "Day trip",
     title: "Shirakawago Winter Light Up 2027: Dates, Tickets & Tours",

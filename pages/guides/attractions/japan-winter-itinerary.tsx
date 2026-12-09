@@ -1761,7 +1761,9 @@ export default function JapanWinterItineraryPage({ updated }: { updated: PageUpd
             <Link href="/guides/attractions/hokkaido-7-day-itinerary">7-day Hokkaido itinerary</Link> is
             the week that stays on the island, and the{" "}
             <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary">5-day Hokkaido winter itinerary</Link> is
-            the shorter version, with Asahiyama Zoo or two nights skiing in Niseko.
+            the shorter version, with Asahiyama Zoo or two nights skiing in Niseko. For a winter night inland, the{" "}
+            <Link href="/guides/attractions/tomamu-ice-village">Tomamu Ice Village</Link> opens 20 December 2026 to 10
+            March 2027, 17:00–22:00 (¥600, free for resort hotel guests), about 100 minutes from Sapporo by JR.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={newChitoseSapporoSharedTransfer.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
