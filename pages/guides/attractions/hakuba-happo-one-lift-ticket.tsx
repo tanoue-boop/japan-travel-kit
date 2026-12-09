@@ -110,7 +110,10 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
             <p className={styles.bodyText}>
               The early season runs from 1 to 18 December 2026, the peak season from 19 December 2026 to 22 March 2027,
               and the spring season from 23 March to 5 May 2027. Early-bird web tickets were sold from 1 October to 30 November 2026 and have closed.
-              The Hakuba Valley ticket also covers the Hakuba Valley bus on the days you ski.{" "}
+              The Hakuba Valley ticket also covers the Hakuba Valley bus on the days you ski. Getting there, both the
+              Shinjuku highway bus and the Nagano bus stop at Happo Bus Terminal, the Happo-one stop — the{" "}
+              <Link href="/guides/transport/tokyo-to-hakuba" style={linkStyle}>Tokyo to Hakuba bus vs shinkansen</Link>{" "}
+              guide has the winter fares.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
             </p>
           ),

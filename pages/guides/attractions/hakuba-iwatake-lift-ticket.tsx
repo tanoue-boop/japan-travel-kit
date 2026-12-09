@@ -18,7 +18,8 @@ import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 //   21 Mar) child free; 1,000 yen deposit on the ticket, refunded on return; one preschool child free per adult;
 //   sightseeing gondola round trip 3,300 / 1,700.
 // iwatake-mountain-resort.com/access: free village shuttle 18 Dec 2026-28 Mar 2027 for resort users (get off at
-//   "Iwatake Gondola"); Nagano-Hakuba express bus and Shinjuku-Hakuba highway bus stop in front of the gondola.
+//   "Iwatake Gondola"); Nagano-Hakuba express bus stops in front of the gondola; the Shinjuku-Hakuba highway bus
+//   only calls there on the spring–autumn timetable (winter ends at Happo, re-read 2026-12-09, R08).
 // alpico.co.jp Nagano-Hakuba winter timetable PDF (12 Dec 2026-26 Mar 2027) and fare PDF: Nagano Sta. East Exit
 //   -> Hakuba Iwatake Mountain Resort 3,500 yen; the 8:05 (bound for Iwatake) arrives 9:40; Tsugaike-bound buses
 //   stop at Iwatake Shinden (ryokan area), e.g. 8:25 -> 9:45.
@@ -124,7 +125,10 @@ export default function HakubaIwatakeLiftTicketPage({ updated }: { updated: Page
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               From Nagano Station, the Alpico express bus to Hakuba stops in front of the Iwatake gondola. Inside Hakuba,
               a free village shuttle runs to the gondola from 18 December to 28 March for resort users.{" "}
-              <a href={BUS} target="_blank" rel="noopener" style={linkStyle}>Alpico Nagano-Hakuba bus</a>.
+              <a href={BUS} target="_blank" rel="noopener" style={linkStyle}>Alpico Nagano-Hakuba bus</a>. The winter
+              highway bus from Shinjuku ends at Happo and does not call at Iwatake; the{" "}
+              <Link href="/guides/transport/tokyo-to-hakuba" style={linkStyle}>Tokyo to Hakuba bus and shinkansen
+              comparison</Link> has every fare and the stop for each resort.
             </p>
           ),
           table: {
@@ -133,7 +137,7 @@ export default function HakubaIwatakeLiftTicketPage({ updated }: { updated: Page
               ["Nagano Station (East Exit)", "Alpico express bus to Hakuba Iwatake Mountain Resort", "8:05 → 9:40", "¥3,500"],
               ["Nagano Station (East Exit)", "Tsugaike-bound express bus to Iwatake Shinden (inns)", "e.g. 8:25 → 9:45", "¥3,500"],
               ["Hakuba Station / Happo", "Free village shuttle to the Iwatake gondola", "Shuttle timetable", "Free"],
-              ["Shinjuku", "Highway bus to Hakuba, stops at the Iwatake gondola", "Check Alpico", "Check Alpico"],
+              ["Busta Shinjuku", "Highway bus to Happo Bus Terminal (the Iwatake stop is spring–autumn only), then the village shuttle", "7:35 → Happo 12:48", "From ¥6,400 (winter)"],
             ],
             note: (
               <>

@@ -475,8 +475,9 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>How Do I Get to Hakuba From Tokyo?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Shinkansen to Nagano, then the Alpico bus</strong> — {SHINKANSEN_TIME} and{" "}
-            {BUS_TIME}, ¥11,750 one way for the two. The direct Shinjuku bus is about ¥5,000 cheaper and
-            about two hours slower. Hakuba Valley also lists the limited express Azusa from Shinjuku at as
+            {BUS_TIME}, ¥11,750 one way for the two. The{" "}
+            <Link href="/guides/transport/tokyo-to-hakuba">direct Tokyo to Hakuba bus</Link> from Shinjuku is about
+            ¥5,000 cheaper and about two hours slower. Hakuba Valley also lists the limited express Azusa from Shinjuku at as
             little as 3 hours 40 minutes. Every way from <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to
             Hakuba</Link>, with the winter fares and which buses take skis, is in its own guide.
           </p>

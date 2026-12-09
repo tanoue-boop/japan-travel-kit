@@ -302,8 +302,8 @@ export const transportArticles: GuideArticle[] = [
     // Added 30 Nov 2026 (task jtk-20261130-02).
     href: "/guides/transport/tokyo-to-hakuba",
     badge: "Guide",
-    title: "Tokyo to Hakuba 2026-27: Shinkansen, Bus or Azusa Train",
-    desc: "Shinkansen to Nagano (about 80 min, ¥8,250) plus the reservation-only ¥3,500 Alpico bus, the 5h13m direct bus from Shinjuku, the Azusa, and which ones take skis.",
+    title: "Tokyo to Hakuba 2026-27: Bus vs Shinkansen vs Airport Bus",
+    desc: "Shinkansen + Alpico bus ¥11,750 in 2h50m, the direct Shinjuku bus 5h13m from ¥6,400, the Haneda/Narita coach from ¥12,900 + tax, the stop for each resort, and which take skis.",
     group: "passes",
     city: "other",
   },
