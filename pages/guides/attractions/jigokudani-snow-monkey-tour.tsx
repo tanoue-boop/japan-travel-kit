@@ -692,7 +692,10 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
             <strong>Shibu Onsen</strong> is the old ryokan street just below the park, and{" "}
             <strong>Kanbayashi Onsen</strong> sits at the trailhead itself. Neither is really a
             day-trip add-on; both are the reason to make it an overnight. If you are skiing at Nozawa
-            Onsen, there is also a winter-only Klook tour that brings the monkeys and Zenko-ji to you.
+            Onsen, there is also a winter-only Klook tour that brings the monkeys and Zenko-ji to you. Skiing
+            at Hakuba instead? Our 5-day{" "}
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link> puts the park
+            on the last day, between the Alpico bus to Nagano and the shinkansen back to Tokyo.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nozawaSnowMonkeyZenkojiTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

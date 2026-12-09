@@ -601,7 +601,9 @@ export default function TokyoToHakubaPage({ updated }: { updated: PageUpdated })
             hours 5 minutes, with no toilet on board. The fare is {BUS_FARE} to Hakuba Goryu, Hakuba Station, Happo Bus
             Terminal or Hakuba Iwatake Mountain Resort and ¥3,800 to Tsugaike. Which stop to book depends on the bed — see{" "}
             <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>; lift tickets and
-            packages are in <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>.
+            packages are in <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>; what to do once
+            you arrive, day by day, is in the 5-day{" "}
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-12-09 — {ext(ALPICO_NAGANO_URL, "Alpico, Nagano–Hakuba")} (winter timetable and fare

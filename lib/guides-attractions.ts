@@ -418,6 +418,16 @@ export const attractionArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 9 Dec 2026 (task jtk-20261209-01).
+    href: "/guides/attractions/hakuba-5-day-ski-itinerary",
+    badge: "Ski itinerary",
+    title: "Hakuba Ski Itinerary 2026-27: 5 Days from Tokyo",
+    desc: "Day 1 Tokyo to Hakuba by shinkansen + Alpico bus (from 2 h 50 min, ¥11,750); Days 2–4 Happo-one, Goryu & Hakuba47 with night skiing, Iwatake or Tsugaike; Day 5 via Nagano and the snow monkeys. Hakuba Valley pass ¥11,100 a day, 3 days ¥32,200.",
+    group: "daytrips",
+    // Same group and city as niseko-5-day-itinerary: a Nagano ski stay, outside the city hubs.
+    city: "other",
+  },
+  {
     href: "/guides/attractions/tokyo-snow-day-trip",
     badge: "Snow day trip",
     title: "Tokyo Snow Day Trip 2026-27: Fujiten, Yeti & Gala Compared",

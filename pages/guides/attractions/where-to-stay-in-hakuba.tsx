@@ -450,7 +450,9 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
             are reservation-only from 12 December and open two months ahead at 4:00; the Shinjuku bus opens one month
             ahead. So: room first, then the seats, then the rental. How to get there, with every fare, is in{" "}
             <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link>; transfers, rental and tours are in{" "}
-            <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>.
+            <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>; which resort to ski on
+            which day from your base is in the 5-day{" "}
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-11-30 — {ext(ALPICO_NAGANO_URL, "Alpico, Nagano–Hakuba")} and{" "}

@@ -670,7 +670,9 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
             <strong>Stay at least two nights</strong> if you are skiing more than once: close to three
             hours each way is a lot for a single day. The day tour is for one taste of Hakuba from a Tokyo
             hotel. Which village to sleep in — Happo, Wadano, Echoland or Goryu — is in{" "}
-            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>.
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>, and how to
+            spread five days across Happo-one, Goryu, Iwatake and Tsugaike is in our{" "}
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>.
           </p>
           <div className={styles.whoForGrid}>
             <div className={styles.whoForCard}>

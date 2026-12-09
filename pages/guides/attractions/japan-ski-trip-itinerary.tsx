@@ -544,6 +544,8 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             Hakuba plans, <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link> compares the
             shinkansen and bus with the direct bus and the Azusa, and{" "}
             <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link> picks the village.
+            For five days based in the valley, resort by resort with Goryu&apos;s night skiing, see the{" "}
+            <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hakubaHotelsUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
