@@ -46,8 +46,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-data-plans",
     badge: "Comparison",
-    title: "Japan eSIM Data Plans (2026): How Many GB You Need & Prices",
-    desc: "How many GB a 3, 5, 7, 10, 14 or 30-day trip needs, and the cheapest plan on sale that covers it — plus data, validity, network, speed caps and tethering by provider.",
+    title: "Japan eSIM Data Plans 2026: 1GB to Unlimited, Which to Pick",
+    desc: "How many GB a 3, 7 or 14-day trip needs, which plan type fits maps, video, tethering or remote work, when unlimited is worth it, and data-only vs phone number vs monthly plans.",
     group: "compare",
     city: "other",
   },

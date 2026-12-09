@@ -676,8 +676,9 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
             Prices from the daily feed, checked {pricesCheckedAt}. For the same arithmetic across 3,
             5, 7, 14 and 30 days, and every plan sorted by price per GB, see{" "}
             <Link href="/guides/esim/japan-esim-data-plans" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Japan eSIM data plans compared
-            </Link>. Staying four more days? The{" "}
+              Japan eSIM data plans
+            </Link>{" "}
+            by size and type. Staying four more days? The{" "}
             <Link href="/guides/esim/japan-esim-2-weeks" style={{ color: "var(--accent)", fontWeight: 600 }}>
               14-day Japan eSIM
             </Link>{" "}
@@ -1011,7 +1012,7 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan eSIM Data Plans (2026): How Many GB You Need &amp; Prices</p>
+                <p className={styles.relatedTitle}>Japan eSIM Data Plans 2026: 1GB to Unlimited, Which to Pick</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

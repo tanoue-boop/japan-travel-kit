@@ -4,19 +4,15 @@ import EsimPageAnswer from "../../../components/EsimPageAnswer";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import tools from "../../../styles/Tools.module.css";
 import EsimPlanFinder from "../../../components/EsimPlanFinder";
-import EsimPlanTable, { ProviderCta } from "../../../components/EsimPlanTable";
-import EsimPriceStatus from "../../../components/EsimPriceStatus";
 import KlookLink from "../../../components/KlookLink";
 import SimbyeOffer from "../../../components/SimbyeOffer";
 import { klookEsim } from "../../../lib/klook-links";
 import { esimSpec, SIMBYE_SPECS_CHECKED_AT, SPECS_CHECKED_AT } from "../../../lib/esim-specs";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
+import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from "../../../lib/simbye";
 import {
   allEsimPlans,
-  bestValuePlan,
-  esimProviders,
-  findPlansForTrip,
   formatDate,
   formatUsd,
   getProvider,
@@ -71,25 +67,59 @@ const SPECS_CHECKED = "29 Oct 2026";
 // CTR pass, 30 Nov 2026 (task-jtk-20261130-C01): the per-day question leads — the landing queries
 // are trip lengths (one week, 24 days), and the top results (Ubigi, Vodafone, GigSky) sell plans
 // by size without answering how many GB a day.
-const TITLE = "Japan eSIM Data Plans 2026: How Many GB per Day?";
+// Rank pass, 9 Dec 2026 (task jtk-20261209-R05). GSC 28 days: position 18.3, 209 impressions, no
+// clicks. The landing queries split two ways: "how much is an esim in japan" is a price question
+// that japan-esim-price-tracker already ranks for (16.7, 1,286 impressions), and "data plan japan /
+// data only esim japan / monthly esim japan / unlimited data plan japan" are *which plan* questions.
+// This page now takes the second set — plan type by how you use the phone — and hands prices to the
+// tracker: the sortable every-plan table, the price-status block and the provider price snapshot
+// were removed here because the tracker carries the same feed with more providers.
+const TITLE = "Japan eSIM Data Plans 2026: 1GB to Unlimited, Which to Pick";
 const H1 = TITLE;
 const ROUTE = "/guides/esim/japan-esim-data-plans";
 
 const cheapestOf = (rows: EsimPlanRow[]) => (rows.length ? rows.reduce((a, b) => (b.priceUsd < a.priceUsd ? b : a)) : null);
-const cheapestOverall = cheapestOf(allEsimPlans);
-// 7+ days so a 1-day plan can't "win" the unlimited headline.
-const cheapestUnlimitedAny = cheapestOf(allEsimPlans.filter((p) => p.unlimited && p.days >= 7));
-const cheapest5gb = cheapestOf(allEsimPlans.filter((p) => !p.unlimited && (p.gb ?? 0) >= 5));
-const bestValue = bestValuePlan();
+// 7+ days so a 1-day plan can't "win" the unlimited headline. Holafly is left out for the reason
+// given on cheapestForTrip below.
+const cheapestUnlimitedAny = cheapestOf(allEsimPlans.filter((p) => p.unlimited && p.days >= 7 && p.providerId !== "holafly"));
 
-const label = (p: EsimPlanRow | null) => (p ? `${p.provider} ${p.name} (${formatUsd(p.priceUsd)})` : "—");
+/** The day the usage figures and Sakura Mobile's monthly prices below were read off the official pages. */
+const USAGE_CHECKED_ISO = "2026-12-09";
+const USAGE_SOURCES = {
+  /** Sakura Mobile, "How much data do you need during your trip to Japan": 1–3 GB a day; per-hour figures. */
+  sakuraGuide: "https://www.sakuramobile.jp/blog/japan-sim/how-much-data-do-you-need-during-your-trip-to-japan/",
+  /** Netflix Help Center: Low up to 0.3 GB/h, Medium up to 0.7 GB/h, High HD up to 3 GB/h. */
+  netflix: "https://help.netflix.com/en/node/87",
+  /** Sakura Mobile monthly (resident) plans, read 9 Dec 2026. */
+  sakuraMonthly: "https://www.sakuramobile.jp/monthly/price/",
+} as const;
+
+/** Sakura Mobile monthly plans, tax included, as printed on USAGE_SOURCES.sakuraMonthly on USAGE_CHECKED_ISO. */
+const sakuraMonthlyRows = [
+  { plan: "Data only, 5 GB", price: "¥2,728 a month", fit: "Messaging and light browsing (Sakura's own label)" },
+  { plan: "Data only, 15 GB", price: "¥3,278 a month", fit: "Watching videos, heavier use" },
+  { plan: "Data only, 30 GB", price: "¥3,828 a month", fit: "HD video, tethering, working remotely" },
+  { plan: "Voice + Data, 5 GB (Japanese number)", price: "¥3,278 a month + call charges", fit: "A Japanese phone number for a long stay" },
+];
+const SAKURA_ACTIVATION = "¥5,500";
+
+/** Simbye's own plans from the daily feed, for the Klook-vs-Simbye table. */
+const simbyePlans = allEsimPlans.filter((p) => p.providerId === "simbye");
+const simbyeFixedRange = (() => {
+  const gb = simbyePlans.filter((p) => !p.unlimited && p.gb).map((p) => p.gb as number);
+  return gb.length ? `${Math.min(...gb)}–${Math.max(...gb)} GB` : "—";
+})();
+const simbyeUnlimitedDays = simbyePlans.filter((p) => p.unlimited).map((p) => p.days).join(", ");
+const SIMBYE_MONTH = cheapestOf(simbyePlans.filter((p) => !p.unlimited && p.days >= 30 && (p.gb ?? 0) >= 10));
+
+const PICK_PLACEMENT = "data-plans-pick";
 
 /**
  * Cheapest plan on sale that actually covers a trip of `days` days needing `gb` GB.
  *
  * Holafly is excluded for the same reason it is excluded on best-esim-japan: it runs
  * no affiliate programme we can join, so naming it as "the plan to buy" would be a
- * recommendation with no path to act on. It stays in the sortable table below, where
+ * recommendation with no path to act on. It stays on japan-esim-price-tracker, where
  * it is priced rather than recommended. Daily-capped plans (Sakura's 3 GB/day family)
  * are measured on cap × trip days, not their headline total — the only like-for-like
  * way to put them beside a fixed allowance.
@@ -142,8 +172,6 @@ const dayRows = [3, 5, 7, 10, 14, 30].map((days) => ({
 const TEN_DAY_PICK = cheapestForTrip(10, 10);
 const MONTH_PICK = cheapestForTrip(30, 30);
 
-const WEEK_PICK = cheapestForTrip(7, 7);
-const FORTNIGHT_PICK = cheapestForTrip(14, 14);
 
 const planName = (p: EsimPlanRow | null) => (p ? `${p.provider} ${p.name}` : "—");
 const planPrice = (p: EsimPlanRow | null) => (p ? formatUsd(p.priceUsd) : "—");
@@ -160,38 +188,66 @@ const pickSources = Array.from(
   )
 ).map((id) => getProvider(id));
 
-// Read from the daily feed, so the plan named in the snippet is the one on sale.
-const DESCRIPTION = `Japan eSIM data plans: about 1 GB a day — 7 GB for one week, 10 GB for 10 days. Cheapest 7 days ${planPrice(
-  WEEK_PICK
-)}, 10 days ${planPrice(TEN_DAY_PICK)}, a month ${planPrice(MONTH_PICK)} (${checkedLabel}).`;
+// Plan types and sizes only — prices belong to japan-esim-price-tracker (task jtk-20261209-R05).
+const DESCRIPTION =
+  "Japan eSIM data plans: about 1 GB a day — 3 GB for 3 days, 7 GB a week, 14 GB two weeks; unlimited for video or tethering. Data-only, number or monthly.";
 
+/**
+ * Per-hour use, from Sakura Mobile's own data guide (USAGE_SOURCES.sakuraGuide), except the
+ * Netflix HD line, which is Netflix's own Help Center figure. Read USAGE_CHECKED_ISO.
+ */
 const dataUsage = [
-  { activity: "Google Maps navigation", perDay: "~50 MB" },
-  { activity: "Social media browsing", perDay: "~150 MB" },
-  { activity: "Streaming video (SD)", perDay: "~500 MB" },
-  { activity: "Video calls", perDay: "~300 MB" },
-  { activity: "Light use total", perDay: "~300 MB" },
-  { activity: "Heavy use total", perDay: "~1.5 GB" },
+  { activity: "Google Maps navigation", perHour: "~4 MB an hour", source: "Sakura Mobile" },
+  { activity: "Web browsing", perHour: "~60 MB an hour", source: "Sakura Mobile" },
+  { activity: "Social media", perHour: "~360 MB an hour", source: "Sakura Mobile" },
+  { activity: "Video calls", perHour: "~480 MB an hour", source: "Sakura Mobile" },
+  { activity: "YouTube", perHour: "~500 MB an hour", source: "Sakura Mobile" },
+  { activity: "Netflix, standard quality", perHour: "up to 0.7 GB an hour", source: "Netflix" },
+  { activity: "Netflix, HD", perHour: "up to 3 GB an hour", source: "Netflix" },
 ];
 
-// "Average" traveller: ~0.7 GB/day, matching the finder's default preset.
-const byTripLength = [3, 7, 14, 30].map((days) => {
-  const gb = Math.ceil(0.7 * days * 10) / 10;
-  const pick = findPlansForTrip(days, gb)[0] ?? null;
-  const unlimited = findPlansForTrip(days, Infinity)[0] ?? null;
-  return { days, gb, pick, unlimited };
-});
-
-const providerSummaries = esimProviders.map((p) => {
-  const capped = p.plans.filter((x) => !x.unlimited);
-  const cheapestCapped = capped.length ? capped.reduce((a, b) => (b.priceUsd < a.priceUsd ? b : a)) : null;
-  const unlimited = p.plans.filter((x) => x.unlimited);
-  const cheapestUnl = unlimited.length ? unlimited.reduce((a, b) => (b.priceUsd < a.priceUsd ? b : a)) : null;
-  const perGbBest = capped.length
-    ? capped.reduce((a, b) => (b.priceUsd / (b.gb ?? 1) < a.priceUsd / (a.gb ?? 1) ? b : a))
-    : null;
-  return { ...p, cheapestCapped, cheapestUnl, perGbBest };
-});
+/**
+ * The plan-type table: how the phone is used → GB a day → what kind of plan to buy. The
+ * GB-a-day figures come from the per-hour rates above (Sakura Mobile, Netflix) at a stated
+ * number of hours; the plan type is this page's recommendation.
+ */
+const usageRows = [
+  {
+    use: "Maps, messaging, social media, a few video calls",
+    gb: "~1 GB",
+    week: "7 GB",
+    fortnight: "14 GB",
+    pick: "Data-only fixed plan, 10–20 GB / 30 days",
+  },
+  {
+    use: "Maps and messaging only",
+    gb: "0.5 GB",
+    week: "3.5 GB",
+    fortnight: "7 GB",
+    pick: "Data-only fixed plan, 5–10 GB",
+  },
+  {
+    use: "Video — an hour or two of YouTube or Netflix a day",
+    gb: "1.5–3 GB (HD up to 3 GB an hour)",
+    week: "10–21 GB",
+    fortnight: "20–42 GB",
+    pick: "Unlimited, or a 20 GB+ fixed plan; set video to standard quality",
+  },
+  {
+    use: "Tethering a laptop or a second phone",
+    gb: "2–3 GB+",
+    week: "14–21 GB+",
+    fortnight: "28–42 GB+",
+    pick: "Unlimited with hotspot allowed — check the hotspot cap",
+  },
+  {
+    use: "Remote work: daily video meetings plus a tethered laptop",
+    gb: "3 GB+",
+    week: "21 GB+",
+    fortnight: "42 GB+",
+    pick: "Unlimited; living in Japan for months, a monthly 30 GB+ plan",
+  },
+];
 
 /** "3–30 days", from the live feed, for a subset of one provider's plans. */
 function validityRange(plans: EsimPlanRow[]): string {
@@ -214,13 +270,13 @@ const plansOf = (id: EsimProviderId) => allEsimPlans.filter((p) => p.providerId 
  * string is the provider's own published threshold, read on SPECS_CHECKED — the same
  * reads recorded in best-esim-japan.tsx, quoted where the wording matters.
  *
- * No price column, on purpose. Prices are in the sortable table further down, which is
+ * No price column, on purpose. Prices are on japan-esim-price-tracker, which is
  * re-read every day; Klook's listing blocks automated price reads, so a price column
  * would mean either an unverifiable figure or an empty cell on the one row this page is
  * meant to make comparable.
  *
  * Holafly is absent for two reasons: there is no link to it on this site, and nothing of
- * its fine print was re-read on SPECS_CHECKED. It is still priced in the sortable table.
+ * its fine print was re-read on SPECS_CHECKED. It is still priced on the price tracker.
  */
 type ComparisonRow = {
   provider: string;
@@ -330,53 +386,29 @@ const timingRows = [
   },
 ];
 
-// Five questions, all in FAQPage, in the order searchers ask them (cut from ten on 22 Nov 2026:
-// install timing, phone number, top-up, value per GB and update frequency each have their own
-// section or table above).
+// Five questions, all in FAQPage, each the verbatim H2 of a section above (task jtk-20261209-R05):
+// the landing queries are "data plan japan", "unlimited data plan japan", "data only esim japan",
+// "monthly esim japan" and "klook esim japan".
 const faqItems = [
   {
-    q: "How many GB of eSIM data do I need for Japan?",
-    a: `Budget 0.5 GB a day if your phone is doing maps, messaging and a few photo uploads, 1 GB a day once you add video calls and some streaming, and 1.5 GB a day if you tether a laptop or watch video on trains. In total that is 1.5–4.5 GB for 3 days, 3.5–10.5 GB for a week, 5–15 GB for 10 days, 7–21 GB for two weeks and 15–45 GB for a month. Those figures are planning arithmetic, not a provider claim — but they sit well inside what the providers themselves treat as heavy use: Airalo's fair-use threshold is 3 GB in a day and Sakura Mobile's daily cap is 3 GB (checked ${SPECS_CHECKED}).`,
+    q: "How much data do I need in Japan?",
+    a: `About 1 GB a day: 3 GB for a 3-day trip, 7 GB for a week and 14 GB for two weeks covers maps, messaging, social media and a few video calls. Maps-and-messaging-only trips need about half that; an hour or two of video a day, a tethered laptop or daily video meetings need 2–3 GB a day or an unlimited plan. Sakura Mobile's own guide plans for 1–3 GB a day and lists video calls at about 480 MB an hour; Netflix lists HD at up to 3 GB an hour (both read ${USAGE_CHECKED_ISO}).`,
   },
   {
-    q: "Is 1GB a day enough in Japan?",
-    a: `For almost every tourist, yes. 1 GB a day covers Google Maps navigation (~50 MB a day), messaging, social media (~150 MB) and a video call or two (~300 MB) with headroom left. It stops being enough in three cases: you stream video on the Shinkansen, you tether a laptop for work, or you upload full-resolution photos and video every evening. At 1 GB a day the plan to buy for a ten-day trip is ${planName(TEN_DAY_PICK)} at ${planPrice(TEN_DAY_PICK)}, and for a month ${planName(MONTH_PICK)} at ${planPrice(MONTH_PICK)} (prices checked ${checkedLabel}).`,
+    q: "Is unlimited data worth it in Japan?",
+    a: `Only if you stream video, tether a laptop or work remotely — above about 2 GB a day. Below that a fixed 10–20 GB plan never slows down and costs less. No "unlimited" Japan plan is unmetered at full speed: Simbye gives 2 GB a day at full speed then 1 Mbps, Airalo 3 GB a day then 1 Mbps until the 24-hour reset, and the Klook listing 10 GB a day then 128 kbps. Provider terms checked ${SPECS_CHECKED}; the Klook figures from its listing data of ${klookEsim.specsCheckedAt}.`,
   },
   {
-    q: "How much does a Japan eSIM data plan cost?",
-    a: cheapestOverall
-      ? `From ${formatUsd(cheapestOverall.priceUsd)} for ${cheapestOverall.provider}'s ${cheapestOverall.name}, the cheapest plan compared here (checked ${checkedLabel}). Sized to the trip at 1 GB a day, a week costs ${planPrice(WEEK_PICK)} (${planName(WEEK_PICK)}), ten days ${planPrice(TEN_DAY_PICK)} (${planName(TEN_DAY_PICK)}) and two weeks ${planPrice(FORTNIGHT_PICK)} (${planName(FORTNIGHT_PICK)}).${cheapestUnlimitedAny ? ` The cheapest unlimited plan for a week or longer is ${label(cheapestUnlimitedAny)}.` : ""} Prices are re-read from each provider's own site every day.`
-      : "Use the comparison table above, sorted by price, to see the cheapest current plan.",
+    q: "Data-only eSIM or one with a phone number?",
+    a: `Data-only, for almost every visitor. Simbye, Airalo, eSIM Go and the Klook listing are data only — no Japanese number, SMS or voice calls — and messaging apps and app calls work over the data. Sakura Mobile's Voice + Data eSIM is the route to a Japanese number, and it needs an in-person ID check in Japan before the usage period starts. Clauses checked ${SPECS_CHECKED_AT}.`,
   },
   {
-    q: "Is 5 GB enough for 2 weeks in Japan?",
-    a: `Only for light use. 5 GB over 14 days is about 350 MB a day — enough for navigation, messaging, social media and occasional photo uploads, but under the 0.5 GB a day this page budgets for light use (7 GB for two weeks). At 1 GB a day two weeks needs 14 GB, and the cheapest plan on sale that covers it is ${planName(FORTNIGHT_PICK)} at ${planPrice(FORTNIGHT_PICK)} (checked ${checkedLabel}). If you stream video, make frequent video calls or tether a laptop, use the plan finder above with the "Heavy" preset, or pick an unlimited plan.`,
+    q: "Is there a monthly eSIM for Japan?",
+    a: `For a visitor, the "monthly" plan is a 30-day travel eSIM${SIMBYE_MONTH ? `, such as Simbye's ${SIMBYE_MONTH.name}` : ""}, with no contract. A true monthly contract is Sakura Mobile's resident plan: data only from ¥2,728 a month for 5 GB (30 GB ¥3,828) or Voice + Data with a Japanese number from ¥3,278, plus a ${SAKURA_ACTIVATION} activation fee (tax included, read ${USAGE_CHECKED_ISO}).`,
   },
   {
-    q: "Should I get an unlimited eSIM for Japan?",
-    a: `Only if you genuinely cannot predict your usage, because no "unlimited" Japan plan is unmetered at full speed. ${cheapestUnlimitedAny ? `The cheapest unlimited plan compared here for a week or longer is ${cheapestUnlimitedAny.provider}'s ${cheapestUnlimitedAny.name} at ${formatUsd(cheapestUnlimitedAny.priceUsd)} (checked ${checkedLabel}).` : "Compare the unlimited plans in the table above."} Each one publishes a threshold: Simbye gives 2 GB a day at full speed and then 1 Mbps; Airalo runs full speed to 3 GB a day then 1 Mbps until the 24-hour reset; eSIM Go's Premium Unlimited gives 30 GB over 5 days, 60 GB over 10 or 90 GB over 15 before the speed is reduced; Sakura Mobile's unlimited plan is unlimited on the device but caps the hotspot at 2–30 GB depending on plan length; the Klook listing's unlimited tier runs 10 GB a day then 128 kbps. Provider terms checked ${SPECS_CHECKED}; the Klook figures come from its listing data of ${klookEsim.specsCheckedAt}.`,
-  },
-  {
-    q: "When should I install and activate my Japan eSIM?",
-    a: `Install before you fly, activate when you land — but check which of the two your provider counts. eSIM Go states "plan validity starts on first data use in Japan, not at purchase" and tells you to "install before you fly". Airalo's validity "starts when one of the following happens: When you connect to a supported network in its coverage area or When you install your eSIM", so the package's own Validity Policy decides. Sakura Mobile is the exception that costs money if you get it wrong: on its 3 GB/day plans the "usage period starts once you install the eSIM", so install those on arrival rather than at home. Checked ${SPECS_CHECKED}.`,
-  },
-  {
-    q: "Do Japan eSIM data plans include a phone number?",
-    a: `No — every Japan eSIM data plan on this page is data only, with one exception. Simbye, Airalo, eSIM Go and the Klook listing give you no Japanese number, no SMS and no voice calls. Sakura Mobile's separate Voice + Data eSIM is the only route to a Japanese number, and it needs an in-person ID check in Japan before the usage period starts. If you only need SMS for verification codes, keep your home SIM active in the other slot and let the eSIM carry the data. Clauses checked ${SPECS_CHECKED_AT}.`,
-  },
-  {
-    q: "Can I top up a Japan eSIM?",
-    a: "Yes, for most providers. Airalo lets you top up by buying an additional package in the app — no new QR code required. eSIM Go (Breeze) allows top-ups through its website. Sakura Mobile allows data add-ons via its customer portal. Holafly's plans are unlimited, so there is nothing to top up, but they are fixed-length. The practical catch is that a top-up needs an internet connection to complete, so buy the extra data before you head into the mountains or out to the smaller islands, not after.",
-  },
-  {
-    q: "Which Japan eSIM has the best value per GB?",
-    a: bestValue
-      ? `As of ${checkedLabel}, the lowest cost per GB among fixed-allowance plans is ${bestValue.provider}'s ${bestValue.name} at ${formatUsd(bestValue.priceUsd)} — about ${formatUsd(bestValue.perGb ?? 0)} per GB. (Sakura Mobile's 3 GB/day plans show an even lower nominal $/GB, but a daily cap can't be saved up, so they are not counted here.) Big plans always win on per-GB price, but only buy what you'll actually use: a plan that matches your trip is better value than a huge one you use a third of.`
-      : "Sort the comparison table above by Price / GB to see the current best-value plan.",
-  },
-  {
-    q: "How often are these prices updated?",
-    a: `Every day. A script fetches the current Japan plans from each provider's official website or price feed (Simbye, Airalo, Holafly, eSIM Go/Breeze and Sakura Mobile) and updates this page automatically. If a provider's site can't be read on a given day, the last verified prices stay up with the date they were last checked, so you can always see how fresh each number is. Last successful check: ${checkedLabel}.`,
+    q: "Klook eSIM vs Simbye — which plan?",
+    a: `Simbye if you want the price shown before you buy and a discount code (${SIMBYE_DISCOUNT_CODE}, ${SIMBYE_DISCOUNT_PERCENT}% off): it sells ${simbyeFixedRange} fixed plans and unlimited plans for ${simbyeUnlimitedDays} days at 2 GB a day full speed. Klook's own Japan eSIM if your tickets and transfers are already in a Klook basket: it sells 500 MB to 50 GB plus an unlimited tier at 10 GB a day full speed, then 128 kbps, on SoftBank 5G (per-day plans) or IIJ (Docomo) 4G LTE (total-data plans). Both are data only and allow tethering.`,
   },
 ];
 
@@ -405,6 +437,42 @@ function KlookEsimSlot({ why }: { why: string }) {
           {klookEsim.ctaLabel}
         </KlookLink>
       </span>
+    </div>
+  );
+}
+
+/**
+ * The three partners under the plan-type table, in commission order (Simbye 25%, Klook eSIM 20%,
+ * Sakura Mobile 10%), each with the plan type it answers in that table. No Klook price, as
+ * everywhere on this site.
+ */
+function PlanPickButtons() {
+  const btn = { display: "inline-block", padding: "0.6rem 1rem", borderRadius: "8px", fontWeight: 700, textDecoration: "none" } as const;
+  const primary = { ...btn, background: "var(--accent)", color: "#fff" };
+  const secondary = { ...btn, border: "1.5px solid var(--accent)", color: "var(--accent)" };
+  return (
+    <div data-placement={PICK_PLACEMENT} style={{ marginTop: "1.25rem", display: "grid", gap: "0.85rem" }}>
+      <p className={styles.bodyText} style={{ margin: 0 }}>
+        <strong>Data-only fixed or unlimited:</strong> Simbye — {simbyeFixedRange} plans and unlimited plans for{" "}
+        {simbyeUnlimitedDays} days, hotspot allowed, {SIMBYE_DISCOUNT_PERCENT}% off with code {SIMBYE_DISCOUNT_CODE}.{" "}
+        <a href={simbyeTrackedUrl(PICK_PLACEMENT, "japan-esim-data-plans")} target="_blank" rel="sponsored nofollow noopener" style={primary}>
+          Check Simbye plans →
+        </a>
+      </p>
+      <p className={styles.bodyText} style={{ margin: 0 }}>
+        <strong>Same checkout as your Klook bookings:</strong> Klook&apos;s Japan eSIM — 500 MB to 50 GB, or unlimited at
+        10 GB a day full speed.{" "}
+        <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" style={secondary}>
+          {klookEsim.ctaLabel}
+        </KlookLink>
+      </p>
+      <p className={styles.bodyText} style={{ margin: 0 }}>
+        <strong>Japanese phone number or a monthly plan:</strong> Sakura Mobile — Voice + Data eSIM, and resident monthly
+        plans from ¥2,728 a month.{" "}
+        <a href={getProvider("sakura").affiliateUrl} target="_blank" rel="sponsored nofollow noopener" style={secondary}>
+          Check Sakura Mobile →
+        </a>
+      </p>
     </div>
   );
 }
@@ -461,7 +529,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Japan eSIM Data Plans", item: "https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans" },
+                { "@type": "ListItem", position: 4, name: TITLE, item: "https://www.japan-travel-kit.com/guides/esim/japan-esim-data-plans" },
               ],
             }),
           }}
@@ -483,7 +551,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Japan eSIM Data Plans</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -495,14 +563,14 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           </p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            How many GB a 3, 5, 7, 10, 14 or 30-day trip actually needs — and the cheapest plan on sale that
-            covers it, from prices re-read every day.
+            How many GB a 3, 7 or 14-day trip needs, when unlimited is worth it, and whether to buy data only, a
+            plan with a Japanese number or a monthly plan.
           </p>
           <div className={styles.heroBadges}>
             <span className={`${tools.liveBadge} ${tools.liveBadgeOnDark}`}>
               <span className={tools.liveDot} /> Prices checked daily
             </span>
-            {[`${allEsimPlans.length} plans tracked`, "5 providers", "Sortable by $/GB"].map((t) => (
+            {["1 GB to unlimited", "Data-only, phone number or monthly", "Plan type by use"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -527,28 +595,26 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
         {/* The answer, before the tools — the arithmetic and the plan, with the numbers in it. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A Japan trip needs about <strong>1 GB of eSIM data a day</strong>: 0.5 GB a day for maps and
-            messaging only, 1 GB with video calls and some streaming, 1.5 GB if you tether a laptop — so{" "}
-            <strong>7 days</strong> needs 3.5–10.5 GB, <strong>10 days</strong> 5–15 GB and{" "}
-            <strong>14 days</strong> 7–21 GB. At 1 GB a day, the cheapest plan that covers{" "}
-            <strong>one week</strong> is {planName(WEEK_PICK)} at {planPrice(WEEK_PICK)}, <strong>two weeks</strong>{" "}
-            {planName(FORTNIGHT_PICK)} at {planPrice(FORTNIGHT_PICK)} and <strong>up to 30 days</strong>{" "}
-            {planName(MONTH_PICK)} at {planPrice(MONTH_PICK)}. The cheapest Japan eSIM data plan on sale is{" "}
-            <strong>{label(cheapestOverall)}</strong>, and the cheapest that covers 10 days at 1 GB a day is{" "}
-            <strong>{planName(TEN_DAY_PICK)} at {planPrice(TEN_DAY_PICK)}</strong> (prices checked {checkedLabel}).
-            Those per-day figures are planning arithmetic rather than a provider claim, and they sit well inside
-            what the providers treat as heavy use — Airalo&apos;s fair-use threshold is 3 GB in a day and Sakura
-            Mobile&apos;s daily cap is 3 GB.
+            A Japan eSIM data plan should give you about <strong>1 GB a day</strong>: <strong>3 GB</strong> for a
+            3-day trip, <strong>7 GB</strong> for 7 days and <strong>14 GB</strong> for 14 days, or an{" "}
+            <strong>unlimited</strong> plan if you stream video or tether a laptop (Sakura Mobile&apos;s own guide puts
+            that heavy use at 3 GB a day or more). A <strong>data-only</strong> eSIM gives you internet but no Japanese
+            number; an eSIM <strong>with a phone number</strong> (Sakura Mobile&apos;s Voice + Data) adds calls and SMS
+            after an in-person ID check in Japan; and a <strong>monthly</strong> plan is a resident contract from ¥2,728
+            a month plus a {SAKURA_ACTIVATION} activation fee — for a visit of up to a month, a 30-day travel plan does
+            the same job with no contract.
           </p>
           <p className={styles.bodyText}>
-            <strong>If you don&apos;t want to work it out:</strong> buy{" "}
-            <strong>{planName(TEN_DAY_PICK)} at {planPrice(TEN_DAY_PICK)}</strong> for any trip of ten days or
-            less, and <strong>{planName(MONTH_PICK)} at {planPrice(MONTH_PICK)}</strong> for anything up to a
-            month. Both are a gigabyte a day or better, both are 30-day plans so validity is not the constraint,
-            and both are the cheapest thing on sale that covers the trip as of {checkedLabel}. This page sizes
-            the plan to the trip; if you already know the size and only want the lowest price at 1, 5, 10 or 50 GB,
-            the <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>{" "}
-            ranking sorts every plan by price and cost per GB.
+            <strong>If you don&apos;t want to work it out:</strong> buy a data-only plan of 10 GB for a trip of ten days
+            or less and 30 GB for a month, both on 30-day validity — at 1 GB a day the cheapest that covers ten
+            days is <strong>{planName(TEN_DAY_PICK)}</strong> and a month <strong>{planName(MONTH_PICK)}</strong>{" "}
+            (checked {checkedLabel}). This page picks the plan type and size; what each plan costs today is on{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>
+              how much an eSIM costs in Japan
+            </Link>
+            , and the lowest price at each data size on the{" "}
+            <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>{" "}
+            ranking.
           </p>
           <KlookEsimSlot why="Klook sells a Japan eSIM of its own in tiers from 500 MB to 50 GB plus an unlimited option, which covers the same sizing — worth a look if the tickets and transport for this trip are already in a Klook basket, since it goes on the same checkout. It is unranked here because its listing shows a from-price before you choose days and data, with no plan named." />
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
@@ -559,55 +625,21 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
-        {/* Quick Answer Box */}
-        <div className={styles.verdictBox}>
-          <div className={styles.verdictHeader}>
-            <span className={styles.verdictLabel}>Quick Answer · {checkedLabel}</span>
-          </div>
-          <div className={styles.verdictBody}>
-            <div className={styles.verdictGrid}>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Cheapest plan</p>
-                <p className={styles.verdictStatValue}>{label(cheapestOverall)}</p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Best value per GB</p>
-                <p className={styles.verdictStatValue}>
-                  {bestValue ? `${bestValue.provider} ${bestValue.name} — ${formatUsd(bestValue.perGb ?? 0)}/GB` : "—"}
-                </p>
-              </div>
-              <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Cheapest unlimited (7+ days)</p>
-                <p className={styles.verdictStatValue}>{label(cheapestUnlimitedAny)}</p>
-              </div>
-            </div>
-            <p className={styles.verdictText}>
-              <strong>Most travellers should buy:</strong> {cheapest5gb ? label(cheapest5gb) : "a 5 GB plan"} — 5 GB covers two weeks of
-              maps, messaging and social media. Need a Japanese phone number or English phone support? Sakura Mobile is the
-              only provider here that offers both.
-            </p>
-            <a href="#plan-finder" className={styles.verdictBtn}>
-              Find my cheapest plan ↓
-            </a>
-          </div>
-        </div>
-
         <EsimCtaTop />
 
-        {/* Q: How much data do I need for Japan? (verbatim search question, 22 Nov 2026) */}
-        <section className={styles.comparisonSection}>
+        {/* Q: How much data do I need in Japan? (verbatim H2, task jtk-20261209-R05) */}
+        <section className={styles.comparisonSection} id="how-much-data">
           <span className={styles.sectionLabel}>Per day</span>
-          <h2 className={styles.sectionTitle}>How much data do I need for Japan?</h2>
+          <h2 className={styles.sectionTitle}>How much data do I need in Japan?</h2>
           <p className={styles.bodyText}>
-            About <strong>1 GB a day</strong>, so <strong>7 GB for a week</strong> and <strong>10 GB for a
-            10-day trip</strong> — the first row of the table below is that answer, with the cheapest plan on sale
-            that covers it.
+            About <strong>1 GB a day</strong>, so <strong>3 GB for 3 days</strong>, <strong>7 GB for a week</strong>{" "}
+            and <strong>14 GB for two weeks</strong> — the first row of the table below is the ten-day answer.
           </p>
           <p className={styles.bodyText}>
             In detail: <strong>0.5 GB a day</strong> if your phone is doing maps, messaging and a few photo uploads;{" "}
             <strong>1 GB a day</strong> once you add video calls and some streaming; <strong>1.5 GB a day</strong>{" "}
-            if you tether a laptop or watch video on trains. Multiply by the nights you are away and buy the next
-            plan up — the table below has done both for you, with the cheapest plan on sale against each row.
+            with some video on trains. Tethering a laptop or working remotely needs more — 2–3 GB a day or unlimited,
+            in the next table. Multiply by the days you are away and buy the next plan size up.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -671,19 +703,73 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        {/* Q: Which plan fits how you use your phone? (plan type by use, task jtk-20261209-R05) */}
+        <section className={styles.comparisonSection} id="plan-by-use">
+          <span className={styles.sectionLabel}>Which to pick</span>
+          <h2 className={styles.sectionTitle}>Which Japan eSIM data plan fits how you use your phone?</h2>
+          <p className={styles.bodyText}>
+            <strong>A data-only fixed plan of 10–20 GB on a 30-day validity</strong> fits most trips of up to two weeks;
+            switch to <strong>unlimited</strong> only if video, tethering or remote work takes you past about 2 GB a day.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>How you use data</th>
+                    <th>GB a day</th>
+                    <th>7 days</th>
+                    <th>14 days</th>
+                    <th>Plan type to buy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {usageRows.map((r, i) => (
+                    <tr key={r.use} style={i === 0 ? { fontWeight: 700, background: "var(--paper)" } : {}}>
+                      <td className={styles.tdProvider} style={{ minWidth: "200px" }}>
+                        {i === 0 ? `Answer: ${r.use}` : r.use}
+                      </td>
+                      <td style={{ minWidth: "110px" }}>{r.gb}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{r.week}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{r.fortnight}</td>
+                      <td style={{ fontSize: "0.85rem", minWidth: "220px" }}>{r.pick}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Sakura Mobile&apos;s own data guide plans for 1–3 GB a day and puts video calls at about 480 MB an hour,
+            YouTube at about 500 MB and social media at about 360 MB; Netflix lists standard quality at up to 0.7 GB an
+            hour and HD at up to 3 GB. The GB-a-day column applies those rates to a typical day of each use; the plan
+            type is this page&apos;s recommendation. Hotspot caps differ by provider — see the comparison table below.
+            Last checked: {USAGE_CHECKED_ISO}. Sources:{" "}
+            <a href={USAGE_SOURCES.sakuraGuide} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Sakura Mobile data guide
+            </a>
+            ,{" "}
+            <a href={USAGE_SOURCES.netflix} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Netflix Help Center
+            </a>
+            .
+          </p>
+          <PlanPickButtons />
+        </section>
+
         {/* Q: Is 1GB a day enough in Japan? */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The usual question</span>
           <h2 className={styles.sectionTitle}>Is 1GB a day enough in Japan?</h2>
           <p className={styles.bodyText}>
-            For almost every tourist, yes. A day of Google Maps navigation is about 50 MB, social media browsing
-            about 150 MB and a video call about 300 MB, so 1 GB a day leaves headroom even on a day that includes
-            all three.
+            For almost every tourist, yes. Sakura Mobile puts Google Maps navigation at about 4 MB an hour, web
+            browsing at about 60 MB and social media at about 360 MB an hour, so an hour each of navigation,
+            browsing and social media comes to under half a gigabyte.
           </p>
           <p className={styles.bodyText}>
             It stops being enough in three cases: you stream video on the Shinkansen, you tether a laptop for work,
-            or you upload full-resolution photos and video every evening. Any of those pushes you to 1.5 GB a day or
-            an unlimited plan. What 1 GB a day does <em>not</em> buy you is a Japanese phone number or a hotspot
+            or you upload full-resolution photos and video every evening. Any of those pushes you to 2–3 GB a day or
+            an unlimited plan — a video call alone is about 480 MB an hour. What 1 GB a day does <em>not</em> buy you is a Japanese phone number or a hotspot
             allowance — those are separate questions, answered further down.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
@@ -692,14 +778,21 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
                 <thead>
                   <tr>
                     <th>Activity</th>
-                    <th>Estimated Per Day</th>
+                    <th>Data used</th>
+                    <th>Source</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Answer: a typical sightseeing day</td>
+                    <td className={styles.tdPrice}>Under 1 GB</td>
+                    <td>Maps, messaging, an hour of social media</td>
+                  </tr>
                   {dataUsage.map((row) => (
-                    <tr key={row.activity} style={row.activity.includes("total") ? { fontWeight: 700, background: "var(--paper)" } : {}}>
+                    <tr key={row.activity}>
                       <td className={styles.tdProvider}>{row.activity}</td>
-                      <td className={styles.tdPrice}>{row.perDay}</td>
+                      <td className={styles.tdPrice}>{row.perHour}</td>
+                      <td className={tools.tdMuted}>{row.source}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -707,8 +800,17 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Planning estimates for a typical day of each activity, not measurements of a specific handset — your own
-            figure moves with video quality, how often maps re-routes and whether photos back up over mobile data.
+            Per-hour estimates published by Sakura Mobile and Netflix, not measurements of a specific handset — your
+            own figure moves with video quality and whether photos back up over mobile data. Last checked:{" "}
+            {USAGE_CHECKED_ISO}. Sources:{" "}
+            <a href={USAGE_SOURCES.sakuraGuide} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Sakura Mobile data guide
+            </a>
+            ,{" "}
+            <a href={USAGE_SOURCES.netflix} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Netflix Help Center
+            </a>
+            .
           </p>
         </section>
 
@@ -717,7 +819,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>Japan eSIM Data Plans Compared: Data, Validity, Network and Limits</h2>
           <p className={styles.bodyText}>
-            Price is further down, in a table re-read every day. This one holds the six things a price feed does not
+            Prices are on the price tracker, re-read every day. This table holds the six things a price feed does not
             carry and which decide the choice once two plans cost the same: how much data each provider actually
             sells, how long it lasts, which Japanese carrier it rides, what happens when you pass the threshold,
             whether you can tether and whether a Japanese number comes with it.
@@ -757,8 +859,8 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             read off the same providers&apos; pages and help centres on {SPECS_CHECKED_AT}. The Klook row carries no
             price and no validity: Klook prices and options change by date, so its figures come
             from its own listing data of {klookEsim.specsCheckedAt} and nothing beyond that is claimed here. Holafly
-            is priced in the sortable table below but absent from this one — there is no link to it on this site, and
-            none of its fine print was re-read on {SPECS_CHECKED}.
+            is priced on the price tracker but absent from this one — there is no link to it on this site, and none of
+            its fine print was re-read on {SPECS_CHECKED}. Last checked: {checkedIso}.
           </p>
           <KlookEsimSlot why="Klook's own Japan eSIM is the last row of this comparison and is complete in everything but price: SoftBank 5G on its per-day plans and IIJ (Docomo) 4G LTE on its total-data plans, tethering allowed, data only, 500 MB to 50 GB plus an unlimited tier at high speed up to 10 GB a day, then 128 kbps. Open the listing for the current prices." />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
@@ -777,132 +879,155 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           <SimbyeOffer />
         </section>
 
-        {/* Full sortable comparison */}
-        <section className={styles.comparisonSection} id="all-plans">
-          <span className={styles.sectionLabel}>Every plan</span>
-          <h2 className={styles.sectionTitle} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem" }}>
-            Every Japan eSIM Plan, Sorted by Price per GB
-            <span className={tools.liveBadge}>
-              <span className={tools.liveDot} /> Prices checked daily
-            </span>
-          </h2>
+        {/* Prices live on the tracker (task jtk-20261209-R05): the every-plan table, the price-status
+            block and the provider price snapshot were removed here, one paragraph points there. */}
+        <section className={styles.bodySection} id="all-plans">
           <p className={styles.bodyText}>
-            Click any column header to re-sort. Unlimited plans have no per-GB price, so they sit at the bottom when
-            sorting by data or $/GB — sort by <strong>Price</strong> or <strong>Validity</strong> to compare them directly.
-          </p>
-          <EsimPlanTable />
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Prices in USD as listed on each provider&apos;s official site, checked automatically every day. All plans are data-only.
-            Sakura Mobile&apos;s 3 GB/day plans are shown with their total high-speed allowance (3 GB × days). Prices at
-            checkout can differ slightly due to your local currency or promotions. All providers&apos; prices — these five plus
-            nine more, filtered by 7, 15 and 30 days — are on the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much does an eSIM cost in Japan</Link> page, with the price per GB and per day and the date each price was last updated.
+            <strong>Looking for what each plan costs today?</strong> Every Japan eSIM plan — these providers and nine
+            more, filtered by 7, 15 and 30 days, with the price per GB and per day — is on{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>
+              how much an eSIM costs in Japan
+            </Link>
+            , re-read from each provider&apos;s own site every day. This page sizes the plan; that one prices it.
           </p>
         </section>
 
-        {/* Price update status */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Freshness</span>
-          <h2 className={styles.sectionTitle}>When Was Each Price Last Verified?</h2>
+        {/* Q: Is there a monthly eSIM for Japan? */}
+        <section className={styles.comparisonSection} id="monthly">
+          <span className={styles.sectionLabel}>Monthly</span>
+          <h2 className={styles.sectionTitle}>Is there a monthly eSIM for Japan?</h2>
           <p className={styles.bodyText}>
-            A script reads each provider&apos;s official pricing page once a day. If a page can&apos;t be read, the last verified
-            numbers stay rather than a guess — so the &ldquo;checked&rdquo; date below tells you exactly how fresh each row is.
+            For a visitor, the &ldquo;monthly&rdquo; plan is a <strong>30-day travel eSIM</strong>
+            {SIMBYE_MONTH ? <> such as Simbye&apos;s {SIMBYE_MONTH.name}</> : null}, paid once with no contract. A true
+            monthly contract is Sakura Mobile&apos;s resident plan: data only from <strong>¥2,728 a month</strong> for 5 GB,
+            or Voice + Data with a Japanese number from ¥3,278, plus a {SAKURA_ACTIVATION} activation fee.
           </p>
-          <EsimPriceStatus />
-        </section>
-
-        {/* Provider snapshot */}
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>By provider</span>
-          <h2 className={styles.sectionTitle}>Provider Snapshot</h2>
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Provider", "Network", "Cheapest plan", "Best $/GB", "Cheapest unlimited", ""].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
+                    <th>Plan</th>
+                    <th>Price (tax included)</th>
+                    <th>Good for</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {providerSummaries.map((p) => (
-                    <tr key={p.id}>
-                      <td className={styles.tdProvider}>{p.name}</td>
-                      <td className={styles.tdNetwork}>{p.network}</td>
-                      <td style={{ whiteSpace: "nowrap" }}>
-                        {p.cheapestCapped ? (
-                          <>
-                            <span className={styles.tdPrice}>{formatUsd(p.cheapestCapped.priceUsd)}</span>{" "}
-                            <span className={tools.tdMuted}>{p.cheapestCapped.name}</span>
-                          </>
-                        ) : (
-                          <span className={tools.tdMuted}>unlimited only</span>
-                        )}
-                      </td>
-                      <td style={{ whiteSpace: "nowrap" }}>
-                        {p.perGbBest ? (
-                          <>
-                            <span className={styles.tdPrice}>{formatUsd(p.perGbBest.priceUsd / (p.perGbBest.gb ?? 1))}/GB</span>{" "}
-                            <span className={tools.tdMuted}>{p.perGbBest.name}</span>
-                          </>
-                        ) : (
-                          <span className={tools.tdMuted}>—</span>
-                        )}
-                      </td>
-                      <td style={{ whiteSpace: "nowrap" }}>
-                        {p.cheapestUnl ? (
-                          <>
-                            <span className={styles.tdPrice}>{formatUsd(p.cheapestUnl.priceUsd)}</span>{" "}
-                            <span className={tools.tdMuted}>{p.cheapestUnl.name}</span>
-                          </>
-                        ) : (
-                          <span className={tools.tdMuted}>—</span>
-                        )}
-                      </td>
-                      <td>
-                        <ProviderCta providerId={p.id} label={`Get ${p.name} →`} />
-                      </td>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Answer: visiting for up to 30 days</td>
+                    <td>One payment, no activation fee — prices on the tracker</td>
+                    <td>A 30-day data-only travel eSIM{SIMBYE_MONTH ? ` (e.g. Simbye ${SIMBYE_MONTH.name})` : ""}</td>
+                  </tr>
+                  {sakuraMonthlyRows.map((r) => (
+                    <tr key={r.plan}>
+                      <td className={styles.tdProvider}>Sakura Mobile monthly — {r.plan}</td>
+                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{r.price}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{r.fit}</td>
                     </tr>
                   ))}
-                  {/* Klook sells a Japan eSIM too, but its listing blocks automated price reads,
-                      so it stays out of the sortable plan table and appears here without numbers. */}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Sakura Mobile&apos;s monthly plans run on docomo 5G/4G and add a {SAKURA_ACTIVATION} activation fee to each line;
+            the &ldquo;Good for&rdquo; column is Sakura Mobile&apos;s own label. Staying longer than a trip? See the{" "}
+            <Link href="/guides/esim/japan-sim-card-long-term-stay" className={tools.inlineLink}>
+              Japan SIM card for long-term stays
+            </Link>{" "}
+            comparison. Last checked: {USAGE_CHECKED_ISO}. Source:{" "}
+            <a href={USAGE_SOURCES.sakuraMonthly} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
+              Sakura Mobile monthly price page
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* Q: Klook eSIM vs Simbye — which plan? */}
+        <section className={styles.comparisonSection} id="klook-vs-simbye">
+          <span className={styles.sectionLabel}>Klook or Simbye</span>
+          <h2 className={styles.sectionTitle}>Klook eSIM vs Simbye — which plan?</h2>
+          <p className={styles.bodyText}>
+            <strong>Simbye</strong> if you want the price shown before you buy and a {SIMBYE_DISCOUNT_PERCENT}% code;{" "}
+            <strong>Klook&apos;s eSIM</strong> if your tickets and transfers are already in a Klook basket, since it goes on
+            the same checkout. Both are data only and allow tethering; the difference is in the unlimited rule and the
+            network.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
                   <tr>
-                    <td className={styles.tdProvider}>{klookEsim.name}</td>
-                    <td className={tools.tdMuted}>Not stated on the listing</td>
-                    <td className={tools.tdMuted}>{klookEsim.priceUnknownLabel}</td>
-                    <td className={tools.tdMuted}>—</td>
-                    <td className={tools.tdMuted}>—</td>
-                    <td>
-                      <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
-                        {klookEsim.ctaLabel}
-                      </KlookLink>
-                    </td>
+                    <th></th>
+                    <th>Simbye</th>
+                    <th>{klookEsim.name}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ fontWeight: 700, background: "var(--paper)" }}>
+                    <td className={styles.tdProvider}>Pick it if</td>
+                    <td>You want a fixed 10–20 GB plan or unlimited, priced up front</td>
+                    <td>You are already booking tickets or transfers on Klook</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Fixed data</td>
+                    <td>{simbyeFixedRange}</td>
+                    <td>{klookEsim.specData}</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Unlimited</td>
+                    <td>{simbyeUnlimitedDays} days; 2 GB a day at full speed, then 1 Mbps</td>
+                    <td>10 GB a day at full speed, then 128 kbps</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Network</td>
+                    <td>{getProvider("simbye").network}</td>
+                    <td>{klookEsim.specNetwork}</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Tethering</td>
+                    <td>{esimSpec("simbye").tetheringShort}</td>
+                    <td>{klookEsim.specTethering}</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Japanese phone number</td>
+                    <td>{esimSpec("simbye").phoneNumberShort}</td>
+                    <td>{klookEsim.specPhoneNumber}</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Price</td>
+                    <td>On Simbye&apos;s page, {SIMBYE_DISCOUNT_PERCENT}% off with code {SIMBYE_DISCOUNT_CODE}</td>
+                    <td>Changes by date — shown on the listing</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Klook&apos;s own Japan eSIM is listed last and without figures: the five providers above are checked
-            on their own pricing pages every day, and Klook&apos;s listing had no verified price on{" "}
-            {klookEsim.checkedAt}. It is therefore absent from the sortable table and the plan finder, which
-            only work on verified prices.
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Simbye&apos;s sizes, unlimited rule and network are from its price feed, read {checkedLabel}; tethering and
+            phone-number clauses checked {SIMBYE_SPECS_CHECKED_AT}. The Klook column is from its own listing data of{" "}
+            {klookEsim.specsCheckedAt}. Last checked: {checkedIso}. Source:{" "}
+            <a href={getProvider("simbye").sourceUrl} target="_blank" rel="sponsored nofollow noopener" className={tools.inlineLink}>
+              Simbye Japan eSIM page
+            </a>
+            . More on Simbye in the{" "}
+            <Link href="/guides/esim/simbye-japan-review" className={tools.inlineLink}>Simbye Japan eSIM review</Link>.
           </p>
+          <PlanPickButtons />
         </section>
 
-        {/* Q: Should I get an unlimited eSIM for Japan? */}
+        {/* Q: Is unlimited data worth it in Japan? */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Unlimited</span>
-          <h2 className={styles.sectionTitle}>Should I get an unlimited eSIM for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Is unlimited data worth it in Japan?</h2>
           <p className={styles.bodyText}>
-            Only if you genuinely cannot predict your usage — because no &ldquo;unlimited&rdquo; Japan plan is
-            unmetered at full speed.{" "}
+            <strong>Only above about 2 GB a day</strong> — video most days, a tethered laptop or remote work. Below
+            that a fixed 10–20 GB plan never slows down and costs less, and no &ldquo;unlimited&rdquo; Japan plan is
+            unmetered at full speed anyway.{" "}
             {cheapestUnlimitedAny
               ? `The cheapest one compared here for a week or longer is ${cheapestUnlimitedAny.provider}'s ${cheapestUnlimitedAny.name} at ${formatUsd(cheapestUnlimitedAny.priceUsd)} (checked ${checkedLabel}),`
-              : "Compare the unlimited plans in the sortable table above,"}{" "}
-            against {planName(TEN_DAY_PICK)} at {planPrice(TEN_DAY_PICK)} for ten days at a gigabyte a day. On the
-            numbers the allowance usually wins.
+              : "Compare the unlimited plans on the price tracker,"}{" "}
+            against {planName(TEN_DAY_PICK)} at {planPrice(TEN_DAY_PICK)} for ten days at a gigabyte a day.
           </p>
           <p className={styles.bodyText}>
             Every unlimited plan publishes a threshold, and they are not the same threshold. Airalo runs at full
@@ -968,13 +1093,14 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           <KlookEsimSlot why="Buying late? Klook's Japan eSIM is delivered as a QR-code voucher, so it can be bought after you have booked everything else and scanned at the gate — the listing states no start rule, so open it and read the plan you pick before you install it." />
         </section>
 
-        {/* Q: Do Japan eSIM data plans include a phone number? */}
+        {/* Q: Data-only eSIM or one with a phone number? */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Phone number</span>
-          <h2 className={styles.sectionTitle}>Do Japan eSIM data plans include a phone number?</h2>
+          <h2 className={styles.sectionTitle}>Data-only eSIM or one with a phone number?</h2>
           <p className={styles.bodyText}>
-            No — every Japan eSIM data plan on this page is <strong>data only</strong>, with one exception. Airalo,
-            Simbye, eSIM Go and the Klook listing give you no Japanese number, no SMS and no voice calls.
+            <strong>Data-only</strong>, for almost every visitor: messaging apps and app calls run over the data, and
+            every Japan eSIM on this page except one is data only. Airalo, Simbye, eSIM Go and the Klook listing give
+            you no Japanese number, no SMS and no voice calls.
           </p>
           <p className={styles.bodyText}>
             Sakura Mobile&apos;s separate <strong>Voice + Data eSIM</strong> is the only route to a Japanese number,
@@ -998,33 +1124,6 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             The practical catch is that a top-up needs an internet connection to complete. Buy the extra data before
             you head into the mountains or out to the smaller islands, not after — and if you expect to be close to
             the line, the next plan up is almost always cheaper per GB than a top-up on top of a small one.
-          </p>
-        </section>
-
-        {/* By Trip Length — derived from live data */}
-        <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>By trip length</span>
-          <h2 className={styles.sectionTitle}>Best Plan by Trip Length (Average User)</h2>
-          <div className={styles.stepsList}>
-            {byTripLength.map((row, i) => (
-              <div key={row.days} className={styles.stepCard}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>
-                    {row.days} days (~{row.gb} GB) → {row.pick ? `${row.pick.provider} ${row.pick.name} at ${formatUsd(row.pick.priceUsd)}` : "no single plan"}
-                  </p>
-                  <p className={styles.stepDesc}>
-                    {row.pick
-                      ? `Cheapest plan that covers ${row.days} days with at least ${row.gb} GB.`
-                      : `No single plan currently covers ${row.days} days at this usage — buy a 30-day plan and top up.`}{" "}
-                    {row.unlimited && `Prefer unlimited? ${row.unlimited.provider} ${row.unlimited.name} is ${formatUsd(row.unlimited.priceUsd)}.`}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Based on ~0.7 GB/day. Use the finder at the top of the page to change the trip length or usage level.
           </p>
         </section>
 

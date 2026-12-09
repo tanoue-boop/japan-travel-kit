@@ -1412,10 +1412,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             plan on sale that covers them, from prices read {pricesCheckedAt}. Holafly is left out of these
             two columns because there is no link on this site to buy it through. Daily-capped plans are
             measured on cap × trip days rather than their headline total, which is the only like-for-like
-            way to put them beside a fixed allowance.{" "}
+            way to put them beside a fixed allowance. Which size and type to buy for video, tethering or a month is in{" "}
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>
-              Every plan, sorted by price per GB →
-            </Link>{" "}
+              Japan eSIM data plans
+            </Link>
+            .{" "}
             Staying a fortnight? Most plans expire on day 7 or day 15, so the{" "}
             <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>Japan eSIM for 2 weeks</Link>{" "}
             guide lists only the plans valid for all 14 days.
@@ -2017,7 +2018,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan eSIM Data Plans (2026): How Many GB You Need &amp; Prices</p>
+                <p className={styles.relatedTitle}>Japan eSIM Data Plans 2026: 1GB to Unlimited, Which to Pick</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

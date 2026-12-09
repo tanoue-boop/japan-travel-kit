@@ -791,7 +791,7 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
           <h2 className={styles.sectionTitle}>Do I Need Unlimited Data in Japan?</h2>
           <p className={styles.bodyText}>
             Only if you use more than about 1 GB a day. Below that, a fixed plan is cheaper and never slows down; the{" "}
-            <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>Japan eSIM data plans guide</Link> sizes
+            <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>Japan eSIM data plans</Link> guide sizes
             one by trip length, while this page covers only the unlimited plans.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>

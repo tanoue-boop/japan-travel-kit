@@ -333,8 +333,9 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
             ) by the daily price feed. For the unfiltered
             list of every plan sorted by price per GB, see{" "}
             <Link href="/guides/esim/japan-esim-data-plans" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Japan eSIM data plans compared
-            </Link>; for the lowest price at each data size whatever the trip length, the{" "}
+              Japan eSIM data plans
+            </Link>{" "}
+            by size and type; for the lowest price at each data size whatever the trip length, the{" "}
             <Link href="/guides/esim/cheapest-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               cheapest eSIM for Japan
             </Link>{" "}
@@ -889,7 +890,7 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Japan eSIM Data Plans (2026): How Many GB You Need &amp; Prices</p>
+                <p className={styles.relatedTitle}>Japan eSIM Data Plans 2026: 1GB to Unlimited, Which to Pick</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
