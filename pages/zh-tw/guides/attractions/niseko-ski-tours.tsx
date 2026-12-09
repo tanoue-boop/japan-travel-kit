@@ -714,7 +714,7 @@ Rhythm 私人課 →
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-有一項預訂不屬於以上任何一類：<strong>網路</strong>。二世谷的一天比日本其他滑雪旅程更受天氣左右：纜車在暴風雪期間暫停後又重新開放、區域關閉、公路接送延誤，這些公告都會透過手機發布，而不是張貼在山腳下的公告欄。<KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>查看 Klook eSIM →</KlookLink> <Link href="/zh-tw/guides/esim/best-esim-japan">日本網卡推薦攻略</Link>比較了其他選擇，<Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en">日本滑雪旅遊保險攻略（英文）</Link>則說明買纜車券前要處理的另一件事：您的保單是否涵蓋雪上運動，以及有什麼條件。
+有一項預訂不屬於以上任何一類：<strong>網路</strong>。二世谷的一天比日本其他滑雪旅程更受天氣左右：纜車在暴風雪期間暫停後又重新開放、區域關閉、公路接送延誤，這些公告都會透過手機發布，而不是張貼在山腳下的公告欄。<KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>查看 Klook eSIM →</KlookLink> <Link href="/zh-tw/guides/esim/best-esim-japan">日本 eSIM 推薦</Link>比較了 docomo、SoftBank 線路與北海道滑雪場的收訊，<Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en">日本滑雪旅遊保險攻略（英文）</Link>則說明買纜車券前要處理的另一件事：您的保單是否涵蓋雪上運動，以及有什麼條件。
 </p>
         </section>
 

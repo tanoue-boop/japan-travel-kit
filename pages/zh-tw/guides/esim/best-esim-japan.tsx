@@ -62,8 +62,13 @@ const ROUTE = "/zh-tw/guides/esim/best-esim-japan";
 // 1 Dec 2026 (R01): "6款價格比較（Klook・Simbye）" is the shape of the pages above it; the
 // description carries the six-table's two lowest prices (data/esim-prices.json) and Klook's from-price.
 // P01 (5 Dec 2026): 28 days to 2 Dec — "日本 esim 推薦" (63), "日本esim推薦" (48), "日本網卡推薦" (28).
-const TITLE = "日本eSIM推薦 2026｜網卡7款比較（Klook・Simbye）";
-const DESC = `日本eSIM、網卡推薦：7天10GB最低${SIX.week[0].name} ${formatUsd(SIX.week[0].plan.priceUsd)}，吃到飽10天${SIX.unlimited[0].name.replace(/ \(.*\)$/, "")} ${formatUsd(SIX.unlimited[0].plan.priceUsd)}，Klook ${KLOOK_ESIM_FROM}起，東京、北海道通用。`;
+// R01 (9 Dec 2026): 28 days to 6 Dec — the short "esim 日本" (168, 22.2) and "日本esim" (97, 24.7) are the
+// largest queries, and the pages above it are "推薦＋2026＋電信線路別比較表＋天數價格", so 日本 eSIM・推薦・2026
+// lead the title and the network names follow; H1, og:title and the breadcrumb use the same order.
+const TITLE = "日本 eSIM 推薦 2026：7款比較（docomo・SoftBank 線路／天數價格）";
+const H1_HEAD = "日本 eSIM 推薦 2026：";
+const H1_TAIL = "7款比較（docomo・SoftBank 線路／天數價格）";
+const DESC = `日本 eSIM 推薦：7天10GB最低${SIX.week[0].name} ${formatUsd(SIX.week[0].plan.priceUsd)}，吃到飽10天${SIX.unlimited[0].name.replace(/ \(.*\)$/, "")} ${formatUsd(SIX.unlimited[0].plan.priceUsd)}；docomo、SoftBank 線路、熱點分享與開通方式比較，要日本號碼選 Sakura Mobile。`;
 /** The day the Sakura Mobile and Holafly phone-number and hotspot terms were re-read (English COMPARE_CHECKED_ISO). */
 const COMPARE_CHECKED = dateLabel("2026-11-14", LOCALE);
 
@@ -525,26 +530,22 @@ const timingRows = [
 ];
 
 const faqItems: FaqItem[] = [
-  // R01 (1 Dec 2026): the first five are the FAQPage set and match the four question H2s plus price.
+  // R01 (9 Dec 2026): the first five are the FAQPage set and match the question H2s (哪家好・幾 GB・線路・北海道・iPhone).
   {
-    q: "日本 eSIM 推薦哪一款？",
+    q: "日本 eSIM 哪家好？",
     a: `只看價格選 Simbye：本頁比較的 7 款中，10 GB／7 天最便宜是 ${SIX.week[0].name} 的 ${formatUsd(SIX.week[0].plan.priceUsd)}（${planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 ${SIX.unlimited[0].name} 的 ${formatUsd(SIX.unlimited[0].plan.priceUsd)}（價格查詢日期：${pricesCheckedAt}）。已經在 Klook 訂門票或交通的人選 Klook eSIM，商品頁顯示 ${KLOOK_ESIM_FROM} 起（未選天數與流量前的起價，${KLOOK_SPECS_CHECKED} 商品頁），可同一個帳號結帳。需要日本電話號碼，只有 Sakura Mobile 的語音＋數據 eSIM。`,
   },
   {
-    q: "日本網卡和 eSIM 哪個好？",
-    a: `手機支援 eSIM 就選 eSIM：出發前用 QR Code 安裝，抵達日本就能上網，不用到機場領卡或換卡。在台灣，「網卡」通常指插入手機的實體 SIM 卡，只有手機不支援 eSIM（或被電信商鎖定）時才需要；本頁比較的業者中，只有 Sakura Mobile 同時販售實體 SIM 卡。Klook 日本 eSIM 按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 IIJ（Docomo）4G LTE 網路，可分享熱點，都是純數據、沒有日本號碼（Klook 商品資料，${KLOOK_SPECS_CHECKED}）。`,
+    q: "日本 eSIM 要買幾 GB？",
+    a: `一般觀光以每天 0.5～1 GB 估算：7 天買 5～7 GB，最便宜是 ${tripPlanLabel(7, 5)}；15 天買 10～15 GB，最便宜是 ${tripPlanLabel(15, 10)}（價格查詢日期：${pricesCheckedAt}）。每天要看影片、視訊或分享熱點給筆電，改買吃到飽：10 天行程最便宜是 ${SIX.unlimited[0].name} 的 ${formatUsd(SIX.unlimited[0].plan.priceUsd)}（${planName(SIX.unlimited[0].plan.name)}）。`,
   },
   {
-    q: "Klook 日本網卡怎麼買？",
-    a: `四個步驟：在 Klook 商品頁選天數與流量並付款 → 取得 QR Code 電子券 → 出發前用 Wi-Fi 掃描安裝 → 抵達日本後開啟 eSIM 門號與「行動數據漫遊」，並把行動數據設為 eSIM。按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 IIJ（Docomo）4G LTE 網路，可分享熱點（Klook 商品資料，${KLOOK_SPECS_CHECKED}）。商品資料未說明何時開始計算天數，安裝前請在商品頁確認。`,
+    q: "docomo 和 SoftBank 線路哪個訊號好？",
+    a: "東京、京都、大阪等城市與新幹線沿線，docomo、SoftBank、au 三家都有涵蓋，差別不大；要去鄉間、山區或滑雪場，選能連 docomo 的方案。Simbye 與 eSIM Go 在 docomo、KDDI/au、SoftBank、Rakuten 四家中自動選擇，Sakura Mobile 每日 3 GB 使用 docomo 5G；Airalo 的主要網路是 SoftBank，Holafly 使用 KDDI／SoftBank（2026-12-09 官網）。",
   },
   {
-    q: "東京・北海道用 eSIM 收訊如何？",
-    a: `日本 eSIM 沒有東京版、北海道版之分：同一張 eSIM 在東京、北海道、大阪都連到同樣的全國電信網路（docomo、SoftBank 等），在東京、札幌、大阪市區，本頁每家業者都能滿足一般使用需求。要去二世谷、富良野等郊外或山區，選可以連 docomo 的方案（Simbye、eSIM Go 自動選擇包含 docomo 的多家電信，Sakura Mobile 每日 3 GB 方案使用 docomo 5G 網路）。7 天每天 1 GB 最便宜是 ${tripPlanLabel(7, 7)}（價格查詢日期：${pricesCheckedAt}）。`,
-  },
-  {
-    q: "日本 eSIM 多少錢？",
-    a: `以每天 1 GB 計，最便宜的方案是 3 天 ${tripPlanLabel(3, 3)}、7 天 ${tripPlanLabel(7, 7)}、14 天 ${tripPlanLabel(14, 14)}（價格查詢日期：${pricesCheckedAt}）。各家價格依業者與流量級距而不同。省錢選項：Simbye ${planLabel(cheapestPlan("simbye"))} 起、eSIM Go ${planLabel(cheapestPlan("esimgo"))} 起、Airalo ${planLabel(cheapestPlan("airalo"))} 起。中階：5 GB 方案 Simbye ${planLabel(cheapestAtLeastGb("simbye", 5))}，eSIM Go ${planLabel(cheapestAtLeastGb("esimgo", 5))}，Airalo ${planLabel(cheapestAtLeastGb("airalo", 5))}。吃到飽：Holafly ${planLabel(cheapestUnlimited("holafly"))} 起。日本在地業者，提供英語電話客服：Sakura Mobile ${planLabel(cheapestPlan("sakura"))} 起。一般旅客一週行程的上網費用，預計約為 $10～20。`,
+    q: "北海道・滑雪場收得到訊號嗎？",
+    a: `札幌、小樽市區任一家都收得到；二世谷、富良野等滑雪場與山區，選能連 docomo、又能自動切換多家線路的 Simbye 或 eSIM Go，或使用 docomo 5G 的 Sakura Mobile 每日 3 GB。Holafly 官網寫明山區、森林與離島訊號可能較弱，各業者都沒有公布個別滑雪場的涵蓋率。7 天約 7 GB 最便宜是 ${tripPlanLabel(7, 7)}（價格查詢日期：${pricesCheckedAt}）。`,
   },
   {
     q: "iPhone 怎麼設定日本 eSIM？",
@@ -581,10 +582,6 @@ const faqItems: FaqItem[] = [
   {
     q: "Sakura Mobile 是什麼？適合誰？",
     a: "Sakura Mobile 是日本本地的電信業者，專為旅客與長期停留者提供 SIM 卡與 eSIM。和 Airalo、Holafly 不同，Sakura Mobile 含語音通話功能、有英語客服，方案也適用到 90 天的停留。它使用 Docomo 網路（日本最大的電信）。它比便宜的 eSIM 貴，但對任何需要日本電話號碼或長期停留的人來說是最好的選擇。",
-  },
-  {
-    q: "日本eSIM要買幾GB？",
-    a: "一般觀光用途——Google 地圖、訊息、輕度瀏覽、拍幾張照——每天 1 GB 是合理的估計。10 天的行程大約用 8～10 GB。如果你經常開車使用導航、觀看影片，或遠端工作，請算每天 2 GB 以上。多數旅客覺得 3～5 GB 的方案足以應付一週的日本旅行。",
   },
   {
     q: "日本行程買吃到飽值得嗎？",
@@ -626,11 +623,100 @@ const faqItems: FaqItem[] = [
     q: "為什麼我的日本 eSIM 速度很慢？",
     a: "幾個可能原因：你用掉了大部分流量（許多方案在門檻後降速）、你在網路涵蓋範圍不佳的地方（隧道、山區），或是在澀谷、京都車站這類擁擠觀光區遇到網路壅塞。先試著開關飛航模式。如果流量還沒用完、速度也沒改善，請聯絡業者客服。",
   },
+  {
+    q: "日本網卡和 eSIM 哪個好？",
+    a: `手機支援 eSIM 就選 eSIM：出發前用 QR Code 安裝，抵達日本就能上網，不用到機場領卡或換卡。在台灣，「網卡」通常指插入手機的實體 SIM 卡，只有手機不支援 eSIM（或被電信商鎖定）時才需要；本頁比較的業者中，只有 Sakura Mobile 同時販售實體 SIM 卡。Klook 日本 eSIM 按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 IIJ（Docomo）4G LTE 網路，可分享熱點，都是純數據、沒有日本號碼（Klook 商品資料，${KLOOK_SPECS_CHECKED}）。`,
+  },
+  {
+    q: "Klook 日本網卡怎麼買？",
+    a: `四個步驟：在 Klook 商品頁選天數與流量並付款 → 取得 QR Code 電子券 → 出發前用 Wi-Fi 掃描安裝 → 抵達日本後開啟 eSIM 門號與「行動數據漫遊」，並把行動數據設為 eSIM。按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 IIJ（Docomo）4G LTE 網路，可分享熱點（Klook 商品資料，${KLOOK_SPECS_CHECKED}）。商品資料未說明何時開始計算天數，安裝前請在商品頁確認。`,
+  },
+  {
+    q: "日本 eSIM 多少錢？",
+    a: `以每天 1 GB 計，最便宜的方案是 3 天 ${tripPlanLabel(3, 3)}、7 天 ${tripPlanLabel(7, 7)}、14 天 ${tripPlanLabel(14, 14)}（價格查詢日期：${pricesCheckedAt}）。各家價格依業者與流量級距而不同。省錢選項：Simbye ${planLabel(cheapestPlan("simbye"))} 起、eSIM Go ${planLabel(cheapestPlan("esimgo"))} 起、Airalo ${planLabel(cheapestPlan("airalo"))} 起。中階：5 GB 方案 Simbye ${planLabel(cheapestAtLeastGb("simbye", 5))}，eSIM Go ${planLabel(cheapestAtLeastGb("esimgo", 5))}，Airalo ${planLabel(cheapestAtLeastGb("airalo", 5))}。吃到飽：Holafly ${planLabel(cheapestUnlimited("holafly"))} 起。日本在地業者，提供英語電話客服：Sakura Mobile ${planLabel(cheapestPlan("sakura"))} 起。一般旅客一週行程的上網費用，預計約為 $10～20。`,
+  },
+];
+
+/** "1～50 GB" from the provider's fixed-data plans in data/esim-prices.json, or "—" when it sells none. */
+function gbRange(id: EsimProviderId): string {
+  const gbs = getProvider(id).plans.filter((p) => !p.unlimited && p.gb).map((p) => p.gb as number);
+  return gbs.length ? `${Math.min(...gbs)}～${Math.max(...gbs)} GB` : "—";
+}
+
+/** "1～15 天" for the provider's unlimited plans, or "—". */
+function unlimitedDays(id: EsimProviderId): string {
+  const ds = getProvider(id).plans.filter((p) => p.unlimited).map((p) => p.days);
+  return ds.length ? `${Math.min(...ds)}～${Math.max(...ds)} 天` : "—";
+}
+
+/**
+ * R01 (9 Dec 2026): network × data × unlimited × hotspot × how it is switched on, one row per plan
+ * family. Networks and hotspot terms re-read on 2026-12-09 on breezesim.com, sakuramobile.jp,
+ * esim.holafly.com and airalo.com; simbye.com answered 429 that day, so its row is the price
+ * feed of 2026-12-08 (data/esim-prices.json). Figures are the same data as the English page.
+ */
+const lineRows: { name: string; line: string; data: () => string; unlimited: () => string; hotspot: string; activate: string }[] = [
+  {
+    name: "Simbye",
+    line: "docomo、KDDI/au、SoftBank、Rakuten Mobile（自動選擇）",
+    data: () => gbRange("simbye"),
+    unlimited: () => `可（${unlimitedDays("simbye")}，每天前 2 GB 全速，之後 1 Mbps）`,
+    hotspot: "可（每個日本方案）",
+    activate: "QR Code 安裝；在日本第一次連上網路才開始計算天數",
+  },
+  {
+    name: "eSIM Go（Breeze）",
+    line: "docomo、KDDI/au、SoftBank、Rakuten（4 家，自動選擇）",
+    data: () => gbRange("esimgo"),
+    unlimited: () => `可（${unlimitedDays("esimgo")}）`,
+    hotspot: "可（官網寫明 Hotspot included）",
+    activate: "QR Code 安裝；在日本第一次使用數據時自動啟用",
+  },
+  {
+    name: "Airalo",
+    line: "SoftBank（主要），另有 2 家未列名稱",
+    data: () => gbRange("airalo"),
+    unlimited: () => `可（${unlimitedDays("airalo")}，每天前 3 GB 全速，之後 1 Mbps）`,
+    hotspot: "可（吃到飽方案寫明不限分享）",
+    activate: "Airalo App 購買並安裝",
+  },
+  {
+    name: "Sakura Mobile 每日 3 GB",
+    line: "docomo 5G",
+    data: () => "每天 3 GB（超過後 200 kbps）",
+    unlimited: () => "—",
+    hotspot: "可",
+    activate: "電子郵件寄送 QR Code；安裝後就開始計算，抵達後再裝",
+  },
+  {
+    name: "Sakura Mobile 吃到飽／語音＋數據",
+    line: "au（KDDI）5G",
+    data: () => "吃到飽；語音方案每天 3 GB",
+    unlimited: () => `可（${unlimitedDays("sakura")}）`,
+    hotspot: "吃到飽方案依天數上限 2～30 GB",
+    activate: "語音＋數據需在日本當面驗證身分，附日本電話號碼",
+  },
+  {
+    name: "Holafly",
+    line: "KDDI／SoftBank",
+    data: () => "只有吃到飽",
+    unlimited: () => `可（${unlimitedDays("holafly")}）`,
+    hotspot: "每購買 1 天可分享 1 GB",
+    activate: "QR Code 安裝（本站沒有購買連結）",
+  },
+  {
+    name: zhKlookEsim.label,
+    line: "SoftBank 5G（按天計費）／IIJ（docomo）4G LTE（總流量）",
+    data: () => "500 MB～50 GB",
+    unlimited: () => "可（每天前 10 GB 全速，之後 128 kbps）",
+    hotspot: "支援",
+    activate: "Klook 購買後取得 QR Code 電子券",
+  },
 ];
 
 const trail: Crumb[] = [
   { href: "/zh-tw/guides/attractions", label: "日本景點門票" },
-  { label: "日本eSIM推薦" },
+  { label: "日本 eSIM 推薦 2026" },
 ];
 
 /** One Klook eSIM slot, under the two tables where a reader has just made a decision. */
@@ -683,7 +769,9 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>價格查詢日期：{pricesCheckedAt}</p>
           <h1 className={styles.heroTitle}>
-            日本eSIM推薦 2026： <br />7 款價格比較（Klook・Simbye）
+            {H1_HEAD}{" "}
+            <br />
+            {H1_TAIL}
           </h1>
           <p className={styles.heroSubtitle}>
             7 款日本 eSIM 的 10 GB／7 天與吃到飽／10 天價格、電信網路、熱點分享與日本電話號碼，加上日本網卡和 eSIM 的差別、Klook 日本網卡的買法，以及東京、北海道的收訊。
@@ -704,17 +792,80 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* P01 (28 Nov 2026): the one conclusion box, Simbye first, as on the English page (A31). */}
         <EsimVerdictBox route={ROUTE} locale="zh-tw" />
 
-        {/* The answer first (R01, 1 Dec 2026): the 7-day 10 GB and 10-day unlimited lows from the six-table, Klook's from-price, and one line for the Tokyo / Hokkaido queries. */}
+        {/* The answer first (R01, 9 Dec 2026): the pick by use, then the 7- and 15-day data and prices, all from data/esim-prices.json. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              日本 eSIM 推薦：截至 2026 年 12 月 1 日，本頁比較的 7 款日本 eSIM 中，10 GB／7 天最便宜是 {SIX.week[0].name} 的{" "}
-              {formatUsd(SIX.week[0].plan.priceUsd)}（{planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 {SIX.unlimited[0].name} 的{" "}
-              {formatUsd(SIX.unlimited[0].plan.priceUsd)}。
+              日本 eSIM 推薦：短期旅行選 {SIX.week[0].name}（10 GB／7 天最便宜 {formatUsd(SIX.week[0].plan.priceUsd)}，{planName(SIX.week[0].plan.name)}），吃到飽選{" "}
+              {SIX.unlimited[0].name}（10 天行程最便宜 {formatUsd(SIX.unlimited[0].plan.priceUsd)}，{planName(SIX.unlimited[0].plan.name)}），要日本電話號碼選 Sakura Mobile（7 款中唯一附號碼）。
+            </strong>{" "}
+            <strong>
+              容量以每天 0.5～1 GB 估算：7 天買 5～7 GB，最便宜是 {tripPlanLabel(7, 5)}；15 天買 10～15 GB，最便宜是 {tripPlanLabel(15, 10)}（價格查詢日期：{pricesCheckedAt}）。
             </strong>
             Klook eSIM 的商品頁顯示 {KLOOK_ESIM_FROM} 起（尚未選擇天數與流量前的起價，{KLOOK_SPECS_CHECKED} 商品頁），已在 Klook 訂門票的人可以同一個帳號結帳；需要日本電話號碼則 7 款中只有 Sakura Mobile 提供。
             日本 eSIM 沒有東京版、北海道版之分：同一張 eSIM 在東京、北海道、大阪都連到同樣的全國電信網路（docomo、SoftBank 等）。
           </p>
+        </section>
+
+        {/* R01 (9 Dec 2026): network × data × unlimited × hotspot × activation, conclusion row first. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>依線路比較</span>
+          <h2 className={styles.sectionTitle}>日本 eSIM 哪家好？docomo・SoftBank・KDDI 線路比較</h2>
+          <p className={styles.bodyText}>
+            只看價格選 Simbye，它和 eSIM Go 都會在 docomo、KDDI/au、SoftBank、Rakuten 四家線路中自動選擇；只要 docomo 線路選 Sakura Mobile 每日 3 GB，要日本電話號碼選 Sakura Mobile 語音＋數據（au 線路）。
+            下表列出各家使用的線路、容量、能否吃到飽、能否分享熱點與開通方式。
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>eSIM</th>
+                    <th>線路（電信）</th>
+                    <th>容量（固定流量）</th>
+                    <th>吃到飽</th>
+                    <th>熱點分享</th>
+                    <th>開通方式</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>結論</td>
+                    <td className={styles.tdBestFor} colSpan={5}>
+                      一般觀光選 {SIX.week[0].name}（四家線路自動選擇，可分享熱點）；吃到飽選 {SIX.unlimited[0].name}；只要 docomo 選 Sakura Mobile 每日 3 GB；要日本電話號碼選 Sakura Mobile 語音＋數據
+                    </td>
+                  </tr>
+                  {lineRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider} style={{ minWidth: "140px" }}>{row.name}</td>
+                      <td className={styles.tdNetwork} style={{ minWidth: "180px" }}>{row.line}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "130px" }}>{row.data()}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "180px" }}>{row.unlimited()}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "150px" }}>{row.hotspot}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "200px" }}>{row.activate}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-09（線路與熱點條件：breezesim.com、sakuramobile.jp、esim.holafly.com、airalo.com 官網；Simbye 官網當天限制讀取，Simbye 列為 {(latestCheckedAt() ?? "").slice(0, 10)} 的官方價格資料；Klook 為 {KLOOK_SPECS_CHECKED} 商品資料）。
+            官方頁面：https://simbye.com/products/esim-japan · https://breezesim.com/products/esim-japan · https://www.airalo.com/japan-esim ·
+            https://www.sakuramobile.jp/travel/esim/ · https://esim.holafly.com/esim-japan/ · https://www.klook.com/zh-TW/activity/109393/
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={zhKlookEsim.url} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              查看 Klook 日本 eSIM 方案 →
+            </KlookLink>
+            <a href={getProvider("simbye").affiliateUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              取得 Simbye eSIM →
+            </a>
+            <a href={getProvider("sakura").affiliateUrl} className={styles.pickCtaInternal} target="_blank" rel="noopener noreferrer nofollow">
+              Sakura Mobile（附日本號碼）→
+            </a>
+          </div>
+          <SimbyeOffer copy={SIMBYE_OFFER} />
         </section>
 
         {/* R06 (29 Nov 2026): the same six-plan table as the English page, same figures. */}
@@ -950,9 +1101,10 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
 
         {/* Tokyo / Osaka rows (R04): for the "東京esim" query. */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>東京・北海道・大阪</span>
-          <h2 className={styles.sectionTitle}>東京・北海道用 eSIM 收訊如何？</h2>
+          <span className={styles.sectionLabel}>東京・大阪</span>
+          <h2 className={styles.sectionTitle}>東京 eSIM 推薦哪一家？</h2>
           <p className={styles.bodyText}>
+            東京 eSIM 不用另外買：日本 eSIM 沒有東京版，東京 7 天約 5 GB 最便宜是 {tripPlanLabel(7, 5)}（價格查詢日期：{pricesCheckedAt}），已在 Klook 訂東京門票的人選 Klook 網卡一起結帳。
             在東京、札幌、大阪市區，本頁介紹的每家業者都能滿足一般使用需求：同一張 eSIM 在全國連到同樣的電信網路（docomo、SoftBank 等），選擇時主要比較價格與購買方式，而不是訊號強度。差別出現在離開城市之後——要去二世谷、富良野或山區，選可以連 docomo 的方案。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
@@ -1011,6 +1163,65 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Last checked: {(latestCheckedAt() ?? "").slice(0, 10)}（價格）。電信名單取自 simbye.com/products/esim-japan、breezesim.com/products/esim-japan、sakuramobile.jp/travel/esim。
           </p>
+        </section>
+
+        {/* R01 (9 Dec 2026): for "北海道esim卡推薦" — ski areas, from the providers' own pages only. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>北海道・滑雪</span>
+          <h2 className={styles.sectionTitle}>北海道・滑雪場收得到訊號嗎？</h2>
+          <p className={styles.bodyText}>
+            札幌、小樽、函館市區任一家都收得到；二世谷、富良野等滑雪場與山區，選能連 docomo 又可自動切換多家線路的方案——Simbye 與 eSIM Go 在 docomo、KDDI/au、SoftBank、Rakuten 四家中自動選擇，Sakura Mobile 每日 3 GB 使用 docomo 5G。
+            Holafly 官網也寫明，山區、森林與離島的訊號可能較弱；各業者都沒有公布個別滑雪場的涵蓋率，出發前可用三家電信的官方服務區域地圖確認。
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>行程</th>
+                    <th>推薦</th>
+                    <th>7 天價格與理由</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "150px" }}>結論</td>
+                    <td className={styles.tdBestFor}>滑雪行程選多線路自動切換的 Simbye 或 eSIM Go</td>
+                    <td style={{ fontSize: "0.82rem", minWidth: "260px" }}>7 天約 7 GB 最便宜是 {tripPlanLabel(7, 7)}；只要 docomo 線路選 Sakura Mobile 每日 3 GB</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "150px" }}>札幌、小樽（雪祭、市區）</td>
+                    <td className={styles.tdBestFor}>任一家，看價格選</td>
+                    <td style={{ fontSize: "0.82rem", minWidth: "260px" }}>
+                      市區各線路都有涵蓋。{" "}
+                      <Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours" className={tools.inlineLink}>札幌雪祭行程</Link>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "150px" }}>二世谷、富良野滑雪</td>
+                    <td className={styles.tdBestFor}>Simbye、eSIM Go，或 Sakura Mobile 每日 3 GB（docomo）</td>
+                    <td style={{ fontSize: "0.82rem", minWidth: "260px" }}>
+                      eSIM Go 官網寫明「裝置會自動連上訊號最強的網路」，從村莊移動到纜車站時不必手動換線路。{" "}
+                      <Link href="/zh-tw/guides/attractions/niseko-lift-ticket" className={tools.inlineLink}>二世谷滑雪纜車票</Link>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ minWidth: "150px" }}>需要分享熱點給同行者</td>
+                    <td className={styles.tdBestFor}>Simbye、eSIM Go</td>
+                    <td style={{ fontSize: "0.82rem", minWidth: "260px" }}>
+                      兩家都允許分享熱點；Holafly 每購買 1 天只能分享 1 GB。{" "}
+                      <Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary" className={tools.inlineLink}>北海道 7 天行程</Link>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-09。官方頁面：https://breezesim.com/products/esim-japan · https://www.sakuramobile.jp/travel/esim/ · https://esim.holafly.com/esim-japan/ ·
+            服務區域地圖：https://www.docomo.ne.jp/area/ · https://www.softbank.jp/mobile/network/area/map/ · https://www.au.com/mobile/area/map/
+          </p>
+          <KlookEsimSlot why="北海道的滑雪團與纜車票已經在 Klook 訂的話，Klook 日本 eSIM 可以同一個帳號結帳，總流量方案使用 IIJ（docomo）4G LTE。" />
         </section>
 
         <EsimCtaTop />
@@ -1177,7 +1388,10 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* Q: How much data do I need in Japan? — the days-to-GB table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>估算流量</span>
-          <h2 className={styles.sectionTitle}>去日本需要多少流量？</h2>
+          <h2 className={styles.sectionTitle}>日本 eSIM 要買幾 GB？</h2>
+          <p className={styles.bodyText}>
+            7 天買 5～7 GB、15 天買 10～15 GB 就夠一般觀光：7 天 7 GB 最便宜是 {tripPlanLabel(7, 7)}，15 天 15 GB 最便宜是 {tripPlanLabel(15, 15)}（價格查詢日期：{pricesCheckedAt}）。
+          </p>
           <p className={styles.bodyText}>
             地圖、訊息、拍幾張照、偶爾查時刻表，可以估算<strong>每天 0.5 GB</strong>；如果還會視訊通話、觀看社群影片或聽串流音樂，則可估算<strong>每天 1 GB</strong>。
             這樣算來 10 天的行程是 5～10 GB、兩週是 7～14 GB、三週是 10.5～21 GB——遠低於業者設定的高流量使用門檻：Airalo 的合理使用門檻是單日 3 GB，
@@ -1226,7 +1440,10 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* Q: Which network is best in Japan? — carrier table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>網路</span>
-          <h2 className={styles.sectionTitle}>日本哪家電信網路最好？Docomo、au 還是 SoftBank？</h2>
+          <h2 className={styles.sectionTitle}>docomo 和 SoftBank 線路哪個訊號好？</h2>
+          <p className={styles.bodyText}>
+            東京、京都、大阪等城市與新幹線沿線，docomo、SoftBank、au 三家都有涵蓋，差別不大；要去鄉間、山區或滑雪場，選能連 docomo 的方案（Simbye、eSIM Go、Sakura Mobile 每日 3 GB），只走城市路線則 SoftBank 為主的 Airalo、Klook 也夠用。
+          </p>
           <p className={styles.bodyText}>
             走東京－京都－大阪－廣島這條路線，實際使用上沒有差別——三家都涵蓋城市與新幹線沿線。差別在離開這些地方之後：日本當地業者提供的鄉村地區上網方案，都是使用 Docomo 網路；
             而且這些業者在讀取的頁面上都沒有公布涵蓋率，因此，選擇時應確認方案實際使用哪家電信網路，而不是只看宣傳內容。購買頁面上的品牌不一定是實際使用的電信網路：

@@ -708,7 +708,7 @@ JR 北海道周遊券 →
 </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-抵達當天還有一項不是交通的預訂：網路。三個戶外會場、2027 年時刻表未公布的接駁車，加上會當天改變計畫的 2 月天氣，相關公告都會透過手機發布，而不是在櫃台公告。<KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>查看 Klook eSIM →</KlookLink> <Link href="/zh-tw/guides/esim/best-esim-japan">日本網卡推薦攻略</Link>比較了其他選擇。
+抵達當天還有一項不是交通的預訂：網路。三個戶外會場、2027 年時刻表未公布的接駁車，加上會當天改變計畫的 2 月天氣，相關公告都會透過手機發布，而不是在櫃台公告。<KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>查看 Klook eSIM →</KlookLink> <Link href="/zh-tw/guides/esim/best-esim-japan">日本 eSIM 推薦</Link>比較了各家的 docomo、SoftBank 線路與 7 天、15 天價格。
 </p>
         </section>
 
