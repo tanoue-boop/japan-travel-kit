@@ -523,7 +523,10 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             Potter studio tour instead: Toshimaen is 20 minutes from Shinjuku on the Toei Oedo Line, inside the
             72-hour subway ticket, and entry is by dated, timed slot, so check{" "}
             <Link href="/guides/attractions/warner-bros-studio-tour-tokyo-tickets">Harry Potter Studio Tour Tokyo tickets</Link>{" "}
-            for that date first.
+            for that date first. For Studio Ghibli fans, the Ghibli Museum in Mitaka is about 20 minutes from
+            Shinjuku on the JR Chuo Line and fits a Day 2 morning instead of Meiji Jingu, but only with a dated
+            ticket: <Link href="/guides/attractions/ghibli-museum-tickets">Ghibli Museum tickets</Link> (¥1,000)
+            go on sale at 10:00 JST on the 10th for the following month, and none are sold at the door.
           </p>
           <p className={styles.bodyText}>
             The hour-by-hour versions of these districts are in the{" "}

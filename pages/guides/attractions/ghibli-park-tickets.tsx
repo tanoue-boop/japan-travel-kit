@@ -819,7 +819,7 @@ export default function GhibliParkTicketsPage({ updated }: { updated: PageUpdate
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            In Tokyo instead? The museum in Mitaka has its own monthly release: see <Link href="/guides/attractions/ghibli-museum-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Ghibli Museum tickets</Link>.
+            In Tokyo instead? The museum in Mitaka is a separate ticket (¥1,000, on sale one month ahead at 10:00 JST on the 10th, and not valid at the park): see <Link href="/guides/attractions/ghibli-museum-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Ghibli Museum tickets</Link> and its <Link href="/guides/attractions/ghibli-museum-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Ghibli Museum vs Ghibli Park</Link> comparison.
           </p>
         </section>
         <section className={styles.bodySection}>

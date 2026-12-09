@@ -62,6 +62,28 @@ export const ghibliMuseumTicket: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/activity/2843-ghibli-museum-tokyo/"),
 };
 
+// Task jtk-20261209-R03. The two Klook tours that reach the Ghibli Museum, both in the
+// 6.5% tour band (the 2843 admission ticket above is a ticket, not confirmed above 2%, so
+// the museum guide no longer leads with it). Activity ids from the www.klook.com search
+// index on 9 Dec 2026; product pages answer automated reads with HTTP 403, so no price.
+// 619 is the Sunrise Tours JTB bus tour that ghibli-museum.jp/en/tickets/ names as its
+// second overseas route (sunrise-tours.jp/en/ghibli/: 2.5 hours in the museum, plus the
+// Edo-Tokyo Open Air Architectural Museum).
+
+/** The museum's own second route: the Sunrise Tours JTB bus day from Shinjuku. */
+export const ghibliMuseumJtbBusTour: KlookTour = {
+  title: "Ghibli Museum & Ghibli film bus tour (Sunrise Tours JTB)",
+  desc: "The bus day the museum itself lists for overseas visitors: the Ghibli Museum, the Edo-Tokyo Open Air Architectural Museum and lunch, from Shinjuku",
+  url: klookLink("https://www.klook.com/en-US/activity/619-ghibli-museum-hotel-gajoen-edo-open-air-architectural-museum-tour-tokyo/"),
+};
+
+/** A guided walk through Inokashira Park to the museum, from the Kichijoji side. */
+export const ghibliMuseumInokashiraWalk: KlookTour = {
+  title: "Ghibli Museum & Inokashira Park walking tour",
+  desc: "A guided walk through Inokashira Park to the Ghibli Museum in Mitaka; read the listing for the museum entry it includes",
+  url: klookLink("https://www.klook.com/en-US/activity/15190-ghibli-museum-inokashira-tour-tokyo/"),
+};
+
 // ---------------------------------------------------------------------------
 // Day 2, 28 Nov 2026. Activity ids again from the www.klook.com search index (product
 // pages still answer automated reads with HTTP 403, so no Klook price is printed).
