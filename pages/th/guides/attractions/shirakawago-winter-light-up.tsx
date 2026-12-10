@@ -563,7 +563,7 @@ export default function ThShirakawagoWinterLightUpPage({ updated }: { updated: P
             { href: "/th/guides/attractions/japan-winter-itinerary", title: "เที่ยวญี่ปุ่นหน้าหนาว 2027: แผนเที่ยว 12 วัน" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "โตเกียวไปคานาซาวะด้วยชินคันเซ็น (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass ราคา ¥35,000" },
-            { href: "/guides/attractions/hokkaido-winter-tours", title: "ทัวร์ฮอกไกโดหน้าหนาวจากซัปโปโร (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/hokkaido-winter-tours", title: "ทัวร์ฮอกไกโดหน้าหนาวจากซัปโปโร" },
             { href: "/guides/attractions", title: "ที่เที่ยวในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ) →" },
           ]}
         />

@@ -22,6 +22,7 @@ import {
   yoichiOtaruWalkingTour,
 } from "../../../lib/klook-links-winter-hokkaido";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Hokkaido winter tours from Sapporo, written as a which-day-tour comparison.
@@ -241,6 +242,7 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

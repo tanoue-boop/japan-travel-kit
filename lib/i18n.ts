@@ -439,6 +439,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เทศกาลหิมะซัปโปโร 2027: 4–11 ก.พ.",
     thLabel: "เทศกาลหิมะซัปโปโร",
   },
+  // Added 2026-12-10 (task jtk-20261209-TR03): Hokkaido winter day tours from Sapporo, booked December to
+  // February. Titles lead with the winter day tour as each market searches it: 홋카이도 겨울 투어 (livejapan.com/ko
+  // winter_tours, myrealtrip 삿포로 비에이 아사히야마 일일 버스투어), 北海道冬季一日遊 (livejapan.com/zh-tw,
+  // visit-hokkaido.jp/tw), 北海道冬季一日游 (livejapan.com/zh-cn 从札幌出发的观光巴士之旅) and ทัวร์ฮอกไกโด ฤดูหนาว
+  // with ทัวร์ 1 วัน (th.trip.com 64919305, 81022102).
+  {
+    en: "/guides/attractions/hokkaido-winter-tours",
+    zhTw: "/zh-tw/guides/attractions/hokkaido-winter-tours",
+    zhTitle: "北海道冬季一日遊 2026-27：札幌出發旭山動物園、美瑛青池、小樽行程比較",
+    zhLabel: "北海道冬季一日遊",
+    zhCn: "/zh-cn/guides/attractions/hokkaido-winter-tours",
+    zhCnTitle: "北海道冬季一日游 2026-27：札幌出发旭山动物园、美瑛青池、小樽怎么选",
+    zhCnLabel: "北海道冬季一日游",
+    ko: "/ko/guides/attractions/hokkaido-winter-tours",
+    koTitle: "홋카이도 겨울 투어 2026-27: 삿포로 출발 당일 투어 비교(비에이·아사히야마)",
+    koLabel: "홋카이도 겨울 투어",
+    th: "/th/guides/attractions/hokkaido-winter-tours",
+    thTitle: "ทัวร์ฮอกไกโด ฤดูหนาว 2026-27: ทัวร์ 1 วันจากซัปโปโร อาซาฮิยามะ บิเอะ โอตารุ",
+    thLabel: "ทัวร์ฮอกไกโด ฤดูหนาว",
+  },
   {
     en: "/guides/attractions/niseko-ski-tours",
     zhTw: "/zh-tw/guides/attractions/niseko-ski-tours",

@@ -980,7 +980,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>2027 札幌雪祭</span>
           <h2 className={styles.sectionTitle}>2027 札幌雪祭是哪幾天？7 天行程怎麼排？</h2>
           <p className={styles.bodyText}>
-<strong>2027 年 2 月 4 日（週四）到 11 日（週四，國定假日）</strong>，會場為大通公園西 1–11 丁目、Tsudome 和薄野，全部免費（<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>，最後查核：2026-12-02）。2 月 4 到 9 日之間抵達，第 1、2 天就在雪祭期間，第 3 天去小樽正好遇上雪燈之路（2027 年 2 月 6–13 日），第 4 天再進內陸。雪祭夜遊見<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>，其他冬季一日遊見<Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en">北海道冬季一日遊（英文）</Link>。
+<strong>2027 年 2 月 4 日（週四）到 11 日（週四，國定假日）</strong>，會場為大通公園西 1–11 丁目、Tsudome 和薄野，全部免費（<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>，最後查核：2026-12-02）。2 月 4 到 9 日之間抵達，第 1、2 天就在雪祭期間，第 3 天去小樽正好遇上雪燈之路（2027 年 2 月 6–13 日），第 4 天再進內陸。雪祭夜遊見<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>，其他冬季一日遊見<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours">北海道冬季一日遊</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

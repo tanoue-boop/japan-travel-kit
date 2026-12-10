@@ -199,7 +199,7 @@ export default function ThNisekoLiftTicketPage({ updated }: { updated: PageUpdat
           ที่พักใกล้ลิฟต์สกี: <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>พักที่ไหนในนิเซโกะ (ภาษาอังกฤษ)</Link> เปรียบเทียบย่าน Hirafu, Niseko Village, Annupuri และ Kutchan{" "}
           ข้อมูลคอร์สเรียนสกีและลานสกีทั้ง 4 แห่ง ดูได้ที่ <Link href="/th/guides/attractions/niseko-ski-tours" style={linkStyle}>เล่นสกีที่นิเซโกะ</Link> และ{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางไปเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)</Link> สำหรับกิจกรรมอื่น ๆ ในฮอกไกโดช่วงฤดูหนาว ดูได้ที่{" "}
-          <Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en" style={linkStyle}>ทัวร์ฤดูหนาวฮอกไกโด (ภาษาอังกฤษ)</Link> และ{" "}
+          <Link href="/th/guides/attractions/hokkaido-winter-tours" style={linkStyle}>ทัวร์ฤดูหนาวฮอกไกโด</Link> และ{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={linkStyle}>ทริปเล่นสกี 1 วันจากซัปโปโร (ภาษาอังกฤษ)</Link> ก่อนเดินทาง ดู{" "}
           <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)</Link>
         </p>

@@ -124,6 +124,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "12 月到 2 月的雪祭、滑雪與雪猴：哪些要先訂，以及從哪裡出發。",
         routes: [
           "/zh-tw/guides/attractions/sapporo-snow-festival-tours",
+          "/zh-tw/guides/attractions/hokkaido-winter-tours",
           "/zh-tw/guides/attractions/niseko-ski-tours",
           "/zh-tw/guides/attractions/niseko-lift-ticket",
           "/zh-tw/guides/attractions/hokkaido-7-day-itinerary",
@@ -225,6 +226,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/zh-tw/guides/attractions/sapporo-snow-festival-tours":
         "2027 年 2 月 4 日至 11 日，三個會場都免費。真正要先訂的是住宿與周邊一日遊。",
+      "/zh-tw/guides/attractions/hokkaido-winter-tours":
+        "札幌出發的 6 種冬季一日遊比較：旭山動物園企鵝散步（12 月下旬至 3 月中旬）與美瑛青池點燈、小樽、余市、滑雪與支笏湖冰濤祭，附跟團與搭 JR 比較及 2027 年冬季活動日期。",
       "/zh-tw/guides/attractions/niseko-ski-tours":
         "新千歲機場接送、教練課、四大雪場怎麼選，以及從札幌出發的滑雪行程。",
       "/zh-tw/guides/attractions/niseko-lift-ticket":
@@ -382,6 +385,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "12 月至 2 月的雪祭、滑雪与赏雪猴：什么要先订，以及从哪里出发。",
         routes: [
           "/zh-cn/guides/attractions/sapporo-snow-festival-tours",
+          "/zh-cn/guides/attractions/hokkaido-winter-tours",
           "/zh-cn/guides/attractions/niseko-ski-tours",
           "/zh-cn/guides/attractions/niseko-lift-ticket",
           "/zh-cn/guides/attractions/hokkaido-7-day-itinerary",
@@ -483,6 +487,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/zh-cn/guides/attractions/sapporo-snow-festival-tours":
         "2027 年 2 月 4–11 日，三个会场都免费。真正要先订的是住宿与周边一日游。",
+      "/zh-cn/guides/attractions/hokkaido-winter-tours":
+        "札幌出发的 6 种冬季一日游比较：旭山动物园企鹅散步（12 月下旬至 3 月中旬）与美瑛青池亮灯、小樽、余市、滑雪与支笏湖冰涛节，附跟团与坐 JR 比较及 2027 年冬季活动日期。",
       "/zh-cn/guides/attractions/niseko-ski-tours":
         "新千岁机场接送、滑雪课程、4 大雪场怎么选，以及从札幌出发的滑雪行程。",
       "/zh-cn/guides/attractions/niseko-lift-ticket":
@@ -647,6 +653,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "12월부터 2월까지의 눈축제, 스키, 눈원숭이 — 무엇을 먼저 예약하고 어디서 출발할지.",
         routes: [
           "/ko/guides/attractions/sapporo-snow-festival-tours",
+          "/ko/guides/attractions/hokkaido-winter-tours",
           "/ko/guides/attractions/niseko-ski-tours",
           "/ko/guides/attractions/niseko-lift-ticket",
           "/ko/guides/attractions/hokkaido-7-day-itinerary",
@@ -738,6 +745,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/ko/guides/attractions/sapporo-snow-festival-tours":
         "2027년 2월 4~11일, 세 회장 모두 무료. 먼저 예약할 것은 숙소와 근교 당일 투어입니다.",
+      "/ko/guides/attractions/hokkaido-winter-tours":
+        "아사히야마 동물원 펭귄 산책(12월 하순~3월 중순)과 비에이 아오이이케 야간 조명, 오타루, 요이치, 스키, 시코쓰호 얼음 축제까지 삿포로 출발 겨울 당일 투어 6가지를 비교했습니다. 투어와 JR 비교, 2027년 겨울 행사 일정도 정리했습니다.",
       "/ko/guides/attractions/niseko-ski-tours":
         "신치토세 공항 셔틀, 스키 강습, 4개 스키장 선택, 삿포로 출발 스키 투어.",
       "/ko/guides/attractions/niseko-lift-ticket":
@@ -888,6 +897,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "เทศกาลหิมะ สกี และลิงแช่ออนเซ็นช่วงธันวาคมถึงกุมภาพันธ์ — ควรจองอะไรก่อนและออกจากที่ไหน",
         routes: [
           "/th/guides/attractions/sapporo-snow-festival-tours",
+          "/th/guides/attractions/hokkaido-winter-tours",
           "/th/guides/attractions/niseko-ski-tours",
           "/th/guides/attractions/niseko-lift-ticket",
           "/th/guides/attractions/hokkaido-7-day-itinerary",
@@ -978,6 +988,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/th/guides/attractions/sapporo-snow-festival-tours":
         "4–11 กุมภาพันธ์ 2027 ทั้งสามสถานที่เข้าฟรี สิ่งที่ต้องจองก่อนคือที่พักและทริปรอบเมือง",
+      "/th/guides/attractions/hokkaido-winter-tours":
+        "เทียบทัวร์ไปเช้าเย็นกลับจากซัปโปโรหน้าหนาว 6 แบบ ทั้งสวนสัตว์อาซาฮิยามะกับเพนกวินเดินพาเหรด (ปลายธันวาคม – กลางมีนาคม) บ่อน้ำสีฟ้าบิเอะเปิดไฟประดับ โอตารุ โยอิจิ สกี และเทศกาลน้ำแข็งทะเลสาบชิโกะสึ พร้อมตารางเทียบทัวร์กับ JR และวันจัดงานฤดูหนาว 2027",
       "/th/guides/attractions/niseko-ski-tours":
         "รถรับส่งสนามบินชิโตเสะ คลาสสกี การเลือกสี่พื้นที่ และทัวร์สกีจากซัปโปโร",
       "/th/guides/attractions/niseko-lift-ticket":

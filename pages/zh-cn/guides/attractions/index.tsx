@@ -116,6 +116,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
       "/zh-cn/guides/attractions/shirakawago-winter-light-up",
+      "/zh-cn/guides/attractions/hokkaido-winter-tours",
     ],
   },
   {
@@ -221,6 +222,8 @@ const BLURBS: Record<string, string> = {
     "东京街头卡丁车：Street Kart 官方价目表每人 ¥5,000–¥25,000，比较涩谷、秋叶原、东京湾等路线。需要 1949 年日内瓦公约国际驾照、本国驾照和护照原件。",
   "/zh-cn/guides/transport/tokyo-airport-transfer":
     "从成田机场和羽田机场前往市区的各种交通方式，比较价格、所需时间和便利程度，附 2026 年票价与按酒店位置的建议。",
+  "/zh-cn/guides/attractions/hokkaido-winter-tours":
+    "札幌出发的 6 种冬季一日游比较：旭山动物园企鹅散步（12 月下旬至 3 月中旬）与美瑛青池亮灯、小樽、余市、滑雪与支笏湖冰涛节，附跟团与坐 JR 比较及 2027 年冬季活动日期。",
   "/zh-cn/guides/transport/new-chitose-airport-to-sapporo":
     "新千岁机场到札幌：JR 快速 Airport 37 分钟 ¥1,230、末班车 23:21，机场巴士约 70 分钟 ¥1,500、停靠薄野与大通。12 月 11 日起的巴士新线路、千岁出租车的冬季与夜间加价，以及 JR Pass 与北海道铁路周游券是否划算。",
   "/zh-cn/guides/transport/osaka-airport-transfer":

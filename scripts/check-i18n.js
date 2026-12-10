@@ -270,6 +270,16 @@ const SEARCH_TERMS = {
     ko: "간사이 공항에서 오사카 가는 법",
     th: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-10 (2026-12-09 TR03): the winter day tour as each market's results write it —
+  // 홋카이도 겨울 투어 (livejapan.com/ko winter_tours listings; myrealtrip 삿포로 비에이 아사히야마 일일 버스투어),
+  // 北海道冬季一日遊 (livejapan.com/zh-tw day tours, visit-hokkaido.jp/tw 青池點燈與企鵝散步), 北海道冬季一日游
+  // (livejapan.com/zh-cn 从札幌出发的观光巴士之旅) and ทัวร์ฮอกไกโด ฤดูหนาว (th.trip.com ทัวร์ 1 วัน ฮอกไกโด listings).
+  "/guides/attractions/hokkaido-winter-tours": {
+    "zh-tw": "北海道冬季一日遊",
+    "zh-cn": "北海道冬季一日游",
+    ko: "홋카이도 겨울 투어",
+    th: "ทัวร์ฮอกไกโด ฤดูหนาว",
+  },
   // Added 2026-12-10 (2026-12-09 TR02): the HARUKA / Rapi:t comparison as each market's results write it —
   // 하루카 라피트 비교 (tripstore.kr 난카이 라피트 비교, thejapanode.com/ko, trvlogue.com/ko), HARUKA vs 南海 Rapi:t 比較
   // (trvlogue.com/zh-Hant "Haruka vs. Rapi:t 實測比較", travel.yam.com/post/2402), HARUKA 和南海 Rapi:t 哪个好

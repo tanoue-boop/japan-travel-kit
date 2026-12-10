@@ -565,7 +565,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
             { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季自由行 2026-27：12 月・1 月行程" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤搭新幹線（英文）" },
             { href: "/zh-tw/guides/transport/hokuriku-arch-pass", title: "JR 北陸拱型鐵路周遊券 2026：¥35,000 價格與是否划算" },
-            { href: "/guides/attractions/hokkaido-winter-tours", title: "札幌出發北海道冬季行程（英文）" },
+            { href: "/zh-tw/guides/attractions/hokkaido-winter-tours", title: "札幌出發北海道冬季行程" },
             { href: "/guides/attractions", title: "更多日本景點（英文）→" },
           ]}
         />

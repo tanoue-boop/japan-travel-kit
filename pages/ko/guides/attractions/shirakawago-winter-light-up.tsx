@@ -604,7 +604,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정(2027): 일자별 코스" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "도쿄에서 가나자와까지 신칸센(영어)" },
             { href: "/ko/guides/transport/hokuriku-arch-pass", title: "JR 호쿠리쿠 아치 패스 2026 가격 ¥35,000·살 만할까" },
-            { href: "/guides/attractions/hokkaido-winter-tours", title: "삿포로 출발 홋카이도 겨울 투어(영어)" },
+            { href: "/ko/guides/attractions/hokkaido-winter-tours", title: "삿포로 출발 홋카이도 겨울 투어" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },
           ]}
         />

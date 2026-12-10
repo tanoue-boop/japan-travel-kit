@@ -295,7 +295,8 @@ function footnote(page: Page, locale: Locale): ReactNode {
   if (page !== "winter" && page !== "niseko" && page !== "hokkaido7") return null;
   const nisekoHref = locale === "en" ? "/guides/attractions/niseko-ski-tours" : `/${locale}/guides/attractions/niseko-ski-tours`;
   const gala = "/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo";
-  const winterTours = "/guides/attractions/hokkaido-winter-tours";
+  // Every edition of the winter tours guide exists since 10 Dec 2026 (TR03), so it links in-locale.
+  const winterToursHref = locale === "en" ? "/guides/attractions/hokkaido-winter-tours" : `/${locale}/guides/attractions/hokkaido-winter-tours`;
   const sapporo3 = "/guides/attractions/sapporo-3-day-itinerary";
   if (page === "winter") {
     const copy: Record<Locale, [string, string, string, string, string]> = {
@@ -320,10 +321,10 @@ function footnote(page: Page, locale: Locale): ReactNode {
     page === "niseko"
       ? {
           en: ["Staying in Sapporo rather than at the resort? Our ", "Hokkaido winter tours", " guide compares the day tours out of the city, Niseko among them."],
-          ko: ["리조트가 아니라 삿포로에 묵는다면 ", "홋카이도 겨울 투어 가이드(영어)", "에서 니세코를 포함한 삿포로 출발 당일 투어를 비교합니다."],
-          "zh-tw": ["如果住札幌而不是雪場，", "北海道冬季行程指南（英文）", "比較了從札幌出發、包含二世谷在內的一日遊。"],
-          "zh-cn": ["如果住札幌而不是雪场，", "北海道冬季行程指南（英文）", "比较了从札幌出发、包含二世谷在内的一日游。"],
-          th: ["ถ้าพักที่ซัปโปโรแทนรีสอร์ต ", "คู่มือทัวร์ฤดูหนาวฮอกไกโด (ภาษาอังกฤษ)", " เปรียบเทียบทัวร์ไปกลับจากซัปโปโร รวมถึงนิเซโกะ"],
+          ko: ["리조트가 아니라 삿포로에 묵는다면 ", "홋카이도 겨울 투어 가이드", "에서 니세코를 포함한 삿포로 출발 당일 투어를 비교합니다."],
+          "zh-tw": ["如果住札幌而不是雪場，", "北海道冬季一日遊指南", "比較了從札幌出發、包含二世谷在內的一日遊。"],
+          "zh-cn": ["如果住札幌而不是雪场，", "北海道冬季一日游指南", "比较了从札幌出发、包含二世谷在内的一日游。"],
+          th: ["ถ้าพักที่ซัปโปโรแทนรีสอร์ต ", "คู่มือทัวร์ฮอกไกโด ฤดูหนาว", " เปรียบเทียบทัวร์ไปกลับจากซัปโปโร รวมถึงนิเซโกะ"],
         }
       : {
           en: ["Three nights in Sapporo rather than a week? Our ", "Sapporo 3-day itinerary", " fits Otaru and Asahiyama around one city base."],
@@ -336,7 +337,7 @@ function footnote(page: Page, locale: Locale): ReactNode {
   return (
     <>
       {a}
-      <EnLink href={page === "niseko" ? winterTours : sapporo3} locale={locale}>{b}</EnLink>
+      {page === "niseko" ? <Link href={winterToursHref}>{b}</Link> : <EnLink href={sapporo3} locale={locale}>{b}</EnLink>}
       {c}
     </>
   );

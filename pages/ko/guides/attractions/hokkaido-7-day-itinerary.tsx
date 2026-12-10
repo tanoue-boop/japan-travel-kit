@@ -993,7 +993,7 @@ JR 홋카이도 패스 보기 →
           <span className={styles.sectionLabel}>삿포로 눈축제 2027</span>
           <h2 className={styles.sectionTitle}>2027 삿포로 눈축제는 언제이고, 7일 중 며칠에 넣나요?</h2>
           <p className={styles.bodyText}>
-<strong>2027년 2월 4일(목)~11일(목, 공휴일)</strong>, 오도리 공원 니시 1~11초메, 쓰도무, 스스키노에서 열리며 모두 무료입니다(<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>, 최종 확인: 2026-12-02). 2월 4~9일 사이에 도착하면 1·2일차가 축제 기간에 들어가고, 3일차 오타루가 눈빛 거리 축제(2027년 2월 6~13일)와 겹치며, 4일차에 내륙으로 갑니다. 축제 저녁 투어는 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>, 그 밖의 겨울 당일 투어는 <Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en">홋카이도 겨울 투어(영어)</Link>에 있습니다.
+<strong>2027년 2월 4일(목)~11일(목, 공휴일)</strong>, 오도리 공원 니시 1~11초메, 쓰도무, 스스키노에서 열리며 모두 무료입니다(<a href={R04_SNOWFES_URL} target="_blank" rel="noopener noreferrer">snowfes.com</a>, 최종 확인: 2026-12-02). 2월 4~9일 사이에 도착하면 1·2일차가 축제 기간에 들어가고, 3일차 오타루가 눈빛 거리 축제(2027년 2월 6~13일)와 겹치며, 4일차에 내륙으로 갑니다. 축제 저녁 투어는 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>, 그 밖의 겨울 당일 투어는 <Link href="/ko/guides/attractions/hokkaido-winter-tours">홋카이도 겨울 투어</Link>에 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(hokkaidoSevenDayStayAreas[0].url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -197,7 +197,7 @@ export default function KoNisekoLiftTicketPage({ updated }: { updated: PageUpdat
           리프트 근처 숙소는 히라후, 니세코 빌리지, 안누푸리, 굿찬을 비교한 <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>니세코 숙박 지역 가이드(영어)</Link>에 정리했습니다.{" "}
           강습과 4개 구역은 <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>니세코 스키 투어</Link>와{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 홋카이도의 다른 겨울 일정은{" "}
-          <Link href="/guides/attractions/hokkaido-winter-tours" hrefLang="en" style={linkStyle}>홋카이도 겨울 투어(영어)</Link>와{" "}
+          <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>와{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={linkStyle}>삿포로 출발 스키 당일치기(영어)</Link>를 참고하세요. 출발 전에는{" "}
           <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>일본 스키 여행자 보험(영어)</Link>도 확인하세요.
         </p>
