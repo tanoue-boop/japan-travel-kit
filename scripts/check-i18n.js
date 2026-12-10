@@ -270,6 +270,17 @@ const SEARCH_TERMS = {
     ko: "간사이 공항에서 오사카 가는 법",
     th: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-10 (2026-12-09 TR01): the overnight trip as each market's results write it —
+  // 도쿄 오사카 야간버스 (livejapan.com/ko a2000311, travel.interpark.com tna titles, loop.day guide),
+  // 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311 "東京去大阪夜行巴士攻略", fun-japan.jp/tw and /hk 13343),
+  // 东京到大阪夜间巴士 (12go.asia/cn, Singapore / Malaysia results) and รถบัสข้ามคืน โตเกียว โอซาก้า
+  // (fun-japan.jp/th 13343; รถบัสกลางคืน sits in the description).
+  "/guides/transport/tokyo-to-osaka-night-bus": {
+    "zh-tw": "東京到大阪夜行巴士",
+    "zh-cn": "东京到大阪夜间巴士",
+    ko: "도쿄 오사카 야간버스",
+    th: "รถบัสข้ามคืน โตเกียว โอซาก้า",
+  },
   // Added 2026-12-08 (2026-12-07 TR03): the pass name as JR Hokkaido's localized pages and each
   // market's results write it — JR 홋카이도 레일패스 (jrhokkaido.co.jp/global/korean "홋카이도 레일 패스",
   // 12go.asia/ko, waug), JR 北海道鐵路周遊券 (jrhokkaido.co.jp/global/chinese, travel.yam.com,

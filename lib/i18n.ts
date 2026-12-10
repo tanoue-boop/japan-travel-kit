@@ -1262,6 +1262,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน",
     thLabel: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-10 (task jtk-20261209-TR01): Tokyo to Osaka night bus — a Klook sale on 8 Dec from
+  // this page. Titles lead with the trip as each market's guides write it: 도쿄 오사카 야간버스
+  // (livejapan.com/ko a2000311, interpark tna titles), 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311,
+  // fun-japan.jp/tw 13343), 东京到大阪夜间巴士 (12go.asia/cn) and รถบัสข้ามคืน โตเกียว โอซาก้า (fun-japan.jp/th 13343).
+  {
+    en: "/guides/transport/tokyo-to-osaka-night-bus",
+    zhTw: "/zh-tw/guides/transport/tokyo-to-osaka-night-bus",
+    zhTitle: "東京到大阪夜行巴士：票價、座位、WILLER 與 JR Dream 號比較",
+    zhLabel: "東京到大阪夜行巴士",
+    zhCn: "/zh-cn/guides/transport/tokyo-to-osaka-night-bus",
+    zhCnTitle: "东京到大阪夜间巴士（夜巴）：票价、座位、WILLER 与 JR Dream 号",
+    zhCnLabel: "东京到大阪夜间巴士",
+    ko: "/ko/guides/transport/tokyo-to-osaka-night-bus",
+    koTitle: "도쿄 오사카 야간버스 가격과 좌석: 윌러, JR 드림호, VIP 라이너",
+    koLabel: "도쿄 오사카 야간버스",
+    th: "/th/guides/transport/tokyo-to-osaka-night-bus",
+    thTitle: "รถบัสข้ามคืน โตเกียว โอซาก้า: ราคา ที่นั่ง WILLER และ JR Dream",
+    thLabel: "รถบัสข้ามคืน โตเกียว โอซาก้า",
+  },
   // Added 2026-12-08 (task jtk-20261207-TR03): Hokkaido Rail Pass, 39 impressions / position 9.5
   // in 28 days on the English page. Pass names as JR Hokkaido's own localized pages write them:
   // 홋카이도 레일 패스 (jrhokkaido.co.jp/global/korean), 北海道鐵路周遊券 (global/chinese),

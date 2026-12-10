@@ -20,6 +20,7 @@ import {
   vipLinerNightBusTokyoOsaka,
 } from "../../../lib/klook-links-p1204";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Tokyo to Osaka night bus, added 4 Dec 2026 (task-jtk-20261204-02).
@@ -244,6 +245,7 @@ export default function TokyoToOsakaNightBusPage({ updated }: { updated: PageUpd
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

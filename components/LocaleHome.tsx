@@ -202,6 +202,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/osaka-airport-transfer",
           "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
           "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
+          "/zh-tw/guides/transport/tokyo-to-osaka-night-bus",
           "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-kyoto",
@@ -309,6 +310,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":
         "希望號最快 2 小時 21 分。指定席 ¥14,720（smartEX ¥14,520）、自由席 ¥13,870，JR Pass 搭希望號另付 ¥4,960。smartEX、Klook 與車站購票比較，以及 2027 年漲價。",
+      "/zh-tw/guides/transport/tokyo-to-osaka-night-bus":
+        "夜行巴士約 8–10 小時，12 月每晚最便宜座位 ¥3,000–¥8,900（新幹線自由席 ¥13,870）。JR Dream 號、WILLER EXPRESS、VIP Liner 比較，Busta 新宿與東京車站上車，行李規定，以及 6:00–7:30 抵達大阪後的早上。",
       "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen":
         "希望號最快 1 小時 33 分直達，smartEX 指定席 ¥11,100。JR Pass 可搭光號（1 小時 41 分起），從名古屋前往吉卜力公園、樂高樂園、白川鄉與伊勢的交通。",
       "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen":
@@ -454,6 +457,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/osaka-airport-transfer",
           "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
           "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
+          "/zh-cn/guides/transport/tokyo-to-osaka-night-bus",
           "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen",
           "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-kyoto",
@@ -561,6 +565,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "滑雪巴士从札幌站 ¥6,000、3 小时 6 分到 Hirafu 各酒店站，可放滑雪装备；中央巴士高速二世谷号到俱知安 ¥2,320、无需预约。JR 经小樽换乘、新千岁机场直达巴士与包车比较。",
       "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen":
         "希望号最快 2 小时 21 分。指定席 ¥14,720（smartEX ¥14,520）、自由席 ¥13,870，JR Pass 乘希望号另付 ¥4,960。smartEX、Klook 与车站购票比较，以及 2027 年涨价。",
+      "/zh-cn/guides/transport/tokyo-to-osaka-night-bus":
+        "夜间巴士约 8–10 小时，12 月每晚最便宜座位 ¥3,000–¥8,900（新干线自由席 ¥13,870）。JR Dream 号、WILLER EXPRESS、VIP Liner 对比，Busta 新宿与东京站上车，行李规定，以及 6:00–7:30 到达大阪后的早上。",
       "/zh-cn/guides/transport/tokyo-to-nagoya-shinkansen":
         "希望号最快 1 小时 33 分直达，smartEX 指定席 ¥11,100。JR Pass 可乘光号（1 小时 41 分起），从名古屋前往吉卜力公园、乐高乐园、白川乡与伊势的交通。",
       "/zh-cn/guides/transport/kyoto-to-tokyo-shinkansen":
@@ -706,6 +712,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/sapporo-to-niseko-transfer",
           "/ko/guides/transport/tokyo-to-osaka-shinkansen",
+          "/ko/guides/transport/tokyo-to-osaka-night-bus",
           "/ko/guides/transport/tokyo-to-nagoya-shinkansen",
           "/ko/guides/transport/kyoto-to-tokyo-shinkansen",
           "/ko/guides/transport/tokyo-to-kyoto",
@@ -732,6 +739,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "7일 일정을 날짜별로 정리하고 교통패스 요금 비교와 겨울철 조정 방법을 담았습니다.",
       "/ko/guides/transport/tokyo-to-osaka-shinkansen":
         "노조미 최단 2시간 21분. 지정석 ¥14,720(smartEX ¥14,520), 자유석 ¥13,870, JR 패스는 노조미 ¥4,960 추가. smartEX, 클룩, 역 구매 비교와 2027년 요금 인상.",
+      "/ko/guides/transport/tokyo-to-osaka-night-bus":
+        "야간버스는 8~10시간, 12월 밤 가장 싼 좌석 ¥3,000~¥8,900(신칸센 자유석 ¥13,870). JR 드림호, 윌러 익스프레스, VIP 라이너 비교, 바스타 신주쿠와 도쿄역 출발, 짐 규정, 6:00~7:30 도착 후 오사카에서 보내는 아침.",
       "/ko/guides/transport/tokyo-to-nagoya-shinkansen":
         "노조미 최단 1시간 33분, 환승 없음. smartEX 지정석 ¥11,100, JR 패스는 히카리(1시간 41분~) 이용. 나고야에서 지브리 파크, 레고랜드, 시라카와고, 이세 가는 법.",
       "/ko/guides/transport/new-chitose-airport-to-sapporo":
@@ -940,6 +949,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/sapporo-to-niseko-transfer",
           "/th/guides/transport/tokyo-to-osaka-shinkansen",
+          "/th/guides/transport/tokyo-to-osaka-night-bus",
           "/th/guides/transport/tokyo-to-nagoya-shinkansen",
           "/th/guides/transport/kyoto-to-tokyo-shinkansen",
           "/th/guides/transport/tokyo-to-kyoto",
@@ -966,6 +976,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "แผนเที่ยวรายวัน 7 วัน พร้อมวิธีคำนวณพาส และการปรับแผนในหน้าหนาว",
       "/th/guides/transport/tokyo-to-osaka-shinkansen":
         "โนโซมิเร็วสุด 2 ชม. 21 นาที ที่นั่งจอง ¥14,720 (smartEX ¥14,520) ที่นั่งไม่จอง ¥13,870 JR Pass ขึ้นโนโซมิจ่ายเพิ่ม ¥4,960 เทียบการจองผ่าน smartEX, Klook และสถานี พร้อมการขึ้นราคาปี 2027",
+      "/th/guides/transport/tokyo-to-osaka-night-bus":
+        "รถบัสข้ามคืน 8–10 ชม. ที่นั่งถูกสุดคืนเดือนธันวาคม ¥3,000–¥8,900 (ชินคันเซ็นแบบไม่ระบุที่นั่ง ¥13,870) เทียบ JR Dream, WILLER EXPRESS และ VIP Liner จุดขึ้นรถ Busta Shinjuku และสถานีโตเกียว กฎกระเป๋า และเช้าวันแรกหลังถึงโอซาก้า 6:00–7:30 น.",
       "/th/guides/transport/tokyo-to-nagoya-shinkansen":
         "โนโซมิเร็วสุด 1 ชม. 33 นาที ไม่ต้องเปลี่ยนขบวน smartEX ที่นั่งจอง ¥11,100 JR Pass ใช้กับฮิคาริได้ (1 ชม. 41 นาทีขึ้นไป) และการเดินทางจากนาโกย่าไป Ghibli Park, LEGOLAND, ชิราคาวาโกะ และอิเสะ",
       "/th/guides/transport/new-chitose-airport-to-sapporo":

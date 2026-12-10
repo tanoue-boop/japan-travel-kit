@@ -135,6 +135,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/osaka-airport-transfer",
       "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
+      "/zh-tw/guides/transport/tokyo-to-osaka-night-bus",
       "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
       "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
       "/zh-tw/guides/transport/tokyo-to-kyoto",
@@ -230,6 +231,8 @@ const BLURBS: Record<string, string> = {
     "札幌到二世谷：滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
   "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":
     "東京到大阪新幹線：希望號最快 2 小時 21 分，指定席車站 ¥14,720、smartEX ¥14,520，自由席 ¥13,870。JR Pass 搭希望號另付 ¥4,960，smartEX、Klook 與車站購票比較，以及 2027 年漲價。",
+  "/zh-tw/guides/transport/tokyo-to-osaka-night-bus":
+    "東京到大阪夜行巴士：約 8–10 小時，12 月每晚最便宜座位 ¥3,000–¥8,900，JR 青春 Eco Dream 號 ¥3,300–¥12,500，新幹線自由席則是 ¥13,870。Busta 新宿與東京車站上車、行李規定，以及 6:00–7:30 抵達大阪後可以寄放行李與吃早餐的地方。",
   "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen":
     "東京到名古屋新幹線：希望號最快 1 小時 33 分直達，smartEX 指定席 ¥11,100。JR Pass 可搭直達的光號（1 小時 41 分起），以及從名古屋前往吉卜力公園、樂高樂園、白川鄉與伊勢的交通。",
   "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen":
