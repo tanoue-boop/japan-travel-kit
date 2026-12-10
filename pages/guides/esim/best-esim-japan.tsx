@@ -34,6 +34,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
+import { JW_ESIM_CHECKED, JW_ESIM_PLANS_URL, JW_REL, jwEsim5g, jwEsimLabel } from "../../../lib/japan-wireless";
 import EsimSixCompare, { SIX_COMPARE_COPY, sixCompareFacts, tenGbWeek } from "../../../components/EsimSixCompare";
 
 /**
@@ -674,6 +675,14 @@ const unlimitedRows = [
     after: "128 kbps after the daily 10 GB, per the listing",
     hotspot: "Supported",
     checked: klookEsim.specsCheckedAt,
+  },
+  {
+    // A46b: read on japan-wireless.com/esim/choosePlan on 10 Dec 2026 (lib/japan-wireless.ts).
+    plan: "Japan Wireless eSIM 5G Unlimited (KDDI)",
+    full: "No daily cap (“no daily 3GB cutoff”)",
+    after: "“Extremely heavy usage may be subject to temporary speed management under the Fair Usage Policy”",
+    hotspot: "1 GB a day at high speed (7 GB on a 7-day plan), then slower",
+    checked: "10 Dec 2026",
   },
 ];
 
@@ -1478,7 +1487,8 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText}>
             Unlimited in data, not in speed: Simbye slows to 1 Mbps after 2 GB a day, Airalo to 1 Mbps after 3 GB a
             day, Ubigi to 2 Mbps after 5 GB a day (8-day plan) and the Klook listing to 128 kbps after 10 GB a day.
-            Only Sakura Mobile&apos;s au 5G plan states no daily speed cap on the phone itself. Each one publishes a
+            Only Sakura Mobile&apos;s au 5G plan and Japan Wireless&apos;s 5G Unlimited (also KDDI) state no daily
+            speed cap on the phone itself. Each one publishes a
             threshold and a reduced speed after it, and the hotspot is where they differ most — one provider puts no limit on
             tethering, another caps it in gigabytes. If a tethered laptop is the reason you are buying
             unlimited, this is the column that decides it:
@@ -1517,6 +1527,25 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
               Unlimited data eSIM for Japan: price per day and speed caps →
             </Link>
           </p>
+          {/* A46b (10 Dec 2026): Japan Wireless eSIM as one more unlimited choice; the picks above keep their order. */}
+          <div className={styles.pickTarget} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="best-esim-jw-unlimited">
+            <span className={styles.pickTargetLabel}>Unlimited with no daily cap:</span>
+            <span>
+              Japan Wireless eSIM 5G Unlimited runs on KDDI 5G with no daily data cutoff —{" "}
+              {jwEsimLabel(jwEsim5g(7))} for 7 days, {jwEsimLabel(jwEsim5g(14))} for 14 — from a Tokyo company with
+              English support from Japan 7 days a week and a free pocket WiFi sent to your hotel if the eSIM cannot
+              connect (japan-wireless.com, read {JW_ESIM_CHECKED}). Full terms in our{" "}
+              <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM review</Link>.{" "}
+              <a
+                href={JW_ESIM_PLANS_URL}
+                target="_blank"
+                rel={JW_REL}
+                style={{ color: "var(--accent)", fontWeight: 600, whiteSpace: "nowrap" }}
+              >
+                See Japan Wireless eSIM plans →
+              </a>
+            </span>
+          </div>
         </section>
 
         {/* Phone numbers, SMS and voice */}
@@ -2067,6 +2096,18 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
               </div>
               <div className={styles.relatedMeta}>
                 <p className={styles.relatedTitle}>Sakura Mobile Review 2026: eSIM &amp; SIM Card Prices, Worth It?</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
+            <Link href="/guides/esim/japan-wireless-esim-review" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Japan Wireless eSIM Review 2026: Unlimited 5G Prices</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

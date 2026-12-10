@@ -15,6 +15,8 @@ import {
   jwOrderUrl,
   jwPocketWifiUrl,
   jwPrice,
+  JW_ESIM_CHECKED,
+  jwEsim5g,
 } from "../../../lib/japan-wireless";
 
 /**
@@ -83,6 +85,7 @@ const faq: FaqItem[] = [
 ];
 
 const related = [
+  { href: "/guides/esim/japan-wireless-esim-review", label: "Japan Wireless eSIM Review 2026: Unlimited 5G Prices" },
   { href: "/guides/esim/best-pocket-wifi-japan", label: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", label: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared" },
   { href: "/guides/esim/sakura-mobile-review", label: "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?" },
@@ -304,7 +307,9 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           devices, and are fine with full speed for the first 10GB a day; choose a Klook rental if you already book the rest
           of the trip on Klook. Travelling alone with an eSIM phone? An eSIM is simpler and cheaper — the{" "}
           <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link> comparison has
-          today&apos;s prices.
+          today&apos;s prices. Japan Wireless sells one too, 5G Unlimited on KDDI with no daily cap (US$
+          {jwEsim5g(7)?.usd.toFixed(2)} for 7 days, read {JW_ESIM_CHECKED}): see our{" "}
+          <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM review</Link>.
         </p>
       </section>
     </SilkroamGuideLayout>

@@ -7,6 +7,7 @@ import { cheapestAtLeastGb, cheapestPlan, formatUsd, getProvider, latestCheckedA
 import { VERDICT_CHECKED, VERDICT_CHECKED_ISO, verdictPrices as P, verdictSources as S } from "../lib/esim-verdict";
 import { dateLabel, type TranslatedLocale } from "../lib/i18n";
 import { klookFor } from "../lib/klook-locale";
+import { JW_ESIM_CHECKED, JW_ESIM_PLANS_URL, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../lib/japan-wireless";
 import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from "../lib/simbye";
 import KlookLink from "./KlookLink";
 import styles from "../styles/BestEsimJapan.module.css";
@@ -18,6 +19,8 @@ import styles from "../styles/BestEsimJapan.module.css";
  *
  *   Short trip  -> Klook Japan eSIM (activity 109393; KlookLink adds the page's aff_adid)
  *   Unlimited   -> Airalo Unlimited (Impact link, subId1 = esim-verdict, subId2 = page)
+ *   Unlimited, no daily cap -> Japan Wireless eSIM 5G Unlimited (/esim/choosePlan?via=masaru,
+ *                  task jtk-20261209-A46b; prices in lib/japan-wireless.ts)
  *   Long stay   -> Sakura Mobile (its affiliate link)
  *   Multi-country -> SilkRoam (?ref= link; the button alone carries
  *                  data-placement="esim-verdict-multi", task jtk-20261207-A42b)
@@ -115,6 +118,22 @@ export default function EsimVerdictBox({
                     </a>
                   </td>
                 </tr>
+                {/* A46b (10 Dec 2026): a second unlimited choice, below Airalo — no daily cap on 5G. */}
+                <tr>
+                  <td className={styles.tdProvider}>Unlimited, no daily cap (heavy use, 5G)</td>
+                  <td style={{ ...cell, minWidth: "190px" }}>
+                    <strong>Japan Wireless eSIM 5G Unlimited</strong> — KDDI 5G, no daily data cutoff (fair use for
+                    extreme use); hotspot 1 GB a day at full speed
+                  </td>
+                  <td style={{ ...cell, minWidth: "170px" }}>
+                    US${jwEsim5g(7)?.usd.toFixed(2)} / 7 days · US${jwEsim5g(14)?.usd.toFixed(2)} / 14 days
+                  </td>
+                  <td>
+                    <a href={JW_ESIM_PLANS_URL} className={styles.pickCta} style={btn} target="_blank" rel={JW_REL}>
+                      Get Japan Wireless eSIM →
+                    </a>
+                  </td>
+                </tr>
                 <tr>
                   <td className={styles.tdProvider}>Long stay, Japanese number</td>
                   <td style={{ ...cell, minWidth: "190px" }}>
@@ -164,7 +183,8 @@ export default function EsimVerdictBox({
               would be counted as an eSIM referral by the click handler in pages/_app.tsx. */}
           Affiliate links. Prices read on {VERDICT_CHECKED}: Airalo on {host(S.airalo)} (shown in yen; your
           currency may differ) with its speed terms on {host(S.airaloFairUse)}; Sakura Mobile on{" "}
-          {host(S.sakuraMonthly)} (tax included). Klook&apos;s network and hotspot terms are from its listing, read{" "}
+          {host(S.sakuraMonthly)} (tax included); Japan Wireless on {host(JW_ESIM_SRC)} on {JW_ESIM_CHECKED}
+          (US-dollar price as listed). Klook&apos;s network and hotspot terms are from its listing, read{" "}
           {klookEsim.specsCheckedAt}. SilkRoam prices are the US-dollar list prices in its store pages&apos; plan
           data on silkroamesim.com, read {SILKROAM_CHECKED_AT}, before the reader discount; two China Mainland
           plans (50 GB / 30 days and 3 GB a day) leave the network in China itself, so skip those if you need

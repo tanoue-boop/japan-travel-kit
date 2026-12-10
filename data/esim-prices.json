@@ -1412,210 +1412,210 @@
         "name": "Japan Wireless",
         "officialUrl": "https://www.japan-wireless.com/esim",
         "sourceUrl": "https://www.japan-wireless.com/esim/choosePlan",
-        "checkedOn": "2026-11-11",
+        "checkedOn": "2026-12-10",
         "currency": "USD",
-        "carriers": "KDDI (5G plans); IIJmio network (4G plans)",
-        "tethering": "Yes on 5G Unlimited (high-speed allowance by plan length); not stated for other plans",
+        "carriers": "KDDI (5G plans); NTT Docomo via IIJmio (4G plans)",
+        "tethering": "Yes on 5G Unlimited (1 GB a day at high speed, e.g. 7 GB on a 7-day plan); 4G Unlimited 3 GB a day shared with the phone; not stated for fixed plans",
         "phoneNumber": "No (calls via apps only, no SMS)",
         "plans": [
           {
             "gb": null,
             "days": 2,
-            "price": 16.63,
+            "price": 13.3,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 3,
-            "price": 20.79,
+            "price": 16.63,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 4,
-            "price": 24.95,
+            "price": 19.96,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 5,
-            "price": 28.07,
+            "price": 22.45,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 6,
-            "price": 31.19,
+            "price": 24.95,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 7,
-            "price": 35.35,
+            "price": 28.28,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 8,
-            "price": 38.47,
+            "price": 30.77,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 9,
-            "price": 41.59,
+            "price": 33.27,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 10,
-            "price": 45.75,
+            "price": 36.6,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 11,
-            "price": 48.87,
+            "price": 39.09,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 12,
-            "price": 51.99,
+            "price": 41.59,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 13,
-            "price": 57.19,
+            "price": 45.75,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 14,
-            "price": 62.39,
+            "price": 49.91,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 15,
-            "price": 65.51,
+            "price": 52.41,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 16,
-            "price": 67.59,
+            "price": 54.07,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 17,
-            "price": 69.67,
+            "price": 55.73,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 18,
-            "price": 72.79,
+            "price": 58.23,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 19,
-            "price": 75.91,
+            "price": 60.73,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 20,
-            "price": 77.99,
+            "price": 62.39,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 25,
-            "price": 80.07,
+            "price": 64.05,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": null,
             "days": 30,
-            "price": 83.19,
+            "price": 66.55,
             "unlimited": true,
-            "note": "5G Unlimited on KDDI; fair-use speed management for extreme use; a 20% coupon at checkout is not included in this price",
+            "note": "5G Unlimited on KDDI; no daily cap, fair-use speed management for extremely heavy use; hotspot 1 GB a day at high speed",
             "carriers": "KDDI"
           },
           {
             "gb": 12,
             "days": 4,
-            "price": 16.3,
+            "price": 13.04,
             "unlimited": false,
-            "note": "5G fixed data",
+            "note": "5G fixed data on KDDI",
             "carriers": "KDDI"
           },
           {
             "gb": 21,
             "days": 7,
-            "price": 27.16,
+            "price": 21.74,
             "unlimited": false,
-            "note": "5G fixed data",
+            "note": "5G fixed data on KDDI",
             "carriers": "KDDI"
           },
           {
             "gb": 30,
             "days": 10,
-            "price": 33.64,
+            "price": 26.92,
             "unlimited": false,
-            "note": "5G fixed data",
+            "note": "5G fixed data on KDDI",
             "carriers": "KDDI"
           },
           {
             "gb": 20,
             "days": 20,
-            "price": 50.28,
+            "price": 40.23,
             "unlimited": false,
-            "note": "5G fixed data",
+            "note": "5G fixed data on KDDI",
             "carriers": "KDDI"
           },
           {
@@ -1623,432 +1623,432 @@
             "days": 1,
             "price": 5.2,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 2,
             "price": 9.36,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 3,
             "price": 12.48,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 4,
             "price": 15.6,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 5,
             "price": 20.8,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 6,
             "price": 24.96,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 7,
             "price": 29.12,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 8,
             "price": 31.2,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 9,
             "price": 35.36,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 10,
             "price": 37.44,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 11,
             "price": 39.52,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 12,
             "price": 42.64,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 13,
             "price": 44.72,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 14,
             "price": 47.84,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 15,
             "price": 50.96,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 16,
             "price": 53.04,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 17,
             "price": 54.08,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 18,
             "price": 56.16,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 19,
             "price": 59.28,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 20,
             "price": 62.4,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 21,
             "price": 63.44,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 22,
             "price": 64.48,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 23,
             "price": 65.52,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 24,
             "price": 66.56,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 25,
             "price": 67.6,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 26,
             "price": 68.64,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 27,
             "price": 69.68,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 28,
             "price": 70.72,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 29,
             "price": 71.76,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": null,
             "days": 30,
             "price": 74.88,
             "unlimited": true,
-            "note": "4G LTE Unlimited on IIJmio's network; no fair-use terms stated",
-            "carriers": "IIJmio network"
+            "note": "4G LTE Unlimited on NTT Docomo; 3 GB a day at high speed, then 256 kbps until midnight JST",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 1,
             "days": 3,
             "price": 5.39,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 5,
             "days": 3,
             "price": 8.86,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 10,
             "days": 3,
             "price": 11.36,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 1,
             "days": 5,
             "price": 5.64,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 3,
             "days": 5,
             "price": 6.76,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 5,
             "days": 5,
             "price": 9.32,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 10,
             "days": 5,
             "price": 12.23,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 1,
             "days": 7,
             "price": 5.89,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 3,
             "days": 7,
             "price": 7.7,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 5,
             "days": 7,
             "price": 10.3,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 20,
             "days": 7,
             "price": 21.94,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 30,
             "days": 7,
             "price": 20.03,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 10,
             "days": 10,
             "price": 13.09,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 20,
             "days": 10,
             "price": 26.94,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 3,
             "days": 15,
             "price": 8.53,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 5,
             "days": 15,
             "price": 10.92,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 10,
             "days": 15,
             "price": 14.04,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 10,
             "days": 20,
             "price": 16.11,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 3,
             "days": 30,
             "price": 9.32,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 5,
             "days": 30,
             "price": 10.19,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 10,
             "days": 30,
             "price": 16.33,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 20,
             "days": 30,
             "price": 37.43,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 30,
             "days": 30,
             "price": 38.17,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           },
           {
             "gb": 50,
             "days": 30,
             "price": 58.14,
             "unlimited": false,
-            "note": "4G LTE fixed data",
-            "carriers": "IIJmio network"
+            "note": "4G LTE fixed data on NTT Docomo",
+            "carriers": "NTT Docomo"
           }
         ]
       },

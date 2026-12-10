@@ -43,6 +43,7 @@ const AFFILIATE_PARTNERS: { partner: string; hosts: string[] }[] = [
   { partner: "agoda", hosts: ["jdoqocy.com", "agoda.com"] },
   // Japan Wireless pocket WiFi (A46): plain japan-wireless.com links carrying via=masaru,
   // see lib/japan-wireless.ts. product_type stays "other" (a router rental, not an eSIM).
+  // Its eSIM (A46b, same partner): links under /esim are product_type "esim" (resolveProductType).
   { partner: "japanwireless", hosts: ["japan-wireless.com"] },
 ];
 
@@ -61,6 +62,9 @@ const HOTEL_BLOCK_SELECTOR = '[data-product-type="hotel"]';
 
 const resolveProductType = (partner: string, url: URL, anchor: Element): AffiliateClickParams["product_type"] => {
   if (ESIM_PARTNERS.has(partner)) return "esim";
+  // Japan Wireless sells both: /esim, /esim/choosePlan (any language prefix) is the eSIM, the
+  // rest is the pocket WiFi rental — checked before the eSIM-card rule so a router link stays "other".
+  if (partner === "japanwireless") return /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?esim(?:\/|$)/i.test(url.pathname) ? "esim" : "other";
   if (anchor.closest(ESIM_CARD_SELECTOR)) return "esim";
   // ホテル送客（Klook ホテル 6.5%）を GA4 で数えるための区分。components/HotelStayBlock.tsx は data-product-type="hotel" を付ける。
   if (anchor.closest(HOTEL_BLOCK_SELECTOR)) return "hotel";
