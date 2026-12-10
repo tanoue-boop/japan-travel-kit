@@ -780,7 +780,7 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>機場列車</span>
           <h2 className={styles.sectionTitle}>北陸拱型鐵路周遊券可以搭成田特快或 HARUKA 嗎？</h2>
           <p className={styles.bodyText}>
-            兩者都可以。JR 西日本將 <strong>HARUKA</strong> 列為周遊券可搭的指定席特急，所以關西機場到京都、新大阪或大阪都在範圍內；JR 東日本的運送條款適用成田機場–東京的<strong>成田特快</strong>，沒有劃位時可坐任何空位。往羽田則搭東京單軌電車，JR 西日本同樣有明列。雷鳥號也可搭：新幹線現在通到敦賀，所以從金澤前往京都或大阪要在敦賀轉車。請在搭乘前劃位，綠色車廂須另購車票。最後確認：{RECHECKED_ISO}，<a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 西日本</a>與 <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">JR 東日本運送條款</a>。機場交通的細節請看 <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={linkStyle}>HARUKA 與南海 Rapi:t 比較（英文）</Link>與 <Link href="/guides/transport/skyliner-vs-nex" hrefLang="en" style={linkStyle}>Skyliner 與 N&apos;EX 比較（英文）</Link>。
+            兩者都可以。JR 西日本將 <strong>HARUKA</strong> 列為周遊券可搭的指定席特急，所以關西機場到京都、新大阪或大阪都在範圍內；JR 東日本的運送條款適用成田機場–東京的<strong>成田特快</strong>，沒有劃位時可坐任何空位。往羽田則搭東京單軌電車，JR 西日本同樣有明列。雷鳥號也可搭：新幹線現在通到敦賀，所以從金澤前往京都或大阪要在敦賀轉車。請在搭乘前劃位，綠色車廂須另購車票。最後確認：{RECHECKED_ISO}，<a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 西日本</a>與 <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">JR 東日本運送條款</a>。機場交通的細節請看 <Link href="/zh-tw/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>HARUKA 與南海 Rapi:t 比較</Link>與 <Link href="/guides/transport/skyliner-vs-nex" hrefLang="en" style={linkStyle}>Skyliner 與 N&apos;EX 比較（英文）</Link>。
           </p>
         </section>
 

@@ -600,7 +600,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
             2 次指定席适合在携带行李箱出行时使用。根据 JR 西日本说明，指定席可自乘车日前 30 天起通过 WEST-QR 网站预约，无法在车上、售票机或车站售票处预约，请在出发前先订好。{CHECKED}确认。
           </p>
           <p className={styles.bodyText}>
-            如果目的地是难波和道顿堀一带，HARUKA 并不合适：前往该区域的南海电铁不在周游券适用范围内。<Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>HARUKA 与南海 Rapi:t 比较（英文）</Link>按目的地而非票价比较这两种列车，<Link href="/zh-cn/guides/transport/osaka-airport-transfer" style={linkStyle}>大阪机场交通攻略</Link>也涵盖伊丹机场。简单来说，这张周游券是否适合用于机场交通，取决于你的住宿地点。
+            如果目的地是难波和道顿堀一带，HARUKA 并不合适：前往该区域的南海电铁不在周游券适用范围内。<Link href="/zh-cn/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>HARUKA 与南海 Rapi:t 比较</Link>按目的地而非票价比较这两种列车，<Link href="/zh-cn/guides/transport/osaka-airport-transfer" style={linkStyle}>大阪机场交通攻略</Link>也涵盖伊丹机场。简单来说，这张周游券是否适合用于机场交通，取决于你的住宿地点。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -774,7 +774,7 @@ export default function ZhCnKansaiAreaPassPage({ updated }: { updated: PageUpdat
             { href: "/guides/attractions/himeji-castle-day-trip", title: "姬路城一日游（2026）：门票 ¥2,500 与开放时间（英文）" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "大阪出发京都奈良一日游（2026）：该订哪一个（英文）" },
             { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "大阪出发神户一日游（2026）：交通路线、神户牛肉与一日安排（英文）" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 与南海 Rapi:t 比较（2026）：关西机场交通的最佳列车（英文）" },
+            { href: "/zh-cn/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 和南海 Rapi:t 哪个好？关西机场到京都、难波票价与时间（2026）" },
             { href: "/zh-cn/guides/transport/osaka-airport-transfer", title: "关西机场到大阪市区交通 2026：南海 Rapi:t、HARUKA、利木津巴士" },
             { href: "/guides/transport/kyoto-transportation", title: "京都交通攻略（2026）：公交、电车与出租车（英文）" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通攻略（2026）：地铁、电车与 IC 卡（英文）" },

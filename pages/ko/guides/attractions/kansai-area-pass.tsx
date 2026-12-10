@@ -835,8 +835,8 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
           </p>
           <p className={styles.bodyText}>
             난바와 도톤보리 방면으로 간다면 하루카는 맞지 않습니다. 그 방면으로 가는 난카이 노선은 이 패스로 탈 수 없습니다.{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
-              하루카와 난카이 라피트 비교(영어)
+            <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
+              하루카와 난카이 라피트 비교
             </Link>
             는 두 열차를 운임이 아니라 목적지 기준으로 비교하고,{" "}
             <Link href="/ko/guides/transport/osaka-airport-transfer" style={linkStyle}>
@@ -1130,7 +1130,7 @@ export default function KoKansaiAreaPassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/himeji-castle-day-trip", title: "히메지성 당일치기(2026): 입장료 ¥2,500과 운영 시간(영어)" },
             { href: "/guides/attractions/kyoto-nara-day-tour-from-osaka", title: "오사카 출발 교토·나라 당일 투어(2026): 어떤 투어를 예약할까(영어)" },
             { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "오사카 출발 고베 당일치기(2026): 경로, 고베 소고기, 하루 일정(영어)" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026): 간사이 공항 이동에 가장 좋은 열차(영어)" },
+            { href: "/ko/guides/transport/haruka-vs-nankai-rapit", title: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간" },
             { href: "/ko/guides/transport/osaka-airport-transfer", title: "간사이 공항에서 오사카 가는 법 2026: 라피트, 하루카, 리무진 버스" },
             { href: "/guides/transport/kyoto-transportation", title: "교토 교통 가이드(2026): 버스, 열차, 택시(영어)" },
             { href: "/guides/transport/osaka-transportation", title: "오사카 교통 가이드(2026): 지하철, 열차, IC 카드(영어)" },

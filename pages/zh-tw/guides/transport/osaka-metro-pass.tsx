@@ -692,7 +692,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         />
         <p className={styles.bodyText}>
           從關西機場前往市區的列車，皆不適用大阪地鐵票券。依住宿地點附近的車站選擇兩種機場列車，請見
-          <Link href="/guides/transport/haruka-vs-nankai-rapit">HARUKA 與南海 Rapi:t 比較（英文）</Link>。
+          <Link href="/zh-tw/guides/transport/haruka-vs-nankai-rapit">HARUKA 與南海 Rapi:t 比較</Link>。
         </p>
 
         {/* 2-day */}

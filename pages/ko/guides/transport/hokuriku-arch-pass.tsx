@@ -808,8 +808,8 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             네, 둘 다 탈 수 있습니다. JR 서일본은 <strong>하루카</strong>를 이 패스의 지정석 특급으로 명시하고 있어 간사이 공항에서 교토, 신오사카, 오사카까지 이용할 수 있습니다. JR 동일본의 이용 조건에 따라 나리타 공항–도쿄의 <strong>나리타 익스프레스</strong>도 탈 수 있으며, 예매하지 않았다면 빈자리에 앉을 수 있습니다. 하네다는 JR 서일본이 명시한 도쿄 모노레일로 갑니다. 선더버드도 이용할 수 있으며, 신칸센이 쓰루가까지 운행하므로 가나자와에서 교토나 오사카로 갈 때는 쓰루가에서 갈아탑니다. 타기 전에 좌석을 예매하고, 그린카는 별도 승차권이 필요합니다. 최종 확인: {RECHECKED_ISO},{" "}
             <a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 서일본</a>,{" "}
             <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">JR 동일본 이용 조건</a>. 공항 구간은{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={linkStyle}>
-              하루카와 난카이 라피트 비교(영어)
+            <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
+              하루카와 난카이 라피트 비교
             </Link>
             ,{" "}
             <Link href="/guides/transport/skyliner-vs-nex" hrefLang="en" style={linkStyle}>

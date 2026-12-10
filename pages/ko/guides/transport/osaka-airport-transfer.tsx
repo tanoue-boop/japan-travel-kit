@@ -679,7 +679,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>하루카와 라피트 중 어떤 열차를 타야 하나요?</h2>
           <p className={styles.bodyText}>
             난바로 간다면 라피트, 이 표의 다른 목적지라면 하루카를 타세요. 두 열차는 시내에서 같은 역에 정차하지 않으므로 요금보다 호텔 위치를 기준으로 고르면 됩니다. 자세한 내용은{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={linkStyle}>하루카와 난카이 라피트 비교(영어)</Link>를 참고하세요.
+            <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>하루카와 난카이 라피트 비교</Link>를 참고하세요.
           </p>
           <SimpleTable
             head={["", "JR 하루카", "난카이 라피트"]}
@@ -871,7 +871,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           items={[
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "오사카 숙소 위치 2026: 난바, 우메다, 신오사카 비교(영어)" },
             { href: "/ko/guides/attractions/kansai-area-pass", title: "JR 간사이 패스 가격과 이용 범위" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026)(영어)" },
+            { href: "/ko/guides/transport/haruka-vs-nankai-rapit", title: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "오사카 2일 일정(영어)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "오사카, 교토 3일 일정(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 교통 가이드(2026): 나리타, 하네다에서 시내까지(영어)" },

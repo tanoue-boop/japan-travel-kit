@@ -702,7 +702,7 @@ export default function ThOsakaMetroPassPage({ updated }: { updated: PageUpdated
         />
         <p className={styles.bodyText}>
           ตั๋ว Osaka Metro ทุกแบบใช้กับรถไฟจากสนามบินคันไซเข้าเมืองไม่ได้ ดูวิธีเลือกรถไฟสนามบิน 2 แบบตามสถานีที่อยู่ใกล้ที่พักได้ใน{" "}
-          <Link href="/guides/transport/haruka-vs-nankai-rapit">Haruka กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link>
+          <Link href="/th/guides/transport/haruka-vs-nankai-rapit">Haruka กับ Nankai Rapi:t</Link>
         </p>
 
         {/* 2-day */}

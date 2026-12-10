@@ -964,8 +964,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
               การเทียบการเดินทางจากสนามบินโตเกียว (ภาษาอังกฤษ)
             </Link>{" "}
             และ{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
-              Haruka กับ Rapi:t (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
+              Haruka กับ Rapi:t
             </Link>{" "}
             สำหรับคันไซ
           </p>

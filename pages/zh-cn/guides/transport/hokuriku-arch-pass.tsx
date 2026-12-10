@@ -780,7 +780,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>机场列车</span>
           <h2 className={styles.sectionTitle}>北陆拱型铁路周游券可以乘成田特快或 HARUKA 吗？</h2>
           <p className={styles.bodyText}>
-            两者都可以。JR 西日本把 <strong>HARUKA</strong> 列为周游券可乘的指定席特急，所以关西机场到京都、新大阪或大阪都在范围内；JR 东日本的运输条款适用成田机场–东京的<strong>成田特快</strong>，没有预订座位时可坐任何空位。往羽田则乘东京单轨电车，JR 西日本同样有列出。雷鸟号也可以乘：新干线现在通到敦贺，所以从金泽前往京都或大阪要在敦贺换乘。请在乘车前预订座位，绿色车厢须另购车票。最近核实日期：{RECHECKED_ISO}，<a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 西日本</a>与 <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">JR 东日本运输条款</a>。机场交通的细节请看 <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={linkStyle}>HARUKA 与南海 Rapi:t 比较（英文）</Link>与 <Link href="/guides/transport/skyliner-vs-nex" hrefLang="en" style={linkStyle}>Skyliner 与 N&apos;EX 比较（英文）</Link>。
+            两者都可以。JR 西日本把 <strong>HARUKA</strong> 列为周游券可乘的指定席特急，所以关西机场到京都、新大阪或大阪都在范围内；JR 东日本的运输条款适用成田机场–东京的<strong>成田特快</strong>，没有预订座位时可坐任何空位。往羽田则乘东京单轨电车，JR 西日本同样有列出。雷鸟号也可以乘：新干线现在通到敦贺，所以从金泽前往京都或大阪要在敦贺换乘。请在乘车前预订座位，绿色车厢须另购车票。最近核实日期：{RECHECKED_ISO}，<a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 西日本</a>与 <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">JR 东日本运输条款</a>。机场交通的细节请看 <Link href="/zh-cn/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>HARUKA 与南海 Rapi:t 比较</Link>与 <Link href="/guides/transport/skyliner-vs-nex" hrefLang="en" style={linkStyle}>Skyliner 与 N&apos;EX 比较（英文）</Link>。
           </p>
         </section>
 

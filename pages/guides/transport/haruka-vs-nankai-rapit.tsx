@@ -19,6 +19,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Rebuilt 8 Nov 2026 (task jtk-20261108-03) on the figures osaka-airport-transfer
@@ -245,6 +246,7 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
         <meta name="description" content={DESCRIPTION} />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={PAGE_URL} />
+        {hreflangLinks(ROUTE)}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:description" content={DESCRIPTION} />

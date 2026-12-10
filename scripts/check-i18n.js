@@ -270,6 +270,16 @@ const SEARCH_TERMS = {
     ko: "간사이 공항에서 오사카 가는 법",
     th: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-10 (2026-12-09 TR02): the HARUKA / Rapi:t comparison as each market's results write it —
+  // 하루카 라피트 비교 (tripstore.kr 난카이 라피트 비교, thejapanode.com/ko, trvlogue.com/ko), HARUKA vs 南海 Rapi:t 比較
+  // (trvlogue.com/zh-Hant "Haruka vs. Rapi:t 實測比較", travel.yam.com/post/2402), HARUKA 和南海 Rapi:t 哪个好
+  // (pelago.com/zh, extrabux.com/chs 8247392, bring-you.info/zh-hans) and HARUKA กับ Rapi:t (trvlogue.com/th).
+  "/guides/transport/haruka-vs-nankai-rapit": {
+    "zh-tw": "HARUKA vs 南海 Rapi:t 比較",
+    "zh-cn": "HARUKA 和南海 Rapi:t 哪个好",
+    ko: "하루카 라피트 비교",
+    th: "HARUKA กับ Rapi:t",
+  },
   // Added 2026-12-10 (2026-12-09 TR01): the overnight trip as each market's results write it —
   // 도쿄 오사카 야간버스 (livejapan.com/ko a2000311, travel.interpark.com tna titles, loop.day guide),
   // 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311 "東京去大阪夜行巴士攻略", fun-japan.jp/tw and /hk 13343),

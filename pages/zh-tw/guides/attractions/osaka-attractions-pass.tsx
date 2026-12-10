@@ -599,7 +599,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             <strong>伊丹機場（ITM）周遊卡，¥3,800／¥5,400：</strong>一般周遊卡再加上從大阪機場到萬博紀念公園站的大阪單軌電車與北大阪急行，並將萬博紀念公園納入適用景點（Expo&apos;70 Commemorative Park）。適合搭國內線抵達伊丹機場的旅客；不能在關西機場使用。
           </p>
           <p className={styles.bodyText}>
-            <strong>關西機場（KIX）28 小時周遊卡，¥5,300：</strong>2026 年 10 月 1 日起販售，自首次使用起 28 小時內有效，另含一趟從關西機場站到難波的南海電鐵——不含回程。Rapi:t 等對號座特急仍須另購車票。適合下午抵達、隔天在市內完整觀光一天的行程；深夜抵達的話，28 小時的有效期限會在您充分利用周遊卡之前屆滿。機場列車的比較請見<Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={LINK}>HARUKA 與南海 Rapi:t 比較攻略（英文）</Link>。{CHECKED}查核。
+            <strong>關西機場（KIX）28 小時周遊卡，¥5,300：</strong>2026 年 10 月 1 日起販售，自首次使用起 28 小時內有效，另含一趟從關西機場站到難波的南海電鐵——不含回程。Rapi:t 等對號座特急仍須另購車票。適合下午抵達、隔天在市內完整觀光一天的行程；深夜抵達的話，28 小時的有效期限會在您充分利用周遊卡之前屆滿。機場列車的比較請見<Link href="/zh-tw/guides/transport/haruka-vs-nankai-rapit" style={LINK}>HARUKA 與南海 Rapi:t 比較攻略</Link>。{CHECKED}查核。
           </p>
           <p className={styles.bodyText}>
             周遊卡不包含 JR。搭 JR 去京都、奈良或姬路一日遊，以及從機場搭 HARUKA，可搭配 JR 西日本的區域周遊券<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={LINK}>JR 關西地區鐵路周遊券</Link>。
@@ -671,7 +671,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-tw/guides/attractions/umeda-sky-building-tickets", title: "梅田藍天大廈空中庭園門票 2026：¥2,000・營業時間" },
             { href: "/zh-tw/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海遊館門票：成人 ¥2,700–3,500、兒童 ¥1,400 起" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 與南海 Rapi:t 比較（2026）：關西機場出發的最佳列車（英文）" },
+            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間" },
             { href: "/zh-tw/guides/transport/osaka-metro-pass", title: "大阪地鐵一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪景點總整理（2026）：哪些景點適合使用周遊卡？（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日遊（2026）：從大阪或京都出發，東大寺門票（英文）" },

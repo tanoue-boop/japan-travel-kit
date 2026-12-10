@@ -1061,8 +1061,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
               도쿄 공항 교통 비교(영어)
             </Link>
             와 간사이의{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
-              하루카와 라피트 비교(영어)
+            <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
+              하루카와 라피트 비교
             </Link>
             를 보세요.
           </p>

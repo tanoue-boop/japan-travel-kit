@@ -1262,6 +1262,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "สนามบินคันไซ ไปโอซาก้า 2026: Rapi:t ไปนัมบะ Haruka และรถบัสลีมูซีน",
     thLabel: "สนามบินคันไซ ไปโอซาก้า",
   },
+  // Added 2026-12-10 (task jtk-20261209-TR02): HARUKA vs Nankai Rapi:t, 540 impressions in 28 days on the
+  // English page, the top untranslated page by impressions. Titles lead with the comparison as each market
+  // searches it: 하루카 라피트 비교 (tripstore.kr, thejapanode.com/ko, trvlogue.com/ko), HARUKA vs 南海 Rapi:t
+  // 比較 (trvlogue.com/zh-Hant, travel.yam.com 2402), HARUKA 和南海 Rapi:t 哪个好 (pelago.com/zh, extrabux.com/chs)
+  // and HARUKA กับ Rapi:t (trvlogue.com/th, ekitan.com/th).
+  {
+    en: "/guides/transport/haruka-vs-nankai-rapit",
+    zhTw: "/zh-tw/guides/transport/haruka-vs-nankai-rapit",
+    zhTitle: "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間",
+    zhLabel: "HARUKA 與南海 Rapi:t 比較",
+    zhCn: "/zh-cn/guides/transport/haruka-vs-nankai-rapit",
+    zhCnTitle: "HARUKA 和南海 Rapi:t 哪个好？关西机场到京都、难波票价与时间（2026）",
+    zhCnLabel: "HARUKA 与南海 Rapi:t 比较",
+    ko: "/ko/guides/transport/haruka-vs-nankai-rapit",
+    koTitle: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간",
+    koLabel: "하루카 라피트 비교",
+    th: "/th/guides/transport/haruka-vs-nankai-rapit",
+    thTitle: "HARUKA กับ Rapi:t 2026: รถไฟจากสนามบินคันไซไปเกียวโต นัมบะ ราคาและเวลา",
+    thLabel: "HARUKA กับ Rapi:t",
+  },
   // Added 2026-12-10 (task jtk-20261209-TR01): Tokyo to Osaka night bus — a Klook sale on 8 Dec from
   // this page. Titles lead with the trip as each market's guides write it: 도쿄 오사카 야간버스
   // (livejapan.com/ko a2000311, interpark tna titles), 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311,

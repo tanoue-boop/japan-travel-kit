@@ -736,8 +736,8 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             <strong>간사이 공항(KIX) 28시간권, ¥5,300:</strong> 2026년 10월 1일부터 판매하며 최초 이용 시점부터 28시간 동안
             유효하며, 간사이공항역에서 난바까지 난카이 전철을 1회 이용할 수 있습니다. 공항으로 돌아가는 구간은 포함되지 않습니다. 라피트 같은
             지정석 특급은 별도 티켓이 필요합니다. 오후에 도착해 다음 날 하루 종일 시내를 관광하는 일정에 맞고, 밤늦게 도착하면 28시간의 유효 시간을 모두 활용하기 어렵습니다. 공항 열차 비교는{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
-              하루카와 난카이 라피트 비교(영어)
+            <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
+              하루카와 난카이 라피트 비교
             </Link>
             에 있습니다. {CHECKED} 확인.
           </p>
@@ -857,7 +857,7 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/umeda-sky-building-tickets", title: "우메다 스카이 빌딩 전망대 입장권 가격 2026: ¥2,000" },
             { href: "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "가이유칸 입장권: 성인 ¥2,700~3,500" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버셜 스튜디오 재팬 익스프레스 패스 2026 가격·종류" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "하루카와 난카이 라피트 비교(2026): 간사이 공항 이동에 가장 좋은 열차(영어)" },
+            { href: "/ko/guides/transport/haruka-vs-nankai-rapit", title: "하루카 라피트 비교 2026: 간사이 공항에서 교토, 난바 요금과 소요 시간" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: 엔조이 에코 카드 ¥820, 살 만할까" },
             { href: "/guides/attractions/things-to-do-osaka", title: "오사카에서 즐길 거리(2026): 주유패스가 이득인 곳과 아닌 곳(영어)" },
             { href: "/guides/attractions/nara-day-trip", title: "나라 당일치기(2026): 오사카, 교토 출발과 도다이지 입장료(영어)" },

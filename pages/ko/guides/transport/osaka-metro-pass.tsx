@@ -714,7 +714,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
         <p className={styles.bodyText}>
           오사카 메트로 패스로는 간사이 공항에서 시내로 들어오는 열차를 이용할 수 없습니다. 숙소에서 가까운 역에 따라 두
           공항 열차 중 어느 것을 이용할지는{" "}
-          <Link href="/guides/transport/haruka-vs-nankai-rapit">하루카와 난카이 라피트 비교(영어)</Link>를 보세요.
+          <Link href="/ko/guides/transport/haruka-vs-nankai-rapit">하루카와 난카이 라피트 비교</Link>를 보세요.
         </p>
 
         {/* 2-day */}

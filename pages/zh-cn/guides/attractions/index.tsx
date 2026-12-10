@@ -132,6 +132,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/tokyo-airport-transfer",
       "/zh-cn/guides/transport/new-chitose-airport-to-sapporo",
       "/zh-cn/guides/transport/osaka-airport-transfer",
+      "/zh-cn/guides/transport/haruka-vs-nankai-rapit",
       "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
       "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
       "/zh-cn/guides/transport/tokyo-to-osaka-night-bus",
@@ -224,6 +225,8 @@ const BLURBS: Record<string, string> = {
     "新千岁机场到札幌：JR 快速 Airport 37 分钟 ¥1,230、末班车 23:21，机场巴士约 70 分钟 ¥1,500、停靠薄野与大通。12 月 11 日起的巴士新线路、千岁出租车的冬季与夜间加价，以及 JR Pass 与北海道铁路周游券是否划算。",
   "/zh-cn/guides/transport/osaka-airport-transfer":
     "关西机场到大阪市区：到难波乘南海 Rapi:t 最快 34 分钟 ¥1,410，到梅田乘 JR 关西机场快速 ¥1,210 或 HARUKA ¥1,900，利木津巴士到难波 ¥1,400。伊丹机场巴士 ¥650、两机场间巴士 ¥2,200，以及深夜抵达时的末班巴士与包车。",
+  "/zh-cn/guides/transport/haruka-vs-nankai-rapit":
+    "HARUKA 与南海 Rapi:t 比较：去京都乘 HARUKA（¥2,700，约 75 分钟），去难波乘 Rapi:t（¥1,410，最快 34 分钟）；天王寺 ¥1,600，大阪与新大阪 ¥1,900。JR Pass 只能乘 HARUKA，HARUKA 单程票须在出发前购买。",
   "/zh-cn/guides/transport/sapporo-to-niseko-transfer":
     "札幌到二世谷：滑雪巴士从札幌站 ¥6,000、3 小时 6 分到 Hirafu 各酒店站，可放滑雪装备；中央巴士高速二世谷号到俱知安 ¥2,320、无需预约。JR 经小樽换乘、新千岁机场直达巴士与包车比较。",
   "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen":

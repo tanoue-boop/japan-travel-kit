@@ -965,8 +965,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
               成田机场到东京交通比较
             </Link>{" "}
             与关西的{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
-              HARUKA 与 Rapi:t 比较（英文）
+            <Link href="/zh-cn/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
+              HARUKA 与 Rapi:t 比较
             </Link>
             。
           </p>

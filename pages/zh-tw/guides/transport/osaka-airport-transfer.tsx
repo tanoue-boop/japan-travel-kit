@@ -679,7 +679,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           <h2 className={styles.sectionTitle}>HARUKA 與 Rapi:t：該搭哪一班？</h2>
           <p className={styles.bodyText}>
             去難波搭 Rapi:t，本表其他目的地搭 HARUKA。兩者在市區沒有共同停靠站，所以請依飯店位置而不是票價來選。完整比較請看{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={linkStyle}>HARUKA 與南海 Rapi:t 比較（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>HARUKA 與南海 Rapi:t 比較</Link>。
           </p>
           <SimpleTable
             head={["", "JR HARUKA", "南海 Rapi:t"]}
@@ -871,7 +871,7 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           items={[
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "大阪住宿地點 2026：難波、梅田、新大阪比較（英文）" },
             { href: "/zh-tw/guides/attractions/kansai-area-pass", title: "JR 關西地區鐵路周遊券：價格與適用範圍" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 與南海 Rapi:t 比較（2026）（英文）" },
+            { href: "/zh-tw/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs 南海 Rapi:t 比較 2026：關西機場到京都、難波票價與時間" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "大阪 2 天行程（英文）" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "大阪、京都 3 天行程（英文）" },
             { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京：成田與羽田機場交通比較" },

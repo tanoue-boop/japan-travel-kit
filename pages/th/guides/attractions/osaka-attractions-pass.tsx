@@ -685,7 +685,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             <strong>ตั๋ว 28 ชั่วโมงแบบสนามบินคันไซ (KIX) ¥5,300:</strong> จำหน่ายตั้งแต่ 1 ตุลาคม 2026 ใช้ได้ 28 ชั่วโมงนับจากการใช้งานครั้งแรก และเพิ่มการนั่ง Nankai 1 เที่ยวจากสถานีสนามบินคันไซไปนัมบะ ไม่รวมเที่ยวกลับไปสนามบิน รถด่วนพิเศษแบบระบุที่นั่ง เช่น Rapi:t ยังต้องซื้อตั๋วเพิ่ม เหมาะกับผู้ที่เดินทางถึงช่วงบ่ายแล้วเที่ยวในเมืองเต็มวันในวันถัดไป หากเดินทางถึงช่วงดึก ระยะเวลา 28 ชั่วโมงจะหมดก่อนที่จะใช้พาสได้เต็มที่ เปรียบเทียบรถไฟจากสนามบินได้ใน{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={LINK}>คู่มือ HARUKA กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/haruka-vs-nankai-rapit" style={LINK}>คู่มือ HARUKA กับ Nankai Rapi:t</Link>{" "}
             ตรวจสอบเมื่อ {CHECKED}
           </p>
           <p className={styles.bodyText}>
@@ -770,7 +770,7 @@ export default function ThOsakaAttractionsPassPage({ updated }: { updated: PageU
             { href: "/th/guides/attractions/umeda-sky-building-tickets", title: "ตั๋ว Umeda Sky Building 2026: ราคา" },
             { href: "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "ตั๋วพิพิธภัณฑ์สัตว์น้ำไคยูคัง 2026: ราคา" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ Express Pass 2026｜มีกี่แบบ ราคา" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Nankai Rapi:t (2026): รถไฟจากสนามบินคันไซแบบไหนดี (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Rapi:t 2026: รถไฟจากสนามบินคันไซไปเกียวโต นัมบะ ราคาและเวลา" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "Enjoy Eco Card 2026: ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/attractions/things-to-do-osaka", title: "เที่ยวโอซาก้า (2026): ที่ไหนใช้พาสคุ้ม ที่ไหนไม่คุ้ม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/nara-day-trip", title: "ทริปนารา 1 วัน (2026): จากโอซาก้าหรือเกียวโต และค่าเข้าวัดโทไดจิ (ภาษาอังกฤษ)" },

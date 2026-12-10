@@ -842,8 +842,8 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             <strong>关西机场（KIX）28 小时券，¥5,300：</strong>2026 年 10 月 1 日起发售，首次使用起 28 小时有效，另含 1 次从关西机场站到难波的南海电铁乘车，不含回程。Rapi:t 等指定席特急仍需另外购票。适合下午抵达、第二天在市内观光一整天；如果深夜抵达，28 小时的有效期可能还未充分利用便已结束。机场列车的比较见{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" style={officialLink}>
-              HARUKA 与南海 Rapi:t 比较（英文）
+            <Link href="/zh-cn/guides/transport/haruka-vs-nankai-rapit" style={officialLink}>
+              HARUKA 与南海 Rapi:t 比较
             </Link>
             。{CHECKED}确认。
           </p>
@@ -948,7 +948,7 @@ export default function ZhCnOsakaAttractionsPassPage({ updated }: { updated: Pag
             { href: "/zh-cn/guides/attractions/umeda-sky-building-tickets", title: "梅田蓝天大厦空中庭园门票 2026：¥2,000・开放时间" },
             { href: "/zh-cn/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "海游馆门票：成人 ¥2,700–3,500、儿童 ¥1,400 起" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通关（2026）：价格与购买方式" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 与南海 Rapi:t 比较（2026）：关西机场交通的最佳列车（英文）" },
+            { href: "/zh-cn/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA 和南海 Rapi:t 哪个好？关西机场到京都、难波票价与时间（2026）" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：Enjoy Eco Card ¥820，是否划算" },
             { href: "/guides/attractions/things-to-do-osaka", title: "大阪必去景点（2026）：哪些景点适合使用周游卡（英文）" },
             { href: "/guides/attractions/nara-day-trip", title: "奈良一日游（2026）：大阪或京都出发与东大寺门票（英文）" },

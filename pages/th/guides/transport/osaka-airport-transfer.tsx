@@ -682,7 +682,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>Haruka หรือ Rapi:t: ควรนั่งรถไฟสายไหน</h2>
           <p className={styles.bodyText}>
             นั่ง Rapi:t ไปนัมบะ และนั่ง Haruka ไปจุดหมายอื่นทั้งหมดในรายการนี้ ทั้งสองสายไม่ได้จอดสถานีเดียวกันในเมือง จึงเลือกตามที่ตั้งโรงแรม ไม่ใช่ตามค่าโดยสาร ดูรายละเอียดทั้งหมดใน{" "}
-            <Link href="/guides/transport/haruka-vs-nankai-rapit" hrefLang="en" style={linkStyle}>เทียบ HARUKA กับ Nankai Rapi:t (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>เทียบ HARUKA กับ Nankai Rapi:t</Link>
           </p>
           <SimpleTable
             head={["", "JR Haruka", "Nankai Rapi:t"]}
@@ -879,7 +879,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           items={[
             { href: "/guides/attractions/where-to-stay-in-osaka", title: "พักที่ไหนในโอซาก้า 2026: นัมบะ อุเมดะ หรือชินโอซาก้า (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass: ราคาและเส้นทางที่ใช้ได้" },
-            { href: "/guides/transport/haruka-vs-nankai-rapit", title: "เทียบ HARUKA กับ Nankai Rapi:t (2026) (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA กับ Rapi:t 2026: รถไฟจากสนามบินคันไซไปเกียวโต นัมบะ ราคาและเวลา" },
             { href: "/guides/attractions/osaka-2-day-itinerary", title: "แผนเที่ยวโอซาก้า 2 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือเดินทางจากสนามบินโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
