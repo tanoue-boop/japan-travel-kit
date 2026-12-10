@@ -93,22 +93,22 @@ const priceRows = [
   {
     item: "요약",
     value: `${ADULT} / ${CHILD}`,
-    note: "성인 / 어린이, 7일권. 온라인, 해외 여행사, 일본 국내 어디서 사도 같은 가격입니다. 2026년 3월 14일 판매분부터 ¥30,000 / ¥15,000에서 올랐습니다. JR 서일본은 교환일이나 이용일이 아니라 구매일 기준으로 가격을 정합니다.",
+    note: "성인 / 어린이, 7일권. 온라인, 해외 여행사, 일본 국내 등 구매처와 관계없이 가격은 같습니다. 2026년 3월 14일 판매분부터 ¥30,000 / ¥15,000에서 올랐습니다. JR 서일본은 교환일이나 이용일이 아니라 구매일 기준으로 가격을 정합니다.",
   },
   {
     item: "2026년 3월 14일 이전",
     value: "¥30,000 / ¥15,000",
-    note: "JR 동일본의 2026년 1월 28일 보도자료에 나온 예전 성인 / 어린이 가격입니다. 같은 보도자료에서 이용 범위를 수도권, 주오선, 오이토선까지 넓혔습니다.",
+    note: "JR 동일본의 2026년 1월 28일 보도자료에 나온 예전 성인 / 어린이 가격입니다. 같은 보도자료에서 이용 범위를 수도권, 주오선, 오이토선까지 넓힌다고 발표했습니다.",
   },
   {
     item: "해외 여행사(교환권 또는 E-TICKET)",
     value: ADULT,
-    note: "JR 서일본과 JR 동일본이 안내하는 구매처입니다. 발행 후 3개월 안에 일본에서 여권을 보여 주고 교환합니다. 클룩은 이 방식으로 판매합니다.",
+    note: "JR 서일본과 JR 동일본이 안내하는 구매처입니다. 발행일로부터 3개월 이내에 일본에서 여권을 제시하고 패스로 교환해야 합니다. 클룩은 이 방식으로 판매합니다.",
   },
   {
     item: "JR-WEST Online Train Reservation",
     value: ADULT,
-    note: "이용일 1개월 전 일본 시간 10:00부터 예매가 시작됩니다. 신용카드만 사용할 수 있고, 가상 카드와 카드 번호가 없는 카드는 사용할 수 없습니다.",
+    note: "이용일 1개월 전 일본 시간 10:00부터 예매가 시작됩니다. 신용카드만 사용할 수 있고, 가상 카드와 카드 번호가 표시되지 않은 카드는 사용할 수 없습니다.",
   },
   {
     item: "JR-EAST Train Reservation",
@@ -123,7 +123,7 @@ const priceRows = [
   {
     item: "성인(12세 이상)",
     value: ADULT,
-    note: `7일권. JR 서일본과 JR 동일본 모두 이 가격을 싣고 있습니다. ¥30,000이나 ¥25,500으로 적힌 페이지는 예전 정보입니다. ${CHECKED} 확인.`,
+    note: `7일권. JR 서일본과 JR 동일본 모두 이 요금을 안내하고 있습니다. ¥30,000이나 ¥25,500으로 안내된 페이지는 이전 요금 정보입니다. ${CHECKED} 확인.`,
   },
   {
     item: "어린이(6~11세)",
@@ -138,12 +138,12 @@ const priceRows = [
   {
     item: "이용 기간",
     value: "연속 7일",
-    note: "일본 시간으로 첫날 00:00부터 마지막 날 24:00까지입니다. 판매하는 기간은 7일권 하나뿐이며, 열차가 지연되어도 기간은 늘어나지 않습니다.",
+    note: "일본 시간으로 첫날 00:00부터 마지막 날 24:00까지입니다. 판매되는 패스는 7일권 한 종류뿐이며, 열차가 지연되어도 기간은 늘어나지 않습니다.",
   },
   {
     item: "이용 자격",
     value: "단기 체류",
-    note: "외국 정부가 발행한 여권과 단기 체류 재류 자격이 필요합니다. 해외 영주권이 있어도 일본 국적자는 이용할 수 없습니다.",
+    note: "외국 정부가 발행한 여권과 ‘단기 체류’ 체류 자격이 필요합니다. 해외 영주권이 있어도 일본 국적자는 이용할 수 없습니다.",
   },
 ];
 
@@ -157,12 +157,12 @@ const coverageRows = [
   {
     service: "도쿄 지역 JR 동일본 노선, 주오선, 오이토선",
     allowed: "✓ 2026년 3월 14일 추가",
-    note: "JR 동일본의 2026년 1월 28일 보도자료에 따라 2026년 3월 14일부터 유효한 패스에 이 노선들이 추가되었습니다. 정확한 경계는 JR 서일본과 JR 동일본의 노선도에서 확인하세요.",
+    note: "JR 동일본의 2026년 1월 28일 보도자료에 따라 2026년 3월 14일부터 유효한 패스의 이용 범위에 이 노선들이 추가되었습니다. 정확한 이용 가능 구간은 JR 서일본과 JR 동일본의 노선도에서 확인하세요.",
   },
   {
     service: "호쿠리쿠 신칸센, 도쿄 ⇄ 쓰루가",
     allowed: "✓ 이용 가능",
-    note: "가루이자와, 나가노, 도야마, 가나자와를 지나는 이 패스의 중심 노선입니다. 타기 전에 좌석을 예매하세요. 가가야키는 전석 지정석이라 자유석 차량이 없습니다.",
+    note: "가루이자와, 나가노, 도야마, 가나자와를 지나는 이 패스의 중심 노선입니다. 타기 전에 좌석을 예매하세요. 가가야키는 전 좌석 지정석으로 자유석 객차가 없습니다.",
   },
   {
     service: "특급 선더버드",
@@ -187,22 +187,22 @@ const coverageRows = [
   {
     service: "JR 서일본, JR 동일본의 신쾌속, 쾌속, 보통 열차",
     allowed: "✓ 노선도 범위 안",
-    note: "JR 서일본은 도야마, 이시카와, 후쿠이, 시가, 교토, 나라를 목적지로 들고 있으며, 정확한 경계는 노선도 이미지에 있습니다. 고베와 히메지를 포함해 그 밖의 지역은 노선도로 확인하세요.",
+    note: "JR 서일본은 도야마, 이시카와, 후쿠이, 시가, 교토, 나라를 이용 가능한 여행지로 안내하고 있으며, 정확한 이용 가능 구간은 노선도에서 확인할 수 있습니다. 고베와 히메지를 포함해 그 밖의 지역은 노선도로 확인하세요.",
   },
   {
     service: "IR 이시카와 철도, 아이노카제 도야마 철도, 하피라인 후쿠이",
     allowed: "◐ 지정 구간만",
-    note: "가나자와–쓰바타(IR 이시카와 철도), 도야마–다카오카(아이노카제 도야마 철도), 에치젠하나도–후쿠이(하피라인 후쿠이)를 처음부터 끝까지 타는 경우만 유효합니다. 중간 역에서 내리면 적용되지 않습니다.",
+    note: "가나자와–쓰바타(IR 이시카와 철도), 도야마–다카오카(아이노카제 도야마 철도), 에치젠하나도–후쿠이(하피라인 후쿠이)를 처음부터 끝까지 타는 경우만 유효합니다. 중간역에서 하차하면 패스가 적용되지 않습니다.",
   },
   {
     service: "도카이도 신칸센, 도쿄 ⇄ 신오사카",
     allowed: "✗ 이용 불가",
-    note: "이 패스를 고를 때 가장 중요한 제외 노선입니다. 도쿄–오사카를 잇는 가장 일반적인 열차를 탈 수 없습니다.",
+    note: "이 패스를 선택할 때 가장 유의해야 할 이용 불가 노선입니다. 도쿄–오사카 간 이동에 가장 많이 이용되는 열차를 탈 수 없습니다.",
   },
   {
     service: "산요 신칸센, 신오사카 ⇄ 하카타",
     allowed: "✗ 이용 불가",
-    note: "그래서 히로시마와 후쿠오카는 갈 수 없습니다. 그쪽은 JR 서일본의 다른 패스나 JR 패스를 이용하세요.",
+    note: "그래서 히로시마와 후쿠오카는 갈 수 없습니다. 해당 지역으로 이동하려면 JR 서일본의 다른 패스나 JR 패스를 이용하세요.",
   },
   {
     service: "하야부사, 고마치",
@@ -210,9 +210,9 @@ const coverageRows = [
     note: "이용 범위 안의 도호쿠, 야마가타 신칸센 구간이라도 특급권을 따로 사야 합니다.",
   },
   {
-    service: "그린카, 그란 클래스, 침대차",
+    service: "그린카, 그란클래스, 침대차",
     allowed: "✗ 추가 요금",
-    note: "그린카와 그란 클래스는 별도 승차권이 필요하고, 침대차는 이용할 수 없습니다.",
+    note: "그린카와 그란클래스는 별도 승차권이 필요하고, 침대차는 이용할 수 없습니다.",
   },
 ];
 
@@ -264,7 +264,7 @@ const fareRows = [
     journey: "신오사카 → 도쿄, 노조미 지정석",
     fare: "¥14,720",
     source: `JR 도카이 / JR 서일본, ${dateLabel("2026-11-21", LOCALE)} 확인`,
-    note: "역 매표소 가격입니다. 도카이도 신칸센은 아치 패스로 탈 수 없으므로, 도쿄로 돌아오는 일정은 패스 외에 이 요금을 더 냅니다. 도쿄로 돌아오는 일정에만 사용했습니다.",
+    note: "역 매표소 가격입니다. 도카이도 신칸센은 아치 패스로 탈 수 없으므로, 도쿄로 돌아오는 일정은 패스 구매 비용과 별도로 이 요금을 지불해야 합니다. 도쿄로 돌아오는 일정에만 사용했습니다.",
   },
 ];
 
@@ -296,7 +296,7 @@ const scenarioRows = [
     jrp: jrpVerdict(21480),
   },
   {
-    plan: "도쿄 → 가나자와 → 교토 → 오사카 → 간사이 공항(도쿄 공항 열차 없음)",
+    plan: "도쿄 → 가나자와 → 교토 → 오사카 → 간사이 공항(도쿄 지역 공항 열차 미이용)",
     sum: "¥14,400 + ¥6,500 + ¥580 + ¥1,900",
     total: yen(23380),
     arch: archVerdict(23380),
@@ -342,19 +342,19 @@ const scenarioRows = [
 /** 판단 요약. */
 const worthRows = [
   {
-    plan: "도쿄에서 가나자와를 거쳐 간사이까지 한 번에 이동",
+    plan: "도쿄에서 가나자와를 거쳐 간사이까지 편도로 이동",
     verdict: "✗ 개별 승차권",
     why: "운영사 요금으로 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권 ¥21,480, 간사이 공항까지 ¥23,380, 나리타에서 출발하면 ¥26,520이고 패스는 ¥35,000입니다. 가나자와–교토 구간의 외국인 할인 승차권 덕분에 개별 승차권 합계가 낮으며, 정규 요금으로 계산해도 ¥8,480 차이를 메우기는 어렵습니다.",
   },
   {
     plan: "위 경로에 호쿠리쿠 신칸센 왕복 일정 추가",
     verdict: "✓ 더 저렴할 수 있음",
-    why: "긴 구간을 더 타야 차이가 줄어듭니다. 가나자와 ⇄ 나가노 왕복 한 번으로 ¥8,480 손해가 ¥9,460 절약으로 바뀝니다.",
+    why: "장거리 열차 이동을 일정에 추가해야 차이가 줄어듭니다. 가나자와 ⇄ 나가노 왕복을 한 번 추가하면 패스가 ¥8,480 더 비싼 상황에서 ¥9,460 더 저렴한 상황으로 바뀝니다.",
   },
   {
     plan: "오사카에서 도쿄로 돌아오는 순환 일정",
     verdict: "✗ 개별 승차권",
-    why: "도쿄로 돌아오는 도카이도 신칸센은 패스로 탈 수 없어 노조미(¥14,720)를 따로 내야 합니다. 개별 승차권은 ¥36,200, 패스와 노조미를 합치면 ¥49,720입니다.",
+    why: "도쿄로 돌아오는 도카이도 신칸센은 패스로 탈 수 없어 노조미 요금(¥14,720)을 따로 내야 합니다. 개별 승차권은 ¥36,200, 패스와 노조미를 합치면 ¥49,720입니다.",
   },
   {
     plan: "나리타 도착, 도쿄 ⇄ 가나자와 왕복",
@@ -364,7 +364,7 @@ const worthRows = [
   {
     plan: "구간마다 승차권을 사고 싶지 않은 경우",
     verdict: "◐ 선택 사항",
-    why: "추가로 내는 금액으로 일주일 동안 쓸 승차권 하나, 패스 하나로 하는 좌석 예매, 열차를 자유롭게 바꿀 수 있는 편리함을 얻습니다. 이것이 이유라는 점을 알고 산다면 충분히 타당한 선택입니다.",
+    why: "추가 비용을 내면 패스 하나로 일주일 동안 열차를 이용하고 좌석을 예매할 수 있으며, 이용할 열차를 자유롭게 바꿀 수 있습니다. 이러한 편리함을 위해 추가 비용을 낸다는 점을 알고 구매한다면 충분히 타당한 선택입니다.",
   },
   {
     plan: "도쿄에서 오사카까지 빠르게 이동",
@@ -385,8 +385,8 @@ const worthRows = [
 const benefitRows = [
   {
     place: "특전 내용",
-    perk: "패스를 보여 주면 할인과 선물",
-    detail: "도야마, 이시카와, 후쿠이의 박물관, 상점, 관광지 수십 곳, 2026년 10월 1일~2027년 5월 5일. 따로 살 승차권은 없습니다. 시설에 따라 기간이 바뀔 수 있습니다.",
+    perk: "패스를 보여 주면 할인과 기념품",
+    detail: "도야마, 이시카와, 후쿠이의 박물관, 상점, 관광지 수십 곳, 2026년 10월 1일~2027년 5월 5일. 별도로 승차권을 살 필요는 없습니다. 시설에 따라 기간이 바뀔 수 있습니다.",
   },
   {
     place: "가나자와 유와쿠 에도무라, 유메지관(가나자와)",
@@ -406,7 +406,7 @@ const benefitRows = [
   {
     place: "쓰루가 붉은 벽돌 창고 디오라마(후쿠이)",
     perk: "20% 할인, ¥400 → ¥320",
-    detail: "선물도 있습니다. 패스 1장당 1명. 쓰루가는 선더버드로 갈아타는 역입니다.",
+    detail: "기념품도 받을 수 있습니다. 패스 1장당 1명. 쓰루가는 선더버드로 갈아타는 역입니다.",
   },
   {
     place: "도진보 타워(후쿠이)",
@@ -414,7 +414,7 @@ const benefitRows = [
     detail: "전망대, 할인 전 성인 ¥500.",
   },
   {
-    place: "도야마 현립 미술관",
+    place: "도야마현 미술관",
     perk: "단체 요금",
     detail: "소장품전 입장료. 외부 위원회가 주최하는 전시는 제외됩니다.",
   },
@@ -441,26 +441,26 @@ const passRows = [
     price: "¥35,000(5일), ¥50,000(10일)",
     covers: "JR 동일본 노선, 호쿠리쿠 신칸센은 조에쓰묘코까지만",
     missing: "도야마, 가나자와, 간사이 전체",
-    pick: "가나자와보다 도호쿠, 니가타, 나가노에 가는 일정",
+    pick: "가나자와 대신 도호쿠, 니가타, 나가노에 가는 일정",
   },
 ];
 
 const buySteps = [
   {
     title: "구매처 고르기",
-    desc: `JR 서일본은 해외 여행사(교환권 또는 E-TICKET), JR-WEST Online Train Reservation, 일본 국내 여행사 세 곳을 안내합니다. JR 동일본은 JR-EAST Train Reservation과 해외 여행사에서 판매합니다. 클룩은 해외 판매용 패스를 판매합니다. ${CHECKED} 확인.`,
+    desc: `JR 서일본은 해외 여행사(교환권 또는 E-TICKET), JR-WEST Online Train Reservation, 일본 국내 여행사의 세 가지 구매 방법을 안내합니다. JR 동일본은 JR-EAST Train Reservation과 해외 여행사에서 판매합니다. 클룩은 해외 구매자용 패스를 판매합니다. ${CHECKED} 확인.`,
   },
   {
     title: "두 가지 기한 확인하기",
-    desc: "교환권은 발행 후 3개월 안에 교환해야 합니다. JR-WEST Online은 이용일 1개월 전, 전월 같은 날 일본 시간 10:00부터 예매가 시작됩니다. 신용카드만 사용할 수 있으며 가상 카드와 카드 번호가 없는 카드는 사용할 수 없습니다. 일본 국내 여행사는 이용 시작일 1개월 전까지 판매합니다.",
+    desc: "교환권은 발행 후 3개월 안에 교환해야 합니다. JR-WEST Online은 이용일 1개월 전, 전월 같은 날 일본 시간 10:00부터 예매가 시작됩니다. 신용카드만 사용할 수 있으며 가상 카드와 카드 번호가 표시되지 않은 카드는 사용할 수 없습니다. 일본 국내 여행사는 이용 시작일 1개월 전까지 판매합니다.",
   },
   {
     title: "도착 후 여권 원본으로 패스 수령하기",
-    desc: "교환권과 여권을 교환 장소에 가져가세요. 온라인으로 예매했다면 예약 번호, 4자리 ID, 결제한 카드, 여권을 가지고 발매기나 매표소에서 수령합니다. 발매기는 IC 칩이 있는 여권이 필요합니다. JR 동일본의 1월 보도자료는 나리타와 하네다를 수령 장소 후보로 들고 있으며, 이용 조건에는 여권 사본은 인정되지 않는다고 나와 있습니다. 일본에 도착하기 전에 JR 서일본 페이지에 연결된 교환 장소 목록을 확인하세요.",
+    desc: "교환권과 여권을 교환 장소에 가져가세요. 온라인으로 예매했다면 예약 번호, 4자리 ID, 결제한 카드, 여권을 가지고 발매기나 매표소에서 수령합니다. 발매기에서 수령하려면 IC 칩이 있는 여권이 필요합니다. JR 동일본은 1월 보도자료에서 나리타공항과 하네다공항을 수령 장소의 예로 들고 있으며, 이용 조건에는 여권 사본은 인정되지 않는다고 나와 있습니다. 일본에 도착하기 전에 JR 서일본 페이지에 연결된 교환 장소 목록을 확인하세요.",
   },
   {
     title: "이용 시작일 신중하게 정하기",
-    desc: "교환한 뒤에는 시작일, 기간, 패스 종류를 바꿀 수 없습니다. 연속 7일이므로 도착 당일 바로 열차를 타는 경우가 아니라면 첫 장거리 열차를 타는 날을 시작일로 정하세요.",
+    desc: "교환권을 패스로 교환한 뒤에는 이용 시작일, 기간, 패스 종류를 바꿀 수 없습니다. 연속 7일이므로 도착 당일 바로 열차를 타는 경우가 아니라면 첫 장거리 열차를 타는 날을 시작일로 정하세요.",
   },
   {
     title: "열차마다 타기 전에 좌석 예매하기",
@@ -468,7 +468,7 @@ const buySteps = [
   },
   {
     title: "결제 전에 환불 규정 확인하기",
-    desc: "사용 전이면 JR 서일본은 판매 가격에서 10%(패스 1장당 최소 ¥220)를 뺀 금액을 환불합니다. 교환하지 않은 교환권은 판매한 여행사에서, 교환한 패스는 일본의 교환 장소에서만 환불합니다. 이용 첫날 이후, 지연, 분실한 패스는 환불되거나 재발행되지 않습니다. 클룩의 취소 규정은 상품 페이지에서 확인하세요.",
+    desc: "사용 전이면 JR 서일본은 판매 가격에서 10%(패스 1장당 최소 ¥220)를 뺀 금액을 환불합니다. 패스로 교환하지 않은 교환권은 구매한 여행사에서, 교환한 패스는 일본의 교환 장소에서만 환불받을 수 있습니다. 이용 첫날 이후에는 환불되지 않으며, 열차 지연이나 패스 분실을 이유로 한 환불·재발행도 되지 않습니다. 클룩의 취소 규정은 상품 페이지에서 확인하세요.",
   },
 ];
 
@@ -479,7 +479,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "호쿠리쿠 아치 패스의 이용 범위는 어디까지인가요?",
-    a: "도쿄–쓰루가의 호쿠리쿠 신칸센 지정석, 쓰루가에서 교토, 오사카까지 특급 선더버드, 간사이 공항행 하루카, 나리타 익스프레스, 하네다행 도쿄 모노레일, 노선도 범위 안의 JR 보통, 쾌속 열차를 탈 수 있습니다. 도카이도 신칸센과 산요 신칸센, 그린카와 그랑클라스는 이용할 수 없고, 하야부사와 고마치는 별도 승차권이 필요합니다.",
+    a: "도쿄–쓰루가의 호쿠리쿠 신칸센 지정석, 쓰루가에서 교토, 오사카까지 특급 선더버드, 간사이 공항행 하루카, 나리타 익스프레스, 하네다행 도쿄 모노레일, 노선도 범위 안의 JR 보통, 쾌속 열차를 탈 수 있습니다. 도카이도 신칸센과 산요 신칸센, 그린카와 그란클래스는 이용할 수 없고, 하야부사와 고마치는 별도 승차권이 필요합니다.",
   },
   {
     q: "도쿄 → 가나자와 → 교토 → 오사카라면 호쿠리쿠 아치 패스가 이득인가요?",
@@ -498,7 +498,7 @@ const faqItems: FaqItem[] = [
 const tours = [
   withKlookLocale(shirakawagoTakayamaKanazawaDayTour, LOCALE, {
     title: "가나자와 출발 시라카와고, 다카야마 1일 버스 투어",
-    desc: "영어를 하는 자격 소지 가이드가 동행하는 8~10시간 그룹 투어로, 가나자와 왕복 또는 다카야마에서 해산하는 편도 중 고를 수 있습니다",
+    desc: "영어로 안내하는 자격증 소지 가이드가 동행하는 8~10시간 그룹 투어로, 가나자와 왕복 코스와 다카야마에서 끝나는 편도 코스 중 고를 수 있습니다",
   }),
   withKlookLocale(shirakawagoGokayamaKanazawaBusTour, LOCALE, {
     title: "가나자와 출발 시라카와고, 고카야마, 히다 다카야마 버스 투어",
@@ -506,7 +506,7 @@ const tours = [
   }),
   withKlookLocale(hokurikuArchPass, LOCALE, {
     title: "JR 호쿠리쿠 아치 패스(7일)",
-    desc: "클룩에서 판매하는 도쿄–가나자와–간사이 패스. 연속 7일 동안 도쿄–쓰루가의 호쿠리쿠 신칸센에 유효하며, 도카이도 신칸센은 이용할 수 없습니다",
+    desc: "클룩에서 판매하는 도쿄–가나자와–간사이 패스. 연속 7일 동안 도쿄–쓰루가 구간의 호쿠리쿠 신칸센을 이용할 수 있으며, 도카이도 신칸센은 이용할 수 없습니다",
   }),
 ];
 
@@ -557,7 +557,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            가나자와를 거쳐 도쿄와 오사카 사이의 JR을 7일 동안 이용하는 패스입니다. 가격, 탈 수 있는 열차, 개별 승차권보다 저렴해지는 경우를 계산해 정리했습니다.
+            가나자와를 경유해 도쿄와 오사카를 잇는 JR 노선을 7일 동안 이용할 수 있는 패스입니다. 가격, 탈 수 있는 열차, 개별 승차권보다 저렴해지는 경우를 계산해 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${RECHECKED} 가격 확인`, "JR 서일본, JR 동일본 공식 수치", "개별 승차권과 비교 계산"].map((t) => (
@@ -596,10 +596,10 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 호쿠리쿠 아치 패스</strong>는 성인 <strong>{ADULT}</strong>, 6~11세 어린이 <strong>{CHILD}</strong>이며 <strong>연속 7일</strong> 동안 이용할 수 있습니다(JR 서일본, JR 동일본, {RECHECKED} 확인). <strong>도쿄와 오사카 사이를 북쪽으로 돌아가는 패스</strong>로, <strong>도쿄에서 가나자와를 거쳐 쓰루가까지 호쿠리쿠 신칸센</strong>과 <strong>쓰루가에서 교토, 오사카까지 선더버드</strong>에 더해 나리타 익스프레스, 하네다행 도쿄 모노레일, 간사이 공항행 하루카를 탈 수 있으며, 도카이도 신칸센과 산요 신칸센은 이용할 수 없습니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권으로 <strong>¥21,480</strong>(나리타, 간사이 공항 열차 포함 ¥26,520)이므로, 가나자와 ⇄ 나가노 왕복처럼 긴 구간을 더 타야 패스가 더 저렴합니다.
+              <strong>JR 호쿠리쿠 아치 패스</strong>는 성인 <strong>{ADULT}</strong>, 6~11세 어린이 <strong>{CHILD}</strong>이며 <strong>연속 7일</strong> 동안 이용할 수 있습니다(JR 서일본, JR 동일본, {RECHECKED} 확인). <strong>도쿄와 오사카 사이를 북쪽으로 돌아가는 패스</strong>로, <strong>도쿄에서 가나자와를 거쳐 쓰루가까지 호쿠리쿠 신칸센</strong>과 <strong>쓰루가에서 교토, 오사카까지 선더버드</strong>에 더해 나리타 익스프레스, 하네다행 도쿄 모노레일, 간사이 공항행 하루카를 탈 수 있으며, 도카이도 신칸센과 산요 신칸센은 이용할 수 없습니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권으로 <strong>¥21,480</strong>(나리타, 간사이 공항 열차 포함 ¥26,520)이므로, 가나자와 ⇄ 나가노 왕복과 같은 장거리 이동을 일정에 추가해야 패스가 더 저렴합니다.
             </p>
             <p className={styles.verdictText}>
-              호쿠리쿠를 거쳐 도쿄와 오사카를 잇는 패스이며, 호쿠리쿠 안에서만 다닌다면{" "}
+              호쿠리쿠를 거쳐 도쿄와 오사카를 잇는 패스이며, 호쿠리쿠 지역 내에서만 이동한다면{" "}
               <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 호쿠리쿠 지역 패스(영어)</Link>(도야마, 이시카와, 후쿠이만)와{" "}
               <Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en">간사이 호쿠리쿠 지역 패스(영어)</Link>(간사이에서 가나자와, 도야마까지, 도쿄 제외)가 더 저렴한 JR 서일본 패스입니다. 7일 JR 패스(온라인 ¥50,000, 판매처 ¥53,000,{" "}
               <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR 패스 가격 가이드(영어)</Link> 참고)보다 ¥15,000~¥18,000 저렴하고, 2027년 5월 5일까지는 도야마, 이시카와, 후쿠이 관광지에서 JR 동일본의 패스 소지자 할인도 받을 수 있습니다. {RECHECKED}에 JR 서일본과 JR 동일본 페이지에서 확인했습니다.
@@ -609,7 +609,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
                 클룩에서 호쿠리쿠 아치 패스 보기 →
               </KlookLink>
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
-                도쿄–가나자와 승차권만 보기 →
+                도쿄–가나자와 구간 승차권 보기 →
               </KlookLink>
             </div>
           </div>
@@ -621,7 +621,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>가격</span>
           <h2 className={styles.sectionTitle}>2026년 JR 호쿠리쿠 아치 패스 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            어디서 사든 성인 {ADULT}, 어린이 {CHILD}이며 연속 7일 동안 이용할 수 있습니다. 2026년 3월 14일 이전 가격 ¥30,000보다 ¥5,000 올랐으며, JR 동일본의 1월 보도자료는 같은 날부터 도쿄 지역, 주오선, 오이토선을 이용 범위에 추가한다고 밝혔습니다. 기간도 가격도 한 가지뿐입니다. JR 서일본의 이용 조건에 따르면 가격은 구매일 기준이므로, 역에서 더 싸게 살 수 있다고 기대하기보다 일정이 확정되면 바로 사는 것이 좋습니다.
+            구매처와 관계없이 성인 {ADULT}, 어린이 {CHILD}이며 연속 7일 동안 이용할 수 있습니다. 2026년 3월 14일 이전 가격 ¥30,000보다 ¥5,000 올랐으며, JR 동일본은 1월 보도자료를 통해 같은 날부터 도쿄 지역, 주오선, 오이토선을 이용 범위에 추가한다고 밝혔습니다. 이용 기간과 요금은 한 가지뿐입니다. JR 서일본의 이용 조건에 따르면 가격은 구매일 기준이므로, 역에서 구매한다고 더 저렴해지는 것은 아니므로 일정이 확정되면 바로 구매하는 것이 좋습니다.
           </p>
           <Table head={["항목", "금액", "조건"]}>
             {priceRows.map((row) => (
@@ -644,7 +644,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>함께 예약하세요.</strong> 패스는 열차만 포함합니다. 가나자와 숙소와 시라카와고 투어는 날짜별로 매진되며, 이동 중 좌석 예매에는 모바일 데이터가 필요합니다.
+            <strong>함께 예약하면 좋은 상품입니다.</strong> 패스에는 열차 이용만 포함됩니다. 가나자와 숙소와 시라카와고 투어는 날짜에 따라 매진되며, 이동 중 좌석 예매에는 모바일 데이터가 필요합니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
             <KlookLink href={DAY_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -663,7 +663,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>이용 범위</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스로 무엇을 탈 수 있나요? 이용 범위와 노선</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            가나자와를 거쳐 도쿄에서 오사카까지, 양쪽 끝의 공항 열차도 포함됩니다. 쓰루가까지 호쿠리쿠 신칸센, 교토와 오사카까지 선더버드, 간사이 공항까지 하루카, 도쿄에서는 N&apos;EX나 도쿄 모노레일을 탈 수 있습니다. 혼슈 위쪽을 아치 모양으로 지나는 경로로, 도쿄와 오사카, 간사이 공항이 양쪽 끝이고 가나자와가 가운데입니다. 그 아래를 지나는 도카이도 신칸센은 이용할 수 없습니다.
+            가나자와를 거쳐 도쿄에서 오사카까지 이동할 수 있으며, 양쪽 지역의 공항 연결 열차도 이용할 수 있습니다. 쓰루가까지 호쿠리쿠 신칸센, 교토와 오사카까지 선더버드, 간사이 공항까지 하루카, 도쿄에서는 N&apos;EX나 도쿄 모노레일을 탈 수 있습니다. 혼슈 북쪽을 아치 모양으로 지나는 경로로, 도쿄와 오사카, 간사이 공항이 양쪽 끝이고 가나자와가 가운데입니다. 이 경로보다 남쪽을 지나는 도카이도 신칸센은 이용할 수 없습니다.
           </p>
           <Table head={["노선", "패스 이용", "설명"]}>
             {coverageRows.map((row) => (
@@ -678,7 +678,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             최종 확인: {RECHECKED_ISO}. 이용 범위는 JR 서일본의 패스 페이지(
             <a href={WEST_URL} target="_blank" rel="noopener noreferrer">westjr.co.jp</a>), 나리타 익스프레스는 JR 동일본의 이용 조건(
             <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">jreast.co.jp</a>), 2026년 3월 범위 확대는 JR 동일본의{" "}
-            <a href={EAST_JAN_PRESS_URL} target="_blank" rel="noopener noreferrer">2026년 1월 28일 보도자료</a> 기준입니다. 패스 이용 범위의 경계는 글이 아니라 JR 서일본의 노선도 이미지에 표시되어 있으므로, 일정이 경계에 가깝다면 노선도를 확인하세요.
+            <a href={EAST_JAN_PRESS_URL} target="_blank" rel="noopener noreferrer">2026년 1월 28일 보도자료</a> 기준입니다. 패스의 정확한 이용 가능 구간은 JR 서일본의 노선도에 표시되어 있으므로, 이용 범위의 끝에 가까운 지역을 방문한다면 노선도를 확인하세요.
           </p>
         </section>
 
@@ -686,7 +686,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>살 만할까</span>
           <h2 className={styles.sectionTitle}>도쿄 → 가나자와 → 교토 → 오사카라면 호쿠리쿠 아치 패스는 살 만한가요?</h2>
           <p className={styles.bodyText}>
-            한 번 이동하는 것보다 더 많이 탈 때만 그렇습니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권으로 ¥21,480(간사이 공항까지 ¥23,380)이고 패스는 {ADULT}이며, ¥50,000인 7일 JR 패스도 일반적인 경로에서는 모두 더 비쌉니다. 아래 표는 대표적인 경로의 요금을 운영사가 공개한 금액만으로 더했습니다. 그중 두 가지는 공개된 금액이 그것뿐이라 외국인 여행자용 할인 승차권 요금을 썼으므로, 정규 요금으로 계산하면 조금 더 높아집니다. 성수기 신칸센 요금은 넣지 않았습니다. 도쿄, 나가노, 가나자와, 시라카와고, 교토, 오사카를 날짜별로 다니는 겨울 일정은{" "}
+            이 경로를 편도로 한 번 이동하는 것 외에 열차를 더 이용하는 일정일 때만 그렇습니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권으로 ¥21,480(간사이 공항까지 ¥23,380)이고 패스는 {ADULT}이며, ¥50,000인 7일 JR 패스도 일반적인 경로에서는 모두 더 비쌉니다. 아래 표는 철도 운영사가 공개한 요금만으로 대표적인 경로의 교통비를 합산한 것입니다. 그중 두 가지는 공개된 금액이 그것뿐이라 외국인 여행자용 할인 승차권 요금을 썼으므로, 정규 요금으로 계산하면 조금 더 높아집니다. 신칸센 성수기 요금은 계산에 반영하지 않았습니다. 도쿄, 나가노, 가나자와, 시라카와고, 교토, 오사카를 날짜별로 다니는 겨울 일정은{" "}
             <Link href="/guides/attractions/hokuriku-winter-itinerary" hrefLang="en">호쿠리쿠 겨울 여행 일정(영어)</Link>에서 5일 편도 여행으로 같은 계산을 했습니다.
           </p>
           <Table head={["구간(성인 1명, 편도)", "요금", "출처", "설명"]}>
@@ -741,7 +741,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             <a href={EAST_URL} target="_blank" rel="noopener noreferrer">{EAST_URL}</a>.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>추천:</strong> 일주일 일정에 긴 신칸센 왕복이 더해지면 패스를, 가나자와를 거쳐 한 번 이동한다면 개별 승차권을 사세요. 어느 쪽이든 가나자와 숙박과 시라카와고 투어는 패스에 포함되지 않고 날짜별로 판매되므로, 일정이 확정되면 상품 페이지에서 가격, 예약 가능 여부, 취소 조건을 확인하세요. 2027년 1월의 사전 예약제 야간 조명 4일은{" "}
+            <strong>추천:</strong> 일주일 일정에 긴 신칸센 왕복이 더해지면 패스를, 가나자와를 거쳐 한 번 이동한다면 개별 승차권을 사세요. 어느 쪽이든 가나자와 숙박과 시라카와고 투어는 패스에 포함되지 않고 날짜별로 판매되므로, 일정이 확정되면 상품 페이지에서 가격, 예약 가능 여부, 취소 조건을 확인하세요. 2027년 1월 중 4일간 열리는 사전 예약제 야간 조명 행사는{" "}
             <Link href="/ko/guides/attractions/shirakawago-winter-light-up">시라카와고 겨울 야간 조명 2027 가이드</Link>를 먼저 보세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
@@ -759,7 +759,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            어느 쪽을 사든 결제 전에 두 가지를 확인하세요. ¥14,400은 평상시 요금이므로 <strong>여행 날짜가 JR 서일본의 어느 시즌에 해당하는지</strong> 확인하세요. 또 할인 승차권과 패스는 환불 규정이 다르고, 패스를 교환한 뒤에는 일주일 일정을 바꾸기 어려우므로 <strong>상품 페이지의 취소 조건</strong>도 확인하세요.
+            어느 쪽을 사든 결제 전에 두 가지를 확인하세요. ¥14,400은 평상시 요금이므로 <strong>여행 날짜가 JR 서일본의 어느 시즌에 해당하는지</strong> 확인하세요. 또 할인 승차권과 패스는 환불 규정이 다르고, 교환권을 패스로 교환한 뒤에는 일주일 일정을 바꾸기 어려우므로 <strong>상품 페이지의 취소 조건</strong>도 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -775,7 +775,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스 vs JR 패스, 어느 쪽이 저렴한가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            도쿄–가나자와–오사카를 다니는 일주일이라면 아치 패스가 더 낫습니다. 공식 사이트의 JR 패스보다 ¥15,000, 해외 판매처의 JR 패스보다 ¥18,000 저렴합니다. JR 패스는 도카이도나 산요 노선을 이용하는 일주일에만 그 차액만큼의 가치가 있습니다. 같은 노선도의 동쪽은{" "}
+            일주일 동안 도쿄–가나자와–오사카를 여행한다면 아치 패스가 더 낫습니다. 공식 사이트의 JR 패스보다 ¥15,000, 해외 판매처의 JR 패스보다 ¥18,000 저렴합니다. JR 패스는 일주일 일정에 도카이도나 산요 노선 이용이 포함될 때만 차액을 낼 가치가 있습니다. 같은 노선도의 동쪽은{" "}
             <Link href="/ko/guides/transport/jr-east-pass" style={linkStyle}>
               JR 동일본 패스
             </Link>
@@ -805,7 +805,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>공항 열차</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스로 나리타 익스프레스와 하루카를 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            네, 둘 다 탈 수 있습니다. JR 서일본은 <strong>하루카</strong>를 이 패스의 지정석 특급으로 명시하고 있어 간사이 공항에서 교토, 신오사카, 오사카까지 이용할 수 있습니다. JR 동일본의 이용 조건에 따라 나리타 공항–도쿄의 <strong>나리타 익스프레스</strong>도 탈 수 있으며, 예매하지 않았다면 빈자리에 앉을 수 있습니다. 하네다는 JR 서일본이 명시한 도쿄 모노레일로 갑니다. 선더버드도 이용할 수 있으며, 신칸센이 쓰루가까지 운행하므로 가나자와에서 교토나 오사카로 갈 때는 쓰루가에서 갈아탑니다. 타기 전에 좌석을 예매하고, 그린카는 별도 승차권이 필요합니다. 최종 확인: {RECHECKED_ISO},{" "}
+            네, 둘 다 탈 수 있습니다. JR 서일본은 <strong>하루카</strong>의 지정석을 이 패스로 이용할 수 있다고 명시하고 있어 간사이 공항에서 교토, 신오사카, 오사카까지 이용할 수 있습니다. JR 동일본의 이용 조건에 따라 나리타 공항–도쿄의 <strong>나리타 익스프레스</strong>도 탈 수 있으며, 예매하지 않았다면 빈자리에 앉을 수 있습니다. 하네다공항까지는 JR 서일본이 명시한 도쿄 모노레일을 이용합니다. 선더버드도 이용할 수 있으며, 신칸센이 쓰루가까지 운행하므로 가나자와에서 교토나 오사카로 갈 때는 쓰루가에서 갈아탑니다. 타기 전에 좌석을 예매하고, 그린카는 별도 승차권이 필요합니다. 최종 확인: {RECHECKED_ISO},{" "}
             <a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 서일본</a>,{" "}
             <a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">JR 동일본 이용 조건</a>. 공항 구간은{" "}
             <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>
@@ -826,7 +826,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             네, 일본에서 E-TICKET을 패스로 교환한 뒤에 가능합니다. 해외 여행사가 판매하는 E-TICKET은 교환권입니다. 수령 역의 지정석 발매기에서 QR 코드를 스캔하거나 교환권 번호(Exchange Order No.)를 입력하고, 이용 시작일을 입력한 뒤 IC 칩이 있는 여권을 읽히면 패스가 발권됩니다(IC 칩이 없으면 매표소로 가세요). 그다음 열차마다 타기 전에 발매기나 매표소에서 좌석을 예매합니다.
           </p>
           <p className={styles.bodyText}>
-            알아 둘 규칙이 세 가지 있습니다. JR 서일본의 온라인 좌석 예매는 JR-WEST ONLINE TRAIN RESERVATION으로 산 패스만 이용할 수 있습니다. 패스를 발권한 뒤에는 이용 시작일을 바꿀 수 없고, E-TICKET은 발행 후 3개월 안에 교환해야 합니다. 교환하지 않은 E-TICKET으로 열차를 타면 차내에서 승차권을 정가로 다시 사야 합니다. 최종 확인: {RECHECKED_ISO},{" "}
+            알아 둘 규칙은 세 가지입니다. JR 서일본의 온라인 좌석 예매는 JR-WEST ONLINE TRAIN RESERVATION으로 산 패스만 이용할 수 있습니다. 패스를 발권한 뒤에는 이용 시작일을 바꿀 수 없고, E-TICKET은 발행 후 3개월 안에 교환해야 합니다. E-TICKET을 패스로 교환하지 않고 열차를 타면 차내에서 승차권을 정가로 다시 사야 합니다. 최종 확인: {RECHECKED_ISO},{" "}
             <a href={WEST_ETICKET_URL} target="_blank" rel="noopener noreferrer">{WEST_ETICKET_URL}</a>,{" "}
             <a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR 서일본 패스 페이지</a>.
           </p>
@@ -836,7 +836,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>특전</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스 특전이 있나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            네, 패스 가격 할인이 아니라 패스 소지자 특전입니다. 2026년 10월 1일부터 2027년 5월 5일까지 JR 동일본의 &quot;Ikitai Tabetai Nihonkai!&quot; 캠페인으로, 호쿠리쿠 아치 패스를 보여 주면 도야마, 이시카와, 후쿠이의 시설에서 할인이나 선물을 받을 수 있습니다. 패스 가격은 그대로 {ADULT}입니다.
+            네, 패스 가격 할인이 아니라 패스 소지자 특전입니다. 2026년 10월 1일부터 2027년 5월 5일까지 JR 동일본의 &quot;Ikitai Tabetai Nihonkai!&quot; 캠페인으로, 호쿠리쿠 아치 패스를 보여 주면 도야마, 이시카와, 후쿠이의 시설에서 할인이나 기념품을 받을 수 있습니다. 패스 가격은 그대로 {ADULT}입니다.
           </p>
           <Table head={["장소", "패스 제시 시", "조건"]}>
             {benefitRows.map((row) => (
@@ -857,11 +857,11 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>경로</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스로 도쿄에서 오사카까지 갈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            네, 북쪽 경로로만 갈 수 있습니다. 쓰루가까지 호쿠리쿠 신칸센을 타고 선더버드로 갈아탑니다. 직통 도카이도 신칸센은 이용할 수 없습니다. 두 도시 사이를 이동하는 것이 목적이라면 도카이도 신칸센 지정석 편도가 역 매표소에서 노조미 ¥14,720, 히카리 ¥14,400입니다({CHECKED}에{" "}
+            네, 호쿠리쿠를 경유하는 북쪽 경로로만 갈 수 있습니다. 쓰루가까지 호쿠리쿠 신칸센을 타고 선더버드로 갈아탑니다. 직통 도카이도 신칸센은 이용할 수 없습니다. 두 도시 사이를 이동하는 것이 목적이라면 도카이도 신칸센 지정석 편도가 역 매표소에서 노조미 ¥14,720, 히카리 ¥14,400입니다({CHECKED}에{" "}
             <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
               도쿄–오사카 신칸센 가이드
             </Link>
-            에서 확인). 가나자와를 일정에 넣을 때만 이 패스가 의미가 있습니다. 그 전반부인 가가야키와 하쿠타카 비교, 이 패스와 비교할 편도 요금은{" "}
+            에서 확인). 가나자와를 일정에 넣을 때만 이 패스를 살 가치가 있습니다. 그 전반부인 가가야키와 하쿠타카 비교, 이 패스와 비교할 편도 요금은{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>
               도쿄–가나자와 신칸센 가이드(영어)
             </Link>
@@ -873,7 +873,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>구매</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스는 어디서 살 수 있나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            클룩 같은 해외 판매처(교환권), JR-WEST Online Train Reservation, JR-EAST Train Reservation, 일본 국내 여행사에서 살 수 있으며 모두 {ADULT}입니다. 어느 방법이든 마지막에는 일본의 JR 매표소나 발매기에서 여권 원본을 보여 주고 수령합니다.
+            클룩 같은 해외 판매처(교환권), JR-WEST Online Train Reservation, JR-EAST Train Reservation, 일본 국내 여행사에서 살 수 있으며 모두 {ADULT}입니다. 어느 방법으로 사든 일본의 JR 매표소나 발매기에서 여권 원본을 제시하고 패스를 수령합니다.
           </p>
           <div className={styles.stepsList}>
             {buySteps.map((step, i) => (
@@ -907,7 +907,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>아치의 가운데</span>
           <h2 className={styles.sectionTitle}>가나자와에서는 어디에 묵고 무엇을 예약해야 하나요?</h2>
           <p className={styles.bodyText}>
-            패스는 열차를 포함하지만 돌아가는 목적지에서의 일정은 포함하지 않으므로, 숙소와 당일 일정을 먼저 예약하세요. 보통 가나자와에서 묵습니다. 도야마는 신칸센으로 도쿄 쪽 한 정거장입니다. 시라카와고는 패스로 갈 수 없으므로 가나자와 출발 가이드 투어가 간편합니다. 다른 방법과의 비교는{" "}
+            패스에는 열차 이용만 포함되고 경유지에서의 관광 일정은 포함되지 않으므로, 숙소와 당일 일정을 먼저 예약하세요. 보통 가나자와에서 묵습니다. 도야마는 가나자와에서 신칸센으로 도쿄 방면 한 정거장입니다. 시라카와고까지는 패스로 갈 수 없으므로 가나자와 출발 가이드 투어를 이용하면 편리합니다. 다른 방법과의 비교는{" "}
             <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>
               다카야마, 시라카와고 가이드(영어)
             </Link>
@@ -941,11 +941,11 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
 
         <KlookTourPicks
           heading="함께 예약하면 좋은 상품"
-          intro="패스는 열차를 포함하고, 목적지에서의 하루는 포함하지 않습니다. 시라카와고는 패스로 갈 수 없어 가나자와 출발 가이드 투어를 많이 함께 이용합니다. 여행 날짜의 현재 가격, 예약 가능 여부, 취소 조건은 상품 페이지에서 확인하세요."
+          intro="패스에는 열차 이용만 포함되며, 여행지에서의 관광 일정은 포함되지 않습니다. 시라카와고는 패스로 갈 수 없어 가나자와 출발 가이드 투어를 많이 함께 이용합니다. 여행 날짜의 현재 가격, 예약 가능 여부, 취소 조건은 상품 페이지에서 확인하세요."
           tours={tours}
         />
 
-        <BookingEsimCard lead="좌석 예매와 승강장 변경 확인은 스마트폰으로 합니다. 일본에 도착하기 전에 모바일 데이터를 준비하세요." />
+        <BookingEsimCard lead="스마트폰으로 좌석을 예매하고 승강장 변경 여부를 확인합니다. 일본에 도착하기 전에 모바일 데이터를 준비하세요." />
 
         <Related
           items={[
@@ -965,7 +965,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>구간별 요금을 먼저 더해 보고 결정하세요</h2>
             <p className={styles.ctaBannerDesc}>
-              7일 {ADULT}인 패스는 긴 왕복 구간이 들어간 일주일에 더 저렴합니다. 가나자와를 거쳐 한 번 이동한다면 개별 승차권이 더 저렴합니다.
+              7일 {ADULT}인 패스는 긴 왕복 구간이 들어간 일주일에 더 저렴합니다. 가나자와를 거쳐 편도로 한 번 이동한다면 개별 승차권이 더 저렴합니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>

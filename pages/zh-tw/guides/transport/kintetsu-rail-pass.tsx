@@ -116,7 +116,7 @@ const priceRows = [
     child: "¥2,450",
     valid: "連續 5 天",
     zone: "近鐵全線加伊賀鐵道，可到名古屋、伊勢與志摩",
-    express: "另付：難波或名古屋–伊勢市標準座席 ¥1,340；HINOTORI 與 Shimakaze 的高級座席更貴",
+    express: "另付：難波或名古屋–伊勢市一般座位 ¥1,340；HINOTORI 與 Shimakaze 的高級座位更貴",
     bus: "不含",
   },
   {
@@ -145,27 +145,27 @@ const coverageRows = [
   {
     service: "特急列車",
     allowed: "✗ 另購車票",
-    note: "近鐵說明僅憑周遊券不能搭乘特急。特急全車對號座，需另購特急券。周遊券只抵基本車資。",
+    note: "近鐵說明僅憑周遊券不能搭乘特急。特急全車對號座，需另購特急券。周遊券涵蓋基本車資。",
   },
   {
-    service: "觀光列車的特別座席",
+    service: "觀光列車的特別座位",
     allowed: "✗ 另付費用",
-    note: "Shimakaze、HINOTORI、Blue Symphony 與 AONIYOSHI 都屬於特急，規則相同，高級座席還要再加價。",
+    note: "Shimakaze、HINOTORI、Blue Symphony 與 AONIYOSHI 都屬於特急，規則相同，高級座位還要再加價。",
   },
   {
     service: "伊賀鐵道",
     allowed: "✓ 5 日券與 plus",
-    note: "兩種 5 日券的頁面都有列出。請向站務人員出示迷你票券畫面，不要掃描。",
+    note: "兩種 5 日券的頁面都有列出。請向站務人員出示個別票券（Mini Ticket）畫面，不要掃描。",
   },
   {
-    service: "纜車",
+    service: "登山纜車（Cable Car）",
     allowed: "✓ 列明的區間",
-    note: "近鐵的數位票券說明寫有向站務人員出示迷你票券畫面搭乘纜車的方式。1 日券的範圍列有鳥居前–生駒山上。",
+    note: "近鐵的數位票券說明寫有向站務人員出示個別票券畫面搭乘登山纜車的方式。1 日券的範圍列有鳥居前–生駒山上。",
   },
   {
-    service: "空中纜車",
+    service: "空中纜車（Ropeway）",
     allowed: "✗ 不能搭乘",
-    note: "近鐵說明周遊券不能搭乘空中纜車，因此 5 日券 plus 雖可搭往御在所空中纜車的巴士，空中纜車本身不能搭。",
+    note: "近鐵說明周遊券不能搭乘空中纜車，因此 5 日券 plus 雖可搭往御在所空中纜車的巴士，但周遊券不適用於空中纜車。",
   },
   {
     service: "巴士",
@@ -180,13 +180,13 @@ const coverageRows = [
   {
     service: "JR 路線與關西機場列車",
     allowed: "✗ 不能搭乘",
-    note: "這是近鐵的周遊券，兩種機場列車都不能搭。往返機場的交通請另外安排。",
+    note: "這是近鐵的票券，兩種機場列車都不適用此周遊券。往返機場的交通請另外安排。",
   },
 ];
 
 /** 表 3：成人車資，依近鐵票價表。 */
 const fareRows = [
-  { journey: "結論", basic: "周遊券可抵", express: "一律要付", total: "沒有周遊券時" },
+  { journey: "結論", basic: "周遊券涵蓋", express: "一律要付", total: "沒有周遊券時" },
   { journey: "大阪難波 → 近鐵奈良", basic: "¥680", express: "¥520", total: "¥1,200" },
   { journey: "京都 → 近鐵奈良", basic: "¥760", express: "¥520", total: "¥1,280" },
   { journey: "大阪難波 → 京都", basic: "¥1,140", express: "¥920", total: "¥2,060" },
@@ -198,16 +198,16 @@ const fareRows = [
   { journey: "大阪難波 → 近鐵名古屋", basic: "¥2,860", express: "¥1,930", total: "¥4,790" },
 ];
 
-/** 表 4：以基本車資計算是否划算，因為周遊券從不包含特急費用。 */
+/** 表 4：以基本車資計算是否划算，因為所有票種都不包含特急費用。 */
 const worthRows = [
   {
     plan: "結論",
-    sum: "單純來回一趟通常不划算；連續兩段行程通常划算",
+    sum: "單純來回一趟通常不划算；串連兩段行程通常划算",
     pass: "所有票種",
     verdict: "把基本車資加起來比較",
   },
-  { plan: "大阪 ⇄ 奈良來回", sum: "¥680 × 2 = ¥1,360", pass: "1 日券 ¥1,900", verdict: "✗ 少 ¥540" },
-  { plan: "京都 ⇄ 奈良來回", sum: "¥760 × 2 = ¥1,520", pass: "1 日券 ¥1,900", verdict: "✗ 少 ¥380" },
+  { plan: "大阪 ⇄ 奈良來回", sum: "¥680 × 2 = ¥1,360", pass: "1 日券 ¥1,900", verdict: "✗ 單獨購票省 ¥540" },
+  { plan: "京都 ⇄ 奈良來回", sum: "¥760 × 2 = ¥1,520", pass: "1 日券 ¥1,900", verdict: "✗ 單獨購票省 ¥380" },
   {
     plan: "同一天大阪 → 奈良 → 京都 → 大阪",
     sum: "¥680 + ¥760 + ¥1,140 = ¥2,580",
@@ -215,7 +215,7 @@ const worthRows = [
     verdict: "✓ 省 ¥680",
   },
   {
-    plan: "上述三角路線，隔天再從大阪來回奈良",
+    plan: "上述大阪、奈良、京都的環狀行程，隔天再從大阪來回奈良",
     sum: "¥2,580 + ¥1,360 = ¥3,940",
     pass: "2 日券 ¥3,700",
     verdict: "✓ 省 ¥240",
@@ -224,7 +224,7 @@ const worthRows = [
     plan: "京都 → 伊勢市，再從伊勢市 → 大阪難波",
     sum: "¥2,430 + ¥2,170 = ¥4,600",
     pass: "5 日券 ¥4,900",
-    verdict: "✗ 少 ¥300",
+    verdict: "✗ 單獨購票省 ¥300",
   },
   {
     plan: "京都 → 伊勢市 → 大阪難波，加上大阪 ⇄ 奈良來回",
@@ -232,10 +232,10 @@ const worthRows = [
     pass: "5 日券 ¥4,900",
     verdict: "✓ 省 ¥1,060",
   },
-  { plan: "大阪 ⇄ 伊勢市來回", sum: "¥2,170 × 2 = ¥4,340", pass: "5 日券 ¥4,900", verdict: "✗ 少 ¥560" },
+  { plan: "大阪 ⇄ 伊勢市來回", sum: "¥2,170 × 2 = ¥4,340", pass: "5 日券 ¥4,900", verdict: "✗ 單獨購票省 ¥560" },
   { plan: "大阪 ⇄ 賢島來回", sum: "¥2,770 × 2 = ¥5,540", pass: "5 日券 ¥4,900", verdict: "✓ 省 ¥640" },
-  { plan: "名古屋 ⇄ 伊勢市來回", sum: "¥1,740 × 2 = ¥3,480", pass: "5 日券 ¥4,900", verdict: "✗ 少 ¥1,420" },
-  { plan: "名古屋 ⇄ 賢島來回", sum: "¥2,370 × 2 = ¥4,740", pass: "5 日券 ¥4,900", verdict: "✗ 少 ¥160" },
+  { plan: "名古屋 ⇄ 伊勢市來回", sum: "¥1,740 × 2 = ¥3,480", pass: "5 日券 ¥4,900", verdict: "✗ 單獨購票省 ¥1,420" },
+  { plan: "名古屋 ⇄ 賢島來回", sum: "¥2,370 × 2 = ¥4,740", pass: "5 日券 ¥4,900", verdict: "✗ 單獨購票省 ¥160" },
   {
     plan: "大阪 → 伊勢市 → 名古屋，加上大阪 ⇄ 奈良來回",
     sum: "¥2,170 + ¥1,740 + ¥1,360 = ¥5,270",
@@ -267,8 +267,8 @@ const compareRows = [
     jr: "搭 JR 快速約 41 分鐘",
   },
   {
-    item: "關西機場",
-    kintetsu: "不能搭乘",
+    item: "關西機場交通",
+    kintetsu: "不適用",
     jr: "可搭 HARUKA",
   },
   {
@@ -279,7 +279,7 @@ const compareRows = [
   {
     item: "伊勢神宮",
     kintetsu: "5 日券（¥4,900）與 5 日券 plus 可到伊勢市、鳥羽與賢島",
-    jr: `不能搭乘。JR 的伊勢、熊野、和歌山地區周遊券（Ise-Kumano-Wakayama Area Tourist Pass）5 天 ¥16,500，${ISE_PASS_CHECKED}確認`,
+    jr: `不在適用範圍內。JR 的伊勢、熊野、和歌山地區周遊券（Ise-Kumano-Wakayama Area Tourist Pass）5 天 ¥16,500，${ISE_PASS_CHECKED}確認`,
   },
   {
     item: "其他範圍",
@@ -290,7 +290,7 @@ const compareRows = [
 
 /** 表 6：AONIYOSHI，成人，兩人共用雙人座席時每人金額。 */
 const aoniyoshiRows = [
-  { journey: "結論", basic: "周遊券可抵", express: "另付", special: "另付", withPass: "¥730–¥1,130" },
+  { journey: "結論", basic: "周遊券涵蓋", express: "另付", special: "另付", withPass: "¥730–¥1,130" },
   { journey: "大阪難波 ⇄ 近鐵奈良", basic: "¥680", express: "¥520", special: "¥210", withPass: "¥730" },
   { journey: "京都 ⇄ 近鐵奈良", basic: "¥760", express: "¥520", special: "¥210", withPass: "¥730" },
   { journey: "大阪難波 ⇄ 京都", basic: "¥1,140", express: "¥920", special: "¥210", withPass: "¥1,130" },
@@ -307,15 +307,15 @@ const buySteps = [
   },
   {
     title: "購買後 180 天內開始使用，並在使用當天啟用",
-    desc: "近鐵說明周遊券須在購買後 180 天內開始使用。請在第一天點選 Activate Tickets。啟用後無法取消，啟用其中 1 張迷你票券，其餘也會一併啟用。",
+    desc: "近鐵說明周遊券須在購買後 180 天內開始使用。請在第一天點選 Activate Tickets。啟用後無法取消，啟用其中 1 張個別票券，其餘也會一併啟用。",
   },
   {
     title: "在驗票閘門掃描即時畫面",
     desc: "QR Code 每 5 分鐘更新，因此截圖無法使用，而且需要網路連線。請關閉瀏覽器的自動翻譯與深色模式。多人共用一支手機時，其他人先通過驗票閘門，持手機的人最後通過。",
   },
   {
-    title: "特急座位另外購票",
-    desc: "可在近鐵網站、特急券售票櫃檯或售票機購買。可以只買特急券，並以周遊券抵基本車資。在網站購買的車票，請在同一網站變更。",
+    title: "另外購買特急券",
+    desc: "可在近鐵網站、特急券售票櫃檯或售票機購買。可以只買特急券，基本車資由周遊券涵蓋。在網站購買的車票，請在同一網站變更。",
   },
   {
     title: "隨身攜帶護照",
@@ -330,11 +330,11 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "近鐵電車周遊券多少錢？",
-    a: `12 歲以上成人：1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700。6 至 11 歲兒童為 ¥950、¥1,850、¥2,450、¥3,350，未滿 6 歲免費。4 種都不含特急券。${CHECKED}於 kintetsu.co.jp 確認。`,
+    a: `12 歲以上成人：1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700。6 至 11 歲兒童為 ¥950、¥1,850、¥2,450、¥3,350，未滿 6 歲免費。4 種周遊券都不包含特急費用。${CHECKED}於 kintetsu.co.jp 確認。`,
   },
   {
     q: "去奈良和京都，買近鐵電車周遊券划算嗎？",
-    a: "要來回超過一趟才划算。大阪難波–奈良來回 ¥1,360、京都–奈良來回 ¥1,520，都低於 1 日券的 ¥1,900。若同一天以三角路線走大阪、奈良、京都（基本車資 ¥2,580），可省 ¥680。以上只計基本車資，因為周遊券從不包含特急費用。",
+    a: "要來回超過一趟才划算。大阪難波–奈良來回 ¥1,360、京都–奈良來回 ¥1,520，都低於 1 日券的 ¥1,900。若同一天安排大阪、奈良、京都的環狀行程（基本車資 ¥2,580），可省 ¥680。以上只計基本車資，因為所有票種都不包含特急費用。",
   },
   {
     q: "JR Pass 可以搭近鐵嗎？",
@@ -342,7 +342,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "近鐵電車周遊券包含近鐵特急嗎？",
-    a: "不包含。4 種周遊券都只包含基本車資，需另購特急券：標準座席大阪難波–奈良 ¥520、大阪難波–京都 ¥920、到伊勢市 ¥1,340。JR Pass 也都不能搭。觀光列車 AONIYOSHI 還需要特別車廂券：兩人共用雙人座席時，成人每人大阪難波或京都–近鐵奈良 ¥520 + ¥210 = ¥730，大阪難波–京都 ¥920 + ¥210 = ¥1,130。原則上週四以外每天行駛。",
+    a: "不包含。4 種周遊券都只包含基本車資，需另購特急券：一般座位大阪難波–奈良 ¥520、大阪難波–京都 ¥920、到伊勢市 ¥1,340。JR Pass 也都不能搭。觀光列車 AONIYOSHI 還需要特別車廂券：兩人共用雙人座席時，成人每人大阪難波或京都–近鐵奈良 ¥520 + ¥210 = ¥730，大阪難波–京都 ¥920 + ¥210 = ¥1,130。原則上週四以外每天行駛。",
   },
   {
     q: "去奈良和伊勢，該買近鐵電車周遊券還是 JR關西地區鐵路周遊券？",
@@ -353,7 +353,7 @@ const faqItems: FaqItem[] = [
 const tours = [
   withKlookLocale(kintetsuRailPass, LOCALE, {
     title: "近鐵電車周遊券（1 日、2 日、5 日、plus）",
-    desc: "Klook 販售的數位周遊券，可搭大阪、奈良、京都、名古屋與三重的近鐵列車。特急座位需另外購票",
+    desc: "Klook 販售的數位周遊券，可搭大阪、奈良、京都、名古屋與三重的近鐵列車。特急需另外購買特急券",
   }),
   withKlookLocale(kyotoNaraKiyomizuTour, LOCALE, {
     title: "京都、奈良一日遊：清水寺、伏見稻荷與奈良公園",
@@ -361,7 +361,7 @@ const tours = [
   }),
   withKlookLocale(iseShrineOkageGuidedTour, LOCALE, {
     title: "伊勢神宮與托福橫丁導覽團",
-    desc: "抵達伊勢後由導遊帶您參拜神宮、逛托福橫丁。交通用周遊券，當地行程用導覽團",
+    desc: "抵達伊勢後由導遊帶您參拜神宮、逛托福橫丁。前往伊勢用周遊券，抵達後參加當地導覽行程",
   }),
 ];
 
@@ -454,7 +454,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
               <strong>近鐵電車周遊券</strong>（KINTETSU RAIL PASS）成人 <strong>1 日 ¥1,900</strong>、<strong>2 日 ¥3,700</strong>、<strong>5 日 ¥4,900</strong>、<strong>5 日券 plus ¥6,700</strong>（兒童 ¥950 至 ¥3,350），{CHECKED}於 kintetsu.co.jp 確認。特急券一律另購（大阪難波–奈良 ¥520），而且 <strong>JR Pass 不能搭近鐵</strong>，持 JR Pass 的旅客要付京都–近鐵奈良車資 ¥760，或搭 JR 到 JR 奈良站。
             </p>
             <p className={styles.verdictText}>
-              1 日券與 2 日券可搭大阪、奈良、京都一帶的近鐵路線，兩種 5 日券可到名古屋與伊勢志摩。連續兩段行程才划算，例如同一天走大阪、奈良、京都（車資 ¥2,580）；單純來回奈良（¥1,360）則不划算。
+              1 日券與 2 日券可搭大阪、奈良、京都一帶的近鐵路線，兩種 5 日券可到名古屋與伊勢志摩。串連兩段行程才划算，例如同一天安排大阪、奈良、京都的行程（車資 ¥2,580）；若只在大阪與奈良之間來回（¥1,360）則不划算。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -522,7 +522,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            每種周遊券另附約 40 間（1 日券與 2 日券）或約 70 間（5 日券）設施的優惠，每間設施限用 1 次。特急費用為成人、標準座席金額，取自近鐵票價表。
+            每種周遊券另附約 40 間（1 日券與 2 日券）或約 70 間（5 日券）設施的優惠，每間設施限用 1 次。特急費用為成人、一般座位金額，取自近鐵票價表。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             最後確認：{LAST_CHECKED}（價格）與 {AONI_LAST_CHECKED}（AONIYOSHI 費用）。
@@ -557,7 +557,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>特急</span>
           <h2 className={styles.sectionTitle}>近鐵特急包含在內嗎？</h2>
           <p className={styles.bodyText}>
-            不包含。近鐵電車周遊券與 JR Pass 都不含近鐵特急，需另購特急券（大阪難波–奈良 ¥520、大阪難波–京都 ¥920、到伊勢市 ¥1,340）。近鐵說明僅憑周遊券不能搭乘特急，而且特急全車對號座。實際上周遊券抵的是基本車資，再加上下方表格第三欄的特急費用。急行與普通車不需另付費用。所以每段行程要考慮的，是省下的時間值不值得付特急費用，而不是周遊券能不能搭。
+            不包含。近鐵電車周遊券與 JR Pass 都不含近鐵特急，需另購特急券（大阪難波–奈良 ¥520、大阪難波–京都 ¥920、到伊勢市 ¥1,340）。近鐵說明僅憑周遊券不能搭乘特急，而且特急全車對號座。實際上周遊券涵蓋的是基本車資，再加上下方表格第三欄的特急費用。急行與普通車不需另付費用。所以每段行程要考慮的，是省下的時間值不值得付特急費用，而不是周遊券能不能搭。
           </p>
           <p className={styles.bodyText}>
             可以在網路上單獨購買特急券並選座，也可在車站售票櫃檯或售票機購買。網路購買的特急券可免費變更列車 3 次，其他特急券只能在發車前變更 1 次。退款只限列車發車前，並扣除手續費。
@@ -568,7 +568,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>AONIYOSHI</span>
           <h2 className={styles.sectionTitle}>近鐵電車周遊券可以搭 AONIYOSHI 嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            可以，但成人每人要另付 ¥730 至 ¥1,130。AONIYOSHI 是行駛於大阪難波、近鐵奈良與京都之間的觀光特急，周遊券抵基本車資，另需購買特急券與特別車廂券。原則上週四以外每天行駛，近鐵不販售與其他特急連乘的特急券。
+            可以，但成人每人要另付 ¥730 至 ¥1,130。AONIYOSHI 是行駛於大阪難波、近鐵奈良與京都之間的觀光特急，周遊券涵蓋基本車資，另需購買特急券與特別車廂券。原則上週四以外每天行駛，近鐵不販售與其他特急連乘的特急券。
           </p>
           <Table head={["區間", "基本車資", "特急費用", "特別車廂費用", "持周遊券需另付"]}>
             {aoniyoshiRows.map((row) => (
@@ -610,7 +610,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>是否划算</span>
           <h2 className={styles.sectionTitle}>去奈良和京都，近鐵電車周遊券划算嗎？</h2>
           <p className={styles.bodyText}>
-            要有連續兩段行程才划算：單純的大阪–奈良來回（¥1,360）或京都–奈良來回（¥1,520）都低於 1 日券的 ¥1,900，同一天走大阪、奈良、京都（¥2,580）則可省 ¥680。請把您每天的基本車資加起來比較。特急費用不論有沒有周遊券都要付，所以不列入計算。下表車資均為成人單程，取自近鐵票價表。兒童車資為成人車資的一半，¥10 以下進位。
+            要有串連兩段行程才划算：單純的大阪–奈良來回（¥1,360）或京都–奈良來回（¥1,520）都低於 1 日券的 ¥1,900，同一天安排大阪、奈良、京都的行程（¥2,580）則可省 ¥680。請把您每天的基本車資加起來比較。特急費用不論有沒有周遊券都要付，所以不列入計算。下表車資均為成人單程，取自近鐵票價表。兒童車資為成人車資的一半，¥10 以下進位。
           </p>
           <Table head={["區間（單程）", "基本車資", "特急費用", "合計"]}>
             {fareRows.map((row) => (
@@ -623,7 +623,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            依近鐵特急票價表，{FARES_CHECKED}與 2026 年 3 月 14 日起的票價表核對。大阪難波、京都與奈良的區間於{AONI_CHECKED}依近鐵 AONIYOSHI 票價表再次確認，沒有變動。特急費用為標準座席金額，高級座席更貴。
+            依近鐵特急票價表，{FARES_CHECKED}與 2026 年 3 月 14 日起的票價表核對。大阪難波、京都與奈良的區間於{AONI_CHECKED}依近鐵 AONIYOSHI 票價表再次確認，沒有變動。特急費用為一般座位金額，高級座位更貴。
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             最後確認：{AONI_LAST_CHECKED}（大阪、京都與奈良車資）與 2026-11-04（伊勢與名古屋車資）。
@@ -643,7 +643,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
             </Table>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>規律：</strong>單純來回一趟通常不划算，連續兩段行程通常划算。設施優惠與巴士可能改變結果，但本頁沒有確認巴士車資，所以沒有列入計算，<strong>5 日券 plus</strong> 也因此不在表中。它比 5 日券貴 ¥1,800，只有在伊勢、鳥羽與志摩多次搭巴士時才值得購買，請先查好搭巴士那幾天的車資。
+            <strong>試算結果：</strong>單純來回一趟通常不划算，串連兩段行程通常划算。設施優惠與巴士可能改變結果，但本頁沒有確認巴士車資，所以沒有列入計算，<strong>5 日券 plus</strong> 也因此不在表中。它比 5 日券貴 ¥1,800，只有在伊勢、鳥羽與志摩多次搭巴士時才值得購買，請先查好搭巴士那幾天的車資。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -704,10 +704,10 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>伊勢志摩</span>
           <h2 className={styles.sectionTitle}>近鐵電車周遊券可以去伊勢嗎？</h2>
           <p className={styles.bodyText}>
-            可以，兩種 5 日券都可以；1 日券與 2 日券到不了。到伊勢市的基本車資，從大阪難波單程 ¥2,170，從近鐵名古屋 ¥1,740，想搭快速的特急再加 ¥1,340。單純來回時 ¥4,900 的周遊券不划算，但一路搭到賢島，或從伊勢前往名古屋並加上一天奈良行程，就划算。
+            可以，兩種 5 日券都適用；1 日券與 2 日券的範圍不包含伊勢。到伊勢市的基本車資，從大阪難波單程 ¥2,170，從近鐵名古屋 ¥1,740，若想搭乘較快的特急列車，須再付 ¥1,340。單純來回時 ¥4,900 的周遊券不划算，但一路搭到賢島，或從伊勢前往名古屋並加上一天奈良行程，就划算。
           </p>
           <p className={styles.bodyText}>
-            不想自己安排行程的話，伊勢當地可參加導覽團，也可以改搭巴士一日遊、不搭電車。請注意，下方的巴士一日遊以日語進行，提供翻譯機，最少 20 人成團。
+            不想自己安排行程的話，伊勢當地可參加導覽團，也可以改為參加巴士一日遊，不搭電車。請注意，下方的巴士一日遊以日語進行，提供翻譯機，最少 20 人成團。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={ISE_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -792,7 +792,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
 
         <KlookTourPicks
           heading="搭配周遊券一起預訂"
-          intro="周遊券負責交通，抵達後的行程可參考以下商品。請在商品頁面查看您旅遊日期的最新價格。"
+          intro="周遊券涵蓋鐵路交通，抵達後的觀光行程可參考以下商品。請在商品頁面查看您旅遊日期的最新價格。"
           tours={tours}
         />
 
@@ -811,7 +811,7 @@ export default function ZhTwKintetsuRailPassPage({ updated }: { updated: PageUpd
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>有連續兩段行程，周遊券就開始划算</h2>
+            <h2 className={styles.ctaBannerTitle}>有串連兩段行程，周遊券就開始划算</h2>
             <p className={styles.ctaBannerDesc}>
               大阪、奈良、京都一天 ¥1,900，到伊勢與名古屋 5 天 ¥4,900。只來回奈良一趟的話，買兩張單程票即可。
             </p>

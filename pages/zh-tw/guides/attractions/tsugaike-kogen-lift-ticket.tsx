@@ -35,7 +35,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
       description="栂池高原滑雪場纜車票 2026-27：成人一日 ¥9,800、小學生 ¥7,000，季初與春季 ¥8,000。早鳥票 ¥6,500 售至 11 月 30 日。"
       h1="栂池纜車票 2026-27：一日票與早鳥票"
       subtitle="2026-27 雪季在白馬栂池高原滑雪場滑一天要多少錢：早鳥票與春季票價、初學者纜車票，以及本季的變動。"
-      badges={[`${CHECKED} 確認`, "一日 ¥9,800", "無夜間滑雪"]}
+      badges={[`${CHECKED} 確認`, "一日票 ¥9,800", "無夜間滑雪"]}
       updated={updated}
       answer={
         <>
@@ -51,12 +51,12 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
       stats={[
         { label: "一日票，成人", value: "¥9,800" },
         { label: "一日票，兒童", value: "¥7,000" },
-        { label: "季初與春季", value: "¥8,000" },
+        { label: "雪季初期與春季", value: "¥8,000" },
         { label: "早鳥票（至 11 月 30 日）", value: "¥6,500" },
       ]}
       verdict={
         <>
-          <strong>重點：</strong>11 月 30 日前購買的話，早鳥票最便宜；之後旺季每天 ¥9,800。
+          <strong>重點：</strong>11 月 30 日前購買的話，早鳥票最便宜；旺季成人一日票為 ¥9,800。
         </>
       }
       sections={[
@@ -65,7 +65,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
           title: "栂池纜車票多少錢？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              以下為售票櫃檯價格。兩日票僅限連續兩天使用。每位成人可帶 1 名學齡前兒童免費搭乘。60 歲以上須於當天出示年齡證明。線上纜車票是為先前造訪時取得的 IC 卡儲值，因此第一次造訪的旅客請在售票櫃檯購買，或購買套裝行程。
+              以下為售票櫃檯價格。兩日票僅限連續兩天使用。每位成人可帶 1 名學齡前兒童免費搭乘。60 歲以上須於當天出示年齡證明。線上購買的纜車票須儲值到先前造訪時取得的 IC 卡，因此第一次造訪的旅客請在售票櫃檯購買，或購買套裝行程。
             </p>
           ),
           table: {
@@ -73,7 +73,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
             rows: [
               ["一日票", "¥9,800", "¥7,000", "¥8,000"],
               ["兩日票（連續兩天）", "¥17,400", "¥12,200", "¥14,300"],
-              ["上午票或下午票", "¥7,800", "¥5,500", "¥6,400"],
+              ["上午票／下午票", "¥7,800", "¥5,500", "¥6,400"],
               ["初學者區域一日票", "¥5,900", "¥4,100", "—"],
               ["季初與春季一日票", "¥8,000", "¥5,600", "—"],
             ],
@@ -81,7 +81,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
               <>
                 官方價格，確認日：{CHECKED}。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>官方資料</a>。{" "}
-                Klook 以自訂價格販售纜車票，可加購雪具租借。
+                Klook 販售的纜車票採平台自訂價格，可加購雪具租借。
               </>
             ),
           },
@@ -91,7 +91,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
           title: "各票價適用於哪些日期？",
           body: (
             <p className={styles.bodyText}>
-              季初與春季票價適用於雪季開始至 2026 年 12 月 11 日，以及 2027 年 3 月 23 日至 5 月 5 日。旺季售票櫃檯販售期間為 2026 年 12 月 12 日至 2027 年 3 月 22 日。上午票自開放起可使用至 13:00，下午票自 12:00 起使用至當天結束。2026-27 雪季暫停夜間滑雪。{" "}
+              季初與春季票價適用於雪季開始至 2026 年 12 月 11 日，以及 2027 年 3 月 23 日至 5 月 5 日。旺季售票櫃檯販售期間為 2026 年 12 月 12 日至 2027 年 3 月 22 日。上午票自開放起可使用至 13:00，下午票自 12:00 起可使用至當日營業結束。2026-27 雪季暫停夜間滑雪。{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方行事曆</a>。
             </p>
           ),
@@ -104,11 +104,11 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
         tours: [
           withKlookLocale(tsugaikeBusLiftRental, LOCALE, {
             title: "白馬栂池高原：東京來回巴士＋纜車票＋雪具租借",
-            desc: "白馬山谷北端的栂池高原纜車票與雙板或單板雪具組，加上東京來回巴士",
+            desc: "包含白馬山谷北端的栂池高原纜車票、雙板或單板雪具組，以及東京來回巴士",
           }),
           withKlookLocale(naganoHakubaShuttleBus, LOCALE, {
             title: "長野站⇔白馬接駁巴士",
-            desc: "從長野站東口開往白馬 47、八方、岩岳與栂池的 SNOWLINER 巴士，可放置雙板與單板",
+            desc: "從長野站東口開往白馬 47、八方、岩岳與栂池的 SNOWLINER 巴士，可攜帶雙板與單板雪具",
           }),
           withKlookLocale(hakubaHapponeBusLiftRental, LOCALE, {
             title: "白馬八方尾根：東京來回巴士＋纜車票＋雪具租借",
@@ -143,7 +143,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
         },
         {
           q: "第一次造訪可以線上購票嗎？",
-          a: "線上纜車票是為先前造訪時取得的 IC 卡儲值。第一次造訪的旅客請在售票櫃檯購買，或購買 Klook 纜車票等套裝行程。",
+          a: "線上購買的纜車票須儲值到先前造訪時取得的 IC 卡。第一次造訪的旅客請在售票櫃檯購買，或購買 Klook 纜車票等套裝行程。",
         },
       ]}
       related={[
@@ -153,7 +153,7 @@ export default function ZhTwTsugaikeKogenLiftTicketPage({ updated }: { updated: 
         { href: "/guides/attractions/nozawa-onsen-ski", title: "野澤溫泉滑雪（英文）" },
       ]}
       banner={{
-        title: "滑白馬山谷北端的雪場",
+        title: "到白馬山谷北端的滑雪場滑雪",
         desc: "栂池一日纜車票，可加購雪具租借。",
         label: "查看栂池纜車票 →",
       }}

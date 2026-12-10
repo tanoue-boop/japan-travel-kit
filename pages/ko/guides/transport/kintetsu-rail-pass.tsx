@@ -87,7 +87,7 @@ const priceRows = [
     child: "성인의 절반",
     valid: "1일, 2일, 5일",
     zone: "1day/2day는 오사카, 나라, 교토. 5day/plus는 긴테쓰 전 노선이라 나고야와 이세시마도 포함",
-    express: "항상 별도. 특급권을 따로 삽니다",
+    express: "특급권 별도 구매 필수",
     bus: "5day를 뺀 3종은 나라 교통 버스, 이세시마 지역 버스는 plus만",
   },
   {
@@ -104,7 +104,7 @@ const priceRows = [
     adult: "¥3,700",
     child: "¥1,850",
     valid: "연속 2일",
-    zone: "오사카부, 나라현, 교토부 안의 긴테쓰 전 노선",
+    zone: "오사카부, 나라현, 교토부 내 긴테쓰 전 노선",
     express: "별도: 난바–교토 ¥920, AONIYOSHI ¥920 + ¥210",
     bus: "나라 교통 버스: 위 구간에 아스카, 무로, 야마노베노미치 추가",
   },
@@ -133,7 +133,7 @@ const coverageRows = [
   {
     service: "요약",
     allowed: "긴테쓰 열차만",
-    note: "패스 이용 범위 안의 보통 열차와 급행은 추가 승차권 없이 탈 수 있습니다. 특급(AONIYOSHI, HINOTORI, Shimakaze 등)은 특급권을 따로 사야 합니다. JR, 오사카 메트로, 공항 열차는 이용할 수 없습니다.",
+    note: "패스 이용 범위 안의 보통열차와 급행열차는 추가 승차권 없이 탈 수 있습니다. 특급(AONIYOSHI, HINOTORI, Shimakaze 등)은 특급권을 따로 사야 합니다. JR, 오사카 메트로, 공항행 열차는 이용할 수 없습니다.",
   },
   {
     service: "긴테쓰 보통 열차, 급행",
@@ -142,8 +142,8 @@ const coverageRows = [
   },
   {
     service: "특급 열차",
-    allowed: "✗ 별도 승차권",
-    note: "긴테쓰는 패스만으로는 특급에 탈 수 없다고 안내합니다. 전 좌석 지정석이며 특급권을 따로 삽니다. 패스는 기본 운임만 대신합니다.",
+    allowed: "✗ 특급권 별도 구매",
+    note: "긴테쓰는 패스만으로는 특급에 탈 수 없다고 안내합니다. 전 좌석 지정석이며 특급권을 따로 사야 합니다. 패스에는 기본 운임만 포함됩니다.",
   },
   {
     service: "관광 열차의 특별 좌석",
@@ -153,7 +153,7 @@ const coverageRows = [
   {
     service: "이가 철도",
     allowed: "✓ 5day와 plus",
-    note: "두 5일권 페이지에 모두 나와 있습니다. 스캔하지 말고 역무원에게 미니 티켓 화면을 보여 주세요.",
+    note: "5일권 2종의 안내 페이지에 모두 나와 있습니다. 스캔하지 말고 역무원에게 미니 티켓 화면을 보여 주세요.",
   },
   {
     service: "케이블카",
@@ -163,28 +163,28 @@ const coverageRows = [
   {
     service: "로프웨이",
     allowed: "✗ 이용 불가",
-    note: "긴테쓰는 패스로 로프웨이를 탈 수 없다고 안내합니다. 그래서 5day plus로 고자이쇼 로프웨이행 버스는 탈 수 있지만 로프웨이는 탈 수 없습니다.",
+    note: "긴테쓰는 패스로 로프웨이를 탈 수 없다고 안내합니다. 그래서 5day plus로 고자이쇼 로프웨이 방면 버스는 탈 수 있지만, 로프웨이 자체는 탈 수 없습니다.",
   },
   {
     service: "버스",
     allowed: "◐ 패스마다 다름",
-    note: "1day와 2day는 나라 교통 버스만, 5day는 없음, 5day plus는 나라 교통, 미에 교통, 도바시 가모메 버스입니다.",
+    note: "1day와 2day는 나라 교통 버스만 탈 수 있고, 5day는 버스를 탈 수 없습니다. 5day plus는 나라 교통, 미에 교통, 도바시 가모메 버스를 탈 수 있습니다.",
   },
   {
-    service: "오사카 메트로, 교토 지하철, 한신",
+    service: "오사카 메트로, 교토 지하철, 한신 전철",
     allowed: "✗ 이용 불가",
-    note: "직통 열차가 긴테쓰 노선을 벗어나면 마지막 긴테쓰 역(나가타, 오사카난바, 다케다)에서 내리거나, 타는 역에서 일반 승차권을 사세요.",
+    note: "직통 열차가 긴테쓰 노선을 벗어나면 마지막 긴테쓰 역(나가타, 오사카난바, 다케다)에서 내리거나, 출발역에서 일반 승차권을 사세요.",
   },
   {
     service: "JR 노선, 간사이 공항 열차",
     allowed: "✗ 이용 불가",
-    note: "긴테쓰의 패스라 두 공항 열차 모두 탈 수 없습니다. 공항 이동은 따로 준비하세요.",
+    note: "긴테쓰 전용 패스이므로 두 공항행 열차 모두 탈 수 없습니다. 공항까지 가는 교통편은 따로 준비하세요.",
   },
 ];
 
 /** 표 3: 성인 운임, 긴테쓰 운임표 기준. */
 const fareRows = [
-  { journey: "요약", basic: "패스로 대신하는 금액", express: "항상 따로 내는 금액", total: "패스가 없을 때" },
+  { journey: "요약", basic: "패스에 포함되는 운임", express: "항상 따로 내야 하는 요금", total: "패스가 없을 때" },
   { journey: "오사카난바 → 긴테쓰나라", basic: "¥680", express: "¥520", total: "¥1,200" },
   { journey: "교토 → 긴테쓰나라", basic: "¥760", express: "¥520", total: "¥1,280" },
   { journey: "오사카난바 → 교토", basic: "¥1,140", express: "¥920", total: "¥2,060" },
@@ -200,12 +200,12 @@ const fareRows = [
 const worthRows = [
   {
     plan: "요약",
-    sum: "단순 왕복 1회는 대부분 개별 승차권이 더 저렴하고, 이어지는 구간 2개를 타면 대부분 패스가 더 저렴",
+    sum: "단순 왕복 1회는 대부분 개별 승차권이 더 저렴하고, 2개 구간을 연이어 이동하면 대부분 패스가 더 저렴",
     pass: "모든 패스",
     verdict: "기본 운임을 더해 보세요",
   },
-  { plan: "오사카 ⇄ 나라 왕복", sum: "¥680 × 2 = ¥1,360", pass: "1day ¥1,900", verdict: "✗ ¥540 부족" },
-  { plan: "교토 ⇄ 나라 왕복", sum: "¥760 × 2 = ¥1,520", pass: "1day ¥1,900", verdict: "✗ ¥380 부족" },
+  { plan: "오사카 ⇄ 나라 왕복", sum: "¥680 × 2 = ¥1,360", pass: "1day ¥1,900", verdict: "✗ 패스가 ¥540 더 비쌈" },
+  { plan: "교토 ⇄ 나라 왕복", sum: "¥760 × 2 = ¥1,520", pass: "1day ¥1,900", verdict: "✗ 패스가 ¥380 더 비쌈" },
   {
     plan: "하루에 오사카 → 나라 → 교토 → 오사카",
     sum: "¥680 + ¥760 + ¥1,140 = ¥2,580",
@@ -213,7 +213,7 @@ const worthRows = [
     verdict: "✓ ¥680 절약",
   },
   {
-    plan: "위 삼각 코스에 다음 날 오사카–나라 왕복 추가",
+    plan: "위 순환 일정에 다음 날 오사카–나라 왕복 추가",
     sum: "¥2,580 + ¥1,360 = ¥3,940",
     pass: "2day ¥3,700",
     verdict: "✓ ¥240 절약",
@@ -222,7 +222,7 @@ const worthRows = [
     plan: "교토 → 이세시, 이세시 → 오사카난바",
     sum: "¥2,430 + ¥2,170 = ¥4,600",
     pass: "5day ¥4,900",
-    verdict: "✗ ¥300 부족",
+    verdict: "✗ 패스가 ¥300 더 비쌈",
   },
   {
     plan: "교토 → 이세시 → 오사카난바에 오사카–나라 왕복 추가",
@@ -230,10 +230,10 @@ const worthRows = [
     pass: "5day ¥4,900",
     verdict: "✓ ¥1,060 절약",
   },
-  { plan: "오사카 ⇄ 이세시 왕복", sum: "¥2,170 × 2 = ¥4,340", pass: "5day ¥4,900", verdict: "✗ ¥560 부족" },
+  { plan: "오사카 ⇄ 이세시 왕복", sum: "¥2,170 × 2 = ¥4,340", pass: "5day ¥4,900", verdict: "✗ 패스가 ¥560 더 비쌈" },
   { plan: "오사카 ⇄ 가시코지마 왕복", sum: "¥2,770 × 2 = ¥5,540", pass: "5day ¥4,900", verdict: "✓ ¥640 절약" },
-  { plan: "나고야 ⇄ 이세시 왕복", sum: "¥1,740 × 2 = ¥3,480", pass: "5day ¥4,900", verdict: "✗ ¥1,420 부족" },
-  { plan: "나고야 ⇄ 가시코지마 왕복", sum: "¥2,370 × 2 = ¥4,740", pass: "5day ¥4,900", verdict: "✗ ¥160 부족" },
+  { plan: "나고야 ⇄ 이세시 왕복", sum: "¥1,740 × 2 = ¥3,480", pass: "5day ¥4,900", verdict: "✗ 패스가 ¥1,420 더 비쌈" },
+  { plan: "나고야 ⇄ 가시코지마 왕복", sum: "¥2,370 × 2 = ¥4,740", pass: "5day ¥4,900", verdict: "✗ 패스가 ¥160 더 비쌈" },
   {
     plan: "오사카 → 이세시 → 나고야에 오사카–나라 왕복 추가",
     sum: "¥2,170 + ¥1,740 + ¥1,360 = ¥5,270",
@@ -256,8 +256,8 @@ const compareRows = [
   },
   {
     item: "나라의 역",
-    kintetsu: "긴테쓰나라. 두 역 중 나라 공원까지 걸어가기 더 가깝습니다",
-    jr: "JR 나라. 공원에서 조금 더 멉니다",
+    kintetsu: "긴테쓰나라역. 두 역 중 나라 공원까지 걸어서 더 가깝습니다",
+    jr: "JR 나라역. 나라 공원에서 조금 더 멉니다",
   },
   {
     item: "교토에서 나라까지",
@@ -288,7 +288,7 @@ const compareRows = [
 
 /** 표 6: AONIYOSHI, 성인, 트윈 시트를 2명이 이용할 때 1인당. */
 const aoniyoshiRows = [
-  { journey: "요약", basic: "패스로 대신함", express: "따로 냄", special: "따로 냄", withPass: "¥730~¥1,130" },
+  { journey: "요약", basic: "패스에 포함", express: "별도 지불", special: "별도 지불", withPass: "¥730~¥1,130" },
   { journey: "오사카난바 ⇄ 긴테쓰나라", basic: "¥680", express: "¥520", special: "¥210", withPass: "¥730" },
   { journey: "교토 ⇄ 긴테쓰나라", basic: "¥760", express: "¥520", special: "¥210", withPass: "¥730" },
   { journey: "오사카난바 ⇄ 교토", basic: "¥1,140", express: "¥920", special: "¥210", withPass: "¥1,130" },
@@ -297,27 +297,27 @@ const aoniyoshiRows = [
 const buySteps = [
   {
     title: "온라인 또는 해외 여행사에서 구매하기",
-    desc: `긴테쓰는 이 패스를 디지털 티켓으로 24시간 온라인 판매하며, 클룩 같은 해외 여행사에서도 판매합니다. 예약 1건에 4장까지 살 수 있습니다. ${FARES_CHECKED} 확인.`,
+    desc: `긴테쓰는 이 패스를 디지털 티켓으로 24시간 온라인 판매하며, 클룩 같은 해외 여행사에서도 판매합니다. 예약 1건당 최대 4장까지 살 수 있습니다. ${FARES_CHECKED} 확인.`,
   },
   {
     title: "따로 수령할 필요 없음",
-    desc: "패스는 스마트폰에 표시되는 QR 코드형 승차권이라 매표소에서 종이 승차권을 받을 필요가 없습니다. 긴테쓰에서 산 패스는 바우처에서 브라우저로 열고, 클룩 블로그는 앱에서 이용을 시작하는 방법을 안내합니다. 상품 페이지에 다른 안내가 있으면 바우처의 안내를 따르세요.",
+    desc: "패스는 스마트폰에 표시되는 QR 코드형 승차권이라 매표소에서 종이 승차권을 받을 필요가 없습니다. 긴테쓰에서 산 패스는 바우처를 통해 웹 브라우저에서 열고, 클룩 블로그는 앱에서 이용을 시작하는 방법을 안내합니다. 상품 페이지에 다른 안내가 있으면 바우처의 안내를 따르세요.",
   },
   {
     title: "180일 안에 이용 시작, 이용 당일 활성화하기",
-    desc: "긴테쓰는 구매 후 180일 안에 이용을 시작해야 한다고 안내합니다. 첫날 Activate Tickets를 누르세요. 활성화는 취소할 수 없고, 미니 티켓 1장을 활성화하면 모두 활성화됩니다.",
+    desc: "긴테쓰는 구매 후 180일 안에 이용을 시작해야 한다고 안내합니다. 첫날 Activate Tickets를 누르세요. 활성화는 취소할 수 없고, 미니 티켓 1장을 활성화하면 나머지 티켓도 모두 활성화됩니다.",
   },
   {
     title: "개찰구에서는 실시간 화면을 스캔하기",
-    desc: "QR 코드가 5분마다 바뀌므로 스크린숏은 쓸 수 없고 인터넷 연결이 필요합니다. 브라우저 자동 번역과 다크 모드는 끄세요. 일행이 스마트폰 1대를 함께 쓴다면 다른 사람이 먼저 개찰구를 통과하고 스마트폰을 가진 사람이 마지막에 통과합니다.",
+    desc: "QR 코드가 5분마다 바뀌므로 캡처한 화면은 쓸 수 없고 인터넷 연결이 필요합니다. 브라우저의 자동 번역 기능과 다크 모드는 꺼 두세요. 일행이 스마트폰 1대를 함께 쓴다면 다른 사람이 먼저 개찰구를 통과하고 스마트폰을 가진 사람이 마지막에 통과합니다.",
   },
   {
     title: "특급 좌석은 따로 예매하기",
-    desc: "긴테쓰 웹사이트나 특급권 매표소, 발매기에서 예매합니다. 특급권만 사고 기본 운임 대신 패스를 쓸 수 있습니다. 웹사이트에서 산 승차권은 그 사이트에서 변경합니다.",
+    desc: "긴테쓰 웹사이트나 특급권 매표소, 발매기에서 예매합니다. 특급권만 따로 사고 기본 운임은 패스로 낼 수 있습니다. 웹사이트에서 산 특급권은 그 사이트에서 변경합니다.",
   },
   {
     title: "여권 지참하기",
-    desc: "패스는 단기 체류 자격으로 입국한 외국인 여행자용이며 양도할 수 없습니다. 긴테쓰는 제시를 요청받으면 보여 줄 수 있도록 여권을 지참하라고 안내합니다. 클룩 상품 페이지에는 일본 여권 소지자와 일본 거주자는 이용할 수 없다고 나와 있습니다.",
+    desc: "패스는 단기 체류 자격으로 입국한 외국인 여행자용이며 양도할 수 없습니다. 긴테쓰는 여권 제시 요청에 대비해 여권을 지참하라고 안내합니다. 클룩 상품 페이지에는 일본 여권 소지자와 일본 거주자는 이용할 수 없다고 나와 있습니다.",
   },
   {
     title: "결제 전에 환불 규정 확인하기",
@@ -332,34 +332,34 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "나라와 교토에 갈 때 긴테쓰 레일 패스가 더 저렴한가요?",
-    a: "왕복을 두 번 이상 할 때만 그렇습니다. 오사카난바–나라 왕복은 ¥1,360, 교토–나라 왕복은 ¥1,520으로 둘 다 1day ¥1,900보다 쌉니다. 하루에 오사카, 나라, 교토를 삼각형으로 돌면 기본 운임이 ¥2,580이라 ¥680을 아낄 수 있습니다. 패스로는 특급 요금이 해결되지 않으므로 이 계산에는 기본 운임만 넣었습니다.",
+    a: "왕복을 두 번 이상 할 때만 그렇습니다. 오사카난바–나라 왕복은 ¥1,360, 교토–나라 왕복은 ¥1,520으로 둘 다 1day ¥1,900보다 쌉니다. 하루에 오사카 → 나라 → 교토 → 오사카 순서로 돌면 기본 운임이 ¥2,580이라 ¥680을 아낄 수 있습니다. 특급 요금은 패스에 포함되지 않으므로 이 계산에는 기본 운임만 넣었습니다.",
   },
   {
     q: "JR 패스로 긴테쓰를 탈 수 있나요?",
-    a: "아니요. JAPAN RAIL PASS는 JR 그룹의 패스이고, 이용 조건에 JR 이외 회사의 노선은 운임을 따로 내야 한다고 나와 있습니다. 예외로 명시된 몇 개의 JR 이외 구간에도 긴테쓰는 없습니다. JR 간사이 패스로도 긴테쓰는 탈 수 없습니다. JR 패스가 있다면 교토에서 JR 나라선을 타고 JR 나라역으로 가면 됩니다.",
+    a: "아니요. JAPAN RAIL PASS는 JR 그룹의 패스이고, 이용 조건에는 JR 이외 회사의 노선은 운임을 따로 내야 한다고 나와 있습니다. 예외로 명시된 일부 JR 이외 노선에도 긴테쓰는 포함되지 않습니다. JR 간사이 패스로도 긴테쓰는 탈 수 없습니다. JR 패스가 있다면 교토에서 JR 나라선을 타고 JR 나라역으로 가면 됩니다.",
   },
   {
     q: "긴테쓰 레일 패스에 긴테쓰 특급이 포함되나요?",
-    a: "아니요. 4종 모두 기본 운임만 포함하므로 특급권을 따로 삽니다. 일반 좌석 기준 오사카난바–나라 ¥520, 오사카난바–교토 ¥920, 이세시까지 ¥1,340입니다. JR 패스로도 탈 수 없습니다. 관광 열차 AONIYOSHI는 특별차량권도 필요하며, 트윈 시트를 2명이 이용할 때 성인 1인당 오사카난바 또는 교토–긴테쓰나라 ¥520 + ¥210 = ¥730, 오사카난바–교토 ¥920 + ¥210 = ¥1,130입니다. 원칙적으로 목요일을 제외하고 매일 운행합니다.",
+    a: "아니요. 4종 모두 기본 운임만 포함하므로 특급권을 따로 사야 합니다. 일반 좌석 기준 오사카난바–나라 ¥520, 오사카난바–교토 ¥920, 이세시까지 ¥1,340입니다. JR 패스로도 탈 수 없습니다. 관광 열차 AONIYOSHI는 특별차량권도 필요하며, 트윈 시트를 2명이 이용할 때 성인 1인당 오사카난바 또는 교토–긴테쓰나라 ¥520 + ¥210 = ¥730, 오사카난바–교토 ¥920 + ¥210 = ¥1,130입니다. 원칙적으로 목요일을 제외하고 매일 운행합니다.",
   },
   {
     q: "나라와 이세에 갈 때 긴테쓰 레일 패스와 JR 간사이 패스 중 무엇이 나은가요?",
-    a: "이세에 간다면 긴테쓰 레일 패스 5day나 5day plus입니다. JR 간사이 패스는 이세까지 갈 수 없고, 긴테쓰의 1day와 2day는 오사카, 나라, 교토 범위까지만 이용할 수 있습니다. 나고야–이세시 단순 왕복은 기본 운임 ¥3,480, 오사카난바–이세시 왕복은 ¥4,340으로 둘 다 ¥4,900인 패스보다 싸므로, 가시코지마까지 가거나 다른 날 일정을 더할 때만 패스가 더 저렴합니다. 이세시까지 특급은 편도마다 ¥1,340이 추가됩니다.",
+    a: "이세에 간다면 긴테쓰 레일 패스 5day나 5day plus입니다. JR 간사이 패스는 이세까지 갈 수 없고, 긴테쓰의 1day와 2day는 오사카, 나라, 교토 지역 안에서만 이용할 수 있습니다. 나고야–이세시 단순 왕복은 기본 운임 ¥3,480, 오사카난바–이세시 왕복은 ¥4,340으로 둘 다 ¥4,900인 패스보다 싸므로, 가시코지마까지 가거나 다른 날 일정을 더할 때만 패스가 더 저렴합니다. 이세시까지 특급을 타면 편도당 ¥1,340이 추가됩니다.",
   },
 ];
 
 const tours = [
   withKlookLocale(kintetsuRailPass, LOCALE, {
     title: "긴테쓰 레일 패스(1일, 2일, 5일, plus)",
-    desc: "클룩에서 판매하는 디지털 패스로 오사카, 나라, 교토, 나고야, 미에의 긴테쓰 열차에 유효합니다. 특급 좌석은 별도 승차권입니다",
+    desc: "클룩에서 판매하는 디지털 패스로 오사카, 나라, 교토, 나고야, 미에의 긴테쓰 열차에 유효합니다. 특급열차를 타려면 특급권을 따로 사야 합니다",
   }),
   withKlookLocale(kyotoNaraKiyomizuTour, LOCALE, {
     title: "교토, 나라 1일 투어: 기요미즈데라, 후시미 이나리, 나라 공원",
-    desc: "같은 하루를 사찰과 신사 중심으로 둘러보는 투어로, 오사카나 교토에서 출발합니다",
+    desc: "하루 동안 사찰과 신사를 중심으로 둘러보는 투어로, 오사카나 교토에서 출발합니다",
   }),
   withKlookLocale(iseShrineOkageGuidedTour, LOCALE, {
     title: "이세 신궁, 오카게요코초 가이드 투어",
-    desc: "이세에 도착한 뒤 신궁과 오카게요코초를 가이드와 함께 둘러봅니다. 이동은 패스로, 현지 일정은 투어로 해결합니다",
+    desc: "이세에 도착한 뒤 신궁과 오카게요코초를 가이드와 함께 둘러봅니다. 이동은 패스로 하고, 현지 관광은 투어로 즐길 수 있습니다",
   }),
 ];
 
@@ -449,10 +449,10 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>긴테쓰 레일 패스</strong>는 성인 1인 <strong>1일 ¥1,900</strong>, <strong>2일 ¥3,700</strong>, <strong>5일 ¥4,900</strong>, <strong>5day plus ¥6,700</strong>입니다(어린이 ¥950~¥3,350). {CHECKED}에 kintetsu.co.jp에서 확인했습니다. 특급권은 항상 별도이고(오사카난바–나라 ¥520), <strong>JR 패스로는 긴테쓰를 탈 수 없으므로</strong> JR 패스 소지자는 교토–긴테쓰나라 운임 ¥760을 내거나 JR로 JR 나라역까지 갑니다.
+              <strong>긴테쓰 레일 패스</strong>는 성인 1인 <strong>1일 ¥1,900</strong>, <strong>2일 ¥3,700</strong>, <strong>5일 ¥4,900</strong>, <strong>5day plus ¥6,700</strong>입니다(어린이 ¥950~¥3,350). {CHECKED}에 kintetsu.co.jp에서 확인했습니다. 특급권은 항상 별도로 사야 하고(오사카난바–나라 ¥520), <strong>JR 패스로는 긴테쓰를 탈 수 없으므로</strong> JR 패스 소지자는 교토–긴테쓰나라 운임 ¥760을 따로 내거나 JR 열차로 JR 나라역까지 이동합니다.
             </p>
             <p className={styles.verdictText}>
-              1day와 2day는 오사카, 나라, 교토의 긴테쓰 노선에 유효하고, 5일권 2종은 나고야와 이세시마까지 갈 수 있습니다. 하루에 오사카, 나라, 교토를 도는 것처럼(운임 ¥2,580) 이어지는 구간 2개를 타면 패스가 더 저렴하고, 나라 단순 왕복(¥1,360)이라면 개별 승차권이 더 저렴합니다.
+              1day와 2day는 오사카, 나라, 교토의 긴테쓰 노선에서 이용할 수 있고, 5일권 2종은 나고야와 이세시마까지 갈 수 있습니다. 하루에 오사카, 나라, 교토를 도는 것처럼(운임 ¥2,580) 2개 구간을 연이어 이동하면 패스가 더 저렴하고, 나라 단순 왕복(¥1,360)이라면 개별 승차권이 더 저렴합니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -472,12 +472,12 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection} data-placement={NEXT_STEP_PLACEMENT}>
           <span className={styles.sectionLabel}>다음 단계</span>
           <h2 className={styles.sectionTitle}>QR 코드형 승차권에 쓸 모바일 데이터와 패스 준비</h2>
-          <p className={styles.bodyText}>패스는 5분마다 바뀌는 QR 코드를 화면에 띄우는 방식이라, 개찰구를 통과할 때 스마트폰이 인터넷에 연결되어 있어야 합니다.</p>
+          <p className={styles.bodyText}>패스를 사용하면 5분마다 바뀌는 QR 코드가 스마트폰 화면에 표시되므로, 개찰구를 통과할 때 스마트폰이 인터넷에 연결되어 있어야 합니다.</p>
           <div className={styles.sameDayGrid}>
             <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.sameDayCard}>
               <span className={styles.sameDayKind}>eSIM</span>
               <span className={styles.sameDayTitle}>{"클룩 일본 eSIM"}</span>
-              <span className={styles.sameDayWhy}>개찰구에서는 스크린숏을 쓸 수 없으므로 여행 내내 모바일 데이터를 켜 두세요.</span>
+              <span className={styles.sameDayWhy}>개찰구에서는 캡처한 화면을 쓸 수 없으므로 여행 내내 모바일 데이터를 켜 두세요.</span>
               <span className={styles.sameDayCta}>클룩 eSIM 요금제 보기 →</span>
             </KlookLink>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.sameDayCard}>
@@ -494,7 +494,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
-            위 링크는 클룩으로 연결되며, 클룩이 지급하는 수수료 때문에 여행자에게 추가 비용이 생기지는 않습니다. 가격과 예약 가능 여부는 클룩 기준이므로 상품 페이지에서 여행 날짜를 선택해 확인하세요.
+            위 링크는 클룩으로 연결되며, 클룩이 저희에게 수수료를 지급하더라도 여행자에게 추가 비용은 발생하지 않습니다. 가격과 예약 가능 여부는 클룩 기준이므로 상품 페이지에서 여행 날짜를 선택해 확인하세요.
           </p>
         </section>
 
@@ -520,7 +520,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            각 패스에는 약 40곳(1day, 2day) 또는 약 70곳(5일권)의 시설 특전이 있으며, 시설마다 1회 이용할 수 있습니다. 특급 요금은 성인, 일반 좌석 기준이며 긴테쓰 운임표에서 가져왔습니다.
+            각 패스에는 약 40곳(1day, 2day) 또는 약 70곳(5일권)의 시설 특전이 있으며, 시설마다 1회 이용할 수 있습니다. 특급 요금은 성인 일반석 기준이며, 긴테쓰 운임표를 참고했습니다.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             최종 확인: {LAST_CHECKED}(가격), {AONI_LAST_CHECKED}(AONIYOSHI 요금).{" "}
@@ -553,12 +553,12 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>특급</span>
-          <h2 className={styles.sectionTitle}>긴테쓰 특급도 포함되나요?</h2>
+          <h2 className={styles.sectionTitle}>긴테쓰 특급도 이용할 수 있나요?</h2>
           <p className={styles.bodyText}>
-            아니요. 긴테쓰 레일 패스로도 JR 패스로도 긴테쓰 특급은 탈 수 없으므로 특급권을 삽니다(오사카난바–나라 ¥520, 오사카난바–교토 ¥920, 이세시까지 ¥1,340). 긴테쓰는 패스만으로는 특급에 탈 수 없다고 안내하며, 특급은 전 좌석 지정석입니다. 패스는 기본 운임을 대신하고, 아래 표 셋째 열의 요금을 더 낸다고 생각하면 됩니다. 급행과 보통 열차는 추가 요금이 없습니다. 그래서 일정마다 따져 볼 것은 패스로 탈 수 있는지가 아니라, 줄어드는 시간이 특급 요금만큼의 가치가 있는지입니다.
+            아니요. 긴테쓰 레일 패스로도 JR 패스로도 긴테쓰 특급은 탈 수 없으므로 특급권을 삽니다(오사카난바–나라 ¥520, 오사카난바–교토 ¥920, 이세시까지 ¥1,340). 긴테쓰 안내에 따르면 패스만으로는 특급에 탈 수 없으며, 특급은 전 좌석 지정석입니다. 기본 운임은 패스에 포함되고, 아래 표 세 번째 열의 요금을 추가로 내면 됩니다. 급행과 보통 열차는 추가 요금이 없습니다. 그래서 일정마다 따져 볼 것은 패스로 탈 수 있는지가 아니라, 특급 요금을 더 낼 만큼 이동 시간이 줄어드는지입니다.
           </p>
           <p className={styles.bodyText}>
-            특급권만 따로 온라인에서 좌석을 골라 사거나, 역 매표소나 발매기에서 살 수 있습니다. 온라인 특급권은 열차를 3번까지 무료로 바꿀 수 있습니다. 그 밖의 특급권은 출발 전에 1번만 변경할 수 있습니다. 환불은 열차 출발 전에만 가능하며 수수료를 뺍니다.
+            특급권만 따로 온라인에서 좌석을 골라 사거나, 역 매표소나 발매기에서 살 수 있습니다. 온라인으로 산 특급권은 탑승 열차를 3번까지 무료로 바꿀 수 있습니다. 그 밖의 방법으로 산 특급권은 출발 전에 1번만 변경할 수 있습니다. 환불은 열차 출발 전에만 가능하며 환불 수수료가 차감됩니다.
           </p>
         </section>
 
@@ -566,7 +566,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>AONIYOSHI</span>
           <h2 className={styles.sectionTitle}>긴테쓰 레일 패스로 AONIYOSHI를 탈 수 있나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            네, 다만 성인 1인당 ¥730~¥1,130을 더 냅니다. AONIYOSHI는 오사카난바, 긴테쓰나라, 교토를 잇는 관광 특급이라, 패스가 기본 운임을 대신하고 특급권과 특별차량권을 삽니다. 원칙적으로 목요일을 제외하고 매일 운행하며, 긴테쓰는 이 열차와 다른 특급을 이어 타는 특급권을 판매하지 않습니다.
+            네, 다만 성인 1인당 ¥730~¥1,130의 추가 요금을 내야 합니다. AONIYOSHI는 오사카난바, 긴테쓰나라, 교토를 잇는 관광 특급이라, 패스가 기본 운임을 대신하고 특급권과 특별차량권을 삽니다. 원칙적으로 목요일을 제외하고 매일 운행하며, 긴테쓰는 이 열차와 다른 특급을 갈아타며 이용하는 특급권을 판매하지 않습니다.
           </p>
           <Table head={["구간", "기본 운임", "특급 요금", "특별차량 요금", "패스 소지 시 추가 금액"]}>
             {aoniyoshiRows.map((row) => (
@@ -580,7 +580,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            성인 1인 기준이며 트윈 시트를 2명이, 살롱 시트를 3~4명이 이용할 때의 금액입니다. 어린이는 절반이며 ¥10 단위로 올립니다. 트윈 시트를 혼자 이용하면 어린이 특급권과 특별차량권을 1장씩 더 삽니다. 긴테쓰 AONIYOSHI 페이지에서 {AONI_CHECKED}에 확인했습니다.
+            성인 1인 기준이며 트윈 시트를 2명이, 살롱 시트를 3~4명이 이용할 때의 금액입니다. 어린이는 절반이며 ¥10 단위로 올림합니다. 트윈 시트를 혼자 이용하면 어린이 특급권과 특별차량권을 1장씩 더 사야 합니다. 긴테쓰 AONIYOSHI 페이지에서 {AONI_CHECKED}에 확인했습니다.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             최종 확인: {AONI_LAST_CHECKED}.{" "}
@@ -592,7 +592,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>JR 패스</span>
           <h2 className={styles.sectionTitle}>JR 패스로 긴테쓰를 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            아니요. JAPAN RAIL PASS는 JR 그룹의 패스이고, 이용 조건에 JR 이외 회사의 노선은 운임을 따로 내야 한다고 나와 있습니다. 예외로 명시된 몇 개의 JR 이외 구간에도 긴테쓰는 없습니다. JR 간사이 패스로도 긴테쓰는 탈 수 없습니다.{" "}
+            아니요. JAPAN RAIL PASS는 JR 그룹의 패스이고, 이용 조건에는 JR 이외 회사의 노선은 운임을 따로 내야 한다고 나와 있습니다. 예외로 명시된 일부 JR 이외 노선에도 긴테쓰는 포함되지 않습니다. JR 간사이 패스로도 긴테쓰는 탈 수 없습니다.{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
               JR 패스(영어)
             </Link>
@@ -608,7 +608,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>살 만할까</span>
           <h2 className={styles.sectionTitle}>나라와 교토에 갈 때 긴테쓰 레일 패스는 살 만한가요?</h2>
           <p className={styles.bodyText}>
-            이어지는 구간을 2개 이상 탈 때만 그렇습니다. 오사카–나라 단순 왕복(¥1,360)이나 교토–나라 왕복(¥1,520)은 1day ¥1,900보다 싸고, 하루에 오사카, 나라, 교토를 돌면(¥2,580) ¥680을 아낍니다. 여행하는 날의 기본 운임을 더해 보세요. 특급 요금은 패스가 있든 없든 내므로 이 계산에 넣지 않습니다. 아래 운임은 모두 성인 편도이며 긴테쓰 운임표 기준입니다. 어린이 운임은 성인 운임의 절반을 ¥10 단위로 올린 금액입니다.
+            2개 이상의 구간을 연이어 이동할 때만 그렇습니다. 오사카–나라 단순 왕복(¥1,360)이나 교토–나라 왕복(¥1,520)은 1day ¥1,900보다 싸고, 하루에 오사카, 나라, 교토를 돌면(¥2,580) ¥680을 아낍니다. 여행하는 날 이용할 구간의 기본 운임을 더해 보세요. 특급 요금은 패스가 있든 없든 내야 하므로 이 계산에서 뺐습니다. 아래 운임은 모두 성인 편도이며 긴테쓰 운임표 기준입니다. 어린이 운임은 성인 운임의 절반을 ¥10 단위로 올림한 금액입니다.
           </p>
           <Table head={["구간(편도)", "기본 운임", "특급 요금", "합계"]}>
             {fareRows.map((row) => (
@@ -641,7 +641,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             </Table>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>정리:</strong> 단순 왕복 1회로는 대부분 패스가 더 비싸고, 이어지는 구간 2개를 타면 대부분 더 저렴합니다. 시설 특전과 버스가 차이를 뒤집을 수도 있지만, 버스 운임은 확인하지 못해 이 계산에 넣지 않았습니다. 그래서 <strong>5day plus</strong>는 표에 없습니다. 5day보다 ¥1,800 비싼 만큼, 이세, 도바, 시마 지역 버스를 여러 번 탈 때만 살 만하니 버스를 타는 날의 운임을 먼저 확인하세요.
+            <strong>정리:</strong> 단순 왕복 1회로는 대부분 패스가 더 비싸고, 2개 구간을 연이어 이동하면 대부분 더 저렴합니다. 시설 혜택과 버스 이용으로 차이가 역전될 수도 있지만, 버스 운임은 확인하지 못해 이 계산에서 뺐습니다. 그래서 <strong>5day plus</strong>는 표에 없습니다. 5day보다 ¥1,800 비싸므로 이세, 도바, 시마 지역에서 버스를 여러 번 탈 때만 구매할 만합니다. 버스를 타는 날의 운임을 먼저 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -658,11 +658,11 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             <Link href="/guides/transport/ise-kumano-wakayama-area-pass" hrefLang="en" style={linkStyle}>
               이세·구마노·와카야마 지역 관광 패스(영어)
             </Link>
-            (¥16,500)는 기이반도를 한 바퀴 도는 일정용입니다. 나라에만 하루 다녀온다면 둘 다 사지 말고 편도 승차권 2장을 사세요. 패스가 필요한 일정이라면 숙소 위치와 도착 공항으로 고릅니다. 난바에 묵는다면 긴테쓰, 간사이 공항으로 도착한다면 하루카가 포함된{" "}
+            (¥16,500)는 기이반도를 일주하는 일정에 맞습니다. 나라만 당일치기로 다녀온다면 두 패스 모두 사지 말고 편도 승차권 2장을 사세요. 패스가 필요한 일정이라면 숙소 위치와 도착 공항을 기준으로 고르세요. 난바에 묵는다면 긴테쓰, 간사이 공항에 도착한다면 하루카가 포함된{" "}
             <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>
               JR 간사이 패스
             </Link>
-            가 더 낫습니다. 예전에 긴테쓰, 한큐, 게이한을 함께 이용할 수 있던 사철 패스{" "}
+            가 더 낫습니다. 예전에 긴테쓰, 한큐, 게이한을 함께 이용할 수 있었던 사철 패스{" "}
             <Link href="/guides/transport/kansai-thru-pass" hrefLang="en" style={linkStyle}>
               간사이 스루 패스(영어)
             </Link>
@@ -702,10 +702,10 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>이세시마</span>
           <h2 className={styles.sectionTitle}>긴테쓰 레일 패스로 이세에 갈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            네, 5일권 2종으로 갈 수 있습니다. 1day와 2day로는 갈 수 없습니다. 이세시까지 기본 운임은 오사카난바에서 편도 ¥2,170, 긴테쓰나고야에서 ¥1,740이고, 빠른 열차를 타려면 특급 요금 ¥1,340을 더 냅니다. 단순 왕복으로는 ¥4,900 패스가 더 비싸지만, 가시코지마까지 가거나 이세에서 나고야로 이동하면서 나라 일정을 하루 더하면 패스가 더 저렴합니다.
+            네, 5일권 2종으로 갈 수 있습니다. 1day와 2day로는 갈 수 없습니다. 이세시까지 기본 운임은 오사카난바에서 편도 ¥2,170, 긴테쓰나고야에서 ¥1,740이고, 특급열차를 타려면 특급 요금 ¥1,340을 더 내야 합니다. 단순 왕복으로는 ¥4,900 패스가 더 비싸지만, 가시코지마까지 가거나 이세에서 나고야로 이동하는 일정에 나라 일정을 하루 더하면 패스가 더 저렴합니다.
           </p>
           <p className={styles.bodyText}>
-            일정을 직접 짜기 번거롭다면 이세 현지는 가이드 투어로, 이동까지 포함하려면 버스 투어로 대신할 수 있습니다. 아래 버스 투어는 일본어 진행이며 통역 기기가 제공되고 최소 출발 인원이 20명입니다.
+            일정을 직접 짜기 번거롭다면 이세 현지는 가이드 투어로, 이동까지 포함하려면 버스 투어로 대신할 수 있습니다. 아래 버스 투어는 일본어로 진행되며 통역 기기가 제공됩니다. 최소 출발 인원은 20명입니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={ISE_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -741,7 +741,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-            개찰구가 실시간 화면을 읽고 스크린숏은 쓸 수 없으므로, 이 패스는 특히 모바일 데이터가 중요합니다. 다른 선택지는{" "}
+            개찰구에서 실시간 QR 코드를 스캔해야 하고 캡처한 화면은 쓸 수 없으므로, 이 패스를 쓸 때는 모바일 데이터가 특히 중요합니다. 다른 선택지는{" "}
             <Link href="/ko/guides/esim/best-esim-japan" style={textLink}>
               일본 eSIM 추천
             </Link>
@@ -753,7 +753,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>숙소</span>
           <h2 className={styles.sectionTitle}>긴테쓰 레일 패스를 쓰려면 어디에 묵어야 하나요?</h2>
           <p className={styles.bodyText}>
-            난바입니다. 나라행 열차가 출발하는 오사카난바역이 있고 긴테쓰 노선이 오사카 메트로와 만나는 곳입니다. 사찰을 아침 일찍 둘러보고 싶다면 나라에서 하룻밤 묵는 것도 좋습니다. 지역별 비교는{" "}
+            난바를 추천합니다. 나라행 열차가 출발하는 오사카난바역이 있고, 긴테쓰 노선과 오사카 메트로가 연결되는 곳입니다. 사찰을 아침 일찍 둘러보고 싶다면 나라에서 하룻밤 묵는 것도 좋습니다. 지역별 비교는{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>
               오사카 숙소 지역 가이드(영어)
             </Link>
@@ -771,7 +771,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            미에현의 긴테쓰 노선 쪽 테마파크 2곳:{" "}
+            긴테쓰 노선으로 갈 수 있는 미에현의 테마파크 2곳:{" "}
             <Link href="/guides/attractions/shima-spain-village-tickets" hrefLang="en" style={linkStyle}>시마 스페인 마을(영어)</Link>(긴테쓰로 우가타역, 그다음 버스),{" "}
             <Link href="/guides/attractions/nagashima-spa-land-tickets" hrefLang="en" style={linkStyle}>나가시마 스파랜드(영어)</Link>.
           </p>
@@ -779,12 +779,12 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             긴테쓰 도바역 근처의{" "}
-            <Link href="/guides/attractions/toba-aquarium-tickets" hrefLang="en" style={linkStyle}>도바 수족관(영어)</Link>은 성인 ¥2,800이며 매일 9:30~17:00 운영합니다.
+            <Link href="/guides/attractions/toba-aquarium-tickets" hrefLang="en" style={linkStyle}>도바 수족관(영어)</Link>은 성인 입장료가 ¥2,800이며 매일 9:30~17:00 운영합니다.
           </p>
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            노선 주변의 입장권 2가지: 도바역 근처의{" "}
+            긴테쓰 노선 주변 명소 입장권 2가지: 도바역 근처의{" "}
             <Link href="/guides/attractions/mikimoto-pearl-island-tickets" hrefLang="en" style={linkStyle}>미키모토 진주섬(영어)</Link>(¥1,650)과 우에노시역 근처의{" "}
             <Link href="/guides/attractions/iga-ninja-museum-tickets" hrefLang="en" style={linkStyle}>이가류 닌자 박물관(영어)</Link>(¥1,000).
           </p>
@@ -795,7 +795,7 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
 
         <KlookTourPicks
           heading="패스와 함께 예약하면 좋은 상품"
-          intro="패스는 열차를 포함하고, 목적지에서의 하루는 아래 상품으로 준비할 수 있습니다. 여행 날짜의 현재 가격은 상품 페이지에서 확인하세요."
+          intro="열차 이동은 패스로 하고, 목적지에서의 일정은 아래 상품으로 준비할 수 있습니다. 여행 날짜에 적용되는 가격은 상품 페이지에서 확인하세요."
           tours={tours}
         />
 
@@ -814,9 +814,9 @@ export default function KoKintetsuRailPassPage({ updated }: { updated: PageUpdat
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>이어지는 구간 2개를 타면 패스가 더 저렴합니다</h2>
+            <h2 className={styles.ctaBannerTitle}>2개 구간을 연이어 이동하면 패스가 더 저렴합니다</h2>
             <p className={styles.ctaBannerDesc}>
-              오사카, 나라, 교토는 하루 ¥1,900, 이세와 나고야까지는 5일 ¥4,900입니다. 나라 왕복 1회라면 편도 승차권 2장을 사세요.
+              오사카, 나라, 교토는 하루 ¥1,900, 이세와 나고야까지는 5일 ¥4,900입니다. 나라만 한 번 왕복한다면 편도 승차권 2장을 사세요.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
