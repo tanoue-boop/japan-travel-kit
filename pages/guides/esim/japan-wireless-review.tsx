@@ -1,0 +1,312 @@
+import Link from "next/link";
+import styles from "../../../styles/BestEsimJapan.module.css";
+import tools from "../../../styles/Tools.module.css";
+import SilkroamGuideLayout, { SilkTable, type FaqItem } from "../../../components/SilkroamGuideLayout";
+import JapanWirelessPick from "../../../components/JapanWirelessPick";
+import KlookLink from "../../../components/KlookLink";
+import { pocketWifi, specsCheckedAt } from "../../../lib/pocket-wifi";
+import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
+import {
+  JW_CHECKED,
+  JW_DELIVERY_FEE,
+  JW_MAX_DEVICES,
+  JW_PRICES,
+  JW_REL,
+  jwOrderUrl,
+  jwPocketWifiUrl,
+  jwPrice,
+} from "../../../lib/japan-wireless";
+
+/**
+ * A46 (9 Dec 2026): "japan wireless review", "japan wireless pocket wifi". Japan Wireless is the
+ * site's pocket WiFi affiliate (10%, via=masaru); it is the main button, with Sakura Mobile and
+ * the two Klook rentals kept below it as the comparison.
+ *
+ * Facts: japan-wireless.com read 9 Dec 2026 (home, /en/pocket-wifi, /en/pocket-wifi/faq,
+ * /en/how-to-rent, and the price call its order page makes) — see lib/japan-wireless.ts.
+ * Sakura Mobile figures are the ones best-pocket-wifi-japan prints (its price simulator,
+ * pricing3.1.js, read 2026-12-07). Klook rental prices are not shown (site rule: Klook prices
+ * are per locale and drift; Klook product pages answer automated reads with HTTP 403).
+ */
+const ROUTE = "/guides/esim/japan-wireless-review";
+const TITLE = "Japan Wireless Review 2026: Pocket WiFi Prices & Pickup";
+const DESCRIPTION =
+  "Japan Wireless pocket WiFi review: ¥9,960 for 7 days incl. delivery, no daily data cap, 8 devices, airport or hotel pickup and post-box return.";
+
+const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
+const W7 = jwPrice(7);
+const W14 = jwPrice(14);
+const JW_URL = jwPocketWifiUrl("en");
+const JW_ORDER = jwOrderUrl("en");
+
+/** Sakura Mobile travel pocket WiFi, tax included, from its price simulator (read 2026-12-07). */
+const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
+const SAKURA_REL = "sponsored noopener noreferrer nofollow";
+const SAKURA_CHECKED = "2026-12-07";
+const SAKURA_7 = 8558;
+const SAKURA_14 = 11616;
+
+const AIRPORT = pocketWifi("ninja-wifi");
+const HOTEL = pocketWifi("hotel-delivery");
+
+const JW_SRC = {
+  wifi: "https://www.japan-wireless.com/en/pocket-wifi",
+  faq: "https://www.japan-wireless.com/en/pocket-wifi/faq",
+  rent: "https://www.japan-wireless.com/en/how-to-rent",
+};
+
+const faq: FaqItem[] = [
+  {
+    q: "Is Japan Wireless legit?",
+    a: "Yes. Japan Wireless is a Tokyo-based rental service run since 2012 by Inbound Platform Corp., a company listed on the Tokyo Stock Exchange (code 5587), as its own site states. Orders are collected at airport counters (Narita, Haneda, Kansai, New Chitose, Fukuoka) or delivered to a hotel, and returned in a prepaid envelope through any Japanese post box.",
+  },
+  {
+    q: "How much is Japan Wireless pocket WiFi?",
+    a: `For one router with airport pickup, tax and the ¥${JW_DELIVERY_FEE} delivery fee included: ${JW_PRICES.map((p) => `${p.days} days ${yen(p.yen)}`).join(", ")} (its order page, checked ${JW_CHECKED}). The price is per router, so four people sharing a week pay ${yen(Math.round(W7 / 4))} each. Rentals of three months or more are on a separate Long Term plan, from US$1.42 a day.`,
+  },
+  {
+    q: "Is Japan Wireless pocket WiFi really unlimited?",
+    a: "Japan Wireless states that its pocket WiFi has no daily cap, no fair-usage policy and no throttling by the company, and that it will make good the rental if policy-based throttling ever happens. Like any mobile network, temporary congestion can still slow the connection, which it also says.",
+  },
+  {
+    q: "How do I return Japan Wireless pocket WiFi?",
+    a: "Put the router back in the prepaid return envelope and drop it in any post box or post office in Japan by noon the day after the rental ends; a late return is charged. At the airport, post it before you pass through security.",
+  },
+  {
+    q: "How many devices can connect to Japan Wireless pocket WiFi?",
+    a: `Up to ${JW_MAX_DEVICES} at once (phones, laptops, tablets). The battery lasts around 8–10 hours, and a power bank is included free.`,
+  },
+  {
+    q: "Can Japan Wireless deliver to my hotel?",
+    a: "Yes, usually the day before check-in. Use the name exactly as on the hotel booking. Ordered by 10:00, same-day delivery is possible to hotels in Tokyo and the surrounding prefectures; other areas take at least a day, and Kyushu, Okinawa and Hokkaido 2–3 days. It does not deliver to Airbnb.",
+  },
+];
+
+const related = [
+  { href: "/guides/esim/best-pocket-wifi-japan", label: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
+  { href: "/guides/esim/pocket-wifi-vs-esim-japan", label: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared" },
+  { href: "/guides/esim/sakura-mobile-review", label: "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?" },
+  { href: "/guides/esim/japan-esim-family-group", label: "Japan eSIM for Family & Group Travel (2026): Cost Per Head" },
+];
+
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
+
+export default function JapanWirelessReviewPage({ updated }: { updated: PageUpdated }) {
+  return (
+    <SilkroamGuideLayout
+      route={ROUTE}
+      title={TITLE}
+      description={DESCRIPTION}
+      crumb="Japan Wireless Review"
+      eyebrow={`Prices read ${JW_CHECKED}`}
+      subtitle="What Japan Wireless pocket WiFi costs for 5 to 14 days, how unlimited its data is, where you collect it and how it goes back — and how it compares with Sakura Mobile and the Klook rentals."
+      badges={[`7 days ${yen(W7)} incl. delivery`, `Up to ${JW_MAX_DEVICES} devices`, "No daily data cap"]}
+      faq={faq}
+      related={related}
+      updated={updated}
+      disclosure={
+        <>
+          Japan Wireless, Sakura Mobile and Klook are affiliate partners of this site. We earn a commission if you book
+          through the links on this page, at no extra cost to you. This review is written from each company&apos;s
+          published prices and terms, not from a rental of our own.
+        </>
+      }
+    >
+      <div className={styles.verdictBox} data-placement="jw-review-answer">
+        <div className={styles.verdictHeader}>
+          <span className={styles.verdictLabel}>The short answer</span>
+        </div>
+        <div className={styles.verdictBody}>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>
+              Japan Wireless is the pocket WiFi to rent when a family or group shares one router and uses a lot of
+              data: it states no daily cap and no fair-usage policy, connects up to {JW_MAX_DEVICES} devices, and
+              costs {yen(W7)} for 7 days including delivery.
+            </strong>{" "}
+            You collect it at Narita, Haneda or Kansai (or have it sent to your hotel) and post it back in the prepaid
+            envelope. Sakura Mobile is cheaper for a week ({yen(SAKURA_7)}) and connects more devices, but guarantees
+            full speed only for the first 10GB a day. Prices checked on each company&apos;s own site.
+          </p>
+          <JapanWirelessPick placement="jw-review-answer" />
+        </div>
+      </div>
+
+      <section className={styles.comparisonSection}>
+        <span className={styles.sectionLabel}>Prices</span>
+        <h2 className={styles.sectionTitle}>How Much Is Japan Wireless Pocket WiFi?</h2>
+        <p className={styles.bodyText}>
+          A week is {yen(W7)} and two weeks {yen(W14)} for one router, tax and the ¥{JW_DELIVERY_FEE} delivery fee
+          included. The price does not change with the number of people, so the per-person cost falls as the group grows.
+        </p>
+        <SilkTable
+          head={["Rental", "Total (1 router)", "Per day", "Per person, 2 sharing", "Per person, 4 sharing", ""]}
+          rows={JW_PRICES.map((p) => [
+            `${p.days} days`,
+            <strong key="t">{yen(p.yen)}</strong>,
+            yen(Math.round(p.yen / p.days)),
+            yen(Math.round(p.yen / 2)),
+            yen(Math.round(p.yen / 4)),
+            <a key="l" href={JW_ORDER} className={styles.tdLink} target="_blank" rel={JW_REL}>Book →</a>,
+          ])}
+          note={
+            <>
+              Last checked: {JW_CHECKED}. Totals are what Japan Wireless&apos;s own order page quotes for one router with
+              airport pickup, tax and the ¥{JW_DELIVERY_FEE} delivery fee included, without the optional device
+              protection. Per-day and per-person figures are those totals divided. Rentals of three months or more are on
+              its Long Term plan, from US$1.42 a day (
+              <a href={JW_SRC.wifi} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com/en/pocket-wifi</a>).
+            </>
+          }
+        />
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>Data</span>
+        <h2 className={styles.sectionTitle}>Is Japan Wireless Pocket WiFi Really Unlimited?</h2>
+        <p className={styles.bodyText}>
+          By its own terms, yes: no daily cap, no fair-usage policy and no speed throttling applied by the company, and it
+          says it will make good the rental if policy-based throttling ever happens. That is the difference from most
+          &ldquo;unlimited&rdquo; routers — Sakura Mobile guarantees high speed for 10GB a day and may slow the router
+          above that, and Ninja WiFi says its unlimited plans may be paused above 15GB in a day. With four people streaming
+          on one router, a daily threshold is reached quickly; with Japan Wireless there is none. Ordinary network
+          congestion can still slow any mobile connection, which Japan Wireless also notes (
+          <a href={JW_SRC.wifi} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">pocket WiFi page and FAQ</a>,
+          read {JW_CHECKED}).
+        </p>
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>Pickup and return</span>
+        <h2 className={styles.sectionTitle}>Where Do You Pick Up and Return Japan Wireless WiFi?</h2>
+        <p className={styles.bodyText}>
+          <strong>Airport counters:</strong> Narita Terminals 1 and 2 (JAL ABC counters), Haneda Terminal 3, Kansai
+          Terminal 1 (n・e・s・t counter), New Chitose (JTB counter) and Fukuoka International Terminal; at Chubu
+          Centrair through the airport post office. The counters are outside customs, so you cannot
+          collect during a connecting flight.
+        </p>
+        <p className={styles.bodyText}>
+          <strong>Hotel delivery:</strong> the package usually arrives the day before check-in, under the name on the hotel
+          booking. Ordered by 10:00, same-day delivery is possible to hotels in Tokyo and the surrounding prefectures; other
+          areas take at least a day, and Kyushu, Okinawa and Hokkaido 2–3 days. Post offices and homes are possible too;
+          Airbnb is not.
+        </p>
+        <p className={styles.bodyText}>
+          <strong>Return:</strong> the prepaid envelope goes into any post box or post office in Japan by noon the day
+          after the rental ends — at the airport, before security. A late return is charged. Source:{" "}
+          <a href={JW_SRC.rent} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">how to rent</a>{" "}
+          and{" "}
+          <a href={JW_SRC.faq} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">pocket WiFi FAQ</a>,
+          read {JW_CHECKED}.
+        </p>
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>Groups</span>
+        <h2 className={styles.sectionTitle}>Is Japan Wireless Good for Families and Groups?</h2>
+        <p className={styles.bodyText}>
+          It is the use Japan Wireless itself recommends its router for. Up to {JW_MAX_DEVICES} devices connect at once —
+          enough for four people with a phone each and a tablet or laptop between them — and with no daily threshold the
+          router does not slow down because the group used it heavily. The battery is rated at around 8–10 hours, shorter
+          than Sakura Mobile&apos;s 20, so keep the free power bank in the bag. The catch of any router applies: when the
+          group splits up, whoever does not carry it is offline. A couple with eSIM phones usually pays less with an eSIM
+          each — see{" "}
+          <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>pocket WiFi vs eSIM</Link>.
+        </p>
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>Extras</span>
+        <h2 className={styles.sectionTitle}>What Else Comes With a Japan Wireless Rental?</h2>
+        <p className={styles.bodyText}>
+          A free power bank and the prepaid return envelope. If the router fails, Japan Wireless says it sends a
+          replacement the same day free of charge. Without device protection, a lost or damaged router costs ¥40,000;
+          the optional Regular protection lowers that to ¥8,000 and Gold to ¥0, each for a daily fee. It also offers a
+          price match within 48 hours of booking against a comparable router with truly unlimited data and a power bank (
+          <a href={JW_SRC.wifi} className={tools.inlineLink} target="_blank" rel="noopener noreferrer nofollow">japan-wireless.com</a>,
+          read {JW_CHECKED}).
+        </p>
+      </section>
+
+      <section className={styles.comparisonSection}>
+        <span className={styles.sectionLabel}>Compared</span>
+        <h2 className={styles.sectionTitle}>Japan Wireless vs Sakura Mobile vs Klook WiFi</h2>
+        <SilkTable
+          head={["Rental", "7 days", "14 days", "Data", "Devices", "Return", ""]}
+          rows={[
+            [
+              "Japan Wireless",
+              <strong key="7">{`${yen(W7)} incl. delivery`}</strong>,
+              `${yen(W14)} incl. delivery`,
+              "Unlimited, no daily cap or fair-usage policy",
+              `${JW_MAX_DEVICES}`,
+              "Post box by noon the next day",
+              <a key="l" href={JW_URL} className={styles.tdLink} target="_blank" rel={JW_REL}>Japan Wireless →</a>,
+            ],
+            [
+              "Sakura Mobile",
+              yen(SAKURA_7),
+              yen(SAKURA_14),
+              "Unlimited; 10GB a day guaranteed at high speed",
+              "15",
+              "Post box by midnight on the last day",
+              <a key="l" href={SAKURA_URL} className={styles.tdLink} target="_blank" rel={SAKURA_REL}>Sakura Mobile →</a>,
+            ],
+            [
+              `${AIRPORT.name} (Klook)`,
+              "On the Klook listing",
+              "On the Klook listing",
+              `${AIRPORT.data}, ${AIRPORT.network}`,
+              `${AIRPORT.maxDevices}`,
+              AIRPORT.returnBy,
+              <KlookLink key="l" href={AIRPORT.affiliateUrl} className={styles.tdLink} target="_blank" rel="noopener noreferrer nofollow">Klook →</KlookLink>,
+            ],
+            [
+              `${HOTEL.name} (Klook)`,
+              "On the Klook listing",
+              "On the Klook listing",
+              `${HOTEL.data}, ${HOTEL.network}`,
+              `${HOTEL.maxDevices}`,
+              HOTEL.returnBy,
+              <KlookLink key="l" href={HOTEL.affiliateUrl} className={styles.tdLink} target="_blank" rel="noopener noreferrer nofollow">Klook →</KlookLink>,
+            ],
+          ]}
+          note={
+            <>
+              Japan Wireless: its own site, {JW_CHECKED}. Sakura Mobile: tax-included totals from its price simulator,{" "}
+              {SAKURA_CHECKED}. Klook rows: what the Klook listings state (read {specsCheckedAt}); Klook rental prices change
+              by date and currency, so they are not shown. Counters, hours and the per-day price of each company are on the{" "}
+              <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan comparison</Link>.
+            </>
+          }
+        />
+        <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+          <a href={JW_URL} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-review-compare">
+            Book Japan Wireless →
+          </a>
+          <a href={SAKURA_URL} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
+            Check Sakura Mobile pocket WiFi →
+          </a>
+          <KlookLink href={AIRPORT.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+            Book Klook WiFi: airport pickup →
+          </KlookLink>
+          <KlookLink href={HOTEL.affiliateUrl} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
+            Book Klook WiFi: hotel delivery →
+          </KlookLink>
+        </div>
+      </section>
+
+      <section className={styles.bodySection}>
+        <span className={styles.sectionLabel}>Verdict</span>
+        <h2 className={styles.sectionTitle}>Who Should Rent Japan Wireless?</h2>
+        <p className={styles.bodyText}>
+          Rent it if three or more people, or several laptops and tablets, will share one connection and you do not want to
+          think about a daily data limit. Choose Sakura Mobile if you want the lowest price for a week and up to 15
+          devices, and are fine with full speed for the first 10GB a day; choose a Klook rental if you already book the rest
+          of the trip on Klook. Travelling alone with an eSIM phone? An eSIM is simpler and cheaper — the{" "}
+          <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link> comparison has
+          today&apos;s prices.
+        </p>
+      </section>
+    </SilkroamGuideLayout>
+  );
+}

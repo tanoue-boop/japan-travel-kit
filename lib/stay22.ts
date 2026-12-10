@@ -32,8 +32,12 @@ export const STAY22_LMA_ID = "6b08d1e509085d34c5ec537f";
  * 'agoda' was added the same way on 9 Dec 2026 (task jtk-20261209-A45) so the CJ Agoda
  * links keep our PID and sid; "agoda" is the script's key for agoda.com (letmeallez.js,
  * domains agoda.com, agoda.co.kr, agoda.com.tw, …, read 9 Dec 2026).
+ * 'japan-wireless' (task jtk-20261209-A46): letmeallez.js has no japan-wireless.com entry
+ * today (read 9 Dec 2026), but an exclude that is not a partner key is matched as a substring
+ * of the link URL (the script's `url.includes(exclude)`), so this keeps the via=masaru pocket
+ * WiFi links untouched even if Stay22 adds the domain later.
  */
-export const STAY22_LMA_SNIPPET = `(function (s, t, a, y, twenty, two) { s.Stay22 = s.Stay22 || {}; s.Stay22.params = { lmaID: '${STAY22_LMA_ID}', excludes: ['trip', 'agoda'] }; twenty = t.createElement(a); two = t.getElementsByTagName(a)[0]; twenty.async = 1; twenty.src = y; two.parentNode.insertBefore(twenty, two); })(window, document, 'script', 'https://lma.stay22.com/letmeallez.js');`;
+export const STAY22_LMA_SNIPPET = `(function (s, t, a, y, twenty, two) { s.Stay22 = s.Stay22 || {}; s.Stay22.params = { lmaID: '${STAY22_LMA_ID}', excludes: ['trip', 'agoda', 'japan-wireless'] }; twenty = t.createElement(a); two = t.getElementsByTagName(a)[0]; twenty.async = 1; twenty.src = y; two.parentNode.insertBefore(twenty, two); })(window, document, 'script', 'https://lma.stay22.com/letmeallez.js');`;
 
 /**
  * Map addresses for the area names used by the where-to-stay pages' KlookStayAreas

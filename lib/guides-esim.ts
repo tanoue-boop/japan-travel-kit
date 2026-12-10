@@ -131,6 +131,15 @@ export const esimArticles: GuideArticle[] = [
     group: "reviews",
     city: "other",
   },
+  // A46 (9 Dec 2026): Japan Wireless pocket WiFi, the site's pocket WiFi affiliate.
+  {
+    href: "/guides/esim/japan-wireless-review",
+    badge: "Review",
+    title: "Japan Wireless Review 2026: Pocket WiFi Prices & Pickup",
+    desc: "Japan Wireless pocket WiFi for 5 to 14 days in yen, delivery included; no daily cap, up to 8 devices, airport or hotel pickup and post-box return, against Sakura Mobile and Klook WiFi.",
+    group: "reviews",
+    city: "other",
+  },
   {
     href: "/guides/esim/japan-sim-card-long-term-stay",
     badge: "Guide",

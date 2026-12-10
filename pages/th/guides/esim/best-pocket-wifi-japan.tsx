@@ -24,6 +24,8 @@ import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../../lib/pocket-
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { JW_REL, jwPocketWifiUrl } from "../../../../lib/japan-wireless";
+import JapanWirelessPick from "../../../../components/JapanWirelessPick";
 
 /**
  * Thai edition of /guides/esim/best-pocket-wifi-japan (task jtk-20261208-TR02). Mirrors the
@@ -86,7 +88,8 @@ const SAKURA_7 = yen(SAKURA_PRICES[1].yen);
 const SAKURA_14 = yen(SAKURA_PRICES[2].yen);
 const SAKURA_DAY_LOW = perDay(SAKURA_PRICES[2]);
 const NINJA_DAY = yen(1980);
-const JW_FROM = "US$4.64";
+// A46 (9 Dec 2026): pocket WiFi page headline re-read; totals unchanged.
+const JW_FROM = "US$4.62";
 const JW_PRICES: { days: number; yen: number }[] = [
   { days: 5, yen: 8068 },
   { days: 7, yen: 9960 },
@@ -146,10 +149,23 @@ type CompareRow = {
   hotel: string;
   ret: string;
   href: string;
-  kind: "sakura" | "official" | "klook";
+  kind: "jw" | "sakura" | "official" | "klook";
 };
 
 const compareRows: CompareRow[] = [
+  {
+    name: "Japan Wireless",
+    verdict: "ครอบครัวและกลุ่มเพื่อน: เครื่องเดียวต่อได้ 8 อุปกรณ์ ไม่มีเพดานต่อวัน",
+    price: `${perDay(JW_PRICES[1])} (7 วัน ${JW_7} รวมค่าส่ง ¥500 และภาษี)`,
+    data: "ไม่จำกัด ไม่มีเพดานต่อวันและไม่มี FUP เชื่อมต่อ 8 เครื่อง แถมพาวเวอร์แบงก์ฟรี",
+    narita: "อาคาร 1 และ 2",
+    haneda: "อาคาร 3",
+    kansai: "อาคาร 1 (เคาน์เตอร์ n·e·s·t)",
+    hotel: "ได้ (โรงแรม ไปรษณีย์ ที่พัก ยกเว้น Airbnb)",
+    ret: "หย่อนซองไปรษณีย์ชำระค่าส่งแล้วลงตู้ไปรษณีย์ก่อนเที่ยงวันของวันถัดจากวันสิ้นสุดการเช่า",
+    href: jwPocketWifiUrl(LOCALE),
+    kind: "jw",
+  },
   {
     name: "Sakura Mobile",
     verdict: "ถูกที่สุดสำหรับ 7 วัน ไม่จำกัด มีเคาน์เตอร์ที่นาริตะ ฮาเนดะ และคันไซ",
@@ -162,19 +178,6 @@ const compareRows: CompareRow[] = [
     ret: "หย่อนซองไปรษณีย์ชำระค่าส่งแล้วลงตู้ไปรษณีย์ญี่ปุ่นก่อนเที่ยงคืนของวันสุดท้าย",
     href: SAKURA_URL,
     kind: "sakura",
-  },
-  {
-    name: "Japan Wireless",
-    verdict: "ไม่มีเพดานต่อวันและไม่มีนโยบายการใช้งานที่เหมาะสม (FUP)",
-    price: `${perDay(JW_PRICES[1])} (7 วัน ${JW_7} รวมค่าส่ง ¥500 และภาษี)`,
-    data: "ไม่จำกัด ไม่มีเพดานต่อวัน เครือข่าย SoftBank 4G เชื่อมต่อ 8 เครื่อง",
-    narita: "อาคาร 1 และ 2",
-    haneda: "อาคาร 3",
-    kansai: "สถานีสนามบินคันไซ",
-    hotel: "ได้",
-    ret: "หย่อนซองไปรษณีย์ชำระค่าส่งแล้วลงตู้ไปรษณีย์ก่อนเที่ยงวันของวันถัดจากวันสิ้นสุดการเช่า",
-    href: JW_RATES_SRC,
-    kind: "official",
   },
   {
     name: `${AIRPORT.name} (Klook WiFi)`,
@@ -217,7 +220,7 @@ const pickupRows = [
   { airport: "ฮาเนดะ", terminal: "อาคาร 3", company: "Ninja WiFi (ส่งมอบเครื่องของ Japan Wireless ด้วย)", counter: "เคาน์เตอร์ Ninja WiFi ชั้น 2", hours: "06:30–23:00 น." },
   { airport: "คันไซ", terminal: "อาคาร 1", company: "Sakura Mobile", counter: "เคาน์เตอร์ Sakura Mobile ชั้น 1 โถงขาเข้า", hours: "06:00–23:00 น." },
   { airport: "คันไซ", terminal: "อาคาร 1", company: "Ninja WiFi", counter: "เคาน์เตอร์ Ninja WiFi มีกล่องรับคืน", hours: "06:30–22:30 น." },
-  { airport: "คันไซ", terminal: "สถานีสนามบินคันไซ", company: "Japan Wireless", counter: "เคาน์เตอร์ n·e·s·t", hours: "—" },
+  { airport: "คันไซ", terminal: "อาคาร 1", company: "Japan Wireless", counter: "เคาน์เตอร์ n·e·s·t", hours: "—" },
   { airport: "คันไซ", terminal: "อาคาร 2", company: "Sakura Mobile", counter: "ไม่มีเคาน์เตอร์ ไปรับที่อาคาร 1 (รถบัสรับส่งฟรี)", hours: "—" },
 ];
 
@@ -333,6 +336,7 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             เช่าพ็อกเก็ตไวไฟไม่จำกัด 1 สัปดาห์ ตกวันละ {perDay(SAKURA_PRICES[1])}–{NINJA_DAY} ถูกที่สุดสำหรับ 7 วันคือ Sakura Mobile ราคา {SAKURA_7} (วันละ {perDay(SAKURA_PRICES[1])} รวมภาษี) และมีเคาน์เตอร์ที่นาริตะ ฮาเนดะ และคันไซ ราคานี้คิดต่อเราเตอร์ ไม่ว่าจะใช้ร่วมกันกี่คน
           </p>
+          <JapanWirelessPick locale={LOCALE} placement="jw-pick-top" />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -356,7 +360,11 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
                       <td style={{ fontSize: "0.88rem" }}>{row.hotel}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
-                        {row.kind === "klook" ? (
+                        {row.kind === "jw" ? (
+                          <a href={row.href} target="_blank" rel={JW_REL} style={linkStyle}>
+                            Japan Wireless →
+                          </a>
+                        ) : row.kind === "klook" ? (
                           <KlookLink href={row.href} target="_blank" rel={KLOOK_REL} style={linkStyle}>
                             Klook →
                           </KlookLink>
@@ -380,6 +388,9 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
             ตรวจสอบข้อมูลล่าสุดเมื่อ {OFFICIAL_CHECKED} แหล่งข้อมูล: <a href={SAKURA_SRC} {...extLink}>sakuramobile.jp/travel/wifi/</a> (เครื่องคำนวณราคา ใช้ส่วนลดเช่าระยะยาวแล้ว), <a href={SAKURA_PICKUP_SRC} {...extLink}>หน้ารับและคืนเครื่องของ Sakura Mobile</a> และ <a href={SAKURA_FUP_SRC} {...extLink}>คำถามที่พบบ่อยเรื่องอินเทอร์เน็ตไม่จำกัดของ Sakura Mobile</a>; <a href={JW_RATES_SRC} {...extLink}>japan-wireless.com/en/pocket-wifi</a> (ยอดรวม 7 วันจากหน้าสั่งซื้อแบบรับที่สนามบิน รวมค่าส่ง ¥500 ส่วนราคาที่เว็บไซต์แสดงเริ่มที่วันละ {JW_FROM}) และ <a href={JW_PICKUP_SRC} {...extLink}>รายชื่อเคาน์เตอร์ของ Japan Wireless</a>; <a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a> และ <a href={NINJA_PICKUP_SRC} {...extLink}>เคาน์เตอร์สนามบินของ Ninja WiFi</a> (ตรวจสอบผ่านดัชนีการค้นหา {NINJA_CHECKED}) ราคาต่อวันคือยอดรวม 7 วันหารด้วย 7 จำนวนเครื่องที่เชื่อมต่อได้ อินเทอร์เน็ตมือถือ และวิธีคืนของ Klook WiFi ทั้ง 2 รายการเป็นไปตามหน้าจอง Klook (ตรวจสอบเมื่อ {SPECS_CHECKED}) ราคาเช่าบน Klook เปลี่ยนตามวันที่และสกุลเงิน จึงไม่แสดงไว้ที่นี่ &ldquo;—&rdquo; หมายถึงหน้าเว็บของบริษัทไม่ได้ระบุไว้
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
+            <a href={jwPocketWifiUrl(LOCALE)} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-cta-row">
+              จอง Japan Wireless: รับที่สนามบินหรือส่งโรงแรม →
+            </a>
             <KlookLink href={AIRPORT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               จอง Klook WiFi: รับที่สนามบิน →
             </KlookLink>

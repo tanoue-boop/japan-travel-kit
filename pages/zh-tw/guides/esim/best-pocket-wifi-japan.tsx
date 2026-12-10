@@ -24,6 +24,8 @@ import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../../lib/pocket-
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { JW_REL, jwPocketWifiUrl } from "../../../../lib/japan-wireless";
+import JapanWirelessPick from "../../../../components/JapanWirelessPick";
 
 /**
  * Traditional Chinese edition of /guides/esim/best-pocket-wifi-japan (task jtk-20261208-TR02).
@@ -87,7 +89,8 @@ const SAKURA_7 = yen(SAKURA_PRICES[1].yen);
 const SAKURA_14 = yen(SAKURA_PRICES[2].yen);
 const SAKURA_DAY_LOW = perDay(SAKURA_PRICES[2]);
 const NINJA_DAY = yen(1980);
-const JW_FROM = "US$4.64";
+// A46 (9 Dec 2026): pocket WiFi page headline re-read; totals unchanged.
+const JW_FROM = "US$4.62";
 const JW_PRICES: { days: number; yen: number }[] = [
   { days: 5, yen: 8068 },
   { days: 7, yen: 9960 },
@@ -147,10 +150,23 @@ type CompareRow = {
   hotel: string;
   ret: string;
   href: string;
-  kind: "sakura" | "official" | "klook";
+  kind: "jw" | "sakura" | "official" | "klook";
 };
 
 const compareRows: CompareRow[] = [
+  {
+    name: "Japan Wireless",
+    verdict: "家庭與團體：一台最多連 8 台裝置，無每日上限",
+    price: `${perDay(JW_PRICES[1])}（7 天 ${JW_7}，含 ¥500 配送費與稅）`,
+    data: "吃到飽，無每日上限與公平使用政策，可連 8 台，附免費行動電源",
+    narita: "第 1、第 2 航廈",
+    haneda: "第 3 航廈",
+    kansai: "第 1 航廈（n·e·s·t 櫃檯）",
+    hotel: "可（飯店、郵局、住家；不送 Airbnb）",
+    ret: "租期結束隔天中午前將預付回郵信封投入郵筒",
+    href: jwPocketWifiUrl(LOCALE),
+    kind: "jw",
+  },
   {
     name: "Sakura Mobile",
     verdict: "7 天最便宜、吃到飽、成田、羽田、關西都有櫃檯",
@@ -163,19 +179,6 @@ const compareRows: CompareRow[] = [
     ret: "最後一天午夜前將預付回郵信封投入日本任一郵筒",
     href: SAKURA_URL,
     kind: "sakura",
-  },
-  {
-    name: "Japan Wireless",
-    verdict: "沒有每日用量上限，也沒有公平使用政策",
-    price: `${perDay(JW_PRICES[1])}（7 天 ${JW_7}，含 ¥500 配送費與稅）`,
-    data: "吃到飽、無每日上限、SoftBank 4G、可連 8 台",
-    narita: "第 1、第 2 航廈",
-    haneda: "第 3 航廈",
-    kansai: "關西機場站",
-    hotel: "可",
-    ret: "租期結束隔天中午前將預付回郵信封投入郵筒",
-    href: JW_RATES_SRC,
-    kind: "official",
   },
   {
     name: `${AIRPORT.name}（Klook WiFi）`,
@@ -218,7 +221,7 @@ const pickupRows = [
   { airport: "羽田", terminal: "第 3 航廈", company: "Ninja WiFi（也代交 Japan Wireless 的訂單）", counter: "Ninja WiFi 櫃檯，2 樓", hours: "06:30～23:00" },
   { airport: "關西", terminal: "第 1 航廈", company: "Sakura Mobile", counter: "Sakura Mobile 櫃檯，入境大廳 1 樓", hours: "06:00～23:00" },
   { airport: "關西", terminal: "第 1 航廈", company: "Ninja WiFi", counter: "Ninja WiFi 櫃檯，設有還機箱", hours: "06:30～22:30" },
-  { airport: "關西", terminal: "關西機場站", company: "Japan Wireless", counter: "n·e·s·t 櫃檯", hours: "—" },
+  { airport: "關西", terminal: "第 1 航廈", company: "Japan Wireless", counter: "n·e·s·t 櫃檯", hours: "—" },
   { airport: "關西", terminal: "第 2 航廈", company: "Sakura Mobile", counter: "沒有櫃檯，請到第 1 航廈領取（免費接駁巴士）", hours: "—" },
 ];
 
@@ -335,6 +338,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             租一週吃到飽 WiFi 分享器，每天 {perDay(SAKURA_PRICES[1])}～{NINJA_DAY}。7 天最便宜的是 Sakura Mobile，{SAKURA_7}（每天 {perDay(SAKURA_PRICES[1])}，含稅），成田、羽田、關西都有櫃檯。價格以一台分享器計算，與幾個人共用無關。
           </p>
+          <JapanWirelessPick locale={LOCALE} placement="jw-pick-top" />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -358,7 +362,11 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
                       <td style={{ fontSize: "0.88rem" }}>{row.hotel}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
-                        {row.kind === "klook" ? (
+                        {row.kind === "jw" ? (
+                          <a href={row.href} target="_blank" rel={JW_REL} style={linkStyle}>
+                            Japan Wireless →
+                          </a>
+                        ) : row.kind === "klook" ? (
                           <KlookLink href={row.href} target="_blank" rel={KLOOK_REL} style={linkStyle}>
                             Klook →
                           </KlookLink>
@@ -382,6 +390,9 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
             最近確認：{OFFICIAL_CHECKED}。資料來源：<a href={SAKURA_SRC} {...extLink}>sakuramobile.jp/travel/wifi/</a>（價格試算，已套用長期折扣）、<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 取機與歸還頁面</a>、<a href={SAKURA_FUP_SRC} {...extLink}>Sakura Mobile 吃到飽常見問題</a>；<a href={JW_RATES_SRC} {...extLink}>japan-wireless.com/en/pocket-wifi</a>（訂購頁面以機場取機計算的 7 天總額，含 ¥500 配送費；網站標示每天 {JW_FROM} 起）與 <a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 櫃檯一覽</a>；<a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a> 與 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 機場櫃檯</a>（透過搜尋索引確認，{NINJA_CHECKED}）。每天租金為 7 天總額除以 7。兩項 Klook WiFi 的可連裝置數、行動數據與歸還方式依 Klook 商品頁（{SPECS_CHECKED}確認）；Klook 租金依日期與幣別而異，因此本頁不列出。「—」表示業者官網沒有寫明。
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
+            <a href={jwPocketWifiUrl(LOCALE)} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-cta-row">
+              預訂 Japan Wireless：機場取機或飯店配送 →
+            </a>
             <KlookLink href={AIRPORT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               預訂 Klook WiFi：機場取機 →
             </KlookLink>

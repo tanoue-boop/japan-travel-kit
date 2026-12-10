@@ -115,6 +115,11 @@ export default function PrivacyPolicyPage() {
               <a href="https://www.agoda.com/info/privacy.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Agoda&apos;s Privacy Policy</a>.
             </li>
             <li>
+              <strong>Japan Wireless (Inbound Platform Corp.):</strong> Our Japan Wireless pocket WiFi links are affiliate links that carry a referral parameter (via). When you open one, Japan Wireless may set cookies on its own site to credit the referral, under{" "}
+              <a href="https://www.japan-wireless.com/en/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Japan Wireless&apos;s Privacy Policy</a> and{" "}
+              <a href="https://www.japan-wireless.com/en/cookie-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Cookie Policy</a>.
+            </li>
+            <li>
               <strong>SilkRoam:</strong> Our SilkRoam eSIM links carry a referral code. When you open one, SilkRoam sets a cookie (sr_ref) on its own site to apply the reader discount and credit the referral, under{" "}
               <a href="https://silkroamesim.com/en/legal/privacy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>SilkRoam&apos;s Privacy Policy</a>.
             </li>

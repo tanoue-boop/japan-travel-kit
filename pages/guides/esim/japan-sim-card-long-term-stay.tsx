@@ -11,6 +11,9 @@ import { pocketWifi, ratesCheckedAt, specsCheckedAt } from "../../../lib/pocket-
 import { priceFrom, pricesCheckedLabel, siteCheapestFrom } from "../../../lib/esim-prices";
 import { esimSpec, SPECS_CHECKED_AT } from "../../../lib/esim-specs";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import { JW_REL, jwPocketWifiUrl, jwPrice } from "../../../lib/japan-wireless";
+
+const yen = (n: number) => `¥${n.toLocaleString("en-US")}`;
 
 /**
  * Japan SIM Card for Long Term Stay — written 28 Oct 2026 for the exact phrase,
@@ -146,6 +149,17 @@ const compareRows = [
     term: "By the day, for the length of the rental",
     needs: "A passport at the counter",
     exit: "Returned at an airport counter",
+  },
+  // A46 (9 Dec 2026): Japan Wireless pocket WiFi, read on japan-wireless.com/en/pocket-wifi that day
+  // (Long Term plan "3 months and over" from US$1.42/day; Short Term up to 30 days; totals in lib/japan-wireless.ts).
+  {
+    product: "Japan Wireless Pocket WiFi (short or long term)",
+    price: `Long Term (3 months and over) from US$1.42/day; Short Term ${yen(jwPrice(7))} for 7 days incl. delivery`,
+    number: "No",
+    term: "Short Term up to 30 days, or Long Term for 3 months and over",
+    needs: "Airport counter pickup, or delivery to a hotel, post office or home in Japan",
+    exit: "Prepaid envelope in any post box by noon the day after the rental ends",
+    href: jwPocketWifiUrl("en"),
   },
 ];
 
@@ -484,7 +498,15 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
                 <tbody>
                   {compareRows.map((row) => (
                     <tr key={row.product}>
-                      <td className={styles.tdProvider} style={{ fontSize: "0.86rem" }}>{row.product}</td>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.86rem" }}>
+                        {"href" in row && row.href ? (
+                          <a href={row.href} target="_blank" rel={JW_REL} style={{ color: "var(--accent)", fontWeight: 600 }}>
+                            {row.product} →
+                          </a>
+                        ) : (
+                          row.product
+                        )}
+                      </td>
                       <td className={styles.tdPrice} style={{ fontSize: "0.84rem" }}>{row.price}</td>
                       <td style={{ fontSize: "0.84rem" }}>{row.number}</td>
                       <td style={{ fontSize: "0.84rem" }}>{row.term}</td>

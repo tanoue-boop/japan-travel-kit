@@ -41,6 +41,9 @@ const AFFILIATE_PARTNERS: { partner: string; hosts: string[] }[] = [
   // Agoda via CJ (A45): HotelStayBlock on translated pages, see lib/agoda-links.ts.
   // jdoqocy.com is CJ's click host; agoda.com catches any plain link.
   { partner: "agoda", hosts: ["jdoqocy.com", "agoda.com"] },
+  // Japan Wireless pocket WiFi (A46): plain japan-wireless.com links carrying via=masaru,
+  // see lib/japan-wireless.ts. product_type stays "other" (a router rental, not an eSIM).
+  { partner: "japanwireless", hosts: ["japan-wireless.com"] },
 ];
 
 const resolvePartner = (hostname: string): string | null => {

@@ -34,6 +34,8 @@ const PARTNERS = [
   ["SilkRoam", (u) => /^https:\/\/silkroamesim\.com\//.test(u) && /[?&]ref=blog_japantravelgui(&|$)/.test(u)],
   ["Breeze", (u) => /breezesim\.com/.test(u) && /[?&]sca_ref=/.test(u)],
   ["Sakura Mobile", (u) => /^https:\/\/p\.sakuramobile\.jp\/idevaffiliate\.php/.test(u)],
+  // Japan Wireless pocket WiFi (A46, 9 Dec 2026): lib/japan-wireless.ts adds via=masaru.
+  ["Japan Wireless", (u) => /^https:\/\/www\.japan-wireless\.com\//.test(u) && /[?&]via=masaru(&|$)/.test(u)],
   ["Wise", (u) => /^https:\/\/wise\.prf\.hn\//.test(u)],
   ["SafetyWing", (u) => /safetywing\.com\/nomad-insurance\?/.test(u) && /[?&]referenceID=26614156(&|$)/.test(u)],
   ["Simbye", (u) => /simbye/i.test(u) && /[?&]ref=eqvmffxd(&|$)/.test(u)],

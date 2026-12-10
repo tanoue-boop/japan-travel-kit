@@ -27,6 +27,7 @@ export default function SilkroamGuideLayout({
   related,
   updated,
   children,
+  disclosure,
 }: {
   route: string;
   title: string;
@@ -39,6 +40,8 @@ export default function SilkroamGuideLayout({
   related: { href: string; label: string }[];
   updated: PageUpdated;
   children: ReactNode;
+  /** The disclosure sentence(s) before "Full disclaimer →"; defaults to the SilkRoam pages' text. Added for japan-wireless-review (A46). */
+  disclosure?: ReactNode;
 }) {
   const url = `${SITE}${route}`;
   return (
@@ -126,10 +129,15 @@ export default function SilkroamGuideLayout({
       <div className={styles.content}>
         <div className={styles.disclosure}>
           <p className={styles.disclosureText}>
-            <strong>Affiliate disclosure:</strong> SilkRoam, Airalo and Klook are affiliate partners of this site. We
-            earn a commission if you buy through the links on this page, at no extra cost to you, and readers who use
-            our SilkRoam link get up to 10% off eligible plans. This page is written from each provider&apos;s published
-            plans and terms, not from a trip or a speed test of our own.{" "}
+            <strong>Affiliate disclosure:</strong>{" "}
+            {disclosure ?? (
+              <>
+                SilkRoam, Airalo and Klook are affiliate partners of this site. We earn a commission if you buy through
+                the links on this page, at no extra cost to you, and readers who use our SilkRoam link get up to 10% off
+                eligible plans. This page is written from each provider&apos;s published plans and terms, not from a trip
+                or a speed test of our own.
+              </>
+            )}{" "}
             <Link href="/disclaimer" style={{ color: "var(--text)", fontWeight: 600 }}>Full disclaimer →</Link>
           </p>
         </div>

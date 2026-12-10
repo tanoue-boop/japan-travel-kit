@@ -12,6 +12,8 @@ import { klookEsim } from "../../../lib/klook-links";
 import { ESIM_PLACEMENT, pageTag } from "../../../lib/esim-placement";
 import { SIMBYE_DISCOUNT_CODE, simbyeTrackedUrl } from "../../../lib/simbye";
 import esimPriceData from "../../../data/esim-prices.json";
+import JapanWirelessPick from "../../../components/JapanWirelessPick";
+import { JW_CHECKED, JW_MAX_DEVICES, jwPrice } from "../../../lib/japan-wireless";
 
 // Owns "esim vs pocket wifi japan" (router or eSIM, cost per person). Which router to rent
 // is best-pocket-wifi-japan's job ("pocket wifi japan", rental prices per company); SIM
@@ -398,6 +400,15 @@ export default function PocketWifiVsEsimPage({ updated }: { updated: PageUpdated
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Renting a router</span>
           <h2 className={styles.sectionTitle}>Which Pocket WiFi Should a Group Book?</h2>
+          {/* A46 (9 Dec 2026): Japan Wireless leads as the group pick; the Klook and Sakura buttons stay below. */}
+          <p className={styles.bodyText}>
+            For a family or group that streams,{" "}
+            <Link href="/guides/esim/japan-wireless-review" style={linkStyle}>Japan Wireless</Link>: its router takes up to {JW_MAX_DEVICES} devices
+            and has no daily cap or fair-usage policy, so the company does not throttle it however much the group uses, and
+            a week is {yen(jwPrice(7))} including delivery ({yen(Math.round(jwPrice(7) / 4))} each for four;
+            japan-wireless.com, checked {JW_CHECKED}).
+          </p>
+          <JapanWirelessPick placement="jw-pick-group" review />
           <p className={styles.bodyText}>
             Book {AIRPORT.name} on Klook to collect the router at an airport counter ({AIRPORT.maxDevices} devices),
             or the Klook hotel-delivery router for up to {HOTEL.maxDevices} devices; both are unlimited on{" "}

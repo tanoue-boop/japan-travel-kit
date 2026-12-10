@@ -20,6 +20,10 @@ const affiliateNetworks = [
     desc: "Japanese mobile carrier. Commissions are earned on SIM card and data plan purchases.",
   },
   {
+    name: "Japan Wireless (Inbound Platform Corp.)",
+    desc: "Pocket WiFi rental in Japan. Commissions are earned on rentals booked through our Japan Wireless links.",
+  },
+  {
     name: "Klook",
     desc: "Travel activities & SIM cards platform. Commissions are earned on bookings made via our links.",
   },
@@ -46,7 +50,7 @@ export default function DisclaimerPage() {
     <>
       <Head>
         <title>Affiliate Disclaimer | Japan Travel Kit</title>
-        <meta name="description" content="Affiliate disclosure for Japan Travel Kit: our affiliate relationships with Airalo, Klook, IIJmio, Sakura Mobile, Simbye, SilkRoam, Trip.com and Agoda." />
+        <meta name="description" content="Affiliate disclosure for Japan Travel Kit: our affiliate relationships with Airalo, Klook, IIJmio, Sakura Mobile, Simbye, SilkRoam, Trip.com, Agoda and Japan Wireless." />
         <meta name="robots" content="noindex" />
       </Head>
 

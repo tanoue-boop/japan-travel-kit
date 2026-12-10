@@ -24,6 +24,8 @@ import { pocketWifi, pocketWifis, specsCheckedAt } from "../../../../lib/pocket-
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { JW_REL, jwPocketWifiUrl } from "../../../../lib/japan-wireless";
+import JapanWirelessPick from "../../../../components/JapanWirelessPick";
 
 /**
  * Korean edition of /guides/esim/best-pocket-wifi-japan (task jtk-20261208-TR02). Mirrors the
@@ -90,7 +92,8 @@ const SAKURA_7 = yen(SAKURA_PRICES[1].yen);
 const SAKURA_14 = yen(SAKURA_PRICES[2].yen);
 const SAKURA_DAY_LOW = perDay(SAKURA_PRICES[2]);
 const NINJA_DAY = yen(1980);
-const JW_FROM = "US$4.64";
+// A46 (9 Dec 2026): pocket WiFi page headline re-read; totals unchanged.
+const JW_FROM = "US$4.62";
 const JW_PRICES: { days: number; yen: number }[] = [
   { days: 5, yen: 8068 },
   { days: 7, yen: 9960 },
@@ -151,10 +154,23 @@ type CompareRow = {
   hotel: string;
   ret: string;
   href: string;
-  kind: "sakura" | "official" | "klook";
+  kind: "jw" | "sakura" | "official" | "klook";
 };
 
 const compareRows: CompareRow[] = [
+  {
+    name: "Japan Wireless",
+    verdict: "가족·그룹: 라우터 1대에 최대 8대 연결, 하루 제한 없음",
+    price: `${perDay(JW_PRICES[1])}(7일 ${JW_7}, 배송료 ¥500와 세금 포함)`,
+    data: "무제한, 하루 제한·공정 사용 정책 없음, 8대, 보조배터리 무료",
+    narita: "제1, 제2터미널",
+    haneda: "제3터미널",
+    kansai: "제1터미널(n·e·s·t 카운터)",
+    hotel: "가능(호텔, 우체국, 자택. 에어비앤비 불가)",
+    ret: "대여 종료 다음 날 정오까지 선불 봉투를 우체통에 투입",
+    href: jwPocketWifiUrl(LOCALE),
+    kind: "jw",
+  },
   {
     name: "Sakura Mobile",
     verdict: "7일 최저가, 무제한, 나리타, 하네다, 간사이 카운터",
@@ -167,19 +183,6 @@ const compareRows: CompareRow[] = [
     ret: "마지막 날 자정까지 선불 봉투를 일본 우체통에 투입",
     href: SAKURA_URL,
     kind: "sakura",
-  },
-  {
-    name: "Japan Wireless",
-    verdict: "하루 사용량 제한과 공정 사용 정책이 없음",
-    price: `${perDay(JW_PRICES[1])}(7일 ${JW_7}, 배송료 ¥500와 세금 포함)`,
-    data: "무제한, 하루 제한 없음, SoftBank 4G, 8대",
-    narita: "제1, 제2터미널",
-    haneda: "제3터미널",
-    kansai: "간사이 공항역",
-    hotel: "가능",
-    ret: "대여 종료 다음 날 정오까지 선불 봉투를 우체통에 투입",
-    href: JW_RATES_SRC,
-    kind: "official",
   },
   {
     name: `${AIRPORT.name}(클룩 와이파이)`,
@@ -222,7 +225,7 @@ const pickupRows = [
   { airport: "하네다", terminal: "제3터미널", company: "Ninja WiFi(Japan Wireless 주문도 이곳에서 전달)", counter: "Ninja WiFi 카운터, 2층", hours: "06:30~23:00" },
   { airport: "간사이", terminal: "제1터미널", company: "Sakura Mobile", counter: "Sakura Mobile 카운터, 도착 로비 1층", hours: "06:00~23:00" },
   { airport: "간사이", terminal: "제1터미널", company: "Ninja WiFi", counter: "Ninja WiFi 카운터, 반납함 있음", hours: "06:30~22:30" },
-  { airport: "간사이", terminal: "간사이 공항역", company: "Japan Wireless", counter: "n·e·s·t 카운터", hours: "—" },
+  { airport: "간사이", terminal: "제1터미널", company: "Japan Wireless", counter: "n·e·s·t 카운터", hours: "—" },
   { airport: "간사이", terminal: "제2터미널", company: "Sakura Mobile", counter: "카운터 없음. 제1터미널에서 수령(무료 셔틀버스)", hours: "—" },
 ];
 
@@ -348,6 +351,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             Sakura Mobile로 {SAKURA_7}(하루 {perDay(SAKURA_PRICES[1])}, 세금 포함)이며 나리타, 하네다, 간사이에 카운터가 있습니다.
             요금은 함께 쓰는 사람 수와 관계없이 라우터 1대 기준입니다.
           </p>
+          <JapanWirelessPick locale={LOCALE} placement="jw-pick-top" />
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -371,7 +375,11 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
                       <td style={{ fontSize: "0.88rem" }}>{row.hotel}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.ret}</td>
                       <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>
-                        {row.kind === "klook" ? (
+                        {row.kind === "jw" ? (
+                          <a href={row.href} target="_blank" rel={JW_REL} style={linkStyle}>
+                            Japan Wireless →
+                          </a>
+                        ) : row.kind === "klook" ? (
                           <KlookLink href={row.href} target="_blank" rel={KLOOK_REL} style={linkStyle}>
                             클룩 →
                           </KlookLink>
@@ -404,6 +412,9 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             공식 페이지에 나와 있지 않다는 뜻입니다.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
+            <a href={jwPocketWifiUrl(LOCALE)} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-cta-row">
+              Japan Wireless 예약: 공항 수령 또는 호텔 배송 →
+            </a>
             <KlookLink href={AIRPORT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               클룩 와이파이 예약: 공항 수령 →
             </KlookLink>
