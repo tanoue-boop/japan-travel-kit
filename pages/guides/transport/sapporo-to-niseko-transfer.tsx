@@ -11,7 +11,6 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   hokkaidoPrivateCarCharterNiseko,
   japanWinterStayAreas,
-  klookEsim,
   nisekoResortShuttleBus,
   nisekoTransferTripPrep,
   sapporoNisekoSameDayCards,
@@ -95,9 +94,32 @@ import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
  * browser, so the links were checked in the www.klook.com search index: the shuttle 82391
  * (main button) and the private car 147120 are both live, nothing swapped. A same-day block
  * (lift ticket + gear delivery 131157, Niseko hotels, eSIM) sits under the main button.
+ *
+ * Rank pass 2, 11 Dec 2026 (task jtk-20261211-R07). Targets "sapporo to niseko bus" and "sapporo to
+ * niseko train" (GSC 28 days: positions 57.9 and 64.9, while the question forms rank on page 1).
+ * Read the same day:
+ *   jrhokkaido.co.jp/fare/pdf/06.pdf  JR Hokkaido trunk-line fare table (current column, in force
+ *     since the 1 Apr 2025 revision; 01.pdf shows Sapporo–Otaru ¥800 in the same column): 91–100 km
+ *     ¥2,240, 101–120 km ¥2,530. Sapporo–Kutchan is 93.0 km on the Hakodate Line (Sapporo–Otaru 33.8 +
+ *     Otaru–Kutchan 59.2), so ¥2,240; Sapporo–Niseko Station falls in the 101–120 km band, ¥2,530.
+ *   jrhokkaidonorikae.com/vtime/vtime.php?s=2851 and s=2850  JR Hokkaido's own timetable (data from
+ *     the December 2026 JR timetable): Otaru → Kutchan 12 trains a day; the one direct train is the
+ *     Niseko Liner, Sapporo 17:50 → Otaru 18:43 → Kutchan 19:52. Otaru → Kutchan takes 1 hr 09 min to
+ *     1 hr 31 min (most about 1 hr 15 min). Towards Sapporo, two trains run through: Kutchan 6:19 → Sapporo 8:18 and the Niseko
+ *     Liner Kutchan 6:56 → Sapporo 8:50 (from Niseko 6:38).
+ *   teikan.chuo-bus.co.jp/en/course/7768  ski bus 12 Dec 2026 – 22 Mar 2027, reservation required
+ *     (unreserved seating), ¥6,000 / ¥10,000 return; Sapporo Station → Hirafu 3 hr 06 min; skis and
+ *     boards in a case, no ski boots on board; Niseko All-Mountain Ski Bus Package ¥17,000 (return bus
+ *     + a one-day All-Mountain pass), not bookable on the English form — book the return fare, then ask
+ *     for the package when paying.
+ *   chuo-bus.co.jp/highway/ (Kosoku Niseko-go) and access-n.jp (Resort Liner, both routes): fares and
+ *     dates unchanged from 3 Dec.
+ * AI-answer check (WebSearch, 11 Dec): answers lead with "no direct train, change at Otaru", the
+ * Kosoku Niseko-go price and time, the booked winter ski bus/Resort Liner and "about 2 hours by car on
+ * Route 230" — all of which the page now answers in its first paragraph and tables.
  */
 
-const CHECKED = checkedLabel("2026-12-03");
+const CHECKED = checkedLabel("2026-12-11");
 
 const ROUTE = "/guides/transport/sapporo-to-niseko-transfer";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -109,7 +131,10 @@ const LINER_SAPPORO_URL = "https://www.access-n.jp/winter2026/skibus/detail/sapp
 const NU_URL = "https://www.niseko.ne.jp/en/getting-to-niseko/";
 const NU_SAPPORO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const JR_IC_URL = "https://www.jrhokkaido.co.jp/CM/Info/notice_en/pdf/ic_card_202408_en.pdf";
-const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/01.pdf";
+const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/06.pdf";
+const JR_DOWN_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2851";
+const JR_UP_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2850";
+const SKIBUS_EN_URL = "https://teikan.chuo-bus.co.jp/en/course/7768";
 
 const K = ({ href, children }: { href: string; children: ReactNode }) => (
   <KlookLink href={href} target="_blank" rel="sponsored nofollow noopener">{children}</KlookLink>
@@ -139,7 +164,7 @@ const modeRows: ModeRow[] = [
     skis: "Ski gear + 1 other bag, skis in a bag or case; no ski boots on board",
   },
   {
-    mode: "Cheapest: Chuo Bus Kosoku Niseko-go (Sapporo Station-mae)",
+    mode: "Cheapest with no change: Chuo Bus Kosoku Niseko-go (Sapporo Station-mae)",
     time: "2 hr 39 min to Kutchan, 3 hr 12 min to Iroha",
     fare: "¥2,320 to Kutchan, ¥2,820 to Iroha",
     runs: "3 a day (8:35, 10:35, 13:35), all year",
@@ -147,12 +172,12 @@ const modeRows: ModeRow[] = [
     skis: "Large bags in the trunk; no Hirafu stop",
   },
   {
-    mode: "JR train via Otaru (change), to Kutchan or Niseko Station",
-    time: "About 32 min + about 90 min, plus the wait at Otaru",
-    fare: "Not in JR Hokkaido's fare tables; covered by the Hokkaido Rail Pass",
-    runs: "Limited past Otaru",
+    mode: "Cheapest: JR train via Otaru (change), to Kutchan or Niseko Station",
+    time: "About 2–2.5 hr to Kutchan with the change; Niseko Liner 2 hr 02 min",
+    fare: "¥2,240 to Kutchan, ¥2,530 to Niseko Station; Hokkaido Rail Pass valid",
+    runs: "12 a day Otaru → Kutchan, all year; 1 direct (Niseko Liner, Sapporo 17:50)",
     booking: "Not needed; paper ticket (no IC card to Kutchan / Niseko)",
-    skis: "Carried by hand through the change",
+    skis: "Carried by hand through the change; then a bus or taxi to the slopes",
   },
   {
     mode: "Fastest: private transfer",
@@ -178,6 +203,14 @@ const sapporoBusRows = [
   ["Sapporo Station-mae → Kutchan (Kosoku Niseko-go, no booking)", "8:35, 10:35, 13:35", "11:14, 13:14, 16:14 (Iroha 11:47, 13:47, 16:47)", "¥2,320 (¥2,820 to Iroha)"],
 ];
 
+/** JR Hokkaido, Hakodate Line, December 2026 timetable. Sapporo → Otaru is about 32 min by Rapid Airport. */
+const trainRows = [
+  ["Sapporo → Kutchan, direct (rapid Niseko Liner)", "17:50", "19:52", "¥2,240"],
+  ["Otaru → Kutchan (change at Otaru)", "6:13, 8:06, 9:36, 10:59, 12:24, 13:49, 15:36, 17:46, 18:43, 19:30, 21:35, 22:30", "7:44, 9:23, 10:52, 12:15, 13:51, 15:07, 16:50, 19:02, 19:52, 20:47, 22:49, 23:45", "¥2,240 from Sapporo"],
+  ["Kutchan → Sapporo, direct", "6:19; Niseko Liner 6:56 (Niseko Station 6:38)", "8:18; 8:50", "¥2,240"],
+  ["Kutchan → Otaru (change for Sapporo)", "5:19, 8:01, 9:34, 11:46, 12:55, 14:09, 16:21, 17:44, 18:32, 19:28, 21:40", "6:34, 9:17, 10:47, 13:01, 14:09, 15:26, 17:36, 19:02, 19:49, 20:44, 22:50", "¥2,240 to Sapporo"],
+];
+
 const airportBusRows = [
   ["New Chitose (domestic) → Hirafu", "10:00, 13:40, 14:40, 15:30", "13:33, 17:13, 18:13, 19:03", "¥6,000"],
   ["Hirafu → New Chitose (domestic)", "8:00, 9:00, 10:00, 15:30", "11:28, 12:28, 13:28, 18:58", "¥6,000"],
@@ -189,26 +222,27 @@ const faqItems = [
     a: `Two ways. The booked Niseko ski bus (Chuo Bus) leaves Sapporo Station's North Exit at 7:50 and 9:20 and reaches Hirafu in 3 hours 6 minutes for ¥6,000, from 12 December 2026 to 22 March 2027; the Hokkaido Resort Liner picks up at Sapporo hotels daily for ¥6,000. With no booking, Chuo Bus's Kosoku Niseko-go runs three times a day: 2 hours 39 minutes to Kutchan for ¥2,320, ¥2,820 to Iroha. Checked ${CHECKED}.`,
   },
   {
-    q: "Is there a train from Sapporo to Niseko?",
-    a: "Yes, with a change at Otaru: about 32 minutes to Otaru, then a local train of about 90 minutes to Kutchan or Niseko Station, then a bus or taxi to the slopes. Trains past Otaru are limited, IC cards are not accepted to Kutchan or Niseko, and the Hokkaido Rail Pass covers the ride.",
+    q: "Is there a direct train from Sapporo to Niseko?",
+    a: `One a day: the rapid Niseko Liner leaves Sapporo at 17:50 and reaches Kutchan at 19:52. Every other Sapporo to Niseko train changes at Otaru (about 32 minutes from Sapporo), where 12 trains a day run on to Kutchan in about 1 hour 15 minutes. The fare is ¥2,240 to Kutchan and ¥2,530 to Niseko Station; IC cards are not accepted, and the Hokkaido Rail Pass covers it. From either station it is a bus or taxi to the slopes. Checked ${CHECKED}.`,
   },
   {
-    q: "Is there a direct bus from New Chitose Airport to Niseko?",
-    a: "Yes, in winter only, and both need a booking: the Hokkaido Resort Liner (1 December 2026 – 30 March 2027, about 2 hours 30 minutes to Hirafu when it runs direct) and the Niseko ski bus (12 December 2026 – 22 March 2027, four a day from the domestic terminal). Both are ¥6,000 one way. Leave 45 minutes after a domestic arrival and 90 after an international one.",
+    q: "Do you need to book the Sapporo–Niseko bus?",
+    a: "For the winter ski bus and the Hokkaido Resort Liner, yes — both take bookings only, and Niseko United advises at least 3 days ahead, earlier for late December to early January. Chuo Bus's all-year Kosoku Niseko-go takes no bookings: board at Sapporo Station-mae and pay when you get off. Hokkaido Access Network charges 30% to cancel 7 to 2 days before, 40% the day before and 50% on the day.",
   },
   {
-    q: "Can I bring skis on the bus to Niseko?",
-    a: "Yes on the ski buses: the Resort Liner's trunk takes ski equipment plus one other bag per person, skis and boards must be in a bag or case, and ski boots cannot be worn on board. Chuo Bus's Kosoku Niseko-go puts large bags in the trunk.",
+    q: "What is the best way from Sapporo to Niseko with ski bags?",
+    a: "The booked ski bus or the Resort Liner: skis or a board in a case go in the trunk with one other bag per person, and the bus stops at the Hirafu and Niseko Village hotels. Ski boots cannot be worn on board. A group with board bags each is easier in a private car; the train means carrying everything through the change at Otaru and again from Kutchan Station.",
   },
   {
-    q: "How far ahead should I book the Niseko ski bus?",
-    a: "Niseko United advises at least 3 days ahead, and earlier for late December to early January, when seats fill fastest. Hokkaido Access Network charges 30% to cancel from 7 to 2 days before, 40% the day before, 50% on the day and 100% for a no-show.",
+    q: "How do you get to Niseko from New Chitose Airport?",
+    a: "By direct ski bus, in winter only, booked ahead: the Hokkaido Resort Liner (daily 1 December 2026 – 30 March 2027, about 2 hours 30 minutes to Hirafu when it runs direct) or the Niseko ski bus (12 December 2026 – 22 March 2027, four a day from the domestic terminal). Both are ¥6,000 one way. Leave 45 minutes after a domestic arrival and 90 after an international one.",
   },
 ];
 
-const TITLE = "Sapporo to Niseko: Bus vs Train vs Shuttle (Winter 2026-27)";
+const TITLE = "Sapporo to Niseko Bus vs Train vs Shuttle (2026-27 Fares)";
 const DESCRIPTION =
-  "Sapporo to Niseko bus, train or shuttle: ski bus ¥6,000 in 3 hr 6 min with skis, Chuo Bus ¥2,320 to Kutchan, no booking, JR via Otaru, private car ~2 hr.";
+  "Sapporo to Niseko bus or train? Ski bus ¥6,000 in 3 hr 6 min with skis; Chuo Bus ¥2,320 to Kutchan, no booking; JR via Otaru ¥2,240, about 2 hr.";
+const CRUMB = "Sapporo to Niseko Bus vs Train vs Shuttle";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -311,7 +345,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport", item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "Sapporo to Niseko", item: URL },
+                { "@type": "ListItem", position: 4, name: CRUMB, item: URL },
               ],
             }),
           }}
@@ -326,7 +360,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
           {crumbSep}
           <Link href="/guides/transport" className={styles.breadLink}>Transport</Link>
           {crumbSep}
-          <span className={styles.breadCurrent}>Sapporo to Niseko</span>
+          <span className={styles.breadCurrent}>{CRUMB}</span>
         </div>
       </div>
 
@@ -334,14 +368,14 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Sapporo to Niseko: <br />Bus vs Train vs Shuttle (Winter 2026-27)
+            Sapporo to Niseko Bus vs Train vs Shuttle <br />(2026-27 Fares)
           </h1>
           <p className={styles.heroSubtitle}>
             Every Sapporo to Niseko bus, the train via Otaru and the private shuttle — winter times, one-way fares,
             departures a day, booking rules and what each does with your skis.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Winter 2026–27 timetables from the operators", "No Klook prices — check per date"].map((t) => (
+            {[`Updated ${updated.label}`, "Winter 2026–27 timetables from the operators", "JR fares from JR Hokkaido's table"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -374,7 +408,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Cheapest</p>
-                <p className={styles.verdictStatValue}>Chuo Bus ¥2,320, 2 hr 39 min</p>
+                <p className={styles.verdictStatValue}>JR ¥2,240, ~2 hr via Otaru</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Lots of luggage</p>
@@ -383,14 +417,16 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The cheapest <strong>Sapporo to Niseko bus</strong> is Chuo Bus&apos;s Kosoku Niseko-go:{" "}
-              <strong>¥2,320</strong> and <strong>2 hours 39 minutes</strong> to Kutchan, three a day, no booking. With
-              skis and a suitcase, book the winter <strong>ski bus</strong> instead — <strong>¥6,000</strong> and{" "}
-              <strong>3 hours 6 minutes</strong> from Sapporo Station to the Hirafu hotel stops (12 December 2026 – 22
-              March 2027), or the Hokkaido Resort Liner from Sapporo hotels, also ¥6,000. The fastest is a private car at
-              about 2 to 2.5 hours; the <strong>Sapporo to Niseko train</strong> changes at Otaru (about 32 + 90 minutes)
-              and runs only a few times a day. Chuo Bus, Niseko Bus, Hokkaido Access Network and Niseko United, checked{" "}
-              {CHECKED}.
+              The <strong>Sapporo to Niseko bus</strong> takes <strong>3 hours 6 minutes</strong> to Hirafu for{" "}
+              <strong>¥6,000</strong> on the booked winter ski bus (Chuo Bus, 12 December 2026 – 22 March 2027) or the
+              Hokkaido Resort Liner from Sapporo hotels, or <strong>2 hours 39 minutes</strong> to Kutchan for{" "}
+              <strong>¥2,320</strong> on Chuo Bus&apos;s Kosoku Niseko-go, three a day with no booking. The{" "}
+              <strong>Sapporo to Niseko train</strong> costs <strong>¥2,240</strong> to Kutchan and takes about{" "}
+              <strong>2 to 2.5 hours</strong> with a change at Otaru (one direct Niseko Liner a day, at 17:50), and a
+              private transfer is the fastest at about 2 to 2.5 hours door to door (Niseko United&apos;s guide price from
+              New Chitose starts at ¥25,000 per vehicle). With skis
+              and a suitcase, book the ski bus; Chuo Bus, Niseko Bus, Hokkaido Access Network, JR Hokkaido and Niseko
+              United, checked {CHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Comparing ski tours and lessons rather than the ride? See{" "}
@@ -442,22 +478,20 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}
           />
           <p className={styles.bodyText} style={note}>
-            Last checked: 2026-12-03. Sources: {ext(KOSOKU_URL, "Hokkaido Chuo Bus, Kosoku Niseko-go")};{" "}
-            {ext(SKIBUS_URL, "Niseko Bus winter timetables")}; {ext(LINER_SAPPORO_URL, "Hokkaido Access Network, Sapporo ↔ Rusutsu/Niseko")};{" "}
+            Last checked: 2026-12-11. Sources: {ext(KOSOKU_URL, "Hokkaido Chuo Bus, Kosoku Niseko-go")};{" "}
+            {ext(SKIBUS_EN_URL, "Chuo Bus, Chitose / Sapporo ⇔ Niseko ski bus")}; {ext(SKIBUS_URL, "Niseko Bus winter timetables")};{" "}
+            {ext(LINER_SAPPORO_URL, "Hokkaido Access Network, Sapporo ↔ Rusutsu/Niseko")};{" "}
             {ext(NU_SAPPORO_URL, "Niseko United, from New Chitose / Sapporo")} and {ext(NU_URL, "getting to Niseko")};{" "}
-            {ext(JR_IC_URL, "JR Hokkaido IC card notice")}; {ext(JR_FARE_URL, "JR Hokkaido major-route fares")} (Kutchan
-            and Niseko are not listed). Child fares: ¥3,000 on the ski bus, ¥5,000 on the Resort Liner. The private
-            transfer and rental car figures are Niseko United&apos;s guide prices from New Chitose.
+            {ext(JR_FARE_URL, "JR Hokkaido trunk-line fare table")} (Sapporo–Kutchan 93.0 km, the 91–100 km band);{" "}
+            {ext(JR_DOWN_URL, "JR Hokkaido timetable, Otaru → Oshamambe")}; {ext(JR_IC_URL, "JR Hokkaido IC card notice")}.
+            Child fares: ¥3,000 on the ski bus, ¥5,000 on the Resort Liner, half on JR. The private transfer and rental
+            car figures are Niseko United&apos;s guide prices from New Chitose.
           </p>
+          {/* jtk-20261211-R07: shuttle 5% (booked 7 Dec), lift + rental 6.5%, hotels 6.5%, luggage 5%, eSIM 20%. */}
+          <WinterSkiSameDayCards page="nisekoTransferTable" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={nisekoResortShuttleBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Niseko shuttle bus (Sapporo / airport) →
-            </KlookLink>
             <KlookLink href={hokkaidoPrivateCarCharterNiseko.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Private car to Niseko →
-            </KlookLink>
-            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Klook Japan eSIM →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
@@ -486,34 +520,63 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>Sapporo ⇔ Niseko bus times, winter 2026–27</h3>
           <SimpleTable head={["Route", "Departs", "Arrives", "Adult one way"]} rows={sapporoBusRows} />
           <p className={styles.bodyText} style={note}>
-            Last checked: 2026-12-03. Sources: {ext(SKIBUS_URL, "Niseko Bus, 2026–27 ski bus and Kosoku Niseko-go timetables")};{" "}
-            {ext(NU_SAPPORO_URL, "Niseko United")}. Ski bus booked through Chuo Bus Sapporo Terminal (0570-200-600); start
-            and end dates move with the snow. Kosoku Niseko-go winter times from 11 Dec 2026; on weekends the first bus
-            back reaches Sapporo at 13:18. Niseko United warns that heavy snow may delay or cancel buses from December to
-            March.
+            Last checked: 2026-12-11. Sources: {ext(SKIBUS_URL, "Niseko Bus, 2026–27 ski bus and Kosoku Niseko-go timetables")};{" "}
+            {ext(SKIBUS_EN_URL, "Chuo Bus ski bus page")}; {ext(NU_SAPPORO_URL, "Niseko United")}. Ski bus booked through
+            Chuo Bus Sapporo Terminal (0570-200-600); start and end dates move with the snow. Kosoku Niseko-go winter
+            times from 11 Dec 2026; on weekends the first bus back reaches Sapporo at 13:18. Niseko United warns that
+            heavy snow may delay or cancel buses from December to March.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Booking</span>
+          <h2 className={styles.sectionTitle}>Do You Need to Book the Sapporo–Niseko Bus?</h2>
+          <p className={styles.bodyText}>
+            Yes for the winter ski bus and the Resort Liner, no for the Kosoku Niseko-go. The ski bus takes bookings
+            only (seats are unreserved once you are on), by phone at Chuo Bus Sapporo Terminal or on Chuo Bus&apos;s
+            English form; the Resort Liner is booked with Hokkaido Access Network and stops only where a seat is
+            booked. Niseko United advises booking at least 3 days ahead and earlier for late December to early
+            January, when seats fill fastest. Cancelling a Resort Liner seat costs 30% from 7 to 2 days before, 40%
+            the day before, 50% on the day and 100% for a no-show. If you will ski a day as well, Chuo Bus sells
+            the <strong>Niseko All-Mountain Ski Bus Package</strong> — the return bus from Sapporo or New Chitose
+            plus a one-day All-Mountain pass for ¥17,000 (adults, 12 December – 22 March); it cannot be booked on
+            the English form, so book the return fare and ask for the package when you pay. The Kosoku Niseko-go
+            needs nothing: board at Sapporo Station-mae and pay when you get off, by IC card or cash.
+          </p>
+          <p className={styles.bodyText} style={note}>
+            Last checked: 2026-12-11. Sources: {ext(SKIBUS_EN_URL, "Chuo Bus, Chitose / Sapporo ⇔ Niseko ski bus and packages")};{" "}
+            {ext(LINER_URL, "Hokkaido Access Network, cancellation terms")}; {ext(NU_SAPPORO_URL, "Niseko United")}.
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>By train</span>
-          <h2 className={styles.sectionTitle}>Is There a Train from Sapporo to Niseko?</h2>
+          <h2 className={styles.sectionTitle}>Is There a Direct Train from Sapporo to Niseko?</h2>
           <p className={styles.bodyText}>
-            Yes, but not a direct one: change at Otaru. The rapid train takes about 32 minutes from Sapporo to Otaru,
-            then a local train about 90 minutes on to Kutchan and Niseko Station, and from either station it is a bus or
-            taxi to the ski resorts. Niseko United
-            notes that train services past Otaru are limited, so check the connection before you go. JR Hokkaido does not
-            accept IC cards for journeys to Kutchan or Niseko; buy a paper ticket, or ride on the{" "}
-            <Link href="/guides/transport/hokkaido-rail-pass">Hokkaido Rail Pass</Link>. JR Hokkaido&apos;s fare tables do
-            not list Kutchan or Niseko, so no train fare is printed here. In heavy snow, check{" "}
+            One a day: the rapid <strong>Niseko Liner</strong> leaves Sapporo at 17:50 and reaches Kutchan at 19:52.
+            Every other <strong>Sapporo to Niseko train</strong> changes at Otaru — about 32 minutes from Sapporo on the
+            Rapid Airport — where 12 trains a day run on to Kutchan in about 1 hour 15 minutes, so the whole trip is
+            about 2 to 2.5 hours with the wait. The adult fare is ¥2,240 to Kutchan and ¥2,530 to Niseko Station, a
+            little less than the bus, but from either station it is a local bus or a taxi to the slopes. JR Hokkaido
+            does not accept IC cards for journeys to Kutchan or Niseko; buy a paper ticket, or ride on the{" "}
+            <Link href="/guides/transport/hokkaido-rail-pass">Hokkaido Rail Pass</Link>. In heavy snow, check{" "}
             {ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR Hokkaido's operation status")} before setting out.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>Sapporo ⇔ Kutchan train times, December 2026</h3>
+          <SimpleTable head={["Train", "Departs", "Arrives", "Adult fare"]} rows={trainRows} />
+          <p className={styles.bodyText} style={note}>
+            Last checked: 2026-12-11. Sources: {ext(JR_DOWN_URL, "JR Hokkaido timetable, Otaru → Oshamambe")};{" "}
+            {ext(JR_UP_URL, "Oshamambe → Otaru")}; {ext(JR_FARE_URL, "JR Hokkaido trunk-line fare table")} (91–100 km
+            ¥2,240, 101–120 km ¥2,530); {ext(JR_IC_URL, "JR Hokkaido IC card notice")}. Times follow the December 2026
+            timetable and can change in heavy snow.
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>From the airport</span>
-          <h2 className={styles.sectionTitle}>What About from New Chitose Airport?</h2>
+          <h2 className={styles.sectionTitle}>How Do You Get to Niseko from New Chitose Airport?</h2>
           <p className={styles.bodyText}>
-            Take a ski bus straight from the airport rather than going into Sapporo first. The{" "}
+            Take a booked ski bus straight from the airport rather than going into Sapporo first. The{" "}
             <strong>Hokkaido Resort Liner</strong> runs daily from 1 December 2026 to 30 March 2027, ¥6,000 (child
             ¥5,000), about 2 hours 30 minutes to the Hirafu 1st car park when it goes direct and about 10 minutes longer
             via Rusutsu. The <strong>Niseko ski bus</strong> runs four a day from the domestic terminal (bus stop 8) from
@@ -524,7 +587,7 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
           </p>
           <SimpleTable head={["Route", "Departs", "Arrives", "Adult one way"]} rows={airportBusRows} />
           <p className={styles.bodyText} style={note}>
-            Last checked: 2026-12-03. Sources: {ext(SKIBUS_URL, "Niseko Bus ski bus timetable")};{" "}
+            Last checked: 2026-12-11. Sources: {ext(SKIBUS_URL, "Niseko Bus ski bus timetable")};{" "}
             {ext(LINER_URL, "Hokkaido Access Network, airport ↔ Rusutsu/Niseko")}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -543,16 +606,17 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Luggage</span>
-          <h2 className={styles.sectionTitle}>Can I Bring Skis on the Bus?</h2>
+          <h2 className={styles.sectionTitle}>What Is the Best Way from Sapporo to Niseko with Ski Bags?</h2>
           <p className={styles.bodyText}>
-            Yes on the ski buses, in the trunk and in a bag. Hokkaido Access Network&apos;s Resort Liner takes ski
+            The booked ski bus or Resort Liner: skis go in the trunk in a bag, and the bus stops at the Hirafu and
+            Niseko Village hotels, so nothing is carried through a station. Hokkaido Access Network&apos;s Resort Liner takes ski
             equipment plus one other bag per person, asks for skis and boards to be in a ski bag or case, and does not let
             you board in ski boots. Klook&apos;s <K href={nisekoResortShuttleBus.url}>Niseko shuttle bus</K> listing
             carries the same allowance — skis or a board plus one bag. Chuo Bus&apos;s Kosoku Niseko-go puts large bags in
             the trunk but is a regular route bus, so with a board bag and a suitcase each, a group is easier in a{" "}
             <K href={hokkaidoPrivateCarCharterNiseko.url}>private car charter</K>, which leaves on your time; Niseko
             United&apos;s guide price for a private transfer from the airport starts at ¥25,000 per vehicle. On the train
-            you carry everything yourself through the change at Otaru.
+            you carry everything yourself through the change at Otaru and again from Kutchan Station to a bus or taxi.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hokkaidoPrivateCarCharterNiseko.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

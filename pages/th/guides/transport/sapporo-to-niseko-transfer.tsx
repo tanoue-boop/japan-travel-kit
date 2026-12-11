@@ -37,9 +37,10 @@ import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
-// 2026-12-04 (task jtk-20261204-TR01): same sections, three tables, FAQ (5) and Klook CTAs in the
-// same order. Every fare, time, date and source is the English page's (checked 3 Dec 2026); nothing
-// is added. Title term: ซัปโปโรไปนิเซโกะ / เดินทางไปนิเซโกะ — the Thai phrases searched for this
+// 2026-12-11 (task jtk-20261211-R07; first mirrored 2026-12-04, task jtk-20261204-TR01): same
+// sections, four tables, FAQ (5) and Klook CTAs in the same order. Every fare, time, date and source
+// is the English page's (checked 11 Dec 2026, incl. JR Hokkaido fare table 06.pdf and timetable);
+// nothing is added. Title term: ซัปโปโรไปนิเซโกะ / เดินทางไปนิเซโกะ — the Thai phrases searched for this
 // trip, written as on the Thai niseko-lift-ticket and new-chitose editions. Operator and resort
 // names stay in Latin (Hokkaido Chuo Bus, Hokkaido Resort Liner, Hirafu, Annupuri) as on the Thai
 // niseko-lift-ticket edition; towns are in Thai script (คุจจัง, โอตารุ).
@@ -47,12 +48,12 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/sapporo-to-niseko-transfer";
-const TITLE = "ซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง";
-const H1 = "เดินทางจากซัปโปโรไปนิเซโกะ 2026-27: เทียบรถบัส รถไฟ JR และรถรับส่ง";
+const TITLE = "ซัปโปโรไปนิเซโกะ รถบัส vs รถไฟ 2026-27";
+const H1 = "ซัปโปโรไปนิเซโกะ รถบัส vs รถไฟ vs รถรับส่ง (ค่าโดยสาร 2026-27)";
 const DESC =
-  "ซัปโปโรไปนิเซโกะ: รถบัสสกี ¥6,000 ใช้เวลา 3 ชม. 6 นาที ขนอุปกรณ์สกีได้ รถบัส Chuo Bus ไปคุจจัง ¥2,320 ไม่ต้องจอง รถไฟ JR เปลี่ยนขบวนที่โอตารุ รถส่วนตัวราว 2 ชม.";
+  "ซัปโปโรไปนิเซโกะ: รถบัสสกี ¥6,000 รถบัสทางด่วน ¥2,320 ไม่ต้องจอง รถไฟ JR ¥2,240";
 
-const CHECKED = dateLabel("2026-12-03", LOCALE);
+const CHECKED = dateLabel("2026-12-11", LOCALE);
 
 const SKIBUS_URL = "https://www.nisekobus.co.jp/timetable/";
 const KOSOKU_URL = "https://www.chuo-bus.co.jp/highway/?t=26&ope=list&o=1";
@@ -61,7 +62,10 @@ const LINER_SAPPORO_URL = "https://www.access-n.jp/winter2026/skibus/detail/sapp
 const NU_URL = "https://www.niseko.ne.jp/en/getting-to-niseko/";
 const NU_SAPPORO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const JR_IC_URL = "https://www.jrhokkaido.co.jp/CM/Info/notice_en/pdf/ic_card_202408_en.pdf";
-const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/01.pdf";
+const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/06.pdf";
+const JR_DOWN_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2851";
+const JR_UP_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2850";
+const SKIBUS_EN_URL = "https://teikan.chuo-bus.co.jp/en/course/7768";
 
 const SHUTTLE_URL = klookFor(nisekoResortShuttleBus.url, LOCALE);
 const CAR_URL = klookFor(hokkaidoPrivateCarCharterNiseko.url, LOCALE);
@@ -106,7 +110,7 @@ const modeRows: ModeRow[] = [
     skis: "อุปกรณ์สกี 1 ชุด + กระเป๋าสัมภาระอีก 1 ใบ ต้องเก็บสกีไว้ในกระเป๋าหรือเคสสำหรับใส่สกี ห้ามสวมรองเท้าสกีขณะขึ้นรถ",
   },
   {
-    mode: "ถูกที่สุด: Chuo Bus รถบัสทางด่วน Kosoku Niseko-go (ออกจากหน้าสถานีซัปโปโร)",
+    mode: "ถูกที่สุดแบบไม่ต้องเปลี่ยนรถ: Chuo Bus รถบัสทางด่วน Kosoku Niseko-go (ออกจากหน้าสถานีซัปโปโร)",
     time: "ถึงคุจจัง 2 ชั่วโมง 39 นาที ถึง Iroha 3 ชั่วโมง 12 นาที",
     fare: "ไปคุจจัง ¥2,320 ไป Iroha ¥2,820",
     runs: "วันละ 3 เที่ยว (08:35, 10:35, 13:35) ตลอดปี",
@@ -114,12 +118,12 @@ const modeRows: ModeRow[] = [
     skis: "กระเป๋าใหญ่ใส่ใต้ท้องรถ ไม่จอดที่ Hirafu",
   },
   {
-    mode: "รถไฟ JR เปลี่ยนขบวนที่โอตารุ ไปสถานีคุจจังหรือสถานีนิเซโกะ",
-    time: "ราว 32 นาที + ราว 90 นาที โดยยังไม่รวมเวลารอเปลี่ยนขบวนที่โอตารุ",
-    fare: "ไม่มีในตารางค่าโดยสารของ JR Hokkaido ใช้ Hokkaido Rail Pass ได้",
-    runs: "รถไฟจากโอตารุไปนิเซโกะมีให้บริการไม่กี่เที่ยว",
+    mode: "ถูกที่สุด: รถไฟ JR เปลี่ยนขบวนที่โอตารุ ไปสถานีคุจจังหรือสถานีนิเซโกะ",
+    time: "ราว 2–2.5 ชั่วโมงถึงคุจจังรวมเวลาเปลี่ยนขบวน Niseko Liner 2 ชั่วโมง 2 นาที",
+    fare: "ไปคุจจัง ¥2,240 ไปสถานีนิเซโกะ ¥2,530 ใช้ Hokkaido Rail Pass ได้",
+    runs: "โอตารุ → คุจจัง วันละ 12 ขบวน ตลอดปี ขบวนตรง 1 ขบวน (Niseko Liner ออกจากซัปโปโร 17:50)",
     booking: "ไม่ต้องจอง ซื้อตั๋วกระดาษ (ใช้บัตร IC ไปคุจจังและนิเซโกะไม่ได้)",
-    skis: "ต้องขนสัมภาระเองขณะเปลี่ยนขบวน",
+    skis: "ต้องถือสัมภาระเองขณะเปลี่ยนขบวน แล้วต่อรถบัสหรือแท็กซี่ไปลานสกี",
   },
   {
     mode: "เร็วที่สุด: รถรับส่งส่วนตัว",
@@ -145,6 +149,14 @@ const sapporoBusRows = [
   ["หน้าสถานีซัปโปโร → คุจจัง (Kosoku Niseko-go ไม่ต้องจอง)", "08:35, 10:35, 13:35", "11:14, 13:14, 16:14 (Iroha 11:47, 13:47, 16:47)", "¥2,320 (ไป Iroha ¥2,820)"],
 ];
 
+// JR Hokkaido, Hakodate Line, December 2026 timetable. Sapporo → Otaru is about 32 min by Rapid Airport.
+const trainRows = [
+  ["ซัปโปโร → คุจจัง ขบวนตรง (รถไฟเร็ว Niseko Liner)", "17:50", "19:52", "¥2,240"],
+  ["โอตารุ → คุจจัง (เปลี่ยนขบวนที่โอตารุ)", "06:13, 08:06, 09:36, 10:59, 12:24, 13:49, 15:36, 17:46, 18:43, 19:30, 21:35, 22:30", "07:44, 09:23, 10:52, 12:15, 13:51, 15:07, 16:50, 19:02, 19:52, 20:47, 22:49, 23:45", "¥2,240 จากซัปโปโร"],
+  ["คุจจัง → ซัปโปโร ขบวนตรง", "06:19; Niseko Liner 06:56 (สถานีนิเซโกะ 06:38)", "08:18; 08:50", "¥2,240"],
+  ["คุจจัง → โอตารุ (เปลี่ยนขบวนไปซัปโปโร)", "05:19, 08:01, 09:34, 11:46, 12:55, 14:09, 16:21, 17:44, 18:32, 19:28, 21:40", "06:34, 09:17, 10:47, 13:01, 14:09, 15:26, 17:36, 19:02, 19:49, 20:44, 22:50", "¥2,240 ถึงซัปโปโร"],
+];
+
 const airportBusRows = [
   ["สนามบินนิวชิโตเสะ (ภายในประเทศ) → Hirafu", "10:00, 13:40, 14:40, 15:30", "13:33, 17:13, 18:13, 19:03", "¥6,000"],
   ["Hirafu → สนามบินนิวชิโตเสะ (ภายในประเทศ)", "08:00, 09:00, 10:00, 15:30", "11:28, 12:28, 13:28, 18:58", "¥6,000"],
@@ -156,20 +168,20 @@ const faqItems: FaqItem[] = [
     a: `มี 2 วิธี รถบัสสกีนิเซโกะ (Chuo Bus) ที่ต้องจองออกจากทางออกฝั่งเหนือของสถานีซัปโปโรเวลา 07:50 และ 09:20 ถึง Hirafu ใน 3 ชั่วโมง 6 นาที ราคา ¥6,000 ให้บริการ 12 ธันวาคม 2026 ถึง 22 มีนาคม 2027 ส่วน Hokkaido Resort Liner รับผู้โดยสารที่โรงแรมในซัปโปโรทุกวัน ราคา ¥6,000 ถ้าไม่อยากจอง ให้นั่ง Kosoku Niseko-go ของ Chuo Bus ที่วิ่งวันละ 3 เที่ยว ถึงคุจจังใน 2 ชั่วโมง 39 นาที ราคา ¥2,320 และไป Iroha ¥2,820 ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "มีรถไฟจากซัปโปโรไปนิเซโกะไหม?",
-    a: "มี แต่ต้องเปลี่ยนขบวนที่โอตารุ ใช้เวลาราว 32 นาทีถึงโอตารุ แล้วนั่งรถไฟธรรมดาอีกราว 90 นาทีไปสถานีคุจจังหรือสถานีนิเซโกะ จากนั้นนั่งรถบัสหรือแท็กซี่ไปลานสกี รถไฟจากโอตารุไปนิเซโกะมีให้บริการไม่กี่เที่ยว ใช้บัตร IC ไปคุจจังและนิเซโกะไม่ได้ แต่ใช้ Hokkaido Rail Pass กับเส้นทางนี้ได้",
+    q: "มีรถไฟตรงจากซัปโปโรไปนิเซโกะไหม?",
+    a: `มีวันละ 1 ขบวน คือรถไฟเร็ว Niseko Liner ออกจากซัปโปโร 17:50 ถึงคุจจัง 19:52 รถไฟจากซัปโปโรไปนิเซโกะขบวนอื่นทั้งหมดต้องเปลี่ยนขบวนที่โอตารุ (ราว 32 นาทีจากซัปโปโร) ซึ่งมีรถไฟวิ่งต่อไปคุจจังวันละ 12 ขบวน ใช้เวลาราว 1 ชั่วโมง 15 นาที ค่าโดยสารไปคุจจัง ¥2,240 ไปสถานีนิเซโกะ ¥2,530 ใช้บัตร IC ไม่ได้ แต่ใช้ Hokkaido Rail Pass ได้ จากทั้งสองสถานีต้องต่อรถบัสหรือแท็กซี่ไปลานสกี ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "มีรถบัสตรงจากสนามบินนิวชิโตเสะไปนิเซโกะไหม?",
-    a: "มีเฉพาะฤดูหนาว และต้องจองทั้ง 2 สาย ได้แก่ Hokkaido Resort Liner (1 ธันวาคม 2026 – 30 มีนาคม 2027 ถ้าวิ่งตรงใช้เวลาราว 2 ชั่วโมง 30 นาทีถึง Hirafu) และรถบัสสกีนิเซโกะ (12 ธันวาคม 2026 – 22 มีนาคม 2027 วันละ 4 เที่ยวจากอาคารผู้โดยสารภายในประเทศ) ราคาเที่ยวเดียว ¥6,000 ทั้งคู่ ควรเผื่อเวลาอย่างน้อย 45 นาทีหลังเที่ยวบินภายในประเทศลงจอด และ 90 นาทีหลังเที่ยวบินระหว่างประเทศ",
+    q: "ต้องจองรถบัสซัปโปโร–นิเซโกะล่วงหน้าไหม?",
+    a: "รถบัสสกีฤดูหนาวและ Hokkaido Resort Liner ต้องจอง เพราะรับเฉพาะผู้ที่จองไว้ Niseko United แนะนำให้จองล่วงหน้าอย่างน้อย 3 วัน และเร็วกว่านั้นถ้าเดินทางช่วงปลายธันวาคมถึงต้นมกราคม ส่วน Kosoku Niseko-go ของ Chuo Bus ที่วิ่งตลอดปีไม่รับจอง ขึ้นรถที่หน้าสถานีซัปโปโรแล้วจ่ายตอนลงรถ Hokkaido Access Network คิดค่ายกเลิก 30% เมื่อยกเลิก 7–2 วันก่อนเดินทาง 40% วันก่อนเดินทาง และ 50% ในวันเดินทาง",
   },
   {
-    q: "นำอุปกรณ์สกีขึ้นรถบัสไปนิเซโกะได้ไหม?",
-    a: "นำอุปกรณ์สกีขึ้นรถบัสสกีได้ Resort Liner ให้ใส่ชุดอุปกรณ์สกีกับกระเป๋าสัมภาระอีก 1 ใบต่อคนไว้ใต้ท้องรถ สกีและสโนว์บอร์ดต้องใส่กระเป๋าหรือเคส และห้ามสวมรองเท้าสกีขณะขึ้นรถ ส่วน Kosoku Niseko-go ของ Chuo Bus ให้ใส่กระเป๋าใหญ่ไว้ใต้ท้องรถ",
+    q: "ไปนิเซโกะจากซัปโปโรพร้อมกระเป๋าสกี วิธีไหนดีที่สุด?",
+    a: "รถบัสสกีที่จองไว้หรือ Resort Liner ใส่สกีหรือสโนว์บอร์ดในเคสไว้ใต้ท้องรถพร้อมกระเป๋าอีก 1 ใบต่อคน และรถจอดที่โรงแรมใน Hirafu และ Niseko Village ห้ามสวมรองเท้าสกีขณะขึ้นรถ ถ้าเป็นกลุ่มที่ทุกคนมีกระเป๋าสโนว์บอร์ด รถส่วนตัวจะสะดวกกว่า ส่วนรถไฟต้องถือสัมภาระทั้งหมดเองตอนเปลี่ยนขบวนที่โอตารุ และอีกครั้งจากสถานีคุจจัง",
   },
   {
-    q: "ควรจองรถบัสสกีนิเซโกะล่วงหน้านานแค่ไหน?",
-    a: "Niseko United แนะนำให้จองล่วงหน้าอย่างน้อย 3 วัน และควรจองเร็วกว่านั้นถ้าเดินทางช่วงปลายธันวาคมถึงต้นมกราคมซึ่งเป็นช่วงที่ที่นั่งเต็มเร็วที่สุด Hokkaido Access Network คิดค่ายกเลิก 30% เมื่อยกเลิก 7–2 วันก่อนเดินทาง 40% วันก่อนเดินทาง 50% ในวันเดินทาง และ 100% ถ้าไม่มาขึ้นรถโดยไม่แจ้ง",
+    q: "เดินทางจากสนามบินนิวชิโตเสะไปนิเซโกะอย่างไร?",
+    a: "นั่งรถบัสสกีตรงจากสนามบิน มีเฉพาะฤดูหนาวและต้องจองล่วงหน้า ได้แก่ Hokkaido Resort Liner (ทุกวัน 1 ธันวาคม 2026 – 30 มีนาคม 2027 ถ้าวิ่งตรงใช้เวลาราว 2 ชั่วโมง 30 นาทีถึง Hirafu) หรือรถบัสสกีนิเซโกะ (12 ธันวาคม 2026 – 22 มีนาคม 2027 วันละ 4 เที่ยวจากอาคารผู้โดยสารภายในประเทศ) ราคาเที่ยวเดียว ¥6,000 ทั้งคู่ ควรเผื่อเวลา 45 นาทีหลังเที่ยวบินภายในประเทศลงจอด และ 90 นาทีหลังเที่ยวบินระหว่างประเทศ",
   },
 ];
 
@@ -201,7 +213,7 @@ const tripPrepItems = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ซัปโปโรไปนิเซโกะ" }];
+const trail: Crumb[] = [...TRAIL_BASE.th, { label: "ซัปโปโรไปนิเซโกะ รถบัส vs รถไฟ" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -263,7 +275,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
             รวมรถบัสทุกสายจากซัปโปโรไปนิเซโกะ รถไฟที่เปลี่ยนขบวนที่โอตารุ และรถรับส่งส่วนตัว พร้อมตารางเวลาฤดูหนาว ค่าโดยสารเที่ยวเดียว จำนวนเที่ยวต่อวัน เงื่อนไขการจอง และข้อกำหนดในการนำอุปกรณ์สกีขึ้นรถของแต่ละวิธี
           </p>
           <div className={styles.heroBadges}>
-            {[`อัปเดต ${updatedLabel}`, "ตารางเวลาฤดูหนาว 2026-27 จากผู้ให้บริการ", "ราคา Klook ต้องเช็กตามวันที่"].map((t) => (
+            {[`อัปเดต ${updatedLabel}`, "ตารางเวลาฤดูหนาว 2026-27 จากผู้ให้บริการ", "ค่าโดยสาร JR จากตารางของ JR Hokkaido"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -290,7 +302,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>ถูกที่สุด</p>
-                <p className={styles.verdictStatValue}>Chuo Bus ¥2,320, 2 ชม. 39 นาที</p>
+                <p className={styles.verdictStatValue}>JR ¥2,240 ราว 2 ชม. เปลี่ยนที่โอตารุ</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>เหมาะกับผู้ที่มีสัมภาระเยอะ</p>
@@ -298,13 +310,14 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>รถบัสจากซัปโปโรไปนิเซโกะ</strong>ที่ถูกที่สุดคือ Kosoku Niseko-go ของ Chuo Bus ราคา <strong>¥2,320</strong> ใช้เวลา <strong>2 ชั่วโมง 39 นาที</strong>ถึงคุจจัง วันละ 3 เที่ยว ไม่ต้องจอง หากนำอุปกรณ์สกีและกระเป๋าเดินทางไปด้วย ให้จอง<strong>รถบัสสกี</strong>ฤดูหนาวแทน ราคา <strong>¥6,000</strong> ใช้เวลา <strong>3 ชั่วโมง 6 นาที</strong>จากสถานีซัปโปโรถึงจุดจอดตามโรงแรมใน Hirafu (12 ธันวาคม 2026 – 22 มีนาคม 2027) หรือ Hokkaido Resort Liner ที่รับจากโรงแรมในซัปโปโร ราคา ¥6,000 เช่นกัน วิธีที่เร็วที่สุดคือรถรับส่งส่วนตัว ราว 2 ถึง 2.5 ชั่วโมง ส่วน<strong>รถไฟจากซัปโปโรไปนิเซโกะ</strong>ต้องเปลี่ยนขบวนที่โอตารุ (ราว 32 + 90 นาที) และมีเพียงไม่กี่ขบวนต่อวัน ข้อมูลจาก Chuo Bus, Niseko Bus, Hokkaido Access Network และ Niseko United ตรวจสอบเมื่อ {CHECKED}
+              <strong>รถบัสจากซัปโปโรไปนิเซโกะ</strong>ใช้เวลา <strong>3 ชั่วโมง 6 นาที</strong>ถึง Hirafu ราคา <strong>¥6,000</strong> ถ้านั่งรถบัสสกีฤดูหนาวที่ต้องจอง (Chuo Bus, 12 ธันวาคม 2026 – 22 มีนาคม 2027) หรือ Hokkaido Resort Liner ที่รับจากโรงแรมในซัปโปโร หรือใช้เวลา <strong>2 ชั่วโมง 39 นาที</strong>ถึงคุจจัง ราคา <strong>¥2,320</strong> ถ้านั่ง Kosoku Niseko-go ของ Chuo Bus วันละ 3 เที่ยว ไม่ต้องจอง <strong>รถไฟจากซัปโปโรไปนิเซโกะ</strong>ราคา <strong>¥2,240</strong> ถึงคุจจัง ใช้เวลาราว <strong>2 ถึง 2.5 ชั่วโมง</strong> โดยเปลี่ยนขบวนที่โอตารุ (มีขบวนตรง Niseko Liner วันละ 1 ขบวน ออก 17:50) ส่วนรถรับส่งส่วนตัวเร็วที่สุด ราว 2 ถึง 2.5 ชั่วโมงจากหน้าประตูถึงหน้าประตู (ราคาอ้างอิงของ Niseko United จากนิวชิโตเสะเริ่มต้น ¥25,000 ต่อคัน) ถ้ามีสกีและกระเป๋าเดินทาง ให้จองรถบัสสกี ข้อมูลจาก Chuo Bus, Niseko Bus, Hokkaido Access Network, JR Hokkaido และ Niseko United ตรวจสอบเมื่อ {CHECKED}
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               หากต้องการเปรียบเทียบทัวร์สกีและคอร์สเรียนสกีแทนข้อมูลการเดินทาง ดู{" "}
               <Link href="/th/guides/attractions/niseko-ski-tours" style={linkStyle}>ทัวร์สกีนิเซโกะ</Link> ราคาบัตรลิฟต์สกีอยู่ใน{" "}
-              <Link href="/th/guides/attractions/niseko-lift-ticket" style={linkStyle}>บัตรลิฟต์สกีนิเซโกะ</Link> และควรพักย่านไหนอยู่ใน{" "}
-              <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>ย่านที่พักในนิเซโกะ (ภาษาอังกฤษ)</Link>
+              <Link href="/th/guides/attractions/niseko-lift-ticket" style={linkStyle}>บัตรลิฟต์สกีนิเซโกะ</Link> ควรพักย่านไหนอยู่ใน{" "}
+              <Link href="/guides/attractions/where-to-stay-in-niseko" hrefLang="en" style={linkStyle}>ย่านที่พักในนิเซโกะ (ภาษาอังกฤษ)</Link> และแผนเที่ยวหลังเดินทางถึงอยู่ใน{" "}
+              <Link href="/guides/attractions/niseko-5-day-itinerary" hrefLang="en" style={linkStyle}>แผนเที่ยวนิเซโกะ 5 วัน (ภาษาอังกฤษ)</Link>
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -340,17 +353,12 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}
           />
           <p className={styles.bodyText} style={note}>
-            ตรวจสอบล่าสุด: 2026-12-03 แหล่งข้อมูล: {ext(KOSOKU_URL, "Hokkaido Chuo Bus, Kosoku Niseko-go")}; {ext(SKIBUS_URL, "ตารางเวลาฤดูหนาวของ Niseko Bus")}; {ext(LINER_SAPPORO_URL, "Hokkaido Access Network ซัปโปโร ⇔ Rusutsu/นิเซโกะ")}; {ext(NU_SAPPORO_URL, "Niseko United จากนิวชิโตเสะ/ซัปโปโร (ภาษาอังกฤษ)")} และ {ext(NU_URL, "การเดินทางไปนิเซโกะ (ภาษาอังกฤษ)")}; {ext(JR_IC_URL, "ประกาศเรื่องบัตร IC ของ JR Hokkaido (ภาษาอังกฤษ)")}; {ext(JR_FARE_URL, "ค่าโดยสารเส้นทางหลักของ JR Hokkaido")} (ไม่ระบุค่าโดยสารไปคุจจังและนิเซโกะ) ค่าโดยสารเด็ก: รถบัสสกี ¥3,000, Resort Liner ¥5,000 ราคารถรับส่งส่วนตัวและรถเช่าเป็นราคาอ้างอิงจากนิวชิโตเสะของ Niseko United
+            ตรวจสอบล่าสุด: 2026-12-11 แหล่งข้อมูล: {ext(KOSOKU_URL, "Hokkaido Chuo Bus, Kosoku Niseko-go")}; {ext(SKIBUS_EN_URL, "Chuo Bus รถบัสสกีชิโตเสะ/ซัปโปโร ⇔ นิเซโกะ (ภาษาอังกฤษ)")}; {ext(SKIBUS_URL, "ตารางเวลาฤดูหนาวของ Niseko Bus")}; {ext(LINER_SAPPORO_URL, "Hokkaido Access Network ซัปโปโร ⇔ Rusutsu/นิเซโกะ")}; {ext(NU_SAPPORO_URL, "Niseko United จากนิวชิโตเสะ/ซัปโปโร (ภาษาอังกฤษ)")} และ {ext(NU_URL, "การเดินทางไปนิเซโกะ (ภาษาอังกฤษ)")}; {ext(JR_FARE_URL, "ตารางค่าโดยสารสายหลักของ JR Hokkaido")} (ซัปโปโร–คุจจัง 93.0 กม. ช่วง 91–100 กม.); {ext(JR_DOWN_URL, "ตารางเวลารถไฟ JR Hokkaido โอตารุ → Oshamambe")}; {ext(JR_IC_URL, "ประกาศเรื่องบัตร IC ของ JR Hokkaido (ภาษาอังกฤษ)")} ค่าโดยสารเด็ก: รถบัสสกี ¥3,000, Resort Liner ¥5,000, JR ครึ่งราคา ราคารถรับส่งส่วนตัวและรถเช่าเป็นราคาอ้างอิงจากนิวชิโตเสะของ Niseko United
           </p>
+          <WinterSkiSameDayCards page="nisekoTransferTable" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              รถบัสรับส่งนิเซโกะ (ซัปโปโร/สนามบิน) →
-            </KlookLink>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               รถรับส่งส่วนตัวไปนิเซโกะ →
-            </KlookLink>
-            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              Klook eSIM ญี่ปุ่น →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
@@ -369,29 +377,45 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>ตารางเวลารถบัสซัปโปโร ⇔ นิเซโกะ ฤดูหนาว 2026-27</h3>
           <SimpleTable head={["เส้นทาง", "ออก", "ถึง", "ผู้ใหญ่เที่ยวเดียว"]} rows={sapporoBusRows} />
           <p className={styles.bodyText} style={note}>
-            ตรวจสอบล่าสุด: 2026-12-03 แหล่งข้อมูล: {ext(SKIBUS_URL, "ตารางเวลารถบัสสกีและ Kosoku Niseko-go 2026-27 ของ Niseko Bus")}; {ext(NU_SAPPORO_URL, "Niseko United (ภาษาอังกฤษ)")} จองรถบัสสกีผ่าน Chuo Bus Sapporo Terminal (0570-200-600) วันเริ่มและวันสิ้นสุดการให้บริการเปลี่ยนตามปริมาณหิมะ ตารางเวลาฤดูหนาวของ Kosoku Niseko-go เริ่มใช้ 11 ธันวาคม 2026 วันเสาร์อาทิตย์รถเที่ยวแรกขากลับถึงซัปโปโรเวลา 13:18 Niseko United เตือนว่าช่วงธันวาคมถึงมีนาคม หิมะตกหนักอาจทำให้รถบัสล่าช้าหรืองดเดินรถ
+            ตรวจสอบล่าสุด: 2026-12-11 แหล่งข้อมูล: {ext(SKIBUS_URL, "ตารางเวลารถบัสสกีและ Kosoku Niseko-go 2026-27 ของ Niseko Bus")}; {ext(SKIBUS_EN_URL, "หน้ารถบัสสกีของ Chuo Bus (ภาษาอังกฤษ)")}; {ext(NU_SAPPORO_URL, "Niseko United (ภาษาอังกฤษ)")} จองรถบัสสกีผ่าน Chuo Bus Sapporo Terminal (0570-200-600) วันเริ่มและวันสิ้นสุดการให้บริการเปลี่ยนตามปริมาณหิมะ ตารางเวลาฤดูหนาวของ Kosoku Niseko-go เริ่มใช้ 11 ธันวาคม 2026 วันเสาร์อาทิตย์รถเที่ยวแรกขากลับถึงซัปโปโรเวลา 13:18 Niseko United เตือนว่าช่วงธันวาคมถึงมีนาคม หิมะตกหนักอาจทำให้รถบัสล่าช้าหรืองดเดินรถ
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>การจอง</span>
+          <h2 className={styles.sectionTitle}>ต้องจองรถบัสซัปโปโร–นิเซโกะล่วงหน้าไหม?</h2>
+          <p className={styles.bodyText}>
+            รถบัสสกีฤดูหนาวและ Resort Liner ต้องจอง ส่วน Kosoku Niseko-go ไม่ต้องจอง รถบัสสกีรับเฉพาะผู้ที่จองไว้ (ขึ้นรถแล้วนั่งที่ไหนก็ได้) จองทางโทรศัพท์ที่ Chuo Bus Sapporo Terminal หรือผ่านแบบฟอร์มภาษาอังกฤษของ Chuo Bus ส่วน Resort Liner จองกับ Hokkaido Access Network และจอดเฉพาะจุดที่มีผู้จองไว้ Niseko United แนะนำให้จองล่วงหน้าอย่างน้อย 3 วัน และเร็วกว่านั้นถ้าเดินทางช่วงปลายธันวาคมถึงต้นมกราคม ซึ่งเป็นช่วงที่ที่นั่งเต็มเร็วที่สุด ค่ายกเลิกที่นั่ง Resort Liner คือ 30% เมื่อยกเลิก 7–2 วันก่อนเดินทาง 40% วันก่อนเดินทาง 50% ในวันเดินทาง และ 100% ถ้าไม่มาขึ้นรถ ถ้าจะเล่นสกีด้วย Chuo Bus มี <strong>Niseko All-Mountain Ski Bus Package</strong> คือรถบัสไปกลับจากซัปโปโรหรือนิวชิโตเสะพร้อมบัตร All-Mountain 1 วัน ราคา ¥17,000 (ผู้ใหญ่ 12 ธันวาคม – 22 มีนาคม) แพ็กเกจนี้จองผ่านแบบฟอร์มภาษาอังกฤษไม่ได้ ให้จองตั๋วไปกลับแล้วขอแพ็กเกจตอนชำระเงิน ส่วน Kosoku Niseko-go ไม่ต้องเตรียมอะไร ขึ้นรถที่หน้าสถานีซัปโปโรแล้วจ่ายตอนลงรถด้วยบัตร IC หรือเงินสด
+          </p>
+          <p className={styles.bodyText} style={note}>
+            ตรวจสอบล่าสุด: 2026-12-11 แหล่งข้อมูล: {ext(SKIBUS_EN_URL, "Chuo Bus รถบัสสกีชิโตเสะ/ซัปโปโร ⇔ นิเซโกะ และแพ็กเกจ (ภาษาอังกฤษ)")}; {ext(LINER_URL, "Hokkaido Access Network เงื่อนไขการยกเลิก")}; {ext(NU_SAPPORO_URL, "Niseko United (ภาษาอังกฤษ)")}
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>รถไฟ</span>
-          <h2 className={styles.sectionTitle}>มีรถไฟจากซัปโปโรไปนิเซโกะไหม?</h2>
+          <h2 className={styles.sectionTitle}>มีรถไฟตรงจากซัปโปโรไปนิเซโกะไหม?</h2>
           <p className={styles.bodyText}>
-            มี แต่ไม่มีขบวนตรง ต้องเปลี่ยนขบวนที่โอตารุ รถไฟเร็วจากซัปโปโรถึงโอตารุใช้เวลาราว 32 นาที จากนั้นนั่งรถไฟธรรมดาอีกราว 90 นาทีไปสถานีคุจจังและสถานีนิเซโกะ จากทั้งสองสถานีต้องนั่งรถบัสหรือแท็กซี่ต่อไปลานสกี Niseko United ระบุว่ารถไฟจากโอตารุไปนิเซโกะมีให้บริการไม่กี่เที่ยว จึงควรเช็กเวลาเปลี่ยนขบวนก่อนออกเดินทาง JR Hokkaido ไม่รับบัตร IC สำหรับการเดินทางไปคุจจังหรือนิเซโกะ ให้ซื้อตั๋วกระดาษหรือใช้{" "}
-            <Link href="/th/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass</Link> ตารางค่าโดยสารของ JR Hokkaido ไม่ระบุค่าโดยสารไปคุจจังและนิเซโกะ หน้านี้จึงไม่ระบุค่าโดยสารรถไฟ ถ้าหิมะตกหนัก ให้เช็ก{ext("https://www3.jrhokkaido.co.jp/webunkou/", "สถานะการเดินรถของ JR Hokkaido")}ก่อนออกเดินทาง
+            มีวันละ 1 ขบวน คือรถไฟเร็ว <strong>Niseko Liner</strong> ออกจากซัปโปโร 17:50 ถึงคุจจัง 19:52 <strong>รถไฟจากซัปโปโรไปนิเซโกะ</strong>ขบวนอื่นทั้งหมดต้องเปลี่ยนขบวนที่โอตารุ ซึ่งอยู่ห่างจากซัปโปโรราว 32 นาทีด้วย Rapid Airport และมีรถไฟวิ่งต่อไปคุจจังวันละ 12 ขบวน ใช้เวลาราว 1 ชั่วโมง 15 นาที รวมเวลารอแล้วทั้งเส้นทางใช้เวลาราว 2 ถึง 2.5 ชั่วโมง ค่าโดยสารผู้ใหญ่ไปคุจจัง ¥2,240 ไปสถานีนิเซโกะ ¥2,530 ถูกกว่ารถบัสเล็กน้อย แต่จากทั้งสองสถานีต้องต่อรถบัสประจำทางหรือแท็กซี่ไปลานสกี JR Hokkaido ไม่รับบัตร IC สำหรับการเดินทางไปคุจจังหรือนิเซโกะ ให้ซื้อตั๋วกระดาษหรือใช้{" "}
+            <Link href="/th/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass</Link> ถ้าหิมะตกหนัก ให้เช็ก{ext("https://www3.jrhokkaido.co.jp/webunkou/", "สถานะการเดินรถของ JR Hokkaido")}ก่อนออกเดินทาง
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>ตารางเวลารถไฟซัปโปโร ⇔ คุจจัง ธันวาคม 2026</h3>
+          <SimpleTable head={["ขบวน", "ออก", "ถึง", "ค่าโดยสารผู้ใหญ่"]} rows={trainRows} />
+          <p className={styles.bodyText} style={note}>
+            ตรวจสอบล่าสุด: 2026-12-11 แหล่งข้อมูล: {ext(JR_DOWN_URL, "ตารางเวลารถไฟ JR Hokkaido โอตารุ → Oshamambe")}; {ext(JR_UP_URL, "Oshamambe → โอตารุ")}; {ext(JR_FARE_URL, "ตารางค่าโดยสารสายหลักของ JR Hokkaido")} (91–100 กม. ¥2,240, 101–120 กม. ¥2,530); {ext(JR_IC_URL, "ประกาศเรื่องบัตร IC ของ JR Hokkaido (ภาษาอังกฤษ)")} เวลาตามตารางเดินรถเดือนธันวาคม 2026 และอาจเปลี่ยนเมื่อหิมะตกหนัก
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>จากสนามบิน</span>
-          <h2 className={styles.sectionTitle}>ถ้าเดินทางจากสนามบินนิวชิโตเสะโดยตรงล่ะ?</h2>
+          <h2 className={styles.sectionTitle}>เดินทางจากสนามบินนิวชิโตเสะไปนิเซโกะอย่างไร?</h2>
           <p className={styles.bodyText}>
-            นั่งรถบัสสกีจากสนามบินไปนิเซโกะได้โดยตรง ไม่ต้องเข้าเมืองซัปโปโรก่อน <strong>Hokkaido Resort Liner</strong> ให้บริการทุกวัน ตั้งแต่ 1 ธันวาคม 2026 ถึง 30 มีนาคม 2027 ราคา ¥6,000 (เด็ก ¥5,000) ถ้าวิ่งตรงใช้เวลาราว 2 ชั่วโมง 30 นาทีถึงลานจอดรถที่ 1 ของ Hirafu และนานขึ้นราว 10 นาทีถ้าแวะ Rusutsu <strong>รถบัสสกีนิเซโกะ</strong>ออกจากอาคารผู้โดยสารภายในประเทศ (จุดขึ้นรถบัสหมายเลข 8) วันละ 4 เที่ยว ตั้งแต่ 12 ธันวาคม 2026 ถึง 22 มีนาคม 2027 ราคา ¥6,000 และแวะพักระหว่างทาง ควรเผื่อเวลาอย่างน้อย 45 นาทีหลังเที่ยวบินภายในประเทศลงจอด และ 90 นาทีหลังเที่ยวบินระหว่างประเทศ เพราะ Resort Liner ระบุว่ารถจะไม่รอผู้โดยสาร ถ้าจะพักในเมืองซัปโปโรก่อน 1 คืน ดูการเดินทางจากสนามบินเข้าเมืองได้ใน{" "}
+            นั่งรถบัสสกีที่จองไว้ตรงจากสนามบิน ไม่ต้องเข้าเมืองซัปโปโรก่อน <strong>Hokkaido Resort Liner</strong> ให้บริการทุกวัน ตั้งแต่ 1 ธันวาคม 2026 ถึง 30 มีนาคม 2027 ราคา ¥6,000 (เด็ก ¥5,000) ถ้าวิ่งตรงใช้เวลาราว 2 ชั่วโมง 30 นาทีถึงลานจอดรถที่ 1 ของ Hirafu และนานขึ้นราว 10 นาทีถ้าแวะ Rusutsu <strong>รถบัสสกีนิเซโกะ</strong>ออกจากอาคารผู้โดยสารภายในประเทศ (จุดขึ้นรถบัสหมายเลข 8) วันละ 4 เที่ยว ตั้งแต่ 12 ธันวาคม 2026 ถึง 22 มีนาคม 2027 ราคา ¥6,000 และแวะพักระหว่างทาง ควรเผื่อเวลาอย่างน้อย 45 นาทีหลังเที่ยวบินภายในประเทศลงจอด และ 90 นาทีหลังเที่ยวบินระหว่างประเทศ เพราะ Resort Liner ระบุว่ารถจะไม่รอผู้โดยสาร ถ้าจะพักในเมืองซัปโปโรก่อน 1 คืน ดูการเดินทางจากสนามบินเข้าเมืองได้ใน{" "}
             <Link href="/th/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>สนามบินนิวชิโตเสะไปซัปโปโร</Link>
           </p>
           <SimpleTable head={["เส้นทาง", "ออก", "ถึง", "ผู้ใหญ่เที่ยวเดียว"]} rows={airportBusRows} />
           <p className={styles.bodyText} style={note}>
-            ตรวจสอบล่าสุด: 2026-12-03 แหล่งข้อมูล: {ext(SKIBUS_URL, "ตารางเวลารถบัสสกีของ Niseko Bus")}; {ext(LINER_URL, "Hokkaido Access Network สนามบิน ⇔ Rusutsu/นิเซโกะ")}
+            ตรวจสอบล่าสุด: 2026-12-11 แหล่งข้อมูล: {ext(SKIBUS_URL, "ตารางเวลารถบัสสกีของ Niseko Bus")}; {ext(LINER_URL, "Hokkaido Access Network สนามบิน ⇔ Rusutsu/นิเซโกะ")}
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -409,9 +433,9 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>สัมภาระ</span>
-          <h2 className={styles.sectionTitle}>นำอุปกรณ์สกีขึ้นรถบัสได้ไหม?</h2>
+          <h2 className={styles.sectionTitle}>ไปนิเซโกะจากซัปโปโรพร้อมกระเป๋าสกี วิธีไหนดีที่สุด?</h2>
           <p className={styles.bodyText}>
-            นำอุปกรณ์สกีขึ้นรถบัสสกีได้ โดยใส่กระเป๋าไว้ใต้ท้องรถ Resort Liner ของ Hokkaido Access Network ให้ใส่ชุดอุปกรณ์สกีกับกระเป๋าสัมภาระอีก 1 ใบต่อคน สกีและสโนว์บอร์ดต้องใส่กระเป๋าสกีหรือเคส และห้ามสวมรองเท้าสกีขณะขึ้นรถ หน้าจอง <K href={SHUTTLE_URL}>รถบัสรับส่งนิเซโกะ</K> ของ Klook ก็นำสัมภาระขึ้นรถได้ในปริมาณเท่ากัน คือสกีหรือสโนว์บอร์ดกับกระเป๋า 1 ใบ Kosoku Niseko-go ของ Chuo Bus ให้ใส่กระเป๋าใหญ่ใต้ท้องรถ แต่เป็นรถบัสประจำทาง ถ้าทุกคนในกลุ่มมีกระเป๋าสโนว์บอร์ดและกระเป๋าเดินทาง การจอง<K href={CAR_URL}>รถส่วนตัว</K>ที่ออกตามเวลาที่เลือกเองจะสะดวกกว่า ราคาอ้างอิงของ Niseko United สำหรับรถรับส่งส่วนตัวจากสนามบินเริ่มต้น ¥25,000 ต่อคัน ถ้านั่งรถไฟ ต้องถือสัมภาระทั้งหมดเองตอนเปลี่ยนขบวนที่โอตารุ
+            รถบัสสกีที่จองไว้หรือ Resort Liner ใส่สกีในกระเป๋าไว้ใต้ท้องรถ และรถจอดที่โรงแรมใน Hirafu และ Niseko Village จึงไม่ต้องถือสัมภาระผ่านสถานีใด ๆ Resort Liner ของ Hokkaido Access Network ให้ใส่ชุดอุปกรณ์สกีกับกระเป๋าสัมภาระอีก 1 ใบต่อคน สกีและสโนว์บอร์ดต้องใส่กระเป๋าสกีหรือเคส และห้ามสวมรองเท้าสกีขณะขึ้นรถ หน้าจอง <K href={SHUTTLE_URL}>รถบัสรับส่งนิเซโกะ</K> ของ Klook ก็นำสัมภาระขึ้นรถได้ในปริมาณเท่ากัน คือสกีหรือสโนว์บอร์ดกับกระเป๋า 1 ใบ Kosoku Niseko-go ของ Chuo Bus ให้ใส่กระเป๋าใหญ่ใต้ท้องรถ แต่เป็นรถบัสประจำทาง ถ้าทุกคนในกลุ่มมีกระเป๋าสโนว์บอร์ดและกระเป๋าเดินทาง การจอง<K href={CAR_URL}>รถส่วนตัว</K>ที่ออกตามเวลาที่เลือกเองจะสะดวกกว่า ราคาอ้างอิงของ Niseko United สำหรับรถรับส่งส่วนตัวจากสนามบินเริ่มต้น ¥25,000 ต่อคัน ถ้านั่งรถไฟ ต้องถือสัมภาระทั้งหมดเองตอนเปลี่ยนขบวนที่โอตารุ และอีกครั้งจากสถานีคุจจังไปขึ้นรถบัสหรือแท็กซี่
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

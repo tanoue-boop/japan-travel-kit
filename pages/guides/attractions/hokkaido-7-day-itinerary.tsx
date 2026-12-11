@@ -1409,7 +1409,8 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             the arrival day itself — train, airport bus, taxi or a booked car, with the last departures — see{" "}
             <Link href="/guides/transport/new-chitose-airport-to-sapporo">New Chitose Airport to Sapporo</Link>; the
             ski version of the week starts with the{" "}
-            <Link href="/guides/transport/sapporo-to-niseko-transfer">Niseko transfer</Link>.
+            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus</Link> (or the JR train via
+            Otaru).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrHokkaidoRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -174,7 +174,7 @@ const faqItems = [
 ];
 
 const related = [
-  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle (Winter 2026-27)" },
+  { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko Bus vs Train vs Shuttle (2026-27 Fares)" },
   { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours (2027): Transfers, Lessons & 4 Areas" },
   { href: "/guides/attractions/where-to-stay-in-niseko", title: "Where to Stay in Niseko 2026-27: Hirafu, Village or Kutchan" },
@@ -415,7 +415,7 @@ export default function Niseko5DayItineraryPage({ updated }: { updated: PageUpda
             and {ext(NISEKOBUS_URL, "nisekobus.co.jp")} (ski bus season 12 Dec – 22 Mar). Ski bus departure and
             arrival times from the operator&apos;s timetable PDF, read 28 November 2026. Every option, including the
             no-booking train via Otaru, is compared in{" "}
-            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo and New Chitose to Niseko</Link>.
+            <Link href="/guides/transport/sapporo-to-niseko-transfer">Sapporo to Niseko bus vs train</Link>.
           </p>
           <CtaRow>
             <K href={nisekoResortShuttleBus.url}>Book the New Chitose → Niseko shuttle →</K>

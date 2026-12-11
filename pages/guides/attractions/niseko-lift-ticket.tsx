@@ -201,7 +201,7 @@ export default function NisekoLiftTicketPage({ updated }: { updated: PageUpdated
                 Last checked: 2026-12-11. Counter prices. Niseko United says single-resort passes are not valid on the
                 Niseko United Shuttle. Sources: {ext(OFFICIAL, "niseko.ne.jp/en/lift/")},{" "}
                 {ext(HANAZONO, "hanazononiseko.com lift tickets")}, {ext(ANNUPURI, "annupuri.info/en/lift-tickets/")}.
-                Getting there: <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>Sapporo to Niseko transfer</Link>;
+                Getting there: <Link href="/guides/transport/sapporo-to-niseko-transfer" style={linkStyle}>Sapporo to Niseko bus or train</Link>;
                 which village to sleep in: <Link href="/guides/attractions/where-to-stay-in-niseko" style={linkStyle}>where to stay in Niseko</Link>;
                 lessons and guided days: <Link href="/guides/attractions/niseko-ski-tours" style={linkStyle}>Niseko ski tours</Link>.
               </>

@@ -17,6 +17,7 @@ import {
   nisekoHirafuLiftPassBusTour,
   rusutsuResortShuttleBus,
   japanWinterStayAreas,
+  tokyoHotelAirportLuggageDelivery,
   type KlookSameDayCard,
 } from "../lib/klook-links";
 import { teineBusLiftTicket } from "../lib/klook-links-a35";
@@ -47,7 +48,7 @@ import type { Locale } from "../lib/i18n";
  * shuttle booked at 5.00% on 7 Dec. The six new listings were live in the www.klook.com
  * search index on 8 Dec 2026.
  */
-type Page = "winter" | "niseko" | "hokkaido7" | "chitose" | "nisekoTransfer" | "nisekoLift" | "nisekoLiftTable" | "hakuba" | "gala";
+type Page = "winter" | "niseko" | "hokkaido7" | "chitose" | "nisekoTransfer" | "nisekoTransferTable" | "nisekoLift" | "nisekoLiftTable" | "hakuba" | "gala";
 type Text = { kind: string; label: string; why: string; ctaLabel: string };
 type Product = { url: string; text: Record<Locale, Text> };
 
@@ -213,6 +214,29 @@ const P: Record<string, Product> = {
       th: { kind: "โรงแรม", label: "โรงแรมในนิเซโกะ", ctaLabel: "ดูโรงแรมนิเซโกะ →", why: "Grand Hirafu, Hanazono และ Niseko Village ต่างมีโรงแรมติดลิฟต์ ฐานที่พักเป็นตัวตัดสินว่าบัตร Hirafu + Hanazono ที่ถูกกว่าเพียงพอหรือไม่" },
     },
   },
+  // jtk-20261211-R07: the same 82391 listing (booked 7 Dec), worded for a reader leaving from Sapporo.
+  nisekoShuttleSapporo: {
+    url: nisekoResortShuttleBus.url,
+    text: {
+      en: { kind: "Shuttle", label: "Niseko shuttle bus (Sapporo / New Chitose)", ctaLabel: "Check the Niseko shuttle →", why: "A booked coach seat from Sapporo or New Chitose Airport to Niseko, with ski equipment and one piece of luggage per person in the booking." },
+      ko: { kind: "셔틀", label: "니세코 셔틀버스(삿포로·신치토세)", ctaLabel: "니세코 셔틀 보기 →", why: "삿포로 또는 신치토세 공항에서 니세코까지 좌석을 예약하는 버스로, 스키 장비와 1인 1개 짐이 예약에 포함됩니다." },
+      "zh-tw": { kind: "接駁巴士", label: "二世谷接駁巴士（札幌／新千歲）", ctaLabel: "查看二世谷接駁 →", why: "從札幌或新千歲機場到二世谷的預約制巴士，預訂已含滑雪裝備與每人 1 件行李。" },
+      "zh-cn": { kind: "接驳巴士", label: "二世谷接驳巴士（札幌／新千岁）", ctaLabel: "查看二世谷接驳 →", why: "从札幌或新千岁机场到二世谷的预约制巴士，可携带滑雪装备及每人 1 件行李。" },
+      th: { kind: "รถรับส่ง", label: "รถบัสรับส่งนิเซโกะ (ซัปโปโร/นิวชิโตเสะ)", ctaLabel: "ดูรถรับส่งนิเซโกะ →", why: "จองที่นั่งรถบัสจากซัปโปโรหรือสนามบินนิวชิโตเสะไปนิเซโกะ รวมอุปกรณ์สกีและกระเป๋า 1 ใบต่อคนในการจอง" },
+    },
+  },
+  // jtk-20261211-R07: Klook's Tokyo hotel ⇔ Narita / Haneda delivery (27664, 5%) — for the Tokyo nights
+  // either side of a Niseko trip; no Klook listing delivers to Hokkaido.
+  tokyoLuggage: {
+    url: tokyoHotelAirportLuggageDelivery.url,
+    text: {
+      en: { kind: "Luggage delivery", label: "Luggage delivery (Tokyo hotel ⇔ Narita / Haneda)", ctaLabel: "Check hotel ⇔ airport delivery →", why: "For Tokyo nights before or after Niseko: the city suitcase goes between the Tokyo hotel and Haneda or Narita, so the bus to Niseko carries only the ski bag. Limits are per bag — check a ski bag against the listing." },
+      ko: { kind: "짐 배송", label: "짐 배송(도쿄 호텔 ⇔ 나리타·하네다)", ctaLabel: "호텔 ⇔ 공항 배송 보기 →", why: "니세코 앞뒤로 도쿄에 묵는다면 도시용 캐리어를 도쿄 호텔과 하네다·나리타 사이로 보내고, 니세코 버스에는 스키 가방만 싣습니다. 크기 제한은 가방별이니 스키 가방이 되는지 상품 페이지에서 확인하세요." },
+      "zh-tw": { kind: "行李配送", label: "行李配送（東京飯店 ⇔ 成田／羽田）", ctaLabel: "查看飯店 ⇔ 機場配送 →", why: "二世谷前後若在東京過夜，城市用的行李箱可在東京飯店與羽田或成田之間配送，去二世谷的巴士只帶滑雪袋。尺寸限制按件計算，請先在商品頁確認滑雪袋是否適用。" },
+      "zh-cn": { kind: "行李配送", label: "行李配送（东京酒店 ⇔ 成田／羽田）", ctaLabel: "查看酒店 ⇔ 机场配送 →", why: "二世谷前后若在东京过夜，城市用的行李箱可在东京酒店与羽田或成田之间配送，去二世谷的巴士只带滑雪袋。尺寸限制按件计算，请先在商品页确认滑雪袋是否适用。" },
+      th: { kind: "ส่งกระเป๋า", label: "ส่งกระเป๋า (โรงแรมในโตเกียว ⇔ นาริตะ/ฮาเนดะ)", ctaLabel: "ดูบริการส่งกระเป๋าโรงแรม ⇔ สนามบิน →", why: "ถ้าพักโตเกียวก่อนหรือหลังนิเซโกะ ส่งกระเป๋าเดินทางระหว่างโรงแรมในโตเกียวกับฮาเนดะหรือนาริตะได้ รถบัสไปนิเซโกะจึงมีแค่กระเป๋าสกี ขนาดจำกัดต่อใบ ควรเช็กกระเป๋าสกีกับหน้าสินค้าก่อน" },
+    },
+  },
   esim: {
     url: klookEsim.url,
     text: {
@@ -233,6 +257,9 @@ const CARDS: Record<Page, string[]> = {
   // the 6.5% lift + rental and the 20% eSIM; Rusutsu kept, the Teine city day dropped.
   chitose: ["nisekoShuttle", "nisekoSet", "esim", "rusutsuShuttle"],
   nisekoTransfer: ["nisekoLiftBus", "nisekoRental"],
+  // jtk-20261211-R07: directly under the Sapporo-to-Niseko comparison table — the shuttle that booked
+  // on 7 Dec (5%), lift + rental (6.5%), Niseko hotels (6.5%), luggage delivery (5%) and eSIM (20%).
+  nisekoTransferTable: ["nisekoShuttleSapporo", "nisekoSet", "nisekoHotels", "tokyoLuggage", "esim"],
   nisekoLift: ["nisekoShuttle", "nisekoRental", "nisekoLiftBus"],
   // jtk-20261211-R04: directly under the niseko-lift-ticket price table — lift + rental (6.5%), the
   // New Chitose / Sapporo shuttle that booked on 7 Dec (5%), Niseko hotels (6.5%) and eSIM (20%).
@@ -276,6 +303,13 @@ const HEADING: Record<Page, Record<Locale, string>> = {
     "zh-tw": "從札幌去二世谷滑雪：含巴士的一日纜車券與裝備租借",
     "zh-cn": "从札幌去二世谷滑雪：含巴士的一日缆车券与装备租赁",
     th: "เล่นสกีนิเซโกะจากซัปโปโร: ตั๋วลิฟต์พร้อมรถบัสและการเช่าอุปกรณ์",
+  },
+  nisekoTransferTable: {
+    en: "Picked Your Bus? Book the Shuttle, Lift + Rental, Hotel and Data",
+    ko: "버스를 정했다면: 셔틀, 리프트＋렌털, 호텔, 데이터",
+    "zh-tw": "選好巴士後：接駁、纜車＋租借、飯店與上網",
+    "zh-cn": "选好巴士后：接驳、缆车＋租赁、酒店与上网",
+    th: "เลือกรถบัสแล้ว: จองรถรับส่ง ลิฟต์ + เช่าอุปกรณ์ โรงแรม และเน็ตมือถือ",
   },
   nisekoLift: {
     en: "With the Lift Pass: the Airport Coach, the Rental and the Sapporo Day Option",
@@ -378,7 +412,7 @@ export default function WinterSkiSameDayCards({ page }: { page: Page }) {
     <KlookSameDayCards
       heading={HEADING[page][locale]}
       cards={cards}
-      adPlacement={page === "nisekoLiftTable" ? "lift-table" : "ski-same-day"}
+      adPlacement={page === "nisekoLiftTable" ? "lift-table" : page === "nisekoTransferTable" ? "transfer-table" : "ski-same-day"}
       footnote={footnote(page, locale)}
     />
   );

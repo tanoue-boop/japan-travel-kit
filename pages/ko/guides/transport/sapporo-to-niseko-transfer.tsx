@@ -43,15 +43,18 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 // use for this trip (livejapan.com/ko "신치토세 공항에서 니세코 스키장까지 가는 방법을 버스, 렌트카,
 // 전철, 택시별로 정리"). Place names follow /ko/guides/attractions/niseko-lift-ticket (히라후, 굿찬).
 // No Klook ad id: the spare list in data/klook-adids.json was empty on 4 Dec 2026.
+// Updated to mirror the English page as of 2026-12-11 (task jtk-20261211-R07): JR fares ¥2,240 /
+// ¥2,530 from JR Hokkaido's trunk-line table, the Sapporo ⇔ Kutchan train table, the booking section,
+// question-form H2s, the table-side same-day cards and the English page's five FAQ.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/sapporo-to-niseko-transfer";
-const TITLE = "삿포로에서 니세코 가는 법 2026-27: 버스, JR, 셔틀 비교";
-const H1 = "삿포로에서 니세코 가는 법 2026-27: 버스, JR 열차, 셔틀 비교";
+const TITLE = "삿포로에서 니세코 버스·기차·셔틀 2026-27 요금";
+const H1 = "삿포로에서 니세코 버스·기차·셔틀 비교 (2026-27 요금)";
 const DESC =
-  "삿포로 니세코 버스: 스키 버스 ¥6,000, 3시간 6분(스키 짐칸), 주오버스 굿찬까지 ¥2,320 예약 불필요, 오타루 환승 JR, 전용 차량 약 2시간.";
+  "삿포로에서 니세코: 스키 버스 ¥6,000(3시간 6분), 주오버스 굿찬 ¥2,320(예약 불필요), JR 오타루 환승 ¥2,240(약 2시간).";
 
-const CHECKED = dateLabel("2026-12-03", LOCALE);
+const CHECKED = dateLabel("2026-12-11", LOCALE);
 
 const SKIBUS_URL = "https://www.nisekobus.co.jp/timetable/";
 const KOSOKU_URL = "https://www.chuo-bus.co.jp/highway/?t=26&ope=list&o=1";
@@ -60,7 +63,10 @@ const LINER_SAPPORO_URL = "https://www.access-n.jp/winter2026/skibus/detail/sapp
 const NU_URL = "https://www.niseko.ne.jp/en/getting-to-niseko/";
 const NU_SAPPORO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const JR_IC_URL = "https://www.jrhokkaido.co.jp/CM/Info/notice_en/pdf/ic_card_202408_en.pdf";
-const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/01.pdf";
+const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/06.pdf";
+const JR_DOWN_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2851";
+const JR_UP_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2850";
+const SKIBUS_EN_URL = "https://teikan.chuo-bus.co.jp/en/course/7768";
 
 const SHUTTLE_URL = klookFor(nisekoResortShuttleBus.url, LOCALE);
 const CAR_URL = klookFor(hokkaidoPrivateCarCharterNiseko.url, LOCALE);
@@ -105,7 +111,7 @@ const modeRows: ModeRow[] = [
     skis: "스키 장비 + 일반 수하물 1개, 스키는 가방이나 케이스에 넣어야 하며 스키 부츠를 신고 탑승할 수 없음",
   },
   {
-    mode: "최저 요금: 주오버스 고속 니세코호(삿포로역 앞 출발)",
+    mode: "환승 없이 가장 저렴: 주오버스 고속 니세코호(삿포로역 앞 출발)",
     time: "굿찬까지 2시간 39분, 이로하까지 3시간 12분",
     fare: "굿찬까지 ¥2,320, 이로하까지 ¥2,820",
     runs: "하루 3편(8:35, 10:35, 13:35), 연중 운행",
@@ -113,12 +119,12 @@ const modeRows: ModeRow[] = [
     skis: "큰 짐은 짐칸에 싣습니다. 히라후에는 정차하지 않음",
   },
   {
-    mode: "JR 열차, 오타루에서 환승해 굿찬역 또는 니세코역까지",
-    time: "약 32분 + 약 90분, 오타루 대기 시간 별도",
-    fare: "JR 홋카이도 운임표에 해당 구간 요금 미표기. 홋카이도 레일패스로 이용 가능",
-    runs: "오타루 이후 운행 횟수 적음",
+    mode: "최저 요금: JR 열차, 오타루에서 환승해 굿찬역 또는 니세코역까지",
+    time: "환승 포함 굿찬까지 약 2~2.5시간, 니세코 라이너는 2시간 2분",
+    fare: "굿찬까지 ¥2,240, 니세코역까지 ¥2,530. 홋카이도 레일패스로 이용 가능",
+    runs: "오타루 → 굿찬 하루 12편, 연중 운행. 직통 1편(니세코 라이너, 삿포로 17:50)",
     booking: "필요 없음, 종이 승차권 구매(굿찬, 니세코까지 IC 카드 사용 불가)",
-    skis: "환승 시 수하물을 직접 들고 이동",
+    skis: "환승 시 수하물을 직접 들고 이동, 역에서 스키장까지는 버스나 택시",
   },
   {
     mode: "가장 빠름: 전용 차량",
@@ -144,6 +150,14 @@ const sapporoBusRows = [
   ["삿포로역 앞 → 굿찬(고속 니세코호, 예약 불필요)", "8:35, 10:35, 13:35", "11:14, 13:14, 16:14(이로하 11:47, 13:47, 16:47)", "¥2,320(이로하까지 ¥2,820)"],
 ];
 
+// JR Hokkaido, Hakodate Line, December 2026 timetable (as on the English page).
+const trainRows = [
+  ["삿포로 → 굿찬 직통(쾌속 니세코 라이너)", "17:50", "19:52", "¥2,240"],
+  ["오타루 → 굿찬(오타루에서 환승)", "6:13, 8:06, 9:36, 10:59, 12:24, 13:49, 15:36, 17:46, 18:43, 19:30, 21:35, 22:30", "7:44, 9:23, 10:52, 12:15, 13:51, 15:07, 16:50, 19:02, 19:52, 20:47, 22:49, 23:45", "삿포로에서 ¥2,240"],
+  ["굿찬 → 삿포로 직통", "6:19; 니세코 라이너 6:56(니세코역 6:38)", "8:18; 8:50", "¥2,240"],
+  ["굿찬 → 오타루(삿포로행 환승)", "5:19, 8:01, 9:34, 11:46, 12:55, 14:09, 16:21, 17:44, 18:32, 19:28, 21:40", "6:34, 9:17, 10:47, 13:01, 14:09, 15:26, 17:36, 19:02, 19:49, 20:44, 22:50", "삿포로까지 ¥2,240"],
+];
+
 const airportBusRows = [
   ["신치토세 공항(국내선) → 히라후", "10:00, 13:40, 14:40, 15:30", "13:33, 17:13, 18:13, 19:03", "¥6,000"],
   ["히라후 → 신치토세 공항(국내선)", "8:00, 9:00, 10:00, 15:30", "11:28, 12:28, 13:28, 18:58", "¥6,000"],
@@ -155,20 +169,20 @@ const faqItems: FaqItem[] = [
     a: `두 가지 방법이 있습니다. 예약제 니세코 스키 버스(주오버스)는 삿포로역 북쪽 출구에서 7:50과 9:20에 출발해 3시간 6분 후 히라후에 도착하며, 요금은 ¥6,000이고 2026년 12월 12일부터 2027년 3월 22일까지 운행합니다. 홋카이도 리조트 라이너는 매일 삿포로 호텔에서 승객을 태우며 요금은 ¥6,000입니다. 예약 없이 타려면 하루 3편 운행하는 주오버스 고속 니세코호를 이용하세요. 굿찬까지 2시간 39분, ¥2,320이고 이로하까지는 ¥2,820입니다. ${CHECKED} 확인.`,
   },
   {
-    q: "삿포로에서 니세코까지 열차가 있나요?",
-    a: "있습니다. 오타루에서 환승해야 합니다. 오타루까지 약 32분, 이어서 보통열차로 약 90분 가면 굿찬역 또는 니세코역에 도착하며, 스키장까지는 버스나 택시로 이동합니다. 오타루에서 니세코 방면으로 가는 열차는 운행 횟수가 적고, 굿찬과 니세코까지는 IC 카드를 사용할 수 없습니다. 홋카이도 레일패스로 이용할 수 있습니다.",
+    q: "삿포로에서 니세코까지 직통 열차가 있나요?",
+    a: `하루 1편 있습니다. 쾌속 니세코 라이너가 삿포로를 17:50에 출발해 굿찬에 19:52에 도착합니다. 그 밖의 삿포로발 니세코 방면 열차는 모두 오타루(삿포로에서 약 32분)에서 환승하며, 오타루에서 굿찬까지 하루 12편이 약 1시간 15분에 운행합니다. 운임은 굿찬까지 ¥2,240, 니세코역까지 ¥2,530이고, IC 카드는 사용할 수 없으며 홋카이도 레일패스로 탈 수 있습니다. 두 역 모두 스키장까지는 버스나 택시로 이동합니다. ${CHECKED} 확인.`,
   },
   {
-    q: "신치토세 공항에서 니세코까지 직행 버스가 있나요?",
-    a: "있습니다. 겨울에만 운행하며 두 버스 모두 예약이 필요합니다. 홋카이도 리조트 라이너(2026년 12월 1일~2027년 3월 30일, 직행 운행 시 히라후까지 약 2시간 30분)와 니세코 스키 버스(2026년 12월 12일~2027년 3월 22일, 국내선 터미널에서 하루 4편)입니다. 두 버스 모두 편도 ¥6,000입니다. 국내선으로 도착하면 45분, 국제선으로 도착하면 90분 이상 여유를 두고 버스를 예약하세요.",
+    q: "삿포로–니세코 버스는 예약해야 하나요?",
+    a: "겨울 스키 버스와 홋카이도 리조트 라이너는 예약해야 합니다. 두 버스 모두 예약제이며, Niseko United는 최소 3일 전, 12월 하순~1월 초순에는 더 일찍 예약하라고 안내합니다. 주오버스의 연중 운행 고속 니세코호는 예약을 받지 않으므로 삿포로역 앞에서 타고 내릴 때 요금을 내면 됩니다. 홋카이도 액세스 네트워크의 취소 수수료는 7~2일 전 30%, 전날 40%, 당일 50%입니다.",
   },
   {
-    q: "니세코행 버스에 스키를 실을 수 있나요?",
-    a: "스키 버스라면 가능합니다. 리조트 라이너는 1인당 스키 장비와 일반 수하물 1개를 짐칸에 실을 수 있고, 스키와 보드는 가방이나 케이스에 넣어야 하며, 스키 부츠를 신고 탑승할 수 없습니다. 주오버스 고속 니세코호는 큰 짐을 짐칸에 싣습니다.",
+    q: "스키 가방이 있다면 삿포로에서 니세코까지 어떻게 가는 게 가장 좋나요?",
+    a: "예약제 스키 버스나 리조트 라이너가 가장 좋습니다. 케이스에 넣은 스키나 보드는 1인당 일반 수하물 1개와 함께 짐칸에 실으며, 버스는 히라후와 니세코 빌리지의 호텔 앞에 정차합니다. 스키 부츠를 신고 탑승할 수는 없습니다. 일행이 각자 보드 가방을 가지고 있다면 전용 차량이 편합니다. 열차를 이용하면 오타루 환승 때와 굿찬역에서 내린 뒤에도 모든 짐을 직접 들고 이동해야 합니다.",
   },
   {
-    q: "니세코 스키 버스는 얼마나 일찍 예약해야 하나요?",
-    a: "Niseko United는 최소 3일 전에 예약하고, 좌석이 가장 빨리 매진되는 12월 하순~1월 초순에는 더 일찍 예약하라고 안내합니다. 홋카이도 액세스 네트워크의 취소 수수료는 7~2일 전 30%, 전날 40%, 당일 50%, 사전 연락 없이 탑승하지 않으면 100%입니다.",
+    q: "신치토세 공항에서 니세코까지 어떻게 가나요?",
+    a: "겨울에만 운행하는 직행 스키 버스를 미리 예약해 타면 됩니다. 홋카이도 리조트 라이너(2026년 12월 1일~2027년 3월 30일 매일, 직행 운행 시 히라후까지 약 2시간 30분) 또는 니세코 스키 버스(2026년 12월 12일~2027년 3월 22일, 국내선 터미널에서 하루 4편)입니다. 두 버스 모두 편도 ¥6,000입니다. 국내선으로 도착하면 45분, 국제선으로 도착하면 90분 이상 여유를 두세요.",
   },
 ];
 
@@ -200,7 +214,7 @@ const tripPrepItems = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "삿포로에서 니세코 가는 법" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "삿포로에서 니세코 버스·기차·셔틀" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -262,7 +276,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             삿포로에서 니세코까지 가는 모든 버스, 오타루를 거치는 JR 열차, 전용 차량을 비교합니다. 겨울철 운행 시간표, 편도 요금, 하루 운행 횟수, 예약 규정, 스키 장비 수하물 규정까지 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel} 업데이트`, "운영사가 발표한 2026-27 겨울 시간표", "클룩 가격은 날짜별로 확인"].map((t) => (
+            {[`${updatedLabel} 업데이트`, "운영사가 발표한 2026-27 겨울 시간표", "JR 운임은 JR 홋카이도 운임표 기준"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -289,7 +303,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>가장 저렴한 방법</p>
-                <p className={styles.verdictStatValue}>주오버스 ¥2,320, 2시간 39분</p>
+                <p className={styles.verdictStatValue}>JR ¥2,240, 오타루 경유 약 2시간</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>짐이 많다면</p>
@@ -297,7 +311,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
               </div>
             </div>
             <p className={styles.verdictText}>
-              삿포로에서 니세코까지 가장 저렴하게 갈 수 있는 <strong>삿포로 니세코 버스</strong>는 주오버스 고속 니세코호입니다. 굿찬까지 <strong>¥2,320</strong>, <strong>2시간 39분</strong>이 걸리며 하루 3회 운행하고 예약은 필요 없습니다. 스키 장비와 캐리어를 가지고 간다면 겨울 <strong>스키 버스</strong>를 예약하세요. 삿포로역에서 히라후 지역 호텔 정류장까지 <strong>¥6,000</strong>, <strong>3시간 6분</strong>이며(2026년 12월 12일~2027년 3월 22일), 삿포로 호텔에서 출발하는 홋카이도 리조트 라이너도 ¥6,000입니다. 가장 빠른 방법은 약 2~2.5시간 걸리는 전용 차량입니다. <strong>삿포로에서 니세코까지 JR 열차</strong>로 이동하려면 오타루에서 환승해야 하며(약 32분 + 90분) 하루 운행 횟수가 적습니다. 주오버스, 니세코 버스, 홋카이도 액세스 네트워크, Niseko United 기준이며 {CHECKED}에 확인했습니다.
+              <strong>삿포로 니세코 버스</strong>는 예약제 겨울 스키 버스(주오버스, 2026년 12월 12일~2027년 3월 22일)나 삿포로 호텔에서 출발하는 홋카이도 리조트 라이너로 히라후까지 <strong>3시간 6분</strong>, <strong>¥6,000</strong>이고, 예약 없이 하루 3편 운행하는 주오버스 고속 니세코호로는 굿찬까지 <strong>2시간 39분</strong>, <strong>¥2,320</strong>입니다. <strong>삿포로에서 니세코 기차</strong>는 굿찬까지 <strong>¥2,240</strong>이며 오타루 환승을 포함해 약 <strong>2~2.5시간</strong> 걸립니다(직통 니세코 라이너는 하루 1편, 17:50 출발). 가장 빠른 방법은 숙소 앞까지 약 2~2.5시간 걸리는 전용 차량입니다(Niseko United가 안내하는 신치토세 공항 출발 요금은 차량 1대당 ¥25,000부터). 스키 장비와 캐리어가 있다면 스키 버스를 예약하세요. 주오버스, 니세코 버스, 홋카이도 액세스 네트워크, JR 홋카이도, Niseko United 기준이며 {CHECKED}에 확인했습니다.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               이동보다 스키 투어와 강습을 비교하고 싶다면{" "}
@@ -339,17 +353,12 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}
           />
           <p className={styles.bodyText} style={note}>
-            최종 확인: 2026-12-03. 출처: {ext(KOSOKU_URL, "홋카이도 주오버스 고속 니세코호")}, {ext(SKIBUS_URL, "니세코 버스 겨울 시간표")}, {ext(LINER_SAPPORO_URL, "홋카이도 액세스 네트워크 삿포로 ⇔ 루스츠/니세코")}, {ext(NU_SAPPORO_URL, "Niseko United 신치토세 공항/삿포로 출발 안내(영어)")}, {ext(NU_URL, "Niseko United 니세코 가는 법(영어)")}, {ext(JR_IC_URL, "JR 홋카이도 IC 카드 안내(영어)")}, {ext(JR_FARE_URL, "JR 홋카이도 주요 구간 운임")}(굿찬과 니세코는 없음). 어린이 요금은 스키 버스 ¥3,000, 리조트 라이너 ¥5,000입니다. 전용 차량과 렌터카 요금은 Niseko United가 안내하는 신치토세 공항 출발 기준 금액입니다.
+            최종 확인: 2026-12-11. 출처: {ext(KOSOKU_URL, "홋카이도 주오버스 고속 니세코호")}, {ext(SKIBUS_EN_URL, "주오버스 지토세·삿포로 ⇔ 니세코 스키 버스(영어)")}, {ext(SKIBUS_URL, "니세코 버스 겨울 시간표")}, {ext(LINER_SAPPORO_URL, "홋카이도 액세스 네트워크 삿포로 ⇔ 루스츠/니세코")}, {ext(NU_SAPPORO_URL, "Niseko United 신치토세 공항/삿포로 출발 안내(영어)")}, {ext(NU_URL, "Niseko United 니세코 가는 법(영어)")}, {ext(JR_FARE_URL, "JR 홋카이도 간선 운임표")}(삿포로–굿찬 93.0km, 91~100km 구간), {ext(JR_DOWN_URL, "JR 홋카이도 시간표 오타루 → 오샤만베")}, {ext(JR_IC_URL, "JR 홋카이도 IC 카드 안내(영어)")}. 어린이 요금은 스키 버스 ¥3,000, 리조트 라이너 ¥5,000, JR은 성인 요금의 절반입니다. 전용 차량과 렌터카 요금은 Niseko United가 안내하는 신치토세 공항 출발 기준 금액입니다.
           </p>
+          <WinterSkiSameDayCards page="nisekoTransferTable" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              니세코 셔틀버스(삿포로, 공항) →
-            </KlookLink>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               니세코행 전용 차량 →
-            </KlookLink>
-            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              클룩 일본 eSIM →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
@@ -363,34 +372,51 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>버스</span>
           <h2 className={styles.sectionTitle}>삿포로에서 니세코까지 버스로 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            호텔 정류장까지 가려면 스키 버스를 예약하고, 예약 없이 타려면 주오버스 고속 니세코호를 이용하세요. <strong>니세코 스키 버스</strong>(주오버스 운행)는 삿포로역 북쪽 출구에서 7:50과 9:20에 출발해 마코마나이에 정차하고, 3시간 6분 후 히라후에 도착한 뒤 힐튼 니세코 빌리지와 안누푸리까지 갑니다. 요금은 편도 ¥6,000, 왕복 ¥10,000이며 2026년 12월 12일부터 2027년 3월 22일까지 운행합니다. <strong>홋카이도 리조트 라이너</strong>는 2026년 12월 2일부터 2027년 3월 31일까지 매일 삿포로 호텔에서 승객을 태우며, 요금은 스키 버스와 동일한 ¥6,000이며 승객의 예약이 있는 정류장에만 정차합니다. <strong>고속 니세코호</strong>는 삿포로역 앞에서 연중 하루 3편 운행하며, 굿찬까지 ¥2,320, 이로하까지 ¥2,820를 내릴 때 냅니다(IC 카드 사용 가능). 히라후에는 정차하지 않으므로 히라후에 묵는다면 굿찬에서 노선버스나 택시로 갈아타야 합니다. 클룩에서는 삿포로 호텔이나 공항에서 출발하는 좌석을 <K href={SHUTTLE_URL}>니세코 셔틀버스</K>로 예약할 수 있습니다.
+            호텔 정류장까지 가려면 스키 버스를 예약하고, 예약 없이 타려면 주오버스 고속 니세코호를 이용하세요. <strong>니세코 스키 버스</strong>(주오버스 운행)는 삿포로역 북쪽 출구에서 7:50과 9:20에 출발해 마코마나이에 정차하고, 3시간 6분 후 히라후에 도착한 뒤 힐튼 니세코 빌리지와 안누푸리까지 갑니다. 요금은 편도 ¥6,000, 왕복 ¥10,000이며 2026년 12월 12일부터 2027년 3월 22일까지 운행합니다. <strong>홋카이도 리조트 라이너</strong>는 2026년 12월 2일부터 2027년 3월 31일까지 매일 삿포로 호텔에서 승객을 태우며, 요금은 스키 버스와 동일한 ¥6,000이며 승객의 예약이 있는 정류장에만 정차합니다. <strong>고속 니세코호</strong>는 삿포로역 앞에서 연중 하루 3편 운행하며, 굿찬까지 ¥2,320, 이로하까지 ¥2,820을 내릴 때 냅니다(IC 카드 사용 가능). 히라후에는 정차하지 않으므로 히라후에 묵는다면 굿찬에서 노선버스나 택시로 갈아타야 합니다. 클룩에서는 삿포로 호텔이나 공항에서 출발하는 좌석을 <K href={SHUTTLE_URL}>니세코 셔틀버스</K>로 예약할 수 있습니다.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>삿포로 ⇔ 니세코 버스 시간표, 2026-27 겨울</h3>
           <SimpleTable head={["노선", "출발", "도착", "성인 편도"]} rows={sapporoBusRows} />
           <p className={styles.bodyText} style={note}>
-            최종 확인: 2026-12-03. 출처: {ext(SKIBUS_URL, "니세코 버스 2026-27 스키 버스, 고속 니세코호 시간표")}, {ext(NU_SAPPORO_URL, "Niseko United(영어)")}. 스키 버스는 주오버스 삿포로 터미널(0570-200-600)에서 예약하며, 운행 개시일과 종료일은 적설 상황에 따라 달라집니다. 고속 니세코호의 겨울 시간표는 2026년 12월 11일부터 적용되며, 주말에는 삿포로행 첫 버스가 13:18에 도착합니다. Niseko United는 12월부터 3월까지 폭설로 버스가 지연되거나 운행이 중단될 수 있다고 안내합니다.
+            최종 확인: 2026-12-11. 출처: {ext(SKIBUS_URL, "니세코 버스 2026-27 스키 버스, 고속 니세코호 시간표")}, {ext(SKIBUS_EN_URL, "주오버스 스키 버스 페이지(영어)")}, {ext(NU_SAPPORO_URL, "Niseko United(영어)")}. 스키 버스는 주오버스 삿포로 터미널(0570-200-600)에서 예약하며, 운행 개시일과 종료일은 적설 상황에 따라 달라집니다. 고속 니세코호의 겨울 시간표는 2026년 12월 11일부터 적용되며, 주말에는 삿포로행 첫 버스가 13:18에 도착합니다. Niseko United는 12월부터 3월까지 폭설로 버스가 지연되거나 운행이 중단될 수 있다고 안내합니다.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>예약</span>
+          <h2 className={styles.sectionTitle}>삿포로–니세코 버스는 예약해야 하나요?</h2>
+          <p className={styles.bodyText}>
+            겨울 스키 버스와 리조트 라이너는 예약해야 하고, 고속 니세코호는 예약이 필요 없습니다. 스키 버스는 예약제(탑승 후 좌석은 자유석)이며 주오버스 삿포로 터미널에 전화하거나 주오버스의 영어 예약 양식으로 예약합니다. 리조트 라이너는 홋카이도 액세스 네트워크에서 예약하며 좌석이 예약된 정류장에만 정차합니다. Niseko United는 최소 3일 전에 예약하고, 좌석이 가장 빨리 매진되는 12월 하순~1월 초순에는 더 일찍 예약하라고 안내합니다. 리조트 라이너 좌석의 취소 수수료는 7~2일 전 30%, 전날 40%, 당일 50%, 사전 연락 없이 탑승하지 않으면 100%입니다. 스키도 하루 탈 예정이라면 주오버스의{" "}
+            <strong>니세코 올 마운틴 스키 버스 패키지</strong>가 있습니다. 삿포로 또는 신치토세 공항 왕복 버스와 올 마운틴 1일권을 합쳐 ¥17,000(성인, 12월 12일~3월 22일)이며, 영어 예약 양식으로는 예약할 수 없으므로 왕복 요금으로 예약한 뒤 결제할 때 패키지를 요청하세요. 고속 니세코호는 아무 준비도 필요 없습니다. 삿포로역 앞에서 타고 내릴 때 IC 카드나 현금으로 요금을 내면 됩니다.
+          </p>
+          <p className={styles.bodyText} style={note}>
+            최종 확인: 2026-12-11. 출처: {ext(SKIBUS_EN_URL, "주오버스 지토세·삿포로 ⇔ 니세코 스키 버스와 패키지(영어)")}, {ext(LINER_URL, "홋카이도 액세스 네트워크 취소 규정")}, {ext(NU_SAPPORO_URL, "Niseko United(영어)")}.
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>열차</span>
-          <h2 className={styles.sectionTitle}>삿포로에서 니세코까지 열차가 있나요?</h2>
+          <h2 className={styles.sectionTitle}>삿포로에서 니세코까지 직통 열차가 있나요?</h2>
           <p className={styles.bodyText}>
-            있지만 직통 열차는 없으며 오타루에서 환승해야 합니다. 삿포로에서 오타루까지 쾌속 열차로 약 32분, 이어서 보통열차로 약 90분 가면 굿찬역과 니세코역에 도착하며, 두 역에서 스키장까지는 버스나 택시로 이동합니다. Niseko United는 오타루에서 니세코 방면으로 가는 열차의 운행 횟수가 적다고 안내하므로 출발 전에 환승 열차의 운행 시간을 확인하세요. JR 홋카이도는 굿찬과 니세코까지 가는 승차권에 IC 카드를 사용할 수 없다고 안내합니다. 종이 승차권을 사거나{" "}
-            <Link href="/ko/guides/transport/hokkaido-rail-pass" style={linkStyle}>홋카이도 레일패스</Link>로 탑승하세요. JR 홋카이도 운임표에 굿찬역과 니세코역까지의 요금이 기재되어 있지 않아 이 페이지에는 열차 운임을 싣지 않았습니다. 폭설이 내리는 날에는 출발 전에 {ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 홋카이도 운행 정보")}를 확인하세요.
+            하루 1편 있습니다. 쾌속 <strong>니세코 라이너</strong>가 삿포로를 17:50에 출발해 굿찬에 19:52에 도착합니다. 그 밖의 <strong>삿포로에서 니세코 기차</strong>는 모두 오타루에서 환승합니다. 삿포로에서 쾌속 에어포트로 약 32분 걸리는 오타루에서 굿찬행 열차가 하루 12편, 약 1시간 15분에 운행하므로 대기 시간을 포함하면 전체 약 2~2.5시간입니다. 성인 운임은 굿찬까지 ¥2,240, 니세코역까지 ¥2,530으로 버스보다 조금 싸지만, 두 역 모두 스키장까지는 노선버스나 택시로 이동해야 합니다. JR 홋카이도는 굿찬과 니세코까지 가는 승차권에 IC 카드를 사용할 수 없다고 안내합니다. 종이 승차권을 사거나{" "}
+            <Link href="/ko/guides/transport/hokkaido-rail-pass" style={linkStyle}>홋카이도 레일패스</Link>로 탑승하세요. 폭설이 내리는 날에는 출발 전에 {ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 홋카이도 운행 정보")}를 확인하세요.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>삿포로 ⇔ 굿찬 열차 시간표, 2026년 12월</h3>
+          <SimpleTable head={["열차", "출발", "도착", "성인 운임"]} rows={trainRows} />
+          <p className={styles.bodyText} style={note}>
+            최종 확인: 2026-12-11. 출처: {ext(JR_DOWN_URL, "JR 홋카이도 시간표 오타루 → 오샤만베")}, {ext(JR_UP_URL, "오샤만베 → 오타루")}, {ext(JR_FARE_URL, "JR 홋카이도 간선 운임표")}(91~100km ¥2,240, 101~120km ¥2,530), {ext(JR_IC_URL, "JR 홋카이도 IC 카드 안내(영어)")}. 시간은 2026년 12월 시간표 기준이며 폭설 시 변경될 수 있습니다.
           </p>
         </section>
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>공항 출발</span>
-          <h2 className={styles.sectionTitle}>신치토세 공항에서 출발한다면 어떻게 가나요?</h2>
+          <h2 className={styles.sectionTitle}>신치토세 공항에서 니세코까지 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            삿포로를 거치지 말고 공항에서 바로 스키 버스를 타세요. <strong>홋카이도 리조트 라이너</strong>는 2026년 12월 1일부터 2027년 3월 30일까지 매일 운행하며, 요금은 ¥6,000(어린이 ¥5,000)이고 직행으로 운행하면 히라후 제1주차장까지 약 2시간 30분, 루스츠를 거치면 약 10분 더 걸립니다. <strong>니세코 스키 버스</strong>는 2026년 12월 12일부터 2027년 3월 22일까지 국내선 터미널(8번 버스 승차장)에서 하루 4편 운행하며, 요금은 ¥6,000이고 도중에 휴게소에 정차합니다. 국내선으로 도착하면 45분, 국제선으로 도착하면 90분 이상 여유를 두세요. 리조트 라이너는 탑승 시간에 늦은 승객을 기다리지 않는다고 안내합니다. 먼저 시내에서 1박한다면 공항에서 시내까지 가는 방법은{" "}
+            삿포로를 먼저 거치지 말고, 예약한 스키 버스로 공항에서 바로 가세요. <strong>홋카이도 리조트 라이너</strong>는 2026년 12월 1일부터 2027년 3월 30일까지 매일 운행하며, 요금은 ¥6,000(어린이 ¥5,000)이고 직행으로 운행하면 히라후 제1주차장까지 약 2시간 30분, 루스츠를 거치면 약 10분 더 걸립니다. <strong>니세코 스키 버스</strong>는 2026년 12월 12일부터 2027년 3월 22일까지 국내선 터미널(8번 버스 승차장)에서 하루 4편 운행하며, 요금은 ¥6,000이고 도중에 휴게소에 정차합니다. 국내선으로 도착하면 45분, 국제선으로 도착하면 90분 이상 여유를 두세요. 리조트 라이너는 탑승 시간에 늦은 승객을 기다리지 않는다고 안내합니다. 먼저 시내에서 1박한다면 공항에서 시내까지 가는 방법은{" "}
             <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세공항 삿포로 이동</Link>에 정리했습니다.
           </p>
           <SimpleTable head={["노선", "출발", "도착", "성인 편도"]} rows={airportBusRows} />
           <p className={styles.bodyText} style={note}>
-            최종 확인: 2026-12-03. 출처: {ext(SKIBUS_URL, "니세코 버스 스키 버스 시간표")}, {ext(LINER_URL, "홋카이도 액세스 네트워크 공항 ⇔ 루스츠/니세코")}.
+            최종 확인: 2026-12-11. 출처: {ext(SKIBUS_URL, "니세코 버스 스키 버스 시간표")}, {ext(LINER_URL, "홋카이도 액세스 네트워크 공항 ⇔ 루스츠/니세코")}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -408,9 +434,9 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>수하물</span>
-          <h2 className={styles.sectionTitle}>버스에 스키를 실을 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>스키 가방이 있다면 삿포로에서 니세코까지 어떻게 가는 게 가장 좋나요?</h2>
           <p className={styles.bodyText}>
-            스키 버스에서는 스키 장비를 전용 가방에 넣어 짐칸에 실을 수 있습니다. 홋카이도 액세스 네트워크의 리조트 라이너는 1인당 스키 장비와 일반 수하물 1개를 실을 수 있으며, 스키와 보드는 스키 가방이나 케이스에 넣어야 하고 스키 부츠를 신고 탑승할 수 없습니다. 클룩의 <K href={SHUTTLE_URL}>니세코 셔틀버스</K> 상품도 스키 또는 스노보드 장비와 일반 수하물 1개를 실을 수 있어 허용 기준이 같습니다. 주오버스 고속 니세코호는 큰 짐을 짐칸에 싣지만 일반 노선버스이므로, 일행이 각자 보드 가방과 캐리어를 가지고 있다면 원하는 시각에 출발하는 <K href={CAR_URL}>전용 차량</K>이 편합니다. Niseko United가 안내하는 공항 출발 전용 차량 요금은 차량 1대당 ¥25,000부터입니다. 열차를 이용하면 오타루에서 환승할 때 모든 짐을 직접 들고 이동해야 합니다.
+            예약제 스키 버스나 리조트 라이너가 가장 좋습니다. 스키는 가방에 넣어 짐칸에 싣고, 버스가 히라후와 니세코 빌리지의 호텔 앞에 정차하므로 역에서 짐을 들고 다닐 일이 없습니다. 홋카이도 액세스 네트워크의 리조트 라이너는 1인당 스키 장비와 일반 수하물 1개를 실을 수 있으며, 스키와 보드는 스키 가방이나 케이스에 넣어야 하고 스키 부츠를 신고 탑승할 수 없습니다. 클룩의 <K href={SHUTTLE_URL}>니세코 셔틀버스</K> 상품도 스키 또는 스노보드 장비와 일반 수하물 1개를 실을 수 있어 허용 기준이 같습니다. 주오버스 고속 니세코호는 큰 짐을 짐칸에 싣지만 일반 노선버스이므로, 일행이 각자 보드 가방과 캐리어를 가지고 있다면 원하는 시각에 출발하는 <K href={CAR_URL}>전용 차량</K>이 편합니다. Niseko United가 안내하는 공항 출발 전용 차량 요금은 차량 1대당 ¥25,000부터입니다. 열차를 이용하면 오타루에서 환승할 때, 그리고 굿찬역에서 버스나 택시를 탈 때까지 모든 짐을 직접 들고 이동해야 합니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

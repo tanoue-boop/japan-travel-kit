@@ -425,8 +425,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/sapporo-to-niseko-transfer",
     badge: "Guide",
-    title: "Sapporo to Niseko: Bus vs Train vs Shuttle (Winter 2026-27)",
-    desc: "Sapporo to Niseko bus, train or shuttle: the booked ski bus at ¥6,000 in 3 hr 6 min with skis, Chuo Bus to Kutchan for ¥2,320 with no booking, JR via Otaru, and private cars.",
+    title: "Sapporo to Niseko Bus vs Train vs Shuttle (2026-27 Fares)",
+    desc: "Sapporo to Niseko bus or train: the booked ski bus at ¥6,000 in 3 hr 6 min with skis, Chuo Bus to Kutchan for ¥2,320 with no booking, JR via Otaru for ¥2,240 in about 2 hr, and private cars.",
     group: "airports",
     city: "other",
   },

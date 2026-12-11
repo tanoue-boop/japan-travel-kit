@@ -44,16 +44,20 @@ import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards"
 // 交通方法") write it; 新雪谷 (trip.com/tw) is given once in the hero. Resort areas stay in Latin
 // (Hirafu, Annupuri, Niseko Village) as on the niseko-lift-ticket edition.
 // No Klook ad id: the spare list in data/klook-adids.json was empty on 4 Dec 2026.
+// 2026-12-11 (task jtk-20261211-R07): re-mirrored the English page as of 2026-12-11 — JR fares
+// (¥2,240 Kutchan / ¥2,530 Niseko Station, JR Hokkaido 06.pdf), the train timetable table, the
+// "Do you need to book" section, question-form H2s, the same 5 FAQ and the table cards
+// (WinterSkiSameDayCards nisekoTransferTable). Nothing is added beyond the English page.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/sapporo-to-niseko-transfer";
 // 2026-12-09 (jtk-20261208-04): 札幌到二世谷巴士 (GSC 1 click, position 7.0) leads the title and H1.
-const TITLE = "札幌到二世谷巴士 2026-27：滑雪巴士、JR 與接駁車比較";
-const H1 = "札幌到二世谷巴士 2026-27：滑雪巴士、JR 列車與接駁車比較";
+const TITLE = "札幌到二世谷巴士、JR 火車與接駁車比較（2026-27 票價）";
+const H1 = "札幌到二世谷巴士、JR 火車與接駁車比較（2026-27 票價）";
 const DESC =
-  "札幌到二世谷巴士：滑雪巴士 ¥6,000、3 小時 6 分可載雪具，中央巴士到俱知安 ¥2,320 免預約，JR 經小樽轉車，包車約 2 小時。";
+  "札幌到二世谷巴士還是火車？滑雪巴士 ¥6,000、3 小時 6 分可載雪具；中央巴士到俱知安 ¥2,320 免預約；JR 經小樽轉車 ¥2,240，約 2 小時。";
 
-const CHECKED = dateLabel("2026-12-03", LOCALE);
+const CHECKED = dateLabel("2026-12-11", LOCALE);
 
 const SKIBUS_URL = "https://www.nisekobus.co.jp/timetable/";
 const KOSOKU_URL = "https://www.chuo-bus.co.jp/highway/?t=26&ope=list&o=1";
@@ -62,7 +66,10 @@ const LINER_SAPPORO_URL = "https://www.access-n.jp/winter2026/skibus/detail/sapp
 const NU_URL = "https://www.niseko.ne.jp/en/getting-to-niseko/";
 const NU_SAPPORO_URL = "https://www.niseko.ne.jp/en/getting-to-niseko2/";
 const JR_IC_URL = "https://www.jrhokkaido.co.jp/CM/Info/notice_en/pdf/ic_card_202408_en.pdf";
-const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/01.pdf";
+const JR_FARE_URL = "https://www.jrhokkaido.co.jp/fare/pdf/06.pdf";
+const JR_DOWN_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2851";
+const JR_UP_URL = "https://jrhokkaidonorikae.com/vtime/vtime.php?s=2850";
+const SKIBUS_EN_URL = "https://teikan.chuo-bus.co.jp/en/course/7768";
 
 const SHUTTLE_URL = klookFor(nisekoResortShuttleBus.url, LOCALE);
 const CAR_URL = klookFor(hokkaidoPrivateCarCharterNiseko.url, LOCALE);
@@ -107,7 +114,7 @@ const modeRows: ModeRow[] = [
     skis: "雪具＋其他行李 1 件，雪板須裝入雪具袋或箱內，不可穿雪靴上車",
   },
   {
-    mode: "最便宜：中央巴士高速二世谷號（札幌站前發車）",
+    mode: "免轉車最便宜：中央巴士高速二世谷號（札幌站前發車）",
     time: "到俱知安 2 小時 39 分鐘，到 Iroha 3 小時 12 分鐘",
     fare: "到俱知安 ¥2,320，到 Iroha ¥2,820",
     runs: "每天 3 班（8:35、10:35、13:35），全年行駛",
@@ -115,12 +122,12 @@ const modeRows: ModeRow[] = [
     skis: "大件行李放行李艙，不停靠 Hirafu",
   },
   {
-    mode: "JR 列車，經小樽轉車到俱知安站或二世谷站",
-    time: "約 32 分鐘＋約 90 分鐘，另加小樽的候車時間",
-    fare: "JR 北海道的票價表未列出此區間；可使用北海道鐵路周遊券",
-    runs: "小樽往二世谷方向的列車班次較少",
+    mode: "最便宜：JR 列車經小樽（轉車），到俱知安站或二世谷站",
+    time: "含轉車到俱知安約 2–2.5 小時；二世谷 Liner 2 小時 2 分鐘",
+    fare: "到俱知安 ¥2,240，到二世谷站 ¥2,530；可使用北海道鐵路周遊券",
+    runs: "小樽 → 俱知安每天 12 班，全年行駛；直達車 1 班（二世谷 Liner，札幌 17:50 發）",
     booking: "不需預約；購買紙本車票（到俱知安、二世谷不能用 IC 卡）",
-    skis: "轉車時須自行搬運雪具及行李",
+    skis: "轉車時須自行搬運；下車後再搭巴士或計程車到雪場",
   },
   {
     mode: "最快：包車",
@@ -146,6 +153,14 @@ const sapporoBusRows = [
   ["札幌站前 → 俱知安（高速二世谷號，免預約）", "8:35、10:35、13:35", "11:14、13:14、16:14（Iroha 11:47、13:47、16:47）", "¥2,320（到 Iroha ¥2,820）"],
 ];
 
+/** JR Hokkaido, Hakodate Line, December 2026 timetable (as on the English page). */
+const trainRows = [
+  ["札幌 → 俱知安，直達（快速二世谷 Liner）", "17:50", "19:52", "¥2,240"],
+  ["小樽 → 俱知安（在小樽轉車）", "6:13、8:06、9:36、10:59、12:24、13:49、15:36、17:46、18:43、19:30、21:35、22:30", "7:44、9:23、10:52、12:15、13:51、15:07、16:50、19:02、19:52、20:47、22:49、23:45", "從札幌 ¥2,240"],
+  ["俱知安 → 札幌，直達", "6:19；二世谷 Liner 6:56（二世谷站 6:38）", "8:18；8:50", "¥2,240"],
+  ["俱知安 → 小樽（轉車往札幌）", "5:19、8:01、9:34、11:46、12:55、14:09、16:21、17:44、18:32、19:28、21:40", "6:34、9:17、10:47、13:01、14:09、15:26、17:36、19:02、19:49、20:44、22:50", "到札幌 ¥2,240"],
+];
+
 const airportBusRows = [
   ["新千歲機場（國內線）→ Hirafu", "10:00、13:40、14:40、15:30", "13:33、17:13、18:13、19:03", "¥6,000"],
   ["Hirafu → 新千歲機場（國內線）", "8:00、9:00、10:00、15:30", "11:28、12:28、13:28、18:58", "¥6,000"],
@@ -157,20 +172,20 @@ const faqItems: FaqItem[] = [
     a: `有兩種方式。需預約的二世谷滑雪巴士（中央巴士）於 7:50 與 9:20 從札幌站北口發車，3 小時 6 分鐘抵達 Hirafu，票價 ¥6,000，行駛期間為 2026 年 12 月 12 日至 2027 年 3 月 22 日；Hokkaido Resort Liner 每日提供札幌各飯店的接送服務，票價 ¥6,000。不預約的話，可搭每天 3 班的中央巴士高速二世谷號：到俱知安 2 小時 39 分鐘、¥2,320，到 Iroha ¥2,820。確認日期：${CHECKED}。`,
   },
   {
-    q: "札幌到二世谷有火車嗎？",
-    a: "有，但須在小樽轉車：到小樽約 32 分鐘，再搭普通列車約 90 分鐘到俱知安站或二世谷站，接著搭巴士或計程車到雪場。小樽往二世谷方向的列車班次較少，到俱知安與二世谷不能使用 IC 卡，可使用北海道鐵路周遊券搭乘。",
+    q: "札幌到二世谷有直達火車嗎？",
+    a: `每天只有 1 班：快速二世谷 Liner 17:50 從札幌發車，19:52 抵達俱知安。其他札幌到二世谷的列車都須在小樽（距札幌約 32 分鐘）轉車，小樽往俱知安每天 12 班，車程約 1 小時 15 分鐘。票價到俱知安 ¥2,240、到二世谷站 ¥2,530；不能使用 IC 卡，可使用北海道鐵路周遊券。從這兩個車站到雪場須轉搭巴士或計程車。確認日期：${CHECKED}。`,
   },
   {
-    q: "新千歲機場有直達二世谷的巴士嗎？",
-    a: "有，僅限冬季，兩種都需預約：Hokkaido Resort Liner（2026 年 12 月 1 日至 2027 年 3 月 30 日，直達班次到 Hirafu 約 2 小時 30 分鐘）與二世谷滑雪巴士（2026 年 12 月 12 日至 2027 年 3 月 22 日，國內線航廈每天 4 班）。單程都是 ¥6,000。國內線抵達請預留 45 分鐘，國際線抵達請預留 90 分鐘。",
+    q: "札幌到二世谷的巴士需要預約嗎？",
+    a: "冬季滑雪巴士與 Hokkaido Resort Liner 需要，兩者都只接受預約，Niseko United 建議至少提前 3 天預約，12 月下旬至 1 月上旬請更早。中央巴士全年行駛的高速二世谷號不接受預約：在札幌站前上車，下車時付款即可。北海道 Access Network 的取消手續費為：出發前 7–2 天 30%、前一天 40%、當天 50%。",
   },
   {
-    q: "到二世谷的巴士可以帶雪具嗎？",
-    a: "滑雪巴士可以：Resort Liner 的行李艙每人可放雪具與其他行李 1 件，雙板與單板須裝在雪具袋或箱內，且不可穿雪靴上車。中央巴士高速二世谷號的大件行李放在行李艙。",
+    q: "帶著雪具從札幌到二世谷，哪種方式最好？",
+    a: "需預約的滑雪巴士或 Resort Liner：裝箱的雙板或單板放進行李艙，每人另可放其他行李 1 件，巴士停靠 Hirafu 與 Niseko Village 的飯店。不可穿雪靴上車。每人都有單板袋的團體搭包車較方便；搭火車的話，在小樽轉車時以及從俱知安站出發時，所有行李都要自己搬。",
   },
   {
-    q: "二世谷滑雪巴士要提前多久預約？",
-    a: "Niseko United 建議至少提前 3 天預約，12 月下旬至 1 月上旬的座位最快額滿，請更早預約。北海道 Access Network 的取消手續費為：出發前 7–2 天 30%、前一天 40%、當天 50%，未搭乘且未取消 100%。",
+    q: "如何從新千歲機場前往二世谷？",
+    a: "搭直達滑雪巴士，僅限冬季且須事先預約：Hokkaido Resort Liner（2026 年 12 月 1 日至 2027 年 3 月 30 日每天行駛，直達班次到 Hirafu 約 2 小時 30 分鐘）或二世谷滑雪巴士（2026 年 12 月 12 日至 2027 年 3 月 22 日，國內線航廈每天 4 班）。單程都是 ¥6,000。國內線抵達請預留 45 分鐘，國際線抵達請預留 90 分鐘。",
   },
 ];
 
@@ -202,7 +217,7 @@ const tripPrepItems = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "札幌到二世谷巴士" }];
+const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "札幌到二世谷巴士、JR 火車與接駁車比較" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -264,7 +279,7 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
             札幌到二世谷（新雪谷）的所有巴士、經小樽的 JR 列車與包車接駁：冬季時刻表、單程票價、每日班次、預約規定，以及各種交通方式的雪具攜帶規定。
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "各交通業者公布的 2026-27 冬季時刻表", "Klook 票價請依所選日期確認"].map((t) => (
+            {[`${updatedLabel}更新`, "各交通業者公布的 2026-27 冬季時刻表", "JR 票價取自 JR 北海道票價表"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -291,7 +306,7 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>最便宜</p>
-                <p className={styles.verdictStatValue}>中央巴士 ¥2,320，2 小時 39 分</p>
+                <p className={styles.verdictStatValue}>JR ¥2,240，經小樽約 2 小時</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>行李較多</p>
@@ -299,7 +314,7 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
               </div>
             </div>
             <p className={styles.verdictText}>
-              最便宜的<strong>札幌到二世谷巴士</strong>是中央巴士高速二世谷號：到俱知安 <strong>¥2,320</strong>、<strong>2 小時 39 分鐘</strong>，每天 3 班，不需預約。帶著雪具和行李箱的話，請預約冬季<strong>滑雪巴士</strong>：從札幌站到 Hirafu（比羅夫）各飯店的巴士站 <strong>¥6,000</strong>、<strong>3 小時 6 分鐘</strong>（2026 年 12 月 12 日至 2027 年 3 月 22 日），或從札幌各飯店出發的 Hokkaido Resort Liner，同樣 ¥6,000。最快的是包車，約 2 至 2.5 小時；<strong>札幌到二世谷的 JR 列車</strong>須在小樽轉車（約 32 分鐘＋90 分鐘），每天班次不多。資料來自中央巴士、二世谷巴士、北海道 Access Network 與 Niseko United，確認日期：{CHECKED}。
+              <strong>札幌到二世谷巴士</strong>搭需預約的冬季滑雪巴士（中央巴士，2026 年 12 月 12 日至 2027 年 3 月 22 日）或從札幌各飯店出發的 Hokkaido Resort Liner，到 Hirafu（比羅夫）<strong>3 小時 6 分鐘</strong>、<strong>¥6,000</strong>；搭中央巴士高速二世谷號則到俱知安 <strong>2 小時 39 分鐘</strong>、<strong>¥2,320</strong>，每天 3 班，不需預約。<strong>札幌到二世谷的 JR 列車</strong>到俱知安 <strong>¥2,240</strong>，在小樽轉車約 <strong>2 至 2.5 小時</strong>（直達的二世谷 Liner 每天 1 班，17:50 發車）。最快的是包車，門到門約 2 至 2.5 小時（Niseko United 公布的新千歲機場出發參考價為每車 ¥25,000 起）。帶著雪具和行李箱的話，請預約滑雪巴士。資料來自中央巴士、二世谷巴士、北海道 Access Network、JR 北海道與 Niseko United，確認日期：{CHECKED}。
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               如果想了解的是滑雪行程與滑雪課程，而非交通方式：請見{" "}
@@ -341,17 +356,13 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}
           />
           <p className={styles.bodyText} style={note}>
-            最後確認：2026-12-03。資料來源：{ext(KOSOKU_URL, "北海道中央巴士高速二世谷號")}、{ext(SKIBUS_URL, "二世谷巴士冬季時刻表")}、{ext(LINER_SAPPORO_URL, "北海道 Access Network 札幌 ⇔ 留壽都／二世谷")}、{ext(NU_SAPPORO_URL, "Niseko United 新千歲機場／札幌出發（英文）")}與{ext(NU_URL, "前往二世谷（英文）")}、{ext(JR_IC_URL, "JR 北海道 IC 卡公告（英文）")}、{ext(JR_FARE_URL, "JR 北海道主要區間票價")}（未列出俱知安與二世谷）。兒童票價：滑雪巴士 ¥3,000，Resort Liner ¥5,000。包車與租車價格為 Niseko United 公布的新千歲機場出發參考價。
+            最後確認：2026-12-11。資料來源：{ext(KOSOKU_URL, "北海道中央巴士高速二世谷號")}、{ext(SKIBUS_EN_URL, "中央巴士 千歲／札幌 ⇔ 二世谷滑雪巴士（英文）")}、{ext(SKIBUS_URL, "二世谷巴士冬季時刻表")}、{ext(LINER_SAPPORO_URL, "北海道 Access Network 札幌 ⇔ 留壽都／二世谷")}、{ext(NU_SAPPORO_URL, "Niseko United 新千歲機場／札幌出發（英文）")}與{ext(NU_URL, "前往二世谷（英文）")}、{ext(JR_FARE_URL, "JR 北海道幹線票價表")}（札幌–俱知安 93.0 公里，屬 91–100 公里區間）、{ext(JR_DOWN_URL, "JR 北海道時刻表 小樽 → 長萬部")}、{ext(JR_IC_URL, "JR 北海道 IC 卡公告（英文）")}。兒童票價：滑雪巴士 ¥3,000，Resort Liner ¥5,000，JR 為半價。包車與租車價格為 Niseko United 公布的新千歲機場出發參考價。
           </p>
+          {/* jtk-20261211-R07: same table cards as the English page (component reads the locale). */}
+          <WinterSkiSameDayCards page="nisekoTransferTable" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              二世谷接駁巴士（札幌、機場）→
-            </KlookLink>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               二世谷包車 →
-            </KlookLink>
-            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              Klook 日本 eSIM →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
@@ -370,16 +381,32 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>札幌 ⇔ 二世谷巴士時刻表，2026-27 冬季</h3>
           <SimpleTable head={["路線", "發車", "抵達", "成人單程"]} rows={sapporoBusRows} />
           <p className={styles.bodyText} style={note}>
-            最後確認：2026-12-03。資料來源：{ext(SKIBUS_URL, "二世谷巴士 2026-27 滑雪巴士與高速二世谷號時刻表")}、{ext(NU_SAPPORO_URL, "Niseko United（英文）")}。滑雪巴士透過中央巴士札幌總站（0570-200-600）預約，營運起訖日期會依積雪狀況調整。高速二世谷號冬季時刻自 2026 年 12 月 11 日起適用；週末往札幌的第一班車於 13:18 抵達。Niseko United 提醒，12 月至 3 月可能因大雪導致巴士延誤或停駛。
+            最後確認：2026-12-11。資料來源：{ext(SKIBUS_URL, "二世谷巴士 2026-27 滑雪巴士與高速二世谷號時刻表")}、{ext(SKIBUS_EN_URL, "中央巴士滑雪巴士頁面（英文）")}、{ext(NU_SAPPORO_URL, "Niseko United（英文）")}。滑雪巴士透過中央巴士札幌總站（0570-200-600）預約，營運起訖日期會依積雪狀況調整。高速二世谷號冬季時刻自 2026 年 12 月 11 日起適用；週末往札幌的第一班車於 13:18 抵達。Niseko United 提醒，12 月至 3 月可能因大雪導致巴士延誤或停駛。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>預約</span>
+          <h2 className={styles.sectionTitle}>札幌到二世谷的巴士需要預約嗎？</h2>
+          <p className={styles.bodyText}>
+            冬季滑雪巴士與 Resort Liner 需要預約，高速二世谷號則不需要。滑雪巴士只接受預約（上車後自由入座），可打電話到中央巴士札幌總站，或使用中央巴士的英文預約表單；Resort Liner 向北海道 Access Network 預約，僅停靠有旅客預約上下車的站點。Niseko United 建議至少提前 3 天預約，12 月下旬至 1 月上旬座位最快額滿，請更早預約。Resort Liner 的取消手續費為：出發前 7–2 天 30%、前一天 40%、當天 50%，未搭乘且未取消 100%。如果也要滑一天雪，中央巴士有販售<strong>二世谷全山滑雪巴士套票（Niseko All-Mountain Ski Bus Package）</strong>：札幌或新千歲機場來回巴士加全山一日纜車票 ¥17,000（成人，12 月 12 日至 3 月 22 日）；英文表單無法預訂，請先預約來回票，付款時再告知要購買套票。高速二世谷號不需任何手續：在札幌站前上車，下車時以 IC 卡或現金付款即可。
+          </p>
+          <p className={styles.bodyText} style={note}>
+            最後確認：2026-12-11。資料來源：{ext(SKIBUS_EN_URL, "中央巴士 千歲／札幌 ⇔ 二世谷滑雪巴士與套票（英文）")}、{ext(LINER_URL, "北海道 Access Network 取消規定")}、{ext(NU_SAPPORO_URL, "Niseko United（英文）")}。
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>火車</span>
-          <h2 className={styles.sectionTitle}>札幌到二世谷有火車嗎？</h2>
+          <h2 className={styles.sectionTitle}>札幌到二世谷有直達火車嗎？</h2>
           <p className={styles.bodyText}>
-            有，但沒有直達車，須在小樽轉車。從札幌搭快速列車到小樽約 32 分鐘，再搭普通列車約 90 分鐘到俱知安站與二世谷站，從這兩個車站前往滑雪場，皆須轉搭巴士或計程車。Niseko United 表示小樽往二世谷方向的列車班次較少，出發前請先確認轉乘時間。搭乘 JR 北海道列車前往俱知安站或二世谷站時，無法使用 IC 卡，請購買紙本車票，或使用{" "}
-            <Link href="/zh-tw/guides/transport/hokkaido-rail-pass" style={linkStyle}>北海道鐵路周遊券</Link>搭乘。JR 北海道的票價表未列出俱知安與二世谷，因此本頁不列出火車票價。大雪時請在出發前查看{ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 北海道運行資訊")}。
+            每天只有 1 班：快速<strong>二世谷 Liner</strong> 17:50 從札幌發車，19:52 抵達俱知安。其他<strong>札幌到二世谷的列車</strong>都須在小樽轉車：從札幌搭快速 Airport 到小樽約 32 分鐘，小樽往俱知安每天 12 班，車程約 1 小時 15 分鐘，含候車全程約 2 至 2.5 小時。成人票價到俱知安 ¥2,240、到二世谷站 ¥2,530，比巴士略便宜，但從這兩個車站到雪場都須轉搭路線巴士或計程車。搭乘 JR 北海道列車前往俱知安站或二世谷站時，無法使用 IC 卡，請購買紙本車票，或使用{" "}
+            <Link href="/zh-tw/guides/transport/hokkaido-rail-pass" style={linkStyle}>北海道鐵路周遊券</Link>搭乘。大雪時請在出發前查看{ext("https://www3.jrhokkaido.co.jp/webunkou/", "JR 北海道運行資訊")}。
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>札幌 ⇔ 俱知安列車時刻表，2026 年 12 月</h3>
+          <SimpleTable head={["列車", "發車", "抵達", "成人票價"]} rows={trainRows} />
+          <p className={styles.bodyText} style={note}>
+            最後確認：2026-12-11。資料來源：{ext(JR_DOWN_URL, "JR 北海道時刻表 小樽 → 長萬部")}、{ext(JR_UP_URL, "長萬部 → 小樽")}、{ext(JR_FARE_URL, "JR 北海道幹線票價表")}（91–100 公里 ¥2,240、101–120 公里 ¥2,530）、{ext(JR_IC_URL, "JR 北海道 IC 卡公告（英文）")}。時刻依 2026 年 12 月時刻表，大雪時可能變動。
           </p>
         </section>
 
@@ -387,12 +414,12 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>機場出發</span>
           <h2 className={styles.sectionTitle}>如何從新千歲機場前往二世谷？</h2>
           <p className={styles.bodyText}>
-            請直接從機場搭滑雪巴士，無須先前往札幌市區。<strong>Hokkaido Resort Liner</strong> 於 2026 年 12 月 1 日至 2027 年 3 月 30 日每天行駛，¥6,000（兒童 ¥5,000），直達班次到 Hirafu 第 1 停車場約 2 小時 30 分鐘，經留壽都的班次車程約多 10 分鐘。<strong>二世谷滑雪巴士</strong>於 2026 年 12 月 12 日至 2027 年 3 月 22 日從國內線航廈（8 號巴士乘車處）每天 4 班，¥6,000，途中會在休息站停靠。國內線抵達請預留至少 45 分鐘，國際線抵達請預留 90 分鐘，Resort Liner 明確規定，巴士不會等候遲到的旅客。想先在市區住一晚的話，機場到市區的交通請見{" "}
+            請直接從機場搭需預約的滑雪巴士，無須先前往札幌市區。<strong>Hokkaido Resort Liner</strong> 於 2026 年 12 月 1 日至 2027 年 3 月 30 日每天行駛，¥6,000（兒童 ¥5,000），直達班次到 Hirafu 第 1 停車場約 2 小時 30 分鐘，經留壽都的班次車程約多 10 分鐘。<strong>二世谷滑雪巴士</strong>於 2026 年 12 月 12 日至 2027 年 3 月 22 日從國內線航廈（8 號巴士乘車處）每天 4 班，¥6,000，途中會在休息站停靠。國內線抵達請預留至少 45 分鐘，國際線抵達請預留 90 分鐘，Resort Liner 明確規定，巴士不會等候遲到的旅客。想先在市區住一晚的話，機場到市區的交通請見{" "}
             <Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌</Link>。
           </p>
           <SimpleTable head={["路線", "發車", "抵達", "成人單程"]} rows={airportBusRows} />
           <p className={styles.bodyText} style={note}>
-            最後確認：2026-12-03。資料來源：{ext(SKIBUS_URL, "二世谷巴士滑雪巴士時刻表")}、{ext(LINER_URL, "北海道 Access Network 機場 ⇔ 留壽都／二世谷")}。
+            最後確認：2026-12-11。資料來源：{ext(SKIBUS_URL, "二世谷巴士滑雪巴士時刻表")}、{ext(LINER_URL, "北海道 Access Network 機場 ⇔ 留壽都／二世谷")}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHUTTLE_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -410,9 +437,9 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>行李</span>
-          <h2 className={styles.sectionTitle}>巴士可以帶雪具嗎？</h2>
+          <h2 className={styles.sectionTitle}>帶著雪具從札幌到二世谷，哪種方式最好？</h2>
           <p className={styles.bodyText}>
-            滑雪巴士可以，雪具須裝袋並放在行李艙。北海道 Access Network 的 Resort Liner 每人可放雪具與其他行李 1 件，雙板與單板須裝在雪具袋或箱內，且不可穿雪靴上車。Klook 的<K href={SHUTTLE_URL}>二世谷接駁巴士</K>同樣允許雙板或單板加一件行李。中央巴士高速二世谷號的大件行李放在行李艙，但它是一般路線巴士；若每人都有單板袋和行李箱，團體旅客選擇可自行指定出發時間的<K href={CAR_URL}>包車</K>會比較方便。Niseko United 公布的機場出發包車參考價為每車 ¥25,000 起。搭火車的話，在小樽轉車時所有行李都要自己搬。
+            需預約的滑雪巴士或 Resort Liner：雪具裝袋放在行李艙，巴士停靠 Hirafu 與 Niseko Village 的飯店，不必扛著行李穿過車站。北海道 Access Network 的 Resort Liner 每人可放雪具與其他行李 1 件，雙板與單板須裝在雪具袋或箱內，且不可穿雪靴上車。Klook 的<K href={SHUTTLE_URL}>二世谷接駁巴士</K>同樣允許雙板或單板加一件行李。中央巴士高速二世谷號的大件行李放在行李艙，但它是一般路線巴士；若每人都有單板袋和行李箱，團體旅客選擇可自行指定出發時間的<K href={CAR_URL}>包車</K>會比較方便。Niseko United 公布的機場出發包車參考價為每車 ¥25,000 起。搭火車的話，在小樽轉車時，以及從俱知安站轉搭巴士或計程車時，所有行李都要自己搬。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={CAR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
