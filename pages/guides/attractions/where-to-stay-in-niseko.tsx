@@ -164,7 +164,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle" },
-  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
+  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },
   { href: "/guides/attractions/where-to-stay-in-sapporo", title: "Where to Stay in Sapporo" },
   { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary" },
@@ -445,7 +445,10 @@ export default function WhereToStayInNisekoPage({ updated }: { updated: PageUpda
             with a valid lift pass for the day — scanning a day pass on the bus activates that day — while everyone
             else pays the fare. The All Mountain Pass that covers all four areas is ¥13,500 a day for adults in peak
             season (24 December 2026 to 28 February 2027); see <Link href="/guides/attractions/niseko-lift-ticket">Niseko
-            lift pass</Link> prices for the single-resort tickets too. Niseko United also warns that taxis are in high demand in busy weeks, so a dinner in
+            lift pass</Link> prices for the single-resort tickets too. Staying in Hirafu or Hanazono for a short trip, the
+            shared Hirafu + Hanazono ticket is ¥12,500 a day at peak, ¥1,000 under the All Mountain Pass; the{" "}
+            <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass 2026-27</Link> guide sets the two side
+            by side. Niseko United also warns that taxis are in high demand in busy weeks, so a dinner in
             another village is one to plan before you go.
           </p>
           <p className={styles.bodyText} style={note}>

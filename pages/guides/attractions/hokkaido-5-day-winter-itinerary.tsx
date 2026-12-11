@@ -181,7 +181,7 @@ const related = [
   { href: "/guides/attractions/hokkaido-winter-tours", title: "Hokkaido Winter Tours From Sapporo" },
   { href: "/guides/transport/sapporo-furano-area-pass", title: "Sapporo-Furano Area Pass" },
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle" },
-  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
+  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night" },
   { href: "/guides/attractions/sapporo-snow-festival-tours", title: "Sapporo Snow Festival 2027" },
 ];
 

@@ -16,6 +16,7 @@ import {
   hakubaSkiSnowboardRental,
   nisekoHirafuLiftPassBusTour,
   rusutsuResortShuttleBus,
+  japanWinterStayAreas,
   type KlookSameDayCard,
 } from "../lib/klook-links";
 import { teineBusLiftTicket } from "../lib/klook-links-a35";
@@ -46,7 +47,7 @@ import type { Locale } from "../lib/i18n";
  * shuttle booked at 5.00% on 7 Dec. The six new listings were live in the www.klook.com
  * search index on 8 Dec 2026.
  */
-type Page = "winter" | "niseko" | "hokkaido7" | "chitose" | "nisekoTransfer" | "nisekoLift" | "hakuba" | "gala";
+type Page = "winter" | "niseko" | "hokkaido7" | "chitose" | "nisekoTransfer" | "nisekoLift" | "nisekoLiftTable" | "hakuba" | "gala";
 type Text = { kind: string; label: string; why: string; ctaLabel: string };
 type Product = { url: string; text: Record<Locale, Text> };
 
@@ -201,6 +202,17 @@ const P: Record<string, Product> = {
       th: { kind: "ทัวร์สกีวันเดียว", label: "ทริปสกีอิวัปปาระ ยูซาวะ จากโตเกียว", ctaLabel: "ดูทัวร์สกีจากโตเกียว →", why: "รวมการเดินทางไปกลับจากโตเกียวไปอิวัปปาระ ในยูซาวะเช่นเดียวกับ GALA เช่าอุปกรณ์สกีได้เป็นตัวเลือก เป็นทางเลือกรถบัสเมื่อที่นั่งชินคันเซ็นเต็ม" },
     },
   },
+  // jtk-20261211-R04: Klook's Niseko hotel search (p50340243, 6.5%), live in the www.klook.com index on 7 Dec 2026.
+  nisekoHotels: {
+    url: japanWinterStayAreas[7].url,
+    text: {
+      en: { kind: "Hotel", label: "Hotels in Niseko", ctaLabel: "Check Niseko hotels →", why: "Grand Hirafu, Hanazono and Niseko Village each have hotels at the lifts; the base you sleep at decides whether the cheaper Hirafu + Hanazono pass is enough." },
+      ko: { kind: "호텔", label: "니세코 호텔", ctaLabel: "니세코 호텔 보기 →", why: "그랑 히라후, 하나조노, 니세코 빌리지마다 리프트 앞 호텔이 있습니다. 묵는 베이스에 따라 더 싼 히라후＋하나조노 리프트권으로 충분한지가 정해집니다." },
+      "zh-tw": { kind: "飯店", label: "二世谷飯店", ctaLabel: "查看二世谷飯店 →", why: "比羅夫、花園與二世谷村都有纜車旁的飯店；住在哪一區，決定較便宜的比羅夫＋花園纜車券是否就夠用。" },
+      "zh-cn": { kind: "酒店", label: "二世谷酒店", ctaLabel: "查看二世谷酒店 →", why: "比罗夫、花园与二世谷村都有缆车旁的酒店；住在哪一区，决定较便宜的比罗夫＋花园缆车票是否就够用。" },
+      th: { kind: "โรงแรม", label: "โรงแรมในนิเซโกะ", ctaLabel: "ดูโรงแรมนิเซโกะ →", why: "Grand Hirafu, Hanazono และ Niseko Village ต่างมีโรงแรมติดลิฟต์ ฐานที่พักเป็นตัวตัดสินว่าบัตร Hirafu + Hanazono ที่ถูกกว่าเพียงพอหรือไม่" },
+    },
+  },
   esim: {
     url: klookEsim.url,
     text: {
@@ -222,6 +234,9 @@ const CARDS: Record<Page, string[]> = {
   chitose: ["nisekoShuttle", "nisekoSet", "esim", "rusutsuShuttle"],
   nisekoTransfer: ["nisekoLiftBus", "nisekoRental"],
   nisekoLift: ["nisekoShuttle", "nisekoRental", "nisekoLiftBus"],
+  // jtk-20261211-R04: directly under the niseko-lift-ticket price table — lift + rental (6.5%), the
+  // New Chitose / Sapporo shuttle that booked on 7 Dec (5%), Niseko hotels (6.5%) and eSIM (20%).
+  nisekoLiftTable: ["nisekoSet", "nisekoShuttle", "nisekoHotels", "esim"],
   hakuba: ["hakubaShuttle", "happoOne", "hakubaRental"],
   gala: ["yuzawaRental", "iwapparaDay"],
 };
@@ -268,6 +283,13 @@ const HEADING: Record<Page, Record<Locale, string>> = {
     "zh-tw": "和纜車券一起：機場巴士、裝備租借與札幌出發一日方案",
     "zh-cn": "和缆车券一起：机场巴士、装备租赁与札幌出发一日方案",
     th: "พร้อมบัตรลิฟต์: รถบัสสนามบิน การเช่าอุปกรณ์ และทริปวันเดียวจากซัปโปโร",
+  },
+  nisekoLiftTable: {
+    en: "Booking Niseko? Lift + Rental, the Airport Shuttle, a Hotel and Data",
+    ko: "니세코 예약: 리프트＋렌털, 공항 셔틀, 호텔, 데이터",
+    "zh-tw": "訂二世谷：纜車＋租借、機場接駁、飯店與上網",
+    "zh-cn": "订二世谷：缆车＋租赁、机场接驳、酒店与上网",
+    th: "จองนิเซโกะ: ลิฟต์ + เช่าอุปกรณ์ รถรับส่งสนามบิน โรงแรม และเน็ตมือถือ",
   },
   hakuba: {
     en: "Hakuba Ski Trip: the Airport Coach, Bus + Lift + Rental, and Gear",
@@ -356,7 +378,7 @@ export default function WinterSkiSameDayCards({ page }: { page: Page }) {
     <KlookSameDayCards
       heading={HEADING[page][locale]}
       cards={cards}
-      adPlacement="ski-same-day"
+      adPlacement={page === "nisekoLiftTable" ? "lift-table" : "ski-same-day"}
       footnote={footnote(page, locale)}
     />
   );

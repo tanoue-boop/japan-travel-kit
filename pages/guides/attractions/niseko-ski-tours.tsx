@@ -891,7 +891,8 @@ export default function NisekoSkiToursPage({ updated }: { updated: PageUpdated }
             one point on the mountain — read them as the shape of a winter rather than a forecast of
             yours. Everything in this table read {OWN}. <strong>Night skiing</strong> runs 12 December
             2026 to 22 March 2027, which means neither the opening fortnight nor the cheap April weeks
-            have it.
+            have it. A night-only Hirafu + Hanazono ticket is ¥6,900 at peak; every night, fast-pass and
+            6-day price is in <Link href="/guides/attractions/niseko-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Niseko lift pass 2026-27</Link>.
           </p>
         </section>
 

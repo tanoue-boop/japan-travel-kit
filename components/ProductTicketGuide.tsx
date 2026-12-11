@@ -44,6 +44,8 @@ export type GuideSection = {
   title: string;
   body: ReactNode;
   table?: GuideTable;
+  /** Optional block right under the table and its note (task jtk-20261211-R04: booking cards). */
+  afterTable?: ReactNode;
   /** Optional Klook buttons under the section (the page's own product). */
   ctas?: { href: string; label: string }[];
 };
@@ -263,6 +265,7 @@ function GuideBody({ p, t, updatedLabel }: { p: ProductTicketGuideProps; t: Labe
             <h2 className={styles.sectionTitle}>{s.title}</h2>
             {s.body}
             {s.table ? <Table table={s.table} /> : null}
+            {s.afterTable}
             {s.ctas?.length ? (
               <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
                 {s.ctas.map((c) => (

@@ -445,7 +445,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
 
         <Related
           items={[
-            { href: "/ko/guides/attractions/niseko-lift-ticket", title: "니세코 리프트권 2026-27: 올 마운틴 패스 비교" },
+            { href: "/ko/guides/attractions/niseko-lift-ticket", title: "니세코 리프트권 2026-27: 올 마운틴·개별권·야간권 가격" },
             { href: "/guides/attractions/where-to-stay-in-niseko", title: "니세코 숙박 지역 가이드(영어)" },
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일치기(영어)" },

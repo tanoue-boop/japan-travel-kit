@@ -183,7 +183,7 @@ export default function KiroroLiftTicketPage({ updated }: { updated: PageUpdated
       related={[
         { href: "/guides/attractions/sapporo-ski-day-trip", title: "Ski Day Trips from Sapporo" },
         { href: "/guides/attractions/sapporo-teine-lift-ticket", title: "Sapporo Teine Lift Ticket Prices" },
-        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
+        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night" },
         { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo" },
       ]}
       banner={{

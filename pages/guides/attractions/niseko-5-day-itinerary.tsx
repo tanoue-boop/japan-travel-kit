@@ -175,7 +175,7 @@ const faqItems = [
 
 const related = [
   { href: "/guides/transport/sapporo-to-niseko-transfer", title: "Sapporo to Niseko: Bus vs Train vs Shuttle (Winter 2026-27)" },
-  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
+  { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night" },
   { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours (2027): Transfers, Lessons & 4 Areas" },
   { href: "/guides/attractions/where-to-stay-in-niseko", title: "Where to Stay in Niseko 2026-27: Hirafu, Village or Kutchan" },
   { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary: 7 & 10 Days, Hakuba to Niseko" },
@@ -475,7 +475,9 @@ export default function Niseko5DayItineraryPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Day 4: Annupuri, With Night Skiing to 19:30</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Spend the last ski day at Annupuri, open 8:30 to 19:30 with night skiing from 16:30.</strong>{" "}
-            It has the widest, gentlest runs of the four, which suits a tired third day or a lesson.
+            It has the widest, gentlest runs of the four, which suits a tired third day or a lesson. Without an All
+            Mountain day pass, Annupuri&apos;s night-only ticket is ¥3,700; the other night tickets and the 6-day prices
+            are in the <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass 2026-27</Link> table.
           </p>
           <DayTable rows={day4} />
           <p className={styles.bodyText} style={sourceNote}>

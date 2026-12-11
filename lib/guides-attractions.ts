@@ -1922,8 +1922,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/niseko-lift-ticket",
     badge: "Ski",
-    title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort",
-    desc: "Four linked areas on one pass: ¥13,500 a day for adults at peak (24 Dec–28 Feb), ¥12,600 regular; Hirafu + Hanazono only ¥12,500, Annupuri ¥7,800.",
+    title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night",
+    desc: "All Mountain Pass ¥13,500 a day for adults at peak (¥12,800 online), 6 days ¥78,500; Hirafu + Hanazono ¥12,500, night ¥6,900, plus the two fast passes.",
     group: "experiences",
     city: "other",
   },

@@ -147,7 +147,7 @@ export default function RusutsuLiftTicketPage({ updated }: { updated: PageUpdate
         },
       ]}
       related={[
-        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko United Lift Pass 2026-27: All Mountain vs One Resort" },
+        { href: "/guides/attractions/niseko-lift-ticket", title: "Niseko Lift Pass 2026-27: All Mountain, One Resort & Night" },
         { href: "/guides/attractions/niseko-ski-tours", title: "Niseko Ski Tours" },
         { href: "/guides/attractions/sapporo-ski-day-trip", title: "Ski Day Trips from Sapporo" },
         { href: "/guides/attractions/kiroro-lift-ticket", title: "Kiroro Lift Ticket Prices" },

@@ -446,7 +446,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
 
         <Related
           items={[
-            { href: "/th/guides/attractions/niseko-lift-ticket", title: "บัตรลิฟต์สกีนิเซโกะ 2026-27: ราคา" },
+            { href: "/th/guides/attractions/niseko-lift-ticket", title: "บัตรลิฟต์สกีนิเซโกะ 2026-27: All Mountain และกลางคืน" },
             { href: "/guides/attractions/where-to-stay-in-niseko", title: "ย่านที่พักในนิเซโกะ (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/niseko-ski-tours", title: "ทัวร์สกีนิเซโกะ" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "เล่นสกีแบบไปเช้าเย็นกลับจากซัปโปโร (ภาษาอังกฤษ)" },

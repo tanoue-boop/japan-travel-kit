@@ -665,7 +665,9 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             Niseko nights, <Link href="/guides/attractions/where-to-stay-in-niseko">where to stay in Niseko</Link> compares
             Hirafu, Niseko Village, Annupuri and Kutchan, and a 5-day{" "}
             <Link href="/guides/attractions/niseko-5-day-itinerary">Niseko itinerary</Link> sets out the ski
-            days area by area, with the night-skiing hours and the 3-day pass. If the trip strings Nagano, Niigata and Tohoku resorts
+            days area by area, with the night-skiing hours and the 3-day pass; a 6-day All Mountain Pass is ¥78,500 at
+            peak, and the night-only and fast-pass prices are on the{" "}
+            <Link href="/guides/attractions/niseko-lift-ticket">Niseko lift pass</Link> page. If the trip strings Nagano, Niigata and Tohoku resorts
             together by shinkansen, the ¥35,000 5-day{" "}
             <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> covers the JR East lines to all three.
           </p>
