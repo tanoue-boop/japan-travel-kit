@@ -1320,6 +1320,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800",
     thLabel: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-12 (task jtk-20261212-TR03): JR Kansai-Hokuriku Area Pass (Klook bookings of JR West
+  // passes from Thailand on 9 Dec 2026 and a Thunderbird Osaka→Kanazawa booking on 11 Dec 2026). Titles lead
+  // with the pass as JR West's own localized pages write it: 간사이 호쿠리쿠 패스 (westjr kr), 關西&北陸地區鐵路
+  // 周遊券 (westjr tc), 关西&北陆地区铁路周游券 (westjr sc) and the Latin "Kansai-Hokuriku Area Pass" (westjr th),
+  // with the Thunderbird as 썬더버드 / 雷鳥號 / 雷鸟号 / Thunderbird.
+  {
+    en: "/guides/transport/kansai-hokuriku-area-pass",
+    zhTw: "/zh-tw/guides/transport/kansai-hokuriku-area-pass",
+    zhTitle: "關西&北陸地區鐵路周遊券價格 ¥19,000：雷鳥號與路線圖",
+    zhLabel: "關西&北陸地區鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/kansai-hokuriku-area-pass",
+    zhCnTitle: "关西&北陆地区铁路周游券价格 ¥19,000：雷鸟号与路线图",
+    zhCnLabel: "关西&北陆地区铁路周游券",
+    ko: "/ko/guides/transport/kansai-hokuriku-area-pass",
+    koTitle: "간사이 호쿠리쿠 패스 가격 ¥19,000·썬더버드 노선도",
+    koLabel: "간사이 호쿠리쿠 패스",
+    th: "/th/guides/transport/kansai-hokuriku-area-pass",
+    thTitle: "Kansai-Hokuriku Area Pass ราคา ¥19,000 Thunderbird",
+    thLabel: "Kansai-Hokuriku Area Pass",
+  },
   // Added 2026-12-11 (task jtk-20261211-TR03): JR Kansai WIDE Area Pass (English page 539 GSC
   // impressions). Titles lead with the pass as JR West's own localized pages write it: 간사이 와이드 패스
   // (westjr kr), 關西廣域鐵路周遊券 (westjr tc), 关西广域铁路周游券 (westjr sc, Pelago zh) and the

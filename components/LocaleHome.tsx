@@ -217,6 +217,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/jr-east-pass",
           "/zh-tw/guides/transport/hokuriku-arch-pass",
           "/zh-tw/guides/transport/kansai-wide-area-pass",
+          "/zh-tw/guides/transport/kansai-hokuriku-area-pass",
           "/zh-tw/guides/transport/kintetsu-rail-pass",
           "/zh-tw/guides/transport/jr-kyushu-rail-pass",
           "/zh-tw/guides/transport/hokkaido-rail-pass",
@@ -345,6 +346,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR東日本鐵路周遊券連續 5 天 ¥35,000、10 天 ¥50,000。東北地區與長野、新潟地區周遊券已於 2026 年 3 月 13 日停售，合併為一張。可搭東北、上越新幹線與到上越妙高的北陸新幹線，不含金澤與東海道新幹線。",
       "/zh-tw/guides/transport/kansai-wide-area-pass":
         "JR 關西廣域鐵路周遊券連續 5 天成人 ¥12,000、兒童 ¥6,000。可搭新大阪–岡山的山陽新幹線指定席與 HARUKA、KONOTORI、KUROSHIO，到城崎溫泉、天橋立、白濱、高松。來回城崎溫泉單獨購票 ¥12,280，5 天環狀行程 ¥25,860。",
+      "/zh-tw/guides/transport/kansai-hokuriku-area-pass":
+        "JR 關西&北陸地區鐵路周遊券連續 7 天成人 ¥19,000、兒童 ¥9,500。可搭雷鳥號與敦賀–上越妙高的北陸新幹線指定席，從關西機場、大阪、京都到福井、金澤、富山。關西機場 → 京都 → 金澤 → 富山 → 大阪單獨購票 ¥21,090；不去富山的來回用單程票 ¥18,400 比較便宜。",
       "/zh-tw/guides/transport/hokuriku-arch-pass":
         "北陸拱型鐵路周遊券連續 7 天成人 ¥35,000、兒童 ¥17,500。可搭東京–敦賀的北陸新幹線、雷鳥號、HARUKA 與成田特快，不含東海道新幹線。東京 → 金澤 → 京都 → 大阪單獨購票 ¥21,480，加上長程來回才划算。",
       "/zh-tw/guides/transport/kintetsu-rail-pass":
@@ -493,6 +496,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/jr-east-pass",
           "/zh-cn/guides/transport/hokuriku-arch-pass",
           "/zh-cn/guides/transport/kansai-wide-area-pass",
+          "/zh-cn/guides/transport/kansai-hokuriku-area-pass",
           "/zh-cn/guides/transport/kintetsu-rail-pass",
           "/zh-cn/guides/transport/jr-kyushu-rail-pass",
           "/zh-cn/guides/transport/hokkaido-rail-pass",
@@ -621,6 +625,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR东日本铁路周游券连续 5 天 ¥35,000、10 天 ¥50,000。东北地区与长野、新潟地区周游券已于 2026 年 3 月 13 日停售，合并为一张。可乘东北、上越新干线与到上越妙高的北陆新干线，不含金泽与东海道新干线。",
       "/zh-cn/guides/transport/kansai-wide-area-pass":
         "JR 关西广域铁路周游券连续 5 天成人 ¥12,000、儿童 ¥6,000。可乘新大阪–冈山的山阳新干线指定席与 HARUKA、KONOTORI、KUROSHIO，到城崎温泉、天桥立、白滨、高松。往返城崎温泉单独购票 ¥12,280，5 天环线行程 ¥25,860。",
+      "/zh-cn/guides/transport/kansai-hokuriku-area-pass":
+        "JR 关西&北陆地区铁路周游券连续 7 天成人 ¥19,000、儿童 ¥9,500。可乘雷鸟号与敦贺–上越妙高的北陆新干线指定席，从关西机场、大阪、京都到福井、金泽、富山。关西机场 → 京都 → 金泽 → 富山 → 大阪分别买票 ¥21,090；不去富山的往返用单程票 ¥18,400 更便宜。",
       "/zh-cn/guides/transport/hokuriku-arch-pass":
         "北陆拱型铁路周游券连续 7 天成人 ¥35,000、儿童 ¥17,500。可乘东京–敦贺的北陆新干线、雷鸟号、HARUKA 与成田特快，不含东海道新干线。东京 → 金泽 → 京都 → 大阪单独购票 ¥21,480，加上长途往返才划算。",
       "/zh-cn/guides/transport/kintetsu-rail-pass":
@@ -770,6 +776,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/jr-east-pass",
           "/ko/guides/transport/hokuriku-arch-pass",
           "/ko/guides/transport/kansai-wide-area-pass",
+          "/ko/guides/transport/kansai-hokuriku-area-pass",
           "/ko/guides/transport/kintetsu-rail-pass",
           "/ko/guides/transport/jr-kyushu-rail-pass",
           "/ko/guides/transport/hokkaido-rail-pass",
@@ -818,6 +825,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR 동일본 패스는 연속 5일 ¥35,000, 10일 ¥50,000입니다. 도호쿠 지역 패스와 나가노, 니가타 지역 패스는 2026년 3월 13일에 판매가 끝나고 하나로 통합되었습니다. 도호쿠, 조에쓰 신칸센과 조에쓰묘코까지의 호쿠리쿠 신칸센에 유효하고, 가나자와와 도카이도 신칸센은 제외됩니다.",
       "/ko/guides/transport/kansai-wide-area-pass":
         "JR 간사이 와이드 패스는 연속 5일 성인 ¥12,000, 어린이 ¥6,000입니다. 신오사카–오카야마 산요 신칸센 지정석과 하루카, 고노토리, 구로시오로 기노사키 온천, 아마노하시다테, 시라하마, 다카마쓰까지 갈 수 있습니다. 기노사키 온천 왕복은 개별 승차권 ¥12,280, 5일 순환 일정은 ¥25,860입니다.",
+      "/ko/guides/transport/kansai-hokuriku-area-pass":
+        "JR 간사이 호쿠리쿠 패스는 연속 7일 성인 ¥19,000, 어린이 ¥9,500입니다. 썬더버드와 쓰루가–조에쓰묘코 호쿠리쿠 신칸센 지정석으로 간사이 공항, 오사카, 교토에서 후쿠이, 가나자와, 도야마까지 갈 수 있습니다. 간사이 공항 → 교토 → 가나자와 → 도야마 → 오사카는 개별 승차권 ¥21,090이고, 도야마 없는 왕복은 편도 승차권 ¥18,400이 더 저렴합니다.",
       "/ko/guides/transport/hokuriku-arch-pass":
         "호쿠리쿠 아치 패스는 연속 7일 성인 ¥35,000, 어린이 ¥17,500입니다. 도쿄–쓰루가 호쿠리쿠 신칸센, 선더버드, 하루카, 나리타 익스프레스에 유효하고 도카이도 신칸센은 제외됩니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권 ¥21,480이라 긴 왕복 구간을 더해야 더 저렴합니다.",
       "/ko/guides/transport/kintetsu-rail-pass":
@@ -1028,6 +1037,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/jr-east-pass",
           "/th/guides/transport/hokuriku-arch-pass",
           "/th/guides/transport/kansai-wide-area-pass",
+          "/th/guides/transport/kansai-hokuriku-area-pass",
           "/th/guides/transport/kintetsu-rail-pass",
           "/th/guides/transport/jr-kyushu-rail-pass",
           "/th/guides/transport/hokkaido-rail-pass",
@@ -1076,6 +1086,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "JR East Pass 5 วันติดต่อกัน ¥35,000 หรือ 10 วัน ¥50,000 พาสพื้นที่โทโฮคุและพื้นที่นากาโนะ นีงาตะเลิกขายเมื่อ 13 มีนาคม 2026 และรวมเป็นใบเดียว ใช้กับชินคันเซ็นโทโฮคุ โจเอ็ตสึ และโฮคุริกุถึงโจเอ็ตสึเมียวโคได้ แต่ไปคานาซาวะและใช้กับชินคันเซ็นโทไกโดไม่ได้",
       "/th/guides/transport/kansai-wide-area-pass":
         "JR Kansai WIDE Area Pass 5 วันติดต่อกัน ผู้ใหญ่ ¥12,000 เด็ก ¥6,000 ใช้กับชินคันเซ็นซันโยชินโอซาก้า–โอกายามะแบบระบุที่นั่ง HARUKA, KONOTORI และ KUROSHIO ไปคิโนซากิออนเซ็น อามาโนะฮาชิดาเตะ ชิราฮามะ และทาคามัตสึได้ ไปกลับคิโนซากิออนเซ็นซื้อตั๋วแยกรวม ¥12,280 แผนวนรอบ 5 วันรวม ¥25,860",
+      "/th/guides/transport/kansai-hokuriku-area-pass":
+        "Kansai-Hokuriku Area Pass 7 วันติดต่อกัน ผู้ใหญ่ ¥19,000 เด็ก ¥9,500 ใช้กับ Thunderbird และชินคันเซ็นโฮคุริคุสึรุกะ–โจเอ็ตสึเมียวโคแบบระบุที่นั่งได้ จากสนามบินคันไซ โอซาก้า เกียวโต ไปฟุกุอิ คานาซาวะ และโทยามะ สนามบินคันไซ → เกียวโต → คานาซาวะ → โทยามะ → โอซาก้าซื้อตั๋วแยกรวม ¥21,090 ส่วนไปกลับโดยไม่แวะโทยามะ ตั๋วเที่ยวเดียวรวม ¥18,400 ถูกกว่า",
       "/th/guides/transport/hokuriku-arch-pass":
         "Hokuriku Arch Pass 7 วันติดต่อกัน ผู้ใหญ่ ¥35,000 เด็ก ¥17,500 ใช้กับชินคันเซ็นโฮคุริคุโตเกียว–สึรุกะ Thunderbird, HARUKA และนาริตะเอ็กซ์เพรสได้ แต่ใช้กับชินคันเซ็นโทไกโดไม่ได้ โตเกียว → คานาซาวะ → เกียวโต → โอซาก้าซื้อตั๋วแยกรวม ¥21,480 จึงเริ่มคุ้มเมื่อมีทริปช่วงยาวเพิ่ม",
       "/th/guides/transport/kintetsu-rail-pass":

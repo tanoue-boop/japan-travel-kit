@@ -149,6 +149,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/jr-east-pass",
       "/zh-cn/guides/transport/hokuriku-arch-pass",
       "/zh-cn/guides/transport/kansai-wide-area-pass",
+      "/zh-cn/guides/transport/kansai-hokuriku-area-pass",
       "/zh-cn/guides/transport/kintetsu-rail-pass",
       "/zh-cn/guides/transport/jr-kyushu-rail-pass",
       "/zh-cn/guides/transport/hokkaido-rail-pass",
@@ -263,6 +264,8 @@ const BLURBS: Record<string, string> = {
     "JR东日本铁路周游券连续 5 天 ¥35,000、10 天 ¥50,000。东北地区与长野、新潟地区周游券已于 2026 年 3 月 13 日停售，合并为一张。可乘东北、上越新干线与到上越妙高的北陆新干线，不含金泽与东海道新干线。",
   "/zh-cn/guides/transport/kansai-wide-area-pass":
     "JR 关西广域铁路周游券：连续 5 天成人 ¥12,000、儿童 ¥6,000，可乘新大阪–冈山的山阳新干线指定席与 HARUKA、KONOTORI、KUROSHIO，到城崎温泉、天桥立、白滨、高松。往返城崎温泉单独购票 ¥12,280，5 天环线行程 ¥25,860。",
+  "/zh-cn/guides/transport/kansai-hokuriku-area-pass":
+    "JR 关西&北陆地区铁路周游券连续 7 天成人 ¥19,000、儿童 ¥9,500。可乘雷鸟号与敦贺–上越妙高的北陆新干线指定席，从关西机场、大阪、京都到福井、金泽、富山。关西机场 → 京都 → 金泽 → 富山 → 大阪分别买票 ¥21,090；不去富山的往返用单程票 ¥18,400 更便宜。",
   "/zh-cn/guides/transport/hokuriku-arch-pass":
     "北陆拱型铁路周游券连续 7 天成人 ¥35,000、儿童 ¥17,500。可乘东京–敦贺的北陆新干线、雷鸟号、HARUKA 与成田特快，不含东海道新干线。东京 → 金泽 → 京都 → 大阪单独购票 ¥21,480，加上长途往返才划算。",
   "/zh-cn/guides/transport/kintetsu-rail-pass":

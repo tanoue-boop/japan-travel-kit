@@ -602,7 +602,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             <p className={styles.verdictText}>
               호쿠리쿠를 거쳐 도쿄와 오사카를 잇는 패스이며, 호쿠리쿠 지역 내에서만 이동한다면{" "}
               <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 호쿠리쿠 지역 패스(영어)</Link>(도야마, 이시카와, 후쿠이만)와{" "}
-              <Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en">간사이 호쿠리쿠 지역 패스(영어)</Link>(간사이에서 가나자와, 도야마까지, 도쿄 제외)가 더 저렴한 JR 서일본 패스입니다. 7일 JR 패스(온라인 ¥50,000, 판매처 ¥53,000,{" "}
+              <Link href="/ko/guides/transport/kansai-hokuriku-area-pass">간사이 호쿠리쿠 패스</Link>(간사이에서 가나자와, 도야마까지, 도쿄 제외)가 더 저렴한 JR 서일본 패스입니다. 7일 JR 패스(온라인 ¥50,000, 판매처 ¥53,000,{" "}
               <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR 패스 가격 가이드(영어)</Link> 참고)보다 ¥15,000~¥18,000 저렴하고, 2027년 5월 5일까지는 도야마, 이시카와, 후쿠이 관광지에서 JR 동일본의 패스 소지자 할인도 받을 수 있습니다. {RECHECKED}에 JR 서일본과 JR 동일본 페이지에서 확인했습니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
@@ -932,7 +932,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             도쿄가 아니라 오사카에서 출발한다면{" "}
-            <Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en" style={linkStyle}>간사이 호쿠리쿠 지역 패스(영어)</Link>는 간사이에서 가나자와, 도야마까지 7일,{" "}
+            <Link href="/ko/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>간사이 호쿠리쿠 패스</Link>는 간사이에서 가나자와, 도야마까지 7일,{" "}
             <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>JR 호쿠리쿠 지역 패스(영어)</Link>는 호쿠리쿠 안에서만 4일 이용할 수 있습니다.{" "}
             <Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>다카야마 호쿠리쿠 지역 패스(영어)</Link>는 시라카와고 버스를 포함하고,{" "}
             <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 서일본 전 지역 패스(영어)</Link>는 히로시마와 하카타까지 이용할 수 있습니다.

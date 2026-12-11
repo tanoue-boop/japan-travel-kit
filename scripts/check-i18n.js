@@ -537,6 +537,15 @@ const SEARCH_TERMS = {
     ko: "츠가이케 리프트권",
     th: "Tsugaike Kogen",
   },
+  // Added 2026-12-12 (TR03): the pass as JR West's own localized pass pages write it — 간사이 호쿠리쿠 패스
+  // (westjr kr), 關西&北陸地區鐵路周遊券 (westjr tc), 关西&北陆地区铁路周游券 (westjr sc), Kansai-Hokuriku Area
+  // Pass (westjr th keeps the Latin name).
+  "/guides/transport/kansai-hokuriku-area-pass": {
+    "zh-tw": "關西&北陸地區鐵路周遊券",
+    "zh-cn": "关西&北陆地区铁路周游券",
+    ko: "간사이 호쿠리쿠 패스",
+    th: "Kansai-Hokuriku Area Pass",
+  },
   // Added 2026-12-11 (TR03): the pass as JR West's own localized pass pages write it — 간사이 와이드 패스
   // (westjr kr, gltjp.com/ko; LIVE JAPAN ko "JR 간사이 와이드 에리어 패스"), 關西廣域鐵路周遊券 (westjr tc),
   // 关西广域铁路周游券 (westjr sc, Pelago zh "JR关西广域铁路周游券(5天)"), Kansai WIDE Area Pass (Thai results
@@ -694,7 +703,8 @@ for (const page of PAGE_GROUPS) {
     checkHreflang(route, markup);
 
     // 2. The title carries this edition's search term.
-    const title = (markup.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || "";
+    // React escapes "&" as "&amp;" in the built <title> (JR West's 關西&北陸地區鐵路周遊券), so decode it first.
+    const title = ((markup.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
     const term = (SEARCH_TERMS[page.en] || {})[locale];
     if (!term) fail(`${route}: no ${locale} search term declared in scripts/check-i18n.js`);
     else if (!title.includes(term)) fail(`${route}: title lacks "${term}" — got "${title}"`);

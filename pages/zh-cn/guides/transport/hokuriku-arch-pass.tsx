@@ -600,7 +600,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
               <strong>JR 北陆拱型铁路周游券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 岁儿童 <strong>{CHILD}</strong>，<strong>连续 7 天</strong>有效（JR 西日本、JR 东日本，{RECHECKED}核实）。它是<strong>经北陆地区往返东京和大阪的周游券</strong>：可乘<strong>从东京经金泽到敦贺的北陆新干线</strong>与<strong>从敦贺到京都、大阪的雷鸟号</strong>，另含成田特快、往羽田的东京单轨电车与往关西机场的 HARUKA，但不能乘东海道与山阳新干线。东京 → 金泽 → 京都 → 大阪按区间单独购票合计 <strong>¥21,480</strong>（含成田与关西机场列车为 ¥26,520），所以要加上像金泽 ⇄ 长野往返这样的额外长途铁路行程，周游券才划算。
             </p>
             <p className={styles.verdictText}>
-              这是一张经北陆往返东京与大阪的周游券；如果只在北陆地区内移动，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陆地区铁路周游券（英文）</Link>（只含富山、石川、福井）与<Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en">关西&北陆地区铁路周游券（英文）</Link>（关西到金泽与富山，不含东京）是更便宜的 JR 西日本周游券。它比 7 天 JR Pass（官网 ¥50,000，代理 ¥53,000；见 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 价格攻略（英文）</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日为止，还能在富山、石川、福井的景点享受 JR 东日本的周游券持有者专享优惠。{RECHECKED}根据 JR 西日本与 JR 东日本页面核实。
+              这是一张经北陆往返东京与大阪的周游券；如果只在北陆地区内移动，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陆地区铁路周游券（英文）</Link>（只含富山、石川、福井）与<Link href="/zh-cn/guides/transport/kansai-hokuriku-area-pass">关西&北陆地区铁路周游券</Link>（关西到金泽与富山，不含东京）是更便宜的 JR 西日本周游券。它比 7 天 JR Pass（官网 ¥50,000，代理 ¥53,000；见 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 价格攻略（英文）</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日为止，还能在富山、石川、福井的景点享受 JR 东日本的周游券持有者专享优惠。{RECHECKED}根据 JR 西日本与 JR 东日本页面核实。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -877,7 +877,7 @@ export default function ZhCnHokurikuArchPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            从大阪而不是东京出发？<Link href="/guides/transport/kansai-hokuriku-area-pass" hrefLang="en" style={linkStyle}>关西&北陆地区铁路周游券（英文）</Link>7 天可从关西到金泽与富山，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>JR 北陆地区铁路周游券（英文）</Link>4 天只限北陆地区内，<Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>高山北陆地区周游券（英文）</Link>加上往白川乡的巴士，<Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 西日本全地区铁路周游券（英文）</Link>则可到广岛与博多。
+            从大阪而不是东京出发？<Link href="/zh-cn/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>关西&北陆地区铁路周游券</Link>7 天可从关西到金泽与富山，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>JR 北陆地区铁路周游券（英文）</Link>4 天只限北陆地区内，<Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>高山北陆地区周游券（英文）</Link>加上往白川乡的巴士，<Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 西日本全地区铁路周游券（英文）</Link>则可到广岛与博多。
           </p>
         </section>
         <EsimCtaBottom />
