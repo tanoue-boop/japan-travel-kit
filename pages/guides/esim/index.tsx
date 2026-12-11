@@ -651,7 +651,7 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
             <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--text)", fontWeight: 600 }}>Japan eSIM on iPhone</Link>{" "}
             guide has the iOS setup steps, Apple&apos;s model list and which plan to buy. On a Samsung or Pixel, the{" "}
             <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--text)", fontWeight: 600 }}>Japan eSIM for Android guide</Link>{" "}
-            lists which models take an eSIM (Pixel 3 and Galaxy S20 onward) and the menu to install it from. Staying a month or more, or need a Japanese phone number? Read our{" "}
+            lists which models take an eSIM (Pixel 4, Galaxy S20 and SIM-free Xperia 1 V onward) and the menu to install it from. Staying a month or more, or need a Japanese phone number? Read our{" "}
             <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>Sakura Mobile review</Link>.
             Read advice on a forum? The{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--text)", fontWeight: 600 }}>best eSIM for Japan reddit</Link>{" "}

@@ -504,7 +504,7 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
             {[
               {
                 title: "Check the handset for an EID",
-                desc: "iPhone: Settings → General → About, scroll to EID. Android: About phone, same row. An EID means eSIM hardware — iPhone XS and later, Pixel 3 and later, Galaxy S20 and later. No EID and the answer is a physical SIM card instead.",
+                desc: "iPhone: Settings → General → About, scroll to EID. Android: About phone, same row. An EID means eSIM hardware — iPhone XS and later, Pixel 4 and later, Galaxy S20 and later. No EID and the answer is a physical SIM card instead.",
               },
               {
                 title: "Check whether the company phone allows it",
@@ -583,7 +583,7 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
               eSIM Go Japan Review 2026: Prices, Networks and Tethering
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
-              Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
+              Japan eSIM Android 2026: Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-sim-card-vs-esim-2026">
               eSIM vs SIM Card in Japan 2026: Budget Plans Compared

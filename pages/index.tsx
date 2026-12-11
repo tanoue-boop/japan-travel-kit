@@ -135,7 +135,7 @@ const bookBeforeYouFly: BookCard[] = [
         phone. Klook sells a Japan eSIM of its own as a QR voucher; to compare it with other providers, our{" "}
         <Link href="/guides/esim/japan-esim-price-tracker">Japan eSIM price tracker</Link> lists every provider&apos;s price per GB.
         On Android, the <Link href="/guides/esim/japan-esim-android">Japan eSIM for Android guide</Link> checks your
-        model first — Pixel 3 and Galaxy S20 and later take one.
+        model first — Pixel 4 and Galaxy S20 and later take one.
       </>
     ),
     // Simbye first (jtk-20261124-P01): the home page had no Simbye link at all. The

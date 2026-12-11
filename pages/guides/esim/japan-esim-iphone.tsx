@@ -592,9 +592,13 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
             {appleLink(APPLE.dualSim, "Apple: Dual SIM with an eSIM")}
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Networks, bands and the Android lists are in{" "}
+            Networks and bands are in{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>
               does eSIM work in Japan
+            </Link>
+            ; the Pixel, Galaxy and Xperia model table is in{" "}
+            <Link href="/guides/esim/japan-esim-android" style={linkStyle}>
+              Japan eSIM for Android
             </Link>
             ; an iPhone without eSIM needs a{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={linkStyle}>
@@ -686,7 +690,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
               Best eSIM for Japan 2026: Top 4 Picks Compared
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
-              Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
+              Japan eSIM Android 2026: Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/how-to-set-up-esim-japan">
               How to Get an eSIM in Japan (2026): Buy, Install &amp; Activate

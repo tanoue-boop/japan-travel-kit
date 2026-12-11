@@ -207,7 +207,7 @@ const faqItems = [
   },
   {
     q: "How do I know whether my phone takes an eSIM?",
-    a: "Two checks. First the hardware: on an iPhone, Settings → General → About and scroll to EID; on Android, the same EID row under About phone. An EID means the hardware is there — iPhone XS and later, Pixel 3 and later, Galaxy S20 and later. iPhones bought in mainland China shipped without eSIM whatever the model. Second the carrier lock: a handset bought on contract can refuse a third-party profile even with the hardware present, and a home carrier typically needs 24–48 hours to unlock it.",
+    a: "Two checks. First the hardware: on an iPhone, Settings → General → About and scroll to EID; on Android, the same EID row under About phone. An EID means the hardware is there — iPhone XS and later, Pixel 4 and later, Galaxy S20 and later. iPhones bought in mainland China shipped without eSIM whatever the model. Second the carrier lock: a handset bought on contract can refuse a third-party profile even with the hardware present, and a home carrier typically needs 24–48 hours to unlock it.",
   },
   {
     q: "Can I buy a physical SIM at a Japanese airport?",
@@ -728,7 +728,7 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
             {[
               {
                 title: "Is there an EID?",
-                desc: "iPhone: Settings → General → About, scroll to EID. Android: About phone, same row. An EID means eSIM hardware — iPhone XS and later, Pixel 3 and later, Galaxy S20 and later. No EID row, and the eSIM column of every table above is unavailable to you: buy the card.",
+                desc: "iPhone: Settings → General → About, scroll to EID. Android: About phone, same row. An EID means eSIM hardware — iPhone XS and later, Pixel 4 and later, Galaxy S20 and later. No EID row, and the eSIM column of every table above is unavailable to you: buy the card.",
               },
               {
                 title: "Is the handset carrier-locked?",
@@ -859,7 +859,7 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
               eSIM Go Japan Review 2026: Prices, Networks and Tethering
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-android">
-              Japan eSIM on Android (2026): Setup on Pixel &amp; Galaxy
+              Japan eSIM Android 2026: Pixel &amp; Galaxy
             </EsimRelatedCard>
             <EsimRelatedCard href="/guides/esim/japan-esim-business">
               Japan Business Trip eSIM 2026: Tethering and a Japanese Number

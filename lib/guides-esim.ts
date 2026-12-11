@@ -216,8 +216,8 @@ export const esimArticles: GuideArticle[] = [
   {
     href: "/guides/esim/japan-esim-android",
     badge: "Guide",
-    title: "Japan eSIM on Android (2026): Setup on Pixel & Galaxy",
-    desc: "Where to add a Japan eSIM on a Pixel (Network & internet → SIMs) or a Galaxy (SIM card manager), the data-roaming and APN checks when it will not connect, and the cheapest 10 GB week.",
+    title: "Japan eSIM Android 2026: Pixel & Galaxy",
+    desc: "Which Pixel, Galaxy and Xperia models take a Japan eSIM, which providers have an Android app, where to add it on a Pixel or Galaxy, and the data-roaming and APN checks when it will not connect.",
     group: "setup",
     city: "other",
   },

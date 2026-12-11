@@ -789,7 +789,7 @@ const faqItems = [
   },
   {
     q: "Which phones support eSIM in Japan?",
-    a: "Most modern phones support eSIM: iPhone XS and later, Google Pixel 3 and later, Samsung Galaxy S20 and later, and many other Android flagships. Check your phone's Settings → About to confirm. Note: some carrier-locked phones may not support eSIM.",
+    a: "Most modern phones support eSIM: iPhone XS and later, Google Pixel 4 and later, Samsung Galaxy S20 and later, and many other Android flagships. Check your phone's Settings → About to confirm. Note: some carrier-locked phones may not support eSIM.",
   },
   {
     q: "Can I keep my home SIM active while using a Japan eSIM?",
@@ -1764,7 +1764,13 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             5 GB on it is the wrong purchase for a fortnight of video calls.{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" className={tools.inlineLink}>
               Does eSIM work in Japan on your phone? Networks, bands and checks →
+            </Link>{" "}
+            On a Pixel, Galaxy or Xperia, the model-by-model table and which providers have an Android app
+            are in{" "}
+            <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>
+              Japan eSIM for Android: Pixel &amp; Galaxy
             </Link>
+            .
           </p>
         </section>
 

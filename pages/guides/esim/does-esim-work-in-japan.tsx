@@ -798,6 +798,10 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             in{" "}
             <Link href="/guides/esim/japan-esim-iphone" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Japan eSIM for iPhone
+            </Link>; for a Pixel, Galaxy, Xperia or a phone bought in Japan, the model table and the
+            Android apps are in{" "}
+            <Link href="/guides/esim/japan-esim-android" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan eSIM for Android
             </Link>.
           </p>
 
