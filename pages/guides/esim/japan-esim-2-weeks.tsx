@@ -19,6 +19,7 @@ import {
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import { JW_ESIM_4G_UNLIMITED, JW_ESIM_PLANS_URL, JW_ESIM_RECHECKED, JW_REL, jwEsim5g, jwEsimLabel } from "../../../lib/japan-wireless";
 
 // Prices and affiliate links come from data/esim-prices.json (refreshed daily).
 const link = (id: EsimProviderId) => getProvider(id).affiliateUrl;
@@ -33,6 +34,8 @@ const HOLAFLY_ALT_NOTE = "Holafly is not available through our links — Airalo 
 // fits on data may expire on day 7. Everything below is derived from the live catalogue
 // so the recommendation can never outlive the plan it names.
 const TRIP_DAYS = 14;
+/** A47: Japan Wireless 5G Unlimited at exactly the trip length (lib/japan-wireless.ts). */
+const JW_14 = jwEsim5g(TRIP_DAYS);
 const TARGET_GB = 10;
 const fitsTrip = findPlansForTrip(TRIP_DAYS, TARGET_GB);
 const pick = (id: EsimProviderId): EsimPlanRow | undefined => fitsTrip.find((p) => p.providerId === id && !p.unlimited);
@@ -405,6 +408,50 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                 Get Simbye {unlimitedRows.find((r) => r.id === "simbye")?.plan.name ?? "Unlimited"} →
               </a>
             </div>
+            {/* A47 (11 Dec 2026): Japan Wireless 5G Unlimited 14-day plan for heavy users. Every figure is on
+                japan-wireless.com/esim/choosePlan, read 10 and 11 Dec 2026 (lib/japan-wireless.ts). */}
+            {JW_14 && (
+              <div
+                data-placement="esim-2-weeks-jw-heavy"
+                style={{ border: "2px solid var(--accent)", padding: "1.1rem 1.25rem 1.25rem", marginTop: "1.5rem", background: "var(--paper)" }}
+              >
+                <span className={styles.pickBadge}>For heavy users</span>
+                <h3 className={styles.pickName} style={{ marginBottom: "0.6rem" }}>
+                  Japan Wireless eSIM 5G Unlimited, 14-day plan: {jwEsimLabel(JW_14)}
+                </h3>
+                <ul className={styles.pickList} style={{ marginBottom: "0.8rem" }}>
+                  <li>
+                    <span className={styles.proIcon}>✓</span>
+                    <span>Exactly {JW_14.days} days on KDDI 5G with no daily data cutoff — for daily video, video calls or remote work</span>
+                  </li>
+                  <li>
+                    <span className={styles.proIcon}>✓</span>
+                    <span>Hotspot included: 1 GB a day at high speed in total, slower after that</span>
+                  </li>
+                  <li>
+                    <span className={styles.proIcon}>✓</span>
+                    <span>If the eSIM cannot connect after guided checks, Japan Wireless sends a free pocket WiFi to your hotel</span>
+                  </li>
+                </ul>
+                <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginBottom: "0.9rem" }}>
+                  Data only (no phone number). &ldquo;Throttle-free in normal use&rdquo;, but extremely heavy use may be
+                  slowed for a while under its fair-usage policy. The 4G LTE Unlimited plan on NTT Docomo is{" "}
+                  {jwEsimLabel(JW_ESIM_4G_UNLIMITED.find((p) => p.days === TRIP_DAYS))} for 14 days, with 3 GB a day at
+                  high speed and 256 kbps after that.
+                </p>
+                <div className={styles.pickCtaRow}>
+                  <a href={JW_ESIM_PLANS_URL} className={styles.verdictBtn} target="_blank" rel={JW_REL}>
+                    See the Japan Wireless 14-day 5G Unlimited plan →
+                  </a>
+                  <Link href="/guides/esim/japan-wireless-esim-review" style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.88rem" }}>
+                    Japan Wireless eSIM review
+                  </Link>
+                </div>
+                <p style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
+                  Prices as listed on https://www.japan-wireless.com/esim/choosePlan, checked {JW_ESIM_RECHECKED}.
+                </p>
+              </div>
+            )}
           </section>
         )}
 

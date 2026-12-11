@@ -135,6 +135,42 @@ export const JW_ESIM_5G_FIXED: (JwEsimPrice & { gb: number })[] = [
   { gb: 20, days: 20, usd: 40.23, yen: 6924 },
 ];
 export const jwEsim5g = (days: number): JwEsimPrice | undefined => JW_ESIM_5G_UNLIMITED.find((p) => p.days === days);
+
+/*
+ * Re-read 11 Dec 2026 (task jtk-20261211-A47, script .a47tmp/plans.mjs on the same
+ * choosePlan?via=masaru page): every 5G Unlimited, 5G Fixed and 4G LTE Unlimited price above
+ * was unchanged from 10 Dec. The page also lists 4G LTE Fixed plans on NTT Docomo; the ones a
+ * 7-day or 15-day trip at a gigabyte a day can use are below (US$ / ¥ as listed that day).
+ */
+export const JW_ESIM_RECHECKED = "2026-12-11";
+export const JW_ESIM_4G_FIXED: (JwEsimPrice & { gb: number })[] = [
+  { gb: 10, days: 10, usd: 13.09, yen: 2254 },
+  { gb: 10, days: 15, usd: 14.04, yen: 2417 },
+  { gb: 10, days: 20, usd: 16.11, yen: 2773 },
+  { gb: 10, days: 30, usd: 16.33, yen: 2811 },
+  { gb: 20, days: 7, usd: 21.94, yen: 3777 },
+  { gb: 30, days: 7, usd: 20.03, yen: 3448 },
+  { gb: 20, days: 30, usd: 37.43, yen: 6443 },
+  { gb: 30, days: 30, usd: 38.17, yen: 6570 },
+  { gb: 50, days: 30, usd: 58.14, yen: 10007 },
+];
+
+/**
+ * Cheapest Japan Wireless eSIM lasting `days` with at least `days × gbPerDay` GB — the same rule
+ * as the best-esim-japan comparison columns (unlimited covers any amount; 4G LTE Unlimited
+ * counts 3 GB a day). Returns e.g. "US$13.09 (4G LTE 10 GB / 10 days)".
+ */
+export function jwEsimTripLabel(days: number, gbPerDay = 1): string {
+  const gb = days * gbPerDay;
+  const all = [
+    ...JW_ESIM_4G_FIXED.map((p) => ({ ...p, name: `4G LTE ${p.gb} GB / ${p.days} days`, cover: p.gb })),
+    ...JW_ESIM_5G_FIXED.map((p) => ({ ...p, name: `5G ${p.gb} GB / ${p.days} days`, cover: p.gb })),
+    ...JW_ESIM_4G_UNLIMITED.map((p) => ({ ...p, name: `4G LTE Unlimited ${p.days} days`, cover: 3 * p.days })),
+    ...JW_ESIM_5G_UNLIMITED.map((p) => ({ ...p, name: `5G Unlimited ${p.days} days`, cover: Infinity })),
+  ];
+  const best = all.filter((p) => p.days >= days && p.cover >= gb).sort((a, b) => a.usd - b.usd)[0];
+  return best ? `US$${best.usd.toFixed(2)} (${best.name})` : "—";
+}
 /** "US$28.28 (¥4,868)" for a 5G Unlimited length. */
 export const jwEsimLabel = (p: JwEsimPrice | undefined): string =>
   p ? `US$${p.usd.toFixed(2)} (¥${p.yen.toLocaleString("en-US")})` : "—";

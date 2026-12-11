@@ -34,7 +34,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
-import { JW_ESIM_CHECKED, JW_ESIM_PLANS_URL, JW_REL, jwEsim5g, jwEsimLabel } from "../../../lib/japan-wireless";
+import { JW_ESIM_4G_FIXED, JW_ESIM_CHECKED, JW_ESIM_PLANS_URL, JW_ESIM_RECHECKED, JW_ESIM_5G_UNLIMITED, JW_REL, jwEsim5g, jwEsimLabel, jwEsimTripLabel } from "../../../lib/japan-wireless";
 import EsimSixCompare, { SIX_COMPARE_COPY, sixCompareFacts, tenGbWeek } from "../../../components/EsimSixCompare";
 
 /**
@@ -428,7 +428,8 @@ type CompareCta =
   | { kind: "provider"; esimId: EsimProviderId; label: string }
   | { kind: "klook" }
   | { kind: "holafly" }
-  | { kind: "silkroam" };
+  | { kind: "silkroam" }
+  | { kind: "japanwireless" };
 type CompareRow = {
   provider: string;
   verdict: string;
@@ -565,6 +566,22 @@ const compareRows: CompareRow[] = [
     tethering: "1 GB of shareable data a day",
     multi: "Japan only",
     cta: { kind: "holafly" },
+  },
+  // A47 (11 Dec 2026): Japan Wireless eSIM in the main table, after the six existing Japan-only
+  // rows so rows 1 and 2 keep their place. Figures from japan-wireless.com/esim/choosePlan,
+  // re-read 11 Dec 2026 (lib/japan-wireless.ts); same 7/15-day rule as the other rows.
+  {
+    provider: "Japan Wireless eSIM",
+    verdict: "Unlimited 5G with no daily cutoff, and a free pocket WiFi if the eSIM cannot connect",
+    network: "KDDI 5G (5G plans); NTT Docomo 4G LTE (4G plans)",
+    week: jwEsimTripLabel(7),
+    fortnight: jwEsimTripLabel(15),
+    // 4G LTE fixed plans on the page run 1–50 GB (read 11 Dec); lib keeps only the ones the 7/15-day columns can use.
+    data: `4G LTE 1–${Math.max(...JW_ESIM_4G_FIXED.map((p) => p.gb))} GB plans; 5G Unlimited from ${jwEsimLabel(JW_ESIM_5G_UNLIMITED[0])} for ${JW_ESIM_5G_UNLIMITED[0].days} days, no daily cutoff (fair-usage policy for extreme use); 4G LTE Unlimited 3 GB/day, then 256 kbps`,
+    number: "No — data only",
+    tethering: "Yes; on 5G Unlimited, 1 GB a day at high speed",
+    multi: "Japan only",
+    cta: { kind: "japanwireless" },
   },
   SILKROAM_ROW,
 ];
@@ -888,6 +905,13 @@ function KlookEsimSlot({ why }: { why: string }) {
  * through KlookLink.
  */
 function CompareCtaLink({ cta }: { cta: CompareCta }) {
+  if (cta.kind === "japanwireless") {
+    return (
+      <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="best-esim-compare-jw">
+        See Japan Wireless eSIM plans →
+      </a>
+    );
+  }
   if (cta.kind === "silkroam") {
     return (
       <a href={SILKROAM_URLS.japan} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">
@@ -1132,10 +1156,10 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           <span className={styles.sectionLabel}>Japan eSIM comparison</span>
           <h2 className={styles.sectionTitle}>How much is a Japan eSIM for a 7-day or 15-day trip?</h2>
           <p className={styles.bodyText}>
-            At a gigabyte a day, Simbye is the lowest of the six Japan-only eSIMs at both lengths:{" "}
-            {providerTripLabel("simbye", 7)} for 7 days and {providerTripLabel("simbye", 15)} for 15. The next five
+            At a gigabyte a day, Simbye is the lowest of the seven Japan-only eSIMs at both lengths:{" "}
+            {providerTripLabel("simbye", 7)} for 7 days and {providerTripLabel("simbye", 15)} for 15. The next six
             rows are there for one reason each — a Klook basket, unrestricted tethering, very large allowances, a
-            Japanese number, or unlimited only. The last row, SilkRoam, is for a trip that goes on to China or Korea:
+            Japanese number, unlimited only, or unlimited 5G with no daily cutoff. The last row, SilkRoam, is for a trip that goes on to China or Korea:
             its Japan plans are {SILKROAM_ROW.week} and {SILKROAM_ROW.fortnight} at list price, and the same store
             sells the China and Korea eSIMs, with {SILKROAM_DISCOUNT} through our link.
           </p>
@@ -1182,7 +1206,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/esim/holafly-japan-review" className={tools.inlineLink}>Holafly Japan review</Link>.
             SilkRoam&apos;s figures are US-dollar list prices in the plan data of its store pages
             (silkroamesim.com/en/store/japan, china-mainland and greater-china), read {SILKROAM_CHECKED_AT}, before
-            the reader discount; its China routing is SilkRoam&apos;s own statement, not our test. Plans by country:{" "}
+            the reader discount; its China routing is SilkRoam&apos;s own statement, not our test. Japan
+            Wireless&apos;s figures are the US-dollar prices on https://www.japan-wireless.com/esim/choosePlan, read{" "}
+            {JW_ESIM_RECHECKED}. Plans by country:{" "}
             <Link href="/guides/esim/japan-china-esim" className={tools.inlineLink}>eSIM for Japan and China</Link>.
           </p>
           {/* R03: the three partners side by side, right under the verdict — Klook eSIM for a Klook

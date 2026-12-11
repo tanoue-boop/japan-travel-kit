@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "../styles/BestEsimJapan.module.css";
 import type { Locale } from "../lib/i18n";
 import { JW_CHECKED, JW_MAX_DEVICES, JW_REL, jwPocketWifiUrl, jwPrice } from "../lib/japan-wireless";
+import JwCouponNote from "./JwCouponNote";
 
 /**
  * The #1 pocket WiFi pick (task jtk-20261209-A46): Japan Wireless, the site's own pocket WiFi
@@ -125,6 +126,8 @@ export default function JapanWirelessPick({
           </Link>
         )}
       </div>
+      {/* A47: the reader coupon, right under the button; hidden while lib/partners.ts has no code. */}
+      <JwCouponNote locale={locale} />
       <p style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>{t.note}</p>
     </div>
   );
