@@ -597,7 +597,10 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             Coming from Tokyo? The shinkansen leg is in our{" "}
             <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa guide</Link>, and the{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> guide works out whether a
-            seven-day pass beats single tickets when Kanazawa sits between Tokyo and Osaka.
+            seven-day pass beats single tickets when Kanazawa sits between Tokyo and Osaka. Flying into Kansai
+            instead, compare each{" "}
+            <Link href="/guides/transport/hokuriku-area-pass">Hokuriku rail pass</Link> before booking the train to
+            Kanazawa.
           </p>
         </section>
 

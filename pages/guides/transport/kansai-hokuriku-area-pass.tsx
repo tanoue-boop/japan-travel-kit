@@ -216,9 +216,9 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Kansai-Hokuriku if the trip starts and ends in Kansai; the Hokuriku Arch Pass (¥35,000) only if Tokyo is
-              one end, because it adds the Hokuriku Shinkansen to Tokyo. For the details of the other options, see{" "}
-              <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>Hokuriku Area Pass vs Kansai-Hokuriku</Link>{" "}
-              and{" "}
+              one end, because it adds the Hokuriku Shinkansen to Tokyo. To see all three side by side,{" "}
+              <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>compare Hokuriku passes</Link>; for the route
+              through Takayama, see{" "}
               <Link href="/guides/transport/takayama-hokuriku-area-pass" style={linkStyle}>Takayama-Hokuriku vs Kansai-Hokuriku Area Pass</Link>.
             </p>
           ),
@@ -368,7 +368,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
       ]}
       related={[
         { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
-        { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Area Pass 2026: Price, Coverage & How to Buy" },
+        { href: "/guides/transport/hokuriku-area-pass", title: "JR Hokuriku Pass 2026: Arch vs Kansai-Hokuriku vs Area Pass" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It" },
       ]}

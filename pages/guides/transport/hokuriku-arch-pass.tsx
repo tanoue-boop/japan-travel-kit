@@ -683,7 +683,9 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
               Kanazawa and Toyama, no Tokyo) are the cheaper JR West passes; for a trip that starts and ends in
               Kansai, read{" "}
               <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass vs Hokuriku Arch Pass</Link>{" "}
-              (¥19,000 against {ADULT}). It is ¥15,000 to ¥18,000 cheaper than a
+              (¥19,000 against {ADULT}), or{" "}
+              <Link href="/guides/transport/hokuriku-area-pass">compare Hokuriku passes</Link> to see all three in one
+              table. It is ¥15,000 to ¥18,000 cheaper than a
               7-day JR Pass (¥50,000 online or ¥53,000 from an agency; see the{" "}
               <Link href="/guides/transport/jr-pass-guide">JR Pass price</Link> guide), and until 5 May 2027 it also
               unlocks JR East&apos;s holder discounts at sights in Toyama, Ishikawa and Fukui. Read off JR

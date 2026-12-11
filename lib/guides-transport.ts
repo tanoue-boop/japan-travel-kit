@@ -71,8 +71,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/hokuriku-area-pass",
     badge: "Pass",
-    title: "JR Hokuriku Area Pass 2026: Price, Coverage & How to Buy",
-    desc: "¥7,000 for 4 days inside Fukui, Ishikawa and Toyama: non-reserved seats on the Hokuriku Shinkansen between Tsuruga and Kurobe-Unazukionsen and on JR West lines. Not the trip in.",
+    title: "JR Hokuriku Pass 2026: Arch vs Kansai-Hokuriku vs Area Pass",
+    desc: "The three Hokuriku rail passes side by side: Arch Pass ¥35,000 (Tokyo ⇄ Kanazawa ⇄ Osaka), Kansai-Hokuriku ¥19,000 (from Kansai), Hokuriku Area Pass ¥7,000 (inside Hokuriku, non-reserved).",
     group: "passes",
     city: "other",
   },

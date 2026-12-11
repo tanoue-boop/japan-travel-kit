@@ -843,7 +843,9 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
             Kanazawa listing that drops you in Takayama rather than returning to Kanazawa exists precisely
             for that shape. If you go on from Kanazawa to Kyoto and Osaka by train instead, the{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> covers Tokyo → Kanazawa →
-            Tsuruga → Osaka for seven days, but not the bus to Shirakawa-go.
+            Tsuruga → Osaka for seven days, but not the bus to Shirakawa-go. Which{" "}
+            <Link href="/guides/transport/hokuriku-area-pass">Hokuriku rail pass</Link> fits depends on whether the
+            trip starts in Tokyo or Kansai.
           </p>
           <p className={styles.bodyText}>
             On a shorter trip it is harder to justify. A{" "}

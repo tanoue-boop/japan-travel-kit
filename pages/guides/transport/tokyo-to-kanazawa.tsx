@@ -693,7 +693,7 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Once in Kanazawa, the four-day <Link href="/guides/transport/hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR Hokuriku Area Pass</Link> covers JR trips inside Fukui, Ishikawa and Toyama.
+            Once in Kanazawa, the four-day <Link href="/guides/transport/hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR Hokuriku Area Pass</Link> covers JR trips inside Fukui, Ishikawa and Toyama. To choose between it, the Arch Pass and the Kansai-Hokuriku Area Pass, see the <Link href="/guides/transport/hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Hokuriku rail pass</Link> comparison.
           </p>
         </section>
         <section className={styles.bodySection}>
