@@ -49,6 +49,9 @@ import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
 // Rapi:t, which is how Thai results write them.
 // Klook ad id: the spare list in data/klook-adids.json was empty on 8 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
+// 2026-12-11 (task jtk-20261211-R01): the same airport x destination table, Uber / taxi / Klook
+// door-to-door table, question headings and FAQ as the English page; Nankai's ¥970 ordinary fare
+// (kensaku.nankai.co.jp), Kansai Airport's taxi table and Uber's route-page average as read there.
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/osaka-airport-transfer";
@@ -58,8 +61,9 @@ const DESC =
   "สนามบินคันไซ ไปโอซาก้า: นัมบะด้วย Rapi:t ¥1,410 ใน 34 นาที อุเมดะด้วย JR ¥1,210 หรือ Haruka ¥1,900 รถบัส ¥1,400 สนามบินอิตามิ ¥650 และการเดินทางตอนดึก";
 
 const CHECKED = dateLabel("2026-11-23", LOCALE);
-const TAXI_CHECKED = dateLabel("2026-11-06", LOCALE);
-const RECHECKED = dateLabel("2026-12-03", LOCALE);
+const TAXI_CHECKED = dateLabel("2026-12-11", LOCALE);
+const RECHECKED = dateLabel("2026-12-11", LOCALE);
+const OLD_CHECKED = dateLabel("2026-11-06", LOCALE);
 
 const OFFICIAL_SOURCES = [
   { name: "JR West, HARUKA One-way Ticket", url: "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/haruka/" },
@@ -69,6 +73,8 @@ const OFFICIAL_SOURCES = [
   { name: "Osaka Airport Transport รถบัสสนามบินอิตามิ", url: "https://www.okkbus.co.jp/en/timetable/U/" },
   { name: "Kansai Airport Transportation รถบัสไป USJ", url: "https://www.kate.co.jp/en/timetable/detail/NU" },
   { name: "Green Tomato รถรับส่งแบบรวมจากสนามบินคันไซ", url: "https://www.greentomato-j.com/eng/shuttle/kix.php" },
+  { name: "Nankai ค้นหาค่าโดยสาร", url: "https://kensaku.nankai.co.jp/pc/U1" },
+  { name: "สนามบินคันไซ ค่าแท็กซี่", url: "https://www.kansai-airport.or.jp/en/access/from-airport/taxi" },
 ];
 
 const SHARED_URL = klookFor("https://www.klook.com/en-US/activity/136895-shared-transfer-kansai-airport-to-osaka/", LOCALE);
@@ -95,31 +101,33 @@ const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>{label}</a>
 );
 
-/** ตารางคำตอบ: แต่ละเส้นทาง วิธีที่ถูกที่สุดและเร็วที่สุด แถวแรกคือคำแนะนำ */
+/** ตาราง 1: สนามบิน × ปลายทาง วิธีที่เร็วที่สุด เวลา ค่าโดยสาร วิธีที่ถูกที่สุด และกรณีเครื่องลงดึก แถวแรกคือข้อสรุป */
 const answerRows = [
-  { route: "คำแนะนำ", cheapest: "นัมบะ: รถบัส ¥1,400 / อุเมดะ: JR Rapid ¥1,210 / USJ: รถบัส ¥1,800 / อิตามิ: รถบัส ¥650", fastest: "นัมบะ: Rapi:t / อุเมดะ ชินโอซาก้า เกียวโต: Haruka", luggage: "รถบัสลีมูซีน รถรับส่งแบบรวม (เครื่องลงถึง 20:30) หรือรถส่วนตัวหลังเที่ยงคืน" },
-  { route: "สนามบินคันไซ → นัมบะ", cheapest: "รถบัสลีมูซีนไป OCAT ¥1,400 ประมาณ 50 นาที", fastest: "รถไฟ Rapi:t ของ Nankai ¥1,410 เร็วสุด 34 นาที", luggage: "รถบัสลีมูซีนไป OCAT" },
-  { route: "สนามบินคันไซ → อุเมดะ (สถานีโอซาก้า)", cheapest: "JR Kansai Airport Rapid ¥1,210 ประมาณ 65–70 นาที", fastest: "JR Haruka ¥1,900 ประมาณ 45–50 นาที", luggage: "รถบัสลีมูซีน ¥1,800 ประมาณ 60 นาที" },
-  { route: "สนามบินคันไซ → ชินโอซาก้า", cheapest: "JR Haruka ¥1,900 ประมาณ 50 นาที", fastest: "JR Haruka ¥1,900 ประมาณ 50 นาที", luggage: "JR Haruka (ตรง ไม่ต้องเปลี่ยนขบวน)" },
-  { route: "สนามบินคันไซ → ยูนิเวอร์แซล สตูดิโอ เจแปน", cheapest: "รถบัสลีมูซีน ¥1,800 ประมาณ 1 ชั่วโมง 10 นาที (เที่ยวสุดท้าย 17:10)", fastest: "รถบัสลีมูซีน ¥1,800 ตรงถึงสวนสนุก", luggage: "รถบัสลีมูซีน (จอดที่โรงแรมย่าน Universal CityWalk)" },
-  { route: "สนามบินคันไซ → เกียวโต", cheapest: "JR Haruka ¥2,700 ประมาณ 75 นาที", fastest: "JR Haruka ¥2,700 ประมาณ 75 นาที", luggage: "รถบัสลีมูซีน ¥2,800 ประมาณ 1 ชั่วโมง 25–30 นาที" },
-  { route: "สนามบินอิตามิ → อุเมดะ", cheapest: "รถบัสลีมูซีน ¥650 ประมาณ 25–30 นาที", fastest: "รถบัสลีมูซีน ¥650 ประมาณ 25–30 นาที", luggage: "รถบัสลีมูซีน" },
-  { route: "สนามบินอิตามิ → นัมบะ", cheapest: "รถบัสลีมูซีน ¥650 ประมาณ 30 นาที", fastest: "รถบัสลีมูซีน ¥650 ประมาณ 30 นาที", luggage: "รถบัสลีมูซีน" },
-  { route: "สนามบินคันไซ → สนามบินอิตามิ", cheapest: "รถบัสลีมูซีนสายตรง ¥2,200 ประมาณ 70–75 นาที", fastest: "รถบัสลีมูซีนสายตรง ¥2,200 ประมาณ 70–75 นาที", luggage: "รถบัสลีมูซีนสายตรง" },
+  { route: "ข้อสรุป", fastest: "นัมบะ: Rapi:t / อุเมดะ ชินโอซาก้า เกียวโต: Haruka / USJ: รถบัส / จากสนามบินอิตามิ: รถบัส", time: "34–75 นาที", fare: "¥1,410–¥2,700", cheapest: "นัมบะ: Nankai Airport Express ¥970 / อุเมดะ: JR Rapid ¥1,210 / อิตามิ: รถบัส ¥650", late: "หลังเที่ยงคืนมีรถบัสเฉพาะไปสถานีโอซาก้า (0:15) นอกนั้นใช้รถที่จองไว้ล่วงหน้าหรือแท็กซี่" },
+  { route: "สนามบินคันไซ → นัมบะ / ชินไซบาชิ", fastest: "รถไฟ Rapi:t ของ Nankai", time: "เร็วสุด 34 นาที", fare: "¥1,410 (Digital Ticket)", cheapest: "Nankai Airport Express ¥970 ประมาณ 43 นาที", late: "รถบัสไป OCAT เที่ยวสุดท้าย 21:25 รถบัสกลางดึกงดเดินรถ แท็กซี่ประมาณ ¥23,320" },
+  { route: "สนามบินคันไซ → อุเมดะ / สถานีโอซาก้า", fastest: "JR Haruka", time: "ประมาณ 45–50 นาที", fare: "¥1,900 (HARUKA One-way)", cheapest: "JR Kansai Airport Rapid ¥1,210 ประมาณ 65–70 นาที", late: "มี: รถบัส 23:45 (¥1,800) และ 0:15 (¥2,700 ไม่รับเงินสด)" },
+  { route: "สนามบินคันไซ → ชินโอซาก้า", fastest: "JR Haruka", time: "ประมาณ 50 นาที", fare: "¥1,900 (HARUKA One-way)", cheapest: "JR Haruka ¥1,900", late: "Haruka ขบวนสุดท้ายประมาณ 22:16 แท็กซี่ประมาณ ¥25,480" },
+  { route: "สนามบินคันไซ → ยูนิเวอร์แซล สตูดิโอ เจแปน", fastest: "รถบัสลีมูซีน", time: "ประมาณ 1 ชั่วโมง 10 นาที", fare: "¥1,800", cheapest: "รถบัสลีมูซีน ¥1,800", late: "เที่ยวสุดท้าย 17:10 จากอาคารผู้โดยสาร 1 แท็กซี่ประมาณ ¥21,970" },
+  { route: "สนามบินคันไซ → เกียวโต", fastest: "JR Haruka", time: "ประมาณ 75 นาที", fare: "¥2,700 (HARUKA One-way)", cheapest: "JR Haruka ¥2,700 (รถบัส ¥2,800)", late: "Haruka ขบวนสุดท้ายประมาณ 22:16 รถบัสเที่ยวสุดท้าย 23:20" },
+  { route: "สนามบินอิตามิ → อุเมดะ", fastest: "รถบัสลีมูซีน", time: "ประมาณ 25–30 นาที", fare: "¥650", cheapest: "รถบัสลีมูซีน ¥650", late: "เฉพาะเที่ยวบินภายในประเทศ ตรวจรถบัสเที่ยวสุดท้ายให้ตรงกับเที่ยวบิน" },
+  { route: "สนามบินอิตามิ → นัมบะ", fastest: "รถบัสลีมูซีน", time: "ประมาณ 30 นาที", fare: "¥650", cheapest: "รถบัสลีมูซีน ¥650", late: "เฉพาะเที่ยวบินภายในประเทศ ตรวจรถบัสเที่ยวสุดท้ายให้ตรงกับเที่ยวบิน" },
+  { route: "สนามบินคันไซ → สนามบินอิตามิ", fastest: "รถบัสลีมูซีนสายตรง", time: "ประมาณ 70–75 นาที", fare: "¥2,200", cheapest: "รถบัสลีมูซีนสายตรง ¥2,200", late: "เที่ยวสุดท้าย 19:10 จากอาคารผู้โดยสาร 1 แท็กซี่ประมาณ ¥28,630" },
 ];
 
-const modeRows = [
-  { mode: "คำแนะนำ", best: "รถไฟสำหรับนัมบะ อุเมดะ และเกียวโต รถบัสเมื่อกระเป๋าหนักหรือไปสนามบินอิตามิ รถรับส่งแบบรวมถึงหน้าโรงแรมเมื่อเครื่องลงภายใน 20:30 รถส่วนตัวสำหรับกลุ่มหรือหลังเที่ยงคืน", price: "—", note: "สถานีใกล้โรงแรมสำคัญกว่าค่าโดยสาร" },
-  { mode: "รถไฟ (Rapi:t, Haruka, JR Rapid)", best: "ความเร็วและเวลาเดินทางที่แน่นอน", price: "เที่ยวเดียว ¥1,210–¥2,700", note: "ไม่มีรถติด Rapi:t และ Haruka ต้องมีตั๋วที่นั่ง ส่วน JR Rapid และ Nankai Airport Express ไม่ต้อง" },
-  { mode: "รถบัสลีมูซีน", best: "กระเป๋าเดินทางใบใหญ่ โรงแรมใกล้จุดจอดรถบัส", price: "เที่ยวเดียว ¥1,400–¥2,800", note: "กระเป๋าเก็บใต้ท้องรถ ผู้โดยสารทุกคนได้นั่ง รถเที่ยวที่ออกจากสนามบินไม่รับจอง และอาจใช้เวลานานขึ้นเมื่อรถติด" },
-  { mode: "รถรับส่งแบบรวม (ถึงหน้าโรงแรม)", best: "นักเดินทาง 1–2 คนที่มีกระเป๋า เครื่องลง 5:00–20:30", price: "คนละ ¥8,800 (Green Tomato)", note: "รถตู้แบบรวมจากทางออกผู้โดยสารขาเข้าไปยังโรงแรมในโอซาก้า กระเป๋าคนละ 2 ใบ ต้องจองล่วงหน้าอย่างน้อย 2 วัน Klook ก็มีรถรับส่งแบบรวมจากสนามบินคันไซเช่นกัน" },
-  { mode: "รถส่วนตัว (Klook)", best: "ครอบครัว กลุ่ม ถึงหน้าโรงแรม ทุกเวลา", price: "ราคาต่อคันบน Klook", note: "Klook ระบุว่ารถส่วนตัวจากสนามบินคันไซให้บริการ 24 ชั่วโมง ควรจองก่อนเดินทาง และเทียบราคาต่อคันกับค่าโดยสารต่อคน" },
-  { mode: "แท็กซี่มิเตอร์", best: "หลังรถไฟและรถบัสเที่ยวสุดท้าย", price: `ประมาณ ¥24,400 รวมค่าทางด่วนถึงเขตคิตะ (${TAXI_CHECKED})`, note: "หน้าค่าโดยสารของสนามบินคันไซระบุว่าบวกเพิ่ม 20% ระหว่าง 22:00 ถึง 5:00" },
+/** ตาราง 2: ถึงหน้าโรงแรม Uber แท็กซี่ แท็กซี่ราคาเหมา รถรับส่งแบบรวม และรถส่วนตัว ไม่ระบุราคา Klook */
+const doorRows = [
+  { mode: "ข้อสรุป", price: "1–2 คน: รถไฟ / 3–4 คนพร้อมกระเป๋า: แท็กซี่ราคาเหมาหรือรถส่วนตัวที่คิดราคาต่อคัน", per: "—", book: "จองรถก่อนเดินทาง", hours: "หลัง 0:15: รถส่วนตัวหรือแท็กซี่" },
+  { mode: "Uber (สนามบินคันไซ → นัมบะ)", price: "ประมาณ ¥23,339 ค่าเฉลี่ย 12 เดือนของ Uber ไม่ใช่ราคาตายตัว", per: "ต่อคัน", book: "ในแอปเมื่อเดินทางถึง", hours: "ทุกเวลา ขึ้นกับรถที่อยู่ใกล้" },
+  { mode: "แท็กซี่มิเตอร์", price: "นัมบะ (เขตชูโอ) ประมาณ ¥23,320 อุเมดะ (เขตคิตะ) ประมาณ ¥24,400 รวมค่าทางด่วน", per: "ต่อคัน", book: "จุดขึ้นแท็กซี่ ไม่ต้องจอง", hours: "ตลอดคืน บวกเพิ่ม 20% ระหว่าง 22:00–5:00" },
+  { mode: "แท็กซี่ราคาเหมา (MK)", price: "ไปอุเมดะ โอซาก้า เริ่มต้น ¥16,400 ไม่รวมค่าทางด่วน", per: "ต่อคัน", book: "ต้องจองล่วงหน้า", hours: "สายจอง 24 ชั่วโมง" },
+  { mode: "รถรับส่งแบบรวม (Klook)", price: "ดูราคาบน Klook", per: "ต่อคน", book: "ก่อนเดินทาง", hours: "เวลารับดูในหน้ารายการ" },
+  { mode: "รถรับส่งแบบรวม (Green Tomato)", price: "¥8,800", per: "ต่อคน กระเป๋า 2 ใบ", book: "ล่วงหน้าอย่างน้อย 2 วัน", hours: "เฉพาะเครื่องลง 5:00–20:30" },
+  { mode: "รถส่วนตัว (Klook)", price: "ดูราคาบน Klook", per: "ต่อคัน", book: "ก่อนเดินทาง", hours: "ระบุว่าให้บริการ 24 ชั่วโมง" },
 ];
 
 const kixOptions = [
   { option: "รถไฟ Rapi:t ของ Nankai ไปนัมบะ", time: "34–38 นาที", price: "Digital Ticket ¥1,410", bestFor: "นัมบะ โดทงโบริ" },
-  { option: "Nankai Airport Express ไปนัมบะ", time: "ประมาณ 43–44 นาที", price: "ค่าโดยสารปกติเท่านั้น", bestFor: "นัมบะโดยไม่ต้องซื้อตั๋วที่นั่ง" },
+  { option: "Nankai Airport Express ไปนัมบะ", time: "ประมาณ 43 นาที", price: "ค่าโดยสารปกติ ¥970", bestFor: "นัมบะโดยไม่ต้องซื้อตั๋วที่นั่ง" },
   { option: "JR Haruka ไปเทนโนจิ", time: "ประมาณ 30 นาที", price: "ราคาลด ¥1,600", bestFor: "เทนโนจิ อาเบโนะ" },
   { option: "JR Haruka ไปสถานีโอซาก้า", time: "ประมาณ 45–50 นาที", price: "ราคาลด ¥1,900", bestFor: "อุเมดะ" },
   { option: "JR Kansai Airport Rapid ไปสถานีโอซาก้า", time: "ประมาณ 65–70 นาที", price: "¥1,210", bestFor: "อุเมดะแบบประหยัด ใช้ ICOCA" },
@@ -132,6 +140,7 @@ const kixOptions = [
 ];
 
 const fareRows = [
+  { route: "สนามบินคันไซ → นัมบะ", service: "Nankai Airport Express ค่าโดยสารปกติหรือ ICOCA", adult: "¥970", child: "—", source: "Nankai ค้นหาค่าโดยสาร, 2026-12-11" },
   { route: "สนามบินคันไซ → นัมบะ", service: "Rapi:t Digital Ticket, Regular Seat", adult: "¥1,410", child: "¥710", source: "Nankai" },
   { route: "สนามบินคันไซ → นัมบะ", service: "Rapi:t Digital Ticket, Super Seat", adult: "¥1,590", child: "¥910", source: "Nankai" },
   { route: "สนามบินคันไซ → สถานีโอซาก้า", service: "JR Kansai Airport Rapid ตั๋วธรรมดาหรือ ICOCA", adult: "¥1,210", child: "—", source: "สนามบินคันไซ" },
@@ -252,23 +261,23 @@ const tips = [
 const faqItems: FaqItem[] = [
   {
     q: "เดินทางจากสนามบินคันไซไปตัวเมืองโอซาก้าอย่างไร",
-    a: "ไปนัมบะ รถไฟ Rapi:t ของ Nankai ใช้เวลาเร็วสุด 34 นาที ¥1,410 ด้วย Rapi:t Digital Ticket หรือรถบัสลีมูซีนไป OCAT ประมาณ 50 นาที ¥1,400 ไปอุเมดะ (สถานีโอซาก้า) JR Kansai Airport Rapid ¥1,210 ประมาณ 65 ถึง 70 นาที และ JR Haruka ¥1,900 ประมาณ 45 ถึง 50 นาทีด้วย HARUKA One-way Ticket ไปยูนิเวอร์แซล สตูดิโอ เจแปน รถบัสลีมูซีนสายตรง ¥1,800 ประมาณ 1 ชั่วโมง 10 นาที",
+    a: "โรงแรมส่วนใหญ่ไปด้วยรถไฟสะดวกที่สุด ไปนัมบะ รถไฟ Rapi:t ของ Nankai เร็วสุด 34 นาที ¥1,410 ด้วย Rapi:t Digital Ticket ไปสถานีโอซาก้า (อุเมดะ) หรือชินโอซาก้า JR Haruka ประมาณ 45 ถึง 50 นาที ¥1,900 ด้วย HARUKA One-way Ticket รถบัสลีมูซีนไปนัมบะ (OCAT) ¥1,400 ไปสถานีโอซาก้าหรือยูนิเวอร์แซล สตูดิโอ เจแปน ¥1,800 โดยเก็บกระเป๋าใต้ท้องรถ",
   },
   {
-    q: "เดินทางจากสนามบินอิตามิไปโอซาก้าอย่างไร",
-    a: "นั่งรถบัสลีมูซีน ไปอุเมดะ ¥650 ประมาณ 25 ถึง 30 นาที (จุดขึ้นรถหมายเลข 9) ไปนัมบะ ¥650 ประมาณ 30 นาที (จุดขึ้นรถหมายเลข 10) หรือไปชินโอซาก้า ¥510 ประมาณ 25 นาที สนามบินอิตามิรับเฉพาะเที่ยวบินภายในประเทศ",
+    q: "จากสนามบินคันไซไปนัมบะ วิธีไหนถูกที่สุด",
+    a: "Nankai Airport Express ค่าโดยสารปกติ ¥970 ใช้เวลาประมาณ 43 นาที ไม่ต้องซื้อตั๋วที่นั่งและใช้ ICOCA ได้ Rapi:t แพงกว่า ¥440 ที่ ¥1,410 ด้วย Digital Ticket และเร็วกว่าประมาณ 9 นาที รถบัสลีมูซีนไป OCAT ¥1,400 ประมาณ 50 นาที",
   },
   {
-    q: "มีรถเดินทางระหว่างสนามบินคันไซกับสนามบินอิตามิไหม",
-    a: "มี เป็นรถบัสลีมูซีนสายตรง ใช้เวลาประมาณ 1 ชั่วโมง 10 ถึง 15 นาที ผู้ใหญ่ ¥2,200 (ไปกลับภายใน 14 วัน ¥4,000) ออกจากอาคารผู้โดยสาร 1 สนามบินคันไซวันละ 8 เที่ยว และจากสนามบินอิตามิวันละ 9 เที่ยว ไม่รับจอง จึงควรตรวจเวลาให้ตรงกับเที่ยวบิน",
+    q: "รถรับส่งส่วนตัวจากสนามบินคันไซคุ้มไหม",
+    a: "สำหรับ 3 ถึง 4 คนที่มีกระเป๋า มักคุ้ม เพราะคิดราคาต่อคัน ขณะที่แท็กซี่มิเตอร์ไปนัมบะประมาณ ¥23,320 รวมค่าทางด่วน และค่าเฉลี่ย 12 เดือนของ Uber จากสนามบินคันไซไปนัมบะประมาณ ¥23,339 แท็กซี่ราคาเหมาของ MK ไปอุเมดะเริ่มต้น ¥16,400 ไม่รวมค่าทางด่วน ต้องจองล่วงหน้า สำหรับ 1 ถึง 2 คน รถไฟ ¥970–¥1,900 ถูกกว่ามาก",
   },
   {
-    q: "ถ้าเครื่องลงที่สนามบินคันไซหลังเที่ยงคืนต้องทำอย่างไร",
-    a: "รถบัสกลางดึกไปสถานีโอซาก้าแบบไม่รับเงินสดออกจากอาคารผู้โดยสาร 1 เวลา 0:15 และถึงสถานีโอซาก้าประมาณ 1:13 Haruka ขบวนสุดท้ายออกประมาณ 22:16 และรถบัสค่าโดยสารปกติเที่ยวสุดท้ายไปสถานีโอซาก้าออก 23:45 หลัง 0:15 ให้ใช้รถส่วนตัวที่จองไว้ล่วงหน้า (Klook ระบุว่ารถส่วนตัวจากสนามบินคันไซให้บริการ 24 ชั่วโมง) หรือแท็กซี่ ซึ่งแพงขึ้น 20% ระหว่าง 22:00 ถึง 5:00 รถรับส่งแบบรวม เช่น Green Tomato รับเฉพาะเที่ยวบินที่ลงถึง 20:30",
+    q: "รถไฟจากสนามบินคันไซมีถึงกี่โมง",
+    a: "Haruka ขบวนสุดท้ายออกประมาณ 22:16 (ถึงสถานีโอซาก้าประมาณ 23:03) หลังรถไฟหมด รถบัสลีมูซีนไปสถานีโอซาก้าออก 23:45 (¥1,800) และรถบัสกลางดึกแบบไม่รับเงินสดออก 0:15 (¥2,700 ถึงประมาณ 1:13) รถบัสไปเกียวโตเที่ยวสุดท้าย 23:20 หลังจากนั้นต้องใช้รถส่วนตัวที่จองไว้ล่วงหน้าหรือแท็กซี่ ซึ่งแพงขึ้น 20% ระหว่าง 22:00 ถึง 5:00 ตรวจขบวนสุดท้ายของ Nankai ในตารางเวลาของ Nankai ตามวันที่เดินทาง",
   },
   {
-    q: "จากสนามบินคันไซ รถไฟ รถบัส รถรับส่งแบบรวม หรือรถส่วนตัว แบบไหนดีที่สุด",
-    a: "รถไฟดีที่สุดสำหรับนัมบะ (Rapi:t) อุเมดะ ชินโอซาก้า และเกียวโต (Haruka) ราคา ¥1,210 ถึง ¥2,700 และเวลาเดินทางแน่นอน รถบัสลีมูซีนดีที่สุดเมื่อมีกระเป๋าใบใหญ่ ไปนัมบะ ¥1,400 ไปสถานีโอซาก้าหรือ USJ ¥1,800 รถรับส่งแบบรวมถึงหน้าโรงแรมของ Green Tomato คนละ ¥8,800 สำหรับเครื่องลง 5:00–20:30 และรถส่วนตัวที่จองบน Klook คิดราคาต่อคัน จึงคุ้มค่าสำหรับครอบครัวหรือกลุ่ม",
+    q: "เดินทางจากสนามบินคันไซไปสนามบินอิตามิอย่างไร",
+    a: "นั่งรถบัสลีมูซีนสายตรง ประมาณ 1 ชั่วโมง 10 ถึง 15 นาที ผู้ใหญ่ ¥2,200 ออกจากอาคารผู้โดยสาร 1 สนามบินคันไซวันละ 8 เที่ยว (เที่ยวสุดท้าย 19:10) ไม่รับจอง แท็กซี่ประมาณ ¥28,630 รวมค่าทางด่วน จากสนามบินอิตามิเข้าเมือง รถบัสไปอุเมดะหรือนัมบะ ¥650 ประมาณ 30 นาที",
   },
 ];
 
@@ -419,7 +428,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             วิธีที่ถูกที่สุดและเร็วที่สุดจากสนามบินคันไซ (KIX) และสนามบินอิตามิไปนัมบะ อุเมดะ ชินโอซาก้า USJ และเกียวโต ทั้งรถไฟ รถบัส รถรับส่งแบบรวม และรถส่วนตัว รวมไว้ในตารางเดียว
           </p>
           <div className={styles.heroBadges}>
-            {[`อัปเดต ${updatedLabel}`, "ตารางจุดหมายและวิธีเดินทาง", "เทียบรถไฟ รถบัส และรถส่วนตัว"].map((t) => (
+            {[`อัปเดต ${updatedLabel}`, "ตารางสนามบิน × ปลายทาง", "เทียบ Uber แท็กซี่ และรถส่วนตัว"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -432,27 +441,25 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>จากสนามบินนานาชาติคันไซไปนัมบะ โอซาก้า รถไฟ Rapi:t ของ Nankai เร็วที่สุด ใช้เวลาเร็วสุด 34 นาที ราคา ¥1,410</strong> ด้วย Rapi:t Digital Ticket ของ Nankai ส่วนรถบัสลีมูซีนไปนัมบะ (OCAT) ¥1,400 ประมาณ 50 นาที{" "}
-          <strong>จากสนามบินคันไซไปอุเมดะ (สถานีโอซาก้า) JR Kansai Airport Rapid ถูกที่สุดที่ ¥1,210 ประมาณ 65 ถึง 70 นาที และ JR Haruka เร็วที่สุดที่ ¥1,900 ประมาณ 45 ถึง 50 นาที</strong> ด้วยตั๋วเที่ยวเดียวสำหรับนักท่องเที่ยวต่างชาติของ JR West{" "}
-          <strong>หากเครื่องลงดึก รถบัสเที่ยวสุดท้ายไปสถานีโอซาก้าออกจากอาคารผู้โดยสาร 1 เวลา 0:15 (ไม่รับเงินสด ถึงประมาณ 1:13) หลังจากนั้นต้องเข้าเมืองด้วยรถส่วนตัวที่จองไว้ล่วงหน้าหรือแท็กซี่ ส่วนรถรับส่งแบบรวมถึงหน้าโรงแรมคนละ ¥8,800 รับเฉพาะเที่ยวบินที่ลงถึง 20:30</strong>
+          <strong>จากสนามบินคันไซไปนัมบะ รถไฟ Rapi:t ของ Nankai เร็วที่สุด เร็วสุด 34 นาที ¥1,410 ด้วย Rapi:t Digital Ticket และ Nankai Airport Express ถูกที่สุด ค่าโดยสารปกติ ¥970 ประมาณ 43 นาที</strong>{" "}<strong>จากสนามบินคันไซไปอุเมดะ (สถานีโอซาก้า) และชินโอซาก้า JR Haruka เร็วที่สุด ประมาณ 45 ถึง 50 นาที ¥1,900 ด้วย HARUKA One-way Ticket</strong> ส่วนรถบัสลีมูซีนไปสถานีโอซาก้า ¥1,800 ประมาณ 60 นาที{" "}<strong>จากสนามบินอิตามิไปอุเมดะ รถบัสลีมูซีน ¥650 ประมาณ 25 ถึง 30 นาที</strong>
         </p>
         <p className={styles.bodyText}>
-          ไปเกียวโต Haruka ¥2,700 ประมาณ 75 นาที และไป USJ มีรถบัสสายตรง ¥1,800 ประมาณ 1 ชั่วโมง 10 นาที จากสนามบินอิตามิ (สนามบินภายในประเทศของโอซาก้า) รถบัสไปอุเมดะหรือนัมบะ ¥650 ประมาณ 30 นาที และรถบัสระหว่างสนามบินคันไซกับสนามบินอิตามิ ¥2,200 ค่าโดยสารเที่ยวเดียวผู้ใหญ่ของ JR West, Nankai และ Kansai Airport Transportation ตรวจสอบซ้ำเมื่อ {RECHECKED} ส่วนตัวเลขของสนามบินคันไซและ Osaka Airport Transport ตรวจสอบเมื่อ {CHECKED}
+          หากต้องการไปถึงหน้าโรงแรม แท็กซี่มิเตอร์จากสนามบินคันไซไปนัมบะประมาณ ¥23,320 และไปอุเมดะประมาณ ¥24,400 รวมค่าทางด่วน ค่าเฉลี่ย 12 เดือนของ Uber ไปนัมบะประมาณ ¥23,339 และแท็กซี่ราคาเหมาของ MK ที่จองล่วงหน้าไปอุเมดะเริ่มต้น ¥16,400 ไม่รวมค่าทางด่วน หากเครื่องลงดึก Haruka ขบวนสุดท้ายออกประมาณ 22:16 และรถบัสเที่ยวสุดท้ายไปสถานีโอซาก้าออก 0:15 (ไม่รับเงินสด) ค่าโดยสารของ Nankai, JR West, สนามบินคันไซ และ Kansai Airport Transportation ตรวจสอบซ้ำเมื่อ {RECHECKED} ส่วนรถบัสสนามบินอิตามิตรวจสอบเมื่อ {CHECKED}
         </p>
 
         <section className={styles.comparisonSection} id="by-destination">
-          <span className={styles.sectionLabel}>จุดหมายและวิธีเดินทาง</span>
+          <span className={styles.sectionLabel}>สนามบิน × ปลายทาง</span>
           <h2 className={styles.sectionTitle}>เดินทางจากสนามบินคันไซไปตัวเมืองโอซาก้าอย่างไร</h2>
           <p className={styles.bodyText}>
-            นั่ง Rapi:t ไปนัมบะ และนั่ง Haruka ไปอุเมดะ ชินโอซาก้า หรือเกียวโต หากมีกระเป๋าใบใหญ่หรือจะไป USJ ให้นั่งรถบัสลีมูซีน ดูแถวของจุดหมายของคุณในตารางด้านล่าง แถวแรกคือคำตอบสั้น ๆ
+            นั่ง Rapi:t ไปนัมบะ และนั่ง Haruka ไปอุเมดะ ชินโอซาก้า หรือเกียวโต หากจะไป USJ หรือมีกระเป๋าใบใหญ่ให้นั่งรถบัสลีมูซีน หาสนามบินที่เครื่องลงและย่านโรงแรมของคุณในตารางด้านล่าง แถวแรกคือข้อสรุป และคอลัมน์สุดท้ายบอกว่ามีอะไรให้นั่งได้เมื่อเครื่องลงดึก
           </p>
           <SimpleTable
-            head={["เส้นทาง", "ถูกที่สุด", "เร็วที่สุด", "กระเป๋าหนัก"]}
-            rows={answerRows.map((r) => [r.route, r.cheapest, r.fastest, r.luggage])}
+            head={["สนามบิน → ย่าน", "เร็วที่สุด", "เวลา", "ค่าโดยสารผู้ใหญ่", "ถูกที่สุด", "เครื่องลงดึก"]}
+            rows={answerRows.map((r) => [r.route, r.fastest, r.time, r.fare, r.cheapest, r.late])}
             boldFirst
           />
           <p className={styles.bodyText} style={note}>
-            ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-12-03 (Rapi:t, Haruka, รถบัสลีมูซีนจากสนามบินคันไซ และรถรับส่งแบบรวม ส่วน JR Rapid และรถบัสสนามบินอิตามิ 2026-11-23) เป็นค่าโดยสารเที่ยวเดียวผู้ใหญ่ ค่าโดยสาร Haruka เป็นราคา HARUKA One-way Ticket ของ JR West สำหรับผู้ถือหนังสือเดินทางต่างประเทศที่มีสถานะผู้พำนักระยะสั้น ซึ่งซื้อในญี่ปุ่นไม่ได้ เวลารถบัสเป็นเวลาจากอาคารผู้โดยสาร 1 และอาจนานขึ้นเมื่อรถติด แหล่งข้อมูล:{" "}
+            ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-12-11 (Rapi:t, ค่าโดยสารปกติของ Nankai, Haruka, รถบัสลีมูซีนจากสนามบินคันไซ และตารางค่าแท็กซี่ของสนามบินคันไซ ส่วน JR Rapid และรถบัสสนามบินอิตามิ 2026-11-23) เป็นค่าโดยสารเที่ยวเดียวผู้ใหญ่ ค่าโดยสาร Haruka เป็นราคา HARUKA One-way Ticket ของ JR West สำหรับผู้ถือหนังสือเดินทางต่างประเทศที่มีสถานะผู้พำนักระยะสั้น ซึ่งซื้อในญี่ปุ่นไม่ได้ เวลารถบัสเป็นเวลาจากอาคารผู้โดยสาร 1 และอาจนานขึ้นเมื่อรถติด ค่าแท็กซี่เป็นยอดรวมโดยประมาณพร้อมค่าทางด่วนตามที่สนามบินคันไซระบุ แหล่งข้อมูล:{" "}
             {OFFICIAL_SOURCES.map((s, i) => (
               <span key={s.url}>
                 {ext(s.url, s.name)}
@@ -467,6 +474,15 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               รถส่วนตัวจากสนามบินคันไซ (ทุกเวลา) บน Klook →
             </KlookLink>
+            <KlookLink href={HARUKA_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              ตั๋ว Haruka บน Klook →
+            </KlookLink>
+            <KlookLink href={RAPIT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              ตั๋ว Rapi:t บน Klook →
+            </KlookLink>
+            <KlookLink href={ESIM_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              eSIM ญี่ปุ่นใช้ได้ทันทีที่สนามบิน →
+            </KlookLink>
           </div>
 
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
@@ -477,15 +493,6 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>พักที่ไหนในโอซาก้า (ภาษาอังกฤษ)</Link> เทียบนัมบะ (Rapi:t) กับอุเมดะและชินโอซาก้า (HARUKA)
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
-            <KlookLink href={HARUKA_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              ตั๋ว Haruka บน Klook →
-            </KlookLink>
-            <KlookLink href={RAPIT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              ตั๋ว Rapi:t บน Klook →
-            </KlookLink>
-            <KlookLink href={ESIM_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              eSIM ญี่ปุ่นบน Klook →
-            </KlookLink>
             <KlookLink href={NAMBA_HOTELS_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               โรงแรมย่านนัมบะบน Klook →
             </KlookLink>
@@ -532,9 +539,9 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>ถูกที่สุด</span>
-          <h2 className={styles.sectionTitle}>วิธีเดินทางจากสนามบินคันไซไปโอซาก้าที่ถูกที่สุดคืออะไร</h2>
+          <h2 className={styles.sectionTitle}>จากสนามบินคันไซไปนัมบะ วิธีไหนถูกที่สุด</h2>
           <p className={styles.bodyText}>
-            ไปอุเมดะคือ JR Kansai Airport Rapid ¥1,210 ประมาณ 65 ถึง 70 นาที ไม่ต้องซื้อตั๋วที่นั่ง ไปนัมบะคือรถบัสลีมูซีนไป OCAT ¥1,400 ถูกกว่า Rapi:t Digital Ticket ราคา ¥1,410 อยู่ ¥10 Nankai Airport Express ไปนัมบะจ่ายเพียงค่าโดยสารปกติของ Nankai และใช้เวลาประมาณ 43 ถึง 44 นาที ควรตรวจสอบค่าโดยสารในระบบค้นหาของ Nankai ก่อนเดินทาง ผู้ถือ JR Pass นั่ง Haruka ได้โดยไม่ต้องจ่ายเพิ่ม
+            Nankai Airport Express ถูกที่สุด ค่าโดยสารปกติ ¥970 ประมาณ 43 นาที ไม่ต้องซื้อตั๋วที่นั่งและใช้ ICOCA ได้ Rapi:t แพงกว่า ¥440 ที่ ¥1,410 ด้วย Digital Ticket แต่ได้ที่นั่งจองและเร็วกว่าประมาณ 9 นาที ส่วนรถบัสลีมูซีนไป OCAT ¥1,400 ประมาณ 50 นาที ไปอุเมดะ JR Kansai Airport Rapid ถูกที่สุดที่ ¥1,210 ประมาณ 65 ถึง 70 นาที และผู้ถือ JR Pass นั่ง Haruka ได้โดยไม่ต้องจ่ายเพิ่ม ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-12-11 จาก{" "}{ext(OFFICIAL_SOURCES[7].url, "ระบบค้นหาค่าโดยสารของ Nankai")} (สนามบินคันไซ–นัมบะ 42.8 กม.) และ {ext(OFFICIAL_SOURCES[2].url, "หน้าข้อมูลรถไฟของสนามบินคันไซ")}
           </p>
           <p className={styles.bodyText}>
             JR Rapid จอดหลายสถานีและผู้โดยสารเริ่มแน่นตั้งแต่ฮิเนโนะและเทนโนจิ หากมีกระเป๋าใบใหญ่ Haruka หรือรถบัสจะสะดวกกว่า เมื่อถึงในเมืองแล้ว{" "}
@@ -542,27 +549,26 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           </p>
         </section>
 
-        <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>รถไฟ รถบัส หรือรถส่วนตัว</span>
-          <h2 className={styles.sectionTitle}>รถไฟ รถบัส หรือรถส่วนตัว แบบไหนดีที่สุด</h2>
+        <section className={styles.comparisonSection} id="door-to-door">
+          <span className={styles.sectionLabel}>Uber แท็กซี่ หรือรถรับส่ง Klook</span>
+          <h2 className={styles.sectionTitle}>รถรับส่งส่วนตัวจากสนามบินคันไซคุ้มไหม</h2>
           <p className={styles.bodyText}>
-            รถไฟดีที่สุดสำหรับนัมบะ อุเมดะ ชินโอซาก้า และเกียวโต เพราะเวลาเดินทางไม่ขึ้นกับสภาพการจราจร รถบัสลีมูซีนดีกว่าเมื่อมีกระเป๋าใบใหญ่ และรถส่วนตัวซึ่งคิดราคาต่อคันคุ้มค่าสำหรับครอบครัวหรือกลุ่มที่ต้องการไปถึงหน้าโรงแรม
+            สำหรับ 3 ถึง 4 คนที่มีกระเป๋า มักคุ้ม เพราะรถส่วนตัวคิดราคาต่อคัน ขณะที่แท็กซี่มิเตอร์ไปนัมบะประมาณ ¥23,320 และค่าเฉลี่ย 12 เดือนของ Uber ในเส้นทางเดียวกันประมาณ ¥23,339 สำหรับ 1 ถึง 2 คน รถไฟคนละ ¥970 ถึง ¥1,900 ถูกกว่ามาก ส่วนรถรับส่งแบบรวมอยู่ตรงกลางและพาไปถึงหน้าโรงแรม
           </p>
           <SimpleTable
-            head={["วิธีเดินทาง", "เหมาะกับ", "ราคาผู้ใหญ่", "ควรรู้ก่อนเดินทาง"]}
-            rows={modeRows.map((r) => [r.mode, r.best, r.price, r.note])}
+            head={["วิธีไปถึงหน้าโรงแรม", "ราคา", "คิดราคา", "การจอง", "เวลาให้บริการ"]}
+            rows={doorRows.map((r) => [r.mode, r.price, r.per, r.book, r.hours])}
             boldFirst
           />
           <p className={styles.bodyText} style={note}>
-            ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-12-03 (แท็กซี่ {TAXI_CHECKED}) ราคาบน Klook เปลี่ยนตามวันที่และขนาดรถ จึงไม่ได้ระบุไว้ที่นี่ แหล่งข้อมูล: JR West, Nankai, สนามบินคันไซ, Kansai Airport Transportation และ{" "}
-            {ext("https://www.greentomato-j.com/eng/shuttle/kix.php", "หน้ารถรับส่งสนามบินคันไซของ Green Tomato")}
+            ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-12-11 จาก {ext(OFFICIAL_SOURCES[8].url, "หน้าแท็กซี่ของสนามบินคันไซ")} (ค่าแท็กซี่มิเตอร์โดยประมาณรวมค่าสะพานและทางด่วน บวกเพิ่ม 20% ตอนกลางคืน และตัวอย่างแท็กซี่ราคาเหมาของ MK){" "}{ext("https://www.uber.com/global/en/r/routes/kix-to-osaka-namba-osaka-osaka-jp/", "หน้าเส้นทางสนามบินคันไซ → นัมบะของ Uber")} (เป็นค่าเฉลี่ย ไม่ใช่ใบเสนอราคา) และ {ext(OFFICIAL_SOURCES[6].url, "หน้ารถรับส่งสนามบินคันไซของ Green Tomato")} ราคาบน Klook เปลี่ยนตามวันที่และขนาดรถ จึงไม่ได้ระบุไว้ที่นี่ ดูราคาในหน้ารายการ
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHARED_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              ดูรถรับส่งแบบรวมจากสนามบินคันไซบน Klook →
+              ดูราคา: รถรับส่งแบบรวมจากสนามบินคันไซ (Klook) →
             </KlookLink>
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              ดูรถส่วนตัวจากสนามบินคันไซบน Klook →
+              ดูราคา: รถส่วนตัวจากสนามบินคันไซ (Klook) →
             </KlookLink>
             <KlookLink href={LIMO_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               ดูรถบัสลีมูซีนบน Klook →
@@ -664,10 +670,10 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
           </p>
           <SimpleTable
             head={["เส้นทาง", "ตั๋ว", "ผู้ใหญ่", "เด็ก", "แหล่งข้อมูล"]}
-            rows={fareRows.map((r) => [r.route, r.service, r.adult, r.child, `${r.source}, ${CHECKED}`])}
+            rows={fareRows.map((r) => [r.route, r.service, r.adult, r.child, r.source.includes("2026-") ? r.source : `${r.source}, ${CHECKED}`])}
           />
           <p className={styles.bodyText} style={note}>
-            หน้าเว็บของ JR West ระบุว่าราคาเปลี่ยนสำหรับตั๋วที่ขายตั้งแต่ 1 พฤศจิกายน 2026 หากไม่ใช้ Digital Ticket ค่า Rapi:t คือค่าโดยสารปกติบวกตั๋วด่วนพิเศษผู้ใหญ่ ¥700 และ Nankai Airport Express จ่ายเพียงค่าโดยสารปกติ ตารางนี้ไม่ได้ใส่ค่าโดยสารปกติของ Nankai และค่าโดยสารปกติของ Haruka เพราะอ่านจากผู้ให้บริการไม่ได้ในวันที่ตรวจสอบ ควรตรวจสอบในระบบค้นหาค่าโดยสารของทั้งสองบริษัทก่อนเดินทาง ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-11-23 จาก{" "}
+            หน้าเว็บของ JR West ระบุว่าราคาเปลี่ยนสำหรับตั๋วที่ขายตั้งแต่ 1 พฤศจิกายน 2026 หากไม่ใช้ Digital Ticket ค่า Rapi:t คือค่าโดยสารปกติบวกตั๋วด่วนพิเศษผู้ใหญ่ ¥700 และ Nankai Airport Express จ่ายเพียงค่าโดยสารปกติ (¥970 จากระบบค้นหาค่าโดยสารของ Nankai เมื่อ 2026-12-11) ดังนั้นหากซื้อตั๋วกระดาษ Rapi:t จะเป็น ¥1,670 ตารางนี้ไม่ได้ใส่ค่าโดยสารปกติของ Haruka เพราะอ่านจาก JR West ไม่ได้ในวันที่ตรวจสอบ ตรวจสอบข้อมูลล่าสุดเมื่อ 2026-12-11 จาก{" "}
             {ext(OFFICIAL_SOURCES[1].url, "Nankai")}, {ext(OFFICIAL_SOURCES[0].url, "JR West")}, {ext(OFFICIAL_SOURCES[2].url, "สนามบินคันไซ")}
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -734,7 +740,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ระหว่างสองสนามบิน</span>
-          <h2 className={styles.sectionTitle}>มีรถเดินทางระหว่างสนามบินคันไซกับสนามบินอิตามิไหม</h2>
+          <h2 className={styles.sectionTitle}>เดินทางจากสนามบินคันไซไปสนามบินอิตามิอย่างไร</h2>
           <p className={styles.bodyText}>
             มี เป็นรถบัสลีมูซีนสายตรง ใช้เวลาประมาณ 1 ชั่วโมง 10 ถึง 15 นาทีจากอาคารผู้โดยสาร 1 ผู้ใหญ่ ¥2,200 รถมีไม่บ่อย ออกจากอาคารผู้โดยสาร 1 วันละ 8 เที่ยว จึงควรตรวจเวลาให้ตรงกับเที่ยวบินก่อน
           </p>
@@ -758,7 +764,7 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
             rows={itmOptions.map((r) => [r.option, r.time, r.price, r.bestFor])}
           />
           <p className={styles.bodyText} style={note}>
-            รถบัสไปอุเมดะและนัมบะ ตรวจสอบข้อมูลจาก {ext(OFFICIAL_SOURCES[4].url, "Osaka Airport Transport")} เมื่อ 2026-11-23 ส่วนรถบัสไปชินโอซาก้าและโมโนเรลโอซาก้าตรวจสอบเมื่อ {TAXI_CHECKED} สนามบินอิตามิรับเฉพาะเที่ยวบินภายในประเทศ นักท่องเที่ยวจากต่างประเทศส่วนใหญ่จึงเดินทางถึงสนามบินคันไซ รถบัสไปอุเมดะออกจากจุดขึ้นรถหมายเลข 9 และรถบัสไปนัมบะออกจากจุดขึ้นรถหมายเลข 10
+            รถบัสไปอุเมดะและนัมบะ ตรวจสอบข้อมูลจาก {ext(OFFICIAL_SOURCES[4].url, "Osaka Airport Transport")} เมื่อ 2026-11-23 ส่วนรถบัสไปชินโอซาก้าและโมโนเรลโอซาก้าตรวจสอบเมื่อ {OLD_CHECKED} สนามบินอิตามิรับเฉพาะเที่ยวบินภายในประเทศ นักท่องเที่ยวจากต่างประเทศส่วนใหญ่จึงเดินทางถึงสนามบินคันไซ รถบัสไปอุเมดะออกจากจุดขึ้นรถหมายเลข 9 และรถบัสไปนัมบะออกจากจุดขึ้นรถหมายเลข 10
           </p>
         </section>
 
@@ -777,9 +783,9 @@ export default function ThOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>เครื่องลงดึก</span>
-          <h2 className={styles.sectionTitle}>ถ้าเครื่องลงหลังเที่ยงคืนต้องทำอย่างไร</h2>
+          <h2 className={styles.sectionTitle}>รถไฟจากสนามบินคันไซมีถึงกี่โมง</h2>
           <p className={styles.bodyText}>
-            นั่งรถบัสกลางดึกแบบไม่รับเงินสดไปสถานีโอซาก้าเวลา 0:15 จากอาคารผู้โดยสาร 1 (ถึงสถานีโอซาก้าประมาณ 1:13) หรือจองรถส่วนตัวก่อนเดินทาง หลัง 0:15 วิธีเข้าเมืองอื่นมีเพียงแท็กซี่ซึ่งบวกค่าธรรมเนียมกลางคืน 20% Haruka ขบวนสุดท้ายออกประมาณ 22:16 รถบัสค่าโดยสารปกติเที่ยวสุดท้ายไปสถานีโอซาก้าออก 23:45 และรถรับส่งแบบรวม เช่น Green Tomato รับเฉพาะเที่ยวบินที่ลงถึง 20:30
+            Haruka ขบวนสุดท้ายออกจากสนามบินคันไซประมาณ 22:16 (ถึงสถานีโอซาก้าประมาณ 23:03) หลังจากนั้นรถบัสไปสถานีโอซาก้าออก 23:45 และรถบัสกลางดึกแบบไม่รับเงินสดออกจากอาคารผู้โดยสาร 1 เวลา 0:15 (ถึงสถานีโอซาก้าประมาณ 1:13) หลัง 0:15 ต้องเข้าเมืองด้วยรถส่วนตัวที่จองก่อนเดินทางหรือแท็กซี่ซึ่งบวกค่าธรรมเนียมกลางคืน 20% และรถรับส่งแบบรวม เช่น Green Tomato รับเฉพาะเที่ยวบินที่ลงถึง 20:30
           </p>
           <SimpleTable
             head={["วิธีเดินทาง", "เที่ยวสุดท้าย", "หมายเหตุ"]}

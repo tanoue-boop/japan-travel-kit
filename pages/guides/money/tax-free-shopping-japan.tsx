@@ -1559,7 +1559,7 @@ export default function TaxFreeShoppingJapanPage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Airport Transfer: KIX to Osaka &amp; Itami to City</p>
+                <p className={styles.relatedTitle}>Osaka Airport Transfer 2026: KIX to Namba, Umeda &amp; Kyoto</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

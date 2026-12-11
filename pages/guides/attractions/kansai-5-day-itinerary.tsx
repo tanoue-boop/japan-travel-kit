@@ -268,7 +268,7 @@ const related = [
   { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip from Kyoto or Osaka" },
   { href: "/guides/attractions/himeji-castle-day-trip", title: "Himeji Castle Day Trip from Osaka" },
   { href: "/guides/attractions/kobe-day-trip-from-osaka", title: "Kobe Day Trip from Osaka" },
-  { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer: KIX to Osaka & Itami to City" },
+  { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer 2026: KIX to Namba, Umeda & Kyoto" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];
@@ -648,7 +648,10 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/osaka-airport-transfer#by-destination">KIX to Osaka</Link> row for each
             area, Umeda and USJ included), and the
             Kyoto bus, shuttle and last-train times in{" "}
-            <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>.
+            <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>. Four people
+            with luggage on Day 1? The{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#door-to-door">Osaka airport transfer</Link>{" "}
+            table compares a private car with Uber and the metered taxi.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nankaiRapitUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

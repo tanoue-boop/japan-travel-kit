@@ -780,7 +780,7 @@ export default function JapanLuggageDeliveryPage({ updated }: { updated: PageUpd
           <div className={styles.relatedGrid}>
             {[
               ["/guides/transport/tokyo-airport-transfer", "Tokyo Airport Transfer Guide (2026): Narita & Haneda to the City"],
-              ["/guides/transport/osaka-airport-transfer", "Osaka Airport Transfer: KIX to Osaka & Itami to City"],
+              ["/guides/transport/osaka-airport-transfer", "Osaka Airport Transfer 2026: KIX to Namba, Umeda & Kyoto"],
               ["/guides/transport/shinkansen-guide", "Shinkansen Guide 2026: Tickets, Passes & Tips for First-Timers"],
               ["/guides/transport/tokyo-to-osaka-shinkansen", "Tokyo to Osaka Shinkansen 2026: Price, Time & Tickets"],
               ["/guides/transport/tokyo-airport-limousine-bus", "Airport Limousine Bus Tokyo: Narita & Haneda Fares 2026"],

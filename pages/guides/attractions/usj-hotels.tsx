@@ -562,7 +562,9 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
             takes no reservations — first come, first served. By train it is about 65 minutes with a change at
             Nishikujo. Read on kate.co.jp and usj.co.jp, {OWN}. Staying in Namba or Umeda first? The{" "}
             <Link href="/guides/transport/osaka-airport-transfer">Osaka airport transfer</Link> guide compares the
-            train, bus and private car from Kansai Airport to each area.
+            train, bus and private car from Kansai Airport to each area; its{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#door-to-door">Osaka airport transfer</Link> table
+            for a family also has the taxi to USJ (about ¥21,970 with tolls, Kansai Airport&apos;s estimate).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kansaiAirportLimousineBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -625,7 +627,7 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
               { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },
               { href: "/guides/attractions/osaka-3-day-itinerary", title: "Osaka 3 Day Itinerary (2026): Day by Day, and What to Book" },
               { href: "/guides/attractions/tokyo-disney-hotels", title: "Tokyo Disney Hotels 2026: 16 Disney, Official & Partner" },
-              { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer: Kansai Airport to the City" },
+              { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer 2026: KIX to Namba, Umeda & Kyoto" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },
             ].map((r) => (
               <Link key={r.href} href={r.href} className={styles.relatedCard}>

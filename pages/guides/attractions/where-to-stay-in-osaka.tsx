@@ -724,7 +724,9 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
             <Link href="/guides/transport/osaka-airport-transfer#by-destination">KIX to Osaka</Link> table also has
             the 0:15 bus for a late landing), and our{" "}
             <Link href="/guides/transport/haruka-vs-nankai-rapit">Haruka vs Nankai Rapi:t comparison</Link>{" "}
-            takes the two head to head. Our{" "}
+            takes the two head to head; for a group, the{" "}
+            <Link href="/guides/transport/osaka-airport-transfer#door-to-door">Osaka airport transfer</Link>{" "}
+            comparison of Uber, taxi and private cars prices the door-to-door ride to each area. Our{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary">10 days in Japan itinerary</Link>{" "}
             ends on exactly this run: two Osaka nights in Namba and the flight home from Kansai on Day 10.
           </p>
@@ -931,7 +933,7 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Airport Transfer: KIX to Osaka &amp; Itami to City</p>
+                <p className={styles.relatedTitle}>Osaka Airport Transfer 2026: KIX to Namba, Umeda &amp; Kyoto</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
