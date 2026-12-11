@@ -718,8 +718,8 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
               日本能用 eSIM 吗（英文）
             </Link>
             ；如果不能用，{" "}
-            <Link href="/guides/esim/sakura-mobile-review" style={linkStyle}>
-              Sakura Mobile 评测（英文）
+            <Link href="/zh-cn/guides/esim/sakura-mobile-review" style={linkStyle}>
+              Sakura Mobile 评测
             </Link>{" "}
             介绍了同时销售旅行 SIM 卡、eSIM 和随身 WiFi 的服务商。不是旅行，而是搬到日本居住？家用路由器或光纤宽带的月费请看{" "}
             <Link href="/guides/esim/japan-home-internet-for-foreigners" style={linkStyle}>

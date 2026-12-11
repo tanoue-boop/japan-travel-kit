@@ -23,6 +23,7 @@ import { esimProductJsonLd } from "../../../lib/esim-picks";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
 import { VERDICT_CHECKED, verdictPrices } from "../../../lib/esim-verdict";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // Two sources, two dates, deliberately.
 //
@@ -391,6 +392,7 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review" />
+        {hreflangLinks("/guides/esim/sakura-mobile-review")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/sakura-mobile-review" />
         <meta property="og:description" content={DESCRIPTION} />

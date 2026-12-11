@@ -1182,6 +1182,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "เช่า Pocket WiFi ญี่ปุ่น 2026: เริ่มต้นวันละ ¥830 เทียบราคา",
     thLabel: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-11 (task jtk-20261211-TR01): Sakura Mobile review (English page 4,974 GSC
+  // impressions at 8.7 in 28 days, the most of any untranslated page). Titles lead with the brand
+  // as each market writes it: 사쿠라 모바일 (thebitjoy.com/ko, gigago.com/ko), and the Latin "Sakura
+  // Mobile" with 評價 / 日本 eSIM / รีวิว (Trustpilot and tokyocheapo zh_hk, cybernews, Google TH).
+  {
+    en: "/guides/esim/sakura-mobile-review",
+    zhTw: "/zh-tw/guides/esim/sakura-mobile-review",
+    zhTitle: "Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？",
+    zhLabel: "Sakura Mobile 評價",
+    zhCn: "/zh-cn/guides/esim/sakura-mobile-review",
+    zhCnTitle: "Sakura Mobile 日本 eSIM 评测 2026：eSIM 与 SIM 卡价格、是否可靠",
+    zhCnLabel: "Sakura Mobile 评测",
+    ko: "/ko/guides/esim/sakura-mobile-review",
+    koTitle: "사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?",
+    koLabel: "사쿠라 모바일 후기",
+    th: "/th/guides/esim/sakura-mobile-review",
+    thTitle: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม",
+    thLabel: "รีวิว Sakura Mobile",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR03): Kintetsu Rail Pass (English page 870 GSC
   // impressions in 28 days; linked from the translated kansai-area-pass and hokuriku-arch-pass).
   // Titles lead with the pass as Kintetsu's own localized pass pages write it: 긴테쓰 레일 패스

@@ -716,8 +716,8 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
               eSIM ใช้ในญี่ปุ่นได้ไหม (ภาษาอังกฤษ)
             </Link>{" "}
             ถ้าใช้ไม่ได้{" "}
-            <Link href="/guides/esim/sakura-mobile-review" style={linkStyle}>
-              รีวิว Sakura Mobile (ภาษาอังกฤษ)
+            <Link href="/th/guides/esim/sakura-mobile-review" style={linkStyle}>
+              รีวิว Sakura Mobile
             </Link>{" "}
             พูดถึงบริษัทที่ขายซิมการ์ดท่องเที่ยว eSIM และพ็อกเก็ตไวไฟพร้อมกัน ถ้าย้ายมาอยู่ญี่ปุ่นแทนการเที่ยว ค่าบริการรายเดือนของเราเตอร์บ้านหรือไฟเบอร์อยู่ใน{" "}
             <Link href="/guides/esim/japan-home-internet-for-foreigners" style={linkStyle}>

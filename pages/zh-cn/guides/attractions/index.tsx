@@ -152,6 +152,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/esim/best-esim-japan",
       "/zh-cn/guides/esim/japan-airport-sim-cards",
       "/zh-cn/guides/esim/best-pocket-wifi-japan",
+      "/zh-cn/guides/esim/sakura-mobile-review",
     ],
   },
 ];
@@ -262,6 +263,8 @@ const BLURBS: Record<string, string> = {
     "日本交通卡：西瓜卡 Suica、PASMO、ICOCA、TOICA 都能在全国的电车、地铁与巴士使用。iPhone 用钱包 App（免押金），成田与羽田买 Welcome Suica 或 TOURIST PASMO（¥1,000～¥10,000、28 天、不退款），关西机场买 ICOCA（¥2,000 含 ¥500 押金）。押金退卡扣 ¥220 手续费。",
   "/zh-cn/guides/esim/best-esim-japan":
     "对比 Klook 日本 eSIM 与 Airalo、Holafly、eSIM Go、Sakura Mobile 的价格和网络。价格每天核查。",
+  "/zh-cn/guides/esim/sakura-mobile-review":
+    "Sakura Mobile 评测：旅行 eSIM ¥1,375 起，7 天 ¥4,620（每天 3 GB）或无限流量 ¥5,775，SIM 卡 ¥3,850 起，可在成田、羽田、关西、福冈机场柜台领取。带日本手机号码的月租套餐每月 ¥3,278 起，Trustpilot 4.8 分。",
   "/zh-cn/guides/esim/best-pocket-wifi-japan":
     "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980（含税）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、关西机场柜台取件，邮筒归还。",
   "/zh-cn/guides/esim/japan-airport-sim-cards":

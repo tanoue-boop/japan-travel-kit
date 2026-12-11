@@ -1298,7 +1298,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "일본 장기 체류용 SIM 카드: 90일 이상 요금제(영어)" },
             { href: "/guides/esim/cheapest-esim-japan", title: "일본에서 가장 싼 eSIM 2026: 저예산 추천(영어)" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 일본 리뷰 2026: 살 만할까?(영어)" },
-            { href: "/guides/esim/sakura-mobile-review", title: "Sakura Mobile 리뷰 2026: 장기 체류에 최고의 SIM?(영어)" },
+            { href: "/ko/guides/esim/sakura-mobile-review", title: "사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?" },
             { href: "/guides/esim/japan-esim-unlimited", title: "일본 무제한 eSIM 추천(2026): 헤비 유저를 위한 선택(영어)" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "일본에서 eSIM 설정하는 법(단계별)(영어)" },
             { href: "/guides/esim/japan-esim-iphone", title: "아이폰용 일본 eSIM 추천(2026): 설정과 추천(영어)" },

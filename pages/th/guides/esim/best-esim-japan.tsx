@@ -1241,7 +1241,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "ซิมญี่ปุ่นสำหรับอยู่ระยะยาว: แพ็ก 90 วันขึ้นไป (ภาษาอังกฤษ)" },
             { href: "/guides/esim/cheapest-esim-japan", title: "eSIM ญี่ปุ่นที่ถูกที่สุด 2026: ตัวเลือกงบประหยัด (ภาษาอังกฤษ)" },
             { href: "/guides/esim/airalo-japan-review", title: "รีวิว Airalo ญี่ปุ่น 2026: คุ้มไหม? (ภาษาอังกฤษ)" },
-            { href: "/guides/esim/sakura-mobile-review", title: "รีวิว Sakura Mobile 2026: ซิมที่ดีที่สุดสำหรับอยู่ยาว? (ภาษาอังกฤษ)" },
+            { href: "/th/guides/esim/sakura-mobile-review", title: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม" },
             { href: "/guides/esim/japan-esim-unlimited", title: "eSIM ไม่จำกัดที่ดีที่สุดสำหรับญี่ปุ่น (2026): สำหรับคนใช้หนัก (ภาษาอังกฤษ)" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "วิธีตั้งค่า eSIM ในญี่ปุ่น (ทีละขั้นตอน) (ภาษาอังกฤษ)" },
             { href: "/guides/esim/japan-esim-iphone", title: "eSIM ญี่ปุ่นที่ดีที่สุดบน iPhone (2026): ตั้งค่าและตัวเลือก (ภาษาอังกฤษ)" },

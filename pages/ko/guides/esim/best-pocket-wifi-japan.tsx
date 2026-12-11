@@ -791,8 +791,8 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
               일본에서 eSIM을 쓸 수 있을까?(영어)
             </Link>
             를 확인하세요. 지원하지 않는다면{" "}
-            <Link href="/guides/esim/sakura-mobile-review" style={linkStyle}>
-              Sakura Mobile 리뷰(영어)
+            <Link href="/ko/guides/esim/sakura-mobile-review" style={linkStyle}>
+              사쿠라 모바일 후기
             </Link>
             에서 여행용 SIM 카드, eSIM, 포켓와이파이를 함께 파는 업체를 다룹니다. 여행이 아니라 일본에서 집을 구해 산다면 홈 라우터나
             광회선의 월 요금은{" "}

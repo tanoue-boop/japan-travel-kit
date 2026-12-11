@@ -586,6 +586,16 @@ const SEARCH_TERMS = {
     ko: "일본 포켓와이파이",
     th: "Pocket WiFi ญี่ปุ่น",
   },
+  // Added 2026-12-11 (TR01): the brand as each market writes it — 사쿠라 모바일 (thebitjoy.com/ko
+  // "사쿠라 모바일 포켓 와이파이 사용기", gigago.com/ko), Sakura Mobile 評價 (Trustpilot / tokyocheapo
+  // zh_hk results for "Sakura Mobile 評價"), Sakura Mobile 日本 eSIM (cybernews, tokyocheapo in the
+  // SG/MY-style query) and รีวิว Sakura Mobile (Thai results keep the brand in Latin).
+  "/guides/esim/sakura-mobile-review": {
+    "zh-tw": "Sakura Mobile 評價",
+    "zh-cn": "Sakura Mobile 日本 eSIM",
+    ko: "사쿠라 모바일",
+    th: "รีวิว Sakura Mobile",
+  },
   "/guides/esim/japan-airport-sim-cards": {
     "zh-tw": "成田機場 SIM 卡",
     "zh-cn": "成田机场 SIM 卡",

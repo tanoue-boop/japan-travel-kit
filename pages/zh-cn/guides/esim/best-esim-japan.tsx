@@ -1210,7 +1210,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/japan-sim-card-long-term-stay", title: "日本长期停留 SIM 卡：90 天以上套餐（英文）" },
             { href: "/guides/esim/cheapest-esim-japan", title: "日本最便宜的 eSIM 2026：省钱首选（英文）" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本测评 2026：值得买吗？（英文）" },
-            { href: "/guides/esim/sakura-mobile-review", title: "Sakura Mobile 测评 2026：长期停留最好的 SIM？（英文）" },
+            { href: "/zh-cn/guides/esim/sakura-mobile-review", title: "Sakura Mobile 日本 eSIM 评测 2026：eSIM 与 SIM 卡价格、是否可靠" },
             { href: "/guides/esim/japan-esim-unlimited", title: "日本无限流量 eSIM 推荐（2026）：重度用户首选（英文）" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "在日本设置 eSIM 的方法（分步教程）（英文）" },
             { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM 推荐（2026）：设置与推荐（英文）" },
