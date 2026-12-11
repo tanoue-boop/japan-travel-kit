@@ -926,7 +926,8 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>teamLab 无界的位置</h2>
           <p className={styles.bodyText}>
             美术馆位于港区虎之门五丁目一带的「麻布台之丘 Garden Plaza B」地下一层。
-            它不是以前台场的无界——那个场馆已经关闭，所以如果导航指向台场海滨，请忽略。
+            它不是以前台场的无界——那个场馆已经关闭，所以如果导航指向台场海滨，请忽略。如果想在台场找一个室内玩一整天的地方，请看{" "}
+            <Link href="/zh-cn/guides/attractions/tokyo-joypolis-tickets">东京JOYPOLIS门票</Link>攻略（DECKS 3–5 楼）。
           </p>
           <ul className={styles.bodyList}>
             <li><strong>神谷町站</strong>（东京地铁日比谷线）——5 号出口步行 2 分钟。</li>
@@ -950,7 +951,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "teamLab 福冈门票（2026）：票价、营业时间与预订（英文）" },
             { href: "/zh-cn/guides/attractions/teamlab-kyoto-tickets", title: "teamLab Biovortex 京都门票 ¥3,800：开放时间" },
             { href: "/zh-cn/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "teamLab 长居植物园门票多少钱？成人 ¥1,800" },
-            { href: "/guides/attractions/tokyo-joypolis-tickets", title: "东京 Joypolis 门票（2026）：通票价格、营业时间与身高限制（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-joypolis-tickets", title: "东京JOYPOLIS门票 2026：价格、通票与营业时间" },
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票（2026）：票价、时间与预约方式" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与交通卡（英文）" },

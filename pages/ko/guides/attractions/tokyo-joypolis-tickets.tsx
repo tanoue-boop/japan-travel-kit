@@ -50,10 +50,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/tokyo-joypolis-tickets";
-const TITLE = "도쿄 조이폴리스 입장권 2026: 패스포트 가격·영업시간";
-const H1 = "도쿄 조이폴리스 입장권 2026: 패스포트 가격·영업시간";
+const TITLE = "도쿄 조이폴리스 티켓 2026: 입장권·패스포트 가격";
+const H1 = "도쿄 조이폴리스 티켓 2026: 입장권·패스포트 가격과 영업시간";
 const DESC =
-  "도쿄 조이폴리스 입장권 ¥1,700, 패스포트 ¥6,000(15시부터 ¥5,000). 5번째 어트랙션부터 이득. 오다이바 일정과 클룩 예매.";
+  "도쿄 조이폴리스 티켓: 입장권 ¥1,700, 패스포트 ¥6,000. 5번째 어트랙션부터 이득. 오다이바 일정과 클룩 예매.";
 
 const CHECKED_ISO = "2026-12-09";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -362,7 +362,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "도쿄 조이폴리스 입장권" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "도쿄 조이폴리스 티켓" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -477,7 +477,7 @@ export default function KoTokyoJoypolisTicketsPage({ updated }: { updated: PageU
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>요약:</strong> 도쿄 조이폴리스 입장권은 네 종류입니다. 입장권만 살 경우 성인 ¥1,700, 초·중·고생 ¥1,400,
+              <strong>요약:</strong> 도쿄 조이폴리스 티켓은 네 종류입니다. 입장권만 살 경우 성인 ¥1,700, 초·중·고생 ¥1,400,
               어트랙션 무제한 이용이 포함된 패스포트는 ¥6,000과 ¥5,000, 15:00부터 판매하는 이브닝 패스포트는 ¥5,000과
               ¥4,000, 17:00부터 판매하는 2회 야간권은 누구나 ¥3,100입니다. 날짜 지정도 없고 매진되지도 않으므로 서둘러 사기보다
               일정에 맞는 입장권을 고르세요. 그리고 아래 신장 제한 표를 먼저 보세요. 21개 어트랙션 중 13개에 최소 신장 기준이

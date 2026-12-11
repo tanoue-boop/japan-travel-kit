@@ -57,6 +57,12 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *   returns an empty page; nouhibus.co.jp and hokutetsu.co.jp light-up pages unchanged (prices,
  *   times, sale dates). Title moved to "Shirakawa-go Light-Up 2027: Dates, Reservation & Tours".
  *
+ * Re-read 11 Dec 2026 (task jtk-20261211-I01): events/441/ unchanged (four dates, 17:30–19:30,
+ *   complete advance reservation); the association's news lists "second parking sale (from 1 Dec)
+ *   sold out" (1 Dec 2026) and "additional light-up accommodation sold out" (26 Nov 2026), and
+ *   since 2 Dec links the participating travel agencies' tours. nouhibus.co.jp unchanged (A ¥13,000,
+ *   B ¥16,000, C ¥14,000; no waiting list, freed seats reappear on the booking page).
+ *
  * Carried with its date: Nohi Bus's notice of a Takayama–Shirakawa-go fare of ¥2,900 from
  * 1 Dec 2026 (takayama-shirakawago-tour, read 6 Nov 2026).
  * Klook: 80951 and 79800 confirmed in the www.klook.com index on 16 Nov 2026. No Klook price.
@@ -65,7 +71,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 const ROUTE = "/guides/attractions/shirakawago-winter-light-up";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const OWN = checkedLabel("2026-11-30");
+const OWN = checkedLabel("2026-12-11");
 const NOHI_FARE_READ = checkedLabel("2026-11-06");
 
 /** Table 1: dates and the five ways in. First row is the answer. */
@@ -73,19 +79,19 @@ const wayRows = [
   {
     way: "Easiest now: a light-up bus tour (route-bus company or travel agency)",
     deck: "Route-bus tours: some yes, some no. Agency tours: no",
-    status: "Route-bus tours on sale since 13 Oct – 2 Nov 2026 by date; agency plans linked on 2 Dec 2026, 13:00",
+    status: "Route-bus tours on sale since 13 Oct – 2 Nov 2026 by date (Nohi Bus: no waiting list, freed seats reappear on its booking page); travel agencies' tours listed on the association's site since 2 Dec 2026",
     book: "With the bus company or agency, not the tourist association",
   },
   {
     way: "Stay overnight in the village",
     deck: "Yes",
-    status: "Lottery (not first come) closed 31 Oct; winners told 10 Nov. Declined rooms were re-offered first come from 26 Nov 2026, 13:00",
+    status: "Sold out: the lottery (not first come) closed 31 Oct, and the declined rooms re-offered from 26 Nov 2026, 13:00 are sold out too",
     book: "Tourist association website",
   },
   {
     way: "Your own car, reserved parking (Midashima car park)",
     deck: "No",
-    status: "Sale 1 sold out. Sale 2 opens 1 Dec 2026, 13:00: ¥7,000 per car (1–5 people), ¥10,000 (6–10)",
+    status: "Sold out: sale 1, and sale 2 from 1 Dec 2026, 13:00 (¥7,000 per car for 1–5 people, ¥10,000 for 6–10)",
     book: "Tourist association website, credit card; no refunds",
   },
   {
@@ -338,9 +344,9 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             <p className={styles.verdictText}>
               The <strong>Shirakawa-go light-up 2027</strong> is on <strong>four evenings — 11, 17, 24 and 31 January,
               17:30 to 19:30</strong> — and entry is by complete advance reservation with an entry ticket; no tickets are
-              sold on the day. The five ways in are a village stay (allocated by lottery, now closed), reserved parking
-              for a car or taxi (second sale <strong>1 December 2026, 13:00, ¥7,000 per car</strong>), a route-bus
-              light-up tour, or a travel agency&apos;s bus tour (plans linked <strong>2 December 2026, 13:00</strong>).
+              sold on the day. Of the five ways in, village stays and reserved parking for a car or taxi are <strong>sold out</strong> (the
+              second parking sale went on 1 December 2026); what is left is a route-bus light-up tour or a travel
+              agency&apos;s bus tour (listed on the association&apos;s site since <strong>2 December 2026</strong>).
               The last route buses leave the village at 17:30, before the lights end, so a light-up bus tour from{" "}
               <strong>Nagoya, Takayama or Kanazawa</strong> is the most reliable way in and back (Shirakawa-go Tourist
               Association, read {OWN}).
@@ -373,7 +379,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Way in", "Observation deck?", "Status (30 Nov 2026)", "Where to book"].map((h) => (
+                    {["Way in", "Observation deck?", "Status (11 Dec 2026)", "Where to book"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -410,10 +416,11 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             reservations cannot be changed or refunded unless the committee cancels the event (read {OWN}).
           </p>
           <p className={styles.bodyText}>
-            <strong>Which booking fills first:</strong> village stays (lottery, closed), then the first parking sale
-            (sold out on the day it opened). The second parking sale opens <strong>1 December 2026 at 13:00</strong>,
-            and travel agencies&apos; plans are linked from the association&apos;s site on <strong>2 December 2026 at
-            13:00</strong>. Klook&apos;s Nagoya light-up listings already name the January evenings; check your date on the listing.
+            <strong>What is still bookable:</strong> only bus tours. Village stays (lottery, then the extra rooms of
+            26 November) and both parking sales (the second opened <strong>1 December 2026 at 13:00</strong>) are sold
+            out. Nohi Bus&apos;s tours from Takayama take no waiting list, but freed seats reappear on its booking
+            page, and travel agencies&apos; tours have been listed on the association&apos;s site since{" "}
+            <strong>2 December 2026</strong>. Klook&apos;s Nagoya light-up listings already name the January evenings; check your date on the listing.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shirakawagoWinterLightUpTakayamaNagoyaBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

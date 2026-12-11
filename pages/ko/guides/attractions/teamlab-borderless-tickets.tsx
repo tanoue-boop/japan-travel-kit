@@ -956,7 +956,9 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>팀랩 보더리스 위치</h2>
           <p className={styles.bodyText}>
             미술관은 미나토구 도라노몬 5초메 일대의 아자부다이힐스 Garden Plaza B 지하 1층에 있습니다. 예전
-            오다이바의 팀랩 보더리스가 아닙니다. 그곳은 문을 닫았으니 해변으로 안내하는 경로는 무시하세요.
+            오다이바의 팀랩 보더리스가 아닙니다. 그곳은 문을 닫았으니 해변으로 안내하는 경로는 무시하세요. 오다이바에서
+            지금 실내에서 하루를 보낼 곳을 찾는다면{" "}
+            <Link href="/ko/guides/attractions/tokyo-joypolis-tickets">도쿄 조이폴리스 티켓</Link>(DECKS 3~5층) 가이드를 보세요.
           </p>
           <ul className={styles.bodyList}>
             <li><strong>가미야초역</strong>(도쿄메트로 히비야선) — 5번 출구에서 도보 2분.</li>
@@ -980,7 +982,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/ko/guides/attractions/teamlab-kyoto-tickets", title: "팀랩 바이오보텍스 교토 입장권 ¥3,800, 운영 시간" },
             { href: "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets", title: "팀랩 보태니컬 가든 오사카 입장료 얼마? 성인 ¥1,800" },
             { href: "/ko/guides/attractions/dotonbori-river-cruise", title: "도톤보리 리버크루즈 2026: 성인 ¥2,000, 약 20분, 오사카 주유패스 무료" },
-            { href: "/guides/attractions/tokyo-joypolis-tickets", title: "도쿄 조이폴리스 티켓(2026): 패스포트 가격, 운영 시간, 키 제한(영어)" },
+            { href: "/ko/guides/attractions/tokyo-joypolis-tickets", title: "도쿄 조이폴리스 티켓 2026: 입장권·패스포트 가격" },
             { href: "/ko/guides/attractions/teamlab-planets-tickets", title: "팀랩 플래닛 예약 2026: 티켓 가격, 운영 시간, 가는 법" },
             { href: "/ko/guides/attractions/teamlab-tokyo-tickets", title: "팀랩 플래닛 보더리스 비교: 도쿄 팀랩 티켓 어디를 예약할까" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 티켓 예약 2026: 가격·예약 오픈·일몰 시간" },

@@ -526,6 +526,10 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             아사쿠사, 스카이트리, 우에노, 아키하바라, 긴자, 쓰키지, 롯폰기, 시부야, 하라주쿠, 신주쿠 등 처음 가는 도쿄 명소는 대부분 도쿄 메트로나 도에이 지하철역 바로 앞에 있습니다. 24시간권(¥1,000) 한 장으로 동쪽 하루(아사쿠사 → 스카이트리 → 우에노 → 아키하바라)나 서쪽 하루(메이지 신궁 → 시부야 → 신주쿠)를 충분히 돌 수 있습니다. 오다이바의 유리카모메와 JR 야마노테선은 포함되지 않습니다.
           </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            오다이바의 실내 테마파크에 갈 계획이라면 유리카모메 운임은 따로 듭니다. 오다이바카이힌코엔역에서 2분 거리인{" "}
+            <Link href="/ko/guides/attractions/tokyo-joypolis-tickets">도쿄 조이폴리스 티켓</Link>은 입장권 ¥1,700, 패스포트 ¥6,000입니다.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

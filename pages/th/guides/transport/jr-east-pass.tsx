@@ -487,6 +487,10 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             พาสทั้งสองแบบยุติการจำหน่ายแล้ว ปัจจุบันจึงเลือกได้ระหว่าง <strong>พาสแบบ 5 วันกับ 10 วัน</strong> ถ้าเที่ยวภูมิภาคเดียว (รอบโทโฮคุ หรือนีงาตะกับนากาโนะ) เลือกพาส 5 วัน ถ้าเที่ยวทั้งสองภูมิภาคหรือต้องการเที่ยวแบบไม่เร่งรีบ เลือกพาส 10 วัน แพงกว่าเพียง ¥15,000 ทริปสั้นอาจไม่ต้องใช้พาสเลย <Link href="/guides/attractions/tohoku-winter-itinerary" hrefLang="en">แผนการเดินทางโทโฮคุฤดูหนาว 4 วัน (ภาษาอังกฤษ)</Link> (เซ็นได ซาโอ กินซังออนเซ็น) ใช้ตั๋ว JR รวม ¥25,820
           </p>
+          <p className={styles.bodyText}>
+            ไปนากาโนะเพื่อดูลิงแช่ออนเซ็น? พาสครอบคลุมชินคันเซ็นโตเกียว–นากาโนะ (เร็วสุด 79 นาที) แต่รถไฟ Nagano Electric Railway และรถบัสต่อไปยังสวนเป็นของเอกชน ต้องจ่ายแยก ดูเส้นทางและค่าเข้าใน{" "}
+            <Link href="/th/guides/attractions/jigokudani-snow-monkey-tour">สวนลิงจิโกกุดานิ ลิงแช่ออนเซ็น</Link>
+          </p>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -701,7 +705,7 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคา และคุ้มไหม" },
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะไปกลับจากโตเกียว (ภาษาอังกฤษ)" },
-            { href: "/th/guides/attractions/jigokudani-snow-monkey-tour", title: "ลิงหิมะจิโกกุดานิ 2027: ทัวร์จากโตเกียว" },
+            { href: "/th/guides/attractions/jigokudani-snow-monkey-tour", title: "สวนลิงจิโกกุดานิ ลิงแช่ออนเซ็น 2027 ทัวร์" },
             { href: "/guides/attractions/nikko-day-trip", title: "เที่ยวนิกโก้ไปกลับจากโตเกียว (ภาษาอังกฤษ)" },
             { href: "/guides/transport", title: "คู่มือการเดินทางในญี่ปุ่นเพิ่มเติม (ภาษาอังกฤษ)" },
           ]}

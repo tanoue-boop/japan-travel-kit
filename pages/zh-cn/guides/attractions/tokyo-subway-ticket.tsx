@@ -521,6 +521,10 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             浅草、晴空塔、上野、秋叶原、银座、筑地、六本木、涩谷、原宿、新宿等东京热门景点，几乎都在东京 Metro 或都营地铁站附近。一张 24 小时券（¥1,000）足够走完东线（浅草 → 晴空塔 → 上野 → 秋叶原）或西线（明治神宫 → 涩谷 → 新宿）；去台场的百合海鸥线和 JR 山手线不含在内。
           </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            要去台场的室内乐园，百合海鸥线车费需另付。距台场海滨公园站 2 分钟的{" "}
+            <Link href="/zh-cn/guides/attractions/tokyo-joypolis-tickets">东京JOYPOLIS门票</Link>：入场券 ¥1,700，通票 ¥6,000。
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

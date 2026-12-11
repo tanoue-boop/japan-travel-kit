@@ -1077,8 +1077,8 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             Call 119 for an ambulance; JNTO gives ¥7.5 million and ¥10 million as two cases of surgery, hospital
             stay and a flight home for visitors. Clinics generally take cash only, and a visitor without
             travel insurance may be charged the full amount. What happens step by step if you get sick without
-            cover, and whether Japan requires a policy at all, is in our{" "}
-            <Link href="/guides/money/japan-travel-insurance">Japan travel insurance</Link> guide.
+            cover, and whether Japan requires a policy at all, is answered on{" "}
+            <Link href="/guides/money/japan-travel-insurance">do you need travel insurance for Japan</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

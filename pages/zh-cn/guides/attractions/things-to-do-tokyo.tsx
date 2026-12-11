@@ -151,7 +151,7 @@ const priceRows = [
     sameDay: "有，现场销售",
     change: "请看卖家的条款",
     checked: TOKYO_GUIDE_PRICES.tokyoJoypolis.checked,
-    href: "/guides/attractions/tokyo-joypolis-tickets",
+    href: "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
     klook: tokyoJoypolisPassport.url,
   },
   {
@@ -549,7 +549,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           <ul className={styles.bodyList}>
             <li><strong>高处的视野：</strong>日落时的<Link href="/zh-cn/guides/attractions/shibuya-sky-tickets" style={linkStyle}>涩谷SKY</Link>，或不必预订的<Link href="/guides/attractions/tokyo-tower-tickets" style={linkStyle}>东京塔（英文）</Link>。</li>
             <li><strong>数字艺术：</strong><Link href="/zh-cn/guides/attractions/teamlab-planets-tickets" style={linkStyle}>teamLab Planets</Link> 或 <Link href="/zh-cn/guides/attractions/teamlab-borderless-tickets" style={linkStyle}>teamLab 无界</Link>。</li>
-            <li><strong>玩一整天的主题乐园：</strong><Link href="/zh-cn/guides/attractions/tokyo-disney-tickets" style={linkStyle}>东京迪士尼</Link>、<Link href="/zh-cn/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三丽鸥彩虹乐园</Link>或室内的<Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>东京 Joypolis（英文）</Link>。</li>
+            <li><strong>玩一整天的主题乐园：</strong><Link href="/zh-cn/guides/attractions/tokyo-disney-tickets" style={linkStyle}>东京迪士尼</Link>、<Link href="/zh-cn/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三丽鸥彩虹乐园</Link>或室内的<Link href="/zh-cn/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>东京JOYPOLIS门票</Link>（入场券 ¥1,700，通票 ¥6,000）。</li>
             <li><strong>夜晚：</strong>走回忆横丁与黄金街的<Link href="/guides/attractions/tokyo-night-food-tour" style={linkStyle}>夜间美食导览（英文）</Link>。</li>
             <li><strong>动手体验：</strong>持有合格驾照文件的话，可以参加<Link href="/guides/attractions/tokyo-go-kart" style={linkStyle}>东京卡丁车（英文）</Link>。</li>
           </ul>
@@ -836,7 +836,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票 2026：票价、时间与预约方式" },
             { href: "/zh-cn/guides/attractions/teamlab-borderless-tickets", title: "teamLab 无界 门票（2026）：票价、时段预约与购票渠道" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "东京五天行程（2026）：东京 5 天，每天怎么安排（英文）" },
-            { href: "/guides/attractions/tokyo-joypolis-tickets", title: "东京 Joypolis 门票（2026）：Passport 票价、营业时间与身高限制（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-joypolis-tickets", title: "东京JOYPOLIS门票 2026：价格、通票与营业时间" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "日本 14 天行程（2026）：日本两周，每天怎么安排（英文）" },
             { href: "/zh-cn/guides/esim/best-esim-japan", title: "日本eSIM推荐（2026）：流量卡方案比较与 Klook 日本 eSIM" },
             { href: "/guides/attractions/tokyo-bay-cruise", title: "东京湾游船（2026）：屋形船与 Symphony 对比、时间与票价（英文）" },

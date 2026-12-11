@@ -51,8 +51,8 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/tokyo-joypolis-tickets";
-const TITLE = "东京JOYPOLIS门票 2026：通票价格与营业时间";
-const H1 = "东京JOYPOLIS门票 2026：通票价格与营业时间";
+const TITLE = "东京JOYPOLIS门票 2026：价格、通票与营业时间";
+const H1 = "东京JOYPOLIS门票 2026：价格、通票与营业时间";
 const DESC =
   "东京JOYPOLIS门票：入场券 ¥1,700，设施无限次乘坐的通票 ¥6,000（15:00 后 ¥5,000），玩到第 5 项就回本。附台场一日行程。";
 

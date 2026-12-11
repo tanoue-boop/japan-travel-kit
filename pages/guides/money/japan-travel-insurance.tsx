@@ -100,10 +100,21 @@ const PLAIN_REL = "noopener noreferrer nofollow";
  * recommend", stricter immigration procedures), JTA (very high, refused entry), JTA survey (3,069,
  * about 4%, about 73%), Tokyo (30%, more than three months), safetywing.com (US$62.72 / 4 weeks,
  * US$250,000, US$100,000) and its FAQ (364 days, off-piste, direct billing) — all unchanged.
+ *
+ * Checked 11 Dec 2026 (task jtk-20261211-I01): still 0 impressions in GSC 11/11–12/08. URL Inspection
+ * says "Page with redirect", last crawled 3 Nov 2026 (when this URL was still a 301) with Google's
+ * chosen canonical = best-travel-insurance-japan; indexing requested on 11 Dec. Production answers 200,
+ * self canonical, index,follow, no x-robots-tag, in sitemap.xml; lib/redirects.js has no entry for it
+ * (only comments), vercel.json has none and there is no middleware. So this is a stale crawl, not a
+ * live redirect. The five money pages that discuss insurance now link here with the anchor "do you
+ * need travel insurance for Japan". Re-read on 11 Dec: safetywing.com (US$62.72, US$250,000,
+ * US$100,000) and FAQ (364 days, off-piste), jnto mi_guide (full amount, ¥7.5m / ¥10m, cash),
+ * japan.travel ("strongly recommended", "one in twenty"), mofa novisa (74), MHLW ("strongly
+ * recommend"), JTA ("very high") — all unchanged.
  */
-const CHECKED = checkedLabel("2026-12-07");
+const CHECKED = checkedLabel("2026-12-11");
 const CALC_CHECKED = checkedLabel("2026-11-09");
-const LAST_CHECKED = "2026-12-07";
+const LAST_CHECKED = "2026-12-11";
 
 const requiredRows = [
   {

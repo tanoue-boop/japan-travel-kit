@@ -49,7 +49,9 @@ const H1 = "白川鄉點燈 2027：日期、預約方式與合掌村點燈行程
 const DESC =
   "白川鄉點燈 2027 只有 1 月 11、17、24、31 日四個晚上，採完全預約制。比較名古屋出發的白川鄉合掌村點燈行程與高山、金澤點燈巴士。";
 
-const OWN = dateLabel("2026-11-30", LOCALE);
+// 11 Dec 2026 (task jtk-20261211-I01): status re-read with the English page (stays and both parking
+// sales sold out, agency tours listed since 2 Dec).
+const OWN = dateLabel("2026-12-11", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -68,19 +70,19 @@ const wayRows = [
   {
     way: "目前最方便的方式：點燈巴士行程（巴士公司或旅行社）",
     deck: "巴士公司推出的行程：部分包含展望台入場券。旅行社行程：不包含",
-    status: "巴士公司推出的行程已於 2026 年 10 月 13 日至 11 月 2 日依活動日期陸續開賣；旅行社行程的預約連結將於 2026 年 12 月 2 日 13：00 公布",
+    status: "巴士公司推出的行程已於 2026 年 10 月 13 日至 11 月 2 日依活動日期陸續開賣（濃飛巴士不受理候補，釋出的座位會重新出現在預約頁面）；旅行社行程自 2026 年 12 月 2 日起列在觀光協會網站",
     book: "請直接向巴士公司或旅行社預訂，而非透過觀光協會",
   },
   {
     way: "住在村內",
     deck: "含",
-    status: "抽籤已於 10 月 31 日截止，11 月 10 日通知中籤。中籤者取消後釋出的房間於 2026 年 11 月 26 日 13：00 起先到先得",
+    status: "已額滿：抽籤已於 10 月 31 日截止，2026 年 11 月 26 日 13：00 起追加釋出的房間也已售罄",
     book: "觀光協會網站",
   },
   {
     way: "自駕，預約停車位（見島停車場）",
     deck: "不含",
-    status: "第一輪已售罄。第二輪 2026 年 12 月 1 日 13：00 開賣：每輛 ¥7,000（1–5 人）、¥10,000（6–10 人）",
+    status: "已售罄：第一輪，以及 2026 年 12 月 1 日 13：00 開賣的第二輪（每輛 ¥7,000（1–5 人）、¥10,000（6–10 人））",
     book: "觀光協會網站，以信用卡付款，恕不退款",
   },
   {
@@ -346,7 +348,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>白川鄉冬季點燈</strong>在<strong>2027 年 1 月 11、17、24、31 日四個晚上，17：30 到 19：30</strong>舉行，只能事先預約入場，當天不販售入場券。自駕需要預約停車位（第二輪於 <strong>2026 年 12 月 1 日 13：00</strong> 開賣），從白川鄉出發的末班路線巴士於 17：30 發車，點燈還沒結束。從<strong>名古屋、高山或金澤</strong>出發的點燈巴士行程，是最可靠的往返方式。上述規定已於 {OWN}透過白川鄉觀光協會網站確認。
+              <strong>白川鄉冬季點燈</strong>在<strong>2027 年 1 月 11、17、24、31 日四個晚上，17：30 到 19：30</strong>舉行，只能事先預約入場，當天不販售入場券。村內住宿和自駕停車位（第二輪於 <strong>2026 年 12 月 1 日</strong>開賣）都已<strong>售罄</strong>，現在只剩點燈巴士行程，從白川鄉出發的末班路線巴士於 17：30 發車，點燈還沒結束。從<strong>名古屋、高山或金澤</strong>出發的點燈巴士行程，是最可靠的往返方式。上述規定已於 {OWN}透過白川鄉觀光協會網站確認。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={COACH_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -368,7 +370,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
             <strong>2027 年 1 月 11 日（星期一，國定假日）、17、24、31 日</strong>，每晚 17：30 到 19：30，在荻町舉行。第 41 屆點燈活動僅在上述日期舉行；若全國性寒流可能導致交通嚴重中斷，協會可能取消當晚活動。能否前往展望台，取決於您選擇的參加方式：
           </p>
           <Table
-            head={["參加方式", "可前往展望台？", "預約狀況（2026 年 11 月 30 日）", "預訂管道"]}
+            head={["參加方式", "可前往展望台？", "預約狀況（2026 年 12 月 11 日）", "預訂管道"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>
@@ -391,7 +393,7 @@ export default function ZhTwShirakawagoWinterLightUpPage({ updated }: { updated:
             需要，而且沒有例外。觀光協會採<strong>完全預約制，並發放入場券</strong>：未持入場券者不得進入村內，<strong>當天不販售入場券</strong>。15：30 起，村落入口將實施入場管制。展望台入場券一律不單獨販售，除非執行委員會取消活動，預約不能更改或退款（{OWN}查核）。
           </p>
           <p className={styles.bodyText}>
-            <strong>哪些預約項目最先額滿：</strong>村內住宿（抽籤，已截止），其次是第一輪停車位（開賣當天售罄）。第二輪停車位於 <strong>2026 年 12 月 1 日 13：00</strong> 開賣，旅行社方案於 <strong>2026 年 12 月 2 日 13：00</strong> 在協會網站公布連結。Klook 的名古屋出發點燈行程已列出 1 月的活動日期，請至商品頁面確認預計參加的日期。
+            <strong>現在還能訂什麼：</strong>只剩巴士行程。村內住宿（抽籤及 11 月 26 日追加的房間）和兩輪停車位（第二輪於 <strong>2026 年 12 月 1 日 13：00</strong> 開賣）都已售罄。濃飛巴士高山出發的行程不受理候補，但釋出的座位會重新出現在預約頁面；旅行社行程自 <strong>2026 年 12 月 2 日</strong>起列在協會網站。Klook 的名古屋出發點燈行程已列出 1 月的活動日期，請至商品頁面確認預計參加的日期。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={COACH_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

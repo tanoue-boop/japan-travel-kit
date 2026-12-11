@@ -49,7 +49,9 @@ const H1 = "白川乡点灯 2027：日期、预约方式与合掌村夜间亮灯
 const DESC =
   "白川乡点灯 2027 只有 1 月 11、17、24、31 日四个晚上，完全预约制。比较名古屋出发的白川乡合掌村夜间亮灯行程，以及高山、金泽的亮灯巴士。";
 
-const OWN = dateLabel("2026-11-30", LOCALE);
+// 11 Dec 2026 (task jtk-20261211-I01): status re-read with the English page (stays and both parking
+// sales sold out, agency tours listed since 2 Dec); title already leads with 白川乡点灯 2027.
+const OWN = dateLabel("2026-12-11", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -68,19 +70,19 @@ const wayRows = [
   {
     way: "目前最便捷的方式：夜间亮灯巴士观光团（巴士公司或旅行社）",
     deck: "巴士公司观光团：部分包含观景台门票。旅行社观光团：不包含",
-    status: "巴士公司的观光团已于 2026 年 10 月 13 日至 11 月 2 日按活动日期陆续开放预订；旅行社观光团的预订链接将于 2026 年 12 月 2 日 13:00 公布",
+    status: "巴士公司的观光团已于 2026 年 10 月 13 日至 11 月 2 日按活动日期陆续开放预订（浓飞巴士不设候补，空出的座位会重新出现在预订页面）；旅行社观光团自 2026 年 12 月 2 日起列在观光协会官网",
     book: "直接向巴士公司或旅行社预订，无需通过观光协会",
   },
   {
     way: "预订村内住宿",
     deck: "含",
-    status: "抽签申请已于 10 月 31 日截止，11 月 10 日通知中签结果。中签者取消后空出的客房，将于 2026 年 11 月 26 日 13:00 起按预订先后顺序开放",
+    status: "已满额：抽签申请已于 10 月 31 日截止，2026 年 11 月 26 日 13:00 起追加开放的客房也已售罄",
     book: "观光协会官网",
   },
   {
     way: "自驾，预约停车位（见岛停车场）",
     deck: "不含",
-    status: "第一轮已售罄。第二轮 2026 年 12 月 1 日 13:00 开售：每辆 ¥7,000（1–5 人）、¥10,000（6–10 人）",
+    status: "已售罄：第一轮，以及 2026 年 12 月 1 日 13:00 开售的第二轮（每辆 ¥7,000（1–5 人）、¥10,000（6–10 人））",
     book: "观光协会官网，信用卡付款，不可退款",
   },
   {
@@ -346,7 +348,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>白川乡冬季夜间亮灯</strong>在<strong>2027 年 1 月 11、17、24、31 日四个晚上，17:30 到 19:30</strong>举行，只能提前预约入场，当天不出售入场券。自驾前往须提前预约停车位（第二轮于 <strong>2026 年 12 月 1 日 13:00</strong> 开放预约），从白川乡出发的末班常规巴士于 17:30 发车，此时亮灯活动尚未结束。从<strong>名古屋、高山或金泽</strong>出发的夜间亮灯巴士观光团，是最稳妥的往返交通方式。相关规定已于 {OWN}在白川乡观光协会官网核实。
+              <strong>白川乡冬季夜间亮灯</strong>在<strong>2027 年 1 月 11、17、24、31 日四个晚上，17:30 到 19:30</strong>举行，只能提前预约入场，当天不出售入场券。村内住宿和自驾停车位（第二轮于 <strong>2026 年 12 月 1 日</strong>开售）均已<strong>售罄</strong>，现在只剩亮灯巴士观光团，从白川乡出发的末班常规巴士于 17:30 发车，此时亮灯活动尚未结束。从<strong>名古屋、高山或金泽</strong>出发的夜间亮灯巴士观光团，是最稳妥的往返交通方式。相关规定已于 {OWN}在白川乡观光协会官网核实。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={COACH_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -368,7 +370,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
             <strong>2027 年 1 月 11 日（星期一，日本法定节假日）、17、24、31 日</strong>，每晚 17:30 到 19:30，在荻町举行。第 41 届夜间亮灯活动仅在上述日期举行；如果全国性强寒潮天气可能造成交通严重中断，协会可能取消当晚活动。能否进入观景台，取决于所选择的参加方式：
           </p>
           <Table
-            head={["参加方式", "可上观景台？", "预约情况（2026 年 11 月 30 日）", "预订渠道"]}
+            head={["参加方式", "可上观景台？", "预约情况（2026 年 12 月 11 日）", "预订渠道"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>
@@ -391,7 +393,7 @@ export default function ZhCnShirakawagoWinterLightUpPage({ updated }: { updated:
             需要，而且没有例外。协会实行<strong>完全预约制</strong>，并向预约成功的游客发放入场券：未持入场券的游客不得进入村内，<strong>当天不出售入场券</strong>。自 15:30 起，村口设置入场检查点。观景台入场券不单独发售，除非执行委员会取消活动，预约不能更改或退款（{OWN}查询）。
           </p>
           <p className={styles.bodyText}>
-            <strong>哪种参加方式最先满额：</strong>村内住宿最先满额（抽签申请已截止），其次是第一轮停车位（开放预约当天即告满额）。第二轮停车位于 <strong>2026 年 12 月 1 日 13:00</strong> 开售，旅行社方案于 <strong>2026 年 12 月 2 日 13:00</strong> 在协会官网公布链接。Klook 上从名古屋出发的亮灯观光团已公布 1 月的出团日期，请在商品页面确认你计划出行的日期。
+            <strong>现在还能订什么：</strong>只有巴士观光团。村内住宿（抽签及 11 月 26 日追加的客房）和两轮停车位（第二轮于 <strong>2026 年 12 月 1 日 13:00</strong> 开售）都已售罄。浓飞巴士高山出发的观光团不设候补，但空出的座位会重新出现在预订页面；旅行社观光团自 <strong>2026 年 12 月 2 日</strong>起列在协会官网。Klook 上从名古屋出发的亮灯观光团已公布 1 月的出团日期，请在商品页面确认你计划出行的日期。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={COACH_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

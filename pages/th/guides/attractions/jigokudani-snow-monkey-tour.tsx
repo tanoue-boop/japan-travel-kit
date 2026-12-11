@@ -40,10 +40,14 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 
 // Mirrors the English guide (pages/guides/attractions/jigokudani-snow-monkey-tour.tsx) as of 6 November 2026,
 // section for section. Every figure comes from that page; none was added for this edition.
+// 11 Dec 2026 (task jtk-20261211-I01): indexed but 0 impressions in GSC 11/11–12/08, so title, H1,
+// crumb and the answer paragraph lead with the Thai query words สวนลิงจิโกกุดานิ / ลิงแช่ออนเซ็น /
+// ทัวร์ลิงหิมะ (Thai guides such as tsunagujapan and gltjp spell it จิโกคุดานิ; that spelling is in DESC).
+
 
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/attractions/jigokudani-snow-monkey-tour";
-const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "ลิงหิมะจิโกกุดานิ" }];
+const trail: Crumb[] = [...TRAIL_BASE[LOCALE], { label: "สวนลิงจิโกกุดานิ ลิงแช่ออนเซ็น" }];
 
 const CHECKED_ISO = "2026-11-06";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
@@ -218,9 +222,9 @@ const sameTripItems: KlookTripPrepItem[] = [
   },
 ];
 
-const TITLE = "ลิงหิมะจิโกกุดานิ 2027: ทัวร์จากโตเกียว";
+const TITLE = "สวนลิงจิโกกุดานิ ลิงแช่ออนเซ็น 2027 ทัวร์";
 const DESC =
-  "ลิงหิมะจิโกกุดานิ ค่าเข้า ¥1,000 จาก 1 ธ.ค. เปิด 9:00–16:00 ถึงนากาโนะ 79 นาที เดิน 35 นาที";
+  "สวนลิงจิโกกุดานิ (จิโกคุดานิ) ลิงแช่ออนเซ็น ค่าเข้า ¥1,000 จากโตเกียว 79 นาที ทัวร์ลิงหิมะ";
 
 export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -245,7 +249,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
 อัปเดต {monthLabel(updated.iso, LOCALE)}
 </p>
           <h1 className={styles.heroTitle}>
-ลิงหิมะจิโกกุดานิ 2027: <br />ทัวร์จากโตเกียว ค่าเข้าสวน เวลาเปิดทำการ เส้นทางเดิน และเปรียบเทียบทัวร์กับการเดินทางเอง
+สวนลิงจิโกกุดานิ ลิงแช่ออนเซ็น 2027: <br />ทัวร์ลิงหิมะจากโตเกียว ค่าเข้าสวน เวลาเปิดทำการ เส้นทางเดิน และเปรียบเทียบกับการเดินทางเอง
 </h1>
           <p className={styles.heroSubtitle}>
 ลิงแช่น้ำพุร้อนของญี่ปุ่นอาศัยอยู่ในหุบเขาทางเหนือของนากาโนะ หลังลงจากชินคันเซ็นต้องต่อรถไฟ รถบัส และเดินบนเส้นทางหิมะ นี่คือค่าใช้จ่าย เวลา และกรณีที่ทัวร์เป็นทางเลือกที่ดีกว่า
@@ -336,7 +340,7 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
               </div>
             </div>
             <p className={styles.verdictText}>
-<strong>สรุป:</strong> Jigokudani Yaen-koen หรือ Snow Monkey Park ค่าเข้าหน้างานผู้ใหญ่ ¥1,000 เด็ก ¥500 ตั้งแต่ 1 ธันวาคม 2026 หรือตั๋วออนไลน์ ¥880 และ ¥440 (¥800 และ ¥400 ถึง 30 พฤศจิกายน) เปิด 9:00–16:00 ในเดือนพฤศจิกายนถึงมีนาคม (8:30–17:00 เมษายนถึงตุลาคม) จากโตเกียวใช้โฮคุริคุชินคันเซ็นถึงนากาโนะเร็วสุด 79 นาที ต่อ Nagano Electric Railway ถึงยุดะนากะ 38 นาที และรถบัส 15 นาที (หรือรถบัสด่วนจากนากาโนะ 41 นาที) แล้วเดินประมาณ 35 นาทีบนทางไม่ลาดยางที่มีหิมะและน้ำแข็งในฤดูหนาว ทัวร์ลิงหิมะจัดการการต่อรถทั้งหมดและมักรวมเซนโกจิ การไปเองถูกกว่า แต่ใช้เวลาเกือบ 3 ชั่วโมงต่อเที่ยว ตัวเลขทั้งหมดอ้างอิงจากเว็บไซต์ของสวน ตรวจสอบเมื่อ {CHECKED}
+<strong>สรุป:</strong> สวนลิงจิโกกุดานิ (Jigokudani Yaen-koen หรือ Snow Monkey Park) ที่ลิงแช่ออนเซ็นในหน้าหนาว ค่าเข้าหน้างานผู้ใหญ่ ¥1,000 เด็ก ¥500 ตั้งแต่ 1 ธันวาคม 2026 หรือตั๋วออนไลน์ ¥880 และ ¥440 (¥800 และ ¥400 ถึง 30 พฤศจิกายน) เปิด 9:00–16:00 ในเดือนพฤศจิกายนถึงมีนาคม (8:30–17:00 เมษายนถึงตุลาคม) จากโตเกียวใช้โฮคุริคุชินคันเซ็นถึงนากาโนะเร็วสุด 79 นาที ต่อ Nagano Electric Railway ถึงยุดะนากะ 38 นาที และรถบัส 15 นาที (หรือรถบัสด่วนจากนากาโนะ 41 นาที) แล้วเดินประมาณ 35 นาทีบนทางไม่ลาดยางที่มีหิมะและน้ำแข็งในฤดูหนาว ทัวร์ลิงหิมะจัดการการต่อรถทั้งหมดและมักรวมเซนโกจิ การไปเองถูกกว่า แต่ใช้เวลาเกือบ 3 ชั่วโมงต่อเที่ยว ตัวเลขทั้งหมดอ้างอิงจากเว็บไซต์ของสวน ตรวจสอบเมื่อ {CHECKED}
 </p>
             <KlookLink
               href={klookFor(snowMonkeySukiyakiTourTokyo.url, LOCALE)}

@@ -474,6 +474,9 @@ export default function HokkaidoWinterToursThPage({ updated }: { updated: PageUp
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             ต้นถึงกลางกุมภาพันธ์คนมากที่สุด เพราะเทศกาลหิมะซัปโปโร เทศกาลน้ำแข็งทะเลสาบชิโกะสึ และเทศกาลทางเดินแสงหิมะโอตารุจัดซ้อนกัน และโรงแรมในซัปโปโรถูกจองเต็มก่อน ตัวเทศกาลหิมะเข้าฟรีและไม่ต้องมีตั๋ว คู่มือ<Link href="/th/guides/attractions/sapporo-snow-festival-tours">เทศกาลหิมะซัปโปโร 2027</Link>จึงรวบรวมสิ่งที่ควรจองรอบวันที่ 4 ถึง 11 กุมภาพันธ์ 2027 แทน
           </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            ภาพลิงแช่ออนเซ็นท่ามกลางหิมะไม่ได้อยู่ในฮอกไกโด แต่อยู่ที่นากาโนะ ห่างจากโตเกียวโดยชินคันเซ็นเร็วสุด 79 นาที ถ้าทริปฤดูหนาวผ่านโตเกียวด้วย ดู<Link href="/th/guides/attractions/jigokudani-snow-monkey-tour">ทัวร์ลิงหิมะ สวนลิงจิโกกุดานิ</Link> สำหรับค่าเข้า เวลาเปิด และทัวร์จากโตเกียว
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

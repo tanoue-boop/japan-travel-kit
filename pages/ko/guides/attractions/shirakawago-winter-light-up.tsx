@@ -50,7 +50,9 @@ const H1 = "시라카와고 라이트업 2027: 날짜, 예약 방법, 야간 조
 const DESC =
   "시라카와고 라이트업 2027은 1월 11, 17, 24, 31일 4일뿐이며 사전 예약제입니다. 나고야 출발 투어와 버스를 비교합니다.";
 
-const OWN = dateLabel("2026-11-30", LOCALE);
+// 11 Dec 2026 (task jtk-20261211-I01): status re-read with the English page (stays and both parking
+// sales sold out, agency tours listed since 2 Dec).
+const OWN = dateLabel("2026-12-11", LOCALE);
 const NOHI_FARE_READ = dateLabel("2026-11-06", LOCALE);
 
 const COACH_URL = klookFor(shirakawagoWinterLightUpTakayamaNagoyaBusTour.url, LOCALE);
@@ -69,19 +71,19 @@ const wayRows = [
   {
     way: "현재 가장 간편한 입장 방법: 야간 조명 버스 투어(버스 회사 또는 여행사)",
     deck: "버스 회사 투어: 전망대 입장권 포함 상품과 미포함 상품이 있음. 여행사 투어: 미포함",
-    status: "버스 회사 투어는 2026년 10월 13일~11월 2일에 개최일별로 판매 시작. 여행사 상품 예약 링크는 2026년 12월 2일 13:00에 공개",
+    status: "버스 회사 투어는 2026년 10월 13일~11월 2일에 개최일별로 판매 시작(노히버스는 대기 접수 없음, 취소로 생긴 좌석은 예약 페이지에 다시 표시). 여행사 상품은 2026년 12월 2일부터 협회 사이트에 게시",
     book: "관광협회가 아니라 버스 회사나 여행사",
   },
   {
     way: "마을 내 숙박",
     deck: "포함",
-    status: "추첨은 10월 31일 마감, 11월 10일 당첨 통보. 당첨자가 취소한 객실은 2026년 11월 26일 13:00부터 선착순 재판매",
+    status: "마감: 추첨은 10월 31일 마감, 2026년 11월 26일 13:00부터 추가 판매한 객실도 매진",
     book: "관광협회 웹사이트",
   },
   {
     way: "자가용(미다시마 주차장 사전 예약)",
     deck: "불포함",
-    status: "1차 판매 매진. 2차 판매는 2026년 12월 1일 13:00 시작: 차량 1대 ¥7,000(1~5명), ¥10,000(6~10명)",
+    status: "매진: 1차 판매, 그리고 2026년 12월 1일 13:00에 시작한 2차 판매(차량 1대 ¥7,000(1~5명), ¥10,000(6~10명))",
     book: "관광협회 웹사이트, 신용카드 결제, 환불 불가",
   },
   {
@@ -352,7 +354,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
             <p className={styles.verdictText}>
               <strong>시라카와고 겨울 라이트업</strong>(야간 조명 행사)은 <strong>2027년 1월 11, 17, 24, 31일, 총 4일
               저녁, 17:30부터 19:30까지</strong> 열리며, 사전 예약으로만 입장할 수 있고 당일에는 입장권을 판매하지
-              않습니다. 자가용은 주차장 예약이 필요하고(2차 판매는 <strong>2026년 12월 1일 13:00</strong> 시작), 마을에서
+              않습니다. 마을 숙박과 자가용 주차권(2차 판매 <strong>2026년 12월 1일</strong>)은 모두 <strong>매진</strong>되어 지금은 야간 조명 버스 투어만 남았고, 마을에서
               출발하는 노선버스 막차는 17:30이며 야간 조명이 끝나기 전에 출발합니다.{" "}
               <strong>나고야, 다카야마, 가나자와</strong>에서 출발하는 야간 조명 버스 투어가 입장과 귀가 교통편을
               가장 확실하게 확보하는 방법입니다. 규정은 {OWN}에 시라카와고 관광협회 사이트에서 확인했습니다.
@@ -380,7 +382,7 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
             달라집니다.
           </p>
           <Table
-            head={["입장 방법", "전망대 이용 여부", "현황(2026년 11월 30일)", "예약처"]}
+            head={["입장 방법", "전망대 이용 여부", "현황(2026년 12월 11일)", "예약처"]}
             rows={wayRows.map((r) => [r.way, r.deck, r.status, r.book])}
           />
           <p className={styles.bodyText} style={noteStyle}>
@@ -406,9 +408,9 @@ export default function KoShirakawagoWinterLightUpPage({ updated }: { updated: P
             예약은 변경이나 환불이 되지 않습니다({OWN} 확인).
           </p>
           <p className={styles.bodyText}>
-            <strong>가장 먼저 마감되는 예약 유형:</strong> 마을 숙박(추첨, 마감)이 가장 먼저이고, 그다음이 1차 주차권
-            판매(판매 시작 당일 매진)입니다. 2차 주차권 판매는 <strong>2026년 12월 1일 13:00</strong>에 시작하고,
-            여행사 상품은 <strong>2026년 12월 2일 13:00</strong>에 협회 사이트에 링크가 게시됩니다. 클룩의 나고야 출발
+            <strong>지금 예약할 수 있는 것:</strong> 버스 투어뿐입니다. 마을 숙박(추첨과 11월 26일 추가 객실)과 두 차례의
+            주차권 판매(2차는 <strong>2026년 12월 1일 13:00</strong> 시작)는 모두 매진되었습니다. 노히버스의 다카야마 출발
+            투어는 대기 접수가 없지만 취소로 생긴 좌석이 예약 페이지에 다시 표시되고, 여행사 상품은 <strong>2026년 12월 2일</strong>부터 협회 사이트에 게시되어 있습니다. 클룩의 나고야 출발
             야간 조명 투어에는 이미 1월 일정이 공개되어 있으니, 원하는 날짜를 상품 페이지에서 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

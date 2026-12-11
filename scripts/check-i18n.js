@@ -156,7 +156,7 @@ const SEARCH_TERMS = {
     "zh-tw": "地獄谷野猿公苑",
     "zh-cn": "地狱谷野猿公苑",
     ko: "지고쿠다니 원숭이 공원",
-    th: "ลิงหิมะจิโกกุดานิ",
+    th: "สวนลิงจิโกกุดานิ",
   },
   "/guides/attractions/sapporo-snow-festival-tours": {
     "zh-tw": "札幌雪祭",
