@@ -216,7 +216,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/tea-ceremony-japan", title: "Japanese Tea Ceremony in Tokyo (2026): Prices, Where to Book" },
+  { href: "/guides/attractions/tea-ceremony-japan", title: "Japanese Tea Ceremony Tokyo 2026: 10 Places & Prices" },
   { href: "/guides/attractions/japan-matcha-experiences", title: "Matcha Experiences in Japan: Uji, Kyoto and Tokyo" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
   { href: "/guides/attractions/gion-night-walking-tour", title: "Gion Night Walking Tour" },
@@ -383,8 +383,10 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
               for the tea itself. Prices from each operator&apos;s site, checked {CHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
-              In Tokyo instead? See the{" "}
-              <Link href="/guides/attractions/tea-ceremony-japan">tea ceremony in Tokyo</Link> guide. For Uji&apos;s tea
+              In Tokyo instead? A session there is ¥3,500 to ¥5,720 for 45 to 90 minutes in Asakusa, Ginza,
+              Shinjuku or Harajuku — compared in the{" "}
+              <Link href="/guides/attractions/tea-ceremony-japan">Japanese tea ceremony Tokyo</Link> guide; this page
+              stays with Kyoto. For Uji&apos;s tea
               farms and stone mills, the{" "}
               <Link href="/guides/attractions/japan-matcha-experiences">matcha experiences guide</Link>.
             </p>

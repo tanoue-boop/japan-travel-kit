@@ -7018,6 +7018,35 @@ export const teaCeremonyTokyoSameDayPrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * "Book before you go" under the answer on tea-ceremony-japan (11 Dec 2026, jtk-20261211-03):
+ * the ceremony, a kimono, a Tokyo tour (all 6.5%) and the Klook eSIM (20%). No new listing.
+ */
+export const teaCeremonyTokyoBookBefore: KlookTripPrepItem[] = [
+  {
+    label: asakusaKimonoTeaCeremony.title,
+    ctaLabel: "Check the Asakusa kimono tea ceremony →",
+    url: asakusaKimonoTeaCeremony.url,
+    why: "The beginner pick: about 90 minutes with the kimono included, run in English, so there is nothing else to arrange.",
+  },
+  {
+    label: asakusaKimonoYae.title,
+    ctaLabel: "Check Asakusa kimono rental →",
+    url: asakusaKimonoYae.url,
+    why: "For a session that has no kimono of its own; the shop is by Kaminarimon and the listing asks for the outfit back by 17:30, so book the ceremony inside that window.",
+  },
+  {
+    label: asakusaSensojiWalkingTour.title,
+    ctaLabel: "Check the Asakusa walking tour →",
+    url: asakusaSensojiWalkingTour.url,
+    why: "A guided walk of Kaminarimon, Nakamise-dori and Senso-ji with an English-speaking guide, at 10:00 or 13:00, around an Asakusa tea slot.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    why: "Tea rooms sit on upper floors and back streets, and a late arrival can cost you the slot.",
+  },
+];
+
 /** The rest of a Kyoto tea ceremony day, for tea-ceremony-japan. No new listing. */
 export const teaCeremonySameDayPrep: KlookTripPrepItem[] = [
   {

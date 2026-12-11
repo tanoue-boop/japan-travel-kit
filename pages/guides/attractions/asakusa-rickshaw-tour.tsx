@@ -157,7 +157,7 @@ const related = [
   { href: "/guides/attractions/asakusa-kimono-rental", title: "Asakusa Kimono Rental (2026): Return Times, Hair Sets and Where to Photograph" },
   { href: "/guides/attractions/tokyo-skytree-tickets", title: "Tokyo Skytree Tickets 2026: 350 vs 450 Price & Where to Buy" },
   { href: "/guides/attractions/tokyo-photoshoot", title: "Tokyo Photoshoot (2026): Spots, Kimono Shoots & How to Book" },
-  { href: "/guides/attractions/tea-ceremony-japan", title: "Tea Ceremony in Tokyo: Best Experiences, Prices & Kyoto Options" },
+  { href: "/guides/attractions/tea-ceremony-japan", title: "Japanese Tea Ceremony Tokyo 2026: 10 Places & Prices" },
   { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },
   { href: "/guides/attractions/tokyo-1-day-itinerary", title: "One Day in Tokyo: 1 Day Itinerary, 3 Routes & Layover" },
   { href: "/guides/attractions/tokyo-4-day-itinerary", title: "Tokyo 4 Day Itinerary (2026): Day by Day, Day Trip & Costs" },

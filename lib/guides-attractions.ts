@@ -1017,8 +1017,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/tea-ceremony-japan",
     badge: "Experience",
-    title: "Tea Ceremony in Tokyo: Best Experiences, Prices & Kyoto Options",
-    desc: "A tea ceremony in Tokyo takes 40 to 60 minutes, or about 90 with a kimono in Asakusa; The Okura Tokyo charges ¥5,000. Tokyo sessions compared, with Kyoto options.",
+    title: "Japanese Tea Ceremony Tokyo 2026: 10 Places & Prices",
+    desc: "A Japanese tea ceremony in Tokyo costs ¥3,500 to ¥5,720 for 45 to 90 minutes in Asakusa, Ginza, Shinjuku and Harajuku; 10 places with English and kimono compared.",
     group: "experiences",
     city: "tokyo",
   },

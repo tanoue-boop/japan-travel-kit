@@ -175,7 +175,7 @@ const related = [
   { href: "/guides/attractions/tokyo-food-tour", title: "Tokyo Food and Izakaya Tours (2026): Shinjuku Bar Hopping and What to Eat" },
   { href: "/guides/attractions/things-to-do-tokyo", title: "Things to Do in Tokyo 2026: Must-See Attractions & Prices" },
   { href: "/guides/attractions/tokyo-3-day-itinerary", title: "Tokyo 3 Day Itinerary (2026): What to Book, and in What Order" },
-  { href: "/guides/attractions/tea-ceremony-japan", title: "Tea Ceremony in Tokyo: Best Experiences, Prices & Kyoto Options" },
+  { href: "/guides/attractions/tea-ceremony-japan", title: "Japanese Tea Ceremony Tokyo 2026: 10 Places & Prices" },
   { href: "/guides/attractions/kyoto-cooking-class", title: "Kyoto Cooking Class (2026): Sushi, Ramen, Wagashi Compared" },
 ];
 
