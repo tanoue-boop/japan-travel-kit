@@ -94,7 +94,7 @@ const compareRows = [
     hours: "10:00–22:30，最晚入場時間 21:20",
     sunset: "16:28–16:37：約 15:30 入場（¥3,400 價格帶）",
     open: "是：強風、雨、雪或打雷時屋頂關閉",
-    book: "需要。入場日 2 週前的日本時間 00:00 開賣；線上售罄，售票櫃檯也沒有票",
+    book: "需要。入場日 2 週前的日本時間 00:00 開賣；線上門票售罄後，現場售票櫃檯也不再販售",
     url: SHIBUYA_SKY_URL,
     cta: "澀谷 SKY 門票 →",
   },
@@ -102,7 +102,7 @@ const compareRows = [
     deck: "東京晴空塔",
     pick: "最高、雨天",
     height: "350 公尺與 450 公尺，室內",
-    price: `¥1,800 起（350 公尺）；12 月各日 ${SKYTREE_DEC}；兩層聯票 ¥3,000 起。現場購買加 ¥500`,
+    price: `¥1,800 起（350 公尺）；12 月依日期為 ${SKYTREE_DEC}；兩層聯票 ¥3,000 起。現場購票須加付 ¥500`,
     hours: "平日 10:00–22:00，週末 9:00 開放；最晚入場時間 21:00",
     sunset: "16:28–16:37：室內，陰天的夕陽也看得到景色",
     open: "否：隔著玻璃",
@@ -116,7 +116,7 @@ const compareRows = [
     height: "Main Deck（主展望台）150 公尺；Top Deck（頂層展望台）250 公尺",
     price: "Main Deck ¥1,500（線上與現場同價）；Top Deck Tour 線上 ¥3,300／¥3,500",
     hours: "Main Deck 9:00–23:00，最晚入場時間 22:30",
-    sunset: "16:28–16:37：入場到 22:30，天黑後很久都能上去",
+    sunset: "16:28–16:37：最晚可於 22:30 入場，入夜後仍有充裕的參觀時間",
     open: "否：室內展望台",
     book: "Main Deck：不需要。Top Deck Tour：指定時段",
     url: TOKYO_TOWER_URL,
@@ -150,16 +150,16 @@ const compareRows = [
 
 /** 澀谷 SKY 售罄時可以改去的地方——免費或較便宜的展望台，各自依官方網站。 */
 const alternativeRows = [
-  ["東京都廳（新宿）", "202 公尺，45 樓", "免費", "南展望室 9:30–22:00，最晚入場 21:30；每月第 1、第 3 個週二休室", "晴空塔、東京灣，天氣晴朗時可見富士山"],
-  ["惠比壽花園廣場塔 SKY LOUNGE（TOP of YEBISU）", "38–39 樓", "免費", "官方頁面未標示", "東京鐵塔、晴空塔與彩虹大橋"],
-  ["文京區役所（文京 Civic Center）展望休息室", "約 105 公尺，25 樓", "免費", "9:00–20:30；工程結束後於 2026 年 11 月 30 日重新開放；2026 年 12 月 20 日與 12 月 29 日–1 月 3 日休息", "東邊是晴空塔；西邊是新宿與富士山"],
+  ["東京都廳（新宿）", "202 公尺，45 樓", "免費", "南展望室 9:30–22:00，最晚入場 21:30；每月第 1、第 3 個週二休館", "晴空塔、東京灣，天氣晴朗時可見富士山"],
+  ["惠比壽花園廣場大樓 SKY LOUNGE（TOP of YEBISU）", "38–39 樓", "免費", "官方頁面未標示", "東京鐵塔、晴空塔與彩虹大橋"],
+  ["文京市民中心（Bunkyo Civic Center）展望休息室", "約 105 公尺，25 樓", "免費", "9:00–20:30；工程結束後於 2026 年 11 月 30 日重新開放；2026 年 12 月 20 日與 12 月 29 日–1 月 3 日休息", "東邊是晴空塔；西邊是新宿與富士山"],
   ["東京鐵塔 Main Deck", "150 公尺", "¥1,500", "9:00–23:00，最晚入場 22:30", "最便宜的付費展望台，也是最晚入場的一座"],
   ["Tokyo City View（六本木之丘 52 樓）", "52 樓", "線上 ¥2,200／現場 ¥2,400（2026 年 11 月 13 日–2027 年 2 月 14 日）", "10:00–22:00，最晚入場 21:30", "室內；可近看東京鐵塔"],
 ];
 
 /** 依旅行目的挑選。 */
 const purposeRows = [
-  { who: "第一次來東京", pick: "SHIBUYA SKY", why: "位於澀谷十字路口上方的露天屋頂，是多數人來看的景色。日期一開賣就購票。", url: SHIBUYA_SKY_URL, cta: "澀谷 SKY →" },
+  { who: "第一次來東京", pick: "SHIBUYA SKY", why: "位於澀谷十字路口上方的露天屋頂，是多數人來看的景色。門票一開賣就購買。", url: SHIBUYA_SKY_URL, cta: "澀谷 SKY →" },
   { who: "看夕陽", pick: "SHIBUYA SKY", why: "在日落前 30 到 60 分鐘入場（11 月 15 日日落 16:35）。夕陽時段最先售罄，開賣當天就購票。", url: SHIBUYA_SKY_URL, cta: "澀谷 SKY →" },
   { who: "下雨或強風的日子", pick: "東京晴空塔", why: "室內展望台照常開放；當天在現場購票（加 ¥500），可以看了天空再決定。能見度不佳不退費。", url: SKYTREE_URL, cta: "晴空塔 →" },
   { who: "帶小孩", pick: "東京鐵塔或晴空塔", why: "東京鐵塔 Main Deck 小學生與國中生 ¥900、4 歲起 ¥600；晴空塔 6–14 歲 ¥900 起，5 歲以下免費。", url: TOKYO_TOWER_URL, cta: "東京鐵塔 →" },
@@ -169,14 +169,14 @@ const purposeRows = [
 ];
 
 const hoursRows = [
-  ["澀谷 SKY", "10:00–22:30", "21:20", "1 月 1 日；可能臨時休業"],
-  ["東京晴空塔", "平日 10:00–22:00；週末與假日 9:00 開放", "21:00", "未列出休息日；營業時間依日期不同"],
+  ["澀谷 SKY", "10:00–22:30", "21:20", "1 月 1 日；可能臨時休館"],
+  ["東京晴空塔", "平日 10:00–22:00；週末與假日 9:00 開放", "21:00", "未列出休館日；營業時間依日期不同"],
   ["東京鐵塔 Main Deck", "9:00–23:00", "22:30", "未列出"],
   ["東京鐵塔 Top Deck Tour", "9:00–22:45", "22:15", "未列出"],
   ["東京都廳 南展望室", "9:30–22:00", "21:30", "每月第 1、第 3 個週二；12 月 29–31 日、1 月 2–3 日；設備檢查日"],
   ["東京都廳 北展望室", "9:30–17:30", "17:00", "每月第 2、第 4 個週一；12 月 29–31 日、1 月 2–3 日；設備檢查日"],
   ["Tokyo City View", "10:00–22:00", "21:30", "至 2027 年 2 月 14 日未列出"],
-  ["文京區役所展望休息室（免費）", "9:00–20:30", "—", "2026 年 12 月 20 日；12 月 29 日–1 月 3 日"],
+  ["文京市民中心展望休息室（免費）", "9:00–20:30", "—", "2026 年 12 月 20 日；12 月 29 日–1 月 3 日"],
 ];
 
 const accessRows = [
@@ -231,18 +231,18 @@ const whoFor = [
   },
   {
     title: "選東京都廳（免費），如果……",
-    desc: `您想先確認付費展望台到底值不值得。新宿東京都廳的展望室位於 45 樓、202 公尺，不收費，晴空塔與東京鐵塔都在視野內。南展望室 9:30–22:00，最晚入場 21:30，每月第 1、第 3 個週二休室；北展望室 9:30–17:30，最晚入場 17:00，每月第 2、第 4 個週一休室。先來這裡，把省下的錢花在景色給不了的地方。確認日期：${CHECKED}。`,
+    desc: `您想先確認付費展望台到底值不值得。新宿東京都廳的展望室位於 45 樓、202 公尺，不收費，晴空塔與東京鐵塔都在視野內。南展望室 9:30–22:00，最晚入場 21:30，每月第 1、第 3 個週二休館；北展望室 9:30–17:30，最晚入場 17:00，每月第 2、第 4 個週一休館。不妨先來這裡，把省下的門票錢用在其他旅遊體驗上。確認日期：${CHECKED}。`,
   },
 ];
 
 const steps = [
   {
     title: "先決定最想從景色中得到什麼",
-    desc: "想拍十字路口就選澀谷 SKY；想要最高、最遠的景色（加上玻璃地板）就選晴空塔；想看經典復古地標就選東京鐵塔；想看免費全景就選新宿的東京都廳。先定優先順序，展望台自然就決定了。",
+    desc: "想拍十字路口就選澀谷 SKY；想要最高、最遠的景色（加上玻璃地板）就選晴空塔；想看經典復古地標就選東京鐵塔；想看免費全景就選新宿的東京都廳。先確定優先順序，就能選出適合的展望台。",
   },
   {
     title: "熱門展望台請提前購買指定時段門票",
-    desc: `澀谷 SKY 在入場日 2 週前的日本時間 00:00 開賣（營運方公告，確認日期：${SHIBUYA_SKY_ON_SALE_CHECKED}），成人票線上售罄時，售票櫃檯也買不到。晴空塔線上購票也能避開 ¥500 的當日加價。東京鐵塔 Main Deck 當天買價格相同。`,
+    desc: `澀谷 SKY 在入場日 2 週前的日本時間 00:00 開賣（營運業者公告，確認日期：${SHIBUYA_SKY_ON_SALE_CHECKED}），成人票線上售罄時，售票櫃檯也買不到。晴空塔線上購票也能避開 ¥500 的當日加價。東京鐵塔 Main Deck 當天買價格相同。`,
   },
   {
     title: "持外國信用卡的話，可透過代理平台購票",
@@ -250,7 +250,7 @@ const steps = [
   },
   {
     title: "配合晴朗天氣與光線安排時間",
-    desc: "遠景取決於空氣是否清澈，晴空塔與東京都廳都指出寒冷月份最好。澀谷 SKY 以夕陽為目標；東京鐵塔與東京都廳南展望室則以天黑後的夜景為重點。",
+    desc: "遠景取決於空氣是否清澈，晴空塔與東京都廳都指出，寒冷月份最適合遠眺。澀谷 SKY 以夕陽為目標；東京鐵塔與東京都廳南展望室則以天黑後的夜景為重點。",
   },
 ];
 
@@ -258,7 +258,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "澀谷 SKY 和東京晴空塔，哪一個比較好？",
-    a: `想看露天景色與夕陽選 SHIBUYA SKY：位於澀谷十字路口上方 229 公尺的屋頂，線上 15:00 前 ¥2,700、15:00 起 ¥3,400。想要高度、遇到雨天選東京晴空塔：350 公尺與 450 公尺的室內展望台，350 公尺 ¥1,800 起（12 月各日 ${SKYTREE_DEC}），兩層 ¥3,000 起，在塔內購票另加 ¥500。SHIBUYA SKY 的夕陽時段最先售罄，請在入場日 2 週前開賣當天購票。確認日期：${DEC5}。`,
+    a: `想看露天景色與夕陽選 SHIBUYA SKY：位於澀谷十字路口上方 229 公尺的屋頂，線上 15:00 前 ¥2,700、15:00 起 ¥3,400。想要高度、遇到雨天選東京晴空塔：350 公尺與 450 公尺的室內展望台，350 公尺 ¥1,800 起（12 月依日期為 ${SKYTREE_DEC}），兩層 ¥3,000 起，在塔內購票另加 ¥500。SHIBUYA SKY 的夕陽時段最先售罄，請在入場日 2 週前開賣當天購票。確認日期：${DEC5}。`,
   },
   {
     q: "東京鐵塔和晴空塔的票價，哪一個比較便宜？",
@@ -266,7 +266,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "東京哪個展望台免費？",
-    a: `新宿的東京都廳：45 樓有兩間 202 公尺的展望室，免費、不接受預約，官方網站指出排隊約 20–30 分鐘。南展望室 9:30–21:30 入場（每月第 1、第 3 個週二休室）；北展望室 9:30–17:00 入場（每月第 2、第 4 個週一休室）。文京區役所 25 樓展望休息室（約 105 公尺）於 2026 年 11 月 30 日重新開放，免費，9:00–20:30。確認日期：${DEC5}。`,
+    a: `新宿的東京都廳：45 樓有兩間 202 公尺的展望室，免費、不接受預約，官方網站指出排隊約 20–30 分鐘。南展望室 9:30–21:30 入場（每月第 1、第 3 個週二休館）；北展望室 9:30–17:00 入場（每月第 2、第 4 個週一休館）。文京區役所 25 樓展望休息室（約 105 公尺）於 2026 年 11 月 30 日重新開放，免費，9:00–20:30。確認日期：${DEC5}。`,
   },
   {
     q: "12 月澀谷 SKY 的日落是幾點？",
@@ -289,7 +289,7 @@ const moreFaqItems: FaqItem[] = [
     a: `SHIBUYA SKY 成人票線上售罄時，售票櫃檯也沒有票，請改去其他地方：新宿的東京都廳免費、202 公尺，南展望室入場到 21:30；東京鐵塔 ¥1,500 的 Main Deck 不需預約，入場到 22:30；東京晴空塔當天在塔內以所選日期的票價加 ¥500 販售。確認日期：${TODAY}。`,
   },
   {
-    q: "看夕陽哪個展望台最好？",
+    q: "哪座展望台最適合看夕陽？",
     a: `SHIBUYA SKY：四座之中唯一的露天屋頂，天氣晴朗時西邊可見富士山，東京都的觀光網站也把日落前列為最佳時段。日落在 12 月初約 16:30、6 月下旬約 19:00，15:00 起的時段屬於線上 ¥3,400 的價格帶。免費的選擇是東京都廳，官方頁面指出富士山在西邊，南展望室天黑後仍開放。確認日期：${TODAY}。`,
   },
   {
@@ -344,7 +344,7 @@ const SAME_DAY_COPY: Partial<KlookSameDayCard>[] = [
     kind: "eSIM",
     label: "Klook 日本 eSIM",
     ctaLabel: "查看 Klook 日本 eSIM →",
-    why: "Klook 的門票是手機上的電子票券，這裡的每座展望台都受天氣影響。從機場開始就有行動數據，當天的票券、地圖與天氣預報都能隨時查看。",
+    why: "Klook 的門票是手機上的電子票券，這裡的每座展望台都受天氣影響。抵達機場後即可使用行動數據，當天的票券、地圖與天氣預報都能隨時查看。",
   },
 ];
 const sameDayCards: KlookSameDayCard[] = observationDecksSameDayCards.map((card, i) =>
@@ -472,7 +472,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <p className={styles.eyebrow}>更新：{updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            東京展望台並排比較：線上與現場票價、高度、是否露天、多快售罄，以及免費的展望台與澀谷 SKY 售罄時的替代選擇。
+            東京各大展望台比較：線上與現場票價、高度、是否露天、多快售罄，以及免費的展望台與澀谷 SKY 售罄時的替代選擇。
           </p>
           <div className={styles.heroBadges}>
             {[`更新：${updatedLabel}`, "官方票價", "免費替代選擇"].map((t) => (
@@ -492,8 +492,8 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>簡短回答</span>
           <h2 className={styles.sectionTitle}>澀谷 SKY、晴空塔、東京鐵塔：該選哪一個？</h2>
           <p className={styles.bodyText}>
-            <strong>成人線上購票：SHIBUYA SKY 229 公尺露天屋頂 ¥2,700–¥3,400，東京晴空塔 350 公尺展望台 ¥1,800 起（12 月各日 {SKYTREE_DEC}），東京鐵塔 150 公尺 Main Deck ¥1,500，新宿東京都廳 202 公尺展望室免費。</strong>{" "}
-            <strong>看夕陽選澀谷 SKY，想要最高的景色選晴空塔（最高 450 公尺），免費選東京都廳；東京鐵塔是最便宜的付費展望台，入場也最晚，到 22:30。</strong>{" "}
+            <strong>成人線上購票：SHIBUYA SKY 229 公尺露天屋頂 ¥2,700–¥3,400，東京晴空塔 350 公尺展望台 ¥1,800 起（12 月依日期為 {SKYTREE_DEC}），東京鐵塔 150 公尺 Main Deck ¥1,500，新宿東京都廳 202 公尺展望室免費。</strong>{" "}
+            <strong>看夕陽選澀谷 SKY，想從最高處俯瞰東京，就選晴空塔（最高 450 公尺），免費選東京都廳；東京鐵塔是票價最低的付費展望台，最晚可於 22:30 入場。</strong>{" "}
             各官方網站確認日期：{DEC5}。
           </p>
           <p className={styles.bodyText}>
@@ -508,7 +508,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
 
         {/* 比較表：第一列是結論 */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>並排比較</span>
+          <span className={styles.sectionLabel}>展望台比較</span>
           <h2 className={styles.sectionTitle}>澀谷 SKY、晴空塔、東京鐵塔與免費展望台怎麼比？</h2>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -523,7 +523,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
                 <tbody>
                   <tr>
                     <td colSpan={9} style={{ fontSize: "0.9rem" }}>
-                      <strong>結論：</strong>看夕陽選 SHIBUYA SKY（日期一開賣就購票）；想要最高的景色、遇到雨天選東京晴空塔（室內，450 公尺）；免費選東京都廳（202 公尺）；最便宜的付費展望台、入場最晚選東京鐵塔（¥1,500，最晚入場 22:30）；近看東京鐵塔選 Tokyo City View（線上 ¥2,200）。
+                      <strong>結論：</strong>看夕陽選 SHIBUYA SKY（門票一開賣就購買）；想從最高處賞景，或遇到下雨天，就選東京晴空塔（室內，450 公尺）；免費選東京都廳（202 公尺）；想找票價最低、最晚仍可入場的付費展望台，就選東京鐵塔（¥1,500，最晚入場 22:30）；近看東京鐵塔選 Tokyo City View（線上 ¥2,200）。
                     </td>
                   </tr>
                   {compareRows.map((row) => (
@@ -553,7 +553,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           </div>
           <p className={styles.bodyText} style={SOURCE_NOTE}>
             最近確認：2026-12-05。資料來源：
-            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" {...EXT}>SHIBUYA SKY 門票（營運方）</a>、
+            <a href="https://www.shibuya-scramble-square.com/sky/ticket/" {...EXT}>SHIBUYA SKY 門票（營運業者）</a>、
             <a href="https://www.gotokyo.org/en/spot/1749/index.html" {...EXT}>SHIBUYA SKY（東京都觀光網站）</a>、
             <a href="https://en.tokyo-skytree.jp/ticket/" {...EXT}>東京晴空塔門票</a>、
             <a href="https://en.tokyo-skytree.jp/open-hours/day_hours/" {...EXT}>晴空塔各日營業時間</a>、
@@ -576,12 +576,12 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           </div>
         </section>
 
-        <KlookSameDayCards heading="展望台同一天還能預訂什麼" cards={sameDayCards} />
+        <KlookSameDayCards heading="參觀展望台當天，還能安排哪些行程？" cards={sameDayCards} />
 
         <KlookTripPrep
-          label="同一天預訂"
+          label="同日行程推薦"
           heading="去東京展望台的同一天，還要預訂什麼？"
-          intro="展望台大約 1 到 2 小時。上面的卡片涵蓋之後的晚上、往返各展望台的地鐵與電子票券需要的行動數據；以下是入場時段在天黑後結束時，展望台附近的住宿。"
+          intro="展望台大約 1 到 2 小時。上方推薦了參觀展望台後的夜間行程、往返各展望台的地鐵乘車券，以及使用電子票券所需的行動數據；若參觀行程在天黑後結束，可參考以下展望台周邊住宿。"
           items={hotelItems}
         />
 
@@ -592,15 +592,15 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>替代選擇</span>
           <h2 className={styles.sectionTitle}>澀谷 SKY 售罄時可以改去哪裡？</h2>
           <p className={styles.bodyText}>
-            去新宿的東京都廳：免費、202 公尺、不接受預約，南展望室入場到 21:30。SHIBUYA SKY 成人票線上售罄時售票櫃檯也不販售，在澀谷排隊沒有意義；東京鐵塔 ¥1,500 的 Main Deck 不需預約，惠比壽花園廣場塔的 SKY LOUNGE 是另一個面向東京鐵塔的免費選擇，文京區役所 25 樓的免費展望休息室也已於 2026 年 11 月 30 日重新開放。確認日期：{DEC5}（惠比壽：{RECHECKED}）。
+            去新宿的東京都廳：免費、202 公尺、不接受預約，南展望室入場到 21:30。SHIBUYA SKY 成人票線上售罄時售票櫃檯也不販售，在澀谷排隊沒有意義；東京鐵塔 ¥1,500 的 Main Deck 不需預約，惠比壽花園廣場大樓的 SKY LOUNGE 是另一個面向東京鐵塔的免費選擇，文京區役所 25 樓的免費展望休息室也已於 2026 年 11 月 30 日重新開放。確認日期：{DEC5}（惠比壽：{RECHECKED}）。
           </p>
           <DeckTable head={["替代選擇", "高度／樓層", "成人票價", "開放時間", "看得到什麼"]} rows={alternativeRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            最近確認：東京都廳、文京區役所展望休息室、東京鐵塔與 Tokyo City View 為 2026-12-05；惠比壽為 2026-11-14。資料來源：
+            最近確認：東京都廳、文京市民中心展望休息室、東京鐵塔與 Tokyo City View 為 2026-12-05；惠比壽為 2026-11-14。資料來源：
             <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" {...EXT}>東京都廳</a>、
             <a href="https://www.gotokyo.org/en/spot/74/index.html" {...EXT}>東京都觀光網站的東京都廳介紹</a>、
             <a href="https://gardenplace.jp/special/sp/top_of_yebisu/" {...EXT}>惠比壽花園廣場（TOP of YEBISU）</a>、
-            <a href="https://www.city.bunkyo.lg.jp/b014/p003985.html" {...EXT}>文京區役所展望休息室</a>、
+            <a href="https://www.city.bunkyo.lg.jp/b014/p003985.html" {...EXT}>文京市民中心展望休息室</a>、
             <a href="https://www.tokyotower.co.jp/fee/" {...EXT}>東京鐵塔</a>、
             <a href="https://art-view.roppongihills.com/en/info/index.html" {...EXT}>Tokyo City View</a>。
             只有官方網站寫明免費入場的地點才列為免費。
@@ -654,7 +654,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
 
         {/* 澀谷 SKY vs 晴空塔 */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>正面比較</span>
+          <span className={styles.sectionLabel}>兩大展望台比較</span>
           <h2 className={styles.sectionTitle}>澀谷 SKY 和東京晴空塔，哪一個比較好？</h2>
           <p className={styles.bodyText}>
             想看露天景色、拍十字路口上方的夕陽選 SHIBUYA SKY，線上 15:00 前 ¥2,700、15:00 起 ¥3,400。想要高度（350 公尺與 450 公尺）、較便宜的平日門票（12 月平日 350 公尺 ¥2,000–¥2,200），或天氣不確定的日子，選東京晴空塔，因為展望台在室內。確認日期：{DEC5}。
@@ -680,7 +680,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>鐵塔與晴空塔</span>
           <h2 className={styles.sectionTitle}>東京鐵塔和晴空塔的票價，哪一個比較便宜？</h2>
           <p className={styles.bodyText}>
-            東京鐵塔比較便宜：150 公尺的 Main Deck 成人每天都是 ¥1,500，晴空塔 350 公尺展望台 ¥1,800 起，12 月各日 {SKYTREE_DEC}。想要高度選晴空塔（350 公尺與 450 公尺，東京鐵塔是 150 公尺與 250 公尺）；想要票價低、晚上晚一點去選東京鐵塔，最晚入場 22:30，晴空塔是 21:00。確認日期：{DEC5}。
+            東京鐵塔比較便宜：150 公尺的 Main Deck 成人每天都是 ¥1,500，晴空塔 350 公尺展望台 ¥1,800 起，12 月依日期為 {SKYTREE_DEC}。想要高度選晴空塔（350 公尺與 450 公尺，東京鐵塔是 150 公尺與 250 公尺）；想要票價低、晚上晚一點去選東京鐵塔，最晚入場 22:30，晴空塔是 21:00。確認日期：{DEC5}。
           </p>
           <DeckTable
             head={["成人門票", "東京鐵塔", "東京晴空塔"]}
@@ -701,7 +701,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
             ，以及晴空塔 12 月各日的官方線上售票日曆。晴空塔週末與假日票價高於平日，價差依所選日期而定。
           </p>
           <p className={styles.bodyText}>
-            晴空塔高 634 公尺，是較高的建築；東京鐵塔 333 公尺，從晴空塔的展望台或東京都廳看出去，它就是眼前的地標之一。晴空塔適合與淺草排在同一天，東京鐵塔適合與芝公園、六本木一起安排。兩座都是
+            晴空塔高 634 公尺，是較高的建築；東京鐵塔 333 公尺，從晴空塔展望台或東京都廳望出去，東京鐵塔就是視野中的地標之一。晴空塔適合與淺草排在同一天，東京鐵塔適合與芝公園、六本木一起安排。兩座都是
             <Link href={PAGES.busTour}>東京觀光巴士（英文）</Link>（SKY HOP BUS）的停靠站：晴空塔在紅線，東京鐵塔在藍線與綠線。巴士車票不含展望台門票。
           </p>
           <div className={styles.pickCtaRow}>
@@ -721,7 +721,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <p className={styles.bodyText}>
             東京鐵塔 Main Deck 開到最晚，到 23:00，最晚入場 22:30。澀谷 SKY 最晚入場 21:20，晴空塔 21:00，晚上的行程要把這些時間算進去。
           </p>
-          <DeckTable head={["展望台", "開放時間", "最晚入場時間", "休息日"]} rows={hoursRows} />
+          <DeckTable head={["展望台", "開放時間", "最晚入場時間", "休館日"]} rows={hoursRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
             確認日期：{CHECKED}。東京都廳的休室日遇到假日時，改為下一個平日休室；天氣不佳時也可能臨時關閉。晴空塔的營業時間依日期不同，請查看造訪當天的日曆。
           </p>
@@ -736,7 +736,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           </p>
           <DeckTable head={["展望台", "所需時間", "最近車站"]} rows={accessRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            確認日期：{CHECKED}。「未公布」表示營運方沒有提供數字，本頁也不估算。想把展望台排進整體行程，請看
+            確認日期：{CHECKED}。「未公布」表示營運業者沒有提供數字，本頁也不估算。想把展望台排進整體行程，請看
             <Link href={PAGES.threeDay} style={LINK}>東京三天行程（英文）</Link>。
           </p>
         </section>
@@ -769,7 +769,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
             （高度、開放時間、停留時間、景色、退費）。
           </p>
           <p className={styles.bodyText}>
-            帽子也必須寄放在置物櫃，12 月傍晚在露天屋頂上要注意這一點。營運方的活動頁面指出，屋頂關閉時可以使用室內的 SKY GALLERY。這一頁比較各展望台；購票本身——確切的開賣時間、各時段，以及天氣不佳時門票如何處理——請看
+            帽子也必須寄放在置物櫃，12 月傍晚在露天屋頂上要注意這一點。營運業者的活動頁面指出，屋頂關閉時，仍可前往室內的 SKY GALLERY 參觀。這一頁比較各展望台；購票本身——確切的開賣時間、各時段，以及天氣不佳時門票如何處理——請看
             <Link href={PAGES.shibuya} style={LINK}>澀谷 SKY 門票</Link>。
           </p>
           <div className={styles.pickCtaRow}>
@@ -790,7 +790,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
             東京晴空塔高 634 公尺，是日本最高的塔，有兩層展望台：350 公尺的 Tembo Deck（天望甲板）與 450 公尺的 Tembo Galleria（天望迴廊）。追求高度與遠眺就選這裡：有一段玻璃地板，天氣晴朗時可以一路望到富士山。350 公尺成人 ¥1,800 起，350＋450 公尺聯票線上 ¥3,000 起；持 350 公尺門票進去後再加購 450 公尺要 ¥1,400，因此一開始就買聯票是看兩層較便宜的方式。
           </p>
           <p className={styles.bodyText}>
-            晴空塔位於淺草附近的押上，適合與老東京的一天排在一起。一般來說比澀谷 SKY 容易買到，但當天在售票櫃檯購買要加 ¥500 服務費，線上購票省錢也省時間。官方日期日曆上，2026 年 12 月與 2027 年 1 月的 350 公尺展望台多數平日 ¥2,200、週末 ¥2,800；
+            晴空塔位於淺草附近的押上，適合與淺草等東京老街區的行程安排在同一天。一般來說比澀谷 SKY 容易買到，但當天在售票櫃檯購買要加 ¥500 服務費，線上購票省錢也省時間。官方日期日曆上，2026 年 12 月與 2027 年 1 月的 350 公尺展望台多數平日 ¥2,200、週末 ¥2,800；
             <Link href={PAGES.skytree} style={LINK}>東京晴空塔門票</Link>
             有各日期的價格帶與 350 公尺、450 公尺的比較。
           </p>
@@ -804,10 +804,10 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
             成人 150 公尺 Main Deck ¥1,500，線上或售票櫃檯同價；到 250 公尺的 Top Deck Tour 線上 ¥3,300、售票櫃檯 ¥3,500（確認日期：{TODAY}）。值不值得，取決於買的是哪一種。
           </p>
           <p className={styles.bodyText}>
-            東京鐵塔 1958 年開業，營運方公布的高度為 333 公尺，是天際線上令人懷念的象徵，橘白相間的鋼骨結構在夜晚照亮東京市中心。Main Deck 成人 ¥1,500、高中生 ¥1,200、小學生與國中生 ¥900、4 歲起 ¥600，開放到 23:00，最晚入場 22:30。更高的一層要參加 Top Deck Tour，這是另外的導覽行程，線上 ¥3,300、售票櫃檯 ¥3,500。
+            東京鐵塔 1958 年開業，營運業者公布的高度為 333 公尺，是東京天際線上充滿懷舊氣息的地標，橘白相間的鋼骨結構在夜晚照亮東京市中心。Main Deck 成人 ¥1,500、高中生 ¥1,200、小學生與國中生 ¥900、4 歲起 ¥600，開放到 23:00，最晚入場 22:30。更高的一層要參加 Top Deck Tour，這是另外的導覽行程，線上 ¥3,300、售票櫃檯 ¥3,500。
           </p>
           <p className={styles.bodyText}>
-            這個價格值得想一想。Top Deck Tour 比白天的澀谷 SKY 門票貴，高度只多約 20 公尺，最適合本來就是為了東京鐵塔而來的人。相對地，Main Deck 是市內最便宜的付費展望台，也是深夜仍能入場的最後一座。依 tokyotower.co.jp 確認，日期：{RECHECKED}。
+            這樣的票價值得先比較一下。Top Deck Tour 比白天的澀谷 SKY 門票貴，高度只多約 20 公尺，最適合本來就是為了東京鐵塔而來的人。相對地，Main Deck 是市內最便宜的付費展望台，也是深夜仍能入場的最後一座。依 tokyotower.co.jp 確認，日期：{RECHECKED}。
           </p>
         </section>
 
@@ -845,10 +845,10 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>免費選擇</span>
           <h2 className={styles.sectionTitle}>東京哪個展望台免費？</h2>
           <p className={styles.bodyText}>
-            新宿的東京都廳免費、202 公尺；2026 年 11 月 30 日重新開放的文京區役所 25 樓展望休息室（約 105 公尺，9:00–20:30）也免費（兩者確認日期：{DEC5}），惠比壽花園廣場塔的 SKY LOUNGE 同樣免費（確認日期：{RECHECKED}）。東京都廳不接受預約，官方頁面指出入場要排 20 到 30 分鐘。新宿的東京都廳在 45 樓、202 公尺處設有展望室，免費入場。晴空塔與東京鐵塔都看得到，這正是重點：原本可能要付錢登上的兩座塔，連同整片天際線都在眼前。東京西側的全景很好，天氣晴朗時可以看到富士山。
+            新宿的東京都廳免費、202 公尺；2026 年 11 月 30 日重新開放的文京區役所 25 樓展望休息室（約 105 公尺，9:00–20:30）也免費（兩者確認日期：{DEC5}），惠比壽花園廣場大樓的 SKY LOUNGE 同樣免費（確認日期：{RECHECKED}）。東京都廳不接受預約，官方頁面指出入場要排 20 到 30 分鐘。新宿的東京都廳在 45 樓、202 公尺處設有展望室，免費入場。晴空塔與東京鐵塔都看得到，這正是重點：原本可能要付錢登上的兩座塔，連同整片天際線都在眼前。東京西側的全景很好，天氣晴朗時可以看到富士山。
           </p>
           <p className={styles.bodyText}>
-            要注意的是開放規則，常有人因此撲空。南展望室 9:30–22:00，最晚入場 21:30，每月第 1、第 3 個週二休室；北展望室 9:30–17:30，最晚入場 17:00，每月第 2、第 4 個週一休室。出發前請先確認造訪當天開放的是哪一間。依東京都網站確認，日期：{CHECKED}。
+            要注意的是開放規則，常有人因此撲空。南展望室 9:30–22:00，最晚入場 21:30，每月第 1、第 3 個週二休館；北展望室 9:30–17:30，最晚入場 17:00，每月第 2、第 4 個週一休館。出發前請先確認造訪當天開放的是哪一間。依東京都網站確認，日期：{CHECKED}。
           </p>
         </section>
 
@@ -866,7 +866,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>怎麼選</span>
           <h2 className={styles.sectionTitle}>每個東京展望台適合什麼樣的人？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            依您想從景色中得到什麼來選，而不是只看高度。以下是四座展望台的分工。
+            選擇時請考慮自己想欣賞什麼樣的景色，而不只是比較高度。以下整理四座展望台各自適合的旅客。
           </p>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
@@ -903,15 +903,15 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={SOURCE_NOTE}>
             最近確認：2026-12-05。資料來源：
             <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" {...EXT}>日本國立天文台，東京，2026 年 12 月</a>。
-            入場時間是建議，不是營運方的規定。
+            入場時間是建議，不是營運業者的規定。
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>看夕陽哪個展望台最好？</h3>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>哪座展望台最適合看夕陽？</h3>
           <p className={styles.bodyText}>
-            SHIBUYA SKY，四座之中唯一的露天屋頂，天氣晴朗時西邊可見富士山。在日落前 30 到 60 分鐘入場，一次就能看到白天、夕陽與城市點燈。東京的日落時間一年之中相差約兩個半小時，該訂的時段依月份而不同，但一定落在 ¥3,400 的價格帶。
+            SHIBUYA SKY，四座之中唯一的露天屋頂，天氣晴朗時西邊可見富士山。在日落前 30 到 60 分鐘入場，一次就能欣賞白天景色、夕陽與城市亮燈後的夜景。東京的日落時間一年之中相差約兩個半小時，適合預訂的時段依月份而不同，但都屬於 ¥3,400 的票價區間。
           </p>
           <DeckTable head={["日期", "東京日落時間", "建議入場時間"]} rows={sunsetRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            日落時間取自日本國立天文台 2026 年表格，確認日期：{CHECKED}。最早的日落是 12 月初約 16:28，最晚是 6 月下旬約 19:01。入場時間是本站的建議，不是營運方的規定。各時段的細節與各日期的開賣時間，請看
+            日落時間取自日本國立天文台 2026 年表格，確認日期：{CHECKED}。最早的日落是 12 月初約 16:28，最晚是 6 月下旬約 19:01。入場時間是本站的建議，不是營運業者的規定。各時段的細節與各日期的開賣時間，請看
             <Link href={PAGES.shibuya} style={LINK}>澀谷 SKY 門票</Link>。
           </p>
         </section>
@@ -921,10 +921,10 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>富士山</span>
           <h2 className={styles.sectionTitle}>從哪個東京展望台看得到富士山？</h2>
           <p className={styles.bodyText}>
-            晴空塔、澀谷 SKY 與東京都廳都列出天氣晴朗時看得到富士山。寒冷月份機會最大：東京都廳指出 12 月到 2 月天數最多，晴空塔指出寒冷季節的空氣或清晨造訪較有利。
+            晴空塔、澀谷 SKY 與東京都廳都列出天氣晴朗時看得到富士山。寒冷月份機會最大：東京都廳指出 12 月到 2 月天數最多，晴空塔指出，在寒冷季節或清晨造訪較容易看到。
           </p>
           <p className={styles.bodyText}>
-            東京都官方觀光網站把晴空塔的兩層展望台與東京都廳列為富士山觀景點。東京鐵塔的網站沒有提到這片景色，本頁也不這樣寫。任何展望台都無法保證特定日期看得到。確認日期：{CHECKED}。
+            東京都官方觀光網站把晴空塔的兩層展望台與東京都廳列為富士山觀景點。東京鐵塔的官方網站未提及能看見富士山，因此本頁也不列入。任何展望台都無法保證特定日期看得到。確認日期：{CHECKED}。
           </p>
         </section>
 
@@ -936,7 +936,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
             天氣不佳或強風時屋頂可能關閉，入場後不退費。整個展望空間也可能因惡劣天氣關閉，出發前請先查看天氣預報。
           </p>
           <p className={styles.bodyText}>
-            營運方的活動頁面指出，屋頂關閉時可以使用室內的 SKY GALLERY。其他展望台方面，晴空塔門票開票後或能見度不佳時都不退費，但 4 樓售票櫃檯販售加 ¥500 的當日票，適合天氣預報不確定的時候。東京鐵塔的戶外樓梯在下雨或暴風時停止開放。東京都廳可能臨時關閉。確認日期：{CHECKED}。
+            營運業者的活動頁面指出，屋頂關閉時，仍可前往室內的 SKY GALLERY 參觀。其他展望台方面，晴空塔門票開票後或能見度不佳時都不退費，但 4 樓售票櫃檯販售加 ¥500 的當日票，適合天氣預報不確定的時候。東京鐵塔的戶外樓梯在下雨或暴風時停止開放。東京都廳可能臨時關閉。確認日期：{CHECKED}。
           </p>
         </section>
 
@@ -992,7 +992,7 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
         <GygCompare
           slug={SLUG}
           heading="同樣三座展望台在 GetYourGuide 上的頁面"
-          intro="澀谷 SKY 是這裡唯一一座想要的時段真的會售罄的展望台，晴空塔與東京鐵塔也都有升級的票種，並排比較比逐一查看容易。三座在 GetYourGuide 上都有各自的頁面。"
+          intro="澀谷 SKY 是這裡唯一一座想要的時段真的會售罄的展望台，晴空塔與東京鐵塔也都有升級的票種，展望台比較比逐一查看容易。三座在 GetYourGuide 上都有各自的頁面。"
           listings={gygListings}
         />
 

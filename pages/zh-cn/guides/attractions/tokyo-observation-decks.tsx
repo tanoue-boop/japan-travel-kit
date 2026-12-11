@@ -94,7 +94,7 @@ const compareRows = [
     hours: "10:00–22:30，最晚入场时间 21:20",
     sunset: "16:28–16:37，约 15:30 入场（¥3,400 价格档）",
     open: "是，遇到强风、雨、雪或打雷时屋顶关闭",
-    book: "需要。入场日 2 周前的日本时间 00:00 开售；网上售罄后，售票柜台也没有票",
+    book: "需要。入场日 2 周前的日本时间 00:00 开售；线上门票售罄后，现场也不再售票",
     url: SHIBUYA_SKY_URL,
     cta: "SHIBUYA SKY 门票 →",
   },
@@ -102,7 +102,7 @@ const compareRows = [
     deck: "东京晴空塔",
     pick: "最高、雨天",
     height: "350 米与 450 米，室内",
-    price: `¥1,800 起（350 米）；12 月各日期 ${SKYTREE_DEC}；两层套票 ¥3,000 起。现场购买加 ¥500`,
+    price: `¥1,800 起（350 米）；12 月票价因日期而异，为 ${SKYTREE_DEC}；两层套票 ¥3,000 起。现场购买加 ¥500`,
     hours: "工作日 10:00–22:00，周末 9:00 开放；最晚入场时间 21:00",
     sunset: "16:28–16:37，室内，阴天的日落也有景色可看",
     open: "否，隔着玻璃",
@@ -116,7 +116,7 @@ const compareRows = [
     height: "Main Deck（主观景台）150 米；Top Deck（顶层观景台）250 米",
     price: "Main Deck ¥1,500（网上与现场同价）；Top Deck Tour 网上 ¥3,300／¥3,500",
     hours: "Main Deck 9:00–23:00，最晚入场时间 22:30",
-    sunset: "16:28–16:37，入场到 22:30，天黑后很久都能上去",
+    sunset: "16:28–16:37，最晚可于 22:30 入场，入夜后仍有充足时间登塔观景",
     open: "否，室内观景台",
     book: "Main Deck：不需要。Top Deck Tour：指定时段",
     url: TOKYO_TOWER_URL,
@@ -150,16 +150,16 @@ const compareRows = [
 
 /** SHIBUYA SKY 售罄时可以改去的地方：免费或更便宜的观景台，各自以官方网站为准。 */
 const alternativeRows = [
-  ["东京都厅（新宿）", "202 米，45 楼", "免费", "南展望室 9:30–22:00，最晚入场 21:30；每月第 1、第 3 个周二闭室", "晴空塔、东京湾，天气晴朗时可见富士山"],
-  ["惠比寿花园广场塔 SKY LOUNGE（TOP of YEBISU）", "38–39 楼", "免费", "官方页面未注明", "东京塔、晴空塔与彩虹大桥"],
-  ["文京区政府大楼（文京 Civic Center）观景休息室", "约 105 米，25 楼", "免费", "9:00–20:30；施工结束后于 2026 年 11 月 30 日重新开放；2026 年 12 月 20 日及 12 月 29 日至 1 月 3 日休馆", "东面是晴空塔；西面是新宿与富士山"],
+  ["东京都厅（新宿）", "202 米，45 楼", "免费", "南展望室 9:30–22:00，最晚入场 21:30；每月第 1、第 3 个周二关闭", "晴空塔、东京湾，天气晴朗时可见富士山"],
+  ["惠比寿花园广场大厦 SKY LOUNGE（TOP of YEBISU）", "38–39 楼", "免费", "官方页面未注明", "东京塔、晴空塔与彩虹大桥"],
+  ["文京市民中心（Bunkyo Civic Center）观景休息室", "约 105 米，25 楼", "免费", "9:00–20:30；施工结束后于 2026 年 11 月 30 日重新开放；2026 年 12 月 20 日及 12 月 29 日至 1 月 3 日休馆", "东面是晴空塔；西面是新宿与富士山"],
   ["东京塔 Main Deck", "150 米", "¥1,500", "9:00–23:00，最晚入场 22:30", "最便宜的付费观景台，也是入场最晚的一处"],
   ["Tokyo City View（六本木新城 52 楼）", "52 楼", "网上 ¥2,200／现场 ¥2,400（2026 年 11 月 13 日至 2027 年 2 月 14 日）", "10:00–22:00，最晚入场 21:30", "室内；可近看东京塔"],
 ];
 
 /** 按出行目的选择。 */
 const purposeRows = [
-  { who: "第一次来东京", pick: "SHIBUYA SKY", why: "位于涩谷十字路口上方的露天屋顶，是多数游客专程来看的景色。日期一开售就购票。", url: SHIBUYA_SKY_URL, cta: "SHIBUYA SKY →" },
+  { who: "第一次来东京", pick: "SHIBUYA SKY", why: "位于涩谷十字路口上方的露天屋顶，是多数游客专程来看的景色。所选日期的门票一开售就购买。", url: SHIBUYA_SKY_URL, cta: "SHIBUYA SKY →" },
   { who: "看日落", pick: "SHIBUYA SKY", why: "在日落前 30 到 60 分钟入场（11 月 15 日日落 16:35）。日落时段最先售罄，开售当天就购票。", url: SHIBUYA_SKY_URL, cta: "SHIBUYA SKY →" },
   { who: "下雨或刮风的日子", pick: "东京晴空塔", why: "室内观景台照常开放；当天在现场购票（加 ¥500），可以看了天色再决定。能见度不佳不退款。", url: SKYTREE_URL, cta: "晴空塔 →" },
   { who: "带孩子", pick: "东京塔或晴空塔", why: "东京塔 Main Deck 小学生与初中生 ¥900、4 岁起 ¥600；晴空塔 6–14 岁 ¥900 起，5 岁及以下免费。", url: TOKYO_TOWER_URL, cta: "东京塔 →" },
@@ -176,7 +176,7 @@ const hoursRows = [
   ["东京都厅 南展望室", "9:30–22:00", "21:30", "每月第 1、第 3 个周二；12 月 29–31 日、1 月 2–3 日；设备检查日"],
   ["东京都厅 北展望室", "9:30–17:30", "17:00", "每月第 2、第 4 个周一；12 月 29–31 日、1 月 2–3 日；设备检查日"],
   ["Tokyo City View", "10:00–22:00", "21:30", "至 2027 年 2 月 14 日未列出"],
-  ["文京区政府大楼观景休息室（免费）", "9:00–20:30", "—", "2026 年 12 月 20 日；12 月 29 日至 1 月 3 日"],
+  ["文京市民中心观景休息室（免费）", "9:00–20:30", "—", "2026 年 12 月 20 日；12 月 29 日至 1 月 3 日"],
 ];
 
 const accessRows = [
@@ -231,14 +231,14 @@ const whoFor = [
   },
   {
     title: "适合选东京都厅（免费）的人",
-    desc: `你想先确认付费观景台到底值不值得。新宿东京都厅的展望室位于 45 楼、202 米，不收费，晴空塔和东京塔都在视野内。南展望室 9:30–22:00，最晚入场 21:30，每月第 1、第 3 个周二闭室；北展望室 9:30–17:30，最晚入场 17:00，每月第 2、第 4 个周一闭室。可以先来这里，把省下的钱花在景色之外的体验上。核实日期：${CHECKED}。`,
+    desc: `你想先确认付费观景台到底值不值得。新宿东京都厅的展望室位于 45 楼、202 米，不收费，晴空塔和东京塔都在视野内。南展望室 9:30–22:00，最晚入场 21:30，每月第 1、第 3 个周二关闭；北展望室 9:30–17:30，最晚入场 17:00，每月第 2、第 4 个周一关闭。可以先来这里免费观景，把省下的门票钱用在其他旅行体验上。核实日期：${CHECKED}。`,
   },
 ];
 
 const steps = [
   {
     title: "先决定最想看什么样的景色",
-    desc: "想拍十字路口就选 SHIBUYA SKY；想要最高、最远的景色（加上玻璃地板）就选晴空塔；想看经典复古地标就选东京塔；想看免费的全景就选新宿的东京都厅。先定好优先顺序，观景台自然就决定了。",
+    desc: "想拍十字路口就选 SHIBUYA SKY；想要最高、最远的景色（加上玻璃地板）就选晴空塔；想看经典复古地标就选东京塔；想看免费的全景就选新宿的东京都厅。先确定优先顺序，就能选出合适的观景台。",
   },
   {
     title: "热门观景台请提前购买指定时段门票",
@@ -250,7 +250,7 @@ const steps = [
   },
   {
     title: "根据晴朗天气和光线安排时间",
-    desc: "远景取决于空气是否通透，晴空塔和东京都厅都指出寒冷月份最好。SHIBUYA SKY 以日落为目标；东京塔和东京都厅南展望室则以天黑后的夜景为重点。",
+    desc: "远景取决于空气是否通透，晴空塔和东京都厅均指出，寒冷月份最适合远眺。SHIBUYA SKY 以日落为目标；东京塔和东京都厅南展望室则以天黑后的夜景为重点。",
   },
 ];
 
@@ -258,7 +258,7 @@ const steps = [
 const faqItems: FaqItem[] = [
   {
     q: "SHIBUYA SKY 和东京晴空塔，哪个更好？",
-    a: `想看露天景色和日落选 SHIBUYA SKY：位于涩谷十字路口上方 229 米的屋顶，网上 15:00 前 ¥2,700、15:00 起 ¥3,400。想要高度或遇到雨天选东京晴空塔：350 米和 450 米的室内观景台，350 米 ¥1,800 起（12 月各日期 ${SKYTREE_DEC}），两层 ¥3,000 起，在塔内购票另加 ¥500。SHIBUYA SKY 的日落时段最先售罄，请在入场日 2 周前开售当天购票。核实日期：${DEC5}。`,
+    a: `想看露天景色和日落选 SHIBUYA SKY：位于涩谷十字路口上方 229 米的屋顶，网上 15:00 前 ¥2,700、15:00 起 ¥3,400。想要高度或遇到雨天选东京晴空塔：350 米和 450 米的室内观景台，350 米 ¥1,800 起（12 月票价因日期而异，为 ${SKYTREE_DEC}），两层 ¥3,000 起，在塔内购票另加 ¥500。SHIBUYA SKY 的日落时段最先售罄，请在入场日 2 周前开售当天购票。核实日期：${DEC5}。`,
   },
   {
     q: "东京塔和晴空塔的票价，哪个更便宜？",
@@ -266,7 +266,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "东京哪个观景台免费？",
-    a: `新宿的东京都厅：45 楼有两间 202 米的展望室，免费、不接受预约，官方网站指出排队约 20–30 分钟。南展望室 9:30–21:30 入场（每月第 1、第 3 个周二闭室）；北展望室 9:30–17:00 入场（每月第 2、第 4 个周一闭室）。文京区政府大楼 25 楼观景休息室（约 105 米）于 2026 年 11 月 30 日重新开放，免费，9:00–20:30。核实日期：${DEC5}。`,
+    a: `新宿的东京都厅：45 楼有两间 202 米的展望室，免费、不接受预约，官方网站指出排队约 20–30 分钟。南展望室 9:30–21:30 入场（每月第 1、第 3 个周二关闭）；北展望室 9:30–17:00 入场（每月第 2、第 4 个周一关闭）。文京区政府大楼 25 楼观景休息室（约 105 米）于 2026 年 11 月 30 日重新开放，免费，9:00–20:30。核实日期：${DEC5}。`,
   },
   {
     q: "12 月 SHIBUYA SKY 的日落是几点？",
@@ -289,7 +289,7 @@ const moreFaqItems: FaqItem[] = [
     a: `SHIBUYA SKY 成人票网上售罄时，售票柜台也没有票，请改去其他地方：新宿的东京都厅免费、202 米，南展望室入场到 21:30；东京塔 ¥1,500 的 Main Deck 不需预约，入场到 22:30；东京晴空塔当天在塔内按所选日期的票价加 ¥500 出售。核实日期：${TODAY}。`,
   },
   {
-    q: "看日落哪个观景台最好？",
+    q: "哪个观景台最适合看日落？",
     a: `SHIBUYA SKY：四处之中唯一的露天屋顶，天气晴朗时西面可见富士山，东京都的官方旅游网站也把日落前列为最佳时间。日落在 12 月初约 16:30、6 月下旬约 19:00，15:00 起的时段属于网上 ¥3,400 的价格档。免费的选择是东京都厅，官方页面指出富士山在西面，南展望室天黑后仍开放。核实日期：${TODAY}。`,
   },
   {
@@ -472,7 +472,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <p className={styles.eyebrow}>更新：{updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            东京观景台并排比较：网上与现场票价、高度、是否露天、多快售罄，以及免费的观景台和 SHIBUYA SKY 售罄时的替代选择。
+            东京各大观景台对比：网上与现场票价、高度、是否露天、多快售罄，以及免费的观景台和 SHIBUYA SKY 售罄时的替代选择。
           </p>
           <div className={styles.heroBadges}>
             {[`更新：${updatedLabel}`, "官方票价", "免费替代选择"].map((t) => (
@@ -489,11 +489,11 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
 
         {/* 开头：先回答问题 */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>简短回答</span>
+          <span className={styles.sectionLabel}>快速了解</span>
           <h2 className={styles.sectionTitle}>涩谷SKY、晴空塔、东京塔：应该选哪一个？</h2>
           <p className={styles.bodyText}>
-            <strong>成人网上购票：SHIBUYA SKY 229 米露天屋顶 ¥2,700–¥3,400，东京晴空塔 350 米观景台 ¥1,800 起（12 月各日期 {SKYTREE_DEC}），东京塔 150 米 Main Deck ¥1,500，新宿东京都厅 202 米展望室免费。</strong>{" "}
-            <strong>看日落选 SHIBUYA SKY，想要最高的景色选晴空塔（最高 450 米），想免费选东京都厅；东京塔是最便宜的付费观景台，入场也最晚，到 22:30。</strong>{" "}
+            <strong>成人网上购票：SHIBUYA SKY 229 米露天屋顶 ¥2,700–¥3,400，东京晴空塔 350 米观景台 ¥1,800 起（12 月票价因日期而异，为 {SKYTREE_DEC}），东京塔 150 米 Main Deck ¥1,500，新宿东京都厅 202 米展望室免费。</strong>{" "}
+            <strong>看日落选 SHIBUYA SKY，想在最高处俯瞰东京，就选晴空塔（最高 450 米），想免费选东京都厅；东京塔是票价最低的付费观景台，最晚可于 22:30 入场。</strong>{" "}
             各官方网站核实日期：{DEC5}。
           </p>
           <p className={styles.bodyText}>
@@ -508,7 +508,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
 
         {/* 比较表：第一行是结论 */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>并排比较</span>
+          <span className={styles.sectionLabel}>横向对比</span>
           <h2 className={styles.sectionTitle}>涩谷SKY、晴空塔、东京塔与免费观景台怎么比？</h2>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -523,7 +523,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
                 <tbody>
                   <tr>
                     <td colSpan={9} style={{ fontSize: "0.9rem" }}>
-                      <strong>结论：</strong>看日落选 SHIBUYA SKY（日期一开售就购票）；想要最高的景色、遇到雨天选东京晴空塔（室内，450 米）；想免费选东京都厅（202 米）；最便宜的付费观景台、入场最晚选东京塔（¥1,500，最晚入场 22:30）；近看东京塔选 Tokyo City View（网上 ¥2,200）。
+                      <strong>结论：</strong>看日落选 SHIBUYA SKY（所选日期的门票一开售就购买）；想从最高处俯瞰东京，或在雨天观景，就选东京晴空塔（室内，450 米）；想免费选东京都厅（202 米）；想要最低的票价和最晚的入场时间，就选东京塔（¥1,500，最晚入场 22:30）；近看东京塔选 Tokyo City View（网上 ¥2,200）。
                     </td>
                   </tr>
                   {compareRows.map((row) => (
@@ -576,12 +576,12 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           </div>
         </section>
 
-        <KlookSameDayCards heading="观景台同一天还能预订什么" cards={sameDayCards} />
+        <KlookSameDayCards heading="参观观景台当天还可以安排哪些行程？" cards={sameDayCards} />
 
         <KlookTripPrep
-          label="同一天预订"
+          label="同日行程搭配推荐"
           heading="去东京观景台的同一天，还需要预订什么？"
-          intro="一处观景台大约 1 到 2 小时。上面的卡片涵盖之后的晚上、往返各观景台的地铁，以及电子票需要的上网服务；下面是入场时段在天黑后结束时，观景台附近的住宿。"
+          intro="一处观景台大约 1 到 2 小时。上方推荐了参观观景台后的夜间行程、往返各观景台的地铁通票，以及查看电子门票所需的上网服务；如果参观结束时天色已晚，可参考以下观景台附近的住宿。"
           items={hotelItems}
         />
 
@@ -592,15 +592,15 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>替代选择</span>
           <h2 className={styles.sectionTitle}>SHIBUYA SKY 售罄时可以改去哪里？</h2>
           <p className={styles.bodyText}>
-            去新宿的东京都厅：免费、202 米、不接受预约，南展望室入场到 21:30。SHIBUYA SKY 成人票网上售罄时售票柜台也不出售，在涩谷排队没有意义；东京塔 ¥1,500 的 Main Deck 不需预约，惠比寿花园广场塔的 SKY LOUNGE 是另一个面向东京塔的免费选择，文京区政府大楼 25 楼的免费观景休息室也已于 2026 年 11 月 30 日重新开放。核实日期：{DEC5}（惠比寿：{RECHECKED}）。
+            去新宿的东京都厅：免费、202 米、不接受预约，南展望室入场到 21:30。SHIBUYA SKY 成人票网上售罄时售票柜台也不出售，到涩谷现场排队也买不到票；东京塔 ¥1,500 的 Main Deck 不需预约，惠比寿花园广场大厦的 SKY LOUNGE 也是一处可以免费欣赏东京塔的观景点，文京区政府大楼 25 楼的免费观景休息室也已于 2026 年 11 月 30 日重新开放。核实日期：{DEC5}（惠比寿：{RECHECKED}）。
           </p>
           <DeckTable head={["替代选择", "高度／楼层", "成人票价", "开放时间", "能看到什么"]} rows={alternativeRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            最近核实日期：东京都厅、文京区政府大楼观景休息室、东京塔与 Tokyo City View 为 2026-12-05；惠比寿为 2026-11-14。资料来源：
+            最近核实日期：东京都厅、文京市民中心观景休息室、东京塔与 Tokyo City View 为 2026-12-05；惠比寿为 2026-11-14。资料来源：
             <a href="https://www.zaimu.metro.tokyo.lg.jp/tochousha/goannai/tenbou" {...EXT}>东京都厅</a>、
             <a href="https://www.gotokyo.org/en/spot/74/index.html" {...EXT}>东京都官方旅游网站的东京都厅介绍</a>、
             <a href="https://gardenplace.jp/special/sp/top_of_yebisu/" {...EXT}>惠比寿花园广场（TOP of YEBISU）</a>、
-            <a href="https://www.city.bunkyo.lg.jp/b014/p003985.html" {...EXT}>文京区政府大楼观景休息室</a>、
+            <a href="https://www.city.bunkyo.lg.jp/b014/p003985.html" {...EXT}>文京市民中心观景休息室</a>、
             <a href="https://www.tokyotower.co.jp/fee/" {...EXT}>东京塔</a>、
             <a href="https://art-view.roppongihills.com/en/info/index.html" {...EXT}>Tokyo City View</a>。
             只有官方网站写明免费入场的地点才列为免费。
@@ -654,7 +654,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
 
         {/* SHIBUYA SKY 与晴空塔 */}
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>正面比较</span>
+          <span className={styles.sectionLabel}>直接对比</span>
           <h2 className={styles.sectionTitle}>SHIBUYA SKY 和东京晴空塔，哪个更好？</h2>
           <p className={styles.bodyText}>
             想看露天景色、拍十字路口上方的日落选 SHIBUYA SKY，网上 15:00 前 ¥2,700、15:00 起 ¥3,400。想要高度（350 米和 450 米）、更便宜的工作日门票（12 月工作日 350 米 ¥2,000–¥2,200），或天气不确定的日子，选东京晴空塔，因为观景台在室内。核实日期：{DEC5}。
@@ -680,7 +680,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>东京塔与晴空塔</span>
           <h2 className={styles.sectionTitle}>东京塔和晴空塔的票价，哪个更便宜？</h2>
           <p className={styles.bodyText}>
-            东京塔更便宜：150 米的 Main Deck 成人每天都是 ¥1,500，晴空塔 350 米观景台 ¥1,800 起，12 月各日期 {SKYTREE_DEC}。想要高度选晴空塔（350 米和 450 米，东京塔是 150 米和 250 米）；想要票价低、晚上晚一点去选东京塔，最晚入场 22:30，晴空塔是 21:00。核实日期：{DEC5}。
+            东京塔更便宜：150 米的 Main Deck 成人每天都是 ¥1,500，晴空塔 350 米观景台 ¥1,800 起，12 月票价因日期而异，为 {SKYTREE_DEC}。想要高度选晴空塔（350 米和 450 米，东京塔是 150 米和 250 米）；想要票价低、晚上晚一点去选东京塔，最晚入场 22:30，晴空塔是 21:00。核实日期：{DEC5}。
           </p>
           <DeckTable
             head={["成人门票", "东京塔", "东京晴空塔"]}
@@ -701,7 +701,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
             ，以及晴空塔 12 月各日期的官方网上售票日历。晴空塔周末与节假日票价高于工作日，价差取决于所选日期。
           </p>
           <p className={styles.bodyText}>
-            晴空塔高 634 米，是更高的建筑；东京塔 333 米，从晴空塔的观景台或东京都厅望出去，它就是眼前的地标之一。晴空塔适合和浅草安排在同一天，东京塔适合和芝公园、六本木一起安排。两处都是
+            晴空塔高 634 米，是更高的建筑；东京塔 333 米，从晴空塔观景台或东京都厅眺望，东京塔是视野中醒目的地标之一。晴空塔适合和浅草安排在同一天，东京塔适合和芝公园、六本木一起安排。两处都是
             <Link href={PAGES.busTour}>东京观光巴士（英文）</Link>（SKY HOP BUS）的停靠站：晴空塔在红线，东京塔在蓝线和绿线。巴士车票不含观景台门票。
           </p>
           <div className={styles.pickCtaRow}>
@@ -723,7 +723,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           </p>
           <DeckTable head={["观景台", "开放时间", "最晚入场时间", "休馆日"]} rows={hoursRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            核实日期：{CHECKED}。东京都厅的闭室日遇到节假日时，改为下一个工作日闭室；天气不佳时也可能临时关闭。晴空塔的开放时间随日期变化，请查看出行日期的日历。
+            核实日期：{CHECKED}。东京都厅观景台的关闭日如遇节假日，则顺延至下一个工作日关闭；天气不佳时也可能临时关闭。晴空塔的开放时间随日期变化，请查看出行日期的日历。
           </p>
         </section>
 
@@ -769,7 +769,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
             （高度、开放时间、停留时间、景色、退款）。
           </p>
           <p className={styles.bodyText}>
-            帽子也必须寄存在储物柜里，12 月傍晚在露天屋顶上要注意这一点。运营方的活动页面指出，屋顶关闭时可以使用室内的 SKY GALLERY。本页比较各处观景台；购票本身（确切的开售时间、各时段，以及天气不佳时门票如何处理）请看
+            帽子也必须寄存在储物柜里，12 月傍晚在露天屋顶上要注意这一点。运营方的活动页面指出，屋顶关闭时，仍可前往室内的 SKY GALLERY 参观。本页比较各处观景台；购票本身（确切的开售时间、各时段，以及天气不佳时门票如何处理）请看
             <Link href={PAGES.shibuya} style={LINK}>SHIBUYA SKY 门票</Link>。
           </p>
           <div className={styles.pickCtaRow}>
@@ -790,7 +790,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
             东京晴空塔高 634 米，是日本最高的塔，有两层观景台：350 米的 Tembo Deck（天望甲板）和 450 米的 Tembo Galleria（天望回廊）。追求高度和远眺就选这里：有一段玻璃地板，天气晴朗时可以一直望到富士山。350 米成人 ¥1,800 起，350＋450 米套票网上 ¥3,000 起；持 350 米门票入场后再加购 450 米要 ¥1,400，因此一开始就买套票是看两层更便宜的方式。
           </p>
           <p className={styles.bodyText}>
-            晴空塔位于浅草附近的押上，适合和老东京的一天安排在一起。一般来说比 SHIBUYA SKY 更容易买到，但当天在售票柜台购买要加 ¥500 服务费，网上购票既省钱又省时间。官方日期日历上，2026 年 12 月和 2027 年 1 月的 350 米观景台多数工作日 ¥2,200、周末 ¥2,800；
+            晴空塔位于浅草附近的押上，适合与体验老东京风情的行程安排在同一天。一般来说比 SHIBUYA SKY 更容易买到，但当天在售票柜台购买要加 ¥500 服务费，网上购票既省钱又省时间。官方日期日历上，2026 年 12 月和 2027 年 1 月的 350 米观景台多数工作日 ¥2,200、周末 ¥2,800；
             <Link href={PAGES.skytree} style={LINK}>东京晴空塔门票</Link>
             列出了各日期的价格档以及 350 米与 450 米的比较。
           </p>
@@ -804,10 +804,10 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
             成人 150 米 Main Deck ¥1,500，网上或售票柜台同价；到 250 米的 Top Deck Tour 网上 ¥3,300、售票柜台 ¥3,500（核实日期：{TODAY}）。值不值得，取决于买的是哪一种。
           </p>
           <p className={styles.bodyText}>
-            东京塔 1958 年开业，运营方公布的高度为 333 米，是天际线上令人怀念的象征，橙白相间的钢架结构在夜晚照亮东京市中心。Main Deck 成人 ¥1,500、高中生 ¥1,200、小学生与初中生 ¥900、4 岁起 ¥600，开放到 23:00，最晚入场 22:30。更高的一层要参加 Top Deck Tour，这是另行参加的导览项目，网上 ¥3,300、售票柜台 ¥3,500。
+            东京塔 1958 年开业，运营方公布的高度为 333 米，是东京天际线上充满怀旧色彩的地标，橙白相间的钢架结构在夜晚照亮东京市中心。Main Deck 成人 ¥1,500、高中生 ¥1,200、小学生与初中生 ¥900、4 岁起 ¥600，开放到 23:00，最晚入场 22:30。更高的一层要参加 Top Deck Tour，这是另行参加的导览项目，网上 ¥3,300、售票柜台 ¥3,500。
           </p>
           <p className={styles.bodyText}>
-            这个价格值得想一想。Top Deck Tour 比白天的 SHIBUYA SKY 门票贵，高度只多约 20 米，最适合本来就是为了东京塔而来的人。相比之下，Main Deck 是市内最便宜的付费观景台，也是深夜仍能入场的最后一处。依据 tokyotower.co.jp，核实日期：{RECHECKED}。
+            这样的票价值得先比较一下。Top Deck Tour 比白天的 SHIBUYA SKY 门票贵，高度只多约 20 米，最适合本来就是为了东京塔而来的人。相比之下，Main Deck 是市内最便宜的付费观景台，也是深夜仍能入场的最后一处。依据 tokyotower.co.jp，核实日期：{RECHECKED}。
           </p>
         </section>
 
@@ -845,10 +845,10 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>免费选择</span>
           <h2 className={styles.sectionTitle}>东京哪个观景台免费？</h2>
           <p className={styles.bodyText}>
-            新宿的东京都厅免费、202 米；2026 年 11 月 30 日重新开放的文京区政府大楼 25 楼观景休息室（约 105 米，9:00–20:30）也免费（两者核实日期：{DEC5}），惠比寿花园广场塔的 SKY LOUNGE 同样免费（核实日期：{RECHECKED}）。东京都厅不接受预约，官方页面指出入场要排队 20 到 30 分钟。新宿的东京都厅在 45 楼、202 米处设有展望室，免费入场。从这里能看到晴空塔和东京塔，这正是重点：原本可能要付费登上的两座塔，连同整片天际线都在眼前。东京西侧的全景很好，天气晴朗时可以看到富士山。
+            新宿的东京都厅免费、202 米；2026 年 11 月 30 日重新开放的文京区政府大楼 25 楼观景休息室（约 105 米，9:00–20:30）也免费（两者核实日期：{DEC5}），惠比寿花园广场大厦的 SKY LOUNGE 同样免费（核实日期：{RECHECKED}）。东京都厅不接受预约，官方页面指出入场要排队 20 到 30 分钟。新宿的东京都厅在 45 楼、202 米处设有展望室，免费入场。从这里能看到晴空塔和东京塔，这正是重点：原本可能要付费登上的两座塔，连同整片天际线都在眼前。东京西侧的全景很好，天气晴朗时可以看到富士山。
           </p>
           <p className={styles.bodyText}>
-            需要注意的是开放规则，常有人因此白跑一趟。南展望室 9:30–22:00，最晚入场 21:30，每月第 1、第 3 个周二闭室；北展望室 9:30–17:30，最晚入场 17:00，每月第 2、第 4 个周一闭室。出发前请先确认出行日期开放的是哪一间。依据东京都网站，核实日期：{CHECKED}。
+            需要注意的是开放规则，常有人因此白跑一趟。南展望室 9:30–22:00，最晚入场 21:30，每月第 1、第 3 个周二关闭；北展望室 9:30–17:30，最晚入场 17:00，每月第 2、第 4 个周一关闭。出发前请先确认出行日期开放的是哪一间。依据东京都网站，核实日期：{CHECKED}。
           </p>
         </section>
 
@@ -857,7 +857,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>其他观景台</span>
           <h2 className={styles.sectionTitle}>东京还有其他观景台吗？</h2>
           <p className={styles.bodyText}>
-            有。<strong>麻布台之丘</strong>没有已确认的售票观景台。官方信息列出的是森 JP Tower 34 楼的 Hills House Sky Room Cafe &amp; Bar，9:00–21:00，不接受预约，能看到东京塔。请把它当作一家有景观的咖啡馆。神谷町站 5 号出口直通。核实日期：{CHECKED}。Tokyo City View、惠比寿和文京区政府大楼在上方的替代选择表中。
+            有。<strong>麻布台之丘</strong>没有已确认的售票观景台。官方信息列出的是森 JP Tower 34 楼的 Hills House Sky Room Cafe &amp; Bar，9:00–21:00，不接受预约，能看到东京塔。这里更像是一家可以欣赏城市景色的咖啡馆。神谷町站 5 号出口直通。核实日期：{CHECKED}。Tokyo City View、惠比寿和文京区政府大楼在上方的替代选择表中。
           </p>
         </section>
 
@@ -866,7 +866,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>怎么选</span>
           <h2 className={styles.sectionTitle}>每个东京观景台适合什么样的人？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            按你想看的景色来选，而不是只看高度。以下是四处观景台的分工。
+            按你想看的景色来选，而不是只看高度。以下是四处观景台各自适合的游客。
           </p>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
@@ -905,9 +905,9 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
             <a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s1312.html" {...EXT}>日本国立天文台，东京，2026 年 12 月</a>。
             入场时间是建议，不是运营方的规定。
           </p>
-          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>看日落哪个观景台最好？</h3>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>哪个观景台最适合看日落？</h3>
           <p className={styles.bodyText}>
-            SHIBUYA SKY，四处之中唯一的露天屋顶，天气晴朗时西面可见富士山。在日落前 30 到 60 分钟入场，一次就能看到白天、日落和城市亮灯。东京的日落时间一年之中相差约两个半小时，该订的时段随月份不同，但一定落在 ¥3,400 的价格档。
+            SHIBUYA SKY，四处之中唯一的露天屋顶，天气晴朗时西面可见富士山。在日落前 30 到 60 分钟入场，一次就能欣赏白天的城市风光、日落以及华灯初上的夜景。东京的日落时间一年之中相差约两个半小时，该订的时段随月份不同，但都属于 ¥3,400 的票价档。
           </p>
           <DeckTable head={["日期", "东京日落时间", "建议入场时间"]} rows={sunsetRows} />
           <p className={styles.bodyText} style={SOURCE_NOTE}>
@@ -921,10 +921,10 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>富士山</span>
           <h2 className={styles.sectionTitle}>从哪个东京观景台能看到富士山？</h2>
           <p className={styles.bodyText}>
-            晴空塔、SHIBUYA SKY 和东京都厅都列出天气晴朗时能看到富士山。寒冷月份机会最大：东京都厅指出 12 月到 2 月能看到的天数最多，晴空塔指出寒冷季节的空气或清晨前往更有利。
+            晴空塔、SHIBUYA SKY 和东京都厅都列出天气晴朗时能看到富士山。寒冷月份机会最大：东京都厅指出 12 月到 2 月能看到的天数最多，晴空塔指出，在寒冷季节或清晨前往更容易看到富士山。
           </p>
           <p className={styles.bodyText}>
-            东京都官方旅游网站把晴空塔的两层观景台和东京都厅列为富士山观景点。东京塔的网站没有提到这片景色，本页也不这样写。任何观景台都无法保证某一天一定能看到。核实日期：{CHECKED}。
+            东京都官方旅游网站把晴空塔的两层观景台和东京都厅列为富士山观景点。东京塔官网未提及能看到富士山，因此本页也不列入。任何观景台都无法保证某一天一定能看到。核实日期：{CHECKED}。
           </p>
         </section>
 
@@ -936,7 +936,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
             天气不佳或强风时屋顶可能关闭，入场后不退款。整个观景空间也可能因恶劣天气关闭，出发前请先查看天气预报。
           </p>
           <p className={styles.bodyText}>
-            运营方的活动页面指出，屋顶关闭时可以使用室内的 SKY GALLERY。其他观景台方面，晴空塔门票出票后或能见度不佳时都不退款，但 4 楼售票柜台出售加 ¥500 的当日票，适合天气预报不确定的时候。东京塔的室外楼梯在下雨或暴风时停止开放。东京都厅可能临时关闭。核实日期：{CHECKED}。
+            运营方的活动页面指出，屋顶关闭时，仍可前往室内的 SKY GALLERY 参观。其他观景台方面，晴空塔门票出票后或能见度不佳时都不退款，但 4 楼售票柜台出售加 ¥500 的当日票，适合天气预报不确定的时候。东京塔的室外楼梯在下雨或暴风时停止开放。东京都厅可能临时关闭。核实日期：{CHECKED}。
           </p>
         </section>
 
@@ -992,7 +992,7 @@ export default function ZhCnTokyoObservationDecksPage({ updated }: { updated: Pa
         <GygCompare
           slug={SLUG}
           heading="同样三处观景台在 GetYourGuide 上的页面"
-          intro="SHIBUYA SKY 是这里唯一一处想要的时段真的会售罄的观景台，晴空塔和东京塔也都有升级票种，并排比较比逐一查看更容易。三处在 GetYourGuide 上都有各自的页面。"
+          intro="SHIBUYA SKY 是这里唯一一处想要的时段真的会售罄的观景台，晴空塔和东京塔也都有升级票种，横向对比比逐一查看更容易。三处在 GetYourGuide 上都有各自的页面。"
           listings={gygListings}
         />
 
