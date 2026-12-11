@@ -36,6 +36,11 @@ const PARTNERS = [
   ["Sakura Mobile", (u) => /^https:\/\/p\.sakuramobile\.jp\/idevaffiliate\.php/.test(u)],
   // Japan Wireless pocket WiFi (A46, 9 Dec 2026): lib/japan-wireless.ts adds via=masaru.
   ["Japan Wireless", (u) => /^https:\/\/www\.japan-wireless\.com\//.test(u) && /[?&]via=masaru(&|$)/.test(u)],
+  // Japan Bullet Train and Airport Taxi (A48, 11 Dec 2026): Inbound Platform programmes like Japan
+  // Wireless, credited by via=masaru (lib/inbound-partners.ts). Added 12 Dec 2026 (TR01) so their
+  // five English pages count.
+  ["Japan Bullet Train", (u) => /^https:\/\/www\.japan-bullettrain\.com\//.test(u) && /[?&]via=masaru(&|$)/.test(u)],
+  ["Airport Taxi", (u) => /^https:\/\/www\.airport-taxi\.tokyo\//.test(u) && /[?&]via=masaru(&|$)/.test(u)],
   ["Wise", (u) => /^https:\/\/wise\.prf\.hn\//.test(u)],
   ["SafetyWing", (u) => /safetywing\.com\/nomad-insurance\?/.test(u) && /[?&]referenceID=26614156(&|$)/.test(u)],
   ["Simbye", (u) => /simbye/i.test(u) && /[?&]ref=eqvmffxd(&|$)/.test(u)],

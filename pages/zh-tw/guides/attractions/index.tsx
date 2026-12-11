@@ -97,6 +97,7 @@ const groups: ZhHubGroup[] = [
     desc: "東京迪士尼與日本環球影城的票種、快速通關，以及海外旅客的購票方式。",
     routes: [
       "/zh-tw/guides/attractions/tokyo-disney-tickets",
+      "/zh-tw/guides/attractions/tokyo-disneysea-tickets",
       "/zh-tw/guides/attractions/usj-tickets-express-pass",
       "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
       "/zh-tw/guides/attractions/sanrio-puroland-tickets",
@@ -212,6 +213,8 @@ const BLURBS: Record<string, string> = {
     "麻布台之丘的無界：浮動定價怎麼算、指定時段與 Flexible Pass 的差別、營業時間與休館日。",
   "/zh-tw/guides/attractions/tokyo-skytree-tickets":
     "晴空塔門票怎麼買：350 公尺天望甲板與 450 公尺天望迴廊的票價比較、線上購票省下現場服務費，以及傍晚時段為什麼要先訂。",
+  "/zh-tw/guides/attractions/tokyo-disneysea-tickets":
+    "東京迪士尼海洋門票 2026：成人一日護照依日期 ¥8,900–¥12,400（12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900 最便宜），青少年 ¥7,400–¥10,200、兒童 ¥5,300–¥5,900。2 個月前日本時間 14:00 開賣、入口不售票；夢幻泉鄉不需另外買票，地心探險之旅 2027 年 1 月 8 日至 3 月 8 日暫停開放。",
   "/zh-tw/guides/attractions/tokyo-disney-tickets":
     "成人一日護照 ¥8,900–¥12,400、兒童（4–11 歲）¥5,300 起，沒有敬老票。星光票（After 3／After 5 護照）怎麼買、DPA 入園後另購，以及官網不接受海外信用卡時的購票方式。",
   "/zh-tw/guides/attractions/usj-tickets-express-pass":

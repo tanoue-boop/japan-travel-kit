@@ -15,6 +15,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Tokyo DisneySea tickets, added 6 Dec 2026 (task-jtk-20261206-02).
@@ -207,6 +208,7 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={`https://www.japan-travel-kit.com${ROUTE}`} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={`https://www.japan-travel-kit.com${ROUTE}`} />

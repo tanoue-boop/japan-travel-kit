@@ -165,6 +165,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "東京迪士尼與日本環球影城：票種、快速通關，以及海外旅客如何購票。",
         routes: [
           "/zh-tw/guides/attractions/tokyo-disney-tickets",
+          "/zh-tw/guides/attractions/tokyo-disneysea-tickets",
           "/zh-tw/guides/attractions/usj-tickets-express-pass",
           "/zh-tw/guides/attractions/tokyo-joypolis-tickets",
           "/zh-tw/guides/attractions/sanrio-puroland-tickets",
@@ -281,6 +282,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "豐洲 Planets 的票價、30 分鐘入場時段、涉水區適合穿什麼，以及和無界的比較。",
       "/zh-tw/guides/attractions/teamlab-borderless-tickets":
         "麻布台之丘的無界：浮動定價怎麼算、指定時段與 Flexible Pass 的差別。",
+      "/zh-tw/guides/attractions/tokyo-disneysea-tickets":
+        "東京迪士尼海洋成人一日護照依日期 ¥8,900–¥12,400，2 個月前日本時間 14:00 開賣。夢幻泉鄉不需另外買票，最便宜是 2027 年 1 月 6–8 日。",
       "/zh-tw/guides/attractions/tokyo-disney-tickets":
         "每張票都指定日期、門口完全不賣票。怎麼買，以及樂園與海洋怎麼選。",
       "/zh-tw/guides/attractions/usj-tickets-express-pass":
@@ -435,6 +438,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "东京迪士尼与日本环球影城：票种、快速通行证，以及境外游客怎么买。",
         routes: [
           "/zh-cn/guides/attractions/tokyo-disney-tickets",
+          "/zh-cn/guides/attractions/tokyo-disneysea-tickets",
           "/zh-cn/guides/attractions/usj-tickets-express-pass",
           "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
           "/zh-cn/guides/attractions/sanrio-puroland-tickets",
@@ -551,6 +555,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "丰洲 Planets 的票价、30 分钟入场时段、进入涉水区该穿什么，以及与 teamLab Borderless（无界美术馆）的比较。",
       "/zh-cn/guides/attractions/teamlab-borderless-tickets":
         "麻布台之丘的 teamLab Borderless（无界美术馆）：浮动定价怎么算、指定时段与 Flexible Pass 的差别。",
+      "/zh-cn/guides/attractions/tokyo-disneysea-tickets":
+        "东京迪士尼海洋成人一日护照按日期 ¥8,900–¥12,400，提前 2 个月日本时间 14:00 开售。梦幻泉乡不需要另外买票，最便宜是 2027 年 1 月 6–8 日。",
       "/zh-cn/guides/attractions/tokyo-disney-tickets":
         "门票均需指定入园日期，园区入口不设现场售票。怎么买，以及迪士尼乐园与迪士尼海洋怎么选。",
       "/zh-cn/guides/attractions/usj-tickets-express-pass":
@@ -715,6 +721,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "도쿄 디즈니랜드와 유니버설 스튜디오 재팬: 티켓 종류와 해외에서 사는 방법.",
         routes: [
           "/ko/guides/attractions/tokyo-disney-tickets",
+          "/ko/guides/attractions/tokyo-disneysea-tickets",
           "/ko/guides/attractions/usj-tickets-express-pass",
           "/ko/guides/attractions/tokyo-joypolis-tickets",
           "/ko/guides/attractions/sanrio-puroland-tickets",
@@ -860,6 +867,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "입장은 무료이고, 1일 자유이용권은 날짜에 따라 성인 ¥6,000~7,900, 대형 코스터는 1회 ¥2,000입니다. 4개 이상 타면 자유이용권이 더 저렴하고, 신주쿠 왕복 버스가 포함된 Toku-Q Pack과 우선 탑승권도 정리했습니다.",
       "/ko/guides/attractions/hiroshima-peace-memorial-tours":
         "평화기념자료관 입장료는 성인 ¥200이고, 사전 온라인 예매는 7:30~8:30과 저녁 시간대에만 필요합니다. 공원과 원폭 돔은 무료이며, 클룩 가이드 투어는 2~5시간입니다.",
+      "/ko/guides/attractions/tokyo-disneysea-tickets":
+        "도쿄 디즈니씨 어른 1데이 패스포트는 날짜별 ¥8,900~12,400, 2개월 전 일본 시간 14:00 판매 시작. 판타지 스프링스는 별도 티켓이 필요 없고, 가장 저렴한 날은 2027년 1월 6~8일입니다.",
       "/ko/guides/attractions/tokyo-disney-tickets":
         "디즈니랜드·디즈니씨 입장권 가격과 예약 방법. 날짜 지정, 현장 판매 없음, 2개월 전 예약 시작.",
       "/ko/guides/attractions/usj-tickets-express-pass":
@@ -967,6 +976,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "ดิสนีย์แลนด์โตเกียวและยูนิเวอร์แซลสตูดิโอ: ประเภทบัตร และวิธีซื้อจากต่างประเทศ",
         routes: [
           "/th/guides/attractions/tokyo-disney-tickets",
+          "/th/guides/attractions/tokyo-disneysea-tickets",
           "/th/guides/attractions/usj-tickets-express-pass",
           "/th/guides/attractions/tokyo-joypolis-tickets",
           "/th/guides/attractions/sanrio-puroland-tickets",
@@ -1110,6 +1120,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "เข้าสวนฟรี One Day Pass ผู้ใหญ่ ¥6,000–7,900 ตามวันที่ รถไฟเหาะใหญ่รอบละ ¥2,000 เล่น 4 เครื่องขึ้นไปซื้อพาสคุ้มกว่า พร้อม Toku-Q Pack ที่รวมรถบัสไป-กลับจากชินจูกุ และ Priority Ticket",
       "/th/guides/attractions/hiroshima-peace-memorial-tours":
         "พิพิธภัณฑ์อนุสรณ์สันติภาพค่าเข้าผู้ใหญ่ ¥200 ต้องซื้อตั๋วออนไลน์ล่วงหน้าเฉพาะรอบ 7:30–8:30 น. และรอบเย็น สวนและโดมระเบิดปรมาณูเข้าฟรี ทัวร์พร้อมไกด์บน Klook 2–5 ชั่วโมง",
+      "/th/guides/attractions/tokyo-disneysea-tickets":
+        "1-Day Passport ของ Tokyo DisneySea ผู้ใหญ่ ¥8,900–¥12,400 ตามวัน เปิดขายล่วงหน้า 2 เดือนเวลา 14:00 น. ตามเวลาญี่ปุ่น Fantasy Springs ไม่ต้องซื้อตั๋วเพิ่ม วันที่ถูกที่สุดคือ 6–8 ม.ค. 2027",
       "/th/guides/attractions/tokyo-disney-tickets":
         "บัตรทุกใบระบุวัน และไม่มีขายที่ประตู วิธีซื้อ และเลือกระหว่างแลนด์กับซี",
       "/th/guides/attractions/usj-tickets-express-pass":

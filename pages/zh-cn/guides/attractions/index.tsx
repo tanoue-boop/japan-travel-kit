@@ -96,6 +96,7 @@ const groups: CnHubGroup[] = [
     desc: "东京迪士尼与日本环球影城：票种、快速通行证，以及如何从境外购买。",
     routes: [
       "/zh-cn/guides/attractions/tokyo-disney-tickets",
+      "/zh-cn/guides/attractions/tokyo-disneysea-tickets",
       "/zh-cn/guides/attractions/usj-tickets-express-pass",
       "/zh-cn/guides/attractions/tokyo-joypolis-tickets",
       "/zh-cn/guides/attractions/sanrio-puroland-tickets",
@@ -209,6 +210,8 @@ const BLURBS: Record<string, string> = {
     "丰洲的 Planets：官方票价、30 分钟入场时段、赤脚涉水区该穿什么，以及和无界的完整比较。",
   "/zh-cn/guides/attractions/teamlab-borderless-tickets":
     "麻布台之丘的无界：浮动票价如何计算、指定时段与 Flexible Pass 的差别、营业时间与休馆日。",
+  "/zh-cn/guides/attractions/tokyo-disneysea-tickets":
+    "东京迪士尼海洋门票 2026：成人一日护照按日期 ¥8,900–¥12,400（12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900 最便宜），青少年 ¥7,400–¥10,200、儿童 ¥5,300–¥5,900。提前 2 个月日本时间 14:00 开售、入口不售票；梦幻泉乡不需要另外买票，地心探险之旅 2027 年 1 月 8 日至 3 月 8 日暂停开放。",
   "/zh-cn/guides/attractions/tokyo-disney-tickets":
     "每张票都指定日期、不在现场售票。如何购票（包括官网无法使用境外信用卡付款时），以及乐园与海洋怎么选。",
   "/zh-cn/guides/attractions/usj-tickets-express-pass":

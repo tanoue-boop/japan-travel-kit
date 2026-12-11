@@ -547,6 +547,15 @@ const SEARCH_TERMS = {
     ko: "간사이 와이드 패스",
     th: "Kansai WIDE Area Pass",
   },
+  // Added 2026-12-12 (TR01): 도쿄 디즈니씨 티켓 (Naver / Google Korea), 東京迪士尼海洋 門票 (Taiwan, Hong Kong),
+  // 东京迪士尼海洋 门票 (Singapore, Malaysia), ตั๋วโตเกียวดิสนีย์ซี (Thailand); park names as the resort's kr / tc /
+  // sc pages write them.
+  "/guides/attractions/tokyo-disneysea-tickets": {
+    "zh-tw": "東京迪士尼海洋門票",
+    "zh-cn": "东京迪士尼海洋门票",
+    ko: "도쿄 디즈니씨 티켓",
+    th: "ตั๋วโตเกียวดิสนีย์ซี",
+  },
   // Added 2026-12-11 (TR02): 하쿠바 핫포오네 리프트권 (todolist-japan.com/ko), 白馬八方尾根 (snowmonkeyresorts.com/
   // zh-hant, tabiris), 白马八方尾根 (gs.ctrip.com, snowmonkeyresorts.com/zh-hans), บัตรลิฟต์สกี Happo-one
   // (Thai results keep the Latin name: Klook, todolist-japan.com/th).

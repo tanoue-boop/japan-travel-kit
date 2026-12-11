@@ -315,6 +315,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกแลนด์หรือซี",
     thLabel: "ตั๋วดิสนีย์แลนด์โตเกียว",
   },
+  // Added 2026-12-12 (task jtk-20261212-TR01): Tokyo DisneySea on its own (a Klook Disney booking from
+  // MY / Simplified Chinese on 9 Dec 2026). Titles lead with the park as each market searches it:
+  // 도쿄 디즈니씨 티켓 (Naver / Google Korea), 東京迪士尼海洋門票 (Taiwan, Hong Kong), 东京迪士尼海洋门票
+  // (Singapore, Malaysia), ตั๋วโตเกียวดิสนีย์ซี (Tokyo DisneySea) (Thailand); park names as the resort's
+  // own kr / tc / sc pages write them.
+  {
+    en: "/guides/attractions/tokyo-disneysea-tickets",
+    zhTw: "/zh-tw/guides/attractions/tokyo-disneysea-tickets",
+    zhTitle: "東京迪士尼海洋門票 2026：價格、購買方式與最便宜日期",
+    zhLabel: "東京迪士尼海洋門票",
+    zhCn: "/zh-cn/guides/attractions/tokyo-disneysea-tickets",
+    zhCnTitle: "东京迪士尼海洋门票 2026：价格、购买方法与最便宜的日期",
+    zhCnLabel: "东京迪士尼海洋门票",
+    ko: "/ko/guides/attractions/tokyo-disneysea-tickets",
+    koTitle: "도쿄 디즈니씨 티켓 2026: 가격·예매 방법·저렴한 날",
+    koLabel: "도쿄 디즈니씨 티켓",
+    th: "/th/guides/attractions/tokyo-disneysea-tickets",
+    thTitle: "ตั๋วโตเกียวดิสนีย์ซี (Tokyo DisneySea) 2026: ราคา วิธีซื้อ",
+    thLabel: "ตั๋วโตเกียวดิสนีย์ซี",
+  },
   {
     en: "/guides/attractions/usj-tickets-express-pass",
     zhTw: "/zh-tw/guides/attractions/usj-tickets-express-pass",
