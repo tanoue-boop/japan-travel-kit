@@ -667,7 +667,7 @@ export default function ZhTwAmanohashidateIneDayTripPage({ updated }: { updated:
           <h2 className={styles.sectionTitle}>從京都怎麼去天橋立？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             從京都站搭特急「橋立號」：2 小時 14 分，不用轉車，約 ¥4,790。前往天橋立的交通相對方便，較不便的是前往伊根的路段。伊根沒有鐵路可直達，因此須搭乘觀光特急巴士（至 2026 年 12 月 20 日），或依伊根町觀光協會的建議，搭往<strong>蒲入</strong>或<strong>伊根郵便局前</strong>的路線巴士。使用鐵路周遊券的話，{" "}
-            <Link href="/guides/transport/kansai-wide-area-pass" hrefLang="en" style={linkStyle}>JR 關西廣域周遊券（英文）</Link>
+            <Link href="/zh-tw/guides/transport/kansai-wide-area-pass" style={linkStyle}>JR 關西廣域鐵路周遊券</Link>
             （5 日 ¥12,000）將天橋立列為目的地之一，JR 西日本的周遊券地圖上，前往天橋立的京都丹後鐵道也列在適用範圍內。
           </p>
           <div className={styles.tableWrap}>

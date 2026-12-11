@@ -667,7 +667,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           <h2 className={styles.sectionTitle}>从京都怎么去天桥立？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             从京都站搭特急“桥立号”：2 小时 14 分，无需换乘，约 ¥4,790。前往天桥立的交通较为便利，难点在于如何前往伊根。那里没有铁路，所以要按伊根观光协会的建议，乘观光急行巴士（运行至 2026 年 12 月 20 日），或乘开往<strong>蒲入</strong>或<strong>伊根邮便局前</strong>的公共巴士。如果使用铁路周游券，{" "}
-            <Link href="/guides/transport/kansai-wide-area-pass" hrefLang="en" style={linkStyle}>关西广域铁路周游券 Kansai WIDE Area Pass（英文）</Link>
+            <Link href="/zh-cn/guides/transport/kansai-wide-area-pass" style={linkStyle}>关西广域铁路周游券 Kansai WIDE Area Pass</Link>
             （5 天 ¥12,000）把天桥立列为目的地之一，JR 西日本的周游券地图上，通往天桥立的京都丹后铁道也在适用范围内。
           </p>
           <div className={styles.tableWrap}>

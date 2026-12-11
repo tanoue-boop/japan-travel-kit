@@ -147,6 +147,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/tokyo-wide-pass",
       "/zh-tw/guides/transport/jr-east-pass",
       "/zh-tw/guides/transport/hokuriku-arch-pass",
+      "/zh-tw/guides/transport/kansai-wide-area-pass",
       "/zh-tw/guides/transport/kintetsu-rail-pass",
       "/zh-tw/guides/transport/jr-kyushu-rail-pass",
       "/zh-tw/guides/transport/hokkaido-rail-pass",
@@ -257,6 +258,8 @@ const BLURBS: Record<string, string> = {
     "JR東京廣域周遊券連續 3 天成人 ¥16,000、兒童 ¥8,000。河口湖 ¥8,400 加輕井澤 ¥11,860 來回共 ¥20,260，兩趟一日遊就划算。可搭新幹線、富士回遊與往日光的直通特急，不能搭東海道新幹線與地鐵。",
   "/zh-tw/guides/transport/jr-east-pass":
     "JR東日本鐵路周遊券連續 5 天 ¥35,000、10 天 ¥50,000。東北地區與長野、新潟地區周遊券已於 2026 年 3 月 13 日停售，合併為一張。可搭東北、上越新幹線與到上越妙高的北陸新幹線，不含金澤與東海道新幹線。",
+  "/zh-tw/guides/transport/kansai-wide-area-pass":
+    "JR 關西廣域鐵路周遊券：連續 5 天成人 ¥12,000、兒童 ¥6,000，可搭新大阪–岡山的山陽新幹線指定席與 HARUKA、KONOTORI、KUROSHIO，到城崎溫泉、天橋立、白濱、高松。來回城崎溫泉單獨購票 ¥12,280，5 天環狀行程 ¥25,860。",
   "/zh-tw/guides/transport/hokuriku-arch-pass":
     "北陸拱型鐵路周遊券連續 7 天成人 ¥35,000、兒童 ¥17,500。可搭東京–敦賀的北陸新幹線、雷鳥號、HARUKA 與成田特快，不含東海道新幹線。東京 → 金澤 → 京都 → 大阪單獨購票 ¥21,480，加上長程來回才划算。",
   "/zh-tw/guides/transport/kintetsu-rail-pass":

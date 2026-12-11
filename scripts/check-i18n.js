@@ -537,6 +537,16 @@ const SEARCH_TERMS = {
     ko: "츠가이케 리프트권",
     th: "Tsugaike Kogen",
   },
+  // Added 2026-12-11 (TR03): the pass as JR West's own localized pass pages write it — 간사이 와이드 패스
+  // (westjr kr, gltjp.com/ko; LIVE JAPAN ko "JR 간사이 와이드 에리어 패스"), 關西廣域鐵路周遊券 (westjr tc),
+  // 关西广域铁路周游券 (westjr sc, Pelago zh "JR关西广域铁路周游券(5天)"), Kansai WIDE Area Pass (Thai results
+  // keep the Latin name: westjr th, gltjp.com/th).
+  "/guides/transport/kansai-wide-area-pass": {
+    "zh-tw": "關西廣域鐵路周遊券",
+    "zh-cn": "关西广域铁路周游券",
+    ko: "간사이 와이드 패스",
+    th: "Kansai WIDE Area Pass",
+  },
   // Added 2026-12-11 (TR02): 하쿠바 핫포오네 리프트권 (todolist-japan.com/ko), 白馬八方尾根 (snowmonkeyresorts.com/
   // zh-hant, tabiris), 白马八方尾根 (gs.ctrip.com, snowmonkeyresorts.com/zh-hans), บัตรลิฟต์สกี Happo-one
   // (Thai results keep the Latin name: Klook, todolist-japan.com/th).

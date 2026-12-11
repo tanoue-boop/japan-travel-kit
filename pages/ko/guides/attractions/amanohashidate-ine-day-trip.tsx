@@ -678,7 +678,7 @@ export default function KoAmanohashidateIneDayTripPage({ updated }: { updated: P
           <h2 className={styles.sectionTitle}>교토에서 아마노하시다테까지 어떻게 가나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             교토역에서 특급 하시다테를 타세요. 환승 없이 2시간 14분, 약 ¥4,790입니다. 아마노하시다테까지는 쉽게 갈 수 있지만, 이네까지 이동하기는 까다롭습니다. 이네에는 철도가 없으므로 이네 관광협회 안내대로 관광 급행버스(2026년 12월 20일까지)나 <strong>가마이리</strong> 또는 <strong>이네 우체국 앞</strong> 방면 노선버스를 타야 합니다. 철도 패스 중에서는{" "}
-            <Link href="/guides/transport/kansai-wide-area-pass" hrefLang="en" style={linkStyle}>JR 간사이 와이드 패스(영어)</Link>
+            <Link href="/ko/guides/transport/kansai-wide-area-pass" style={linkStyle}>JR 간사이 와이드 패스</Link>
             (5일간 ¥12,000) 안내에는 아마노하시다테가 패스로 갈 수 있는 여행지로 소개되어 있으며, JR 서일본의 패스 노선도에는 아마노하시다테까지 가는 교토 단고 철도가 이용 가능 구역 안에 표시되어 있습니다.
           </p>
           <div className={styles.tableWrap}>

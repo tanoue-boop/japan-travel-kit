@@ -1280,6 +1280,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Happo-one ฮาคุบะ 2026-27",
     thLabel: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-11 (task jtk-20261211-TR03): JR Kansai WIDE Area Pass (English page 539 GSC
+  // impressions). Titles lead with the pass as JR West's own localized pages write it: 간사이 와이드 패스
+  // (westjr kr), 關西廣域鐵路周遊券 (westjr tc), 关西广域铁路周游券 (westjr sc, Pelago zh) and the
+  // Latin "Kansai WIDE Area Pass" in Thai (westjr th, gltjp.com/th).
+  {
+    en: "/guides/transport/kansai-wide-area-pass",
+    zhTw: "/zh-tw/guides/transport/kansai-wide-area-pass",
+    zhTitle: "JR 關西廣域鐵路周遊券 2026：價格、路線圖與是否划算",
+    zhLabel: "關西廣域鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/kansai-wide-area-pass",
+    zhCnTitle: "JR 关西广域铁路周游券 2026：价格、路线图与是否划算",
+    zhCnLabel: "关西广域铁路周游券",
+    ko: "/ko/guides/transport/kansai-wide-area-pass",
+    koTitle: "JR 간사이 와이드 패스 2026: 가격, 노선도, 살 만할까",
+    koLabel: "간사이 와이드 패스",
+    th: "/th/guides/transport/kansai-wide-area-pass",
+    thTitle: "JR Kansai WIDE Area Pass 2026: ราคา แผนที่ และคุ้มไหม",
+    thLabel: "Kansai WIDE Area Pass",
+  },
   // Added 2026-12-08 (task jtk-20261207-TR01): Sanrio Puroland, 540 impressions in 28 days on
   // the English page. Titles lead with the park's name as each market searches it:
   // 산리오 퓨로랜드 입장권 (MyRealTrip, WAUG), 三麗鷗彩虹樂園門票 (Rakuten Travel zh-tw, TVBS,
