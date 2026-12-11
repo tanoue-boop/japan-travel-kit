@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
@@ -504,6 +505,9 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
           booked from one month ahead up to five minutes before departure — the first and last buses, the
           Haneda night bus and what to book before you land follow below.
         </p>
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
+        <EsimQuickLine />
 
         {/* 4 Dec 2026: airport × stop table, conclusion row first. */}
         <section className={styles.comparisonSection}>

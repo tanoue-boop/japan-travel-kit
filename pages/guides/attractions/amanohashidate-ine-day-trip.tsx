@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import KlookLink from "../../../components/KlookLink";
 import KlookTourPicks from "../../../components/KlookTourPicks";
@@ -541,6 +542,9 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
 
         {/* R02: the 6.5% hotel and the 20% eSIM, directly under the tour buttons. */}
         <KlookSameDayCards heading="Book Around Your Amanohashidate Day" cards={amanohashidateAnswerCards} />
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; only a Klook eSIM card sat above it. */}
+        <EsimQuickLine />
 
         {/* R02 table 1: tour vs on your own, conclusion first. */}
         <section className={styles.comparisonSection}>

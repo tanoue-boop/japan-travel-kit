@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookTripPrep from "../../../components/KlookTripPrep";
@@ -568,6 +569,9 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
             <Link href="/guides/money" style={{ color: "var(--text)", fontWeight: 600 }}>money in Japan</Link> guide.
           </p>
         </section>
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
+        <EsimQuickLine />
 
         {/* 7 Dec 2026 (C01): the Google query with a click, as a question H2 with the number first. */}
         <section className={styles.comparisonSection}>

@@ -1,6 +1,7 @@
 import Head from "next/head";
 import NextStepCards from "../../../components/NextStepCards";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -414,6 +415,9 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           the KIX–Itami bus is ¥2,200. Adult one-way fares from JR West, Nankai and Kansai Airport Transportation
           re-checked {RECHECKED}; Kansai Airport and Osaka Airport Transport figures {CHECKED}.
         </p>
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
+        <EsimQuickLine />
 
         {/* Destination x mode answer table */}
         <section className={styles.comparisonSection} id="by-destination">

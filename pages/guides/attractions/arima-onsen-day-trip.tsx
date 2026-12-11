@@ -1,6 +1,7 @@
 import Head from "next/head";
 import NextStepCards from "../../../components/NextStepCards";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
@@ -439,6 +440,9 @@ export default function ArimaOnsenDayTripPage({ updated }: { updated: PageUpdate
             </div>
           </div>
         </div>
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
+        <EsimQuickLine />
 
         {/* Intro */}
         <section className={styles.bodySection}>

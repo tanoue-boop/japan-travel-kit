@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import JrPassCalculator from "../../../components/JrPassCalculator";
@@ -690,6 +691,9 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           The "Honest Answer" box was removed on 29 Nov 2026 (R07): the first paragraph now answers
           the price, and the price table below is the first table on the page.
         */}
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
+        <EsimQuickLine />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>The price</span>
           <h2 className={styles.sectionTitle}>How much is the JR Pass in 2026?</h2>

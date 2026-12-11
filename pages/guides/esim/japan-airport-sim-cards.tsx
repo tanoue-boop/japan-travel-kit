@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookLink from "../../../components/KlookLink";
 import SimbyeOffer from "../../../components/SimbyeOffer";
 import BookingEsimCard from "../../../components/BookingEsimCard";
@@ -454,6 +455,9 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             Airport listings and AnyFone JAPAN prices checked {CHECKED}; eSIM prices checked {pricesCheckedAt}.
           </p>
         </section>
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
+        <EsimQuickLine />
 
         {/* The airport table, straight after the answer. */}
         <section className={styles.comparisonSection} id="by-terminal">

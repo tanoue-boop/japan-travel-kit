@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
@@ -393,6 +394,9 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           <Link href="/guides/transport/kyoto-subway-bus-pass" style={{ color: "var(--text)", fontWeight: 600 }}>Kyoto subway and bus pass: is it worth it?</Link>{" "}
           guide.
         </p>
+
+        {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; only a Klook eSIM card sat above it. */}
+        <EsimQuickLine />
 
         {/* Fastest routes */}
         <section className={styles.comparisonSection} id="routes">
