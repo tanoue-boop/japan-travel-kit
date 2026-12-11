@@ -479,6 +479,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์ฮอกไกโด ฤดูหนาว 2026-27: ทัวร์ 1 วันจากซัปโปโร อาซาฮิยามะ บิเอะ โอตารุ",
     thLabel: "ทัวร์ฮอกไกโด ฤดูหนาว",
   },
+  // Added 2026-12-12 (task jtk-20261212-TR02): the Otaru day trip from Sapporo (a Klook Tenguyama ropeway
+  // booking from MY / Simplified Chinese on 9 Dec 2026; the Snow Light Path is 6–13 Feb 2027). Titles lead
+  // with the day trip as each market searches it: 삿포로 오타루 당일치기 (Naver / Google Korea), 小樽一日遊
+  // （札幌出發） (Taiwan, Hong Kong), 小樽一日游（从札幌出发） (Singapore, Malaysia) and เที่ยวโอตารุ 1 วัน
+  // จากซัปโปโร (Thailand).
+  {
+    en: "/guides/attractions/otaru-day-trip-from-sapporo",
+    zhTw: "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
+    zhTitle: "小樽一日遊（札幌出發）2027：JR 35 分鐘 ¥800",
+    zhLabel: "小樽一日遊",
+    zhCn: "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo",
+    zhCnTitle: "小樽一日游（从札幌出发）2027：JR 35 分钟 ¥800",
+    zhCnLabel: "小樽一日游",
+    ko: "/ko/guides/attractions/otaru-day-trip-from-sapporo",
+    koTitle: "삿포로 오타루 당일치기 2027: JR 35분·¥800 코스",
+    koLabel: "삿포로 오타루 당일치기",
+    th: "/th/guides/attractions/otaru-day-trip-from-sapporo",
+    thTitle: "เที่ยวโอตารุ 1 วัน จากซัปโปโร: JR ¥800",
+    thLabel: "เที่ยวโอตารุ 1 วัน จากซัปโปโร",
+  },
   {
     en: "/guides/attractions/niseko-ski-tours",
     zhTw: "/zh-tw/guides/attractions/niseko-ski-tours",

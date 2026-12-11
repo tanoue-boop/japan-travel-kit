@@ -547,6 +547,14 @@ const SEARCH_TERMS = {
     ko: "간사이 와이드 패스",
     th: "Kansai WIDE Area Pass",
   },
+  // Added 2026-12-12 (TR02): 삿포로 오타루 당일치기 (Naver / Google Korea), 小樽一日遊 (Taiwan, Hong Kong),
+  // 小樽一日游 (Singapore, Malaysia), เที่ยวโอตารุ 1 วัน จากซัปโปโร (Thailand).
+  "/guides/attractions/otaru-day-trip-from-sapporo": {
+    "zh-tw": "小樽一日遊",
+    "zh-cn": "小樽一日游",
+    ko: "삿포로 오타루 당일치기",
+    th: "เที่ยวโอตารุ 1 วัน จากซัปโปโร",
+  },
   // Added 2026-12-12 (TR01): 도쿄 디즈니씨 티켓 (Naver / Google Korea), 東京迪士尼海洋 門票 (Taiwan, Hong Kong),
   // 东京迪士尼海洋 门票 (Singapore, Malaysia), ตั๋วโตเกียวดิสนีย์ซี (Thailand); park names as the resort's kr / tc /
   // sc pages write them.

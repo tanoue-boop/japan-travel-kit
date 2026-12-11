@@ -28,6 +28,7 @@ import {
 } from "../../../lib/klook-links-winter-hokkaido";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Otaru as a day out of Sapporo, written for the reader searching "Otaru Day
@@ -392,6 +393,7 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/attractions/otaru-day-trip-from-sapporo" />
+        {hreflangLinks("/guides/attractions/otaru-day-trip-from-sapporo")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/attractions/otaru-day-trip-from-sapporo" />

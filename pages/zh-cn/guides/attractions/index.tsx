@@ -119,6 +119,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
       "/zh-cn/guides/attractions/shirakawago-winter-light-up",
       "/zh-cn/guides/attractions/hokkaido-winter-tours",
+      "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo",
     ],
   },
   {
@@ -230,6 +231,8 @@ const BLURBS: Record<string, string> = {
     "东京街头卡丁车：Street Kart 官方价目表每人 ¥5,000–¥25,000，比较涩谷、秋叶原、东京湾等路线。需要 1949 年日内瓦公约国际驾照、本国驾照和护照原件。",
   "/zh-cn/guides/transport/tokyo-airport-transfer":
     "从成田机场和羽田机场前往市区的各种交通方式，比较价格、所需时间和便利程度，附 2026 年票价与按酒店位置的建议。",
+  "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo":
+    "小樽一日游从札幌出发：JR 快速 Airport 约 35 分钟、单程 ¥800，不用预订。半天逛运河、堺町通再吃寿司，余市 Nikka 蒸馏所需预约，雪灯之路 2027 年 2 月 6 日至 13 日。",
   "/zh-cn/guides/attractions/hokkaido-winter-tours":
     "札幌出发的 6 种冬季一日游比较：旭山动物园企鹅散步（12 月下旬至 3 月中旬）与美瑛青池亮灯、小樽、余市、滑雪与支笏湖冰涛节，附跟团与坐 JR 比较及 2027 年冬季活动日期。",
   "/zh-cn/guides/transport/new-chitose-airport-to-sapporo":

@@ -125,6 +125,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-tw/guides/attractions/sapporo-snow-festival-tours",
           "/zh-tw/guides/attractions/hokkaido-winter-tours",
+          "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
           "/zh-tw/guides/attractions/niseko-ski-tours",
           "/zh-tw/guides/attractions/niseko-lift-ticket",
           "/zh-tw/guides/attractions/hokkaido-7-day-itinerary",
@@ -230,6 +231,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/zh-tw/guides/attractions/sapporo-snow-festival-tours":
         "2027 年 2 月 4 日至 11 日，三個會場都免費。真正要先訂的是住宿與周邊一日遊。",
+      "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo":
+        "小樽一日遊從札幌出發：JR 快速 Airport 約 35 分鐘、單程 ¥800，不必預約。半天逛運河、堺町通與吃壽司，余市 Nikka 蒸餾所需預約，雪燈之路 2027 年 2 月 6 日至 13 日。",
       "/zh-tw/guides/attractions/hokkaido-winter-tours":
         "札幌出發的 6 種冬季一日遊比較：旭山動物園企鵝散步（12 月下旬至 3 月中旬）與美瑛青池點燈、小樽、余市、滑雪與支笏湖冰濤祭，附跟團與搭 JR 比較及 2027 年冬季活動日期。",
       "/zh-tw/guides/attractions/niseko-ski-tours":
@@ -398,6 +401,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-cn/guides/attractions/sapporo-snow-festival-tours",
           "/zh-cn/guides/attractions/hokkaido-winter-tours",
+          "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo",
           "/zh-cn/guides/attractions/niseko-ski-tours",
           "/zh-cn/guides/attractions/niseko-lift-ticket",
           "/zh-cn/guides/attractions/hokkaido-7-day-itinerary",
@@ -503,6 +507,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/zh-cn/guides/attractions/sapporo-snow-festival-tours":
         "2027 年 2 月 4–11 日，三个会场都免费。真正要先订的是住宿与周边一日游。",
+      "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo":
+        "小樽一日游从札幌出发：JR 快速 Airport 约 35 分钟、单程 ¥800，不用预订。半天逛运河、堺町通再吃寿司，余市 Nikka 蒸馏所需预约，雪灯之路 2027 年 2 月 6 日至 13 日。",
       "/zh-cn/guides/attractions/hokkaido-winter-tours":
         "札幌出发的 6 种冬季一日游比较：旭山动物园企鹅散步（12 月下旬至 3 月中旬）与美瑛青池亮灯、小樽、余市、滑雪与支笏湖冰涛节，附跟团与坐 JR 比较及 2027 年冬季活动日期。",
       "/zh-cn/guides/attractions/niseko-ski-tours":
@@ -678,6 +684,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/ko/guides/attractions/sapporo-snow-festival-tours",
           "/ko/guides/attractions/hokkaido-winter-tours",
+          "/ko/guides/attractions/otaru-day-trip-from-sapporo",
           "/ko/guides/attractions/niseko-ski-tours",
           "/ko/guides/attractions/niseko-lift-ticket",
           "/ko/guides/attractions/hokkaido-7-day-itinerary",
@@ -773,6 +780,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/ko/guides/attractions/sapporo-snow-festival-tours":
         "2027년 2월 4~11일, 세 회장 모두 무료. 먼저 예약할 것은 숙소와 근교 당일 투어입니다.",
+      "/ko/guides/attractions/otaru-day-trip-from-sapporo":
+        "삿포로 오타루 당일치기는 JR 쾌속 에어포트로 약 35분, 편도 ¥800이고 예약이 필요 없습니다. 운하·사카이마치·스시 반나절 코스, 요이치 닛카 증류소는 예약 필요, 눈빛거리 축제는 2027년 2월 6~13일.",
       "/ko/guides/attractions/hokkaido-winter-tours":
         "아사히야마 동물원 펭귄 산책(12월 하순~3월 중순)과 비에이 아오이이케 야간 조명, 오타루, 요이치, 스키, 시코쓰호 얼음 축제까지 삿포로 출발 겨울 당일 투어 6가지를 비교했습니다. 투어와 JR 비교, 2027년 겨울 행사 일정도 정리했습니다.",
       "/ko/guides/attractions/niseko-ski-tours":
@@ -934,6 +943,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/th/guides/attractions/sapporo-snow-festival-tours",
           "/th/guides/attractions/hokkaido-winter-tours",
+          "/th/guides/attractions/otaru-day-trip-from-sapporo",
           "/th/guides/attractions/niseko-ski-tours",
           "/th/guides/attractions/niseko-lift-ticket",
           "/th/guides/attractions/hokkaido-7-day-itinerary",
@@ -1028,6 +1038,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/th/guides/attractions/sapporo-snow-festival-tours":
         "4–11 กุมภาพันธ์ 2027 ทั้งสามสถานที่เข้าฟรี สิ่งที่ต้องจองก่อนคือที่พักและทริปรอบเมือง",
+      "/th/guides/attractions/otaru-day-trip-from-sapporo":
+        "เที่ยวโอตารุ 1 วัน จากซัปโปโร นั่ง JR Rapid Airport ประมาณ 35 นาที เที่ยวละ ¥800 ไม่ต้องจอง ครึ่งวันพอสำหรับคลอง ซาไกมาจิ และซูชิ โรงกลั่น Nikka โยอิจิต้องจอง Snow Light Path 6–13 ก.พ. 2027",
       "/th/guides/attractions/hokkaido-winter-tours":
         "เทียบทัวร์ไปเช้าเย็นกลับจากซัปโปโรหน้าหนาว 6 แบบ ทั้งสวนสัตว์อาซาฮิยามะกับเพนกวินเดินพาเหรด (ปลายธันวาคม – กลางมีนาคม) บ่อน้ำสีฟ้าบิเอะเปิดไฟประดับ โอตารุ โยอิจิ สกี และเทศกาลน้ำแข็งทะเลสาบชิโกะสึ พร้อมตารางเทียบทัวร์กับ JR และวันจัดงานฤดูหนาว 2027",
       "/th/guides/attractions/niseko-ski-tours":
