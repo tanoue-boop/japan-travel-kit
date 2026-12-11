@@ -441,7 +441,7 @@ export const SIX_COMPARE_COPY: Record<Locale, Copy> = {
       holafly: "แชร์ได้วันละ 1 GB",
       ubigi: "ได้ (“Data sharing allowed”)",
     },
-    number: numbers("th", "มี — eSIM โทร + ดาต้า ต้องยืนยันตัวตนต่อหน้าในญี่ปุ่น"),
+    number: numbers("th", "มี — eSIM โทร + ดาต้า ต้องไปยืนยันตัวตนด้วยตนเองในญี่ปุ่น"),
     klookPriceNote: "ราคาแต่ละแพ็กเกจเปลี่ยนตามวันที่",
     cta: {
       simbye: "ดู Simbye eSIM →",

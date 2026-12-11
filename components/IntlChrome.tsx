@@ -82,13 +82,13 @@ const COPY: Record<TranslatedLocale, Copy> = {
     labelSep: ": ",
   },
   th: {
-    disclosureLabel: "การเปิดเผยลิงก์พันธมิตร: ",
+    disclosureLabel: "ข้อมูลเกี่ยวกับลิงก์พันธมิตร: ",
     disclosureText:
       "ลิงก์บางส่วนในหน้านี้เป็นลิงก์พันธมิตร หากคุณจองผ่านลิงก์เหล่านี้ เราอาจได้รับค่าตอบแทนเล็กน้อย โดยราคาที่คุณจ่ายไม่เพิ่มขึ้น",
-    disclosureLink: "ข้อความเปิดเผยฉบับเต็ม (ภาษาอังกฤษ) →",
+    disclosureLink: "อ่านรายละเอียดเกี่ยวกับลิงก์พันธมิตรฉบับเต็ม (ภาษาอังกฤษ) →",
     faqHeading: "คำถามที่พบบ่อย",
-    relatedLabel: "อ่านต่อ",
-    relatedTitle: "คู่มือเที่ยวอื่น ๆ",
+    relatedLabel: "อ่านเพิ่มเติม",
+    relatedTitle: "คู่มือท่องเที่ยวอื่น ๆ",
     relatedArrow: "อ่านคู่มือ →",
     crumbSep: " / ",
     labelSep: ": ",
@@ -229,7 +229,7 @@ export function faqJsonLd(items: FaqItem[]): string {
 export type RelatedItem = { href: string; title: string };
 
 /**
- * "延伸閱讀" / "함께 읽기" / "อ่านต่อ". Every href here points at another page of the
+ * "延伸閱讀" / "함께 읽기" / "อ่านเพิ่มเติม". Every href here points at another page of the
  * same edition — the pages of an edition cross-link only to each other, so a reader
  * never leaves their own language through a link that looks like it stays. Where an
  * edition has nothing of its own to link (the Korean and Thai sets are five pages),

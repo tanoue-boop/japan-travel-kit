@@ -139,8 +139,8 @@ const LABELS: Record<TranslatedLocale, Labels> = {
     sameDayLabel: "เที่ยวต่อในวันเดียวกัน",
     sameDayArrow: (d) => `${d} · ดูรายละเอียดบน Klook →`,
     faqHeading: "คำถามที่พบบ่อย",
-    relatedLabel: "อ่านต่อ",
-    relatedTitle: "คู่มือเที่ยวอื่น ๆ",
+    relatedLabel: "อ่านเพิ่มเติม",
+    relatedTitle: "คู่มือท่องเที่ยวอื่น ๆ",
     relatedArrow: "อ่านคู่มือ →",
   },
 };
