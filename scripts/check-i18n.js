@@ -537,6 +537,15 @@ const SEARCH_TERMS = {
     ko: "츠가이케 리프트권",
     th: "Tsugaike Kogen",
   },
+  // Added 2026-12-11 (TR02): 하쿠바 핫포오네 리프트권 (todolist-japan.com/ko), 白馬八方尾根 (snowmonkeyresorts.com/
+  // zh-hant, tabiris), 白马八方尾根 (gs.ctrip.com, snowmonkeyresorts.com/zh-hans), บัตรลิฟต์สกี Happo-one
+  // (Thai results keep the Latin name: Klook, todolist-japan.com/th).
+  "/guides/attractions/hakuba-happo-one-lift-ticket": {
+    "zh-tw": "白馬八方尾根",
+    "zh-cn": "白马八方尾根",
+    ko: "핫포오네 리프트권",
+    th: "บัตรลิฟต์สกี Happo-one",
+  },
   // Added 2026-12-05 (TR03): the Kintetsu Rail Pass as Kintetsu's own localized pass pages write it —
   // 긴테쓰 레일 패스 (kintetsu.co.jp/foreign/korean/ticket/, "긴테쓰 레일 패스로 가는 나라・미에 여행";
   // 12go ko), 近鐵電車周遊券 (chinese-han title "近鐵電車周遊券（KINTETSU RAIL PASS）"), 近铁周游券

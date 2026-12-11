@@ -87,6 +87,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/hiroshima-peace-memorial-tours",
       "/zh-cn/guides/attractions/niseko-lift-ticket",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
+      "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
     ],
   },
   {
@@ -181,6 +182,8 @@ const BLURBS: Record<string, string> = {
     "二世谷缆车票 2026-27：Niseko United 全山通票 All Mountain Pass 成人一日票旺季 ¥13,500、常规季 ¥12,600，Hirafu＋Hanazono 缆车票 ¥12,500、Annupuri 单区 ¥7,800；4～12 岁旺季 ¥8,100。在线购票约便宜 5%（首次加 ¥500 IC 卡），一日票含夜间滑雪，以及各区开放到 2027 年 4～5 月。",
   "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket":
     "白马栂池高原滑雪场缆车票 2026-27：成人一日票 ¥9,800、小学生 ¥7,000、60 岁以上 ¥8,000，两日票（连续两天）¥17,400，上午票或下午票 ¥7,800，初学者区域一日票 ¥5,900；季初与春季一日票 ¥8,000。每位成人可带 1 名学龄前儿童免费乘坐，本季无夜间滑雪，线上票只能给以前领取的 IC 卡充值。",
+  "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket":
+    "白马八方尾根滑雪场缆车票 2026-27：旺季（12 月 19 日至 3 月 22 日）成人一日票 ¥9,800、6～17 岁 ¥4,900、65 岁以上 ¥9,500，雪季初期与春季 ¥6,400，两日票 ¥19,600，半日票 ¥8,100。早鸟网上票已于 11 月 30 日停售；白马山谷通用票一天 ¥11,100，可用于 10 个雪场。",
   "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
     "台场的世嘉室内主题乐园东京JOYPOLIS：入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000（15:00 起傍晚通票 ¥5,000），玩到第 5 项就回本。21 项设施中 13 项有身高限制，以及与 teamLab Planets 排在同一天的台场行程。",
   "/zh-cn/guides/attractions/sanrio-puroland-tickets":

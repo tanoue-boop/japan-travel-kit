@@ -131,6 +131,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/japan-winter-itinerary",
           "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour",
           "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
+          "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket",
           "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
           "/zh-tw/guides/attractions/shirakawago-winter-light-up",
         ],
@@ -239,6 +240,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "白川鄉合掌村冬季點燈只有 2027 年 1 月 11、17、24、31 日四個晚上，17：30–19：30，完全預約制、當天不售票。比較名古屋、高山、金澤出發的點燈巴士，以及 12 月 1 日開賣的第二輪停車位。",
       "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "東京站搭上越新幹線直達最快 71 分鐘，可用 JR Pass。纜車票 ¥8,000，12 月 19 日開放滑雪，南區本季停業。",
+      "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket":
+        "白馬八方尾根滑雪場 2026-27 旺季成人一日票 ¥9,800，雪季初期與春季 ¥6,400，6～17 歲半價。早鳥票已於 11 月 30 日停售；白馬山谷共通票一天 ¥11,100。",
       "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":
         "白馬栂池高原滑雪場 2026-27 成人一日票 ¥9,800、小學生 ¥7,000，季初與春季 ¥8,000。兩日票、半日票、初學者票，本季無夜間滑雪。",
       "/zh-tw/guides/attractions/japan-winter-itinerary":
@@ -395,6 +398,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/japan-winter-itinerary",
           "/zh-cn/guides/attractions/jigokudani-snow-monkey-tour",
           "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
+          "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
           "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
           "/zh-cn/guides/attractions/shirakawago-winter-light-up",
         ],
@@ -503,6 +507,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "白川乡合掌村冬季夜间亮灯只有 2027 年 1 月 11、17、24、31 日四个晚上，17:30–19:30，完全预约制、当天不售票。比较名古屋、高山、金泽出发的亮灯巴士，以及 12 月 1 日开售的第二轮停车位。",
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "东京站乘上越新干线直达最快 71 分钟，可用 JR Pass。缆车票 ¥8,000，12 月 19 日开放滑雪，南区本季停业。",
+      "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket":
+        "白马八方尾根滑雪场 2026-27 旺季成人一日票 ¥9,800，雪季初期与春季 ¥6,400，6～17 岁半价。早鸟票已于 11 月 30 日停售；白马山谷通用票一天 ¥11,100。",
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket":
         "白马栂池高原滑雪场 2026-27 成人一日票 ¥9,800、小学生 ¥7,000，季初与春季 ¥8,000。两日票、半日票、初学者票，本季无夜间滑雪。",
       "/zh-cn/guides/attractions/japan-winter-itinerary":
@@ -666,6 +672,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/japan-winter-itinerary",
           "/ko/guides/attractions/jigokudani-snow-monkey-tour",
           "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
+          "/ko/guides/attractions/hakuba-happo-one-lift-ticket",
           "/ko/guides/attractions/tsugaike-kogen-lift-ticket",
           "/ko/guides/attractions/shirakawago-winter-light-up",
         ],
@@ -800,6 +807,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "시라카와고 겨울 야간 조명 행사는 2027년 1월 11, 17, 24, 31일 4일 저녁, 17:30~19:30이며 완전 사전 예약제로 당일 입장권이 없습니다. 나고야, 다카야마, 가나자와 출발 야간 조명 버스를 비교했습니다.",
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "도쿄역에서 신칸센 직행 71분, JR 패스 사용 가능. 리프트권 ¥8,000, 12월 19일 개장, 남부 에어리어는 이번 시즌 휴업.",
+      "/ko/guides/attractions/hakuba-happo-one-lift-ticket":
+        "하쿠바 핫포오네 스키장 2026-27 성수기 성인 1일권은 ¥9,800, 시즌 초와 봄 시즌에는 ¥6,400이고, 6~17세는 절반 요금입니다. 얼리버드는 11월 30일에 판매가 끝났고, 하쿠바 밸리 공통권은 하루 ¥11,100입니다.",
       "/ko/guides/attractions/tsugaike-kogen-lift-ticket":
         "하쿠바 츠가이케 고원 스키장 2026-27 성인 1일권은 ¥9,800, 초등학생은 ¥7,000이고, 시즌 초와 봄 시즌에는 ¥8,000입니다. 2일권, 오전·오후권, 초보자 리프트권을 정리했고, 이번 시즌에는 야간 스키가 없습니다.",
       "/ko/guides/attractions/japan-winter-itinerary":
@@ -913,6 +922,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/japan-winter-itinerary",
           "/th/guides/attractions/jigokudani-snow-monkey-tour",
           "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
+          "/th/guides/attractions/hakuba-happo-one-lift-ticket",
           "/th/guides/attractions/tsugaike-kogen-lift-ticket",
           "/th/guides/attractions/shirakawago-winter-light-up",
         ],
@@ -1046,6 +1056,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ชมไฟประดับชิราคาวาโกะมีเพียง 11, 17, 24 และ 31 มกราคม 2027 เวลา 17:30–19:30 น. ต้องจองล่วงหน้า ไม่มีบัตรขายในวันงาน เทียบรถบัสชมไฟประดับจากนาโกย่า ทาคายามะ และคานาซาวะ",
       "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "ชินคันเซ็นตรงจากสถานีโตเกียว 71 นาที ใช้ JR Pass ได้ บัตรลิฟต์สกี ¥8,000 ลานสกีเปิด 19 ธ.ค. และโซน South ปิดฤดูกาลนี้",
+      "/th/guides/attractions/hakuba-happo-one-lift-ticket":
+        "บัตรลิฟต์สกี Happo-one ฮาคุบะ 2026-27 ผู้ใหญ่วันละ ¥9,800 ช่วงไฮซีซัน ต้นฤดูกาลและฤดูใบไม้ผลิ ¥6,400 เด็ก 6–17 ปีครึ่งราคา บัตร Early Bird ปิดขายเมื่อ 30 พ.ย. ส่วนบัตร Hakuba Valley วันละ ¥11,100",
       "/th/guides/attractions/tsugaike-kogen-lift-ticket":
         "บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27 ผู้ใหญ่วันละ ¥9,800 เด็กประถม ¥7,000 ต้นฤดูกาลและฤดูใบไม้ผลิ ¥8,000 พร้อมบัตร 2 วัน ช่วงเช้าหรือบ่าย และบัตรผู้เริ่มต้น ฤดูกาลนี้ไม่มีสกีกลางคืน",
       "/th/guides/attractions/japan-winter-itinerary":

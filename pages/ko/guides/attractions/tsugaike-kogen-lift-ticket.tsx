@@ -148,7 +148,7 @@ export default function KoTsugaikeKogenLiftTicketPage({ updated }: { updated: Pa
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "하쿠바 스키 투어(영어)" },
-        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "핫포오네 리프트권 요금(영어)" },
+        { href: "/ko/guides/attractions/hakuba-happo-one-lift-ticket", title: "핫포오네 리프트권 요금" },
         { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "하쿠바 47·고류 리프트권 요금(영어)" },
         { href: "/guides/attractions/nozawa-onsen-ski", title: "노자와 온천 스키장 가이드(영어)" },
       ]}

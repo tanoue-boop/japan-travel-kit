@@ -1261,6 +1261,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Tsugaike Kogen ฮาคุบะ 2026-27: ราคา",
     thLabel: "บัตรลิฟต์สกี Tsugaike",
   },
+  // Added 2026-12-11 (task jtk-20261211-TR02): Hakuba Happo-one lift ticket 2026-27 (English page
+  // 354 GSC impressions at 7.8). Titles lead with 하쿠바 핫포오네 리프트권 (todolist-japan.com/ko, the ko
+  // tsugaike edition), 白馬八方尾根滑雪場 (snowmonkeyresorts.com/zh-hant), 白马八方尾根滑雪场
+  // (gs.ctrip.com, snowmonkeyresorts.com/zh-hans) and the Latin "Happo-one" in Thai (Klook).
+  {
+    en: "/guides/attractions/hakuba-happo-one-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket",
+    zhTitle: "白馬八方尾根滑雪場纜車票 2026-27：一日票價格與早鳥票",
+    zhLabel: "八方尾根纜車票",
+    zhCn: "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
+    zhCnTitle: "白马八方尾根滑雪场缆车票 2026-27：一日票价格与早鸟票",
+    zhCnLabel: "八方尾根缆车票",
+    ko: "/ko/guides/attractions/hakuba-happo-one-lift-ticket",
+    koTitle: "하쿠바 핫포오네 리프트권 2026-27: 1일권 가격",
+    koLabel: "하쿠바 핫포오네 리프트권",
+    th: "/th/guides/attractions/hakuba-happo-one-lift-ticket",
+    thTitle: "บัตรลิฟต์สกี Happo-one ฮาคุบะ 2026-27",
+    thLabel: "บัตรลิฟต์สกี Happo-one",
+  },
   // Added 2026-12-08 (task jtk-20261207-TR01): Sanrio Puroland, 540 impressions in 28 days on
   // the English page. Titles lead with the park's name as each market searches it:
   // 산리오 퓨로랜드 입장권 (MyRealTrip, WAUG), 三麗鷗彩虹樂園門票 (Rakuten Travel zh-tw, TVBS,
