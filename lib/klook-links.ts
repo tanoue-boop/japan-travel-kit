@@ -8055,6 +8055,36 @@ export const hakoneAshinokoHanaori: KlookTour = {
 };
 
 /**
+ * Four more inns, added 11 Dec 2026 (task-jtk-20261211-R08) to take the page to 15 stays.
+ * Each Klook ID was found in the www.klook.com search index that day; the room-bath claims
+ * come from the inn's own site (dormy-hotels.com for the two Kyoritsu inns, tensui-saryo.com,
+ * ihg.com). Klook lists Tensui Saryo under two IDs; 569939 carries the inn's own name.
+ */
+export const hakoneTokinoyuSetsugetsuka: KlookTour = {
+  title: "Tokinoyu Setsugetsuka",
+  desc: "Gora, 1 minute on foot from the station. All 158 rooms have a cypress open-air bath (not onsen water), plus 3 private open-air baths",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/270600-toki-no-yu-setsugetsuka/"),
+};
+
+export const hakoneSetsugetsukaSuiun: KlookTour = {
+  title: "Setsugetsuka Bettei Suiun",
+  desc: "Gora, 5 minutes on foot from the station. Every room has a cypress open-air bath with natural onsen water; guests of junior-high age and up only",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/23781-setsugetsuka-bettei-suiun/"),
+};
+
+export const hakoneTensuiSaryo: KlookTour = {
+  title: "Tensui Saryo",
+  desc: "Gora, 2 to 3 minutes on foot from the station. The annex rooms and several main-building rooms have an open-air bath",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/569939-tensui-saryo/"),
+};
+
+export const hakoneHotelIndigoGora: KlookTour = {
+  title: "Hotel Indigo Hakone Gora",
+  desc: "Kiga, between Miyanoshita and Gora. IHG lists in-room onsen baths, a free shuttle from Odawara and pick-up from Gora Station",
+  url: klookLink("https://www.klook.com/en-US/hotels/detail/267307-hotel-indigo-hakone-gora-by-ihg/"),
+};
+
+/**
  * Two more Klook listings. Neither inn's own site could be found, so the page makes no
  * claim about their room baths and quotes only the listing's own name.
  */

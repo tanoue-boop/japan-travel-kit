@@ -355,8 +355,8 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
             trip uses half of a {P.adult} 2-day ticket. Its prices, coverage and whether it pays for itself are
             all on our <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass price</Link> guide. If you
             can spare the night, the second day is already paid for — and if you are going to stay, the{" "}
-            <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen guide</Link>{" "}
-            compares 10 inns by area, six of them with an open-air bath in every room. The same loop spread over two days, with the museums on the
+            guide to the <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
+            compares 15 stays by area and budget, nine of them with an open-air bath in every room. The same loop spread over two days, with the museums on the
             second, is our <Link href="/guides/attractions/hakone-2-day-itinerary">Hakone 2 day itinerary</Link>.
           </p>
         </section>
@@ -672,7 +672,7 @@ export default function HakoneDayTripFromTokyoPage({ updated }: { updated: PageU
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>10 Hakone Ryokan with Private Onsen (2026): Prices by Area</p>
+                <p className={styles.relatedTitle}>Hakone Ryokan with Private Onsen 2026: 15 by Area & Budget</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -205,7 +205,7 @@ const relatedGuides = [
   { href: "/guides/attractions/mt-fuji-2-day-itinerary", title: "Mt Fuji 2-Day Itinerary 2026: Kawaguchiko & Lake View Ryokan" },
   { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "Tokyo to Kawaguchiko Day Trip (2026): Bus, Train or Tour?" },
   { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "Mt. Fuji Day Trip From Tokyo (2026): How to Get There Yourself" },
-  { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "10 Hakone Ryokan with Private Onsen (2026): Prices by Area" },
+  { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "Hakone Ryokan with Private Onsen 2026: 15 by Area & Budget" },
   { href: "/guides/attractions/japan-winter-itinerary", title: "Japan Winter Itinerary: 12 Days, Day by Day (2027)" },
 ];
 
@@ -456,7 +456,7 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             only. None of the six inns states a tattoo rule on its site, so ask first. If a bath in the room
             matters more than the Fuji view, Hakone has more choice: our{" "}
             <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
-            guide lists six inns there with an open-air bath in every room, by area.
+            guide lists nine stays there with an open-air bath in every room, among 15 by area and budget.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kawaguchikoFufu.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

@@ -186,7 +186,7 @@ export default function FujiHakonePassPage({ updated }: { updated: PageUpdated }
         { href: "/guides/transport/hakone-kamakura-pass", title: "Hakone Kamakura Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/transport/mt-fuji-pass", title: "Mt. Fuji Pass 2026: Price, What's Included & How to Buy" },
         { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "Hakone Day Trip from Tokyo" },
-        { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "10 Hakone Ryokan with Private Onsen (2026): Prices by Area" },
+        { href: "/guides/attractions/hakone-ryokan-private-onsen", title: "Hakone Ryokan with Private Onsen 2026: 15 by Area & Budget" },
       ]}
       banner={{
         title: "Hakone and Mt. Fuji on one ticket",

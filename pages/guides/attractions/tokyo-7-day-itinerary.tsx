@@ -594,7 +594,7 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/hakone-2-day-itinerary">Hakone 2 day itinerary</Link>; for the inn
             itself, our{" "}
             <Link href="/guides/attractions/hakone-ryokan-private-onsen">Hakone ryokan with private onsen</Link>{" "}
-            guide compares 10 inns by area, from Hakone-Yumoto to Lake Ashi.
+            guide compares 15 stays by area and budget, from Hakone-Yumoto to Lake Ashi.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nikkoWorldHeritageDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
