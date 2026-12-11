@@ -522,6 +522,11 @@ export default function ThTeamlabBotanicalGardenOsakaPage({ updated }: { updated
               คู่มือเดินทางจากสนามบินโอซาก้า
             </Link>{" "}
             เปรียบเทียบ HARUKA กับ Rapi:t และ Klook ขายบัตรเข้าชมนี้แบบรวมตั๋ว HARUKA เที่ยวเดียว ซึ่งเหมาะกับวันที่เดินทางถึง
+            ถ้าอีกวันของทริปคือ Universal Studios Japan{" "}
+            <Link href="/th/guides/attractions/usj-tickets-express-pass" style={linkStyle}>
+              บัตร USJ มีกี่แบบและราคาเท่าไหร่
+            </Link>{" "}
+            สรุป Studio Pass 3 แบบและ Express Pass 5 แบบตามปฏิทินราคาทางการ
           </p>
         </section>
 

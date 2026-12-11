@@ -179,28 +179,36 @@ const variantRows = [
     pass: "Express Pass 4 — Mine Cart & Jurassic Park",
     covers: "Donkey Kong's Crazy Mine Cart, Yoshi's Adventure, Despicable Me Minion Mayhem, and JAWS or Jurassic Park – The Ride (one of the two)",
     snw: "Yes — area entry time included",
-    price: "¥18,800–¥26,800 on the dates still on sale (9–27 Dec); line-up from ¥14,800 (Express Pass 4 overall from ¥6,800)",
+    price: "¥20,800–¥26,800 on the dates still on sale (13–27 Dec) (Express Pass 4 overall from ¥6,800)",
     bestFor: "Families who want Donkey Kong Country; some rides have a 107 cm height minimum",
+  },
+  // 11 Dec 2026 (task-jtk-20261211-R02): one of the three versions the store recommended that day (EXP0069).
+  {
+    pass: "Express Pass 4 — Mine Cart & JAWS",
+    covers: "Donkey Kong's Crazy Mine Cart, Mario Kart: Koopa's Challenge, Harry Potter and the Forbidden Journey or The Flying Dinosaur (one of the two), and JAWS or Jurassic Park – The Ride (one of the two)",
+    snw: "Yes — area entry time included",
+    price: "¥26,800 on the dates still on sale (12–25 Dec)",
+    bestFor: "Donkey Kong and Mario Kart on a four-ride pass; some rides have a 107 cm height minimum",
   },
   {
     pass: "Express Pass 4 — Race & Theater",
     covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Harry Potter and the Forbidden Journey, and Minion Mayhem or Detective Conan 4-D (one of the two)",
     snw: "Yes — area entry time included",
-    price: "¥12,800–¥26,800 (6 Dec – 31 Jan; cheapest 17 Jan)",
+    price: "¥12,800–¥26,800 (12 Dec – 11 Feb; cheapest 17 Jan)",
     bestFor: "Mario Kart and Harry Potter on one pass; some rides have a 122 cm height minimum",
   },
   {
     pass: "Express Pass 5 — Adventure Special",
     covers: "Mario Kart: Koopa's Challenge, Yoshi's Adventure, Hollywood Dream – The Ride, The Flying Dinosaur, Minion Mayhem",
     snw: "Yes — area entry time included",
-    price: "¥26,900–¥28,900 on the dates still on sale (5–26 Dec); line-up from ¥18,900 (Express Pass 5 overall from ¥12,200)",
+    price: "¥26,900–¥28,900 on the dates still on sale (11–26 Dec); line-up from ¥18,900 (Express Pass 5 overall from ¥12,200)",
     bestFor: "Roller-coaster fans; some rides have a 132 cm height minimum",
   },
   {
     pass: "Express Pass 7",
     covers: "Seven named attractions; the list is fixed per version and per date",
     snw: "Only on the versions that list it",
-    price: "From ¥14,100 (the Mine Cart & Selection version from ¥21,800; no date on sale to 31 Jan on 5 Dec)",
+    price: "From ¥14,100 (the Mine Cart & Minion version, with Super Nintendo World area entry, from ¥21,800)",
     bestFor: "One day, first visit, a weekend or holiday",
   },
   {
@@ -843,13 +851,13 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: 2026-12-05 —{" "}
+            Last checked: 2026-12-11 —{" "}
             <a href={USJ_EXPRESS_URL} target="_blank" rel="noopener noreferrer">USJ official Universal Express Pass page</a>,
             the <a href="https://www.usj.co.jp/web/ja/jp/tickets/lineup" target="_blank" rel="noopener noreferrer">official ticket line-up</a>{" "}
             (types and &ldquo;from&rdquo; prices, all ages, tax included) and the{" "}
             <a href="https://store.usj.co.jp/ja/jp/store/c/expresspass" target="_blank" rel="noopener noreferrer">WEB Ticket Store Express Pass list</a>{" "}
-            (the three versions with ride lists and height minimums, as recommended on {CHECKED_DEC2}). Price
-            bands are the store calendar for visit dates 5 Dec 2026 – 31 Jan 2027, read on 5 Dec 2026, counting
+            (ride lists and height minimums of each version). Price
+            bands are the store calendar for visit dates 11 Dec 2026 – 11 Feb 2027, read on 11 Dec 2026, counting
             only the dates still on sale that day. Which versions are on sale changes by date, and the line-up
             says prices change with stock.
           </p>

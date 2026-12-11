@@ -752,6 +752,11 @@ export default function ThTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
             </KlookLink>{" "}
             <Link href="/th/guides/esim/best-esim-japan" style={linkStyle}>คู่มือ eSIM ญี่ปุ่น</Link> เทียบกับตัวเลือกอื่น
           </p>
+          <p className={styles.bodyText}>
+            ถ้าไปโอซาก้าเพื่อ Universal Studios Japan ให้ซื้อบัตรเข้าสวนก่อนออกจากโตเกียว เพราะ USJ ไม่ขายบัตรที่ประตูแล้ว{" "}
+            <Link href="/th/guides/attractions/usj-tickets-express-pass" style={linkStyle}>บัตร USJ 2026 และ Express Pass</Link>{" "}
+            เทียบ Studio Pass 1 วัน 1.5 วัน 2 วัน และ Express Pass แต่ละแบบไว้ในตารางเดียว
+          </p>
         </section>
 
         <Related

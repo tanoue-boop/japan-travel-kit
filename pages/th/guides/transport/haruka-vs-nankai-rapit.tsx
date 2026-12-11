@@ -347,7 +347,9 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
                 <Link href="/th/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link>{" "}
                 กับการซื้อตั๋วแยกแต่ละเส้นทาง ในตัวเมือง รถไฟสนามบินทั้งสองขบวนใช้กับ{" "}
                 <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน</Link>{" "}
-                ไม่ได้ ตั๋วนี้ใช้ได้ตั้งแต่ขึ้นรถไฟใต้ดิน
+                ไม่ได้ ตั๋วนี้ใช้ได้ตั้งแต่ขึ้นรถไฟใต้ดิน ถ้าวันถัดไปจะไป Universal Studios Japan ดูประเภทและราคาของ{" "}
+                <Link href="/th/guides/attractions/usj-tickets-express-pass" style={linkStyle}>บัตร USJ และ Express Pass</Link>{" "}
+                ก่อน เพราะสวนไม่ขายบัตรที่ประตูแล้ว
               </p>
             )}
             {s.id === "kyoto" && (
