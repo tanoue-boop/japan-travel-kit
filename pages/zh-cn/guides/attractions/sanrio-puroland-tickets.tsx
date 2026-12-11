@@ -150,7 +150,7 @@ const ticketTypeRows = [
   },
   {
     ticket: "VIP Tours（VIP 导览：专属导游、优先通道、巡游座位、午餐）",
-    price: "3 人以内 ¥400,000 起，每加 1 人 +¥120,000（最多 10 人）",
+    price: "3 人以内 ¥400,000 起，每增加 1 人，加收 ¥120,000（最多 10 人）",
     where: "在 puroland.jp/language/plan-vip/ 的申请表提交；每天限 1 组，最长 5 小时",
   },
 ];
@@ -183,7 +183,7 @@ const gateRows = [
     weekday: "¥3,900–¥5,600",
     weekend: "¥5,600–¥6,600",
     saving: "日历上的价格（儿童与老年人 ¥2,800–¥5,500）",
-    reservation: "需另外预约；当天名额只在还有余位时才有",
+    reservation: "需另外预约；当天仅在预约名额尚未满额时开放预约",
   },
   {
     way: "现场购买 + 官方海外游客优惠券",
@@ -196,7 +196,7 @@ const gateRows = [
     way: "Klook 电子凭证（在线旅行平台）",
     weekday: "结账时显示所选日期的价格",
     weekend: "结账时显示所选日期的价格",
-    saving: "Klook 自己的价格和优惠；请与同一天的 e-Passport 价格比较",
+    saving: "Klook 平台票价及优惠；请与同一天的 e-Passport 价格比较",
     reservation: "按凭证上的说明操作；Klook 的取消条款在付款前显示",
   },
 ];
@@ -205,7 +205,7 @@ const hoursRows = [
   {
     period: "概要",
     weekday: "9:00–10:00 开园，17:00 或 18:00 闭园",
-    weekend: "1 月前为 8:30–18:00，2 月起为 10:00–18:00",
+    weekend: "截至 1 月为 8:30–18:00，2 月起为 10:00–18:00",
   },
   {
     period: "2026 年 12 月 7 日–27 日",
@@ -236,7 +236,7 @@ const hoursRows = [
   {
     period: "需要的时间",
     weekday: "要看完两场巡游和两场剧场演出需要一整天；Afternoon Passport 14:00 起入园",
-    weekend: "与平日相同；周末营业时间较长，晚间多出演出场次",
+    weekend: "与平日相同；周末营业时间较长，晚间有更多演出场次",
   },
   {
     period: "交通",
@@ -264,7 +264,7 @@ const bookingRows = [
   {
     route: "当天售票处",
     when: "开园前 30 分钟至闭园前 90 分钟",
-    rule: "仍需入园预约；开园前后会追加当天名额，但只在还有余位时才有",
+    rule: "仍需入园预约；开园前后会开放额外的当天预约名额，但只在还有余位时才有",
   },
   {
     route: "PUROPASS 优先券",
@@ -353,7 +353,7 @@ const whoFor = [
   },
   {
     title: "适合 Afternoon Passport 的情况",
-    desc: "你要把彩虹乐园安排在其他行程之间，或带着撑不了一整天的小孩。14:00 起入园，成人 ¥2,800 起，比最便宜的一日护照约低 ¥1,000。",
+    desc: "你要把彩虹乐园安排在其他行程之间，或带着无法连续游玩一整天的小孩。14:00 起入园，成人 ¥2,800 起，比最便宜的一日护照约低 ¥1,000。",
   },
   {
     title: "适合改日期的情况",
@@ -364,7 +364,7 @@ const whoFor = [
 const steps = [
   {
     title: "查看你到访日期的价格",
-    desc: `彩虹乐园没有单一票价，而是用日历公布每天的价格：成人一日护照从 ¥3,900 到 ¥6,900，旺季有些较低的价格完全不提供。先打开日历，再进入购票页面。${CHECKED}核实。`,
+    desc: `彩虹乐园没有统一票价，而是用日历公布每天的价格：成人一日护照从 ¥3,900 到 ¥6,900，旺季有些较低的价格完全不提供。先打开日历，再进入购票页面。${CHECKED}核实。`,
   },
   {
     title: "购买护照：官方 e-Passport 或 Klook",
@@ -455,7 +455,7 @@ const tripPrepItems: KlookTripPrepItem[] = [
     label: "成田机场利木津巴士",
     ctaLabel: "查看利木津巴士 →",
     url: klookFor(naritaLimousineBus.url, LOCALE),
-    why: "大件行李放在巴士行李舱，直达东京市区各站点的机场巴士，适合去乐园前一天抵达日本时使用；预订前请确认停靠站里有你住宿附近的站点。",
+    why: "大件行李放在巴士行李舱，直达东京市区各站点的机场巴士，适合去乐园前一天抵达日本时使用；预订前请确认巴士是否在你的住宿地点附近设有停靠站。",
   },
 ];
 
@@ -513,7 +513,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
       <div className={styles.content}>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            2026 年三丽鸥彩虹乐园门票，成人一日护照 ¥3,900 到 ¥6,900，儿童（3–17 岁）或老年人（65 岁及以上）¥2,800 到 ¥5,800，按官方日历上的到访日期定价。线上购买的官方 e-Passport 比现场价格便宜 ¥100，并包含每位游客都需要的入园预约；当天在现场买的门票仍需入园预约，而预约名额可能已经约满。减少排队的优先入场券是 PUROPASS 优先入场，每人 ¥1,500，需在护照之外另购；约 4 小时可以看一场巡游和两场剧场演出。12 月 7 日（周一）营业时间为 {OPEN_TODAY}。以上为官方数据，{CHECKED}核实。
+            2026 年三丽鸥彩虹乐园门票，成人一日护照 ¥3,900 到 ¥6,900，儿童（3–17 岁）或老年人（65 岁及以上）¥2,800 到 ¥5,800，按官方日历上的到访日期定价。线上购买的官方 e-Passport 比现场价格便宜 ¥100，并包含每位游客都需要的入园预约；当天现场购票仍需另行预约入园，但预约名额可能已满。减少排队的优先入场券是 PUROPASS 优先入场，每人 ¥1,500，需在护照之外另购；约 4 小时可以看一场巡游和两场剧场演出。12 月 7 日（周一）营业时间为 {OPEN_TODAY}。以上为官方数据，{CHECKED}核实。
           </p>
         </section>
 
@@ -521,7 +521,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
           <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-            在 Klook 查看你出行日期的三丽鸥彩虹乐园门票 →
+            在 Klook 查看所选日期的三丽鸥彩虹乐园门票 →
           </KlookLink>
           <GygCompareButton slug={GYG_SLUG} listing={gygSanrioPuroland} />
         </div>
@@ -552,7 +552,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>简单来说：</strong>价格由日期决定，而不是由购票渠道决定。打开彩虹乐园的日历，能改到更便宜的日子就改，每位成人最多可省 ¥3,000。出发前买好护照；如果不是已包含入园预约的官方 e-Passport，请登记同一天的入园预约，没有预约就不能入园。{CHECKED}在 puroland.jp 核实。
+              <strong>简单来说：</strong>价格由日期决定，而不是由购票渠道决定。打开彩虹乐园的日历，如果行程允许，可选择票价较低的日期，每位成人最多可省 ¥3,000。出发前买好护照；如果不是已包含入园预约的官方 e-Passport，请另行预约同一天入园，没有预约就不能入园。{CHECKED}在 puroland.jp 核实。
             </p>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
               在 Klook 查看三丽鸥彩虹乐园门票 →
@@ -581,7 +581,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
           />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              在 Klook 查看你出行日期的三丽鸥彩虹乐园门票 →
+              在 Klook 查看所选日期的三丽鸥彩虹乐园门票 →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ margin: "1.5rem 0 1rem" }}>
@@ -637,7 +637,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>营业时间</span>
           <h2 className={styles.sectionTitle}>三丽鸥彩虹乐园的营业时间是几点？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            三丽鸥彩虹乐园按日期在 8:30 到 10:00 之间开园，17:00 或 18:00 闭园：2027 年 1 月前周末和法定节假日为 8:30–18:00，2 月起 10:00 开园。部分周三和周四是闭园日，购票前请先确认日期。
+            三丽鸥彩虹乐园按日期在 8:30 到 10:00 之间开园，17:00 或 18:00 闭园：截至 2027 年 1 月，周末和法定节假日为 8:30–18:00，2 月起 10:00 开园。部分周三和周四是闭园日，购票前请先确认日期。
           </p>
           <Table head={["日期", "平日", "周末与法定节假日"]} rows={hoursRows.map((r) => [r.period, r.weekday, r.weekend])} />
           <LastChecked
@@ -681,7 +681,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>优先入场</span>
           <h2 className={styles.sectionTitle}>三丽鸥彩虹乐园的优先入场券值得买吗？</h2>
           <p className={styles.bodyText}>
-            周末或法定节假日通常值得。彩虹乐园官方的优先入场产品是 PUROPASS：优先入场每人 ¥1,500（两人 ¥2,500），可以比一般游客先进入建筑，剧场和游乐设施的优先券当天在园内出售。日历按预计游客量为每天定价，所以 ¥5,600 以上的日子先入园的效果最明显；在接近 ¥3,900 的平日，作用就小得多。
+            周末或法定节假日通常值得。彩虹乐园官方的优先入场产品是 PUROPASS：优先入场每人 ¥1,500（两人 ¥2,500），可比普通游客更早进入园区，剧场和游乐设施的优先券当天在园内出售。乐园根据预计客流量制定每日票价，所以 ¥5,600 以上的日子先入园的效果最明显；在接近 ¥3,900 的平日，作用就小得多。
           </p>
           <p className={styles.bodyText}>
             付款前要知道三件事。PUROPASS 不含入园，所以仍需要护照和入园预约。提前销售的优先券通过需要会员账号的 Lawson Ticket 出售，数量有限，过了指定时间即失效，且不能退款。巡游座位是另一种 PUROPASS，¥1,000（A 席或站位）到 ¥3,000（第一排）。代理平台现在也在卖“优先入场”的彩虹乐园门票：付款前请确认产品是否包含 PUROPASS 优先入场，还是只有护照，以及是否包含入园预约。最高档是官方海外游客页面上标为新推出的 VIP Tours（VIP 导览）：日语或英语专属导游陪同最多 5 小时，含优先通道、巡游指定座位和自助餐，3 人以内 ¥400,000 起，每天限 1 组，需申请。{CHECKED}在 puroland.jp 核实。
@@ -714,7 +714,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>人流</span>
           <h2 className={styles.sectionTitle}>三丽鸥彩虹乐园什么时候最拥挤？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            看价格日历最准：彩虹乐园按预计游客量为每天定价，价格处于区间上限的日子，就是乐园预计人最多的日子。
+            查看票价日历最准确：彩虹乐园按预计游客量为每天定价，价格处于区间上限的日子，就是乐园预计人最多的日子。
           </p>
           <Table head={["信号", "含义", "该怎么做"]} rows={busyRows.map((r) => [r.signal, r.meaning, r.action])} />
           <LastChecked
@@ -759,7 +759,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            两家铁路公司也出售护照套票：京王 Amusement Passport 只在京王线和井之头线车站当天出售，在一日护照之外附送京王线与井之头线一日乘车券，在乐园售票处兑换；小田急则出售附小田急线往返车票的 EMot e-passport。无论哪种，入园预约仍需另外办理。
+            两家铁路公司也出售包含入园护照的交通套票：京王 Amusement Passport 只在京王线和井之头线车站当天出售，在一日护照之外附送京王线与井之头线一日乘车券，在乐园售票处兑换；小田急则出售附小田急线往返车票的 EMot e-passport。无论哪种，入园预约仍需另外办理。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             这些路线都不属于东京地铁或都营地铁，所以{" "}
@@ -775,9 +775,9 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
         </section>
 
         <KlookTripPrep
-          label="同一天一起预订"
+          label="相关预订推荐"
           heading="去彩虹乐园那天，还有什么值得预订？"
-          intro="彩虹乐园是在多摩中心室内度过的半天，剩下要订的是住宿区域和当天另外半天的行程。"
+          intro="游玩彩虹乐园大约需要半天，园区位于多摩中心，且为室内乐园，接下来可以安排住宿及当天剩余半天的行程。"
           items={tripPrepItems}
         />
 
@@ -817,7 +817,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <KlookTourPicks
           heading="彩虹乐园那天的另外半天"
-          intro="按产品页面的估计，彩虹乐园游玩 3 到 5 小时，一天中大部分时间还空着，而且这两项都可以用购买护照的同一个 Klook 账号预订。如果你的行程以角色主题乐园为主而不是寺庙，位于练马的哈利波特影城是东京最适合搭配的第二站。"
+          intro="按产品页面的估计，彩虹乐园游玩 3 到 5 小时，当天仍有不少时间可安排其他行程，而且这两项都可以用购买护照的同一个 Klook 账号预订。如果你的行程以角色主题乐园为主而不是寺庙，位于练马的哈利波特影城是东京最适合搭配的第二站。"
           tours={tourPicks}
         />
 

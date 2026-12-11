@@ -96,7 +96,7 @@ const coverageRows = [
   {
     service: "北海道新幹線（新函館北斗及以南）",
     allowed: "✗ 不可搭乘",
-    note: "JR 北海道明文排除。新函館北斗到東京需另購車票，一般票價 ¥23,760。",
+    note: "JR 北海道明確規定不適用。新函館北斗到東京需另購車票，一般票價 ¥23,760。",
   },
   {
     service: "綠色車廂（Green Car）",
@@ -106,7 +106,7 @@ const coverageRows = [
   {
     service: "札幌地下鐵、路面電車、道南漁火鐵道",
     allowed: "✗ 不可搭乘",
-    note: "周遊券只能在 JR 驗票閘門內使用。在札幌市區仍需要 Kitaca／Suica 卡或地下鐵一日券。",
+    note: "周遊券只適用於 JR（出了 JR 驗票閘門即不適用）。在札幌市區仍需要 Kitaca／Suica 卡或地下鐵一日券。",
   },
   {
     service: "SL 冬季濕原號（SL Fuyu-no-Shitsugen，冬季蒸汽火車）",
@@ -119,12 +119,12 @@ const coverageRows = [
 const fareRows = [
   { journey: "新千歲機場 → 札幌（快速 Airport，自由席）", fare: "¥1,230", note: "指定席 u-Seat 車廂 ¥2,230。" },
   { journey: "札幌 → 小樽（快速 Airport，自由席）", fare: "¥800", note: "指定席 ¥1,800。" },
-  { journey: "札幌 → 旭川（特急 Lilac／Kamui）", fare: "¥5,440", note: "JR 北海道模範行程為 1 小時 25 分鐘。" },
+  { journey: "札幌 → 旭川（特急 Lilac／Kamui）", fare: "¥5,440", note: "JR 北海道推薦行程為 1 小時 25 分鐘。" },
   { journey: "札幌 → 富良野（富良野薰衣草特快）", fare: "¥5,440", note: "僅夏季行駛，約 2 小時。旭川–富良野普通列車 ¥1,380，旭川–美瑛 ¥680。" },
   { journey: "札幌 → 登別（特急北斗 Hokuto／鈴蘭 Suzuran）", fare: "¥4,890", note: "洞爺 ¥6,690。" },
-  { journey: "札幌 → 函館（特急北斗 Hokuto）", fare: "¥9,770", note: "單一區間中，對周遊券回收最有幫助的一段。" },
+  { journey: "札幌 → 函館（特急北斗 Hokuto）", fare: "¥9,770", note: "單一區間中，對抵回周遊券票價最有幫助的一段。" },
   { journey: "札幌 → 釧路（特急大空 Ozora）", fare: "¥10,320", note: "帶廣 ¥8,120。" },
-  { journey: "札幌 → 網走（特急鄂霍次克 Okhotsk）", fare: "¥10,870", note: "冬季前往流冰海岸的路線。" },
+  { journey: "札幌 → 網走（特急鄂霍次克 Okhotsk）", fare: "¥10,870", note: "冬季前往流冰觀賞區域的路線。" },
   { journey: "札幌 → 稚內（特急宗谷 Soya）", fare: "¥14,420", note: "北海道最北端，單程就已是 5 日券價格的三分之二。" },
 ];
 
@@ -142,14 +142,14 @@ const worthRows = [
     normal: "¥53,520",
     pass: `${PASS_7}（7 日券）`,
     verdict: "✓ 省 ¥25,520",
-    why: "有東部與南部的長途區間時，全北海道周遊券最划算。",
+    why: "有東部與南部的長途區間時，JR 北海道鐵路周遊券最划算。",
   },
   {
     plan: "以札幌為住宿地點 4 天：機場、小樽、富良野與美瑛、旭川",
     normal: "¥29,270",
     pass: "¥11,000（札幌–富良野區域周遊券）",
     verdict: "區域周遊券較划算",
-    why: "JR 北海道自己的試算範例。5 日全北海道周遊券也划算，但區域周遊券只要一半價格。",
+    why: "JR 北海道官方試算範例。5 日JR 北海道鐵路周遊券也划算，但區域周遊券只要一半價格。",
   },
   {
     plan: "住札幌，機場加一天小樽",
@@ -184,7 +184,7 @@ const passRows = [
     pass: "JAPAN RAIL PASS（全國版）",
     price: "¥53,000 / ¥84,000 / ¥105,000（7 / 14 / 21 日）",
     covers: "全國 JR 路線，包含北海道新幹線",
-    pick: "只有在同一趟旅行中從本州走陸路到北海道時",
+    pick: "只有在同一趟旅行中從本州搭乘鐵路到北海道時",
   },
 ];
 
@@ -214,15 +214,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "JR 北海道鐵路周遊券划算嗎？",
-    a: "如果要離開札幌到較遠的地方，就划算。札幌–函館來回一般票價 ¥19,540，5 天內再加上旭川來回與機場來回，合計 ¥32,880，比 ¥22,000 的周遊券多 ¥10,880。如果只在札幌–小樽–富良野–旭川沿線移動，就不划算，¥11,000 的札幌–富良野區域周遊券更便宜。JR 北海道自己的範例中，這樣的 4 天行程一般票價為 ¥29,270。",
+    a: "如果要離開札幌到較遠的地方，就划算。札幌–函館來回一般票價 ¥19,540，5 天內再加上旭川來回與機場來回，合計 ¥32,880，比 ¥22,000 的周遊券多 ¥10,880。如果只在札幌–小樽–富良野–旭川沿線移動，就不划算，¥11,000 的札幌–富良野區域周遊券更便宜。JR 北海道官方範例中，這樣的 4 天行程一般票價為 ¥29,270。",
   },
   {
     q: "JR 北海道鐵路周遊券可以搭新幹線嗎？",
-    a: "不行。JR 北海道明文排除北海道新幹線，所以新函館北斗到新青森或東京需另購車票，到東京的一般票價為 ¥23,760。全國版 JAPAN RAIL PASS 則可以搭乘北海道新幹線。",
+    a: "不行。JR 北海道明確規定不適用北海道新幹線，所以新函館北斗到新青森或東京需另購車票，到東京的一般票價為 ¥23,760。全國版 JAPAN RAIL PASS 則可以搭乘北海道新幹線。",
   },
   {
     q: "JR 北海道鐵路周遊券在哪裡購買與兌換？",
-    a: "可事先透過 JR-EAST Train Reservation、日本境外的旅行社或 Klook 等通路購買，也可在北海道的車站多付 ¥1,000 購買。在指定售票櫃檯或可讀取護照的售票機兌換或購買；JR 北海道列出的售票機設置站為新千歲機場站與札幌站。請攜帶護照正本，影本或在留卡不被接受。",
+    a: "可事先透過 JR-EAST Train Reservation、日本境外的旅行社或 Klook 等通路購買，也可在北海道的車站多付 ¥1,000 購買。在指定售票櫃檯或可讀取護照的售票機兌換或購買；JR 北海道列出的設有此類售票機的車站為新千歲機場站與札幌站。請攜帶護照正本，影本或在留卡不予受理。",
   },
   {
     q: "JR 北海道鐵路周遊券和札幌–富良野區域周遊券，該買哪一張？",
@@ -246,22 +246,22 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "JR 北海道鐵路周遊券比 JR Pass 便宜嗎？",
-    a: "只遊北海道的話便宜很多：7 日券 ¥28,000，而 2026 年 10 月 1 日調價後的全國版 JAPAN RAIL PASS 7 日券為 ¥53,000。JR Pass 包含北海道新幹線，所以只有同時從本州走陸路過來時才值得考慮。",
+    a: "只遊北海道的話便宜很多：7 日券 ¥28,000，而 2026 年 10 月 1 日調價後的全國版 JAPAN RAIL PASS 7 日券為 ¥53,000。JR Pass 包含北海道新幹線，所以只有同時從本州搭乘鐵路過來時才值得考慮。",
   },
 ];
 
 const tours = [
   withKlookLocale(jrHokkaidoRailPass, LOCALE, {
     title: "JR 北海道鐵路周遊券",
-    desc: "JR 北海道自己的全北海道周遊券，有連續使用與自選日期兩種。從新千歲入境、只在北海道內移動而不南下本州的行程，可比較這張周遊券的價格",
+    desc: "JR 北海道鐵路周遊券，有連續使用與自選日期兩種。從新千歲入境、只在北海道內移動而不南下本州的行程，可比較這張周遊券的價格",
   }),
   withKlookLocale(furanoBieiBluePondDayTour, LOCALE, {
     title: "札幌出發富良野、美瑛青池、四季彩之丘一日遊",
-    desc: "包含白金青池與四季彩之丘花田的內陸一日遊，行程內含拖拉機乘車與薰衣草枕頭手作體驗",
+    desc: "包含白金青池與四季彩之丘花田的一日遊，行程內含曳引機乘車與薰衣草枕頭手作體驗",
   }),
   withKlookLocale(otaruSnowParkDayTour, LOCALE, {
     title: "小樽、白色戀人公園與雪上樂園一日遊",
-    desc: "一天走訪小樽運河與蒸汽鐘、白色戀人公園，以及玩雪地點的北海道一日遊",
+    desc: "一天走訪小樽運河與蒸汽鐘、白色戀人公園，以及玩雪體驗的北海道一日遊",
   }),
 ];
 
@@ -312,7 +312,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <p className={styles.eyebrow}>更新日期：{updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            把 JR 北海道自己的全北海道周遊券，與它取代的一般票價相比，也與以札幌為住宿地點時更便宜的兩張區域周遊券相比。
+            把 JR 北海道鐵路周遊券，與它取代的一般票價相比，也與以札幌為住宿地點時更便宜的兩張區域周遊券相比。
           </p>
           <div className={styles.heroBadges}>
             {[`價格確認日期：${CHECKED}`, "JR 北海道官方數據", "以實際路線試算是否划算"].map((t) => (
@@ -351,7 +351,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 北海道鐵路周遊券</strong>（Hokkaido Rail Pass）預購價為連續 5 日 <strong>{PASS_5}</strong>、7 日 <strong>{PASS_7}</strong>、10 日 <strong>{PASS_10}</strong>，在北海道的車站購買為 ¥23,000、¥29,000、¥38,000（6 到 11 歲兒童半價）。可搭乘 JR 北海道所有特急、快速與普通列車，包括從新千歲機場出發的快速 Airport，指定席不必另付費用，也可搭部分 JR 北海道巴士；但<strong>不能搭新函館北斗以南的北海道新幹線</strong>、札幌地下鐵與綠色車廂。行程有函館或東部遠程區間時就划算：光是札幌–函館來回就要 <strong>¥19,540</strong>，5 天內再加上旭川來回與機場來回，一般票價為 ¥32,880。如果住札幌，只去小樽、富良野、美瑛與旭川，<strong>¥11,000 的札幌–富良野區域周遊券</strong>更適合。價格於 {CHECKED} 在 jrhokkaido.co.jp 確認。
+              <strong>JR 北海道鐵路周遊券</strong>（Hokkaido Rail Pass）預購價為連續 5 日 <strong>{PASS_5}</strong>、7 日 <strong>{PASS_7}</strong>、10 日 <strong>{PASS_10}</strong>，在北海道的車站購買為 ¥23,000、¥29,000、¥38,000（6 到 11 歲兒童半價）。可搭乘 JR 北海道所有特急、快速與普通列車，包括從新千歲機場出發的快速 Airport，指定席不必另付費用，也可搭部分 JR 北海道巴士；但<strong>不能搭新函館北斗以南的北海道新幹線</strong>、札幌地下鐵與綠色車廂。行程有函館或道東的長途區間時就划算：光是札幌–函館來回就要 <strong>¥19,540</strong>，5 天內再加上旭川來回與機場來回，一般票價為 ¥32,880。如果住札幌，只去小樽、富良野、美瑛與旭川，<strong>¥11,000 的札幌–富良野區域周遊券</strong>更適合。價格於 {CHECKED} 在 jrhokkaido.co.jp 確認。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -416,10 +416,10 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>新幹線</span>
           <h2 className={styles.sectionTitle}>JR 北海道鐵路周遊券可以搭新幹線嗎？</h2>
           <p className={styles.bodyText}>
-            不行。JR 北海道明文排除<strong>北海道新幹線</strong>，所以從新函館北斗經青函隧道往新青森與東京的區間，一律要另購車票。依 JR 北海道一般票價，新函館北斗到東京單程 ¥23,760。
+            不行。JR 北海道明確規定不適用<strong>北海道新幹線</strong>，所以從新函館北斗經青函隧道往新青森與東京的區間，一律要另購車票。依 JR 北海道一般票價，新函館北斗到東京單程 ¥23,760。
           </p>
           <p className={styles.bodyText}>
-            如果從東京走陸路前來，有兩種做法：只另購這一段新幹線車票，在函館開始使用北海道周遊券；或比較可跨越海峽的周遊券價格。全國版{" "}
+            如果從東京搭乘鐵路前來，有兩種做法：只另購這一段新幹線車票，在函館開始使用北海道周遊券；或比較可跨越海峽的周遊券價格。全國版{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
               JAPAN RAIL PASS（英文）
             </Link>
@@ -482,7 +482,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>JR 北海道鐵路周遊券還是札幌–富良野區域周遊券？</h2>
           <p className={styles.bodyText}>
-            札幌–富良野區域周遊券 4 日 ¥11,000，可用於新千歲機場、札幌、小樽、旭川、美瑛與富良野。如果所有移動都在這條路線上，價格只有 5 日全北海道周遊券的一半。JR 北海道自己的範例（機場到札幌、富良野與美瑛一天、旭川一天，再經小樽回機場）一般票價合計 ¥29,270。
+            札幌–富良野區域周遊券 4 日 ¥11,000，可用於新千歲機場、札幌、小樽、旭川、美瑛與富良野。如果所有移動都在這條路線上，價格只有 5 日JR 北海道鐵路周遊券的一半。JR 北海道官方範例（機場到札幌、富良野與美瑛一天、旭川一天，再經小樽回機場）一般票價合計 ¥29,270。
           </p>
           <Table head={["周遊券", "價格（成人，預購）", "適用範圍", "適合的行程"]}>
             {passRows.map((row) => (
@@ -507,7 +507,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>JR Pass</span>
           <h2 className={styles.sectionTitle}>在北海道改用 JR Pass 比較好嗎？</h2>
           <p className={styles.bodyText}>
-            只有北海道是更長鐵路旅程的一部分時才是。只在北海道內移動的話，JR 北海道鐵路周遊券 7 日券 {PASS_7}，全國版 JAPAN RAIL PASS 7 日券則要 <strong>¥53,000</strong>。JR Pass 包含北海道新幹線區間（新函館北斗–東京單程 ¥23,760），所以只有同時從本州走陸路過來才值得。如果搭飛機抵達新千歲，請買北海道周遊券。
+            只有北海道是更長鐵路旅程的一部分時才是。只在北海道內移動的話，JR 北海道鐵路周遊券 7 日券 {PASS_7}，全國版 JAPAN RAIL PASS 7 日券則要 <strong>¥53,000</strong>。JR Pass 包含北海道新幹線區間（新函館北斗–東京單程 ¥23,760），所以只有同時從本州搭乘鐵路過來才值得。如果搭飛機抵達新千歲，請買北海道周遊券。
           </p>
         </section>
 
@@ -573,7 +573,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>一日遊</span>
           <h2 className={styles.sectionTitle}>富良野、美瑛與小樽，搭火車還是參加旅行團？</h2>
           <p className={styles.bodyText}>
-            周遊券可以到旭川站、美瑛站與富良野站，但青池與美瑛周邊的花田都要從車站開車前往。札幌出發的巴士一日遊可以一次預訂這些景點；{" "}
+            持周遊券可搭乘列車前往旭川站、美瑛站與富良野站，但青池與美瑛周邊的花田都要從車站搭車前往。札幌出發的巴士一日遊可以一次預訂這些景點；{" "}
             <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>
               札幌出發富良野、美瑛一日遊攻略（英文）
             </Link>
@@ -599,7 +599,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            兩張較小的周遊券另有攻略：旭川、美瑛與富良野請見<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>札幌–富良野區域周遊券（英文）</Link>，小樽與登別請見<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登別區域周遊券（英文）</Link>。先抵達機場的話，<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌</Link>搭快速 Airport 37 分鐘、¥1,230，本頁所有周遊券都可搭乘。
+            兩張適用範圍較小的區域周遊券另有攻略：旭川、美瑛與富良野請見<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>札幌–富良野區域周遊券（英文）</Link>，小樽與登別請見<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登別區域周遊券（英文）</Link>。先抵達機場的話，<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌</Link>搭快速 Airport 37 分鐘、¥1,230，本頁所有周遊券都可搭乘。
           </p>
         </section>
         <EsimCtaBottom />
@@ -611,7 +611,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
 
         <KlookTourPicks
           heading="北海道鐵路旅行接著預訂什麼"
-          intro="周遊券解決列車，這些商品解決抵達後的行程。請打開商品頁查看所選日期的最新價格。"
+          intro="周遊券可滿足鐵路交通需求，以下則是抵達目的地後可安排的觀光行程。請打開商品頁查看所選日期的最新價格。"
           tours={tours}
         />
 

@@ -81,12 +81,12 @@ const coverageRows = [
   {
     service: "JR 北海道特急、快速与普通列车",
     allowed: "✓ 可以乘坐",
-    note: "普通车厢的指定席或自由席。目前特急全部是全车指定席，上车前请先领取指定席车票，无需另付费用。",
+    note: "普通车厢的指定席或自由席。目前所有特急列车均为全车指定席，上车前请先领取指定席车票，无需另付费用。",
   },
   {
     service: "快速 Airport（新千岁机场 ⇄ 札幌 ⇄ 小樽）",
     allowed: "✓ 可以乘坐",
-    note: "机场这一段按自由席普通票价单程 ¥1,230，所以一抵达机场就开始用到周游券。",
+    note: "机场这一段按自由席普通票价单程 ¥1,230，因此抵达机场后即可开始使用周游券。",
   },
   {
     service: "部分 JR 北海道巴士",
@@ -106,7 +106,7 @@ const coverageRows = [
   {
     service: "札幌地铁、有轨电车、道南渔火铁道",
     allowed: "✗ 不能乘坐",
-    note: "周游券只能在 JR 检票口内使用。在札幌市内仍需要 Kitaca／Suica 卡或地铁一日券。",
+    note: "周游券仅适用于 JR（出了 JR 检票口即不适用）。在札幌市内仍需要 Kitaca／Suica 卡或地铁一日券。",
   },
   {
     service: "SL 冬季湿原号（SL Fuyu-no-Shitsugen，冬季蒸汽火车）",
@@ -124,7 +124,7 @@ const fareRows = [
   { journey: "札幌 → 登别（特急北斗 Hokuto／铃兰 Suzuran）", fare: "¥4,890", note: "洞爷 ¥6,690。" },
   { journey: "札幌 → 函馆（特急北斗 Hokuto）", fare: "¥9,770", note: "单一区间中，对周游券是否划算影响最大的一段。" },
   { journey: "札幌 → 钏路（特急大空 Ozora）", fare: "¥10,320", note: "带广 ¥8,120。" },
-  { journey: "札幌 → 网走（特急鄂霍次克 Okhotsk）", fare: "¥10,870", note: "冬季前往流冰海岸的线路。" },
+  { journey: "札幌 → 网走（特急鄂霍次克 Okhotsk）", fare: "¥10,870", note: "冬季前往观赏流冰的路线。" },
   { journey: "札幌 → 稚内（特急宗谷 Soya）", fare: "¥14,420", note: "北海道最北端，单程就已是 5 日券价格的三分之二。" },
 ];
 
@@ -142,21 +142,21 @@ const worthRows = [
     normal: "¥53,520",
     pass: `${PASS_7}（7 日券）`,
     verdict: "✓ 省 ¥25,520",
-    why: "有东部和南部的长途区间时，全北海道周游券最划算。",
+    why: "有东部和南部的长途区间时，JR 北海道铁路周游券最划算。",
   },
   {
     plan: "住札幌 4 天：机场、小樽、富良野与美瑛、旭川",
     normal: "¥29,270",
     pass: "¥11,000（札幌–富良野区域周游券）",
     verdict: "区域周游券更划算",
-    why: "JR 北海道自己的测算示例。5 日全北海道周游券也划算，但区域周游券只要一半价格。",
+    why: "JR 北海道官方测算示例。5 日JR 北海道铁路周游券也划算，但区域周游券只要一半价格。",
   },
   {
     plan: "住札幌，机场加一天小樽",
     normal: "¥4,060",
     pass: `${PASS_5}（5 日券）`,
     verdict: "✗ 不必购买",
-    why: "¥1,230 × 2 + ¥800 × 2。用 IC 卡按次付费即可。",
+    why: "¥1,230 × 2 + ¥800 × 2。使用 IC 卡逐次支付车费即可。",
   },
 ];
 
@@ -191,11 +191,11 @@ const passRows = [
 const buySteps = [
   {
     title: "出发前购买，或在北海道的车站购买",
-    desc: `提前通过 JR-EAST Train Reservation 网站、日本境外的旅行社或 Klook 等渠道购买，比在车站购买便宜 ¥1,000（儿童 ¥500）。JR 北海道也在新千岁机场站和札幌站的指定售票处以及可读取护照的售票机出售。核实日期：${CHECKED}。`,
+    desc: `提前通过 JR-EAST Train Reservation 网站、日本境外的旅行社或 Klook 等渠道购买，比在车站购买便宜 ¥1,000（儿童 ¥500）。JR 北海道也在新千岁机场站和札幌站的指定售票处以及具备护照读取功能的售票机出售。核实日期：${CHECKED}。`,
   },
   {
     title: "带护照原件领取",
-    desc: "JR 北海道要求出示有效护照，在留卡或护照复印件都不行。提前购买的兑换券在指定售票处或售票机兑换，大多数旅客在新千岁机场站兑换。",
+    desc: "JR 北海道要求出示有效护照，不接受日本在留卡或护照复印件。提前购买的兑换券在指定售票处或售票机兑换，大多数旅客在新千岁机场站兑换。",
   },
   {
     title: "谨慎选择开始日期，之后无法更改",
@@ -214,7 +214,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "JR 北海道铁路周游券划算吗？",
-    a: "如果要离开札幌去较远的地方，就划算。札幌–函馆往返普通票价 ¥19,540，5 天内再加上旭川往返和机场往返，合计 ¥32,880，比 ¥22,000 的周游券多 ¥10,880。如果只在札幌–小樽–富良野–旭川沿线移动，就不划算，¥11,000 的札幌–富良野区域周游券更便宜。JR 北海道自己的示例中，这样的 4 天行程普通票价为 ¥29,270。",
+    a: "如果要离开札幌去较远的地方，就划算。札幌–函馆往返普通票价 ¥19,540，5 天内再加上旭川往返和机场往返，合计 ¥32,880，比 ¥22,000 的周游券多 ¥10,880。如果只在札幌–小樽–富良野–旭川沿线移动，就不划算，¥11,000 的札幌–富良野区域周游券更便宜。JR 北海道官方示例中，这样的 4 天行程普通票价为 ¥29,270。",
   },
   {
     q: "JR 北海道铁路周游券可以乘新干线吗？",
@@ -222,7 +222,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "JR 北海道铁路周游券在哪里购买和领取？",
-    a: "可提前通过 JR-EAST Train Reservation、日本境外的旅行社或 Klook 等渠道购买，也可在北海道的车站多付 ¥1,000 购买。在指定售票处或可读取护照的售票机领取或购买；JR 北海道列出的售票机设置站为新千岁机场站和札幌站。请带护照原件，复印件或在留卡不被接受。",
+    a: "可提前通过 JR-EAST Train Reservation、日本境外的旅行社或 Klook 等渠道购买，也可在北海道的车站多付 ¥1,000 购买。在指定售票处或具备护照读取功能的售票机领取或购买；JR 北海道列出的设有此类售票机的车站为新千岁机场站和札幌站。请带护照原件，不接受护照复印件或日本在留卡。",
   },
   {
     q: "JR 北海道铁路周游券和札幌–富良野区域周游券，该买哪一张？",
@@ -253,15 +253,15 @@ const faqItems: FaqItem[] = [
 const tours = [
   withKlookLocale(jrHokkaidoRailPass, LOCALE, {
     title: "JR 北海道铁路周游券",
-    desc: "JR 北海道自己的全北海道周游券，有连续使用和自选日期两种。从新千岁入境、只在北海道内移动而不南下本州的行程，可以比较这张周游券的价格",
+    desc: "JR 北海道铁路周游券，有连续使用和自选日期两种。从新千岁入境、只在北海道内移动而不南下本州的行程，可以比较这张周游券的价格",
   }),
   withKlookLocale(furanoBieiBluePondDayTour, LOCALE, {
     title: "札幌出发富良野、美瑛青池、四季彩之丘一日游",
-    desc: "包含白金青池和四季彩之丘花田的内陆一日游，行程内含拖拉机乘车和薰衣草枕头手作体验",
+    desc: "包含白金青池和四季彩之丘花田的一日游，行程内含乘坐拖拉机和薰衣草枕头手作体验",
   }),
   withKlookLocale(otaruSnowParkDayTour, LOCALE, {
     title: "小樽、白色恋人公园与雪上乐园一日游",
-    desc: "一天游览小樽运河与蒸汽钟、白色恋人公园，以及玩雪地点的北海道一日游",
+    desc: "一天游览小樽运河与蒸汽钟、白色恋人公园，以及雪上活动的北海道一日游",
   }),
 ];
 
@@ -312,7 +312,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <p className={styles.eyebrow}>更新日期：{updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            把 JR 北海道自己的全北海道周游券，与它替代的普通票价相比，也与住札幌时更便宜的两张区域周游券相比。
+            把 JR 北海道铁路周游券，与它替代的普通票价相比，也与住札幌时更便宜的两张区域周游券相比。
           </p>
           <div className={styles.heroBadges}>
             {[`价格核实日期：${CHECKED}`, "JR 北海道官方数据", "按实际线路测算是否划算"].map((t) => (
@@ -419,7 +419,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
             不能。JR 北海道明确排除<strong>北海道新干线</strong>，所以从新函馆北斗经青函隧道前往新青森和东京的区间，一律要另购车票。按 JR 北海道普通票价，新函馆北斗到东京单程 ¥23,760。
           </p>
           <p className={styles.bodyText}>
-            如果从东京经陆路前来，有两种做法：只另购这一段新干线车票，在函馆开始使用北海道周游券；或比较可以跨越海峡的周游券价格。全国版{" "}
+            如果从东京经陆路前来，有两种做法：单独购买这段新干线车票，在函馆开始使用北海道周游券；或比较包含北海道新干线的其他周游券价格。全国版{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
               JAPAN RAIL PASS（英文）
             </Link>
@@ -482,7 +482,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>比较</span>
           <h2 className={styles.sectionTitle}>JR 北海道铁路周游券还是札幌–富良野区域周游券？</h2>
           <p className={styles.bodyText}>
-            札幌–富良野区域周游券 4 日 ¥11,000，可用于新千岁机场、札幌、小樽、旭川、美瑛和富良野。如果所有移动都在这条线路上，价格只有 5 日全北海道周游券的一半。JR 北海道自己的示例（机场到札幌、富良野和美瑛一天、旭川一天，再经小樽回机场）普通票价合计 ¥29,270。
+            札幌–富良野区域周游券 4 日 ¥11,000，可用于新千岁机场、札幌、小樽、旭川、美瑛和富良野。如果所有移动都在这条线路上，价格只有 5 日JR 北海道铁路周游券的一半。JR 北海道官方示例（机场到札幌、富良野和美瑛一天、旭川一天，再经小樽回机场）普通票价合计 ¥29,270。
           </p>
           <Table head={["周游券", "价格（成人，预购）", "适用范围", "适合的行程"]}>
             {passRows.map((row) => (
@@ -573,7 +573,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>一日游</span>
           <h2 className={styles.sectionTitle}>富良野、美瑛和小樽，坐火车还是参加旅行团？</h2>
           <p className={styles.bodyText}>
-            周游券可以到旭川站、美瑛站和富良野站，但青池和美瑛周边的花田都要从车站开车前往。札幌出发的巴士一日游可以一次预订这些景点；{" "}
+            持周游券可搭乘列车前往旭川站、美瑛站和富良野站，但青池和美瑛周边的花田都要从车站搭车前往。札幌出发的巴士一日游可以一次预订这些景点；{" "}
             <Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>
               札幌出发富良野、美瑛一日游攻略（英文）
             </Link>
@@ -599,7 +599,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            两张较小的周游券另有攻略：旭川、美瑛和富良野请看<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>札幌–富良野区域周游券（英文）</Link>，小樽和登别请看<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登别区域周游券（英文）</Link>。先抵达机场的话，<Link href="/zh-cn/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千岁机场到札幌</Link>乘快速 Airport 37 分钟、¥1,230，本页所有周游券都可以乘坐。
+            两款适用范围较小的地区周游券另有攻略：旭川、美瑛和富良野请看<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>札幌–富良野区域周游券（英文）</Link>，小樽和登别请看<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登别区域周游券（英文）</Link>。先抵达机场的话，<Link href="/zh-cn/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千岁机场到札幌</Link>乘快速 Airport 37 分钟、¥1,230，本页所有周游券都可以乘坐。
           </p>
         </section>
         <EsimCtaBottom />
@@ -611,7 +611,7 @@ export default function ZhCnHokkaidoRailPassPage({ updated }: { updated: PageUpd
 
         <KlookTourPicks
           heading="北海道铁路旅行接下来预订什么"
-          intro="周游券解决列车，这些商品解决抵达后的行程。请打开商品页查看出行日期的最新价格。"
+          intro="周游券可用于安排铁路交通，以下旅游产品则适合安排抵达后的观光行程。请打开商品页查看出行日期的最新价格。"
           tours={tours}
         />
 

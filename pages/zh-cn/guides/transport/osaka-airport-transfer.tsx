@@ -116,17 +116,17 @@ const answerRows = [
 /** 表 2：到酒店门口的方式。Uber、出租车、定额出租车、拼车、专车。不写 Klook 价格。 */
 const doorRows = [
   { mode: "结论", price: "1–2 人：坐列车。带行李的 3–4 人：选按车计价的定额出租车或专车", per: "—", book: "出发前预订车辆", hours: "0:15 之后：专车或出租车" },
-  { mode: "Uber（关西机场 → 难波）", price: "约 ¥23,339，Uber 过去 12 个月的平均价，并非固定价格", per: "按车", book: "抵达后在 App 内叫车", hours: "任何时间，视附近车辆而定" },
-  { mode: "打表出租车", price: "难波（中央区）约 ¥23,320，梅田（北区）约 ¥24,400，含过路费", per: "按车", book: "出租车乘车处，无需预约", hours: "通宵；22:00–5:00 加收 20%" },
+  { mode: "Uber（关西机场 → 难波）", price: "约 ¥23,339，Uber 过去 12 个月的平均价，并非固定价格", per: "按车", book: "抵达后在 App 内叫车", hours: "全天可叫车，视附近车辆供应情况而定" },
+  { mode: "打表出租车", price: "难波（中央区）约 ¥23,320，梅田（北区）约 ¥24,400，含过路费", per: "按车", book: "出租车乘车处，无需预约", hours: "全天运营；22:00–5:00 加收 20%" },
   { mode: "定额出租车（MK）", price: "到大阪梅田 ¥16,400 起，高速费另付", per: "按车", book: "必须预约", hours: "24 小时预约电话" },
   { mode: "拼车接送（Klook）", price: "在 Klook 查看价格", per: "按人", book: "出发前", hours: "接送时间见商品页面" },
   { mode: "拼车接送（Green Tomato）", price: "¥8,800", per: "按人，2 件行李", book: "至少提前 2 天", hours: "仅限 5:00–20:30 抵达" },
-  { mode: "专车接送（Klook）", price: "在 Klook 查看价格", per: "按车", book: "出发前", hours: "列为 24 小时服务" },
+  { mode: "专车接送（Klook）", price: "在 Klook 查看价格", per: "按车", book: "出发前", hours: "商品页面注明提供 24 小时服务" },
 ];
 
 const kixOptions = [
   { option: "南海 Rapi:t 到难波", time: "34–38 分钟", price: "电子车票 ¥1,410", bestFor: "难波、道顿堀" },
-  { option: "南海机场急行到难波", time: "约 43 分钟", price: "普通车费 ¥970", bestFor: "不买座位票去难波" },
+  { option: "南海机场急行到难波", time: "约 43 分钟", price: "基本车费 ¥970", bestFor: "不买指定席车票去难波" },
   { option: "JR HARUKA 到天王寺", time: "约 30 分钟", price: "优惠价 ¥1,600", bestFor: "天王寺、阿倍野" },
   { option: "JR HARUKA 到大阪站", time: "约 45–50 分钟", price: "优惠价 ¥1,900", bestFor: "梅田" },
   { option: "JR 关西机场快速到大阪站", time: "约 65–70 分钟", price: "¥1,210", bestFor: "省钱去梅田，ICOCA" },
@@ -141,7 +141,7 @@ const kixOptions = [
 const fareRows = [
   { route: "关西机场 → 难波", service: "南海机场急行，普通车票或 ICOCA", adult: "¥970", child: "—", source: "南海车费查询，2026-12-11" },
   { route: "关西机场 → 难波", service: "Rapi:t 电子车票，普通座", adult: "¥1,410", child: "¥710", source: "南海" },
-  { route: "关西机场 → 难波", service: "Rapi:t 电子车票，超级座（Super Seat）", adult: "¥1,590", child: "¥910", source: "南海" },
+  { route: "关西机场 → 难波", service: "Rapi:t 电子车票，超级座位（Super Seat）", adult: "¥1,590", child: "¥910", source: "南海" },
   { route: "关西机场 → 大阪站", service: "JR 关西机场快速，普通车票或 ICOCA", adult: "¥1,210", child: "—", source: "关西机场" },
   { route: "关西机场 → 天王寺", service: "HARUKA 单程票", adult: "¥1,600", child: "¥800", source: "JR 西日本" },
   { route: "关西机场 → 大阪、新大阪", service: "HARUKA 单程票", adult: "¥1,900", child: "¥950", source: "JR 西日本" },
@@ -176,7 +176,7 @@ const lateRows = [
   { option: "利木津巴士到京都", last: "第 1 航站楼约 23:20", note: "¥2,800。" },
   { option: "利木津巴士到大阪站", last: "第 1 航站楼 23:45", note: "¥1,800，按普通票价的末班车。" },
   { option: "深夜巴士到大阪站", last: "第 1 航站楼 0:15", note: "约 1:13 到达大阪站。成人 ¥2,700，儿童 ¥1,350（11 月 23 日核实）。只能无现金支付，满员时不加开班次。" },
-  { option: "专车（Klook）", last: "提前预订，任何时间", note: "Klook 将其关西机场专车接送列为 24 小时服务。按车计价，出发前预订。" },
+  { option: "专车（Klook）", last: "提前预订，任何时间", note: "Klook 将其关西机场专车接送商品页面注明提供 24 小时服务。按车计价，出发前预订。" },
   { option: "深夜巴士到南海难波", last: "停运", note: "关西机场交通公司显示该线路目前停运。" },
   { option: "出租车", last: "通宵", note: "根据关西机场的车费页面，22:00 至 5:00 加收 20%。" },
 ];
@@ -207,11 +207,11 @@ const harukaPoints = [
   },
   {
     title: "直达大阪、京都和新大阪",
-    desc: "HARUKA 从关西机场直达天王寺（约 30 分钟）、大阪站（约 45–50 分钟）、新大阪（约 50 分钟）和京都（约 75 分钟）。如果你要继续前往京都，或在新大阪换乘新干线，全程可以坐在同一个座位上。",
+    desc: "HARUKA 从关西机场直达天王寺（约 30 分钟）、大阪站（约 45–50 分钟）、新大阪（约 50 分钟）和京都（约 75 分钟）。如果你要继续前往京都，或在新大阪换乘新干线，搭乘 HARUKA 的这段行程均无须换乘。",
   },
   {
     title: "面向外国游客的单程优惠票",
-    desc: "JR 西日本的 HARUKA 单程票适用于持外国护照、以短期滞在身份入境日本的旅客。JR 西日本表示这款车票无法在日本境内购买，所以请在出发前购票。ICOCA 卡需要另外在车站售票机购买。",
+    desc: "JR 西日本的 HARUKA 单程票适用于持外国护照、以短期停留（Temporary Visitor）身份入境日本的旅客。JR 西日本表示这款车票无法在日本境内购买，所以请在出发前购票。ICOCA 卡需要另外在车站售票机购买。",
   },
   {
     title: "白天每 30 至 40 分钟一班",
@@ -222,7 +222,7 @@ const harukaPoints = [
 const rapiTPoints = [
   {
     title: "去难波最快",
-    desc: "南海公布的关西机场到难波最短车程为 34 分钟。难波是去道顿堀和心斋桥的车站，与梅田并列为大阪两大交通枢纽。",
+    desc: "南海公布的关西机场到难波最短车程为 34 分钟。难波站方便前往道顿堀及心斋桥，与梅田并列为大阪两大交通枢纽。",
   },
   {
     title: "不能使用 JR Pass",
@@ -230,18 +230,18 @@ const rapiTPoints = [
   },
   {
     title: "两种座位，车程相同",
-    desc: "乘坐 Rapi:t 除车费外还需要特急券：成人普通座 ¥700，超级座 ¥910；在车上购买加收 ¥300，通过南海的无票服务购买便宜 ¥150。两种座位在同一列车上，所以超级座多的是空间，不是速度。",
+    desc: "乘坐 Rapi:t 除车费外还需要特急券：成人普通座 ¥700，超级座位 ¥910；在车上购买加收 ¥300，通过南海电铁的免纸质车票服务购买可节省 ¥150。两种座位在同一列车上，超级座位提供更宽敞的空间，车程则相同。",
   },
 ];
 
 const tips = [
   {
     title: "关西机场建在人工岛上，请预留更多时间",
-    desc: "关西国际机场建在大阪外海的填海岛上，所有公路和铁路都经过同一座桥。返程赶飞机时请预留更多时间。",
+    desc: "关西国际机场建于大阪湾的人工岛上，所有公路和铁路都经过同一座桥。返程赶飞机时请预留更多时间。",
   },
   {
     title: "确认你降落的航站楼",
-    desc: "利木津巴士先停第 2 航站楼，约 15 分钟后再停第 1 航站楼。本页的时间都是第 1 航站楼的发车时间，所以在第 2 航站楼抵达的旅客要提前上车。",
+    desc: "利木津巴士先停第 2 航站楼，约 15 分钟后再停第 1 航站楼。本页的时间都是第 1 航站楼的发车时间，所以抵达第 2 航站楼的旅客须留意该航站楼较早的巴士发车时间。",
   },
   {
     title: "在车站购买 ICOCA",
@@ -264,11 +264,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "关西机场到难波最便宜的方式是什么？",
-    a: "南海机场急行：普通车费 ¥970，约 43 分钟，不需要座位票，可以用 ICOCA。Rapi:t 用电子车票 ¥1,410，贵 ¥440，快约 9 分钟；利木津巴士到 OCAT 约 50 分钟，¥1,400。",
+    a: "南海机场急行：基本车费 ¥970，约 43 分钟，不需要指定席车票，可以用 ICOCA。Rapi:t 用电子车票 ¥1,410，贵 ¥440，快约 9 分钟；利木津巴士到 OCAT 约 50 分钟，¥1,400。",
   },
   {
     q: "关西机场专车接送值得吗？",
-    a: "带行李的 3 至 4 人通常值得：专车按车计价，而打表出租车到难波含过路费约 ¥23,320，Uber 关西机场到难波过去 12 个月的平均价约 ¥23,339。MK 定额出租车到梅田 ¥16,400 起（过路费另付），需提前预约。1 至 2 人的话，¥970 至 ¥1,900 的列车便宜得多。",
+    a: "3 至 4 人携带行李同行时，通常值得选择专车接送：专车按车计价，而打表出租车到难波含过路费约 ¥23,320，Uber 关西机场到难波过去 12 个月的平均价约 ¥23,339。MK 定额出租车到梅田 ¥16,400 起（过路费另付），需提前预约。1 至 2 人的话，¥970 至 ¥1,900 的列车便宜得多。",
   },
   {
     q: "关西机场的列车运行到几点？",
@@ -317,7 +317,7 @@ const arrivalPrep = [
   withKlookLocale(osakaAirportArrivalPrep[5], LOCALE, {
     label: "日本环球影城周边酒店（环球城）",
     ctaLabel: "在 Klook 查看环球城酒店 →",
-    why: "适合以乐园为主要目的的行程。从环球城站步行到乐园大门约 5 分钟。",
+    why: "适合以乐园为主要目的的行程。从环球城站（Universal City Station）步行到乐园大门约 5 分钟。",
   }),
   withKlookLocale(osakaAirportArrivalPrep[6], LOCALE, {
     label: "大阪美食之旅",
@@ -332,7 +332,7 @@ const arrivalPrep = [
   withKlookLocale(luggageDeliveryCards.osakaAirportTransfer, LOCALE, {
     label: "关西机场行李寄送",
     ctaLabel: "查看行李寄送 →",
-    why: "回程时使用：在大阪或京都的酒店交出行李箱，到关西机场领取，最后一个早上就不用拖着箱子坐车。请在服务商页面确认你的酒店是否在服务范围内，以及交件截止时间。",
+    why: "回程时使用：在大阪或京都的酒店将行李交给寄送服务，到关西机场领取，最后一个早上就不用拖着箱子坐车。请在服务商页面确认你的酒店是否在服务范围内，以及交件截止时间。",
   }),
 ];
 
@@ -440,7 +440,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>从关西机场到难波，最快的是南海 Rapi:t，用 Rapi:t 电子车票最快 34 分钟，¥1,410；最便宜的是南海机场急行，普通车费 ¥970，约 43 分钟。</strong><strong>从关西机场到梅田（大阪站）和新大阪，最快的是 JR HARUKA，用 HARUKA 单程票约 45 至 50 分钟，¥1,900</strong>；利木津巴士到大阪站约 60 分钟，¥1,800。<strong>从伊丹机场到梅田，利木津巴士约 25 至 30 分钟，¥650。</strong>
+          <strong>从关西机场到难波，最快的是南海 Rapi:t，用 Rapi:t 电子车票最快 34 分钟，¥1,410；最便宜的是南海机场急行，基本车费 ¥970，约 43 分钟。</strong><strong>从关西机场到梅田（大阪站）和新大阪，最快的是 JR HARUKA，用 HARUKA 单程票约 45 至 50 分钟，¥1,900</strong>；利木津巴士到大阪站约 60 分钟，¥1,800。<strong>从伊丹机场到梅田，利木津巴士约 25 至 30 分钟，¥650。</strong>
         </p>
         <p className={styles.bodyText}>
           如果要到酒店门口：从关西机场乘打表出租车含过路费到难波约 ¥23,320、到梅田约 ¥24,400；Uber 到难波过去 12 个月的平均价约 ¥23,339；提前预约的 MK 定额出租车到梅田 ¥16,400 起（过路费另付）。深夜抵达时，HARUKA 末班车约 22:16，开往大阪站的末班巴士 0:15（只能无现金支付）。南海、JR 西日本、关西机场和关西机场交通的票价于{RECHECKED}再次核实；伊丹机场巴士于{CHECKED}核实。
@@ -450,7 +450,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>机场 × 目的地</span>
           <h2 className={styles.sectionTitle}>关西机场怎么去大阪市区？</h2>
           <p className={styles.bodyText}>
-            去难波坐 Rapi:t，去梅田、新大阪或京都坐 HARUKA；去 USJ 或带大件行李坐利木津巴士。在下表找到你的抵达机场和酒店区域：第一行是结论，最后一列是深夜抵达时还能坐的交通。
+            去难波坐 Rapi:t，去梅田、新大阪或京都坐 HARUKA；去 USJ 或带大件行李坐利木津巴士。在下表找到你的抵达机场和酒店区域：第一行是结论，最后一列列出深夜抵达时仍可搭乘的交通工具。
           </p>
           <SimpleTable
             head={["机场 → 区域", "最快方式", "车程", "成人票价", "最便宜方式", "深夜抵达"]}
@@ -458,7 +458,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
             boldFirst
           />
           <p className={styles.bodyText} style={note}>
-            最近核实日期：2026-12-11（Rapi:t、南海普通车费、HARUKA、关西机场利木津巴士和关西机场出租车车费表；JR 快速和伊丹机场巴士为 2026-11-23）。均为成人单程票价；HARUKA 票价为 JR 西日本面向持外国护照、短期滞在身份旅客的 HARUKA 单程票，无法在日本境内购买。巴士时间为第 1 航站楼发车时间，道路拥堵时耗时更长；出租车车费为关西机场公布的含过路费大致金额。资料来源：{" "}
+            最近核实日期：2026-12-11（Rapi:t、南海基本车费、HARUKA、关西机场利木津巴士和关西机场出租车车费表；JR 快速和伊丹机场巴士为 2026-11-23）。均为成人单程票价；HARUKA 票价为 JR 西日本面向持外国护照、短期停留（Temporary Visitor）身份旅客的 HARUKA 单程票，无法在日本境内购买。巴士时间为第 1 航站楼发车时间，道路拥堵时耗时更长；出租车车费为关西机场公布的含过路费大致金额。资料来源：{" "}
             {OFFICIAL_SOURCES.map((s, i) => (
               <span key={s.url}>
                 {ext(s.url, s.name)}
@@ -471,7 +471,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
               Klook 关西机场拼车接送到大阪 →
             </KlookLink>
             <KlookLink href={PRIVATE_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              Klook 关西机场专车（任何时间）→
+              Klook 关西机场专车接送（全天服务）→
             </KlookLink>
             <KlookLink href={HARUKA_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               Klook HARUKA 车票 →
@@ -488,7 +488,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
             抵达前要预订什么？
           </h3>
           <p className={styles.bodyText}>
-            座位票和手机上网是出发前要准备好的两件事：HARUKA 单程票不在日本境内销售，而出发前安装好的 eSIM 在巴士乘车处就能用。多人同行或深夜抵达时可以选专车。如果还没订酒店，先按列车来选：{" "}
+            指定席车票和手机上网是出发前要准备好的两件事：HARUKA 单程票不在日本境内销售，而出发前安装好的 eSIM 在巴士乘车处就能用。多人同行或深夜抵达时可以选专车。如果还没订酒店，先按列车来选：{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>大阪住宿区域（英文）</Link>比较了难波（Rapi:t）与梅田、新大阪（HARUKA）。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
@@ -540,10 +540,10 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>最便宜</span>
           <h2 className={styles.sectionTitle}>关西机场到难波最便宜的方式是什么？</h2>
           <p className={styles.bodyText}>
-            最便宜的是南海机场急行：普通车费 ¥970，约 43 分钟，不需要座位票，可以用 ICOCA。Rapi:t 用电子车票 ¥1,410，贵 ¥440，但有对号座位、快约 9 分钟；利木津巴士到 OCAT 约 50 分钟，¥1,400。去梅田最便宜的是 JR 关西机场快速，¥1,210，约 65 至 70 分钟；持 JR Pass 乘坐 HARUKA 不需要额外付费。最近核实日期：2026-12-11，{ext(OFFICIAL_SOURCES[7].url, "南海车费查询")}（关西机场–难波，42.8 公里）、{ext(OFFICIAL_SOURCES[2].url, "关西机场列车信息")}。
+            最便宜的是南海机场急行：基本车费 ¥970，约 43 分钟，不需要指定席车票，可以用 ICOCA。Rapi:t 用电子车票 ¥1,410，贵 ¥440，但有对号座位、快约 9 分钟；利木津巴士到 OCAT 约 50 分钟，¥1,400。去梅田最便宜的是 JR 关西机场快速，¥1,210，约 65 至 70 分钟；持 JR Pass 乘坐 HARUKA 不需要额外付费。最近核实日期：2026-12-11，{ext(OFFICIAL_SOURCES[7].url, "南海车费查询")}（关西机场–难波，42.8 公里）、{ext(OFFICIAL_SOURCES[2].url, "关西机场列车信息")}。
           </p>
           <p className={styles.bodyText}>
-            JR 快速停靠站多，从日根野和天王寺起乘客很多，带大件行李时坐 HARUKA 或巴士更轻松。进入市区后，我们的{" "}
+            JR 快速停靠站多，从日根野及天王寺站开始，车内乘客较多，带大件行李时坐 HARUKA 或巴士更轻松。进入市区后，我们的{" "}
             <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>大阪交通指南（英文）</Link>介绍了地铁和一日券。
           </p>
         </section>
@@ -552,7 +552,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>Uber、出租车与 Klook 接送</span>
           <h2 className={styles.sectionTitle}>关西机场专车接送值得吗？</h2>
           <p className={styles.bodyText}>
-            带行李的 3 至 4 人通常值得：专车按车计价，而打表出租车到难波约 ¥23,320，同一路线 Uber 过去 12 个月的平均价约 ¥23,339。1 至 2 人的话，每人 ¥970 至 ¥1,900 的列车便宜得多；拼车接送价格介于两者之间，并且送到酒店门口。
+            3 至 4 人携带行李同行时，通常值得选择专车接送：专车按车计价，而打表出租车到难波约 ¥23,320，同一路线 Uber 过去 12 个月的平均价约 ¥23,339。1 至 2 人的话，每人 ¥970 至 ¥1,900 的列车便宜得多；拼车接送价格介于两者之间，并且送到酒店门口。
           </p>
           <SimpleTable
             head={["到酒店门口的方式", "价格", "计价方式", "预订", "时间"]}
@@ -667,14 +667,14 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>票价</span>
           <h2 className={styles.sectionTitle}>关西机场到难波的列车票价是多少？</h2>
           <p className={styles.bodyText}>
-            关西机场到难波的 Rapi:t，用南海的 Rapi:t 电子车票成人 ¥1,410（儿童 ¥710），包含车费和普通座；超级座 ¥1,590。到大阪站，JR 关西机场快速 ¥1,210，HARUKA 用 HARUKA 单程票 ¥1,900。
+            关西机场到难波的 Rapi:t，用南海的 Rapi:t 电子车票成人 ¥1,410（儿童 ¥710），包含车费和普通座；超级座位 ¥1,590。到大阪站，JR 关西机场快速 ¥1,210，HARUKA 用 HARUKA 单程票 ¥1,900。
           </p>
           <SimpleTable
             head={["路线", "车票", "成人", "儿童", "资料来源"]}
             rows={fareRows.map((r) => [r.route, r.service, r.adult, r.child, r.source.includes("2026-") ? r.source : `${r.source}，${CHECKED}`])}
           />
           <p className={styles.bodyText} style={note}>
-            JR 西日本的页面注明，2026 年 11 月 1 日及之后售出的车票价格有调整。不用电子车票时，Rapi:t 需要普通车费加成人特急券 ¥700，南海机场急行只需普通车费（2026-12-11 南海车费查询为 ¥970），所以用纸质车票乘坐 Rapi:t 合计 ¥1,670。HARUKA 的正常票价当天无法从 JR 西日本读取，所以本表没有列出。最近核实日期：2026-12-11，{" "}
+            JR 西日本的页面注明，2026 年 11 月 1 日及之后售出的车票价格有调整。不用电子车票时，Rapi:t 需要基本车费加成人特急券 ¥700，南海机场急行只需基本车费（2026-12-11 南海车费查询为 ¥970），所以用纸质车票乘坐 Rapi:t 合计 ¥1,670。HARUKA 的正常票价当天无法从 JR 西日本读取，所以本表没有列出。最近核实日期：2026-12-11，{" "}
             {ext(OFFICIAL_SOURCES[1].url, "南海")}、{ext(OFFICIAL_SOURCES[0].url, "JR 西日本")}、{ext(OFFICIAL_SOURCES[2].url, "关西机场")}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -707,7 +707,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
             如果你符合条件，又要坐 HARUKA，就划算。JR 西日本的 HARUKA 单程票到大阪或新大阪 ¥1,900，到京都 ¥2,700，包含普通车厢的指定席或自由席，不需要另买特急券（{CHECKED}核实）。
           </p>
           <p className={styles.bodyText}>
-            有三项限制。需要外国护照和短期滞在身份。JR 西日本表示这款车票无法在日本境内购买，所以打算到机场再买是行不通的。另外不能在中途车站下车，中途下车会使车票失效。如果当天还要坐其他 JR 列车，也请比较{" "}
+            有三项限制。需要外国护照和短期停留（Temporary Visitor）身份。JR 西日本表示这款车票无法在日本境内购买，因此无法等到抵达机场后才购买。另外不能在中途车站下车，如在中途车站出站，车票即告失效。如果当天还要坐其他 JR 列车，也请比较{" "}
             <Link href="/zh-cn/guides/attractions/kansai-area-pass" style={linkStyle}>JR 关西地区周游券</Link>（1 日 ¥2,700，3 日 ¥5,500）的价格，它可以乘坐 HARUKA 的自由席，并可预订 2 次指定席。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -741,14 +741,14 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>两座机场之间</span>
           <h2 className={styles.sectionTitle}>关西机场怎么去伊丹机场？</h2>
           <p className={styles.bodyText}>
-            有，直达利木津巴士：从第 1 航站楼约 1 小时 10 至 15 分钟，成人 ¥2,200。班次不多，第 1 航站楼每天只有 8 班，所以请先对照你的航班时间确认。
+            可搭乘直达利木津巴士：从第 1 航站楼约 1 小时 10 至 15 分钟，成人 ¥2,200。班次不多，第 1 航站楼每天只有 8 班，所以请先对照你的航班时间确认。
           </p>
           <SimpleTable
             head={["关西机场到伊丹机场巴士", `${CHECKED}核实`]}
             rows={itamiBusRows.map((r) => [r.item, r.value])}
           />
           <p className={styles.bodyText} style={note}>
-            关西机场交通时刻表。部分班次由阪急观光巴士运营。第 1 航站楼 12:00 至 14:50 之间没有班次，请留意空档。出发前请在运营公司的时刻表上确认时间。
+            关西机场交通时刻表。部分班次由阪急观光巴士运营。第 1 航站楼 12:00 至 14:50 之间没有班次，请留意这段时间没有巴士班次。出发前请在运营公司的时刻表上确认时间。
           </p>
         </section>
 
@@ -771,10 +771,10 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>IC 卡</span>
           <h2 className={styles.sectionTitle}>在机场可以使用 ICOCA 吗？</h2>
           <p className={styles.bodyText}>
-            可以。ICOCA 可以支付 JR 关西机场快速和机场出发的南海列车车费，JR 西日本表示它可以在日本全国的铁路和巴士使用。不过 HARUKA 和 Rapi:t 在车费之外仍需要座位票。
+            可以。ICOCA 可以支付 JR 关西机场快速和机场出发的南海列车车费，JR 西日本表示它可以在日本全国的铁路和巴士使用。不过 HARUKA 和 Rapi:t 在车费之外仍需要指定席车票。
           </p>
           <p className={styles.bodyText}>
-            JR 西日本在关西机场站的 JR 售票处出售面向游客设计的 ICOCA，¥2,000，含 ¥500 押金；需要外国护照和短期滞在身份，每人限购一张。最近核实日期：2026-11-23，{" "}
+            JR 西日本在关西机场站的 JR 售票处出售面向游客设计的 ICOCA，¥2,000，含 ¥500 押金；需要外国护照和短期停留（Temporary Visitor）身份，每人限购一张。最近核实日期：2026-11-23，{" "}
             {ext("https://www.westjr.co.jp/global/en/howto/icoca/", "JR 西日本 ICOCA 页面")}。充值方法和其他可用范围请看我们的{" "}
             <Link href="/zh-cn/guides/transport/ic-cards-japan" style={linkStyle}>日本 IC 卡指南</Link>。
           </p>
@@ -869,7 +869,7 @@ export default function ZhCnOsakaAirportTransferPage({ updated }: { updated: Pag
 
         <KlookStayAreas
           heading="住在哪里往返机场最方便？"
-          intro="从关西机场出发，按酒店位置就能分清：Rapi:t 服务大阪的一边，HARUKA 服务另一边，停靠酒店附近的那趟通常就是对的选择。如果还没订房，选下列区域之一，抵达和回程的交通都能一并定下来。"
+          intro="从关西机场出发，按酒店位置就能分清：Rapi:t 和 HARUKA 分别服务大阪市内不同区域，通常选择停靠酒店附近车站的列车即可。如果还没订房，选下列区域之一，抵达和回程的交通都能一并定下来。"
           areas={stayAreas}
         />
 

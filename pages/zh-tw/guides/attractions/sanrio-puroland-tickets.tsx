@@ -124,13 +124,13 @@ const ticketTypeRows = [
     where: "售票櫃檯，開園前 30 分鐘至閉園前 90 分鐘",
   },
   {
-    ticket: "Afternoon Passport（午後護照，14:00 起入園）",
+    ticket: "Afternoon Passport（下午護照，14:00 起入園）",
     price: "成人 ¥2,800–¥4,600，兒童與長者 ¥2,500–¥4,300",
     where: "官方 e-Passport 或售票櫃檯",
   },
   {
     ticket: "代理商門票（Klook、KKday、MyRealTrip）",
-    price: "代理商針對您造訪日期的售價，結帳時顯示",
+    price: "代理商針對您入園日期的售價，結帳時顯示",
     where: "puroland.jp 海外旅客頁面列為銷售合作夥伴；門票相關問題請洽代理商",
   },
   {
@@ -146,7 +146,7 @@ const ticketTypeRows = [
   {
     ticket: "園內 PUROPASS（劇場、遊船、角色見面會）",
     price: "以當天園內標示的價格為準",
-    where: "造訪當天在彩虹樂園內販售",
+    where: "入園當天在彩虹樂園內販售",
   },
   {
     ticket: "VIP Tours（VIP 導覽：專屬導覽員、優先通道、遊行座位、餐點）",
@@ -205,7 +205,7 @@ const hoursRows = [
   {
     period: "重點整理",
     weekday: "9:00–10:00 開園，17:00 或 18:00 閉園",
-    weekend: "1 月前為 8:30–18:00，2 月起為 10:00–18:00",
+    weekend: "1 月底前為 8:30–18:00，2 月起為 10:00–18:00",
   },
   {
     period: "2026 年 12 月 7 日–27 日",
@@ -240,7 +240,7 @@ const hoursRows = [
   },
   {
     period: "交通",
-    weekday: "多摩中心站（京王線、小田急線、多摩單軌電車）步行 5 分鐘",
+    weekday: "多摩中心站（京王線、小田急線、多摩單軌列車）步行 5 分鐘",
     weekend: "從新宿搭京王線特急約 30 分鐘",
   },
 ];
@@ -248,8 +248,8 @@ const hoursRows = [
 const bookingRows = [
   {
     route: "官方 e-Passport：首選",
-    when: "造訪日期前在 puroland.jp 購買（需 Sanrio+ 帳號），比當天售票櫃檯價格便宜 ¥100",
-    rule: "唯一包含入園預約的護照。須指定日期；前一天前可取消",
+    when: "入園日期前在 puroland.jp 購買（需 Sanrio+ 帳號），比當天售票櫃檯價格便宜 ¥100",
+    rule: "唯一包含入園預約的護照。須指定日期；最晚可於入園前一天取消",
   },
   {
     route: "Klook 電子憑證＋入園預約",
@@ -264,7 +264,7 @@ const bookingRows = [
   {
     route: "當天售票櫃檯",
     when: "開園前 30 分鐘至閉園前 90 分鐘",
-    rule: "仍需入園預約；開園前後會追加當天名額，額滿為止",
+    rule: "仍需入園預約；開園前後會加開當天的預約名額，額滿為止",
   },
   {
     route: "PUROPASS 優先券",
@@ -311,7 +311,7 @@ const accessRows = [
   },
   {
     from: "立川",
-    route: "搭多摩單軌電車到多摩中心站",
+    route: "搭多摩單軌列車到多摩中心站",
     time: "約 23 分鐘，再步行 5 分鐘",
     fare: "—",
   },
@@ -331,7 +331,7 @@ const dayPlanRows = [
   },
   {
     slot: "上午，開園至 13:00 左右",
-    plan: "KAWAII KABUKI 9:45 → 遊行 11:00 → beyond words 12:15；開園時先領取角色見面會的數位號碼牌",
+    plan: "KAWAII KABUKI 9:45 → 遊行 11:00 → beyond words 12:15；開園時先領取角色見面會的電子號碼牌",
     ticket: "一日護照",
   },
   {
@@ -353,7 +353,7 @@ const whoFor = [
   },
   {
     title: "適合 Afternoon Passport 的情況",
-    desc: "您要把彩虹樂園排進其他行程之間，或帶著撐不了一整天的幼兒同行時。自 14:00 起入園，成人 ¥2,800 起，比最便宜的全天票便宜約 ¥1,000。",
+    desc: "您要把彩虹樂園排進其他行程之間，或與無法在園內待上一整天的幼兒同行時。自 14:00 起入園，成人 ¥2,800 起，比最便宜的全天票便宜約 ¥1,000。",
   },
   {
     title: "適合改日期的情況",
@@ -363,12 +363,12 @@ const whoFor = [
 
 const steps = [
   {
-    title: "查看造訪當天的價格",
+    title: "查看入園當天的價格",
     desc: `彩虹樂園不是單一定價，而是以營業日曆公布每天的價格：成人一日護照為 ¥3,900–¥6,900，熱門期間有些較低的價格根本不會出現。請先打開營業日曆，再進入購票頁面。${CHECKED}確認。`,
   },
   {
     title: "購買護照：官方 e-Passport 或 Klook",
-    desc: "園方推薦比售票櫃檯便宜的自家 e-Passport，也是唯一內含入園預約的護照；需要 Sanrio+ 帳號，前一天前可取消。Klook 販售相同的入園門票，提供中文結帳畫面與電子票，日本網站無法使用海外發行的信用卡付款時很有幫助。",
+    desc: "園方推薦比售票櫃檯便宜的自家 e-Passport，也是唯一內含入園預約的護照；需要 Sanrio+ 帳號，最晚可於入園前一天取消。Klook 販售相同的入園門票，提供中文結帳畫面與電子票，日本網站無法使用海外發行的信用卡付款時很有幫助。",
   },
   {
     title: "若不是官方 e-Passport，請登記入園預約",
@@ -399,7 +399,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "三麗鷗彩虹樂園門票需要提前購買嗎？",
-    a: `實際上需要：入園除了護照，還需要造訪當天的入園預約，沒有預約會被拒絕入園。售票櫃檯在開園前 30 分鐘至閉園前 90 分鐘仍販售當日票，但當天的入園預約只在尚有名額時開放。${CHECKED}於 puroland.jp 確認。`,
+    a: `實際上需要：入園除了護照，還需要入園當天的入園預約，沒有預約會被拒絕入園。售票櫃檯在開園前 30 分鐘至閉園前 90 分鐘仍販售當日票，但當天的入園預約只在尚有名額時開放。${CHECKED}於 puroland.jp 確認。`,
   },
 ];
 
@@ -409,14 +409,14 @@ const answerCards: KlookSameDayCard[] = [
     label: "新宿周邊飯店",
     ctaLabel: "在 Klook 查看新宿飯店 →",
     url: SHINJUKU_HOTELS_URL,
-    why: "往京王多摩中心站的京王線特急從新宿發車，約 30 分鐘，住在新宿就能從住處附近的車站出發，趕上 8:30 或 9:30 開園。",
+    why: "往京王多摩中心站的京王線特急從新宿發車，約 30 分鐘，住在新宿，從飯店附近的車站搭車就很方便，趕上 8:30 或 9:30 開園。",
   },
   {
     kind: "eSIM",
     label: "Klook 日本 eSIM",
     ctaLabel: "查看 Klook eSIM →",
     url: ESIM_URL,
-    why: "在彩虹樂園，表演時間、角色見面會的數位號碼牌與當天的入園預約名額都要用手機查看，所以園內也需要行動數據，不能只靠飯店 Wi-Fi。",
+    why: "在彩虹樂園，表演時間、角色見面會的電子號碼牌與當天的入園預約名額都要用手機查看，所以園內也需要行動數據，不能只靠飯店 Wi-Fi。",
   },
 ];
 
@@ -498,7 +498,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <p className={styles.eyebrow}>{updatedLabel}更新</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            三麗鷗彩虹樂園（Sanrio Puroland）各種門票的 2026 年官方價格、優先入場券 PUROPASS 能做什麼、要線上買還是現場買，以及一趟需要多少時間。
+            三麗鷗彩虹樂園（Sanrio Puroland）各種門票的 2026 年官方價格、優先入場券 PUROPASS 能做什麼、要線上買還是現場買，以及建議安排多少遊玩時間。
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel}更新`, "官方價格", "室內樂園"].map((t) => (
@@ -513,7 +513,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
       <div className={styles.content}>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            2026 年三麗鷗彩虹樂園門票，成人一日護照 ¥3,900–¥6,900，兒童（3–17 歲）與長者（65 歲以上）¥2,800–¥5,800，依官方營業日曆上的造訪日期而定。線上購買的官方 e-Passport 比現場價格便宜 ¥100，並包含每位旅客都需要的入園預約；當天在現場購買的門票則仍需入園預約，而名額可能已經額滿。免排隊的優先入場券是在護照之外加購的 PUROPASS 優先入場，每人 ¥1,500；約 4 小時可看一場遊行與兩齣劇場表演。12 月 7 日（一）營業時間為 {OPEN_TODAY}。以上為官方資訊，{CHECKED}確認。
+            2026 年三麗鷗彩虹樂園門票，成人一日護照 ¥3,900–¥6,900，兒童（3–17 歲）與長者（65 歲以上）¥2,800–¥5,800，依官方營業日曆上的入園日期而定。線上購買的官方 e-Passport 比現場價格便宜 ¥100，並包含每位旅客都需要的入園預約；當天在現場購買的門票則仍需入園預約，但預約名額可能已滿。免排隊的優先入場券是在護照之外加購的 PUROPASS 優先入場，每人 ¥1,500；約 4 小時可看一場遊行與兩齣劇場表演。12 月 7 日（一）營業時間為 {OPEN_TODAY}。以上為官方資訊，{CHECKED}確認。
           </p>
         </section>
 
@@ -521,7 +521,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
           <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-            在 Klook 查看造訪當天的三麗鷗彩虹樂園門票 →
+            在 Klook 查看入園當天的三麗鷗彩虹樂園門票 →
           </KlookLink>
           <GygCompareButton slug={GYG_SLUG} listing={gygSanrioPuroland} />
         </div>
@@ -552,7 +552,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>重點：</strong>價格由日期決定，而不是由販售管道決定。請打開彩虹樂園的營業日曆，若可以的話把造訪日改到較便宜的日子，每位成人最多可省 ¥3,000。出發前先買好護照；若不是已含入園預約的官方 e-Passport，請登記同一天的入園預約，沒有預約會被拒絕入園。{CHECKED}於 puroland.jp 確認。
+              <strong>重點：</strong>價格由日期決定，而不是由販售管道決定。請先查看彩虹樂園的營業日曆，若行程允許，可改在票價較低的日期入園，每位成人最多可省 ¥3,000。出發前先買好入園護照；若不是已含入園預約的官方 e-Passport，請另外預約當天入園，沒有預約會被拒絕入園。{CHECKED}於 puroland.jp 確認。
             </p>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ marginTop: "1rem" }}>
               在 Klook 查看三麗鷗彩虹樂園門票 →
@@ -564,10 +564,10 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>票價</span>
           <h2 className={styles.sectionTitle}>三麗鷗彩虹樂園門票多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            現場購買的成人一日護照為 ¥3,900–¥6,900，兒童與長者一日護照為 ¥2,800–¥5,800，依造訪日期而定；從優先入場券 PUROPASS 到 VIP 導覽，其他商品都是在護照之外加購。
+            現場購買的成人一日護照為 ¥3,900–¥6,900，兒童與長者一日護照為 ¥2,800–¥5,800，依入園日期而定；從優先入場券 PUROPASS 到 VIP 導覽，其他商品都是在護照之外加購。
           </p>
           <Table
-            head={["票種", "官方價格區間", "購買地點"]}
+            head={["票種", "官方價格區間", "購買管道"]}
             rows={ticketTypeRows.map((r) => [r.ticket, r.price, r.where])}
           />
           <LastChecked
@@ -581,7 +581,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              在 Klook 查看造訪當天的三麗鷗彩虹樂園門票 →
+              在 Klook 查看入園當天的三麗鷗彩虹樂園門票 →
             </KlookLink>
           </div>
           <p className={styles.bodyText} style={{ margin: "1.5rem 0 1rem" }}>
@@ -600,7 +600,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            年間護照 18 歲以上為 ¥23,000（數位）或 ¥25,000（卡片），兒童為 ¥12,000 或 ¥14,000，部分日期不適用。20 人以上的團體適用團體價格。
+            年票（年間護照） 18 歲以上為 ¥23,000（數位）或 ¥25,000（卡片），兒童為 ¥12,000 或 ¥14,000，部分日期不適用。20 人以上的團體適用團體價格。
           </p>
         </section>
 
@@ -622,11 +622,11 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
             ]}
           />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            以上為 2026 年 12 月 7 日至 2027 年 2 月 28 日成人一日護照的價格區間。e-Passport 需要 Sanrio+ 帳號；優惠券限在售票櫃檯購買一次一日護照或午後護照時使用，不可與其他優惠券併用。若日文結帳畫面無法使用海外發行的信用卡付款，Klook 電子憑證是可用的選擇。
+            以上為 2026 年 12 月 7 日至 2027 年 2 月 28 日成人一日護照的價格區間。e-Passport 需要 Sanrio+ 帳號；優惠券限在售票櫃檯購買一次一日護照或下午護照時使用，不可與其他優惠券併用。若日文結帳畫面無法使用海外發行的信用卡付款，可改用 Klook 購買電子票券。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              比較造訪當天的 Klook 價格 →
+              比較入園當天的 Klook 價格 →
             </KlookLink>
           </div>
         </section>
@@ -637,7 +637,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>營業時間</span>
           <h2 className={styles.sectionTitle}>三麗鷗彩虹樂園的營業時間是幾點？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            三麗鷗彩虹樂園依日期在 8:30–10:00 之間開園，17:00 或 18:00 閉園：至 2027 年 1 月，週末與國定假日為 8:30–18:00，2 月起改為 10:00 開園。部分週三與週四休園，購票前請先確認日期。
+            三麗鷗彩虹樂園依日期在 8:30–10:00 之間開園，17:00 或 18:00 閉園：截至 2027 年 1 月底，週末與國定假日為 8:30–18:00，2 月起改為 10:00 開園。部分週三與週四休園，購票前請先確認日期。
           </p>
           <Table head={["期間", "平日", "週末與國定假日"]} rows={hoursRows.map((r) => [r.period, r.weekday, r.weekend])} />
           <LastChecked
@@ -655,7 +655,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>購票</span>
           <h2 className={styles.sectionTitle}>三麗鷗彩虹樂園門票需要提前購買嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            入園預約需要提前辦理：沒有造訪當天的入園預約，即使持有護照也會被拒絕入園。售票櫃檯當天仍販售護照，但當天的入園預約只在尚有名額時開放，請在出發前購票；官方 e-Passport 一次購買就能兩者都完成。
+            入園預約需要提前辦理：沒有入園當天的入園預約，即使持有護照也會被拒絕入園。售票櫃檯當天仍販售護照，但當天的入園預約只在尚有名額時開放，請在出發前購票；官方 e-Passport 一次購買就能兩者都完成。
           </p>
           <Table
             head={["購票方式", "時機", "取消與入園規定"]}
@@ -714,7 +714,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>人潮</span>
           <h2 className={styles.sectionTitle}>三麗鷗彩虹樂園什麼時候人最多？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            看價格日曆最準：彩虹樂園依預估入園人數為每天定價，所以價格接近區間上限的日子，就是園方預估人最多的日子。
+            查看票價日曆最準確：彩虹樂園依預估入園人數為每天定價，所以價格接近區間上限的日子，就是園方預估人最多的日子。
           </p>
           <Table head={["跡象", "代表什麼", "怎麼做"]} rows={busyRows.map((r) => [r.signal, r.meaning, r.action])} />
           <LastChecked
@@ -728,7 +728,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <section className={styles.whoForSection}>
           <span className={styles.sectionLabel}>護照怎麼選</span>
-          <h2 className={styles.sectionTitle}>一日護照、午後護照，還是改日期？</h2>
+          <h2 className={styles.sectionTitle}>一日護照、下午護照，還是改日期？</h2>
           <div className={styles.whoForGrid}>
             {whoFor.map((item) => (
               <div key={item.title} className={styles.whoForCard}>
@@ -745,7 +745,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>交通</span>
           <h2 className={styles.sectionTitle}>從新宿怎麼去三麗鷗彩虹樂園？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            從新宿搭往橋本的京王線特急到京王多摩中心站，約 30 分鐘，IC 卡 ¥356，再步行約 5 分鐘到樂園。小田急線與多摩單軌電車也停靠多摩中心站。
+            從新宿搭往橋本的京王線特急到京王多摩中心站，約 30 分鐘，IC 卡 ¥356，再步行約 5 分鐘到樂園。小田急線與多摩單軌列車也停靠多摩中心站。
           </p>
           <Table
             head={["出發地", "路線", "所需時間", "票價（成人）"]}
@@ -775,9 +775,9 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
         </section>
 
         <KlookTripPrep
-          label="同一天一起預訂"
+          label="同趟旅程一起預訂"
           heading="去彩虹樂園的那天，還值得預訂什麼？"
-          intro="彩虹樂園是在多摩中心室內度過的半天，剩下要預訂的是住宿地點與另外半天的行程。"
+          intro="彩虹樂園可安排為多摩中心的半日室內行程，接下來可安排住宿及剩餘半天的行程。"
           items={tripPrepItems}
         />
 
@@ -785,7 +785,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>所需時間</span>
           <h2 className={styles.sectionTitle}>三麗鷗彩虹樂園需要玩多久？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            約 4 小時可看一場遊行與兩齣劇場表演（KAWAII KABUKI 與 beyond words）；兩場遊行都想看，請待一整天。以下時間為 2026 年 12 月 7 日（一，營業 9:00–18:00）與 12 月 12 日（六，8:30–18:00）的官方節目表，兩天的表演時間相同。表演時間依日期而異，請查看造訪當天的節目表。
+            約 4 小時可看一場遊行與兩齣劇場表演（KAWAII KABUKI 與 beyond words）；兩場遊行都想看，請待一整天。以下時間為 2026 年 12 月 7 日（一，營業 9:00–18:00）與 12 月 12 日（六，8:30–18:00）的官方節目表，兩天的表演時間相同。表演時間依日期而異，請查看入園當天的節目表。
           </p>
           <Table
             head={["停留時間", "可安排的內容（2026 年 12 月 7 日、12 日節目表）", "門票"]}
@@ -798,7 +798,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>大人</span>
           <h2 className={styles.sectionTitle}>大人去三麗鷗彩虹樂園值得嗎？</h2>
           <p className={styles.bodyText}>
-            如果您喜歡 Hello Kitty（凱蒂貓）等三麗鷗角色，就值得：一整天以劇場表演、遊行與角色見面會為主，而不是刺激的遊樂設施，而且全部在室內。18–64 歲的成人要付 ¥3,900–¥6,900 的一日護照全額，想壓低花費，請選平日或 Afternoon Passport。
+            如果您喜歡 Hello Kitty（凱蒂貓）等三麗鷗角色，就值得：一整天以劇場表演、遊行與角色見面會為主，而不是刺激的遊樂設施，而且全部在室內。18–64 歲的成人要付 ¥3,900–¥6,900 的一日護照全額，想節省費用，請選平日或 Afternoon Passport。
           </p>
           <p className={styles.bodyText}>
             室內設施也讓它成為雨天改行程時的首選。如果旅程只安排一天東京的樂園，
@@ -817,7 +817,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <KlookTourPicks
           heading="彩虹樂園那天的另外半天"
-          intro="依商品頁面的估計，彩虹樂園約需 3–5 小時，一天大半仍有空檔，而且這兩項都能用購買護照的同一個 Klook 帳號預訂。如果這趟旅程以角色樂園而非寺廟為主，練馬的哈利波特影城是東京最接近的第二選擇。"
+          intro="依商品頁面的估計，彩虹樂園約需 3–5 小時，當天仍有時間安排其他行程，而且這兩項都能用購買護照的同一個 Klook 帳號預訂。如果這趟旅程以角色樂園而非寺廟為主，練馬的哈利波特影城是東京另一個類似的主題樂園選擇。"
           tours={tourPicks}
         />
 
@@ -877,7 +877,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
 
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>出發前先買好護照</h2>
+            <h2 className={styles.ctaBannerTitle}>出發前先買好入園護照</h2>
             <p className={styles.ctaBannerDesc}>
               Klook 以中文結帳畫面與電子票販售三麗鷗彩虹樂園門票，日本景點網站無法使用您的信用卡付款時很實用。別忘了登記同一天的入園預約。
             </p>

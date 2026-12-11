@@ -100,11 +100,11 @@ const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>{label}</a>
 );
 
-/** 표 1: 공항 × 목적지. 가장 빠른 방법, 소요 시간, 요금, 가장 저렴한 방법, 늦은 도착. 첫 줄이 결론입니다. */
+/** 표 1: 공항 × 목적지. 가장 빠른 방법, 소요 시간, 요금, 가장 저렴한 방법, 늦게 도착하는 경우. 첫 줄이 결론입니다. */
 const answerRows = [
   { route: "결론", fastest: "난바: 라피트 · 우메다, 신오사카, 교토: 하루카 · USJ: 버스 · 이타미 공항에서: 버스", time: "34~75분", fare: "¥1,410~¥2,700", cheapest: "난바: 난카이 공항급행 ¥970 · 우메다: JR 쾌속 ¥1,210 · 이타미 공항: 버스 ¥650", late: "자정 이후 버스는 오사카역행(0:15)뿐. 그 외에는 미리 예약한 차량이나 택시" },
   { route: "간사이 공항 → 난바 / 신사이바시", fastest: "난카이 라피트", time: "최단 34분", fare: "¥1,410(디지털 티켓)", cheapest: "난카이 공항급행, ¥970, 약 43분", late: "OCAT행 막차 21:25, 심야 버스는 운행 중단, 택시 약 ¥23,320" },
-  { route: "간사이 공항 → 우메다 / 오사카역", fastest: "JR 하루카", time: "약 45~50분", fare: "¥1,900(HARUKA 편도)", cheapest: "JR 간사이공항 쾌속, ¥1,210, 약 65~70분", late: "가능: 버스 23:45(¥1,800), 0:15(¥2,700, 현금 불가)" },
+  { route: "간사이 공항 → 우메다 / 오사카역", fastest: "JR 하루카", time: "약 45~50분", fare: "¥1,900(HARUKA 편도)", cheapest: "JR 간사이공항 쾌속, ¥1,210, 약 65~70분", late: "가능: 버스 23:45(¥1,800), 0:15(¥2,700, 현금 결제 불가)" },
   { route: "간사이 공항 → 신오사카", fastest: "JR 하루카", time: "약 50분", fare: "¥1,900(HARUKA 편도)", cheapest: "JR 하루카, ¥1,900", late: "하루카 막차 약 22:16, 택시 약 ¥25,480" },
   { route: "간사이 공항 → 유니버설 스튜디오 재팬", fastest: "리무진 버스", time: "약 1시간 10분", fare: "¥1,800", cheapest: "리무진 버스, ¥1,800", late: "제1터미널 막차 17:10, 택시 약 ¥21,970" },
   { route: "간사이 공항 → 교토", fastest: "JR 하루카", time: "약 75분", fare: "¥2,700(HARUKA 편도)", cheapest: "JR 하루카, ¥2,700(버스 ¥2,800)", late: "하루카 막차 약 22:16, 버스 막차 23:20" },
@@ -117,8 +117,8 @@ const answerRows = [
 const doorRows = [
   { mode: "결론", price: "1~2명: 열차. 짐이 있는 3~4명: 차량 1대당 요금인 정액 택시나 전용 차량", per: "—", book: "출국 전에 차량 예약", hours: "0:15 이후: 전용 차량이나 택시" },
   { mode: "우버(간사이 공항 → 난바)", price: "약 ¥23,339, 우버의 최근 12개월 평균이며 고정 요금이 아님", per: "차량 1대당", book: "도착 후 앱에서", hours: "시간 제한 없음, 주변 차량 상황에 따라" },
-  { mode: "미터 요금 택시", price: "난바(주오구) 약 ¥23,320, 우메다(기타구) 약 ¥24,400, 통행료 포함", per: "차량 1대당", book: "택시 승강장, 예약 불필요", hours: "밤새 운행, 22:00~5:00 20% 할증" },
-  { mode: "정액 택시(MK)", price: "오사카 우메다까지 ¥16,400부터, 고속도로 통행료 별도", per: "차량 1대당", book: "예약 필수", hours: "24시간 예약 전화" },
+  { mode: "미터기 요금 택시", price: "난바(주오구) 약 ¥23,320, 우메다(기타구) 약 ¥24,400, 통행료 포함", per: "차량 1대당", book: "택시 승강장, 예약 불필요", hours: "심야에도 운행, 22:00~5:00 20% 할증" },
+  { mode: "정액 택시(MK)", price: "오사카 우메다까지 ¥16,400부터, 고속도로 통행료 별도", per: "차량 1대당", book: "예약 필수", hours: "24시간 전화 예약 가능" },
   { mode: "합승 픽업(클룩)", price: "클룩에서 가격 확인", per: "1인당", book: "출국 전에", hours: "픽업 시간은 상품 페이지에서" },
   { mode: "합승 셔틀(그린 토마토)", price: "¥8,800", per: "1인당, 짐 2개", book: "최소 2일 전", hours: "5:00~20:30 도착 편만" },
   { mode: "전용 차량(클룩)", price: "클룩에서 가격 확인", per: "차량 1대당", book: "출국 전에", hours: "24시간 서비스로 안내" },
@@ -126,7 +126,7 @@ const doorRows = [
 
 const kixOptions = [
   { option: "난카이 라피트, 난바행", time: "34~38분", price: "디지털 티켓 ¥1,410", bestFor: "난바, 도톤보리" },
-  { option: "난카이 공항급행, 난바행", time: "약 43분", price: "일반 운임 ¥970", bestFor: "좌석 티켓 없이 난바" },
+  { option: "난카이 공항급행, 난바행", time: "약 43분", price: "일반 운임 ¥970", bestFor: "지정석 승차권 없이 난바" },
   { option: "JR 하루카, 덴노지행", time: "약 30분", price: "할인 ¥1,600", bestFor: "덴노지, 아베노" },
   { option: "JR 하루카, 오사카역행", time: "약 45~50분", price: "할인 ¥1,900", bestFor: "우메다" },
   { option: "JR 간사이공항 쾌속, 오사카역행", time: "약 65~70분", price: "¥1,210", bestFor: "저렴하게 우메다, ICOCA" },
@@ -135,7 +135,7 @@ const kixOptions = [
   { option: "리무진 버스, 오사카역행", time: "약 60분", price: "¥1,800", bestFor: "무거운 짐, 우메다" },
   { option: "리무진 버스, 우에혼마치행", time: "약 55분", price: "¥1,800", bestFor: "우에혼마치, 신사이바시" },
   { option: "전용 차량(클룩)", time: "호텔 앞까지", price: "차량 1대당, 클룩에서 확인", bestFor: "가족, 단체" },
-  { option: "미터 요금 택시, 오사카 기타구행", time: "약 50분", price: "통행료 포함 약 ¥24,400", bestFor: "단체, 호텔 앞까지" },
+  { option: "미터기 요금 택시, 오사카 기타구행", time: "약 50분", price: "통행료 포함 약 ¥24,400", bestFor: "단체, 호텔 앞까지" },
 ];
 
 const fareRows = [
@@ -174,11 +174,11 @@ const lateRows = [
   { option: "JR 하루카", last: "간사이 공항 약 22:16", note: "오사카역 약 23:03 도착." },
   { option: "리무진 버스, 난바(OCAT)행", last: "제1터미널 약 21:25", note: "¥1,400." },
   { option: "리무진 버스, 교토행", last: "제1터미널 약 23:20", note: "¥2,800." },
-  { option: "리무진 버스, 오사카역행", last: "제1터미널 23:45", note: "¥1,800, 일반 요금으로 타는 마지막 버스입니다." },
+  { option: "리무진 버스, 오사카역행", last: "제1터미널 23:45", note: "¥1,800, 일반 요금이 적용되는 마지막 버스입니다." },
   { option: "심야 버스, 오사카역행", last: "제1터미널 0:15", note: "오사카역 약 1:13 도착. 성인 ¥2,700, 어린이 ¥1,350(11월 23일 확인). 현금은 받지 않으며, 만석이어도 추가 버스는 운행하지 않습니다." },
   { option: "전용 차량(클룩)", last: "사전 예약 시 시간 제한 없음", note: "클룩은 간사이 공항 전용 차량을 24시간 서비스로 안내합니다. 차량 1대당 요금이며 출국 전에 예약합니다." },
   { option: "심야 버스, 난카이 난바행", last: "운행 중단", note: "간사이 공항 교통은 이 노선을 운행하지 않는다고 안내합니다." },
-  { option: "택시", last: "밤새 운행", note: "간사이 공항의 요금 안내 페이지에 따르면 22:00~5:00에는 20%가 할증됩니다." },
+  { option: "택시", last: "심야에도 운행", note: "간사이 공항의 요금 안내 페이지에 따르면 22:00~5:00에는 20%가 할증됩니다." },
 ];
 
 const harukaVsRapitRows = [
@@ -192,26 +192,26 @@ const harukaVsRapitRows = [
 ];
 
 const destinationRows = [
-  { dest: "난바(도톤보리, 신사이바시)", pick: "난카이 라피트", note: "최단 34분 직행이며 환승이 없습니다." },
-  { dest: "우메다 / 오사카역", pick: "하루카", note: "약 45분 직행입니다. 리무진 버스는 약 60분 걸립니다." },
+  { dest: "난바(도톤보리, 신사이바시)", pick: "난카이 라피트", note: "환승 없이 최단 34분 만에 도착합니다." },
+  { dest: "우메다 / 오사카역", pick: "하루카", note: "환승 없이 약 45분이 걸립니다. 리무진 버스는 약 60분 걸립니다." },
   { dest: "덴노지", pick: "하루카", note: "JR 하루카로 약 30분 직행입니다." },
   { dest: "신오사카", pick: "하루카", note: "약 50분 직행으로, 신칸센으로 갈아탈 때 좋습니다." },
   { dest: "우에혼마치", pick: "리무진 버스", note: "열차 환승 없이 약 55분, ¥1,800입니다." },
-  { dest: "교토", pick: "하루카", note: "환승 없이 약 75분 직행입니다(할인 편도 ¥2,700, 또는 JR 패스로 이용)." },
+  { dest: "교토", pick: "하루카", note: "환승 없이 약 75분이 걸립니다(할인 편도 ¥2,700, 또는 JR 패스로 이용)." },
 ];
 
 const harukaPoints = [
   {
     title: "JR 패스로 탈 수 있습니다",
-    desc: "하루카는 JR 서일본이 운행하는 열차로 재팬 레일 패스로 이용할 수 있습니다. 패스 소지자는 간사이공항역의 JR 매표소에서 좌석을 예약할 수 있으며, JR 서일본은 매표소 운영 시간을 오전 5:30~오후 11:00로 안내합니다.",
+    desc: "하루카는 JR 서일본이 운행하는 열차로 재팬 레일 패스로 이용할 수 있습니다. 패스 소지자는 간사이공항역의 JR 매표소에서 좌석을 예약할 수 있으며, JR 서일본은 매표소 운영 시간을 오전 5:30~오후 11:00으로 안내합니다.",
   },
   {
     title: "오사카, 교토, 신오사카까지 직행",
-    desc: "하루카는 간사이 공항에서 덴노지(약 30분), 오사카역(약 45~50분), 신오사카(약 50분), 교토(약 75분)까지 직행합니다. 교토까지 가거나 신오사카에서 신칸센을 탄다면 같은 좌석에 앉은 채로 이동할 수 있습니다.",
+    desc: "하루카는 간사이 공항에서 덴노지(약 30분), 오사카역(약 45~50분), 신오사카(약 50분), 교토(약 75분)까지 직행합니다. 교토까지 가거나 신오사카에서 신칸센을 탄다면 열차를 갈아타지 않고 이동할 수 있습니다.",
   },
   {
     title: "외국인 여행자용 할인 편도 티켓",
-    desc: "JR 서일본의 HARUKA 편도 티켓은 외국 여권을 소지하고 단기 체류 자격으로 입국하는 여행자용입니다. JR 서일본은 일본 국내에서는 살 수 없다고 안내하므로 출국 전에 준비하세요. ICOCA 카드는 역 매표기에서 따로 사야 합니다.",
+    desc: "JR 서일본의 HARUKA 편도 티켓은 외국 여권을 소지하고 단기 체류 자격으로 입국하는 여행자용입니다. JR 서일본은 일본 국내에서는 살 수 없다고 안내하므로 출국 전에 준비하세요. ICOCA 카드는 역 자동발매기에서 따로 사야 합니다.",
   },
   {
     title: "낮에는 30~40분 간격으로 운행",
@@ -226,18 +226,18 @@ const rapiTPoints = [
   },
   {
     title: "JR 패스로는 탈 수 없습니다",
-    desc: "라피트는 JR이 아닌 난카이 민영 철도가 운행하므로 JR 패스를 사용할 수 없습니다. 난카이는 승차 운임과 특급권을 합친 라피트 디지털 티켓을 판매하며, 선택한 날짜 하루에만 유효합니다. 사용하지 않았다면 출발 5분 전까지 앱에서 환불할 수 있습니다.",
+    desc: "라피트는 JR이 아닌 난카이 민영 철도가 운행하므로 JR 패스를 사용할 수 없습니다. 난카이는 승차 운임과 특급권을 합친 라피트 디지털 티켓을 판매하며, 선택한 날짜에 한해 유효합니다. 사용하지 않았다면 출발 5분 전까지 앱에서 환불할 수 있습니다.",
   },
   {
     title: "좌석 등급은 2가지, 소요 시간은 같습니다",
-    desc: "라피트를 타려면 승차 운임에 더해 특급권이 필요합니다. 성인 레귤러 시트 ¥700, 슈퍼 시트 ¥910이며, 차내에서 사면 ¥300이 추가되고 난카이 티켓리스 서비스로 사면 ¥150 저렴합니다. 두 등급 모두 같은 열차이므로 슈퍼 시트는 더 빨리 가는 것이 아니라 좌석 공간이 넓을 뿐입니다.",
+    desc: "라피트를 타려면 승차 운임에 더해 특급권이 필요합니다. 성인 레귤러 시트 ¥700, 슈퍼 시트 ¥910이며, 열차 안에서 구매하면 ¥300이 추가되고 난카이 티켓리스 서비스로 사면 ¥150 저렴합니다. 두 등급 모두 같은 열차이므로 슈퍼 시트는 소요 시간이 더 짧은 것이 아니라 좌석 공간이 더 넓을 뿐입니다.",
   },
 ];
 
 const tips = [
   {
     title: "간사이 공항은 인공섬에 있으므로 시간을 여유 있게 잡으세요",
-    desc: "간사이 국제공항은 오사카 앞바다의 매립지에 지어졌고, 도로와 철도 모두 같은 다리를 건넙니다. 출국 항공편을 타러 돌아갈 때는 시간을 여유 있게 잡으세요.",
+    desc: "간사이 국제공항은 오사카 앞바다의 매립지에 지어졌고, 도로와 철도 모두 같은 다리를 건넙니다. 귀국 항공편을 타기 위해 공항으로 돌아갈 때는 시간을 여유 있게 잡으세요.",
   },
   {
     title: "도착 터미널을 확인하세요",
@@ -245,7 +245,7 @@ const tips = [
   },
   {
     title: "ICOCA는 역에서 구매하세요",
-    desc: "ICOCA는 간사이 지역의 교통 IC 카드입니다. JR 서일본은 간사이공항역 매표기에서 판매하며 신용카드로는 살 수 없다고 안내하므로 현금을 조금 준비하세요.",
+    desc: "ICOCA는 간사이 지역의 교통 IC 카드입니다. JR 서일본은 간사이공항역 자동발매기에서 판매하며 신용카드로는 살 수 없다고 안내하므로 현금을 조금 준비하세요.",
   },
   {
     title: "JR 패스 소지자는 하루카를 타세요",
@@ -260,19 +260,19 @@ const tips = [
 const faqItems: FaqItem[] = [
   {
     q: "간사이 공항에서 오사카 시내까지 어떻게 가나요?",
-    a: "대부분의 호텔은 열차가 좋습니다. 난바까지는 난카이 라피트가 라피트 디지털 티켓으로 최단 34분, ¥1,410이고, 오사카역(우메다)이나 신오사카까지는 JR 하루카가 HARUKA 편도 티켓으로 약 45~50분, ¥1,900입니다. 리무진 버스는 난바(OCAT)까지 ¥1,400, 오사카역과 유니버설 스튜디오 재팬까지 ¥1,800이며 짐은 짐칸에 싣습니다.",
+    a: "대부분의 호텔은 열차로 이동하는 것이 편리합니다. 난바까지는 난카이 라피트가 라피트 디지털 티켓으로 최단 34분, ¥1,410이고, 오사카역(우메다)이나 신오사카까지는 JR 하루카가 HARUKA 편도 티켓으로 약 45~50분, ¥1,900입니다. 리무진 버스는 난바(OCAT)까지 ¥1,400, 오사카역과 유니버설 스튜디오 재팬까지 ¥1,800이며 짐은 짐칸에 싣습니다.",
   },
   {
     q: "간사이 공항에서 난바까지 가장 저렴한 방법은 무엇인가요?",
-    a: "난카이 공항급행입니다. 일반 운임 ¥970로 약 43분 걸리며 좌석 티켓이 필요 없고 ICOCA로 탈 수 있습니다. 라피트는 디지털 티켓 ¥1,410으로 ¥440 비싸고 약 9분 빠르며, OCAT행 리무진 버스는 약 50분, ¥1,400입니다.",
+    a: "난카이 공항급행입니다. 일반 운임 ¥970로 약 43분 걸리며 지정석 승차권이 필요 없고 ICOCA로 탈 수 있습니다. 라피트는 디지털 티켓 ¥1,410으로 ¥440 비싸고 약 9분 빠르며, OCAT행 리무진 버스는 약 50분, ¥1,400입니다.",
   },
   {
     q: "간사이 공항 전용 차량은 이용할 만한가요?",
-    a: "짐이 있는 3~4명이라면 대체로 그렇습니다. 전용 차량은 차량 1대당 요금인데, 난바까지 미터 요금 택시는 통행료 포함 약 ¥23,320이고 우버의 간사이 공항 → 난바 최근 12개월 평균은 약 ¥23,339입니다. MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)이며 예약이 필요합니다. 1~2명이라면 ¥970~¥1,900인 열차가 훨씬 저렴합니다.",
+    a: "짐이 있는 3~4인 일행이라면 대체로 이용할 만합니다. 전용 차량은 차량 1대당 요금인데, 난바까지 미터기 요금 택시는 통행료 포함 약 ¥23,320이고 우버의 간사이 공항 → 난바 최근 12개월 평균은 약 ¥23,339입니다. MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)이며 예약이 필요합니다. 1~2명이라면 ¥970~¥1,900인 열차가 훨씬 저렴합니다.",
   },
   {
-    q: "간사이 공항에서 열차는 몇 시까지 있나요?",
-    a: "하루카 막차는 약 22:16(오사카역 약 23:03 도착)입니다. 열차가 끝난 뒤에는 오사카역행 리무진 버스가 23:45(¥1,800), 현금 불가 심야 버스가 0:15(¥2,700, 약 1:13 도착)에 있고, 교토행 버스 막차는 23:20입니다. 그 이후에는 미리 예약한 전용 차량이나 택시를 타야 하며, 택시는 22:00~5:00에 20% 할증됩니다. 난카이 막차는 이용 날짜의 난카이 시간표에서 확인하세요.",
+    q: "간사이 공항에서 출발하는 열차 막차는 몇 시인가요?",
+    a: "하루카 막차는 약 22:16(오사카역 약 23:03 도착)입니다. 열차 운행이 종료된 후에는 오사카역행 리무진 버스가 23:45(¥1,800), 현금 결제 불가 심야 버스가 0:15(¥2,700, 약 1:13 도착)에 있고, 교토행 버스 막차는 23:20입니다. 그 이후에는 미리 예약한 전용 차량이나 택시를 타야 하며, 택시는 22:00~5:00에 20% 할증됩니다. 난카이 막차는 이용 날짜의 난카이 시간표에서 확인하세요.",
   },
   {
     q: "간사이 공항에서 이타미 공항까지 어떻게 가나요?",
@@ -286,12 +286,12 @@ const arrivalPrep = [
   withKlookLocale(osakaAirportArrivalPrep[0], LOCALE, {
     label: "클룩 일본 eSIM",
     ctaLabel: "클룩 eSIM 보기 →",
-    why: "버스 승차장, 승강장 이동, 호텔 지도 모두 휴대폰으로 확인하므로, 출국 전에 설치해 두면 입국 심사를 마친 순간부터 모바일 데이터를 쓸 수 있습니다.",
+    why: "버스 승차장, 승강장 이동, 호텔 지도 모두 휴대폰으로 확인하므로, 출국 전에 설치해 두면 입국 심사를 마치자마자 모바일 데이터를 쓸 수 있습니다.",
   }),
   {
     label: "공항에서 수령하는 포켓 와이파이",
     why: "단체 여행이나 오래된 휴대폰이라면 eSIM 대신 쓸 수 있습니다. 공항 카운터에서 수령하고 반납하므로, 항공편이 아주 이르거나 늦다면 카운터 운영 시간을 확인하세요.",
-    ctaLabel: "와이파이 렌털 보기 →",
+    ctaLabel: "포켓 와이파이 대여 상품 보기 →",
     url: klookFor(ninjaWifi.affiliateUrl, LOCALE),
   },
   withKlookLocale(osakaAirportArrivalPrep[1], LOCALE, {
@@ -327,7 +327,7 @@ const arrivalPrep = [
   withKlookLocale(osakaAirportArrivalPrep[7], LOCALE, {
     label: "교토, 나라 1일 투어",
     ctaLabel: "1일 투어 보기 →",
-    why: "오사카에서 출발하는 가이드 투어로 기요미즈데라, 후시미 이나리, 나라 공원을 한 번에 예약할 수 있습니다.",
+    why: "오사카에서 출발하는 가이드 투어로 기요미즈데라, 후시미 이나리, 나라 공원을 한 번에 둘러보는 투어를 예약할 수 있습니다.",
   }),
   withKlookLocale(luggageDeliveryCards.osakaAirportTransfer, LOCALE, {
     label: "간사이 공항 수하물 배송",
@@ -347,7 +347,7 @@ const stayAreas = [
   }),
   withKlookLocale(osakaAirportStayAreas[2], LOCALE, {
     area: "우메다 / 오사카역",
-    why: "하루카(덴노지 또는 신오사카 경유)나 두 공항의 리무진 버스로 갈 수 있으며, 신칸센으로 갈아탈 예정이라면 더 좋은 숙소 지역입니다.",
+    why: "하루카(덴노지 또는 신오사카 경유)나 두 공항의 리무진 버스로 갈 수 있으며, 신칸센으로 갈아탈 예정이라면 숙소를 잡기에 더 편리한 지역입니다.",
   }),
 ];
 
@@ -443,22 +443,22 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <strong>간사이 공항에서 난바까지는 난카이 라피트가 라피트 디지털 티켓으로 최단 34분, ¥1,410으로 가장 빠르고, 난카이 공항급행이 일반 운임 ¥970, 약 43분으로 가장 저렴합니다.</strong> <strong>간사이 공항에서 우메다(오사카역)와 신오사카까지는 JR 하루카가 HARUKA 편도 티켓으로 약 45~50분, ¥1,900으로 가장 빠르며</strong>, 오사카역행 리무진 버스는 약 60분, ¥1,800입니다. <strong>이타미 공항에서 우메다까지는 리무진 버스로 약 25~30분, ¥650입니다.</strong>
         </p>
         <p className={styles.bodyText}>
-          호텔 앞까지 간다면 간사이 공항에서 미터 요금 택시는 통행료 포함 난바 약 ¥23,320, 우메다 약 ¥24,400이고, 우버의 난바행 최근 12개월 평균은 약 ¥23,339, 미리 예약하는 MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)입니다. 늦게 도착한다면 하루카 막차는 약 22:16, 오사카역행 버스 막차는 0:15(현금 불가)입니다. 난카이, JR 서일본, 간사이 공항, 간사이 공항 교통의 요금은 {RECHECKED}에 다시 확인했고, 이타미 공항 버스는 {CHECKED}에 확인했습니다.
+          호텔 앞까지 간다면 간사이 공항에서 미터기 요금 택시는 통행료 포함 난바 약 ¥23,320, 우메다 약 ¥24,400이고, 우버의 난바행 최근 12개월 평균은 약 ¥23,339, 미리 예약하는 MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)입니다. 늦게 도착한다면 하루카 막차는 약 22:16, 오사카역행 버스 막차는 0:15(현금 결제 불가)입니다. 난카이, JR 서일본, 간사이 공항, 간사이 공항 교통의 요금은 {RECHECKED}에 다시 확인했고, 이타미 공항 버스는 {CHECKED}에 확인했습니다.
         </p>
 
         <section className={styles.comparisonSection} id="by-destination">
           <span className={styles.sectionLabel}>공항 × 목적지</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 오사카 시내까지 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            난바는 라피트, 우메다, 신오사카, 교토는 하루카를 타세요. USJ로 가거나 큰 캐리어가 있다면 리무진 버스를 타세요. 아래 표에서 도착 공항과 호텔 지역을 찾으면 되고, 첫 줄은 결론, 마지막 열은 늦게 도착했을 때 탈 수 있는 교통편입니다.
+            난바는 라피트, 우메다, 신오사카, 교토는 하루카를 타세요. USJ로 가거나 대형 캐리어를 가지고 있다면 리무진 버스를 타세요. 아래 표에서 도착 공항과 호텔 지역을 찾으면 되고, 첫 줄은 결론, 마지막 열은 늦게 도착했을 때 탈 수 있는 교통편입니다.
           </p>
           <SimpleTable
-            head={["공항 → 지역", "가장 빠른 방법", "소요 시간", "성인 요금", "가장 저렴한 방법", "늦은 도착"]}
+            head={["공항 → 지역", "가장 빠른 방법", "소요 시간", "성인 요금", "가장 저렴한 방법", "늦게 도착하는 경우"]}
             rows={answerRows.map((r) => [r.route, r.fastest, r.time, r.fare, r.cheapest, r.late])}
             boldFirst
           />
           <p className={styles.bodyText} style={note}>
-            최종 확인: 2026-12-11(라피트, 난카이 일반 운임, 하루카, 간사이 공항 리무진 버스, 간사이 공항 택시 요금표. JR 쾌속과 이타미 공항 버스는 2026-11-23). 성인 편도 요금입니다. 하루카 요금은 외국 여권을 소지한 단기 체류 자격 여행자용 JR 서일본 HARUKA 편도 티켓 기준이며, 일본 국내에서는 살 수 없습니다. 버스 시각은 제1터미널 기준이며 도로가 막히면 더 걸립니다. 택시 요금은 간사이 공항이 안내하는 통행료 포함 대략적인 금액입니다. 출처:{" "}
+            최종 확인: 2026-12-11(라피트, 난카이 일반 운임, 하루카, 간사이 공항 리무진 버스, 간사이 공항 택시 요금표. JR 쾌속과 이타미 공항 버스는 2026-11-23). 성인 편도 요금입니다. 하루카 요금은 외국 여권을 소지한 단기 체류 자격 여행자용 JR 서일본 HARUKA 편도 티켓 기준이며, 일본 국내에서는 살 수 없습니다. 버스 시각은 제1터미널 기준이며, 교통 상황에 따라 소요 시간이 늘어날 수 있습니다. 택시 요금은 간사이 공항이 안내하는 통행료를 포함한 예상 요금입니다. 출처:{" "}
             {OFFICIAL_SOURCES.map((s, i) => (
               <span key={s.url}>
                 {ext(s.url, s.name)}
@@ -488,7 +488,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             도착하기 전에 무엇을 예약해야 하나요?
           </h3>
           <p className={styles.bodyText}>
-            출국 전에 준비할 것은 좌석 티켓과 모바일 데이터 두 가지입니다. HARUKA 편도 티켓은 일본 국내에서 판매하지 않고, 출국 전에 eSIM을 설치하면 버스 승차장에서 바로 쓸 수 있습니다. 일행이 많거나 늦게 도착한다면 전용 차량을 고려하세요. 아직 호텔을 정하지 않았다면 열차 기준으로 고르세요.{" "}
+            출국 전에 준비할 것은 지정석 승차권과 모바일 데이터 두 가지입니다. HARUKA 편도 티켓은 일본 국내에서 판매하지 않고, 출국 전에 eSIM을 설치하면 버스 승차장에서 바로 쓸 수 있습니다. 일행이 많거나 늦게 도착한다면 전용 차량을 고려하세요. 아직 호텔을 정하지 않았다면 열차 기준으로 고르세요.{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙소 위치(영어)</Link>에서 난바(라피트)와 우메다, 신오사카(하루카)를 비교했습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
@@ -508,7 +508,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <div className={styles.sameDayGrid}>
             <KlookLink href={HARUKA_URL} target="_blank" rel={KLOOK_REL} className={styles.sameDayCard}>
               <span className={styles.sameDayKind}>간사이 공항 → 오사카 / 교토</span>
-              <span className={styles.sameDayTitle}>{"JR 하루카 공항 특급"}</span>
+              <span className={styles.sameDayTitle}>{"JR 공항 특급 하루카"}</span>
               <span className={styles.sameDayWhy}>간사이 공항에서 덴노지, 신오사카, 교토까지 갑니다. 우메다, 신오사카, 교토에 묵는다면 이 열차를 타세요.</span>
               <span className={styles.sameDayCta}>하루카 티켓 확인 →</span>
             </KlookLink>
@@ -521,7 +521,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             <KlookLink href={LIMO_NEXT_URL} target="_blank" rel={KLOOK_REL} className={styles.sameDayCard}>
               <span className={styles.sameDayKind}>간사이 공항 → 호텔 근처 정류장</span>
               <span className={styles.sameDayTitle}>{"간사이 공항 리무진 버스(편도)"}</span>
-              <span className={styles.sameDayWhy}>오사카역, 난바, 교토, 유니버설 스튜디오 재팬까지 버스 좌석에 앉아 이동하므로 짐을 들고 열차를 갈아탈 필요가 없습니다.</span>
+              <span className={styles.sameDayWhy}>오사카역, 난바, 교토, 유니버설 스튜디오 재팬까지 버스로 이동하므로 짐을 들고 열차를 갈아탈 필요가 없습니다.</span>
               <span className={styles.sameDayCta}>리무진 버스 확인 →</span>
             </KlookLink>
             <KlookLink href={hotelAreaUrl(HOTEL_AREAS.namba, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.sameDayCard}>
@@ -540,11 +540,11 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>가장 저렴한 방법</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 난바까지 가장 저렴한 방법은 무엇인가요?</h2>
           <p className={styles.bodyText}>
-            난카이 공항급행이 가장 저렴합니다. 일반 운임 ¥970, 약 43분이며 좌석 티켓이 필요 없고 ICOCA로 탈 수 있습니다. 라피트는 디지털 티켓 ¥1,410으로 ¥440 비싸지만 지정석이고 약 9분 빠르며, OCAT행 리무진 버스는 약 50분, ¥1,400입니다. 우메다까지는 JR 간사이공항 쾌속이 ¥1,210, 약 65~70분으로 가장 저렴하고, JR 패스 소지자는 하루카를 추가 요금 없이 탈 수 있습니다. 최종 확인: 2026-12-11,{" "}
+            난카이 공항급행이 가장 저렴합니다. 일반 운임 ¥970, 약 43분이며 지정석 승차권이 필요 없고 ICOCA로 탈 수 있습니다. 라피트는 디지털 티켓 ¥1,410으로 ¥440 비싸지만 지정석이고 약 9분 빠르며, OCAT행 리무진 버스는 약 50분, ¥1,400입니다. 우메다까지는 JR 간사이공항 쾌속이 ¥1,210, 약 65~70분으로 가장 저렴하고, JR 패스 소지자는 하루카를 추가 요금 없이 탈 수 있습니다. 최종 확인: 2026-12-11,{" "}
             {ext(OFFICIAL_SOURCES[7].url, "난카이 운임 검색")}(간사이 공항–난바, 42.8km), {ext(OFFICIAL_SOURCES[2].url, "간사이 공항 열차 안내")}.
           </p>
           <p className={styles.bodyText}>
-            JR 쾌속은 많은 역에 정차하고 히네노와 덴노지부터 붐비므로, 큰 캐리어가 있다면 하루카나 버스가 편합니다. 시내에 도착한 뒤에는{" "}
+            JR 쾌속은 정차역이 많고 히네노와 덴노지부터 혼잡해지므로, 큰 캐리어가 있다면 하루카나 버스가 편합니다. 시내에 도착한 뒤에는{" "}
             <Link href="/guides/transport/osaka-transportation" hrefLang="en" style={linkStyle}>오사카 교통 가이드(영어)</Link>에서 지하철과 1일권을 확인하세요.
           </p>
         </section>
@@ -553,7 +553,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>우버, 택시, 클룩 픽업</span>
           <h2 className={styles.sectionTitle}>간사이 공항 전용 차량은 이용할 만한가요?</h2>
           <p className={styles.bodyText}>
-            짐이 있는 3~4명이라면 대체로 그렇습니다. 전용 차량은 차량 1대당 요금인데, 난바까지 미터 요금 택시는 약 ¥23,320, 같은 구간 우버의 최근 12개월 평균은 약 ¥23,339입니다. 1~2명이라면 1인 ¥970~¥1,900인 열차가 훨씬 저렴하고, 합승 픽업은 그 중간 가격으로 호텔 앞까지 갑니다.
+            짐이 있는 3~4인 일행이라면 대체로 이용할 만합니다. 전용 차량은 차량 1대당 요금인데, 난바까지 미터기 요금 택시는 약 ¥23,320, 같은 구간 우버의 최근 12개월 평균은 약 ¥23,339입니다. 1~2명이라면 1인 ¥970~¥1,900인 열차가 훨씬 저렴하고, 합승 픽업은 그 중간 가격으로 호텔 앞까지 갑니다.
           </p>
           <SimpleTable
             head={["호텔 앞까지 가는 방법", "요금", "부과 단위", "예약", "운행 시간"]}
@@ -562,7 +562,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           />
           <p className={styles.bodyText} style={note}>
             최종 확인: 2026-12-11. {ext(OFFICIAL_SOURCES[8].url, "간사이 공항 택시 페이지")}(다리, 고속도로 통행료 포함 미터 요금 추정, 22:00~5:00 20% 할증, MK 정액 택시 예시),{" "}
-            {ext("https://www.uber.com/global/en/r/routes/kix-to-osaka-namba-osaka-osaka-jp/", "우버 간사이 공항 → 오사카 난바 경로 페이지")}(평균이며 견적이 아님),{" "}
+            {ext("https://www.uber.com/global/en/r/routes/kix-to-osaka-namba-osaka-osaka-jp/", "우버 간사이 공항 → 오사카 난바 경로 페이지")}(평균 요금이며 실제 견적 요금은 아님),{" "}
             {ext(OFFICIAL_SOURCES[6].url, "그린 토마토 간사이 공항 셔틀 페이지")}. 클룩 가격은 날짜와 차량 크기에 따라 달라지므로 여기에 적지 않았습니다. 상품 페이지에서 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -577,7 +577,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             </KlookLink>
           </div>
           <p className={styles.bodyText}>
-            파크 근처에 묵나요?{" "}
+            USJ 근처에 숙소를 잡으셨나요?{" "}
             <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={linkStyle}>USJ 호텔 가이드(영어)</Link>에 간사이 공항에서 유니버설 시티까지 가는 직행 버스를 정리했습니다.
           </p>
         </section>
@@ -614,7 +614,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>간사이 국제공항(KIX)</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 오사카까지 갈 수 있는 방법은 무엇이 있나요?</h2>
           <p className={styles.bodyText}>
-            난바에 묵는다면 난카이 라피트, 우메다, 덴노지, 신오사카에 묵는다면 JR 하루카를 타세요. 짐이 무겁다면 리무진 버스가 좋고, 택시는 호텔 앞까지 가지만 요금이 비쌉니다. 하루카로 오사카역에 도착한 날 저녁이라면 역에서 도보 7분인{" "}
+            난바에 묵는다면 난카이 라피트, 우메다, 덴노지, 신오사카에 묵는다면 JR 하루카를 타세요. 짐이 무겁다면 리무진 버스가 좋고, 택시는 호텔 앞까지 가지만 요금이 비쌉니다. 하루카를 타고 오사카역에 도착한 날 저녁에는 역에서 도보 7분인{" "}
             <Link href="/ko/guides/attractions/umeda-sky-building-tickets" style={linkStyle}>우메다 스카이 빌딩 전망대 입장권 가격과 야경 시간</Link>(성인 ¥2,000, 입장 마감 22:00)도 확인해 두세요.
           </p>
           <SimpleTable
@@ -628,7 +628,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>목적지별</span>
-          <h2 className={styles.sectionTitle}>호텔 지역별로 어떤 공항 열차가 좋나요?</h2>
+          <h2 className={styles.sectionTitle}>숙소 위치에 따라 어떤 공항 열차를 타면 좋을까요?</h2>
           <p className={styles.bodyText}>
             호텔과 가까운 역에 정차하는 열차를 고르세요. 짐을 들고 열차를 갈아타는 것이 몇 분 더 걸리는 것보다 힘듭니다. 아직 숙소를 정하지 않았다면{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>오사카 숙소 위치(영어)</Link>에서 지역별로 정차하는 공항 열차를 비교해 보세요.
@@ -675,7 +675,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             rows={fareRows.map((r) => [r.route, r.service, r.adult, r.child, r.source.includes("2026-") ? r.source : `${r.source}, ${CHECKED}`])}
           />
           <p className={styles.bodyText} style={note}>
-            JR 서일본 페이지에는 2026년 11월 1일 이후 판매분부터 가격이 바뀌었다고 적혀 있습니다. 디지털 티켓이 아니라면 라피트는 일반 승차 운임에 성인 특급권 ¥700을 더해야 하고, 난카이 공항급행은 일반 운임(2026-12-11 난카이 운임 검색 기준 ¥970)만 내면 되므로, 종이 승차권으로 라피트를 타면 ¥1,670입니다. 하루카 정규 요금은 이날 JR 서일본에서 확인할 수 없어 표에서 뺐습니다. 최종 확인: 2026-12-11,{" "}
+            JR 서일본 페이지에는 2026년 11월 1일 이후 판매분부터 요금이 변경되었다고 안내하고 있습니다. 디지털 티켓이 아니라면 라피트는 일반 승차 운임에 성인 특급권 ¥700을 더해야 하고, 난카이 공항급행은 일반 운임(2026-12-11 난카이 운임 검색 기준 ¥970)만 내면 되므로, 종이 승차권으로 라피트를 타면 ¥1,670입니다. 하루카 일반 요금은 확인 당일 JR 서일본에서 확인할 수 없어 표에서 제외했습니다. 최종 확인: 2026-12-11,{" "}
             {ext(OFFICIAL_SOURCES[1].url, "난카이")}, {ext(OFFICIAL_SOURCES[0].url, "JR 서일본")}, {ext(OFFICIAL_SOURCES[2].url, "간사이 공항")}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -689,7 +689,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>하루카와 라피트 중 어떤 열차를 타야 하나요?</h2>
           <p className={styles.bodyText}>
-            난바로 간다면 라피트, 이 표의 다른 목적지라면 하루카를 타세요. 두 열차는 시내에서 같은 역에 정차하지 않으므로 요금보다 호텔 위치를 기준으로 고르면 됩니다. 자세한 내용은{" "}
+            난바로 간다면 라피트, 표의 나머지 목적지로 간다면 하루카를 타세요. 두 열차는 시내에서 같은 역에 정차하지 않으므로 요금보다 호텔 위치를 기준으로 고르면 됩니다. 자세한 내용은{" "}
             <Link href="/ko/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>하루카와 난카이 라피트 비교</Link>를 참고하세요.
           </p>
           <SimpleTable
@@ -708,7 +708,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             대상자이고 하루카를 탈 예정이라면 살 만합니다. JR 서일본의 HARUKA 편도 티켓은 오사카, 신오사카까지 ¥1,900, 교토까지 ¥2,700이며, 일반실 지정석 또는 자유석이 포함되어 특급권을 따로 살 필요가 없습니다({CHECKED} 확인).
           </p>
           <p className={styles.bodyText}>
-            조건이 세 가지 있습니다. 외국 여권과 단기 체류 자격이 필요합니다. JR 서일본은 일본 국내에서는 살 수 없다고 안내하므로 공항에서 사려고 하면 살 수 없습니다. 또한 도중에 역에서 내리면 티켓이 무효가 되므로 중간에 내릴 수 없습니다. 같은 날 다른 JR 열차도 탈 예정이라면{" "}
+            조건이 세 가지 있습니다. 외국 여권과 단기 체류 자격이 필요합니다. JR 서일본은 일본 국내에서는 살 수 없다고 안내하므로 공항에 도착한 후에는 구매할 수 없습니다. 또한 중간에 하차하면 티켓이 무효가 되므로 도중 하차는 할 수 없습니다. 같은 날 다른 JR 열차도 탈 예정이라면{" "}
             <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>(1일 ¥2,700, 3일 ¥5,500)의 가격도 비교해 보세요. 이 패스로 하루카 자유석과 지정석 2회를 이용할 수 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -729,7 +729,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             rows={kyotoRows.map((r) => [r.option, r.time, r.price, r.note])}
           />
           <p className={styles.bodyText} style={note}>
-            JR 서일본, 간사이 공항, 간사이 공항 교통 기준, {CHECKED} 확인. 예약이 필요한 버스는 공항행 버스뿐입니다. 첫차와 막차, 교토 호텔까지 가는 합승 셔틀, 늦게 도착했을 때의 방법은{" "}
+            JR 서일본, 간사이 공항, 간사이 공항 교통 기준, {CHECKED} 확인. 예약이 필요한 버스는 공항행 버스뿐입니다. 첫차와 막차, 교토 시내 호텔까지 운행하는 합승 셔틀, 늦게 도착했을 때의 방법은{" "}
             <Link href="/guides/transport/kansai-airport-to-kyoto" hrefLang="en" style={linkStyle}>간사이 공항에서 교토 가는 법(영어)</Link>에 정리했습니다.
           </p>
           <p className={styles.bodyText}>
@@ -742,14 +742,14 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>두 공항 사이</span>
           <h2 className={styles.sectionTitle}>간사이 공항에서 이타미 공항까지 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
-            네, 직행 리무진 버스가 있습니다. 제1터미널에서 약 1시간 10~15분, 성인 ¥2,200입니다. 제1터미널 출발 편이 하루 8편뿐이므로 먼저 항공편 시각과 맞는지 확인하세요.
+            직행 리무진 버스를 이용하면 됩니다. 제1터미널에서 약 1시간 10~15분, 성인 ¥2,200입니다. 제1터미널 출발 편이 하루 8편뿐이므로 먼저 항공편 시각과 버스 시각이 맞는지 확인하세요.
           </p>
           <SimpleTable
             head={["간사이 공항 → 이타미 공항 버스", `${CHECKED} 확인`]}
             rows={itamiBusRows.map((r) => [r.item, r.value])}
           />
           <p className={styles.bodyText} style={note}>
-            간사이 공항 교통 시간표 기준입니다. 일부 편은 한큐 관광버스가 운행합니다. 제1터미널에서는 12:00~14:50 사이에 출발하는 버스가 없으므로 공백 시간을 고려하세요. 출발 전에 운영사 시간표에서 시각을 확인하세요.
+            간사이 공항 교통 시간표 기준입니다. 일부 편은 한큐 관광버스가 운행합니다. 제1터미널에서는 12:00~14:50 사이에 출발하는 버스가 없으므로 버스가 운행하지 않는 시간대를 고려하세요. 출발 전에 운영사 시간표에서 시각을 확인하세요.
           </p>
         </section>
 
@@ -772,23 +772,23 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>IC 카드</span>
           <h2 className={styles.sectionTitle}>공항에서 ICOCA를 쓸 수 있나요?</h2>
           <p className={styles.bodyText}>
-            네. ICOCA로 JR 간사이공항 쾌속과 공항에서 출발하는 난카이 열차의 운임을 낼 수 있으며, JR 서일본은 일본 전국의 철도와 버스에서 쓸 수 있다고 안내합니다. 다만 하루카와 라피트는 운임과 별도로 좌석 티켓이 필요합니다.
+            네. ICOCA로 JR 간사이공항 쾌속과 공항에서 출발하는 난카이 열차의 운임을 낼 수 있으며, JR 서일본은 일본 전국의 철도와 버스에서 쓸 수 있다고 안내합니다. 다만 하루카와 라피트는 운임과 별도로 지정석 승차권이 필요합니다.
           </p>
           <p className={styles.bodyText}>
-            JR 서일본은 간사이공항역 JR 매표소에서 외국인 여행자용 디자인 ICOCA를 보증금 ¥500 포함 ¥2,000에 판매합니다. 외국 여권과 단기 체류 자격이 필요하며 1인 1장입니다. 최종 확인: 2026-11-23,{" "}
+            JR 서일본은 간사이공항역 JR 매표소에서 외국인 여행자용 특별 디자인 ICOCA를 보증금 ¥500 포함 ¥2,000에 판매합니다. 외국 여권과 단기 체류 자격이 필요하며 1인당 1장만 구매할 수 있습니다. 최종 확인: 2026-11-23,{" "}
             {ext("https://www.westjr.co.jp/global/en/howto/icoca/", "JR 서일본 ICOCA 페이지")}. 충전 방법과 사용할 수 있는 곳은{" "}
             <Link href="/ko/guides/transport/ic-cards-japan" style={linkStyle}>일본 IC 카드 가이드</Link>에 있습니다.
           </p>
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>늦은 도착</span>
-          <h2 className={styles.sectionTitle}>간사이 공항에서 열차는 몇 시까지 있나요?</h2>
+          <span className={styles.sectionLabel}>늦게 도착하는 경우</span>
+          <h2 className={styles.sectionTitle}>간사이 공항에서 출발하는 열차 막차는 몇 시인가요?</h2>
           <p className={styles.bodyText}>
-            하루카 막차는 간사이 공항에서 약 22:16(오사카역 약 23:03 도착)입니다. 그 뒤에는 오사카역행 버스가 23:45, 현금 불가 심야 버스가 제1터미널에서 0:15(오사카역 약 1:13 도착)에 출발합니다. 0:15 이후에는 출국 전에 예약한 전용 차량이나 20% 심야 할증이 붙는 택시로 가야 하며, 그린 토마토 같은 합승 셔틀은 20:30 도착 편까지만 이용할 수 있습니다.
+            하루카 막차는 간사이 공항에서 약 22:16(오사카역 약 23:03 도착)입니다. 그 뒤에는 오사카역행 버스가 23:45, 현금 결제 불가 심야 버스가 제1터미널에서 0:15(오사카역 약 1:13 도착)에 출발합니다. 0:15 이후에는 출국 전에 예약한 전용 차량이나 심야 할증 20%가 적용되는 택시로 가야 하며, 그린 토마토 같은 합승 셔틀은 20:30 도착 편까지만 이용할 수 있습니다.
           </p>
           <SimpleTable
-            head={["교통수단", "마지막 출발", "참고"]}
+            head={["교통수단", "막차 시간", "참고"]}
             rows={lateRows.map((r) => [r.option, r.last, r.note])}
           />
           <p className={styles.bodyText} style={note}>
@@ -841,7 +841,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             <Link href="/guides/transport/japan-luggage-delivery" hrefLang="en" style={linkStyle}>일본 수하물 배송(영어)</Link>에 있습니다.
           </p>
           <p className={styles.bodyText}>
-            귀국할 때 면세로 물건을 샀다면 시간을 여유 있게 잡으세요. 2026년 11월 1일부터{" "}
+            면세품을 구매했다면 귀국 시 시간을 여유 있게 잡으세요. 2026년 11월 1일부터{" "}
             <Link href="/guides/money/tax-free-shopping-japan" hrefLang="en" style={linkStyle}>일본 면세는 환급 방식(영어)</Link>으로 바뀌어, 짐을 부치기 전에 간사이 공항 출발 로비의 단말기에서 세관 확인을 받아야 하며, 구매한 물건은 기내 수하물에 넣어 두어야 합니다.
           </p>
           <KlookLink
@@ -860,7 +860,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <h2 className={styles.sectionTitle}>간사이 공항에 도착하기 전에 알아 둘 점은 무엇인가요?</h2>
           <Points items={tips} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            열차를 타기 전에 공항에서 SIM 카드가 필요한가요? 간사이 공항 제1터미널 1층에는 SIM 자동판매기가 있으며 그중 2대는 24시간 운영하고, SIM 카운터는 06:00~23:00에 운영합니다.{" "}
+            열차를 타기 전에 공항에서 SIM 카드가 필요한가요? 간사이 공항 제1터미널 1층에는 SIM 카드 자동판매기가 있으며 그중 2대는 24시간 운영하고, SIM 카운터는 06:00~23:00에 운영합니다.{" "}
             <Link href="/ko/guides/esim/japan-airport-sim-cards" style={linkStyle}>공항 SIM 카드 가이드</Link>에 터미널별 카운터와 자동판매기를 모두 정리했습니다(2026년 11월 20일 확인). 어떤 요금제를 살지, KDDI의 povo 오사카 eSIM, 간사이 공항과 이타미 공항의 무료 와이파이는{" "}
             <Link href="/guides/esim/japan-esim-osaka" hrefLang="en" style={linkStyle}>오사카 eSIM 가이드(영어)</Link>에 있습니다.
           </p>
@@ -870,7 +870,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
 
         <KlookStayAreas
           heading="공항 이동이 편한 숙소는 어디인가요?"
-          intro="간사이 공항에서 오는 열차는 호텔 위치에 따라 나뉩니다. 라피트는 오사카의 한쪽, 하루카는 다른 쪽으로 가므로 호텔 근처에 정차하는 열차를 타면 됩니다. 아직 예약 전이라면 아래 지역 중 하나를 고르면 도착할 때와 귀국할 때의 이동이 모두 정해집니다."
+          intro="숙소 위치에 따라 간사이 공항에서 이용할 열차가 달라집니다. 라피트와 하루카는 오사카 시내의 서로 다른 지역으로 운행하므로 호텔 근처에 정차하는 열차를 타면 됩니다. 아직 예약 전이라면 아래 지역 중 하나를 고르면 도착할 때와 귀국할 때의 이동이 모두 정해집니다."
           areas={stayAreas}
         />
 
@@ -896,7 +896,7 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>일본 여러 지역을 열차로 여행하나요?</h2>
             <p className={styles.ctaBannerDesc}>
-              JR 패스로 간사이 공항에서 출발하는 하루카와 오사카, 교토, 도쿄 사이의 모든 신칸센을 탈 수 있습니다. 내 일정에 살 만한지 확인해 보세요.
+              JR 패스로 간사이 공항에서 출발하는 하루카와 오사카, 교토, 도쿄 사이의 모든 신칸센을 탈 수 있습니다. 내 여행 일정에 JR 패스를 구매하는 것이 유리한지 확인해 보세요.
             </p>
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" className={styles.ctaBannerBtn}>
               JR 패스 가이드 보기(영어) →
