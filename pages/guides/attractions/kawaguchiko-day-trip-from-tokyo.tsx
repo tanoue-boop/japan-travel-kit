@@ -997,7 +997,8 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
             coasters are the real draw,{" "}
             Fuji-Q Highland is one stop before Kawaguchiko on the same bus route — entry is free, and our{" "}
             <Link href="/guides/attractions/fuji-q-highland-tickets">Fuji-Q Highland tickets</Link> guide
-            compares the 1-Day Pass with paying per ride.
+            compares the 1-Day Pass with paying per ride and with the Toku-Q Pack, which bundles the round-trip
+            bus from Shinjuku with the Free Pass.
           </p>
         </section>
 
@@ -1153,7 +1154,7 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Fuji-Q Highland Tickets 2026: Price, Free Pass and Entrance Fee</p>
+                <p className={styles.relatedTitle}>Fuji-Q Highland Tickets 2026: Free Pass, Toku-Q Pack &amp; Price</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -478,6 +478,9 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
             Fuji-Q Highland one stop before Kawaguchiko Station, so a night at the lake can follow a park day:
             entry is free and the pass prices are in our{" "}
             <Link href="/guides/attractions/fuji-q-highland-tickets">Fuji-Q Highland tickets</Link> guide.
+            If the coasters come first, Fuji-Q&apos;s official Highland Resort Hotel &amp; Spa is connected to the
+            park and lets guests in before opening; that guide compares it with a night at the lake and covers the
+            Toku-Q Pack (bus plus Free Pass) from Shinjuku.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

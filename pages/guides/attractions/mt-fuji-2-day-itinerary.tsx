@@ -748,7 +748,7 @@ export default function MtFuji2DayItineraryPage({ updated }: { updated: PageUpda
               ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View & Private Onsen 2026"],
               ["/guides/attractions/kawaguchiko-day-trip-from-tokyo", "Tokyo to Kawaguchiko Day Trip 2026: Bus, Train or Tour?"],
               ["/guides/attractions/mt-fuji-panoramic-ropeway-tickets", "Mt. Fuji Panoramic Ropeway 2026: Price, Hours & Closures"],
-              ["/guides/attractions/fuji-q-highland-tickets", "Fuji-Q Highland Tickets 2026: Price, Free Pass, Entrance Fee"],
+              ["/guides/attractions/fuji-q-highland-tickets", "Fuji-Q Highland Tickets 2026: Free Pass, Toku-Q Pack & Price"],
               ["/guides/attractions/mt-fuji-day-trip-tokyo", "Mt. Fuji Day Trip From Tokyo (2026): Doing It Yourself"],
               ["/guides/attractions/mt-fuji-day-tour-from-tokyo", "Mt. Fuji Day Tour From Tokyo (2026): Which Tour, and What You Actually See"],
               ["/guides/attractions/tokyo-7-day-itinerary", "Tokyo 7 Day Itinerary (2026): Day Trips, Passes & Bookings"],

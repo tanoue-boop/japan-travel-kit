@@ -177,7 +177,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/fuji-q-highland-tickets",
     badge: "Tickets",
-    title: "Fuji-Q Highland Tickets 2026: Price, Fast Pass & Access",
+    title: "Fuji-Q Highland Tickets 2026: Free Pass, Toku-Q Pack & Price",
     desc: "Entry to the coaster park at the foot of Mt. Fuji is free; the 1-Day Pass is ¥6,000 to ¥7,900 by date, and the Q Pack bundles it with the round-trip highway bus from Tokyo.",
     group: "parks",
     city: "other",

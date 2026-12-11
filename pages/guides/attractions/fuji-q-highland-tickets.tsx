@@ -16,6 +16,7 @@ import {
   kawaguchikoYamanakakoBusTour,
   fujikawaguchikoHotels,
   fujiPhotographyDayTour,
+  klookEsim,
   type KlookSameDayCard,
 } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
@@ -63,9 +64,34 @@ import { hreflangLinks } from "../../../components/Hreflang";
 //   before, 20% from the day before until departure, nothing back after departure.
 // - bus.fujikyu.co.jp/otoku/fujiq-beginner/ — Toku-Q Pack sold on Fuji-Q's official online site or
 //   by the Fujikyu call centre; some Shinjuku departures do not run on park closed days (id/1).
+//
+// Re-read 11 Dec 2026 (task-jtk-20261211-R03), all on the official sites:
+// - fujiq.jp/en/ticket/ — every band above unchanged; the page lists bus, train, rental-car and
+//   hotel "set tickets". /en/ticket/attraction.html — ride prices unchanged. Calendar PDFs
+//   202612/202701/202702OP.pdf unchanged since 2 Dec (Last-Modified 2 Dec 2026).
+// - fujiq.jp/event/tokuQpack_2025.html — Super Toku-Q Pack unchanged (11,100 / 10,700 / 7,100);
+//   the priority ride is 9:00–10:00, or until 12:00 on 10:00-opening days.
+// - bus.fujikyu.co.jp/otoku/fujiq-beginner/ — Toku-Q Pack: round-trip direct bus + Free Pass,
+//   highway-bus sets from 30+ points (reservation needed) and local-bus sets from Gotemba,
+//   Shin-Fuji, Fujinomiya and Kofu (no reservation); up to 7,000+ yen off on some routes.
+// - bus.fujikyu.co.jp/highway/detail/id/1 — Busta Shinjuku to Fuji-Q about 1 h 40 min, adult
+//   2,200 (2,000 web). /id/37 — Tokyo Station/Ueno to Fuji-Q adult 2,300, Tokyo Station to Fuji-Q
+//   about 1 h 50 min.
+// - fujikyu-railway.jp/fujikaiyuu/ — Fuji Excursion: Shinjuku 7:30/8:30/9:30/10:30 (+ seasonal),
+//   Fuji-Q Highland 9:26–12:22; back from Fuji-Q Highland 14:11–17:44. Shinjuku–Kawaguchiko 4,200
+//   (2,580 + 1,620), Shinjuku–Shimoyoshida 4,010 (2,390 + 1,620). The Shinjuku–Fuji-Q Highland
+//   total of 4,130 (2,510 + 1,620) is worked out from /fare/: Otsuki–Fuji-Q Highland 1,100 vs
+//   Otsuki–Kawaguchiko 1,170, same 600 Fujikyu express charge to both.
+// - highlandresort.co.jp/style/ — guests: priority admission 15 min before opening on weekdays and
+//   30 min at weekends/holidays (also on the departure day), entry from the hotel's B1 through a
+//   guests-only gate, luggage kept before check-in (15:00) and on departure, free parking, free
+//   shuttle from Fujisan Station; Fujiyama Onsen next door closed for works until further notice.
+// - fujiq.jp/en/relate/ — other official stays: Fujisan Station Hotel (2 min from Fujisan Sta.,
+//   3 min by train to Fuji-Q), Highland Station Inn (3 min walk from Fuji-Q Highland Sta.;
+//   priority admission on One-Day-Pass plans).
 const P = PRICES.fujiQHighland;
-const CHECKED = checkedLabel("2026-12-02");
-const LAST_CHECKED = "2026-12-02";
+const CHECKED = checkedLabel("2026-12-11");
+const LAST_CHECKED = "2026-12-11";
 const TICKET_URL = "https://www.fujiq.jp/en/ticket/";
 const CALENDAR_URL = "https://www.fujiq.jp/ticket/OP/202612OP.pdf";
 const CHANGE_URL = "https://www.fujiq.jp/ticket/m08jja0000000fet.html";
@@ -76,25 +102,78 @@ const SUPER_TOKUQ_URL = "https://www.fujiq.jp/event/tokuQpack_2025.html";
 const HOURS_URL = "https://www.fujiq.jp/en/schedule/index.html";
 const HOTEL_URL = "https://www.fujiq.jp/en/relate/index.html";
 const BUS_URL = "https://bus.fujikyu.co.jp/highway/detail/id/1";
+const TOKYO_BUS_URL = "https://bus.fujikyu.co.jp/highway/detail/id/37";
+const TRAIN_URL = "https://www.fujikyu-railway.jp/fujikaiyuu/";
+const RAIL_FARE_URL = "https://www.fujikyu-railway.jp/fare/";
+const HOTEL_PERKS_URL = "https://www.highlandresort.co.jp/style/";
 
 const lastChecked = { marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 const verdictRow = { fontWeight: 700 } as const;
 
-// Row 1 is the answer; the rest are adult prices as fujiq.jp lists them.
+// Table 1 (11 Dec 2026, R03): ticket type × what it includes × adult price × where to buy.
+// Row 1 is the answer; the rest are as fujiq.jp and bus.fujikyu.co.jp list them.
 const priceRows = [
   {
     ticket: "Which to buy",
-    price: "4+ big coasters → 1-Day Pass",
-    covers: "1–2 rides → free entry and pay per ride; from Tokyo by bus → Toku-Q Pack",
+    covers: "4+ big coasters → Free Pass. 1–2 rides → free entry and pay per ride. From Tokyo without a car → Toku-Q Pack",
+    price: "Entry ¥0 · Free Pass ¥6,000 – ¥7,900 · Super Toku-Q Pack ¥11,100",
+    where: "Official site or the park booth; Toku-Q Pack on the official site or by phone",
   },
-  { ticket: "Park entry (free admission ticket)", price: "Free (¥0)", covers: "Entry only — every ride is paid for at the machines inside" },
-  { ticket: "1-Day Pass (the Free Pass)", price: "¥6,000 – ¥7,900 by date", covers: "Unlimited rides all day, apart from the attractions the park lists as excluded. December 2026: ¥7,200 – ¥7,900; 12 January to early February 2027: ¥6,000" },
-  { ticket: "Afternoon Pass", price: "¥4,100 – ¥6,000 by date", covers: "Unlimited rides from 13:00" },
-  { ticket: "Sunset★Night Pass", price: "¥3,700 / ¥4,000", covers: "From 16:00 on days the park is open after 19:00; sold at the park on the day only" },
-  { ticket: "Thomas Land Pass", price: "¥3,000 – ¥3,500 by date", covers: "All 12 Thomas Land rides; rides outside Thomas Land are extra" },
-  { ticket: "1-Day Pass with priority admission", price: "Monthly price table", covers: "Online only; enter before opening, with only the big coasters running in that window; not sold 1 Dec 2026 – 5 Feb 2027" },
-  { ticket: "Virtual-queue 1-Day Pass (Bunshin-kun)", price: "1-Day Pass price + ¥2,000", covers: "Queue for selected rides in the Q-chan app; limited numbers, adults to elementary age only" },
-  { ticket: "One ride on a big coaster", price: "¥2,000", covers: "Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE" },
+  { ticket: "Entry only (free admission ticket)", covers: "Park entry; every ride is paid for at the machines inside", price: "Free (¥0)", where: "Ticket counter or online" },
+  { ticket: "Free Pass (1-Day Pass)", covers: "Unlimited rides all day, apart from the attractions the park lists as excluded", price: "¥6,000 – ¥7,900 by date (Dec 2026 ¥7,200 – ¥7,900; 12 Jan – early Feb 2027 ¥6,000)", where: "Official online, park booth, Klook" },
+  { ticket: "Toku-Q Pack (bus + Free Pass)", covers: "Round-trip direct highway bus + Free Pass, from 30+ points around Tokyo and Shizuoka plus Nagoya, Kyoto and Osaka", price: "Set by departure point", where: "Fuji-Q official online or Fujikyu call centre (bus seat reserved)" },
+  { ticket: "Super Toku-Q Pack (Busta Shinjuku)", covers: "Round-trip Shinjuku bus + Free Pass + one priority ride on one coaster, 9:00 – 10:00", price: "¥11,100 adult · ¥10,700 junior/senior high · ¥7,100 elementary", where: "Fuji-Q official online" },
+  { ticket: "Priority Ticket (thrill-ride priority)", covers: "Shorter wait on one ride; still needs a pass or a ride ticket", price: "By ride and time; same for all ages", where: "Official online from 18:00 three days before, or machines by each ride" },
+  { ticket: "Afternoon Pass", covers: "Unlimited rides from 13:00", price: "¥4,100 – ¥6,000 by date", where: "Official online or park booth" },
+  { ticket: "Sunset★Night Pass", covers: "Unlimited rides from 16:00 on days the park is open after 19:00", price: "¥3,700 / ¥4,000", where: "Park booth on the day only" },
+  { ticket: "Thomas Land Pass", covers: "All 12 Thomas Land rides; rides outside Thomas Land are extra", price: "¥3,000 – ¥3,500 by date", where: "Official online or park booth" },
+  { ticket: "Virtual-queue 1-Day Pass (Bunshin-kun)", covers: "Queue for selected rides in the Q-chan app; limited numbers, adults to elementary age only", price: "Free Pass price + ¥2,000", where: "Official online, until the day before" },
+  { ticket: "One ride on a big coaster", covers: "Fujiyama, Takabisha, Eejanaika, ZOKKON, Attack on Titan THE RIDE", price: "¥2,000", where: "Machines inside the park" },
+];
+
+// "How do you get to Fuji-Q from Tokyo?" — row 1 is the answer. Bus figures from bus.fujikyu.co.jp
+// (id/1, id/37, id/32); the Fuji Excursion from fujikyu-railway.jp (fare to Fuji-Q Highland worked
+// out from the published fare table — see the comment at the top).
+const transportRows = [
+  {
+    route: "Which to take",
+    time: "Bus ~1 h 40 min · train 1 h 53 – 1 h 56 min",
+    fare: "Bus ¥2,000 online · train ¥4,130",
+    note: "Bus for the price and the drop at the gate; Toku-Q Pack if you want the Free Pass too; train if you want no traffic risk",
+  },
+  { route: "Highway bus, Busta Shinjuku → Fuji-Q Highland", time: "About 1 h 40 min", fare: "¥2,200 (¥2,000 paid online)", note: "Every seat reserved; sales open one month ahead; some departures do not run on park closed days" },
+  { route: "Highway bus, Tokyo Station / Ueno → Fuji-Q Highland", time: "About 1 h 50 min from Tokyo Station", fare: "¥2,300", note: "Seat booked and paid in advance" },
+  { route: "Super Toku-Q Pack, Busta Shinjuku (bus both ways + Free Pass)", time: "About 1 h 40 min each way", fare: "¥11,100 for bus and pass", note: "Includes one priority coaster ride 9:00 – 10:00; no date change after booking" },
+  { route: "Fuji Excursion limited express, Shinjuku → Fuji-Q Highland Station", time: "1 h 53 – 1 h 56 min, no change", fare: "¥4,130 (fare ¥2,510 + limited express ¥1,620)", note: "Departs Shinjuku 7:30, 8:30, 9:30, 10:30 (plus a seasonal train); last one back leaves Fuji-Q Highland 17:44" },
+];
+
+// Where to stay near the park, from fujiq.jp/en/relate/ and highlandresort.co.jp/style/. Row 1 is the answer.
+const stayRows = [
+  {
+    stay: "Which to pick",
+    where: "—",
+    perks: "Highland Resort Hotel & Spa for an early start on the coasters; a Kawaguchiko inn for the Mt. Fuji view and a hot spring",
+  },
+  {
+    stay: "Highland Resort Hotel & Spa (official hotel)",
+    where: "Connected to the park; the highway-bus stop is in front of the hotel",
+    perks: "Priority admission 15 min before opening on weekdays and 30 min at weekends and holidays, on the departure day too; luggage kept before check-in and after check-out; free parking; free shuttle from Fujisan Station",
+  },
+  {
+    stay: "Highland Station Inn (official, capsule hotel)",
+    where: "3 min walk from Fuji-Q Highland Station",
+    perks: "Plans with the One-Day Pass include priority admission",
+  },
+  {
+    stay: "Fujisan Station Hotel (official)",
+    where: "2 min walk from Fujisan Station, 3 min by train to Fuji-Q Highland",
+    perks: "Official-hotel benefits as listed by Fuji-Q",
+  },
+  {
+    stay: "Kawaguchiko ryokan and hotels",
+    where: "Kawaguchiko Station is the next stop after Fuji-Q on the bus and the train",
+    perks: "Lake and Mt. Fuji views, hot-spring baths; no park perks",
+  },
 ];
 
 const ageRows = [
@@ -179,8 +258,8 @@ const buyRows = [
 
 const hoursRows = [
   { when: "Short answer", hours: "Opens 9:00 or 10:00, closes 17:00 – 19:00", note: "Hours change by date — check the month table before you go" },
-  { when: "December 2026, weekdays to 25 Dec", hours: "10:00 – 17:00", note: "Closed Thursday 10 December" },
-  { when: "December 2026, weekends", hours: "9:00 – 18:00", note: "5–6, 12–13 and 19–20 December" },
+  { when: "December 2026, weekdays to 25 Dec", hours: "10:00 – 17:00", note: "Q-ILLUMI illuminations 16:00 – 19:00 every open day" },
+  { when: "December 2026, weekends", hours: "9:00 – 18:00", note: "12–13 and 19–20 December" },
   { when: "26 – 30 December 2026", hours: "9:00 – 19:00", note: "31 December: 9:00 until 1:00 the next morning" },
   { when: "January 2027", hours: "9:00 – 19:00 on 1–2 Jan; mostly 10:00 – 17:00 after", note: "Closed 13–14, 20–21 and 27–28 January" },
   { when: "Rides closed for works", hours: "—", note: "Tentekomai 5 Oct 2026 – late Jul 2027 (planned); Ferris wheel 9 Nov 2026 – 31 Jan 2027; Red Tower for now" },
@@ -215,6 +294,75 @@ const priceTableCards: KlookSameDayCard[] = [
     url: fujikawaguchikoHotels.url,
     kind: "Hotel",
     why: "Kawaguchiko Station is the next stop after the park on the Shinjuku bus, so a night at the lake turns a park day into two.",
+  },
+];
+
+// Under the stay table: the lake hotels (6.5%) and the coach tour for the next day (6.5%).
+const stayCards: KlookSameDayCard[] = [
+  {
+    label: fujikawaguchikoHotels.title,
+    ctaLabel: "Check hotels near Fuji-Q and the lake →",
+    url: fujikawaguchikoHotels.url,
+    kind: "Hotel",
+    why: "Klook's Fujikawaguchiko hotel page, for comparing rooms on your dates around the park and Lake Kawaguchi.",
+  },
+  {
+    label: kawaguchikoYamanakakoBusTour.title,
+    ctaLabel: "Check the Kawaguchiko bus tour →",
+    url: kawaguchikoYamanakakoBusTour.url,
+    kind: "Tour",
+    why: "Staying over makes the second day free for the lakes: a guided coach day on the same side of Mt. Fuji.",
+  },
+];
+
+// Under the Tokyo transport table: the bus seat (5%) and the lakes tour (6.5%).
+const transportCards: KlookSameDayCard[] = [
+  {
+    label: tokyoMtFujiHighwayBus.title,
+    ctaLabel: "Check the Tokyo – Fuji highway bus →",
+    url: tokyoMtFujiHighwayBus.url,
+    kind: "Bus",
+    why: "The bus seat on its own, booked in English. It stops at Fuji-Q Highland before Kawaguchiko Station.",
+  },
+  {
+    label: kawaguchikoYamanakakoBusTour.title,
+    ctaLabel: "Check the Kawaguchiko bus tour →",
+    url: kawaguchikoYamanakakoBusTour.url,
+    kind: "Tour",
+    why: "For anyone in the group who would rather see the lakes than ride: a guided coach day around Kawaguchiko and Yamanakako.",
+  },
+];
+
+// Under the three Klook park listings (pass and admission ticket pay 2%): the same-day
+// bookings that pay more — lakes tour and hotel 6.5%, bus 5%, eSIM 20%.
+const afterListingCards: KlookSameDayCard[] = [
+  {
+    label: kawaguchikoYamanakakoBusTour.title,
+    ctaLabel: "Check the Kawaguchiko bus tour →",
+    url: kawaguchikoYamanakakoBusTour.url,
+    kind: "Tour",
+    why: "The lakes side of the trip, by coach, for the day before or after the park.",
+  },
+  {
+    label: fujikawaguchikoHotels.title,
+    ctaLabel: "Check Fujikawaguchiko hotels →",
+    url: fujikawaguchikoHotels.url,
+    kind: "Hotel",
+    why: "A night near the park means priority-admission hotels or a lake view, and no 17:44 last train to catch.",
+  },
+  {
+    label: tokyoMtFujiHighwayBus.title,
+    ctaLabel: "Check the Tokyo – Fuji highway bus →",
+    url: tokyoMtFujiHighwayBus.url,
+    kind: "Bus",
+    why: "The seat from Tokyo on its own, for anyone buying the pass separately.",
+  },
+  {
+    label: "Klook Japan eSIM",
+    ctaLabel: "See eSIM options on Klook →",
+    url: klookEsim.url,
+    kind: "eSIM",
+    why: "Priority Tickets go on sale online three days before and the Q-chan app runs the virtual queue, so the day runs on a phone with data.",
   },
 ];
 
@@ -302,16 +450,24 @@ const faqItems = [
     a: `Entry to Fuji-Q Highland is free. What costs money is riding: the 1-Day Pass is ¥6,000 to ¥7,900 for an adult aged 18–64, ¥5,500 to ¥7,400 for a junior or senior high-school student, ¥4,400 to ¥5,100 for an elementary-school child and ¥2,100 to ¥2,600 for a toddler aged 1 and over or a senior aged 65 and over. On the official calendar the adult 1-Day Pass is ¥7,200 to ¥7,900 in December 2026 and ¥6,000 from 12 January to early February 2027. The Afternoon Pass, valid from 13:00, is ¥4,100 to ¥6,000 for an adult. A single ride on a big coaster is ¥2,000. Figures read off fujiq.jp on ${CHECKED}.`,
   },
   {
+    q: "What is the Toku-Q Pack?",
+    a: `Fujikyu's own set ticket: a round-trip direct highway bus to Fuji-Q Highland plus the Free Pass (1-Day Pass), sold from more than 30 departure points around Tokyo and Shizuoka and from Nagoya, Kyoto and Osaka, with the price set by departure point. From Busta Shinjuku the Super Toku-Q Pack adds one priority ride on one coaster between 9:00 and 10:00, at ¥11,100 for an adult, ¥10,700 for a junior or senior high-school student and ¥7,100 for an elementary-school child — against ¥10,000 to ¥11,900 for the online bus fares and the pass bought separately. It is sold on Fuji-Q's official online site or by the Fujikyu call centre. Klook's Q Pack is a separate pass-plus-bus product. Read on fujiq.jp and bus.fujikyu.co.jp, ${CHECKED}.`,
+  },
+  {
     q: "Is entry to Fuji-Q Highland free?",
     a: `Yes. The official ticket page states that Fuji-Q Highland has free entrance — the free admission ticket is ¥0 — and that visitors buy ride tickets from machines inside the park. Someone in your group who does not ride can come in, see the park and the Mt. Fuji views, and pay nothing. Checked ${CHECKED}.`,
   },
   {
-    q: "Is the Fuji-Q Free Pass worth it, or should I pay per ride?",
-    a: `Count the big coasters. Fujiyama, Takabisha, Eejanaika, ZOKKON and Attack on Titan THE RIDE are ¥2,000 a ride, so three of them cost ¥6,000 — the 1-Day Pass's cheapest price — and four cost ¥8,000, more than the pass on any date (¥6,000 to ¥7,900). Ride four or more and buy the pass; ride one or two and pay per ride. Ride prices read on fujiq.jp, ${CHECKED}.`,
+    q: "Where should I stay near Fuji-Q Highland?",
+    a: `Highland Resort Hotel & Spa, Fuji-Q's official hotel, is connected to the park: guests get priority admission 15 minutes before opening on weekdays and 30 minutes at weekends and holidays (on the departure day too), luggage kept before check-in and after check-out, and free parking; you still need a Free Pass or ride tickets to ride. Highland Station Inn, 3 minutes' walk from Fuji-Q Highland Station, includes priority admission on its One-Day Pass plans. For a Mt. Fuji view and a hot spring, stay at Lake Kawaguchi, one stop on. Read on highlandresort.co.jp and fujiq.jp, ${CHECKED}.`,
   },
   {
-    q: "What is the Toku-Q Pack?",
-    a: `Fujikyu's own set ticket: a round-trip direct highway bus to Fuji-Q Highland plus the 1-Day Pass, sold from more than 30 departure points around Tokyo and Shizuoka and from Nagoya, Kyoto and Osaka, with the price set by departure point. From Busta Shinjuku the Super Toku-Q Pack adds one priority ride on one coaster between 9:00 and 10:00, at ¥11,100 for an adult, ¥10,700 for a junior or senior high-school student and ¥7,100 for an elementary-school child. Read on fujiq.jp and bus.fujikyu.co.jp, ${CHECKED}.`,
+    q: "How do you get to Fuji-Q Highland from Tokyo?",
+    a: `By the Fujikyu highway bus: about 1 hour 40 minutes from Busta Shinjuku for ¥2,200 (¥2,000 paid online), or about 1 hour 50 minutes from Tokyo Station for ¥2,300; the bus stops in front of the park, before Kawaguchiko Station. By train, the Fuji Excursion limited express runs from Shinjuku to Fuji-Q Highland Station in 1 hour 53 to 1 hour 56 minutes for ¥4,130 (fare ¥2,510 plus limited express ¥1,620), four times each morning, with the last one back at 17:44. The Toku-Q Pack bundles the round-trip bus with the Free Pass. Read on Fujikyu's bus and railway sites, ${CHECKED}.`,
+  },
+  {
+    q: "Is the Fuji-Q Free Pass worth it, or should I pay per ride?",
+    a: `Count the big coasters. Fujiyama, Takabisha, Eejanaika, ZOKKON and Attack on Titan THE RIDE are ¥2,000 a ride, so three of them cost ¥6,000 — the 1-Day Pass's cheapest price — and four cost ¥8,000, more than the pass on any date (¥6,000 to ¥7,900). Ride four or more and buy the pass; ride one or two and pay per ride. Ride prices read on fujiq.jp, ${CHECKED}.`,
   },
   {
     q: "Where can I buy Fuji-Q Highland tickets in advance?",
@@ -322,12 +478,8 @@ const faqItems = [
     a: `Yes — Fuji-Q calls it a Priority Ticket. It cuts the wait on one of the popular rides on its list, is priced by ride and time at the same price for all ages, and goes on sale online from 18:00 three days before until 60 minutes before your slot, in limited numbers. You still need a 1-Day Pass or a ride ticket as well. A separate 1-Day Pass with priority admission lets you in before opening, but is not sold from 1 December 2026 to 5 February 2027. Read ${CHECKED}.`,
   },
   {
-    q: "How do I get to Fuji-Q Highland from Shinjuku?",
-    a: `By the Fujikyu highway bus from Busta Shinjuku, about 1 hour 40 minutes to the Fuji-Q Highland stop, from ¥2,200 for an adult (¥2,000 booked online); traffic can make it longer. Fuji-Q Highland is the stop before Kawaguchiko Station. The Toku-Q Pack and the Q Pack on Klook both bundle a round-trip bus with the 1-Day Pass. Bus times read on Fujikyu's site, ${CHECKED}.`,
-  },
-  {
     q: "What are Fuji-Q Highland's opening hours?",
-    a: `They change by date. In December 2026 most weekdays are 10:00 to 17:00 and weekends 9:00 to 18:00, with the park closed on 10 December; 26 to 30 December run 9:00 to 19:00. In January 2027 most days are 10:00 to 17:00, and the park is closed on Wednesdays and Thursdays from 13 to 28 January. Fuji-Q publishes a monthly table and a daily list of closed rides. Read on fujiq.jp, ${CHECKED}.`,
+    a: `They change by date. In December 2026 most weekdays are 10:00 to 17:00 and weekends 9:00 to 18:00; 26 to 30 December run 9:00 to 19:00, and 31 December runs until 1:00 the next morning. In January 2027 most days are 10:00 to 17:00, and the park is closed on Wednesdays and Thursdays from 13 to 28 January. Fuji-Q publishes a monthly table and a daily list of closed rides. Read on fujiq.jp, ${CHECKED}.`,
   },
   {
     q: "What are the main roller coasters at Fuji-Q Highland?",
@@ -346,9 +498,11 @@ export const getStaticProps = () => ({ props: { updated: pageUpdated("/guides/at
 // "fuji q highland entrance fee" and "fuji q pass".
 // 2 Dec 2026 (R01): "Entrance Fee" and "Price" up front for "fuji q highland entrance fee" and
 // "fuji q highland ticket price"; the opening gives the calendar's low and high and where to buy.
-const TITLE = "Fuji-Q Highland Tickets 2026: Price, Free Pass, Entrance Fee";
+// 11 Dec 2026 (R03): "Toku-Q Pack" into the title, with new sections for the hotel next door
+// ("highland resort hotel & spa") and the bus and train from Tokyo.
+const TITLE = "Fuji-Q Highland Tickets 2026: Free Pass, Toku-Q Pack & Price";
 const DESCRIPTION =
-  "Fuji-Q Highland tickets 2026: entrance fee ¥0, Free Pass ¥6,000–¥7,900 by date, big coasters ¥2,000 a ride. Toku-Q Pack and where to buy, compared.";
+  "Fuji-Q Highland tickets 2026: entry ¥0, Free Pass ¥6,000–¥7,900, Toku-Q Pack (bus + pass) ¥11,100 from Shinjuku, hotel next door and the bus from Tokyo.";
 
 export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -432,7 +586,7 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Fuji-Q Highland Tickets 2026: <br />Price, Free Pass and Entrance Fee
+            Fuji-Q Highland Tickets 2026: <br />Free Pass, Toku-Q Pack &amp; Price
           </h1>
           <p className={styles.heroSubtitle}>
             Entry to the park is free — what you are buying is the right to ride. The 1-Day Pass, the
@@ -462,13 +616,13 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
         {/* Lead paragraph: the whole answer, in the body rather than the hero (23 Nov 2026, R04). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Fuji-Q Highland&apos;s entrance fee is ¥0, and its 1-Day Pass (the Free Pass) costs ¥6,000 to ¥7,900</strong>{" "}
-            for an adult on the official price calendar — ¥7,200 to ¥7,900 in December 2026 and ¥6,000 from
-            12 January to early February 2027. Without a pass, each big coaster is ¥2,000 a ride, other thrill
-            rides ¥1,500 and Thomas Land rides ¥500, so <strong>four or more big coasters make the Free Pass the
-            cheaper buy</strong>. The official site and the park&apos;s ticket booth charge the same date price,
-            and an official online ticket can have its date moved within 60 days of purchase; Klook adds an English
-            checkout and the pass-plus-bus Q Pack. Prices read on fujiq.jp, {CHECKED}.
+            <strong>Fuji-Q Highland is free to enter, and its Free Pass (1-Day Pass) costs ¥6,000 to ¥7,900</strong>{" "}
+            for an adult on the official date calendar — ¥7,200 to ¥7,900 in December 2026 and ¥6,000 from
+            12 January to early February 2027. <strong>The Toku-Q Pack adds the round-trip direct highway bus to the
+            Free Pass</strong>: from Busta Shinjuku the Super Toku-Q Pack is ¥11,100 for an adult with one priority
+            coaster ride included, against ¥10,000 to ¥11,900 for the online bus fares (¥2,000 each way) and the
+            pass bought separately. Without a pass, each big coaster is ¥2,000 a ride, so four or more make the
+            Free Pass the cheaper buy. Prices read on fujiq.jp and bus.fujikyu.co.jp, {CHECKED}.
           </p>
         </section>
 
@@ -519,15 +673,16 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How Much Are Fuji-Q Highland Tickets?</h2>
           <p className={styles.bodyText}>
-            Entry is free; the 1-Day Pass is ¥6,000 to ¥7,900 for an adult by date, and a big coaster is ¥2,000
-            a ride. Every ticket Fuji-Q sells, with what it covers:
+            Entry is free; the Free Pass (1-Day Pass) is ¥6,000 to ¥7,900 for an adult by date; the Super
+            Toku-Q Pack from Shinjuku, with the bus both ways, is ¥11,100; and a big coaster is ¥2,000 a ride.
+            Every ticket type, with what it includes and where to buy it:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Ticket", "Adult price", "What it covers"].map((h) => (
+                    {["Ticket", "What it includes", "Adult price", "Where to buy"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -536,8 +691,9 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
                   {priceRows.map((row, i) => (
                     <tr key={row.ticket} style={i === 0 ? verdictRow : undefined}>
                       <td className={styles.tdProvider}>{row.ticket}</td>
-                      <td className={styles.tdPrice}>{row.price}</td>
                       <td style={{ fontSize: "0.88rem" }}>{row.covers}</td>
+                      <td className={styles.tdPrice}>{row.price}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.where}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -545,7 +701,7 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
             </div>
           </div>
           <p className={styles.bodyText} style={lastChecked}>
-            Last checked: {LAST_CHECKED} · {TICKET_URL} · {RIDES_URL}
+            Last checked: {LAST_CHECKED} · {TICKET_URL} · {SUPER_TOKUQ_URL} · {TOKUQ_URL} · {PRIORITY_URL} · {RIDES_URL}
           </p>
 
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
@@ -775,19 +931,59 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
           intro="All three are the same park; what differs is whether the transport and the rides are in the price. The Q Pack is the one to book from Tokyo, the plain pass if you are arriving by train, and the admission ticket if you are going for the views and the themed areas rather than the coasters."
           tours={[fujiQHighlandQPack, fujiQHighlandPass, fujiQHighlandAdmission]}
         />
+        <KlookSameDayCards
+          heading="Same day: the lakes tour, a night nearby, the bus and mobile data"
+          cards={afterListingCards}
+          adPlacement="after-listings"
+        />
 
         {/* Hotel */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Staying over</span>
-          <h2 className={styles.sectionTitle}>Is Highland Resort Hotel &amp; Spa Worth It?</h2>
+          <h2 className={styles.sectionTitle}>Where to Stay Near Fuji-Q Highland?</h2>
           <p className={styles.bodyText}>
-            It is worth it if you want to be on the coasters before the day visitors arrive. Highland Resort Hotel
-            &amp; Spa is Fuji-Q&apos;s official hotel, directly connected to the park with Mt. Fuji in front, and
-            Fuji-Q lists two perks for official-hotel guests: priority admission to the park (with only some
-            attractions running in that window) and luggage kept for you during the stay. The highway bus
-            terminal is in the hotel&apos;s own car park, and the hotel has Thomas and Naruto character rooms, with
-            a Sumikko Gurashi room since 28 November 2026. Checked {CHECKED}.
+            <strong>Highland Resort Hotel &amp; Spa</strong>, Fuji-Q&apos;s official hotel, is connected to the park,
+            and its guests enter through a guests-only gate from the hotel&apos;s basement 15 minutes before opening
+            on weekdays and 30 minutes before at weekends and holidays — on the departure day as well. For a lake
+            view and a hot spring instead, Kawaguchiko is the next stop on both the bus and the train.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Stay", "Where", "Guest perks for the park"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {stayRows.map((row, i) => (
+                    <tr key={row.stay} style={i === 0 ? verdictRow : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.stay}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.where}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.perks}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={lastChecked}>
+            Last checked: {LAST_CHECKED} · {HOTEL_PERKS_URL} · {HOTEL_URL}
+          </p>
+          <p className={styles.bodyText}>
+            Priority admission at the hotel gets you in, not on: you still need a Free Pass or ride tickets, and
+            only some attractions run in that early window. Rooms are open from 15:00, so you can rest in the room
+            and go back into the park. The hotel has Thomas, Naruto and Sumikko Gurashi character rooms, and the
+            Fujiyama Onsen next door is closed for works until further notice, with Hotel Mount Fuji offered to
+            guests for bathing instead. Checked {CHECKED}.
+          </p>
+          <KlookSameDayCards
+            heading="Book a night near the park, and the lakes the next day"
+            cards={stayCards}
+            adPlacement="stay-cards"
+          />
           <p className={styles.bodyText}>
             If the view and a hot spring matter more than an early start on the rides, Kawaguchiko is one stop
             on, and our{" "}
@@ -795,9 +991,6 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
             guide compares six inns there. Travelling with children, our{" "}
             <Link href="/guides/attractions/tokyo-itinerary-with-kids">Tokyo itinerary with kids</Link> shows where
             a day out fits around Disney and the indoor days.
-          </p>
-          <p className={styles.bodyText} style={lastChecked}>
-            Last checked: {LAST_CHECKED} · {HOTEL_URL}
           </p>
         </section>
 
@@ -807,7 +1000,7 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>What Are Fuji-Q Highland&apos;s Opening Hours?</h2>
           <p className={styles.bodyText}>
             Fuji-Q opens at 9:00 or 10:00 and closes between 17:00 and 19:00 depending on the date, and it has
-            closed days — 10 December 2026, then every Wednesday and Thursday from 13 to 28 January 2027.
+            closed days — every Wednesday and Thursday from 13 to 28 January 2027.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -858,14 +1051,50 @@ export default function FujiQHighlandTicketsPage({ updated }: { updated: PageUpd
         {/* Getting there */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do I Get to Fuji-Q Highland From Tokyo?</h2>
+          <h2 className={styles.sectionTitle}>How Do You Get to Fuji-Q From Tokyo?</h2>
           <p className={styles.bodyText}>
-            By the Fujikyu highway bus from Busta Shinjuku, about 1 hour 40 minutes to the Fuji-Q Highland stop,
-            from ¥2,200 for an adult (¥2,000 booked online), and more in traffic. The highway bus terminates at a
-            bus terminal in the Highland Resort Hotel &amp; Spa car park, at the park itself. By rail, the route is
-            a JR service to Otsuki and then the Fujikyuko Line to Fuji-Q Highland Station. Last checked:{" "}
-            {LAST_CHECKED} · {BUS_URL}
+            By the Fujikyu highway bus: about 1 hour 40 minutes from Busta Shinjuku for ¥2,200 (¥2,000 paid
+            online), or about 1 hour 50 minutes from Tokyo Station for ¥2,300, stopping in front of the park. The
+            Fuji Excursion limited express runs from Shinjuku to Fuji-Q Highland Station in 1 hour 53 to 1 hour 56
+            minutes for ¥4,130, with no change and no traffic.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Route", "Time", "Adult fare (one way)", "Note"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {transportRows.map((row, i) => (
+                    <tr key={row.route} style={i === 0 ? verdictRow : undefined}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.route}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                      <td className={styles.tdPrice}>{row.fare}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={lastChecked}>
+            Last checked: {LAST_CHECKED} · {BUS_URL} · {TOKYO_BUS_URL} · {SUPER_TOKUQ_URL} · {TRAIN_URL} · {RAIL_FARE_URL}
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            The train fare to Fuji-Q Highland Station is the Shinjuku–Kawaguchiko total of ¥4,200 less the ¥70
+            difference between the Otsuki–Kawaguchiko and Otsuki–Fuji-Q Highland fares on the Fujikyu Railway fare
+            table. Fuji Excursion seats are all reserved and go on sale at 10:00 one month ahead. Bus times can run
+            longer in traffic.
+          </p>
+          <KlookSameDayCards
+            heading="From Tokyo: the bus seat, or the lakes by coach"
+            cards={transportCards}
+            adPlacement="transport-cards"
+          />
           <p className={styles.bodyText}>
             That difference is why the bus-inclusive packs exist and why they are usually the better buy for a
             day trip: the coach drops you at the gate and takes you back, and there is no rail transfer at

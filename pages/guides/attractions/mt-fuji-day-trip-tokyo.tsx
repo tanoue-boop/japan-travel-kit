@@ -579,7 +579,7 @@ export default function MtFujiDayTripTokyoPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Fuji-Q Highland Tickets 2026: Price, Free Pass and Entrance Fee</p>
+                <p className={styles.relatedTitle}>Fuji-Q Highland Tickets 2026: Free Pass, Toku-Q Pack &amp; Price</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>
