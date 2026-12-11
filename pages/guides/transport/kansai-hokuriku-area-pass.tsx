@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import ProductTicketGuide from "../../../components/ProductTicketGuide";
+import ThunderbirdLine from "../../../components/ThunderbirdLine";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { jrKansaiHokurikuAreaPass, jrTakayamaHokurikuAreaPass } from "../../../lib/klook-links-a35";
@@ -179,6 +180,7 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
           label: "Map & coverage",
           title: "Does the Kansai-Hokuriku Area Pass cover the Hokuriku Shinkansen to Kanazawa?",
           body: (
+            <>
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Yes: reserved seats on the Hokuriku Shinkansen between Tsuruga and Joetsu-Myoko, which includes
               Fukui, Kanazawa, Shin-Takaoka and Toyama. From Osaka or Kyoto you ride the THUNDERBIRD to Tsuruga and
@@ -187,6 +189,9 @@ export default function KansaiHokurikuAreaPassPage({ updated }: { updated: PageU
               <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>JR West&apos;s pass page</a> shows
               the area map.
             </p>
+            {/* 11 Dec 2026 (jtk-20261211-04): for one Osaka/Kyoto–Kanazawa trip without the pass. GA4 placement act-1211-thunderbird. */}
+            <ThunderbirdLine />
+            </>
           ),
           table: {
             head: ["Service", "Covered?", "Detail"],

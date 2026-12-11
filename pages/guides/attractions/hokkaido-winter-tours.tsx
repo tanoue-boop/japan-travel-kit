@@ -22,6 +22,7 @@ import {
   yoichiOtaruWalkingTour,
 } from "../../../lib/klook-links-winter-hokkaido";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
 import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
@@ -519,6 +520,8 @@ export default function HokkaidoWinterToursPage({ updated }: { updated: PageUpda
             one-way fares; children aged 6–11 pay half. The Otaru day in full is in our{" "}
             <Link href="/guides/attractions/otaru-day-trip-from-sapporo">Otaru day trip from Sapporo guide</Link>.
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine />
         </section>
 
         {/* Booking terms */}

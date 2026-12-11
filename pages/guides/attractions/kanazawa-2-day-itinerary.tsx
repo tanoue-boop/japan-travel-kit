@@ -23,6 +23,7 @@ import {
   vasaraKimonoKanazawa,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ThunderbirdLine from "../../../components/ThunderbirdLine";
 
 /**
  * Two days in Kanazawa with a Shirakawa-go day, written as a routing-and-booking
@@ -688,6 +689,8 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
               Hokuriku Arch Pass →
             </KlookLink>
           </div>
+          {/* 11 Dec 2026 (jtk-20261211-04): coming from Osaka or Kyoto. GA4 placement act-1211-thunderbird. */}
+          <ThunderbirdLine />
         </section>
 
         {/* Takayama */}

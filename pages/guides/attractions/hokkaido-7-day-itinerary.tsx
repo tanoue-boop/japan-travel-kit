@@ -40,6 +40,7 @@ import {
   yoichiOtaruWalkingTour,
 } from "../../../lib/klook-links-winter-hokkaido";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
 
 /**
  * A seven-day Hokkaido route, written for the reader searching "Hokkaido 7 Day
@@ -287,6 +288,8 @@ type Day = {
   stops: Stop[];
   book: ReactNode;
   picks: Pick[];
+  /** Rendered under the day's buttons (11 Dec 2026: the Tenguyama line on Day 3). */
+  after?: ReactNode;
 };
 
 /** Where the seven nights go, and why. */
@@ -578,6 +581,8 @@ const days: Day[] = [
       { label: "Otaru & snow park day →", url: otaruSnowParkDayTour.url },
       { label: "Sapporo–Furano Area Pass (covers Otaru) →", url: sapporoFuranoAreaPass.url },
     ],
+    // jtk-20261211-04: GA4 placement act-1211-otaru.
+    after: <OtaruTenguyamaLine />,
   },
   {
     n: 4,
@@ -1491,6 +1496,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
                 </KlookLink>
               ))}
             </div>
+            {day.after}
           </section>
         ))}
 

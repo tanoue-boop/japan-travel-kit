@@ -32,6 +32,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ThunderbirdLine from "../../../../components/ThunderbirdLine";
 
 // Thai edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task jtk-20261205-TR01).
 // Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the same order. Every
@@ -781,6 +782,8 @@ export default function ThHokurikuArchPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             ได้ทั้งสองขบวน JR West ระบุ <strong>HARUKA</strong> เป็นรถไฟด่วนพิเศษแบบระบุที่นั่งที่ใช้พาสได้ จึงเดินทางจากสนามบินคันไซไปเกียวโต ชินโอซาก้า หรือโอซาก้าได้ เงื่อนไขการใช้ของ JR East ให้ใช้<strong>นาริตะเอ็กซ์เพรส</strong>ระหว่างสนามบินนาริตะกับโตเกียว และถ้าไม่ได้จองที่นั่งก็นั่งที่นั่งว่างได้ ส่วนฮาเนดะไปด้วยโตเกียวโมโนเรล ซึ่ง JR West ระบุไว้เช่นกัน Thunderbird ก็ใช้ได้ ปัจจุบันชินคันเซ็นวิ่งถึงสึรุกะแล้ว การเดินทางจากคานาซาวะไปเกียวโตหรือโอซาก้าจึงต้องเปลี่ยนขบวนที่สึรุกะ จองที่นั่งก่อนขึ้นรถ และ Green Car ต้องซื้อตั๋วเพิ่ม ตรวจสอบล่าสุด: {RECHECKED_ISO} <a href={WEST_URL} target="_blank" rel="noopener noreferrer">JR West</a> และ<a href={EAST_TERMS_URL} target="_blank" rel="noopener noreferrer">เงื่อนไขของ JR East</a> รายละเอียดการเดินทางจากสนามบินดูได้ที่ <Link href="/th/guides/transport/haruka-vs-nankai-rapit" style={linkStyle}>HARUKA เทียบกับ Nankai Rapi:t</Link> และ <Link href="/guides/transport/skyliner-vs-nex" hrefLang="en" style={linkStyle}>Skyliner เทียบกับ N&apos;EX (ภาษาอังกฤษ)</Link>
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-thunderbird. */}
+          <ThunderbirdLine locale={LOCALE} />
         </section>
 
         <section className={styles.bodySection}>

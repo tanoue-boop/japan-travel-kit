@@ -26,6 +26,7 @@ import {
   sapporoFuranoAreaPass,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
 
 /**
  * Five winter days in Hokkaido (December to February), added 30 Nov 2026
@@ -404,6 +405,8 @@ export default function Hokkaido5DayWinterItineraryPage({ updated }: { updated: 
             Day 3. For the hotel, <Link href="/guides/attractions/where-to-stay-in-sapporo">where to stay in Sapporo</Link>{" "}
             compares Sapporo Station, Odori and Susukino.
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine />
 
           <h3 className={styles.sectionTitle} style={h3}>Route B: Sapporo, Otaru and two nights in Niseko</h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>

@@ -37,6 +37,7 @@ import {
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
 
 // Simplified Chinese edition of /guides/attractions/hokkaido-winter-tours, as of 2026-12-10 (task
 // jtk-20261209-TR03). Same sections, three tables, FAQ (8), trip prep, stay areas, tour picks and
@@ -437,6 +438,8 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             <a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">JR 北海道冬季线路</a>、
             <a href="https://www.biei-hokkaido.jp/ja/shirogane-blue-pond/" target="_blank" rel="noopener">美瑛青池交通</a>。以上为成人单程票价，6 至 11 岁儿童半价。小樽一整天的安排见<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">札幌出发小樽一日游攻略（英文）</Link>。
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine locale={LOCALE} />
         </section>
 
         <section className={styles.bodySection}>

@@ -37,6 +37,7 @@ import {
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
 
 // Korean edition of /guides/attractions/hokkaido-winter-tours, as of 2026-12-10 (task
 // jtk-20261209-TR03). Same sections, three tables, FAQ (8), trip prep, stay areas, tour picks and
@@ -439,6 +440,8 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             <a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">JR 홋카이도 겨울 추천 코스</a>,{" "}
             <a href="https://www.biei-hokkaido.jp/ja/shirogane-blue-pond/" target="_blank" rel="noopener">비에이 아오이이케 가는 법</a>. 성인 편도 운임이며 6~11세 어린이는 반액입니다. 오타루 하루 일정은 <Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">삿포로 출발 오타루 당일 여행 가이드(영어)</Link>에 자세히 있습니다.
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine locale={LOCALE} />
         </section>
 
         <section className={styles.bodySection}>

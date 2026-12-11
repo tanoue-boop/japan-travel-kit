@@ -37,6 +37,7 @@ import {
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
 
 // Thai edition of /guides/attractions/hokkaido-winter-tours, as of 2026-12-10 (task
 // jtk-20261209-TR03). Same sections, three tables, FAQ (8), trip prep, stay areas, tour picks and
@@ -437,6 +438,8 @@ export default function HokkaidoWinterToursThPage({ updated }: { updated: PageUp
             <a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">เส้นทางหน้าหนาวของ JR Hokkaido</a>{" "}
             <a href="https://www.biei-hokkaido.jp/ja/shirogane-blue-pond/" target="_blank" rel="noopener">การเดินทางไปบ่อน้ำสีฟ้าบิเอะ</a> เป็นค่าโดยสารเที่ยวเดียวของผู้ใหญ่ เด็กอายุ 6–11 ปีจ่ายครึ่งราคา วันเที่ยวโอตารุแบบละเอียดอยู่ใน<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">คู่มือเที่ยวโอตารุจากซัปโปโร (ภาษาอังกฤษ)</Link>
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine locale={LOCALE} />
         </section>
 
         <section className={styles.bodySection}>

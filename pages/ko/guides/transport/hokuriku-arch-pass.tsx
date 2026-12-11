@@ -32,6 +32,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ThunderbirdLine from "../../../../components/ThunderbirdLine";
 
 // Korean edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task jtk-20261205-TR01).
 // Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the same order. Every
@@ -817,6 +818,8 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             </Link>
             에서 자세히 다뤘습니다.
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-thunderbird. */}
+          <ThunderbirdLine locale={LOCALE} />
         </section>
 
         <section className={styles.bodySection}>

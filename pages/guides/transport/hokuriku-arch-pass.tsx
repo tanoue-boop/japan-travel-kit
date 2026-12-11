@@ -17,6 +17,7 @@ import {
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ThunderbirdLine from "../../../components/ThunderbirdLine";
 import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
@@ -1036,6 +1037,8 @@ export default function HokurikuArchPassPage({ updated }: { updated: PageUpdated
             </Link>
             .
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-thunderbird. */}
+          <ThunderbirdLine />
         </section>
 
         {/* E-ticket and seats */}

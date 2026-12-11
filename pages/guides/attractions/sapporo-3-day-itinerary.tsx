@@ -23,6 +23,7 @@ import {
 } from "../../../lib/klook-links";
 import { asahiyamaBieiHighlightsTour, sapporoKokusaiOtaruDayTour } from "../../../lib/klook-links-winter-hokkaido";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
 
 /**
  * Three days with Sapporo as the base: the city on Day 1, Otaru on Day 2, and
@@ -632,6 +633,8 @@ export default function Sapporo3DayItineraryPage({ updated }: { updated: PageUpd
               Otaru + snow park day tour →
             </KlookLink>
           </div>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine />
         </section>
 
         {/* Day 3 */}

@@ -27,6 +27,7 @@ import {
   yoichiOtaruWalkingTour,
 } from "../../../lib/klook-links-winter-hokkaido";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../components/OtaruTenguyamaLine";
 
 /**
  * Otaru as a day out of Sapporo, written for the reader searching "Otaru Day
@@ -247,7 +248,7 @@ const stopRows = [
     where: "A bus ride inland from the station",
     allow: "1.5–2 hours including the ride up",
     cost: "¥2,000 adult and ¥1,000 child round trip in the 2026-27 winter season; ¥1,800 adult in the 2026 summer season",
-    note: `The ropeway's own page, read ${SEASON}: this winter runs 28 November 2026 to 28 March 2027, 9:00 to 20:00 on standard days and closing earlier on 31 December and 1 to 3 January. The summer season ran 25 April to 3 November 2026, and the hill closes for maintenance between seasons.`,
+    note: `The ropeway's own page, read ${SEASON}: this winter runs 28 November 2026 to 28 March 2027, every 12 minutes from 9:00, with the last ride up at 19:48 and the last down at 20:00 on standard days (re-read 11 December 2026), closing earlier on 31 December and 1 to 3 January. The town lights after dark are the reason to go late. The summer season ran 25 April to 3 November 2026, and the hill closes for maintenance between seasons.`,
   },
   {
     stop: "Nikka Whisky Yoichi Distillery",
@@ -707,6 +708,8 @@ export default function OtaruDayTripFromSapporoPage({ updated }: { updated: Page
               Yoichi &amp; Otaru day →
             </KlookLink>
           </div>
+          {/* 11 Dec 2026 (jtk-20261211-04): the 5% ropeway ticket sold on 9-10 Dec. GA4 placement act-1211-otaru. */}
+          <OtaruTenguyamaLine />
         </section>
 
         {/* How long */}

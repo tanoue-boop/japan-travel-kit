@@ -51,6 +51,7 @@ import {
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import OtaruTenguyamaLine from "../../../../components/OtaruTenguyamaLine";
 
 // Mirrors the English guide (pages/guides/attractions/hokkaido-7-day-itinerary.tsx) as of 6 November 2026,
 // section for section. Every figure comes from that page; none was added for this edition.
@@ -125,6 +126,8 @@ type Day = {
   stops: Stop[];
   book: ReactNode;
   picks: Pick[];
+  /** Under the day's buttons (11 Dec 2026: the Tenguyama line on Day 3). */
+  after?: ReactNode;
 };
 
 const baseRows = [
@@ -388,6 +391,8 @@ const days: Day[] = [
       { label: "오타루와 스노 파크 →", url: klookFor(otaruSnowParkDayTour.url, LOCALE) },
       { label: "삿포로–후라노 에어리어 패스 →", url: klookFor(sapporoFuranoAreaPass.url, LOCALE) },
     ],
+    // jtk-20261211-04: GA4 placement act-1211-otaru.
+    after: <OtaruTenguyamaLine locale={LOCALE} />,
   },
   {
     n: 4,
@@ -1110,6 +1115,7 @@ JR 홋카이도 패스 보기 →
                 </KlookLink>
               ))}
             </div>
+            {day.after}
           </section>
         ))}
 

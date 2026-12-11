@@ -23,6 +23,7 @@ import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import ThunderbirdLine from "../../../components/ThunderbirdLine";
 
 /**
  * Tokyo to Kanazawa on the Hokuriku Shinkansen. Added 27 Oct 2026; rewritten
@@ -651,6 +652,8 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (¥19,000)
             covers the Thunderbird and the shinkansen from Tsuruga to Toyama without the Tokyo side.
           </p>
+          {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-thunderbird. */}
+          <ThunderbirdLine />
           <p className={styles.bodyText}>
             Coming back to Tokyo the same way you came? Buy singles. Leaving Japan from Kansai instead? That loop
             is what the Hokuriku Arch Pass is built for, and our{" "}
