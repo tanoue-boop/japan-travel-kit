@@ -193,7 +193,7 @@ const crumbSep = (
 const related = [
   { href: "/guides/transport/haruka-vs-nankai-rapit", title: "HARUKA vs Nankai Rapi:t 2026: Fares, Time & Which to Take" },
   { href: "/guides/transport/osaka-airport-transfer", title: "Osaka Airport Transfer 2026: KIX to Namba, Umeda & Kyoto" },
-  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
+  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360" },
   { href: "/guides/attractions/where-to-stay-in-kyoto", title: "Where to Stay in Kyoto" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery" },
   { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass" },

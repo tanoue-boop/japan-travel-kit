@@ -206,7 +206,7 @@ export default function HakubaIwatakeLiftTicketPage({ updated }: { updated: Page
         },
       ]}
       related={[
-        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Happo-one Lift Ticket Prices" },
+        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27" },
         { href: "/guides/attractions/tsugaike-kogen-lift-ticket", title: "Tsugaike Lift Ticket Prices" },
         { href: "/guides/attractions/where-to-stay-in-hakuba", title: "Where to Stay in Hakuba" },
         { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours" },

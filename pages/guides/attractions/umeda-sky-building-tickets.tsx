@@ -101,7 +101,15 @@ const SAME_DAY = umedaSameDay("en", umedaSkySameDayPrep);
  * 15:00–22:00. The English site names the deck "Kuchu Teien Observatory"; "Floating Garden" is
  * the English translation of Kuchu Teien used in the title next to it.
  */
-const LAST_CHECKED_ISO = "2026-12-01";
+/**
+ * Re-checked on 11 Dec 2026 (task jtk-20261211-C02, CTR): skybldg.co.jp/observatory/information/ and /en/
+ * unchanged (¥2,000 / ¥500 ages 4–12 / under 4 free; 9:30–22:30, last admission 22:00; cash or credit card
+ * at the 39F counter). skybldg.co.jp/pdf/20240524_news.pdf: the adult price rose from ¥1,500 to ¥2,000 on
+ * 1 July 2024 (child ¥700 → ¥500), which is why older pages still say ¥1,500. skybldg.co.jp/event/xmas/:
+ * Christmas event 13 Nov – 25 Dec 2026, 1F market free. skybldg.co.jp/new/2494.html: New Year sunrise
+ * opening 1 Jan 2027, 6:00–8:00, ¥6,600, web only, 250 people, on sale 15 Dec 2026 12:00.
+ */
+const LAST_CHECKED_ISO = "2026-12-11";
 const LAST_CHECKED = checkedLabel(LAST_CHECKED_ISO);
 const OFFICIAL_URL = "https://www.skybldg.co.jp/en/observatory/";
 const HARUKAS_URL = "https://www.abenoharukas-300.jp/observatory/ticket/";
@@ -177,6 +185,8 @@ const hoursRows = [
   { what: "Closed days", when: "No regular closing day is printed on the operator's site; special event days (such as the Yodogawa fireworks) run on special tickets and hours" },
   { what: "Bad weather", when: "The open-air rooftop may be closed in heavy rain; the 39F and 40F floors are indoors" },
   { what: "Free entry with the Osaka Amazing Pass", when: "9:30 – 15:00 only; 10% off from 15:00 to 22:00" },
+  { what: "Christmas 2026", when: "Christmas event 13 Nov – 25 Dec 2026; the 1F Wonder Square market is free, the observatory decorations are inside the paid area" },
+  { what: "New Year sunrise, 1 Jan 2027", when: "Special opening 6:00 – 8:00, ¥6,600, web tickets only (250 people), on sale from 15 Dec 2026 at 12:00" },
   { what: "How long to allow", when: "1 – 2 hours (Klook's own estimate for the listing)" },
 ];
 
@@ -310,8 +320,8 @@ const steps = [
 
 const faqItems = [
   {
-    q: "How much is the Umeda Sky Building entrance fee?",
-    a: `The Umeda Sky Building entrance fee is ¥2,000 for an adult and ¥500 for a child aged 4 to 12, with under-4s free. Visitors with a disability certificate pay ¥1,000 / ¥250, and groups of 10 or more ¥1,800 / ¥450. The Osaka Amazing Pass gets you in free from 9:30 to 15:00 and gives 10% off from 15:00 to 22:00. Official prices from skybldg.co.jp, last checked ${LAST_CHECKED}.`,
+    q: "How much does it cost to get into Umeda Sky Building?",
+    a: `Entry to the Umeda Sky Building observatory is ¥2,000 for an adult and ¥500 for a child aged 4 to 12, with under-4s free. Visitors with a disability certificate pay ¥1,000 / ¥250, and groups of 10 or more ¥1,800 / ¥450. The Osaka Amazing Pass gets you in free from 9:30 to 15:00 and gives 10% off from 15:00 to 22:00. Official prices from skybldg.co.jp, last checked ${LAST_CHECKED}.`,
   },
   {
     q: "What are the Umeda Sky Building opening hours, and how long do you need?",
@@ -340,9 +350,11 @@ export const getStaticProps = () => ({
 
 // 1 Dec 2026 (C01): 0.8% CTR at 7.3. The observatory's own name and the official price lead the
 // title; the top results are all reseller pages titled "Umeda Sky Building Tickets" with no price.
-const TITLE = "Umeda Sky Building Floating Garden: ¥2,000 Tickets & Hours";
+// 11 Dec 2026 (C02): 0.40% CTR at 7.3, landing on "how much to get in" questions in several languages.
+// The query words and the price now lead: "Umeda Sky Building Tickets 2026: ¥2,000".
+const TITLE = "Umeda Sky Building Tickets 2026: ¥2,000, Hours & Last Entry";
 const DESC =
-  "Umeda Sky Building Floating Garden Observatory: ¥2,000 adult, ¥500 ages 4–12, open 9:30–22:30 (last entry 22:00). December sunset 16:47–16:57.";
+  "Umeda Sky Building tickets 2026: ¥2,000 adult, ¥500 ages 4–12, under 4 free. Open 9:30–22:30, last entry 22:00; pay cash or card at the 39F counter.";
 
 export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: PageUpdated }) {
   return (
@@ -432,7 +444,7 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Umeda Sky Building Floating Garden Observatory: <br />¥2,000 Tickets, Hours &amp; Night View
+            Umeda Sky Building Tickets 2026: <br />¥2,000, Hours &amp; Last Entry
           </h1>
           <p className={styles.heroSubtitle}>
             The open-air rooftop ring 173 metres above Umeda, seven minutes from Osaka Station.
@@ -453,11 +465,12 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
         {/* Answer first (1 Dec 2026, C01): official name, price, hours and the night-view window. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The Umeda Sky Building&apos;s Floating Garden Observatory (Kuchu Teien Observatory) costs{" "}
-            <strong>¥2,000 for an adult and ¥500 for ages 4 to 12</strong>, and is open{" "}
-            <strong>9:30 to 22:30 with last admission at 22:00</strong>, every day with no regular closing day
-            printed. For the night view in December, sunset in Osaka is between 16:47 and 16:57, so entering
-            around 16:15 gives daylight, sunset and the night view on one ticket. Tickets have no time slots and are sold on the day at the 39th-floor counter.
+            <strong>Umeda Sky Building tickets cost ¥2,000 for adults and ¥500 for ages 4 to 12</strong> (under 4
+            free) at the Kuchu Teien (Floating Garden) Observatory, which is <strong>open 9:30 to 22:30 with last
+            entry at 22:00</strong>. You pay in cash or by credit card at the 39th-floor counter on the day — there
+            are no time slots — and the Osaka Amazing Pass gets you in free from 9:30 to 15:00. For the December
+            night view, Osaka sunset is between 16:47 and 16:57, so enter around 16:15. Older pages that say ¥1,500
+            predate the price rise of 1 July 2024.
           </p>
           <LastChecked url={OFFICIAL_URL} label="skybldg.co.jp/en/observatory/ (fees and hours)" />
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
@@ -638,7 +651,8 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
             The entrance fee is <strong>¥2,000 for an adult</strong> and{" "}
             <strong>¥500 for a child aged 4 to 12</strong>, the operator&apos;s official counter
             price. One flat price per age band, with no premium slots; the only variable is the
-            pass, and the pass has a clock on it:
+            pass, and the pass has a clock on it. The adult price rose from ¥1,500 to ¥2,000 on 1 July
+            2024 (the child price fell from ¥700 to ¥500), according to the operator&apos;s notice of 24 May 2024:
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

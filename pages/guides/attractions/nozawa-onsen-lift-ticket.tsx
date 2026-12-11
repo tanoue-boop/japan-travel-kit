@@ -148,7 +148,7 @@ export default function NozawaOnsenLiftTicketPage({ updated }: { updated: PageUp
       related={[
         { href: "/guides/attractions/nozawa-onsen-ski", title: "Nozawa Onsen Ski" },
         { href: "/guides/attractions/jigokudani-snow-monkey-tour", title: "Snow Monkey Tour" },
-        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Happo-one Lift Ticket Prices" },
+        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27" },
         { href: "/guides/attractions/tsugaike-kogen-lift-ticket", title: "Tsugaike Lift Ticket Prices" },
       ]}
       banner={{

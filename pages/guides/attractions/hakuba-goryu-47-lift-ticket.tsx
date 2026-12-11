@@ -16,8 +16,14 @@ import { hakubaGoryu47LiftRental, tsugaikeLiftTicketRental } from "../../../lib/
 // adult 4,500). No Klook price (403).
 // Task jtk-20261203-C01 (3 Dec 2026, CTR): title / description / H1 / answer / FAQ only. hakuba47.co.jp/en/lift-tickets/
 // re-read by node fetch on 3 Dec 2026, every figure above unchanged (shared "Hakuba47 and Goryu" ticket).
+// Task jtk-20261211-C02 (11 Dec 2026, CTR): hakuba47.co.jp/en/lift-tickets/ and /ja/lift-tickets/ re-read, window
+// prices unchanged; online early-bird 1-day child 3,800 / adult 7,500 on sale until 15 Dec; online spring 1-day
+// 3,800 / 8,500; online recharge 1-day 3,600 / 8,200 / 7,700. Spring starts "after Mar 10" on the English page,
+// the Japanese window note says 3/15. Goryu night skiing: no 2026-27 notice yet; the latest official one is
+// hakubavalley.com/info_en/5844/ (2025-26: 18:00-21:30, Toomi and Iimori slopes, Valley ticket not valid).
 const ROUTE = "/guides/attractions/hakuba-goryu-47-lift-ticket";
-const CHECKED = checkedLabel("2026-12-03");
+const CHECKED = checkedLabel("2026-12-11");
+const NIGHT = "https://www.hakubavalley.com/info_en/5844/";
 const OFFICIAL = "https://hakuba47.co.jp/en/lift-tickets/";
 const HOURS = "https://hakuba47.co.jp/en/lift-tickets/";
 
@@ -30,24 +36,26 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Hakuba47 & Goryu lift ticket"
-      title="Hakuba Goryu & 47 Lift Pass 2026-27: Price, Shared Ticket"
-      description="Hakuba Goryu & 47 lift pass 2026-27: one shared ticket for both areas, ¥10,000 a day for adults at the window or ¥9,500 online, ¥9,000 before 15 Dec."
-      h1={<>Hakuba Goryu &amp; 47 Lift Pass 2026-27: <br />Price, Shared Ticket</>}
-      subtitle="What the common Hakuba47 and Goryu ticket costs in 2026-27 at the window and online, by age, with the early and spring rates."
+      crumb="Hakuba Goryu & 47 lift pass"
+      title="Hakuba Goryu & 47 Lift Pass 2026-27: Day Pass ¥10,000"
+      description="Hakuba Goryu & 47 lift pass 2026-27: one ski pass for both areas, day pass ¥10,000 at the window or ¥9,500 online, early bird ¥7,500 online to 15 Dec."
+      h1={<>Hakuba Goryu &amp; 47 Lift Pass 2026-27: <br />Day Pass ¥10,000</>}
+      subtitle="What the common Hakuba47 and Goryu ticket costs in 2026-27 at the window and online, by age, with the early-bird, spring and night-skiing details."
       badges={[`Checked ${CHECKED}`, "¥9,500 online", "Ages 13–22 ¥6,500"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
             <strong>The shared Hakuba Goryu &amp; Hakuba47 1-day lift pass is ¥10,000 for adults (23–64) at the ticket
-            window or ¥9,500 online</strong>, and one ticket covers both linked areas. Before 15 December 2026 and after
-            10 March 2027 the adult window price is ¥9,000. Youth aged 13–22 pay ¥6,500 (window only, with ID),
-            children aged 6–12 ¥4,500 and seniors 65–79 ¥9,500. Children aged 5 and under and adults over 80 ride free.
+            window or ¥9,500 online</strong>, and one ticket covers both linked areas. <strong>Until 15 December 2026 the
+            online early-bird day pass is ¥7,500</strong> (¥9,000 at the window); after 10 March 2027 the spring day pass
+            is ¥8,500 online. Youth aged 13–22 pay ¥6,500 (window only, with ID), children aged 6–12 ¥4,500 and seniors
+            65–79 ¥9,500. Children aged 5 and under and adults over 80 ride free.
           </p>
           <p className={styles.bodyText}>
-            All prices include a ¥500 card deposit that machines at the resort refund. Klook sells the common lift
-            ticket with a ski or snowboard rental set. Last checked: 2026-12-03 (Hakuba47 official lift ticket page).
+            All prices include a ¥500 card deposit that machines at the resort refund. Goryu is the Hakuba area with
+            night skiing (18:00–21:30 last season, not on the Valley ticket). Klook sells the common lift ticket with a
+            ski or snowboard rental set. Last checked: 2026-12-11 (Hakuba47 official lift ticket page).
           </p>
         </>
       }
@@ -67,39 +75,56 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is a Hakuba Goryu & 47 day pass?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Window prices; online first-purchase prices are lower (adult ¥9,500 a day, ¥17,500 for 2 days, ¥25,000
-              for 3 days). Two- and three-day tickets can be used on non-consecutive days in the season. Deposit
-              return machines are at Hakuba47, Goryu Escal Plaza and Iimori.
+              ¥10,000 for an adult day at the window and ¥9,500 online. Two- and three-day tickets can be used on
+              non-consecutive days in the season. Deposit return machines are at Hakuba47, Goryu Escal Plaza and Iimori.
             </p>
           ),
           table: {
-            head: ["Window ticket", "Child 6–12", "Youth 13–22", "Adult 23–64", "Senior 65–79"],
+            head: ["Ticket", "Child 6–12", "Youth 13–22", "Adult 23–64", "Senior 65–79"],
             rows: [
-              ["1 day", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
-              ["2 days", "¥8,000", "¥11,500", "¥18,500", "¥17,500"],
-              ["3 days", "¥11,500", "¥16,500", "¥26,000", "¥25,000"],
-              ["1 day, early / spring", "¥4,000", "¥6,500", "¥9,000", "—"],
+              ["1 day, window", "¥4,500", "¥6,500", "¥10,000", "¥9,500"],
+              ["1 day, online (first purchase)", "¥4,300", "Window only", "¥9,500", "¥9,000"],
+              ["1 day, online early bird (to 15 Dec)", "¥3,800", "Window only", "¥7,500", "—"],
+              ["1 day, window, early / spring", "¥4,000", "¥6,500", "¥9,000", "—"],
+              ["1 day, online, spring", "¥3,800", "Window only", "¥8,500", "—"],
+              ["2 days, window", "¥8,000", "¥11,500", "¥18,500", "¥17,500"],
+              ["3 days, window", "¥11,500", "¥16,500", "¥26,000", "¥25,000"],
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
-                Prices include the refundable ¥500 card deposit. Klook sells the lift ticket with rental at its own price.
+                Last checked: 2026-12-11.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>hakuba47.co.jp/en/lift-tickets/</a>.{" "}
+                Online 2 and 3 days: ¥17,500 and ¥25,000 for adults. Prices include the refundable ¥500 card deposit. Klook sells the lift ticket with rental at its own price.
               </>
             ),
           },
+        },
+        {
+          label: "Night skiing",
+          title: "Is there night skiing at Hakuba Goryu?",
+          body: (
+            <p className={styles.bodyText}>
+              Yes, Goryu is the Hakuba Valley area that runs night skiing: in 2025-26 it was 18:00 to 21:30 on the Toomi
+              and Iimori slopes until late March, and the Hakuba Valley ticket was not valid for it. The 2026-27 night
+              dates and price had not been posted on 11 December 2026.{" "}
+              <a href={NIGHT} target="_blank" rel="noopener" style={linkStyle}>Hakuba Valley notice (2025-26)</a>. Happo-One
+              lists no night skiing — see the{" "}
+              <Link href="/guides/attractions/hakuba-happo-one-lift-ticket" style={linkStyle}>Happo-One lift pass price</Link>{" "}
+              guide.
+            </p>
+          ),
         },
         {
           label: "Hours and access",
           title: "When do the early and spring rates apply?",
           body: (
             <p className={styles.bodyText}>
-              The early rate applies before 15 December 2026 and the spring rate after 10 March 2027; the half-day
-              ticket runs from opening to 13:00 or from 12:00 to closing. Lift cards can be recharged online for later
-              days and for the other Hakuba Valley resorts.{" "}
+              The early rate applies until 15 December 2026 and the spring rate after 10 March 2027 (the Japanese
+              window notice gives 15 March for spring); the half-day ticket runs from opening to 13:00 or from 12:00 to
+              closing. Lift cards can be recharged online for later days and for the other Hakuba Valley resorts.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
             </p>
           ),
@@ -123,7 +148,15 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
       faq={[
         {
           q: "How much is a Hakuba Goryu or Hakuba47 lift pass?",
-          a: `The common Hakuba47 and Goryu one-day ticket is ¥10,000 for adults at the window or ¥9,500 online, and ¥9,000 at the window before 15 December 2026 and after 10 March 2027. Checked ${CHECKED}.`,
+          a: `The common Hakuba47 and Goryu day pass is ¥10,000 for adults at the window or ¥9,500 online, and ¥9,000 at the window until 15 December 2026 and after 10 March 2027. Checked ${CHECKED}.`,
+        },
+        {
+          q: "Is there an early-bird Goryu lift pass?",
+          a: `Yes, online until 15 December 2026: a 1-day early-bird ticket is ¥7,500 for adults and ¥3,800 for children on the Hakuba47 web shop. Checked ${CHECKED}.`,
+        },
+        {
+          q: "Is there night skiing at Hakuba Goryu?",
+          a: "Goryu ran night skiing from 18:00 to 21:30 on the Toomi and Iimori slopes in 2025-26, not covered by the Hakuba Valley ticket; the 2026-27 night dates had not been posted on 11 December 2026.",
         },
         {
           q: "Is there one ticket for Goryu and Hakuba47?",
@@ -133,18 +166,10 @@ export default function HakubaGoryu47LiftTicketPage({ updated }: { updated: Page
           q: "Is there a youth discount?",
           a: "Yes. Ages 13–22 pay ¥6,500 a day, sold only at the Ticket Center with ID showing your date of birth.",
         },
-        {
-          q: "Is there a deposit?",
-          a: "Yes, ¥500, included in the prices and refunded by machines at Hakuba47, Goryu Escal Plaza and Iimori.",
-        },
-        {
-          q: "Who skis free?",
-          a: "Children aged 5 and under and adults aged 80 and over.",
-        },
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours" },
-        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Happo-one Lift Ticket Prices" },
+        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27" },
         { href: "/guides/attractions/tsugaike-kogen-lift-ticket", title: "Tsugaike Lift Ticket Prices" },
         { href: "/guides/attractions/japan-ski-trip-itinerary", title: "Japan Ski Trip Itinerary" },
       ]}

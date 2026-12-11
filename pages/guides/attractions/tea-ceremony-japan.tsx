@@ -768,9 +768,9 @@ export default function TeaCeremonyJapanPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             Book it in Kyoto if Kyoto is already on your route: the tea rooms sit in Gion, near Kiyomizu and
             Kinkaku-ji, in the streets you came to walk, and the Gion sessions on Klook include a kimono or seat
-            you on chairs. The Kyoto tea rooms, their prices (¥1,500 to ¥5,000 for a shared session) and which
-            include a kimono are compared in our{" "}
-            <Link href="/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>Kyoto tea ceremony prices</Link> guide;
+            you on chairs. The Kyoto tea rooms, their prices (¥3,300 to ¥7,000 for a shared ceremony in Kyoto city,
+            ¥1,500 for a bowl of tea in Uji) and which include a kimono are compared in our{" "}
+            <Link href="/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>Kyoto tea ceremony price</Link> guide;
             this page stays with Tokyo.
             Pair it with a{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>Kyoto kimono rental</Link>, a{" "}

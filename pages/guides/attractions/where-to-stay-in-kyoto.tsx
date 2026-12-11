@@ -483,7 +483,7 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             (Kinkaku-ji) and the east (Higashiyama) both open from the door rather than via the station — and
             Shijo-Kawaramachi, Pontocho, Nishiki Market and the Hankyu and Keihan lines to Osaka are a walk.
             Our{" "}
-            <Link href="/guides/transport/kyoto-transportation">getting around Kyoto guide</Link> covers which
+            <Link href="/guides/transport/kyoto-transportation">Kyoto bus and subway fares guide</Link> (bus ¥230, subway ¥220–¥360) covers which
             of those the city passes actually include.
           </p>
         </section>

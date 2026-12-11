@@ -91,12 +91,26 @@ const PASS_CHECKED = checkedLabel(LAST_CHECKED);
  * Page re-cut the same day around "how to get to each sight": the pass tables now live in
  * kyoto-subway-bus-pass and the arrival routes in tokyo-to-kyoto / kansai-airport-to-kyoto.
  */
-const RECHECKED = "2026-12-01";
+/*
+ * Task jtk-20261211-C02 (11 Dec 2026, CTR: 0% at 9.8, landing on "the cost?" / "can I pay using cash?"):
+ *   city.kyoto.lg.jp/kotsu/page/0000240682  bus ¥230 / ¥120 (flat-fare area)
+ *   city.kyoto.lg.jp/kotsu/page/0000240757  subway ¥220–¥360 / ¥110–¥180
+ *   city.kyoto.lg.jp/kotsu/page/0000028378  Subway & Bus 1-Day Pass ¥1,100 / ¥550
+ *   www2.city.kyoto.lg.jp/kotsu/webguide/en/bus/howtoride_bus_1_0.html  coins or ¥1,000 note, "Change will be
+ *     given"; ¥2,000 / ¥5,000 / ¥10,000 notes cannot be used
+ *   city.kyoto.lg.jp/kotsu/page/0000214550  IC cards (ICOCA, Suica, PiTaPa, TOICA and the other national cards)
+ *   city.kyoto.lg.jp/kotsu/page/0000351261  resident-priority fare (page of 11 Nov 2026): within FY2027, residents
+ *     ¥200, others about ¥350–¥400, needs national approval and a city ordinance; cash excluded from the resident fare
+ *   kotsu_plan_honpen.pdf (draft plan 2027–2036, comments to 18 Dec 2026) p26/p51: contactless credit card
+ *     touch payment to be introduced by FY2027 — not available yet
+ * Previous title: "Kyoto Transportation (2026): Routes to Each Sight & Fares".
+ */
+const RECHECKED = "2026-12-11";
 const RECHECKED_LABEL = checkedLabel(RECHECKED);
-const TITLE = "Kyoto Transportation (2026): Routes to Each Sight & Fares";
-const H1_TEXT = "Kyoto Transportation (2026): How to Get to Each Sight by Bus, Subway & Train";
+const TITLE = "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360";
+const H1_TEXT = TITLE;
 const DESCRIPTION =
-  "Kyoto transportation by sight: JR to Fushimi Inari in 5 min, subway + ¥230 bus to Kinkaku-ji, ¥500 EX bus to Kiyomizu-dera in 12 min. Bus ¥230, not free.";
+  "Kyoto bus & subway fares 2026: bus ¥230 flat, subway ¥220–¥360, day pass ¥1,100. Pay cash (change given) or ICOCA/Suica; no visitor surcharge yet.";
 const KOTSU = "https://www.city.kyoto.lg.jp/kotsu/page/";
 const OFFICIAL_REL = "noopener noreferrer";
 
@@ -235,8 +249,8 @@ const faqItems = [
     a: "No. Kyoto city buses are not free for visitors. The flat fare is ¥230 for adults and ¥120 for children, and the EX100 and EX101 Sightseeing Express buses are ¥500 and ¥250. Riders with a Subway & Bus 1-Day Pass pay nothing extra.",
   },
   {
-    q: "What is the best way to get around Kyoto?",
-    a: "By train first and bus last, with the bus for the final stop or two. Use the subway (¥220–¥360), JR, Keihan or the Randen (¥250 flat) for the long part of each trip, then a ¥230 city bus or a walk for the last stretch. From Kyoto Station, JR reaches Fushimi Inari in about 5 minutes and Saga-Arashiyama in about 11; Kinkaku-ji is the subway to Kitaoji and a bus.",
+    q: "Can I pay with cash on Kyoto buses?",
+    a: "Yes. Pay as you get off with coins or a ¥1,000 note; the fare box gives change, but ¥2,000, ¥5,000 and ¥10,000 notes cannot be used, so break them before you board. ICOCA, Suica and the other transport IC cards work on buses and the subway; contactless credit cards are not accepted yet (Kyoto City plans them by March 2028).",
   },
   {
     q: "Is there a Kyoto bus day pass in 2026?",
@@ -248,7 +262,7 @@ const faqItems = [
   },
   {
     q: "Will tourists pay more for Kyoto buses?",
-    a: "Possibly, but not yet. Kyoto City plans a resident-priority fare within fiscal 2027: ¥200 for residents and about ¥350–¥400 for everyone else, subject to national approval, with the day pass under consideration. As of 1 December 2026 the only fare in force is the ¥230 flat fare.",
+    a: "Possibly, but not yet. Kyoto City plans a resident-priority fare within fiscal 2027: ¥200 for residents and about ¥350–¥400 for everyone else, subject to national approval, with the day pass under consideration. As of 11 December 2026 the only fare in force is the ¥230 flat fare, for residents and visitors alike.",
   },
 ];
 
@@ -290,6 +304,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
             __html: articleJsonLd({
               route: "/guides/transport/kyoto-transportation",
               headline: H1_TEXT,
+              description: DESCRIPTION,
               updated,
             }),
           }}
@@ -304,7 +319,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
                 { "@type": "ListItem", position: 1, name: "Home",                        item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides",                      item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport & Getting Around",  item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "Getting Around Kyoto",        item: "https://www.japan-travel-kit.com/guides/transport/kyoto-transportation" },
+                { "@type": "ListItem", position: 4, name: "Kyoto Bus & Subway Fares",    item: "https://www.japan-travel-kit.com/guides/transport/kyoto-transportation" },
               ],
             }),
           }}
@@ -326,7 +341,7 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Getting Around Kyoto</span>
+          <span className={styles.breadCurrent}>Kyoto Bus &amp; Subway Fares</span>
         </div>
       </div>
 
@@ -337,10 +352,10 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
             Updated {updated.label}
           </p>
           <h1 className={styles.heroTitle}>
-            Kyoto Transportation (2026): <br />How to Get to Each Sight by Bus, Subway &amp; Train
+            Kyoto Bus &amp; Subway Fares 2026: <br />Bus ¥230, Subway ¥220–¥360
           </h1>
           <p className={styles.heroSubtitle}>
-            The fastest bus, subway or train from Kyoto Station to each major sight, with the ride time and fare from the operators&apos; and temples&apos; own pages.
+            Kyoto transportation in one page: what each ride costs, how to pay in cash or by IC card, and the fastest bus, subway or train from Kyoto Station to each major sight.
           </p>
           <div className={styles.heroBadges}>
             {[`Checked ${RECHECKED_LABEL}`, "Route by Sight", "Official Fares"].map((t) => (
@@ -362,7 +377,64 @@ export default function KyotoTransportationPage({ updated }: { updated: PageUpda
           </p>
         </div>
 
-        {/* Answer-first opening paragraph — re-cut 1 Dec 2026 around the sights (task jtk-20261201-I01). */}
+        {/* Answer-first opening paragraph — fares and payment first (11 Dec 2026, C02). */}
+        <p className={styles.bodyText}>
+          <strong>
+            A Kyoto city bus ride is a flat ¥230 for adults (¥120 for children) and the subway ¥220–¥360 by distance,
+            and you can pay both in cash or with an IC card such as ICOCA or Suica.
+          </strong>{" "}
+          On the bus you pay as you get off, with coins or a ¥1,000 note — the fare box gives change, but ¥2,000,
+          ¥5,000 and ¥10,000 notes are not accepted, and contactless credit cards are not accepted yet. The planned
+          dual fare (¥200 for residents, about ¥350–¥400 for visitors) is set for fiscal 2027 at the earliest and is not
+          in force on {RECHECKED_LABEL}, so visitors pay ¥230 like everyone else.
+        </p>
+        <div className={styles.tableWrap}>
+          <div className={styles.tableScroll}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>How to pay</th>
+                  <th>City bus</th>
+                  <th>Subway</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className={styles.tdProvider}>Answer: cash or IC card, ¥230 bus / ¥220–¥360 subway</td>
+                  <td>Pay when you get off</td>
+                  <td>Ticket machine or tap at the gate</td>
+                </tr>
+                <tr>
+                  <td className={styles.tdProvider}>Cash</td>
+                  <td>Coins or ¥1,000 note, change given; no ¥2,000–¥10,000 notes</td>
+                  <td>Ticket machines at every station</td>
+                </tr>
+                <tr>
+                  <td className={styles.tdProvider}>IC card (ICOCA, Suica, PASMO, PiTaPa…)</td>
+                  <td>Yes — touch once on the way out</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td className={styles.tdProvider}>Contactless credit card</td>
+                  <td>Not yet (planned by March 2028)</td>
+                  <td>Not yet (planned by March 2028)</td>
+                </tr>
+                <tr>
+                  <td className={styles.tdProvider}>Subway &amp; Bus 1-Day Pass</td>
+                  <td>¥1,100 (child ¥550), unlimited</td>
+                  <td>Included</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+          Last checked: 2026-12-11.{" "}
+          <a href={`${KOTSU}0000240682.html`} target="_blank" rel={OFFICIAL_REL}>Kyoto City Bus fares</a>,{" "}
+          <a href={`${KOTSU}0000240757.html`} target="_blank" rel={OFFICIAL_REL}>subway fares</a>,{" "}
+          <a href="https://www2.city.kyoto.lg.jp/kotsu/webguide/en/bus/howtoride_bus_1_0.html" target="_blank" rel={OFFICIAL_REL}>how to ride the bus</a>{" "}
+          and <a href={`${KOTSU}0000351261.html`} target="_blank" rel={OFFICIAL_REL}>resident-priority fare plan</a> (Kyoto City Transportation Bureau).
+        </p>
         <p className={styles.bodyText}>
           <strong>
             From Kyoto Station, Fushimi Inari is 5 minutes on the JR Nara Line, Kiyomizu-dera is 12 minutes on the

@@ -18,8 +18,12 @@ import { shinhotakaRopewayTicket, jrTakayamaHokurikuAreaPass } from "../../../li
 // above unchanged (node fetch); the season timetable on /price/ is an outlined SVG (boarding-service-schedule.svg),
 // rendered in Playwright: winter 1 Dec-31 Mar, first/last up from Shin-Hotaka Onsen 9:00 / 15:30, from Shirakabadaira
 // 9:15 / 15:45; down from Nishi-Hotakaguchi 9:15 / 16:15, from Nabedaira Kogen 9:00 / 16:30.
+// Task jtk-20261211-C02 (11 Dec 2026, CTR): /price/ re-read (fares unchanged) and the boarding-service-schedule.svg
+// rendered again in Playwright: winter 12/1-3/31 up from Shin-Hotaka Onsen 9:00 / 15:30, Shirakabadaira 9:15 / 15:45;
+// down from Nishi-Hotakaguchi 9:15 / 16:15, Nabedaira Kogen 9:00 / 16:30; green season (4/1-11/30) 8:30-16:00 up.
+// "通年営業"; FY2026 maintenance closures were 6/15-6/26 and 11/24-11/27, none announced for Dec-Mar.
 const ROUTE = "/guides/attractions/shinhotaka-ropeway-tickets";
-const CHECKED = checkedLabel("2026-12-03");
+const CHECKED = checkedLabel("2026-12-11");
 const OFFICIAL = "https://shinhotaka-ropeway.jp/price/";
 const HOURS = "https://shinhotaka-ropeway.jp/price/";
 
@@ -32,26 +36,27 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
     <ProductTicketGuide
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
-      crumb="Shin-Hotaka Ropeway tickets"
-      title="Shinhotaka Ropeway Tickets 2026: Price & Winter Schedule"
-      description="Shinhotaka Ropeway: ¥3,800 return for adults on both ropeways. Winter hours (1 Dec–31 Mar): first car up 9:00, last up 15:30, last down 16:15."
-      h1={<>Shinhotaka Ropeway Tickets 2026: <br />Price, Hours &amp; Winter Schedule</>}
-      subtitle="What the two ropeways into the Northern Alps cost, how often they run, and what to know in winter."
+      crumb="Shinhotaka Ropeway"
+      title="Shinhotaka Ropeway 2026: ¥3,800 Price & Winter Hours"
+      description="Shinhotaka Ropeway price: ¥3,800 return for adults. Open in December: winter hours (1 Dec–31 Mar) first car up 9:00, last up 15:30, last down 16:15."
+      h1={<>Shinhotaka Ropeway 2026: <br />¥3,800 Price &amp; Winter Hours</>}
+      subtitle="What the two ropeways into the Northern Alps cost, whether they run in December, and the winter first and last cars."
       badges={[`Checked ${CHECKED}`, "¥3,800 return", "Open all year"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            A <strong>return ticket on both Shin-Hotaka ropeways, from Shin-Hotaka Onsen to Nishi-Hotakaguchi, is ¥3,800
-            for adults</strong> and ¥1,900 for elementary school children; one way is ¥2,400. Junior high school students
-            and older pay the adult fare, and preschool children ride free with an adult.
+            A <strong>Shinhotaka Ropeway return ticket on both ropeways, from Shin-Hotaka Onsen to Nishi-Hotakaguchi, is
+            ¥3,800 for adults</strong> and ¥1,900 for elementary school children; one way is ¥2,400. <strong>Yes, it is
+            open in December:</strong> on the winter timetable (1 December to 31 March) the first car up leaves
+            Shin-Hotaka Onsen at 9:00, the last at 15:30, and the last car down leaves Nishi-Hotakaguchi at 16:15.
           </p>
           <p className={styles.bodyText}>
-            <strong>In winter (1 December to 31 March) the first car up leaves Shin-Hotaka Onsen at 9:00 and the last
-            at 15:30; the last car down leaves Nishi-Hotakaguchi at 16:15.</strong> The ropeway runs all year: the No. 1
-            ropeway leaves at :00 and :30 past each hour and the No. 2 at :15 and :45. Skis and snowboards cannot be
-            carried. Klook sells the return ticket on both ropeways. Last checked: 2026-12-03 (Shin-Hotaka Ropeway
-            official fare and timetable page).
+            The ropeway runs all year and stops only for bad weather or scheduled inspections (none announced for
+            December to March): the No. 1 ropeway leaves at :00 and :30 past each hour and the No. 2 at :15 and :45.
+            Junior high school students and older pay the adult fare, preschool children ride free with an adult, and
+            skis and snowboards cannot be carried. Klook sells the return ticket on both ropeways. Last checked:
+            2026-12-11 (Shin-Hotaka Ropeway official fare and timetable page).
           </p>
           <p className={styles.bodyText}>
             From Takayama, the ropeway is Day 3 of our{" "}
@@ -75,7 +80,7 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
       sections={[
         {
           label: "Price",
-          title: "How much is it?",
+          title: "How much is the Shinhotaka Ropeway?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               Regular fares. Children are elementary school age. The up ticket is valid on the day of issue, and the
@@ -92,21 +97,50 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
             ],
             note: (
               <>
-                Official prices, checked {CHECKED}.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Official source</a>.{" "}
+                Last checked: 2026-12-11.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>shinhotaka-ropeway.jp/price/</a>.{" "}
                 Klook sells the return on both ropeways; boarding from the middle station is not allowed on that ticket.
               </>
             ),
           },
         },
         {
+          label: "Winter hours",
+          title: "Is Shinhotaka Ropeway open in December?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Yes. It runs all year, and from 1 December to 31 March it keeps the winter timetable: up from 9:00 to
+              15:30, last car down at 16:15. It can stop for strong wind, heavy snow or an inspection on the day.
+            </p>
+          ),
+          table: {
+            head: ["Winter, 1 Dec – 31 Mar", "First car", "Last car"],
+            rows: [
+              ["Answer: up from Shin-Hotaka Onsen", "9:00", "15:30"],
+              ["Up from Shirakabadaira (No. 2)", "9:15", "15:45"],
+              ["Down from Nishi-Hotakaguchi (top)", "9:15", "16:15"],
+              ["Down from Nabedaira Kogen", "9:00", "16:30"],
+              ["For comparison: green season, up from Shin-Hotaka Onsen", "8:30", "16:00"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-11.{" "}
+                <a href={HOURS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>shinhotaka-ropeway.jp/price/</a>{" "}
+                (season timetable). Green season is 1 April – 30 November.
+              </>
+            ),
+          },
+        },
+        {
           label: "Hours and access",
-          title: "When does it run?",
+          title: "How often does the ropeway run?",
           body: (
             <p className={styles.bodyText}>
-              Shin-Hotaka Ropeway runs all year. The No. 1 ropeway leaves Shin-Hotaka Onsen at :00 and :30 past the hour and the
-              No. 2 ropeway leaves Shirakabadaira at :15 and :45, with extra cars when it is busy. It can stop for bad
-              weather or scheduled inspections; first and last cars change with the season.{" "}
+              The No. 1 ropeway leaves Shin-Hotaka Onsen at :00 and :30 past the hour and the No. 2 ropeway leaves
+              Shirakabadaira at :15 and :45, with extra cars when it is busy. The 2026 maintenance closures were
+              15–26 June and 24–27 November; none is announced for the winter. Before the ropeway, see the{" "}
+              <Link href="/guides/attractions/takayama-3-day-itinerary" style={linkStyle}>Takayama 3-day itinerary</Link>{" "}
+              for the Nohi Bus times from Takayama.{" "}
               <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>Official calendar</a>.
             </p>
           ),
@@ -133,8 +167,8 @@ export default function ShinhotakaRopewayTicketsPage({ updated }: { updated: Pag
           a: `A return on both ropeways is ¥3,800 for adults and ¥1,900 for elementary school children; one way is ¥2,400 for adults. Checked ${CHECKED}.`,
         },
         {
-          q: "Is the Shinhotaka Ropeway open in winter?",
-          a: `Yes. It runs all year, but it can stop for bad weather or scheduled inspections. On the winter timetable (1 December to 31 March) the first car up leaves Shin-Hotaka Onsen at 9:00 and the last at 15:30, and the last car down leaves Nishi-Hotakaguchi at 16:15. Checked ${CHECKED}.`,
+          q: "Is Shinhotaka Ropeway open in December?",
+          a: `Yes. It runs all year, including December, but it can stop for bad weather or scheduled inspections. On the winter timetable (1 December to 31 March) the first car up leaves Shin-Hotaka Onsen at 9:00 and the last at 15:30, and the last car down leaves Nishi-Hotakaguchi at 16:15. Checked ${CHECKED}.`,
         },
         {
           q: "How often does it run?",

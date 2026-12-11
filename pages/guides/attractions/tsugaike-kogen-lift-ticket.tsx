@@ -143,8 +143,8 @@ export default function TsugaikeKogenLiftTicketPage({ updated }: { updated: Page
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours" },
-        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Happo-one Lift Ticket Prices" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba47 & Goryu Lift Ticket Prices" },
+        { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27" },
+        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba Goryu & 47 Lift Pass 2026-27" },
         { href: "/guides/attractions/nozawa-onsen-ski", title: "Nozawa Onsen Ski" },
       ]}
       banner={{

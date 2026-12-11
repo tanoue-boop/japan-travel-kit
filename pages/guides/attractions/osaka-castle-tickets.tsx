@@ -744,7 +744,8 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
             paid places inside Osaka Castle Park — the museum, the Nishinomaru Garden, the Yagura
             turrets, the KAIYODO Figure Museum and the Gozabune boat. That is <strong>¥5,200</strong>{" "}
             of gate prices for one adult against a <strong>{PASS_1_DAY}</strong> one-day pass, and
-            unlike the Umeda Sky Building there is no time-of-day cut-off on any of them.
+            unlike the Umeda Sky Building (<Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building tickets: ¥2,000</Link>,
+            free with the pass only until 15:00) there is no time-of-day cut-off on any of them.
           </p>
           <p className={styles.bodyText}>
             The arithmetic is short. The pass is {PASS_1_DAY} for one day (official price, re-read

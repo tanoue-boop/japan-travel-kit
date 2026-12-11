@@ -232,7 +232,7 @@ const relatedGuides = [
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/fushimi-inari-tour", title: "Fushimi Inari Tour 2026: Hike Time, Hours & Best Time" },
   { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: Prices by Shop, Near Kyoto Station" },
-  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
+  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360" },
 ];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });

@@ -152,7 +152,7 @@ const crumbSep = (
 
 const related = [
   { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It" },
-  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Transportation (2026): Routes to Each Sight & Fares" },
+  { href: "/guides/transport/kyoto-transportation", title: "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360" },
   { href: "/guides/transport/osaka-transportation", title: "Getting Around Osaka (2026): Subway, Trains & IC Cards Explained" },
   { href: "/guides/attractions/kyoto-1-day-itinerary", title: "One Day in Kyoto: 1 Day Itinerary, 3 Routes & Costs" },
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },

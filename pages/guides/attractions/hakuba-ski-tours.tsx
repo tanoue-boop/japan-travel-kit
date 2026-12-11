@@ -572,7 +572,10 @@ export default function HakubaSkiToursPage({ updated }: { updated: PageUpdated }
           </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>{VALLEY_DAY} a day for the Hakuba Valley ticket</strong>, which works at all 10 ski
-            areas; a single resort costs less — Happo-one is {HAPPO_PEAK} at peak.
+            areas; a single resort costs less — Happo-one is {HAPPO_PEAK} at peak (see the{" "}
+            <Link href="/guides/attractions/hakuba-happo-one-lift-ticket">Happo-One lift pass price</Link> guide), and the
+            shared Goryu and Hakuba47 day pass is ¥10,000 at the window (
+            <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket">Hakuba Goryu &amp; 47 lift pass</Link>).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

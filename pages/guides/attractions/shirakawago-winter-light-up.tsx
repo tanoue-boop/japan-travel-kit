@@ -618,7 +618,7 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            For a winter view of the Northern Alps, the <Link href="/guides/attractions/shinhotaka-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Shinhotaka Ropeway</Link> runs all year: ¥3,800 return for adults.
+            For a winter view of the Northern Alps, the Shinhotaka Ropeway runs all year, December included: ¥3,800 return for adults, first car up 9:00 and last car down 16:15 in winter (<Link href="/guides/attractions/shinhotaka-ropeway-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Shinhotaka Ropeway price and winter hours</Link>).
           </p>
         </section>
         <section className={styles.bodySection}>

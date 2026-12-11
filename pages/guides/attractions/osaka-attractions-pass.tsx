@@ -676,7 +676,9 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             <a href="https://subway.osakametro.co.jp/en/guide/page/enjoy-eco.php" target="_blank" rel="noopener noreferrer">
               Osaka Metro
             </a>{" "}
-            ({METRO_CHECKED}). The Umeda Sky Building is free only until 15:00, and the Aqua-Liner does not take the pass
+            ({METRO_CHECKED}). The Umeda Sky Building is free only until 15:00 (the{" "}
+            <Link href="/guides/attractions/umeda-sky-building-tickets">Umeda Sky Building ticket price</Link> is ¥2,000
+            after that, less 10%), and the Aqua-Liner does not take the pass
             from 25 March to 10 April.
           </SourceNote>
           <PassCta />

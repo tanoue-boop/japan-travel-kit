@@ -58,7 +58,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // Re-read 1 Dec 2026 (task jtk-20261201-C01): tea-kyoto.com top page (Flower Teahouse adults from
 // ¥4,000, children 6–12 from ¥2,500, kimono +¥6,000; Garden Teahouse private from ¥15,000) and
 // kyoto-uji-kankou.or.jp/taihoan-en.html (usucha ¥1,500, 20–30 min; matcha-making ¥3,600). Unchanged.
-const CHECKED = checkedLabel("2026-12-01");
+const CHECKED = checkedLabel("2026-12-11");
 
 const ROUTE = "/guides/attractions/kyoto-tea-ceremony";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -71,6 +71,17 @@ const MAIKOYA_GION_URL = "https://mai-ko.com/tour/kimono-tea-ceremony-gion-kiyom
 const MAIKOYA_NISHIKI_URL = "https://mai-ko.com/tour/tea-ceremony-and-kimono-experience-kyoto/";
 const TAIHOAN_URL = "https://kyoto-uji-kankou.or.jp/taihoan-en.html";
 const FUKUJUEN_URL = "https://experience.fukujuen.com/en/modelcourse/ujikoubou-make-uji-tea/";
+// 11 Dec 2026 (task jtk-20261211-C02): added from the operators' own sites, node fetch —
+//   teaceremony-kyoto.com/plan-price and /access (Tea Ceremony Koto, Kinugasa, Kita-ku, 1 min from the
+//     Kinkakuji-michi bus stop): shared 45 min ¥3,300 adult / ¥2,500 under 13, kimono +¥3,000; private 45 min
+//     ¥7,700 per person; premium 60–90 min ¥16,800.
+//   teaceremonykyoto.com (Ju-An at Jotoku-ji, Shimogyo): shared ¥4,800 adult / ¥3,200 child; private ¥55,000 per
+//     booking (up to 4 adults and 2 children); "60 minutes workshop".
+//   mai-ko.com Gion Kiyomizu kimono tea ceremony: ¥7,000 in the page's price data, "prices vary by date".
+//   Camellia re-read: Flower shared ¥4,000 / ¥5,000 peak, private ¥8,000 / ¥10,000; Garden private ¥15,000 / ¥18,000.
+// Range in the title (¥3,300–¥7,000): the shared sessions in Kyoto city, from Koto without kimono to Maikoya with one.
+const KOTO_URL = "https://teaceremony-kyoto.com/plan-price";
+const JUAN_URL = "https://teaceremonykyoto.com/";
 
 const K = ({ href, children }: { href: string; children: ReactNode }) => (
   <KlookLink href={href} target="_blank" rel="sponsored nofollow noopener">{children}</KlookLink>
@@ -82,6 +93,30 @@ const ext = (href: string, label: string) => (
 type Room = { name: ReactNode; area: string; length: string; price: string; kimono: string; english: string };
 
 const rooms: Room[] = [
+  {
+    name: <>Answer: a shared ceremony in Kyoto city</>,
+    area: "Kinkaku-ji, Higashiyama, Gion, Shimogyo",
+    length: "45–90 min",
+    price: "¥3,300–¥7,000 per adult (¥3,300 Koto, ¥4,000–¥5,000 Camellia, ¥4,800 Ju-An, about ¥7,000 Maikoya with kimono)",
+    kimono: "Included at Maikoya; +¥3,000 at Koto, +¥6,000 at Camellia",
+    english: "Yes at all four",
+  },
+  {
+    name: <>{ext(KOTO_URL, "Tea Ceremony Koto")} — shared</>,
+    area: "North-west: 1 min from the Kinkakuji-michi bus stop",
+    length: "45 min",
+    price: "¥3,300 adult, ¥2,500 under 13; private ¥7,700 per person",
+    kimono: "Optional, +¥3,000",
+    english: "Yes",
+  },
+  {
+    name: <>{ext(JUAN_URL, "Ju-An at Jotoku-ji")} — shared</>,
+    area: "Shimogyo ward, inside Jotoku-ji temple",
+    length: "About 60 min (workshop)",
+    price: "¥4,800 adult, ¥3,200 child; private ¥55,000 per booking (up to 4 adults + 2 children)",
+    kimono: "Not stated",
+    english: "Yes — English site",
+  },
   {
     name: <>{ext(CAMELLIA_FLOWER_URL, "Camellia Flower Teahouse")} — shared</>,
     area: "Higashiyama: Ninenzaka, between Kiyomizu-dera and Gion",
@@ -110,7 +145,7 @@ const rooms: Room[] = [
     name: ext(MAIKOYA_GION_URL, "Maikoya Gion Kiyomizu"),
     area: "Gion and Kiyomizu, in a registered cultural property",
     length: "About 90 min with kimono dressing",
-    price: "Varies by date — shown in the booking calendar",
+    price: "About ¥7,000 with kimono (the page's price data); varies by date in the booking calendar",
     kimono: "Included, keep it until 18:00",
     english: "Yes — shared session in English; ages 7+",
   },
@@ -176,7 +211,7 @@ const faqItems = [
   },
   {
     q: "How much is a tea ceremony in Kyoto?",
-    a: `¥1,500 to ¥5,000 per person for a shared session where the price is published: Camellia's 45-minute shared ceremony is ¥4,000, or ¥5,000 in March, April, October, November and the New Year period, and a bowl of usucha at Taihoan in Uji is ¥1,500 (¥3,600 to make your own). Private rooms start at ¥8,000 per person. Maikoya prices by date in its calendar. Checked ${CHECKED}.`,
+    a: `¥3,300 to ¥7,000 per adult for a shared ceremony in Kyoto city: ¥3,300 at Tea Ceremony Koto by Kinkaku-ji, ¥4,000 (¥5,000 in March, April, October, November and New Year) at Camellia on Ninenzaka, ¥4,800 at Ju-An in Jotoku-ji, and about ¥7,000 with a kimono at Maikoya in Gion. Private sessions start at ¥7,700 per person; a bowl of usucha at Taihoan in Uji is ¥1,500. Checked ${CHECKED}.`,
   },
   {
     q: "Kyoto or Uji for a matcha experience?",
@@ -200,10 +235,11 @@ const faqItems = [
   },
 ];
 
-// 1 Dec 2026 (C01): 0% CTR at 8.9; the lowest official price now leads the title.
-const TITLE = "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book";
+// 11 Dec 2026 (C02): 0% CTR at 10.9 on "how much is a tea ceremony in Kyoto"; the official price range of the
+// shared ceremonies in Kyoto city now leads. Previous title: "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book".
+const TITLE = "Kyoto Tea Ceremony 2026: Price ¥3,300–¥7,000 & Best Places";
 const DESCRIPTION =
-  "Kyoto tea ceremony prices: ¥1,500 in Uji, ¥4,000–¥5,000 for 45 min near Ninenzaka, kimono sessions of about 90 min in Gion, private rooms from ¥8,000.";
+  "Kyoto tea ceremony price: ¥3,300–¥7,000 for a shared 45–90 min session (Kinkaku-ji, Ninenzaka, Gion), private from ¥7,700, kimono +¥3,000–¥6,000.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -327,14 +363,14 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Kyoto Tea Ceremony 2026: <br />Prices from ¥1,500 &amp; Where to Book
+            Kyoto Tea Ceremony 2026: <br />Price ¥3,300–¥7,000 &amp; Best Places
           </h1>
           <p className={styles.heroSubtitle}>
             The Kyoto tea rooms that publish their prices, by area — Higashiyama, Gion, the north-west temples and
             Uji — with session length, whether a kimono is included and who teaches in English.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Prices from each operator's own site", "7 tea rooms compared"].map((t) => (
+            {[`Updated ${updated.label}`, "Prices from each operator's own site", "9 tea rooms compared"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -360,7 +396,7 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Shared session</p>
-                <p className={styles.verdictStatValue}>¥1,500–¥5,000</p>
+                <p className={styles.verdictStatValue}>¥3,300–¥7,000</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Length</p>
@@ -373,14 +409,14 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              A <strong>Kyoto tea ceremony experience</strong> takes about 45 minutes and costs{" "}
-              <strong>¥1,500 to ¥5,000</strong> per person at the shared sessions whose operators publish a price:
-              Camellia&apos;s Flower Teahouse on Ninenzaka charges <strong>¥4,000</strong> for 45 minutes (¥5,000 in
-              March, April, October, November and New Year), and Taihoan, Uji City&apos;s own tea house, ¥1,500 for a
-              bowl of usucha. Do it in <strong>Higashiyama or Gion</strong> if it fits between Kiyomizu-dera and an
-              evening in Gion — Maikoya there includes a kimono until 18:00 in a session of about 90 minutes — near{" "}
-              <strong>Kinkaku-ji</strong> for a private room, or in <strong>Uji</strong>, 16 minutes from Kyoto Station,
-              for the tea itself. Prices from each operator&apos;s site, checked {CHECKED}.
+              <strong>A Kyoto tea ceremony costs ¥3,300 to ¥7,000 per adult</strong> for a shared session of 45 to 90
+              minutes: ¥3,300 at Tea Ceremony Koto by Kinkaku-ji, <strong>¥4,000</strong> at Camellia&apos;s Flower
+              Teahouse on Ninenzaka (¥5,000 in March, April, October, November and New Year), ¥4,800 at Ju-An in
+              Jotoku-ji, and about ¥7,000 at Maikoya in Gion with a kimono included. Private sessions start at ¥7,700
+              per person. Do it in <strong>Higashiyama or Gion</strong> if it fits between Kiyomizu-dera and an evening
+              in Gion, near <strong>Kinkaku-ji</strong> for the cheapest shared room or a private one, or in{" "}
+              <strong>Uji</strong>, 16 minutes from Kyoto Station, for a ¥1,500 bowl of usucha. Prices from each
+              operator&apos;s site, checked {CHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               In Tokyo instead? A session there is ¥3,500 to ¥5,720 for 45 to 90 minutes in Asakusa, Ginza,
@@ -424,7 +460,8 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
             rows={rooms.map((r) => [r.name, r.area, r.length, r.price, r.kimono, r.english])}
           />
           <p className={styles.bodyText} style={note}>
-            Last checked {CHECKED}: {ext(CAMELLIA_FLOWER_URL, "Camellia Flower Teahouse")},{" "}
+            Last checked: 2026-12-11. {ext(KOTO_URL, "Tea Ceremony Koto")}, {ext(JUAN_URL, "Ju-An")},{" "}
+            {ext(CAMELLIA_FLOWER_URL, "Camellia Flower Teahouse")},{" "}
             {ext(CAMELLIA_GARDEN_URL, "Camellia Garden Teahouse")}, {ext(CAMELLIA_KIMONO_URL, "Camellia kimono plan")} (tea-kyoto.com);{" "}
             {ext(MAIKOYA_GION_URL, "Maikoya Gion Kiyomizu")} and {ext(MAIKOYA_NISHIKI_URL, "Maikoya Nishiki")} (mai-ko.com);{" "}
             {ext(TAIHOAN_URL, "Taihoan")} (Uji City Tourist Association); {ext(FUKUJUEN_URL, "Fukujuen Uji Kobo")}. Camellia&apos;s
@@ -437,9 +474,10 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>Price</span>
           <h2 className={styles.sectionTitle}>How Much Is a Tea Ceremony in Kyoto?</h2>
           <p className={styles.bodyText}>
-            ¥1,500 to ¥5,000 per person for a shared session, ¥8,000 and up for a private room. At the low end, a bowl
-            of usucha with a sweet at Taihoan in Uji is ¥1,500 and making your own matcha there is ¥3,600. In the
-            middle, Camellia&apos;s shared Flower Teahouse ceremony is ¥4,000 off peak and ¥5,000 in March, April,
+            ¥3,300 to ¥7,000 per adult for a shared ceremony in Kyoto city, ¥7,700 and up for a private one. The
+            cheapest shared session is Tea Ceremony Koto by Kinkaku-ji at ¥3,300 for 45 minutes (+¥3,000 for a
+            kimono); Ju-An in Jotoku-ji is ¥4,800 for about an hour. Outside the city, a bowl of usucha with a sweet
+            at Taihoan in Uji is ¥1,500 and making your own matcha there is ¥3,600. In the middle, Camellia&apos;s shared Flower Teahouse ceremony is ¥4,000 off peak and ¥5,000 in March, April,
             October, November and New Year, with children aged 6 to 12 at ¥2,500 or ¥3,000; it includes the
             performance, a sweet and a bowl you whisk yourself. Private: ¥8,000 to ¥10,000 per person at the Flower
             Teahouse, ¥15,000 to ¥18,000 at the Garden Teahouse near Ryoan-ji. A kimono adds ¥6,000 at Camellia; at

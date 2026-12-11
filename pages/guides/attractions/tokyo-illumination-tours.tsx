@@ -566,9 +566,10 @@ export default function TokyoIlluminationsPage({ updated }: { updated: PageUpdat
             note that several of these displays go dark on a handful of individual dates each season.
             The Mega Illumi&apos;s own pages differ on late December: its homepage closes 24 December
             to 1 January, while its FAQ names race days plus 26 and 27 December and 1 January, so check
-            its calendar for any date in that week. Third-party guides report that Yomiuriland&apos;s
-            display pauses on weekdays from 1 to 12 March 2027; that is reported, not something confirmed
-            on the operator&apos;s site. Two displays Tokyo visitors often search for
+            its calendar for any date in that week. Yomiuriland&apos;s own release of 30 October 2026 confirms
+            that its display pauses on weekdays from 1 to 12 March 2027 — the dates, lighting hours and
+            ¥5,900 One-Day Pass are in the{" "}
+            <Link href="/guides/attractions/yomiuriland-tickets">Yomiuriland tickets 2026</Link> guide. Two displays Tokyo visitors often search for
             &mdash; the Blue Grotto in Shibuya and Caretta Shiodome &mdash; are absent because no
             2026&ndash;27 season had appeared from either organiser as at {OWN}, so both are awaiting an official
             announcement and there is nothing to print.

@@ -14,11 +14,15 @@ import { hakubaGoryu47LiftRental } from "../../../../lib/klook-links-a35";
 // English page's, read from happo-one.jp/en/ticket/ and happo-one.jp/ticket/ (checked 3 Dec 2026);
 // nothing is added. Title term: 하쿠바 핫포오네 리프트권 — the spelling of the Korean results for the
 // query (todolist-japan.com/ko Happo-one ski guide) and of the ko tsugaike-kogen-lift-ticket edition.
+// 11 Dec 2026 (task jtk-20261211-C02): follows the English page's CTR edit — ¥9,800 in the title, night-skiing
+// section with the lift-hours table, snow status (happo-one.jp/news/40106/), FAQ "지금 운영?" and "야간 스키?".
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/hakuba-happo-one-lift-ticket";
-const CHECKED = dateLabel("2026-12-03", LOCALE);
+const CHECKED = dateLabel("2026-12-11", LOCALE);
 const OFFICIAL = "https://www.happo-one.jp/en/ticket/";
 const HOURS = "https://www.happo-one.jp/en/ticket/";
+const LIFTS = "https://www.happo-one.jp/gelande/lift";
+const NEWS = "https://www.happo-one.jp/news/40106/";
 const TICKET_URL = klookFor(hakubaHapponeBusLiftRental.url, LOCALE);
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -35,19 +39,20 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
       route={ROUTE}
       category={{ name: "Attractions", href: "/guides/attractions" }}
       crumb="하쿠바 핫포오네 리프트권"
-      title="하쿠바 핫포오네 리프트권 2026-27: 1일권 가격"
-      description="하쿠바 핫포오네 리프트권 가격: 성수기 성인 1일 ¥9,800, 시즌 초·봄 ¥6,400. 얼리버드는 11월 30일에 판매가 끝났습니다."
-      h1={<>하쿠바 핫포오네 리프트권 2026-27: <br />스키장 1일권 가격과 얼리버드</>}
-      subtitle="2026-27 시즌 하쿠바 핫포오네 스키장의 시기별 1일권 가격, 어린이·65세 이상 요금, 하쿠바 밸리 공통권이 더 나은 경우를 정리했습니다."
+      title="하쿠바 핫포오네 리프트권 2026-27: 1일 ¥9,800·얼리버드"
+      description="하쿠바 핫포오네 리프트권 가격: 성수기 성인 1일 ¥9,800, 시즌 초·봄 ¥6,400. 얼리버드는 11월 30일 판매 종료, 야간 스키는 없습니다."
+      h1={<>하쿠바 핫포오네 리프트권 2026-27: <br />1일 ¥9,800·얼리버드</>}
+      subtitle="2026-27 시즌 하쿠바 핫포오네 스키장의 시기별 1일권 가격, 어린이·65세 이상 요금, 야간 스키, 하쿠바 밸리 공통권이 더 나은 경우를 정리했습니다."
       badges={[`${CHECKED} 확인`, "성수기 ¥9,800", "얼리버드 11월 30일 판매 종료"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>핫포오네 1일권은 성수기(2026년 12월 19일~2027년 3월 22일) 성인(18~64세) ¥9,800</strong>이고, 시즌 초(12월 1~18일)와 봄 시즌에는 ¥6,400입니다. <strong>얼리버드 온라인 리프트권은 2026년 10월 1일부터 11월 30일까지 판매했으며 지금은 판매가 끝났습니다</strong>. 일본 마이넘버 카드가 없는 여행자가 살 수 있었던 얼리버드 리프트권은 ¥16,600의 2일권뿐이었습니다. 어린이(6~17세)는 절반 요금(성수기 ¥4,900), 65세 이상은 ¥9,500이며, 5세 이하 유아는 무료입니다.
+            <strong>핫포오네 1일권은 성수기(2026년 12월 19일~2027년 3월 22일) 성인(18~64세) ¥9,800</strong>이고, 시즌 초(12월 1~18일)와 봄 시즌에는 ¥6,400입니다. <strong>얼리버드 온라인 리프트권은 2026년 10월 1일부터 11월 30일까지 판매했으며 지금은 판매가 끝났습니다</strong>. 일본 마이넘버 카드가 없는 여행자가 살 수 있었던 얼리버드 리프트권은 ¥16,600의 2일권뿐이었습니다. 2026-27 시즌 핫포오네에는 야간 스키가 없습니다. 어린이(6~17세)는 절반 요금(성수기 ¥4,900), 65세 이상은 ¥9,500이며, 5세 이하 유아는 무료입니다.
           </p>
           <p className={styles.bodyText}>
-            하쿠바 밸리의 다른 스키장도 이용하려면 하쿠바 밸리 공통권(성인 하루 ¥11,100)을 확인하세요. 10개 스키장과 하쿠바 밸리 셔틀버스를 이용할 수 있습니다. 클룩에서는 도쿄 왕복 버스, 리프트권, 장비 대여가 포함된 핫포오네 패키지를 판매합니다. 하쿠바 핫포오네 공식 리프트권 페이지를 {CHECKED}에 확인했습니다.
+            <strong>적설 상황:</strong> 핫포오네는 2026년 12월 11일, 눈이 부족해 스키장 영업 재개를 연기했으며 재개일은 공식 사이트에서 알립니다. 곤돌라와 알펜 쿼드 리프트는 관광용으로 운행합니다(
+            <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>공식 공지</a>). 하쿠바 밸리의 다른 스키장도 이용하려면 하쿠바 밸리 공통권(성인 하루 ¥11,100)을 확인하세요. 10개 스키장과 하쿠바 밸리 셔틀버스를 이용할 수 있습니다. 클룩에서는 도쿄 왕복 버스, 리프트권, 장비 대여가 포함된 핫포오네 패키지를 판매합니다. 하쿠바 핫포오네 공식 리프트권 페이지를 {CHECKED}에 확인했습니다.
           </p>
         </>
       }
@@ -66,7 +71,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
       sections={[
         {
           label: "요금",
-          title: "핫포오네 리프트권은 얼마인가요?",
+          title: "2026-27 핫포오네 리프트권은 얼마인가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               현장 매표소 요금입니다. 어린이는 6~17세이며, 중고등학생은 학생증을 제시합니다. 2일권은 연속되지 않은 이틀에도 사용할 수 있습니다. 날씨로 리프트 운행이 중단되면 다른 날짜에 리프트권을 사용할 수 있지만 환불은 되지 않습니다. 기존 IC 리프트권에 온라인으로 충전하면 조금 저렴합니다(성수기 하루 ¥9,500).
@@ -83,16 +88,44 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
             ],
             note: (
               <>
-                공식 요금, {CHECKED} 확인.{" "}
-                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>공식 출처</a>.{" "}
+                Last checked: 2026-12-11.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>.{" "}
                 하쿠바 밸리 공통권은 나이 구분이 다르며, 13세 이상은 하루 ¥11,100, 6~12세는 ¥6,400입니다. 클룩은 패키지를 자체 판매가로 판매합니다.
               </>
             ),
           },
         },
         {
+          label: "야간 스키와 리프트 운행 시간",
+          title: "핫포오네에서 야간 스키를 탈 수 있나요?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              2026-27 시즌에는 야간 스키가 없습니다. 핫포오네의 리프트권·리프트 페이지에는 야간권도 저녁 운행 리프트도 없으며, 주요 리프트는 15:10~15:30쯤 운행을 마칩니다. 하쿠바 밸리에서 야간 스키를 타려면 지난 시즌 18:00~21:30에 토미·이이모리 슬로프에서 야간 영업을 한 하쿠바 고류를 확인하세요(
+              <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" hrefLang="en" style={linkStyle}>하쿠바 고류·47 리프트권(영어)</Link>).
+            </p>
+          ),
+          table: {
+            head: ["리프트", "첫 운행", "마지막 운행"],
+            rows: [
+              ["결론: 주간만 운행, 야간 리프트 없음", "8:00부터", "15:10~15:30쯤"],
+              ["아담 곤돌라", "8:00", "상행 마지막 14:00, 하행 마지막 16:00"],
+              ["파노라마", "8:15", "15:30"],
+              ["국제 3", "8:15", "15:20"],
+              ["알펜 쿼드", "8:30", "15:10"],
+              ["구로비시 쿼드", "8:40", "15:10"],
+            ],
+            note: (
+              <>
+                Last checked: 2026-12-11.{" "}
+                <a href={LIFTS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/gelande/lift</a>{" "}
+                (2026년 12월 8일 게시된 운행 시간이며, 적설과 날씨에 따라 바뀝니다).
+              </>
+            ),
+          },
+        },
+        {
           label: "운영 기간과 가는 방법",
-          title: "시즌별 기간은 언제인가요?",
+          title: "시즌 초·성수기·봄 시즌은 언제인가요?",
           body: (
             <p className={styles.bodyText}>
               시즌 초는 2026년 12월 1일부터 18일까지, 성수기는 2026년 12월 19일부터 2027년 3월 22일까지, 봄 시즌은 2027년 3월 23일부터 5월 5일까지입니다. 얼리버드 온라인 리프트권은 2026년 10월 1일부터 11월 30일까지 판매했으며 지금은 판매가 끝났습니다. 하쿠바 밸리 공통권이 있으면 스키를 타는 날 하쿠바 밸리 셔틀버스도 이용할 수 있습니다. 신주쿠 출발 고속버스와 나가노 출발 버스 모두 핫포오네 정류장인 핫포 버스터미널에 정차합니다. 겨울 요금은{" "}
@@ -144,21 +177,21 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           a: `아니요. 2026-27 시즌 얼리버드 리프트권은 더 이상 판매하지 않습니다. 핫포오네는 2026년 10월 1일부터 11월 30일까지 얼리버드 온라인 리프트권을 판매했고 판매는 끝났습니다. 대부분 마이넘버 카드 소지자(일본 거주자)용이었으며, 누구나 살 수 있었던 얼리버드 2일권은 ¥16,600이었습니다. 지금 온라인으로 새로 사는 1일권은 매표소와 같은 가격(성수기 ¥9,800)이고, 기존 IC 카드에 충전하면 ¥9,500입니다. ${CHECKED} 확인.`,
         },
         {
-          q: "핫포오네는 언제 개장하나요?",
-          a: "2026-27 시즌 초는 2026년 12월 1일에 시작했습니다. 성수기는 2026년 12월 19일부터 2027년 3월 22일까지, 봄 시즌은 2027년 5월 5일까지입니다.",
+          q: "핫포오네는 지금 운영하나요?",
+          a: "2026년 12월 11일 기준 스키 영업은 하지 않습니다. 눈이 부족해 슬로프 영업 재개를 연기했으며 재개일은 공식 사이트에 공지됩니다. 곤돌라와 알펜 쿼드는 관광용으로 운행합니다. 시즌은 시즌 초(12월 1~18일), 성수기(2026년 12월 19일~2027년 3월 22일), 봄 시즌(2027년 5월 5일까지)입니다.",
+        },
+        {
+          q: "핫포오네에서 야간 스키를 탈 수 있나요?",
+          a: "2026-27 시즌에는 야간 스키가 없으며, 리프트는 15:10~15:30쯤 운행을 마칩니다. 하쿠바 고류는 2025-26 시즌 18:00~21:30에 토미·이이모리 슬로프에서 야간 스키를 운영했으며, 하쿠바 밸리 공통권으로는 이용할 수 없습니다.",
         },
         {
           q: "하쿠바 밸리 공통권은 무엇인가요?",
           a: "핫포오네, 고류, 하쿠바 47, 이와타케, 츠가이케를 포함한 10개 스키장의 공통 리프트권입니다. 13세 이상은 하루 ¥11,100이며, 스키를 타는 날에는 하쿠바 밸리 셔틀버스도 이용할 수 있습니다.",
         },
-        {
-          q: "어린이는 무료인가요?",
-          a: "5세 이하 유아는 무료이며, 리프트권은 매표소에서 받습니다. 6~17세는 성수기 하루 ¥4,900입니다.",
-        },
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "하쿠바 스키 투어(영어)" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "하쿠바 47·고류 리프트권 요금(영어)" },
+        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "하쿠바 고류·47 리프트권 2026-27(영어)" },
         { href: "/ko/guides/attractions/tsugaike-kogen-lift-ticket", title: "츠가이케 리프트권 요금" },
         { href: "/guides/attractions/nozawa-onsen-lift-ticket", title: "노자와 온천 리프트권 요금(영어)" },
       ]}

@@ -137,7 +137,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/umeda-sky-building-tickets",
     badge: "Tickets",
-    title: "Umeda Sky Building Floating Garden Observatory: ¥2,000 Tickets, Hours & Night View",
+    title: "Umeda Sky Building Tickets 2026: ¥2,000, Hours & Last Entry",
     desc: "¥2,000 for an adult and ¥500 for a child aged 4 to 12, with the 173 m rooftop open 9:30–22:30 and last entry at 22:00. Plus Osaka sunset times by month and the 15:00 cut-off on the Amazing Pass.",
     group: "tickets",
     city: "osaka",
@@ -1189,7 +1189,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kyoto-tea-ceremony",
     badge: "Experience",
-    title: "Kyoto Tea Ceremony 2026: Prices from ¥1,500 & Where to Book",
+    title: "Kyoto Tea Ceremony 2026: Price ¥3,300–¥7,000 & Best Places",
     desc: "Kyoto tea rooms by area with their official prices: ¥4,000–¥5,000 for 45 minutes near Ninenzaka, ¥1,500 for a bowl at Uji's Taihoan, kimono sessions in Gion — and Kyoto or Uji.",
     group: "experiences",
     city: "kyoto",
@@ -1411,7 +1411,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/yomiuriland-tickets",
     badge: "Tickets",
-    title: "Yomiuriland Tickets 2026: One-Day Pass Price & Booking",
+    title: "Yomiuriland Tickets 2026: One-Day Pass ¥5,900, Entry ¥1,800",
     desc: "One-Day Pass ¥5,900 for adults (¥5,500 online), After Pass from ¥3,100 on illumination nights, and the rides it leaves out.",
     group: "parks",
     city: "tokyo",
@@ -1970,7 +1970,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakuba-happo-one-lift-ticket",
     badge: "Ski",
-    title: "Hakuba Happo-One Lift Pass Price 2026-27 (+ Early Bird)",
+    title: "Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day & Early Bird",
     desc: "Opens 1 Dec: ¥9,800 a day for adults at peak (19 Dec–22 Mar), ¥6,400 early and spring, children 6–17 half price; Hakuba Valley ticket ¥11,100.",
     group: "daytrips",
     city: "other",
@@ -1978,7 +1978,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hakuba-goryu-47-lift-ticket",
     badge: "Ski",
-    title: "Hakuba Goryu & 47 Lift Pass 2026-27: Price, Shared Ticket",
+    title: "Hakuba Goryu & 47 Lift Pass 2026-27: Day Pass ¥10,000",
     desc: "One ticket for both areas: ¥10,000 a day for adults at the window or ¥9,500 online, ¥6,500 for ages 13–22, ¥4,500 for children; ¥500 deposit included.",
     group: "daytrips",
     city: "other",
@@ -2116,7 +2116,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/shinhotaka-ropeway-tickets",
     badge: "Ropeway",
-    title: "Shinhotaka Ropeway Tickets 2026: Price & Winter Schedule",
+    title: "Shinhotaka Ropeway 2026: ¥3,800 Price & Winter Hours",
     desc: "Both ropeways ¥3,800 return for adults, ¥1,900 for children, ¥2,400 one way; open all year with cars every 30 minutes.",
     group: "experiences",
     city: "other",

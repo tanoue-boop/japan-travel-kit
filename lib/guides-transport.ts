@@ -517,7 +517,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kyoto-transportation",
     badge: "Guide",
-    title: "Kyoto Transportation (2026): Routes to Each Sight & Fares",
+    title: "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360",
     desc: "From Kyoto Station: Fushimi Inari 5 min by JR, Kiyomizu-dera 12 min on the ¥500 EX bus, Kinkaku-ji by subway and a ¥230 bus. The route and fare to each sight, from the operators' own pages.",
     group: "cities",
     city: "kyoto",

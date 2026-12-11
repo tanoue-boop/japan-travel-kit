@@ -295,8 +295,9 @@ export default function KyotoSubwayBusPassPage({ updated }: { updated: PageUpdat
               Affiliate link: we may earn a commission if you book, at no extra cost to you.
             </p>
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
-              This guide weighs up the pass on its own. For the full picture on buses, subway, and JR, see our{" "}
-              <Link href="/guides/transport/kyoto-transportation" style={{ fontWeight: 600 }}>Kyoto transportation guide</Link>.
+              This guide weighs up the pass on its own. For single fares and how to pay — a ¥230 bus ride in cash or by
+              IC card, the subway ¥220–¥360 — see{" "}
+              <Link href="/guides/transport/kyoto-transportation" style={{ fontWeight: 600 }}>Kyoto bus &amp; subway fares 2026</Link>.
             </p>
           </div>
         </div>

@@ -649,7 +649,7 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>Book for the same day:</strong> a kimono morning leaves the afternoon for a
             tea ceremony (see the{" "}
-            <Link href="/guides/attractions/kyoto-tea-ceremony">Kyoto tea ceremony guide</Link>)
+            <Link href="/guides/attractions/kyoto-tea-ceremony">Kyoto tea ceremony prices and best places</Link>, ¥3,300–¥7,000 for a shared session)
             and the evening for a guided walk through Gion (see the{" "}
             <Link href="/guides/attractions/gion-night-walking-tour">Gion night walking tour guide</Link>),
             and you will want data for the maps between them:
