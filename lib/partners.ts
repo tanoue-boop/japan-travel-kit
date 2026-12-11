@@ -12,7 +12,7 @@
 export const PARTNERS = {
   japanwireless: {
     /** Reader coupon code. Empty = the coupon box is hidden on every page. */
-    coupon: "",
+    coupon: "JTK10",
     /** The reader discount the code gives, in percent (shown as "10% off"). */
     couponPercent: 10,
   },
