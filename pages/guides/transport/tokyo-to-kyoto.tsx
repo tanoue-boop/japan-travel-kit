@@ -672,6 +672,43 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
           <span className={styles.sectionLabel}>Related Guides</span>
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
+            {/* Added 11 Dec 2026 (task jtk-20261211-A48): Japan Bullet Train / Airport Taxi guides. */}
+            <Link href="/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 17h18M5 17V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8" />
+                  <path d="M9 9h6" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Tokyo to Kyoto Shinkansen Ticket Booking (2026)</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
+            <Link href="/guides/transport/how-to-book-shinkansen-tickets-online" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 17h18M5 17V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8" />
+                  <path d="M9 9h6" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Book Shinkansen Tickets Online: JR Sites vs Japan Bullet Train</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
+            <Link href="/guides/transport/shinkansen-seat-reservation-luggage" className={styles.relatedCard}>
+              <div className={styles.relatedIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 17h18M5 17V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v8" />
+                  <path d="M9 9h6" />
+                </svg>
+              </div>
+              <div className={styles.relatedMeta}>
+                <p className={styles.relatedTitle}>Shinkansen Oversized Baggage Reservation: Seats &amp; ¥1,000 Rule</p>
+                <span className={styles.relatedArrow}>Read guide →</span>
+              </div>
+            </Link>
             {/* Added 5 Nov 2026: this journey there and back in one day. */}
             <Link href="/guides/attractions/kyoto-day-trip-from-tokyo" className={styles.relatedCard}>
               <div className={styles.relatedIcon}>

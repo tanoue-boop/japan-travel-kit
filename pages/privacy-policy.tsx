@@ -120,6 +120,10 @@ export default function PrivacyPolicyPage() {
               <a href="https://www.japan-wireless.com/en/cookie-policy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Cookie Policy</a>.
             </li>
             <li>
+              <strong>Japan Bullet Train and Airport Taxi (Inbound Platform Corp.):</strong> Our links to Japan Bullet Train (shinkansen tickets) and Airport Taxi (Narita and Haneda fixed-fare transfers) are affiliate links that carry a referral parameter (via). When you open one, these sites may set cookies on their own pages to credit the referral, under{" "}
+              <a href="https://www.inbound-platform.com/en/privacy/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>Inbound Platform&apos;s Privacy Policy</a>.
+            </li>
+            <li>
               <strong>SilkRoam:</strong> Our SilkRoam eSIM links carry a referral code. When you open one, SilkRoam sets a cookie (sr_ref) on its own site to apply the reader discount and credit the referral, under{" "}
               <a href="https://silkroamesim.com/en/legal/privacy" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>SilkRoam&apos;s Privacy Policy</a>.
             </li>

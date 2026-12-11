@@ -45,6 +45,10 @@ const AFFILIATE_PARTNERS: { partner: string; hosts: string[] }[] = [
   // see lib/japan-wireless.ts. product_type stays "other" (a router rental, not an eSIM).
   // Its eSIM (A46b, same partner): links under /esim are product_type "esim" (resolveProductType).
   { partner: "japanwireless", hosts: ["japan-wireless.com"] },
+  // Japan Bullet Train and Airport Taxi (A48, same operator as Japan Wireless): plain links
+  // carrying via=masaru, see lib/inbound-partners.ts. product_type stays "other".
+  { partner: "jbt", hosts: ["japan-bullettrain.com"] },
+  { partner: "airporttaxi", hosts: ["airport-taxi.tokyo"] },
 ];
 
 const resolvePartner = (hostname: string): string | null => {
