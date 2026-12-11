@@ -572,7 +572,8 @@ const compareRows: CompareRow[] = [
   // re-read 11 Dec 2026 (lib/japan-wireless.ts); same 7/15-day rule as the other rows.
   {
     provider: "Japan Wireless eSIM",
-    verdict: "Unlimited 5G with no daily cutoff, and a free pocket WiFi if the eSIM cannot connect",
+    // A47c: label as answered to Japan Wireless.
+    verdict: "Best for unlimited 5G",
     network: "KDDI 5G (5G plans); NTT Docomo 4G LTE (4G plans)",
     week: jwEsimTripLabel(7),
     fortnight: jwEsimTripLabel(15),
@@ -908,7 +909,7 @@ function CompareCtaLink({ cta }: { cta: CompareCta }) {
   if (cta.kind === "japanwireless") {
     return (
       <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="best-esim-compare-jw">
-        See Japan Wireless eSIM plans →
+        Check plans
       </a>
     );
   }
@@ -1208,7 +1209,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             (silkroamesim.com/en/store/japan, china-mainland and greater-china), read {SILKROAM_CHECKED_AT}, before
             the reader discount; its China routing is SilkRoam&apos;s own statement, not our test. Japan
             Wireless&apos;s figures are the US-dollar prices on https://www.japan-wireless.com/esim/choosePlan, read{" "}
-            {JW_ESIM_RECHECKED}. Plans by country:{" "}
+            {JW_ESIM_RECHECKED}; its 5G Unlimited terms are in our{" "}
+            <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM review</Link>.
+            Plans by country:{" "}
             <Link href="/guides/esim/japan-china-esim" className={tools.inlineLink}>eSIM for Japan and China</Link>.
           </p>
           {/* R03: the three partners side by side, right under the verdict — Klook eSIM for a Klook

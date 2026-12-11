@@ -415,33 +415,37 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                 data-placement="esim-2-weeks-jw-heavy"
                 style={{ border: "2px solid var(--accent)", padding: "1.1rem 1.25rem 1.25rem", marginTop: "1.5rem", background: "var(--paper)" }}
               >
-                <span className={styles.pickBadge}>For heavy users</span>
+                <span className={styles.pickBadge}>Best for heavy users</span>
                 <h3 className={styles.pickName} style={{ marginBottom: "0.6rem" }}>
                   Japan Wireless eSIM 5G Unlimited, 14-day plan: {jwEsimLabel(JW_14)}
                 </h3>
+                {/* A47c: the three points, each stated on japan-wireless.com/esim/choosePlan (read 11 Dec 2026):
+                    5G Unlimited with no daily cutoff, "7 days a week local support in Japan",
+                    "Free Pocket WiFi Backup Guarantee included". */}
                 <ul className={styles.pickList} style={{ marginBottom: "0.8rem" }}>
                   <li>
                     <span className={styles.proIcon}>✓</span>
-                    <span>Exactly {JW_14.days} days on KDDI 5G with no daily data cutoff — for daily video, video calls or remote work</span>
+                    <span><strong>No daily cap:</strong> exactly {JW_14.days} days on KDDI 5G with no daily data cutoff — for daily video, video calls or remote work</span>
                   </li>
                   <li>
                     <span className={styles.proIcon}>✓</span>
-                    <span>Hotspot included: 1 GB a day at high speed in total, slower after that</span>
+                    <span><strong>Local support in Japan:</strong> English help by chat, email or phone, 7 days a week</span>
                   </li>
                   <li>
                     <span className={styles.proIcon}>✓</span>
-                    <span>If the eSIM cannot connect after guided checks, Japan Wireless sends a free pocket WiFi to your hotel</span>
+                    <span><strong>Free pocket WiFi backup:</strong> if the eSIM cannot connect after guided checks, Japan Wireless sends a pocket WiFi to your hotel</span>
                   </li>
                 </ul>
                 <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginBottom: "0.9rem" }}>
-                  Data only (no phone number). &ldquo;Throttle-free in normal use&rdquo;, but extremely heavy use may be
+                  Data only (no phone number). Hotspot included: 1 GB a day at high speed in total, slower after that.
+                  &ldquo;Throttle-free in normal use&rdquo;, but extremely heavy use may be
                   slowed for a while under its fair-usage policy. The 4G LTE Unlimited plan on NTT Docomo is{" "}
                   {jwEsimLabel(JW_ESIM_4G_UNLIMITED.find((p) => p.days === TRIP_DAYS))} for 14 days, with 3 GB a day at
                   high speed and 256 kbps after that.
                 </p>
                 <div className={styles.pickCtaRow}>
                   <a href={JW_ESIM_PLANS_URL} className={styles.verdictBtn} target="_blank" rel={JW_REL}>
-                    See the Japan Wireless 14-day 5G Unlimited plan →
+                    Check plans
                   </a>
                   <Link href="/guides/esim/japan-wireless-esim-review" style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.88rem" }}>
                     Japan Wireless eSIM review
