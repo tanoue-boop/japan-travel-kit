@@ -135,7 +135,8 @@ export default function HakoneKamakuraPassPage({ updated }: { updated: PageUpdat
           Compare the single-area passes in our{" "}
           <Link href="/guides/attractions/hakone-free-pass" style={linkStyle}>Hakone Freepass guide</Link>{" "}
           and{" "}
-          <Link href="/guides/attractions/enoshima-kamakura-pass" style={linkStyle}>Enoshima-Kamakura pass guide</Link>. For
+          <Link href="/guides/attractions/enoshima-kamakura-pass" style={linkStyle}>Enoshima-Kamakura Freepass</Link> guide
+          (¥1,640 for one day from Shinjuku, against ¥8,520 for this three-day pass). For
           the days, see the{" "}
           <Link href="/guides/attractions/kamakura-day-trip" style={linkStyle}>Kamakura day trip</Link>{" "}
           and the{" "}

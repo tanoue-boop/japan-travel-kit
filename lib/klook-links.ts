@@ -12937,6 +12937,13 @@ export const enoshimaKamakuraFreepassKlook: KlookTour = {
   url: klookLink("https://www.klook.com/en-US/activity/241456-enoshima-kamakura-freepass/"),
 };
 
+/** VASARA's Kamakura shop (Komachi-dori), 6.5% — the kimono option on the Freepass page (Dec 12 R06). */
+export const vasaraKimonoKamakura: KlookTour = {
+  title: "VASARA kimono rental in Kamakura",
+  desc: "A one-day kimono or yukata rental from VASARA's Kamakura shop, dressed on the day, for walking Komachi-dori and Tsurugaoka Hachimangu",
+  url: klookLink("https://www.klook.com/en-US/activity/22505-vasara-kimono-rental-kamakura-tokyo/"),
+};
+
 /** The Kamakura and Enoshima guided day already used by the Kamakura guide, as a tour card. */
 export const kamakuraEnoshimaDayTour: KlookTour = {
   title: "Kamakura & Enoshima day tour from Tokyo",

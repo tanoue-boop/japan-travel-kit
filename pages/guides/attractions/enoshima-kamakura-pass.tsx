@@ -15,6 +15,8 @@ import {
   enoshimaKamakuraSameDayCards,
   enoshimaKamakuraTripPrep,
   kamakuraEnoshimaDayTour,
+  klookEsim,
+  vasaraKimonoKamakura,
   yokohamaKamakuraPrivateGuide,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
@@ -43,6 +45,18 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *       Fujisawa–Enoshima ¥220, Enoshima–Hase ¥260, Enoshima–Kamakura ¥260, Hase–Kamakura ¥200
  *   enoden.co.jp/en/tourism/ticket/noriorikun/  Enoden 1-day pass ¥800 / ¥400
  *   jreast.co.jp/press/2019/yokohama/20200220_y01.pdf  JR's Kamakura-Enoshima Pass ended March 2020
+ *
+ * Re-read 12 Dec 2026 (task-jtk-20261212-R06): all of the above unchanged. Added:
+ *   odakyu-global.com pass page  Fujisawa child ¥410; Romancecar from Fujisawa +¥500 / ¥250;
+ *       one price table for paper and digital (EMot), up to 6 digital tickets on one phone ("For Group");
+ *       English pamphlet EnokamaFreepass_en202607.pdf (area map)
+ *   odakyu-freepass.jp/enokama/buy.html  sample fares: Shin-Yurigaoka ¥1,330, Odakyu Tama Center ¥1,490,
+ *       Machida ¥1,180, Yamato ¥1,040; on sale from one month ahead, machines same-day only
+ *   odakyu-freepass.jp/enokama/yutai.html + /yutai/spot00NN.html  18 discount spots; read: Enoshima
+ *       Aquarium ¥200 off adult, Iwaya Caves / Escar / Sea Candle 10% off, Island Spa 10% off (one-day spa),
+ *       Hase-dera gift, Kamakura Literature Museum / Kawakita Film Museum / Kaburaki Museum ¥50 off,
+ *       Kamakura-gu treasure house ¥100 off. Kotoku-in (Great Buddha) is not on the list.
+ *   Enoden fareObj re-read: unchanged; child fares 200→100, 220→110, 260→130, 310→160.
  * Not printed: a JR single fare Tokyo/Shinjuku → Kamakura (the revised-fare search site closed on
  * 30 Sep and the 2026 pamphlet does not list that pair), and any Klook price.
  * No Klook ad id: spare was empty on 27 Nov, so links use ?aid=119070.
@@ -51,9 +65,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 const ROUTE = "/guides/attractions/enoshima-kamakura-pass";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
-const TODAY = checkedLabel("2026-11-27");
+const TODAY = checkedLabel("2026-12-12");
 
 const PASS = "¥1,640";
+const PASS_FUJISAWA = "¥810";
 
 const PASS_URL = "https://odakyu-global.com/passes/enoshima-kamakura-freepass/";
 const PASS_JA_URL = "https://www.odakyu-freepass.jp/enokama/buy.html";
@@ -61,6 +76,9 @@ const ODAKYU_FARES_URL = "https://www.odakyu.jp/romancecar/charges/shinjuku_kata
 const ENODEN_FARES_URL = "https://www.enoden.co.jp/en/train/fare/";
 const NORIORIKUN_URL = "https://www.enoden.co.jp/en/tourism/ticket/noriorikun/";
 const JR_PASS_END_URL = "https://www.jreast.co.jp/press/2019/yokohama/20200220_y01.pdf";
+const PAMPHLET_URL = "https://odakyu-global.com/_wp/wp-content/uploads/2026/07/EnokamaFreepass_en202607.pdf";
+const AREA_MAP_URL = "https://www.odakyu-freepass.jp/enokama/#free";
+const YUTAI_URL = "https://www.odakyu-freepass.jp/enokama/yutai.html";
 
 const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
@@ -84,6 +102,30 @@ const scenarios: Scenario[] = [
   { day: "Kamakura only: Odakyu to Fujisawa, Enoden to Kamakura and back the same way", singles: "¥1,840", pass: PASS, verdict: "Pass saves ¥200" },
   { day: "Enoshima only: Odakyu Shinjuku ↔ Katase-Enoshima, no Enoden", singles: "¥1,300", pass: PASS, verdict: "Pass costs ¥340 more — buy single tickets" },
   { day: "Out by Romancecar to Katase-Enoshima", singles: "Fare + ¥750 limited express", pass: `${PASS} + ¥750`, verdict: "Same saving; the ¥750 is extra either way" },
+  { day: "Starting at Fujisawa: Hase → Kamakura → Enoshima → Fujisawa", singles: "¥940", pass: PASS_FUJISAWA, verdict: "Pass saves ¥130" },
+];
+
+type PassRow = { from: string; adult: string; child: string; format: string; covers: string };
+
+const passRows: PassRow[] = [
+  { from: "Best buy — from Shinjuku", adult: PASS, child: "¥430", format: "Same price on paper or digital (EMot)", covers: "Odakyu Shinjuku ↔ Fujisawa once each way + unlimited Enoden + Odakyu Fujisawa ↔ Katase-Enoshima, 1 day" },
+  { from: "From Fujisawa", adult: PASS_FUJISAWA, child: "¥410", format: "Same price on paper or digital (EMot)", covers: "Unlimited Enoden + Odakyu Fujisawa ↔ Katase-Enoshima, 1 day" },
+  { from: "From Shin-Yurigaoka / Machida / Yamato", adult: "¥1,330 / ¥1,180 / ¥1,040", child: "See Odakyu's fare search", format: "Paper or digital", covers: "As from Shinjuku, from that Odakyu station" },
+  { from: "Romancecar add-on (one way)", adult: "+¥750 from Shinjuku, +¥500 from Fujisawa", child: "+¥380 / +¥250", format: "¥50 less through EMot", covers: "Limited express seat only; the fare is in the pass" },
+];
+
+type PerkRow = { spot: string; area: string; perk: string };
+
+const perkRows: PerkRow[] = [
+  { spot: "Enoshima Aquarium (Enosui)", area: "Katase-Enoshima", perk: "¥200 off adult admission (¥2,800), ¥100 off for children" },
+  { spot: "Enoshima Sea Candle (lighthouse)", area: "Enoshima island", perk: "10% off" },
+  { spot: "Enoshima Escar (outdoor escalators)", area: "Enoshima island", perk: "10% off" },
+  { spot: "Enoshima Iwaya Caves", area: "Enoshima island", perk: "10% off (adult ¥500)" },
+  { spot: "Enoshima Island Spa", area: "Enoshima island", perk: "10% off the one-day spa entry" },
+  { spot: "Hase-dera", area: "Hase", perk: "A souvenir gift (admission ¥400 as usual)" },
+  { spot: "Kamakura Museum of Literature", area: "Yuigahama", perk: "¥50 off" },
+  { spot: "Kawakita Film Museum, Kaburaki Kiyokata Museum", area: "Kamakura", perk: "¥50 off each" },
+  { spot: "Kamakura-gu treasure house", area: "Kamakura (bus)", perk: "¥100 off (adult ¥300)" },
 ];
 
 type FareRow = { from: string; ticket: string; ic: string; source: ReactNode };
@@ -103,7 +145,7 @@ type JrRow = { option: string; covers: string; note: string };
 
 const jrRows: JrRow[] = [
   { option: "Odakyu Enoshima-Kamakura Freepass", covers: "Odakyu return to Fujisawa, Odakyu Fujisawa–Katase-Enoshima and every Enoden ride, 1 day", note: `${PASS} from Shinjuku; the cheapest way to do the full loop` },
-  { option: "JR to Kamakura, then Enoden single tickets", covers: "JR Yokosuka or Shonan-Shinjuku Line to Kamakura, about 50–60 minutes from Tokyo", note: "Covered by a Japan Rail Pass; without one, pay the JR fare on an IC card plus each Enoden ride" },
+  { option: "JR to Kamakura, then Enoden single tickets or the ¥800 Enoden 1-day pass", covers: "JR Yokosuka or Shonan-Shinjuku Line to Kamakura, about 50–60 minutes from Tokyo — not covered by the Freepass", note: "Covered by a Japan Rail Pass; without one, pay the JR fare on an IC card plus the Enoden" },
   { option: "JR Kamakura-Enoshima Pass", covers: "Discontinued", note: "JR East stopped selling it at the end of March 2020" },
 ];
 
@@ -113,26 +155,26 @@ const faqItems = [
     a: `Yes, if you ride the Enoden at least twice. The pass costs ${PASS} from Shinjuku, and the Odakyu legs alone (Shinjuku to Fujisawa ¥610, Katase-Enoshima back to Shinjuku ¥650) come to ¥1,260, so the pass pays once your Enoden rides top ¥380. A loop through Hase, Kamakura and Enoshima costs ¥2,030 in single tickets, so the pass saves ¥390. For Enoshima alone, a ¥1,300 Odakyu return is cheaper.`,
   },
   {
-    q: "Where do I buy the Enoshima-Kamakura Freepass?",
-    a: "At Odakyu stations: the ticket machines (for use the same day only) and the ticket windows, the Odakyu Sightseeing Service Centers, or online through Odakyu's EMot Online Tickets from one month before your date. Klook also sells it as a digital QR ticket. It is sold for departures from Odakyu stations, with the price set by the station you start from.",
+    q: "Does the Enoshima-Kamakura Freepass cover the JR line to Kamakura?",
+    a: "No. It covers Odakyu trains (one round trip from your Odakyu station to Fujisawa, and unlimited Fujisawa–Katase-Enoshima) and the whole Enoden line, which ends at Kamakura Station. JR Yokosuka and Shonan-Shinjuku line trains to Kamakura and the Shonan Monorail are paid separately. A Japan Rail Pass covers JR to Kamakura; JR's own Kamakura-Enoshima Pass ended in March 2020.",
   },
   {
-    q: "Does the Enoshima-Kamakura Freepass include the Enoden?",
-    a: "Yes. The whole Enoden line, Fujisawa to Kamakura, is unlimited for the day, along with the Odakyu line between Fujisawa and Katase-Enoshima. Show the pass to Enoden staff at the gate. The Odakyu ride from your starting station to Fujisawa is one round trip only.",
+    q: "Where can you buy the digital Enoshima-Kamakura Freepass?",
+    a: "On Odakyu's EMot Online Tickets site, from one month before your date, at the same price as the paper pass (¥1,640 from Shinjuku). Up to six tickets, adults and children, can sit on one phone with the For Group option. Klook also sells it as a QR ticket. The paper pass is sold at Odakyu ticket machines (same day only), ticket windows and the Odakyu Sightseeing Service Centers.",
   },
   {
-    q: "Can I use the Enoshima-Kamakura Freepass on the Romancecar?",
-    a: "Yes, with a limited express ticket on top. From Shinjuku to Katase-Enoshima the Romancecar ticket is ¥750 for an adult (¥380 for a child), and ¥50 less when bought through EMot Online Tickets. The pass covers the fare part only.",
+    q: "Is the Enoshima-Kamakura Freepass better than the Enoden 1-day pass?",
+    a: "From Shinjuku, yes: the Freepass is ¥1,640, while Odakyu to Fujisawa and back (¥1,220) plus the ¥800 Enoden 1-day pass “Noriorikun” is ¥2,020. If you are already at Fujisawa, Noriorikun at ¥800 is ¥10 cheaper than the ¥810 Freepass but leaves out the Odakyu line to Katase-Enoshima.",
   },
   {
-    q: "Can I use a Japan Rail Pass to get to Kamakura and Enoshima?",
-    a: "To Kamakura, yes: the JR Yokosuka and Shonan-Shinjuku lines run there in about 50 to 60 minutes from Tokyo. The Enoden and Odakyu are private railways, so the rail pass does not cover them, and JR's own Kamakura-Enoshima Pass stopped being sold in March 2020. With a JR Pass, take JR to Kamakura and pay the Enoden by IC card or buy the ¥800 Enoden day pass.",
+    q: "What discounts does the Enoshima-Kamakura Freepass give?",
+    a: "Odakyu lists 18 spots. Enoshima Aquarium takes ¥200 off the ¥2,800 adult ticket; the Sea Candle, the Escar escalators, the Iwaya Caves and the Island Spa day entry are 10% off; Hase-dera gives a souvenir; three Kamakura museums take ¥50 off. The Great Buddha at Kotoku-in is not on the list.",
   },
 ];
 
-const TITLE = "Enoshima-Kamakura Freepass: ¥1,640 — Is It Worth It? (2026)";
+const TITLE = "Enoshima-Kamakura Freepass 2026: ¥1,640 Price & Worth It?";
 const DESCRIPTION =
-  "The Enoshima-Kamakura Freepass is ¥1,640 from Shinjuku; the same Enoden loop costs ¥2,030 in single fares. When it pays, where to buy it, the Romancecar.";
+  "Enoshima-Kamakura Freepass 2026: ¥1,640 from Shinjuku (¥810 from Fujisawa) for Odakyu and every Enoden ride; the same loop is ¥2,030 in single fares.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -150,6 +192,8 @@ const related = [
   { href: "/guides/attractions/yokohama-day-trip", title: "Yokohama Day Trip from Tokyo" },
   { href: "/guides/attractions/tokyo-7-day-itinerary", title: "Tokyo 7 Day Itinerary: Day Trips, Passes & Bookings" },
   { href: "/guides/attractions/tokyo-4-day-itinerary", title: "Tokyo 4 Day Itinerary" },
+  { href: "/guides/transport/hakone-kamakura-pass", title: "Hakone Kamakura Pass: 3 Days, Both Areas" },
+  { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo: Fares and Day Passes" },
   { href: "/guides/attractions", title: "More Things to Do in Japan →" },
 ];
 
@@ -253,9 +297,7 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            Enoshima-Kamakura Freepass (2026): <br />Is It Worth It from Shinjuku?
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
             Odakyu&apos;s one-day pass against the single tickets for the same day — Odakyu out and back, and the
             Enoden between Fujisawa, Enoshima, Hase and Kamakura.
@@ -300,12 +342,12 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>Enoshima-Kamakura Freepass costs {PASS}</strong> for an adult from Shinjuku (¥430 for a child)
-              and is valid for one day: an Odakyu round trip to Fujisawa, plus unlimited rides on the{" "}
-              <strong>Enoden</strong> and on the Odakyu line between Fujisawa and Katase-Enoshima (odakyu-global.com,{" "}
-              {TODAY}). The same day on single tickets — Shinjuku to Fujisawa, the Enoden to Hase, Kamakura and Enoshima,
-              and Katase-Enoshima back to Shinjuku — <strong>costs ¥2,030, so the pass saves ¥390</strong>. It pays as
-              soon as you ride the Enoden twice; for Enoshima alone, a ¥1,300 Odakyu return is cheaper.
+              The <strong>Enoshima-Kamakura Freepass costs {PASS}</strong> for an adult from Shinjuku (¥430 for a
+              child) and gives one day of an Odakyu round trip to Fujisawa, every Enoden ride and the Odakyu line
+              between Fujisawa and Katase-Enoshima. A Shinjuku → Hase → Kamakura → Enoshima → Shinjuku day costs{" "}
+              <strong>¥2,030 in single fares, so the pass saves ¥390</strong> (Odakyu and Enoden fares, {TODAY}).
+              It pays once you ride the Enoden twice; for Enoshima alone, a ¥1,300 Odakyu return is cheaper, and
+              JR trains to Kamakura are not covered.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               For what to see on the day, use the{" "}
@@ -322,6 +364,24 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
             </div>
           </div>
         </div>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Price</span>
+          <h2 className={styles.sectionTitle}>How Much Is the Enoshima-Kamakura Freepass?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            {PASS} for an adult and ¥430 for a child from Shinjuku, or {PASS_FUJISAWA} and ¥410 from Fujisawa, for
+            one day. Odakyu lists one price for the paper pass and the digital pass on EMot.
+          </p>
+          <SimpleTable
+            head={["Departure station", "Adult", "Child (6–11)", "Paper / digital", "Lines included"]}
+            rows={passRows.map((r, i) => [i === 0 ? <strong key="b">{r.from}</strong> : r.from, r.adult, r.child, r.format, r.covers])}
+          />
+          <p className={styles.bodyText} style={note}>
+            Last checked: {TODAY}. Prices and Romancecar add-ons on {ext(PASS_URL, "odakyu-global.com")}; other
+            Odakyu stations on {ext(PASS_JA_URL, "odakyu-freepass.jp")} (Japanese, with a fare search for every
+            station).
+          </p>
+        </section>
 
         <KlookTripPrep
           label="Book these before the day"
@@ -348,6 +408,20 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
             {ext(PASS_JA_URL, "odakyu-freepass.jp")}; Odakyu ticket fares on {ext(ODAKYU_FARES_URL, "odakyu.jp")};
             Enoden fares on {ext(ENODEN_FARES_URL, "enoden.co.jp")}. Single-ticket totals use paper-ticket fares.
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={enoshimaKamakuraFreepassKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Get the Enoshima-Kamakura Freepass on Klook →
+            </KlookLink>
+            <KlookLink href={kamakuraEnoshimaDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kamakura &amp; Enoshima day tour →
+            </KlookLink>
+            <KlookLink href={vasaraKimonoKamakura.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kimono rental in Kamakura →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Japan eSIM for the QR pass →
+            </KlookLink>
+          </div>
 
           <h3 className={styles.sectionTitle} style={h3}>The full loop, leg by leg</h3>
           <SimpleTable
@@ -361,11 +435,6 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
             Last checked: {TODAY}, {ext(ODAKYU_FARES_URL, "odakyu.jp")} and {ext(ENODEN_FARES_URL, "enoden.co.jp")}.
             Enoshima (Enoden) and Katase-Enoshima (Odakyu) are both inside the pass&apos;s free area.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={enoshimaKamakuraFreepassKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Freepass as a QR ticket →
-            </KlookLink>
-          </div>
         </section>
 
         <KlookSameDayCards heading="Book on the same day as the pass" cards={enoshimaKamakuraSameDayCards} />
@@ -388,11 +457,37 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>JR</span>
-          <h2 className={styles.sectionTitle}>Is the Freepass Better Than Taking JR?</h2>
+          <span className={styles.sectionLabel}>Enoden pass</span>
+          <h2 className={styles.sectionTitle}>Enoshima-Kamakura Freepass vs Enoden 1-Day Pass: Which Is Cheaper?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Without a Japan Rail Pass, yes for the full loop: JR has no equivalent pass any more. With a JR Pass, take JR
-            to Kamakura and pay the Enoden separately.
+            From Shinjuku, the Freepass by ¥380: Odakyu to Fujisawa and back (¥1,220) plus the ¥800 Enoden pass
+            “Noriorikun” comes to ¥2,020. From Fujisawa the Enoden pass is ¥10 cheaper, but it does not cover the
+            Odakyu line to Katase-Enoshima.
+          </p>
+          <SimpleTable
+            head={["Where you start", "Enoshima-Kamakura Freepass", "Enoden 1-day pass “Noriorikun”", "Cheaper"]}
+            rows={[
+              [<strong key="s">Shinjuku (adult)</strong>, PASS, "¥800 + ¥1,220 Odakyu return = ¥2,020", <strong key="v">Freepass, by ¥380</strong>],
+              ["Fujisawa (adult)", PASS_FUJISAWA, "¥800", "Noriorikun, by ¥10 — Enoden only"],
+              ["Fujisawa (child)", "¥410", "¥400", "Noriorikun, by ¥10"],
+              ["Kamakura, after JR from Tokyo", "Not sold (Odakyu stations only)", "¥800", "Noriorikun"],
+              ["Discounts", "18 spots on Odakyu's list", "Sea Candle, Enoshima Aquarium, Hase-dera and 20+ lodgings and restaurants", "—"],
+            ]}
+          />
+          <p className={styles.bodyText} style={note}>
+            Last checked: {TODAY}. Freepass on {ext(PASS_URL, "odakyu-global.com")}; Noriorikun (sold at every Enoden
+            station&apos;s ticket machines) on {ext(NORIORIKUN_URL, "enoden.co.jp")}; Odakyu fares on{" "}
+            {ext(ODAKYU_FARES_URL, "odakyu.jp")}.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>JR</span>
+          <h2 className={styles.sectionTitle}>Does the Enoshima-Kamakura Freepass Cover the JR Line to Kamakura?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            No. The pass reaches Kamakura on the Enoden from Fujisawa; JR trains from Tokyo or Shinjuku to Kamakura,
+            and the Shonan Monorail, are paid separately. With a Japan Rail Pass, take JR to Kamakura and pay the
+            Enoden separately; without one, the Freepass is the cheaper way to do the full loop.
           </p>
           <SimpleTable
             head={["Option", "What it covers", "When it makes sense"]}
@@ -408,13 +503,15 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Buying</span>
-          <h2 className={styles.sectionTitle}>Where Do I Buy the Enoshima-Kamakura Freepass?</h2>
+          <h2 className={styles.sectionTitle}>Where Can You Buy the Digital Enoshima-Kamakura Freepass?</h2>
           <p className={styles.bodyText}>
-            At any Odakyu station, or online. Odakyu sells it at station ticket machines (for use the same day only) and
-            ticket windows, at the Odakyu Sightseeing Service Centers, and through EMot Online Tickets from one month
-            before your date; it is also sold as a digital QR ticket on Klook. The price depends on the Odakyu station you
-            start from — {PASS} from Shinjuku, ¥810 from Fujisawa. Insert the paper ticket at Odakyu gates and show it to
-            Enoden staff. The last station you leave through keeps it.
+            On Odakyu&apos;s EMot Online Tickets, from one month before your date, at the same {PASS} as the paper pass
+            from Shinjuku. Scan the QR code at Odakyu gates and show it to Enoden staff; with the &ldquo;For Group&rdquo;
+            option, up to six tickets (adults and children) can be held on one phone, and the group must travel
+            together. Klook also sells it as a QR ticket. The paper pass is sold at Odakyu station ticket machines (for
+            use the same day only), ticket windows and the Odakyu Sightseeing Service Centers; insert it at Odakyu
+            gates, and the last station you leave through keeps it. The price depends on the Odakyu station you start
+            from — {PASS} from Shinjuku, {PASS_FUJISAWA} from Fujisawa.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: {TODAY} on {ext(PASS_URL, "odakyu-global.com")} and {ext(PASS_JA_URL, "odakyu-freepass.jp")}.
@@ -423,13 +520,32 @@ export default function EnoshimaKamakuraPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Enoden</span>
-          <h2 className={styles.sectionTitle}>Does the Freepass Include the Enoden?</h2>
+          <h2 className={styles.sectionTitle}>Which Lines Does the Freepass Cover?</h2>
           <p className={styles.bodyText}>
-            Yes — the whole Enoden line from Fujisawa to Kamakura, as many times as you like that day, plus the Odakyu
+            The whole Enoden line from Fujisawa to Kamakura, as many times as you like that day, plus the Odakyu
             line between Fujisawa and Katase-Enoshima. The Odakyu ride from your starting station to Fujisawa is one
             round trip only; you may break the journey on the way if you tell the station staff. Rides outside that area,
             such as JR or the Shonan Monorail, are paid separately. If a line is suspended for bad weather and you have
-            not ridden it at all that day, that part is refunded at the last station.
+            not ridden it at all that day, that part is refunded at the last station. The free area is drawn on
+            Odakyu&apos;s {ext(PAMPHLET_URL, "English pamphlet (PDF)")} and on the{" "}
+            {ext(AREA_MAP_URL, "Enoshima and Kamakura maps")} of the Japanese pass site.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Discounts</span>
+          <h2 className={styles.sectionTitle}>What Discounts Does the Enoshima-Kamakura Freepass Give?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Odakyu lists 18 spots. The biggest saving is ¥200 off an adult Enoshima Aquarium ticket; Enoshima&apos;s Sea
+            Candle, Escar, Iwaya Caves and Island Spa are 10% off. The Great Buddha at Kotoku-in is not on the list.
+          </p>
+          <SimpleTable
+            head={["Spot", "Area", "With the Freepass"]}
+            rows={perkRows.map((r, i) => [i === 0 ? <strong key="a">{r.spot}</strong> : r.spot, r.area, r.perk])}
+          />
+          <p className={styles.bodyText} style={note}>
+            Last checked: {TODAY} on {ext(YUTAI_URL, "odakyu-freepass.jp")} (Japanese; the rest of the 18 are cafés,
+            restaurants and shops). Show the pass at the counter; facilities may change their terms.
           </p>
         </section>
 

@@ -613,7 +613,10 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             <Link href="/guides/attractions/kamakura-day-trip">Kamakura</Link> and{" "}
             <Link href="/guides/attractions/hakone-day-trip-from-tokyo">Hakone</Link> day-trip guides; the
             Hakone pass prices from Shinjuku and Odawara, and whether one day is enough to make it pay, are in
-            our <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link> guide. If the
+            our <Link href="/guides/attractions/hakone-free-pass">Hakone Freepass</Link> guide, and the
+            Kamakura and Enoshima loop on Odakyu&apos;s{" "}
+            <Link href="/guides/attractions/enoshima-kamakura-pass">Enoshima-Kamakura Freepass</Link> (¥1,640
+            from Shinjuku) is priced against single tickets in its own guide. If the
             weather rules out Mt. Fuji, the{" "}
             <Link href="/guides/attractions/kawagoe-day-trip">Kawagoe day trip</Link> is the half-day
             alternative: Edo-era warehouse streets and a kimono rental, under an hour from Ikebukuro.

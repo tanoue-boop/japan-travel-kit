@@ -643,6 +643,10 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
             adds JR inside the 23 wards, rarely beats an IC card. How many rides each pass needs, where to buy it
             and how the QR version works are in our{" "}
             <Link href="/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket</Link> break-even guide.
+            For a day out to the coast, the{" "}
+            <Link href="/guides/attractions/enoshima-kamakura-pass">Enoshima-Kamakura Freepass</Link> (¥1,640 from
+            Shinjuku) is the day pass that does pay: Odakyu there and back plus every Enoden ride to Kamakura and
+            Enoshima.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {LAST_CHECKED}. Adult prices. Tokyo Subway Ticket from{" "}

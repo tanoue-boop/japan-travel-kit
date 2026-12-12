@@ -445,7 +445,7 @@ export default function KamakuraDayTripPage({ updated }: { updated: PageUpdated 
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            On the Enoshima end of the day, <Link href="/guides/attractions/enoshima-aquarium-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Enoshima Aquarium</Link> is ¥2,800 for adults and open 10:00–17:00 in winter, with same-day re-entry.
+            On the Enoshima end of the day, <Link href="/guides/attractions/enoshima-aquarium-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Enoshima Aquarium</Link> is ¥2,800 for adults and open 10:00–17:00 in winter, with same-day re-entry. Showing the <Link href="/guides/attractions/enoshima-kamakura-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Enoshima-Kamakura Freepass</Link> takes ¥200 off that adult ticket.
           </p>
         </section>
         <EsimCtaBottom />

@@ -997,7 +997,9 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/attractions/kamakura-day-trip" style={linkStyle}>Kamakura</Link> is the one to
             take if you only have a spare morning&apos;s worth of planning in you: under an hour on a single
             JR line that a rail pass already covers, with the open-air Great Buddha and Hase-dera a few
-            minutes apart.{" "}
+            minutes apart. Adding Enoshima from Shinjuku, Odakyu&apos;s{" "}
+            <Link href="/guides/attractions/enoshima-kamakura-pass" style={linkStyle}>Enoshima-Kamakura Freepass</Link>{" "}
+            (¥1,640) covers the train there and back and every Enoden ride.{" "}
             <Link href="/guides/attractions/nikko-day-trip" style={linkStyle}>Nikko</Link> is two hours north
             for a UNESCO shrine and a mountain waterfall, and the buses between them are the part to plan.{" "}
             {/* Added 22 Nov 2026. */}
