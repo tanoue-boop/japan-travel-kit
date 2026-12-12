@@ -485,9 +485,9 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             a Kansai week. What the five-day pass covers, and the break-even against singles and the HARUKA,
             is on our{" "}
             <Link href="/guides/transport/kansai-hiroshima-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
-              Kansai-Hiroshima Area Pass
+              JR West Kansai-Hiroshima Area Pass
             </Link>{" "}
-            page. If the trip does carry on to Hakata, the{" "}
+            page (¥17,000 for 5 days against ¥28,330 in single fares for Kansai Airport → Kyoto → Hiroshima → Osaka). If the trip does carry on to Hakata, the{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={{ color: "var(--red)", fontWeight: 600 }}>
               Yufuin and Beppu day tour from Fukuoka
             </Link>{" "}

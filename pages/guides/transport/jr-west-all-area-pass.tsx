@@ -263,8 +263,8 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
               Kanazawa but no Hiroshima: the{" "}
               <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass</Link>.
               Hiroshima and back in five days: the{" "}
-              <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>.
-              Arriving in Tokyo and leaving from Osaka via Kanazawa: the{" "}
+              <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>{" "}
+              (¥17,000, NOZOMI included between Shin-Osaka and Hiroshima). Arriving in Tokyo and leaving from Osaka via Kanazawa: the{" "}
               <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>. Kansai
               only: the{" "}
               <Link href="/guides/transport/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link> or the{" "}
@@ -372,7 +372,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
       related={[
         { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
         { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It" },
-        { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR Kansai-Hiroshima Area Pass" },
+        { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 Worth It?" },
         { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: Is It Worth It?" },
       ]}
       banner={{

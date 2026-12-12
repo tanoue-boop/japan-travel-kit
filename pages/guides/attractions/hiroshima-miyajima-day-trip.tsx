@@ -443,7 +443,8 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
             Shin-Osaka are in our{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima Shinkansen guide</Link>, and the
             five-day pass that covers that train and the Miyajima ferry is on our{" "}
-            <Link href="/guides/transport/kansai-hiroshima-area-pass">JR Kansai-Hiroshima Area Pass</Link> page; coming
+            <Link href="/guides/transport/kansai-hiroshima-area-pass">JR West Kansai-Hiroshima Area Pass</Link> page, NOZOMI
+            and the JR ferry included; coming
             from the capital, our{" "}
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima bullet train</Link>{" "}
             guide has the NOZOMI times, the JR Pass route and the train-versus-flight table. If you are basing yourself in

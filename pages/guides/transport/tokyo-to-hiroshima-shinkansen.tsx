@@ -801,7 +801,9 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto</Link> is the same question two
             hours earlier on the same line, and{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima</Link> is the
-            Sanyo leg on its own.
+            Sanyo leg on its own. Going on from Hiroshima to Osaka and Kyoto? The{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai-Hiroshima Area Pass</Link> (¥17,000,
+            5 days) covers Hiroshima – Shin-Osaka, the HARUKA and the Miyajima ferry, but not the Tokyo leg.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoHiroshima.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

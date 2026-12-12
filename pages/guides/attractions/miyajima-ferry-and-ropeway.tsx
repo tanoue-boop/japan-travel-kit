@@ -197,7 +197,7 @@ const relatedGuides = [
   { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip (2026): Is One Day Enough?" },
   { href: "/guides/attractions/hiroshima-2-day-itinerary", title: "Hiroshima & Miyajima 2-Day Itinerary 2026 (1 Night)" },
   { href: "/guides/attractions/hiroshima-peace-memorial-tours", title: "Hiroshima Peace Memorial Tour: Guides, Museum & Tickets" },
-  { href: "/guides/transport/kansai-hiroshima-area-pass", title: "Kansai Hiroshima Area Pass 2026: ¥17,000 & Is It Worth It?" },
+  { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 Worth It?" },
   { href: "/guides/attractions/hiroshima-okonomiyaki-class", title: "Hiroshima Okonomiyaki Class 2026: Prices" },
 ];
 

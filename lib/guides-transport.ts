@@ -385,8 +385,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/kansai-hiroshima-area-pass",
     badge: "Pass",
-    title: "Kansai Hiroshima Area Pass 2026: ¥17,000 & Is It Worth It?",
-    desc: "JR West's ¥17,000 five-day pass with reserved Sanyo Shinkansen seats Shin-Osaka to Hiroshima, the HARUKA and the Miyajima ferry. One Osaka–Hiroshima return is ¥21,500 on Smart EX, so it saves ¥4,500 — against the Kansai Area Pass and the ¥50,000 JR Pass.",
+    title: "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 Worth It?",
+    desc: "JR West's ¥17,000 five-day pass with reserved Sanyo Shinkansen seats Shin-Osaka to Hiroshima (NOZOMI included), the HARUKA and the Miyajima ferry. Kansai Airport → Kyoto → Hiroshima → Osaka is ¥28,330 in singles, so it saves ¥11,330 — plus the route map and the JR Pass comparison.",
     group: "passes",
     // Kansai plus Hiroshima: nationwide in the hub's terms, as the task asks.
     city: "other",

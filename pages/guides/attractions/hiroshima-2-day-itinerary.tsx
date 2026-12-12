@@ -824,8 +824,8 @@ export default function Hiroshima2DayItineraryPage({ updated }: { updated: PageU
             and{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima shinkansen guide</Link>{" "}
             have the full fare tables, and the{" "}
-            <Link href="/guides/transport/kansai-hiroshima-area-pass">JR Kansai-Hiroshima Area Pass</Link>{" "}
-            page works out when the pass pays. On a shorter trip, Route A of our{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass">JR West Kansai-Hiroshima Area Pass</Link>{" "}
+            page works out when the pass pays (¥17,000 for 5 days against ¥28,330 in single fares for Kansai Airport → Kyoto → Hiroshima → Osaka). On a shorter trip, Route A of our{" "}
             <Link href="/guides/attractions/japan-10-day-itinerary">10-day Japan itinerary</Link> does Hiroshima
             and Miyajima as one day out of Osaka on that pass.
           </p>

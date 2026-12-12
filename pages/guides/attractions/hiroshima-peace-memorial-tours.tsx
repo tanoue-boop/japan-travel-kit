@@ -597,7 +597,10 @@ export default function HiroshimaPeaceMemorialToursPage({ updated }: { updated: 
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={LINK}>Tokyo to Hiroshima bullet train</Link>{" "}
             (with a train-versus-flight table) and{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={LINK}>Osaka to Hiroshima</Link> by
-            shinkansen.
+            shinkansen. Coming from Kansai for several days, the{" "}
+            <Link href="/guides/transport/kansai-hiroshima-area-pass" style={LINK}>Kansai-Hiroshima Area Pass</Link>{" "}
+            (¥17,000, 5 days) covers the shinkansen from Shin-Osaka, the Miyajima ferry and, on JR West&apos;s map,
+            the Meipuru-pu loop bus to the Peace Memorial Park.
           </p>
         </section>
 

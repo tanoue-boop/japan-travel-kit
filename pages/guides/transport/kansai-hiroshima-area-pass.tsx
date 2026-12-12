@@ -13,6 +13,7 @@ import {
   jrKansaiHiroshimaAreaPass,
   jrPassWholeJapan,
   kansaiHiroshimaPassTripPrep,
+  klookEsim,
   osakaHiroshimaMiyajimaBulletTrainDayTrip,
   shinkansenOsakaHiroshima,
 } from "../../../lib/klook-links";
@@ -61,8 +62,25 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  * queries; kansai-area-pass keeps the Kansai-only pass, jr-west-all-area-pass the 7-day pass to
  * Hakata and Kanazawa, osaka-to-hiroshima-shinkansen the train and its tickets, and the two
  * Hiroshima itineraries the days themselves. Each links here with "Kansai-Hiroshima Area Pass".
+ *
+ * R05 (12 Dec 2026, task jtk-20261212-R05), all by node fetch on 12 Dec:
+ *  - pass page unchanged (¥17,000 / ¥8,500, 5-day, same valid/invalid lists, Have Fun in Hiroshima
+ *    Pass ¥17,500). Its route map image (kansai_hiroshima_map.jpg, read as an image) marks the Sanyo
+ *    Shinkansen "Including NOZOMI and MIZUHO", Iwakuni as the western end, the Kyoto Tango Railway
+ *    (Toyooka–Miyazu–Fukuchiyama) and the Wakayama Electric Railway (Wakayama–Kishi) as covered lines,
+ *    JR Bus Chugoku "Hiroshima Meipuru-pu and loop local buses only", and "seats must be reserved at
+ *    the ticket office from the 7th booking".
+ *  - Smart EX reserved PDF (smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf, p.1):
+ *    Kyoto–Hiroshima ¥11,740, Shin-Osaka–Hiroshima ¥10,750.
+ *  - HARUKA One-way Ticket: Kansai-airport → Osaka / Shin-Osaka ¥1,900, → Kyoto ¥2,700 (unchanged).
+ *  - JR West SANYO-SHINKANSEN One-way Ticket (visitor-only, overseas agencies only): Osaka City →
+ *    Hiroshima City ¥7,900; "Individual customers are not allowed to purchase or exchange more than
+ *    one of the same ticket for the same use period."
+ *  - Hiroshima–Miyajimaguchi ¥420: Miyajima Tourist Association access page, matching the 21–25 km
+ *    band of JR West's trunk-line fare table A (きっぷのルール p.18). JR ferry ¥200 (fare image, 12/8).
+ *  - Sanyo-San'in ¥23,000, Kansai WIDE ¥12,000, JAPAN RAIL PASS 7-day ¥50,000 / ¥53,000: unchanged.
  */
-const CHECKED_ISO = "2026-12-02";
+const CHECKED_ISO = "2026-12-12";
 const CHECKED = checkedLabel(CHECKED_ISO);
 
 const PASS_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/";
@@ -73,6 +91,11 @@ const SMARTEX_URL = "https://tickets.jr-odekake.net/shohindb/view/consumer/tokut
 const JRP_PRICE_URL = "https://japanrailpass.net/en/purchase/price/";
 const JRP_ABOUT_URL = "https://japanrailpass.net/en/about_jrp/";
 const FARE_PDF_URL = "https://www.westjr.co.jp/press/article/items/240515_00_press_keihanshin_unchin.pdf";
+const SMARTEX_PDF_URL = "https://smart-ex.jp/en/product/plan/service/pdf/service_fares_reserved.pdf";
+const SANYO_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/oneway/sanyo-shinkansen/";
+const MAP_URL = "https://www.westjr.co.jp/travel-information/en/assets/img/tickets-passes/jrwest-rail-pass/kansai_hiroshima_map.jpg";
+const MIYAJIMA_ACCESS_URL = "https://www.miyajima.or.jp/new/blog/no_plan_trip/";
+const FERRY_URL = "https://jr-miyajimaferry.co.jp/en/fare/";
 
 const PASS = "¥17,000";
 const SINGLE = "¥10,750";
@@ -81,6 +104,32 @@ const SAVING = "¥4,500";
 // Shin-Osaka ⇄ Hiroshima return + one Kansai day (Osaka ⇄ Kyoto ¥580 × 2).
 const RETURN_PLUS_KANSAI = "¥22,660";
 const SAVING_PLUS_KANSAI = "¥5,660";
+// R05: the full arrival-to-departure loop, Kansai Airport → Kyoto → Hiroshima (+ Miyajima) → Shin-Osaka
+// → Kansai Airport, on the cheapest official single for each leg.
+// 2,700 + 11,740 + 840 + 400 + 10,750 + 1,900 = 28,330
+const LOOP = "¥28,330";
+const LOOP_SAVING = "¥11,330";
+// Same loop with JR West's visitor-only SANYO-SHINKANSEN One-way Tickets (¥7,900 Osaka City ⇄
+// Hiroshima City) and Kyoto → Osaka on local JR (¥580): 2,700 + 580 + 7,900 + 840 + 400 + 7,900 + 1,900
+const LOOP_VISITOR = "¥22,220";
+const LOOP_VISITOR_SAVING = "¥5,220";
+
+// (0) The loop most readers fly into, leg by leg. Row 1 is the answer.
+const loopRows: ReactNode[][] = [
+  ["Short answer: the whole loop on singles", LOOP, PASS, `Pass ${LOOP_SAVING} cheaper`],
+  ["Kansai Airport → Kyoto, HARUKA (HARUKA One-way Ticket)", "¥2,700", "Included", "Reserved seat on the pass"],
+  ["Kyoto → Hiroshima, shinkansen (Smart EX, reserved)", "¥11,740", "Included", "On the pass: JR Kyoto Line to Shin-Osaka, then the Sanyo Shinkansen"],
+  ["Hiroshima ⇄ Miyajimaguchi, JR Sanyo Line (¥420 × 2)", "¥840", "Included", "Local and rapid trains"],
+  ["Miyajimaguchi ⇄ Miyajima, JR West ferry (¥200 × 2)", "¥400", "Included", "Miyajima Visitor Tax ¥100 still paid on boarding"],
+  ["Hiroshima → Shin-Osaka, shinkansen (Smart EX, reserved)", "¥10,750", "Included", "NOZOMI and MIZUHO included"],
+  ["Shin-Osaka → Kansai Airport, HARUKA (HARUKA One-way Ticket)", "¥1,900", "Included", "Reserved seat on the pass"],
+  [
+    "Same loop with JR West's visitor-only SANYO-SHINKANSEN One-way Tickets (¥7,900 × 2) and Kyoto → Osaka on local JR (¥580)",
+    LOOP_VISITOR,
+    PASS,
+    `Pass ${LOOP_VISITOR_SAVING} cheaper`,
+  ],
+];
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
@@ -91,7 +140,7 @@ const passRows: ReactNode[][] = [
   [
     "Kansai-Hiroshima Area Pass",
     `${PASS} adult · ¥8,500 child · 5 consecutive days`,
-    "Reserved Sanyo Shinkansen seats Shin-Osaka ⇔ Hiroshima; reserved HARUKA, KUROSHIO, KONOTORI, KINOSAKI; JR West local and rapid lines; JR Miyajima Ferry; West JR Bus route buses",
+    "Reserved Sanyo Shinkansen seats Shin-Osaka ⇔ Hiroshima (NOZOMI included); reserved HARUKA, KUROSHIO, KONOTORI, KINOSAKI; JR West local and rapid lines; JR Miyajima Ferry; West JR Bus route buses",
     "Osaka / Kyoto base with Hiroshima and Miyajima in the five days",
   ],
   [
@@ -101,7 +150,7 @@ const passRows: ReactNode[][] = [
     "A week that goes past Hiroshima, to Hakata or the San'in coast",
   ],
   [
-    "Kansai WIDE Area Pass",
+    <Link key="wide" href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>,
     "¥12,000 adult · ¥6,000 child · 5 consecutive days",
     "Reserved Sanyo Shinkansen seats Shin-Osaka ⇔ Okayama only, plus Kinosaki, Amanohashidate, Shirahama, Takamatsu and Tottori",
     "Okayama or Himeji, not Hiroshima",
@@ -114,8 +163,8 @@ const passRows: ReactNode[][] = [
   ],
   [
     "JAPAN RAIL PASS, 7-day Ordinary",
-    "¥50,000 online · ¥53,000 through an overseas agent",
-    "All JR lines; the NOZOMI and MIZUHO need a special extra ticket for pass holders",
+    "¥53,000 through an overseas agent · ¥50,000 online",
+    "All JR lines, Hiroshima to Osaka included; the NOZOMI and MIZUHO need a special extra ticket for pass holders",
     "Tokyo and Hiroshima in the same week",
   ],
 ];
@@ -126,6 +175,7 @@ const breakEvenRows: ReactNode[][] = [
   ["Shin-Osaka ⇄ Hiroshima return, reserved (Smart EX ¥10,750 × 2)", RETURN, PASS, `Pass ${SAVING} cheaper`],
   ["Same return + Osaka ⇄ Kyoto on local JR (¥580 × 2)", RETURN_PLUS_KANSAI, PASS, `Pass ${SAVING_PLUS_KANSAI} cheaper`],
   ["Same return, non-reserved (¥9,890 × 2)", "¥19,780", PASS, "Pass ¥2,780 cheaper"],
+  ["Osaka ⇄ Hiroshima return only, on JR West's visitor-only SANYO-SHINKANSEN One-way Tickets (¥7,900 × 2)", "¥15,800", PASS, "Tickets ¥1,200 cheaper — but JR West allows one of the same ticket per period, and nothing else is included"],
   ["Return + HARUKA Kansai Airport ⇄ Shin-Osaka (¥1,900 × 2)", "¥25,300", PASS, "Pass ¥8,300 cheaper"],
   ["Return + HARUKA Kansai Airport ⇄ Kyoto (¥2,700 × 2)", "¥26,900", PASS, "Pass ¥9,900 cheaper"],
   ["One way only, Shin-Osaka → Hiroshima, then on west", SINGLE, PASS, "Single ¥6,250 cheaper — the pass stops at Hiroshima"],
@@ -135,20 +185,38 @@ const breakEvenRows: ReactNode[][] = [
 // (3) What the pass covers, as JR West lists it. Row 1 is the answer.
 const coverRows: ReactNode[][] = [
   ["Short answer", "Yes", "JR West trains from Kansai to Hiroshima, the shinkansen between Shin-Osaka and Hiroshima, the HARUKA and the JR ferry to Miyajima"],
-  ["Sanyo Shinkansen, Shin-Osaka ⇔ Hiroshima", "Yes, reserved seats", "Book each seat before boarding; Green Car needs extra tickets"],
+  ["Sanyo Shinkansen, Shin-Osaka ⇔ Hiroshima", "Yes, reserved seats", "NOZOMI and MIZUHO included; book each seat before boarding; Green Car needs extra tickets"],
   ["Sanyo Shinkansen, Hiroshima ⇔ Hakata", "No", "Separate ticket"],
   ["Tokaido Shinkansen (Shin-Osaka ⇔ Kyoto / Tokyo) and Kyushu Shinkansen", "No", "From Kyoto, take the JR Kyoto Line to Shin-Osaka on the pass"],
   ["HARUKA (Kansai Airport ⇔ Osaka / Kyoto), KUROSHIO, KONOTORI, KINOSAKI", "Yes, reserved seats", "Limited expresses in the valid area"],
   ["JR West Special Rapid, Rapid and Local trains", "Yes", "Within the valid area on JR West's map; the paid \"A Seat\" costs extra"],
   ["JR West Miyajima Ferry (Miyajimaguchi ⇔ Miyajima)", "Yes", "Only the JR West ferry; the ¥100 Miyajima Visitor Tax is paid on boarding"],
   ["WEST JAPAN JR BUS route buses in the area", "Yes", "Not expressway buses"],
-  ["Hiroden trams and the Astram Line in Hiroshima", "No", "Not JR West services — JR West's list of valid services names none but its own trains, WEST JAPAN JR BUS route buses and its Miyajima ferry"],
+  ["Kyoto Tango Railway (Toyooka – Amanohashidate – Nishi-Maizuru, Miyazu – Fukuchiyama) and Wakayama Electric Railway (Wakayama – Kishi)", "Yes", "Both are drawn as covered lines on JR West's own route map for this pass"],
+  ["JR Bus Chugoku in Hiroshima", "Yes, some", "Only the Hiroshima Meipuru-pu sightseeing loop and local loop buses, per JR West's map"],
+  ["Hiroden trams and the Astram Line in Hiroshima", "No", "Not on JR West's list of valid services or on its route map"],
 ];
 
 const faqItems = [
   {
     q: "Is the Kansai-Hiroshima Area Pass worth it?",
-    a: `Yes, if your five days include one Osaka–Hiroshima return. JR's own Smart EX price for a reserved Shin-Osaka–Hiroshima seat is ${SINGLE} one way, so the return is ${RETURN}; add one Kansai day such as Osaka–Kyoto and back (¥580 each way) and singles reach ${RETURN_PLUS_KANSAI}, against ${PASS} for the pass — ${SAVING_PLUS_KANSAI} saved. It is not worth it for a one-way trip to Hiroshima and on west, or for Okayama alone. Checked ${CHECKED}.`,
+    a: `Yes, for a Kansai Airport → Kyoto → Hiroshima → Osaka trip. The single tickets for that loop — HARUKA ¥2,700 to Kyoto, Smart EX ¥11,740 Kyoto–Hiroshima, ¥840 to Miyajimaguchi and back, ¥400 for the JR ferry, Smart EX ${SINGLE} Hiroshima–Shin-Osaka and HARUKA ¥1,900 to the airport — add up to ${LOOP}, against ${PASS} for the 5-day pass, so it saves ${LOOP_SAVING}. Even on JR West's cheaper visitor-only shinkansen tickets the loop is ${LOOP_VISITOR}. It is not worth it for a one-way trip to Hiroshima and on west, or for Okayama alone. Checked ${CHECKED}.`,
+  },
+  {
+    q: "Does the Kansai-Hiroshima Area Pass cover Shin-Osaka to Hiroshima by shinkansen?",
+    a: "Yes. Reserved seats on the Sanyo Shinkansen between Shin-Osaka and Hiroshima are included, and JR West's route map for the pass marks the section \"Including NOZOMI and MIZUHO\". It does not cover Hiroshima to Hakata, the Tokaido Shinkansen from Kyoto or Tokyo, or the Kyushu Shinkansen; from Kyoto, take the JR Kyoto Line to Shin-Osaka on the pass.",
+  },
+  {
+    q: "Can you use the Kansai-Hiroshima Area Pass from Osaka to Hiroshima and back in one day?",
+    a: `Yes — rides are unlimited within the five days, so going out and back on the same day is fine. For that one day alone the pass (${PASS}) beats a Smart EX reserved return (${RETURN}), but two of JR West's visitor-only SANYO-SHINKANSEN One-way Tickets (¥7,900 each, Osaka City to Hiroshima City) come to ¥15,800, and JR West allows one of the same ticket per period. The pass wins once the HARUKA, Miyajima or a second day is added.`,
+  },
+  {
+    q: "Does the Kansai-Hiroshima Area Pass cover the Miyajima ferry?",
+    a: "Yes. JR West lists the JR West Miyajima Ferry (Miyajimaguchi ⇔ Miyajima, ¥200 each way without the pass) as included, along with the JR Sanyo Line from Hiroshima to Miyajimaguchi (¥420). The Miyajima Visitor Tax of ¥100 is paid separately on boarding. The other operator's ferry from the same pier is not a JR West service and is not on the pass.",
+  },
+  {
+    q: "Where is the map of lines the Kansai-Hiroshima Area Pass covers?",
+    a: "On JR West's own pass page, under \"Valid Train Routes\" (\"valid for unlimited travel in the valid area on the map\"). The map runs from Iwakuni west of Hiroshima to Tsuruga, Kinosaki Onsen, Tottori, Takamatsu, Shirahama and Shingu, and also draws the Kyoto Tango Railway, the Wakayama Electric Railway to Kishi and the JR ferry to Miyajima as covered.",
   },
   {
     q: "How much is the JR Kansai-Hiroshima Area Pass?",
@@ -159,12 +227,8 @@ const faqItems = [
     a: "Reserved seats on the Sanyo Shinkansen between Shin-Osaka and Hiroshima, reserved seats on the HARUKA, KUROSHIO, KONOTORI and KINOSAKI, JR West Special Rapid, Rapid and Local trains in the area, the JR West Miyajima Ferry and WEST JAPAN JR BUS route buses. It does not cover Hiroshima to Hakata, the Tokaido Shinkansen to Kyoto or Tokyo, the Kyushu Shinkansen, expressway buses, or Hiroshima's Hiroden trams and Astram Line, which are not JR West services.",
   },
   {
-    q: "Can you visit Miyajima with the Kansai Hiroshima pass?",
-    a: "Yes. JR West lists the JR West Miyajima Ferry (Miyajimaguchi ⇔ Miyajima) as included, along with local trains on JR West lines in the valid area; Miyajimaguchi is on the JR Sanyo Line west of Hiroshima, so check it on JR West's area map before you go. The Miyajima Visitor Tax of ¥100 is paid separately on boarding. The other operator's ferry from the same pier is not a JR West service and is not on the pass.",
-  },
-  {
-    q: "Kansai Hiroshima pass vs JR Pass: which is better?",
-    a: `The Kansai-Hiroshima Area Pass, unless Tokyo is in the same week. It is ${PASS} for 5 days against ¥50,000 for the 7-day JAPAN RAIL PASS bought online (¥53,000 through an overseas agent), and the national pass still needs a special extra ticket for the NOZOMI and MIZUHO. The JR Pass only makes sense if a Tokyo–Kansai shinkansen journey and Hiroshima fall inside one 7-day window.`,
+    q: "Kansai Hiroshima pass vs JR Pass: which is better for Hiroshima to Osaka?",
+    a: `The Kansai-Hiroshima Area Pass, unless Tokyo is in the same week. It is ${PASS} for 5 days against ¥50,000 for the 7-day JAPAN RAIL PASS bought online (¥53,000 through an overseas agent), and the national pass still needs a special extra ticket for the NOZOMI and MIZUHO, which the Kansai-Hiroshima pass includes between Shin-Osaka and Hiroshima. The JR Pass only makes sense if a Tokyo–Kansai shinkansen journey and Hiroshima fall inside one 7-day window.`,
   },
   {
     q: "What is the difference between the Kansai Area Pass and the Kansai Hiroshima Area Pass?",
@@ -178,9 +242,11 @@ const faqItems = [
 
 // The primary query leads the title, H1 and description word for word.
 // R02 (2 Dec 2026): JR West's own name first, then the price.
-const TITLE = "JR Kansai-Hiroshima Area Pass 2026: ¥17,000";
+// R05 (12 Dec 2026): "JR West" in front, as JR West names its own rail passes; second and last re-title.
+const TITLE = "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 Worth It?";
+const NAME = "JR West Kansai-Hiroshima Area Pass";
 const DESCRIPTION =
-  "JR Kansai-Hiroshima Area Pass 2026: ¥17,000 for 5 days, Shin-Osaka–Hiroshima shinkansen, HARUKA and Miyajima ferry. Is the Kansai Hiroshima pass worth it?";
+  "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 for 5 days vs ¥28,330 in singles for Kansai Airport–Kyoto–Hiroshima–Osaka. Shinkansen, ferry, map.";
 const ROUTE = "/guides/transport/kansai-hiroshima-area-pass";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -272,7 +338,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Transport", item: "https://www.japan-travel-kit.com/guides/transport" },
-                { "@type": "ListItem", position: 4, name: "Kansai Hiroshima Area Pass", item: `https://www.japan-travel-kit.com${ROUTE}` },
+                { "@type": "ListItem", position: 4, name: NAME, item: `https://www.japan-travel-kit.com${ROUTE}` },
               ],
             }),
           }}
@@ -294,7 +360,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Kansai Hiroshima Area Pass</span>
+          <span className={styles.breadCurrent}>{NAME}</span>
         </div>
       </div>
 
@@ -303,14 +369,14 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            JR Kansai-Hiroshima Area Pass 2026: <br />¥17,000 for 5 Days — Is the Kansai Hiroshima Pass Worth It?
+            JR West Kansai-Hiroshima Area Pass 2026: <br />¥17,000 Worth It?
           </h1>
           <p className={styles.heroSubtitle}>
             JR West&apos;s five-day pass from Osaka and Kyoto to Hiroshima and Miyajima, priced against JR&apos;s own
             shinkansen fares, the Kansai Area Pass and the national JR Pass.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "JR West's own prices", "Break-even on Smart EX fares"].map((t) => (
+            {[`Updated ${updated.label}`, "JR West's own prices", "Break-even on official fares"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -332,18 +398,18 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The <strong>JR Kansai-Hiroshima Area Pass</strong> costs <strong>{PASS} for 5 consecutive
-            days</strong> (¥8,500 for a child) and includes <strong>reserved seats on the Sanyo Shinkansen between
-            Shin-Osaka and Hiroshima</strong>, plus the HARUKA from Kansai Airport, JR West local trains and the JR
-            ferry to Miyajima. A Shin-Osaka–Hiroshima return is {RETURN} on JR&apos;s own Smart EX price
-            ({SINGLE} each way), and with one Kansai day such as Osaka–Kyoto and back (¥580 each way) singles come
-            to <strong>{RETURN_PLUS_KANSAI}, so the pass is {SAVING_PLUS_KANSAI} cheaper</strong>. It loses only
-            when the trip does not come back from Hiroshima or stops at Okayama. Prices checked on JR West&apos;s own
-            pages on {CHECKED}.
+            The <strong>JR West Kansai-Hiroshima Area Pass</strong> costs <strong>{PASS} for 5 consecutive
+            days</strong> and gives unlimited rides on <strong>reserved Sanyo Shinkansen seats between Shin-Osaka and
+            Hiroshima</strong> (NOZOMI included), the HARUKA from Kansai Airport and the JR ferry to Miyajima. A
+            Kansai Airport → Kyoto → Hiroshima and Miyajima → Shin-Osaka → Kansai Airport trip costs{" "}
+            <strong>{LOOP} in official single fares, so the pass is {LOOP_SAVING} cheaper</strong>. It loses only
+            when the trip does not come back from Hiroshima or stops at Okayama; prices checked on JR West&apos;s and
+            Smart EX&apos;s own pages on {CHECKED}.
           </p>
           <p className={styles.bodyText}>
-            It also beats the ¥50,000 7-day JR Pass for any Kansai-plus-Hiroshima week, and the Kansai Area Pass
-            (¥2,700–¥6,700) does not go to Hiroshima at all — it has no shinkansen.
+            A child pass is ¥8,500. It also beats the ¥53,000 7-day JR Pass (¥50,000 online) for any
+            Kansai-plus-Hiroshima week, and the Kansai Area Pass (¥2,700–¥6,700) does not go to Hiroshima at all —
+            it has no shinkansen.
           </p>
           <p className={styles.bodyText}>
             The line between this pass and the{" "}
@@ -375,12 +441,12 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
                 <p className={styles.verdictStatValue}>{PASS}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Osaka ⇄ Hiroshima return, singles</p>
-                <p className={styles.verdictStatValue}>{RETURN}</p>
+                <p className={styles.verdictStatLabel}>KIX → Kyoto → Hiroshima → Osaka → KIX, singles</p>
+                <p className={styles.verdictStatValue}>{LOOP}</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Saved on one return</p>
-                <p className={styles.verdictStatValue}>{SAVING}</p>
+                <p className={styles.verdictStatLabel}>Saved on that loop</p>
+                <p className={styles.verdictStatValue}>{LOOP_SAVING}</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Shinkansen section</p>
@@ -412,9 +478,42 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>Break-even</span>
           <h2 className={styles.sectionTitle}>Is the Kansai-Hiroshima Area Pass Worth It?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Yes, with one Shin-Osaka–Hiroshima return and one Kansai day in the five days: {RETURN_PLUS_KANSAI} on
-            singles against {PASS}, so the pass is {SAVING_PLUS_KANSAI} ahead. The return alone already beats it by{" "}
-            {SAVING}; it loses on a one-way trip to Hiroshima that carries on west, and on an Okayama-only day.
+            Yes for the usual fly-in loop: Kansai Airport → Kyoto → Hiroshima and Miyajima → Shin-Osaka → Kansai
+            Airport is {LOOP} on the cheapest official single for each leg, against {PASS} for the pass — {LOOP_SAVING}{" "}
+            saved. Even with JR West&apos;s visitor-only shinkansen tickets the same loop is {LOOP_VISITOR}.
+          </p>
+          <Table head={["Leg (one adult)", "Single fare", "With the pass", "Note"]} rows={loopRows} />
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — <Source href={HARUKA_URL}>JR West, HARUKA One-way Ticket</Source> (¥2,700 to
+            Kyoto, ¥1,900 from Shin-Osaka), <Source href={SMARTEX_PDF_URL}>Smart EX fares, reserved seats (PDF)</Source>{" "}
+            (Kyoto–Hiroshima ¥11,740, Shin-Osaka–Hiroshima ¥10,750, NOZOMI / MIZUHO, regular season),{" "}
+            <Source href={MIYAJIMA_ACCESS_URL}>Miyajima Tourist Association, access</Source> (JR Hiroshima–Miyajimaguchi
+            ¥420), <Source href={FERRY_URL}>JR West Miyajima Ferry, fares</Source> (¥200),{" "}
+            <Source href={SANYO_ONEWAY_URL}>JR West, SANYO-SHINKANSEN One-way Ticket</Source> (¥7,900 Osaka City ⇄
+            Hiroshima City, foreign passport holders, sold by overseas agencies only),{" "}
+            <Source href={FARE_PDF_URL}>JR West, Keihanshin fares</Source> (Osaka–Kyoto ¥580),{" "}
+            <Source href={PASS_URL}>JR West, Kansai-Hiroshima Area Pass</Source>. The HARUKA One-way Ticket is JR
+            West&apos;s visitor price; the regular fare plus reserved express charge is higher.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrKansaiHiroshimaAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Buy the JR Kansai-Hiroshima Area Pass on Klook →
+            </KlookLink>
+            <KlookLink href={hiroshimaMiyajimaFerryDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Hiroshima &amp; Miyajima tour with the ferry →
+            </KlookLink>
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Klook Japan eSIM for seat bookings →
+            </KlookLink>
+          </div>
+
+          <h3 className={styles.bodyText} style={{ fontWeight: 700, marginTop: "1.75rem" }}>
+            Shorter trips: when does the pass stop paying?
+          </h3>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            A Shin-Osaka–Hiroshima return on Smart EX ({RETURN}) already beats it by {SAVING}. It loses on a one-way
+            trip to Hiroshima that carries on west, on an Okayama-only day, and on a bare Osaka–Hiroshima return if
+            you hold JR West&apos;s ¥7,900 visitor tickets.
           </p>
           <Table head={["Trip in the 5 days", "Singles", "Pass", "Result"]} rows={breakEvenRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -453,6 +552,29 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
           </p>
         </section>
 
+        {/* Map */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Route map</span>
+          <h2 className={styles.sectionTitle}>Where Is the Map of Lines the Kansai-Hiroshima Area Pass Covers?</h2>
+          <p className={styles.bodyText}>
+            On JR West&apos;s own pass page, under &ldquo;Valid Train Routes&rdquo; — the pass is &ldquo;valid for
+            unlimited travel in the valid area on the map&rdquo;, so the map is the rule. Open the{" "}
+            <Source href={MAP_URL}>official Kansai-Hiroshima Area Pass map (JR West, image)</Source> or the{" "}
+            <Source href={PASS_URL}>pass page</Source>. What it shows:
+          </p>
+          <ul className={styles.bodyText} style={{ paddingLeft: "1.25rem", listStyle: "disc" }}>
+            <li>Sanyo Shinkansen Shin-Osaka – Hiroshima, &ldquo;Including NOZOMI and MIZUHO&rdquo;.</li>
+            <li>JR lines west to Iwakuni (past Miyajimaguchi), north to Miyoshi and Aki-Kameyama, and across to Kure.</li>
+            <li>East and north: Okayama, Takamatsu, Tottori, Kinosaki Onsen, Amanohashidate, Tsuruga, Kyoto, Nara, Wakayama, Shirahama and Shingu.</li>
+            <li>Non-JR lines drawn as covered: the Kyoto Tango Railway and the Wakayama Electric Railway to Kishi.</li>
+            <li>The JR West Miyajima Ferry, West JR Bus, and JR Bus Chugoku only on the Hiroshima Meipuru-pu and local loop buses.</li>
+          </ul>
+          <p className={styles.bodyText} style={noteStyle}>
+            Last checked: {CHECKED_ISO} — <Source href={MAP_URL}>JR West route map image</Source>,{" "}
+            <Source href={PASS_URL}>JR West, Kansai-Hiroshima Area Pass</Source>.
+          </p>
+        </section>
+
         <KlookTripPrep
           label="Book the same days"
           heading="What Should You Book for the Same Days in Hiroshima?"
@@ -465,7 +587,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
         {/* (3) Pass table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare passes</span>
-          <h2 className={styles.sectionTitle}>Kansai-Hiroshima Area Pass vs Kansai Area Pass, WIDE and JR Pass: Which One?</h2>
+          <h2 className={styles.sectionTitle}>Kansai-Hiroshima Area Pass vs Kansai WIDE, Sanyo-San&apos;in and JR Pass: Which One?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The Kansai-Hiroshima Area Pass whenever Hiroshima is in the plan: {PASS} for 5 consecutive days, one
             length only, from 0:00 on the first day to 24:00 on the last. Here it is beside the three passes a
@@ -479,8 +601,7 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
             Last checked: {CHECKED_ISO} — <Source href={PASS_URL}>JR West, Kansai-Hiroshima Area Pass</Source>,{" "}
             <Source href={WIDE_URL}>JR West, Kansai WIDE Area Pass</Source>,{" "}
             <Source href={AREA_URL}>JR West, Kansai Area Pass (WEST QR)</Source>,{" "}
-            <Source href="https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/sanyo_sanin/">JR West, Sanyo-San&apos;in Area Pass</Source>{" "}
-            (read 2026-12-05),{" "}
+            <Source href="https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/sanyo_sanin/">JR West, Sanyo-San&apos;in Area Pass</Source>,{" "}
             <Source href={JRP_PRICE_URL}>JAPAN RAIL PASS prices</Source>,{" "}
             <Source href={JRP_ABOUT_URL}>JAPAN RAIL PASS conditions</Source>. JR West passes are for holders of a
             foreign passport entering Japan as a Temporary Visitor. Not covered by the Kansai-Hiroshima pass: the
@@ -497,10 +618,11 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
         {/* Shinkansen */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>The shinkansen</span>
-          <h2 className={styles.sectionTitle}>Does It Cover the Shinkansen to Hiroshima?</h2>
+          <h2 className={styles.sectionTitle}>Does the Kansai-Hiroshima Area Pass Cover Shin-Osaka to Hiroshima by Shinkansen?</h2>
           <p className={styles.bodyText}>
-            Yes — reserved seats on the Sanyo Shinkansen between Shin-Osaka and Hiroshima are included, and JR West
-            names no train type as excluded on that section. Reserve each seat before you board: on all-reserved
+            Yes — reserved seats on the Sanyo Shinkansen between Shin-Osaka and Hiroshima are included, and JR
+            West&apos;s route map for the pass marks the section &ldquo;Including NOZOMI and MIZUHO&rdquo;, so the
+            fastest trains are on it with no extra ticket. Reserve each seat before you board: on all-reserved
             trains there are no non-reserved seats to fall back on. The pass stops at Hiroshima, so Hakata, the
             Tokaido Shinkansen to Kyoto or Tokyo and the Kyushu Shinkansen are separate tickets. From Kyoto, ride
             the JR Kyoto Line to Shin-Osaka on the pass and change there.
@@ -512,6 +634,29 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
               Japan luggage delivery
             </Link>{" "}
             and ride with a day pack.
+          </p>
+        </section>
+
+        {/* Day trip */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Same-day return</span>
+          <h2 className={styles.sectionTitle}>Can You Use It from Osaka to Hiroshima and Back in One Day?</h2>
+          <p className={styles.bodyText}>
+            Yes — rides are unlimited inside the five days, so out in the morning and back at night is one normal
+            day on the pass. For that single day alone it is {PASS} against {RETURN} for a Smart EX reserved return,
+            but two of JR West&apos;s visitor-only SANYO-SHINKANSEN One-way Tickets (¥7,900 each, Osaka City to
+            Hiroshima City, bought only from overseas agencies) come to ¥15,800 — and JR West allows one of the same
+            ticket per period. Add the HARUKA, Miyajima or a second day in Kansai and the pass is the cheaper
+            choice. The seat reservations themselves are unlimited; JR West&apos;s map notes that from the 7th booking
+            they are made at a ticket office.
+          </p>
+          <p className={styles.bodyText}>
+            Coming the other way, from Hiroshima to Osaka, the pass works the same in both directions. From Tokyo,
+            compare it on{" "}
+            <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen" style={linkStyle}>
+              Tokyo to Hiroshima by shinkansen
+            </Link>
+            : the Tokaido Shinkansen is not on this pass.
           </p>
         </section>
 
@@ -542,11 +687,11 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
         {/* Miyajima */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Miyajima</span>
-          <h2 className={styles.sectionTitle}>Can You Visit Miyajima with It?</h2>
+          <h2 className={styles.sectionTitle}>Does the Kansai-Hiroshima Area Pass Cover the Miyajima Ferry?</h2>
           <p className={styles.bodyText}>
-            Yes. JR West lists its Miyajima Ferry (Miyajimaguchi ⇔ Miyajima) as included, and local trains on JR
-            West lines in the valid area — Miyajimaguchi is on the JR Sanyo Line west of Hiroshima; confirm it on
-            JR West&apos;s area map. The Miyajima Visitor Tax of ¥100 is paid separately when you board the ferry. The
+            Yes. JR West lists its Miyajima Ferry (Miyajimaguchi ⇔ Miyajima, ¥200 each way without the pass) as
+            included, and Miyajimaguchi is on the JR Sanyo Line inside the area on JR West&apos;s map (¥420 from
+            Hiroshima without it). The Miyajima Visitor Tax of ¥100 is paid separately when you board the ferry. The
             other operator&apos;s ferry from the same pier is not JR West and is not covered, so follow the JR signs.
             Both ferries&apos; fares and last boats and the ¥2,000 ropeway are compared on our{" "}
             <Link href="/guides/attractions/miyajima-ferry-and-ropeway" style={linkStyle}>
@@ -672,10 +817,10 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
         {/* CTA Banner */}
         <div className={styles.ctaBanner}>
           <div className={styles.ctaBannerInner}>
-            <h2 className={styles.ctaBannerTitle}>One Hiroshima return pays for it</h2>
+            <h2 className={styles.ctaBannerTitle}>One Kansai–Hiroshima loop pays for it</h2>
             <p className={styles.ctaBannerDesc}>
-              {RETURN} on singles against {PASS} for five days, with the HARUKA, Kansai&apos;s JR lines and the
-              Miyajima ferry included.
+              {LOOP} on singles from Kansai Airport to Kyoto, Hiroshima, Miyajima and back, against {PASS} for five
+              days.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={jrKansaiHiroshimaAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>

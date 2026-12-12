@@ -302,8 +302,8 @@ export default function SanyoSaninAreaPassPage({ updated }: { updated: PageUpdat
           Kyushu comes next, the{" "}
           <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link>{" "}
           starts where this one stops. Turning back at Hiroshima? The{" "}
-          <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>JR Kansai-Hiroshima Area Pass</Link>{" "}
-          is ¥6,000 less. Matsue without Hiroshima? The{" "}
+          <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>JR West Kansai-Hiroshima Area Pass</Link>{" "}
+          is ¥6,000 less, and it already pays for itself on a Kansai Airport → Kyoto → Hiroshima → Osaka loop. Matsue without Hiroshima? The{" "}
           <Link href="/guides/transport/kansai-sanin-area-pass" style={linkStyle}>Kansai-San&apos;in Area Pass</Link>. Adding
           Kanazawa? The{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>{" "}
@@ -338,7 +338,7 @@ export default function SanyoSaninAreaPassPage({ updated }: { updated: PageUpdat
         },
       ]}
       related={[
-        { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR Kansai-Hiroshima Area Pass" },
+        { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 Worth It?" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It" },
         { href: "/guides/transport/kansai-sanin-area-pass", title: "Kansai-San'in Area Pass 2026: Price, Coverage & How to Buy" },
         { href: "/guides/attractions/hiroshima-miyajima-day-trip", title: "Hiroshima and Miyajima Day Trip" },
