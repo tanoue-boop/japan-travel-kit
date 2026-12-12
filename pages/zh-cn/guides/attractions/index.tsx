@@ -117,6 +117,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/kansai-area-pass",
       "/zh-cn/guides/attractions/amanohashidate-ine-day-trip",
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
+      "/zh-cn/guides/attractions/tokyo-snow-day-trip",
       "/zh-cn/guides/attractions/shirakawago-winter-light-up",
       "/zh-cn/guides/attractions/hokkaido-winter-tours",
       "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo",
@@ -197,6 +198,8 @@ const BLURBS: Record<string, string> = {
     "白川乡冬季夜间亮灯：2027 年 1 月 11、17、24、31 日，17:30–19:30，完全预约制、当天不售入场券。五种参加方式、浓飞巴士（¥13,000 起）与北陆铁道（¥18,500）亮灯巴士，以及观景台入场券怎么获得。",
   "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
     "东京出发的GALA汤泽滑雪一日游：上越新干线直达最快 71 分钟、JR Pass 可用，缆车票 ¥8,000 与装备租借费用，12 月 19 日开放滑雪，以及 2026-27 雪季南区停业。",
+  "/zh-cn/guides/attractions/tokyo-snow-day-trip":
+    "东京出发的玩雪、滑雪一日游：Yeti 已开放，从新宿坐直达巴士 2 小时 30 分；富士天预计 12 月中旬开放，GALA汤泽 12 月 19 日开放。对比雪橇区、一日游、穿着和带孩子注意事项。",
   "/zh-cn/guides/attractions/kansai-area-pass":
     "JR 西日本关西地区铁路周游券：1 日 ¥2,700、4 日 ¥6,700，含关西机场 HARUKA，不含新干线。与关西广域铁路周游券、ICOCA 比较，以及从京都入境为什么 1 日券就划算。",
   "/zh-cn/guides/attractions/amanohashidate-ine-day-trip":

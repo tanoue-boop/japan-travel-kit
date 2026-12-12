@@ -612,8 +612,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
               mtfujiropeway.jp
             </a>
             기준입니다. 경치 감상보다 눈을 즐기는 것이 목적이라면{" "}
-            <Link href="/guides/attractions/tokyo-snow-day-trip" hrefLang="en" style={textLink}>
-              도쿄 출발 눈 놀이 당일치기 가이드(영어)
+            <Link href="/ko/guides/attractions/tokyo-snow-day-trip" style={textLink}>
+              도쿄 출발 눈 체험 당일치기 가이드
             </Link>
             를 보세요.
           </p>
@@ -733,7 +733,7 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 1시간, 편도 ¥5,930 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄 출발 후지산 당일치기(2026): 직접 가는 방법 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까 (영어)" },
-            { href: "/guides/attractions/tokyo-snow-day-trip", title: "도쿄 출발 눈놀이 당일치기 여행(2026–27): 예티, 후지텐, 갈라 (영어)" },
+            { href: "/ko/guides/attractions/tokyo-snow-day-trip", title: "도쿄 근교 스키장 당일치기·눈 체험 투어 2026-27" },
             { href: "/ko/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 티켓 2026: 자유이용권 가격, 무료 입장" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄 출발 하코네 당일치기(2026): 시간대별 일정, 비용, 투어 (영어)" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "도쿄 3일 일정(2026): 무엇을 어떤 순서로 예약할까 (영어)" },

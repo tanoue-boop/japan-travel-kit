@@ -795,8 +795,8 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
                 缆车＋Barouche 吊椅票（线上 ¥5,500、售票处 ¥6,500）包含缆车、山顶站的雪上乐园，以及可乘 Barouche 吊椅式索道前往“爱之钟”观景台，眺望谷川连峰
                 （10:00–16:00，约 30 分钟）。可在山顶站租赁雪橇，{SLED}；天气允许时，雪上活动区 8:30–16:00 开放。学龄前儿童乘缆车免费。
                 GALA 汤泽官方活动页面，{OWN}确认。如果想在离东京更近的地方体验雪橇，请看{" "}
-                <Link href="/guides/attractions/tokyo-snow-day-trip" hrefLang="en" style={linkStyle}>
-                  东京近郊玩雪一日游攻略（英文）
+                <Link href="/zh-cn/guides/attractions/tokyo-snow-day-trip" style={linkStyle}>
+                  东京近郊玩雪一日游攻略
                 </Link>
                 。
               </p>
@@ -1038,7 +1038,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "札幌出发小樽一日游（2027）（英文）" },
             { href: "/zh-cn/guides/attractions/hokkaido-7-day-itinerary", title: "北海道 7 天行程" },
             { href: "/guides/attractions/tokyo-illumination-tours", title: "东京冬季灯光秀：举办日期、时间与免费观赏地点（英文）" },
-            { href: "/guides/attractions/tokyo-snow-day-trip", title: "东京近郊玩雪一日游（2026-27）（英文）" },
+            { href: "/zh-cn/guides/attractions/tokyo-snow-day-trip", title: "东京出发玩雪一日游、滑雪一日游 2026-27：富士天、Yeti" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "东京出发轻井泽一日游（2026）：新干线、奥特莱斯与雪（英文）" },
             { href: "/zh-cn/guides/esim/best-esim-japan", title: "日本 eSIM 推荐（2026）" },
             { href: "/zh-cn/guides/attractions", title: "更多日本景点门票 →" },

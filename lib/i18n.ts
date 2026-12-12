@@ -663,6 +663,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "GALA Yuzawa เปิดเดือนไหน 2026-27",
     thLabel: "สกี GALA Yuzawa วันเดียว",
   },
+  // Added 2026-12-13 (task jtk-20261213-TR02): Tokyo snow day trip (English page 488 GSC impressions in
+  // 28 days, average position 8.0; snow and ski day tours from Tokyo, Dec–Feb demand from Taiwan and South-
+  // East Asia). Titles lead with the market terms from the task: 도쿄 근교 스키장 당일치기 / 눈 체험 투어,
+  // 東京出發滑雪一日遊 / 玩雪一日遊, 东京出发玩雪一日游 / 滑雪一日游, ทัวร์เล่นหิมะ จากโตเกียว 1 วัน / ไปเช้าเย็นกลับ.
+  {
+    en: "/guides/attractions/tokyo-snow-day-trip",
+    zhTw: "/zh-tw/guides/attractions/tokyo-snow-day-trip",
+    zhTitle: "東京出發滑雪一日遊、玩雪一日遊 2026-27：富士天、Yeti",
+    zhLabel: "東京出發玩雪一日遊",
+    zhCn: "/zh-cn/guides/attractions/tokyo-snow-day-trip",
+    zhCnTitle: "东京出发玩雪一日游、滑雪一日游 2026-27：富士天、Yeti",
+    zhCnLabel: "东京出发玩雪一日游",
+    ko: "/ko/guides/attractions/tokyo-snow-day-trip",
+    koTitle: "도쿄 근교 스키장 당일치기·눈 체험 투어 2026-27",
+    koLabel: "도쿄 근교 눈 체험 당일치기",
+    th: "/th/guides/attractions/tokyo-snow-day-trip",
+    thTitle: "ทัวร์เล่นหิมะ จากโตเกียว 1 วัน 2026-27",
+    thLabel: "ทัวร์เล่นหิมะจากโตเกียว 1 วัน",
+  },
   // Added 2026-11-26 (task jtk-20261126-TR01): Klook booking on 25 Nov (Tokyo Joypolis Ticket).
   // Titles lead with the park's name as each market searches it: 도쿄 조이폴리스 (ko, WAUG and
   // GO TOKYO's Korean page), 東京JOYPOLIS / 东京JOYPOLIS (GO TOKYO's Chinese pages, LIVE JAPAN),

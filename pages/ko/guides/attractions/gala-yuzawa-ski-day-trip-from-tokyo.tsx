@@ -824,8 +824,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
                 &lsquo;사랑의 종&rsquo; 전망대까지 가는 바루슈 스카이 리프트(10:00~16:00, 약 30분)를 이용할 수 있습니다. 썰매는
                 정상역에서 {SLED}에 대여하고, 눈놀이장은 기상 조건이 좋으면 8:30~16:00에 운영합니다. 미취학 아동은 곤돌라가
                 무료입니다. 갈라유자와 공식 액티비티 페이지, {OWN} 확인. 도쿄에서 더 가까운 곳에서 썰매를 타려면{" "}
-                <Link href="/guides/attractions/tokyo-snow-day-trip" hrefLang="en" style={linkStyle}>
-                  도쿄 근교 눈 여행 가이드(영어)
+                <Link href="/ko/guides/attractions/tokyo-snow-day-trip" style={linkStyle}>
+                  도쿄 근교 눈 체험 당일치기 가이드
                 </Link>
                 를 보세요.
               </p>
@@ -1092,7 +1092,7 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 출발 오타루 당일 여행(2027) (영어)" },
             { href: "/ko/guides/attractions/hokkaido-7-day-itinerary", title: "홋카이도 7일 여행: 일자별 추천 일정" },
             { href: "/guides/attractions/tokyo-illumination-tours", title: "도쿄 일루미네이션: 일정, 시간, 무료 명소 (영어)" },
-            { href: "/guides/attractions/tokyo-snow-day-trip", title: "도쿄 근교 눈 여행(2026-27) (영어)" },
+            { href: "/ko/guides/attractions/tokyo-snow-day-trip", title: "도쿄 근교 스키장 당일치기·눈 체험 투어 2026-27" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄에서 가루이자와 당일치기(2026): 신칸센, 아웃렛, 눈 (영어)" },
             { href: "/ko/guides/esim/best-esim-japan", title: "일본 eSIM 추천(2026): 업체, 가격, 선택법" },
             { href: "/guides/attractions", title: "일본에서 즐길 거리 더 보기(영어) →" },

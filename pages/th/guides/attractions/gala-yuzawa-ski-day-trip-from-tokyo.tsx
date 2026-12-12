@@ -787,8 +787,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
                 ระฆังแห่งความรัก (Ai no Kane / 愛の鐘) ซึ่งชมวิวเทือกเขาทานิงาวะได้ (10:00–16:00 น. ประมาณ 30 นาที) เช่าเลื่อนหิมะที่สถานีกอนโดลาด้านบน {SLED} ลานเล่นหิมะเปิด
                 8:30–16:00 น. เมื่อสภาพอากาศเอื้ออำนวย เด็กที่ยังไม่เข้าโรงเรียนประถมศึกษาขึ้นกอนโดลาฟรี ข้อมูลจากหน้ากิจกรรมของ GALA Yuzawa ตรวจสอบเมื่อ {OWN}{" "}
                 ถ้าอยากเล่นเลื่อนหิมะใกล้โตเกียวกว่านี้ ดู
-                <Link href="/guides/attractions/tokyo-snow-day-trip" hrefLang="en" style={linkStyle}>
-                  คู่มือเที่ยวหิมะวันเดียวจากโตเกียว (ภาษาอังกฤษ)
+                <Link href="/th/guides/attractions/tokyo-snow-day-trip" style={linkStyle}>
+                  คู่มือเที่ยวหิมะวันเดียวจากโตเกียว
                 </Link>
               </p>
             </div>
@@ -1030,7 +1030,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "ทริปวันเดียวไปโอตารุจากซัปโปโร (2027) (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "แผนเที่ยวฮอกไกโด 7 วัน" },
             { href: "/guides/attractions/tokyo-illumination-tours", title: "งานประดับไฟในโตเกียว: วันที่ เวลา และจุดชมฟรี (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/tokyo-snow-day-trip", title: "เที่ยวหิมะวันเดียวจากโตเกียว (2026-27) (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-snow-day-trip", title: "ทัวร์เล่นหิมะ จากโตเกียว 1 วัน 2026-27" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "ทริปวันเดียวไปคารุอิซาวะจากโตเกียว (2026) (ภาษาอังกฤษ)" },
             { href: "/th/guides/esim/best-esim-japan", title: "eSIM ญี่ปุ่น (2026): ผู้ให้บริการ ราคา และวิธีเลือก" },
             { href: "/guides/attractions", title: "กิจกรรมอื่น ๆ ที่น่าสนใจในญี่ปุ่น (ภาษาอังกฤษ) →" },

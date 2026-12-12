@@ -230,6 +230,14 @@ const SEARCH_TERMS = {
     ko: "갈라유자와",
     th: "GALA Yuzawa",
   },
+  // Added 2026-12-13 (TR02): the task's market terms — 도쿄 근교 스키장 당일치기 (Naver / Google Korea),
+  // 東京出發滑雪一日遊 (Taiwan / Hong Kong), 东京出发玩雪一日游 (Singapore / Malaysia), ทัวร์เล่นหิมะ จากโตเกียว 1 วัน (Thailand).
+  "/guides/attractions/tokyo-snow-day-trip": {
+    "zh-tw": "東京出發滑雪一日遊",
+    "zh-cn": "东京出发玩雪一日游",
+    ko: "도쿄 근교 스키장 당일치기",
+    th: "ทัวร์เล่นหิมะ จากโตเกียว 1 วัน",
+  },
   // Added 2026-11-26 (TR01): the park's name as Korean, Taiwan / Hong Kong and Simplified
   // Chinese results write it; Thai results keep the Latin name.
   "/guides/attractions/tokyo-joypolis-tickets": {

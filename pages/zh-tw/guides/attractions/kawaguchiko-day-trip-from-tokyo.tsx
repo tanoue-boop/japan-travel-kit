@@ -520,7 +520,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
           <h2 className={styles.sectionTitle}>冬天去河口湖一日遊有什麼不同？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>白天短，但富士山最清楚。早點出發，把觀景點排在上午，12 月建議最晚於 16:30 左右踏上回程。</p>
           <Table head={["", "須知", "來源"]} rows={winterRows} />
-          <p className={styles.bodyText} style={noteStyle}>最後確認：{LAST_CHECKED}。日落時間為山梨縣縣廳所在地甲府的資料，來自<a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s2012.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>日本國立天文台日落表</a>；能見度來自<a href="https://www.japan.travel/en/spot/1329/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>日本政府觀光局（JNTO）的河口湖頁面</a>；纜車公告來自<a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>mtfujiropeway.jp</a>。如果您想玩雪而不是看風景，請看我們的<Link href="/guides/attractions/tokyo-snow-day-trip" hrefLang="en" style={textLink}>東京出發玩雪一日遊攻略（英文）</Link>。</p>
+          <p className={styles.bodyText} style={noteStyle}>最後確認：{LAST_CHECKED}。日落時間為山梨縣縣廳所在地甲府的資料，來自<a href="https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s2012.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>日本國立天文台日落表</a>；能見度來自<a href="https://www.japan.travel/en/spot/1329/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>日本政府觀光局（JNTO）的河口湖頁面</a>；纜車公告來自<a href="https://www.mtfujiropeway.jp/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)" }}>mtfujiropeway.jp</a>。如果您想玩雪而不是看風景，請看我們的<Link href="/zh-tw/guides/attractions/tokyo-snow-day-trip" style={textLink}>東京出發玩雪一日遊攻略</Link>。</p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
               東京出發河口湖一日遊 →
@@ -585,7 +585,7 @@ export default function ZhTwKawaguchikoDayTripFromTokyoPage({ updated }: { updat
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "輕井澤一日遊（東京出發．2026）：新幹線 1 小時、單程 ¥5,930（英文）" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "富士山自助一日遊（東京出發．2026）：自己怎麼去（英文）" },
             { href: "/zh-tw/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "富士山一日遊（東京出發．2026）：行程怎麼選、五合目看什麼" },
-            { href: "/guides/attractions/tokyo-snow-day-trip", title: "東京出發玩雪一日遊（2026–27）：Yeti、富士天或 GALA（英文）" },
+            { href: "/zh-tw/guides/attractions/tokyo-snow-day-trip", title: "東京出發滑雪一日遊、玩雪一日遊 2026-27：富士天、Yeti" },
             { href: "/zh-tw/guides/attractions/fuji-q-highland-tickets", title: "富士急樂園門票 2026：一日券價格、免費入園與優先券" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "箱根一日遊（東京出發．2026）：依時間排的行程、費用與一日遊（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京三天行程（2026）：要訂什麼、照什麼順序（英文）" },

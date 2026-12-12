@@ -118,6 +118,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/kansai-area-pass",
       "/zh-tw/guides/attractions/amanohashidate-ine-day-trip",
       "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo",
+      "/zh-tw/guides/attractions/tokyo-snow-day-trip",
       "/zh-tw/guides/attractions/shirakawago-winter-light-up",
       "/zh-tw/guides/attractions/hokkaido-winter-tours",
       "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
@@ -198,6 +199,8 @@ const BLURBS: Record<string, string> = {
     "白川鄉冬季點燈：2027 年 1 月 11、17、24、31 日，17：30–19：30，完全預約制、當天不售入場券。五種參加方式、濃飛巴士（¥13,000 起）與北陸鐵道（¥18,500）點燈巴士，以及展望台入場券怎麼取得。",
   "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
     "東京出發的GALA湯澤滑雪一日遊：上越新幹線直達最快 71 分鐘、JR Pass 可用，纜車票 ¥8,000 與裝備租借費用，12 月 19 日開放滑雪，以及 2026-27 雪季南區停業。",
+  "/zh-tw/guides/attractions/tokyo-snow-day-trip":
+    "東京出發的玩雪、滑雪一日遊：Yeti 已開放，從新宿搭直達巴士 2 小時 30 分；富士天預計 12 月中旬開放，GALA湯澤 12 月 19 日開放。比較雪橇區、一日遊、服裝與帶小孩注意事項。",
   "/zh-tw/guides/attractions/kansai-area-pass":
     "JR 西日本關西地區鐵路周遊券：1 日 ¥2,700、4 日 ¥6,700，含關西機場 HARUKA，不含新幹線。與關西廣域鐵路周遊券、ICOCA 比較，以及從京都入境為什麼 1 日券就划算。",
   "/zh-tw/guides/attractions/amanohashidate-ine-day-trip":
