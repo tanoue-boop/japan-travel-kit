@@ -101,7 +101,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               2026-27 雪季沒有夜間滑雪：八方尾根的票價與纜車頁面都沒有夜間票或傍晚運行的纜車，主要纜車約在 15:10～15:30 收班。想在白馬山谷夜滑，可看上一季 18:00～21:30 在 Toomi 與飯森雪道開放夜間滑雪的白馬五龍（
-              <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" hrefLang="en" style={linkStyle}>白馬五龍與 47 纜車票（英文）</Link>）。
+              <Link href="/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket" style={linkStyle}>白馬五龍與 47 纜車票</Link>）。
             </p>
           ),
           table: {
@@ -191,7 +191,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "白馬滑雪行程（英文）" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "白馬五龍與 47 纜車票 2026-27（英文）" },
+        { href: "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket", title: "白馬五龍與 47 纜車票 2026-27" },
         { href: "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket", title: "栂池纜車票價格" },
         { href: "/guides/attractions/nozawa-onsen-lift-ticket", title: "野澤溫泉纜車票價格（英文）" },
       ]}

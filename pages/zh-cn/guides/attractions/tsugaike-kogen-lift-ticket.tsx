@@ -149,7 +149,7 @@ export default function ZhCnTsugaikeKogenLiftTicketPage({ updated }: { updated: 
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "白马滑雪行程（英文）" },
         { href: "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket", title: "八方尾根缆车票价格" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "白马 47 与五龙缆车票价格（英文）" },
+        { href: "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket", title: "白马 47 与五龙缆车票价格" },
         { href: "/guides/attractions/nozawa-onsen-ski", title: "野泽温泉滑雪（英文）" },
       ]}
       banner={{

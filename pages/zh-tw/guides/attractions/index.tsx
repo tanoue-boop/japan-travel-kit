@@ -89,6 +89,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/niseko-lift-ticket",
       "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket",
       "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket",
+      "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket",
     ],
   },
   {
@@ -189,6 +190,8 @@ const BLURBS: Record<string, string> = {
     "二世谷纜車票 2026-27：Niseko United 全山通用 All Mountain Pass 成人一日票旺季 ¥13,500、一般季 ¥12,600，Hirafu＋Hanazono 纜車票 ¥12,500、Annupuri 單區 ¥7,800；4～12 歲旺季 ¥8,100。線上購票約便宜 5%（首次加 ¥500 IC 卡），一日票含夜間滑雪，以及各區開放到 2027 年 4～5 月。",
   "/zh-tw/guides/attractions/tsugaike-kogen-lift-ticket":
     "白馬栂池高原滑雪場纜車票 2026-27：成人一日票 ¥9,800、小學生 ¥7,000、60 歲以上 ¥8,000，兩日票（連續兩天）¥17,400，上午票或下午票 ¥7,800，初學者區域一日票 ¥5,900；季初與春季一日票 ¥8,000。每位成人可帶 1 名學齡前兒童免費搭乘，本季無夜間滑雪，線上票只能為先前取得的 IC 卡儲值。",
+  "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket":
+    "ABLE 白馬五龍滑雪場與白馬47纜車票 2026-27：兩區共通一日票成人售票櫃檯 ¥10,000、線上 ¥9,500，13～22 歲青少年 ¥6,500（僅售票櫃檯）、6～12 歲 ¥4,500、65～79 歲 ¥9,500，兩日票 ¥18,500、三日票 ¥26,000。12 月 15 日前線上早鳥一日票 ¥7,500，票價含 ¥500 押金；五龍上一季開放 18:00～21:30 夜間滑雪。",
   "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket":
     "白馬八方尾根滑雪場纜車票 2026-27：旺季（12 月 19 日至 3 月 22 日）成人一日票 ¥9,800、6～17 歲 ¥4,900、65 歲以上 ¥9,500，雪季初期與春季 ¥6,400，兩日票 ¥19,600，半日票 ¥8,100。早鳥線上票已於 11 月 30 日停售；白馬山谷共通票一天 ¥11,100，可用於 10 個雪場。",
   "/zh-tw/guides/attractions/tokyo-joypolis-tickets":

@@ -102,7 +102,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               ฤดูกาล 2026-27 ไม่มีสกีกลางคืน หน้าบัตรและหน้าลิฟต์ของ Happo-one ไม่มีบัตรกลางคืนหรือลิฟต์รอบเย็น และลิฟต์หลักหยุดราว 15:10–15:30 ถ้าอยากเล่นสกีกลางคืนในหุบเขาฮาคุบะ ฤดูกาลที่แล้ว Hakuba Goryu เปิดสกีกลางคืน 18:00–21:30 ที่ลาน Toomi และ Iimori (
-              <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" hrefLang="en" style={linkStyle}>บัตรลิฟต์ Hakuba Goryu และ 47 (ภาษาอังกฤษ)</Link>)
+              <Link href="/th/guides/attractions/hakuba-goryu-47-lift-ticket" style={linkStyle}>บัตรลิฟต์สกี Hakuba Goryu และ 47</Link>)
             </p>
           ),
           table: {
@@ -192,7 +192,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "บัตรลิฟต์ Hakuba Goryu และ 47 ฤดูกาล 2026-27 (ภาษาอังกฤษ)" },
+        { href: "/th/guides/attractions/hakuba-goryu-47-lift-ticket", title: "บัตรลิฟต์สกี Hakuba Goryu และ 47 ฤดูกาล 2026-27" },
         { href: "/th/guides/attractions/tsugaike-kogen-lift-ticket", title: "ราคาบัตรลิฟต์สกี Tsugaike" },
         { href: "/guides/attractions/nozawa-onsen-lift-ticket", title: "ราคาบัตรลิฟต์สกีโนซาวะออนเซ็น (ภาษาอังกฤษ)" },
       ]}

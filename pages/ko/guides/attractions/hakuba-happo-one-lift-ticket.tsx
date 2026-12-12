@@ -101,7 +101,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               2026-27 시즌에는 야간 스키가 없습니다. 핫포오네의 리프트권·리프트 페이지에는 야간권도 저녁 운행 리프트도 없으며, 주요 리프트는 15:10~15:30쯤 운행을 마칩니다. 하쿠바 밸리에서 야간 스키를 타려면 지난 시즌 18:00~21:30에 토미·이이모리 슬로프에서 야간 영업을 한 하쿠바 고류를 확인하세요(
-              <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket" hrefLang="en" style={linkStyle}>하쿠바 고류·47 리프트권(영어)</Link>).
+              <Link href="/ko/guides/attractions/hakuba-goryu-47-lift-ticket" style={linkStyle}>하쿠바 고류·47 리프트권</Link>).
             </p>
           ),
           table: {
@@ -191,7 +191,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
       ]}
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "하쿠바 스키 투어(영어)" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "하쿠바 고류·47 리프트권 2026-27(영어)" },
+        { href: "/ko/guides/attractions/hakuba-goryu-47-lift-ticket", title: "하쿠바 고류·47 리프트권 2026-27" },
         { href: "/ko/guides/attractions/tsugaike-kogen-lift-ticket", title: "츠가이케 리프트권 요금" },
         { href: "/guides/attractions/nozawa-onsen-lift-ticket", title: "노자와 온천 리프트권 요금(영어)" },
       ]}

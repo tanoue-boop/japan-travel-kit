@@ -599,6 +599,14 @@ const SEARCH_TERMS = {
     ko: "핫포오네 리프트권",
     th: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-13 (TR03): the task's market terms — 하쿠바 고류 리프트권 (Naver / Google Korea), 白馬五龍纜車票
+  // (Taiwan / Hong Kong), 白马五龙缆车票 (Singapore / Malaysia), Hakuba Goryu บัตรลิฟต์สกี (Thailand).
+  "/guides/attractions/hakuba-goryu-47-lift-ticket": {
+    "zh-tw": "白馬五龍纜車票",
+    "zh-cn": "白马五龙缆车票",
+    ko: "하쿠바 고류 리프트권",
+    th: "Hakuba Goryu บัตรลิฟต์สกี",
+  },
   // Added 2026-12-05 (TR03): the Kintetsu Rail Pass as Kintetsu's own localized pass pages write it —
   // 긴테쓰 레일 패스 (kintetsu.co.jp/foreign/korean/ticket/, "긴테쓰 레일 패스로 가는 나라・미에 여행";
   // 12go ko), 近鐵電車周遊券 (chinese-han title "近鐵電車周遊券（KINTETSU RAIL PASS）"), 近铁周游券

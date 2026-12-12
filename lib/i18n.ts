@@ -1339,6 +1339,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800",
     thLabel: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-13 (task jtk-20261213-TR03): Hakuba Goryu & 47 lift ticket 2026-27 (English page 342 GSC
+  // impressions in 28 days at 8.0), so the three Hakuba lift-ticket pages link each other in every language.
+  // Titles lead with the task's market terms: 하쿠바 고류 리프트권 가격, 白馬五龍纜車票 價格, 白马五龙缆车票 价格 and
+  // Hakuba Goryu บัตรลิฟต์สกี ราคา; Hakuba47 as 하쿠바 47 / 白馬47 / 白马47 / Hakuba47.
+  {
+    en: "/guides/attractions/hakuba-goryu-47-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket",
+    zhTitle: "白馬五龍纜車票價格 2026-27：白馬47共通一日票 ¥10,000",
+    zhLabel: "白馬五龍纜車票",
+    zhCn: "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
+    zhCnTitle: "白马五龙缆车票价格 2026-27：白马47通用一日票 ¥10,000",
+    zhCnLabel: "白马五龙缆车票",
+    ko: "/ko/guides/attractions/hakuba-goryu-47-lift-ticket",
+    koTitle: "하쿠바 고류 리프트권 가격 2026-27: 하쿠바 47 공통 1일 ¥10,000",
+    koLabel: "하쿠바 고류 리프트권",
+    th: "/th/guides/attractions/hakuba-goryu-47-lift-ticket",
+    thTitle: "Hakuba Goryu บัตรลิฟต์สกี ราคา 2026-27 วันละ ¥10,000",
+    thLabel: "บัตรลิฟต์สกี Hakuba Goryu",
+  },
   // Added 2026-12-13 (task jtk-20261213-TR01): JR Sapporo-Furano Area Pass (English page 447 GSC impressions
   // in 28 days, winter in Furano and Asahikawa). Titles lead with 삿포로-후라노 지역 패스 (the task's Korean search
   // term; JR Hokkaido's Korean page writes 에리어 패스, named in the answer), 札幌-富良野區域鐵路周遊券 and

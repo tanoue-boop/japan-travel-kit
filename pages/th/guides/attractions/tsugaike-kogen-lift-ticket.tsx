@@ -150,7 +150,7 @@ export default function ThTsugaikeKogenLiftTicketPage({ updated }: { updated: Pa
       related={[
         { href: "/guides/attractions/hakuba-ski-tours", title: "ทัวร์สกีฮาคุบะ (ภาษาอังกฤษ)" },
         { href: "/th/guides/attractions/hakuba-happo-one-lift-ticket", title: "ราคาบัตรลิฟต์สกี Happo-one" },
-        { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "ราคาบัตรลิฟต์สกี Hakuba47 และ Goryu (ภาษาอังกฤษ)" },
+        { href: "/th/guides/attractions/hakuba-goryu-47-lift-ticket", title: "ราคาบัตรลิฟต์สกี Hakuba47 และ Goryu" },
         { href: "/guides/attractions/nozawa-onsen-ski", title: "เล่นสกีที่โนซาวะออนเซ็น (ภาษาอังกฤษ)" },
       ]}
       banner={{
