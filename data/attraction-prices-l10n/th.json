@@ -914,7 +914,7 @@
    "desc": "ตั๋วใบเดียวใช้ได้ทั้งสองพื้นที่ ผู้ใหญ่วันละ ¥10,000 ที่ช่องขายตั๋วหรือ ¥9,500 ออนไลน์ อายุ 13–22 ปี ¥6,500 เด็ก ¥4,500 รวมมัดจำ ¥500"
   },
   "/guides/attractions/hakuba-happo-one-lift-ticket": {
-   "title": "ราคาบัตรลิฟต์สกี Hakuba Happo-One",
+   "title": "บัตรลิฟต์สกี Hakuba Happo-One",
    "desc": "เปิด 1 ธ.ค. ผู้ใหญ่วันละ ¥9,800 ช่วงไฮซีซัน (19 ธ.ค.–22 มี.ค.) ช่วงต้นฤดูและฤดูใบไม้ผลิ ¥6,400 เด็กอายุ 6–17 ปีครึ่งราคา ตั๋ว Hakuba Valley ¥11,100"
   },
   "/guides/attractions/harmonyland-tickets": {
@@ -1094,12 +1094,12 @@
    "desc": "Expocity ซุอิตะ ผู้ใหญ่ ¥2,400 เด็กวัยเรียน ¥1,200 วันธรรมดาเดือนธันวาคมเปิด 10:00–18:00 ปิด 19–20 ม.ค. 2027"
   },
   "/guides/attractions/nijigen-no-mori-tickets": {
-   "title": "ตั๋ว Nijigen no Mori",
+   "title": "Nijigen no Mori",
    "desc": "เข้าฟรีบนเกาะอาวาจิ ซื้อตั๋วแยกตามแต่ละกิจกรรม NARUTO เริ่มต้น ¥3,300 Godzilla เริ่มต้น ¥2,800 Dragon Quest เริ่มต้น ¥3,400"
   },
   "/guides/attractions/niseko-lift-ticket": {
-   "title": "บัตรลิฟต์สกี Niseko United",
-   "desc": "พาสใบเดียวใช้ได้ 4 พื้นที่ที่เชื่อมกัน ผู้ใหญ่วันละ ¥13,500 ช่วงไฮซีซัน (24 ธ.ค.–28 ก.พ.) ช่วงปกติ ¥12,600 เฉพาะฮิราฟุ + ฮานาโซโนะ ¥12,500 อันนุปุริ ¥7,800"
+   "title": "บัตรลิฟต์สกีนิเซโกะ",
+   "desc": "All Mountain Pass ผู้ใหญ่วันละ ¥13,500 ช่วงไฮซีซัน (ออนไลน์ ¥12,800) 6 วัน ¥78,500 เฉพาะฮิราฟุ + ฮานาโซโนะ ¥12,500 กลางคืน ¥6,900 และฟาสต์พาสอีก 2 แบบ"
   },
   "/guides/attractions/noboribetsu-bear-park-tickets": {
    "title": "Noboribetsu Bear Park",
@@ -1186,7 +1186,7 @@
    "desc": "คัตสึชิมะ ชินากาวะ ผู้ใหญ่ ¥1,350 นักเรียน ¥600 เปิด 10:00–17:00 รถรับส่งฟรีจากสถานีโออิมาจิ"
   },
   "/guides/attractions/shinhotaka-ropeway-tickets": {
-   "title": "ตั๋วกระเช้าลอยฟ้าชินโฮตากะ",
+   "title": "กระเช้าลอยฟ้าชินโฮตากะ",
    "desc": "กระเช้าทั้งสองช่วง ผู้ใหญ่ไปกลับ ¥3,800 เด็ก ¥1,900 เที่ยวเดียว ¥2,400 เปิดตลอดปี ออกทุก 30 นาที"
   },
   "/guides/attractions/shizukuishi-lift-ticket": {
@@ -1274,8 +1274,8 @@
    "desc": "5 วัน ผู้ใหญ่ ¥15,000 เด็ก ¥7,500 ใช้กับซันโยชินคันเซ็นช่วงมิฮาระ–ฮากาตะ สาย JR West ในฮิโรชิม่าและยามางุจิ และเรือเฟอร์รี่ไปมิยาจิมะได้ ใช้ไปโอซาก้าหรือโอกายามะไม่ได้"
   },
   "/guides/transport/hokuriku-area-pass": {
-   "title": "JR Hokuriku Area Pass",
-   "desc": "¥7,000 สำหรับ 4 วันภายในฟุกุอิ อิชิกาวะ และโทยามะ ที่นั่งแบบไม่ระบุที่นั่งบนโฮคุริคุชินคันเซ็นระหว่างสึรุงะกับคุโรเบะอุนาซึกิออนเซ็น และสาย JR West ไม่รวมการเดินทางเข้ามาในพื้นที่"
+   "title": "JR Hokuriku Pass",
+   "desc": "เทียบพาสรถไฟโฮคุริคุ 3 แบบ Hokuriku Arch Pass ¥35,000 (โตเกียว ⇄ คานาซาวะ ⇄ โอซาก้า) Kansai-Hokuriku Area Pass ¥19,000 (จากคันไซ) Hokuriku Area Pass ¥7,000 (ภายในโฮคุริคุ ที่นั่งไม่ระบุ)"
   },
   "/guides/transport/ise-kumano-wakayama-area-pass": {
    "title": "Ise-Kumano-Wakayama Area Tourist Pass",
@@ -1298,8 +1298,8 @@
    "desc": "¥12,000 สำหรับ 5 วัน ซันโยชินคันเซ็นถึงโอกายามะ HARUKA, KONOTORI ไปคิโนซากิ KUROSHIO ไปชิราฮามะ และทาคามัตสึ แผนที่พาสแยกตามเส้นทาง และทริปวนรอบ 5 วันที่ซื้อตั๋วแยกรวม ¥25,860"
   },
   "/guides/transport/koyasan-world-heritage-ticket": {
-   "title": "Koyasan World Heritage Ticket",
-   "desc": "จากนัมบะ ¥3,980 (¥4,910 รวมที่นั่งรถด่วนพิเศษโคยะเที่ยวไป) รวมรถไฟไปกลับ รถบัสโคยะซัง 2 วันรวมถึงโอคุโนะอิน และคูปองวัด ทั้งหมดอยู่ในมือถือ"
+   "title": "Koyasan World Heritage Digital Ticket",
+   "desc": "จากนัมบะ ¥3,980 จากสนามบินคันไซ ¥4,880 รวมรถไฟและเคเบิลคาร์ไปกลับ รถบัสโคยะซัง 2 วันรวมถึงโอคุโนะอิน และคูปองวัด คุ้มตั้งแต่นั่งรถบัสเที่ยวที่สอง"
   },
   "/guides/transport/mt-fuji-shizuoka-area-pass": {
    "title": "Mt. Fuji-Shizuoka Area Tourist Pass Mini",

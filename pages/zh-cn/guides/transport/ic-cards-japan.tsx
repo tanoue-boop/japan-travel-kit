@@ -151,8 +151,8 @@ const cardRows: CardRow[] = [
     issuer: "JR 东日本、PASMO、JR 西日本、JR 东海，任何一张都能全国使用",
     buy: "iPhone：在钱包 App 添加 Suica、PASMO 或 ICOCA。要实体卡、从成田或羽田入境：Welcome Suica 或 TOURIST PASMO。从关西机场入境或以后还会再来：ICOCA",
     deposit: "Suica、PASMO、ICOCA、TOICA 实体卡 ¥500；游客专用卡与钱包 App 没有",
-    refund: "押金卡：退还 ¥500，余额扣除 ¥220。游客专用卡：不退款",
-    valid: "游客专用卡 28 天（App 为 180 天）；押金卡持续使用就不会失效",
+    refund: "含押金的普通卡：退还 ¥500，余额扣除 ¥220。游客专用卡：不退款",
+    valid: "游客专用卡 28 天（App 为 180 天）；含押金的普通卡持续使用就不会失效",
     phone: "iPhone 可以。在日本境外购买的安卓手机大多不行",
     conclusion: true,
   },
@@ -214,7 +214,7 @@ const cardRows: CardRow[] = [
     deposit: "¥500，含在售价内",
     refund: "在 JR 东日本车站退还押金，加上余额扣除 ¥220 手续费；余额不足 ¥220 仍退还 ¥500",
     valid: "没有有效期，但 10 年未使用会失效",
-    phone: "iPhone 与 Apple Watch：在钱包 App 新增 Suica，无需押金",
+    phone: "iPhone 与 Apple Watch：在钱包 App 添加 Suica，无需押金",
   },
   {
     card: "TOICA",
@@ -269,13 +269,13 @@ const whereRows = [
 ];
 
 const tapRows = [
-  { where: "结论", ic: "包括 JR 在内，所有交通卡区域的运营商都能用", visa: "可用的地铁与私铁越来越多，但 JR 东日本不行", note: "带上交通卡；Visa 感应支付作为备用，不能取代交通卡", conclusion: true },
+  { where: "结论", ic: "包括 JR 在内，所有交通卡区域的运营商都能用", visa: "可用的地铁与私铁越来越多，但 JR 东日本不行", note: "带上交通卡；Visa 非接触式支付作为备用，不能取代交通卡", conclusion: true },
   { where: "东京地铁、都营与另外 9 家关东私铁", ic: "可以", visa: "可以，自 2026 年 3 月 25 日起 11 家运营商、54 条线路、729 个车站互通", note: "东京地铁：可用线路与车站因运营商而异，之后还会增加" },
   { where: "JR 东日本：山手线、成田特快、东京的 JR 线路", ic: "可以", visa: "不在东京地铁的 11 家运营商名单内，也不在 stera transit 运营商名单内", note: "这就是在东京仍需要交通卡的原因" },
   { where: "大阪地铁", ic: "可以", visa: "可以，列在 stera transit；2024 年 10 月 29 日起全站可用（大阪地铁，2026 年 11 月 12 日核实）", note: "2025 年 3 月 4 日起也可用 Mastercard" },
   { where: "南海（难波～关西机场）", ic: "可以", visa: "可以，列在 stera transit；105 站中的 97 站（南海，2026 年 11 月 12 日核实）", note: "Rapi:t 座位仍需另外购票" },
   { where: "JR 西日本：京都、大阪的 JR 线路、HARUKA", ic: "可以（ICOCA 区域）", visa: "不在 stera transit 运营商名单内", note: "用交通卡进站，HARUKA 座位另外购买" },
-  { where: "福冈市地铁", ic: "可以", visa: "可以，列在 stera transit；每日上限 ¥640（福冈市地铁，2026 年 11 月 12 日核实）", note: "因为有上限，Visa 感应支付的效果类似一日券" },
+  { where: "福冈市地铁", ic: "可以", visa: "可以，列在 stera transit；每日上限 ¥640（福冈市地铁，2026 年 11 月 12 日核实）", note: "因为有上限，Visa 非接触式支付的效果类似一日券" },
   { where: "便利店", ic: "可以", visa: "可以", note: "7-Eleven 同时列出交通卡电子钱包与 Visa、Mastercard、JCB、Amex" },
 ];
 
@@ -289,8 +289,8 @@ const doesNotWork = [
 
 const steps = [
   {
-    title: "先决定买押金卡还是游客专用卡",
-    desc: `Suica、PASMO 或 ICOCA 需要可退还的 ¥500 押金；Welcome Suica 与 TOURIST PASMO 不需押金，但 28 天后失效，剩余余额不退。押金卡的余额没有期限，以后还会再来日本的话，押金卡更划算。${CHECKED}核实。`,
+    title: "先决定买含押金的普通卡还是游客专用卡",
+    desc: `Suica、PASMO 或 ICOCA 需要可退还的 ¥500 押金；Welcome Suica 与 TOURIST PASMO 不需押金，但 28 天后失效，剩余余额不退。含押金的普通卡的余额没有期限，以后还会再来日本的话，含押金的普通卡更划算。${CHECKED}核实。`,
   },
   {
     title: "在车站售票机买 Suica 或 PASMO",
@@ -302,11 +302,11 @@ const steps = [
   },
   {
     title: "用 iPhone：直接在钱包 App 创建，不需要实体卡",
-    desc: `Apple 的步骤是：添加 → 交通卡 → 选择 Suica、PASMO、ICOCA 或 TOICA → 新增卡片 → 选择金额。没有实体卡要归还，所以没有 ¥500 押金，也不用在售票机前排队。快捷交通卡模式（不解锁手机就能刷卡进站）会自动用于你的第一张交通卡，一次只能设置一张。${CHECKED}核实。`,
+    desc: `Apple 的步骤是：添加 → 交通卡 → 选择 Suica、PASMO、ICOCA 或 TOICA → 添加卡片 → 选择金额。没有实体卡要归还，所以没有 ¥500 押金，也不用在售票机前排队。快捷交通卡模式（不解锁手机就能刷卡进站）会自动用于你的第一张交通卡，一次只能设置一张。${CHECKED}核实。`,
   },
   {
     title: "在售票机或 App 充值",
-    desc: `有“チャージ”（充值）标示的售票机收现金，余额立即更新；Suica 区域的 JR 东日本售票机可在开始前切换界面语言。PASMO 与 ICOCA 的余额上限都是 ¥20,000，在巴士上充值则为 ¥10,001。${CHECKED}核实。`,
+    desc: `带有“チャージ”（充值）标识的售票机支持现金充值，充值后余额即时更新；Suica 区域的 JR 东日本售票机可在开始前切换界面语言。PASMO 与 ICOCA 的余额上限都是 ¥20,000，在巴士上充值则为 ¥10,001。${CHECKED}核实。`,
   },
 ];
 
@@ -321,7 +321,7 @@ const mobileSections = [
   },
   {
     title: "游客用的 Welcome Suica Mobile",
-    desc: "JR 东日本于 2025 年 3 月 6 日推出外国游客专用的 iOS App，可发行并充值 Suica，自发行起 180 天有效，无需押金或发行手续费，但余额不退，还能购买成田特快等特急列车的无票座位。需要 iOS 17.2 及以上；JR 东日本 2026 年 4 月 21 日的新闻稿计划于 2027 年上半年推出支持海外销售三星 Galaxy 的 App。部分国家因当地规定，可能要抵达日本后才能设置。",
+    desc: "JR 东日本于 2025 年 3 月 6 日推出外国游客专用的 iOS App，可发行并充值 Suica，自发行起 180 天有效，无需押金或发行手续费，但余额不退，还能购买成田特快等特急列车的电子指定席车票。需要 iOS 17.2 及以上；JR 东日本 2026 年 4 月 21 日的新闻稿计划于 2027 年上半年推出支持海外销售三星 Galaxy 的 App。受当地规定限制，部分国家和地区的用户可能需要抵达日本后才能完成设置。",
   },
 ];
 
@@ -441,7 +441,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "可以用境外银行卡把 Suica 添加到 iPhone 吗？",
-    a: `可以。iPhone 7 及以上可在钱包 App（添加 → 交通卡 → Suica → 新增卡片）新增 Suica，无需 ¥500 押金，并用 Apple Pay 里的付款卡充值；JR 东日本的游客用 Welcome Suica Mobile App（iOS 17.2 及以上，180 天，不退款）也是“通过绑定到 Apple Pay 的信用卡”充值，不用在 App 内输入卡号。JR 东日本与 Apple 都没有公布接受哪些日本境外发行的卡组织，所以请准备一些日元现金备用：实体 Suica 只能用现金充值。在日本境外购买的安卓手机大多无法使用。${TODAY}核实。`,
+    a: `可以。iPhone 7 及以上可在钱包 App（添加 → 交通卡 → Suica → 添加卡片）新增 Suica，无需 ¥500 押金，并用 Apple Pay 里的付款卡充值；JR 东日本的游客用 Welcome Suica Mobile App（iOS 17.2 及以上，180 天，不退款）也是“通过绑定到 Apple Pay 的信用卡”充值，不用在 App 内输入卡号。JR 东日本与 Apple 都没有公布接受哪些日本境外发行的卡组织，所以请准备一些日元现金备用：实体 Suica 只能用现金充值。在日本境外购买的安卓手机大多无法使用。${TODAY}核实。`,
   },
   {
     q: "交通卡的押金可以退吗？",
@@ -651,7 +651,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             包括游客专用卡在内的所有卡片比较
           </h3>
           <p className={styles.bodyText}>
-            以下 8 种卡在哪里买、首次购买多少钱、是否有期限、能否放进手机，都附上运营方的原文说明与核实日期；没有公布数字的栏位会直接注明。
+            以下 8 种卡在哪里买、首次购买多少钱、是否有期限、能否放进手机，都附上运营方的原文说明与核实日期；运营商未公布具体数据的项目会在表中注明。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -740,12 +740,12 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             是一种预付式的非接触智能卡，用来支付交通票价，也能当作电子钱包。先用现金充值，进站与出站时把卡靠近闸机的感应区，就会自动扣除票价：不用看票价表、不用买票，也不用找零钱。
           </p>
           <p className={styles.bodyText}>
-            比定义更重要的是，网络其实不需要选择。Kitaca、PASMO、Suica、TOICA、manaca、ICOCA、PiTaPa、SUGOCA、nimoca 与 Hayakaken 这 10 种卡自 2013 年 3 月 23 日起互通，所以在成田买的 Suica 能在福冈进站，在关西机场买的 ICOCA 也能在东京进站。要选的是<em>卡的种类</em>：可退还的 ¥500 押金卡、不能退的 28 天游客卡，或只存在手机里的卡。
+            比定义更重要的是，网络其实不需要选择。Kitaca、PASMO、Suica、TOICA、manaca、ICOCA、PiTaPa、SUGOCA、nimoca 与 Hayakaken 这 10 种卡自 2013 年 3 月 23 日起互通，所以在成田买的 Suica 能在福冈进站，在关西机场买的 ICOCA 也能在东京进站。要选的是<em>卡的种类</em>：可退还的 ¥500 含押金的普通卡、不能退的 28 天游客卡，或只存在手机里的卡。
           </p>
           <p className={styles.bodyText}>
             出了车站，有 IC 标志的商店也能付款。7-Eleven 把交通卡电子钱包与信用卡、扫码支付并列；可口可乐的多元支付售货机列出全部 10 种卡；东京的 km 出租车也列出 10 种 IC 卡，不过可口可乐明确说明每台机器接受的卡不同。银行卡在哪些地方能做到同样的事、哪些地方不行，请看{" "}
             <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              日本闪付指南（英文）
+              日本非接触式支付指南（英文）
             </Link>
             ，按地点逐一整理。
           </p>
@@ -764,7 +764,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             按运营方的条件，两者是相同的产品：售价内含 ¥500 押金，退卡时从余额扣 ¥220 手续费、¥500 照样退还，余额上限 ¥20,000，全国适用范围也相同。PASMO 新卡售价 ¥1,000，含押金；Suica 在 JR 东日本售票机也以相同方式销售。
           </p>
           <p className={styles.bodyText}>
-            真正的区别在于你在哪里。<strong>Suica</strong> 在 Suica 区域的 JR 东日本售票机销售，所以坐 JR 抵达时买到的是 Suica。<strong>PASMO</strong> 由 PASMO 协议会运营商（东京地铁、都营、私铁与巴士公司）销售，销售地点因运营商而异，PASMO 官网也请旅客查看各运营商的页面。<strong>ICOCA</strong> 是 JR 西日本的卡，也是 JR 西日本推荐给关西机场入境旅客的卡。
+            真正的区别在于购卡地点。<strong>Suica</strong> 在 Suica 区域的 JR 东日本售票机销售，所以坐 JR 抵达时买到的是 Suica。<strong>PASMO</strong> 由 PASMO 协议会运营商（东京地铁、都营、私铁与巴士公司）销售，销售地点因运营商而异，PASMO 官网也请旅客查看各运营商的页面。<strong>ICOCA</strong> 是 JR 西日本的卡，也是 JR 西日本推荐给关西机场入境旅客的卡。
           </p>
         </section>
 
@@ -775,7 +775,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             有，就是取代 PASMO PASSPORT 的 <strong>TOURIST PASMO</strong>：在成田第1航站楼站与第2航站楼站的 Skyliner 与京成服务中心售价 ¥2,000，在羽田的京急售票机为 ¥1,000～¥10,000，无需押金、28 天有效、不退款。PASMO 表示 PASMO PASSPORT 的使用规则已于 2024 年 10 月 4 日废止，并在 2026 年 4 月 17 日的公告中发布新卡。{TODAY}核实。
           </p>
           <p className={styles.bodyText}>
-            手机方面也有两项重要变化。JR 东日本的 <strong>Welcome Suica Mobile</strong> App 可在 iPhone 上发行 180 天有效、免押金的 Suica（{RECHECKED}核实）；2026 年 3 月 17 日起，<strong>TOICA</strong> 可以放进 iPhone 或安卓手机，由 JR 西日本以“ICOCA（TOICA 款）”发行（JR 东海，{TODAY}核实）。普通卡也恢复销售了：因半导体短缺，无记名 Suica 与 PASMO 于 2023 年 6 月、记名卡于 2023 年 7 月停售；记名卡于 2024 年 9 月 1 日、无记名卡于 2025 年 3 月 1 日恢复销售，现在可以直接在车站购买。
+            手机交通卡方面也有两项重要变化。JR 东日本的 <strong>Welcome Suica Mobile</strong> App 可在 iPhone 上发行 180 天有效、免押金的 Suica（{RECHECKED}核实）；2026 年 3 月 17 日起，<strong>TOICA</strong> 可以添加到 iPhone 或安卓手机，由 JR 西日本以“ICOCA（TOICA 款）”发行（JR 东海，{TODAY}核实）。普通卡也恢复销售了：因半导体短缺，无记名 Suica 与 PASMO 于 2023 年 6 月、记名卡于 2023 年 7 月停售；记名卡于 2024 年 9 月 1 日、无记名卡于 2025 年 3 月 1 日恢复销售，现在可以直接在车站购买。
           </p>
         </section>
 
@@ -821,7 +821,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>手机</span>
           <h2 className={styles.sectionTitle}>可以用境外银行卡把 Suica 添加到 iPhone 吗？</h2>
           <p className={styles.bodyText}>
-            可以：iPhone 7 及以上可在钱包 App 新增 Suica，无需 ¥500 押金，并用 Apple Pay 里的付款卡充值；JR 东日本的 Welcome Suica Mobile App（iOS 17.2 及以上，180 天，不退款）也是“通过绑定到 Apple Pay 的信用卡”充值。JR 东日本与 Apple 都没有列出接受哪些日本境外发行的卡组织，所以请准备一些日元现金备用：实体 Suica 只能用现金充值。在日本境外购买的安卓手机大多不行：PASMO 表示这类机型与 Mobile PASMO 不兼容，Welcome Suica Mobile 也只支持 iPhone。{TODAY}核实。
+            可以：iPhone 7 及以上可在钱包 App 添加 Suica，无需 ¥500 押金，并用 Apple Pay 里的付款卡充值；JR 东日本的 Welcome Suica Mobile App（iOS 17.2 及以上，180 天，不退款）也是“通过绑定到 Apple Pay 的信用卡”充值。JR 东日本与 Apple 都没有列出接受哪些日本境外发行的卡组织，所以请准备一些日元现金备用：实体 Suica 只能用现金充值。在日本境外购买的安卓手机大多不行：PASMO 表示这类机型与 Mobile PASMO 不兼容，Welcome Suica Mobile 也只支持 iPhone。{TODAY}核实。
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
             最近核实日期：{LAST_CHECKED_ISO}。<Src href={SOURCES.welcomeSuicaMobile}>JR 东日本 Welcome Suica Mobile</Src>、
@@ -829,7 +829,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             <Src href={SOURCES.suica}>JR 东日本 Suica（只能现金充值）</Src>、<Src href={SOURCES.pasmoVisitors}>PASMO 访日游客页面</Src>。
           </p>
           <p className={styles.bodyText}>
-            在 iPhone 上，即使没有实体卡，也能在钱包 App 创建新卡。Apple 的步骤是：添加 → 交通卡 → 选择 <strong>Suica、PASMO、ICOCA 或 TOICA</strong> → 新增卡片 → 选择金额。没有卡要归还，所以没有 ¥500 押金；快捷交通卡模式（不解锁手机就能通过闸机）会自动用于你的第一张交通卡，一次只能一张。安卓请在出发前确认，不要等到抵达后：PASMO 表示在日本境外购买的机型大多不兼容，而 Welcome Suica Mobile 在 JR 东日本计划于 2027 年上半年推出三星 Galaxy 版之前，只支持 iPhone。{RECHECKED}核实。
+            在 iPhone 上，即使没有实体卡，也能在钱包 App 创建新卡。Apple 的步骤是：添加 → 交通卡 → 选择 <strong>Suica、PASMO、ICOCA 或 TOICA</strong> → 添加卡片 → 选择金额。没有卡要归还，所以没有 ¥500 押金；快捷交通卡模式（不解锁手机就能通过闸机）会自动用于你的第一张交通卡，一次只能一张。安卓请在出发前确认，不要等到抵达后：PASMO 表示在日本境外购买的机型大多不兼容，而 Welcome Suica Mobile 在 JR 东日本计划于 2027 年上半年推出三星 Galaxy 版之前，只支持 iPhone。{RECHECKED}核实。
           </p>
           <p className={styles.bodyText}>
             App 也能避开实体卡只收现金的规则：手机里的 Suica 用钱包 App 里的付款卡充值。如果那张卡是 Wise 卡，{" "}
@@ -957,7 +957,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             <strong>成田与羽田。</strong>JR 东日本在成田机场第1航站楼站、成田机场第2、第3航站楼站与羽田机场第3航站楼站设有 Welcome Suica 专用售票机，也在这些地点以及东京、涩谷、新宿、池袋、上野、横滨、仙台的 JR EAST Travel Service Center、JAPAN RAIL CAFÉ TOKYO 与 TAKANAWA GATEWAY Travel Service Center 的窗口销售。PASMO 方面，TOURIST PASMO 在成田第1航站楼站与第2航站楼站的 SKYLINER &amp; KEISEI INFORMATION CENTER 售价 ¥2,000，在羽田第1、第2航站楼与第3航站楼的京急售票机为 ¥1,000～¥10,000，可刷信用卡（{RECHECKED}核实）。两者都不收押金，剩余余额也都不退。
           </p>
           <p className={styles.bodyText}>
-            <strong>关西。</strong>JR 西日本建议入境旅客到关西机场站的 JR 售票处购买，新 ICOCA 售价 ¥2,000，含 ¥500 押金，卡内 ¥1,500。三个机场中，只有这里买到的是押金卡，而不是会过期的卡。
+            <strong>关西。</strong>JR 西日本建议入境旅客到关西机场站的 JR 售票处购买，新 ICOCA 售价 ¥2,000，含 ¥500 押金，卡内 ¥1,500。三个机场中，只有这里买到的是含押金的普通卡，而不是会过期的卡。
           </p>
           <p className={styles.bodyText}>
             机场列车是交通卡买不到的东西。以下每一种特急都要另外购买指定席，刷卡进站无法获得座位，所以值得在抵达前先准备，可搭配{" "}
@@ -1045,11 +1045,11 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>交通卡 vs 银行卡</span>
-          <h2 className={styles.sectionTitle}>Visa 卡可以闪付，还需要交通卡吗？</h2>
+          <h2 className={styles.sectionTitle}>Visa 卡支持非接触式支付的话，还需要交通卡吗？</h2>
           <p className={styles.bodyText}>
-            至少在东京需要。感应式 Visa 卡现在可以通过东京地铁、都营与另外 9 家关东铁路（2026 年 3 月 25 日起共 54 条线路、729 个车站），以及大阪地铁、南海与福冈市地铁的闸机，但 JR 东日本不在任何一份官方名单内，所以山手线与成田特快仍需要交通卡或车票。在商店、餐厅与酒店付款，请看{" "}
+            至少在东京需要。支持非接触式支付的 Visa 卡现在可以通过东京地铁、都营与另外 9 家关东铁路（2026 年 3 月 25 日起共 54 条线路、729 个车站），以及大阪地铁、南海与福冈市地铁的闸机，但 JR 东日本不在任何一份官方名单内，所以山手线与成田特快仍需要交通卡或车票。在商店、餐厅与酒店付款，请看{" "}
             <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
-              闪付指南（英文）
+              非接触式支付指南（英文）
             </Link>
             ；这张表只谈闸机。
           </p>
@@ -1060,7 +1060,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
                   <tr>
                     <th>地点</th>
                     <th>交通卡（Suica、PASMO、ICOCA）</th>
-                    <th>Visa 感应支付</th>
+                    <th>Visa 非接触式支付</th>
                     <th>备注</th>
                   </tr>
                 </thead>
@@ -1096,7 +1096,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
             Welcome Suica、Welcome Suica Mobile 与 TOURIST PASMO 没有东西可退：没有收押金，也都不退剩余金额。两种实体卡在购买 28 天后失效（App 为 180 天），所以第 27 天充值的金额，就要确定会用完。换来的好处是最后一天早上不用在退卡窗口排队。
           </p>
           <p className={styles.bodyText}>
-            如果以后还会再来日本，通常保留押金卡更好：余额不会过期，不过 JR 东日本会让 10 年未使用的 Suica 失效，届时可以把余额转到新卡，或退还余额扣除手续费后的金额，再加上 ¥500。{CHECKED}核实。
+            如果以后还会再来日本，通常保留含押金的普通卡更好：余额不会过期，不过 JR 东日本会让 10 年未使用的 Suica 失效，届时可以把余额转到新卡，或退还余额扣除手续费后的金额，再加上 ¥500。{CHECKED}核实。
           </p>
         </section>
 
@@ -1106,7 +1106,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
 
         <Related
           items={[
-            { href: "/guides/money/contactless-payment-japan", title: "日本可以用闪付银行卡吗？地铁、JR 与商店（英文）" },
+            { href: "/guides/money/contactless-payment-japan", title: "日本可以使用非接触式支付银行卡吗？地铁、JR 与商店（英文）" },
             { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略：地铁、JR 与通票的每日花费（英文）" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：¥820 划算吗？vs 大阪周游卡" },

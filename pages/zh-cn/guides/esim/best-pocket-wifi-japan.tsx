@@ -111,7 +111,7 @@ const WIFI_COPY: Record<string, { name: string; badge: string; collect: string; 
     returnBy: "机场柜台",
     pros: [
       "不限量上网",
-      "日本所有国际机场都能取还",
+      "日本所有国际机场都能领取和归还",
       "附带充电宝",
       `Klook 评价 ${AIRPORT.reviews} 条、${AIRPORT.rating}/5 分，已预订 ${AIRPORT.bookings}`,
     ],
@@ -132,7 +132,7 @@ const WIFI_COPY: Record<string, { name: string; badge: string; collect: string; 
     cons: [
       "酒店配送仅限东京、大阪、名古屋、福冈、北海道",
       "从抵达日本到入住之间无法上网",
-      `Klook 评价 ${HOTEL.reviews} 条，少于机场取件方案的 ${AIRPORT.reviews} 条`,
+      `Klook 评价 ${HOTEL.reviews} 条，少于机场领取设备方案的 ${AIRPORT.reviews} 条`,
     ],
     cta: "在 Klook 预订酒店配送",
   },
@@ -161,7 +161,7 @@ const compareRows: CompareRow[] = [
     narita: "第 1、第 2 航站楼",
     haneda: "第 3 航站楼",
     kansai: "第 1 航站楼（n·e·s·t 柜台）",
-    hotel: "可以（酒店、邮局、住宅；不送 Airbnb）",
+    hotel: "可以（酒店、邮局、住宅；不支持配送至 Airbnb 房源）",
     ret: "租期结束次日中午前将预付邮资信封投入邮筒",
     href: jwPocketWifiUrl(LOCALE),
     kind: "jw",
@@ -181,7 +181,7 @@ const compareRows: CompareRow[] = [
   },
   {
     name: `${AIRPORT.name}（Klook WiFi）`,
-    verdict: "机场柜台取件，Klook 上预订最多",
+    verdict: "机场柜台领取设备，Klook 上预订最多",
     price: `ninjawifi.com 为 ${NINJA_DAY}（Infinite Unlimited）；Klook 价格见商品页`,
     data: `不限量、${AIRPORT.network}、可连 ${AIRPORT.maxDevices} 台（Klook 商品页）`,
     narita: "第 1、第 2 航站楼",
@@ -210,14 +210,14 @@ const compareRows: CompareRow[] = [
 const pickupRows = [
   { airport: "成田", terminal: "第 1 航站楼", company: "Sakura Mobile", counter: "JAL ABC 柜台，南翼到达大厅 1 层（不是北翼）", hours: "06:30 至最后一班国际航班到达后 1 小时" },
   { airport: "成田", terminal: "第 1 航站楼", company: "Japan Wireless", counter: "JAL ABC 柜台，中央大楼 1 层南翼", hours: "06:30 至最后一班航班到达后 1 小时" },
-  { airport: "成田", terminal: "第 1 航站楼", company: "Ninja WiFi", counter: "Ninja WiFi 取件柜台", hours: "06:30～21:30" },
+  { airport: "成田", terminal: "第 1 航站楼", company: "Ninja WiFi", counter: "Ninja WiFi 设备领取柜台", hours: "06:30～21:30" },
   { airport: "成田", terminal: "第 2 航站楼", company: "Sakura Mobile", counter: "JAL ABC 柜台，到达大厅 1 层", hours: "06:30 至最后一班国际航班到达后 1 小时" },
   { airport: "成田", terminal: "第 2 航站楼", company: "Japan Wireless", counter: "JAL ABC 柜台，主楼 1 层", hours: "06:30 至最后一班航班到达后 1 小时" },
-  { airport: "成田", terminal: "第 2 航站楼", company: "Ninja WiFi", counter: "Ninja WiFi 取件柜台", hours: "07:00～21:00" },
+  { airport: "成田", terminal: "第 2 航站楼", company: "Ninja WiFi", counter: "Ninja WiFi 设备领取柜台", hours: "07:00～21:00" },
   { airport: "成田", terminal: "第 3 航站楼", company: "Sakura Mobile", counter: "没有柜台，需到第 2 航站楼领取（步行 8～10 分钟或乘免费接驳车）", hours: "—" },
   { airport: "羽田", terminal: "第 2 航站楼", company: "Sakura Mobile", counter: "Mobile Center，国际线出发大厅 3 层", hours: "07:00～22:00" },
   { airport: "羽田", terminal: "第 3 航站楼", company: "Sakura Mobile", counter: "JAL ABC 柜台，到达大厅 2 层", hours: "01:00～04:00 以外均营业" },
-  { airport: "羽田", terminal: "第 3 航站楼", company: "Ninja WiFi（也代交 Japan Wireless 的订单）", counter: "Ninja WiFi 柜台，2 层", hours: "06:30～23:00" },
+  { airport: "羽田", terminal: "第 3 航站楼", company: "Ninja WiFi（同时交付 Japan Wireless 的订单）", counter: "Ninja WiFi 柜台，2 层", hours: "06:30～23:00" },
   { airport: "关西", terminal: "第 1 航站楼", company: "Sakura Mobile", counter: "Sakura Mobile 柜台，到达大厅 1 层", hours: "06:00～23:00" },
   { airport: "关西", terminal: "第 1 航站楼", company: "Ninja WiFi", counter: "Ninja WiFi 柜台，设有归还箱", hours: "06:30～22:30" },
   { airport: "关西", terminal: "第 1 航站楼", company: "Japan Wireless", counter: "n·e·s·t 柜台", hours: "—" },
@@ -233,7 +233,7 @@ const unlimitedRows = [
 const AIRPORTS_CHECKED = dateLabel("2026-11-06", LOCALE);
 const counterRows = [
   { airport: "成田", who: "J WiFi & Mobile、XCom Global、Telecomsquare、JAL ABC、AnyFone Japan、SoftBank Global Rental", hours: "多数 07:00～21:00" },
-  { airport: "羽田第 3 航站楼", who: "Mobile Center、AnyFone Japan，以及 Mobile Center 前的 24 小时无人 WiFi 租赁", hours: "柜台 06:00～23:00" },
+  { airport: "羽田第 3 航站楼", who: "Mobile Center、AnyFone Japan，以及 Mobile Center 前的 24 小时自助 WiFi 租赁", hours: "柜台 06:00～23:00" },
   { airport: "关西第 1 航站楼", who: "Global WiFi、Telecom Square、Sakura Mobile", hours: "06:00～23:00" },
 ];
 
@@ -263,7 +263,7 @@ const faqItems: FaqItem[] = [
 const TITLE = "日本随身 WiFi 租赁 2026：每天 ¥830 起价格比较";
 const H1 = TITLE;
 const DESC =
-  "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980。比较 Sakura Mobile、Japan Wireless、Ninja WiFi 与成田、羽田、关西机场取件、归还。";
+  "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980。比较 Sakura Mobile、Japan Wireless、Ninja WiFi 与成田、羽田、关西机场领取设备、归还。";
 
 const trail: Crumb[] = [...TRAIL_BASE["zh-cn"], { href: "/zh-cn/guides/esim/best-esim-japan", label: "日本eSIM推荐" }, { label: "日本随身 WiFi" }];
 
@@ -288,7 +288,7 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
             __html: productOfferJsonLd({
               route: ROUTE,
               name: "Sakura Mobile Japan pocket WiFi rental (7 days)",
-              description: "docomo 4G/LTE 不限量上网，最多可连 15 台设备，电池 20 小时，机场取件或配送到酒店，用预付邮资信封归还。价格为 sakuramobile.jp 标示的 7 天租金（含税）。",
+              description: "docomo 4G/LTE 不限量上网，最多可连 15 台设备，电池 20 小时，机场领取设备或配送到酒店，用预付邮资信封归还。价格为 sakuramobile.jp 标示的 7 天租金（含税）。",
               brand: "Sakura Mobile",
               currency: "JPY",
               lowPrice: SAKURA_PRICES[1].yen,
@@ -305,7 +305,7 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
           <p className={styles.eyebrow}>更新于 {updatedLabel}</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            比较 Sakura Mobile、Japan Wireless 与 Ninja WiFi（Klook）的不限量随身 WiFi：每天租金、成田、羽田、关西机场取件，以及归还方式。
+            比较 Sakura Mobile、Japan Wireless 与 Ninja WiFi（Klook）的不限量随身 WiFi：每天租金、成田、羽田、关西机场领取设备，以及归还方式。
           </p>
           <div className={styles.heroBadges}>
             {[`官方价格 ${OFFICIAL_CHECKED_LABEL}核实`, `Klook 商品页 ${SPECS_CHECKED}核实`, "所有选项均为不限量上网"].map((t) => (
@@ -385,14 +385,14 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{OFFICIAL_CHECKED}。资料来源：<a href={SAKURA_SRC} {...extLink}>sakuramobile.jp/travel/wifi/</a>（价格试算，已使用长期折扣）、<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 取件与归还页面</a>、<a href={SAKURA_FUP_SRC} {...extLink}>Sakura Mobile 不限量上网常见问题</a>；<a href={JW_RATES_SRC} {...extLink}>japan-wireless.com/en/pocket-wifi</a>（订购页面按机场取件计算的 7 天总额，含 ¥500 配送费；网站标示每天 {JW_FROM} 起）与 <a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 柜台列表</a>；<a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a> 与 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 机场柜台</a>（通过搜索索引核实，{NINJA_CHECKED}）。每天租金为 7 天总额除以 7。两款 Klook WiFi 的可连设备数、上网和归还方式以 Klook 商品页为准（{SPECS_CHECKED}核实）；Klook 租金随日期和币种变化，因此本页不列出。“—”表示服务商官网没有写明。
+            最近核实日期：{OFFICIAL_CHECKED}。资料来源：<a href={SAKURA_SRC} {...extLink}>sakuramobile.jp/travel/wifi/</a>（价格试算，已使用长期折扣）、<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 领取设备与归还页面</a>、<a href={SAKURA_FUP_SRC} {...extLink}>Sakura Mobile 不限量上网常见问题</a>；<a href={JW_RATES_SRC} {...extLink}>japan-wireless.com/en/pocket-wifi</a>（订购页面按机场领取设备计算的 7 天总额，含 ¥500 配送费；网站标示每天 {JW_FROM} 起）与 <a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 柜台列表</a>；<a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a> 与 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 机场柜台</a>（通过搜索索引核实，{NINJA_CHECKED}）。每天租金为 7 天总额除以 7。两款 Klook WiFi 的可连设备数、上网和归还方式以 Klook 商品页为准（{SPECS_CHECKED}核实）；Klook 租金随日期和币种变化，因此本页不列出。“—”表示服务商官网没有写明。
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1rem" }}>
             <a href={jwPocketWifiUrl(LOCALE)} target="_blank" rel={JW_REL} className={styles.pickCta} data-placement="jw-cta-row">
-              预订 Japan Wireless：机场取件或酒店配送 →
+              预订 Japan Wireless：机场领取设备或酒店配送 →
             </a>
             <KlookLink href={AIRPORT_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              预订 Klook WiFi：机场取件 →
+              预订 Klook WiFi：机场领取设备 →
             </KlookLink>
             <KlookLink href={HOTEL_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
               预订 Klook WiFi：配送到酒店 →
@@ -440,12 +440,12 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{OFFICIAL_CHECKED}。Sakura Mobile：<a href={SAKURA_SRC} {...extLink}>价格试算</a>的含税总额，为原价（{SAKURA_PRICES.map((p) => `${p.days} 天 ${yen(p.regular)}`).join("、")}，不含税）使用长期折扣后的金额；只能用日元付款；同时租 2 台以上打 9 折；取件前不足 3 天才订购配送到酒店或住所，需加付运费。Japan Wireless：订购页面按机场取件计算的总额，含税和 ¥500 配送费，不含可选的保障方案；不加保障方案时丢失设备和 SIM 卡须付 ¥40,000（<a href={JW_RATES_SRC} {...extLink}>japan-wireless.com</a>）。Ninja WiFi：<a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a>（Infinite Unlimited、SoftBank，每天 {NINJA_DAY} 含税，{NINJA_CHECKED}；可选项目另计）。每天、每人金额和 Ninja WiFi 总额是本站根据上述金额计算；不加保障方案之前，请先确认各服务商的丢失与损坏规定。
+            最近核实日期：{OFFICIAL_CHECKED}。Sakura Mobile：<a href={SAKURA_SRC} {...extLink}>价格试算</a>的含税总额，为原价（{SAKURA_PRICES.map((p) => `${p.days} 天 ${yen(p.regular)}`).join("、")}，不含税）使用长期折扣后的金额；只能用日元付款；同时租 2 台以上打 9 折；领取设备前不足 3 天才订购配送到酒店或住所，需加付运费。Japan Wireless：订购页面按机场领取设备计算的总额，含税和 ¥500 配送费，不含可选的保障方案；不加保障方案时丢失设备和 SIM 卡须付 ¥40,000（<a href={JW_RATES_SRC} {...extLink}>japan-wireless.com</a>）。Ninja WiFi：<a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a>（Infinite Unlimited、SoftBank，每天 {NINJA_DAY} 含税，{NINJA_CHECKED}；可选项目另计）。每天、每人金额和 Ninja WiFi 总额是本站根据上述金额计算；不加保障方案之前，请先确认各服务商的丢失与损坏规定。
           </p>
         </section>
 
         <section className={styles.installSection}>
-          <span className={styles.sectionLabel}>取件与归还</span>
+          <span className={styles.sectionLabel}>领取设备与归还</span>
           <h2 className={styles.sectionTitle}>在成田、羽田、关西机场去哪里领取随身 WiFi？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             出发前预订，到机场内租赁服务商的柜台领取。Sakura Mobile、Japan Wireless 和 Ninja WiFi 都在成田第 1、第 2 航站楼、羽田第 3 航站楼和关西交付设备。成田第 3 航站楼和关西第 2 航站楼没有 Sakura Mobile 柜台，需要到相邻航站楼领取。
@@ -475,17 +475,17 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={{ ...noteStyle, marginBottom: "1.5rem" }}>
-            最近核实日期：{OFFICIAL_CHECKED}。资料来源：<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 取件与归还</a>、<a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 柜台</a>（羽田的订单在 Ninja WiFi 柜台交付；关西柜台的营业时间没有写清楚）与 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 机场柜台</a>（搜索索引；部分页面列出的时间不同，请确认出行日期的柜台页面）。归还用的邮筒在出发大厅安检前。
+            最近核实日期：{OFFICIAL_CHECKED}。资料来源：<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 领取设备与归还</a>、<a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 柜台</a>（羽田的订单在 Ninja WiFi 柜台交付；关西柜台的营业时间没有写清楚）与 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 机场柜台</a>（搜索索引；部分页面列出的时间不同，请确认出行日期的柜台页面）。归还用的邮筒在出发大厅安检前。
           </p>
           <div className={styles.stepsList}>
             {[
               {
                 title: "出发前预订，不要等到抵达后",
-                desc: "配送到酒店必须比你先到；没有预订直接去机场柜台租，要看当天还有没有设备。Sakura Mobile 最晚可在取件 3 天前更改取件或配送日期。这些都不该留到到达大厅再处理。",
+                desc: "配送到酒店必须比你先到；没有预订直接去机场柜台租，要看当天还有没有设备。Sakura Mobile 最晚可在领取设备 3 天前更改领取设备或配送日期。这些都不该留到到达大厅再处理。",
               },
               {
                 title: `机场柜台：${AIRPORT.name}`,
-                desc: "这款商品适用于日本所有国际机场。Klook 的柜台说明列出成田第 1、第 2 航站楼、羽田、关西第 1 航站楼、中部国际机场、新千岁、福冈、那霸、小松、鹿儿岛、静冈和旭川。走出到达大厅就能上网。",
+                desc: "这款商品适用于日本所有国际机场。Klook 的柜台说明列出成田第 1、第 2 航站楼、羽田、关西第 1 航站楼、中部国际机场、新千岁、福冈、那霸、小松、鹿儿岛、静冈和旭川。领取设备后，走出到达大厅即可上网。",
               },
               {
                 title: "配送到酒店：仅限五个地区",

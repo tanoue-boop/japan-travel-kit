@@ -183,7 +183,7 @@ const MAJOR_ROWS: MajorRow[] = [
   {
     name: "吉卜力公園",
     href: "/guides/attractions/ghibli-park-tickets",
-    ticket: "大散步護照 標準版（O-Sanpo Day Pass Standard）",
+    ticket: "大散步一日券 標準版（O-Sanpo Day Pass Standard）",
     adult: "平日 ¥3,300／週末 ¥3,800",
     bookAhead: "需要：每月 10 日日本時間 14:00 開賣 2 個月後整個月的門票",
     sellsOut: "會：每次開賣後日期陸續售罄",
@@ -318,12 +318,12 @@ const PREBOOK_ROWS = [
   {
     answer: "需要，出發前購票",
     which: "東京迪士尼樂園與迪士尼海洋、日本環球影城、吉卜力公園、吉卜力美術館、teamLab Planets",
-    why: "入口不售票，或只販售指定日期門票。沒有當天的門票就無法入場。",
+    why: "入口不售票，或只販售指定日期門票。未持有參觀當日的門票就無法入場。",
   },
   {
     answer: "需要，若想要特定時段",
     which: "澀谷 SKY 日落時段、teamLab 無界、teamLab Biovortex 京都",
-    why: "營運單位表示指定時段可能售罄，京都尤其在週末與假日。當日票只在還有剩餘時段時才買得到。",
+    why: "營運單位表示指定時段的門票可能售罄，京都場館在週末與假日尤其如此。當日票只在還有剩餘時段時才買得到。",
   },
   {
     answer: "可選：線上較便宜",
@@ -337,7 +337,7 @@ const PREBOOK_ROWS = [
   },
 ];
 
-const ANSWER = `本頁在各營運單位的官方網站確認了 ${ROW_COUNT} 處日本景點的官方門票價格（其中 ${FRESH} 處於 ${AS_OF} 確認）。收費的 ${S.paidCount} 處中，成人最低票價的中位數為 ${yen(S.medianAdultYen)}；${S.mustBook.length} 處必須在抵達前購票，${S.freeCount} 處免費。`;
+const ANSWER = `本頁在各營運單位的官方網站確認了 ${ROW_COUNT} 處日本景點的官方門票價格（其中 ${FRESH} 處於 ${AS_OF} 確認）。在 ${S.paidCount} 處付費景點中，成人最低票價的中位數為 ${yen(S.medianAdultYen)}；${S.mustBook.length} 處須事先購票，${S.freeCount} 處免費。`;
 const CITE = `Japan Travel Kit, "日本景點門票價格 2026", https://www.japan-travel-kit.com${ROUTE}（官方票價確認期間 ${d(S.firstChecked)}–${AS_OF}）。`;
 
 /** 周遊卡與單張門票比較。票價與確認日期與英文版相同。 */
@@ -347,7 +347,7 @@ const PASS_ROWS = [
     href: "/guides/attractions/tokyo-subway-ticket",
     covers: "自第一次使用起，可不限次數搭乘東京地下鐵與都營地下鐵全線。完全不能搭 JR，因此不含山手線。",
     breakEven:
-      "東京地下鐵成人票價每次 ¥178–¥324，24 小時券需在一次有效期間內搭 5–6 次以上才划算。72 小時券每天約 ¥667，搭 4 次短程就划算。",
+      "東京地下鐵成人票價每次 ¥178–¥324，24 小時券須在有效期限內搭 5–6 次以上才划算。72 小時券每天約 ¥667，搭 4 次短程就划算。",
     price: "成人 24／48／72 小時 ¥1,000／¥1,500／¥2,000",
     source: "tokyometro.jp，2026 年 10 月 19 日確認",
     url: K(tokyoSubwayTicket.url),
@@ -403,14 +403,14 @@ const TOUR_ROWS = [
   {
     title: "箱根大涌谷、蘆之湖、箱根神社巴士一日遊",
     covers:
-      "由導遊帶領走完箱根環狀路線，含空中纜車與海賊觀光船。這兩段單獨購買分別為 ¥2,000 與 ¥1,200，也是箱根周遊券存在的原因。",
+      "由導遊帶領走完箱根環狀路線，含空中纜車與海盜觀光船。這兩段單獨購買分別為 ¥2,000 與 ¥1,200，這也是購買箱根周遊券的理由。",
     url: K(hakoneLoopBusTour.url),
     cta: "查看箱根一日遊 →",
   },
   {
     title: "京都、奈良一日遊：清水寺、伏見稻荷、奈良公園",
     covers:
-      "從大阪或京都出發，搭巴士一天遊覽清水寺、伏見稻荷與奈良公園。奈良公園與小鹿無論如何都免費；東大寺大佛殿的 ¥800 列在上方大阪表格中，各行程是否包含這筆費用不同，預訂前請先確認包含項目。",
+      "從大阪或京都出發，搭巴士一天遊覽清水寺、伏見稻荷與奈良公園。奈良公園可免費入園，觀賞鹿群也不用付費；東大寺大佛殿的 ¥800 列在上方大阪表格中，各行程是否包含這筆費用不同，預訂前請先確認包含項目。",
     url: K(kyotoNaraKiyomizuTour.url),
     cta: "查看京都、奈良一日遊 →",
   },
@@ -435,7 +435,7 @@ const BEFORE_BOOKING = [
   {
     title: "先決定住宿區域，再選入場時段",
     body:
-      "指定時段門票要能準時抵達才有意義。teamLab 以 30 分鐘為單位販售入場時段，澀谷 SKY 的日落時段會售罄。住宿區域攻略依各區經過的路線比較：",
+      "購買指定時段的門票後，必須能準時抵達。teamLab 以 30 分鐘為單位販售入場時段，澀谷 SKY 的日落時段會售罄。住宿區域攻略依各區經過的路線比較：",
     links: [
       { href: "/guides/attractions/where-to-stay-in-tokyo", label: "東京住宿區域" },
       { href: "/guides/attractions/where-to-stay-in-osaka", label: "大阪" },
@@ -449,14 +449,14 @@ const BEFORE_BOOKING = [
   },
   {
     title: "先確定從機場進市區的方式",
-    body: "抵達當天是最容易讓當天日期的門票白白浪費的一天。哪班列車或巴士適合您的抵達時間，請看",
+    body: "若把指定日期的門票排在抵達當天，最容易因無法準時抵達而白白浪費。哪班列車或巴士適合您的抵達時間，請看",
     links: [{ href: "/guides/transport/tokyo-airport-transfer", label: "東京機場交通攻略" }],
     klook: [{ label: "共乘接送：成田或羽田 → 東京", url: K(tokyoSharedAirportTransfer.url) }],
   },
   {
     title: "出示 QR Code 前先準備好行動數據",
     body:
-      "本頁的門票幾乎都是手機上的 QR Code，兩間 teamLab 現場完全不售票。因此行動數據是門票的一部分，而不只是為了方便。",
+      "本頁的門票幾乎都是手機上的 QR Code，兩間 teamLab 現場完全不售票。因此行動數據不只是為了方便，也是使用門票的必要條件。",
     links: [{ href: "/guides/esim/best-esim-japan", label: "日本 eSIM 推薦" }],
     klook: [{ label: "Klook 日本 eSIM", url: K(klookEsim.url) }],
   },
@@ -561,7 +561,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "日本哪些景點需要事先購票？",
-    a: "知名景點中有五處必須在抵達前購票：東京迪士尼樂園與迪士尼海洋（2 個月前的日本時間 14:00 開賣）、日本環球影城、吉卜力公園（每月 10 日日本時間 14:00 開賣）、吉卜力美術館與 teamLab Planets，這些景點只販售指定日期或時段的門票，入口不售票。teamLab 無界現場購票貴 ¥200，確定旅行日期後就值得購票；澀谷 SKY 只有日落時段需要在 2 週前購票；東京晴空塔事先購票便宜 ¥500。東京鐵塔與大部分寺院、城堡、庭園、博物館都可直接前往，現場同價。",
+    a: "知名景點中有五處須事先購票：東京迪士尼樂園與迪士尼海洋（2 個月前的日本時間 14:00 開賣）、日本環球影城、吉卜力公園（每月 10 日日本時間 14:00 開賣）、吉卜力美術館與 teamLab Planets，這些景點只販售指定日期或時段的門票，入口不售票。teamLab 無界現場購票貴 ¥200，建議確定旅行日期後就購票；澀谷 SKY 只有日落時段需要在 2 週前購票；東京晴空塔事先購票便宜 ¥500。東京鐵塔與大部分寺院、城堡、庭園、博物館都可直接前往，現場同價。",
   },
   {
     q: "東京一天觀光要花多少錢？",
@@ -569,7 +569,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "日本哪些景點會售罄？",
-    a: "有三類。澀谷 SKY 的日落時段，在入場日 2 週前的日本時間 00:00 開賣後最先售罄；teamLab 的指定時段門票，teamLab 官方表示可能售罄，teamLab Biovortex 京都尤其在週末與假日；以及吉卜力的門票，吉卜力公園每月 10 日日本時間 14:00 開賣 2 個月後整個月的門票，吉卜力美術館現場不售票。東京迪士尼與日本環球影城只販售指定日期門票，迪士尼入口也不售票，因此造訪日期的門票就是入場憑證。東京鐵塔與東京晴空塔有販售當日票。",
+    a: "有三類。澀谷 SKY 的日落時段，在入場日 2 週前的日本時間 00:00 開賣後最先售罄；teamLab 的指定時段門票，teamLab 官方表示指定時段的門票可能售罄，teamLab Biovortex 京都在週末與假日尤其如此；以及吉卜力的門票，吉卜力公園每月 10 日日本時間 14:00 開賣 2 個月後整個月的門票，吉卜力美術館現場不售票。東京迪士尼與日本環球影城只販售指定日期門票，迪士尼入口也不售票，因此造訪日期的門票就是入場憑證。東京鐵塔與東京晴空塔有販售當日票。",
   },
   {
     q: "日本景點門票需要事先購買嗎？",
@@ -585,11 +585,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "在日本買周遊卡和單張門票，哪個比較便宜？",
-    a: "要看是哪一張周遊卡，下方周遊卡比較中的四張都能清楚判斷是否划算。東京地鐵券只含交通，東京地下鐵票價每次 ¥178–¥324，¥1,000 的 24 小時券要在一次有效期間內搭 5–6 次才划算。¥3,500 的大阪周遊卡可直接與門票比較：大阪城（¥1,200）、梅田藍天大廈（¥2,000）與道頓堀遊船（¥2,000）現場合計 ¥5,200，但不含日本環球影城與海遊館。¥7,100 的箱根周遊券 2 日券繞完整條環狀路線就划算，光是空中纜車單程就要 ¥2,000。WEST QR 關西地區鐵路周遊券是否划算，取決於是否搭乘機場路段。行程較少的日子買周遊卡，幾乎都不划算。",
+    a: "要看是哪一張周遊卡，上方周遊卡比較中的四種都能清楚判斷是否划算。東京地鐵券只含交通，東京地下鐵票價每次 ¥178–¥324，¥1,000 的 24 小時券須在有效期限內搭 5–6 次才划算。¥3,500 的大阪周遊卡可直接與門票比較：大阪城（¥1,200）、梅田藍天大廈（¥2,000）與道頓堀遊船（¥2,000）現場合計 ¥5,200，但不含日本環球影城與海遊館。¥7,100 的箱根周遊券 2 日券繞完整條環狀路線就划算，光是空中纜車單程就要 ¥2,000。WEST QR 關西地區鐵路周遊券是否划算，取決於是否搭乘機場路段。行程較少的日子買周遊卡，幾乎都不划算。",
   },
   {
     q: "同一張日本門票為什麼會看到不同價格？",
-    a: `因為本頁 ${ROW_COUNT} 處中有 ${S.variable.length} 處依日期或時段定價，而不是固定票價；表中為這些景點列出票價範圍或最低票價。三麗鷗彩虹樂園一日護照為 ${sanrioAdult}，日本樂高樂園與富士急樂園依營業日曆相差數千日圓，澀谷 SKY 15:00 起較貴。這類門票把造訪日期改一天，比在不同售票平台之間比價更省。`,
+    a: `因為本頁 ${ROW_COUNT} 處中有 ${S.variable.length} 處依日期或時段定價，而不是固定票價；表中為這些景點列出票價範圍或最低票價。三麗鷗彩虹樂園一日護照為 ${sanrioAdult}，日本樂高樂園與富士急樂園依營業日曆相差數千日圓，澀谷 SKY 15:00 起較貴。購買這類門票時，把造訪日期調整一天，比在不同售票平台之間比價更省錢。`,
   },
   {
     q: "日本景點有兒童票嗎？",
@@ -772,7 +772,7 @@ function PassComparison() {
       <span className={styles.sectionLabel}>周遊卡或單張門票</span>
       <h2 className={styles.sectionTitle}>該買城市周遊卡，還是單張門票？</h2>
       <p className={styles.bodyText}>
-        只有在周遊卡能取代您原本就要付費的項目時才划算。下面四張中有三張，判斷標準就是一天內是否去 2 處收費設施，或搭 5 次短程地鐵。行程較少的日子，或以周遊卡不包含的景點為主的日子，買周遊卡會比單張門票貴。
+        只有當周遊卡涵蓋您原本就要付費的項目時，購買才划算。下面四種周遊卡中有三種，判斷標準就是一天內是否去 2 處收費設施，或搭 5 次短程地鐵。行程較少的日子，或以周遊卡不包含的景點為主的日子，買周遊卡會比單張門票貴。
       </p>
       <div className={styles.tableWrap}>
         <div className={styles.tableScroll}>
@@ -822,7 +822,7 @@ function DayTours() {
       <span className={styles.sectionLabel}>一日遊或門票</span>
       <h2 className={styles.sectionTitle}>參加一日遊比自己買門票便宜嗎？</h2>
       <p className={styles.bodyText}>
-        只看門票的話，並不會；但這不是正確的比較方式。上方城市表格中寺院、神社與城堡的門票為 ¥300–¥2,500，任何導覽行程都不會比這更便宜。一日遊取代的是門票以外的一切：從東京出發的巴士座位、渡輪或登山巴士，以及原本需要轉乘四次、查時刻表的一整天行程安排。
+        只看門票的話，並不會；但這不是正確的比較方式。上方城市表格中寺院、神社與城堡的門票為 ¥300–¥2,500，任何導覽行程都不會比這更便宜。一日遊包辦的是門票以外的所有安排：從東京出發的巴士座位、渡輪或登山巴士，以及原本需要轉乘四次、查時刻表的一整天行程安排。
       </p>
       <p className={styles.bodyText}>
         所以看行程時要看包含項目，而不是價格。寺院門票是含在預訂中還是當天另付，各行程不同，上方城市表格中東大寺大佛殿的 ¥800 是最明顯的例子；路線上的收費路段，例如 ¥2,000 的箱根空中纜車與 ¥1,200 的蘆之湖遊覽船是否包含，也各不相同。包含這些費用的行程，提供的不只是接送。
@@ -886,7 +886,7 @@ export default function ZhTwJapanAttractionTicketPricesPage({ updated }: { updat
 
       <div className={styles.content}>
         <p className={styles.bodyText} style={{ fontSize: "1.02rem" }}>
-          2026 年日本主要景點門票的成人票價為 ¥1,500–¥12,400，從東京鐵塔（¥1,500）到東京迪士尼樂園或迪士尼海洋一日護照（依日期 ¥8,900–¥12,400），皆於 {MAJOR_DATE} 在各營運單位的官方網站確認。東京晴空塔 ¥1,800 起、澀谷 SKY ¥2,700（15:00 起 ¥3,400）、吉卜力公園平日 ¥3,300、teamLab 無界 ¥3,400 起、teamLab Planets ¥3,800 起，日本環球影城 1 Day Studio Pass 依日期 ¥8,400–¥11,900。東京迪士尼、環球影城、吉卜力公園、吉卜力美術館與 teamLab Planets 五處都只販售指定日期門票，必須在出發前購票；teamLab 無界與澀谷 SKY 的日落時段，確定旅行日期後就值得購票；東京鐵塔與晴空塔當天購買即可。下方依東京、大阪、京都與日本其他地區比較 {ROW_COUNT} 筆官方票價，並在各城市下方另外連結 {A35_EXTRA_COUNT} 個單張門票頁面。整趟旅行的花費，請參考{" "}
+          2026 年日本主要景點門票的成人票價為 ¥1,500–¥12,400，從東京鐵塔（¥1,500）到東京迪士尼樂園或迪士尼海洋一日護照（依日期 ¥8,900–¥12,400），皆於 {MAJOR_DATE} 在各營運單位的官方網站確認。東京晴空塔 ¥1,800 起、澀谷 SKY ¥2,700（15:00 起 ¥3,400）、吉卜力公園平日 ¥3,300、teamLab 無界 ¥3,400 起、teamLab Planets ¥3,800 起，日本環球影城 1 Day Studio Pass 依日期 ¥8,400–¥11,900。東京迪士尼、環球影城、吉卜力公園、吉卜力美術館與 teamLab Planets 五處都只販售指定日期門票，必須在出發前購票；teamLab 無界與澀谷 SKY 的日落時段，建議確定旅行日期後就購票；東京鐵塔與晴空塔當天購買即可。下方依東京、大阪、京都與日本其他地區比較 {ROW_COUNT} 筆官方票價，並在各城市的票價表下方附上 {A35_EXTRA_COUNT} 篇單項門票攻略的連結。整趟旅行的花費，請參考{" "}
           <Guide en="/guides/money/japan-travel-budget" className={tools.inlineLink}>日本旅遊預算</Guide>與{" "}
           <Guide en="/guides/money/tokyo-trip-cost" className={tools.inlineLink}>東京旅遊費用</Guide>攻略。
         </p>
@@ -976,7 +976,7 @@ export default function ZhTwJapanAttractionTicketPricesPage({ updated }: { updat
         <section className={styles.bodySection} data-placement={NEXT_STEP_PLACEMENT}>
           <span className={styles.sectionLabel}>下一步</span>
           <h2 className={styles.sectionTitle}>同一趟旅行可一起預訂的項目：一日遊、門票、住宿</h2>
-          <p className={styles.bodyText}>表格列出了各張門票的票價。以下是同一趟旅行中，常與門票一起預訂的項目。</p>
+          <p className={styles.bodyText}>表格列出了各景點的門票價格。以下是同一趟旅行中，常與門票一起預訂的項目。</p>
           <div className={styles.sameDayGrid}>
             {NEXT_STEP.map((card) => (
               <KlookLink key={card.href} href={card.href} target="_blank" rel={KLOOK_REL} className={styles.sameDayCard}>
@@ -1312,7 +1312,7 @@ export default function ZhTwJapanAttractionTicketPricesPage({ updated }: { updat
                   {free.length ? `，免費 ${free.length} 處` : ""}。
                   {must.length
                     ? `${mustList}只販售指定日期或時段的門票，請在抵達前購票。`
-                    : "沒有必須在抵達前購票的景點。"}
+                    : "沒有須事先購票的景點。"}
                   {city.key === "osaka" && "依日期定價、只販售指定日期門票的日本環球影城，列在本頁最上方的門票表格中。"}
                 </p>
                 <div className={styles.tableWrap}>
@@ -1331,7 +1331,7 @@ export default function ZhTwJapanAttractionTicketPricesPage({ updated }: { updat
                             <strong>
                               {city.label}建議：{must.length ? `必須事先購票 ${must.length} 處` : "沒有必須事先購票的景點"}，販售當日票 {walkUp} 處
                             </strong>
-                            {cheapest.length > 0 && `。最便宜的收費入場是${names(cheapest)}（${yen(cheapest[0].adultMinYen)}）`}。
+                            {cheapest.length > 0 && `。付費景點中門票最便宜的是${names(cheapest)}（${yen(cheapest[0].adultMinYen)}）`}。
                             必須事先購票的景點列在最前面。
                           </td>
                         </tr>

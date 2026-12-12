@@ -127,7 +127,7 @@ const WIFI_COPY: Record<string, { name: string; badge: string; collect: string; 
     name: "호텔 배송 라우터",
     badge: "연결 기기 최다",
     collect: "호텔로 배송",
-    returnBy: "선불 봉투에 넣어 일본 우체통에 투입",
+    returnBy: "선불 봉투에 담아 일본 우체통에 넣어 반납",
     pros: [
       "최대 10대 연결",
       "모바일 데이터 무제한",
@@ -167,7 +167,7 @@ const compareRows: CompareRow[] = [
     haneda: "제3터미널",
     kansai: "제1터미널(n·e·s·t 카운터)",
     hotel: "가능(호텔, 우체국, 자택. 에어비앤비 불가)",
-    ret: "대여 종료 다음 날 정오까지 선불 봉투를 우체통에 투입",
+    ret: "대여 종료 다음 날 정오까지 선불 봉투를 우체통에 넣어 반납",
     href: jwPocketWifiUrl(LOCALE),
     kind: "jw",
   },
@@ -180,7 +180,7 @@ const compareRows: CompareRow[] = [
     haneda: "제2, 제3터미널",
     kansai: "제1터미널",
     hotel: "가능(일본 전국)",
-    ret: "마지막 날 자정까지 선불 봉투를 일본 우체통에 투입",
+    ret: "마지막 날 자정까지 선불 봉투를 일본 우체통에 넣어 반납",
     href: SAKURA_URL,
     kind: "sakura",
   },
@@ -206,17 +206,17 @@ const compareRows: CompareRow[] = [
     haneda: "불가",
     kansai: "불가",
     hotel: "도쿄, 오사카, 나고야, 후쿠오카, 홋카이도",
-    ret: "선불 봉투에 넣어 일본 우체통에 투입",
+    ret: "선불 봉투에 담아 일본 우체통에 넣어 반납",
     href: HOTEL_URL,
     kind: "klook",
   },
 ];
 
 const pickupRows = [
-  { airport: "나리타", terminal: "제1터미널", company: "Sakura Mobile", counter: "JAL ABC 카운터, 남쪽 윙 도착 층 1층(북쪽 윙 아님)", hours: "06:30부터 마지막 국제선 도착 1시간 뒤까지" },
+  { airport: "나리타", terminal: "제1터미널", company: "Sakura Mobile", counter: "JAL ABC 카운터, 남쪽 윙 1층 도착 로비(북쪽 윙 아님)", hours: "06:30부터 마지막 국제선 도착 1시간 뒤까지" },
   { airport: "나리타", terminal: "제1터미널", company: "Japan Wireless", counter: "JAL ABC 카운터, 중앙 빌딩 1층, 남쪽 윙", hours: "06:30부터 마지막 도착편 1시간 뒤까지" },
   { airport: "나리타", terminal: "제1터미널", company: "Ninja WiFi", counter: "Ninja WiFi 수령 카운터", hours: "06:30~21:30" },
-  { airport: "나리타", terminal: "제2터미널", company: "Sakura Mobile", counter: "JAL ABC 카운터, 도착 층 1층", hours: "06:30부터 마지막 국제선 도착 1시간 뒤까지" },
+  { airport: "나리타", terminal: "제2터미널", company: "Sakura Mobile", counter: "JAL ABC 카운터, 1층 도착 로비", hours: "06:30부터 마지막 국제선 도착 1시간 뒤까지" },
   { airport: "나리타", terminal: "제2터미널", company: "Japan Wireless", counter: "JAL ABC 카운터, 본관 1층", hours: "06:30부터 마지막 도착편 1시간 뒤까지" },
   { airport: "나리타", terminal: "제2터미널", company: "Ninja WiFi", counter: "Ninja WiFi 수령 카운터", hours: "07:00~21:00" },
   { airport: "나리타", terminal: "제3터미널", company: "Sakura Mobile", counter: "카운터 없음. 제2터미널에서 수령(도보 8~10분 또는 무료 셔틀)", hours: "—" },
@@ -245,7 +245,7 @@ const counterRows = [
 const faqItems: FaqItem[] = [
   {
     q: "일본 포켓와이파이 대여 비용은 얼마인가요?",
-    a: `무제한 모바일 데이터 기준으로 하루 ${SAKURA_DAY_LOW}~${NINJA_DAY}(세금 포함)입니다. 7일 대여는 Sakura Mobile이 ${SAKURA_7}(하루 ${perDay(SAKURA_PRICES[1])}), Japan Wireless가 배송료 ¥500를 포함해 ${JW_7}(하루 ${perDay(JW_PRICES[1])}), Ninja WiFi가 하루 ${NINJA_DAY}로 일주일에 ${NINJA_7}입니다(각 업체 공식 사이트, ${OFFICIAL_CHECKED_LABEL} 확인). 요금은 1인당이 아니라 라우터 1대당입니다.`,
+    a: `무제한 모바일 데이터 기준으로 하루 ${SAKURA_DAY_LOW}~${NINJA_DAY}(세금 포함)입니다. 7일 대여는 Sakura Mobile이 ${SAKURA_7}(하루 ${perDay(SAKURA_PRICES[1])}), Japan Wireless가 배송료 ¥500을 포함해 ${JW_7}(하루 ${perDay(JW_PRICES[1])}), Ninja WiFi가 하루 ${NINJA_DAY}으로 일주일에 ${NINJA_7}입니다(각 업체 공식 사이트, ${OFFICIAL_CHECKED_LABEL} 확인). 요금은 1인당이 아니라 라우터 1대당입니다.`,
   },
   {
     q: "나리타, 하네다, 간사이에서 포켓와이파이는 어디서 받나요?",
@@ -253,7 +253,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "일본에서 포켓와이파이는 어떻게 반납하나요?",
-    a: `Sakura Mobile과 Japan Wireless는 선불 반납 봉투를 보내 줍니다. 공항 출발 로비의 보안 검색대 앞에 있는 우체통을 포함해 일본 우체통 어디에나 넣으면 되며, Sakura Mobile은 마지막 날 자정까지, Japan Wireless는 다음 날 정오까지입니다. 클룩의 ${AIRPORT.name}는 공항 카운터에 반납하고, 간사이 제1터미널에는 반납함도 있습니다(공식 사이트와 클룩 상품 페이지).`,
+    a: `Sakura Mobile과 Japan Wireless는 선불 반납 봉투를 보내 줍니다. 공항 출발 로비의 보안 검색대 통과 전 구역에 있는 우체통을 포함해 일본 우체통 어디에나 넣으면 되며, Sakura Mobile은 마지막 날 자정까지, Japan Wireless는 다음 날 정오까지입니다. 클룩의 ${AIRPORT.name}는 공항 카운터에 반납하고, 간사이 제1터미널에는 반납함도 있습니다(공식 사이트와 클룩 상품 페이지).`,
   },
   {
     q: "무제한 포켓와이파이는 정말 무제한인가요?",
@@ -261,7 +261,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "일본 여행에는 포켓와이파이와 eSIM 중 어느 쪽이 더 낫나요?",
-    a: `eSIM을 지원하는 휴대폰으로 혼자 또는 둘이 여행한다면 eSIM이 더 낫습니다. Simbye의 ${SIMBYE_WEEK_DAYS}일 무제한 요금제는 할인 코드 적용 시 ${SIMBYE_WEEK_PRICE}(${pricesCheckedAt} 확인)로, 7일 Sakura Mobile 라우터 ${SAKURA_7}보다 저렴하고 받거나 충전하거나 반납할 것이 없습니다. 3명 이상 또는 기기 3대 이상이 함께 쓰거나 휴대폰이 eSIM을 지원하지 않는다면 포켓와이파이가 더 낫습니다.`,
+    a: `eSIM을 지원하는 휴대폰으로 혼자 또는 둘이 여행한다면 eSIM이 더 낫습니다. Simbye의 ${SIMBYE_WEEK_DAYS}일 무제한 요금제는 할인 코드 적용 시 ${SIMBYE_WEEK_PRICE}(${pricesCheckedAt} 확인)로, 7일 Sakura Mobile 라우터 ${SAKURA_7}보다 저렴하고 받거나 충전하거나 반납할 것이 없습니다. 3명 이상이 함께 쓰거나 기기 3대 이상을 연결하거나 휴대폰이 eSIM을 지원하지 않는다면 포켓와이파이가 더 낫습니다.`,
   },
 ];
 
@@ -333,7 +333,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             일본 포켓와이파이 대여 요금은 무제한 모바일 데이터 기준 하루 {SAKURA_DAY_LOW}(Sakura Mobile, 14일 {SAKURA_14})부터 하루{" "}
             {NINJA_DAY}(Ninja WiFi)까지이며 세금이 포함된 금액입니다. 7일 대여는 각 업체 공식 사이트에서 {SAKURA_7}~{NINJA_7}입니다
             ({OFFICIAL_CHECKED_LABEL} 확인). 출국 전에 온라인으로 예약하고 나리타, 하네다, 간사이 공항 카운터에서 라우터를 받거나
-            호텔로 배송받습니다. 반납은 선불 봉투를 일본 우체통에 넣으면 되며, 공항에도 보안 검색대 앞에 우체통이 있습니다. Ninja
+            호텔로 배송받습니다. 반납은 선불 봉투를 일본 우체통에 넣으면 되며, 공항에도 보안 검색대 통과 전 구역에 우체통이 있습니다. Ninja
             WiFi는 공항 카운터에 반납합니다.
           </p>
           <p className={styles.bodyText}>
@@ -406,7 +406,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             <a href={JW_RATES_SRC} {...extLink}>japan-wireless.com/en/pocket-wifi</a>(공항 수령 기준 주문 페이지의 7일 합계, 배송료
             ¥500 포함. 사이트 표시 요금은 하루 {JW_FROM}부터), <a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 카운터 목록</a>,{" "}
             <a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a>과{" "}
-            <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 공항 카운터</a>(검색 색인으로 확인, {NINJA_CHECKED}). 하루 요금은 7일
+            <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 공항 카운터</a>(검색 결과에 표시된 정보로 확인, {NINJA_CHECKED}). 하루 요금은 7일
             합계를 7로 나눈 금액입니다. 클룩 와이파이 2개 상품의 연결 대수, 모바일 데이터, 반납 방법은 클룩 상품 페이지 기준입니다
             ({SPECS_CHECKED} 확인). 클룩 대여 요금은 날짜와 통화에 따라 달라지므로 여기에 표시하지 않습니다. &ldquo;—&rdquo;는 업체
             공식 페이지에 나와 있지 않다는 뜻입니다.
@@ -434,7 +434,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             Sakura Mobile 포켓와이파이는 일주일에 {SAKURA_7}, 5일에 {SAKURA_5}, 2주에 {SAKURA_14}입니다(세금 포함). Japan Wireless는
             배송료를 포함해 일주일 {JW_7}, 2주 {JW_14}이고, Ninja WiFi 무제한 요금제는 하루 {NINJA_DAY}로 일주일에 {NINJA_7}입니다.
-            요금은 1인당이 아니라 라우터 1대 기준이므로, 휴대폰 1대가 쓰든 기기 15대가 쓰든 합계는 같습니다. 몇 명부터 라우터가 더
+            요금은 1인당이 아니라 라우터 1대 기준이므로, 휴대폰 1대를 연결하든 기기 15대를 연결하든 합계는 같습니다. 몇 명부터 라우터가 더
             저렴한지는{" "}
             <Link href="/guides/esim/japan-esim-family-group" style={linkStyle}>
               가족, 단체 여행 가이드(영어)
@@ -468,10 +468,10 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {OFFICIAL_CHECKED}. Sakura Mobile은 <a href={SAKURA_SRC} {...extLink}>가격 시뮬레이터</a>의 세금 포함 합계이며,
+            최종 확인: {OFFICIAL_CHECKED}. Sakura Mobile은 <a href={SAKURA_SRC} {...extLink}>요금 계산기</a>의 세금 포함 합계이며,
             정가({SAKURA_PRICES.map((p) => `${p.days}일 ${yen(p.regular)}`).join(", ")}, 세금 별도)에 장기 할인을 적용한 금액입니다. 엔화
             결제만 가능하고, 2대 이상 빌리면 10% 할인되며, 수령 3일 전 이후에 호텔이나 자택 배송을 주문하면 배송료가 붙습니다.
-            Japan Wireless는 공항 수령 기준으로 주문 페이지가 표시하는 합계이며 세금과 배송료 ¥500를 포함하고 선택 보상 플랜은
+            Japan Wireless는 공항 수령 기준으로 주문 페이지가 표시하는 합계이며 세금과 배송료 ¥500을 포함하고 선택 보상 플랜은
             포함하지 않습니다. 보상 플랜 없이 라우터와 SIM을 분실하면 ¥40,000이 청구됩니다(
             <a href={JW_RATES_SRC} {...extLink}>japan-wireless.com</a>). Ninja WiFi는{" "}
             <a href={NINJA_PLAN_SRC} {...extLink}>ninjawifi.com/en/plan</a>(Infinite Unlimited, SoftBank, 하루 {NINJA_DAY} 세금 포함,{" "}
@@ -518,13 +518,13 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             <a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 카운터</a>(하네다 주문은 Ninja WiFi 카운터에서 전달하며, 간사이 카운터
             운영 시간은 명확히 나와 있지 않음),{" "}
             <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 공항 카운터</a>(검색 색인. 페이지마다 운영 시간이 다르게 나와 있는
-            곳이 있으므로 이용 날짜의 카운터 페이지를 확인하세요). 반납용 우체통은 출발 로비의 보안 검색대 앞에 있습니다.
+            곳이 있으므로 이용 날짜의 카운터 페이지를 확인하세요). 반납용 우체통은 출발 로비의 보안 검색대 통과 전 구역에 있습니다.
           </p>
           <div className={styles.stepsList}>
             {[
               {
                 title: "도착 후가 아니라 출국 전에 예약",
-                desc: "호텔 배송은 여행자보다 먼저 도착해야 하고, 예약 없이 공항 카운터에서 빌리면 남은 기기가 있는지에 따라 달라집니다. Sakura Mobile은 수령 3일 전까지 수령일이나 배송일을 바꿀 수 있습니다. 도착 로비에서 처리할 일이 아닙니다.",
+                desc: "호텔 배송은 여행자보다 먼저 도착해야 하고, 예약 없이 공항 카운터에서 빌리면 남은 기기가 있는지에 따라 달라집니다. Sakura Mobile은 수령 3일 전까지 수령일이나 배송일을 바꿀 수 있습니다. 일본에 도착하기 전에 예약을 마쳐 두세요.",
               },
               {
                 title: `공항 카운터: ${AIRPORT.name}`,
@@ -540,11 +540,11 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
               },
               {
                 title: "우편 반납",
-                desc: "배송 상품에는 선불 반납 봉투가 함께 오며, 일본 우체통 어디에나 넣으면 됩니다. 마지막 날 아침에 우체통에 넣고 공항까지 아무것도 반납할 필요 없이 이동할 수 있습니다. 이 종류의 상품에서 가장 덜 알려진 장점입니다.",
+                desc: "배송 상품에는 선불 반납 봉투가 함께 오며, 일본 우체통 어디에나 넣으면 됩니다. 마지막 날 아침에 우체통에 넣고 공항까지 아무것도 반납할 필요 없이 이동할 수 있습니다. 호텔 배송형 상품의 잘 알려지지 않은 장점입니다.",
               },
               {
                 title: "휴대폰처럼 매일 충전",
-                desc: `두 상품 모두 배터리 시간을 ${BATTERY(AIRPORT.batteryHours)}으로 안내하며, 100%에서 출발해야 하루 관광을 버틸 수 있습니다. 두 상품 모두 보조배터리가 포함되어 있으니 꼭 쓰세요. 라우터 배터리가 떨어지면 연결된 모든 기기가 한꺼번에 인터넷이 끊깁니다.`,
+                desc: `두 상품 모두 배터리 시간을 ${BATTERY(AIRPORT.batteryHours)}으로 안내하며, 100% 충전한 상태로 출발해야 하루 관광 동안 쓸 수 있습니다. 두 상품 모두 보조배터리가 포함되어 있으니 꼭 쓰세요. 라우터 배터리가 떨어지면 연결된 모든 기기가 한꺼번에 인터넷이 끊깁니다.`,
               },
             ].map((step, i) => (
               <div key={i} className={styles.stepCard}>
@@ -590,7 +590,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             <a href="https://tokyo-haneda.com/en/" {...extLink}>하네다</a>,{" "}
             <a href="https://www.kansai-airport.or.jp/en/" {...extLink}>간사이</a>
             ) 기준이며 {AIRPORTS_CHECKED}에 확인했습니다. 나리타 페이지에는 업데이트 날짜가 없으므로 카운터 운영 시간을 항공편
-            시간과 비교해 보세요. 모든 카운터가 보안 검색대 앞에 있어, 카운터에 반납한다면 보안 검색 전에 반납해야 합니다. 같은
+            시간과 비교해 보세요. 모든 카운터가 보안 검색대 통과 전 구역에 있어, 카운터에 반납한다면 보안 검색 전에 반납해야 합니다. 같은
             공항의 선불 SIM 카드는{" "}
             <Link href="/ko/guides/esim/japan-airport-sim-cards" style={linkStyle}>
               나리타 공항 유심, 하네다 공항 유심
@@ -609,7 +609,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             {HOTEL.maxDevices}대에 {BATTERY(AIRPORT.batteryHours)}입니다.
           </p>
           <p className={styles.bodyText}>
-            <strong>사람 수가 아니라 기기 수를 세세요.</strong> 일본 대여 라우터는 &ldquo;최대 10대&rdquo;라는 말이 워낙 자주 나와
+            <strong>이용 인원보다 연결할 기기 수를 확인하세요.</strong> 일본 대여 라우터는 &ldquo;최대 10대&rdquo;라는 말이 워낙 자주 나와
             모든 상품이 그런 것처럼 여겨지지만 사실이 아닙니다. 휴대폰 2대, 태블릿, 노트북을 가진 커플은 이미 4대이고, 4인 가족은
             보통 6~7대입니다. 기기 수가 라우터의 최대 연결 대수에 가깝다면 여유 있는 상품을 예약하세요.
           </p>
@@ -784,7 +784,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             </Link>
             에서 살 업체를 고를 수 있고,{" "}
             <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
-              일본 eSIM 가격 추적(영어)
+              일본 eSIM 요금 비교(영어)
             </Link>
             에서 라우터와 비교할 eSIM의 하루 가격을 볼 수 있습니다. 휴대폰이 eSIM을 지원하는지 모르겠다면{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>
@@ -794,7 +794,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             <Link href="/ko/guides/esim/sakura-mobile-review" style={linkStyle}>
               사쿠라 모바일 후기
             </Link>
-            에서 여행용 SIM 카드, eSIM, 포켓와이파이를 함께 파는 업체를 다룹니다. 여행이 아니라 일본에서 집을 구해 산다면 홈 라우터나
+            에서 여행용 SIM 카드, eSIM, 포켓와이파이를 함께 파는 업체를 다룹니다. 여행이 아니라 일본에 거주하며 집을 구한다면 홈 라우터나
             광회선의 월 요금은{" "}
             <Link href="/guides/esim/japan-home-internet-for-foreigners" style={linkStyle}>
               외국인을 위한 일본 인터넷(영어)
@@ -828,7 +828,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>라우터와 eSIM 사이에서 아직 고민 중인가요?</h2>
             <p className={styles.ctaBannerDesc}>
-              일행이 나눠 내는 정액 요금과, 1인당 더 저렴하고 들고 다닐 것이 없는 요금제. 비교 페이지에서 두 금액을 모두
+              일행이 나눠 내는 포켓와이파이 정액 요금과, 1인당 더 저렴하고 따로 들고 다닐 기기가 없는 eSIM. 비교 페이지에서 두 금액을 모두
               계산했습니다.
             </p>
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={styles.ctaBannerBtn}>

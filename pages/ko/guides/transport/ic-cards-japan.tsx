@@ -247,7 +247,7 @@ const passRows = [
   { option: "도쿄 서브웨이 티켓 72시간", price: "성인 ¥2,000 / 어린이 ¥1,000", breakeven: "하루 약 4회 이상 이용하면 더 저렴", note: "3일 동안 여행하는 사람 대부분이 더 저렴하게 이용할 수 있는 종류" },
   { option: "도쿄 메트로 24시간권", price: "성인 ¥700 / 어린이 ¥350", breakeven: "24시간 안에 도쿄 메트로를 약 4회 이상 이용하면 더 저렴", note: "도쿄 메트로 노선만, 도에이는 불가. 누구나 도쿄 메트로 발매기에서 구매 가능" },
   { option: "오사카 엔조이 에코 카드(1일권)", price: "평일 ¥820, 주말 ¥620, 어린이는 요일과 관계없이 ¥310", breakeven: "¥240(2구) 운임으로 3~4회 이상 이용하면 더 저렴", note: `오사카 메트로와 오사카 시티버스. ${OSAKA_CHECKED} 확인` },
-  { option: "오사카 주유패스 1일권", price: "¥3,500(2일권 ¥5,000)", breakeven: "승차만으로는 본전을 따질 수 없고 유료 시설 3곳 이상을 방문해야 더 저렴", note: "교통과 약 40개 시설 무료 입장. 가격은 2026년 11월 9일 osaka-amazing-pass.com에서 확인" },
+  { option: "오사카 주유패스 1일권", price: "¥3,500(2일권 ¥5,000)", breakeven: "승차 횟수만으로는 더 저렴한지 판단할 수 없고 유료 시설 3곳 이상을 방문해야 더 저렴", note: "교통과 약 40개 시설 무료 입장. 가격은 2026년 11월 9일 osaka-amazing-pass.com에서 확인" },
 ];
 
 const dayRows = [
@@ -264,7 +264,7 @@ const whereRows = [
   { place: "열차와 지하철", works: "가능", note: "2013년 3월 23일부터 상호 이용하는 10종 카드(Kitaca, PASMO, Suica, TOICA, manaca, ICOCA, PiTaPa, SUGOCA, nimoca, Hayakaken)의 이용 지역에서 JR, 도쿄 메트로, 도에이, 오사카 메트로, 교토 지하철, 사철" },
   { place: "버스", works: "교통카드 이용 지역에서 가능", note: "도쿄, 오사카, 교토의 시내버스. 버스 안에서 충전하면 잔액 한도는 ¥10,001" },
   { place: "편의점", works: "가능", note: "세븐일레븐은 신용카드, 체크카드, QR 코드 결제 앱과 함께 교통카드 전자화폐를 결제 수단으로 안내" },
-  { place: "자동판매기", works: "IC 마크가 있는 곳", note: "코카콜라의 멀티 머니 자동판매기는 10종 카드를 모두 안내하지만, 실제로 받는 카드는 기기마다 다름" },
+  { place: "자동판매기", works: "IC 마크가 있는 곳", note: "여러 전자화폐를 받는 코카콜라 자동판매기는 10종 카드를 모두 안내하지만, 실제로 쓸 수 있는 카드는 기기마다 다름" },
   { place: "코인 로커", works: "IC 마크가 있는 곳에서 가능", note: "JR 동일본: 카드로 요금을 내고 카드가 열쇠 역할도 함. 현금과 나누어 낼 수 없음" },
   { place: "택시", works: "대도시에서는 많은 곳", note: "도쿄의 km 택시는 Suica, PASMO, ICOCA 등 10종을 안내" },
   { place: "신칸센과 지정석 특급", works: "운임만", note: "특급권이나 좌석 지정권은 따로 사야 하므로 개찰구를 통과하는 것만으로는 좌석을 살 수 없음" },
@@ -338,7 +338,7 @@ const passPaths: KlookPath[] = [
   },
   {
     label: "오사카 주유패스(1일권 / 2일권)",
-    why: "오사카 메트로와 오사카 시티버스에 40곳 이상의 입장이 포함됩니다. 교통카드와 비교할 수 없는 입장료 부분이 이 패스의 가치입니다.",
+    why: "오사카 메트로와 오사카 시티버스에 40곳 이상의 입장이 포함됩니다. 교통카드에는 없는 시설 무료 입장이 이 패스의 장점입니다.",
     cta: "오사카 주유패스 보기 →",
     url: OSAKA_AMAZING_URL,
   },
@@ -404,7 +404,7 @@ const payBeforeLand: KlookTripPrepItem[] = [
   withKlookLocale(icCardsPayBeforeLand[0], LOCALE, {
     label: "도쿄 서브웨이 티켓(24 / 48 / 72시간)",
     ctaLabel: "서브웨이 티켓 보기 →",
-    why: "도쿄 메트로와 도에이를 24, 48, 72시간 동안 무제한으로 탈 수 있습니다. 교통카드로는 운임에 상한을 둘 수 없고, 이 패스로는 JR을 탈 수 없으므로 야마노테선은 교통카드로 결제합니다.",
+    why: "도쿄 메트로와 도에이를 24, 48, 72시간 동안 무제한으로 탈 수 있습니다. 교통카드에는 운임 상한이 없고, 이 패스로는 JR을 탈 수 없으므로 야마노테선은 교통카드로 결제합니다.",
   }),
   withKlookLocale(icCardsPayBeforeLand[1], LOCALE, {
     label: "게이세이 스카이라이너 승차권",
@@ -443,7 +443,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "해외 발급 카드로 아이폰에 Suica를 추가할 수 있나요?",
-    a: `네. 아이폰 7 이상에서는 지갑 앱(추가 → 교통카드 → Suica → 새 카드 추가)에서 보증금 ¥500 없이 새 Suica를 추가하고, Apple Pay에 등록한 결제 카드로 충전할 수 있습니다. 여행자용 JR 동일본 Welcome Suica Mobile 앱(iOS 17.2 이상, 180일, 환불 없음)도 'Apple Pay에 등록한 신용카드로' 충전하며, 앱에 카드 정보를 입력하지 않습니다. JR 동일본과 Apple 모두 어떤 해외 발급 카드 브랜드를 받는지 공개하지 않으므로 대비용으로 엔화 현금을 조금 준비하세요. 실물 Suica는 현금으로만 충전할 수 있습니다. 일본 밖에서 산 안드로이드 기기에는 대체로 등록할 수 없습니다. ${TODAY} 확인.`,
+    a: `네. 아이폰 7 이상에서는 지갑 앱(추가 → 교통카드 → Suica → 새 카드 추가)에서 보증금 ¥500 없이 새 Suica를 추가하고, Apple Pay에 등록한 결제 카드로 충전할 수 있습니다. 여행자용 JR 동일본 Welcome Suica Mobile 앱(iOS 17.2 이상, 180일, 환불 없음)도 'Apple Pay에 등록한 신용카드로' 충전하며, 앱에 카드 정보를 입력하지 않습니다. JR 동일본과 Apple 모두 어떤 해외 발급 카드 브랜드를 받는지 공개하지 않으므로 대비용으로 엔화 현금을 조금 준비하세요. 실물 Suica는 현금으로만 충전할 수 있습니다. 일본 외 국가에서 산 안드로이드 기기에는 대부분 등록할 수 없습니다. ${TODAY} 확인.`,
   },
   {
     q: "교통카드 보증금은 돌려받을 수 있나요?",
@@ -545,7 +545,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             <strong>
               Suica(스이카), PASMO(파스모), ICOCA(이코카), TOICA(토이카)는 모두 같은 전국 네트워크에서 사용할 수
-              있습니다. 상호 이용하는 10개 교통카드 이용 지역의 열차, 지하철, 버스와 IC 마크가 있는 매장에서 결제할 수
+              있습니다. 상호 이용하는 10종 교통카드의 이용 지역의 열차, 지하철, 버스와 IC 마크가 있는 매장에서 결제할 수
               있으므로, 아이폰이라면 지갑 앱에 1장을 추가하고(보증금 없음), 그렇지 않다면 나리타나 하네다에 도착해 Welcome
               Suica나 TOURIST PASMO를, 간사이 공항에서는 ICOCA를 사면 됩니다.
             </strong>{" "}
@@ -719,7 +719,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
         {/* Next step: the localized counterpart of the English page's <NextStepCards /> set (lib/next-step.ts). */}
         <section className={styles.bodySection} data-placement={NEXT_STEP_PLACEMENT}>
           <span className={styles.sectionLabel}>다음 단계</span>
-          <h2 className={styles.sectionTitle}>처음 개찰구를 통과하기 전에: 공항 구간과 지하철</h2>
+          <h2 className={styles.sectionTitle}>첫 승차 전에: 공항 구간과 지하철</h2>
           <p className={styles.bodyText}>
             교통카드는 탈 때마다 결제합니다. 아래는 승차권으로 미리 사 두면 좋은 구간과, 교통카드를 가장 많이 쓸 노선
             근처의 숙소입니다.
@@ -764,14 +764,14 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             때 개찰구 리더기에 대면 운임이 차감되므로, 운임표를 읽거나 승차권을 사거나 동전을 찾을 필요가 없습니다.
           </p>
           <p className={styles.bodyText}>
-            정의보다 중요한 점은 네트워크를 고를 필요가 사실상 없다는 것입니다. Kitaca, PASMO, Suica, TOICA, manaca, ICOCA,
+            무엇보다 이용 지역에 따라 카드를 고를 필요가 사실상 없다는 점이 중요합니다. Kitaca, PASMO, Suica, TOICA, manaca, ICOCA,
             PiTaPa, SUGOCA, nimoca, Hayakaken 10종은 2013년 3월 23일부터 상호 이용되므로, 나리타에서 산 Suica로 후쿠오카의
             개찰구를, 간사이 공항에서 산 ICOCA로 도쿄의 개찰구를 통과할 수 있습니다. 고를 것은 <em>카드의 종류</em>입니다.
             반납할 수 있는 보증금 ¥500 카드, 반납할 수 없는 28일짜리 여행자용 카드, 또는 스마트폰에만 있는 카드입니다.
           </p>
           <p className={styles.bodyText}>
             개찰구 밖에서는 IC 마크가 있는 매장에서 결제할 수 있습니다. 세븐일레븐은 신용카드, QR 코드 결제와 함께 교통카드
-            전자화폐를 안내하고, 코카콜라의 멀티 머니 자동판매기는 10종 카드를 모두 안내하며, 도쿄의 km 택시도 10종의 IC
+            전자화폐를 안내하고, 여러 전자화폐를 받는 코카콜라 자동판매기는 10종 카드를 모두 안내하며, 도쿄의 km 택시도 10종의 IC
             브랜드를 안내합니다. 다만 코카콜라는 받는 카드가 기기마다 다르다고 분명히 밝히고 있습니다. 신용카드로 같은
             결제를 할 수 있는 곳과 없는 곳은{" "}
             <Link href="/guides/money/contactless-payment-japan" style={linkStyle}>
@@ -802,7 +802,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             가격은 보증금 포함 ¥1,000이며, Suica도 JR 동일본 발매기에서 같은 방식으로 판매합니다.
           </p>
           <p className={styles.bodyText}>
-            실제 차이는 어디에 있느냐입니다. <strong>Suica</strong>는 Suica 이용 지역의 JR 동일본 발매기에서 팔기 때문에 JR
+            실제 차이는 어디서 파느냐입니다. <strong>Suica</strong>는 Suica 이용 지역의 JR 동일본 발매기에서 팔기 때문에 JR
             노선으로 도착하면 Suica를 사게 됩니다. <strong>PASMO</strong>는 PASMO 협의회 사업자(도쿄 메트로, 도에이, 사철,
             버스 회사)가 판매하며 판매처가 사업자마다 다르므로, PASMO 공식 사이트도 각 사업자의 페이지를 확인하라고
             안내합니다. <strong>ICOCA</strong>는 JR 서일본의 카드로, JR 서일본이 간사이 공항 도착 여행자에게 안내하는
@@ -835,7 +835,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             네. ICOCA, Suica, PASMO, TOICA는 2013년 3월 23일에 시작된 상호 이용 제도의 10종 카드에 속하므로, 간사이 공항에서
             산 ICOCA로 JR 동일본, 도쿄 메트로, 도에이, 도쿄의 버스를 탈 수 있고, 나리타에서 산 Suica로도 오사카 메트로, 교토
-            지하철, 교토 시버스, JR 서일본을 탈 수 있습니다. {CHECKED} 확인.
+            지하철, 교토 시내버스, JR 서일본을 탈 수 있습니다. {CHECKED} 확인.
           </p>
           <p className={styles.bodyText}>
             제한은 두 가지입니다. 한 번의 승차로 한 교통카드 이용 지역에서 다른 지역으로 넘어갈 수 없으므로 도쿄에서
@@ -869,7 +869,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             조건도 거의 같습니다. JR 도카이는 TOICA를 1종류만 ¥2,000에 판매하며 그중 ¥500이 보증금이므로 카드 잔액은
             ¥1,500입니다. JR 서일본은 간사이 공항역 매표소에서 여행자 디자인 ICOCA를 ¥500 포함 ¥2,000에, 외국 여권 소지자에게
             1인 1장 판매합니다. TOICA 환불은 잔액에서 ¥220을 뺀 금액과 보증금 ¥500(잔액이 ¥220 이하이면 ¥500만)으로 ICOCA와
-            같은 계산입니다. 스마트폰에서는 두 카드가 합쳐졌습니다. 2026년 3월 17일부터 지갑 앱에 추가하거나 모바일 ICOCA
+            같은 계산입니다. 스마트폰에서는 두 카드가 하나로 통합되었습니다. 2026년 3월 17일부터 지갑 앱에 추가하거나 모바일 ICOCA
             앱에서 발급한 TOICA는 JR 서일본이 운영하는 &lsquo;ICOCA(TOICA 모델)&rsquo;가 되며, 지갑 앱의 ICOCA는 지갑
             앱으로 환불할 수 없습니다. 도착한 공항이나 역에서 파는 카드를 사면 됩니다. 간사이에 도착하면 ICOCA, 나고야에서
             시작하면 TOICA입니다.
@@ -899,7 +899,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             아이폰에서는 실물 카드가 없어도 지갑 앱에서 새 카드를 만들 수 있습니다. Apple의 안내 순서는 추가 → 교통카드 →{" "}
-            <strong>Suica, PASMO, ICOCA 또는 TOICA</strong> 선택 → 새 카드 추가 → 금액 선택입니다. 반납할 카드가 없으므로
+            <strong>Suica, PASMO, ICOCA 또는 TOICA</strong> 선택 → 새 카드 추가 → 금액 선택입니다. 실물 카드를 받지 않으므로
             보증금 ¥500이 없고, 휴대폰 잠금을 풀지 않고 개찰구를 통과할 수 있는 익스프레스 모드는 처음 추가한 교통카드에
             자동으로 켜지며 한 번에 1장에만 설정됩니다. 안드로이드는 도착 후가 아니라 출발 전에 확인하세요. PASMO는 일본 밖에서
             산 기기는 대체로 호환되지 않는다고 안내하며, Welcome Suica Mobile은 JR 동일본이 2027년 상반기에 계획한 삼성 갤럭시
@@ -932,7 +932,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             패스로는 이 비용을 결제할 수 없습니다.
           </p>
           <p className={styles.bodyText}>
-            가격 차이가 커서 고민할 필요가 없습니다. 전국용 보통차 7일권은 온라인 구매 시 ¥50,000, 해외 판매처의 교환권은
+            교통카드 비용은 JR 패스 가격에 비하면 매우 작으므로 고민할 필요가 없습니다. 전국용 일반실 7일권은 온라인 구매 시 ¥50,000, 해외 판매처의 교환권은
             ¥53,000이며({PASS_CHECKED} 확인), 함께 쓸 교통카드는 돌려받는 보증금 ¥500이면 됩니다.{" "}
             <Link href="/guides/transport/jr-pass-guide" style={linkStyle}>
               JR 패스 가이드(영어)
@@ -989,7 +989,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
                   <tr>
                     <th>선택지</th>
                     <th>가격</th>
-                    <th>몇 회 이상 타야 이득인지</th>
+                    <th>몇 회 이상 타면 더 저렴한지</th>
                     <th>이용 범위</th>
                   </tr>
                 </thead>
@@ -1191,7 +1191,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>출국 전에</span>
           <h2 className={styles.sectionTitle}>교통카드 보증금은 돌려받을 수 있나요?</h2>
           <p className={styles.bodyText}>
-            Suica, PASMO, ICOCA, TOICA 카드는 돌려받을 수 있습니다. ¥500과, 잔액에서 ¥220을 뺀 금액이 환불됩니다. 보증금이
+            Suica, PASMO, ICOCA, TOICA 카드는 반납할 수 있습니다. 보증금 ¥500과, 잔액에서 수수료 ¥220을 뺀 금액이 환불됩니다. 보증금이
             없는 Welcome Suica와 TOURIST PASMO는 환불되지 않습니다. {TODAY} 확인.
           </p>
           <p className={styles.bodyText}>
@@ -1202,7 +1202,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             뺀 금액과 ¥500)으로 반납할 수 있습니다. {TODAY} 확인.
           </p>
           <p className={styles.bodyText}>
-            Welcome Suica, Welcome Suica Mobile, TOURIST PASMO는 반납할 것이 없습니다. 보증금을 받지 않았고 어느 카드도 남은
+            Welcome Suica, Welcome Suica Mobile, TOURIST PASMO는 반납할 필요가 없습니다. 보증금을 받지 않았고 어느 카드도 남은
             금액을 환불하지 않습니다. 실물 카드 2종은 구매 후 28일(앱은 180일)이 지나면 사용할 수 없으므로, 27일째에 충전한
             금액은 모두 쓸 생각으로 충전해야 합니다. 대신 마지막 날 아침에 환불 창구에서 줄을 서지 않아도 됩니다.
           </p>

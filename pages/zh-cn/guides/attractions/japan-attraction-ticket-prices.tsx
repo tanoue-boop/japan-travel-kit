@@ -160,7 +160,7 @@ const MAJOR_ROWS: MajorRow[] = [
     href: "/guides/attractions/tokyo-disney-tickets",
     ticket: "一日护照，可进入一个园区",
     adult: "按日期 ¥8,900–¥12,400",
-    bookAhead: "需要。每个日期提前 2 个月于日本时间 14:00 开售",
+    bookAhead: "需要。各日期的门票均提前 2 个月于日本时间 14:00 开售",
     sellsOut: "可能售罄。热门日期会售罄，最高票价 ¥12,400 的日期是 2026 年 12 月 12 日、19 日、25 日和 26 日",
     sameDay: "不能。入口不售票",
     klookUrl: K(tokyoDisneyOneDayPassport.url),
@@ -183,7 +183,7 @@ const MAJOR_ROWS: MajorRow[] = [
     ticket: "O-Sanpo Day Pass Standard",
     adult: "平日 ¥3,300／周末 ¥3,800",
     bookAhead: "需要。每月 10 日日本时间 14:00 开售两个月后整月的门票",
-    sellsOut: "会。每次开售后各日期都会售罄",
+    sellsOut: "会。每次开售后，各日期的门票都会售罄",
     sameDay: "不能。园内不售票",
     klookUrl: K(ghibliParkTicket.url),
     klookLabel: "吉卜力公园门票",
@@ -206,7 +206,7 @@ const MAJOR_ROWS: MajorRow[] = [
     adult: "¥3,800 起（按日期浮动）",
     bookAhead: "需要。出行日期确定后就买",
     sellsOut: "可能售罄。teamLab 也说明入场时段可能售罄",
-    sameDay: "仅在网上、尚有剩余时段时可买。现场不售票",
+    sameDay: "仅在网上仍有剩余名额时可购票，现场不售票",
     klookUrl: K(teamlabPlanetsTicketUrl),
     klookLabel: "teamLab Planets 门票",
   },
@@ -295,7 +295,7 @@ const ONLINE_VS_GATE = [
   { name: "teamLab 无界", online: "¥3,400 起", gate: "网上票价 + ¥200", diff: "网上便宜 ¥200" },
   { name: "东京塔 Top Deck Tour", online: "¥3,300", gate: "¥3,500", diff: "网上便宜 ¥200" },
   { name: "东京塔 Main Deck", online: "¥1,500", gate: "¥1,500", diff: "票价相同" },
-  { name: "东京迪士尼、USJ、吉卜力公园、teamLab Planets", online: "指定日期票", gate: "入口不售票", diff: "只能在网上购票才能入场" },
+  { name: "东京迪士尼、USJ、吉卜力公园、teamLab Planets", online: "指定日期票", gate: "入口不售票", diff: "必须在网上购票方可入场" },
 ];
 
 const MAJOR_SOURCES = [
@@ -320,12 +320,12 @@ const PREBOOK_ROWS = [
   {
     answer: "需要，如果你想要特定时段",
     which: "日落时段的涩谷SKY、teamLab 无界、teamLab Biovortex 京都",
-    why: "运营方说明这些指定时段门票可能售罄，京都的门票在周末和节假日尤其容易售罄。只有尚有剩余时段时才能买到当天票。",
+    why: "运营方说明这些指定时段门票可能售罄，京都的门票在周末和节假日尤其容易售罄。只有尚有剩余时段时才能买到当日票。",
   },
   {
     answer: "可选：网上更便宜",
     which: "东京晴空塔（售票柜台加收 ¥500）、涩谷SKY（网上便宜 ¥300）",
-    why: "有当天票，但在现场售票柜台购买更贵。",
+    why: "有当日票，但在现场售票柜台购买更贵。",
   },
   {
     answer: "不需要：直接入场",
@@ -334,7 +334,7 @@ const PREBOOK_ROWS = [
   },
 ];
 
-const ANSWER = `我们在各运营方的官方网站核实了 ${ROW_COUNT} 个日本景点的官方门票价格（其中 ${FRESH} 个核实于 ${AS_OF}）。在 ${S.paidCount} 个收费景点中，成人最低票价的中位数是 ${yen(S.medianAdultYen)}；${S.mustBook.length} 个必须在抵达日本前购票，${S.freeCount} 个免费。`;
+const ANSWER = `我们在各运营方的官方网站核实了 ${ROW_COUNT} 个日本景点的官方门票价格（其中 ${FRESH} 个核实于 ${AS_OF}）。在 ${S.paidCount} 个收费景点中，成人最低票价的中位数是 ${yen(S.medianAdultYen)}；${S.mustBook.length} 个景点必须在抵达日本前购票，${S.freeCount} 个景点免费。`;
 const CITE = `Japan Travel Kit，“日本景点门票价格 2026”，https://www.japan-travel-kit.com${ROUTE}（官方票价核实于 ${d(S.firstChecked)}至${AS_OF}）。`;
 
 /** 通票与单独购票的比较。票价与核实日期与英文版相同。 */
@@ -432,7 +432,7 @@ const BEFORE_BOOKING = [
   {
     title: "先选住宿区域，再选入场时段",
     body:
-      "指定时段门票要能准时到达才有用。teamLab 按 30 分钟一个时段售票，涩谷SKY 售罄的是日落时段。我们的住宿区域攻略按经过各区域的线路进行比较：",
+      "购买指定时段门票后，必须确保能够按时到达。teamLab 按 30 分钟一个时段售票，涩谷SKY 售罄的是日落时段。我们的住宿区域攻略按经过各区域的线路进行比较：",
     links: [
       { href: "/guides/attractions/where-to-stay-in-tokyo", label: "东京住宿区域" },
       { href: "/guides/attractions/where-to-stay-in-osaka", label: "大阪" },
@@ -446,14 +446,14 @@ const BEFORE_BOOKING = [
   },
   {
     title: "确定从机场进市区的方式",
-    body: "抵达日本当天，最容易浪费为这一天买的门票。哪班火车或巴士适合你的抵达时间，请看我们的",
+    body: "抵达日本当天的门票最容易因行程安排而无法使用。哪班火车或巴士适合你的抵达时间，请看我们的",
     links: [{ href: "/guides/transport/tokyo-airport-transfer", label: "东京机场交通攻略" }],
     klook: [{ label: "拼车接送：成田或羽田 → 东京", url: K(tokyoSharedAirportTransfer.url) }],
   },
   {
     title: "出示二维码之前，先准备好手机上网",
     body:
-      "这一页的门票几乎都是手机上的二维码，两家 teamLab 现场完全不售票。所以手机上网是门票的一部分，而不只是方便。",
+      "这一页的门票几乎都是手机上的二维码，两家 teamLab 现场完全不售票。因此，手机上网不仅是为了方便，也是使用这些门票所必需的。",
     links: [{ href: "/guides/esim/best-esim-japan", label: "日本eSIM推荐" }],
     klook: [{ label: "Klook 日本 eSIM", url: K(klookEsim.url) }],
   },
@@ -521,7 +521,7 @@ const A35_EXTRA_COUNT = CITY_TABLES.reduce((n, c) => n + a35ForCity(c.key).lengt
 const TOKYO_DAYS = [
   {
     day: "以免费景点为主的一天",
-    plan: "东京都厅展望室（免费）、新宿御苑 ¥500、东京国立博物馆 ¥1,000、东京地铁通票 24 小时 ¥1,000",
+    plan: "东京都厅观景台（免费）、新宿御苑 ¥500、东京国立博物馆 ¥1,000、东京地铁通票 24 小时 ¥1,000",
     total: "¥2,500",
   },
   {
@@ -535,7 +535,7 @@ const TOKYO_DAYS = [
     total: "¥7,500 起（日落时段 ¥8,200）",
   },
   {
-    day: "东京迪士尼的一天",
+    day: "东京迪士尼一日游",
     plan: "东京迪士尼乐园或迪士尼海洋一日护照，按日期定价",
     total: "¥8,900–¥12,400（仅门票）",
   },
@@ -562,15 +562,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "在东京观光一天要花多少钱？",
-    a: "门票加上 ¥1,000 的东京地铁通票 24 小时券，以免费景点为主的一天（东京都厅展望室、新宿御苑 ¥500、东京国立博物馆 ¥1,000）约 ¥2,500；安排 teamLab Planets（¥3,800 起）和涩谷SKY（¥2,700，日落时段 ¥3,400）等收费景点的一天是 ¥7,000 到 ¥8,200。东京迪士尼的一天仅一日护照就要 ¥8,900–¥12,400。以上不含餐饮、住宿和前往舞滨的车费。",
+    a: "门票加上 ¥1,000 的东京地铁通票 24 小时券，以免费景点为主的一天（东京都厅观景台、新宿御苑 ¥500、东京国立博物馆 ¥1,000）约 ¥2,500；安排 teamLab Planets（¥3,800 起）和涩谷SKY（¥2,700，日落时段 ¥3,400）等收费景点的一天是 ¥7,000 到 ¥8,200。在东京迪士尼游玩一天，仅一日护照就需 ¥8,900–¥12,400。以上不含餐饮、住宿和前往舞滨的车费。",
   },
   {
     q: "哪些日本景点的门票会售罄？",
-    a: "有三类。涩谷SKY 的日落时段在每个日期提前两周于日本时间 00:00 开售后最先售罄。teamLab 的指定时段门票，teamLab 自己也说明可能售罄，Biovortex 京都在周末和节假日尤其容易售罄。吉卜力方面，吉卜力公园每月 10 日日本时间 14:00 开售两个月后整月的门票，吉卜力美术馆现场不售票。东京迪士尼和日本环球影城只售指定日期票，迪士尼入口也不售票，所以买到你那一天的门票就等于能入场。东京塔和东京晴空塔有当天票。",
+    a: "有三类。涩谷SKY 的日落时段在每个日期提前两周于日本时间 00:00 开售后最先售罄。teamLab 的指定时段门票，teamLab 自己也说明可能售罄，Biovortex 京都在周末和节假日尤其容易售罄。吉卜力方面，吉卜力公园每月 10 日日本时间 14:00 开售两个月后整月的门票，吉卜力美术馆现场不售票。东京迪士尼和日本环球影城只售指定日期票，迪士尼入口也不售票，所以买到你那一天的门票就等于能入场。东京塔和东京晴空塔有当日票。",
   },
   {
     q: "日本景点门票需要提前买吗？",
-    a: `大型景点需要。东京迪士尼乐园与迪士尼海洋、日本环球影城、吉卜力公园、吉卜力美术馆和 teamLab Planets 只售指定日期票或入口不售票，请在出发前购票。涩谷SKY 只有日落时段需要提前购票，东京晴空塔提前买便宜 ¥500。本页 ${ROW_COUNT} 个景点中，有 ${S.mustBook.length} 个只售必须在抵达前购买的指定日期或时段门票：${names(S.mustBook)}。${S.noSameDay.length ? `${names(S.noSameDay)}入口完全不售当天票。` : ""}另有 ${attractionPrices.filter((p) => p.booking === "Advised").length} 个因为时段会售罄或网上更便宜而值得提前购票，其余 ${S.noBooking.length} 个可以直接入场。日本环球影城也只售指定日期的 Studio Pass，官方商店日历上的票价按日期为 ¥8,400–¥11,900。`,
+    a: `大型景点需要。东京迪士尼乐园与迪士尼海洋、日本环球影城、吉卜力公园、吉卜力美术馆和 teamLab Planets 只售指定日期票或入口不售票，请在出发前购票。涩谷SKY 只有日落时段需要提前购票，东京晴空塔提前买便宜 ¥500。本页 ${ROW_COUNT} 个景点中，有 ${S.mustBook.length} 个只售必须在抵达前购买的指定日期或时段门票：${names(S.mustBook)}。${S.noSameDay.length ? `${names(S.noSameDay)}入口完全不售当日票。` : ""}另有 ${attractionPrices.filter((p) => p.booking === "Advised").length} 个因为时段会售罄或网上更便宜而值得提前购票，其余 ${S.noBooking.length} 个可以直接入场。日本环球影城也只售指定日期的 Studio Pass，官方商店日历上的票价按日期为 ¥8,400–¥11,900。`,
   },
   {
     q: "2026 年哪些日本景点涨价了？",
@@ -689,7 +689,7 @@ const NEXT_STEP = [
   },
 ];
 
-/** 表格中的一行。没有数值的栏位留空，不做推测。 */
+/** 表格中的一行。没有数值的栏目留空，不做推测。 */
 function PriceRow({ price }: { price: AttractionPrice }) {
   const row = priceRows.find((r) => r.id === price.id)!;
   const L = LOCAL[price.id];
@@ -745,7 +745,7 @@ function PriceRow({ price }: { price: AttractionPrice }) {
       <td style={{ fontSize: "0.8rem" }}>
         {guide && (
           <Guide en={guide} style={{ ...LINK, display: "block" }}>
-            查看攻略 →
+            查查看攻略 →
           </Guide>
         )}
         {L.klook && (
@@ -895,14 +895,14 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
           <span className={styles.sectionLabel}>主要门票</span>
           <h2 className={styles.sectionTitle}>2026 年日本景点门票多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            从东京塔 ¥1,500 到 USJ Studio Pass ¥8,400–¥11,900、东京迪士尼一日护照 ¥8,900–¥12,400，观景台和 teamLab 在两者之间，为 ¥1,800–¥3,800。比票价更影响行程安排的是与购票有关的三栏：是否需要提前购票、是否会售罄、当天入口是否售票。
+            从东京塔 ¥1,500 到 USJ Studio Pass ¥8,400–¥11,900、东京迪士尼一日护照 ¥8,900–¥12,400，观景台和 teamLab 在两者之间，为 ¥1,800–¥3,800。比票价更影响行程安排的是以下三个购票问题：是否需要提前购票、是否会售罄、当天是否可以现场购票。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["景点", "成人（官方）", "提前购票？", "会售罄吗？", "有当天票？", "购票"].map((h) => (
+                    {["景点", "成人（官方）", "提前购票？", "会售罄吗？", "有当日票？", "购票"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -1098,7 +1098,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
           <span className={styles.sectionLabel}>东京一日</span>
           <h2 className={styles.sectionTitle}>在东京观光一天要花多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            看你安排几个收费景点，门票加上地铁 24 小时券，每人约 ¥2,500 到 ¥8,200。东京迪士尼的一天仅一日护照就要 ¥8,900–¥12,400。餐饮和住宿另计，我们在{" "}
+            根据安排的收费景点数量，门票加上地铁 24 小时券，每人约 ¥2,500 到 ¥8,200。在东京迪士尼游玩一天，仅一日护照就需 ¥8,900–¥12,400。餐饮和住宿另计，我们在{" "}
             <Guide en="/guides/money/tokyo-trip-cost" className={tools.inlineLink}>东京旅行费用</Guide>攻略中做了合计。
           </p>
           <div className={styles.tableWrap}>
@@ -1106,7 +1106,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["一天的安排", "门票（成人，官方）", "门票 + 地铁"].map((h) => (
+                    {["一日行程", "门票（成人，官方）", "门票 + 地铁"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -1130,7 +1130,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
             </div>
           </div>
           <p className={styles.bodyText} style={SOURCE_NOTE}>
-            <strong>最近核实日期：{MAJOR_DATE}</strong>（东京塔、东京晴空塔、teamLab、涩谷SKY、东京迪士尼；官方页面列在上方门票表下方）。东京都厅展望室、新宿御苑、东京国立博物馆、墨田水族馆和东京地铁通票，在下方东京表中各有核实日期和官方链接。整趟旅行请看{" "}
+            <strong>最近核实日期：{MAJOR_DATE}</strong>（东京塔、东京晴空塔、teamLab、涩谷SKY、东京迪士尼；官方页面列在上方门票表下方）。东京都厅观景台、新宿御苑、东京国立博物馆、墨田水族馆和东京地铁通票，在下方东京表中各有核实日期和官方链接。整趟旅行请看{" "}
             <Guide en="/guides/money/japan-travel-budget" className={tools.inlineLink}>日本旅行预算</Guide>。{" "}
             <KlookLink href={K(tokyoSubwayTicket.url)} target="_blank" rel={KLOOK_REL} style={ACCENT}>
               在 Klook 查看东京地铁通票 →
@@ -1273,7 +1273,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
               ))}
             </ul>
             <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", margin: "0.75rem 0 0" }}>
-              这里的 Klook 链接是联盟链接，Klook 支付给我们的佣金不会让你多付任何费用。Klook 的价格按日期变动，因此这里不列出，请在商品页面用你的出行日期确认。
+              这里的 Klook 链接是联盟链接，Klook 支付给我们的佣金不会让你多付任何费用。Klook 的价格按日期变动，因此这里不列出，请在商品页面选择你的出行日期后确认。
             </p>
           </div>
         </div>
@@ -1282,7 +1282,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
           <span className={styles.sectionLabel}>如何看表</span>
           <h2 className={styles.sectionTitle}>官方票价与各票价的核实日期</h2>
           <p className={styles.bodyText}>
-            所有金额都是在运营方官方网站（设施本身、寺院或神社、管理公共设施的市或县）核实的官方票价，没有使用购票渠道的价格。每一行都有核实日期和对应页面的链接。运营方没有公布或无法读取页面的栏位，我们不做推测，留空处理。在 {AS_OF}未能重新核实的 {ROW_COUNT - FRESH} 个景点，保留最近一次官方核实的数值，并注明了这一点。
+            所有金额都是在运营方官方网站（景点运营机构、寺院或神社，以及负责管理公共设施的市、县政府）核实的官方票价，未采用第三方购票平台的价格。每一行都有核实日期和对应页面的链接。运营方没有公布或无法读取页面的栏位，我们不做推测，留空处理。在 {AS_OF}未能重新核实的 {ROW_COUNT - FRESH} 个景点，保留最近一次官方核实的数值，并注明了这一点。
           </p>
           <p className={styles.bodyText}>
             「成人」是一般成人门票。按日期定价的 {S.variable.length} 个景点，列出运营方公布的票价范围或最低价格；上方的中位数按每个收费景点的成人最低票价计算。「必须提前购票」表示运营方只提前出售指定日期或时段的门票，「建议提前购票」表示入场时段可能售罄或网上票价更便宜。
@@ -1302,7 +1302,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
           return (
             <Fragment key={city.key}>
               <section id={`${city.key}-ticket-prices`} className={styles.comparisonSection}>
-                <span className={styles.sectionLabel}>{city.label} · {rows.length} 张门票</span>
+                <span className={styles.sectionLabel}>{city.label} · {rows.length} 个景点</span>
                 <h2 className={styles.sectionTitle}>{city.h2}</h2>
                 <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
                   共 {rows.length} 个官方票价{paid.length ? `，成人最低票价 ${yen(Math.min(...paid))}–${yen(Math.max(...paid))}` : ""}
@@ -1317,7 +1317,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
                     <table className={styles.table}>
                       <thead>
                         <tr>
-                          {["景点", "成人（官方）", "儿童", "有当天票？", "提前购票？", "开放时间", "核实日期／出处", "链接"].map((h) => (
+                          {["景点", "成人（官方）", "儿童", "有当日票？", "提前购票？", "开放时间", "核实日期／出处", "链接"].map((h) => (
                             <th key={h}>{h}</th>
                           ))}
                         </tr>
@@ -1326,7 +1326,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
                         <tr>
                           <td colSpan={8} style={BOTTOM_LINE}>
                             <strong>
-                              {city.label}建议：{must.length ? `${must.length} 个必须提前购票` : "没有必须提前购票的景点"}，{walkUp} 个出售当天票
+                              {city.label}建议：{must.length ? `${must.length} 个必须提前购票` : "没有必须提前购票的景点"}，{walkUp} 个出售当日票
                             </strong>
                             {cheapest.length > 0 && `。最便宜的收费门票是${names(cheapest)}（${yen(cheapest[0].adultMinYen)}）`}。
                             必须提前购票的景点排在前面。
@@ -1381,7 +1381,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
         <DayTours />
 
         <p className={styles.bodyText} style={{ fontSize: "0.85rem" }}>
-          <strong>最近核实日期：{AS_OF}。</strong>{POLICY} 如果运营方在两次核实之间调整了票价，以运营方网站为准，本表的数据就已过时。你可以通过每一行的日期和链接确认。
+          <strong>最近核实日期：{AS_OF}。</strong>{POLICY} 如果运营方在两次核实之间调整了票价，则本表中的相应票价已不再有效，请以运营方官网公布的价格为准。你可以通过每一行的日期和链接确认。
         </p>
 
         <BookingEsimCard lead="门票买好后，抵达日本前也请准备好手机上网。" />
@@ -1441,7 +1441,7 @@ export default function ZhCnJapanAttractionTicketPricesPage({ updated }: { updat
           <span className={styles.sectionLabel}>数据</span>
           <h2 className={styles.sectionTitle}>下载与引用数据</h2>
           <p className={styles.bodyText}>
-            完整表格（所有景点、成人与儿童票价、年龄划分、现场票价、定价方式、购票规则、当天票、开放时间、已公布的调整、之前的核实数值、核实日期、出处网址）以免费 CSV 提供：{" "}
+            完整表格（所有景点、成人与儿童票价、年龄划分、现场票价、定价方式、购票规则、当日票、开放时间、已公布的调整、之前的核实数值、核实日期、出处网址）以免费 CSV 提供：{" "}
             <a href={PRICE_CSV_PATH} className={tools.inlineLink} download>
               japan-attraction-prices.csv
             </a>{" "}

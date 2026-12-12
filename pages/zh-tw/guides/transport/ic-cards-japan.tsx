@@ -102,7 +102,7 @@ const vsRows = [
   {
     card: "結論",
     area: "4 張都能在日本所有交通 IC 卡區域使用，10 種卡自 2013 年 3 月 23 日起互通",
-    visitor: "東京入境：Welcome Suica 或 TOURIST PASMO。關西入境：觀光客設計款 ICOCA",
+    visitor: "東京入境：Welcome Suica 或 TOURIST PASMO。關西入境：觀光客限定款 ICOCA",
     deposit: "一般卡 ¥500；觀光客專用卡與 Apple 錢包（Wallet）App 裡的卡沒有押金",
     refund: "一般卡：退還 ¥500，加上餘額扣除 ¥220。觀光客專用卡：不退款",
     phone: "iPhone：4 張都能加入錢包 App。在日本以外購買的 Android：PASMO 表示大多不支援",
@@ -127,7 +127,7 @@ const vsRows = [
   {
     card: "ICOCA",
     area: "大阪、京都、關西機場，JR 西日本",
-    visitor: "關西機場站的觀光客設計款 ICOCA：¥2,000 含 ¥500 押金，需非日本護照，每人限 1 張",
+    visitor: "關西機場站的觀光客限定款 ICOCA：¥2,000 含 ¥500 押金，需非日本護照，每人限 1 張",
     deposit: "¥2,000 內含 ¥500（可用金額 ¥1,500）",
     refund: "在 JR 西日本售票櫃檯退還餘額扣除 ¥220，加上 ¥500；無法透過錢包 App 退款",
     phone: "Apple Pay 的 ICOCA：iPhone 8 以上、iOS 16.0 以上。JR 西日本英文頁面只介紹 iPhone",
@@ -147,12 +147,12 @@ type CardRow = { card: string; sub: string; issuer: string; buy: string; deposit
 const cardRows: CardRow[] = [
   {
     card: "結論",
-    sub: "全部是同一個全國網路",
+    sub: "全部是全國互通的交通 IC 卡區域",
     issuer: "JR 東日本、PASMO、JR 西日本、JR 東海，任何一張都能全國使用",
     buy: "iPhone：在錢包 App 加入 Suica、PASMO 或 ICOCA。要實體卡、從成田或羽田入境：Welcome Suica 或 TOURIST PASMO。從關西機場入境或之後還會再來：ICOCA",
     deposit: "Suica、PASMO、ICOCA、TOICA 實體卡 ¥500；觀光客專用卡與錢包 App 沒有",
-    refund: "押金卡：退還 ¥500，餘額扣除 ¥220。觀光客專用卡：不退款",
-    valid: "觀光客專用卡 28 天（App 版 180 天）；押金卡持續使用就不會失效",
+    refund: "一般卡（含押金）：退還 ¥500，餘額扣除 ¥220。觀光客專用卡：不退款",
+    valid: "觀光客專用卡 28 天（App 版 180 天）；押金制一般卡持續使用就不會失效",
     phone: "iPhone 可以。在日本以外購買的 Android 大多不行",
     conclusion: true,
   },
@@ -200,7 +200,7 @@ const cardRows: CardRow[] = [
     card: "ICOCA",
     sub: "大阪、京都、關西機場",
     issuer: "JR 西日本",
-    buy: "有 ICOCA 標誌的 JR 西日本售票機（只收現金）與 JR 售票櫃檯（綠色窗口）。JR 西日本建議入境旅客到關西機場站的售票櫃檯購買，持外國護照每人限購 1 張觀光客設計款 ICOCA，¥2,000。2026 年 12 月 4 日確認",
+    buy: "有 ICOCA 標誌的 JR 西日本售票機（只收現金）與 JR 售票櫃檯（綠色窗口）。JR 西日本建議入境旅客到關西機場站的售票櫃檯購買，持外國護照每人限購 1 張觀光客限定款 ICOCA，¥2,000。2026 年 12 月 4 日確認",
     deposit: "¥500，含在 ¥2,000 售價內，可用金額 ¥1,500",
     refund: "在該區域的 JR 售票櫃檯退還 ¥500，加上餘額扣除 ¥220 手續費（2026 年 10 月 28 日確認）。錢包 App 裡的 ICOCA「無法透過 Apple 錢包退款」",
     valid: "確認的頁面沒有公布有效期限",
@@ -265,7 +265,7 @@ const whereRows = [
   { place: "自動販賣機", works: "有 IC 標誌的機台", note: "可口可樂的多元支付販賣機列出全部 10 種卡，但每台機器接受的卡不同" },
   { place: "置物櫃", works: "有 IC 標誌的可以", note: "JR 東日本：卡片同時用來付費和當作鑰匙；不能搭配現金分開付款" },
   { place: "計程車", works: "大城市的許多車可以", note: "東京的 km 計程車列出 Suica、PASMO、ICOCA 等 10 種" },
-  { place: "新幹線與指定席特急", works: "只能付車資", note: "特急券或座位券需另外購買，只刷卡進站無法取得座位" },
+  { place: "新幹線與指定席特急", works: "只能付車資", note: "特急券或座位券需另外購買，只刷卡進站並不包含指定席" },
 ];
 
 const tapRows = [
@@ -289,8 +289,8 @@ const doesNotWork = [
 
 const steps = [
   {
-    title: "先決定要押金卡還是觀光客專用卡",
-    desc: `Suica、PASMO 或 ICOCA 需要可退還的 ¥500 押金；Welcome Suica 與 TOURIST PASMO 不需押金，但 28 天後失效，剩餘餘額不退。押金卡的餘額沒有期限，之後還會再來日本的話，押金卡比較划算。${CHECKED}確認。`,
+    title: "先決定要押金制一般卡還是觀光客專用卡",
+    desc: `Suica、PASMO 或 ICOCA 需要可退還的 ¥500 押金；Welcome Suica 與 TOURIST PASMO 不需押金，但 28 天後失效，剩餘餘額不退。押金制一般卡的餘額沒有期限，之後還會再來日本的話，押金制一般卡比較划算。${CHECKED}確認。`,
   },
   {
     title: "在車站售票機買 Suica 或 PASMO",
@@ -321,7 +321,7 @@ const mobileSections = [
   },
   {
     title: "觀光客用的 Welcome Suica Mobile",
-    desc: "JR 東日本於 2025 年 3 月 6 日推出外國旅客專用的 iOS App，可發行並儲值 Suica，自發行起 180 天有效，不需押金或發行手續費，但餘額不退，也能購買成田特快等特急列車的無票座位。需要 iOS 17.2 以上；JR 東日本 2026 年 4 月 21 日的新聞稿計畫於 2027 年上半年推出支援海外販售三星 Galaxy 的版本。部分國家因當地規定，可能要抵達日本後才能設定。",
+    desc: "JR 東日本於 2025 年 3 月 6 日推出外國旅客專用的 iOS App，可發行並儲值 Suica，自發行起 180 天有效，不需押金或發行手續費，但餘額不退，也能購買成田特快等特急列車的無紙化指定席。需要 iOS 17.2 以上；JR 東日本 2026 年 4 月 21 日的新聞稿計畫於 2027 年上半年推出支援海外販售三星 Galaxy 的版本。部分國家因當地規定，可能要抵達日本後才能設定。",
   },
 ];
 
@@ -354,7 +354,7 @@ const jrPassPaths: KlookPath[] = [
 const airportPaths: KlookPath[] = [
   {
     label: "成田特快（N'EX）來回車票",
-    why: "這是指定席而不是車資，只刷卡進站無法取得座位；列車從設有 Welcome Suica 售票機的車站出發。",
+    why: "這是指定席而不是車資，只刷卡進站並不包含指定席；列車從設有 Welcome Suica 售票機的車站出發。",
     cta: "查看 N'EX 來回票 →",
     url: NEX_URL,
   },
@@ -429,7 +429,7 @@ const payBeforeLand: KlookTripPrepItem[] = [
 const faqItems: FaqItem[] = [
   {
     q: "Suica、PASMO、ICOCA 與 TOICA 有差別嗎？",
-    a: `能用的地方沒有差別：4 張都屬於自 2013 年 3 月 23 日起互通的 10 種交通 IC 卡，都能支付日本全國的電車、地下鐵、巴士與有 IC 標誌的商店。差別在於發行公司與主要區域：Suica（JR 東日本，東京）、PASMO（東京的地下鐵與私鐵）、ICOCA（JR 西日本，大阪與京都）、TOICA（JR 東海，名古屋）；首次購買的價格（PASMO ¥1,000；ICOCA 與 TOICA ¥2,000；都含 ¥500 押金）；以及觀光客專用卡：Welcome Suica 與 TOURIST PASMO 不需押金、28 天有效、不退款，TOICA 沒有觀光客專用卡。${TODAY}確認。`,
+    a: `能用的地方沒有差別：4 張都屬於自 2013 年 3 月 23 日起互通的 10 種交通 IC 卡，都能支付日本全國的電車、地下鐵、巴士與有 IC 標誌的商店。差別在於發行公司與主要區域：Suica（JR 東日本，東京）、PASMO（東京的地下鐵與私鐵）、ICOCA（JR 西日本，大阪與京都）、TOICA（JR 東海，名古屋）；新卡售價（PASMO ¥1,000；ICOCA 與 TOICA ¥2,000；都含 ¥500 押金）；以及觀光客專用卡：Welcome Suica 與 TOURIST PASMO 不需押金、28 天有效、不退款，TOICA 沒有觀光客專用卡。${TODAY}確認。`,
   },
   {
     q: "ICOCA 可以在東京使用嗎？",
@@ -437,7 +437,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "2026 年觀光客該買哪一張交通 IC 卡？",
-    a: `使用 iPhone 的話，在錢包 App 加入 Suica、PASMO 或 ICOCA，不需要實體卡也不需要押金。要實體卡、旅程不到四週的話，買 Welcome Suica（成田機場與羽田機場第3航廈的車站，¥1,000～¥10,000）或 TOURIST PASMO（成田 ¥2,000、羽田 ¥1,000～¥10,000）：不需押金、28 天有效，剩餘餘額不退。從關西機場入境，或之後還會再來日本，就買 ¥2,000 的 ICOCA，其中 ¥500 押金可退。PASMO PASSPORT 已停售。所有卡都能在同一個全國網路使用。${TODAY}確認。`,
+    a: `使用 iPhone 的話，在錢包 App 加入 Suica、PASMO 或 ICOCA，不需要實體卡也不需要押金。要實體卡、旅程不到四週的話，買 Welcome Suica（成田機場與羽田機場第3航廈的車站，¥1,000～¥10,000）或 TOURIST PASMO（成田 ¥2,000、羽田 ¥1,000～¥10,000）：不需押金、28 天有效，剩餘餘額不退。從關西機場入境，或之後還會再來日本，就買 ¥2,000 的 ICOCA，其中 ¥500 押金可退。PASMO PASSPORT 已停售。所有卡都能在全國互通的交通 IC 卡區域使用。${TODAY}確認。`,
   },
   {
     q: "可以用外國信用卡把 Suica 加到 iPhone 嗎？",
@@ -541,10 +541,10 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              西瓜卡（Suica）、PASMO、ICOCA 與 TOICA 都在同一個全國網路使用：互通的 10 個交通 IC 卡區域內，電車、地下鐵、巴士與有 IC 標誌的商店都能刷。所以觀光客只要在 iPhone 的錢包 App 加入一張（不需押金），或在成田、羽田入境時買 Welcome Suica 或 TOURIST PASMO，或在關西機場買 ICOCA 即可。
+              西瓜卡（Suica）、PASMO、ICOCA 與 TOICA 都在全國互通的交通 IC 卡區域使用：互通的 10 個交通 IC 卡區域內，電車、地下鐵、巴士與有 IC 標誌的商店都能刷。所以觀光客只要在 iPhone 的錢包 App 加入一張（不需押金），或在成田、羽田入境時買 Welcome Suica 或 TOURIST PASMO，或在關西機場買 ICOCA 即可。
             </strong>{" "}
             <strong>
-              兩種觀光客專用卡售價 ¥1,000～¥10,000（TOURIST PASMO 在成田為 ¥2,000），不需押金、28 天有效、不退款；一般的 Suica、PASMO、ICOCA 或 TOICA 含 ¥500 押金，退卡時押金連同餘額扣除 ¥220 手續費後退還（ICOCA 與 TOICA 售價 ¥2,000，含押金）。
+              兩種觀光客專用卡售價 ¥1,000～¥10,000（TOURIST PASMO 在成田為 ¥2,000），不需押金、28 天有效、不退款；一般的 Suica、PASMO、ICOCA 或 TOICA 含 ¥500 押金，退卡時可取回 ¥500 押金，餘額則扣除 ¥220 手續費後退還（ICOCA 與 TOICA 售價 ¥2,000，含押金）。
             </strong>{" "}
             JR 東日本的 Welcome Suica Mobile App 讓 iPhone 使用者取得 180 天有效的 Suica；在日本以外購買的 Android 手機大多不支援；PASMO PASSPORT 已停售。以上於{TODAY}在 JR 東日本、PASMO、JR 西日本與 JR 東海的官方網站確認。
           </p>
@@ -572,7 +572,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
         <KlookTripPrep
           label="出發前付款"
           heading="除了交通 IC 卡，出發前還要預訂什麼？"
-          intro="交通 IC 卡只能按次扣車資，無法購買地鐵周遊卡、機場特急座位或行動數據。這些都能在出發前透過 Klook 購買，機場列車請依您抵達的機場選擇："
+          intro="交通 IC 卡只能按次扣車資，無法用來購買地鐵周遊卡、機場特急列車的指定席或行動數據。這些都能在出發前透過 Klook 購買，機場列車請依您抵達的機場選擇："
           items={payBeforeLand}
           headingLevel={3}
         />
@@ -584,7 +584,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>買哪張</p>
-                <p className={styles.verdictStatValue}>Suica、PASMO 或 ICOCA，同一個網路</p>
+                <p className={styles.verdictStatValue}>Suica、PASMO 或 ICOCA，適用範圍相同</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>押金</p>
@@ -611,7 +611,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>一覽比較</span>
           <h2 className={styles.sectionTitle}>Suica、PASMO、ICOCA 與 TOICA 有差別嗎？</h2>
           <p className={styles.bodyText}>
-            搭車時沒有差別：Suica、PASMO、ICOCA 與 TOICA 都能在同一個全國網路刷卡進出站，一般卡的 ¥500 押金與 ¥220 退卡手續費也相同。不同的是發行公司與主要區域、首次購買的價格（PASMO ¥1,000；ICOCA 與 TOICA ¥2,000），以及是否有免押金的觀光客專用卡：Suica 與 PASMO 有，ICOCA 有含押金的觀光客設計款卡片，TOICA 沒有。
+            搭車時沒有差別：Suica、PASMO、ICOCA 與 TOICA 都能在全國互通的交通 IC 卡區域刷卡進出站，一般卡的 ¥500 押金與 ¥220 退卡手續費也相同。不同的是發行公司與主要區域、新卡售價（PASMO ¥1,000；ICOCA 與 TOICA ¥2,000），以及是否有免押金的觀光客專用卡：Suica 與 PASMO 有，ICOCA 有含押金的觀光客限定款卡片，TOICA 沒有。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -740,7 +740,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             是一種預付式的非接觸智慧卡，用來支付交通車資，也能當作電子錢包。先用現金儲值，進站與出站時把卡靠近驗票閘門的感應器，就會自動扣除車資：不用看車資表、不用買票、也不用找零錢。
           </p>
           <p className={styles.bodyText}>
-            比定義更重要的是，網路其實不需要選擇。Kitaca、PASMO、Suica、TOICA、manaca、ICOCA、PiTaPa、SUGOCA、nimoca 與 Hayakaken 這 10 種卡自 2013 年 3 月 23 日起互通，所以在成田買的 Suica 能在福岡進站，在關西機場買的 ICOCA 也能在東京進站。要選的是<em>卡的種類</em>：可退還的 ¥500 押金卡、不能退的 28 天觀光客卡，或只存在手機裡的卡。
+            比定義更重要的是：不必挑選使用區域，各卡在全國互通。Kitaca、PASMO、Suica、TOICA、manaca、ICOCA、PiTaPa、SUGOCA、nimoca 與 Hayakaken 這 10 種卡自 2013 年 3 月 23 日起互通，所以在成田買的 Suica 能在福岡進站，在關西機場買的 ICOCA 也能在東京進站。要選的是<em>卡的種類</em>：可退還的 ¥500 押金制一般卡、不能退的 28 天觀光客卡，或只存在手機裡的卡。
           </p>
           <p className={styles.bodyText}>
             出了車站，有 IC 標誌的商店也能付款。7-Eleven 將交通 IC 卡電子錢包與信用卡、條碼支付並列；可口可樂的多元支付販賣機列出全部 10 種卡；東京的 km 計程車也列出 10 種 IC 卡，不過可口可樂明確說明每台機器接受的卡不同。信用卡在哪些地方能做到同樣的事、哪些地方不行，請看{" "}
@@ -758,13 +758,13 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             使用 iPhone 的話，在錢包 App 加入 Suica、PASMO 或 ICOCA（不需押金）；否則只經成田或羽田旅行一次的話買 Welcome Suica 或 TOURIST PASMO，從關西機場入境或之後還會再來的話，買含 ¥500 押金、¥2,000 的 ICOCA。{TODAY}確認。
           </p>
           <p className={styles.bodyText}>
-            先決定要會過期的卡，還是要退還的卡。在東京停留不到四週、沒有再來的計畫：買免押金的 <strong>Welcome Suica</strong> 或 <strong>TOURIST PASMO</strong>（28 天，不退款），使用 iPhone 的話可用 <strong>Welcome Suica Mobile</strong> App（180 天）。從關西入境、停留較久或之後還會再來：買含 ¥500 押金、餘額不會過期的 <strong>ICOCA</strong>、<strong>Suica</strong> 或 <strong>PASMO</strong>。Suica 與 PASMO 之間，眼前的售票機賣哪張就買哪張。
+            先決定要有固定效期的觀光客專用卡，還是可退卡的一般卡。在東京停留不到四週、沒有再來的計畫：買免押金的 <strong>Welcome Suica</strong> 或 <strong>TOURIST PASMO</strong>（28 天，不退款），使用 iPhone 的話可用 <strong>Welcome Suica Mobile</strong> App（180 天）。從關西入境、停留較久或之後還會再來：買含 ¥500 押金、餘額不會過期的 <strong>ICOCA</strong>、<strong>Suica</strong> 或 <strong>PASMO</strong>。Suica 與 PASMO 之間，購買現場售票機販售的那一張即可。
           </p>
           <p className={styles.bodyText}>
             依營運公司的條件，兩者是相同的產品：售價內含 ¥500 押金，退卡時從餘額扣 ¥220 手續費、¥500 照樣退還，餘額上限 ¥20,000，全國適用範圍也相同。PASMO 新卡售價 ¥1,000，含押金；Suica 在 JR 東日本售票機也以相同方式販售。
           </p>
           <p className={styles.bodyText}>
-            真正的差別在於您身在何處。<strong>Suica</strong> 在 Suica 區域的 JR 東日本售票機販售，所以搭 JR 抵達時買到的是 Suica。<strong>PASMO</strong> 由 PASMO 協議會業者（東京地下鐵、都營、私鐵與巴士公司）販售，販售地點依業者而異，PASMO 官網也請旅客查看各業者的頁面。<strong>ICOCA</strong> 是 JR 西日本的卡，也是 JR 西日本推薦給關西機場入境旅客的卡。
+            真正的差別在於購買地點。<strong>Suica</strong> 在 Suica 區域的 JR 東日本售票機販售，所以搭 JR 抵達時買到的是 Suica。<strong>PASMO</strong> 由 PASMO 協議會業者（東京地下鐵、都營、私鐵與巴士公司）販售，販售地點依業者而異，PASMO 官網也請旅客查看各業者的頁面。<strong>ICOCA</strong> 是 JR 西日本的卡，也是 JR 西日本推薦給關西機場入境旅客的卡。
           </p>
         </section>
 
@@ -772,7 +772,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>有什麼改變</span>
           <h2 className={styles.sectionTitle}>日本有新的交通 IC 卡嗎？</h2>
           <p className={styles.bodyText}>
-            有，就是取代 PASMO PASSPORT 的 <strong>TOURIST PASMO</strong>：在成田第1航廈站與第2航廈站的 Skyliner 與京成服務中心售價 ¥2,000，在羽田的京急售票機為 ¥1,000～¥10,000，不需押金、28 天有效、不退款。PASMO 表示 PASMO PASSPORT 的使用規則已於 2024 年 10 月 4 日廢止，並在 2026 年 4 月 17 日的公告中發表新卡。{TODAY}確認。
+            有，就是取代 PASMO PASSPORT 的 <strong>TOURIST PASMO</strong>：在成田機場第 1 航廈站與第 2 航廈站的京成服務中心（SKYLINER & KEISEI INFORMATION CENTER）售價 ¥2,000，在羽田的京急售票機為 ¥1,000～¥10,000，不需押金、28 天有效、不退款。PASMO 表示 PASMO PASSPORT 的使用規則已於 2024 年 10 月 4 日廢止，並在 2026 年 4 月 17 日的公告中發表新卡。{TODAY}確認。
           </p>
           <p className={styles.bodyText}>
             手機方面也有兩項重要變化。JR 東日本的 <strong>Welcome Suica Mobile</strong> App 可在 iPhone 上發行 180 天有效、免押金的 Suica（{RECHECKED}確認）；2026 年 3 月 17 日起，<strong>TOICA</strong> 可以放進 iPhone 或 Android 手機，由 JR 西日本以「ICOCA（TOICA 款）」發行（JR 東海，{TODAY}確認）。一般卡也恢復販售了：因半導體短缺，無記名 Suica 與 PASMO 於 2023 年 6 月、記名卡於 2023 年 7 月停售；記名卡於 2024 年 9 月 1 日、無記名卡於 2025 年 3 月 1 日恢復販售，現在可以直接在車站購買。
@@ -808,7 +808,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             只有發行公司與主要區域不同：ICOCA 是 JR 西日本的卡（大阪、京都、關西機場），TOICA 是 JR 東海的卡（名古屋、靜岡），兩者都是 ¥2,000 含 ¥500 押金，也都能在日本所有交通 IC 卡區域使用。{TODAY}確認。
           </p>
           <p className={styles.bodyText}>
-            條件幾乎一模一樣。JR 東海只販售一種 TOICA，售價 ¥2,000，其中 ¥500 是押金，所以卡內有 ¥1,500；JR 西日本在關西機場站的售票櫃檯販售觀光客設計款 ICOCA，¥2,000 含 ¥500，持非日本護照每人限 1 張。TOICA 退卡是餘額扣除 ¥220 再加 ¥500 押金（餘額 ¥220 以下只退 ¥500），計算方式與 ICOCA 相同。在手機上，兩者已經合併：2026 年 3 月 17 日起，加入錢包 App 或在 Mobile ICOCA App 發行的 TOICA 會成為 JR 西日本營運的「ICOCA（TOICA 款）」，而錢包 App 裡的 ICOCA 無法透過錢包 App 退款。眼前的機場或車站賣哪張就買哪張：從關西入境買 ICOCA，從名古屋出發買 TOICA。
+            條件幾乎一模一樣。JR 東海只販售一種 TOICA，售價 ¥2,000，其中 ¥500 是押金，所以卡內有 ¥1,500；JR 西日本在關西機場站的售票櫃檯販售觀光客限定款 ICOCA，¥2,000 含 ¥500，持非日本護照每人限 1 張。TOICA 退卡是餘額扣除 ¥220 再加 ¥500 押金（餘額 ¥220 以下只退 ¥500），計算方式與 ICOCA 相同。在手機上，兩者已經合併：2026 年 3 月 17 日起，加入錢包 App 或在 Mobile ICOCA App 發行的 TOICA 會成為 JR 西日本營運的「ICOCA（TOICA 款）」，而錢包 App 裡的 ICOCA 無法透過錢包 App 退款。購買抵達的機場或車站所販售的卡片即可：從關西入境買 ICOCA，從名古屋出發買 TOICA。
           </p>
           <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
             最後確認：{LAST_CHECKED_ISO}。<Src href={SOURCES.icoca}>JR 西日本 ICOCA</Src>、
@@ -829,10 +829,10 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             <Src href={SOURCES.suica}>JR 東日本 Suica（只能現金儲值）</Src>、<Src href={SOURCES.pasmoVisitors}>PASMO 訪日旅客頁面</Src>。
           </p>
           <p className={styles.bodyText}>
-            在 iPhone 上，即使沒有實體卡，也能在錢包 App 建立新卡。Apple 的步驟是：加入 → 交通卡 → 選擇 <strong>Suica、PASMO、ICOCA 或 TOICA</strong> → 新增卡片 → 選擇金額。沒有卡要歸還，所以沒有 ¥500 押金；快速交通卡模式（不用解鎖手機就能通過驗票閘門）會自動套用在您的第一張交通卡，一次只能一張。Android 請在出發前確認，不要等到抵達後：PASMO 表示在日本以外購買的機種大多不相容，而 Welcome Suica Mobile 在 JR 東日本計畫於 2027 年上半年推出三星 Galaxy 版之前，只支援 iPhone。{RECHECKED}確認。
+            在 iPhone 上，即使沒有實體卡，也能在錢包 App 建立新卡。Apple 的步驟是：加入 → 交通卡 → 選擇 <strong>Suica、PASMO、ICOCA 或 TOICA</strong> → 新增卡片 → 選擇金額。不需歸還實體卡，所以不收 ¥500 押金；快速交通卡模式（不用解鎖手機就能通過驗票閘門）會自動套用在您的第一張交通卡，一次只能一張。Android 請在出發前確認，不要等到抵達後：PASMO 表示在日本以外購買的機種大多不相容，而 Welcome Suica Mobile 在 JR 東日本計畫於 2027 年上半年推出三星 Galaxy 版之前，只支援 iPhone。{RECHECKED}確認。
           </p>
           <p className={styles.bodyText}>
-            App 也能避開實體卡只收現金的規則：手機裡的 Suica 用錢包 App 裡的付款卡儲值。如果那張卡是 Wise 卡，{" "}
+            使用 App 儲值，也不受實體卡只能用現金儲值的限制：手機裡的 Suica 用錢包 App 裡的付款卡儲值。如果那張卡是 Wise 卡，{" "}
             <Link href="/guides/money/wise-card-japan" style={linkStyle}>
               Wise 卡在日本使用指南（英文）
             </Link>{" "}
@@ -868,7 +868,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>試算</span>
           <h2 className={styles.sectionTitle}>交通 IC 卡和地鐵周遊卡，哪個比較便宜？</h2>
           <p className={styles.bodyText}>
-            大多數的日子是 IC 卡比較便宜，例外也很明確。東京地下鐵成人 IC 票價從 1～6 公里 ¥178 到 28～40 公里 ¥324，短程搭 3～4 次用 IC 卡約 ¥550～¥700。周遊卡要搭到一定次數才划算：¥1,000 的 24 小時券約一天 5～6 次，¥2,000 的 72 小時券約一天 4 次。兩者一起用：地鐵搭得多的日子用周遊卡，JR、巴士與其他付款用 IC 卡。
+            大多數情況下 IC 卡比較便宜，但周遊卡較划算的情況也很明確。東京地下鐵成人 IC 票價從 1～6 公里 ¥178 到 28～40 公里 ¥324，短程搭 3～4 次用 IC 卡約 ¥550～¥700。周遊卡要搭到一定次數才划算：¥1,000 的 24 小時券約一天 5～6 次，¥2,000 的 72 小時券約一天 4 次。兩者一起用：地鐵搭得多的日子用周遊卡，JR、巴士與其他付款用 IC 卡。
           </p>
           <Buttons items={passOrCardButtons} marginTop="0.75rem" />
           <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>用 IC 卡與用周遊卡的一天花費比較</h3>
@@ -897,7 +897,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            東京票價{CHECKED}確認；大阪{OSAKA_CHECKED}確認；京都票價出自本站的京都周遊卡指南。以上以最短票價區間計算，距離越長，每一列都越偏向周遊卡划算。
+            東京票價{CHECKED}確認；大阪{OSAKA_CHECKED}確認；京都票價出自本站的京都周遊卡指南。以上以最短票價區間試算；搭乘距離越長，表中各行程使用周遊卡就越划算。
           </p>
           <h3 className={styles.stepTitle} style={{ marginTop: "1.25rem" }}>各種周遊卡與刷 IC 卡比較</h3>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
@@ -957,10 +957,10 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             <strong>成田與羽田。</strong>JR 東日本在成田機場第1航廈站、成田機場第2、第3航廈站與羽田機場第3航廈站設有 Welcome Suica 專用售票機，也在這些地點以及東京、澀谷、新宿、池袋、上野、橫濱、仙台的 JR EAST Travel Service Center、JAPAN RAIL CAFÉ TOKYO 與 TAKANAWA GATEWAY Travel Service Center 的櫃檯販售。PASMO 方面，TOURIST PASMO 在成田第1航廈站與第2航廈站的 SKYLINER &amp; KEISEI INFORMATION CENTER 售價 ¥2,000，在羽田第1、第2航廈與第3航廈的京急售票機為 ¥1,000～¥10,000，可刷信用卡（{RECHECKED}確認）。兩者都不收押金，剩餘餘額也都不退。
           </p>
           <p className={styles.bodyText}>
-            <strong>關西。</strong>JR 西日本建議入境旅客到關西機場站的 JR 售票櫃檯購買，新 ICOCA 售價 ¥2,000，含 ¥500 押金，卡內 ¥1,500。三個機場中，只有這裡買到的是押金卡，而不是會過期的卡。
+            <strong>關西。</strong>JR 西日本建議入境旅客到關西機場站的 JR 售票櫃檯購買，新 ICOCA 售價 ¥2,000，含 ¥500 押金，卡內 ¥1,500。三個機場中，只有這裡買到的是押金制一般卡，而不是有固定效期的觀光客專用卡。
           </p>
           <p className={styles.bodyText}>
-            機場列車是 IC 卡買不到的東西。以下每一種特急都要另外購買指定席，刷卡進站無法取得座位，所以值得在抵達前先準備，可搭配{" "}
+            機場特急列車的指定席，無法只靠交通 IC 卡購買。以下每一種特急都要另外購買指定席，刷卡進站並不包含指定席，所以值得在抵達前先準備，可搭配{" "}
             <Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={linkStyle}>
               成田機場到東京交通比較
             </Link>{" "}
@@ -1096,7 +1096,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
             Welcome Suica、Welcome Suica Mobile 與 TOURIST PASMO 沒有東西可退：沒有收押金，也都不退剩餘金額。兩種實體卡在購買 28 天後失效（App 版為 180 天），所以第 27 天儲值的金額，就要確定會用完。換來的好處是最後一天早上不必在退卡櫃檯排隊。
           </p>
           <p className={styles.bodyText}>
-            如果之後還會再來日本，通常保留押金卡比較好：餘額不會過期，不過 JR 東日本會讓 10 年未使用的 Suica 失效，屆時可以把餘額轉到新卡，或退還餘額扣除手續費後的金額，再加上 ¥500。{CHECKED}確認。
+            如果之後還會再來日本，通常保留押金制一般卡比較好：餘額不會過期，不過 JR 東日本會讓 10 年未使用的 Suica 失效，屆時可以把餘額轉到新卡，或退還餘額扣除手續費後的金額，再加上 ¥500。{CHECKED}確認。
           </p>
         </section>
 
@@ -1120,7 +1120,7 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>別忘了準備 eSIM</h2>
             <p className={styles.ctaBannerDesc}>
-              交通 IC 卡負責交通費，日本 eSIM 負責上網。出發前先設定好。
+              交通 IC 卡用來支付車資，日本 eSIM 則讓您隨時上網。出發前先設定好。
             </p>
             <Link href="/zh-tw/guides/esim/best-esim-japan" className={styles.ctaBannerBtn}>
               查看日本網卡推薦 →

@@ -123,16 +123,16 @@ const WIFI_COPY: Record<string, { name: string; badge: string; collect: string; 
     name: "飯店配送分享器",
     badge: "可連裝置最多",
     collect: "配送到飯店",
-    returnBy: "裝入預付回郵信封，投入日本任一郵筒",
+    returnBy: "裝入已付郵資的回郵信封，投入日本任一郵筒",
     pros: [
       "最多可連 10 台",
       "行動數據吃到飽",
       "在飯店領取，抵達時不必在櫃檯排隊",
-      "用預付回郵信封歸還，不必去櫃檯",
+      "用已付郵資的回郵信封歸還，不必去櫃檯",
     ],
     cons: [
       "飯店配送只限東京、大阪、名古屋、福岡、北海道",
-      "從落地到入住之間沒有行動數據",
+      "從抵達機場到入住飯店之間沒有行動數據",
       `Klook 評價 ${HOTEL.reviews} 則，少於機場取機方案的 ${AIRPORT.reviews} 則`,
     ],
     cta: "在 Klook 預訂飯店配送",
@@ -163,7 +163,7 @@ const compareRows: CompareRow[] = [
     haneda: "第 3 航廈",
     kansai: "第 1 航廈（n·e·s·t 櫃檯）",
     hotel: "可（飯店、郵局、住家；不送 Airbnb）",
-    ret: "租期結束隔天中午前將預付回郵信封投入郵筒",
+    ret: "租期結束隔天中午前將已付郵資的回郵信封投入郵筒",
     href: jwPocketWifiUrl(LOCALE),
     kind: "jw",
   },
@@ -176,7 +176,7 @@ const compareRows: CompareRow[] = [
     haneda: "第 2、第 3 航廈",
     kansai: "第 1 航廈",
     hotel: "可（日本全國）",
-    ret: "最後一天午夜前將預付回郵信封投入日本任一郵筒",
+    ret: "最後一天午夜前將已付郵資的回郵信封投入日本任一郵筒",
     href: SAKURA_URL,
     kind: "sakura",
   },
@@ -202,7 +202,7 @@ const compareRows: CompareRow[] = [
     haneda: "不可",
     kansai: "不可",
     hotel: "東京、大阪、名古屋、福岡、北海道",
-    ret: "裝入預付回郵信封，投入日本任一郵筒",
+    ret: "裝入已付郵資的回郵信封，投入日本任一郵筒",
     href: HOTEL_URL,
     kind: "klook",
   },
@@ -210,15 +210,15 @@ const compareRows: CompareRow[] = [
 
 const pickupRows = [
   { airport: "成田", terminal: "第 1 航廈", company: "Sakura Mobile", counter: "JAL ABC 櫃檯，南翼入境大廳 1 樓（不是北翼）", hours: "06:30 至最後一班國際線抵達後 1 小時" },
-  { airport: "成田", terminal: "第 1 航廈", company: "Japan Wireless", counter: "JAL ABC 櫃檯，中央大樓 1 樓南翼", hours: "06:30 至最後一班抵達後 1 小時" },
+  { airport: "成田", terminal: "第 1 航廈", company: "Japan Wireless", counter: "JAL ABC 櫃檯，中央大樓 1 樓南翼", hours: "06:30 至最後一班航班抵達後 1 小時" },
   { airport: "成田", terminal: "第 1 航廈", company: "Ninja WiFi", counter: "Ninja WiFi 取機櫃檯", hours: "06:30～21:30" },
   { airport: "成田", terminal: "第 2 航廈", company: "Sakura Mobile", counter: "JAL ABC 櫃檯，入境大廳 1 樓", hours: "06:30 至最後一班國際線抵達後 1 小時" },
-  { airport: "成田", terminal: "第 2 航廈", company: "Japan Wireless", counter: "JAL ABC 櫃檯，本館 1 樓", hours: "06:30 至最後一班抵達後 1 小時" },
+  { airport: "成田", terminal: "第 2 航廈", company: "Japan Wireless", counter: "JAL ABC 櫃檯，本館 1 樓", hours: "06:30 至最後一班航班抵達後 1 小時" },
   { airport: "成田", terminal: "第 2 航廈", company: "Ninja WiFi", counter: "Ninja WiFi 取機櫃檯", hours: "07:00～21:00" },
   { airport: "成田", terminal: "第 3 航廈", company: "Sakura Mobile", counter: "沒有櫃檯，請到第 2 航廈領取（步行 8～10 分鐘或搭免費接駁車）", hours: "—" },
   { airport: "羽田", terminal: "第 2 航廈", company: "Sakura Mobile", counter: "Mobile Center，國際線出境大廳 3 樓", hours: "07:00～22:00" },
   { airport: "羽田", terminal: "第 3 航廈", company: "Sakura Mobile", counter: "JAL ABC 櫃檯，入境大廳 2 樓", hours: "01:00～04:00 以外皆營業" },
-  { airport: "羽田", terminal: "第 3 航廈", company: "Ninja WiFi（也代交 Japan Wireless 的訂單）", counter: "Ninja WiFi 櫃檯，2 樓", hours: "06:30～23:00" },
+  { airport: "羽田", terminal: "第 3 航廈", company: "Ninja WiFi（也代為交付 Japan Wireless 的分享器）", counter: "Ninja WiFi 櫃檯，2 樓", hours: "06:30～23:00" },
   { airport: "關西", terminal: "第 1 航廈", company: "Sakura Mobile", counter: "Sakura Mobile 櫃檯，入境大廳 1 樓", hours: "06:00～23:00" },
   { airport: "關西", terminal: "第 1 航廈", company: "Ninja WiFi", counter: "Ninja WiFi 櫃檯，設有還機箱", hours: "06:30～22:30" },
   { airport: "關西", terminal: "第 1 航廈", company: "Japan Wireless", counter: "n·e·s·t 櫃檯", hours: "—" },
@@ -249,7 +249,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "在日本要怎麼歸還 WiFi 分享器？",
-    a: `Sakura Mobile 與 Japan Wireless 會附上預付回郵信封，投入日本任一郵筒即可，包括機場出境大廳安檢前的郵筒；Sakura Mobile 須在最後一天午夜前，Japan Wireless 須在隔天中午前。Klook 上的 ${AIRPORT.name} 在機場櫃檯歸還，關西第 1 航廈另有還機箱（官網與 Klook 商品頁）。`,
+    a: `Sakura Mobile 與 Japan Wireless 會附上已付郵資的回郵信封，投入日本任一郵筒即可，包括機場出境大廳安檢前的郵筒；Sakura Mobile 須在最後一天午夜前，Japan Wireless 須在隔天中午前。Klook 上的 ${AIRPORT.name} 在機場櫃檯歸還，關西第 1 航廈另有還機箱（官網與 Klook 商品頁）。`,
   },
   {
     q: "吃到飽的 WiFi 分享器真的吃到飽嗎？",
@@ -289,7 +289,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
             __html: productOfferJsonLd({
               route: ROUTE,
               name: "Sakura Mobile Japan pocket WiFi rental (7 days)",
-              description: "docomo 4G/LTE 行動數據吃到飽，最多可連 15 台，電池 20 小時，機場取機或配送到飯店，以預付回郵信封歸還。價格為 sakuramobile.jp 標示的 7 天租金（含稅）。",
+              description: "docomo 4G/LTE 行動數據吃到飽，最多可連 15 台，電池 20 小時，機場取機或配送到飯店，以已付郵資的回郵信封歸還。價格為 sakuramobile.jp 標示的 7 天租金（含稅）。",
               brand: "Sakura Mobile",
               currency: "JPY",
               lowPrice: SAKURA_PRICES[1].yen,
@@ -324,10 +324,10 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            在日本租 WiFi 分享器，行動數據吃到飽每天 {SAKURA_DAY_LOW}（Sakura Mobile，14 天 {SAKURA_14}）至每天 {NINJA_DAY}（Ninja WiFi），皆含稅；租 7 天在各業者官網為 {SAKURA_7}～{NINJA_7}（{OFFICIAL_CHECKED_LABEL}確認）。出發前在網路上預訂，到成田、羽田或關西機場櫃檯領取分享器，或配送到飯店。歸還時把預付回郵信封投入日本任一郵筒即可，機場安檢前也有郵筒；Ninja WiFi 則在機場櫃檯歸還。
+            在日本租 WiFi 分享器，行動數據吃到飽每天 {SAKURA_DAY_LOW}（Sakura Mobile，14 天 {SAKURA_14}）至每天 {NINJA_DAY}（Ninja WiFi），皆含稅；租 7 天在各業者官網為 {SAKURA_7}～{NINJA_7}（{OFFICIAL_CHECKED_LABEL}確認）。出發前在網路上預訂，到成田、羽田或關西機場櫃檯領取分享器，或配送到飯店。歸還時把已付郵資的回郵信封投入日本任一郵筒即可，機場安檢前也有郵筒；Ninja WiFi 則在機場櫃檯歸還。
           </p>
           <p className={styles.bodyText}>
-            一個人旅行，而且用 iPhone 或其他支援 eSIM 的手機？eSIM 比任何分享器都便宜，請見{" "}
+            獨自旅行，且使用 iPhone 或其他支援 eSIM 的手機？eSIM 比任何分享器都便宜，請見{" "}
             <a href="#esim-instead" style={linkStyle}>哪些人改用 eSIM 比較好</a>。
           </p>
         </section>
@@ -450,7 +450,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>取機與歸還</span>
           <h2 className={styles.sectionTitle}>在成田、羽田、關西機場要去哪裡領 WiFi 分享器？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            出發前預訂，到機場內租借業者的櫃檯領取。Sakura Mobile、Japan Wireless 與 Ninja WiFi 都在成田第 1、第 2 航廈、羽田第 3 航廈與關西交機。成田第 3 航廈與關西第 2 航廈沒有 Sakura Mobile 櫃檯，要到相鄰航廈領取。
+            出發前預訂，到機場內租借業者的櫃檯領取。Sakura Mobile、Japan Wireless 與 Ninja WiFi 都在成田第 1、第 2 航廈、羽田第 3 航廈與關西取機。成田第 3 航廈與關西第 2 航廈沒有 Sakura Mobile 櫃檯，要到相鄰航廈領取。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -477,13 +477,13 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={{ ...noteStyle, marginBottom: "1.5rem" }}>
-            最近確認：{OFFICIAL_CHECKED}。資料來源：<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 取機與歸還</a>、<a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 櫃檯</a>（羽田的訂單在 Ninja WiFi 櫃檯交機；關西櫃檯的營業時間沒有寫清楚）與 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 機場櫃檯</a>（搜尋索引；部分頁面列出的時間不同，請確認造訪當天的櫃檯頁面）。歸還用的郵筒在出境大廳安檢前。
+            最近確認：{OFFICIAL_CHECKED}。資料來源：<a href={SAKURA_PICKUP_SRC} {...extLink}>Sakura Mobile 取機與歸還</a>、<a href={JW_PICKUP_SRC} {...extLink}>Japan Wireless 櫃檯</a>（羽田的訂單在 Ninja WiFi 櫃檯取機；官網未明確標示關西櫃檯的營業時間）與 <a href={NINJA_PICKUP_SRC} {...extLink}>Ninja WiFi 機場櫃檯</a>（搜尋索引；部分頁面列出的時間不同，請確認造訪當天的櫃檯頁面）。歸還用的郵筒在出境大廳安檢前。
           </p>
           <div className={styles.stepsList}>
             {[
               {
                 title: "出發前預訂，不要等抵達後",
-                desc: "配送到飯店必須比您先到；沒有預訂直接到機場櫃檯租，要看當天還有沒有機器。Sakura Mobile 最晚可在取機 3 天前變更取機或配送日期。這些都不是抵達大廳才處理的事。",
+                desc: "選擇飯店配送時，分享器須在您抵達前送達；沒有預訂直接到機場櫃檯租，要看當天還有沒有機器。Sakura Mobile 最晚可在取機 3 天前變更取機或配送日期。這些都應在出發前安排好，不要等到抵達入境大廳才處理。",
               },
               {
                 title: `機場櫃檯：${AIRPORT.name}`,
@@ -491,7 +491,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
               },
               {
                 title: "配送到飯店：只限五個地區",
-                desc: "配送方案只送到東京、大阪、名古屋、福岡與北海道的飯店。其他地區無法使用；在這五個地區內，從落地到入住之間也沒有網路。如果第一天從機場直接開始行程，可以在自己手機上另外準備 eSIM 應急。",
+                desc: "配送方案只送到東京、大阪、名古屋、福岡與北海道的飯店。其他地區無法使用；在這五個地區內，從抵達機場到入住飯店之間也沒有網路。如果第一天從機場直接開始行程，可以在自己手機上另外準備 eSIM 應急。",
               },
               {
                 title: "在櫃檯歸還",
@@ -499,11 +499,11 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
               },
               {
                 title: "郵寄歸還",
-                desc: "配送方案附有預付回郵信封，投入日本任一郵筒即可。最後一天早上寄出後，就能兩手空空前往機場，不必再交還任何東西，這是這類商品最容易被忽略的優點。",
+                desc: "配送方案附有已付郵資的回郵信封，投入日本任一郵筒即可。最後一天早上寄出後，就能兩手空空前往機場，不必再交還任何東西，這是這類商品最容易被忽略的優點。",
               },
               {
                 title: "像手機一樣每天充電",
-                desc: `兩個商品標示的電池續航都是 ${BATTERY(AIRPORT.batteryHours)}，要從 100% 出發才撐得過一整天觀光。兩者都附行動電源，請記得使用；分享器沒電時，連線的所有裝置會同時斷網。`,
+                desc: `兩個商品標示的電池續航都是 ${BATTERY(AIRPORT.batteryHours)}，出門前要先充到 100%，才能撐過一整天的觀光。兩者都附行動電源，請記得使用；分享器沒電時，所有連線的裝置都會同時斷網。`,
               },
             ].map((step, i) => (
               <div key={i} className={styles.stepCard}>
@@ -558,13 +558,13 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
             日本的 WiFi 分享器租借依業者不同，可連 {AIRPORT.maxDevices}～15 台，電池標示 8～20 小時。Sakura Mobile 為 15 台、20 小時；Japan Wireless 為 8 台、8～10 小時；Klook 的兩個商品分別為 {AIRPORT.maxDevices} 台與 {HOTEL.maxDevices} 台，電池 {BATTERY(AIRPORT.batteryHours)}。
           </p>
           <p className={styles.bodyText}>
-            <strong>算裝置數，不是人數。</strong>「最多 10 台」這句話在日本分享器租借中太常出現，常被當成所有機種都一樣，其實不然。兩個人帶兩支手機、一台平板和一台筆電就已經 4 台，四人家庭通常是 6～7 台。裝置數接近分享器上限時，請預訂可連台數較多的機種。
+            <strong>以裝置數量計算，而非人數。</strong>日本的分享器租借常標示「最多 10 台」，容易讓人誤以為所有機種都一樣，其實不然。兩個人帶兩支手機、一台平板和一台筆電就已經 4 台，四人家庭通常是 6～7 台。裝置數接近分享器上限時，請預訂可連台數較多的機種。
           </p>
           <p className={styles.bodyText}>
-            <strong>把電池當成行程規劃的條件。</strong>標示的續航是最佳情況，四支手機同時連線的分享器達不到這個數字。Klook 的兩個商品與 Japan Wireless 都附行動電源，但要隨身帶著行動電源和充電線才有用。
+            <strong>規劃行程時也要考量電池續航力。</strong>標示的續航是最佳情況，四支手機同時連線的分享器達不到這個數字。Klook 的兩個商品與 Japan Wireless 都附行動電源，但要隨身帶著行動電源和充電線才有用。
           </p>
           <p className={styles.bodyText}>
-            <strong>每日上限比網路業者更重要。</strong>本頁所有租借都是行動數據吃到飽，Sakura Mobile 使用 docomo 網路，其他使用 {AIRPORT.network} 網路；但如下表所示，各業者「吃到飽」的意思不同。
+            <strong>每日流量上限比使用哪家電信網路更重要。</strong>本頁所有租借都是行動數據吃到飽，Sakura Mobile 使用 docomo 網路，其他使用 {AIRPORT.network} 網路；但如下表所示，各業者「吃到飽」的意思不同。
           </p>
         </section>
 
@@ -572,7 +572,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>吃到飽</span>
           <h2 className={styles.sectionTitle}>吃到飽的 WiFi 分享器真的吃到飽嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            只有 Japan Wireless 真正吃到飽，它表示沒有公平使用政策、不降速；Sakura Mobile 每天保證 10GB 高速，Ninja WiFi 則表示吃到飽方案單日超過 15GB 可能暫時停用。多人整天共用一台分享器看影片、視訊通話或用筆電時，這個上限影響最大。
+            只有 Japan Wireless 真正吃到飽，業者表示沒有公平使用政策、不降速；Sakura Mobile 每天保證 10GB 高速，Ninja WiFi 則表示吃到飽方案單日超過 15GB 可能暫時停用。多人整天共用一台分享器看影片、視訊通話或用筆電時，這個上限影響最大。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
