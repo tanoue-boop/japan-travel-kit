@@ -15,7 +15,7 @@ const COPY: Record<Locale, Copy> = {
   ko: { label: "독자 쿠폰:", off: (p) => `— Japan Wireless 포켓와이파이 ${p}% 할인` },
   "zh-tw": { label: "讀者優惠碼：", off: (p) => `— Japan Wireless 分享器 ${p}% 折扣` },
   "zh-cn": { label: "读者优惠码：", off: (p) => `— Japan Wireless 随身 WiFi 立减 ${p}%` },
-  th: { label: "คูปองสำหรับผู้อ่าน:", off: (p) => `— ลด ${p}% พ็อกเก็ตไวไฟ Japan Wireless` },
+  th: { label: "คูปองสำหรับผู้อ่าน:", off: (p) => `— รับส่วนลด ${p}% สำหรับการเช่า Pocket WiFi ของ Japan Wireless` },
 };
 
 export default function JwCouponNote({ locale = "en" }: { locale?: Locale }) {
