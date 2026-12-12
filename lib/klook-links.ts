@@ -13786,6 +13786,29 @@ export const kyotoToTokyoSameDayCards: KlookSameDayCard[] = [
   },
 ];
 
+/**
+ * smartex-guide (task jtk-20261212-01): under the page's Klook shinkansen button (2%) —
+ * Kyoto Station hotels (6.5%), the HARUKA airport express (5%) and Klook eSIM (20%).
+ * Existing constants only; no ad id (spare list empty); no price.
+ */
+export const smartexSameDayCards: KlookSameDayCard[] = [
+  {
+    ...tripPrepProducts.hotelKyotoStation,
+    kind: "Hotel",
+    why: "Every Tokaido Nozomi stops at Kyoto Station, so a room by the station is a lift ride from the platform with the cases.",
+  },
+  {
+    ...tripPrepProducts.haruka,
+    kind: "Airport",
+    why: "smartEX does not sell the airport leg. The HARUKA runs from Kansai Airport to Shin-Osaka and Kyoto, where your shinkansen starts or ends.",
+  },
+  {
+    ...tripPrepProducts.esim,
+    kind: "eSIM",
+    why: "The smartEX QR ticket, change notices and one-time passwords all arrive on your phone, so it needs data before you reach the station.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Same-day cards for three more 2% landing pages (task-jtk-20261204-04):
 // tokyo-to-osaka-shinkansen, skyliner-vs-nex and tokyo-observation-decks. Same rule as the

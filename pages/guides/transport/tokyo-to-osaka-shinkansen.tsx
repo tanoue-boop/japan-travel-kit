@@ -754,7 +754,9 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             Book on smartEX for the lowest reserved price, free changes and a QR ticket with no pickup; use the
             station if you are already in Japan and travelling today; use Klook if you want the seat in one
             checkout with the rest of the trip. smartEX sells from 5:30 one year before boarding to 4 minutes
-            before departure, with seats confirmed after 8:00 one month ahead.
+            before departure, with seats confirmed after 8:00 one month ahead. Registering with an overseas card and
+            boarding by QR or IC card are explained in our{" "}
+            <Link href="/guides/transport/smartex-guide">smartEX guide</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

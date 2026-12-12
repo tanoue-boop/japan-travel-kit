@@ -941,7 +941,8 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
             On JR Central&apos;s smartEX for the lowest regular fare — {NOZOMI_RESERVED} against {STATION_NOZOMI}{" "}
             for the same Nozomi seat at the station — or on Klook if you want it settled before you fly. The
             station machines and ticket offices are where JR Pass holders reserve, and where anyone can buy on
-            the day.
+            the day. How to sign up for smartEX with a foreign card and board with its QR code is in our{" "}
+            <Link href="/guides/transport/smartex-guide">smartEX guide for tourists</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

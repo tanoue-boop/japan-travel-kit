@@ -167,7 +167,7 @@ export default function TokyoKyotoTicketBookingPage({ updated }: { updated: Page
         <FactTable
           head={["Step", "smartEX (JR)", "Japan Bullet Train"]}
           rows={[
-            ["Request", "Not before sale day", "Up to 5 months ahead"],
+            ["Request", "Pre-sale request from 5:30 one year ahead, confirmed after 8:00 one month ahead (not guaranteed)", "Up to 5 months ahead"],
             ["Booking made", "By you, from 10:00 JST one month ahead", "By the agent, from 10:00 JST one month ahead"],
             ["Confirmation", "Immediate", "QR code within 24 h of arranging (usually sooner)"],
             ["Same day", "Yes", "Orders 00:00–21:00 JST"],
@@ -176,7 +176,13 @@ export default function TokyoKyotoTicketBookingPage({ updated }: { updated: Page
         />
         <p className={styles.bodyText} style={note}>
           Last checked: {INBOUND_CHECKED} — {ext(jbtSources.faq, "Japan Bullet Train FAQ")};{" "}
-          {ext(jbtSources.cancellation, "cancellation policy")}.
+          {ext(jbtSources.cancellation, "cancellation policy")};{" "}
+          {ext("https://smart-ex.jp/en/product/plan/service/", "smartEX Service")} (pre-sale requests), read 2026-12-12.
+        </p>
+        <p className={styles.bodyText}>
+          Booking it yourself on smartEX means registering first with a card that passes 3-D Secure; the sign-up, the
+          cards that work and QR or IC card boarding are in our{" "}
+          <Link href="/guides/transport/smartex-guide">smartEX guide for tourists</Link>.
         </p>
       </section>
 

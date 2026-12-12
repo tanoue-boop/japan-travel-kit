@@ -1259,7 +1259,11 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/transport/shinkansen-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
               how to buy shinkansen tickets
             </Link>{" "}
-            compares smartEX, the station and Klook. For a deeper look at using the Shinkansen, see our{" "}
+            compares smartEX, the station and Klook; to book without a JR Pass on JR&apos;s own site, follow our{" "}
+            <Link href="/guides/transport/smartex-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
+              smartEX guide for tourists
+            </Link>
+            . For a deeper look at using the Shinkansen, see our{" "}
             <Link href="/guides/transport/shinkansen-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
               Shinkansen guide
             </Link>{" "}

@@ -68,6 +68,7 @@ const faq: Faq[] = [
 ];
 
 const related: Related[] = [
+  { href: "/guides/transport/smartex-guide", title: "smartEX Guide 2026: Register, Book, Board" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "Shinkansen Oversized Baggage Reservation: Seats & ¥1,000 Rule" },
   { href: "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "Tokyo to Kyoto Shinkansen Ticket Booking (2026)" },
   { href: "/guides/transport/shinkansen-guide", title: "Shinkansen Guide 2026: Tickets, Passes & Tips for First-Timers" },
@@ -181,6 +182,12 @@ export default function HowToBookShinkansenOnlinePage({ updated }: { updated: Pa
           {ext(SMARTEX_BAGGAGE, "smartEX, taking baggage onboard")}), and working out which company sells which leg.
           If that is fine, book direct. The fares and trains for the main routes are in our{" "}
           <Link href="/guides/transport/shinkansen-guide">shinkansen guide</Link>.
+        </p>
+        <p className={styles.bodyText}>
+          For the Tokaido, Sanyo and Kyushu lines that JR site is smartEX: free to join with a Visa, Mastercard, JCB,
+          AmEx, Diners or Discover card that passes 3-D Secure, boarding by QR code or IC card, and paper ticket pickup
+          ending on 31 March 2027. Registration, card problems and boarding step by step are in our{" "}
+          <Link href="/guides/transport/smartex-guide">smartEX guide for tourists</Link>.
         </p>
       </section>
 

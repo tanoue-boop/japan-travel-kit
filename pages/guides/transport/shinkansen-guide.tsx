@@ -496,7 +496,9 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Use smartEX for the Tokyo–Kyoto–Osaka–Hiroshima line: it is in English, takes ¥200 off every reserved
             seat and lets you change trains free until 4 minutes before departure. Buy at the station if you are
-            already in Japan and flexible, and on Klook if you want the seat settled before you fly.
+            already in Japan and flexible, and on Klook if you want the seat settled before you fly. Signing up,
+            which overseas cards work and QR or IC card boarding are covered in our{" "}
+            <Link href="/guides/transport/smartex-guide">smartEX guide</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

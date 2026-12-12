@@ -300,6 +300,15 @@ export const transportArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    // Added 12 Dec 2026 (task jtk-20261212-01).
+    href: "/guides/transport/smartex-guide",
+    badge: "Guide",
+    title: "smartEX Guide 2026: Register, Book, Board",
+    desc: "JR's own booking service for the Tokaido, Sanyo and Kyushu Shinkansen: free sign-up with an overseas Visa, Mastercard, AmEx or JCB, seats from 10:00 JST one month ahead (Tokyo–Kyoto ¥13,970), QR or IC card boarding, paper pickup ending 31 Mar 2027.",
+    group: "passes",
+    city: "other",
+  },
+  {
     href: "/guides/transport/shinkansen-seat-reservation-luggage",
     badge: "Guide",
     title: "Shinkansen Oversized Baggage Reservation: Seats & ¥1,000 Rule",
