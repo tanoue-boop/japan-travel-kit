@@ -627,7 +627,7 @@ export default function OtaruDayTripFromSapporoZhCnPage({ updated }: { updated: 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            JR 北海道的两种区域周游券都能在小樽使用：<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登别区域周游券（英文）</Link>和<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>札幌–富良野区域周游券（英文）</Link>。
+            JR 北海道的两种区域周游券都能在小樽使用：<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登别区域周游券（英文）</Link>和<Link href="/zh-cn/guides/transport/sapporo-furano-area-pass" style={linkStyle}>札幌-富良野区域铁路周游券</Link>。
           </p>
         </section>
         <section className={styles.bodySection}>

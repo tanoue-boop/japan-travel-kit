@@ -599,7 +599,7 @@ export default function KoHokkaidoRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            이용 범위가 더 좁은 에리어 패스 두 가지는 따로 정리했습니다. 아사히카와, 비에이, 후라노는 <Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>삿포로–후라노 에리어 패스(영어)</Link>, 오타루와 노보리베쓰는 <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>삿포로–노보리베쓰 에리어 패스(영어)</Link>입니다. 먼저 공항에 도착한다면 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세 공항에서 삿포로 가는 법</Link>을 보세요. 쾌속 에어포트로 37분 ¥1,230이며, 여기 나온 모든 패스로 탈 수 있습니다.
+            이용 범위가 더 좁은 에리어 패스 두 가지는 따로 정리했습니다. 아사히카와, 비에이, 후라노는 <Link href="/ko/guides/transport/sapporo-furano-area-pass" style={linkStyle}>삿포로-후라노 지역 패스</Link>, 오타루와 노보리베쓰는 <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>삿포로–노보리베쓰 에리어 패스(영어)</Link>입니다. 먼저 공항에 도착한다면 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세 공항에서 삿포로 가는 법</Link>을 보세요. 쾌속 에어포트로 37분 ¥1,230이며, 여기 나온 모든 패스로 탈 수 있습니다.
           </p>
         </section>
         <EsimCtaBottom />

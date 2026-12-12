@@ -398,7 +398,7 @@ export default function HokkaidoWinterToursZhTwPage({ updated }: { updated: Page
             有，<strong>2026 年 10 月 22 日至 2027 年 4 月 21 日</strong>，12 月 16:30、1 月 17:00、2 月 17:30、3 月 18:00 開始，21:00 結束。冬天池面被雪覆蓋，燈光照在白雪、落葉松與飄落的雪花上，而不是藍色池水。附近的白鬚瀑布全年從日落點燈到 21:00。天候不佳時點燈可能取消（biei-hokkaido.jp，確認日：{OWN}）。
           </p>
           <p className={styles.bodyText}>
-            青池距 JR 美瑛站開車或搭道北巴士約 20 分鐘，所以在動物園之後去看點燈，沒有巴士行程很難做到。全年的富良野與美瑛行程比較請看<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">富良野美瑛一日遊攻略（英文）</Link>。改搭火車的話，<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en">JR 札幌－富良野區域周遊券（英文）</Link>（4 天 ¥11,000，全年販售）可搭到旭川、美瑛與富良野；機場交通請看<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo">新千歲機場到札幌</Link>。
+            青池距 JR 美瑛站開車或搭道北巴士約 20 分鐘，所以在動物園之後去看點燈，沒有巴士行程很難做到。全年的富良野與美瑛行程比較請看<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">富良野美瑛一日遊攻略（英文）</Link>。改搭火車的話，<Link href="/zh-tw/guides/transport/sapporo-furano-area-pass">JR 札幌-富良野區域鐵路周遊券</Link>（4 天 ¥11,000，全年販售）可搭到旭川、美瑛與富良野；機場交通請看<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo">新千歲機場到札幌</Link>。
           </p>
         </section>
 

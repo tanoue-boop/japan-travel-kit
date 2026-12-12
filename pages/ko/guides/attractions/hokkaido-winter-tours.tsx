@@ -400,7 +400,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             네. <strong>2026년 10월 22일~2027년 4월 21일</strong>에 켜지며, 시작은 12월 16:30, 1월 17:00, 2월 17:30, 3월 18:00이고 종료는 21:00입니다. 겨울에는 눈이 수면을 덮어 푸른 물 대신 눈, 낙엽송, 내리는 눈송이에 조명이 비칩니다. 가까운 시라히게 폭포는 연중 해 질 녘부터 21:00까지 조명이 켜집니다. 날씨가 나쁘면 조명이 취소될 수 있습니다(biei-hokkaido.jp, 확인일 {OWN}).
           </p>
           <p className={styles.bodyText}>
-            아오이이케는 JR 비에이역에서 차나 도호쿠 버스(道北バス)로 약 20분 거리라, 동물원 일정 뒤에 조명을 보러 가는 부분은 버스 투어 없이 어렵습니다. 연중 후라노·비에이 투어는 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en">후라노·비에이 투어 가이드(영어)</Link>에서 비교합니다. 열차로 간다면 <Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en">JR 삿포로–후라노 에어리어 패스(영어)</Link>(4일 ¥11,000, 연중 판매)로 아사히카와, 비에이, 후라노까지 이용할 수 있고, 공항 이동은 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세 공항에서 삿포로 가는 법</Link>에 정리했습니다.
+            아오이이케는 JR 비에이역에서 차나 도호쿠 버스(道北バス)로 약 20분 거리라, 동물원 일정 뒤에 조명을 보러 가는 부분은 버스 투어 없이 어렵습니다. 연중 후라노·비에이 투어는 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en">후라노·비에이 투어 가이드(영어)</Link>에서 비교합니다. 열차로 간다면 <Link href="/ko/guides/transport/sapporo-furano-area-pass">JR 삿포로-후라노 지역 패스</Link>(4일 ¥11,000, 연중 판매)로 아사히카와, 비에이, 후라노까지 이용할 수 있고, 공항 이동은 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세 공항에서 삿포로 가는 법</Link>에 정리했습니다.
           </p>
         </section>
 

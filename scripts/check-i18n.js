@@ -537,6 +537,15 @@ const SEARCH_TERMS = {
     ko: "츠가이케 리프트권",
     th: "Tsugaike Kogen",
   },
+  // Added 2026-12-13 (TR01): 삿포로-후라노 지역 패스 (Naver / Google Korea term from the task; JR Hokkaido's
+  // Korean page writes 에리어 패스), 札幌-富良野區域鐵路周遊券 / 札幌-富良野区域铁路周游券 (JR Hokkaido chinese / cn
+  // pass pages), Sapporo-Furano Area Pass (Thai searches keep the Latin name).
+  "/guides/transport/sapporo-furano-area-pass": {
+    "zh-tw": "札幌-富良野區域鐵路周遊券",
+    "zh-cn": "札幌-富良野区域铁路周游券",
+    ko: "삿포로-후라노 지역 패스",
+    th: "Sapporo-Furano Area Pass",
+  },
   // Added 2026-12-12 (TR03): the pass as JR West's own localized pass pages write it — 간사이 호쿠리쿠 패스
   // (westjr kr), 關西&北陸地區鐵路周遊券 (westjr tc), 关西&北陆地区铁路周游券 (westjr sc), Kansai-Hokuriku Area
   // Pass (westjr th keeps the Latin name).

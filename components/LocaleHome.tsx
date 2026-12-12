@@ -221,6 +221,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/kintetsu-rail-pass",
           "/zh-tw/guides/transport/jr-kyushu-rail-pass",
           "/zh-tw/guides/transport/hokkaido-rail-pass",
+          "/zh-tw/guides/transport/sapporo-furano-area-pass",
           "/zh-tw/guides/transport/ic-cards-japan",
           "/zh-tw/guides/esim/best-esim-japan",
           "/zh-tw/guides/esim/japan-airport-sim-cards",
@@ -354,6 +355,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "近鐵電車周遊券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另購，JR Pass 不能搭近鐵。大阪–奈良來回 ¥1,360 不划算，同一天走大阪、奈良、京都（¥2,580）可省 ¥680。",
       "/zh-tw/guides/transport/jr-kyushu-rail-pass":
         "JR九州鐵路周遊券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日後價格不變。從博多來回長崎與由布院單獨購票 ¥25,240，兩趟長程就划算。",
+      "/zh-tw/guides/transport/sapporo-furano-area-pass":
+        "JR 札幌-富良野區域鐵路周遊券入境前購買連續 4 天成人 ¥11,000、兒童 ¥5,500（車站購買 ¥12,000），全年販售。可搭新千歲機場、札幌、小樽、旭川、美瑛、富良野之間的 JR 北海道列車，不含 TOMAMU。經由旭川的札幌–富良野來回一般票價 ¥13,520，冬天也比較划算。",
       "/zh-tw/guides/transport/hokkaido-rail-pass":
         "JR 北海道鐵路周遊券預購 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，不能搭北海道新幹線。札幌–函館來回 ¥19,540，只在札幌、富良野、旭川之間移動時 ¥11,000 的區域周遊券更划算。",
       "/zh-tw/guides/transport/ic-cards-japan":
@@ -500,6 +503,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/kintetsu-rail-pass",
           "/zh-cn/guides/transport/jr-kyushu-rail-pass",
           "/zh-cn/guides/transport/hokkaido-rail-pass",
+          "/zh-cn/guides/transport/sapporo-furano-area-pass",
           "/zh-cn/guides/transport/ic-cards-japan",
           "/zh-cn/guides/esim/best-esim-japan",
           "/zh-cn/guides/esim/japan-airport-sim-cards",
@@ -633,6 +637,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "近铁周游券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另购，仅凭 JR Pass 无法乘坐近铁。大阪–奈良往返 ¥1,360 不划算，同一天游览大阪、奈良、京都（¥2,580）可省 ¥680。",
       "/zh-cn/guides/transport/jr-kyushu-rail-pass":
         "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
+      "/zh-cn/guides/transport/sapporo-furano-area-pass":
+        "JR 札幌-富良野区域铁路周游券入境前购买连续 4 天成人 ¥11,000、儿童 ¥5,500（车站购买 ¥12,000），全年发售。可乘新千岁机场、札幌、小樽、旭川、美瑛、富良野之间的 JR 北海道列车，不含 TOMAMU。经由旭川的札幌–富良野往返普通票价 ¥13,520，冬季也更划算。",
       "/zh-cn/guides/transport/hokkaido-rail-pass":
         "JR 北海道铁路周游券预购 5 日 ¥22,000、7 日 ¥28,000、10 日 ¥37,000，不能乘北海道新干线。札幌–函馆往返 ¥19,540，只在札幌、富良野、旭川之间移动时 ¥11,000 的区域周游券更划算。",
       "/zh-cn/guides/transport/ic-cards-japan":
@@ -780,6 +786,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/kintetsu-rail-pass",
           "/ko/guides/transport/jr-kyushu-rail-pass",
           "/ko/guides/transport/hokkaido-rail-pass",
+          "/ko/guides/transport/sapporo-furano-area-pass",
           "/ko/guides/transport/ic-cards-japan",
         ],
       },
@@ -833,6 +840,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "긴테쓰 레일 패스는 1day ¥1,900, 2day ¥3,700, 5day ¥4,900, 5day plus ¥6,700이며 특급권은 별도이고 JR 패스로는 탈 수 없습니다. 오사카–나라 왕복(¥1,360)은 개별 승차권이 더 저렴하고, 하루에 오사카, 나라, 교토를 돌면(¥2,580) ¥680을 아낍니다.",
       "/ko/guides/transport/jr-kyushu-rail-pass":
         "JR 큐슈 레일패스는 북큐슈 3일 ¥15,000, 전큐슈 3일 ¥22,000, 남큐슈 ¥12,000으로 2026년 10월 1일 이후에도 가격이 같습니다. 하카타에서 나가사키와 유후인을 왕복하면 개별 승차권이 ¥25,240이므로 장거리 왕복 2회부터 패스가 더 저렴합니다.",
+      "/ko/guides/transport/sapporo-furano-area-pass":
+        "JR 삿포로-후라노 지역 패스는 사전 구매 시 연속 4일 성인 ¥11,000, 어린이 ¥5,500(역 구매 ¥12,000)이며 연중 판매됩니다. 신치토세 공항, 삿포로, 오타루, 아사히카와, 비에이, 후라노 사이의 JR 홋카이도 열차에 적용되고 도마무는 제외됩니다. 아사히카와 경유 삿포로–후라노 왕복이 정규 요금 ¥13,520이라 겨울에도 패스가 더 저렴합니다.",
       "/ko/guides/transport/hokkaido-rail-pass":
         "JR 홋카이도 레일패스는 사전 구매 시 5일 ¥22,000, 7일 ¥28,000, 10일 ¥37,000이며 홋카이도 신칸센은 이용할 수 없습니다. 삿포로–하코다테 왕복이 ¥19,540이고, 삿포로, 후라노, 아사히카와 사이만 다닌다면 ¥11,000 에리어 패스가 더 저렴합니다.",
       "/ko/guides/transport/ic-cards-japan":
@@ -1041,6 +1050,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/kintetsu-rail-pass",
           "/th/guides/transport/jr-kyushu-rail-pass",
           "/th/guides/transport/hokkaido-rail-pass",
+          "/th/guides/transport/sapporo-furano-area-pass",
           "/th/guides/transport/ic-cards-japan",
         ],
       },
@@ -1094,6 +1104,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Kintetsu Rail Pass 1day ¥1,900, 2day ¥3,700, 5day ¥4,900 และ 5day plus ¥6,700 ค่ารถด่วนพิเศษจ่ายแยก และใช้ JR Pass กับคินเท็ตสึไม่ได้ ไปกลับโอซาก้า–นารา ¥1,360 ไม่คุ้ม แต่เที่ยวโอซาก้า นารา เกียวโตในวันเดียว (¥2,580) ประหยัด ¥680",
       "/th/guides/transport/jr-kyushu-rail-pass":
         "JR Kyushu Rail Pass คิวชูเหนือ 3 วัน ¥15,000 คิวชูทั้งหมด 3 วัน ¥22,000 คิวชูใต้ ¥12,000 ราคาเดิมหลัง 1 ตุลาคม 2026 นางาซากิและยูฟุอินไปกลับจากฮากาตะ ซื้อตั๋วแยก ¥25,240 จึงเริ่มคุ้มเมื่อเดินทางไกล 2 ทริป",
+      "/th/guides/transport/sapporo-furano-area-pass":
+        "Sapporo-Furano Area Pass ซื้อล่วงหน้า 4 วันติดต่อกัน ผู้ใหญ่ ¥11,000 เด็ก ¥5,500 (ซื้อที่สถานี ¥12,000) ขายตลอดปี ใช้กับรถไฟ JR Hokkaido ระหว่างสนามบินนิวชิโตเสะ ซัปโปโร โอตารุ อาซาฮิกาวะ บิเอ และฟูราโนะได้ แต่ใช้กับโทมามุไม่ได้ ไปกลับซัปโปโร–ฟูราโนะผ่านอาซาฮิกาวะค่าโดยสารปกติ ¥13,520 หน้าหนาวก็ยังคุ้ม",
       "/th/guides/transport/hokkaido-rail-pass":
         "JR Hokkaido Rail Pass ซื้อล่วงหน้า 5 วัน ¥22,000 7 วัน ¥28,000 10 วัน ¥37,000 ใช้กับฮอกไกโดชินคันเซ็นไม่ได้ ไปกลับซัปโปโร–ฮาโกดาเตะ ¥19,540 ถ้าเที่ยวแค่ซัปโปโร ฟุราโนะ อาซาฮิคาวะ Area Pass ราคา ¥11,000 ถูกกว่า",
       "/th/guides/transport/ic-cards-japan":

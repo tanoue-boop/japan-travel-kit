@@ -627,7 +627,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            오타루는 JR 홋카이도의 두 에어리어 패스에서 모두 사용할 수 있습니다. <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>삿포로–노보리베쓰 에어리어 패스(영어)</Link>와 <Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>삿포로–후라노 에어리어 패스(영어)</Link>입니다.
+            오타루는 JR 홋카이도의 두 에어리어 패스에서 모두 사용할 수 있습니다. <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>삿포로–노보리베쓰 에어리어 패스(영어)</Link>와 <Link href="/ko/guides/transport/sapporo-furano-area-pass" style={linkStyle}>삿포로-후라노 지역 패스</Link>입니다.
           </p>
         </section>
         <section className={styles.bodySection}>

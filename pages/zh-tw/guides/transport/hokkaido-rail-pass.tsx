@@ -599,7 +599,7 @@ export default function ZhTwHokkaidoRailPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            兩張適用範圍較小的區域周遊券另有攻略：旭川、美瑛與富良野請見<Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>札幌–富良野區域周遊券（英文）</Link>，小樽與登別請見<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登別區域周遊券（英文）</Link>。先抵達機場的話，<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌</Link>搭快速 Airport 37 分鐘、¥1,230，本頁所有周遊券都可搭乘。
+            兩張適用範圍較小的區域周遊券另有攻略：旭川、美瑛與富良野請見<Link href="/zh-tw/guides/transport/sapporo-furano-area-pass" style={linkStyle}>札幌-富良野區域鐵路周遊券</Link>，小樽與登別請見<Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>札幌–登別區域周遊券（英文）</Link>。先抵達機場的話，<Link href="/zh-tw/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千歲機場到札幌</Link>搭快速 Airport 37 分鐘、¥1,230，本頁所有周遊券都可搭乘。
           </p>
         </section>
         <EsimCtaBottom />

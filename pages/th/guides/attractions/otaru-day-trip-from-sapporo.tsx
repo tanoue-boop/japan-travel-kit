@@ -627,7 +627,7 @@ export default function OtaruDayTripFromSapporoThPage({ updated }: { updated: Pa
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            โอตารุใช้ได้กับพาสพื้นที่ทั้งสองแบบของ JR Hokkaido: <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Noboribetsu Area Pass (ภาษาอังกฤษ)</Link> และ <Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Furano Area Pass (ภาษาอังกฤษ)</Link>
+            โอตารุใช้ได้กับพาสพื้นที่ทั้งสองแบบของ JR Hokkaido: <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Noboribetsu Area Pass (ภาษาอังกฤษ)</Link> และ <Link href="/th/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo-Furano Area Pass</Link>
           </p>
         </section>
         <section className={styles.bodySection}>

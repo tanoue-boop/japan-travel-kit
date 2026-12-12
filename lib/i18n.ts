@@ -1320,6 +1320,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800",
     thLabel: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-13 (task jtk-20261213-TR01): JR Sapporo-Furano Area Pass (English page 447 GSC impressions
+  // in 28 days, winter in Furano and Asahikawa). Titles lead with 삿포로-후라노 지역 패스 (the task's Korean search
+  // term; JR Hokkaido's Korean page writes 에리어 패스, named in the answer), 札幌-富良野區域鐵路周遊券 and
+  // 札幌-富良野区域铁路周游券 (JR Hokkaido's own chinese / cn pass pages) and the Latin "Sapporo-Furano Area Pass".
+  {
+    en: "/guides/transport/sapporo-furano-area-pass",
+    zhTw: "/zh-tw/guides/transport/sapporo-furano-area-pass",
+    zhTitle: "札幌-富良野區域鐵路周遊券價格 ¥11,000：4 天，冬天划算嗎？",
+    zhLabel: "札幌-富良野區域鐵路周遊券",
+    zhCn: "/zh-cn/guides/transport/sapporo-furano-area-pass",
+    zhCnTitle: "札幌-富良野区域铁路周游券价格 ¥11,000：4 天，冬季是否划算？",
+    zhCnLabel: "札幌-富良野区域铁路周游券",
+    ko: "/ko/guides/transport/sapporo-furano-area-pass",
+    koTitle: "JR 삿포로-후라노 지역 패스 가격 ¥11,000·4일, 겨울에도 살 만할까",
+    koLabel: "삿포로-후라노 지역 패스",
+    th: "/th/guides/transport/sapporo-furano-area-pass",
+    thTitle: "Sapporo-Furano Area Pass ราคา ¥11,000 4 วัน คุ้มไหม 2026",
+    thLabel: "Sapporo-Furano Area Pass",
+  },
   // Added 2026-12-12 (task jtk-20261212-TR03): JR Kansai-Hokuriku Area Pass (Klook bookings of JR West
   // passes from Thailand on 9 Dec 2026 and a Thunderbird Osaka→Kanazawa booking on 11 Dec 2026). Titles lead
   // with the pass as JR West's own localized pages write it: 간사이 호쿠리쿠 패스 (westjr kr), 關西&北陸地區鐵路

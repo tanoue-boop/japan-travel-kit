@@ -595,7 +595,7 @@ export default function ThHokkaidoRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            ส่วนพาสเฉพาะพื้นที่อีกสองแบบมีคู่มือแยก ได้แก่ <Link href="/guides/transport/sapporo-furano-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Furano Area Pass (ภาษาอังกฤษ)</Link> สำหรับอาซาฮิคาวะ บิเอะ และฟุราโนะ และ <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Noboribetsu Area Pass (ภาษาอังกฤษ)</Link> สำหรับโอตารุและโนโบริเบ็ตสึ หากเพิ่งเดินทางมาถึงสนามบิน <Link href="/th/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>สนามบินนิวชิโตเสะ ไปซัปโปโร</Link> ใช้เวลา 37 นาที ¥1,230 ด้วย Rapid Airport ซึ่งพาสทุกแบบในหน้านี้ใช้ได้
+            ส่วนพาสเฉพาะพื้นที่อีกสองแบบมีคู่มือแยก ได้แก่ <Link href="/th/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo-Furano Area Pass</Link> สำหรับอาซาฮิคาวะ บิเอะ และฟุราโนะ และ <Link href="/guides/transport/sapporo-noboribetsu-area-pass" hrefLang="en" style={linkStyle}>Sapporo–Noboribetsu Area Pass (ภาษาอังกฤษ)</Link> สำหรับโอตารุและโนโบริเบ็ตสึ หากเพิ่งเดินทางมาถึงสนามบิน <Link href="/th/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>สนามบินนิวชิโตเสะ ไปซัปโปโร</Link> ใช้เวลา 37 นาที ¥1,230 ด้วย Rapid Airport ซึ่งพาสทุกแบบในหน้านี้ใช้ได้
           </p>
         </section>
         <EsimCtaBottom />
