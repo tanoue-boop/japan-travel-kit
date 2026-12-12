@@ -548,7 +548,9 @@ export default function KansaiThruPassPage({ updated }: { updated: PageUpdated }
           <h2 className={styles.sectionTitle}>Which Kansai pass should I buy?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The one that matches the operator you will ride most: the LITE for private railways across Kansai, the
-            Amazing Pass for Osaka days with attractions, the Kintetsu Rail Pass for Nara, and the JR Kansai Area Pass
+            Amazing Pass for Osaka days with attractions, the{" "}
+            <Link href="/guides/transport/kintetsu-rail-pass" style={link}>Kintetsu Rail Pass</Link> for Nara and Ise
+            (its 2day and 5day plus add Nara Kotsu buses), and the JR Kansai Area Pass
             for JR and the HARUKA. The JR pass is still sold — only its paper version ended, on 30 September 2026.
           </p>
           <div className={styles.tableWrap}>

@@ -1125,7 +1125,11 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             Tick the long-distance JR legs you&apos;ll actually ride, choose a pass length, and the calculator compares the
             total of individual reserved-seat tickets against the pass price — instantly, no sign-up. Mark the legs you
             will travel in both directions as round trips, and leave out subways, private railways and city buses: the
-            pass never covers them, so they can&apos;t count toward break-even.
+            pass never covers them, so they can&apos;t count toward break-even. Kintetsu is the private railway
+            that catches most visitors out, from Osaka-Namba to Nara and to Ise: it is not on the JR Pass, limited
+            express or not, and the{" "}
+            <Link href="/guides/transport/kintetsu-rail-pass#jr-pass">Kintetsu Rail Pass</Link> guide compares it with
+            the JR routes.
           </p>
           <JrPassCalculator />
         </section>

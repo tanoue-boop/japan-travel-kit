@@ -19,6 +19,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import { KintetsuJrTable, KintetsuMapLinks, KintetsuPassTable } from "../../../components/KintetsuJrFacts";
 
 /**
  * ---------------------------------------------------------------------------
@@ -65,21 +66,26 @@ import { hreflangLinks } from "../../../components/Hreflang";
  * ¥16,500 is carried from our ise-kumano-wakayama-area-pass page (touristpass.jp,
  * 28 Nov 2026). Last checked dates below on the pass and JR Pass rows moved to 12-04;
  * the fare rows keep their own dates.
+ *
+ * Dec 12 R04: the four pass pages re-read (prices unchanged), plus the purchase guidance (online
+ * digital ticket or an agency outside Japan), the route map pages, japanrailpass.net's route page
+ * (Rapid Mie: Ise Railway Kawarada–Tsu needs a separate fare), JR West's fixed fares (p.41) and Ise
+ * City's access page. Sources and the shared tables are in components/KintetsuJrFacts.tsx. The old
+ * "Does the JR Pass Cover Kintetsu?" section became the JR-vs-Kintetsu table section; the pass table
+ * became the shared table B (buses and where to buy). Title unchanged on purpose.
  * ---------------------------------------------------------------------------
  */
 
-const CHECKED = checkedLabel("2026-12-04");
+const CHECKED = checkedLabel("2026-12-12");
 const FARES_CHECKED = checkedLabel("2026-11-04");
 const KANSAI_CHECKED = checkedLabel("2026-11-03");
 const ISE_PASS_CHECKED = checkedLabel("2026-11-28");
-const LAST_CHECKED = "2026-12-04";
+const LAST_CHECKED = "2026-12-12";
 const AONI_CHECKED = checkedLabel("2026-11-27");
 const AONI_LAST_CHECKED = "2026-11-27";
 
-const OFFICIAL_PASS_URL = "https://www.kintetsu.co.jp/foreign/english/ticket/";
 const OFFICIAL_AONIYOSHI_URL = "https://www.kintetsu.co.jp/senden/aoniyoshi/";
 const OFFICIAL_FARES_URL = "https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf";
-const OFFICIAL_JRP_URL = "https://japanrailpass.net/en/use/conditions-for-use/";
 
 const ROUTE = "/guides/transport/kintetsu-rail-pass";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -89,55 +95,6 @@ const DESCRIPTION =
   "Kintetsu Rail Pass price 2026: ¥1,900 1 day, ¥3,700 2 days, ¥4,900 5 days, ¥6,700 5day Plus. Limited express extra; JR Pass not valid; when it pays.";
 
 const smallNote = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
-
-/** Table 1 — the four passes. */
-const priceRows = [
-  {
-    pass: "The answer",
-    adult: "¥1,900–¥6,700",
-    child: "Half price",
-    valid: "1, 2 or 5 days",
-    zone: "1day/2day: Osaka, Nara, Kyoto. 5day/Plus: all Kintetsu lines, so Nagoya and Ise-Shima too",
-    express: "Never included: buy a limited express ticket on top",
-    bus: "Nara Kotsu on all but the 5day; Ise-Shima buses on the Plus only",
-  },
-  {
-    pass: "1day",
-    adult: "¥1,900",
-    child: "¥950",
-    valid: "The date of use",
-    zone: "Osaka-Namba–Kintetsu-Nara, Kyoto–Tsutsui, Nagata–Ikoma, Toriimae–Ikomasanjo",
-    express: "Extra: ¥520 Namba–Nara; AONIYOSHI ¥520 + ¥210",
-    bus: "Nara Kotsu: Nara Park, Nishinokyo, Horyuji",
-  },
-  {
-    pass: "2day",
-    adult: "¥3,700",
-    child: "¥1,850",
-    valid: "2 consecutive days",
-    zone: "All Kintetsu lines in Osaka, Nara and Kyoto prefectures",
-    express: "Extra: ¥920 Namba–Kyoto; AONIYOSHI ¥920 + ¥210",
-    bus: "Nara Kotsu: the above plus Asuka, Muro and Yamanobe-no-Michi",
-  },
-  {
-    pass: "5day",
-    adult: "¥4,900",
-    child: "¥2,450",
-    valid: "5 consecutive days",
-    zone: "All Kintetsu lines plus the Iga Tetsudo line, so Nagoya, Ise and Shima too",
-    express: "Extra: ¥1,340 Namba or Nagoya–Ise-shi on standard seats; HINOTORI and Shimakaze premium seats cost more",
-    bus: "None",
-  },
-  {
-    pass: "5day Plus",
-    adult: "¥6,700",
-    child: "¥3,350",
-    valid: "5 consecutive days",
-    zone: "All Kintetsu lines plus the Iga Tetsudo line",
-    express: "Same as the 5day: always a separate ticket",
-    bus: "Nara Kotsu, Mie Kotsu and Toba City Kamome buses in their zones",
-  },
-];
 
 /** Table 2 — coverage. */
 const coverageRows = [
@@ -378,20 +335,20 @@ const faqItems = [
     a: `The Kintetsu Rail Pass costs ¥1,900 for the 1day, ¥3,700 for the 2day, ¥4,900 for the 5day and ¥6,700 for the 5day Plus, for an adult aged 12 or over. Children aged 6 to 11 pay ¥950, ¥1,850, ¥2,450 and ¥3,350, and under-6s ride free. Limited express tickets are extra on all four. Read off kintetsu.co.jp on ${CHECKED}.`,
   },
   {
-    q: "Is the Kintetsu Rail Pass worth it for Nara and Kyoto?",
-    a: `Only if you make more than one return trip. An Osaka-Namba to Nara return is ¥1,360 and a Kyoto to Nara return ¥1,520, both below the ¥1,900 1day. It pays when you do Osaka, Nara and Kyoto as a triangle in one day (¥2,580 in basic fares, ¥680 saved). These sums use basic fares, because the pass never covers the limited express charge.`,
+    q: "Which Kintetsu pass is best for Nara and Kyoto?",
+    a: `The 1day (¥1,900) for Osaka, Nara and Kyoto in one day, the 2day (¥3,700) if a second day adds Asuka, Yoshino or the Nara Kotsu buses, and no pass for a single return. An Osaka-Namba to Nara return is ¥1,360 and a Kyoto to Nara return ¥1,520, both below the ¥1,900 1day. It pays when you do Osaka, Nara and Kyoto as a triangle in one day (¥2,580 in basic fares, ¥680 saved). These sums use basic fares, because the pass never covers the limited express charge.`,
   },
   {
-    q: "Does the JR Pass cover Kintetsu?",
-    a: "No. The Japan Rail Pass is a JR Group pass, and its conditions say lines run by companies other than JR need a separate fare; Kintetsu is not among the few non-JR sections it lists. The JR Kansai Area Pass does not cover Kintetsu either. From Kyoto, JR Pass holders can take the JR Nara Line to JR Nara instead.",
+    q: "Is the Kintetsu limited express covered by the JR Pass?",
+    a: "No. The JR Pass covers no Kintetsu train, limited express or not: Kintetsu is a separate private railway and is not among the few non-JR sections the pass names, and the JR Kansai Area Pass does not cover it either. JR Pass holders can ride JR instead: Kyoto to JR Nara on the JR Nara Line Rapid in about 41 minutes, or Nagoya to Ise-shi on the JR Rapid Mie in about 1 hour 20 minutes, paying only the Ise Railway section between Kawarada and Tsu.",
   },
   {
     q: "Is the Kintetsu limited express included in the Kintetsu Rail Pass?",
     a: "No. All four passes cover only the basic fare, so you buy a limited express ticket on top: ¥520 from Osaka-Namba to Nara, ¥920 from Osaka-Namba to Kyoto and ¥1,340 to Ise-shi on a standard seat. The JR Pass covers neither. The AONIYOSHI sightseeing train also needs a special car ticket: ¥520 + ¥210 = ¥730 per adult between Osaka-Namba or Kyoto and Kintetsu-Nara, or ¥920 + ¥210 = ¥1,130 between Osaka-Namba and Kyoto, when two share a twin seat. It runs daily except, in principle, Thursdays.",
   },
   {
-    q: "Kintetsu Rail Pass or a KANSAI area pass for Nara and Ise?",
-    a: "For Ise, the Kintetsu Rail Pass 5day or 5day Plus; the JR Kansai Area Pass does not reach Ise, and the 1day and 2day Kintetsu passes stop at their Osaka, Nara and Kyoto zones. A plain Nagoya to Ise-shi return is ¥3,480 in basic fares and an Osaka-Namba to Ise-shi return ¥4,340, both under the ¥4,900 pass, so it pays only when you go on to Kashikojima or add another day out. The limited express to Ise-shi is ¥1,340 extra each way.",
+    q: "Is the Kintetsu Rail Pass worth it for Ise?",
+    a: "Only as part of a longer trip. Ise needs the 5day (¥4,900) or 5day plus (¥6,700); the JR Kansai Area Pass does not reach Ise, and the 1day and 2day Kintetsu passes stop at their Osaka, Nara and Kyoto zones. A plain Nagoya to Ise-shi return is ¥3,480 in basic fares and an Osaka-Namba to Ise-shi return ¥4,340, both under the ¥4,900 pass, so it pays only when you go on to Kashikojima or add another day out. The limited express to Ise-shi is ¥1,340 extra each way.",
   },
 ];
 
@@ -534,6 +491,13 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
               cover Kintetsu</strong>, so JR Pass holders pay the ¥760 Kyoto–Kintetsu-Nara fare or ride JR to JR Nara.
             </p>
             <p className={styles.verdictText}>
+              <strong>Is Kintetsu covered by the JR Pass? No.</strong> Kintetsu is a separate private railway, so the
+              JR Pass covers none of its trains, and its limited express tickets are separate too. With a JR Pass,
+              ride JR instead: Kyoto to JR Nara takes about 41 minutes (¥720 without a pass), and Nagoya to Ise-shi
+              on the JR Rapid Mie about 1 hour 20 minutes, where the pass still leaves the Ise Railway section
+              between Kawarada and Tsu to pay.
+            </p>
+            <p className={styles.verdictText}>
               The 1day and 2day cover Kintetsu lines around Osaka, Nara and Kyoto, while both 5-day passes reach Nagoya
               and Ise-Shima. The pass pays on two connected journeys, such as Osaka, Nara and Kyoto in one day (¥2,580 in
               fares), not on a plain Nara return (¥1,360).
@@ -602,52 +566,58 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
 
         <EsimCtaTop />
 
+        {/* JR Pass vs Kintetsu (Dec 12 R04) */}
+        <section className={styles.comparisonSection} id="jr-pass">
+          <span className={styles.sectionLabel}>JR Pass</span>
+          <h2 className={styles.sectionTitle}>Is the Kintetsu Limited Express Covered by the JR Pass?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            No: the JR Pass covers no Kintetsu train, limited express or not, because Kintetsu is not a JR company and
+            is not among the few non-JR sections the pass names. On the four trips visitors ask about, the JR Pass
+            route and the Kintetsu route compare like this. The JR Kansai Area Pass does not cover Kintetsu either.
+          </p>
+          <KintetsuJrTable locale="en" />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            So with a{" "}
+            <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR Pass
+            </Link>
+            , Nara from Kyoto is an easy JR day, and Ise from Nagoya works on the Rapid Mie with the Ise Railway
+            fare on top. From Osaka to Ise there is no direct JR line, which is where Kintetsu&apos;s 1 hour 45 minute
+            limited express, and a Kintetsu Rail Pass, come in.
+          </p>
+        </section>
+
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How Much Is the Kintetsu Rail Pass?</h2>
           <p className={styles.bodyText}>
-            Four passes, and the difference between them is mostly how far they reach. The 1day and 2day stay around
-            Osaka, Nara and Kyoto. The 5-day passes reach Nagoya, Ise and Shima. Adults are 12 and over, children are 6
-            to 11, and under-6s ride free.
+            The Kintetsu Rail Pass costs ¥1,900 (1day), ¥3,700 (2day), ¥4,900 (5day) or ¥6,700 (5day plus) per adult,
+            and children aged 6 to 11 pay half. The difference is mostly how far each reaches and which buses come
+            with it: the 1day and 2day stay around Osaka, Nara and Kyoto, the 5-day passes reach Nagoya, Ise and Shima,
+            and only the 5day plus adds the Ise-Shima buses.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Pass", "Adult", "Child", "Valid", "Kintetsu zone", "Limited express & AONIYOSHI", "Buses"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {priceRows.map((row) => (
-                    <tr key={row.pass}>
-                      <td className={styles.tdProvider}>{row.pass}</td>
-                      <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
-                      <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.valid}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.zone}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.express}</td>
-                      <td style={{ fontSize: "0.85rem" }}>{row.bus}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <KintetsuPassTable locale="en" />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Each pass also carries benefits at about 40 facilities (1day and 2day) or about 70 (5-day passes), one use
-            per facility. Limited express charges are per adult, standard seat, from Kintetsu&apos;s fare tables.
-          </p>
-          <p className={styles.bodyText} style={smallNote}>
-            Last checked: {LAST_CHECKED} (prices) and {AONI_LAST_CHECKED} (AONIYOSHI charges) · {OFFICIAL_PASS_URL} ·{" "}
-            {OFFICIAL_AONIYOSHI_URL}
+            per facility. Limited express charges (¥520 Namba–Nara, ¥920 Namba–Kyoto, ¥1,340 to Ise-shi on a standard
+            seat) are in the fare table further down.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kintetsuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
               Book the Kintetsu Rail Pass (1, 2 or 5 days) →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Would rather have a guide? The Kyoto and Nara tour takes care of the day from Osaka or Kyoto, and the Ise
+            tour covers the shrines once you arrive in Ise:
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            <KlookLink href={kyotoNaraKiyomizuTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Kyoto and Nara Day Tour →
+            </KlookLink>
+            <KlookLink href={iseShrineOkageGuidedTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Ise Jingu Guided Tour →
             </KlookLink>
           </div>
         </section>
@@ -684,10 +654,24 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
           </p>
         </section>
 
+        {/* Map (Dec 12 R04) */}
+        <section className={styles.bodySection} id="map">
+          <span className={styles.sectionLabel}>Map</span>
+          <h2 className={styles.sectionTitle}>Kintetsu Rail Pass Map: Where Can You Ride?</h2>
+          <p className={styles.bodyText}>
+            On the 1day, Osaka-Namba to Kintetsu-Nara, Kyoto to Tsutsui, Nagata to Ikoma and the Ikoma cable car
+            (Toriimae–Ikomasanjo); on the 2day, every
+            Kintetsu line in Osaka, Nara and Kyoto prefectures; on both 5-day passes, every Kintetsu line from
+            Osaka-Namba, Kyoto and Kintetsu-Nagoya to Ise-shi, Toba and Kashikojima, plus the Iga Tetsudo line. The
+            5day plus also covers Nara Kotsu buses and four Mie bus areas.
+          </p>
+          <KintetsuMapLinks locale="en" />
+        </section>
+
         {/* Limited express */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Limited express</span>
-          <h2 className={styles.sectionTitle}>Is the Kintetsu Limited Express Included?</h2>
+          <h2 className={styles.sectionTitle}>Is the Kintetsu Limited Express Included in the Kintetsu Rail Pass?</h2>
           <p className={styles.bodyText}>
             No: neither the Kintetsu Rail Pass nor the JR Pass includes the Kintetsu limited express, so you buy a
             limited express ticket (¥520 Osaka-Namba–Nara, ¥920 Osaka-Namba–Kyoto, ¥1,340 to Ise-shi). Kintetsu says the
@@ -747,31 +731,14 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
           </p>
         </section>
 
-        {/* JR Pass */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>JR Pass</span>
-          <h2 className={styles.sectionTitle}>Does the JR Pass Cover Kintetsu?</h2>
-          <p className={styles.bodyText}>
-            No. The Japan Rail Pass is a JR Group pass, and its conditions say lines run by companies other than JR need
-            a separate fare; Kintetsu is not among the few non-JR sections it names. The JR Kansai Area Pass does not
-            cover Kintetsu either. With a{" "}
-            <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
-              JR Pass
-            </Link>
-            , take the JR Nara Line from Kyoto to JR Nara instead, or pay the ¥760 Kintetsu fare from Kyoto to
-            Kintetsu-Nara.
-          </p>
-          <p className={styles.bodyText} style={smallNote}>
-            Last checked: {LAST_CHECKED} · {OFFICIAL_JRP_URL}
-          </p>
-        </section>
-
         {/* Break-even */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>Is the Kintetsu Rail Pass Worth It for Nara and Kyoto?</h2>
+          <h2 className={styles.sectionTitle}>Which Kintetsu Pass Is Best for Nara and Kyoto?</h2>
           <p className={styles.bodyText}>
-            Only with two connected journeys: a plain Osaka–Nara return (¥1,360) or Kyoto–Nara return (¥1,520) costs
+            The 1day (¥1,900) if you do Osaka, Nara and Kyoto in one day; the 2day (¥3,700) if you add Asuka, Yoshino or
+            the Nara Kotsu buses to Horyuji on a second day; and no pass at all for a single Nara return. It pays only
+            with two connected journeys: a plain Osaka–Nara return (¥1,360) or Kyoto–Nara return (¥1,520) costs
             less than the ¥1,900 1day, while Osaka, Nara and Kyoto in one day (¥2,580) saves ¥680. Add up the basic fares for your own days. The limited express charge does not belong in this sum, because
             you pay it with or without a pass. All fares below are adult, one way, from Kintetsu&apos;s own tables. Half
             the adult fare, rounded up to the nearest ¥10, gives the child fare.
@@ -912,9 +879,11 @@ export default function KintetsuRailPassPage({ updated }: { updated: PageUpdated
         {/* Ise */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Ise-Shima</span>
-          <h2 className={styles.sectionTitle}>Can I Use the Kintetsu Rail Pass to Ise?</h2>
+          <h2 className={styles.sectionTitle}>Is the Kintetsu Rail Pass Worth It for Ise?</h2>
           <p className={styles.bodyText}>
-            Yes, on either 5-day pass. The 1day and 2day do not reach it. From Osaka-Namba the basic fare to Ise-shi is
+            Only if Ise is part of a longer trip: the 5day (¥4,900) costs more than a plain Osaka-Namba–Ise-shi return
+            (¥4,340 in basic fares) but less than a run to Kashikojima and back (¥5,540). Either 5-day pass reaches Ise;
+            the 1day and 2day do not. From Osaka-Namba the basic fare to Ise-shi is
             ¥2,170 each way and from Kintetsu-Nagoya ¥1,740, with a ¥1,340 limited express charge on top if you want the
             fast train. A plain return does not repay the ¥4,900 pass, but a run through to Kashikojima does, as does
             carrying on from Ise to Nagoya with a Nara day added.

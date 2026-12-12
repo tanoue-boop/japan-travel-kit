@@ -720,7 +720,10 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             admission on a standard visit is Todai-ji at {TODAIJI_ADULT}. Kobe is about 30 minutes from
             Umeda. Whether the{" "}
             <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> beats two singles to Nara
-            depends on adding a second journey, such as Kyoto, the same day. If you would rather add Kyoto as well, a guided Kyoto and Nara day from Osaka covers
+            depends on adding a second journey, such as Kyoto, the same day. A JR Pass does not cover Kintetsu at all,
+            so the{" "}
+            <Link href="/guides/transport/kintetsu-rail-pass#jr-pass">Kintetsu Rail Pass or the JR Nara Line</Link> is
+            the choice to make for this day. If you would rather add Kyoto as well, a guided Kyoto and Nara day from Osaka covers
             both — see the{" "}
             <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara day tour guide</Link>{" "}
             and the <Link href="/guides/attractions/nara-day-trip">Nara day trip from Osaka or Kyoto</Link> guide, with a half-day plan from Namba.

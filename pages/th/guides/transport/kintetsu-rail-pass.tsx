@@ -33,6 +33,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import { KintetsuJrTable, KintetsuMapLinks, KintetsuPassTable } from "../../../../components/KintetsuJrFacts";
 
 // Thai edition of /guides/transport/kintetsu-rail-pass, as of 2026-12-05 (task jtk-20261205-TR03).
 // Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the same order. Every
@@ -47,6 +48,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Klook ad id: the spare list in data/klook-adids.json was empty on 5 Dec 2026, so the page
 // publishes on the ?aid=119070 fallback.
 
+// Dec 12 R04 (jtk-20261212-R04): same changes as the English page — JR Pass answer paragraph, the
+// JR-vs-Kintetsu table (replacing the old JR Pass section), the shared pass table with buses and where
+// to buy, a route-map section, two renamed question headings and FAQ 2/3/5. Tables and numbers come
+// from components/KintetsuJrFacts.tsx so every language matches.
 const LOCALE = "th" as const;
 const ROUTE = "/th/guides/transport/kintetsu-rail-pass";
 const TITLE = "Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม";
@@ -54,18 +59,16 @@ const H1 = "Kintetsu Rail Pass (คินเท็ตสึเรลพาส) 2
 const DESC =
   "ราคา Kintetsu Rail Pass (คินเท็ตสึเรลพาส) 2026: 1 วัน ¥1,900, 2 วัน ¥3,700, 5 วัน ¥4,900, 5day plus ¥6,700 ค่ารถด่วนพิเศษจ่ายแยก ใช้ JR Pass ไม่ได้ และเริ่มคุ้มเมื่อไหร่";
 
-const CHECKED = dateLabel("2026-12-04", LOCALE);
+const CHECKED = dateLabel("2026-12-12", LOCALE);
 const FARES_CHECKED = dateLabel("2026-11-04", LOCALE);
 const KANSAI_CHECKED = dateLabel("2026-11-03", LOCALE);
 const ISE_PASS_CHECKED = dateLabel("2026-11-28", LOCALE);
-const LAST_CHECKED = "2026-12-04";
+const LAST_CHECKED = "2026-12-12";
 const AONI_CHECKED = dateLabel("2026-11-27", LOCALE);
 const AONI_LAST_CHECKED = "2026-11-27";
 
-const OFFICIAL_PASS_URL = "https://www.kintetsu.co.jp/foreign/english/ticket/";
 const OFFICIAL_AONIYOSHI_URL = "https://www.kintetsu.co.jp/senden/aoniyoshi/";
 const OFFICIAL_FARES_URL = "https://www.kintetsu.co.jp/gyoumu/kippu/pdf/kirotei_20260314.pdf";
-const OFFICIAL_JRP_URL = "https://japanrailpass.net/en/use/conditions-for-use/";
 
 const PASS_URL = klookFor(kintetsuRailPass.url, LOCALE);
 const NARA_TOUR_URL = klookFor(kyotoNaraKiyomizuTour.url, LOCALE);
@@ -80,55 +83,6 @@ const ESIM_LABEL = "ดูราคา eSIM ของ Klook →";
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
-
-/** ตาราง 1: พาส 4 แบบ แถวแรกคือสรุป */
-const priceRows = [
-  {
-    pass: "สรุป",
-    adult: "¥1,900–¥6,700",
-    child: "ครึ่งราคาผู้ใหญ่",
-    valid: "1, 2 หรือ 5 วัน",
-    zone: "1day/2day: โอซาก้า นารา เกียวโต / 5day/plus: ทุกสายของคินเท็ตสึ จึงไปนาโกย่าและอิเซะชิมะได้ด้วย",
-    express: "ไม่รวมทุกแบบ ต้องซื้อตั๋วรถด่วนพิเศษเพิ่ม",
-    bus: "รถบัสนาราโคซือใช้ได้ทุกแบบยกเว้น 5day ส่วนรถบัสย่านอิเซะชิมะใช้ได้เฉพาะ plus",
-  },
-  {
-    pass: "1day",
-    adult: "¥1,900",
-    child: "¥950",
-    valid: "เฉพาะวันที่ใช้งาน",
-    zone: "โอซาก้านัมบะ–คินเท็ตสึนารา, เกียวโต–สึสึอิ, นางาตะ–อิโคมะ, โทริอิมาเอะ–อิโคมะซันโจ",
-    express: "จ่ายเพิ่ม: นัมบะ–นารา ¥520, AONIYOSHI ¥520 + ¥210",
-    bus: "รถบัสนาราโคซือ: สวนนารา นิชิโนเคียว โฮริวจิ",
-  },
-  {
-    pass: "2day",
-    adult: "¥3,700",
-    child: "¥1,850",
-    valid: "2 วันติดต่อกัน",
-    zone: "ทุกสายของคินเท็ตสึในจังหวัดโอซาก้า นารา และเกียวโต",
-    express: "จ่ายเพิ่ม: นัมบะ–เกียวโต ¥920, AONIYOSHI ¥920 + ¥210",
-    bus: "รถบัสนาราโคซือ: ช่วงข้างต้น และอาสุกะ มุโร ยามาโนเบะโนะมิจิ",
-  },
-  {
-    pass: "5day",
-    adult: "¥4,900",
-    child: "¥2,450",
-    valid: "5 วันติดต่อกัน",
-    zone: "ทุกสายของคินเท็ตสึและรถไฟอิกะ จึงไปนาโกย่า อิเซะ และชิมะได้",
-    express: "จ่ายเพิ่ม: นัมบะหรือนาโกย่า–อิเซะชิ ที่นั่งมาตรฐาน ¥1,340 ส่วนที่นั่งพรีเมียมของ HINOTORI และ Shimakaze แพงกว่านี้",
-    bus: "ไม่มี",
-  },
-  {
-    pass: "5day plus",
-    adult: "¥6,700",
-    child: "¥3,350",
-    valid: "5 วันติดต่อกัน",
-    zone: "ทุกสายของคินเท็ตสึและรถไฟอิกะ",
-    express: "เหมือน 5day คือต้องซื้อตั๋วแยกเสมอ",
-    bus: "รถบัสนาราโคซือ มิเอะโคซือ และรถบัส Kamome ของเมืองโทบะ ในช่วงที่กำหนด",
-  },
-];
 
 /** ตาราง 2: ใช้กับอะไรได้บ้าง */
 const coverageRows = [
@@ -333,20 +287,20 @@ const faqItems: FaqItem[] = [
     a: `ผู้ใหญ่อายุ 12 ปีขึ้นไป: 1day ¥1,900, 2day ¥3,700, 5day ¥4,900 และ 5day plus ¥6,700 เด็กอายุ 6–11 ปีจ่าย ¥950, ¥1,850, ¥2,450 และ ¥3,350 เด็กอายุต่ำกว่า 6 ปีไม่เสียค่าโดยสาร ทั้ง 4 แบบต้องซื้อตั๋วรถด่วนพิเศษเพิ่ม ตรวจสอบข้อมูลจาก kintetsu.co.jp เมื่อ ${CHECKED}`,
   },
   {
-    q: "Kintetsu Rail Pass คุ้มไหมสำหรับนาราและเกียวโต?",
-    a: "คุ้มเฉพาะเมื่อไปกลับมากกว่าหนึ่งเที่ยว ไปกลับโอซาก้านัมบะ–นารา ¥1,360 และไปกลับเกียวโต–นารา ¥1,520 ต่ำกว่า 1day ¥1,900 ทั้งคู่ แต่ถ้าเที่ยวโอซาก้า นารา และเกียวโตแบบวนครบทั้ง 3 เมืองภายในวันเดียว (ค่าโดยสารพื้นฐาน ¥2,580) จะประหยัด ¥680 ตัวเลขนี้ใช้ค่าโดยสารพื้นฐาน เพราะพาสไม่รวมค่ารถด่วนพิเศษ",
+    q: "ไปนาราและเกียวโต ควรใช้พาสคินเท็ตสึแบบไหน?",
+    a: "เที่ยวโอซาก้า นารา เกียวโตในวันเดียวใช้ 1day (¥1,900) ถ้าวันที่สองไปอาสึกะ โยชิโนะ หรือนั่งรถบัส Nara Kotsu ใช้ 2day (¥3,700) ถ้าไปกลับครั้งเดียวไม่ต้องใช้พาส ไปกลับ Osaka-Namba–นารา ¥1,360 และเกียวโต–นารา ¥1,520 ถูกกว่า 1day ทั้งคู่ ส่วนเที่ยวสามเมืองในวันเดียวค่าโดยสารพื้นฐาน ¥2,580 ประหยัด ¥680 พาสไม่รวมค่าลิมิเต็ดเอกซ์เพรส จึงคำนวณจากค่าโดยสารพื้นฐานเท่านั้น",
   },
   {
-    q: "JR Pass ใช้กับคินเท็ตสึได้ไหม?",
-    a: "ไม่ได้ Japan Rail Pass เป็นพาสของกลุ่ม JR และเงื่อนไขระบุว่าสายที่บริษัทอื่นนอกจาก JR เป็นผู้ให้บริการต้องจ่ายค่าโดยสารแยก รถไฟคินเท็ตสึไม่อยู่ในเส้นทางของบริษัทอื่นไม่กี่สายที่เงื่อนไขระบุว่าใช้ JR Pass ได้ JR Kansai Area Pass ก็ใช้กับคินเท็ตสึไม่ได้เช่นกัน ผู้ถือ JR Pass เดินทางจากเกียวโตด้วย JR สายนาราไปสถานี JR นาราแทนได้",
+    q: "JR Pass ใช้กับรถด่วนพิเศษคินเท็ตสึได้ไหม?",
+    a: "ไม่ได้ คินเท็ตสึเป็นรถไฟเอกชนที่แยกจาก JR และไม่อยู่ในช่วงเส้นทางที่ไม่ใช่ JR ที่ JR Pass ระบุไว้ จึงใช้ JR Pass ขึ้นรถไฟคินเท็ตสึไม่ได้ไม่ว่าจะเป็นรถด่วนพิเศษหรือไม่ JR Kansai Area Pass ก็เช่นกัน ผู้ถือ JR Pass นั่ง JR Nara Line Rapid จากเกียวโตถึง JR Nara ได้ในประมาณ 41 นาที หรือ JR Rapid Mie จากนาโกย่าถึง Ise-shi ประมาณ 1 ชม. 20 นาที โดยจ่ายเพิ่มเฉพาะช่วง Ise Railway ระหว่าง Kawarada–Tsu",
   },
   {
     q: "Kintetsu Rail Pass รวมรถด่วนพิเศษของคินเท็ตสึไหม?",
     a: "ไม่รวม พาสทั้ง 4 แบบรวมเฉพาะค่าโดยสารพื้นฐาน จึงต้องซื้อตั๋วรถด่วนพิเศษเพิ่ม: ที่นั่งมาตรฐานโอซาก้านัมบะ–นารา ¥520, โอซาก้านัมบะ–เกียวโต ¥920 และไปอิเซะชิ ¥1,340 JR Pass ก็ใช้ไม่ได้ทั้งสองแบบ รถไฟท่องเที่ยว AONIYOSHI ต้องซื้อตั๋วตู้พิเศษเพิ่มด้วย: ผู้ใหญ่ต่อคนเมื่อนั่งที่นั่งคู่ 2 คน ช่วงโอซาก้านัมบะหรือเกียวโต–คินเท็ตสึนารา ¥520 + ¥210 = ¥730 และโอซาก้านัมบะ–เกียวโต ¥920 + ¥210 = ¥1,130 โดยหลักแล้วเดินรถทุกวันยกเว้นวันพฤหัสบดี",
   },
   {
-    q: "ไปนาราและอิเซะ ควรใช้ Kintetsu Rail Pass หรือ Kansai Area Pass?",
-    a: "ถ้าไปอิเซะ ใช้ Kintetsu Rail Pass 5day หรือ 5day plus JR Kansai Area Pass ไปไม่ถึงอิเซะ และ 1day กับ 2day ของคินเท็ตสึใช้ได้เฉพาะพื้นที่โอซาก้า นารา เกียวโต ไปกลับนาโกย่า–อิเซะชิ ค่าโดยสารพื้นฐาน ¥3,480 และไปกลับโอซาก้านัมบะ–อิเซะชิ ¥4,340 ต่ำกว่าพาส ¥4,900 ทั้งคู่ จึงเริ่มคุ้มเมื่อเดินทางต่อไปคาชิโกจิมะหรือเพิ่มอีกวันในแผนการเดินทาง รถด่วนพิเศษไปอิเซะชิต้องจ่ายเพิ่ม ¥1,340 ต่อเที่ยว",
+    q: "Kintetsu Rail Pass คุ้มไหมสำหรับอิเซะ?",
+    a: "คุ้มเฉพาะเมื่อเป็นส่วนหนึ่งของทริปที่ยาวขึ้น ไปอิเซะต้องใช้ 5day (¥4,900) หรือ 5day plus (¥6,700) JR Kansai Area Pass ไปไม่ถึงอิเซะ และ 1day กับ 2day ของคินเท็ตสึใช้ได้เฉพาะโอซาก้า นารา เกียวโต ไปกลับนาโกย่า–Ise-shi ค่าโดยสารพื้นฐาน ¥3,480 และ Osaka-Namba–Ise-shi ¥4,340 ถูกกว่าพาสทั้งคู่ จึงคุ้มเมื่อไปต่อถึง Kashikojima หรือเพิ่มวันเที่ยวอีกวัน นั่งรถด่วนพิเศษไป Ise-shi เพิ่มเที่ยวละ ¥1,340",
   },
 ];
 
@@ -454,6 +408,9 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
               <strong>Kintetsu Rail Pass</strong> ราคาผู้ใหญ่ <strong>1 วัน ¥1,900</strong>, <strong>2 วัน ¥3,700</strong>, <strong>5 วัน ¥4,900</strong> และ <strong>5day plus ¥6,700</strong> (เด็ก ¥950 ถึง ¥3,350) ตรวจสอบข้อมูลจาก kintetsu.co.jp เมื่อ {CHECKED} ตั๋วรถด่วนพิเศษต้องซื้อเพิ่มเสมอ (โอซาก้านัมบะ–นารา ¥520) และ <strong>JR Pass ใช้กับคินเท็ตสึไม่ได้</strong> ผู้ถือ JR Pass จึงต้องจ่ายค่าโดยสารเกียวโต–คินเท็ตสึนารา ¥760 หรือนั่ง JR ไปสถานี JR นารา
             </p>
             <p className={styles.verdictText}>
+              <strong>JR Pass ใช้กับคินเท็ตสึได้ไหม? ไม่ได้</strong> คินเท็ตสึเป็นรถไฟเอกชนที่แยกจาก JR จึงใช้ JR Pass ขึ้นรถไฟคินเท็ตสึไม่ได้ทุกขบวน และต้องซื้อตั๋วลิมิเต็ดเอกซ์เพรสแยกด้วย ถ้ามี JR Pass ให้นั่ง JR แทน: เกียวโตถึง JR Nara ประมาณ 41 นาที (ไม่มีพาส ¥720) และนาโกย่าถึง Ise-shi ด้วย JR Rapid Mie ประมาณ 1 ชม. 20 นาที แต่ยังต้องจ่ายค่าโดยสารช่วง Ise Railway ระหว่าง Kawarada–Tsu เอง
+            </p>
+            <p className={styles.verdictText}>
               1day และ 2day ใช้กับสายคินเท็ตสึรอบโอซาก้า นารา และเกียวโต ส่วนพาส 5 วันทั้งสองแบบไปถึงนาโกย่าและอิเซะชิมะ พาสเริ่มคุ้มเมื่อเดินทางต่อเนื่อง 2 ช่วง เช่น โอซาก้า นารา และเกียวโตในวันเดียว (ค่าโดยสาร ¥2,580) แต่ไม่คุ้มสำหรับไปกลับนาราอย่างเดียว (¥1,360)
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
@@ -502,36 +459,42 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
 
         <EsimCtaTop />
 
+        <section className={styles.comparisonSection} id="jr-pass">
+          <span className={styles.sectionLabel}>JR Pass</span>
+          <h2 className={styles.sectionTitle}>JR Pass ใช้กับรถด่วนพิเศษคินเท็ตสึได้ไหม?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            ไม่ได้ คินเท็ตสึไม่ใช่บริษัท JR และไม่อยู่ในช่วงเส้นทางที่ไม่ใช่ JR ไม่กี่ช่วงที่ JR Pass ระบุไว้ จึงใช้ JR Pass ขึ้นรถไฟคินเท็ตสึไม่ได้ ไม่ว่าจะเป็นรถด่วนพิเศษหรือไม่ ตารางด้านล่างเทียบเส้นทาง JR Pass กับเส้นทางคินเท็ตสึใน 4 เส้นทางที่นักท่องเที่ยวถามบ่อย JR Kansai Area Pass ก็ใช้กับคินเท็ตสึไม่ได้เช่นกัน
+          </p>
+          <KintetsuJrTable locale="th" />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            ดังนั้นถ้ามี <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>JR Pass (ภาษาอังกฤษ)</Link> ไปนาราจากเกียวโตด้วย JR ได้สะดวก และไปอิเซะจากนาโกย่าด้วย Rapid Mie โดยจ่ายค่าโดยสาร Ise Railway เพิ่ม ส่วนโอซาก้าไปอิเซะไม่มี JR สายตรง เส้นทางนี้จึงเหมาะกับรถด่วนพิเศษคินเท็ตสึประมาณ 1 ชม. 45 นาทีและ Kintetsu Rail Pass
+          </p>
+        </section>
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>Kintetsu Rail Pass ราคาเท่าไร?</h2>
           <p className={styles.bodyText}>
-            มีพาส 4 แบบ ความต่างหลักคือระยะที่ไปถึง 1day และ 2day ใช้ได้รอบโอซาก้า นารา และเกียวโต ส่วนพาส 5 วันไปถึงนาโกย่า อิเซะ และชิมะ ผู้ใหญ่คืออายุ 12 ปีขึ้นไป เด็กคืออายุ 6–11 ปี และเด็กอายุต่ำกว่า 6 ปีไม่เสียค่าโดยสาร
+            Kintetsu Rail Pass ราคาผู้ใหญ่ 1day ¥1,900, 2day ¥3,700, 5day ¥4,900 และ 5day plus ¥6,700 เด็กอายุ 6–11 ปีครึ่งราคา ความต่างหลักอยู่ที่พื้นที่ใช้งานและรถบัสที่รวมอยู่: 1day และ 2day ใช้รอบโอซาก้า นารา เกียวโต พาส 5 วันไปถึงนาโกย่า อิเซะ และชิมะ และมีเพียง 5day plus ที่รวมรถบัสอิเซะ-ชิมะ
           </p>
-          <Table head={["พาส", "ผู้ใหญ่", "เด็ก", "ระยะเวลาใช้งาน", "พื้นที่ของคินเท็ตสึ", "รถด่วนพิเศษและ AONIYOSHI", "รถบัส"]}>
-            {priceRows.map((row) => (
-              <tr key={row.pass}>
-                <td className={styles.tdProvider}>{row.pass}</td>
-                <td className={styles.tdPrice} style={{ whiteSpace: "nowrap" }}>{row.adult}</td>
-                <td style={{ fontSize: "0.88rem", whiteSpace: "nowrap" }}>{row.child}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.valid}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.zone}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.express}</td>
-                <td style={{ fontSize: "0.85rem" }}>{row.bus}</td>
-              </tr>
-            ))}
-          </Table>
+          <KintetsuPassTable locale="th" />
           <p className={styles.bodyText} style={noteStyle}>
-            พาสแต่ละแบบมีสิทธิประโยชน์ที่สถานที่ประมาณ 40 แห่ง (1day และ 2day) หรือประมาณ 70 แห่ง (พาส 5 วัน) ใช้ได้แห่งละ 1 ครั้ง ค่ารถด่วนพิเศษเป็นราคาผู้ใหญ่ ที่นั่งมาตรฐาน จากตารางค่าโดยสารของคินเท็ตสึ
-          </p>
-          <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED} (ราคา) และ {AONI_LAST_CHECKED} (ค่า AONIYOSHI){" "}
-            <a href={OFFICIAL_PASS_URL} target="_blank" rel="noopener noreferrer">{OFFICIAL_PASS_URL}</a>{" "}
-            <a href={OFFICIAL_AONIYOSHI_URL} target="_blank" rel="noopener noreferrer">{OFFICIAL_AONIYOSHI_URL}</a>
+            แต่ละพาสมีสิทธิพิเศษที่สถานที่ประมาณ 40 แห่ง (1day, 2day) หรือประมาณ 70 แห่ง (พาส 5 วัน) ใช้ได้แห่งละ 1 ครั้ง ค่าลิมิเต็ดเอกซ์เพรส (ที่นั่งธรรมดา: นัมบะ–นารา ¥520, นัมบะ–เกียวโต ¥920, ถึง Ise-shi ¥1,340) อยู่ในตารางค่าโดยสารด้านล่าง
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
               จอง Kintetsu Rail Pass (1, 2 หรือ 5 วัน) →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            อยากเที่ยวกับไกด์? ทัวร์เกียวโต-นาราพาเที่ยวทั้งวันจากโอซาก้าหรือเกียวโต ส่วนทัวร์อิเซะพาชมศาลเจ้าหลังจากถึงอิเซะแล้ว
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            <KlookLink href={NARA_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ทัวร์เกียวโต-นารา 1 วัน →
+            </KlookLink>
+            <KlookLink href={ISE_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ทัวร์ศาลเจ้าอิเซะพร้อมไกด์ →
             </KlookLink>
           </div>
         </section>
@@ -553,9 +516,18 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
+        <section className={styles.bodySection} id="map">
+          <span className={styles.sectionLabel}>แผนที่</span>
+          <h2 className={styles.sectionTitle}>แผนที่ Kintetsu Rail Pass: ขึ้นได้ถึงไหนบ้าง?</h2>
+          <p className={styles.bodyText}>
+            1day: Osaka-Namba–Kintetsu-Nara, Kyoto–Tsutsui, Nagata–Ikoma และเคเบิลคาร์ Ikoma (Toriimae–Ikomasanjo) · 2day: คินเท็ตสึทุกสายในจังหวัดโอซาก้า นารา และเกียวโต · พาส 5 วันทั้งสองแบบ: คินเท็ตสึทุกสายจาก Osaka-Namba, Kyoto และ Kintetsu-Nagoya ถึง Ise-shi, Toba และ Kashikojima รวมถึง Iga Tetsudo ส่วน 5day plus รวมรถบัส Nara Kotsu และรถบัส 4 พื้นที่ในจังหวัดมิเอะด้วย
+          </p>
+          <KintetsuMapLinks locale="th" />
+        </section>
+
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>รถด่วนพิเศษ</span>
-          <h2 className={styles.sectionTitle}>รวมรถด่วนพิเศษของคินเท็ตสึไหม?</h2>
+          <h2 className={styles.sectionTitle}>Kintetsu Rail Pass รวมรถด่วนพิเศษคินเท็ตสึไหม?</h2>
           <p className={styles.bodyText}>
             ไม่รวม ทั้ง Kintetsu Rail Pass และ JR Pass ไม่รวมรถด่วนพิเศษของคินเท็ตสึ จึงต้องซื้อตั๋วรถด่วนพิเศษ (โอซาก้านัมบะ–นารา ¥520, โอซาก้านัมบะ–เกียวโต ¥920, ไปอิเซะชิ ¥1,340) คินเท็ตสึระบุว่าใช้พาสอย่างเดียวขึ้นรถด่วนพิเศษไม่ได้ และทุกที่นั่งของรถด่วนพิเศษเป็นแบบระบุที่นั่ง ในทางปฏิบัติ พาสใช้แทนค่าโดยสารพื้นฐาน แล้วคุณจ่ายค่าในคอลัมน์ที่สามของตารางด้านล่างเพิ่ม รถด่วนและรถไฟธรรมดาไม่ต้องจ่ายเพิ่ม ดังนั้นสิ่งที่ต้องตัดสินใจในแต่ละเที่ยวคือเวลาที่ประหยัดได้คุ้มกับค่ารถด่วนพิเศษหรือไม่ ไม่ใช่ว่าพาสใช้ได้หรือไม่
           </p>
@@ -590,27 +562,12 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
           </p>
         </section>
 
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>JR Pass</span>
-          <h2 className={styles.sectionTitle}>JR Pass ใช้กับคินเท็ตสึได้ไหม?</h2>
-          <p className={styles.bodyText}>
-            ไม่ได้ Japan Rail Pass เป็นพาสของกลุ่ม JR และเงื่อนไขระบุว่าสายที่บริษัทอื่นนอกจาก JR เป็นผู้ให้บริการต้องจ่ายค่าโดยสารแยก รถไฟคินเท็ตสึไม่อยู่ในเส้นทางของบริษัทอื่นไม่กี่สายที่เงื่อนไขระบุว่าใช้ JR Pass ได้ JR Kansai Area Pass ก็ใช้กับคินเท็ตสึไม่ได้เช่นกัน หากมี{" "}
-            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>
-              JR Pass (ภาษาอังกฤษ)
-            </Link>{" "}
-            ให้นั่ง JR สายนาราจากเกียวโตไปสถานี JR นาราแทน หรือจ่ายค่าโดยสารคินเท็ตสึจากเกียวโตไปคินเท็ตสึนารา ¥760
-          </p>
-          <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {LAST_CHECKED}{" "}
-            <a href={OFFICIAL_JRP_URL} target="_blank" rel="noopener noreferrer">{OFFICIAL_JRP_URL}</a>
-          </p>
-        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>คุ้มไหม</span>
-          <h2 className={styles.sectionTitle}>Kintetsu Rail Pass คุ้มไหมสำหรับนาราและเกียวโต?</h2>
+          <h2 className={styles.sectionTitle}>ไปนาราและเกียวโต ควรใช้พาสคินเท็ตสึแบบไหน?</h2>
           <p className={styles.bodyText}>
-            เริ่มคุ้มเมื่อเดินทางต่อเนื่อง 2 ช่วงขึ้นไป ไปกลับโอซาก้า–นารา (¥1,360) หรือเกียวโต–นารา (¥1,520) ถูกกว่า 1day ¥1,900 แต่เที่ยวโอซาก้า นารา และเกียวโตในวันเดียว (¥2,580) จะประหยัด ¥680 ลองรวมค่าโดยสารพื้นฐานของวันที่คุณเดินทาง ค่ารถด่วนพิเศษไม่ต้องนำมารวม เพราะต้องจ่ายไม่ว่าจะมีพาสหรือไม่ ค่าโดยสารด้านล่างเป็นราคาผู้ใหญ่ เที่ยวเดียว จากตารางของคินเท็ตสึ ค่าโดยสารเด็กคือครึ่งหนึ่งของผู้ใหญ่ ปัดขึ้นเป็นหลัก ¥10
+            เที่ยวโอซาก้า นารา เกียวโตในวันเดียวใช้ 1day (¥1,900) ถ้าวันที่สองไปอาสึกะ โยชิโนะ หรือนั่งรถบัส Nara Kotsu ไปโฮริวจิใช้ 2day (¥3,700) และถ้าไปกลับนาราแค่ครั้งเดียวไม่ต้องซื้อพาส เริ่มคุ้มเมื่อเดินทางต่อเนื่อง 2 ช่วงขึ้นไป ไปกลับโอซาก้า–นารา (¥1,360) หรือเกียวโต–นารา (¥1,520) ถูกกว่า 1day ¥1,900 แต่เที่ยวโอซาก้า นารา และเกียวโตในวันเดียว (¥2,580) จะประหยัด ¥680 ลองรวมค่าโดยสารพื้นฐานของวันที่คุณเดินทาง ค่ารถด่วนพิเศษไม่ต้องนำมารวม เพราะต้องจ่ายไม่ว่าจะมีพาสหรือไม่ ค่าโดยสารด้านล่างเป็นราคาผู้ใหญ่ เที่ยวเดียว จากตารางของคินเท็ตสึ ค่าโดยสารเด็กคือครึ่งหนึ่งของผู้ใหญ่ ปัดขึ้นเป็นหลัก ¥10
           </p>
           <Table head={["เส้นทาง (เที่ยวเดียว)", "ค่าโดยสารพื้นฐาน", "ค่ารถด่วนพิเศษ", "รวม"]}>
             {fareRows.map((row) => (
@@ -701,9 +658,9 @@ export default function ThKintetsuRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>อิเซะชิมะ</span>
-          <h2 className={styles.sectionTitle}>ใช้ Kintetsu Rail Pass ไปอิเซะได้ไหม?</h2>
+          <h2 className={styles.sectionTitle}>Kintetsu Rail Pass คุ้มไหมสำหรับอิเซะ?</h2>
           <p className={styles.bodyText}>
-            ได้ ด้วยพาส 5 วันทั้งสองแบบ ส่วน 1day และ 2day ไปไม่ถึง ค่าโดยสารพื้นฐานไปอิเซะชิจากโอซาก้านัมบะเที่ยวละ ¥2,170 และจากคินเท็ตสึนาโกย่า ¥1,740 ถ้าต้องการขึ้นรถด่วนพิเศษต้องจ่ายเพิ่ม ¥1,340 ไปกลับธรรมดาไม่คุ้มกับพาส ¥4,900 แต่ถ้าเดินทางต่อไปถึงคาชิโกจิมะ หรือไปต่อจากอิเซะถึงนาโกย่าและเพิ่มอีกวันที่นารา พาสจะคุ้ม
+            คุ้มเฉพาะเมื่ออิเซะเป็นส่วนหนึ่งของทริปที่ยาวขึ้น 5day (¥4,900) แพงกว่าไปกลับ Osaka-Namba–Ise-shi ธรรมดา (ค่าโดยสารพื้นฐาน ¥4,340) แต่ถูกกว่าไปกลับ Kashikojima (¥5,540) ได้ ด้วยพาส 5 วันทั้งสองแบบ ส่วน 1day และ 2day ไปไม่ถึง ค่าโดยสารพื้นฐานไปอิเซะชิจากโอซาก้านัมบะเที่ยวละ ¥2,170 และจากคินเท็ตสึนาโกย่า ¥1,740 ถ้าต้องการขึ้นรถด่วนพิเศษต้องจ่ายเพิ่ม ¥1,340 ไปกลับธรรมดาไม่คุ้มกับพาส ¥4,900 แต่ถ้าเดินทางต่อไปถึงคาชิโกจิมะ หรือไปต่อจากอิเซะถึงนาโกย่าและเพิ่มอีกวันที่นารา พาสจะคุ้ม
           </p>
           <p className={styles.bodyText}>
             ถ้าไม่อยากวางแผนเอง มีทัวร์พร้อมไกด์ในอิเซะ และทัวร์รถบัสที่ใช้แทนรถไฟได้ทั้งหมด ทัวร์รถบัสด้านล่างระบุว่าเป็นภาษาญี่ปุ่น มีเครื่องแปลภาษา และต้องมีผู้เข้าร่วมอย่างน้อย 20 คน

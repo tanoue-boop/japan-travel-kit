@@ -505,7 +505,9 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
             Kintetsu-Nara on the edge of the park. From Kyoto, the JR Nara Line Rapid (¥720, about 41 minutes)
             is the one to take on a JR Pass or Kansai Area Pass, and it stops at Inari, so Fushimi Inari fits in
             on the way out; the Kintetsu Limited Express saves about 7 minutes but costs ¥1,280 with its
-            limited express ticket.
+            limited express ticket. The JR Pass does not cover that Kintetsu train either; our{" "}
+            <Link href="/guides/transport/kintetsu-rail-pass#jr-pass">Kintetsu Rail Pass</Link> guide sets the JR and
+            Kintetsu routes to Nara and Ise side by side.
           </p>
           <p className={styles.bodyText}>
             If Nara is one of several Kansai days, the{" "}
