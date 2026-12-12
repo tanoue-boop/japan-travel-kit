@@ -509,6 +509,13 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             sells a SIM as well as renting routers and phones, so check before you queue. Haneda lists no price for
             the eSIM GATE machine.
           </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }} id="kansai">
+            <strong>Landing at Kansai (KIX) or Itami?</strong> Neither airport lists an eSIM for sale, only SIM cards
+            and routers; the plans for Osaka, Kyoto and Nara by trip length, and KDDI&apos;s povo Osaka eSIM, are in
+            the{" "}
+            <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>eSIM for Osaka</Link>{" "}
+            guide.
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>Skip the counter:</strong> install an eSIM before you fly, or, if your phone needs a physical SIM,
             book one on Klook to collect at the airport counter.

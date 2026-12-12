@@ -686,6 +686,14 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
         />
 
         <BookingEsimCard lead="QR passes, timed USJ entries and five days of train changes — get mobile data before you land." />
+        <p className={styles.bodyText} style={{ fontSize: "0.86rem", margin: "-1rem 0 2rem" }}>
+          One plan covers Osaka, Kyoto, Nara and Kobe; prices for 3, 5, 7 and 10 days and what Kansai Airport sells
+          are in our{" "}
+          <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            eSIM for Osaka
+          </Link>{" "}
+          guide.
+        </p>
 
         <KlookTourPicks
           heading="Day Tours for the Kansai Days"

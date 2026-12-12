@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import KlookLink from "../../../components/KlookLink";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import SimbyeOffer from "../../../components/SimbyeOffer";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimRelatedCard from "../../../components/EsimRelatedCard";
@@ -14,52 +15,49 @@ import {
   type EsimPlan,
   type EsimProviderId,
 } from "../../../lib/esim-prices";
-import { klookEsim } from "../../../lib/klook-links";
-import { KLOOK_ESIM_FROM } from "../../../lib/klook-esim-facts";
+import { jrHarukaUrl, klookEsim, osakaAmazingPass, type KlookSameDayCard } from "../../../lib/klook-links";
 import { pocketWifi } from "../../../lib/pocket-wifi";
 import { SIMBYE_JAPAN_DISCOUNT_URL } from "../../../lib/simbye";
+import { JW_ESIM_PLANS_URL, JW_ESIM_SRC, JW_REL, jwEsim5g, jwEsimLabel } from "../../../lib/japan-wireless";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 
 /**
- * Osaka eSIM, added 1 Dec 2026 (task-jtk-20261201-02).
+ * Osaka eSIM, added 1 Dec 2026 (task-jtk-20261201-02); rebuilt 12 Dec 2026 (task jtk-20261212-R03).
  *
- * "esim osaka" (and "esim kyoto") landed on the /guides/esim hub, which answers the
- * getting-one steps and ranks for neither the steps nor the city. This page owns the city
- * query: which eSIM for Osaka, what it costs, the Kansai (KIX) and Itami (ITM) arrival, and
- * whether the same plan works in Kyoto and Nara.
+ * "esim osaka" (129 impressions, 23rd in GSC's 28 days) lands on the /guides/esim hub, not here.
+ * This page owns the city query: the plan by trip length (3, 5, 7, 10 days), the Kansai (KIX)
+ * and Itami (ITM) arrival, Kyoto and Nara, Osaka's free Wi-Fi and data for USJ. The hub keeps
+ * Osaka to one table row and one link line (no Osaka heading there).
  *
- * Prices of Simbye, eSIM Go, Airalo, Holafly and Sakura Mobile come from
- * data/esim-prices.json (each provider's own site, refreshed daily). Terms carried from
- * japan-esim-unlimited (read 27 Nov 2026): Simbye unlimited 2 GB a day then 1 Mbps; Klook
- * unlimited 10 GB a day then 128 kbps on SoftBank 5G; eSIM Go on KDDI / NTT Docomo. Klook
- * listing facts (from-price, networks) from lib/klook-esim-facts.ts (read 6 Nov 2026).
- *
- * Read on 1 Dec 2026 (node fetch):
- *   povo.jp/osaka-esim/en/ and its plan image price_add_en_202510.png — "Osaka eSIM" by
- *     KDDI on povo2.0: Unlimited 3 days ¥1,540, 24 hours ¥660, 6 hours ¥260, 2 hours ¥190;
- *     15 GB / 15 days ¥2,630; 30 GB / 30 days ¥4,170 (tax incl.); toppings on sale from
- *     13 Apr 2025, end date TBD. Data only (no voice, SMS or MNP), eSIM only, 18 and over,
- *     needs a home phone number that can receive SMS for two-step verification; account
- *     ends 90 days after activation; without a topping, 128 kbps; service only in Japan.
- *     Contractable by country code of that phone number (contractable-area page); mainland
- *     China and nine other countries not accepted.
- *   kansai-airport.or.jp/en/service/internet/rental-wifi-sim — T1 1F: GLOBAL WiFi North and
- *     JTB SIM card vending machines open 24 hours, GLOBAL WiFi Central / South / pickup-locker
- *     machines; Sakura Mobile, Telecom Square and GLOBAL WiFi Central counters 06:00–23:00,
- *     GLOBAL WiFi North 06:30–23:00. T2 1F: GLOBAL WiFi SIM machine; departure gate counter
- *     07:00–21:30. SIM cards and routers are listed; no eSIM.
- *   kansai-airport.or.jp/en/service/internet/free-wifi — free, SSID "#AirportFreeWiFi-Kansai".
- *   osaka-airport.co.jp/en/service/internet/rental-wifi-sim — 1F North and South SIM card
- *     vending machines open 24 hours; GLOBAL WiFi Itami counter 1F South 10:00–19:00; router
- *     pickup lockers 1F South.
- *   osaka-airport.co.jp/en/service/internet/free-wifi — free in all terminal areas, SSID
- *     "#AirportFreeWiFi-OsakaItami".
- * No provider publishes a speed figure for crowds at Universal Studios Japan or Dotonbori, so
- * the table has no such column. Pocket WiFi facts are the Klook listings in lib/pocket-wifi.ts
- * (read 19 Oct 2026); no rental price is printed here.
+ * Read on 12 Dec 2026 (node fetch, scripts in .r03tmp/):
+ *   Simbye partner feed — Japan 3 GB / 15 days US$4.99, 5 GB / 30 days US$6.99, 10 GB / 30 days
+ *     US$11.99, Unlimited 7 days US$19.99 and 15 days US$34.99 (list prices; 15% less with the
+ *     code); unlimited 2 GB a day at full speed then 1 Mbps; NTT docomo, KDDI/au, SoftBank,
+ *     Rakuten Mobile. Same as data/esim-prices.json, which the page reads.
+ *   japan-wireless.com/esim/choosePlan — 5G Unlimited (KDDI) 3 days US$16.63, 5 days US$22.45,
+ *     7 days US$28.28, 10 days US$36.60: unchanged from lib/japan-wireless.ts (10–11 Dec).
+ *   povo.jp/osaka-esim/en/ — plan image price_add_en_202510.png unchanged (Unlimited 3 days
+ *     ¥1,540, 24 hours ¥660, 6 hours ¥260, 2 hours ¥190; 15 GB / 15 days ¥2,630; 30 GB / 30 days
+ *     ¥4,170); "Unlimited data … subject to throttling during network congestion"; promo code
+ *     OSAKA2025 gives 24 hours of free data (promotion from 13 Apr 2025, end TBD, povo2.0 Data
+ *     Only sign-ups). Its "Free Wi-Fi OpenRoaming" section points to ofw-oer.com.
+ *   ofw-oer.com (Osaka Free Wi-Fi) — SSID Osaka_Free_Wi-Fi_OpenRoaming: no connection interval,
+ *     no usage limit, one-time registration with a Google account, Apple ID or LINE ID and a
+ *     profile download, then automatic connection; Osaka_Free_Wi-Fi / _New: connection resets
+ *     every hour, no usage limit, email or SNS sign-in; spots mainly at sightseeing spots,
+ *     stations and shopping facilities, still expanding.
+ *   usj.co.jp (search index; the site is client-rendered) — from 5 Jan 2026 the official app is
+ *     required to get Area Timed Entry Tickets and Standby Entry Tickets; the Studio Pass is
+ *     registered in the app first.
+ *   docomo.ne.jp/area, au.com/mobile/area, softbank.jp/mobile/network/area-map — coverage maps
+ *     only; none publishes a speed for USJ, Dotonbori or Osaka Castle crowds.
+ * Kept from 1 Dec 2026: Kansai and Itami SIM / free Wi-Fi listings (kansai-airport.or.jp,
+ *   osaka-airport.co.jp), povo terms (data only, 18+, SMS-capable home number, 90 days).
+ * Klook prices are not printed (Klook listing facts only, lib/klook-esim-facts.ts).
  */
-const FACTS_CHECKED = "2026-12-01";
+const FACTS_CHECKED = "2026-12-12";
+const AIRPORTS_CHECKED = "2026-12-01";
 const pricesCheckedAt = pricesCheckedLabel();
 const PRICES_ISO = (latestCheckedAt() ?? "").slice(0, 10);
 
@@ -67,23 +65,34 @@ const ROUTE = "/guides/esim/japan-esim-osaka";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const POVO_URL = "https://povo.jp/osaka-esim/en/";
+const OFW_URL = "https://ofw-oer.com/";
+const OFW_OR_URL = "https://ofw-oer.com/openroaming-general/";
+const USJ_APP_URL = "https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket";
 const KIX_SIM_URL = "https://www.kansai-airport.or.jp/en/service/internet/rental-wifi-sim";
 const KIX_WIFI_URL = "https://www.kansai-airport.or.jp/en/service/internet/free-wifi";
 const ITM_SIM_URL = "https://www.osaka-airport.co.jp/en/service/internet/rental-wifi-sim";
 const ITM_WIFI_URL = "https://www.osaka-airport.co.jp/en/service/internet/free-wifi";
 
-/** The cheapest plan covering 7 days or more with 10 GB or more (fixed data). */
-const week10 = (id: EsimProviderId): EsimPlan | null =>
-  plansFor(id).find((p) => !p.unlimited && p.days >= 7 && (p.gb ?? 0) >= 10) ?? null;
-/** The cheapest unlimited plan covering 7 days or more. */
-const week7Unlimited = (id: EsimProviderId): EsimPlan | null =>
-  plansFor(id).find((p) => p.unlimited && p.days >= 7) ?? null;
+/** Cheapest Simbye fixed-data plan lasting `days` with at least 1 GB a day. */
+const simFixed = (days: number): EsimPlan | null =>
+  plansFor("simbye").find((p) => !p.unlimited && p.days >= days && (p.gb ?? 0) >= days) ?? null;
+/** Cheapest unlimited plan lasting `days` or more. */
+const unlimitedFor = (id: EsimProviderId, days: number): EsimPlan | null =>
+  plansFor(id).find((p) => p.unlimited && p.days >= days) ?? null;
 
 const usd = (p: EsimPlan | null) => (p ? formatUsd(p.priceUsd) : "—");
 const planLabel = (p: EsimPlan | null) => (p ? `${formatUsd(p.priceUsd)} (${p.name})` : "Not sold");
 
-const S10 = week10("simbye");
-const S_UNL = week7Unlimited("simbye");
+const S3 = simFixed(3);
+const S5 = simFixed(5);
+const S7 = simFixed(7);
+const S_UNL = unlimitedFor("simbye", 7);
+const JW3 = jwEsim5g(3);
+const JW5 = jwEsim5g(5);
+const jwUsd = (days: number) => {
+  const p = jwEsim5g(days);
+  return p ? `US$${p.usd.toFixed(2)}` : "—";
+};
 const WIFI = pocketWifi("ninja-wifi");
 const WIFI_HOTEL = pocketWifi("hotel-delivery");
 
@@ -93,85 +102,91 @@ const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>{label}</a>
 );
 
-type Row = {
-  name: string;
-  week10: string;
-  unlimited: string;
-  network: string;
-  number: string;
-  buy: "simbye" | "klook" | "sakura" | "airalo" | "esimgo" | "povo" | null;
-};
+/* ---------------------------------------------------------------- Table 1: by trip length */
+type DaysRow = { days: number; simbye: string; klook: string; jw: string; povo: string };
+
+const POVO_15 = "15 GB / 15 days ¥2,630 (unlimited only up to 3 days)";
+const daysRows: DaysRow[] = [3, 5, 7, 10].map((d) => ({
+  days: d,
+  simbye: `${planLabel(simFixed(d))}; unlimited ${planLabel(unlimitedFor("simbye", d))}`,
+  klook: "Price by date on Klook; unlimited plans 10 GB a day at full speed",
+  jw: `${jwEsimLabel(jwEsim5g(d))}, 5G Unlimited`,
+  povo:
+    d === 3
+      ? "Unlimited 3 days ¥1,540"
+      : d === 10
+        ? "15 GB / 15 days ¥2,630, or 30 GB / 30 days ¥4,170"
+        : POVO_15,
+}));
+
+/* ---------------------------------------------------------------- Table 2: networks */
+type Row = { name: string; allowance: string; network: string; number: string };
 
 const rows: Row[] = [
   {
-    name: "Simbye — cheapest for a week",
-    week10: planLabel(S10),
-    unlimited: `${planLabel(S_UNL)}; 2 GB a day at full speed, then 1 Mbps`,
+    name: "Simbye",
+    allowance: "Fixed GB at full speed; unlimited plans 2 GB a day, then 1 Mbps",
     network: "docomo, au (KDDI), SoftBank, Rakuten Mobile",
     number: "No — data only",
-    buy: "simbye",
   },
   {
     name: "Klook eSIM",
-    week10: `From ${KLOOK_ESIM_FROM} before you pick days and data; price by date`,
-    unlimited: "By date on Klook; 10 GB a day at full speed, then 128 kbps",
+    allowance: "Unlimited plans 10 GB a day at full speed, then 128 kbps",
     network: "SoftBank 5G (per-day plans) / IIJ on docomo (total-data plans)",
     number: "No — data only",
-    buy: "klook",
   },
   {
-    name: "eSIM Go",
-    week10: planLabel(week10("esimgo")),
-    unlimited: `${planLabel(week7Unlimited("esimgo"))}; 1 GB per 24 h at full speed`,
-    network: "au (KDDI) / docomo",
+    name: "Japan Wireless eSIM",
+    allowance: "5G Unlimited: no daily cutoff (fair-usage policy for extreme use); hotspot 1 GB a day",
+    network: "au (KDDI) for 5G; docomo for 4G LTE",
     number: "No — data only",
-    buy: "esimgo",
-  },
-  {
-    name: "Airalo",
-    week10: planLabel(week10("airalo")),
-    unlimited: `${planLabel(week7Unlimited("airalo"))}; 3 GB a day at full speed, then 1 Mbps`,
-    network: getProvider("airalo").network,
-    number: "No — data only",
-    buy: "airalo",
   },
   {
     name: "povo Osaka eSIM (KDDI)",
-    week10: "No 7-day plan: 15 GB / 15 days ¥2,630; 30 GB / 30 days ¥4,170",
-    unlimited: "No 7-day plan: ¥1,540 for 3 days, ¥660 for 24 hours",
+    allowance: "Unlimited toppings 2 hours to 3 days; throttling possible in congestion",
     network: "au (KDDI)",
     number: "No — no calls or SMS",
-    buy: "povo",
   },
   {
-    name: "Holafly",
-    week10: "Unlimited plans only",
-    unlimited: planLabel(week7Unlimited("holafly")),
-    network: getProvider("holafly").network,
+    name: "Airalo",
+    allowance: `${planLabel(unlimitedFor("airalo", 7))} unlimited; 3 GB a day, then 1 Mbps`,
+    network: getProvider("airalo").network,
     number: "No — data only",
-    buy: null,
   },
   {
     name: "Sakura Mobile",
-    week10: "3 GB a day plans (docomo) instead",
-    unlimited: `${planLabel(week7Unlimited("sakura"))} (¥5,775 on its own site); no daily cap on the phone`,
+    allowance: `${planLabel(unlimitedFor("sakura", 7))} unlimited (¥5,775 on its own site)`,
     network: "au (KDDI) unlimited; docomo 3 GB a day",
     number: "Yes, on its Voice + Data eSIM only",
-    buy: "sakura",
   },
 ];
 
-function BuyLink({ buy }: { buy: Row["buy"] }) {
-  const rel = "sponsored nofollow noopener";
-  if (buy === "simbye") return <a href={SIMBYE_JAPAN_DISCOUNT_URL} target="_blank" rel={rel} style={linkStyle}>Get Simbye →</a>;
-  if (buy === "klook") return <KlookLink href={klookEsim.url} target="_blank" rel={rel} style={linkStyle}>Klook eSIM →</KlookLink>;
-  if (buy === "sakura") return <a href={getProvider("sakura").affiliateUrl} target="_blank" rel={rel} style={linkStyle}>Sakura Mobile →</a>;
-  if (buy === "airalo") return <a href={getProvider("airalo").affiliateUrl} target="_blank" rel={rel} style={linkStyle}>Get Airalo →</a>;
-  if (buy === "esimgo") return <a href={getProvider("esimgo").affiliateUrl} target="_blank" rel={rel} style={linkStyle}>Get eSIM Go →</a>;
-  if (buy === "povo") return <a href={POVO_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>povo site →</a>;
-  return <span style={{ color: "var(--text-muted)" }}>No link</span>;
-}
+/* ---------------------------------------------------------------- Free Wi-Fi */
+type WifiRow = { what: string; limit: string; how: string };
+const wifiRows: WifiRow[] = [
+  {
+    what: "Bottom line",
+    limit: "Useful at stations, sights and shops, not on trains, streets or USJ queues",
+    how: "Keep an eSIM for the gaps; add OpenRoaming once for automatic hotspots",
+  },
+  {
+    what: "Osaka_Free_Wi-Fi_OpenRoaming",
+    limit: "No reconnection interval, no usage limit",
+    how: "Register once (Google account, Apple ID or LINE ID) and download the profile; then it connects automatically",
+  },
+  {
+    what: "Osaka_Free_Wi-Fi / Osaka_Free_Wi-Fi_New",
+    limit: "Connection resets every hour; no usage limit",
+    how: "Pick the network, accept the terms, sign in by email or SNS",
+  },
+  {
+    what: "#AirportFreeWiFi-Kansai / -OsakaItami",
+    limit: "Free in the terminals",
+    how: "Enough to buy and install an eSIM on arrival",
+  },
+];
 
+/* ---------------------------------------------------------------- Airports */
 type AirportRow = { what: string; kix: string; itm: string };
 
 const airportRows: AirportRow[] = [
@@ -207,34 +222,53 @@ const airportRows: AirportRow[] = [
   },
 ];
 
-const faqItems = [
+/* ---------------------------------------------------------------- Same-day cards */
+const osakaEsimSameDayCards: KlookSameDayCard[] = [
   {
-    q: "Which eSIM is best for Osaka?",
-    a: `Simbye for most trips: ${S10 ? `${formatUsd(S10.priceUsd)} for ${S10.name}` : "its 10 GB plan"} covers a week, and ${S_UNL ? `${formatUsd(S_UNL.priceUsd)} buys ${S_UNL.name}` : "its unlimited plan is the cheapest for 7 days"} (prices checked ${pricesCheckedAt}). Klook eSIM suits you if your Osaka tickets are on Klook, and KDDI's povo Osaka eSIM sells unlimited data for ¥1,540 for 3 days. All of them run on Japan's national networks, so no plan is better in Osaka than elsewhere.`,
+    label: "JR HARUKA airport express ticket",
+    kind: "Airport train",
+    ctaLabel: "Check the HARUKA ticket →",
+    url: jrHarukaUrl,
+    why: "Kansai Airport to Tennoji, Shin-Osaka and Kyoto with no change — the first ride the eSIM's map will plan for you.",
   },
   {
-    q: "Can I buy an eSIM at Kansai Airport?",
-    a: "Not from a machine or counter: Kansai Airport's listing sells physical SIM cards (Terminal 1 has two SIM vending machines open 24 hours) and rental routers, not eSIMs. You can still buy an eSIM online on arrival over the free \"#AirportFreeWiFi-Kansai\" network, or collect a pre-ordered Sakura Mobile eSIM QR code at its Terminal 1 counter (06:00–23:00). Buying before you fly means data the moment you land.",
-  },
-  {
-    q: "Which eSIM should I get for Kyoto? Does the Osaka one work there?",
-    a: "The same one: a Japan eSIM runs on the national networks (docomo, au/KDDI, SoftBank), not a city network, so one plan covers Osaka, Kyoto, Nara and the trains between them. povo's Osaka eSIM is also an au line, and povo's terms limit the service to Japan, not to Osaka.",
-  },
-  {
-    q: "Pocket WiFi or eSIM for Osaka?",
-    a: `An eSIM for one or two people with eSIM-capable phones: nothing to collect or return. A pocket WiFi for a group sharing one connection: Klook's Ninja WiFi (unlimited, SoftBank, up to ${WIFI.maxDevices} devices) is collected and returned at an airport counter, and a hotel-delivery router (up to ${WIFI_HOTEL.maxDevices} devices) delivers in Osaka and goes back by post.`,
-  },
-  {
-    q: "Is povo's Osaka eSIM worth it?",
-    a: "For a short Osaka stay with heavy use, yes: unlimited data for ¥1,540 for 3 days or ¥660 for 24 hours, 15 GB for 15 days at ¥2,630, on au (KDDI). It has no calls or SMS, is for ages 18 and over, needs a home phone number that can receive SMS to sign up, and is not open to some countries, including mainland China. The account closes 90 days after activation.",
+    label: osakaAmazingPass.title,
+    kind: "City pass",
+    ctaLabel: "Check the Osaka Amazing Pass →",
+    url: osakaAmazingPass.url,
+    why: "Unlimited Osaka Metro and city buses plus entry to more than 40 sights, kept as a digital pass on the same phone.",
   },
 ];
 
-// 5 Dec 2026 (jtk-20261205-R05): title starts with the query "eSIM Osaka" ("esim osaka" landed on the
-// /guides/esim hub at 24th); "esim kyoto" is answered here too (#esim-kyoto). 52 characters.
-const TITLE = "eSIM Osaka & Kyoto 2026: Cheapest Plans & KIX Setup";
-const H1 = "eSIM Osaka & Kyoto (2026): Cheapest Plans and Kansai Airport Setup";
-const DESCRIPTION = `eSIM Osaka: 10 GB for a week from ${usd(S10)}, unlimited from ${usd(S_UNL)}, povo Osaka eSIM ¥1,540 for 3 days. eSIM Kyoto: the same plan. KIX and Itami setup.`;
+/* ---------------------------------------------------------------- FAQ */
+const faqItems = [
+  {
+    q: "What is the best eSIM for Osaka?",
+    a: `Simbye for the lowest price: ${S3 ? `${formatUsd(S3.priceUsd)} for ${S3.name}` : "its 3 GB plan"} covers 3 days and ${S5 ? `${formatUsd(S5.priceUsd)} for ${S5.name}` : "its 5 GB plan"} covers 5 (prices checked ${pricesCheckedAt}). Japan Wireless 5G Unlimited (${jwUsd(3)} for 3 days, ${jwUsd(5)} for 5) has no daily cutoff, and KDDI's povo Osaka eSIM sells unlimited data for ¥1,540 for 3 days. Every one runs on Japan's national networks, so none is better in Osaka than elsewhere.`,
+  },
+  {
+    q: "Can you buy an eSIM at Kansai Airport?",
+    a: "Not from a machine or counter: Kansai Airport's listing sells physical SIM cards (Terminal 1 has SIM vending machines open 24 hours) and rental routers, not eSIMs. You can still buy one online on arrival over the free \"#AirportFreeWiFi-Kansai\" network, or collect a pre-ordered Sakura Mobile eSIM QR code at its Terminal 1 counter (06:00–23:00). Installing at home before you fly means data the moment you land.",
+  },
+  {
+    q: "Does an Osaka eSIM work in Kyoto and Nara?",
+    a: "Yes. A Japan eSIM runs on the national networks (docomo, au/KDDI, SoftBank), not a city network, so one plan covers Osaka, Kyoto, Nara, Kobe and the trains between them. povo's Osaka eSIM is an au line, and povo's terms limit the service to Japan, not to Osaka.",
+  },
+  {
+    q: "Is free Wi-Fi in Osaka enough?",
+    a: "Not on its own. Osaka Free Wi-Fi covers mainly sightseeing spots, stations and shopping facilities; its OpenRoaming network (Osaka_Free_Wi-Fi_OpenRoaming) has no time or usage limit after a one-time profile download, while the older Osaka_Free_Wi-Fi resets every hour. Between hotspots — on trains, in the street, in USJ queues — you need an eSIM.",
+  },
+  {
+    q: "How much data do you need for USJ?",
+    a: "Enough to keep the official USJ app online all day: from 5 January 2026 USJ requires the app to get Area Timed Entry Tickets (Super Nintendo World) and Standby Entry Tickets, after registering your Studio Pass in it. USJ publishes no data figure; a plan with about 1 GB a day, or povo's 24-hour unlimited topping at ¥660, covers a park day.",
+  },
+];
+
+// 12 Dec 2026 (jtk-20261212-R03): "eSIM Osaka" first; title = H1 = article headline; breadcrumb "eSIM Osaka". 48 characters.
+const TITLE = "eSIM Osaka 2026: Best Plans for KIX, USJ & Kyoto";
+const H1 = TITLE;
+const CRUMB = "eSIM Osaka";
+const DESCRIPTION = `eSIM Osaka for 3–10 days: Simbye 3 GB ${usd(S3)}, Japan Wireless unlimited ${jwUsd(3)}, povo Osaka eSIM ¥1,540 for 3 days. KIX setup, Kyoto, free Wi-Fi, USJ.`;
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -290,7 +324,7 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Osaka eSIM", item: URL },
+                { "@type": "ListItem", position: 4, name: CRUMB, item: URL },
               ],
             }),
           }}
@@ -305,19 +339,17 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
           {crumbSep}
           <Link href="/guides/esim" className={styles.breadLink}>eSIM &amp; SIM Cards</Link>
           {crumbSep}
-          <span className={styles.breadCurrent}>Osaka eSIM</span>
+          <span className={styles.breadCurrent}>{CRUMB}</span>
         </div>
       </div>
 
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
-          <h1 className={styles.heroTitle}>
-            eSIM Osaka &amp; Kyoto (2026): <br />Cheapest Plans and Kansai Airport Setup
-          </h1>
+          <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            Which travel eSIM to use in Osaka, what a week costs, KDDI&apos;s own Osaka eSIM, and what Kansai and Itami
-            airports offer when you land.
+            What 3, 5, 7 or 10 days of data cost in Osaka, how to be online when you land at Kansai or Itami, and
+            whether free Wi-Fi and one plan cover USJ, Kyoto and Nara.
           </p>
           <div className={styles.heroBadges}>
             {[`Prices checked ${pricesCheckedAt}`, "KIX & Itami listings read", "Kyoto and Nara covered"].map((t) => (
@@ -342,58 +374,50 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              The cheapest eSIM for Osaka is Simbye: {S10 ? `${formatUsd(S10.priceUsd)} for ${S10.name}` : "its 10 GB plan"}{" "}
-              covers a 7-day trip, and {S_UNL ? `${S_UNL.name} costs ${formatUsd(S_UNL.priceUsd)}` : "its 7-day unlimited plan is the cheapest"}.
+              For 3–5 days in Osaka, 3–5 GB covers maps, train apps and the USJ app: Simbye sells{" "}
+              {S3 ? `${S3.name} for ${formatUsd(S3.priceUsd)}` : "3 GB"} and {S5 ? `${S5.name} for ${formatUsd(S5.priceUsd)}` : "5 GB"},
+              KDDI&apos;s povo Osaka eSIM gives unlimited data for 3 days at ¥1,540, and Japan Wireless 5G Unlimited
+              costs {jwEsimLabel(JW3)} for 3 days or {jwEsimLabel(JW5)} for 5 (each provider&apos;s own price, checked{" "}
+              {FACTS_CHECKED}).
             </strong>{" "}
-            KDDI&apos;s own povo Osaka eSIM sells unlimited data for ¥1,540 for 3 days or 15 GB for 15 days at ¥2,630
-            (prices checked {pricesCheckedAt}; povo read {FACTS_CHECKED}). For an eSIM in Kyoto, the same plan works:
-            Japan eSIMs run on the national networks, so there is no separate Kyoto eSIM. Install the eSIM at home before you fly,
-            then after landing at Kansai (KIX) or Itami (ITM) switch the line on and turn on data roaming for it; both
-            airports have free Wi-Fi if you still need to buy one.
+            Install the eSIM at home before you fly into Kansai (KIX) or Itami and it connects as soon as you switch off
+            flight mode on landing — no airport counter, nothing to collect.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="osaka-answer">
-            <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Get Simbye — 10 GB a week from {usd(S10)} →
-            </a>
-            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              {klookEsim.ctaLabel}
-            </KlookLink>
-          </div>
         </section>
 
         <section className={styles.comparisonSection}>
-          <span className={styles.sectionLabel}>Compared</span>
-          <h2 className={styles.sectionTitle}>Which eSIM Is Best for Osaka?</h2>
+          <span className={styles.sectionLabel}>By trip length</span>
+          <h2 className={styles.sectionTitle}>What Is the Best eSIM for Osaka?</h2>
           <p className={styles.bodyText}>
-            <strong>Simbye for the lowest price, Klook eSIM if your Osaka tickets are on Klook.</strong> Every eSIM
-            below runs on one or more of Japan&apos;s national networks, so the choice comes down to price, daily
-            full-speed allowance and whether you need a phone number.
+            <strong>Simbye has the lowest listed price for every length below; Japan Wireless is the unlimited plan with no daily
+            cutoff; povo wins for a 3-day burst.</strong> Each cell is the cheapest plan that lasts the trip with at
+            least 1 GB a day.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["eSIM", "7+ days, 10 GB+", "7 days unlimited", "Network", "Japanese number", "Buy"].map((h) => (
+                    {["Days in Osaka", "Simbye", "Klook eSIM", "Japan Wireless eSIM (unlimited)", "povo Osaka eSIM"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td colSpan={6} style={{ fontSize: "0.86rem", color: "var(--text)", fontWeight: 600 }}>
-                      Bottom line: a week in Osaka → Simbye ({usd(S10)} for 10 GB, {usd(S_UNL)} unlimited); 3 days of
-                      heavy use → povo Osaka eSIM (¥1,540 unlimited); a Japanese phone number → Sakura Mobile.
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td colSpan={4} style={{ fontSize: "0.86rem", fontWeight: 600 }}>
+                      3–5 days → Simbye {usd(S3)}–{usd(S5)} or povo ¥1,540 (3 days unlimited); a week → Simbye{" "}
+                      {usd(S7)} for 10 GB or {usd(S_UNL)} unlimited; no daily cap → Japan Wireless from {jwUsd(3)}
                     </td>
                   </tr>
-                  {rows.map((r, i) => (
-                    <tr key={r.name}>
-                      <td className={styles.tdProvider} style={{ minWidth: "140px" }}>{i === 0 ? <strong>{r.name}</strong> : r.name}</td>
-                      <td style={{ fontSize: "0.84rem", minWidth: "150px" }}>{r.week10}</td>
-                      <td style={{ fontSize: "0.84rem", minWidth: "170px" }}>{r.unlimited}</td>
-                      <td style={{ fontSize: "0.84rem", minWidth: "130px" }}>{r.network}</td>
-                      <td style={{ fontSize: "0.84rem", minWidth: "110px" }}>{r.number}</td>
-                      <td style={{ fontSize: "0.84rem", minWidth: "100px" }}><BuyLink buy={r.buy} /></td>
+                  {daysRows.map((r) => (
+                    <tr key={r.days}>
+                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{r.days} days</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "190px" }}>{r.simbye}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "150px" }}>{r.klook}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "160px" }}>{r.jw}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "170px" }}>{r.povo}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -401,31 +425,84 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={note}>
-            Last checked: {FACTS_CHECKED} (povo Osaka eSIM prices and terms); prices of Simbye, eSIM Go, Airalo,
-            Holafly and Sakura Mobile from each provider&apos;s own site, {PRICES_ISO}; daily allowances and networks
-            as read 27 Nov 2026; Klook listing read {klookEsim.specsCheckedAt}. Official pages:{" "}
-            {ext(POVO_URL, "povo Osaka eSIM")} · {ext("https://simbye.com/products/esim-japan", "Simbye Japan")} ·{" "}
-            {ext(getProvider("esimgo").sourceUrl, "eSIM Go (Breeze) Japan")} ·{" "}
-            {ext(getProvider("airalo").sourceUrl, "Airalo Japan")} ·{" "}
-            {ext(getProvider("holafly").sourceUrl, "Holafly Japan")} ·{" "}
-            {ext("https://www.sakuramobile.jp/travel/esim/", "Sakura Mobile travel eSIM")}. Holafly has no link on this
-            site.
+            Last checked: {FACTS_CHECKED}. Simbye list prices (15% less with the code below; tracked daily, latest{" "}
+            {PRICES_ISO}); Japan Wireless prices in US$ and ¥ as its plan page lists them; povo in yen, tax included;
+            Klook prices change by date. Official pages: {ext("https://simbye.com/products/esim-japan", "Simbye Japan")} ·{" "}
+            {ext(JW_ESIM_SRC, "Japan Wireless eSIM plans")} · {ext(POVO_URL, "povo Osaka eSIM")}.
           </p>
 
           <SimbyeOffer />
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }}>
-            <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Get Simbye eSIM →
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="osaka-days-table">
+            <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye — 3 GB from {usd(S3)} →
             </a>
             <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
               {klookEsim.ctaLabel}
             </KlookLink>
+            <a href={JW_ESIM_PLANS_URL} className={styles.pickCta} target="_blank" rel={JW_REL}>
+              Japan Wireless unlimited eSIM →
+            </a>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Every provider at the same sizes, with tethering and support, is in the{" "}
-            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison; the
-            unlimited plans&apos; daily limits are in{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>unlimited data eSIM for Japan</Link>.
+
+          <KlookSameDayCards
+            heading="Book the Rest of Your Osaka Arrival"
+            cards={osakaEsimSameDayCards}
+            footnote={
+              <>
+                Planning the park day too? Tickets and Express Pass options are in{" "}
+                <Link href="/guides/attractions/usj-tickets-express-pass" style={linkStyle}>USJ tickets and Express Pass</Link>,
+                and the airport trains and buses in{" "}
+                <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>Kansai Airport to Osaka</Link>.
+              </>
+            }
+          />
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Networks</span>
+          <h2 className={styles.sectionTitle}>Is docomo, au or SoftBank Better at USJ and Dotonbori?</h2>
+          <p className={styles.bodyText}>
+            <strong>No carrier publishes a figure that says so: docomo, au (KDDI) and SoftBank each publish a coverage
+            map, not speeds in crowds at USJ, Dotonbori or Osaka Castle.</strong> povo itself warns that its unlimited
+            data may be throttled during network congestion. An eSIM that lists several networks, such as Simbye, is
+            the hedge; the daily full-speed allowance below matters more than the city.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["eSIM", "Daily allowance", "Network", "Japanese number"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Bottom line</td>
+                    <td colSpan={3} style={{ fontSize: "0.86rem", fontWeight: 600 }}>
+                      Most networks → Simbye; no daily cutoff → Japan Wireless 5G; a Japanese phone number → Sakura Mobile
+                    </td>
+                  </tr>
+                  {rows.map((r) => (
+                    <tr key={r.name}>
+                      <td className={styles.tdProvider} style={{ minWidth: "140px" }}>{r.name}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "200px" }}>{r.allowance}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "150px" }}>{r.network}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "110px" }}>{r.number}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={note}>
+            Last checked: {FACTS_CHECKED} (Simbye, Japan Wireless, povo); Airalo and Sakura Mobile prices from their
+            own sites, {PRICES_ISO}; Klook listing read {klookEsim.specsCheckedAt}. Coverage maps:{" "}
+            {ext("https://www.docomo.ne.jp/area/", "docomo")} · {ext("https://www.au.com/mobile/area/", "au")} ·{" "}
+            {ext("https://www.softbank.jp/mobile/network/area-map/", "SoftBank")}. Every provider at the same sizes is
+            in the <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison;
+            daily limits in <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>unlimited data eSIM for Japan</Link>.
           </p>
         </section>
 
@@ -433,7 +510,7 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>KIX & Itami</span>
-          <h2 className={styles.sectionTitle}>Can I Buy an eSIM at Kansai Airport?</h2>
+          <h2 className={styles.sectionTitle}>Can You Buy an eSIM at Kansai Airport?</h2>
           <p className={styles.bodyText}>
             <strong>Not over a counter: Kansai Airport sells physical SIM cards and rental routers, not eSIMs.</strong>{" "}
             Terminal 1 has SIM vending machines on 1F (the GLOBAL WiFi North and JTB machines run 24 hours) and
@@ -464,33 +541,92 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={note}>
-            Last checked: {FACTS_CHECKED}. Official pages: {ext(KIX_SIM_URL, "Kansai Airport, Wi-Fi rental / SIM")} ·{" "}
+            Last checked: {AIRPORTS_CHECKED}. Official pages: {ext(KIX_SIM_URL, "Kansai Airport, Wi-Fi rental / SIM")} ·{" "}
             {ext(KIX_WIFI_URL, "Kansai Airport, free Wi-Fi")} · {ext(ITM_SIM_URL, "Itami Airport, WiFi router / SIM cards")} ·{" "}
             {ext(ITM_WIFI_URL, "Itami Airport, free Wi-Fi")}.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>Setting it up before you land:</strong> buy the plan, scan the QR code at home on Wi-Fi and leave
-            the line off. After landing at KIX or Itami, switch the eSIM on, make it the mobile-data line
-            and turn on data roaming for it only. Screen by screen, that is in{" "}
+            <strong>Setting it up so it works the moment you land:</strong>
+          </p>
+          <ol className={styles.bodyText} style={{ paddingLeft: "1.25rem" }}>
+            <li>At home, buy the plan and scan its QR code on Wi-Fi; leave the new line switched off.</li>
+            <li>After landing at KIX or Itami, switch the eSIM line on and make it the mobile-data line.</li>
+            <li>Turn on data roaming for the eSIM only, and leave your home line&apos;s roaming off.</li>
+            <li>No signal? Join #AirportFreeWiFi-Kansai or #AirportFreeWiFi-OsakaItami and restart the phone.</li>
+          </ol>
+          <p className={styles.bodyText}>
+            Screen by screen, that is in{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to set up an eSIM for Japan</Link>;
-            every airport counter by terminal, Narita and Haneda included, is in{" "}
-            <Link href="/guides/esim/japan-airport-sim-cards" style={linkStyle}>Japan airport SIM cards</Link>. From
-            the airport into the city, see{" "}
-            <Link href="/guides/transport/osaka-airport-transfer" style={linkStyle}>Kansai Airport to Osaka</Link>.
+            every airport counter by terminal is in{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#kansai" style={linkStyle}>Japan airport SIM cards</Link>.
           </p>
         </section>
 
         <section className={styles.bodySection} id="esim-kyoto">
           <span className={styles.sectionLabel}>eSIM Kyoto & Nara</span>
-          <h2 className={styles.sectionTitle}>Which eSIM Should I Get for Kyoto? Does the Osaka Plan Work There?</h2>
+          <h2 className={styles.sectionTitle}>Does an Osaka eSIM Work in Kyoto and Nara?</h2>
           <p className={styles.bodyText}>
-            <strong>The same one as for Osaka: Simbye at {usd(S10)} for 10 GB over a week covers Kyoto, Osaka, Nara and
-            the trains between them.</strong> Travel eSIMs
-            run on Japan&apos;s national networks (docomo, au/KDDI and SoftBank), not on a city network, so there is no
-            separate &ldquo;Kyoto eSIM&rdquo; to buy. povo&apos;s Osaka eSIM is an au line too, and povo&apos;s terms
-            limit the service to Japan, not to Osaka. Going on from Kansai Airport to Kyoto? The fares and
-            times are in{" "}
-            <Link href="/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>Kansai Airport to Kyoto</Link>.
+            <strong>Yes: the same plan covers Kyoto, Osaka, Nara, Kobe and the trains between them, so there is no
+            separate &ldquo;Kyoto eSIM&rdquo; to buy.</strong> Travel eSIMs run on Japan&apos;s national networks
+            (docomo, au/KDDI and SoftBank), not a city network, and povo&apos;s terms limit its Osaka eSIM to Japan,
+            not to Osaka. Going on from the airport? The fares and times are in{" "}
+            <Link href="/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>Kansai Airport to Kyoto</Link>; a
+            day-by-day plan is in the <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>Kansai 5-day itinerary</Link>.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Free Wi-Fi</span>
+          <h2 className={styles.sectionTitle}>Is Free Wi-Fi in Osaka Enough?</h2>
+          <p className={styles.bodyText}>
+            <strong>Not on its own: Osaka Free Wi-Fi covers mainly sightseeing spots, stations and shopping
+            facilities, not the trains and streets between them.</strong> Its OpenRoaming network has no time or usage
+            limit and reconnects automatically after a one-time profile download; KDDI&apos;s own Osaka eSIM page
+            suggests using it alongside an eSIM rather than instead of one.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Network (SSID)", "Limits", "How to connect"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {wifiRows.map((r, i) => (
+                    <tr key={r.what}>
+                      <td className={styles.tdProvider} style={{ minWidth: "170px" }}>{r.what}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "170px" }}>{i === 0 ? <strong>{r.limit}</strong> : r.limit}</td>
+                      <td style={{ fontSize: "0.84rem", minWidth: "220px" }}>{i === 0 ? <strong>{r.how}</strong> : r.how}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={note}>
+            Last checked: {FACTS_CHECKED}. Official pages: {ext(OFW_URL, "Osaka Free Wi-Fi")} ·{" "}
+            {ext(OFW_OR_URL, "Osaka Free Wi-Fi OpenRoaming")} · {ext(POVO_URL, "povo Osaka eSIM")} (airport Wi-Fi: links
+            in the Kansai Airport section above).
+          </p>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Park day</span>
+          <h2 className={styles.sectionTitle}>How Much Data Do You Need for USJ?</h2>
+          <p className={styles.bodyText}>
+            <strong>Enough to keep the official USJ app online all day: from 5 January 2026, USJ requires the app to get
+            Area Timed Entry Tickets (Super Nintendo World) and Standby Entry Tickets.</strong> You register your Studio
+            Pass in the app first, then book the area time inside the park. USJ publishes no data figure; a plan with
+            about 1 GB a day, or povo&apos;s 24-hour unlimited topping at ¥660, covers a park day.
+          </p>
+          <p className={styles.bodyText} style={note}>
+            Last checked: {FACTS_CHECKED} — {ext(USJ_APP_URL, "USJ, Area Timed Entry Tickets")}. The whole Osaka plan,
+            USJ day included, is in the <Link href="/guides/attractions/osaka-3-day-itinerary" style={linkStyle}>Osaka 3-day itinerary</Link>;
+            where to sleep near the park or Namba is in{" "}
+            <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>where to stay in Osaka</Link>.
           </p>
         </section>
 
@@ -500,13 +636,14 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             <strong>For a short, heavy-use stay, yes: unlimited data for ¥1,540 for 3 days or ¥660 for 24 hours.</strong>{" "}
             KDDI also sells 15 GB for 15 days at ¥2,630 and 30 GB for 30 days at ¥4,170 (tax included), on the au
-            network. It has no calls or SMS, is for ages 18 and over, needs a home phone number that can receive SMS
-            to sign up, and is not open to some countries, including mainland China; the account closes 90 days after
-            activation, and without a data topping speed drops to 128 kbps. It sells no 7-day plan, so for a week
-            compare its 15 GB price with the 10 GB and unlimited weeks in the table above.
+            network, and the promo code OSAKA2025 adds 24 hours of free data for new povo2.0 Data Only sign-ups
+            (promotion from 13 April 2025, end date to be announced). It has no calls or SMS, is for ages 18 and over,
+            needs a home phone number that can receive SMS to sign up, and is not open to some countries, including
+            mainland China; the account closes 90 days after activation, and without a data topping speed drops to
+            128 kbps.
           </p>
           <p className={styles.bodyText} style={note}>
-            Last checked: {FACTS_CHECKED} — {ext(POVO_URL, "povo, Osaka eSIM")} (plan table and terms) and{" "}
+            Last checked: {FACTS_CHECKED} — {ext(POVO_URL, "povo, Osaka eSIM")} (plan table, promotion and terms) and{" "}
             {ext("https://povo.jp/osaka-esim/en/contractable-area/", "contractable area")}.
           </p>
         </section>
@@ -524,7 +661,7 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText} style={note}>
             Router facts from the Klook listings, read 19 Oct 2026; airport lockers and counters checked{" "}
-            {FACTS_CHECKED}. The full comparison is in{" "}
+            {AIRPORTS_CHECKED}. The full comparison is in{" "}
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={linkStyle}>pocket WiFi vs eSIM for Japan</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }}>
@@ -581,6 +718,9 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
               <KlookLink href={klookEsim.url} className={styles.ctaBannerBtn} target="_blank" rel="sponsored nofollow noopener">
                 {klookEsim.ctaLabel}
               </KlookLink>
+              <a href={JW_ESIM_PLANS_URL} className={styles.ctaBannerBtn} target="_blank" rel={JW_REL}>
+                Japan Wireless eSIM →
+              </a>
             </div>
           </div>
         </div>

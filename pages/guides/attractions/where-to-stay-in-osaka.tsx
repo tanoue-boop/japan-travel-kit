@@ -792,6 +792,14 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
         </p>
 
         <EsimCtaBottom />
+        <p className={styles.bodyText} style={{ fontSize: "0.86rem", margin: "-1rem 0 2rem" }}>
+          Hotel maps, USJ app entries and the Haruka platform all need data from the moment you land; the plans by
+          trip length and the Kansai Airport setup are in our{" "}
+          <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            eSIM for Osaka
+          </Link>{" "}
+          guide.
+        </p>
 
         {/* Related articles */}
         <section className={styles.relatedSection}>

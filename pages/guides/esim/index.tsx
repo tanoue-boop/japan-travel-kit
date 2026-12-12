@@ -234,7 +234,7 @@ const goalRows: GoalRow[] = [
     cta: "simbye",
   },
   {
-    goal: <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM for Osaka</Link>,
+    goal: <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM Osaka</Link>,
     pick: "Any Japan eSIM; KDDI's povo Osaka eSIM for 3 days",
     band: `10 GB for a week from ${label(S10)}; povo Osaka eSIM ¥1,540 for 3 days unlimited`,
     read: <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM Osaka: plans and Kansai Airport</Link>,

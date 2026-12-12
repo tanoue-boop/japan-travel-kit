@@ -38,8 +38,8 @@ export const esimArticles: GuideArticle[] = [
     // Added 1 Dec 2026 (task jtk-20261201-02): owns "esim osaka" / "esim kyoto", which landed on the hub.
     href: "/guides/esim/japan-esim-osaka",
     badge: "Guide",
-    title: "eSIM Osaka & Kyoto 2026: Cheapest Plans & KIX Setup",
-    desc: "The cheapest eSIM for a week in Osaka (10 GB and unlimited), KDDI's povo Osaka eSIM from ¥1,540 for 3 days unlimited, what Kansai and Itami airports sell, and Kyoto and Nara on the same plan.",
+    title: "eSIM Osaka 2026: Best Plans for KIX, USJ & Kyoto",
+    desc: "eSIM prices for 3, 5, 7 and 10 days in Osaka (Simbye, Japan Wireless, KDDI's povo Osaka eSIM from ¥1,540 for 3 days unlimited), Kansai Airport setup, Osaka free Wi-Fi, data for USJ, and Kyoto and Nara on the same plan.",
     group: "compare",
     city: "osaka",
   },
