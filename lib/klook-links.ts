@@ -12780,6 +12780,67 @@ export const kansaiAirportKyotoTripPrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * Same-day cards directly under the Kansai Airport to Kyoto main CTA (task-jtk-20261212-P01):
+ * the private KIX → Kyoto car (5%), Kyoto Station hotels (6.5%) and the JR West Kansai Area
+ * Pass 3276 (5%, includes the HARUKA). Existing constants only, no price; the page drops the
+ * hotel from kansaiAirportKyotoTripPrep so it is not listed twice. Not a Kansai Pass bundle
+ * (those turn the whole order into a 0% Freebie bundle).
+ */
+export const kansaiAirportKyotoSameDayCards: KlookSameDayCard[] = [
+  {
+    label: kyotoPrivateKixTransfer.title,
+    kind: "Transfer",
+    ctaLabel: "Check the private Kyoto transfer →",
+    url: kyotoPrivateKixTransfer.url,
+    why: "A car from the arrivals hall to your Kyoto hotel door, priced per vehicle — the answer after the last HARUKA, booked at least a day ahead.",
+  },
+  {
+    label: "Hotels around Kyoto Station",
+    kind: "Hotel",
+    ctaLabel: "Check Kyoto Station hotels →",
+    url: kyotoStayAreas[0].url,
+    why: "The HARUKA and the airport limousine bus both end at Kyoto Station, so a room by the station means no second leg after the flight.",
+  },
+  {
+    label: jrKansaiAreaPass3276.title,
+    kind: "Pass",
+    ctaLabel: "Check the Kansai Area Pass →",
+    url: jrKansaiAreaPass3276.url,
+    why: "Covers the HARUKA from Kansai Airport plus JR trips to Nara, Osaka and Arashiyama, for visitors on a Temporary Visitor stamp.",
+  },
+];
+
+/**
+ * Same-day cards directly under the Osaka to Hiroshima main CTA (task-jtk-20261212-P01):
+ * JR West's Kansai-Hiroshima Area Pass (5%), the Miyajima day tour with the ferry (6.5%) and
+ * Hiroshima Station hotels (6.5%). Existing constants only, no price. Replaces the pre-H2
+ * hiroshimaArrivalShinkansenPrep list on that page only; tokyo-to-hiroshima keeps it.
+ */
+export const osakaHiroshimaSameDayCards: KlookSameDayCard[] = [
+  {
+    label: jrKansaiHiroshimaAreaPass.title,
+    kind: "Pass",
+    ctaLabel: "Check the Kansai-Hiroshima Area Pass →",
+    url: jrKansaiHiroshimaAreaPass.url,
+    why: "Reserved Sanyo Shinkansen seats between Shin-Osaka and Hiroshima plus the JR Miyajima ferry, for five days — less than a same-day return ticket.",
+  },
+  {
+    label: hiroshimaMiyajimaFerryDayTour.title,
+    kind: "Day tour",
+    ctaLabel: "Check the Miyajima day tour →",
+    url: hiroshimaMiyajimaFerryDayTour.url,
+    why: "The guided day that puts the Miyajima crossing inside the booking rather than leaving it to you at Miyajimaguchi.",
+  },
+  {
+    label: "Hotels around Hiroshima Station",
+    kind: "Hotel",
+    ctaLabel: "Check Hiroshima Station hotels →",
+    url: hiroshimaStayAreas[0].url,
+    why: "Where the Sanyo Shinkansen puts you down and where the Miyajimaguchi trains leave from, if the day trip turns into a night.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Tokyo 1 day itinerary, added 27 Nov 2026 (task-jtk-20261127-01).
 //

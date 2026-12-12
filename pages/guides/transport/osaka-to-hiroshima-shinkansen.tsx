@@ -18,9 +18,9 @@ import {
   osakaHiroshimaMiyajimaBulletTrainDayTrip,
   osakaHiroshimaMiyajimaPrivateDayTour,
   shinkansenOsakaHiroshima,
-  hiroshimaArrivalShinkansenPrep,
+  osakaHiroshimaSameDayCards,
 } from "../../../lib/klook-links";
-import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
@@ -452,13 +452,8 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
           </div>
         </div>
 
-        <KlookTripPrep
-          headingLevel={3}
-          label="Book with the train"
-          heading="What to Book in Hiroshima With Your Seat"
-          intro="The train ends at Hiroshima Station. A guided Miyajima day with the ferry included, and a room by the station the Miyajimaguchi trains leave from, are the bookings to settle in the same sitting."
-          items={hiroshimaArrivalShinkansenPrep}
-        />
+        {/* P01 (12 Dec 2026): 5% / 6.5% same-day cards directly under the main CTA, before the first H2 (replaces the trip-prep list here). */}
+        <KlookSameDayCards heading="What to Book in Hiroshima With Your Seat" cards={osakaHiroshimaSameDayCards} />
 
         <BookingEsimCard />
 

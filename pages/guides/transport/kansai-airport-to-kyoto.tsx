@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
@@ -12,6 +13,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   jrHarukaUrl,
   jrKansaiAreaPass3276,
+  kansaiAirportKyotoSameDayCards,
   kansaiAirportKyotoTripPrep,
   kansaiAirportLimousineBus,
   kyotoPrivateKixTransfer,
@@ -374,6 +376,9 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
           </div>
         </div>
 
+        {/* P01 (12 Dec 2026): 5% / 6.5% same-day cards directly under the main CTA, before the first H2. */}
+        <KlookSameDayCards heading="Book With Your Kansai Airport to Kyoto Ride" cards={kansaiAirportKyotoSameDayCards} />
+
         <EsimCtaTop />
 
         <section className={styles.comparisonSection}>
@@ -410,7 +415,7 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
           label="Same day"
           heading="What Should You Book for the Same Day in Kyoto?"
           intro="The rest of the arrival day: a room by Kyoto Station, a first Kyoto tour, data, and the bags for the flight home. Klook prices change by date, so open a listing for the figure on yours."
-          items={kansaiAirportKyotoTripPrep}
+          items={kansaiAirportKyotoTripPrep.filter((item) => item.url !== kyotoStayAreas[0].url)}
         />
 
         <section className={styles.bodySection}>
