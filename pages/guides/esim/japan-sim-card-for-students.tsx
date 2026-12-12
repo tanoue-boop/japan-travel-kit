@@ -562,7 +562,13 @@ export default function JapanSimCardForStudentsPage({ updated }: { updated: Page
             <Link href="/guides/esim/japan-sim-card-long-term-stay" style={{ color: "var(--text)", fontWeight: 600 }}>
               SIM cards for a long stay
             </Link>{" "}
-            is the version of this page for a posting rather than a placement.
+            is the version of this page for a posting rather than a placement. For the weeks before the
+            residence card arrives, the{" "}
+            <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sakura Mobile eSIM
+            </Link>{" "}
+            is ¥4,620 for 7 days on 3 GB/day or ¥5,775 unlimited, and the 3 GB/day plan is sold for up to 90 days
+            (sakuramobile.jp, 12 Dec 2026).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={SAKURA_AFFILIATE} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>

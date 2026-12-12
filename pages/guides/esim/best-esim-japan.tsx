@@ -1253,7 +1253,12 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>
               Sakura Mobile review
             </Link>
-            . See{" "}
+            . The{" "}
+            <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>
+              Sakura Mobile eSIM
+            </Link>{" "}
+            itself comes as 3 GB/day on docomo (¥4,620 for 7 days) or Unlimited on au (¥5,775), tax included
+            (sakuramobile.jp, 12 Dec 2026). See{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" className={tools.inlineLink}>
               SIM card vs eSIM for Japan →
             </Link>

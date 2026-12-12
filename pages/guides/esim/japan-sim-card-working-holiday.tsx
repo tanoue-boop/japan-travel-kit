@@ -498,7 +498,12 @@ export default function JapanSimCardWorkingHolidayPage({ updated }: { updated: P
             <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
               Sakura Mobile review
             </Link>
-            .
+            . For the first weeks before the residence card, the{" "}
+            <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sakura Mobile eSIM
+            </Link>{" "}
+            (¥4,620 for 7 days on 3 GB/day, ¥5,775 unlimited, sakuramobile.jp, 12 Dec 2026) is the travel plan
+            from the same company.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -9,10 +9,10 @@ import { klookEsim } from "../../../lib/klook-links";
 import { esimLink } from "../../../lib/esim-specs";
 import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT } from "../../../lib/simbye";
 import {
+  cheapestCovering,
   formatUsd,
   getProvider,
   plansFor,
-  priceAtLeastLabel,
   priceFromLabel,
   pricesCheckedLabel,
   unlimitedFromLabel,
@@ -24,6 +24,7 @@ import { EsimCtaTop } from "../../../components/EsimCta";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
 import { VERDICT_CHECKED, verdictPrices } from "../../../lib/esim-verdict";
 import { hreflangLinks } from "../../../components/Hreflang";
+import { JW_ESIM_PLANS_URL, JW_ESIM_RECHECKED, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../../../lib/japan-wireless";
 
 // Two sources, two dates, deliberately.
 //
@@ -55,7 +56,6 @@ const TRUSTPILOT_CHECKED = "11 November 2026";
 // Task jtk-20261127-C01: the unlimited conditions (au, no daily limit, hotspot
 // capped at up to 30 GB, sold 1–31 days), the 3 GB/day 200 kbps throttle and the
 // "from 1,375 JPY tax incl." headline were re-read on /travel/esim/ on this date.
-const CTR_CHECKED = "27 November 2026";
 const CTR_CHECKED_ISO = "2026-11-27";
 
 const SAKURA_AFFILIATE ="https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -92,8 +92,6 @@ const productRows = [
 // Sakura and Klook cells are from their own pages; Simbye and Airalo prices from
 // the daily tracker; the phone-number cells from lib/esim-specs and klookEsim.
 const SIMBYE_FROM = priceFromLabel("simbye");
-const SIMBYE_UNLIMITED_7 = unlimitedFromLabel("simbye", 7);
-const AIRALO_UNLIMITED_7 = unlimitedFromLabel("airalo", 7);
 
 // From order to connection, product by product — all read on PLANS_CHECKED.
 const orderRows = [
@@ -130,7 +128,6 @@ const orderRows = [
 ];
 
 const FROM = priceFromLabel("sakura");
-const THIRTY_DAY = priceAtLeastLabel("sakura", 90);
 const UNLIMITED_30 = unlimitedFromLabel("sakura", 30);
 const AIRALO_FROM = priceFromLabel("airalo");
 
@@ -152,13 +149,37 @@ const priceRows = [
   { days: 30, capJpy: "¥9,900", unlimitedJpy: "¥14,575" },
 ];
 
+// Task jtk-20261212-R01: table 1 (3 GB/day vs Unlimited) and the Sakura row of table 2 were
+// re-read on www.sakuramobile.jp/travel/esim/ on this date (script .r1212tmp/fetch.mjs and
+// .r1212tmp/hotspot.mjs): 7 days ¥4,620 / ¥5,775 and 14 days ¥6,930 / ¥9,240 tax included;
+// 3 GB/day on docomo, 200 kbps after 3 GB, "resetting at midnight (Japan time)", 1–90 days;
+// Unlimited on au, no daily limit, 1–31 days, hotspot allowance per plan in the page's own
+// plan data (6 GB on 7 days, 13 GB on 14 days, 30 GB on 27–31 days); the Voice+Data eSIM is
+// ¥10,340 for 7 days and ¥14,575 for 14 (au, 3 GB/day, Japanese number, ID check at a counter).
+// /about-us/ the same day: operated by Og inc., Zenken Plaza II 6F, 1-3-13 Nishishinjuku,
+// Shinjuku-ku, Tokyo; "Trusted by 500,000+ Customers Since 2014"; "Rated 4.8★ on Trustpilot
+// with 1,500+ reviews"; own counters at Kansai and Fukuoka, partner counters at Narita and Haneda.
+const R01_CHECKED_ISO = "2026-12-12";
+const SAKURA_7 = { cap: "¥4,620", unlimited: "¥5,775", voice: "¥10,340" };
+const SAKURA_14 = { cap: "¥6,930", unlimited: "¥9,240", voice: "¥14,575" };
+const JW_7 = jwEsim5g(7);
+const JW_14 = jwEsim5g(14);
+const yen = (n: number | undefined) => (n ? `¥${n.toLocaleString("en-US")}` : "—");
+// Simbye's "Unlimited" plans (2 GB a day at full speed, then 1 Mbps) from the daily feed;
+// Simbye sells 15 days, not 14, so the 14-day column shows the shortest plan that covers it.
+const simbyeUnl7 = plansFor("simbye").find((p) => p.unlimited && p.days === 7) ?? null;
+const simbyeUnl14 = cheapestCovering("simbye", 14, simbyeUnl7 ?? undefined);
+const simbyeLabel = (p: { priceUsd: number; days: number } | null) =>
+  p ? `${formatUsd(p.priceUsd)}${p.days !== 7 && p.days !== 14 ? ` (${p.days} days)` : ""}` : "—";
+
 // The difference the product pages actually draw between the two data plans.
 // Both wordings in the "After the daily allowance" row are Sakura Mobile's own,
 // and they differ by product: the eSIM page says 200 Kbps, the SIM card page
 // says 1 Mbps, for the same 3 GB/day plan.
 const planDiffRows = [
+  { feature: "Price, 7 / 14 days (tax incl.)", unlimited: `${SAKURA_7.unlimited} / ${SAKURA_14.unlimited}`, cap: `${SAKURA_7.cap} / ${SAKURA_14.cap}` },
   { feature: "Network", unlimited: "5G on au (KDDI)", cap: "5G on docomo" },
-  { feature: "High-speed data", unlimited: "Unlimited on the phone itself", cap: "Up to 3 GB per day" },
+  { feature: "High-speed data", unlimited: "Unlimited on the phone itself, no daily limit", cap: "Up to 3 GB per day" },
   {
     feature: "After the daily allowance",
     unlimited: "No daily allowance to run out of",
@@ -167,13 +188,14 @@ const planDiffRows = [
   {
     feature: "When it resets",
     unlimited: "—",
-    cap: "Next day — Sakura Mobile's plan guide describes the allowance as resetting at midnight",
+    cap: "At midnight, Japan time, every day",
   },
   {
     feature: "Hotspot / tethering",
-    unlimited: "Available, with one allowance for the whole trip: 2 GB on 1–3 day plans, 6 GB on 7 days, 15 GB on 15 days, 30 GB on 27–31 days",
-    cap: "Available",
+    unlimited: "Available, with one allowance for the whole trip: 2 GB on 1–3 day plans, 6 GB on 7 days, 13 GB on 14 days, 30 GB on 27–31 days",
+    cap: "Available, no separate hotspot allowance listed",
   },
+  { feature: "Longest plan", unlimited: "31 days", cap: "90 days" },
   {
     feature: "Japanese phone number",
     unlimited: "No — data only",
@@ -224,8 +246,13 @@ const simVsEsimRows = [
 const pickupRows = [
   {
     where: "Airport counter",
-    detail: "Narita, Haneda, Kansai or Fukuoka International Airport",
+    detail: "Narita, Haneda, Kansai or Fukuoka International Airport — Sakura Mobile's own counters at Kansai and Fukuoka, partner counters at Narita and Haneda",
     note: "The usual choice — you land, collect, and you are online before the train",
+  },
+  {
+    where: "Sakura Mobile's Shinjuku office",
+    detail: "Nishishinjuku, Tokyo (partner counters also in Fussa (Yokota), Iwakuni and Sasebo)",
+    note: "For a central-Tokyo hotel, or the in-person ID check for Voice+Data",
   },
   {
     where: "Your hotel",
@@ -332,23 +359,23 @@ const setupSteps = [
 const faqItems = [
   {
     q: "Is Sakura Mobile legit?",
-    a: `Yes. Sakura Mobile is run by Og inc., a company in Nishishinjuku, Shinjuku-ku, Tokyo, and has served travellers and residents in Japan since 2014 — more than 500,000 customers by its own count — with English sign-up, English support, plans on docomo and au, and airport counters at Narita, Haneda, Kansai and Fukuoka (sakuramobile.jp/about-us, read 4 December 2026). On Trustpilot it held a 4.8 TrustScore from 1,586 reviews when read on ${TRUSTPILOT_CHECKED}. For a one- or two-week data-only trip it is not the cheap option: a 7-day travel eSIM is ¥4,620 (3 GB/day) or ¥5,775 (unlimited), tax included.`,
+    a: `Yes. Sakura Mobile is operated by Og inc., at Zenken Plaza II, 1-3-13 Nishishinjuku, Shinjuku-ku, Tokyo, and says it has served more than 500,000 customers since 2014, with sign-up and support in English, plans on docomo and au, its own airport counters at Kansai and Fukuoka and partner counters at Narita and Haneda (sakuramobile.jp/about-us, read ${R01_CHECKED_ISO}). On Trustpilot it held a 4.8 TrustScore from 1,586 reviews when read on ${TRUSTPILOT_CHECKED}. For a one- or two-week data-only trip it is not the cheap option: a 7-day travel eSIM is ${SAKURA_7.cap} (3 GB/day) or ${SAKURA_7.unlimited} (unlimited), tax included.`,
   },
   {
-    q: "How much does Sakura Mobile cost?",
-    a: `Tax included, as printed on sakuramobile.jp on ${PLANS_CHECKED}: the monthly Voice+Data SIM or eSIM with a Japanese number is ¥3,278 a month for 5 GB up to ¥12,078 for 100 GB, and Data Only is ¥2,728 to ¥11,528, each plus a ¥5,500 activation fee. The travel eSIM is ¥4,620 for 7 days or ¥9,900 for 30 days on 3 GB/day, and ¥5,775 or ¥14,575 unlimited. The travel SIM card starts at ¥3,850, pocket WiFi rental at ¥329 a day, and Home WiFi at ¥7,678 a month.`,
+    q: "Sakura Mobile 3GB/day or Unlimited: which should you get?",
+    a: `Unlimited if you use a lot of data: it runs on au (KDDI) 5G with no daily limit, costs ${SAKURA_7.unlimited} for 7 days or ${SAKURA_14.unlimited} for 14 (tax included), is sold for 1–31 days and caps only hotspot use (6 GB on a 7-day plan, 13 GB on 14 days). 3 GB/day if you stay longer or go rural: it runs on docomo, costs ${SAKURA_7.cap} or ${SAKURA_14.cap}, is sold for up to 90 days, and after 3 GB in a day slows to 200 kbps until midnight, Japan time. Read on sakuramobile.jp/travel/esim/ on ${R01_CHECKED_ISO}.`,
   },
   {
-    q: "Is Sakura Mobile really unlimited?",
-    a: `On the phone itself, yes: the Unlimited eSIM runs on au (KDDI) 5G with no daily limit, sold for 1 to 31 days (¥5,775 for 7 days, tax included). The limit is on hotspot use, which is capped at up to 30 GB depending on plan length. The cheaper 3 GB/day plan on docomo is not unlimited — after 3 GB in a day the eSIM slows to 200 kbps until the next day. Read on sakuramobile.jp/travel/esim/ on ${CTR_CHECKED}.`,
+    q: "Sakura Mobile vs Japan Wireless: which is better for unlimited data?",
+    a: `For a short trip, Japan Wireless is cheaper: its 5G Unlimited eSIM on KDDI is ${yen(JW_7?.yen)} for 7 days and ${yen(JW_14?.yen)} for 14 days, against Sakura Mobile's Unlimited at ${SAKURA_7.unlimited} and ${SAKURA_14.unlimited}, and neither has a daily data limit. Sakura Mobile is the better buy for a stay of over a month (its 3 GB/day plan runs to 90 days), a physical SIM card, or a Japanese phone number on the Voice+Data eSIM. Japan Wireless read ${JW_ESIM_RECHECKED}, Sakura Mobile ${R01_CHECKED_ISO}.`,
   },
   {
-    q: "Sakura Mobile eSIM vs SIM card — which to choose?",
-    a: `The eSIM for most travellers: it arrives by email, nothing ships, and the travel eSIM starts from ¥1,375 tax included. Take the SIM card (from ¥3,850, ordered at least 3 days before pickup at Narita, Haneda, Kansai or Fukuoka airport, a hotel or a post office) if your phone cannot take an eSIM — including the China, Hong Kong and Macau iPhones — or if you want the gentler throttle: after 3 GB in a day the SIM card drops to 1 Mbps, the eSIM to 200 kbps. Read on sakuramobile.jp on ${CTR_CHECKED}.`,
+    q: "Does Sakura Mobile eSIM come with a Japanese phone number?",
+    a: `Not the data eSIMs: the 3 GB/day and Unlimited eSIMs are data only. The 3 GB/day Voice+Data eSIM (au) adds a Japanese number, SMS and up to 120 minutes of domestic calls on 1–10 day plans (480 minutes on 61–90 days) for ${SAKURA_7.voice} for 7 days or ${SAKURA_14.voice} for 14, tax included, but needs an in-person ID check at an airport counter or the Shinjuku office before it starts. Residents get a 070/080/090 number on the monthly Voice+Data SIM or eSIM. Read on sakuramobile.jp on ${R01_CHECKED_ISO}.`,
   },
   {
-    q: "Does Sakura Mobile give you a Japanese phone number?",
-    a: `Only on its Voice+Data plans. The monthly Voice+Data SIM or eSIM gives a normal 070, 080 or 090 number, which Sakura Mobile says can be used to open a bank account and rent an apartment; domestic calls are 16.5 JPY per 30 seconds. The travel 3 GB/day Voice+Data eSIM adds a number and up to 480 minutes of domestic calls on the longest plans, but needs an in-person ID check at a counter before it starts. The travel data eSIMs and SIM cards are data only. Read on sakuramobile.jp on ${PLANS_CHECKED}.`,
+    q: "Where do you pick up a Sakura Mobile SIM card?",
+    a: `At Narita, Haneda, Kansai or Fukuoka International Airport, at Sakura Mobile's Shinjuku office, at your hotel, at a local post office or at a residential address — order at least 3 days before the pickup date, and the SIM card needs no return. The data eSIM needs no pickup: it arrives by email. Read on sakuramobile.jp/travel/sim/ on ${R01_CHECKED_ISO}.`,
   },
 ];
 
@@ -378,9 +405,9 @@ const TITLE = "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?";
 // Travel SIM card "from 3,500 JPY (3,850 JPY, tax incl.)"; travel eSIM "from 1,250 JPY
 // (1,375 JPY, tax incl.)"; 7 days ¥4,620 / ¥5,775; and /about-us/: "Serving Japan Since
 // 2014", "500,000+ Customers", "Rated 4.8★ on Trustpilot with 1,500+ reviews", "operated by
-// Og inc." at Nishishinjuku, Shinjuku-ku, Tokyo — all re-read on sakuramobile.jp on this date.
-const OPENING_CHECKED = "4 December 2026";
-const OPENING_CHECKED_ISO = "2026-12-04";
+// Og inc." at Nishishinjuku, Shinjuku-ku, Tokyo — all re-read on sakuramobile.jp on 4 Dec 2026,
+// and again on 12 Dec 2026 (R01), unchanged.
+const OPENING_CHECKED_ISO = R01_CHECKED_ISO;
 const SAKURA_ABOUT_URL = "https://www.sakuramobile.jp/about-us/";
 const SIM_CARD_FROM = "¥3,850";
 const DESCRIPTION = `Sakura Mobile review: Sakura eSIM from ${verdictPrices.sakuraTravelFrom}; 7 days ${verdictPrices.sakuraTravel7Days3Gb} (3 GB/day) or ${verdictPrices.sakuraTravel7DaysUnlimited} unlimited; Sakura SIM card from ${SIM_CARD_FROM}. Tokyo firm since 2014.`;
@@ -518,15 +545,57 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <h2 className={styles.sectionTitle}>Is Sakura Mobile legit?</h2>
           <p className={styles.bodyText}>
-            Yes. Sakura Mobile is operated by Og inc., a company in Nishishinjuku, Shinjuku-ku, Tokyo, and says it has
-            served more than 500,000 travellers and residents since 2014, entirely in English. It sells on docomo and au,
-            two of Japan&apos;s largest networks, has staffed counters at four airports, and its own About page quotes a
-            4.8★ Trustpilot rating from 1,500+ reviews (
+            Yes — Sakura Mobile is a Tokyo company&apos;s service, operated by Og inc. in Nishishinjuku, Shinjuku-ku,
+            and says it has served more than 500,000 customers since 2014. The catch is price, not trust: for a one- or
+            two-week data-only trip it costs more than a data-only eSIM.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <tbody>
+                  <tr>
+                    <td className={styles.ftFeature}>Verdict</td>
+                    <td className={styles.ftEsim}>
+                      <strong>Legit: a registered Tokyo operator with an office, airport counters and English support.</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>Operating company</td>
+                    <td className={styles.ftSim}>Og inc., Zenken Plaza II 6F, 1-3-13 Nishishinjuku, Shinjuku-ku, Tokyo 160-0023</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>In business since</td>
+                    <td className={styles.ftSim}>2014 — &ldquo;500,000+ customers&rdquo; by its own count</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>Networks</td>
+                    <td className={styles.ftSim}>docomo and au (KDDI) for travel plans; docomo, au and SoftBank across all products</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>Support</td>
+                    <td className={styles.ftSim}>
+                      Sign-up, plan changes and tech support in English; its own counters at Kansai and Fukuoka airports,
+                      partner counters at Narita and Haneda, and the Shinjuku office; overseas cards accepted
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>Reviews</td>
+                    <td className={styles.ftSim}>
+                      Trustpilot TrustScore 4.8 from 1,586 reviews (
+                      <a href={TRUSTPILOT_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>trustpilot.com</a>
+                      , read {TRUSTPILOT_CHECKED})
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R01_CHECKED_ISO} —{" "}
             <a href={SAKURA_ABOUT_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
               sakuramobile.jp/about-us
             </a>
-            , read {OPENING_CHECKED}). The catch is price, not trust: for a one- or two-week data-only trip it costs
-            more than a data-only eSIM.
+            .
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile eSIM vs SIM card — which to choose?</h2>
           <p className={styles.bodyText}>
@@ -570,12 +639,12 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
 
         {/* Answer first: what it is, what it costs, who it is for — in the first body paragraph. */}
         <p className={styles.bodyText}>
-          <strong>Sakura Mobile suits travellers staying a few weeks to a month and long-stay residents better
-          than a one-week trip:</strong> its travel eSIM starts from <strong>¥1,375</strong>, but 7 days costs{" "}
-          <strong>¥4,620</strong> on 3 GB/day (docomo, 200 kbps after 3 GB) or <strong>¥5,775</strong> on
-          Unlimited (au, no daily cap, hotspot capped at up to 30 GB, sold for 1–31 days), tax included. For a
-          stay of three months or more, its monthly SIM or eSIM with a Japanese number is the better buy (read
-          on sakuramobile.jp, {CTR_CHECKED}).
+          <strong>The Sakura Mobile eSIM comes in two data plans: 3 GB/day on docomo at {SAKURA_7.cap} for 7 days
+          ({SAKURA_14.cap} for 14), and Unlimited on au at {SAKURA_7.unlimited} for 7 days ({SAKURA_14.unlimited} for
+          14), tax included.</strong> For the cheapest no-daily-limit data on a short trip, Japan Wireless&apos;s 5G
+          Unlimited eSIM is {yen(JW_7?.yen)} for 7 days; for a Japanese phone number (the Voice+Data eSIM), a physical
+          SIM card or a stay of over a month (3 GB/day runs to 90 days), Sakura Mobile is the one to buy (read on
+          sakuramobile.jp {R01_CHECKED_ISO} and japan-wireless.com {JW_ESIM_RECHECKED}).
         </p>
         <p className={styles.bodyText}>
           <strong>Sakura Mobile</strong> is a Japanese provider that sells both short-term travel plans — a{" "}
@@ -689,12 +758,12 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
         {/* Unlimited vs 3 GB/day */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Plan types</span>
-          <h2 className={styles.sectionTitle}>Unlimited or 3 GB/day: which Sakura Mobile plan?</h2>
+          <h2 className={styles.sectionTitle}>Sakura Mobile 3GB/day or Unlimited: which should you get?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            These are two different products on two different carriers, not two sizes of the same thing. The
-            Unlimited plan is au (KDDI) and has no daily cap on the phone itself; the 3 GB/day plan is docomo,
-            throttles once you pass 3 GB in a day, and comes back to full speed the next day. Everything below
-            was read from Sakura Mobile&apos;s own plan pages on {OFFICIAL_CHECKED}.
+            Unlimited ({SAKURA_7.unlimited} for 7 days) if you stream, navigate and video-call all day; 3 GB/day
+            ({SAKURA_7.cap}) if you are staying more than 31 days or heading rural on docomo. They are two products on
+            two carriers, not two sizes of the same thing: Unlimited is au (KDDI) with no daily limit on the phone,
+            3 GB/day is docomo and slows to 200 kbps after 3 GB until midnight, Japan time.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -702,11 +771,16 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
                 <thead>
                   <tr>
                     <th></th>
-                    <th>Unlimited data</th>
-                    <th>3 GB/day data</th>
+                    <th>Unlimited data (au)</th>
+                    <th>3 GB/day data (docomo)</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.ftFeature}>Pick it if</td>
+                    <td className={styles.ftEsim}><strong>Heavy daily use on a trip of up to 31 days</strong></td>
+                    <td className={styles.ftEsim}><strong>Light use, rural docomo coverage, or a stay of 32–90 days</strong></td>
+                  </tr>
                   {planDiffRows.map((row) => (
                     <tr key={row.feature}>
                       <td className={styles.ftFeature}>{row.feature}</td>
@@ -717,6 +791,18 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
                 </tbody>
               </table>
             </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R01_CHECKED_ISO} —{" "}
+            <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
+              sakuramobile.jp/travel/esim/
+            </a>{" "}
+            (prices tax included; hotspot allowances from the plan list on the same page).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow" data-placement="sakura-review-plan-table">
+              Get the Sakura Mobile eSIM →
+            </a>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             In practice: take <strong>3 GB/day</strong> if you are going rural, or if 3 GB a day is plainly
@@ -767,8 +853,8 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {CTR_CHECKED_ISO} (7, 10 and 30 days; also 14 days at ¥6,930 on 3 GB/day
-            and ¥9,240 unlimited) —{" "}
+            Last checked: {R01_CHECKED_ISO} (7, 10 and 30 days; also 14 days at {SAKURA_14.cap} on 3 GB/day
+            and {SAKURA_14.unlimited} unlimited) —{" "}
             <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
               Sakura Mobile travel eSIM page
             </a>
@@ -818,9 +904,14 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
         {/* Phone number */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Calls &amp; SMS</span>
-          <h2 className={styles.sectionTitle}>Does Sakura Mobile give you a Japanese phone number?</h2>
+          <h2 className={styles.sectionTitle}>Does Sakura Mobile eSIM come with a Japanese phone number?</h2>
           <p className={styles.bodyText}>
-            Yes, on two products: the monthly <strong>Voice+Data SIM or eSIM</strong> for residents, and the
+            Not the data eSIMs — only the travel 3 GB/day Voice+Data eSIM ({SAKURA_7.voice} for 7 days,{" "}
+            {SAKURA_14.voice} for 14, tax included, with an in-person ID check) and the monthly plans (read{" "}
+            {R01_CHECKED_ISO}).
+          </p>
+          <p className={styles.bodyText}>
+            A number comes on two products: the monthly <strong>Voice+Data SIM or eSIM</strong> for residents, and the
             travel <strong>3 GB/day Voice+Data eSIM</strong> for visitors. The monthly plan gives a normal
             070, 080 or 090 number — Sakura Mobile says it can be used to open a bank account and rent an
             apartment — from ¥3,278 a month, with domestic calls at 16.5 JPY per 30 seconds and incoming calls
@@ -1006,10 +1097,11 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
         {/* Pickup */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Collection</span>
-          <h2 className={styles.sectionTitle}>Where do I pick up a Sakura Mobile SIM card?</h2>
+          <h2 className={styles.sectionTitle}>Where do you pick up a Sakura Mobile SIM card?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            At an airport counter at <strong>Narita, Haneda, Kansai or Fukuoka</strong>, at your hotel, at a
-            local post office, or at a residential address — Sakura Mobile delivers across Japan. Order at
+            At an airport counter at <strong>Narita, Haneda, Kansai or Fukuoka</strong>, at Sakura Mobile&apos;s
+            Shinjuku office, at your hotel, at a local post office, or at a residential address — Sakura Mobile
+            delivers across Japan. Order at
             least <strong>3 days before your pickup date</strong>, and nothing needs posting back at the end.
           </p>
           <div className={styles.tableWrap}>
@@ -1023,6 +1115,12 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.ftFeature}>Which one?</td>
+                    <td className={styles.ftEsim} colSpan={2}>
+                      <strong>Landing at Narita, Haneda, Kansai or Fukuoka → the airport counter; anywhere else → your hotel.</strong>
+                    </td>
+                  </tr>
                   {pickupRows.map((row) => (
                     <tr key={row.where}>
                       <td className={styles.ftFeature}>{row.where}</td>
@@ -1035,8 +1133,11 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Pickup options read from Sakura Mobile&apos;s SIM card page on {OFFICIAL_CHECKED}. Pocket WiFi is
-            collected and returned the same ways.
+            Last checked: {R01_CHECKED_ISO} —{" "}
+            <a href={SAKURA_SIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
+              sakuramobile.jp/travel/sim/
+            </a>{" "}
+            and /about-us/. Pocket WiFi is collected and returned the same ways.
           </p>
         </section>
 
@@ -1104,111 +1205,119 @@ export default function SakuraMobileReviewPage({ updated }: { updated: PageUpdat
           </div>
         </section>
 
-        {/* Sakura Mobile vs Airalo vs Klook eSIM — the "which do I buy" table, with both
-            checkouts directly underneath it, because this is where the decision gets made. */}
+        {/* R01 (12 Dec 2026): Sakura Mobile against the three eSIMs a short-trip reader also weighs,
+            at the same two lengths, with each provider's checkout on its own row. Airalo moved out of
+            this table; it stays in the verdict and the brand box above. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Comparison</span>
-          <h2 className={styles.sectionTitle}>Sakura Mobile vs Klook eSIM, Simbye and Airalo: which should you buy?</h2>
+          <h2 className={styles.sectionTitle}>Sakura Mobile vs Japan Wireless: which is better for unlimited data?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            For a short, data-only trip, one of the three eSIMs: Simbye starts at {SIMBYE_FROM} and Airalo at{" "}
-            {AIRALO_FROM}, against Sakura Mobile&apos;s {FROM}. Sakura Mobile is the one of the four with a physical SIM card, airport counters, English
-            in-person help in Japan and a Japanese phone number — which is what the price buys. A month of
-            Airalo data starts at {priceAtLeastLabel("airalo", 5)} against Sakura Mobile&apos;s {THIRTY_DAY}.
-            Klook prices change by date, so none is quoted here.
+            For a short trip, Japan Wireless: its 5G Unlimited eSIM is {yen(JW_7?.yen)} for 7 days and{" "}
+            {yen(JW_14?.yen)} for 14, against Sakura Mobile&apos;s {SAKURA_7.unlimited} and {SAKURA_14.unlimited}, and
+            neither sets a daily data limit. Sakura Mobile is the one for a stay of over a month, a SIM card or a
+            Japanese number; Simbye and Klook cost less if a daily high-speed allowance is enough. Klook prices change
+            by date, so none is quoted here.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
+                    <th>eSIM</th>
+                    <th>7 days</th>
+                    <th>14 days</th>
+                    <th>Daily high-speed limit</th>
+                    <th>Network</th>
+                    <th>Japanese number</th>
+                    <th>How you get it</th>
                     <th></th>
-                    <th>Sakura Mobile</th>
-                    <th>{klookEsim.name}</th>
-                    <th>Simbye</th>
-                    <th>Airalo</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className={styles.ftFeature}>Pick it if</td>
-                    <td className={styles.ftEsim}>A month or more, a Japanese number, or a phone that needs a SIM card</td>
-                    <td className={styles.ftSim}>You are already booking Japan tickets on Klook</td>
-                    <td className={styles.ftSim}>A short data-only trip, with a {SIMBYE_DISCOUNT_PERCENT}% code</td>
-                    <td className={styles.ftSim}>A short trip and you already use the Airalo app</td>
+                    <td className={styles.ftFeature}>Which one?</td>
+                    <td className={styles.ftEsim} colSpan={7}>
+                      <strong>Long stay or a phone number = Sakura Mobile / short trip, unlimited = Japan Wireless /
+                      lowest price = Simbye or Klook.</strong>
+                    </td>
                   </tr>
                   <tr>
-                    <td className={styles.ftFeature}>Cheapest plan</td>
-                    <td className={styles.ftEsim}>{FROM}</td>
-                    <td className={tools.tdMuted}>{klookEsim.priceUnknownLabel}</td>
-                    <td className={styles.ftSim}>{SIMBYE_FROM}</td>
-                    <td className={styles.ftSim}>{AIRALO_FROM}</td>
+                    <td className={styles.ftFeature}>Sakura Mobile Unlimited</td>
+                    <td className={styles.tdPrice}>{SAKURA_7.unlimited}</td>
+                    <td className={styles.tdPrice}>{SAKURA_14.unlimited}</td>
+                    <td className={styles.ftSim}>None (hotspot 6 GB / 13 GB per plan); 3 GB/day plan runs to 90 days</td>
+                    <td className={styles.ftSim}>au (KDDI) 5G; docomo on 3 GB/day</td>
+                    <td className={styles.ftSim}>Only on the Voice+Data eSIM ({SAKURA_7.voice} / {SAKURA_14.voice})</td>
+                    <td className={styles.ftSim}>Email link, or a SIM card at an airport, hotel or post office</td>
+                    <td>
+                      <a href={SAKURA_AFFILIATE} className={styles.tdLink} target="_blank" rel="noopener noreferrer nofollow" data-placement="sakura-review-compare-sakura">
+                        Get Sakura Mobile →
+                      </a>
+                    </td>
                   </tr>
                   <tr>
-                    <td className={styles.ftFeature}>Unlimited, 7 days</td>
-                    <td className={styles.ftEsim}>¥5,775 ({usdFor(7, true)})</td>
-                    <td className={tools.tdMuted}>{klookEsim.priceUnknownLabel}</td>
-                    <td className={styles.ftSim}>{SIMBYE_UNLIMITED_7}</td>
-                    <td className={styles.ftSim}>{AIRALO_UNLIMITED_7}</td>
-                  </tr>
-                  <tr>
-                    <td className={styles.ftFeature}>Japanese phone number</td>
-                    <td className={styles.ftEsim}>Yes on Voice+Data (travel or monthly); data plans have none</td>
-                    <td className={styles.ftSim}>{klookEsim.specPhoneNumber}</td>
+                    <td className={styles.ftFeature}>Japan Wireless 5G Unlimited</td>
+                    <td className={styles.tdPrice}>{yen(JW_7?.yen)}</td>
+                    <td className={styles.tdPrice}>{yen(JW_14?.yen)}</td>
+                    <td className={styles.ftSim}>None (fair-use policy for extremely heavy use; hotspot 1 GB a day)</td>
+                    <td className={styles.ftSim}>KDDI 5G</td>
                     <td className={styles.ftSim}>No — data only</td>
-                    <td className={styles.ftSim}>No — data only</td>
+                    <td className={styles.ftSim}>QR code straight after purchase</td>
+                    <td>
+                      <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="sakura-review-compare-jw">
+                        Japan Wireless eSIM →
+                      </a>
+                    </td>
                   </tr>
                   <tr>
-                    <td className={styles.ftFeature}>How you get it</td>
-                    <td className={styles.ftEsim}>eSIM by email link, or SIM card at an airport, hotel or post office</td>
-                    <td className={styles.ftSim}>eSIM by QR code voucher</td>
-                    <td className={styles.ftSim}>eSIM only</td>
-                    <td className={styles.ftSim}>eSIM only</td>
-                  </tr>
-                  <tr>
-                    <td className={styles.ftFeature}>Network</td>
-                    <td className={styles.ftEsim}>docomo (3 GB/day, monthly) or au (Unlimited)</td>
+                    <td className={styles.ftFeature}>{klookEsim.name}</td>
+                    <td className={tools.tdMuted}>{klookEsim.priceUnknownLabel}</td>
+                    <td className={tools.tdMuted}>{klookEsim.priceUnknownLabel}</td>
+                    <td className={styles.ftSim}>Unlimited plans: 10 GB a day, then 128 kbps</td>
                     <td className={styles.ftSim}>{klookEsim.specNetwork}</td>
-                    <td className={styles.ftSim}>{getProvider("simbye").network}</td>
-                    <td className={styles.ftSim}>{getProvider("airalo").network}</td>
+                    <td className={styles.ftSim}>{klookEsim.specPhoneNumber}</td>
+                    <td className={styles.ftSim}>QR code voucher</td>
+                    <td>
+                      <KlookLink href={klookEsim.url} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">
+                        Klook eSIM →
+                      </KlookLink>
+                    </td>
                   </tr>
                   <tr>
-                    <td className={styles.ftFeature}>Support</td>
-                    <td className={styles.ftEsim}>English team in Japan, plus in-person help at airport counters and the Shinjuku office</td>
-                    <td className={styles.ftSim}>Online, through Klook</td>
-                    <td className={styles.ftSim}>Online</td>
-                    <td className={styles.ftSim}>Online, in the app</td>
+                    <td className={styles.ftFeature}>Simbye Unlimited</td>
+                    <td className={styles.tdPrice}>{simbyeLabel(simbyeUnl7)}</td>
+                    <td className={styles.tdPrice}>{simbyeLabel(simbyeUnl14)}</td>
+                    <td className={styles.ftSim}>2 GB a day at full speed, then 1 Mbps</td>
+                    <td className={styles.ftSim}>{getProvider("simbye").network}</td>
+                    <td className={styles.ftSim}>No — data only</td>
+                    <td className={styles.ftSim}>eSIM only; code {SIMBYE_DISCOUNT_CODE} takes {SIMBYE_DISCOUNT_PERCENT}% off</td>
+                    <td>
+                      <a href={esimLink("simbye")} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">
+                        Simbye eSIM →
+                      </a>
+                    </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {PLANS_CHECKED_ISO} for the Sakura Mobile column (
+            Last checked: {R01_CHECKED_ISO} for Sakura Mobile (
             <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>sakuramobile.jp/travel/esim/</a>
-            ). USD prices from the daily tracker, checked {pricesCheckedAt}; Klook listing specs read{" "}
-            {klookEsim.specsCheckedAt}. The general ranking of every Japan eSIM is in{" "}
-            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>the best eSIM for Japan comparison</Link>.
+            , tax included); {JW_ESIM_RECHECKED} for Japan Wireless (
+            <a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>japan-wireless.com/esim/choosePlan</a>
+            , yen as listed); Simbye US$ prices from its price feed, checked {pricesCheckedAt} (Simbye sells 15 days,
+            not 14); Klook listing specs read {klookEsim.specsCheckedAt}. The full ranking is in{" "}
+            <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>the best eSIM for Japan comparison</Link>, and
+            Japan Wireless&apos;s own plans in the{" "}
+            <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM review</Link>.
           </p>
-
-          {/* Checkouts, highest commission first for the short-trip reader. */}
-          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
-            <a href={esimLink("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              Check Simbye eSIM →
-            </a>
-            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              {klookEsim.ctaLabel}
-            </KlookLink>
-            <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              Get Sakura Mobile →
-            </a>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "0.9rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>Short trip, data only?</strong> Open the Klook eSIM — one checkout alongside whatever
-            tickets and transport you are already booking there, and nothing to collect on arrival.{" "}
+            <strong>Short trip, data only?</strong> Japan Wireless if you want no daily limit, Simbye or the Klook eSIM
+            if a daily allowance is enough.{" "}
             <strong>Need a Japanese phone number, a physical SIM, or a month or more in Japan?</strong> That is
-            Sakura Mobile, and the premium buys something Klook and Airalo do not sell. No Klook price appears
-            here: Klook prices change by date (listing checked {klookEsim.checkedAt}), so compare it against
-            the figures above on the listing itself.
+            Sakura Mobile, and the premium buys something the other three do not sell. Airalo starts at {AIRALO_FROM}{" "}
+            against Sakura Mobile&apos;s {FROM}, for readers who already use its app.
           </p>
         </section>
 

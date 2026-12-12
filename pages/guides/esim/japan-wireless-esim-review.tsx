@@ -291,7 +291,9 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
               Sakura Mobile is also the one with a Japanese phone number (Voice + Data) — see the{" "}
               <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>Sakura Mobile review</Link>; all
               seven main Japan eSIMs are in{" "}
-              <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link>.
+              <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link>. Sakura
+              Mobile against Japan Wireless at 7 and 14 days, side by side, is in the{" "}
+              <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>Sakura Mobile eSIM review</Link>.
             </>
           }
         />

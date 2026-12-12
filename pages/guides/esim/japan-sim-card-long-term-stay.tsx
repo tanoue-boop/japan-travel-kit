@@ -532,7 +532,13 @@ export default function JapanSimCardLongTermStayPage({ updated }: { updated: Pag
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={{ color: "var(--text)", fontWeight: 600 }}>
               SIM card vs eSIM guide
             </Link>{" "}
-            is the version of this question for a two-week trip.
+            is the version of this question for a two-week trip. The{" "}
+            <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sakura Mobile eSIM
+            </Link>{" "}
+            for visitors is sold for up to 90 days on 3 GB/day (docomo) and up to 31 days on Unlimited (au); the
+            review compares both with Japan Wireless, Klook and Simbye at 7 and 14 days (sakuramobile.jp, 12 Dec
+            2026).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={SAKURA_AFFILIATE} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>

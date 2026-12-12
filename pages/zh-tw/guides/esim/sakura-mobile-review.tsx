@@ -22,7 +22,6 @@ import {
   type RelatedItem,
 } from "../../../../components/IntlChrome";
 import {
-  cheapestAtLeastGb,
   cheapestCovering,
   cheapestPlan,
   cheapestUnlimited,
@@ -42,6 +41,7 @@ import { esimProductJsonLd } from "../../../../lib/esim-picks";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { JW_ESIM_PLANS_URL, JW_ESIM_RECHECKED, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../../../../lib/japan-wireless";
 
 /**
  * Traditional Chinese edition of /guides/esim/sakura-mobile-review (task jtk-20261211-TR01).
@@ -62,14 +62,20 @@ const LOCALE = "zh-tw" as const;
 const OFFICIAL_CHECKED = dateLabel("2026-10-25", LOCALE);
 const YEN_PRICES_CHECKED = dateLabel("2026-11-09", LOCALE);
 const TRUSTPILOT_CHECKED = dateLabel("2026-11-11", LOCALE);
-const CTR_CHECKED = dateLabel("2026-11-27", LOCALE);
 const CTR_CHECKED_ISO = "2026-11-27";
 const PLANS_CHECKED = dateLabel("2026-11-18", LOCALE);
 const PLANS_CHECKED_ISO = "2026-11-18";
-const OPENING_CHECKED = dateLabel("2026-12-04", LOCALE);
-const OPENING_CHECKED_ISO = "2026-12-04";
+const OPENING_CHECKED_ISO = "2026-12-12";
 const VERDICT_CHECKED = dateLabel("2026-11-27", LOCALE);
 const HOTSPOT_CHECKED_ISO = "2026-11-11";
+// Task jtk-20261212-R01: the same figures the English page re-read on sakuramobile.jp
+// (/travel/esim/, /travel/sim/, /about-us/) on this date, and Japan Wireless from lib/japan-wireless.
+const R01_CHECKED_ISO = "2026-12-12";
+const SAKURA_7 = { cap: "¥4,620", unlimited: "¥5,775", voice: "¥10,340" };
+const SAKURA_14 = { cap: "¥6,930", unlimited: "¥9,240", voice: "¥14,575" };
+const JW_7 = jwEsim5g(7);
+const JW_14 = jwEsim5g(14);
+const yen = (n: number | undefined) => (n ? `¥${n.toLocaleString("en-US")}` : "—");
 
 const SAKURA_ESIM_URL = "https://www.sakuramobile.jp/travel/esim/";
 const TRUSTPILOT_URL = "https://www.trustpilot.com/review/sakuramobile.jp";
@@ -107,12 +113,13 @@ const fromLabel = (p: EsimPlan | null) => (p ? `${formatUsd(p.priceUsd)} / ${pla
 const network = (s: string) => s.replace(/\s*\(\+(\d+) others?\)/, "（另有 $1 家）");
 
 const SIMBYE_FROM = fromLabel(cheapestPlan("simbye"));
-const SIMBYE_UNLIMITED_7 = label(cheapestUnlimited("simbye", 7));
-const AIRALO_UNLIMITED_7 = label(cheapestUnlimited("airalo", 7));
 const FROM = fromLabel(cheapestPlan("sakura"));
-const THIRTY_DAY = label(cheapestAtLeastGb("sakura", 90));
 const AIRALO_FROM = fromLabel(cheapestPlan("airalo"));
-const AIRALO_MONTH = label(cheapestAtLeastGb("airalo", 5));
+// Simbye's "Unlimited" plans (2 GB a day at full speed, then 1 Mbps); Simbye sells 15 days, not 14.
+const simbyeUnl7 = plansFor("simbye").find((p) => p.unlimited && p.days === 7) ?? null;
+const simbyeUnl14 = cheapestCovering("simbye", 14, simbyeUnl7 ?? undefined);
+const simbyeLabel = (p: EsimPlan | null) =>
+  p ? `${formatUsd(p.priceUsd)}${p.days !== 7 && p.days !== 14 ? `（${p.days} 天）` : ""}` : "—";
 
 const sakuraPlans = plansFor("sakura");
 function usdFor(days: number, unlimited: boolean): string {
@@ -175,8 +182,9 @@ const priceRows = [
 ];
 
 const planDiffRows = [
+  { feature: "價格，7 天／14 天（含稅）", unlimited: `${SAKURA_7.unlimited}／${SAKURA_14.unlimited}`, cap: `${SAKURA_7.cap}／${SAKURA_14.cap}` },
   { feature: "網路", unlimited: "au（KDDI）5G", cap: "docomo 5G" },
-  { feature: "高速行動數據", unlimited: "手機本身使用吃到飽", cap: "每天最多 3 GB" },
+  { feature: "高速行動數據", unlimited: "手機本身使用吃到飽，沒有每日上限", cap: "每天最多 3 GB" },
   {
     feature: "用完每日額度後",
     unlimited: "沒有每日額度",
@@ -185,13 +193,14 @@ const planDiffRows = [
   {
     feature: "額度重置時間",
     unlimited: "—",
-    cap: "隔天。Sakura Mobile 的方案說明寫明額度在午夜重置",
+    cap: "每天日本時間午夜",
   },
   {
     feature: "熱點／網路分享",
-    unlimited: "可使用，整趟旅程共用一個額度：1～3 天方案 2 GB、7 天 6 GB、15 天 15 GB、27～31 天 30 GB",
-    cap: "可使用",
+    unlimited: "可使用，整趟旅程共用一個額度：1～3 天方案 2 GB、7 天 6 GB、14 天 13 GB、27～31 天 30 GB",
+    cap: "可使用，未另列熱點額度",
   },
+  { feature: "最長天數", unlimited: "31 天", cap: "90 天" },
   {
     feature: "日本門號",
     unlimited: "否，只提供數據服務",
@@ -225,7 +234,8 @@ const simVsEsimRows = [
 ];
 
 const pickupRows = [
-  { where: "機場櫃檯", detail: "成田、羽田、關西或福岡國際機場", note: "最常見的方式，抵達後領取，搭電車前就能上網" },
+  { where: "機場櫃檯", detail: "成田、羽田、關西或福岡國際機場：關西與福岡是 Sakura Mobile 自營櫃檯，成田與羽田是合作櫃檯", note: "最常見的方式，抵達後領取，搭電車前就能上網" },
+  { where: "Sakura Mobile 新宿辦公室", detail: "東京西新宿（另有福生（橫田）、岩國、佐世保的合作櫃檯）", note: "住在東京市中心的飯店，或語音＋數據方案的當面身分驗證" },
   { where: "您的飯店", detail: "Sakura Mobile 可寄送到日本任何飯店", note: "辦理入住時領取；適合晚到或從沒有櫃檯的機場入境" },
   { where: "附近的郵局", detail: "全國皆可", note: "Sakura Mobile 建議住 Airbnb、不方便收件時使用" },
   { where: "住家地址", detail: "日本全國都能領取，包括住家地址", note: "借住親友家或長期租屋時" },
@@ -316,23 +326,23 @@ const setupSteps = [
 const faqItems: FaqItem[] = [
   {
     q: "Sakura Mobile 可靠嗎？",
-    a: `可靠。Sakura Mobile 由位於東京都新宿區西新宿的公司 Og inc. 經營，自 2014 年起為在日本的旅客與居民提供服務，依其自行統計客戶超過 50 萬人；可用英文申辦、有英文客服、提供 docomo 與 au 方案，並在成田、羽田、關西、福岡機場設有櫃檯（sakuramobile.jp/about-us，2026 年 12 月 4 日確認）。${TRUSTPILOT_CHECKED}確認時，Trustpilot 上有 1,586 則評論、TrustScore 4.8。若是一到兩週只需要行動數據的旅程，它不是便宜的選擇：7 天旅遊 eSIM 為 ¥4,620（每天 3 GB）或 ¥5,775（吃到飽），含稅。`,
+    a: `可靠。Sakura Mobile 由 Og inc. 經營，地址為東京都新宿區西新宿 1-3-13 Zenken Plaza II，表示自 2014 年起已服務超過 50 萬名客戶；申辦與客服都使用英文，提供 docomo 與 au 方案，在關西與福岡機場設有自營櫃檯，成田與羽田則是合作櫃檯（sakuramobile.jp/about-us，${R01_CHECKED_ISO} 確認）。${TRUSTPILOT_CHECKED}確認時，Trustpilot 上有 1,586 則評論、TrustScore 4.8。若是一到兩週只需要行動數據的旅程，它不是便宜的選擇：7 天旅遊 eSIM 為 ${SAKURA_7.cap}（每天 3 GB）或 ${SAKURA_7.unlimited}（吃到飽），含稅。`,
   },
   {
-    q: "Sakura Mobile 多少錢？",
-    a: `以下是 ${PLANS_CHECKED}在 sakuramobile.jp 上標示的含稅價格：附日本門號的月租語音＋數據 SIM 或 eSIM，5 GB 每月 ¥3,278 到 100 GB 每月 ¥12,078；只提供數據服務的方案 ¥2,728～¥11,528，各加開通費 ¥5,500。旅遊 eSIM 每天 3 GB 方案 7 天 ¥4,620、30 天 ¥9,900，吃到飽 ¥5,775、¥14,575。旅遊 SIM 卡 ¥3,850 起，WiFi 分享器租借每天 ¥329 起，家用 WiFi 每月 ¥7,678。`,
+    q: "Sakura Mobile 每天 3GB 還是吃到飽：該選哪個？",
+    a: `用量大就選吃到飽：使用 au（KDDI）5G 網路，沒有每日上限，7 天 ${SAKURA_7.unlimited}、14 天 ${SAKURA_14.unlimited}（含稅），販售 1～31 天，只有熱點有額度（7 天方案 6 GB、14 天 13 GB）。停留較久或要去鄉間就選每天 3 GB：使用 docomo 網路，7 天 ${SAKURA_7.cap}、14 天 ${SAKURA_14.cap}，最長 90 天，當天用完 3 GB 後降到 200 kbps，直到日本時間午夜。${R01_CHECKED_ISO} 於 sakuramobile.jp/travel/esim/ 確認。`,
   },
   {
-    q: "Sakura Mobile 吃到飽真的吃到飽嗎？",
-    a: `手機本身使用是的：吃到飽 eSIM 使用 au（KDDI）5G 網路，沒有每日上限，販售 1～31 天（7 天 ¥5,775，含稅）。限制在熱點使用，依方案天數最多 30 GB。較便宜的 docomo 每天 3 GB 方案不是吃到飽：當天用完 3 GB 後，eSIM 會降速到 200 kbps，直到隔天。${CTR_CHECKED}於 sakuramobile.jp/travel/esim/ 確認。`,
+    q: "Sakura Mobile 和 Japan Wireless：吃到飽哪個比較好？",
+    a: `短期旅程選 Japan Wireless 比較便宜：它的 5G 吃到飽 eSIM 使用 KDDI 網路，7 天 ${yen(JW_7?.yen)}、14 天 ${yen(JW_14?.yen)}，Sakura Mobile 吃到飽則是 ${SAKURA_7.unlimited} 與 ${SAKURA_14.unlimited}，兩者都沒有每日行動數據上限。停留超過一個月（每天 3 GB 方案最長 90 天）、需要實體 SIM 卡，或想透過語音＋數據 eSIM 取得日本門號，選 Sakura Mobile。Japan Wireless 於 ${JW_ESIM_RECHECKED}、Sakura Mobile 於 ${R01_CHECKED_ISO} 確認。`,
   },
   {
-    q: "Sakura Mobile eSIM 和 SIM 卡該選哪個？",
-    a: `大多數旅客選 eSIM：以電子郵件寄送、不需配送，旅遊 eSIM 含稅 ¥1,375 起。如果手機無法使用 eSIM（包括中國、香港、澳門版 iPhone），或想要降速較少的方案，請選 SIM 卡（¥3,850 起，最晚在領取日 3 天前訂購，可在成田、羽田、關西或福岡機場、飯店或郵局領取）：當天用完 3 GB 後，SIM 卡降到 1 Mbps，eSIM 則是 200 kbps。${CTR_CHECKED}於 sakuramobile.jp 確認。`,
+    q: "Sakura Mobile eSIM 有日本門號嗎？",
+    a: `行動數據 eSIM 沒有：每天 3 GB 與吃到飽 eSIM 都只提供數據服務。每天 3 GB 語音＋數據 eSIM（au）附日本門號、簡訊，以及 1～10 天方案最多 120 分鐘的國內通話（61～90 天為 480 分鐘），7 天 ${SAKURA_7.voice}、14 天 ${SAKURA_14.voice}（含稅），但開始使用前須在機場櫃檯或新宿辦公室當面身分驗證。居民可用月租語音＋數據 SIM 或 eSIM 取得 070/080/090 門號。${R01_CHECKED_ISO} 於 sakuramobile.jp 確認。`,
   },
   {
-    q: "Sakura Mobile 有日本門號嗎？",
-    a: `只有語音＋數據方案有。月租語音＋數據 SIM 或 eSIM 提供一般的 070、080 或 090 門號，Sakura Mobile 表示可用來開銀行帳戶與租屋；國內通話每 30 秒 16.5 日圓。旅遊每天 3 GB 語音＋數據 eSIM 附門號，最長的方案有最多 480 分鐘國內通話，但開始使用前須到櫃檯當面身分驗證。旅遊行動數據 eSIM 與 SIM 卡只提供數據服務。${PLANS_CHECKED}於 sakuramobile.jp 確認。`,
+    q: "Sakura Mobile SIM 卡在哪裡領取？",
+    a: `可在成田、羽田、關西或福岡國際機場、Sakura Mobile 新宿辦公室、您的飯店、附近郵局或住家地址領取；最晚在領取日 3 天前訂購，SIM 卡用完不需歸還。行動數據 eSIM 以電子郵件寄送，不需領取。${R01_CHECKED_ISO} 於 sakuramobile.jp/travel/sim/ 確認。`,
   },
 ];
 
@@ -548,12 +558,52 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <h2 className={styles.sectionTitle}>Sakura Mobile 可靠嗎？</h2>
           <p className={styles.bodyText}>
-            可靠。Sakura Mobile 由東京都新宿區西新宿的公司 Og inc. 經營，表示自 2014 年起已為超過 50 萬名旅客與居民提供服務，全程使用英文。
-            它販售日本兩大網路 docomo 與 au 的方案，在四座機場設有駐點人員的櫃檯，自家介紹頁面引用 Trustpilot 1,500 則以上評論、4.8★ 評分（
+            可靠。Sakura Mobile 是東京公司的服務，由新宿區西新宿的 Og inc. 經營，表示自 2014 年起已服務超過 50 萬名客戶。問題在價格而不是可信度：一到兩週只需要行動數據的旅程，它比只提供數據服務的 eSIM 貴。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <tbody>
+                  <tr>
+                    <td className={styles.ftFeature}>結論</td>
+                    <td className={styles.ftEsim}>
+                      <strong>可靠：在東京登記的業者，有辦公室、機場櫃檯與英文客服。</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>經營公司</td>
+                    <td className={styles.ftSim}>Og inc.，東京都新宿區西新宿 1-3-13 Zenken Plaza II 6F（郵遞區號 160-0023）</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>營運年數</td>
+                    <td className={styles.ftSim}>2014 年起，依其自行統計客戶超過 50 萬人</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>網路</td>
+                    <td className={styles.ftSim}>旅遊方案使用 docomo 與 au（KDDI）；全部商品涵蓋 docomo、au 與 SoftBank</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>客服</td>
+                    <td className={styles.ftSim}>申辦、方案管理與技術支援皆使用英文；關西與福岡機場有自營櫃檯，成田與羽田為合作櫃檯，另有新宿辦公室；接受海外發行的信用卡</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>評論</td>
+                    <td className={styles.ftSim}>
+                      Trustpilot TrustScore 4.8，共 1,586 則評論（
+                      <a href={TRUSTPILOT_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>trustpilot.com</a>
+                      ，{TRUSTPILOT_CHECKED}確認）
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            最近確認：{R01_CHECKED_ISO}，{" "}
             <a href={SAKURA_ABOUT_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
               sakuramobile.jp/about-us
             </a>
-            ，{OPENING_CHECKED}確認）。問題在價格而不是可信度：一到兩週只需要行動數據的旅程，它比只提供數據服務的 eSIM 貴。
+            。
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile eSIM 和 SIM 卡該選哪個？</h2>
           <p className={styles.bodyText}>
@@ -587,9 +637,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
         <EsimVerdictBox route={ROUTE} locale="zh-tw" />
 
         <p className={styles.bodyText}>
-          <strong>Sakura Mobile 比較適合停留數週到一個月的旅客與長期居民，而不是一週的旅程：</strong>旅遊 eSIM <strong>¥1,375</strong> 起，
-          但 7 天每天 3 GB（docomo，用完 3 GB 後 200 kbps）為 <strong>¥4,620</strong>，吃到飽（au，沒有每日上限，熱點最多 30 GB，販售 1～31 天）為{" "}
-          <strong>¥5,775</strong>，皆含稅。停留三個月以上，附日本門號的月租 SIM 或 eSIM 更划算（sakuramobile.jp，{CTR_CHECKED}確認）。
+          <strong>Sakura Mobile eSIM 有兩種行動數據方案：docomo 每天 3 GB，7 天 {SAKURA_7.cap}（14 天 {SAKURA_14.cap}）；au 吃到飽，7 天 {SAKURA_7.unlimited}（14 天 {SAKURA_14.unlimited}），皆含稅。</strong>短期旅程想用最便宜、沒有每日上限的行動數據，Japan Wireless 的 5G 吃到飽 eSIM 7 天 {yen(JW_7?.yen)}；需要日本門號（語音＋數據 eSIM）、實體 SIM 卡，或停留超過一個月（每天 3 GB 最長 90 天），就選 Sakura Mobile（sakuramobile.jp {R01_CHECKED_ISO}、japan-wireless.com {JW_ESIM_RECHECKED} 確認）。
         </p>
         <p className={styles.bodyText}>
           <strong>Sakura Mobile</strong> 是同時販售短期旅遊方案（<strong>Sakura Mobile eSIM</strong> <strong>7 天 ¥4,620</strong> 起，或 SIM 卡
@@ -683,10 +731,9 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>方案類型</span>
-          <h2 className={styles.sectionTitle}>吃到飽還是每天 3 GB：該選哪個 Sakura Mobile 方案？</h2>
+          <h2 className={styles.sectionTitle}>Sakura Mobile 每天 3GB 還是吃到飽：該選哪個？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            這是網路不同的兩項商品，不是同一商品的不同容量。吃到飽方案使用 au（KDDI）網路，手機本身使用沒有每日上限；每天 3 GB 方案使用 docomo 網路，
-            當天超過 3 GB 就會降速，隔天恢復全速。以下內容全部在 {OFFICIAL_CHECKED}從 Sakura Mobile 的方案頁面確認。
+            整天看影片、用導航、視訊通話，選吃到飽（7 天 {SAKURA_7.unlimited}）；停留超過 31 天或要去鄉間用 docomo 網路，選每天 3 GB（7 天 {SAKURA_7.cap}）。這是網路不同的兩項商品，不是同一商品的不同容量：吃到飽使用 au（KDDI），手機本身沒有每日上限；每天 3 GB 使用 docomo，用完 3 GB 後降到 200 kbps，直到日本時間午夜。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -694,11 +741,16 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
                 <thead>
                   <tr>
                     <th></th>
-                    <th>吃到飽</th>
-                    <th>每天 3 GB</th>
+                    <th>吃到飽（au）</th>
+                    <th>每天 3 GB（docomo）</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.ftFeature}>適合</td>
+                    <td className={styles.ftEsim}><strong>31 天以內、每天大量使用</strong></td>
+                    <td className={styles.ftEsim}><strong>用量少、要用 docomo 的鄉間涵蓋，或停留 32～90 天</strong></td>
+                  </tr>
                   {planDiffRows.map((row) => (
                     <tr key={row.feature}>
                       <td className={styles.ftFeature}>{row.feature}</td>
@@ -709,6 +761,18 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
                 </tbody>
               </table>
             </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近確認：{R01_CHECKED_ISO}，{" "}
+            <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
+              sakuramobile.jp/travel/esim/
+            </a>
+            （價格含稅；熱點額度取自同一頁面的方案清單）。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow" data-placement="sakura-review-plan-table">
+              申辦 Sakura Mobile eSIM →
+            </a>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             實際選擇：要去鄉間，或每天 3 GB 已經足夠且想用 docomo 網路，選<strong>每天 3 GB</strong>。整天看影片、用導航、視訊通話，或想在出發前於家中安裝、
@@ -753,7 +817,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            最近確認：{CTR_CHECKED_ISO}（7、10、30 天；另有 14 天每天 3 GB ¥6,930、吃到飽 ¥9,240），{" "}
+            最近確認：{R01_CHECKED_ISO}（7、10、30 天；另有 14 天每天 3 GB {SAKURA_14.cap}、吃到飽 {SAKURA_14.unlimited}），{" "}
             <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
               Sakura Mobile 旅遊 eSIM 頁面
             </a>
@@ -790,9 +854,12 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>通話與簡訊</span>
-          <h2 className={styles.sectionTitle}>Sakura Mobile 有日本門號嗎？</h2>
+          <h2 className={styles.sectionTitle}>Sakura Mobile eSIM 有日本門號嗎？</h2>
           <p className={styles.bodyText}>
-            有，兩項商品附門號：給居民的月租<strong>語音＋數據 SIM 或 eSIM</strong>，以及給旅客的旅遊<strong>每天 3 GB 語音＋數據 eSIM</strong>。
+            行動數據 eSIM 沒有，只有旅遊每天 3 GB 語音＋數據 eSIM（7 天 {SAKURA_7.voice}、14 天 {SAKURA_14.voice}，含稅，須當面身分驗證）與月租方案附門號（{R01_CHECKED_ISO} 確認）。
+          </p>
+          <p className={styles.bodyText}>
+            附門號的是兩項商品：給居民的月租<strong>語音＋數據 SIM 或 eSIM</strong>，以及給旅客的旅遊<strong>每天 3 GB 語音＋數據 eSIM</strong>。
             月租方案提供一般的 070、080 或 090 門號，Sakura Mobile 表示可用來開銀行帳戶與租屋；每月 ¥3,278 起，國內通話每 30 秒 16.5 日圓，
             在日本接聽免費（{PLANS_CHECKED}確認）。和其他取得日本門號的方式比較，請見{" "}
             <Link href="/guides/esim/japan-phone-number-for-foreigners" className={tools.inlineLink}>外國人的日本門號（英文）</Link>。
@@ -953,7 +1020,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>領取</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile SIM 卡在哪裡領取？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            可在<strong>成田、羽田、關西或福岡</strong>機場櫃檯、您的飯店、附近郵局或住家地址領取，Sakura Mobile 可寄送到日本全國。
+            可在<strong>成田、羽田、關西或福岡</strong>機場櫃檯、Sakura Mobile 新宿辦公室、您的飯店、附近郵局或住家地址領取，Sakura Mobile 可寄送到日本全國。
             最晚在<strong>領取日 3 天前</strong>訂購，用完後也不需要寄回。
           </p>
           <div className={styles.tableWrap}>
@@ -967,6 +1034,12 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.ftFeature}>怎麼選</td>
+                    <td className={styles.ftEsim} colSpan={2}>
+                      <strong>從成田、羽田、關西或福岡入境 → 機場櫃檯；其他情況 → 寄到飯店。</strong>
+                    </td>
+                  </tr>
                   {pickupRows.map((row) => (
                     <tr key={row.where}>
                       <td className={styles.ftFeature}>{row.where}</td>
@@ -979,7 +1052,11 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            領取方式於 {OFFICIAL_CHECKED}從 Sakura Mobile SIM 卡頁面確認。WiFi 分享器也以同樣方式領取與歸還。
+            最近確認：{R01_CHECKED_ISO}，{" "}
+            <a href={SAKURA_SIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>
+              sakuramobile.jp/travel/sim/
+            </a>{" "}
+            與 /about-us/。WiFi 分享器也以同樣方式領取與歸還。
           </p>
         </section>
 
@@ -1039,102 +1116,100 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           </div>
         </section>
 
+        {/* R01 (12 Dec 2026): the English page's table 2, Sakura Mobile against Japan Wireless, Klook and Simbye at 7 and 14 days. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
-          <h2 className={styles.sectionTitle}>Sakura Mobile、Klook eSIM、Simbye 與 Airalo：該買哪個？</h2>
+          <h2 className={styles.sectionTitle}>Sakura Mobile 和 Japan Wireless：吃到飽哪個比較好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            短期、只需要行動數據的旅程，選三個 eSIM 之一：Simbye {SIMBYE_FROM} 起、Airalo {AIRALO_FROM} 起，Sakura Mobile 則是 {FROM} 起。
-            四家之中，只有 Sakura Mobile 有實體 SIM 卡、機場櫃檯、在日本的英文當面協助與日本門號，價格差距就是為了這些。一個月的 Airalo 行動數據{" "}
-            {AIRALO_MONTH} 起，Sakura Mobile 則是 {THIRTY_DAY}。Klook 價格依日期變動，因此不列出。
+            短期旅程選 Japan Wireless：它的 5G 吃到飽 eSIM 7 天 {yen(JW_7?.yen)}、14 天 {yen(JW_14?.yen)}，Sakura Mobile 則是 {SAKURA_7.unlimited} 與 {SAKURA_14.unlimited}，兩者都沒有每日行動數據上限。停留超過一個月、需要 SIM 卡或日本門號，選 Sakura Mobile；每日高速額度就夠用的話，Simbye 與 Klook 更便宜。Klook 價格依日期變動，因此不列出。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
+                    <th>eSIM</th>
+                    <th>7 天</th>
+                    <th>14 天</th>
+                    <th>每日高速上限</th>
+                    <th>網路</th>
+                    <th>日本門號</th>
+                    <th>取得方式</th>
                     <th></th>
-                    <th>Sakura Mobile</th>
-                    <th>{KLOOK_NAME}</th>
-                    <th>Simbye</th>
-                    <th>Airalo</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className={styles.ftFeature}>適合</td>
-                    <td className={styles.ftEsim}>一個月以上、需要日本門號，或手機需要 SIM 卡</td>
-                    <td className={styles.ftSim}>已經在 Klook 購買日本門票或交通票</td>
-                    <td className={styles.ftSim}>短期只需要行動數據，有 {SIMBYE_DISCOUNT_PERCENT}% 折扣碼</td>
-                    <td className={styles.ftSim}>短期旅程，且已經在用 Airalo App</td>
+                    <td className={styles.ftFeature}>怎麼選</td>
+                    <td className={styles.ftEsim} colSpan={7}>
+                      <strong>長期停留或需要門號 = Sakura Mobile／短期吃到飽 = Japan Wireless／最便宜 = Simbye 或 Klook。</strong>
+                    </td>
                   </tr>
                   <tr>
-                    <td className={styles.ftFeature}>最便宜方案</td>
-                    <td className={styles.ftEsim}>{FROM}</td>
+                    <td className={styles.ftFeature}>Sakura Mobile 吃到飽</td>
+                    <td className={styles.tdPrice}>{SAKURA_7.unlimited}</td>
+                    <td className={styles.tdPrice}>{SAKURA_14.unlimited}</td>
+                    <td className={styles.ftSim}>無（熱點依方案 6 GB／13 GB）；每天 3 GB 方案最長 90 天</td>
+                    <td className={styles.ftSim}>au（KDDI）5G；每天 3 GB 為 docomo</td>
+                    <td className={styles.ftSim}>只有語音＋數據 eSIM 有（{SAKURA_7.voice}／{SAKURA_14.voice}）</td>
+                    <td className={styles.ftSim}>電子郵件連結，或在機場、飯店、郵局領取 SIM 卡</td>
+                    <td>
+                      <a href={SAKURA_AFFILIATE} className={styles.tdLink} target="_blank" rel="noopener noreferrer nofollow" data-placement="sakura-review-compare-sakura">
+                        申辦 Sakura Mobile →
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>Japan Wireless 5G 吃到飽</td>
+                    <td className={styles.tdPrice}>{yen(JW_7?.yen)}</td>
+                    <td className={styles.tdPrice}>{yen(JW_14?.yen)}</td>
+                    <td className={styles.ftSim}>無（極大量使用時適用公平使用政策；熱點每天 1 GB）</td>
+                    <td className={styles.ftSim}>KDDI 5G</td>
+                    <td className={styles.ftSim}>否，只提供數據服務</td>
+                    <td className={styles.ftSim}>購買後立即取得 QR Code</td>
+                    <td>
+                      <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="sakura-review-compare-jw">
+                        Japan Wireless eSIM →
+                      </a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.ftFeature}>{KLOOK_NAME}</td>
                     <td className={tools.tdMuted}>{KLOOK_PRICE_UNKNOWN}</td>
-                    <td className={styles.ftSim}>{SIMBYE_FROM}</td>
-                    <td className={styles.ftSim}>{AIRALO_FROM}</td>
-                  </tr>
-                  <tr>
-                    <td className={styles.ftFeature}>吃到飽，7 天</td>
-                    <td className={styles.ftEsim}>¥5,775（{usdFor(7, true)}）</td>
                     <td className={tools.tdMuted}>{KLOOK_PRICE_UNKNOWN}</td>
-                    <td className={styles.ftSim}>{SIMBYE_UNLIMITED_7}</td>
-                    <td className={styles.ftSim}>{AIRALO_UNLIMITED_7}</td>
-                  </tr>
-                  <tr>
-                    <td className={styles.ftFeature}>日本門號</td>
-                    <td className={styles.ftEsim}>語音＋數據（旅遊或月租）有；行動數據方案沒有</td>
-                    <td className={styles.ftSim}>否，只提供數據服務</td>
-                    <td className={styles.ftSim}>否，只提供數據服務</td>
-                    <td className={styles.ftSim}>否，只提供數據服務</td>
-                  </tr>
-                  <tr>
-                    <td className={styles.ftFeature}>取得方式</td>
-                    <td className={styles.ftEsim}>eSIM 以電子郵件連結取得，SIM 卡在機場、飯店或郵局領取</td>
-                    <td className={styles.ftSim}>以 QR Code 憑證取得 eSIM</td>
-                    <td className={styles.ftSim}>只有 eSIM</td>
-                    <td className={styles.ftSim}>只有 eSIM</td>
-                  </tr>
-                  <tr>
-                    <td className={styles.ftFeature}>網路</td>
-                    <td className={styles.ftEsim}>docomo（每天 3 GB、月租）或 au（吃到飽）</td>
+                    <td className={styles.ftSim}>吃到飽方案：每天 10 GB，之後 128 kbps</td>
                     <td className={styles.ftSim}>SoftBank 5G（按日計費方案）／IIJ（Docomo）4G LTE（總量型方案）</td>
-                    <td className={styles.ftSim}>{network(getProvider("simbye").network)}</td>
-                    <td className={styles.ftSim}>{network(getProvider("airalo").network)}</td>
+                    <td className={styles.ftSim}>否，只提供數據服務</td>
+                    <td className={styles.ftSim}>QR Code 憑證</td>
+                    <td>
+                      <KlookLink href={KLOOK_ESIM_URL} className={styles.tdLink} target="_blank" rel={KLOOK_REL}>
+                        Klook eSIM →
+                      </KlookLink>
+                    </td>
                   </tr>
                   <tr>
-                    <td className={styles.ftFeature}>客服</td>
-                    <td className={styles.ftEsim}>日本的英文客服團隊，以及機場櫃檯與新宿辦公室的當面協助</td>
-                    <td className={styles.ftSim}>線上，透過 Klook</td>
-                    <td className={styles.ftSim}>線上</td>
-                    <td className={styles.ftSim}>線上，在 App 內</td>
+                    <td className={styles.ftFeature}>Simbye 吃到飽</td>
+                    <td className={styles.tdPrice}>{simbyeLabel(simbyeUnl7)}</td>
+                    <td className={styles.tdPrice}>{simbyeLabel(simbyeUnl14)}</td>
+                    <td className={styles.ftSim}>每天 2 GB 全速，之後 1 Mbps</td>
+                    <td className={styles.ftSim}>{network(getProvider("simbye").network)}</td>
+                    <td className={styles.ftSim}>否，只提供數據服務</td>
+                    <td className={styles.ftSim}>只有 eSIM；折扣碼 {SIMBYE_DISCOUNT_CODE} 折 {SIMBYE_DISCOUNT_PERCENT}%</td>
+                    <td>
+                      <a href={esimLink("simbye")} className={styles.tdLink} target="_blank" rel="sponsored nofollow noopener">
+                        Simbye eSIM →
+                      </a>
+                    </td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            最近確認：Sakura Mobile 欄為 {PLANS_CHECKED_ISO}（
-            <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>sakuramobile.jp/travel/esim/</a>
-            ）。美元價格取自每天確認價格，{pricesCheckedAt}確認；Klook 商品規格於 {KLOOK_SPECS_CHECKED}確認。所有日本 eSIM 的排名請見{" "}
-            <Link href="/zh-tw/guides/esim/best-esim-japan" className={tools.inlineLink}>日本網卡推薦</Link>。
+            最近確認：Sakura Mobile 為 {R01_CHECKED_ISO}（<a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>sakuramobile.jp/travel/esim/</a>，含稅）；Japan Wireless 為 {JW_ESIM_RECHECKED}（<a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>japan-wireless.com/esim/choosePlan</a>，日圓為頁面標示）；Simbye 美元價格取自其價格資料，{pricesCheckedAt}確認（Simbye 賣 15 天，沒有 14 天）；Klook 商品規格於 {KLOOK_SPECS_CHECKED}確認。完整排名請見 <Link href="/zh-tw/guides/esim/best-esim-japan" className={tools.inlineLink}>日本網卡推薦</Link>，Japan Wireless 的方案請見 <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM 評測（英文）</Link>。
           </p>
-
-          <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
-            <a href={esimLink("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-              查看 Simbye eSIM →
-            </a>
-            <KlookLink href={KLOOK_ESIM_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-              查看 Klook eSIM 價格 →
-            </KlookLink>
-            <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
-              申辦 Sakura Mobile →
-            </a>
-          </div>
           <p className={styles.bodyText} style={{ marginTop: "0.9rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>短期旅程、只需要行動數據？</strong>請看 Klook eSIM：和您已經在 Klook 購買的門票與交通票一起結帳，抵達後也不需要領取任何東西。
-            <strong>需要日本門號、實體 SIM，或要在日本停留一個月以上？</strong>那就是 Sakura Mobile，多付的費用買到的是 Klook 與 Airalo 沒有賣的東西。
-            這裡不列 Klook 價格：Klook 價格依日期變動（商品頁面 {KLOOK_CHECKED}確認），請在商品頁面上與上方金額比較。
+            <strong>短期旅程、只需要行動數據？</strong>不要每日上限選 Japan Wireless，每日額度夠用就選 Simbye 或 Klook eSIM。<strong>需要日本門號、實體 SIM，或要在日本停留一個月以上？</strong>那就是 Sakura Mobile，多付的費用買到的是其他三家沒有賣的東西。已經在用 Airalo App 的讀者可參考：Airalo {AIRALO_FROM} 起，Sakura Mobile 則是 {FROM} 起。Klook 價格依日期變動（商品頁面 {KLOOK_CHECKED}確認）。
           </p>
         </section>
 

@@ -531,7 +531,12 @@ export default function JapanHomeInternetForForeignersPage({ updated }: { update
             <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
               Sakura Mobile review
             </Link>
-            .
+            . Its travel side — the{" "}
+            <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sakura Mobile eSIM
+            </Link>{" "}
+            at ¥4,620 for 7 days on 3 GB/day or ¥5,775 unlimited (sakuramobile.jp, 12 Dec 2026) — is compared
+            there with Japan Wireless, Klook and Simbye.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.4rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {LAST_CHECKED_ISO}. Official pages: www.sakuramobile.jp/monthly/home-internet/,

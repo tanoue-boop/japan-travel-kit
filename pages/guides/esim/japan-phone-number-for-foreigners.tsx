@@ -539,7 +539,13 @@ export default function JapanPhoneNumberForForeignersPage({ updated }: { updated
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={{ color: "var(--text)", fontWeight: 600 }}>
               SIM card vs eSIM
             </Link>{" "}
-            is the version of this comparison for a two-week trip.
+            is the version of this comparison for a two-week trip. Only one Sakura Mobile eSIM carries a
+            number: the{" "}
+            <Link href="/guides/esim/sakura-mobile-review" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Sakura Mobile eSIM review
+            </Link>{" "}
+            sets the Voice+Data eSIM (¥10,340 for 7 days, ID check at a counter) against the data-only 3 GB/day
+            and Unlimited plans (sakuramobile.jp, 12 Dec 2026).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <a href={SAKURA_AFFILIATE} target="_blank" rel={SAKURA_REL} className={styles.pickCta}>
