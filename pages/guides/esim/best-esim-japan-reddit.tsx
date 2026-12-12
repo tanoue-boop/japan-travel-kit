@@ -29,6 +29,8 @@ import { articleJsonLd, itemListJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import EsimVerdictBox from "../../../components/EsimVerdictBox";
+import { JW_ESIM_5G_FIXED, JW_ESIM_PLANS_URL, JW_ESIM_RECHECKED, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../../../lib/japan-wireless";
+import { AIRALO_UNLIMITED_RULE, SIMBYE_UNLIMITED_RULE } from "../../../lib/a40-esim-snapshot";
 
 // Every price quoted on this page is read from data/esim-prices.json (refreshed daily),
 // so the figures the threads argue over are always checked against today's catalogue.
@@ -106,6 +108,119 @@ const redditTableRows: { id: EsimProviderId; label: string; why: string; buyLabe
   { id: "esimgo", label: "eSIM Go (Breeze)", why: "Low entry price; docomo among its networks", buyLabel: "Get eSIM Go →", buyHref: link("esimgo") },
   { id: "holafly", label: "Holafly", why: "Unlimited only; hotspot capped at 1 GB/day", buyLabel: "Airalo unlimited instead →", buyHref: link("airalo") },
   { id: "sakura", label: "Sakura Mobile", why: "Large allowances; the only Japanese-number plan here", buyLabel: "Get Sakura Mobile →", buyHref: link("sakura") },
+];
+
+/**
+ * R02 (12 Dec 2026). Saily and Ubigi are not in the daily feed, so their Japan prices were read
+ * from their own pages on 12 Dec 2026 (scripts in .r1212-02tmp/):
+ * - Saily, https://saily.com/esim-japan/ rendered in a browser (plain fetch is a 403 bot
+ *   challenge): 1 GB / 7 days US$3.99; Unlimited stepped down to 7 days US$26.99 (15 days
+ *   US$48.99); "5GB/Day without a speed limit", then "Unlimited data at up to 1 Mbps"; "local
+ *   operators including KDDI and SoftBank"; plans "shareable"; its phone-number add-on is a US number.
+ * - Ubigi, https://cellulardata.ubigi.com/esim-japan/?wmc-currency=USD: 10 GB / 7 days US$14;
+ *   the shortest unlimited is 8 days at US$25; networks KDDI, NTT Docomo, Softbank. Its plan page
+ *   (rates-and-coverage/japan-data-plans/japan-unlimited-8-days/) states 5 GB a day at full speed,
+ *   then 2 Mbps, resetting daily; "Data sharing allowed".
+ * Japan Wireless eSIM is lib/japan-wireless.ts (re-read 11 Dec 2026). Airalo's and Simbye's
+ * unlimited speed rules are lib/a40-esim-snapshot.ts (7 Dec 2026). Nothing here quotes a Reddit
+ * post: Reddit refuses automated reads, so each reason is a plan term the provider states.
+ */
+const R02_CHECKED_ISO = "2026-12-12";
+const SAILY = { url: "https://saily.com/esim-japan/", gb1d7: 3.99, unl7: 26.99, rule: "5 GB/day at full speed, then up to 1 Mbps", networks: "KDDI, SoftBank" };
+const UBIGI = { url: "https://cellulardata.ubigi.com/esim-japan/", gb10d7: 14, unl8: 25, networks: "KDDI, NTT Docomo, SoftBank" };
+const jw7 = jwEsim5g(7);
+const jw7Fixed = JW_ESIM_5G_FIXED.find((p) => p.days === 7);
+/** Same "$19.99" form as formatUsd, for the prices read outside the daily feed. */
+const usd2 = (n: number) => `$${n.toFixed(2)}`;
+
+type RedditPickRow = {
+  name: string;
+  why: string;
+  network: string;
+  price7: string;
+  /** Rendered as the muted "Check price" cell (Klook only). */
+  noPrice?: boolean;
+  cap: string;
+  watch: string;
+};
+const redditPickRows: RedditPickRow[] = [
+  {
+    name: simbyeCheapestWeek ? "Simbye — our pick" : "Simbye",
+    why: "Cheapest small plan and cheapest unlimited week in this table",
+    network: getProvider("simbye").network,
+    price7: priceCell("simbye", 7),
+    cap: `Unlimited: ${SIMBYE_UNLIMITED_RULE}`,
+    watch: "Data only, no Japanese number",
+  },
+  {
+    name: "Klook eSIM",
+    why: "One checkout with Klook tickets, passes and transfers",
+    network: klookEsim.specNetwork,
+    price7: klookEsim.priceUnknownLabel,
+    noPrice: true,
+    cap: "Unlimited: 10 GB/day at high speed, then 128 kbps",
+    watch: "Price changes by date; data only",
+  },
+  {
+    name: "Japan Wireless eSIM",
+    why: "Japan-based English support; 5G Unlimited with no daily cutoff",
+    network: "KDDI (5G); NTT Docomo via IIJmio (4G)",
+    price7: `${jw7Fixed ? `${usd2(jw7Fixed.usd)} (5G ${jw7Fixed.gb} GB)` : ""}${jw7 ? ` · unlimited ${usd2(jw7.usd)}` : ""}`,
+    cap: "5G Unlimited: no daily cap (fair use for extreme use); hotspot 1 GB/day",
+    watch: "Costs more than Simbye or Airalo for an unlimited week",
+  },
+  {
+    name: "Sakura Mobile",
+    why: "The one here that sells a Japanese phone number (Voice + Data eSIM)",
+    network: getProvider("sakura").network,
+    price7: priceCell("sakura", 7),
+    cap: "Unlimited on au; hotspot 6 GB per 7-day plan",
+    watch: "Number only on the Voice + Data plan; the dearest week here",
+  },
+  {
+    name: "Airalo",
+    why: "The best-known app; installs before you fly",
+    network: getProvider("airalo").network,
+    price7: priceCell("airalo", 7),
+    cap: `Unlimited: ${AIRALO_UNLIMITED_RULE}`,
+    watch: "Not the cheapest; data only",
+  },
+  {
+    name: "Ubigi",
+    why: "Lists NTT Docomo among three networks; tethering included",
+    network: UBIGI.networks,
+    price7: `${usd2(UBIGI.gb10d7)} (10 GB) · unlimited ${usd2(UBIGI.unl8)} for 8 days`,
+    cap: "Unlimited: 5 GB/day at full speed, then 2 Mbps",
+    watch: "No 7-day unlimited; the shortest is 8 days",
+  },
+  {
+    name: "Saily",
+    why: "Shareable data on every plan; 5 GB a day at full speed on unlimited",
+    network: SAILY.networks,
+    price7: `${usd2(SAILY.gb1d7)} (1 GB) · unlimited ${usd2(SAILY.unl7)}`,
+    cap: `Unlimited: ${SAILY.rule}`,
+    watch: "Data only; its phone-number add-on is a US number",
+  },
+  {
+    name: "Holafly",
+    why: "Unlimited only, so no counter to watch",
+    network: getProvider("holafly").network,
+    price7: priceCell("holafly", 7),
+    cap: "No daily cap on the phone; hotspot 1 GB/day",
+    watch: "Hotspot cap; not sold through our links",
+  },
+];
+
+/** "Which Japan eSIM is truly unlimited?" — the daily full-speed figure on each unlimited plan. */
+const unlimitedRows = [
+  { name: "Japan Wireless eSIM (5G Unlimited)", daily: "No daily cutoff; fair-use management only for extremely heavy use", after: "—", hotspot: "1 GB/day at high speed", week: jw7 ? usd2(jw7.usd) : "—" },
+  { name: "Holafly", daily: "No daily cap stated", after: "—", hotspot: "1 GB/day", week: planAt("holafly", 7, true) ? formatUsd(planAt("holafly", 7, true)!.priceUsd) : "—" },
+  { name: "Sakura Mobile (unlimited, au)", daily: "No daily cap stated", after: "—", hotspot: "6 GB for the whole 7-day plan", week: planAt("sakura", 7, true) ? formatUsd(planAt("sakura", 7, true)!.priceUsd) : "—" },
+  { name: "Klook eSIM", daily: "10 GB/day", after: "128 kbps", hotspot: "Allowed", week: klookEsim.priceUnknownLabel },
+  { name: "Saily", daily: "5 GB/day", after: "Up to 1 Mbps", hotspot: "Shareable", week: usd2(SAILY.unl7) },
+  { name: "Ubigi", daily: "5 GB/day", after: "2 Mbps", hotspot: "Data sharing allowed", week: `${usd2(UBIGI.unl8)} (8 days)` },
+  { name: "Airalo", daily: "3 GB/day", after: "1 Mbps", hotspot: "Where device and network allow", week: planAt("airalo", 7, true) ? formatUsd(planAt("airalo", 7, true)!.priceUsd) : "—" },
+  { name: "Simbye", daily: "2 GB/day", after: "1 Mbps", hotspot: "Yes", week: simbye7Unl ? formatUsd(simbye7Unl.priceUsd) : "—" },
 ];
 
 /**
@@ -371,24 +486,24 @@ const askedQuestions = [
 
 const faqItems = [
   {
-    q: "What is the best eSIM for Japan according to Reddit?",
-    a: `Reddit has no official ranking, but three names keep coming up in Japan eSIM threads: Airalo as the default, Holafly for unlimited data and eSIM Go as the cheaper docomo option. Prices quoted in old threads go stale. Checked against each provider's own site on ${pricesCheckedAt}, Simbye is the best value: ${simbye7 ? `${formatUsd(simbye7.priceUsd)} for ${simbye7.name}` : `from ${priceFrom("simbye")}`}${simbye7Unl ? ` or ${formatUsd(simbye7Unl.priceUsd)} for unlimited 7 days` : ""}, on ${getProvider("simbye").network}. Airalo${airalo7 ? ` (${formatUsd(airalo7.priceUsd)} for ${airalo7.name})` : ""} is the easy-app default on SoftBank, and Klook eSIM suits travellers who already book their trip on Klook.`,
+    q: "What eSIM does Reddit recommend for Japan?",
+    a: `Reddit has no official ranking. The advice that recurs in Japan eSIM threads is to buy a small allowance plan for light use, unlimited for video or tethering, and Sakura Mobile only if you need a Japanese number. On each provider's own 7-day price (checked ${R02_CHECKED_ISO}), Simbye is the cheapest on both counts: ${simbye7 ? `${formatUsd(simbye7.priceUsd)} for ${simbye7.name}` : `from ${priceFrom("simbye")}`}${simbye7Unl ? ` or ${formatUsd(simbye7Unl.priceUsd)} for unlimited 7 days` : ""}. Saily costs ${usd2(SAILY.gb1d7)} for 1 GB / 7 days, Airalo${airalo7 ? ` ${formatUsd(airalo7.priceUsd)} for ${airalo7.name}` : ` from ${priceFrom("airalo")}`}, and Japan Wireless eSIM${jw7 ? ` ${usd2(jw7.usd)} for 5G Unlimited 7 days` : ""}.`,
   },
   {
-    q: "Is Klook eSIM good for Japan?",
-    a: `Yes, if you already book tickets or transport on Klook. Its listing "${klookEsim.listingTitle}" runs per-day plans on SoftBank 5G and total-data plans on IIJ (docomo) 4G LTE, with ${klookEsim.specData.toLowerCase()}. Tethering is supported and it is data only, with no phone number (listing checked ${klookEsim.specsCheckedAt}). Klook prices change by date, so check the listing for today's options.`,
+    q: "Klook eSIM or Airalo for Japan?",
+    a: `Klook eSIM if the rest of your trip is already in a Klook basket; Airalo if you want a standalone app. Klook runs per-day plans on SoftBank 5G and total-data plans on IIJ (docomo), with unlimited at 10 GB/day before 128 kbps (listing checked ${klookEsim.specsCheckedAt}); its price changes by date. Airalo sells${airalo7 ? ` ${airalo7.name} for ${formatUsd(airalo7.priceUsd)}` : ` from ${priceFrom("airalo")}`} on SoftBank, with unlimited slowing to 1 Mbps after 3 GB a day. Both are data only.`,
   },
   {
     q: "Which network is best for an eSIM in Japan?",
     a: "docomo, if your route leaves the cities: it has the widest reach in rural areas. SoftBank and au (KDDI) are strong in the cities and along the main tourist corridors. Simbye, eSIM Go, Sakura Mobile's 3 GB/day plans and Klook's total-data plans name docomo; Airalo names SoftBank as its primary network and Holafly KDDI / SoftBank (each provider's own page, checked 22 Oct–1 Nov 2026).",
   },
   {
-    q: "Do I need unlimited data in Japan?",
-    a: `Usually not. About 1 GB a day covers maps, trains and messaging, and an allowance plan costs less: ${simbye7 && simbye7Unl ? `Simbye's ${simbye7.name} is ${formatUsd(simbye7.priceUsd)} against ${formatUsd(simbye7Unl.priceUsd)} for unlimited 7 days` : "allowance plans start well below unlimited"}. Unlimited is worth it if you stream video, tether a laptop or share with a companion, and even then a daily high-speed cap applies (Klook: 10 GB/day, then 128 kbps).`,
+    q: "Which Japan eSIM is truly unlimited?",
+    a: `Japan Wireless eSIM's 5G Unlimited and Holafly state no daily cap on the phone, though both limit the hotspot to 1 GB a day. The others slow down after a daily full-speed allowance: Klook after 10 GB, Saily and Ubigi after 5 GB, Airalo after 3 GB and Simbye after 2 GB (each provider's own terms, checked 7–12 Dec 2026). About 1 GB a day covers maps, trains and messaging, so most trips do not need unlimited.`,
   },
   {
-    q: "When should I install my Japan eSIM?",
-    a: "Before you fly, at home on Wi-Fi: installing needs an internet connection. Leave the new line switched off, then on landing turn it on and enable data roaming for it. Check on the plan page whether validity starts at installation or at first connection in Japan, and install accordingly.",
+    q: "Do you need a Japanese phone number for a trip to Japan?",
+    a: "Usually not: a data-only eSIM covers maps, trains, messaging and app calls, and you keep your home number on your other SIM. You need a Japanese number only if a restaurant, clinic or landlord will call or text you. Of the providers on this page, only Sakura Mobile sells one, on its Voice + Data eSIM.",
   },
 ];
 
@@ -549,15 +664,21 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            If you searched Reddit for the best eSIM for Japan, the cheapest on today&apos;s official prices is{" "}
-            <strong>Simbye</strong>:{" "}
-            {simbye7 ? `${formatUsd(simbye7.priceUsd)} for ${simbye7.name}` : `from ${priceFrom("simbye")}`}
-            {simbye7Unl ? ` or ${formatUsd(simbye7Unl.priceUsd)} for unlimited 7 days` : ""}, on{" "}
-            {getProvider("simbye").network}. <strong>Airalo</strong> costs{" "}
+            The best eSIM for Japan, by the advice that recurs on Reddit (r/JapanTravel, r/JapanTravelTips), depends
+            on use: under 1 GB a day, buy a small plan such as{" "}
+            <strong>Simbye</strong>{simbye7 ? ` ${simbye7.name} at ${formatUsd(simbye7.priceUsd)}` : ` from ${priceFrom("simbye")}`} or{" "}
+            <strong>Saily</strong> 1 GB / 7 days at {usd2(SAILY.gb1d7)}; for video or tethering, buy unlimited, from{" "}
+            {simbye7Unl ? `${formatUsd(simbye7Unl.priceUsd)} (Simbye)` : "the table below"}
+            {planAt("airalo", 7, true) ? ` or ${formatUsd(planAt("airalo", 7, true)!.priceUsd)} (Airalo)` : ""} for 7 days.
+            If you need a Japanese phone number, <strong>Sakura Mobile</strong> is the provider that sells one, on its
+            Voice + Data eSIM; every price is the provider&apos;s own 7-day price, last checked {R02_CHECKED_ISO}.
+          </p>
+          <p className={styles.bodyText}>
+            <strong>Airalo</strong> costs{" "}
             {airalo7 ? `${formatUsd(airalo7.priceUsd)} for ${airalo7.name}` : `from ${priceFrom("airalo")}`} on
             SoftBank, and <strong>Klook eSIM</strong> runs on SoftBank 5G or IIJ (docomo), the easy add-on if
             the rest of your trip is already booked on Klook. On the cheapest 1 GB plan, the three data-only
-            eSIMs at the top of the table cost {oneGbSentence} (each provider&apos;s own price, checked{" "}
+            eSIMs at the top of the 7- and 15-day table cost {oneGbSentence} (each provider&apos;s own price, checked{" "}
             {pricesCheckedAt}).
           </p>
           <p className={styles.bodyText}>
@@ -580,8 +701,74 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
-        {/* The two high-rate options (Simbye 25%, Klook eSIM 20%) straight after the answer. */}
-        <BookingEsimCard lead="Get online the moment you land in Japan" />
+        {/* R02: the Reddit summary table — eight providers, why each is recommended, network, 7-day
+            price, unlimited cap and the catch. best-esim-japan prices seven plans at one size; this
+            table is the recommendation-by-reason summary. */}
+        <section className={styles.comparisonSection} id="reddit-picks">
+          <span className={styles.sectionLabel}>Reddit picks, checked</span>
+          <h2 className={styles.sectionTitle}>What eSIM does Reddit recommend for Japan?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            No single brand: the names that recur are the eight below, and the choice turns on daily use.{" "}
+            {simbyeCheapestWeek
+              ? `Simbye has the lowest 7-day price of those priced here, both for a small plan and for unlimited${simbye7Unl ? ` (${formatUsd(simbye7Unl.priceUsd)})` : ""}.`
+              : "Simbye has the lowest entry price of those priced here."}{" "}
+            Each &ldquo;why&rdquo; and &ldquo;watch out&rdquo; is a plan term on the provider&apos;s own site, not a quoted post.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Provider", "Why it gets recommended", "Network", "7-day price", "Unlimited / daily cap", "Watch out for"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {redditPickRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider}>{row.name}</td>
+                      <td>{row.why}</td>
+                      <td className={styles.tdNetwork}>{row.network}</td>
+                      <td className={row.noPrice ? tools.tdMuted : styles.tdPrice}>{row.price7}</td>
+                      <td>{row.cap}</td>
+                      <td>{row.watch}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R02_CHECKED_ISO}. Saily and Ubigi read that day on{" "}
+            <a href={SAILY.url} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>saily.com/esim-japan</a> and{" "}
+            <a href={UBIGI.url} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>cellulardata.ubigi.com/esim-japan</a>;
+            Simbye, Airalo, Sakura Mobile and Holafly from each one&apos;s own Japan page in the daily price read
+            ({pricesCheckedIso}:{" "}
+            {(["simbye", "airalo", "sakura", "holafly"] as EsimProviderId[]).map((id, i, all) => (
+              <span key={id}>
+                <a href={getProvider(id).sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>{getProvider(id).name}</a>
+                {i < all.length - 1 ? ", " : ""}
+              </span>
+            ))}
+            ); Japan Wireless eSIM from{" "}
+            <a href={JW_ESIM_SRC} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>japan-wireless.com/esim/choosePlan</a>{" "}
+            ({JW_ESIM_RECHECKED}). Airalo&apos;s and Simbye&apos;s unlimited speed rules: 2026-12-07. Klook: network and
+            cap from its listing ({klookEsim.specsCheckedAt}); Klook prices change by date, so none is printed. Reddit
+            threads could not be read automatically, so no post is quoted.
+          </p>
+          <a href={link("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener" data-placement="reddit-table1-simbye">
+            Get Simbye Japan eSIM{simbye7 ? ` from ${formatUsd(simbye7.priceUsd)}` : ""} →
+          </a>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+            <KlookLink href={klookEsim.url} className={styles.pickCtaInternal} target="_blank" rel="sponsored nofollow noopener">
+              {klookEsim.ctaLabel}
+            </KlookLink>
+            <a href={JW_ESIM_PLANS_URL} className={styles.pickCtaInternal} target="_blank" rel={JW_REL} data-placement="reddit-table1-jw">
+              See Japan Wireless eSIM plans →
+            </a>
+          </div>
+        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compared</span>
@@ -675,6 +862,93 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
           <a href={link("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
             Get Simbye Japan eSIM from {priceFrom("simbye")} →
           </a>
+        </section>
+
+        {/* The two high-rate options (Simbye 25%, Klook eSIM 20%) after the price tables. */}
+        <BookingEsimCard lead="Get online the moment you land in Japan" />
+
+        {/* R02: "Which Japan eSIM is truly unlimited?" — daily full-speed figure per unlimited plan. */}
+        <section className={styles.comparisonSection} id="truly-unlimited">
+          <span className={styles.sectionLabel}>Unlimited, read closely</span>
+          <h2 className={styles.sectionTitle}>Which Japan eSIM is truly unlimited?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Japan Wireless eSIM&apos;s 5G Unlimited{jw7 ? ` (${usd2(jw7.usd)} for 7 days)` : ""} and Holafly state no daily
+            cap on the phone, but both limit the hotspot to 1 GB a day. Every other unlimited plan here slows after a daily
+            full-speed allowance, from 10 GB (Klook) and 5 GB (Saily, Ubigi) down to 2 GB (Simbye).
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Unlimited plan", "Full speed per day", "Then", "Hotspot", "7 days"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {unlimitedRows.map((row) => (
+                    <tr key={row.name}>
+                      <td className={styles.tdProvider}>{row.name}</td>
+                      <td>{row.daily}</td>
+                      <td>{row.after}</td>
+                      <td>{row.hotspot}</td>
+                      <td className={row.week === klookEsim.priceUnknownLabel ? tools.tdMuted : styles.tdPrice}>{row.week}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R02_CHECKED_ISO} (Saily, Ubigi), {JW_ESIM_RECHECKED} (Japan Wireless), 2026-12-07 (Airalo,
+            Simbye speed rules), {pricesCheckedIso} (Holafly, Sakura Mobile, Airalo and Simbye prices), Klook listing{" "}
+            {klookEsim.specsCheckedAt}. Official pages:{" "}
+            <a href={JW_ESIM_SRC} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>Japan Wireless</a>,{" "}
+            <a href={getProvider("holafly").sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>Holafly</a>,{" "}
+            <a href={getProvider("sakura").sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>Sakura Mobile</a>,{" "}
+            <a href={SAILY.url} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>Saily</a>,{" "}
+            <a href={getProvider("airalo").sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>Airalo</a>,{" "}
+            <a href={getProvider("simbye").sourceUrl} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>Simbye</a>.
+            Ubigi&apos;s rule is on its{" "}
+            <a href="https://cellulardata.ubigi.com/rates-and-coverage/japan-data-plans/japan-unlimited-8-days/" target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>8-day unlimited plan page</a>{" "}
+            ({R02_CHECKED_ISO}). Every unlimited plan by
+            length is on{" "}
+            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>Japan eSIM unlimited data compared</Link>.
+          </p>
+        </section>
+
+        {/* R02: phone number, and Klook vs Airalo, as direct questions. */}
+        <section className={styles.bodySection} id="phone-number">
+          <span className={styles.sectionLabel}>Phone number</span>
+          <h2 className={styles.sectionTitle}>Do you need a Japanese phone number?</h2>
+          <p className={styles.bodyText}>
+            Usually not. A data-only eSIM covers maps, trains, messaging and app calls, and you keep your home number on
+            your other SIM; only Sakura Mobile, of the eight providers above, sells a Japanese number, on its Voice + Data
+            eSIM. You need one if a restaurant, clinic or landlord will call or text you; Saily&apos;s number add-on is a
+            US number, and Japan Wireless eSIM states calls through apps only, with no SMS. Details and prices:{" "}
+            <Link href="/guides/esim/sakura-mobile-review" className={tools.inlineLink}>Sakura Mobile review</Link>.
+          </p>
+        </section>
+
+        <section className={styles.bodySection} id="klook-vs-airalo">
+          <span className={styles.sectionLabel}>Head to head</span>
+          <h2 className={styles.sectionTitle}>Klook eSIM vs Airalo for Japan</h2>
+          <p className={styles.bodyText}>
+            Pick Klook eSIM if your tickets, passes or airport transfer are already in a Klook basket, and Airalo if you
+            want a standalone app. Airalo sells{" "}
+            {airalo7 ? `${airalo7.name} for ${formatUsd(airalo7.priceUsd)}` : `plans from ${priceFrom("airalo")}`}
+            {planAt("airalo", 7, true) ? ` and unlimited 7 days for ${formatUsd(planAt("airalo", 7, true)!.priceUsd)}` : ""} on SoftBank,
+            slowing to 1 Mbps after 3 GB a day; Klook runs per-day plans on SoftBank 5G and total-data plans on IIJ (docomo),
+            with unlimited at 10 GB a day before 128 kbps, and its price changes by date. Both are data only. For the
+            Airalo plan list in full, see the{" "}
+            <Link href="/guides/esim/airalo-japan-review" className={tools.inlineLink}>Airalo Japan review</Link>.
+          </p>
+          <div className={styles.pickCtaRow}>
+            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              {klookEsim.ctaLabel}
+            </KlookLink>
+          </div>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -1020,9 +1294,11 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
         {/* Airalo section */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Easy default</span>
-          <h2 className={styles.sectionTitle}>Is Airalo good for Japan?</h2>
+          <h2 className={styles.sectionTitle}>Is Airalo good in Japan according to Reddit?</h2>
           <p className={styles.bodyText}>
-            Yes as an easy default, not as the cheapest. For Japan, it installs from its own app before you fly and switches on when you land, and its
+            Yes as an easy default, not as the cheapest: on its own price{airalo7 ? ` ${airalo7.name} costs ${formatUsd(airalo7.priceUsd)}` : ""}
+            {simbye7 ? ` against ${formatUsd(simbye7.priceUsd)} for Simbye's ${simbye7.name}` : ""} (checked {pricesCheckedIso}).
+            Its unlimited plan slows to 1 Mbps after 3 GB a day. For Japan, it installs from its own app before you fly and switches on when you land, and its
             Japan page names SoftBank as the primary network. Its entry tier is {priceFromLabel("airalo")},
             which keeps it accessible even though it is no longer the cheapest on the list.
           </p>

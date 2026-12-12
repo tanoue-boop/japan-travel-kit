@@ -1525,7 +1525,9 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             speed cap on the phone itself. Each one publishes a
             threshold and a reduced speed after it, and the hotspot is where they differ most — one provider puts no limit on
             tethering, another caps it in gigabytes. If a tethered laptop is the reason you are buying
-            unlimited, this is the column that decides it:
+            unlimited, this is the column that decides it (Saily&apos;s 5 GB a day, and why each brand keeps being
+            recommended, are in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best eSIM for Japan Reddit picks</Link>):
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

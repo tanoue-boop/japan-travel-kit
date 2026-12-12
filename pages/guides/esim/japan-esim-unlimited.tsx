@@ -690,7 +690,10 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
           <p className={styles.bodyText} style={noteStyle}>
             Per-day prices divide each plan&apos;s USD list price by its days. Sakura Mobile&apos;s row is its au
             unlimited plan in the USD price feed; Ubigi sells no 7-day unlimited plan for Japan and is not in the
-            daily price feed, so no price is shown for it.
+            daily price feed, so no price is shown for it. Ubigi&apos;s and Saily&apos;s 7- and 8-day prices, read from their
+            own pages, are in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)" }}>best eSIM for Japan Reddit</Link>{" "}
+            summary.
           </p>
           <p className={styles.bodyText} style={noteStyle}>
             Unlimited plans from more providers — Maya Mobile, Nomad, Jetpac, aloSIM and Mobal — are

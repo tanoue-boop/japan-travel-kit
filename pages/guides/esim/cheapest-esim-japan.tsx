@@ -569,7 +569,9 @@ export default function CheapestEsimJapanPage({ updated }: { updated: PageUpdate
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>See every plan sorted by price per GB →</Link>{" "}
             All providers&apos; prices — the five here plus Ubigi, Nomad, Jetpac, aloSIM, Yesim, Maya Mobile, Mobal, Japan
             Wireless and eSIM.net — are on our{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much an eSIM costs in Japan</Link> page, with the date each price was checked.
+            <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>how much an eSIM costs in Japan</Link> page, with the date each price was checked. Saily&apos;s 1 GB / 7 days and the 7-day price of each eSIM Reddit
+            threads keep naming are side by side in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best Japan eSIM Reddit</Link> table.
           </p>
         </section>
 

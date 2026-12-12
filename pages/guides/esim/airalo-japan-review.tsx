@@ -542,6 +542,8 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
             Holafly, the other big unlimited brand, sells unlimited data only, on KDDI (au) and SoftBank with 1 GB of
             hotspot data per day; its price per day and network are in the{" "}
             <Link href="/guides/esim/holafly-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>Holafly Japan review</Link>.
+            Whether Airalo is good in Japan according to Reddit, priced against Saily, Ubigi and Simbye for 7 days, is in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>best eSIM for Japan Reddit</Link> summary.
           </p>
           <p className={styles.bodyText}>
             The key appeal is simplicity: buy and install before you fly, and the plan starts when the eSIM first

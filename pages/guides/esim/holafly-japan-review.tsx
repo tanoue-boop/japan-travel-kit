@@ -504,7 +504,9 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
             https://{HOLAFLY_OFFICIAL}/ · https://simbye.com/products/esim-japan ·
             https://www.sakuramobile.jp/travel/esim/ ·
             https://www.klook.com/en-US/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/. Affiliate links
-            except Holafly.
+            except Holafly. Saily, Ubigi and Japan Wireless eSIM sit beside Holafly in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" style={{ color: "var(--accent)", fontWeight: 600 }}>best eSIM for Japan Reddit picks</Link>,
+            with each one&apos;s daily cap.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "1rem" }}>
             <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">

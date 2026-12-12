@@ -891,6 +891,8 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
             {usd(day7.medUnlPerDay)} a day), so for a one- or two-week trip the plan that matches your dates costs less. The
             30-day plans here are data-only travel plans; for a contract with a Japanese number for a longer stay, see the{" "}
             <Link href="/guides/esim/japan-sim-card-long-term-stay" className={tools.inlineLink}>long-term stay SIM guide</Link>.
+            Which 7-day plan fits which use, and why each keeps being recommended, is in the{" "}
+            <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best Japan eSIM Reddit</Link> summary.
           </p>
         </section>
 
