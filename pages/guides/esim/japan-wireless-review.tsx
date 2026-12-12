@@ -86,6 +86,7 @@ const faq: FaqItem[] = [
 
 const related = [
   { href: "/guides/esim/japan-wireless-esim-review", label: "Japan Wireless eSIM Review 2026: Unlimited 5G Prices" },
+  { href: "/guides/esim/japan-wireless-vs-ninja-wifi", label: "Japan Wireless vs Ninja WiFi 2026: Price, Data & Pickup" },
   { href: "/guides/esim/best-pocket-wifi-japan", label: "Pocket WiFi Japan 2026: WiFi Rental from ¥830/Day Compared" },
   { href: "/guides/esim/pocket-wifi-vs-esim-japan", label: "eSIM vs Pocket WiFi in Japan (2026): Cost per Day Compared" },
   { href: "/guides/esim/sakura-mobile-review", label: "Sakura Mobile Review 2026: eSIM & SIM Card Prices, Legit?" },
@@ -305,7 +306,9 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           Rent it if three or more people, or several laptops and tablets, will share one connection and you do not want to
           think about a daily data limit. Choose Sakura Mobile if you want the lowest price for a week and up to 15
           devices, and are fine with full speed for the first 10GB a day; choose a Klook rental if you already book the rest
-          of the trip on Klook. Travelling alone with an eSIM phone? An eSIM is simpler and cheaper — the{" "}
+          of the trip on Klook. Weighing it against Ninja WiFi&apos;s airport counters? The{" "}
+          <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" className={tools.inlineLink}>Japan Wireless vs Ninja WiFi</Link>{" "}
+          comparison sets 7- and 14-day prices, data limits and returns side by side. Travelling alone with an eSIM phone? An eSIM is simpler and cheaper — the{" "}
           <Link href="/guides/esim/best-esim-japan" className={tools.inlineLink}>best eSIM for Japan</Link> comparison has
           today&apos;s prices. Japan Wireless sells one too, 5G Unlimited on KDDI with no daily cap (US$
           {jwEsim5g(7)?.usd.toFixed(2)} for 7 days, read {JW_ESIM_CHECKED}): see our{" "}

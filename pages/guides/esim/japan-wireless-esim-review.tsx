@@ -221,7 +221,9 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           is the reason you want unlimited, Airalo (no tethering limit stated, 3 GB a day at full speed) or a rented
           router suits better; for a group sharing one connection all day, the{" "}
           <Link href="/guides/esim/japan-wireless-review" className={tools.inlineLink}>Japan Wireless pocket WiFi</Link>{" "}
-          (up to 8 devices, no daily cap, {yen(jwPrice(7))} for 7 days with delivery) is the same company&apos;s answer.
+          (up to 8 devices, no daily cap, {yen(jwPrice(7))} for 7 days with delivery) is the same company&apos;s answer
+          (how it stacks up against the airport-counter rental:{" "}
+          <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" className={tools.inlineLink}>Japan Wireless vs Ninja WiFi</Link>).
           How its daily cap compares with Saily, Airalo, Simbye and Holafly is in our{" "}
           <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>best Japan eSIM Reddit picks</Link> table.
         </p>

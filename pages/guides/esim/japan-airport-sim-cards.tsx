@@ -826,6 +826,8 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             For a group, a {WIFI.name} pocket WiFi from ${WIFI.fromUsdPerDay.toFixed(2)} a day (airport counter
             pickup) can cost less per head; see{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>Japan WiFi rental prices and Narita, Haneda and Kansai counters</Link>.
+            Choosing between the two counter brands? See{" "}
+            <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" style={linkStyle}>Japan Wireless vs Ninja WiFi: price, data and airport pickup</Link>.
           </p>
         </section>
 

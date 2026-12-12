@@ -140,6 +140,15 @@ export const esimArticles: GuideArticle[] = [
     group: "reviews",
     city: "other",
   },
+  // jtk-20261212-02: the two-company head-to-head (best-pocket-wifi-japan keeps the all-company comparison).
+  {
+    href: "/guides/esim/japan-wireless-vs-ninja-wifi",
+    badge: "Comparison",
+    title: "Japan Wireless vs Ninja WiFi 2026: Price, Data & Pickup",
+    desc: "Japan Wireless vs Ninja WiFi pocket WiFi: 7 days ¥9,960 (¥9,014 with code JTK10) vs ¥13,860 unlimited, 8 vs 5 devices, airport pickup at Narita, Haneda and Kansai, post-box vs counter return.",
+    group: "reviews",
+    city: "other",
+  },
   // A46b (10 Dec 2026): Japan Wireless eSIM, same programme as the pocket WiFi.
   {
     href: "/guides/esim/japan-wireless-esim-review",

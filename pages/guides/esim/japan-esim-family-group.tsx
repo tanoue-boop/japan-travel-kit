@@ -438,7 +438,12 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
             want it waiting at an airport counter or at the hotel —{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               both rentals compared →
-            </Link>
+            </Link>{" "}
+            For a group of up to 8 devices, the head-to-head of{" "}
+            <Link href="/guides/esim/japan-wireless-vs-ninja-wifi" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan Wireless vs Ninja WiFi
+            </Link>{" "}
+            shows which router connects more devices and costs less for a week.
           </p>
           <div className={styles.pickGrid}>
             <div className={styles.pickPros}>
