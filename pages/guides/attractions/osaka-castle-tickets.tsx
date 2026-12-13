@@ -822,6 +822,9 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
             explains how the Chuo and Tanimachi lines fit the rest of the network, and the{" "}
             <Link href="/guides/transport/osaka-metro-pass">Osaka Metro day pass</Link> guide works out
             whether the ¥820 Enjoy Eco Card beats tapping an IC card if you are not buying the Amazing Pass.
+            Namba to Tanimachi 4-chome and back is two ¥240 rides, so the{" "}
+            <Link href="/guides/transport/osaka-metro-pass">Osaka subway pass</Link> pays only if the castle day
+            adds two more stops, such as Umeda and Tennoji.
           </p>
         </section>
 

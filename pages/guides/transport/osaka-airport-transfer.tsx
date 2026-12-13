@@ -557,7 +557,9 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
             The JR Rapid stops at many stations and fills up from Hineno and Tennoji, so with large cases the Haruka or
             the bus is the easier ride. Once in the city, our{" "}
             <Link href="/guides/transport/osaka-transportation">Osaka transportation guide</Link> covers the subway and
-            day passes.
+            day passes. No Osaka subway pass covers the airport train itself; the{" "}
+            <Link href="/guides/transport/osaka-metro-pass">Osaka Metro pass</Link> (¥820 weekdays, ¥620 weekends)
+            starts paying from your fourth city ride, so on an arrival day an ICOCA is usually cheaper.
           </p>
         </section>
 

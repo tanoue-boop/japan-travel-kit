@@ -53,8 +53,13 @@ const CHECKED = dateLabel("2026-11-04", LOCALE);
 const EARLIER_CHECK = dateLabel("2026-10-20", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-20", LOCALE);
 const PRICE_CHECKED_ISO = "2026-11-20";
-const ECO_CHECKED = dateLabel("2026-12-06", LOCALE);
-const ECO_CHECKED_ISO = "2026-12-06";
+const ECO_CHECKED = dateLabel("2026-12-13", LOCALE);
+const ECO_CHECKED_ISO = "2026-12-13";
+// Re-checked 13 Dec 2026 with the English page (task R02): 1-day pass ¥820/¥620/¥310, 30h Pass ¥1,200/¥600,
+// Amazing Pass ¥3,500/¥5,000, Keihan KYOTO-OSAKA SIGHTSEEING PASS 1day (Osaka Metro) ¥2,160, and Osaka Metro's
+// overseas-visitor OSAKA 1-Day / 2-Day Pass listing whose last sales period ended 31 Mar 2020.
+const TABLE_CHECKED_ISO = "2026-12-13";
+const KEIHAN_PASS = 2160;
 
 const METRO_URL = klookFor(osakaMetroDayPass.url, LOCALE);
 const AMAZING_URL = klookFor(osakaAmazingPassUrl, LOCALE);
@@ -65,7 +70,10 @@ const OFFICIAL_DIGITAL_URL =
   "https://subway.osakametro.co.jp/guide/fare/category_digital_tickets/digital_tickets/digital_joshaken.php";
 const OFFICIAL_FARES_URL = "https://subway.osakametro.co.jp/en/guide/fare/fare/price.php";
 const OFFICIAL_ROUTE_SEARCH_URL = "https://kensaku.osakametro.co.jp/route/en/web/dia/";
-const OFFICIAL_ICOCA_URL = "https://www.westjr.co.jp/global/en/howto/icoca/";
+const OFFICIAL_KEIHAN_URL = "https://www.keihan.co.jp/travel/en/tickets/special/osaka-subway";
+const OFFICIAL_SPECIAL_TICKETS_URL = "https://subway.osakametro.co.jp/en/guide/page/otoku-joshaken_tsunen.php";
+const OFFICIAL_DIGITAL_EN_URL =
+  "https://subway.osakametro.co.jp/en/guide/fare/category_digital_tickets/digital_tickets/digital_joshaken.php";
 const OFFICIAL_MAP_URL = "https://subway.osakametro.co.jp/en/guide/routemap.php";
 const OFFICIAL_DISCOUNTS_URL = "https://subway.osakametro.co.jp/guide/page/waribiki_ichiran.php";
 const OFFICIAL_ZONES_URL = "https://subway.osakametro.co.jp/guide/libray/kusuuhyou/kusuuhyou20261001.pdf";
@@ -140,49 +148,80 @@ const vsRows = [
   { scenario: "하루 2~3회만 승차", pick: "ICOCA / Suica", note: "이 정도 이용이라면 탈 때마다 결제하는 쪽이 어떤 1일권보다 저렴합니다." },
 ];
 
-const chooserCols = ["엔조이 에코 카드(1일권)", "오사카 주유패스", "요오코시 30h 패스", "ICOCA(탈 때마다 결제)"];
-const chooserRows: { label: string; cells: string[] }[] = [
+/** Table 1 (R02, 13 Dec 2026): every Osaka Metro pass a visitor is offered, one row each, the verdict row first. */
+const passTableCols = ["승차권", "성인 가격", "구매 대상", "이용 노선(오사카 시티버스?)", "구매처(디지털?)", "이런 사람에게"];
+const passTableRows: { pass: string; cells: string[] }[] = [
   {
-    label: "추천",
-    cells: [
-      `대부분의 여행자에게 가장 알맞습니다. 교통만 포함되며, 평일에는 ${yen(FARE_2KU)} 구간을 ${ridesToBeat(ECO_WEEKDAY, FARE_2KU)}회 이상 이용하면 더 저렴`,
-      `평일 엔조이 에코 카드보다 ${yen(AMAZING_1_DAY - ECO_WEEKDAY)} 비싸므로, 유료 시설의 입장료 합계가 이 차액을 넘는 날에만`,
-      "오후에 도착해 다음 날 하루 종일 다니고, 버스를 타지 않아도 될 때",
-      "하루 2~3회 승차, 그리고 JR을 타는 날",
-    ],
-  },
-  {
-    label: "성인 가격",
+    pass: "추천: 엔조이 에코 카드(오사카 메트로 1일권)",
     cells: [
       `평일 ${yen(ECO_WEEKDAY)}, 토·일·공휴일 ${yen(ECO_WEEKEND)}(어린이 ${yen(ECO_CHILD)})`,
-      `1일권 ${yen(AMAZING_1_DAY)}, 2일권 ${yen(AMAZING_2_DAY)}(어린이용 패스 없음)`,
+      "누구나 구매 가능. 여권 불필요",
+      "유메시마역을 제외한 오사카 메트로 전 노선. 오사카 시티버스 이용 가능(일부 노선 제외)",
+      "각 역의 발매기. 같은 승차권의 QR 코드형은 SURUTTO QRtto / e METRO에서 판매(디지털 있음)",
+      `대부분의 여행자. ${yen(FARE_2KU)} 구간이라면 평일 ${ridesToBeat(ECO_WEEKDAY, FARE_2KU)}번째, 주말 ${ridesToBeat(ECO_WEEKEND, FARE_2KU)}번째 승차부터 이득`,
+    ],
+  },
+  {
+    pass: "해외 여행자용 \"오사카 메트로 패스\" 1일권 / 2일권",
+    cells: [
+      "현재 공식 가격 없음. 오사카 메트로 공식의 해외 여행자 전용 OSAKA 1-Day / 2-Day Pass 판매 기간은 2020년 3월 31일에 종료",
+      "해외 여행자(여권 필요)",
+      "이전 공식 정보로는 오사카 메트로와 오사카 시티버스. 지금 어떤 승차권으로 교환되는지는 바우처에서 확인",
+      "클룩 등 판매 대행사의 바우처. 오사카에서 교환하거나 QR 코드로 이용",
+      "출발 전에 자국 통화로 결제하고 싶은 사람. 구매 전에 역 판매 가격과 비교",
+    ],
+  },
+  {
+    pass: "요오코시 30h 패스(공식 2일 이용 선택지)",
+    cells: [
       "¥1,200(어린이 ¥600)",
-      "별도의 패스 요금 없이 승차할 때마다 일반 운임 결제",
+      "누구나 구매 가능",
+      "유메시마역을 포함한 오사카 메트로 전 노선. 오사카 시티버스 이용 불가",
+      "SURUTTO QRtto / e METRO 전용(디지털 전용)",
+      "오후에 도착해 다음 날 하루 종일 지하철을 타는 사람",
     ],
   },
   {
-    label: "이용 범위",
+    pass: "오사카 주유패스 1일권",
     cells: [
-      "유메시마역을 제외한 오사카 메트로 전 노선과 오사카 시티버스(일부 노선 제외). 이용 당일 하루",
-      "오사카 메트로, 오사카 시티버스(일부 노선 제외), 뉴트램, 한큐, 한신, 게이한, 긴테쓰, 난카이의 오사카 시내 구간 중심",
-      "유메시마를 포함한 오사카 메트로 전 노선, 첫 이용부터 30시간. 오사카 시티버스는 이용 불가",
-      "오사카 메트로, JR, 그 밖의 철도와 버스. 탈 때마다 결제",
+      `${yen(AMAZING_1_DAY)}(어린이용 없음)`,
+      "누구나 구매 가능",
+      "오사카 메트로, 오사카 시티버스 이용 가능, 뉴트램, 한큐, 한신, 게이한, 긴테쓰, 난카이의 오사카 시내 구간 중심",
+      "SURUTTO QRtto 온라인 판매만(디지털 전용)",
+      `유료 시설 입장료가 평일 카드와의 차액 ${yen(AMAZING_1_DAY - ECO_WEEKDAY)}을 넘는 날. 약 40개 시설 포함`,
     ],
   },
   {
-    label: "추가 혜택",
-    cells: ["오사카 시내 관광 시설 20곳 이상에서 할인", "약 40개 시설에 각각 1회 무료 입장", "교통만", "IC 카드 결제 표시가 있는 매장에서 결제 가능"],
+    pass: "오사카 주유패스 2일권",
+    cells: [
+      `${yen(AMAZING_2_DAY)}(어린이용 없음)`,
+      "누구나 구매 가능",
+      "1일권과 같은 노선을 연속 2일",
+      "SURUTTO QRtto 온라인 판매만(디지털 전용)",
+      `이틀간 관광 시설 입장료 합계가 평일 카드 2장보다 ${yen(AMAZING_2_DAY - ECO_WEEKDAY * 2)} 이상 많을 때`,
+    ],
   },
   {
-    label: "구매처",
+    pass: "KYOTO-OSAKA SIGHTSEEING PASS 1day(오사카 메트로판, 게이한)",
     cells: [
-      "오사카 메트로 각 역의 발매기. QR 코드형 승차권은 e METRO 앱",
-      "SURUTTO QRtto 온라인 판매만(스마트폰 필요). 창구 판매 없음",
-      "e METRO 앱 또는 SURUTTO QRtto. 구매 후 30일 이내에 사용 시작",
-      "역 발매기 또는 Apple Pay의 ICOCA",
+      `${yen(KEIHAN_PASS)}`,
+      "게이한이 판매하는 방일 여행자용 승차권",
+      "게이한 본선(오쓰선 제외), 우지선, 가타노선, 이와시미즈하치만구 참배길 케이블과 오사카 메트로 전 노선. 오사카 시티버스 이용 가능",
+      "온라인에서 사는 디지털 QR 코드 승차권. 판매 기간 2026년 4월 1일~2027년 3월 31일(디지털 있음)",
+      "게이한으로 교토(기온시조, 후시미이나리)에 가고 오사카에서는 지하철을 타는 날",
     ],
   },
 ];
+
+/** Table 2 (R02): break-even by number of rides, at the 1-, 2- and 3-ku adult fares. */
+const rideCounts = [2, 3, 4, 5, 6];
+const breakEvenFares = [190, 240, 290];
+const rideCell = (rides: number, fare: number) => {
+  const total = rides * fare;
+  const wd = total > ECO_WEEKDAY;
+  const we = total > ECO_WEEKEND;
+  return `${yen(total)}: ${wd ? `평일에도 1일권이 이득(+${yen(total - ECO_WEEKDAY)})` : we ? "주말에만 1일권이 이득" : "탈 때마다 결제가 저렴"}`;
+};
 
 const routeRows = [
   {
@@ -219,19 +258,19 @@ const passPoints = [
 const faqItems: FaqItem[] = [
   {
     q: "2026년 오사카 메트로 1일권은 얼마인가요?",
-    a: "오사카 메트로 1일권인 엔조이 에코 카드는 성인 평일 ¥820, 토요일·일요일·공휴일 ¥620이고, 어린이는 요일과 관계없이 ¥310입니다. 성인 가격에는 역 배리어프리 요금 ¥20이 포함되어 있으며, e METRO 앱의 QR 코드형 승차권도 가격이 같습니다. 오사카 메트로는 예전 26시간권(¥1,000)과 48시간권(¥1,800)의 판매를 2026년 9월 30일에 끝냈고, 더 긴 기간을 원할 때 대안이 되는 승차권은 ¥1,200인 요오코시 30h 패스입니다. 가격은 2026년 12월 6일 subway.osakametro.co.jp에서 확인했습니다.",
+    a: "오사카 메트로 1일권인 엔조이 에코 카드는 성인 평일 ¥820, 토요일·일요일·공휴일 ¥620이고, 어린이는 요일과 관계없이 ¥310입니다. 성인 가격에는 역 배리어프리 요금 ¥20이 포함되어 있으며, e METRO 앱의 QR 코드형 승차권도 가격이 같습니다. 역에서는 2일권을 팔지 않습니다. 오사카 메트로는 26시간권(¥1,000)과 48시간권(¥1,800)의 판매를 2026년 9월 30일에 끝냈고, 더 긴 기간을 원할 때 대안이 되는 승차권은 ¥1,200인 요오코시 30h 패스입니다. 해외 여행자용 1일권 / 2일권은 현재 공식 가격이 없습니다(마지막 공식 게재는 2020년 3월 31일에 종료). 가격은 2026년 12월 13일 subway.osakametro.co.jp에서 확인했습니다.",
   },
   {
-    q: "오사카 메트로 1일권으로 무엇을 탈 수 있나요?",
-    a: "이용 당일 하루 동안 유메시마역을 제외한 오사카 메트로 전 노선과, 이케아 쓰루하마행 등 버스 규정에서 정한 노선을 제외한 오사카 시티버스를 무제한으로 탈 수 있습니다. JR(오사카 순환선, 유니버설 스튜디오 재팬으로 가는 열차)과, 지하철로 직통 운행하는 한큐, 기타오사카 급행, 긴테쓰 열차의 오사카 메트로 구간 밖에서는 사용할 수 없습니다. 사용하는 날에는 오사카 시내 관광 시설 약 20곳에서 입장료 할인도 받을 수 있습니다. JR 오사카 순환선까지 함께 타려면 오사카 메트로가 판매하는 ¥1,000짜리 ONE KANSAI 오사카 스마트 액세스 패스(성인 전용, 버스 제외)가 있습니다. 2026년 12월 6일 subway.osakametro.co.jp에서 확인했습니다.",
+    q: "오사카 메트로 패스로 JR이나 시내버스를 탈 수 있나요?",
+    a: "시내버스는 되고 JR은 안 됩니다. 엔조이 에코 카드로는 이용 당일 하루 동안 유메시마역을 제외한 오사카 메트로 전 노선과, 이케아 쓰루하마행 등 버스 규정에서 정한 노선을 제외한 오사카 시티버스를 무제한으로 탈 수 있습니다. JR(오사카 순환선, 유니버설 스튜디오 재팬으로 가는 열차)과, 지하철로 직통 운행하는 한큐, 기타오사카 급행, 긴테쓰 열차의 오사카 메트로 구간 밖에서는 사용할 수 없습니다. ¥1,200인 30h 패스로는 어떤 버스도 탈 수 없습니다. JR 오사카 순환선까지 함께 타려면 오사카 메트로가 판매하는 ¥1,000짜리 ONE KANSAI 오사카 스마트 액세스 패스(성인 전용, 버스 제외)가 있습니다. 2026년 12월 13일 subway.osakametro.co.jp에서 확인했습니다.",
   },
   {
     q: "오사카 메트로 패스는 살 만한가요?",
     a: "네, 평일에는 ¥240 구간을 4회 이상, 주말에는 3회 이상 이용하면 더 저렴합니다. 운임이 가장 싼 ¥190 구간이라면 평일 5회 이상, 주말 4회 이상입니다. 하루 동안 난바, 오사카성, 우메다, 덴노지를 둘러보면 개별 승차권 요금이 총 ¥1,010이므로 ¥820 카드로 평일 ¥190, 주말 ¥390을 아낄 수 있습니다. 가이유칸 왕복 운임은 ¥580으로 평일·주말 어느 카드보다 저렴합니다. 운임은 2026년 11월 20일 오사카 메트로 경로·운임 검색에서 확인했습니다.",
   },
   {
-    q: "엔조이 에코 카드와 오사카 주유패스 중 무엇을 사야 하나요?",
-    a: "교통 위주의 하루라면 엔조이 에코 카드를 사고, 방문할 유료 시설의 입장료 합계가 차액보다 클 때만 오사카 주유패스를 사세요. 주유패스는 1일권 ¥3,500, 2일권 ¥5,000으로 약 40곳에 무료 입장할 수 있고 어린이 요금은 없으며, 평일 엔조이 에코 카드보다 ¥2,680 비쌉니다. 주유패스로는 엔조이 에코 카드로 탈 수 없는 한큐, 한신, 게이한, 긴테쓰, 난카이의 오사카 시내 구간 중심 노선도 탈 수 있습니다. 가격은 2026년 12월 6일 오사카 메트로 디지털 승차권 페이지에서 확인했습니다.",
+    q: "오사카 메트로 패스와 주유패스 중 어느 쪽이 더 저렴한가요?",
+    a: "교통만 이용한다면 오사카 메트로 1일권이 더 저렴합니다. 엔조이 에코 카드는 평일 ¥820, 오사카 주유패스 1일권은 ¥3,500으로 ¥2,680 차이가 납니다. 오사카 주유패스(1일권 ¥3,500, 2일권 ¥5,000, 어린이 요금 없음)는 방문할 유료 시설의 입장료 합계가 이 차액을 넘을 때만 더 저렴합니다. 주유패스에는 약 40개 시설 입장이 포함되며, 한큐, 한신, 게이한, 긴테쓰, 난카이의 오사카 시내 구간 중심 노선도 탈 수 있습니다. 가격은 2026년 12월 13일 오사카 메트로 디지털 승차권 페이지에서 확인했습니다.",
   },
   {
     q: "오사카 메트로 패스는 어디서 사나요?",
@@ -305,6 +344,12 @@ const sameDayCards: KlookSameDayCard[] = [
   { ...chooserPrep[2], kind: "1일 투어" },
   { ...sameDayPrep[0], kind: "음식 투어" },
   { ...sameDayPrep[1], kind: "호텔" },
+];
+
+/** Same two cards as the English page's osakaMetroPassArrivalCards (R02, 13 Dec 2026): HARUKA and the Klook eSIM. */
+const arrivalCards: KlookSameDayCard[] = [
+  { ...chooserPrep[3], kind: "공항 열차" },
+  { ...chooserPrep[4], kind: "eSIM" },
 ];
 
 const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "오사카 메트로 1일권" }];
@@ -406,20 +451,22 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
         <Disclosure />
 
         <p className={styles.bodyText}>
-          오사카 메트로 1일권인 엔조이 에코 카드는{" "}
+          오사카 메트로 1일권은 엔조이 에코 카드로,{" "}
           <strong>
             성인 평일 {yen(ECO_WEEKDAY)}, 토요일·일요일·공휴일 {yen(ECO_WEEKEND)}
           </strong>
-          (어린이 {yen(ECO_CHILD)})이며, 이용 당일 하루 동안 유메시마역을 제외한 오사카 메트로 전 노선과 오사카 시티버스를
-          이용할 수 있습니다(오사카 메트로 공식 페이지, {ECO_CHECKED} 확인). 평일에는 {yen(FARE_2KU)} 구간을{" "}
-          {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}회 이상, 주말에는 {ridesToBeat(ECO_WEEKEND, FARE_2KU)}회 이상 이용하면 더
-          저렴하므로, 하루 동안 난바, 오사카성, 우메다, 덴노지를 둘러보는 일정(개별 승차권 {yen(routeRows[0].total)})이라면 평일에{" "}
-          {yen(routeRows[0].total - ECO_WEEKDAY)}을 아낄 수 있습니다.{" "}
+          (어린이 {yen(ECO_CHILD)})이며, 이용 당일 하루 동안 오사카 메트로(유메시마역 제외)와 오사카 시티버스를 무제한으로 탈 수
+          있습니다(오사카 메트로, {ECO_CHECKED} 확인). 해외 여행자용 1일권 / 2일권 &quot;오사카 메트로 패스&quot;는 오사카 메트로
+          자체 게재가 2020년 3월 31일에 끝나 현재 공식 가격이 없으며, 공식 2일 이용 선택지는 ¥1,200인 요오코시 30h 패스이고, 약
+          40개 시설 입장이 포함된{" "}
           <Link href="/ko/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
             오사카 주유패스
           </Link>
-          (1일권 {yen(AMAZING_1_DAY)}, 2일권 {yen(AMAZING_2_DAY)})는 그날 방문할 유료 관광지의 입장료 합계가 두 패스의 가격 차이인{" "}
-          {yen(AMAZING_1_DAY - ECO_WEEKDAY)}보다 클 때만 선택하고, 2~3회만 탄다면 ICOCA를 쓰세요.
+          는 1일권 {yen(AMAZING_1_DAY)}, 2일권 {yen(AMAZING_2_DAY)}입니다. {yen(ECO_WEEKDAY)}인 1일권은 평일에는{" "}
+          {yen(FARE_2KU)} 구간 {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}번째 승차부터(최저 운임 ¥190이면{" "}
+          {ridesToBeat(ECO_WEEKDAY, 190)}번째), 주말에는 {ridesToBeat(ECO_WEEKEND, FARE_2KU)}번째 승차부터 이득이므로, 하루 동안
+          난바, 오사카성, 우메다, 덴노지를 둘러보는 일정(개별 승차권 {yen(routeRows[0].total)})이라면 평일에{" "}
+          {yen(routeRows[0].total - ECO_WEEKDAY)}을 아낄 수 있습니다.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.25rem 0 1.5rem" }}>
           <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
@@ -488,24 +535,55 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
             대부분의 여행자에게는 {yen(ECO_WEEKDAY)} / {yen(ECO_WEEKEND)}인 엔조이 에코 카드가 알맞습니다. 무제한으로 탈
             수 있는 오사카 지하철 패스 중 가장 저렴하고, 평일에는 {yen(FARE_2KU)} 구간을{" "}
             {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}회 이상 이용하면 더 저렴합니다. 관광 시설을 많이 도는 날은 오사카
-            주유패스, 오후에 도착하는 날은 30h 패스, 이동이 적거나 JR을 이용하는 날에는 ICOCA가 적합합니다.
+            주유패스, 오후에 도착하는 날은 30h 패스, 교토에도 가는 날은 {yen(KEIHAN_PASS)}인 게이한 승차권, 이동이 적거나 JR을
+            이용하는 날에는 ICOCA가 적합합니다.
           </p>
-          <Table head={["", ...chooserCols]} rows={chooserRows.map((row) => [row.label, ...row.cells])} boldFirstRow />
+          <Table head={passTableCols} rows={passTableRows.map((row) => [row.pass, ...row.cells])} boldFirstRow />
           <SourceNote>
-            최종 확인: {PRICE_CHECKED_ISO}. 출처:{" "}
+            마지막 확인: {TABLE_CHECKED_ISO}. 출처:{" "}
             <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 메트로 엔조이 에코 카드</a>,{" "}
-            <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 메트로 디지털 승차권(30h 패스, 일본어)</a>,{" "}
+            <a href={OFFICIAL_DIGITAL_EN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 메트로 디지털 승차권(30h 패스, 오사카 주유패스)</a>,{" "}
+            <a href={OFFICIAL_SPECIAL_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 메트로 할인 승차권(해외 여행자용 승차권)</a>,{" "}
             <a href={OFFICIAL_AMAZING_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 주유패스 공식 사이트</a>,{" "}
-            <a href={OFFICIAL_ICOCA_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>JR 서일본 ICOCA</a>.
+            <a href={OFFICIAL_KEIHAN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>게이한 KYOTO-OSAKA SIGHTSEEING PASS(오사카 메트로판)</a>.
           </SourceNote>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.5rem 0 0" }}>
+            <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
+              클룩에서 오사카 메트로 패스 가격 보기 →
+            </KlookLink>
+            <KlookLink href={AMAZING_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              클룩에서 오사카 주유패스 보기 →
+            </KlookLink>
+          </div>
         </section>
 
-        <KlookTripPrep
-          label="패스 예매"
-          heading="패스와 이용 당일 필요한 상품을 함께 예약하기"
-          intro="먼저 바우처와 오사카 주유패스를 소개하고, 이어서 패스 이용일에 필요한 상품을 안내합니다. 같은 곳을 도는 가이드 투어, 오사카 지하철 패스로는 이용할 수 없는 공항 열차, 운임 검색에 필요한 모바일 데이터입니다."
-          items={chooserPrep}
-        />
+        {/* R02 (13 Dec 2026): the arrival-day bookings under table 1 — HARUKA and the Klook eSIM. */}
+        <KlookSameDayCards heading="도착 당일인가요? 공항 열차와 모바일 데이터를 먼저 예약하세요" cards={arrivalCards} />
+
+        {/* Table 2: break-even by number of rides */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>몇 번 타야 이득일까</span>
+          <h2 className={styles.sectionTitle}>오사카 메트로 패스는 몇 번 타야 이득인가요?</h2>
+          <p className={styles.bodyText}>
+            평일 4회, 주말 3회입니다. {yen(FARE_2KU)} 구간을 4번 타면 {yen(FARE_2KU * 4)}으로 {yen(ECO_WEEKDAY)}인 1일권보다
+            비싸고, 3번 타면 {yen(FARE_2KU * 3)}으로 주말 가격 {yen(ECO_WEEKEND)}보다 비쌉니다. 오사카 메트로 운임은 ¥190(1구, 3km까지)부터
+            시작하며, 우메다~난바 등 시내 중심부 구간 대부분은 ¥240입니다.
+          </p>
+          <Table
+            head={["하루 승차 횟수", ...breakEvenFares.map((f) => `1회 ${yen(f)}`)]}
+            rows={[
+              ["이득이 되는 승차", ...breakEvenFares.map((f) => `평일 ${ridesToBeat(ECO_WEEKDAY, f)}번째, 주말 ${ridesToBeat(ECO_WEEKEND, f)}번째`)],
+              ...rideCounts.map((n) => [`${n}회`, ...breakEvenFares.map((f) => rideCell(n, f))]),
+            ]}
+            boldFirstRow
+          />
+          <SourceNote>
+            마지막 확인: {TABLE_CHECKED_ISO}(패스 가격), 구간 운임 {PRICE_CHECKED_ISO}. 출처:{" "}
+            <a href={OFFICIAL_FARES_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 메트로 운임표</a>,{" "}
+            <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>엔조이 에코 카드</a>. 성인 운임에는
+            배리어프리 요금이 포함되어 있으며, 승차 횟수는 이 운임으로 계산한 결과입니다.
+          </SourceNote>
+        </section>
 
         {/* Sample days */}
         <section className={styles.comparisonSection}>
@@ -585,7 +663,7 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
         {/* Worth it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>몇 번 타야 이득일까</span>
-          <h2 className={styles.sectionTitle}>오사카 메트로 패스는 살 만한가요?</h2>
+          <h2 className={styles.sectionTitle}>오사카 메트로 패스는 어느 운임 구간에서나 이득인가요?</h2>
           <p className={styles.bodyText}>
             네, 평일에는 ¥240 구간을 4회(¥960, 패스 ¥820), 주말에는 3회(¥720, 패스 ¥620) 이상 이용하면 더 저렴합니다.
             운임은 거리에 따라 달라지므로, 아래 표에 몇 번 이상 타야 패스가 더 저렴한지 정리했습니다.
@@ -661,10 +739,11 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
         {/* Amazing Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교</span>
-          <h2 className={styles.sectionTitle}>엔조이 에코 카드와 오사카 주유패스 중 무엇을 사야 하나요?</h2>
+          <h2 className={styles.sectionTitle}>오사카 메트로 패스와 주유패스 중 어느 쪽이 더 저렴한가요?</h2>
           <p className={styles.bodyText}>
-            교통만 이용한다면 엔조이 에코 카드를 사고, 방문할 유료 시설의 입장료 합계가 두 패스의 가격 차이를 넘을 때만
-            오사카 주유패스를 사세요.
+            교통만 이용한다면 오사카 메트로 1일권이 더 저렴합니다. 엔조이 에코 카드는 평일 {yen(ECO_WEEKDAY)}, 오사카 주유패스
+            1일권은 {yen(AMAZING_1_DAY)}으로 {yen(AMAZING_1_DAY - ECO_WEEKDAY)} 차이가 납니다. 그날 방문할 유료 시설의 입장료
+            합계가 이 차액을 넘을 때만 오사카 주유패스가 더 저렴합니다.
             오사카 주유패스는 현재 1일권 {yen(AMAZING_1_DAY)}, 2일권 {yen(AMAZING_2_DAY)}이며 판매 기간은 2027년 3월
             31일까지입니다. ¥2,500과 ¥3,300으로 안내하는 페이지에는 이전 가격 정보가 실려 있습니다. 시간대별 1일·2일 코스, 2026년
             시설 목록 전체, 각 코스의 계산은{" "}
@@ -722,9 +801,20 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>2일권</span>
           <h2 className={styles.sectionTitle}>오사카 메트로 2일권이 있나요?</h2>
           <p className={styles.bodyText}>
-            지금은 없습니다. 오사카 메트로는 2026년 9월 30일에 2일권(48시간권) 판매를 끝냈고, 이를 대체할 수 있는 승차권은
-            ¥1,200인 요오코시 30h 패스(어린이 ¥600)입니다. 날짜 기준으로 이틀을 다닌다면 엔조이 에코 카드 2장의 가격은
-            평일 ¥1,640, 주말 ¥1,240입니다. {CHECKED} 확인.
+            역에서 살 수 있는 오사카 메트로 2일권은 없습니다. 오사카 메트로는 2026년 9월 30일에 2일권(48시간권) 판매를
+            끝냈고, 이를 대체할 수 있는 승차권은 ¥1,200인 요오코시 30h 패스(어린이 ¥600)입니다. 날짜 기준으로 이틀을 다닌다면
+            엔조이 에코 카드 2장의 가격은 평일 ¥1,640, 주말 ¥1,240이며, 관광 시설 입장이 포함된 오사카 주유패스 2일권은{" "}
+            {yen(AMAZING_2_DAY)}입니다. {CHECKED} 확인.
+          </p>
+          <p className={styles.bodyText}>
+            해외 여행자에게 판매되는 &quot;오사카 메트로 패스&quot; 2일권은 판매 대행사의 바우처입니다. 오사카 메트로 공식의 해외
+            여행자 전용 OSAKA 1-Day Pass와 OSAKA 2-Day Pass 페이지에 나온 판매 기간은 2019년 4월 1일~2020년 3월 31일이고 그 뒤의
+            기간은 없으므로, 지금 비교할 공식 가격이 없습니다. 상품 페이지에서 바우처가 어떤 오사카 메트로 승차권으로 교환되는지 확인한
+            뒤 ¥1,200(30시간)이나 ¥1,640(평일 카드 2장)과 비교하세요. 마지막 확인: {TABLE_CHECKED_ISO},{" "}
+            <a href={OFFICIAL_SPECIAL_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              오사카 메트로 할인 승차권
+            </a>
+            .
           </p>
           <div className={styles.stepsList}>
             {passPoints.map((point, i) => (
@@ -814,9 +904,10 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
         {/* JR */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR 노선</span>
-          <h2 className={styles.sectionTitle}>오사카 지하철 패스로 JR을 탈 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>오사카 메트로 패스로 JR이나 시내버스를 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            아니요. 엔조이 에코 카드와 30h 패스는 오사카 메트로 승차권이며, 오사카 주유패스로도 JR 노선은 이용할 수 없습니다.
+            시내버스는 되고 JR은 안 됩니다. {yen(ECO_WEEKDAY)}인 엔조이 에코 카드로는 오사카 시티버스(이케아 쓰루하마행 등 지정
+            노선 제외)를 탈 수 있지만 JR 노선은 탈 수 없고, ¥1,200인 30h 패스로는 둘 다 탈 수 없습니다. 엔조이 에코 카드와 30h 패스는 오사카 메트로 승차권이며, 오사카 주유패스로도 JR 노선은 이용할 수 없습니다.
             주유패스의 이용 노선은 오사카 메트로, 오사카 시티버스, 뉴트램, 한큐, 한신, 게이한, 긴테쓰, 난카이의 오사카
             시내 구간 중심입니다. {PRICE_CHECKED} 확인.
           </p>
@@ -831,9 +922,24 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             지하철과 JR을 함께 탈 수 있는 1일권은 <strong>ONE KANSAI 오사카 스마트 액세스 패스(¥1,000)</strong>입니다. 성인 전용으로
             KANSAI MaaS 앱에서 2027년 3월 31일까지 판매하며, 유메시마역을 포함한 오사카 메트로 전 노선과 JR 오사카 순환선,
-            유니버설시티로 가는 사쿠라지마선, 신오사카역, JR 난바역에서 쓸 수 있지만 버스는 포함되지 않습니다. 교토까지 간다면
-            오사카 메트로가 판매하는 게이한·오사카 메트로 1일 승차권(¥2,160, 지하철·오사카 시티버스·게이한선)도 있습니다.
-            마지막 확인: 2026-12-06, <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>오사카 메트로 디지털 승차권(일본어)</a>.
+            유니버설시티로 가는 사쿠라지마선, 신오사카역, JR 난바역에서 쓸 수 있지만 버스는 포함되지 않습니다.
+          </p>
+          <p className={styles.bodyText}>
+            교토까지 가는 날에는 게이한이 판매하는{" "}
+            <strong>KYOTO-OSAKA SIGHTSEEING PASS 1day(오사카 메트로판) {yen(KEIHAN_PASS)}</strong>이 있습니다. 교토로 가는 게이한
+            본선(오쓰선 제외), 우지선, 가타노선, 이와시미즈하치만구 참배길 케이블과 오사카 메트로 전 노선, 오사카 시티버스를 탈 수
+            있는 디지털 QR 코드 승차권으로, 2027년 3월 31일까지 판매합니다. 오사카 메트로도 같은 {yen(KEIHAN_PASS)}에 이용 노선이
+            같은 게이한·오사카 메트로 1일 승차권을 안내합니다. 교토에 JR이 아니라 게이한(후시미이나리, 기온)으로 간다면 엔조이 에코
+            카드 대신 이 승차권을 고르세요. 평일 엔조이 에코 카드보다 {yen(KEIHAN_PASS - ECO_WEEKDAY)} 비싸므로, 게이한 왕복과 교토에서의
+            승차 운임 합계가 이 금액을 넘어야 합니다. 마지막 확인: {TABLE_CHECKED_ISO},{" "}
+            <a href={OFFICIAL_KEIHAN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              게이한
+            </a>
+            ,{" "}
+            <a href={OFFICIAL_DIGITAL_EN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              오사카 메트로 디지털 승차권
+            </a>
+            .
           </p>
         </section>
 
@@ -859,7 +965,8 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>구매처</span>
           <h2 className={styles.sectionTitle}>오사카 메트로 패스는 어디서 사나요?</h2>
           <p className={styles.bodyText}>
-            <strong>엔조이 에코 카드</strong>는 오사카 메트로 각 역에서 살 수 있으며, 미리 예매하거나 별도로 승차권을
+            오사카 메트로 각 역의 발매기에서 평일 {yen(ECO_WEEKDAY)}, 주말 {yen(ECO_WEEKEND)}에 살 수 있고, SURUTTO QRtto와 e
+            METRO 앱에서도 같은 가격의 QR 코드형 승차권을 살 수 있습니다. <strong>엔조이 에코 카드</strong>는 오사카 메트로 각 역에서 살 수 있으며, 미리 예매하거나 별도로 승차권을
             교환할 필요가 없습니다. 발매기, 정기권 발매소, 역 매점에서 판매합니다. 그날 얼마나 이동할지 보고 당일에 결정하세요.{" "}
             {CHECKED} 확인.
           </p>
@@ -875,8 +982,9 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             출발 전에 원화로 결제하고 싶다면 판매 대행사의 바우처를 이용할 수 있습니다. 클룩에서는 오사카 메트로 1일 / 2일
             여행자 패스를 상품 번호 11515로 판매하며, 오사카 메트로 매표소나 간사이 국제공항 제1터미널의 간사이
-            투어리스트 인포메이션 센터에서 여권을 제시하고 교환합니다. 2026년 10월 1일에 승차권 종류가 바뀌었으므로, 예매
-            전에 상품 페이지에서 실제로 제공되는 승차권의 종류와 가격을 확인하세요.
+            투어리스트 인포메이션 센터에서 여권을 제시하고 교환합니다. 오사카 메트로는 해외 여행자용 승차권의 현재 가격을 공개하지
+            않으며(마지막 게재는 2020년 3월 31일에 종료), 2026년 10월 1일에 승차권 종류도 바뀌었으므로, 예매 전에 상품 페이지에서
+            실제로 제공되는 승차권의 종류를 확인하고 역 판매 가격 {yen(ECO_WEEKDAY)}과 비교하세요.
           </p>
           <MetroCta />
         </section>

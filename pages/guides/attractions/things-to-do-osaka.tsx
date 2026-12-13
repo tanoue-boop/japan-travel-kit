@@ -290,7 +290,10 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             covers the Midosuji Line and IC cards. Most of these sights sit along that one line, so the base
             matters less than you might think — our guide to{" "}
             <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>where to stay in Osaka</Link>{" "}
-            compares Namba, Shinsaibashi and Umeda by the train to Kansai Airport and Shin-Osaka.
+            compares Namba, Shinsaibashi and Umeda by the train to Kansai Airport and Shin-Osaka. On a day of free
+            sights such as Dotonbori, Shinsekai and Kuromon Market, the{" "}
+            <Link href="/guides/transport/osaka-metro-pass" style={linkStyle}>Osaka subway pass</Link>{" "}
+            at ¥820 (¥620 at weekends) pays off from the fourth ¥240 ride.
           </p>
           <p className={styles.bodyText}>
             Osaka is the best base in Kansai for days out.{" "}

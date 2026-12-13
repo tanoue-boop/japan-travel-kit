@@ -262,8 +262,8 @@ const faqItems = [
     a: `41 attractions on the 2026 official list (${CHECKED}), each free once, plus unlimited rides on Osaka Metro, city buses, the New Tram and the private railways within Osaka city. The biggest regular fees are the Umeda Sky observatory until 15:00, the Tombori River Cruise, the Aqua-Liner, WONDER CRUISE and the Santa Maria day cruise (¥2,000 each), the Gozabune boat (¥1,800), the Captain Line (¥1,700) and Tsutenkaku (¥1,500). Universal Studios Japan, the Kaiyukan aquarium and JR are not included.`,
   },
   {
-    q: "Osaka Amazing Pass vs Osaka Metro day pass: which is cheaper?",
-    a: `The Osaka Metro day pass (Enjoy Eco Card, ¥820 on weekdays, ¥620 at weekends) for rides alone; the ${PASS_1_DAY} Amazing Pass once the day's admissions top ¥2,680 on a weekday or ¥2,880 at the weekend. The Amazing Pass also covers the private railways within the city, which the Enjoy Eco Card does not.`,
+    q: "When is the Osaka Amazing Pass cheaper than a ride-only pass?",
+    a: `When the day's paid admissions top ¥2,680 on a weekday or ¥2,880 at the weekend. That is the gap between the ${PASS_1_DAY} Amazing Pass and the Osaka Metro day pass (Enjoy Eco Card, ¥820 on weekdays, ¥620 at weekends), which is the cheaper buy for rides alone. The Amazing Pass also covers the private railways within the city, which the Enjoy Eco Card does not.`,
   },
   {
     q: "Where to buy the Osaka Amazing Pass?",
@@ -854,16 +854,17 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
         {/* vs Osaka Metro day pass */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>vs the subway pass</span>
-          <h2 className={styles.sectionTitle}>Osaka Amazing Pass vs Osaka Metro Day Pass: Which Is Cheaper?</h2>
+          <h2 className={styles.sectionTitle}>When Do the Attractions Make the Amazing Pass Cheaper Than a Ride-Only Pass?</h2>
           <p className={styles.bodyText}>
-            For rides alone, the Osaka Metro day pass (Enjoy Eco Card): ¥820 on weekdays (¥620 at weekends) pays from the
-            fourth ¥240 subway ride. The {PASS_1_DAY} Amazing Pass beats it once the day&apos;s admissions top ¥2,680 on a
-            weekday (¥2,880 at the weekend), and it also covers the city&apos;s private railways. With one to three rides,
-            pay as you go on ICOCA. If you only need unlimited subway rides, the{" "}
+            Once the day&apos;s paid admissions top ¥2,680 on a weekday (¥2,880 at the weekend): that is what the{" "}
+            {PASS_1_DAY} Amazing Pass, with about 40 attractions included, costs over a ride-only pass. If you just want
+            an Osaka day pass for unlimited rides, take the{" "}
             <Link href="/guides/transport/osaka-metro-pass" style={officialLink}>
-              Osaka Metro day pass guide
+              Osaka Metro day pass
             </Link>{" "}
-            compares the Enjoy Eco Card, the Yoh-okoshi 30h Pass and ICOCA in full.
+            (Enjoy Eco Card, ¥820 on weekdays, ¥620 at weekends), which pays from the fourth ¥240 subway ride; that guide
+            compares it with the Yoh-okoshi 30h Pass, the Keihan Kyoto-Osaka pass and ICOCA. The Amazing Pass also
+            covers the city&apos;s private railways. With one to three rides, pay as you go on ICOCA.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

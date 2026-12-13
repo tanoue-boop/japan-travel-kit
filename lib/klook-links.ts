@@ -3260,6 +3260,16 @@ export const osakaMetroPassSameDayCards: KlookSameDayCard[] = [
 ];
 
 /**
+ * Osaka Metro pass, added 13 Dec 2026 (task-jtk-20261213-R02) — the arrival-day cards under the
+ * pass comparison table: the JR Haruka from Kansai Airport (5%) and the Klook eSIM (20%). Reuses
+ * osakaMetroPassChooserPrep's items; no new URLs, no prices.
+ */
+export const osakaMetroPassArrivalCards: KlookSameDayCard[] = [
+  { ...osakaMetroPassChooserPrep[3], kind: "Airport train" },
+  { ...osakaMetroPassChooserPrep[4], kind: "eSIM" },
+];
+
+/**
  * Osaka Amazing Pass, added 9 Nov 2026 — what the same Osaka trip still needs booking
  * once the pass day is planned. No new URLs: the food tour, the Kyoto and Nara day tour
  * and the Namba hotel search (6.5%), and the two airport trains (5%). The eSIM sits

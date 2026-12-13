@@ -804,6 +804,9 @@ export default function Osaka4DayItineraryPage({ updated }: { updated: PageUpdat
             JR fares {JR_FARES_CHECKED}. The Amazing Pass is on sale to 31 March 2027. The full break-even is in{" "}
             <Link href="/guides/attractions/osaka-attractions-pass">is the Osaka Amazing Pass worth it</Link>, and
             the JR pass in the <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> guide.
+            On a day without paid sights, the{" "}
+            <Link href="/guides/transport/osaka-metro-pass">Osaka Metro pass</Link> (the ¥820 weekday / ¥620 weekend
+            Enjoy Eco Card) is the cheaper ride-only ticket and pays off from the fourth ¥240 ride.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

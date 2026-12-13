@@ -851,7 +851,9 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             So the arithmetic that works for most two-day trips is a <strong>1-day Amazing Pass for Day 1</strong>{" "}
-            and an Enjoy Eco Card or an IC card for Day 2 — not the {PASS_2_DAY} two-day pass. The
+            and an{" "}
+            <Link href="/guides/transport/osaka-metro-pass">Osaka subway pass</Link> (the ¥820 weekday / ¥620
+            weekend Enjoy Eco Card) or an IC card for Day 2 — not the {PASS_2_DAY} two-day pass. The
             exception is a second day that stays inside the pass&apos;s own facility list, such as the bay
             and Umeda: the timed 2-day route, the 2026 attraction list and the break-even sums are in our{" "}
             <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> guide, and our{" "}

@@ -8,7 +8,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import {
   osakaAmazingPass,
-  osakaMetroPassChooserPrep,
+  osakaMetroPassArrivalCards,
   osakaMetroPassSameDayCards,
   osakaMetroPassTripPrep,
 } from "../../../lib/klook-links";
@@ -49,8 +49,25 @@ const PRICE_CHECKED_ISO = "2026-11-20";
  * ¥3,500/¥5,000, the ONE KANSAI Osaka Smart Access Pass ¥1,000 (Metro incl. Yumeshima + JR Loop/Sakurajima
  * lines, adults only, to 31 Mar 2027) and the Keihan & Osaka Metro 1-day ticket ¥2,160.
  */
-const ECO_CHECKED = "6 December 2026";
-const ECO_CHECKED_ISO = "2026-12-06";
+const ECO_CHECKED = "13 December 2026";
+const ECO_CHECKED_ISO = "2026-12-13";
+/**
+ * Re-read on 13 Dec 2026 (task R02): the English digital-tickets page for the 1-day pass ¥820/¥620/¥310, the
+ * 30h Pass ¥1,200/¥600, the Amazing Pass ¥3,500/¥5,000 and the Keihan & Osaka Metro 1-day ticket ¥2,160; the
+ * Enjoy Eco Card page (¥820 (¥20) / ¥620 / ¥310); Osaka Metro's "Special Discount Tickets" page, whose
+ * overseas-visitor "OSAKA 1-Day Pass & OSAKA 2-Day Pass" entry lists a sales period of 1 Apr 2019 – 31 Mar 2020
+ * (¥700 / ¥1,300 at the Kansai Tourist Information Center, overseas prices from travel agencies) and no later
+ * period; and Keihan's KYOTO-OSAKA SIGHTSEEING PASS 1day (Osaka Metro) page: ¥2,160, sold 1 Apr 2026 – 31 Mar
+ * 2027, Keihan Main (not Otsu), Uji, Katano lines and the Iwashimizu-hachimangu cable plus Osaka Metro and Osaka
+ * City Bus, digital QR ticket. The 2-ku fare of ¥240 matches the 2-ku group-fare example (¥216 = 90%) on the
+ * Japanese fare page the same day.
+ */
+const TABLE_CHECKED_ISO = "2026-12-13";
+const KEIHAN_PASS = 2160;
+const OFFICIAL_KEIHAN_URL = "https://www.keihan.co.jp/travel/en/tickets/special/osaka-subway";
+const OFFICIAL_SPECIAL_TICKETS_URL = "https://subway.osakametro.co.jp/en/guide/page/otoku-joshaken_tsunen.php";
+const OFFICIAL_DIGITAL_EN_URL =
+  "https://subway.osakametro.co.jp/en/guide/fare/category_digital_tickets/digital_tickets/digital_joshaken.php";
 
 const TITLE = "Osaka Metro Pass 2026: ¥820 Enjoy Eco Card vs Amazing Pass";
 const DESCRIPTION =
@@ -181,55 +198,84 @@ const vsRows = [
   { scenario: "Only 2–3 rides in a day",          pick: "ICOCA / Suica",  note: "Pay-as-you-go is cheaper than any day pass at this level of use." },
 ];
 
-/** The "which Osaka subway pass" table: one column per option, the verdict first. */
-const chooserCols = ["Enjoy Eco Card (1-day pass)", "Osaka Amazing Pass", "Yoh-okoshi 30h Pass", "ICOCA (pay per ride)"];
-const chooserRows: { label: string; cells: string[] }[] = [
+/**
+ * Table 1 (R02, 13 Dec 2026): every Osaka Metro pass a visitor is offered, one row each, the verdict row
+ * first. Columns: price, who can buy it, lines (city bus yes/no), where to buy (digital yes/no), best for.
+ */
+const passTableCols = ["Pass", "Adult price", "Who can buy it", "Lines (Osaka City Bus?)", "Where to buy (digital?)", "Best for"];
+const passTableRows: { pass: string; cells: string[]; verdict?: boolean }[] = [
   {
-    label: "Verdict",
-    cells: [
-      `Best for most visitors: rides only, and it pays off from the ${ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th ${yen(FARE_2KU)} ride on a weekday`,
-      `Only for a day of paid sights worth more than the ${yen(AMAZING_1_DAY - ECO_WEEKDAY)} it costs over a weekday card`,
-      "An afternoon arrival plus a full next day, if you can do without buses",
-      "Two or three rides a day, and any day that includes JR",
-    ],
-  },
-  {
-    label: "Adult price",
+    pass: "Verdict: Enjoy Eco Card (1-day Osaka Metro pass)",
+    verdict: true,
     cells: [
       `${yen(ECO_WEEKDAY)} weekdays, ${yen(ECO_WEEKEND)} Sat, Sun & holidays (child ${yen(ECO_CHILD)})`,
-      `${yen(AMAZING_1_DAY)} for 1 day, ${yen(AMAZING_2_DAY)} for 2 days (no child pass)`,
+      "Anyone; no passport",
+      "All Osaka Metro lines except Yumeshima Station; Osaka City Bus yes (some routes excluded)",
+      "Any station ticket machine; the same pass as a QR code on SURUTTO QRtto / e METRO (digital yes)",
+      `Most visitors: pays off from the ${ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th ${yen(FARE_2KU)} ride on a weekday, the ${ridesToBeat(ECO_WEEKEND, FARE_2KU)}rd at weekends`,
+    ],
+  },
+  {
+    pass: "\"Osaka Metro Pass\" 1-day / 2-day for overseas visitors",
+    cells: [
+      "No current official price. Osaka Metro's own listing for the overseas-only OSAKA 1-Day / 2-Day Pass shows a sales period that ended 31 March 2020",
+      "Overseas visitors (passport)",
+      "Osaka Metro and Osaka City Bus on the old official listing; check the voucher for the ticket it issues now",
+      "Reseller vouchers such as Klook, exchanged in Osaka or used as a QR code",
+      "Paying in your own currency before you fly; compare against the station price first",
+    ],
+  },
+  {
+    pass: "Yoh-okoshi 30h Pass (the official 2-day option)",
+    cells: [
       "¥1,200 (child ¥600)",
-      "No pass price: each ride is charged at the ordinary fare",
+      "Anyone",
+      "All Osaka Metro lines including Yumeshima; Osaka City Bus no",
+      "SURUTTO QRtto / e METRO only (digital only)",
+      "An afternoon arrival plus a full next day on the subway",
     ],
   },
   {
-    label: "Where it works",
+    pass: "Osaka Amazing Pass, 1 day",
     cells: [
-      "All Osaka Metro lines except Yumeshima Station, plus Osaka City Bus (some routes excluded); one calendar day",
-      "Osaka Metro, Osaka City Bus (some routes excluded), New Tram, and Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City",
-      "All Osaka Metro lines including Yumeshima, for 30 hours from first use; no Osaka City Bus",
-      "Osaka Metro, JR and other railways and buses, pay-as-you-go",
+      `${yen(AMAZING_1_DAY)} (no child price)`,
+      "Anyone",
+      "Osaka Metro, Osaka City Bus yes, New Tram, and Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City",
+      "SURUTTO QRtto online only (digital only)",
+      `A day of paid sights worth more than the ${yen(AMAZING_1_DAY - ECO_WEEKDAY)} it adds over a weekday card; about 40 attractions included`,
     ],
   },
   {
-    label: "Extras",
+    pass: "Osaka Amazing Pass, 2 days",
     cells: [
-      "Discounts at more than 20 sightseeing spots in Osaka City",
-      "About 40 attractions included, each once",
-      "Rides only",
-      "Also pays in shops that show the IC mark",
+      `${yen(AMAZING_2_DAY)} (no child price)`,
+      "Anyone",
+      "As the 1-day pass, on two consecutive days",
+      "SURUTTO QRtto online only (digital only)",
+      `Two sightseeing days whose admissions exceed ${yen(AMAZING_2_DAY - ECO_WEEKDAY * 2)} over two weekday cards`,
     ],
   },
   {
-    label: "Where to buy",
+    pass: "KYOTO-OSAKA SIGHTSEEING PASS 1day (Osaka Metro version, Keihan)",
     cells: [
-      "Ticket machines at any Osaka Metro station; the QR version in the e METRO app",
-      "SURUTTO QRtto online only (smartphone needed); not sold at ticket offices",
-      "e METRO app or SURUTTO QRtto, then start it within 30 days",
-      "Station ticket machines, or ICOCA on Apple Pay",
+      `${yen(KEIHAN_PASS)}`,
+      "Sold by Keihan as a pass for visitors to Japan",
+      "Keihan Main (not Otsu), Uji and Katano lines and the Iwashimizu-hachimangu cable, plus all Osaka Metro lines and Osaka City Bus yes",
+      "Digital QR ticket online, on sale 1 Apr 2026 – 31 Mar 2027 (digital yes)",
+      "A day that rides Keihan to Kyoto (Gion-Shijo, Fushimi-Inari) and the subway in Osaka",
     ],
   },
 ];
+
+/** Table 2 (R02): break-even by number of rides, at the 1-, 2- and 3-ku adult fares. */
+const rideCounts = [2, 3, 4, 5, 6];
+const breakEvenFares = [190, 240, 290];
+const rideCell = (rides: number, fare: number) => {
+  const total = rides * fare;
+  const wd = total > ECO_WEEKDAY;
+  const we = total > ECO_WEEKEND;
+  return `${yen(total)}: ${wd ? `pass wins weekdays (+${yen(total - ECO_WEEKDAY)})` : we ? "pass wins at weekends only" : "pay per ride"}`;
+};
 
 /** Sample Osaka subway days, adult single fares from Osaka Metro's route & fare search. */
 const routeRows = [
@@ -271,22 +317,22 @@ const passPoints = [
 const faqItems = [
   {
     q: "How much is the Osaka Metro day pass in 2026?",
-    a: "The Osaka Metro day pass, the Enjoy Eco Card, costs ¥820 for adults on weekdays and ¥620 on Saturdays, Sundays and public holidays, and ¥310 for children on any day. The adult prices include a ¥20 station barrier-free fee, and the QR-code version in the e METRO app costs the same. Osaka Metro ended sales of the old 26-hour (¥1,000) and 48-hour (¥1,800) tickets on 30 September 2026; the nearest longer option is the Yoh-okoshi 30h Pass at ¥1,200. Prices checked 6 December 2026 on subway.osakametro.co.jp.",
+    a: "The Osaka Metro day pass, the Enjoy Eco Card, costs ¥820 for adults on weekdays and ¥620 on Saturdays, Sundays and public holidays, and ¥310 for children on any day. The adult prices include a ¥20 station barrier-free fee, and the QR-code version in the e METRO app costs the same. There is no 2-day pass at the station: Osaka Metro ended sales of the 26-hour (¥1,000) and 48-hour (¥1,800) tickets on 30 September 2026, the nearest longer option is the Yoh-okoshi 30h Pass at ¥1,200, and the overseas-visitor 1-day / 2-day pass has no current official price (its last official listing ended on 31 March 2020). Prices checked 13 December 2026 on subway.osakametro.co.jp.",
   },
   {
-    q: "What does the Osaka Metro one-day pass cover?",
-    a: "Unlimited rides for one calendar day on every Osaka Metro line except Yumeshima Station, and on Osaka City Bus except buses bound for IKEA Tsuruhama and other routes named in the bus regulations. It does not cover JR (the Osaka Loop Line or the train to Universal Studios Japan) or the Hankyu, Kita-Osaka Kyuko and Kintetsu trains that run through onto the subway beyond the Osaka Metro section. It also gives admission discounts at about 20 sights in Osaka City on the day of use. For the JR Osaka Loop Line as well, Osaka Metro sells the ONE KANSAI Osaka Smart Access Pass at ¥1,000 (adults only, no buses). Checked 6 December 2026 on subway.osakametro.co.jp.",
+    q: "Does the Osaka Metro pass cover JR or city buses?",
+    a: "City buses yes, JR no. The Enjoy Eco Card gives unlimited rides for one calendar day on every Osaka Metro line except Yumeshima Station and on Osaka City Bus except buses bound for IKEA Tsuruhama and other routes named in the bus regulations. It does not cover JR (the Osaka Loop Line or the train to Universal Studios Japan) or the Hankyu, Kita-Osaka Kyuko and Kintetsu trains that run through onto the subway beyond the Osaka Metro section. The ¥1,200 30h Pass covers no buses. For the JR Osaka Loop Line as well, Osaka Metro sells the ONE KANSAI Osaka Smart Access Pass at ¥1,000 (adults only, no buses). Checked 13 December 2026 on subway.osakametro.co.jp.",
   },
   {
     q: "Is the Osaka Metro pass worth it?",
     a: "Yes, from the 4th ¥240 ride on a weekday or the 3rd at the weekend. With the cheapest fare at ¥190, it takes 5 rides on a weekday and 4 at the weekend. A day of Namba, Osaka Castle, Umeda and Tennoji costs ¥1,010 in single fares, so the ¥820 card saves ¥190 on a weekday and ¥390 at the weekend; a there-and-back trip to the Kaiyukan aquarium is ¥580, which is cheaper than either card. Fares checked 20 November 2026 on Osaka Metro's route and fare search.",
   },
   {
-    q: "Enjoy Eco Card vs Osaka Amazing Pass: which should I buy?",
-    a: "Buy the Enjoy Eco Card if the day is mostly rides, and the Osaka Amazing Pass only if the paid sights you will enter add up to more than the difference. The Amazing Pass is ¥3,500 for one day and ¥5,000 for two, with about 40 attractions included and no child price, so it costs ¥2,680 more than a weekday Enjoy Eco Card. It also covers Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City, which the Enjoy Eco Card does not. Prices checked 6 December 2026 on Osaka Metro's digital tickets page.",
+    q: "Osaka Metro pass or Amazing Pass: which is cheaper?",
+    a: "The Osaka Metro pass, for rides alone: the Enjoy Eco Card is ¥820 on a weekday against ¥3,500 for the 1-day Osaka Amazing Pass, which costs ¥2,680 more. The Amazing Pass (¥3,500 for one day, ¥5,000 for two, no child price) is cheaper only if the paid sights you will enter add up to more than that difference; it includes about 40 attractions and also covers Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City. Prices checked 13 December 2026 on Osaka Metro's digital tickets page.",
   },
   {
-    q: "Where do I buy the Osaka Metro pass?",
+    q: "Where can you buy the Osaka Metro pass?",
     a: "At the ticket machines in any Osaka Metro station, on the day, with no passport and nothing to collect; the commuter pass sales offices and station stands sell it too. The QR-code version and the Yoh-okoshi 30h Pass are sold in the e METRO app and on SURUTTO QRtto and must be started within 30 days of purchase. A Klook voucher is exchanged at an Osaka Metro ticket office or the Kansai Tourist Information Center at Kansai Airport with your passport. Station and app sales checked 20 November 2026; the voucher exchange checked 20 October 2026.",
   },
 ];
@@ -398,16 +444,18 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
       <div className={styles.content}>
         {/* The answer, before anything else */}
         <p className={styles.bodyText}>
-          The Osaka Metro pass for one day, the Enjoy Eco Card, costs <strong>{yen(ECO_WEEKDAY)} for adults on weekdays and{" "}
-          {yen(ECO_WEEKEND)} on Saturdays, Sundays and holidays</strong> (children {yen(ECO_CHILD)}) and gives unlimited
-          rides on every Osaka Metro line except Yumeshima Station, plus Osaka City Bus, for one calendar day (Osaka
-          Metro&apos;s official page, checked {ECO_CHECKED}). The Osaka subway day pass pays for itself on the{" "}
-          {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th {yen(FARE_2KU)} ride on a weekday or the{" "}
-          {ridesToBeat(ECO_WEEKEND, FARE_2KU)}rd at the weekend, so a day of Namba, Osaka Castle, Umeda and Tennoji
-          ({yen(routeRows[0].total)} in single fares) saves {yen(routeRows[0].total - ECO_WEEKDAY)} on a weekday. Choose the{" "}
+          The Osaka Metro 1-day pass is the Enjoy Eco Card: <strong>{yen(ECO_WEEKDAY)} for adults on weekdays and{" "}
+          {yen(ECO_WEEKEND)} on Saturdays, Sundays and holidays</strong> (children {yen(ECO_CHILD)}), for unlimited
+          rides on Osaka Metro (except Yumeshima Station) and Osaka City Bus for one calendar day (Osaka Metro, checked{" "}
+          {ECO_CHECKED}). The 1-day and 2-day &quot;Osaka Metro Pass&quot; for overseas visitors has no current official
+          price, because Osaka Metro&apos;s own listing for it ended on 31 March 2020; the official 2-day option is the
+          ¥1,200 Yoh-okoshi 30h Pass, and the{" "}
           <Link href="/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>Osaka Amazing Pass</Link>{" "}
-          ({yen(AMAZING_1_DAY)} for one day, {yen(AMAZING_2_DAY)} for two) only if your paid admissions that day exceed
-          the {yen(AMAZING_1_DAY - ECO_WEEKDAY)} it adds, and an ICOCA for just two or three rides.
+          with about 40 attractions is {yen(AMAZING_1_DAY)} for one day and {yen(AMAZING_2_DAY)} for two. The{" "}
+          {yen(ECO_WEEKDAY)} pass pays off on the {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th {yen(FARE_2KU)} ride on a
+          weekday ({ridesToBeat(ECO_WEEKDAY, 190)}th at the ¥190 minimum fare) and the{" "}
+          {ridesToBeat(ECO_WEEKEND, FARE_2KU)}rd at weekends, so a day of Namba, Osaka Castle, Umeda and Tennoji (
+          {yen(routeRows[0].total)} in single fares) saves {yen(routeRows[0].total - ECO_WEEKDAY)} on a weekday.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.25rem 0 1.5rem" }}>
           <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
@@ -480,30 +528,29 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
         {/* Which pass: the comparison table, then the booking block straight under it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Which Osaka Subway Pass Should I Buy?</h2>
+          <h2 className={styles.sectionTitle}>Which Osaka Metro Pass Should I Buy?</h2>
           <p className={styles.bodyText}>
             For most visitors, the {yen(ECO_WEEKDAY)} / {yen(ECO_WEEKEND)} Enjoy Eco Card: it is the cheapest unlimited
             Osaka subway pass and pays off from the {ridesToBeat(ECO_WEEKDAY, FARE_2KU)}th {yen(FARE_2KU)} ride on a
-            weekday. The Amazing Pass is for sightseeing-heavy days, the 30h Pass for an afternoon arrival, and an ICOCA
-            for light days or anything on JR.
+            weekday. The Amazing Pass is for sightseeing-heavy days, the 30h Pass for an afternoon arrival, the{" "}
+            {yen(KEIHAN_PASS)} Keihan pass for a day that also goes to Kyoto, and an ICOCA for light days or anything on JR.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th></th>
-                    {chooserCols.map((h) => (
+                    {passTableCols.map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {chooserRows.map((row, i) => (
-                    <tr key={row.label}>
-                      <td className={styles.tdProvider}>{row.label}</td>
+                  {passTableRows.map((row) => (
+                    <tr key={row.pass}>
+                      <td className={styles.tdProvider}>{row.pass}</td>
                       {row.cells.map((c, j) => (
-                        <td key={j} style={{ fontSize: "0.85rem", fontWeight: i === 0 ? 700 : undefined }}>{c}</td>
+                        <td key={j} style={{ fontSize: "0.85rem", fontWeight: row.verdict ? 700 : undefined }}>{c}</td>
                       ))}
                     </tr>
                   ))}
@@ -512,21 +559,75 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            Last checked: {PRICE_CHECKED_ISO}. Sources:{" "}
+            Last checked: {TABLE_CHECKED_ISO}. Sources:{" "}
             <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro Enjoy Eco Card</a>,{" "}
-            <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro digital tickets (30h Pass, in Japanese)</a>,{" "}
+            <a href={OFFICIAL_DIGITAL_EN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro digital tickets (30h Pass, Amazing Pass)</a>,{" "}
+            <a href={OFFICIAL_SPECIAL_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro special discount tickets (overseas-visitor pass)</a>,{" "}
             <a href={OFFICIAL_AMAZING_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Amazing Pass official site</a>{" "}
             and{" "}
-            <a href={OFFICIAL_ICOCA_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>JR West ICOCA</a>.
+            <a href={OFFICIAL_KEIHAN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Keihan KYOTO-OSAKA SIGHTSEEING PASS (Osaka Metro)</a>.
           </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.5rem 0 0" }}>
+            <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+              Check the Osaka Metro Pass on Klook →
+            </KlookLink>
+            <KlookLink href={osakaAmazingPass.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              Check the Osaka Amazing Pass on Klook →
+            </KlookLink>
+          </div>
         </section>
 
-        <KlookTripPrep
-          label="Book the pass"
-          heading="Book the Pass, Then the Rest of the Day"
-          intro="The voucher and the Amazing Pass first, then what a pass day in Osaka still needs: a guided day over the same stops, the airport train no Osaka subway pass covers, and data for the fare search."
-          items={osakaMetroPassChooserPrep}
-        />
+        {/* R02 (13 Dec 2026): the arrival-day bookings under table 1 — Haruka (5%) and the Klook eSIM (20%). */}
+        <KlookSameDayCards heading="Arriving the Same Day? Book the Airport Train and Data" cards={osakaMetroPassArrivalCards} />
+
+        {/* Table 2: break-even by number of rides */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Break-even</span>
+          <h2 className={styles.sectionTitle}>How Many Rides Make the Osaka Metro Pass Worth It?</h2>
+          <p className={styles.bodyText}>
+            Four rides on a weekday and three at the weekend: four {yen(FARE_2KU)} rides cost {yen(FARE_2KU * 4)} against
+            the {yen(ECO_WEEKDAY)} pass, and three cost {yen(FARE_2KU * 3)} against the {yen(ECO_WEEKEND)} weekend price.
+            Osaka Metro fares start at ¥190 (1-ku, up to 3 km), and most central hops such as Umeda–Namba are ¥240.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Rides in a day", ...breakEvenFares.map((f) => `At ${yen(f)} a ride`)].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>Break-even ride</td>
+                    {breakEvenFares.map((f) => (
+                      <td key={f} style={{ fontWeight: 700, fontSize: "0.85rem" }}>
+                        Ride {ridesToBeat(ECO_WEEKDAY, f)} on a weekday, ride {ridesToBeat(ECO_WEEKEND, f)} at weekends
+                      </td>
+                    ))}
+                  </tr>
+                  {rideCounts.map((n) => (
+                    <tr key={n}>
+                      <td className={styles.tdProvider}>{n} rides</td>
+                      {breakEvenFares.map((f) => (
+                        <td key={f} style={{ fontSize: "0.85rem" }}>{rideCell(n, f)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
+            Last checked: {TABLE_CHECKED_ISO} (pass prices); zone fares {PRICE_CHECKED_ISO}. Sources:{" "}
+            <a href={OFFICIAL_FARES_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro fares</a>{" "}
+            and{" "}
+            <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Enjoy Eco Card</a>.
+            Adult fares include the barrier-free fee; the ride counts are arithmetic on those fares.
+          </p>
+        </section>
 
         {/* Sample day: single fares vs the pass */}
         <section className={styles.comparisonSection}>
@@ -645,7 +746,7 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
         {/* Worth it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Break-even</span>
-          <h2 className={styles.sectionTitle}>Is the Osaka Metro Pass Worth It?</h2>
+          <h2 className={styles.sectionTitle}>Is the Osaka Metro Pass Worth It at Every Fare Zone?</h2>
           <p className={styles.bodyText}>
             Yes, once you take four ¥240 rides on a weekday (¥960 against the ¥820 pass) or three at the weekend (¥720
             against ¥620). Fares go by distance, so the table
@@ -757,10 +858,12 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
         {/* Amazing Pass comparison, then the booking slots */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compared</span>
-          <h2 className={styles.sectionTitle}>Enjoy Eco Card vs Osaka Amazing Pass: Which Should I Buy?</h2>
+          <h2 className={styles.sectionTitle}>Osaka Metro Pass or Amazing Pass: Which Is Cheaper?</h2>
           <p className={styles.bodyText}>
-            Buy the Enjoy Eco Card for rides alone, and the Osaka Amazing Pass only if you will enter enough paid sights
-            to cover the difference. The Amazing Pass is now {yen(AMAZING_1_DAY)} for one day and {yen(AMAZING_2_DAY)} for
+            The Osaka Metro pass is cheaper for rides alone: the Enjoy Eco Card costs {yen(ECO_WEEKDAY)} on a weekday
+            against {yen(AMAZING_1_DAY)} for the 1-day Amazing Pass, a gap of {yen(AMAZING_1_DAY - ECO_WEEKDAY)}. The
+            Amazing Pass only comes out cheaper when the paid admissions you would use that day add up to more than
+            that gap. The Amazing Pass is now {yen(AMAZING_1_DAY)} for one day and {yen(AMAZING_2_DAY)} for
             two, on sale until 31 March 2027. Older pages quoting ¥2,500 and ¥3,300 are out of date. The timed 1-day and
             2-day routes, the full 2026 attraction list and the sums for each are in the{" "}
             <Link href="/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>Osaka Amazing Pass</Link>{" "}
@@ -839,9 +942,21 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
           <span className={styles.sectionLabel}>The two-day question</span>
           <h2 className={styles.sectionTitle}>Is There a 2-Day Osaka Metro Pass?</h2>
           <p className={styles.bodyText}>
-            No longer: Osaka Metro stopped selling the 2-day (48-hour) ticket on 30 September 2026, and the nearest
-            replacement is the ¥1,200 Yoh-okoshi 30h Pass (¥600 for children). For two full calendar days, two Enjoy
-            Eco Cards cost ¥1,640 on weekdays or ¥1,240 at the weekend. Checked {CHECKED}.
+            Not from Osaka Metro at a station: it stopped selling the 2-day (48-hour) ticket on 30 September 2026, and
+            the nearest replacement is the ¥1,200 Yoh-okoshi 30h Pass (¥600 for children). For two full calendar days,
+            two Enjoy Eco Cards cost ¥1,640 on weekdays or ¥1,240 at the weekend, and the 2-day Osaka Amazing Pass is{" "}
+            {yen(AMAZING_2_DAY)} with attractions included. Checked {CHECKED}.
+          </p>
+          <p className={styles.bodyText}>
+            The 2-day &quot;Osaka Metro Pass&quot; sold to overseas visitors is a reseller voucher. Osaka Metro&apos;s
+            own page for the overseas-only OSAKA 1-Day Pass and OSAKA 2-Day Pass lists a sales period of 1 April 2019 to
+            31 March 2020 and no later one, so there is no current official price to compare; check on the listing
+            which Osaka Metro ticket the voucher gives you, then compare it with ¥1,200 (30h) or ¥1,640 (two weekday
+            cards). Last checked: {TABLE_CHECKED_ISO},{" "}
+            <a href={OFFICIAL_SPECIAL_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              Osaka Metro special discount tickets
+            </a>
+            .
           </p>
           <div className={styles.stepsList}>
             {passPoints.map((point, i) => (
@@ -944,9 +1059,11 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
         {/* JR */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR lines</span>
-          <h2 className={styles.sectionTitle}>Can I Use the Osaka Subway Pass on JR Lines?</h2>
+          <h2 className={styles.sectionTitle}>Does the Osaka Metro Pass Cover JR or City Buses?</h2>
           <p className={styles.bodyText}>
-            No. The Enjoy Eco Card and the 30h Pass are Osaka Metro tickets, and JR is not among the Osaka Amazing
+            City buses yes, JR no: the {yen(ECO_WEEKDAY)} Enjoy Eco Card covers Osaka City Bus (except buses bound for
+            IKEA Tsuruhama and other named routes) but no JR line, and the ¥1,200 30h Pass covers neither. The Enjoy
+            Eco Card and the 30h Pass are Osaka Metro tickets, and JR is not among the Osaka Amazing
             Pass&apos;s participating lines either, which list Osaka Metro, Osaka City Bus, the New Tram and the Hankyu,
             Hanshin, Keihan, Kintetsu and Nankai trains mainly within Osaka City. Checked {PRICE_CHECKED}.
           </p>
@@ -959,10 +1076,19 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
             The one day ticket that does mix the two is the <strong>ONE KANSAI Osaka Smart Access Pass at ¥1,000</strong>{" "}
             (adults only, sold in the KANSAI MaaS app until 31 March 2027): every Osaka Metro line including Yumeshima,
             plus the JR Osaka Loop Line, the Sakurajima Line to Universal City, Shin-Osaka and JR Namba, but no buses.
-            For a day that ends in Kyoto, Osaka Metro also sells the Keihan &amp; Osaka Metro 1-day ticket at ¥2,160
-            (subway, Osaka City Bus and the Keihan Line). Last checked: 2026-12-06,{" "}
-            <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
-              Osaka Metro digital tickets (in Japanese)
+            For a day that goes to Kyoto, Keihan sells the <strong>KYOTO-OSAKA SIGHTSEEING PASS 1day (Osaka Metro
+            version) at {yen(KEIHAN_PASS)}</strong>: the Keihan Main Line to Kyoto (not the Otsu Line), the Uji and Katano lines and the Iwashimizu-hachimangu cable, plus every Osaka Metro line and Osaka
+            City Bus, as a digital QR ticket sold until 31 March 2027. Osaka Metro lists a Keihan &amp; Osaka Metro
+            1-day ticket at the same {yen(KEIHAN_PASS)} with the same lines. Take it over the Enjoy Eco Card when Kyoto
+            is on Keihan (Fushimi-Inari, Gion) rather than JR; it costs {yen(KEIHAN_PASS - ECO_WEEKDAY)} more than a
+            weekday Enjoy Eco Card, so the Keihan round trip plus any Kyoto rides has to beat that. Last checked:{" "}
+            {TABLE_CHECKED_ISO},{" "}
+            <a href={OFFICIAL_KEIHAN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              Keihan
+            </a>{" "}
+            and{" "}
+            <a href={OFFICIAL_DIGITAL_EN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              Osaka Metro digital tickets
             </a>
             .
           </p>
@@ -1007,9 +1133,11 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
         {/* Where to buy */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Where to buy</span>
-          <h2 className={styles.sectionTitle}>Where Can I Buy the Osaka Metro Pass?</h2>
+          <h2 className={styles.sectionTitle}>Where Can You Buy the Osaka Metro Pass?</h2>
           <p className={styles.bodyText}>
-            Buy the <strong>Enjoy Eco Card</strong> at any Osaka Metro station, with no advance booking and nothing to
+            At any Osaka Metro station ticket machine, for {yen(ECO_WEEKDAY)} on weekdays and {yen(ECO_WEEKEND)} at
+            weekends, or as a QR code on SURUTTO QRtto and the e METRO app at the same price. Buy the{" "}
+            <strong>Enjoy Eco Card</strong> with no advance booking and nothing to
             collect: the ticket machines, the commuter pass sales offices and the station stands all sell it. Decide on
             the day, based on how much you plan to move around. Checked {CHECKED}.
           </p>
@@ -1024,10 +1152,11 @@ export default function OsakaMetroPassPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText}>
             If you would rather pay in your own currency before you fly, resellers list a voucher version. Klook sells
-            an Osaka Metro 1-day / 2-day tourist pass under activity 11515, and exchange happens at an Osaka Metro
+            an Osaka Metro 1-day / 2-day pass for visitors under activity 11515, and exchange happens at an Osaka Metro
             ticket office or at the Kansai Tourist Information Center in Terminal 1 at Kansai International Airport, with
-            your passport. Because the underlying tickets changed on 1 October 2026, check on the product page which
-            ticket and which price you are actually buying before you book.
+            your passport. Osaka Metro itself publishes no current price for an overseas-visitor pass (its last listing
+            ended on 31 March 2020), and the underlying tickets changed on 1 October 2026, so check on the product page
+            which ticket you are actually buying and compare it with the {yen(ECO_WEEKDAY)} station price before you book.
           </p>
           <KlookLink
             href={METRO_URL}

@@ -502,7 +502,9 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
             away: the Captain Line crosses from Universal City Port to Kaiyukan in about 10 minutes (kaiyukan.com,
             read 2026-11-19), and our{" "}
             <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets">Kaiyukan tickets</Link> guide has the
-            price by date and the timed entry.
+            price by date and the timed entry. Universal City is on JR, which no{" "}
+            <Link href="/guides/transport/osaka-metro-pass">Osaka subway pass</Link> covers, so from a USJ hotel the
+            ¥820 Enjoy Eco Card only pays on a day spent mostly on Osaka Metro in the city.
           </p>
         </section>
 

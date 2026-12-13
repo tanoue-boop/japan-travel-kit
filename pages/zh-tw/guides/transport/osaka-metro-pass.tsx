@@ -53,8 +53,13 @@ const CHECKED = dateLabel("2026-11-04", LOCALE);
 const EARLIER_CHECK = dateLabel("2026-10-20", LOCALE);
 const PRICE_CHECKED = dateLabel("2026-11-20", LOCALE);
 const PRICE_CHECKED_ISO = "2026-11-20";
-const ECO_CHECKED = dateLabel("2026-12-06", LOCALE);
-const ECO_CHECKED_ISO = "2026-12-06";
+const ECO_CHECKED = dateLabel("2026-12-13", LOCALE);
+const ECO_CHECKED_ISO = "2026-12-13";
+// Re-checked 13 Dec 2026 with the English page (task R02): 1-day pass ¥820/¥620/¥310, 30h Pass ¥1,200/¥600,
+// Amazing Pass ¥3,500/¥5,000, Keihan KYOTO-OSAKA SIGHTSEEING PASS 1day (Osaka Metro) ¥2,160, and Osaka Metro's
+// overseas-visitor OSAKA 1-Day / 2-Day Pass listing whose last sales period ended 31 Mar 2020.
+const TABLE_CHECKED_ISO = "2026-12-13";
+const KEIHAN_PASS = 2160;
 
 const METRO_URL = klookFor(osakaMetroDayPass.url, LOCALE);
 const AMAZING_URL = klookFor(osakaAmazingPassUrl, LOCALE);
@@ -65,7 +70,10 @@ const OFFICIAL_DIGITAL_URL =
   "https://subway.osakametro.co.jp/guide/fare/category_digital_tickets/digital_tickets/digital_joshaken.php";
 const OFFICIAL_FARES_URL = "https://subway.osakametro.co.jp/en/guide/fare/fare/price.php";
 const OFFICIAL_ROUTE_SEARCH_URL = "https://kensaku.osakametro.co.jp/route/en/web/dia/";
-const OFFICIAL_ICOCA_URL = "https://www.westjr.co.jp/global/en/howto/icoca/";
+const OFFICIAL_KEIHAN_URL = "https://www.keihan.co.jp/travel/en/tickets/special/osaka-subway";
+const OFFICIAL_SPECIAL_TICKETS_URL = "https://subway.osakametro.co.jp/en/guide/page/otoku-joshaken_tsunen.php";
+const OFFICIAL_DIGITAL_EN_URL =
+  "https://subway.osakametro.co.jp/en/guide/fare/category_digital_tickets/digital_tickets/digital_joshaken.php";
 const OFFICIAL_MAP_URL = "https://subway.osakametro.co.jp/en/guide/routemap.php";
 const OFFICIAL_DISCOUNTS_URL = "https://subway.osakametro.co.jp/guide/page/waribiki_ichiran.php";
 const OFFICIAL_ZONES_URL = "https://subway.osakametro.co.jp/guide/libray/kusuuhyou/kusuuhyou20261001.pdf";
@@ -138,49 +146,80 @@ const vsRows = [
   { scenario: "一天只搭 2–3 次", pick: "ICOCA / Suica", note: "這樣的搭乘次數，按次付費比任何一日券都便宜。" },
 ];
 
-const chooserCols = ["Enjoy Eco Card（一日券）", "大阪周遊卡", "Yoh-okoshi 30h Pass", "ICOCA（按次付費）"];
-const chooserRows: { label: string; cells: string[] }[] = [
+/** Table 1 (R02, 13 Dec 2026): every Osaka Metro pass a visitor is offered, one row each, the verdict row first. */
+const passTableCols = ["票券", "成人票價", "誰可以買", "適用路線（大阪市巴士？）", "購票管道（數位版？）", "適合誰"];
+const passTableRows: { pass: string; cells: string[] }[] = [
   {
-    label: "結論",
-    cells: [
-      `最適合大多數旅客：只含交通，若每趟車資為 ${yen(FARE_2KU)}，平日搭乘 ${ridesToBeat(ECO_WEEKDAY, FARE_2KU)} 次就划算`,
-      `比平日卡貴 ${yen(AMAZING_1_DAY - ECO_WEEKDAY)}，只適合收費景點門票超過這個金額的一天`,
-      "下午抵達、隔天玩一整天，而且不需要搭巴士",
-      "一天搭 2–3 次，以及要搭 JR 的日子",
-    ],
-  },
-  {
-    label: "成人票價",
+    pass: "結論：Enjoy Eco Card（大阪地鐵一日券）",
     cells: [
       `平日 ${yen(ECO_WEEKDAY)}，週六、週日與國定假日 ${yen(ECO_WEEKEND)}（兒童 ${yen(ECO_CHILD)}）`,
-      `1 日 ${yen(AMAZING_1_DAY)}、2 日 ${yen(AMAZING_2_DAY)}（沒有兒童票）`,
+      "任何人皆可購買；不需要護照",
+      "夢洲站以外的大阪地鐵全線；大阪市巴士可搭（部分路線除外）",
+      "各車站售票機；同一種車票的 QR Code 版在 SURUTTO QRtto／e METRO 販售（有數位版）",
+      `大多數旅客：若每趟車資為 ${yen(FARE_2KU)}，平日搭到第 ${ridesToBeat(ECO_WEEKDAY, FARE_2KU)} 次、週末搭到第 ${ridesToBeat(ECO_WEEKEND, FARE_2KU)} 次就划算`,
+    ],
+  },
+  {
+    pass: "海外旅客用「Osaka Metro Pass」1 日／2 日券",
+    cells: [
+      "目前沒有官方票價。Osaka Metro 官方對海外旅客專用 OSAKA 1-Day / 2-Day Pass 所列的販售期間已於 2020 年 3 月 31 日結束",
+      "海外旅客（須持護照）",
+      "依舊的官方資料為大阪地鐵與大阪市巴士；現在兌換的是哪一種車票，請在電子憑證上確認",
+      "Klook 等第三方平台的電子憑證，在大阪兌換或以 QR Code 使用",
+      "想在出發前以自己的貨幣付款的人；購買前請先和車站票價比較",
+    ],
+  },
+  {
+    pass: "Yoh-okoshi 30h Pass（官方的 2 日選擇）",
+    cells: [
       "¥1,200（兒童 ¥600）",
-      "無固定票價，依每次搭乘的實際車資扣款",
+      "任何人皆可購買",
+      "大阪地鐵全線（含夢洲站）；大阪市巴士不可搭",
+      "僅限 SURUTTO QRtto／e METRO（僅數位版）",
+      "下午抵達、隔天再搭一整天地鐵",
     ],
   },
   {
-    label: "適用範圍",
+    pass: "大阪周遊卡（Osaka Amazing Pass）1 日",
     cells: [
-      "夢洲站以外的大阪地鐵全線，加上大阪市巴士（部分路線除外）；限使用當天",
-      "大阪地鐵、大阪市巴士（部分路線除外）、New Tram，以及阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段",
-      "大阪地鐵全線（含夢洲站），自首次使用起 30 小時內有效；不能搭大阪市巴士",
-      "大阪地鐵、JR 及其他鐵路與巴士，按次付費",
+      `${yen(AMAZING_1_DAY)}（沒有兒童票）`,
+      "任何人皆可購買",
+      "大阪地鐵、大阪市巴士可搭、New Tram，以及阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段",
+      "僅限 SURUTTO QRtto 線上購買（僅數位版）",
+      `收費景點門票超過比平日卡多出的 ${yen(AMAZING_1_DAY - ECO_WEEKDAY)} 的一天；含約 40 處景點`,
     ],
   },
   {
-    label: "其他優惠",
-    cells: ["大阪市內 20 多處觀光景點享折扣", "約 40 處景點，每處皆可免費入場一次", "只含交通", "也可在有 IC 標誌的商店付款"],
+    pass: "大阪周遊卡（Osaka Amazing Pass）2 日",
+    cells: [
+      `${yen(AMAZING_2_DAY)}（沒有兒童票）`,
+      "任何人皆可購買",
+      "與 1 日券相同，連續 2 天",
+      "僅限 SURUTTO QRtto 線上購買（僅數位版）",
+      `兩天觀光的門票合計超過兩張平日卡 ${yen(AMAZING_2_DAY - ECO_WEEKDAY * 2)} 以上`,
+    ],
   },
   {
-    label: "購票管道",
+    pass: "KYOTO-OSAKA SIGHTSEEING PASS 1day（京都・大阪觀光一日券，Osaka Metro 版，京阪）",
     cells: [
-      "大阪地鐵各站售票機；QR Code 版可透過 e METRO App 購買",
-      "僅限 SURUTTO QRtto 線上購買（需要智慧型手機）；售票處不販售",
-      "e METRO App 或 SURUTTO QRtto，購買後 30 天內開始使用",
-      "車站售票機，或 Apple Pay 的 ICOCA",
+      `${yen(KEIHAN_PASS)}`,
+      "京阪販售的訪日旅客用票券",
+      "京阪本線（不含大津線）、宇治線、交野線與石清水八幡宮參道纜車，加上大阪地鐵全線，大阪市巴士可搭",
+      "線上購買的數位 QR Code 車票，販售期間 2026 年 4 月 1 日至 2027 年 3 月 31 日（有數位版）",
+      "搭京阪去京都（祇園四條、伏見稻荷），在大阪搭地鐵的一天",
     ],
   },
 ];
+
+/** Table 2 (R02): break-even by number of rides, at the 1-, 2- and 3-ku adult fares. */
+const rideCounts = [2, 3, 4, 5, 6];
+const breakEvenFares = [190, 240, 290];
+const rideCell = (rides: number, fare: number) => {
+  const total = rides * fare;
+  const wd = total > ECO_WEEKDAY;
+  const we = total > ECO_WEEKEND;
+  return `${yen(total)}：${wd ? `平日也是一日券划算（+${yen(total - ECO_WEEKDAY)}）` : we ? "只有週末一日券划算" : "按次付費較便宜"}`;
+};
 
 const routeRows = [
   {
@@ -217,22 +256,22 @@ const passPoints = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年大阪地鐵一日券多少錢？",
-    a: "大阪地鐵一日券 Enjoy Eco Card，成人平日 ¥820，週六、週日與國定假日 ¥620，兒童不分日期 ¥310。成人票價已包含 ¥20 的車站無障礙設施費，e METRO App 的 QR Code 版價格相同。Osaka Metro 已於 2026 年 9 月 30 日停售舊的 26 小時券（¥1,000）與 48 小時券（¥1,800），較長天數最接近的選擇是 ¥1,200 的 Yoh-okoshi 30h Pass。票價於 2026 年 12 月 6 日在 subway.osakametro.co.jp 查核。",
+    a: "大阪地鐵一日券 Enjoy Eco Card，成人平日 ¥820，週六、週日與國定假日 ¥620，兒童不分日期 ¥310。成人票價已包含 ¥20 的車站無障礙設施費，e METRO App 的 QR Code 版價格相同。車站沒有販售 2 日券：Osaka Metro 已於 2026 年 9 月 30 日停售 26 小時券（¥1,000）與 48 小時券（¥1,800），較長天數最接近的選擇是 ¥1,200 的 Yoh-okoshi 30h Pass；海外旅客用的 1 日／2 日券目前沒有官方票價（最後一次官方刊登已於 2020 年 3 月 31 日結束）。票價於 2026 年 12 月 13 日在 subway.osakametro.co.jp 查核。",
   },
   {
-    q: "大阪地鐵一日券可以搭哪些交通工具？",
-    a: "使用當天可無限次搭乘大阪地鐵全線（夢洲站除外），以及大阪市巴士（往 IKEA 鶴濱等巴士規章所列路線除外）。不適用 JR（大阪環狀線、前往日本環球影城的列車），也不適用與地鐵直通運行的阪急、北大阪急行、近鐵列車在大阪地鐵區間以外的部分。使用當天在大阪市內約 20 處景點還能享門票折扣。要連 JR 大阪環狀線一起搭，Osaka Metro 另售 ¥1,000 的 ONE KANSAI 大阪 Smart Access Pass（僅限成人，不含巴士）。2026 年 12 月 6 日在 subway.osakametro.co.jp 查核。",
+    q: "大阪地鐵一日券可以搭 JR 或市營巴士嗎？",
+    a: "市營巴士可以，JR 不行。Enjoy Eco Card 使用當天可無限次搭乘大阪地鐵全線（夢洲站除外），以及大阪市巴士（往 IKEA 鶴濱等巴士規章所列路線除外）。不適用 JR（大阪環狀線、前往日本環球影城的列車），也不適用與地鐵直通運行的阪急、北大阪急行、近鐵列車在大阪地鐵區間以外的部分。¥1,200 的 30h Pass 不能搭任何巴士。要連 JR 大阪環狀線一起搭，Osaka Metro 另售 ¥1,000 的 ONE KANSAI 大阪 Smart Access Pass（僅限成人，不含巴士）。2026 年 12 月 13 日在 subway.osakametro.co.jp 查核。",
   },
   {
     q: "大阪地鐵一日券划算嗎？",
     a: "划算，若每趟車資為 ¥240，平日搭乘 4 次、週末搭乘 3 次就比較便宜。若都是最便宜的 ¥190 區間，平日要搭 5 次、週末要搭 4 次。以一天走訪難波、大阪城、梅田及天王寺的行程為例，按區間單獨購票是 ¥1,010，使用一日券，平日可省 ¥190、週末可省 ¥390；海遊館來回車資 ¥580，比平日及週末的一日券都便宜。車資於 2026 年 11 月 20 日透過 Osaka Metro 的路線與票價查詢確認。",
   },
   {
-    q: "Enjoy Eco Card 和大阪周遊卡該買哪一種？",
-    a: "當天主要需要交通票券就買 Enjoy Eco Card；只有要去的收費景點門票合計超過價差時，才買大阪周遊卡。大阪周遊卡 1 日 ¥3,500、2 日 ¥5,000，約 40 處景點免費入場，沒有兒童票，比平日 Enjoy Eco Card 貴 ¥2,680。周遊卡也可搭阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段，Enjoy Eco Card 則不行。票價於 2026 年 12 月 6 日在 Osaka Metro 數位車票頁面查核。",
+    q: "大阪地鐵一日券和大阪周遊卡，哪一個比較便宜？",
+    a: "只搭車的話，大阪地鐵一日券比較便宜：Enjoy Eco Card 平日 ¥820，大阪周遊卡 1 日 ¥3,500，貴 ¥2,680。大阪周遊卡（1 日 ¥3,500、2 日 ¥5,000，沒有兒童票）只有在要去的收費景點門票合計超過這個價差時才比較便宜；周遊卡含約 40 處景點，也可搭阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段。票價於 2026 年 12 月 13 日在 Osaka Metro 數位車票頁面查核。",
   },
   {
-    q: "大阪地鐵一日券在哪裡買？",
+    q: "大阪地鐵一日券可以在哪裡買？",
     a: "在大阪地鐵任一車站的售票機當天購買即可，不需要護照，也不用另外兌換；定期券售票處與車站商店也有販售。QR Code 版與 Yoh-okoshi 30h Pass 在 e METRO App 與 SURUTTO QRtto 販售，須在購買後 30 天內開始使用。Klook 的電子憑證要持護照到大阪地鐵售票處，或關西機場的關西旅遊資訊中心兌換。車站及 App 的購票資訊於 2026 年 11 月 20 日確認，憑證兌換資訊於 2026 年 10 月 20 日確認。",
   },
 ];
@@ -303,6 +342,12 @@ const sameDayCards: KlookSameDayCard[] = [
   { ...chooserPrep[2], kind: "一日遊" },
   { ...sameDayPrep[0], kind: "美食導覽" },
   { ...sameDayPrep[1], kind: "飯店" },
+];
+
+/** Same two cards as the English page's osakaMetroPassArrivalCards (R02, 13 Dec 2026): HARUKA and the Klook eSIM. */
+const arrivalCards: KlookSameDayCard[] = [
+  { ...chooserPrep[3], kind: "機場列車" },
+  { ...chooserPrep[4], kind: "eSIM" },
 ];
 
 const trail: Crumb[] = [...TRAIL_BASE["zh-tw"], { label: "大阪地鐵一日券" }];
@@ -404,19 +449,13 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         <Disclosure />
 
         <p className={styles.bodyText}>
-          大阪地鐵一日券 Enjoy Eco Card 的票價是
-          <strong>
-            成人平日 {yen(ECO_WEEKDAY)}，週六、週日與國定假日 {yen(ECO_WEEKEND)}
-          </strong>
-          （兒童 {yen(ECO_CHILD)}），使用當天可搭乘大阪地鐵全線（夢洲站除外）及大阪市巴士（Osaka Metro 官方頁面，
-          {ECO_CHECKED}查核）。若每趟車資為 {yen(FARE_2KU)}，平日搭乘 {ridesToBeat(ECO_WEEKDAY, FARE_2KU)} 次、週末搭乘{" "}
-          {ridesToBeat(ECO_WEEKEND, FARE_2KU)} 次就划算。以一天走訪難波、大阪城、梅田及天王寺的行程為例（各段車資合計{" "}
-          {yen(routeRows[0].total)}），平日可省 {yen(routeRows[0].total - ECO_WEEKDAY)}。只有當天預計支付的景點門票總額超過{" "}
-          {yen(AMAZING_1_DAY - ECO_WEEKDAY)} 的票價差額時，才選擇
+          大阪地鐵一日券就是 Enjoy Eco Card：
+          <strong>成人平日 {yen(ECO_WEEKDAY)}，週六、週日與國定假日 {yen(ECO_WEEKEND)}</strong>
+          （兒童 {yen(ECO_CHILD)}），使用當天可無限次搭乘大阪地鐵（夢洲站除外）及大阪市巴士（Osaka Metro，{ECO_CHECKED}查核）。海外旅客用的大阪地鐵 1 日／2 日「Osaka Metro Pass」目前沒有官方票價，因為 Osaka Metro 官方對這種票的刊登已於 2020 年 3 月 31 日結束；官方的 2 日選擇是 ¥1,200 的 Yoh-okoshi 30h Pass，而含約 40 處景點的
           <Link href="/zh-tw/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
             大阪周遊卡
           </Link>
-          （1 日 {yen(AMAZING_1_DAY)}、2 日 {yen(AMAZING_2_DAY)}）；只搭兩、三次的話用 ICOCA 即可。
+          是 1 日 {yen(AMAZING_1_DAY)}、2 日 {yen(AMAZING_2_DAY)}。{yen(ECO_WEEKDAY)} 的一日券在平日搭到第 {ridesToBeat(ECO_WEEKDAY, FARE_2KU)} 趟 {yen(FARE_2KU)} 的車就划算（若都是最低車資 ¥190 則是第 {ridesToBeat(ECO_WEEKDAY, 190)} 趟），週末則是第 {ridesToBeat(ECO_WEEKEND, FARE_2KU)} 趟，因此一天走訪難波、大阪城、梅田及天王寺的行程（按區間購票 {yen(routeRows[0].total)}）平日可省 {yen(routeRows[0].total - ECO_WEEKDAY)}。
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.25rem 0 1.5rem" }}>
           <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
@@ -480,25 +519,51 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>大阪地鐵乘車券該買哪一種？</h2>
           <p className={styles.bodyText}>
             對大多數旅客而言，{yen(ECO_WEEKDAY)}／{yen(ECO_WEEKEND)} 的 Enjoy Eco Card 是最合適的選擇：這是價格最低、可不限次數搭乘大阪地鐵的票券，若每趟車資為 {yen(FARE_2KU)}，平日搭乘{" "}
-            {ridesToBeat(ECO_WEEKDAY, FARE_2KU)} 次就划算。安排多個景點的日子選大阪周遊卡，下午抵達選 30h
-            Pass，搭車少或要搭 JR 的日子用 ICOCA。
+            {ridesToBeat(ECO_WEEKDAY, FARE_2KU)} 次就划算。安排多個景點的日子選大阪周遊卡，下午抵達選 30h Pass，當天也要去京都就選 {yen(KEIHAN_PASS)} 的京阪票券，搭車少或要搭 JR 的日子用 ICOCA。
           </p>
-          <Table head={["", ...chooserCols]} rows={chooserRows.map((row) => [row.label, ...row.cells])} boldFirstRow />
+          <Table head={passTableCols} rows={passTableRows.map((row) => [row.pass, ...row.cells])} boldFirstRow />
           <SourceNote>
-            截至 {PRICE_CHECKED_ISO}。資料來源：
+            最後查核：{TABLE_CHECKED_ISO}。資料來源：
             <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro Enjoy Eco Card</a>、
-            <a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro 數位乘車券（30h Pass，日文）</a>、
+            <a href={OFFICIAL_DIGITAL_EN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro 數位乘車券（30h Pass、大阪周遊卡）</a>、
+            <a href={OFFICIAL_SPECIAL_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro 優惠乘車券（海外旅客用票券）</a>、
             <a href={OFFICIAL_AMAZING_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>大阪周遊卡官方網站</a>與
-            <a href={OFFICIAL_ICOCA_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>JR 西日本 ICOCA</a>。
+            <a href={OFFICIAL_KEIHAN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>京阪 KYOTO-OSAKA SIGHTSEEING PASS（Osaka Metro 版）</a>。
           </SourceNote>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", margin: "0.5rem 0 0" }}>
+            <KlookLink href={METRO_URL} className={styles.verdictBtn} target="_blank" rel={KLOOK_REL}>
+              在 Klook 查看大阪地鐵乘車券價格 →
+            </KlookLink>
+            <KlookLink href={AMAZING_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
+              在 Klook 查看大阪周遊卡 →
+            </KlookLink>
+          </div>
         </section>
 
-        <KlookTripPrep
-          label="購買乘車券"
-          heading="先買乘車券，再安排當天其他行程"
-          intro="先是電子憑證與大阪周遊卡，接著是乘車券以外當天還需要的：走同樣景點的導覽行程、任何大阪地鐵票都不包含的機場列車，以及查詢車資用的行動數據。"
-          items={chooserPrep}
-        />
+        {/* R02 (13 Dec 2026): the arrival-day bookings under table 1 — HARUKA and the Klook eSIM. */}
+        <KlookSameDayCards heading="當天抵達嗎？先訂好機場列車與行動數據" cards={arrivalCards} />
+
+        {/* Table 2: break-even by number of rides */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>是否划算</span>
+          <h2 className={styles.sectionTitle}>大阪地鐵一日券要搭幾次才划算？</h2>
+          <p className={styles.bodyText}>
+            平日 4 次、週末 3 次：搭 4 趟 {yen(FARE_2KU)} 的車是 {yen(FARE_2KU * 4)}，超過 {yen(ECO_WEEKDAY)} 的一日券；搭 3 趟是 {yen(FARE_2KU * 3)}，超過週末票價 {yen(ECO_WEEKEND)}。Osaka Metro 的車資從 ¥190 起跳（1 區，3 公里以內），梅田–難波等市中心的大多數區間是 ¥240。
+          </p>
+          <Table
+            head={["一天搭乘次數", ...breakEvenFares.map((f) => `每趟 ${yen(f)}`)]}
+            rows={[
+              ["划算的搭乘次數", ...breakEvenFares.map((f) => `平日第 ${ridesToBeat(ECO_WEEKDAY, f)} 次，週末第 ${ridesToBeat(ECO_WEEKEND, f)} 次`)],
+              ...rideCounts.map((n) => [`${n} 次`, ...breakEvenFares.map((f) => rideCell(n, f))]),
+            ]}
+            boldFirstRow
+          />
+          <SourceNote>
+            最後查核：{TABLE_CHECKED_ISO}（票券價格）；區間車資 {PRICE_CHECKED_ISO}。資料來源：
+            <a href={OFFICIAL_FARES_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro 票價表</a>與
+            <a href={OFFICIAL_ECO_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Enjoy Eco Card</a>。成人車資已含無障礙設施費；搭乘次數是依這些車資計算的結果。
+          </SourceNote>
+        </section>
 
         {/* Sample days */}
         <section className={styles.comparisonSection}>
@@ -574,7 +639,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         {/* Worth it */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>是否划算</span>
-          <h2 className={styles.sectionTitle}>大阪地鐵一日券划算嗎？</h2>
+          <h2 className={styles.sectionTitle}>大阪地鐵一日券在每個車資區間都划算嗎？</h2>
           <p className={styles.bodyText}>
             划算，若每趟車資為 ¥240，只要平日搭乘 4 次（¥960，一日券 ¥820），或週末搭乘 3 次（¥720，一日券 ¥620）。車資依距離計算，下表列出搭到第幾次時一日券比每次購票便宜。
           </p>
@@ -645,9 +710,9 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         {/* Amazing Pass comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
-          <h2 className={styles.sectionTitle}>Enjoy Eco Card 和大阪周遊卡該買哪一種？</h2>
+          <h2 className={styles.sectionTitle}>大阪地鐵一日券和大阪周遊卡，哪一個比較便宜？</h2>
           <p className={styles.bodyText}>
-            只需要交通票券就買 Enjoy Eco Card；只有預計造訪的付費景點門票總額足以補上價差時，才買大阪周遊卡。大阪周遊卡目前 1 日{" "}
+            只搭車的話，大阪地鐵一日券比較便宜：Enjoy Eco Card 平日 {yen(ECO_WEEKDAY)}，大阪周遊卡 1 日 {yen(AMAZING_1_DAY)}，相差 {yen(AMAZING_1_DAY - ECO_WEEKDAY)}。只有當天會用到的收費景點門票合計超過這個差額時，大阪周遊卡才比較便宜。大阪周遊卡目前 1 日{" "}
             {yen(AMAZING_1_DAY)}、2 日 {yen(AMAZING_2_DAY)}，販售至 2027 年 3 月 31 日。寫著 ¥2,500 與 ¥3,300
             的舊網頁已經過時。依時間排的 1 日與 2 日行程、2026 年完整景點列表與各行程的計算，請見
             <Link href="/zh-tw/guides/attractions/osaka-attractions-pass" style={{ fontWeight: 600 }}>
@@ -700,8 +765,14 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>兩天的選擇</span>
           <h2 className={styles.sectionTitle}>有大阪地鐵 2 日券嗎？</h2>
           <p className={styles.bodyText}>
-            已經沒有了：Osaka Metro 於 2026 年 9 月 30 日停售 2 日券（48 小時券），最接近的替代是 ¥1,200 的 Yoh-okoshi 30h
-            Pass（兒童 ¥600）。若要在兩天內全天使用，兩張 Enjoy Eco Card 平日 ¥1,640、週末 ¥1,240。{CHECKED}查核。
+            車站買不到 Osaka Metro 的 2 日券：Osaka Metro 於 2026 年 9 月 30 日停售 2 日券（48 小時券），最接近的替代是 ¥1,200 的 Yoh-okoshi 30h Pass（兒童 ¥600）。若要在兩天內全天使用，兩張 Enjoy Eco Card 平日 ¥1,640、週末 ¥1,240，而含景點入場的大阪周遊卡 2 日是 {yen(AMAZING_2_DAY)}。{CHECKED}查核。
+          </p>
+          <p className={styles.bodyText}>
+            賣給海外旅客的「Osaka Metro Pass」2 日券是第三方平台的電子憑證。Osaka Metro 官方的海外旅客專用 OSAKA 1-Day Pass 與 OSAKA 2-Day Pass 頁面，所列販售期間是 2019 年 4 月 1 日至 2020 年 3 月 31 日，之後沒有新的期間，因此目前沒有官方票價可以比較；請在商品頁面確認電子憑證兌換的是哪一種 Osaka Metro 車票，再和 ¥1,200（30 小時）或 ¥1,640（兩張平日卡）比較。最後查核：{TABLE_CHECKED_ISO}，
+            <a href={OFFICIAL_SPECIAL_TICKETS_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              Osaka Metro 優惠乘車券
+            </a>
+            。
           </p>
           <div className={styles.stepsList}>
             {passPoints.map((point, i) => (
@@ -782,10 +853,9 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         {/* JR */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>JR 路線</span>
-          <h2 className={styles.sectionTitle}>大阪地鐵乘車券可以搭 JR 嗎？</h2>
+          <h2 className={styles.sectionTitle}>大阪地鐵一日券可以搭 JR 或市營巴士嗎？</h2>
           <p className={styles.bodyText}>
-            不行。Enjoy Eco Card 與 30h Pass 是大阪地鐵的車票，大阪周遊卡的適用路線也不含 JR；周遊卡的適用路線是大阪地鐵、大阪市巴士、New
-            Tram，以及阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段。{PRICE_CHECKED}查核。
+            市營巴士可以，JR 不行：{yen(ECO_WEEKDAY)} 的 Enjoy Eco Card 可搭大阪市巴士（往 IKEA 鶴濱等指定路線除外），但不能搭任何 JR 路線；¥1,200 的 30h Pass 兩者都不能搭。Enjoy Eco Card 與 30h Pass 是大阪地鐵的車票，大阪周遊卡的適用路線也不含 JR；周遊卡的適用路線是大阪地鐵、大阪市巴士、New Tram，以及阪急、阪神、京阪、近鐵、南海主要位於大阪市內的路段。{PRICE_CHECKED}查核。
           </p>
           <p className={styles.bodyText}>
             因此大阪環狀線、前往環球影城站（Universal City）的 JR，以及前往京都、奈良、神戶的 JR，都要用 ICOCA 或另外購票。如果一天大部分都搭
@@ -798,8 +868,18 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             能同時搭地鐵與 JR 的一日券是 <strong>ONE KANSAI 大阪 Smart Access Pass（¥1,000）</strong>：僅限成人，在 KANSAI MaaS App
             販售至 2027 年 3 月 31 日，可搭大阪地鐵全線（含夢洲站）及 JR 大阪環狀線、櫻島線（往環球影城站）、新大阪站與 JR
-            難波站，但不含巴士。若當天要去京都，Osaka Metro 也販售京阪・Osaka Metro 一日券 ¥2,160（地鐵、大阪市巴士與京阪線）。
-            最後查核：2026-12-06，<a href={OFFICIAL_DIGITAL_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>Osaka Metro 數位車票（日文）</a>。
+            難波站，但不含巴士。
+          </p>
+          <p className={styles.bodyText}>
+            當天要去京都的話，京阪販售<strong>KYOTO-OSAKA SIGHTSEEING PASS 1day（京都・大阪觀光一日券，Osaka Metro 版）{yen(KEIHAN_PASS)}</strong>：可搭往京都的京阪本線（不含大津線）、宇治線、交野線與石清水八幡宮參道纜車，加上大阪地鐵全線與大阪市巴士，為數位 QR Code 車票，販售至 2027 年 3 月 31 日。Osaka Metro 也列出同樣 {yen(KEIHAN_PASS)}、適用路線相同的京阪・Osaka Metro 一日券。去京都是搭京阪（伏見稻荷、祇園）而不是 JR 時，就選這張而不是 Enjoy Eco Card；它比平日 Enjoy Eco Card 貴 {yen(KEIHAN_PASS - ECO_WEEKDAY)}，京阪來回加上在京都的搭乘車資必須超過這個金額。最後查核：{TABLE_CHECKED_ISO}，
+            <a href={OFFICIAL_KEIHAN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              京阪
+            </a>
+            與
+            <a href={OFFICIAL_DIGITAL_EN_URL} target="_blank" rel="noopener" style={{ fontWeight: 600 }}>
+              Osaka Metro 數位車票
+            </a>
+            。
           </p>
         </section>
 
@@ -823,9 +903,9 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
         {/* Where to buy */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>購票管道</span>
-          <h2 className={styles.sectionTitle}>大阪地鐵一日券在哪裡買？</h2>
+          <h2 className={styles.sectionTitle}>大阪地鐵一日券可以在哪裡買？</h2>
           <p className={styles.bodyText}>
-            <strong>Enjoy Eco Card</strong> 在大阪地鐵任一車站都買得到，不需要事先購票，也不用兌換：售票機、定期券售票處與車站商店都有販售。依當天預計搭乘的次數，當天再決定即可。
+            在大阪地鐵任一車站的售票機就能買，平日 {yen(ECO_WEEKDAY)}、週末 {yen(ECO_WEEKEND)}；也可以在 SURUTTO QRtto 與 e METRO App 以相同價格購買 QR Code 版。<strong>Enjoy Eco Card</strong> 在大阪地鐵任一車站都買得到，不需要事先購票，也不用兌換：售票機、定期券售票處與車站商店都有販售。依當天預計搭乘的次數，當天再決定即可。
             {CHECKED}查核。
           </p>
           <p className={styles.bodyText}>
@@ -837,8 +917,7 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
             月 30 日。
           </p>
           <p className={styles.bodyText}>
-            若想在出發前以當地貨幣付款，第三方預訂平台也有電子憑證版。Klook 販售的大阪地鐵 1 日／2 日旅客乘車券，商品編號為 11515，須持護照到大阪地鐵售票處，或關西國際機場第
-            1 航廈的關西旅遊資訊中心兌換。由於 2026 年 10 月 1 日起車票種類已經改變，購票前請在商品頁面確認實際購買的是哪一種車票、什麼價格。
+            若想在出發前以當地貨幣付款，第三方預訂平台也有電子憑證版。Klook 販售的大阪地鐵 1 日／2 日訪日旅客乘車券，商品編號為 11515，須持護照到大阪地鐵售票處，或關西國際機場第 1 航廈的關西旅遊資訊中心兌換。Osaka Metro 本身並未公布海外旅客用票券的現行票價（最後一次刊登已於 2020 年 3 月 31 日結束），而且 2026 年 10 月 1 日起車票種類已經改變，購票前請在商品頁面確認實際購買的是哪一種車票，並和車站票價 {yen(ECO_WEEKDAY)} 比較。
           </p>
           <MetroCta />
         </section>
