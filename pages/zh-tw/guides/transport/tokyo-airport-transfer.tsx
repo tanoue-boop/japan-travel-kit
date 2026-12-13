@@ -802,6 +802,8 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
             Klook 頁面會在新分頁中開啟。本頁不列 Klook 價格：Klook 價格依日期而變，請在商品頁查看您那天的金額。
             上述鐵路票價為櫃檯售價——兩家業者都有販售價格更優惠的旅客票券，請見下方的{" "}
             <a href="#prebuy" style={{ color: "var(--text)", fontWeight: 600 }}>預購票一覽表</a>。
+            只想比較成田的兩種機場列車，請見{" "}
+            <Link href="/zh-tw/guides/transport/skyliner-vs-nex" style={{ color: "var(--text)", fontWeight: 600 }}>Skyliner vs 成田特快（N&apos;EX）比較</Link>，依飯店所在車站整理。
           </p>
         </section>
 

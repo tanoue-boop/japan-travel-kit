@@ -1484,6 +1484,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "HARUKA กับ Rapi:t 2026: รถไฟจากสนามบินคันไซไปเกียวโต นัมบะ ราคาและเวลา",
     thLabel: "HARUKA กับ Rapi:t",
   },
+  // Added 2026-12-14 (task jtk-20261214-TR02): Skyliner vs N'EX, the Narita counterpart of the HARUKA /
+  // Rapi:t page (598 impressions in 28 days on the English page). Titles lead with the comparison as each
+  // market searches it: 스카이라이너 vs 나리타 익스프레스(N'EX) 비교 / 나리타공항 도쿄 시내 가는법,
+  // Skyliner vs 成田特快（N'EX）比較 / 成田機場到東京交通, Skyliner 和成田特快（N'EX）哪个好 / 成田机场到东京市区交通,
+  // and Skyliner หรือ N'EX เปรียบเทียบ / เดินทางจากสนามบินนาริตะเข้าโตเกียว.
+  {
+    en: "/guides/transport/skyliner-vs-nex",
+    zhTw: "/zh-tw/guides/transport/skyliner-vs-nex",
+    zhTitle: "Skyliner vs 成田特快（N'EX）比較 2026：成田機場到東京交通票價與時間",
+    zhLabel: "Skyliner 與成田特快 N'EX 比較",
+    zhCn: "/zh-cn/guides/transport/skyliner-vs-nex",
+    zhCnTitle: "Skyliner 和成田特快（N'EX）哪个好？成田机场到东京市区交通票价与时间（2026）",
+    zhCnLabel: "Skyliner 与成田特快 N'EX 比较",
+    ko: "/ko/guides/transport/skyliner-vs-nex",
+    koTitle: "스카이라이너 vs 나리타 익스프레스(N'EX) 비교 2026: 나리타공항 도쿄 시내 가는법",
+    koLabel: "스카이라이너 vs N'EX 비교",
+    th: "/th/guides/transport/skyliner-vs-nex",
+    thTitle: "Skyliner หรือ N'EX เปรียบเทียบ 2026: เดินทางจากสนามบินนาริตะเข้าโตเกียว ราคาและเวลา",
+    thLabel: "Skyliner หรือ N'EX",
+  },
   // Added 2026-12-10 (task jtk-20261209-TR01): Tokyo to Osaka night bus — a Klook sale on 8 Dec from
   // this page. Titles lead with the trip as each market's guides write it: 도쿄 오사카 야간버스
   // (livejapan.com/ko a2000311, interpark tna titles), 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311,

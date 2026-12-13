@@ -802,6 +802,8 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
             Klook 页面会在新标签页打开。本页不列 Klook 价格：Klook 价格随日期变化，请在商品页查看你那天的金额。
             上述铁路票价为柜台售价——两家运营商都有卖更便宜的旅客票，请见下方的{" "}
             <a href="#prebuy" style={{ color: "var(--text)", fontWeight: 600 }}>预购票一览表</a>。
+            只想比较成田的两种机场列车，请看{" "}
+            <Link href="/zh-cn/guides/transport/skyliner-vs-nex" style={{ color: "var(--text)", fontWeight: 600 }}>Skyliner 和成田特快（N&apos;EX）哪个好</Link>，按酒店所在车站整理。
           </p>
         </section>
 

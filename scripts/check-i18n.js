@@ -304,6 +304,16 @@ const SEARCH_TERMS = {
     ko: "하루카 라피트 비교",
     th: "HARUKA กับ Rapi:t",
   },
+  // Added 2026-12-14 (2026-12-14 TR02): the Narita comparison as each market searches it — 스카이라이너 vs
+  // 나리타 익스프레스 (Naver / Google Korea), Skyliner vs 成田特快 (Taiwan / Hong Kong), Skyliner 和成田特快
+  // (Singapore / Malaysia) and เดินทางจากสนามบินนาริตะเข้าโตเกียว (the Thai title also leads with
+  // "Skyliner หรือ N'EX", but React escapes the apostrophe in the built <title>, so that term is not used here).
+  "/guides/transport/skyliner-vs-nex": {
+    "zh-tw": "Skyliner vs 成田特快",
+    "zh-cn": "Skyliner 和成田特快",
+    ko: "스카이라이너 vs 나리타 익스프레스",
+    th: "เดินทางจากสนามบินนาริตะเข้าโตเกียว",
+  },
   // Added 2026-12-10 (2026-12-09 TR01): the overnight trip as each market's results write it —
   // 도쿄 오사카 야간버스 (livejapan.com/ko a2000311, travel.interpark.com tna titles, loop.day guide),
   // 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311 "東京去大阪夜行巴士攻略", fun-japan.jp/tw and /hk 13343),
