@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -463,6 +464,9 @@ export default function SapporoToNisekoTransferPage({ updated }: { updated: Page
             </>
           }
         />
+
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock />
 
         <EsimCtaTop />
 

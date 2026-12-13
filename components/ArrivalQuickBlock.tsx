@@ -1,0 +1,139 @@
+import EsimQuickLine from "./EsimQuickLine";
+import { useComponentLocale } from "./componentLocale";
+import { JW_ESIM_URL, JW_REL, jwEsim5g } from "../lib/japan-wireless";
+import { AT_HANEDA_23, AT_NARITA_23, INBOUND_REL, airportTaxiUrls } from "../lib/inbound-partners";
+import type { Locale } from "../lib/i18n";
+
+/**
+ * "Use it as soon as you land" — one short block before the first heading of the airport and
+ * arrival pages (task jtk-20261213-P01, 13 Dec 2026).
+ *
+ * Why: in the week of 7 Dec the airport pages were the ones sending readers to Airport Taxi and
+ * Japan Bullet Train, while eSIM clicks stayed low; a reader looking up the airport train has
+ * usually not bought data yet.
+ *
+ * Contents:
+ * - `simbye` — the existing EsimQuickLine (Simbye 25% code, Klook, Airalo). Off on pages that
+ *   already carry EsimQuickLine, so it is never shown twice.
+ * - Japan Wireless eSIM — the task's link (japan-wireless.com/esim?via=masaru). Its 5G Unlimited
+ *   7-day price was re-read on choosePlan?via=masaru on 13 Dec 2026 (.a47tmp/plans.mjs): US$28.28,
+ *   the same as lib/japan-wireless.ts. pages/_app.tsx reports /esim links as product_type "esim",
+ *   so these clicks send esim_click as well as affiliate_click.
+ * - `airportTaxi` — Airport Taxi (Narita / Haneda only, so Tokyo pages only), links from
+ *   lib/inbound-partners.ts (via=masaru). /en/rates re-read 13 Dec 2026: ¥14,700 / ¥22,700 still
+ *   listed for the 23 wards.
+ *
+ * Measurement: data-placement="arrival-quick" on the wrapper (the Simbye line keeps its own
+ * "esim-quick-line").
+ */
+export const ARRIVAL_PLACEMENT = "arrival-quick";
+
+type Copy = {
+  lead: string;
+  jw: (price: string) => string;
+  jwLink: string;
+  at: (haneda: string, narita: string) => string;
+  fromNarita: string;
+  fromHaneda: string;
+  note: string;
+};
+
+const COPY: Record<Locale, Copy> = {
+  en: {
+    lead: "Ready the moment you land:",
+    jw: (p) =>
+      `Japan Wireless eSIM — 5G unlimited on KDDI, 7 days ${p}; the QR code comes straight after purchase and the line connects on arrival, with no ID check.`,
+    jwLink: "Japan Wireless eSIM →",
+    at: (h, n) =>
+      `Airport Taxi — fixed-fare car to any of Tokyo's 23 wards, ${h} from Haneda or ${n} from Narita, tolls included; free cancellation until 18:00 JST the day before.`,
+    fromNarita: "From Narita →",
+    fromHaneda: "From Haneda →",
+    note: "(affiliate links)",
+  },
+  ko: {
+    lead: "도착하자마자 쓰는 것:",
+    jw: (p) =>
+      `Japan Wireless eSIM — KDDI 5G 무제한 7일 ${p}. 구매 직후 QR 코드를 받고 일본 도착 시 바로 연결되며 신분 확인이 없습니다.`,
+    jwLink: "Japan Wireless eSIM 보기 →",
+    at: (h, n) =>
+      `Airport Taxi — 도쿄 23구 어디든 정액, 하네다 ${h}·나리타 ${n}(고속도로 통행료 포함). 전날 18:00(일본 시간)까지 무료 취소.`,
+    fromNarita: "나리타 출발 →",
+    fromHaneda: "하네다 출발 →",
+    note: "(제휴 링크)",
+  },
+  "zh-tw": {
+    lead: "一落地就能用：",
+    jw: (p) => `Japan Wireless eSIM — KDDI 5G 吃到飽 7 天 ${p}；購買後立即收到 QR code，抵達日本即可連線，無須身分驗證。`,
+    jwLink: "查看 Japan Wireless eSIM →",
+    at: (h, n) => `Airport Taxi — 東京 23 區一律定額，羽田 ${h}、成田 ${n}（含高速公路費）；前一天 18:00（日本時間）前免費取消。`,
+    fromNarita: "成田出發 →",
+    fromHaneda: "羽田出發 →",
+    note: "（聯盟行銷連結）",
+  },
+  "zh-cn": {
+    lead: "一落地就能用：",
+    jw: (p) => `Japan Wireless eSIM — KDDI 5G 不限流量 7 天 ${p}；购买后立即收到二维码，抵达日本即可连网，无需身份验证。`,
+    jwLink: "查看 Japan Wireless eSIM →",
+    at: (h, n) => `Airport Taxi — 东京 23 区统一定价，羽田 ${h}、成田 ${n}（含高速费）；前一天 18:00（日本时间）前免费取消。`,
+    fromNarita: "成田出发 →",
+    fromHaneda: "羽田出发 →",
+    note: "（推广联盟链接）",
+  },
+  th: {
+    lead: "ใช้ได้ทันทีที่ลงเครื่อง:",
+    jw: (p) =>
+      `Japan Wireless eSIM — 5G ไม่จำกัด เครือข่าย KDDI 7 วัน ${p} ได้รับ QR code ทันทีหลังซื้อ และเชื่อมต่อได้เมื่อถึงญี่ปุ่น ไม่ต้องยืนยันตัวตน`,
+    jwLink: "ดู Japan Wireless eSIM →",
+    at: (h, n) =>
+      `Airport Taxi — ราคาเหมาไปทุกเขตใน 23 เขตของโตเกียว จากฮาเนดะ ${h} จากนาริตะ ${n} รวมค่าทางด่วน ยกเลิกฟรีถึง 18:00 น. (เวลาญี่ปุ่น) ของวันก่อนเดินทาง`,
+    fromNarita: "จากนาริตะ →",
+    fromHaneda: "จากฮาเนดะ →",
+    note: "(ลิงก์พันธมิตร)",
+  },
+};
+
+export default function ArrivalQuickBlock({ simbye = false, airportTaxi = false }: { simbye?: boolean; airportTaxi?: boolean }) {
+  const locale = useComponentLocale();
+  const copy = COPY[locale];
+  const jw = jwEsim5g(7);
+  if (!jw) return null;
+  const linkStyle = { color: "var(--accent)", fontWeight: 600 } as const;
+  const wrapStyle = {
+    border: "1px solid var(--rule)",
+    borderLeft: "3px solid var(--accent)",
+    padding: "0.65rem 0.9rem",
+    margin: "0 0 1.5rem",
+    fontSize: "0.86rem",
+    lineHeight: 1.6,
+    color: "var(--text)",
+  } as const;
+  return (
+    <>
+      {simbye && <EsimQuickLine />}
+      <div data-placement={ARRIVAL_PLACEMENT} style={wrapStyle}>
+        <strong>{copy.lead}</strong>
+        <ul style={{ margin: "0.35rem 0 0", paddingLeft: "1.1rem" }}>
+          <li>
+            {copy.jw(`US$${jw.usd.toFixed(2)}`)}{" "}
+            <a href={JW_ESIM_URL} target="_blank" rel={JW_REL} style={linkStyle}>
+              {copy.jwLink}
+            </a>
+          </li>
+          {airportTaxi && (
+            <li>
+              {copy.at(AT_HANEDA_23, AT_NARITA_23)}{" "}
+              <a href={airportTaxiUrls.fromHaneda} target="_blank" rel={INBOUND_REL} style={linkStyle}>
+                {copy.fromHaneda}
+              </a>{" "}
+              ·{" "}
+              <a href={airportTaxiUrls.fromNarita} target="_blank" rel={INBOUND_REL} style={linkStyle}>
+                {copy.fromNarita}
+              </a>
+            </li>
+          )}
+        </ul>
+        <span style={{ color: "var(--text-muted)" }}>{copy.note}</span>
+      </div>
+    </>
+  );
+}

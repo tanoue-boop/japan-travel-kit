@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -697,6 +698,9 @@ export default function CnTokyoAirportTransferPage({ updated }: { updated: PageU
             </p>
           </div>
         </div>
+
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock simbye airportTaxi />
 
         <EsimCtaTop />
 

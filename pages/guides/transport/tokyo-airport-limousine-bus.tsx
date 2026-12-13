@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
@@ -508,6 +509,8 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
 
         {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
         <EsimQuickLine />
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock airportTaxi />
 
         {/* 4 Dec 2026: airport × stop table, conclusion row first. */}
         <section className={styles.comparisonSection}>

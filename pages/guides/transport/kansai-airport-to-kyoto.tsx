@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
@@ -378,6 +379,9 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
 
         {/* P01 (12 Dec 2026): 5% / 6.5% same-day cards directly under the main CTA, before the first H2. */}
         <KlookSameDayCards heading="Book With Your Kansai Airport to Kyoto Ride" cards={kansaiAirportKyotoSameDayCards} />
+
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock simbye />
 
         <EsimCtaTop />
 

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -446,6 +447,9 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
         <p className={styles.bodyText}>
           若要直達飯店門口，從關西機場搭跳表計程車含過路費到難波約 ¥23,320、到梅田約 ¥24,400；Uber 到難波過去 12 個月的平均約 ¥23,339；須事先預約的 MK 定額計程車到梅田 ¥16,400 起（過路費另計）。深夜抵達時，HARUKA 末班車約 22:16，往大阪站的末班巴士為 0:15（僅限無現金支付）。南海、JR 西日本、關西機場與關西空港交通的票價於 {RECHECKED} 再次確認；伊丹機場巴士於 {CHECKED} 確認。
         </p>
+
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock simbye />
 
         <section className={styles.comparisonSection} id="by-destination">
           <span className={styles.sectionLabel}>機場 × 目的地</span>

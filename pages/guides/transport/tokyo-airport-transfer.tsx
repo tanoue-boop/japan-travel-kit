@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -840,6 +841,9 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
 
         {/* Hotel area against airport — the question a reader with a booking has,
             and the one thing every page ranking above this one leaves out. */}
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock simbye airportTaxi />
+
         <EsimCtaTop />
 
         <section className={styles.comparisonSection}>

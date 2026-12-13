@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -445,6 +446,9 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
         <p className={styles.bodyText}>
           호텔 앞까지 간다면 간사이 공항에서 미터기 요금 택시는 통행료 포함 난바 약 ¥23,320, 우메다 약 ¥24,400이고, 우버의 난바행 최근 12개월 평균은 약 ¥23,339, 미리 예약하는 MK 정액 택시는 우메다까지 ¥16,400부터(통행료 별도)입니다. 늦게 도착한다면 하루카 막차는 약 22:16, 오사카역행 버스 막차는 0:15(현금 결제 불가)입니다. 난카이, JR 서일본, 간사이 공항, 간사이 공항 교통의 요금은 {RECHECKED}에 다시 확인했고, 이타미 공항 버스는 {CHECKED}에 확인했습니다.
         </p>
+
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock simbye />
 
         <section className={styles.comparisonSection} id="by-destination">
           <span className={styles.sectionLabel}>공항 × 목적지</span>

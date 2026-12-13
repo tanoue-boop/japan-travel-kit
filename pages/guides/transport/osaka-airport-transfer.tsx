@@ -1,6 +1,7 @@
 import Head from "next/head";
 import NextStepCards from "../../../components/NextStepCards";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import KlookStayAreas from "../../../components/KlookStayAreas";
@@ -446,6 +447,8 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
 
         {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
         <EsimQuickLine />
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock />
 
         {/* Destination x mode answer table */}
         <section className={styles.comparisonSection} id="by-destination">

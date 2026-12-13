@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
@@ -444,6 +445,9 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
         {/* jtk-20261204-04: same-day cards under the first Klook button — Ueno hotels 6.5%,
             Tokyo Subway Ticket 5%, eSIM 20%. The longer list under the fare table drops those three. */}
         <KlookSameDayCards heading="Book the Rest of Your Arrival Day" cards={skylinerVsNexSameDayCards} />
+
+        {/* P01 (13 Dec 2026): arrival block (eSIM + airport transfer) before the first heading. */}
+        <ArrivalQuickBlock simbye airportTaxi />
 
         {/* Quick Answer — the judgment, then the first CTA */}
         <div className={styles.verdictBox}>
