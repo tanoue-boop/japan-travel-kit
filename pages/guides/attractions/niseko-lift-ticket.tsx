@@ -312,7 +312,7 @@ export default function NisekoLiftTicketPage({ updated }: { updated: PageUpdated
           <Link href="/guides/attractions/niseko-5-day-itinerary" style={linkStyle}>Niseko itinerary</Link>. For other winter days in Hokkaido, see{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" style={linkStyle}>Hokkaido winter tours</Link> and{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>ski day trips from Sapporo</Link>. Before you go, see{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski travel insurance for Japan</Link>.
+          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski insurance for Japan</Link>.
         </p>
       }
       faq={[

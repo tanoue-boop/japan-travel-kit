@@ -636,7 +636,7 @@ export default function Niseko5DayItineraryPage({ updated }: { updated: PageUpda
         <section className={styles.bodySection}>
           <p className={styles.bodyText} style={{ fontSize: "0.9rem" }}>
             <strong>Ski insurance:</strong> many standard travel policies exclude snowsports or off-piste. Our{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link> guide sets
+            <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing in Japan</Link> guide sets
             out what each policy covers.
           </p>
         </section>

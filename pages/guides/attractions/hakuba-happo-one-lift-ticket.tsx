@@ -179,7 +179,7 @@ export default function HakubaHappoOneLiftTicketPage({ updated }: { updated: Pag
           <Link href="/guides/attractions/nozawa-onsen-ski" style={linkStyle}>Nozawa Onsen ski</Link> and the{" "}
           <Link href="/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>snow monkey tour</Link>. For the next resort north, see{" "}
           <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>Hakuba Iwatake lift ticket prices</Link>. Before you go, see{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>ski travel insurance for Japan</Link>.
+          <Link href="/guides/money/japan-ski-travel-insurance" style={linkStyle}>travel insurance for skiing in Japan</Link>.
         </p>
       }
       faq={[

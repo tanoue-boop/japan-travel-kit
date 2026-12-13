@@ -477,7 +477,7 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
             SafetyWing
           </a>{" "}
           is one option; our{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance">ski travel insurance for Japan</Link> guide{" "}
+          <Link href="/guides/money/japan-ski-travel-insurance">travel insurance for skiing in Japan</Link> guide{" "}
           sets out what each policy covers on and off the marked runs.
         </p>
 
@@ -784,7 +784,7 @@ export default function JapanSkiTripItineraryPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             <strong>Check your policy before you book the lift tickets:</strong> many standard travel policies
             exclude snowsports, or cover the marked runs but not off-piste. Our{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance">Japan ski travel insurance guide</Link> sets
+            <Link href="/guides/money/japan-ski-travel-insurance">ski insurance Japan guide</Link> sets
             out what to look for;{" "}
             <a href={SAFETYWING_URL} target="_blank" rel="sponsored nofollow noopener noreferrer">
               SafetyWing
