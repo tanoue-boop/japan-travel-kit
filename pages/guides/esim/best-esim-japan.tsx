@@ -1962,7 +1962,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
         {/* C01 (8 Dec 2026): contextual link. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Sizing a plan for a ten-day trip? <Link href="/guides/esim/japan-esim-10-days" style={{ color: "var(--red)", fontWeight: 600 }}>How much data you need for 10 days in Japan</Link> is about 10 GB — 5 GB for maps and messaging, 15 GB with a tethered laptop.
+            Sizing a plan for a ten-day trip? <Link href="/guides/esim/japan-esim-10-days" style={{ color: "var(--red)", fontWeight: 600 }}>How much data you need for 10 days in Japan</Link> is about 10 GB — 5 GB for maps and messaging, 15 GB with a tethered laptop. Away for one week? <Link href="/guides/esim/japan-esim-7-days" style={{ color: "var(--red)", fontWeight: 600 }}>Japan eSIM for 7 days</Link>: 3–5 GB covers most weeks.
           </p>
         </section>
 

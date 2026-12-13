@@ -679,7 +679,7 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
             The GB columns are arithmetic on the per-day figures above, not a provider claim. The plan column is the
             cheapest plan on sale that covers the whole trip at 1 GB a day, from prices read {checkedLabel}; Holafly is
             left out of it because there is no link on this site to buy it through, and daily-capped plans are measured
-            on cap × trip days rather than their headline total. Planning a fortnight?{" "}
+            on cap × trip days rather than their headline total. One week? <Link href="/guides/esim/japan-esim-7-days" className={tools.inlineLink}>Japan eSIM for 7 days</Link> prices every plan that lasts the week. Planning a fortnight?{" "}
             <Link href="/guides/esim/japan-esim-2-weeks" className={tools.inlineLink}>
               Japan eSIM for 2 weeks: the cheapest 14-day plans →
             </Link>

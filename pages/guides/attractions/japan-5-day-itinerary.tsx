@@ -714,7 +714,8 @@ export default function Japan5DayItineraryPage({ updated }: { updated: PageUpdat
           <span className={styles.sectionLabel}>Before you fly</span>
           <h2 className={styles.sectionTitle}>What Should You Book Before a 5-Day Trip to Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Five things, and only two of them can actually sell out on you. The rest of this plan is walk-in.
+            Five things, and only two of them can actually sell out on you. The rest of this plan is walk-in. For
+            data, most Japan eSIMs are sold in 7-day blocks: <Link href="/guides/esim/japan-esim-7-days" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan eSIM for 7 days</Link> compares sizes and prices.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

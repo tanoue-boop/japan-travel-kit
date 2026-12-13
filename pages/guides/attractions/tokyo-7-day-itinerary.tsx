@@ -688,7 +688,7 @@ export default function Tokyo7DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>What Should I Book Before the Trip, and When?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The hotel first, then the three timed tickets, then the day trips. Everything else on the plan is
-            walk-up.
+            walk-up. For data, install a <Link href="/guides/esim/japan-esim-7-days" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan eSIM for 7 days</Link> at home before you fly; 3–5 GB covers most weeks.
           </p>
           <SimpleTable
             head={["What", "When to book", "Why"]}

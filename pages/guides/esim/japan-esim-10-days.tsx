@@ -852,7 +852,8 @@ export default function JapanEsim10DaysPage({ updated }: { updated: PageUpdated 
             The one case for buying short deliberately: your trip is ten days but your phone is only
             without home coverage for part of it — a work trip where the office provides WiFi, say.
             Then a 7-day plan plus an in-app top-up is cheaper than fifteen days of validity you do
-            not use. Check the provider allows top-ups first; eSIM Go does not do them in-app.
+            not use. Check the provider allows top-ups first; eSIM Go does not do them in-app. Only away for a
+            week? <Link href="/guides/esim/japan-esim-7-days" className={tools.inlineLink}>Japan eSIM for 7 days</Link> prices the plans that last one week.
           </p>
         </section>
 

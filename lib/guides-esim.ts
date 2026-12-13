@@ -239,6 +239,14 @@ export const esimArticles: GuideArticle[] = [
     city: "other",
   },
   {
+    href: "/guides/esim/japan-esim-7-days",
+    badge: "Guide",
+    title: "Japan eSIM for 7 Days 2026: Best Plans & How Much Data",
+    desc: "3–5 GB covers most one-week trips. Every plan that lasts 7 days at 3 GB, 5 GB, 10 GB and unlimited from Simbye, Klook, Japan Wireless, Airalo, Ubigi and Sakura, with each unlimited plan's daily speed rule.",
+    group: "trip",
+    city: "other",
+  },
+  {
     href: "/guides/esim/japan-esim-10-days",
     badge: "Guide",
     title: "Japan eSIM for 10 Days 2026: How Much Data (GB) You Need",

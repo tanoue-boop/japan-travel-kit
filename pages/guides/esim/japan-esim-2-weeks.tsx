@@ -506,7 +506,7 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/esim/japan-esim-10-days" style={{ color: "var(--accent)", fontWeight: 600 }}>
               10-day Japan eSIM
             </Link>{" "}
-            guide sizes ten days the same way. Still deciding on the format? See{" "}
+            guide sizes ten days the same way, and <Link href="/guides/esim/japan-esim-7-days" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan eSIM for 7 days</Link> covers a one-week trip. Still deciding on the format? See{" "}
             <Link href="/guides/esim/japan-sim-card-vs-esim-2026" style={{ color: "var(--accent)", fontWeight: 600 }}>
               SIM card vs eSIM in Japan
             </Link>.
