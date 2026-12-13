@@ -465,8 +465,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
               </span>
             ))}{" "}
             투어 방문지는 클룩의 후지산 풍경 사진 당일 투어 상품 페이지에 나온 내용입니다. 5합목까지 가는 투어는{" "}
-            <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={textLink}>
-              도쿄 출발 후지산 당일 투어 비교(영어)
+            <Link href="/ko/guides/attractions/mt-fuji-day-tour-from-tokyo" style={textLink}>
+              도쿄 출발 후지산 당일 투어 비교
             </Link>
             를 보세요.
           </p>
@@ -495,8 +495,8 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
               후지산 당일치기 가이드(영어)
             </Link>
             에 있습니다. 산 위의 후지 스바루 라인 5합목에 가고 싶다면 열차로는 갈 수 없어 투어 버스가 현실적인 방법이며,{" "}
-            <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en">
-              후지산 당일 투어 비교(영어)
+            <Link href="/ko/guides/attractions/mt-fuji-day-tour-from-tokyo">
+              후지산 당일 투어 비교
             </Link>
             에서 어떤 투어가 어디에 가는지 정리했습니다. 하루로 부족하다면{" "}
             <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" hrefLang="en">
@@ -732,7 +732,7 @@ export default function KoKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 일정(2026): 날짜별 코스 (영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 1시간, 편도 ¥5,930 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄 출발 후지산 당일치기(2026): 직접 가는 방법 (영어)" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까 (영어)" },
+            { href: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까" },
             { href: "/ko/guides/attractions/tokyo-snow-day-trip", title: "도쿄 근교 스키장 당일치기·눈 체험 투어 2026-27" },
             { href: "/ko/guides/attractions/fuji-q-highland-tickets", title: "후지큐 하이랜드 티켓 2026: 자유이용권 가격, 무료 입장" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄 출발 하코네 당일치기(2026): 시간대별 일정, 비용, 투어 (영어)" },

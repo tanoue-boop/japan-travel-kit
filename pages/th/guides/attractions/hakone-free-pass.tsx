@@ -584,7 +584,7 @@ export default function ThHakoneFreePassPage({ updated }: { updated: PageUpdated
             { href: "/guides/transport/jr-pass-guide", title: "ราคา JR Pass 2026: ราคาใหม่และความคุ้มค่า (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเน่ 1 วันจากโตเกียว (2026): ราคา Freepass เทียบกับทัวร์ (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): วิธีไปเอง (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์อย่างไร และแต่ละทัวร์พาไปชมอะไร (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์อย่างไร และแต่ละทัวร์พาไปชมอะไร" },
             { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "เที่ยวคาวากุจิโกะ 1 วันจากโตเกียว (2026): เส้นทาง ค่าโดยสาร และเที่ยวอะไรได้บ้าง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "แผนเที่ยวโตเกียว 5 วัน (2026): โปรแกรมเที่ยวรายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 14 วัน (2026): โปรแกรมเที่ยวรายวันตลอด 2 สัปดาห์ (ภาษาอังกฤษ)" },

@@ -392,6 +392,14 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     zhCn: "/zh-cn/guides/attractions/mt-fuji-day-tour-from-tokyo",
     zhCnTitle: "富士山一日游（东京出发·2026）：行程怎么选、五合目看什么",
     zhCnLabel: "富士山一日游",
+    // Added 2026-12-14 (task jtk-20261214-TR01): 후지산 투어 / 도쿄 출발 후지산 당일치기 버스투어
+    // (Naver, Google Korea) and ทัวร์ภูเขาไฟฟูจิ 1 วัน จากโตเกียว (Thai results).
+    ko: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo",
+    koTitle: "후지산 투어 2026: 도쿄 출발 당일치기 버스투어 비교",
+    koLabel: "도쿄 출발 후지산 투어",
+    th: "/th/guides/attractions/mt-fuji-day-tour-from-tokyo",
+    thTitle: "ทัวร์ภูเขาไฟฟูจิ 1 วัน จากโตเกียว 2026: เลือกทัวร์ไหนดี",
+    thLabel: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว",
   },
   {
     en: "/guides/transport/tokyo-airport-transfer",

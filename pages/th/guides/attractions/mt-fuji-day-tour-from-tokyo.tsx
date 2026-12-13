@@ -1,0 +1,432 @@
+// Mirrors the English page (pages/guides/attractions/mt-fuji-day-tour-from-tokyo.tsx) as of
+// 2026-12-14 (task jtk-20261214-TR01): same sections, tables, FAQ, Klook/GetYourGuide blocks in
+// the same order. Tour contents and durations are the English page's (Klook listings checked
+// 19 Oct 2026); no figure has been added, and no price is quoted because Klook blocks automated
+// reads. Title term: ทัวร์ภูเขาไฟฟูจิ 1 วัน จากโตเกียว (ทัวร์ฟูจิ in the description).
+// Place names follow the Thai kawaguchiko-day-trip-from-tokyo and hakone-free-pass pages
+// (ทะเลสาบคาวากุจิโกะ, โอชิโนะฮัคไก, สถานีที่ 5 ของ Fuji Subaru Line, โอวาคุดานิ, ทะเลสาบอาชิ).
+// No Klook ad id of its own: the spare list was empty on 13 Dec 2026.
+import Head from "next/head";
+import Link from "next/link";
+import styles from "../../../../styles/BestEsimJapan.module.css";
+import { seoTags } from "../../../../components/IntlSeo";
+import {
+  KLOOK_REL,
+  Breadcrumb,
+  Disclosure,
+  FaqList,
+  Related,
+  breadcrumbJsonLd,
+  faqJsonLd,
+  type Crumb,
+  type FaqItem,
+} from "../../../../components/IntlChrome";
+import KlookLink from "../../../../components/KlookLink";
+import KlookTourPicks from "../../../../components/KlookTourPicks";
+import GygCompare, { GygCompareButton } from "../../../../components/GygCompare";
+import {
+  fujiDayTour,
+  fujiHakoneDayTour,
+  fujiSubaruLineHakoneBusTour,
+  fujiHakoneBulletTrainTour,
+} from "../../../../lib/klook-links";
+import { withKlookLocale } from "../../../../lib/klook-locale";
+import { gygFujiBusTours, gygFujiFromTokyo } from "../../../../lib/gyg-links";
+import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
+import { articleJsonLd } from "../../../../lib/structured-data";
+import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
+import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+
+const LOCALE = "th" as const;
+const ROUTE = "/th/guides/attractions/mt-fuji-day-tour-from-tokyo";
+const TITLE = "ทัวร์ภูเขาไฟฟูจิ 1 วัน จากโตเกียว 2026: เลือกทัวร์ไหนดี";
+const H1 = "ทัวร์ภูเขาไฟฟูจิ 1 วัน จากโตเกียว (2026): เลือกทัวร์ไหน และได้เห็นอะไรจริง";
+const DESC =
+  "เทียบทัวร์ฟูจิ 4 แบบจากโตเกียว: ทัวร์ฟูจิอย่างเดียวหรือฟูจิ + ฮาโกเนะ สถานีที่ 5 ของ Fuji Subaru Line ทะเลสาบคาวากุจิโกะ โอชิโนะฮัคไก ใช้เวลาสูงสุดประมาณ 11 ชม. และวิธีจองจากต่างประเทศ";
+const GYG_SLUG = "th-mt-fuji-day-tour-from-tokyo";
+
+const CHECKED = dateLabel("2026-10-19", LOCALE);
+
+const textLink = { color: "var(--text)", fontWeight: 600 } as const;
+const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
+
+const tourFuji = withKlookLocale(fujiDayTour, LOCALE, {
+  title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว",
+  desc: "ทัวร์รถบัสเต็มวันไปสถานีที่ 5 ของภูเขาไฟฟูจิ ทะเลสาบคาวากุจิโกะ และโอชิโนะฮัคไก กลับถึงโตเกียวในตอนเย็นวันเดียวกัน",
+});
+const tourFujiHakone = withKlookLocale(fujiHakoneDayTour, LOCALE, {
+  title: "ทัวร์ภูเขาไฟฟูจิ + ฮาโกเนะ 1 วัน",
+  desc: "สถานีที่ 5 ของภูเขาไฟฟูจิ คู่กับเขตภูเขาไฟของฮาโกเนะและทะเลสาบอาชิ ออกเดินทางจากโตเกียวในวันเดียว",
+});
+const tourSubaruBus = withKlookLocale(fujiSubaruLineHakoneBusTour, LOCALE, {
+  title: "สถานีที่ 5 ของ Fuji Subaru Line ทะเลสาบอาชิ + ฮาโกเนะ แบบจอยทัวร์",
+  desc: "ทัวร์รถบัสแบบจอยจากโตเกียว ไปสถานีที่ 5 ของ Fuji Subaru Line และล่องเรือทะเลสาบอาชิในวันเดียว",
+});
+const tourBulletReturn = withKlookLocale(fujiHakoneBulletTrainTour, LOCALE, {
+  title: "ภูเขาไฟฟูจิ + ฮาโกเนะ (เลือกขากลับด้วยชินคันเซ็นได้)",
+  desc: "เส้นทางสถานีที่ 5 และทะเลสาบอาชิแบบเดียวกัน เลือกนั่งชินคันเซ็นแทนรถบัสตอนกลับโตเกียวได้",
+});
+
+const tourRows = [
+  {
+    tour: "สถานีที่ 5 ของภูเขาไฟฟูจิ ทะเลสาบคาวากุจิโกะ โอชิโนะฮัคไก + โกเท็มบะ",
+    covers: "สถานีที่ 5 พร้อมทะเลสาบ หมู่บ้านบ่อน้ำพุ และแวะเอาท์เล็ต",
+    length: "เต็มวัน กลับถึงโตเกียวตอนเย็นวันเดียวกัน",
+    url: tourFuji.url,
+    best: "ผู้ที่อยากแวะชมหลายจุดที่สุดในหนึ่งวัน",
+  },
+  {
+    tour: "ทัวร์ภูเขาไฟฟูจิ + ฮาโกเนะ 1 วัน",
+    covers: "สถานีที่ 5 หุบเขาภูเขาไฟโอวาคุดานิ (ลงด้วยกระเช้าลอยฟ้า) และล่องเรือทะเลสาบอาชิ",
+    length: "หน้าทัวร์ระบุประมาณ 11 ชั่วโมง",
+    best: "ผู้ที่อยากเที่ยว 2 ที่ในวันเดียว",
+    url: tourFujiHakone.url,
+  },
+  {
+    tour: "สถานีที่ 5 ของ Fuji Subaru Line ทะเลสาบอาชิ + ฮาโกเนะ แบบจอยทัวร์",
+    covers: "เส้นทางฟูจิคู่กับฮาโกเนะแบบเดียวกัน ในรูปแบบรถบัสจอยทัวร์",
+    length: "เต็มวันจากโตเกียว",
+    best: "ผู้ที่ต้องการที่นั่งรถบัสราคาประหยัดกว่า",
+    url: tourSubaruBus.url,
+  },
+  {
+    tour: "ภูเขาไฟฟูจิ + ฮาโกเนะ ขากลับด้วยชินคันเซ็น",
+    covers: "สถานีที่ 5 โอวาคุดานิ และทะเลสาบอาชิ เลือกขากลับด้วยชินคันเซ็นได้",
+    length: "เต็มวันจากโตเกียว",
+    best: "ผู้ที่อยากให้ขากลับสั้นลงและสบายขึ้น",
+    url: tourBulletReturn.url,
+  },
+];
+
+const whoFor = [
+  {
+    title: "เลือกทัวร์ฟูจิอย่างเดียว ถ้า…",
+    desc: "คุณมาเพื่อภูเขาไฟฟูจิและอยากมีเวลาอยู่ริมทะเลสาบ สถานีที่ 5 ทะเลสาบคาวากุจิโกะ และโอชิโนะฮัคไก อยู่ใกล้กันทางด้านเหนือของภูเขา ทัวร์ฟูจิอย่างเดียวจึงเป็นวันที่ไม่เร่งรีบ ได้ลงเดินชมแต่ละจุดจริง แทนที่จะนั่งรถบัสย้ายจุดไปเรื่อย ๆ",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 18l6-13 5 8 3-4 4 9z" />
+        <line x1="2" y1="21" x2="22" y2="21" />
+      </svg>
+    ),
+  },
+  {
+    title: "เลือกทัวร์ฟูจิ + ฮาโกเนะ ถ้า…",
+    desc: "คุณมีวันว่างแค่วันเดียวแต่อยากเที่ยว 2 ที่ ทัวร์แบบรวมจะเพิ่มหุบเขาภูเขาไฟโอวาคุดานิ กระเช้าลอยฟ้า และล่องเรือทะเลสาบอาชิ ทัวร์ในตารางระบุไว้ประมาณ 11 ชั่วโมง เป็นวันที่ยาวแต่ได้เที่ยวเต็มที่",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 17s2-3 5-3 4 3 7 3 4-3 4-3" />
+        <path d="M5 12l4-7 4 6 2-2 4 5z" />
+      </svg>
+    ),
+  },
+  {
+    title: "เที่ยวเองแทนการซื้อทัวร์ ถ้า…",
+    desc: "คุณอยากเที่ยวตามจังหวะของตัวเองและไม่ติดขัดเรื่องเปลี่ยนรถไฟและรถบัส โดยเฉพาะฮาโกเนะที่ใช้ Hakone Freepass ใบเดียวเที่ยวได้ทั้งเส้นทางวงรอบ ส่วนสถานีที่ 5 ของภูเขาไฟฟูจิ ถ้าไม่ไปกับทัวร์หรือเช่ารถ จะไปได้ยากกว่า",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="3" width="16" height="14" rx="3" />
+        <line x1="4" y1="10" x2="20" y2="10" />
+        <path d="M7 21l2-4M17 21l-2-4" />
+      </svg>
+    ),
+  },
+];
+
+const steps = [
+  {
+    title: "ตัดสินใจว่าจะไปฟูจิอย่างเดียว หรือฟูจิกับฮาโกเนะ",
+    desc: "นี่คือเรื่องหลักที่ต้องเลือก และเป็นตัวกำหนดว่าวันนั้นจะยาวแค่ไหน ทัวร์ฟูจิอย่างเดียวใช้เวลาทั้งหมดอยู่ทางด้านเหนือของภูเขา ส่วนทัวร์แบบรวมจะแบ่งเวลาส่วนหนึ่งไปที่หุบเขาภูเขาไฟและการล่องเรือในทะเลสาบของฮาโกเนะ แลกกับการนั่งรถบัสนานขึ้น",
+  },
+  {
+    title: "ดูว่าสถานีที่ 5 ในวันที่คุณไปเป็นอย่างไร",
+    desc: `สถานีที่ 5 ของ Fuji Subaru Line เป็นจุดสูงสุดบนภูเขาไฟฟูจิที่ไปถึงได้ทางถนน หน้าทัวร์ในตารางระบุว่าสูง 2,300 เมตรจากระดับน้ำทะเล ที่นี่เป็นจุดชมวิวและกลุ่มร้านค้า ไม่ใช่ยอดเขา ฤดูปีนเขาอย่างเป็นทางการของภูเขาไฟฟูจิสิ้นสุดวันที่ 10 กันยายน และเส้นทางเดินขึ้นเขาด้านบนปิดในฤดูหนาว ตรวจสอบเมื่อ ${CHECKED}`,
+  },
+  {
+    title: "ยอมรับว่าจะเห็นภูเขาไฟฟูจิหรือไม่ขึ้นอยู่กับสภาพอากาศ",
+    desc: "ไม่มีทัวร์ไหนรับประกันได้ว่าคุณจะได้เห็นภูเขาไฟฟูจิ ภูเขามักถูกเมฆบัง และมักมองเห็นชัดกว่าในเดือนที่อากาศเย็นและแห้ง และในช่วงเช้า ผู้ให้บริการออกทัวร์ทุกสภาพอากาศ จึงควรเลือกวันโดยดูจุดแวะอื่น ๆ ด้วย ไม่ใช่แค่วิวยอดเขา",
+  },
+  {
+    title: "จองวันที่ผ่านหน้าจอที่เข้าใจง่าย ด้วยบัตรที่ชำระเงินได้",
+    desc: "ทัวร์เหล่านี้เป็นรถบัสที่ออกตามวันที่กำหนดและที่นั่งมีจำกัด วันยอดนิยมจะเต็มก่อน Klook จองได้ง่ายและรับบัตรที่ออกในต่างประเทศ ซึ่งสำคัญ เพราะหน้าจองของผู้ให้บริการญี่ปุ่นหลายรายยังรองรับภาษาและการชำระด้วยบัตรต่างประเทศได้ไม่สะดวก",
+  },
+  {
+    title: "วางแผนการเดินทางไปจุดนัดพบ",
+    desc: "ทัวร์จากโตเกียวส่วนใหญ่ออกเดินทางตอนเช้าตรู่จากชินจูกุหรือใกล้สถานีโตเกียว ตรวจสอบว่าเป็นที่ไหน แล้ววางแผนรถไฟใต้ดินหรือรถไฟ JR เที่ยวแรกของวันให้ทัน ถ้าพลาดเวลารถบัสออก คุณจะร่วมทัวร์ไม่ได้",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  {
+    q: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียวคุ้มไหม?",
+    a: "สำหรับนักท่องเที่ยวส่วนใหญ่ที่มีวันว่างหนึ่งวัน คุ้ม เหตุผลหลักคือการไปเองยากกว่าที่คิด สถานีที่ 5 ของ Fuji Subaru Line ไปด้วยรถไฟไม่ได้ การไปเองจึงต้องต่อรถบัสหรือเช่ารถ และจุดเที่ยวรอบภูเขาก็อยู่ห่างกัน ทัวร์รถบัสรวมทั้งหมดไว้ในการจองครั้งเดียว ข้อควรรู้คือสภาพอากาศ ภูเขาไฟฟูจิมักถูกเมฆบัง และไม่มีทัวร์ไหนรับประกันได้ว่าคุณจะได้เห็น",
+  },
+  {
+    q: "สถานีที่ 5 ของ Fuji Subaru Line คืออะไร?",
+    a: `เป็นจุดสูงสุดบนภูเขาไฟฟูจิที่ไปถึงได้ทางถนน และเป็นจุดที่ทัวร์ 1 วันจากโตเกียวเกือบทุกทัวร์แวะ หน้าทัวร์ของ Klook ในตารางระบุว่าสูง 2,300 เมตรจากระดับน้ำทะเล ที่นี่เป็นจุดชมวิวที่มีร้านค้าและร้านอาหาร ไม่ใช่ยอดเขา ฤดูปีนเขาอย่างเป็นทางการของภูเขาไฟฟูจิสิ้นสุดวันที่ 10 กันยายน และเส้นทางเดินเหนือสถานีที่ 5 ปิดในฤดูหนาว ทัวร์ 1 วันจึงเป็นการไปเที่ยวไหล่เขา ไม่ใช่การปีนเขา ตรวจสอบเมื่อ ${CHECKED}`,
+  },
+  {
+    q: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียวใช้เวลากี่ชั่วโมง?",
+    a: `ให้เผื่อไว้ทั้งวัน ทัวร์ภูเขาไฟฟูจิ + ฮาโกเนะในหน้านี้ระบุประมาณ 11 ชั่วโมง และทัวร์ฟูจิอย่างเดียวก็กลับถึงโตเกียวตอนเย็นวันเดียวกัน ออกเดินทางตอนเช้าตรู่จากใจกลางโตเกียว ถ้าแผนเที่ยวของคุณแน่น ให้นับว่าทัวร์ 1 วันใช้เวลาทั้งวัน ไม่ใช่ทริปครึ่งวัน เวลาตามที่หน้าทัวร์ระบุเมื่อ ${CHECKED}`,
+  },
+  {
+    q: "ควรเลือกทัวร์ฟูจิอย่างเดียว หรือทัวร์ฟูจิ + ฮาโกเนะ?",
+    a: "ทัวร์ฟูจิอย่างเดียวอยู่ทางด้านเหนือของภูเขา และมักแวะทะเลสาบคาวากุจิโกะกับหมู่บ้านบ่อน้ำพุโอชิโนะฮัคไก ทำให้วันนั้นไม่เร่งรีบและมีเวลาอยู่แต่ละจุดจริง ทัวร์ฟูจิ + ฮาโกเนะเพิ่มหุบเขาภูเขาไฟโอวาคุดานิ กระเช้าลอยฟ้า และล่องเรือทะเลสาบอาชิ แต่วันจะยาวกว่าและใช้เวลาเดินทางมากกว่า ถ้านี่เป็นวันว่างวันเดียวของคุณ ให้เลือกทัวร์แบบรวม ถ้าอยากเห็นน้อยลงแต่ได้ชมอย่างเต็มที่ ให้เลือกทัวร์ฟูจิอย่างเดียว",
+  },
+  {
+    q: "ถ้าฟ้าครึ้ม จะเห็นภูเขาไฟฟูจิจากทัวร์ไหม?",
+    a: "ไม่แน่นอน อากาศรอบภูเขาไฟฟูจิเปลี่ยนแปลงง่าย และภูเขาถูกเมฆบังเป็นเวลานาน โดยเฉพาะในเดือนที่อากาศอุ่นและชื้น โดยทั่วไปจะมองเห็นชัดกว่าในช่วงที่อากาศเย็นและแห้งของปี และในช่วงเช้า ทัวร์ออกเดินทางทุกสภาพอากาศ จึงควรเลือกทัวร์ที่จุดแวะอื่น ๆ อย่างทะเลสาบ หุบเขาภูเขาไฟ หรือการล่องเรือ เป็นที่ที่คุณอยากไปอยู่แล้ว",
+  },
+  {
+    q: "ไปภูเขาไฟฟูจิแบบเช้าเย็นกลับเองโดยไม่ซื้อทัวร์ได้ไหม?",
+    a: "คุณไปถึงย่านทะเลสาบคาวากุจิโกะเองได้ด้วยรถบัสทางด่วนหรือรถไฟ และจากที่นั่นมีรถบัสขึ้น Subaru Line ในช่วงที่เปิดให้บริการ แต่ต้องวางแผน รถไม่ได้มีบ่อย และถ้าจับเวลาขากลับผิด อาจกลับโตเกียวไม่ได้ ระหว่างสองที่นี้ ฮาโกเนะไปเองได้ง่ายกว่า เพราะ Hakone Freepass ใบเดียวใช้กับรถไฟ เคเบิลคาร์ กระเช้าลอยฟ้า รถบัส และเรือ ได้ทั้งเส้นทางวงรอบ",
+  },
+  {
+    q: "ต้องใช้ JR Pass สำหรับทัวร์ภูเขาไฟฟูจิ 1 วันไหม?",
+    a: "ไม่ต้อง ทัวร์ 1 วันจากโตเกียวเดินทางด้วยรถบัส และค่าเดินทางรวมอยู่ในราคาทัวร์แล้ว พาสรถไฟจึงไม่ได้ช่วยอะไรในการเดินทางนี้ ข้อยกเว้นคือทัวร์ที่ให้เลือกขากลับโตเกียวด้วยชินคันเซ็น ซึ่งพาสอาจใช้กับช่วงนั้นได้ ถ้าคุณกำลังพิจารณาพาสรถไฟสำหรับทั้งทริป คู่มือ JR Pass ของเรา (ภาษาอังกฤษ) คำนวณไว้ว่าเริ่มคุ้มเมื่อไร",
+  },
+  {
+    q: "ทัวร์ภูเขาไฟฟูจิ 1 วันในโตเกียวออกเดินทางจากที่ไหน?",
+    a: "ส่วนใหญ่ออกเดินทางตอนเช้าตรู่จากชินจูกุหรือย่านสถานีโตเกียว จุดนัดพบที่แน่นอนอยู่ในหน้าทัวร์ที่คุณจอง ตรวจสอบตอนจองและวางแผนการเดินทางช่วงแรกของวันให้ตรงกับจุดนัดพบ เพราะรถบัสไม่รอ ถ้าจุดนัดพบอยู่บนสาย Tokyo Metro หรือ Toei ใช้ Tokyo Subway Ticket ได้ แต่ใช้กับ JR ไม่ได้",
+  },
+];
+
+const trail: Crumb[] = [
+  { href: "/th/guides/attractions", label: "ตั๋วสถานที่ท่องเที่ยวญี่ปุ่น" },
+  { label: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว" },
+];
+
+export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
+
+export default function ThMtFujiDayTourPage({ updated }: { updated: PageUpdated }) {
+  const updatedLabel = monthLabel(updated.iso, LOCALE);
+
+  return (
+    <>
+      <Head>
+        {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: articleJsonLd({
+              route: ROUTE,
+              headline: TITLE,
+              description: DESC,
+              updated,
+              inLanguage: JSONLD_LANG[LOCALE],
+            }),
+          }}
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd(trail, ROUTE) }} />
+      </Head>
+
+      <Breadcrumb trail={trail} />
+
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <p className={styles.eyebrow}>อัปเดต {updatedLabel}</p>
+          <h1 className={styles.heroTitle}>{H1}</h1>
+          <p className={styles.heroSubtitle}>
+            ทุกทัวร์แวะสถานีที่ 5 ของ Fuji Subaru Line สิ่งที่ต่างกันคือเวลาที่เหลือของวันอยู่รอบภูเขาไฟฟูจิหรือที่ฮาโกเนะ และคุณยอมนั่งรถบัสนานแค่ไหน
+          </p>
+          <div className={styles.heroBadges}>
+            {[`อัปเดต ${updatedLabel}`, "ฟูจิอย่างเดียว vs ฟูจิ + ฮาโกเนะ", "สถานีที่ 5 คืออะไร"].map((t) => (
+              <span key={t} className={styles.heroBadge}>
+                <span className={styles.heroBadgeCheck}>✓</span> {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.content}>
+        <Disclosure />
+
+        <div className={styles.verdictBox}>
+          <div className={styles.verdictHeader}>
+            <span className={styles.verdictLabel}>คำตอบสั้น ๆ</span>
+          </div>
+          <div className={styles.verdictBody}>
+            <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>ระยะเวลา</p>
+                <p className={styles.verdictStatValue}>สูงสุดประมาณ 11 ชม.</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>จุดแวะหลัก</p>
+                <p className={styles.verdictStatValue}>สถานีที่ 5 ของ Fuji Subaru Line</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>ออกเดินทาง</p>
+                <p className={styles.verdictStatValue}>เช้าตรู่ ใจกลางโตเกียว</p>
+              </div>
+              <div className={styles.verdictStat}>
+                <p className={styles.verdictStatLabel}>วิวภูเขาไฟฟูจิ</p>
+                <p className={styles.verdictStatValue}>ไม่มีการรับประกัน</p>
+              </div>
+            </div>
+            <p className={styles.verdictText}>
+              <strong>สรุป:</strong> ถ้านี่เป็นวันว่างวันเดียวของคุณ ให้เลือกทัวร์ฟูจิ + ฮาโกเนะเพื่อเที่ยว 2 ที่ในวันเดียว ถ้าอยากเห็นน้อยลงแต่ได้ชมอย่างเต็มที่ ให้เลือกทัวร์ฟูจิอย่างเดียวที่แวะทะเลสาบคาวากุจิโกะและโอชิโนะฮัคไก ไม่ว่าแบบไหนก็ใช้เวลาประมาณ 11 ชั่วโมง และภูเขาอาจถูกเมฆบัง จึงควรเลือกทัวร์ที่คุณยังสนุกกับจุดแวะอื่น ๆ ได้
+            </p>
+            <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+              <KlookLink href={tourFujiHakone.url} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                ดูทัวร์ภูเขาไฟฟูจิ 1 วันบน Klook →
+              </KlookLink>
+              <GygCompareButton slug={GYG_SLUG} listing={gygFujiFromTokyo} />
+            </div>
+          </div>
+        </div>
+
+        <EsimCtaTop />
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ภาพรวม</span>
+          <h2 className={styles.sectionTitle}>ทำไมคนส่วนใหญ่จึงไปกับทัวร์</h2>
+          <p className={styles.bodyText}>
+            ภูเขาไฟฟูจิอยู่ห่างจากโตเกียวประมาณ 2 ชั่วโมงทางถนน แต่จุดที่นักท่องเที่ยวอยากไปยืนนั้นไปด้วยรถไฟแทบไม่ได้ สถานีที่ 5 ไม่มีสถานีรถไฟ Fuji Subaru Line เป็นถนนเก็บค่าผ่านทาง การขึ้นไปเองต้องต่อรถบัสจากย่านคาวากุจิโกะ ซึ่งวิ่งตามตารางเวลา ถ้าออกเดินทางสายก็ไม่ทัน ถ้าต้องการไปแค่ทะเลสาบ ดูการเปรียบเทียบรถบัสทางด่วน รถไฟฟูจิไคยู และทัวร์ได้ใน
+            <Link href="/th/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={textLink}>คู่มือเที่ยวคาวากุจิโกะเช้าเย็นกลับจากโตเกียว</Link> ถ้ามาเพื่อรถไฟเหาะที่เชิงเขามากกว่าสถานีที่ 5 ก็ไม่ต้องซื้อทัวร์ เข้าสวนฟรี และการคำนวณว่าซื้อพาสหรือจ่ายรายเครื่องเล่นแบบไหนคุ้มกว่า อยู่ใน
+            <Link href="/th/guides/attractions/fuji-q-highland-tickets" style={textLink}>คู่มือตั๋วฟูจิคิว ไฮแลนด์</Link>
+          </p>
+          <p className={styles.bodyText}>
+            นี่คือเหตุผลที่มีทัวร์ 1 วันรอบภูเขาไฟฟูจิมากมาย และทำไมทัวร์เหล่านี้ดูคล้ายกันเมื่อมองครั้งแรก ทุกทัวร์แวะสถานีที่ 5 สิ่งที่ต่างกันคืออีก 6 ชั่วโมงที่เหลือไปที่ไหน และควรเลือกทัวร์จากเรื่องนี้
+          </p>
+          <p className={styles.bodyText}>
+            ฝั่งทะเลสาบคาวากุจิโกะต่างออกไป เจดีย์ ริมทะเลสาบ และโอชิโนะฮัคไก ไปได้ด้วยรถไฟสายตรงจากชินจูกุ{" "}
+            <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" hrefLang="en" style={textLink}>คู่มือเที่ยวภูเขาไฟฟูจิ 1 วันด้วยตัวเอง (ภาษาอังกฤษ)</Link> อธิบายเส้นทางนี้ ราคา Mt. Fuji Pass และวิธีวางแผนวันนั้นโดยไม่ต้องนั่งรถบัสทัวร์
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เปรียบเทียบ</span>
+          <h2 className={styles.sectionTitle}>ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว 4 แบบ</h2>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["ทัวร์", "สิ่งที่รวมอยู่", "ระยะเวลา", "เหมาะกับ"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {tourRows.map((row) => (
+                    <tr key={row.tour}>
+                      <td className={styles.tdProvider}>
+                        <KlookLink href={row.url} target="_blank" rel={KLOOK_REL} className={styles.tdLink}>
+                          {row.tour}
+                        </KlookLink>
+                      </td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.covers}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.length}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.best}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            สิ่งที่รวมอยู่และระยะเวลาตามที่หน้าทัวร์ของ Klook ระบุเมื่อ {CHECKED} ที่นี่ไม่ได้ใส่ราคา เพราะราคาของ Klook เปลี่ยนตามวันที่ ให้เปิดหน้าทัวร์เพื่อดูราคาปัจจุบันของวันที่คุณจะไป
+          </p>
+        </section>
+
+        <section className={styles.whoForSection}>
+          <span className={styles.sectionLabel}>เลือกแบบไหน</span>
+          <h2 className={styles.sectionTitle}>วันแบบไหนเหมาะกับคุณ?</h2>
+          <div className={styles.whoForGrid}>
+            {whoFor.map((item) => (
+              <div key={item.title} className={styles.whoForCard}>
+                <div className={styles.whoForIcon}>{item.icon}</div>
+                <p className={styles.whoForTitle}>{item.title}</p>
+                <p className={styles.whoForDesc}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
+            ถ้าคุณสนใจฝั่งฮาโกเนะมากที่สุด ฮาโกเนะก็เป็นฝั่งที่เที่ยวเองได้ดีที่สุดด้วย ดูว่าเส้นทางวงรอบต่อกันอย่างไรใน
+            <Link href="/guides/attractions/hakone-day-trip-from-tokyo" hrefLang="en" style={textLink}>คู่มือเที่ยวฮาโกเนะ 1 วัน (ภาษาอังกฤษ)</Link> และดูราคาพาสที่ใช้กับเส้นทางนี้จากชินจูกุ รวมถึงว่าใช้วันเดียวคุ้มหรือไม่ ใน
+            <Link href="/th/guides/attractions/hakone-free-pass" style={textLink}>คู่มือ Hakone Free Pass</Link>
+          </p>
+        </section>
+
+        <section className={styles.installSection}>
+          <span className={styles.sectionLabel}>ทีละขั้นตอน</span>
+          <h2 className={styles.sectionTitle}>วิธีจองทัวร์ภูเขาไฟฟูจิ 1 วัน</h2>
+          <div className={styles.stepsList}>
+            {steps.map((step, i) => (
+              <div key={i} className={styles.stepCard}>
+                <span className={styles.stepNum}>{i + 1}</span>
+                <div className={styles.stepBody}>
+                  <p className={styles.stepTitle}>{step.title}</p>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
+            เรื่องรถไฟ ทั้งว่าควรซื้อพาสหรือไม่ และตัวเลือกขากลับด้วยชินคันเซ็นของบางทัวร์ใช้ร่วมกันอย่างไร ดูได้ใน
+            <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link> และ
+            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={textLink}>คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link>
+          </p>
+        </section>
+
+        <FaqList items={faqItems} />
+
+        <KlookTourPicks
+          heading="ทัวร์ที่เปรียบเทียบข้างต้น"
+          intro="ทั้ง 4 ทัวร์ออกจากโตเกียวและแวะสถานีที่ 5 ของ Fuji Subaru Line เปิดหน้าทัวร์เพื่อดูราคาและจุดออกเดินทางของวันที่คุณจะไป"
+          tours={[tourFujiHakone, tourFuji, tourSubaruBus, tourBulletReturn]}
+        />
+
+        <GygCompare
+          slug={GYG_SLUG}
+          heading="ทัวร์ภูเขาไฟฟูจิ 1 วันบน GetYourGuide"
+          intro="รถบัสจอยทัวร์มีที่นั่งจำนวนจำกัดในวันที่กำหนด สำหรับวันไปฟูจิ สิ่งที่ควรดูจึงไม่ใช่ว่าทัวร์ไหนดีที่สุด แต่เป็นทัวร์ไหนยังมีที่ว่างในวันที่คุณจะไป GetYourGuide มีทัวร์จากผู้ให้บริการอีกกลุ่มหนึ่ง ถ้า 4 ทัวร์ข้างต้นเต็มแล้ว ให้ดูที่นี่ก่อนยกเลิกแผนไปภูเขาไฟฟูจิ"
+          listings={[gygFujiFromTokyo, gygFujiBusTours]}
+        />
+
+        <section className={styles.bodySection}>
+          <p className={styles.bodyText}>
+            ถ้าเที่ยวเองที่ทะเลสาบ{" "}
+            <Link href="/guides/attractions/kawaguchiko-music-forest-museum-tickets" hrefLang="en" style={linkStyle}>พิพิธภัณฑ์ Kawaguchiko Music Forest (ภาษาอังกฤษ)</Link> ราคา ¥1,800 ในวันธรรมดา นั่งรถบัสวงรอบจากสถานีคาวากุจิโกะ 26 นาที
+          </p>
+        </section>
+
+        <EsimCtaBottom />
+
+        <Related
+          items={[
+            { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", title: "เรียวกังคาวากุจิโกะวิวภูเขาไฟฟูจิ (2026): 6 แห่ง (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ" },
+            { href: "/th/guides/attractions/tokyo-snow-day-trip", title: "ทัวร์เล่นหิมะ จากโตเกียว 1 วัน 2026-27" },
+            { href: "/th/guides/attractions/fuji-q-highland-tickets", title: "ตั๋วฟูจิคิว ไฮแลนด์ 2026: ราคา" },
+            { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเนะ 1 วันจากโตเกียว (2026): แผนตามเวลา ค่าใช้จ่าย และทัวร์ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-skytree-tickets", title: "ตั๋ว Tokyo Skytree (2026): ราคา และเลือกชั้น 350 หรือ 450" },
+            { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียวด้วยตัวเอง (2026) (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },
+            { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
+            { href: "/th/guides/attractions/hakone-free-pass", title: "Hakone Free Pass ราคา 2026: คุ้มไหม" },
+            { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว: รถไฟใต้ดิน JR หรือพาส ค่าใช้จ่ายต่อวัน (ภาษาอังกฤษ)" },
+          ]}
+        />
+
+        <div className={styles.ctaBanner}>
+          <div className={styles.ctaBannerInner}>
+            <h2 className={styles.ctaBannerTitle}>วันว่างวันเดียว เที่ยวได้ 2 ที่</h2>
+            <p className={styles.ctaBannerDesc}>
+              ทัวร์ฟูจิ + ฮาโกเนะรวมสถานีที่ 5 ของ Fuji Subaru Line กับหุบเขาโอวาคุดานิและการล่องเรือทะเลสาบอาชิไว้ในวันเดียว Klook จองได้ง่ายและรับบัตรที่ออกในต่างประเทศ
+            </p>
+            <div className={styles.pickCtaRow}>
+              <KlookLink href={tourFujiHakone.url} target="_blank" rel={KLOOK_REL} className={styles.ctaBannerBtn}>
+                ดูทัวร์ภูเขาไฟฟูจิ 1 วันบน Klook →
+              </KlookLink>
+              <GygCompareButton slug={GYG_SLUG} listing={gygFujiFromTokyo} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

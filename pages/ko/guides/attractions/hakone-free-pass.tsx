@@ -741,7 +741,7 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가격 2026: 최신 요금과 구매할 가치가 있는지(영어)" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄에서 하코네 당일치기(2026): 프리패스와 당일 투어 비교(영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄에서 후지산 당일치기(2026): 직접 가는 방법(영어)" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 투어별 관광 명소(영어)" },
+            { href: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 투어별 관광 명소" },
             { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "도쿄에서 가와구치코 당일치기(2026): 경로, 요금, 하루 일정" },
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격과 이용 범위" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 일정(2026): 날짜별 코스(영어)" },

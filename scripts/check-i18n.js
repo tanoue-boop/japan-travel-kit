@@ -140,7 +140,13 @@ const SEARCH_TERMS = {
     // 2 Dec 2026 (R03): the short form "บัตร usj" and "usj express pass" now lead the title.
     th: "บัตร USJ",
   },
-  "/guides/attractions/mt-fuji-day-tour-from-tokyo": { "zh-tw": "富士山一日遊", "zh-cn": "富士山一日游" },
+  // 2026-12-14 (TR01): ko and th added with each market's phrase for the tour.
+  "/guides/attractions/mt-fuji-day-tour-from-tokyo": {
+    "zh-tw": "富士山一日遊",
+    "zh-cn": "富士山一日游",
+    ko: "후지산 투어",
+    th: "ทัวร์ภูเขาไฟฟูจิ 1 วัน",
+  },
   "/guides/transport/tokyo-airport-transfer": { "zh-tw": "成田機場到東京", "zh-cn": "成田机场到东京" },
   "/guides/esim/best-esim-japan": {
     "zh-tw": "日本 eSIM 推薦", // R04 (16 Nov 2026): GSC's top zh-tw query is "日本 esim 推薦"; spaced form since R01 (9 Dec 2026)

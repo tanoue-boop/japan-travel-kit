@@ -509,8 +509,8 @@ export default function KoTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
               일본 겨울 여행 일정
             </Link>
             은 긴 여행 속에 눈 체험 날을 배치하고, 눈이 목적이 아니라면{" "}
-            <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={linkStyle}>
-              후지산 당일 투어 가이드(영어)
+            <Link href="/ko/guides/attractions/mt-fuji-day-tour-from-tokyo" style={linkStyle}>
+              후지산 당일 투어 가이드
             </Link>
             와{" "}
             <Link href="/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={linkStyle}>
@@ -580,7 +580,7 @@ export default function KoTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
           items={[
             { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄→갈라유자와 2026-27: 신칸센 시간·요금·개장일" },
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 일정" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어 (영어)" },
+            { href: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어" },
             { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "아이와 함께하는 도쿄 여행 일정 (영어)" },
             { href: "/ko", title: "일본 여행 준비 가이드 더 보기 →" },
           ]}

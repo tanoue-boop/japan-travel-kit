@@ -743,6 +743,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/kenrokuen-garden-tickets",
           "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/ko/guides/attractions/osaka-attractions-pass",
+          "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo",
           "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/ko/guides/attractions/fuji-q-highland-tickets",
           "/ko/guides/attractions/hiroshima-peace-memorial-tours",
@@ -904,6 +905,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "성인 ¥3,800(변동 요금), 13~17세 ¥2,800, 4~12세 ¥1,800이고 현장 구매는 ¥200이 추가됩니다. 9:00~21:00, 입장 마감 19:30이며 교토역 하치조히가시구치에서 걸어서 7분, ¥12,000 Flexible Pass는 날짜만 지정합니다.",
       "/ko/guides/attractions/teamlab-botanical-garden-osaka-tickets":
         "나가이 식물원의 야간 전시로 성인 ¥1,800, 6~15세 ¥500(날짜별 변동, 현장 +¥200)입니다. 2027년 1월 31일까지 18:00~21:30, 입장 마감 20:30이고 2027년 2월 1~8일은 휴원하며, 미도스지선 나가이역에서 걸어서 10분입니다.",
+      "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo":
+        "도쿄 출발 후지산 당일치기 버스투어 4가지 비교입니다. 후지산만 도는 투어와 하코네 포함 투어, 후지 스바루 라인 5합목이 어떤 곳인지, 최대 약 11시간인 소요 시간을 정리했습니다.",
       "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo":
         "바스타 신주쿠 고속버스는 ¥2,200·약 1시간 45분, 후지카이유 특급은 ¥4,200·1시간 53분입니다. 시간대별 하루 일정, 추레이토 파고다와 오이시 공원 등 5곳, 겨울 일몰 시간도 정리했습니다.",
       "/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets":
@@ -1013,6 +1016,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/kenrokuen-garden-tickets",
           "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets",
           "/th/guides/attractions/osaka-attractions-pass",
+          "/th/guides/attractions/mt-fuji-day-tour-from-tokyo",
           "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo",
           "/th/guides/attractions/fuji-q-highland-tickets",
           "/th/guides/attractions/hiroshima-peace-memorial-tours",
@@ -1172,6 +1176,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ผู้ใหญ่ ¥3,800 (ราคาผันแปร) อายุ 13–17 ปี ¥2,800 อายุ 4–12 ปี ¥1,800 ซื้อหน้างาน +¥200 เปิด 9:00–21:00 น. เข้าชมได้ช้าที่สุด 19:30 น. เดิน 7 นาทีจากประตู Hachijo East สถานีเกียวโต Flexible Pass ¥12,000 ระบุแค่วัน",
       "/th/guides/attractions/teamlab-botanical-garden-osaka-tickets":
         "ผู้ใหญ่ ¥1,800 อายุ 6–15 ปี ¥500 (ราคาตามวัน ซื้อหน้างาน +¥200) เปิด 18:00–21:30 น. ถึง 31 ม.ค. 2027 เข้าได้ถึง 20:30 น. ปิด 1–8 ก.พ. 2027 เปิดแม้ฝนตก เดิน 10 นาทีจากสถานีนากาอิ สาย Midosuji",
+      "/th/guides/attractions/mt-fuji-day-tour-from-tokyo":
+        "เทียบทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว 4 แบบ ทัวร์ฟูจิอย่างเดียวหรือฟูจิ + ฮาโกเนะ สถานีที่ 5 ของ Fuji Subaru Line คืออะไร และใช้เวลาสูงสุดประมาณ 11 ชั่วโมง",
       "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo":
         "รถบัสจาก Busta Shinjuku ¥2,200 ประมาณ 1 ชม. 45 นาที รถไฟฟูจิไคยู ¥4,200 ใช้เวลา 1 ชม. 53 นาที พร้อมแผนเที่ยวตามเวลา 5 จุดเด่นอย่างเจดีย์ชูเรโตะและสวนโออิชิ และเวลาพระอาทิตย์ตกในฤดูหนาว",
       "/th/guides/attractions/osaka-aquarium-kaiyukan-tickets":

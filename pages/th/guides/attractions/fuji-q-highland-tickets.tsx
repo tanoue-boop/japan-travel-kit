@@ -744,7 +744,7 @@ export default function ThFujiQHighlandTicketsPage({ updated }: { updated: PageU
             adPlacement="transport-cards"
           />
           <p className={styles.bodyText}>
-            ความต่างนี้คือเหตุผลที่มีแพ็กเกจรวมรถบัส และสำหรับการไปกลับวันเดียว แพ็กเกจมักคุ้มกว่า เพราะรถบัสส่งถึงหน้าประตูทางเข้าสวนและรับกลับจากที่เดิม ไม่ต้องกังวลเรื่องเวลาเปลี่ยนขบวนที่สถานีโอสึกิ ถ้าอยากให้ทริปยืดหยุ่น <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" hrefLang="en" style={textLink}>คู่มือเที่ยวภูเขาไฟฟูจิ 1 วันด้วยตัวเอง (ภาษาอังกฤษ)</Link> แนะนำเส้นทางเดียวกันโดยไม่รวมตั๋วเข้าสวนสนุก <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo" hrefLang="en" style={textLink}>เที่ยวคาวากุจิโกะ 1 วันจากโตเกียว (ภาษาอังกฤษ)</Link> แนะนำการเที่ยวทะเลสาบที่อยู่ถัดไปอีกป้าย และ <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={textLink}>เปรียบเทียบทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (ภาษาอังกฤษ)</Link> เหมาะสำหรับผู้ร่วมทริปที่อยากไปสถานีที่ 5 ของภูเขาไฟฟูจิแทน
+            ความต่างนี้คือเหตุผลที่มีแพ็กเกจรวมรถบัส และสำหรับการไปกลับวันเดียว แพ็กเกจมักคุ้มกว่า เพราะรถบัสส่งถึงหน้าประตูทางเข้าสวนและรับกลับจากที่เดิม ไม่ต้องกังวลเรื่องเวลาเปลี่ยนขบวนที่สถานีโอสึกิ ถ้าอยากให้ทริปยืดหยุ่น <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" hrefLang="en" style={textLink}>คู่มือเที่ยวภูเขาไฟฟูจิ 1 วันด้วยตัวเอง (ภาษาอังกฤษ)</Link> แนะนำเส้นทางเดียวกันโดยไม่รวมตั๋วเข้าสวนสนุก <Link href="/guides/attractions/kawaguchiko-day-trip-from-tokyo" hrefLang="en" style={textLink}>เที่ยวคาวากุจิโกะ 1 วันจากโตเกียว (ภาษาอังกฤษ)</Link> แนะนำการเที่ยวทะเลสาบที่อยู่ถัดไปอีกป้าย และ <Link href="/th/guides/attractions/mt-fuji-day-tour-from-tokyo" style={textLink}>เปรียบเทียบทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว</Link> เหมาะสำหรับผู้ร่วมทริปที่อยากไปสถานีที่ 5 ของภูเขาไฟฟูจิแทน
           </p>
         </section>
 
@@ -783,7 +783,7 @@ export default function ThFujiQHighlandTicketsPage({ updated }: { updated: PageU
           items={[
             { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "เที่ยวคาวากุจิโกะ 1 วันจากโตเกียว (2026): เส้นทางและค่าเดินทาง (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียวด้วยตัวเอง (2026) (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหนดี (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหนดี" },
             { href: "/th/guides/attractions/tokyo-disney-tickets", title: "ตั๋วโตเกียวดิสนีย์: ราคาและวิธีซื้อ" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "ตั๋ว USJ และ Express Pass" },
             { href: "/th/guides/attractions/sanrio-puroland-tickets", title: "ตั๋ว Sanrio Puroland 2026: ราคา PUROPASS ซื้อออนไลน์หรือหน้างาน" },

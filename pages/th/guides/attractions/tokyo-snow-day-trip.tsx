@@ -502,8 +502,8 @@ export default function ThTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
               แผนเที่ยวญี่ปุ่นฤดูหนาว
             </Link>{" "}
             จัดวันเล่นหิมะไว้ในทริปที่ยาวกว่า ถ้าหิมะไม่ใช่เป้าหมาย{" "}
-            <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={linkStyle}>
-              คู่มือทัวร์ภูเขาไฟฟูจิ 1 วัน (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/mt-fuji-day-tour-from-tokyo" style={linkStyle}>
+              คู่มือทัวร์ภูเขาไฟฟูจิ 1 วัน
             </Link>{" "}
             และ{" "}
             <Link href="/th/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={linkStyle}>
@@ -572,7 +572,7 @@ export default function ThTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
           items={[
             { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa เปิดเดือนไหน 2026-27" },
             { href: "/th/guides/attractions/japan-winter-itinerary", title: "แผนเที่ยวญี่ปุ่นฤดูหนาว" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว" },
             { href: "/guides/attractions/tokyo-itinerary-with-kids", title: "แผนเที่ยวโตเกียวกับเด็ก (ภาษาอังกฤษ)" },
             { href: "/th", title: "คู่มือเที่ยวญี่ปุ่นเพิ่มเติม →" },
           ]}

@@ -817,8 +817,8 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
               도쿄 출발 가와구치코 당일치기 가이드(영어)
             </Link>
             는 한 정류장 다음의 호수를,{" "}
-            <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={textLink}>
-              도쿄 출발 후지산 투어 비교(영어)
+            <Link href="/ko/guides/attractions/mt-fuji-day-tour-from-tokyo" style={textLink}>
+              도쿄 출발 후지산 투어 비교
             </Link>
             는 일행 중 5합목으로 가는 사람을 위한 방법을 정리했습니다. 같은 신주쿠에서 출발해 후지산 대신 온천과 아시노코를 도는
             날이라면{" "}
@@ -880,7 +880,7 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
           items={[
             { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "도쿄 출발 가와구치코 당일치기(2026): 경로, 요금, 하루 일정 (영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄 출발 후지산 당일치기(2026): 직접 가는 방법 (영어)" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까 (영어)" },
+            { href: "/ko/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 어떤 투어를 고를까" },
             { href: "/ko/guides/attractions/tokyo-disney-tickets", title: "도쿄 디즈니랜드·디즈니씨 티켓 2026 가격·예약 방법" },
             { href: "/ko/guides/attractions/usj-tickets-express-pass", title: "유니버설 스튜디오 재팬 입장권과 익스프레스 패스" },
             { href: "/ko/guides/attractions/sanrio-puroland-tickets", title: "산리오 퓨로랜드 입장권 2026: 가격, 우선 입장, 온라인과 현장" },

@@ -448,7 +448,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
                 {i < OFFICIAL.length - 1 ? "; " : ""}
               </span>
             ))}{" "}
-            จุดแวะของทัวร์ตามหน้ารายการทัวร์ 1 วันถ่ายรูปวิวภูเขาไฟฟูจิของ Klook ทัวร์ที่ไปสถานีที่ 5 ด้วย ดู <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={textLink}>เปรียบเทียบทัวร์ภูเขาไฟฟูจิจากโตเกียว (ภาษาอังกฤษ)</Link>
+            จุดแวะของทัวร์ตามหน้ารายการทัวร์ 1 วันถ่ายรูปวิวภูเขาไฟฟูจิของ Klook ทัวร์ที่ไปสถานีที่ 5 ด้วย ดู <Link href="/th/guides/attractions/mt-fuji-day-tour-from-tokyo" style={textLink}>เปรียบเทียบทัวร์ภูเขาไฟฟูจิจากโตเกียว</Link>
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={BUS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -464,7 +464,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
           <span className={styles.sectionLabel}>ภาพรวม</span>
           <h2 className={styles.sectionTitle}>เที่ยวคาวากุจิโกะ 1 วันได้ที่ไหนบ้าง</h2>
           <p className={styles.bodyText}>คาวากุจิโกะเป็นเมืองที่ตั้งอยู่ริมฝั่งเหนือของทะเลสาบคาวากุจิโกะ และภาพภูเขาไฟฟูจิเกือบทั้งหมดที่คุณเคยเห็นถ่ายจากบริเวณนี้ เสน่ห์ของที่นี่อยู่ที่การชมภูเขาไฟฟูจิโดยมีผืนน้ำหรือหลังคาเจดีย์อยู่เบื้องหน้า ไม่ใช่การขึ้นไปยืนบนภูเขา 5 จุดที่คุ้มค่าแก่การไปคือเจดีย์ชูเรโตะในสวนอาราคุรายามะ เซ็นเง็น สวนโออิชิริมทะเลสาบ กระเช้าลอยฟ้า Mt. Fuji Panoramic Ropeway ขึ้นภูเขาเท็นโจ เรือท่องเที่ยวบนทะเลสาบ และบ่อน้ำพุที่โอชิโนะ ฮัคไค ซึ่งอยู่ห่างจากทะเลสาบเข้าไป</p>
-          <p className={styles.bodyText}>คู่มือนี้ครอบคลุมการเดินทางจากโตเกียวไปคาวากุจิโกะและหนึ่งวันที่ทะเลสาบ และเน้นเนื้อหาเฉพาะเจาะจงกว่าคู่มือที่เกี่ยวข้องอีก 3 ฉบับ ถ้าอยากเที่ยวพื้นที่ภูเขาไฟฟูจิโดยรวมด้วยตัวเอง เช่น Mt. Fuji Pass ใช้กับอะไรได้บ้างและจุดชมวิวที่เดินทางไปได้ด้วยตัวเอง ดู <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" hrefLang="en">คู่มือเที่ยวภูเขาไฟฟูจิ 1 วัน (ภาษาอังกฤษ)</Link> ถ้าอยากไปสถานีที่ 5 ของ Fuji Subaru Line บนตัวภูเขา ที่นั่นไม่มีรถไฟไปถึง และรถบัสทัวร์เป็นวิธีที่เหมาะ <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en">เปรียบเทียบทัวร์ภูเขาไฟฟูจิ (ภาษาอังกฤษ)</Link> บอกว่าทัวร์ไหนไปที่ไหน และถ้า 1 วันไม่พอ <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" hrefLang="en">คู่มือเรียวกังคาวากุจิโกะ (ภาษาอังกฤษ)</Link> ครอบคลุมการค้างคืนที่ทะเลสาบ คู่มือนี้เน้นการเที่ยวแบบไปเช้าเย็นกลับ</p>
+          <p className={styles.bodyText}>คู่มือนี้ครอบคลุมการเดินทางจากโตเกียวไปคาวากุจิโกะและหนึ่งวันที่ทะเลสาบ และเน้นเนื้อหาเฉพาะเจาะจงกว่าคู่มือที่เกี่ยวข้องอีก 3 ฉบับ ถ้าอยากเที่ยวพื้นที่ภูเขาไฟฟูจิโดยรวมด้วยตัวเอง เช่น Mt. Fuji Pass ใช้กับอะไรได้บ้างและจุดชมวิวที่เดินทางไปได้ด้วยตัวเอง ดู <Link href="/guides/attractions/mt-fuji-day-trip-tokyo" hrefLang="en">คู่มือเที่ยวภูเขาไฟฟูจิ 1 วัน (ภาษาอังกฤษ)</Link> ถ้าอยากไปสถานีที่ 5 ของ Fuji Subaru Line บนตัวภูเขา ที่นั่นไม่มีรถไฟไปถึง และรถบัสทัวร์เป็นวิธีที่เหมาะ <Link href="/th/guides/attractions/mt-fuji-day-tour-from-tokyo">เปรียบเทียบทัวร์ภูเขาไฟฟูจิ</Link> บอกว่าทัวร์ไหนไปที่ไหน และถ้า 1 วันไม่พอ <Link href="/guides/attractions/kawaguchiko-ryokan-mt-fuji-view" hrefLang="en">คู่มือเรียวกังคาวากุจิโกะ (ภาษาอังกฤษ)</Link> ครอบคลุมการค้างคืนที่ทะเลสาบ คู่มือนี้เน้นการเที่ยวแบบไปเช้าเย็นกลับ</p>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -581,7 +581,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "แผนเที่ยวโตเกียว 5 วัน (2026): โปรแกรมเที่ยวรายวัน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะ 1 วันจากโตเกียว (2026): ชินคันเซ็น 1 ชั่วโมง เที่ยวเดียว ¥5,930 (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "เที่ยวภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เดินทางไปเอง (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหน (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว (2026): เลือกทัวร์ไหน" },
             { href: "/th/guides/attractions/tokyo-snow-day-trip", title: "ทัวร์เล่นหิมะ จากโตเกียว 1 วัน 2026-27" },
             { href: "/th/guides/attractions/fuji-q-highland-tickets", title: "ตั๋วฟูจิคิว ไฮแลนด์ 2026: ราคา" },
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "เที่ยวฮาโกเนะ 1 วันจากโตเกียว (2026): ตารางเที่ยว ค่าใช้จ่าย และทัวร์ (ภาษาอังกฤษ)" },

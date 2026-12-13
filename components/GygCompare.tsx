@@ -49,12 +49,16 @@ const LISTING_COPY: Partial<Record<Locale, Record<string, ListingCopy>>> = {
     "https://www.getyourguide.com/tokyo-disney-resort-l104703/entry-tickets-tc123/": { title: "도쿄 디즈니 리조트", what: "도쿄 디즈니랜드와 디즈니씨 입장권을 한 페이지에서, 모두 방문 날짜와 파크 지정" },
     "https://www.getyourguide.com/tokyo-disneysea-l4082/entry-tickets-tc123/": { title: "도쿄 디즈니씨", what: "디즈니랜드와 분리된 디즈니씨 입장권 전용 페이지" },
     "https://www.getyourguide.com/universal-studios-japan-l80971/entry-tickets-tc123/": { title: "유니버설 스튜디오 재팬", what: "GetYourGuide의 USJ 스튜디오 패스 입장권. 같은 페이지에 교통 포함 상품도 있습니다" },
+    "https://www.getyourguide.com/tokyo-l193/day-trips-tc360/mount-fuji-tl7924/": { title: "도쿄 출발 후지산 당일 투어", what: "GetYourGuide의 도쿄 출발 후지산 당일 투어를 한 목록에, 버스투어와 프라이빗 투어 모두" },
+    "https://www.getyourguide.com/mount-fuji-l7924/bus-minivan-tours-tc4/": { title: "후지산 버스와 미니밴 투어", what: "후지산 주변을 도는 합승 버스와 미니밴 투어를 한 페이지에 모았습니다" },
     "https://www.getyourguide.com/osaka-l1204/osaka-universal-studios-japan-express-pass-only-t883811/": { title: "USJ 익스프레스 패스", what: "GetYourGuide가 단독으로 파는 익스프레스 패스 — 입장은 스튜디오 패스가 따로 필요합니다" },
   },
   th: {
     "https://www.getyourguide.com/tokyo-disney-resort-l104703/entry-tickets-tc123/": { title: "โตเกียวดิสนีย์รีสอร์ท", what: "ตั๋วเข้าโตเกียวดิสนีย์แลนด์และดิสนีย์ซีในหน้าเดียว ทุกใบระบุวันและสวน" },
     "https://www.getyourguide.com/tokyo-disneysea-l4082/entry-tickets-tc123/": { title: "โตเกียวดิสนีย์ซี", what: "หน้าตั๋วดิสนีย์ซีโดยเฉพาะ แยกจากดิสนีย์แลนด์" },
     "https://www.getyourguide.com/universal-studios-japan-l80971/entry-tickets-tc123/": { title: "ยูนิเวอร์แซล สตูดิโอ เจแปน", what: "ตั๋ว Studio Pass ของ USJ บน GetYourGuide พร้อมแพ็กเกจรวมรถรับส่งในหน้าเดียวกัน" },
+    "https://www.getyourguide.com/tokyo-l193/day-trips-tc360/mount-fuji-tl7924/": { title: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียว", what: "ทัวร์ภูเขาไฟฟูจิ 1 วันจากโตเกียวบน GetYourGuide ในรายการเดียว ทั้งรถบัสและทัวร์ส่วนตัว" },
+    "https://www.getyourguide.com/mount-fuji-l7924/bus-minivan-tours-tc4/": { title: "ทัวร์รถบัสและรถตู้ภูเขาไฟฟูจิ", what: "ทัวร์รถบัสแบบจอยและรถตู้รอบภูเขาไฟฟูจิ รวมไว้ในหน้าเดียว" },
     "https://www.getyourguide.com/osaka-l1204/osaka-universal-studios-japan-express-pass-only-t883811/": { title: "Express Pass USJ", what: "Express Pass ที่ GetYourGuide ขายแยก — ต้องซื้อ Studio Pass สำหรับเข้าสวนต่างหาก" },
   },
 };
