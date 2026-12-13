@@ -572,6 +572,8 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
             not to Osaka. Going on from the airport? The fares and times are in{" "}
             <Link href="/guides/transport/kansai-airport-to-kyoto" style={linkStyle}>Kansai Airport to Kyoto</Link>; a
             day-by-day plan is in the <Link href="/guides/attractions/kansai-5-day-itinerary" style={linkStyle}>Kansai 5-day itinerary</Link>.
+            Flying into Haneda or Narita first? The same plan works there; the airport setup is in{" "}
+            <Link href="/guides/esim/japan-esim-tokyo" style={linkStyle}>eSIM for Tokyo</Link>.
           </p>
         </section>
 

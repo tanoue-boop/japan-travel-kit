@@ -1481,7 +1481,11 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
               eSIM for Osaka
             </Link>{" "}
-            page adds KDDI&apos;s povo Osaka eSIM and the Kansai and Itami airport options.) The brand on the
+            page adds KDDI&apos;s povo Osaka eSIM and the Kansai and Itami airport options; for Tokyo, the{" "}
+            <Link href="/guides/esim/japan-esim-tokyo" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM for Tokyo
+            </Link>{" "}
+            page covers the subway signal and Haneda and Narita setup.) The brand on the
             checkout page is not the network:
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>

@@ -862,7 +862,8 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             </KlookLink>{" "}
             Our{" "}
             <Link href="/guides/esim/best-esim-japan">best eSIM for Japan guide</Link> compares it
-            against the alternatives.
+            against the alternatives, and the <Link href="/guides/esim/japan-esim-tokyo">eSIM for Tokyo</Link> guide
+            covers 3-day plan sizes, the subway signal and setup at Haneda or Narita.
           </p>
         </section>
 

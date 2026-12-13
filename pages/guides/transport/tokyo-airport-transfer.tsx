@@ -1677,7 +1677,11 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
             <Link href="/guides/esim/japan-airport-sim-cards#haneda" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Haneda airport SIM card
             </Link>{" "}
-            tables have each terminal&apos;s locations and opening hours. Travelling as a group? Per-day prices and the Narita and Haneda pickup counters for{" "}
+            tables have each terminal&apos;s locations and opening hours, and the{" "}
+            <Link href="/guides/esim/japan-esim-tokyo" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              eSIM for Tokyo
+            </Link>{" "}
+            guide shows how to install one on the free Haneda or Narita Wi-Fi before the train. Travelling as a group? Per-day prices and the Narita and Haneda pickup counters for{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               pocket WiFi in Japan
             </Link>{" "}

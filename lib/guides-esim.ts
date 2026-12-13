@@ -44,6 +44,15 @@ export const esimArticles: GuideArticle[] = [
     city: "osaka",
   },
   {
+    // Added 13 Dec 2026 (task jtk-20261213-01): owns "esim tokyo" / "東京 esim", which landed on the hub.
+    href: "/guides/esim/japan-esim-tokyo",
+    badge: "Guide",
+    title: "eSIM Tokyo 2026: Best Plans, Haneda/Narita Setup & Data",
+    desc: "eSIM prices for 3, 5, 7 and 10 days in Tokyo (Simbye, Klook eSIM, Japan Wireless, Sakura Mobile, povo) with network and tethering, setup after landing on Haneda and Narita free Wi-Fi, subway signal and data by use.",
+    group: "compare",
+    city: "tokyo",
+  },
+  {
     href: "/guides/esim/japan-esim-data-plans",
     badge: "Comparison",
     title: "Japan eSIM Data Plans 2026: 1GB to Unlimited, Which to Pick",

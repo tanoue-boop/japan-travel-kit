@@ -477,7 +477,9 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.5rem" }}>
             The good news: you don&apos;t need to memorise all of this. An IC card works across all operators,
-            and Google Maps handles routing automatically. Just tap in, follow the map, and tap out.
+            and Google Maps handles routing automatically. Just tap in, follow the map, and tap out. The map needs
+            data underground too: every Tokyo Metro and Toei line has mobile signal in its tunnels, and the plans that
+            use it are in the <Link href="/guides/esim/japan-esim-tokyo" style={{ color: "var(--accent)", fontWeight: 600 }}>eSIM for Tokyo</Link> guide.
           </p>
         </section>
 

@@ -1315,7 +1315,8 @@ export default function Tokyo5DayItineraryPage({ updated }: { updated: PageUpdat
             </KlookLink>{" "}
             Our{" "}
             <Link href="/guides/esim/best-esim-japan">best eSIM for Japan guide</Link> compares it
-            against the alternatives.
+            against the alternatives, and the <Link href="/guides/esim/japan-esim-tokyo">eSIM for Tokyo</Link> guide
+            prices 5 days of data and the setup at Haneda or Narita.
           </p>
         </section>
 

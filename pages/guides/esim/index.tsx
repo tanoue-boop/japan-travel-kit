@@ -234,6 +234,13 @@ const goalRows: GoalRow[] = [
     cta: "simbye",
   },
   {
+    goal: <Link href="/guides/esim/japan-esim-tokyo" style={inline}>eSIM Tokyo</Link>,
+    pick: "Any Japan eSIM: Simbye cheapest, Japan Wireless unlimited",
+    band: `10 GB for a week from ${label(S10)}; works in the subway; set up on Haneda or Narita free Wi-Fi`,
+    read: <Link href="/guides/esim/japan-esim-tokyo" style={inline}>eSIM Tokyo: plans, Haneda and Narita setup</Link>,
+    cta: "simbye",
+  },
+  {
     goal: <Link href="/guides/esim/japan-esim-osaka" style={inline}>eSIM Osaka</Link>,
     pick: "Any Japan eSIM; KDDI's povo Osaka eSIM for 3 days",
     band: `10 GB for a week from ${label(S10)}; povo Osaka eSIM ¥1,540 for 3 days unlimited`,
