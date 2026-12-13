@@ -570,6 +570,15 @@ const SEARCH_TERMS = {
     ko: "삿포로-후라노 지역 패스",
     th: "Sapporo-Furano Area Pass",
   },
+  // Added 2026-12-14 (TR03): Furano lift tickets as the task's local searches write them — 후라노 스키장 리프트권
+  // (Naver / Google Korea), 富良野滑雪場 (Prince Hotels' Traditional Chinese page), 富良野滑雪场 (Singapore /
+  // Malaysia) and ลานสกีฟูราโนะ (Thai).
+  "/guides/attractions/furano-lift-ticket": {
+    "zh-tw": "富良野滑雪場纜車票",
+    "zh-cn": "富良野滑雪场缆车票",
+    ko: "후라노 스키장 리프트권",
+    th: "ลานสกีฟูราโนะ",
+  },
   // Added 2026-12-12 (TR03): the pass as JR West's own localized pass pages write it — 간사이 호쿠리쿠 패스
   // (westjr kr), 關西&北陸地區鐵路周遊券 (westjr tc), 关西&北陆地区铁路周游券 (westjr sc), Kansai-Hokuriku Area
   // Pass (westjr th keeps the Latin name).

@@ -1385,6 +1385,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Sapporo-Furano Area Pass ราคา ¥11,000 4 วัน คุ้มไหม 2026",
     thLabel: "Sapporo-Furano Area Pass",
   },
+  // Added 2026-12-14 (task jtk-20261214-TR03): Furano Ski Resort lift tickets (English page 235 GSC impressions
+  // in 28 days), linked with the Sapporo-Furano Area Pass and Otaru editions for the Hokkaido winter. Titles lead
+  // with the task's search terms: 후라노 스키장 리프트권 가격 (Naver / Google Korea), 富良野滑雪場纜車票價格 (Prince
+  // Hotels' Traditional Chinese wording), 富良野滑雪场缆车票价格 (Singapore / Malaysia) and ลานสกีฟูราโนะ บัตรลิฟต์สกี
+  // ราคา with Furano in Latin.
+  {
+    en: "/guides/attractions/furano-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/furano-lift-ticket",
+    zhTitle: "富良野滑雪場纜車票價格 2026-27：一日票、夜間票與巴士",
+    zhLabel: "富良野滑雪場纜車票",
+    zhCn: "/zh-cn/guides/attractions/furano-lift-ticket",
+    zhCnTitle: "富良野滑雪场缆车票价格 2026-27：一日票、夜场票与巴士",
+    zhCnLabel: "富良野滑雪场缆车票",
+    ko: "/ko/guides/attractions/furano-lift-ticket",
+    koTitle: "후라노 스키장 리프트권 가격 2026-27: 1일권·야간권·버스",
+    koLabel: "후라노 스키장 리프트권",
+    th: "/th/guides/attractions/furano-lift-ticket",
+    thTitle: "ลานสกีฟูราโนะ (Furano) บัตรลิฟต์สกี ราคา 2026-27: รายวัน กลางคืน และรถบัส",
+    thLabel: "บัตรลิฟต์สกีฟูราโนะ",
+  },
   // Added 2026-12-12 (task jtk-20261212-TR03): JR Kansai-Hokuriku Area Pass (Klook bookings of JR West
   // passes from Thailand on 9 Dec 2026 and a Thunderbird Osaka→Kanazawa booking on 11 Dec 2026). Titles lead
   // with the pass as JR West's own localized pages write it: 간사이 호쿠리쿠 패스 (westjr kr), 關西&北陸地區鐵路
