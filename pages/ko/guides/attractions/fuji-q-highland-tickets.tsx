@@ -820,7 +820,12 @@ export default function KoFujiQHighlandTicketsPage({ updated }: { updated: PageU
             <Link href="/guides/attractions/mt-fuji-day-tour-from-tokyo" hrefLang="en" style={textLink}>
               도쿄 출발 후지산 투어 비교(영어)
             </Link>
-            는 일행 중 5합목으로 가는 사람을 위한 방법을 정리했습니다.
+            는 일행 중 5합목으로 가는 사람을 위한 방법을 정리했습니다. 같은 신주쿠에서 출발해 후지산 대신 온천과 아시노코를 도는
+            날이라면{" "}
+            <Link href="/ko/guides/attractions/hakone-free-pass" style={textLink}>
+              하코네 프리패스
+            </Link>
+            (신주쿠 출발 2일권 ¥7,100)로 등산전차·로프웨이·해적선을 탑니다.
           </p>
         </section>
 

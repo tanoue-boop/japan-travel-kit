@@ -865,7 +865,11 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             <Link href="/ko/guides/transport/ic-cards-japan" style={textLink}>
               일본 IC 카드
             </Link>
-            를 참고하세요.
+            를 참고하세요. 오다큐선과 하코네 안의 등산전차·로프웨이·해적선은 이 패스로 탈 수 없으므로, 하코네는{" "}
+            <Link href="/ko/guides/attractions/hakone-free-pass" style={textLink}>
+              하코네 프리패스
+            </Link>
+            (신주쿠 출발 2일권 ¥7,100, 오다와라 출발 ¥6,000)로 따로 갑니다.
           </p>
         </section>
 
@@ -1343,7 +1347,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 시간과 투어 비교(영어)" },
             { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드(영어)" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드(2026): 나리타, 하네다에서 시내로(영어)" },
-            { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스 2026: 신주쿠 출발 가격, 살 만할까?" },
+            { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스(하코네패스) 2026: 가격·구매·예약" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/guides/transport", title: "일본 교통 가이드 더 보기(영어)" },
           ]}

@@ -922,7 +922,11 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             <Link href="/guides/transport/tokyo-airport-transfer" style={linkStyle}>
               도쿄 공항 교통 가이드(영어)
             </Link>
-            에 정리했습니다.
+            에 정리했습니다. 도쿄에 가기 전에 하코네에 들른다면 도카이도 신칸센 오다와라역(노조미는 정차하지 않습니다)에서 내려{" "}
+            <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>
+              하코네 프리패스
+            </Link>{" "}
+            오다와라 출발 2일권(¥6,000)을 쓰면, 등산전차·케이블카·로프웨이·해적선·버스를 이틀 동안 탈 수 있습니다.
           </p>
         </section>
 

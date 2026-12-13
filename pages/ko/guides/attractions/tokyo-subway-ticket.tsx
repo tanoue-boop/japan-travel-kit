@@ -675,7 +675,12 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             <Link href="/ko/guides/transport/tokyo-wide-pass" style={linkStyle}>
               JR 도쿄 와이드 패스
             </Link>
-            는 닛코나 가루이자와 등 JR 당일치기 여행에 쓰는 패스이며, 도쿄 메트로와 도에이에는 전혀 쓸 수 없습니다.
+            는 닛코나 가루이자와 등 JR 당일치기 여행에 쓰는 패스이며, 도쿄 메트로와 도에이에는 전혀 쓸 수 없습니다. 신주쿠에서
+            오다큐선으로 가는 하코네는 둘 다 아니고{" "}
+            <Link href="/ko/guides/attractions/hakone-free-pass" style={linkStyle}>
+              하코네 프리패스
+            </Link>
+            (신주쿠 출발 2일권 ¥7,100, 1일권 없음)를 씁니다.
           </p>
           <Table head={["티켓", "성인 가격", "노선", "이용 기간", "구매 대상", "구매처"]}>
             <tr>

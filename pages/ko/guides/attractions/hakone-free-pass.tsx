@@ -48,16 +48,29 @@ const ROUTE = "/ko/guides/attractions/hakone-free-pass";
 // Shinjuku / day trip / Romancecar), the Tozan Train 1-Day Pass row, and the second same-day block
 // (tour, ryokan, eSIM) under the price-table pass button. Prices re-read on odakyu.jp and
 // hakonenavi.jp on 2026-12-05.
-const TITLE = "하코네 프리패스 가격 2026: 신주쿠 2·3일권, 살 만할까?";
-const H1 = "하코네 프리패스 가격 2026: 신주쿠 출발 2일·3일권, 1일권 여부, 살 만할까?";
+// R06 (2026-12-13, task-jtk-20261213-R06): first Korean-only rework, aimed at the Korean query
+// order (하코네 프리패스 / 하코네패스 + 가격·구매·예약). Prices and where-to-buy re-read on
+// 2026-12-13 on Hakone Navi's Korean Freepass page, odakyu.jp (Freepass, Fuji Hakone Pass) and
+// hakonenavi.jp's Tozan Train 1-day ticket page (¥1,580 / ¥500). Added: price table with where to
+// buy, a 4-step buy/booking table, a "하코네패스" table of every Odakyu Hakone pass, and the
+// Shinjuku-vs-Odawara gap against the ¥910 Odawara–Shinjuku fare. Loop single fares stay 12/05.
+const TITLE = "하코네 프리패스(하코네패스) 2026: 가격·구매·예약";
+const H1 = "하코네 프리패스(하코네패스) 2026: 가격·구매·예약 방법과 1일권 여부";
 const DESC =
-  "하코네 프리패스 가격: 신주쿠 2일권 ¥7,100·3일권 ¥7,500, 1일권 없음. 일주 단품 합계 ¥8,322라 당일치기도 ¥1,222 이득";
+  "하코네 프리패스 가격: 신주쿠 2일권 ¥7,100·3일권 ¥7,500, 오다와라 출발 ¥6,000. 구매·예약은 EMot·오다큐역·세븐일레븐";
 
+// Loop single fares, ride times and the JR FAQ were last re-read on 12/05.
 const CHECKED_ISO = "2026-12-05";
+// Freepass prices, where to buy, the other Hakone passes: re-read 12/13.
+const PRICE_CHECKED_ISO = "2026-12-13";
 const NONBIRI_URL = "https://www.hakonenavi.jp/international/en/discount_passes/nonbiri";
-const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
-const BUY_CHECKED_ISO = "2026-11-27";
+const NONBIRI_JA_URL = "https://www.hakonenavi.jp/transportation/ticket/nonbiri/";
+const NAVI_KR_URL = "https://www.hakonenavi.jp/international/kr/discount_passes/free_pass";
+const FUJI_HAKONE_URL = "https://www.odakyu.jp/english/passes/fujihakone/";
+const CHECKED = dateLabel(PRICE_CHECKED_ISO, LOCALE);
+const BUY_CHECKED_ISO = PRICE_CHECKED_ISO;
 const BUY_CHECKED = dateLabel(BUY_CHECKED_ISO, LOCALE);
+const FARE_CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const LOOP_URL = "https://www.hakonenavi.jp/international/en/article/4252";
 const JR_URL = "https://odakyu-global.com/blog/2053/";
 const LOOP_REGULAR = "¥8,322";
@@ -85,12 +98,24 @@ const HAKONE_TOUR_URL = klookFor(hakoneLoopBusTour.url, LOCALE);
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
-const priceRows = [
-  { pass: "도쿄 방문객 대부분: 신주쿠 출발 2일권", d2a: PASS_2_DAY_SHINJUKU, d2c: "¥1,600", d3a: PASS_3_DAY_SHINJUKU, d3c: "¥1,850" },
-  { pass: "신주쿠 출발(오다큐선 왕복 포함)", d2a: PASS_2_DAY_SHINJUKU, d2c: "¥1,600", d3a: PASS_3_DAY_SHINJUKU, d3c: "¥1,850" },
-  { pass: "오다와라 출발(하코네 지역만)", d2a: PASS_2_DAY_ODAWARA, d2c: "¥1,500", d3a: PASS_3_DAY_ODAWARA, d3c: "¥1,750" },
-  { pass: "마치다 출발", d2a: "¥6,820", d2c: "¥1,600", d3a: "¥7,220", d3c: "¥1,850" },
-  { pass: "후지사와 출발", d2a: "¥7,050", d2c: "¥1,600", d3a: "¥7,450", d3c: "¥1,850" },
+/** 표 1: 출발역 × 일수 × 어른·어린이 × 살 수 있는 곳. 첫 줄이 결론. */
+const priceRows: ReactNode[][] = [
+  ["결론: 도쿄에서 간다면 신주쿠 출발 2일권", "2일", PASS_2_DAY_SHINJUKU, "¥1,600", "EMot 디지털 · 오다큐선 역(종이) · 세븐일레븐 · 클룩"],
+  ["신주쿠 출발(오다큐선 왕복 포함)", "2일", PASS_2_DAY_SHINJUKU, "¥1,600", "EMot 디지털 · 오다큐선 역·관광 서비스 센터(종이) · 세븐일레븐(7-Ticket) · 클룩"],
+  ["신주쿠 출발(오다큐선 왕복 포함)", "3일", PASS_3_DAY_SHINJUKU, "¥1,850", "위와 같음"],
+  ["오다와라 출발(하코네 지역만)", "2일", PASS_2_DAY_ODAWARA, "¥1,500", "오다와라역 발매기·오다큐 여행 서비스 센터 · 하코네 등산전차 역 발매기 · 등산버스 안내소(종이)"],
+  ["오다와라 출발(하코네 지역만)", "3일", PASS_3_DAY_ODAWARA, "¥1,750", "위와 같음"],
+  ["마치다 출발", "2일 / 3일", "¥6,820 / ¥7,220", "¥1,600 / ¥1,850", "오다큐선 역"],
+  ["후지사와 출발", "2일 / 3일", "¥7,050 / ¥7,450", "¥1,600 / ¥1,850", "오다큐선 역"],
+];
+
+/** 표 2: 구매·예약 4단계. */
+const stepRows: ReactNode[][] = [
+  ["결론", "출발역 → 형태 → 구매 시점 → 사용", "도쿄 출발이고 일행 모두 스마트폰이 있다면 출발 전에 EMot에서 신주쿠 출발 디지털 패스를 사 두면 역 줄을 피할 수 있습니다"],
+  ["1. 출발역 정하기", "신주쿠 출발 또는 오다와라 출발", `도쿄에서 오다큐선으로 가면 신주쿠 출발(${PASS_2_DAY_SHINJUKU}), 신칸센·JR로 오다와라에 도착하면 오다와라 출발(${PASS_2_DAY_ODAWARA}). 세븐일레븐은 오다큐선 왕복이 포함된 패스를 신주쿠 출발만 판매합니다`],
+  ["2. 형태 정하기", "디지털(EMot) 또는 종이", "디지털은 스마트폰 QR 코드(For Group 옵션으로 휴대폰 1대에 최대 4장), 종이는 오다큐선 역·세븐일레븐·하코네 현지에서 발권합니다"],
+  ["3. 구매·예약 시점", "EMot·클룩은 출발 전 온라인", "오다큐선 각 역에서는 승차 1개월 전부터 판매하고, 자동발매기는 당일부터 유효한 패스만 판매합니다. 로망스카 좌석은 패스와 별도로 예약하며, EMot에서 사면 역보다 ¥50 저렴합니다"],
+  ["4. 사용", "개찰구·승무원에게 제시", "종이 패스는 개찰구에 넣거나 버스·배 승무원에게 보여 주고, 디지털 패스는 QR 코드를 개찰구 리더에 댑니다. 패스는 여행 종착역에서 회수합니다"],
 ];
 
 const buyRows = [
@@ -176,12 +201,15 @@ const routeRows: ReactNode[][] = [
   ["7. 오다큐선 또는 로망스카", "하코네유모토 → 신주쿠", "1번과 같음", "✓ 오다큐선 · ✗ 로망스카 좌석"],
 ];
 
+/** "하코네패스": Odakyu Hakone passes in one table (re-read 2026-12-13). */
 const passChoiceRows: ReactNode[][] = [
   ["결론: 1일권 하코네 프리패스는 없습니다", "일주 전체를 탄다면 당일치기여도 2일권", `신주쿠 출발 ${PASS_2_DAY_SHINJUKU}, 단품 합계보다 ${LOOP_SAVING} 저렴`],
-  ["하코네 프리패스(2일·3일)", "일주 전체, 하코네 1박, 또는 둘 다", `신주쿠 출발 ${PASS_2_DAY_SHINJUKU} / ${PASS_3_DAY_SHINJUKU}, 오다와라 출발 ${PASS_2_DAY_ODAWARA} / ${PASS_3_DAY_ODAWARA}`],
-  ["오와쿠다니 2일 패스", "오와쿠다니와 로프웨이만: 등산전차, 케이블카, 로프웨이 전 구간, 고라 공원 무료 — 유람선·버스 제외", "오다와라 출발 어른 ¥5,000, 어린이 ¥1,300"],
-  ["관광선 & 로프웨이 패스(1일)", "자동차로 방문: 로프웨이와 아시노코 유람선만", "어른 ¥5,000, 어린이 ¥1,400"],
-  ["하코네 등산전차 1일 패스", "등산전차(오다와라~고라)만, 구매 당일만 — 케이블카·로프웨이·유람선·버스 제외", "요금은 하코네 나비 패스 페이지 참조"],
+  ["하코네 프리패스(2일·3일)", "교통수단 8종 무제한: 일주 전체, 하코네 1박, 또는 둘 다", `신주쿠 출발 ${PASS_2_DAY_SHINJUKU} / ${PASS_3_DAY_SHINJUKU}, 오다와라 출발 ${PASS_2_DAY_ODAWARA} / ${PASS_3_DAY_ODAWARA}(어린이 ¥1,500~)`],
+  ["하코네 프리패스 '하코티켓' 플러스", "디지털 프리패스 + 미술관·온천 등 대상 시설 무제한", "어른 ¥12,000~, 어린이 ¥4,000~"],
+  ["후지 하코네 패스(3일)", "방일 외국인 한정: 하코네 + 후지산 주변, 신주쿠 ⇄ 오다와라 오다큐선 왕복 포함", "어른 ¥11,100, 어린이 ¥3,600"],
+  ["오와쿠다니 패스(2일)", "오와쿠다니와 로프웨이만: 등산전차, 케이블카, 로프웨이 전 구간, 고라 공원 무료 — 유람선·버스 제외", "어른 ¥5,000~, 어린이 ¥1,300~"],
+  ["해적선·로프웨이 무제한 패스(1일)", "자동차로 방문: 로프웨이와 아시노코 유람선만", "어른 ¥5,000~, 어린이 ¥1,400~"],
+  ["하코네 등산전차 1일 승차권(のんびりきっぷ)", "등산전차(오다와라~하코네유모토~고라)만, 구매 당일만 — 케이블카·로프웨이·유람선·버스 제외", "어른 ¥1,580, 어린이 ¥500"],
   ["단품 승차권", "하코네유모토에서 온천과 점심만", "탈 때마다 지불"],
 ];
 
@@ -224,20 +252,20 @@ const formatRows = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "하코네 프리패스 1일권이 있나요?",
-    a: `없습니다. 오다큐는 하코네 프리패스를 2일권과 3일권으로만 판매하므로 당일치기도 2일권을 삽니다. 신주쿠 출발 ${PASS_2_DAY_SHINJUKU}으로, 일주 단품 운임 합계 ${LOOP_REGULAR}보다 ${LOOP_SAVING} 저렴하며, 오다큐도 당일치기에도 이득이라고 안내합니다. 1일권은 범위가 좁은 관광선 & 로프웨이 패스(¥5,000)와 등산전차만 타는 하코네 등산전차 1일 패스뿐입니다. ${CHECKED} 확인.`,
+    q: "하코네 프리패스 가격은 얼마?",
+    a: `신주쿠 출발 2일권은 어른 ${PASS_2_DAY_SHINJUKU}, 어린이(6~11세) ¥1,600이고, 3일권은 ${PASS_3_DAY_SHINJUKU} / ¥1,850입니다. 하코네 지역만 이용하는 오다와라 출발 패스는 2일권 ${PASS_2_DAY_ODAWARA} / ¥1,500, 3일권 ${PASS_3_DAY_ODAWARA} / ¥1,750입니다. 2025년 10월 1일부터 적용된 요금으로, 예전 글에 남아 있는 ¥6,100은 그 이전 가격입니다. 하코네 나비 한국어 공식 페이지와 odakyu.jp에서 ${CHECKED}에 확인했습니다.`,
   },
   {
-    q: "신주쿠 출발 하코네 프리패스 가격은 얼마인가요?",
-    a: `신주쿠 출발 2일권은 어른 ${PASS_2_DAY_SHINJUKU}, 어린이(6~11세) ¥1,600이고, 3일권은 ${PASS_3_DAY_SHINJUKU} / ¥1,850입니다. 하코네 지역만 이용하는 오다와라 출발 패스는 2일권 ${PASS_2_DAY_ODAWARA} / ¥1,500, 3일권 ${PASS_3_DAY_ODAWARA} / ¥1,750입니다. 2025년 10월 1일부터 적용된 요금으로, 예전 글에 남아 있는 ¥6,100은 그 이전 가격입니다. hakonenavi.jp와 odakyu.jp에서 ${CHECKED}에 확인했습니다.`,
+    q: "하코네 프리패스 어디서 사나요(예약·구매)?",
+    a: `출발 전에는 오다큐의 EMot 온라인 티켓(스마트폰 전용 디지털 QR 패스)이나 클룩에서 온라인으로 예약·구매하고, 종이 패스는 오다큐선 각 역(승차 1개월 전부터)과 오다큐 관광 서비스 센터, 세븐일레븐의 7-Ticket(신주쿠 출발만, 발권 수수료 없음), 하코네 현지의 등산전차 역 발매기와 등산버스 안내소에서 삽니다. 역 자동발매기는 당일부터 유효한 패스만 판매합니다. ${BUY_CHECKED} 확인.`,
+  },
+  {
+    q: "하코네 프리패스 1일권이 있나요?",
+    a: `없습니다. 오다큐는 하코네 프리패스를 2일권과 3일권으로만 판매하므로 당일치기도 2일권을 삽니다. 신주쿠 출발 ${PASS_2_DAY_SHINJUKU}으로, 일주 단품 운임 합계 ${LOOP_REGULAR}보다 ${LOOP_SAVING} 저렴합니다. 하코네의 1일권은 등산전차(오다와라~고라)만 타는 하코네 등산전차 1일 승차권(어른 ¥1,580, 어린이 ¥500)과 로프웨이·해적선만 타는 무제한 패스(어른 ¥5,000~)뿐입니다. ${CHECKED} 확인.`,
   },
   {
     q: "하코네 프리패스는 당일치기에도 살 만할까요?",
-    a: `일주 전체를 탄다면 하루만 써도 이득입니다. 하코네 나비의 단품 운임으로 신주쿠 출발 일주(오다큐선 편도 ¥1,261 왕복, 등산전차 ¥460, 케이블카 ¥430, 로프웨이 ${ROPEWAY}, 아시노코 유람선 ${CRUISE}, 돌아오는 버스 ¥1,210)는 합계 ${LOOP_REGULAR}이고 2일권은 ${PASS_2_DAY_SHINJUKU}이므로 ${LOOP_SAVING}를 절약하며, 하코네 나비의 2일 코스로는 ¥3,522를 절약합니다. 7번째 구간인 귀가 열차에서 본전을 뽑습니다. 하코네유모토만 방문한다면 이득이 없습니다. ${CHECKED} 확인.`,
-  },
-  {
-    q: "하코네 프리패스는 어디서 사나요?",
-    a: `오다큐의 EMot 온라인 티켓(스마트폰 전용 디지털 QR 패스), 오다큐선 역 발매기와 오다큐 관광 서비스 센터(종이), 세븐일레븐의 7-Ticket, 오다큐 여행 영업점, 그리고 하코네 현지의 하코네 등산철도 발매기와 하코네 등산버스 안내소에서 살 수 있습니다. 오다큐 역에서는 1개월 전부터 판매하고, 발매기는 당일부터 유효한 패스만 판매합니다. 클룩에서도 한국어 결제 화면으로 살 수 있습니다. ${BUY_CHECKED} 확인.`,
+    a: `일주 전체를 탄다면 하루만 써도 이득입니다. 하코네 나비의 단품 운임으로 신주쿠 출발 일주(오다큐선 편도 ¥1,261 왕복, 등산전차 ¥460, 케이블카 ¥430, 로프웨이 ${ROPEWAY}, 아시노코 유람선 ${CRUISE}, 돌아오는 버스 ¥1,210)는 합계 ${LOOP_REGULAR}이고 2일권은 ${PASS_2_DAY_SHINJUKU}이므로 ${LOOP_SAVING}를 절약하며, 하코네 나비의 2일 코스로는 ¥3,522를 절약합니다. 7번째 구간인 귀가 열차에서 본전을 뽑습니다. 하코네유모토만 방문한다면 이득이 없습니다. ${FARE_CHECKED} 확인.`,
   },
   {
     q: "하코네 프리패스에 로망스카가 포함되나요?",
@@ -274,7 +302,7 @@ const tourPicks = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "하코네 프리패스" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "하코네 프리패스(하코네패스) 2026: 가격·구매·예약" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -311,11 +339,11 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-function LastChecked({ children, iso = CHECKED_ISO }: { children?: ReactNode; iso?: string }) {
+function LastChecked({ children, iso = PRICE_CHECKED_ISO }: { children?: ReactNode; iso?: string }) {
   return (
     <p className={styles.bodyText} style={noteStyle}>
       최종 확인: {iso} —{" "}
-      <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp(하코네 프리패스)</a>,{" "}
+      <a href={NAVI_KR_URL} target="_blank" rel="noopener noreferrer">하코네 나비 한국어 공식(하코네 프리패스)</a>,{" "}
       <a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp(하코네 프리패스)</a>
       {children}
     </p>
@@ -379,13 +407,13 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>하코네 프리패스 가격</strong>은 어른 기준 <strong>신주쿠 출발 2일권 {PASS_2_DAY_SHINJUKU}, 3일권{" "}
-            {PASS_3_DAY_SHINJUKU}</strong>, <strong>오다와라 출발 {PASS_2_DAY_ODAWARA} / {PASS_3_DAY_ODAWARA}</strong>이며,
-            {CHECKED}에 오다큐 공식 페이지에서 확인했습니다. <strong>하코네 프리패스 1일권은 없으므로</strong> 당일치기도
-            2일권을 사는데, 신주쿠에서 오다큐선, 등산전차, 케이블카, 로프웨이, 아시노코 유람선, 버스로 한 바퀴 도는{" "}
-            <strong>단품 운임 합계 {LOOP_REGULAR}</strong>보다 {PASS_2_DAY_SHINJUKU} 패스가 {LOOP_SAVING} 저렴합니다.
-            로망스카 좌석 요금(신주쿠 출발 편도 {ROMANCECAR})은 별도이며, 예전 글에 남아 있는 ¥6,100은 2025년 10월 1일
-            이전 가격입니다.
+            <strong>하코네 프리패스는 신주쿠 출발 2일권 {PASS_2_DAY_SHINJUKU}·3일권 {PASS_3_DAY_SHINJUKU}</strong>(어른,
+            어린이 ¥1,600 / ¥1,850), <strong>오다와라 출발 2일권 {PASS_2_DAY_ODAWARA}·3일권 {PASS_3_DAY_ODAWARA}</strong>이며,
+            {CHECKED}에 오다큐와 하코네 나비 한국어 공식 페이지에서 확인했습니다. 이 패스 한 장으로{" "}
+            <strong>등산전차·케이블카·로프웨이·해적선·버스 등 하코네 교통수단 8종이 무제한</strong>이고, 신주쿠 출발은
+            오다큐선 왕복 1회가 포함됩니다. 신주쿠에서 하코네를 한 바퀴 도는 단품 운임 합계는 {LOOP_REGULAR}라{" "}
+            <strong>왕복 + 일주를 하루에 타도 {LOOP_SAVING} 이득</strong>이고, 1일권은 없으며 로망스카 좌석(편도{" "}
+            {ROMANCECAR})은 별도입니다.
           </p>
           <p className={styles.bodyText}>
             이 페이지에서는 하코네 프리패스의 요금, 이용 범위, 구매처를 안내합니다. 정거장별로 하루를
@@ -452,58 +480,78 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>신주쿠 출발 하코네 프리패스 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>하코네 프리패스 가격은 얼마?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            신주쿠 출발 2일권 어른 {PASS_2_DAY_SHINJUKU}, 3일권 {PASS_3_DAY_SHINJUKU}이며, 도쿄를 방문하는 여행객
-            대부분에게 맞는 패스입니다. 2일권과 3일권의 차이는 어느 출발역이든 ¥400이므로, 하코네에서 2박한다면 3일권을
-            사세요.
+            어른 기준 신주쿠 출발 2일권 {PASS_2_DAY_SHINJUKU}, 3일권 {PASS_3_DAY_SHINJUKU}, 오다와라 출발 2일권{" "}
+            {PASS_2_DAY_ODAWARA}, 3일권 {PASS_3_DAY_ODAWARA}입니다. 2일권과 3일권의 차이는 어느 출발역이든 ¥400이므로,
+            하코네에서 2박한다면 3일권을 사세요.
           </p>
-          <Table
-            head={["출발역", "2일권 어른", "2일권 어린이", "3일권 어른", "3일권 어린이"]}
-            rows={priceRows.map((r) => [r.pass, r.d2a, r.d2c, r.d3a, r.d3c])}
-          />
+          <Table head={["출발역", "일수", "어른", "어린이(6~11세)", "살 수 있는 곳"]} rows={priceRows} />
           <LastChecked>
             . 어린이 요금은 6~11세(초등학생)이며 6세 미만은 무료입니다. 2025년 10월 1일부터 적용된 요금입니다.
             로망스카 좌석은 별도이며, 하코네유모토까지 신주쿠에서 {ROMANCECAR} / ¥600, 오다와라에서 ¥200 / ¥100입니다.
+            클룩은 공식 판매처 목록에 없으므로 출발역과 조건은 상품 페이지에서 확인하세요.
           </LastChecked>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={HAKONE_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              클룩에서 하코네 프리패스 예약 →
+            </KlookLink>
+          </div>
+          {/* R03/R06: same-day cards directly under the price-table pass button — tour, ryokan (6.5%), eSIM (20%). */}
+          <KlookSameDayCards
+            heading="같은 날 함께 예약할 것: 하코네 당일 투어·료칸·eSIM"
+            cards={priceSameDayCards}
+            locale={LOCALE}
+            adPlacement="same-day-cards-price"
+          />
           <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
-            신주쿠 출발과 오다와라 출발 중 어느 쪽을 살까요? ¥1,100의 차이는 신주쿠 ⇄ 오다와라 간 오다큐선 왕복 운임에 해당하며,
-            두 패스 모두 하코네 안의 교통수단 8종을 똑같이 이용할 수 있습니다. 이 사이트에서 다루는 다른 패스와
-            입장권은{" "}
+            하코네에서 1박하면 2일권의 둘째 날까지 씁니다. 객실 전용 노천탕이 있는 료칸은{" "}
+            <Link href="/guides/attractions/hakone-ryokan-private-onsen" hrefLang="en" style={linkStyle}>
+              하코네 프라이빗 온천 료칸 10곳(영어)
+            </Link>
+            에서 지역별 가는 방법과 함께 비교했습니다.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.5rem" }}>
+            신주쿠 출발과 오다와라 출발, 가격 차이는 얼마?
+          </h3>
+          <p className={styles.bodyText}>
+            2일권 기준 {PASS_2_DAY_SHINJUKU} − {PASS_2_DAY_ODAWARA} = <strong>¥1,100</strong>로, 오다큐선 왕복 1회값입니다.
+            오다큐 공식 계산 예시의 오다와라 → 신주쿠 일반 운임은 편도 ¥910(왕복 ¥1,820)이므로, 도쿄에서 오다큐선으로
+            왕복한다면 신주쿠 출발 패스가 ¥720 저렴합니다. 신칸센이나 JR 패스로 오다와라에 도착한다면 오다와라 출발 패스를
+            사세요. 하코네 안의 교통수단 8종은 두 패스가 똑같고, 신주쿠 출발 패스가 있으면 오다큐 고속버스 신주쿠~고텐바
+            구간(어른 편도 ¥2,000)을 ¥1,000에 탈 수 있습니다. 다른 패스와 입장권은{" "}
             <Link href="/ko/guides/attractions/japan-attraction-ticket-prices" style={linkStyle}>
               일본 관광지 입장권 가격표
             </Link>
             에 함께 정리했습니다.
           </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={HAKONE_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              클룩에서 하코네 프리패스 확인 →
-            </KlookLink>
-            <KlookLink href={HAKONE_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              하루 일정이라면 가이드가 동행하는 하코네 당일 투어와 비교 →
-            </KlookLink>
-          </div>
-          {/* R03: same-day cards directly under the price-table pass button — tour, ryokan (6.5%), eSIM (20%). */}
-          <KlookSameDayCards
-            heading="같은 여행에 함께 예약할 것: 당일 투어·료칸·eSIM"
-            cards={priceSameDayCards}
-            locale={LOCALE}
-            adPlacement="same-day-cards-price"
-          />
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {PRICE_CHECKED_ISO} —{" "}
+            <a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp(하코네 프리패스, 요금 계산 예시)</a>,{" "}
+            <a href={NAVI_KR_URL} target="_blank" rel="noopener noreferrer">하코네 나비 한국어 공식(고텐바 고속버스 할인)</a>.
+          </p>
         </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>구매처</span>
-          <h2 className={styles.sectionTitle}>하코네 프리패스는 어디서 사나요?</h2>
+          <h2 className={styles.sectionTitle}>하코네 프리패스 어디서 사나요(예약·구매)?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            오다큐의 EMot 온라인 티켓이나 클룩에서 온라인으로 사거나, 오다큐선 각 역, 세븐일레븐, 하코네 현지에서
-            종이 티켓으로 살 수 있습니다. 구매처에 따라 티켓 형태와 살 수 있는 시점이 다릅니다.
+            출발 전 예약은 오다큐의 EMot 온라인 티켓(디지털)이나 클룩에서, 종이 패스는 오다큐선 각 역(승차 1개월 전부터),
+            세븐일레븐(신주쿠 출발만), 하코네 현지의 등산전차 역과 등산버스 안내소에서 삽니다. 순서는 아래 4단계입니다.
+          </p>
+          <Table head={["단계", "할 일", "공식 안내"]} rows={stepRows} />
+          <LastChecked>. 로망스카 좌석 ¥50 할인은 odakyu.jp 기준입니다.</LastChecked>
+          <p className={styles.bodyText} style={{ margin: "1rem 0" }}>
+            구매처별 티켓 형태와 살 수 있는 시점은 다음과 같습니다.
           </p>
           <Table
             head={["구매처", "티켓 형태", "구매 시점", "알아 둘 점"]}
             rows={buyRows.map((r) => [r.where, r.ticket, r.when, r.note])}
           />
-          <LastChecked iso={BUY_CHECKED_ISO}>. 클룩 관련 항목은 공식 출처가 없으므로 최신 조건은 상품 페이지에서 확인하세요.</LastChecked>
+          <LastChecked iso={BUY_CHECKED_ISO}>
+            . 판매처 목록은 {BUY_CHECKED_ISO}, EMot의 For Group·환불 조건은 2026-11-27에 확인했습니다. 클룩 관련 항목은 공식
+            출처가 없으므로 최신 조건은 상품 페이지에서 확인하세요.
+          </LastChecked>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -587,20 +635,21 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>패스 선택</span>
-          <h2 className={styles.sectionTitle}>하코네 프리패스 1일권이 있나요?</h2>
+          <h2 className={styles.sectionTitle}>하코네 프리패스 1일권이 있나요? 하코네패스 종류와 가격</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             없습니다. 오다큐는 하코네 프리패스를 2일권과 3일권으로만 판매하므로 하루만 쓸 때도 2일권을 사며, 그래도 일주
-            단품 합계보다 {LOOP_SAVING} 저렴합니다. 1일권은 하코네 일부만 이용할 수 있어 아시노코나 로프웨이를 빼는 경우에만
-            맞습니다.
+            단품 합계보다 {LOOP_SAVING} 저렴합니다. 하코네의 1일권은 등산전차만 타는 하코네 등산전차 1일 승차권(어른 ¥1,580)과
+            로프웨이·해적선만 타는 패스뿐입니다. &lsquo;하코네패스&rsquo;로 검색하면 나오는 하코네 지역 패스를 아래 표에 모았습니다.
           </p>
-          <Table head={["패스", "이럴 때", "어른 요금"]} rows={passChoiceRows} />
+          <Table head={["하코네패스", "이럴 때 / 이용 범위", "요금"]} rows={passChoiceRows} />
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {CHECKED_ISO} —{" "}
-            <a href={FARE_NOTICE_URL} target="_blank" rel="noopener noreferrer">오다큐 하코네 운임 안내(PDF)</a>,{" "}
-            <a href={LOOP_URL} target="_blank" rel="noopener noreferrer">하코네 나비 할인 패스</a>,{" "}
-            <a href={NONBIRI_URL} target="_blank" rel="noopener noreferrer">하코네 등산전차 1일 패스</a>,{" "}
-            <a href={NAVI_URL} target="_blank" rel="noopener noreferrer">hakonenavi.jp(하코네 프리패스)</a>,{" "}
-            <a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp(하코네 프리패스)</a>.
+            최종 확인: {PRICE_CHECKED_ISO} —{" "}
+            <a href={NAVI_KR_URL} target="_blank" rel="noopener noreferrer">하코네 나비 한국어 공식(하코네 프리패스·기타 할인 티켓)</a>,{" "}
+            <a href={NONBIRI_JA_URL} target="_blank" rel="noopener noreferrer">하코네 나비 등산전차 1일 승차권·패스 요금(일본어)</a>,{" "}
+            <a href={NONBIRI_URL} target="_blank" rel="noopener noreferrer">하코네 등산전차 1일 패스(영어)</a>,{" "}
+            <a href={FUJI_HAKONE_URL} target="_blank" rel="noopener noreferrer">odakyu.jp(후지 하코네 패스)</a>,{" "}
+            <a href={ODAKYU_URL} target="_blank" rel="noopener noreferrer">odakyu.jp(하코네 프리패스)</a>. &lsquo;~&rsquo;가 붙은
+            요금은 출발지에 따라 달라지는 최저 요금입니다.
           </p>
         </section>
 
@@ -669,7 +718,7 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
           <span className={styles.sectionLabel}>티켓 형태</span>
           <h2 className={styles.sectionTitle}>디지털 패스와 종이 패스 중 어떤 것을 사야 할까요?</h2>
           <Table head={["", "디지털(EMot)", "종이"]} rows={formatRows.map((r) => [r.item, r.digital, r.paper])} />
-          <LastChecked iso={BUY_CHECKED_ISO}>
+          <LastChecked iso="2026-11-27">
             . 일행이 함께 다니며 휴대폰 1대에 담는다면 디지털, 어린이가 키즈폰을 쓰거나 스마트폰 배터리가
             걱정된다면 종이 패스를 고르세요. 유효 기간은 시간이 아니라 날짜 단위로 계산됩니다. 2일권은 48시간 뒤가 아니라 구매 다음 날 막차까지
             유효합니다.
@@ -693,7 +742,8 @@ export default function KoHakoneFreePassPage({ updated }: { updated: PageUpdated
             { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "도쿄에서 하코네 당일치기(2026): 프리패스와 당일 투어 비교(영어)" },
             { href: "/guides/attractions/mt-fuji-day-trip-tokyo", title: "도쿄에서 후지산 당일치기(2026): 직접 가는 방법(영어)" },
             { href: "/guides/attractions/mt-fuji-day-tour-from-tokyo", title: "도쿄 출발 후지산 당일 투어(2026): 투어별 관광 명소(영어)" },
-            { href: "/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "도쿄에서 가와구치코 당일치기(2026): 경로, 요금, 하루 일정(영어)" },
+            { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "도쿄에서 가와구치코 당일치기(2026): 경로, 요금, 하루 일정" },
+            { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격과 이용 범위" },
             { href: "/guides/attractions/tokyo-5-day-itinerary", title: "도쿄 5일 일정(2026): 날짜별 코스(영어)" },
             { href: "/guides/attractions/japan-14-day-itinerary", title: "일본 14일 일정(2026): 2주 일자별 코스(영어)" },
             { href: "/guides/transport/shinkansen-guide", title: "신칸센 가이드 2026: 티켓, 패스, 처음 타는 사람을 위한 팁(영어)" },
