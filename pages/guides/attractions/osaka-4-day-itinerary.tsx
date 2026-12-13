@@ -653,7 +653,9 @@ export default function Osaka4DayItineraryPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>Day 1 — Osaka Castle, Kuromon and Dotonbori on the Amazing Pass</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             The pass day: three paid stops worth {DAY1_ADMISSIONS} on a {AMAZING.adult} pass, with the subway
-            between them included.
+            between them included. Which of the 41{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass attractions</Link> could
+            replace a stop, with their regular fees, is in the pass guide.
           </p>
           <SimpleTable head={STOP_HEAD} rows={stopRows(day1)} />
           <p className={styles.bodyText} style={note}>

@@ -81,11 +81,20 @@ const KAIYUKAN_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1
  * index. The block under the main button already carried a Dotonbori food tour and two USJ
  * official hotels (6.5%) in all five languages; the only gap was a link to the usj-hotels guide,
  * added directly under it with where-to-stay-in-osaka.
+ *
+ * Re-read 13 Dec 2026 (R03): info.html and howto_about_1day.html still ¥3,500 / ¥5,000, same price
+ * for adults and children, 3:00–2:59 day, the 2-day pass is "the day of first use and the following
+ * consecutive day" (not 48 hours), each attraction once in the validity period, e-ticket only
+ * (no physical form, no screenshots), online sales only, credit card only, up to 4 per purchase and
+ * transferable after purchase, start within 3 months and by 31 Mar 2027. service_free.html still 41
+ * entries with every fee used here unchanged; the dearest are LEGOLAND Discovery Center ¥3,300 (pass
+ * entry on listed dates only, booking required) and Tsutenkaku Dive & Walk ¥3,000, then five ¥2,000
+ * entries. Title not changed (4 title edits already in git history).
  */
 const PASS_1_DAY = PRICES.osakaAmazingPass.adult;
 const PASS_2_DAY = "¥5,000";
-const CHECKED = "6 December 2026";
-const CHECKED_ISO = "2026-12-06";
+const CHECKED = "13 December 2026";
+const CHECKED_ISO = "2026-12-13";
 const METRO_CHECKED = "19 November 2026";
 const FARE_CHECKED = "4 November 2026";
 const TITLE = "Osaka Amazing Pass 2026: Price, Free Attractions & Is It Worth It?";
@@ -106,7 +115,9 @@ const priceRows = [
  * is the time the stop gets on the official suggested routes (modelcourse.html); "—" = not on them.
  */
 const facilityRows = [
-  { attraction: "Summary: 41 entries on the 2026 list", fee: "¥250–¥3,300 each", stay: "20 min–1 h 30 min", pass: "✓ One free entry each", note: "Each once per day (once across the 2 days on the 2-day pass). USJ and the Kaiyukan are not on it" },
+  { attraction: "Top 5 everyday entries: ¥10,000 of regular fees", fee: "5 × ¥2,000 = ¥10,000", stay: "30 min–1 h each", pass: "✓ All free on a ¥3,500 pass", note: "Umeda Sky (before 15:00), Tombori River Cruise, Aqua-Liner, WONDER CRUISE, Santa Maria. 41 entries in all (¥250–¥3,300), each once; USJ and the Kaiyukan are not on it" },
+  { attraction: "LEGOLAND Discovery Center Osaka", fee: "¥3,300", stay: "—", pass: "✓ Free on listed dates only", note: "Bay. Book on the venue's site; on other dates the pass gives ¥500 off. Adults need a child with them" },
+  { attraction: "Dive & Walk (Tsutenkaku)", fee: "¥3,000", stay: "—", pass: "✓ Free", note: "Minami (Shinsekai). Harness walk; 130 cm+, ages 9–65" },
   { attraction: "Umeda Sky Building Kuchu-Teien Observatory", fee: "¥2,000", stay: "1 h", pass: "✓ Free until 15:00", note: "Kita. From 15:00 the pass gives 10% off instead" },
   { attraction: "Tombori River Cruise (Dotonbori)", fee: "¥2,000", stay: "30 min", pass: "✓ Free", note: "Minami. Every 30 min, 11:00–21:00; exchange for a time slot" },
   { attraction: "Osaka Suijyo Bus Aqua-Liner", fee: "¥2,000", stay: "55 min", pass: "✓ Free", note: "Yodoyabashi → Osaka Castle Pier, hourly; not 25 Mar – 10 Apr" },
@@ -115,6 +126,7 @@ const facilityRows = [
   { attraction: "Osaka-jo Gozabune Boat (castle moat)", fee: "¥1,800", stay: "—", pass: "✓ Free", note: "10:00–16:30; exchange at the counter" },
   { attraction: "Captain Line (Kaiyukan side ↔ USJ side)", fee: "¥1,700 round trip", stay: "—", pass: "✓ Free", note: "9:30–20:00; exchange before boarding" },
   { attraction: "Tsutenkaku Tower Observation Deck", fee: "¥1,500", stay: "1 h 20 min", pass: "✓ Free", note: "Minami (Shinsekai). 9:00–21:45; time-slot booking required" },
+  { attraction: "Koji Kinutani Tenku Art Museum (Umeda Sky)", fee: "¥1,300", stay: "—", pass: "✓ Free", note: "Kita. Closed Tuesdays" },
   { attraction: "Osaka Castle Museum (main tower)", fee: "¥1,200", stay: "1 h 15 min–1 h 20 min", pass: "✓ Free", note: "Includes the Toyotomi Stone Wall Museum; last entry 17:30" },
   { attraction: "Sakishima Cosmo Tower Observatory", fee: "¥1,200", stay: "1 h 30 min", pass: "✓ Free", note: "Bay. 11:00–22:00; closed Mondays" },
   { attraction: "HEP FIVE Ferris Wheel", fee: "¥1,000", stay: "—", pass: "✓ Free", note: "Kita. 11:00–23:00, last boarding 22:45" },
@@ -146,6 +158,7 @@ const modelRows = [
 const breakEvenRows = [
   { day: "Rule of thumb", sums: "Admissions over ¥2,680", admissions: "¥2,680+", without: "¥3,500+", verdict: "Pass pays on a subway day" },
   { day: "Castle, Umeda Sky (before 15:00), Tombori cruise", sums: "¥1,200 + ¥2,000 + ¥2,000", admissions: "¥5,200", without: "¥6,020", verdict: "Pass ahead by ¥2,520" },
+  { day: "Umeda Sky (before 15:00), Tsutenkaku, Osaka Castle", sums: "¥2,000 + ¥1,500 + ¥1,200", admissions: "¥4,700", without: "¥5,520", verdict: "Pass ahead by ¥2,020" },
   { day: "Castle, Umeda Sky, HEP FIVE wheel", sums: "¥1,200 + ¥2,000 + ¥1,000", admissions: "¥4,200", without: "¥5,020", verdict: "Pass ahead by ¥1,520" },
   { day: "Castle keep, Gozabune boat, Nishinomaru Garden", sums: "¥1,200 + ¥1,800 + ¥300", admissions: "¥3,300", without: "¥4,120", verdict: "Pass ahead by ¥620" },
   { day: "Tsutenkaku, Shitennoji, Tennoji Zoo", sums: "¥1,500 + ¥800 + ¥800", admissions: "¥3,100", without: "¥3,920", verdict: "Pass ahead by ¥420" },
@@ -158,7 +171,7 @@ const passVsRows = [
   { item: "Price", one: "¥3,500", two: "¥5,000 (¥2,500 a day)" },
   { item: "Transport", one: "Osaka Metro, city buses (some routes excluded), New Tram, and Hankyu, Hanshin, Keihan, Kintetsu and Nankai mainly within Osaka city", two: "The same, on two consecutive days" },
   { item: "Attractions", one: "About 40 free, each once", two: "About 40 free, each once across the two days" },
-  { item: "Valid", one: "One day, 3:00 to 2:59 the next morning", two: "Two consecutive days" },
+  { item: "Valid", one: "One day, 3:00 to 2:59 the next morning", two: "The day of first use and the next calendar day (not 48 hours)" },
   { item: "Start by", one: "Within 3 months of purchase, by 31 Mar 2027", two: "Within 3 months of purchase, by 31 Mar 2027" },
 ];
 
@@ -190,13 +203,17 @@ const planDay2Rows = [
   { time: "Day 2 total", stop: "5 free admissions + subway", stay: "9:50–evening", fee: "¥5,500 + ¥820 Enjoy Eco Card", total: "¥6,320", note: "Not on a Monday: Nagai and the Cosmo Tower close" },
 ];
 
-const compareRows = [
-  { item: "Verdict", one: "Best buy for one sightseeing day with over ¥2,680 of admissions (2 big sights)", two: "Only if day two also has over ¥680 of admissions", eco: "Cheapest for rides only: 4+ subway rides, few paid stops", ic: "Cheapest for 1–3 rides" },
-  { item: "Price", one: "¥3,500", two: "¥5,000", eco: "¥820 weekdays, ¥620 weekends and holidays", ic: "Pay per ride (¥240 for 3–7 km)" },
-  { item: "Rides", one: "Osaka Metro, city buses, New Tram, and Hankyu, Hanshin, Keihan, Kintetsu and Nankai mainly within Osaka city", two: "Same, on two consecutive days", eco: "Osaka Metro and city buses", ic: "Any line, including JR" },
-  { item: "Admissions", one: "About 40 free", two: "About 40 free, on either day", eco: "Discounts at some venues", ic: "None" },
-  { item: "Children", one: "No child pass; same price for all ages", two: "No child pass", eco: "¥310", ic: "Child IC card fares" },
-  { item: "Best for", one: "One sightseeing day with 3+ paid stops", two: "Two city days, both with paid stops", eco: "A day of rides with few paid stops", ic: "Two or three rides a day" },
+/** Before you buy: the rules from info.html and howto_about_1day.html, re-read 13 Dec 2026. */
+const beforeBuyRows = [
+  { item: "In short", rule: "Buy online before the day; press \"Start Using\" after 3:00 on the morning you sightsee; the 1-day pass ends at 2:59 the next morning" },
+  { item: "1-day pass expires", rule: "A pass day runs 3:00 to 2:59 the next morning. Started between 0:00 and 2:59, it stops working at 3:00. Trains: first to last service; attractions: until each one's last admission" },
+  { item: "2-day pass", rule: "The day of first use and the next calendar day — not 48 hours from activation. Each attraction is free once across the two days, not once a day" },
+  { item: "Format", rule: "E-ticket only, with no physical pass. A live QR code on a smartphone or tablet with internet and a camera; screenshots and printouts are refused" },
+  { item: "Price by age", rule: "¥3,500 / ¥5,000 for adults and children alike; there is no child pass" },
+  { item: "Where to buy", rule: "Online only (the official SURUTTO QRtto store or Klook). Credit card only, no debit cards; up to 4 passes per purchase, transferable after purchase" },
+  { item: "Start by", rule: "Within 3 months of purchase and by 31 March 2027 (2026 edition, on sale 25 Mar 2026 – 31 Mar 2027)" },
+  { item: "Refunds", rule: "Unused, still-valid passes: refunded with no fee. Once used: none, even if a boat is cancelled or a venue closes" },
+  { item: "Costs extra", rule: "JR, reserved-seat limited expresses, airport limousine buses, special exhibitions, and trips outside the Osaka city area" },
 ];
 
 const whoFor = [
@@ -259,19 +276,19 @@ const faqItems = [
   },
   {
     q: "What attractions are free with the Osaka Amazing Pass?",
-    a: `41 attractions on the 2026 official list (${CHECKED}), each free once, plus unlimited rides on Osaka Metro, city buses, the New Tram and the private railways within Osaka city. The biggest regular fees are the Umeda Sky observatory until 15:00, the Tombori River Cruise, the Aqua-Liner, WONDER CRUISE and the Santa Maria day cruise (¥2,000 each), the Gozabune boat (¥1,800), the Captain Line (¥1,700) and Tsutenkaku (¥1,500). Universal Studios Japan, the Kaiyukan aquarium and JR are not included.`,
+    a: `41 attractions on the 2026 official list (${CHECKED}), each free once, plus unlimited rides on Osaka Metro, city buses, the New Tram and the private railways within Osaka city. The top five everyday entries — the Umeda Sky observatory until 15:00, the Tombori River Cruise, the Aqua-Liner, WONDER CRUISE and the Santa Maria day cruise — are ¥2,000 each, ¥10,000 together; then come the Gozabune boat (¥1,800), the Captain Line (¥1,700) and Tsutenkaku (¥1,500). LEGOLAND Discovery Center (¥3,300) is free only on listed dates. Universal Studios Japan, the Kaiyukan aquarium and JR are not included.`,
   },
   {
-    q: "When is the Osaka Amazing Pass cheaper than a ride-only pass?",
-    a: `When the day's paid admissions top ¥2,680 on a weekday or ¥2,880 at the weekend. That is the gap between the ${PASS_1_DAY} Amazing Pass and the Osaka Metro day pass (Enjoy Eco Card, ¥820 on weekdays, ¥620 at weekends), which is the cheaper buy for rides alone. The Amazing Pass also covers the private railways within the city, which the Enjoy Eco Card does not.`,
+    q: "How many attractions do you need to visit to break even?",
+    a: `Two of the ¥2,000 stops, or three of the ¥1,000–¥1,500 ones, once the day's subway rides are counted. With a weekday ¥820 Enjoy Eco Card as the alternative, the ${PASS_1_DAY} pass pays when admissions top ¥2,680 (¥2,880 at the weekend): Osaka Castle (¥1,200) and Tsutenkaku (¥1,500) already do it. For rides alone, the Osaka Metro day pass is cheaper. Checked ${CHECKED}.`,
   },
   {
-    q: "Where to buy the Osaka Amazing Pass?",
-    a: `Online, as an e-ticket: on the official SURUTTO QRtto store (credit card only, up to four passes per purchase) or on Klook. The official site says it is sold online only; there is no paper pass, and screenshots are not accepted. Buy before the day and press "Start Using" after 3:00 on the morning you use it. Checked ${CHECKED}.`,
+    q: "Is the 2-day Osaka Amazing Pass worth it?",
+    a: `Only if both days have paid stops. The 2-day pass (${PASS_2_DAY}) covers the day of first use and the next calendar day, not 48 hours, and each attraction is free once across the two days. It beats a 1-day pass plus an ¥820 Enjoy Eco Card on the second day once that day has more than ¥680 of admissions; a 2-day route of nine free stops adds up to ¥13,840 at regular prices. If day two is USJ or the Kaiyukan, buy the 1-day pass.`,
   },
   {
-    q: "1-day or 2-day Osaka Amazing Pass?",
-    a: `The 1-day pass (${PASS_1_DAY}) for one full sightseeing day; the 2-day pass (${PASS_2_DAY}, two consecutive days) only if both days have paid stops. It beats a 1-day pass plus an ¥820 Enjoy Eco Card on the second day once that day has more than ¥680 of admissions. A 2-day route of nine free stops adds up to ¥13,840 at regular prices against ${PASS_2_DAY}. If day two is USJ or the Kaiyukan, buy the 1-day pass.`,
+    q: "What time does the 1-day Osaka Amazing Pass expire?",
+    a: `At 2:59 the next morning: the official site counts a pass day from 3:00 to 2:59. A pass started between midnight and 2:59 stops at 3:00, so press "Start Using" after 3:00 on your sightseeing day. Trains run on it until the last service; each attraction takes it until its own last admission, and the Umeda Sky Building only until 15:00. Checked ${CHECKED}.`,
   },
 ];
 
@@ -413,10 +430,11 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
               <strong>The Osaka Amazing Pass 2026 costs {PASS_1_DAY} for one day and {PASS_2_DAY} for two consecutive days</strong>{" "}
-              (official site, checked {CHECKED}; unchanged since the 2025 edition raised the 1-day pass from ¥3,300).{" "}
-              <strong>It pays for itself with two big paid stops on a weekday</strong> — admissions over ¥2,680 plus an ¥820
-              subway day card, such as Osaka Castle (¥1,200) and Tsutenkaku (¥1,500); at the weekend, with the ¥620 card,
-              admissions need to top ¥2,880. A Kita day
+              (official site, checked {CHECKED}; the same for adults and children), with unlimited Osaka Metro, city bus and
+              in-city private railway rides plus free entry to 41 attractions.{" "}
+              <strong>Three ¥1,000+ stops, or two of the ¥2,000 ones, pay for it once the subway is counted</strong> —
+              admissions over ¥2,680 plus an ¥820 weekday subway day card, such as Osaka Castle (¥1,200) and Tsutenkaku
+              (¥1,500); the five dearest everyday entries alone are ¥10,000 at regular fees. A Kita day
               (Umeda and Osaka Castle) is worth ¥8,020 at regular fees and a Minami day (Tennoji and Namba) ¥6,620; neither
               Universal Studios Japan nor the Kaiyukan is included.
             </p>
@@ -520,6 +538,17 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             ¥5,000 — and the 2026 edition kept both prices, so the {PASS_1_DAY} pass needs ¥200 more of a day than it did
             in 2024.
           </p>
+        </section>
+
+        {/* Break-even (R03, 13 Dec 2026) */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Break-even</span>
+          <h2 className={styles.sectionTitle}>How Many Attractions Do You Need to Visit to Break Even?</h2>
+          <p className={styles.bodyText}>
+            <strong>Three stops of ¥1,000 or more, or two of the ¥2,000 ones, on a day you also ride the subway.</strong>{" "}
+            Against a weekday ¥820 subway day card, the {PASS_1_DAY} pass pays once admissions top ¥2,680 (¥2,880 at the
+            weekend); on a day you walk everywhere, admissions alone have to top {PASS_1_DAY}.
+          </p>
           <p className={styles.bodyText}>
             The table prices each day without the pass: the regular admissions plus a weekday Enjoy Eco Card (¥820) for the
             subway. Where that comes to more than {PASS_1_DAY}, the pass is ahead.
@@ -589,7 +618,8 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             41 attractions on the 2026 official list (checked {CHECKED}), each free once, plus unlimited rides on Osaka
             Metro, city buses (some routes excluded), the New Tram, and Hankyu, Hanshin, Keihan, Kintetsu and Nankai trains
-            mainly within Osaka city. The table lists the paid stops most days use, dearest first; JR, USJ and the Kaiyukan
+            mainly within Osaka city. The five dearest everyday entries are ¥2,000 each — ¥10,000 at regular fees for a
+            {" "}{PASS_1_DAY} pass. The table lists the paid stops most days use, dearest first; JR, USJ and the Kaiyukan
             are not included.
           </p>
           <div className={styles.tableWrap}>
@@ -810,11 +840,12 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
         {/* 1-day vs 2-day vs no pass */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compared</span>
-          <h2 className={styles.sectionTitle}>1-Day or 2-Day Osaka Amazing Pass — or No Pass at All?</h2>
+          <h2 className={styles.sectionTitle}>Is the 2-Day Osaka Amazing Pass Worth It?</h2>
           <p className={styles.bodyText}>
-            Take the 1-day pass for one full sightseeing day, the 2-day pass only if both days have paid stops, and an Enjoy
-            Eco Card or ICOCA on days that are mostly rides. The 2-day pass beats a 1-day pass plus an ¥820 Enjoy Eco Card
-            once the second day has more than ¥680 of paid admissions.
+            Only if both days have paid stops: the 2-day pass beats a 1-day pass plus an ¥820 Enjoy Eco Card once the second
+            day has more than ¥680 of paid admissions. It covers the day of first use and the next calendar day — not 48
+            hours — and each attraction is free once across the two days, so day two needs new stops (the 2-day route above
+            is worth ¥13,840 at regular fees against {PASS_2_DAY}).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -866,30 +897,6 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
             compares it with the Yoh-okoshi 30h Pass, the Keihan Kyoto-Osaka pass and ICOCA. The Amazing Pass also
             covers the city&apos;s private railways. With one to three rides, pay as you go on ICOCA.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["", "Amazing Pass 1 day", "Amazing Pass 2 day", "Enjoy Eco Card", "ICOCA (IC card)"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {compareRows.map((row) => (
-                    <tr key={row.item}>
-                      <td className={styles.tdProvider}>{row.item}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.one}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.two}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.eco}</td>
-                      <td style={{ fontSize: "0.88rem" }}>{row.ic}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
           <SourceNote>
             Last checked: {CHECKED_ISO}. Amazing Pass figures from{" "}
             <a href="https://osaka-amazing-pass.com/en/info.html" target="_blank" rel="noopener noreferrer">
@@ -942,12 +949,46 @@ export default function OsakaAttractionsPassPage({ updated }: { updated: PageUpd
 
         {/* Activation */}
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Timing</span>
-          <h2 className={styles.sectionTitle}>What Time Should You Activate the Osaka Amazing Pass?</h2>
+          <span className={styles.sectionLabel}>Before you buy</span>
+          <h2 className={styles.sectionTitle}>What Time Does the 1-Day Osaka Amazing Pass Expire?</h2>
           <p className={styles.bodyText}>
-            In the morning of your sightseeing day, after 3:00. A pass day runs from 3:00 to 2:59 the next morning, and a pass
-            started between midnight and 2:59 stops working at 3:00 — so never start it on the way back from a late night.
+            <strong>At 2:59 the next morning: the official site counts a pass day from 3:00 to 2:59.</strong> A pass
+            started between midnight and 2:59 stops working at 3:00, so press &ldquo;Start Using&rdquo; after 3:00 on your
+            sightseeing day — never on the way back from a late night. The table has the other rules to know before buying.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Before you buy", "Official rule (2026 edition)"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {beforeBuyRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.rule}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <SourceNote>
+            Last checked: {CHECKED_ISO}. Read off{" "}
+            <a href="https://osaka-amazing-pass.com/en/info.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/info.html
+            </a>{" "}
+            and{" "}
+            <a href="https://osaka-amazing-pass.com/en/howto_about_1day.html" target="_blank" rel="noopener noreferrer">
+              osaka-amazing-pass.com/en/howto_about_1day.html
+            </a>
+            .
+          </SourceNote>
+          <PassCta />
           <p className={styles.bodyText}>
             Starting late in the day costs money too. The Gozabune boat stops at 16:30, Nishinomaru Garden at 16:30 from November to February (17:00 from March), and the
             Umeda Sky Building is free only until 15:00, so a pass started at lunchtime loses the stops that make it pay. The

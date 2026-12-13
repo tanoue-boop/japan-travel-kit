@@ -608,7 +608,10 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             One decision shapes everything else, so settle it first: is{" "}
             <strong>Universal Studios Japan</strong> one of your two days? If it is, it replaces Day 2
             entirely — the park is a full day, it is on the JR Yumesaki Line rather than the subway, and no
-            Osaka pass covers it. There is a section on that below. With four days there is room for USJ
+            Osaka pass covers it — if the other day has two or more paid stops, the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> (¥3,500, 3:00 to
+            2:59 the next morning) covers that day&apos;s subway and admissions instead. There is a section on
+            that below. With four days there is room for USJ
             and two day trips: see the{" "}
             <Link href="/guides/attractions/osaka-4-day-itinerary">Osaka 4-day itinerary</Link>.
           </p>

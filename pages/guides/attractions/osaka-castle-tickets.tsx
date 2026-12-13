@@ -552,7 +552,9 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
             and the{" "}
             <a href="https://osaka-info.jp/spot/golden-wasen-osaka-castle-gozabune/" target="_blank" rel="noopener">Gozabune</a>.
             The garden is ¥300 on the pass operator&apos;s list and ¥200 on the city page — confirm at
-            the gate. Every facility here is free on the Osaka Amazing Pass.
+            the gate. Every facility here is free on the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> (¥3,500 for 1 day,
+            ¥5,000 for 2, the same price for adults and children).
           </p>
         </section>
 
@@ -941,7 +943,7 @@ export default function OsakaCastleTicketsPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: ¥3,500, Worth It? + 1-Day Plan</p>
+                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Free Attractions &amp; Is It Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

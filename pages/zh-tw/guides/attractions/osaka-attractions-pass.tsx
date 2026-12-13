@@ -52,6 +52,10 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Re-mirrored 6 Dec 2026 (task-jtk-20261206-R04) from the English re-read: Santa Maria day cruise now
 // ¥2,000 (2-day route ¥13,840), free-attractions table with time at each stop moved up, Kita / Minami
 // one-day models (¥8,020 / ¥6,620), and online-only purchase per the official FAQ.
+// 13 Dec 2026 (R03): mirrors the English re-read of info.html / howto_about_1day.html / service_free.html:
+// top-5 ¥10,000 row plus LEGOLAND Discovery Center, Dive & Walk and the Kinutani museum in the free table,
+// transport-only comparison table removed (paragraph links to the Osaka Metro day pass page), "before you
+// buy" rules table under the 1-day expiry H2, break-even and 2-day question H2s, and the new 5-item FAQ.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/osaka-attractions-pass";
@@ -63,7 +67,7 @@ const DESC =
 // The 1-day price is owned by lib/attraction-prices.ts, shared with the English page.
 const PASS_1_DAY = priceLabel(PRICES.osakaAmazingPass.adult, LOCALE);
 const PASS_2_DAY = "¥5,000";
-const CHECKED_ISO = "2026-12-06";
+const CHECKED_ISO = "2026-12-13";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const METRO_CHECKED = dateLabel("2026-11-19", LOCALE);
 const FARE_CHECKED = dateLabel("2026-11-04", LOCALE);
@@ -98,7 +102,9 @@ const priceRows: ReactNode[][] = [
  * is the time the stop gets on the official suggested routes (modelcourse.html); "—" = not on them.
  */
 const facilityRows: ReactNode[][] = [
-  ["總覽：2026 年清單共 41 項", "每項 ¥250–¥3,300", "20 分鐘–1 小時 30 分鐘", "✓ 每項免費入場一次", "每處設施每日限使用一次（2 日券為兩天內合計一次）。清單上沒有日本環球影城與海遊館"],
+  ["日常前 5 名景點：原價合計 ¥10,000", "5 × ¥2,000 = ¥10,000", "每處 30 分鐘–1 小時", "✓ ¥3,500 的周遊卡全部免費", "梅田藍天大廈（15:00 前）、道頓堀遊船、Aqua-Liner、WONDER CRUISE、聖瑪麗亞號。清單共 41 項（¥250–¥3,300），每項一次；清單上沒有日本環球影城與海遊館"],
+  ["樂高樂園探索中心大阪（LEGOLAND Discovery Center Osaka）", "¥3,300", "—", "✓ 僅限指定日期免費", "灣區。須在設施官網預約；其他日期使用周遊卡折抵 ¥500。成人須有兒童同行"],
+  ["Dive & Walk（通天閣）", "¥3,000", "—", "✓ 免費", "南區（新世界）。繫安全繩的戶外步道；身高 130 公分以上、9–65 歲"],
   ["梅田藍天大廈空中庭園展望台", "¥2,000", "1 小時", "✓ 15:00 前免費", "北區。15:00 起改為 9 折優惠"],
   ["道頓堀遊船（とんぼりリバークルーズ）", "¥2,000", "30 分鐘", "✓ 免費", "南區。11:00–21:00 每 30 分鐘一班；須換取指定時段乘船券"],
   ["大阪水上巴士 Aqua-Liner", "¥2,000", "55 分鐘", "✓ 免費", "淀屋橋 → 大阪城港，每小時一班；3 月 25 日至 4 月 10 日不適用"],
@@ -107,6 +113,7 @@ const facilityRows: ReactNode[][] = [
   ["大阪城御座船（護城河遊船）", "¥1,800", "—", "✓ 免費", "10:00–16:30；須在櫃檯換票"],
   ["Captain Line 渡輪（海遊館 ↔ 日本環球影城）", "來回 ¥1,700", "—", "✓ 免費", "9:30–20:00；須在上船前換票"],
   ["通天閣展望台", "¥1,500", "1 小時 20 分鐘", "✓ 免費", "南區（新世界）。9:00–21:45；須指定入場時段"],
+  ["絹谷幸二天空美術館（梅田藍天大廈）", "¥1,300", "—", "✓ 免費", "北區。週二休館"],
   ["大阪城天守閣（天守閣博物館）", "¥1,200", "1 小時 15 分鐘–1 小時 20 分鐘", "✓ 免費", "含豐臣石垣館；最晚入場 17:30"],
   ["咲洲 Cosmo Tower 展望台（Sakishima Cosmo Tower）", "¥1,200", "1 小時 30 分鐘", "✓ 免費", "灣區。11:00–22:00；週一休館"],
   ["HEP FIVE 摩天輪", "¥1,000", "—", "✓ 免費", "北區。11:00–23:00，最後搭乘時間為 22:45"],
@@ -138,6 +145,7 @@ const modelRows: ReactNode[][] = [
 const breakEvenRows: ReactNode[][] = [
   ["基本原則", "門票合計超過 ¥2,680", "¥2,680+", "¥3,500+", "搭地鐵的一天就划算"],
   ["大阪城、梅田藍天大廈（15:00 前）、道頓堀遊船", "¥1,200 + ¥2,000 + ¥2,000", "¥5,200", "¥6,020", "周遊卡省 ¥2,520"],
+  ["梅田藍天大廈（15:00 前）、通天閣、大阪城", "¥2,000 + ¥1,500 + ¥1,200", "¥4,700", "¥5,520", "周遊卡省 ¥2,020"],
   ["大阪城、梅田藍天大廈、HEP FIVE 摩天輪", "¥1,200 + ¥2,000 + ¥1,000", "¥4,200", "¥5,020", "周遊卡省 ¥1,520"],
   ["天守閣、御座船、西之丸庭園", "¥1,200 + ¥1,800 + ¥300", "¥3,300", "¥4,120", "周遊卡省 ¥620"],
   ["通天閣、四天王寺、天王寺動物園", "¥1,500 + ¥800 + ¥800", "¥3,100", "¥3,920", "周遊卡省 ¥420"],
@@ -150,7 +158,7 @@ const passVsRows: ReactNode[][] = [
   ["價格", "¥3,500", "¥5,000（每天 ¥2,500）"],
   ["交通", "大阪地鐵、市區巴士（部分路線除外）、New Tram，以及阪急、阪神、京阪、近鐵與南海電鐵主要位於大阪市內的路段", "相同，連續兩天"],
   ["景點", "約 40 處免費，每處一次", "約 40 處免費，兩天合計每處一次"],
-  ["有效期間", "1 天，3:00 至隔天凌晨 2:59", "連續 2 天"],
+  ["有效期間", "1 天，3:00 至隔天凌晨 2:59", "首次使用當天與隔天（以日曆日計算，不是 48 小時）"],
   ["最晚啟用期限", "購買後 3 個月內，且在 2027 年 3 月 31 日前", "購買後 3 個月內，且在 2027 年 3 月 31 日前"],
 ];
 
@@ -181,13 +189,17 @@ const planDay2Rows: ReactNode[][] = [
   ["第 2 天合計", "5 處免費入場 + 地鐵", "9:50–傍晚", "¥5,500 + ¥820 Enjoy Eco Card", "¥6,320", "避開週一：長居與 Cosmo Tower 休館"],
 ];
 
-const compareRows: ReactNode[][] = [
-  ["結論", "一天觀光、門票超過 ¥2,680（2 個主要景點）時最划算", "只有第二天門票也超過 ¥680 時才買", "只搭車時最便宜：搭地鐵 4 次以上、收費景點少", "搭 1–3 次時最便宜"],
-  ["價格", "¥3,500", "¥5,000", "平日 ¥820，週末與假日 ¥620", "每次搭乘按區間付費（3–7 公里 ¥240）"],
-  ["可搭乘", "大阪地鐵、市區巴士、New Tram，以及阪急、阪神、京阪、近鐵與南海電鐵主要位於大阪市內的路段", "相同，連續兩天", "大阪地鐵與市區巴士", "所有路線，包括 JR"],
-  ["景點門票", "約 40 處免費", "約 40 處免費，兩天中任一天使用", "部分設施有折扣", "無"],
-  ["兒童", "沒有兒童票；所有年齡同價", "沒有兒童票", "¥310", "兒童 IC 卡票價"],
-  ["適合", "一天觀光、有 3 個以上收費景點", "兩天都在市區、都有收費景點", "以搭車為主、收費景點少的一天", "一天只搭兩三次"],
+/** Before you buy: the rules from info.html and howto_about_1day.html, re-read 13 Dec 2026. */
+const beforeBuyRows: ReactNode[][] = [
+  ["重點整理", "在使用日之前線上購買；觀光當天早上 3:00 以後按下「開始使用」；1 日券到隔天凌晨 2:59 失效"],
+  ["1 日券何時失效", "周遊卡的一天是從 3:00 到隔天凌晨 2:59。在 0:00 至 2:59 之間開始使用，會在 3:00 失效。電車：首班車到末班車；景點：到各設施的最後入場時間為止"],
+  ["2 日券", "首次使用當天與隔天（以日曆日計算）——不是啟用後 48 小時。每處景點在兩天內合計免費一次，不是每天一次"],
+  ["票券形式", "僅限電子票券，沒有實體票。須在可連網、附相機的智慧型手機或平板上出示即時顯示的 QR Code；截圖與列印的票券都不能使用"],
+  ["各年齡票價", "成人與兒童同為 ¥3,500／¥5,000；沒有兒童票"],
+  ["購買地點", "僅限線上（官方 SURUTTO QRtto 或 Klook）。只接受信用卡，不接受簽帳金融卡；每次購買最多 4 張，購買後可轉讓"],
+  ["最晚啟用期限", "購買後 3 個月內，且在 2027 年 3 月 31 日前（2026 年度版，販售期間 2026 年 3 月 25 日至 2027 年 3 月 31 日）"],
+  ["退款", "尚未使用且仍在效期內：免手續費退款。使用後：不退款，即使遊船停航或設施休館也一樣"],
+  ["須另外付費", "JR、對號座特急列車、機場利木津巴士、特別展，以及大阪市區範圍外的行程"],
 ];
 
 const whoFor = [
@@ -250,19 +262,19 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "大阪周遊卡可以免費參觀哪些景點？",
-    a: `2026 年官方清單上的 41 處景點（${CHECKED}），每處可免費入場一次，另外大阪地鐵、市區巴士、New Tram 與大阪市內的私鐵不限次數搭乘。原價最高的是 15:00 前的梅田藍天大廈展望台、道頓堀遊船、Aqua-Liner、WONDER CRUISE 與聖瑪麗亞號日間觀光船（各 ¥2,000），以及御座船（¥1,800）、Captain Line（¥1,700）與通天閣（¥1,500）。日本環球影城、海遊館與 JR 不包含在內。`,
+    a: `2026 年官方清單上的 41 處景點（${CHECKED}），每處可免費入場一次，另外大阪地鐵、市區巴士、New Tram 與大阪市內的私鐵不限次數搭乘。日常前 5 名景點——15:00 前的梅田藍天大廈展望台、道頓堀遊船、Aqua-Liner、WONDER CRUISE 與聖瑪麗亞號日間觀光船——各 ¥2,000，合計 ¥10,000；其次是御座船（¥1,800）、Captain Line（¥1,700）與通天閣（¥1,500）。樂高樂園探索中心（¥3,300）只在指定日期免費。日本環球影城、海遊館與 JR 不包含在內。`,
   },
   {
-    q: "大阪周遊卡與大阪地鐵一日券：哪一種比較便宜？",
-    a: `只搭車的話，選大阪地鐵一日券（Enjoy Eco Card，平日 ¥820、週末 ¥620）；當天門票合計平日超過 ¥2,680、週末超過 ¥2,880 時，選 ${PASS_1_DAY} 的大阪周遊卡。大阪周遊卡也包含市內的私鐵，Enjoy Eco Card 則不包含。`,
+    q: "要參觀幾個景點才回本？",
+    a: `把當天的地鐵算進去，兩個 ¥2,000 的景點，或三個 ¥1,000–¥1,500 的景點。以平日 ¥820 的 Enjoy Eco Card 為比較對象，門票合計超過 ¥2,680（週末 ¥2,880）時，${PASS_1_DAY} 的周遊卡就划算：大阪城（¥1,200）加通天閣（¥1,500）就已超過。只搭車的話，大阪地鐵一日券比較便宜。${CHECKED}查核。`,
   },
   {
-    q: "大阪周遊卡在哪裡買？",
-    a: `線上購買電子票券：官方的 SURUTTO QRtto（僅限信用卡，每次最多 4 張）或 Klook。官方網站說明只在線上販售；沒有紙本票，也不接受截圖。請在使用日之前購買，當天早上 3:00 以後按下「開始使用」。${CHECKED}查核。`,
+    q: "大阪周遊卡 2 日券划算嗎？",
+    a: `只有兩天都有收費景點時才划算。2 日券（${PASS_2_DAY}）的有效期間是首次使用當天與隔天（以日曆日計算），不是 48 小時，而且每處景點在兩天內合計免費一次。第二天門票超過 ¥680 時，2 日券就比 1 日券加第二天 ¥820 的 Enjoy Eco Card 便宜；含 9 處免費景點的 2 日路線，原價合計 ¥13,840。如果第二天去日本環球影城或海遊館，請買 1 日券。`,
   },
   {
-    q: "大阪周遊卡要買 1 日券還是 2 日券？",
-    a: `完整觀光一天，買 1 日券（${PASS_1_DAY}）；只有兩天都有收費景點時，才買 2 日券（${PASS_2_DAY}，連續兩天）。第二天門票超過 ¥680 時，2 日券就比 1 日券加第二天 ¥820 的 Enjoy Eco Card 便宜。含 9 處免費景點的 2 日路線，原價合計 ¥13,840，2 日券為 ${PASS_2_DAY}。如果第二天去日本環球影城或海遊館，請買 1 日券。`,
+    q: "大阪周遊卡 1 日券幾點失效？",
+    a: `隔天凌晨 2:59：官方網站將周遊卡的一天定為 3:00 至 2:59。在午夜到 2:59 之間開始使用的周遊卡會在 3:00 失效，所以請在觀光當天 3:00 以後按下「開始使用」。電車可搭到末班車；各景點可使用到各自的最後入場時間，梅田藍天大廈則只到 15:00。${CHECKED}查核。`,
   },
 ];
 
@@ -422,7 +434,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText} style={{ marginTop: 0 }}>
-              <strong>2026 年大阪周遊卡（Osaka Amazing Pass）1 日券 {PASS_1_DAY}、連續 2 天的 2 日券 {PASS_2_DAY}</strong>（官方網站，{CHECKED}查核；自 2025 年度將 1 日券從 ¥3,300 調漲後未再變動）。<strong>平日只要兩個主要收費景點就回本</strong>——門票合計超過 ¥2,680，再加 ¥820 的地鐵一日券，例如大阪城（¥1,200）加通天閣（¥1,500）；週末地鐵一日券為 ¥620，門票須超過 ¥2,880。北區一日（梅田與大阪城）原價合計 ¥8,020，南區一日（天王寺與難波）¥6,620；日本環球影城與海遊館都不包含在內。
+              <strong>2026 年大阪周遊卡（Osaka Amazing Pass）1 日券 {PASS_1_DAY}、連續 2 天的 2 日券 {PASS_2_DAY}</strong>（官方網站，{CHECKED}查核；成人與兒童同價），可不限次數搭乘大阪地鐵、市區巴士與市內私鐵，並免費參觀 41 處景點。<strong>把地鐵算進去，三個 ¥1,000 以上的景點，或兩個 ¥2,000 的景點就回本</strong>——門票合計超過 ¥2,680，再加平日 ¥820 的地鐵一日券，例如大阪城（¥1,200）加通天閣（¥1,500）；光是原價最高的 5 個日常景點，原價就合計 ¥10,000。北區一日（梅田與大阪城）原價合計 ¥8,020，南區一日（天王寺與難波）¥6,620；日本環球影城與海遊館都不包含在內。
             </p>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)", marginTop: "1rem" }}>
               <div className={styles.verdictStat}>
@@ -484,6 +496,15 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             當日景點門票合計超過 ¥2,680（兩個主要收費景點），購買周遊卡就划算；只參觀一次 ¥1,200 的大阪城則不划算。票價於 2025 年度調整——1 日券從 ¥3,300 漲到 ¥3,500，2 日券則從 ¥5,500 降到 ¥5,000——2026 年度維持這兩個價格，因此，{PASS_1_DAY} 的周遊卡每日須比 2024 年多使用價值 ¥200 的景點才划算。
           </p>
+        </section>
+
+        {/* Break-even (R03, 13 Dec 2026) */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>回本</span>
+          <h2 className={styles.sectionTitle}>要參觀幾個景點才回本？</h2>
+          <p className={styles.bodyText}>
+            <strong>在也搭地鐵的日子，三個 ¥1,000 以上的景點，或兩個 ¥2,000 的景點。</strong>與平日 ¥820 的地鐵一日券相比，門票合計超過 ¥2,680（週末 ¥2,880）時，{PASS_1_DAY} 的周遊卡就划算；整天步行不搭車的日子，光門票就須超過 {PASS_1_DAY}。
+          </p>
           <p className={styles.bodyText}>
             下表計算不用周遊卡時每一天的花費：門票原價加上平日版大阪地鐵一日券（Enjoy Eco Card）（¥820）。合計超過 {PASS_1_DAY} 時，周遊卡就比較便宜。
           </p>
@@ -510,7 +531,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>免費景點</span>
           <h2 className={styles.sectionTitle}>大阪周遊卡可以免費參觀哪些景點？</h2>
           <p className={styles.bodyText}>
-            2026 年官方清單上的 41 處景點各可免費入場一次（{CHECKED}查核），另外大阪地鐵、市區巴士（部分路線除外）、New Tram（南港港城線），以及主要在大阪市內的阪急、阪神、京阪、近鐵與南海電車不限次數搭乘。下表依原價由高到低列出一般行程常安排的付費景點；JR、日本環球影城與海遊館不包含在內。
+            2026 年官方清單上的 41 處景點各可免費入場一次（{CHECKED}查核），另外大阪地鐵、市區巴士（部分路線除外）、New Tram（南港港城線），以及主要在大阪市內的阪急、阪神、京阪、近鐵與南海電車不限次數搭乘。原價最高的 5 個日常景點各 ¥2,000——以 {PASS_1_DAY} 的周遊卡換得原價 ¥10,000。下表依原價由高到低列出一般行程常安排的付費景點；JR、日本環球影城與海遊館不包含在內。
           </p>
           <Table head={["景點", "成人原價", "停留時間", "使用周遊卡", "區域與條件"]} rows={facilityRows} />
           <SourceNote>
@@ -570,9 +591,9 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
-          <h2 className={styles.sectionTitle}>大阪周遊卡買 1 日券、2 日券，還是不買？</h2>
+          <h2 className={styles.sectionTitle}>大阪周遊卡 2 日券划算嗎？</h2>
           <p className={styles.bodyText}>
-            若安排一整天觀光行程，建議購買 1 日券，只有兩天都有收費景點時才買 2 日券，以交通移動為主的日子，可使用 Enjoy Eco Card 或 ICOCA。第二天的收費門票超過 ¥680 時，2 日券就比 1 日券加 ¥820 的 Enjoy Eco Card 便宜。
+            只有兩天都有收費景點時才划算：第二天的收費門票超過 ¥680 時，2 日券就比 1 日券加 ¥820 的 Enjoy Eco Card 便宜。有效期間是首次使用當天與隔天（以日曆日計算）——不是 48 小時——而且每處景點在兩天內合計免費一次，所以第二天要安排不同的景點（上面的 2 日路線原價 ¥13,840，2 日券為 {PASS_2_DAY}）。
           </p>
           <Table head={["", "大阪周遊卡 1 日券", "大阪周遊卡 2 日券"]} rows={passVsRows} />
           <SourceNote>
@@ -586,7 +607,6 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             只搭車的話，選大阪地鐵一日券（Enjoy Eco Card）：平日 ¥820（週末 ¥620），搭乘票價 ¥240 的地鐵達 4 次就划算。當天門票合計平日超過 ¥2,680（週末超過 ¥2,880）時，{PASS_1_DAY} 的大阪周遊卡比較便宜，而且也包含市內的私鐵。只搭一到三次的話，用 ICOCA 按區間付費即可。如果只需要不限次數搭地鐵，<Link href="/zh-tw/guides/transport/osaka-metro-pass" style={LINK}>大阪地鐵一日券攻略</Link>完整比較 Enjoy Eco Card、Yoh-okoshi 30h Pass 與 ICOCA。
           </p>
-          <Table head={["", "大阪周遊卡 1 日券", "大阪周遊卡 2 日券", "Enjoy Eco Card", "ICOCA（IC 卡）"]} rows={compareRows} />
           <SourceNote>
             最後查核：{CHECKED_ISO}。大阪周遊卡的資料來自 <a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com</a>；Enjoy Eco Card 來自<a href={ECO_URL} target="_blank" rel="noopener noreferrer">大阪地鐵</a>（{METRO_CHECKED}）；¥240 的車資來自大阪地鐵，{FARE_CHECKED}。完整比較請見<Link href="/zh-tw/guides/transport/osaka-metro-pass" style={LINK}>大阪地鐵一日券與 Enjoy Eco Card 攻略</Link>。
           </SourceNote>
@@ -607,11 +627,16 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
         </section>
 
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>使用時間</span>
-          <h2 className={styles.sectionTitle}>大阪周遊卡應該幾點開始使用？</h2>
+          <span className={styles.sectionLabel}>購買前須知</span>
+          <h2 className={styles.sectionTitle}>大阪周遊卡 1 日券幾點失效？</h2>
           <p className={styles.bodyText}>
-            在觀光當天早上、3:00 以後開始使用。周遊卡的一天是從 3:00 到隔天凌晨 2:59，在午夜到 2:59 之間開始使用的周遊卡會在 3:00 失效——所以不要在深夜回程途中啟用。
+            <strong>隔天凌晨 2:59：官方網站將周遊卡的一天定為 3:00 至 2:59。</strong>在午夜到 2:59 之間開始使用的周遊卡會在 3:00 失效，所以請在觀光當天 3:00 以後按下「開始使用」——不要在深夜回程途中啟用。購買前須知的其他規定整理於下表。
           </p>
+          <Table head={["購買前須知", "官方規定（2026 年度版）"]} rows={beforeBuyRows} />
+          <SourceNote>
+            最後查核：{CHECKED_ISO}。依 <a href={INFO_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/info.html</a> 與 <a href={VERSION_URL} target="_blank" rel="noopener noreferrer">osaka-amazing-pass.com/en/howto_about_1day.html</a> 整理。
+          </SourceNote>
+          <PassCta />
           <p className={styles.bodyText}>
             太晚啟用周遊卡也不划算。御座船 16:30 結束，西之丸庭園 11 月至 2 月 16:30 閉園（3 月起 17:00），梅田藍天大廈只有 15:00 前免費，所以中午才開始使用的周遊卡，會錯過能充分發揮周遊卡價值的景點。晚上還能去的——從太左衛門橋碼頭出發的<Link href="/zh-tw/guides/attractions/dotonbori-river-cruise" style={LINK}>道頓堀遊船</Link>到 21:00、通天閣到 21:45、HEP FIVE 摩天輪到 22:45——請留到最後。時間來自官方設施清單與各設施，{CHECKED}。<Link href="/guides/attractions/osaka-2-day-itinerary" hrefLang="en" style={LINK}>大阪兩天行程（英文）</Link>依這個順序安排景點。
           </p>

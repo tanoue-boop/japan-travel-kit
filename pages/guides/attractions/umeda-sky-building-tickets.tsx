@@ -985,7 +985,9 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
           <h2 className={styles.sectionTitle}>Is Umeda Sky Building Free with the Osaka Amazing Pass?</h2>
           <p className={styles.bodyText}>
             <strong>Yes, but only from 9:30 to 15:00.</strong> The Umeda Sky Building is one of the
-            40-plus free admissions on the Osaka Amazing Pass (and the Osaka e-Pass), but both the
+            41 free admissions on the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link> (and the Osaka
+            e-Pass), and with four other ¥2,000 entries it makes up the pass&apos;s ¥10,000 top five, but both the
             building&apos;s site and the pass operator&apos;s facility list restrict pass entry to{" "}
             <strong>before 15:00</strong>; from 15:00 the pass is worth
             a <strong>10% discount</strong> instead, so an evening visit still costs about ¥1,800 on
@@ -1082,7 +1084,7 @@ export default function UmedaSkyBuildingTicketsPage({ updated }: { updated: Page
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: ¥3,500, Worth It? + 1-Day Plan</p>
+                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Free Attractions &amp; Is It Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

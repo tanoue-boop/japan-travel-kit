@@ -191,7 +191,8 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             <strong>Osaka Castle</strong> is the city&apos;s landmark — a reconstructed keep in a moated park,
             with a museum inside and city views from the top — and it is one of the headline inclusions on the
-            Amazing Pass, so on a pass day it costs you nothing extra. Without the pass the main tower is
+            <Link href="/guides/attractions/osaka-attractions-pass" style={linkStyle}>Osaka Amazing Pass</Link>{" "}
+            (¥3,500 a day, 41 free attractions), so on a pass day it costs you nothing extra. Without the pass the main tower is
             ¥1,200 at the window, with no reservations or time slots — the hours, the year-end closure and
             the other paid facilities inside the walls are in our guide to{" "}
             <Link href="/guides/attractions/osaka-castle-tickets" style={linkStyle}>Osaka Castle tickets</Link>.

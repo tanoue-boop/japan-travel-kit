@@ -466,8 +466,9 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
             Students pay <strong>¥1,000</strong> and elementary-school children{" "}
             <strong>¥500</strong>, and boats leave <strong>Tazaemonbashi Pier</strong> (reception
             on the 1F of Don Quijote Dotonbori) <strong>every 30 minutes from 11:00 to 21:00</strong>.
-            The ride is <strong>free with the Osaka Amazing Pass</strong> once you exchange the
-            pass for a timed ticket. Figures from the operator&apos;s own page, last checked {CHECKED_ISO}.
+            The ride is <strong>free with the{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass</Link></strong>{" "}
+            (¥3,500 for 1 day, 41 free attractions) once you exchange the pass for a timed ticket. Figures from the operator&apos;s own page, last checked {CHECKED_ISO}.
           </p>
           <div className={styles.pickCtaRow} style={{ marginBottom: "0.5rem" }}>
             <KlookLink href={osakaAmazingPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -993,7 +994,7 @@ export default function DotonboriRiverCruisePage({ updated }: { updated: PageUpd
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: ¥3,500, Worth It? + 1-Day Plan</p>
+                <p className={styles.relatedTitle}>Osaka Amazing Pass 2026: Price, Free Attractions &amp; Is It Worth It?</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

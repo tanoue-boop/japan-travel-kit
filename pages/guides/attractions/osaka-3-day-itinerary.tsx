@@ -568,7 +568,9 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             The order matters for two reasons. Day 1 is the day the Amazing Pass pays for itself, so it
-            should be a day full of pass facilities. And USJ goes in the middle so that Day 3 can be
+            should be a day full of pass facilities — the timed 1-day route in our{" "}
+            <Link href="/guides/attractions/osaka-attractions-pass">Osaka Amazing Pass itinerary</Link> adds up to
+            ¥7,520 of admissions and rides for the ¥3,500 pass. And USJ goes in the middle so that Day 3 can be
             switched — to the bay if it rains, to Nara or Kobe if it is fine.
           </p>
         </section>
