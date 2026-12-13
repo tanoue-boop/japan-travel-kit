@@ -444,7 +444,9 @@ export default function HiroshimaMiyajimaDayTripPage({ updated }: { updated: Pag
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima Shinkansen guide</Link>, and the
             five-day pass that covers that train and the Miyajima ferry is on our{" "}
             <Link href="/guides/transport/kansai-hiroshima-area-pass">JR West Kansai-Hiroshima Area Pass</Link> page, NOZOMI
-            and the JR ferry included; coming
+            and the JR ferry included (going on to Hakata or Matsue in the same week, the 7-day{" "}
+            <Link href="/guides/transport/sanyo-sanin-area-pass">Sanyo-San&apos;in Area Pass</Link> at ¥23,000 covers
+            the same train and ferry); coming
             from the capital, our{" "}
             <Link href="/guides/transport/tokyo-to-hiroshima-shinkansen">Tokyo to Hiroshima bullet train</Link>{" "}
             guide has the NOZOMI times, the JR Pass route and the train-versus-flight table. If you are basing yourself in

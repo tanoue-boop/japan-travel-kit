@@ -874,7 +874,12 @@ export default function Kyushu5DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/jr-kyushu-rail-pass#oct-2026-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               Kyushu de Aou 3-day pass
             </Link>{" "}
-            is unreserved seats only, so it does not get you onto the all-reserved Yufuin no Mori by itself.
+            is unreserved seats only, so it does not get you onto the all-reserved Yufuin no Mori by itself. Coming
+            from Osaka or Hiroshima by shinkansen? JR West&apos;s 7-day{" "}
+            <Link href="/guides/transport/sanyo-sanin-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Sanyo-San&apos;in Area Pass
+            </Link>{" "}
+            (¥23,000) covers the Nozomi and Mizuho as far as Hakata, where the Kyushu pass takes over.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

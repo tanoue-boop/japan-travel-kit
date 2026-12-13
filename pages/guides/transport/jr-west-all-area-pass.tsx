@@ -123,8 +123,10 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
       verdict={
         <>
           <strong>In short:</strong> buy it for a week that reaches both ends of JR West — Hiroshima or Hakata on
-          one side, Kanazawa or Toyama on the other. One end only: the Sanyo-San&apos;in Area Pass (¥23,000) or the
-          Kansai-Hokuriku Area Pass (¥19,000). Tokyo in the same week: the JAPAN RAIL PASS.
+          one side, Kanazawa or Toyama on the other. One end only: the{" "}
+          <Link href="/guides/transport/sanyo-sanin-area-pass" style={linkStyle}>Sanyo-San&apos;in Area Pass</Link>{" "}
+          (¥23,000, Nozomi to Hakata included) or the Kansai-Hokuriku Area Pass (¥19,000). Tokyo in the same week:
+          the JAPAN RAIL PASS.
         </>
       }
       sections={[
@@ -370,7 +372,7 @@ export default function JrWestAllAreaPassPage({ updated }: { updated: PageUpdate
         },
       ]}
       related={[
-        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
+        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR West Sanyo-San'in Area Pass 2026: ¥23,000, Worth It?" },
         { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It" },
         { href: "/guides/transport/kansai-hiroshima-area-pass", title: "JR West Kansai-Hiroshima Area Pass 2026: ¥17,000 Worth It?" },
         { href: "/guides/transport/jr-pass-guide", title: "JR Pass Price 2026: Is It Worth It?" },

@@ -476,8 +476,9 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             And the ticket answer is different from the Tokyo one. Because the whole journey sits on JR
             West metals, the passes that fit are <strong>JR West regional passes</strong> rather than the
             national one: the five-day <strong>Kansai-Hiroshima Area Pass</strong> at {KANSAI_HIROSHIMA},
-            or the seven-day <strong>Sanyo-San&apos;in Area Pass</strong> at {SANYO_SANIN} if the trip
-            carries on to Hakata. If the same week also takes in Kanazawa, the seven-day{" "}
+            or the seven-day{" "}
+            <Link href="/guides/transport/sanyo-sanin-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sanyo-San&apos;in Area Pass</Link>{" "}
+            at {SANYO_SANIN} if the trip carries on to Hakata, Nozomi included. If the same week also takes in Kanazawa, the seven-day{" "}
             <Link href="/guides/transport/jr-west-all-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               JR West All Area Pass
             </Link>{" "}

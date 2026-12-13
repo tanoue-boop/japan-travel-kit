@@ -200,7 +200,7 @@ export default function KansaiSaninAreaPassPage({ updated }: { updated: PageUpda
       ]}
       related={[
         { href: "/guides/transport/kansai-wide-area-pass", title: "JR Kansai WIDE Area Pass 2026: Price, Map & Is It Worth It?" },
-        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR Sanyo-San'in Area Pass 2026: 7-Day Price & Worth It" },
+        { href: "/guides/transport/sanyo-sanin-area-pass", title: "JR West Sanyo-San'in Area Pass 2026: ¥23,000, Worth It?" },
         { href: "/guides/transport/jr-west-all-area-pass", title: "JR-WEST All Area Pass 2026: ¥26,000/7 Days, Map & Worth It" },
         { href: "/guides/attractions/kinosaki-onsen-day-trip", title: "Kinosaki Onsen Day Trip" },
       ]}

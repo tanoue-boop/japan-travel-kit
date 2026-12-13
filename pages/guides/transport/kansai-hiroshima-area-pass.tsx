@@ -624,7 +624,10 @@ export default function KansaiHiroshimaAreaPassPage({ updated }: { updated: Page
             West&apos;s route map for the pass marks the section &ldquo;Including NOZOMI and MIZUHO&rdquo;, so the
             fastest trains are on it with no extra ticket. Reserve each seat before you board: on all-reserved
             trains there are no non-reserved seats to fall back on. The pass stops at Hiroshima, so Hakata, the
-            Tokaido Shinkansen to Kyoto or Tokyo and the Kyushu Shinkansen are separate tickets. From Kyoto, ride
+            Tokaido Shinkansen to Kyoto or Tokyo and the Kyushu Shinkansen are separate tickets — for the Nozomi all
+            the way to Hakata, the 7-day{" "}
+            <Link href="/guides/transport/sanyo-sanin-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sanyo-San&apos;in Area Pass</Link>{" "}
+            (¥23,000) is the JR West pass that covers it. From Kyoto, ride
             the JR Kyoto Line to Shin-Osaka on the pass and change there.
           </p>
           <p className={styles.bodyText}>

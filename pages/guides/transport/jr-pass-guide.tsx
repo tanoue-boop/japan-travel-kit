@@ -1141,7 +1141,10 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Only with a separate NOZOMI MIZUHO Ticket, ¥4,960 Tokyo–Kyoto or Tokyo–Shin-Osaka and ¥6,500
             Tokyo–Hiroshima, bought for every ride.</strong> The pass itself covers the Hikari, Kodama and Sakura,
-            which take a little longer on the same line, so most pass holders simply ride those.
+            which take a little longer on the same line, so most pass holders simply ride those. If the week stays
+            west of Kyoto, JR West&apos;s 7-day{" "}
+            <Link href="/guides/transport/sanyo-sanin-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Sanyo-San&apos;in Area Pass</Link>{" "}
+            (¥23,000) includes the Nozomi and Mizuho between Shin-Osaka and Hakata with no extra ticket.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
