@@ -4,6 +4,20 @@ import KlookLink from "../../../../components/KlookLink";
 import SimbyeOffer from "../../../../components/SimbyeOffer";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import { EsimCtaTop } from "../../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import {
+  ANYFONE_7DAY_YEN,
+  AirportSim7DayTable,
+  AirportSimTerminalTable,
+  HANEDA_PLACES,
+  JW_7DAY_YEN_TEXT,
+  NARITA_MACHINES,
+  NARITA_PLACES,
+  NARITA_T1,
+  NARITA_T2,
+  NARITA_T3,
+  SIMBYE_7DAY_YEN_TEXT,
+} from "../../../../components/AirportSimTables";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -36,11 +50,15 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
  *
  * Title: "나리타 공항 유심" and "하네다 공항 유심" as Korean guides write it (Holafly ko
  * "narita-airport-sim-card", tripstore.kr "일본 유심 구매 현지 가이드"; checked 6 Dec 2026).
+ *
+ * 14 Dec 2026 (jtk-20261214-R03): terminal table and 7-day price table now come from
+ * components/AirportSimTables.tsx (same rows and numbers as English); new "after 9 pm" and
+ * "Haneda SIM or eSIM before you fly" questions; airport lists re-read 14 Dec, unchanged.
  */
 
 const ROUTE = "/ko/guides/esim/japan-airport-sim-cards";
 const LOCALE = "ko" as const;
-const CHECKED_ISO = "2026-12-06";
+const CHECKED_ISO = "2026-12-14";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const ANYFONE_URL = "https://anyfone.jp/en/pages/japan-physical-sim";
 const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -75,66 +93,6 @@ const SOURCES = [
   "https://www.kansai-airport.or.jp/en/service/internet/rental-wifi-sim",
 ];
 
-type AirportRow = { airport: string; terminal: string; vending: string; counters: string; hours: string };
-
-const airportRows: AirportRow[] = [
-  {
-    airport: "나리타(NRT)",
-    terminal: "제1터미널",
-    vending: "있음: GPA SIM 자판기, 중앙동 1층과 남쪽 윙 1층(운영 시간 미기재)",
-    counters: "AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile, XCom Global, Telecomsquare(중앙동 1층), JAL ABC(북쪽 윙과 남쪽 윙 1층), Rakuten Mobile(중앙 4층), XCom Global, J WiFi & Mobile, Telecomsquare, JAL ABC(4층 출발 로비, 북쪽 윙과 남쪽 윙)",
-    hours: "대부분 07:00~21:00, Rakuten Mobile 08:00~20:00, JAL ABC 1층은 06:30부터 마지막 국제선 항공편 도착 1시간 뒤까지",
-  },
-  {
-    airport: "나리타(NRT)",
-    terminal: "제2터미널",
-    vending: "있음: GPA SIM 자판기 6대(본관 1층 2대, 2층 세관 통과 전 구역에 4대)",
-    counters: "AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile, JAL ABC(1층), XCom Global, Telecomsquare(지하 1층), J WiFi & Mobile, Telecomsquare, JAL ABC(3층 출발 로비)",
-    hours: "대부분 07:00~21:00, JAL ABC 1층은 06:30부터 마지막 국제선 항공편 도착 1시간 뒤까지",
-  },
-  {
-    airport: "나리타(NRT)",
-    terminal: "제3터미널",
-    vending: "있음: GPA SIM 자판기, 1층",
-    counters: "J WiFi & Mobile, 1층",
-    hours: "07:00~21:00(스마트 수령 06:00~20:30)",
-  },
-  {
-    airport: "하네다(HND)",
-    terminal: "제1터미널",
-    vending: "있음: AnyFone JAPAN SIM 자판기, 지하 1층 마켓플레이스(북쪽)",
-    counters: "SIM 판매 창구는 공식 안내에 없음(WiFiBOX 라우터 대여, 2층)",
-    hours: "자판기 05:00~24:00",
-  },
-  {
-    airport: "하네다(HND)",
-    terminal: "제2터미널",
-    vending: "있음: AnyFone JAPAN SIM 자판기, 지하 1층 터미널 로비(북쪽)",
-    counters: "J WiFi & Mobile / GLOBAL WiFi(2층 국제선 도착 로비), Mobile Center(3층 국제선 출발 로비)",
-    hours: "자판기 05:00~24:00, GLOBAL WiFi 05:45~23:00, Mobile Center 07:00~22:00",
-  },
-  {
-    airport: "하네다(HND)",
-    terminal: "제3터미널(국제선)",
-    vending: "eSIM 전용: eSIM GATE 자판기, 2층 도착 로비(SIM 카드 자판기는 공식 안내에 없음)",
-    counters: "AnyFone JAPAN(2층 도착 로비, 선불 SIM), Mobile Center(2층 도착 로비, 3층 출발 로비), XCom Global(3층)",
-    hours: "eSIM GATE 24시간, AnyFone 선불 SIM 06:00~23:00, Mobile Center 06:30~23:00, XCom 06:30~22:30",
-  },
-  {
-    airport: "간사이(KIX)",
-    terminal: "제1터미널",
-    vending: "있음: 1층에 SIM 자판기 5대. GLOBAL WiFi 북쪽과 JTB는 24시간, 그 밖에 GLOBAL WiFi 중앙, 남쪽, 수령용 보관함",
-    counters: "Sakura Mobile, Telecom Square, GLOBAL WiFi 중앙과 북쪽(1층)",
-    hours: "자판기 24시간(북쪽, JTB), Sakura Mobile, Telecom Square, GLOBAL WiFi 중앙 06:00~23:00, GLOBAL WiFi 북쪽 06:30~23:00",
-  },
-  {
-    airport: "간사이(KIX)",
-    terminal: "제2터미널",
-    vending: "있음: GLOBAL WiFi SIM 자판기, 1층(운영 시간 미기재)",
-    counters: "GLOBAL WiFi 출발 게이트 카운터, 1층",
-    hours: "07:00~21:30",
-  },
-];
 
 type CompareRow = { label: string; airport: string; pickup: string; esim: string };
 
@@ -257,7 +215,7 @@ const SIZE_10_TEXT = SIZE_10.esim
   : "AnyFone JAPAN 공항 매장은 10 GB / 20일 요금제가 ¥6,600입니다";
 
 const FAQ_Q_WHICH = "eSIM을 파는 일본 공항은 어디인가요?";
-const FAQ_Q_LATE = "SIM 카운터 운영 시간이 끝난 뒤에 도착하면 어떻게 하나요?";
+const FAQ_Q_LATE = "나리타 공항에서 밤 9시 이후에 유심을 살 수 있는 곳은?";
 
 const faqItems: FaqItem[] = [
   {
@@ -269,12 +227,12 @@ const faqItems: FaqItem[] = [
     a: `세 터미널 모두에서 살 수 있습니다. 하네다 공항은 제1터미널(마켓플레이스 북쪽)과 제2터미널(터미널 로비 북쪽) 지하 1층에 AnyFone JAPAN SIM 자판기를 안내하며 05:00~24:00에 운영합니다. 국제선 제3터미널에서는 2층 도착 로비의 AnyFone JAPAN 카운터가 06:00~23:00에 선불 SIM을 팔고, Mobile Center(2층 도착 로비)는 06:30~23:00에 운영하며, 같은 로비의 eSIM GATE 자판기는 24시간 운영합니다. 확인일 ${CHECKED}.`,
   },
   {
-    q: "공항에 유심 자판기가 있나요?",
-    a: `있습니다. 나리타는 세 터미널 모두에 GPA SIM 자판기가 있고(제2터미널 6대, 그중 4대는 세관 통과 전), 하네다는 제1, 제2터미널에 AnyFone JAPAN 자판기(05:00~24:00), 제3터미널에 24시간 eSIM 자판기가 있으며, 간사이 제1터미널에는 자판기 5대가 있고 그중 2대가 24시간 운영합니다. 자판기 가격을 공개한 공항은 없습니다. 확인일 ${CHECKED}.`,
+    q: FAQ_Q_LATE,
+    a: `자판기뿐이며, 나리타는 자판기 운영 시간을 밝히지 않습니다. 나리타 카운터는 21:00(라쿠텐 모바일 20:00)에 닫고, 제1·제2터미널 도착 로비의 JAL ABC 카운터만 마지막 국제선 도착 1시간 후까지 열지만 주로 대여와 사전 예약 수령용입니다. GPA 유심 자판기 ${NARITA_MACHINES}대는 시간 표기가 없으므로 출국 전 eSIM 설치나 JAL ABC에서 받는 유심 사전 주문이 안전합니다. 하네다는 제1·제2터미널 유심 자판기가 24:00까지, 제3터미널 eSIM 자판기가 24시간입니다. 확인일 ${CHECKED}.`,
   },
   {
-    q: "공항 유심과 eSIM 중 어느 쪽이 더 저렴한가요?",
-    a: `출국 전에 구매한 eSIM입니다. ${SIZE_10_TEXT}. 공항 정보 확인일 ${CHECKED}, eSIM 가격 확인일 ${pricesCheckedAt}. 실물 SIM과 eSIM을 모두 파는 Sakura Mobile도 여행용 eSIM은 ¥1,375부터, 여행용 SIM 카드는 ¥3,850부터(세금 포함)입니다. 집에서 설치한 eSIM은 비행기 모드를 끄면 바로 연결되고, 카운터 운영 시간이나 대기 줄을 신경 쓸 필요가 없습니다.`,
+    q: "하네다에서 유심을 사는 것과 출국 전 eSIM 중 어느 쪽이 더 저렴한가요?",
+    a: `출국 전에 산 eSIM입니다. 7일 무제한 데이터는 하네다·나리타에서 파는 AnyFone JAPAN 유심이 ¥${ANYFONE_7DAY_YEN.toLocaleString("en-US")}, Simbye 7일 무제한 eSIM은 코드 적용 시 약 ${SIMBYE_7DAY_YEN_TEXT}, Japan Wireless 5G 무제한 7일 eSIM은 ${JW_7DAY_YEN_TEXT}입니다. 실물 SIM과 eSIM을 모두 파는 Sakura Mobile도 여행용 eSIM은 ¥1,375부터, 여행용 SIM 카드는 ¥3,850부터(세금 포함)입니다. 확인일 ${CHECKED}.`,
   },
   {
     q: FAQ_Q_WHICH,
@@ -361,61 +319,21 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>나리타 공항 유심</strong>은 세 터미널 모두 출입국 심사 밖의 일반 구역에서 팔며, GPA 자판기와 AnyFone JAPAN, JAL ABC 같은 카운터에서 살 수 있으며, 카운터는 대부분 07:00~21:00에 운영합니다. <strong>하네다 공항 유심</strong>은 제1, 제2터미널의
-            AnyFone JAPAN 자판기(05:00~24:00)나 제3터미널 카운터(06:00~23:00)에서 살 수 있고, 하네다 제3터미널에는 24시간
-            eSIM 자판기도 있습니다. 간사이 제1터미널의 카운터는 06:00~23:00에 운영하고, SIM 자판기 2대는 24시간 이용할 수 있습니다.{" "}
-            <strong>출국 전에 eSIM을 설치해 두면 공항에서 줄을 설 필요가 전혀 없고</strong> 가격도 더 저렴합니다. {SIZE_10_TEXT}. 공항 안내와
-            AnyFone JAPAN 가격은 {CHECKED}, eSIM 가격은 {pricesCheckedAt}에 확인했습니다.
+            나리타 공항은 <strong>나리타 공항 유심</strong>을 사거나 와이파이를 빌릴 수 있는 곳을 {NARITA_PLACES}곳(제1터미널 {NARITA_T1}, 제2터미널 {NARITA_T2}, 제3터미널 {NARITA_T3}) 안내하며, 모두 출국 심사 전 구역에 있고 카운터는 대부분 07:00~21:00에 운영합니다. 21시 이후에는 운영 시간이 적혀 있지 않은 GPA 유심 자판기 {NARITA_MACHINES}대나 출국 전에 설치한 eSIM뿐이고, <strong>하네다 공항 유심</strong>은 제1·제2터미널 AnyFone JAPAN 자판기(05:00~24:00), 제3터미널 카운터(06:00~23:00), 제3터미널 24시간 eSIM 자판기에서 살 수 있습니다(하네다 안내 {HANEDA_PLACES}곳). 7일 무제한 데이터는 공항 유심이 ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")}, 출국 전에 사는 eSIM은 약 {SIMBYE_7DAY_YEN_TEXT}입니다(공항 안내와 가격 확인일 {CHECKED}).
           </p>
         </section>
+
+        {/* R03 (14 Dec 2026): Japan Wireless eSIM + Airport Taxi for readers who have just landed. */}
+        <ArrivalQuickBlock airportTaxi />
 
         {/* The airport table, straight after the answer. */}
         <section className={styles.comparisonSection} id="by-terminal">
           <span className={styles.sectionLabel}>터미널별</span>
-          <h2 className={styles.sectionTitle}>SIM 카운터와 자판기는 어느 터미널에 있나요?</h2>
+          <h2 className={styles.sectionTitle}>나리타·하네다 공항 어느 터미널에서 유심, eSIM, 와이파이를 살 수 있나요?</h2>
           <p className={styles.bodyText}>
-            나리타와 간사이는 모든 터미널에 있고, 하네다는 제1~3터미널에 있습니다(제3터미널은 카운터 또는 eSIM 자판기). 모두
-            출입국 심사 밖의 일반 구역에 있습니다. 나리타는 SIM과 대여 카운터가 출입국 심사 밖의 일반 구역에만 있다고 밝히고, 간사이는 보안 검색을 통과한 뒤에는 대여 서비스를 이용할 수 없다고 안내합니다.
+            두 공항 모든 터미널에서 살 수 있고, 모두 출국 심사 전 구역에 있습니다. 나리타는 {NARITA_PLACES}곳(제1터미널 {NARITA_T1}, 제2터미널 {NARITA_T2}, 제3터미널 {NARITA_T3})을 안내하며 카운터가 출국 심사 전 구역에만 있다고 밝히고, 하네다는 {HANEDA_PLACES}곳을 안내합니다. 유심은 자판기와 AnyFone JAPAN, eSIM은 AnyFone JAPAN과 하네다 제3터미널 eSIM GATE 자판기에서 살 수 있으며, 나머지 카운터는 대부분 와이파이 라우터 대여입니다.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["공항", "터미널", "자판기", "매장과 카운터(층)", "운영 시간"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>추천</td>
-                    <td style={{ fontSize: "0.85rem" }} colSpan={4}>
-                      <strong>
-                        아래 모든 터미널에서 자판기나 카운터에서 SIM을 살 수 있지만, 카운터는 대부분 21:00~23:00에 문을 닫고 24시간
-                        자판기는 간사이 제1터미널(SIM)과 하네다 제3터미널(eSIM)에만 있습니다. 출국 전에 eSIM을 설치해 두면 자판기도 카운터도 필요 없습니다
-                      </strong>
-                    </td>
-                  </tr>
-                  {airportRows.map((row) => (
-                    <tr key={`${row.airport}-${row.terminal}`}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.airport}</td>
-                      <td style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>{row.terminal}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "190px" }}>{row.vending}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "220px" }}>{row.counters}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "150px" }}>{row.hours}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {CHECKED_ISO}. 출처: <SourceLinks hrefs={SOURCES} />.
-          </p>
-          <p className={styles.bodyText} style={noteStyle}>
-            나리타 페이지에는 업데이트 날짜가 없고 자판기 운영 시간도 나와 있지 않습니다. 모든 카운터가 와이파이 라우터·휴대폰 대여 외에 SIM까지 파는 것은 아니므로 줄을 서기 전에 확인하세요. 하네다는 eSIM GATE 자판기의 가격을 공개하지 않습니다.
-          </p>
+          <AirportSimTerminalTable locale={LOCALE} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>공항 카운터에서 줄을 서지 않으려면:</strong> 출국 전에 eSIM을 설치하거나, 휴대폰에 실물 SIM이 필요하다면 클룩에서
             예약하고 공항 카운터에서 받으세요.
@@ -615,8 +533,12 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>공항 유심과 eSIM 중 어느 쪽이 더 저렴할까?</h2>
+          <h2 className={styles.sectionTitle}>하네다에서 유심을 사는 것과 출국 전 eSIM 중 어느 쪽이 더 저렴한가요?</h2>
           <p className={styles.bodyText}>
+            출국 전에 산 eSIM입니다. 7일 무제한 데이터 기준 하네다·나리타의 AnyFone JAPAN 유심은 ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")}, Simbye 무제한 eSIM은 코드 적용 시 약 {SIMBYE_7DAY_YEN_TEXT}, Japan Wireless 5G 무제한 eSIM은 {JW_7DAY_YEN_TEXT}이며, eSIM은 카운터가 열 때가 아니라 착륙하자마자 쓸 수 있습니다.
+          </p>
+          <AirportSim7DayTable locale={LOCALE} />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             {ESIM_CHEAPER_ALL ? "아래 모든 데이터 용량에서 출국 전에 구매한 eSIM이 더 저렴합니다" : "아래 대부분의 용량에서 출국 전에 구매한 eSIM이 더 저렴합니다"}. {SIZE_10_TEXT}. 공항은 가격을 공개하지 않으므로, 표의 공항 가격은 AnyFone JAPAN의 나리타, 하네다 매장과 자판기 가격표 기준입니다. AnyFone JAPAN은 이 SIM을 온라인으로 팔지 않는다고 밝힙니다.
           </p>
           <div className={styles.tableWrap}>
@@ -675,25 +597,6 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
             <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>가장 싼 eSIM 순위(영어)</Link>에서 볼 수 있습니다.
           </p>
 
-          {/* Booking order: Klook eSIM first, then airport-pickup SIM. */}
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>출국 전에 eSIM 구매하기:</strong> 클룩 일본 eSIM은 SoftBank 5G(1일 단위 요금제) / IIJ(Docomo) 4G LTE(총량형
-            요금제) 망을 쓰며, 출국 전 집에서 설치할 수 있도록 QR 코드로 받습니다.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <KlookLink href={KLOOK_ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              클룩 일본 eSIM 가격 보기 →
-            </KlookLink>
-            <a href={SIMBYE_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>Simbye eSIM 보기 →</a>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            휴대폰이 eSIM을 지원하지 않나요? 현장에서 줄을 서서 사는 대신 실물 SIM을 미리 주문하고 공항 카운터에서 받으세요.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <a href={SAKURA_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
-              Sakura Mobile 공항 수령 미리 주문 →
-            </a>
-          </div>
           <p className={styles.bodyText} style={noteStyle}>
             여러 명이라면 하루 ${WIFI.fromUsdPerDay.toFixed(2)}부터인 {WIFI.name} 포켓 와이파이(공항 카운터 수령)가 1인당 비용으로는 더 저렴할 수 있습니다.{" "}
             <Link href="/ko/guides/esim/best-pocket-wifi-japan" style={linkStyle}>일본 와이파이 대여 가격과 나리타, 하네다, 간사이 카운터</Link>를
@@ -765,13 +668,12 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
         </section>
 
         <section className={styles.bodySection}>
-          <h2 className={styles.sectionTitle}>{FAQ_Q_LATE}</h2>
+          <h2 className={styles.sectionTitle} id="after-9pm">{FAQ_Q_LATE}</h2>
           <p className={styles.bodyText}>
-            이때는 자판기를 이용해야 합니다. 이 안내 페이지들에서 24시간 SIM 카드를 파는 곳은 간사이 제1터미널의 24시간 자판기
-            2대뿐이고, 하네다 제3터미널의 eSIM GATE 자판기는 eSIM을 24시간 팝니다. 하네다 제1, 제2터미널의 SIM 자판기는
-            24:00까지, 제3터미널 카운터는 23:00까지 운영하며, 2층 Mobile Center 앞에는 24시간 무인 와이파이 대여 서비스가 있습니다.
-            나리타 카운터는 대부분 21:00에 문을 닫고, 안내 페이지에 자판기 운영 시간은 없습니다. 출국 전에 eSIM을 설치하면 이
-            문제를 신경 쓸 필요가 없습니다.
+            자판기뿐이며, 나리타는 자판기가 언제 닫는지 밝히지 않습니다. 유심을 파는 나리타 카운터는 21:00(라쿠텐 모바일 20:00)에 닫고, 제1·제2·제3터미널 도착 구역의 GPA 유심 자판기 {NARITA_MACHINES}대는 운영 시간이 적혀 있지 않습니다. 제1터미널(북·남 윙)과 제2터미널 도착 로비의 JAL ABC 카운터는 06:30부터 마지막 국제선 도착 1시간 후까지 열며, 미리 주문한 Sakura Mobile 유심이나 Japan Wireless 라우터를 여기서 받습니다.
+          </p>
+          <p className={styles.bodyText}>
+            하네다라면 제1·제2터미널 AnyFone JAPAN 유심 자판기가 24:00까지, 제3터미널 카운터는 23:00까지 운영하고, eSIM GATE 자판기는 24시간 eSIM을 팔며, 2층 Mobile Center 앞에는 24시간 무인 와이파이 대여가 있습니다. 간사이 제1터미널의 GLOBAL WiFi 북쪽·JTB 유심 자판기는 24시간입니다. 출국 전에 eSIM을 설치하면 이 문제를 신경 쓸 필요가 없습니다(버튼은 <a href="#by-terminal" style={linkStyle}>터미널 표</a> 아래). 확인일 {CHECKED}.
           </p>
 
           <h2 className={styles.sectionTitle}>휴대폰이 eSIM을 지원하지 않는다면?</h2>

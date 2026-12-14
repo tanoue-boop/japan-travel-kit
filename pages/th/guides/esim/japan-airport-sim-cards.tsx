@@ -4,6 +4,20 @@ import KlookLink from "../../../../components/KlookLink";
 import SimbyeOffer from "../../../../components/SimbyeOffer";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import { EsimCtaTop } from "../../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import {
+  ANYFONE_7DAY_YEN,
+  AirportSim7DayTable,
+  AirportSimTerminalTable,
+  HANEDA_PLACES,
+  JW_7DAY_YEN_TEXT,
+  NARITA_MACHINES,
+  NARITA_PLACES,
+  NARITA_T1,
+  NARITA_T2,
+  NARITA_T3,
+  SIMBYE_7DAY_YEN_TEXT,
+} from "../../../../components/AirportSimTables";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -37,11 +51,15 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
  * Title: "ซิมการ์ด สนามบินนาริตะ" and "ฮาเนดะ", as Thai guides write it (fun-japan.jp/th
  * article 13632, haniseoul th "japan-sim-card-buying-guide", JNTO mobiletips/tha; checked
  * 6 Dec 2026).
+ *
+ * 14 Dec 2026 (jtk-20261214-R03): terminal table and 7-day price table now come from
+ * components/AirportSimTables.tsx (same rows and numbers as English); new "after 9 pm" and
+ * "Haneda SIM or eSIM before you fly" questions; airport lists re-read 14 Dec, unchanged.
  */
 
 const ROUTE = "/th/guides/esim/japan-airport-sim-cards";
 const LOCALE = "th" as const;
-const CHECKED_ISO = "2026-12-06";
+const CHECKED_ISO = "2026-12-14";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const ANYFONE_URL = "https://anyfone.jp/en/pages/japan-physical-sim";
 const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -76,66 +94,6 @@ const SOURCES = [
   "https://www.kansai-airport.or.jp/en/service/internet/rental-wifi-sim",
 ];
 
-type AirportRow = { airport: string; terminal: string; vending: string; counters: string; hours: string };
-
-const airportRows: AirportRow[] = [
-  {
-    airport: "นาริตะ (NRT)",
-    terminal: "อาคารผู้โดยสาร 1",
-    vending: "มี: ตู้ขายซิม GPA ชั้น 1 อาคารกลาง และชั้น 1 ปีกใต้ (ไม่ระบุเวลาเปิด)",
-    counters: "AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile, XCom Global, Telecomsquare (ชั้น 1 อาคารกลาง); JAL ABC (ชั้น 1 ปีกเหนือและปีกใต้); Rakuten Mobile (ชั้น 4 อาคารกลาง); XCom Global, J WiFi & Mobile, Telecomsquare, JAL ABC (ชั้น 4 ขาออก ปีกเหนือและปีกใต้)",
-    hours: "ส่วนใหญ่ 07:00–21:00 น.; Rakuten Mobile 08:00–20:00 น.; JAL ABC ชั้น 1 ตั้งแต่ 06:30 น. จนถึง 1 ชั่วโมงหลังจากเที่ยวบินระหว่างประเทศเที่ยวสุดท้ายเดินทางมาถึง",
-  },
-  {
-    airport: "นาริตะ (NRT)",
-    terminal: "อาคารผู้โดยสาร 2",
-    vending: "มี: ตู้ขายซิม GPA 6 ตู้ ชั้น 1 อาคารหลัก 2 ตู้ และชั้น 2 ก่อนผ่านด่านศุลกากร 4 ตู้",
-    counters: "AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile, JAL ABC (ชั้น 1); XCom Global, Telecomsquare (ชั้น B1); J WiFi & Mobile, Telecomsquare, JAL ABC (ชั้น 3 ขาออก)",
-    hours: "ส่วนใหญ่ 07:00–21:00 น.; JAL ABC ชั้น 1 ตั้งแต่ 06:30 น. จนถึง 1 ชั่วโมงหลังจากเที่ยวบินระหว่างประเทศเที่ยวสุดท้ายเดินทางมาถึง",
-  },
-  {
-    airport: "นาริตะ (NRT)",
-    terminal: "อาคารผู้โดยสาร 3",
-    vending: "มี: ตู้ขายซิม GPA ชั้น 1",
-    counters: "J WiFi & Mobile ชั้น 1",
-    hours: "07:00–21:00 น. (รับแบบ smart pickup 06:00–20:30 น.)",
-  },
-  {
-    airport: "ฮาเนดะ (HND)",
-    terminal: "อาคารผู้โดยสาร 1",
-    vending: "มี: ตู้ขายซิม AnyFone JAPAN ชั้น B1 Marketplace (ฝั่งเหนือ)",
-    counters: "ไม่มีข้อมูลเคาน์เตอร์จำหน่ายซิม (มีบริการเช่าเราเตอร์ WiFiBOX ที่ชั้น 2)",
-    hours: "ตู้ขายซิม 05:00–24:00 น.",
-  },
-  {
-    airport: "ฮาเนดะ (HND)",
-    terminal: "อาคารผู้โดยสาร 2",
-    vending: "มี: ตู้ขายซิม AnyFone JAPAN ชั้น B1 ล็อบบี้อาคาร (ฝั่งเหนือ)",
-    counters: "J WiFi & Mobile / GLOBAL WiFi (ชั้น 2 ขาเข้าระหว่างประเทศ); Mobile Center (ชั้น 3 ขาออกระหว่างประเทศ)",
-    hours: "ตู้ขายซิม 05:00–24:00 น.; GLOBAL WiFi 05:45–23:00 น.; Mobile Center 07:00–22:00 น.",
-  },
-  {
-    airport: "ฮาเนดะ (HND)",
-    terminal: "อาคารผู้โดยสาร 3 (ระหว่างประเทศ)",
-    vending: "เฉพาะ eSIM: ตู้ขาย eSIM ของ eSIM GATE ชั้น 2 ล็อบบี้ขาเข้า (ไม่มีตู้ขายซิมการ์ดในรายการ)",
-    counters: "AnyFone JAPAN (ชั้น 2 ขาเข้า ซิมเติมเงิน); Mobile Center (ชั้น 2 ขาเข้า ชั้น 3 ขาออก); XCom Global (ชั้น 3)",
-    hours: "eSIM GATE 24 ชั่วโมง; AnyFone JAPAN (ซิมเติมเงิน) 06:00–23:00 น.; Mobile Center 06:30–23:00 น.; XCom 06:30–22:30 น.",
-  },
-  {
-    airport: "คันไซ (KIX)",
-    terminal: "อาคารผู้โดยสาร 1",
-    vending: "มี: ตู้ขายซิม 5 ตู้ที่ชั้น 1 ตู้ GLOBAL WiFi ฝั่งเหนือและตู้ JTB เปิด 24 ชั่วโมง และมีตู้ GLOBAL WiFi กลาง ใต้ และข้างล็อกเกอร์รับของ",
-    counters: "Sakura Mobile, Telecom Square, GLOBAL WiFi กลางและฝั่งเหนือ (ชั้น 1)",
-    hours: "ตู้ขายซิม 24 ชั่วโมง (ฝั่งเหนือ, JTB); Sakura Mobile, Telecom Square, GLOBAL WiFi กลาง 06:00–23:00 น.; GLOBAL WiFi ฝั่งเหนือ 06:30–23:00 น.",
-  },
-  {
-    airport: "คันไซ (KIX)",
-    terminal: "อาคารผู้โดยสาร 2",
-    vending: "มี: ตู้ขายซิม GLOBAL WiFi ชั้น 1 (ไม่ระบุเวลาเปิด)",
-    counters: "เคาน์เตอร์ GLOBAL WiFi ข้างประตูขาออก ชั้น 1",
-    hours: "07:00–21:30 น.",
-  },
-];
 
 type CompareRow = { label: string; airport: string; pickup: string; esim: string };
 
@@ -257,7 +215,7 @@ const SIZE_10_TEXT = SIZE_10.esim
   : "AnyFone JAPAN ที่สนามบินจำหน่ายแพ็กเกจ 10 GB อายุการใช้งาน 20 วัน ในราคา ¥6,600";
 
 const FAQ_Q_WHICH = "สนามบินไหนในญี่ปุ่นมี eSIM จำหน่าย?";
-const FAQ_Q_LATE = "หากเดินทางถึงสนามบินหลังเคาน์เตอร์จำหน่ายซิมปิดให้บริการแล้ว ต้องทำอย่างไร?";
+const FAQ_Q_LATE = "หลัง 3 ทุ่มซื้อซิมที่สนามบินนาริตะได้ที่ไหน?";
 
 const faqItems: FaqItem[] = [
   {
@@ -269,12 +227,12 @@ const faqItems: FaqItem[] = [
     a: `ซื้อได้ทั้ง 3 อาคาร ฮาเนดะระบุตู้ขายซิม AnyFone JAPAN ที่ชั้น B1 ของอาคาร 1 (Marketplace ฝั่งเหนือ) และอาคาร 2 (ล็อบบี้อาคารฝั่งเหนือ) เปิด 05:00–24:00 น. ที่อาคาร 3 (ระหว่างประเทศ) เคาน์เตอร์ AnyFone JAPAN ในล็อบบี้ขาเข้าชั้น 2 ขายซิมเติมเงิน 06:00–23:00 น., Mobile Center (ชั้น 2 ขาเข้า) เปิด 06:30–23:00 น. และตู้ขาย eSIM ของ eSIM GATE ในล็อบบี้เดียวกันเปิด 24 ชั่วโมง ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "สนามบินในญี่ปุ่นมีตู้จำหน่ายซิมอัตโนมัติไหม?",
-    a: `มี นาริตะมีตู้ขายซิม GPA ทั้ง 3 อาคาร (อาคาร 2 มี 6 ตู้ ในจำนวนนี้ 4 ตู้อยู่ก่อนผ่านด่านศุลกากร) ฮาเนดะมีตู้ AnyFone JAPAN ที่อาคาร 1 และ 2 (05:00–24:00 น.) และตู้ขาย eSIM 24 ชั่วโมงที่อาคาร 3 ส่วนคันไซอาคาร 1 มี 5 ตู้ เปิด 24 ชั่วโมง 2 ตู้ ไม่มีสนามบินไหนประกาศราคาซิมที่จำหน่ายผ่านตู้ ตรวจสอบเมื่อ ${CHECKED}`,
+    q: FAQ_Q_LATE,
+    a: `ได้เฉพาะจากตู้ และนาริตะไม่ระบุเวลาเปิดของตู้ เคาน์เตอร์นาริตะปิด 21:00 (Rakuten Mobile 20:00) มีเพียงเคาน์เตอร์ JAL ABC ในโถงขาเข้าอาคาร 1 และ 2 ที่เปิดถึง 1 ชั่วโมงหลังเที่ยวบินระหว่างประเทศเที่ยวสุดท้ายลงจอด ซึ่งส่วนใหญ่ให้บริการเช่าและรับของที่จองไว้ ตู้ขายซิม GPA ${NARITA_MACHINES} ตู้ไม่ระบุเวลา จึงควรติดตั้ง eSIM ก่อนบิน หรือสั่งซิมล่วงหน้าเพื่อรับที่ JAL ABC ส่วนฮาเนดะสะดวกกว่า ตู้ขายซิมอาคาร 1 และ 2 เปิดถึง 24:00 และอาคาร 3 มีตู้ขาย eSIM 24 ชั่วโมง ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
-    q: "ซิมสนามบินกับ eSIM แบบไหนถูกกว่า?",
-    a: `eSIM ที่ซื้อก่อนเดินทาง ${SIZE_10_TEXT} ตรวจสอบเมื่อ ${CHECKED} และ ${pricesCheckedAt} Sakura Mobile ซึ่งขายทั้งสองแบบ ตั้งราคา Travel eSIM เริ่มที่ ¥1,375 และ Travel SIM เริ่มที่ ¥3,850 รวมภาษี eSIM ที่ติดตั้งไว้ตั้งแต่อยู่ที่บ้านจะเชื่อมต่อได้เมื่อปิดโหมดเครื่องบิน ไม่ต้องรอเวลาเปิดเคาน์เตอร์หรือต่อคิว`,
+    q: "ซื้อซิมที่ฮาเนดะกับซื้อ eSIM ก่อนบิน แบบไหนถูกกว่า?",
+    a: `eSIM ที่ซื้อก่อนบิน ข้อมูลไม่จำกัด 7 วัน ซิม AnyFone JAPAN ที่ขายในฮาเนดะและนาริตะราคา ¥${ANYFONE_7DAY_YEN.toLocaleString("en-US")} ส่วน eSIM ไม่จำกัด 7 วันของ Simbye เมื่อใช้โค้ดประมาณ ${SIMBYE_7DAY_YEN_TEXT} และ eSIM 5G ไม่จำกัด 7 วันของ Japan Wireless ราคา ${JW_7DAY_YEN_TEXT} Sakura Mobile ที่ขายทั้งสองแบบระบุ Travel eSIM เริ่มต้น ¥1,375 และ Travel SIM เริ่มต้น ¥3,850 (รวมภาษี) ตรวจสอบเมื่อ ${CHECKED}`,
   },
   {
     q: FAQ_Q_WHICH,
@@ -361,55 +319,21 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>ซิมการ์ดสนามบินนาริตะ</strong>มีขายทั้ง 3 อาคารในโซนก่อนผ่านด่านตรวจคนเข้าเมือง ทั้งจากตู้ GPA และเคาน์เตอร์อย่าง AnyFone JAPAN และ JAL ABC ซึ่งส่วนใหญ่เปิด 07:00–21:00 น. ส่วน<strong>ซิมการ์ดสนามบินฮาเนดะ</strong>ซื้อได้จากตู้ AnyFone JAPAN ที่อาคาร 1 และ 2 (05:00–24:00 น.) หรือเคาน์เตอร์ที่อาคาร 3 (06:00–23:00 น.) และอาคาร 3 ของฮาเนดะยังมีตู้ขาย eSIM 24 ชั่วโมง ขณะที่คันไซอาคาร 1 มีเคาน์เตอร์เปิด 06:00–23:00 น. และตู้ขายซิม 2 ตู้เปิด 24 ชั่วโมง <strong>หากติดตั้ง eSIM ไว้ก่อนเดินทาง ก็ไม่ต้องเสียเวลาต่อคิว</strong> และยังถูกกว่าด้วย: {SIZE_10_TEXT} ข้อมูลสนามบินและราคา AnyFone JAPAN ตรวจสอบเมื่อ {CHECKED} ราคา eSIM ตรวจสอบเมื่อ {pricesCheckedAt}
+            สนามบินนาริตะระบุจุดซื้อ<strong>ซิมการ์ดสนามบินนาริตะ</strong>หรือเช่า WiFi ไว้ {NARITA_PLACES} จุด (อาคาร 1 {NARITA_T1} จุด, อาคาร 2 {NARITA_T2} จุด, อาคาร 3 {NARITA_T3} จุด) ทั้งหมดอยู่ก่อนด่านตรวจหนังสือเดินทาง และเคาน์เตอร์ส่วนใหญ่เปิด 07:00–21:00 หลัง 21:00 เหลือเพียงตู้ขายซิม GPA {NARITA_MACHINES} ตู้ (ไม่ระบุเวลา) หรือ eSIM ที่ติดตั้งก่อนบิน ส่วน<strong>ซิมการ์ดสนามบินฮาเนดะ</strong>ซื้อได้จากตู้ AnyFone JAPAN ในอาคาร 1 และ 2 (05:00–24:00) เคาน์เตอร์อาคาร 3 (06:00–23:00) หรือตู้ eSIM 24 ชั่วโมงในอาคาร 3 (ฮาเนดะระบุ {HANEDA_PLACES} จุด) ข้อมูลไม่จำกัด 7 วัน ซิมที่สนามบินราคา ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")} ส่วน eSIM ที่ซื้อก่อนบินประมาณ {SIMBYE_7DAY_YEN_TEXT} (ตรวจสอบข้อมูลสนามบินและราคาเมื่อ {CHECKED})
           </p>
         </section>
+
+        {/* R03 (14 Dec 2026): Japan Wireless eSIM + Airport Taxi for readers who have just landed. */}
+        <ArrivalQuickBlock airportTaxi />
 
         {/* The airport table, straight after the answer. */}
         <section className={styles.comparisonSection} id="by-terminal">
           <span className={styles.sectionLabel}>แยกตามอาคาร</span>
-          <h2 className={styles.sectionTitle}>อาคารผู้โดยสารไหนมีเคาน์เตอร์และตู้จำหน่ายซิมการ์ด?</h2>
+          <h2 className={styles.sectionTitle}>ที่นาริตะและฮาเนดะ อาคารไหนซื้อซิม eSIM หรือเช่า WiFi ได้?</h2>
           <p className={styles.bodyText}>
-            สนามบินนาริตะและคันไซมีจุดจำหน่ายซิมในทุกอาคารผู้โดยสาร ส่วนสนามบินฮาเนดะมีจุดจำหน่ายในอาคารผู้โดยสาร 1–3 (อาคาร 3 เป็นเคาน์เตอร์หรือตู้ขาย eSIM) ทั้งหมดอยู่ในพื้นที่สาธารณะก่อนผ่านด่านตรวจคนเข้าเมือง สนามบินนาริตะระบุว่าเคาน์เตอร์จำหน่ายซิมและเคาน์เตอร์ให้เช่าอุปกรณ์ตั้งอยู่ในบริเวณก่อนผ่านด่านตรวจหนังสือเดินทางขาออกเท่านั้น และสนามบินคันไซระบุว่าไม่มีบริการให้เช่าอุปกรณ์ในพื้นที่หลังผ่านจุดตรวจความปลอดภัย
+            ได้ทุกอาคารของทั้งสองสนามบิน และทั้งหมดอยู่ก่อนด่านตรวจหนังสือเดินทาง นาริตะระบุ {NARITA_PLACES} จุด (อาคาร 1 {NARITA_T1}, อาคาร 2 {NARITA_T2}, อาคาร 3 {NARITA_T3}) และระบุว่าเคาน์เตอร์มีเฉพาะก่อนด่านตรวจขาออก ส่วนฮาเนดะระบุ {HANEDA_PLACES} จุด ซิมซื้อได้จากตู้และ AnyFone JAPAN eSIM ซื้อได้จาก AnyFone JAPAN และตู้ eSIM GATE ในอาคาร 3 ของฮาเนดะ เคาน์เตอร์อื่นส่วนใหญ่ให้เช่าเราเตอร์ WiFi
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["สนามบิน", "อาคาร", "ตู้ขายซิม", "ร้านค้าและเคาน์เตอร์ (ชั้นที่ตั้ง)", "เวลาเปิด"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>คำแนะนำ</td>
-                    <td style={{ fontSize: "0.85rem" }} colSpan={4}>
-                      <strong>
-                        ทุกอาคารผู้โดยสารในตารางด้านล่างมีบริการจำหน่ายซิมผ่านตู้หรือเคาน์เตอร์ แต่เคาน์เตอร์ส่วนใหญ่ปิด 21:00–23:00 น. และมีเพียงอาคารผู้โดยสาร 1 ของสนามบินคันไซ (ซิมการ์ด) และอาคารผู้โดยสาร 3 ของสนามบินฮาเนดะ (eSIM) ที่ระบุว่ามีตู้จำหน่ายเปิดให้บริการ 24 ชั่วโมง หากติดตั้ง eSIM ก่อนเดินทาง ก็ไม่จำเป็นต้องไปที่เคาน์เตอร์หรือตู้จำหน่ายซิม
-                      </strong>
-                    </td>
-                  </tr>
-                  {airportRows.map((row) => (
-                    <tr key={`${row.airport}-${row.terminal}`}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.airport}</td>
-                      <td style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>{row.terminal}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "190px" }}>{row.vending}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "220px" }}>{row.counters}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "150px" }}>{row.hours}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} แหล่งข้อมูล: <SourceLinks hrefs={SOURCES} />
-          </p>
-          <p className={styles.bodyText} style={noteStyle}>
-            เว็บไซต์สนามบินนาริตะไม่ระบุวันที่อัปเดตข้อมูลหรือเวลาให้บริการของตู้จำหน่ายซิม ไม่ใช่ทุกเคาน์เตอร์ที่ให้เช่าเราเตอร์และโทรศัพท์มือถือจะจำหน่ายซิมการ์ด จึงควรถามก่อนต่อคิว สนามบินฮาเนดะไม่ระบุราคาของ eSIM ที่จำหน่ายผ่านตู้ eSIM GATE
-          </p>
+          <AirportSimTerminalTable locale={LOCALE} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>ไม่ต้องไปเคาน์เตอร์:</strong> ติดตั้ง eSIM ก่อนเดินทาง หรือหากโทรศัพท์ต้องใช้ซิมการ์ด ให้สั่งซื้อล่วงหน้าผ่าน Klook แล้วไปรับที่เคาน์เตอร์ในสนามบิน
           </p>
@@ -596,8 +520,12 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
-          <h2 className={styles.sectionTitle}>ซิมสนามบินกับ eSIM แบบไหนถูกกว่า?</h2>
+          <h2 className={styles.sectionTitle}>ซื้อซิมที่ฮาเนดะกับซื้อ eSIM ก่อนบิน แบบไหนถูกกว่า?</h2>
           <p className={styles.bodyText}>
+            eSIM ที่ซื้อก่อนบิน สำหรับข้อมูลไม่จำกัด 7 วัน ซิม AnyFone JAPAN ที่ฮาเนดะและนาริตะราคา ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")} eSIM ไม่จำกัดของ Simbye เมื่อใช้โค้ดประมาณ {SIMBYE_7DAY_YEN_TEXT} และ eSIM 5G ไม่จำกัดของ Japan Wireless ราคา {JW_7DAY_YEN_TEXT} และ eSIM ใช้ได้ทันทีที่ลงจอด ไม่ต้องรอเคาน์เตอร์เปิด
+          </p>
+          <AirportSim7DayTable locale={LOCALE} />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             {ESIM_CHEAPER_ALL ? "eSIM ที่ซื้อก่อนเดินทางมีราคาถูกกว่าในทุกระดับปริมาณอินเทอร์เน็ตที่เปรียบเทียบในตารางด้านล่าง" : "eSIM ที่ซื้อก่อนเดินทางถูกกว่าในเกือบทุกขนาดด้านล่าง"}: {SIZE_10_TEXT} สนามบินไม่ประกาศราคา คอลัมน์สนามบินจึงใช้ตารางราคาร้านและตู้ที่นาริตะและฮาเนดะของ AnyFone JAPAN ซึ่งระบุว่าซิมเหล่านี้ไม่ได้ขายออนไลน์
           </p>
           <div className={styles.tableWrap}>
@@ -654,24 +582,6 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
             <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>อันดับ eSIM ราคาถูก (ภาษาอังกฤษ)</Link>
           </p>
 
-          {/* Booking order: Klook eSIM first, then airport-pickup SIM. */}
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>ซื้อ eSIM ก่อนเดินทาง:</strong> eSIM ญี่ปุ่นของ Klook ใช้เครือข่าย SoftBank 5G (แพ็กเกจรายวัน) / IIJ (Docomo) 4G LTE (แพ็กเกจแบบปริมาณรวม) และได้รับเป็น QR code สำหรับติดตั้งที่บ้าน
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <KlookLink href={KLOOK_ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              ดูราคา eSIM ญี่ปุ่นบน Klook →
-            </KlookLink>
-            <a href={SIMBYE_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>ดู eSIM ของ Simbye →</a>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            โทรศัพท์ไม่รองรับ eSIM? สั่งซิมการ์ดล่วงหน้าแล้วไปรับที่เคาน์เตอร์ในสนามบิน แทนการต่อคิวซื้อ
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <a href={SAKURA_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
-              สั่งซิม Sakura Mobile ล่วงหน้าเพื่อรับที่สนามบิน →
-            </a>
-          </div>
           <p className={styles.bodyText} style={noteStyle}>
             ถ้าเดินทางเป็นกลุ่ม พ็อกเก็ตไวไฟ {WIFI.name} เริ่มที่วันละ ${WIFI.fromUsdPerDay.toFixed(2)} (รับที่เคาน์เตอร์สนามบิน) อาจถูกกว่าต่อคน ดูที่{" "}
             <Link href="/th/guides/esim/best-pocket-wifi-japan" style={linkStyle}>ราคาเช่า WiFi ในญี่ปุ่นและเคาน์เตอร์ที่นาริตะ ฮาเนดะ คันไซ</Link>
@@ -735,9 +645,12 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
         </section>
 
         <section className={styles.bodySection}>
-          <h2 className={styles.sectionTitle}>{FAQ_Q_LATE}</h2>
+          <h2 className={styles.sectionTitle} id="after-9pm">{FAQ_Q_LATE}</h2>
           <p className={styles.bodyText}>
-            ทางเลือกในการซื้อซิมที่สนามบินจะเหลือเพียงตู้จำหน่ายอัตโนมัติ ในหน้าข้อมูลเหล่านี้ จุดที่ขายซิมการ์ดตลอด 24 ชั่วโมงมีเพียงตู้ 24 ชั่วโมง 2 ตู้ที่คันไซอาคาร 1 และตู้ eSIM GATE ที่ฮาเนดะอาคาร 3 ขาย eSIM ตลอด 24 ชั่วโมง ตู้ขายซิมที่ฮาเนดะอาคาร 1 และ 2 เปิดถึง 24:00 น. เคาน์เตอร์ที่อาคาร 3 ปิด 23:00 น. และมีจุดให้เช่า WiFi แบบบริการตนเองหน้า Mobile Center ชั้น 2 เปิดให้บริการ 24 ชั่วโมง เคาน์เตอร์ที่นาริตะส่วนใหญ่ปิด 21:00 น. และหน้าข้อมูลไม่ระบุเวลาเปิดของตู้ ถ้าติดตั้ง eSIM ก่อนเดินทางก็ไม่ต้องกังวลเรื่องนี้
+            ได้เฉพาะจากตู้ และนาริตะไม่ระบุว่าตู้ปิดเมื่อไร เคาน์เตอร์นาริตะที่ขายซิมปิด 21:00 (Rakuten Mobile 20:00) และตู้ขายซิม GPA {NARITA_MACHINES} ตู้ในโซนขาเข้าของอาคาร 1, 2 และ 3 ไม่ระบุเวลาเปิด เคาน์เตอร์ JAL ABC ในโถงขาเข้าอาคาร 1 (ปีกเหนือและใต้) และอาคาร 2 เปิด 06:30 ถึง 1 ชั่วโมงหลังเที่ยวบินระหว่างประเทศเที่ยวสุดท้ายลงจอด เป็นจุดรับซิม Sakura Mobile หรือเราเตอร์ Japan Wireless ที่จองไว้
+          </p>
+          <p className={styles.bodyText}>
+            ถ้าลงที่ฮาเนดะ ตู้ขายซิม AnyFone JAPAN ในอาคาร 1 และ 2 เปิดถึง 24:00 เคาน์เตอร์อาคาร 3 ปิด 23:00 ตู้ eSIM GATE ขาย eSIM 24 ชั่วโมง และหน้า Mobile Center ชั้น 2 มีจุดเช่า WiFi ไร้พนักงาน 24 ชั่วโมง ที่คันไซ ตู้ขายซิม GLOBAL WiFi เหนือและ JTB ในอาคาร 1 เปิด 24 ชั่วโมง ติดตั้ง eSIM ก่อนบินก็ไม่ต้องกังวลเรื่องนี้ (ปุ่มอยู่ใต้<a href="#by-terminal" style={linkStyle}>ตารางอาคาร</a>) ตรวจสอบเมื่อ {CHECKED}
           </p>
 
           <h2 className={styles.sectionTitle}>ถ้าโทรศัพท์ไม่รองรับ eSIMล่ะ?</h2>

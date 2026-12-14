@@ -14,6 +14,20 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
+import {
+  ANYFONE_7DAY_YEN,
+  AirportSim7DayTable,
+  AirportSimTerminalTable,
+  HANEDA_PLACES,
+  JW_7DAY_YEN_TEXT,
+  NARITA_MACHINES,
+  NARITA_PLACES,
+  NARITA_T1,
+  NARITA_T2,
+  NARITA_T3,
+  SIMBYE_7DAY_YEN_TEXT,
+} from "../../../components/AirportSimTables";
 
 /**
  * Restored 6 Nov 2026 (jtk-20261106-A20); rebuilt 13 Nov 2026 (jtk-20261113-R05) for
@@ -61,9 +75,17 @@ import { hreflangLinks } from "../../../components/Hreflang";
  * sale. Sakura Mobile (SIM ¥3,850, eSIM ¥1,375, pickup counters) and AnyFone JAPAN (from ¥3,300)
  * unchanged. The airport table now leads the page, one row per terminal with a yes/no machine
  * column; the Klook airport-pickup SIM (activity 28305) sits under it next to the eSIM buttons.
+ *
+ * Re-read 14 Dec 2026 (jtk-20261214-R03): Narita, Haneda, Kansai, AnyFone JAPAN and Sakura Mobile
+ * all unchanged since 6 Dec. The terminal table is now components/AirportSimTables.tsx (shared with
+ * the four translations): one row per terminal and floor, arrivals/departures lobby, hours and
+ * what you can get (SIM, eSIM, WiFi), with Narita's count of 33 places (T1 16, T2 15, T3 2) and
+ * Haneda's 10. New: "after 9 pm" question and a 7-day airport-vs-eSIM price table with the
+ * Simbye / Klook eSIM / Japan Wireless eSIM / Sakura Mobile buttons under it. Title and meta
+ * unchanged (changed twice already: P01 and R03 of 6 Dec).
  */
-const CHECKED = "6 Dec 2026";
-const CHECKED_ISO = "2026-12-06";
+const CHECKED = "14 Dec 2026";
+const CHECKED_ISO = "2026-12-14";
 const ANYFONE_URL = "https://anyfone.jp/en/pages/japan-physical-sim";
 const ROUTE = "/guides/esim/japan-airport-sim-cards";
 const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -81,67 +103,6 @@ const SOURCES = [
   { label: "Narita", href: "https://www.narita-airport.jp/en/service/internet/rental/" },
   { label: "Haneda", href: "https://tokyo-haneda.com/en/service/facilities/cellular_phone_rental.html" },
   { label: "Kansai", href: "https://www.kansai-airport.or.jp/en/service/internet/rental-wifi-sim" },
-];
-
-type AirportRow = { airport: string; terminal: string; vending: string; counters: string; hours: string };
-
-const airportRows: AirportRow[] = [
-  {
-    airport: "Narita (NRT)",
-    terminal: "Terminal 1",
-    vending: "Yes: GPA SIM machines, 1F Central Building and 1F South Wing (no hours listed)",
-    counters: "AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile, XCom Global, Telecomsquare (1F Central Building); JAL ABC (1F North Wing and South Wing); Rakuten Mobile (4F Central); XCom Global, J WiFi & Mobile, Telecomsquare, JAL ABC (4F departures, North and South Wings)",
-    hours: "Most 07:00–21:00; Rakuten Mobile 08:00–20:00; JAL ABC 1F 06:30 to 1 hour after the last international arrival",
-  },
-  {
-    airport: "Narita (NRT)",
-    terminal: "Terminal 2",
-    vending: "Yes: 6 GPA SIM machines, 2 on 1F Main Building and 4 on 2F before customs",
-    counters: "AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile, JAL ABC (1F); XCom Global, Telecomsquare (B1F); J WiFi & Mobile, Telecomsquare, JAL ABC (3F departures)",
-    hours: "Most 07:00–21:00; JAL ABC 1F 06:30 to 1 hour after the last international arrival",
-  },
-  {
-    airport: "Narita (NRT)",
-    terminal: "Terminal 3",
-    vending: "Yes: GPA SIM machine, 1F",
-    counters: "J WiFi & Mobile, 1F",
-    hours: "07:00–21:00 (smart pickup 06:00–20:30)",
-  },
-  {
-    airport: "Haneda (HND)",
-    terminal: "Terminal 1",
-    vending: "Yes: AnyFone JAPAN SIM machine, B1F Marketplace (North)",
-    counters: "None selling SIMs listed (WiFiBOX router rental, 2F)",
-    hours: "Vending 05:00–24:00",
-  },
-  {
-    airport: "Haneda (HND)",
-    terminal: "Terminal 2",
-    vending: "Yes: AnyFone JAPAN SIM machine, B1F Terminal Lobby (North)",
-    counters: "J WiFi & Mobile / GLOBAL WiFi (2F international arrivals); Mobile Center (3F international departures)",
-    hours: "Vending 05:00–24:00; GLOBAL WiFi 05:45–23:00; Mobile Center 07:00–22:00",
-  },
-  {
-    airport: "Haneda (HND)",
-    terminal: "Terminal 3 (international)",
-    vending: "eSIM only: eSIM GATE eSIM vending machine, 2F Arrival Lobby (no SIM-card machine listed)",
-    counters: "AnyFone JAPAN (2F arrivals, prepaid SIM); Mobile Center (2F arrivals, 3F departures); XCom Global (3F)",
-    hours: "eSIM GATE 24 hours; AnyFone prepaid SIM 06:00–23:00; Mobile Center 06:30–23:00; XCom 06:30–22:30",
-  },
-  {
-    airport: "Kansai (KIX)",
-    terminal: "Terminal 1",
-    vending: "Yes: 5 SIM machines on 1F; GLOBAL WiFi North and JTB open 24 hours, plus GLOBAL WiFi Central, South and pickup-locker machines",
-    counters: "Sakura Mobile, Telecom Square, GLOBAL WiFi Central and North (1F)",
-    hours: "Vending 24 hours (North, JTB); Sakura Mobile, Telecom Square, GLOBAL WiFi Central 06:00–23:00; GLOBAL WiFi North 06:30–23:00",
-  },
-  {
-    airport: "Kansai (KIX)",
-    terminal: "Terminal 2",
-    vending: "Yes: GLOBAL WiFi SIM machine, 1F (no hours listed)",
-    counters: "GLOBAL WiFi departure gate counter, 1F",
-    hours: "07:00–21:30",
-  },
 ];
 
 type CompareRow = { label: string; airport: string; pickup: string; esim: string };
@@ -271,27 +232,26 @@ const SIZE_10_TEXT = SIZE_10.esim
 
 const FAQ_Q_NARITA = "Where can I buy a SIM card at Narita Airport?";
 const FAQ_Q_HANEDA = "Where can I buy a SIM card at Haneda Airport?";
-const FAQ_Q_VENDING = "Is there a SIM card vending machine at the airport?";
-const FAQ_Q_CHEAPER = "Airport SIM or eSIM — which is cheaper?";
+const FAQ_Q_CHEAPER = "Is it cheaper to buy a SIM at Haneda or an eSIM before you fly?";
 const FAQ_Q_WHICH = "Which Japan airports sell eSIMs?";
-const FAQ_Q_LATE = "What if I land after the SIM counters close?";
+const FAQ_Q_LATE = "Where can I buy a SIM card at Narita Airport after 9 pm?";
 
 const faqItems = [
   {
     q: FAQ_Q_NARITA,
-    a: `In all three terminals, before passport control. Narita lists GPA SIM vending machines in Terminal 1 (Central Building and South Wing 1F), Terminal 2 (two on 1F and four on 2F before customs) and Terminal 3 (1F), and counters such as AnyFone JAPAN, SoftBank Global Rental, J WiFi & Mobile and Telecomsquare, most open 07:00–21:00. AnyFone JAPAN's airport-store price list starts at ¥3,300 for 1 GB over 4 days, tax included. Checked ${CHECKED}.`,
+    a: `In all three terminals, before passport control: Narita lists ${NARITA_PLACES} places that sell SIM cards or rent phones and WiFi (${NARITA_T1} in Terminal 1, ${NARITA_T2} in Terminal 2, ${NARITA_T3} in Terminal 3). The SIM sellers are ${NARITA_MACHINES} GPA SIM vending machines (Terminal 1 arrivals lobby, Terminal 2 arrivals lobby and baggage claim, Terminal 3 arrivals lobby) and AnyFone JAPAN's counters in the Terminal 1 and 2 arrivals lobbies, open 07:00–21:00. AnyFone JAPAN's airport-store price list starts at ¥3,300 for 1 GB over 4 days, tax included. Checked ${CHECKED}.`,
   },
   {
     q: FAQ_Q_HANEDA,
     a: `In all three terminals. Haneda lists AnyFone JAPAN SIM vending machines on B1F of Terminal 1 (Marketplace North) and Terminal 2 (Terminal Lobby North), open 05:00–24:00. In international Terminal 3, AnyFone JAPAN's counter in the 2F arrival lobby sells prepaid SIMs 06:00–23:00, Mobile Center (2F arrivals) opens 06:30–23:00, and an eSIM GATE eSIM vending machine in the same lobby is open 24 hours. Checked ${CHECKED}.`,
   },
   {
-    q: FAQ_Q_VENDING,
-    a: `Yes. Narita has GPA SIM vending machines in all 3 terminals (6 in Terminal 2, 4 of them before customs), Haneda has AnyFone JAPAN machines in Terminals 1 and 2 (05:00–24:00) and a 24-hour eSIM machine in Terminal 3, and Kansai Terminal 1 has 5 machines, 2 of them open 24 hours. None of the airports publishes the machine prices. Checked ${CHECKED}.`,
+    q: FAQ_Q_LATE,
+    a: `From a vending machine, or not at all: Narita's counters close at 21:00 (Rakuten Mobile at 20:00), and only the JAL ABC counters in the Terminal 1 and 2 arrivals lobbies stay open until 1 hour after the last international arrival, mainly for rentals and pre-ordered pickups. Narita's ${NARITA_MACHINES} GPA SIM vending machines list no hours, so an eSIM installed before you fly, or a SIM pre-ordered for JAL ABC pickup, is the safe plan. Haneda is easier late: SIM machines in Terminals 1 and 2 until 24:00 and a 24-hour eSIM machine in Terminal 3. Checked ${CHECKED}.`,
   },
   {
     q: FAQ_Q_CHEAPER,
-    a: `The eSIM bought before you fly. ${SIZE_10_TEXT}; checked ${CHECKED} and ${pricesCheckedAt}. Sakura Mobile, which sells both, lists its Travel eSIM from ¥1,375 against ¥3,850 for its Travel SIM card, tax included. An eSIM installed at home connects when you switch off flight mode, with no counter hours or queue.`,
+    a: `The eSIM bought before you fly. For 7 days of unlimited data, AnyFone JAPAN's SIM sold at Haneda and Narita costs ¥${ANYFONE_7DAY_YEN.toLocaleString("en-US")}, against about ${SIMBYE_7DAY_YEN_TEXT} for Simbye's unlimited 7-day eSIM with its code and ${JW_7DAY_YEN_TEXT} for Japan Wireless's 5G unlimited 7-day eSIM. Sakura Mobile, which sells both, lists its Travel eSIM from ¥1,375 against ¥3,850 for its Travel SIM card, tax included. Checked ${CHECKED}.`,
   },
   {
     q: FAQ_Q_WHICH,
@@ -309,21 +269,6 @@ const DESCRIPTION =
   "Narita airport SIM card and Haneda airport SIM card: counters, vending machines and hours by terminal, prices from ¥3,300, and the cheaper eSIM option.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
-
-function SourceNote() {
-  return (
-    <p className={styles.bodyText} style={noteStyle}>
-      Last checked: {CHECKED_ISO}. Sources:{" "}
-      {SOURCES.map((s, i) => (
-        <span key={s.href}>
-          {i > 0 && ", "}
-          <a href={s.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-muted)" }}>{s.href}</a>
-        </span>
-      ))}
-      .
-    </p>
-  );
-}
 
 export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpdated }) {
   const url = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -446,69 +391,35 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            A <strong>Narita airport SIM card</strong> is sold in all 3 terminals before passport control, from GPA
-            vending machines and from counters such as AnyFone JAPAN and JAL ABC that are mostly open 07:00–21:00; a{" "}
-            <strong>Haneda airport SIM card</strong> comes from AnyFone JAPAN machines in Terminals 1 and 2
-            (05:00–24:00) or its Terminal 3 counter (06:00–23:00), and Haneda Terminal 3 adds a 24-hour eSIM machine,
-            while Kansai Terminal 1 has counters open 06:00–23:00 and 2 SIM machines open 24 hours. An{" "}
-            <strong>eSIM installed before you fly means no queue at all</strong>, and it is cheaper: {SIZE_10_TEXT}.
-            Airport listings and AnyFone JAPAN prices checked {CHECKED}; eSIM prices checked {pricesCheckedAt}.
+            Narita lists <strong>{NARITA_PLACES} places to buy a Narita airport SIM card</strong> or rent WiFi
+            ({NARITA_T1} in Terminal 1, {NARITA_T2} in Terminal 2, {NARITA_T3} in Terminal 3), all before passport
+            control, and most of its counters are open 07:00–21:00. After 21:00 you are down to its{" "}
+            {NARITA_MACHINES} GPA SIM vending machines (no hours listed) or an eSIM installed before you fly; a{" "}
+            <strong>Haneda airport SIM card</strong> is easier late, from AnyFone JAPAN machines in Terminals 1 and 2
+            (05:00–24:00), its Terminal 3 counter (06:00–23:00) or Terminal 3&apos;s 24-hour eSIM machine, out of{" "}
+            {HANEDA_PLACES} places on Haneda&apos;s list. For 7 days of unlimited data an airport SIM costs ¥
+            {ANYFONE_7DAY_YEN.toLocaleString("en-US")} against about {SIMBYE_7DAY_YEN_TEXT} for an eSIM bought first
+            (airport lists and prices checked {CHECKED}).
           </p>
         </section>
 
         {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; no eSIM link sat above it. */}
         <EsimQuickLine />
+        {/* R03 (14 Dec 2026): Japan Wireless eSIM + Airport Taxi for readers who have just landed. */}
+        <ArrivalQuickBlock airportTaxi />
 
         {/* The airport table, straight after the answer. */}
         <section className={styles.comparisonSection} id="by-terminal">
           <span className={styles.sectionLabel}>By terminal</span>
-          <h2 className={styles.sectionTitle}>Which Terminal Has SIM Counters and Vending Machines?</h2>
+          <h2 className={styles.sectionTitle}>Which Terminal Sells a SIM, eSIM or WiFi at Narita and Haneda?</h2>
           <p className={styles.bodyText}>
-            All of them at Narita and Kansai, and Terminals 1–3 at Haneda (Terminal 3 by counter or eSIM machine).
-            Everything is in the public area before passport control: Narita states that its SIM and rental counters
-            are only before departure passport control, and Kansai that rental services are not available beyond the
-            security checkpoint.
+            Every terminal at both airports, all before passport control: Narita lists {NARITA_PLACES} places
+            ({NARITA_T1} in Terminal 1, {NARITA_T2} in Terminal 2, {NARITA_T3} in Terminal 3) and says its counters
+            are only before departure passport control, and Haneda lists {HANEDA_PLACES}. SIM cards come from vending
+            machines and AnyFone JAPAN; eSIMs from AnyFone JAPAN and Haneda Terminal 3&apos;s eSIM GATE machine; most
+            other counters rent WiFi routers.
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["Airport", "Terminal", "Vending machine?", "Shops and counters (floor)", "Hours"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>Bottom line</td>
-                    <td style={{ fontSize: "0.85rem" }} colSpan={4}>
-                      <strong>
-                        Every terminal below sells a SIM by machine or counter, but most counters close 21:00–23:00
-                        and only KIX T1 (SIM) and Haneda T3 (eSIM) list 24-hour machines; an eSIM installed before
-                        you fly needs neither
-                      </strong>
-                    </td>
-                  </tr>
-                  {airportRows.map((row) => (
-                    <tr key={`${row.airport}-${row.terminal}`}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.airport}</td>
-                      <td style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>{row.terminal}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "190px" }}>{row.vending}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "220px" }}>{row.counters}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "150px" }}>{row.hours}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <SourceNote />
-          <p className={styles.bodyText} style={noteStyle}>
-            Narita&apos;s page carries no update date and lists no hours for its vending machines. Not every counter
-            sells a SIM as well as renting routers and phones, so check before you queue. Haneda lists no price for
-            the eSIM GATE machine.
-          </p>
+          <AirportSimTerminalTable />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>Staying in Tokyo?</strong> Plans for 3, 5, 7 and 10 days, the free Wi-Fi network names at both
             airports and how the signal holds in the subway are in the{" "}
@@ -740,9 +651,16 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Price</span>
-          <h2 className={styles.sectionTitle}>Airport SIM or eSIM — Which Is Cheaper?</h2>
+          <h2 className={styles.sectionTitle} id="haneda-vs-esim">Is It Cheaper to Buy a SIM at Haneda or an eSIM Before You Fly?</h2>
           <p className={styles.bodyText}>
-            {ESIM_CHEAPER_ALL ? "The eSIM bought before you fly, at every size below" : "The eSIM bought before you fly, at most sizes below"}: {SIZE_10_TEXT}. The airports publish no prices, so the airport column is
+            An eSIM bought before you fly: 7 days of unlimited data cost ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")}{" "}
+            on AnyFone JAPAN&apos;s SIM at Haneda or Narita, against about {SIMBYE_7DAY_YEN_TEXT} for Simbye&apos;s
+            unlimited eSIM with its code and {JW_7DAY_YEN_TEXT} for Japan Wireless&apos;s 5G unlimited eSIM, and the
+            eSIM is working when you land rather than when a counter opens.
+          </p>
+          <AirportSim7DayTable />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            {ESIM_CHEAPER_ALL ? "The same holds at every size below" : "The same holds at most sizes below"}: {SIZE_10_TEXT}. The airports publish no prices, so the airport column is
             AnyFone JAPAN&apos;s price list for its stores and vending machines at Narita and Haneda, which says those
             SIMs are not sold online.
           </p>
@@ -808,26 +726,6 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>cheapest eSIM ranking</Link>.
           </p>
 
-          {/* Booking order: Klook eSIM first, then airport-pickup SIM. */}
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>Book the eSIM before you fly:</strong> Klook&apos;s Japan eSIM runs on {klookEsim.specNetwork} and
-            is delivered as a QR code to install at home.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              {klookEsim.ctaLabel}
-            </KlookLink>
-            <a href={SIMBYE_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>Get Simbye eSIM →</a>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Phone cannot take an eSIM? Pre-order a physical SIM and collect it at the airport counter instead of
-            queueing for one.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <a href={SAKURA_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
-              Pre-order Sakura Mobile for airport pickup →
-            </a>
-          </div>
           <p className={styles.bodyText} style={noteStyle}>
             For a group, a {WIFI.name} pocket WiFi from ${WIFI.fromUsdPerDay.toFixed(2)} a day (airport counter
             pickup) can cost less per head; see{" "}
@@ -911,14 +809,20 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
 
-          <h2 className={styles.sectionTitle}>{FAQ_Q_LATE}</h2>
+          <h2 className={styles.sectionTitle} id="after-9pm">Where Can I Buy a SIM Card at Narita Airport After 9 pm?</h2>
           <p className={styles.bodyText}>
-            Your options narrow to a machine. Kansai Terminal 1&apos;s two 24-hour machines are the only round-the-clock
-            SIM-card sales on these listings, and Haneda Terminal 3&apos;s eSIM GATE machine sells eSIMs 24 hours;
-            Haneda&apos;s Terminal 1 and 2 SIM machines run until 24:00 and its Terminal 3 counters close at 23:00,
-            with a 24-hour unmanned WiFi rental in front of Mobile Center on 2F. Narita&apos;s
-            counters mostly close at 21:00, and its listing gives no hours for the vending machines. An eSIM installed
-            before you fly avoids the question.
+            Only from a vending machine, and Narita does not say when its machines close: every Narita counter
+            selling SIMs shuts at 21:00 (Rakuten Mobile at 20:00), and the {NARITA_MACHINES} GPA SIM machines in the
+            Terminal 1, 2 and 3 arrivals areas list no hours. The JAL ABC counters in the Terminal 1 (North and South
+            Wing) and Terminal 2 arrivals lobbies stay open from 06:30 to 1 hour after the last international arrival,
+            which is where a Sakura Mobile SIM or Japan Wireless router pre-ordered for pickup is handed over.
+          </p>
+          <p className={styles.bodyText}>
+            Landing at Haneda instead, the AnyFone JAPAN SIM machines in Terminals 1 and 2 run until 24:00, Terminal
+            3&apos;s counters close at 23:00, its eSIM GATE machine sells eSIMs 24 hours and a 24-hour unmanned WiFi
+            rental stands in front of Mobile Center on 2F. At Kansai, Terminal 1&apos;s GLOBAL WiFi North and JTB SIM
+            machines are open 24 hours. An eSIM installed before you fly avoids the question; the buttons are under the{" "}
+            <a href="#by-terminal" style={linkStyle}>terminal table</a>. Checked {CHECKED}.
           </p>
 
           <h2 className={styles.sectionTitle}>What If Your Phone Cannot Take an eSIM?</h2>

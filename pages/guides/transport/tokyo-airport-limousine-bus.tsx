@@ -1165,7 +1165,12 @@ export default function TokyoAirportLimousineBusPage({ updated }: { updated: Pag
             <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Narita and Haneda airport SIM card
             </Link>{" "}
-            guide lists each terminal&apos;s locations, hours and prices.
+            guide lists each terminal&apos;s locations, hours and prices. On a late flight, Narita&apos;s SIM
+            counters close at 21:00, so check what a{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#after-9pm" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Narita airport SIM card
+            </Link>{" "}
+            means after 9 pm before you queue for the bus.
           </p>
         </section>
 

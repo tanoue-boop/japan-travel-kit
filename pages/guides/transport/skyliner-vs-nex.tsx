@@ -515,7 +515,12 @@ export default function SkylinerVsNexPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/esim/japan-airport-sim-cards#narita" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Narita airport SIM card
             </Link>{" "}
-            table for each terminal&apos;s counters, floors and hours.
+            table for each terminal&apos;s counters, floors and hours. Landing after 21:00 for a late train? The{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#after-9pm" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Narita airport SIM card after 9 pm
+            </Link>{" "}
+            section lists the vending machines and the JAL ABC counters open until 1 hour after the last
+            international arrival.
           </p>
         </section>
 

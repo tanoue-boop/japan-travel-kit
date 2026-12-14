@@ -503,6 +503,8 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
             {ext(HND_WIFI_URL, "Haneda, wireless LAN")} · {ext(HND_SIM_URL, "Haneda, SIM and Wi-Fi rental")}. Screen by
             screen, the setup is in <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to set up an eSIM for Japan</Link>;
             every counter by terminal is in <Link href="/guides/esim/japan-airport-sim-cards" style={linkStyle}>Narita &amp; Haneda airport SIM cards</Link>.
+            Landing at Haneda late? The <Link href="/guides/esim/japan-airport-sim-cards#by-terminal" style={linkStyle}>Haneda airport SIM card</Link>{" "}
+            table shows the Terminal 1 and 2 SIM machines open until 24:00 and Terminal 3&apos;s 24-hour eSIM machine.
           </p>
 
           <InboundCta

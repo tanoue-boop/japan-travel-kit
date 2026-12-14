@@ -489,7 +489,10 @@ export default function NaritaToHanedaTransferPage({ updated }: { updated: PageU
             <Link href="/guides/esim/japan-airport-sim-cards#narita">Narita airport SIM card</Link> table lists each
             counter and its hours, and the{" "}
             <Link href="/guides/esim/japan-airport-sim-cards#haneda">Haneda airport SIM card</Link> section covers
-            Haneda&apos;s terminals. A group sharing one connection can pick up a rented router at a Narita or Haneda
+            Haneda&apos;s terminals. Reaching Haneda late? Its SIM machines in Terminals 1 and 2 run until 24:00
+            and Terminal 3 has a 24-hour eSIM machine, floor by floor in the{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#by-terminal">Haneda airport SIM card</Link> table. A
+            group sharing one connection can pick up a rented router at a Narita or Haneda
             counter instead — rates and counters for{" "}
             <Link href="/guides/esim/best-pocket-wifi-japan">pocket WiFi in Japan</Link> are compared company by
             company.

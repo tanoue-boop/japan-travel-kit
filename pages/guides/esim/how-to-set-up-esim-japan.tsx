@@ -488,7 +488,11 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             <Link href="/guides/esim/japan-airport-sim-cards" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Japan airport SIM cards and eSIM
             </Link>
-            . If your phone cannot take an eSIM at all, a physical SIM card or a{" "}
+            . Landing at Narita after 21:00, when its counters have closed? The{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#after-9pm" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Narita airport SIM card
+            </Link>{" "}
+            section lists what is still open. If your phone cannot take an eSIM at all, a physical SIM card or a{" "}
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>pocket Wi-Fi</Link>{" "}
             is the route.
           </p>

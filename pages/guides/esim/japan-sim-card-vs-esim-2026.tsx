@@ -787,7 +787,10 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
             <Link href="/guides/esim/japan-airport-sim-cards#narita" style={{ color: "var(--accent)", fontWeight: 600 }}>Narita airport SIM card</Link>{" "}
             and{" "}
             <Link href="/guides/esim/japan-airport-sim-cards#haneda" style={{ color: "var(--accent)", fontWeight: 600 }}>Haneda airport SIM card</Link>{" "}
-            tables list the counters and vending machines, with Kansai and their hours. Studying for longer
+            tables list the counters and vending machines, with Kansai and their hours; the{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#haneda-vs-esim" style={{ color: "var(--accent)", fontWeight: 600 }}>Haneda airport SIM card</Link>{" "}
+            price check puts 7 days of unlimited data at ¥7,150 at the airport against the eSIMs bought before you
+            fly. Studying for longer
             than 93 days? The{" "}
             <Link href="/guides/esim/japan-sim-card-for-students" style={{ color: "var(--accent)", fontWeight: 600 }}>Japan SIM card for students</Link>{" "}
             guide covers the resident monthly plan you sign once your residence card has an address.

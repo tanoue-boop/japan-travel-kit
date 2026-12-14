@@ -4,6 +4,20 @@ import KlookLink from "../../../../components/KlookLink";
 import SimbyeOffer from "../../../../components/SimbyeOffer";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
 import { EsimCtaTop } from "../../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import {
+  ANYFONE_7DAY_YEN,
+  AirportSim7DayTable,
+  AirportSimTerminalTable,
+  HANEDA_PLACES,
+  JW_7DAY_YEN_TEXT,
+  NARITA_MACHINES,
+  NARITA_PLACES,
+  NARITA_T1,
+  NARITA_T2,
+  NARITA_T3,
+  SIMBYE_7DAY_YEN_TEXT,
+} from "../../../../components/AirportSimTables";
 import styles from "../../../../styles/BestEsimJapan.module.css";
 import { seoTags } from "../../../../components/IntlSeo";
 import {
@@ -37,11 +51,15 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
  * Title: "成田机场 SIM 卡" with "羽田机场电话卡", as Simplified Chinese guides write it
  * (roafly.com/zh "成田机场 SIM 卡", haniseoul zh-CN, JAL zhcn SIM card rental page; checked
  * 6 Dec 2026).
+ *
+ * 14 Dec 2026 (jtk-20261214-R03): terminal table and 7-day price table now come from
+ * components/AirportSimTables.tsx (same rows and numbers as English); new "after 9 pm" and
+ * "Haneda SIM or eSIM before you fly" questions; airport lists re-read 14 Dec, unchanged.
  */
 
 const ROUTE = "/zh-cn/guides/esim/japan-airport-sim-cards";
 const LOCALE = "zh-cn" as const;
-const CHECKED_ISO = "2026-12-06";
+const CHECKED_ISO = "2026-12-14";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const ANYFONE_URL = "https://anyfone.jp/en/pages/japan-physical-sim";
 const SAKURA_URL = "https://p.sakuramobile.jp/idevaffiliate.php?id=486";
@@ -76,66 +94,6 @@ const SOURCES = [
   "https://www.kansai-airport.or.jp/en/service/internet/rental-wifi-sim",
 ];
 
-type AirportRow = { airport: string; terminal: string; vending: string; counters: string; hours: string };
-
-const airportRows: AirportRow[] = [
-  {
-    airport: "成田（NRT）",
-    terminal: "第1航站楼",
-    vending: "有：GPA SIM 卡自动售货机，中央大楼 1F 与南翼 1F（未列营业时间）",
-    counters: "AnyFone JAPAN、SoftBank Global Rental、J WiFi & Mobile、XCom Global、Telecomsquare（中央大楼 1F）；JAL ABC（北翼与南翼 1F）；Rakuten Mobile（中央 4F）；XCom Global、J WiFi & Mobile、Telecomsquare、JAL ABC（4F 出发层，北翼与南翼）",
-    hours: "多数 07:00–21:00；Rakuten Mobile 08:00–20:00；JAL ABC 1F 06:30 至最后一班国际航班抵达后 1 小时",
-  },
-  {
-    airport: "成田（NRT）",
-    terminal: "第2航站楼",
-    vending: "有：GPA SIM 卡自动售货机 6 台，主楼 1F 2 台、海关前 2F 4 台",
-    counters: "AnyFone JAPAN、SoftBank Global Rental、J WiFi & Mobile、JAL ABC（1F）；XCom Global、Telecomsquare（B1F）；J WiFi & Mobile、Telecomsquare、JAL ABC（3F 出发层）",
-    hours: "多数 07:00–21:00；JAL ABC 1F 06:30 至最后一班国际航班抵达后 1 小时",
-  },
-  {
-    airport: "成田（NRT）",
-    terminal: "第3航站楼",
-    vending: "有：GPA SIM 卡自动售货机，1F",
-    counters: "J WiFi & Mobile，1F",
-    hours: "07:00–21:00（自助领取 06:00–20:30）",
-  },
-  {
-    airport: "羽田（HND）",
-    terminal: "第1航站楼",
-    vending: "有：AnyFone JAPAN SIM 卡自动售货机，B1F Marketplace（北侧）",
-    counters: "未列出销售 SIM 卡的柜台（2F 有 WiFiBOX 随身 WiFi 租赁）",
-    hours: "自动售货机 05:00–24:00",
-  },
-  {
-    airport: "羽田（HND）",
-    terminal: "第2航站楼",
-    vending: "有：AnyFone JAPAN SIM 卡自动售货机，B1F 航站楼大厅（北侧）",
-    counters: "J WiFi & Mobile／GLOBAL WiFi（2F 国际到达大厅）；Mobile Center（3F 国际出发大厅）",
-    hours: "自动售货机 05:00–24:00；GLOBAL WiFi 05:45–23:00；Mobile Center 07:00–22:00",
-  },
-  {
-    airport: "羽田（HND）",
-    terminal: "第3航站楼（国际线）",
-    vending: "仅销售 eSIM：eSIM GATE 自动售货机，2F 到达大厅（未列 SIM 卡自动售货机）",
-    counters: "AnyFone JAPAN（2F 到达大厅，预付费 SIM 卡）；Mobile Center（2F 到达大厅、3F 出发大厅）；XCom Global（3F）",
-    hours: "eSIM GATE 24 小时；AnyFone 预付费 SIM 卡 06:00–23:00；Mobile Center 06:30–23:00；XCom 06:30–22:30",
-  },
-  {
-    airport: "关西（KIX）",
-    terminal: "第1航站楼",
-    vending: "有：1F 共 5 台 SIM 卡自动售货机；GLOBAL WiFi 北侧与 JTB 为 24 小时，另有 GLOBAL WiFi 中央、南侧与领取储物柜旁的售货机",
-    counters: "Sakura Mobile、Telecom Square、GLOBAL WiFi 中央与北侧（1F）",
-    hours: "自动售货机 24 小时（北侧、JTB）；Sakura Mobile、Telecom Square、GLOBAL WiFi 中央 06:00–23:00；GLOBAL WiFi 北侧 06:30–23:00",
-  },
-  {
-    airport: "关西（KIX）",
-    terminal: "第2航站楼",
-    vending: "有：GLOBAL WiFi SIM 卡自动售货机，1F（未列营业时间）",
-    counters: "GLOBAL WiFi 出发口柜台，1F",
-    hours: "07:00–21:30",
-  },
-];
 
 type CompareRow = { label: string; airport: string; pickup: string; esim: string };
 
@@ -257,7 +215,7 @@ const SIZE_10_TEXT = SIZE_10.esim
   : "AnyFone JAPAN 机场门店的 10 GB／20 天为 ¥6,600";
 
 const FAQ_Q_WHICH = "日本哪些机场能买 eSIM？";
-const FAQ_Q_LATE = "抵达时 SIM 卡柜台已关门怎么办？";
+const FAQ_Q_LATE = "晚上 9 点后在成田机场哪里能买到 SIM 卡？";
 
 const faqItems: FaqItem[] = [
   {
@@ -269,12 +227,12 @@ const faqItems: FaqItem[] = [
     a: `三座航站楼都有。羽田机场列出第1航站楼（Marketplace 北侧）与第2航站楼（航站楼大厅北侧）B1F 的 AnyFone JAPAN SIM 卡自动售货机，营业时间 05:00–24:00。国际线第3航站楼 2F 到达大厅的 AnyFone JAPAN 柜台 06:00–23:00 销售预付费 SIM 卡，Mobile Center（2F 到达大厅）营业时间 06:30–23:00，同一到达大厅内的 eSIM GATE 自动售货机 24 小时营业。核实日期：${CHECKED}。`,
   },
   {
-    q: "机场有 SIM 卡自动售货机吗？",
-    a: `有。成田三座航站楼都有 GPA SIM 卡自动售货机（第2航站楼 6 台，其中 4 台在海关前），羽田第1、第2航站楼有 AnyFone JAPAN 售货机（05:00–24:00），第3航站楼有 24 小时 eSIM 售货机，关西第1航站楼有 5 台，其中 2 台 24 小时营业。各机场都没有公布售货机价格。核实日期：${CHECKED}。`,
+    q: FAQ_Q_LATE,
+    a: `只有售卖机，而且成田没有标注售卖机的营业时间。成田柜台 21:00 关门（乐天移动 20:00），只有第 1、2 航站楼到达大厅的 JAL ABC 柜台营业到最后一班国际航班到达后 1 小时，主要办理租赁与预订取件。${NARITA_MACHINES} 台 GPA SIM 卡售卖机未标注时间，因此出发前安装 eSIM，或预订在 JAL ABC 取件的 SIM 卡最稳妥。羽田更方便：第 1、2 航站楼 SIM 卡售卖机营业到 24:00，第 3 航站楼有 24 小时 eSIM 售卖机。核实于 ${CHECKED}。`,
   },
   {
-    q: "机场 SIM 卡和 eSIM 哪个更便宜？",
-    a: `出发前买好的 eSIM。${SIZE_10_TEXT}；核实日期 ${CHECKED} 与 ${pricesCheckedAt}。同时销售这两类产品的 Sakura Mobile，旅行 eSIM ¥1,375 起，旅行 SIM 卡 ¥3,850 起（含税）。在家安装好的 eSIM 关闭飞行模式即可联网，不用赶柜台营业时间，也不用排队。`,
+    q: "在羽田买 SIM 卡和出发前买 eSIM，哪个更便宜？",
+    a: `出发前买的 eSIM。7 天不限量，羽田与成田销售的 AnyFone JAPAN SIM 卡为 ¥${ANYFONE_7DAY_YEN.toLocaleString("en-US")}，Simbye 7 天不限量 eSIM 使用优惠码约 ${SIMBYE_7DAY_YEN_TEXT}，Japan Wireless 5G 不限量 7 天 eSIM 为 ${JW_7DAY_YEN_TEXT}。同时销售两者的 Sakura Mobile，旅行 eSIM ¥1,375 起、旅行 SIM 卡 ¥3,850 起（含税）。核实于 ${CHECKED}。`,
   },
   {
     q: FAQ_Q_WHICH,
@@ -361,55 +319,21 @@ export default function ZhCnJapanAirportSimCardsPage({ updated }: { updated: Pag
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>成田机场 SIM 卡</strong>在三座航站楼的出境审查前区域都能买到，可以用 GPA 自动售货机，或在 AnyFone JAPAN、JAL ABC 等多数 07:00–21:00 营业的柜台购买；<strong>羽田机场电话卡</strong>可在第1、第2航站楼的 AnyFone JAPAN 自动售货机（05:00–24:00）或第3航站楼柜台（06:00–23:00）购买，羽田第3航站楼另有 24 小时 eSIM 售货机；关西第1航站楼的柜台营业时间为 06:00–23:00，另有 2 台 24 小时 SIM 卡售货机。<strong>出发前安装好 eSIM，完全无需排队</strong>，而且更便宜：{SIZE_10_TEXT}。机场信息与 AnyFone JAPAN 价格于 {CHECKED}核实，eSIM 价格于 {pricesCheckedAt}核实。
+            成田机场列出 {NARITA_PLACES} 处可买<strong>成田机场 SIM 卡</strong>或租 WiFi 的地点（第 1 航站楼 {NARITA_T1}、第 2 航站楼 {NARITA_T2}、第 3 航站楼 {NARITA_T3}），全部位于出境审查前区域，柜台多为 07:00–21:00 营业。21 点以后只剩未标注时间的 {NARITA_MACHINES} 台 GPA SIM 卡售卖机，或出发前安装的 eSIM；<strong>羽田机场 SIM 卡</strong>则可在第 1、2 航站楼的 AnyFone JAPAN 售卖机（05:00–24:00）、第 3 航站楼柜台（06:00–23:00）或第 3 航站楼 24 小时 eSIM 售卖机购买（羽田共列出 {HANEDA_PLACES} 处）。7 天不限量在机场买 SIM 卡要 ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")}，出发前买 eSIM 约 {SIMBYE_7DAY_YEN_TEXT}（机场信息与价格核实于 {CHECKED}）。
           </p>
         </section>
+
+        {/* R03 (14 Dec 2026): Japan Wireless eSIM + Airport Taxi for readers who have just landed. */}
+        <ArrivalQuickBlock airportTaxi />
 
         {/* The airport table, straight after the answer. */}
         <section className={styles.comparisonSection} id="by-terminal">
           <span className={styles.sectionLabel}>各航站楼</span>
-          <h2 className={styles.sectionTitle}>哪些航站楼有 SIM 卡柜台和自动售货机？</h2>
+          <h2 className={styles.sectionTitle}>成田、羽田机场哪个航站楼可以买 SIM 卡、eSIM 或租 WiFi？</h2>
           <p className={styles.bodyText}>
-            成田与关西的每座航站楼都有，羽田则是第1至第3航站楼（第3航站楼为柜台或 eSIM 售货机）。全部位于出境审查前的公共区域：成田说明其 SIM 卡与租赁柜台只设在出境审查前，关西则说明过安检后无法使用租赁服务。
+            两座机场每个航站楼都有，而且全部位于出境审查前区域：成田列出 {NARITA_PLACES} 处（第 1 航站楼 {NARITA_T1}、第 2 航站楼 {NARITA_T2}、第 3 航站楼 {NARITA_T3}），并说明柜台只设在出境审查前；羽田列出 {HANEDA_PLACES} 处。SIM 卡可在售卖机与 AnyFone JAPAN 购买，eSIM 可在 AnyFone JAPAN 与羽田第 3 航站楼 eSIM GATE 售卖机购买，其余柜台多为随身 WiFi 租赁。
           </p>
-          <div className={styles.tableWrap}>
-            <div className={styles.tableScroll}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    {["机场", "航站楼", "自动售货机", "门店与柜台（楼层）", "营业时间"].map((h) => (
-                      <th key={h}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className={styles.tdProvider}>推荐</td>
-                    <td style={{ fontSize: "0.85rem" }} colSpan={4}>
-                      <strong>
-                        下列每座航站楼都能通过售货机或柜台买到 SIM 卡，但多数柜台在 21:00–23:00 关门，只有关西第1航站楼（SIM 卡）与羽田第3航站楼（eSIM）列出 24 小时售货机；提前安装好 eSIM，就无需使用柜台或自动售货机
-                      </strong>
-                    </td>
-                  </tr>
-                  {airportRows.map((row) => (
-                    <tr key={`${row.airport}-${row.terminal}`}>
-                      <td className={styles.tdProvider} style={{ whiteSpace: "nowrap" }}>{row.airport}</td>
-                      <td style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}>{row.terminal}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "190px" }}>{row.vending}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "220px" }}>{row.counters}</td>
-                      <td style={{ fontSize: "0.85rem", minWidth: "150px" }}>{row.hours}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className={styles.bodyText} style={noteStyle}>
-            最近核实日期：{CHECKED_ISO}。资料来源：<SourceLinks hrefs={SOURCES} />。
-          </p>
-          <p className={styles.bodyText} style={noteStyle}>
-            成田的页面没有更新日期，也没有列出售货机的营业时间。并不是每个柜台除了租随身 WiFi 和手机之外也卖 SIM 卡，排队前请先确认。羽田没有列出 eSIM GATE 售货机的价格。
-          </p>
+          <AirportSimTerminalTable locale={LOCALE} />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>不想在柜台排队：</strong>出发前安装 eSIM；如果手机需要实体 SIM 卡，可以在 Klook 购买后到机场柜台领取。
           </p>
@@ -593,8 +517,12 @@ export default function ZhCnJapanAirportSimCardsPage({ updated }: { updated: Pag
         {/* Price */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>价格</span>
-          <h2 className={styles.sectionTitle}>机场 SIM 卡和 eSIM 哪个更便宜？</h2>
+          <h2 className={styles.sectionTitle}>在羽田买 SIM 卡和出发前买 eSIM，哪个更便宜？</h2>
           <p className={styles.bodyText}>
+            出发前买的 eSIM。以 7 天不限量来看，羽田、成田的 AnyFone JAPAN SIM 卡为 ¥{ANYFONE_7DAY_YEN.toLocaleString("en-US")}，Simbye 不限量 eSIM 使用优惠码约 {SIMBYE_7DAY_YEN_TEXT}，Japan Wireless 5G 不限量 eSIM 为 {JW_7DAY_YEN_TEXT}；而且 eSIM 一落地就能用，不必等柜台开门。
+          </p>
+          <AirportSim7DayTable locale={LOCALE} />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             {ESIM_CHEAPER_ALL ? "以下各档流量套餐中，提前买好的 eSIM 都更便宜" : "下列多数容量都是出发前买好的 eSIM 更便宜"}：{SIZE_10_TEXT}。机场没有公布价格，所以机场一栏采用 AnyFone JAPAN 成田、羽田门店与售货机的价目表，该价目表说明这些 SIM 卡不在网上销售。
           </p>
           <div className={styles.tableWrap}>
@@ -651,24 +579,6 @@ export default function ZhCnJapanAirportSimCardsPage({ updated }: { updated: Pag
             <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜 eSIM 排行（英文）</Link>。
           </p>
 
-          {/* Booking order: Klook eSIM first, then airport-pickup SIM. */}
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>出发前购买 eSIM：</strong>Klook 日本 eSIM 使用 SoftBank 5G（按天套餐）／IIJ（Docomo）4G LTE（总流量套餐）网络，以二维码交付，在家即可安装。
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <KlookLink href={KLOOK_ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              查看 Klook 日本 eSIM 价格 →
-            </KlookLink>
-            <a href={SIMBYE_URL} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>获取 Simbye eSIM →</a>
-          </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            手机不支持 eSIM？与其排队购买，不如预订实体 SIM 卡到机场柜台领取。
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
-            <a href={SAKURA_URL} target="_blank" rel="noopener noreferrer nofollow" className={styles.pickCta}>
-              预订 Sakura Mobile 机场领取 →
-            </a>
-          </div>
           <p className={styles.bodyText} style={noteStyle}>
             多人同行时，每天 ${WIFI.fromUsdPerDay.toFixed(2)} 起的 {WIFI.name} 随身 WiFi（机场柜台领取）人均可能更便宜；详见{" "}
             <Link href="/zh-cn/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本随身 WiFi 租赁价格与成田、羽田、关西柜台</Link>。
@@ -732,9 +642,12 @@ export default function ZhCnJapanAirportSimCardsPage({ updated }: { updated: Pag
         </section>
 
         <section className={styles.bodySection}>
-          <h2 className={styles.sectionTitle}>{FAQ_Q_LATE}</h2>
+          <h2 className={styles.sectionTitle} id="after-9pm">{FAQ_Q_LATE}</h2>
           <p className={styles.bodyText}>
-            选择只剩自动售货机。在这些机场官网中，24 小时销售 SIM 卡的只有关西第1航站楼的 2 台 24 小时售货机，羽田第3航站楼的 eSIM GATE 售货机则 24 小时销售 eSIM；羽田第1、第2航站楼的 SIM 卡售货机营业到 24:00，第3航站楼柜台 23:00 关门，2F Mobile Center 前设有 24 小时自助随身 WiFi 租赁服务。成田的柜台多数 21:00 关门，官网也没有列出售货机的营业时间。出发前装好 eSIM，就不用考虑这个问题。
+            只有售卖机，而且成田没有标注售卖机何时关闭。销售 SIM 卡的成田柜台 21:00 关门（乐天移动 20:00），第 1、2、3 航站楼到达区的 {NARITA_MACHINES} 台 GPA SIM 卡售卖机未标注营业时间。第 1 航站楼（北翼、南翼）与第 2 航站楼到达大厅的 JAL ABC 柜台营业时间为 06:30 至最后一班国际航班到达后 1 小时，预订的 Sakura Mobile SIM 卡或 Japan Wireless 随身 WiFi 就在这里领取。
+          </p>
+          <p className={styles.bodyText}>
+            若在羽田降落，第 1、2 航站楼的 AnyFone JAPAN SIM 卡售卖机营业到 24:00，第 3 航站楼柜台 23:00 关门，eSIM GATE 售卖机 24 小时销售 eSIM，2F 的 Mobile Center 门前还有 24 小时无人 WiFi 租赁。关西第 1 航站楼的 GLOBAL WiFi 北与 JTB SIM 卡售卖机 24 小时营业。出发前安装 eSIM 就不必担心（按钮在<a href="#by-terminal" style={linkStyle}>航站楼表格</a>下方）。核实于 {CHECKED}。
           </p>
 
           <h2 className={styles.sectionTitle}>手机不支持 eSIM 怎么办？</h2>

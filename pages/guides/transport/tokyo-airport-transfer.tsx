@@ -1669,8 +1669,12 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            Need mobile data before you board the train? Narita and Haneda both list SIM vending machines and
-            counters in the arrivals areas; our{" "}
+            Need mobile data before you board the train? Narita lists 33 SIM and WiFi places across its three
+            terminals, but most of its counters close at 21:00; landing later, check where to get a{" "}
+            <Link href="/guides/esim/japan-airport-sim-cards#after-9pm" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Narita airport SIM card
+            </Link>{" "}
+            after 9 pm. Narita and Haneda both list SIM vending machines and counters in the arrivals areas; our{" "}
             <Link href="/guides/esim/japan-airport-sim-cards#narita" style={{ color: "var(--accent)", fontWeight: 600 }}>
               Narita airport SIM card
             </Link>{" "}
