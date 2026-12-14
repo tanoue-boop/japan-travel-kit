@@ -510,7 +510,7 @@ export default function ZhCnJapanAirportSimCardsPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={noteStyle}>
             想按流量、网络和价格比较 eSIM 服务商，而不是按领取地点？见{" "}
             <Link href="/zh-cn/guides/esim/best-esim-japan" style={linkStyle}>日本eSIM推荐</Link>；如果不想受流量上限限制，{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>日本无限流量 eSIM（英文）</Link>比较了各套餐的每日降速门槛、网络与热点共享上限。
+            <Link href="/zh-cn/guides/esim/japan-esim-unlimited" style={linkStyle}>日本 eSIM 无限流量</Link>比较了各套餐的每日降速门槛、网络与热点共享上限。
           </p>
         </section>
 

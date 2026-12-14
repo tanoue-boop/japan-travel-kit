@@ -968,8 +968,8 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             따옴표 안의 문구는 마지막 열의 날짜에 확인한 사업자 자신의 표현을 옮긴 것입니다. Holafly는 여섯 번째
             무제한 판매처로 핫스팟으로 공유할 수 있는 데이터를 하루 1 GB로 제한합니다. 위 비교표에는 있지만, 이 사이트가 가입할 수 있는 제휴
             프로그램이 없어 여기서는 링크가 없습니다.{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
-              일본 무제한 eSIM 자세히(영어) →
+            <Link href="/ko/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
+              일본 eSIM 무제한 자세히 →
             </Link>
           </p>
         </section>
@@ -1299,7 +1299,7 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/cheapest-esim-japan", title: "일본에서 가장 싼 eSIM 2026: 저예산 추천(영어)" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 일본 리뷰 2026: 살 만할까?(영어)" },
             { href: "/ko/guides/esim/sakura-mobile-review", title: "사쿠라 모바일 후기 2026: Sakura Mobile eSIM·SIM 카드 가격, 믿을 만할까?" },
-            { href: "/guides/esim/japan-esim-unlimited", title: "일본 무제한 eSIM 추천(2026): 헤비 유저를 위한 선택(영어)" },
+            { href: "/ko/guides/esim/japan-esim-unlimited", title: "일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "일본에서 eSIM 설정하는 법(단계별)(영어)" },
             { href: "/guides/esim/japan-esim-iphone", title: "아이폰용 일본 eSIM 추천(2026): 설정과 추천(영어)" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "일본에서 Airalo vs Holafly: 어느 eSIM이 더 나을까?(영어)" },

@@ -1268,6 +1268,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม",
     thLabel: "รีวิว Sakura Mobile",
   },
+  // Added 2026-12-15 (task jtk-20261215-TR03): unlimited Japan eSIM (English page 995 GSC impressions,
+  // the untranslated eSIM page with the most). Titles lead with each market's search phrase: 일본 eSIM
+  // 무제한 (Naver / Google Korea), 日本 eSIM 吃到飽 (Taiwan / Hong Kong), 日本 eSIM 无限流量 (Singapore /
+  // Malaysia) and eSIM ญี่ปุ่น ไม่จำกัด (Thailand).
+  {
+    en: "/guides/esim/japan-esim-unlimited",
+    zhTw: "/zh-tw/guides/esim/japan-esim-unlimited",
+    zhTitle: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻",
+    zhLabel: "日本 eSIM 吃到飽",
+    zhCn: "/zh-cn/guides/esim/japan-esim-unlimited",
+    zhCnTitle: "日本 eSIM 无限流量推荐 2026：每天价格与实际降速门槛",
+    zhCnLabel: "日本 eSIM 无限流量",
+    ko: "/ko/guides/esim/japan-esim-unlimited",
+    koTitle: "일본 eSIM 무제한 추천 2026: 하루 가격과 실제 속도 제한",
+    koLabel: "일본 eSIM 무제한",
+    th: "/th/guides/esim/japan-esim-unlimited",
+    thTitle: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง",
+    thLabel: "eSIM ญี่ปุ่น ไม่จำกัด",
+  },
   // Added 2026-12-15 (task jtk-20261215-TR01): ski travel insurance, the first money-category
   // translation (English page 2,296 GSC impressions and 45 clicks in 28 days, the most clicks of any
   // untranslated page). Titles lead with each market's search phrasing: 일본 스키 여행자보험 (Naver /

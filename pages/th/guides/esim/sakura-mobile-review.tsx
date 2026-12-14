@@ -742,7 +742,7 @@ export default function ThSakuraMobileReviewPage({ updated }: { updated: PageUpd
             eSIM ท่องเที่ยวแบบไม่จำกัดใช้ 5G ของ au (KDDI) และขายโดยไม่มีการจำกัดความเร็วรายวัน แต่ฮอตสปอตมีโควตาตามระยะเวลาแพ็กเกจ
             ตั้งแต่ 2 GB สำหรับแพ็กเกจ 1–3 วัน ถึง 30 GB สำหรับแพ็กเกจ 27–31 วัน (ตรวจสอบเมื่อ {HOTSPOT_CHECKED_ISO}) การเทียบราคาและ
             เงื่อนไขการใช้งานที่เป็นธรรมกับ Simbye, Airalo, eSIM Go และ Holafly อยู่ใน{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>เทียบ eSIM ญี่ปุ่นแบบไม่จำกัด (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>เทียบ eSIM ญี่ปุ่นแบบไม่จำกัด</Link>
           </p>
           <p className={styles.bodyText}>
             สิ่งที่ควรรู้ก่อนเทียบกับเจ้าอื่น: แพ็กเกจ eSIM และซิมมาตรฐานใช้อินเทอร์เน็ตอย่างเดียว Sakura Mobile ระบุว่า &ldquo;ไม่มีเบอร์โทร

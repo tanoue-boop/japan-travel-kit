@@ -600,7 +600,7 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             最近確認：{OFFICIAL_CHECKED}（Japan Wireless）、2026-12-04（Sakura Mobile、Ninja WiFi）。資料來源：<a href={JW_RATES_SRC} {...extLink}>Japan Wireless WiFi 分享器與常見問題</a>、<a href={SAKURA_FUP_SRC} {...extLink}>Sakura Mobile 吃到飽常見問題</a>、<a href={NINJA_HOME_SRC} {...extLink}>Ninja WiFi</a>（各方案的門檻寫法不同，請確認您預訂的方案）。各 eSIM「吃到飽」的意思（每日高速上限、網路、熱點限制）請見{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>日本吃到飽 eSIM（英文）</Link>。
+            <Link href="/zh-tw/guides/esim/japan-esim-unlimited" style={linkStyle}>日本 eSIM 吃到飽</Link>。
           </p>
         </section>
 

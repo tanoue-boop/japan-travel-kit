@@ -311,6 +311,15 @@ const SEARCH_TERMS = {
   // Added 2026-12-15 (TR02): getting around Tokyo as each market searches it — 도쿄 교통 총정리 (Naver /
   // Google Korea), 東京交通攻略 (Taiwan / Hong Kong), 东京交通攻略 (Singapore / Malaysia) and
   // การเดินทางในโตเกียว (Thailand).
+  // Added 2026-12-15 (TR03): unlimited Japan eSIM as each market searches it — 일본 eSIM 무제한 (Naver /
+  // Google Korea), 日本 eSIM 吃到飽 (Taiwan / Hong Kong), 日本 eSIM 无限流量 (Singapore / Malaysia) and
+  // eSIM ญี่ปุ่น ไม่จำกัด (Thailand).
+  "/guides/esim/japan-esim-unlimited": {
+    "zh-tw": "日本 eSIM 吃到飽",
+    "zh-cn": "日本 eSIM 无限流量",
+    ko: "일본 eSIM 무제한",
+    th: "eSIM ญี่ปุ่น ไม่จำกัด",
+  },
   "/guides/transport/tokyo-transportation": {
     "zh-tw": "東京交通攻略",
     "zh-cn": "东京交通攻略",

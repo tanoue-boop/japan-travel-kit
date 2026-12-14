@@ -526,7 +526,7 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={noteStyle}>
             수령 장소가 아니라 모바일 데이터 용량, 통신망, 가격으로 eSIM 업체를 비교하려면{" "}
             <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 이심 추천</Link>을 보세요. 데이터 용량 제한 없이 쓰고 싶다면{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>일본 무제한 eSIM(영어)</Link> 페이지에서 요금제별 하루 고속 데이터 용량, 통신망, 핫스팟 한도를 비교했습니다.
+            <Link href="/ko/guides/esim/japan-esim-unlimited" style={linkStyle}>일본 eSIM 무제한</Link> 페이지에서 요금제별 하루 고속 데이터 용량, 통신망, 핫스팟 한도를 비교했습니다.
           </p>
         </section>
 

@@ -512,7 +512,7 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={noteStyle}>
             ถ้าต้องการเทียบผู้ให้บริการ eSIM จากปริมาณอินเทอร์เน็ตมือถือ เครือข่าย และราคา แทนจุดรับ ดูได้ที่{" "}
             <Link href="/th/guides/esim/best-esim-japan" style={linkStyle}>eSIM ญี่ปุ่น</Link> หากไม่ต้องการให้อินเทอร์เน็ตถูกตัดเมื่อใช้ครบตามปริมาณที่กำหนด หน้า{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>eSIM ญี่ปุ่นแบบไม่จำกัด (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/esim/japan-esim-unlimited" style={linkStyle}>eSIM ญี่ปุ่นแบบไม่จำกัด</Link>{" "}
             เทียบเกณฑ์ลดความเร็วรายวัน เครือข่าย และขีดจำกัดฮอตสปอตของแต่ละแพ็กเกจ
           </p>
         </section>

@@ -721,7 +721,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             吃到飽旅遊 eSIM 使用 au（KDDI）5G 網路，沒有每日限速，但熱點依方案天數有額度，從 1～3 天方案 2 GB 到 27～31 天方案 30 GB（
             {HOTSPOT_CHECKED_ISO} 確認）。它和 Simbye、Airalo、eSIM Go、Holafly 在價格與公平使用條件上的比較，請見{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>日本吃到飽 eSIM 比較（英文）</Link>。
+            <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>日本 eSIM 吃到飽比較</Link>。
           </p>
           <p className={styles.bodyText}>
             和其他業者比較前要先知道：標準的 eSIM 與 SIM 方案只提供數據服務。Sakura Mobile 標示為「沒有電話號碼，只有行動數據」，和 Airalo、Holafly 一樣。

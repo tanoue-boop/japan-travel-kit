@@ -598,7 +598,7 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             最近核实日期：{OFFICIAL_CHECKED}（Japan Wireless）、2026-12-04（Sakura Mobile、Ninja WiFi）。资料来源：<a href={JW_RATES_SRC} {...extLink}>Japan Wireless 随身 WiFi 与常见问题</a>、<a href={SAKURA_FUP_SRC} {...extLink}>Sakura Mobile 不限量上网常见问题</a>、<a href={NINJA_HOME_SRC} {...extLink}>Ninja WiFi</a>（各套餐的门槛写法不同，请确认你预订的套餐）。各 eSIM“不限量”的意思（每日高速上限、网络、热点限制）请看{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>日本不限量 eSIM（英文）</Link>。
+            <Link href="/zh-cn/guides/esim/japan-esim-unlimited" style={linkStyle}>日本 eSIM 无限流量</Link>。
           </p>
         </section>
 

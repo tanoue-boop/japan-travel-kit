@@ -26,6 +26,7 @@ import EsimVerdictBox from "../../../components/EsimVerdictBox";
 import EsimPromoLine from "../../../components/EsimPromoLine";
 import { isEsimPromoLive, verdictPrices } from "../../../lib/esim-verdict";
 import { JW_ESIM_PLANS_URL, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../../../lib/japan-wireless";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 const JW7 = jwEsim5g(7)!;
 const JW15 = jwEsim5g(15)!;
@@ -423,6 +424,7 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited" />
+        {hreflangLinks("/guides/esim/japan-esim-unlimited")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/esim/japan-esim-unlimited" />

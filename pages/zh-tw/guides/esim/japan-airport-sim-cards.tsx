@@ -510,7 +510,7 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
           <p className={styles.bodyText} style={noteStyle}>
             想依行動數據容量、網路與價格比較 eSIM 業者，而不是依領取地點？請見{" "}
             <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本網卡推薦</Link>；若不想受數據用量限制，{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>日本吃到飽 eSIM（英文）</Link>比較各方案的每日降速門檻、網路與熱點分享上限。
+            <Link href="/zh-tw/guides/esim/japan-esim-unlimited" style={linkStyle}>日本 eSIM 吃到飽</Link>比較各方案的每日降速門檻、網路與熱點分享上限。
           </p>
         </section>
 

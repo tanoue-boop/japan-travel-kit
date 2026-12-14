@@ -904,8 +904,8 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             引号中的内容为服务商原文的中文翻译，查阅日期见最后一列。Holafly 是第六家卖无限流量的服务商，热点每天上限 1 GB；它在上面的比较表中，但这里没有链接，
             因为本站目前没有可加入的 Holafly 推广联盟计划。{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
-              日本无限流量 eSIM 详细说明（英文）→
+            <Link href="/zh-cn/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
+              日本 eSIM 无限流量详细说明 →
             </Link>
           </p>
         </section>
@@ -1211,7 +1211,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/cheapest-esim-japan", title: "日本最便宜的 eSIM 2026：省钱首选（英文）" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本测评 2026：值得买吗？（英文）" },
             { href: "/zh-cn/guides/esim/sakura-mobile-review", title: "Sakura Mobile 日本 eSIM 评测 2026：eSIM 与 SIM 卡价格、是否可靠" },
-            { href: "/guides/esim/japan-esim-unlimited", title: "日本无限流量 eSIM 推荐（2026）：重度用户首选（英文）" },
+            { href: "/zh-cn/guides/esim/japan-esim-unlimited", title: "日本 eSIM 无限流量推荐 2026：每天价格与实际降速门槛" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "在日本设置 eSIM 的方法（分步教程）（英文）" },
             { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM 推荐（2026）：设置与推荐（英文）" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "日本旅行选 Airalo 还是 Holafly：哪款 eSIM 更合适？（英文）" },

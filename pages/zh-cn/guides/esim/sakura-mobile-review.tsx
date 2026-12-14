@@ -723,7 +723,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
           <p className={styles.bodyText}>
             它的无限流量旅行 eSIM 使用 au（KDDI）5G，没有每日速度上限，但热点有按套餐天数设定的额度，从 1–3 天套餐的 2 GB 到 27–31
             天套餐的 30 GB（{HOTSPOT_CHECKED_ISO} 查阅）。它和 Simbye、Airalo、eSIM Go、Holafly 在价格与公平使用规定上的比较，见{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>日本无限流量 eSIM 比较（英文）</Link>。
+            <Link href="/zh-cn/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>日本 eSIM 无限流量比较</Link>。
           </p>
           <p className={styles.bodyText}>
             和其他服务商比较之前要先知道：标准 eSIM 与 SIM 套餐只能上网。Sakura Mobile 把它们标为 &ldquo;没有电话号码，只能上网&rdquo;，

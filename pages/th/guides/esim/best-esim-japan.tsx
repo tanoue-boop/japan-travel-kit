@@ -926,8 +926,8 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             ข้อความในเครื่องหมายคำพูดแปลจากถ้อยคำของผู้ให้บริการเอง อ่านในวันที่ระบุในคอลัมน์สุดท้าย Holafly เป็นผู้ขาย
             แพ็กไม่จำกัดรายที่หก และจำกัดฮอตสปอตวันละ 1 GB อยู่ในตารางเปรียบเทียบด้านบน แต่ไม่มีลิงก์ที่นี่ เพราะไม่มี
             โปรแกรมพันธมิตรที่เว็บไซต์นี้เข้าร่วมได้{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
-              eSIM ไม่จำกัดสำหรับญี่ปุ่นแบบละเอียด (ภาษาอังกฤษ) →
+            <Link href="/th/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
+              eSIM ญี่ปุ่น ไม่จำกัด แบบละเอียด →
             </Link>
           </p>
         </section>
@@ -1242,7 +1242,7 @@ export default function ThBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/cheapest-esim-japan", title: "eSIM ญี่ปุ่นที่ถูกที่สุด 2026: ตัวเลือกงบประหยัด (ภาษาอังกฤษ)" },
             { href: "/guides/esim/airalo-japan-review", title: "รีวิว Airalo ญี่ปุ่น 2026: คุ้มไหม? (ภาษาอังกฤษ)" },
             { href: "/th/guides/esim/sakura-mobile-review", title: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม" },
-            { href: "/guides/esim/japan-esim-unlimited", title: "eSIM ไม่จำกัดที่ดีที่สุดสำหรับญี่ปุ่น (2026): สำหรับคนใช้หนัก (ภาษาอังกฤษ)" },
+            { href: "/th/guides/esim/japan-esim-unlimited", title: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "วิธีตั้งค่า eSIM ในญี่ปุ่น (ทีละขั้นตอน) (ภาษาอังกฤษ)" },
             { href: "/guides/esim/japan-esim-iphone", title: "eSIM ญี่ปุ่นที่ดีที่สุดบน iPhone (2026): ตั้งค่าและตัวเลือก (ภาษาอังกฤษ)" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "Airalo vs Holafly สำหรับญี่ปุ่น: eSIM ไหนชนะ? (ภาษาอังกฤษ)" },

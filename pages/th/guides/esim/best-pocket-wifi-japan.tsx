@@ -597,7 +597,7 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             ตรวจสอบข้อมูลล่าสุดเมื่อ {OFFICIAL_CHECKED} (Japan Wireless) และ 2026-12-04 (Sakura Mobile, Ninja WiFi) แหล่งข้อมูล: <a href={JW_RATES_SRC} {...extLink}>Pocket WiFi และคำถามที่พบบ่อยของ Japan Wireless</a>, <a href={SAKURA_FUP_SRC} {...extLink}>คำถามที่พบบ่อยเรื่องอินเทอร์เน็ตไม่จำกัดของ Sakura Mobile</a>, <a href={NINJA_HOME_SRC} {...extLink}>Ninja WiFi</a> (แต่ละแพ็กเกจมีเงื่อนไขการจำกัดปริมาณอินเทอร์เน็ตแตกต่างกัน จึงควรตรวจสอบเงื่อนไขของแพ็กเกจที่เลือกจอง) เงื่อนไขแพ็กเกจ eSIM แบบ &ldquo;ไม่จำกัด&rdquo; ของผู้ให้บริการแต่ละราย (ปริมาณอินเทอร์เน็ตความเร็วสูงสูงสุดต่อวัน เครือข่าย ข้อจำกัดในการแชร์อินเทอร์เน็ตผ่านฮอตสปอต) เทียบไว้ที่{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>eSIM ญี่ปุ่นแบบไม่จำกัด (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/esim/japan-esim-unlimited" style={linkStyle}>eSIM ญี่ปุ่นแบบไม่จำกัด</Link>
           </p>
         </section>
 

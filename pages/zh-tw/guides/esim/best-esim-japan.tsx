@@ -1514,8 +1514,8 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             引號內是業者自己的說法（中譯），讀取日期見最後一欄。Holafly 是提供吃到飽方案的第六家業者，熱點每天上限 1 GB；它在上面的比較表中，但這裡沒有連結，
             因為它沒有本站能加入的聯盟方案。{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
-              日本吃到飽 eSIM 詳細說明（英文）→
+            <Link href="/zh-tw/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
+              日本 eSIM 吃到飽詳細說明 →
             </Link>
           </p>
         </section>
@@ -1825,7 +1825,7 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/cheapest-esim-japan", title: "日本最便宜的 eSIM 2026：省錢首選（英文）" },
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本評測 2026：值得買嗎？（英文）" },
             { href: "/zh-tw/guides/esim/sakura-mobile-review", title: "Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？" },
-            { href: "/guides/esim/japan-esim-unlimited", title: "日本吃到飽 eSIM 推薦（2026）：重度使用者首選（英文）" },
+            { href: "/zh-tw/guides/esim/japan-esim-unlimited", title: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "在日本設定 eSIM 的方法（逐步教學）（英文）" },
             { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM 推薦（2026）：設定與推薦（英文）" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "日本用 Airalo 還是 Holafly：哪個 eSIM 勝出？（英文）" },

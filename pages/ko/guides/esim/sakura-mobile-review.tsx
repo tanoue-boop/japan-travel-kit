@@ -739,7 +739,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             무제한 여행용 eSIM은 au(KDDI) 5G 망을 쓰고 하루 속도 제한 없이 팔지만, 핫스팟에는 요금제 기간에 따라 1~3일 요금제
             2 GB부터 27~31일 요금제 30 GB까지 한도가 있습니다({HOTSPOT_CHECKED_ISO} 확인). Simbye, Airalo, eSIM Go, Holafly와 가격과
             공정 사용 기준을 비교한 내용은{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>일본 무제한 eSIM 비교(영어)</Link>에 있습니다.
+            <Link href="/ko/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>일본 eSIM 무제한 비교</Link>에 있습니다.
           </p>
           <p className={styles.bodyText}>
             다른 업체와 비교하기 전에 알아 둘 점이 있습니다. 기본 eSIM과 SIM 요금제는 데이터 전용입니다. Sakura Mobile은 이 요금제를

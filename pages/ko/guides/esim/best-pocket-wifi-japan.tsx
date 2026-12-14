@@ -664,7 +664,7 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
             <a href={SAKURA_FUP_SRC} {...extLink}>Sakura Mobile 무제한 모바일 데이터 FAQ</a>,{" "}
             <a href={NINJA_HOME_SRC} {...extLink}>Ninja WiFi</a>(요금제마다 기준이 다르게 나와 있으므로 예약하는 요금제를
             확인하세요). eSIM별 &ldquo;무제한&rdquo;의 뜻(하루 고속 데이터 한도, 통신망, 핫스팟 제한)은{" "}
-            <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>일본 무제한 eSIM(영어)</Link> 페이지에서 비교했습니다.
+            <Link href="/ko/guides/esim/japan-esim-unlimited" style={linkStyle}>일본 eSIM 무제한</Link> 페이지에서 비교했습니다.
           </p>
         </section>
 
