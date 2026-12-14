@@ -528,7 +528,11 @@ export default function TokyoItineraryWithKidsPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             Disney is about 15–20 minutes from Tokyo Station on the JR Keiyo Line, and Kamakura about an hour by
-            JR. Base yourselves at Tokyo Station, with a night in Maihama if your children need a nap break on the
+            JR. Tokyo Station is also where the{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo hop-on hop-off bus
+            </Link>{" "}
+            starts; it has no toilet on board, so plan a stop on each loop. Base yourselves at Tokyo Station, with a night in Maihama if your children need a nap break on the
             Disney day: our{" "}
             <Link href="/guides/attractions/tokyo-disney-hotels" style={{ color: "var(--text)", fontWeight: 600 }}>
               Tokyo Disney hotels guide

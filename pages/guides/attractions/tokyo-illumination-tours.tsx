@@ -677,7 +677,10 @@ export default function TokyoIlluminationsPage({ updated }: { updated: PageUpdat
             Jingu Gaien, Roppongi, Tokyo Tower and Ginza, with recorded guidance in six languages.
             A hop-on hop-off ticket is the version to buy if you want to get off at two of those
             rather than ride past all of them. Both are weather-exposed by design, so a wet forecast
-            is the one thing that argues against them.
+            is the one thing that argues against them. On the{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo hop-on hop-off bus</Link>,
+            the after-dark run is the Blue route&apos;s last loop, leaving Marunouchi at 18:10 past Tokyo
+            Tower and the Rainbow Bridge and back at 19:26.
           </p>
           <p className={styles.bodyText}>
             <strong>A guided evening</strong> solves a different problem. The join-in night tour runs

@@ -637,6 +637,10 @@ export default function TokyoChristmasItineraryPage({ updated }: { updated: Page
             Not Disney? Spend the 25th in Asakusa — a guided{" "}
             <K href={asakusaSensojiTwoHourTour.url}>Asakusa &amp; Senso-ji walk</K> takes 2 hours — then go to
             Odaiba for the bay at night, and finish at Keyakizaka or the SKYTREE on their last Christmas evening.
+            Planning a{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo bus tour</Link> instead? Hato
+            Bus&apos;s English half-days do not run on Tuesdays or Fridays from 1 to 29 December, so not on Friday the
+            25th — take the 24th, or the hop-on hop-off SKY HOP BUS, which lists no December days off.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoDisneyOneDayPassport.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

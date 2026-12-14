@@ -483,7 +483,10 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             of centres along a loop line, and each of the three big clusters — the west around
             Harajuku, Shibuya and Shinjuku, the east around Asakusa, Skytree and Toyosu, and the centre
             around Tokyo Station, Ginza and Shiba — is a full day on its own. Two days means giving one of
-            them up. The fourth and fifth days are where a day trip belongs, not the third.
+            them up. The fourth and fifth days are where a day trip belongs, not the third. If the first
+            day is a jet-lag day, a{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo bus tour</Link> shows all three
+            clusters from a seat: Hato Bus&apos;s English half-day is about 4 hours for ¥6,300.
           </p>
           <p className={styles.bodyText}>
             What this guide does differently is treat the three days as a booking problem. Most of Tokyo

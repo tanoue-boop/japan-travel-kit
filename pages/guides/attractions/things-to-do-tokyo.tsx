@@ -847,7 +847,10 @@ export default function ThingsToDoTokyoPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>Tokyo hop-on hop-off bus</Link>{" "}
             links Asakusa, Tokyo Tower, Odaiba, Shibuya and Shinjuku on three open-top routes. With only one day,
             our <Link href="/guides/attractions/tokyo-1-day-itinerary" style={linkStyle}>one day in Tokyo</Link>{" "}
-            itinerary puts these sights into three timed routes on the 24-hour ticket.
+            itinerary puts these sights into three timed routes on the 24-hour ticket. For a live English
+            guide instead, a{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour" style={linkStyle}>Tokyo bus tour</Link>{" "}
+            with Hato Bus takes in the Imperial Palace Plaza, Tokyo Tower and Senso-ji in about 4 hours for ¥6,300.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoSubwayTicket.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

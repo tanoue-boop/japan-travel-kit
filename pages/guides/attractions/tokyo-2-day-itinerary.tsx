@@ -791,7 +791,9 @@ export default function Tokyo2DayItineraryPage({ updated }: { updated: PageUpdat
             Near one of the two days, or halfway between them. Shinjuku or Shibuya puts Day 1 and its evening on
             your doorstep; Ueno or Asakusa does the same for Day 2; Tokyo Station or Ginza splits the difference.
             Our <Link href="/guides/attractions/where-to-stay-in-tokyo">where to stay in Tokyo guide</Link>{" "}
-            compares five areas in more detail.
+            compares five areas in more detail. A Tokyo Station base also puts you at the start of every{" "}
+            <Link href="/guides/attractions/tokyo-sightseeing-bus-tour">Tokyo bus tour</Link>: SKY HOP BUS leaves the
+            Marunouchi Mitsubishi Building and Hato Bus the Marunouchi South Exit.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
