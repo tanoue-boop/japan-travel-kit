@@ -7,6 +7,7 @@ import { tokyoStayAreas } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /*
  * Dec 4 I01: still 0 Google impressions; last Google crawl 10 Sep 2026. Title / H1 now name the
@@ -190,6 +191,7 @@ export default function TokyoTransportationPage({ updated }: { updated: PageUpda
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/transport/tokyo-transportation" />
+        {hreflangLinks("/guides/transport/tokyo-transportation")}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/transport/tokyo-transportation" />
         <meta property="og:description" content={DESCRIPTION} />

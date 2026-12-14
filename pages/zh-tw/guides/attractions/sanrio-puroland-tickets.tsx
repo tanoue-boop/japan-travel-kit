@@ -767,8 +767,8 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
               東京地鐵券
             </Link>
             不能用在這段路程。京王線或小田急線的車資請用 IC 卡支付；該用哪張卡，請見
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={officialLink}>
-              東京交通指南（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-transportation" style={officialLink}>
+              東京交通指南
             </Link>
             。
           </p>
@@ -871,7 +871,7 @@ export default function ZhTwSanrioPurolandTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/tokyo-tower-tickets", title: "東京鐵塔門票（2026）：價格、主展望台與頂層展望台（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京自由行景點（2026）：必去景點哪些要先訂票、哪些可以現場去" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通指南：地鐵、JR 與周遊券，每天花費比較（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
           ]}
         />
 

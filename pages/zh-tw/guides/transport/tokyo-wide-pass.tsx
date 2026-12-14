@@ -838,8 +838,8 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR東京廣域周遊券使用條件</a>。適用範圍與排除項目於
             {CHECKED}首次從 JR 東日本周遊券頁面與使用條件確認；隼號、小町號與東海道的排除條件於{FARE_CHECKED}再次確認。JR
             東日本官方列出的周遊券適用目的地是河口湖、草津、日光、伊豆、GALA湯澤與輕井澤；確切的邊界車站在官方路線圖上，若您的一日遊目的地接近適用範圍的邊界，請先查看官方路線圖。周遊券不包含的市區交通，請見
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={textLink}>
-              東京交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-transportation" style={textLink}>
+              東京交通攻略
             </Link>
             與
             <Link href="/zh-tw/guides/transport/ic-cards-japan" style={textLink}>
@@ -1289,7 +1289,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             { href: "/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "河口湖一日遊 2026：東京到河口湖交通，巴士、富士回遊或一日遊行程" },
             { href: "/guides/attractions/nikko-day-trip", title: "東京出發日光一日遊（2026）：交通、費用與是否參加行程（英文）" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "東京出發輕井澤一日遊（2026）：新幹線時間與行程比較（英文）" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/transport/tokyo-airport-transfer", title: "成田機場到東京市區交通（2026）：Skyliner、N'EX 與利木津巴士比較" },
             { href: "/zh-tw/guides/attractions/hakone-free-pass", title: "箱根周遊券 2026：新宿出發票價與是否划算" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },

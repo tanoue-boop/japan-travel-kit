@@ -603,8 +603,8 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             交通很簡單。依官方交通資訊，搭百合海鷗線至台場海濱公園站後，步行約 2 分鐘即可抵達，或搭臨海線到東京電訊港站步行約 5 分鐘。從新橋到台場海濱公園站約 13 分鐘、從東京站經新橋約 23 分鐘、從豐洲約 18 分鐘；搭臨海線從澀谷、新宿、池袋分別約 18、23、29 分鐘。園方建議遊客搭乘大眾運輸工具。以上資訊皆於 {CHECKED} 查核。{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={linkStyle}>
-              東京交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-transportation" style={linkStyle}>
+              東京交通攻略
             </Link>
             說明搭乘百合海鷗線與臨海線時如何使用 IC 卡及周遊卡，而這兩條路線都不適用{" "}
             <Link href="/zh-tw/guides/attractions/tokyo-subway-ticket" style={linkStyle}>
@@ -726,7 +726,7 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京 3 天行程（2026）：要買什麼票、依什麼順序（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京必做清單：哪些要提前購票、哪些可以直接去" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
           ]}
         />
 

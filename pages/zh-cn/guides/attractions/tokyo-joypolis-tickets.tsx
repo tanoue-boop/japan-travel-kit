@@ -601,8 +601,8 @@ export default function ZhCnTokyoJoypolisTicketsPage({ updated }: { updated: Pag
           </p>
           <p className={styles.bodyText}>
             交通很简单。官方交通页标明乘百合海鸥号到台场海滨公园站步行约 2 分钟，或乘临海线到东京电讯港站步行约 5 分钟。到台场海滨公园站，从新桥出发约 13 分钟、从东京站经新桥约 23 分钟、从丰洲约 18 分钟；乘临海线从涩谷、新宿、池袋出发分别约需 18、23、29 分钟。园方建议游客乘坐公共交通前往。以上信息均于 {CHECKED} 核实。{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={linkStyle}>
-              东京交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-transportation" style={linkStyle}>
+              东京交通攻略
             </Link>
             介绍如何用 IC 卡及交通周游券搭乘百合海鸥号和临海线。请特别注意，{" "}
             <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket" style={linkStyle}>
@@ -724,7 +724,7 @@ export default function ZhCnTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 日游攻略（2026）：购票建议及游览顺序（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必玩清单：哪些要提前购票、哪些可以直接去" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
           ]}
         />
 

@@ -978,7 +978,7 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
             交通方面最簡單：東京晴空塔就位於東京晴空塔站與押上站上方，而押上是地鐵站——所以如果你帶著
             <Link href="/zh-tw/guides/attractions/tokyo-subway-ticket">東京地鐵券</Link>，
             前往晴空塔的地鐵也包含在內。東京地下鐵與都營兩個路網怎麼搭配，請看我們的
-            <Link href="/guides/transport/tokyo-transportation">東京交通指南（英文）</Link>。
+            <Link href="/zh-tw/guides/transport/tokyo-transportation">東京交通指南</Link>。
             在東京搭地鐵、查詢路線時，都需要用手機上網，網卡的選法見{" "}
             <Link href="/zh-tw/guides/esim/best-esim-japan">日本eSIM推薦</Link>（Klook 網卡與 6 家價格比較）。
           </p>

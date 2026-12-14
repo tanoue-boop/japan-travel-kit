@@ -1181,8 +1181,8 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             不管選哪一座，都請先規劃路線——從東京市中心前往度假區需要搭一段電車。我們的{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
-              東京交通攻略（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
+              東京交通攻略
             </Link>{" "}
             整理了去那裡會用到的電車、地鐵與 IC 卡。
           </p>
@@ -1302,7 +1302,7 @@ export default function ZhTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京哈利波特影城門票 2026：價格、套票與購票方式" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
             { href: "/zh-tw/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 門票 2026：票價、時間與預約方式" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通全攻略（2026）：電車、地鐵與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },
             { href: "/zh-tw/guides/attractions/usj-tickets-express-pass", title: "環球影城快速通關 2026：種類、價錢、購買方式" },
             { href: "/guides/attractions/sumo-tokyo-tickets", title: "東京看相撲（2026）：本場所門票與晨間練習（英文）" },

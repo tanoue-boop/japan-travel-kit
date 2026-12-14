@@ -596,8 +596,8 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
               東京住宿區域指南（英文）
             </Link>
             比較了適合住宿的地區；如果您還不熟悉東京交通，
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              東京交通指南（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-transportation" style={linkStyle}>
+              東京交通指南
             </Link>
             介紹電車、地鐵及 IC 卡的基本使用方式。
           </p>
@@ -616,7 +616,7 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/guides/attractions/akihabara-anime-tour", title: "秋葉原動漫導覽（2026）：導覽行程、店家營業時間與交通方式（英文）" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通指南（2026）：電車、地鐵與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京必去景點：哪些要先購票、哪些可以直接去" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "東京武士與忍者體驗（2026）：該訂哪一種（英文）" },
             { href: "/guides/attractions/tokyo-food-tour", title: "東京美食導覽（2026）：推薦區域及參加導覽的好處（英文）" },

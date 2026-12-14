@@ -598,8 +598,8 @@ export default function ThTokyoJoypolisTicketsPage({ updated }: { updated: PageU
           </p>
           <p className={styles.bodyText}>
             การเดินทางไม่ยาก หน้าการเดินทางของผู้ให้บริการระบุสาย Yurikamome ไปสถานีโอไดบะไคฮินโคเอ็น เดินประมาณ 2 นาที หรือสาย Rinkai ไปสถานีโตเกียวเทเลพอร์ต ประมาณ 5 นาที จากชิมบาชิถึงโอไดบะไคฮินโคเอ็นประมาณ 13 นาที จากสถานีโตเกียวผ่านชิมบาชิประมาณ 23 นาที จากโทโยสุประมาณ 18 นาที ส่วนชิบุยะ ชินจูกุ และอิเคบุกุโระ ประมาณ 18, 23 และ 29 นาทีด้วยสาย Rinkai ทางสวนสนุกขอความร่วมมือให้เดินทางด้วยขนส่งสาธารณะ ทั้งหมดตรวจสอบเมื่อ {CHECKED}{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={linkStyle}>
-              คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-transportation" style={linkStyle}>
+              คู่มือการเดินทางในโตเกียว
             </Link>{" "}
             อธิบายการใช้สาย Yurikamome และ Rinkai กับบัตร IC และพาส และควรรู้ว่า{" "}
             <Link href="/th/guides/attractions/tokyo-subway-ticket" style={linkStyle}>
@@ -721,7 +721,7 @@ export default function ThTokyoJoypolisTicketsPage({ updated }: { updated: PageU
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): จองอะไร ตามลำดับไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "สิ่งที่ต้องทำในโตเกียว (2026): จองล่วงหน้าหรือเดินเข้าได้เลย (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000" },
-            { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
           ]}
         />
 

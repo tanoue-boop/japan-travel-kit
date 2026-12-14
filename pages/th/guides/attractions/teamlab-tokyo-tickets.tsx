@@ -353,7 +353,7 @@ export default function ThTeamLabTokyoPage({ updated }: { updated: PageUpdated }
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
             { href: "/th/guides/attractions/teamlab-kyoto-tickets", title: "ตั๋ว teamLab Biovortex Kyoto: ราคา ¥3,800 เวลาเปิด" },
             { href: "/guides/attractions/teamlab-fukuoka-tickets", title: "ตั๋ว teamLab Fukuoka 2026: ราคา เวลาเปิด และการจอง (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
           ]}
         />
       </div>

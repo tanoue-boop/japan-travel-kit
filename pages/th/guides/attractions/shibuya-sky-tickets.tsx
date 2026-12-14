@@ -847,7 +847,7 @@ export default function ThShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: 24 ชม. ¥1,000, 48 ชม. ¥1,500, 72 ชม. ¥2,000" },
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets 2026 ราคา เวลา" },
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
-            { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/guides/attractions", title: "เที่ยวญี่ปุ่นที่อื่นอีก (ภาษาอังกฤษ) →" },
             { href: "/th/guides/attractions/tokyo-disney-tickets", title: "ตั๋วดิสนีย์แลนด์โตเกียว (2026): บัตรระบุวัน และเลือกแลนด์หรือซี" },
             { href: "/guides/attractions/sumo-tokyo-tickets", title: "ซูโม่ในโตเกียว (2026): ตั๋วการแข่งขัน vs ชมซ้อมตอนเช้า (ภาษาอังกฤษ)" },

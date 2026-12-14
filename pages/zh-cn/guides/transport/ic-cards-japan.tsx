@@ -935,8 +935,8 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
               大阪地铁一日券攻略
             </Link>{" "}
             完整计算了是否划算；{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              东京交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-transportation" style={linkStyle}>
+              东京交通攻略
             </Link>{" "}
             计算一天用交通卡坐东京地铁、都营与 JR 的费用，以及何时适合坐巴士或出租车；{" "}
             <Link href="/guides/transport" style={linkStyle}>
@@ -1107,7 +1107,7 @@ export default function ZhCnIcCardsJapanPage({ updated }: { updated: PageUpdated
         <Related
           items={[
             { href: "/guides/money/contactless-payment-japan", title: "日本可以使用非接触式支付银行卡吗？地铁、JR 与商店（英文）" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略：地铁、JR 与通票的每日花费（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/zh-cn/guides/transport/osaka-metro-pass", title: "大阪地铁一日券 2026：¥820 划算吗？vs 大阪周游卡" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：日本旅行买 JR Pass 划算吗？（英文）" },

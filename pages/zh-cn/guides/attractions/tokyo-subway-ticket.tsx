@@ -795,7 +795,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <p className={styles.bodyText}>
             只乘 JR 的区间，请用 Suica 或 PASMO 支付单程车费；该选哪一张，请看
             <Link href="/zh-cn/guides/transport/ic-cards-japan">Suica 与 PASMO 比较</Link>。很多 JR 车站附近都有步行可达的地铁站，付 JR 车费前，先用地图 App 查地铁路线。如果你的行程以山手线而不是地铁为主，
-            <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>说明了 JR、东京Metro 与都营如何分工。
+            <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通攻略</Link>说明了 JR、东京Metro 与都营如何分工。
           </p>
         </section>
 
@@ -846,7 +846,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             东京Metro、都营与 JR 如何分工，以及什么情况下 IC 卡比通票划算，请看
-            <Link href="/guides/transport/tokyo-transportation">东京交通费用攻略（英文）</Link>与
+            <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通费用攻略</Link>与
             <Link href="/zh-cn/guides/transport/ic-cards-japan">日本 IC 卡攻略</Link>。如果从成田或羽田入境，
             <Link href="/zh-cn/guides/transport/tokyo-airport-transfer">成田机场到东京交通</Link>攻略整理了从机场前往市区的路线，其中几种交通方式可与这款通票组合购买。
           </p>
@@ -892,7 +892,7 @@ export default function ZhCnTokyoSubwayTicketPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京 3 天行程（2026）：该预订什么、按什么顺序（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京自由行景点（2026）：必去景点哪些要先订票、哪些可以现场去" },
             { href: "/zh-cn/guides/attractions/tokyo-go-kart", title: "东京卡丁车 2026：价格、国际驾照与路线" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/tokyo-skytree-tickets", title: "东京晴空塔门票（2026）：票价、350 米与 450 米观景台怎么选" },
             { href: "/zh-cn/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 区别与怎么选" },
             { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利·波特影城门票 2026：价格、套票与购票方式" },

@@ -1004,8 +1004,8 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             ไม่ว่าจะเลือกสวนไหน ควรวางแผนเส้นทางไว้ก่อน — รีสอร์ทอยู่ห่างจากใจกลางโตเกียว ต้องเดินทางด้วยรถไฟ{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
-              ไกด์การเดินทางในโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
+              ไกด์การเดินทางในโตเกียว
             </Link>
             {" "}ของเราอธิบายรถไฟ รถไฟใต้ดิน และบัตร IC ที่คุณจะใช้เดินทางไปที่นั่น
           </p>
@@ -1119,7 +1119,7 @@ export default function ThTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets 2026 ราคา เวลา" },
-            { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/guides/attractions", title: "กิจกรรมอื่น ๆ ในญี่ปุ่น (ภาษาอังกฤษ) →" },
             { href: "/th/guides/attractions/usj-tickets-express-pass", title: "บัตร USJ และ Express Pass USJ (2026): ควรซื้อแบบไหน" },
             { href: "/guides/attractions/sumo-tokyo-tickets", title: "ซูโม่ในโตเกียว (2026): ตั๋วการแข่งขัน vs ดูซ้อมตอนเช้า (ภาษาอังกฤษ)" },

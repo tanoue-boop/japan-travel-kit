@@ -797,7 +797,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} จาก <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">เงื่อนไขการใช้ JR TOKYO Wide Pass</a> ตรวจสอบพื้นที่ใช้งานและข้อยกเว้นครั้งแรกจากหน้าข้อมูลพาสและเงื่อนไขการใช้งานของ JR East เมื่อ {CHECKED} ส่วนข้อยกเว้น Hayabusa, Komachi และสายโทไกโดตรวจสอบอีกครั้งเมื่อ {FARE_CHECKED} จุดหมายปลายทางที่ JR East ระบุว่าเดินทางไปได้ด้วยพาสนี้ ได้แก่ ทะเลสาบคาวากุจิโกะ คุซัตสึ นิกโก้ อิซุ GALA Yuzawa และคารุอิซาวะ สถานีที่อยู่บริเวณขอบเขตพื้นที่ที่ใช้พาสได้ระบุไว้ในแผนที่อย่างเป็นทางการ หากจุดหมายปลายทางอยู่ใกล้ขอบเขตพื้นที่ที่ใช้พาสได้ ควรเปิดดูแผนที่ดังกล่าว สำหรับการเดินทางในเมืองที่พาสใช้ไม่ได้ ดู <Link href="/guides/transport/tokyo-transportation" style={textLink}>คู่มือการเดินทางในโตเกียว</Link> และ <Link href="/th/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>บัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} จาก <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">เงื่อนไขการใช้ JR TOKYO Wide Pass</a> ตรวจสอบพื้นที่ใช้งานและข้อยกเว้นครั้งแรกจากหน้าข้อมูลพาสและเงื่อนไขการใช้งานของ JR East เมื่อ {CHECKED} ส่วนข้อยกเว้น Hayabusa, Komachi และสายโทไกโดตรวจสอบอีกครั้งเมื่อ {FARE_CHECKED} จุดหมายปลายทางที่ JR East ระบุว่าเดินทางไปได้ด้วยพาสนี้ ได้แก่ ทะเลสาบคาวากุจิโกะ คุซัตสึ นิกโก้ อิซุ GALA Yuzawa และคารุอิซาวะ สถานีที่อยู่บริเวณขอบเขตพื้นที่ที่ใช้พาสได้ระบุไว้ในแผนที่อย่างเป็นทางการ หากจุดหมายปลายทางอยู่ใกล้ขอบเขตพื้นที่ที่ใช้พาสได้ ควรเปิดดูแผนที่ดังกล่าว สำหรับการเดินทางในเมืองที่พาสใช้ไม่ได้ ดู <Link href="/th/guides/transport/tokyo-transportation" style={textLink}>คู่มือการเดินทางในโตเกียว</Link> และ <Link href="/th/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>บัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
           </p>
         </section>
 
@@ -1116,7 +1116,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/th/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "คาวากุจิโกะ เช้าเย็นกลับ 2026: รถบัส รถไฟ" },
             { href: "/guides/attractions/nikko-day-trip", title: "เที่ยวนิกโก้จากโตเกียว (2026): การเดินทาง ค่าใช้จ่าย และควรไปทัวร์ไหม (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "เที่ยวคารุอิซาวะจากโตเกียว (2026): เวลาชินคันเซ็น และทัวร์หรือเที่ยวเอง (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "คู่มือการเดินทางจากสนามบินในโตเกียว (2026): นาริตะและฮาเนดะเข้าเมือง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/hakone-free-pass", title: "Hakone Free Pass 2026: ราคา คุ้มไหม" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },

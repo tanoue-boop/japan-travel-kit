@@ -386,7 +386,7 @@ export default function CnMtFujiDayTourPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             铁路方面——周游券到底值不值得买，以及部分行程的新干线返程怎么搭配——请看我们的{" "}
             <Link href="/guides/transport/jr-pass-guide">JR Pass 攻略（英文）</Link>和{" "}
-            <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通攻略</Link>。
           </p>
         </section>
 
@@ -417,7 +417,7 @@ export default function CnMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：价格、值不值得与购买方式（英文）" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
           ]}
         />
 

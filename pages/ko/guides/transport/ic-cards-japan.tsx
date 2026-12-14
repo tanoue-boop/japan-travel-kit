@@ -1019,8 +1019,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
               오사카 메트로 1일권 가이드
             </Link>
             에서 몇 번 타야 이득인지 자세히 계산했고,{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              도쿄 교통 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-transportation" style={linkStyle}>
+              도쿄 교통 가이드
             </Link>
             는 도쿄 메트로, 도에이, JR을 교통카드로 타는 하루 비용과 버스나 택시가 맞는 경우를,{" "}
             <Link href="/guides/transport" style={linkStyle}>
@@ -1220,7 +1220,7 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
         <Related
           items={[
             { href: "/guides/money/contactless-payment-japan", title: "일본에서 비접촉식 결제 카드를 쓸 수 있을까? 지하철, JR, 매장(영어)" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드: 지하철, JR, 패스의 하루 비용(영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
             { href: "/ko/guides/transport/osaka-metro-pass", title: "오사카 메트로 1일권 2026: ¥820 vs 주유패스" },
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 내 여행에 맞을까(영어)" },

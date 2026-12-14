@@ -767,8 +767,8 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
               东京地铁通票
             </Link>{" "}
             不能用于这段行程。京王线或小田急线的车费请用 IC 卡支付；用哪张卡可以看{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={officialLink}>
-              东京交通指南（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-transportation" style={officialLink}>
+              东京交通指南
             </Link>
             。
           </p>
@@ -871,7 +871,7 @@ export default function ZhCnSanrioPurolandTicketsPage({ updated }: { updated: Pa
             { href: "/guides/attractions/tokyo-tower-tickets", title: "东京塔门票（2026）：价格、Main Deck 与 Top Deck（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京自由行景点（2026）：必去景点哪些要先订票、哪些可以现场去" },
             { href: "/zh-cn/guides/attractions/tokyo-subway-ticket", title: "东京地铁通票 2026：24/48/72小时价格 ¥1,000起" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通指南（2026）：电车、地铁与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
           ]}
         />
 

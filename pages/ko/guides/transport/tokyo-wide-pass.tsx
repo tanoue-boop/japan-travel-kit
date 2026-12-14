@@ -858,8 +858,8 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             조건은 {FARE_CHECKED}에 다시 확인했습니다. JR 동일본이 이 패스로 갈 수 있는 곳으로 직접 소개하는 곳은 가와구치코,
             구사쓰, 닛코, 이즈, 갈라유자와, 가루이자와입니다. 정확한 경계역은 공식 노선도에 표시되어 있으니, 당일치기 목적지가
             이용 범위 끝에 가깝다면 공식 노선도를 확인하세요. 패스로 탈 수 없는 시내 교통은{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={textLink}>
-              도쿄 교통 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-transportation" style={textLink}>
+              도쿄 교통 가이드
             </Link>
             와{" "}
             <Link href="/ko/guides/transport/ic-cards-japan" style={textLink}>
@@ -1345,7 +1345,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             { href: "/ko/guides/attractions/kawaguchiko-day-trip-from-tokyo", title: "가와구치코 당일치기 2026: 가는 법, 버스, 기차, 투어" },
             { href: "/guides/attractions/nikko-day-trip", title: "도쿄 출발 닛코 당일치기(2026): 가는 법, 비용, 투어 여부(영어)" },
             { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(2026): 신칸센 시간과 투어 비교(영어)" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드(영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/guides/transport/tokyo-airport-transfer", title: "도쿄 공항 이동 가이드(2026): 나리타, 하네다에서 시내로(영어)" },
             { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스(하코네패스) 2026: 가격·구매·예약" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },

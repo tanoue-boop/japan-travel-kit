@@ -592,7 +592,8 @@ export default function ThSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             เมื่อเข้าเมืองแล้ว ตั๋วรถไฟสนามบินทั้งสองแบบใช้กับรถไฟใต้ดิน Tokyo Metro และ Toei ไม่ได้{" "}
             <Link href="/th/guides/attractions/tokyo-subway-ticket" style={linkStyle}>คู่มือ Tokyo Subway Ticket</Link> คำนวณว่าตั๋ว 24/48/72 ชั่วโมงเริ่มคุ้มเมื่อไร และ{" "}
-            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>แผนเที่ยวโตเกียว 3 วัน (ภาษาอังกฤษ)</Link> เริ่มได้จากทั้งฝั่งตะวันออกและตะวันตกของเมือง
+            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>แผนเที่ยวโตเกียว 3 วัน (ภาษาอังกฤษ)</Link> เริ่มได้จากทั้งฝั่งตะวันออกและตะวันตกของเมือง ส่วนการเลือกรถไฟใต้ดิน JR หรือบัตรโดยสาร IC ในเมืองและค่าเดินทางต่อวัน ดูได้ที่{" "}
+            <Link href="/th/guides/transport/tokyo-transportation" style={linkStyle}>การเดินทางในโตเกียว</Link>
           </p>
         </section>
 

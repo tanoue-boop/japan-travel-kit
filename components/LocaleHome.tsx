@@ -209,6 +209,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/transport/osaka-airport-transfer",
           "/zh-tw/guides/transport/haruka-vs-nankai-rapit",
           "/zh-tw/guides/transport/skyliner-vs-nex",
+          "/zh-tw/guides/transport/tokyo-transportation",
           "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
           "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-tw/guides/transport/tokyo-to-osaka-night-bus",
@@ -338,6 +339,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "HARUKA 與南海 Rapi:t 比較：去京都搭 HARUKA（¥2,700，約 75 分鐘），去難波搭 Rapi:t（¥1,410，最快 34 分鐘）；天王寺 ¥1,600，大阪與新大阪 ¥1,900。JR Pass 只能搭 HARUKA，HARUKA 單程票須在出發前購買。",
       "/zh-tw/guides/transport/skyliner-vs-nex":
         "Skyliner vs 成田特快（N'EX）比較：到上野搭京成 Skyliner（¥2,580，41 分鐘，線上 ¥2,310），到東京車站、新宿、澀谷、橫濱搭 N'EX（東京 ¥3,140、53 分鐘，新宿 ¥3,330）。JR Pass 只能搭 N'EX，來回 ¥4,500 與 ¥5,200 比較。",
+      "/zh-tw/guides/transport/tokyo-transportation":
+        "東京交通攻略：用 Suica 交通卡每天搭 4 次約 ¥620～¥840，JR ¥155 起、東京Metro ¥178 起。72 小時東京地鐵券每天 ¥667 但不能搭 JR，都營巴士 ¥210，計程車 ¥500 起。",
       "/zh-tw/guides/transport/sapporo-to-niseko-transfer":
         "滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":
@@ -506,6 +509,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/transport/osaka-airport-transfer",
           "/zh-cn/guides/transport/haruka-vs-nankai-rapit",
           "/zh-cn/guides/transport/skyliner-vs-nex",
+          "/zh-cn/guides/transport/tokyo-transportation",
           "/zh-cn/guides/transport/sapporo-to-niseko-transfer",
           "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
           "/zh-cn/guides/transport/tokyo-to-osaka-night-bus",
@@ -635,6 +639,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "HARUKA 与南海 Rapi:t 比较：去京都乘 HARUKA（¥2,700，约 75 分钟），去难波乘 Rapi:t（¥1,410，最快 34 分钟）；天王寺 ¥1,600，大阪与新大阪 ¥1,900。JR Pass 只能乘 HARUKA，HARUKA 单程票须在出发前购买。",
       "/zh-cn/guides/transport/skyliner-vs-nex":
         "Skyliner 和成田特快（N'EX）比较：去上野乘京成 Skyliner（¥2,580，41 分钟，网上 ¥2,310），去东京站、新宿、涩谷、横滨乘 N'EX（东京 ¥3,140、53 分钟，新宿 ¥3,330）。JR Pass 只能乘坐 N'EX，往返 ¥4,500 与 ¥5,200 比较。",
+      "/zh-cn/guides/transport/tokyo-transportation":
+        "东京交通攻略：用 Suica 交通卡每天乘坐 4 次约 ¥620～¥840，JR ¥155 起、东京Metro ¥178 起。72 小时东京地铁通票每天 ¥667 但不能乘坐 JR，都营巴士 ¥210，出租车 ¥500 起。",
       "/zh-cn/guides/transport/sapporo-to-niseko-transfer":
         "滑雪巴士从札幌站 ¥6,000、3 小时 6 分到 Hirafu 各酒店站，可放滑雪装备；中央巴士高速二世谷号到俱知安 ¥2,320、无需预约。JR 经小樽换乘、新千岁机场直达巴士与包车比较。",
       "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen":
@@ -806,6 +812,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/haruka-vs-nankai-rapit",
           "/ko/guides/transport/skyliner-vs-nex",
+          "/ko/guides/transport/tokyo-transportation",
           "/ko/guides/transport/sapporo-to-niseko-transfer",
           "/ko/guides/transport/tokyo-to-osaka-shinkansen",
           "/ko/guides/transport/tokyo-to-osaka-night-bus",
@@ -856,6 +863,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "교토는 하루카(¥2,700, 약 75분), 난바는 라피트(¥1,410, 최단 34분). 덴노지 ¥1,600, 오사카역과 신오사카 ¥1,900, JR 패스는 하루카만 이용 가능하며 HARUKA 편도 티켓은 출국 전에 구매해야 합니다.",
       "/ko/guides/transport/skyliner-vs-nex":
         "우에노는 스카이라이너(¥2,580, 41분, 온라인 ¥2,310), 도쿄역, 신주쿠, 시부야, 요코하마는 N'EX(도쿄 ¥3,140, 53분, 신주쿠 ¥3,330). JR 패스는 N'EX만 이용 가능하며 왕복 ¥4,500과 ¥5,200도 비교했습니다.",
+      "/ko/guides/transport/tokyo-transportation":
+        "도쿄 교통 총정리: Suica 교통카드로 하루 4회 타면 약 ¥620~¥840이며 JR은 ¥155, 도쿄 메트로는 ¥178부터입니다. 72시간 도쿄 서브웨이 티켓은 하루 ¥667이지만 JR은 탈 수 없고, 도에이 버스는 ¥210, 택시는 ¥500부터입니다.",
       "/ko/guides/transport/sapporo-to-niseko-transfer":
         "스키 버스는 삿포로역에서 히라후 호텔 정류장까지 ¥6,000, 3시간 6분이며 스키를 실을 수 있습니다. 주오버스 고속 니세코호는 굿찬까지 ¥2,320이고 예약이 필요 없습니다. 오타루 환승 JR, 신치토세 공항 직행 버스, 전용 차량도 비교했습니다.",
       "/ko/guides/transport/kyoto-to-tokyo-shinkansen":
@@ -1088,6 +1097,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/haruka-vs-nankai-rapit",
           "/th/guides/transport/skyliner-vs-nex",
+          "/th/guides/transport/tokyo-transportation",
           "/th/guides/transport/sapporo-to-niseko-transfer",
           "/th/guides/transport/tokyo-to-osaka-shinkansen",
           "/th/guides/transport/tokyo-to-osaka-night-bus",
@@ -1138,6 +1148,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ไปเกียวโตนั่ง HARUKA (¥2,700 ประมาณ 75 นาที) ไปนัมบะนั่ง Rapi:t (¥1,410 เร็วสุด 34 นาที) เทนโนจิ ¥1,600 โอซาก้าและชินโอซาก้า ¥1,900 JR Pass ใช้ได้เฉพาะ HARUKA และ HARUKA One-way Ticket ต้องซื้อก่อนเดินทาง",
       "/th/guides/transport/skyliner-vs-nex":
         "ไปอุเอโนะนั่ง Skyliner (¥2,580 41 นาที ออนไลน์ ¥2,310) ไปสถานีโตเกียว ชินจูกุ ชิบุยะ โยโกฮาม่านั่ง N'EX (โตเกียว ¥3,140 53 นาที ชินจูกุ ¥3,330) JR Pass ใช้ได้เฉพาะ N'EX และเทียบตั๋วไป-กลับ ¥4,500 กับ ¥5,200",
+      "/th/guides/transport/tokyo-transportation":
+        "การเดินทางในโตเกียวด้วยบัตร Suica วันละ 4 เที่ยวประมาณ ¥620–¥840 JR เริ่ม ¥155 โตเกียวเมโทรเริ่ม ¥178 Tokyo Subway Ticket 72 ชั่วโมงตกวันละ ¥667 แต่ใช้กับ JR ไม่ได้ รถบัสโทเออิ ¥210 แท็กซี่เริ่ม ¥500",
       "/th/guides/transport/sapporo-to-niseko-transfer":
         "รถบัสสกีจากสถานีซัปโปโรถึงจุดจอดตามโรงแรมใน Hirafu ¥6,000 ใช้เวลา 3 ชม. 6 นาที ขนอุปกรณ์สกีได้ Kosoku Niseko-go ของ Chuo Bus ไปคุจจัง ¥2,320 ไม่ต้องจอง เทียบรถไฟ JR ที่เปลี่ยนขบวนที่โอตารุ รถบัสตรงจากสนามบินนิวชิโตเสะ และรถส่วนตัว",
       "/th/guides/transport/kyoto-to-tokyo-shinkansen":

@@ -800,8 +800,8 @@ export default function KoSanrioPurolandTicketsPage({ updated }: { updated: Page
               도쿄 서브웨이 티켓
             </Link>
             은 이 구간에 사용할 수 없습니다. 게이오선이나 오다큐선 운임은 IC 카드로 결제하세요. 어떤 카드를 쓰면 되는지는{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={officialLink}>
-              도쿄 교통 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-transportation" style={officialLink}>
+              도쿄 교통 가이드
             </Link>
             에 정리했습니다.
           </p>
@@ -908,7 +908,7 @@ export default function KoSanrioPurolandTicketsPage({ updated }: { updated: Page
             { href: "/guides/attractions/tokyo-tower-tickets", title: "도쿄 타워 입장권(2026): 가격, 메인 덱과 톱 덱 (영어)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 사전 예매가 필요한 곳과 예약 없이 방문할 수 있는 곳 (영어)" },
             { href: "/ko/guides/attractions/tokyo-subway-ticket", title: "도쿄 서브웨이 티켓 2026: 24/48/72시간 가격 ¥1,000~" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드 (영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
           ]}
         />
 

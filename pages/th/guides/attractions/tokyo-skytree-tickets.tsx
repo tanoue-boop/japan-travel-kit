@@ -925,7 +925,7 @@ export default function ThTokyoSkytreePage({ updated }: { updated: PageUpdated }
             จึงใช้{" "}
             <Link href="/th/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket</Link>{" "}
             ได้ถ้าคุณมีอยู่แล้ว ส่วน{" "}
-            <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว</Link>{" "}
             อธิบายว่าเครือข่าย Metro และ Toei เชื่อมกันอย่างไร
           </p>
         </section>

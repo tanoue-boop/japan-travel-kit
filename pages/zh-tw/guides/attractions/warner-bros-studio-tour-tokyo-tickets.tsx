@@ -902,7 +902,7 @@ export default function ZhTwWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             新宿路線搭的是地下鐵路線都營大江戶線，所以持有
             <Link href="/zh-tw/guides/attractions/tokyo-subway-ticket">東京地鐵乘車券</Link>即可使用。西武池袋線屬於私鐵，不能使用。各路線由哪家公司營運，請見
-            <Link href="/guides/transport/tokyo-transportation">東京交通攻略（英文）</Link>。入住大江戶線沿線的飯店，即可不需轉車直達影城；
+            <Link href="/zh-tw/guides/transport/tokyo-transportation">東京交通攻略</Link>。入住大江戶線沿線的飯店，即可不需轉車直達影城；
             <Link href="/guides/attractions/where-to-stay-in-tokyo">東京住宿區域攻略（英文）</Link>比較了包括新宿在內的主要住宿區域。
           </p>
         </section>

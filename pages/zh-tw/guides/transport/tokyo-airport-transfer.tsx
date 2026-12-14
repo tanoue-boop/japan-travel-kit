@@ -1055,7 +1055,7 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             還沒訂飯店？那這張表就反過來用：想讓抵達過程更輕鬆，訂房前就先決定機場交通方式——進城後各條路線怎麼串連，
             請看{" "}
-            <Link href="/guides/transport/tokyo-transportation">東京交通指南（英文）</Link>；短天數的行程實際上多半在
+            <Link href="/zh-tw/guides/transport/tokyo-transportation">東京交通指南</Link>；短天數的行程實際上多半在
             山手線的哪一側，請看{" "}
             <Link href="/guides/attractions/tokyo-3-day-itinerary">東京 3 天行程（英文）</Link>。
           </p>
@@ -1435,7 +1435,7 @@ export default function ZhTokyoAirportTransferPage({ updated }: { updated: PageU
           items={[
             { href: "/guides/attractions/where-to-stay-in-tokyo", title: "東京住宿區域指南（2026）：依路線與機場比較最佳區域（英文）" },
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "東京機場利木津巴士（2026）：成田與羽田的車資、時間與站點（英文）" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通指南 2026：電車、地鐵與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/attractions/tokyo-subway-ticket", title: "東京地鐵券 2026：24/48/72小時價格 ¥1,000起" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 指南 2026：去日本旅遊值得買嗎？（英文）" },
             { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },

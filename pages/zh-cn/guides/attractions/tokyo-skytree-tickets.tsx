@@ -968,7 +968,7 @@ export default function CnTokyoSkytreePage({ updated }: { updated: PageUpdated }
             前往晴空塔的交通最简单：塔就建在东京晴空塔站和押上站上方，而押上是地铁站——所以如果你有
             <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket">东京地铁通票</Link>，
             前往晴空塔的地铁线路也在通票适用范围内。东京地铁与都营地铁怎么衔接，请看我们的
-            <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>。
+            <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通攻略</Link>。
           </p>
         </section>
 

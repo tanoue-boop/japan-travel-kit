@@ -938,7 +938,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
             可使用{" "}
             <Link href="/zh-cn/guides/transport/ic-cards-japan">Suica、Pasmo 等交通卡</Link>
             刷卡进出站，前往两站都无需额外规划交通——
-            <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>有更详细的线路说明。
+            <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通攻略</Link>有更详细的线路说明。
           </p>
         </section>
 
@@ -954,7 +954,7 @@ export default function CnTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/zh-cn/guides/attractions/tokyo-joypolis-tickets", title: "东京JOYPOLIS门票 2026：价格、通票与营业时间" },
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票（2026）：票价、时间与预约方式" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与交通卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
           ]}
         />

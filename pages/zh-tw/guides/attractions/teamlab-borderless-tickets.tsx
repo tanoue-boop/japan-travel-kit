@@ -933,7 +933,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             用{" "}
             <Link href="/zh-tw/guides/transport/ic-cards-japan">Suica 或 Pasmo 等 IC 卡</Link>{" "}
             刷卡進出，兩站都不需要特別規劃——
-            <Link href="/guides/transport/tokyo-transportation">東京交通攻略（英文）</Link>有更詳細的路線說明。
+            <Link href="/zh-tw/guides/transport/tokyo-transportation">東京交通攻略</Link>有更詳細的路線說明。
             入場時出示電子票需要網路，網卡怎麼選請看{" "}
             <Link href="/zh-tw/guides/esim/best-esim-japan">日本eSIM推薦</Link>。
           </p>
@@ -951,7 +951,7 @@ export default function ZhTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/tokyo-joypolis-tickets", title: "東京 Joypolis 門票（2026）：通行證票價、營業時間與身高限制（英文）" },
             { href: "/zh-tw/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 門票 2026：票價、時間與預約方式" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
-            { href: "/guides/transport/tokyo-transportation", title: "東京交通攻略（2026）：電車、地鐵與 IC 卡（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/attractions", title: "日本景點門票攻略（2026）：官方票價、預約方式與一日遊 →" },
           ]}
         />

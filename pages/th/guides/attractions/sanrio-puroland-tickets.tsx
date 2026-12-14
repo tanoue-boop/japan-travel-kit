@@ -766,8 +766,8 @@ export default function ThSanrioPurolandTicketsPage({ updated }: { updated: Page
               Tokyo Subway Ticket
             </Link>{" "}
             กับเส้นทางนี้ไม่ได้ จ่ายค่าโดยสารสาย Keio หรือ Odakyu ด้วยบัตร IC ส่วนควรใช้บัตรไหนดูได้ใน{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={officialLink}>
-              คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-transportation" style={officialLink}>
+              คู่มือการเดินทางในโตเกียว
             </Link>
           </p>
         </section>
@@ -869,7 +869,7 @@ export default function ThSanrioPurolandTicketsPage({ updated }: { updated: Page
             { href: "/guides/attractions/tokyo-tower-tickets", title: "ตั๋วโตเกียวทาวเวอร์ (2026): ราคา Main Deck กับ Top Deck (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "เที่ยวโตเกียว (2026): ที่ไหนต้องจองก่อน ที่ไหนเดินเข้าได้เลย (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: ราคา 24/48/72 ชม. ¥1,000–¥2,000" },
-            { href: "/guides/transport/tokyo-transportation", title: "คู่มือการเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
           ]}
         />
 

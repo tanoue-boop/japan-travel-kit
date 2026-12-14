@@ -308,6 +308,15 @@ const SEARCH_TERMS = {
   // 나리타 익스프레스 (Naver / Google Korea), Skyliner vs 成田特快 (Taiwan / Hong Kong), Skyliner 和成田特快
   // (Singapore / Malaysia) and เดินทางจากสนามบินนาริตะเข้าโตเกียว (the Thai title also leads with
   // "Skyliner หรือ N'EX", but React escapes the apostrophe in the built <title>, so that term is not used here).
+  // Added 2026-12-15 (TR02): getting around Tokyo as each market searches it — 도쿄 교통 총정리 (Naver /
+  // Google Korea), 東京交通攻略 (Taiwan / Hong Kong), 东京交通攻略 (Singapore / Malaysia) and
+  // การเดินทางในโตเกียว (Thailand).
+  "/guides/transport/tokyo-transportation": {
+    "zh-tw": "東京交通攻略",
+    "zh-cn": "东京交通攻略",
+    ko: "도쿄 교통 총정리",
+    th: "การเดินทางในโตเกียว",
+  },
   "/guides/transport/skyliner-vs-nex": {
     "zh-tw": "Skyliner vs 成田特快",
     "zh-cn": "Skyliner 和成田特快",

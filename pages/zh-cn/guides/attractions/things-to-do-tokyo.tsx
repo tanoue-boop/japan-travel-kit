@@ -853,7 +853,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "东京武士与忍者体验（2026）：该订哪一种（英文）" },
             { href: "/guides/attractions/nikko-day-trip", title: "从东京出发的日光一日游（2026）：交通、花费与要不要跟团（英文）" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡一次看懂（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "涩谷SKY 门票（2026）：票价、最佳时段与预约方式" },
           ]}
         />

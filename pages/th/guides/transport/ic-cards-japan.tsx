@@ -934,8 +934,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
               คู่มือตั๋วรถไฟใต้ดินโอซาก้า 1 วัน
             </Link>{" "}
             มีรายละเอียดการคำนวณจุดคุ้มทุน{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-transportation" style={linkStyle}>
+              คู่มือการเดินทางในโตเกียว
             </Link>{" "}
             คำนวณค่าเดินทางต่อวันเมื่อใช้บัตร IC กับ Tokyo Metro, Toei และ JR และบอกว่าเมื่อไรควรนั่งรถบัสหรือแท็กซี่ ส่วน{" "}
             <Link href="/guides/transport" style={linkStyle}>
@@ -1106,7 +1106,7 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
         <Related
           items={[
             { href: "/guides/money/contactless-payment-japan", title: "แตะบัตรจ่ายเงินในญี่ปุ่นได้ไหม: รถไฟใต้ดิน JR และร้านค้า (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว: รถไฟใต้ดิน JR และพาส ค่าใช้จ่ายต่อวัน (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/th/guides/attractions/tokyo-subway-ticket", title: "Tokyo Subway Ticket 2026: พาส 24/48/72 ชม. ราคา ¥1,000–¥2,000" },
             { href: "/th/guides/transport/osaka-metro-pass", title: "ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน ¥820 คุ้มไหม" },
             { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: คุ้มสำหรับทริปญี่ปุ่นไหม (ภาษาอังกฤษ)" },

@@ -1545,6 +1545,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Skyliner หรือ N'EX เปรียบเทียบ 2026: เดินทางจากสนามบินนาริตะเข้าโตเกียว ราคาและเวลา",
     thLabel: "Skyliner หรือ N'EX",
   },
+  // Added 2026-12-15 (task jtk-20261215-TR02): how to get around Tokyo, the untranslated transport page with
+  // the most impressions (2,620 in 28 days) and the entry point to the translated tokyo-subway-ticket,
+  // ic-cards-japan, skyliner-vs-nex and tokyo-wide-pass editions. Titles lead with each market's phrase:
+  // 도쿄 교통 총정리 (Naver / Google Korea), 東京交通攻略 (Taiwan / Hong Kong), 东京交通攻略 (Singapore /
+  // Malaysia) and การเดินทางในโตเกียว (Thailand).
+  {
+    en: "/guides/transport/tokyo-transportation",
+    zhTw: "/zh-tw/guides/transport/tokyo-transportation",
+    zhTitle: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較",
+    zhLabel: "東京交通攻略",
+    zhCn: "/zh-cn/guides/transport/tokyo-transportation",
+    zhCnTitle: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较",
+    zhCnLabel: "东京交通攻略",
+    ko: "/ko/guides/transport/tokyo-transportation",
+    koTitle: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비",
+    koLabel: "도쿄 교통 총정리",
+    th: "/th/guides/transport/tokyo-transportation",
+    thTitle: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน",
+    thLabel: "การเดินทางในโตเกียว",
+  },
   // Added 2026-12-10 (task jtk-20261209-TR01): Tokyo to Osaka night bus — a Klook sale on 8 Dec from
   // this page. Titles lead with the trip as each market's guides write it: 도쿄 오사카 야간버스
   // (livejapan.com/ko a2000311, interpark tna titles), 東京到大阪夜行巴士 (livejapan.com/zh-tw a2000311,

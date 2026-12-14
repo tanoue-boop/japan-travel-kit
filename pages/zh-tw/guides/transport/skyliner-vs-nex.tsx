@@ -591,7 +591,8 @@ export default function ZhTwSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             進入市區後，兩種機場車票都不能搭東京 Metro 或都營地鐵。{" "}
             <Link href="/zh-tw/guides/attractions/tokyo-subway-ticket" style={linkStyle}>東京地鐵券指南</Link>算出 24／48／72 小時券何時划算，{" "}
-            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>東京 3 天行程（英文）</Link>則從東京東側或西側出發都適用。
+            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>東京 3 天行程（英文）</Link>則從東京東側或西側出發都適用。市區內該搭地鐵、JR 還是用交通卡，以及每天的交通費，請看
+            <Link href="/zh-tw/guides/transport/tokyo-transportation" style={linkStyle}>東京交通攻略</Link>。
           </p>
         </section>
 

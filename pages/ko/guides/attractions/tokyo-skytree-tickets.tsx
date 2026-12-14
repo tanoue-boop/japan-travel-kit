@@ -965,7 +965,7 @@ export default function KoTokyoSkytreePage({ updated }: { updated: PageUpdated }
             찾아가는 방법도 간단합니다. 타워는 도쿄 스카이트리역과 오시아게역 바로 위에 있고, 오시아게역은 지하철역이므로{" "}
             <Link href="/ko/guides/attractions/tokyo-subway-ticket">도쿄 서브웨이 티켓</Link>을 갖고 있다면
             그대로 쓸 수 있습니다. 도쿄메트로와 도에이 노선이 어떻게 연결되는지는{" "}
-            <Link href="/guides/transport/tokyo-transportation">도쿄 교통 가이드(영어)</Link>에서 다룹니다.
+            <Link href="/ko/guides/transport/tokyo-transportation">도쿄 교통 가이드</Link>에서 다룹니다.
             이동 중 지도 확인과 환승 검색에 필요한 데이터는{" "}
             <Link href="/ko/guides/esim/best-esim-japan">일본 이심 추천</Link>에서 eSIM 6곳의 가격과 통신사를
             비교해 고를 수 있습니다.

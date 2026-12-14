@@ -591,7 +591,8 @@ export default function ZhCnSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             进入市区后，两种机场车票都不能乘坐东京 Metro 或都营地铁。{" "}
             <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket" style={linkStyle}>东京地铁通票指南</Link>算出 24／48／72 小时通票什么时候划算，{" "}
-            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>东京 3 天行程（英文）</Link>从东京东部或西部出发都适用。
+            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>东京 3 天行程（英文）</Link>从东京东部或西部出发都适用。市区内该坐地铁、JR 还是用交通卡，以及每天的交通费，请看
+            <Link href="/zh-cn/guides/transport/tokyo-transportation" style={linkStyle}>东京交通攻略</Link>。
           </p>
         </section>
 

@@ -589,7 +589,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             一張{" "}
             <Link href="/zh-tw/guides/transport/ic-cards-japan">Suica 或 PASMO 等 IC 卡</Link>{" "}
             就能搭有樂町線與百合海鷗號兩段——如果你對豐洲不熟，{" "}
-            <Link href="/guides/transport/tokyo-transportation">我們的東京交通攻略（英文）</Link>{" "}
+            <Link href="/zh-tw/guides/transport/tokyo-transportation">我們的東京交通攻略</Link>{" "}
             有各路線的說明。
           </p>
         </section>
@@ -620,7 +620,7 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/zh-tw/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "東京哈利波特影城門票 2026：價格、套票與購票方式" },
             { href: "/zh-tw/guides/attractions/teamlab-borderless-tickets", title: "teamLab 無界 門票（2026）：票價、時段預約與購票管道" },
             { href: "/zh-tw/guides/attractions/shibuya-sky-tickets", title: "澀谷 SKY 門票 2026｜價格・預約時間・夕陽時段" },
-            { href: "/guides/transport/tokyo-transportation", title: "Getting Around Tokyo (2026): Trains, Subway & IC Cards Explained（英文）" },
+            { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },
           ]}
         />

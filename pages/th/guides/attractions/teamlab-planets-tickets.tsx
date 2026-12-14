@@ -565,7 +565,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             <Link href="/th/guides/transport/ic-cards-japan">บัตร IC อย่าง Suica หรือ PASMO</Link>{" "}
             ใช้ได้ทั้งช่วงสายยูรากุโจและยูริคาโมเมะ —{" "}
-            <Link href="/guides/transport/tokyo-transportation">ไกด์การเดินทางในโตเกียวของเรา (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว</Link>{" "}
             อธิบายสายรถไฟถ้าคุณยังไม่คุ้นกับโทโยสุ
           </p>
         </section>
@@ -596,7 +596,7 @@ export default function ThTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/th/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "ตั๋ว Warner Bros. Studio Tour Tokyo 2026: ราคา แพ็กเกจ แฮร์รี่ พอตเตอร์ โตเกียว" },
             { href: "/th/guides/attractions/teamlab-borderless-tickets", title: "ตั๋ว teamLab Borderless (2026): ราคา รอบเวลา และช่องทางซื้อ" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
-            { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/th/guides/transport/ic-cards-japan", title: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026" },
           ]}
         />

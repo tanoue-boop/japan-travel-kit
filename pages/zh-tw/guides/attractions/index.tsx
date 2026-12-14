@@ -142,6 +142,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/osaka-airport-transfer",
       "/zh-tw/guides/transport/haruka-vs-nankai-rapit",
       "/zh-tw/guides/transport/skyliner-vs-nex",
+      "/zh-tw/guides/transport/tokyo-transportation",
       "/zh-tw/guides/transport/sapporo-to-niseko-transfer",
       "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
       "/zh-tw/guides/transport/tokyo-to-osaka-night-bus",
@@ -259,6 +260,8 @@ const BLURBS: Record<string, string> = {
     "HARUKA 與南海 Rapi:t 比較：去京都搭 HARUKA（¥2,700，約 75 分鐘），去難波搭 Rapi:t（¥1,410，最快 34 分鐘）；天王寺 ¥1,600，大阪與新大阪 ¥1,900。JR Pass 只能搭 HARUKA，HARUKA 單程票須在出發前購買。",
   "/zh-tw/guides/transport/skyliner-vs-nex":
     "Skyliner vs 成田特快（N'EX）比較：到上野搭京成 Skyliner（¥2,580，41 分鐘，線上 ¥2,310），到東京車站、新宿、澀谷、橫濱搭 N'EX（東京 ¥3,140、53 分鐘，新宿 ¥3,330）。JR Pass 只能搭 N'EX，來回 ¥4,500 與 ¥5,200 比較。",
+  "/zh-tw/guides/transport/tokyo-transportation":
+    "東京交通攻略：用 Suica 交通卡每天搭 4 次約 ¥620～¥840，JR ¥155 起、東京Metro ¥178 起。72 小時東京地鐵券每天 ¥667 但不能搭 JR，都營巴士 ¥210，計程車 ¥500 起。",
   "/zh-tw/guides/transport/sapporo-to-niseko-transfer":
     "札幌到二世谷：滑雪巴士從札幌站 ¥6,000、3 小時 6 分到 Hirafu 各飯店站，可載雪具；中央巴士高速二世谷號到俱知安 ¥2,320、免預約。JR 經小樽轉車、新千歲機場直達巴士與包車比較。",
   "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen":

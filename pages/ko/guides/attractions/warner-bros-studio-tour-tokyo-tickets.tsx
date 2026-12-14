@@ -961,7 +961,7 @@ export default function KoWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
             신주쿠 경로는 지하철 노선인 도에이 오에도선이므로{" "}
             <Link href="/ko/guides/attractions/tokyo-subway-ticket">도쿄 서브웨이 티켓</Link>을 가지고 있다면 사용할 수 있습니다.
             세이부 이케부쿠로선은 사철이라 사용할 수 없습니다. 어느 회사가 어느 노선을 운행하는지는{" "}
-            <Link href="/guides/transport/tokyo-transportation">도쿄 교통 가이드(영어)</Link>에서 설명합니다. 오에도선 역 주변 호텔에 숙박하면 열차 한 번으로 갈 수 있으며,{" "}
+            <Link href="/ko/guides/transport/tokyo-transportation">도쿄 교통 가이드</Link>에서 설명합니다. 오에도선 역 주변 호텔에 숙박하면 열차 한 번으로 갈 수 있으며,{" "}
             <Link href="/guides/attractions/where-to-stay-in-tokyo">도쿄 숙박 지역 가이드(영어)</Link>에서 신주쿠를 포함한 주요
             숙박 지역을 비교했습니다.
           </p>

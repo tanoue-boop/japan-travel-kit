@@ -367,7 +367,7 @@ export default function KoMtFujiDayTourPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             철도 쪽, 즉 패스를 살 필요가 있는지와 일부 투어의 신칸센 귀환 옵션을 어떻게 활용할지는{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR 패스 가이드(영어)</Link>와{" "}
-            <Link href="/guides/transport/tokyo-transportation" hrefLang="en" style={textLink}>도쿄 교통 가이드(영어)</Link>를 보세요.
+            <Link href="/ko/guides/transport/tokyo-transportation" style={textLink}>도쿄 교통 가이드</Link>를 보세요.
           </p>
         </section>
 
@@ -408,7 +408,7 @@ export default function KoMtFujiDayTourPage({ updated }: { updated: PageUpdated 
             { href: "/guides/transport/jr-pass-guide", title: "JR 패스 가이드 2026: 가격, 살 만한지, 구매 방법 (영어)" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 예약(2026): 티켓 가격, 추천 시간대, 예약 방법" },
             { href: "/ko/guides/attractions/hakone-free-pass", title: "하코네 프리패스 가격 2026: 신주쿠 2·3일권, 살 만할까?" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드: 지하철, JR, 패스와 하루 비용 (영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
           ]}
         />
 

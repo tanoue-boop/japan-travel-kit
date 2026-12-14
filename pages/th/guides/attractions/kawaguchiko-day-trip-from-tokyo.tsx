@@ -588,7 +588,7 @@ export default function ThKawaguchikoDayTripFromTokyoPage({ updated }: { updated
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "แผนเที่ยวโตเกียว 3 วัน (2026): ควรจองอะไรและจองตามลำดับใด (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "เที่ยวโตเกียว (2026): ที่ไหนควรจองล่วงหน้า ที่ไหนไปได้เลย (ภาษาอังกฤษ)" },
             { href: "/guides/transport/jr-pass-guide", title: "คู่มือ JR Pass 2026: ราคา คุ้มไหม และวิธีซื้อ (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/th", title: "ดูคู่มือเที่ยวญี่ปุ่นทั้งหมด" },
           ]}
         />

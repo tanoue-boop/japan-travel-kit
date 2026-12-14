@@ -646,8 +646,8 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
               도쿄 숙소 지역 가이드(영어)
             </Link>
             에서 묵을 지역을 비교했고, 도쿄 대중교통이 아직 익숙하지 않다면{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              도쿄 교통 가이드(영어)
+            <Link href="/ko/guides/transport/tokyo-transportation" style={linkStyle}>
+              도쿄 교통 가이드
             </Link>
             에서 열차, 지하철, IC 카드의 기본을 설명합니다.
           </p>
@@ -666,7 +666,7 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
         <Related
           items={[
             { href: "/guides/attractions/akihabara-anime-tour", title: "아키하바라 애니메이션 투어(2026): 가이드 투어, 상점 영업시간, 가는 방법(영어)" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 열차, 지하철, IC 카드(영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 미리 예약할 곳과 바로 갈 수 있는 곳(영어)" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "도쿄 사무라이·닌자 체험(2026): 어떤 체험을 예약할까(영어)" },
             { href: "/guides/attractions/tokyo-food-tour", title: "도쿄 푸드 투어(2026): 추천 지역과 투어 내용(영어)" },

@@ -969,8 +969,8 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
             不管选哪一座，都请先规划路线——从东京市中心前往度假区需要乘坐一段电车。我们的{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
-              东京交通攻略（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-transportation" style={{ color: "var(--red)", fontWeight: 600 }}>
+              东京交通攻略
             </Link>{" "}
             整理了去那里会用到的电车、地铁与 IC 卡。
           </p>
@@ -1080,7 +1080,7 @@ export default function CnTokyoDisneyTicketsPage({ updated }: { updated: PageUpd
             { href: "/zh-cn/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "东京哈利波特影城门票 2026：价格、套票与购票方式" },
             { href: "/zh-cn/guides/attractions/shibuya-sky-tickets", title: "SHIBUYA SKY（涩谷天空）门票（2026）：票价、最佳时段与预约方式" },
             { href: "/zh-cn/guides/attractions/teamlab-planets-tickets", title: "teamLab Planets 门票（2026）：票价、时间与预约方式" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通全攻略（2026）：电车、地铁与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions", title: "日本景点门票攻略（2026）：官方票价、预约方式与一日游 →" },
             { href: "/zh-cn/guides/attractions/usj-tickets-express-pass", title: "日本环球影城门票与快速通行证（2026）：该买哪一种" },
             { href: "/guides/attractions/sumo-tokyo-tickets", title: "东京看相扑（2026）：大相扑正式比赛门票与晨练参观（英文）" },

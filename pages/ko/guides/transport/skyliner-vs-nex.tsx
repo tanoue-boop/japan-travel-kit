@@ -591,7 +591,8 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             시내에 도착한 뒤에는 두 공항 티켓 모두 도쿄 메트로와 도에이 지하철에 사용할 수 없습니다.{" "}
             <Link href="/ko/guides/attractions/tokyo-subway-ticket" style={linkStyle}>도쿄 서브웨이 티켓 가이드</Link>에서 24·48·72시간권이 언제 더 저렴한지 계산하고,{" "}
-            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>도쿄 3일 일정(영어)</Link>은 도쿄 동쪽과 서쪽 어디에서 시작해도 쓸 수 있습니다.
+            <Link href="/guides/attractions/tokyo-3-day-itinerary" style={linkStyle}>도쿄 3일 일정(영어)</Link>은 도쿄 동쪽과 서쪽 어디에서 시작해도 쓸 수 있습니다. 시내에서 지하철, JR, 교통카드 중 무엇을 쓸지와 하루 교통비는{" "}
+            <Link href="/ko/guides/transport/tokyo-transportation" style={linkStyle}>도쿄 교통 총정리</Link>에서 비교했습니다.
           </p>
         </section>
 

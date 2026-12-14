@@ -968,7 +968,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
           <p className={styles.bodyText}>
             <Link href="/ko/guides/transport/ic-cards-japan">스이카나 파스모 같은 IC 카드</Link>로 개찰구를
             통과하면 두 역 모두 별도로 준비할 것이 없습니다. 노선에 대한 자세한 내용은{" "}
-            <Link href="/guides/transport/tokyo-transportation">도쿄 교통 가이드(영어)</Link>에 있습니다.
+            <Link href="/ko/guides/transport/tokyo-transportation">도쿄 교통 가이드</Link>에 있습니다.
           </p>
         </section>
 
@@ -986,7 +986,7 @@ export default function KoTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/ko/guides/attractions/teamlab-planets-tickets", title: "팀랩 플래닛 예약 2026: 티켓 가격, 운영 시간, 가는 법" },
             { href: "/ko/guides/attractions/teamlab-tokyo-tickets", title: "팀랩 플래닛 보더리스 비교: 도쿄 팀랩 티켓 어디를 예약할까" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 티켓 예약 2026: 가격·예약 오픈·일몰 시간" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 전철, 지하철, IC 카드(영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/guides/attractions", title: "일본의 더 많은 즐길 거리(영어) →" },
           ]}
         />

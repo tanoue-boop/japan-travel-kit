@@ -593,7 +593,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             <Link href="/ko/guides/transport/ic-cards-japan">스이카(Suica)나 파스모(PASMO) 교통카드</Link>로 유라쿠초선과
             유리카모메선 구간 모두 탈 수 있고, 도요스가 처음이라면{" "}
-            <Link href="/guides/transport/tokyo-transportation">도쿄 교통 가이드(영어)</Link>에서 노선을 설명합니다.
+            <Link href="/ko/guides/transport/tokyo-transportation">도쿄 교통 가이드</Link>에서 노선을 설명합니다.
           </p>
         </section>
 
@@ -623,7 +623,7 @@ export default function KoTeamLabPlanetsPage({ updated }: { updated: PageUpdated
             { href: "/ko/guides/attractions/warner-bros-studio-tour-tokyo-tickets", title: "도쿄 해리포터 스튜디오 티켓 2026: 가격, 예매 방법, 패키지" },
             { href: "/ko/guides/attractions/teamlab-borderless-tickets", title: "팀랩 보더리스 티켓(2026): 가격, 지정 시간 입장, 구매 경로" },
             { href: "/ko/guides/attractions/shibuya-sky-tickets", title: "시부야 스카이 티켓 예약 2026: 가격·예약 오픈·일몰 시간" },
-            { href: "/guides/transport/tokyo-transportation", title: "도쿄 교통 가이드(2026): 전철, 지하철, IC 카드(영어)" },
+            { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/ko/guides/transport/ic-cards-japan", title: "일본 교통카드 2026: Suica, PASMO, ICOCA, TOICA 차이와 추천" },
           ]}
         />

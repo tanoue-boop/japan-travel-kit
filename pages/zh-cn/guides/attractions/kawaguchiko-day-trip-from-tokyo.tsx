@@ -587,7 +587,7 @@ export default function ZhCnKawaguchikoDayTripFromTokyoPage({ updated }: { updat
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "东京三天行程（2026）：要订什么、按什么顺序（英文）" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必去景点 2026：11个景点门票价格与预约清单" },
             { href: "/guides/transport/jr-pass-guide", title: "JR Pass 攻略（2026）：价格、是否划算与购买方式（英文）" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通攻略（2026）：电车、地铁与 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
           ]}
         />
 

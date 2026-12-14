@@ -897,7 +897,7 @@ export default function ThWarnerBrosStudioTourTokyoTicketsPage({ updated }: { up
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             เส้นทางจากชินจูกุใช้รถไฟใต้ดินโทเอสายโอเอโดะ ซึ่งเป็นรถไฟใต้ดิน จึงใช้{" "}
             <Link href="/th/guides/attractions/tokyo-subway-ticket">Tokyo Subway Ticket</Link> ได้ถ้ามีอยู่แล้ว รถไฟเซบุสายอิเคบุคุโระเป็นรถไฟเอกชน ใช้ไม่ได้{" "}
-            <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link> อธิบายว่าผู้ให้บริการแต่ละรายเดินรถสายไหน ถ้าพักโรงแรมใกล้เส้นทางรถไฟสายโอเอโดะ จะนั่งขบวนเดียวถึง{" "}
+            <Link href="/th/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว</Link> อธิบายว่าผู้ให้บริการแต่ละรายเดินรถสายไหน ถ้าพักโรงแรมใกล้เส้นทางรถไฟสายโอเอโดะ จะนั่งขบวนเดียวถึง{" "}
             <Link href="/guides/attractions/where-to-stay-in-tokyo">คู่มือเลือกย่านพักในโตเกียว (ภาษาอังกฤษ)</Link> เปรียบเทียบย่านหลัก รวมถึงชินจูกุ
           </p>
         </section>

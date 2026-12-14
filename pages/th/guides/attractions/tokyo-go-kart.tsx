@@ -590,8 +590,8 @@ export default function ThTokyoGoKartPage({ updated }: { updated: PageUpdated })
               คู่มือเลือกย่านที่พักในโตเกียว (ภาษาอังกฤษ)
             </Link>{" "}
             เปรียบเทียบย่านต่าง ๆ ที่น่าพัก และถ้ายังไม่คุ้นกับการเดินทาง{" "}
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)
+            <Link href="/th/guides/transport/tokyo-transportation" style={linkStyle}>
+              คู่มือการเดินทางในโตเกียว
             </Link>{" "}
             อธิบายพื้นฐานเรื่องรถไฟ รถไฟใต้ดิน และบัตร IC
           </p>
@@ -610,7 +610,7 @@ export default function ThTokyoGoKartPage({ updated }: { updated: PageUpdated })
         <Related
           items={[
             { href: "/guides/attractions/akihabara-anime-tour", title: "ทัวร์อนิเมะในอากิฮาบาระ (2026): ทัวร์พร้อมไกด์ เวลาเปิดทำการของร้าน และวิธีเดินทาง (ภาษาอังกฤษ)" },
-            { href: "/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "กิจกรรมน่าทำในโตเกียว (2026): อะไรต้องจองก่อน อะไรไปได้เลย (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "กิจกรรมสัมผัสประสบการณ์ซามูไรและนินจาในโตเกียว (2026): ควรจองแบบไหน (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/tokyo-food-tour", title: "ทัวร์ชิมอาหารในโตเกียว (2026): เลือกย่านไหนดี และทัวร์มีข้อดีอย่างไร (ภาษาอังกฤษ)" },

@@ -909,7 +909,7 @@ export default function ZhCnWarnerBrosStudioTourTokyoTicketsPage({ updated }: { 
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             新宿路线乘的是都营大江户线，属于地铁线路，所以如果你有
             <Link href="/zh-cn/guides/attractions/tokyo-subway-ticket">东京地铁通票</Link>就可以使用。西武池袋线是私铁，不能使用。哪家公司运营哪条线路，可参考
-            <Link href="/guides/transport/tokyo-transportation">东京交通攻略（英文）</Link>。住在大江户线沿线的酒店，一趟车就能到；
+            <Link href="/zh-cn/guides/transport/tokyo-transportation">东京交通攻略</Link>。住在大江户线沿线的酒店，一趟车就能到；
             <Link href="/guides/attractions/where-to-stay-in-tokyo">东京住宿区域攻略（英文）</Link>比较了包括新宿在内的主要住宿区域。
           </p>
         </section>

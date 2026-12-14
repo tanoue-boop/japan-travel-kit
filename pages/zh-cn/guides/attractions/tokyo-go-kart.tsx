@@ -596,8 +596,8 @@ export default function ZhCnTokyoGoKartPage({ updated }: { updated: PageUpdated 
               东京住宿区域指南（英文）
             </Link>
             比较了适合入住的地区；如果你还不熟悉东京的公共交通，
-            <Link href="/guides/transport/tokyo-transportation" style={linkStyle}>
-              东京交通指南（英文）
+            <Link href="/zh-cn/guides/transport/tokyo-transportation" style={linkStyle}>
+              东京交通指南
             </Link>
             介绍了电车、地铁和 IC 卡的基本用法。
           </p>
@@ -616,7 +616,7 @@ export default function ZhCnTokyoGoKartPage({ updated }: { updated: PageUpdated 
         <Related
           items={[
             { href: "/guides/attractions/akihabara-anime-tour", title: "秋叶原动漫之旅（2026）：导览行程、店铺营业时间和交通方式（英文）" },
-            { href: "/guides/transport/tokyo-transportation", title: "东京交通指南（2026）：电车、地铁和 IC 卡（英文）" },
+            { href: "/zh-cn/guides/transport/tokyo-transportation", title: "东京交通攻略 2026：地铁、JR、交通卡与东京地铁通票，每天交通费比较" },
             { href: "/zh-cn/guides/attractions/things-to-do-tokyo", title: "东京必去景点：哪些要提前购票、哪些可以直接去" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "东京武士和忍者体验（2026）：该订哪一种（英文）" },
             { href: "/guides/attractions/tokyo-food-tour", title: "东京美食之旅（2026）：选哪个区，以及导览能带来什么（英文）" },

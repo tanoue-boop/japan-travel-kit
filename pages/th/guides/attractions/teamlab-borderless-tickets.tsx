@@ -940,7 +940,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
             ใช้{" "}
             <Link href="/th/guides/transport/ic-cards-japan">บัตร IC เช่น Suica หรือ PASMO</Link>{" "}
             แตะเข้าออกได้ทั้งสองสถานี ไม่ต้องซื้อตั๋วแยก —{" "}
-            <Link href="/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/transport/tokyo-transportation">คู่มือการเดินทางในโตเกียว</Link>{" "}
             อธิบายสายรถไฟอย่างละเอียดกว่า
           </p>
           <p className={styles.bodyText}>
@@ -962,7 +962,7 @@ export default function ThTeamLabBorderlessPage({ updated }: { updated: PageUpda
             { href: "/guides/attractions/tokyo-joypolis-tickets", title: "ตั๋ว Tokyo Joypolis (2026): ราคาพาสปอร์ต เวลาเปิด และเกณฑ์ส่วนสูง (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/teamlab-planets-tickets", title: "ตั๋ว teamLab Planets 2026 ราคา เวลา" },
             { href: "/th/guides/attractions/shibuya-sky-tickets", title: "ตั๋ว Shibuya Sky (2026): ราคา รอบเวลาที่ควรไป และวิธีจอง" },
-            { href: "/guides/transport/tokyo-transportation", title: "เดินทางในโตเกียว (2026): รถไฟ รถไฟใต้ดิน และบัตร IC (ภาษาอังกฤษ)" },
+            { href: "/th/guides/transport/tokyo-transportation", title: "การเดินทางในโตเกียว 2026: รถไฟใต้ดิน JR บัตร Suica หรือพาส ค่าใช้จ่ายต่อวัน" },
             { href: "/guides/attractions", title: "สิ่งที่น่าทำอีกมากในญี่ปุ่น (ภาษาอังกฤษ) →" },
           ]}
         />
