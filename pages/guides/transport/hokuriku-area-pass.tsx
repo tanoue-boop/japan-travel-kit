@@ -192,34 +192,17 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
           ],
         },
         {
-          label: "Arch Pass",
-          title: "Does the Hokuriku Arch Pass cover the Thunderbird?",
+          label: "From Tokyo",
+          title: "Which Hokuriku pass reaches Tokyo?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              Yes. JR West lists reserved seats on the HARUKA and THUNDERBIRD limited expresses, together with the
-              Hokuriku Shinkansen from Tsuruga to Tokyo. It does not cover the Tokaido or Sanyo Shinkansen. The{" "}
-              <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass price</Link>{" "}
-              page works through the break-even, and the full{" "}
-              <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass coverage</Link>{" "}
-              table includes the airport trains.
+              Only the{" "}
+              <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>Hokuriku Arch Pass</Link>{" "}
+              (¥35,000, 7 days), which adds the Hokuriku Shinkansen to Tokyo to the THUNDERBIRD and HARUKA; its
+              coverage, Tokaido comparison and pick-up stations are on that page (
+              <Src href={ARCH_OFFICIAL}>JR West</Src>, checked {CHECKED}).
             </p>
           ),
-          table: {
-            head: ["Service", "Hokuriku Arch Pass"],
-            rows: [
-              ["The answer: THUNDERBIRD (Osaka / Kyoto ⇔ Tsuruga)", "Yes, reserved seats"],
-              ["Hokuriku Shinkansen", "Tsuruga ⇔ Tokyo, reserved seats"],
-              ["HARUKA (Kansai Airport)", "Yes, reserved seats"],
-              ["Narita and Haneda airports", "On the pass map"],
-              ["Tokaido Shinkansen (Shin-Osaka ⇔ Tokyo)", "No"],
-              ["Sanyo Shinkansen (Shin-Osaka ⇔ Hakata)", "No"],
-            ],
-            note: (
-              <>
-                Last checked: {CHECKED_ISO}. <Src href={ARCH_OFFICIAL}>JR West, Hokuriku Arch Pass, valid trains</Src>.
-              </>
-            ),
-          },
           ctas: [{ href: hokurikuArchPass.url, label: "Book the Hokuriku Arch Pass on Klook →" }],
         },
         {
@@ -350,10 +333,6 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
         {
           q: "Which Hokuriku rail pass should I buy?",
           a: `The Hokuriku Arch Pass (¥35,000, 7 days) if Tokyo is one end of the trip and Osaka the other. The Kansai-Hokuriku Area Pass (¥19,000, 7 days) for a round trip from Kansai. The Hokuriku Area Pass (¥7,000, 4 days) for non-reserved trips inside Fukui, Ishikawa and Toyama. Prices from JR West, checked ${CHECKED}.`,
-        },
-        {
-          q: "Does the Hokuriku Arch Pass cover the Thunderbird?",
-          a: "Yes. Reserved seats on the THUNDERBIRD and the HARUKA are covered, as is the Hokuriku Shinkansen between Tsuruga and Tokyo. The Tokaido and Sanyo Shinkansen are not.",
         },
         {
           q: "Is the Kansai-Hokuriku Area Pass worth it from Osaka?",

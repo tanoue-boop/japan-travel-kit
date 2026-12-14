@@ -728,7 +728,12 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/transport/tokyo-to-kanazawa" style={{ color: "var(--red)", fontWeight: 600 }}>
               Tokyo to Kanazawa shinkansen guide
             </Link>{" "}
-            compares it with single tickets and the JR Pass.
+            compares it with single tickets and the JR Pass. A{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR Hokuriku Arch Pass
+            </Link>{" "}
+            is collected the same way, with the original passport, at Narita, Haneda Terminal 3 or Tokyo Station
+            (JR West&apos;s pick-up list, read 14 Dec 2026).
           </p>
         </section>
 

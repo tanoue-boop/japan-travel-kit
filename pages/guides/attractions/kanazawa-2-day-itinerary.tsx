@@ -711,7 +711,10 @@ export default function Kanazawa2DayItineraryPage({ updated }: { updated: PageUp
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link>, which pays only if the
             week adds long side trips. In winter, the{" "}
             <Link href="/guides/attractions/hokuriku-winter-itinerary">Hokuriku winter itinerary</Link> runs Tokyo to
-            Osaka in 5 days with the snow monkeys first and these two Kanazawa days in the middle.
+            Osaka in 5 days with the snow monkeys first and these two Kanazawa days in the middle. Going back to
+            Tokyo the same way instead? Out and back through Kanazawa is ¥42,960 on single tickets, so the 7-day{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> (¥35,000) saves ¥7,960 on
+            that round trip.
           </p>
         </section>
 

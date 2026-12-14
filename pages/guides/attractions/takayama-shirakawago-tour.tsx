@@ -845,7 +845,10 @@ export default function TakayamaShirakawagoTourPage({ updated }: { updated: Page
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> covers Tokyo → Kanazawa →
             Tsuruga → Osaka for seven days, but not the bus to Shirakawa-go. Which{" "}
             <Link href="/guides/transport/hokuriku-area-pass">Hokuriku rail pass</Link> fits depends on whether the
-            trip starts in Tokyo or Kansai.
+            trip starts in Tokyo or Kansai. Kanazawa is 2 h 29 min from Tokyo on the fastest Kagayaki (JR West
+            timetable, 14 Dec 2026), and the{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> guide gives the time to
+            every stop between Tokyo and Osaka.
           </p>
           <p className={styles.bodyText}>
             On a shorter trip it is harder to justify. A{" "}

@@ -115,6 +115,9 @@ export default function KenrokuenGardenTicketsPage({ updated }: { updated: PageU
           <Link href="/guides/attractions/takayama-shirakawago-tour" style={linkStyle}>Shirakawa-go &amp; Takayama day tour</Link>{" "}
           from Kanazawa runs 8 to 10 hours with an English guide, and the
           <Link href="/guides/transport/hokuriku-area-pass" style={linkStyle}>Hokuriku Area Pass</Link> covers trains around the region.
+          Travelling Tokyo → Kanazawa → Osaka? The 7-day{" "}
+          <Link href="/guides/transport/hokuriku-arch-pass" style={linkStyle}>JR Hokuriku Arch Pass</Link> (¥35,000) lets you stop
+          at Kanazawa Station, 2 h 29 min from Tokyo on the Kagayaki, and pick the pass up there.
         </p>
       }
       faq={[

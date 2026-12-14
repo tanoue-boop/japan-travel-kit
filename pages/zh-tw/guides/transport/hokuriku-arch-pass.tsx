@@ -33,6 +33,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ThunderbirdLine from "../../../../components/ThunderbirdLine";
+import HokurikuArchExtras from "../../../../components/HokurikuArchExtras";
 
 // Traditional Chinese edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task
 // jtk-20261205-TR01). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -61,7 +62,7 @@ const HARUKA_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/ticket
 const PRESS_CHECKED_ISO = "2026-11-30";
 
 const CHECKED = dateLabel("2026-11-04", LOCALE);
-const RECHECKED_ISO = "2026-12-07";
+const RECHECKED_ISO = "2026-12-14";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const WEST_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/";
 const WEST_ETICKET_URL = "https://www.westjr.co.jp/global/en/howto/guide/emco/";
@@ -457,7 +458,7 @@ const buySteps = [
   },
   {
     title: "抵達後憑護照正本領取周遊券",
-    desc: "攜帶兌換券與護照到兌換地點。線上購買的話，帶著預約號碼、4 位數 ID、付款信用卡與護照，到售票機或售票櫃檯取票。售票機需要有 IC 晶片的護照。JR 東日本 1 月新聞稿將成田與羽田列為暫定的取票地點，運送條款也提醒護照影本不被接受。請在抵達日本前打開 JR 西日本頁面連結的兌換地點清單確認。",
+    desc: "攜帶兌換券與護照到兌換地點。線上購買的話，帶著預約號碼、4 位數 ID、付款信用卡與護照，到售票機或售票櫃檯取票。售票機需要有 IC 晶片的護照。成田、羽田第 3 航廈、關西機場與東京、北陸、大阪的主要車站都能領取（見下方取票地點表），JR 東日本不接受護照影本。",
   },
   {
     title: "慎選開始日期",
@@ -484,15 +485,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "東京 → 金澤 → 京都 → 大阪買北陸拱型鐵路周遊券划算嗎？",
-    a: `只走這一趟並不划算。單獨購票合計 ¥21,480（東京–金澤電子車票 ¥14,400、到京都的 HOKURIKU One-way ¥6,500、京都–大阪 ¥580），比 ${ADULT} 的周遊券便宜 ¥13,520；加上成田的 N'EX 與往關西機場的 HARUKA 也只有 ¥26,520。要再加上金澤 ⇄ 長野來回（單程 ¥8,970）這類長程新幹線，周遊券才划算。${RECHECKED}於 JR 西日本頁面確認。`,
+    a: `單程不划算。單獨購票合計 ¥21,480（東京–金澤電子車票 ¥14,400、到京都的 HOKURIKU One-way ¥6,500、京都–大阪 ¥580），比 ${ADULT} 的周遊券便宜 ¥13,520。7 天內循原路回東京則為 ¥42,960，周遊券省 ¥7,960；加上金澤 ⇄ 長野來回（單程 ¥8,970）這類長途搭乘也會讓周遊券划算。Nozomi 來回（¥29,440）更便宜，但周遊券不能搭。${RECHECKED}於 JR 西日本頁面確認。`,
   },
   {
     q: "北陸拱型鐵路周遊券比 JR Pass 便宜嗎？",
     a: "是的。比官網的 7 天 JAPAN RAIL PASS ¥50,000 便宜 ¥15,000，比旅行社價格 ¥53,000 便宜 ¥18,000。若一週內還要搭東海道或山陽新幹線，例如東京 ⇄ 大阪直達或前往廣島，就買 JR Pass；北陸拱型鐵路周遊券不能搭這些路線。",
   },
   {
-    q: "北陸拱型鐵路周遊券在哪裡買？",
-    a: "可透過海外旅行社（兌換券或 E-TICKET，Klook 販售的就是這種）、JR-WEST Online Train Reservation、JR-EAST Train Reservation 或日本國內旅行社購買。不論哪種方式，都要在日本憑護照正本領取周遊券。JR-WEST Online 在搭乘日 1 個月前開放購票，兌換券須在開立後 3 個月內兌換。",
+    q: "北陸拱型鐵路周遊券在哪裡買、在哪裡領？",
+    a: "可透過海外旅行社（兌換券或 E-TICKET，Klook 販售的就是這種）、JR-WEST Online Train Reservation、JR-EAST Train Reservation 或日本國內旅行社購買。可在成田第 1、第 2·3 航廈、羽田第 3 航廈、關西機場，以及東京、新宿、金澤、京都、新大阪、大阪等 JR 西日本清單上的車站憑護照正本領取。兌換券須在開立後 3 個月內兌換。",
   },
 ];
 
@@ -597,7 +598,7 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 北陸拱型鐵路周遊券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 歲兒童 <strong>{CHILD}</strong>，<strong>連續 7 天</strong>有效（JR 西日本、JR 東日本，{RECHECKED}確認）。這是<strong>經由北陸地區往返東京與大阪的周遊券</strong>：可搭<strong>從東京經金澤到敦賀的北陸新幹線</strong>與<strong>從敦賀到京都、大阪的雷鳥號</strong>，另含成田特快、往羽田的東京單軌電車與往關西機場的 HARUKA，但不能搭東海道與山陽新幹線。東京 → 金澤 → 京都 → 大阪按區間單獨購票合計 <strong>¥21,480</strong>（含成田與關西機場列車 ¥26,520），所以要另外安排像金澤 ⇄ 長野來回這樣的長途搭乘路段，周遊券才划算。
+              <strong>JR 北陸拱型鐵路周遊券</strong>（Hokuriku Arch Pass）成人 <strong>{ADULT}</strong>，6 至 11 歲兒童 <strong>{CHILD}</strong>，<strong>連續 7 天</strong>有效（JR 西日本、JR 東日本，{RECHECKED}確認）。這是<strong>經由北陸地區往返東京與大阪的周遊券</strong>：可搭<strong>從東京經金澤到敦賀的北陸新幹線</strong>與<strong>從敦賀到京都、大阪的雷鳥號</strong>，另含成田特快、往羽田的東京單軌電車與往關西機場的 HARUKA，但不能搭東海道與山陽新幹線。因此經金澤的單程買單程票（<strong>¥21,480</strong>）比較便宜，周遊券要在<strong>來回都經北陸</strong>（單程票合計 ¥42,960，省 ¥7,960）或另有長途搭乘時才划算。
             </p>
             <p className={styles.verdictText}>
               這是一張經北陸往返東京與大阪的周遊券；若只在北陸地區內移動，<Link href="/guides/transport/hokuriku-area-pass" hrefLang="en">JR 北陸地區鐵路周遊券（英文）</Link>（只含富山、石川、福井）與<Link href="/zh-tw/guides/transport/kansai-hokuriku-area-pass">關西&北陸地區鐵路周遊券</Link>（關西到金澤與富山，不含東京）是較便宜的 JR 西日本周遊券。它比 7 天 JR Pass（官網 ¥50,000，代理商 ¥53,000；見 <Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 價格攻略（英文）</Link>）便宜 ¥15,000 至 ¥18,000，而且到 2027 年 5 月 5 日為止，還能在富山、石川、福井的景點享有 JR 東日本的持券優惠。{RECHECKED}依 JR 西日本與 JR 東日本頁面確認。
@@ -755,6 +756,10 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
           </div>
         </section>
 
+        {/* 14 Dec 2026 (R02): same tables as the English page. */}
+        <HokurikuArchExtras locale="zh-tw" part="tokaido" />
+        <HokurikuArchExtras locale="zh-tw" part="stops" />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>比較</span>
           <h2 className={styles.sectionTitle}>北陸拱型鐵路周遊券 vs JR Pass，哪個比較便宜？</h2>
@@ -855,6 +860,8 @@ export default function ZhTwHokurikuArchPassPage({ updated }: { updated: PageUpd
             列出 eSIM 是因為劃位與行程變更都要用手機處理。其他選擇請看<Link href="/zh-tw/guides/esim/best-esim-japan" style={textLink}>日本 eSIM 推薦</Link>比較。
           </p>
         </section>
+
+        <HokurikuArchExtras locale="zh-tw" part="pickup" />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>路線途中的主要停留地：金澤</span>

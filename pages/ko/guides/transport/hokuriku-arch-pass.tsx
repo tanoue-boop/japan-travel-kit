@@ -33,6 +33,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import ThunderbirdLine from "../../../../components/ThunderbirdLine";
+import HokurikuArchExtras from "../../../../components/HokurikuArchExtras";
 
 // Korean edition of /guides/transport/hokuriku-arch-pass, as of 2026-12-05 (task jtk-20261205-TR01).
 // Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the same order. Every
@@ -61,7 +62,7 @@ const HARUKA_ONEWAY_URL = "https://www.westjr.co.jp/travel-information/en/ticket
 const PRESS_CHECKED_ISO = "2026-11-30";
 
 const CHECKED = dateLabel("2026-11-04", LOCALE);
-const RECHECKED_ISO = "2026-12-07";
+const RECHECKED_ISO = "2026-12-14";
 const RECHECKED = dateLabel(RECHECKED_ISO, LOCALE);
 const WEST_URL = "https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/";
 const WEST_ETICKET_URL = "https://www.westjr.co.jp/global/en/howto/guide/emco/";
@@ -457,7 +458,7 @@ const buySteps = [
   },
   {
     title: "도착 후 여권 원본으로 패스 수령하기",
-    desc: "교환권과 여권을 교환 장소에 가져가세요. 온라인으로 예매했다면 예약 번호, 4자리 ID, 결제한 카드, 여권을 가지고 발매기나 매표소에서 수령합니다. 발매기에서 수령하려면 IC 칩이 있는 여권이 필요합니다. JR 동일본은 1월 보도자료에서 나리타공항과 하네다공항을 수령 장소의 예로 들고 있으며, 이용 조건에는 여권 사본은 인정되지 않는다고 나와 있습니다. 일본에 도착하기 전에 JR 서일본 페이지에 연결된 교환 장소 목록을 확인하세요.",
+    desc: "교환권과 여권을 교환 장소에 가져가세요. 온라인으로 예매했다면 예약 번호, 4자리 ID, 결제한 카드, 여권을 가지고 발매기나 매표소에서 수령합니다. 발매기에서 수령하려면 IC 칩이 있는 여권이 필요합니다. 나리타, 하네다 제3터미널, 간사이 공항과 도쿄, 호쿠리쿠, 오사카의 주요 역에서 받을 수 있으며(아래 수령 장소 표), JR 동일본은 여권 사본을 인정하지 않습니다.",
   },
   {
     title: "이용 시작일 신중하게 정하기",
@@ -484,15 +485,15 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "도쿄 → 가나자와 → 교토 → 오사카라면 호쿠리쿠 아치 패스가 이득인가요?",
-    a: `그 경로만이라면 아닙니다. 개별 승차권은 ¥21,480(도쿄–가나자와 e티켓 ¥14,400, 교토까지 HOKURIKU One-way ¥6,500, 교토–오사카 ¥580)로 ${ADULT} 패스보다 ¥13,520 저렴하고, 나리타의 N'EX와 간사이 공항행 하루카를 더해도 ¥26,520입니다. 가나자와 ⇄ 나가노 왕복(편도 ¥8,970)처럼 긴 신칸센 구간을 더 타야 패스가 이득입니다. ${RECHECKED}에 JR 서일본 페이지에서 확인했습니다.`,
+    a: `편도라면 아닙니다. 개별 승차권은 ¥21,480(도쿄–가나자와 e티켓 ¥14,400, 교토까지 HOKURIKU One-way ¥6,500, 교토–오사카 ¥580)로 ${ADULT} 패스보다 ¥13,520 저렴합니다. 7일 안에 같은 길로 도쿄에 돌아오면 ¥42,960이 되어 패스가 ¥7,960 저렴하고, 가나자와 ⇄ 나가노 왕복(편도 ¥8,970) 같은 긴 추가 이동도 패스를 유리하게 만듭니다. 노조미 왕복(¥29,440)이 더 저렴하지만 패스로는 탈 수 없습니다. ${RECHECKED}에 JR 서일본 페이지에서 확인했습니다.`,
   },
   {
     q: "호쿠리쿠 아치 패스가 JR 패스보다 저렴한가요?",
     a: "네. 공식 사이트의 7일 JAPAN RAIL PASS ¥50,000보다 ¥15,000, 판매처 가격 ¥53,000보다 ¥18,000 저렴합니다. 도쿄 ⇄ 오사카 직행이나 히로시마처럼 도카이도, 산요 신칸센도 이용하는 일주일이라면 JR 패스를 사세요. 아치 패스로는 이 노선을 탈 수 없습니다.",
   },
   {
-    q: "호쿠리쿠 아치 패스는 어디서 살 수 있나요?",
-    a: "해외 여행사(클룩이 판매하는 교환권 또는 E-TICKET), JR-WEST Online Train Reservation, JR-EAST Train Reservation, 일본 국내 여행사에서 살 수 있습니다. 어느 경우든 일본에서 여권 원본을 보여 주고 패스를 받습니다. JR-WEST Online은 이용일 1개월 전부터 예매가 시작되고, 교환권은 발행 후 3개월 안에 교환해야 합니다.",
+    q: "호쿠리쿠 아치 패스는 어디서 사고 어디서 받나요?",
+    a: "해외 여행사(클룩이 판매하는 교환권 또는 E-TICKET), JR-WEST Online Train Reservation, JR-EAST Train Reservation, 일본 국내 여행사에서 살 수 있습니다. 나리타 제1·제2·3터미널, 하네다 제3터미널, 간사이 공항, 도쿄역, 신주쿠역, 가나자와역, 교토역, 신오사카역, 오사카역 등 JR 서일본 목록의 장소에서 여권 원본으로 받습니다. 교환권은 발행 후 3개월 안에 교환해야 합니다.",
   },
 ];
 
@@ -597,7 +598,7 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 호쿠리쿠 아치 패스</strong>는 성인 <strong>{ADULT}</strong>, 6~11세 어린이 <strong>{CHILD}</strong>이며 <strong>연속 7일</strong> 동안 이용할 수 있습니다(JR 서일본, JR 동일본, {RECHECKED} 확인). <strong>도쿄와 오사카 사이를 북쪽으로 돌아가는 패스</strong>로, <strong>도쿄에서 가나자와를 거쳐 쓰루가까지 호쿠리쿠 신칸센</strong>과 <strong>쓰루가에서 교토, 오사카까지 선더버드</strong>에 더해 나리타 익스프레스, 하네다행 도쿄 모노레일, 간사이 공항행 하루카를 탈 수 있으며, 도카이도 신칸센과 산요 신칸센은 이용할 수 없습니다. 도쿄 → 가나자와 → 교토 → 오사카는 개별 승차권으로 <strong>¥21,480</strong>(나리타, 간사이 공항 열차 포함 ¥26,520)이므로, 가나자와 ⇄ 나가노 왕복과 같은 장거리 이동을 일정에 추가해야 패스가 더 저렴합니다.
+              <strong>JR 호쿠리쿠 아치 패스</strong>는 성인 <strong>{ADULT}</strong>, 6~11세 어린이 <strong>{CHILD}</strong>이며 <strong>연속 7일</strong> 동안 이용할 수 있습니다(JR 서일본, JR 동일본, {RECHECKED} 확인). <strong>도쿄와 오사카 사이를 북쪽으로 돌아가는 패스</strong>로, <strong>도쿄에서 가나자와를 거쳐 쓰루가까지 호쿠리쿠 신칸센</strong>과 <strong>쓰루가에서 교토, 오사카까지 선더버드</strong>에 더해 나리타 익스프레스, 하네다행 도쿄 모노레일, 간사이 공항행 하루카를 탈 수 있으며, 도카이도 신칸센과 산요 신칸센은 이용할 수 없습니다. 그래서 가나자와 경유 편도는 개별 승차권(<strong>¥21,480</strong>)이 더 저렴하고, 패스는 <strong>호쿠리쿠를 거쳐 왕복</strong>할 때(개별 승차권 ¥42,960, ¥7,960 절약)나 긴 추가 이동이 있을 때 이득입니다.
             </p>
             <p className={styles.verdictText}>
               호쿠리쿠를 거쳐 도쿄와 오사카를 잇는 패스이며, 호쿠리쿠 지역 내에서만 이동한다면{" "}
@@ -772,6 +773,10 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
           </div>
         </section>
 
+        {/* 14 Dec 2026 (R02): same tables as the English page. */}
+        <HokurikuArchExtras locale="ko" part="tokaido" />
+        <HokurikuArchExtras locale="ko" part="stops" />
+
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>호쿠리쿠 아치 패스 vs JR 패스, 어느 쪽이 저렴한가요?</h2>
@@ -905,6 +910,8 @@ export default function KoHokurikuArchPassPage({ updated }: { updated: PageUpdat
             에서 비교했습니다.
           </p>
         </section>
+
+        <HokurikuArchExtras locale="ko" part="pickup" />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>아치의 가운데</span>

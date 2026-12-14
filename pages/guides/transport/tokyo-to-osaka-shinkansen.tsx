@@ -656,7 +656,10 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             price rise and works the break-even against your own legs. Going the long way through Kanazawa
             instead? The{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> covers Tokyo to Osaka by
-            the Hokuriku Shinkansen and the Thunderbird for seven days, but not the Tokaido Shinkansen. What the
+            the Hokuriku Shinkansen and the Thunderbird for seven days, but not the Tokaido Shinkansen. Out and
+            back through Kanazawa is ¥42,960 on single tickets, so the{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> (¥35,000) saves ¥7,960
+            on that loop, while two Nozomi tickets (¥29,440) still cost less. What the
             subway, JR local trains and airport trains cost at either end is in our{" "}
             <Link href="/guides/transport">Japan transportation guide</Link>.
           </p>

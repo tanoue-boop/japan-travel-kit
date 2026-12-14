@@ -612,11 +612,10 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             The{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">
-              <strong>Hokuriku Arch Pass</strong>
+              <strong>JR Hokuriku Arch Pass</strong>
             </Link>{" "}
-            ({ARCH_PASS}, 7 days) is shaped for Tokyo → Kanazawa → Kyoto
-            or Osaka, flying in to Tokyo and out of Kansai. It excludes the Tokaido Shinkansen, so it does nothing
-            for a there-and-back. The <strong>JR EAST PASS</strong> covers the Hokuriku Shinkansen only to
+            ({ARCH_PASS}, 7 days) covers Tokyo → Kanazawa → Kyoto or Osaka but not the Tokaido Shinkansen; its
+            guide compares it with a Nozomi round trip. The <strong>JR EAST PASS</strong> covers the Hokuriku Shinkansen only to
             Joetsumyoko — see our{" "}
             <Link href="/guides/transport/jr-east-pass">JR East Pass guide</Link> for where it does pay. For a
             10-day first trip with Kanazawa between Tokyo and Kyoto, our{" "}

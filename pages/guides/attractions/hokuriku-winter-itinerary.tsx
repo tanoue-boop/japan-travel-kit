@@ -561,7 +561,9 @@ export default function HokurikuWinterItineraryPage({ updated }: { updated: Page
             No: the JR legs of this one-way route cost {JR_TOTAL}, and the Hokuriku Arch Pass is {ARCH} for 7 days, so
             it loses ¥10,700. It starts paying only with much more riding — a return to Tokyo, or side trips on top of
             the airport trains — as worked through in the{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> guide.
+            <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> guide. A plain Tokyo ⇄ Osaka
+            round trip through Kanazawa both ways is ¥42,960 on single tickets, and there the 7-day{" "}
+            <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> saves ¥7,960.
           </p>
           <SimpleTable
             head={["Trip", "Single tickets", "With the pass", "Verdict"]}
