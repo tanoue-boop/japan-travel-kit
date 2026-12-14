@@ -21,6 +21,7 @@ import { cheapestPerDay, ratesCheckedAt, rentalCost, specsCheckedAt } from "../.
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 // Three sources, three dates.
 //
@@ -237,7 +238,12 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               eSIM vs pocket WiFi in Japan
             </Link>{" "}
-            table works out the cost per person for 1 to 4 people.
+            table works out the cost per person for 1 to 4 people, and each company&apos;s rates, device limit and
+            pickup counters for a{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Japan pocket WiFi rental
+            </Link>{" "}
+            are compared side by side.
           </p>
           <div className={styles.choiceGrid}>
             <div className={styles.choiceCard}>
@@ -445,6 +451,7 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
             </Link>{" "}
             shows which router connects more devices and costs less for a week.
           </p>
+          <JwPocketWifiLine placement="r05-jw-line-family-group" />
           <div className={styles.pickGrid}>
             <div className={styles.pickPros}>
               <p className={styles.pickListLabel}>Pros</p>

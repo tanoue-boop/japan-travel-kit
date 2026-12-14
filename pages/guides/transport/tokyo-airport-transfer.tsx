@@ -22,6 +22,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { hreflangLinks } from "../../../components/Hreflang";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 /**
  * Tokyo Airport Transfer — answer-first rebuild, 25 Oct 2026.
@@ -1687,6 +1688,7 @@ export default function TokyoAirportTransferPage({ updated }: { updated: PageUpd
             </Link>{" "}
             are compared company by company.
           </p>
+          <JwPocketWifiLine placement="r05-jw-line-tokyo-airport" />
         </section>
 
         <EsimCtaBottom />

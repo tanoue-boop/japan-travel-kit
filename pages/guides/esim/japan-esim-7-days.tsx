@@ -13,6 +13,7 @@ import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from 
 import { JW_ESIM_PLANS_URL, JW_ESIM_SRC, JW_REL, jwEsim5g } from "../../../lib/japan-wireless";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 import {
   allEsimPlans,
   formatUsd,
@@ -535,7 +536,11 @@ export default function JapanEsim7DaysPage({ updated }: { updated: PageUpdated }
             you have to collect and post back. A pocket WiFi is the better buy for a family or group sharing one
             connection, or for a phone that cannot take an eSIM. The full comparison is in{" "}
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>pocket WiFi vs eSIM</Link>.
+            If you decide to{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>rent a pocket WiFi</Link>, the
+            7-day rates, device limits and airport pickup counters are compared company by company.
           </p>
+          <JwPocketWifiLine placement="r05-jw-line-esim-7-days" />
         </section>
 
         <section className={styles.faqSection}>

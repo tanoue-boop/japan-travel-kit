@@ -29,6 +29,7 @@ import { JW_ESIM_PLANS_URL, JW_ESIM_SRC, JW_REL, jwEsim5g, jwEsimLabel } from ".
 import { AT_HANEDA_23, AT_NARITA_23, airportTaxiUrls } from "../../../lib/inbound-partners";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 /**
  * Tokyo eSIM, added 13 Dec 2026 (task jtk-20261213-01).
@@ -615,8 +616,12 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
           </p>
           <p className={styles.bodyText} style={note}>
             Router facts from the Klook listings, read 19 Oct 2026. The full comparison is in{" "}
-            <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={linkStyle}>pocket WiFi vs eSIM for Japan</Link>.
+            <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={linkStyle}>pocket WiFi vs eSIM for Japan</Link>, and
+            the per-day rates and Narita and Haneda pickup counters for each{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={linkStyle}>Japan pocket WiFi rental</Link> are compared
+            company by company.
           </p>
+          <JwPocketWifiLine placement="r05-jw-line-esim-tokyo" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem", flexWrap: "wrap", gap: "0.6rem" }}>
             <KlookLink href={WIFI.klookUrl} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
               {WIFI.ctaText} →

@@ -21,6 +21,7 @@ import { esimLink, esimSpec, HOLAFLY_ALT_LABEL, HOLAFLY_ALT_NOTE, SPECS_CHECKED_
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 // Three sources, three dates.
 //
@@ -712,8 +713,13 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
             <Link href="/guides/esim/pocket-wifi-vs-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               eSIM vs pocket WiFi in Japan
             </Link>
-            , with the cost per person for 1 to 4 people.
+            , with the cost per person for 1 to 4 people; the{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              pocket WiFi Japan price
+            </Link>{" "}
+            for each rental company, with its pickup counters and return rules, is on its own page.
           </p>
+          <JwPocketWifiLine placement="r05-jw-line-sim-vs-esim" />
         </section>
 
         {/* The part an AI answer can't do for you — and the CTA */}

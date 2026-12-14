@@ -21,6 +21,7 @@ import {
   kyotoStayAreas,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 /**
  * Kansai Airport to Kyoto, added 23 Nov 2026 (task-jtk-20261123-02).
@@ -559,8 +560,14 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
           <Link href="/guides/esim/japan-esim-osaka" style={{ color: "var(--accent)", fontWeight: 600 }}>
             eSIM for Osaka
           </Link>{" "}
-          guide.
+          guide. A family or group sharing one connection can instead collect a rented router at Kansai Airport
+          Terminal 1; the rates and counters for{" "}
+          <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+            pocket WiFi in Japan
+          </Link>{" "}
+          are compared company by company.
         </p>
+        <JwPocketWifiLine placement="r05-jw-line-kix-kyoto" />
 
         <EsimCtaBottom />
 

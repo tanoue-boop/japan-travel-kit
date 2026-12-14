@@ -214,7 +214,10 @@ export default function JapanWirelessReviewPage({ updated }: { updated: PageUpda
           than Sakura Mobile&apos;s 20, so keep the free power bank in the bag. The catch of any router applies: when the
           group splits up, whoever does not carry it is offline. A couple with eSIM phones usually pays less with an eSIM
           each — see{" "}
-          <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>pocket WiFi vs eSIM</Link>.
+          <Link href="/guides/esim/pocket-wifi-vs-esim-japan" className={tools.inlineLink}>pocket WiFi vs eSIM</Link>. For a
+          group, the{" "}
+          <Link href="/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>pocket WiFi Japan price</Link>{" "}
+          of each rental company, with its device limit and pickup counters, is compared side by side.
         </p>
       </section>
 

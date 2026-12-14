@@ -12,6 +12,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { naritaHanedaLimousineBus, tokyoHotelAirportLuggageDelivery, tokyoPrivateAirportTransfer } from "../../../lib/klook-links";
 import { naritaHanedaSameDayCards, naritaHanedaTripPrep } from "../../../lib/klook-links-p1204";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 /**
  * Narita to Haneda transfer, added 4 Dec 2026 (task-jtk-20261204-02).
@@ -488,13 +489,17 @@ export default function NaritaToHanedaTransferPage({ updated }: { updated: PageU
             <Link href="/guides/esim/japan-airport-sim-cards#narita">Narita airport SIM card</Link> table lists each
             counter and its hours, and the{" "}
             <Link href="/guides/esim/japan-airport-sim-cards#haneda">Haneda airport SIM card</Link> section covers
-            Haneda&apos;s terminals.
+            Haneda&apos;s terminals. A group sharing one connection can pick up a rented router at a Narita or Haneda
+            counter instead — rates and counters for{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan">pocket WiFi in Japan</Link> are compared company by
+            company.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoPrivateAirportTransfer.url} {...kBtn} className={styles.pickCta}>
               Private transfer between the airports →
             </KlookLink>
           </div>
+          <JwPocketWifiLine placement="r05-jw-line-narita-haneda" />
         </section>
 
         <section className={styles.bodySection}>

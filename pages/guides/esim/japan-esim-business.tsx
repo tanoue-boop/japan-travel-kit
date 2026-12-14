@@ -22,6 +22,7 @@ import { SIMBYE_DISCOUNT_CODE } from "../../../lib/simbye";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 // Written 28 Oct 2026 for the "japan esim business" searches, which had no page of their
 // own: the existing guides price a tourist week, and a business trip turns on two
@@ -395,6 +396,15 @@ export default function JapanEsimBusinessPage({ updated }: { updated: PageUpdate
             Each clause is what the named provider publishes on its own pages and help centre,
             read on {SPECS_CHECKED_AT}. Nothing here is a measurement of ours.
           </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Several colleagues sharing one connection is the case for a router instead of a hotspot: Japan
+            Wireless&apos;s connects up to 8 devices at once. Per-day rates and the airport counters where you{" "}
+            <Link href="/guides/esim/best-pocket-wifi-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              rent a pocket WiFi
+            </Link>{" "}
+            are compared company by company.
+          </p>
+          <JwPocketWifiLine placement="r05-jw-line-business" />
         </section>
 
         {/* Data estimates */}

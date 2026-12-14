@@ -23,6 +23,7 @@ import { EsimCtaTop } from "../../../components/EsimCta";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import SimbyeOffer from "../../../components/SimbyeOffer";
 import { SIMBYE_SPECS_CHECKED_AT } from "../../../lib/esim-specs";
+import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
 
 // Networks, prices and affiliate links come from data/esim-prices.json (refreshed daily).
 const link = (id: EsimProviderId) => getProvider(id).affiliateUrl;
@@ -955,6 +956,7 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             </Link>{" "}
             guide compares the rentals on price per day, devices and airport pickup.
           </p>
+          <JwPocketWifiLine placement="r05-jw-line-does-esim-work" />
 
           <h2 className={styles.sectionTitle} style={{ marginTop: "2rem" }}>How Does an eSIM Work in Japan?</h2>
           <p className={styles.bodyText}>
