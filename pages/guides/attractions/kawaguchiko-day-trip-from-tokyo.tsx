@@ -1065,7 +1065,7 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Kawaguchiko Ryokan with Mt Fuji View (2026): 6 Inns</p>
+                <p className={styles.relatedTitle}>Kawaguchiko Ryokan with Mt Fuji View 2026: 6 Inns, ¥28,600+</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

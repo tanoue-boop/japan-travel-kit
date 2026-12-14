@@ -665,7 +665,7 @@ export default function Hakone2DayItineraryPage({ updated }: { updated: PageUpda
               ["/guides/attractions/hakone-free-pass", "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?"],
               ["/guides/attractions/tokyo-7-day-itinerary", "Tokyo 7 Day Itinerary (2026): Day Trips, Passes & Bookings"],
               ["/guides/attractions/mt-fuji-day-tour-from-tokyo", "Mt. Fuji Day Tour From Tokyo (2026): Which Tour, and What You Actually See"],
-              ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View (2026): 6 Inns"],
+              ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View 2026: 6 Inns, ¥28,600+"],
               ["/guides/attractions", "More Things to Do in Japan →"],
             ].map(([href, title]) => (
               <Link key={href} href={href} className={styles.relatedCard}>

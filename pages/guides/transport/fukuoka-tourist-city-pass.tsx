@@ -27,9 +27,13 @@ import { marineWorldUminonakamichiTicket } from "../../../lib/klook-links-a35";
 // 1,250, with Dazaifu 2,800 / 1,400; not the Dazaifu Liner "Tabito") and Fukuoka City's
 // gofukuoka.jp article 9f36c597… ("Nishitetsu and Showa bus lines, the Fukuoka City Subway,
 // and both JR and Nishitetsu train lines and ferries").
+//
+// C01 (14 Dec 2026): 7.4th, 23 impressions, 0 clicks. Title changed once before (Dec 4), so this is
+// the second and last change: price first. gofukuoka.jp/citypass.html re-read by node fetch on
+// 14 Dec 2026: prices unchanged; the holder discounts in the new table are from the same page.
 const ROUTE = "/guides/transport/fukuoka-tourist-city-pass";
-const CHECKED = checkedLabel("2026-12-04");
-const CHECKED_ISO = "2026-12-04";
+const CHECKED = checkedLabel("2026-12-14");
+const CHECKED_ISO = "2026-12-14";
 const OFFICIAL = "https://gofukuoka.jp/citypass.html";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
@@ -42,9 +46,9 @@ export default function FukuokaTouristCityPassPage({ updated }: { updated: PageU
       route={ROUTE}
       category={{ name: "Transport", href: "/guides/transport" }}
       crumb="Fukuoka Tourist City Pass"
-      title="Fukuoka Tourist City Pass 2026: Price, Coverage & Worth It"
-      description="Fukuoka Tourist City Pass: ¥2,500 a day on the Fukuoka City Subway, Nishitetsu and Showa buses, JR and Nishitetsu trains and ferries; ¥2,800 with Dazaifu."
-      h1={<>Fukuoka Tourist City Pass 2026: <br />Price, Coverage &amp; Is It Worth It?</>}
+      title="Fukuoka Tourist City Pass: ¥2,500 a Day, ¥2,800 With Dazaifu"
+      description="Fukuoka Tourist City Pass: ¥2,500 for 1 day on Fukuoka City Subway, Nishitetsu and Showa buses, JR and Nishitetsu trains and ferries; ¥2,800 adds Dazaifu."
+      h1={<>Fukuoka Tourist City Pass: <br />¥2,500 a Day, ¥2,800 With Dazaifu</>}
       subtitle="Fukuoka's one-day pass for overseas visitors: what it costs, which subway, train, bus and ferry lines it covers, and when it pays."
       badges={[`Checked ${CHECKED}`, "From ¥2,500", "Subway, buses, trains, ferries"]}
       updated={updated}
@@ -117,6 +121,33 @@ export default function FukuokaTouristCityPassPage({ updated }: { updated: PageU
             </p>
           ),
           ctas: [{ href: fukuokaTouristCityPass.url, label: "Book the Fukuoka Tourist City Pass on Klook →" }],
+        },
+        {
+          label: "Discounts",
+          title: "What discounts does the Fukuoka Tourist City Pass give?",
+          body: (
+            <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+              Pass holders pay less at listed city sights, such as ¥720 instead of ¥800 at Fukuoka Tower. A few examples from Fukuoka City&apos;s list:
+            </p>
+          ),
+          table: {
+            head: ["Facility", "Adult, normal", "With the pass"],
+            rows: [
+              ["Fukuoka Tower (admission)", "¥800", "¥720"],
+              ["Fukuoka City Museum (permanent exhibition)", "¥200", "¥150"],
+              ["Fukuoka Art Museum (permanent exhibition)", "¥200", "¥150"],
+              ["Fukuoka Asian Art Museum (permanent exhibition)", "¥200", "¥150"],
+              ["Yusentei Garden", "¥200", "¥160"],
+              ["Fukuoka City Science Museum (basic exhibition)", "From ¥510", "10% off"],
+            ],
+            note: (
+              <>
+                Last checked: {CHECKED_ISO}.{" "}
+                <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>Fukuoka City, Tourist City Pass page</a>.
+              </>
+            ),
+          },
+          ctas: [{ href: fukuokaTouristCityPass.url, label: "Check the Fukuoka Tourist City Pass on Klook →" }],
         },
       ]}
       sameDay={{

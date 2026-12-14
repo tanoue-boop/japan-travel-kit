@@ -442,7 +442,7 @@ const ROUTE = "/guides/attractions/hakone-ryokan-private-onsen";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 
 const relatedGuides = [
-  { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", title: "Kawaguchiko Ryokan with Mt Fuji View & Private Onsen 2026" },
+  { href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", title: "Kawaguchiko Ryokan with Mt Fuji View 2026: 6 Inns, ¥28,600+" },
   { href: "/guides/attractions/hakone-free-pass", title: "Hakone Freepass Price 2026: Shinjuku, 2 vs 3 Days, Worth It?" },
   { href: "/guides/attractions/hakone-day-trip-from-tokyo", title: "Hakone Day Trip From Tokyo (2026): Timed Itinerary, Cost and Tours" },
   { href: "/guides/attractions/hakone-2-day-itinerary", title: "Hakone 2 Day Itinerary (2026): Loop, Ryokan Night & Museums" },

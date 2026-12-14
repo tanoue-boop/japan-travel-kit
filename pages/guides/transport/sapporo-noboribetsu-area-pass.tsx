@@ -17,11 +17,14 @@ const CHECKED = checkedLabel(JRH_CHECKED_ISO);
 // one-way fares from JR Hokkaido's "Price list for major routes" (FARE_URL), same day:
 // New Chitose Airport–Sapporo ¥1,230 non-reserved, Sapporo–Otaru ¥800 non-reserved /
 // ¥1,800 reserved, Sapporo–Noboribetsu ¥4,890 by limited express (all seats reserved).
-const CHECKED_NOW = checkedLabel("2026-12-06");
+// Task jtk-20261214-C01 (CTR: "sapporo noboribetsu area pass", 8.1th, 0 clicks): title changed
+// once before (Dec 6), so this is the second and last change. Pass page and price list re-read
+// by node fetch on 14 Dec 2026: ¥10,000 4-day pass, ¥1,230 / ¥800 / ¥4,890 fares, unchanged.
+const CHECKED_NOW = checkedLabel("2026-12-14");
 const FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html";
 const lastChecked = (
   <>
-    Last checked: 2026-12-06.{" "}
+    Last checked: 2026-12-14.{" "}
     <a href={JRH_PASS_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>JR Hokkaido rail passes</a>
     {" · "}
     <a href={FARE_URL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>JR Hokkaido price list</a>
@@ -38,17 +41,18 @@ export default function SapporoNoboribetsuAreaPassPage({ updated }: { updated: P
       route={ROUTE}
       category={{ name: "Transport", href: "/guides/transport" }}
       crumb="Sapporo-Noboribetsu Area Pass"
-      title="JR Sapporo-Noboribetsu Area Pass 2026: Price & Worth It"
-      description="JR Sapporo-Noboribetsu Area Pass 2026: ¥10,000 for 4 days bought ahead, ¥11,000 at a station. The airport train plus a Noboribetsu return costs ¥11,010."
-      h1={<>JR Sapporo-Noboribetsu Area Pass 2026: <br />Price &amp; Is It Worth It?</>}
+      title="Sapporo-Noboribetsu Area Pass 2026: ¥10,000 for 4 Days"
+      description="Sapporo-Noboribetsu Area Pass: ¥10,000 (JR Hokkaido), 4 days of trains from New Chitose Airport to Noboribetsu, Sapporo and Otaru. Pays off from ¥11,010."
+      h1={<>Sapporo-Noboribetsu Area Pass 2026: <br />¥10,000 for 4 Days, Airport to Noboribetsu</>}
       subtitle="Four days of JR Hokkaido between New Chitose Airport, Sapporo, Otaru and Noboribetsu, and the fares that show when it pays."
       badges={[`Checked ${CHECKED_NOW}`, "¥10,000 · 4 days", "Non-Japanese passports"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            The JR Sapporo-Noboribetsu Area Pass costs <strong>¥10,000 for adults (¥5,000 for ages 6–11) for 4
-            consecutive days</strong> when bought before you arrive, or ¥11,000 at a JR Hokkaido station. It pays off
+            The Sapporo-Noboribetsu Area Pass costs <strong>¥10,000 for adults (¥5,000 for ages 6–11) for 4
+            consecutive days</strong> of JR Hokkaido trains <strong>from New Chitose Airport to Noboribetsu</strong>,
+            Sapporo and Otaru when bought before you arrive, or ¥11,000 at a JR Hokkaido station. It pays off
             with <strong>New Chitose Airport → Sapporo (¥1,230) plus one Sapporo–Noboribetsu return (¥9,780)</strong>,
             which is ¥11,010 at normal fares. Add a Sapporo–Otaru return on the rapid (¥1,600) and the four days hold
             ¥12,610 of tickets.
@@ -185,7 +189,7 @@ export default function SapporoNoboribetsuAreaPassPage({ updated }: { updated: P
         },
         {
           q: "Is the Sapporo-Noboribetsu Area Pass worth it?",
-          a: "Yes if Noboribetsu is in the four days. New Chitose Airport to Sapporo (¥1,230) plus a Sapporo–Noboribetsu return (¥9,780) is ¥11,010 at normal fares, against ¥10,000 for the pass bought ahead. JR Hokkaido price list, checked 6 December 2026.",
+          a: "Yes if Noboribetsu is in the four days. New Chitose Airport to Sapporo (¥1,230) plus a Sapporo–Noboribetsu return (¥9,780) is ¥11,010 at normal fares, against ¥10,000 for the pass bought ahead. JR Hokkaido price list, checked 14 December 2026.",
         },
         {
           q: "Where can I buy or exchange the Sapporo-Noboribetsu Area Pass?",

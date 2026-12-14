@@ -60,8 +60,23 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *   fujikyu-railway.jp/fujikaiyuu/  fastest 1 h 53 min; ¥4,200 (¥2,580 + ¥1,620); 4 round trips
  *
  * mifujien.co.jp did not answer on 17 Nov, so its row keeps the 12 Nov reading.
+ *
+ * Task jtk-20261214-C01 (CTR: "kawaguchiko ryokan with mt fuji view", 8.0th, 0 clicks). Title and
+ * meta changed once before (Nov 17), so this is the second and last change. Prices for two
+ * adults, one room, dinner and breakfast, read on the inns' own booking engines on 14 Dec 2026
+ * (Playwright render):
+ *
+ *   d-reserve.jp hotelCode=0000003487 (Mifujien)  "富士山一望！宿泊プラン ２食付き" ¥14,300 per person and up
+ *                           (Japanese room 8 mats); "桔梗" modern Japanese-Western room ¥23,100 per person and up
+ *   go-kpgluxuryhotels.reservation.jp (Fufu)  no date set: "【30日前限定】ご優待プラン" ¥99,000 per room
+ *                           and up, "1泊2食付プラン" ¥110,000 and up (木漏れ日スタイリッシュスイート);
+ *                           24 Feb 2027 (Wed): ¥150,700 / ¥161,700 (梢プレシャススイート, last room)
+ *
+ * reserve.489ban.net (Asafuji) answers automated browsers with 403, and dormy-hotels.com (La Vista)
+ * did not finish loading, so those rows say the price is in the booking calendar.
  */
 
+const PRICE_ISO = "2026-12-14";
 const OWN = checkedLabel("2026-11-12");
 const TODAY_ISO = "2026-11-17";
 const TODAY = checkedLabel(TODAY_ISO);
@@ -162,10 +177,47 @@ const seasonRows = [
   },
 ];
 
+const priceRows = [
+  {
+    inn: "Hotel Mifujien",
+    price: "From ¥28,600",
+    plan: "Mt Fuji view plan, Japanese room, ¥14,300 per person and up",
+    source: "Mifujien's booking page (d-reserve.jp)",
+  },
+  {
+    inn: "Hotel Mifujien, modern room",
+    price: "From ¥46,200",
+    plan: "Modern Japanese-Western room with a Fuji view, adults only, ¥23,100 per person and up",
+    source: "Mifujien's booking page (d-reserve.jp)",
+  },
+  {
+    inn: "Fufu Kawaguchiko",
+    price: "From ¥99,000",
+    plan: "Suite with a private open-air hot spring bath, booked 30 days ahead; ¥110,000 and up on the standard plan",
+    source: "Fufu's booking page (reservation.jp)",
+  },
+  {
+    inn: "Fufu Kawaguchiko, a winter weekday",
+    price: "¥150,700 / ¥161,700",
+    plan: "Wednesday 24 February 2027, 30-day plan / standard plan, the one suite left",
+    source: "Fufu's booking page (reservation.jp)",
+  },
+  {
+    inn: "Asafuji, La Vista, Royal Hotel, Kawaguchiko Hotel",
+    price: "In the booking calendar",
+    plan: "Prices are shown only for a chosen date",
+    source: "Each inn's site",
+  },
+];
+
 const faqItems = [
   {
     q: "Which Kawaguchiko ryokan has the best Mt Fuji view?",
     a: `On the inns' own sites, Hotel Asafuji says every room looks out on Mt Fuji and Lake Kawaguchi, Hotel Mifujien lists a Fuji and lake view for every room type, and Fufu Kawaguchiko's rooms are all suites with a Fuji view. At La Vista all but one room type has the view, and at Royal Hotel Kawaguchiko some rooms do not. Asafuji and Fufu read ${TODAY}, the others ${OWN}.`,
+  },
+  {
+    q: "How much is a Kawaguchiko ryokan with a Mt Fuji view?",
+    a: "For two adults with dinner and breakfast, from ¥28,600 a night at Hotel Mifujien (Mt Fuji view plan, Japanese room) to ¥99,000 and up at Fufu Kawaguchiko, a suite with its own open-air hot spring bath booked 30 days ahead (¥110,000 and up on the standard plan). Prices rise on busy dates: Fufu showed ¥150,700 for Wednesday 24 February 2027. Read on the inns' booking pages, 14 December 2026.",
   },
   {
     q: "Is there a Kawaguchiko ryokan with a private onsen in the room?",
@@ -193,10 +245,10 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Kawaguchiko Ryokan with Mt Fuji View & Private Onsen 2026";
-const H1_LINE = "Kawaguchiko Ryokan with Mt Fuji View & Private Onsen 2026:";
+const TITLE = "Kawaguchiko Ryokan with Mt Fuji View 2026: 6 Inns, ¥28,600+";
+const H1_LINE = "Kawaguchiko Ryokan with Mt Fuji View 2026:";
 const DESCRIPTION =
-  "Kawaguchiko ryokan with Mt Fuji view: Asafuji, Mifujien and Fufu face Fuji from every room; only Fufu has a private onsen in-room. Check dates on Klook.";
+  "Kawaguchiko ryokan with Mt Fuji view: 3 of 6 inns face Fuji from every room. For two with dinner: Mifujien from ¥28,600, Fufu (private onsen) from ¥99,000.";
 
 const ROUTE = "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -288,7 +340,7 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            {H1_LINE} <br />6 Inns, Which Rooms Face the Mountain
+            {H1_LINE} <br />6 Inns, ¥28,600+ for Two With Dinner
           </h1>
           <p className={styles.heroSubtitle}>
             Six inns at Lake Kawaguchi, compared on what their own sites say about the view, the hot spring and
@@ -317,14 +369,15 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
         {/* Lead paragraph: the whole answer, in the body rather than the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The <strong>Kawaguchiko ryokan with a Mt Fuji view</strong> from every room are Hotel Asafuji,
-            Hotel Mifujien and Fufu Kawaguchiko, going by each inn&apos;s own site, and Fufu is the only one
-            of the six compared here with a <strong>private onsen</strong>: an open-air natural hot spring
-            bath in every suite. La Vista Fujikawaguchiko has 4 private baths you use without booking, 24
-            hours a day, and Kawaguchiko Station is about 1 hour 45 minutes from Busta Shinjuku by highway
-            bus (¥2,200, or ¥2,000 booked online). Winter is the season the town&apos;s tourism federation
-            names for a clear view, so book those rooms early. Asafuji, Fufu, La Vista and Fujikyu read on{" "}
-            {TODAY}; Mifujien on {OWN}.
+            Of the six <strong>Kawaguchiko ryokan with a Mt Fuji view</strong> compared here,{" "}
+            <strong>three face Mt Fuji from every room</strong>: Hotel Asafuji, Hotel Mifujien and Fufu
+            Kawaguchiko. A night for <strong>two with dinner and breakfast costs from ¥28,600</strong> at
+            Mifujien (Mt Fuji view plan) <strong>to ¥99,000 and up</strong> at Fufu, the only one with a{" "}
+            <strong>private onsen</strong> in every suite, on the inns&apos; own booking pages on 14 December
+            2026. La Vista Fujikawaguchiko has 4 private baths you use without booking, 24 hours a day, and
+            Kawaguchiko Station is about 1 hour 45 minutes from Busta Shinjuku by highway bus (¥2,200, or
+            ¥2,000 booked online). Views and baths read on {TODAY} (Asafuji, Fufu, La Vista) and {OWN}
+            (Mifujien).
           </p>
         </section>
 
@@ -340,12 +393,12 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
                 <p className={styles.verdictStatValue}>Asafuji, Mifujien, Fufu</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Hot spring bath in the room</p>
-                <p className={styles.verdictStatValue}>Fufu Kawaguchiko</p>
+                <p className={styles.verdictStatLabel}>Two people, dinner and breakfast</p>
+                <p className={styles.verdictStatValue}>¥28,600 – ¥99,000+</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>From Shinjuku by bus</p>
-                <p className={styles.verdictStatValue}>About 1 h 45 min</p>
+                <p className={styles.verdictStatLabel}>Hot spring bath in the room</p>
+                <p className={styles.verdictStatValue}>Fufu Kawaguchiko</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Clearest season</p>
@@ -369,14 +422,71 @@ export default function KawaguchikoRyokanMtFujiViewPage({ updated }: { updated: 
 
         <EsimCtaTop />
 
+        {/* Prices */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Price per night</span>
+          <h2 className={styles.sectionTitle}>How Much Is a Kawaguchiko Ryokan with a Mt Fuji View?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            From ¥28,600 for two with dinner and breakfast at Hotel Mifujien, and from ¥99,000 at Fufu
+            Kawaguchiko for a suite with its own open-air hot spring bath. Both prices are the lowest each inn
+            shows before you pick a date; a busy winter weekday can cost half as much again.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Inn", "2 adults, 1 night, dinner and breakfast", "Plan and room", "Source"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>Answer</td>
+                    <td style={{ fontSize: "0.86rem" }}><strong>¥28,600 – ¥99,000 and up</strong></td>
+                    <td style={{ fontSize: "0.86rem" }}>Mifujien Fuji-view room to Fufu private-onsen suite</td>
+                    <td style={{ fontSize: "0.82rem" }}>Inns&apos; booking pages</td>
+                  </tr>
+                  {priceRows.map((row) => (
+                    <tr key={row.inn}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{row.inn}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.plan}</td>
+                      <td style={{ fontSize: "0.82rem" }}>{row.source}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {PRICE_ISO}</strong> · Sources:
+            https://d-reserve.jp/GSEA001F01300/GSEA001A01?hotelCode=0000003487,
+            https://go-kpgluxuryhotels.reservation.jp/ja/hotels/fufukawaguchiko/plans. Fufu&apos;s totals include tax
+            and service charge. Klook shows its own price for your dates.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={kawaguchikoMifujien.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Mifujien on Klook →
+            </KlookLink>
+            <KlookLink href={kawaguchikoFufu.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check Fufu on Klook →
+            </KlookLink>
+            <KlookLink href={fujikawaguchikoHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              All Fujikawaguchiko hotels →
+            </KlookLink>
+          </div>
+        </section>
+
         {/* Inns */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Mt Fuji view hotels, Kawaguchiko</span>
           <h2 className={styles.sectionTitle}>Which Kawaguchiko Ryokan Has the Best Mt Fuji View?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Fufu, Asafuji and Mifujien, whose own sites give the view for every room. The first row is the only
-            one with a hot spring bath in the room. Prices move by date, so none are listed here: open Klook
-            for yours.
+            one with a hot spring bath in the room. Prices move by date: the lowest each inn shows are in the
+            table above.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

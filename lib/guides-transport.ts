@@ -103,7 +103,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/sapporo-noboribetsu-area-pass",
     badge: "Pass",
-    title: "JR Sapporo-Noboribetsu Area Pass 2026: Price & Worth It",
+    title: "Sapporo-Noboribetsu Area Pass 2026: ¥10,000 for 4 Days",
     desc: "¥10,000 for 4 days bought ahead (¥11,000 at a station) between New Chitose Airport, Sapporo, Otaru and Noboribetsu. JR Hokkaido's Noboribetsu plus Otaru example costs ¥13,380.",
     group: "passes",
     city: "other",
@@ -203,7 +203,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/fukuoka-tourist-city-pass",
     badge: "Pass",
-    title: "Fukuoka Tourist City Pass 2026: Price, Coverage & Worth It",
+    title: "Fukuoka Tourist City Pass: ¥2,500 a Day, ¥2,800 With Dazaifu",
     desc: "One day of buses, trains, subway and ferries: Fukuoka City ¥2,500, with Dazaifu ¥2,800 for adults; overseas visitors only, passport required.",
     group: "passes",
     city: "other",

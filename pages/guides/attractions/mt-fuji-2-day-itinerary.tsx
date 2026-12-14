@@ -745,7 +745,7 @@ export default function MtFuji2DayItineraryPage({ updated }: { updated: PageUpda
           <h2 className={styles.sectionTitle}>Keep Reading</h2>
           <div className={styles.relatedGrid}>
             {[
-              ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View & Private Onsen 2026"],
+              ["/guides/attractions/kawaguchiko-ryokan-mt-fuji-view", "Kawaguchiko Ryokan with Mt Fuji View 2026: 6 Inns, ¥28,600+"],
               ["/guides/attractions/kawaguchiko-day-trip-from-tokyo", "Tokyo to Kawaguchiko Day Trip 2026: Bus, Train or Tour?"],
               ["/guides/attractions/mt-fuji-panoramic-ropeway-tickets", "Mt. Fuji Panoramic Ropeway 2026: Price, Hours & Closures"],
               ["/guides/attractions/fuji-q-highland-tickets", "Fuji-Q Highland Tickets 2026: Free Pass, Toku-Q Pack & Price"],

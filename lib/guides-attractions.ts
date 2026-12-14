@@ -647,7 +647,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/kawaguchiko-ryokan-mt-fuji-view",
     badge: "Where to stay",
-    title: "Kawaguchiko Ryokan with Mt Fuji View (2026): 6 Inns",
+    title: "Kawaguchiko Ryokan with Mt Fuji View 2026: 6 Inns, ¥28,600+",
     desc: "Six inns at Lake Kawaguchi compared on what their own sites say about the Mt Fuji view, hot spring baths and station shuttles, with bus and train fares from Shinjuku and the clearest season.",
     // Same key as hakone-ryokan-private-onsen: an overnight stay outside the city hubs.
     group: "cities",
