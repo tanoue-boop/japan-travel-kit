@@ -497,8 +497,10 @@ export default function HarukaVsNankaiRapitPage({ updated }: { updated: PageUpda
             southern Osaka, the <strong>Nankai Rapi:t</strong> is the direct train and the cheaper discounted ticket.
           </p>
           <p className={styles.verdictText}>
-            For <strong>Tennoji, Umeda, Shin-Osaka or Kyoto</strong>, or with a JR Pass or Kansai Area Pass, the{" "}
-            <strong>JR Haruka</strong> runs there in one seat. Match the train to your hotel station.
+            For <strong>Tennoji, Umeda, Shin-Osaka or Kyoto</strong>, or with a JR Pass or{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> (now the WEST QR version — the
+            paper pass ended on 30 September 2026; the Rapi:t is not on it), the <strong>JR Haruka</strong> runs there
+            in one seat. Match the train to your hotel station.
           </p>
         </section>
 

@@ -1193,6 +1193,11 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             {JR_WEST_PASS_CHECKED}, and two HARUKA singles to Kyoto on their own are ¥5,400 from 1 November
             2026. That is the whole argument in one line. Here is what it is being compared against.
           </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            The <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> is still sold: only the
+            paper version ended, on 30 September 2026, and the WEST QR version on your phone is the one you buy for
+            these three days.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -1224,7 +1229,7 @@ export default function OsakaKyotoThreeDayItineraryPage({ updated }: { updated: 
             it. And if the airport run is your only JR ride at all, the ¥3,000 Kansai Mini Pass or two singles
             are cheaper. Our{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> guide has the full price
-            table, the line-by-line coverage and the 1 October 2026 switch to the WEST QR version.
+            table, the line-by-line coverage and how it compares with the other Kansai passes.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrKansaiAreaPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

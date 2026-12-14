@@ -516,7 +516,8 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
             the{" "}
             <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> is the regional
             option: ¥2,700 for 1 day, covering the JR lines Osaka–Kyoto, Kyoto–Nara and the HARUKA from
-            Kansai Airport, but not the Kintetsu.
+            Kansai Airport, but not the Kintetsu. It is still on sale as a WEST QR ticket on your phone; only the
+            paper version ended, on 30 September 2026.
           </p>
         </section>
 

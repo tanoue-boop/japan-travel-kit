@@ -525,6 +525,12 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             the question is which days to cover. The first table is what each JR leg costs on its own; the second
             puts the passes against it.
           </p>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            If an older guide says the{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> is discontinued, that is the
+            paper version, which stopped selling on 30 September 2026; the WEST QR pass on your phone is the same
+            1-to-4-day JR pass with the HARUKA, at the prices above.
+          </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>The JR legs on single tickets</h3>
           <SimpleTable
             head={["Leg", "Adult fare", "Day"]}

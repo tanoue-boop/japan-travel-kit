@@ -358,7 +358,9 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
             ¥580. A Hankyu return is ¥820, so the{" "}
             <KlookLink href={kansaiRailwayPass.url} {...kBtn}>Kansai Railway Pass</KlookLink> only pays if the same days
             include Kobe, Nara or the airport on the private lines. The KANSAI ONE PASS is an IC card that pays fare by
-            fare, not a discount pass, and its sales are being wound down.
+            fare, not a discount pass, and its sales are being wound down. For the JR side, the{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> is still on sale as a WEST QR
+            ticket (only the paper version ended, on 30 September 2026) and is compared below.
           </p>
           <p className={styles.bodyText} style={note}>
             Last checked: 2026-12-02 — {ext(HANKYU_URL, "Hankyu, Osaka to Kyoto")};{" "}

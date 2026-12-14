@@ -25,6 +25,9 @@ import {
   jrKansaiMiniPass,
   kansaiAreaPassSameDayCards,
   kansaiAreaPassSameDayPrep,
+  klookEsim,
+  kyotoStayAreas,
+  osakaStayAreas,
 } from "../../../../lib/klook-links";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -59,6 +62,12 @@ const DESC =
 // fiscal 2023) and the KANSAI RAILWAY PASS LITE page (2DAY ¥5,200 / 3DAY ¥6,500 adult, sold
 // 1 Oct 2026 – 31 Mar 2027, online only, no JR). Kintetsu keeps 13 Nov; the nationwide JR Pass
 // and OSAKA AMAZING PASS keep 3 Nov.
+// 2026-12-14 (task-jtk-20261214-R01): aligned with the English R01 rewrite — opening, "discontinued?"
+// and "which pass in 2026?" H2s with the 4-row pass table and CTAs, coverage H2 "HARUKA and Nara",
+// FAQ matched to the English five.
+const R01_ISO = "2026-12-14";
+const R01_CHECKED = dateLabel(R01_ISO, LOCALE);
+const PASS_LIST_URL = "https://www.westjr.co.jp/global/en/ticket/pass/";
 const CHECKED_ISO = "2026-12-04";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const R04_CHECKED = dateLabel("2026-11-13", LOCALE);
@@ -234,20 +243,20 @@ const worthRows = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "JR Kansai Area Pass หยุดขายแล้วหรือยัง?",
+    a: `หยุดขายเฉพาะแบบกระดาษ JR West หยุดขาย Kansai Area Pass แบบกระดาษเมื่อ 30 กันยายน 2026 และตอนนี้ขายพาส 1–4 วันแบบเดียวกันในชื่อ WEST QR Kansai Area Pass ซึ่งใช้ QR code บนมือถือ ราคาผู้ใหญ่ ${QR_1_DAY} (1 วัน) ¥4,700 (2 วัน) ¥5,500 (3 วัน) และ ${QR_4_DAY} (4 วัน) ซื้อเป็นวอเชอร์จากบริษัทท่องเที่ยวนอกญี่ปุ่น พาสกระดาษที่ซื้อก่อน 30 กันยายนยังใช้ได้ตามระยะเวลา ตรวจสอบจาก westjr.co.jp เมื่อ ${R01_CHECKED}`,
+  },
+  {
     q: "JR Kansai Area Pass ราคาเท่าไร?",
     a: `ผู้ใหญ่ ${QR_1_DAY} สำหรับ 1 วัน ¥4,700 สำหรับ 2 วัน ¥5,500 สำหรับ 3 วัน และ ${QR_4_DAY} สำหรับ 4 วันติดกัน เด็กอายุ 6–11 ปีจ่ายครึ่งราคา (¥1,350 / ¥2,350 / ¥2,750 / ¥3,350) ราคานี้เป็นราคาของ WEST QR Kansai Area Pass ของ JR West ซึ่งเป็นรูปแบบที่จำหน่ายอยู่ในปัจจุบัน Kansai Area Pass แบบกระดาษรุ่นเก่า (¥2,800 / ¥4,800 / ¥5,800 / ¥7,000) หยุดขายเมื่อ 30 กันยายน 2026 ตรวจสอบจาก westjr.co.jp เมื่อ ${CHECKED}`,
   },
   {
-    q: "Kansai Thru Pass ยังขายอยู่ไหมในปี 2026?",
-    a: `ไม่ขายแล้ว Surutto KANSAI ประกาศเมื่อวันที่ 22 กุมภาพันธ์ 2024 ว่า KANSAI THRU PASS หยุดขายเมื่อสิ้นปีงบประมาณ 2023 พาสรถไฟเอกชนที่ขายอยู่ตอนนี้คือ KANSAI RAILWAY PASS LITE ราคา ¥5,200 สำหรับ 2 วัน และ ¥6,500 สำหรับ 3 วัน (ผู้ใหญ่) ขายทางออนไลน์เท่านั้น ช่วงจำหน่าย 1 ตุลาคม 2026 ถึง 31 มีนาคม 2027 พาสนี้ใช้กับ Osaka Metro และรถไฟเอกชนได้ แต่ใช้กับ JR ไม่ได้ จึงไม่รวม HARUKA ถ้าจะนั่ง JR และ HARUKA พาสที่ต้องซื้อคือ JR Kansai Area Pass (${QR_1_DAY}–${QR_4_DAY}) ตรวจสอบ ${CHECKED} จาก surutto.com`,
+    q: "ปี 2026 ควรซื้อพาสคันไซแบบไหน?",
+    a: `ถ้าเดินทางจากสนามบินคันไซและนั่ง JR ระหว่างเกียวโต โอซาก้า และนารา ให้ซื้อ JR Kansai Area Pass (1–4 วัน ${QR_1_DAY}–${QR_4_DAY} รวม HARUKA) ถ้าจะไปโอกายามะ คิโนซากิออนเซ็น หรืออามาโนะฮาชิดาเตะ ให้ซื้อ Kansai WIDE Area Pass 5 วัน (¥12,000) ถ้านั่งรถไฟเอกชนและ Osaka Metro ให้ซื้อ KANSAI RAILWAY PASS LITE (¥5,200 สำหรับ 2 วัน ¥6,500 สำหรับ 3 วัน ออนไลน์เท่านั้น ไม่รวม JR) ซึ่งมาแทน Kansai Thru Pass หลังปีงบประมาณ 2023 ส่วน KANSAI ONE PASS เป็นบัตร IC เติมเงิน ไม่ใช่พาส และจะหยุดขายภายในมีนาคม 2027 ตรวจสอบ ${R01_CHECKED}`,
   },
   {
-    q: "Kansai Area Pass กับ Kansai WIDE Area Pass ควรซื้อแบบไหน?",
-    a: `Kansai Area Pass เหมาะกับนักท่องเที่ยวส่วนใหญ่ที่มาคันไซเป็นครั้งแรก ส่วน Kansai WIDE Area Pass เหมาะเฉพาะเมื่อไปไกลกว่าฮิเมจิ Area Pass ราคา ${QR_1_DAY}–${QR_4_DAY} สำหรับ 1–4 วัน และใช้กับชินคันเซ็นไม่ได้ ส่วน WIDE ราคา ¥12,000 สำหรับ 5 วันติดกัน และยังใช้ที่นั่งแบบระบุที่นั่งบนชินคันเซ็นซันโยระหว่างชินโอซาก้ากับโอกายามะได้ รวมถึงคิโนซากิออนเซ็น อามาโนะฮาชิดาเตะ ทตโตริ ชิราฮามะ และทาคามัตสึ ถ้าแผนของคุณคือเกียวโต โอซาก้า นารา โกเบ และฮิเมจิ Area Pass แบบ 4 วัน (${QR_4_DAY}) ราคาถูกกว่าอยู่ ¥5,300 ข้อมูลของพาสทั้งสองแบบตรวจสอบจาก westjr.co.jp เมื่อวันที่ ${CHECKED}`,
-  },
-  {
-    q: "Kansai Area Pass กับ Kansai One Pass: One Pass หยุดขายแล้วหรือยัง?",
-    a: `หยุดขายแล้ว และไม่เคยเป็นสินค้าประเภทเดียวกัน KANSAI ONE PASS เป็นบัตร IC เติมเงิน ไม่ใช่พาสรถไฟ ผู้ให้บริการแต่ละรายทยอยยุติการจำหน่ายตั้งแต่วันที่ 1 พฤศจิกายน 2025 เมื่อบัตรที่มีอยู่หมด และจะหยุดขายทั้งหมดภายในสิ้นปีงบประมาณ 2026 (มีนาคม 2027) ตามประกาศร่วมลงวันที่ 23 ธันวาคม 2024 ของ JR West และผู้ให้บริการอีก 9 ราย บัตรที่ซื้อไปแล้วยังใช้เป็นบัตร IC ได้ ส่วนสิทธิพิเศษที่ร้านค้าและสถานที่ท่องเที่ยวจะสิ้นสุดเมื่อสิ้นปีงบประมาณ 2026 ประกาศนี้ไม่ได้ระบุว่าจะมีบัตรประเภทใดมาใช้แทน ตรวจสอบ ${CHECKED}`,
+    q: "Kansai Area Pass ใช้นั่ง HARUKA และไปนาราได้ไหม?",
+    a: `ได้ นั่ง HARUKA ระหว่างสนามบินคันไซ เท็นโนจิ ชินโอซาก้า และเกียวโต ในที่นั่งไม่ระบุได้ไม่จำกัด และจองที่นั่งรถธรรมดาได้ 2 ครั้ง (จองบนเว็บ WEST-QR ได้ตั้งแต่ 30 วันก่อนเดินทาง) ไปนาราได้ด้วย JR สาย Nara จากเกียวโต และสาย Yamatoji จากเท็นโนจิ ถึงสถานี JR Nara แต่ใช้กับ Kintetsu ไป Kintetsu-Nara ชินคันเซ็น และรถไฟใต้ดินไม่ได้ ตรวจสอบ ${R01_CHECKED}`,
   },
   {
     q: "Kansai Area Pass คุ้มไหมสำหรับเที่ยวเกียวโตและโอซาก้า?",
@@ -416,7 +425,7 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>JR Kansai Area Pass</strong> ราคา <strong>{QR_1_DAY} สำหรับ 1 วัน ¥4,700 สำหรับ 2 วัน ¥5,500 สำหรับ 3 วัน และ {QR_4_DAY} สำหรับ 4 วัน</strong> สำหรับผู้ใหญ่ (เด็กอายุ 6–11 ปีจ่ายครึ่งราคา) ตามหน้า WEST QR อย่างเป็นทางการของ JR West ที่ตรวจสอบเมื่อ {CHECKED} JR Kansai Area Pass รวม <strong>HARUKA จากสนามบินคันไซไปเกียวโต</strong> (ที่นั่งแบบไม่ระบุที่นั่งไม่จำกัดเที่ยว และจองที่นั่งได้ 2 ครั้ง โดยตั๋ว HARUKA เที่ยวเดียวไปเกียวโตราคา ¥2,700 เท่ากับพาส 1 วันพอดี) แต่ JR Kansai Area Pass <strong>ใช้กับชินคันเซ็นไม่ได้</strong> และใช้กับรถไฟใต้ดินหรือสาย Kintetsu, Hankyu, Keihan, Nankai ไม่ได้ ทริป 3 วัน สนามบินคันไซ → เกียวโต → นารา → โอซาก้า → สนามบินคันไซ หากซื้อตั๋ว JR แยกจะมีค่าโดยสารรวม ¥6,620 เทียบกับพาส 3 วันราคา ¥5,500 ส่วน Kansai Thru Pass ไม่มีจำหน่ายแล้ว และ <strong>Kansai WIDE Area Pass</strong> (¥12,000, 5 วัน) จะคุ้มก็ต่อเมื่อเดินทางไกลกว่าฮิเมจิเท่านั้น
+            ที่หยุดขายมีเพียง <strong>JR Kansai Area Pass แบบกระดาษ (หยุดขาย 30 กันยายน 2026)</strong> พาสที่ซื้อได้ตอนนี้คือ <strong>WEST QR Kansai Area Pass</strong> ของ JR West ซึ่งใช้ QR code บนมือถือ ราคาผู้ใหญ่ <strong>{QR_1_DAY} สำหรับ 1 วัน ¥4,700 สำหรับ 2 วัน ¥5,500 สำหรับ 3 วัน และ {QR_4_DAY} สำหรับ 4 วัน</strong> เด็กอายุ 6–11 ปีครึ่งราคา (westjr.co.jp ตรวจสอบเมื่อ {R01_CHECKED}) ใช้กับ <strong>HARUKA จากสนามบินคันไซ</strong> (ที่นั่งไม่ระบุไม่จำกัดเที่ยว จองที่นั่งได้ 2 ครั้ง) และรถไฟ JR ไปเกียวโต โอซาก้า นารา และโกเบได้ แต่ <strong>ใช้กับชินคันเซ็นไม่ได้</strong> รวมถึงรถไฟใต้ดินและสาย Kintetsu, Hankyu, Keihan, Nankai ส่วน Kansai Thru Pass สำหรับรถไฟเอกชนหยุดขายหลังปีงบประมาณ 2023 และพาสที่มาแทนคือ KANSAI RAILWAY PASS LITE (¥5,200 สำหรับ 2 วัน ¥6,500 สำหรับ 3 วัน) ไม่รวม JR และ HARUKA
           </p>
         </section>
 
@@ -459,6 +468,76 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
 
         {/* P01 (5 Dec 2026): EsimCtaTop (Simbye first) moved here directly under the main CTA, before the first H2. */}
         <EsimCtaTop />
+
+        {/* R01 (14 Dec 2026): "is it discontinued?" */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>ยังขายอยู่ไหม</span>
+          <h2 className={styles.sectionTitle}>JR Kansai Area Pass หยุดขายแล้วหรือยัง?</h2>
+          <p className={styles.bodyText}>ยังไม่หยุด ที่หยุดขายมีเพียงแบบกระดาษ JR West หยุดขาย Kansai Area Pass แบบกระดาษเมื่อ 30 กันยายน 2026 และขายพาส 1–4 วันแบบเดียวกันในชื่อ WEST QR Kansai Area Pass ราคา {QR_1_DAY}–{QR_4_DAY} ถูกกว่าแบบกระดาษ ¥100–¥300</p>
+          <p className={styles.bodyText}>สิ่งที่ต่างคือวิธีใช้: ซื้อวอเชอร์จากบริษัทท่องเที่ยวนอกญี่ปุ่น แล้วสแกน QR code บนมือถือที่ประตูตรวจตั๋ว JR โดยไม่ต้องแลกตั๋วที่สถานี เมื่อ {R01_CHECKED} <a href={PASS_LIST_URL} target="_blank" rel="noopener noreferrer">รายการ JR-WEST RAIL PASS ของ JR West</a> ไม่มีพาสแบบกระดาษแล้ว ส่วน <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">หน้า WEST QR Kansai Area Pass</a> แสดงราคาข้างต้น พาสกระดาษที่ซื้อก่อน 30 กันยายนยังใช้ได้ตามระยะเวลา</p>
+        </section>
+
+        {/* R01 (14 Dec 2026): four "Kansai pass" products in one table, CTA directly under it. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>เลือกพาส</span>
+          <h2 className={styles.sectionTitle}>ปี 2026 ควรซื้อพาสคันไซแบบไหน?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>ถ้าเดินทางจากสนามบินคันไซและนั่ง JR ระหว่างเกียวโต โอซาก้า และนารา ให้ซื้อ JR Kansai Area Pass ({QR_1_DAY} สำหรับ 1 วัน ถึง {QR_4_DAY} สำหรับ 4 วัน) อีกสามแบบเหมาะกับทริป JR ที่ไกลกว่า รถไฟเอกชน หรือการจ่ายตามจริง</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["พาส", "ใช้ได้กับ", "จำนวนวัน", "ราคา (ผู้ใหญ่)", "HARUKA", "ซื้อเมื่อ"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>สรุป</td>
+                    <td colSpan={5} className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>สนามบินคันไซ + JR ในเกียวโต โอซาก้า นารา → Kansai Area Pass / โอกายามะ คิโนซากิ → WIDE / รถไฟเอกชน → KANSAI RAILWAY PASS LITE / KANSAI ONE PASS ไม่ใช่พาส</td>
+                  </tr>
+                  {[
+                    ["JR Kansai Area Pass (WEST QR)", "รถไฟ JR West ทั่วไปรอบสนามบินคันไซ โอซาก้า เกียวโต นารา โกเบ ฮิเมจิ และวากายามะ", "1, 2, 3 หรือ 4 วันติดกัน", `${QR_1_DAY} · ¥4,700 · ¥5,500 · ${QR_4_DAY}`, "✓ ที่นั่งไม่ระบุไม่จำกัด จองที่นั่ง 2 ครั้ง", "เที่ยวคันไซด้วย JR เข้าออกทางสนามบินคันไซ"],
+                    ["Kansai WIDE Area Pass (JR West)", "พื้นที่ JR กว้างขึ้น + ชินคันเซ็นซันโย ชินโอซาก้า ⇔ โอกายามะ และรถด่วนพิเศษ", "5 วันติดกัน", "¥12,000", "✓ ที่นั่งจอง", "เฉพาะเมื่อไปโอกายามะ คิโนซากิออนเซ็น อามาโนะฮาชิดาเตะ หรือชิราฮามะ"],
+                    ["KANSAI RAILWAY PASS LITE (แทน Kansai Thru Pass)", "Osaka Metro และรถไฟเอกชน (Hankyu, Hanshin, Keihan, Kintetsu, Nankai) ไม่รวม JR", "2 หรือ 3 วันติดกัน", "¥5,200 · ¥6,500 (ขายถึง 31 มี.ค. 2027 ออนไลน์เท่านั้น)", "✗ ไม่รวม JR", "ไปนาราด้วย Kintetsu อาราชิยามะด้วย Hankyu นัมบะด้วย Nankai"],
+                    ["KANSAI ONE PASS", "ไม่ใช่พาส แต่เป็นบัตร IC เติมเงินที่จ่ายค่าโดยสารทีละเที่ยว", "—", "จ่ายตามการใช้ หยุดขายภายในมีนาคม 2027", "ไม่ใช่ตั๋ว HARUKA", "ไม่ต้องซื้อ ใช้ ICOCA แทนได้"],
+                  ].map((r) => (
+                    <tr key={r[0]}>
+                      <td className={styles.tdProvider}>{r[0]}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r[1]}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r[2]}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.88rem" }}>{r[3]}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r[4]}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{r[5]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>ตรวจสอบล่าสุด: {R01_ISO} — แหล่งข้อมูลทางการ: <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, WEST QR Kansai Area Pass</a>, <a href={WIDE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer">JR West, Kansai WIDE Area Pass</a>, <a href={KRP_LITE_URL} target="_blank" rel="noopener noreferrer">Surutto KANSAI, KANSAI RAILWAY PASS LITE</a> และ <a href={KOP_NOTICE_URL} target="_blank" rel="noopener noreferrer">ประกาศยุติการขาย KANSAI ONE PASS (23 ธันวาคม 2024)</a> เด็กอายุ 6–11 ปีจ่ายครึ่งราคาสำหรับพาส JR</p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={KANSAI_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ดู WEST QR Kansai Area Pass บน Klook →
+            </KlookLink>
+            <KlookLink href={HARUKA_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              ตั๋ว HARUKA เที่ยวเดียว →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem" }}>ต่อไปคือที่พักริมสาย HARUKA และอินเทอร์เน็ตสำหรับ QR code: โรงแรมใกล้สถานีโอซาก้า (JR Special Rapid ไปเกียวโต โกเบ ฮิเมจิ) หรือสถานีเกียวโต (ปลายทาง HARUKA และสาย JR Nara) และ eSIM ที่ทำให้กด &quot;Use ticket&quot; ได้ทันทีที่ถึง</p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            <KlookLink href={klookFor(osakaStayAreas[0].url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              โรงแรมใกล้สถานีโอซาก้า →
+            </KlookLink>
+            <KlookLink href={klookFor(kyotoStayAreas[0].url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              โรงแรมใกล้สถานีเกียวโต →
+            </KlookLink>
+            <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              Klook eSIM ญี่ปุ่น →
+            </KlookLink>
+          </div>
+        </section>
 
         <KlookSameDayCards heading="ควรจองอะไรเพิ่มเติมในวันที่ใช้ Kansai Area Pass" cards={sameDayCards} locale={LOCALE} />
 
@@ -571,9 +650,9 @@ export default function ThKansaiAreaPassPage({ updated }: { updated: PageUpdated
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>การเดินทางที่ใช้พาสได้และไม่ได้</span>
-          <h2 className={styles.sectionTitle}>Kansai Area Pass ใช้กับชินคันเซ็น HARUKA และรถไฟใต้ดินได้ไหม?</h2>
+          <h2 className={styles.sectionTitle}>Kansai Area Pass ใช้นั่ง HARUKA และไปนาราได้ไหม?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ใช้กับ HARUKA ได้ (ที่นั่งแบบไม่ระบุที่นั่งไม่จำกัดเที่ยว จองที่นั่งได้ 2 ครั้ง) แต่ใช้กับชินคันเซ็นและรถไฟใต้ดินไม่ได้ นอกจาก HARUKA แล้วใช้ได้เฉพาะรถไฟ JR West ประเภท Special Rapid, Rapid และ Local บนสาย JR Kyoto, Kobe, Nara, Yamatoji และ Kansai Airport ไม่รวมรถด่วนพิเศษอื่น รถบัส หรือรถไฟเอกชน สิ่งที่พาสใช้ไม่ได้มักเป็นปัจจัยในการตัดสินใจซื้อมากกว่าสิ่งที่ใช้ได้
+            ได้ทั้งสองอย่าง: HARUKA จากสนามบินคันไซ (ที่นั่งไม่ระบุไม่จำกัดเที่ยว จองที่นั่งได้ 2 ครั้ง) และสถานี JR Nara ด้วยสาย JR Nara จากเกียวโต (เที่ยวเดียว ¥720) หรือสาย Yamatoji จากเท็นโนจิ (¥510) แต่ใช้กับ Kintetsu ไปสถานี Kintetsu-Nara ชินคันเซ็น และรถไฟใต้ดินไม่ได้ นอกจาก HARUKA แล้วใช้ได้เฉพาะรถไฟ JR West ประเภท Special Rapid, Rapid และ Local บนสาย JR Kyoto, Kobe, Nara, Yamatoji และ Kansai Airport ไม่รวมรถด่วนพิเศษอื่น รถบัส หรือรถไฟเอกชน สิ่งที่พาสใช้ไม่ได้มักเป็นปัจจัยในการตัดสินใจซื้อมากกว่าสิ่งที่ใช้ได้
           </p>
           <Table head={["บริการ", "ใช้พาสได้ไหม", "รายละเอียดการใช้งาน"]} lead={{ label: "สรุป", text: lineLead }} rows={lineRows.map((r) => [r.service, r.allowed, r.note])} />
           <p className={styles.bodyText} style={noteStyle}>

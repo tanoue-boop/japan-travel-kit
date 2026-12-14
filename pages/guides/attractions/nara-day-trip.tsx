@@ -603,8 +603,10 @@ export default function NaraDayTripPage({ updated }: { updated: PageUpdated }) {
           <h2 className={styles.sectionTitle}>Do You Need a Pass for a Nara Day Trip?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>No, not for Nara alone: a return is ¥1,360 from Namba or ¥1,440 from Kyoto, below every pass.</strong>{" "}
-            The Kintetsu Rail Pass 1day is ¥1,900 and the Kansai Area Pass 1-day ¥2,700; the second pays only on
-            a day that also includes a long JR ride, such as the HARUKA from Kansai Airport.
+            The Kintetsu Rail Pass 1day is ¥1,900 and the{" "}
+            <Link href="/guides/attractions/kansai-area-pass">JR Kansai Area Pass</Link> 1-day ¥2,700 (the WEST QR
+            version sold since the paper pass ended on 30 September 2026; it reaches JR Nara, not Kintetsu-Nara);
+            the second pays only on a day that also includes a long JR ride, such as the HARUKA from Kansai Airport.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

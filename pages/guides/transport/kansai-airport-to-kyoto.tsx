@@ -452,7 +452,10 @@ export default function KansaiAirportToKyotoPage({ updated }: { updated: PageUpd
             Kyoto Station: the driver loads the cases into the hold, every passenger has a seat, and it stops at the
             Hachijo Exit, the shinkansen side of the station. The bus also wins after 22:16, when the last HARUKA has
             gone. Neither needs a reservation from the airport — the bus is first come, first served, and the
-            HARUKA&apos;s non-reserved cars take the One-way Ticket.
+            HARUKA&apos;s non-reserved cars take the One-way Ticket. On the{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass</Link> — still sold as the WEST QR
+            version since the paper pass ended on 30 September 2026 — two HARUKA reserved seats are included, booked
+            online from 30 days before boarding.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrHarukaUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
