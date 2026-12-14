@@ -978,8 +978,8 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             ตรวจสอบก่อนซื้อบัตรลิฟต์สกี ไม่ใช่หลังจากนั้น ความคุ้มครองกีฬาบนหิมะขึ้นอยู่กับเงื่อนไขของกรมธรรม์แต่ละฉบับ เช่น SafetyWing คุ้มครองการเล่นสกีและสโนว์บอร์ดภายในเส้นทางสกีที่กำหนด หากสวมหมวกกันน็อก
             ส่วนการเล่นนอกเส้นทางที่กำหนดไม่อยู่ในเงื่อนไขนั้น และกรมธรรม์อื่นอาจต้องซื้อความคุ้มครองเพิ่ม วันที่เล่นหิมะเป็นวันที่มีความเสี่ยงต้องเสียค่ารักษาพยาบาลสูงที่สุดในทริปญี่ปุ่น
             เรื่องนี้จึงสำคัญกว่า ¥1,000 ที่ประหยัดได้จากการซื้อบัตรออนไลน์
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>
-              คู่มือประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>
+              คู่มือประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น
             </Link>{" "}
             สรุปข้อยกเว้นที่พบบ่อยในกรมธรรม์ และการเล่นแบบใดถือเป็นนอกเส้นทาง
           </p>
@@ -1022,7 +1022,7 @@ export default function ThGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             { href: "/th/guides/transport/jr-east-pass", title: "JR East Pass 2026: ราคา ¥35,000 โทโฮคุ นากาโนะ นีงาตะ คุ้มไหม" },
             { href: "/th/guides/transport/tokyo-wide-pass", title: "JR Tokyo Wide Pass 2026: ราคา ¥16,000 ใช้ที่ไหนได้ คุ้มไหม" },
             { href: "/guides/money/best-travel-insurance-japan", title: "ประกันการเดินทางไปญี่ปุ่น 2026: ใครควรเลือกความคุ้มครองแบบไหน (ภาษาอังกฤษ)" },
-            { href: "/guides/money/japan-ski-travel-insurance", title: "ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)" },
+            { href: "/th/guides/money/japan-ski-travel-insurance", title: "ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น" },
             { href: "/th/guides/attractions/niseko-ski-tours", title: "ทัวร์สกีนิเซโกะ 2026-27" },
             { href: "/th/guides/attractions/japan-winter-itinerary", title: "แผนเที่ยวญี่ปุ่นหน้าหนาว 12 วัน (2027)" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "ทัวร์ทาคายามะและชิราคาวาโกะ (2027) (ภาษาอังกฤษ)" },

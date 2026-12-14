@@ -455,7 +455,7 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
             纜車票、雪具租借與保險。Niseko United 的一日與多日纜車票價格請見{" "}
             <Link href="/zh-tw/guides/attractions/niseko-lift-ticket" style={linkStyle}>二世谷纜車票</Link>；滑雪課程、雪具租借與札幌出發的纜車票＋巴士一日遊比較請見{" "}
             <Link href="/zh-tw/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>；非雪道滑雪（off-piste）、救援與雪具的保障請見{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>日本滑雪旅遊保險（英文）</Link>。Resort Liner 也有前往留壽都的路線，請見{" "}
+            <Link href="/zh-tw/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅遊保險</Link>。Resort Liner 也有前往留壽都的路線，請見{" "}
             <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={linkStyle}>留壽都纜車票價格（英文）</Link>；另有自札幌出發的冬季滑雪巴士開往{" "}
             <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={linkStyle}>喜樂樂（英文）</Link>。
           </p>
@@ -479,7 +479,7 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
             { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌出發滑雪一日遊（英文）" },
             { href: "/zh-tw/guides/transport/new-chitose-airport-to-sapporo", title: "新千歲機場到札幌：JR 與巴士比較" },
-            { href: "/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅遊保險（英文）" },
+            { href: "/zh-tw/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅遊保險" },
             { href: "/guides/attractions/japan-ski-trip-itinerary", title: "日本滑雪行程（英文）" },
             { href: "/guides/attractions/rusutsu-lift-ticket", title: "留壽都纜車票價格（英文）" },
             { href: "/guides/attractions/kiroro-lift-ticket", title: "喜樂樂纜車票價格（英文）" },

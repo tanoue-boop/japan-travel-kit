@@ -136,7 +136,7 @@ export default function KoHakubaGoryu47LiftTicketPage({ updated }: { updated: Pa
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 고류 쪽이나 핫포의 숙소는{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>을 참고하세요. 나가노 출발 버스는 하쿠바 고류에 가장 먼저 정차하며, 자세한 내용은{" "}
           <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법(영어)</Link>에 있습니다. 출발 전에는{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>일본 스키 여행자 보험(영어)</Link>도 확인하세요.
+          <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.
         </p>
       }
       faq={[

@@ -1268,6 +1268,27 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "รีวิว Sakura Mobile 2026: ราคา eSIM และซิมการ์ดญี่ปุ่น เชื่อถือได้ไหม",
     thLabel: "รีวิว Sakura Mobile",
   },
+  // Added 2026-12-15 (task jtk-20261215-TR01): ski travel insurance, the first money-category
+  // translation (English page 2,296 GSC impressions and 45 clicks in 28 days, the most clicks of any
+  // untranslated page). Titles lead with each market's search phrasing: 일본 스키 여행자보험 (Naver /
+  // Google Korea), 日本滑雪 旅遊保險 (Taiwan / Hong Kong), 日本滑雪 旅游保险 (Singapore / Malaysia) and
+  // ประกันเดินทาง เล่นสกี ญี่ปุ่น (Thailand). Money pages need nothing else: the editions are real files
+  // under pages/<prefix>/guides/money/, picked up like every other category.
+  {
+    en: "/guides/money/japan-ski-travel-insurance",
+    zhTw: "/zh-tw/guides/money/japan-ski-travel-insurance",
+    zhTitle: "日本滑雪 旅遊保險推薦 2026：單板、雪道外與北海道親子滑雪",
+    zhLabel: "日本滑雪 旅遊保險",
+    zhCn: "/zh-cn/guides/money/japan-ski-travel-insurance",
+    zhCnTitle: "日本滑雪 旅游保险推荐 2026：单板、雪道外与北海道亲子滑雪",
+    zhCnLabel: "日本滑雪 旅游保险",
+    ko: "/ko/guides/money/japan-ski-travel-insurance",
+    koTitle: "일본 스키 여행자보험 추천 2026: 스노보드, 오프피스트, 가족 여행",
+    koLabel: "일본 스키 여행자보험",
+    th: "/th/guides/money/japan-ski-travel-insurance",
+    thTitle: "ประกันเดินทาง เล่นสกี ญี่ปุ่น 2026: สโนว์บอร์ด นอกเส้นทาง และทริปครอบครัวฮอกไกโด",
+    thLabel: "ประกันเดินทาง เล่นสกี ญี่ปุ่น",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR03): Kintetsu Rail Pass (English page 870 GSC
   // impressions in 28 days; linked from the translated kansai-area-pass and hokuriku-arch-pass).
   // Titles lead with the pass as Kintetsu's own localized pass pages write it: 긴테쓰 레일 패스

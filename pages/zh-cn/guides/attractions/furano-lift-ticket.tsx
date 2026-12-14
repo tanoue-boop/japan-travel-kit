@@ -121,7 +121,7 @@ export default function ZhCnFuranoLiftTicketPage({ updated }: { updated: PageUpd
         <p className={styles.bodyText}>
           周边信息请看<Link href="/guides/attractions/furano-biei-tour" hrefLang="en" style={linkStyle}>富良野和美瑛行程（英文）</Link>和{" "}
           <Link href="/zh-cn/guides/transport/sapporo-furano-area-pass" style={linkStyle}>札幌-富良野区域铁路周游券</Link>；从札幌到富良野的所有巴士和火车，都在<Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>札幌到富良野交通（英文）</Link>中比较；从机场出发的预约制滑雪巴士（到富良野 ¥6,000）和火车的比较，请看<Link href="/zh-cn/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>新千岁机场到富良野、二世谷、札幌交通</Link>。如果要安排较长的冬季行程，请看<Link href="/zh-cn/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日游</Link>和{" "}
-          <Link href="/zh-cn/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 日游</Link>。同一条线路再往前一站的滑雪场，请看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>TOMAMU 缆车票价格（英文）</Link>。出发前也请确认<Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>日本滑雪旅游保险（英文）</Link>。
+          <Link href="/zh-cn/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>北海道 7 日游</Link>。同一条线路再往前一站的滑雪场，请看<Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>TOMAMU 缆车票价格（英文）</Link>。出发前也请确认<Link href="/zh-cn/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅游保险</Link>。
         </p>
       }
       faq={[

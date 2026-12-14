@@ -164,6 +164,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/esim/japan-airport-sim-cards",
       "/zh-tw/guides/esim/best-pocket-wifi-japan",
       "/zh-tw/guides/esim/sakura-mobile-review",
+      "/zh-tw/guides/money/japan-ski-travel-insurance",
     ],
   },
 ];
@@ -298,6 +299,8 @@ const BLURBS: Record<string, string> = {
     "Klook 日本 eSIM，加上 Airalo、Holafly、eSIM Go、Sakura Mobile 的價格與網路比較。每天查核價格。",
   "/zh-tw/guides/esim/sakura-mobile-review":
     "Sakura Mobile 評價：旅遊 eSIM ¥1,375 起，7 天 ¥4,620（每天 3 GB）或吃到飽 ¥5,775，SIM 卡 ¥3,850 起，可在成田、羽田、關西、福岡機場櫃檯領取。附日本門號的月租方案每月 ¥3,278 起，Trustpilot 4.8 分。",
+  "/zh-tw/guides/money/japan-ski-travel-insurance":
+    "日本滑雪旅遊保險推薦：SafetyWing Essential 4 週 US$62.72（10～39 歲），壓雪道內的滑雪與單板為基本保障，但不含雪道外與搜索救援；二世谷野雪區救援最低 ¥100,000 由本人負擔。另比較 World Nomads、Heymondo 與北海道親子滑雪的兒童條件。",
   "/zh-tw/guides/esim/best-pocket-wifi-japan":
     "日本 WiFi 分享器租借，行動數據吃到飽每天 ¥830～¥1,980（含稅）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、關西機場櫃檯取機，郵筒歸還。",
   "/zh-tw/guides/esim/japan-airport-sim-cards":

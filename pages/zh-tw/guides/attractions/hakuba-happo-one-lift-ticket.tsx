@@ -164,7 +164,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>野澤溫泉滑雪（英文）</Link>與{" "}
           <Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>地獄谷野猿公苑一日遊</Link>。北邊的下一個雪場請見{" "}
           <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" hrefLang="en" style={linkStyle}>白馬岩岳纜車票價格（英文）</Link>。出發前請參考{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>日本滑雪旅遊保險（英文）</Link>。
+          <Link href="/zh-tw/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅遊保險</Link>。
         </p>
       }
       faq={[

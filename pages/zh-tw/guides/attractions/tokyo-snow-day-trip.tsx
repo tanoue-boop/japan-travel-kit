@@ -456,8 +456,8 @@ export default function ZhTwTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             <strong>一日遊通常照常出發。</strong>Yeti 一日遊的商品頁寫明下雨不取消，接送時間可能因交通與天氣而變動。Yeti＆溫泉一日遊可在 24
             小時前免費取消。各商品的取消期限不同，付款前請先確認。如果不只玩雪，還打算滑雪或單板滑雪，請先確認保單有寫明這些活動：{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>
-              日本滑雪與單板滑雪旅遊保險攻略（英文）
+            <Link href="/zh-tw/guides/money/japan-ski-travel-insurance" style={linkStyle}>
+              日本滑雪與單板滑雪旅遊保險攻略
             </Link>{" "}
             整理了滑雪道內的保障、安全帽與救援費用。
           </p>

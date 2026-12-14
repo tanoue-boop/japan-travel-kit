@@ -24,6 +24,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // The same SafetyWing ambassador link the other two insurance guides use — it is
 // the only approved insurance affiliate on this site. Heymondo and World Nomads
@@ -647,6 +648,7 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance" />
+        {hreflangLinks("/guides/money/japan-ski-travel-insurance")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance" />

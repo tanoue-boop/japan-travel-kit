@@ -481,8 +481,8 @@ export default function KoTokyoSnowDayTripPage({ updated }: { updated: PageUpdat
             날씨에 따라 픽업과 하차 시간이 바뀔 수 있다고 적혀 있습니다. 예티 & 온천 투어는 24시간 전까지 무료 취소입니다. 취소
             가능 기간은 상품마다 다르므로 결제 전에 확인하세요. 눈놀이가 아니라 스키나 스노보드를 탈 계획이라면, 먼저 보험 약관에 그
             활동이 적혀 있는지 확인하세요.{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>
-              일본 스키·스노보드 여행자 보험 가이드(영어)
+            <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>
+              일본 스키·스노보드 여행자 보험 가이드
             </Link>
             에서 정규 코스 안의 보장, 헬멧, 구조 비용을 정리했습니다.
           </p>

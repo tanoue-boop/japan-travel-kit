@@ -1040,8 +1040,8 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             정규 코스 안의 스키와 스노보드를 보장하지만 정규 슬로프 밖에서 타는 스키는 그 조건에 포함되지 않으며, 다른 보험은 추가 특약이 필요할 수
             있습니다. 눈 위에서 보내는 하루는 일본 여행 중 병원비가 나올 가능성이 가장 높은 날이므로, 온라인으로 리프트권을 사서
             아끼는 ¥1,000보다 이쪽이 더 중요합니다.{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>
-              일본 스키 여행자 보험 가이드(영어)
+            <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>
+              일본 스키 여행자 보험 가이드
             </Link>
             에서 일반적인 면책 조항의 구체적인 내용과 코스 밖으로 보는 범위를 정리했습니다.
           </p>
@@ -1084,7 +1084,7 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
             { href: "/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 누구에게 무엇이 필요한가 (영어)" },
-            { href: "/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험: 일반 보험이 제외하는 것 (영어)" },
+            { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험: 일반 보험이 제외하는 것" },
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어 2026-27: 리프트권, 장비 대여, 셔틀버스" },
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정(2027): 일자별 코스" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "다카야마와 시라카와고 투어(2027): 어디서 출발할까 (영어)" },

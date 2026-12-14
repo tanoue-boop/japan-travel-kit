@@ -271,7 +271,7 @@ export default function KoNisekoLiftTicketPage({ updated }: { updated: PageUpdat
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 홋카이도의 다른 겨울 일정은{" "}
           <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>와{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={linkStyle}>삿포로 출발 스키 당일치기(영어)</Link>를 참고하세요. 출발 전에는{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>일본 스키 여행자 보험(영어)</Link>도 확인하세요.
+          <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.
         </p>
       }
       faq={[

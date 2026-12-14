@@ -451,7 +451,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
             บัตรลิฟต์สกี การเช่าชุดอุปกรณ์สกี และประกันการเดินทาง ราคาบัตร 1 วันและหลายวันของ Niseko United อยู่ใน{" "}
             <Link href="/th/guides/attractions/niseko-lift-ticket" style={linkStyle}>บัตรลิฟต์สกีนิเซโกะ</Link> การเทียบคอร์สเรียนสกี การเช่าอุปกรณ์ และทัวร์บัตรลิฟต์สกี + รถบัสแบบไปเช้าเย็นกลับจากซัปโปโรอยู่ใน{" "}
             <Link href="/th/guides/attractions/niseko-ski-tours" style={linkStyle}>ทัวร์สกีนิเซโกะ</Link> และความคุ้มครองการเล่นนอกเส้นทางที่กำหนด การกู้ภัย และอุปกรณ์อยู่ใน{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>ประกันเดินทางสำหรับสกีในญี่ปุ่น (ภาษาอังกฤษ)</Link> รถบัส Resort Liner ยังมีเส้นทางไป Rusutsu ด้วย ดู{" "}
+            <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันเดินทางสำหรับสกีในญี่ปุ่น</Link> รถบัส Resort Liner ยังมีเส้นทางไป Rusutsu ด้วย ดู{" "}
             <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={linkStyle}>บัตรลิฟต์สกี Rusutsu (ภาษาอังกฤษ)</Link> และมีรถบัสสกีฤดูหนาวจากซัปโปโรไป{" "}
             <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={linkStyle}>Kiroro (ภาษาอังกฤษ)</Link> แยกต่างหาก
           </p>
@@ -475,7 +475,7 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
             { href: "/th/guides/attractions/niseko-ski-tours", title: "ทัวร์สกีนิเซโกะ" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "เล่นสกีแบบไปเช้าเย็นกลับจากซัปโปโร (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/new-chitose-airport-to-sapporo", title: "สนามบินนิวชิโตเสะไปซัปโปโร: รถไฟและรถบัส" },
-            { href: "/guides/money/japan-ski-travel-insurance", title: "ประกันเดินทางสำหรับสกีในญี่ปุ่น (ภาษาอังกฤษ)" },
+            { href: "/th/guides/money/japan-ski-travel-insurance", title: "ประกันเดินทางสำหรับสกีในญี่ปุ่น" },
             { href: "/guides/attractions/japan-ski-trip-itinerary", title: "แผนการเดินทางทริปสกีญี่ปุ่น (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/rusutsu-lift-ticket", title: "บัตรลิฟต์สกี Rusutsu (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/kiroro-lift-ticket", title: "บัตรลิฟต์สกี Kiroro (ภาษาอังกฤษ)" },

@@ -274,7 +274,7 @@ export default function ThNisekoLiftTicketPage({ updated }: { updated: PageUpdat
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>แผนการเดินทางไปเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)</Link> สำหรับกิจกรรมอื่น ๆ ในฮอกไกโดช่วงฤดูหนาว ดูได้ที่{" "}
           <Link href="/th/guides/attractions/hokkaido-winter-tours" style={linkStyle}>ทัวร์ฤดูหนาวฮอกไกโด</Link> และ{" "}
           <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={linkStyle}>ทริปเล่นสกี 1 วันจากซัปโปโร (ภาษาอังกฤษ)</Link> ก่อนเดินทาง ดู{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+          <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น</Link>
         </p>
       }
       faq={[

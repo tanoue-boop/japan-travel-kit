@@ -452,7 +452,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             리프트권, 장비 대여, 여행자 보험입니다. Niseko United의 1일권과 다일권 가격은{" "}
             <Link href="/ko/guides/attractions/niseko-lift-ticket" style={linkStyle}>니세코 리프트권</Link>, 강습, 장비 대여, 삿포로 출발 리프트권 + 버스 당일 투어 비교는{" "}
             <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>니세코 스키 투어(셔틀·리프트·렌탈)</Link>, 정규 슬로프 밖 활주, 구조 비용, 장비 관련 보장 내용은{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>일본 스키 여행자 보험(영어)</Link>에 정리했습니다. 같은 리조트 라이너 노선으로 루스츠에도 갈 수 있으며{" "}
+            <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>에 정리했습니다. 같은 리조트 라이너 노선으로 루스츠에도 갈 수 있으며{" "}
             <Link href="/guides/attractions/rusutsu-lift-ticket" hrefLang="en" style={linkStyle}>루스츠 리프트권(영어)</Link>을 참고하세요. 삿포로에서 출발하는 겨울 스키 버스가 따로 있는{" "}
             <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={linkStyle}>기로로(영어)</Link>도 있습니다.
           </p>
@@ -476,7 +476,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일치기(영어)" },
             { href: "/ko/guides/transport/new-chitose-airport-to-sapporo", title: "신치토세공항 삿포로 이동: 열차와 버스" },
-            { href: "/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험(영어)" },
+            { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험" },
             { href: "/guides/attractions/japan-ski-trip-itinerary", title: "일본 스키 여행 일정(영어)" },
             { href: "/guides/attractions/rusutsu-lift-ticket", title: "루스츠 리프트권(영어)" },
             { href: "/guides/attractions/kiroro-lift-ticket", title: "기로로 리프트권(영어)" },

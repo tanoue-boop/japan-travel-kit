@@ -691,6 +691,15 @@ const SEARCH_TERMS = {
     ko: "사쿠라 모바일",
     th: "รีวิว Sakura Mobile",
   },
+  // Added 2026-12-15 (TR01): each market's phrasing for ski travel insurance — 일본 스키 여행자보험
+  // (Naver / Google Korea), 日本滑雪 旅遊保險 (Taiwan / Hong Kong), 日本滑雪 旅游保险 (Singapore /
+  // Malaysia) and ประกันเดินทาง เล่นสกี ญี่ปุ่น (Thailand).
+  "/guides/money/japan-ski-travel-insurance": {
+    "zh-tw": "日本滑雪 旅遊保險",
+    "zh-cn": "日本滑雪 旅游保险",
+    ko: "일본 스키 여행자보험",
+    th: "ประกันเดินทาง เล่นสกี ญี่ปุ่น",
+  },
   "/guides/esim/japan-airport-sim-cards": {
     "zh-tw": "成田機場 SIM 卡",
     "zh-cn": "成田机场 SIM 卡",

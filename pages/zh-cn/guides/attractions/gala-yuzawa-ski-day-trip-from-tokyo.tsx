@@ -989,8 +989,8 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
           <p className={styles.bodyText}>
             请务必在购买缆车票前确认保障范围。雪上运动是否属于保障范围，取决于具体保单条款：例如 SafetyWing 将佩戴头盔时在雪道内进行的双板及单板滑雪纳入保障；在雪道外滑雪则不在该条款保障范围内，
             其他保单可能需要附加雪上运动保障条款。滑雪当天是日本旅行期间最可能产生医疗费用的一天，所以这比在线购票省下的 ¥1,000 更重要。{" "}
-            <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>
-              日本滑雪旅游保险攻略（英文）
+            <Link href="/zh-cn/guides/money/japan-ski-travel-insurance" style={linkStyle}>
+              日本滑雪旅游保险攻略
             </Link>
             整理了常见免责条款的具体内容，并说明哪些情况属于雪道外滑雪。
           </p>
@@ -1030,7 +1030,7 @@ export default function ZhCnGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             { href: "/zh-cn/guides/transport/jr-east-pass", title: "JR东日本铁路周游券 2026：5 天 ¥35,000，东北与长野新潟地区是否划算" },
             { href: "/zh-cn/guides/transport/tokyo-wide-pass", title: "JR东京广域周游券 2026：价格 ¥16,000、适用范围与是否划算" },
             { href: "/guides/money/best-travel-insurance-japan", title: "日本旅游保险推荐 2026：不同旅客适合哪些保障（英文）" },
-            { href: "/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅游保险：普通保单的免责范围（英文）" },
+            { href: "/zh-cn/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅游保险：普通保单的免责范围" },
             { href: "/zh-cn/guides/attractions/niseko-ski-tours", title: "二世古滑雪行程 2026-27" },
             { href: "/zh-cn/guides/attractions/japan-winter-itinerary", title: "日本冬季 12 天行程（2027）" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山和白川乡行程（2027）：从哪里出发（英文）" },

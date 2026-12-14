@@ -126,7 +126,7 @@ export default function ThFuranoLiftTicketPage({ updated }: { updated: PageUpdat
           <Link href="/th/guides/attractions/hokkaido-winter-tours" style={linkStyle}>ทัวร์ฮอกไกโด ฤดูหนาว</Link> และ{" "}
           <Link href="/th/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>แผนเที่ยวฮอกไกโด 7 วัน</Link> ลานสกีที่อยู่ถัดไปอีก 1 สถานีบนเส้นทางเดียวกัน ดู{" "}
           <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>ราคาบัตรลิฟต์สกีโทมามุ (ภาษาอังกฤษ)</Link> ก่อนเดินทาง ดู{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+          <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น</Link>
         </p>
       }
       faq={[

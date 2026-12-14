@@ -126,7 +126,7 @@ export default function KoFuranoLiftTicketPage({ updated }: { updated: PageUpdat
           <Link href="/ko/guides/attractions/hokkaido-winter-tours" style={linkStyle}>홋카이도 겨울 투어</Link>와{" "}
           <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>홋카이도 7일 여행 일정</Link>을 참고하세요. 같은 노선에서 한 정거장 더 가면 있는 스키장은{" "}
           <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={linkStyle}>토마무 리프트권 가격(영어)</Link>에 정리했습니다. 출발 전에는{" "}
-          <Link href="/guides/money/japan-ski-travel-insurance" hrefLang="en" style={linkStyle}>일본 스키 여행자 보험(영어)</Link>도 확인하세요.
+          <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.
         </p>
       }
       faq={[
