@@ -24,6 +24,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
 
 // Mirrors the English page (/guides/transport/tokyo-to-kyoto) section by section as of
 // 2026-12-01 (task jtk-20261201-TR02): same sections, tables, FAQ (8) and Klook CTAs in the same
@@ -291,6 +292,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 도쿄 → 교토 티켓 보기 →
               </KlookLink>
+              <JbtButton route="tokyoKyoto" locale="ko" />
               <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 클룩에서 JR 패스 가격 보기 →
               </KlookLink>
@@ -421,6 +423,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
               클룩에서 열차와 좌석 고르기 →
             </KlookLink>
           </div>
+          <ShinkansenWhereToBuy route="tokyoKyoto" locale="ko" />
         </section>
 
         <section className={styles.bodySection}>

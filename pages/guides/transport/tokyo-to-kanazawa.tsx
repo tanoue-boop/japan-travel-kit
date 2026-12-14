@@ -24,6 +24,7 @@ import BookingEsimCard from "../../../components/BookingEsimCard";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 import ThunderbirdLine from "../../../components/ThunderbirdLine";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Tokyo to Kanazawa on the Hokuriku Shinkansen. Added 27 Oct 2026; rewritten
@@ -398,6 +399,7 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
               <KlookLink href={shinkansenTokyoKanazawa.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Tokyo → Kanazawa Tickets →
               </KlookLink>
+              <JbtButton route="tokyoKanazawa" />
               <KlookLink href={hokurikuArchPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Hokuriku Arch Pass →
               </KlookLink>
@@ -521,6 +523,7 @@ export default function TokyoToKanazawaPage({ updated }: { updated: PageUpdated 
             passport and is for visitors on temporary-visitor status. No Klook price appears on this page: Klook
             prices change by date, so check the listing for your date.
           </p>
+          <ShinkansenWhereToBuy route="tokyoKanazawa" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={hokurikuArchPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Hokuriku Arch Pass (7 days) →

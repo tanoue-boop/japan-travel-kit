@@ -24,6 +24,7 @@ import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Osaka to Hiroshima on the Sanyo Shinkansen. Added 28 Oct 2026. Sister page to
@@ -445,6 +446,7 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
               <KlookLink href={shinkansenOsakaHiroshima.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Osaka → Hiroshima Tickets →
               </KlookLink>
+              <JbtButton route="osakaHiroshima" />
               <KlookLink href={osakaHiroshimaMiyajimaBulletTrainDayTrip.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Osaka Day Trip with the Bullet Train →
               </KlookLink>
@@ -590,6 +592,7 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             holders on a Temporary Visitor stamp. No Klook price appears on this page: Klook prices
             change by date, so check the listing for your date.
           </p>
+          <ShinkansenWhereToBuy route="osakaHiroshima" />
         </section>
 
         {/* Pass comparison */}

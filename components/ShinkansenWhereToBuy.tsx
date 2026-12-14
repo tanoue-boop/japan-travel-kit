@@ -1,0 +1,296 @@
+import Link from "next/link";
+import styles from "../styles/BestEsimJapan.module.css";
+import { INBOUND_REL, JBT_FEE, jbtSources, jbtUrls } from "../lib/inbound-partners";
+import type { TranslatedLocale } from "../lib/i18n";
+
+/**
+ * "Where do I buy it?" table placed directly under the fare table of the route pages
+ * (task jtk-20261214-R04), plus the Japan Bullet Train button used next to the main Klook CTA.
+ *
+ * Read by node fetch on 14 December 2026:
+ *  - smart-ex.jp/en/beginner/: "No annual membership fee!", board by QR-Ticket, ticket or IC card;
+ *    payment in yen. Topics 897 (1 Dec 2026): ticket pickup ends 31 March 2027, from 1 April 2027
+ *    board with a QR ticket or a transport IC card. smartEX sells the Tokaido, Sanyo and Kyushu
+ *    Shinkansen only (not the Hokuriku Shinkansen).
+ *  - japan-bullettrain.com terms §2: ticketing fee ¥1,830–¥3,430 per person per one-way journey,
+ *    depending on the language version used. FAQ: on the Tokaido, Sanyo and Kyushu Shinkansen the
+ *    QR code is scanned at the gate; on other lines (booked through Eki-net / e5489) it is exchanged
+ *    for paper tickets. Route pages: tokyo-to-kyoto, tokyo-to-osaka, tokyo-to-nagoya,
+ *    osaka-to-hiroshima and tokyo-to-ishikawa (Kanazawa) are sold; the FAQ names Tokyo to Hiroshima.
+ *  - jreast.co.jp/en/multi/faq/: JR-EAST Train Reservation is "free to join and use, and there are
+ *    no ticketing fees"; seats from 10:00 JST one month ahead; covers the Hokuriku Shinkansen.
+ *    /ticket/eticket.html: the Shinkansen e-ticket links the seat to an IC card (one per person), no
+ *    paper ticket.
+ * No Klook price is printed here.
+ */
+
+export const WHERE_TO_BUY_CHECKED = "2026-12-14";
+
+type Loc = "en" | TranslatedLocale;
+export type WhereToBuyRoute =
+  | "tokyoKyoto"
+  | "kyotoTokyo"
+  | "tokyoOsaka"
+  | "tokyoNagoya"
+  | "tokyoHiroshima"
+  | "osakaHiroshima"
+  | "tokyoKanazawa"
+  | "general";
+
+const ROUTE: Record<WhereToBuyRoute, { jbt: string; hokuriku: boolean; name: string }> = {
+  tokyoKyoto: { jbt: jbtUrls.tokyoKyoto, hokuriku: false, name: "Tokyo → Kyoto" },
+  kyotoTokyo: { jbt: jbtUrls.tokyoKyoto, hokuriku: false, name: "Kyoto → Tokyo" },
+  tokyoOsaka: { jbt: jbtUrls.tokyoOsaka, hokuriku: false, name: "Tokyo → Osaka" },
+  tokyoNagoya: { jbt: jbtUrls.tokyoNagoya, hokuriku: false, name: "Tokyo → Nagoya" },
+  tokyoHiroshima: { jbt: jbtUrls.home, hokuriku: false, name: "Tokyo → Hiroshima" },
+  osakaHiroshima: { jbt: jbtUrls.osakaHiroshima, hokuriku: false, name: "Osaka → Hiroshima" },
+  tokyoKanazawa: { jbt: jbtUrls.tokyoIshikawa, hokuriku: true, name: "Tokyo → Kanazawa" },
+  general: { jbt: jbtUrls.home, hokuriku: false, name: "" },
+};
+
+const SX_BEGINNER = "https://smart-ex.jp/en/beginner/";
+const SX_PICKUP_END = "https://smart-ex.jp/en/topics/detail/?id=897";
+const JRE_FAQ = "https://www.jreast.co.jp/en/multi/faq/";
+const JRE_ETICKET = "https://www.jreast.co.jp/en/multi/ticket/eticket.html";
+
+const T = {
+  en: {
+    h3: "Which should I use: smartEX, Japan Bullet Train or the station?",
+    lead: `If your date and train are fixed and you can book it yourself, use smartEX: you pay the JR fare and nothing more. For one English-language order, Japan Bullet Train adds ${JBT_FEE} per person per one-way trip; with a JR Pass, reserve the seat at a JR ticket office or machine.`,
+    leadHokuriku: `smartEX does not sell the Hokuriku Shinkansen, so the do-it-yourself choice here is JR East's own JR-EAST Train Reservation, with no ticketing fee. For one English-language order, Japan Bullet Train adds ${JBT_FEE} per person per one-way trip; with a JR Pass, reserve the seat at a JR ticket office or machine.`,
+    head: ["Where to buy", "Fee on top of the JR fare", "Paper ticket to collect?", "English", "Best for"],
+    sx: ["smartEX (JR's own site and app)", "None; no annual fee", "No: QR ticket or a linked IC card at the gate (machine pickup ends 31 Mar 2027)", "Yes, site and app", "✓ Date and train decided, and you can book it yourself"],
+    jre: ["JR-EAST Train Reservation (JR East's own site)", "None; free to join", "No with a Shinkansen e-ticket on a linked IC card (one card per person); or collect at the station", "Yes", "✓ Date and train decided, and you can book it yourself"],
+    jbt: ["Japan Bullet Train (booking agent)", `${JBT_FEE} per person, per one-way trip`, "No: the emailed QR code is scanned at the gate", "Yes, ordering and support", "Handing the whole booking over in English, or a card smartEX will not register"],
+    jbtHokuriku: ["Japan Bullet Train (booking agent)", `${JBT_FEE} per person, per one-way trip`, "Yes: exchange the emailed QR code for paper tickets at a JR machine or office before boarding", "Yes, ordering and support", "Handing the whole booking over in English"],
+    st: ["JR ticket office or reserved-seat machine", "None", "Yes: you leave with paper tickets", "English menus on the machines", "JR Pass holders reserving seats, or paying cash on the day"],
+    checked: "Last checked",
+    sources: "Sources",
+    sxKey: "smartEX key points",
+    sxEnd: "smartEX notice of 1 Dec 2026",
+    jbtTerms: "Japan Bullet Train terms (fee)",
+    jbtFaq: "Japan Bullet Train FAQ (boarding)",
+    jbtIshikawa: "Japan Bullet Train Tokyo–Ishikawa route",
+    jreFaq: "JR East FAQ",
+    jreE: "JR East Shinkansen e-ticket",
+    btn: "Book in English on Japan Bullet Train →",
+    guidePre: "Registering, paying with an overseas card and boarding with the QR code are covered step by step in ",
+    guideLink: "how to book on smartEX",
+    guidePost: ".",
+    guideHokurikuPre: "On the Tokaido and Sanyo lines the same choice starts with ",
+    guideHokurikuLink: "smartEX",
+    guideHokurikuPost: ", JR's own booking site for those trains.",
+  },
+  ko: {
+    h3: "smartEX, Japan Bullet Train, 역 중 어디서 사야 할까요?",
+    lead: `날짜와 열차가 정해져 있고 직접 예약할 수 있다면 smartEX가 정답입니다. JR 운임 외에 추가 요금이 없습니다. 영어로 한 번에 맡기려면 Japan Bullet Train(1인·편도당 ${JBT_FEE} 수수료), JR 패스가 있다면 JR 매표소나 발매기에서 좌석을 지정하세요.`,
+    leadHokuriku: "",
+    head: ["구매처", "JR 운임 외 수수료", "종이 승차권 수령", "영어", "추천 대상"],
+    sx: ["smartEX (JR 공식 사이트·앱)", "없음 (연회비 없음)", "불필요: 개찰구에서 QR 티켓 또는 등록한 IC 카드 (발권기 수령은 2027년 3월 31일 종료)", "지원 (사이트·앱)", "✓ 날짜와 열차가 정해져 있고 직접 예약할 수 있는 경우"],
+    jre: [] as string[],
+    jbt: ["Japan Bullet Train (예약 대행)", `1인·편도 1회당 ${JBT_FEE}`, "불필요: 이메일로 받은 QR 코드를 개찰구에서 스캔", "지원 (주문·문의)", "영어로 한 번에 맡기고 싶은 경우, smartEX에 카드 등록이 안 되는 경우"],
+    jbtHokuriku: [] as string[],
+    st: ["JR 매표소·지정석 발매기", "없음", "필요: 종이 승차권을 받음", "발매기에 영어 메뉴", "JR 패스로 좌석 지정, 당일 현금 구매"],
+    checked: "최종 확인",
+    sources: "출처",
+    sxKey: "smartEX 이용 안내",
+    sxEnd: "smartEX 공지(2026년 12월 1일)",
+    jbtTerms: "Japan Bullet Train 약관(수수료)",
+    jbtFaq: "Japan Bullet Train FAQ(탑승)",
+    jbtIshikawa: "",
+    jreFaq: "",
+    jreE: "",
+    btn: "Japan Bullet Train에서 영어로 예약 →",
+    guidePre: "회원 가입, 해외 카드 결제, QR 코드 탑승 방법은 ",
+    guideLink: "smartEX",
+    guidePost: " 가이드(영어)에 단계별로 정리했습니다.",
+    guideHokurikuPre: "",
+    guideHokurikuLink: "",
+    guideHokurikuPost: "",
+  },
+  "zh-tw": {
+    h3: "該用 smartEX、Japan Bullet Train 還是在車站買？",
+    lead: `日期與車次已確定、可以自己操作的話，用 smartEX：只付 JR 票價，沒有額外費用。想用英文一次全部委託，Japan Bullet Train 每人每趟單程加收 ${JBT_FEE}；持 JR Pass 則在 JR 售票處或售票機劃位。`,
+    leadHokuriku: "",
+    head: ["購買管道", "JR 票價以外的手續費", "需要領取紙本車票？", "英文", "適合誰"],
+    sx: ["smartEX（JR 官方網站與 App）", "無（無年費）", "不需要：在剪票口使用 QR 車票或已綁定的 IC 卡（售票機取票至 2027 年 3 月 31 日結束）", "有（網站與 App）", "✓ 日期與車次已確定，可以自己訂票"],
+    jre: [] as string[],
+    jbt: ["Japan Bullet Train（代訂）", `每人每趟單程 ${JBT_FEE}`, "不需要：在剪票口掃描電子郵件收到的 QR 碼", "有（下單與客服）", "想用英文一次委託，或信用卡無法在 smartEX 註冊"],
+    jbtHokuriku: [] as string[],
+    st: ["JR 售票處・指定席售票機", "無", "需要：當場拿到紙本車票", "售票機有英文選單", "持 JR Pass 劃位、當天用現金購買"],
+    checked: "最後確認",
+    sources: "資料來源",
+    sxKey: "smartEX 服務重點",
+    sxEnd: "smartEX 公告（2026 年 12 月 1 日）",
+    jbtTerms: "Japan Bullet Train 條款（手續費）",
+    jbtFaq: "Japan Bullet Train 常見問題（搭乘）",
+    jbtIshikawa: "",
+    jreFaq: "",
+    jreE: "",
+    btn: "在 Japan Bullet Train 用英文預訂 →",
+    guidePre: "註冊、用海外信用卡付款、以 QR 碼搭車的步驟，請看",
+    guideLink: "smartEX",
+    guidePost: " 教學（英文）。",
+    guideHokurikuPre: "",
+    guideHokurikuLink: "",
+    guideHokurikuPost: "",
+  },
+  "zh-cn": {
+    h3: "该用 smartEX、Japan Bullet Train 还是在车站买？",
+    lead: `日期和车次已确定、可以自己操作的话，用 smartEX：只付 JR 票价，没有额外费用。想用英文一次全部委托，Japan Bullet Train 每人每趟单程加收 ${JBT_FEE}；持 JR Pass 则在 JR 售票处或售票机预约座位。`,
+    leadHokuriku: "",
+    head: ["购买渠道", "JR 票价以外的手续费", "需要领取纸质车票？", "英文", "适合谁"],
+    sx: ["smartEX（JR 官方网站和 App）", "无（无年费）", "不需要：在检票口使用 QR 车票或已绑定的 IC 卡（售票机取票至 2027 年 3 月 31 日结束）", "有（网站和 App）", "✓ 日期和车次已确定，可以自己订票"],
+    jre: [] as string[],
+    jbt: ["Japan Bullet Train（代订）", `每人每趟单程 ${JBT_FEE}`, "不需要：在检票口扫描邮件收到的 QR 码", "有（下单和客服）", "想用英文一次委托，或信用卡无法在 smartEX 注册"],
+    jbtHokuriku: [] as string[],
+    st: ["JR 售票处・指定席售票机", "无", "需要：当场拿到纸质车票", "售票机有英文菜单", "持 JR Pass 预约座位、当天用现金购买"],
+    checked: "最后确认",
+    sources: "资料来源",
+    sxKey: "smartEX 服务要点",
+    sxEnd: "smartEX 公告（2026 年 12 月 1 日）",
+    jbtTerms: "Japan Bullet Train 条款（手续费）",
+    jbtFaq: "Japan Bullet Train 常见问题（乘车）",
+    jbtIshikawa: "",
+    jreFaq: "",
+    jreE: "",
+    btn: "在 Japan Bullet Train 用英文预订 →",
+    guidePre: "注册、用境外信用卡付款、凭 QR 码乘车的步骤，请看",
+    guideLink: "smartEX",
+    guidePost: " 教程（英文）。",
+    guideHokurikuPre: "",
+    guideHokurikuLink: "",
+    guideHokurikuPost: "",
+  },
+  th: {
+    h3: "ควรซื้อที่ไหน: smartEX, Japan Bullet Train หรือที่สถานี?",
+    lead: `ถ้ากำหนดวันและขบวนแล้วและจองเองได้ ให้ใช้ smartEX จ่ายแค่ค่าตั๋ว JR ไม่มีค่าธรรมเนียมเพิ่ม ถ้าอยากฝากจองทั้งหมดเป็นภาษาอังกฤษ Japan Bullet Train คิดเพิ่ม ${JBT_FEE} ต่อคนต่อเที่ยวเดียว ส่วนผู้ถือ JR Pass ให้จองที่นั่งที่ช่องขายตั๋วหรือเครื่องขายตั๋ว JR`,
+    leadHokuriku: "",
+    head: ["ช่องทางซื้อ", "ค่าธรรมเนียมนอกจากค่าตั๋ว JR", "ต้องรับตั๋วกระดาษไหม", "ภาษาอังกฤษ", "เหมาะกับ"],
+    sx: ["smartEX (เว็บไซต์และแอปทางการของ JR)", "ไม่มี (ไม่มีค่าสมาชิกรายปี)", "ไม่ต้อง: ใช้ตั๋ว QR หรือบัตร IC ที่ผูกไว้ที่ประตูตรวจตั๋ว (รับตั๋วที่เครื่องได้ถึง 31 มี.ค. 2027)", "มี (เว็บไซต์และแอป)", "✓ กำหนดวันและขบวนแล้ว และจองเองได้"],
+    jre: [] as string[],
+    jbt: ["Japan Bullet Train (ตัวแทนจอง)", `${JBT_FEE} ต่อคน ต่อเที่ยวเดียว`, "ไม่ต้อง: สแกน QR โค้ดที่ได้ทางอีเมลที่ประตูตรวจตั๋ว", "มี (สั่งจองและติดต่อ)", "อยากฝากจองทั้งหมดเป็นภาษาอังกฤษ หรือบัตรเครดิตลงทะเบียน smartEX ไม่ได้"],
+    jbtHokuriku: [] as string[],
+    st: ["ช่องขายตั๋ว JR หรือเครื่องขายตั๋วที่นั่งสำรอง", "ไม่มี", "ต้อง: ได้ตั๋วกระดาษทันที", "เครื่องมีเมนูภาษาอังกฤษ", "ผู้ถือ JR Pass จองที่นั่ง หรือจ่ายเงินสดในวันเดินทาง"],
+    checked: "ตรวจสอบล่าสุด",
+    sources: "แหล่งข้อมูล",
+    sxKey: "สรุปบริการ smartEX",
+    sxEnd: "ประกาศ smartEX (1 ธ.ค. 2026)",
+    jbtTerms: "ข้อกำหนด Japan Bullet Train (ค่าธรรมเนียม)",
+    jbtFaq: "FAQ Japan Bullet Train (การขึ้นรถไฟ)",
+    jbtIshikawa: "",
+    jreFaq: "",
+    jreE: "",
+    btn: "จองเป็นภาษาอังกฤษกับ Japan Bullet Train →",
+    guidePre: "ขั้นตอนสมัคร จ่ายด้วยบัตรต่างประเทศ และขึ้นรถด้วย QR โค้ด ดูได้ในคู่มือ ",
+    guideLink: "smartEX",
+    guidePost: " (ภาษาอังกฤษ)",
+    guideHokurikuPre: "",
+    guideHokurikuLink: "",
+    guideHokurikuPost: "",
+  },
+} satisfies Record<Loc, Record<string, string | string[]>>;
+
+const ext = (href: string, label: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    {label}
+  </a>
+);
+
+/** The Japan Bullet Train button set next to a page's main Klook CTA (same pickCtaRow). */
+export function JbtButton({
+  route,
+  locale = "en",
+  className,
+}: {
+  route: WhereToBuyRoute;
+  locale?: Loc;
+  className?: string;
+}) {
+  return (
+    <span data-placement={`r04-jbt-hero-${route}`} style={{ display: "contents" }}>
+      <a href={ROUTE[route].jbt} target="_blank" rel={INBOUND_REL} className={className ?? styles.verdictBtn}>
+        {T[locale].btn}
+      </a>
+    </span>
+  );
+}
+
+export default function ShinkansenWhereToBuy({ route, locale = "en" }: { route: WhereToBuyRoute; locale?: Loc }) {
+  const t = T[locale];
+  const r = ROUTE[route];
+  // The Hokuriku variant exists in English only (tokyo-to-kanazawa has no translated editions).
+  const hokuriku = r.hokuriku && locale === "en";
+  const rows = hokuriku ? [T.en.jre, T.en.jbtHokuriku, T.en.st] : [t.sx, t.jbt, t.st];
+  const note = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+  return (
+    <div data-placement={`r04-jbt-table-${route}`} style={{ marginTop: "1.5rem" }}>
+      <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>
+        {t.h3}
+      </h3>
+      <p className={styles.bodyText}>{hokuriku ? T.en.leadHokuriku : t.lead}</p>
+      <div className={styles.tableWrap} style={{ marginTop: "0.75rem" }}>
+        <div className={styles.tableScroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                {t.head.map((h) => (
+                  <th key={h}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) => (
+                    <td
+                      key={i}
+                      className={i === 0 ? styles.tdProvider : i === 1 ? styles.tdPrice : i === 4 ? styles.tdBestFor : undefined}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className={styles.bodyText} style={note}>
+        {t.checked}: {WHERE_TO_BUY_CHECKED}. {t.sources}:{" "}
+        {hokuriku ? (
+          <>
+            {ext(JRE_FAQ, T.en.jreFaq)}, {ext(JRE_ETICKET, T.en.jreE)}, {ext(jbtSources.terms, t.jbtTerms)},{" "}
+            {ext(jbtSources.tokyoIshikawa, T.en.jbtIshikawa)}
+          </>
+        ) : (
+          <>
+            {ext(SX_BEGINNER, t.sxKey)}, {ext(SX_PICKUP_END, t.sxEnd)}, {ext(jbtSources.terms, t.jbtTerms)},{" "}
+            {ext(jbtSources.faq, t.jbtFaq)}
+          </>
+        )}
+        .
+      </p>
+      <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+        <a href={r.jbt} target="_blank" rel={INBOUND_REL} className={styles.pickCta}>
+          {t.btn}
+        </a>
+      </div>
+      <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
+        {hokuriku ? (
+          <>
+            {T.en.guideHokurikuPre}
+            <Link href="/guides/transport/smartex-guide">{T.en.guideHokurikuLink}</Link>
+            {T.en.guideHokurikuPost}
+          </>
+        ) : (
+          <>
+            {t.guidePre}
+            <Link href="/guides/transport/smartex-guide">{t.guideLink}</Link>
+            {t.guidePost}
+          </>
+        )}
+      </p>
+    </div>
+  );
+}

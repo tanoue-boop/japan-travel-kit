@@ -38,6 +38,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
 
 // Mirrors the English page (/guides/transport/kyoto-to-tokyo-shinkansen) section by section as of
 // 2026-11-27 (task jtk-20261127-TR01): same sections, tables, FAQ (5) and Klook CTAs in the same
@@ -629,6 +630,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 교토 → 도쿄 신칸센 티켓 보기 →
               </KlookLink>
+              <JbtButton route="kyotoTokyo" locale="ko" />
               <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 JAPAN RAIL PASS 가격 보기 →
               </KlookLink>
@@ -740,6 +742,7 @@ export default function KoKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             않았습니다. 이용 날짜의 가격은 상품 페이지에서 확인하세요.
           </p>
           <SourcesLine what="smartEX 요금표, JR 도카이 요금 보도자료, japanrailpass.net" />
+          <ShinkansenWhereToBuy route="kyotoTokyo" locale="ko" />
         </section>
 
         <section className={styles.comparisonSection}>

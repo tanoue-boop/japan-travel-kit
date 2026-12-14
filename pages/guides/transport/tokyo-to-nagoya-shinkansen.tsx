@@ -26,6 +26,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Tokyo to Nagoya on the Tokaido Shinkansen. Added 28 Oct 2026, and the first
@@ -522,6 +523,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
               <KlookLink href={shinkansenTokyoNagoya.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Tokyo → Nagoya Tickets →
               </KlookLink>
+              <JbtButton route="tokyoNagoya" />
               <KlookLink href={ghibliParkNagoyaBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Ghibli Park Day Tour from Nagoya →
               </KlookLink>
@@ -576,6 +578,7 @@ export default function TokyoToNagoyaShinkansenPage({ updated }: { updated: Page
             and{" "}
             <a href={SMART_EX_NON_RESERVED_PDF_URL} target="_blank" rel="noopener">non-reserved fare table</a>.
           </p>
+          <ShinkansenWhereToBuy route="tokyoNagoya" />
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Staying the night? Our{" "}
             <Link href="/guides/attractions/nagoya-2-day-itinerary">Nagoya 2 day itinerary</Link> turns the

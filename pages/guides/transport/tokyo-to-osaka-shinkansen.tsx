@@ -26,6 +26,7 @@ import {
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Tokyo to Osaka on the Tokaido Shinkansen, added 4 Nov 2026 and rebuilt 12 Nov 2026
@@ -485,6 +486,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
               <KlookLink href={shinkansenTokyoOsaka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Tokyo → Osaka Tickets on Klook →
               </KlookLink>
+              <JbtButton route="tokyoOsaka" />
             </div>
           </div>
         </div>
@@ -552,6 +554,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             each train, sold from one month ahead, and not sold on busy-period exclusion days (Golden Week, Obon,
             New Year). No Klook price appears here, because Klook&apos;s prices change by date.
           </p>
+          <ShinkansenWhereToBuy route="tokyoOsaka" />
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoOsaka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
               Tokyo → Osaka tickets on Klook →

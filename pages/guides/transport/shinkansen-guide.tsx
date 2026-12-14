@@ -8,6 +8,7 @@ import { luggageDeliveryCards, shinkansenGuideSameDayPrep, shinkansenTokyoKyoto,
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * 17 Nov 2026 (task jtk-20261117-03, daily PDCA queue F): answer-first rebuild around
@@ -462,6 +463,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
               <KlookLink href={shinkansenTokyoKyoto.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Book Tokyo → Kyoto Shinkansen on Klook →
               </KlookLink>
+              <JbtButton route="general" />
               <KlookLink href={shinkansenTokyoOsaka.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
                 Tokyo → Osaka tickets on Klook →
               </KlookLink>
@@ -598,6 +600,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen">Osaka to Hiroshima shinkansen guide</Link>.
             A non-reserved seat Tokyo–Kyoto is ¥13,320 on smartEX.
           </p>
+          <ShinkansenWhereToBuy route="general" />
         </section>
 
         {/* Q3 — luggage */}

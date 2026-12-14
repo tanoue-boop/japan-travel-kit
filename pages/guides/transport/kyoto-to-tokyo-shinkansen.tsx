@@ -25,6 +25,7 @@ import {
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Kyoto to Tokyo on the Tokaido Shinkansen. Added 29 Oct 2026 as the eastbound
@@ -743,6 +744,7 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
               <KlookLink href={shinkansenKyotoTokyo.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Kyoto → Tokyo Tickets →
               </KlookLink>
+              <JbtButton route="kyotoTokyo" />
               <KlookLink href={jrPassWholeJapan.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Price the JAPAN RAIL PASS →
               </KlookLink>
@@ -930,6 +932,7 @@ export default function KyotoToTokyoShinkansenPage({ updated }: { updated: PageU
             higher. No Klook price appears on this page: Klook prices change by date, so check the listing
             for your date.
           </p>
+          <ShinkansenWhereToBuy route="kyotoTokyo" />
           <SourcesLine what="smartEX price lists, JR Central's fare releases and japanrailpass.net" />
         </section>
 

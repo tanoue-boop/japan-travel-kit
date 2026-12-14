@@ -38,6 +38,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
 
 // Mirrors the English page (/guides/transport/kyoto-to-tokyo-shinkansen) section by section as of
 // 2026-11-27 (task jtk-20261127-TR01): same sections, tables, FAQ (5) and Klook CTAs in the same
@@ -627,6 +628,7 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 查看京都 → 东京新干线车票 →
               </KlookLink>
+              <JbtButton route="kyotoTokyo" locale="zh-cn" />
               <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 查看 JAPAN RAIL PASS 价格 →
               </KlookLink>
@@ -733,6 +735,7 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
             本页不列 Klook 价格：Klook 的价格因日期而异，请在商品页面查询所选出发日期的票价。
           </p>
           <SourcesLine what="smartEX 票价表、JR东海票价公告与 japanrailpass.net" />
+          <ShinkansenWhereToBuy route="kyotoTokyo" locale="zh-cn" />
         </section>
 
         <section className={styles.comparisonSection}>

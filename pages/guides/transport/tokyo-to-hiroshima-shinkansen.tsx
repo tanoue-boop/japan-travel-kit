@@ -24,6 +24,7 @@ import {
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Tokyo to Hiroshima on the Tokaido and Sanyo Shinkansen. Added 28 Oct 2026.
@@ -676,6 +677,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
               <KlookLink href={shinkansenTokyoHiroshima.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Tokyo → Hiroshima Tickets →
               </KlookLink>
+              <JbtButton route="tokyoHiroshima" />
               <KlookLink href={hiroshimaMiyajimaFerryDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Hiroshima &amp; Miyajima Day Tour →
               </KlookLink>
@@ -857,6 +859,7 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
             hundred yen either way. No Klook price appears on this page: Klook prices change by date, so
             check the listing for your date.
           </p>
+          <ShinkansenWhereToBuy route="tokyoHiroshima" />
         </section>
 
         {/* Train vs flight (R04) */}

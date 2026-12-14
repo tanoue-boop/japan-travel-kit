@@ -11,6 +11,7 @@ import { kyotoArrivalShinkansenPrep, shinkansenTokyoKyoto, tokyoToKyotoTripPrep 
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../components/ShinkansenWhereToBuy";
 
 /**
  * Tokyo to Kyoto: how to make the journey, and what to book around it. Rebuilt on
@@ -302,6 +303,7 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
               <KlookLink href={shinkansenTokyoKyoto.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
                 Check Tokyo → Kyoto tickets →
               </KlookLink>
+              <JbtButton route="tokyoKyoto" />
               <KlookLink
                 href="https://affiliate.klook.com/redirect?aid=119070&aff_adid=1264855&k_site=https%3A%2F%2Fwww.klook.com%2Factivity%2F1420-7-day-whole-japan-rail-pass-jr-pass%2F"
                 className={styles.verdictBtn}
@@ -400,6 +402,7 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Adult, one way, regular season. Source: {SMARTEX_SOURCE}.
           </p>
+          <ShinkansenWhereToBuy route="tokyoKyoto" />
           <p className={styles.bodyText}>
             Tickets from a station window cost a little more. On the{" "}
             <Link href="/guides/transport/tokyo-to-osaka-shinkansen">Tokyo to Osaka Shinkansen</Link>, JR gives

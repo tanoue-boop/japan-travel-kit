@@ -63,6 +63,12 @@ export const jbtUrls = {
   home: withVia(`${JBT}/`),
   tokyoKyoto: withVia(`${JBT}/tokyo-to-kyoto`),
   tokyoOsaka: withVia(`${JBT}/tokyo-to-osaka`),
+  // Route pages read 14 Dec 2026 (task R04): tokyo-to-nagoya and osaka-to-hiroshima return 200;
+  // Kanazawa is sold under tokyo-to-ishikawa (Hokuriku, Eki-net, QR exchanged for paper).
+  // There is no tokyo-to-hiroshima or tokyo-to-kanazawa page (404) — use home for Tokyo–Hiroshima.
+  tokyoNagoya: withVia(`${JBT}/tokyo-to-nagoya`),
+  osakaHiroshima: withVia(`${JBT}/osaka-to-hiroshima`),
+  tokyoIshikawa: withVia(`${JBT}/tokyo-to-ishikawa`),
   booking: withVia(`${JBT}/guide/booking`),
   luggage: withVia(`${JBT}/articles/blog/shinkansen-luggage-size`),
   faq: withVia(`${JBT}/faq`),
@@ -74,6 +80,7 @@ export const jbtSources = {
   tokyoKyoto: `${JBT}/tokyo-to-kyoto`,
   luggage: `${JBT}/articles/blog/shinkansen-luggage-size`,
   cancellation: `${JBT}/guide/update/cancellation`,
+  tokyoIshikawa: `${JBT}/tokyo-to-ishikawa`,
 };
 export const JBT_FEE = "¥1,830–¥3,430";
 export const JBT_OPTION_BAGGAGE = "¥1,500";

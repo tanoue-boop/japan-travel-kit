@@ -40,6 +40,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { PRICES } from "../../../../lib/attraction-prices";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
 
 // Mirrors the English page (/guides/transport/tokyo-to-osaka-shinkansen) section by section as of
 // 2026-11-27 (task jtk-20261127-TR02): same sections, tables, FAQ (5) and Klook CTAs in the same
@@ -508,6 +509,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 클룩에서 도쿄 → 오사카 티켓 보기 →
               </KlookLink>
+              <JbtButton route="tokyoOsaka" locale="ko" />
             </div>
           </div>
         </div>
@@ -554,6 +556,7 @@ export default function KoTokyoToOsakaShinkansenPage({ updated }: { updated: Pag
               클룩 도쿄 → 오사카 티켓 →
             </KlookLink>
           </div>
+          <ShinkansenWhereToBuy route="tokyoOsaka" locale="ko" />
         </section>
 
         <KlookTripPrep

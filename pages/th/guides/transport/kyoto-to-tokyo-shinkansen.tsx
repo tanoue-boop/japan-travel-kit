@@ -38,6 +38,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
 
 // Mirrors the English page (/guides/transport/kyoto-to-tokyo-shinkansen) section by section as of
 // 2026-11-27 (task jtk-20261127-TR01): same sections, tables, FAQ (5) and Klook CTAs in the same
@@ -619,6 +620,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 ดูตั๋วชินคันเซ็นเกียวโต → โตเกียว →
               </KlookLink>
+              <JbtButton route="kyotoTokyo" locale="th" />
               <KlookLink href={JR_PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 ดูราคา JAPAN RAIL PASS →
               </KlookLink>
@@ -702,6 +704,7 @@ export default function ThKyotoToTokyoShinkansenPage({ updated }: { updated: Pag
             ราคาอาจเปลี่ยนแปลง ควรตรวจสอบก่อนซื้อ ราคา smartEX เป็นราคาผู้ใหญ่ 1 คน เที่ยวเดียว ตามเงื่อนไขราคาตามช่วงเวลาของ smartEX ที่นั่งแบบระบุที่นั่งช่วงโลว์ซีซันถูกกว่า ¥200 และช่วงไฮซีซันแพงกว่า หน้านี้ไม่ได้ระบุราคา Klook เพราะราคา Klook เปลี่ยนตามวันที่ ให้ดูราคาสำหรับวันเดินทางของคุณบนหน้าสินค้า
           </p>
           <SourcesLine what="ตารางราคา smartEX ประกาศปรับค่าโดยสารของ JR Central และ japanrailpass.net" />
+          <ShinkansenWhereToBuy route="kyotoTokyo" locale="th" />
         </section>
 
         <section className={styles.comparisonSection}>

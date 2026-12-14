@@ -39,6 +39,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import fares from "../../../../data/jr-fares.json";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ShinkansenWhereToBuy, { JbtButton } from "../../../../components/ShinkansenWhereToBuy";
 
 // Mirrors the English page (/guides/transport/tokyo-to-nagoya-shinkansen) section by section as of
 // 2026-11-28 (task jtk-20261127-TR03): same sections, tables, FAQ (5) and Klook CTAs in the same
@@ -497,6 +498,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 클룩에서 도쿄 → 나고야 티켓 보기 →
               </KlookLink>
+              <JbtButton route="tokyoNagoya" locale="ko" />
               <KlookLink href={GHIBLI_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
                 나고야 출발 지브리 파크 투어 →
               </KlookLink>
@@ -544,6 +546,7 @@ export default function KoTokyoToNagoyaShinkansenPage({ updated }: { updated: Pa
               도쿄 → 나고야 좌석 예매 →
             </KlookLink>
           </div>
+          <ShinkansenWhereToBuy route="tokyoNagoya" locale="ko" />
         </section>
 
         <KlookTripPrep
