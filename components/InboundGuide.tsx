@@ -4,7 +4,17 @@ import Link from "next/link";
 import styles from "../styles/BestEsimJapan.module.css";
 import { articleJsonLd } from "../lib/structured-data";
 import type { PageUpdated } from "../lib/page-dates";
-import { INBOUND_REL, INBOUND_VIA } from "../lib/inbound-partners";
+import {
+  AT_FARE_CHANGE_NOTE,
+  AT_FARES_CHECKED,
+  AT_HANEDA_SHINJUKU,
+  AT_HANEDA_ZONES,
+  AT_NARITA_SHINJUKU,
+  AT_NARITA_ZONES,
+  INBOUND_REL,
+  INBOUND_VIA,
+  airportTaxiSources,
+} from "../lib/inbound-partners";
 
 /**
  * Page shell and partner button for the Japan Bullet Train and Airport Taxi pages
@@ -243,6 +253,44 @@ export const ext = (href: string, label: string) => {
 
 export const note = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 export const cell = { fontSize: "0.86rem" } as const;
+
+/**
+ * Airport Taxi ⇄ Tokyo 23 wards zone fares from 17 Dec 2026 (task jtk-20261215-A01), with the
+ * one-line change notice above (remove after 24 Dec 2026) and the source line below.
+ */
+export function AirportTaxiZoneTable({ airport }: { airport: "haneda" | "narita" | "both" }) {
+  const sets =
+    airport === "haneda"
+      ? [{ name: "Haneda", zones: AT_HANEDA_ZONES }]
+      : airport === "narita"
+        ? [{ name: "Narita", zones: AT_NARITA_ZONES }]
+        : [
+            { name: "Haneda", zones: AT_HANEDA_ZONES },
+            { name: "Narita", zones: AT_NARITA_ZONES },
+          ];
+  const verdict =
+    airport === "haneda"
+      ? ["Shinjuku / Shibuya (H2)", `${AT_HANEDA_SHINJUKU}`, "¥23,800"]
+      : airport === "narita"
+        ? ["Shinjuku / Shibuya (N2)", `${AT_NARITA_SHINJUKU}`, "¥39,200"]
+        : ["Shinjuku / Shibuya", `Haneda ${AT_HANEDA_SHINJUKU} / Narita ${AT_NARITA_SHINJUKU}`, "Haneda ¥23,800 / Narita ¥39,200"];
+  return (
+    <>
+      <p className={styles.bodyText} style={note}>{AT_FARE_CHANGE_NOTE}</p>
+      <FactTable
+        head={["Zone", "Tokyo wards", "Alphard", "HiAce"]}
+        verdict={verdict}
+        rows={sets.flatMap((s) =>
+          s.zones.map((z) => [`${s.name} ${z.zone}`, z.wards.join(", "), z.alphard, z.hiace]),
+        )}
+      />
+      <p className={styles.bodyText} style={note}>
+        Fares from 17 Dec 2026 (12:00 JST), per vehicle, tax included. Source:{" "}
+        {ext(airportTaxiSources.rates, "Airport Taxi")}. Last checked: {AT_FARES_CHECKED}
+      </p>
+    </>
+  );
+}
 
 /** A simple table with a bold verdict first row, as the transport guides print them. */
 export function FactTable({ head, verdict, rows }: { head: string[]; verdict?: ReactNode[]; rows: ReactNode[][] }) {

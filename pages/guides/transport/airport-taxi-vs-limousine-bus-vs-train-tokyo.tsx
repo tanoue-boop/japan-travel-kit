@@ -2,9 +2,9 @@ import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
-import { AT_HANEDA_23, AT_NARITA_23, AT_NIGHT, INBOUND_CHECKED, airportTaxiSources, airportTaxiUrls } from "../../../lib/inbound-partners";
+import { AT_HANEDA_FROM, AT_HANEDA_SHINJUKU, AT_NARITA_FROM, AT_NARITA_SHINJUKU, AT_NIGHT, INBOUND_CHECKED, airportTaxiSources, airportTaxiUrls } from "../../../lib/inbound-partners";
 import { hanedaLimousineBus, keiseiSkylinerUrl, naritaExpressRoundTripUrl, naritaLimousineBus } from "../../../lib/klook-links";
-import { FactTable, InboundCta, InboundGuideShell, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import { AirportTaxiZoneTable, FactTable, InboundCta, InboundGuideShell, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
 
 /**
  * Airport taxi vs limousine bus vs train, Tokyo — added 11 Dec 2026 (task jtk-20261211-A48),
@@ -26,6 +26,9 @@ import { FactTable, InboundCta, InboundGuideShell, ext, note, type Faq, type Rel
  *    T3 0:20–2:20, ¥2,800; two pieces of hold luggage per person.
  * Read on 11 Dec 2026: Narita fixed-fare taxi zones (narita-airport.jp), Haneda fixed fares
  * (Tokyo Hire-Taxi Association 2026 chart), Airport Taxi rates (lib/inbound-partners.ts).
+ * 15 Dec 2026 (task jtk-20261215-A01): Airport Taxi moves from one flat 23-ward fare (Haneda
+ * ¥14,700 / Narita ¥22,700) to three zones per airport from 17 Dec 2026; the per-person sums use
+ * the Shinjuku zone (Haneda H2 ¥16,300, Narita N2 ¥28,800).
  */
 
 const ROUTE = "/guides/transport/airport-taxi-vs-limousine-bus-vs-train-tokyo";
@@ -42,7 +45,7 @@ const DESCRIPTION =
 const faq: Faq[] = [
   {
     q: "Is a taxi or the train better from Narita for a family of four?",
-    a: `On price, the train: four N'EX tickets to Shinjuku are ¥13,320 and four limousine-bus tickets ¥14,400, against ${AT_NARITA_23} for a booked car (tolls included) or ¥31,500 plus tolls at the fixed-fare stand. The car is worth the extra with small children, four large suitcases or a hotel far from a station. Checked ${CHECKED}.`,
+    a: `On price, the train: four N'EX tickets to Shinjuku are ¥13,320 and four limousine-bus tickets ¥14,400, against ${AT_NARITA_SHINJUKU} for a booked car (tolls included) or ¥31,500 plus tolls at the fixed-fare stand. The car is worth the extra with small children, four large suitcases or a hotel far from a station. Checked ${CHECKED}.`,
   },
   {
     q: "Is the limousine bus good with lots of luggage?",
@@ -50,11 +53,11 @@ const faq: Faq[] = [
   },
   {
     q: "What if my flight lands in Tokyo after 10 p.m.?",
-    a: `From Narita, the last limousine bus to Shinjuku leaves Terminal 1 at 23:05 and the last Skyliner at 23:00 on weekdays (22:40 at weekends). From Haneda, the late-night access bus runs at 0:20, 1:00, 1:40 and 2:20 (¥2,800). After that it is a taxi with the night surcharge, or a car booked in advance (${AT_NARITA_23} from Narita, ${AT_HANEDA_23} from Haneda, +${AT_NIGHT} from 22:00).`,
+    a: `From Narita, the last limousine bus to Shinjuku leaves Terminal 1 at 23:05 and the last Skyliner at 23:00 on weekdays (22:40 at weekends). From Haneda, the late-night access bus runs at 0:20, 1:00, 1:40 and 2:20 (¥2,800). After that it is a taxi with the night surcharge, or a car booked in advance (from ${AT_NARITA_FROM} from Narita and ${AT_HANEDA_FROM} from Haneda by ward zone, +${AT_NIGHT} from 22:00).`,
   },
   {
     q: "Is a taxi from Haneda expensive?",
-    a: `Less than from Narita: the fixed fare is ¥8,500 to Shibuya and ¥9,000 to Shinjuku plus tolls, or ${AT_HANEDA_23} booked with tolls included. For two people with light bags, the Keikyu Line (¥330 to Shinagawa) is far cheaper.`,
+    a: `Less than from Narita: the fixed fare is ¥8,500 to Shibuya and ¥9,000 to Shinjuku plus tolls, or ${AT_HANEDA_SHINJUKU} to Shinjuku booked with tolls included (from ${AT_HANEDA_FROM} by ward zone). For two people with light bags, the Keikyu Line (¥330 to Shinagawa) is far cheaper.`,
   },
 ];
 
@@ -107,8 +110,8 @@ export default function AirportTaxiVsBusVsTrainPage({ updated }: { updated: Page
             as a couple with light bags, the train is cheapest (Keikyu ¥330 from Haneda; Skyliner ¥2,580 or N&apos;EX
             ¥3,140–¥3,330 from Narita). With suitcases, the limousine bus puts them in the hold and stops at your hotel
             or station (¥3,600 Narita–Shinjuku, ¥1,400 from Haneda). For a family of four with big bags, or a landing
-            after the last bus, a car booked ahead — {AT_NARITA_23} from Narita and {AT_HANEDA_23} from Haneda to any of
-            the 23 wards, tolls included — costs about ¥5,675 or ¥3,675 a head. Checked {CHECKED}.
+            after the last bus, a car booked ahead — {AT_NARITA_SHINJUKU} from Narita and {AT_HANEDA_SHINJUKU} from Haneda to
+            Shinjuku, tolls included — costs about ¥7,200 or ¥4,075 a head. Checked {CHECKED}.
           </p>
         </div>
       </div>
@@ -119,11 +122,11 @@ export default function AirportTaxiVsBusVsTrainPage({ updated }: { updated: Page
         label="Book a flat-rate airport taxi (Airport Taxi) →"
         heading="For families, big bags and late landings"
         more={[
-          { href: airportTaxiUrls.fromNarita, label: `From Narita, ${AT_NARITA_23}` },
-          { href: airportTaxiUrls.fromHaneda, label: `From Haneda, ${AT_HANEDA_23}` },
+          { href: airportTaxiUrls.fromNarita, label: `From Narita, from ${AT_NARITA_FROM}` },
+          { href: airportTaxiUrls.fromHaneda, label: `From Haneda, from ${AT_HANEDA_FROM}` },
         ]}
       >
-        One price per car to any of Tokyo&apos;s 23 wards, tolls included, in an Alphard for up to 5 people and 4
+        One price per car by Tokyo ward zone, tolls included, in an Alphard for up to 5 people and 4
         suitcases. 24 hours; the driver waits 30 minutes free; free cancellation until 18:00 the day before.
       </InboundCta>
 
@@ -142,7 +145,7 @@ export default function AirportTaxiVsBusVsTrainPage({ updated }: { updated: Page
             ["Narita Express (N'EX)", "¥3,140 Tokyo; ¥3,330 Shinjuku", "From 53 min to Tokyo", "Racks in the car", "—"],
             ["Airport Limousine Bus", "¥3,600 Shinjuku; ¥3,100 Tokyo Station", "1 h 20–1 h 45 to Shinjuku", "Hold, 2 pieces each", "23:05 T1 → Shinjuku"],
             ["Fixed-fare taxi (stand)", "¥23,500–¥38,500 by zone + tolls", "Traffic", "Boot of a taxi", "Any hour (+ night surcharge)"],
-            ["Airport Taxi (booked)", `${AT_NARITA_23} per car, tolls in`, "Traffic", "Alphard: 1–4 suitcases", `Any hour (+${AT_NIGHT} 22:00–5:59)`],
+            ["Airport Taxi (booked)", `${AT_NARITA_FROM}–¥33,300 per car by ward zone (Shinjuku ${AT_NARITA_SHINJUKU}), tolls in`, "Traffic", "Alphard: 1–4 suitcases", `Any hour (+${AT_NIGHT} 22:00–5:59)`],
           ]}
         />
         <div className={styles.pickCtaRow} style={{ marginTop: "1rem", gap: "0.5rem", flexWrap: "wrap" }}>
@@ -173,7 +176,7 @@ export default function AirportTaxiVsBusVsTrainPage({ updated }: { updated: Page
             ["Tokyo Monorail", "¥520 to Hamamatsucho", "13 min", "You carry it", "—"],
             ["Airport Limousine Bus", "¥1,400 to Shinjuku", "40–55 min", "Hold, 2 pieces each", "Last 23:40; night bus 0:20–2:20, ¥2,800"],
             ["Fixed-fare taxi (stand)", "¥7,600–¥14,000 by ward + tolls (Shinjuku ¥9,000)", "Traffic", "Boot of a taxi", "Night fixed fare (Shinjuku ¥10,700)"],
-            ["Airport Taxi (booked)", `${AT_HANEDA_23} per car, tolls in`, "Traffic", "Alphard: 1–4 suitcases", `+${AT_NIGHT} 22:00–5:59`],
+            ["Airport Taxi (booked)", `${AT_HANEDA_FROM}–¥19,600 per car by ward zone (Shinjuku ${AT_HANEDA_SHINJUKU}), tolls in`, "Traffic", "Alphard: 1–4 suitcases", `+${AT_NIGHT} 22:00–5:59`],
           ]}
         />
         <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -190,26 +193,28 @@ export default function AirportTaxiVsBusVsTrainPage({ updated }: { updated: Page
         <span className={styles.sectionLabel}>Families</span>
         <h2 className={styles.sectionTitle}>Which Is Cheapest for a Family of Four?</h2>
         <p className={styles.bodyText}>
-          <strong>Still the train or bus, by about ¥8,300–¥9,400 from Narita — but the booked car takes the whole family
-          and four suitcases to the door.</strong> From Haneda the gap is small enough that the car often wins on
-          comfort alone. Child fares on the train and bus are half, which widens the gap for families with children.
+          <strong>Still the train or bus, by about ¥14,400–¥15,500 from Narita — but the booked car takes the whole family
+          and four suitcases to the door, and it is still cheaper than the ¥31,500 fixed-fare taxi before tolls.</strong>{" "}
+          From Haneda the booked car is ¥10,700 more than four bus tickets, and the ¥9,000 fixed-fare taxi plus tolls is
+          the cheaper car if you do not need the space. Child fares on the train and bus are half, which widens the gap for families with children.
         </p>
         <FactTable
           head={["4 adults to Shinjuku", "Total", "Per person"]}
           rows={[
             ["Narita: N'EX", "¥13,320", "¥3,330"],
             ["Narita: limousine bus", "¥14,400", "¥3,600"],
-            ["Narita: booked Airport Taxi", AT_NARITA_23, "≈ ¥5,675"],
+            ["Narita: booked Airport Taxi (zone N2)", AT_NARITA_SHINJUKU, "≈ ¥7,200"],
             ["Narita: fixed-fare taxi (Zone D, Keiyo Road)", "¥31,500 + tolls", "≈ ¥7,875 + tolls"],
             ["Haneda: limousine bus", "¥5,600", "¥1,400"],
             ["Haneda: fixed-fare taxi", "¥9,000 + tolls", "≈ ¥2,250 + tolls"],
-            ["Haneda: booked Airport Taxi", AT_HANEDA_23, "≈ ¥3,675"],
+            ["Haneda: booked Airport Taxi (zone H2)", AT_HANEDA_SHINJUKU, "≈ ¥4,075"],
           ]}
         />
         <p className={styles.bodyText} style={note}>
           A standard Tokyo taxi seats four with limited boot space; Airport Taxi&apos;s Alphard takes up to 5 people
-          (2–4 recommended) and 1–4 suitcases, and it does not provide child seats.
+          (2–4 recommended) and 1–4 suitcases, and it does not provide child seats. Airport Taxi fares by ward zone:
         </p>
+        <AirportTaxiZoneTable airport="both" />
       </section>
 
       <section className={styles.bodySection}>

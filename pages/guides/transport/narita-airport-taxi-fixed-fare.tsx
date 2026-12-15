@@ -4,19 +4,21 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
   AT_MEET,
-  AT_NARITA_23,
+  AT_NARITA_FROM,
+  AT_NARITA_SHINJUKU,
   AT_NIGHT,
   AT_SAME_DAY,
   INBOUND_CHECKED,
   airportTaxiSources,
   airportTaxiUrls,
 } from "../../../lib/inbound-partners";
-import { FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import { AirportTaxiZoneTable, FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
 
 /**
  * Narita airport taxi fixed fares — added 11 Dec 2026 (task jtk-20261211-A48) for "narita
  * airport taxi". Main button: Airport Taxi (airport-taxi.tokyo, Inbound Platform Corp.), a
- * booked Alphard at one flat price per Tokyo ward with tolls included.
+ * booked Alphard with tolls included: one flat ¥22,700 for the 23 wards until 17 Dec 2026, then
+ * ¥27,200 / ¥28,800 / ¥33,300 by ward zone (task jtk-20261215-A01).
  *
  * Read on 11 Dec 2026:
  *  - narita-airport.jp/en/access/taxi/ — fixed-fare taxis by zone, no reservation, tolls
@@ -35,7 +37,7 @@ const NRT_TAXI_URL = "https://www.narita-airport.jp/en/access/taxi/";
 
 const TITLE = "Narita Airport Taxi: Fixed Fares 2026 | Japan Travel Kit";
 const DESCRIPTION =
-  "Narita airport taxi fixed fares: ¥23,500–¥38,500 by Tokyo zone plus tolls at the stand, or ¥22,700 to any of the 23 wards with tolls included, booked.";
+  "Narita airport taxi fixed fares: ¥23,500–¥38,500 by Tokyo zone plus tolls at the stand, or a booked car from ¥27,200 with tolls included.";
 
 const zones: { zone: string; wards: string; keiyo: string; bayshore: string }[] = [
   { zone: "A", wards: "Edogawa, Katsushika, Adachi", keiyo: "¥23,500", bayshore: "¥26,500" },
@@ -49,7 +51,7 @@ const zones: { zone: string; wards: string; keiyo: string; bayshore: string }[] 
 const faq: Faq[] = [
   {
     q: "How much is a taxi from Narita Airport to Tokyo?",
-    a: `Narita's fixed-fare taxis charge ¥23,500–¥38,500 by Tokyo zone, plus expressway tolls and a late-night surcharge from 22:00 to 5:00 — ¥31,500 via Keiyo Road to Shinjuku or Shibuya (Zone D). Airport Taxi, booked ahead, charges ${AT_NARITA_23} to any of the 23 wards with tolls and fuel included. Checked ${CHECKED}.`,
+    a: `Narita's fixed-fare taxis charge ¥23,500–¥38,500 by Tokyo zone, plus expressway tolls and a late-night surcharge from 22:00 to 5:00 — ¥31,500 via Keiyo Road to Shinjuku or Shibuya (Zone D). Airport Taxi, booked ahead, charges ${AT_NARITA_SHINJUKU} to Shinjuku or Shibuya and ${AT_NARITA_FROM}–¥33,300 across the 23 wards from 17 Dec 2026, with tolls and fuel included. Checked ${CHECKED}.`,
   },
   {
     q: "Do I need to book a taxi at Narita Airport?",
@@ -57,7 +59,7 @@ const faq: Faq[] = [
   },
   {
     q: "Is a Narita taxi cheaper than the train for a family?",
-    a: `Not per person. Four adults on the N'EX to Shinjuku pay ¥3,330 each, ¥13,320 in total; a booked Airport Taxi to the 23 wards is ${AT_NARITA_23} for the car (about ¥5,675 each). The car takes you to the door with the bags, which is what you are paying for.`,
+    a: `Not per person. Four adults on the N'EX to Shinjuku pay ¥3,330 each, ¥13,320 in total; a booked Airport Taxi to Shinjuku is ${AT_NARITA_SHINJUKU} for the car (about ¥7,200 each). The car takes you to the door with the bags, which is what you are paying for.`,
   },
   {
     q: "How many suitcases fit in a Narita airport taxi?",
@@ -105,8 +107,8 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
               <p className={styles.verdictStatValue}>¥23,500–¥38,500 + tolls</p>
             </div>
             <div className={styles.verdictStat}>
-              <p className={styles.verdictStatLabel}>Booked, 23 wards</p>
-              <p className={styles.verdictStatValue}>{AT_NARITA_23}, tolls in</p>
+              <p className={styles.verdictStatLabel}>Booked, to Shinjuku</p>
+              <p className={styles.verdictStatValue}>{AT_NARITA_SHINJUKU}, tolls in</p>
             </div>
             <div className={styles.verdictStat}>
               <p className={styles.verdictStatLabel}>Night (22:00–)</p>
@@ -117,7 +119,8 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
             A <strong>Narita airport taxi</strong> to central Tokyo costs ¥23,500–¥38,500 at the airport&apos;s fixed-fare
             stand, by zone, with expressway tolls added on top and a surcharge from 22:00 to 5:00 — Shinjuku and
             Shibuya (Zone D) are ¥31,500 via Keiyo Road. <strong>Airport Taxi</strong>, a car booked online, charges{" "}
-            {AT_NARITA_23} to any of Tokyo&apos;s 23 wards with tolls and fuel included, in a Toyota Alphard for up to 5
+            {AT_NARITA_FROM}–¥33,300 by ward zone ({AT_NARITA_SHINJUKU} to Shinjuku and Shibuya from 17 Dec 2026) with tolls and
+            fuel included, in a Toyota Alphard for up to 5
             people and 4 suitcases (+{AT_NIGHT} from 22:00 to 5:59). For one or two people travelling light, the N&apos;EX
             or the limousine bus is far cheaper. Checked {CHECKED}.
           </p>
@@ -128,7 +131,7 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
         placement="a48-at-narita-top"
         href={airportTaxiUrls.fromNarita}
         label="Book a Narita airport taxi (Airport Taxi) →"
-        heading={`Narita → Tokyo 23 wards, ${AT_NARITA_23} flat`}
+        heading={`Narita → Tokyo 23 wards, from ${AT_NARITA_FROM}`}
         more={[
           { href: airportTaxiUrls.toNarita, label: "Tokyo → Narita" },
           { href: airportTaxiUrls.rates, label: "Rates by area" },
@@ -148,7 +151,7 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
         </p>
         <FactTable
           head={["Zone", "Wards / cities", "Via Keiyo Road", "Via Bayshore Freeway"]}
-          verdict={["Most hotels are Zone C or D", "¥29,000–¥32,500 + tolls", "Booked flat fare: " + AT_NARITA_23 + " incl. tolls"]}
+          verdict={["Most hotels are Zone C or D", "¥29,000–¥32,500 + tolls", `Booked: ${AT_NARITA_SHINJUKU} to Shinjuku incl. tolls`]}
           rows={zones.map((z) => [`Zone ${z.zone}`, z.wards, z.keiyo, z.bayshore])}
         />
         <p className={styles.bodyText} style={note}>
@@ -162,15 +165,17 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
         <span className={styles.sectionLabel}>Booked car</span>
         <h2 className={styles.sectionTitle}>What Does a Booked Narita Airport Taxi Cost?</h2>
         <p className={styles.bodyText}>
-          <strong>{AT_NARITA_23} from Narita to any of the 23 wards, tolls and fuel included.</strong> That is below the
-          airport&apos;s own Zone C and D fares before tolls are even added, and the car — a Toyota Alphard, or an
+          <strong>{AT_NARITA_FROM}–¥33,300 from Narita by ward zone, tolls and fuel included.</strong> To Shinjuku and
+          Shibuya ({AT_NARITA_SHINJUKU}) and to Chiyoda and Chuo ({AT_NARITA_FROM}) that is below the airport&apos;s own
+          Zone C and D fares before tolls are even added; Nakano (¥33,300) is above the ¥31,500 Zone D fare before tolls. The car — a Toyota Alphard, or an
           equivalent large vehicle — is waiting when you land. Airport Taxi notes its table is for reference and the
           booking form shows the actual price.
         </p>
+        <AirportTaxiZoneTable airport="narita" />
         <FactTable
           head={["Item", "Airport Taxi (booked)", "Source"]}
           rows={[
-            ["Narita ⇄ Tokyo 23 wards", `${AT_NARITA_23} per car, tolls and fuel included`, "Rates"],
+            ["Narita ⇄ Tokyo 23 wards", `${AT_NARITA_FROM}–¥33,300 per car by zone (table above), tolls and fuel included`, "Rates"],
             ["Narita ⇄ Musashino / Mitaka", "¥35,100", "Rates"],
             ["Narita ⇄ Yokohama (central)", "¥40,300", "Rates"],
             ["22:00–5:59", `+${AT_NIGHT}`, "Rates"],
@@ -197,14 +202,14 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
         <p className={styles.bodyText}>
           <strong>For a family or group with suitcases, or after the last train and bus — otherwise the train wins on
           price.</strong> The N&apos;EX is ¥3,330 to Shinjuku and the limousine bus ¥3,600, so four adults pay ¥13,320–¥14,400
-          between them against {AT_NARITA_23} for a booked car to the door. Two adults pay ¥6,660–¥7,200 by rail or bus.
+          between them against {AT_NARITA_SHINJUKU} for a booked car to a Shinjuku door. Two adults pay ¥6,660–¥7,200 by rail or bus.
         </p>
         <FactTable
-          head={["Group", "N'EX to Shinjuku", "Limousine bus to Shinjuku", "Booked car to 23 wards"]}
+          head={["Group", "N'EX to Shinjuku", "Limousine bus to Shinjuku", "Booked car to Shinjuku"]}
           rows={[
-            ["1 adult", "¥3,330", "¥3,600", AT_NARITA_23],
-            ["2 adults", "¥6,660", "¥7,200", AT_NARITA_23],
-            ["4 adults", "¥13,320", "¥14,400", `${AT_NARITA_23} (≈ ¥5,675 each)`],
+            ["1 adult", "¥3,330", "¥3,600", AT_NARITA_SHINJUKU],
+            ["2 adults", "¥6,660", "¥7,200", `${AT_NARITA_SHINJUKU} (≈ ¥14,400 each)`],
+            ["4 adults", "¥13,320", "¥14,400", `${AT_NARITA_SHINJUKU} (≈ ¥7,200 each)`],
           ]}
         />
         <p className={styles.bodyText} style={note}>
@@ -223,7 +228,7 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
           <strong>Book the car before you fly.</strong> The last limousine bus from Narita Terminal 1 to Shinjuku leaves
           at 23:05, and immigration and baggage take 60–90 minutes after an international landing (Airport
           Taxi&apos;s own estimate). A taxi from the stand then costs the zone fare plus tolls plus the 22:00–5:00
-          surcharge; the booked car is {AT_NARITA_23} + {AT_NIGHT}. The driver waits 30 minutes free from the booked
+          surcharge; the booked car to Shinjuku is {AT_NARITA_SHINJUKU} + {AT_NIGHT}. The driver waits 30 minutes free from the booked
           time, so set the pick-up time with the arrival formalities in mind.
         </p>
       </section>
@@ -231,10 +236,10 @@ export default function NaritaAirportTaxiPage({ updated }: { updated: PageUpdate
       <InboundCta
         placement="a48-at-narita-bottom"
         href={airportTaxiUrls.fromNarita}
-        label={`Book Narita → Tokyo for ${AT_NARITA_23} →`}
+        label={`Book Narita → Tokyo from ${AT_NARITA_FROM} →`}
         heading="Landing at Narita with luggage?"
       >
-        One price to any Tokyo ward, tolls included, booked in English before you fly.
+        One price per ward zone, tolls included, booked in English before you fly.
       </InboundCta>
     </InboundGuideShell>
   );

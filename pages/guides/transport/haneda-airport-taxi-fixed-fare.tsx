@@ -3,7 +3,8 @@ import styles from "../../../styles/BestEsimJapan.module.css";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
-  AT_HANEDA_23,
+  AT_HANEDA_FROM,
+  AT_HANEDA_SHINJUKU,
   AT_MEET,
   AT_NIGHT,
   AT_SAME_DAY,
@@ -11,12 +12,13 @@ import {
   airportTaxiSources,
   airportTaxiUrls,
 } from "../../../lib/inbound-partners";
-import { FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
+import { AirportTaxiZoneTable, FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type Faq, type Related } from "../../../components/InboundGuide";
 
 /**
  * Haneda airport taxi fixed fares — added 11 Dec 2026 (task jtk-20261211-A48) for "haneda
- * airport taxi". Main button: Airport Taxi (airport-taxi.tokyo), a booked Alphard at ¥14,700
- * to any of the 23 wards, tolls included.
+ * airport taxi". Main button: Airport Taxi (airport-taxi.tokyo), a booked Alphard at
+ * ¥14,700–¥19,600 by ward zone from 17 Dec 2026 (flat ¥14,700 before; task jtk-20261215-A01),
+ * tolls included.
  *
  * Read on 11 Dec 2026:
  *  - Tokyo Hire-Taxi Association, taxi-tokyo.or.jp/teigaku/from.html and the 2026 chart
@@ -32,7 +34,7 @@ import { FactTable, InboundCta, InboundGuideShell, InboundLink, ext, note, type 
  *    are on the meter. Only the companies on the association's list offer the fixed fare.
  *  - tokyo-haneda.com/en/access/taxi/ — the flat-rate scheme exists, tolls on top, "contact
  *    each respective taxi company".
- *  - airport-taxi.tokyo: see lib/inbound-partners.ts (¥14,700 23 wards, tolls included;
+ *  - airport-taxi.tokyo: see lib/inbound-partners.ts (23 wards in three zones from 17 Dec 2026, tolls included;
  *    Musashino / Mitaka ¥15,600; Kawasaki ¥13,000; Yokohama central ¥27,300).
  * Carried: Keikyu ¥330 to Shinagawa, Monorail ¥520, limousine bus ¥1,400 to Shinjuku, late-
  * night access bus ¥2,800 (T3 0:20–2:20) from the tokyo-airport-limousine-bus guide (7 Dec).
@@ -45,7 +47,7 @@ const TOKYO_TAXI_URL = "https://www.taxi-tokyo.or.jp/teigaku/from.html";
 
 const TITLE = "Haneda Airport Taxi: Fixed Fares 2026 | Japan Travel Kit";
 const DESCRIPTION =
-  "Haneda airport taxi fixed fares: ¥7,600–¥14,000 by ward plus tolls at the stand (Shinjuku ¥9,000), or a booked car for up to 5 at ¥14,700, tolls in.";
+  "Haneda airport taxi fixed fares: ¥7,600–¥14,000 by ward plus tolls at the stand (Shinjuku ¥9,000), or a booked car for up to 5 from ¥14,700, tolls in.";
 
 const wardFares: [string, string, string][] = [
   ["Chiyoda (Tokyo Station, Marunouchi)", "¥7,600", "¥9,000"],
@@ -63,7 +65,7 @@ const wardFares: [string, string, string][] = [
 const faq: Faq[] = [
   {
     q: "How much is a taxi from Haneda Airport to Shinjuku?",
-    a: `¥9,000 at the fixed fare (¥10,700 from 22:00 to 5:00), plus expressway tolls, with a taxi company on the Tokyo Hire-Taxi Association's fixed-fare list. A booked Airport Taxi is ${AT_HANEDA_23} with tolls included. Checked ${CHECKED}.`,
+    a: `¥9,000 at the fixed fare (¥10,700 from 22:00 to 5:00), plus expressway tolls, with a taxi company on the Tokyo Hire-Taxi Association's fixed-fare list. A booked Airport Taxi is ${AT_HANEDA_SHINJUKU} (zone H2, from 17 Dec 2026) with tolls included. Checked ${CHECKED}.`,
   },
   {
     q: "Is there a fixed taxi fare from Haneda Airport?",
@@ -79,7 +81,7 @@ const faq: Faq[] = [
   },
   {
     q: "How do I get from Haneda to Tokyo after midnight?",
-    a: `A late-night access bus leaves Terminal 3 at 0:20, 1:00, 1:40 and 2:20 for Shinjuku (¥2,800). Otherwise it is a taxi: the night fixed fare to Shinjuku is ¥10,700 plus tolls, or a booked car at ${AT_HANEDA_23} + ${AT_NIGHT}.`,
+    a: `A late-night access bus leaves Terminal 3 at 0:20, 1:00, 1:40 and 2:20 for Shinjuku (¥2,800). Otherwise it is a taxi: the night fixed fare to Shinjuku is ¥10,700 plus tolls, or a booked car at ${AT_HANEDA_SHINJUKU} + ${AT_NIGHT}.`,
   },
 ];
 
@@ -119,8 +121,8 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
               <p className={styles.verdictStatValue}>¥9,000 + tolls</p>
             </div>
             <div className={styles.verdictStat}>
-              <p className={styles.verdictStatLabel}>Booked, 23 wards</p>
-              <p className={styles.verdictStatValue}>{AT_HANEDA_23}, tolls in</p>
+              <p className={styles.verdictStatLabel}>Booked, to Shinjuku</p>
+              <p className={styles.verdictStatValue}>{AT_HANEDA_SHINJUKU}, tolls in</p>
             </div>
             <div className={styles.verdictStat}>
               <p className={styles.verdictStatLabel}>Cheapest</p>
@@ -131,8 +133,8 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
             A <strong>Haneda airport taxi</strong> runs at a fixed fare to most of Tokyo: ¥7,600 to Chiyoda (Tokyo
             Station), ¥8,500 to Shibuya and ¥9,000 to Shinjuku, with expressway tolls on top and higher fixed fares from
             22:00 to 5:00 (Shinjuku ¥10,700). That is the cheapest car for two people with normal bags. A booked{" "}
-            <strong>Airport Taxi</strong> costs {AT_HANEDA_23} to any of the 23 wards with tolls included, in a Toyota
-            Alphard for up to 5 people and 4 suitcases, and suits a family, a 4 a.m. hotel pick-up or a landing where you
+            <strong>Airport Taxi</strong> costs {AT_HANEDA_FROM}–¥19,600 by ward zone with tolls included ({AT_HANEDA_SHINJUKU} to
+            Shinjuku and Shibuya from 17 Dec 2026), in a Toyota Alphard for up to 5 people and 4 suitcases, and suits a family, a 4 a.m. hotel pick-up or a landing where you
             want a driver waiting. Checked {CHECKED}.
           </p>
         </div>
@@ -142,7 +144,7 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
         placement="a48-at-haneda-top"
         href={airportTaxiUrls.fromHaneda}
         label="Book a Haneda airport taxi (Airport Taxi) →"
-        heading={`Haneda ⇄ Tokyo 23 wards, ${AT_HANEDA_23} flat`}
+        heading={`Haneda ⇄ Tokyo 23 wards, from ${AT_HANEDA_FROM}`}
         more={[
           { href: airportTaxiUrls.toHaneda, label: "Tokyo → Haneda" },
           { href: airportTaxiUrls.rates, label: "Rates by area" },
@@ -177,15 +179,16 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
         <span className={styles.sectionLabel}>Booked car</span>
         <h2 className={styles.sectionTitle}>When Is a Booked Haneda Airport Taxi Worth It?</h2>
         <p className={styles.bodyText}>
-          <strong>When the size of the car, the time of day or the language matters more than the last ¥5,000.</strong>{" "}
-          At {AT_HANEDA_23} with tolls included, a booked Alphard costs more than a fixed-fare taxi to Shinjuku before
-          tolls. What it adds: room for 5 people and 4 suitcases, a price agreed in English before you travel, a driver
+          <strong>When the size of the car, the time of day or the language matters more than about ¥7,000.</strong>{" "}
+          At {AT_HANEDA_SHINJUKU} to Shinjuku with tolls included, a booked Alphard costs ¥7,300 more than the ¥9,000
+          fixed-fare taxi before tolls. What it adds: room for 5 people and 4 suitcases, a price agreed in English before you travel, a driver
           at the arrival gate with your name if you want it, and a hotel pick-up at any hour for an early flight.
         </p>
+        <AirportTaxiZoneTable airport="haneda" />
         <FactTable
           head={["Item", "Airport Taxi (booked)", "Source"]}
           rows={[
-            ["Haneda ⇄ Tokyo 23 wards", `${AT_HANEDA_23} per car, tolls and fuel included`, "Rates"],
+            ["Haneda ⇄ Tokyo 23 wards", `${AT_HANEDA_FROM}–¥19,600 per car by zone (table above), tolls and fuel included`, "Rates"],
             ["Haneda ⇄ Musashino / Mitaka", "¥15,600", "Rates"],
             ["Haneda ⇄ Kawasaki", "¥13,000", "Rates"],
             ["Haneda ⇄ Yokohama (central)", "¥27,300", "Rates"],
@@ -213,7 +216,7 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
         <p className={styles.bodyText}>
           <strong>After the last trains, the choice is the late-night bus, a taxi at the night fare, or a booked
           car.</strong> The late-night access bus leaves Terminal 3 at 0:20, 1:00, 1:40 and 2:20 for Shinjuku at ¥2,800.
-          A fixed-fare taxi to Shinjuku is ¥10,700 plus tolls between 22:00 and 5:00; the booked car is {AT_HANEDA_23} +{" "}
+          A fixed-fare taxi to Shinjuku is ¥10,700 plus tolls between 22:00 and 5:00; the booked car is {AT_HANEDA_SHINJUKU} +{" "}
           {AT_NIGHT}. For a 6 a.m. departure, a booked pick-up at the hotel is the one option that does not depend on
           finding a taxi at 4 a.m. — for a 1:00–4:00 a.m. pick-up, Airport Taxi&apos;s free changes and cancellations end at
           18:00 two days before.
@@ -229,10 +232,10 @@ export default function HanedaAirportTaxiPage({ updated }: { updated: PageUpdate
       <InboundCta
         placement="a48-at-haneda-bottom"
         href={airportTaxiUrls.fromHaneda}
-        label={`Book Haneda → Tokyo for ${AT_HANEDA_23} →`}
+        label={`Book Haneda → Tokyo from ${AT_HANEDA_FROM} →`}
         heading="Travelling as a family or with big bags?"
       >
-        One price to any Tokyo ward, tolls included, with the car size fixed before you land.
+        One price per ward zone, tolls included, with the car size fixed before you land.
       </InboundCta>
     </InboundGuideShell>
   );

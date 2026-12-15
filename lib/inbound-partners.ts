@@ -32,7 +32,7 @@
  *
  * Airport Taxi, read on 11 Dec 2026 (airport-taxi.tokyo/en, node fetch):
  * - /en/rates (rate table data): Tokyo 23 wards ⇄ Haneda ¥14,700, ⇄ Narita ¥22,700, the same
- *   for every ward; Musashino / Mitaka ¥15,600 from Haneda, ¥35,100 from Narita; Yokohama
+ *   for every ward (replaced by zone fares from 17 Dec 2026 — see AT_HANEDA_ZONES); Musashino / Mitaka ¥15,600 from Haneda, ¥35,100 from Narita; Yokohama
  *   (central) ¥27,300 from Haneda, ¥40,300 from Narita. "Fixed-rate (Expressway toll, and
  *   gasoline surcharge included)"; "displayed prices are for reference only … the actual price
  *   will appear on the reservation form". Extras: same-day booking +¥2,000; 22:00–5:59
@@ -103,8 +103,50 @@ export const airportTaxiSources = {
   home: AT,
   rates: `${AT}/rates`,
 };
-export const AT_NARITA_23 = "¥22,700";
-export const AT_HANEDA_23 = "¥14,700";
+/*
+ * Zone fares from 17 Dec 2026, 12:00 JST (task jtk-20261215-A01). Airport Taxi wrote on
+ * 14 Dec 2026 that Haneda / Narita ⇄ Tokyo 23 wards changes from one flat fare (Haneda
+ * ¥14,700 / Narita ¥22,700 for the Alphard) to three zones per airport, and asked for the
+ * prices on this site to be updated by 17 Dec. Figures are the ones in that notice (per
+ * vehicle, tax included); every other area is unchanged. /en/rates still showed the flat
+ * fare on 15 Dec 2026 (node fetch, .a01-1215tmp/rates.mjs), as expected before the switch.
+ * Remove AT_FARE_CHANGE_NOTE from the pages after 24 Dec 2026.
+ */
+export type AtZone = { zone: string; wards: string[]; alphard: string; hiace: string };
+export const AT_HANEDA_ZONES: AtZone[] = [
+  { zone: "H1", wards: ["Ota", "Shinagawa", "Minato", "Chuo", "Koto", "Chiyoda"], alphard: "¥14,700", hiace: "¥21,000" },
+  {
+    zone: "H2",
+    wards: ["Shibuya", "Shinjuku", "Bunkyo", "Taito", "Sumida", "Edogawa", "Nakano", "Arakawa", "Meguro"],
+    alphard: "¥16,300",
+    hiace: "¥23,800",
+  },
+  {
+    zone: "H3",
+    wards: ["Suginami", "Toshima", "Kita", "Itabashi", "Nerima", "Adachi", "Katsushika", "Setagaya"],
+    alphard: "¥19,600",
+    hiace: "¥25,200",
+  },
+];
+export const AT_NARITA_ZONES: AtZone[] = [
+  { zone: "N1", wards: ["Edogawa", "Sumida", "Koto", "Chiyoda", "Chuo"], alphard: "¥27,200", hiace: "¥37,800" },
+  {
+    zone: "N2",
+    wards: ["Adachi", "Arakawa", "Taito", "Bunkyo", "Kita", "Toshima", "Shinjuku", "Shibuya", "Minato", "Meguro", "Shinagawa", "Ota", "Katsushika"],
+    alphard: "¥28,800",
+    hiace: "¥39,200",
+  },
+  { zone: "N3", wards: ["Itabashi", "Nerima", "Nakano", "Suginami", "Setagaya"], alphard: "¥33,300", hiace: "¥42,000" },
+];
+/** Cheapest 23-ward fare (Alphard): Haneda H1, Narita N1. */
+export const AT_HANEDA_FROM = "¥14,700";
+export const AT_NARITA_FROM = "¥27,200";
+/** Shinjuku / Shibuya (Alphard): Haneda H2, Narita N2. */
+export const AT_HANEDA_SHINJUKU = "¥16,300";
+export const AT_NARITA_SHINJUKU = "¥28,800";
+export const AT_FARES_FROM = "2026-12-17";
+export const AT_FARES_CHECKED = "2026-12-15";
+export const AT_FARE_CHANGE_NOTE = "Fares change on 17 Dec 2026; bookings before then may show the old flat fare.";
 export const AT_NIGHT = "¥3,500";
 export const AT_SAME_DAY = "¥2,000";
 export const AT_MEET = "¥2,000";

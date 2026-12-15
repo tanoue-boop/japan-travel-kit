@@ -26,7 +26,7 @@ import {
 import { pocketWifi } from "../../../lib/pocket-wifi";
 import { SIMBYE_JAPAN_DISCOUNT_URL } from "../../../lib/simbye";
 import { JW_ESIM_PLANS_URL, JW_ESIM_SRC, JW_REL, jwEsim5g, jwEsimLabel } from "../../../lib/japan-wireless";
-import { AT_HANEDA_23, AT_NARITA_23, airportTaxiUrls } from "../../../lib/inbound-partners";
+import { AT_HANEDA_FROM, AT_NARITA_FROM, airportTaxiUrls } from "../../../lib/inbound-partners";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import JwPocketWifiLine from "../../../components/JwPocketWifiLine";
@@ -513,12 +513,12 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
             label="Book a flat-rate airport taxi (Airport Taxi) →"
             heading="Online at the gate — now the ride into Tokyo"
             more={[
-              { href: airportTaxiUrls.fromNarita, label: `From Narita, ${AT_NARITA_23}` },
-              { href: airportTaxiUrls.fromHaneda, label: `From Haneda, ${AT_HANEDA_23}` },
+              { href: airportTaxiUrls.fromNarita, label: `From Narita, from ${AT_NARITA_FROM}` },
+              { href: airportTaxiUrls.fromHaneda, label: `From Haneda, from ${AT_HANEDA_FROM}` },
             ]}
           >
-            One price per car to any of Tokyo&apos;s 23 wards, tolls included — {AT_NARITA_23} from Narita, {AT_HANEDA_23}{" "}
-            from Haneda — for families, big bags and late landings.
+            One price per car by Tokyo ward zone, tolls included — from {AT_HANEDA_FROM} (Haneda) / {AT_NARITA_FROM}{" "}
+            (Narita) — for families, big bags and late landings.
           </InboundCta>
 
           <KlookSameDayCards
