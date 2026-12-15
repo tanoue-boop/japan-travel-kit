@@ -450,10 +450,16 @@ export default function KusatsuOnsenDayTripPage({ updated }: { updated: PageUpda
             Does the JR TOKYO Wide Pass Help?
           </h3>
           <p className={styles.bodyText}>
-            Only on the Karuizawa route, and only if Kusatsu is one of several JR days. JR East sells the pass at
-            ¥16,000 for three days; the Klook listing names Karuizawa among what it reaches. The bus from Karuizawa to
-            Kusatsu is not JR, and the highway bus is not covered at all. Which other day trips make up the
-            difference is worked out in our{" "}
+            Only on the train legs, and only if Kusatsu is one of several JR days. JR East sells the pass at
+            ¥16,000 for three days, and the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Tokyo Wide Pass map
+            </Link>{" "}
+            runs out along the Agatsuma Line to Ōmae, so the Limited Express Kusatsu-Shima to Naganohara-Kusatsuguchi
+            is inside the area, as is the Hokuriku Shinkansen to Karuizawa. The last leg is not: JR East&apos;s terms
+            exclude JR buses, the bus from Karuizawa is not JR, and the highway bus is not covered at all (JR East
+            pass page and terms, checked 2026-12-15). Which other day trips make up the difference is worked out in
+            our{" "}
             <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               JR Tokyo Wide Pass
             </Link>{" "}

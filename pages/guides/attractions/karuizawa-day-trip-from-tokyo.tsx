@@ -541,6 +541,12 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
             </Link>{" "}
             covers this shinkansen for three consecutive days — that guide prices the Tokyo–Karuizawa round trip
             from JR East&apos;s own e-ticket fare tables and shows when a second day trip makes the pass cheaper.
+            On the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo Wide Pass map
+            </Link>{" "}
+            Karuizawa is not the edge: the Hokuriku Shinkansen stays inside the area one stop further, to Sakudaira
+            (JR East area map, checked 2026-12-15).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoKaruizawa.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

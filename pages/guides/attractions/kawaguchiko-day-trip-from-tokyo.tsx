@@ -754,7 +754,13 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
               JR Tokyo Wide Pass
             </Link>{" "}
             is the exception: it covers the whole Fujikyu Railway, so the Fuji Excursion runs from Shinjuku to
-            Kawaguchiko on it — worth it once the same three days hold a second day trip.
+            Kawaguchiko on it — worth it once the same three days hold a second day trip. The{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo Wide Pass map
+            </Link>{" "}
+            marks Kawaguchiko as the end of the Fujikyu line, with the Chuo Line inside the area out to Kobuchizawa
+            (JR East area map, checked 2026-12-15); the Fujisan View Express seat fee and the buses up the mountain
+            are extra.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={tokyoMtFujiHighwayBus.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

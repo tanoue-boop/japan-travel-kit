@@ -7,14 +7,19 @@ import KlookLink from "../../../components/KlookLink";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import {
+  fujikawaguchikoHotels,
   galaNaebaSkiDayTripTokyo,
   jrTokyoWidePass,
   karuizawaShinkansenDayTrip,
+  karuizawaShinjukuDayTour,
   kawaguchikoYamanakakoBusTour,
+  keiseiSkylinerUrl,
   klookEsim,
   naritaExpressRoundTripUrl,
   nikkoCulturalDayTourUrl,
+  nikkoWorldHeritageDayTour,
 } from "../../../lib/klook-links";
+import Stay22Map from "../../../components/Stay22Map";
 import { karuizawaPrinceLiftTicket } from "../../../lib/klook-links-a35";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
@@ -146,6 +151,130 @@ const TODAY = checkedLabel(TODAY_ISO);
 const R06_ISO = "2026-12-06";
 const R06 = checkedLabel(R06_ISO);
 
+/**
+ * R02 (15 Dec 2026): jreast.co.jp pass page, terms page and the English area-map image
+ * (/multi/pass/img/tokyowidepass/map_available-area_en.png) read by node fetch. Price
+ * ¥16,000 / ¥8,000 and the ¥21,500 example unchanged; the edge stations below are the ones
+ * printed on that map; the terms add "not valid for JR buses".
+ */
+const R02_ISO = "2026-12-15";
+const R02 = checkedLabel(R02_ISO);
+const AREA_MAP_URL = "https://www.jreast.co.jp/multi/en/pass/tokyowidepass.html";
+const TERMS_URL = "https://www.jreast.co.jp/multi/en/pass/tokyowidepass_terms.html";
+
+/** "Map" in words: how far each direction of the official area map goes. Edge stations as printed on JR East's map. */
+const edgeRows = [
+  {
+    dir: "Bottom line",
+    line: "Every direction from Tokyo",
+    edge: "GALA Yuzawa, Sakudaira, Ōmae, Kobuchizawa, Kawaguchiko, Nasushiobara / Kuroiso, Ōtsukō, Izukyū-Shimoda",
+    trips: "Kawaguchiko, Karuizawa, Nikko, GALA Yuzawa, Izu, Mito and both airports are all inside; Sendai, Niigata, Nagano and Kyoto are not",
+  },
+  {
+    dir: "North-west",
+    line: "Joetsu Shinkansen",
+    edge: "GALA Yuzawa (winter and spring only), Echigo-Yuzawa",
+    trips: "A ski day at GALA Yuzawa; Jōmō-Kōgen is on the way",
+  },
+  {
+    dir: "West",
+    line: "Hokuriku Shinkansen",
+    edge: "Sakudaira (and Komoro on the JR Koumi Line)",
+    trips: "Karuizawa, one stop short of the edge",
+  },
+  {
+    dir: "West (Gunma)",
+    line: "JR Agatsuma Line",
+    edge: "Ōmae",
+    trips: "Kusatsu Onsen via Naganohara-Kusatsuguchi — the last bus leg is not covered",
+  },
+  {
+    dir: "West (Mt Fuji)",
+    line: "Chuo Line + Fujikyu Railway",
+    edge: "Kobuchizawa (Chuo Line); Kawaguchiko (Fujikyu)",
+    trips: "Kawaguchiko and Mt Fuji views, Kofu",
+  },
+  {
+    dir: "North",
+    line: "Tohoku Shinkansen + Tohoku Line",
+    edge: "Nasushiobara (shinkansen); Kuroiso (local line)",
+    trips: "Nasu Kogen, Utsunomiya",
+  },
+  {
+    dir: "North (Nikko)",
+    line: "JR Nikko Line; JR–Tobu through limited expresses",
+    edge: "Nikko (JR); Tobu-Nikko and Kinugawa-Onsen (Tobu)",
+    trips: "Nikko Toshogu, Kinugawa Onsen",
+  },
+  {
+    dir: "North-east",
+    line: "Joban Line + Suigun Line",
+    edge: "Ōtsukō (Joban Line); Hitachi-Daigo (Suigun Line)",
+    trips: "Mito, Hitachi",
+  },
+  {
+    dir: "South",
+    line: "Tokaido / Ito Line + Izu Kyuko",
+    edge: "Izukyū-Shimoda",
+    trips: "Yokohama, Atami, Itō, the Izu coast",
+  },
+  {
+    dir: "Airports",
+    line: "N'EX (JR) and Tokyo Monorail",
+    edge: "Narita Airport; Haneda Airport",
+    trips: "Arrival or departure day on the pass",
+  },
+];
+
+/** Trains and services the pass does not cover — from JR East's pass page and terms, 15 Dec 2026. */
+const notCoveredRows = [
+  {
+    service: "Bottom line",
+    status: "✗ Pay separately",
+    note: "The Tokaido Shinkansen, the Hayabusa and Komachi, JR buses, the subway, city buses, private railways other than the listed partners, and anything past the edge stations above.",
+  },
+  {
+    service: "Tokaido Shinkansen (Tokyo–Nagoya–Kyoto–Osaka)",
+    status: "✗ Never",
+    note: "Operated by a different company (JR Central), so no JR East pass covers it.",
+  },
+  {
+    service: "Hayabusa and Komachi (Tohoku Shinkansen)",
+    status: "✗ Limited express charge extra",
+    note: "Excluded by the terms. Take a Yamabiko or Nasuno to Nasushiobara instead.",
+  },
+  {
+    service: "Green Car, GranClass",
+    status: "✗ Fee extra",
+    note: "The pass is for ordinary cars; GranClass is excluded outright.",
+  },
+  {
+    service: "JR buses",
+    status: "✗ Not valid",
+    note: "Stated in the terms — which matters for the last leg to Kusatsu Onsen.",
+  },
+  {
+    service: "Limited expresses that start or end on Tobu (e.g. from Asakusa)",
+    status: "✗ Not valid",
+    note: "Only trains running through from JR onto Tobu count; either the start or the end station must be a JR station.",
+  },
+  {
+    service: "Reserved seats on the Fujisan Express, Fujisan View Express, Fuji Tozan Densha",
+    status: "✗ Seat fee extra",
+    note: "The Fujikyu line itself is covered; the seat fee on these trains is not.",
+  },
+  {
+    service: "Tokyo Metro, Toei subway, city buses",
+    status: "✗ Not covered",
+    note: "Keep an IC card for inner-city legs.",
+  },
+  {
+    service: "Odakyu (Hakone), Keio, Keisei (Skyliner), Seibu",
+    status: "✗ Not covered",
+    note: "Only Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai, Joshin Dentetsu, the New Shuttle and the JR–Tobu through section are included.",
+  },
+];
+
 const TITLE = "JR Tokyo Wide Pass 2026: ¥16,000 Price, Map & Worth It?";
 const DESCRIPTION =
   "JR Tokyo Wide Pass 2026 price: ¥16,000 for 3 days. Coverage map and fares: Kawaguchiko ¥8,400 + Karuizawa ¥11,860 return = ¥20,260, so two day trips pay.";
@@ -273,22 +402,22 @@ const coverageRows = [
   {
     service: "Bottom line",
     allowed: "JR East + partner lines",
-    note: "JR East trains inside the Kanto map, shinkansen included, plus Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai, Joshin Dentetsu, the New Shuttle and the JR–Tobu through expresses to Nikko. Not the Tokaido Shinkansen, not the Hayabusa or Komachi, not the subway.",
+    note: "JR East trains inside the map, shinkansen included, plus Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai, Joshin Dentetsu, the New Shuttle and the JR–Tobu through expresses to Nikko. What is not covered is in the next table.",
   },
   {
     service: "JR East lines inside the valid area",
     allowed: "✓ Reserved and non-reserved",
-    note: "Local, rapid, express and limited express trains, including the shinkansen, in ordinary cars. Reserved seats cost nothing extra.",
+    note: "Local, rapid, express and limited express trains, including the shinkansen, in ordinary cars. Reserved seats cost nothing extra; the Tsubasa, Nikko, Kinugawa and SPACIA Kinugawa are all-reserved, so get the seat ticket first.",
   },
   {
-    service: "Shinkansen to Karuizawa, GALA Yuzawa and the north edge of the area",
+    service: "Shinkansen to GALA Yuzawa, Sakudaira and Nasushiobara",
     allowed: "✓ Included",
-    note: "JR East names the Hokuriku Shinkansen to Karuizawa and the Joetsu Shinkansen to GALA Yuzawa. GALA Yuzawa station only opens in winter and spring.",
+    note: "Joetsu Shinkansen to GALA Yuzawa, Hokuriku Shinkansen to Sakudaira (Karuizawa on the way) and Tohoku Shinkansen to Nasushiobara — except the Hayabusa and Komachi. GALA Yuzawa station only opens in winter and spring.",
   },
   {
     service: "Fujikyu Railway — all lines, so Kawaguchiko",
     allowed: "✓ Included",
-    note: "The whole Fujikyu Railway is on the pass. Reserved seats on the Fujisan Express, Fujisan View Express and Fuji Tozan Densha carry an extra fee.",
+    note: "The whole Fujikyu Railway is on the pass, so the Fuji Excursion runs Shinjuku–Kawaguchiko on it.",
   },
   {
     service: "Izu Kyuko, Tokyo Monorail, Rinkai Line, Joshin Dentetsu",
@@ -299,36 +428,6 @@ const coverageRows = [
     service: "JR–Tobu through limited express to Tobu-Nikko",
     allowed: "✓ Reserved seats free",
     note: "The Nikko, Kinugawa and SPACIA Kinugawa through services. Between Kurihashi and Shimo-Imaichi only these through trains count; from Shimo-Imaichi you may also take Tobu regular and rapid trains to Tobu-Nikko and Kinugawa-Onsen.",
-  },
-  {
-    service: "Limited expresses that start or end at a Tobu station",
-    allowed: "✗ Not usable",
-    note: "JR East is explicit: only the trains that run through from JR lines onto Tobu are covered. A Tobu-originating limited express is not.",
-  },
-  {
-    service: "Tokaido Shinkansen",
-    allowed: "✗ Never",
-    note: "A different company operates it, so no JR East pass covers it. Tokyo to Kyoto or Osaka is a separate ticket on any day your pass is valid.",
-  },
-  {
-    service: "Hayabusa and Komachi shinkansen",
-    allowed: "✗ Not usable",
-    note: "JR East's transportation conditions exclude these two Tohoku services; riding them needs the limited express charge paid separately. Take a Yamabiko or Nasuno instead.",
-  },
-  {
-    service: "Green Car and GranClass",
-    allowed: "✗ Extra charge",
-    note: "The pass is an ordinary-car product. Upgrading needs a separate fee even on a train it otherwise covers.",
-  },
-  {
-    service: "Tokyo Metro, Toei subway and city buses",
-    allowed: "✗ Not covered",
-    note: "This is a JR East product and it stops at JR gates. Inside Tokyo you still want an IC card or the Tokyo Subway Ticket on top.",
-  },
-  {
-    service: "Other private railways — Odakyu (Hakone), Keio, Keisei, Seibu, Tobu from Asakusa",
-    allowed: "✗ Not covered",
-    note: "JR East's conditions list every non-JR line the pass includes (Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai, Joshin Dentetsu, the New Shuttle and the JR–Tobu through section). A line not on that list is a separate fare.",
   },
 ];
 
@@ -623,23 +722,23 @@ const buySteps = [
 const faqItems = [
   {
     q: "How much is the JR Tokyo Wide Pass in 2026?",
-    a: "¥16,000 for an adult aged 12 or over and ¥8,000 for a child aged 6 to 11, for three consecutive days. JR East has charged that since 14 March 2026, when the pass went up from ¥15,000 and ¥7,500, so a page quoting ¥15,000 for 2026 travel is out of date. Children aged 0 to 5 need no ticket unless they occupy a separate seat. The price was re-checked on JR East's pass page on 6 December 2026.",
+    a: "¥16,000 for an adult aged 12 or over and ¥8,000 for a child aged 6 to 11, for three consecutive days. JR East has charged that since 14 March 2026, when the pass went up from ¥15,000 and ¥7,500, so a page quoting ¥15,000 for 2026 travel is out of date. Children aged 0 to 5 need no ticket unless they occupy a separate seat. The price was re-checked on JR East's pass page on 15 December 2026.",
   },
   {
     q: "Is the JR Tokyo Wide Pass worth it?",
     a: "Yes, if your three consecutive days hold two long day trips; no, if they hold one. On JR East's and Fujikyu's own fares, the round trips from Tokyo are ¥8,400 to Kawaguchiko on the Fuji Excursion, ¥11,860 to Karuizawa, ¥13,400 to Echigo-Yuzawa and ¥14,260 to GALA Yuzawa (shinkansen e-ticket, reserved seat, regular season). The cheapest pair, Kawaguchiko plus Karuizawa, is ¥20,260 — ¥4,260 more than the ¥16,000 pass — while no single round trip reaches ¥16,000. The pass covers no Tokyo Metro, Toei subway or city bus, so it does nothing for days spent inside Tokyo. Pass price and Fuji Excursion fare checked 6 December 2026; shinkansen fares 28 November 2026.",
   },
   {
-    q: "Does the Tokyo Wide Pass cover Mt Fuji / Kawaguchiko?",
-    a: "Yes, as far as Kawaguchiko station. The whole Fujikyu Railway is on the pass, so the Fuji Excursion limited express from Shinjuku through to Kawaguchiko is covered in a reserved ordinary-car seat; bought separately it is ¥4,200 each way on Fujikyu's fares (¥2,580 basic fare plus ¥1,620 limited express ticket), fastest 1 hour 53 minutes. The Fuji Excursion has no non-reserved car, so get the seat ticket issued before boarding. The pass does not cover the buses up to the Fifth Station, and reserved seats on the Fujisan Express, Fujisan View Express and Fuji Tozan Densha carry an extra fee. Fujikyu fares checked 6 December 2026.",
+    q: "What does the JR Tokyo Wide Pass map cover?",
+    a: "JR East lines around Tokyo plus all Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai and Joshin Dentetsu lines. On JR East's official area map the edges are GALA Yuzawa (Joetsu Shinkansen), Sakudaira past Karuizawa (Hokuriku Shinkansen), Nasushiobara (Tohoku Shinkansen), Ōmae (Agatsuma Line), Kobuchizawa (Chuo Line), Kawaguchiko (Fujikyu), Nikko, Tobu-Nikko and Kinugawa-Onsen, Ōtsukō (Joban Line) and Izukyū-Shimoda. It does not cover the Tokaido Shinkansen, the Hayabusa or Komachi, JR buses, the subway or city buses. Checked on JR East's pass page, map and terms on 15 December 2026.",
   },
   {
-    q: "Does the JR Tokyo Wide Pass cover the Shinkansen?",
-    a: "Yes, the JR East shinkansen inside the pass area, in ordinary cars with reserved seats at no extra charge: the Hokuriku Shinkansen to Karuizawa (¥11,860 return without the pass), the Joetsu Shinkansen to Echigo-Yuzawa and GALA Yuzawa (¥13,400 and ¥14,260 return) and the Tohoku Shinkansen north to the edge of the area map. It never covers the Tokaido Shinkansen to Kyoto or Osaka, and the Hayabusa and Komachi need the limited express charge paid separately. Green Car and GranClass cost extra. Fares checked 28 November 2026.",
+    q: "Is Narita or Haneda Airport covered by the JR Tokyo Wide Pass?",
+    a: "Yes, both. Narita Airport is inside the area on the N'EX (reserved seat at no extra charge), and Haneda Airport is reached on the Tokyo Monorail, which is one of the partner lines on the pass. The Keisei Skyliner to Narita is a private railway and is not covered. Bought separately, the N'EX round trip is ¥5,200 and the monorail ¥520 each way, so an airport run alone does not justify the ¥16,000 pass. Area checked on JR East's map on 15 December 2026.",
   },
   {
-    q: "Where can I buy the JR Tokyo Wide Pass?",
-    a: "Online from JR East's JR-EAST Train Reservation site, or as a voucher from a reseller such as Klook, then collect the physical pass in Japan. JR East lists two ways to collect: a Reserved Seat Ticket Vending Machine with a passport reader, or a JR EAST Travel Service Center. Klook's listing names Haneda and Narita as its redemption points. Either way you need your original passport — a non-Japanese one, valid for the whole period of use; JR East states a photocopy will not do. Klook's listing also excludes holders of Japanese permanent residency, which JR East's own wording does not.",
+    q: "Is Karuizawa covered by the JR Tokyo Wide Pass?",
+    a: "Yes. The Hokuriku Shinkansen is covered as far as Sakudaira, one stop past Karuizawa, in a reserved ordinary seat at no extra charge. The Tokyo–Karuizawa round trip is ¥11,860 in single e-tickets (regular season), so Karuizawa plus one more day trip — for example Kawaguchiko at ¥8,400 — comes to ¥20,260 and beats the ¥16,000 pass. Buses from Karuizawa, such as to Kusatsu Onsen, are not covered. Area checked 15 December 2026; fares 28 November 2026.",
   },
 ];
 
@@ -740,7 +839,7 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             included. Here is what JR East charges, where the pass goes, and the round trips that pay it back.
           </p>
           <div className={styles.heroBadges}>
-            {[`Prices checked ${R06}`, "Official JR East fares", "Break-even arithmetic"].map((t) => (
+            {[`Price and area map checked ${R02}`,"Official JR East fares", "Break-even arithmetic"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -787,9 +886,10 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             <p className={styles.verdictText}>
               The <strong>JR Tokyo Wide Pass</strong> costs <strong>{ADULT}</strong> for an adult ({CHILD} for a
               child aged 6 to 11) for <strong>three consecutive days</strong> of JR East trains around Tokyo, shinkansen
-              included, out to <strong>Mt Fuji and Kawaguchiko</strong>, <strong>Karuizawa</strong>,{" "}
-              <strong>Nikko</strong>, <strong>GALA Yuzawa</strong>, Izu and both airports (JR East, checked {R06}). No
-              single round trip pays it back — the dearest, Tokyo–GALA Yuzawa, is <strong>¥14,260</strong> — but any
+              included. Its official map reaches <strong>GALA Yuzawa</strong> on the Joetsu Shinkansen,{" "}
+              <strong>Sakudaira</strong> (past Karuizawa) on the Hokuriku Shinkansen, <strong>Nikko</strong> and
+              Kinugawa-Onsen, <strong>Kawaguchiko</strong> on the Fujikyu line and <strong>Izukyu-Shimoda</strong>, plus
+              Narita and Haneda airports (JR East, checked {R02}). No single round trip pays it back — the dearest, Tokyo–GALA Yuzawa, is <strong>¥14,260</strong> — but any
               two do: Kawaguchiko (¥8,400) plus Karuizawa (¥11,860) is <strong>¥20,260</strong>, ¥4,260 more than the
               pass.
             </p>
@@ -983,7 +1083,7 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How Much Is the JR Tokyo Wide Pass?</h2>
           <p className={styles.bodyText}>
-            {ADULT} for an adult and {CHILD} for a child aged 6 to 11, for three consecutive days (JR East, checked {R06}). The reason you will see other numbers
+            {ADULT} for an adult and {CHILD} for a child aged 6 to 11, for three consecutive days (JR East, checked {R02}). The reason you will see other numbers
             quoted is a price revision: JR East raised the pass on <strong>14 March 2026</strong>, in the same round of
             changes that created the new JR EAST PASS.
           </p>
@@ -1030,18 +1130,114 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
           <span className={styles.sectionLabel}>What it covers</span>
           <h2 className={styles.sectionTitle}>What Does the JR Tokyo Wide Pass Cover? (Coverage Map)</h2>
           <p className={styles.bodyText}>
-            JR East trains in the Kanto area — shinkansen included — out to Kawaguchiko, Karuizawa, GALA Yuzawa, Nikko,
-            Kusatsu and Izu, plus Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai and Joshin Dentetsu; not the Tokaido
-            Shinkansen, the Hayabusa or Komachi, or any subway. The coverage map on JR East&apos;s pass page marks the
-            boundary stations, so open it if a day trip sits near the edge.
+            JR East trains in the Kanto area — shinkansen included — plus all Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai
+            and Joshin Dentetsu lines. On JR East&apos;s official map the area ends at GALA Yuzawa (Joetsu Shinkansen),
+            Sakudaira (Hokuriku Shinkansen), Nasushiobara (Tohoku Shinkansen), Kawaguchiko (Fujikyu) and Izukyū-Shimoda
+            (Izu Kyuko), with Narita and Haneda airports inside (JR East, checked {R02}).
           </p>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.25rem" }}>
+            What does the JR Tokyo Wide Pass map cover, direction by direction?
+          </h3>
+          <p className={styles.bodyText}>
+            The official map is an image, so here it is in words: the last station inside the area in each direction,
+            and the day trips that fall inside it.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <caption className="sr-only">JR Tokyo Wide Pass map: edge stations by direction</caption>
+                <thead>
+                  <tr>
+                    {["Direction", "Line", "Edge station on the map", "Day trips inside"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {edgeRows.map((row) => (
+                    <tr key={row.dir}>
+                      <td className={styles.tdProvider}>{row.dir}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.line}</td>
+                      <td style={{ fontSize: "0.85rem", fontWeight: 600 }}>{row.edge}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.trips}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R02_ISO} —{" "}
+            <a href={AREA_MAP_URL} target="_blank" rel="noopener noreferrer">
+              JR East JR TOKYO Wide Pass page and area map
+            </a>
+            . Edge stations as printed on the English area map; GALA Yuzawa station opens in winter and spring only.
+            Day-trip guides for the edges:{" "}
+            <Link href="/guides/attractions/nikko-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Nikko
+            </Link>
+            ,{" "}
+            <Link href="/guides/attractions/kusatsu-onsen-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Kusatsu Onsen
+            </Link>{" "}
+            and{" "}
+            <Link href="/guides/attractions/tokyo-snow-day-trip" style={{ color: "var(--text)", fontWeight: 600 }}>
+              snow day trips from Tokyo
+            </Link>
+            .
+          </p>
+
+          {/* R02 (15 Dec 2026): the pass and the airport trains straight under the map table. */}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrTokyoWidePass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn} style={{ flex: "2 1 260px" }}>
+              Book the JR Tokyo Wide Pass on Klook →
+            </KlookLink>
+            <KlookLink href={naritaExpressRoundTripUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              N&apos;EX Round Trip (Narita) →
+            </KlookLink>
+            <KlookLink href={keiseiSkylinerUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Keisei Skyliner (Narita) →
+            </KlookLink>
+          </div>
+          <div className={styles.verdictBox} style={{ marginTop: "1.25rem" }}>
+            <div className={styles.verdictHeader}>
+              <span className={styles.verdictLabel}>Nikko, Karuizawa and Kawaguchiko: tours and stays</span>
+            </div>
+            <div className={styles.verdictBody}>
+              <p className={styles.verdictText}>
+                The pass covers the train only. A day tour handles the buses at the other end; with three consecutive days,
+                a night at Kawaguchiko or Nikko lets two trips share one hotel.
+              </p>
+              <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+                <KlookLink href={nikkoWorldHeritageDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                  Nikko Day Tour from Tokyo →
+                </KlookLink>
+                <KlookLink href={karuizawaShinjukuDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                  Karuizawa Day Tour from Shinjuku →
+                </KlookLink>
+                <KlookLink href={kawaguchikoYamanakakoBusTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                  Kawaguchiko Day Tour from Tokyo →
+                </KlookLink>
+                <KlookLink href={fujikawaguchikoHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                  Kawaguchiko Hotels on Klook →
+                </KlookLink>
+                <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                  {klookEsim.ctaLabel}
+                </KlookLink>
+              </div>
+              <Stay22Map address="Tobu-Nikko Station, Nikko, Japan" label="Nikko" />
+            </div>
+          </div>
+
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.5rem" }}>
+            What is included inside the area?
+          </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            JR East&apos;s own wording is that the pass is valid for reserved and non-reserved seats in ordinary cars of
-            local, rapid, express and limited express trains — shinkansen included — on JR East lines inside the area on
-            its map, plus <strong>all</strong> Fujikyu Railway, Izu Kyuko, Tokyo Waterfront Area Rapid Transit (Rinkai),
-            Tokyo Monorail and Joshin Dentetsu lines, and the Saitama New Urban Transit (New Shuttle) between Omiya and
-            the Railway Museum. The exclusions decide this purchase more often than the inclusions, so read the bottom of
-            the table first.
+            Ordinary-car seats, reserved or non-reserved, on JR East local, rapid, express and limited express trains
+            inside the map — shinkansen included — plus <strong>all</strong> Fujikyu Railway, Izu Kyuko, Tokyo
+            Waterfront Area Rapid Transit (Rinkai), Tokyo Monorail and Joshin Dentetsu lines, and the New Shuttle
+            between Omiya and the Railway Museum.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1066,21 +1262,65 @@ export default function TokyoWidePassPage({ updated }: { updated: PageUpdated })
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            Last checked: {FARE_CHECKED_ISO} —{" "}
-            <a href="https://www.jreast.co.jp/en/multi/pass/tokyowidepass_terms.html" target="_blank" rel="noopener noreferrer">
-              JR TOKYO Wide Pass transportation conditions
+            Last checked: {R02_ISO} —{" "}
+            <a href={TERMS_URL} target="_blank" rel="noopener noreferrer">
+              JR TOKYO Wide Pass travel terms and conditions
+            </a>{" "}
+            and the{" "}
+            <a href={AREA_MAP_URL} target="_blank" rel="noopener noreferrer">
+              pass page
             </a>
-            . Coverage and exclusions first read off JR East&apos;s pass page and its transportation conditions on {CHECKED}; the
-            Hayabusa, Komachi and Tokaido exclusions re-read on {FARE_CHECKED}.
-            The named destinations JR East itself attaches to the pass are Lake Kawaguchiko, Kusatsu, Nikko, Izu, GALA
-            Yuzawa and Karuizawa; the precise boundary stations are on the official map, which is worth opening if your
-            day trip sits near the edge. For the city layer the pass leaves out, see{" "}
+            . The terms state they are current as of March 2026.
+          </p>
+        </section>
+
+        {/* R02 (15 Dec 2026): exclusions as their own question. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Not covered</span>
+          <h2 className={styles.sectionTitle}>Which Trains Are Not Covered by the JR Tokyo Wide Pass?</h2>
+          <p className={styles.bodyText}>
+            The Tokaido Shinkansen, the Hayabusa and Komachi, JR buses, the Tokyo Metro and Toei subway, city buses and
+            private railways such as Odakyu, Keio, Keisei and Seibu. Tobu limited expresses count only when they run
+            through from a JR line (JR East terms, checked {R02}).
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Train or service", "With the pass", "Detail"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {notCoveredRows.map((row) => (
+                    <tr key={row.service}>
+                      <td className={styles.tdProvider}>{row.service}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {R02_ISO} —{" "}
+            <a href={TERMS_URL} target="_blank" rel="noopener noreferrer">
+              jreast.co.jp/multi/en/pass/tokyowidepass_terms.html
+            </a>
+            . For the city layer the pass leaves out, see{" "}
             <Link href="/guides/transport/tokyo-transportation" style={{ color: "var(--text)", fontWeight: 600 }}>
               getting around Tokyo
             </Link>{" "}
             and{" "}
             <Link href="/guides/transport/ic-cards-japan" style={{ color: "var(--text)", fontWeight: 600 }}>
               IC cards in Japan
+            </Link>
+            ; for Sendai, Niigata or Nagano, past the edge of the map, the{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              JR East Pass
             </Link>
             .
           </p>

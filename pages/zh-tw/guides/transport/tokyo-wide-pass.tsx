@@ -22,12 +22,17 @@ import {
   fujiHakoneDayTour,
   galaNaebaSkiDayTripTokyo,
   jrTokyoWidePass,
+  fujikawaguchikoHotels,
   karuizawaShinkansenDayTrip,
+  karuizawaShinjukuDayTour,
   kawaguchikoYamanakakoBusTour,
+  keiseiSkylinerUrl,
   klookEsim,
   naritaExpressRoundTripUrl,
   nikkoCulturalDayTourUrl,
+  nikkoWorldHeritageDayTour,
 } from "../../../../lib/klook-links";
+import Stay22Map from "../../../../components/Stay22Map";
 import { karuizawaPrinceLiftTicket } from "../../../../lib/klook-links-a35";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -68,6 +73,45 @@ const TODAY_ISO = "2026-11-28";
 /** R06 (6 Dec 2026): pass price, Fuji Excursion fare and JNTO's note on the 2026 changes re-read. */
 const R06 = dateLabel("2026-12-06", LOCALE);
 const R06_ISO = "2026-12-06";
+/** R02 (15 Dec 2026): pass page, terms and the English area map read on jreast.co.jp — same edge stations as the English page. */
+const R02 = dateLabel("2026-12-15", LOCALE);
+const R02_ISO = "2026-12-15";
+
+/** 官方路線圖的文字版：各方向範圍內最遠的車站。 */
+const edgeRows = [
+  {
+    dir: "結論",
+    line: "從東京往各方向",
+    edge: "GALA湯澤、佐久平、大前、小淵澤、河口湖、那須鹽原／黑磯、大津港、伊豆急下田",
+    trips: "河口湖、輕井澤、日光、GALA湯澤、伊豆、水戶與兩座機場都在範圍內；仙台、新潟、長野、京都不在範圍內",
+  },
+  { dir: "西北", line: "上越新幹線", edge: "GALA湯澤（僅冬季與春季營運）、越後湯澤", trips: "GALA湯澤滑雪一日遊；上毛高原也在範圍內" },
+  { dir: "西", line: "北陸新幹線", edge: "佐久平（JR 小海線為小諸）", trips: "輕井澤（範圍終點前一站）" },
+  { dir: "西（群馬）", line: "JR 吾妻線", edge: "大前", trips: "經長野原草津口前往草津溫泉；最後的巴士區段不適用" },
+  { dir: "西（富士山）", line: "中央線 + 富士急行", edge: "小淵澤（中央線）、河口湖（富士急行）", trips: "河口湖與富士山景、甲府" },
+  { dir: "北", line: "東北新幹線 + 東北本線", edge: "那須鹽原（新幹線）、黑磯（在來線）", trips: "那須高原、宇都宮" },
+  { dir: "北（日光）", line: "JR 日光線、JR 與東武直通特急", edge: "日光（JR）、東武日光與鬼怒川溫泉（東武）", trips: "日光東照宮、鬼怒川溫泉" },
+  { dir: "東北", line: "常磐線 + 水郡線", edge: "大津港（常磐線）、常陸大子（水郡線）", trips: "水戶、日立" },
+  { dir: "南", line: "東海道線・伊東線 + 伊豆急行", edge: "伊豆急下田", trips: "橫濱、熱海、伊東、伊豆海岸" },
+  { dir: "機場", line: "N'EX（JR）與東京單軌電車", edge: "成田機場、羽田機場", trips: "抵達日或離境日也能用周遊券" },
+];
+
+/** 周遊券不適用的列車與服務。依 JR 東日本周遊券頁面與使用條件，2026 年 12 月 15 日確認。 */
+const notCoveredRows = [
+  {
+    service: "結論",
+    status: "✗ 需另付費",
+    note: "東海道新幹線、隼號與小町號、JR 巴士、地下鐵、市區公車、合作路線以外的私鐵，以及超出上表終點站的區間。",
+  },
+  { service: "東海道新幹線（東京–名古屋–京都–大阪）", status: "✗ 完全不適用", note: "由其他公司（JR 東海）營運，任何 JR 東日本周遊券皆不適用。" },
+  { service: "隼號與小町號（東北新幹線）", status: "✗ 需另付特急費用", note: "使用條件明確排除。到那須鹽原請改搭山彥號或那須野號。" },
+  { service: "綠色車廂（Green Car）、GranClass", status: "✗ 需另付費", note: "周遊券僅適用普通車廂；GranClass 不可搭乘。" },
+  { service: "JR 巴士", status: "✗ 不可搭乘", note: "使用條件明文規定。前往草津溫泉的最後一段即屬此類。" },
+  { service: "從東武車站發車或抵達的特急（例：淺草出發）", status: "✗ 不可搭乘", note: "只限從 JR 線直通進入東武線的列車，且出發站或抵達站其中之一必須是 JR 車站。" },
+  { service: "富士山特急、富士山景觀特急、富士登山電車的指定席", status: "✗ 座位費另付", note: "富士急行本身適用，但這些列車的座位費需另付。" },
+  { service: "東京地下鐵、都營地下鐵、市區公車", status: "✗ 不適用", note: "市區移動請準備 IC 卡。" },
+  { service: "小田急（箱根）、京王、京成（Skyliner）、西武", status: "✗ 不適用", note: "包含的非 JR 路線只有富士急行、伊豆急行、東京單軌電車、臨海線、上信電鐵、New Shuttle 與 JR 東武直通區間。" },
+];
 const EAST_PASS_CHECKED = dateLabel("2026-11-17", LOCALE);
 
 const ADULT = "¥16,000";
@@ -95,6 +139,10 @@ const KARUIZAWA_URL = klookFor(karuizawaShinkansenDayTrip.url, LOCALE);
 const GALA_URL = klookFor(galaNaebaSkiDayTripTokyo.url, LOCALE);
 const PRINCE_URL = klookFor(karuizawaPrinceLiftTicket.url, LOCALE);
 const ESIM_LABEL = "查看 Klook eSIM 價格 →";
+const SKYLINER_URL = klookFor(keiseiSkylinerUrl, LOCALE);
+const NIKKO_HERITAGE_URL = klookFor(nikkoWorldHeritageDayTour.url, LOCALE);
+const KARUIZAWA_TOUR_URL = klookFor(karuizawaShinjukuDayTour.url, LOCALE);
+const KAWAGUCHIKO_HOTELS_URL = klookFor(fujikawaguchikoHotels.url, LOCALE);
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
@@ -221,22 +269,22 @@ const coverageRows = [
   {
     service: "結論",
     allowed: "JR 東日本 + 合作路線",
-    note: "關東地區路線圖範圍內的 JR 東日本列車（含新幹線），加上富士急行、伊豆急行、東京單軌電車、臨海線、上信電鐵、New Shuttle，以及前往日光的 JR 與東武直通特急。東海道新幹線、隼號與小町號、地鐵都不適用。",
+    note: "路線圖範圍內的 JR 東日本列車（含新幹線），加上富士急行、伊豆急行、東京單軌電車、臨海線、上信電鐵、New Shuttle，以及前往日光的 JR 與東武直通特急。不適用的項目整理在下一個表格。",
   },
   {
     service: "有效區域內的 JR 東日本路線",
     allowed: "✓ 指定席與自由席",
-    note: "普通、快速、急行、特急列車（含新幹線）的普通車廂皆可搭乘，指定席不另收費。",
+    note: "普通、快速、急行、特急列車（含新幹線）的普通車廂皆可搭乘，指定席不另收費。翼號、日光號、鬼怒川號、SPACIA 鬼怒川號為全車指定席，請先取得指定席券。",
   },
   {
-    service: "前往輕井澤、GALA湯澤與區域北端的新幹線",
+    service: "到 GALA湯澤、佐久平、那須鹽原的新幹線",
     allowed: "✓ 適用",
-    note: "JR 東日本明列到輕井澤的北陸新幹線與到 GALA湯澤的上越新幹線。GALA湯澤站僅於冬季及春季開放。",
+    note: "上越新幹線到 GALA湯澤、北陸新幹線到佐久平（途經輕井澤）、東北新幹線到那須鹽原；隼號與小町號除外。GALA湯澤站僅於冬季及春季開放。",
   },
   {
     service: "富士急行全線（含河口湖）",
     allowed: "✓ 適用",
-    note: "富士急行全線都可用周遊券搭乘。富士山特急、富士山景觀特急（Fujisan View Express）與富士登山電車的指定席需另付費用。",
+    note: "富士急行全線都在周遊券範圍內，因此可搭富士回遊往返新宿–河口湖。",
   },
   {
     service: "伊豆急行、東京單軌電車、臨海線、上信電鐵",
@@ -247,36 +295,6 @@ const coverageRows = [
     service: "前往東武日光的 JR 與東武直通特急",
     allowed: "✓ 指定席不另收費",
     note: "日光號、鬼怒川號、SPACIA 鬼怒川號直通列車。栗橋到下今市之間只限這些直通列車；從下今市起也可搭東武普通與快速列車到東武日光與鬼怒川溫泉。",
-  },
-  {
-    service: "從東武車站發車或抵達東武車站的特急",
-    allowed: "✗ 不可搭乘",
-    note: "JR 東日本明確表示，只有從 JR 線直通進入東武線的列車適用。從東武車站發車的特急不適用。",
-  },
-  {
-    service: "東海道新幹線",
-    allowed: "✗ 完全不適用",
-    note: "由其他鐵路公司營運，因此任何 JR 東日本周遊券皆不適用。即使在周遊券有效期間內，東京到京都或大阪也要另外購票。",
-  },
-  {
-    service: "隼號與小町號新幹線",
-    allowed: "✗ 不可搭乘",
-    note: "依 JR 東日本的使用規定，這兩種東北新幹線列車不在適用範圍內，若要搭乘需另付特急費用。請改搭山彥號或那須野號。",
-  },
-  {
-    service: "綠色車廂（Green Car）與 GranClass",
-    allowed: "✗ 需另付費",
-    note: "這張周遊券僅適用於普通車廂，即使是可搭乘的列車，升等也需另付費用。",
-  },
-  {
-    service: "東京地下鐵、都營地下鐵、市區公車",
-    allowed: "✗ 不適用",
-    note: "這是 JR 東日本的商品，出了 JR 驗票閘門就不能用。在東京市區移動，仍需另備 IC 卡或東京地鐵券。",
-  },
-  {
-    service: "其他私鐵：小田急（箱根）、京王、京成、西武、淺草出發的東武",
-    allowed: "✗ 不適用",
-    note: "JR 東日本的使用條件列出了周遊券包含的所有非 JR 路線（富士急行、伊豆急行、東京單軌電車、臨海線、上信電鐵、New Shuttle 與 JR 東武直通區間）。不在清單上的路線需另付車資。",
   },
 ];
 
@@ -515,23 +533,23 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年 JR東京廣域周遊券的價格是多少？",
-    a: "連續 3 天，12 歲以上成人 ¥16,000，6～11 歲兒童 ¥8,000。JR 東日本自 2026 年 3 月 14 日起由 ¥15,000 與 ¥7,500 調漲為此價格，因此寫著 2026 年旅行 ¥15,000 的頁面是舊資訊。0～5 歲不單獨占用座位就不需購票。價格已於 2026 年 12 月 6 日在 JR 東日本周遊券頁面再次確認。",
+    a: "連續 3 天，12 歲以上成人 ¥16,000，6～11 歲兒童 ¥8,000。JR 東日本自 2026 年 3 月 14 日起由 ¥15,000 與 ¥7,500 調漲為此價格，因此寫著 2026 年旅行 ¥15,000 的頁面是舊資訊。0～5 歲不單獨占用座位就不需購票。價格已於 2026 年 12 月 15 日在 JR 東日本周遊券頁面再次確認。",
   },
   {
     q: "JR東京廣域周遊券划算嗎？",
     a: "連續 3 天內有兩趟長程一日遊就划算，只有一趟則不划算。依 JR 東日本與富士急行的票價，從東京出發的來回票價為：搭富士回遊到河口湖 ¥8,400、輕井澤 ¥11,860、越後湯澤 ¥13,400、GALA湯澤 ¥14,260（新幹線電子車票、指定席、一般期間）。最便宜的組合河口湖 + 輕井澤為 ¥20,260，比 ¥16,000 的周遊券多 ¥4,260；上述任一目的地的來回車資都不到 ¥16,000。周遊券不能搭東京地下鐵、都營地下鐵或市區公車，在東京市區度過的日子用不上。周遊券價格與富士回遊票價於 2026 年 12 月 6 日確認，新幹線票價於 2026 年 11 月 28 日確認。",
   },
   {
-    q: "東京廣域周遊券可以去富士山、河口湖嗎？",
-    a: "可以，到河口湖站為止。富士急行全線都在周遊券範圍內，因此從新宿直通河口湖的富士回遊特急可搭普通車廂指定席；單獨購買依富士急行票價為單程 ¥4,200（基本票價 ¥2,580 + 特急券 ¥1,620），最快 1 小時 53 分。富士回遊沒有自由席車廂，請在上車前取得指定席券。上五合目的巴士不適用，富士山特急、富士山景觀特急（Fujisan View Express）與富士登山電車的指定席需另付費用。富士急行票價於 2026 年 12 月 6 日確認。",
+    q: "JR東京廣域周遊券路線圖範圍到哪裡？",
+    a: "東京周邊的 JR 東日本路線，加上富士急行、伊豆急行、東京單軌電車、臨海線與上信電鐵全線。JR 東日本官方路線圖的終點站是 GALA湯澤（上越新幹線）、輕井澤下一站的佐久平（北陸新幹線）、那須鹽原（東北新幹線）、大前（吾妻線）、小淵澤（中央線）、河口湖（富士急行）、日光・東武日光・鬼怒川溫泉、大津港（常磐線）與伊豆急下田。東海道新幹線、隼號與小町號、JR 巴士、地下鐵與市區公車不適用。2026 年 12 月 15 日依 JR 東日本周遊券頁面、路線圖與使用條件確認。",
   },
   {
-    q: "JR東京廣域周遊券可以搭新幹線嗎？",
-    a: "可以，周遊券區域內的 JR 東日本新幹線普通車廂，指定席不另收費：到輕井澤的北陸新幹線（不用周遊券來回 ¥11,860）、到越後湯澤與 GALA湯澤的上越新幹線（來回 ¥13,400 與 ¥14,260），以及往北到區域邊界的東北新幹線。到京都或大阪的東海道新幹線完全不適用，隼號與小町號需另付特急費用。綠色車廂（Green Car）與 GranClass 需另付費。票價於 2026 年 11 月 28 日確認。",
+    q: "JR東京廣域周遊券可以到成田機場或羽田機場嗎？",
+    a: "可以，兩座都可以。成田機場搭 N'EX（指定席不另收費），羽田機場搭合作路線東京單軌電車。往成田的京成 Skyliner 屬私鐵，不適用。單獨購買時 N'EX 來回 ¥5,200、單軌電車單程 ¥520，只跑機場的話 ¥16,000 的周遊券並不划算。適用範圍於 2026 年 12 月 15 日依 JR 東日本路線圖確認。",
   },
   {
-    q: "JR東京廣域周遊券在哪裡買？",
-    a: "可在 JR 東日本的 JR-EAST Train Reservation 網站線上購買，或向 Klook 等代理商購買兌換券，再到日本兌換實體周遊券。JR 東日本列出兩種兌換方式：附護照讀取器的指定席售票機，或 JR EAST Travel Service Center。Klook 商品頁列出羽田與成田為兌換地點。無論哪一種都需要非日本護照正本，且在使用期間內有效；JR 東日本說明影本不可使用。Klook 商品頁另外排除持有日本永久居留資格者，JR 東日本的說明則沒有這項條件。",
+    q: "JR東京廣域周遊券可以到輕井澤嗎？",
+    a: "可以。北陸新幹線適用到輕井澤的下一站佐久平，普通車廂指定席不另收費。東京–輕井澤來回單獨購買電子車票為 ¥11,860（一般期間），再加一趟一日遊如河口湖（¥8,400）合計 ¥20,260，就超過 ¥16,000 的周遊券。從輕井澤到草津溫泉等地的巴士不適用。適用範圍於 2026 年 12 月 15 日、票價於 2026 年 11 月 28 日確認。",
   },
 ];
 
@@ -601,7 +619,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             東日本的官方票價、周遊券的適用範圍，以及哪些來回行程使用周遊券更划算。
           </p>
           <div className={styles.heroBadges}>
-            {[`${R06}確認票價`, "JR 東日本官方票價", "是否划算的計算"].map((t) => (
+            {[`${R02}確認價格與路線圖`, "JR 東日本官方票價", "是否划算的計算"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -637,7 +655,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR東京廣域周遊券</strong>成人 <strong>{ADULT}</strong>（6～11 歲兒童 {CHILD}），<strong>連續 3 天</strong>可搭東京周邊含新幹線的 JR 東日本列車，前往<strong>富士山與河口湖</strong>、<strong>輕井澤</strong>、<strong>日光</strong>、<strong>GALA湯澤</strong>、伊豆與兩座機場（JR 東日本，{R06}確認）。只跑一趟來回回不了本——最貴的東京–GALA湯澤為 <strong>¥14,260</strong>——但任兩趟就划算：河口湖（¥8,400）加輕井澤（¥11,860）為 <strong>¥20,260</strong>，比周遊券多 ¥4,260。
+              <strong>JR東京廣域周遊券</strong>成人 <strong>{ADULT}</strong>（6～11 歲兒童 {CHILD}），<strong>連續 3 天</strong>可搭東京周邊含新幹線的 JR 東日本列車。官方路線圖的範圍到上越新幹線的 <strong>GALA湯澤</strong>、北陸新幹線的<strong>佐久平</strong>（輕井澤的下一站）、<strong>日光</strong>與鬼怒川溫泉、富士急行的<strong>河口湖</strong>與<strong>伊豆急下田</strong>，成田與羽田機場也包含在內（JR 東日本，{R02}確認）。只跑一趟來回回不了本——最貴的東京–GALA湯澤為 <strong>¥14,260</strong>——但任兩趟就划算：河口湖（¥8,400）加輕井澤（¥11,860）為 <strong>¥20,260</strong>，比周遊券多 ¥4,260。
             </p>
             <p className={styles.verdictText}>
               不能搭東海道新幹線、東京地下鐵或市區公車，僅限持非日本護照的旅客購買，並在日本憑該護照兌換。本頁介紹的是 3
@@ -788,7 +806,7 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>價格</span>
           <h2 className={styles.sectionTitle}>JR東京廣域周遊券多少錢？</h2>
           <p className={styles.bodyText}>
-            連續 3 天，成人 {ADULT}、6～11 歲兒童 {CHILD}（JR 東日本，{R06}確認）。您會看到其他金額，是因為價格調整：JR 東日本於{" "}
+            連續 3 天，成人 {ADULT}、6～11 歲兒童 {CHILD}（JR 東日本，{R02}確認）。您會看到其他金額，是因為價格調整：JR 東日本於{" "}
             <strong>2026 年 3 月 14 日</strong>調漲這張周遊券，與推出新 JR EAST PASS 屬於同一波調整。
           </p>
           <Table head={["項目", "金額", "附帶條件"]}>
@@ -818,11 +836,75 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>適用範圍</span>
           <h2 className={styles.sectionTitle}>JR東京廣域周遊券適用範圍有哪些？（路線圖）</h2>
           <p className={styles.bodyText}>
-            關東地區的 JR 東日本列車（含新幹線），可到河口湖、輕井澤、GALA湯澤、日光、草津與伊豆，另含富士急行、伊豆急行、東京單軌電車、臨海線與上信電鐵；不含東海道新幹線、隼號與小町號，也不含地下鐵。JR 東日本周遊券頁面的路線圖標有範圍邊界的車站，一日遊目的地靠近邊界時請打開確認。
+            關東地區的 JR 東日本列車（含新幹線），加上富士急行、伊豆急行、東京單軌電車、臨海線與上信電鐵全線。在 JR 東日本官方路線圖上，範圍終點是 GALA湯澤（上越新幹線）、佐久平（北陸新幹線）、那須鹽原（東北新幹線）、河口湖（富士急行）與伊豆急下田（伊豆急行），成田與羽田機場也在範圍內（JR 東日本，{R02}確認）。
           </p>
+
+          <h3 className={styles.sectionTitle} style={h3Style}>
+            JR東京廣域周遊券路線圖各方向到哪裡？
+          </h3>
+          <p className={styles.bodyText}>
+            官方路線圖是圖片，以下改寫成文字：各方向範圍內的最後一站，以及範圍內的一日遊目的地。
+          </p>
+          <Table head={["方向", "路線", "路線圖上的終點站", "範圍內的一日遊"]}>
+            {edgeRows.map((row) => (
+              <tr key={row.dir}>
+                <td className={styles.tdProvider}>{row.dir}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.line}</td>
+                <td style={{ fontSize: "0.85rem", fontWeight: 600 }}>{row.edge}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.trips}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核實日期：{R02_ISO}。依據
+            <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">JR 東日本 JR東京廣域周遊券頁面與路線圖</a>。終點站為英文版路線圖上標示的車站；GALA湯澤站僅於冬季與春季營運。
+          </p>
+
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "2 1 260px" }}>
+              在 Klook 預訂 JR東京廣域周遊券 →
+            </KlookLink>
+            <KlookLink href={NEX_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              N&apos;EX 來回（成田）→
+            </KlookLink>
+            <KlookLink href={SKYLINER_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              京成 Skyliner（成田）→
+            </KlookLink>
+          </div>
+          <div className={styles.verdictBox} style={{ marginTop: "1.25rem" }}>
+            <div className={styles.verdictHeader}>
+              <span className={styles.verdictLabel}>日光、輕井澤、河口湖的行程與住宿</span>
+            </div>
+            <div className={styles.verdictBody}>
+              <p className={styles.verdictText}>
+                周遊券只包含火車。一日遊行程可一併處理當地的巴士交通；連續 3 天的話，在河口湖或日光住一晚，就能用同一間住宿跑兩個目的地。
+              </p>
+              <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+                <KlookLink href={NIKKO_HERITAGE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  東京出發日光一日遊 →
+                </KlookLink>
+                <KlookLink href={KARUIZAWA_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  新宿出發輕井澤一日遊 →
+                </KlookLink>
+                <KlookLink href={KAWAGUCHIKO_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  東京出發河口湖一日遊 →
+                </KlookLink>
+                <KlookLink href={KAWAGUCHIKO_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  在 Klook 查看河口湖住宿 →
+                </KlookLink>
+                <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  {ESIM_LABEL}
+                </KlookLink>
+              </div>
+              <Stay22Map address="Tobu-Nikko Station, Nikko, Japan" label="日光" locale={LOCALE} />
+            </div>
+          </div>
+
+          <h3 className={styles.sectionTitle} style={h3Style}>
+            範圍內包含哪些列車？
+          </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            依 JR 東日本的說明，周遊券適用於路線圖範圍內 JR 東日本路線上普通、快速、急行、特急列車（含新幹線）普通車廂的指定席與自由席，加上富士急行、伊豆急行、東京臨海高速鐵道（臨海線）、東京單軌電車與上信電鐵的
-            <strong>全線</strong>，以及大宮到鐵道博物館之間的埼玉新都市交通（New Shuttle）。是否值得購買，往往要看行程中有哪些路線不適用這張周遊券，請先看表格下半部。
+            路線圖範圍內 JR 東日本普通、快速、急行、特急列車（含新幹線）普通車廂的指定席與自由席，加上富士急行、伊豆急行、東京臨海高速鐵道（臨海線）、東京單軌電車與上信電鐵的<strong>全線</strong>，以及大宮到鐵道博物館之間的 New Shuttle。
           </p>
           <Table head={["路線與服務", "周遊券可搭？", "使用說明"]}>
             {coverageRows.map((row) => (
@@ -834,10 +916,30 @@ export default function ZhTwTokyoWidePassPage({ updated }: { updated: PageUpdate
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            最近核實日期：{FARE_CHECKED_ISO}。依據
-            <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR東京廣域周遊券使用條件</a>。適用範圍與排除項目於
-            {CHECKED}首次從 JR 東日本周遊券頁面與使用條件確認；隼號、小町號與東海道的排除條件於{FARE_CHECKED}再次確認。JR
-            東日本官方列出的周遊券適用目的地是河口湖、草津、日光、伊豆、GALA湯澤與輕井澤；確切的邊界車站在官方路線圖上，若您的一日遊目的地接近適用範圍的邊界，請先查看官方路線圖。周遊券不包含的市區交通，請見
+            最近核實日期：{R02_ISO}。依據
+            <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR東京廣域周遊券使用條件</a>與
+            <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">周遊券頁面</a>。使用條件註明內容以 2026 年 3 月為準。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>不適用</span>
+          <h2 className={styles.sectionTitle}>JR東京廣域周遊券不能搭哪些列車？</h2>
+          <p className={styles.bodyText}>
+            東海道新幹線、隼號與小町號、JR 巴士、東京地下鐵與都營地下鐵、市區公車，以及小田急、京王、京成、西武等私鐵。東武特急只限從 JR 線直通運行的列車（JR 東日本使用條件，{R02}確認）。
+          </p>
+          <Table head={["列車與服務", "持周遊券", "說明"]}>
+            {notCoveredRows.map((row) => (
+              <tr key={row.service}>
+                <td className={styles.tdProvider}>{row.service}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核實日期：{R02_ISO}。依據
+            <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">jreast.co.jp/multi/en/pass/tokyowidepass_terms.html</a>。周遊券不包含的市區交通，請見
             <Link href="/zh-tw/guides/transport/tokyo-transportation" style={textLink}>
               東京交通攻略
             </Link>

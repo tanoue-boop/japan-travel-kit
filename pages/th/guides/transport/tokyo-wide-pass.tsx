@@ -22,12 +22,17 @@ import {
   fujiHakoneDayTour,
   galaNaebaSkiDayTripTokyo,
   jrTokyoWidePass,
+  fujikawaguchikoHotels,
   karuizawaShinkansenDayTrip,
+  karuizawaShinjukuDayTour,
   kawaguchikoYamanakakoBusTour,
+  keiseiSkylinerUrl,
   klookEsim,
   naritaExpressRoundTripUrl,
   nikkoCulturalDayTourUrl,
+  nikkoWorldHeritageDayTour,
 } from "../../../../lib/klook-links";
+import Stay22Map from "../../../../components/Stay22Map";
 import { karuizawaPrinceLiftTicket } from "../../../../lib/klook-links-a35";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -67,6 +72,45 @@ const TODAY_ISO = "2026-11-28";
 /** R06 (6 Dec 2026): pass price and Fuji Excursion fare re-checked, as on the English page. */
 const R06 = dateLabel("2026-12-06", LOCALE);
 const R06_ISO = "2026-12-06";
+/** R02 (15 Dec 2026): pass page, terms and the English area map read on jreast.co.jp — same edge stations as the English page. */
+const R02 = dateLabel("2026-12-15", LOCALE);
+const R02_ISO = "2026-12-15";
+
+/** แผนที่อย่างเป็นทางการในรูปแบบข้อความ: สถานีสุดท้ายของพื้นที่ในแต่ละทิศ */
+const edgeRows = [
+  {
+    dir: "สรุป",
+    line: "ทุกทิศจากโตเกียว",
+    edge: "GALA Yuzawa, Sakudaira, Ōmae, Kobuchizawa, คาวากุจิโกะ, Nasushiobara / Kuroiso, Ōtsukō, Izukyū-Shimoda",
+    trips: "คาวากุจิโกะ คารุอิซาวะ นิกโก้ GALA Yuzawa อิซุ มิโตะ และสนามบินทั้งสองแห่งอยู่ในพื้นที่ทั้งหมด ส่วนเซนได นีงาตะ นากาโนะ และเกียวโตอยู่นอกพื้นที่",
+  },
+  { dir: "ตะวันตกเฉียงเหนือ", line: "ชินคันเซ็นสายโจเอ็ตสึ", edge: "GALA Yuzawa (เปิดเฉพาะฤดูหนาวและฤดูใบไม้ผลิ), เอจิโกะยูซาวะ", trips: "ทริปสกีที่ GALA Yuzawa และ Jōmō-Kōgen ที่อยู่ระหว่างทาง" },
+  { dir: "ตะวันตก", line: "ชินคันเซ็นสายโฮคุริกุ", edge: "Sakudaira (และ Komoro บนสาย JR Koumi)", trips: "คารุอิซาวะ ก่อนถึงสถานีสุดท้าย 1 สถานี" },
+  { dir: "ตะวันตก (กุนมะ)", line: "สาย JR Agatsuma", edge: "Ōmae", trips: "ออนเซ็นคุซัตสึผ่าน Naganohara-Kusatsuguchi ช่วงรถบัสสุดท้ายใช้พาสไม่ได้" },
+  { dir: "ตะวันตก (ภูเขาไฟฟูจิ)", line: "สาย Chuo + Fujikyu Railway", edge: "Kobuchizawa (สาย Chuo), คาวากุจิโกะ (Fujikyu)", trips: "คาวากุจิโกะและวิวภูเขาไฟฟูจิ, Kofu" },
+  { dir: "เหนือ", line: "ชินคันเซ็นสายโทโฮคุ + สาย Tohoku", edge: "Nasushiobara (ชินคันเซ็น), Kuroiso (รถไฟธรรมดา)", trips: "Nasu Kogen, Utsunomiya" },
+  { dir: "เหนือ (นิกโก้)", line: "สาย JR Nikko และรถด่วนพิเศษที่วิ่งตรง JR–Tobu", edge: "นิกโก้ (JR), โทบุนิกโก้และ Kinugawa-Onsen (Tobu)", trips: "ศาลเจ้านิกโก้โทโชกู, ออนเซ็นคินุงาวะ" },
+  { dir: "ตะวันออกเฉียงเหนือ", line: "สาย Joban + สาย Suigun", edge: "Ōtsukō (สาย Joban), Hitachi-Daigo (สาย Suigun)", trips: "มิโตะ, Hitachi" },
+  { dir: "ใต้", line: "สาย Tokaido / Ito + Izu Kyuko", edge: "Izukyū-Shimoda", trips: "โยโกฮาม่า, Atami, Itō, ชายฝั่งอิซุ" },
+  { dir: "สนามบิน", line: "N'EX (JR) และ Tokyo Monorail", edge: "สนามบินนาริตะ, สนามบินฮาเนดะ", trips: "ใช้พาสในวันเดินทางมาถึงหรือวันเดินทางกลับได้" },
+];
+
+/** รถไฟและบริการที่ใช้พาสไม่ได้ จากหน้าพาสและเงื่อนไขของ JR East ตรวจสอบ 15 ธันวาคม 2026 */
+const notCoveredRows = [
+  {
+    service: "สรุป",
+    status: "✗ จ่ายแยก",
+    note: "ชินคันเซ็นสายโทไกโด, Hayabusa และ Komachi, รถบัส JR, รถไฟใต้ดิน, รถบัสในเมือง, รถไฟเอกชนที่ไม่ใช่บริษัทพันธมิตร และทุกช่วงที่เลยสถานีสุดท้ายในตารางด้านบน",
+  },
+  { service: "ชินคันเซ็นสายโทไกโด (โตเกียว–นาโกย่า–เกียวโต–โอซาก้า)", status: "✗ ใช้ไม่ได้", note: "ให้บริการโดยบริษัทอื่น (JR Central) จึงใช้พาสของ JR East ใบใดก็ไม่ได้" },
+  { service: "Hayabusa และ Komachi (ชินคันเซ็นสายโทโฮคุ)", status: "✗ จ่ายค่ารถด่วนพิเศษเพิ่ม", note: "ไม่รวมอยู่ในเงื่อนไขการใช้ ให้นั่ง Yamabiko หรือ Nasuno ไป Nasushiobara แทน" },
+  { service: "Green Car, GranClass", status: "✗ มีค่าใช้จ่ายเพิ่ม", note: "พาสนี้สำหรับตู้โดยสารชั้นปกติ และใช้กับ GranClass ไม่ได้" },
+  { service: "รถบัส JR", status: "✗ ใช้ไม่ได้", note: "ระบุไว้ในเงื่อนไขการใช้ ซึ่งมีผลกับช่วงสุดท้ายไปออนเซ็นคุซัตสึ" },
+  { service: "รถด่วนพิเศษที่ต้นทางหรือปลายทางเป็นสถานีของ Tobu (เช่น จากอาซากุสะ)", status: "✗ ใช้ไม่ได้", note: "ใช้ได้เฉพาะขบวนที่วิ่งตรงจากสาย JR เข้าสาย Tobu และสถานีต้นทางหรือปลายทางต้องเป็นสถานี JR" },
+  { service: "ที่นั่งแบบระบุที่นั่งบน Fujisan Express, Fujisan View Express, Fuji Tozan Densha", status: "✗ มีค่าที่นั่งเพิ่ม", note: "ตัวสาย Fujikyu ใช้พาสได้ แต่ค่าที่นั่งของขบวนเหล่านี้ต้องจ่ายแยก" },
+  { service: "Tokyo Metro, Toei Subway, รถบัสในเมือง", status: "✗ ใช้ไม่ได้", note: "เตรียมบัตร IC ไว้สำหรับเดินทางในเมือง" },
+  { service: "Odakyu (ฮาโกเน่), Keio, Keisei (Skyliner), Seibu", status: "✗ ใช้ไม่ได้", note: "สายที่ไม่ใช่ JR ที่ใช้พาสได้มีเพียง Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai, Joshin Dentetsu, New Shuttle และช่วงวิ่งตรง JR–Tobu" },
+];
 const EAST_PASS_CHECKED = dateLabel("2026-11-17", LOCALE);
 
 const ADULT = "¥16,000";
@@ -94,6 +138,10 @@ const KARUIZAWA_URL = klookFor(karuizawaShinkansenDayTrip.url, LOCALE);
 const GALA_URL = klookFor(galaNaebaSkiDayTripTokyo.url, LOCALE);
 const PRINCE_URL = klookFor(karuizawaPrinceLiftTicket.url, LOCALE);
 const ESIM_LABEL = "ดูราคา eSIM บน Klook →";
+const SKYLINER_URL = klookFor(keiseiSkylinerUrl, LOCALE);
+const NIKKO_HERITAGE_URL = klookFor(nikkoWorldHeritageDayTour.url, LOCALE);
+const KARUIZAWA_TOUR_URL = klookFor(karuizawaShinjukuDayTour.url, LOCALE);
+const KAWAGUCHIKO_HOTELS_URL = klookFor(fujikawaguchikoHotels.url, LOCALE);
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
@@ -220,22 +268,22 @@ const coverageRows = [
   {
     service: "สรุป",
     allowed: "JR East + รถไฟของบริษัทพันธมิตร",
-    note: "รถไฟ JR East ภายในพื้นที่คันโตที่ระบุในแผนที่ รวมชินคันเซ็น และ Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai Line, Joshin Dentetsu, New Shuttle และรถด่วนพิเศษที่วิ่งตรงระหว่างสาย JR และ Tobu ไปนิกโก้ ใช้กับชินคันเซ็นสายโทไกโด Hayabusa, Komachi และรถไฟใต้ดินไม่ได้",
+    note: "รถไฟ JR East ภายในพื้นที่ในแผนที่ รวมชินคันเซ็น และ Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai Line, Joshin Dentetsu, New Shuttle และรถด่วนพิเศษที่วิ่งตรงระหว่างสาย JR และ Tobu ไปนิกโก้ สิ่งที่ใช้ไม่ได้อยู่ในตารางถัดไป",
   },
   {
     service: "สาย JR East ภายในพื้นที่ที่กำหนด",
     allowed: "✓ แบบระบุที่นั่งและไม่ระบุที่นั่ง",
-    note: "ใช้กับรถไฟธรรมดา รถเร็ว รถด่วน และรถด่วนพิเศษ รวมชินคันเซ็น ในตู้โดยสารชั้นปกติได้ ที่นั่งแบบระบุที่นั่งไม่มีค่าใช้จ่ายเพิ่ม",
+    note: "ใช้กับรถไฟธรรมดา รถเร็ว รถด่วน และรถด่วนพิเศษ รวมชินคันเซ็น ในตู้โดยสารชั้นปกติได้ ที่นั่งแบบระบุที่นั่งไม่มีค่าใช้จ่ายเพิ่ม ขบวน Tsubasa, Nikko, Kinugawa และ SPACIA Kinugawa เป็นที่นั่งแบบระบุที่นั่งทั้งหมด จึงต้องรับตั๋วระบุที่นั่งก่อน",
   },
   {
-    service: "ชินคันเซ็นไปคารุอิซาวะ GALA Yuzawa และสถานีทางเหนือสุดของพื้นที่ที่ใช้พาสได้",
+    service: "ชินคันเซ็นไป GALA Yuzawa, Sakudaira และ Nasushiobara",
     allowed: "✓ ใช้ได้",
-    note: "JR East ระบุชินคันเซ็นสายโฮคุริกุไปคารุอิซาวะ และชินคันเซ็นสายโจเอ็ตสึไป GALA Yuzawa สถานี GALA Yuzawa เปิดให้บริการเฉพาะฤดูหนาวและฤดูใบไม้ผลิ",
+    note: "ชินคันเซ็นสายโจเอ็ตสึถึง GALA Yuzawa สายโฮคุริกุถึง Sakudaira (ผ่านคารุอิซาวะ) และสายโทโฮคุถึง Nasushiobara ยกเว้น Hayabusa และ Komachi สถานี GALA Yuzawa เปิดให้บริการเฉพาะฤดูหนาวและฤดูใบไม้ผลิ",
   },
   {
     service: "Fujikyu Railway ทุกสาย รวมคาวากุจิโกะ",
     allowed: "✓ ใช้ได้",
-    note: "ใช้พาสกับ Fujikyu Railway ได้ทุกสาย ที่นั่งแบบระบุที่นั่งบน Fujisan Express, Fujisan View Express และ Fuji Tozan Densha มีค่าธรรมเนียมเพิ่ม",
+    note: "ใช้พาสกับ Fujikyu Railway ได้ทุกสาย จึงนั่ง Fuji Excursion ชินจูกุ–คาวากุจิโกะด้วยพาสได้",
   },
   {
     service: "Izu Kyuko, Tokyo Monorail, Rinkai Line, Joshin Dentetsu",
@@ -246,36 +294,6 @@ const coverageRows = [
     service: "รถด่วนพิเศษที่วิ่งตรงระหว่างสาย JR และ Tobu ไปโทบุนิกโก้",
     allowed: "✓ จองที่นั่งแบบระบุที่นั่งได้ฟรี",
     note: "ขบวน Nikko, Kinugawa และ SPACIA Kinugawa ที่วิ่งตรงระหว่างสาย JR และ Tobu ในช่วง Kurihashi–Shimo-Imaichi ใช้พาสได้เฉพาะกับขบวนที่วิ่งตรงเหล่านี้ ส่วนจากสถานี Shimo-Imaichi ใช้พาสนั่งรถไฟธรรมดาและรถเร็วของ Tobu ไปสถานีโทบุนิกโก้และ Kinugawa-Onsen ได้ด้วย",
-  },
-  {
-    service: "รถด่วนพิเศษที่ต้นทางหรือปลายทางเป็นสถานีของ Tobu",
-    allowed: "✗ ใช้ไม่ได้",
-    note: "JR East ระบุชัดว่าใช้ได้เฉพาะขบวนที่วิ่งตรงจากสาย JR เข้าสาย Tobu รถด่วนพิเศษที่ออกจากสถานี Tobu ใช้ไม่ได้",
-  },
-  {
-    service: "ชินคันเซ็นสายโทไกโด",
-    allowed: "✗ ใช้ไม่ได้",
-    note: "ให้บริการโดยบริษัทอื่น จึงใช้พาสของ JR East ใบใดก็ไม่ได้ การเดินทางโตเกียวไปเกียวโตหรือโอซาก้าต้องซื้อตั๋วแยก แม้จะอยู่ในช่วงวันที่พาสยังใช้งานได้",
-  },
-  {
-    service: "ชินคันเซ็น Hayabusa และ Komachi",
-    allowed: "✗ ใช้ไม่ได้",
-    note: "เงื่อนไขการใช้ของ JR East ไม่รวม 2 ขบวนนี้ของสายโทโฮคุ หากต้องการนั่ง ต้องชำระค่าธรรมเนียมรถด่วนพิเศษแยกต่างหาก ให้นั่ง Yamabiko หรือ Nasuno แทน",
-  },
-  {
-    service: "Green Car และ GranClass",
-    allowed: "✗ มีค่าใช้จ่ายเพิ่ม",
-    note: "พาสนี้ใช้ได้กับตู้โดยสารชั้นปกติ หากต้องการอัปเกรดชั้นโดยสาร ต้องจ่ายค่าธรรมเนียมแยก แม้เป็นขบวนที่พาสใช้ได้",
-  },
-  {
-    service: "Tokyo Metro, Toei Subway และรถบัสในเมือง",
-    allowed: "✗ ใช้ไม่ได้",
-    note: "เป็นพาสของ JR East จึงใช้ได้แค่ในประตูตรวจตั๋วของ JR การเดินทางในโตเกียวยังต้องใช้บัตร IC หรือ Tokyo Subway Ticket เพิ่ม",
-  },
-  {
-    service: "รถไฟเอกชนอื่น ๆ: Odakyu (ฮาโกเน่), Keio, Keisei, Seibu, Tobu จากอาซากุสะ",
-    allowed: "✗ ใช้ไม่ได้",
-    note: "เงื่อนไขการใช้ของ JR East ระบุสายที่ไม่ใช่ JR ที่พาสใช้ได้ไว้ครบ (Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai, Joshin Dentetsu, New Shuttle และช่วงวิ่งตรง JR–Tobu) หากเดินทางด้วยสายที่ไม่อยู่ในรายการ ต้องจ่ายค่าโดยสารแยก",
   },
 ];
 
@@ -514,23 +532,23 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "JR Tokyo Wide Pass ปี 2026 ราคาเท่าไร",
-    a: "ราคา ¥16,000 สำหรับผู้ใหญ่อายุ 12 ปีขึ้นไป และ ¥8,000 สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน JR East เริ่มใช้ราคานี้ตั้งแต่ 14 มีนาคม 2026 โดยปรับขึ้นจาก ¥15,000 และ ¥7,500 ตามลำดับ หน้าเว็บที่ยังระบุ ¥15,000 สำหรับการเดินทางปี 2026 จึงเป็นข้อมูลเก่า เด็กอายุ 0–5 ปีไม่ต้องซื้อพาสถ้าไม่ใช้ที่นั่งแยก ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ 6 ธันวาคม 2026",
+    a: "ราคา ¥16,000 สำหรับผู้ใหญ่อายุ 12 ปีขึ้นไป และ ¥8,000 สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน JR East เริ่มใช้ราคานี้ตั้งแต่ 14 มีนาคม 2026 โดยปรับขึ้นจาก ¥15,000 และ ¥7,500 ตามลำดับ หน้าเว็บที่ยังระบุ ¥15,000 สำหรับการเดินทางปี 2026 จึงเป็นข้อมูลเก่า เด็กอายุ 0–5 ปีไม่ต้องซื้อพาสถ้าไม่ใช้ที่นั่งแยก ตรวจสอบราคาอีกครั้งที่หน้าพาสของ JR East เมื่อ 15 ธันวาคม 2026",
   },
   {
     q: "JR Tokyo Wide Pass คุ้มไหม",
     a: "คุ้มถ้ามีทริปเดินทางไกลแบบไปเช้าเย็นกลับ 2 ทริปภายใน 3 วันติดต่อกัน ไม่คุ้มถ้ามีแค่ทริปเดียว ค่าโดยสารไปกลับจากโตเกียวตามข้อมูลของ JR East และ Fujikyu ได้แก่ คาวากุจิโกะด้วย Fuji Excursion ¥8,400 คารุอิซาวะ ¥11,860 เอจิโกะยูซาวะ ¥13,400 และ GALA Yuzawa ¥14,260 (ตั๋วชินคันเซ็นอิเล็กทรอนิกส์ แบบระบุที่นั่ง ช่วงปกติ) ทริป 2 แห่งที่มีค่าเดินทางรวมถูกที่สุดคือคาวากุจิโกะ + คารุอิซาวะ ¥20,260 มากกว่าพาส ¥16,000 อยู่ ¥4,260 ส่วนค่าเดินทางไปกลับเพียงทริปเดียวยังไม่ถึง ¥16,000 พาสใช้กับ Tokyo Metro, Toei Subway และรถบัสในเมืองไม่ได้ จึงไม่ช่วยประหยัดค่าเดินทางในวันที่เที่ยวในโตเกียว ตรวจสอบราคาพาสและค่าโดยสาร Fuji Excursion เมื่อ 6 ธันวาคม 2026 ค่าโดยสารชินคันเซ็นเมื่อ 28 พฤศจิกายน 2026",
   },
   {
-    q: "Tokyo Wide Pass ใช้ไปภูเขาไฟฟูจิและคาวากุจิโกะได้ไหม",
-    a: "ได้ ใช้เดินทางไปถึงสถานีคาวากุจิโกะได้ ใช้พาสกับ Fujikyu Railway ได้ทุกสาย จึงนั่ง Fuji Excursion จากชินจูกุตรงไปคาวากุจิโกะในตู้โดยสารชั้นปกติแบบระบุที่นั่งได้ หากซื้อตั๋วแยก ค่าโดยสารตามอัตราของ Fujikyu อยู่ที่เที่ยวละ ¥4,200 (ค่าโดยสาร ¥2,580 + ตั๋วรถด่วนพิเศษ ¥1,620) เร็วที่สุด 1 ชั่วโมง 53 นาที Fuji Excursion ไม่มีตู้โดยสารแบบไม่ระบุที่นั่ง จึงต้องรับตั๋วระบุที่นั่งก่อนขึ้นรถไฟ พาสใช้กับรถบัสที่ขึ้นไปสถานีที่ 5 ของภูเขาไฟฟูจิไม่ได้ และที่นั่งแบบระบุที่นั่งบน Fujisan Express, Fujisan View Express และ Fuji Tozan Densha มีค่าธรรมเนียมเพิ่ม ตรวจสอบค่าโดยสารจาก Fujikyu เมื่อ 6 ธันวาคม 2026",
+    q: "แผนที่ JR Tokyo Wide Pass ครอบคลุมถึงไหน",
+    a: "สาย JR East รอบโตเกียว และ Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai และ Joshin Dentetsu ทุกสาย สถานีสุดท้ายในแผนที่อย่างเป็นทางการของ JR East ได้แก่ GALA Yuzawa (ชินคันเซ็นสายโจเอ็ตสึ), Sakudaira ที่เลยคารุอิซาวะไป (ชินคันเซ็นสายโฮคุริกุ), Nasushiobara (ชินคันเซ็นสายโทโฮคุ), Ōmae (สาย Agatsuma), Kobuchizawa (สาย Chuo), คาวากุจิโกะ (Fujikyu), นิกโก้ โทบุนิกโก้ และ Kinugawa-Onsen, Ōtsukō (สาย Joban) และ Izukyū-Shimoda ใช้กับชินคันเซ็นสายโทไกโด, Hayabusa หรือ Komachi, รถบัส JR, รถไฟใต้ดิน และรถบัสในเมืองไม่ได้ ตรวจสอบจากหน้าพาส แผนที่ และเงื่อนไขของ JR East เมื่อ 15 ธันวาคม 2026",
   },
   {
-    q: "JR Tokyo Wide Pass ใช้กับชินคันเซ็นได้ไหม",
-    a: "ได้ ใช้กับชินคันเซ็นของ JR East ภายในพื้นที่ของพาสในตู้โดยสารชั้นปกติ และนั่งแบบระบุที่นั่งได้โดยไม่มีค่าใช้จ่ายเพิ่ม บนเส้นทาง ได้แก่ ชินคันเซ็นสายโฮคุริกุไปคารุอิซาวะ (ไปกลับ ¥11,860 ถ้าไม่มีพาส) ชินคันเซ็นสายโจเอ็ตสึไปเอจิโกะยูซาวะและ GALA Yuzawa (ไปกลับ ¥13,400 และ ¥14,260) และชินคันเซ็นสายโทโฮคุไปทางเหนือจนถึงสถานีปลายเขตของพื้นที่ที่ใช้พาสได้ ใช้กับชินคันเซ็นสายโทไกโดไปเกียวโตหรือโอซาก้าไม่ได้ และหากนั่งขบวน Hayabusa หรือ Komachi ต้องจ่ายค่าธรรมเนียมรถด่วนพิเศษแยก หากนั่งตู้โดยสาร Green Car หรือ GranClass ต้องจ่ายเพิ่ม ตรวจสอบค่าโดยสารเมื่อ 28 พฤศจิกายน 2026",
+    q: "JR Tokyo Wide Pass ใช้ไปสนามบินนาริตะหรือฮาเนดะได้ไหม",
+    a: "ได้ทั้งสองแห่ง สนามบินนาริตะอยู่ในพื้นที่ด้วย N'EX (ที่นั่งแบบระบุที่นั่งไม่มีค่าใช้จ่ายเพิ่ม) และสนามบินฮาเนดะไปได้ด้วย Tokyo Monorail ซึ่งเป็นสายพันธมิตรของพาส ส่วน Keisei Skyliner ไปนาริตะเป็นรถไฟเอกชนจึงใช้พาสไม่ได้ หากซื้อแยก N'EX ไปกลับ ¥5,200 และโมโนเรลเที่ยวละ ¥520 การเดินทางไปสนามบินอย่างเดียวจึงไม่คุ้มพาส ¥16,000 ตรวจสอบพื้นที่จากแผนที่ของ JR East เมื่อ 15 ธันวาคม 2026",
   },
   {
-    q: "ซื้อ JR Tokyo Wide Pass ได้ที่ไหน",
-    a: "ซื้อพาสออนไลน์จากเว็บไซต์ JR-EAST Train Reservation ของ JR East หรือจองผ่านช่องทางซื้ออย่าง Klook เพื่อรับใบยืนยันการจอง แล้วไปรับพาสที่ญี่ปุ่น JR East ระบุวิธีรับพาสไว้ 2 วิธี คือเครื่องขายตั๋วแบบระบุที่นั่งที่มีเครื่องอ่านหนังสือเดินทาง หรือ JR EAST Travel Service Center หน้าจองของ Klook ระบุจุดรับพาสที่สนามบินฮาเนดะและนาริตะ ไม่ว่าซื้อช่องทางใด ต้องแสดงหนังสือเดินทางต่างประเทศฉบับจริงที่ยังไม่หมดอายุตลอดช่วงใช้งานพาส และ JR East ระบุว่าใช้สำเนาไม่ได้ หน้าจองของ Klook ยังระบุว่าผู้มีสถานะผู้พำนักถาวรในญี่ปุ่นไม่มีสิทธิ์ซื้อพาส ซึ่งข้อมูลของ JR East ไม่ได้ระบุเงื่อนไขข้อนี้ไว้",
+    q: "JR Tokyo Wide Pass ใช้ไปคารุอิซาวะได้ไหม",
+    a: "ได้ ชินคันเซ็นสายโฮคุริกุใช้พาสได้ถึง Sakudaira ซึ่งเลยคารุอิซาวะไป 1 สถานี และนั่งตู้ชั้นปกติแบบระบุที่นั่งได้โดยไม่มีค่าใช้จ่ายเพิ่ม ค่าโดยสารไปกลับโตเกียว–คารุอิซาวะด้วยตั๋วอิเล็กทรอนิกส์แยกคือ ¥11,860 (ช่วงปกติ) หากเพิ่มอีก 1 ทริป เช่น คาวากุจิโกะ ¥8,400 รวมเป็น ¥20,260 มากกว่าพาส ¥16,000 รถบัสจากคารุอิซาวะ เช่น ไปออนเซ็นคุซัตสึ ใช้พาสไม่ได้ ตรวจสอบพื้นที่เมื่อ 15 ธันวาคม 2026 ค่าโดยสารเมื่อ 28 พฤศจิกายน 2026",
   },
 ];
 
@@ -599,7 +617,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             พาสรถไฟ JR East รอบโตเกียว 3 วันติดต่อกัน ใช้ไปคาวากุจิโกะ นิกโก้ คารุอิซาวะ และ GALA Yuzawa ได้ คู่มือนี้สรุปราคาที่ JR East กำหนด พื้นที่ที่พาสใช้ได้ และทริปไปกลับที่ทำให้พาสเริ่มคุ้ม
           </p>
           <div className={styles.heroBadges}>
-            {[`ตรวจสอบราคาเมื่อ ${R06}`, "ค่าโดยสารอย่างเป็นทางการของ JR East", "คำนวณจุดที่เริ่มคุ้ม"].map((t) => (
+            {[`ตรวจสอบราคาและแผนที่เมื่อ ${R02}`, "ค่าโดยสารอย่างเป็นทางการของ JR East", "คำนวณจุดที่เริ่มคุ้ม"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -635,7 +653,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR Tokyo Wide Pass</strong> ราคาผู้ใหญ่ <strong>{ADULT}</strong> (เด็กอายุ 6–11 ปี {CHILD}) ใช้รถไฟ JR East รอบโตเกียวรวมชินคันเซ็นได้ <strong>3 วันติดต่อกัน</strong> ไปถึง<strong>ภูเขาไฟฟูจิและคาวากุจิโกะ</strong> <strong>คารุอิซาวะ</strong> <strong>นิกโก้</strong> <strong>GALA Yuzawa</strong> อิซุ และสนามบินทั้งสองแห่ง (ตรวจสอบข้อมูลจาก JR East เมื่อ {R06}) ค่าเดินทางไปกลับเพียงทริปเดียวยังไม่คุ้มค่าพาส ทริปที่แพงที่สุดคือโตเกียว–GALA Yuzawa ก็ยังอยู่ที่ <strong>¥14,260</strong> แต่ 2 ทริปใดก็ได้คุ้ม: คาวากุจิโกะ (¥8,400) + คารุอิซาวะ (¥11,860) รวม <strong>¥20,260</strong> มากกว่าพาส ¥4,260
+              <strong>JR Tokyo Wide Pass</strong> ราคาผู้ใหญ่ <strong>{ADULT}</strong> (เด็กอายุ 6–11 ปี {CHILD}) ใช้รถไฟ JR East รอบโตเกียวรวมชินคันเซ็นได้ <strong>3 วันติดต่อกัน</strong> แผนที่อย่างเป็นทางการครอบคลุมถึง <strong>GALA Yuzawa</strong> บนชินคันเซ็นสายโจเอ็ตสึ <strong>Sakudaira</strong> (เลยคารุอิซาวะไป 1 สถานี) บนชินคันเซ็นสายโฮคุริกุ <strong>นิกโก้</strong>และ Kinugawa-Onsen <strong>คาวากุจิโกะ</strong>บนสาย Fujikyu และ <strong>Izukyū-Shimoda</strong> รวมถึงสนามบินนาริตะและฮาเนดะ (ตรวจสอบข้อมูลจาก JR East เมื่อ {R02}) ค่าเดินทางไปกลับเพียงทริปเดียวยังไม่คุ้มค่าพาส ทริปที่แพงที่สุดคือโตเกียว–GALA Yuzawa ก็ยังอยู่ที่ <strong>¥14,260</strong> แต่ 2 ทริปใดก็ได้คุ้ม: คาวากุจิโกะ (¥8,400) + คารุอิซาวะ (¥11,860) รวม <strong>¥20,260</strong> มากกว่าพาส ¥4,260
             </p>
             <p className={styles.verdictText}>
               พาสนี้ใช้กับชินคันเซ็นสายโทไกโด Tokyo Metro และรถบัสในเมืองไม่ได้ จำหน่ายเฉพาะผู้ถือหนังสือเดินทางต่างประเทศ โดยต้องแสดงหนังสือเดินทางเล่มดังกล่าวเมื่อรับพาสในญี่ปุ่น คู่มือนี้กล่าวถึงพาสสำหรับเดินทางในภูมิภาคคันโตเป็นเวลา 3 วัน หากต้องการเดินทางไกลไปยังโทโฮคุ นีงาตะ หรือนากาโนะ เป็นเวลา 5 หรือ 10 วัน{" "}
@@ -761,7 +779,7 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>ราคา</span>
           <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass ราคาเท่าไร</h2>
           <p className={styles.bodyText}>
-            ราคา {ADULT} สำหรับผู้ใหญ่ และ {CHILD} สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน (ตรวจสอบข้อมูลจาก JR East เมื่อ {R06}) หากพบราคาที่แตกต่างออกไป เป็นเพราะมีการปรับราคา JR East ขึ้นราคาพาสนี้เมื่อ <strong>14 มีนาคม 2026</strong> พร้อมกับการเปิดตัว JR EAST PASS รูปแบบใหม่
+            ราคา {ADULT} สำหรับผู้ใหญ่ และ {CHILD} สำหรับเด็กอายุ 6–11 ปี ใช้ได้ 3 วันติดต่อกัน (ตรวจสอบข้อมูลจาก JR East เมื่อ {R02}) หากพบราคาที่แตกต่างออกไป เป็นเพราะมีการปรับราคา JR East ขึ้นราคาพาสนี้เมื่อ <strong>14 มีนาคม 2026</strong> พร้อมกับการเปิดตัว JR EAST PASS รูปแบบใหม่
           </p>
           <Table head={["รายการ", "ราคา", "เงื่อนไข"]}>
             {priceRows.map((row) => (
@@ -782,10 +800,74 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>ใช้กับอะไรได้บ้าง</span>
           <h2 className={styles.sectionTitle}>JR Tokyo Wide Pass ใช้กับอะไรได้บ้าง (แผนที่พื้นที่ครอบคลุม)</h2>
           <p className={styles.bodyText}>
-            รถไฟ JR East ในภูมิภาคคันโตรวมชินคันเซ็น ไปถึงคาวากุจิโกะ คารุอิซาวะ GALA Yuzawa นิกโก้ คุซัตสึ และอิซุ รวมถึง Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai และ Joshin Dentetsu แต่ใช้กับชินคันเซ็นสายโทไกโด ขบวน Hayabusa หรือ Komachi และรถไฟใต้ดินไม่ได้ แผนที่พื้นที่ครอบคลุมในหน้าพาสของ JR East ระบุสถานีที่เป็นขอบเขต จึงควรเปิดดูหากปลายทางอยู่ใกล้ขอบพื้นที่
+            รถไฟ JR East ในภูมิภาคคันโตรวมชินคันเซ็น และ Fujikyu, Izu Kyuko, Tokyo Monorail, Rinkai และ Joshin Dentetsu ทุกสาย ในแผนที่อย่างเป็นทางการของ JR East พื้นที่สิ้นสุดที่ GALA Yuzawa (ชินคันเซ็นสายโจเอ็ตสึ) Sakudaira (ชินคันเซ็นสายโฮคุริกุ) Nasushiobara (ชินคันเซ็นสายโทโฮคุ) คาวากุจิโกะ (Fujikyu) และ Izukyū-Shimoda (Izu Kyuko) โดยสนามบินนาริตะและฮาเนดะอยู่ในพื้นที่ (ตรวจสอบข้อมูลจาก JR East เมื่อ {R02})
           </p>
+
+          <h3 className={styles.sectionTitle} style={h3Style}>
+            แผนที่ JR Tokyo Wide Pass ครอบคลุมถึงไหนในแต่ละทิศ
+          </h3>
+          <p className={styles.bodyText}>
+            แผนที่อย่างเป็นทางการเป็นรูปภาพ จึงสรุปเป็นข้อความไว้ด้านล่าง: สถานีสุดท้ายในพื้นที่ของแต่ละทิศ และทริปไปเช้าเย็นกลับที่อยู่ในพื้นที่
+          </p>
+          <Table head={["ทิศ", "สาย", "สถานีสุดท้ายในแผนที่", "ทริปที่อยู่ในพื้นที่"]}>
+            {edgeRows.map((row) => (
+              <tr key={row.dir}>
+                <td className={styles.tdProvider}>{row.dir}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.line}</td>
+                <td style={{ fontSize: "0.85rem", fontWeight: 600 }}>{row.edge}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.trips}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            ตรวจสอบล่าสุด: {R02_ISO} จาก <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">หน้า JR TOKYO Wide Pass และแผนที่พื้นที่ของ JR East</a> สถานีสุดท้ายตามที่พิมพ์ในแผนที่ภาษาอังกฤษ สถานี GALA Yuzawa เปิดให้บริการเฉพาะฤดูหนาวและฤดูใบไม้ผลิ
+          </p>
+
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "2 1 260px" }}>
+              จอง JR Tokyo Wide Pass บน Klook →
+            </KlookLink>
+            <KlookLink href={NEX_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              N&apos;EX ไปกลับ (นาริตะ) →
+            </KlookLink>
+            <KlookLink href={SKYLINER_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              Keisei Skyliner (นาริตะ) →
+            </KlookLink>
+          </div>
+          <div className={styles.verdictBox} style={{ marginTop: "1.25rem" }}>
+            <div className={styles.verdictHeader}>
+              <span className={styles.verdictLabel}>ทัวร์และที่พัก นิกโก้ คารุอิซาวะ คาวากุจิโกะ</span>
+            </div>
+            <div className={styles.verdictBody}>
+              <p className={styles.verdictText}>
+                พาสครอบคลุมเฉพาะรถไฟ ทัวร์ไปเช้าเย็นกลับช่วยจัดการรถบัสที่ปลายทาง และเพราะพาสใช้ได้ 3 วันติดต่อกัน การพักที่คาวากุจิโกะหรือนิกโก้ 1 คืนทำให้ 2 ทริปใช้โรงแรมเดียวกันได้
+              </p>
+              <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+                <KlookLink href={NIKKO_HERITAGE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  ทัวร์นิกโก้ 1 วันจากโตเกียว →
+                </KlookLink>
+                <KlookLink href={KARUIZAWA_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  ทัวร์คารุอิซาวะ 1 วันจากชินจูกุ →
+                </KlookLink>
+                <KlookLink href={KAWAGUCHIKO_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  ทัวร์คาวากุจิโกะ 1 วันจากโตเกียว →
+                </KlookLink>
+                <KlookLink href={KAWAGUCHIKO_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  ดูที่พักคาวากุจิโกะบน Klook →
+                </KlookLink>
+                <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  {ESIM_LABEL}
+                </KlookLink>
+              </div>
+              <Stay22Map address="Tobu-Nikko Station, Nikko, Japan" label="นิกโก้" locale={LOCALE} />
+            </div>
+          </div>
+
+          <h3 className={styles.sectionTitle} style={h3Style}>
+            ภายในพื้นที่ใช้พาสกับอะไรได้บ้าง
+          </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            ตามข้อมูลที่ JR East ระบุ พาสนี้ใช้กับที่นั่งแบบระบุที่นั่งและไม่ระบุที่นั่งในตู้โดยสารชั้นปกติของรถไฟธรรมดา รถเร็ว รถด่วน และรถด่วนพิเศษ รวมชินคันเซ็น บนสาย JR East ภายในพื้นที่ในแผนที่ได้ รวมถึง Fujikyu Railway, Izu Kyuko, Tokyo Waterfront Area Rapid Transit (Rinkai Line), Tokyo Monorail และ Joshin Dentetsu <strong>ทุกสาย</strong> รวมถึง Saitama New Urban Transit (New Shuttle) ระหว่างสถานีโอมิยะกับสถานีพิพิธภัณฑ์รถไฟ ข้อยกเว้นในการใช้พาสมักมีผลต่อการตัดสินใจซื้อมากกว่าบริการที่ใช้ได้ จึงควรตรวจสอบข้อยกเว้นในส่วนล่างของตารางก่อน
+            ที่นั่งแบบระบุที่นั่งและไม่ระบุที่นั่งในตู้โดยสารชั้นปกติของรถไฟธรรมดา รถเร็ว รถด่วน และรถด่วนพิเศษของ JR East ภายในแผนที่ รวมชินคันเซ็น รวมถึง Fujikyu Railway, Izu Kyuko, Tokyo Waterfront Area Rapid Transit (Rinkai Line), Tokyo Monorail และ Joshin Dentetsu <strong>ทุกสาย</strong> และ New Shuttle ระหว่างสถานีโอมิยะกับสถานีพิพิธภัณฑ์รถไฟ
           </p>
           <Table head={["บริการ", "ใช้พาสได้ไหม", "รายละเอียด"]}>
             {coverageRows.map((row) => (
@@ -797,7 +879,27 @@ export default function ThTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            ตรวจสอบล่าสุด: {FARE_CHECKED_ISO} จาก <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">เงื่อนไขการใช้ JR TOKYO Wide Pass</a> ตรวจสอบพื้นที่ใช้งานและข้อยกเว้นครั้งแรกจากหน้าข้อมูลพาสและเงื่อนไขการใช้งานของ JR East เมื่อ {CHECKED} ส่วนข้อยกเว้น Hayabusa, Komachi และสายโทไกโดตรวจสอบอีกครั้งเมื่อ {FARE_CHECKED} จุดหมายปลายทางที่ JR East ระบุว่าเดินทางไปได้ด้วยพาสนี้ ได้แก่ ทะเลสาบคาวากุจิโกะ คุซัตสึ นิกโก้ อิซุ GALA Yuzawa และคารุอิซาวะ สถานีที่อยู่บริเวณขอบเขตพื้นที่ที่ใช้พาสได้ระบุไว้ในแผนที่อย่างเป็นทางการ หากจุดหมายปลายทางอยู่ใกล้ขอบเขตพื้นที่ที่ใช้พาสได้ ควรเปิดดูแผนที่ดังกล่าว สำหรับการเดินทางในเมืองที่พาสใช้ไม่ได้ ดู <Link href="/th/guides/transport/tokyo-transportation" style={textLink}>คู่มือการเดินทางในโตเกียว</Link> และ <Link href="/th/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>บัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
+            ตรวจสอบล่าสุด: {R02_ISO} จาก <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">เงื่อนไขการใช้ JR TOKYO Wide Pass</a> และ <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">หน้าพาส</a> เงื่อนไขการใช้ระบุว่าเป็นข้อมูล ณ มีนาคม 2026
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>ใช้ไม่ได้</span>
+          <h2 className={styles.sectionTitle}>รถไฟขบวนไหนที่ JR Tokyo Wide Pass ใช้ไม่ได้</h2>
+          <p className={styles.bodyText}>
+            ชินคันเซ็นสายโทไกโด, Hayabusa และ Komachi, รถบัส JR, Tokyo Metro และ Toei Subway, รถบัสในเมือง และรถไฟเอกชนอย่าง Odakyu, Keio, Keisei และ Seibu ส่วนรถด่วนพิเศษของ Tobu ใช้ได้เฉพาะขบวนที่วิ่งตรงจากสาย JR (ตรวจสอบจากเงื่อนไขของ JR East เมื่อ {R02})
+          </p>
+          <Table head={["รถไฟหรือบริการ", "ใช้พาส", "รายละเอียด"]}>
+            {notCoveredRows.map((row) => (
+              <tr key={row.service}>
+                <td className={styles.tdProvider}>{row.service}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            ตรวจสอบล่าสุด: {R02_ISO} จาก <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">jreast.co.jp/multi/en/pass/tokyowidepass_terms.html</a> สำหรับการเดินทางในเมืองที่พาสใช้ไม่ได้ ดู <Link href="/th/guides/transport/tokyo-transportation" style={textLink}>คู่มือการเดินทางในโตเกียว</Link> และ <Link href="/th/guides/transport/ic-cards-japan" hrefLang="en" style={textLink}>บัตร IC ในญี่ปุ่น (ภาษาอังกฤษ)</Link>
           </p>
         </section>
 

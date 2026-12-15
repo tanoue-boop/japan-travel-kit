@@ -489,6 +489,14 @@ export default function TokyoSnowDayTripPage({ updated }: { updated: PageUpdated
             the paid shuttle that runs in season. The tours are simpler with children, because the gear is sorted at
             the resort and the coach waits for you.
           </p>
+          <p className={styles.bodyText}>
+            Both GALA Yuzawa (Joetsu Shinkansen) and Kawaguchiko (Fujikyu Railway) sit inside the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              JR Tokyo Wide Pass
+            </Link>{" "}
+            area — ¥16,000 for three consecutive days (JR East, checked 2026-12-15) — so a ski day and a Fuji day in
+            the same three days are covered by one pass. GALA Yuzawa is the northern edge of the official area map.
+          </p>
         </section>
 
         {/* Clothing */}

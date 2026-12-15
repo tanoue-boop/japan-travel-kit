@@ -22,12 +22,17 @@ import {
   fujiHakoneDayTour,
   galaNaebaSkiDayTripTokyo,
   jrTokyoWidePass,
+  fujikawaguchikoHotels,
   karuizawaShinkansenDayTrip,
+  karuizawaShinjukuDayTour,
   kawaguchikoYamanakakoBusTour,
+  keiseiSkylinerUrl,
   klookEsim,
   naritaExpressRoundTripUrl,
   nikkoCulturalDayTourUrl,
+  nikkoWorldHeritageDayTour,
 } from "../../../../lib/klook-links";
+import Stay22Map from "../../../../components/Stay22Map";
 import { karuizawaPrinceLiftTicket } from "../../../../lib/klook-links-a35";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -67,6 +72,45 @@ const EAST_PASS_CHECKED = dateLabel("2026-11-17", LOCALE);
 /** R06 (6 Dec 2026): pass price, Fuji Excursion fare and JNTO's note on the 2026 changes — same as the English page. */
 const R06 = dateLabel("2026-12-06", LOCALE);
 const R06_ISO = "2026-12-06";
+/** R02 (15 Dec 2026): pass page, terms and the English area map read on jreast.co.jp — same edge stations as the English page. */
+const R02 = dateLabel("2026-12-15", LOCALE);
+const R02_ISO = "2026-12-15";
+
+/** 공식 노선도를 글로 옮긴 표: 방향별로 이용 범위 끝의 역. */
+const edgeRows = [
+  {
+    dir: "결론",
+    line: "도쿄에서 모든 방향",
+    edge: "갈라유자와, 사쿠다이라, 오마에, 고부치자와, 가와구치코, 나스시오바라 / 구로이소, 오쓰코, 이즈큐시모다",
+    trips: "가와구치코, 가루이자와, 닛코, 갈라유자와, 이즈, 미토, 두 공항은 모두 범위 안. 센다이, 니가타, 나가노, 교토는 범위 밖",
+  },
+  { dir: "북서쪽", line: "조에쓰 신칸센", edge: "갈라유자와(겨울·봄만 운영), 에치고유자와", trips: "갈라유자와 스키 당일치기. 조모코겐도 범위 안" },
+  { dir: "서쪽", line: "호쿠리쿠 신칸센", edge: "사쿠다이라(JR 고우미선은 고모로)", trips: "가루이자와(범위 끝에서 한 정거장 전)" },
+  { dir: "서쪽(군마)", line: "JR 아가쓰마선", edge: "오마에", trips: "나가노하라쿠사쓰구치 경유 구사쓰 온천. 마지막 버스 구간은 제외" },
+  { dir: "서쪽(후지산)", line: "주오선 + 후지큐 전철", edge: "고부치자와(주오선), 가와구치코(후지큐)", trips: "가와구치코와 후지산 전망, 고후" },
+  { dir: "북쪽", line: "도호쿠 신칸센 + 도호쿠선", edge: "나스시오바라(신칸센), 구로이소(재래선)", trips: "나스 고원, 우쓰노미야" },
+  { dir: "북쪽(닛코)", line: "JR 닛코선, JR·도부 직통 특급", edge: "닛코(JR), 도부닛코·기누가와온센(도부)", trips: "닛코 도쇼구, 기누가와 온천" },
+  { dir: "북동쪽", line: "조반선 + 스이군선", edge: "오쓰코(조반선), 히타치다이고(스이군선)", trips: "미토, 히타치" },
+  { dir: "남쪽", line: "도카이도선·이토선 + 이즈 급행", edge: "이즈큐시모다", trips: "요코하마, 아타미, 이토, 이즈 해안" },
+  { dir: "공항", line: "N'EX(JR)와 도쿄 모노레일", edge: "나리타 공항, 하네다 공항", trips: "도착일이나 출국일에도 패스 사용 가능" },
+];
+
+/** 패스로 탈 수 없는 열차와 서비스. JR 동일본 패스 페이지와 이용 조건, 2026년 12월 15일 확인. */
+const notCoveredRows = [
+  {
+    service: "결론",
+    status: "✗ 별도 요금",
+    note: "도카이도 신칸센, 하야부사·고마치, JR 버스, 지하철, 시내버스, 제휴 노선이 아닌 사철, 위 표의 끝 역보다 먼 구간.",
+  },
+  { service: "도카이도 신칸센(도쿄–나고야–교토–오사카)", status: "✗ 불가", note: "다른 회사(JR 도카이)가 운영하므로 JR 동일본의 어떤 패스로도 탈 수 없습니다." },
+  { service: "하야부사·고마치(도호쿠 신칸센)", status: "✗ 특급 요금 별도", note: "이용 조건에서 제외됩니다. 나스시오바라까지는 야마비코나 나스노를 이용하세요." },
+  { service: "그린카, 그란 클래스", status: "✗ 요금 별도", note: "일반실용 패스이며, 그란 클래스는 이용할 수 없습니다." },
+  { service: "JR 버스", status: "✗ 이용 불가", note: "이용 조건에 명시되어 있습니다. 구사쓰 온천까지 마지막 구간이 여기에 해당합니다." },
+  { service: "도부 역에서 출발·도착하는 특급(예: 아사쿠사 출발)", status: "✗ 이용 불가", note: "JR 노선에서 도부선으로 직통 운행하는 열차만 해당하며, 출발역이나 도착역 중 하나는 JR 역이어야 합니다." },
+  { service: "후지산 특급, 후지산 뷰 특급, 후지 등산 열차의 지정석", status: "✗ 좌석 요금 별도", note: "후지큐 전철 자체는 포함되지만, 이 열차들의 좌석 요금은 따로 냅니다." },
+  { service: "도쿄 메트로, 도에이 지하철, 시내버스", status: "✗ 불가", note: "시내 이동에는 IC 카드를 준비하세요." },
+  { service: "오다큐(하코네), 게이오, 게이세이(스카이라이너), 세이부", status: "✗ 불가", note: "포함되는 JR 이외 노선은 후지큐, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철, 뉴 셔틀, JR·도부 직통 구간뿐입니다." },
+];
 
 const ADULT = "¥16,000";
 const CHILD = "¥8,000";
@@ -93,6 +137,10 @@ const KARUIZAWA_URL = klookFor(karuizawaShinkansenDayTrip.url, LOCALE);
 const GALA_URL = klookFor(galaNaebaSkiDayTripTokyo.url, LOCALE);
 const PRINCE_URL = klookFor(karuizawaPrinceLiftTicket.url, LOCALE);
 const ESIM_LABEL = "클룩 eSIM 가격 보기 →";
+const SKYLINER_URL = klookFor(keiseiSkylinerUrl, LOCALE);
+const NIKKO_HERITAGE_URL = klookFor(nikkoWorldHeritageDayTour.url, LOCALE);
+const KARUIZAWA_TOUR_URL = klookFor(karuizawaShinjukuDayTour.url, LOCALE);
+const KAWAGUCHIKO_HOTELS_URL = klookFor(fujikawaguchikoHotels.url, LOCALE);
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const textLink = { color: "var(--text)", fontWeight: 600 } as const;
@@ -217,24 +265,24 @@ const priceRows = [
 /** 표 2: 패스로 탈 수 있는 것과 탈 수 없는 것. JR 동일본 기준. */
 const coverageRows = [
   {
-    service: "추천",
+    service: "결론",
     allowed: "JR 동일본 + 제휴 노선",
-    note: "간토 지역 노선도 안의 JR 동일본 열차(신칸센 포함)와 후지큐, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철, 뉴 셔틀, 닛코행 JR·도부 직통 특급. 도카이도 신칸센, 하야부사와 고마치, 지하철은 탈 수 없습니다.",
+    note: "노선도 안의 JR 동일본 열차(신칸센 포함)와 후지큐, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철, 뉴 셔틀, 닛코행 JR·도부 직통 특급. 이용할 수 없는 것은 다음 표에 정리했습니다.",
   },
   {
     service: "패스 이용 범위 안의 JR 동일본 노선",
     allowed: "✓ 지정석과 자유석",
-    note: "보통, 쾌속, 급행, 특급 열차의 일반실을 이용할 수 있으며 신칸센도 포함됩니다. 지정석도 추가 요금이 없습니다.",
+    note: "보통, 쾌속, 급행, 특급 열차의 일반실을 이용할 수 있으며 신칸센도 포함됩니다. 지정석도 추가 요금이 없습니다. 쓰바사, 닛코, 기누가와, 스페이시아 기누가와는 전석 지정석이므로 먼저 지정석 승차권을 받으세요.",
   },
   {
-    service: "가루이자와, 갈라유자와, 이용 범위 북쪽 끝까지 가는 신칸센",
+    service: "갈라유자와, 사쿠다이라, 나스시오바라까지의 신칸센",
     allowed: "✓ 포함",
-    note: "JR 동일본은 가루이자와까지의 호쿠리쿠 신칸센과 갈라유자와까지의 조에쓰 신칸센을 명시합니다. 갈라유자와역은 겨울과 봄에만 운영합니다.",
+    note: "조에쓰 신칸센은 갈라유자와까지, 호쿠리쿠 신칸센은 사쿠다이라(가루이자와 경유)까지, 도호쿠 신칸센은 나스시오바라까지입니다. 하야부사와 고마치는 제외. 갈라유자와역은 겨울과 봄에만 운영합니다.",
   },
   {
     service: "후지큐 전철 전 노선(가와구치코 포함)",
     allowed: "✓ 포함",
-    note: "후지큐 전철 전 노선을 패스로 이용할 수 있습니다. 후지산 특급, 후지산 뷰 특급, 후지 등산 열차의 지정석은 추가 요금이 있습니다.",
+    note: "후지큐 전철 전 노선이 포함되므로 후지카이유 특급으로 신주쿠–가와구치코를 패스로 탈 수 있습니다.",
   },
   {
     service: "이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철",
@@ -245,36 +293,6 @@ const coverageRows = [
     service: "도부닛코행 JR·도부 직통 특급",
     allowed: "✓ 지정석 추가 요금 없음",
     note: "닛코, 기누가와, 스페이시아 기누가와 직통 열차입니다. 구리하시~시모이마이치 구간에서는 이 직통 열차만 이용할 수 있고, 시모이마이치부터는 도부 보통·쾌속 열차로 도부닛코와 기누가와온센까지 갈 수 있습니다.",
-  },
-  {
-    service: "도부 철도 역에서 출발하거나 도착하는 특급",
-    allowed: "✗ 이용 불가",
-    note: "JR 동일본은 JR 노선에서 도부선으로 직통 운행하는 열차만 해당한다고 명시합니다. 도부 철도 역에서 출발하는 특급은 탈 수 없습니다.",
-  },
-  {
-    service: "도카이도 신칸센",
-    allowed: "✗ 불가",
-    note: "다른 회사가 운영하므로 JR 동일본의 어떤 패스로도 탈 수 없습니다. 패스 이용 기간 중이라도 도쿄에서 교토나 오사카까지는 별도 승차권이 필요합니다.",
-  },
-  {
-    service: "신칸센 하야부사·고마치",
-    allowed: "✗ 이용 불가",
-    note: "JR 동일본의 이용 조건에서 이 두 도호쿠 신칸센 열차는 제외됩니다. 타려면 특급 요금을 따로 내야 하므로 야마비코나 나스노를 이용하세요.",
-  },
-  {
-    service: "그린카와 그란 클래스",
-    allowed: "✗ 추가 요금",
-    note: "일반실용 패스이므로 패스로 탈 수 있는 열차라도 상위 등급 좌석을 이용하려면 별도 요금이 필요합니다.",
-  },
-  {
-    service: "도쿄 메트로, 도에이 지하철, 시내버스",
-    allowed: "✗ 불가",
-    note: "JR 동일본 상품이므로 JR 개찰구 밖에서는 쓸 수 없습니다. 도쿄 시내 이동에는 IC 카드나 도쿄 서브웨이 티켓이 따로 필요합니다.",
-  },
-  {
-    service: "그 밖의 사철: 오다큐(하코네), 게이오, 게이세이, 세이부, 아사쿠사 출발 도부",
-    allowed: "✗ 불가",
-    note: "JR 동일본의 이용 조건에는 패스로 탈 수 있는 JR 이외 노선(후지큐, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철, 뉴 셔틀, JR·도부 직통 구간)이 모두 나와 있습니다. 목록에 없는 노선은 요금을 따로 냅니다.",
   },
 ];
 
@@ -513,23 +531,23 @@ const buySteps = [
 const faqItems: FaqItem[] = [
   {
     q: "2026년 JR 도쿄 와이드 패스 가격은 얼마인가요?",
-    a: "연속 3일에 12세 이상 성인 ¥16,000, 6~11세 어린이 ¥8,000입니다. JR 동일본은 2026년 3월 14일에 기존 ¥15,000과 ¥7,500에서 현재 가격으로 인상했으므로, 2026년 여행에 ¥15,000으로 안내하는 페이지는 예전 정보를 싣고 있습니다. 0~5세는 좌석을 따로 이용하지 않으면 티켓이 필요 없습니다. 가격은 2026년 12월 6일에 JR 동일본 패스 페이지에서 다시 확인했습니다.",
+    a: "연속 3일에 12세 이상 성인 ¥16,000, 6~11세 어린이 ¥8,000입니다. JR 동일본은 2026년 3월 14일에 기존 ¥15,000과 ¥7,500에서 현재 가격으로 인상했으므로, 2026년 여행에 ¥15,000으로 안내하는 페이지는 예전 정보를 싣고 있습니다. 0~5세는 좌석을 따로 이용하지 않으면 티켓이 필요 없습니다. 가격은 2026년 12월 15일에 JR 동일본 패스 페이지에서 다시 확인했습니다.",
   },
   {
     q: "JR 도쿄 와이드 패스는 살 만한가요?",
     a: "3일 연속 기간 안에 장거리 당일치기 여행을 2번 한다면 살 만하고, 1번이라면 그렇지 않습니다. JR 동일본과 후지큐의 요금으로 도쿄 출발 왕복은 후지카이유 특급으로 가와구치코 ¥8,400, 가루이자와 ¥11,860, 에치고유자와 ¥13,400, 갈라유자와 ¥14,260입니다(신칸센 e티켓, 지정석, 평상시). 가장 저렴한 조합인 가와구치코 + 가루이자와 왕복 합계는 ¥20,260으로 ¥16,000 패스보다 ¥4,260 비싸고, 왕복 1회만으로는 ¥16,000을 넘지 않습니다. 도쿄 메트로, 도에이 지하철, 시내버스는 이용할 수 없으므로 도쿄 시내에서 보내는 날에는 도움이 되지 않습니다. 패스 가격과 후지카이유 특급 요금은 2026년 12월 6일, 신칸센 요금은 2026년 11월 28일 확인.",
   },
   {
-    q: "도쿄 와이드 패스로 후지산과 가와구치코에 갈 수 있나요?",
-    a: "네, 가와구치코역까지 갈 수 있습니다. 후지큐 전철 전 노선이 패스에 포함되므로, 신주쿠에서 가와구치코까지 직통 운행하는 후지카이유 특급을 일반실 지정석으로 이용할 수 있습니다. 따로 사면 후지큐 요금으로 편도 ¥4,200(운임 ¥2,580 + 특급 요금 ¥1,620), 최단 1시간 53분입니다. 후지카이유 특급에는 자유석이 없으므로 타기 전에 지정석 승차권을 발급받으세요. 5합목까지 가는 버스는 패스로 탈 수 없고, 후지산 특급, 후지산 뷰 특급, 후지 등산 열차의 지정석은 추가 요금이 있습니다. 후지큐 요금은 2026년 12월 6일 확인.",
+    q: "JR 도쿄 와이드 패스 노선도는 어디까지인가요?",
+    a: "도쿄 주변 JR 동일본 노선과 후지큐, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철 전 노선입니다. JR 동일본 공식 노선도의 끝 역은 갈라유자와(조에쓰 신칸센), 가루이자와 다음 역인 사쿠다이라(호쿠리쿠 신칸센), 나스시오바라(도호쿠 신칸센), 오마에(아가쓰마선), 고부치자와(주오선), 가와구치코(후지큐), 닛코·도부닛코·기누가와온센, 오쓰코(조반선), 이즈큐시모다입니다. 도카이도 신칸센, 하야부사·고마치, JR 버스, 지하철, 시내버스는 이용할 수 없습니다. 2026년 12월 15일 JR 동일본 패스 페이지, 노선도, 이용 조건에서 확인.",
   },
   {
-    q: "JR 도쿄 와이드 패스로 신칸센을 탈 수 있나요?",
-    a: "네, 패스 이용 범위 안의 JR 동일본 신칸센 일반실을 이용할 수 있고 지정석도 추가 요금이 없습니다. 가루이자와까지 호쿠리쿠 신칸센(패스 없이 왕복 ¥11,860), 에치고유자와와 갈라유자와까지 조에쓰 신칸센(왕복 ¥13,400, ¥14,260), 이용 범위 북쪽 끝까지 도호쿠 신칸센을 이용할 수 있습니다. 교토나 오사카로 가는 도카이도 신칸센은 탈 수 없고, 하야부사와 고마치는 특급 요금을 따로 내야 합니다. 그린카와 그란 클래스는 추가 요금이 있습니다. 요금은 2026년 11월 28일 확인.",
+    q: "JR 도쿄 와이드 패스로 나리타 공항이나 하네다 공항에 갈 수 있나요?",
+    a: "네, 둘 다 갈 수 있습니다. 나리타 공항은 N'EX(지정석 추가 요금 없음)로, 하네다 공항은 제휴 노선인 도쿄 모노레일로 갑니다. 나리타행 게이세이 스카이라이너는 사철이라 포함되지 않습니다. 따로 사면 N'EX 왕복은 ¥5,200, 모노레일은 편도 ¥520이므로 공항 이동만으로는 ¥16,000 패스가 이득이 아닙니다. 이용 범위는 2026년 12월 15일 JR 동일본 노선도에서 확인.",
   },
   {
-    q: "JR 도쿄 와이드 패스는 어디서 사나요?",
-    a: "JR 동일본의 JR-EAST Train Reservation 사이트에서 온라인으로 사거나, 클룩 같은 판매처에서 바우처를 산 뒤 일본에서 실물 패스를 수령합니다. JR 동일본이 안내하는 수령 방법은 여권 판독기가 달린 지정석 발매기와 JR EAST Travel Service Center 두 가지입니다. 클룩 상품 페이지에는 하네다와 나리타가 교환 장소로 나와 있습니다. 어느 쪽이든 외국 여권 원본이 필요하고, 이용 기간 내내 유효해야 하며, JR 동일본은 여권 사본을 사용할 수 없다고 안내합니다. 클룩 상품 페이지는 일본 영주권자도 대상에서 제외하지만, JR 동일본의 안내에는 그런 조건이 없습니다.",
+    q: "JR 도쿄 와이드 패스로 가루이자와에 갈 수 있나요?",
+    a: "네. 호쿠리쿠 신칸센은 가루이자와 다음 역인 사쿠다이라까지 포함되며, 일반실 지정석도 추가 요금이 없습니다. 도쿄–가루이자와 왕복은 개별 e티켓으로 ¥11,860(평상시)이므로, 가와구치코(¥8,400) 같은 당일치기를 하나 더하면 ¥20,260으로 ¥16,000 패스보다 비쌉니다. 가루이자와에서 구사쓰 온천 등으로 가는 버스는 포함되지 않습니다. 이용 범위는 2026년 12월 15일, 요금은 2026년 11월 28일 확인.",
   },
 ];
 
@@ -599,7 +617,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             동일본이 정한 가격, 패스로 갈 수 있는 곳, 개별 왕복 요금이 패스 가격을 넘는 일정을 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
-            {[`${R06} 요금 확인`, "JR 동일본 공식 요금", "몇 번 이용해야 이득인지 계산"].map((t) => (
+            {[`${R02} 가격·노선도 확인`, "JR 동일본 공식 요금", "몇 번 이용해야 이득인지 계산"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -636,9 +654,10 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             </div>
             <p className={styles.verdictText}>
               <strong>JR 도쿄 와이드 패스</strong>는 성인 <strong>{ADULT}</strong>(6~11세 어린이 {CHILD})로, 신칸센을 포함한
-              도쿄 주변 JR 동일본 열차를 <strong>연속 3일</strong> 동안 탈 수 있으며 <strong>후지산과 가와구치코</strong>,{" "}
-              <strong>가루이자와</strong>, <strong>닛코</strong>, <strong>갈라유자와</strong>, 이즈, 두 공항까지 갑니다(JR
-              동일본, {R06} 확인). 왕복 1회로는 본전을 뽑을 수 없지만(가장 비싼 도쿄–갈라유자와도{" "}
+              도쿄 주변 JR 동일본 열차를 <strong>연속 3일</strong> 동안 탈 수 있습니다. 공식 노선도의 이용 범위는 조에쓰 신칸센{" "}
+              <strong>갈라유자와</strong>, 호쿠리쿠 신칸센 <strong>사쿠다이라</strong>(가루이자와 다음 역), <strong>닛코</strong>와
+              기누가와온센, 후지큐 전철 <strong>가와구치코</strong>, <strong>이즈큐시모다</strong>까지이며 나리타·하네다 공항도
+              포함됩니다(JR 동일본, {R02} 확인). 왕복 1회로는 본전을 뽑을 수 없지만(가장 비싼 도쿄–갈라유자와도{" "}
               <strong>¥14,260</strong>), 두 곳이면 충분합니다. 가와구치코(¥8,400)와 가루이자와(¥11,860)를 합치면{" "}
               <strong>¥20,260</strong>으로 패스보다 ¥4,260 비쌉니다.
             </p>
@@ -802,7 +821,7 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>가격</span>
           <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스 가격은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            연속 3일에 성인 {ADULT}, 6~11세 어린이 {CHILD}입니다(JR 동일본, {R06} 확인). 다른 금액이 보이는 이유는 가격 개정 때문입니다. JR 동일본은
+            연속 3일에 성인 {ADULT}, 6~11세 어린이 {CHILD}입니다(JR 동일본, {R02} 확인). 다른 금액이 보이는 이유는 가격 개정 때문입니다. JR 동일본은
             <strong>2026년 3월 14일</strong> 새 JR EAST PASS를 도입하면서 이 패스 가격도 올렸습니다.
           </p>
           <Table head={["항목", "금액", "조건"]}>
@@ -832,15 +851,80 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>이용 범위</span>
           <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스 이용 범위는 어디까지인가요? (노선도)</h2>
           <p className={styles.bodyText}>
-            신칸센을 포함한 간토 지역의 JR 동일본 열차로 가와구치코, 가루이자와, 갈라유자와, 닛코, 구사쓰, 이즈까지 가며, 후지큐
-            전철, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철도 포함됩니다. 도카이도 신칸센, 하야부사·고마치, 지하철은 제외되며,
-            경계 역은 JR 동일본 패스 페이지의 노선도에서 확인할 수 있습니다.
+            신칸센을 포함한 간토 지역의 JR 동일본 열차와 후지큐 전철, 이즈 급행, 도쿄 모노레일, 린카이선, 조신 전철 전 노선입니다.
+            JR 동일본 공식 노선도에서 이용 범위는 갈라유자와(조에쓰 신칸센), 사쿠다이라(호쿠리쿠 신칸센), 나스시오바라(도호쿠
+            신칸센), 가와구치코(후지큐), 이즈큐시모다(이즈 급행)에서 끝나며, 나리타·하네다 공항도 포함됩니다(JR 동일본, {R02} 확인).
           </p>
+
+          <h3 className={styles.sectionTitle} style={h3Style}>
+            JR 도쿄 와이드 패스 노선도는 방향별로 어디까지인가요?
+          </h3>
+          <p className={styles.bodyText}>
+            공식 노선도는 이미지이므로 글로 옮겼습니다. 방향별로 이용 범위 안의 마지막 역과 그 안에 있는 당일치기 여행지입니다.
+          </p>
+          <Table head={["방향", "노선", "노선도상 끝 역", "범위 안의 당일치기"]}>
+            {edgeRows.map((row) => (
+              <tr key={row.dir}>
+                <td className={styles.tdProvider}>{row.dir}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.line}</td>
+                <td style={{ fontSize: "0.85rem", fontWeight: 600 }}>{row.edge}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.trips}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {R02_ISO}.{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">JR 동일본 JR 도쿄 와이드 패스 페이지와 노선도</a> 기준.
+            끝 역은 영어판 노선도에 표시된 역이며, 갈라유자와역은 겨울과 봄에만 운영합니다.
+          </p>
+
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "2 1 260px" }}>
+              클룩에서 JR 도쿄 와이드 패스 예매하기 →
+            </KlookLink>
+            <KlookLink href={NEX_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              N&apos;EX 왕복(나리타) →
+            </KlookLink>
+            <KlookLink href={SKYLINER_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              게이세이 스카이라이너(나리타) →
+            </KlookLink>
+          </div>
+          <div className={styles.verdictBox} style={{ marginTop: "1.25rem" }}>
+            <div className={styles.verdictHeader}>
+              <span className={styles.verdictLabel}>닛코·가루이자와·가와구치코 투어와 숙소</span>
+            </div>
+            <div className={styles.verdictBody}>
+              <p className={styles.verdictText}>
+                패스에는 열차만 포함됩니다. 1일 투어를 이용하면 현지 버스 이동까지 해결되고, 연속 3일이므로 가와구치코나 닛코에서
+                1박하면 두 여행지를 한 숙소에서 다녀올 수 있습니다.
+              </p>
+              <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
+                <KlookLink href={NIKKO_HERITAGE_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  도쿄 출발 닛코 1일 투어 →
+                </KlookLink>
+                <KlookLink href={KARUIZAWA_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  신주쿠 출발 가루이자와 1일 투어 →
+                </KlookLink>
+                <KlookLink href={KAWAGUCHIKO_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  도쿄 출발 가와구치코 1일 투어 →
+                </KlookLink>
+                <KlookLink href={KAWAGUCHIKO_HOTELS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  클룩에서 가와구치코 숙소 보기 →
+                </KlookLink>
+                <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+                  {ESIM_LABEL}
+                </KlookLink>
+              </div>
+              <Stay22Map address="Tobu-Nikko Station, Nikko, Japan" label="닛코" locale={LOCALE} />
+            </div>
+          </div>
+
+          <h3 className={styles.sectionTitle} style={h3Style}>
+            이용 범위 안에서 포함되는 것은?
+          </h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            JR 동일본의 안내에 따르면, 공식 노선도에 표시된 이용 범위 안의 JR 동일본 노선에서 보통, 쾌속, 급행, 특급 열차(신칸센
-            포함)의 일반실 지정석과 자유석을 이용할 수 있고, 후지큐 전철, 이즈 급행, 도쿄 임해고속철도(린카이선), 도쿄 모노레일,
-            조신 전철 <strong>전 노선</strong>과 오미야~철도박물관 사이의 사이타마 신도시 교통(뉴 셔틀)도 포함됩니다. 포함된
-            노선보다 이용할 수 없는 노선이 구매 여부를 좌우하는 경우가 많으니 표 아래쪽부터 확인하세요.
+            노선도 안의 JR 동일본 보통, 쾌속, 급행, 특급 열차(신칸센 포함) 일반실의 지정석과 자유석, 그리고 후지큐 전철, 이즈 급행,
+            도쿄 임해고속철도(린카이선), 도쿄 모노레일, 조신 전철 <strong>전 노선</strong>과 오미야~철도박물관 사이의 뉴 셔틀입니다.
           </p>
           <Table head={["노선·서비스", "이용 가능 여부", "의미"]}>
             {coverageRows.map((row) => (
@@ -852,12 +936,33 @@ export default function KoTokyoWidePassPage({ updated }: { updated: PageUpdated 
             ))}
           </Table>
           <p className={styles.bodyText} style={noteStyle}>
-            최종 확인: {FARE_CHECKED_ISO}.{" "}
-            <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR 도쿄 와이드 패스 이용 조건</a> 기준. 이용
-            범위와 제외 노선은 {CHECKED}에 JR 동일본 패스 페이지와 이용 조건에서 처음 확인했고, 하야부사, 고마치, 도카이도 제외
-            조건은 {FARE_CHECKED}에 다시 확인했습니다. JR 동일본이 이 패스로 갈 수 있는 곳으로 직접 소개하는 곳은 가와구치코,
-            구사쓰, 닛코, 이즈, 갈라유자와, 가루이자와입니다. 정확한 경계역은 공식 노선도에 표시되어 있으니, 당일치기 목적지가
-            이용 범위 끝에 가깝다면 공식 노선도를 확인하세요. 패스로 탈 수 없는 시내 교통은{" "}
+            최종 확인: {R02_ISO}.{" "}
+            <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">JR 도쿄 와이드 패스 이용 조건</a>과{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener noreferrer">패스 페이지</a> 기준. 이용 조건은 2026년 3월 기준이라고
+            명시되어 있습니다.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>이용 불가</span>
+          <h2 className={styles.sectionTitle}>JR 도쿄 와이드 패스로 탈 수 없는 열차는?</h2>
+          <p className={styles.bodyText}>
+            도카이도 신칸센, 하야부사·고마치, JR 버스, 도쿄 메트로와 도에이 지하철, 시내버스, 오다큐·게이오·게이세이·세이부 같은
+            사철입니다. 도부 특급은 JR 노선에서 직통 운행하는 열차만 이용할 수 있습니다(JR 동일본 이용 조건, {R02} 확인).
+          </p>
+          <Table head={["열차·서비스", "패스로", "자세히"]}>
+            {notCoveredRows.map((row) => (
+              <tr key={row.service}>
+                <td className={styles.tdProvider}>{row.service}</td>
+                <td style={{ fontSize: "0.88rem" }}>{row.status}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.note}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {R02_ISO}.{" "}
+            <a href={OFFICIAL_TERMS} target="_blank" rel="noopener noreferrer">jreast.co.jp/multi/en/pass/tokyowidepass_terms.html</a>{" "}
+            기준. 패스로 탈 수 없는 시내 교통은{" "}
             <Link href="/ko/guides/transport/tokyo-transportation" style={textLink}>
               도쿄 교통 가이드
             </Link>

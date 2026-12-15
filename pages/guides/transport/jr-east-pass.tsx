@@ -823,6 +823,14 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
           <h2 className={styles.sectionTitle}>JR East Pass vs Tokyo Wide Pass vs the JR Pass</h2>
+          <p className={styles.bodyText}>
+            The split is the map. The{" "}
+            <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Tokyo Wide Pass map
+            </Link>{" "}
+            stops at GALA Yuzawa, Sakudaira and Nasushiobara on the shinkansen (JR East area map, checked
+            2026-12-15); anything further north or west — Sendai, Niigata, Nagano — needs the JR EAST PASS.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

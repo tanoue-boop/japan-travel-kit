@@ -431,7 +431,10 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
             Tobu station such as Asakusa. Whether it beats single tickets depends on a second day trip in the same three
             days — the{" "}
             <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass price and coverage map</Link> guide
-            works that out trip by trip.
+            works that out trip by trip. On the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass">Tokyo Wide Pass map</Link>, the Nikko end of the area is JR
+            Nikko, Tobu-Nikko and Kinugawa-Onsen; from Shimo-Imaichi, Tobu local and rapid trains to those two Tobu
+            stations are included too (JR East pass page, checked 2026-12-15).
           </p>
         </section>
 

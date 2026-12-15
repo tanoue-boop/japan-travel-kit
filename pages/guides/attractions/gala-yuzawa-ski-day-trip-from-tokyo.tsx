@@ -1032,7 +1032,10 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass</Link> guide if GALA is one of
             two day trips: the{" "}
             <Link href="/guides/transport/tokyo-wide-pass">JR Tokyo Wide Pass price</Link> is ¥16,000 for three
-            consecutive days against ¥14,260 for the GALA Yuzawa round trip alone.
+            consecutive days against ¥14,260 for the GALA Yuzawa round trip alone. GALA Yuzawa is the northern
+            end of the{" "}
+            <Link href="/guides/transport/tokyo-wide-pass">Tokyo Wide Pass map</Link>, one stop past
+            Echigo-Yuzawa on the Joetsu Shinkansen (JR East area map, checked 2026-12-15).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoGalaYuzawa.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
