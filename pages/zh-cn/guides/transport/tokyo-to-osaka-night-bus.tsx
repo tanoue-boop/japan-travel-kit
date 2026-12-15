@@ -88,7 +88,7 @@ const morningRows: { place: string; open: string; why: string; cost: string }[] 
   {
     place: "黑门市场（难波、日本桥）",
     open: "最早的鲜鱼店 6:00（周日和法定节假日休息）；多数店铺 8:30–10:00",
-    why: "趁城市还没醒来，用烤海鲜和水果当早餐",
+    why: "趁街头还没热闹起来，用烤海鲜和水果当早餐",
     cost: "各店分别付款",
   },
   {
@@ -112,7 +112,7 @@ const morningRows: { place: string; open: string; why: string; cost: string }[] 
   {
     place: "大阪城天守阁",
     open: "9:00–18:00（最晚入场时间 17:30）；公园免费",
-    why: "馆内没有投币储物柜，售票处可代为保管行李",
+    why: "馆内没有投币式储物柜，售票处可代为保管行李",
     cost: "成人 ¥1,200；行李每件 ¥100（9:00–17:30）",
   },
 ];
@@ -146,10 +146,10 @@ const rows: Row[] = [
   },
   {
     company: "WILLER EXPRESS",
-    seat: "每排 4 座、每排 3 座、最高等级 3 座",
+    seat: "每排 4 座、每排 3 座、高端 3 座",
     time: "约 8–10 小时（例：新宿 24:55 → 梅田 08:50）",
     fare: "4 座 ¥4,800–¥8,600；3 座 ¥7,000–¥8,400；最高等级座位 ¥9,400–¥14,900",
-    stops: "新宿站、池袋、东京迪士尼乐园与迪士尼海洋 → WILLER 巴士总站梅田、京都",
+    stops: "新宿站、池袋、东京迪士尼乐园与迪士尼海洋 → WILLER 梅田巴士总站、京都",
     booking: "WILLER TRAVEL（英文）",
   },
   {
@@ -173,7 +173,7 @@ const rows: Row[] = [
 const faqItems: FaqItem[] = [
   {
     q: "东京到大阪夜间巴士多少钱？",
-    a: `普通座位或每排 3 座的座位，按日期单程约 ¥3,000 至 ¥15,000（半包间最高 ¥19,000）。在 WILLER TRAVEL 的搜索结果中，12 月每晚最便宜的座位为 ¥3,000–¥8,900；JR 每排 4 座的青春 Eco Dream 号按日期 ¥3,300–¥12,500，每排 3 座的 Grand Dream 号 ¥5,000–¥14,500。周末和法定节假日的夜晚最贵。最近核实日期：${CHECKED}。`,
+    a: `普通座位或每排 3 座的座位，按日期单程约 ¥3,000 至 ¥15,000（半包间最高 ¥19,000）。在 WILLER TRAVEL 的搜索结果中，12 月各晚的最低票价为 ¥3,000–¥8,900；JR 每排 4 座的青春 Eco Dream 号按日期 ¥3,300–¥12,500，每排 3 座的 Grand Dream 号 ¥5,000–¥14,500。周末和法定节假日的夜晚最贵。最近核实日期：${CHECKED}。`,
   },
   {
     q: "东京到大阪夜间巴士从哪里出发？",
@@ -189,7 +189,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "坐夜间巴士到大阪后，一大早可以做什么？",
-    a: "先寄存行李、吃早餐，9:00 再开始游览。梅田的大阪 VIP Lounge 6:30 开门，提供休息室 1 小时＋行李寄存套餐 ¥1,500；黑门市场最早的鲜鱼店 6:00 开门，多数店铺 10:00 前营业；大阪城天守阁 9:00 开馆，售票处可代为保管行李，每件 ¥100。2026 年 12 月 9 日在休息室、市场和大阪城官网核实。",
+    a: "先寄存行李、吃早餐，9:00 再开始游览。梅田的大阪 VIP Lounge 6:30 开门，提供休息室 1 小时＋行李寄存套餐 ¥1,500；黑门市场最早开门的鲜鱼店 6:00 开门，多数店铺在 10:00 前开门营业；大阪城天守阁 9:00 开馆，售票处可代为保管行李，每件 ¥100。2026 年 12 月 9 日在休息室、市场和大阪城官网核实。",
   },
 ];
 
@@ -216,7 +216,7 @@ const arrivalCards: KlookSameDayCard[] = [
     label: "难波周边酒店",
     kind: "酒店 · 抵达当天",
     ctaLabel: "查看难波酒店 →",
-    why: "VIP Liner 和多家低价巴士在难波下车；当地酒店从早上就能寄存行李，预订时可以询问能否提前入住。",
+    why: "VIP Liner 和多家低价巴士均在难波设有下车点；当地酒店从早上就能寄存行李，预订时可以询问能否提前入住。",
   }),
   withKlookLocale(nightBusArrivalCards[4], LOCALE, {
     label: "日本环球影城周边酒店",
@@ -228,7 +228,7 @@ const arrivalCards: KlookSameDayCard[] = [
     label: "关东 ⇄ 关西当日行李配送",
     kind: "行李 · 5%",
     ctaLabel: "查看当日行李配送 →",
-    why: "巴士行李舱每人限一件时可以使用：11:00 前把大行李箱交给东京的酒店，当天 21:00 前送到大阪的酒店。",
+    why: "如果巴士行李舱每人限放一件行李，可以使用这项服务：11:00 前把大行李箱交给东京的酒店，当天 21:00 前送到大阪的酒店。",
   }),
   withKlookLocale(nightBusArrivalCards[6], LOCALE, {
     label: "Klook 日本 eSIM",
@@ -255,7 +255,7 @@ const sameDayCards: KlookSameDayCard[] = [
     label: "东京 → 大阪新干线车票",
     kind: "新干线",
     ctaLabel: "查看东京 → 大阪车票 →",
-    why: "如果出行日期的巴士已售罄，乘坐希望号约 2 小时 30 分即可到达，也没有购票截止时间。",
+    why: "如果出行当天的巴士车票已售罄，乘坐希望号约 2 小时 30 分即可到达，也没有购票截止时间。",
   }),
   withKlookLocale(nightBusSameDayCards[3], LOCALE, {
     label: "Klook 日本 eSIM",
@@ -344,7 +344,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
                 <p className={styles.verdictStatValue}>约 8–10 小时</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>12 月最便宜座位</p>
+                <p className={styles.verdictStatLabel}>12 月最低票价</p>
                 <p className={styles.verdictStatValue}>¥3,000–¥8,900</p>
               </div>
               <div className={styles.verdictStat}>
@@ -354,12 +354,12 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
             </div>
             <p className={styles.verdictText}>
               <strong>东京到大阪夜间巴士</strong>车程约 8 至 10 小时，大约 20:30 至 1:00 出发，6:00 至 9:00 到达大阪。在 WILLER TRAVEL
-              的搜索结果中，12 月每晚最便宜的座位为 ¥3,000–¥8,900；JR 每排 4 座的青春 Eco Dream 号按日期 ¥3,300–¥12,500。与新干线自由席
+              的搜索结果中，12 月各晚的最低票价为 ¥3,000–¥8,900；JR 每排 4 座的青春 Eco Dream 号按日期 ¥3,300–¥12,500。与新干线自由席
               ¥13,870 相比，坐<strong>夜间巴士</strong>可以省下约 ¥5,000–¥10,900 和一晚住宿费。运营公司公布的价格，最近核实日期：{CHECKED}。
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.6rem" }}>
               <strong>抵达：</strong>JR Dream 号 5:59 到达大阪站，VIP Liner 从 Busta 新宿 21:15 出发的班次 7:30 到达难波（你乘坐的班次请在运营公司的时刻表上确认）。
-              这么早就开门的地方有：梅田的大阪 VIP Lounge（6:30 起，收费，有行李寄存套餐）、黑门市场最早的鲜鱼店（6:00 起），以及可代为保管行李（每件
+              清晨就营业的地方有：梅田的大阪 VIP Lounge（6:30 起，收费，有行李寄存套餐）、黑门市场最早开门的鲜鱼店（6:00 起），以及可代为保管行李（每件
               ¥100）的大阪城售票处（9:00 起）。<a href="#osaka-early-morning">抵达当天早上可以做什么</a>
             </p>
           </div>
@@ -371,7 +371,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>对比</span>
           <h2 className={styles.sectionTitle}>东京到大阪夜间巴士该订哪一家？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>想睡好就选每排 3 座，最看重价格就选每排 4 座。</strong>JR 的 Dream 号和 WILLER EXPRESS 是两大主要运营公司；票价受日期的影响远大于运营公司，周五、法定节假日和年末的夜晚最贵。
+            <strong>想睡好就选每排 3 座，最看重价格就选每排 4 座。</strong>JR 的 Dream 号和 WILLER EXPRESS 是两大主要运营公司；出行日期对票价的影响远大于运营公司的选择，周五、法定节假日和年末的夜晚最贵。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -386,7 +386,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
                 <tbody>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>结论</td>
-                    <td style={cell}><strong>想睡觉选 3 座；看价格选 4 座</strong></td>
+                    <td style={cell}><strong>注重睡眠选每排 3 座；注重价格选每排 4 座</strong></td>
                     <td style={cell}>夜间 8–10 小时</td>
                     <td style={cell}>¥3,000 起；12 月每晚最便宜座位 ¥3,000–¥8,900</td>
                     <td style={cell}>Busta 新宿或东京站 → 大阪站、梅田</td>
@@ -425,7 +425,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>抵达当天早上</span>
           <h2 className={styles.sectionTitle}>坐夜间巴士到大阪后，一大早可以做什么？</h2>
           <p className={styles.bodyText}>
-            <strong>先寄存行李，再吃早餐、散步，等景点 9:00 开门。</strong>夜间巴士在 5:59（JR，大阪站）至 7:30 左右（VIP Liner，难波）之间到达，离下午入住还有好几个小时。上午可以先去能寄存行李箱的酒店或休息室，在黑门市场吃早餐，逛逛免费开放的大阪城公园，或者直接去日本环球影城。
+            <strong>先寄存行李，再吃早餐、散步，等景点 9:00 开门。</strong>夜间巴士在 5:59（JR，大阪站）至 7:30 左右（VIP Liner，难波）之间到达，距离下午的酒店入住时间还有好几个小时。上午可以先去能寄存行李箱的酒店或休息室，在黑门市场吃早餐，逛逛免费开放的大阪城公园，或者直接去日本环球影城。
           </p>
         </section>
 
@@ -502,7 +502,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>巴士还是新干线</span>
           <h2 className={styles.sectionTitle}>夜间巴士和新干线相比，是否划算？</h2>
           <p className={styles.bodyText}>
-            <strong>从花费来看划算；第二天的状态要看你坐着能不能睡好。</strong>与 ¥13,870 的新干线自由席相比，巴士可以省下约 ¥5,000–¥10,900 和一晚住宿费，但车程 8–10 小时，到大阪时商店还没开门。希望号约 2 小时 30 分，不需要提前购票。票价、车程和 JR Pass 规定见
+            <strong>从花费来看划算；但第二天的精神状态取决于你能否在车上睡好。</strong>与 ¥13,870 的新干线自由席相比，巴士可以省下约 ¥5,000–¥10,900 和一晚住宿费，但车程 8–10 小时，到大阪时商店还没开门。希望号约 2 小时 30 分，不需要提前购票。票价、车程和 JR Pass 规定见
             <Link href="/zh-cn/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>东京到大阪新干线</Link>。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
@@ -519,7 +519,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>结论</td>
                     <td style={cell}><strong>省下 ¥5,000–¥10,900 和一晚住宿费</strong></td>
-                    <td style={cell}>省下 5 小时 30 分至 7 小时 30 分和一晚睡眠</td>
+                    <td style={cell}>节省 5 小时 30 分至 7 小时 30 分的车程时间，还能睡上一整晚</td>
                   </tr>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>票价</td>
@@ -546,7 +546,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
             </div>
           </div>
           <p className={styles.bodyText} style={note}>
-            最近核实：2026-12-04。{ext(SMARTEX_URL, "smartEX 自由席票价")}（东京–新大阪 ¥13,870）；指定席票价、车程和行李规定为 2026 年 11 月 30 日为本站新干线攻略核实的内容；巴士票价来自{ext(WILLER_SEARCH_URL, "WILLER TRAVEL")}。
+            最近核实：2026-12-04。{ext(SMARTEX_URL, "smartEX 自由席票价")}（东京–新大阪 ¥13,870）；指定席票价、车程和行李规定均于 2026 年 11 月 30 日为本站新干线攻略核实；巴士票价来自{ext(WILLER_SEARCH_URL, "WILLER TRAVEL")}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -555,14 +555,14 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           </div>
         </section>
 
-        <KlookSameDayCards heading="和大阪之行一起预订" cards={sameDayCards} locale={LOCALE} />
+        <KlookSameDayCards heading="大阪之旅的其他预订推荐" cards={sameDayCards} locale={LOCALE} />
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>出发地点</span>
           <h2 className={styles.sectionTitle}>东京到大阪夜间巴士从哪里出发？</h2>
           <p className={styles.bodyText}>
-            <strong>主要是 Busta 新宿和东京站。</strong>JR 的 Dream 号从东京站八重洲南口，以及新宿站新南口的高速巴士总站 Busta 新宿出发；WILLER EXPRESS 在新宿站、池袋和东京迪士尼乐园、迪士尼海洋的站点上车；部分低价巴士使用东京八重洲巴士总站。在大阪，JR 巴士到达大阪站 JR 高速巴士总站，WILLER 到达自家的梅田巴士总站，其他巴士则到达难波。从下车地点去酒店的交通方式见
-            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略（英文）</Link>。如果要去京都，很多同样的巴士会先停靠京都站，见
+            <strong>主要是 Busta 新宿和东京站。</strong>JR 的 Dream 号从东京站八重洲南口，以及新宿站新南口的高速巴士总站 Busta 新宿出发；WILLER EXPRESS 在新宿站、池袋和东京迪士尼乐园、迪士尼海洋的站点上车；部分低价巴士使用东京八重洲巴士总站。在大阪，JR 巴士到达大阪站 JR 高速巴士总站，WILLER 的巴士到达其自营的梅田巴士总站，其他巴士则到达难波。从下车地点去酒店的交通方式见
+            <Link href="/guides/transport/osaka-transportation" style={linkStyle}>大阪交通攻略（英文）</Link>。如果要去京都，其中很多巴士也会先停靠京都站，见
             <Link href="/zh-cn/guides/transport/tokyo-to-kyoto" style={linkStyle}>东京到京都交通</Link>。
           </p>
           <p className={styles.bodyText} style={note}>
@@ -581,7 +581,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
           <span className={styles.sectionLabel}>行李</span>
           <h2 className={styles.sectionTitle}>夜间巴士可以带行李箱吗？</h2>
           <p className={styles.bodyText}>
-            <strong>通常可以放一件中型行李箱，购票前请先确认运营公司的规定。</strong>行李舱由乘客共用，各家限制不同，行李箱过大可能在上车时被拒载。
+            <strong>通常可以放一件中型行李箱，购票前请先确认运营公司的规定。</strong>行李舱由乘客共用，各家限制不同，尺寸过大的行李箱可能无法放入行李舱。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -613,7 +613,7 @@ export default function ZhCnTokyoToOsakaNightBusPage({ updated }: { updated: Pag
                     <td style={cell}>合计 10 kg 以下</td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>在 WILLER 销售的其他公司</td>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>在 WILLER 平台售票的其他巴士公司</td>
                     <td style={cell}>1 件</td>
                     <td style={cell}>JAM JAM EXPRESS：120 cm、10 kg</td>
                     <td style={cell}>因公司而异</td>

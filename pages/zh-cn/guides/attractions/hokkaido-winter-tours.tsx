@@ -73,7 +73,7 @@ const tourRows: TourRow[] = [
   {
     tour: "旭山动物园、美瑛青池、精灵露台（可加购雪地摩托）",
     where: "旭川、美瑛、富良野（精灵露台）",
-    length: "一整天；有多条线路销售",
+    length: "一整天；提供多条路线",
     season: "动物园与青池日期同上；雪地摩托是需另付费的冬季选项",
     who: "想在动物园行程中加入雪地活动的游客",
   },
@@ -81,15 +81,15 @@ const tourRows: TourRow[] = [
     tour: "小樽、白色恋人公园与雪上乐园",
     where: "小樽与札幌西侧",
     length: "一天",
-    season: "下雪季节；小樽雪灯之路 2027 年 2 月 6 日至 13 日",
+    season: "积雪季节；小樽雪灯之路 2027 年 2 月 6 日至 13 日",
     who: "亲子游、在札幌的第一天；车程最短",
   },
   {
     tour: "余市与小樽步行游",
-    where: "Nikka 余市蒸馏所、清酒酒厂、小樽运河",
-    length: "坐火车和巴士一整天，步行约 4 公里",
+    where: "Nikka 余市蒸馏所、清酒酿酒厂、小樽运河",
+    length: "全天乘坐火车和巴士，步行约 4 公里",
     season: "全年开展；冬天要走雪地",
-    who: "喜欢威士忌的人；有英语助理随行的小团",
+    who: "喜欢威士忌的人；有英语服务人员陪同的小团",
   },
   {
     tour: "札幌国际滑雪场滑雪或玩雪 + 小樽",
@@ -112,7 +112,7 @@ const diyRows = [
     trip: "旭山动物园",
     diy: "乘 JR 特急 Lilac 或 Kamui 到旭川 1 小时 25 分，单程 ¥5,440（全车指定席），再坐巴士 40 分钟",
     changes: "换乘 1 次（火车 → 巴士）",
-    risk: "最晚入场时间 15:00；雪天列车延误会压缩本来就短的动物园时间",
+    risk: "最晚入场时间 15:00；雪天列车延误会进一步缩短本就有限的动物园游览时间",
     verdict: "早点出发的话，只去动物园坐火车就可以",
   },
   {
@@ -133,7 +133,7 @@ const diyRows = [
     trip: "支笏湖冰涛节",
     diy: "季节限定接驳巴士，或经千岁的公共巴士",
     changes: "视巴士而定",
-    risk: "会场亮灯到 20:00；回程是天黑的山路",
+    risk: "会场亮灯到 20:00；返程需在天黑后经过山路",
     verdict: "一日游或接驳巴士座位",
   },
 ];
@@ -184,7 +184,7 @@ const faqItems = [
   },
   {
     q: "旭山动物园的企鹅散步是什么时候？",
-    a: `在积雪季节，约 12 月下旬至 3 月中旬，11:00 与 14:30；3 月只有 11:00。第一次散步由动物园在社交媒体公布，也可能因天气或积雪情况暂停。冬季开园期间为 2026 年 11 月 11 日至 2027 年 4 月 7 日，10:30 至 15:30，12 月 30 日至 1 月 1 日休园（核实日期：${OWN}）。`,
+    a: `在积雪季节，约 12 月下旬至 3 月中旬，11:00 与 14:30；3 月只有 11:00。首次企鹅散步的日期由动物园在社交媒体公布，也可能因天气或积雪情况暂停。冬季开园期间为 2026 年 11 月 11 日至 2027 年 4 月 7 日，10:30 至 15:30，12 月 30 日至 1 月 1 日休园（核实日期：${OWN}）。`,
   },
   {
     q: "冬天的青池有亮灯吗？",
@@ -200,7 +200,7 @@ const faqItems = [
   },
   {
     q: "下雪导致行程延误怎么办？",
-    a: "Klook 的北海道冬季产品页面提醒：下雪可能让巴士延误，景点可能调换或缩短，晚到可能错过企鹅散步。请先看产品页面上的取消与天气条款，并留出一天备用，不要把行程排在最后一天。",
+    a: "Klook 的北海道冬季产品页面提醒：下雪可能让巴士延误，景点可能调换或缩短，晚到可能错过企鹅散步。请先看产品页面上的取消与恶劣天气相关条款，并留出一天备用，不要把行程排在最后一天。",
   },
   {
     q: "2027 札幌雪祭是什么时候？",
@@ -217,13 +217,13 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "冬季旭山动物园、白须瀑布与青池亮灯一日游",
     ctaLabel: "查看冬季旭山一日游 →",
     url: klookFor(asahiyamaWinterBluePondTour.url, LOCALE),
-    why: "冬季限定产品，一次订好动物园、白须瀑布与亮灯的青池。动物园最晚入场时间 15:00 之后，这段路坐火车和巴士很难衔接。",
+    why: "冬季限定产品，一次订好动物园、白须瀑布与青池夜间点灯。动物园最晚入场时间 15:00 之后，这段路坐火车和巴士很难衔接。",
   },
   {
     label: "札幌站周边酒店",
     ctaLabel: "查看札幌站酒店 →",
     url: klookFor(japanWinterStayAreas[6].url, LOCALE),
-    why: "札幌出发的巴士行程大多在 8:00 前于札幌站附近集合，住在步行可达的酒店，就不用在天黑又结冰的早上赶路。",
+    why: "札幌出发的巴士行程大多在 8:00 前于札幌站附近集合，住在步行可达的酒店，就不用在天还没亮、路面结冰的清晨赶路。",
   },
   {
     label: "北海道札幌－富良野区域周游券（4 天）",
@@ -235,7 +235,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "新千岁机场拼车接送（札幌与星野度假村）",
     ctaLabel: "查看机场接送 →",
     url: klookFor(newChitoseSapporoSharedTransfer.url, LOCALE),
-    why: "带着冬季行李从新千岁机场直接坐到酒店门口，不用坐火车再走一段压实的雪路。",
+    why: "带着冬季行李从新千岁机场直接坐到酒店门口，不用坐火车再走一段被踩实的积雪路面。",
   },
   {
     label: "Klook 日本 eSIM",
@@ -277,7 +277,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             北海道冬季一日游 2026-27：<br />札幌出发订哪一个冬季行程
           </h1>
           <p className={styles.heroSubtitle}>
-            把札幌出发的 6 种一日游放在一起比较：能看企鹅在雪中散步的动物园、亮灯的青池、小樽、余市、滑雪与冰涛节，并列出每个行程依赖的冬季限定日期。
+            对比从札幌出发的 6 种一日游：能看企鹅在雪中散步的动物园、青池夜间点灯、小樽、余市、滑雪与冰涛节，并列出每个行程依赖的冬季限定日期。
           </p>
           <div className={styles.heroBadges}>
             {[`更新于 ${monthLabel(updated.iso, LOCALE)}`, "官方冬季日期，注明核实日期", "跟团与坐火车比较表", "不列 Klook 价格，请按出行日期查看"].map((t) => (
@@ -316,7 +316,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
               </div>
             </div>
             <p className={styles.verdictText}>
-              札幌出发的<strong>北海道冬季一日游</strong>分三类：<strong>旭山动物园加美瑛青池亮灯</strong>、<strong>小樽或余市</strong>，以及<strong>雪地活动行程</strong>（雪地摩托选项或札幌国际滑雪场）。每一类都是一整天；滑雪加小樽的行程标示约 10 小时，支笏湖冰涛节是半日游。动物园的企鹅散步只在约 <strong>12 月下旬至 3 月中旬</strong>举行（11:00 与 14:30），青池则在 <strong>2026 年 10 月 22 日至 2027 年 4 月 21 日</strong>亮灯。只订一个的话，就订冬季动物园与青池行程。日期依据动物园与美瑛町官方网站，核实日期：{OWN}。
+              札幌出发的<strong>北海道冬季一日游</strong>分三类：<strong>旭山动物园加美瑛青池亮灯</strong>、<strong>小樽或余市</strong>，以及<strong>雪地活动行程</strong>（雪地摩托选项或札幌国际滑雪场）。每一类都是一整天；滑雪加小樽的行程标示约 10 小时，支笏湖冰涛节是半日游。动物园的企鹅散步只在约 <strong>12 月下旬至 3 月中旬</strong>举行（11:00 与 14:30），青池则在 <strong>2026 年 10 月 22 日至 2027 年 4 月 21 日</strong>亮灯。如果只参加一个一日游，推荐旭山动物园与青池冬季一日游。日期依据动物园与美瑛町官方网站，核实日期：{OWN}。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={klookFor(asahiyamaWinterBluePondTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -335,14 +335,14 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>比较</span>
           <h2 className={styles.sectionTitle}>札幌出发的北海道冬季一日游，哪些最值得参加？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            冬季旭山与青池行程，因为两个亮点都只有冬天才有。小樽是轻松的一天，坐火车也能去（见<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">札幌出发小樽一日游（英文）</Link>）；雪地活动行程适合专程来玩雪的游客。下面每一个<strong>札幌出发的北海道冬季行程</strong>都在市区集合。
+            冬季旭山与青池行程，因为两个亮点都只有冬天才有。小樽一日游较为轻松，坐火车也能去（见<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">札幌出发小樽一日游（英文）</Link>）；雪地活动行程适合专程来玩雪的游客。下面每一个<strong>札幌出发的北海道冬季行程</strong>都在市区集合。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["行程", "去哪里", "时长", "依赖的冬季日期", "适合谁"].map((h) => (
+                    {["行程", "去哪里", "时长", "相关的冬季活动日期", "适合谁"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -384,7 +384,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>旭山动物园</span>
           <h2 className={styles.sectionTitle}>旭山动物园的企鹅散步是什么时候？</h2>
           <p className={styles.bodyText}>
-            积雪之后，约 <strong>12 月下旬至 3 月中旬</strong>，<strong>11:00 与 14:30</strong>；3 月只有 11:00。第一次散步由动物园在社交媒体公布，也可能因天气暂停或改变路线。冬季开园期间为 <strong>2026 年 11 月 11 日至 2027 年 4 月 7 日</strong>，10:30 至 15:30，最晚入场时间 15:00，12 月 30 日至 1 月 1 日休园。门票成人 ¥1,000，初中生及以下免费（核实日期：{OWN}）。
+            积雪之后，约 <strong>12 月下旬至 3 月中旬</strong>，<strong>11:00 与 14:30</strong>；3 月只有 11:00。首次企鹅散步的日期由动物园在社交媒体公布，也可能因天气暂停或改变路线。冬季开园期间为 <strong>2026 年 11 月 11 日至 2027 年 4 月 7 日</strong>，10:30 至 15:30，最晚入场时间 15:00，12 月 30 日至 1 月 1 日休园。门票成人 ¥1,000，初中生及以下免费（核实日期：{OWN}）。
           </p>
           <p className={styles.bodyText}>
             <strong>预订时要注意：</strong>选 12 月下旬至 3 月中旬之间的日期，并挑 14:30 前到达的产品。Klook 的冬季产品页面提醒，下雪可能让巴士延误，晚到可能错过企鹅散步。
@@ -398,7 +398,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             有，<strong>2026 年 10 月 22 日至 2027 年 4 月 21 日</strong>，12 月 16:30、1 月 17:00、2 月 17:30、3 月 18:00 开始，21:00 结束。冬天池面被雪覆盖，灯光照在白雪、落叶松与飘落的雪花上，而不是蓝色池水。附近的白须瀑布全年从日落亮灯到 21:00。天气不好时亮灯可能取消（biei-hokkaido.jp，核实日期：{OWN}）。
           </p>
           <p className={styles.bodyText}>
-            青池距 JR 美瑛站开车或坐道北巴士约 20 分钟，所以在动物园之后去看亮灯，没有巴士行程很难做到。全年的富良野与美瑛行程比较见<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">富良野美瑛一日游攻略（英文）</Link>。改坐火车的话，<Link href="/zh-cn/guides/transport/sapporo-furano-area-pass">JR 札幌-富良野区域铁路周游券</Link>（4 天 ¥11,000，全年销售）可乘坐到旭川、美瑛与富良野；机场交通见<Link href="/zh-cn/guides/transport/new-chitose-airport-to-sapporo">新千岁机场到札幌</Link>。
+            青池距 JR 美瑛站开车或坐道北巴士约 20 分钟，所以游览动物园后再去看青池点灯，不参加巴士一日游很难安排。全年的富良野与美瑛行程比较见<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">富良野美瑛一日游攻略（英文）</Link>。改坐火车的话，<Link href="/zh-cn/guides/transport/sapporo-furano-area-pass">JR 札幌-富良野区域铁路周游券</Link>（4 天 ¥11,000，全年销售）可乘坐到旭川、美瑛与富良野；机场交通见<Link href="/zh-cn/guides/transport/new-chitose-airport-to-sapporo">新千岁机场到札幌</Link>。
           </p>
         </section>
 
@@ -406,7 +406,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>跟团还是坐火车</span>
           <h2 className={styles.sectionTitle}>冬天参加一日游还是坐火车？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            小樽坐火车，青池参加一日游。只去动物园的话，早点出发坐 JR 和巴士就能往返；再加上亮灯的青池，就要在天黑后、结冰的路上换乘 3 次。
+            小樽坐火车，青池参加一日游。只去动物园的话，早点出发坐 JR 和巴士就能往返；再加上青池夜间点灯，就需要换乘 3 次，还要在天黑后走结冰的路面。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -446,7 +446,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>付款之前</span>
           <h2 className={styles.sectionTitle}>预订冬季一日游前要确认什么？</h2>
           <p className={styles.bodyText}>
-            产品页面上的三项：<strong>天气条款</strong>（下雪可能让巴士延误或调换景点）、<strong>取消期限</strong>，以及<strong>包含内容</strong>。冬季旭山产品包含动物园门票，在动物园吃午餐则需自费。不要排在北海道的最后一天：如果因雪取消或缩短，就没有其他日子可以改。
+            产品页面上的三项：<strong>恶劣天气相关条款</strong>（降雪可能导致巴士延误或行程景点调整）、<strong>取消期限</strong>，以及<strong>包含内容</strong>。冬季旭山产品包含动物园门票，在动物园吃午餐则需自费。不要排在北海道的最后一天：如果因雪取消或缩短，就没有其他日子可以改。
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
             包含雪地摩托吗？
@@ -465,7 +465,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
         </section>
 
         <KlookTripPrep
-          label="同一趟旅行要订的"
+          label="同一趟旅行的其他预订"
           heading="北海道冬季一日游之外还要订什么"
           intro="行程本身、集合地点附近的住宿、坐火车时的周游券、机场交通与上网套餐。Klook 价格随日期变化，请按出行日期打开产品页面查看。"
           items={tripPrep}
@@ -505,7 +505,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener">snowfes.com</a>、
             <a href="https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/generalinformation/d052849.html" target="_blank" rel="noopener">旭山动物园门票</a>、
             <a href="https://www.biei-hokkaido.jp/ja/27188/" target="_blank" rel="noopener">biei-hokkaido.jp</a>、
-            <a href="https://hyoutou-special.asia/" target="_blank" rel="noopener">hyoutou-special.asia</a>。雪祭周的安排见<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>。
+            <a href="https://hyoutou-special.asia/" target="_blank" rel="noopener">hyoutou-special.asia</a>。雪祭期间的安排见<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌雪祭攻略</Link>。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -524,7 +524,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             冬季一日游适合带孩子吗？
           </h3>
           <p className={styles.bodyText}>
-            适合，但要穿够保暖衣物：动物园初中生及以下免费入园，小樽与雪上乐园行程的车程最短。旭山与青池行程时间长、天黑后才结束，更适合大一点的孩子。
+            适合，但要穿够保暖衣物：动物园初中生及以下免费入园，小樽与雪上乐园行程的车程最短。旭山与青池行程时间长、天黑后才结束，更适合年龄稍大的孩子。
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
             穿什么？
@@ -540,7 +540,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
           areas={[sapporoSnowFestivalStayAreas[0], sapporoSnowFestivalStayAreas[1], sapporoSnowFestivalStayAreas[2]].map((item, i) =>
             withKlookLocale(item, LOCALE, ([
               { area: "札幌站", why: "到大通一站地铁或走有遮蔽的路，新千岁来的快速 Airport 也停这里。2 月的八天里，这比任何景观都重要，因为住在这里能在会场之间回到室内。" },
-              { area: "薄野", why: "门外的街道就是冰雕会场：薄野会场沿站前通南 4 到南 6 条，亮灯到 23:00，晚场看完走回去就好，不用赶末班地铁。" },
+              { area: "薄野", why: "门外的街道就是冰雕会场：薄野会场沿站前通南 4 到南 6 条，亮灯到 23:00，晚上看完冰雕后步行回酒店即可，不用赶末班地铁。" },
               { area: "小樽站", why: "札幌订满时的备选，本身也是目的地：小樽坐 JR 函馆本线快速 Airport 33 到 41 分钟，同样在 2 月举办小樽雪灯之路。" },
             ] as Partial<typeof item>[])[i]),
           )}
@@ -588,7 +588,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             }),
             withKlookLocale(asahiyamaBieiHighlightsTour, LOCALE, {
               title: "札幌出发旭山动物园、美瑛青池与精灵露台一日游",
-              desc: "从札幌到旭山动物园、美瑛青池与精灵露台的一日巴士，有多条线路销售，冬季可另付费加购雪地摩托",
+              desc: "从札幌到旭山动物园、美瑛青池与精灵露台的一日巴士，提供多条路线，冬季可另付费加购雪地摩托",
             }),
             withKlookLocale(otaruSnowParkDayTour, LOCALE, {
               title: "小樽、白色恋人公园与雪上乐园一日游",
@@ -596,7 +596,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
             }),
             withKlookLocale(yoichiOtaruWalkingTour, LOCALE, {
               title: "札幌出发余市与小樽步行一日游",
-              desc: "有英语助理随行的小团，坐火车和巴士：Nikka 余市蒸馏所、清酒酒厂与小樽运河游船，步行约 4 公里",
+              desc: "有英语服务人员陪同的小团，坐火车和巴士：Nikka 余市蒸馏所、清酒酿酒厂与小樽运河游船，步行约 4 公里",
             }),
             withKlookLocale(sapporoKokusaiOtaruDayTour, LOCALE, {
               title: "札幌国际滑雪场滑雪或玩雪与小樽观光",

@@ -100,19 +100,19 @@ const questionSections = [
     id: "faster",
     q: "到大阪搭 HARUKA 還是 Rapi:t 比較快？",
     a: "要看您去大阪的哪一區。往難波，Rapi:t 是最快的列車，最快 34 分鐘（南海機場急行約 45 分鐘）。往天王寺、大阪站（梅田）與新大阪，HARUKA 是直達列車，分別約 30、45 與 50 分鐘。",
-    more: "HARUKA 不停難波，Rapi:t 也不到梅田或新大阪，中途轉車就會把省下的時間用掉。請選擇在離飯店最近的車站下車的列車。",
+    more: "HARUKA 不停難波，Rapi:t 也不到梅田或新大阪，中途轉車會抵銷原本節省的時間。請選擇在離飯店最近的車站下車的列車。",
   },
   {
     id: "kyoto",
     q: "從關西機場到京都最快的列車是 HARUKA 還是南海？",
     a: "是 JR HARUKA。從關西機場直達京都站約 75 分鐘，使用 HARUKA 單程票成人 ¥2,700，也可使用 JR Pass 或 JR 關西地區鐵路周遊券搭乘。南海 Rapi:t 只到難波，不到京都，至少要轉車一次。",
-    more: "JR 西日本表示 HARUKA 單程票無法在日本境內購買，適用於持外國護照、以「短期滯在」身分入境的旅客，請在出發前備妥。使用此票無法在中途車站下車。",
+    more: "JR 西日本表示 HARUKA 單程票無法在日本境內購買，適用於持外國護照、以「短期滯在」身分入境的旅客，請在出發前備妥。使用此車票不得中途出站。",
   },
   {
     id: "airport-express",
     q: "去難波搭南海 Rapi:t 還是機場急行？",
     a: "想要指定席又要最快（最快 34 分鐘），請搭 Rapi:t；不想多付特急費用，請搭南海機場急行，只需普通車票，約 45 分鐘。",
-    more: "搭 Rapi:t 除了車資還要加付特急費用：一般席 ¥700、超級座席（Super Seat）¥910；南海的 Rapi:t 數位車票把兩者合併為 ¥1,410（超級座席 ¥1,590）。兩者都行駛於關西機場與難波之間，都無法使用 JR Pass。",
+    more: "搭 Rapi:t 除了車資還要加付特急費用：一般席 ¥700、超級座席（Super Seat）¥910；南海的 Rapi:t 數位車票已包含車資與特急費用，票價為 ¥1,410（超級座席 ¥1,590）。兩者都行駛於關西機場與難波之間，都無法使用 JR Pass。",
   },
   {
     id: "cheaper",
@@ -123,14 +123,14 @@ const questionSections = [
   {
     id: "jr-pass",
     q: "JR Pass 可以搭 HARUKA 嗎？",
-    a: "可以。HARUKA 是 JR 西日本的特急列車，JAPAN RAIL PASS 官方網站寫明周遊券可搭乘特急列車。Rapi:t 行駛於南海私鐵，因此無法使用 JR Pass。",
+    a: "可以。HARUKA 是 JR 西日本的特急列車，JAPAN RAIL PASS 官方網站寫明周遊券可搭乘特急列車。Rapi:t 由南海電鐵營運，因此無法使用 JR Pass。",
     more: "JR 西日本的 JR 關西地區鐵路周遊券也可搭 HARUKA 的自由席，並可劃指定席最多 2 次。關西機場站的售票櫃檯營業時間為上午 5:30 至晚上 11:00。",
   },
   {
     id: "rapit-seats",
     q: "搭 Rapi:t 需要劃位嗎？",
-    a: "需要。Rapi:t 全車皆為指定席，每位乘客除了車資，還需要指定班次的特急券。南海的 Rapi:t 數位車票把兩者合在一起，僅限所選的一個日期使用。",
-    more: "南海規定未使用的數位車票可在列車發車前 5 分鐘為止於系統內退票。一般席在 1 至 4 號車廂，超級座席在 5、6 號車廂，兩者抵達時間相同。",
+    a: "需要。Rapi:t 全車皆為指定席，每位乘客除了車資，還需要指定班次的特急券。南海的 Rapi:t 數位車票把兩者合在一起，僅限所選日期當天使用。",
+    more: "南海規定未使用的數位車票最晚可於列車發車前 5 分鐘在系統內退票。一般席在 1 至 4 號車廂，超級座席在 5、6 號車廂，兩種座位的車程相同。",
   },
 ];
 
@@ -185,7 +185,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "京都站周邊飯店",
     ctaLabel: "在 Klook 查看京都站飯店 →",
     url: klookFor(kyotoStayAreas[0].url, LOCALE),
-    why: "京都站是 HARUKA 的終點站，從機場坐同一個座位約 75 分鐘。",
+    why: "京都站是 HARUKA 的終點站，從機場直達約 75 分鐘，無須轉車。",
   },
   {
     label: "Klook 日本 eSIM",
@@ -196,7 +196,7 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(luggageDeliveryCards.harukaVsRapit, LOCALE, {
     label: "行李配送（大阪、京都飯店 ⇔ 關西機場）",
     ctaLabel: "查看飯店到關西機場的行李配送 →",
-    why: "HARUKA 和 Rapi:t 都幫不上月台與飯店之間的那段路。從大阪或京都的飯店寄出，行李會在關西機場等您領取；請在商品頁面確認您的飯店是否在服務範圍內。",
+    why: "搭乘 HARUKA 或 Rapi:t 後，從車站到飯店仍須自行搬運行李。從大阪或京都的飯店寄出，抵達關西機場後即可領取行李；請在商品頁面確認您的飯店是否在服務範圍內。",
     guide: { href: "/guides/transport/japan-luggage-delivery", label: "日本行李配送攻略（英文）→" },
   }),
 ];
@@ -233,7 +233,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
             {H1_REST}
           </h1>
           <p className={styles.heroSubtitle}>
-            一種開往難波，另一種開往天王寺、梅田、新大阪與京都。選哪一種，取決於您住在哪裡。
+            一種開往難波，另一種開往天王寺、梅田、新大阪與京都。該搭哪一種，取決於您的住宿地點。
           </p>
           <div className={styles.heroBadges}>
             {[`票價 ${CHECKED}確認`, "依目的地比較", "JR Pass 規定"].map((t) => (
@@ -249,7 +249,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>去京都搭 HARUKA，去難波搭南海 Rapi:t。</strong>JR HARUKA 從關西機場直達京都約 75 分鐘，使用 JR 西日本的 HARUKA 單程票 ¥2,700；南海 Rapi:t 使用南海的 Rapi:t 數位車票 ¥1,410，最快 34 分鐘抵達難波。<strong>去新大阪與梅田（大阪站）</strong>同樣是 HARUKA 直達，分別約 50 與 45 分鐘，票價都是 ¥1,900；JR Pass 可搭 HARUKA，但不能搭 Rapi:t。成人票價於{C01_CHECKED}在 JR 西日本與南海官網重新確認；車程時間依關西機場與南海的資料，{CHECKED}確認。
+          <strong>去京都搭 HARUKA，去難波搭南海 Rapi:t。</strong>JR HARUKA 從關西機場直達京都約 75 分鐘，使用 JR 西日本的 HARUKA 單程票 ¥2,700；搭乘南海 Rapi:t，使用 Rapi:t 數位車票為 ¥1,410，最快 34 分鐘抵達難波。<strong>去新大阪與梅田（大阪站）</strong>同樣是 HARUKA 直達，分別約 50 與 45 分鐘，票價都是 ¥1,900；JR Pass 可搭 HARUKA，但不能搭 Rapi:t。成人票價於{C01_CHECKED}在 JR 西日本與南海官網重新確認；車程時間依關西機場與南海的資料，{CHECKED}確認。
         </p>
 
         <div className={styles.verdictBox}>
@@ -283,7 +283,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
           <span className={styles.sectionLabel}>依目的地</span>
           <h2 className={styles.sectionTitle}>HARUKA 與 Rapi:t 依目的地比較</h2>
           <p className={styles.bodyText}>
-            表中每個車站都只有其中一種列車直達，找到飯店所在的車站，就知道該搭哪一種。
+            表中每個車站都只有其中一種列車直達，找到離飯店最近的車站，就知道該搭哪一種。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -316,7 +316,7 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            HARUKA 票價：JR 西日本的 HARUKA 單程票，適用於持外國護照、以「短期滯在」身分入境的旅客，2026 年 11 月 1 日起售出的車票調整價格。Rapi:t 票價：南海的 Rapi:t 數位車票（一般席；括號內為超級座席）。HARUKA 車程與班距：關西機場（班距於{FREQ_CHECKED}確認）；Rapi:t 車程：南海。周遊券適用範圍：JR 西日本與 JAPAN RAIL PASS 官方網站。JR 西日本的車票頁面沒有列出 ICOCA &amp; HARUKA 套票；目前外國旅客的 HARUKA 優惠車票是 HARUKA 單程票，ICOCA 卡須在車站另外購買。HARUKA 的一般票價與南海的普通車資，在確認的頁面上都沒有公布，因此未列出。
+            HARUKA 票價：JR 西日本的 HARUKA 單程票，適用於持外國護照、以「短期滯在」身分入境的旅客，2026 年 11 月 1 日起售出的車票調整價格。Rapi:t 票價：南海的 Rapi:t 數位車票（一般席；括號內為超級座席）。HARUKA 車程與班距：關西機場（班距於{FREQ_CHECKED}確認）；Rapi:t 車程：南海。周遊券適用範圍：JR 西日本與 JAPAN RAIL PASS 官方網站。JR 西日本的車票頁面沒有列出 ICOCA &amp; HARUKA 套票；目前外國旅客的 HARUKA 優惠車票是 HARUKA 單程票，ICOCA 卡須在車站另外購買。HARUKA 的一般票價與南海的普通車資，在本次查閱的頁面中皆未公布，因此未列出。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             最後確認：2026-12-05；{HARUKA_SRC}；{RAPIT_SRC}；https://www.nankai.co.jp/en_railway/access-timetable
@@ -338,12 +338,12 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
             <p className={styles.bodyText}>{s.more}</p>
             {s.id === "jr-pass" && (
               <p className={styles.bodyText}>
-                如果同幾天也要搭 JR 去京都、奈良或姬路，請把<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>和按區間單獨購票的費用比較。到了市區，兩種機場列車都不適用<Link href="/zh-tw/guides/transport/osaka-metro-pass" style={linkStyle}>大阪地鐵一日券</Link>，這張票從搭上地鐵才開始使用。
+                如果這幾天也要搭 JR 去京都、奈良或姬路，請把<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>和按區間單獨購票的費用比較。到了市區，兩種機場列車都不適用<Link href="/zh-tw/guides/transport/osaka-metro-pass" style={linkStyle}>大阪地鐵一日券</Link>，這張票從搭上地鐵才開始使用。
               </p>
             )}
             {s.id === "kyoto" && (
               <p className={styles.bodyText}>
-                HARUKA 的終點站是京都站，所以<Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>京都住宿區域攻略（英文）</Link>建議短天數的行程先考慮京都站周邊。要分住兩座城市的話，<Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>大阪與京都 3 天行程（英文）</Link>排好了兩地之間的每一天。抵達當天就去京都的話，1 日版<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>與 HARUKA 到京都的單程票同為 ¥2,700，而且可搭 HARUKA。從京都站前往各主要景點的列車或巴士，以及 ¥230 的巴士車資，請見<Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>。
+                HARUKA 的終點站是京都站，所以<Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>京都住宿區域攻略（英文）</Link>建議停留天數較短的旅客優先考慮京都站周邊。要分住兩座城市的話，<Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>大阪與京都 3 天行程（英文）</Link>提供大阪與京都兩地的每日行程安排。抵達當天就去京都的話，1 日版<Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>與 HARUKA 到京都的單程票同為 ¥2,700，而且可搭 HARUKA。從京都站前往各主要景點的列車或巴士，以及 ¥230 的巴士車資，請見<Link href="/guides/transport/kyoto-transportation" style={linkStyle}>京都交通攻略（英文）</Link>。
               </p>
             )}
             {s.id === "faster" && (
