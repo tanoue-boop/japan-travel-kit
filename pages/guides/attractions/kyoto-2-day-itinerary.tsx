@@ -783,7 +783,10 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             and the <Link href="/guides/attractions/fushimi-inari-tour">Fushimi Inari tour guide</Link>. To see the
             grove without walking it, an{" "}
             <Link href="/guides/attractions/arashiyama-rickshaw-tour">Arashiyama rickshaw tour</Link> from Togetsukyo
-            needs no booking and runs from ¥10,000 for two for 30 minutes.
+            needs no booking and runs from ¥10,000 for two for 30 minutes. To dress for the grove, four shops in
+            the{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> comparison have Arashiyama stores,
+            from ¥2,980 plus tax at Okamoto or ¥3,680 plus tax with hair at Waraku.
           </p>
           <p className={styles.bodyText}>
             If the Day 2 evening ends back at Kyoto Station, teamLab Biovortex Kyoto is seven minutes&apos; walk

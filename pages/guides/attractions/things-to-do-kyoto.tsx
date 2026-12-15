@@ -322,7 +322,11 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
             torii gates winding up a wooded mountain. It&apos;s free and open 24 hours, so go early or after dark
             to beat the crowds along the Senbon Torii. Across town, <strong>Kiyomizu-dera</strong> is a
             UNESCO-listed temple famous for its great wooden terrace projecting over the hillside, with sweeping
-            views back across the city and atmospheric lanes leading up to the gate.
+            views back across the city and atmospheric lanes leading up to the gate. To walk those lanes in a kimono,
+            the{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>Kyoto kimono rental</Link>{" "}
+            guide sorts the shops by area: from ¥2,980 plus tax at Okamoto on the slopes, or ¥3,300 online with a
+            hair set at wargo, back by 17:30.
           </p>
         </section>
 

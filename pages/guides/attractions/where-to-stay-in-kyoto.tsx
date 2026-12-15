@@ -506,6 +506,11 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             <Link href="/guides/transport/tokyo-to-kyoto">Tokyo to Kyoto guide</Link> covers which train and
             which seat.
           </p>
+          <p className={styles.bodyText}>
+            Renting a kimono for the day works from either base: five{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental</Link> shops have a Kyoto Station store, and
+            most of the rest are in Gion and Kiyomizu.
+          </p>
         </section>
 
         <section className={styles.bodySection}>

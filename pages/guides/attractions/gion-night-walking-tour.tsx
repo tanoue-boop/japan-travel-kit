@@ -711,7 +711,10 @@ export default function GionNightWalkingTourPage({ updated }: { updated: PageUpd
             <KlookLink href={kyotoKimonoAiwafukuGion.url} target="_blank" rel="sponsored nofollow noopener" style={linkStyle}>
               Aiwafuku Gion Shijo store
             </KlookLink>{" "}
-            lists itself two minutes from Hanamikoji and Shirakawa.
+            lists itself two minutes from Hanamikoji and Shirakawa. For the latest same-day return, Kyokomachi by
+            Kiyomizu-dera takes kimono back until 18:00; the{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>kimono rental in Kyoto</Link> area table has every
+            shop&apos;s deadline.
           </p>
           <p className={styles.bodyText}>
             <strong>Next morning.</strong> Fushimi Inari and Arashiyama both suit an early start after a late

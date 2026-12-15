@@ -231,7 +231,7 @@ const relatedGuides = [
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/kyoto-3-day-itinerary", title: "Kyoto 3 Day Itinerary (2026): Day by Day, and What to Book" },
   { href: "/guides/attractions/fushimi-inari-tour", title: "Fushimi Inari Tour 2026: Hike Time, Hours & Best Time" },
-  { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: Prices by Shop, Near Kyoto Station" },
+  { href: "/guides/attractions/kyoto-kimono-rental", title: "Kimono Rental Kyoto 2026: 8 Shops, Prices & Kyoto Station" },
   { href: "/guides/transport/kyoto-transportation", title: "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360" },
 ];
 
@@ -641,7 +641,10 @@ export default function ArashiyamaBambooForestTourPage({ updated }: { updated: P
             and everything here is outdoors except the temple halls. If you want a kimono, dress in Arashiyama
             so the walk starts at the shop rather than on a train. Our{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental guide</Link> compares shop
-            prices, including Rikawafuku&apos;s Arashiyama store 3 minutes from Randen Arashiyama Station.
+            prices, including Rikawafuku&apos;s Arashiyama store 3 minutes from Randen Arashiyama Station. Waraku,
+            Okamoto and Aiwafuku also dress in Arashiyama; the{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">kimono rental in Kyoto</Link> area table lists Waraku at ¥3,680 plus
+            tax with hair and a 17:30 return.
           </p>
           <p className={styles.bodyText}>
             Two rules matter in the grove. Do not mark the bamboo: Kyoto&apos;s tourism site reports that

@@ -565,7 +565,9 @@ export default function Kyoto1DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             Only three things, and none of them is a temple. The Sagano Romantic Train is a reserved car and seat at
             ¥880 one way, and it does not run from 30 December 2026 to 28 February 2027 (from 1 March 2027 a seat costs
-            ¥1,500). A kimono dressing slot is an appointment. A guided walk is optional: Fushimi Inari in the morning or
+            ¥1,500). A kimono dressing slot is an appointment:{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental</Link> starts at ¥3,300 online with a hair set, back by
+            17:30 at most shops. A guided walk is optional: Fushimi Inari in the morning or
             Gion in the evening. Kiyomizu-dera, Fushimi Inari, Yasaka Shrine, the bamboo grove and Tenryu-ji are all
             walk-up. Nijo Castle sells at the gate as well; only its Honmaru Palace is by reservation.
           </p>

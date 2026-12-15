@@ -698,7 +698,9 @@ export default function FushimiInariTourPage({ updated }: { updated: PageUpdated
             Going in a kimono? Keep to the lower gates and check your return time. Our{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>kimono rental in Kyoto</Link>{" "}
             guide compares eight shops by price, English and return time; Okamoto also has a Fushimi Inari Shop near JR Inari
-            Station.
+            Station. Dressing by the station instead,{" "}
+            <Link href="/guides/attractions/kyoto-kimono-rental" style={linkStyle}>Kyoto kimono rental</Link> at wargo in Kyoto Tower is
+            ¥3,300 online with a hair set, two stops from Inari on the JR Nara Line.
           </p>
         </section>
 
