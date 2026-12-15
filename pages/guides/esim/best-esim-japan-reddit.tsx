@@ -944,7 +944,7 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
             slowing to 1 Mbps after 3 GB a day; Klook runs per-day plans on SoftBank 5G and total-data plans on IIJ (docomo),
             with unlimited at 10 GB a day before 128 kbps, and its price changes by date. Both are data only. For the
             Airalo plan list in full, see the{" "}
-            <Link href="/guides/esim/airalo-japan-review" className={tools.inlineLink}>Airalo Japan review</Link>.
+            <Link href="/guides/esim/airalo-japan-review" className={tools.inlineLink}>Airalo Japan eSIM review</Link>.
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">

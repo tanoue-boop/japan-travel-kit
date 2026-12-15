@@ -1031,7 +1031,8 @@ export default function JapanEsimDataPlansPage({ updated }: { updated: PageUpdat
           </p>
           <p className={styles.bodyText}>
             Every unlimited plan publishes a threshold, and they are not the same threshold. Airalo runs at full
-            speed to 3 GB a day, then 1 Mbps until the 24-hour reset. eSIM Go&apos;s Premium Unlimited gives 30 GB
+            speed to 3 GB a day, then 1 Mbps until the 24-hour reset (which Airalo plan fits which trip is in the{" "}
+            <Link href="/guides/esim/airalo-japan-review">Airalo Japan eSIM review</Link>). eSIM Go&apos;s Premium Unlimited gives 30 GB
             over 5 days, 60 GB over 10 or 90 GB over 15 before the speed is reduced. Sakura Mobile&apos;s unlimited
             plan is unlimited on the device but caps the hotspot at 2–30 GB depending on plan length. The Klook
             listing&apos;s unlimited tier runs 10 GB a day at full speed, then 128 kbps. Thresholds read{" "}

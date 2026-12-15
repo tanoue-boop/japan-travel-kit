@@ -760,7 +760,9 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
           <p className={styles.bodyText}>
             What that buys is set by the fair-use terms. The data never stops on these plans, but the full speed usually does:
             eSIM Go slows after 1 GB per 24 hours, Simbye after 2 GB a day and Airalo after 3 GB a day, the last two to
-            1 Mbps, with Airalo&apos;s day counted from when you activated the eSIM, not midnight. Klook eSIM runs to
+            1 Mbps, with Airalo&apos;s day counted from when you activated the eSIM, not midnight (whether the{" "}
+            <Link href="/guides/esim/airalo-japan-review">Airalo eSIM for Japan</Link> is worth it at that cap, for 7 and 14
+            days, is answered in its review). Klook eSIM runs to
             10 GB a day before dropping to 128 kbps, and Ubigi gives 30 GB (15 days) or 60 GB (30 days) for the whole
             plan, then 2 Mbps.
           </p>

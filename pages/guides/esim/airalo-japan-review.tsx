@@ -28,6 +28,17 @@ import { esimProductJsonLd } from "../../../lib/esim-picks";
 import { EsimCtaTop } from "../../../components/EsimCta";
 import EsimPromoLine from "../../../components/EsimPromoLine";
 import { isEsimPromoLive } from "../../../lib/esim-verdict";
+import JwCouponNote from "../../../components/JwCouponNote";
+import {
+  JW_ESIM_4G_FIXED,
+  JW_ESIM_4G_UNLIMITED,
+  JW_ESIM_5G_FIXED,
+  JW_ESIM_5G_UNLIMITED,
+  JW_ESIM_PLANS_URL,
+  JW_ESIM_RECHECKED,
+  JW_ESIM_SRC,
+  JW_REL,
+} from "../../../lib/japan-wireless";
 
 const ROUTE = "/guides/esim/airalo-japan-review";
 const TAG = pageTag(ROUTE);
@@ -35,13 +46,28 @@ const TAG = pageTag(ROUTE);
 const PLACEMENT = ESIM_PLACEMENT.brandCompare;
 
 // All prices below are read from data/esim-prices.json, the same file as the price tracker
-// (refreshed daily). Airalo's were also read on its own Japan page on 23 Nov 2026 and matched.
+// (refreshed daily). Re-read 15 Dec 2026 (task jtk-20261215-R03, scripts in .r1215-03tmp/):
+// - airalo.com/japan-esim?currency=USD (node fetch, Nuxt payload): all 17 Moshi Moshi prices equal
+//   the price file of 14 Dec; operator "Moshi Moshi", networks Softbank / KDDI / Rakuten, each "5G";
+//   "5G Data-only eSIM"; unlimited plans "Full speed up to 3 GB/day, then slower speeds. Resets
+//   every 24 hours."; "Covers all of Japan, including Okinawa and Hokkaido."
+// - airalo.com/asia-esim?currency=USD (node fetch answered 429; read with Playwright): Asialink,
+//   Discover, Discover unlimited and Discover+ packages below, Japan in each one's country list; the
+//   page lists no Japanese network for them. Discover+: "This eSIM includes a +1 (US-based) phone
+//   number"; the other three are plan_type "data".
+// - Airalo help centre, "Can I use tethering (Personal Hotspot)?": "Yes ... as long as it is
+//   supported by your device and the network."
+// - simbye.com/products/esim-japan.js: all nine variant prices equal the price file of 14 Dec.
 const pricesCheckedAt = pricesCheckedLabel();
 const FROM = priceFromLabel("airalo");
 const UNLIMITED = unlimitedFromLabel("airalo", 7);
 const AIRALO_OFFICIAL_URL = "https://www.airalo.com/japan-esim";
-const AIRALO_READ_ON = "23 Nov 2026";
-const LAST_CHECKED = "2026-11-23";
+const AIRALO_ASIA_URL = "https://www.airalo.com/asia-esim";
+const AIRALO_GLOBAL_URL = "https://www.airalo.com/global-esim";
+const AIRALO_HOTSPOT_URL =
+  "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/can-i-use-tethering-personal-hotspot/5XTAX1X7HR0B";
+const AIRALO_READ_ON = "15 Dec 2026";
+const LAST_CHECKED = "2026-12-15";
 
 const A_FROM = cheapestPlan("airalo");
 const A_5GB = cheapestAtLeastGb("airalo", 5);
@@ -55,57 +81,138 @@ function cheapestFor(id: EsimProviderId, days: number, gb: number | null): EsimP
   return plans.reduce<EsimPlan | null>((a, b) => (!a || b.priceUsd < a.priceUsd ? b : a), null);
 }
 
-const COMPARED: { id: EsimProviderId; name: string }[] = [
-  { id: "airalo", name: "Airalo" },
-  { id: "simbye", name: "Simbye" },
-  { id: "sakura", name: "Sakura Mobile" },
+/** One cell of the 7- / 14-day table: list price, plan, and the daily speed rule on unlimited plans. */
+type Cell = { usd: number; name: string; codeUsd?: number; cap?: string } | null;
+
+function esimCell(id: EsimProviderId, days: number, gb: number | null): Cell {
+  const p = cheapestFor(id, days, gb);
+  if (!p) return null;
+  const cap = !p.unlimited
+    ? undefined
+    : id === "airalo"
+      ? "full speed to 3 GB a day, then slower"
+      : "full speed to 2 GB a day, then 1 Mbps";
+  return { usd: p.priceUsd, name: p.name, codeUsd: p.discountedUsd, cap };
+}
+
+/** Cheapest Japan Wireless eSIM lasting `days` with `gb` GB (null = an unlimited plan). */
+function jwCell(days: number, gb: number | null): Cell {
+  const all = [
+    ...JW_ESIM_4G_FIXED.map((p) => ({ usd: p.usd, days: p.days, name: `4G LTE ${p.gb} GB / ${p.days} days`, cover: p.gb, unl: false, cap: undefined as string | undefined })),
+    ...JW_ESIM_5G_FIXED.map((p) => ({ usd: p.usd, days: p.days, name: `5G ${p.gb} GB / ${p.days} days`, cover: p.gb, unl: false, cap: undefined as string | undefined })),
+    ...JW_ESIM_4G_UNLIMITED.map((p) => ({ usd: p.usd, days: p.days, name: `4G LTE Unlimited / ${p.days} days`, cover: 3 * p.days, unl: true, cap: "full speed to 3 GB a day, then 256 kbps" })),
+    ...JW_ESIM_5G_UNLIMITED.map((p) => ({ usd: p.usd, days: p.days, name: `5G Unlimited / ${p.days} days`, cover: Infinity, unl: true, cap: "no daily cutoff (fair-usage policy)" })),
+  ];
+  const best = all
+    .filter((p) => p.days >= days && (gb === null ? p.unl : p.cover >= gb))
+    .sort((a, b) => a.usd - b.usd)[0];
+  return best ? { usd: best.usd, name: best.name, cap: best.cap } : null;
+}
+
+/** The 7- and 14-day trips the task asked for, at a gigabyte a day, plus unlimited. */
+const TRIPS: { label: string; days: number; gb: number | null }[] = [
+  { label: "7 days, 7 GB (1 GB a day)", days: 7, gb: 7 },
+  { label: "14 days, 14 GB (1 GB a day)", days: 14, gb: 14 },
+  { label: "7 days, unlimited", days: 7, gb: null },
+  { label: "14 days, unlimited", days: 14, gb: null },
 ];
 
-const BANDS: { label: string; days: number; gb: number | null }[] = [
-  { label: "3 GB, 7 days", days: 7, gb: 3 },
-  { label: "5 GB, 7 days", days: 7, gb: 5 },
-  { label: "10 GB, 15 days", days: 15, gb: 10 },
-  { label: "20 GB, 30 days", days: 30, gb: 20 },
-  { label: "Unlimited, 7 days", days: 7, gb: null },
+type ColKey = "airalo" | "simbye" | "jw";
+const COLS: { key: ColKey; name: string }[] = [
+  { key: "airalo", name: "Airalo" },
+  { key: "simbye", name: "Simbye" },
+  { key: "jw", name: "Japan Wireless eSIM" },
 ];
+const COL_NAME: Record<ColKey, string> = { airalo: "Airalo", simbye: "Simbye", jw: "Japan Wireless eSIM" };
 
-const compareRows = BANDS.map((band) => {
-  const cells = COMPARED.map((c) => ({ ...c, plan: cheapestFor(c.id, band.days, band.gb) }));
-  let winner: (typeof cells)[number] | null = null;
-  for (const c of cells) if (c.plan && (!winner || c.plan.priceUsd < winner.plan!.priceUsd)) winner = c;
-  return { ...band, cells, winner };
+const compareRows = TRIPS.map((t) => {
+  const cells: Record<ColKey, Cell> = {
+    airalo: esimCell("airalo", t.days, t.gb),
+    simbye: esimCell("simbye", t.days, t.gb),
+    jw: jwCell(t.days, t.gb),
+  };
+  let winner: ColKey | null = null;
+  for (const c of COLS) {
+    const cell = cells[c.key];
+    if (cell && (!winner || cell.usd < cells[winner]!.usd)) winner = c.key;
+  }
+  return { ...t, cells, winner };
 });
+const [R7, R14, U7, U14] = compareRows;
 
-const simbyeCheaperRows = compareRows.filter((r) => {
-  const a = r.cells.find((c) => c.id === "airalo")?.plan;
-  const s = r.cells.find((c) => c.id === "simbye")?.plan;
-  return a && s && s.priceUsd < a.priceUsd;
-}).length;
+const simbyeCheaperRows = compareRows.filter(
+  (r) => r.cells.airalo && r.cells.simbye && r.cells.simbye.usd < r.cells.airalo.usd
+).length;
 
-/** "Simbye in all 5 rows" or "Simbye in 4 of 5 rows, Airalo in 1". */
+/** "Simbye in all 4 rows" or "Simbye in 3 of 4 rows, Airalo in 1". */
 function winnerSummary(): string {
   const counts = new Map<string, number>();
-  for (const r of compareRows) if (r.winner) counts.set(r.winner.name, (counts.get(r.winner.name) ?? 0) + 1);
+  for (const r of compareRows) if (r.winner) counts.set(COL_NAME[r.winner], (counts.get(COL_NAME[r.winner]) ?? 0) + 1);
   const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   if (sorted.length === 1) return `${sorted[0][0]} in all ${compareRows.length} rows`;
   return sorted.map(([n, c], i) => (i === 0 ? `${n} in ${c} of ${compareRows.length} rows` : `${n} in ${c}`)).join(", ");
 }
 
-/** The cheapest of the three priced providers for a plan picker, e.g. unlimited for 7 days. */
-function cheapestOfThree(pick: (id: EsimProviderId) => EsimPlan | null): { name: string; plan: EsimPlan } | null {
-  let best: { name: string; plan: EsimPlan } | null = null;
-  for (const c of COMPARED) {
-    const plan = pick(c.id);
-    if (plan && (!best || plan.priceUsd < best.plan.priceUsd)) best = { name: c.name, plan };
-  }
-  return best;
-}
-const UNL7_BEST = cheapestOfThree((id) => cheapestUnlimited(id, 7));
-const LOWEST = cheapestOfThree((id) => cheapestPlan(id));
+const usd = (c: Cell): string => (c ? formatUsd(c.usd) : "—");
 
-function priceWithCode(plan: EsimPlan): string {
-  return plan.discountedUsd ? `${formatUsd(plan.priceUsd)} (${formatUsd(plan.discountedUsd)} with code)` : formatUsd(plan.priceUsd);
+/** A Moshi Moshi (Airalo Japan) plan from the price file: gb null = unlimited. */
+function mm(gb: number | null, days: number): EsimPlan | undefined {
+  return getProvider("airalo").plans.find((p) => p.days === days && (gb === null ? p.unlimited : !p.unlimited && p.gb === gb));
 }
+const mmUsd = (gb: number | null, days: number): string => {
+  const p = mm(gb, days);
+  return p ? formatUsd(p.priceUsd) : "—";
+};
+const mmList = (pairs: [number, number][]): string =>
+  pairs.map(([gb, days]) => `${gb} GB / ${days} days ${mmUsd(gb, days)}`).join(" · ");
+
+/** Airalo's eSIMs that work in Japan, read on its Japan and Asia pages on 15 Dec 2026 (USD). */
+const AIRALO_LINES: {
+  name: string;
+  where: string;
+  fixed: string;
+  unlimited: string;
+  networks: string;
+  fiveG: string;
+  phone: string;
+}[] = [
+  {
+    name: "Moshi Moshi",
+    where: "Japan only (all of Japan, including Okinawa and Hokkaido)",
+    fixed: mmList([[1, 3], [3, 7], [5, 7], [10, 7], [10, 15], [20, 30], [50, 30]]),
+    unlimited: `7 days ${mmUsd(null, 7)} · 15 days ${mmUsd(null, 15)} · 30 days ${mmUsd(null, 30)}; full speed to 3 GB a day`,
+    networks: "SoftBank (primary), KDDI, Rakuten",
+    fiveG: "Yes, 5G on all three",
+    phone: "No, data only",
+  },
+  {
+    name: "Asialink",
+    where: "Asia regional eSIM; Japan is one of its countries",
+    fixed: "3 GB / 3 days $6.00 · 5 GB / 7 days $10.00 · 10 GB / 15 days $17.00 · 20 GB / 30 days $32.00 · 50 GB / 30 days $50.00 · 20 GB / 90 days $36.00",
+    unlimited: "7 days $23.00 · 15 days $42.00 · 30 days $65.00; full speed to 3 GB a day",
+    networks: "Not listed on Airalo's Asia page",
+    fiveG: "Not stated",
+    phone: "No, data only",
+  },
+  {
+    name: "Discover",
+    where: "Global eSIM; Japan included",
+    fixed: "1 GB / 7 days $5.00 · 3 GB / 7 days $10.00 · 5 GB / 15 days $17.00 · 10 GB / 30 days $25.00",
+    unlimited: "7 days $30.00 · 15 days $50.00 · 30 days $80.00; full speed to 3 GB a day",
+    networks: "Not listed",
+    fiveG: "Not stated",
+    phone: "No, data only",
+  },
+  {
+    name: "Discover+",
+    where: "Global eSIM with minutes and SMS; Japan included",
+    fixed: "1 GB + 10 min + 10 SMS / 7 days $9.00 · 2 GB + 20 min + 20 SMS / 15 days $17.00 · 3 GB + 30 min + 30 SMS / 30 days $36.00",
+    unlimited: "None",
+    networks: "Not listed",
+    fiveG: "Not stated",
+    phone: "Yes, a +1 (US) number; incoming calls use the minutes. No Japanese number",
+  },
+];
 
 const TITLE = "Airalo Japan eSIM Review 2026: Price, Network & Setup";
 const DESCRIPTION = `Airalo's Japan eSIM costs ${A_FROM ? formatUsd(A_FROM.priceUsd) : "—"} for ${A_FROM?.name ?? ""}, ${A_5GB ? formatUsd(A_5GB.priceUsd) : "—"} for ${A_5GB?.name ?? ""}, on SoftBank, KDDI and Rakuten. Price vs Klook eSIM, Simbye and Sakura Mobile.`;
@@ -177,21 +284,31 @@ const setupSteps = [
 ];
 
 /**
- * The four question H2s answered in a line each, and the page's FAQPage. Prices come from
- * the price file, network and install facts from airalo.com/japan-esim (read 23 Nov 2026).
+ * The question H2s answered in a line each, and the page's FAQPage. Prices come from the price
+ * file (Airalo and Simbye re-read on their own pages 15 Dec 2026) and lib/japan-wireless.ts;
+ * network and install facts from airalo.com/japan-esim. Task jtk-20261215-R03 folded the old
+ * "Does Airalo work in Japan?" H2 into "Is Airalo good for Japan?".
  */
+const FAQ_GOOD = {
+  q: "Is Airalo good for Japan?",
+  a: `Yes, for a Japan trip that uses about 1–3 GB a day. Airalo's Japan eSIM (Moshi Moshi) is a data-only 5G eSIM on SoftBank, with KDDI and Rakuten as its other networks, from ${A_FROM ? `${formatUsd(A_FROM.priceUsd)} for ${A_FROM.name}` : "—"} to ${mmUsd(null, 7)} for 7 days of unlimited data at full speed up to 3 GB a day (Airalo's Japan page, checked ${AIRALO_READ_ON}). It has no phone number, so calls go through WhatsApp or LINE, and it is not the cheapest: Simbye's list price is lower in ${simbyeCheaperRows} of ${compareRows.length} same-trip rows on this page.`,
+};
+const FAQ_WHICH = {
+  q: "Which Airalo eSIM should I buy for Japan: Moshi Moshi or Asialink?",
+  a: `Moshi Moshi, if Japan is the only country on the trip: 5 GB for 7 days is ${mmUsd(5, 7)} against $10.00 on Asialink, and 7 days of unlimited data ${mmUsd(null, 7)} against $23.00. Asialink pays off only when the same trip also visits other Asian countries it covers. Both are data only, and both unlimited plans slow down after 3 GB a day (Airalo's Japan and Asia pages, checked ${AIRALO_READ_ON}).`,
+};
+const FAQ_CHEAPER = {
+  q: "Is Airalo cheaper than Simbye or Klook eSIM for Japan?",
+  a: `No, not on list price. For 7 days with 7 GB, Airalo is ${usd(R7.cells.airalo)} against ${usd(R7.cells.simbye)} on Simbye and ${usd(R7.cells.jw)} on Japan Wireless eSIM; for 14 days of unlimited data, ${usd(U14.cells.airalo)} against ${usd(U14.cells.simbye)} and ${usd(U14.cells.jw)}. Cheapest per row: ${winnerSummary()}, and Simbye's code ${SIMBYE_DISCOUNT_CODE} takes a further ${SIMBYE_DISCOUNT_PERCENT}% off. Klook eSIM prices change by date, so its price for each trip is on the Klook listing (prices checked ${pricesCheckedAt}).`,
+};
+
 const answerFaq = [
-  {
-    q: "Does Airalo work in Japan?",
-    a: `Yes. Airalo's Japan eSIM is a data-only 5G eSIM that uses SoftBank as its primary network and may switch to KDDI or Rakuten based on availability and speed, per Airalo's Japan page (checked ${AIRALO_READ_ON}). It has no Japanese phone number, so calls go through apps such as WhatsApp or LINE.`,
-  },
+  FAQ_GOOD,
+  FAQ_WHICH,
+  FAQ_CHEAPER,
   {
     q: "How much is Airalo for Japan?",
     a: `Airalo's Japan plans run from ${A_FROM ? `${formatUsd(A_FROM.priceUsd)} for ${A_FROM.name}` : "—"} to ${UNLIMITED} for its 7-day unlimited plan; 5 GB for 7 days is ${A_5GB ? formatUsd(A_5GB.priceUsd) : "—"} (prices in USD, checked ${pricesCheckedAt}).`,
-  },
-  {
-    q: "Airalo vs Klook eSIM vs Simbye: which is cheaper?",
-    a: `Of the plans with a published price, the cheapest for the same days and data is ${winnerSummary()} (list prices, checked ${pricesCheckedAt}); Simbye's code ${SIMBYE_DISCOUNT_CODE} takes a further ${SIMBYE_DISCOUNT_PERCENT}% off. Klook eSIM shows from US$1.05 before you choose days and data and names no plan at that price, so its price for each trip is on the Klook listing.`,
   },
   {
     q: "How do I install Airalo before landing?",
@@ -314,7 +431,7 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Airalo Japan Review</span>
+          <span className={styles.breadCurrent}>Airalo Japan eSIM Review</span>
         </div>
       </div>
 
@@ -342,17 +459,16 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
       </section>
 
       <div className={styles.content}>
-        {/* The answer, before anything else (task jtk-20261123-03) */}
+        {/* The answer, before anything else (tasks jtk-20261123-03, jtk-20261215-R03: "Is Airalo good for Japan?") */}
         <p className={styles.bodyText}>
-          <strong>
-            Airalo&apos;s Japan eSIM starts at {A_FROM ? `${formatUsd(A_FROM.priceUsd)} for ${A_FROM.name}` : "—"}, and{" "}
-            {A_5GB ? `${formatUsd(A_5GB.priceUsd)} buys ${A_5GB.name}` : "—"}
-          </strong>
-          , per Airalo&apos;s own Japan page (checked {AIRALO_READ_ON}). It is a data-only 5G eSIM on{" "}
-          <strong>SoftBank as the primary network</strong>, and it may switch to KDDI or Rakuten based on availability
-          and speed. If you need unlimited data, {UNL7_BEST ? `${UNL7_BEST.name}'s 7-day unlimited plan at ${priceWithCode(UNL7_BEST.plan)} is the cheapest week of the three priced in the table below` : "see the table below"}{" "}
-          (Airalo&apos;s is {A_UNL7 ? formatUsd(A_UNL7.priceUsd) : "—"}); for the lowest price overall,{" "}
-          {LOWEST ? `${LOWEST.name}'s ${LOWEST.plan.name} is ${priceWithCode(LOWEST.plan)}` : "see the table below"}.
+          <strong>Airalo is good for Japan if about 1–3 GB a day is enough for you:</strong> its Japan eSIM (Moshi
+          Moshi) costs {A_5GB ? `${formatUsd(A_5GB.priceUsd)} for ${A_5GB.name}` : "—"}, {mmUsd(10, 7)} for 10 GB over 7 days
+          and {A_UNL7 ? formatUsd(A_UNL7.priceUsd) : "—"} for 7 days of unlimited data, on{" "}
+          <strong>SoftBank 5G</strong> with KDDI and Rakuten as its other networks (Airalo&apos;s Japan page, checked{" "}
+          {AIRALO_READ_ON}). The unlimited plans run at full speed to 3 GB a day and then slow down, and no Moshi Moshi
+          plan includes a phone number. It is not the cheapest: for 7 days with 7 GB, Simbye lists {usd(R7.cells.simbye)}{" "}
+          against Airalo&apos;s {usd(R7.cells.airalo)}, and for 7 days of unlimited data {usd(U7.cells.simbye)} against{" "}
+          {usd(U7.cells.airalo)}.
         </p>
 
         {/* Disclosure */}
@@ -368,19 +484,114 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
         {/* A31: Airalo's dated Unlimited offer, one line, gone by itself after its end date. */}
         <EsimPromoLine id="airalo-black-friday-2026" live={promoLive} route={ROUTE} />
 
-        {/* Airalo vs Klook eSIM vs Simbye (and Sakura Mobile), same trip side by side */}
+        {/* R03: the question the searches ask, answered with a fit table (who it suits, in GB a day). */}
+        <section className={styles.bodySection} id="is-airalo-good-for-japan">
+          <span className={styles.sectionLabel}>Short answer</span>
+          <h2 className={styles.sectionTitle}>Is Airalo good for Japan?</h2>
+          <p className={styles.bodyText}>{FAQ_GOOD.a}</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Your trip</th>
+                    <th>Airalo?</th>
+                    <th>Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>
+                      <strong>Verdict</strong>
+                    </td>
+                    <td colSpan={2}>
+                      <strong>
+                        Good for 1–3 GB a day on a Japan-only trip; not the cheapest, and not the answer for a phone
+                        number or more than 3 GB a day at full speed.
+                      </strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Maps, trains, LINE and social media (about 1 GB a day)</td>
+                    <td>Yes</td>
+                    <td>
+                      10 GB for 7 days is {mmUsd(10, 7)}; 20 GB for 15 days {mmUsd(20, 15)}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Up to 3 GB a day: video calls, photo uploads</td>
+                    <td>Yes</td>
+                    <td>Unlimited, 7 days {mmUsd(null, 7)}, full speed to 3 GB a day, then slower until the 24-hour reset</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>More than 3 GB a day at full speed</td>
+                    <td>Not the best fit</td>
+                    <td>
+                      Japan Wireless eSIM 5G Unlimited has no daily cutoff on the phone ({usd(U7.cells.jw)} for 7 days, hotspot
+                      1 GB a day); Klook eSIM&apos;s unlimited tier keeps full speed to 10 GB a day
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Need a Japanese phone number</td>
+                    <td>No</td>
+                    <td>
+                      Moshi Moshi is data only; Airalo&apos;s Discover+ gives a US +1 number, not a Japanese one (see the{" "}
+                      <Link href="/guides/esim/sakura-mobile-review">Sakura Mobile review</Link> for the Japanese-number option)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Japan plus other Asian countries on one trip</td>
+                    <td>Yes, Asialink</td>
+                    <td>
+                      One eSIM for the whole trip; 7 days unlimited $23.00 against {mmUsd(null, 7)} on Japan-only Moshi Moshi
+                      (<a href="#moshi-moshi-vs-asialink">table below</a>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>Lowest price for the same days and data</td>
+                    <td>No</td>
+                    <td>
+                      Simbye costs less in {simbyeCheaperRows} of {compareRows.length} rows of the{" "}
+                      <a href="#airalo-vs-klook-vs-simbye">price table</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
+            Last checked: {LAST_CHECKED}. Airalo:{" "}
+            <a href={AIRALO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer nofollow">
+              airalo.com/japan-esim
+            </a>{" "}
+            and{" "}
+            <a href={AIRALO_GLOBAL_URL} target="_blank" rel="noopener noreferrer nofollow">
+              airalo.com/global-esim
+            </a>{" "}
+            (Discover+); Japan Wireless eSIM:{" "}
+            <a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer nofollow">
+              japan-wireless.com/esim/choosePlan
+            </a>{" "}
+            (prices read {JW_ESIM_RECHECKED}); Klook eSIM&apos;s speed rule from its listing data of {klookEsim.specsCheckedAt}.
+          </p>
+        </section>
+
+        {/* Airalo vs Simbye vs Japan Wireless eSIM vs Klook eSIM, 7 and 14 days (R03) */}
         <section className={styles.comparisonSection} data-placement={PLACEMENT} id="airalo-vs-klook-vs-simbye">
           <span className={styles.sectionLabel}>Price comparison</span>
-          <h2 className={styles.sectionTitle}>Airalo vs Klook eSIM vs Simbye: which is cheaper?</h2>
-          <p className={styles.bodyText}>{answerFaq[2].a}</p>
+          <h2 className={styles.sectionTitle}>Is Airalo cheaper than Simbye or Klook eSIM for Japan?</h2>
+          <p className={styles.bodyText}>{FAQ_CHEAPER.a}</p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
                     <th>Trip</th>
-                    {COMPARED.map((c) => (
-                      <th key={c.id}>{c.name}</th>
+                    {COLS.map((c) => (
+                      <th key={c.key}>
+                        {c.name}
+                        {c.key === "jw" ? <JwCouponNote product="esim" inline /> : null}
+                      </th>
                     ))}
                     <th>Klook eSIM</th>
                   </tr>
@@ -390,31 +601,35 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
                     <td className={styles.tdProvider}>
                       <strong>Verdict</strong>
                     </td>
-                    <td colSpan={COMPARED.length + 1}>
+                    <td colSpan={COLS.length + 1}>
                       <strong>Cheapest list price: {winnerSummary()}.</strong> Airalo is the pick for its app and
-                      in-app top-ups; Klook eSIM if you are already booking tickets or transfers on Klook.
+                      in-app top-ups, Japan Wireless eSIM for 5G with no daily cutoff on the phone, and Klook eSIM if
+                      your tickets or transfers are already on Klook.
                     </td>
                   </tr>
                   {compareRows.map((row) => (
                     <tr key={row.label}>
                       <td className={styles.tdProvider}>{row.label}</td>
-                      {row.cells.map((c) => (
-                        <td key={c.id}>
-                          {c.plan ? (
-                            <>
-                              {row.winner?.id === c.id ? <strong>{formatUsd(c.plan.priceUsd)}</strong> : formatUsd(c.plan.priceUsd)}
-                              {c.plan.discountedUsd ? ` (${formatUsd(c.plan.discountedUsd)} with code)` : ""}
-                              <br />
-                              <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
-                                {c.plan.name}
-                                {c.plan.dailyCapGb ? ` (${c.plan.dailyCapGb} GB/day)` : ""}
-                              </span>
-                            </>
-                          ) : (
-                            "—"
-                          )}
-                        </td>
-                      ))}
+                      {COLS.map((c) => {
+                        const cell = row.cells[c.key];
+                        return (
+                          <td key={c.key}>
+                            {cell ? (
+                              <>
+                                {row.winner === c.key ? <strong>{formatUsd(cell.usd)}</strong> : formatUsd(cell.usd)}
+                                {cell.codeUsd ? ` (${formatUsd(cell.codeUsd)} with code)` : ""}
+                                <br />
+                                <span style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+                                  {cell.name}
+                                  {cell.cap ? `, ${cell.cap}` : ""}
+                                </span>
+                              </>
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                        );
+                      })}
                       <td>{klookEsim.priceUnknownLabel}</td>
                     </tr>
                   ))}
@@ -423,29 +638,31 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
             </div>
           </div>
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
-            Last checked: {LAST_CHECKED}. Each cell is that provider&apos;s cheapest plan with at least the row&apos;s days
-            and data, in USD. Airalo prices read on{" "}
+            Last checked: {LAST_CHECKED}. Each cell is that provider&apos;s cheapest plan lasting at least the row&apos;s
+            days with at least its data, in USD list prices. Airalo read on{" "}
             <a href={AIRALO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer nofollow">
               airalo.com/japan-esim
             </a>{" "}
-            on {AIRALO_READ_ON}; Simbye (
+            and Simbye on{" "}
             <a href="https://simbye.com/products/esim-japan" target="_blank" rel="noopener noreferrer nofollow">
               simbye.com/products/esim-japan
-            </a>
-            ) and Sakura Mobile (
-            <a href={getProvider("sakura").sourceUrl} target="_blank" rel="noopener noreferrer nofollow">
-              sakuramobile.jp/travel/esim
-            </a>
-            ) from the same daily price file as the{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker">Japan eSIM price tracker</Link>, fetched {pricesCheckedAt}.
-            Klook eSIM shows from US$1.05 before you choose days and data and names no plan at that price (listing read{" "}
-            {klookEsim.specsCheckedAt}), so no per-plan price is shown. Unlimited plans differ in their full-speed limits. Sakura Mobile&apos;s plans,
-            networks and Japanese-number option are covered in our{" "}
+            </a>{" "}
+            on {AIRALO_READ_ON}, both equal to the daily price file of the{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker">Japan eSIM price tracker</Link> ({pricesCheckedAt}); Japan
+            Wireless eSIM on{" "}
+            <a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer nofollow">
+              japan-wireless.com/esim/choosePlan
+            </a>{" "}
+            ({JW_ESIM_RECHECKED}). Klook eSIM prices change by date, so open the listing for yours. Sakura Mobile&apos;s
+            plans, networks and Japanese-number option are covered in our{" "}
             <Link href="/guides/esim/sakura-mobile-review">Sakura Mobile review</Link>, and the eSIMs travellers argue
             over on Reddit, price-checked, in{" "}
             <Link href="/guides/esim/best-esim-japan-reddit">best eSIM for Japan (Reddit picks)</Link>.
           </p>
           <div className={buyStyles.buttons}>
+            <a href={simbyeTrackedUrl(PLACEMENT, TAG)} className={buyStyles.buy} target="_blank" rel="sponsored nofollow noopener">
+              Get Simbye ({SIMBYE_DISCOUNT_PERCENT}% off with code) →
+            </a>
             <KlookLink
               href={klookEsim.url}
               adPlacement={PLACEMENT}
@@ -455,16 +672,97 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
             >
               Check Klook eSIM →
             </KlookLink>
-            <a href={simbyeTrackedUrl(PLACEMENT, TAG)} className={buyStyles.buy} target="_blank" rel="sponsored nofollow noopener">
-              Get Simbye ({SIMBYE_DISCOUNT_PERCENT}% off with code) →
+          </div>
+          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
+            Code <strong>{SIMBYE_DISCOUNT_CODE}</strong> takes {SIMBYE_DISCOUNT_PERCENT}% off any Simbye eSIM plan; the
+            Simbye button applies it for you. Affiliate links.
+          </p>
+          <div className={buyStyles.buttons} style={{ marginTop: "0.75rem" }}>
+            <a
+              href={JW_ESIM_PLANS_URL}
+              className={buyStyles.buySecondary}
+              target="_blank"
+              rel={JW_REL}
+              data-placement="airalo-review-compare-jw"
+            >
+              Japan Wireless eSIM: 5G Unlimited →
             </a>
             <a href={airaloTrackedUrl(PLACEMENT, TAG)} className={buyStyles.buySecondary} target="_blank" rel="sponsored nofollow noopener">
               Get Airalo Japan eSIM →
             </a>
           </div>
-          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>
-            Code <strong>{SIMBYE_DISCOUNT_CODE}</strong> takes {SIMBYE_DISCOUNT_PERCENT}% off any Simbye eSIM plan; the
-            Simbye button applies it for you. Affiliate links.
+          <JwCouponNote product="esim" />
+        </section>
+
+        {/* R03: which Airalo eSIM to buy — Moshi Moshi (Japan) vs Asialink / Discover (regional, global) */}
+        <section className={styles.comparisonSection} id="moshi-moshi-vs-asialink">
+          <span className={styles.sectionLabel}>Which Airalo eSIM</span>
+          <h2 className={styles.sectionTitle}>Which Airalo eSIM should I buy for Japan: Moshi Moshi or Asialink?</h2>
+          <p className={styles.bodyText}>{FAQ_WHICH.a}</p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Airalo eSIM</th>
+                    <th>Where it works</th>
+                    <th>Fixed data (USD)</th>
+                    <th>Unlimited (USD)</th>
+                    <th>Networks in Japan</th>
+                    <th>5G</th>
+                    <th>Hotspot</th>
+                    <th>Phone number</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>
+                      <strong>Verdict</strong>
+                    </td>
+                    <td colSpan={7}>
+                      <strong>
+                        Japan only: Moshi Moshi — 5 GB for 7 days {mmUsd(5, 7)} against $10.00 on Asialink, unlimited 7
+                        days {mmUsd(null, 7)} against $23.00.
+                      </strong>{" "}
+                      Asialink or Discover only when Japan is one stop of a longer trip; Discover+ is the only one with a
+                      phone number, and it is a US +1 number.
+                    </td>
+                  </tr>
+                  {AIRALO_LINES.map((l) => (
+                    <tr key={l.name}>
+                      <td className={styles.tdProvider}>{l.name}</td>
+                      <td>{l.where}</td>
+                      <td>{l.fixed}</td>
+                      <td>{l.unlimited}</td>
+                      <td>{l.networks}</td>
+                      <td>{l.fiveG}</td>
+                      <td>Yes, where the phone and network support it</td>
+                      <td>{l.phone}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
+            Last checked: {LAST_CHECKED}. USD prices as listed on{" "}
+            <a href={AIRALO_OFFICIAL_URL} target="_blank" rel="noopener noreferrer nofollow">
+              airalo.com/japan-esim
+            </a>{" "}
+            (Moshi Moshi),{" "}
+            <a href={AIRALO_ASIA_URL} target="_blank" rel="noopener noreferrer nofollow">
+              airalo.com/asia-esim
+            </a>{" "}
+            (Asialink) and{" "}
+            <a href={AIRALO_GLOBAL_URL} target="_blank" rel="noopener noreferrer nofollow">
+              airalo.com/global-esim
+            </a>{" "}
+            (Discover, Discover+); hotspot from Airalo&apos;s{" "}
+            <a href={AIRALO_HOTSPOT_URL} target="_blank" rel="noopener noreferrer nofollow">
+              help centre
+            </a>
+            . Airalo&apos;s Asia and global pages do not name the Japanese networks those eSIMs use, so this table does
+            not either. Selected plan sizes shown; every Moshi Moshi plan is in the price table further down.
           </p>
         </section>
 
@@ -555,7 +853,7 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>How much is Airalo for Japan?</h2>
-          <p className={styles.bodyText}>{answerFaq[1].a}</p>
+          <p className={styles.bodyText}>{answerFaq[3].a}</p>
           <ProviderPlanTable providerId="airalo" />
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem" }}>
             Last checked: {LAST_CHECKED} on{" "}
@@ -610,7 +908,7 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>Setup guide</span>
           <h2 className={styles.sectionTitle}>How do I install Airalo before landing?</h2>
-          <p className={styles.bodyText}>{answerFaq[3].a}</p>
+          <p className={styles.bodyText}>{answerFaq[4].a}</p>
           <div className={styles.stepsList}>
             {setupSteps.map((step, i) => (
               <div key={i} className={styles.stepCard}>
@@ -653,12 +951,14 @@ export default function AiraloJapanReviewPage({ updated, promoLive }: { updated:
           </a>
         </section>
 
-        {/* Does it work in Japan? */}
+        {/* Troubleshooting. Its old H2 "Does Airalo work in Japan?" was folded into "Is Airalo good for
+            Japan?" at the top (task jtk-20261215-R03), so the two do not answer the same question twice. */}
         <section className={styles.faqSection}>
-          <span className={styles.sectionLabel}>Does Airalo work in Japan?</span>
-          <h2 className={styles.sectionTitle}>Does Airalo work in Japan?</h2>
+          <span className={styles.sectionLabel}>Troubleshooting</span>
+          <h2 className={styles.sectionTitle}>Airalo not working in Japan? Quick fixes</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            {answerFaq[0].a} Below: which network it uses, and the quickest fixes for the issues travellers run into.
+            Most problems after landing are a setting on the phone rather than the network. Below: which network the
+            eSIM uses, and the quickest fixes for the issues travellers run into.
           </p>
           <div className={styles.faqList}>
             {worksInJapanFaq.map((item, i) => (

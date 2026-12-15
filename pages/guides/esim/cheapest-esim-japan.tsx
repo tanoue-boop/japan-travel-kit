@@ -912,8 +912,10 @@ export default function CheapestEsimJapanPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             Not on the network: the cheapest plans here run on the same Japanese carriers as the dearest —
             Simbye lists NTT docomo, KDDI/au, SoftBank and Rakuten Mobile, eSIM Go has Docomo among its networks,
-            and Airalo names SoftBank as the primary network on its Japan page (checked 1 November 2026). What the
-            extra money buys is support, a phone number or a looser speed cap.
+            and Airalo names SoftBank as the primary network, with KDDI and Rakuten as the other two, on its Japan page
+            (checked 15 December 2026; its 7- and 14-day prices against Simbye are in the{" "}
+            <Link href="/guides/esim/airalo-japan-review">Airalo Japan eSIM review</Link>). What the extra money buys is
+            support, a phone number or a looser speed cap.
           </p>
           <p className={styles.bodyText}>
             The differences that do matter are on the plan, not the signal. eSIM Go answers by email only, while

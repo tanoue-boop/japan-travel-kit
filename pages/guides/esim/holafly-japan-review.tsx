@@ -521,7 +521,9 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Outside these four, eSIM Go&apos;s week of unlimited is {usd(G7)} and Airalo&apos;s {usd(A7)}, with Airalo
-            fixed-data plans from {priceFromLabel("airalo")}. All six providers are ranked in the{" "}
+            fixed-data plans from {priceFromLabel("airalo")} (Moshi Moshi or Asialink: see the{" "}
+            <Link href="/guides/esim/airalo-japan-review" style={inline}>Airalo eSIM for Japan</Link> review). All six
+            providers are ranked in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={inline}>best eSIM for Japan</Link> guide.
           </p>
         </section>

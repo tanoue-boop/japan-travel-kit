@@ -85,7 +85,7 @@ const faqItems = [
   },
   {
     q: "Which has better coverage, Airalo or Holafly?",
-    a: "Neither can be called better on the providers' own pages. Airalo's Japan page shows SoftBank as the primary network plus two others it does not name (checked 1 November 2026); Holafly's Japan page lists KDDI and SoftBank (checked 15 November 2026). Both cover major cities, tourist routes, and popular areas well. If rural coverage matters for your route, open the network list on Airalo's Japan page before you buy.",
+    a: "Neither can be called better on the providers' own pages. Airalo's Japan page lists SoftBank as the primary network, with KDDI and Rakuten as the other two (checked 15 December 2026); Holafly's Japan page lists KDDI and SoftBank (checked 15 November 2026). Both cover major cities, tourist routes, and popular areas well.",
   },
   {
     q: "Can I switch from Airalo to Holafly mid-trip?",
@@ -486,7 +486,9 @@ export default function AiraloVsHolaflyJapanPage({ updated }: { updated: PageUpd
             nomads, or anyone sharing their phone&apos;s hotspot throughout the day (Holafly&apos;s hotspot is 1 GB per
             day purchased — prices by trip length and the networks are in the{" "}
             <Link href={HOLAFLY_REVIEW}>Holafly Japan review</Link>). For everyone else,
-            Airalo&apos;s 3GB or 10GB plan will cover the trip at a fraction of Holafly&apos;s price.
+            Airalo&apos;s 3GB or 10GB plan will cover the trip at a fraction of Holafly&apos;s price. Which Airalo eSIM to
+            buy — Moshi Moshi for Japan only or Asialink for several Asian countries — is in the{" "}
+            <Link href="/guides/esim/airalo-japan-review">Airalo Japan eSIM review</Link>.
           </p>
           <p className={styles.verdictText}>
             The price difference is meaningful: Airalo&apos;s 10 GB plan at {AIRALO_10} versus Holafly&apos;s

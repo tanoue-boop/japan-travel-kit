@@ -828,7 +828,7 @@ const faqItems = [
   },
   {
     q: "What network does Airalo use in Japan?",
-    a: "The networks shown on Airalo's own Japan page: SoftBank as the primary network, plus \"+2 others\" that the page does not name — so this guide does not name them either. Checked on 1 November 2026. If one particular carrier matters for your route, open the network list on that page before you buy.",
+    a: "SoftBank as the primary network, with KDDI and Rakuten as the other two, each listed as 5G in the network list on Airalo's own Japan page (checked 15 December 2026). Airalo says the eSIM may switch between them based on availability and speed.",
   },
   {
     q: "What is Sakura Mobile and who is it for?",
@@ -1148,9 +1148,10 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText}>
             Searched Airalo by name? The{" "}
             <Link href="/guides/esim/airalo-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              Airalo Japan eSIM
+              Airalo Japan eSIM review
             </Link>{" "}
-            review sets each Airalo plan against Klook eSIM, Simbye and Sakura Mobile for the same days and data.
+            answers whether Airalo is good for Japan, which Airalo eSIM to buy (Moshi Moshi or Asialink), and its 7- and
+            14-day prices against Simbye, Japan Wireless eSIM and Klook eSIM.
           </p>
         </section>
 
