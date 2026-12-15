@@ -1027,6 +1027,9 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
             <strong>no Osaka pass helps</strong>: the park is not on the Amazing Pass, and no Osaka Metro
             pass covers the JR ride out to Universal City. The whole of it is in our{" "}
             <Link href="/guides/attractions/usj-tickets-express-pass">Universal Studios Japan Express Pass guide</Link>.
+            If the park day is the reason for the trip, the seven official{" "}
+            <Link href="/guides/attractions/usj-hotels">USJ hotels</Link> are 1 to 4 minutes on foot from the gates
+            — though none of them gets you into Super Nintendo World without that area ticket.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

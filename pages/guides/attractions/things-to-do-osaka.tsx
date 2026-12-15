@@ -222,7 +222,10 @@ export default function ThingsToDoOsakaPage({ updated }: { updated: PageUpdated 
             Nintendo World and a roster of major rides — it needs online tickets and, for some areas, timed entry,
             so plan ahead with our{" "}
             <Link href="/guides/attractions/usj-tickets-express-pass" style={linkStyle}>Universal Studios Japan Express Pass guide</Link>.
-            On the waterfront, the <strong>Kaiyukan</strong> is one of the world&apos;s great aquariums, built
+            For a night by the gates, our guide to{" "}
+            <Link href="/guides/attractions/usj-hotels" style={linkStyle}>hotels near Universal Studios Japan</Link>{" "}
+            compares the seven official hotels, from The Park Front Hotel at the main gate to the Minion rooms at
+            Hotel Universal Port. On the waterfront, the <strong>Kaiyukan</strong> is one of the world&apos;s great aquariums, built
             around a giant central tank with whale sharks — a superb option for families or a rainy day. Both
             of these are the attractions the Amazing Pass excludes, and both sell their own tickets, so treat
             whichever you choose as its own day and its own budget line. The price by age, the best time to go

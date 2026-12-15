@@ -153,7 +153,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/usj-hotels",
     badge: "Where to stay",
-    title: "USJ Hotels: Official Hotels Near Universal Studios Japan",
+    title: "USJ Hotels Osaka: 7 Official Universal Studios Japan Hotels",
     desc: "The seven Official Hotels at Universal City by walking time to the gates (1–4 min), what USJ's perk list does and does not include, Umeda and Namba as bases (about 11 and 13 min), and when rooms open.",
     group: "parks",
     city: "osaka",

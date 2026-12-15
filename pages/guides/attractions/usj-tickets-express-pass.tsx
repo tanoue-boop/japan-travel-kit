@@ -1083,7 +1083,11 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             Only if the variant says so. Area entry is a separate inclusion, not something every Express Pass
             carries — USJ&apos;s own timed-entry page describes two routes into the area: in advance, with
             certain Universal Express Passes or through select travel agencies, or through the official USJ
-            app once you are inside the park.
+            app once you are inside the park. A room at one of the{" "}
+            <Link href="/guides/attractions/usj-hotels" style={{ color: "var(--red)", fontWeight: 600 }}>
+              USJ hotels
+            </Link>{" "}
+            is not one of those routes on its own.
           </p>
           <p className={styles.bodyText}>
             The app route is the free one, and it is the one that has tightened. USJ states that from 5
@@ -1260,7 +1264,7 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>USJ Hotels (2026): Official Hotels Near Universal Studios Japan</p>
+                <p className={styles.relatedTitle}>USJ Hotels Osaka: 7 Official Universal Studios Japan Hotels</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

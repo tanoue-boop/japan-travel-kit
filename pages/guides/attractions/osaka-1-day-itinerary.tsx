@@ -368,7 +368,8 @@ export default function Osaka1DayItineraryPage({ updated }: { updated: PageUpdat
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               This is the Osaka day without Universal Studios — for the park, see{" "}
-              <Link href="/guides/attractions/usj-tickets-express-pass">USJ tickets and Express Pass</Link>. With a night
+              <Link href="/guides/attractions/usj-tickets-express-pass">USJ tickets and Express Pass</Link>, and for a
+              room by the gates, the <Link href="/guides/attractions/usj-hotels">USJ hotels</Link> guide. With a night
               or two more, use the <Link href="/guides/attractions/osaka-2-day-itinerary">Osaka 2 day itinerary</Link> or
               the <Link href="/guides/attractions/osaka-3-day-itinerary">Osaka 3 day itinerary</Link>. Coming in from
               Tokyo for the day? The{" "}

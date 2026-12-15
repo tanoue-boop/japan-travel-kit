@@ -5,6 +5,10 @@ import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookStayAreas from "../../../components/KlookStayAreas";
 import { STAY22_OSAKA_MAPS } from "../../../lib/stay22";
 import KlookTripPrep from "../../../components/KlookTripPrep";
+import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import Stay22Map from "../../../components/Stay22Map";
+import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
+import { agodaCityUrl } from "../../../lib/agoda-links";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
@@ -17,6 +21,7 @@ import {
   parkFrontHotelUsjKlook,
   usjExpressPassUrl,
   usjHotelsTripPrep,
+  usjAfterParkPrep,
   usjStayAreas,
   usjStudioPassUrl,
 } from "../../../lib/klook-links";
@@ -55,6 +60,24 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *   kate.co.jp/timetable/detail/NU (page 2026-11-09) KIX T1 ⇄ USJ 50–70 min, ¥1,800 adult,
  *       ¥900 child, return ¥3,300 (14 days); no reservations, first come first served
  *
+ *
+ * Re-read on 15 Dec 2026 (task-jtk-20261215-R04, "usj hotel / usj hotels"):
+ *   usj.co.jp/web/en/us/tour-hotel/partner-hotel (rendered in Playwright) the same seven
+ *       Official Hotels; Associate Hotels are eight bay / Osaka / Kobe hotels (Art Hotel
+ *       Osaka Bay Tower … Hotel Hewitt Koshien). Liber Hotel is in neither list.
+ *   .../partner-hotel/benefit  Official Hotels: wait-time info, Studio Pass and Express Pass
+ *       sales, Studio Pass upgrade; themed rooms Kintetsu + Port; themed designs Port + Vita;
+ *       Universal Studios Store Kintetsu + Port. No early entry, no Super Nintendo World entry.
+ *   usj.co.jp timed-entry page (search index; also usj-tickets-express-pass) area entry is
+ *       via certain Express Passes, select travel agencies, or the official app in the park.
+ *   universalport.orixhotelsandresorts.com/facility/merit  "the only Minion Rooms in Japan
+ *       (3 types)": Gru's Mansion, Agnes and her sisters' room, Super Silly Fun Land.
+ *   miyakohotels.ne.jp/hotel-kintetsu/concept_floor/  Universal Sesame Street design floor
+ *   hotelkeihan.co.jp/tower/  Curious George Room; /skyspa/ 31st-floor natural hot spring,
+ *       guests only, ¥2,000 adult / ¥1,000 child (3–12) per stay plus bathing tax
+ *   candeohotels.com/ja/singulari/skyspa/  open-air bath and sauna, guests only, 15:00–11:00
+ *   Park Front, Oriental, Port / Vita facility pages: no large bath listed
+ *
  * Not printed: JR, Hanshin and Metro fares (not read on the operators' sites today),
  * booking windows for the hotels that do not publish one, any Klook price.
  */
@@ -62,56 +85,67 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 const ROUTE = "/guides/attractions/usj-hotels";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
 const OWN = checkedLabel("2026-11-13");
+const CHECKED = "2026-12-15";
+const SLUG = "usj-hotels";
+const TRIPCOM_OSAKA = tripcomHotelListUrl("osaka", SLUG);
+const AGODA_OSAKA = agodaCityUrl("osaka", "en", SLUG);
 
-type HotelRow = { hotel: string; park: string; station: string; extras: string; href?: string };
+type HotelRow = { hotel: string; park: string; station: string; theme: string; bath: string; href?: string };
 
-/** Table 1: the seven Official Hotels, closest first. First row is the answer. */
+/** Table 1: the seven Official Hotels, closest first. The conclusion row is rendered above them. */
 const hotelRows: HotelRow[] = [
   {
     hotel: "The Park Front Hotel at Universal Studios Japan",
     park: "Right outside the main gate — USJ calls it the closest to the park",
     station: "1 min",
-    extras: "Studio Pass and Express Pass sold at the hotel",
+    theme: "No character rooms; rooms styled by decade (1900s to 20X0s)",
+    bath: "None listed",
     href: parkFrontHotelUsjKlook.url,
   },
   {
     hotel: "Hotel Kintetsu Universal City",
     park: "1 min",
     station: "About 2 min",
-    extras: "USJ collaboration rooms; Universal Studios Store in the hotel",
+    theme: "Universal Sesame Street design floor; Universal Studios Store in the hotel",
+    bath: "None listed",
     href: hotelKintetsuUniversalCityKlook.url,
   },
   {
     hotel: "Oriental Hotel Universal City",
     park: "About 1 min",
     station: "About 1 min",
-    extras: "Official Hotel ticket sales",
+    theme: "None",
+    bath: "None listed",
   },
   {
     hotel: "Hotel Keihan Universal Tower",
     park: "2 min",
     station: "“A short walk” (no minutes given)",
-    extras: "Official Hotel ticket sales",
+    theme: "Curious George Room",
+    bath: "31st-floor natural hot spring, guests only: ¥2,000 adult, ¥1,000 child (3–12) per stay",
     href: hotelKeihanUniversalTowerKlook.url,
   },
   {
     hotel: "The Singulari Hotel & Skyspa at USJ",
     park: "No walking time published",
     station: "Connected to the station",
-    extras: "Official Hotel ticket sales",
+    theme: "None",
+    bath: "Sky Spa: rooftop open-air bath and sauna, guests only, 15:00–11:00",
   },
   {
     hotel: "Hotel Universal Port",
     park: "About 4 min",
     station: "About 3 min",
-    extras: "Collaboration rooms and design; Universal Studios Store in the hotel",
+    theme: "Minion Rooms (3 types, the only ones in Japan); Universal Studios Store in the hotel",
+    bath: "None listed",
     href: hotelUniversalPortKlook.url,
   },
   {
     hotel: "Hotel Universal Port Vita",
     park: "About 4 min",
     station: "About 2 min",
-    extras: "Collaboration design",
+    theme: "Themed design (Minions at the entrance); concept rooms",
+    bath: "None listed",
     href: hotelUniversalPortVitaKlook.url,
   },
 ];
@@ -174,40 +208,33 @@ const bookingRows = [
   },
 ];
 
+/** Five questions, matching the question H2s on the page (15 Dec 2026). */
 const faqItems = [
   {
+    q: "What are the official Universal Studios Japan hotels?",
+    a: `Seven, on USJ's partner-hotel page (read ${CHECKED}): The Park Front Hotel, Hotel Kintetsu Universal City, Oriental Hotel Universal City, Hotel Keihan Universal Tower, The Singulari Hotel & Skyspa, Hotel Universal Port and Hotel Universal Port Vita. All are around JR Universal City Station in Osaka, 1 to 4 minutes on foot from the gates. Liber Hotel is not on USJ's Official or Associate Hotel lists.`,
+  },
+  {
     q: "Which USJ hotel is closest to the park?",
-    a: `The Park Front Hotel at Universal Studios Japan — USJ's own hotel page says it is right outside the main gate and the closest to the park. Hotel Kintetsu Universal City and Oriental Hotel Universal City each give about 1 minute on foot to the park on their own sites. Read ${OWN}.`,
+    a: "The Park Front Hotel at Universal Studios Japan — USJ's own hotel page says it is right outside the main gate and the closest to the park. Hotel Kintetsu Universal City and Oriental Hotel Universal City each give about 1 minute on foot on their own sites.",
   },
   {
-    q: "What are the Universal Studios Japan official hotels?",
-    a: "Seven, on USJ's partner-hotel page: The Park Front Hotel, Hotel Kintetsu Universal City, Oriental Hotel Universal City, Hotel Keihan Universal Tower, The Singulari Hotel & Skyspa, Hotel Universal Port and Hotel Universal Port Vita. All are around JR Universal City Station.",
+    q: "Does a USJ hotel get you into Super Nintendo World?",
+    a: "No. USJ's Official Hotel benefits are wait-time information, Studio Pass and Express Pass sales and a Studio Pass upgrade — no early entry and no area entry. Super Nintendo World entry comes from an Area Timed Entry Ticket in USJ's official app inside the park, an Express Pass that includes the area, or a travel-agency plan that includes it.",
   },
   {
-    q: "Do USJ official hotels get early entry?",
-    a: "Not as a hotel perk. USJ's benefits table lists ticket sales, Express Pass sales and wait-time information for Official Hotels, but no early or guaranteed entry. The Park Front Hotel's FAQ says Early Park Inn comes only with travel-agency plans that include it.",
+    q: "Which USJ hotel has Minion rooms?",
+    a: "Hotel Universal Port — its site calls them the only Minion Rooms in Japan, in three types (Gru's Mansion, Agnes and her sisters' room, and Super Silly Fun Land). Hotel Keihan Universal Tower has a Curious George Room and Hotel Kintetsu Universal City a Sesame Street design floor.",
   },
   {
     q: "Is it better to stay at USJ or in Namba?",
     a: "At USJ for the park days, in Namba for the rest of Osaka. From Osaka-Namba, USJ is about 13 minutes via Nishikujo; from Universal City hotels the gates are 1 to 4 minutes on foot. With one park day, Namba or Umeda is usually enough; with two, or with small children, Universal City saves the most.",
   },
-  {
-    q: "When should I book USJ hotels?",
-    a: "As early as your date is fixed. Hotel Universal Port and Vita take bookings up to one year ahead; The Park Front Hotel takes phone bookings one year ahead and online bookings six months ahead. Book the Studio Pass for the same date at the same time.",
-  },
-  {
-    q: "Can I buy USJ tickets at the official hotels?",
-    a: "Yes. USJ lists 1-Day Studio Pass and Express Pass sales at the Official Hotels. The Park Front Hotel says it sells Studio Passes at the regular price, with no discount.",
-  },
-  {
-    q: "How do I get from Kansai Airport to the USJ hotels?",
-    a: "By the airport limousine bus, about 50 to 70 minutes from Terminal 1, ¥1,800 adult one way; it takes no reservations and is first come, first served. By train it is about 65 minutes, changing at Nishikujo.",
-  },
 ];
 
-const TITLE = "USJ Hotels: Official Hotels Near Universal Studios Japan";
+const TITLE = "USJ Hotels Osaka: 7 Official Universal Studios Japan Hotels";
 const DESCRIPTION =
-  "USJ hotels compared: the 7 Universal Studios Japan official hotels are 1–4 min from the gates. Hotels near Universal Studios Japan vs Namba and Umeda.";
+  "USJ hotels in Osaka: 7 official Universal Studios Japan hotels, 1–4 min from the gate. Minion rooms, hot-spring baths, and Super Nintendo World entry.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -293,14 +320,15 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            USJ Hotels (2026): <br />Official Hotels Near Universal Studios Japan, Closest First
+            USJ Hotels in Osaka (2026): <br />7 Official Universal Studios Japan Hotels, Closest First
           </h1>
           <p className={styles.heroSubtitle}>
-            Seven official hotels sit around Universal City Station. Here they are by distance to the gates, against
-            a Namba or Umeda base, with what each one actually gives you.
+            Universal Studios Japan in Osaka — not USJ in Subang Jaya, Malaysia. Its seven official hotels sit around
+            Universal City Station; here they are by distance to the gates, with theme rooms, baths and what each one
+            actually gives you.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Walking times from each hotel's site", "USJ's own perk list", "When rooms open"].map((t) => (
+            {[`Updated ${updated.label}`, "Walking times from each hotel's site", "USJ's own perk list", "Minion, Sesame & George rooms"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -339,19 +367,20 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
                 <p className={styles.verdictStatValue}>About 11 / 13 min</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Early entry</p>
+                <p className={styles.verdictStatLabel}>Super Nintendo World</p>
                 <p className={styles.verdictStatValue}>Not a hotel perk</p>
               </div>
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The <strong>USJ hotels</strong> closest to the park are the seven Official Hotels at JR Universal City
-              Station: <strong>The Park Front Hotel</strong> is right outside the main gate, and Hotel Kintetsu
-              Universal City and Oriental Hotel Universal City are about <strong>1 minute</strong> on foot; the
-              farthest, Hotel Universal Port and Vita, are about <strong>4 minutes</strong>. To spend less, stay in{" "}
-              <strong>Umeda</strong> (about <strong>11 minutes</strong> by JR to Universal City) or{" "}
-              <strong>Namba</strong> (about <strong>13 minutes</strong>, Hanshin to Nishikujo, then the JR Yumesaki
-              Line). Times from USJ&apos;s and each hotel&apos;s official sites, read {OWN}.
+              Universal Studios Japan in Osaka has <strong>7 Official Hotels</strong>, all at JR Universal City
+              Station: the closest, <strong>The Park Front Hotel</strong>, is right outside the main gate, Hotel
+              Kintetsu Universal City and Oriental Hotel Universal City are about <strong>1 minute</strong> on foot, and
+              the farthest, Hotel Universal Port and Vita, about <strong>4 minutes</strong>. Staying at any of these{" "}
+              <strong>USJ hotels</strong> does <strong>not</strong> get you into Super Nintendo World — area entry is a
+              separate Area Timed Entry Ticket in USJ&apos;s app or an Express Pass that includes it. To spend less,
+              stay in <strong>Umeda</strong> (about <strong>11 minutes</strong> by JR) or <strong>Namba</strong> (about{" "}
+              <strong>13 minutes</strong>). Read on USJ&apos;s and each hotel&apos;s official sites, {CHECKED}.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               Only one day at the park? Our guide to{" "}
@@ -383,31 +412,43 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
         <EsimCtaTop />
 
         {/* Hotels */}
-        <section className={styles.comparisonSection}>
+        <section className={styles.comparisonSection} id="official-hotels">
           <span className={styles.sectionLabel}>Official hotels</span>
-          <h2 className={styles.sectionTitle}>Which USJ Hotels Are Closest to the Park?</h2>
+          <h2 className={styles.sectionTitle}>What Are the Official Universal Studios Japan Hotels?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            The Park Front Hotel, then Hotel Kintetsu Universal City and Oriental Hotel Universal City at about a
-            minute. All seven Universal Studios Japan official hotels are within about 4 minutes of the gates, so the
-            choice is mostly room type and price, not distance.
+            Seven hotels at Universal City, all within about 4 minutes of the gates: The Park Front Hotel, Hotel
+            Kintetsu Universal City, Oriental Hotel Universal City, Hotel Keihan Universal Tower, The Singulari, Hotel
+            Universal Port and Hotel Universal Port Vita. With distance this close, the choice is room type, bath and
+            price — the table has all three that the hotels publish.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Hotel", "To the park (on foot)", "To Universal City Station", "Extras USJ lists", "Book"].map((h) => (
+                    {["Hotel", "To the park (on foot)", "To Universal City Station", "Character / theme rooms", "Large bath", "Book"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.tdProvider} style={thStyle}>Which to pick</td>
+                    <td style={thStyle} colSpan={5}>
+                      <strong>Families and Minion fans:</strong> Hotel Universal Port (Minion Rooms).{" "}
+                      <strong>Closest to the main gate:</strong> The Park Front Hotel.{" "}
+                      <strong>A bath after the park:</strong> Hotel Keihan Universal Tower or The Singulari.{" "}
+                      <strong>Lowest room rate:</strong> look outside Universal City — Bentencho on the JR Loop Line, or
+                      Namba, about 13 minutes away.
+                    </td>
+                  </tr>
                   {hotelRows.map((row) => (
                     <tr key={row.hotel}>
                       <td className={styles.tdProvider} style={thStyle}>{row.hotel}</td>
                       <td style={thStyle}>{row.park}</td>
                       <td style={thStyle}>{row.station}</td>
-                      <td style={thStyle}>{row.extras}</td>
+                      <td style={thStyle}>{row.theme}</td>
+                      <td style={thStyle}>{row.bath}</td>
                       <td style={thStyle}>
                         <KlookLink href={row.href ?? usjStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
                           {row.href ? "Klook →" : "Hotel search →"}
@@ -420,13 +461,73 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
             </div>
           </div>
           <p className={styles.bodyText} style={noteStyle}>
-            Last checked {OWN}: the hotel list and perks on{" "}
-            <a href="https://www.usj.co.jp/web/ja/jp/tour-hotel/partner-hotel" target="_blank" rel="noopener">usj.co.jp</a>;
-            walking times on each hotel&apos;s own access page (parkfront-hotel.com, miyakohotels.ne.jp,
-            universalcity.oriental-hotels.com, hotelkeihan.co.jp, candeohotels.com, universalport.orixhotelsandresorts.com).
-            Every Official Hotel sells the 1-Day Studio Pass and the Express Pass — which{" "}
-            <Link href="/guides/attractions/usj-tickets-express-pass">Universal Studios Japan Express Pass</Link>{" "}
-            type to pick (4 or 7) is a separate question. No Klook price appears on this page.
+            Last checked: {CHECKED}. Hotel list, tiers and perks:{" "}
+            <a href="https://www.usj.co.jp/web/en/us/tour-hotel/partner-hotel" target="_blank" rel="noopener">usj.co.jp/web/en/us/tour-hotel/partner-hotel</a>{" "}
+            and its{" "}
+            <a href="https://www.usj.co.jp/web/en/us/tour-hotel/partner-hotel/benefit" target="_blank" rel="noopener">benefits table</a>.
+            Rooms and baths:{" "}
+            <a href="https://universalport.orixhotelsandresorts.com/facility/merit/" target="_blank" rel="noopener">universalport.orixhotelsandresorts.com</a>,{" "}
+            <a href="https://www.miyakohotels.ne.jp/hotel-kintetsu/concept_floor/" target="_blank" rel="noopener">miyakohotels.ne.jp</a>,{" "}
+            <a href="https://www.hotelkeihan.co.jp/tower/skyspa/" target="_blank" rel="noopener">hotelkeihan.co.jp</a>,{" "}
+            <a href="https://www.candeohotels.com/ja/singulari/skyspa/" target="_blank" rel="noopener">candeohotels.com</a>,{" "}
+            <a href="https://parkfront-hotel.com/stay/" target="_blank" rel="noopener">parkfront-hotel.com</a> and{" "}
+            <a href="https://universalcity.oriental-hotels.com/guestrooms/" target="_blank" rel="noopener">universalcity.oriental-hotels.com</a>.
+            Walking times from each hotel&apos;s access page, read {OWN}. &quot;None listed&quot; means the hotel&apos;s
+            facility pages show no large bath. Liber Hotel at Universal Studios Japan, which some lists include, is
+            not on USJ&apos;s Official or Associate Hotel lists; the eight Associate Hotels are bay, Osaka-city and Kobe
+            hotels such as Hotel Granvia Osaka and Grand Prince Hotel Osaka Bay.
+          </p>
+          {/* Booking buttons directly under the table (15 Dec 2026, R04): Klook hotels 6.5% first,
+              Trip.com and Agoda beside it, the Stay22 map of Universal City below. */}
+          <div data-placement="usj-hotels-table" data-product-type="hotel" style={{ marginTop: "1rem" }}>
+            <div className={styles.pickCtaRow}>
+              <KlookLink href={usjStayAreas[0].url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                Check USJ hotels on Klook →
+              </KlookLink>
+              <a href={TRIPCOM_OSAKA} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                Osaka hotels on Trip.com →
+              </a>
+              <a href={AGODA_OSAKA} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                Osaka hotels on Agoda →
+              </a>
+            </div>
+            <p className={styles.bodyText} style={noteStyle}>
+              Prices and availability are each site&apos;s own and change by date. On Trip.com and Agoda, search
+              &quot;Universal City&quot; inside the Osaka list for the official hotels.
+            </p>
+            <Stay22Map address="Universal City, Osaka, Japan" label="Universal Studios Japan" />
+          </div>
+        </section>
+
+        {/* Super Nintendo World */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Super Nintendo World</span>
+          <h2 className={styles.sectionTitle}>Does a USJ Hotel Get You Into Super Nintendo World?</h2>
+          <p className={styles.bodyText}>
+            No. USJ&apos;s benefits table for Official Hotels lists attraction wait-time information, 1-Day Studio
+            Pass and Express Pass sales and a Studio Pass upgrade — nothing for Super Nintendo World. USJ&apos;s own
+            timed-entry page gives the routes into the area: an Express Pass variant that includes it, a plan from a
+            select travel agency, or an Area Timed Entry Ticket taken in the official USJ app once you are inside the
+            park (the app has been required for it since 5 January 2026). What the hotel room does buy you is the
+            walk: you can be at the gates at opening, which is when app slots are easiest to get. Read on{" "}
+            <a href="https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket/timed-entry-ticket" target="_blank" rel="noopener">usj.co.jp</a>, {CHECKED}.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              USJ Studio Pass on Klook →
+            </KlookLink>
+            <KlookLink href={usjExpressPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Express Pass on Klook →
+            </KlookLink>
+          </div>
+          <KlookSameDayCards
+            heading="Book for the same Osaka trip"
+            cards={usjAfterParkPrep}
+            adPlacement="usj-after-park"
+          />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Which pass and which Express Pass you need — and which variants include Super Nintendo World — is in our{" "}
+            <Link href="/guides/attractions/usj-tickets-express-pass">Universal Studios Japan Express Pass guide</Link>.
           </p>
         </section>
 
@@ -435,28 +536,35 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
           <span className={styles.sectionLabel}>Perks</span>
           <h2 className={styles.sectionTitle}>Do USJ Official Hotels Get Early Entry?</h2>
           <p className={styles.bodyText}>
-            No — not as a hotel perk. USJ&apos;s benefits table for Official Hotels lists attraction wait-time
-            information in the hotel, 1-Day Studio Pass and Express Pass sales, and a Studio Pass upgrade, but no
-            early or guaranteed entry. The Park Front Hotel&apos;s FAQ says Early Park Inn is a travel-agency benefit,
-            available only on agency plans that include it, and that it sells Studio Passes at the regular price.
-            What the hotel does buy you is the walk: 1 to 4 minutes to the gates for opening, and back to the room
-            at midday. Read on{" "}
-            <a href="https://www.usj.co.jp/web/ja/jp/tour-hotel/partner-hotel/benefit" target="_blank" rel="noopener">usj.co.jp</a>{" "}
-            and{" "}
+            No — not as a hotel perk. USJ&apos;s benefits table lists no early or guaranteed entry for any hotel tier.
+            The Park Front Hotel&apos;s FAQ says Early Park Inn is a travel-agency benefit, available only on agency
+            plans that include it, and that it sells Studio Passes at the regular price. Read on{" "}
             <a href="https://parkfront-hotel.com/faq/" target="_blank" rel="noopener">parkfront-hotel.com</a>, {OWN}.
           </p>
+        </section>
+
+        {/* Minion rooms */}
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Theme rooms</span>
+          <h2 className={styles.sectionTitle}>Which USJ Hotel Has Minion Rooms?</h2>
+          <p className={styles.bodyText}>
+            Hotel Universal Port. Its site calls them the only Minion Rooms in Japan, in three types: Gru&apos;s
+            Mansion, Agnes and her sisters&apos; room, and Super Silly Fun Land; the hotel also has concept rooms and a
+            Universal Studios Store in the building. The other character rooms are a Curious George Room at Hotel
+            Keihan Universal Tower and a Universal Sesame Street design floor at Hotel Kintetsu Universal City. Hotel
+            Universal Port Vita has Minions greeting guests at the entrance but no Minion Rooms. Read {CHECKED} on{" "}
+            <a href="https://universalport.orixhotelsandresorts.com/facility/merit/" target="_blank" rel="noopener">universalport.orixhotelsandresorts.com</a>,{" "}
+            <a href="https://www.hotelkeihan.co.jp/tower/" target="_blank" rel="noopener">hotelkeihan.co.jp</a> and{" "}
+            <a href="https://www.miyakohotels.ne.jp/hotel-kintetsu/concept_floor/" target="_blank" rel="noopener">miyakohotels.ne.jp</a>.
+          </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Studio Pass on Klook →
+            <KlookLink href={hotelUniversalPortKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Hotel Universal Port on Klook →
             </KlookLink>
-            <KlookLink href={usjExpressPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Express Pass on Klook →
+            <KlookLink href={hotelKeihanUniversalTowerKlook.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Hotel Keihan Universal Tower on Klook →
             </KlookLink>
           </div>
-          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Which pass and which Express Pass you need is in our{" "}
-            <Link href="/guides/attractions/usj-tickets-express-pass">Universal Studios Japan Express Pass guide</Link>.
-          </p>
         </section>
 
         {/* USJ vs Namba */}
@@ -581,8 +689,9 @@ export default function UsjHotelsPage({ updated }: { updated: PageUpdated }) {
           <h2 className={styles.sectionTitle}>Which USJ Hotel Is Best With Kids?</h2>
           <p className={styles.bodyText}>
             One a few minutes from the gates, so a midday nap in the room is realistic. Hotel Kintetsu Universal City
-            and Hotel Universal Port have USJ collaboration rooms and a Universal Studios Store inside, on USJ&apos;s
-            own perk list; The Park Front Hotel is the shortest walk.
+            and Hotel Universal Port have themed rooms and a Universal Studios Store inside, on USJ&apos;s own perk
+            list; The Park Front Hotel is the shortest walk. Note that The Singulari&apos;s Sky Spa does not admit
+            children aged 3 or under, or any child still in nappies.
           </p>
         </section>
 

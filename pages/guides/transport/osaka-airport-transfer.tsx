@@ -620,7 +620,9 @@ export default function OsakaAirportTransferPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText}>
             Staying near the park? Our <Link href="/guides/attractions/usj-hotels">USJ hotels guide</Link> has the
-            direct bus from Kansai Airport to Universal City.
+            direct bus from Kansai Airport to Universal City, and the seven official{" "}
+            <Link href="/guides/attractions/usj-hotels#official-hotels">hotels near Universal Studios Japan</Link> are
+            all 1 to 4 minutes on foot from the gates.
           </p>
         </section>
 

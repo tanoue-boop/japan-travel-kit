@@ -670,7 +670,10 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             If USJ is the reason you are going, our{" "}
             <Link href="/guides/attractions/usj-hotels">USJ hotels guide</Link> compares the official hotels
-            by the gates one by one. For everyone else, Umeda is the base that keeps the park 20 minutes away
+            by the gates one by one — the Minion rooms are at Hotel Universal Port, and only Hotel Keihan
+            Universal Tower (a 31st-floor hot spring) and The Singulari (the Sky Spa) have a guests-only large bath
+            among the{" "}
+            <Link href="/guides/attractions/usj-hotels">hotels near Universal Studios Japan</Link>. For everyone else, Umeda is the base that keeps the park 20 minutes away
             without giving up the rest of the network, and Bentencho, the next Loop Line stop after Nishikujo,
             sits on the same side of the city. The tickets are the bigger constraint than the hotel: our{" "}
             <Link href="/guides/attractions/usj-tickets-express-pass">Universal Studios Japan Express Pass guide</Link>{" "}
@@ -815,7 +818,7 @@ export default function WhereToStayInOsakaPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>USJ Hotels (2026): Official Hotels Near Universal Studios Japan</p>
+                <p className={styles.relatedTitle}>USJ Hotels Osaka: 7 Official Universal Studios Japan Hotels</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -396,7 +396,7 @@ const related = [
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },
   { href: "/guides/attractions/osaka-attractions-pass", title: "Osaka Amazing Pass 2026: Price, Free Attractions & Is It Worth It?" },
   { href: "/guides/attractions/usj-tickets-express-pass", title: "USJ Express Pass 2026: Types, Prices & Which to Buy" },
-  { href: "/guides/attractions/usj-hotels", title: "USJ Hotels (2026): Official Hotels Near Universal Studios Japan" },
+  { href: "/guides/attractions/usj-hotels", title: "USJ Hotels Osaka: 7 Official Universal Studios Japan Hotels" },
   { href: "/guides/attractions/osaka-aquarium-kaiyukan-tickets", title: "Osaka Aquarium Kaiyukan Tickets" },
   { href: "/guides/attractions/osaka-castle-tickets", title: "Osaka Castle Tickets" },
   { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026" },
@@ -629,7 +629,10 @@ export default function Osaka3DayItineraryPage({ updated }: { updated: PageUpdat
             breakdown is in the{" "}
             <Link href="/guides/attractions/usj-tickets-express-pass">Universal Studios Japan Express Pass guide</Link>.
             To sleep by the gates the night before, our{" "}
-            <Link href="/guides/attractions/usj-hotels">USJ hotels guide</Link> compares the official hotels.
+            <Link href="/guides/attractions/usj-hotels">USJ hotels guide</Link> compares the official hotels. The
+            closest of the{" "}
+            <Link href="/guides/attractions/usj-hotels#official-hotels">hotels near Universal Studios Japan</Link> is The
+            Park Front Hotel, right outside the main gate.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={usjStudioPassUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
