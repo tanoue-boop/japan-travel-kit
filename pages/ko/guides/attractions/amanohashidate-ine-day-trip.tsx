@@ -18,6 +18,8 @@ import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import Stay22Map from "../../../../components/Stay22Map";
+import { STAY22_KYOTO_MAPS } from "../../../../lib/stay22";
 import {
   amanohashidateAnswerCards,
   amanohashidateIneBayScenicTour,
@@ -46,6 +48,8 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // shown in the search index); nothing first-hand. Title terms: 아마노하시다테 / 이네노 후나야
 // (JR West Korean page), 이네 후나야 (livejapan.com/ko), 아마노하시다테 당일치기 (Korean tour
 // listings). No Klook ad id: the spare list was empty on 4 Dec 2026, so the page runs on aid=119070.
+// Re-read 15 Dec 2026 (task jtk-20261215-R05), no fare changed; added the getting-there comparison
+// table (Kyoto → Amanohashidate, conclusion first) and the winter table, as on the English page.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/attractions/amanohashidate-ine-day-trip";
@@ -55,11 +59,11 @@ const DESC =
   "교토에서 아마노하시다테까지 특급 하시다테로 2시간 14분(편도 ¥4,790, 왕복 ¥9,580), 고속버스는 ¥3,400~3,900. 이네 후나야를 포함한 투어는 9~11시간입니다.";
 
 const OWN = dateLabel("2026-11-06", LOCALE);
-const NOW = dateLabel("2026-11-17", LOCALE);
-const LAST_CHECKED = "2026-11-17";
+const NOW = dateLabel("2026-12-15", LOCALE);
+const LAST_CHECKED = "2026-12-15";
 
 // Rail fare re-read on 4 Dec 2026 (uminokyoto.jp spid=85, tankai.jp/highwaybus/kyotoline).
-const RAIL_CHECKED_ISO = "2026-12-04";
+// R05 (15 Dec 2026): both fares re-read, unchanged.
 const RAIL_ONE_WAY = "¥4,790";
 const RAIL_RETURN = "¥9,580";
 
@@ -72,6 +76,80 @@ const TWO_DAY_PASS_URL = klookFor(amanohashidateIneTwoDayPass.url, LOCALE);
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+
+/** R05 (15 Dec 2026): Kyoto → Amanohashidate, one adult one way, conclusion first. */
+const getThereRows = [
+  {
+    way: "결론: 특급 하시다테(이네까지 가려면 당일 투어)",
+    time: "2시간 14분",
+    fare: "¥4,790",
+    changes: "0",
+    ine: "열차는 아마노하시다테까지만 가며, 이네는 버스로 1시간 더",
+  },
+  {
+    way: "특급 하시다테, 교토 → 아마노하시다테",
+    time: "2시간 14분",
+    fare: "지정석 ¥4,790(어린이 ¥2,400)",
+    changes: "없음",
+    ine: "노선버스 ¥400(약 1시간) 또는 2026년 12월 20일까지 급행버스 ¥1,200",
+  },
+  {
+    way: "단카이 고속버스, 교토역(C2) → 아마노하시다테역",
+    time: "2시간 5분(07:20 → 09:25)",
+    fare: "날짜에 따라 ¥3,400~¥3,900(어린이 ¥1,800)",
+    changes: "없음",
+    ine: "아마노하시다테역에서 같은 버스 이용",
+  },
+  {
+    way: "특급 마이즈루, 니시마이즈루에서 환승",
+    time: "3시간 1분",
+    fare: "¥3,860(어린이 ¥1,930)",
+    changes: "1",
+    ine: "아마노하시다테역에서 같은 버스 이용",
+  },
+  {
+    way: "특급 기노사키, 후쿠치야마와 미야즈에서 환승",
+    time: "2시간 53분",
+    fare: "¥3,840(어린이 ¥1,920)",
+    changes: "2",
+    ine: "아마노하시다테역에서 같은 버스 이용",
+  },
+  {
+    way: "아마노하시다테와 이네 당일 투어",
+    time: "교토 왕복 9~11시간",
+    fare: "방문 날짜의 상품 페이지에 표시된 투어 요금",
+    changes: "없음",
+    ine: "예: 이네 후나야, 대부분의 플랜은 이네만 유람선까지",
+  },
+];
+
+/** R05: what runs in winter, from the operators' pages. */
+const winterRows = [
+  {
+    place: "결론: 세 곳 모두 겨울 내내 운영",
+    hours: "전망대는 16:00 전에, 유람선은 마지막 배 16:00에 맞춰 계획",
+    price: "전망대 한 곳 + 유람선, 성인 ¥2,000~¥2,200",
+    off: "2026년 12월 15~18일은 피하세요",
+  },
+  {
+    place: "아마노하시다테 뷰랜드(리프트와 모노레일)",
+    hours: "11월 16일~2월 15일 9:00~16:30. 올라가는 리프트 마지막 16:30, 모노레일 마지막 16:20",
+    price: "성인 ¥1,000, 초등학생 ¥500(올라가는 탑승 포함)",
+    off: "2026년 12월 15~17일 휴무. 12월 14일과 18일은 리프트 종일 운휴(모노레일만 운행). 1월 20일 15:00~21일 11:00, 2월 17일 15:00~18일 11:00 리프트 운휴",
+  },
+  {
+    place: "가사마쓰 공원 케이블카와 리프트",
+    hours: "케이블카는 12~1월 9:00~17:00, 2월은 17:30까지, 15분 간격. 리프트는 10:00~16:00, 12월 1일~1월 5일 매일, 이후 2월 말까지 주말과 공휴일만",
+    price: "왕복 성인 ¥800, 어린이 ¥400(케이블카와 리프트 공통권)",
+    off: "2026년 12월 18일 공원 전체 휴무(케이블카, 리프트, 나리아이지 버스)",
+  },
+  {
+    place: "이네만 유람선",
+    hours: "9:00~16:00 30분 간격, 약 25분, 매일 운항",
+    price: "성인 ¥1,200, 6~12세 ¥600",
+    off: "기상이 나쁘면 운항하지 않을 수 있습니다",
+  },
+];
 
 const tourRows = [
   {
@@ -140,8 +218,8 @@ const officialRows = [
     stop: "아마노하시다테 뷰랜드",
     price: "성인 ¥1,000, 초등학생 ¥500",
     hours: "10월 1일~11월 15일은 9:00부터, 입장권 판매 마감 17:00, 17:30까지 운영. 11월 16일~2월 15일은 9:00~16:30. 정기 휴무일 없음",
-    note: "아마노하시다테역에서 걸어서 약 7분입니다. 11월 18일은 15:00부터 리프트 운행이 중단되고 11월 19일은 11:00부터 운행하며, 모노레일은 정상 운행합니다",
-    source: "amanohashidate.jp",
+    note: "아마노하시다테역에서 걸어서 약 7분입니다. 2026년 12월 15~17일은 휴무이며, 12월 14일과 18일은 리프트가 운휴하고 모노레일만 운행합니다",
+    source: "viewland.jp",
   },
 ];
 
@@ -162,7 +240,7 @@ const routeRows = [
   },
   {
     route: "아마노하시다테역 → 이네, 관광 급행버스(2026년 10월 1일~12월 20일)",
-    time: "09:50, 10:50, 12:50 출발. 이네에서 12:30, 14:30, 15:50 출발",
+    time: "09:50, 10:50, 12:50 출발(히데 선착장 39분 후 도착). 이네에서 12:30, 14:30, 15:50 출발",
     fare: "편도 ¥1,200(어린이 반액), 이 버스 1일 승차권 ¥1,500",
     source: "uminokyoto.jp",
     checked: NOW,
@@ -170,7 +248,7 @@ const routeRows = [
   {
     route: "아마노하시다테역 → 이네, 단카이 노선버스",
     time: "약 1시간. 가마이리 또는 이네 우체국 앞 방면 버스를 탑니다",
-    fare: "운영사 요금표 참고",
+    fare: "이네만 / 히데까지 ¥400(요금 구역 2개, 각 ¥200)",
     source: "tankai.jp, uminokyoto.jp",
     checked: NOW,
   },
@@ -207,7 +285,7 @@ const tourVsSelfRows = [
     item: "교통비(성인 왕복)",
     tour: "투어 요금에 포함됩니다. 방문 날짜의 상품 페이지에서 확인하세요",
     bus: "¥8,300~¥9,300(버스 편도 ¥3,400~¥3,900 + 급행버스 1일 승차권 ¥1,500)",
-    train: "열차 ¥9,580(편도 ¥4,790) + 이네행 버스",
+    train: "¥10,380: 열차 ¥9,580(편도 ¥4,790) + 이네 왕복 노선버스 ¥800",
   },
   {
     item: "편도 환승 횟수",
@@ -301,11 +379,22 @@ const SOURCES = [
   "https://www.ine-kankou.jp/access",
 ];
 
+/** R05: the winter table's sources. */
+const WINTER_SOURCES = [
+  "https://www.viewland.jp/lift_mono/",
+  "https://www.amanohashidate.jp/spot/viewland/",
+  "https://www.tankai.jp/trip/cable/",
+  "https://www.amanohashidate.jp/blog/20261201in/",
+  "https://www.tankai.jp/trip/ineboat/",
+];
+const ROUTEBUS_SOURCE = "https://www.tankai.jp/routebus/";
+const CRAB_SOURCE = "https://www.uminokyoto.jp/feature/detail.php?spid=29";
+
 /** The five questions in FAQPage. The rest stay on the page under "더 많은 질문". */
 const faqItems: FaqItem[] = [
   {
     q: "교토에서 아마노하시다테까지 어떻게 가나요?",
-    a: `교토역에서 특급 하시다테를 타면 환승 없이 2시간 14분 걸리며, 지역 관광 사이트의 참고 예시로 지정석 요금은 약 ¥4,790입니다. 단카이 고속버스는 더 저렴하고 소요 시간도 비슷합니다. 교토역에서 아마노하시다테역까지 2시간 5분, 요금은 날짜에 따라 ¥3,400~¥3,900이며 하루 6회 왕복합니다. 첫 버스는 07:20에 출발해 09:25에 도착합니다. ${NOW} 확인.`,
+    a: `교토역에서 특급 하시다테를 타면 환승 없이 2시간 14분 걸리며, 지역 관광 사이트의 참고 예시로 지정석 요금은 편도 ¥4,790입니다. 단카이 고속버스는 더 저렴하고 소요 시간도 비슷합니다. 교토역에서 아마노하시다테역까지 2시간 5분, 요금은 날짜에 따라 ¥3,400~¥3,900이며 하루 6회 왕복합니다. 첫 버스는 07:20에 출발해 09:25에 도착합니다. 1~2회 환승하는 더 저렴한 열차는 약 3시간, ¥3,840~¥3,860입니다. 이네까지는 단카이 노선버스(¥400)로 1시간 더 가야 하므로, 하루에 두 곳을 모두 보려면 아마노하시다테와 이네 당일 투어가 더 간단합니다. ${NOW} 확인.`,
   },
   {
     q: "아마노하시다테와 이네를 하루에 둘러볼 수 있나요?",
@@ -320,8 +409,8 @@ const faqItems: FaqItem[] = [
     a: `이네만을 도는 데 약 25분 걸립니다. 배는 히데 선착장에서 9:00부터 16:00까지 매시 정각과 30분에 연중 매일 출발하며, 요금은 성인 ¥1,200, 6~12세 ¥600이고 성인 1명당 6세 미만 1명은 무료입니다. 자유여행으로 방문할 때는 사전 예약이 필요 없습니다. 풍속 10m/s, 파고 0.8m, 가시거리 300m 미만일 때는 운항이 중단될 수 있습니다. ${NOW} 확인.`,
   },
   {
-    q: "겨울의 아마노하시다테는 어떤가요?",
-    a: `방문객이 적고 운영 시간이 짧아집니다. 가사마쓰 공원 케이블카는 12월과 1월에 17:00까지 운행하고, 리프트는 12월 1일부터 1월 5일까지 10:00~16:00에 운행한 뒤 2월 말까지는 주말과 공휴일에만 운행합니다. 뷰랜드는 11월 16일부터 2월 15일까지 16:30에 문을 닫습니다. 이네만 유람선은 연중 운항합니다. 이네행 관광 급행버스는 2026년 12월 20일에 운행을 마치므로, 그 뒤 자유여행으로 이네에 가려면 노선버스를 타야 합니다. 눈이 내릴지는 미리 알 수 없으므로, 설경을 기대하기보다는 한적하게 둘러보고 싶을 때 겨울을 고르세요.`,
+    q: "겨울에 아마노하시다테에서는 무엇이 운영하나요?",
+    a: `두 전망대와 이네만 유람선 모두 운영 시간을 줄여 계속 운영합니다. 뷰랜드는 11월 16일부터 2월 15일까지 9:00~16:30에 운영합니다(¥1,000). 가사마쓰 공원 케이블카는 12월과 1월에 9:00~17:00에 운행하며(왕복 ¥800), 리프트는 1월 5일까지 10:00~16:00에 운행한 뒤 2월 말까지는 주말과 공휴일에만 운행합니다. 이네만 유람선은 매일 9:00부터 16:00까지 30분 간격으로 운항합니다(¥1,200). 2026년 12월 15~18일은 피하세요. 뷰랜드는 12월 15~17일, 가사마쓰 공원은 12월 18일에 휴무입니다. 이네행 급행버스는 2026년 12월 20일에 운행을 마치며, 그 뒤 자유여행으로 이네에 가려면 노선버스(¥400)를 타야 합니다. ${NOW} 확인.`,
   },
 ];
 
@@ -332,11 +421,11 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "아마노하시다테에서 이네까지 어떻게 가나요?",
-    a: `2026년 12월 20일까지는 아마노하시다테역에서 09:50, 10:50, 12:50에 출발하는 관광 급행버스를 탈 수 있습니다(편도 ¥1,200, 또는 이 버스 1일 승차권 ¥1,500). 연중 언제든 가마이리 또는 이네 우체국 앞 방면 단카이 노선버스를 탈 수 있으며, 지역 관광 사이트와 단카이 시간표 기준으로 약 1시간 걸립니다. 돌아올 때 급행버스는 이네에서 12:30, 14:30, 15:50에 출발합니다. ${NOW} 확인.`,
+    a: `2026년 12월 20일까지는 아마노하시다테역에서 09:50, 10:50, 12:50에 출발하는 관광 급행버스를 탈 수 있습니다(편도 ¥1,200, 또는 이 버스 1일 승차권 ¥1,500). 연중 언제든 가마이리 또는 이네 우체국 앞 방면 단카이 노선버스를 탈 수 있으며, 지역 관광 사이트와 단카이 시간표 기준으로 약 1시간 걸리고, 단카이의 구역 상한 요금으로 이네만 / 히데까지 ¥400입니다. 돌아올 때 급행버스는 이네에서 12:30, 14:30, 15:50에 출발합니다. ${NOW} 확인.`,
   },
   {
     q: "아마노하시다테는 언제 가는 것이 가장 좋나요?",
-    a: `가장 좋은 달이 따로 있지는 않습니다. JR 서일본은 봄 벚꽃, 여름의 푸른 소나무, 가을 단풍, 겨울 눈을 소개합니다. 주의해야 할 점은 겨울 운영 시간입니다. 케이블카는 연중 운행하지만 12월과 1월에는 17:00에 운행을 마치고, 뷰랜드는 11월 16일부터 2월 15일까지 16:30에 문을 닫으며, 1월 6일부터 2월 말까지 가사마쓰 리프트는 주말과 공휴일에만 운행합니다. 눈이 내릴지는 미리 알 수 없으므로, 설경을 기대하기보다는 한적하게 둘러보고 싶을 때 겨울을 고르세요. ${OWN} 확인.`,
+    a: `가장 좋은 달이 따로 있지는 않습니다. JR 서일본은 봄 벚꽃, 여름의 푸른 소나무, 가을 단풍, 겨울 눈을 소개합니다. 주의해야 할 점은 겨울 운영 시간입니다. 케이블카는 연중 운행하지만 12월과 1월에는 17:00에 운행을 마치고, 뷰랜드는 11월 16일부터 2월 15일까지 16:30에 문을 닫으며, 1월 6일부터 2월 말까지 가사마쓰 리프트는 주말과 공휴일에만 운행합니다. 겨울은 교토 해안의 대게 시즌이기도 하며, 지역 관광 사이트에 따르면 11월 6일부터 3월 20일 무렵까지입니다. 눈이 내릴지는 미리 알 수 없으므로, 설경을 기대하기보다는 한적한 분위기와 대게를 즐기고 싶을 때 겨울을 고르세요. ${NOW} 확인.`,
   },
   {
     q: "비가 오면 어떻게 되나요?",
@@ -468,10 +557,10 @@ export default function KoAmanohashidateIneDayTripPage({ updated }: { updated: P
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>교토에서 아마노하시다테까지는 특급 하시다테로 2시간 14분, 지정석 요금은 편도 {RAIL_ONE_WAY}, 왕복 {RAIL_RETURN}입니다.</strong> 아마노하시다테와 이네 당일 투어는 출발부터 복귀까지 <strong>9~11시간</strong>이 걸리며, 일부 플랜은 유람선과 케이블카 요금이 별도입니다. 고속버스로 직접 가면 교통비 약 ¥8,300~¥9,300에 이네만 유람선 ¥1,200이 더해집니다(바다의 교토, 단카이 기준, 최종 확인: {RAIL_CHECKED_ISO}).
+              <strong>교토에서 아마노하시다테까지는 교토역에서 특급 하시다테를 타세요. 환승 없이 2시간 14분, 지정석 요금은 편도 {RAIL_ONE_WAY}(왕복 {RAIL_RETURN})입니다.</strong> 단카이 고속버스는 2시간 5분에 <strong>¥3,400~¥3,900</strong>이고, 이네까지는 노선버스로 약 1시간 더 갑니다(<strong>¥400</strong>). 교토에서 아마노하시다테 당일치기로 이네 후나야까지 둘러보려면, 아마노하시다테와 이네 당일 투어가 환승 없이 <strong>9~11시간</strong>에 두 곳을 모두 돌아봅니다(바다의 교토, 단카이 기준, 최종 확인: {LAST_CHECKED}).
             </p>
             <p className={styles.verdictText}>
-              <strong>아마노하시다테</strong>는 교토역에서 특급 하시다테로 환승 없이 <strong>2시간 14분</strong>(약 <strong>¥4,790</strong>), 단카이 고속버스로 2시간 5분(<strong>¥3,400~¥3,900</strong>) 걸립니다. <strong>이네</strong>까지는 단카이 노선버스로 약 1시간 더 가거나, 2026년 12월 20일까지 하루 3회 운행하는 <strong>¥1,200</strong> 관광 급행버스를 탑니다. 교토나 오사카에서 출발하는 <strong>아마노하시다테 당일 투어</strong>는 모래톱과 이네 후나야를 둘러보고 약 25분간 이네만 유람선(<strong>¥1,200</strong>)을 타는 일정을 환승 없이 <strong>9~11시간</strong>에 소화할 수 있으므로, 하루 일정이라면 투어가 더 간단합니다. {NOW} 확인.
+              자유여행 교통비는 고속버스와 급행버스로 약 ¥8,300~¥9,300, 열차와 노선버스로 ¥10,380이며, 여기에 약 25분간의 이네만 유람선(<strong>¥1,200</strong>)이 더해집니다. 겨울에도 두 전망대와 유람선은 운영 시간을 줄여 운영하며, 이네행 급행버스는 2026년 12월 20일에 운행을 마칩니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -502,7 +591,58 @@ export default function KoAmanohashidateIneDayTripPage({ updated }: { updated: P
           </div>
         </div>
 
-        <KlookSameDayCards heading="아마노하시다테 당일 일정에 맞춰 함께 예약할 것" cards={sameDayCards} />
+        {/* R05 (15 Dec 2026): "amanohashidate from kyoto" answered first, with every way there in one table. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>가는 방법</span>
+          <h2 className={styles.sectionTitle}>교토에서 아마노하시다테까지 어떻게 가나요?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            교토역에서 특급 하시다테를 타세요. 환승 없이 2시간 14분, 편도 ¥4,790입니다. 단카이 고속버스는 ¥3,400~¥3,900으로 더 저렴하고 2시간 5분 걸리지만, 노선버스로 1시간을 더 가지 않고 이네 후나야까지 가는 방법은 아마노하시다테와 이네 당일 투어뿐입니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["교토 → 아마노하시다테", "소요 시간", "성인 편도 요금", "환승", "이네까지 가나요?"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {getThereRows.map((row, i) => (
+                    <tr key={row.way}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.way}</strong> : row.way}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.time}</strong> : row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.fare}</strong> : row.fare}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.changes}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.ine}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {LAST_CHECKED}. 공식 출처:{" "}
+            {[SOURCES[0], SOURCES[1], ROUTEBUS_SOURCE, SOURCES[3]].map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? ", " : "."}
+              </span>
+            ))}{" "}
+            열차 요금은 지역 관광 사이트의 지정석 참고 예시입니다. 고속버스 요금은 날짜별 요금 달력을 따르며, 가장 높은 요금은 12월 25일부터 1월 5일까지 적용됩니다. 투어 소요 시간은 {OWN}에 확인한 클룩 상품 페이지 기준입니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              교토 출발 아마노하시다테와 이네 당일 투어 →
+            </KlookLink>
+            <KlookLink href={MIYAMA_KYOTO_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              미야마 초가집 마을 포함 →
+            </KlookLink>
+          </div>
+          <KlookSameDayCards heading="아마노하시다테 당일 일정에 맞춰 함께 예약할 것" cards={sameDayCards} />
+          <Stay22Map address={STAY22_KYOTO_MAPS["Kyoto Station"]} label="교토역" locale={LOCALE} />
+        </section>
 
         {/* Table 1: tour vs on your own, conclusion first. */}
         <section className={styles.comparisonSection}>
@@ -675,9 +815,9 @@ export default function KoAmanohashidateIneDayTripPage({ updated }: { updated: P
         {/* Getting there */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>가는 방법</span>
-          <h2 className={styles.sectionTitle}>교토에서 아마노하시다테까지 어떻게 가나요?</h2>
+          <h2 className={styles.sectionTitle}>아마노하시다테에서 이네까지 어떻게 가나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            교토역에서 특급 하시다테를 타세요. 환승 없이 2시간 14분, 약 ¥4,790입니다. 아마노하시다테까지는 쉽게 갈 수 있지만, 이네까지 이동하기는 까다롭습니다. 이네에는 철도가 없으므로 이네 관광협회 안내대로 관광 급행버스(2026년 12월 20일까지)나 <strong>가마이리</strong> 또는 <strong>이네 우체국 앞</strong> 방면 노선버스를 타야 합니다. 철도 패스 중에서는{" "}
+            아마노하시다테역에서 단카이 노선버스를 타면 약 1시간, 이네만 / 히데까지 ¥400입니다. 아마노하시다테까지는 쉽게 갈 수 있지만, 이네까지 이동하기는 까다롭습니다. 이네에는 철도가 없으므로 이네 관광협회 안내대로 관광 급행버스(2026년 12월 20일까지)나 <strong>가마이리</strong> 또는 <strong>이네 우체국 앞</strong> 방면 노선버스를 타야 합니다. 철도 패스 중에서는{" "}
             <Link href="/ko/guides/transport/kansai-wide-area-pass" style={linkStyle}>JR 간사이 와이드 패스</Link>
             (5일간 ¥12,000) 안내에는 아마노하시다테가 패스로 갈 수 있는 여행지로 소개되어 있으며, JR 서일본의 패스 노선도에는 아마노하시다테까지 가는 교토 단고 철도가 이용 가능 구역 안에 표시되어 있습니다.
           </p>
@@ -706,7 +846,7 @@ export default function KoAmanohashidateIneDayTripPage({ updated }: { updated: P
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             최종 확인: {LAST_CHECKED}. 공식 출처:{" "}
-            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], SOURCES[6]].map((s, i, a) => (
+            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], ROUTEBUS_SOURCE, SOURCES[6]].map((s, i, a) => (
               <span key={s}>
                 <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
                 {i < a.length - 1 ? ", " : "."}
@@ -806,12 +946,66 @@ export default function KoAmanohashidateIneDayTripPage({ updated }: { updated: P
         {/* Season */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>방문 시기</span>
-          <h2 className={styles.sectionTitle}>아마노하시다테는 언제 가는 것이 가장 좋나요?</h2>
-          <p className={styles.bodyText}>
-            어느 계절에나 방문할 수 있으므로 보고 싶은 풍경에 따라 시기를 고르세요. JR 서일본은 봄 벚꽃, 여름의 푸른 소나무, 가을 단풍, 겨울 설경을 소개합니다. 일정을 바꿔야 하는 계절은 겨울입니다. 운영 시간이 짧아져 케이블카는 12월과 1월에 <strong>17:00</strong>에 운행을 마치고, 뷰랜드는 11월 16일부터 2월 15일까지 <strong>16:30</strong>에 문을 닫으며, <strong>1월 6일부터 2월 말까지</strong> 가사마쓰 리프트는 주말과 공휴일에만 10:00~16:00에 운행합니다.
+          <h2 className={styles.sectionTitle}>겨울에 아마노하시다테에서는 무엇이 운영하나요?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            두 전망대와 이네만 유람선은 겨울 내내 운영 시간을 줄여 운영합니다. 뷰랜드는 16:30까지, 가사마쓰 공원 케이블카는 17:00까지, 유람선은 마지막 배가 16:00입니다. 피해야 할 날짜는 2026년 12월 15~18일로, 뷰랜드에 이어 가사마쓰 공원이 공사로 휴무합니다.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["겨울(12~2월)", "운영 시간", "성인 요금", "휴무 또는 운휴"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {winterRows.map((row, i) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.place}</strong> : row.place}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.hours}</strong> : row.hours}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.off}</strong> : row.off}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            최종 확인: {LAST_CHECKED}. 공식 출처:{" "}
+            {WINTER_SOURCES.map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? ", " : "."}
+              </span>
+            ))}{" "}
+            두 운영사 모두 이 날짜 외에도 날씨나 점검으로 리프트가 멈출 수 있다고 안내합니다.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.2rem", marginTop: "2rem" }}>
+            겨울(12~2월) 당일치기 전에 무엇을 알아 두어야 하나요?
+          </h3>
+          <ul className={styles.bodyText}>
+            <li>
+              <strong>눈:</strong> JR 서일본은 겨울 설경을 소개하지만, 눈이 내릴지는 미리 알 수 없습니다. 교토 시내가 아니라 교토 북부의 일기 예보를 확인하고, 날짜를 조정할 수 있다면 무료 취소가 가능한 투어 상품을 고르세요.
+            </li>
+            <li>
+              <strong>대게 시즌:</strong>{" "}
+              <a href={CRAB_SOURCE} target="_blank" rel="noopener noreferrer">지역 관광 사이트</a>에 따르면 교토 해안의 대게 시즌은 11월 6일부터 3월 20일 무렵까지이므로, 겨울에는 이네나 아마노하시다테에서 대게 점심을 즐기기 좋습니다. 일부 투어 플랜에는 현지 해산물 식사가 포함됩니다.
+            </li>
+            <li>
+              <strong>이네만 유람선:</strong> 연중 매일 운항하지만, 단카이는 기상이 나쁘면 운항을 멈출 수 있다고 안내하며 갑판의 바닷바람은 더 차갑습니다.
+            </li>
+            <li>
+              <strong>이네행 버스:</strong> 급행버스는 2026년 12월 20일에 운행을 마칩니다. 그 뒤 자유여행으로 이네에 가려면 노선버스(¥400, 약 1시간)를 타야 하며, 평일과 공휴일 시간표가 다릅니다.
+            </li>
+            <li>
+              <strong>짧은 낮 시간:</strong> 전망대가 16:30~17:00에 문을 닫으므로, 09:25 버스로 도착한다면 아마노하시다테를 먼저 둘러보거나 투어에 순서를 맡기세요.
+            </li>
+          </ul>
           <p className={styles.bodyText}>
-            이번 시즌에는 다음 두 날짜에 유의하세요. 단카이는 <strong>12월 18일</strong> 가사마쓰 공원 휴무 공지를 올렸고, 이네행 관광 급행버스는 <strong>2026년 12월 20일</strong> 이후 운행하지 않으므로 그 뒤에는 노선버스만 이용할 수 있습니다({NOW} 확인). 케이블카와 이네만 유람선은 연중 운행하므로 겨울 투어도 충분히 가능합니다. 눈이 내릴지는 미리 알 수 없으므로 설경만 기대하고 예약하지는 마세요. 투어 날짜를 조정할 수 있다면 확정하기 전에 교토 북부의 일기 예보를 확인하고, 무료 취소가 가능한 상품을 이용하세요.
+            다른 계절에는 JR 서일본이 봄 벚꽃, 여름의 푸른 소나무, 가을 단풍을 소개하며, 운영 시간도 길어져 한여름에는 뷰랜드와 케이블카 모두 18:00까지 운영합니다.
           </p>
         </section>
 

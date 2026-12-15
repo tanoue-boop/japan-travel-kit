@@ -383,7 +383,10 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
             sorts the guided itineraries of about 9 hours if you would rather have both in one booking. Coming the other way, as a
             Kyoto day trip from Osaka, the{" "}
             <Link href="/guides/attractions/kyoto-1-day-itinerary" style={linkStyle}>one day in Kyoto</Link> plan
-            gives three timed routes and the Special Rapid times that decide which one fits.
+            gives three timed routes and the Special Rapid times that decide which one fits. Further north, the
+            pine sandbar and the Ine boathouses on the Sea of Japan make the longest day out: our{" "}
+            <Link href="/guides/attractions/amanohashidate-ine-day-trip" style={linkStyle}>Amanohashidate day trip from Kyoto</Link>{" "}
+            guide sets the 2 hour 14 minute limited express against an Amanohashidate and Ine day tour of 9 to 11 hours.
           </p>
           <p className={styles.bodyText}>
             Kyoto&apos;s temple gates are walk-up, but several went up in 2026. On the temples&apos; own sites,
@@ -537,7 +540,7 @@ export default function ThingsToDoKyotoPage({ updated }: { updated: PageUpdated 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Amanohashidate Day Trip (2026): Ine Boathouses, Tours and Trains From Kyoto</p>
+                <p className={styles.relatedTitle}>Amanohashidate &amp; Ine Day Trip from Kyoto: Tour vs DIY (2026)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

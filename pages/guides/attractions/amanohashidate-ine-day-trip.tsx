@@ -6,6 +6,8 @@ import KlookLink from "../../../components/KlookLink";
 import KlookTourPicks from "../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
+import Stay22Map from "../../../components/Stay22Map";
+import { STAY22_KYOTO_MAPS } from "../../../lib/stay22";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import {
@@ -63,11 +65,102 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *   tankai.jp/trip/cable             cable car to 17:30 in November, 17:00 Dec–Jan; lift 10:00–
  *                                    16:00 from 1 Dec to 5 Jan; notice of a park closure on 18 Dec
  *   ine-kankou.jp/access             Kyoto about 3 hours, Osaka about 3.5 by train and bus
+ *
+ * Re-read on 15 December 2026 (task-jtk-20261215-R05), no fare changed:
+ *
+ *   uminokyoto.jp spid=85            Hashidate 2h14 ¥4,790 (child ¥2,400), no change; Maizuru via
+ *                                    Nishi-Maizuru 3h01 ¥3,860, 1 change; Kinosaki via Fukuchiyama
+ *                                    and Miyazu 2h53 ¥3,840, 2 changes (reference examples)
+ *   tankai.jp/highwaybus/kyotoline   Kyoto 07:20 → Amanohashidate Station 09:25, six round trips,
+ *                                    ¥3,400–¥3,900 by S/A/B date band (S = 25 Dec–5 Jan)
+ *   tankai.jp/routebus               area-cap fares: Amanohashidate Station → Ine Bay / Hide ¥400
+ *   tankai.jp/lp/ineex_jp            express bus Amanohashidate Station 09:50 → Hide 10:29, to 20 Dec
+ *   tankai.jp/trip/cable             cable car 9:00–17:00 Dec–Jan, 17:30 Feb, every 15 min; lift
+ *                                    10:00–16:00 1 Dec–5 Jan, then weekends/holidays only to end Feb
+ *   amanohashidate.jp blog 20261201in  Kasamatsu Park closed all day 18 Dec 2026
+ *   viewland.jp (+ lift_mono, 2027 notice)  9:00–16:30 16 Nov–15 Feb, last lift down 16:50;
+ *                                    closed 15–17 Dec 2026, lift off 14 and 18 Dec (monorail only);
+ *                                    lift off 20 Jan 15:00–21 Jan 11:00 and 17 Feb 15:00–18 Feb 11:00
+ *   uminokyoto.jp spid=29            Kyoto crab season 6 Nov to about 20 Mar
  */
 
 const OWN = checkedLabel("2026-11-06");
-const NOW = checkedLabel("2026-11-17");
-const LAST_CHECKED = "2026-11-17";
+const NOW = checkedLabel("2026-12-15");
+const LAST_CHECKED = "2026-12-15";
+
+/** R05 (15 Dec 2026): Kyoto → Amanohashidate, one adult one way, conclusion first. */
+const getThereRows = [
+  {
+    way: "Answer: limited express Hashidate (or a day tour if you want Ine too)",
+    time: "2h14",
+    fare: "¥4,790",
+    changes: "0",
+    ine: "Train to Amanohashidate only; Ine is +1 hour by bus",
+  },
+  {
+    way: "Limited express Hashidate, Kyoto → Amanohashidate",
+    time: "2 hours 14 minutes",
+    fare: "¥4,790 reserved seat (child ¥2,400)",
+    changes: "None",
+    ine: "Route bus ¥400 (about 1 hour) or express bus ¥1,200 to 20 Dec 2026",
+  },
+  {
+    way: "Tankai highway bus, Kyoto Station (C2) → Amanohashidate Station",
+    time: "2 hours 5 minutes (07:20 → 09:25)",
+    fare: "¥3,400–¥3,900 by date (child ¥1,800)",
+    changes: "None",
+    ine: "Same buses from Amanohashidate Station",
+  },
+  {
+    way: "Limited express Maizuru, change at Nishi-Maizuru",
+    time: "3 hours 1 minute",
+    fare: "¥3,860 (child ¥1,930)",
+    changes: "1",
+    ine: "Same buses from Amanohashidate Station",
+  },
+  {
+    way: "Limited express Kinosaki, change at Fukuchiyama and Miyazu",
+    time: "2 hours 53 minutes",
+    fare: "¥3,840 (child ¥1,920)",
+    changes: "2",
+    ine: "Same buses from Amanohashidate Station",
+  },
+  {
+    way: "Amanohashidate & Ine day tour",
+    time: "9–11 hours, Kyoto and back",
+    fare: "Tour price on the listing for your date",
+    changes: "None",
+    ine: "Yes: Ine Funaya and, on most plans, the Ine Bay boat",
+  },
+];
+
+/** R05: what runs in winter, from the operators' pages. */
+const winterRows = [
+  {
+    place: "Answer: all three run all winter",
+    hours: "Plan the viewpoints before 16:00 and the boat by its 16:00 last sailing",
+    price: "¥2,000–¥2,200 adult for one viewpoint + the boat",
+    off: "Avoid 15–18 Dec 2026",
+  },
+  {
+    place: "Amanohashidate Viewland (lift and monorail)",
+    hours: "9:00–16:30 from 16 Nov to 15 Feb; last lift up 16:30, last monorail up 16:20",
+    price: "¥1,000 adult, ¥500 elementary (includes the ride up)",
+    off: "Closed 15–17 Dec 2026; lift off all day 14 and 18 Dec (monorail only); lift off 20 Jan from 15:00 to 21 Jan 11:00 and 17 Feb from 15:00 to 18 Feb 11:00",
+  },
+  {
+    place: "Kasamatsu Park cable car and lift",
+    hours: "Cable car 9:00–17:00 Dec–Jan, to 17:30 in Feb, every 15 minutes. Lift 10:00–16:00, 1 Dec–5 Jan daily, then weekends and holidays only to the end of Feb",
+    price: "¥800 adult, ¥400 child return (one ticket for either)",
+    off: "Whole park closed 18 Dec 2026 (cable car, lift and Nariai-ji bus)",
+  },
+  {
+    place: "Ine Bay sightseeing boat",
+    hours: "9:00–16:00 every 30 minutes, about 25 minutes, open every day",
+    price: "¥1,200 adult, ¥600 ages 6–12",
+    off: "May not sail in rough weather",
+  },
+];
 
 const tourRows = [
   {
@@ -136,8 +229,8 @@ const officialRows = [
     stop: "Amanohashidate Viewland",
     price: "¥1,000 adult, ¥500 elementary",
     hours: "1 October to 15 November: from 9:00, last tickets 17:00, open to 17:30. 16 November to 15 February: 9:00–16:30. No regular closing day",
-    note: "About 7 minutes on foot from Amanohashidate Station. On 18 November the lift stops from 15:00 and on 19 November it starts at 11:00; the monorail keeps running",
-    source: "amanohashidate.jp",
+    note: "About 7 minutes on foot from Amanohashidate Station. Closed 15–17 December 2026; the lift is off on 14 and 18 December, when only the monorail runs",
+    source: "viewland.jp",
   },
 ];
 
@@ -158,7 +251,7 @@ const routeRows = [
   },
   {
     route: "Amanohashidate Station → Ine, sightseeing express bus (1 Oct–20 Dec 2026)",
-    time: "Leaves 09:50, 10:50, 12:50; back from Ine 12:30, 14:30, 15:50",
+    time: "Leaves 09:50, 10:50, 12:50 (Hide pier 39 minutes later); back from Ine 12:30, 14:30, 15:50",
     fare: "¥1,200 one way (child half); ¥1,500 one-day ticket for this bus",
     source: "uminokyoto.jp",
     checked: NOW,
@@ -166,7 +259,7 @@ const routeRows = [
   {
     route: "Amanohashidate Station → Ine, Tankai route bus",
     time: "About 1 hour; board for Kamairi or Ine Yubinkyoku-mae",
-    fare: "On the operator's fare table",
+    fare: "¥400 to Ine Bay / Hide (two fare areas at ¥200 each)",
     source: "tankai.jp, uminokyoto.jp",
     checked: NOW,
   },
@@ -203,7 +296,7 @@ const tourVsSelfRows = [
     item: "Transport cost, adult return",
     tour: "In the tour price — check the listing for your date",
     bus: "¥8,300–¥9,300 (bus ¥3,400–¥3,900 each way + ¥1,500 express-bus day ticket)",
-    train: "¥9,580 by train (¥4,790 each way) + the bus to Ine",
+    train: "¥10,380: ¥9,580 by train (¥4,790 each way) + ¥800 route bus to Ine and back",
   },
   {
     item: "Changes each way",
@@ -297,11 +390,22 @@ const SOURCES = [
   "https://www.ine-kankou.jp/access",
 ];
 
+/** R05: the winter table's sources. */
+const WINTER_SOURCES = [
+  "https://www.viewland.jp/lift_mono/",
+  "https://www.amanohashidate.jp/spot/viewland/",
+  "https://www.tankai.jp/trip/cable/",
+  "https://www.amanohashidate.jp/blog/20261201in/",
+  "https://www.tankai.jp/trip/ineboat/",
+];
+const ROUTEBUS_SOURCE = "https://www.tankai.jp/routebus/";
+const CRAB_SOURCE = "https://www.uminokyoto.jp/feature/detail.php?spid=29";
+
 /** The five questions in FAQPage (R02). The rest stay on the page under "More questions". */
 const faqItems = [
   {
     q: "How do I get to Amanohashidate from Kyoto?",
-    a: `By the limited express Hashidate from Kyoto Station: 2 hours 14 minutes with no change, about ¥4,790 for a reserved seat on the regional tourism site's reference example. The Tankai highway bus is cheaper and about as fast, 2 hours 5 minutes from Kyoto Station to Amanohashidate Station at ¥3,400 to ¥3,900 by date, with six round trips a day; the first leaves at 07:20 and arrives at 09:25. Checked ${NOW}.`,
+    a: `By the limited express Hashidate from Kyoto Station: 2 hours 14 minutes with no change, ¥4,790 one way for a reserved seat on the regional tourism site's reference example. The Tankai highway bus is cheaper and about as fast, 2 hours 5 minutes from Kyoto Station to Amanohashidate Station at ¥3,400 to ¥3,900 by date, with six round trips a day; the first leaves at 07:20 and arrives at 09:25. Cheaper trains with one or two changes take about 3 hours for ¥3,840 to ¥3,860. Ine is another hour by Tankai route bus (¥400), which is why an Amanohashidate and Ine day tour is the simpler way to see both in one day. Checked ${NOW}.`,
   },
   {
     q: "Can you do Amanohashidate and Ine in one day?",
@@ -316,8 +420,8 @@ const faqItems = [
     a: `About 25 minutes around Ine Bay. Boats leave Hide pier on the hour and half-hour from 9:00 to 16:00, every day of the year, and cost ¥1,200 for adults and ¥600 for ages 6 to 12, with one under-6 free per adult. No advance booking is needed for an individual visit. They can stop in wind of 10 m/s, waves of 0.8 m or visibility under 300 m. Checked ${NOW}.`,
   },
   {
-    q: "What is Amanohashidate like in winter?",
-    a: `Quieter, with shorter hours. The Kasamatsu cable car runs to 17:00 in December and January, and the lift from 10:00 to 16:00 between 1 December and 5 January, then only on weekends and holidays to the end of February. Viewland closes at 16:30 from 16 November to 15 February. The Ine boat runs all year. The sightseeing express bus to Ine ends on 20 December 2026, so from then the route bus is the way to Ine on your own. Snow cannot be booked, so choose winter for the quiet, not a guaranteed white view.`,
+    q: "What is open at Amanohashidate in winter?",
+    a: `Both viewpoints and the Ine boat stay open, on shorter hours. Viewland runs 9:00 to 16:30 from 16 November to 15 February (¥1,000). The Kasamatsu cable car runs 9:00 to 17:00 in December and January (¥800 return); its lift runs 10:00 to 16:00 to 5 January, then only on weekends and holidays to the end of February. The Ine Bay boat sails every 30 minutes from 9:00 to 16:00 every day (¥1,200). Avoid 15 to 18 December 2026: Viewland is closed 15 to 17 December and Kasamatsu Park on 18 December. The express bus to Ine ends on 20 December 2026; after that the route bus (¥400) is the way to Ine on your own. Checked ${NOW}.`,
   },
 ];
 
@@ -328,11 +432,11 @@ const moreFaqItems = [
   },
   {
     q: "How do I get from Amanohashidate to Ine?",
-    a: `Until 20 December 2026, by the sightseeing express bus from Amanohashidate Station at 09:50, 10:50 or 12:50 (¥1,200 one way, or a ¥1,500 one-day ticket for that bus). At any time of year, by Tankai route bus for Kamairi or Ine Yubinkyoku-mae, about an hour on the regional tourism site and Tankai's timetable. Coming back, the express bus leaves Ine at 12:30, 14:30 and 15:50. Checked ${NOW}.`,
+    a: `Until 20 December 2026, by the sightseeing express bus from Amanohashidate Station at 09:50, 10:50 or 12:50 (¥1,200 one way, or a ¥1,500 one-day ticket for that bus). At any time of year, by Tankai route bus for Kamairi or Ine Yubinkyoku-mae, about an hour on the regional tourism site and Tankai's timetable, for ¥400 to Ine Bay / Hide under Tankai's area-cap fares. Coming back, the express bus leaves Ine at 12:30, 14:30 and 15:50. Checked ${NOW}.`,
   },
   {
     q: "What is the best time to visit Amanohashidate?",
-    a: `There is no single best month. JR West describes cherry blossom in spring, green pines in summer, autumn colour and snow in winter. The practical point is winter hours. The cable car runs all year but stops at 17:00 in December and January, Viewland closes at 16:30 from 16 November to 15 February, and from 6 January to the end of February the Kasamatsu lift runs only on weekends and holidays. Snow is not something you can book, so choose winter for the quiet rather than for a guaranteed white view. Read ${OWN}.`,
+    a: `There is no single best month. JR West describes cherry blossom in spring, green pines in summer, autumn colour and snow in winter. The practical point is winter hours. The cable car runs all year but stops at 17:00 in December and January, Viewland closes at 16:30 from 16 November to 15 February, and from 6 January to the end of February the Kasamatsu lift runs only on weekends and holidays. Winter is also crab season on the Kyoto coast, from 6 November to about 20 March on the regional tourism site. Snow is not something you can book, so choose winter for the quiet and the crab rather than for a guaranteed white view. Checked ${NOW}.`,
   },
   {
     q: "What happens on a rainy day?",
@@ -360,7 +464,7 @@ const moreFaqItems = [
 // Re-read on this date at uminokyoto.jp spid=85: limited express Hashidate, Kyoto →
 // Amanohashidate, reserved seat, no change, 2h14, ¥4,790 (child ¥2,400) one way; and
 // tankai.jp/highwaybus/kyotoline: ¥3,400–¥3,900 from 1 Oct 2026, first bus 07:20.
-const RAIL_CHECKED_ISO = "2026-12-04";
+// R05 (15 Dec 2026): both fares re-read, unchanged.
 const RAIL_ONE_WAY = "¥4,790";
 const RAIL_RETURN = "¥9,580";
 
@@ -495,21 +599,17 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
           <div className={styles.verdictBody}>
             {/* Answer-first: the first body paragraph of the article, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>From Kyoto, Amanohashidate is 2 hours 14 minutes on the Hashidate limited express —{" "}
-              {RAIL_ONE_WAY} one way, {RAIL_RETURN} return for a reserved seat</strong> — and an Amanohashidate &amp;
-              Ine day tour takes <strong>9 to 11 hours</strong> door to door, with the boat and cable car extra on some
-              plans. Doing it yourself by highway bus costs about ¥8,300–¥9,300 in transport plus the ¥1,200 Ine Bay
-              boat (Umi no Kyoto and Tankai, Last checked: {RAIL_CHECKED_ISO}).
+              <strong>To get to Amanohashidate from Kyoto, take the limited express Hashidate from Kyoto Station:
+              2 hours 14 minutes with no change, {RAIL_ONE_WAY} one way ({RAIL_RETURN} return) for a reserved
+              seat.</strong> The Tankai highway bus takes 2 hours 5 minutes for <strong>¥3,400–¥3,900</strong>, and
+              Ine is about another hour by route bus (<strong>¥400</strong>). For an Amanohashidate day trip from
+              Kyoto that also takes in the Ine Funaya boathouses, an Amanohashidate &amp; Ine day tour does both in{" "}
+              <strong>9 to 11 hours</strong> with no changes (Umi no Kyoto and Tankai, Last checked: {LAST_CHECKED}).
             </p>
             <p className={styles.verdictText}>
-              <strong>Amanohashidate</strong> is <strong>2 hours 14 minutes</strong> from Kyoto Station on the
-              Hashidate limited express with no change (about <strong>¥4,790</strong>), or 2 hours 5 minutes on
-              the Tankai highway bus (<strong>¥3,400–¥3,900</strong>). <strong>Ine</strong> is about another hour
-              by Tankai route bus, or a <strong>¥1,200</strong> sightseeing express bus that runs three times a
-              day until 20 December 2026. An <strong>Amanohashidate day tour</strong> from Kyoto or Osaka covers
-              the sandbar, the Ine Funaya boathouses and the 25-minute Ine Bay boat (<strong>¥1,200</strong>) in{" "}
-              <strong>9 to 11 hours</strong> with no changes, which is why it is the simpler choice for one day.
-              Checked {NOW}.
+              Doing it yourself costs about ¥8,300–¥9,300 in transport by highway bus and express bus, or ¥10,380
+              by train and route bus, before the 25-minute Ine Bay boat (<strong>¥1,200</strong>). In winter both
+              viewpoints and the boat stay open on shorter hours; the express bus to Ine ends on 20 December 2026.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={amanohashidateIneFullDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -540,11 +640,66 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
           </div>
         </div>
 
-        {/* R02: the 6.5% hotel and the 20% eSIM, directly under the tour buttons. */}
-        <KlookSameDayCards heading="Book Around Your Amanohashidate Day" cards={amanohashidateAnswerCards} />
-
         {/* P01 (11 Dec 2026): Simbye-first eSIM line before the first heading; only a Klook eSIM card sat above it. */}
         <EsimQuickLine />
+
+        {/* R05 (15 Dec 2026): "amanohashidate from kyoto" answered first, with every way there in one table. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Getting there</span>
+          <h2 className={styles.sectionTitle}>How Do I Get to Amanohashidate From Kyoto?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Take the limited express Hashidate from Kyoto Station: 2 hours 14 minutes with no change, ¥4,790 one
+            way. The Tankai highway bus is cheaper at ¥3,400–¥3,900 and takes 2 hours 5 minutes, but only an
+            Amanohashidate and Ine day tour reaches the Ine Funaya boathouses without another hour on a local bus.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Kyoto → Amanohashidate", "Time", "One-way adult fare", "Changes", "Reaches Ine?"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {getThereRows.map((row, i) => (
+                    <tr key={row.way}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.way}</strong> : row.way}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.time}</strong> : row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.fare}</strong> : row.fare}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.changes}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.ine}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED}. Official sources:{" "}
+            {[SOURCES[0], SOURCES[1], ROUTEBUS_SOURCE, SOURCES[3]].map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? ", " : "."}
+              </span>
+            ))}{" "}
+            Train fares are the regional tourism site&apos;s reference examples for a reserved seat. Highway bus
+            fares follow a date calendar; the top band applies from 25 December to 5 January. Tour length is
+            the Klook listings as read {OWN}.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={amanohashidateIneFullDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              Amanohashidate &amp; Ine day tour from Kyoto →
+            </KlookLink>
+            <KlookLink href={amanohashidateIneMiyamaKyotoTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              With Miyama thatched village →
+            </KlookLink>
+          </div>
+          {/* The 6.5% Kyoto Station hotel and the 20% eSIM, then the Stay22 map, under the tour buttons. */}
+          <KlookSameDayCards heading="Book Around Your Amanohashidate Day" cards={amanohashidateAnswerCards} />
+          <Stay22Map address={STAY22_KYOTO_MAPS["Kyoto Station"]} label="Kyoto Station" />
+        </section>
 
         {/* R02 table 1: tour vs on your own, conclusion first. */}
         <section className={styles.comparisonSection}>
@@ -737,10 +892,10 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
         {/* Tour or not */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Getting there</span>
-          <h2 className={styles.sectionTitle}>How Do You Get to Amanohashidate From Kyoto?</h2>
+          <h2 className={styles.sectionTitle}>How Do You Get From Amanohashidate to Ine?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Take the limited express Hashidate from Kyoto Station: 2 hours 14 minutes, no change, about
-            ¥4,790. Reaching Amanohashidate is easy; Ine is the difficult part. It has no railway, so you
+            By Tankai route bus from Amanohashidate Station: about an hour, ¥400 to Ine Bay / Hide. Reaching
+            Amanohashidate is easy; Ine is the difficult part. It has no railway, so you
             need the sightseeing express bus (to 20 December 2026) or a route bus for{" "}
             <strong>Kamairi</strong> or <strong>Ine Yubinkyoku-mae</strong>, as Ine&apos;s tourism association
             advises. On a rail pass, the{" "}
@@ -773,7 +928,7 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
           </div>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Last checked: {LAST_CHECKED}. Official sources:{" "}
-            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], SOURCES[6]].map((s, i, a) => (
+            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], ROUTEBUS_SOURCE, SOURCES[6]].map((s, i, a) => (
               <span key={s}>
                 <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
                 {i < a.length - 1 ? ", " : "."}
@@ -884,22 +1039,76 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
         {/* Season */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>When to go</span>
-          <h2 className={styles.sectionTitle}>What Is the Best Time to Visit Amanohashidate?</h2>
-          <p className={styles.bodyText}>
-            Any season works, so pick the one you want to see. JR West describes cherry blossom in spring, green
-            pines in summer, autumn colour and snow-covered views in winter. Winter is the one that changes the
-            plan, because hours shorten: the cable car stops at <strong>17:00</strong> in December and January,
-            Viewland closes at <strong>16:30</strong> from 16 November to 15 February, and from{" "}
-            <strong>6 January to the end of February</strong> the Kasamatsu lift runs only on weekends and
-            holidays, from 10:00 to 16:00.
+          <h2 className={styles.sectionTitle}>What Is Open at Amanohashidate in Winter?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Both viewpoints and the Ine Bay boat run all winter, on shorter hours: Viewland to 16:30, the
+            Kasamatsu cable car to 17:00 and the boat to its 16:00 last sailing. The dates to avoid are 15 to 18
+            December 2026, when Viewland and then Kasamatsu Park close for works.
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Winter (Dec–Feb)", "Hours", "Adult fare", "Closed or not running"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {winterRows.map((row, i) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.place}</strong> : row.place}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.hours}</strong> : row.hours}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.off}</strong> : row.off}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            Last checked: {LAST_CHECKED}. Official sources:{" "}
+            {WINTER_SOURCES.map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? ", " : "."}
+              </span>
+            ))}{" "}
+            Both operators say a lift can stop for weather or maintenance outside these dates.
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.2rem", marginTop: "2rem" }}>
+            What Should You Know Before a Winter Day Trip (December to February)?
+          </h3>
+          <ul className={styles.bodyText}>
+            <li>
+              <strong>Snow:</strong> JR West describes snow-covered views in winter, but snow cannot be booked.
+              Check the forecast for northern Kyoto, not Kyoto city, and pick a tour listing with free
+              cancellation if your date is flexible.
+            </li>
+            <li>
+              <strong>Crab season:</strong> the Kyoto coast&apos;s snow crab season runs from 6 November to
+              about 20 March on the{" "}
+              <a href={CRAB_SOURCE} target="_blank" rel="noopener noreferrer">regional tourism site</a>, so winter is
+              the time for a crab lunch at Ine or Amanohashidate; some tour plans include a local seafood meal.
+            </li>
+            <li>
+              <strong>Ine Bay boat:</strong> it sails every day of the year, but Tankai says it may stop in rough
+              weather, and the sea wind is colder on deck.
+            </li>
+            <li>
+              <strong>Buses to Ine:</strong> the express bus ends on 20 December 2026. After that, the route
+              bus (¥400, about an hour) is the way to Ine on your own, with weekday and holiday timetables.
+            </li>
+            <li>
+              <strong>Short daylight:</strong> with the viewpoints closing by 16:30 to 17:00, see Amanohashidate
+              first if you arrive on the 09:25 bus, or let a tour set the order.
+            </li>
+          </ul>
           <p className={styles.bodyText}>
-            Two dates matter this season: Tankai has posted a notice of a Kasamatsu Park closure on{" "}
-            <strong>18 December</strong>, and the sightseeing express bus to Ine stops after{" "}
-            <strong>20 December 2026</strong>, leaving the route bus (read {NOW}). The cable car and the Ine
-            boat run all year, so a winter tour is workable. Snow itself cannot be
-            planned for, so do not book only for it. If the tour date is flexible, check the
-            forecast for northern Kyoto before you lock it in, and use a listing with free cancellation.
+            In other seasons, JR West describes cherry blossom in spring, green pines in summer and autumn colour,
+            and hours run later: Viewland to 18:00 and the cable car to 18:00 in high summer.
           </p>
         </section>
 

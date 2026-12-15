@@ -892,7 +892,7 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText}>
             If a third day turns up, the furthest trip that still fits in one from a Kyoto hotel is the Sea
             of Japan coast: our{" "}
-            <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate day trip</Link> guide
+            <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate and Ine day tour</Link> guide
             sets a 9 to 11-hour tour with the Ine boathouses against the limited express and the bus.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
@@ -1224,7 +1224,7 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Amanohashidate Day Trip from Kyoto 2026: Tour vs Train &amp; Ine</p>
+                <p className={styles.relatedTitle}>Amanohashidate &amp; Ine Day Trip from Kyoto: Tour vs DIY (2026)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

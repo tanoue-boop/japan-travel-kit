@@ -762,7 +762,9 @@ const days: Day[] = [
         your Kyoto day falls before the winter closure or from 1 March, the running days and how seats
         are sold are in our{" "}
         <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train tickets</Link>{" "}
-        guide.
+        guide. With a spare winter day, the Sea of Japan coast is in crab season: an{" "}
+        <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate and Ine day tour</Link>{" "}
+        from Kyoto takes 9 to 11 hours, and the viewpoints close by 16:30 to 17:00 in winter.
       </>
     ),
     picks: [

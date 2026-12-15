@@ -809,7 +809,7 @@ export default function HimejiCastleDayTripPage({ updated }: { updated: PageUpda
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Amanohashidate Day Trip (2026): Ine Boathouses, Tours and Trains From Kyoto</p>
+                <p className={styles.relatedTitle}>Amanohashidate &amp; Ine Day Trip from Kyoto: Tour vs DIY (2026)</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -555,7 +555,9 @@ export default function KinosakiOnsenDayTripPage({ updated }: { updated: PageUpd
             Not the train you need. JR West&apos;s Kansai Area Pass cannot be used on limited expresses other than
             the HARUKA, so the Konotori is out. The <strong>Kansai WIDE Area Pass</strong> ({WIDE} adult, ¥6,000
             child, 5 days) names Kinosaki Onsen as an excursion and includes reserved seats on the Konotori. It pays
-            if Kinosaki is one of several long JR days in Kansai — Himeji by Sanyo Shinkansen, or Amanohashidate.
+            if Kinosaki is one of several long JR days in Kansai — Himeji by Sanyo Shinkansen, or an{" "}
+            <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate day trip from Kyoto</Link>{" "}
+            on the Kyoto Tango Railway.
             Read on westjr.co.jp {OWN}. Our{" "}
             <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass guide</Link> has the sums.
           </p>
@@ -646,7 +648,7 @@ export default function KinosakiOnsenDayTripPage({ updated }: { updated: PageUpd
               { href: "/guides/attractions/arima-onsen-day-trip", title: "Arima Onsen Day Trip (2026): From Osaka or Kobe" },
               { href: "/guides/attractions/kansai-area-pass", title: "JR Kansai Area Pass 2026: Price (1-4 Days), Map & Worth It" },
               { href: "/guides/attractions/himeji-castle-day-trip", title: "Himeji Castle Day Trip (2026)" },
-              { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate Day Trip (2026): Ine Boathouses, Tours and Trains" },
+              { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate & Ine Day Trip from Kyoto: Tour vs DIY (2026)" },
               { href: "/guides/attractions/where-to-stay-in-osaka", title: "Where to Stay in Osaka 2026: Namba vs Umeda vs Shin-Osaka" },
               { href: "/guides/attractions/kusatsu-onsen-day-trip", title: "Kusatsu Onsen Day Trip from Tokyo: Bus, Baths & Winter" },
               { href: "/guides/attractions", title: "More Things to Do in Japan →" },

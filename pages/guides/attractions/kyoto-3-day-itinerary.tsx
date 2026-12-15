@@ -276,7 +276,7 @@ const relatedGuides = [
   { href: "/guides/attractions/arashiyama-bamboo-forest-tour", title: "Arashiyama Bamboo Forest Tour (2026): Best Time, Tours and Routes From Kyoto" },
   { href: "/guides/attractions/kyoto-2-day-itinerary", title: "Kyoto 2-Day Itinerary (2026): Times per Stop + Where to Stay" },
   { href: "/guides/attractions/osaka-kyoto-3-day-itinerary", title: "Osaka Kyoto 3 Day Itinerary (2026): Day by Day & Bookings" },
-  { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate Day Trip from Kyoto 2026: Tour vs Train & Ine" },
+  { href: "/guides/attractions/amanohashidate-ine-day-trip", title: "Amanohashidate & Ine Day Trip from Kyoto: Tour vs DIY (2026)" },
   { href: "/guides/attractions/nara-day-trip", title: "Nara Day Trip from Kyoto or Osaka: Route, Times & Costs 2026" },
   { href: "/guides/attractions/fushimi-inari-tour", title: "Fushimi Inari Tour 2026: Hike Time, Hours & Best Time" },
   { href: "/guides/attractions/gion-night-walking-tour", title: "Gion Night Walking Tour 2026: Times, Types & Photo Rules" },
@@ -455,8 +455,9 @@ export default function Kyoto3DayItineraryPage({ updated }: { updated: PageUpdat
             The plan has a simple order: the walking day first, the early start second, and the day trip last.
             Three full days needs three nights, so arrive the evening before Day 1 and leave the morning after
             Day 3. If you have a fourth day, our{" "}
-            <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate day trip</Link> guide
-            covers the longer trip north to the Sea of Japan.
+            <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate day trip from Kyoto</Link> guide
+            covers the longer trip north to the Sea of Japan: 2 hours 14 minutes on the limited express
+            Hashidate, ¥4,790 one way, or a 9 to 11-hour tour that adds the Ine boathouses.
           </p>
           <p className={styles.bodyText}>
             Day 1 is the kimono day, because Higashiyama and Gion are all on foot. For shop prices,

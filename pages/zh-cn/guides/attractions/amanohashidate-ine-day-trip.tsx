@@ -18,6 +18,8 @@ import KlookTourPicks from "../../../../components/KlookTourPicks";
 import KlookTripPrep from "../../../../components/KlookTripPrep";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import Stay22Map from "../../../../components/Stay22Map";
+import { STAY22_KYOTO_MAPS } from "../../../../lib/stay22";
 import {
   amanohashidateAnswerCards,
   amanohashidateIneBayScenicTour,
@@ -46,6 +48,8 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // results (livejapan.com/zh-cn tour listings, bring-you.info zh-hans "伊根舟屋+天桥立一日旅行团",
 // pelago.com/zh "天桥立、伊根舟屋和知恩寺一日游", enjoy-osaka-kyoto-kobe.com zh-Hans). No Klook ad
 // id: the spare list was empty on 4 Dec 2026, so links keep aid=119070.
+// Re-read 15 Dec 2026 (task jtk-20261215-R05), no fare changed; added the getting-there comparison
+// table (Kyoto → Amanohashidate, conclusion first) and the winter table, mirrored from the English page.
 
 const LOCALE = "zh-cn" as const;
 const ROUTE = "/zh-cn/guides/attractions/amanohashidate-ine-day-trip";
@@ -55,9 +59,8 @@ const DESC =
   "从京都搭特急“桥立号”到天桥立 2 小时 14 分（单程 ¥4,790、往返 ¥9,580），高速巴士 ¥3,400–3,900；含伊根舟屋的一日游需 9–11 小时。";
 
 const OWN = dateLabel("2026-11-06", LOCALE);
-const NOW = dateLabel("2026-11-17", LOCALE);
-const LAST_CHECKED = "2026-11-17";
-const RAIL_CHECKED_ISO = "2026-12-04";
+const NOW = dateLabel("2026-12-15", LOCALE);
+const LAST_CHECKED = "2026-12-15";
 const RAIL_ONE_WAY = "¥4,790";
 const RAIL_RETURN = "¥9,580";
 
@@ -70,6 +73,80 @@ const TWO_DAY_PASS_URL = klookFor(amanohashidateIneTwoDayPass.url, LOCALE);
 
 const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const noteStyle = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
+
+/** R05 (15 Dec 2026): Kyoto → Amanohashidate, one adult one way, conclusion first. */
+const getThereRows = [
+  {
+    way: "结论：搭特急“桥立号”（想顺便去伊根就参加一日游）",
+    time: "2 小时 14 分",
+    fare: "¥4,790",
+    changes: "0",
+    ine: "火车只到天桥立；去伊根还要乘巴士约 1 小时",
+  },
+  {
+    way: "特急“桥立号”，京都 → 天桥立",
+    time: "2 小时 14 分",
+    fare: "指定席 ¥4,790（儿童 ¥2,400）",
+    changes: "无",
+    ine: "公共巴士 ¥400（约 1 小时），或观光急行巴士 ¥1,200（运行至 2026 年 12 月 20 日）",
+  },
+  {
+    way: "丹海高速巴士，京都站（C2 乘车处）→ 天桥立站",
+    time: "2 小时 5 分（07:20 → 09:25）",
+    fare: "¥3,400～¥3,900，因日期而异（儿童 ¥1,800）",
+    changes: "无",
+    ine: "从天桥立站乘同样的巴士",
+  },
+  {
+    way: "特急“舞鹤号”，在西舞鹤换乘",
+    time: "3 小时 1 分",
+    fare: "¥3,860（儿童 ¥1,930）",
+    changes: "1",
+    ine: "从天桥立站乘同样的巴士",
+  },
+  {
+    way: "特急“城崎号”，在福知山和宫津换乘",
+    time: "2 小时 53 分",
+    fare: "¥3,840（儿童 ¥1,920）",
+    changes: "2",
+    ine: "从天桥立站乘同样的巴士",
+  },
+  {
+    way: "天桥立与伊根一日游",
+    time: "9～11 小时，京都往返",
+    fare: "团费见所选日期的商品页",
+    changes: "无",
+    ine: "可以：伊根舟屋，多数套餐还含伊根湾游览船",
+  },
+];
+
+/** R05: what runs in winter, from the operators' pages. */
+const winterRows = [
+  {
+    place: "结论：三处冬季都照常运营",
+    hours: "观景台请在 16:00 前游览，游览船末班 16:00",
+    price: "一个观景台 + 游览船，成人 ¥2,000～¥2,200",
+    off: "避开 2026 年 12 月 15～18 日",
+  },
+  {
+    place: "天桥立 View Land（吊椅和单轨列车）",
+    hours: "11 月 16 日至 2 月 15 日 9:00～16:30；吊椅上行末班 16:30，单轨列车上行末班 16:20",
+    price: "成人 ¥1,000，小学生 ¥500（含上山交通）",
+    off: "2026 年 12 月 15～17 日闭园；12 月 14 日和 18 日吊椅全天停运（仅单轨列车运行）；1 月 20 日 15:00 至 1 月 21 日 11:00、2 月 17 日 15:00 至 2 月 18 日 11:00 吊椅停运",
+  },
+  {
+    place: "笠松公园缆车与吊椅",
+    hours: "缆车 12 月和 1 月 9:00～17:00，2 月至 17:30，每 15 分钟一班。吊椅 10:00～16:00，12 月 1 日至 1 月 5 日每天运行，之后到 2 月底仅周末和节假日运行",
+    price: "往返成人 ¥800，儿童 ¥400（同一张票可乘缆车或吊椅）",
+    off: "2026 年 12 月 18 日全园闭园（缆车、吊椅和成相寺巴士）",
+  },
+  {
+    place: "伊根湾游览船",
+    hours: "9:00～16:00，每 30 分钟一班，约 25 分钟，每天运营",
+    price: "成人 ¥1,200，6～12 岁 ¥600",
+    off: "风浪大时可能停航",
+  },
+];
 
 const tourRows = [
   {
@@ -138,8 +215,8 @@ const officialRows = [
     stop: "天桥立 View Land（天桥立ビューランド）",
     price: "成人 ¥1,000，小学生 ¥500",
     hours: "10 月 1 日至 11 月 15 日：9:00 开放，17:00 停止售票，开放至 17:30。11 月 16 日至 2 月 15 日：9:00～16:30。无固定闭园日",
-    note: "从天桥立站步行约 7 分钟。11 月 18 日吊椅 15:00 起停运，11 月 19 日 11:00 起运行；单轨列车照常运行",
-    source: "amanohashidate.jp",
+    note: "从天桥立站步行约 7 分钟。2026 年 12 月 15～17 日闭园；12 月 14 日和 18 日吊椅停运，仅单轨列车运行",
+    source: "viewland.jp",
   },
 ];
 
@@ -160,7 +237,7 @@ const routeRows = [
   },
   {
     route: "天桥立站 → 伊根，观光急行巴士（2026 年 10 月 1 日至 12 月 20 日）",
-    time: "09:50、10:50、12:50 发车；伊根回程 12:30、14:30、15:50",
+    time: "09:50、10:50、12:50 发车（39 分钟后到日出码头）；伊根回程 12:30、14:30、15:50",
     fare: "单程 ¥1,200（儿童半价）；这条巴士的一日券 ¥1,500",
     source: "uminokyoto.jp",
     checked: NOW,
@@ -168,7 +245,7 @@ const routeRows = [
   {
     route: "天桥立站 → 伊根，丹海公共巴士",
     time: "约 1 小时；乘坐开往蒲入或伊根邮便局前的班次",
-    fare: "见运营方的票价表",
+    fare: "到伊根湾 / 日出 ¥400（两个票价区，各 ¥200）",
     source: "tankai.jp、uminokyoto.jp",
     checked: NOW,
   },
@@ -204,7 +281,7 @@ const tourVsSelfRows = [
     item: "交通费（成人往返）",
     tour: "已含在团费中，请查看所选日期的商品页",
     bus: "¥8,300～¥9,300（巴士单程 ¥3,400～¥3,900 × 2 + 观光急行巴士一日券 ¥1,500）",
-    train: "火车 ¥9,580（单程 ¥4,790）+ 前往伊根的巴士",
+    train: "¥10,380：火车 ¥9,580（单程 ¥4,790）+ 往返伊根的公共巴士 ¥800",
   },
   {
     item: "单程换乘次数",
@@ -296,11 +373,22 @@ const SOURCES = [
   "https://www.ine-kankou.jp/access",
 ];
 
+/** R05: the winter table's sources. */
+const WINTER_SOURCES = [
+  "https://www.viewland.jp/lift_mono/",
+  "https://www.amanohashidate.jp/spot/viewland/",
+  "https://www.tankai.jp/trip/cable/",
+  "https://www.amanohashidate.jp/blog/20261201in/",
+  "https://www.tankai.jp/trip/ineboat/",
+];
+const ROUTEBUS_SOURCE = "https://www.tankai.jp/routebus/";
+const CRAB_SOURCE = "https://www.uminokyoto.jp/feature/detail.php?spid=29";
+
 /** The five questions in FAQPage. The rest stay on the page under "More questions". */
 const faqItems: FaqItem[] = [
   {
     q: "从京都怎么去天桥立？",
-    a: `从京都站搭特急“桥立号”（はしだて）：2 小时 14 分，无需换乘；按区域旅游网站的参考示例，指定席约 ¥4,790。丹海高速巴士更便宜，速度也差不多：从京都站到天桥立站 2 小时 5 分，票价 ¥3,400～¥3,900（因日期而异），每天往返 6 班；首班 07:20 发车，09:25 抵达。${NOW} 核实。`,
+    a: `从京都站搭特急“桥立号”（はしだて）：2 小时 14 分，无需换乘；按区域旅游网站的参考示例，指定席单程 ¥4,790。丹海高速巴士更便宜，速度也差不多：从京都站到天桥立站 2 小时 5 分，票价 ¥3,400～¥3,900（因日期而异），每天往返 6 班；首班 07:20 发车，09:25 抵达。换乘 1～2 次的特急更便宜，约 3 小时，¥3,840～¥3,860。从天桥立到伊根，乘丹海公共巴士还要约 1 小时（¥400），所以想一天游览两地，参加天桥立与伊根一日游更省事。${NOW} 核实。`,
   },
   {
     q: "天桥立和伊根可以一天游览完吗？",
@@ -315,8 +403,8 @@ const faqItems: FaqItem[] = [
     a: `绕伊根湾一圈约 25 分钟。游览船从日出码头出发，9:00～16:00 每个整点和半点开船，全年运营；成人 ¥1,200，6～12 岁 ¥600，每名成人可免费带一名 6 岁以下儿童。个人游客不需要提前预约。风速达 10 m/s、浪高达 0.8 m 或能见度低于 300 m 时可能停航。${NOW} 核实。`,
   },
   {
-    q: "冬天的天桥立是什么样的？",
-    a: `游客较少，开放时间也较短。笠松公园缆车 12 月和 1 月运行至 17:00；吊椅在 12 月 1 日至 1 月 5 日 10:00～16:00 运行，之后到 2 月底仅在周末和节假日运行。11 月 16 日至 2 月 15 日，View Land 16:30 关闭。伊根游览船全年运营。开往伊根的观光急行巴士于 2026 年 12 月 20 日结束运行，之后自由行前往伊根要乘公共巴士。降雪无法提前确定，所以冬天去是为了清静，而不是为了一定能看到雪景。`,
+    q: "冬天的天桥立有哪些地方开放？",
+    a: `两处观景台和伊根游览船都照常开放，只是时间缩短。11 月 16 日至 2 月 15 日，View Land 9:00～16:30 开放（¥1,000）。笠松公园缆车 12 月和 1 月 9:00～17:00 运行（往返 ¥800）；吊椅 10:00～16:00 运行至 1 月 5 日，之后到 2 月底仅在周末和节假日运行。伊根湾游览船每天 9:00～16:00 每 30 分钟一班（¥1,200）。请避开 2026 年 12 月 15～18 日：View Land 12 月 15～17 日闭园，笠松公园 12 月 18 日闭园。开往伊根的观光急行巴士于 2026 年 12 月 20 日结束运行，之后自由行前往伊根要乘公共巴士（¥400）。${NOW} 核实。`,
   },
 ];
 
@@ -327,11 +415,11 @@ const moreFaqItems: FaqItem[] = [
   },
   {
     q: "从天桥立怎么去伊根？",
-    a: `2026 年 12 月 20 日前，可以乘观光急行巴士，从天桥立站 09:50、10:50 或 12:50 发车（单程 ¥1,200，或这条巴士的一日券 ¥1,500）。全年都可以乘丹海公共巴士，选开往蒲入或伊根邮便局前的班次；按区域旅游网站和丹海时刻表，约 1 小时。回程的观光急行巴士从伊根 12:30、14:30 和 15:50 发车。${NOW} 核实。`,
+    a: `2026 年 12 月 20 日前，可以乘观光急行巴士，从天桥立站 09:50、10:50 或 12:50 发车（单程 ¥1,200，或这条巴士的一日券 ¥1,500）。全年都可以乘丹海公共巴士，选开往蒲入或伊根邮便局前的班次；按区域旅游网站和丹海时刻表，约 1 小时；按丹海的分区封顶票价，到伊根湾 / 日出 ¥400。回程的观光急行巴士从伊根 12:30、14:30 和 15:50 发车。${NOW} 核实。`,
   },
   {
     q: "什么时候去天桥立最好？",
-    a: `没有哪个月份是最好的。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。实际要注意的是冬季开放时间。缆车全年运行，但 12 月和 1 月每日运营至 17:00；11 月 16 日至 2 月 15 日，View Land 16:30 关闭；1 月 6 日至 2 月底，笠松公园的吊椅仅在周末和节假日运行。降雪无法提前确定，所以冬天去是为了清静，而不是为了一定能看到雪景。${OWN} 查阅。`,
+    a: `没有哪个月份是最好的。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。实际要注意的是冬季开放时间。缆车全年运行，但 12 月和 1 月每日运营至 17:00；11 月 16 日至 2 月 15 日，View Land 16:30 关闭；1 月 6 日至 2 月底，笠松公园的吊椅仅在周末和节假日运行。按区域旅游网站，冬天也是京都海岸的螃蟹季，从 11 月 6 日到 3 月 20 日左右。降雪无法提前确定，所以冬天去是为了清静和螃蟹，而不是为了一定能看到雪景。${NOW} 核实。`,
   },
   {
     q: "下雨天会怎么样？",
@@ -463,10 +551,10 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           </div>
           <div className={styles.verdictBody}>
             <p className={styles.verdictText}>
-              <strong>从京都搭特急“桥立号”到天桥立需 2 小时 14 分，指定席单程 {RAIL_ONE_WAY}、往返 {RAIL_RETURN}。</strong>天桥立与伊根一日游从出发到返回需 <strong>9～11 小时</strong>，部分方案的游览船和缆车需另付费。自由行乘高速巴士，交通费约 ¥8,300～¥9,300，另加 ¥1,200 的伊根湾游览船（海之京都与丹海，最近核实日期：{RAIL_CHECKED_ISO}）。
+              <strong>从京都去天桥立，请在京都站搭特急“桥立号”（はしだて）：2 小时 14 分，无需换乘，指定席单程 {RAIL_ONE_WAY}（往返 {RAIL_RETURN}）。</strong>丹海（Tankai）高速巴士 2 小时 5 分，<strong>¥3,400～¥3,900</strong>；从天桥立到伊根，乘公共巴士还要约 1 小时（<strong>¥400</strong>）。如果想从京都出发，一天内同时游览天桥立和伊根舟屋，天桥立与伊根一日游 <strong>9～11 小时</strong>就能走完两地，全程不用换乘（海之京都与丹海，最近核实日期：{LAST_CHECKED}）。
             </p>
             <p className={styles.verdictText}>
-              <strong>天桥立</strong>从京都站乘特急“桥立号”（はしだて）<strong>2 小时 14 分</strong>，无需换乘（约 <strong>¥4,790</strong>）；乘丹海（Tankai）高速巴士 2 小时 5 分（<strong>¥3,400～¥3,900</strong>）。从天桥立到<strong>伊根</strong>，乘丹海公共巴士还要约 1 小时，或乘 <strong>¥1,200</strong> 的观光急行巴士，每天 3 班，运行至 2026 年 12 月 20 日。从京都或大阪出发的<strong>天桥立一日游</strong>，游览天桥立沙洲、伊根舟屋，并乘 25 分钟的伊根湾游览船（<strong>¥1,200</strong>），全程 <strong>9～11 小时</strong>，不用换乘，因此如果只有一天时间，参加一日游更省心。{NOW} 核实。
+              自由行的交通费，乘高速巴士和观光急行巴士约 ¥8,300～¥9,300，乘火车和公共巴士约 ¥10,380，另加 25 分钟的伊根湾游览船（<strong>¥1,200</strong>）。冬季两处观景台和游览船都照常开放，只是时间缩短；开往伊根的观光急行巴士于 2026 年 12 月 20 日结束运行。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -497,7 +585,58 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           </div>
         </div>
 
-        <KlookSameDayCards heading="天桥立一日游前后的预订" cards={answerCards} />
+        {/* R05 (15 Dec 2026): "amanohashidate from kyoto" answered first, with every way there in one table. */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>交通</span>
+          <h2 className={styles.sectionTitle}>从京都怎么去天桥立？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            从京都站搭特急“桥立号”：2 小时 14 分，无需换乘，单程 ¥4,790。丹海高速巴士更便宜，¥3,400～¥3,900，需 2 小时 5 分；但只有参加天桥立与伊根一日游，才不用再乘约 1 小时的当地巴士就能到达伊根舟屋。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["京都 → 天桥立", "所需时间", "成人单程票价", "换乘次数", "能到伊根吗？"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {getThereRows.map((row, i) => (
+                    <tr key={row.way}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.way}</strong> : row.way}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.time}</strong> : row.time}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.fare}</strong> : row.fare}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.changes}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{row.ine}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{LAST_CHECKED}。官方来源：
+            {[SOURCES[0], SOURCES[1], ROUTEBUS_SOURCE, SOURCES[3]].map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? "、" : "。"}
+              </span>
+            ))}
+            火车票价是区域旅游网站的指定席参考示例。高速巴士票价按日期日历分档，最高一档适用于 12 月 25 日至 1 月 5 日。一日游时长是 {OWN} 查阅的 Klook 商品页内容。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={FULL_DAY_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              京都出发天桥立与伊根一日游 →
+            </KlookLink>
+            <KlookLink href={MIYAMA_KYOTO_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              含美山茅草屋之里 →
+            </KlookLink>
+          </div>
+          <KlookSameDayCards heading="天桥立一日游前后的预订" cards={answerCards} />
+          <Stay22Map address={STAY22_KYOTO_MAPS["Kyoto Station"]} label="京都站" locale={LOCALE} />
+        </section>
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>跟团与火车</span>
@@ -664,9 +803,9 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>交通</span>
-          <h2 className={styles.sectionTitle}>从京都怎么去天桥立？</h2>
+          <h2 className={styles.sectionTitle}>从天桥立怎么去伊根？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            从京都站搭特急“桥立号”：2 小时 14 分，无需换乘，约 ¥4,790。前往天桥立的交通较为便利，难点在于如何前往伊根。那里没有铁路，所以要按伊根观光协会的建议，乘观光急行巴士（运行至 2026 年 12 月 20 日），或乘开往<strong>蒲入</strong>或<strong>伊根邮便局前</strong>的公共巴士。如果使用铁路周游券，{" "}
+            从天桥立站乘丹海公共巴士：约 1 小时，到伊根湾 / 日出 ¥400。前往天桥立的交通较为便利，难点在于如何前往伊根。那里没有铁路，所以要按伊根观光协会的建议，乘观光急行巴士（运行至 2026 年 12 月 20 日），或乘开往<strong>蒲入</strong>或<strong>伊根邮便局前</strong>的公共巴士。如果使用铁路周游券，{" "}
             <Link href="/zh-cn/guides/transport/kansai-wide-area-pass" style={linkStyle}>关西广域铁路周游券 Kansai WIDE Area Pass</Link>
             （5 天 ¥12,000）把天桥立列为目的地之一，JR 西日本的周游券地图上，通往天桥立的京都丹后铁道也在适用范围内。
           </p>
@@ -695,7 +834,7 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             最近核实日期：{LAST_CHECKED}。官方来源：
-            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], SOURCES[6]].map((s, i, a) => (
+            {[SOURCES[0], SOURCES[1], SOURCES[3], SOURCES[4], ROUTEBUS_SOURCE, SOURCES[6]].map((s, i, a) => (
               <span key={s}>
                 <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
                 {i < a.length - 1 ? "、" : "。"}
@@ -793,12 +932,65 @@ export default function ZhCnAmanohashidateIneDayTripPage({ updated }: { updated:
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>何时去</span>
-          <h2 className={styles.sectionTitle}>什么时候去天桥立最好？</h2>
-          <p className={styles.bodyText}>
-            哪个季节都可以，选你想看的景色就好。JR 西日本介绍的是春天的樱花、夏天的青松、秋天的红叶和冬天的雪景。会影响行程安排的是冬天，因为开放时间缩短：缆车 12 月和 1 月运营至 <strong>17:00</strong>；11 月 16 日至 2 月 15 日，View Land <strong>16:30</strong> 关闭；<strong>1 月 6 日至 2 月底</strong>，笠松公园的吊椅仅在周末和节假日运行，时间为 10:00～16:00。
+          <h2 className={styles.sectionTitle}>冬天的天桥立有哪些地方开放？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            两处观景台和伊根湾游览船整个冬季都照常运营，只是时间缩短：View Land 至 16:30，笠松公园缆车至 17:00，游览船末班 16:00。要避开的是 2026 年 12 月 15～18 日，View Land 和笠松公园先后因施工闭园。
           </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["冬季（12 月～2 月）", "时间", "成人票价", "闭园或停运"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {winterRows.map((row, i) => (
+                    <tr key={row.place}>
+                      <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>{i === 0 ? <strong>{row.place}</strong> : row.place}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.hours}</strong> : row.hours}</td>
+                      <td className={styles.tdPrice} style={{ fontSize: "0.86rem" }}>{row.price}</td>
+                      <td style={{ fontSize: "0.86rem" }}>{i === 0 ? <strong>{row.off}</strong> : row.off}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={noteStyle}>
+            最近核实日期：{LAST_CHECKED}。官方来源：
+            {WINTER_SOURCES.map((s, i, a) => (
+              <span key={s}>
+                <a href={s} target="_blank" rel="noopener noreferrer">{s.replace("https://www.", "")}</a>
+                {i < a.length - 1 ? "、" : "。"}
+              </span>
+            ))}
+            两家运营方都说明，在上述日期以外，吊椅也可能因天气或检修停运。
+          </p>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.2rem", marginTop: "2rem" }}>
+            冬季（12 月至 2 月）去一日游前要知道什么？
+          </h3>
+          <ul className={styles.bodyText}>
+            <li>
+              <strong>降雪：</strong>JR 西日本介绍了冬天的雪景，但降雪无法提前确定。请查看京都北部（不是京都市区）的天气预报；如果日期可以调整，请选择可免费取消的一日游商品。
+            </li>
+            <li>
+              <strong>螃蟹季：</strong>按<a href={CRAB_SOURCE} target="_blank" rel="noopener noreferrer">区域旅游网站</a>，京都海岸的松叶蟹季从 11 月 6 日到 3 月 20 日左右，所以冬天适合在伊根或天桥立吃螃蟹午餐；部分一日游套餐含当地海鲜餐。
+            </li>
+            <li>
+              <strong>伊根湾游览船：</strong>全年每天运营，但丹海说明风浪大时可能停航，甲板上的海风也更冷。
+            </li>
+            <li>
+              <strong>前往伊根的巴士：</strong>观光急行巴士于 2026 年 12 月 20 日结束运行。之后自由行前往伊根要乘公共巴士（¥400，约 1 小时），平日和节假日的时刻表不同。
+            </li>
+            <li>
+              <strong>白天较短：</strong>观景台 16:30～17:00 就关闭，如果乘 09:25 到达的巴士，请先游览天桥立，或者参加一日游，由旅行团安排顺序。
+            </li>
+          </ul>
           <p className={styles.bodyText}>
-            这一季有两个日期要注意：丹海已发布 <strong>12 月 18 日</strong>笠松公园闭园的通知；开往伊根的观光急行巴士于 <strong>2026 年 12 月 20 日</strong>后停运，之后只能乘公共巴士（{NOW} 查阅）。缆车和伊根游览船全年运营，所以冬季一日游也可以安排。降雪无法提前确定，因此不要仅为了欣赏雪景而预订行程。如果一日游日期可以调整，确定前请查看京都北部的天气预报，并选择可免费取消的商品。
+            其他季节，JR 西日本介绍的是春天的樱花、夏天的青松和秋天的红叶，开放时间也更晚：盛夏时 View Land 和缆车都开放至 18:00。
           </p>
         </section>
 

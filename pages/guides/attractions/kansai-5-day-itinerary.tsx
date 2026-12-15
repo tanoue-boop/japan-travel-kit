@@ -566,7 +566,10 @@ export default function Kansai5DayItineraryPage({ updated }: { updated: PageUpda
             the Kintetsu and JR times and fares to Nara in one table. Swapping a day for Kinosaki Onsen or Okayama changes the
             answer: the five-day{" "}
             <Link href="/guides/transport/kansai-wide-area-pass">Kansai WIDE Area Pass</Link> (¥12,000) covers the
-            limited expresses and the shinkansen to Okayama, and one Shin-Osaka–Okayama return alone costs ¥12,520.
+            limited expresses and the shinkansen to Okayama, and one Shin-Osaka–Okayama return alone costs ¥12,520. The same pass reaches the Sea of Japan coast on
+            the Kyoto Tango Railway, so a day swapped for an{" "}
+            <Link href="/guides/attractions/amanohashidate-ine-day-trip">Amanohashidate day trip from Kyoto</Link>{" "}
+            (2 hours 14 minutes on the limited express Hashidate) is another long JR day it covers.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
