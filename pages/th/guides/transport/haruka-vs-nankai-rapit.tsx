@@ -100,13 +100,13 @@ const questionSections = [
     id: "faster",
     q: "ไปโอซาก้า HARUKA หรือ Rapi:t เร็วกว่ากัน?",
     a: "ขึ้นอยู่กับว่าจะไปย่านไหนของโอซาก้า ถ้าไปนัมบะ Rapi:t เป็นรถไฟที่เร็วที่สุด เร็วสุด 34 นาที (Nankai Airport Express ประมาณ 45 นาที) ถ้าไปเทนโนจิ สถานีโอซาก้า (อุเมดะ) และชินโอซาก้า HARUKA เป็นรถไฟสายตรง ใช้เวลาประมาณ 30, 45 และ 50 นาทีตามลำดับ",
-    more: "HARUKA ไม่จอดที่นัมบะ และ Rapi:t ไม่ได้ไปอุเมดะหรือชินโอซาก้า ถ้าต้องเปลี่ยนขบวนระหว่างทาง เวลาที่ประหยัดได้ก็จะหมดไป ให้เลือกรถไฟที่ลงสถานีใกล้โรงแรมที่สุด",
+    more: "HARUKA ไม่จอดที่นัมบะ และ Rapi:t ไม่ได้ไปอุเมดะหรือชินโอซาก้า ถ้าต้องเปลี่ยนขบวนระหว่างทาง ก็จะเสียเวลาที่ประหยัดได้ไป ให้เลือกรถไฟที่จอดสถานีใกล้โรงแรมที่สุด",
   },
   {
     id: "kyoto",
     q: "จากสนามบินคันไซไปเกียวโต HARUKA หรือ Nankai เร็วที่สุด?",
-    a: "JR HARUKA วิ่งตรงจากสนามบินคันไซถึงสถานีเกียวโตในประมาณ 75 นาที ผู้ใหญ่ ¥2,700 ด้วย HARUKA One-way Ticket หรือใช้ JR Pass หรือ JR Kansai Area Pass ได้ ส่วน Rapi:t ของ Nankai ไปถึงแค่นัมบะและไม่ไปเกียวโต จึงต้องเปลี่ยนขบวนอย่างน้อย 1 ครั้ง",
-    more: "JR West ระบุว่า HARUKA One-way Ticket ซื้อในญี่ปุ่นไม่ได้ และสำหรับผู้ถือหนังสือเดินทางต่างประเทศที่เข้าญี่ปุ่นด้วยสถานะผู้พำนักระยะสั้น (Temporary Visitor) จึงควรเตรียมไว้ก่อนเดินทาง ตั๋วนี้แวะลงระหว่างทางไม่ได้",
+    a: "JR HARUKA วิ่งตรงจากสนามบินคันไซถึงสถานีเกียวโตในประมาณ 75 นาที ผู้ใหญ่ ¥2,700 ด้วย HARUKA One-way Ticket หรือใช้ JR Pass หรือ JR Kansai Area Pass ได้ ส่วน Rapi:t ของ Nankai วิ่งถึงนัมบะเท่านั้นและไม่ได้ไปเกียวโต จึงต้องเปลี่ยนขบวนอย่างน้อย 1 ครั้ง",
+    more: "JR West ระบุว่า HARUKA One-way Ticket ซื้อในญี่ปุ่นไม่ได้ และสำหรับผู้ถือหนังสือเดินทางต่างประเทศที่เข้าญี่ปุ่นด้วยสถานะผู้พำนักระยะสั้น (Temporary Visitor) จึงควรเตรียมไว้ก่อนเดินทาง ผู้ใช้ตั๋วนี้แวะลงระหว่างทางไม่ได้",
   },
   {
     id: "airport-express",
@@ -118,19 +118,19 @@ const questionSections = [
     id: "cheaper",
     q: "HARUKA กับ Rapi:t แบบไหนถูกกว่า?",
     a: "ถ้าเทียบตั๋วราคาลดสำหรับนักท่องเที่ยว Rapi:t ถูกกว่า: ไปนัมบะ ¥1,410 ด้วย Rapi:t Digital Ticket ของ Nankai ส่วน HARUKA One-way Ticket ของ JR West ไปเทนโนจิ ¥1,600 และไปโอซาก้าหรือชินโอซาก้า ¥1,900 ถ้ามี JR Pass หรือ JR Kansai Area Pass ไม่ต้องซื้อตั๋ว HARUKA เพิ่ม",
-    more: "JR West ระบุว่าราคา HARUKA One-way Ticket เปลี่ยนสำหรับตั๋วที่ขายตั้งแต่วันที่ 1 พฤศจิกายน 2026 คู่มือเก่าจึงยังเขียนราคาอื่นอยู่ ตั๋วทั้งสองแบบไปคนละสถานี จึงควรเทียบค่าโดยสารถึงโรงแรมของคุณ ไม่ใช่ดูแค่ราคาที่ประกาศ",
+    more: "JR West ระบุว่าราคา HARUKA One-way Ticket เปลี่ยนสำหรับตั๋วที่ขายตั้งแต่วันที่ 1 พฤศจิกายน 2026 คู่มือเก่าจึงยังเขียนราคาอื่นอยู่ รถไฟทั้งสองขบวนไปคนละสถานี จึงควรเทียบค่าโดยสารถึงโรงแรมของคุณ ไม่ใช่ดูแค่ราคาที่ประกาศ",
   },
   {
     id: "jr-pass",
     q: "ใช้ JR Pass นั่ง HARUKA ได้ไหม?",
-    a: "ได้ HARUKA เป็นรถไฟด่วนพิเศษของ JR West และเว็บไซต์ JAPAN RAIL PASS อย่างเป็นทางการระบุว่าพาสใช้กับรถไฟด่วนพิเศษได้ ส่วน Rapi:t วิ่งบนรถไฟเอกชน Nankai จึงใช้ JR Pass ไม่ได้",
-    more: "JR Kansai Area Pass ของ JR West ก็ใช้กับตู้แบบไม่ระบุที่นั่งของ HARUKA ได้ และจองที่นั่งแบบระบุที่นั่งได้สูงสุด 2 ครั้ง สำนักงานจำหน่ายตั๋วที่สถานีคันไซแอร์พอร์ตเปิด 5:30 ถึง 23:00",
+    a: "ได้ HARUKA เป็นรถไฟด่วนพิเศษของ JR West และเว็บไซต์ JAPAN RAIL PASS อย่างเป็นทางการระบุว่าพาสใช้กับรถไฟด่วนพิเศษได้ ส่วน Rapi:t ให้บริการโดย Nankai ซึ่งเป็นบริษัทรถไฟเอกชน จึงใช้ JR Pass ไม่ได้",
+    more: "JR Kansai Area Pass ของ JR West ก็ใช้กับตู้แบบไม่ระบุที่นั่งของ HARUKA ได้ และจองที่นั่งแบบระบุที่นั่งได้สูงสุด 2 ครั้ง เคาน์เตอร์จำหน่ายตั๋วที่สถานีคันไซแอร์พอร์ตเปิด 5:30 ถึง 23:00",
   },
   {
     id: "rapit-seats",
     q: "นั่ง Rapi:t ต้องจองที่นั่งไหม?",
     a: "ต้องจอง ที่นั่งบน Rapi:t เป็นแบบระบุที่นั่งทั้งหมด ผู้โดยสารทุกคนจึงต้องมีตั๋วด่วนพิเศษของขบวนที่กำหนดเพิ่มจากค่าโดยสาร Rapi:t Digital Ticket ของ Nankai รวมทั้งสองอย่างไว้ในตั๋วเดียวสำหรับวันที่เลือก",
-    more: "Nankai ให้ขอคืนเงิน Digital Ticket ที่ยังไม่ได้ใช้ในระบบได้จนถึง 5 นาทีก่อนรถออก Regular Seat อยู่ตู้ 1 ถึง 4 และ Super Seat อยู่ตู้ 5 และ 6 ทั้งสองแบบถึงปลายทางพร้อมกัน",
+    more: "Nankai ให้ขอคืนเงิน Digital Ticket ที่ยังไม่ได้ใช้ในระบบได้จนถึง 5 นาทีก่อนรถออก Regular Seat อยู่ตู้ 1 ถึง 4 และ Super Seat อยู่ตู้ 5 และ 6 ไม่ว่าจะเลือกที่นั่งแบบไหนก็ถึงปลายทางพร้อมกัน",
   },
 ];
 
@@ -146,7 +146,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "ชุด ICOCA & HARUKA ยังขายอยู่ไหม?",
-    a: `หน้าตั๋วภาษาอังกฤษของ JR West ที่ตรวจสอบเมื่อ ${CHECKED} ระบุ HARUKA One-way Ticket เป็นตั๋วราคาลดของ HARUKA สำหรับนักท่องเที่ยว และไม่มีชุด ICOCA & HARUKA บัตร ICOCA ต้องซื้อแยกจากเครื่องขายตั๋วที่สถานีคันไซแอร์พอร์ต และ JR West ระบุว่าซื้อด้วยบัตรเครดิตไม่ได้`,
+    a: `หน้าข้อมูลตั๋วภาษาอังกฤษของ JR West ที่ตรวจสอบเมื่อ ${CHECKED} ระบุ HARUKA One-way Ticket เป็นตั๋วราคาลดของ HARUKA สำหรับนักท่องเที่ยว และไม่มีชุด ICOCA & HARUKA บัตร ICOCA ต้องซื้อแยกต่างหากที่เครื่องขายตั๋วในสถานีคันไซแอร์พอร์ต และ JR West ระบุว่าซื้อด้วยบัตรเครดิตไม่ได้`,
   },
 ];
 
@@ -185,7 +185,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "โรงแรมใกล้สถานีเกียวโต",
     ctaLabel: "ดูโรงแรมใกล้สถานีเกียวโตบน Klook →",
     url: klookFor(kyotoStayAreas[0].url, LOCALE),
-    why: "สถานีเกียวโตเป็นสถานีปลายทางของ HARUKA นั่งที่เดิมจากสนามบินประมาณ 75 นาที",
+    why: "สถานีเกียวโตเป็นสถานีปลายทางของ HARUKA ใช้เวลาจากสนามบินประมาณ 75 นาทีโดยไม่ต้องเปลี่ยนขบวน",
   },
   {
     label: "Klook eSIM ญี่ปุ่น",
@@ -196,7 +196,7 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(luggageDeliveryCards.harukaVsRapit, LOCALE, {
     label: "บริการส่งกระเป๋า (โรงแรมในโอซาก้า เกียวโต ⇔ สนามบินคันไซ)",
     ctaLabel: "ดูบริการส่งกระเป๋าจากโรงแรมไปสนามบินคันไซ →",
-    why: "ทั้ง HARUKA และ Rapi:t ไม่ได้ช่วยเรื่องการเดินระหว่างชานชาลากับโรงแรม ส่งกระเป๋าจากโรงแรมในโอซาก้าหรือเกียวโต แล้วไปรับที่สนามบินคันไซได้ ตรวจสอบในหน้าจองว่าโรงแรมของคุณอยู่ในพื้นที่ให้บริการหรือไม่",
+    why: "ไม่ว่าจะนั่ง HARUKA หรือ Rapi:t ก็ยังต้องเดินพร้อมสัมภาระระหว่างชานชาลากับโรงแรม ส่งกระเป๋าจากโรงแรมในโอซาก้าหรือเกียวโต แล้วไปรับที่สนามบินคันไซได้ ตรวจสอบในหน้าจองว่าโรงแรมของคุณอยู่ในพื้นที่ให้บริการหรือไม่",
     guide: { href: "/guides/transport/japan-luggage-delivery", label: "คู่มือส่งกระเป๋าในญี่ปุ่น (ภาษาอังกฤษ) →" },
   }),
 ];
@@ -232,7 +232,7 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
             {H1_REST}
           </h1>
           <p className={styles.heroSubtitle}>
-            ขบวนหนึ่งไปนัมบะ อีกขบวนไปเทนโนจิ อุเมดะ ชินโอซาก้า และเกียวโต ที่ตั้งโรงแรมของคุณเป็นตัวกำหนดว่าควรนั่งขบวนไหน
+            ขบวนหนึ่งไปนัมบะ อีกขบวนไปเทนโนจิ อุเมดะ ชินโอซาก้า และเกียวโต ควรนั่งขบวนไหนขึ้นอยู่กับว่าโรงแรมของคุณอยู่ที่ไหน
           </p>
           <div className={styles.heroBadges}>
             {[`ตรวจสอบราคาเมื่อ ${CHECKED}`, "เทียบตามจุดหมาย", "เงื่อนไข JR Pass"].map((t) => (
@@ -288,7 +288,7 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>ตามจุดหมาย</span>
           <h2 className={styles.sectionTitle}>เทียบ HARUKA กับ Rapi:t ตามจุดหมายปลายทาง</h2>
           <p className={styles.bodyText}>
-            แต่ละสถานีในตารางนี้มีรถไฟสายตรงเพียงหนึ่งในสองขบวน หาสถานีใกล้โรงแรมของคุณแล้วจะรู้ว่าควรนั่งขบวนไหน
+            สถานีแต่ละแห่งในตารางนี้มีรถไฟเพียงหนึ่งในสองขบวนที่ไปถึงได้โดยไม่ต้องเปลี่ยนขบวน ดูว่าโรงแรมของคุณอยู่ใกล้สถานีไหน แล้วเลือกขบวนที่ไปถึงสถานีนั้น
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -321,7 +321,7 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
-            ค่าโดยสาร HARUKA: HARUKA One-way Ticket ของ JR West สำหรับผู้ถือหนังสือเดินทางต่างประเทศที่เข้าญี่ปุ่นด้วยสถานะผู้พำนักระยะสั้น (Temporary Visitor) ราคาเปลี่ยนสำหรับตั๋วที่ขายตั้งแต่วันที่ 1 พฤศจิกายน 2026 ค่าโดยสาร Rapi:t: Rapi:t Digital Ticket ของ Nankai (Regular Seat ในวงเล็บคือ Super Seat) เวลาและความถี่ของ HARUKA: สนามบินคันไซ (ตรวจสอบความถี่เมื่อ {FREQ_CHECKED}) เวลาของ Rapi:t: Nankai เงื่อนไขพาส: JR West และเว็บไซต์ JAPAN RAIL PASS หน้าตั๋วของ JR West ไม่มีชุด ICOCA &amp; HARUKA ตั๋วราคาลดของ HARUKA สำหรับนักท่องเที่ยวในปัจจุบันคือ HARUKA One-way Ticket และบัตร ICOCA ต้องซื้อแยกที่สถานี ค่าโดยสารปกติของ HARUKA และค่าโดยสารธรรมดาของ Nankai ไม่ได้ใส่ไว้ เพราะไม่มีประกาศในหน้าที่ตรวจสอบ
+            ค่าโดยสาร HARUKA: HARUKA One-way Ticket ของ JR West สำหรับผู้ถือหนังสือเดินทางต่างประเทศที่เข้าญี่ปุ่นด้วยสถานะผู้พำนักระยะสั้น (Temporary Visitor) ราคาเปลี่ยนสำหรับตั๋วที่ขายตั้งแต่วันที่ 1 พฤศจิกายน 2026 ค่าโดยสาร Rapi:t: Rapi:t Digital Ticket ของ Nankai (ราคานอกวงเล็บคือ Regular Seat ราคาในวงเล็บคือ Super Seat) เวลาและความถี่ของ HARUKA: สนามบินคันไซ (ตรวจสอบความถี่เมื่อ {FREQ_CHECKED}) เวลาของ Rapi:t: Nankai เงื่อนไขพาส: JR West และเว็บไซต์ JAPAN RAIL PASS หน้าข้อมูลตั๋วของ JR West ไม่มีชุด ICOCA &amp; HARUKA ตั๋วราคาลดของ HARUKA สำหรับนักท่องเที่ยวในปัจจุบันคือ HARUKA One-way Ticket และบัตร ICOCA ต้องซื้อแยกที่สถานี ค่าโดยสารปกติของ HARUKA และค่าโดยสารธรรมดาของ Nankai ไม่ได้ใส่ไว้ เพราะไม่มีประกาศในหน้าที่ตรวจสอบ
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             ตรวจสอบล่าสุด: 2026-12-05 / {HARUKA_SRC} / {RAPIT_SRC} / https://www.nankai.co.jp/en_railway/access-timetable
@@ -349,14 +349,14 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
                 <Link href="/th/guides/transport/osaka-metro-pass" style={linkStyle}>ตั๋วรถไฟใต้ดินโอซาก้า 1 วัน</Link>{" "}
                 ไม่ได้ ตั๋วนี้ใช้ได้ตั้งแต่ขึ้นรถไฟใต้ดิน ถ้าวันถัดไปจะไป Universal Studios Japan ดูประเภทและราคาของ{" "}
                 <Link href="/th/guides/attractions/usj-tickets-express-pass" style={linkStyle}>บัตร USJ และ Express Pass</Link>{" "}
-                ก่อน เพราะสวนไม่ขายบัตรที่ประตูแล้ว
+                ก่อน เพราะสวนสนุกไม่ขายบัตรที่ประตูแล้ว
               </p>
             )}
             {s.id === "kyoto" && (
               <p className={styles.bodyText}>
                 HARUKA ไปถึงสถานีเกียวโต{" "}
                 <Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>คู่มือย่านที่พักในเกียวโต (ภาษาอังกฤษ)</Link>{" "}
-                จึงแนะนำย่านสถานีก่อนสำหรับทริปสั้น ถ้าแบ่งพักสองเมือง{" "}
+                จึงแนะนำย่านสถานีก่อนสำหรับทริปสั้น ถ้าแบ่งพักทั้งสองเมือง{" "}
                 <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>แผนเที่ยวโอซาก้าและเกียวโต 3 วัน (ภาษาอังกฤษ)</Link>{" "}
                 จัดวันระหว่างสองเมืองไว้แล้ว ถ้าเดินทางถึงแล้วไปเกียวโตเลย{" "}
                 <Link href="/th/guides/attractions/kansai-area-pass" style={linkStyle}>JR Kansai Area Pass</Link>{" "}
@@ -387,7 +387,7 @@ export default function ThHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>สรุป</span>
           <h2 className={styles.sectionTitle}>HARUKA หรือ Rapi:t: ควรนั่งขบวนไหน?</h2>
           <p className={styles.verdictText}>
-            รถไฟสองขบวนนี้แทบไม่ต้องเลือกแข่งกัน เพราะไปคนละย่านของโอซาก้า สำหรับ<strong>นัมบะ</strong>และโอซาก้าตอนใต้{" "}
+            รถไฟสองขบวนนี้แทบไม่ต้องนำมาเปรียบเทียบกัน เพราะไปคนละย่านของโอซาก้า สำหรับ<strong>นัมบะ</strong>และโอซาก้าตอนใต้{" "}
             <strong>Rapi:t ของ Nankai</strong> เป็นรถไฟสายตรงและตั๋วราคาลดก็ถูกกว่า
           </p>
           <p className={styles.verdictText}>
