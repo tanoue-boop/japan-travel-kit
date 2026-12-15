@@ -83,19 +83,19 @@ const morningRows: { place: string; open: string; why: string; cost: string }[] 
   {
     place: "버스 도착",
     open: "5:59 오사카역(JR 드림호), 6:50 신오사카, 7:10 우메다, 7:30 난바(VIP 라이너 3호)",
-    why: "도착 시각은 버스마다 다르므로 운행 회사 시각표에서 내 버스를 확인하세요",
+    why: "도착 시각은 버스마다 다르므로 해당 버스 회사 시간표에서 예약한 버스를 확인하세요",
     cost: "—",
   },
   {
     place: "구로몬 시장(난바·닛폰바시)",
     open: "가장 이른 생선 가게 6:00(일요일·공휴일 휴무), 대부분의 가게 8:30~10:00",
-    why: "도시가 깨어나는 동안 해산물 구이와 과일로 아침 식사",
+    why: "이른 아침에 해산물 구이와 과일로 아침 식사",
     cost: "가게별 결제",
   },
   {
     place: "오사카 VIP 라운지(우메다)",
     open: "6:30~11:00(13:00~23:30에도 운영)",
-    why: "씻고 옷을 갈아입고 캐리어를 맡길 수 있습니다. VIP 라이너 승객이 아니어도 유료로 이용 가능",
+    why: "씻고 옷을 갈아입고 캐리어를 맡길 수 있습니다. VIP 라이너 이용객이 아니어도 유료로 이용 가능",
     cost: "라운지 1시간 + 짐 보관 플랜 ¥1,500",
   },
   {
@@ -113,7 +113,7 @@ const morningRows: { place: string; open: string; why: string; cost: string }[] 
   {
     place: "오사카성 천수각",
     open: "9:00~18:00(입장 마감 17:30), 공원은 무료",
-    why: "내부에 코인 로커가 없어 매표소에서 짐을 맡아 줍니다",
+    why: "내부에 물품 보관함이 없어 매표소에서 짐을 맡아 줍니다",
     cost: "성인 ¥1,200, 짐 1개당 ¥100(9:00~17:30)",
   },
 ];
@@ -132,9 +132,9 @@ const rows: Row[] = [
   {
     company: "JR 버스, 그랜드림",
     seat: "3열 독립 좌석",
-    time: "야간, 위와 같음",
+    time: "야간 운행, 소요 시간은 위와 동일",
     fare: "날짜별 ¥5,000~¥14,500",
-    stops: "도쿄역, 바스타 신주쿠 등 도쿄 정류장 → 오사카역",
+    stops: "도쿄역, 바스타 신주쿠 등 도쿄 시내 정류장 → 오사카역",
     booking: "kousokubus.net",
   },
   {
@@ -155,14 +155,14 @@ const rows: Row[] = [
   },
   {
     company: "긴테쓰 버스와 니시도쿄 버스",
-    seat: "화장실이 있는 3열",
+    seat: "화장실이 있는 3열 좌석 버스",
     time: "야간(신주쿠 21:10 → 교토 5:00부터)",
     fare: "¥6,900~¥10,900",
-    stops: "바스타 신주쿠 4층, 도쿄 → 교토역 하치조 출구, 이어서 오사카",
+    stops: "바스타 신주쿠 4층, 도쿄 → 교토역 하치조 출구를 거쳐 오사카",
     booking: "WILLER TRAVEL에서 판매",
   },
   {
-    company: "저가 운행 회사(예: JAM JAM EXPRESS)",
+    company: "저가 버스 회사(예: JAM JAM EXPRESS)",
     seat: "4열",
     time: "야간(디즈니 리조트 22:20 → 우메다 6:45부터)",
     fare: "¥3,000부터",
@@ -173,24 +173,24 @@ const rows: Row[] = [
 
 const faqItems: FaqItem[] = [
   {
-    q: "도쿄에서 오사카 야간버스 가격은 얼마인가요?",
-    a: `일반 좌석이나 3열 좌석은 날짜에 따라 편도 약 ¥3,000~¥15,000이며, 반개인실 좌석은 최대 ¥19,000입니다. WILLER TRAVEL 검색에서 12월 각 날짜의 가장 싼 좌석은 ¥3,000~¥8,900이었고, JR의 4열 세이슌 에코 드림은 날짜별 ¥3,300~¥12,500, 3열 그랜드림은 ¥5,000~¥14,500입니다. 주말과 공휴일 밤이 가장 비쌉니다. ${CHECKED} 확인.`,
+    q: "도쿄에서 오사카까지 가는 야간버스 요금은 얼마인가요?",
+    a: `일반 좌석이나 3열 좌석은 날짜에 따라 편도 약 ¥3,000~¥15,000이며, 반개인실 좌석은 최대 ¥19,000입니다. WILLER TRAVEL 검색 결과, 12월 날짜별 최저가 좌석 요금은 ¥3,000~¥8,900이었고, JR의 4열 세이슌 에코 드림은 날짜별 ¥3,300~¥12,500, 3열 그랜드림은 ¥5,000~¥14,500입니다. 주말과 공휴일 밤이 가장 비쌉니다. ${CHECKED} 확인.`,
   },
   {
-    q: "도쿄 오사카 야간버스는 어디에서 출발하나요?",
-    a: "대부분 바스타 신주쿠(신주쿠역 신남쪽 출구의 고속버스 터미널)와 도쿄역(JR 버스는 야에스 남쪽 출구, 그 밖의 버스는 버스터미널 도쿄 야에스)에서 출발하며, 일부 버스는 이케부쿠로와 도쿄 디즈니 리조트에서 출발합니다. 오사카에서는 오사카역, 우메다, 난바에 내립니다.",
+    q: "도쿄에서 오사카로 가는 야간버스는 어디에서 출발하나요?",
+    a: "대부분 바스타 신주쿠(신주쿠역 신남쪽 출구의 고속버스 터미널)와 도쿄역(JR 버스는 야에스 남쪽 출구, 그 밖의 버스는 버스터미널 도쿄 야에스)에서 출발하며, 일부 버스는 이케부쿠로와 도쿄 디즈니 리조트에서 출발합니다. 오사카에서는 오사카역, 우메다, 난바에서 하차합니다.",
   },
   {
     q: "야간버스에 캐리어를 실을 수 있나요?",
-    a: "보통 중간 크기 캐리어 1개입니다. JR 버스는 1인당 1개를 짐칸에 실을 수 있고 가로, 세로, 높이의 합이 1.5m 이내여야 하며 대형 여행용 캐리어는 거절합니다. 윌러 익스프레스는 155cm 이하의 짐을 최대 2개까지 실을 수 있지만 2층 버스에는 짐칸이 없습니다. 일부 저가 운행 회사는 120cm, 10kg까지입니다.",
+    a: "보통 중형 캐리어 1개를 실을 수 있습니다. JR 버스는 1인당 1개를 짐칸에 실을 수 있고 가로, 세로, 높이의 합이 1.5m 이내여야 하며 대형 여행용 캐리어는 짐칸에 실을 수 없습니다. 윌러 익스프레스는 155cm 이하의 짐을 최대 2개까지 실을 수 있지만 2층 버스에는 짐칸이 없습니다. 일부 저가 버스 회사는 수하물 크기와 무게를 120cm, 10kg 이하로 제한합니다.",
   },
   {
     q: "야간버스는 오사카에 몇 시에 도착하나요?",
-    a: "대략 6:00~9:00 사이입니다. 도쿄역 21:30에 출발하는 JR의 첫 드림호는 오사카역에 5:59에 도착하고, 바스타 신주쿠에서 21:15에 출발하는 VIP 라이너는 난바에 7:30, 신주쿠를 24:55에 출발하는 윌러 버스는 우메다에 08:50에 도착합니다. 도착 시각은 버스마다 다르므로 운행 회사 시각표에서 내 버스를 확인하세요. 2026년 12월 9일 확인.",
+    a: "대략 6:00~9:00 사이입니다. 도쿄역에서 21:30에 출발하는 JR의 첫 드림호는 오사카역에 5:59에 도착하고, 바스타 신주쿠에서 21:15에 출발하는 VIP 라이너는 난바에 7:30, 신주쿠를 24:55에 출발하는 윌러 버스는 우메다에 08:50에 도착합니다. 도착 시각은 버스마다 다르므로 해당 버스 회사 시간표에서 예약한 버스를 확인하세요. 2026년 12월 9일 확인.",
   },
   {
     q: "야간버스로 도착한 이른 아침에 오사카에서 무엇을 할 수 있나요?",
-    a: "짐을 맡기고 아침을 먹은 뒤 9:00부터 관광을 시작하세요. 우메다의 오사카 VIP 라운지는 6:30에 문을 열고 라운지 1시간과 짐 보관을 묶은 플랜을 ¥1,500에 판매합니다. 구로몬 시장의 가장 이른 생선 가게는 6:00에, 대부분의 가게는 10:00까지 문을 엽니다. 오사카성 천수각은 9:00에 문을 열고 매표소에서 짐을 1개당 ¥100에 맡아 줍니다. 2026년 12월 9일 라운지, 시장, 오사카성 사이트에서 확인했습니다.",
+    a: "짐을 맡기고 아침을 먹은 뒤 9:00부터 관광을 시작하세요. 우메다의 오사카 VIP 라운지는 6:30에 문을 열고 라운지 1시간과 짐 보관을 묶은 플랜을 ¥1,500에 판매합니다. 구로몬 시장에서 가장 일찍 문을 여는 생선 가게는 6:00에, 대부분의 가게는 10:00까지 문을 엽니다. 오사카성 천수각은 9:00에 문을 열고 매표소에서 짐을 1개당 ¥100에 맡아 줍니다. 2026년 12월 9일 라운지, 시장, 오사카성 사이트에서 확인했습니다.",
   },
 ];
 
@@ -199,25 +199,25 @@ const arrivalCards: KlookSameDayCard[] = [
     label: "오사카 주유패스",
     kind: "패스 · 첫날",
     ctaLabel: "오사카 주유패스 보기 →",
-    why: "버스 정류장에서 바로 지하철과 시내버스를 탈 수 있고, 오사카성 천수각(9:00부터)과 톤보리 리버 크루즈도 이용할 수 있어 도착일 하루를 패스 하나로 다닐 수 있습니다.",
+    why: "버스 정류장에서 바로 지하철과 시내버스를 탈 수 있고, 오사카성 천수각(9:00부터)과 톤보리 리버 크루즈도 이용할 수 있어 도착 당일에는 패스 하나로 다닐 수 있습니다.",
   }),
   withKlookLocale(nightBusArrivalCards[1], LOCALE, {
-    label: "구로몬 시장·도톤보리 소규모 음식 투어",
+    label: "구로몬 시장·도톤보리 소규모 먹거리 투어",
     kind: "투어 · 오전",
     ctaLabel: "구로몬·도톤보리 투어 보기 →",
     why: "난바 정류장에서 걸어서 가까운 곳에서 10:00에 시작합니다. 체크인을 기다리는 대신 시장에서 아침을 먹을 수 있습니다.",
   }),
   withKlookLocale(nightBusArrivalCards[2], LOCALE, {
-    label: "오사카성·니시노마루 정원 도보 그룹 투어",
+    label: "오사카성·니시노마루 정원 단체 도보 투어",
     kind: "투어 · 오전",
     ctaLabel: "오사카성 도보 투어 보기 →",
-    why: "오사카성 공원은 천수각이 9:00에 문을 열기 전에도 들어갈 수 있습니다. 짐을 호텔에 맡기고 가이드 도보 투어로 첫 오전을 보낼 수 있습니다.",
+    why: "오사카성 공원은 천수각이 9:00에 문을 열기 전에도 들어갈 수 있습니다. 짐을 호텔에 맡기고 가이드와 함께하는 도보 투어로 도착 당일 오전을 보낼 수 있습니다.",
   }),
   withKlookLocale(nightBusArrivalCards[3], LOCALE, {
     label: "난바 주변 호텔",
     kind: "호텔 · 도착일",
     ctaLabel: "난바 호텔 보기 →",
-    why: "VIP 라이너와 여러 저가 버스가 난바에 도착합니다. 난바의 호텔에 아침부터 짐을 맡길 수 있으며, 예약할 때 이른 체크인이 가능한지 문의하세요.",
+    why: "VIP 라이너와 여러 저가 버스가 난바에 도착합니다. 난바의 호텔에 아침부터 짐을 맡길 수 있으며, 예약할 때 얼리 체크인이 가능한지 문의하세요.",
   }),
   withKlookLocale(nightBusArrivalCards[4], LOCALE, {
     label: "유니버설 스튜디오 재팬 주변 호텔",
@@ -229,7 +229,7 @@ const arrivalCards: KlookSameDayCard[] = [
     label: "간토 ⇄ 간사이 당일 수하물 배송",
     kind: "수하물 · 5%",
     ctaLabel: "당일 수하물 배송 보기 →",
-    why: "버스 짐칸에 1개만 실을 수 있을 때 이용할 수 있습니다. 도쿄의 호텔에 11:00까지 큰 캐리어를 맡기면 같은 날 21:00까지 오사카 호텔에 도착합니다.",
+    why: "버스 짐칸에 캐리어를 1개만 실을 수 있을 때 이용할 수 있습니다. 도쿄의 호텔에 11:00까지 큰 캐리어를 맡기면 같은 날 21:00까지 오사카 호텔에 도착합니다.",
   }),
   withKlookLocale(nightBusArrivalCards[6], LOCALE, {
     label: "클룩 일본 eSIM",
@@ -256,7 +256,7 @@ const sameDayCards: KlookSameDayCard[] = [
     label: "도쿄 → 오사카 신칸센 티켓",
     kind: "신칸센",
     ctaLabel: "도쿄 → 오사카 티켓 보기 →",
-    why: "원하는 날짜의 버스가 매진되었다면 노조미로 약 2시간 30분이면 이동할 수 있고 예매 마감 시한도 없습니다.",
+    why: "원하는 날짜의 버스가 매진되었다면 노조미로 약 2시간 30분이면 이동할 수 있고 예매 마감 시간도 없습니다.",
   }),
   withKlookLocale(nightBusSameDayCards[3], LOCALE, {
     label: "클룩 일본 eSIM",
@@ -275,7 +275,7 @@ const tripPrep = [
   withKlookLocale(nightBusTripPrep[1], LOCALE, {
     label: "도쿄·디즈니 지역 – 오사카 야간버스",
     ctaLabel: "디즈니 지역 출발 야간버스 보기 →",
-    why: "도쿄 디즈니 리조트에서 탈 수 있으므로 도쿄 마지막 날을 시내로 돌아가지 않고 테마파크에서 보낼 수 있습니다.",
+    why: "도쿄 디즈니 리조트에서 탈 수 있으므로 도쿄 여행 마지막 날을 테마파크에서 보내고 시내로 돌아가지 않아도 됩니다.",
     guide: { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", label: "신칸센으로 가는 방법 →" },
   }),
   withKlookLocale(nightBusTripPrep[2], LOCALE, {
@@ -319,7 +319,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           <p className={styles.eyebrow}>{updatedLabel} 업데이트</p>
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
-            도쿄에서 오사카까지 가장 저렴하게 가는 방법은 야간버스입니다. 날짜별 요금, 예매할 좌석, 캐리어를 실을 수 있는지를 정리했습니다.
+            도쿄에서 오사카까지 가장 저렴하게 가는 방법은 야간버스입니다. 날짜별 요금, 좌석 선택 방법, 캐리어 적재 가능 여부를 정리했습니다.
           </p>
           <div className={styles.heroBadges}>
             {[`${updatedLabel} 업데이트`, "JR 버스·윌러 요금 기준", "야간 8~10시간"].map((t) => (
@@ -345,7 +345,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
                 <p className={styles.verdictStatValue}>약 8~10시간</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>12월 가장 싼 좌석</p>
+                <p className={styles.verdictStatLabel}>12월 최저가 좌석</p>
                 <p className={styles.verdictStatValue}>¥3,000~¥8,900</p>
               </div>
               <div className={styles.verdictStat}>
@@ -355,15 +355,15 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
             </div>
             <p className={styles.verdictText}>
               <strong>도쿄 오사카 야간버스</strong>는 약 8~10시간이 걸리며, 대략 20:30~1:00에 출발해 6:00~9:00에 오사카에 도착합니다.
-              WILLER TRAVEL 검색에서 12월 각 날짜의 가장 싼 좌석은 ¥3,000~¥8,900이었고, JR의 4열 세이슌 에코 드림은 날짜별
+              WILLER TRAVEL 검색 결과, 12월 날짜별 최저가 좌석 요금은 ¥3,000~¥8,900이었고, JR의 4열 세이슌 에코 드림은 날짜별
               ¥3,300~¥12,500입니다. 신칸센 자유석 ¥13,870과 비교하면 <strong>야간버스</strong>로 약 ¥5,000~¥10,900과 호텔 1박
               숙박비를 아낄 수 있습니다. 운행 회사 요금, {CHECKED} 확인.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.6rem" }}>
               <strong>도착:</strong> JR 드림호는 오사카역에 5:59, 바스타 신주쿠에서 21:15에 출발하는 VIP 라이너는 난바에 7:30에
-              도착합니다(내 버스는 운행 회사 시각표에서 확인하세요). 이른 시간에 문을 여는 곳은 우메다의 오사카 VIP 라운지(6:30부터, 유료,
-              짐 보관 플랜 있음), 구로몬 시장의 가장 이른 생선 가게(6:00부터), 짐을 1개당 ¥100에 맡아 주는 오사카성 매표소(9:00부터)입니다.{" "}
-              <a href="#osaka-early-morning">도착 첫날 아침에 할 일</a>
+              도착합니다(예약한 버스의 도착 시각은 해당 버스 회사 시간표에서 확인하세요). 이른 시간에 문을 여는 곳은 우메다의 오사카 VIP 라운지(6:30부터, 유료,
+              짐 보관 플랜 있음), 구로몬 시장에서 가장 일찍 문을 여는 생선 가게(6:00부터), 짐을 1개당 ¥100에 맡아 주는 오사카성 매표소(9:00부터)입니다.{" "}
+              <a href="#osaka-early-morning">도착 당일 아침에 할 일</a>
             </p>
           </div>
         </div>
@@ -372,11 +372,9 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>비교</span>
-          <h2 className={styles.sectionTitle}>도쿄 오사카 야간버스는 어떤 것을 예매해야 하나요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카로 가는 야간버스는 어떤 버스를 예매해야 하나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>잠을 자고 싶다면 3열 좌석, 가격이 가장 중요하다면 4열 좌석을 고르세요.</strong> 대표적인 운행 회사는 JR의 드림호와
-            윌러 익스프레스(WILLER EXPRESS)입니다. 요금은 회사보다 날짜에 따라 훨씬 크게 달라지며, 금요일, 공휴일, 연말 밤이 가장
-            비쌉니다.
+            <strong>잠을 자고 싶다면 3열 좌석, 가격이 가장 중요하다면 4열 좌석을 고르세요.</strong> 대표적인 야간버스는 JR의 드림호와 윌러 익스프레스(WILLER EXPRESS)입니다. 요금은 회사보다 날짜에 따라 훨씬 크게 달라지며, 금요일과 공휴일, 연말에 출발하는 야간버스 요금이 가장 비쌉니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -391,9 +389,9 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
                 <tbody>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>추천</td>
-                    <td style={cell}><strong>잠을 자려면 3열, 가격을 생각하면 4열</strong></td>
+                    <td style={cell}><strong>편안함을 원한다면 3열, 비용을 아끼려면 4열</strong></td>
                     <td style={cell}>야간 8~10시간</td>
-                    <td style={cell}>¥3,000부터, 12월 가장 싼 좌석은 밤마다 ¥3,000~¥8,900</td>
+                    <td style={cell}>¥3,000부터, 12월 날짜별 최저가 좌석은 ¥3,000~¥8,900</td>
                     <td style={cell}>바스타 신주쿠 또는 도쿄역 → 오사카역·우메다</td>
                     <td style={cell}>주말은 일찍 예매하세요. JR은 1개월 1일 전부터 예매가 시작됩니다</td>
                   </tr>
@@ -415,7 +413,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
             최종 확인: 2026-12-04. 출처: {ext(JRBUS_FARE_URL, "니시니혼 JR 버스 도쿄 ⇔ 오사카 요금")}(좌석 종류별 현재 요금),{" "}
             {ext(JRBUS_TT_URL, "JR 버스 간토 드림호 시각표(PDF)")}(도쿄역 21:30 → 오사카역 5:59, 1개월 1일 전부터 판매),{" "}
             {ext(WILLER_SEARCH_URL, "WILLER TRAVEL 도쿄 → 오사카 검색")}(12월 달력과 12월 4일에 표시된 버스, 운행 회사 요금). 요금은
-            날짜에 따라 달라지므로 예매 페이지에서 내 날짜의 요금을 확인하세요.
+            날짜에 따라 달라지므로 예매 페이지에서 여행 날짜에 해당하는 요금을 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={VIP_LINER_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -428,12 +426,11 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
         </section>
 
         <section className={styles.bodySection} id="osaka-early-morning">
-          <span className={styles.sectionLabel}>도착 첫날 아침</span>
+          <span className={styles.sectionLabel}>도착 당일 아침</span>
           <h2 className={styles.sectionTitle}>야간버스로 도착한 이른 아침에 오사카에서 무엇을 할 수 있나요?</h2>
           <p className={styles.bodyText}>
-            <strong>먼저 짐을 맡기고, 관광지가 문을 여는 9:00까지 아침을 먹고 걸어 다니세요.</strong> 야간버스는 5:59(JR, 오사카역)부터
-            7:30쯤(VIP 라이너, 난바) 사이에 도착하므로 오후 체크인까지 몇 시간이 남습니다. 오전에는 캐리어를 맡아 주는 호텔이나
-            라운지, 구로몬 시장의 아침 식사, 무료로 들어갈 수 있는 오사카성 공원을 둘러보거나 바로 유니버설 스튜디오 재팬으로 갈 수 있습니다.
+            <strong>먼저 짐을 맡기고, 관광지가 문을 여는 9:00까지 아침을 먹고 주변을 둘러보세요.</strong> 야간버스는 5:59(JR, 오사카역)부터
+            7:30쯤(VIP 라이너, 난바) 사이에 도착하므로 오후 체크인까지 몇 시간이 남습니다. 오전에는 호텔이나 라운지에 캐리어를 맡긴 뒤 구로몬 시장에서 아침을 먹고, 무료로 입장할 수 있는 오사카성 공원을 둘러보거나 바로 유니버설 스튜디오 재팬으로 갈 수 있습니다.
           </p>
         </section>
 
@@ -444,7 +441,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           locale={LOCALE}
           footnote={
             <>
-              도착 첫날 아침 계획:{" "}
+              도착 당일 아침 계획:{" "}
               <Link href="/guides/attractions/osaka-kuromon-market-tour" style={linkStyle}>구로몬 시장 음식 투어와 영업시간(영어)</Link>,{" "}
               <Link href="/guides/attractions/usj-hotels" style={linkStyle}>유니버설 스튜디오 재팬 주변 호텔(영어)</Link>, 날짜별{" "}
               <Link href="/guides/attractions/osaka-4-day-itinerary" style={linkStyle}>오사카 4일 일정(영어)</Link>.
@@ -499,11 +496,11 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>가격</span>
-          <h2 className={styles.sectionTitle}>도쿄에서 오사카 야간버스 가격은 얼마인가요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카까지 가는 야간버스 요금은 얼마인가요?</h2>
           <p className={styles.bodyText}>
-            <strong>약 ¥3,000~¥15,000(반개인실 ¥19,000)이며, 날짜와 좌석에 따라 정해집니다.</strong> WILLER TRAVEL의 12월 달력에서 가장
-            싼 좌석은 주중 밤 ¥3,000, 연말 ¥8,600~¥8,900이었습니다. 윌러 익스프레스 자체 4열 좌석은 ¥4,800~¥8,600, 최상급 3열 좌석은
-            최대 ¥14,900이었습니다. JR 요금은 범위로 공개되어 있으며, 4열 세이슌 에코 드림은 ¥3,300~¥12,500, 3열 그랜드림은
+            <strong>약 ¥3,000~¥15,000(반개인실 ¥19,000)이며, 날짜와 좌석 종류에 따라 달라집니다.</strong> WILLER TRAVEL의 12월 달력에서 가장
+            싼 좌석은 평일 야간 ¥3,000, 연말 ¥8,600~¥8,900이었습니다. 윌러 익스프레스 자체 4열 좌석은 ¥4,800~¥8,600, 최상급 3열 좌석은
+            최대 ¥14,900이었습니다. JR은 최저 요금과 최고 요금을 공개하고 있으며, 4열 세이슌 에코 드림은 ¥3,300~¥12,500, 3열 그랜드림은
             ¥5,000~¥14,500, 드림 릴리에 반개인실 좌석은 최대 ¥19,000입니다. 따라서 도쿄에서 오사카까지 가장 저렴하게 가려면 주중 밤 4열
             좌석을 일찍 예매하세요. JR의 초특가 요금 ¥2,500~¥2,900은 좌석이 한정되어 있고 변경할 수 없습니다.
           </p>
@@ -517,7 +514,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>버스 vs 신칸센</span>
           <h2 className={styles.sectionTitle}>야간버스와 신칸센 중 무엇이 더 나은가요?</h2>
           <p className={styles.bodyText}>
-            <strong>비용만 보면 야간버스가 더 낫고, 다음 날 컨디션은 앉아서 얼마나 잘 자는지에 달려 있습니다.</strong> 버스는 ¥13,870의
+            <strong>비용만 보면 야간버스가 더 낫고, 다음 날 컨디션은 좌석에서 얼마나 편하게 잘 수 있는지에 달려 있습니다.</strong> 버스는 ¥13,870의
             신칸센 자유석보다 약 ¥5,000~¥10,900 저렴하고 호텔 1박 숙박비도 아낄 수 있지만, 8~10시간이 걸리고 가게가 문을 열기 전에
             오사카에 도착합니다. 노조미는 약 2시간 30분이 걸리며 미리 예매할 필요가 없습니다. 요금, 소요 시간, JR 패스 규정은{" "}
             <Link href="/ko/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>도쿄 오사카 신칸센 가이드</Link>에 정리했습니다.
@@ -540,7 +537,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
                   </tr>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>요금</td>
-                    <td style={cell}>12월 밤마다 가장 싼 좌석 ¥3,000~¥8,900</td>
+                    <td style={cell}>12월 날짜별 최저가 좌석 ¥3,000~¥8,900</td>
                     <td style={cell}>자유석 ¥13,870, 지정석 ¥14,720(smartEX ¥14,520)</td>
                   </tr>
                   <tr>
@@ -551,12 +548,12 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>짐</td>
                     <td style={cell}>짐칸에 중간 크기 캐리어 1개(규정은 회사별)</td>
-                    <td style={cell}>세 변의 합이 160cm를 넘는 짐은 대형 수하물 공간이 있는 지정석 필요</td>
+                    <td style={cell}>가로·세로·높이의 합이 160cm를 넘는 짐은 특대 수하물 공간이 있는 지정석 예매 필요</td>
                   </tr>
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>예매</td>
                     <td style={cell}>필요, 주말에는 저렴한 좌석이 매진됨</td>
-                    <td style={cell}>자유석 차량은 예매 불필요</td>
+                    <td style={cell}>자유석은 좌석 예약 불필요</td>
                   </tr>
                 </tbody>
               </table>
@@ -577,14 +574,13 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>출발</span>
-          <h2 className={styles.sectionTitle}>도쿄 오사카 야간버스는 어디에서 출발하나요?</h2>
+          <h2 className={styles.sectionTitle}>도쿄에서 오사카로 가는 야간버스는 어디에서 출발하나요?</h2>
           <p className={styles.bodyText}>
             <strong>주로 바스타 신주쿠와 도쿄역입니다.</strong> JR 드림호는 도쿄역 야에스 남쪽 출구와 신주쿠역 신남쪽 출구의 고속버스
             터미널인 바스타 신주쿠에서 출발합니다. 윌러 익스프레스는 신주쿠역, 이케부쿠로, 도쿄 디즈니랜드·디즈니씨 정류장에서 탈 수
-            있고, 일부 저가 버스는 버스터미널 도쿄 야에스를 이용합니다. 오사카에서 JR 버스는 오사카역 JR 고속버스 터미널, 윌러는 자체
-            우메다 터미널, 그 밖의 버스는 난바에 도착합니다. 도착지에서 호텔까지 이동하는 방법은{" "}
+            있고, 일부 저가 버스는 버스터미널 도쿄 야에스를 이용합니다. 오사카에서 JR 버스는 오사카역 JR 고속버스 터미널, 윌러는 우메다에 있는 전용 버스터미널, 그 밖의 버스는 난바에 도착합니다. 도착지에서 호텔까지 이동하는 방법은{" "}
             <Link href="/guides/transport/osaka-transportation" style={linkStyle}>오사카 교통 가이드(영어)</Link>에 있습니다. 교토로 간다면
-            같은 버스 중 상당수가 교토역에 먼저 정차합니다.{" "}
+            오사카행 버스 중 상당수가 교토역에 먼저 정차합니다.{" "}
             <Link href="/ko/guides/transport/tokyo-to-kyoto" style={linkStyle}>도쿄에서 교토 가는 법</Link>을 참고하세요.
           </p>
           <p className={styles.bodyText} style={note}>
@@ -604,8 +600,8 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>짐</span>
           <h2 className={styles.sectionTitle}>야간버스에 캐리어를 실을 수 있나요?</h2>
           <p className={styles.bodyText}>
-            <strong>보통 중간 크기 캐리어 1개입니다. 예매 전에 회사별 규정을 확인하세요.</strong> 짐칸은 승객이 함께 쓰고 회사마다 제한이
-            다르며, 너무 큰 캐리어는 승차할 때 거절될 수 있습니다.
+            <strong>보통 중형 캐리어 1개를 실을 수 있습니다. 예매 전에 회사별 규정을 확인하세요.</strong> 짐칸은 승객이 함께 쓰고 회사마다 제한이
+            다르며, 너무 큰 캐리어는 탑승 시 적재가 거부될 수 있습니다.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -627,7 +623,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
                   <tr>
                     <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>JR 버스(드림호)</td>
                     <td style={cell}>1개</td>
-                    <td style={cell}>세 변의 합 1.5m 이내, 대형 여행용 캐리어는 거절</td>
+                    <td style={cell}>세 변의 합 1.5m 이내, 대형 여행용 캐리어는 적재 불가</td>
                     <td style={cell}>세 변의 합 1m 이내</td>
                   </tr>
                   <tr>
@@ -637,7 +633,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
                     <td style={cell}>합계 10kg 미만</td>
                   </tr>
                   <tr>
-                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>WILLER에서 판매하는 다른 회사</td>
+                    <td className={styles.tdProvider} style={{ fontSize: "0.88rem" }}>WILLER에서 예매할 수 있는 다른 버스 회사</td>
                     <td style={cell}>1개</td>
                     <td style={cell}>JAM JAM EXPRESS: 120cm, 10kg</td>
                     <td style={cell}>회사별</td>
@@ -659,7 +655,7 @@ export default function KoTokyoToOsakaNightBusPage({ updated }: { updated: PageU
         <KlookTripPrep
           label="출발 전 예약"
           heading="오사카행 야간버스와 함께 무엇을 예약해야 하나요?"
-          intro="금요일, 공휴일, 연말 밤에는 버스 좌석이 가장 먼저 매진됩니다. 그다음은 아침에 짐을 맡길 숙소와 모바일 데이터입니다. 클룩 가격은 날짜에 따라 달라지므로 상품 페이지에서 내 날짜의 가격을 확인하세요."
+          intro="금요일과 공휴일, 연말에 출발하는 야간버스 좌석이 가장 먼저 매진됩니다. 그다음은 아침에 짐을 맡길 숙소와 모바일 데이터입니다. 클룩 가격은 날짜에 따라 달라지므로 상품 페이지에서 내 날짜의 가격을 확인하세요."
           items={tripPrep}
         />
 

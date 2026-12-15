@@ -66,7 +66,7 @@ type TourRow = { tour: string; where: string; length: string; season: string; wh
 
 const tourRows: TourRow[] = [
   {
-    tour: "고민된다면 이것: 겨울 아사히야마 동물원 + 시라히게 폭포 + 아오이이케 야간 조명",
+    tour: "선택이 어렵다면: 겨울 아사히야마 동물원 + 시라히게 폭포 + 아오이이케 야간 조명",
     where: "아사히카와, 비에이(시로가네)",
     length: "하루 종일, 어두워진 뒤 삿포로 도착(상품 페이지 참고)",
     season: "동물원 겨울 운영 2026년 11월 11일~2027년 4월 7일, 펭귄 산책 12월 하순~3월 중순, 아오이이케 야간 조명 2026년 10월 22일~2027년 4월 21일",
@@ -75,9 +75,9 @@ const tourRows: TourRow[] = [
   {
     tour: "아사히야마 동물원, 비에이 아오이이케, 닝구르 테라스(스노모빌 옵션)",
     where: "아사히카와, 비에이, 후라노(닝구르 테라스)",
-    length: "하루 종일, 여러 경로로 판매",
+    length: "종일 투어, 여러 코스로 운영",
     season: "동물원과 아오이이케 날짜는 위와 같음. 스노모빌은 추가 요금이 드는 겨울 옵션",
-    who: "동물원 일정에 눈 위 액티비티를 더하고 싶은 여행자",
+    who: "동물원 관람과 함께 눈놀이 체험을 즐기고 싶은 여행자",
   },
   {
     tour: "오타루, 시로이 코이비토 파크, 스노 파크",
@@ -105,7 +105,7 @@ const tourRows: TourRow[] = [
     where: "지토세시 시코쓰호",
     length: "반나절, 저녁까지",
     season: "축제 2027년 1월 30일~2월 23일, 조명 16:30~20:00",
-    who: "2월에 삿포로에 있고 오후 일정이 비어 있는 사람",
+    who: "2월에 삿포로를 여행하며 오후에 여유가 있는 여행자",
   },
 ];
 
@@ -114,14 +114,14 @@ const diyRows = [
     trip: "아사히야마 동물원",
     diy: "JR 라일락·카무이로 아사히카와까지 1시간 25분, 편도 ¥5,440(전석 지정석), 이후 버스로 40분",
     changes: "1회 환승(열차 → 버스)",
-    risk: "입장 마감 15:00. 눈 때문에 열차가 늦어지면 짧은 동물원 일정이 더 줄어듭니다",
+    risk: "입장 마감 15:00. 눈 때문에 열차가 늦어지면 동물원 관람 시간이 더 짧아집니다",
     verdict: "아침 일찍 출발한다면 동물원만은 열차로 충분합니다",
   },
   {
     trip: "아사히야마 동물원 + 아오이이케 야간 조명",
     diy: "위와 같이 간 뒤 아사히카와로 돌아와 보통열차로 비에이(¥680), 이어서 도호쿠 버스(道北バス)로 약 20분",
     changes: "3회 환승",
-    risk: "아오이이케는 해가 진 뒤 조명이 켜지고 비에이역에서 멀리 떨어져 있습니다. 돌아오는 버스가 적고 길이 얼어 있습니다",
+    risk: "아오이이케는 해가 진 뒤 조명이 켜지고 비에이역에서 멀리 떨어져 있습니다. 돌아오는 버스의 운행 횟수가 적고 도로가 얼어 있습니다",
     verdict: "투어를 이용하세요",
   },
   {
@@ -129,7 +129,7 @@ const diyRows = [
     diy: "JR 쾌속 에어포트로 35분, 편도 ¥800. 자유석이라 IC 카드로 탈 수 있습니다",
     changes: "없음",
     risk: "낮음. 운하는 오타루역에서 걸어갈 수 있습니다",
-    verdict: "스노 파크까지 원하지 않는다면 열차로 가세요",
+    verdict: "스노 파크에 갈 계획이 없다면 열차로 가세요",
   },
   {
     trip: "시코쓰호 얼음 축제",
@@ -186,11 +186,11 @@ const faqItems = [
   },
   {
     q: "아사히야마 동물원 펭귄 산책은 언제인가요?",
-    a: `눈이 쌓이는 시기인 12월 하순~3월 중순 무렵, 11:00와 14:30이며 3월은 11:00만입니다. 첫 산책은 동물원 SNS에서 안내하며 날씨나 적설 상황에 따라 중단될 수 있습니다. 겨울 운영 기간은 2026년 11월 11일~2027년 4월 7일, 10:30~15:30이고 12월 30일~1월 1일은 휴원입니다(확인일 ${OWN}).`,
+    a: `눈이 쌓이는 시기인 12월 하순~3월 중순 무렵, 11:00와 14:30이며 3월은 11:00만입니다. 펭귄 산책 시작일은 동물원 SNS에서 안내하며 날씨나 적설 상황에 따라 중단될 수 있습니다. 겨울 운영 기간은 2026년 11월 11일~2027년 4월 7일, 10:30~15:30이고 12월 30일~1월 1일은 휴원입니다(확인일 ${OWN}).`,
   },
   {
     q: "겨울에도 아오이이케에 조명이 켜지나요?",
-    a: `네. 비에이정은 2026년 10월 22일~2027년 4월 21일에 아오이이케 조명을 켜며, 시작은 12월 16:30, 1월 17:00, 2월 17:30, 3월 18:00이고 종료는 21:00입니다. 겨울에는 눈이 수면을 덮어 푸른 물 대신 조명을 받은 나무와 눈을 보게 되며, 날씨가 나쁘면 조명이 취소될 수 있습니다(확인일 ${OWN}).`,
+    a: `네. 비에이정은 2026년 10월 22일~2027년 4월 21일에 아오이이케 조명을 켜며, 점등은 12월 16:30, 1월 17:00, 2월 17:30, 3월 18:00이고 소등은 21:00입니다. 겨울에는 눈이 수면을 덮어 푸른 물 대신 조명을 받은 나무와 눈을 보게 되며, 날씨가 나쁘면 조명이 취소될 수 있습니다(확인일 ${OWN}).`,
   },
   {
     q: "겨울에는 투어와 열차 중 무엇이 좋나요?",
@@ -202,7 +202,7 @@ const faqItems = [
   },
   {
     q: "눈 때문에 투어가 늦어지면 어떻게 되나요?",
-    a: "Klook의 겨울 홋카이도 상품에는 눈 때문에 버스가 늦어질 수 있고, 방문지가 바뀌거나 짧아질 수 있으며, 늦게 도착하면 펭귄 산책을 놓칠 수 있다는 안내가 있습니다. 상품 페이지의 취소 조건과 날씨 관련 조건을 읽고, 투어를 마지막 날에 예약하지 말고 예비일을 남겨 두세요.",
+    a: "Klook의 겨울 홋카이도 상품에는 눈 때문에 버스가 늦어질 수 있고, 방문지가 바뀌거나 관람 시간이 짧아질 수 있으며, 늦게 도착하면 펭귄 산책을 놓칠 수 있다는 안내가 있습니다. 상품 페이지의 취소 조건과 날씨 관련 조건을 읽고, 투어를 마지막 날에 예약하지 말고 일정에 여유를 하루 두세요.",
   },
   {
     q: "2027 삿포로 눈축제는 언제인가요?",
@@ -210,7 +210,7 @@ const faqItems = [
   },
   {
     q: "홋카이도 겨울 투어에는 무엇을 입어야 하나요?",
-    a: "영하의 추위에 맞는 옷과 미끄럼 방지가 되는 신발입니다. 동물원은 눈이 쌓이면 경사진 길이 미끄럽다고 안내하고, 아오이이케와 시코쓰호는 하루 중 가장 추운 해가 진 뒤에 방문합니다.",
+    a: "영하의 추위에 맞는 옷과 미끄럼 방지가 되는 신발입니다. 동물원은 눈이 쌓이면 경사진 길이 미끄럽다고 안내하고, 아오이이케와 시코쓰호는 하루 중 가장 추운 시간대인 해가 진 뒤에 방문합니다.",
   },
 ];
 
@@ -219,13 +219,13 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "겨울 아사히야마 동물원, 시라히게 폭포, 아오이이케 야간 조명 당일 투어",
     ctaLabel: "겨울 아사히야마 투어 보기 →",
     url: klookFor(asahiyamaWinterBluePondTour.url, LOCALE),
-    why: "동물원, 시라히게 폭포, 조명이 켜진 아오이이케를 한 번에 예약하는 겨울 한정 상품입니다. 동물원 입장 마감 15:00 이후에는 열차와 버스로 이어 가기 어려운 일정입니다.",
+    why: "동물원, 시라히게 폭포, 조명이 켜진 아오이이케를 한 번의 투어로 둘러보는 겨울 한정 상품입니다. 동물원 입장 마감 15:00 이후에는 열차와 버스로 이어 가기 어려운 일정입니다.",
   },
   {
     label: "삿포로역 주변 호텔",
     ctaLabel: "삿포로역 호텔 보기 →",
     url: klookFor(japanWinterStayAreas[6].url, LOCALE),
-    why: "삿포로 출발 버스 투어 대부분은 8:00 전에 삿포로역 근처에서 모입니다. 걸어서 가까운 숙소라면 어둡고 얼어붙은 아침에 이동할 필요가 없습니다.",
+    why: "삿포로 출발 버스 투어 대부분은 8:00 전에 삿포로역 근처에서 모입니다. 집합 장소에서 걸어서 갈 수 있는 숙소라면 어둡고 길이 얼어 있는 이른 아침에 멀리 이동할 필요가 없습니다.",
   },
   {
     label: "홋카이도 삿포로–후라노 에어리어 패스(4일)",
@@ -237,13 +237,13 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "신치토세 공항 합승 이동(삿포로·호시노 리조트)",
     ctaLabel: "공항 이동 보기 →",
     url: klookFor(newChitoseSapporoSharedTransfer.url, LOCALE),
-    why: "겨울 짐을 들고 열차를 탄 뒤 다져진 눈길을 걷는 대신, 신치토세 공항에서 호텔 앞까지 좌석을 예약해 이동합니다.",
+    why: "겨울 여행 짐을 들고 열차를 탄 뒤 눈이 다져진 길을 걷는 대신, 합승 차량 좌석을 예약하면 신치토세 공항에서 호텔 앞까지 이동할 수 있습니다.",
   },
   {
     label: "클룩 일본 eSIM",
     ctaLabel: "클룩에서 eSIM 보기 →",
     url: klookFor(klookEsim.url, LOCALE),
-    why: "버스 투어 픽업 안내, 눈으로 인한 지연, 동물원 SNS의 펭귄 산책 공지가 모두 휴대폰으로 옵니다.",
+    why: "버스 투어 픽업 안내와 눈으로 인한 지연 정보, 동물원 SNS의 펭귄 산책 공지를 모두 휴대폰으로 확인합니다.",
   },
 ];
 
@@ -279,7 +279,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             홋카이도 겨울 투어 2026-27: <br />삿포로 출발 당일 투어, 어떤 것을 예약할까
           </h1>
           <p className={styles.heroSubtitle}>
-            눈 위를 걷는 펭귄을 볼 수 있는 동물원, 조명이 켜진 아오이이케, 오타루, 요이치, 스키, 얼음 축제까지 삿포로 출발 당일 투어 6가지를 나란히 비교하고, 각 투어가 기대는 겨울 한정 날짜를 함께 적었습니다.
+            눈 위를 걷는 펭귄을 볼 수 있는 동물원, 조명이 켜진 아오이이케, 오타루, 요이치, 스키, 얼음 축제까지 삿포로 출발 당일 투어 6가지를 나란히 비교하고, 각 투어와 관련된 겨울 한정 일정도 함께 적었습니다.
           </p>
           <div className={styles.heroBadges}>
             {[`업데이트 ${monthLabel(updated.iso, LOCALE)}`, "공식 겨울 일정, 확인일 표기", "투어와 열차 비교표", "Klook 가격 미기재, 날짜별로 확인"].map((t) => (
@@ -301,7 +301,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <div className={styles.verdictBody}>
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>먼저 고를 투어</p>
+                <p className={styles.verdictStatLabel}>가장 추천하는 투어</p>
                 <p className={styles.verdictStatValue}>아사히야마 동물원 + 아오이이케 야간 조명</p>
               </div>
               <div className={styles.verdictStat}>
@@ -318,7 +318,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
               </div>
             </div>
             <p className={styles.verdictText}>
-              삿포로 출발 <strong>홋카이도 겨울 투어</strong>는 세 종류입니다. <strong>아사히야마 동물원과 비에이 아오이이케 야간 조명</strong>, <strong>오타루 또는 요이치</strong>, 그리고 <strong>눈 액티비티 일정</strong>(스노모빌 옵션이나 삿포로 국제 스키장)입니다. 모두 하루 종일 걸리며, 스키와 오타루 일정은 약 10시간, 시코쓰호 얼음 축제는 반나절로 안내되어 있습니다. 동물원의 펭귄 산책은 <strong>12월 하순~3월 중순</strong> 무렵(11:00와 14:30)에만 진행되고, 아오이이케 조명은 <strong>2026년 10월 22일~2027년 4월 21일</strong>에 켜집니다. 하나만 예약한다면 겨울 동물원과 아오이이케 일정을 예약하세요. 날짜는 동물원과 비에이정 공식 사이트 기준이며 확인일은 {OWN}입니다.
+              삿포로 출발 <strong>홋카이도 겨울 투어</strong>는 세 종류입니다. <strong>아사히야마 동물원과 비에이 아오이이케 야간 조명</strong>, <strong>오타루 또는 요이치</strong>, 그리고 <strong>눈 액티비티 일정</strong>(스노모빌 옵션이나 삿포로 국제 스키장)입니다. 모두 하루 종일 걸리며, 스키와 오타루 일정은 약 10시간, 시코쓰호 얼음 축제는 반나절로 안내되어 있습니다. 동물원의 펭귄 산책은 <strong>12월 하순~3월 중순</strong> 무렵(11:00와 14:30)에만 진행되고, 아오이이케 조명은 <strong>2026년 10월 22일~2027년 4월 21일</strong>에 켜집니다. 하나만 예약한다면 겨울 아사히야마 동물원과 아오이이케를 함께 방문하는 투어를 고르세요. 날짜는 동물원과 비에이정 공식 사이트 기준이며 확인일은 {OWN}입니다.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={klookFor(asahiyamaWinterBluePondTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -337,7 +337,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>비교</span>
           <h2 className={styles.sectionTitle}>삿포로 출발 홋카이도 겨울 투어, 어떤 것이 좋나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            겨울 아사히야마와 아오이이케 일정입니다. 두 볼거리 모두 겨울에만 볼 수 있기 때문입니다. 오타루는 부담 없는 하루 일정이고 열차로도 갈 수 있습니다(<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">삿포로 출발 오타루 당일 여행(영어)</Link> 참고). 눈 액티비티 일정은 눈 자체를 즐기러 온 여행자에게 맞습니다. 아래의 <strong>삿포로 출발 홋카이도 겨울 투어</strong>는 모두 시내에서 모입니다.
+            겨울 아사히야마와 아오이이케 일정입니다. 두 볼거리 모두 겨울에만 볼 수 있기 때문입니다. 오타루는 부담 없이 당일치기로 다녀올 수 있고 열차로도 갈 수 있습니다(<Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">삿포로 출발 오타루 당일 여행(영어)</Link> 참고). 눈놀이 체험 일정은 눈을 즐기고 싶은 여행자에게 맞습니다. 아래의 <strong>삿포로 출발 홋카이도 겨울 투어</strong>는 모두 삿포로 시내에서 집합합니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -367,7 +367,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             확인일 {OWN}. 출처:{" "}
             <a href="https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/news-blog/news.html" target="_blank" rel="noopener">아사히야마 동물원 겨울 운영 공지</a>,{" "}
             <a href="https://www.biei-hokkaido.jp/ja/27188/" target="_blank" rel="noopener">비에이정 야간 조명 공지</a>,{" "}
-            <a href="https://hyoutou-special.asia/" target="_blank" rel="noopener">시코쓰호 얼음 축제</a>. 투어 소요 시간과 내용은 Klook 상품 페이지 기준이며, 오타루 눈빛거리 축제 날짜는 otaru.gr.jp 기준(확인일 {OTARU_LIGHTS})입니다. Klook은 고정 가격을 공개하지 않으니 여행 날짜로 상품 페이지를 열어 확인하세요.
+            <a href="https://hyoutou-special.asia/" target="_blank" rel="noopener">시코쓰호 얼음 축제</a>. 투어 소요 시간과 내용은 Klook 상품 페이지 기준이며, 오타루 눈빛거리 축제 날짜는 otaru.gr.jp 기준(확인일 {OTARU_LIGHTS})입니다. Klook은 고정 가격을 공개하지 않으니 상품 페이지에서 여행 날짜를 선택해 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(asahiyamaWinterBluePondTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -386,7 +386,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>아사히야마 동물원</span>
           <h2 className={styles.sectionTitle}>아사히야마 동물원 펭귄 산책은 언제인가요?</h2>
           <p className={styles.bodyText}>
-            눈이 쌓인 뒤인 <strong>12월 하순~3월 중순</strong> 무렵, <strong>11:00와 14:30</strong>이며 3월은 11:00만입니다. 첫 산책은 동물원 SNS에서 안내하며, 날씨에 따라 산책이 중단되거나 경로가 바뀔 수 있습니다. 겨울 운영 기간은 <strong>2026년 11월 11일~2027년 4월 7일</strong>, 10:30~15:30(입장 마감 15:00)이고 12월 30일~1월 1일은 휴원입니다. 입장료는 성인 ¥1,000, 중학생 이하 무료입니다(확인일 {OWN}).
+            눈이 쌓인 뒤인 <strong>12월 하순~3월 중순</strong> 무렵, <strong>11:00와 14:30</strong>이며 3월은 11:00만입니다. 펭귄 산책 시작일은 동물원 SNS에서 안내하며, 날씨에 따라 산책이 중단되거나 경로가 바뀔 수 있습니다. 겨울 운영 기간은 <strong>2026년 11월 11일~2027년 4월 7일</strong>, 10:30~15:30(입장 마감 15:00)이고 12월 30일~1월 1일은 휴원입니다. 입장료는 성인 ¥1,000, 중학생 이하 무료입니다(확인일 {OWN}).
           </p>
           <p className={styles.bodyText}>
             <strong>예약할 때는:</strong> 12월 하순~3월 중순 사이의 투어 날짜를 고르고, 14:30 전에 도착하는 상품을 선택하세요. Klook의 겨울 상품에는 눈 때문에 버스가 늦어질 수 있고 늦게 도착하면 펭귄 산책을 놓칠 수 있다는 안내가 있습니다.
@@ -397,10 +397,10 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>비에이</span>
           <h2 className={styles.sectionTitle}>겨울에도 아오이이케에 조명이 켜지나요?</h2>
           <p className={styles.bodyText}>
-            네. <strong>2026년 10월 22일~2027년 4월 21일</strong>에 켜지며, 시작은 12월 16:30, 1월 17:00, 2월 17:30, 3월 18:00이고 종료는 21:00입니다. 겨울에는 눈이 수면을 덮어 푸른 물 대신 눈, 낙엽송, 내리는 눈송이에 조명이 비칩니다. 가까운 시라히게 폭포는 연중 해 질 녘부터 21:00까지 조명이 켜집니다. 날씨가 나쁘면 조명이 취소될 수 있습니다(biei-hokkaido.jp, 확인일 {OWN}).
+            네. <strong>2026년 10월 22일~2027년 4월 21일</strong>에 켜지며, 점등은 12월 16:30, 1월 17:00, 2월 17:30, 3월 18:00이고 소등은 21:00입니다. 겨울에는 눈이 수면을 덮어 푸른 물 대신 눈, 낙엽송, 내리는 눈송이에 조명이 비칩니다. 가까운 시라히게 폭포는 연중 해 질 녘부터 21:00까지 조명이 켜집니다. 날씨가 나쁘면 조명이 취소될 수 있습니다(biei-hokkaido.jp, 확인일 {OWN}).
           </p>
           <p className={styles.bodyText}>
-            아오이이케는 JR 비에이역에서 차나 도호쿠 버스(道北バス)로 약 20분 거리라, 동물원 일정 뒤에 조명을 보러 가는 부분은 버스 투어 없이 어렵습니다. 연중 후라노·비에이 투어는 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en">후라노·비에이 투어 가이드(영어)</Link>에서 비교합니다. 열차로 간다면 <Link href="/ko/guides/transport/sapporo-furano-area-pass">JR 삿포로-후라노 지역 패스</Link>(4일 ¥11,000, 연중 판매)로 아사히카와, 비에이, 후라노까지 이용할 수 있고, 공항 이동은 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세 공항에서 삿포로 가는 법</Link>에 정리했습니다.
+            아오이이케는 JR 비에이역에서 차나 도호쿠 버스(道北バス)로 약 20분 거리라, 동물원을 관람한 뒤 아오이이케 야간 조명까지 보려면 버스 투어 없이는 이동하기 어렵습니다. 연중 후라노·비에이 투어는 <Link href="/guides/attractions/furano-biei-tour" hrefLang="en">후라노·비에이 투어 가이드(영어)</Link>에서 비교합니다. 열차로 간다면 <Link href="/ko/guides/transport/sapporo-furano-area-pass">JR 삿포로–후라노 에어리어 패스</Link>(4일 ¥11,000, 연중 판매)로 아사히카와, 비에이, 후라노까지 이용할 수 있고, 공항 이동은 <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo">신치토세 공항에서 삿포로 가는 법</Link>에 정리했습니다.
           </p>
         </section>
 
@@ -408,14 +408,14 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>투어 또는 열차</span>
           <h2 className={styles.sectionTitle}>겨울에는 투어와 열차 중 무엇이 좋나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            오타루는 열차, 아오이이케는 투어입니다. 동물원만 간다면 아침 일찍 출발해 JR과 버스로 다녀올 수 있지만, 조명이 켜진 아오이이케까지 더하면 해가 진 뒤 얼어붙은 길에서 3회 환승해야 합니다.
+            오타루는 열차, 아오이이케는 투어입니다. 동물원만 간다면 아침 일찍 출발해 JR과 버스로 다녀올 수 있지만, 조명이 켜진 아오이이케까지 일정에 넣으면 해가 진 뒤 얼어붙은 길에서 3회 환승해야 합니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["목적지", "JR과 버스로 갈 때", "환승", "겨울철 위험", "추천"].map((h) => (
+                    {["목적지", "JR과 버스로 갈 때", "환승", "겨울철 이동 시 주의 사항", "추천"].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
@@ -438,7 +438,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             확인일 {OWN}. 출처:{" "}
             <a href="https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html" target="_blank" rel="noopener">JR 홋카이도 운임</a>,{" "}
             <a href="https://www.jrhokkaido.co.jp/global/english/travel/model/winter03.html" target="_blank" rel="noopener">JR 홋카이도 겨울 추천 코스</a>,{" "}
-            <a href="https://www.biei-hokkaido.jp/ja/shirogane-blue-pond/" target="_blank" rel="noopener">비에이 아오이이케 가는 법</a>. 성인 편도 운임이며 6~11세 어린이는 반액입니다. 오타루 하루 일정은 <Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">삿포로 출발 오타루 당일 여행 가이드(영어)</Link>에 자세히 있습니다.
+            <a href="https://www.biei-hokkaido.jp/ja/shirogane-blue-pond/" target="_blank" rel="noopener">비에이 아오이이케 가는 법</a>. 성인 편도 운임이며 6~11세 어린이는 성인 요금의 절반입니다. 오타루 하루 일정은 <Link href="/guides/attractions/otaru-day-trip-from-sapporo" hrefLang="en">삿포로 출발 오타루 당일 여행 가이드(영어)</Link>에 자세히 있습니다.
           </p>
           {/* 11 Dec 2026 (jtk-20261211-04): GA4 placement act-1211-otaru. */}
           <OtaruTenguyamaLine locale={LOCALE} />
@@ -448,13 +448,13 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>결제 전에</span>
           <h2 className={styles.sectionTitle}>겨울 투어를 예약하기 전에 무엇을 확인해야 하나요?</h2>
           <p className={styles.bodyText}>
-            상품 페이지에서 세 가지를 확인하세요. <strong>날씨 관련 조건</strong>(눈 때문에 버스가 늦어지거나 방문지가 바뀔 수 있음), <strong>취소 가능 기간</strong>, <strong>포함 사항</strong>입니다. 겨울 아사히야마 상품은 동물원 입장료가 포함되어 있고, 동물원에서의 점심은 개인 부담입니다. 홋카이도 마지막 날에는 예약하지 마세요. 눈으로 취소되거나 일정이 짧아져도 옮길 날이 없습니다.
+            상품 페이지에서 세 가지를 확인하세요. <strong>날씨 관련 조건</strong>(눈 때문에 버스가 늦어지거나 방문지가 바뀔 수 있음), <strong>취소 가능 기한</strong>, <strong>포함 사항</strong>입니다. 겨울 아사히야마 상품은 동물원 입장료가 포함되어 있고, 동물원 내 점심 식사 비용은 개인 부담입니다. 홋카이도 마지막 날에는 예약하지 마세요. 눈으로 투어가 취소되거나 일정이 짧아져도 다른 날짜로 옮길 여유가 없습니다.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
             스노모빌이 포함되어 있나요?
           </h3>
           <p className={styles.bodyText}>
-            요금에는 포함되어 있지 않습니다. 아사히야마, 아오이이케, 닝구르 테라스 상품은 일부 경로에서 스노모빌을 추가 요금이 드는 겨울 옵션으로 판매합니다. 여행 날짜에 어떤 경로로 운행하는지 확인하세요.
+            요금에는 포함되어 있지 않습니다. 아사히야마, 아오이이케, 닝구르 테라스 상품은 일부 코스에서는 추가 요금을 내고 겨울 옵션으로 스노모빌을 체험할 수 있습니다. 여행 날짜에 어떤 코스가 운영되는지 확인하세요.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(asahiyamaBieiHighlightsTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -469,15 +469,15 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
         <KlookTripPrep
           label="함께 예약하면 좋은 서비스"
           heading="홋카이도 겨울 투어와 함께 예약할 것"
-          intro="투어, 집합 장소 근처 숙소, 열차로 이동할 때의 패스, 공항 이동, 모바일 데이터입니다. Klook 가격은 날짜에 따라 달라지므로 여행 날짜로 상품 페이지를 열어 확인하세요."
+          intro="투어, 집합 장소 근처 숙소, 열차로 이동할 때의 패스, 공항 이동, 모바일 데이터입니다. Klook 가격은 날짜에 따라 달라지므로 상품 페이지에서 여행 날짜를 선택해 확인하세요."
           items={tripPrep}
         />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>겨울 행사</span>
-          <h2 className={styles.sectionTitle}>삿포로 출발 투어로 갈 수 있는 겨울 행사는?</h2>
+          <h2 className={styles.sectionTitle}>삿포로 출발 투어로 갈 수 있는 겨울 축제는 무엇인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            2월 초~중순이 가장 붐빕니다. 삿포로 눈축제, 시코쓰호 얼음 축제, 오타루 눈빛거리 축제가 모두 겹치고 삿포로 숙소가 먼저 매진됩니다. 눈축제 자체는 무료이고 입장권이 필요 없으므로, <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">2027 삿포로 눈축제</Link> 가이드에서 2027년 2월 4~11일 전후에 예약할 만한 것을 정리했습니다.
+            2월 초~중순이 가장 붐빕니다. 삿포로 눈축제, 시코쓰호 얼음 축제, 오타루 눈빛거리 축제의 개최 기간이 모두 겹치고 삿포로 숙소의 객실이 먼저 마감됩니다. 눈축제는 무료로 관람할 수 있고 입장권도 필요 없으므로, <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">2027 삿포로 눈축제</Link> 가이드에서 2027년 2월 4~11일 전후에 예약할 만한 것을 정리했습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -507,7 +507,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             <a href="https://www.snowfes.com/news/948.html" target="_blank" rel="noopener">snowfes.com</a>,{" "}
             <a href="https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/generalinformation/d052849.html" target="_blank" rel="noopener">아사히야마 동물원 입장료</a>,{" "}
             <a href="https://www.biei-hokkaido.jp/ja/27188/" target="_blank" rel="noopener">biei-hokkaido.jp</a>,{" "}
-            <a href="https://hyoutou-special.asia/" target="_blank" rel="noopener">hyoutou-special.asia</a>. 축제 주간 계획은 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>에 있습니다.
+            <a href="https://hyoutou-special.asia/" target="_blank" rel="noopener">hyoutou-special.asia</a>. 축제 기간 여행 일정은 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>에 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(lakeShikotsuIceFestivalHalfDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -520,40 +520,40 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>일정 계획</span>
           <h2 className={styles.sectionTitle}>삿포로 여행에 겨울 투어는 몇 개나 넣을 수 있나요?</h2>
           <p className={styles.bodyText}>
-            한두 개입니다. 3박이라면 보통 하루는 시내, 하루는 오타루, 하루는 긴 버스 투어로 보냅니다. <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">삿포로 3일 일정(영어)</Link>에 그 구성을 정리했습니다. 숙박 지역을 한 곳 더 두는 일주일 일정은 <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary">홋카이도 7일 여행 일정</Link>, 이 투어들을 알맞은 날 아침에 넣은 5일 일정은 <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">홋카이도 5일 겨울 일정(영어)</Link>, 2월에 삿포로를 넣는 일본 전역 일정은 <Link href="/ko/guides/attractions/japan-winter-itinerary">일본 겨울 여행 일정</Link>에 있습니다.
+            한두 개입니다. 3박이라면 보통 하루는 시내, 하루는 오타루, 하루는 장시간 버스 투어에 참여합니다. <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">삿포로 3일 일정(영어)</Link>에 그 구성을 정리했습니다. 다른 지역에서도 숙박하는 일주일 일정은 <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary">홋카이도 7일 여행 일정</Link>, 이 투어들을 알맞은 날 아침에 넣은 5일 일정은 <Link href="/guides/attractions/hokkaido-5-day-winter-itinerary" hrefLang="en">홋카이도 5일 겨울 일정(영어)</Link>, 2월 삿포로 여행을 포함한 일본 전역 일정은 <Link href="/ko/guides/attractions/japan-winter-itinerary">일본 겨울 여행 일정</Link>에 있습니다.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
             아이와 함께 겨울 투어에 참가해도 되나요?
           </h3>
           <p className={styles.bodyText}>
-            네, 따뜻하게 겹쳐 입는다면 괜찮습니다. 동물원은 중학생 이하 입장 무료이고, 오타루와 스노 파크 일정은 이동 거리가 가장 짧습니다. 아사히야마와 아오이이케 일정은 길고 어두워진 뒤에 끝나므로 조금 큰 아이에게 더 맞습니다.
+            네, 따뜻하게 겹쳐 입는다면 괜찮습니다. 동물원은 중학생 이하 입장 무료이고, 오타루와 스노 파크 일정은 이동 거리가 가장 짧습니다. 아사히야마와 아오이이케 일정은 길고 어두워진 뒤에 끝나므로 나이가 조금 더 많은 아이에게 더 맞습니다.
           </p>
           <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem", marginTop: "1.25rem" }}>
             무엇을 입어야 하나요?
           </h3>
           <p className={styles.bodyText}>
-            영하의 추위에 맞는 옷과 미끄럼 방지가 되는 신발입니다. 동물원은 경사진 길이 눈이 쌓이면 미끄럽다고 안내하며, 아오이이케와 시코쓰호는 모두 해가 진 뒤에 방문합니다.
+            영하의 추위에 맞는 옷과 미끄럼 방지가 되는 신발입니다. 동물원은 경사진 길에 눈이 쌓이면 미끄럽다고 안내하며, 아오이이케와 시코쓰호는 모두 해가 진 뒤에 방문합니다.
           </p>
         </section>
 
         <KlookStayAreas
           heading="삿포로 겨울 투어를 위한 숙박 지역"
-          intro="버스 투어 대부분은 삿포로역이나 오도리 근처에서 모입니다. 숙소 요금은 날짜에 따라 달라지므로 각 지역에서 Klook 호텔 검색으로 연결했습니다."
+          intro="버스 투어 대부분은 삿포로역이나 오도리 근처에서 모입니다. 숙소 요금은 날짜에 따라 달라지므로 지역별로 Klook 호텔 검색 링크를 안내합니다."
           areas={[sapporoSnowFestivalStayAreas[0], sapporoSnowFestivalStayAreas[1], sapporoSnowFestivalStayAreas[2]].map((item, i) =>
             withKlookLocale(item, LOCALE, ([
-              { area: "삿포로역", why: "오도리까지 지하철 한 정거장 또는 지붕 있는 길로 걸을 수 있고 신치토세발 쾌속 에어포트가 내리는 곳입니다. 8일간의 축제 기간에는 행사장 사이에 실내로 돌아올 수 있어 전망 좋은 방보다 더 중요합니다." },
-              { area: "스스키노", why: "숙소 앞 거리가 얼음 조각 행사장입니다. 스스키노 행사장은 미나미 4조~6조의 에키마에도리를 따라 23:00까지 조명이 켜져 있어 늦은 시간에도 막차 걱정 없이 걸어서 숙소로 돌아올 수 있습니다." },
-              { area: "오타루역", why: "삿포로가 만실일 때의 대안이자 그 자체로 여행지입니다. 오타루는 JR 하코다테 본선 쾌속 에어포트로 33~41분이며 같은 2월에 눈빛거리 축제가 열립니다." },
+              { area: "삿포로역", why: "오도리까지 지하철 한 정거장 또는 지붕 있는 길로 걸을 수 있고 신치토세 공항발 쾌속 에어포트가 정차하는 곳입니다. 8일간의 축제 기간에는 행사장 사이를 오가며 실내에서 쉴 수 있다는 점이 객실 전망보다 더 중요합니다." },
+              { area: "스스키노", why: "숙소 앞 거리에서 얼음 조각 전시를 볼 수 있습니다. 스스키노 행사장은 미나미 4조~6조의 에키마에도리를 따라 23:00까지 조명이 켜져 있어 늦은 시간에도 막차 걱정 없이 걸어서 숙소로 돌아올 수 있습니다." },
+              { area: "오타루역", why: "삿포로 숙소가 만실일 때의 대안이 될 수 있고, 오타루 자체도 여행지입니다. 오타루는 JR 하코다테 본선 쾌속 에어포트로 33~41분이며 2월에는 오타루 눈빛거리 축제가 열립니다." },
             ] as Partial<typeof item>[])[i]),
           )}
         />
         <p className={styles.bodyText}>
-          오도리, 삿포로역, 스스키노 중 어디가 맞는지는 <Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">삿포로 숙소 가이드(영어)</Link>에서 투어 집합 장소와 눈축제 행사장을 나란히 놓고 비교합니다.
+          오도리, 삿포로역, 스스키노 중 어디가 맞는지는 <Link href="/guides/attractions/where-to-stay-in-sapporo" hrefLang="en">삿포로 숙소 가이드(영어)</Link>에서 투어 집합 장소와 눈축제 행사장까지의 접근성을 비교합니다.
         </p>
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            픽업 안내, 눈으로 인한 지연, 펭귄 산책 공지가 모두 휴대폰으로 옵니다.{" "}
+            픽업 안내와 눈으로 인한 지연 정보, 펭귄 산책 공지를 모두 휴대폰으로 확인합니다.{" "}
             <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
               클룩 eSIM 보기 →
             </KlookLink>{" "}
@@ -563,7 +563,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            동물원 자체의 운영 시간과 입장료는 <Link href="/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={redLink}>삿포로 출발 아사히야마 동물원 당일치기</Link>을 보세요(성인 ¥1,000, 어린이 무료).
+            동물원의 운영 시간과 입장료는 <Link href="/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={redLink}>삿포로 출발 아사히야마 동물원 당일치기</Link>을 보세요(성인 ¥1,000, 어린이 무료).
           </p>
         </section>
         <section className={styles.bodySection}>
@@ -573,7 +573,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            스키를 탄다면 <Link href="/ko/guides/attractions/niseko-lift-ticket" style={redLink}>니세코 리프트권 가격</Link>, <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>키로로 리프트권(영어)</Link>(12월 12일부터 1일 ¥9,200), <Link href="/guides/attractions/furano-lift-ticket" hrefLang="en" style={redLink}>후라노 스키장(영어)</Link>(1일 ¥9,000, 초등학생까지 무료)을 보세요. 호시노 리조트 도마무는 <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={redLink}>도마무 리프트권 가격(영어)</Link>(온라인 ¥9,200)과 <Link href="/guides/attractions/tomamu-ice-village" hrefLang="en" style={redLink}>도마무 아이스 빌리지(영어)</Link>(12월 20일~3월 10일, 17:00~22:00, ¥600)에 있습니다. 후라노까지 직접 간다면 <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={redLink}>삿포로에서 후라노 가는 법(영어)</Link>에서 버스와 JR을 비교합니다.
+            스키를 탄다면 <Link href="/ko/guides/attractions/niseko-lift-ticket" style={redLink}>니세코 리프트권 가격</Link>, <Link href="/guides/attractions/kiroro-lift-ticket" hrefLang="en" style={redLink}>키로로 리프트권(영어)</Link>(12월 12일부터 1일 ¥9,200), <Link href="/guides/attractions/furano-lift-ticket" hrefLang="en" style={redLink}>후라노 스키장(영어)</Link>(1일 ¥9,000, 초등학생까지 무료)을 보세요. 호시노 리조트 도마무는 <Link href="/guides/attractions/tomamu-lift-ticket" hrefLang="en" style={redLink}>도마무 리프트권 가격(영어)</Link>(온라인 ¥9,200)과 <Link href="/guides/attractions/tomamu-ice-village" hrefLang="en" style={redLink}>도마무 아이스 빌리지(영어)</Link>(12월 20일~3월 10일, 17:00~22:00, ¥600)에 있습니다. 후라노까지 개별적으로 이동한다면 <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={redLink}>삿포로에서 후라노 가는 법(영어)</Link>에서 버스와 JR을 비교합니다.
           </p>
         </section>
         <EsimCtaBottom />
@@ -586,11 +586,11 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           tours={[
             withKlookLocale(asahiyamaWinterBluePondTour, LOCALE, {
               title: "겨울 아사히야마 동물원, 시라히게 폭포, 아오이이케 야간 조명 당일 투어",
-              desc: "삿포로 출발 겨울 버스 투어로 동물원 입장료와 왕복 버스가 포함되어 있고, 해가 진 뒤 아오이이케에서 끝납니다. 동물원 점심은 개인 부담입니다",
+              desc: "삿포로 출발 겨울 버스 투어로 동물원 입장료와 왕복 버스가 포함되어 있고, 해가 진 뒤 아오이이케를 둘러보는 것으로 관광 일정을 마칩니다. 동물원 점심 식사 비용은 개인 부담입니다",
             }),
             withKlookLocale(asahiyamaBieiHighlightsTour, LOCALE, {
               title: "삿포로 출발 아사히야마 동물원, 비에이 아오이이케, 닝구르 테라스 당일 투어",
-              desc: "삿포로에서 아사히야마 동물원, 비에이 아오이이케, 닝구르 테라스를 둘러보는 당일 버스로, 여러 경로로 판매되며 겨울에는 스노모빌 옵션이 추가 요금으로 있습니다",
+              desc: "삿포로에서 출발해 아사히야마 동물원, 비에이 아오이이케, 닝구르 테라스를 둘러보는 당일 버스 투어로, 여러 코스로 운영되며 겨울에는 추가 요금을 내고 스노모빌 옵션을 이용할 수 있습니다",
             }),
             withKlookLocale(otaruSnowParkDayTour, LOCALE, {
               title: "오타루, 시로이 코이비토 파크, 스노 파크 당일 투어",
@@ -598,7 +598,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             }),
             withKlookLocale(yoichiOtaruWalkingTour, LOCALE, {
               title: "삿포로 출발 요이치·오타루 워킹 당일 투어",
-              desc: "영어를 하는 어시스턴트가 동행하는 소규모 그룹으로 열차와 버스를 이용합니다. 닛카 요이치 증류소, 사케 양조장, 오타루 운하 크루즈를 약 4km 걸으며 둘러봅니다",
+              desc: "영어를 하는 어시스턴트가 동행하는 소규모 그룹으로 열차와 버스를 이용합니다. 닛카 요이치 증류소와 사케 양조장, 오타루 운하 크루즈를 둘러보는 일정으로, 도보 이동은 약 4km입니다",
             }),
             withKlookLocale(sapporoKokusaiOtaruDayTour, LOCALE, {
               title: "삿포로 국제 스키장 스키·눈놀이와 오타루 관광",
@@ -606,7 +606,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             }),
             withKlookLocale(lakeShikotsuIceFestivalHalfDayTour, LOCALE, {
               title: "삿포로 출발 시코쓰호 얼음 축제 반나절 투어",
-              desc: "겨울에만 열리는 시코쓰호 얼음 축제를 가이드와 함께 반나절로 다녀옵니다. 홋카이도 이쪽에서 열리는 또 하나의 2월 행사입니다",
+              desc: "가이드와 함께 겨울에만 열리는 시코쓰호 얼음 축제를 반나절 동안 둘러봅니다. 홋카이도 이 지역에서 열리는 또 하나의 2월 행사입니다",
             }),
           ]}
         />
@@ -628,7 +628,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
           <div className={styles.ctaBannerInner}>
             <h2 className={styles.ctaBannerTitle}>겨울에만 할 수 있는 하루</h2>
             <p className={styles.ctaBannerDesc}>
-              12월 하순~3월 중순 사이에서 날짜를 고르고, 동물원과 아오이이케 버스 투어를 예약한 뒤, 눈에 대비해 예비일을 하루 남겨 두세요.
+              12월 하순~3월 중순 사이에서 날짜를 고르고, 동물원과 아오이이케 버스 투어를 예약한 뒤, 눈으로 인한 일정 변경에 대비해 하루 정도 여유를 두세요.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center" }}>
               <KlookLink href={klookFor(asahiyamaWinterBluePondTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.ctaBannerBtn}>

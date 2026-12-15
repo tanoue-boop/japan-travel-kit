@@ -66,7 +66,7 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 
 const EVERY = "30~40분 간격(9:00~20:00), 그 외 시간은 1시간 간격";
 const HARUKA_SEATS = "지정석과 자유석 차량";
-const AREA_YES = "가능(자유석, 지정석은 2회까지)";
+const AREA_YES = "자유석 이용 가능, 지정석은 2회까지 이용 가능";
 
 const destinationRows = [
   {
@@ -88,7 +88,7 @@ const destinationRows = [
     train: "난카이 라피트",
     time: "최단 34분",
     fare: "¥1,410(슈퍼 시트 ¥1,590)",
-    freq: "난카이 시각표 참고",
+    freq: "난카이 열차 시간표 참고",
     seats: "전석 지정석",
     jrPass: "불가",
     areaPass: "불가",
@@ -99,26 +99,26 @@ const questionSections = [
   {
     id: "faster",
     q: "오사카까지 하루카와 라피트 중 어느 쪽이 더 빠른가요?",
-    a: "오사카의 어느 지역으로 가는지에 따라 다릅니다. 난바까지는 라피트가 가장 빠른 열차로 최단 34분입니다(난카이 공항급행은 약 45분). 덴노지, 오사카역(우메다), 신오사카까지는 하루카가 직행 열차이며 각각 약 30분, 45분, 50분 걸립니다.",
-    more: "하루카는 난바에 정차하지 않고 라피트는 우메다나 신오사카까지 가지 않으므로, 도중에 갈아타면 줄인 시간이 사라집니다. 숙소와 가장 가까운 역에 내리는 열차를 고르세요.",
+    a: "오사카의 어느 지역으로 가는지에 따라 다릅니다. 난바까지는 라피트가 가장 빠르며 최단 34분이 걸립니다(난카이 공항급행은 약 45분). 덴노지, 오사카역(우메다), 신오사카까지는 하루카로 환승 없이 갈 수 있으며 각각 약 30분, 45분, 50분 걸립니다.",
+    more: "하루카는 난바에 정차하지 않고 라피트는 우메다나 신오사카까지 가지 않으므로, 중간에 환승하면 시간 절약 효과가 없어집니다. 숙소에서 가장 가까운 역에 정차하는 열차를 고르세요.",
   },
   {
     id: "kyoto",
-    q: "간사이 공항에서 교토까지 가장 빠른 열차는 하루카인가요, 난카이인가요?",
-    a: "JR 하루카입니다. 간사이 공항에서 교토역까지 약 75분에 직행하며, HARUKA 편도 티켓으로 성인 ¥2,700이고 JR 패스나 JR 간사이 패스로도 탈 수 있습니다. 난카이 라피트는 난바까지만 운행하고 교토에는 가지 않으므로 최소 한 번은 갈아타야 합니다.",
-    more: "JR 서일본은 HARUKA 편도 티켓을 일본 국내에서는 살 수 없으며 외국 여권을 소지하고 단기 체류 자격으로 입국하는 여행자용이라고 안내하므로 출국 전에 준비하세요. 이 티켓으로는 중간 역에서 내릴 수 없습니다.",
+    q: "간사이 공항에서 교토까지 가장 빠른 열차는 하루카인가요, 라피트인가요?",
+    a: "JR 하루카입니다. 간사이 공항에서 교토역까지 환승 없이 약 75분이 걸리며, HARUKA 편도 티켓으로 성인 ¥2,700이고 JR 패스나 JR 간사이 패스로도 탈 수 있습니다. 난카이 라피트는 난바까지만 운행하고 교토에는 가지 않으므로 최소 한 번은 갈아타야 합니다.",
+    more: "JR 서일본은 HARUKA 편도 티켓을 일본 국내에서는 살 수 없으며 외국 여권을 소지하고 단기 체류 자격으로 입국하는 여행자용이라고 안내하므로 출국 전에 준비하세요. 이 티켓은 도중 하차가 불가능합니다.",
   },
   {
     id: "airport-express",
     q: "난바까지 난카이 라피트와 공항급행 중 무엇을 타야 하나요?",
     a: "지정석에 앉아 가장 빠르게(최단 34분) 가고 싶다면 라피트를, 특급 요금을 내고 싶지 않다면 난카이 공항급행을 타세요. 공항급행은 일반 승차권만 있으면 되고 약 45분 걸립니다.",
-    more: "라피트는 운임에 더해 레귤러 시트 ¥700, 슈퍼 시트 ¥910의 특급 요금이 필요하며, 난카이의 라피트 디지털 티켓은 이를 합쳐 ¥1,410(슈퍼 시트 ¥1,590)입니다. 두 열차 모두 간사이 공항과 난바 사이를 운행하며 JR 패스로는 탈 수 없습니다.",
+    more: "라피트는 기본 운임 외에 레귤러 시트 ¥700, 슈퍼 시트 ¥910의 특급 요금을 추가로 내야 하며, 난카이의 라피트 디지털 티켓은 이를 합쳐 ¥1,410(슈퍼 시트 ¥1,590)입니다. 두 열차 모두 간사이 공항과 난바 사이를 운행하며 JR 패스로는 탈 수 없습니다.",
   },
   {
     id: "cheaper",
     q: "하루카와 라피트 중 어느 쪽이 더 저렴한가요?",
-    a: "외국인 여행자용 할인 티켓 기준으로는 라피트가 더 저렴합니다. 난카이의 라피트 디지털 티켓으로 난바까지 ¥1,410이고, JR 서일본의 HARUKA 편도 티켓은 덴노지까지 ¥1,600, 오사카역이나 신오사카까지 ¥1,900입니다. JR 패스나 JR 간사이 패스가 있다면 하루카는 추가 티켓이 필요 없습니다.",
-    more: "JR 서일본은 HARUKA 편도 티켓 요금이 2026년 11월 1일 이후 판매분부터 바뀌었다고 안내하므로, 오래된 가이드에는 다른 금액이 남아 있습니다. 두 티켓은 도착역이 다르므로 대표 금액이 아니라 숙소까지 가는 요금으로 비교하세요.",
+    a: "외국인 여행자용 할인 티켓 기준으로는 라피트가 더 저렴합니다. 난카이의 라피트 디지털 티켓으로 난바까지 ¥1,410이고, JR 서일본의 HARUKA 편도 티켓은 덴노지까지 ¥1,600, 오사카역이나 신오사카까지 ¥1,900입니다. JR 패스나 JR 간사이 패스가 있다면 하루카 이용 시 별도의 티켓을 구매할 필요가 없습니다.",
+    more: "JR 서일본은 HARUKA 편도 티켓 요금이 2026년 11월 1일 이후 판매분부터 바뀌었다고 안내하므로, 이전에 작성된 가이드에는 변경 전 요금이 표시되어 있습니다. 두 티켓은 도착역이 다르므로 안내된 요금만 비교하지 말고 숙소까지 드는 교통비를 기준으로 비교하세요.",
   },
   {
     id: "jr-pass",
@@ -130,7 +130,7 @@ const questionSections = [
     id: "rapit-seats",
     q: "라피트는 좌석을 예약해야 하나요?",
     a: "네. 라피트는 전석 지정석이므로 승객마다 운임에 더해 특정 열차의 특급권이 필요합니다. 난카이의 라피트 디지털 티켓은 이 둘을 합친 티켓으로, 선택한 날짜 하루에 이용합니다.",
-    more: "난카이는 사용하지 않은 디지털 티켓을 열차 출발 5분 전까지 시스템에서 환불할 수 있게 합니다. 레귤러 시트는 1~4호차, 슈퍼 시트는 5~6호차이며 도착 시각은 같습니다.",
+    more: "사용하지 않은 난카이 디지털 티켓은 열차 출발 5분 전까지 온라인 시스템에서 환불할 수 있습니다. 레귤러 시트는 1~4호차, 슈퍼 시트는 5~6호차이며 도착 시각은 같습니다.",
   },
 ];
 
@@ -142,11 +142,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "HARUKA 편도 티켓을 간사이 공항에서 살 수 있나요?",
-    a: "아니요. JR 서일본은 HARUKA 편도 티켓을 일본 국내에서 판매하지 않는다고 안내합니다. 출국 전에 구매하고, 일본에서 여권을 제시해 수령하거나 활성화하세요. 라피트 디지털 티켓은 난카이가 날짜를 지정해 온라인으로 판매합니다.",
+    a: "아니요. JR 서일본은 HARUKA 편도 티켓을 일본 국내에서 판매하지 않는다고 안내합니다. 출국 전에 구매하고, 일본에서 여권을 제시해 수령하거나 활성화하세요. 난카이 라피트 디지털 티켓은 이용 날짜를 지정해 온라인으로 구매할 수 있습니다.",
   },
   {
     q: "ICOCA & HARUKA 세트는 아직 판매하나요?",
-    a: `${CHECKED}에 확인한 JR 서일본의 영어 티켓 페이지는 외국인 여행자용 하루카 할인 티켓으로 HARUKA 편도 티켓을 안내하며, ICOCA & HARUKA 세트는 없습니다. ICOCA 카드는 간사이공항역 매표기에서 따로 사야 하며, JR 서일본은 신용카드로는 살 수 없다고 안내합니다.`,
+    a: `${CHECKED}에 확인한 JR 서일본의 영어 티켓 페이지는 외국인 여행자용 하루카 할인 티켓으로 HARUKA 편도 티켓을 안내하며, ICOCA & HARUKA 세트는 없습니다. ICOCA 카드는 간사이공항역 자동발매기에서 따로 사야 하며, JR 서일본은 신용카드로는 살 수 없다고 안내합니다.`,
   },
 ];
 
@@ -185,7 +185,7 @@ const tripPrep: KlookTripPrepItem[] = [
     label: "교토역 주변 호텔",
     ctaLabel: "클룩에서 교토역 호텔 보기 →",
     url: klookFor(kyotoStayAreas[0].url, LOCALE),
-    why: "하루카는 교토역까지 운행하며, 공항에서 같은 좌석에 앉은 채 약 75분 걸립니다.",
+    why: "하루카는 교토역까지 운행하며, 공항에서 환승 없이 약 75분 걸립니다.",
   },
   {
     label: "클룩 일본 eSIM",
@@ -196,7 +196,7 @@ const tripPrep: KlookTripPrepItem[] = [
   withKlookLocale(luggageDeliveryCards.harukaVsRapit, LOCALE, {
     label: "수하물 배송(오사카, 교토 호텔 ⇔ 간사이 공항)",
     ctaLabel: "호텔 → 간사이 공항 배송 보기 →",
-    why: "하루카도 라피트도 승강장과 호텔 사이의 이동은 도와주지 않습니다. 오사카나 교토의 호텔에서 보내면 캐리어가 간사이 공항에서 기다리며, 호텔이 대상인지는 상품 페이지에서 확인하세요.",
+    why: "하루카나 라피트를 이용하더라도 승강장에서 호텔까지는 직접 짐을 옮겨야 합니다. 오사카나 교토의 호텔에서 캐리어를 보내면 간사이 공항에서 받을 수 있으며, 호텔이 대상인지는 상품 페이지에서 확인하세요.",
     guide: { href: "/guides/transport/japan-luggage-delivery", label: "일본 수하물 배송 가이드(영어) →" },
   }),
 ];
@@ -232,7 +232,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
             {H1_REST}
           </h1>
           <p className={styles.heroSubtitle}>
-            한 열차는 난바로, 다른 열차는 덴노지, 우메다, 신오사카, 교토로 갑니다. 어느 열차가 나은지는 숙소 위치에 따라 정해집니다.
+            라피트는 난바로, 하루카는 덴노지, 우메다, 신오사카, 교토로 갑니다. 숙소 위치에 따라 이용할 열차를 고르면 됩니다.
           </p>
           <div className={styles.heroBadges}>
             {[`요금 ${CHECKED} 확인`, "목적지별 비교", "JR 패스 규정"].map((t) => (
@@ -248,9 +248,9 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
         <Disclosure />
 
         <p className={styles.bodyText}>
-          <strong>교토는 하루카, 난바는 난카이 라피트를 타세요.</strong> JR 하루카는 간사이 공항에서 교토까지 약 75분에 직행하며 JR
+          <strong>교토는 하루카, 난바는 난카이 라피트를 타세요.</strong> JR 하루카는 간사이 공항에서 교토까지 환승 없이 약 75분이 걸리며 JR
           서일본의 HARUKA 편도 티켓으로 ¥2,700이고, 난카이 라피트는 난카이의 라피트 디지털 티켓으로 ¥1,410에 난바까지 최단 34분이
-          걸립니다. <strong>신오사카와 우메다(오사카역)</strong>도 하루카가 직행 열차로, 각각 약 50분과 45분이며 요금은 어느 쪽이든
+          걸립니다. <strong>신오사카와 우메다(오사카역)</strong>까지도 하루카로 환승 없이 갈 수 있으며, 각각 약 50분과 45분이 걸리고 요금은 어느 쪽이든
           ¥1,900입니다. JR 패스로 하루카는 탈 수 있지만 라피트는 탈 수 없습니다. 성인 요금은 {C01_CHECKED} JR 서일본과 난카이에서 다시
           확인했고, 소요 시간은 간사이 공항과 난카이 기준입니다({CHECKED} 확인).
         </p>
@@ -275,7 +275,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
               </div>
             </div>
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>
-              ¥1,210의 JR 간사이공항 쾌속, 리무진 버스, 전용 차량, 이타미 공항은{" "}
+              요금이 ¥1,210인 JR 간사이공항 쾌속, 리무진 버스, 전용 차량, 이타미 공항은{" "}
               <Link href="/ko/guides/transport/osaka-airport-transfer" style={{ fontWeight: 600 }}>간사이 공항에서 오사카 가는 법</Link>에서
               비교합니다. 막차 이후 도착, 0:15 심야 버스,{" "}
               <Link href="/ko/guides/transport/osaka-airport-transfer#by-destination" style={{ fontWeight: 600 }}>간사이 공항에서 오사카</Link>까지
@@ -292,7 +292,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>목적지별</span>
           <h2 className={styles.sectionTitle}>하루카와 라피트 목적지별 비교</h2>
           <p className={styles.bodyText}>
-            이 표의 각 역에는 두 열차 중 한쪽만 직행하므로, 숙소가 있는 역을 찾으면 어느 열차를 탈지 알 수 있습니다.
+            표에 나오는 각 역에는 두 열차 중 하나만 환승 없이 가므로, 숙소에서 가장 가까운 역을 찾으면 어느 열차를 타야 할지 알 수 있습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -326,11 +326,10 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
             하루카 요금은 JR 서일본의 HARUKA 편도 티켓으로, 외국 여권을 소지하고 단기 체류 자격으로 입국하는 여행자용이며 2026년 11월
-            1일 이후 판매분부터 요금이 바뀌었습니다. 라피트 요금은 난카이의 라피트 디지털 티켓(레귤러 시트, 괄호 안은 슈퍼 시트)입니다.
+            1일 이후 판매분부터 요금이 바뀌었습니다. 라피트 요금은 난카이의 라피트 디지털 티켓(레귤러 시트, 괄호 안의 요금은 슈퍼 시트 기준)입니다.
             하루카 소요 시간과 운행 간격은 간사이 공항(운행 간격은 {FREQ_CHECKED} 확인), 라피트 소요 시간은 난카이, 패스 적용 범위는 JR
             서일본과 JAPAN RAIL PASS 공식 사이트 기준입니다. JR 서일본의 티켓 페이지에는 ICOCA &amp; HARUKA 세트가 없으며, 현재 외국인
-            여행자용 하루카 할인 티켓은 HARUKA 편도 티켓이고 ICOCA 카드는 역에서 따로 삽니다. 하루카 정가와 난카이 일반 운임은 확인한
-            페이지에 공개되어 있지 않아 싣지 않았습니다.
+            여행자용 하루카 할인 티켓은 HARUKA 편도 티켓이고 ICOCA 카드는 역에서 따로 삽니다. 하루카 정상 요금과 난카이 일반 운임은 확인한 페이지에 공개되어 있지 않아 기재하지 않았습니다.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             최종 확인: 2026-12-05 · {HARUKA_SRC} · {RAPIT_SRC} · https://www.nankai.co.jp/en_railway/access-timetable
@@ -356,7 +355,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
                 <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>와 개별 승차권 요금을
                 비교하세요. 시내에서는 두 공항 열차 모두{" "}
                 <Link href="/ko/guides/transport/osaka-metro-pass" style={linkStyle}>오사카 메트로 1일권</Link>으로 탈 수 없으며, 이
-                승차권은 지하철을 탄 뒤부터 사용합니다.
+                승차권은 오사카 메트로로 갈아탄 뒤부터 사용합니다.
               </p>
             )}
             {s.id === "kyoto" && (
@@ -364,8 +363,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
                 하루카가 교토역까지 운행하기 때문에{" "}
                 <Link href="/guides/attractions/where-to-stay-in-kyoto" style={linkStyle}>교토 숙소 지역 가이드(영어)</Link>는 짧은
                 일정이라면 교토역 주변부터 소개합니다. 두 도시에 나눠 묵는다면{" "}
-                <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>오사카·교토 3일 일정(영어)</Link>에 두
-                도시 사이의 일정을 날짜별로 정리했습니다. 교토에 도착하는 날이라면 1일권{" "}
+                <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary" style={linkStyle}>오사카·교토 3일 일정(영어)</Link>에 두 도시를 여행하는 일정을 일차별로 정리했습니다. 교토에 도착하는 날이라면 1일권{" "}
                 <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link>가 교토까지의 하루카 편도와
                 같은 ¥2,700이며 하루카도 탈 수 있습니다. 교토역에서 주요 관광지까지 가는 열차나 버스, ¥230 버스 요금은{" "}
                 <Link href="/guides/transport/kyoto-transportation" style={linkStyle}>교토 교통 가이드(영어)</Link>에 있습니다.
@@ -384,7 +382,7 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
         <KlookTripPrep
           label="도착 전 예약"
           heading="간사이 공항 도착 전에 무엇을 예약해야 하나요?"
-          intro="열차를 정했다면 도착일을 편하게 해 줄 예약은 다음과 같습니다. 특히 하루카 할인 티켓은 일본에 도착한 뒤에는 살 수 없습니다."
+          intro="열차를 정했다면 도착 당일 편하게 이동하려면 다음 상품을 미리 예약하세요. 특히 하루카 할인 티켓은 일본에 도착한 뒤에는 살 수 없습니다."
           items={tripPrep}
         />
 
@@ -394,12 +392,12 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>결론</span>
           <h2 className={styles.sectionTitle}>하루카와 라피트, 어느 쪽을 타야 하나요?</h2>
           <p className={styles.verdictText}>
-            두 열차는 오사카의 서로 다른 지역으로 가기 때문에 어느 한쪽을 고민할 일이 많지 않습니다. <strong>난바</strong>와 오사카
+            두 열차는 오사카의 서로 다른 지역으로 운행하므로 목적지에 맞춰 고르면 됩니다. <strong>난바</strong>와 오사카
             남부라면 <strong>난카이 라피트</strong>가 직행 열차이고 할인 티켓도 더 저렴합니다.
           </p>
           <p className={styles.verdictText}>
             <strong>덴노지, 우메다, 신오사카, 교토</strong>로 가거나 JR 패스, JR 간사이 패스가 있다면 <strong>JR 하루카</strong>로
-            갈아타지 않고 갈 수 있습니다. 숙소와 가까운 역에 가는 열차를 고르세요.
+            갈아타지 않고 갈 수 있습니다. 숙소에서 가까운 역에 정차하는 열차를 고르세요.
           </p>
         </section>
 
