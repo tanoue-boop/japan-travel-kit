@@ -205,7 +205,7 @@ export default function SapporoNoboribetsuAreaPassPage({ updated }: { updated: P
         },
       ]}
       related={[
-        { href: "/guides/transport/sapporo-furano-area-pass", title: "Sapporo-Furano Area Pass 2026: Price, Area & Is It Worth It?" },
+        { href: "/guides/transport/sapporo-furano-area-pass", title: "JR Sapporo-Furano Area Pass 2026: ¥11,000, 4 Days, Worth It?" },
         { href: "/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass" },
         { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "Otaru Day Trip from Sapporo" },
         { href: "/guides/attractions/hokkaido-7-day-itinerary", title: "Hokkaido 7 Day Itinerary" },

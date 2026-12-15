@@ -1401,7 +1401,7 @@ export default function Hokkaido7DayItineraryPage({ updated }: { updated: PageUp
             five consecutive days, <strong>{PASS_7}</strong> for seven and {PASS_10} for ten bought before
             arrival, ¥1,000 more at a station, child half, with no flexible-day version — so against under
             ¥18,000 of fares the seven-day pass loses by about ¥10,000. The{" "}
-            <strong>Sapporo–Furano Area Pass</strong> at <strong>{AREA_FURANO}</strong> for four
+            <Link href="/guides/transport/sapporo-furano-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR Sapporo-Furano Area Pass</Link> at <strong>{AREA_FURANO}</strong> for four
             consecutive days is the one that pays: Days 4 and 6 alone are {INLAND_WINTER} of fares in winter
             ({INLAND_SUMMER} in summer), and the pass also covers New Chitose, Sapporo, Otaru and Biei, so laid over Days 3 to
             6 it clears its cost with the Otaru return on top. (It does not cover Tomamu.) The{" "}

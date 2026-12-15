@@ -95,7 +95,7 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/sapporo-furano-area-pass",
     badge: "Pass",
-    title: "Sapporo-Furano Area Pass 2026: Price, Area & Is It Worth It?",
+    title: "JR Sapporo-Furano Area Pass 2026: ¥11,000, 4 Days, Worth It?",
     desc: "¥11,000 for 4 days bought ahead (¥12,000 at a station) between New Chitose Airport, Sapporo, Otaru, Asahikawa, Biei and Furano. One Sapporo–Furano return is ¥13,520 at normal fares.",
     group: "passes",
     city: "other",
@@ -494,7 +494,7 @@ export const transportArticles: GuideArticle[] = [
     href: "/guides/transport/sapporo-to-furano",
     badge: "Guide",
     title: "Sapporo to Furano: Bus, JR & Winter Tours (2026-27)",
-    desc: "Sapporo to Furano by the Chuo Bus express (2 h 37 min, ¥2,700, 7 a day, no booking) or JR via Takikawa (about 2 h) or Asahikawa (¥6,760); the Lavender Express is summer only, so winter skiers take the booked ski buses.",
+    desc: "Sapporo to Furano by the Chuo Bus express (3 h, ¥2,700, 6 a day in winter, no booking) or JR via Takikawa (about 2 h) or Asahikawa (¥6,760); the Lavender Express is summer only, so winter skiers take the booked ski buses.",
     group: "airports",
     city: "other",
   },

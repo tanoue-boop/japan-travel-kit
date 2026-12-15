@@ -47,7 +47,9 @@ export default function AsahiyamaZooDayTripPage({ updated }: { updated: PageUpda
           </p>
           <p className={styles.bodyText}>
             On your own, take JR from Sapporo to Asahikawa (about 1 hour 30 minutes) and the bus from stop 6 (about
-            40 minutes). The simpler option is a Klook coach tour from Sapporo that pairs the zoo with the Biei
+            40 minutes). The JR return is ¥10,880 at JR Hokkaido&apos;s fares; the 4-day{" "}
+            <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>JR Sapporo-Furano Area Pass</Link>{" "}
+            (¥11,000 bought ahead) covers it and the airport train. The simpler option is a Klook coach tour from Sapporo that pairs the zoo with the Biei
             Blue Pond. Asahiyama Zoo, checked {CHECKED}.
           </p>
         </>

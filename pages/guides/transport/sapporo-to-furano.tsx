@@ -49,9 +49,13 @@ import { furanoHotelsUrl, furanoResortShuttleBus } from "../../../lib/klook-link
  * (furano-lift-ticket, 28 Nov). Coach tours 10–11.6 hours (furano-biei-tour).
  * snowtomamu.jp/bus_26w/ — Powder Belt Liner Furano ⇔ Tomamu ¥5,500, 2 Dec 2026 – 30 Mar 2027.
  * No Klook price.
+ * 15 Dec 2026 (task jtk-20261215-R01): Chuo Bus's winter timetable (updated 11 Dec) re-read —
+ *   Sapporo Ekimae 8:50, 10:40, 12:50, 13:50, 15:10, 17:20 (6 a day); every bus 3 h 00 to
+ *   Furano Ekimae (8:50 → 11:50); "about 2 h 55 min"; fares unchanged (¥2,700 / ¥5,100 return).
  */
 const ROUTE = "/guides/transport/sapporo-to-furano";
 const CHECKED = checkedLabel("2026-12-09");
+const BUS_CHECKED = checkedLabel("2026-12-15");
 const BUS_URL = "https://www.chuo-bus.co.jp/highway/?t=173&ope=list&o=1";
 const JRH_FARE_URL = "https://www.jrhokkaido.co.jp/global/english/ticket/regular/";
 const JRH_FURANO_URL = "https://www.jrhokkaido.co.jp/global/english/travel/furanobiei/";
@@ -75,10 +79,10 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
       crumb="Sapporo to Furano"
       // 51 characters; the brand does not fit inside 60.
       title="Sapporo to Furano: Bus, JR & Winter Tours (2026-27)"
-      description="Sapporo to Furano by JR (about 2 h via Takikawa) or the Chuo Bus Furano express (2 h 37 min, ¥2,700, 7 a day), plus winter ski buses and day tours."
+      description="Sapporo to Furano by JR (about 2 h via Takikawa) or the Chuo Bus Furano express (3 h, ¥2,700, 6 a day in winter), plus winter ski buses and day tours."
       h1={<>Sapporo to Furano: <br />Bus, JR &amp; Winter Tours (2026-27)</>}
       subtitle="Every way from Sapporo to Furano in winter — the train by Takikawa or Asahikawa, the highway bus, the ski buses and the day tours — with the operators' own times and fares."
-      badges={[`Checked ${CHECKED}`, "Bus ¥2,700 · 2 h 37 min", "JR about 2 h"]}
+      badges={[`Checked ${CHECKED}`, "Bus ¥2,700 · 3 h", "JR about 2 h"]}
       updated={updated}
       quickEsim
       answer={
@@ -87,8 +91,8 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
             From <strong>Sapporo to Furano</strong>, JR takes <strong>about 2 hours via Takikawa</strong> (limited
             express Lilac or Kamui to Takikawa, then the local train; about ¥4,760 with a reserved seat) or about 2 hours
             45 minutes via Asahikawa (¥6,760, half of JR Hokkaido&apos;s ¥13,520 return). Chuo Bus&apos;s{" "}
-            <strong>Kosoku Furano express bus</strong> leaves Sapporo Station 7 times a day and reaches Furano Station in{" "}
-            <strong>2 hours 37 minutes for ¥2,700</strong>, with no booking: you pay when you get off.
+            <strong>Kosoku Furano express bus</strong> leaves Sapporo Station 6 times a day on the winter timetable and reaches Furano Station in{" "}
+            <strong>3 hours for ¥2,700</strong>, with no booking: you pay when you get off.
           </p>
           <p className={styles.bodyText}>
             In winter the summer-only Furano Lavender Express does not run, and skiers have direct buses instead: the
@@ -100,7 +104,7 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
       }
       main={{ href: furanoResortShuttleBus.url, label: "Sapporo / airport → Furano ski bus on Klook →" }}
       stats={[
-        { label: "Cheapest", value: "Highway bus, ¥2,700, 2 h 37 min" },
+        { label: "Cheapest", value: "Highway bus, ¥2,700, 3 h" },
         { label: "Fastest", value: "JR via Takikawa, about 2 h" },
         { label: "Rail pass", value: "Area Pass ¥11,000 / 4 days" },
         { label: "Skiers, from the airport", value: "Resort Liner ¥6,000" },
@@ -108,7 +112,7 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
       verdict={
         <>
           <strong>In short:</strong> take the highway bus unless you hold a JR pass — it is less than half the JR fare
-          and only about 40 minutes slower. With the Sapporo-Furano Area Pass or the Hokkaido Rail Pass, take JR via
+          and about an hour slower. With the Sapporo-Furano Area Pass or the Hokkaido Rail Pass, take JR via
           Takikawa. With skis, book the ski bus that stops at the resort hotels.
         </>
       }
@@ -126,8 +130,8 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
           table: {
             head: ["Way", "Time", "Fare (adult, one way)", "Frequency", "Winter"],
             rows: [
-              ["Verdict", "Fastest → JR via Takikawa (about 2 h)", "Cheapest → highway bus (¥2,700)", "Most departures → bus (7 a day)", "Lavender Express is summer only"],
-              ["Chuo Bus Kosoku Furano (Sapporo Station → Furano Station)", "2 h 37 min (8:50 → 11:27); about 2 h 55 min to the last stop", "¥2,700 (¥5,100 return); pay on exit, IC card OK", "7 a day, 8:50–18:40", "Runs; no booking"],
+              ["Verdict", "Fastest → JR via Takikawa (about 2 h)", "Cheapest → highway bus (¥2,700)", "Most departures → bus (6 a day)", "Lavender Express is summer only"],
+              ["Chuo Bus Kosoku Furano (Sapporo Station → Furano Station)", "3 h (8:50 → 11:50, winter timetable from 11 Dec)", "¥2,700 (¥5,100 return); pay on exit, IC card OK", "6 a day, 8:50–17:20", "Runs; no booking"],
               ["JR via Takikawa: Lilac / Kamui + Nemuro Line local", "About 2 h (JR's winter route: Furano 11:20 → Sapporo 13:25)", "About ¥4,760 (fare ¥3,080 + reserved seat to Takikawa ¥1,680)", "Set by the local train; check the JR timetable", "Runs"],
               ["JR via Asahikawa: Lilac / Kamui + Furano Line local", "About 2 h 45 min (Sapporo 10:00 → Asahikawa 11:25 → local)", "¥6,760 (JR Hokkaido: ¥13,520 return)", "Set by the local train; check the JR timetable", "Runs"],
               ["Furano Lavender Express (direct)", "About 2 h", "¥5,440", "Seasonal", "Does not run: summer only"],
@@ -135,7 +139,7 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
             ],
             note: (
               <>
-                Last checked: 2026-12-09. {src(BUS_URL, "Chuo Bus, Kosoku Furano timetable and fares")};{" "}
+                Last checked: 2026-12-09 (bus: 2026-12-15). {src(BUS_URL, "Chuo Bus, Kosoku Furano timetable and fares")};{" "}
                 {src(JRH_FARE_URL, "JR Hokkaido, price list for major routes")};{" "}
                 {src(JRH_FURANO_URL, "JR Hokkaido, Furano & Biei (¥13,520 return via Asahikawa)")};{" "}
                 {src(JRH_WINTER_ROUTE_URL, "JR Hokkaido, winter route to Furano")};{" "}
@@ -156,8 +160,8 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
           title: "Is there a direct bus from Sapporo to Furano?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              <strong>Yes — Chuo Bus&apos;s Kosoku Furano, 7 times a day from Sapporo Station.</strong> The 8:50
-              reaches Furano Station at 11:27 by way of Akabira and Ashibetsu; the last bus leaves at 18:40. There is
+              <strong>Yes — Chuo Bus&apos;s Kosoku Furano, 6 times a day from Sapporo Station.</strong> On the winter timetable (from 11 December) the 8:50
+              reaches Furano Station at 11:50 by way of Akabira and Ashibetsu; the last bus leaves at 17:20. There is
               nothing to book: board at the Sapporo Station stop, pay ¥2,700 (or tap an IC card) when you get off. The
               bus has a toilet and free Wi-Fi, and large bags go in the trunk. For a ski hotel rather than the town,
               the booked ski buses stop at the resort.
@@ -166,13 +170,13 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
           table: {
             head: ["Bus", "From", "To", "Fare", "Booking"],
             rows: [
-              ["Answer: Kosoku Furano is the one with no booking", "Sapporo Station, 7 a day", "Furano Station, 2 h 37 min", "¥2,700", "None; pay on exit"],
+              ["Answer: Kosoku Furano is the one with no booking", "Sapporo Station, 6 a day", "Furano Station, 3 h", "¥2,700", "None; pay on exit"],
               ["Hokkaido Resort Liner", "New Chitose Airport", "Furano ski hotels", "¥6,000", "Booked; daily 1 Dec – 30 Mar"],
               ["Powder Belt Liner", "Tomamu", "New Furano Prince Hotel / Furano", "¥5,500", "Booked; daily 2 Dec – 30 Mar"],
             ],
             note: (
               <>
-                Last checked: 2026-12-09. {src(BUS_URL, "Chuo Bus, Kosoku Furano")};{" "}
+                Last checked: 2026-12-15. {src(BUS_URL, "Chuo Bus, Kosoku Furano")};{" "}
                 {src(TOMAMU_BUS_URL, "Hoshino Resorts Tomamu, 2026-27 winter Resort Liner")}. Resort Liner airport fare
                 from our <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={{ color: "var(--text-muted)" }}>New Chitose Airport guide</Link>, re-read the same day.
               </>
@@ -191,8 +195,9 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
               <strong>Yes — both JR Hokkaido passes cover the train to Furano by either route, but not the bus.</strong>{" "}
               The 4-day Sapporo-Furano Area Pass (¥11,000 bought ahead) is cheaper than one return via Asahikawa
               (¥13,520) and also covers the airport train; the Hokkaido Rail Pass (5 days ¥22,000) pays only if the same
-              days go further, to Hakodate or eastern Hokkaido. Tomamu is outside the Area Pass. The full sums are in our{" "}
-              <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo-Furano Area Pass guide</Link>{" "}
+              days go further, to Hakodate or eastern Hokkaido. Tomamu is outside the Area Pass. The break-even table, the exchange counters and the bus alternatives are on our{" "}
+              <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo-Furano Area Pass</Link>{" "}
+              page,
               and the <Link href="/guides/transport/hokkaido-rail-pass" style={linkStyle}>Hokkaido Rail Pass guide</Link>.
             </p>
           ),
@@ -273,11 +278,11 @@ export default function SapporoToFuranoPage({ updated }: { updated: PageUpdated 
       faq={[
         {
           q: "How do you get from Sapporo to Furano?",
-          a: `By Chuo Bus's Kosoku Furano express bus from Sapporo Station (7 a day, 2 hours 37 minutes, ¥2,700, no booking) or by JR: about 2 hours via Takikawa (limited express to Takikawa, then the local; about ¥4,760) or about 2 hours 45 minutes via Asahikawa (¥6,760). Checked ${CHECKED}.`,
+          a: `By Chuo Bus's Kosoku Furano express bus from Sapporo Station (6 a day in winter, 3 hours, ¥2,700, no booking) or by JR: about 2 hours via Takikawa (limited express to Takikawa, then the local; about ¥4,760) or about 2 hours 45 minutes via Asahikawa (¥6,760). Checked ${BUS_CHECKED}.`,
         },
         {
           q: "Is there a direct bus from Sapporo to Furano?",
-          a: "Yes. The Kosoku Furano runs from Sapporo Station to Furano Station 7 times a day between 8:50 and 18:40, in 2 hours 37 minutes for ¥2,700. You pay when you get off or tap an IC card; there is no reservation. In winter, booked ski buses also run to the Furano resort hotels, including the Hokkaido Resort Liner from New Chitose Airport (¥6,000).",
+          a: "Yes. The Kosoku Furano runs from Sapporo Station to Furano Station 6 times a day between 8:50 and 17:20 on the winter timetable (from 11 December), in 3 hours for ¥2,700. You pay when you get off or tap an IC card; there is no reservation. In winter, booked ski buses also run to the Furano resort hotels, including the Hokkaido Resort Liner from New Chitose Airport (¥6,000).",
         },
         {
           q: "Can you use the JR Hokkaido Pass to Furano?",

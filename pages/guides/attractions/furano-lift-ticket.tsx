@@ -115,7 +115,7 @@ export default function FuranoLiftTicketPage({ updated }: { updated: PageUpdated
       links={
         <p className={styles.bodyText}>
           For the area, see the <Link href="/guides/attractions/furano-biei-tour" style={linkStyle}>Furano and Biei tour guide</Link> and the{" "}
-          <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>Sapporo–Furano Area Pass</Link>; every bus and train from{" "}
+          <Link href="/guides/transport/sapporo-furano-area-pass" style={linkStyle}>JR Sapporo-Furano Area Pass</Link> (¥11,000 for 4 days, less than one ¥13,520 JR return to Furano via Asahikawa); every bus and train from{" "}
           <Link href="/guides/transport/sapporo-to-furano" style={linkStyle}>Sapporo to Furano</Link> is compared in its own guide; the booked ski bus from the airport (¥6,000 to Furano) is compared with the train in{" "}
           <Link href="/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>New Chitose Airport to Furano, Niseko or Sapporo</Link>. For a longer winter trip, see{" "}
           <Link href="/guides/attractions/hokkaido-winter-tours" style={linkStyle}>Hokkaido winter tours</Link> and the{" "}
