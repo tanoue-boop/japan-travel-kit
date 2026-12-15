@@ -8,6 +8,7 @@ import { EsimCtaBottom } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import KlookTripPrep from "../../../components/KlookTripPrep";
 import { bestTravelInsuranceTripPrep } from "../../../lib/klook-links";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 // SafetyWing is the only approved insurance affiliate. Heymondo and World Nomads stay plain.
 const SAFETYWING_URL = "https://safetywing.com/nomad-insurance?referenceID=26614156&utm_source=26614156&utm_medium=Ambassador";
@@ -470,6 +471,7 @@ export default function BestTravelInsuranceJapanPage({ updated }: { updated: Pag
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={PAGE_URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={PAGE_URL} />

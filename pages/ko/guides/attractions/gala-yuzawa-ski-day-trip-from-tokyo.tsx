@@ -1083,7 +1083,7 @@ export default function KoGalaYuzawaSkiDayTripPage({ updated }: { updated: PageU
             { href: "/ko/guides/attractions/jigokudani-snow-monkey-tour", title: "도쿄 출발 지고쿠다니 원숭이 공원 가이드(2027)" },
             { href: "/ko/guides/transport/jr-east-pass", title: "JR 동일본 패스 2026: 5일 ¥35,000, 도호쿠·나가노·니가타 이용 범위" },
             { href: "/ko/guides/transport/tokyo-wide-pass", title: "JR 도쿄 와이드 패스 2026: 가격 ¥16,000, 이용 범위, 살 만할까" },
-            { href: "/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 누구에게 무엇이 필요한가 (영어)" },
+            { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
             { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험: 일반 보험이 제외하는 것" },
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어 2026-27: 리프트권, 장비 대여, 셔틀버스" },
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정(2027): 일자별 코스" },

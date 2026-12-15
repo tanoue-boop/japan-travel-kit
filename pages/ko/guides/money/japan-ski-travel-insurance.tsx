@@ -326,7 +326,7 @@ const copy: SkiInsuranceCopy = {
         세 번째 조건이 실제로 가장 중요합니다. 일본 스키장은 규칙을 공개하고 게이트를 날마다 열고 닫기 때문입니다. 니세코에서 로프
         아래로 나가는 것은 보험 조사 담당자가 여행자 편을 들어 줄 수 있는 애매한 판단이 아니라, 스키장이 공개한 규칙을 어긴 기록이
         남는 행위이며, 이 제외 조항이 바로 그런 경우를 위해 있습니다. 여행 전체의 보장은{" "}
-        <Link href="/guides/money/best-travel-insurance-japan" hrefLang="en" style={L}>일본 여행자 보험 추천 가이드(영어)</Link>를,
+        <Link href="/ko/guides/money/best-travel-insurance-japan" style={L}>일본 여행자 보험 추천 가이드</Link>를,
         일본이 여행자 보험 가입을 요구하는지는{" "}
         <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>일본 여행자 보험 가입 조건(영어)</Link>을 보세요.
         도쿄에서 하루 다녀온다면{" "}
@@ -670,7 +670,7 @@ const copy: SkiInsuranceCopy = {
     { href: "/ko/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 출발 오타루 당일치기" },
     { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제 2027: 일정, 무료 입장, 투어" },
     { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 12일 일정" },
-    { href: "/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격 비교(영어)" },
+    { href: "/ko/guides/money/best-travel-insurance-japan", title: "일본 여행자 보험 추천 2026: 가격·보장 비교" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "일본 여행 SafetyWing vs Heymondo(영어)" },
     { href: "/guides/money/japan-travel-budget", title: "일본 여행 경비 2026(영어)" },
     { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "도쿄 출발 가루이자와 당일치기(영어)" },

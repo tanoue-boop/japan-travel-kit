@@ -235,6 +235,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/esim/japan-esim-unlimited",
           "/zh-tw/guides/esim/sakura-mobile-review",
           "/zh-tw/guides/money/japan-ski-travel-insurance",
+          "/zh-tw/guides/money/best-travel-insurance-japan",
         ],
       },
     ],
@@ -387,6 +388,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Sakura Mobile 評價：旅遊 eSIM ¥1,375 起，7 天 ¥4,620（每天 3 GB）或吃到飽 ¥5,775，SIM 卡 ¥3,850 起，可在成田、羽田、關西、福岡機場櫃檯領取。附日本門號的月租方案每月 ¥3,278 起，Trustpilot 4.8 分。",
       "/zh-tw/guides/money/japan-ski-travel-insurance":
         "日本滑雪旅遊保險推薦：SafetyWing Essential 4 週 US$62.72（10～39 歲），壓雪道內的滑雪與單板為基本保障，但不含雪道外與搜索救援；二世谷野雪區救援最低 ¥100,000 由本人負擔。另比較 World Nomads、Heymondo 與北海道親子滑雪的兒童條件。",
+      "/zh-tw/guides/money/best-travel-insurance-japan":
+        "日本旅遊保險推薦：觀光入境不強制投保，但旅客不在日本公共健康保險內。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 歲），海外醫療 US$250,000、沒有自負額；另比較 Heymondo、World Nomads 與 JNTO 公布的 ¥7.5 million／¥10 million 醫療費案例。",
       "/zh-tw/guides/esim/best-pocket-wifi-japan":
         "日本 WiFi 分享器租借，行動數據吃到飽每天 ¥830～¥1,980（含稅）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、關西機場櫃檯取機，郵筒歸還。",
       "/zh-tw/guides/esim/japan-airport-sim-cards":
@@ -541,6 +544,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/esim/japan-esim-unlimited",
           "/zh-cn/guides/esim/sakura-mobile-review",
           "/zh-cn/guides/money/japan-ski-travel-insurance",
+          "/zh-cn/guides/money/best-travel-insurance-japan",
         ],
       },
     ],
@@ -693,6 +697,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "Sakura Mobile 评测：旅行 eSIM ¥1,375 起，7 天 ¥4,620（每天 3 GB）或无限流量 ¥5,775，SIM 卡 ¥3,850 起，可在成田、羽田、关西、福冈机场柜台领取。带日本手机号码的月租套餐每月 ¥3,278 起，Trustpilot 4.8 分。",
       "/zh-cn/guides/money/japan-ski-travel-insurance":
         "日本滑雪旅游保险推荐：SafetyWing Essential 4 周 US$62.72（10～39 岁），正规雪道内的双板与单板滑雪为基本保障，但不含雪道外与搜救；二世谷野雪区救援最低 ¥100,000 由本人承担。另比较 World Nomads、Heymondo 与北海道亲子滑雪的儿童条件。",
+      "/zh-cn/guides/money/best-travel-insurance-japan":
+        "日本旅游保险推荐：以游客身份入境不强制投保，但游客不在日本公共健康保险内。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 岁），境外医疗 US$250,000、没有免赔额；另比较 Heymondo、World Nomads 和 JNTO 公布的 ¥7.5 million／¥10 million 医疗费案例。",
       "/zh-cn/guides/esim/best-pocket-wifi-japan":
         "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980（含税）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、关西机场柜台取件，邮筒归还。",
       "/zh-cn/guides/esim/japan-airport-sim-cards":
@@ -822,6 +828,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/esim/japan-esim-unlimited",
           "/ko/guides/esim/sakura-mobile-review",
           "/ko/guides/money/japan-ski-travel-insurance",
+          "/ko/guides/money/best-travel-insurance-japan",
           "/ko/guides/transport/new-chitose-airport-to-sapporo",
           "/ko/guides/transport/osaka-airport-transfer",
           "/ko/guides/transport/haruka-vs-nankai-rapit",
@@ -993,6 +1000,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "사쿠라 모바일 여행용 eSIM은 ¥1,375부터, 7일은 하루 3 GB ¥4,620 또는 무제한 ¥5,775, SIM 카드는 ¥3,850부터이며 나리타, 하네다, 간사이, 후쿠오카 공항 카운터에서 받습니다. 일본 전화번호가 있는 월정액 요금제는 월 ¥3,278부터, Trustpilot 4.8점입니다.",
       "/ko/guides/money/japan-ski-travel-insurance":
         "일본 스키 여행자보험 추천: SafetyWing Essential은 4주 US$62.72(10~39세)이며 정규 코스 스키와 스노보드를 기본 보장하지만 오프피스트와 구조·수색은 제외합니다. 니세코 백컨트리 구조는 최소 ¥100,000 본인 부담입니다. World Nomads, Heymondo, 홋카이도 가족 스키 여행의 어린이 조건도 비교합니다.",
+      "/ko/guides/money/best-travel-insurance-japan":
+        "일본 여행자 보험 추천: 관광 입국에 필수는 아니지만 여행자는 일본 공적 건강보험 대상이 아닙니다. SafetyWing Essential은 7일 US$15.68, 14일 US$31.36(10~39세)이며 해외 의료비 US$250,000에 자기부담금이 없습니다. Heymondo, World Nomads와 JNTO가 공개한 ¥7.5 million·¥10 million 병원비 사례도 비교합니다.",
       "/ko/guides/esim/best-pocket-wifi-japan":
         "일본 포켓와이파이 대여는 무제한 모바일 데이터 기준 하루 ¥830~¥1,980(세금 포함)입니다. Sakura Mobile 7일 ¥8,558, Japan Wireless ¥9,960, Ninja WiFi 하루 ¥1,980이며 나리타, 하네다, 간사이 공항 카운터에서 받고 우체통으로 반납합니다.",
       "/ko/guides/esim/japan-airport-sim-cards":
@@ -1113,6 +1122,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/esim/japan-esim-unlimited",
           "/th/guides/esim/sakura-mobile-review",
           "/th/guides/money/japan-ski-travel-insurance",
+          "/th/guides/money/best-travel-insurance-japan",
           "/th/guides/transport/new-chitose-airport-to-sapporo",
           "/th/guides/transport/osaka-airport-transfer",
           "/th/guides/transport/haruka-vs-nankai-rapit",
@@ -1282,6 +1292,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รีวิว Sakura Mobile: eSIM ท่องเที่ยวเริ่ม ¥1,375 แพ็กเกจ 7 วัน ¥4,620 (วันละ 3 GB) หรือไม่จำกัด ¥5,775 ซิมการ์ดเริ่ม ¥3,850 รับที่เคาน์เตอร์สนามบินนาริตะ ฮาเนดะ คันไซ ฟุกุโอกะ แพ็กเกจรายเดือนพร้อมเบอร์ญี่ปุ่นเริ่มเดือนละ ¥3,278 คะแนน Trustpilot 4.8",
       "/th/guides/money/japan-ski-travel-insurance":
         "ประกันเดินทาง เล่นสกี ญี่ปุ่น: SafetyWing Essential 4 สัปดาห์ US$62.72 (อายุ 10–39 ปี) คุ้มครองสกีและสโนว์บอร์ดในเส้นทางที่กำหนด แต่ไม่คุ้มครองนอกเส้นทางที่กำหนดและการค้นหาและกู้ภัย ค่ากู้ภัยในพื้นที่แบ็กคันทรีของนิเซโกะเริ่มต้น ¥100,000 ซึ่งผู้ได้รับการช่วยเหลือจ่ายเอง พร้อมเทียบ World Nomads, Heymondo และเงื่อนไขเด็กสำหรับทริปครอบครัวฮอกไกโด",
+      "/th/guides/money/best-travel-insurance-japan":
+        "ประกันเดินทางญี่ปุ่นที่ไหนดี: ไม่บังคับสำหรับนักท่องเที่ยว แต่นักท่องเที่ยวไม่อยู่ในระบบประกันสุขภาพของรัฐญี่ปุ่น SafetyWing Essential 7 วัน US$15.68 และ 14 วัน US$31.36 (อายุ 10–39 ปี) ค่ารักษาพยาบาล US$250,000 ไม่มีค่าเสียหายส่วนแรก พร้อมเทียบ Heymondo, World Nomads และกรณีค่ารักษา ¥7.5 million / ¥10 million ที่ JNTO เผยแพร่",
       "/th/guides/esim/best-pocket-wifi-japan":
         "เช่า Pocket WiFi ญี่ปุ่นอินเทอร์เน็ตไม่จำกัดวันละ ¥830–¥1,980 รวมภาษี Sakura Mobile 7 วัน ¥8,558 Japan Wireless ¥9,960 Ninja WiFi วันละ ¥1,980 รับที่เคาน์เตอร์สนามบินนาริตะ ฮาเนดะ คันไซ และคืนทางตู้ไปรษณีย์",
       "/th/guides/esim/japan-airport-sim-cards":

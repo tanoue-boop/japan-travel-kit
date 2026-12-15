@@ -1287,6 +1287,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง",
     thLabel: "eSIM ญี่ปุ่น ไม่จำกัด",
   },
+  // Added 2026-12-16 (task jtk-20261216-TR02): best travel insurance for Japan (English page 3,113 GSC
+  // impressions and 16 clicks in 28 days, one of the most-shown untranslated pages). Titles lead with each
+  // market's search phrasing: 일본 여행자 보험 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong
+  // Kong), 日本旅游保险推荐 (Singapore / Malaysia) and ประกันเดินทางญี่ปุ่น (Thailand).
+  {
+    en: "/guides/money/best-travel-insurance-japan",
+    zhTw: "/zh-tw/guides/money/best-travel-insurance-japan",
+    zhTitle: "日本旅遊保險推薦 2026：價格與保障比較",
+    zhLabel: "日本旅遊保險推薦",
+    zhCn: "/zh-cn/guides/money/best-travel-insurance-japan",
+    zhCnTitle: "日本旅游保险推荐 2026：价格与保障比较",
+    zhCnLabel: "日本旅游保险推荐",
+    ko: "/ko/guides/money/best-travel-insurance-japan",
+    koTitle: "일본 여행자 보험 추천 2026: 가격·보장 비교",
+    koLabel: "일본 여행자 보험 추천",
+    th: "/th/guides/money/best-travel-insurance-japan",
+    thTitle: "ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา",
+    thLabel: "ประกันเดินทางญี่ปุ่น",
+  },
   // Added 2026-12-15 (task jtk-20261215-TR01): ski travel insurance, the first money-category
   // translation (English page 2,296 GSC impressions and 45 clicks in 28 days, the most clicks of any
   // untranslated page). Titles lead with each market's search phrasing: 일본 스키 여행자보험 (Naver /

@@ -1030,7 +1030,7 @@ export default function ZhTwGalaYuzawaSkiDayTripPage({ updated }: { updated: Pag
             { href: "/zh-tw/guides/attractions/jigokudani-snow-monkey-tour", title: "地獄谷野猿公苑 2026：交通、門票、東京出發一日遊" },
             { href: "/zh-tw/guides/transport/jr-east-pass", title: "JR東日本鐵路周遊券 2026：5 天 ¥35,000，東北與長野新潟地區是否划算" },
             { href: "/zh-tw/guides/transport/tokyo-wide-pass", title: "JR東京廣域周遊券 2026：價格 ¥16,000、適用範圍與是否划算" },
-            { href: "/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：如何依需求選擇保障方案（英文）" },
+            { href: "/zh-tw/guides/money/best-travel-insurance-japan", title: "日本旅遊保險推薦 2026：價格與保障比較" },
             { href: "/zh-tw/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅遊保險：一般保單不保障哪些項目？" },
             { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪行程 2026-27" },
             { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季自由行 2026-27：12 月・1 月行程" },
