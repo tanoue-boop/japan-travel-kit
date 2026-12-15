@@ -265,7 +265,7 @@ export default function ThSapporoFuranoAreaPassPage({ updated }: { updated: Page
           และ{" "}
           <Link href="/th/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>แผนเที่ยวฮอกไกโด 7 วัน</Link>{" "}
           บอกว่าวันใช้พาส 4 วันควรอยู่ช่วงไหน{" "}
-          <Link href="/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" hrefLang="en" style={linkStyle}>ไปเช้าเย็นกลับสวนสัตว์อาซาฮิยามะ (ภาษาอังกฤษ)</Link>{" "}
+          <Link href="/th/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={linkStyle}>ไปเช้าเย็นกลับสวนสัตว์อาซาฮิยามะ</Link>{" "}
           และ{" "}
           <Link href="/th/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>ไปเช้าเย็นกลับโอตารุ</Link>{" "}
           ก็ใช้พาสได้ รวมถึงรถไฟสนามบินใน{" "}

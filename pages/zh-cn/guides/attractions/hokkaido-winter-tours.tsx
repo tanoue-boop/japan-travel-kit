@@ -561,7 +561,7 @@ export default function HokkaidoWinterToursZhCnPage({ updated }: { updated: Page
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            动物园本身的开放时间与门票，见<Link href="/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" hrefLang="en" style={redLink}>札幌出发旭山动物园一日游（英文）</Link>（成人 ¥1,000，儿童免费）。
+            动物园本身的开放时间与门票，见<Link href="/zh-cn/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={redLink}>札幌出发旭山动物园一日游</Link>（成人 ¥1,000，儿童免费）。
           </p>
         </section>
         <section className={styles.bodySection}>

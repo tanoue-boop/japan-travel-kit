@@ -563,7 +563,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            동물원 자체의 운영 시간과 입장료는 <Link href="/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" hrefLang="en" style={redLink}>삿포로 출발 아사히야마 동물원 당일 여행(영어)</Link>을 보세요(성인 ¥1,000, 어린이 무료).
+            동물원 자체의 운영 시간과 입장료는 <Link href="/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={redLink}>삿포로 출발 아사히야마 동물원 당일치기</Link>을 보세요(성인 ¥1,000, 어린이 무료).
           </p>
         </section>
         <section className={styles.bodySection}>

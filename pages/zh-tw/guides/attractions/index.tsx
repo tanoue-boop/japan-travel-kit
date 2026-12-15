@@ -124,6 +124,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/shirakawago-winter-light-up",
       "/zh-tw/guides/attractions/hokkaido-winter-tours",
       "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
+      "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
     ],
   },
   {
@@ -250,6 +251,8 @@ const BLURBS: Record<string, string> = {
     "從成田與羽田機場前往市區的各種交通方式，比較價格、所需時間與便利性，附上 2026 年車資，以及根據飯店位置提供的建議。",
   "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo":
     "小樽一日遊從札幌出發：JR 快速 Airport 約 35 分鐘、單程 ¥800，不必預約。半天逛運河、堺町通與吃壽司，余市 Nikka 蒸餾所需預約，雪燈之路 2027 年 2 月 6 日至 13 日。",
+  "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
+    "旭山動物園一日遊攻略：門票成人 ¥1,000、國中生以下免費，冬季 10:30–15:30 開放（2026 年 11 月 11 日至 12 月 29 日、2027 年 1 月 2 日至 4 月 7 日，2 月 5–7 日夜間開放至 20:30）。札幌搭 JR 到旭川約 1 小時 30 分再轉巴士約 40 分鐘的交通方式，以及札幌出發、搭配美瑛青池的巴士行程。",
   "/zh-tw/guides/attractions/hokkaido-winter-tours":
     "札幌出發的 6 種冬季一日遊比較：旭山動物園企鵝散步（12 月下旬至 3 月中旬）與美瑛青池點燈、小樽、余市、滑雪與支笏湖冰濤祭，附跟團與搭 JR 比較及 2027 年冬季活動日期。",
   "/zh-tw/guides/transport/new-chitose-airport-to-sapporo":

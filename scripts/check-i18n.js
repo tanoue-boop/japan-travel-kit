@@ -588,6 +588,15 @@ const SEARCH_TERMS = {
     ko: "삿포로-후라노 지역 패스",
     th: "Sapporo-Furano Area Pass",
   },
+  // Added 2026-12-16 (TR01): Asahiyama Zoo day trip as the task's local searches write it — 아사히야마 동물원
+  // 당일치기 (Naver / Google Korea), 旭山動物園一日遊 (Taiwan / Hong Kong), 旭山动物园一日游 (Singapore / Malaysia)
+  // and สวนสัตว์อาซาฮิยามะ (Thai).
+  "/guides/attractions/asahiyama-zoo-day-trip-from-sapporo": {
+    "zh-tw": "旭山動物園一日遊",
+    "zh-cn": "旭山动物园一日游",
+    ko: "아사히야마 동물원 당일치기",
+    th: "สวนสัตว์อาซาฮิยามะ",
+  },
   // Added 2026-12-14 (TR03): Furano lift tickets as the task's local searches write them — 후라노 스키장 리프트권
   // (Naver / Google Korea), 富良野滑雪場 (Prince Hotels' Traditional Chinese page), 富良野滑雪场 (Singapore /
   // Malaysia) and ลานสกีฟูราโนะ (Thai).

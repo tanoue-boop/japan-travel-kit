@@ -264,7 +264,7 @@ export default function KoSapporoFuranoAreaPassPage({ updated }: { updated: Page
           <Link href="/guides/transport/sapporo-to-furano" hrefLang="en" style={linkStyle}>삿포로에서 후라노 가는 법(영어)</Link>은 열차와 패스로 탈 수 없는 ¥2,700 고속버스를 비교합니다.{" "}
           <Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en" style={linkStyle}>삿포로 3일 여행 일정(영어)</Link>과{" "}
           <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary" style={linkStyle}>홋카이도 7일 여행 일정</Link>에서 패스 4일을 어디에 넣으면 좋은지 확인하세요.{" "}
-          <Link href="/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" hrefLang="en" style={linkStyle}>아사히야마 동물원 당일치기(영어)</Link>와{" "}
+          <Link href="/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={linkStyle}>아사히야마 동물원 당일치기</Link>와{" "}
           <Link href="/ko/guides/attractions/otaru-day-trip-from-sapporo" style={linkStyle}>오타루 당일치기</Link>도 패스로 갈 수 있고,{" "}
           <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세 공항에서 삿포로 가는 법</Link>의 공항 열차(37분, ¥1,230)도 패스로 탈 수 있습니다. 아사히카와보다 멀리 간다면{" "}
           <Link href="/ko/guides/transport/hokkaido-rail-pass" style={linkStyle}>홋카이도 레일패스 가이드</Link>를 보세요. 후라노에서는{" "}

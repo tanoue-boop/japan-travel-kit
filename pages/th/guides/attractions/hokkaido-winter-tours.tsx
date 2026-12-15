@@ -564,7 +564,7 @@ export default function HokkaidoWinterToursThPage({ updated }: { updated: PageUp
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            เวลาเปิดและค่าเข้าของตัวสวนสัตว์ ดูที่<Link href="/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" hrefLang="en" style={redLink}>เที่ยวสวนสัตว์อาซาฮิยามะไปเช้าเย็นกลับจากซัปโปโร (ภาษาอังกฤษ)</Link> (ผู้ใหญ่ ¥1,000 เด็กเข้าฟรี)
+            เวลาเปิดและค่าเข้าของตัวสวนสัตว์ ดูที่<Link href="/th/guides/attractions/asahiyama-zoo-day-trip-from-sapporo" style={redLink}>เที่ยวสวนสัตว์อาซาฮิยามะไปเช้าเย็นกลับจากซัปโปโร</Link> (ผู้ใหญ่ ¥1,000 เด็กเข้าฟรี)
           </p>
         </section>
         <section className={styles.bodySection}>

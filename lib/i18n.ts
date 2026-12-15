@@ -1425,6 +1425,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "Sapporo-Furano Area Pass ราคา ¥11,000 4 วัน คุ้มไหม 2026",
     thLabel: "Sapporo-Furano Area Pass",
   },
+  // Added 2026-12-16 (task jtk-20261216-TR01): Asahiyama Zoo day trip from Sapporo (a Klook Asahiyama Zoo +
+  // Shikisai-no-Oka + Blue Pond winter tour booked on 15 Dec 2026), linked from each edition's
+  // hokkaido-winter-tours, sapporo-furano-area-pass, otaru-day-trip-from-sapporo and hokkaido-7-day-itinerary.
+  // Titles lead with the task's search terms: 아사히야마 동물원 당일치기 (Naver / Google Korea), 旭山動物園一日遊
+  // (Taiwan / Hong Kong), 旭山动物园一日游 (Singapore / Malaysia) and สวนสัตว์อาซาฮิยามะ (Thailand).
+  {
+    en: "/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
+    zhTw: "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
+    zhTitle: "旭山動物園一日遊 2026：札幌出發行程、交通與冬季開放時間",
+    zhLabel: "旭山動物園一日遊",
+    zhCn: "/zh-cn/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
+    zhCnTitle: "旭山动物园一日游 2026：札幌出发行程、门票与冬季开放时间",
+    zhCnLabel: "旭山动物园一日游",
+    ko: "/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
+    koTitle: "아사히야마 동물원 당일치기 2026: 삿포로 출발 투어와 겨울 운영 시간",
+    koLabel: "아사히야마 동물원 당일치기",
+    th: "/th/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
+    thTitle: "สวนสัตว์อาซาฮิยามะ 2026: ทัวร์จากซัปโปโร ค่าเข้า และเวลาเปิดหน้าหนาว",
+    thLabel: "สวนสัตว์อาซาฮิยามะ",
+  },
   // Added 2026-12-14 (task jtk-20261214-TR03): Furano Ski Resort lift tickets (English page 235 GSC impressions
   // in 28 days), linked with the Sapporo-Furano Area Pass and Otaru editions for the Hokkaido winter. Titles lead
   // with the task's search terms: 후라노 스키장 리프트권 가격 (Naver / Google Korea), 富良野滑雪場纜車票價格 (Prince

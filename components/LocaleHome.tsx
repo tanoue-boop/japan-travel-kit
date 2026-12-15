@@ -126,6 +126,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/sapporo-snow-festival-tours",
           "/zh-tw/guides/attractions/hokkaido-winter-tours",
           "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
+          "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
           "/zh-tw/guides/attractions/niseko-ski-tours",
           "/zh-tw/guides/attractions/niseko-lift-ticket",
           "/zh-tw/guides/attractions/furano-lift-ticket",
@@ -242,6 +243,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "2027 年 2 月 4 日至 11 日，三個會場都免費。真正要先訂的是住宿與周邊一日遊。",
       "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo":
         "小樽一日遊從札幌出發：JR 快速 Airport 約 35 分鐘、單程 ¥800，不必預約。半天逛運河、堺町通與吃壽司，余市 Nikka 蒸餾所需預約，雪燈之路 2027 年 2 月 6 日至 13 日。",
+      "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
+        "旭山動物園一日遊攻略：門票成人 ¥1,000、國中生以下免費，冬季 10:30–15:30 開放（2026 年 11 月 11 日至 12 月 29 日、2027 年 1 月 2 日至 4 月 7 日，2 月 5–7 日夜間開放至 20:30）。札幌搭 JR 到旭川約 1 小時 30 分再轉巴士約 40 分鐘的交通方式，以及札幌出發、搭配美瑛青池的巴士行程。",
       "/zh-tw/guides/attractions/hokkaido-winter-tours":
         "札幌出發的 6 種冬季一日遊比較：旭山動物園企鵝散步（12 月下旬至 3 月中旬）與美瑛青池點燈、小樽、余市、滑雪與支笏湖冰濤祭，附跟團與搭 JR 比較及 2027 年冬季活動日期。",
       "/zh-tw/guides/attractions/niseko-ski-tours":
@@ -429,6 +432,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/sapporo-snow-festival-tours",
           "/zh-cn/guides/attractions/hokkaido-winter-tours",
           "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo",
+          "/zh-cn/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
           "/zh-cn/guides/attractions/niseko-ski-tours",
           "/zh-cn/guides/attractions/niseko-lift-ticket",
           "/zh-cn/guides/attractions/furano-lift-ticket",
@@ -545,6 +549,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "2027 年 2 月 4–11 日，三个会场都免费。真正要先订的是住宿与周边一日游。",
       "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo":
         "小樽一日游从札幌出发：JR 快速 Airport 约 35 分钟、单程 ¥800，不用预订。半天逛运河、堺町通再吃寿司，余市 Nikka 蒸馏所需预约，雪灯之路 2027 年 2 月 6 日至 13 日。",
+      "/zh-cn/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
+        "旭山动物园一日游攻略：门票成人 ¥1,000、初中生及以下免费，冬季 10:30–15:30 开放（2026 年 11 月 11 日至 12 月 29 日、2027 年 1 月 2 日至 4 月 7 日，2 月 5–7 日夜间开放至 20:30）。札幌坐 JR 到旭川约 1 小时 30 分钟再换乘巴士约 40 分钟的交通方式，以及札幌出发、搭配美瑛青池的巴士行程。",
       "/zh-cn/guides/attractions/hokkaido-winter-tours":
         "札幌出发的 6 种冬季一日游比较：旭山动物园企鹅散步（12 月下旬至 3 月中旬）与美瑛青池亮灯、小樽、余市、滑雪与支笏湖冰涛节，附跟团与坐 JR 比较及 2027 年冬季活动日期。",
       "/zh-cn/guides/attractions/niseko-ski-tours":
@@ -739,6 +745,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/sapporo-snow-festival-tours",
           "/ko/guides/attractions/hokkaido-winter-tours",
           "/ko/guides/attractions/otaru-day-trip-from-sapporo",
+          "/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
           "/ko/guides/attractions/niseko-ski-tours",
           "/ko/guides/attractions/niseko-lift-ticket",
           "/ko/guides/attractions/furano-lift-ticket",
@@ -846,6 +853,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "2027년 2월 4~11일, 세 회장 모두 무료. 먼저 예약할 것은 숙소와 근교 당일 투어입니다.",
       "/ko/guides/attractions/otaru-day-trip-from-sapporo":
         "삿포로 오타루 당일치기는 JR 쾌속 에어포트로 약 35분, 편도 ¥800이고 예약이 필요 없습니다. 운하·사카이마치·스시 반나절 코스, 요이치 닛카 증류소는 예약 필요, 눈빛거리 축제는 2027년 2월 6~13일.",
+      "/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
+        "아사히야마 동물원 당일치기: 입장료 성인 ¥1,000, 중학생 이하 무료, 겨울 운영 시간 10:30~15:30(2026년 11월 11일~12월 29일, 2027년 1월 2일~4월 7일, 2월 5~7일은 20:30까지). 삿포로에서 JR로 아사히카와까지 약 1시간 30분, 버스로 약 40분 가는 방법과 비에이 아오이이케를 함께 도는 삿포로 출발 투어를 정리했습니다.",
       "/ko/guides/attractions/hokkaido-winter-tours":
         "아사히야마 동물원 펭귄 산책(12월 하순~3월 중순)과 비에이 아오이이케 야간 조명, 오타루, 요이치, 스키, 시코쓰호 얼음 축제까지 삿포로 출발 겨울 당일 투어 6가지를 비교했습니다. 투어와 JR 비교, 2027년 겨울 행사 일정도 정리했습니다.",
       "/ko/guides/attractions/niseko-ski-tours":
@@ -1028,6 +1037,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/sapporo-snow-festival-tours",
           "/th/guides/attractions/hokkaido-winter-tours",
           "/th/guides/attractions/otaru-day-trip-from-sapporo",
+          "/th/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
           "/th/guides/attractions/niseko-ski-tours",
           "/th/guides/attractions/niseko-lift-ticket",
           "/th/guides/attractions/furano-lift-ticket",
@@ -1134,6 +1144,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "4–11 กุมภาพันธ์ 2027 ทั้งสามสถานที่เข้าฟรี สิ่งที่ต้องจองก่อนคือที่พักและทริปรอบเมือง",
       "/th/guides/attractions/otaru-day-trip-from-sapporo":
         "เที่ยวโอตารุ 1 วัน จากซัปโปโร นั่ง JR Rapid Airport ประมาณ 35 นาที เที่ยวละ ¥800 ไม่ต้องจอง ครึ่งวันพอสำหรับคลอง ซาไกมาจิ และซูชิ โรงกลั่น Nikka โยอิจิต้องจอง Snow Light Path 6–13 ก.พ. 2027",
+      "/th/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
+        "สวนสัตว์อาซาฮิยามะ ค่าเข้าผู้ใหญ่ ¥1,000 มัธยมต้นลงไปฟรี หน้าหนาวเปิด 10:30–15:30 (11 พ.ย.–29 ธ.ค. 2026 และ 2 ม.ค.–7 เม.ย. 2027 วันที่ 5–7 ก.พ. เปิดถึง 20:30) นั่ง JR จากซัปโปโรไปอาซาฮิกาวะประมาณ 1 ชั่วโมง 30 นาที ต่อรถบัสประมาณ 40 นาที หรือทัวร์ไปเช้าเย็นกลับจากซัปโปโรพร้อมบ่อน้ำสีฟ้าที่บิเอ",
       "/th/guides/attractions/hokkaido-winter-tours":
         "เทียบทัวร์ไปเช้าเย็นกลับจากซัปโปโรหน้าหนาว 6 แบบ ทั้งสวนสัตว์อาซาฮิยามะกับเพนกวินเดินพาเหรด (ปลายธันวาคม – กลางมีนาคม) บ่อน้ำสีฟ้าบิเอะเปิดไฟประดับ โอตารุ โยอิจิ สกี และเทศกาลน้ำแข็งทะเลสาบชิโกะสึ พร้อมตารางเทียบทัวร์กับ JR และวันจัดงานฤดูหนาว 2027",
       "/th/guides/attractions/niseko-ski-tours":
