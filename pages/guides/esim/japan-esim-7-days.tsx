@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import EsimDaysTable from "../../../components/EsimDaysTable";
@@ -525,6 +526,7 @@ export default function JapanEsim7DaysPage({ updated }: { updated: PageUpdated }
             <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} style={{ color: "var(--accent)", fontWeight: 600 }} data-placement="r01-7day-unlimited-jw">
               See Japan Wireless eSIM unlimited plans →
             </a>
+            <JwCouponNote product="esim" inline />
           </p>
         </section>
 

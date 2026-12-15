@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import KlookLink from "../../../components/KlookLink";
@@ -908,9 +909,12 @@ function KlookEsimSlot({ why }: { why: string }) {
 function CompareCtaLink({ cta }: { cta: CompareCta }) {
   if (cta.kind === "japanwireless") {
     return (
+      <>
       <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="best-esim-compare-jw">
         Check plans
       </a>
+      <JwCouponNote product="esim" inline />
+      </>
     );
   }
   if (cta.kind === "silkroam") {
@@ -1573,7 +1577,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             <span>
               Japan Wireless eSIM 5G Unlimited runs on KDDI 5G with no daily data cutoff —{" "}
               {jwEsimLabel(jwEsim5g(7))} for 7 days, {jwEsimLabel(jwEsim5g(14))} for 14 — from a Tokyo company with
-              English support from Japan 7 days a week and a free pocket WiFi sent to your hotel if the eSIM cannot
+              multilingual support from Japan 7 days a week and a free pocket WiFi sent to your hotel if the eSIM cannot
               connect (japan-wireless.com, read {JW_ESIM_CHECKED}). Full terms in our{" "}
               <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM review</Link>.{" "}
               <a
@@ -1584,6 +1588,7 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
               >
                 See Japan Wireless eSIM plans →
               </a>
+              <JwCouponNote product="esim" inline />
             </span>
           </div>
         </section>

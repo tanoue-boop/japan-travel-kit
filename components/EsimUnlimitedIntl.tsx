@@ -1,3 +1,4 @@
+import JwCouponNote from "./JwCouponNote";
 import type { ReactNode } from "react";
 import Head from "next/head";
 import Link from "next/link";
@@ -562,6 +563,7 @@ export default function EsimUnlimitedIntl({
                               {row.buyLabel}
                             </a>
                           )}
+                          {key === "japanwireless" && <JwCouponNote locale={locale} product="esim" inline />}
                         </td>
                       </tr>
                     );
@@ -578,6 +580,7 @@ export default function EsimUnlimitedIntl({
               {copy.truly.jwCta}
             </a>
           </div>
+          <JwCouponNote locale={locale} product="esim" />
           <p className={styles.bodyText} style={noteStyle}>{copy.truly.jwNote}</p>
           <p className={styles.bodyText} style={noteStyle}>{copy.truly.perDayNote}</p>
           <p className={styles.bodyText} style={noteStyle}>{copy.truly.moreNote}</p>

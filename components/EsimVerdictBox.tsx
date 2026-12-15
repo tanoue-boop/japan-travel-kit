@@ -1,3 +1,4 @@
+import JwCouponNote from "./JwCouponNote";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { klookEsim } from "../lib/klook-links";
@@ -132,6 +133,7 @@ export default function EsimVerdictBox({
                     <a href={JW_ESIM_PLANS_URL} className={styles.pickCta} style={btn} target="_blank" rel={JW_REL}>
                       Get Japan Wireless eSIM →
                     </a>
+                    <JwCouponNote product="esim" inline />
                   </td>
                 </tr>
                 <tr>

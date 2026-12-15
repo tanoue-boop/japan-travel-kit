@@ -337,6 +337,7 @@ export default function JapanWirelessVsNinjaWifiPage({ updated }: { updated: Pag
             Simbye eSIM with code {SIMBYE_DISCOUNT_CODE} →
           </a>
         </div>
+        <JwCouponNote product="esim" />
       </section>
     </SilkroamGuideLayout>
   );

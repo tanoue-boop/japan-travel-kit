@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import EsimPageAnswer from "../../../components/EsimPageAnswer";
@@ -429,7 +430,7 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                   </li>
                   <li>
                     <span className={styles.proIcon}>✓</span>
-                    <span><strong>Local support in Japan:</strong> English help by chat, email or phone, 7 days a week</span>
+                    <span><strong>Local support in Japan:</strong> multilingual help by chat, email or phone, 7 days a week</span>
                   </li>
                   <li>
                     <span className={styles.proIcon}>✓</span>
@@ -451,6 +452,7 @@ export default function JapanEsim2WeeksPage({ updated }: { updated: PageUpdated 
                     Japan Wireless eSIM review
                   </Link>
                 </div>
+                <JwCouponNote product="esim" />
                 <p style={{ marginTop: "0.75rem", fontSize: "0.78rem", color: "var(--text-muted)" }}>
                   Prices as listed on https://www.japan-wireless.com/esim/choosePlan, checked {JW_ESIM_RECHECKED}.
                 </p>

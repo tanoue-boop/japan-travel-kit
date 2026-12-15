@@ -1,3 +1,5 @@
+import { PARTNERS } from "../../../lib/partners";
+import JwCouponNote from "../../../components/JwCouponNote";
 import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import tools from "../../../styles/Tools.module.css";
@@ -22,8 +24,8 @@ import {
 } from "../../../lib/japan-wireless";
 
 /**
- * A46b (10 Dec 2026): "japan wireless esim", "japan wireless esim review". Japan Wireless (10%,
- * via=masaru, the same programme as its pocket WiFi) is the main button; Sakura Mobile, Airalo and
+ * A46b (10 Dec 2026): "japan wireless esim", "japan wireless esim review". Japan Wireless (15% on the
+ * eSIM from 14 Dec 2026, task jtk-20261215-A02; via=masaru, the same programme as its pocket WiFi) is the main button; Sakura Mobile, Airalo and
  * Klook eSIM stay below it as the comparison.
  *
  * Facts: www.japan-wireless.com/esim and /esim/choosePlan read 10 Dec 2026 — the plan list in the
@@ -57,6 +59,8 @@ const FEED_CHECKED = pricesCheckedLabel();
 const SAKURA_URL = getProvider("sakura").affiliateUrl;
 const AIRALO_URL = airaloTrackedUrl("jw-esim-review-compare", pageTag(ROUTE));
 
+const JW_COUPON = PARTNERS.japanwireless.coupon.trim();
+
 const faq: FaqItem[] = [
   {
     q: "Is Japan Wireless eSIM really unlimited?",
@@ -80,8 +84,16 @@ const faq: FaqItem[] = [
   },
   {
     q: "Is Japan Wireless legit?",
-    a: "Yes. Japan Wireless is run by Inbound Platform Corp. in Tokyo, which has rented pocket WiFi to travellers since 2012 and says it has served 1.6 million of them. Its eSIM support team is in Japan, by chat, email and a Japanese phone number, 7 days a week.",
+    a: "Yes. Japan Wireless is run by Inbound Platform Corp. in Tokyo, which has rented pocket WiFi to travellers since 2012 and says it has served 1.6 million of them. Its eSIM support team is in Japan, by chat, email and a Japanese phone number, 7 days a week, in several languages.",
   },
+  ...(JW_COUPON
+    ? [
+        {
+          q: "Is there a Japan Wireless eSIM coupon code?",
+          a: `Yes: enter ${JW_COUPON} at checkout for ${PARTNERS.japanwireless.couponPercent}% off any Japan Wireless eSIM plan. The same code also takes ${PARTNERS.japanwireless.couponPercent}% off its pocket WiFi rental. The final price shows at checkout before you pay.`,
+        },
+      ]
+    : []),
 ];
 
 const related = [
@@ -136,6 +148,7 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
               Choose a Japan Wireless eSIM plan →
             </a>
           </div>
+          <JwCouponNote product="esim" />
           <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: "0.6rem", lineHeight: 1.6 }}>
             Prices as listed on its plan page ({srcLink("japan-wireless.com/esim/choosePlan")}), read {JW_ESIM_CHECKED};
             the final price shows at checkout. Overview page:{" "}
@@ -169,6 +182,7 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
             </>
           }
         />
+        <JwCouponNote product="esim" />
         <h3 className={styles.sectionTitle} style={{ fontSize: "1.15rem", marginTop: "1.75rem" }}>
           4G Unlimited and 5G fixed-data plans
         </h3>
@@ -240,7 +254,7 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
         </p>
         <p className={styles.bodyText}>
           <strong>Support and the &ldquo;Plan B&rdquo; guarantee:</strong> the support team is in Japan, 7 days a week by
-          chat, email and a Japanese phone number. If the eSIM still cannot connect after their guided checks (on a
+          chat, email and a Japanese phone number, in several languages. If the eSIM still cannot connect after their guided checks (on a
           compatible phone), Japan Wireless ships a free pocket WiFi to your hotel or accommodation for the trip.{" "}
           <strong>Refund:</strong> within 30 days of purchase, in full, if the QR code has not been scanned — or if the
           phone is incompatible or SIM-locked and the eSIM was not activated. Source: {srcLink("japan-wireless.com")}, read{" "}
@@ -260,7 +274,10 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
               "No daily cap (fair use for extreme use)",
               "1 GB a day at high speed",
               "au (KDDI) 5G",
-              <a key="l" href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL}>Japan Wireless →</a>,
+              <span key="l">
+                <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL}>Japan Wireless →</a>
+                <JwCouponNote product="esim" inline />
+              </span>,
             ],
             [
               "Sakura Mobile Unlimited",
@@ -315,6 +332,7 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
             {klookEsim.ctaLabel}
           </KlookLink>
         </div>
+        <JwCouponNote product="esim" />
       </section>
 
       <section className={styles.bodySection}>
@@ -334,6 +352,7 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
             See Japan Wireless eSIM plans — {usd(U7.usd)} / 7 days →
           </a>
         </div>
+        <JwCouponNote product="esim" />
       </section>
     </SilkroamGuideLayout>
   );

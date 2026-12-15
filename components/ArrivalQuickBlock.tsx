@@ -1,3 +1,4 @@
+import JwCouponNote from "./JwCouponNote";
 import EsimQuickLine from "./EsimQuickLine";
 import { useComponentLocale } from "./componentLocale";
 import { JW_ESIM_URL, JW_REL, jwEsim5g } from "../lib/japan-wireless";
@@ -130,6 +131,7 @@ export default function ArrivalQuickBlock({
             <a href={JW_ESIM_URL} target="_blank" rel={JW_REL} style={linkStyle}>
               {copy.jwLink}
             </a>
+            <JwCouponNote locale={locale} product="esim" inline />
           </li>
           {airportTaxi && (
             <li>

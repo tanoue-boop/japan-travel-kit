@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import { EsimAltLinks } from "../../../components/EsimPageAnswer";
@@ -663,6 +664,7 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
                         ) : (
                           <a href={row.buyHref} target="_blank" rel={row.rel ?? (row.key === "ubigi" ? "noopener noreferrer nofollow" : "sponsored nofollow noopener")} style={linkStyle}>{row.buyLabel}</a>
                         )}
+                        {row.key === "japanwireless" && <JwCouponNote product="esim" inline />}
                       </td>
                     </tr>
                   ))}
@@ -682,6 +684,7 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
               No daily cap: Japan Wireless 5G Unlimited — US${JW7.usd.toFixed(2)} / 7 days →
             </a>
           </div>
+          <JwCouponNote product="esim" />
           <p className={styles.bodyText} style={noteStyle}>
             Japan Wireless prices are the US-dollar prices listed on its plan page, read 10 Dec 2026 (¥
             {JW7.yen.toLocaleString("en-US")} for 7 days with the site set to yen); it is not in the daily price feed.

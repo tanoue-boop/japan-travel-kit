@@ -1,3 +1,4 @@
+import JwCouponNote from "./JwCouponNote";
 import KlookLink from "./KlookLink";
 import styles from "../styles/BestEsimJapan.module.css";
 import { plansFor } from "../lib/esim-prices";
@@ -941,6 +942,7 @@ export function AirportSim7DayTable({ locale = "en" }: { locale?: Locale }) {
             {t.cta.klookPickup}
           </KlookLink>
         </div>
+        <JwCouponNote locale={locale} product="esim" />
         <p
           style={{
             border: "1px solid var(--rule)",

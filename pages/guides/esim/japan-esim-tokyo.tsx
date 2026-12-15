@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import KlookLink from "../../../components/KlookLink";
@@ -437,6 +438,7 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
                       <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} style={linkStyle}>
                         See Japan Wireless unlimited eSIM plans →
                       </a>
+                      <JwCouponNote product="esim" inline />
                     </td>
                   </tr>
                 </tbody>
@@ -693,6 +695,7 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
                 Japan Wireless eSIM →
               </a>
             </div>
+            <JwCouponNote product="esim" />
           </div>
         </div>
       </div>

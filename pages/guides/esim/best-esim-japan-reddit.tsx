@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import styles from "../../../styles/BestEsimJapan.module.css";
@@ -163,7 +164,7 @@ const redditPickRows: RedditPickRow[] = [
   },
   {
     name: "Japan Wireless eSIM",
-    why: "Japan-based English support; 5G Unlimited with no daily cutoff",
+    why: "Japan-based multilingual support; 5G Unlimited with no daily cutoff",
     network: "KDDI (5G); NTT Docomo via IIJmio (4G)",
     price7: `${jw7Fixed ? `${usd2(jw7Fixed.usd)} (5G ${jw7Fixed.gb} GB)` : ""}${jw7 ? ` · unlimited ${usd2(jw7.usd)}` : ""}`,
     cap: "5G Unlimited: no daily cap (fair use for extreme use); hotspot 1 GB/day",
@@ -768,6 +769,7 @@ export default function BestEsimJapanRedditPage({ updated }: { updated: PageUpda
               See Japan Wireless eSIM plans →
             </a>
           </div>
+          <JwCouponNote product="esim" />
         </section>
 
         <section className={styles.comparisonSection}>

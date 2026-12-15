@@ -1,6 +1,7 @@
 /**
- * Japan Wireless — pocket WiFi rental, own affiliate programme (10%), added 9 Dec 2026
- * (task jtk-20261209-A46). Operated by Inbound Platform Corp. (TSE 5587).
+ * Japan Wireless — pocket WiFi rental, own affiliate programme, added 9 Dec 2026
+ * (task jtk-20261209-A46). Commission from 14 Dec 2026 (partner notice, task jtk-20261215-A02):
+ * pocket WiFi 20%, eSIM 15%; reader coupon JTK10 (10% off) works on both (lib/partners.ts). Operated by Inbound Platform Corp. (TSE 5587).
  *
  * The programme credits any japan-wireless.com URL carrying `via=masaru`, so the links go
  * straight to the reader's-language pocket WiFi plans page (the page with the plans and its
@@ -77,7 +78,8 @@ export const JW_DELIVERY_FEE = 500;
  * - 5G Fixed (KDDI): 12 GB / 4 days, 21 GB / 7, 30 GB / 10, 20 GB / 20.
  * - Data only (calls through apps, no SMS), QR code straight after purchase, activates on
  *   arrival in Japan with data roaming on, no eKYC, full refund within 30 days of purchase if the
- *   QR code has not been scanned, English support from Japan 7 days a week, and the "Plan B"
+ *   QR code has not been scanned, support from Japan 7 days a week (multilingual: the page lists
+ *   English, Chinese, Spanish, Vietnamese and Korean, read 15 Dec 2026), and the "Plan B"
  *   guarantee: if the eSIM cannot connect after guided checks, a free pocket WiFi is sent to
  *   the hotel.
  * The 11 Nov 2026 hand read in data/esim-prices.json (tracker) listed 5G Unlimited 7 days at

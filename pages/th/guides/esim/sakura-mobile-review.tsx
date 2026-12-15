@@ -1,3 +1,4 @@
+import JwCouponNote from "../../../../components/JwCouponNote";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -1210,6 +1211,7 @@ export default function ThSakuraMobileReviewPage({ updated }: { updated: PageUpd
                       <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="sakura-review-compare-jw">
                         Japan Wireless eSIM →
                       </a>
+                      <JwCouponNote locale="th" product="esim" inline />
                     </td>
                   </tr>
                   <tr>
