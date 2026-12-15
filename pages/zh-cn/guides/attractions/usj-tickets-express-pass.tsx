@@ -33,9 +33,13 @@ import {
   usjTripPrep,
   usjHighRateTopPrep,
   osakaSightsHighRatePrep,
+  usjAfterParkPrep,
+  type KlookSameDayCard,
   type KlookStayArea,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
+import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import { cnUsjExpressPass, cnUsjStudioPass } from "../../../../lib/klook-links-zh-cn";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import KlookAddOnLine from "../../../../components/KlookAddOnLine";
@@ -395,6 +399,24 @@ const sameDayCopy: Pick<KlookTripPrepItem, "label" | "ctaLabel" | "why">[] = [
 ];
 const sameDayPrep: KlookTripPrepItem[] = usjSameDayPrep.map((item, i) => withKlookLocale(item, LOCALE, sameDayCopy[i]));
 
+// 15 Dec 2026 (task-jtk-20261215-P01): lib/klook-links.ts usjAfterParkPrep in Simplified Chinese —
+// the Shinsekai night food tour and the Absolute Osaka food tour (6.5%) and the Rapi:t (5%).
+const afterParkCards: KlookSameDayCard[] = [
+  withKlookLocale(usjAfterParkPrep[0], LOCALE, {
+    kind: "夜间行程",
+    label: "大阪新世界夜间美食之旅（当地导游）",
+    ctaLabel: "查看新世界夜间美食之旅 →",
+    why: "商品页标注 17:30–20:30，3 小时拼团行程，走访新世界 5 家店、15 道美食，全程英语讲解——适合抵达当天晚上，或不去乐园的那天晚上。",
+  }),
+  { ...sameDayPrep[3], kind: "美食之旅" },
+  withKlookLocale(usjAfterParkPrep[2], LOCALE, {
+    kind: "机场交通",
+    label: "南海特急 Rapi:t 车票",
+    ctaLabel: "查看 Rapi:t 车票 →",
+    why: "关西机场到难波最快 34 分钟，全车对号入座（南海官方）——住在难波的行程，抵达日和回国日都用得上。",
+  }),
+];
+
 const stayCopy: Pick<KlookStayArea, "area" | "why">[] = [
   {
     area: "环球城（Universal City）",
@@ -602,6 +624,11 @@ export default function CnUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
         </div>
+
+        {/* 15 Dec 2026 (task-jtk-20261215-P01): as on the English page — 6.5% tours and the 5% Rapi:t,
+            then the Simbye / Japan Wireless eSIM line. GA4 placements usj-after-park / usj-esim-top. */}
+        <KlookSameDayCards heading="乐园前后的大阪夜晚与机场交通" cards={afterParkCards} adPlacement="usj-after-park" />
+        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="乐园里要用的流量——二维码电子票与 USJ 官方 App：" />
 
         {/* 14 Nov 2026 (R01), as on the English page: directly under the Express Pass box,
             the bookings that share its date. */}

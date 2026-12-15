@@ -32,11 +32,13 @@ import {
   usjTripPrep,
   usjHighRateTopPrep,
   osakaSightsHighRatePrep,
+  usjAfterParkPrep,
   type KlookSameDayCard,
   type KlookStayArea,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import { zhUsjExpressPass, zhUsjStudioPass } from "../../../../lib/klook-links-zh-tw";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -491,6 +493,24 @@ const answerSameDayCards: KlookSameDayCard[] = [
   { ...sameDayPrep[4], kind: "eSIM" },
 ];
 
+// 15 Dec 2026 (task-jtk-20261215-P01): lib/klook-links.ts usjAfterParkPrep in Traditional Chinese —
+// the Shinsekai night food tour and the Absolute Osaka food tour (6.5%) and the Rapi:t (5%).
+const afterParkCards: KlookSameDayCard[] = [
+  withKlookLocale(usjAfterParkPrep[0], LOCALE, {
+    kind: "夜間行程",
+    label: "大阪新世界夜間美食之旅（當地導遊）",
+    ctaLabel: "查看新世界夜間美食之旅 →",
+    why: "商品頁標示 17:30–20:30，3 小時併團行程，走訪新世界 5 家店、15 道料理，全程英語導覽——適合抵達當天晚上，或不去樂園的那天晚上。",
+  }),
+  { ...sameDayPrep[3], kind: "美食之旅" },
+  withKlookLocale(usjAfterParkPrep[2], LOCALE, {
+    kind: "機場交通",
+    label: "南海特急 Rapi:t 車票",
+    ctaLabel: "查看 Rapi:t 車票 →",
+    why: "關西機場到難波最快 34 分鐘，全車對號座（南海官方）——住難波的行程，抵達日與回國日都適用。",
+  }),
+];
+
 const stayCopy: Pick<KlookStayArea, "area" | "why">[] = [
   {
     area: "環球城（Universal City）",
@@ -756,6 +776,11 @@ export default function ZhUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
         </div>
+
+        {/* 15 Dec 2026 (task-jtk-20261215-P01): as on the English page — 6.5% tours and the 5% Rapi:t,
+            then the Simbye / Japan Wireless eSIM line. GA4 placements usj-after-park / usj-esim-top. */}
+        <KlookSameDayCards heading="樂園前後的大阪夜晚與機場交通" cards={afterParkCards} adPlacement="usj-after-park" />
+        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="樂園裡要用的網路——QR 電子票與 USJ 官方 App：" />
 
         {/* 2026-11-14, as on the English page: directly under the Express Pass button, the
             bookings that share its date. */}

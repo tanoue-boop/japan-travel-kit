@@ -92,7 +92,19 @@ const COPY: Record<Locale, Copy> = {
   },
 };
 
-export default function ArrivalQuickBlock({ simbye = false, airportTaxi = false }: { simbye?: boolean; airportTaxi?: boolean }) {
+export default function ArrivalQuickBlock({
+  simbye = false,
+  airportTaxi = false,
+  placement = ARRIVAL_PLACEMENT,
+  lead,
+}: {
+  simbye?: boolean;
+  airportTaxi?: boolean;
+  /** 15 Dec 2026 (task-jtk-20261215-P01): a page-specific GA4 placement for the wrapper. */
+  placement?: string;
+  /** Replaces the "Ready the moment you land" lead on a non-airport page. */
+  lead?: string;
+}) {
   const locale = useComponentLocale();
   const copy = COPY[locale];
   const jw = jwEsim5g(7);
@@ -110,8 +122,8 @@ export default function ArrivalQuickBlock({ simbye = false, airportTaxi = false 
   return (
     <>
       {simbye && <EsimQuickLine />}
-      <div data-placement={ARRIVAL_PLACEMENT} style={wrapStyle}>
-        <strong>{copy.lead}</strong>
+      <div data-placement={placement} style={wrapStyle}>
+        <strong>{lead ?? copy.lead}</strong>
         <ul style={{ margin: "0.35rem 0 0", paddingLeft: "1.1rem" }}>
           <li>
             {copy.jw(`US$${jw.usd.toFixed(2)}`)}{" "}

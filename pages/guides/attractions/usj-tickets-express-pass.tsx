@@ -22,8 +22,10 @@ import {
   usjTripPrep,
   usjHighRateTopPrep,
   osakaSightsHighRatePrep,
+  usjAfterParkPrep,
   type KlookSameDayCard,
 } from "../../../lib/klook-links";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 
@@ -672,6 +674,16 @@ export default function UsjTicketsExpressPassPage({ updated }: { updated: PageUp
             </div>
           </div>
         </div>
+
+        {/* 15 Dec 2026 (task-jtk-20261215-P01): under the 0% Express Pass button — two 6.5% tours and the
+            5% Rapi:t (lib/klook-links.ts usjAfterParkPrep), then the Simbye / Japan Wireless eSIM line.
+            GA4 placements usj-after-park and usj-esim-top; Klook carries the page's own aff_adid. */}
+        <KlookSameDayCards
+          heading="Around the Park Day: Osaka Evenings and the Airport Train"
+          cards={usjAfterParkPrep}
+          adPlacement="usj-after-park"
+        />
+        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="Data for the park — QR tickets and the USJ app:" />
 
         {/* 21 Nov 2026 (P01): 5% / 6.5% for the days either side of the park, under the 0% Express Pass. GA4 placement usj-highrate-top. */}
         <div data-placement="usj-highrate-top">

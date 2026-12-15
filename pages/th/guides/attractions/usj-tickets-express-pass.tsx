@@ -33,10 +33,12 @@ import {
   usjTripPrep,
   usjHighRateTopPrep,
   osakaSightsHighRatePrep,
+  usjAfterParkPrep,
   type KlookSameDayCard,
   type KlookStayArea,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
 import { thUsjExpressPass, thUsjStudioPass } from "../../../../lib/klook-links-th";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
@@ -565,6 +567,24 @@ const sameDayPrep: KlookTripPrepItem[] = [
 const TH_SAME_DAY_KINDS = ["โรงแรมใกล้ USJ", "รถไฟจากสนามบิน", "พาสโอซาก้า", "eSIM"];
 const answerSameDayCards: KlookSameDayCard[] = [0, 2, 1, 4].map((i, n) => ({ ...sameDayPrep[i], kind: TH_SAME_DAY_KINDS[n] }));
 
+// 15 Dec 2026 (task-jtk-20261215-P01): lib/klook-links.ts usjAfterParkPrep in Thai — the Shinsekai
+// night food tour and the Absolute Osaka food tour (6.5%) and the Rapi:t (5%).
+const afterParkCards: KlookSameDayCard[] = [
+  withKlookLocale(usjAfterParkPrep[0], LOCALE, {
+    kind: "ทัวร์ช่วงเย็น",
+    label: "ทัวร์อาหารกลางคืนย่านชินเซไก โอซาก้า (ไกด์ท้องถิ่น)",
+    ctaLabel: "ดูทัวร์อาหารชินเซไก →",
+    why: "ในหน้ารายการระบุเวลา 17:30–20:30 เป็นทัวร์แบบจอยกรุ๊ป 3 ชั่วโมง แวะร้านอาหาร 5 ร้านในชินเซไก รวม 15 เมนู นำเที่ยวเป็นภาษาอังกฤษ — เหมาะกับเย็นวันที่เดินทางมาถึง หรือเย็นวันที่ไม่ได้ไปสวนสนุก",
+  }),
+  { ...sameDayPrep[3], kind: "ทัวร์อาหาร" },
+  withKlookLocale(usjAfterParkPrep[2], LOCALE, {
+    kind: "รถไฟจากสนามบิน",
+    label: "ตั๋วรถไฟด่วนพิเศษ Nankai Rapi:t",
+    ctaLabel: "ดูตั๋ว Rapi:t →",
+    why: "จากสนามบินคันไซถึงนัมบะเร็วสุด 34 นาที ทุกที่นั่งเป็นที่นั่งจอง (ข้อมูลจาก Nankai) — เหมาะกับวันเดินทางถึงและวันเดินทางกลับ หากพักย่านนัมบะ",
+  }),
+];
+
 const stayAreas: KlookStayArea[] = [
   withKlookLocale(usjStayAreas[0], LOCALE, {
     area: "Universal City",
@@ -862,6 +882,11 @@ export default function ThUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
         </div>
+
+        {/* 15 Dec 2026 (task-jtk-20261215-P01): as on the English page — 6.5% tours and the 5% Rapi:t,
+            then the Simbye / Japan Wireless eSIM line. GA4 placements usj-after-park / usj-esim-top. */}
+        <KlookSameDayCards heading="ก่อนและหลังวันเที่ยวสวนสนุก: ทัวร์ช่วงเย็นในโอซาก้าและรถไฟจากสนามบิน" cards={afterParkCards} adPlacement="usj-after-park" />
+        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="อินเทอร์เน็ตสำหรับใช้ในสวนสนุก — ตั๋ว QR และแอป USJ:" />
 
         {/* 14 Nov 2026 (R01), as on the English page: directly under the Express Pass box,
             the bookings that share its date. */}

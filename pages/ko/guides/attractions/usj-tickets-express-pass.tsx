@@ -33,11 +33,13 @@ import {
   usjTripPrep,
   usjHighRateTopPrep,
   osakaSightsHighRatePrep,
+  usjAfterParkPrep,
   type KlookSameDayCard,
   type KlookStayArea,
   type KlookTripPrepItem,
 } from "../../../../lib/klook-links";
 import KlookSameDayCards from "../../../../components/KlookSameDayCards";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 import { koUsjExpressPass, koUsjStudioPass } from "../../../../lib/klook-links-ko";
 import { klookFor, withKlookLocale } from "../../../../lib/klook-locale";
 import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
@@ -420,6 +422,24 @@ const KO_EXPRESS_SAME_DAY_KINDS = ["USJ 호텔", "공항 열차", "eSIM"];
 const koExpressSameDayCards = (sameDay: KlookTripPrepItem[]): KlookSameDayCard[] =>
   [sameDay[0], sameDay[2], expressSameDayPrep[3]].map((item, i) => ({ ...item, kind: KO_EXPRESS_SAME_DAY_KINDS[i] }));
 
+// 15 Dec 2026 (task-jtk-20261215-P01): lib/klook-links.ts usjAfterParkPrep in Korean — the Shinsekai
+// night food tour and the Absolute Osaka food tour (6.5%) and the Rapi:t (5%).
+const koAfterParkCards = (sameDay: KlookTripPrepItem[]): KlookSameDayCard[] => [
+  withKlookLocale(usjAfterParkPrep[0], LOCALE, {
+    kind: "저녁 투어",
+    label: "오사카 신세카이 나이트 푸드 투어(현지 가이드)",
+    ctaLabel: "신세카이 나이트 푸드 투어 보기 →",
+    why: "상품 기준 17:30~20:30, 신세카이 식당 5곳에서 15가지 음식을 맛보는 3시간 합류형 투어로 영어로 진행됩니다. 도착한 날 저녁이나 파크에 가지 않는 날 저녁에 맞습니다.",
+  }),
+  { ...sameDay[3], kind: "푸드 투어" },
+  withKlookLocale(usjAfterParkPrep[2], LOCALE, {
+    kind: "공항 열차",
+    label: "난카이 특급 라피트 티켓",
+    ctaLabel: "라피트 티켓 보기 →",
+    why: "간사이 공항에서 난바까지 최소 34분, 전석 지정석입니다(난카이 기준). 난바에 숙소를 잡은 여행의 도착일·출국일에 맞습니다.",
+  }),
+];
+
 const sameDayPrep: KlookTripPrepItem[] = [
   withKlookLocale(usjSameDayPrep[0], LOCALE, {
     label: "유니버설 스튜디오 재팬 주변 호텔(유니버설시티)",
@@ -666,6 +686,15 @@ export default function KoUsjTicketsPage({ updated }: { updated: PageUpdated }) 
             </div>
           </div>
         </div>
+
+        {/* 15 Dec 2026 (task-jtk-20261215-P01): as on the English page — 6.5% tours and the 5% Rapi:t,
+            then the Simbye / Japan Wireless eSIM line. GA4 placements usj-after-park / usj-esim-top. */}
+        <KlookSameDayCards
+          heading="파크 일정 전후의 오사카 저녁과 공항 열차"
+          cards={koAfterParkCards(sameDayPrep)}
+          adPlacement="usj-after-park"
+        />
+        <ArrivalQuickBlock simbye placement="usj-esim-top" lead="파크에서 쓸 데이터 — QR 티켓과 USJ 공식 앱:" />
 
         <KlookSameDayCards
           heading="익스프레스 패스와 같은 날 예약할 것: 유니버설시티 호텔·하루카·eSIM"

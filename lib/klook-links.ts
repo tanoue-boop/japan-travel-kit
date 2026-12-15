@@ -10581,6 +10581,37 @@ export const usjExpressSameDayPrep: KlookTripPrepItem[] = [
   },
 ];
 
+/**
+ * 15 Dec 2026 (task-jtk-20261215-P01): every edition of the Express Pass page, directly under
+ * the 0% Express Pass button (Klook lists USJ as an Excluded Activity). Ko alone sent 44 Klook
+ * clicks on 14 Dec with no commission. Two tours in the 6.5% tours band (the Shinsekai night
+ * food tour is the one osakaOneDaySameDayCards already sells at 6.5%; the Absolute Osaka food
+ * tour is usjSameDayPrep[3]) and the Rapi:t in the 5% airport-train band. Kaiyukan, the
+ * Dotonbori boats and the Umeda / castle tickets are left out on purpose: this file calls them
+ * admissions in the 2% band (osakaOneDaySameDayCards), so 5% or more cannot be claimed. The
+ * Osaka Amazing Pass, the Kansai Airport bus and the HARUKA already sit in the block under the
+ * first button. Existing constants only, no price; placement `usj-after-park` has no key in
+ * data/klook-adids.json, so the links carry the page's own aff_adid.
+ */
+export const usjAfterParkPrep: KlookSameDayCard[] = [
+  {
+    label: shinsekaiNightFoodTour.title,
+    kind: "Evening tour",
+    ctaLabel: "Check the Shinsekai night food tour →",
+    url: shinsekaiNightFoodTour.url,
+    why: "Listed at 17:30–20:30: a three-hour join-in evening through five Shinsekai eateries with 15 dishes, led in English — for your arrival evening or a night off from the park.",
+  },
+  {
+    ...usjSameDayPrep[3],
+    kind: "Food tour",
+  },
+  {
+    ...tripPrepProducts.rapit,
+    kind: "Airport train",
+    why: "Kansai Airport to Namba in a minimum of 34 minutes, all seats reserved (Nankai) — for the arrival or departure day of a trip based in Namba.",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // USJ and Kaiyukan: 5% / 6.5% blocks beside the 0% tickets (task-jtk-20261121-P01).
 //
