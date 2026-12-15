@@ -906,6 +906,9 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
             因为本站目前没有可加入的 Holafly 推广联盟计划。{" "}
             <Link href="/zh-cn/guides/esim/japan-esim-unlimited" className={tools.inlineLink}>
               日本 eSIM 无限流量详细说明 →
+            </Link>{" "}
+            <Link href="/zh-cn/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>
+              日本 eSIM 价格比较（每 GB、每天）→
             </Link>
           </p>
         </section>
@@ -1212,6 +1215,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本测评 2026：值得买吗？（英文）" },
             { href: "/zh-cn/guides/esim/sakura-mobile-review", title: "Sakura Mobile 日本 eSIM 评测 2026：eSIM 与 SIM 卡价格、是否可靠" },
             { href: "/zh-cn/guides/esim/japan-esim-unlimited", title: "日本 eSIM 无限流量推荐 2026：每天价格与实际降速门槛" },
+            { href: "/zh-cn/guides/esim/japan-esim-price-tracker", title: "日本 eSIM 价格比较 2026：每 GB 和每天价格" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "在日本设置 eSIM 的方法（分步教程）（英文）" },
             { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM 推荐（2026）：设置与推荐（英文）" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "日本旅行选 Airalo 还是 Holafly：哪款 eSIM 更合适？（英文）" },

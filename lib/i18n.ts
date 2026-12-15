@@ -1287,6 +1287,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น ไม่จำกัด 2026: ราคาต่อวันและเกณฑ์ลดความเร็วจริง",
     thLabel: "eSIM ญี่ปุ่น ไม่จำกัด",
   },
+  // Added 2026-12-16 (task jtk-20261216-TR03): Japan eSIM price tracker (English page 1,764 GSC
+  // impressions and 11 clicks in 28 days, one of the most-shown untranslated eSIM pages). Titles lead
+  // with each market's search phrase: 일본 eSIM 가격 비교 (Naver / Google Korea), 日本 eSIM 價格比較
+  // (Taiwan / Hong Kong), 日本 eSIM 价格比较 (Singapore / Malaysia) and eSIM ญี่ปุ่น เปรียบเทียบราคา (Thailand).
+  {
+    en: "/guides/esim/japan-esim-price-tracker",
+    zhTw: "/zh-tw/guides/esim/japan-esim-price-tracker",
+    zhTitle: "日本 eSIM 價格比較 2026：每 GB 與每天價格",
+    zhLabel: "日本 eSIM 價格比較",
+    zhCn: "/zh-cn/guides/esim/japan-esim-price-tracker",
+    zhCnTitle: "日本 eSIM 价格比较 2026：每 GB 和每天价格",
+    zhCnLabel: "日本 eSIM 价格比较",
+    ko: "/ko/guides/esim/japan-esim-price-tracker",
+    koTitle: "일본 eSIM 가격 비교 2026: 1 GB당 가격과 하루 가격",
+    koLabel: "일본 eSIM 가격 비교",
+    th: "/th/guides/esim/japan-esim-price-tracker",
+    thTitle: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน",
+    thLabel: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
+  },
   // Added 2026-12-16 (task jtk-20261216-TR02): best travel insurance for Japan (English page 3,113 GSC
   // impressions and 16 clicks in 28 days, one of the most-shown untranslated pages). Titles lead with each
   // market's search phrasing: 일본 여행자 보험 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong

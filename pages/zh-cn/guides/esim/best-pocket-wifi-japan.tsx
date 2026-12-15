@@ -710,8 +710,8 @@ export default function ZhCnBestPocketWifiJapanPage({ updated }: { updated: Page
               日本eSIM推荐
             </Link>{" "}
             会告诉你买哪一家，{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
-              日本 eSIM 价格追踪（英文）
+            <Link href="/zh-cn/guides/esim/japan-esim-price-tracker" style={linkStyle}>
+              日本 eSIM 价格比较
             </Link>{" "}
             列出可与随身 WiFi 比较的 eSIM 每天价格。不确定手机能不能用 eSIM？请看{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>

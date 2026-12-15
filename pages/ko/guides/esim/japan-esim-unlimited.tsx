@@ -45,7 +45,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
       사세요. 둘 다 테더링을 쓸 수 있습니다. <strong>일본에서 무제한 데이터가 필요한 경우</strong>는 하루 약 1 GB 넘게 쓸 때뿐입니다.
       지도, 메신저, SNS는 1주일에 약 1~3 GB이므로 Simbye 10 GB 요금제 {f.simbye10}로 일반적인 여행은 충분합니다. 이 페이지는
       무제한 요금제만 비교합니다. 고정 용량 요금제를 포함한 모든 일본 eSIM 가격은{" "}
-      <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>일본 eSIM 가격(영어)</Link>, 전체 순위는{" "}
+      <Link href="/ko/guides/esim/japan-esim-price-tracker" style={linkStyle}>일본 eSIM 가격 비교</Link>, 전체 순위는{" "}
       <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 이심 추천</Link>에 있고, 10일 여행이라면{" "}
       <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>일본 eSIM 10일(영어)</Link>에서 가장 싼 무제한 요금제와 10 GB
       요금제를 비교했습니다.{" "}
@@ -138,7 +138,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
     moreNote: (
       <>
         Maya Mobile, Nomad, Jetpac, aloSIM, Mobal 등 다른 업체의 무제한 요금제는{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>일본 eSIM 가격(영어)</Link> 페이지에서
+        <Link href="/ko/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>일본 eSIM 가격 비교</Link> 페이지에서
         업체별 하루 가격과 함께 볼 수 있습니다.
       </>
     ),
@@ -159,7 +159,7 @@ const ko = (f: Figures): EsimUnlimitedCopy => ({
         1 GB, 10 GB, 무제한 가격을 보여 주며,{" "}
         <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>일본 eSIM 데이터 요금제 가이드(영어)</Link>에서 여행 기간별로
         필요한 GB를 계산합니다. 모든 업체의 중간값으로 본 무제한 하루 가격과 고정 요금제 1 GB당 가격은{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>일본 eSIM 가격(영어)</Link>에 있습니다. 여러 명이 한
+        <Link href="/ko/guides/esim/japan-esim-price-tracker" style={linkStyle}>일본 eSIM 가격 비교</Link>에 있습니다. 여러 명이 한
         회선을 나눠 쓴다면 대여 라우터가 대개 더 저렴합니다. 렌털 업체별 하루 데이터 한도는{" "}
         <Link href="/ko/guides/esim/best-pocket-wifi-japan" style={linkStyle}>일본 포켓와이파이 무제한</Link>에 정리했습니다.
       </>

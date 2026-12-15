@@ -42,7 +42,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
       <strong>Simbye 吃到飽 7 天 {f.simbyeUnl}</strong>（15 天 {f.unlimitedAt("simbye", 15)}、30 天 {f.unlimitedAt("simbye", 30)}），兩者都能分享熱點。
       <strong>在日本需要吃到飽</strong>的情況只有每天用量超過約 1 GB 時；地圖、通訊軟體與社群網站一週約 1～3 GB，所以 Simbye 10 GB 方案{" "}
       {f.simbye10} 就夠一般旅程使用。本頁只比較吃到飽方案；包含固定流量方案在內的所有日本 eSIM 價格在{" "}
-      <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 價格（英文）</Link>，整體排名在{" "}
+      <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 價格比較</Link>，整體排名在{" "}
       <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本網卡推薦</Link>，10 天旅程則可看{" "}
       <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>日本 eSIM 10 天（英文）</Link>，比較最便宜的吃到飽方案與 10 GB 方案。
       <Link href="/guides/esim/simbye-japan-review" style={linkStyle}>Simbye 折扣碼</Link>與方案條款在 Simbye 日本評測（英文）。
@@ -126,7 +126,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
     moreNote: (
       <>
         Maya Mobile、Nomad、Jetpac、aloSIM、Mobal 等更多業者的吃到飽方案，連同各家每天價格，在{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>日本 eSIM 價格（英文）</Link>頁面。
+        <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>日本 eSIM 價格比較</Link>頁面。
       </>
     ),
     linksNote: (
@@ -140,7 +140,7 @@ const zhTw = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜的日本 eSIM（英文）</Link>依每 GB 價格排序，並列出 1 GB、10 GB 與吃到飽的價格，
         <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量方案指南（英文）</Link>則依旅行天數計算固定方案需要幾 GB。以所有業者的中位數比較吃到飽每天價格與固定方案每
         GB 價格，在{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 價格（英文）</Link>。多人共用一個連線時，租借分享器通常比較便宜：各租借業者的每日流量上限整理在{" "}
+        <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 價格比較</Link>。多人共用一個連線時，租借分享器通常比較便宜：各租借業者的每日流量上限整理在{" "}
         <Link href="/zh-tw/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本 WiFi 分享器吃到飽</Link>。
       </>
     ),

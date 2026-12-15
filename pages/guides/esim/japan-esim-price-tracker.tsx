@@ -10,6 +10,7 @@ import { klookEsim } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { ORGANIZATION_ID, SITE_NAME, SITE_URL, articleJsonLd } from "../../../lib/structured-data";
 import BookingEsimCard from "../../../components/BookingEsimCard";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Japan eSIM price tracker — the site's primary price data, laid out to be cited.
@@ -452,6 +453,7 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={PAGE_URL} />
+        {hreflangLinks(ROUTE)}
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={PAGE_URL} />
         <meta property="og:description" content={DESCRIPTION} />

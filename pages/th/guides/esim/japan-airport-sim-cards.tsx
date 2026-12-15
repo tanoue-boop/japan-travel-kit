@@ -579,7 +579,8 @@ export default function ThJapanAirportSimCardsPage({ updated }: { updated: PageU
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             ตรวจสอบข้อมูลล่าสุดเมื่อ {CHECKED_ISO} (AnyFone JAPAN, Sakura Mobile รวมภาษี) ตรวจสอบราคา eSIM จากเว็บไซต์ของผู้ให้บริการแต่ละรายเมื่อ {pricesCheckedAt} และคำนวณเป็นเงินเยนโดยใช้อัตราแลกเปลี่ยนของ ECB ณ วันที่ {FX_DATE} (1 USD = {JPY_PER_USD} JPY) eSIM ในแต่ละแถวเป็นแพ็กเกจที่ราคาถูกที่สุด โดยมีปริมาณอินเทอร์เน็ตและระยะเวลาใช้งานไม่น้อยกว่าแพ็กเกจที่ซื้อจากสนามบินในแถวเดียวกัน แหล่งข้อมูล: <SourceLinks hrefs={[ANYFONE_URL, "https://www.sakuramobile.jp/travel/"]} /> eSIM ทุกเจ้าเรียงตามราคาอยู่ใน{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>อันดับ eSIM ราคาถูก (ภาษาอังกฤษ)</Link>
+            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>อันดับ eSIM ราคาถูก (ภาษาอังกฤษ)</Link> ราคาต่อ GB และต่อวันของทุกแพ็กเกจอยู่ในคู่มือ{" "}
+            <Link href="/th/guides/esim/japan-esim-price-tracker" style={linkStyle}>eSIM ญี่ปุ่น เปรียบเทียบราคา</Link>
           </p>
 
           <p className={styles.bodyText} style={noteStyle}>

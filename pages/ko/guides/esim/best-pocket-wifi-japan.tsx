@@ -783,8 +783,8 @@ export default function KoBestPocketWifiJapanPage({ updated }: { updated: PageUp
               일본 이심 추천
             </Link>
             에서 살 업체를 고를 수 있고,{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
-              일본 eSIM 요금 비교(영어)
+            <Link href="/ko/guides/esim/japan-esim-price-tracker" style={linkStyle}>
+              일본 eSIM 가격 비교
             </Link>
             에서 라우터와 비교할 eSIM의 하루 가격을 볼 수 있습니다. 휴대폰이 eSIM을 지원하는지 모르겠다면{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>

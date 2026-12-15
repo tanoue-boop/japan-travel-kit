@@ -712,8 +712,8 @@ export default function ZhTwBestPocketWifiJapanPage({ updated }: { updated: Page
               日本網卡推薦
             </Link>{" "}
             告訴您該買哪一家，{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
-              日本 eSIM 價格追蹤（英文）
+            <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" style={linkStyle}>
+              日本 eSIM 價格比較
             </Link>{" "}
             列出可與分享器比較的 eSIM 每天價格。不確定手機能不能用 eSIM？請見{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>

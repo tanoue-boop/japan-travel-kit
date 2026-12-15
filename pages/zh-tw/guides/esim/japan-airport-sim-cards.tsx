@@ -576,7 +576,8 @@ export default function ZhTwJapanAirportSimCardsPage({ updated }: { updated: Pag
           </div>
           <p className={styles.bodyText} style={noteStyle}>
             最近確認：{CHECKED_ISO}（AnyFone JAPAN、Sakura Mobile，含稅）；eSIM 價格於 {pricesCheckedAt} 在各業者網站確認，並以 {FX_DATE} 的歐洲央行匯率（1 USD = {JPY_PER_USD} JPY）換算。eSIM 欄為數據量與天數都不少於該列的最便宜方案。資料來源：<SourceLinks hrefs={[ANYFONE_URL, "https://www.sakuramobile.jp/travel/"]} />。所有 eSIM 的價格排序見{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜 eSIM 排行（英文）</Link>。
+            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜 eSIM 排行（英文）</Link>；所有方案的每 GB 價格與每天價格見{" "}
+            <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 價格比較</Link>。
           </p>
 
           <p className={styles.bodyText} style={noteStyle}>

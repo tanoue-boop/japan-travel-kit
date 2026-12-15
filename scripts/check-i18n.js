@@ -320,6 +320,15 @@ const SEARCH_TERMS = {
     ko: "일본 eSIM 무제한",
     th: "eSIM ญี่ปุ่น ไม่จำกัด",
   },
+  // Added 2026-12-16 (TR03): the Japan eSIM price tracker as each market searches it — 일본 eSIM 가격
+  // 비교 (Naver / Google Korea), 日本 eSIM 價格比較 (Taiwan / Hong Kong), 日本 eSIM 价格比较 (Singapore /
+  // Malaysia) and eSIM ญี่ปุ่น เปรียบเทียบราคา (Thailand).
+  "/guides/esim/japan-esim-price-tracker": {
+    "zh-tw": "日本 eSIM 價格比較",
+    "zh-cn": "日本 eSIM 价格比较",
+    ko: "일본 eSIM 가격 비교",
+    th: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
+  },
   "/guides/transport/tokyo-transportation": {
     "zh-tw": "東京交通攻略",
     "zh-cn": "东京交通攻略",

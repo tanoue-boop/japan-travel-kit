@@ -42,7 +42,7 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
       <strong>Simbye 无限流量 7 天 {f.simbyeUnl}</strong>（15 天 {f.unlimitedAt("simbye", 15)}，30 天 {f.unlimitedAt("simbye", 30)}），两者都能共享热点。
       <strong>在日本需要无限流量</strong>的情况只有每天用量超过约 1 GB 时；地图、聊天软件和社交媒体一周约 1～3 GB，所以 Simbye 10 GB 套餐{" "}
       {f.simbye10} 就够一般行程使用。本页只比较无限流量套餐；包括固定流量套餐在内的所有日本 eSIM 价格见{" "}
-      <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 价格（英文）</Link>，总体排名见{" "}
+      <Link href="/zh-cn/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 价格比较</Link>，总体排名见{" "}
       <Link href="/zh-cn/guides/esim/best-esim-japan" style={linkStyle}>日本eSIM推荐</Link>，10 天行程可看{" "}
       <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>日本 eSIM 10 天（英文）</Link>，比较最便宜的无限流量套餐与 10 GB 套餐。
       <Link href="/guides/esim/simbye-japan-review" style={linkStyle}>Simbye 优惠码</Link>和套餐条款见 Simbye 日本评测（英文）。
@@ -126,7 +126,7 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
     moreNote: (
       <>
         Maya Mobile、Nomad、Jetpac、aloSIM、Mobal 等更多服务商的无限流量套餐，连同各家每天价格，见{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>日本 eSIM 价格（英文）</Link>页面。
+        <Link href="/zh-cn/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>日本 eSIM 价格比较</Link>页面。
       </>
     ),
     linksNote: (
@@ -140,7 +140,7 @@ const zhCn = (f: Figures): EsimUnlimitedCopy => ({
         <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>最便宜的日本 eSIM（英文）</Link>按每 GB 价格排序，并列出 1 GB、10 GB 和无限流量的价格，
         <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>日本 eSIM 流量套餐指南（英文）</Link>按行程天数计算固定套餐需要多少 GB。按所有服务商的中位数比较无限流量每天价格与固定套餐每 GB
         价格，见{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 价格（英文）</Link>。多人共用一个连接时，租用随身 WiFi 通常更便宜：各租赁公司的每日流量上限整理在{" "}
+        <Link href="/zh-cn/guides/esim/japan-esim-price-tracker" style={linkStyle}>日本 eSIM 价格比较</Link>。多人共用一个连接时，租用随身 WiFi 通常更便宜：各租赁公司的每日流量上限整理在{" "}
         <Link href="/zh-cn/guides/esim/best-pocket-wifi-japan" style={linkStyle}>日本随身 WiFi 无限流量</Link>。
       </>
     ),

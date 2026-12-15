@@ -45,7 +45,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
       ทั้งสองแบบแชร์เน็ตได้ <strong>คุณต้องใช้เน็ตไม่อั้นในญี่ปุ่น</strong> ก็ต่อเมื่อใช้มากกว่าประมาณวันละ 1 GB เท่านั้น แผนที่ แชต และโซเชียลมีเดียใช้ประมาณ
       1–3 GB ต่อสัปดาห์ แพ็กเกจ 10 GB ของ Simbye ราคา {f.simbye10} จึงพอสำหรับทริปทั่วไป คู่มือนี้เทียบเฉพาะแพ็กเกจไม่จำกัด ราคา eSIM
       ญี่ปุ่นทุกแบบรวมแพ็กเกจปริมาณคงที่อยู่ในคู่มือ{" "}
-      <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>ราคา eSIM ในญี่ปุ่น (ภาษาอังกฤษ)</Link> อันดับรวมอยู่ใน{" "}
+      <Link href="/th/guides/esim/japan-esim-price-tracker" style={linkStyle}>eSIM ญี่ปุ่น เปรียบเทียบราคา</Link> อันดับรวมอยู่ใน{" "}
       <Link href="/th/guides/esim/best-esim-japan" style={linkStyle}>eSIM ญี่ปุ่น</Link> และสำหรับทริป 10 วัน คู่มือ{" "}
       <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>eSIM ญี่ปุ่น 10 วัน (ภาษาอังกฤษ)</Link> เทียบแพ็กเกจไม่จำกัดที่ถูกที่สุดกับแพ็กเกจ
       10 GB ส่วน <Link href="/guides/esim/simbye-japan-review" style={linkStyle}>โค้ดส่วนลด Simbye</Link> และเงื่อนไขแพ็กเกจอยู่ในรีวิว Simbye
@@ -134,7 +134,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
     moreNote: (
       <>
         แพ็กเกจไม่จำกัดจากเจ้าอื่นๆ เช่น Maya Mobile, Nomad, Jetpac, aloSIM และ Mobal อยู่ในคู่มือ{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>ราคา eSIM ในญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+        <Link href="/th/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)" }}>eSIM ญี่ปุ่น เปรียบเทียบราคา</Link>{" "}
         พร้อมราคาต่อวันของแต่ละเจ้า
       </>
     ),
@@ -153,7 +153,7 @@ const th = (f: Figures): EsimUnlimitedCopy => ({
         และแสดงราคาที่ 1 GB, 10 GB และไม่จำกัด ส่วน{" "}
         <Link href="/guides/esim/japan-esim-data-plans" style={linkStyle}>คู่มือแพ็กเกจ eSIM ญี่ปุ่น (ภาษาอังกฤษ)</Link> คำนวณว่าต้องใช้กี่ GB
         ตามจำนวนวันเดินทาง ราคาต่อวันของแบบไม่จำกัดเทียบกับราคาต่อ GB ของแพ็กเกจปริมาณคงที่ โดยใช้ค่ามัธยฐานของทุกเจ้า อยู่ใน{" "}
-        <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>ราคา eSIM ในญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าใช้เน็ตร่วมกันหลายคน
+        <Link href="/th/guides/esim/japan-esim-price-tracker" style={linkStyle}>eSIM ญี่ปุ่น เปรียบเทียบราคา</Link> ถ้าใช้เน็ตร่วมกันหลายคน
         การเช่าเราเตอร์มักถูกกว่า ดู{" "}
         <Link href="/th/guides/esim/best-pocket-wifi-japan" style={linkStyle}>พ็อกเก็ตไวไฟญี่ปุ่นเน็ตไม่อั้น</Link> ซึ่งระบุเกณฑ์อินเทอร์เน็ตรายวันของแต่ละบริษัทให้เช่า
       </>

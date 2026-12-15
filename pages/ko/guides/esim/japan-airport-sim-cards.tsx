@@ -594,7 +594,8 @@ export default function KoJapanAirportSimCardsPage({ updated }: { updated: PageU
             최종 확인: {CHECKED_ISO}(AnyFone JAPAN, Sakura Mobile, 세금 포함). eSIM 가격은 {pricesCheckedAt}에 각 업체 사이트에서
             확인했고, {FX_DATE} ECB 환율(1 USD = {JPY_PER_USD} JPY)로 환산했습니다. 표의 eSIM 가격은 각 용량 이상을 같거나 더 긴 기간 동안 쓸 수 있는 요금제 중 최저가입니다. 출처: <SourceLinks hrefs={[ANYFONE_URL, "https://www.sakuramobile.jp/travel/"]} />.
             모든 eSIM을 가격순으로 비교한 내용은{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>가장 싼 eSIM 순위(영어)</Link>에서 볼 수 있습니다.
+            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>가장 싼 eSIM 순위(영어)</Link>에서 볼 수 있습니다. 모든 요금제의 1 GB당 가격과 하루 가격은{" "}
+            <Link href="/ko/guides/esim/japan-esim-price-tracker" style={linkStyle}>일본 eSIM 가격 비교</Link>에 있습니다.
           </p>
 
           <p className={styles.bodyText} style={noteStyle}>

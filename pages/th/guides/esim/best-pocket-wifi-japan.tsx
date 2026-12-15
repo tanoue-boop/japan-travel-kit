@@ -709,8 +709,8 @@ export default function ThBestPocketWifiJapanPage({ updated }: { updated: PageUp
               eSIM ญี่ปุ่น
             </Link>{" "}
             และ{" "}
-            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
-              เครื่องมือติดตามราคา eSIM สำหรับญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/esim/japan-esim-price-tracker" style={linkStyle}>
+              eSIM ญี่ปุ่น เปรียบเทียบราคา
             </Link>{" "}
             แสดงค่าใช้จ่าย eSIM ต่อวันเพื่อเปรียบเทียบกับค่าเช่า Pocket WiFi หากไม่แน่ใจว่าโทรศัพท์รองรับ eSIM หรือไม่ ดู{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>
