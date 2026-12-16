@@ -1035,7 +1035,11 @@ export default function GalaYuzawaSkiDayTripFromTokyoPage({ updated }: { updated
             consecutive days against ¥14,260 for the GALA Yuzawa round trip alone. GALA Yuzawa is the northern
             end of the{" "}
             <Link href="/guides/transport/tokyo-wide-pass">Tokyo Wide Pass map</Link>, one stop past
-            Echigo-Yuzawa on the Joetsu Shinkansen (JR East area map, checked 2026-12-15).
+            Echigo-Yuzawa on the Joetsu Shinkansen (JR East area map, checked 2026-12-15). GALA Yuzawa is
+            inside the{" "}
+            <Link href="/guides/transport/jr-east-pass#coverage">JR East Pass coverage</Link> too (winter and
+            spring), but at ¥35,000 for 5 days that pass only pays when the trip goes on to Niigata, Sendai or
+            Aomori (JR East pass page, checked 2026-12-16).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoGalaYuzawa.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

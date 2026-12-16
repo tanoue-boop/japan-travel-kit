@@ -434,7 +434,10 @@ export default function NikkoDayTripPage({ updated }: { updated: PageUpdated }) 
             works that out trip by trip. On the{" "}
             <Link href="/guides/transport/tokyo-wide-pass">Tokyo Wide Pass map</Link>, the Nikko end of the area is JR
             Nikko, Tobu-Nikko and Kinugawa-Onsen; from Shimo-Imaichi, Tobu local and rapid trains to those two Tobu
-            stations are included too (JR East pass page, checked 2026-12-15).
+            stations are included too (JR East pass page, checked 2026-12-15). The 5-day{" "}
+            <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> (¥35,000) covers the same through
+            expresses and Tobu local trains, so Nikko fits into a longer Tohoku or Niigata trip at no extra fare
+            (JR East pass page, checked 2026-12-16).
           </p>
         </section>
 

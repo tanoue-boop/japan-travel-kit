@@ -46,7 +46,11 @@ export default function NikkoPassPage({ updated }: { updated: PageUpdated }) {
           </p>
           <p className={styles.bodyText}>
             Neither includes the limited express supplement (SPACIA, Revaty) or shrine and temple admission. Tobu&apos;s
-            pass pages, checked {CHECKED}.
+            pass pages, checked {CHECKED}. Coming from JR instead, the{" "}
+            <Link href="/guides/transport/jr-east-pass">JR East Pass</Link> (¥35,000, 5 days) covers the Nikko,
+            Kinugawa and SPACIA Kinugawa through trains from JR and Tobu local trains from Shimo-Imaichi to
+            Tobu-Nikko and Kinugawa-Onsen, but not the Asakusa limited expresses or Tobu buses (JR East, checked
+            2026-12-16).
           </p>
         </>
       }

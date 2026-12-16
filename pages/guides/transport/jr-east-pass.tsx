@@ -15,6 +15,7 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import JrEastPassExtras from "../../../components/JrEastPassExtras";
 
 /**
  * ---------------------------------------------------------------------------
@@ -74,7 +75,14 @@ import { hreflangLinks } from "../../../components/Hreflang";
 //   - eki-net.com/top/e-ticket/pdf/pr_tohoku_hokkaido_hayabusa_normal.pdf (purchases from 14 Mar 2026,
 //     regular season, reserved, fare + charge): Tokyo–Sendai ¥11,430, Sendai–Shin-Aomori ¥11,440,
 //     Tokyo–Shin-Aomori ¥17,910.
-const CHECKED_ISO = "2026-12-07";
+// 16 Dec 2026 (task-jtk-20261216-R02), node fetch: JR East's pass page, its travel terms and its area map
+// (map_available-area_en.png) now open directly. Prices unchanged; the Tobu through trains are now listed as
+// Nikko, Kinugawa and SPACIA Kinugawa (SPACIA Nikko is no longer named), the Hokuriku Shinkansen ends at
+// Jōetsumyōkō on the official map, highway buses are excluded from the JR buses, one pass at a time, and pass
+// holders get 10% off JR Rent-A-Car. eki-net Hayabusa fares re-read (unchanged). New coverage, break-even
+// and JR East-South Hokkaido tables live in components/JrEastPassExtras.tsx, shared with ko/zh-tw/zh-cn/th.
+// Title unchanged: 3 past TITLE changes (cap is 2).
+const CHECKED_ISO = "2026-12-16";
 const CHECKED = checkedLabel(CHECKED_ISO);
 // The ¥52,000 worked example and the partner-railway list were first read on 3 Nov 2026.
 const FIRST_READ = checkedLabel("2026-11-03");
@@ -173,9 +181,9 @@ const coverageRows = [
     note: "Reserved or non-reserved ordinary-car seats on JR East's shinkansen, so Sendai, Morioka, Aomori, Akita, Yamagata and Niigata are all on the pass.",
   },
   {
-    service: "JR/Tobu limited expresses Nikko, SPACIA Nikko, Kinugawa, SPACIA Kinugawa",
+    service: "JR/Tobu limited expresses Nikko, Kinugawa, SPACIA Kinugawa",
     allowed: "✓ Included",
-    note: "Reserved ordinary-car seats on the through trains from Shinjuku to Nikko and Kinugawa Onsen, as JR East's press release lists them. Some JR bus routes are covered as well.",
+    note: "Reserved ordinary-car seats on the through trains from JR to Nikko and Kinugawa Onsen, plus Tobu local trains from Shimo-imaichi to Tōbu-nikkō and Kinugawa-onsen. Tobu-only expresses from Asakusa are not covered. JR buses in the area are covered, highway buses are not.",
   },
   {
     service: "Hokuriku Shinkansen, Tokyo – Joetsumyoko",
@@ -195,7 +203,7 @@ const coverageRows = [
   {
     service: "Hokkaido Shinkansen (Shin-Aomori – Shin-Hakodate-Hokuto)",
     allowed: "✗ Not covered",
-    note: "Operated by JR Hokkaido. JR East sells a separate JR East–South Hokkaido Rail Pass for that.",
+    note: "Operated by JR Hokkaido. The separate JR East–South Hokkaido Rail Pass (¥40,000, 6 days) covers it.",
   },
   {
     service: "Tokaido Shinkansen (Tokyo – Kyoto – Osaka)",
@@ -205,7 +213,7 @@ const coverageRows = [
   {
     service: "Green Car and GranClass",
     allowed: "✗ Extra charge",
-    note: "The pass covers ordinary cars only.",
+    note: "The pass covers ordinary cars only; Green Car, GranClass and sleeper fees are paid on top.",
   },
   {
     service: "Tokyo Metro, Toei subway, city buses",
@@ -326,24 +334,24 @@ const buySteps = [
 
 const faqItems = [
   {
+    q: "What does the JR East Pass cover?",
+    a: "Every JR East train in ordinary cars, reserved or non-reserved: the Tohoku (to Shin-Aomori, Hayabusa included), Akita, Yamagata, Joetsu and Hokuriku (to Jōetsumyōkō) shinkansen, the Narita Express and every JR East limited express and local train, plus Tokyo Monorail, Aoimori, IGR, Sendai Airport Transit, Sanriku, Hokuetsu Express, Echigo Tokimeki (Naoetsu–Arai), the JR–Tobu Nikko / Kinugawa / SPACIA Kinugawa expresses and JR buses in the area. Not covered: the Tokaido and Hokkaido shinkansen, Izu Kyuko, Fujikyu, subways and highway buses; Green Car and GranClass cost extra. Checked 16 December 2026.",
+  },
+  {
     q: "How much is the JR East Pass in 2026?",
-    a: "The new JR EAST PASS costs ¥35,000 for 5 consecutive days (child ¥17,500) or ¥50,000 for 10 consecutive days (child ¥25,000), on sale since 14 March 2026. It replaced the Tohoku-area pass (¥30,000 for 5 days) and the Nagano-Niigata-area pass (¥27,000), whose sales ended on 13 March 2026. Checked 7 December 2026.",
+    a: "The new JR EAST PASS costs ¥35,000 for 5 consecutive days (child ¥17,500) or ¥50,000 for 10 consecutive days (child ¥25,000), on sale since 14 March 2026. It replaced the Tohoku-area pass (¥30,000 for 5 days) and the Nagano-Niigata-area pass (¥27,000), whose sales ended on 13 March 2026. Checked 16 December 2026.",
   },
   {
-    q: "Is the JR East Pass worth it vs the JR Pass?",
-    a: "For a trip that stays north of Tokyo, yes. Tokyo → Sendai → Shin-Aomori and back costs ¥40,780 on single tickets, so the ¥35,000 5-day pass saves ¥5,780 (¥12,060 with the Narita Express both ways). A Tokyo–Sendai return alone (¥22,860) does not pay. The JR Pass only makes sense once Kyoto or Osaka is on the route, because the JR East Pass does not cover the Tokaido Shinkansen.",
+    q: "Is the JR East Pass worth it for Tokyo to Aomori?",
+    a: "Just. A Tokyo ⇄ Shin-Aomori return by Hayabusa is ¥35,820 on single tickets (¥17,910 each way), ¥820 more than the ¥35,000 5-day pass. Stop in Sendai on the way and tickets reach ¥40,780, so the pass saves ¥5,780 (¥12,060 with the Narita Express both ways). A Tokyo ⇄ Sendai (¥22,860), Niigata (¥21,560) or Nagano (¥16,500) return alone does not pay. The JR Pass only makes sense once Kyoto or Osaka is on the route.",
   },
   {
-    q: "Does the JR East Pass cover the Hayabusa and the Narita Express?",
-    a: "Yes. The Hayabusa and Komachi are covered between Tokyo and Shin-Aomori (they are all-reserved, so get a seat ticket first), and the Narita Express is a JR East train. The Hokkaido Shinkansen beyond Shin-Aomori and GranClass are not covered.",
+    q: "Which is better, the JR East Pass or the JR East-South Hokkaido Rail Pass?",
+    a: "If the trip crosses to Hakodate or Sapporo, the JR East-South Hokkaido Rail Pass (¥40,000, 6 consecutive days): a Tokyo ⇄ Shin-Hakodate-Hokuto return alone is ¥48,000 on tickets, and the JR East Pass stops at Shin-Aomori. If the trip stays on Honshu, the JR East Pass is ¥5,000 cheaper and also covers the Sanriku Railway, Hokuetsu Express and Echigo Tokimeki.",
   },
   {
     q: "Where can I buy the JR East Pass?",
     a: "On JR East's JR-EAST Train Reservation site, at JR EAST TRAVEL SERVICE CENTERS in the pass area, at some stations, or through participating overseas travel agencies and resellers such as Klook. Any holder of a non-Japanese passport can buy it, including foreign residents; collect it with the original passport.",
-  },
-  {
-    q: "Which JR East Pass should I buy, Tohoku or Nagano-Niigata?",
-    a: "Neither exists any more. JR East ended sales of both area passes on 13 March 2026 and replaced them with one JR EAST PASS that covers every JR East line. Choose between the 5-day (¥35,000) and 10-day (¥50,000) versions instead.",
   },
 ];
 
@@ -489,26 +497,29 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             </div>
             {/* Answer-first: this is the article's first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              The new <strong>JR East Pass</strong> (JR EAST PASS) costs <strong>{PASS_5}</strong> for 5 consecutive
-              days or <strong>{PASS_10}</strong> for 10 (children ¥17,500 and ¥25,000), and since 14 March 2026 it is
-              one pass for every JR East line from Tokyo to Aomori, Akita, Yamagata, Niigata and Nagano. It replaced
-              the <strong>Tohoku-area pass ({OLD_TOHOKU}) and the Nagano-Niigata-area pass ({OLD_NAGANO})</strong>,
-              whose sales ended on 13 March 2026. It covers every JR East line in ordinary-car reserved or
-              non-reserved seats — the <strong>Tohoku, Akita, Yamagata and Joetsu shinkansen</strong> and the{" "}
-              <strong>Hokuriku Shinkansen as far as Joetsumyoko</strong> (so Karuizawa and Nagano, not Kanazawa) —
-              plus the Narita Express, Tokyo Monorail and six partner railways (our{" "}
+              The <strong>JR East Pass</strong> costs <strong>{PASS_5}</strong> for 5 consecutive days or{" "}
+              <strong>{PASS_10}</strong> for 10 (children ¥17,500 / ¥25,000) and covers every JR East train in
+              ordinary cars, out to <strong>Shin-Aomori, Akita, Shinjō, Niigata and Jōetsumyōkō</strong> by
+              shinkansen (Karuizawa and Nagano included), Nikko and Kinugawa-Onsen on the JR–Tobu expresses, and
+              Matsumoto, Itō and Chōshi at the edges of the map. It does <strong>not</strong> cover the Tokaido or
+              Hokkaido shinkansen, Izu Kyuko, Fujikyu, subways or highway buses, and Green Car seats cost extra. It
+              pays on a Tokyo ⇄ Shin-Aomori return (¥35,820 on tickets) or a Tokyo → Sendai → Shin-Aomori loop (
+              {LOOP_TOTAL}), not on a Tokyo ⇄ Sendai (¥22,860) or Tokyo ⇄ Nagano (¥16,500) return. Checked{" "}
+              {CHECKED}.
+            </p>
+            <p className={styles.verdictText}>
+              Since 14 March 2026 it is one pass for the whole JR East area: it replaced the{" "}
+              <strong>Tohoku-area pass ({OLD_TOHOKU}) and the Nagano-Niigata-area pass ({OLD_NAGANO})</strong>,
+              whose sales ended on 13 March 2026. The Narita Express and Tokyo Monorail are on it (our{" "}
               <Link href="/guides/transport/tokyo-airport-transfer" style={{ color: "var(--text)", fontWeight: 600 }}>
                 Tokyo airport transfer guide
               </Link>{" "}
-              has the Narita to Tokyo and Haneda to Tokyo fares without a pass). It does not cover the Tokaido or Hokkaido
-              shinkansen. Tokyo → Sendai → Shin-Aomori and back costs <strong>{LOOP_TOTAL}</strong> on single
-              tickets, so the 5-day pass saves {LOOP_SAVING}. This pass is the one for Tohoku and the long
-              distances; for three days of Kanto day trips from Tokyo, the ¥16,000{" "}
+              has the Narita to Tokyo and Haneda to Tokyo fares without a pass). This pass is the one for Tohoku and
+              the long distances; for three days of Kanto day trips from Tokyo, the ¥16,000{" "}
               <Link href="/guides/transport/tokyo-wide-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
                 JR Tokyo Wide Pass
               </Link>{" "}
               is cheaper; for a Japan-wide trip, the ¥53,000 7-day JR Pass.
-              Checked {CHECKED}.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink
@@ -534,6 +545,10 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
         </div>
 
         <EsimCtaTop />
+
+        {/* Coverage (○ / × / extra) and break-even — shared with the translations */}
+        <JrEastPassExtras locale="en" part="cover" />
+        <JrEastPassExtras locale="en" part="worth" />
 
         {/* Price */}
         <section className={styles.comparisonSection}>
@@ -867,6 +882,8 @@ export default function JrEastPassPage({ updated }: { updated: PageUpdated }) {
             .
           </p>
         </section>
+
+        <JrEastPassExtras locale="en" part="hokkaido" />
 
         {/* Buying */}
         <section className={styles.installSection}>

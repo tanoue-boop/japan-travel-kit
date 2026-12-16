@@ -546,7 +546,12 @@ export default function KaruizawaDayTripFromTokyoPage({ updated }: { updated: Pa
               Tokyo Wide Pass map
             </Link>{" "}
             Karuizawa is not the edge: the Hokuriku Shinkansen stays inside the area one stop further, to Sakudaira
-            (JR East area map, checked 2026-12-15).
+            (JR East area map, checked 2026-12-15). The{" "}
+            <Link href="/guides/transport/jr-east-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              JR East Pass
+            </Link>{" "}
+            also covers Karuizawa, but at ¥35,000 for 5 days against ¥11,860 for the round trip it only makes sense
+            when Karuizawa is a stop on a longer trip to Nagano, Niigata or Tohoku (checked 2026-12-16).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoKaruizawa.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

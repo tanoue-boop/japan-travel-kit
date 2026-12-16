@@ -124,7 +124,10 @@ export default function ZaoOnsenLiftTicketPage({ updated }: { updated: PageUpdat
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
               From Tokyo, take the Yamagata Shinkansen to Yamagata, then the Yamagata Kotsu bus to Zao Onsen Bus Terminal.
-              From Sendai, a winter highway bus goes direct. Rental gear can wait for you at the base.
+              From Sendai, a winter highway bus goes direct. Rental gear can wait for you at the base. The Yamagata
+              Shinkansen is inside the{" "}
+              <Link href="/guides/transport/jr-east-pass#coverage">JR East Pass coverage</Link> (¥35,000 for 5 days,
+              JR East, checked 2026-12-16); the Yamagata Kotsu bus is not.
             </p>
           ),
           table: {

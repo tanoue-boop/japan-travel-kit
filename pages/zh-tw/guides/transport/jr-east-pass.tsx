@@ -29,6 +29,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import JrEastPassExtras from "../../../../components/JrEastPassExtras";
 
 // Traditional Chinese edition of /guides/transport/jr-east-pass, as of 2026-12-03 (task
 // jtk-20261203-TR03). Same sections, tables, FAQ and Klook CTAs as the English page, in the
@@ -50,7 +51,9 @@ const H1 = TITLE;
 const DESC =
   "JR東日本鐵路周遊券2026年3月起合併為一張：5天¥35,000、10天¥50,000，取代東北與長野新潟地區周遊券，含路線圖與划算試算。";
 
-const CHECKED_ISO = "2026-12-07";
+// R02 (16 Dec 2026): coverage (✓/✗/extra), break-even and JR East-South Hokkaido tables from
+// components/JrEastPassExtras.tsx (same figures as the English page), opening answer and FAQ synced.
+const CHECKED_ISO = "2026-12-16";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const FIRST_READ = dateLabel("2026-11-03", LOCALE);
 const WIDE_CHECKED = dateLabel("2026-10-30", LOCALE);
@@ -153,7 +156,7 @@ const coverageRows = [
     note: "可搭 JR 東日本新幹線普通車廂的指定席或自由席，仙台、盛岡、青森、秋田、山形、新潟都在周遊券範圍內。",
   },
   {
-    service: "JR／東武直通特急 日光號、SPACIA日光號、鬼怒川號、SPACIA鬼怒川號",
+    service: "JR／東武直通特急 日光號、鬼怒川號、SPACIA鬼怒川號",
     allowed: "✓ 適用",
     note: "依 JR 東日本新聞稿，可搭從新宿直通日光、鬼怒川溫泉列車的普通車廂指定席。部分 JR 巴士路線也適用。",
   },
@@ -306,24 +309,24 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "JR東日本鐵路周遊券可以搭什麼？",
+    a: "JR 東日本所有列車的普通車廂指定席・自由席：東北（到新青森，含隼號）・秋田・山形・上越・北陸（到上越妙高）新幹線、成田特快與 JR 東日本特急・普通列車，以及東京單軌電車、青森鐵道、IGR、仙台機場鐵道、三陸鐵道、北越急行、越後心動鐵道（直江津–新井）、JR・東武直通特急日光號・鬼怒川號・SPACIA鬼怒川號和區域內的 JR 巴士。不含東海道・北海道新幹線、伊豆急行、富士急行、地鐵與高速巴士；綠色車廂與 GranClass 需另付費。2026 年 12 月 16 日確認。",
+  },
+  {
     q: "JR東日本鐵路周遊券 2026 年多少錢？",
-    a: "新的 JR東日本鐵路周遊券連續 5 天 ¥35,000（兒童 ¥17,500），連續 10 天 ¥50,000（兒童 ¥25,000），2026 年 3 月 14 日起販售。它取代了東北地區周遊券（5 天 ¥30,000）與長野、新潟地區周遊券（¥27,000），兩者已於 2026 年 3 月 13 日停售。2026 年 12 月 7 日確認。",
+    a: "新的 JR東日本鐵路周遊券連續 5 天 ¥35,000（兒童 ¥17,500），連續 10 天 ¥50,000（兒童 ¥25,000），2026 年 3 月 14 日起販售。它取代了東北地區周遊券（5 天 ¥30,000）與長野、新潟地區周遊券（¥27,000），兩者已於 2026 年 3 月 13 日停售。2026 年 12 月 16 日確認。",
   },
   {
-    q: "JR東日本鐵路周遊券和 JR Pass 相比划算嗎？",
-    a: "行程都在東京以北就划算。東京 → 仙台 → 新青森再回東京，單買共 ¥40,780，¥35,000 的 5 天券省 ¥5,780（加上成田特快來回則省 ¥12,060）。若只搭乘東京–仙台來回（¥22,860），購買周遊券並不划算。JR 東日本鐵路周遊券不能搭東海道新幹線，因此只有行程包含京都或大阪時，選擇 JR Pass 才比較合適。",
+    q: "東京到青森用JR東日本鐵路周遊券划算嗎？",
+    a: "勉強划算。搭隼號東京 ⇄ 新青森來回單買 ¥35,820（單程 ¥17,910），比 5 天券 ¥35,000 多 ¥820。中途停仙台則達 ¥40,780，周遊券省 ¥5,780（加上成田特快來回省 ¥12,060）。只來回東京 ⇄ 仙台（¥22,860）、新潟（¥21,560）或長野（¥16,500）則不划算。行程包含京都或大阪時才適合 JR Pass。",
   },
   {
-    q: "JR東日本鐵路周遊券可以搭隼號和成田特快嗎？",
-    a: "可以。隼號與小町號在東京–新青森之間適用（全車指定席，請先取得指定席券），成田特快是 JR 東日本的列車。新青森以北的北海道新幹線與 GranClass 不適用。",
+    q: "JR東日本鐵路周遊券和JR東日本・南北海道鐵路周遊券哪個好？",
+    a: "要到函館或札幌，選 JR東日本・南北海道鐵路周遊券（¥40,000，連續 6 天）：光是東京 ⇄ 新函館北斗來回車票就要 ¥48,000，而 JR東日本鐵路周遊券只到新青森。只在本州旅行的話，JR東日本鐵路周遊券便宜 ¥5,000，還能搭三陸鐵道、北越急行與越後心動鐵道。",
   },
   {
     q: "JR東日本鐵路周遊券在哪裡買？",
     a: "可在 JR 東日本的 JR-EAST Train Reservation 網站、適用範圍內的 JR EAST TRAVEL SERVICE CENTER、部分車站，或合作的海外旅行社與 Klook 等代理商購買。持非日本護照者都能購買，包括在日外國居民；兌換時請攜帶護照正本。",
-  },
-  {
-    q: "JR東日本鐵路周遊券該買東北地區還是長野新潟地區？",
-    a: "兩者都已停售。JR 東日本於 2026 年 3 月 13 日停售這兩張地區周遊券，改為一張適用 JR 東日本全線的 JR東日本鐵路周遊券。現在只要在 5 天券（¥35,000）與 10 天券（¥50,000）之間選擇。",
   },
 ];
 
@@ -428,7 +431,10 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
               </div>
             </div>
             <p className={styles.verdictText}>
-              新的<strong>JR東日本鐵路周遊券</strong>（JR EAST PASS）連續 5 天 <strong>{PASS_5}</strong>，10 天 <strong>{PASS_10}</strong>（兒童 ¥17,500 與 ¥25,000），自 2026 年 3 月 14 日起是一張適用從東京到青森、秋田、山形、新潟、長野的 JR 東日本全線的周遊券。它取代了<strong>東北地區周遊券（{OLD_TOHOKU}）與長野、新潟地區周遊券（{OLD_NAGANO}）</strong>，兩者已於 2026 年 3 月 13 日停售。JR 東日本全線的普通車廂指定席與自由席都可搭乘，包括<strong>東北、秋田、山形、上越新幹線</strong>與<strong>到上越妙高為止的北陸新幹線</strong>（可前往輕井澤與長野，但無法前往金澤），另外還有成田特快、東京單軌電車與 6 家合作鐵道（不用周遊券時成田、羽田到東京的票價，請見<Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={textLink}>成田機場到東京交通</Link>）。無法使用這張周遊券搭乘東海道及北海道新幹線。東京 → 仙台 → 新青森再回東京，單買共 <strong>{LOOP_TOTAL}</strong>，5 天券省 {LOOP_SAVING}。這張周遊券適合前往東北地區及安排長途鐵路旅行；若以東京為住宿地點，連續 3 天安排關東一日遊，¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券</Link>較便宜；若計畫暢遊全日本，則適合選擇 7 天 ¥53,000 的 JR Pass。{CHECKED}確認。
+              <strong>JR東日本鐵路周遊券</strong>連續 5 天 <strong>{PASS_5}</strong>、10 天 <strong>{PASS_10}</strong>（兒童 ¥17,500／¥25,000），可搭乘 JR 東日本所有列車的普通車廂：新幹線最遠到<strong>新青森、秋田、新庄、新潟、上越妙高</strong>（含輕井澤、長野），JR・東武直通特急到日光、鬼怒川溫泉，路線圖邊緣到松本、伊東、銚子。<strong>不含</strong>東海道・北海道新幹線、伊豆急行、富士急行、地鐵與高速巴士，綠色車廂需另付費。東京 ⇄ 新青森來回（車票 ¥35,820）或東京 → 仙台 → 新青森一圈（{LOOP_TOTAL}）划算，只來回東京 ⇄ 仙台（¥22,860）或東京 ⇄ 長野（¥16,500）則不划算。{CHECKED}確認。
+            </p>
+            <p className={styles.verdictText}>
+              自 2026 年 3 月 14 日起，這是一張涵蓋整個 JR 東日本區域的周遊券，取代了<strong>東北地區周遊券（{OLD_TOHOKU}）與長野、新潟地區周遊券（{OLD_NAGANO}）</strong>（兩者已於 2026 年 3 月 13 日停售）。成田特快與東京單軌電車也包含在內（不用周遊券時成田、羽田到東京的票價，請見<Link href="/zh-tw/guides/transport/tokyo-airport-transfer" style={textLink}>成田機場到東京交通</Link>）。這張周遊券適合前往東北地區及安排長途鐵路旅行；若以東京為住宿地點，連續 3 天安排關東一日遊，¥16,000 的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券</Link>較便宜；若計畫暢遊全日本，則適合選擇 7 天 ¥53,000 的 JR Pass。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -442,6 +448,9 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
         </div>
 
         <EsimCtaTop />
+
+        <JrEastPassExtras locale="zh-tw" part="cover" />
+        <JrEastPassExtras locale="zh-tw" part="worth" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>價格</span>
@@ -607,6 +616,8 @@ export default function ZhTwJrEastPassPage({ updated }: { updated: PageUpdated }
             JR東日本鐵路周遊券於 {CHECKED}確認；東京廣域周遊券依我們的<Link href="/zh-tw/guides/transport/tokyo-wide-pass" style={textLink}>JR東京廣域周遊券攻略</Link>（{WIDE_CHECKED}）；2026 年 10 月 1 日起海外代理商的 JAPAN RAIL PASS 價格依<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>JR Pass 攻略（英文）</Link>。
           </p>
         </section>
+
+        <JrEastPassExtras locale="zh-tw" part="hokkaido" />
 
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>購票</span>

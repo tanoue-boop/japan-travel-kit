@@ -29,6 +29,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import JrEastPassExtras from "../../../../components/JrEastPassExtras";
 
 // Thai edition of /guides/transport/jr-east-pass, as of 2026-12-03 (task jtk-20261203-TR03).
 // Same sections, tables, FAQ (9) and Klook CTAs as the English page, in the same order. Every
@@ -48,7 +49,9 @@ const H1 = TITLE;
 const DESC =
   "JR East Pass ใหม่ 5 วัน ¥35,000 / 10 วัน ¥50,000 แทนพาสโทโฮคุ นากาโนะ นีงาตะ";
 
-const CHECKED_ISO = "2026-12-07";
+// R02 (16 Dec 2026): coverage (✓/✗/extra), break-even and JR East-South Hokkaido tables from
+// components/JrEastPassExtras.tsx (same figures as the English page), opening answer and FAQ synced.
+const CHECKED_ISO = "2026-12-16";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const FIRST_READ = dateLabel("2026-11-03", LOCALE);
 const WIDE_CHECKED = dateLabel("2026-10-30", LOCALE);
@@ -146,7 +149,7 @@ const coverageRows = [
     note: "เป็นขบวนระบุที่นั่งทั้งขบวน จึงต้องรับตั๋วที่นั่งก่อนขึ้น หลังจากผ่านสถานีชินอาโอโมริ รถไฟ Hayabusa จะเข้าสู่เส้นทางของ JR Hokkaido ซึ่งใช้พาสไม่ได้",
   },
   {
-    service: "รถด่วนพิเศษ JR/Tobu: Nikko, SPACIA Nikko, Kinugawa, SPACIA Kinugawa",
+    service: "รถด่วนพิเศษ JR/Tobu: Nikko, Kinugawa, SPACIA Kinugawa",
     allowed: "✓ ใช้ได้",
     note: "ที่นั่งระบุที่นั่งชั้นปกติบนขบวนวิ่งตรงจากชินจูกุไปนิกโก้และคินุกาวะออนเซ็น ตามที่ข่าวประชาสัมพันธ์ของ JR East ระบุ รถบัส JR บางสายก็ใช้ได้ด้วย",
   },
@@ -304,24 +307,24 @@ const buySteps = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "JR East Pass ครอบคลุมอะไรบ้าง?",
+    a: "รถไฟ JR East ทุกขบวนในตู้ธรรมดา ทั้งที่นั่งจองและไม่จอง: ชินคันเซ็นโทโฮคุ (ถึงชินอาโอโมริ รวม Hayabusa) อาคิตะ ยามากาตะ โจเอ็ตสึ และโฮคุริคุ (ถึงโจเอ็ตสึเมียวโค), Narita Express และรถด่วนพิเศษ/รถธรรมดาของ JR East ทุกขบวน รวมถึง Tokyo Monorail, Aoimori, IGR, Sendai Airport Transit, Sanriku, Hokuetsu Express, Echigo Tokimeki (นาโอเอ็ตสึ–อาราอิ), รถด่วน JR–Tobu Nikko / Kinugawa / SPACIA Kinugawa และรถบัส JR ในพื้นที่ ไม่ครอบคลุมชินคันเซ็นโทไกโดและฮอกไกโด อิซุคิวโค ฟูจิคิว รถไฟใต้ดิน และรถบัสทางด่วน Green Car และ GranClass ต้องจ่ายเพิ่ม ตรวจสอบเมื่อ 16 ธันวาคม 2026",
+  },
+  {
     q: "JR East Pass ปี 2026 ราคาเท่าไหร่?",
-    a: "JR EAST PASS ใหม่ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน (เด็ก ¥17,500) หรือ ¥50,000 สำหรับ 10 วันติดต่อกัน (เด็ก ¥25,000) วางขายตั้งแต่ 14 มีนาคม 2026 แทนพาสพื้นที่โทโฮคุ (¥30,000 สำหรับ 5 วัน) และพาสพื้นที่นากาโนะ–นีงาตะ (¥27,000) ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ตรวจสอบเมื่อ 7 ธันวาคม 2026",
+    a: "JR EAST PASS ใหม่ราคา ¥35,000 สำหรับ 5 วันติดต่อกัน (เด็ก ¥17,500) หรือ ¥50,000 สำหรับ 10 วันติดต่อกัน (เด็ก ¥25,000) วางขายตั้งแต่ 14 มีนาคม 2026 แทนพาสพื้นที่โทโฮคุ (¥30,000 สำหรับ 5 วัน) และพาสพื้นที่นากาโนะ–นีงาตะ (¥27,000) ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ตรวจสอบเมื่อ 16 ธันวาคม 2026",
   },
   {
-    q: "JR East Pass คุ้มไหมเมื่อเทียบกับ JR Pass?",
-    a: "คุ้มค่าหากเที่ยวเฉพาะพื้นที่ทางเหนือของโตเกียว โตเกียว → เซ็นได → ชินอาโอโมริ แล้วกลับโตเกียว ซื้อตั๋วแยกรวม ¥40,780 พาส 5 วัน ¥35,000 จึงประหยัด ¥5,780 (ประหยัด ¥12,060 หากรวมค่าโดยสาร Narita Express ไปกลับ) แต่หากเดินทางไปกลับระหว่างโตเกียวกับเซ็นไดเท่านั้น (¥22,860) การซื้อพาสจะไม่คุ้มค่า JR Pass คุ้มกว่าก็ต่อเมื่อมีเกียวโตหรือโอซาก้าในเส้นทาง เพราะ JR East Pass ใช้กับชินคันเซ็นโทไกโดไม่ได้",
+    q: "JR East Pass คุ้มไหมสำหรับโตเกียว–อาโอโมริ?",
+    a: "คุ้มแบบเฉียดฉิว Hayabusa โตเกียว ⇄ ชินอาโอโมริไป-กลับ ซื้อตั๋วแยก ¥35,820 (เที่ยวละ ¥17,910) มากกว่าพาส 5 วัน ¥35,000 อยู่ ¥820 ถ้าแวะเซ็นไดระหว่างทาง ตั๋วรวม ¥40,780 พาสประหยัด ¥5,780 (¥12,060 หากรวม Narita Express ไป-กลับ) ส่วนไป-กลับโตเกียว ⇄ เซ็นได (¥22,860) นีงาตะ (¥21,560) หรือนากาโนะ (¥16,500) อย่างเดียวไม่คุ้ม JR Pass เหมาะเมื่อมีเกียวโตหรือโอซาก้าในเส้นทาง",
   },
   {
-    q: "JR East Pass ใช้กับ Hayabusa และ Narita Express ได้ไหม?",
-    a: "ได้ทั้งคู่ Hayabusa และ Komachi ใช้ได้ระหว่างโตเกียวถึงชินอาโอโมริ (เป็นขบวนระบุที่นั่งทั้งขบวน ต้องรับตั๋วที่นั่งก่อน) และ Narita Express เป็นรถด่วนพิเศษของ JR East ส่วนชินคันเซ็นฮอกไกโดช่วงหลังสถานีชินอาโอโมริและ GranClass ใช้ไม่ได้",
+    q: "JR East Pass กับ JR East-South Hokkaido Rail Pass อันไหนดีกว่า?",
+    a: "ถ้าข้ามไปฮาโกดาเตะหรือซัปโปโร เลือก JR East-South Hokkaido Rail Pass (¥40,000 ต่อเนื่อง 6 วัน): แค่โตเกียว ⇄ ชินฮาโกดาเตะโฮคุโตะไป-กลับก็ ¥48,000 และ JR East Pass ไปได้แค่ชินอาโอโมริ ถ้าอยู่แต่ในฮนชู JR East Pass ถูกกว่า ¥5,000 และยังใช้กับ Sanriku Railway, Hokuetsu Express และ Echigo Tokimeki ได้",
   },
   {
     q: "ซื้อ JR East Pass ได้ที่ไหน?",
     a: "ซื้อได้ที่เว็บไซต์ JR-EAST Train Reservation ของ JR East, JR EAST TRAVEL SERVICE CENTER ในพื้นที่พาส บางสถานี หรือผ่านบริษัทนำเที่ยวต่างประเทศที่ร่วมรายการและช่องทางอย่าง Klook ผู้ถือหนังสือเดินทางที่ไม่ใช่ของญี่ปุ่นซื้อได้ทุกคน รวมถึงชาวต่างชาติที่พำนักในญี่ปุ่น รับพาสด้วยหนังสือเดินทางฉบับจริง",
-  },
-  {
-    q: "ควรซื้อ JR East Pass แบบโทโฮคุ หรือแบบนากาโนะ นีงาตะ?",
-    a: "ทั้งสองแบบไม่มีขายแล้ว JR East เลิกขายพาสสำหรับแต่ละภูมิภาคทั้งสองแบบเมื่อ 13 มีนาคม 2026 และแทนด้วย JR EAST PASS ใบเดียวที่ใช้ได้กับ JR East ทุกสาย ตอนนี้ให้เลือกระหว่างแบบ 5 วัน (¥35,000) กับ 10 วัน (¥50,000)",
   },
 ];
 
@@ -426,7 +429,10 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR East Pass</strong> (JR EAST PASS) รุ่นใหม่ ราคา <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 และ ¥25,000) ตั้งแต่วันที่ 14 มีนาคม 2026 สามารถใช้พาสเพียงใบเดียวเดินทางด้วยรถไฟ JR East ทุกสายจากโตเกียวไปยังอาโอโมริ อากิตะ ยามากาตะ นีงาตะ และนากาโนะได้ พาสนี้มาแทน <strong>พาสพื้นที่โทโฮคุ ({OLD_TOHOKU}) และพาสพื้นที่นากาโนะ–นีงาตะ ({OLD_NAGANO})</strong> ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 ใช้ได้กับ JR East ทุกสายทั้งแบบระบุที่นั่งและไม่ระบุที่นั่งในตู้โดยสารชั้นปกติ ได้แก่ <strong>ชินคันเซ็นโทโฮคุ อากิตะ ยามากาตะ และโจเอ็ตสึ</strong> และ <strong>ชินคันเซ็นสายโฮคุริกุถึงโจเอ็ตสึเมียวโค</strong> (ไปคารุอิซาวะและนากาโนะได้ แต่ไปคานาซาวะไม่ได้) รวมถึง Narita Express, Tokyo Monorail และรถไฟของบริษัทพันธมิตร 6 สาย (ค่าโดยสารจากสนามบินนาริตะและสนามบินฮาเนดะเข้าโตเกียวโดยไม่ใช้พาส ดูได้ใน <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>คู่มือการเดินทางจากสนามบินเข้าโตเกียว (ภาษาอังกฤษ)</Link>) ใช้กับชินคันเซ็นโทไกโดและฮอกไกโดไม่ได้ โตเกียว → เซ็นได → ชินอาโอโมริ แล้วกลับโตเกียว ซื้อตั๋วแยกรวม <strong>{LOOP_TOTAL}</strong> พาส 5 วันจึงประหยัด {LOOP_SAVING} พาสนี้เหมาะสำหรับการเที่ยวภูมิภาคโทโฮคุและการเดินทางระยะไกล หากพักในโตเกียวและเที่ยวแบบไปเช้าเย็นกลับในภูมิภาคคันโต 3 วัน <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ราคา ¥16,000 ถูกกว่า ถ้าเที่ยวทั่วญี่ปุ่น เลือก JR Pass 7 วัน ¥53,000 ตรวจสอบเมื่อ {CHECKED}
+              <strong>JR East Pass</strong> ราคา <strong>{PASS_5}</strong> สำหรับ 5 วันติดต่อกัน หรือ <strong>{PASS_10}</strong> สำหรับ 10 วัน (เด็ก ¥17,500 / ¥25,000) ใช้ได้กับรถไฟ JR East ทุกขบวนในตู้ธรรมดา ไปได้ถึง <strong>ชินอาโอโมริ อาคิตะ ชินโจ นีงาตะ และโจเอ็ตสึเมียวโค</strong> ด้วยชินคันเซ็น (รวมคารุอิซาวะและนากาโนะ) ไปนิกโกและคินุงาวะออนเซ็นด้วยรถด่วน JR–Tobu และถึงมัตสึโมโตะ อิโต และโชชิที่ขอบแผนที่ <strong>ไม่ครอบคลุม</strong> ชินคันเซ็นโทไกโดและฮอกไกโด อิซุคิวโค ฟูจิคิว รถไฟใต้ดิน และรถบัสทางด่วน ส่วน Green Car ต้องจ่ายเพิ่ม คุ้มสำหรับโตเกียว ⇄ ชินอาโอโมริไป-กลับ (ตั๋ว ¥35,820) หรือวงโตเกียว → เซ็นได → ชินอาโอโมริ ({LOOP_TOTAL}) แต่ไม่คุ้มสำหรับโตเกียว ⇄ เซ็นได (¥22,860) หรือโตเกียว ⇄ นากาโนะ (¥16,500) ไป-กลับ ตรวจสอบเมื่อ {CHECKED}
+            </p>
+            <p className={styles.verdictText}>
+              ตั้งแต่ 14 มีนาคม 2026 เป็นพาสใบเดียวสำหรับพื้นที่ JR East ทั้งหมด มาแทน <strong>พาสพื้นที่โทโฮคุ ({OLD_TOHOKU}) และพาสพื้นที่นากาโนะ–นีงาตะ ({OLD_NAGANO})</strong> ซึ่งเลิกขายเมื่อ 13 มีนาคม 2026 รวม Narita Express และ Tokyo Monorail ด้วย (ค่าโดยสารจากสนามบินนาริตะและสนามบินฮาเนดะเข้าโตเกียวโดยไม่ใช้พาส ดูได้ใน <Link href="/guides/transport/tokyo-airport-transfer" hrefLang="en" style={textLink}>คู่มือการเดินทางจากสนามบินเข้าโตเกียว (ภาษาอังกฤษ)</Link>) พาสนี้เหมาะสำหรับการเที่ยวภูมิภาคโทโฮคุและการเดินทางระยะไกล หากพักในโตเกียวและเที่ยวแบบไปเช้าเย็นกลับในภูมิภาคคันโต 3 วัน <Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>JR Tokyo Wide Pass</Link> ราคา ¥16,000 ถูกกว่า ถ้าเที่ยวทั่วญี่ปุ่น เลือก JR Pass 7 วัน ¥53,000
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -440,6 +446,9 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
         </div>
 
         <EsimCtaTop />
+
+        <JrEastPassExtras locale="th" part="cover" />
+        <JrEastPassExtras locale="th" part="worth" />
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>ราคา</span>
@@ -609,6 +618,8 @@ export default function ThJrEastPassPage({ updated }: { updated: PageUpdated }) 
             JR EAST PASS ตรวจสอบเมื่อ {CHECKED} Tokyo Wide Pass จาก<Link href="/th/guides/transport/tokyo-wide-pass" style={textLink}>คู่มือ JR Tokyo Wide Pass</Link> ({WIDE_CHECKED}) ราคา JAPAN RAIL PASS จากตัวแทนจำหน่ายต่างประเทศตั้งแต่ 1 ตุลาคม 2026 จาก<Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={textLink}>คู่มือ JR Pass (ภาษาอังกฤษ)</Link>
           </p>
         </section>
+
+        <JrEastPassExtras locale="th" part="hokkaido" />
 
         <section className={styles.installSection}>
           <span className={styles.sectionLabel}>วิธีซื้อ</span>
