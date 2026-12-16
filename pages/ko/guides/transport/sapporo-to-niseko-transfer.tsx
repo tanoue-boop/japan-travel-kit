@@ -35,6 +35,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-04 (task jtk-20261204-TR01): same sections, three tables, FAQ (5) and Klook CTAs in the
@@ -348,6 +349,8 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             대부분의 스키 여행객에게는 예약제 스키 버스를 추천합니다. 삿포로역에서 히라후 지역 호텔 정류장까지 ¥6,000이며 스키는 짐칸에 싣습니다. 교통수단별 삿포로 출발 성인 편도 요금을 표로 정리했으며, 표의 첫 번째 교통수단을 추천합니다.
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="도착 직후 지도와 환승 앱을 쓰려면 데이터가 필요합니다:" />
           <SimpleTable
             head={["교통수단", "소요 시간", "편도 요금", "운행", "예약", "스키와 짐"]}
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}

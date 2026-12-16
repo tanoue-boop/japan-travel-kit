@@ -39,6 +39,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Mirrors the English page (/guides/transport/ic-cards-japan) section by section as of
 // 2026-12-08 (task jtk-20261208-TR01): same sections, tables, FAQ and Klook CTAs in the same
@@ -629,6 +630,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
             가격(PASMO ¥1,000, ICOCA와 TOICA ¥2,000), 그리고 보증금 없는 여행자용 카드가 있는지입니다. Suica와 PASMO에는
             있고, ICOCA에는 보증금이 들어 있는 여행자 디자인 카드가 있으며, TOICA에는 없습니다.
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="도착 직후 지도와 환승 앱을 쓰려면 데이터가 필요합니다:" />
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

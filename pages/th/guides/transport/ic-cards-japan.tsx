@@ -39,6 +39,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Mirrors the English page (/guides/transport/ic-cards-japan) section by section as of
 // 2026-12-08 (task jtk-20261208-TR01): same sections, tables, FAQ and Klook CTAs in the same
@@ -612,6 +613,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             ในแง่ของการใช้บริการรถไฟ บัตรทั้ง 4 ประเภทไม่แตกต่างกัน: Suica, PASMO, ICOCA และ TOICA ใช้ผ่านประตูตรวจตั๋วในเครือข่ายเดียวกันได้ทั่วประเทศ และบัตรทั่วไปมีเงินมัดจำ ¥500 กับค่าธรรมเนียมคืนบัตร ¥220 เท่ากัน สิ่งที่ต่างคือบริษัทที่ออกบัตรและพื้นที่หลัก ราคาเริ่มต้น (PASMO ¥1,000 ส่วน ICOCA และ TOICA ¥2,000) และมีหรือไม่มีบัตรสำหรับนักท่องเที่ยวแบบไม่ต้องวางเงินมัดจำ โดย Suica และ PASMO มีบัตรประเภทนี้ ICOCA มีบัตรลายพิเศษสำหรับนักท่องเที่ยว แต่ยังต้องวางเงินมัดจำ ส่วน TOICA ไม่มี
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="อินเทอร์เน็ตสำหรับใช้แผนที่และแอปค้นหาเส้นทางรถไฟทันทีที่ลงเครื่อง:" />
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

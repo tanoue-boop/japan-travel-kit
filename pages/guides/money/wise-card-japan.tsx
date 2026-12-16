@@ -9,6 +9,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_PRICING_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 
 // Tracked Wise links. pubref is this article's slug; the fees-page link deep-links
 // to Wise's own pricing page, the CTAs land on the localised home page.
@@ -470,6 +471,8 @@ export default function WiseCardJapanPage({ updated }: { updated: PageUpdated })
           <a href={WISE_URL} className={styles.verdictBtn} target="_blank" rel={WISE_REL} style={{ display: "inline-block", marginTop: "0.5rem" }}>
             Order a Wise card →
           </a>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="money-esim-h2" lead="After cash and cards, the next thing you need is mobile data:" />
         </section>
 
         {/* C01 (8 Dec 2026): the 7-Eleven / Seven Bank question as its own H2, answer first. */}

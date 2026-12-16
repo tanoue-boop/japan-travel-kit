@@ -7,6 +7,8 @@ import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { tippingTripPrep } from "../../../lib/klook-links";
 import { EsimCtaBottom } from "../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 
 const PLAIN_REL = "noopener noreferrer nofollow";
 
@@ -244,6 +246,9 @@ export default function TippingInJapanPage({ updated }: { updated: PageUpdated }
             <li><strong>Interpreters</strong>, on the same terms as guides.</li>
             <li><strong>Top luxury ryokan:</strong> a <em>kokorozuke</em> for the staff member who first serves tea in your room.</li>
           </ol>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="money-esim-h2" lead="After cash and cards, the next thing you need is mobile data:" />
+          <EsimQuickLine />
           <p className={styles.bodyText}>
             If you do give one, put the cash in an envelope (sold at convenience stores, stationery stores and 100 yen
             stores) and hand it over discreetly.

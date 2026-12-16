@@ -20,6 +20,8 @@ import {
   whereToStayTokyoAreas,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
+import EsimQuickLine from "../../../components/EsimQuickLine";
 
 /**
  * Trip to Tokyo cost. Added 9 Nov 2026 (task-jtk-20261109-02).
@@ -440,6 +442,9 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             <Link href="/guides/attractions/tokyo-7-day-itinerary">7-day Tokyo itinerary</Link>, and for what to
             book first, the <Link href="/guides/attractions/things-to-do-tokyo">things to do in Tokyo</Link> guide.
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="money-esim-h2" lead="After cash and cards, the next thing you need is mobile data:" />
+          <EsimQuickLine />
         </section>
 
         {/* Klook, all four bands, above the first H2 for a reader who has the number. */}

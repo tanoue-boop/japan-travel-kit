@@ -10,6 +10,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { wiseLink, WISE_REL, WISE_CARD_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 
 /** The one tracked Wise link on this page, placed after the "where do I get yen" answer. */
 const WISE_CARD_CTA = wiseLink("how-much-yen-to-bring-japan", WISE_CARD_URL);
@@ -582,6 +583,8 @@ export default function HowMuchYenToBringJapanPage({ updated }: { updated: PageU
             a budget and ¥35,000–¥56,000 if you eat out a lot. One 7-Eleven ATM withdrawal (up to ¥100,000)
             covers a whole week at every tier, so there is no need to carry it all from home.
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="money-esim-h2" lead="After cash and cards, the next thing you need is mobile data:" />
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

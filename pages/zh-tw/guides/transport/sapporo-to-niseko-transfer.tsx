@@ -35,6 +35,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-04 (task jtk-20261204-TR01): same sections, three tables, FAQ (5) and Klook CTAs in the
@@ -351,6 +352,8 @@ export default function ZhTwSapporoToNisekoTransferPage({ updated }: { updated: 
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             多數滑雪旅客適合需預約的滑雪巴士：從札幌站到 Hirafu 各飯店的巴士站 ¥6,000，雪具放在行李艙。下表為各交通方式從札幌出發的成人單程票價，最推薦表中第一項交通方式。
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="一抵達就要用地圖和轉乘 App，先準備好網路：" />
           <SimpleTable
             head={["交通方式", "所需時間", "單程票價", "班次", "預約", "雪具與行李"]}
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}

@@ -22,6 +22,7 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 
 /**
  * Answer-first pass, 28 Oct 2026.
@@ -974,6 +975,8 @@ export default function IcCardsJapanPage({ updated }: { updated: PageUpdated }) 
             price (PASMO ¥1,000; ICOCA and TOICA ¥2,000) and whether there is a no-deposit visitor version — Suica and
             PASMO have one, ICOCA has a visitor design with the deposit, TOICA has none.
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="Data for maps and train apps from the moment you land:" />
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>

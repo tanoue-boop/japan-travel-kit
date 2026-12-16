@@ -35,6 +35,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import WinterSkiSameDayCards from "../../../../components/WinterSkiSameDayCards";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Mirrors the English page (/guides/transport/sapporo-to-niseko-transfer) section by section as of
 // 2026-12-11 (task jtk-20261211-R07; first mirrored 2026-12-04, task jtk-20261204-TR01): same
@@ -348,6 +349,8 @@ export default function ThSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             นักสกีส่วนใหญ่ควรจองรถบัสสกี ราคา ¥6,000 จากสถานีซัปโปโรถึงจุดจอดตามโรงแรมใน Hirafu และใส่สกีไว้ใต้ท้องรถได้ ตารางด้านล่างแสดงค่าโดยสารผู้ใหญ่เที่ยวเดียวจากซัปโปโรของแต่ละวิธี โดยแนะนำวิธีแรกในตาราง
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="อินเทอร์เน็ตสำหรับใช้แผนที่และแอปค้นหาเส้นทางรถไฟทันทีที่ลงเครื่อง:" />
           <SimpleTable
             head={["วิธีเดินทาง", "เวลา", "ค่าโดยสารเที่ยวเดียว", "เที่ยวรถ", "การจอง", "สกีและกระเป๋า"]}
             rows={modeRows.map((r) => [r.mode, r.time, r.fare, r.runs, r.booking, r.skis])}

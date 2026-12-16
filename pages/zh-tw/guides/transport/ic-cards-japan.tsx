@@ -39,6 +39,7 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Mirrors the English page (/guides/transport/ic-cards-japan) section by section as of
 // 2026-12-08 (task jtk-20261208-TR01): same sections, tables, FAQ and Klook CTAs in the same
@@ -613,6 +614,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             搭車時沒有差別：Suica、PASMO、ICOCA 與 TOICA 都能在全國互通的交通 IC 卡區域刷卡進出站，一般卡的 ¥500 押金與 ¥220 退卡手續費也相同。不同的是發行公司與主要區域、新卡售價（PASMO ¥1,000；ICOCA 與 TOICA ¥2,000），以及是否有免押金的觀光客專用卡：Suica 與 PASMO 有，ICOCA 有含押金的觀光客限定款卡片，TOICA 沒有。
           </p>
+          {/* jtk-20261216-P01 (16 Dec 2026): Japan Wireless eSIM (JTK10) right after the first answer. */}
+          <ArrivalQuickBlock placement="transport-esim-h2" lead="一抵達就要用地圖和轉乘 App，先準備好網路：" />
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
