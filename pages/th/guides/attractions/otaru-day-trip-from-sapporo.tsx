@@ -579,7 +579,7 @@ export default function OtaruDayTripFromSapporoThPage({ updated }: { updated: Pa
             <div className={styles.whoForCard}>
               <p className={styles.whoForTitle}>จองรถบัสทัวร์ ถ้ามีกิจกรรมหิมะ</p>
               <p className={styles.whoForDesc}>
-                ลานสกีหรือสวนสนุกหิมะต้องมีบัตรลิฟต์สกี อุปกรณ์เช่า และการเดินทาง รายการทัวร์ขายทั้งสามอย่างในการจองเดียว สำหรับคนที่ไม่มีอุปกรณ์ จองแบบนี้ง่ายกว่าจัดเองทีละอย่าง และในเดือนกุมภาพันธ์ยังได้ช่วงเช้าในร่มหรือกิจกรรมก่อนบ่ายกลางแจ้งที่โอตารุ ทริปเทเนะ คิโรโระ และรุสุสึแบบวันเดียวเปรียบเทียบไว้ใน<Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en">คู่มือสกีวันเดียวจากซัปโปโร (ภาษาอังกฤษ)</Link>
+                ลานสกีหรือสวนสนุกหิมะต้องมีบัตรลิฟต์สกี อุปกรณ์เช่า และการเดินทาง รายการทัวร์ขายทั้งสามอย่างในการจองเดียว สำหรับคนที่ไม่มีอุปกรณ์ จองแบบนี้ง่ายกว่าจัดเองทีละอย่าง และในเดือนกุมภาพันธ์ยังได้ช่วงเช้าในร่มหรือกิจกรรมก่อนบ่ายกลางแจ้งที่โอตารุ ทริปเทเนะ คิโรโระ และรุสุสึแบบวันเดียวเปรียบเทียบไว้ใน<Link href="/th/guides/attractions/sapporo-ski-day-trip">คู่มือทัวร์สกีซัปโปโร</Link>
               </p>
             </div>
             <div className={styles.whoForCard}>
@@ -663,7 +663,7 @@ export default function OtaruDayTripFromSapporoThPage({ updated }: { updated: Pa
         <Related
           items={[
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "แผนเที่ยวซัปโปโร 3 วัน (ฤดูหนาว): เทศกาลหิมะ โอตารุ และสกี (ภาษาอังกฤษ)" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "สกีวันเดียวจากซัปโปโร 2026-27: เทเนะ คิโรโระ รุสุสึ (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sapporo-ski-day-trip", title: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ คิโรโระ รุสุทสึ" },
             { href: "/guides/attractions/furano-biei-tour", title: "ทัวร์ฟุราโนะและบิเอะจากซัปโปโร (2026): ไฟประดับฤดูหนาว (ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/hokkaido-rail-pass", title: "JR Hokkaido Rail Pass 2026: ราคา 5 วัน ¥22,000 คุ้มไหม" },
             { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "เที่ยวฮอกไกโด 7 วัน 2027: แผนรายวัน" },

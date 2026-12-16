@@ -618,7 +618,7 @@ export default function HokkaidoWinterToursThPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/furano-biei-tour", title: "ทัวร์ฟูราโนะและบิเอะจากซัปโปโร: ไฟประดับหน้าหนาว (ภาษาอังกฤษ)" },
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "เที่ยวโอตารุไปเช้าเย็นกลับจากซัปโปโร (2027) (ภาษาอังกฤษ)" },
             { href: "/th/guides/attractions/sapporo-snow-festival-tours", title: "เทศกาลหิมะซัปโปโร 2027" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "เล่นสกีไปเช้าเย็นกลับจากซัปโปโร 2026-27 (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sapporo-ski-day-trip", title: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ คิโรโระ รุสุทสึ" },
             { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "แผนเที่ยวฮอกไกโด 7 วัน" },
             { href: "/th/guides/attractions/japan-winter-itinerary", title: "แผนเที่ยวญี่ปุ่นหน้าหนาว" },
             { href: "/guides/attractions", title: "ที่เที่ยวอื่น ๆ ในญี่ปุ่น → (ภาษาอังกฤษ)" },

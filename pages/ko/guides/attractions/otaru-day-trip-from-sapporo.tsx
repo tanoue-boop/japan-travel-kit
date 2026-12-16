@@ -579,7 +579,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
             <div className={styles.whoForCard}>
               <p className={styles.whoForTitle}>눈 일정이 들어가면 버스 투어</p>
               <p className={styles.whoForDesc}>
-                스키장이나 스노 파크에는 리프트권, 렌털, 이동이 필요하고, 투어 상품은 이 셋을 한 번에 예약할 수 있습니다. 장비가 없는 여행자라면 직접 하나씩 준비하는 것보다 수월하고, 2월에는 야외 위주인 오타루 오후 일정 앞에 실내 또는 액티비티 오전 일정을 넣을 수 있습니다. 테이네, 키로로, 루스쓰를 따로 하루 다녀오는 방법은 <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en">삿포로 스키 당일 여행(영어)</Link>에서 비교합니다.
+                스키장이나 스노 파크에는 리프트권, 렌털, 이동이 필요하고, 투어 상품은 이 셋을 한 번에 예약할 수 있습니다. 장비가 없는 여행자라면 직접 하나씩 준비하는 것보다 수월하고, 2월에는 야외 위주인 오타루 오후 일정 앞에 실내 또는 액티비티 오전 일정을 넣을 수 있습니다. 테이네, 키로로, 루스쓰를 따로 하루 다녀오는 방법은 <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link>에서 비교합니다.
               </p>
             </div>
             <div className={styles.whoForCard}>
@@ -663,7 +663,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
         <Related
           items={[
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "삿포로 3일 일정(겨울): 눈축제, 오타루, 스키 (영어)" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일 여행 2026-27: 테이네, 키로로, 루스쓰 투어 (영어)" },
+            { href: "/ko/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키장 당일치기 2026-27: 데이네, 키로로, 루스츠 투어" },
             { href: "/guides/attractions/furano-biei-tour", title: "삿포로 출발 후라노·비에이 당일 투어(2026): 겨울 야간 조명 (영어)" },
             { href: "/ko/guides/transport/hokkaido-rail-pass", title: "JR 홋카이도 레일패스 2026: 5일 ¥22,000, 가격과 이득 여부" },
             { href: "/ko/guides/attractions/hokkaido-7-day-itinerary", title: "홋카이도 7일 여행(2027): 일자별 일정과 패스 계산" },

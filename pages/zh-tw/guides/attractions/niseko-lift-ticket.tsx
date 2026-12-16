@@ -273,7 +273,7 @@ export default function ZhTwNisekoLiftTicketPage({ updated }: { updated: PageUpd
           滑雪課程與四大區域，請見 <Link href="/zh-tw/guides/attractions/niseko-ski-tours" style={linkStyle}>二世谷滑雪</Link>與{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>日本滑雪行程（英文）</Link>。北海道其他冬季行程，請見{" "}
           <Link href="/zh-tw/guides/attractions/hokkaido-winter-tours" style={linkStyle}>北海道冬季一日遊</Link>與{" "}
-          <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={linkStyle}>札幌出發滑雪一日遊（英文）</Link>。出發前請參考{" "}
+          <Link href="/zh-tw/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>札幌出發滑雪一日遊</Link>。出發前請參考{" "}
           <Link href="/zh-tw/guides/money/japan-ski-travel-insurance" style={linkStyle}>日本滑雪旅遊保險</Link>。
         </p>
       }

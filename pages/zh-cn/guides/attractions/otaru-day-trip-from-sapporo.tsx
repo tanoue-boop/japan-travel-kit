@@ -579,7 +579,7 @@ export default function OtaruDayTripFromSapporoZhCnPage({ updated }: { updated: 
             <div className={styles.whoForCard}>
               <p className={styles.whoForTitle}>行程有雪地活动就订巴士团</p>
               <p className={styles.whoForDesc}>
-                滑雪场或雪地乐园需要缆车票、租借和交通，行程一次就能订好这三样。没有带装备的游客，比自己一样一样安排省事；在 2 月，也能在以户外为主的小樽下午之前，加上一个室内或活动型的上午。手稻、Kiroro、留寿都各自一日游的比较，请看<Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en">札幌滑雪一日游（英文）</Link>。
+                滑雪场或雪地乐园需要缆车票、租借和交通，行程一次就能订好这三样。没有带装备的游客，比自己一样一样安排省事；在 2 月，也能在以户外为主的小樽下午之前，加上一个室内或活动型的上午。手稻、Kiroro、留寿都各自一日游的比较，请看<Link href="/zh-cn/guides/attractions/sapporo-ski-day-trip">札幌滑雪一日游攻略</Link>。
               </p>
             </div>
             <div className={styles.whoForCard}>
@@ -663,7 +663,7 @@ export default function OtaruDayTripFromSapporoZhCnPage({ updated }: { updated: 
         <Related
           items={[
             { href: "/guides/attractions/sapporo-3-day-itinerary", title: "札幌 3 日行程（冬季）：雪祭、小樽与滑雪（英文）" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日游 2026-27：手稻、Kiroro、留寿都（英文）" },
+            { href: "/zh-cn/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日游 2026-27：手稻、喜乐乐、留寿都" },
             { href: "/guides/attractions/furano-biei-tour", title: "札幌出发富良野与美瑛一日游（2026）：冬季亮灯（英文）" },
             { href: "/zh-cn/guides/transport/hokkaido-rail-pass", title: "JR 北海道铁路周游券 2026：5 日 ¥22,000，价格与是否划算" },
             { href: "/zh-cn/guides/attractions/hokkaido-7-day-itinerary", title: "北海道7日游（2027）：每日路线与周游券算法" },

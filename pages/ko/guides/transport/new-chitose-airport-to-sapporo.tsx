@@ -412,8 +412,8 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
               홋카이도 7일 일정
             </Link>
             에 정리했습니다. 삿포로 호텔에서 출발하는 스키 당일치기는{" "}
-            <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>
-              삿포로 스키 당일치기(영어)
+            <Link href="/ko/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>
+              삿포로 스키장 당일치기
             </Link>
             , 캐리어를 들고 다니지 않고 먼저 보내려면{" "}
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
@@ -436,7 +436,7 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
             { href: "/ko/guides/transport/hokkaido-rail-pass", title: "홋카이도 레일패스(2026): 가격과 이득인 경우" },
             { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "삿포로 눈축제 투어" },
             { href: "/ko/guides/attractions/hokkaido-7-day-itinerary", title: "홋카이도 7일 일정" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일치기(영어)" },
+            { href: "/ko/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키장 당일치기" },
             { href: "/guides/transport/japan-luggage-delivery", title: "일본 수하물 배송(영어)" },
             { href: "/ko", title: "한국어 가이드 전체 보기 →" },
           ]}

@@ -334,7 +334,7 @@ const copy: SkiInsuranceCopy = {
         스키가 아니라 눈놀이라면{" "}
         <Link href="/ko/guides/attractions/tokyo-snow-day-trip" style={L}>도쿄 출발 눈 당일치기</Link> 가이드를 보세요. 삿포로에
         머문다면{" "}
-        <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={L}>삿포로 스키 당일치기(영어)</Link> 가이드에서
+        <Link href="/ko/guides/attractions/sapporo-ski-day-trip" style={L}>삿포로 스키장 당일치기</Link> 가이드에서
         테이네, 키로로, 루스츠를 비교했습니다.
       </>,
     ],
@@ -444,7 +444,7 @@ const copy: SkiInsuranceCopy = {
     plan: (
       <>
         여행 계획은 <Link href="/ko/guides/attractions/niseko-ski-tours">니세코 스키 투어</Link>,{" "}
-        <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en">삿포로 스키 당일치기(영어)</Link>,{" "}
+        <Link href="/ko/guides/attractions/sapporo-ski-day-trip">삿포로 스키장 당일치기</Link>,{" "}
         <Link href="/ko/guides/attractions/hokkaido-7-day-itinerary">홋카이도 7일 일정</Link> 가이드를 참고하세요. 출처: SafetyWing
         FAQ(https://safetywing.com/nomad-insurance/faq), 니세코 룰(https://www.niseko.ne.jp/en/niseko-rules/),
         JNTO({JNTO_MEDICAL_URL}). 최종 확인: {LAST}.
@@ -663,7 +663,7 @@ const copy: SkiInsuranceCopy = {
   ],
   faq,
   related: [
-    { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일치기 2026-27: 테이네, 키로로, 루스츠 투어(영어)" },
+    { href: "/ko/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키장 당일치기 2026-27: 데이네, 키로로, 루스츠 투어" },
     { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어: 이동편, 강습, 4개 구역" },
     { href: "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "도쿄에서 갈라 유자와: 신칸센 직행, 시간과 요금" },
     { href: "/ko/guides/attractions/hokkaido-7-day-itinerary", title: "홋카이도 7일 일정" },

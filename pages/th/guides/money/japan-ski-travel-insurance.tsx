@@ -274,7 +274,7 @@ const copy: SkiInsuranceCopy = {
         มีเงื่อนไข 3 ข้อที่มักพลาด และทั้ง 3 ข้ออยู่ในถ้อยคำของบริษัทประกันเอง ไม่ใช่ความเห็นของผู้รีวิว <strong>อยู่ในเส้นทางที่กำหนด</strong>: รายการของ SafetyWing เขียนว่าสกีและสโนว์บอร์ด “ไม่คุ้มครองนอกเส้นทางที่กำหนด” <strong>สวมหมวกกันน็อก</strong>: กรมธรรม์กำหนดให้สวมอุปกรณ์ป้องกันที่เหมาะสม เช่น หมวกกันน็อก ตามที่กีฬานั้นกำหนด และไม่คุ้มครองอุบัติเหตุที่ไม่ได้ใช้อุปกรณ์ป้องกันที่เหมาะสม <strong>ทำตามคำแนะนำในพื้นที่</strong>: รายการที่คุ้มครองยกเว้นการเล่นสกี “ที่ฝ่าฝืนคำแนะนำของโรงเรียนสอนสกีหรือหน่วยงานที่มีอำนาจในพื้นที่” ซึ่งในญี่ปุ่นหมายถึงระบบหน่วยลาดตระเวนและประตูทางออก ไม่ใช่ความประมาทแบบกว้าง ๆ
       </>,
       <>
-        ในทางปฏิบัติ เงื่อนไขข้อที่ 3 สำคัญที่สุด เพราะลานสกีในญี่ปุ่นเผยแพร่กฎของตัวเองและเปิดปิดประตูทางออกเป็นรายวัน การลอดเชือกกั้นเขตที่นิเซโกะไม่ใช่เรื่องที่ต้องตีความซึ่งเจ้าหน้าที่พิจารณาเคลมอาจตัดสินให้คุณ แต่เป็นการทำผิดกฎที่ลานสกีเผยแพร่ไว้ และข้อยกเว้นนี้เขียนไว้สำหรับกรณีแบบนี้โดยตรง ความคุ้มครองสำหรับทั้งทริปอยู่ในคู่มือ <Link href="/th/guides/money/best-travel-insurance-japan" style={L}>ประกันเดินทางที่ดีที่สุดสำหรับญี่ปุ่น</Link> ส่วนเรื่องว่าญี่ปุ่นบังคับให้มีประกันหรือไม่ อยู่ในหน้า <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>ข้อกำหนดประกันเดินทางญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าจะไปจากโตเกียวแบบวันเดียว ดูคู่มือ <Link href="/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>GALA Yuzawa จากโตเกียว</Link> หรือถ้าอยากเล่นหิมะมากกว่าเล่นสกี ดูคู่มือ <Link href="/th/guides/attractions/tokyo-snow-day-trip" style={L}>เที่ยวหิมะวันเดียวจากโตเกียว</Link> ถ้าพักที่ซัปโปโร คู่มือ <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={L}>ทริปสกีวันเดียวจากซัปโปโร (ภาษาอังกฤษ)</Link> เปรียบเทียบเทเนะ คิโรโระ และรุสุทสึไว้
+        ในทางปฏิบัติ เงื่อนไขข้อที่ 3 สำคัญที่สุด เพราะลานสกีในญี่ปุ่นเผยแพร่กฎของตัวเองและเปิดปิดประตูทางออกเป็นรายวัน การลอดเชือกกั้นเขตที่นิเซโกะไม่ใช่เรื่องที่ต้องตีความซึ่งเจ้าหน้าที่พิจารณาเคลมอาจตัดสินให้คุณ แต่เป็นการทำผิดกฎที่ลานสกีเผยแพร่ไว้ และข้อยกเว้นนี้เขียนไว้สำหรับกรณีแบบนี้โดยตรง ความคุ้มครองสำหรับทั้งทริปอยู่ในคู่มือ <Link href="/th/guides/money/best-travel-insurance-japan" style={L}>ประกันเดินทางที่ดีที่สุดสำหรับญี่ปุ่น</Link> ส่วนเรื่องว่าญี่ปุ่นบังคับให้มีประกันหรือไม่ อยู่ในหน้า <Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>ข้อกำหนดประกันเดินทางญี่ปุ่น (ภาษาอังกฤษ)</Link> ถ้าจะไปจากโตเกียวแบบวันเดียว ดูคู่มือ <Link href="/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>GALA Yuzawa จากโตเกียว</Link> หรือถ้าอยากเล่นหิมะมากกว่าเล่นสกี ดูคู่มือ <Link href="/th/guides/attractions/tokyo-snow-day-trip" style={L}>เที่ยวหิมะวันเดียวจากโตเกียว</Link> ถ้าพักที่ซัปโปโร คู่มือ <Link href="/th/guides/attractions/sapporo-ski-day-trip" style={L}>ทัวร์สกีซัปโปโร</Link> เปรียบเทียบเทเนะ คิโรโระ และรุสุทสึไว้
       </>,
     ],
   },
@@ -352,7 +352,7 @@ const copy: SkiInsuranceCopy = {
     plan: (
       <>
         วางแผนทริปด้วยคู่มือ <Link href="/th/guides/attractions/niseko-ski-tours">เล่นสกีนิเซโกะ</Link>{" "}
-        <Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en">ทริปสกีวันเดียวจากซัปโปโร (ภาษาอังกฤษ)</Link> และ{" "}
+        <Link href="/th/guides/attractions/sapporo-ski-day-trip">ทัวร์สกีซัปโปโร</Link> และ{" "}
         <Link href="/th/guides/attractions/hokkaido-7-day-itinerary">เที่ยวฮอกไกโด 7 วัน</Link> แหล่งข้อมูล: FAQ ของ SafetyWing (https://safetywing.com/nomad-insurance/faq) กฎนิเซโกะ (https://www.niseko.ne.jp/en/niseko-rules/) และ JNTO ({JNTO_MEDICAL_URL}) ตรวจสอบล่าสุด: {LAST}
       </>
     ),
@@ -519,7 +519,7 @@ const copy: SkiInsuranceCopy = {
   ],
   faq,
   related: [
-    { href: "/guides/attractions/sapporo-ski-day-trip", title: "ทริปสกีวันเดียวจากซัปโปโร 2026-27: ทัวร์เทเนะ คิโรโระ และรุสุทสึ (ภาษาอังกฤษ)" },
+    { href: "/th/guides/attractions/sapporo-ski-day-trip", title: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ คิโรโระ รุสุทสึ" },
     { href: "/th/guides/attractions/niseko-ski-tours", title: "เล่นสกีนิเซโกะ 2027: รถรับส่ง คลาสเรียน และพื้นที่ทั้ง 4 แห่ง" },
     { href: "/th/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "GALA Yuzawa จากโตเกียว 2026-27: ชินคันเซ็นตรง เวลา และค่าโดยสาร" },
     { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "เที่ยวฮอกไกโด 7 วัน หน้าหนาว 2026–27" },

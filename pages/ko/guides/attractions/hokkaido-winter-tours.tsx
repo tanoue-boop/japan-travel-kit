@@ -617,7 +617,7 @@ export default function HokkaidoWinterToursKoPage({ updated }: { updated: PageUp
             { href: "/guides/attractions/furano-biei-tour", title: "삿포로 출발 후라노·비에이 당일 투어: 겨울 야간 조명 (영어)" },
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "삿포로 출발 오타루 당일 여행(2027) (영어)" },
             { href: "/ko/guides/attractions/sapporo-snow-festival-tours", title: "2027 삿포로 눈축제 기간·일정: 2월 4~11일, 입장 무료" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일 여행 2026-27 (영어)" },
+            { href: "/ko/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키장 당일치기 2026-27" },
             { href: "/ko/guides/attractions/hokkaido-7-day-itinerary", title: "홋카이도 7일 여행: 일자별 추천 일정" },
             { href: "/ko/guides/attractions/japan-winter-itinerary", title: "일본 겨울 여행 일정" },
             { href: "/guides/attractions", title: "일본의 다른 볼거리 → (영어)" },

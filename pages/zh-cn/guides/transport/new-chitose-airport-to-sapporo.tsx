@@ -392,8 +392,8 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
               北海道 7 日游
             </Link>
             。从札幌酒店出发的滑雪一日游请看
-            <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>
-              札幌滑雪一日游（英文）
+            <Link href="/zh-cn/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>
+              札幌滑雪一日游
             </Link>
             ；想把行李箱先寄走、不用一路拖着，请看
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
@@ -420,7 +420,7 @@ export default function ZhCnNewChitoseAirportToSapporoPage({ updated }: { update
             { href: "/zh-cn/guides/transport/hokkaido-rail-pass", title: "北海道铁路周游券（2026）：价格与是否划算" },
             { href: "/zh-cn/guides/attractions/sapporo-snow-festival-tours", title: "札幌雪祭" },
             { href: "/zh-cn/guides/attractions/hokkaido-7-day-itinerary", title: "北海道 7 日游" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日游（英文）" },
+            { href: "/zh-cn/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日游" },
             { href: "/guides/transport/japan-luggage-delivery", title: "日本行李寄送（英文）" },
             { href: "/zh-cn", title: "简体中文版全部攻略 →" },
           ]}

@@ -391,8 +391,8 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
               เที่ยวฮอกไกโด 7 วัน
             </Link>{" "}
             ถ้าจะไปเล่นสกีแบบไปกลับจากโรงแรมในซัปโปโร ดู{" "}
-            <Link href="/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>
-              ทริปสกีหนึ่งวันจากซัปโปโร (ภาษาอังกฤษ)
+            <Link href="/th/guides/attractions/sapporo-ski-day-trip" style={linkStyle}>
+              ทัวร์สกีซัปโปโรแบบไปเช้าเย็นกลับ
             </Link>{" "}
             และถ้าอยากส่งกระเป๋าล่วงหน้าแทนการลากไปเอง ดู{" "}
             <Link href="/guides/transport/japan-luggage-delivery" style={linkStyle}>
@@ -414,7 +414,7 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
             { href: "/th/guides/transport/hokkaido-rail-pass", title: "Hokkaido Rail Pass (2026): ราคาและคุ้มไหม" },
             { href: "/th/guides/attractions/sapporo-snow-festival-tours", title: "เทศกาลหิมะซัปโปโร" },
             { href: "/th/guides/attractions/hokkaido-7-day-itinerary", title: "เที่ยวฮอกไกโด 7 วัน" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "ทริปสกีหนึ่งวันจากซัปโปโร (ภาษาอังกฤษ)" },
+            { href: "/th/guides/attractions/sapporo-ski-day-trip", title: "ทัวร์สกีซัปโปโรแบบไปเช้าเย็นกลับ" },
             { href: "/guides/transport/japan-luggage-delivery", title: "บริการส่งกระเป๋าในญี่ปุ่น (ภาษาอังกฤษ)" },
             { href: "/th", title: "คู่มือภาษาไทยทั้งหมด →" },
           ]}

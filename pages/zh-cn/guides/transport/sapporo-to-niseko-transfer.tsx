@@ -478,7 +478,7 @@ export default function ZhCnSapporoToNisekoTransferPage({ updated }: { updated: 
             { href: "/zh-cn/guides/attractions/niseko-lift-ticket", title: "二世谷缆车票 2026-27：全山通票与单一雪场通票对比" },
             { href: "/guides/attractions/where-to-stay-in-niseko", title: "二世谷住宿区域（英文）" },
             { href: "/zh-cn/guides/attractions/niseko-ski-tours", title: "二世谷滑雪" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌出发滑雪一日游（英文）" },
+            { href: "/zh-cn/guides/attractions/sapporo-ski-day-trip", title: "札幌出发滑雪一日游" },
             { href: "/zh-cn/guides/transport/new-chitose-airport-to-sapporo", title: "新千岁机场到札幌：JR 与巴士比较" },
             { href: "/zh-cn/guides/money/japan-ski-travel-insurance", title: "日本滑雪旅游保险" },
             { href: "/guides/attractions/japan-ski-trip-itinerary", title: "日本滑雪行程（英文）" },

@@ -1325,6 +1325,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน",
     thLabel: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
   },
+  // Added 2026-12-17 (task jtk-20261217-TR03): the Sapporo ski day trip (Teine 40 min, Kiroro, Rusutsu;
+  // Klook ski day packages from Sapporo). Titles lead with each market's phrasing: 삿포로 스키장 당일치기
+  // (Naver / Google Korea), 札幌 滑雪一日遊 (Taiwan / Hong Kong), 札幌 滑雪一日游 (Singapore / Malaysia) and
+  // ทัวร์สกีซัปโปโร (Thailand).
+  {
+    en: "/guides/attractions/sapporo-ski-day-trip",
+    zhTw: "/zh-tw/guides/attractions/sapporo-ski-day-trip",
+    zhTitle: "札幌滑雪一日遊 2026-27：手稻 40 分鐘、喜樂樂、留壽都",
+    zhLabel: "札幌滑雪一日遊",
+    zhCn: "/zh-cn/guides/attractions/sapporo-ski-day-trip",
+    zhCnTitle: "札幌滑雪一日游 2026-27：手稻 40 分钟、喜乐乐、留寿都",
+    zhCnLabel: "札幌滑雪一日游",
+    ko: "/ko/guides/attractions/sapporo-ski-day-trip",
+    koTitle: "삿포로 스키장 당일치기 2026-27: 데이네 40분, 키로로, 루스츠",
+    koLabel: "삿포로 스키장 당일치기",
+    th: "/th/guides/attractions/sapporo-ski-day-trip",
+    thTitle: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ 40 นาที คิโรโระ รุสุทสึ",
+    thLabel: "ทัวร์สกีซัปโปโร",
+  },
   // Added 2026-12-17 (task jtk-20261217-TR02): best travel card for Japan (English page 2,778 GSC
   // impressions and 23 clicks in 28 days, the most-shown untranslated page; Wise partner links). Titles
   // lead with each market's search phrasing: 일본 여행 카드 추천 (Naver / Google Korea), 日本旅遊 信用卡

@@ -740,6 +740,15 @@ const SEARCH_TERMS = {
   // Added 2026-12-15 (TR01): each market's phrasing for ski travel insurance — 일본 스키 여행자보험
   // (Naver / Google Korea), 日本滑雪 旅遊保險 (Taiwan / Hong Kong), 日本滑雪 旅游保险 (Singapore /
   // Malaysia) and ประกันเดินทาง เล่นสกี ญี่ปุ่น (Thailand).
+  // Added 2026-12-17 (TR03): each market's phrasing for a ski day trip from Sapporo — 삿포로 스키장
+  // 당일치기 (Naver / Google Korea), 札幌 滑雪一日遊 (Taiwan / Hong Kong), 札幌 滑雪一日游 (Singapore /
+  // Malaysia) and ทัวร์สกีซัปโปโร (Thailand).
+  "/guides/attractions/sapporo-ski-day-trip": {
+    "zh-tw": "札幌滑雪一日遊",
+    "zh-cn": "札幌滑雪一日游",
+    ko: "삿포로 스키장 당일치기",
+    th: "ทัวร์สกีซัปโปโร",
+  },
   // Added 2026-12-17 (TR02): each market's phrasing for a travel card for Japan — 일본 여행 카드 추천
   // (Naver / Google Korea), 日本旅遊 信用卡 推薦 (Taiwan / Hong Kong), 日本旅游 银行卡 推荐 (Singapore /
   // Malaysia) and บัตรเที่ยวญี่ปุ่น บัตรไหนดี (Thailand).

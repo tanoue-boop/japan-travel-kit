@@ -24,6 +24,7 @@ import {
   teineSharedBusTransfer,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Sapporo ski day trip. Added 10 Nov 2026 (task-jtk-20261110-02). niseko-ski-tours is the
@@ -168,6 +169,7 @@ export default function SapporoSkiDayTripPage({ updated }: { updated: PageUpdate
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

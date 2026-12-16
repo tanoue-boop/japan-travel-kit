@@ -123,6 +123,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/attractions/tokyo-snow-day-trip",
       "/zh-tw/guides/attractions/shirakawago-winter-light-up",
       "/zh-tw/guides/attractions/hokkaido-winter-tours",
+      "/zh-tw/guides/attractions/sapporo-ski-day-trip",
       "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
       "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo",
     ],
@@ -258,6 +259,8 @@ const BLURBS: Record<string, string> = {
     "旭山動物園一日遊攻略：門票成人 ¥1,000、國中生以下免費，冬季 10:30–15:30 開放（2026 年 11 月 11 日至 12 月 29 日、2027 年 1 月 2 日至 4 月 7 日，2 月 5–7 日夜間開放至 20:30）。札幌搭 JR 到旭川約 1 小時 30 分再轉巴士約 40 分鐘的交通方式，以及札幌出發、搭配美瑛青池的巴士行程。",
   "/zh-tw/guides/attractions/hokkaido-winter-tours":
     "札幌出發的 6 種冬季一日遊比較：旭山動物園企鵝散步（12 月下旬至 3 月中旬）與美瑛青池點燈、小樽、余市、滑雪與支笏湖冰濤祭，附跟團與搭 JR 比較及 2027 年冬季活動日期。",
+  "/zh-tw/guides/attractions/sapporo-ski-day-trip":
+    "札幌滑雪一日遊攻略：札幌手稻距市中心開車約 40 分鐘（2026 年 11 月 22 日開放），喜樂樂（Kiroro）與留壽都 11 月 28 日開放。手稻 1 日纜車票售票櫃檯 ¥9,800／線上購票 ¥8,800，附夜間滑雪、雪季日期與札幌出發行程比較。",
   "/zh-tw/guides/transport/new-chitose-airport-to-sapporo":
     "新千歲機場到札幌：JR 快速 Airport 37 分鐘 ¥1,230、末班車 23:21，機場巴士約 70 分鐘 ¥1,500、停靠薄野與大通。12 月 11 日起的巴士新路線、千歲計程車的冬季與夜間加成，以及 JR Pass 與北海道鐵路周遊券是否划算。",
   "/zh-tw/guides/transport/osaka-airport-transfer":

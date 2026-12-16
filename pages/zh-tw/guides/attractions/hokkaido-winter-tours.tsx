@@ -615,7 +615,7 @@ export default function HokkaidoWinterToursZhTwPage({ updated }: { updated: Page
             { href: "/guides/attractions/furano-biei-tour", title: "札幌出發富良野美瑛一日遊：冬季點燈（英文）" },
             { href: "/guides/attractions/otaru-day-trip-from-sapporo", title: "札幌出發小樽一日遊（2027）（英文）" },
             { href: "/zh-tw/guides/attractions/sapporo-snow-festival-tours", title: "2027 札幌雪祭" },
-            { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日遊 2026-27（英文）" },
+            { href: "/zh-tw/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日遊 2026-27" },
             { href: "/zh-tw/guides/attractions/hokkaido-7-day-itinerary", title: "北海道 7 天行程" },
             { href: "/zh-tw/guides/attractions/japan-winter-itinerary", title: "日本冬季行程" },
             { href: "/zh-tw/guides/attractions", title: "更多日本景點 →" },

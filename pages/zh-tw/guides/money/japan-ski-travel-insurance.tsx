@@ -269,7 +269,7 @@ const copy: SkiInsuranceCopy = {
         有三個容易忽略的條件，而且三個都寫在保險公司自己的條款中，不是評論者的意見。<strong>正規雪道</strong>：SafetyWing 的清單寫明雙板與單板滑雪「雪道外不保」。<strong>配戴安全帽</strong>：其條款要求依活動需要配戴安全帽等適當的安全裝備，未使用適當安全裝備的事故除外。<strong>不違反當地指示</strong>：承保清單將「違反當地滑雪學校或當地主管機關指示」的滑雪除外，在日本指的就是巡邏隊與閘門制度，而不是模糊的「魯莽」概念。
       </>,
       <>
-        實際上起作用的是第三個條件，因為日本的雪場會公布規則，並每天開關閘門。在二世谷鑽過圍繩，不是理賠人員可能站在您這邊的模糊判斷，而是有紀錄的違反雪場公布規則的行為，這項除外條款正是為此而寫。整趟旅程的保障，請看<Link href="/zh-tw/guides/money/best-travel-insurance-japan" style={L}>日本旅遊保險推薦指南</Link>；日本是否要求投保旅遊保險，請看<Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>日本旅遊保險規定（英文）</Link>。從東京當天來回的話，請看<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>東京到 GALA 湯澤</Link>指南；若是玩雪而不是滑雪，請看<Link href="/zh-tw/guides/attractions/tokyo-snow-day-trip" style={L}>東京出發玩雪一日遊</Link>指南。住在札幌的話，<Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en" style={L}>札幌滑雪一日遊（英文）</Link>指南比較了手稻 Teine、喜樂樂 Kiroro 與留壽都 Rusutsu。
+        實際上起作用的是第三個條件，因為日本的雪場會公布規則，並每天開關閘門。在二世谷鑽過圍繩，不是理賠人員可能站在您這邊的模糊判斷，而是有紀錄的違反雪場公布規則的行為，這項除外條款正是為此而寫。整趟旅程的保障，請看<Link href="/zh-tw/guides/money/best-travel-insurance-japan" style={L}>日本旅遊保險推薦指南</Link>；日本是否要求投保旅遊保險，請看<Link href="/guides/money/japan-travel-insurance" hrefLang="en" style={L}>日本旅遊保險規定（英文）</Link>。從東京當天來回的話，請看<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo" style={L}>東京到 GALA 湯澤</Link>指南；若是玩雪而不是滑雪，請看<Link href="/zh-tw/guides/attractions/tokyo-snow-day-trip" style={L}>東京出發玩雪一日遊</Link>指南。住在札幌的話，<Link href="/zh-tw/guides/attractions/sapporo-ski-day-trip" style={L}>札幌滑雪一日遊</Link>指南比較了手稻 Teine、喜樂樂 Kiroro 與留壽都 Rusutsu。
       </>,
     ],
   },
@@ -346,7 +346,7 @@ const copy: SkiInsuranceCopy = {
     ],
     plan: (
       <>
-        安排行程請參考<Link href="/zh-tw/guides/attractions/niseko-ski-tours">二世谷滑雪指南</Link>、<Link href="/guides/attractions/sapporo-ski-day-trip" hrefLang="en">札幌滑雪一日遊（英文）</Link>與<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 天行程</Link>指南。來源：SafetyWing FAQ（https://safetywing.com/nomad-insurance/faq）、二世谷規則（https://www.niseko.ne.jp/en/niseko-rules/）與 JNTO（{JNTO_MEDICAL_URL}）。最後確認：{LAST}。
+        安排行程請參考<Link href="/zh-tw/guides/attractions/niseko-ski-tours">二世谷滑雪指南</Link>、<Link href="/zh-tw/guides/attractions/sapporo-ski-day-trip">札幌滑雪一日遊</Link>與<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 天行程</Link>指南。來源：SafetyWing FAQ（https://safetywing.com/nomad-insurance/faq）、二世谷規則（https://www.niseko.ne.jp/en/niseko-rules/）與 JNTO（{JNTO_MEDICAL_URL}）。最後確認：{LAST}。
       </>
     ),
     cta: "確認 SafetyWing 家庭旅行保險 →",
@@ -510,7 +510,7 @@ const copy: SkiInsuranceCopy = {
   ],
   faq,
   related: [
-    { href: "/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日遊 2026-27：手稻、喜樂樂、留壽都行程（英文）" },
+    { href: "/zh-tw/guides/attractions/sapporo-ski-day-trip", title: "札幌滑雪一日遊 2026-27：手稻、喜樂樂、留壽都行程" },
     { href: "/zh-tw/guides/attractions/niseko-ski-tours", title: "二世谷滑雪：接送、教練課與四大區域" },
     { href: "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo", title: "東京到 GALA 湯澤：新幹線直達時間與票價" },
     { href: "/zh-tw/guides/attractions/hokkaido-7-day-itinerary", title: "北海道 7 天行程" },
