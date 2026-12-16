@@ -901,7 +901,9 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
             advises. On a rail pass, the{" "}
             <Link href="/guides/transport/kansai-wide-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai WIDE Area Pass</Link>{" "}
             (¥12,000 for 5 days) names Amanohashidate as a destination, and JR West&apos;s pass map draws the Kyoto Tango
-            Railway to it inside the valid area.
+            Railway to it inside the valid area. The 7-day{" "}
+            <Link href="/guides/transport/jr-west-all-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR-WEST All Area Pass</Link>{" "}
+            (¥26,000) map draws the same Kyoto Tango Railway line to Amanohashidate.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

@@ -112,7 +112,10 @@ export default function OkayamaCastleTicketsPage({ updated }: { updated: PageUpd
           <Link href="/guides/transport/kansai-hiroshima-area-pass" style={linkStyle}>Kansai-Hiroshima Area Pass</Link>. From Osaka for
           a day, the{" "}
           <Link href="/guides/transport/kansai-wide-area-pass" style={linkStyle}>Kansai WIDE Area Pass</Link>{" "}
-          includes reserved Sanyo Shinkansen seats from Shin-Osaka to Okayama. Nearby in Kojima, the{" "}
+          includes reserved Sanyo Shinkansen seats from Shin-Osaka to Okayama; for a week from Hakata to Kanazawa
+          with Okayama on the way, the{" "}
+          <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR West All Area Pass</Link>{" "}
+          (¥26,000, 7 days) covers the whole line. Nearby in Kojima, the{" "}
           <Link href="/guides/attractions/betty-smith-jeans-making-experience" style={linkStyle}>Betty Smith jeans making experience</Link> makes a second stop.
         </p>
       }

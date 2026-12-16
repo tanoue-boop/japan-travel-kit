@@ -383,7 +383,10 @@ export default function MiyajimaFerryAndRopewayPage({ updated }: { updated: Page
             Yes, the JR West Miyajima Ferry is: its fare page says the Japan Rail Pass and the JR-WEST Rail Pass can be
             used. Matsudai is a separate company, so a pass holder pays its ¥200. The ¥100 visitor tax is charged on
             top either way. The regional passes that include the JR ferry are compared on our{" "}
-            <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai Hiroshima Area Pass</Link> page.
+            <Link href="/guides/transport/kansai-hiroshima-area-pass">Kansai Hiroshima Area Pass</Link> page; for a
+            week that runs on to Kanazawa or Hakata, the{" "}
+            <Link href="/guides/transport/jr-west-all-area-pass">JR-WEST All Area Pass</Link> (¥26,000, 7 days)
+            includes the same ferry.
           </p>
           <p className={styles.bodyText}>
             The JR ferry&apos;s departures from Miyajimaguchi between 9:10 and 16:10 take the Great Torii route, which

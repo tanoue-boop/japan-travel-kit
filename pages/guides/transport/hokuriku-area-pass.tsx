@@ -217,7 +217,9 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
               <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai Hokuriku Area Pass</Link>{" "}
               page has the full fare table, and the{" "}
               <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai-Hokuriku Area Pass route map</Link>{" "}
-              section shows where it ends.
+              section shows where it ends. Adding Hiroshima or Hakata to the same week? The{" "}
+              <Link href="/guides/transport/jr-west-all-area-pass" style={linkStyle}>JR-WEST All Area Pass</Link>{" "}
+              (¥26,000, 7 days) runs from Hakata to Kanazawa and Joetsu-Myoko.
             </p>
           ),
           table: {
