@@ -32,6 +32,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import ChitoseSkiResortAccess from "../../../../components/ChitoseSkiResortAccess";
+import AirportRapidBooking from "../../../../components/AirportRapidBooking";
 
 // Mirrors the English page (/guides/transport/new-chitose-airport-to-sapporo) section by section as
 // of 2026-11-28 (task jtk-20261128-TR03): same sections, table, FAQ (5) and Klook CTAs in the same
@@ -280,6 +281,9 @@ export default function ThNewChitoseAirportToSapporoPage({ updated }: { updated:
         </div>
 
         {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        {/* Booking and price table: no booking for non-reserved, u-seat ¥1,000 / ¥800 (task jtk-20261216-C01). */}
+        <AirportRapidBooking />
+
         <ChitoseSkiResortAccess />
 
         <EsimCtaTop />

@@ -262,7 +262,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "東京站搭上越新幹線直達最快 71 分鐘，可用 JR Pass。纜車票 ¥8,000，12 月 19 日開放滑雪，南區本季停業。",
       "/zh-tw/guides/attractions/tokyo-snow-day-trip":
-        "Yeti 已開放，從新宿搭直達巴士 2 小時 30 分；富士天預計 12 月中旬、GALA湯澤 12 月 19 日開放。三處都有雪橇與玩雪區，玩雪一日遊最適合 12 月下旬以後。",
+        "Yeti 已開放，從新宿搭直達巴士 2 小時 30 分；富士天預計 12 月下旬、GALA湯澤 12 月 19 日開放。三處都有雪橇與玩雪區，玩雪一日遊最適合 12 月下旬以後。",
       "/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket":
         "ABLE 白馬五龍滑雪場與白馬47共通纜車票，成人一日票售票櫃檯 ¥10,000、線上 ¥9,500，12 月 15 日前線上早鳥票 ¥7,500。13～22 歲青少年 ¥6,500 只在售票櫃檯販售；五龍是白馬可以夜間滑雪的區域。",
       "/zh-tw/guides/attractions/hakuba-happo-one-lift-ticket":
@@ -574,7 +574,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "东京站乘上越新干线直达最快 71 分钟，可用 JR Pass。缆车票 ¥8,000，12 月 19 日开放滑雪，南区本季停业。",
       "/zh-cn/guides/attractions/tokyo-snow-day-trip":
-        "Yeti 已开放，从新宿坐直达巴士 2 小时 30 分；富士天预计 12 月中旬、GALA汤泽 12 月 19 日开放。三处都有雪橇和玩雪区，玩雪一日游最适合 12 月下旬以后。",
+        "Yeti 已开放，从新宿坐直达巴士 2 小时 30 分；富士天预计 12 月下旬、GALA汤泽 12 月 19 日开放。三处都有雪橇和玩雪区，玩雪一日游最适合 12 月下旬以后。",
       "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket":
         "ABLE 白马五龙滑雪场与白马47通用缆车票，成人一日票售票处 ¥10,000、网上 ¥9,500，12 月 15 日前网上早鸟票 ¥7,500。13～22 岁青少年 ¥6,500 只在售票处销售；五龙是白马可以夜间滑雪的区域。",
       "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket":
@@ -930,7 +930,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/ko/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
         "도쿄역에서 신칸센 직행 71분, JR 패스 사용 가능. 리프트권 ¥8,000, 12월 19일 개장, 남부 에어리어는 이번 시즌 휴업.",
       "/ko/guides/attractions/tokyo-snow-day-trip":
-        "예티는 운영 중이며 신주쿠에서 라이너 버스로 2시간 30분, 후지텐은 12월 중순, 갈라유자와는 12월 19일 개장. 세 곳 모두 썰매와 눈놀이장이 있고, 눈 체험 투어는 12월 하순부터가 좋습니다.",
+        "예티는 운영 중이며 신주쿠에서 라이너 버스로 2시간 30분, 후지텐은 12월 하순, 갈라유자와는 12월 19일 개장. 세 곳 모두 썰매와 눈놀이장이 있고, 눈 체험 투어는 12월 하순부터가 좋습니다.",
       "/ko/guides/attractions/hakuba-goryu-47-lift-ticket":
         "하쿠바 고류·하쿠바 47 공통 리프트권은 성인 1일 매표소 ¥10,000, 온라인 ¥9,500이고, 12월 15일까지 온라인 얼리버드는 ¥7,500입니다. 13~22세 청소년 요금 ¥6,500은 매표소에서만 판매하며, 하쿠바에서 야간 스키를 운영하는 곳은 고류입니다.",
       "/ko/guides/attractions/hakuba-happo-one-lift-ticket":

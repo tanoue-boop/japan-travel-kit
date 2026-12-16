@@ -32,6 +32,7 @@ import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import EsimQuickLine from "../../../../components/EsimQuickLine";
 import ChitoseSkiResortAccess from "../../../../components/ChitoseSkiResortAccess";
+import AirportRapidBooking from "../../../../components/AirportRapidBooking";
 
 // Mirrors the English page (/guides/transport/new-chitose-airport-to-sapporo) section by section as
 // of 2026-11-28 (task jtk-20261128-TR03): same sections, table, FAQ (5) and Klook CTAs in the same
@@ -45,12 +46,17 @@ const ROUTE = "/ko/guides/transport/new-chitose-airport-to-sapporo";
 // 2026-12-02 (jtk-20261202-C01, CTR): title now leads with "신치토세공항 삿포로 이동" (the phrase
 // Korean top results use, e.g. GLTJP's guide) plus the English page's 37 min / ¥1,230. Was
 // "신치토세 공항 삿포로 가는 법 2026: 쾌속 에어포트".
-const TITLE = "신치토세공항 삿포로 이동 2026: JR 37분 ¥1,230";
-const H1 = "신치토세공항 삿포로 이동 2026: JR 37분 ¥1,230, 공항버스 약 70분 ¥1,500";
+// 2026-12-16 (jtk-20261216-C01, CTR): GSC 16 Nov-13 Dec 436 impressions, 5 clicks, position 9.0; on page one
+// for "삿포로 쾌속 에어포트 예약" (20, 9.2), "jr 쾌속 에어포트 예약" (20, 9.3), "삿포로 쾌속 에어포트 가격"
+// (6, 7.5). Title change 2 of 2 (was "신치토세공항 삿포로 이동 2026: JR 37분 ¥1,230"). Fare ¥1,230 and the
+// u-seat ¥1,000 (ticketless ¥800) re-read on JR Hokkaido's pages on 16 Dec 2026 (see AirportRapidBooking).
+const TITLE = "신치토세공항 삿포로 쾌속 에어포트 예약·가격 ¥1,230";
+const H1 = "신치토세공항 삿포로 쾌속 에어포트 예약·가격 ¥1,230: 37분, U시트 +¥1,000 (2026)";
 const DESC =
-  "신치토세공항 삿포로 이동: JR 쾌속 에어포트 37분 ¥1,230(막차 23:21), 공항버스 약 70분 ¥1,500.";
+  "신치토세공항 삿포로 쾌속 에어포트 예약·가격: 자유석 ¥1,230 예약 불필요(IC카드), U시트 +¥1,000(티켓리스 ¥800), 37분.";
 
 const CHECKED = dateLabel("2026-11-28", LOCALE);
+const FARE_CHECKED = dateLabel("2026-12-16", LOCALE);
 const JRP_CHECKED = dateLabel("2026-11-03", LOCALE);
 
 const JR_AIRPORT_URL = "https://www.jrhokkaido.co.jp/airport/";
@@ -114,16 +120,16 @@ const faqItems: FaqItem[] = [
     a: `국내선 터미널 지하에 있는 역에서 JR 쾌속 에어포트를 타세요. 삿포로역까지 37분, ¥1,230이며 낮 시간대에는 1시간에 6편, 막차는 23:21입니다. 공항버스는 약 70분, ¥1,500이며 스스키노, 오도리, 삿포로역에 정차합니다. ${CHECKED} 확인.`,
   },
   {
-    q: "신치토세 공항에서는 열차와 버스 중 무엇이 더 나은가요?",
-    a: "빠르게 가고 싶거나 눈이 온다면 열차가 낫습니다. 버스보다 약 30분 빠르고 ¥270 저렴하며 도로 정체의 영향을 받지 않습니다. 호텔이 스스키노나 오도리의 버스 정류장 근처이거나, 캐리어가 무거워 들어 올리기 어렵다면 버스가 낫습니다. 버스는 캐리어를 짐칸에 싣습니다.",
-  },
-  {
     q: "신치토세 공항에서 니세코·루스츠·후라노는 어떻게 가나요?",
     a: "공항에서 예약제 스키 버스를 바로 타면 됩니다. 홋카이도 리조트 라이너는 니세코 ¥6,000(히라후까지 약 2시간 30분), 루스츠 ¥5,500, 후라노 ¥6,000이며 2026년 12월 1일부터 2027년 3월 30일까지 매일 운행합니다. 국내선 도착 후 45분, 국제선 도착 후 90분 여유를 두세요. 예약 없이 가려면 니세코는 JR 오타루 환승과 현지 버스로 약 3시간(약 ¥6,200)입니다. 2026년 12월 9일 확인.",
   },
   {
     q: "신치토세 공항에서 삿포로로 가는 막차는 몇 시인가요?",
     a: `23:21 특별쾌속 에어포트입니다. JR 홋카이도가 늦게 도착하는 항공편의 승객을 위해 운행하는 열차로, 항공편이 지연되더라도 정시에 출발합니다. 국내선 터미널 출발 공항버스 막차는 22:55입니다. 그 이후에는 미터 요금 택시나 미리 예약한 차량을 이용해야 합니다. ${CHECKED} 확인.`,
+  },
+  {
+    q: "삿포로 쾌속 에어포트는 예약해야 하나요?",
+    a: `자유석(¥1,230)은 예약이 필요 없고 IC카드를 개찰구에 터치하면 됩니다. 4호차 U시트 지정석(43석)만 예약하며, 운임에 ¥1,000(에키넷 티켓리스 예약 시 ¥800)을 더합니다. 6~11세 어린이는 절반입니다. ${FARE_CHECKED} 확인.`,
   },
   {
     q: "신치토세 공항에서 삿포로까지 택시 요금은 얼마인가요?",
@@ -165,7 +171,7 @@ const stayAreas = [
   }),
 ];
 
-const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "신치토세 공항에서 삿포로 가는 법" }];
+const trail: Crumb[] = [...TRAIL_BASE.ko, { label: "신치토세공항 삿포로 쾌속 에어포트 예약·가격" }];
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -262,7 +268,7 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>신치토세 공항에서 삿포로</strong>까지는 <strong>JR 쾌속 에어포트</strong>로 삿포로역까지 <strong>37분</strong>, 요금은 <strong>¥1,230</strong>입니다. 낮 시간대에는 1시간에 6편이 운행하고 막차는 <strong>23:21</strong>입니다. <strong>공항버스</strong>는 삿포로역 앞까지 약 <strong>70분</strong>, <strong>¥1,500</strong>이며 스스키노와 오도리에 정차하고 캐리어는 짐칸에 싣습니다. 택시 기본요금은 1.4km까지 ¥740이며 12월 10일~3월 26일에는 20%의 할증이 적용되므로, 호텔 입구까지 정액 요금으로 이동하고 싶다면 출국 전에 전용 차량을 예약하세요. JR 홋카이도, 호쿠토 교통, 홋카이도 주오버스 기준이며 {CHECKED}에 확인했습니다.
+              <strong>신치토세공항에서 삿포로</strong>까지 <strong>쾌속 에어포트 가격</strong>은 자유석 <strong>¥1,230</strong>이고, 4호차 <strong>U시트 지정석</strong>은 지정석 요금 <strong>¥1,000</strong>(티켓리스 예약 시 ¥800)을 더해 ¥2,230입니다. 소요 시간은 삿포로역까지 <strong>37분</strong>이며, 자유석은 <strong>예약 없이</strong> Suica 등 IC카드를 개찰구에 터치하면 되고, <strong>예약</strong>이 필요한 것은 U시트(43석)뿐으로 JR-EAST Train Reservation(에키넷)이나 역 지정석 발매기·창구에서 합니다(JR 홋카이도, {FARE_CHECKED} 확인). 낮 시간대에는 1시간에 6편이 운행하고 막차는 <strong>23:21</strong>입니다. <strong>공항버스</strong>는 삿포로역 앞까지 약 <strong>70분</strong>, <strong>¥1,500</strong>이며 스스키노와 오도리에 정차하고 캐리어는 짐칸에 싣습니다. 택시 기본요금은 1.4km까지 ¥740이며 12월 10일~3월 26일에는 20%의 할증이 적용되므로, 호텔 입구까지 정액 요금으로 이동하고 싶다면 출국 전에 전용 차량을 예약하세요. JR 홋카이도, 호쿠토 교통, 홋카이도 주오버스 기준이며 {CHECKED}에 확인했습니다.
             </p>
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               스키장으로 바로 간다면{" "}
@@ -287,6 +293,9 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
         </div>
 
         {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        {/* Booking and price table: no booking for non-reserved, u-seat ¥1,000 / ¥800 (task jtk-20261216-C01). */}
+        <AirportRapidBooking />
+
         <ChitoseSkiResortAccess />
 
         <EsimCtaTop />

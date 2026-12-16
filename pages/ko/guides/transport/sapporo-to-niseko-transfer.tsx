@@ -415,7 +415,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
           <h2 className={styles.sectionTitle}>신치토세 공항에서 니세코까지 어떻게 가나요?</h2>
           <p className={styles.bodyText}>
             삿포로를 먼저 거치지 말고, 예약한 스키 버스로 공항에서 바로 가세요. <strong>홋카이도 리조트 라이너</strong>는 2026년 12월 1일부터 2027년 3월 30일까지 매일 운행하며, 요금은 ¥6,000(어린이 ¥5,000)이고 직행으로 운행하면 히라후 제1주차장까지 약 2시간 30분, 루스츠를 거치면 약 10분 더 걸립니다. <strong>니세코 스키 버스</strong>는 2026년 12월 12일부터 2027년 3월 22일까지 국내선 터미널(8번 버스 승차장)에서 하루 4편 운행하며, 요금은 ¥6,000이고 도중에 휴게소에 정차합니다. 국내선으로 도착하면 45분, 국제선으로 도착하면 90분 이상 여유를 두세요. 리조트 라이너는 탑승 시간에 늦은 승객을 기다리지 않는다고 안내합니다. 먼저 시내에서 1박한다면 공항에서 시내까지 가는 방법은{" "}
-            <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세공항 삿포로 이동</Link>에 정리했습니다.
+            <Link href="/ko/guides/transport/new-chitose-airport-to-sapporo" style={linkStyle}>신치토세공항 삿포로 쾌속 에어포트 예약·가격</Link>에 정리했습니다.
           </p>
           <SimpleTable head={["노선", "출발", "도착", "성인 편도"]} rows={airportBusRows} />
           <p className={styles.bodyText} style={note}>
@@ -478,7 +478,7 @@ export default function KoSapporoToNisekoTransferPage({ updated }: { updated: Pa
             { href: "/guides/attractions/where-to-stay-in-niseko", title: "니세코 숙박 지역 가이드(영어)" },
             { href: "/ko/guides/attractions/niseko-ski-tours", title: "니세코 스키 투어" },
             { href: "/guides/attractions/sapporo-ski-day-trip", title: "삿포로 스키 당일치기(영어)" },
-            { href: "/ko/guides/transport/new-chitose-airport-to-sapporo", title: "신치토세공항 삿포로 이동: 열차와 버스" },
+            { href: "/ko/guides/transport/new-chitose-airport-to-sapporo", title: "신치토세공항 삿포로 쾌속 에어포트 예약·가격" },
             { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자 보험" },
             { href: "/guides/attractions/japan-ski-trip-itinerary", title: "일본 스키 여행 일정(영어)" },
             { href: "/guides/attractions/rusutsu-lift-ticket", title: "루스츠 리프트권(영어)" },

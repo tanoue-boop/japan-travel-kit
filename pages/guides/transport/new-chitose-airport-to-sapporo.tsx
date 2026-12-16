@@ -19,6 +19,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
 import EsimQuickLine from "../../../components/EsimQuickLine";
 import ChitoseSkiResortAccess from "../../../components/ChitoseSkiResortAccess";
+import AirportRapidBooking from "../../../components/AirportRapidBooking";
 
 /**
  * New Chitose Airport to Sapporo, added 28 Nov 2026 (task-jtk-20261128-02).
@@ -348,6 +349,9 @@ export default function NewChitoseAirportToSapporoPage({ updated }: { updated: P
         </div>
 
         {/* Niseko / Furano / Rusutsu table + ski cards under the quick answer (task jtk-20261208-04). */}
+        {/* Booking and price table: no booking for non-reserved, u-seat ¥1,000 / ¥800 (task jtk-20261216-C01). */}
+        <AirportRapidBooking />
+
         <ChitoseSkiResortAccess />
 
         <EsimCtaTop />

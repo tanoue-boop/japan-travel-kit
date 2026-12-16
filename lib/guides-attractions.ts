@@ -14,7 +14,7 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/klook-vs-kkday-japan",
     badge: "Compare",
-    title: "Klook vs KKday Japan 2026: Prices, Refunds & Which to Use",
+    title: "Klook vs KKday Japan 2026: Which Is Cheaper? Fees & Points",
     desc: "Both platforms sell the JR Pass, Tokyo Disney, USJ, SHIBUYA SKY, airport buses and eSIMs. Booking fees, payment currency, cancellations, KlookCash vs KKday Points and the price guarantee, from each one's own terms.",
     group: "tickets",
     // Where the tickets are bought, not one city's sights: nationwide, like the price table above.
@@ -431,7 +431,7 @@ export const attractionArticles: GuideArticle[] = [
     href: "/guides/attractions/tokyo-snow-day-trip",
     badge: "Snow day trip",
     title: "Tokyo Snow Day Trip 2026-27: Fujiten, Yeti & Gala Compared",
-    desc: "Yeti is already open, 2 h 30 min from Shinjuku by its liner bus; Fujiten opens mid-December and GALA Yuzawa on 19 December, 71 min by shinkansen. Snow play without skiing, tours, kids and what to wear.",
+    desc: "Yeti is already open, 2 h 30 min from Shinjuku by its liner bus; Fujiten opens late December and GALA Yuzawa on 19 December, 71 min by shinkansen. Snow play without skiing, tours, kids and what to wear.",
     group: "daytrips",
     // A day out from Tokyo, same group and city as gala-yuzawa-ski-day-trip-from-tokyo.
     city: "tokyo",
@@ -2068,8 +2068,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/fujiten-lift-ticket",
     badge: "Ski",
-    title: "Fujiten Snow Resort 2026-27: Lift Ticket Price & Opening",
-    desc: "Mt. Fuji slope: ¥5,800 a day for adults on weekdays, ¥6,800 on weekends, night ¥3,000; ¥500 IC deposit; opens mid-December.",
+    title: "Fujiten Snow Resort 2026-27: Price, Entrance Fee & Opening",
+    desc: "Mt. Fuji slope: ¥5,800 a day for adults on weekdays, ¥6,800 on weekends, night ¥3,000; kids' snow park ¥1,400; opens late December.",
     group: "daytrips",
     city: "other",
   },

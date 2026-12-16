@@ -5,7 +5,9 @@ import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import BookingEsimCard from "../../../components/BookingEsimCard";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import KlookLink from "../../../components/KlookLink";
+import { jrPassWholeJapanCurrent } from "../../../lib/klook-links-winter-hub";
 import {
+  fujiDayTour,
   klookEsim,
   klookVsKkdaySameDayCards,
   shibuyaSkyTicketUrl,
@@ -55,8 +57,16 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
  *  Haneda/Kansai airport buses, Skyliner, Haruka, eSIM, hotels). No price of either platform appears.
  *  KKday is not a partner of this site: one nofollow link to its home page, no product links.
  */
+/*
+ * 16 Dec 2026 (task jtk-20261216-C01, CTR): GSC 16 Nov-13 Dec 259 impressions, 2 clicks, position 7.6
+ * ("kkday vs klook" 56 at 8.1, "klook vs kkday" 16 at 9.1). Title change 1 (was "Klook vs KKday Japan 2026:
+ * Prices, Refunds & Which to Use"). Re-read on 16 Dec by node fetch: Klook FAQ 926 (no handling fee) and
+ * 17145 (0.10%-4%; Explorer 0.10%-0.80%, Gold 0.28%-2.40%, Platinum 0.48%-4%, rates of 12 Mar 2026);
+ * KKday Points page (1 point per US$1, 50 points = US$0.25, 12 months) and Terms v6.1 unchanged. Neither
+ * platform publishes a count of its Japan listings (KKday's Japan page answers 403).
+ */
 const ROUTE = "/guides/attractions/klook-vs-kkday-japan";
-const LAST_CHECKED = "2026-12-06";
+const LAST_CHECKED = "2026-12-16";
 const KKDAY_HOME = "https://www.kkday.com/";
 const KKDAY_TERMS = "https://www.kkday.com/static/en/about/TermsAndConditions.html";
 const KKDAY_POINTS = "https://www.kkday.com/static/en/about/points.html";
@@ -80,7 +90,8 @@ const useRows: ReactNode[][] = [
   ["SHIBUYA SKY, teamLab", "Sold", "Sold"],
   ["Japan eSIM", "Sold (Klook's own Japan eSIM listing)", "Sold"],
   ["Hotels", "Sold", "Sold"],
-  ["Rewards", "KlookCash: 0.10%–4% of the amount paid, by tier", "KKday Points: 1 point per US$1; 50 points = US$0.25 (0.5%)"],
+  ["Rewards", "KlookCash: 0.10%–4% of the amount paid, by tier (new members 0.10%–0.80%)", "KKday Points: 1 point per US$1; 50 points = US$0.25 (0.5%)"],
+  ["Number of Japan listings", "Not published", "Not published"],
 ];
 
 /** Fees, currency and payment — first row is the answer. */
@@ -112,7 +123,7 @@ const appRows: ReactNode[][] = [
 
 const faqItems = [
   {
-    q: "Is Klook or KKday cheaper for Japan?",
+    q: "Klook vs KKday: which is cheaper for Japan?",
     a: `Neither is cheaper across the board: both resell the same Japan tickets, passes and transfers at prices set per listing and per date, so the only fair test is the same product, on the same date, in the same currency. Klook publishes a best price guarantee (report a lower price within 48 hours of booking, difference back in KlookCash) and returns 0.10%–4% in KlookCash; KKday returns 1 point per US$1 spent, worth 0.5%. Last checked: ${LAST_CHECKED}.`,
   },
   {
@@ -133,9 +144,9 @@ const faqItems = [
   },
 ];
 
-const TITLE = "Klook vs KKday Japan 2026: Prices, Refunds & Which to Use";
+const TITLE = "Klook vs KKday Japan 2026: Which Is Cheaper? Fees & Points";
 const DESCRIPTION =
-  "Klook vs KKday for Japan: both sell JR Pass, Disney, USJ and eSIM. Fees, refunds, payment currency, rewards and which to use, from each site's own terms.";
+  "Klook vs KKday (or KKday vs Klook) for Japan: same JR Pass, Disney, USJ and eSIM listings, no booking fee on either; Klook pays 0.10–4% back, KKday 0.5%.";
 
 export const getStaticProps = () => ({ props: { updated: pageUpdated(ROUTE) } });
 
@@ -226,7 +237,7 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "Things to Do", item: "https://www.japan-travel-kit.com/guides/attractions" },
-                { "@type": "ListItem", position: 4, name: "Klook vs KKday", item: `https://www.japan-travel-kit.com${ROUTE}` },
+                { "@type": "ListItem", position: 4, name: "Klook vs KKday Japan 2026", item: `https://www.japan-travel-kit.com${ROUTE}` },
               ],
             }),
           }}
@@ -248,7 +259,7 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Klook vs KKday</span>
+          <span className={styles.breadCurrent}>Klook vs KKday Japan 2026</span>
         </div>
       </div>
 
@@ -257,7 +268,7 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Klook vs KKday for Japan 2026: <br />Prices, Refunds &amp; Which to Use
+            Klook vs KKday Japan 2026: <br />Which Is Cheaper? Fees &amp; Points
           </h1>
           <p className={styles.heroSubtitle}>
             The two booking platforms side by side for a Japan trip — fees, payment currency, cancellations, rewards and
@@ -287,13 +298,18 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>Klook and KKday sell the same Japan essentials</strong> — the JR Pass and Shinkansen, Tokyo Disney and
-            USJ tickets, SHIBUYA SKY, teamLab, airport buses and trains, eSIMs and hotels — and{" "}
-            <strong>neither adds a platform-wide booking fee</strong>, so for any one product the choice comes down to that
-            listing&apos;s price on your date and its cancellation line. <strong>Use Klook</strong> when you want to pay in
-            your own currency (39 to choose from), keep vouchers offline, earn 0.10%–4% back in KlookCash and have a
-            published 48-hour best price guarantee; <strong>check KKday</strong> when its listing for the same product is
-            cheaper or cancels more freely, remembering its points return 0.5% (1 point per US$1, 50 points = US$0.25).
+            <strong>Klook vs KKday for Japan</strong> — or KKday vs Klook, as many search it — has no across-the-board
+            winner on price: both sell the same Japan products (the JR Pass and Shinkansen, Tokyo Disney and USJ tickets,
+            SHIBUYA SKY, teamLab, airport trains, eSIMs and hotels), neither publishes how many Japan listings it has, and{" "}
+            <strong>neither adds a platform-wide booking fee (¥0 on both)</strong>, so the same ticket on the same date
+            in the same currency is the only fair test. The money difference is in what comes back: <strong>Klook returns
+            0.10%–4% in KlookCash</strong> (0.10%–0.80% for new members) and refunds the difference if you report a lower
+            price within 48 hours of booking, while <strong>KKday returns 0.5%</strong> in points (1 point per US$1, 50
+            points = US$0.25) and publishes no price guarantee.
+          </p>
+          <p className={styles.bodyText}>
+            <strong>Use Klook</strong> when you want to pay in your own currency (39 to choose from) and keep vouchers
+            offline; <strong>check KKday</strong> when its listing for the same product is cheaper or cancels more freely.
             Terms checked on both platforms&apos; own pages on {LAST_CHECKED}.
           </p>
           <p className={styles.bodyText}>
@@ -343,7 +359,13 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
               vouchers and price guarantee.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              <KlookLink href={jrPassWholeJapanCurrent.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+                JR Pass on Klook →
+              </KlookLink>
+              <KlookLink href={fujiDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+                Mt. Fuji day tour on Klook →
+              </KlookLink>
+              <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
                 Klook Japan eSIM →
               </KlookLink>
               <a href={KKDAY_HOME} target="_blank" rel="nofollow noopener noreferrer" className={styles.pickCta}>
@@ -368,7 +390,7 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
         {/* Q1 — which to use */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Which to use</span>
-          <h2 className={styles.sectionTitle}>Which Is Better for Japan, Klook or KKday?</h2>
+          <h2 className={styles.sectionTitle}>KKday vs Klook: Which Is Better for Japan?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Neither is better for every product: both list the same Japan tickets, passes and transfers, and each price
             is set per listing and per date. Klook publishes more of the safety net — a best price guarantee, offline
@@ -381,6 +403,14 @@ export default function KlookVsKkdayJapanPage({ updated }: { updated: PageUpdate
             KKday — KKday Points ({KKDAY_POINTS}). No prices are quoted, because both platforms
             change them by date.
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrPassWholeJapanCurrent.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check the JR Pass on Klook →
+            </KlookLink>
+            <KlookLink href={fujiDayTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Check the Mt. Fuji day tour on Klook →
+            </KlookLink>
+          </div>
         </section>
 
         {/* Q2 — fees and currency */}

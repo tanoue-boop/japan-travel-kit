@@ -103,6 +103,13 @@ export const airportTaxiSources = {
   home: AT,
   rates: `${AT}/rates`,
 };
+/**
+ * New Chitose Airport ⇄ Sapporo (every ward, Kita-ku to Chuo-ku), per vehicle — the "chitose" block of the
+ * /en/rates rate data, read by node fetch on 16 Dec 2026 (task jtk-20261216-C01). Otaru ¥45,780, Niseko
+ * ¥52,110 in the same block. Reference price; the reservation form shows the actual one.
+ */
+export const AT_CHITOSE_SAPPORO = "¥34,300";
+export const AT_CHITOSE_CHECKED = "2026-12-16";
 /*
  * Zone fares from 17 Dec 2026, 12:00 JST (task jtk-20261215-A01). Airport Taxi wrote on
  * 14 Dec 2026 that Haneda / Narita ⇄ Tokyo 23 wards changes from one flat fare (Haneda

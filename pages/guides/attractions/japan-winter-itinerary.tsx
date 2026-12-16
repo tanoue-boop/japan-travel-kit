@@ -998,7 +998,7 @@ const faqItems = [
   },
   {
     q: "Where can you see snow near Tokyo?",
-    a: `GALA Yuzawa in Niigata is the closest by train — 71 minutes from Tokyo Station on the Joetsu Shinkansen, with slopes open 19 December 2026 to 5 May 2027 and a 1-day gondola and lift ticket at ¥7,000 online. On Mt. Fuji, Fujiyama Snow Resort Yeti's liner bus from Shinjuku takes 2 hours 30 minutes, and Fujiten plans to open in mid-December 2026.`,
+    a: `GALA Yuzawa in Niigata is the closest by train — 71 minutes from Tokyo Station on the Joetsu Shinkansen, with slopes open 19 December 2026 to 5 May 2027 and a 1-day gondola and lift ticket at ¥7,000 online. On Mt. Fuji, Fujiyama Snow Resort Yeti's liner bus from Shinjuku takes 2 hours 30 minutes, and Fujiten expects to open in late December 2026.`,
   },
   {
     q: "Is it worth going to Japan in January or February?",

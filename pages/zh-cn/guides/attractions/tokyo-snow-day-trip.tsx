@@ -52,7 +52,7 @@ const ROUTE = "/zh-cn/guides/attractions/tokyo-snow-day-trip";
 const TITLE = "东京出发玩雪一日游、滑雪一日游 2026-27：富士天、Yeti";
 const H1 = "东京出发玩雪一日游、滑雪一日游 2026-27：富士天、Yeti、GALA汤泽对比";
 const DESC =
-  "东京出发玩雪一日游：Yeti 已开放，新宿坐巴士 2 小时 30 分；富士天预计 12 月中旬、GALA汤泽 12 月 19 日开放。对比滑雪一日游。";
+  "东京出发玩雪一日游：Yeti 已开放，新宿坐巴士 2 小时 30 分；富士天预计 12 月下旬、GALA汤泽 12 月 19 日开放。对比滑雪一日游。";
 
 const OWN = dateLabel("2026-11-11", LOCALE);
 const RECHECKED = dateLabel("2026-11-16", LOCALE);
@@ -113,7 +113,7 @@ const gearRows = [
 const faqItems: FaqItem[] = [
   {
     q: "Yeti、富士天、GALA汤泽 2026–27 雪季什么时候开放？",
-    a: `Yeti 已经开放：2026 年 11 月 16 日营业时间为 9:00–22:00，15:30 起夜间滑雪，不过雪橇滑道预计 12 月上旬、玩雪区预计 12 月下旬开放。富士天预计 2026 年 12 月中旬开放。GALA汤泽的滑雪道 2026 年 12 月 19 日开放，至 2027 年 5 月 5 日，12 月 12–18 日只开放缆车。以上为各滑雪场官网信息，${RECHECKED}确认。`,
+    a: `Yeti 已经开放：2026 年 11 月 16 日营业时间为 9:00–22:00，15:30 起夜间滑雪，不过雪橇滑道预计 12 月上旬、玩雪区预计 12 月下旬开放。富士天预计 2026 年 12 月下旬开放。GALA汤泽的滑雪道 2026 年 12 月 19 日开放，至 2027 年 5 月 5 日，12 月 12–18 日只开放缆车。以上为各滑雪场官网信息，${RECHECKED}确认。`,
   },
   {
     q: "从东京出发，一日游可以去哪里看雪？",
@@ -125,7 +125,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "第一次去，Yeti 和富士天哪个更适合？",
-    a: "想要最早开放、交通最简单，选 Yeti：秋天就开放，直达巴士从新宿出发。想在同一天看富士山景色并顺道观光，选富士天：Klook 一日游会搭配河口湖的大石公园。富士天预计 2026 年 12 月中旬开放。",
+    a: "想要最早开放、交通最简单，选 Yeti：秋天就开放，直达巴士从新宿出发。想在同一天看富士山景色并顺道观光，选富士天：Klook 一日游会搭配河口湖的大石公园。富士天预计 2026 年 12 月下旬开放。",
   },
   {
     q: "东京出发的玩雪一日游适合带孩子吗？",
@@ -263,7 +263,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             <strong>2026–27 年东京出发的玩雪一日游</strong>，目的地是富士山或新潟。
             <strong>富士山 Yeti 滑雪场（Fujiyama Snow Resort Yeti）已经开放</strong>（2026 年 11 月 16 日营业 9:00–22:00），12 月 5
-            日起从新宿坐 Yeti 直达巴士 2 小时 30 分；<strong>富士天滑雪场（Fujiten Snow Resort）预计 2026 年 12 月中旬开放</strong>；
+            日起从新宿坐 Yeti 直达巴士 2 小时 30 分；<strong>富士天滑雪场（Fujiten Snow Resort）预计 2026 年 12 月下旬开放</strong>；
             <strong>GALA汤泽（GALA Yuzawa）的滑雪道 2026 年 12 月 19 日开放</strong>，从东京站坐最快的新干线 71 分钟（GALA 官网 11 月
             1 日的数据；官网页首则写 77 分钟）。不滑雪只想玩雪橇的话，Yeti 的雪橇滑道预计 12 月上旬开放，富士天有 Chibikko Ai Land
             玩雪区，因此玩雪一日游最适合 12 月下旬以后参加。开放日期依各滑雪场官网，{RECHECKED}确认。
@@ -408,7 +408,7 @@ export default function ZhCnTokyoSnowDayTripPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>东京近郊的雪季什么时候开始？</h2>
           <p className={styles.bodyText}>
             <strong>Yeti 秋天就开放，但玩雪要等到 12 月。</strong>{OWN}确认时，Yeti 已经以雪季初期的滑道营业（当天 9:00–18:00）。雪橇专用滑道预计 12
-            月上旬开放，玩雪区预计 12 月下旬。富士天预计 2026 年 12 月中旬开放，至 2027 年 4 月上旬。GALA汤泽的滑雪道 2026 年 12 月 19 日开放。
+            月上旬开放，玩雪区预计 12 月下旬。富士天预计 2026 年 12 月下旬开放，至 2027 年 4 月上旬。GALA汤泽的滑雪道 2026 年 12 月 19 日开放。
           </p>
           <p className={styles.bodyText}>
             <strong>最佳时期：</strong>想玩雪橇的话，是所有玩雪区预计都已开放的 12 月下旬至 2 月。新宿出发的 Yeti 直达巴士 12 月 5

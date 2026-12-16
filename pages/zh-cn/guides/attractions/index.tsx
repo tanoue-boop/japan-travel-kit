@@ -210,7 +210,7 @@ const BLURBS: Record<string, string> = {
   "/zh-cn/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo":
     "东京出发的GALA汤泽滑雪一日游：上越新干线直达最快 71 分钟、JR Pass 可用，缆车票 ¥8,000 与装备租借费用，12 月 19 日开放滑雪，以及 2026-27 雪季南区停业。",
   "/zh-cn/guides/attractions/tokyo-snow-day-trip":
-    "东京出发的玩雪、滑雪一日游：Yeti 已开放，从新宿坐直达巴士 2 小时 30 分；富士天预计 12 月中旬开放，GALA汤泽 12 月 19 日开放。对比雪橇区、一日游、穿着和带孩子注意事项。",
+    "东京出发的玩雪、滑雪一日游：Yeti 已开放，从新宿坐直达巴士 2 小时 30 分；富士天预计 12 月下旬开放，GALA汤泽 12 月 19 日开放。对比雪橇区、一日游、穿着和带孩子注意事项。",
   "/zh-cn/guides/attractions/kansai-area-pass":
     "JR 西日本关西地区铁路周游券：1 日 ¥2,700、4 日 ¥6,700，含关西机场 HARUKA，不含新干线。与关西广域铁路周游券、ICOCA 比较，以及从京都入境为什么 1 日券就划算。",
   "/zh-cn/guides/attractions/amanohashidate-ine-day-trip":

@@ -429,6 +429,9 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
             Online only: on the official website or app, where a date goes on sale daily at 14:00 Japan time two months
             ahead, or from an authorised online travel agency such as Klook. The gate sells nothing, and the resort
             states that a sold-out date cannot be entered — though sold-out tickets may come back on sale without notice.
+            If you are choosing between the two big agencies, see{" "}
+            <Link href="/guides/attractions/klook-vs-kkday-japan" style={linkStyle}>Klook vs KKday</Link> for their fees,
+            reward points and refund rules.
           </p>
           <Table head={["Where to buy", "When / how", "Changes and refunds", "Valid until"]} rows={buyRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -556,7 +559,7 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
               ["/guides/attractions/tokyo-3-day-itinerary", "Tokyo 3-Day Itinerary"],
               ["/guides/attractions/tokyo-itinerary-with-kids", "Tokyo Itinerary with Kids"],
               ["/guides/attractions/japan-attraction-ticket-prices", "Japan Attraction Ticket Prices"],
-              ["/guides/attractions/klook-vs-kkday-japan", "Klook vs KKday for Japan 2026"],
+              ["/guides/attractions/klook-vs-kkday-japan", "Klook vs KKday Japan 2026: Which Is Cheaper?"],
             ].map(([href, title]) => (
               <Link key={href} href={href} className={styles.relatedCard}>
                 <div className={styles.relatedIcon}>

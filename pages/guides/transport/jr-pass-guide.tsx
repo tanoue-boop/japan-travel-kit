@@ -704,7 +704,9 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             </strong>{" "}
             Green Car is ¥74,000, ¥116,000 and ¥147,000. Children aged 6 to 11 pay about half. Those are the
             prices in force since the revision on 1 October 2026, and they are what every reseller charges,
-            because JR sets the figure and no seller can discount it.
+            because JR sets the figure and no seller can discount it. Between the two big resellers, what differs
+            is the points back and the refund rules — compared in{" "}
+            <Link href="/guides/attractions/klook-vs-kkday-japan" style={{ color: "var(--red)", fontWeight: 600 }}>Klook vs KKday for Japan</Link>.
           </p>
           <p className={styles.bodyText}>
             There is a second, cheaper price, and the JR Group publishes it on the same page: a pass bought on

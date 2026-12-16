@@ -425,7 +425,8 @@ const SEARCH_TERMS = {
     "zh-tw": "新千歲機場到札幌",
     "zh-cn": "新千岁机场到札幌",
     // 2026-12-02 (C01): Korean title retargeted to "신치토세공항 삿포로 이동".
-    ko: "신치토세공항 삿포로 이동",
+    // 2026-12-16 (C01): retargeted to "쾌속 에어포트 예약·가격" (booking and price queries on page one).
+    ko: "신치토세공항 삿포로 쾌속 에어포트",
     th: "สนามบินนิวชิโตเสะ ไปซัปโปโร",
   },
   // Added 2026-11-29 (TR01): the park's name as Korean, Taiwan / Hong Kong, Simplified Chinese

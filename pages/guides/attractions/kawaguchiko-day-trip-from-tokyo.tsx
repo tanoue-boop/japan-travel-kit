@@ -1020,7 +1020,7 @@ export default function KawaguchikoDayTripFromTokyoPage({ updated }: { updated: 
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            In winter, <Link href="/guides/attractions/fujiten-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Fujiten Snow Resort</Link> on the northern slope of Mt. Fuji is ¥5,800 a day for adults on weekdays and ¥6,800 on weekends.
+            In winter, the <Link href="/guides/attractions/fujiten-lift-ticket" style={{ color: "var(--red)", fontWeight: 600 }}>Fujiten Snow Resort price</Link> on the northern slope of Mt. Fuji is ¥5,800 a day for adults on weekdays and ¥6,800 on weekends. There is no gate fee: the children&apos;s snow play area is ¥1,400, and the 2026-27 season is expected to open in late December.
           </p>
         </section>
         <EsimCtaBottom />
