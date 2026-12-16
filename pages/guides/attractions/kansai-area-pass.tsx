@@ -994,7 +994,9 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             Kansai Airport, Osaka, Kyoto, Nara, Kobe, Himeji and Wakayama are all inside the area, and so are
             Arashiyama, Fushimi Inari, Uji and Universal City for USJ. JR West&apos;s map stops at Himeji in the
             west, Kameoka and Nagahama in the north and Wakayama in the south — Okayama, Kinosaki Onsen and
-            Amanohashidate are outside it.
+            Amanohashidate are outside it. From JR Kameoka, the pier for{" "}
+            <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa river boat tickets</Link> is 8
+            minutes on foot; the boat (¥6,000, not covered by the pass) floats back to Arashiyama in about 2 hours.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

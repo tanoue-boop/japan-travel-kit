@@ -749,7 +749,9 @@ const days: Day[] = [
         month ahead in autumn and it is closed from 30 December 2026 to 28 February 2027, with a new
         train and a seat fee from 1 March 2027, all of which our{" "}
         <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train guide</Link>{" "}
-        sets out. Do <em>not</em> plan the move for the morning and Arashiyama for the afternoon: the
+        sets out. The river runs when the train does not: the{" "}
+        <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa River Boat Ride</Link> from
+        Kameoka has four boats a day in winter and stops only from 29 December to 4 January. Do <em>not</em> plan the move for the morning and Arashiyama for the afternoon: the
         grove at 14:00 in October is a queue, and the point of three Kyoto nights is to be there at
         nine.
       </>

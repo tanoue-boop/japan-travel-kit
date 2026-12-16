@@ -964,6 +964,10 @@ export default function KyotoKimonoRentalPage({ updated }: { updated: PageUpdate
             <a href="https://aiwafuku.com/en-kimono-rental-kyoto/" target="_blank" rel="noopener noreferrer">aiwafuku.com</a>.
             A rickshaw through the grove suits the outfit — see the{" "}
             <Link href="/guides/attractions/arashiyama-rickshaw-tour">Arashiyama rickshaw tour guide</Link>.
+            Coming in by river? The{" "}
+            <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa River Boat Ride</Link>{" "}
+            (¥6,000, about 2 hours from Kameoka) lands just upstream of Togetsukyo, and spray can reach the
+            seats, so collect the kimono after the boat rather than before.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={kyotoKimonoOokiniArashiyama.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

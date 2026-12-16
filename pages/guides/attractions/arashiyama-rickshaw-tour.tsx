@@ -528,7 +528,9 @@ export default function ArashiyamaRickshawTourPage({ updated }: { updated: PageU
             minutes, JR Saga-Arashiyama 12 minutes, and Kyoto City Bus 28 from Kyoto Station stops at Arashiyama
             Tenryuji-mae, 3 minutes away. The ride fits a morning with the{" "}
             <Link href="/guides/attractions/sagano-romantic-train-tickets">Sagano Romantic Train</Link> on the same
-            side of town, and it slots into Day 2 — Fushimi Inari at dawn, then Arashiyama — of both our{" "}
+            side of town or the{" "}
+            <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa River Boat Ride</Link>, which lands
+            just upstream of Togetsukyo after about 2 hours from Kameoka, and it slots into Day 2 — Fushimi Inari at dawn, then Arashiyama — of both our{" "}
             <Link href="/guides/attractions/kyoto-2-day-itinerary">Kyoto 2-day itinerary</Link> and the{" "}
             <Link href="/guides/attractions/kyoto-3-day-itinerary">Kyoto 3-day itinerary</Link>. Ebisuya runs the
             same rate card in Tokyo — see the{" "}

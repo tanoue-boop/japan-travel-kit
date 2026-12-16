@@ -466,7 +466,9 @@ const days: Day[] = [
         Sagano scenic railway in peak colour and a kimono fitting, which has a dressing slot and a
         return deadline in the shop&apos;s calendar rather than yours — our{" "}
         <Link href="/guides/attractions/kyoto-kimono-rental">Kyoto kimono rental guide</Link> splits
-        the shops by area and sets out the return times. If two Kyoto days in a seven-day trip feels
+        the shops by area and sets out the return times. The{" "}
+        <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa River Boat Ride</Link> is
+        walk-up on most days, but in winter it has only four boats a day, so book a time. If two Kyoto days in a seven-day trip feels
         like navigation rather than sightseeing, the one-day highlight coach ties Kiyomizu-dera,
         Kinkaku-ji, Fushimi Inari and Arashiyama into a single guided day. And if you would rather
         swap this day out of Kyoto altogether, Nara is well under an hour each way with Todai-ji&apos;s

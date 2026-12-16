@@ -1468,8 +1468,8 @@ export const attractionArticles: GuideArticle[] = [
   {
     href: "/guides/attractions/hozugawa-river-boat-ride",
     badge: "Tickets",
-    title: "Hozugawa River Boat Ride 2026: Tickets, Price & Times",
-    desc: "The boat from Kameoka down to Arashiyama: ¥6,000 for adults, about 2 hours; four departures a day from 5 January.",
+    title: "Hozugawa River Boat Ride Tickets 2026: ¥6,000, Winter Times",
+    desc: "The boat from Kameoka down to Arashiyama: ¥6,000 for adults, about 2 hours; in winter four boats a day (10:00, 11:30, 13:00, 14:30), none 29 Dec–4 Jan.",
     group: "experiences",
     city: "kyoto",
   },

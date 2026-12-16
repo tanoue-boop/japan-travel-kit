@@ -684,7 +684,10 @@ const legs: Leg[] = [
         ],
         book: (
           <>
-            Only the scenic railway, and only in autumn and spring when it genuinely sells out. For
+            Only the scenic railway, and only in autumn and spring when it genuinely sells out. In winter
+            the boats keep a short timetable — see our{" "}
+            <Link href="/guides/attractions/hozugawa-river-boat-ride">Hozugawa river boat tickets</Link>{" "}
+            guide for the four daily departures and the 29 December – 4 January break. For
             getting around, Kyoto is a bus city with two subway lines through it — our{" "}
             <Link href="/guides/transport/kyoto-transportation">Getting Around Kyoto guide</Link> and
             our{" "}

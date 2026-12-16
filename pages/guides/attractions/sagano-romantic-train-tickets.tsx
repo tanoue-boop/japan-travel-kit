@@ -1235,7 +1235,8 @@ export default function SaganoRomanticTrainTicketsPage({ updated }: { updated: P
         </section>
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            The boat back down the gorge has its own guide: <Link href="/guides/attractions/hozugawa-river-boat-ride" style={{ color: "var(--red)", fontWeight: 600 }}>Hozugawa river boat ride</Link> (¥6,000 for adults, about 2 hours to Arashiyama).
+            The boat back down the gorge has its own guide: <Link href="/guides/attractions/hozugawa-river-boat-ride" style={{ color: "var(--red)", fontWeight: 600 }}>Hozugawa river boat ride</Link> (¥6,000 for adults, about 2 hours to Arashiyama). Booking options and the winter timetable are in{" "}
+            <Link href="/guides/attractions/hozugawa-river-boat-ride" style={{ color: "var(--red)", fontWeight: 600 }}>Hozugawa river boat tickets</Link>.
           </p>
         </section>
         <EsimCtaBottom />
