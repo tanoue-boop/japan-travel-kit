@@ -62,13 +62,13 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
       title="JR 간사이 와이드 패스 2026: 가격, 노선도, 살 만할까"
       description="JR 간사이 와이드 패스(간사이 와이드 에리어 패스) 2026: 5일 성인 ¥12,000, 어린이 ¥6,000. 오카야마부터 기노사키 온천, 시라하마, 다카마쓰까지 이용 범위와 더 저렴해지는 일정."
       h1={<>JR 간사이 와이드 패스 2026: <br />가격, 노선도, 살 만할까?</>}
-      subtitle="5일 가격, 이용 범위가 어디까지인지, 어떤 열차를 탈 수 있는지, 그리고 패스 가격의 두 배 이상을 아낄 수 있는 일정을 한 페이지에 정리했습니다."
+      subtitle="5일 가격, 이용 범위가 어디까지인지, 어떤 열차를 탈 수 있는지, 그리고 개별 승차권 합계가 패스 가격의 두 배를 넘는 일정을 한 페이지에 정리했습니다."
       badges={[`${CHECKED} 확인`, "¥12,000·5일", "외국인 여행자 전용"]}
       updated={updated}
       answer={
         <>
           <p className={styles.bodyText}>
-            JR 간사이 와이드 패스는 <strong>성인 ¥12,000, 어린이(6~11세) ¥6,000</strong>이며 <strong>연속 5일</strong> 동안 이용할 수 있습니다(JR 서일본, {CHECKED} 확인). 교토, 오사카, 고베, 나라 주변 JR에 더해 <strong>산요 신칸센으로 오카야마</strong>, <strong>기노사키 온천</strong>, <strong>아마노하시다테</strong>, 돗토리, <strong>시라하마</strong>, <strong>다카마쓰</strong>까지 갈 수 있습니다. 출국 전에 온라인으로 구매하세요. 클룩 등 해외 여행사에서 교환권을 사거나 JR-WEST ONLINE TRAIN RESERVATION으로 예매한 뒤, JR 서일본 역에서 여권을 제시하고 패스를 받습니다.
+            JR 간사이 와이드 패스는 <strong>성인 ¥12,000, 어린이(6~11세) ¥6,000</strong>이며 <strong>연속 5일</strong> 동안 이용할 수 있습니다(JR 서일본, {CHECKED} 확인). 교토, 오사카, 고베, 나라 일대의 JR 노선에 더해 <strong>산요 신칸센으로 오카야마</strong>, <strong>기노사키 온천</strong>, <strong>아마노하시다테</strong>, 돗토리, <strong>시라하마</strong>, <strong>다카마쓰</strong>까지 갈 수 있습니다. 출국 전에 온라인으로 구매하세요. 클룩 등 해외 여행사에서 교환권을 사거나 JR-WEST ONLINE TRAIN RESERVATION으로 예매한 뒤, JR 서일본 역에서 여권을 제시하고 패스를 받습니다.
           </p>
           <p className={styles.bodyText}>
             신칸센은 신오사카–오카야마 구간 지정석만 이용할 수 있으며(노조미 포함), smartEX 가격으로 이 구간을 한 번 왕복하면 ¥12,520으로 패스 가격보다 비쌉니다. 도카이도 신칸센(교토–신오사카)과 오카야마 서쪽의 신칸센은 이용할 수 없고, 단기 체류 자격으로 입국한 여행자만 사용할 수 있습니다.
@@ -84,7 +84,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
       ]}
       verdict={
         <>
-          <strong>요약:</strong> 5일 중 하루라도 간사이 중심부 밖으로 멀리 가는 일정이 있으면 와이드 패스를 사세요. 오카야마행 신칸센, 기노사키 온천행 고노토리, 시라하마행 구로시오가 그런 경우입니다. 교토, 오사카, 나라, 고베만 다닌다면 WEST QR 간사이 패스(1일 ¥2,700~4일 ¥6,700)가 맞습니다.
+          <strong>요약:</strong> 5일 중 하루라도 간사이 중심부를 벗어나 장거리 이동하는 일정이 있으면 와이드 패스를 사세요. 오카야마행 신칸센, 기노사키 온천행 고노토리, 시라하마행 구로시오를 타는 일정이 이에 해당합니다. 교토, 오사카, 나라, 고베만 다닌다면 WEST QR 간사이 패스(1일 ¥2,700~4일 ¥6,700)가 더 적합합니다.
         </>
       }
       sections={[
@@ -101,7 +101,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
             rows: [["간사이 와이드 패스", "¥12,000", "¥6,000", "연속 5일", "¥2,400"]],
             note: (
               <>
-                최종 확인: {CHECKED_ISO}. 출처: {ext(OFFICIAL, "JR 서일본, 간사이 와이드 패스")}. 클룩은 자체 판매가로 패스를 판매하므로 이용 날짜를 선택해 가격을 확인하세요.
+                최종 확인: {CHECKED_ISO}. 출처: {ext(OFFICIAL, "JR 서일본, 간사이 와이드 패스")}. 클룩에서는 자체 판매 가격이 적용되므로 이용 날짜를 선택해 가격을 확인하세요.
               </>
             ),
           },
@@ -122,7 +122,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
             head: ["", "가격(성인 / 어린이)", "이용 기간", "이용 범위", "신칸센 신오사카–오카야마", "하루카", "추천 일정"],
             rows: [
               ["추천", "간사이 중심부만 → 간사이 패스", "—", "오카야마, 기노사키, 아마노하시다테, 시라하마, 다카마쓰가 일정에 있으면 → 와이드 패스", "—", "—", "—"],
-              ["간사이 와이드 패스", "¥12,000 / ¥6,000", "연속 5일", "간사이와 오카야마, 다카마쓰, 기노사키 온천, 아마노하시다테, 돗토리, 시라하마", "이용 가능, 지정석(노조미 포함)", "이용 가능, 지정석. 구로시오, 고노토리, 슈퍼 하쿠토도 이용 가능", "간사이 밖으로 멀리 가는 날이 하루 이상 있는 5일"],
+              ["간사이 와이드 패스", "¥12,000 / ¥6,000", "연속 5일", "간사이와 오카야마, 다카마쓰, 기노사키 온천, 아마노하시다테, 돗토리, 시라하마", "이용 가능, 지정석(노조미 포함)", "이용 가능, 지정석. 구로시오, 고노토리, 슈퍼 하쿠토도 이용 가능", "간사이를 벗어나 장거리 이동하는 날이 하루 이상 있는 5일"],
               ["WEST QR 간사이 패스", "¥2,700 / ¥1,350(1일)~¥6,700 / ¥3,350(4일)", "1, 2, 3, 4일", "교토, 오사카, 나라, 고베, 히메지, 와카야마", "이용 불가 — “신칸센은 이용할 수 없습니다”", "자유석 무제한, 지정석 2회. 그 밖의 특급은 이용 불가", "간사이 공항에서 시작해 간사이 안에서만 다니는 1~4일"],
             ],
             note: (
@@ -171,11 +171,11 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
           },
         },
         {
-          label: "살 만할까",
-          title: "간사이 와이드 패스는 살 만한가요?",
+          label: "구매할 만할까",
+          title: "간사이 와이드 패스는 구매할 만한가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              5일 안에 멀리 가는 일정이 있을 때만 그렇습니다. 기노사키 온천 왕복 하나만으로 패스 가격을 겨우 넘고, 오카야마와 히메지를 하루에 다녀오는 일정만으로는 넘지 않으며, 두 곳을 모두 도는 5일 일정은 개별 승차권 합계가 패스 가격의 두 배를 넘습니다.
+              5일 안에 장거리 이동 일정이 있을 때만 패스가 더 저렴합니다. 기노사키 온천 왕복 하나만으로 패스 가격을 겨우 넘고, 오카야마와 히메지를 하루에 다녀오는 일정만으로는 넘지 않으며, 두 곳을 모두 도는 5일 일정은 개별 승차권 합계가 패스 가격의 두 배를 넘습니다.
             </p>
           ),
           table: {
@@ -183,7 +183,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
             rows: [
               ["1. 오사카 → 기노사키 온천 → 오사카, 왕복 고노토리", "¥6,140 + ¥6,140 = ¥12,280", "패스가 ¥280 저렴"],
               ["2. 신오사카 → 오카야마(신칸센) → 히메지(신칸센) → 오사카(JR 신쾌속)", "¥6,260 + ¥3,930 + ¥1,460 = ¥11,650", "패스가 ¥350 더 비쌈"],
-              ["3. 5일 순환: 간사이 공항 → 교토(하루카) → 기노사키 온천 → 오사카 → 히메지 → 오카야마 → 신오사카", "¥2,700 + ¥5,370 + ¥6,140 + ¥1,460 + ¥3,930 + ¥6,260 = ¥25,860", "패스가 ¥13,860 저렴"],
+              ["3. 5일 일주: 간사이 공항 → 교토(하루카) → 기노사키 온천 → 오사카 → 히메지 → 오카야마 → 신오사카", "¥2,700 + ¥5,370 + ¥6,140 + ¥1,460 + ¥3,930 + ¥6,260 = ¥25,860", "패스가 ¥13,860 저렴"],
               ["사용한 요금", "교토 → 기노사키 온천 ¥2,640 + 특급요금 ¥2,730, 오사카 ⇔ 기노사키 온천 ¥3,410 + ¥2,730, 오사카 ⇔ 히메지 ¥1,460", "신칸센은 smartEX 지정석 가격(신오사카 ⇔ 오카야마 ¥6,260, 히메지 ⇔ 오카야마 ¥3,930), 하루카 편도 승차권 ¥2,700"],
             ],
             note: (
@@ -197,9 +197,9 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
           },
           ctas: [
             { href: PASS_URL, label: "클룩에서 간사이 와이드 패스 예매하기 →" },
-            { href: KINOSAKI_TOUR_URL, label: "기노사키 온천 게 요리 점심 당일 투어 →" },
+            { href: KINOSAKI_TOUR_URL, label: "게 요리 점심이 포함된 기노사키 온천 당일 투어 →" },
             { href: AMANOHASHIDATE_TOUR_URL, label: "아마노하시다테와 이네 당일 투어 →" },
-            { href: ESIM_URL, label: "여행용 클룩 일본 eSIM →" },
+            { href: ESIM_URL, label: "클룩 일본 여행용 eSIM →" },
           ],
         },
         {
@@ -234,9 +234,9 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
             rows: [
               ["이용 자격", "단기 체류(短期滞在) 자격으로 일본에 입국한 외국 여권 소지자. 해외 영주권이 있는 경우를 포함해 일본 국적자는 이용할 수 없음"],
               ["이용 기간", "연속된 날짜, 첫날 0:00부터 마지막 날 24:00까지(일본 시간)"],
-              ["좌석 예매", "무료. 타기 전에 발매기나 매표소에서 예매하며, 7번째 예매부터는 JR 매표소에서만 가능"],
+              ["좌석 예매", "무료. 타기 전에 발매기나 매표소에서 예매하며, 7번째 좌석 예약부터는 JR 매표소에서만 가능"],
               ["유아", "패스 소지자 1명당 1~5세 유아 2명까지 지정석을 쓰지 않으면 무료"],
-              ["환불", "사용 전에만 가능. 판매 가격에서 10%(최소 ¥220)를 뺀 금액. 이용 시작 후에는 환불 불가"],
+              ["환불", "사용 전에만 환불 가능. 판매 가격에서 수수료 10%(최소 ¥220)를 뺀 금액을 환불. 이용 시작 후에는 환불 불가"],
               ["변경", "교환권을 패스로 교환한 뒤에는 이용 시작일, 기간, 패스 종류를 바꿀 수 없음"],
             ],
             note: <>최종 확인: {CHECKED_ISO}. 출처: {ext(OFFICIAL, "JR 서일본 간사이 와이드 패스")}.</>,
@@ -260,8 +260,8 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
             desc: "히메지에서 시작해 성과 정원을 가이드와 함께 걷는 투어로, 히메지까지 열차로 직접 가는 여행자에게 맞습니다",
           }),
           withKlookLocale(kobeBeefHarbourKitanoDayTour, LOCALE, {
-            title: "고베 규 식사 포함 고베 당일 투어: 하버랜드 대관람차, 기타노, 아리마 온천, 롯코산",
-            desc: "고베 규 식사가 가격에 포함되어 있어 따로 예약해야 하는 식사가 이미 예약된 고베 일주 투어입니다",
+            title: "고베규 식사 포함 고베 당일 투어: 하버랜드 대관람차, 기타노, 아리마 온천, 롯코산",
+            desc: "고베규 식사가 투어 가격에 포함되어 있어 식당을 따로 예약할 필요가 없는 고베 일주 투어입니다",
           }),
         ],
       }}
@@ -274,7 +274,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
           <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link> 가이드를, 이 패스로 다닐 수 있는 5일 일정은{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>간사이 5일 여행 일정(영어)</Link>을 참고하세요. JR 서일본 전체를 하나의 패스로 다니려면{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 서일본 전 지역 패스(영어)</Link>가 있습니다. 시코쿠를 한 바퀴 돈다면{" "}
-          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass(영어)</Link>로 JR 시코쿠와 섬의 사철을 탈 수 있으며, 2026년 12월 1일 판매분부터 가격이 바뀝니다.
+          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass(영어)</Link>로 JR 시코쿠와 시코쿠 지역의 사철을 탈 수 있으며, 2026년 12월 1일 판매분부터 가격이 바뀝니다.
           {" "}고베의 <Link href="/guides/attractions/kobe-suma-seaworld-tickets" hrefLang="en" style={linkStyle}>고베 스마 시월드(영어)</Link>는 시기에 따라 성인 ¥2,900~3,700이며 보통 10:00~18:00에 운영합니다.
           {" "}히메지의 <Link href="/guides/attractions/himeji-central-park-tickets" hrefLang="en" style={linkStyle}>히메지 센트럴 파크(영어)</Link>에는 사파리와 놀이기구가 있으며, 입장료는 날짜에 따라 성인 ¥4,200~4,600입니다.
         </p>
@@ -285,8 +285,8 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
           a: `연속 5일 성인 ¥12,000, 6~11세 어린이 ¥6,000입니다. JR 서일본 패스 페이지, ${CHECKED} 확인.`,
         },
         {
-          q: "간사이 와이드 패스는 살 만한가요?",
-          a: "5일 안에 멀리 가는 일정이 있다면 그렇습니다. 오사카에서 기노사키 온천 왕복은 개별 승차권으로 ¥12,280, 신오사카–오카야마 신칸센 왕복은 smartEX 가격으로 ¥12,520, 간사이 공항–교토–기노사키 온천–오사카–히메지–오카야마–신오사카 순환은 개별 승차권으로 ¥25,860입니다. 교토, 오사카, 나라만 다닌다면 간사이 패스(¥2,700~¥6,700)가 더 저렴합니다.",
+          q: "간사이 와이드 패스는 구매할 만한가요?",
+          a: "5일 안에 장거리 이동 일정이 있다면 패스가 더 저렴합니다. 오사카에서 기노사키 온천 왕복은 개별 승차권으로 ¥12,280, 신오사카–오카야마 신칸센 왕복은 smartEX 가격으로 ¥12,520, 간사이 공항–교토–기노사키 온천–오사카–히메지–오카야마–신오사카를 차례로 도는 일정은 개별 승차권으로 ¥25,860입니다. 교토, 오사카, 나라만 다닌다면 간사이 패스(¥2,700~¥6,700)가 더 저렴합니다.",
         },
         {
           q: "간사이 와이드 패스 노선도는 어디서 볼 수 있나요?",
@@ -298,7 +298,7 @@ export default function KoKansaiWideAreaPassPage({ updated }: { updated: PageUpd
         },
         {
           q: "간사이 와이드 패스로 간사이 공항에서 하루카를 탈 수 있나요?",
-          a: "네. 하루카 지정석이 이용 가능한 특급 열차에 포함되어 있으므로, 공항 열차를 타는 날을 5일 중 첫날로 할 수 있습니다.",
+          a: "네. 특급 하루카 지정석도 패스로 이용할 수 있으므로, 공항 열차를 타는 날을 5일 중 첫날로 할 수 있습니다.",
         },
       ]}
       related={[

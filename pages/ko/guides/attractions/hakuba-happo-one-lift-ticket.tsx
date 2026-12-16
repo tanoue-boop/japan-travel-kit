@@ -51,7 +51,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
             <strong>핫포오네 1일권은 성수기(2026년 12월 19일~2027년 3월 22일) 성인(18~64세) ¥9,800</strong>이고, 시즌 초(12월 1~18일)와 봄 시즌에는 ¥6,400입니다. <strong>얼리버드 온라인 리프트권은 2026년 10월 1일부터 11월 30일까지 판매했으며 지금은 판매가 끝났습니다</strong>. 일본 마이넘버 카드가 없는 여행자가 살 수 있었던 얼리버드 리프트권은 ¥16,600의 2일권뿐이었습니다. 2026-27 시즌 핫포오네에는 야간 스키가 없습니다. 어린이(6~17세)는 절반 요금(성수기 ¥4,900), 65세 이상은 ¥9,500이며, 5세 이하 유아는 무료입니다.
           </p>
           <p className={styles.bodyText}>
-            <strong>적설 상황:</strong> 핫포오네는 2026년 12월 11일, 눈이 부족해 스키장 영업 재개를 연기했으며 재개일은 공식 사이트에서 알립니다. 곤돌라와 알펜 쿼드 리프트는 관광용으로 운행합니다(
+            <strong>적설 상황:</strong> 핫포오네는 2026년 12월 11일, 적설량 부족으로 스키장 운영 재개를 연기했으며 재개일은 공식 사이트에서 알립니다. 곤돌라와 알펜 쿼드 리프트는 관광용으로 운행합니다(
             <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>공식 공지</a>). 하쿠바 밸리의 다른 스키장도 이용하려면 하쿠바 밸리 공통권(성인 하루 ¥11,100)을 확인하세요. 10개 스키장과 하쿠바 밸리 셔틀버스를 이용할 수 있습니다. 클룩에서는 도쿄 왕복 버스, 리프트권, 장비 대여가 포함된 핫포오네 패키지를 판매합니다. 하쿠바 핫포오네 공식 리프트권 페이지를 {CHECKED}에 확인했습니다.
           </p>
         </>
@@ -65,7 +65,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
       ]}
       verdict={
         <>
-          <strong>요약:</strong> 핫포오네에서만 스키를 탄다면 핫포오네 리프트권으로 충분합니다. 고류, 츠가이케, 이와타케로 이동하는 날에는 ¥1,300을 더 내고 하쿠바 밸리 공통권을 사세요.
+          <strong>요약:</strong> 핫포오네에서만 스키를 탄다면 핫포오네 리프트권으로 충분합니다. 고류, 츠가이케, 이와타케에서 스키를 타는 날에는 ¥1,300을 더 내고 하쿠바 밸리 공통권을 사세요.
         </>
       }
       sections={[
@@ -74,7 +74,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           title: "2026-27 핫포오네 리프트권은 얼마인가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              현장 매표소 요금입니다. 어린이는 6~17세이며, 중고등학생은 학생증을 제시합니다. 2일권은 연속되지 않은 이틀에도 사용할 수 있습니다. 날씨로 리프트 운행이 중단되면 다른 날짜에 리프트권을 사용할 수 있지만 환불은 되지 않습니다. 기존 IC 리프트권에 온라인으로 충전하면 조금 저렴합니다(성수기 하루 ¥9,500).
+              현장 매표소 요금입니다. 어린이는 6~17세이며, 중고등학생은 학생증을 제시합니다. 2일권은 연속된 날짜가 아니어도 사용할 수 있습니다. 날씨로 리프트 운행이 중단되면 다른 날짜에 리프트권을 사용할 수 있지만 환불은 되지 않습니다. 기존 IC 리프트권에 온라인으로 충전하면 조금 저렴합니다(성수기 하루 ¥9,500).
             </p>
           ),
           table: {
@@ -88,7 +88,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
             ],
             note: (
               <>
-                Last checked: 2026-12-11.{" "}
+                마지막 확인: 2026-12-11.{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>.{" "}
                 하쿠바 밸리 공통권은 나이 구분이 다르며, 13세 이상은 하루 ¥11,100, 6~12세는 ¥6,400입니다. 클룩은 패키지를 자체 판매가로 판매합니다.
               </>
@@ -107,8 +107,8 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           table: {
             head: ["리프트", "첫 운행", "마지막 운행"],
             rows: [
-              ["결론: 주간만 운행, 야간 리프트 없음", "8:00부터", "15:10~15:30쯤"],
-              ["아담 곤돌라", "8:00", "상행 마지막 14:00, 하행 마지막 16:00"],
+              ["요약: 주간 운행만, 야간 리프트 없음", "8:00부터", "15:10~15:30쯤"],
+              ["아담 곤돌라", "8:00", "상행 마지막 운행 14:00, 하행 마지막 운행 16:00"],
               ["파노라마", "8:15", "15:30"],
               ["국제 3", "8:15", "15:20"],
               ["알펜 쿼드", "8:30", "15:10"],
@@ -116,7 +116,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
             ],
             note: (
               <>
-                Last checked: 2026-12-11.{" "}
+                마지막 확인: 2026-12-11.{" "}
                 <a href={LIFTS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/gelande/lift</a>{" "}
                 (2026년 12월 8일 게시된 운행 시간이며, 적설과 날씨에 따라 바뀝니다).
               </>
@@ -158,12 +158,12 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
         <p className={styles.bodyText}>
           도쿄와 다른 스키장에서 가는 방법은 <Link href="/guides/attractions/hakuba-ski-tours" hrefLang="en" style={linkStyle}>하쿠바 스키 투어(영어)</Link>와{" "}
           <Link href="/guides/attractions/japan-ski-trip-itinerary" hrefLang="en" style={linkStyle}>일본 스키 여행 일정(영어)</Link>을 보세요. 5일 일정 중 하루를 핫포오네에서 보내는 방법은{" "}
-          <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>하쿠바 스키 일정(영어)</Link>에 있습니다. 리프트 가까운 숙소는{" "}
+          <Link href="/guides/attractions/hakuba-5-day-ski-itinerary" hrefLang="en" style={linkStyle}>하쿠바 스키 일정(영어)</Link>에 있습니다. 리프트와 가까운 숙소는{" "}
           <Link href="/guides/attractions/where-to-stay-in-hakuba" hrefLang="en" style={linkStyle}>하쿠바 숙소 지역(영어)</Link>(핫포, 와다노, 에코랜드, 고류)을, 도쿄에서 가는 열차와 버스는{" "}
           <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법(영어)</Link>을 참고하세요. 주변 여행지는{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>노자와 온천 스키장 가이드(영어)</Link>와{" "}
-          <Link href="/ko/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>지고쿠다니 원숭이 공원 투어</Link>를 보세요. 북쪽의 다음 스키장은{" "}
-          <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" hrefLang="en" style={linkStyle}>하쿠바 이와타케 리프트권 가격(영어)</Link>에 있습니다. 출발 전에는{" "}
+          <Link href="/ko/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>지고쿠다니 원숭이 공원 투어</Link>를 보세요. 북쪽에 있는 하쿠바 이와타케 스키장의 리프트권 가격은{" "}
+          <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" hrefLang="en" style={linkStyle}>해당 가이드(영어)</Link>에서 확인할 수 있습니다. 출발 전에는{" "}
           <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.
         </p>
       }
@@ -178,7 +178,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
         },
         {
           q: "핫포오네는 지금 운영하나요?",
-          a: "2026년 12월 11일 기준 스키 영업은 하지 않습니다. 눈이 부족해 슬로프 영업 재개를 연기했으며 재개일은 공식 사이트에 공지됩니다. 곤돌라와 알펜 쿼드는 관광용으로 운행합니다. 시즌은 시즌 초(12월 1~18일), 성수기(2026년 12월 19일~2027년 3월 22일), 봄 시즌(2027년 5월 5일까지)입니다.",
+          a: "2026년 12월 11일 기준 스키 영업은 하지 않습니다. 적설량 부족으로 슬로프 운영 재개를 연기했으며 재개일은 공식 사이트에 공지됩니다. 곤돌라와 알펜 쿼드는 관광용으로 운행합니다. 시즌은 시즌 초(12월 1~18일), 성수기(2026년 12월 19일~2027년 3월 22일), 봄 시즌(2027년 5월 5일까지)입니다.",
         },
         {
           q: "핫포오네에서 야간 스키를 탈 수 있나요?",

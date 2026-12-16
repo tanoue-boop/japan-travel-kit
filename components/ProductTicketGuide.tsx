@@ -106,7 +106,7 @@ const LABELS: Record<TranslatedLocale, Labels> = {
   ko: {
     updated: (m) => `${m} 업데이트`,
     quickAnswer: "핵심 정보",
-    sameDayLabel: "같은 날 함께",
+    sameDayLabel: "함께 이용하면 좋은 서비스",
     sameDayArrow: (d) => `${d} · 클룩에서 보기 →`,
     faqHeading: "자주 묻는 질문",
     relatedLabel: "함께 읽기",

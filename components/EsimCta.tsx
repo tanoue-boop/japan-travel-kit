@@ -125,7 +125,7 @@ const COPY: Record<Locale, Copy> = {
     orderNetworks: "Simbye는 일본 4개 통신사 회선을 모두 표시합니다",
     insuranceName: "여행자 보험",
     insuranceText: "SafetyWing Nomad Insurance는 출발 전은 물론 여행 중에도 가입할 수 있는 구독형 보험이며, 두 플랜 모두 자기부담금이 없습니다.",
-    insuranceSki: "헬멧을 착용하고 정규 슬로프에서 스키나 스노보드를 타는 경우에는 보장하며, 오프피스트는 보장하지 않습니다.",
+    insuranceSki: "헬멧을 착용하고 정규 슬로프에서 스키나 스노보드를 타는 경우에는 보장하며, 오프피스트(정규 슬로프 외 구역)는 보장하지 않습니다.",
     insuranceCta: "SafetyWing 견적 보기 →",
     insuranceMore: { href: "/ko/guides/money/best-travel-insurance-japan", label: "보험사 비교" },
     note: "제휴 링크이며, 추가 비용 없이 저희가 수수료를 받을 수 있습니다. 구매 전에 판매처 페이지에서 요금제와 조건을 확인하세요.",

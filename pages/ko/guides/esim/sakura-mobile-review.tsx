@@ -129,13 +129,13 @@ function usdFor(days: number, unlimited: boolean): string {
 const productRows = [
   { product: "여행용 eSIM, 하루 3 GB(docomo)", length: "1~90일", data: "하루 3 GB, 이후 200 kbps", price: "7일 ¥4,620, 30일 ¥9,900", calls: "아니요, 데이터 전용" },
   { product: "여행용 eSIM, 무제한(au)", length: "1~31일", data: "휴대폰 자체 사용은 무제한", price: "7일 ¥5,775, 30일 ¥14,575", calls: "아니요, 데이터 전용" },
-  { product: "여행용 음성+데이터 eSIM(au)", length: "최대 90일", data: "하루 3 GB", price: "공식 요금표 참고", calls: "예, 일본 전화번호, 국내 통화 최대 480분, 대면 본인 확인 필요" },
+  { product: "여행용 음성 통화+데이터 eSIM(au)", length: "최대 90일", data: "하루 3 GB", price: "공식 요금표 참고", calls: "예, 일본 전화번호, 일본 국내 통화 최대 480분, 대면 본인 인증 필요" },
   { product: "여행용 SIM 카드", length: "4~93일", data: "하루 3 GB 또는 무제한", price: "¥3,850부터", calls: "아니요, 데이터 전용" },
   { product: "여행용 포켓와이파이 렌털", length: "1일 단위", data: "모든 기기에서 함께 쓰는 와이파이", price: "하루 ¥329부터", calls: "아니요" },
-  { product: "월정액 음성+데이터 SIM / eSIM(docomo)", length: "월 단위", data: "월 5~100 GB", price: "월 ¥3,278~¥12,078 + 개통비 ¥5,500", calls: "예, 070/080/090 번호, 통화료 30초당 16.5엔" },
+  { product: "월정액 음성 통화+데이터 SIM / eSIM(docomo)", length: "월 단위", data: "월 5~100 GB", price: "월 ¥3,278~¥12,078 + 개통비 ¥5,500", calls: "예, 070/080/090 번호, 통화료 30초당 16.5엔" },
   { product: "월정액 데이터 전용 SIM / eSIM(docomo)", length: "월 단위", data: "월 5~100 GB", price: "월 ¥2,728~¥11,528 + 개통비 ¥5,500", calls: "아니요" },
   { product: "월정액 포켓와이파이(SoftBank)", length: "월 단위", data: "100 GB 또는 200 GB", price: "월 ¥5,478 또는 ¥7,128 + 개통비 ¥5,500", calls: "아니요" },
-  { product: "홈 와이파이 / 광회선", length: "연간 약정 없음", data: "무제한", price: "월 ¥7,678(홈 와이파이, 1 Gbps 광회선), ¥10,428(10 Gbps)", calls: "아니요" },
+  { product: "홈 와이파이 / 광인터넷", length: "연간 약정 없음", data: "무제한", price: "월 ¥7,678(홈 와이파이, 1 Gbps 광인터넷), ¥10,428(10 Gbps)", calls: "아니요" },
 ];
 
 const orderRows = [
@@ -146,7 +146,7 @@ const orderRows = [
     starts: "하루 3 GB: 설치한 날부터. 무제한: 일본에서 휴대폰이 통신망에 연결된 날부터",
   },
   {
-    product: "여행용 음성+데이터 eSIM",
+    product: "여행용 음성 통화+데이터 eSIM",
     order: "온라인으로 주문",
     receive: "본인 확인을 위해 카운터에서 직접 수령. eSIM을 이메일로 보내지 않음",
     starts: "본인 확인 뒤 QR 코드가 발급된 날부터",
@@ -161,7 +161,7 @@ const orderRows = [
     product: "포켓와이파이 렌털",
     order: "온라인으로 주문",
     receive: "나리타, 하네다, 간사이, 후쿠오카 또는 신치토세 공항, 우체국, 숙소",
-    starts: "선불 반송 봉투에 넣어 일본 우체국 우체통에 반납",
+    starts: "요금 선납 반송 봉투에 넣어 일본의 우체통에 투함",
   },
   {
     product: "월정액 SIM / eSIM",
@@ -186,11 +186,11 @@ const planDiffRows = [
   { feature: "고속 데이터", unlimited: "휴대폰 자체 사용은 무제한, 하루 제한 없음", cap: "하루 최대 3 GB" },
   {
     feature: "하루 사용량을 넘긴 뒤",
-    unlimited: "다 쓸 하루 사용량이 없음",
-    cap: "끊기지는 않지만 eSIM은 200 kbps, 물리 SIM 카드는 1 Mbps로 제한",
+    unlimited: "일일 데이터 사용량 제한 없음",
+    cap: "끊기지는 않지만 eSIM은 200 kbps, 실물 SIM 카드는 1 Mbps로 제한",
   },
   {
-    feature: "초기화 시점",
+    feature: "데이터 제공량 갱신 시점",
     unlimited: "—",
     cap: "매일 일본 시간 자정",
   },
@@ -203,7 +203,7 @@ const planDiffRows = [
   {
     feature: "일본 전화번호",
     unlimited: "아니요, 데이터 전용",
-    cap: "이 요금제는 데이터 전용. 별도의 음성+데이터 eSIM에는 번호가 있음",
+    cap: "이 요금제는 데이터 전용. 별도의 음성 통화+데이터 eSIM에는 번호가 있음",
   },
   {
     feature: "설치할 수 있는 시점",
@@ -219,13 +219,13 @@ const planDiffRows = [
 
 const simVsEsimRows = [
   { feature: "받는 방법", esim: "발급되는 QR 코드. 배송 없음", sim: "일본 안에서 수령하거나 배송받음" },
-  { feature: "판매하는 기간", esim: "1~90일", sim: "4, 7, 10, 12, 15, 21, 31, 46, 62, 93일" },
+  { feature: "선택 가능한 이용 기간", esim: "1~90일", sim: "4, 7, 10, 12, 15, 21, 31, 46, 62, 93일" },
   { feature: "통신망", esim: "au(무제한) 또는 docomo(하루 3 GB)", sim: "au(무제한) 또는 docomo(하루 3 GB)" },
   { feature: "하루 3 GB를 다 쓴 뒤 속도", esim: "200 kbps", sim: "1 Mbps" },
-  { feature: "일본 전화번호", esim: "데이터 전용. 음성+데이터 eSIM은 별도 상품", sim: "아니요, 데이터 전용" },
+  { feature: "일본 전화번호", esim: "데이터 전용. 음성 통화+데이터 eSIM은 별도 상품", sim: "아니요, 데이터 전용" },
   {
     feature: "필요한 기기",
-    esim: "SIM 프리이고 eSIM 지원. 중국, 홍콩, 마카오판 iPhone과 Apple Watch는 사용 불가",
+    esim: "SIM 프리이고 eSIM 지원. 중국·홍콩·마카오에서 판매된 iPhone과 Apple Watch는 사용 불가",
     sim: "SIM 프리(잠금 해제)",
   },
   { feature: "준비 기간", esim: "없음. 우편이 아니라 발급 방식", sim: "수령일 최소 3일 전까지 주문" },
@@ -234,7 +234,7 @@ const simVsEsimRows = [
 
 const pickupRows = [
   { where: "공항 카운터", detail: "나리타, 하네다, 간사이, 후쿠오카 국제공항. 간사이와 후쿠오카는 Sakura Mobile 자체 카운터, 나리타와 하네다는 제휴 카운터", note: "가장 일반적인 방법. 도착해서 받으면 열차를 타기 전에 인터넷 연결" },
-  { where: "Sakura Mobile 신주쿠 사무소", detail: "도쿄 니시신주쿠(후사(요코타), 이와쿠니, 사세보에도 제휴 카운터)", note: "도쿄 중심부 호텔에 머물 때, 또는 음성+데이터의 대면 본인 확인" },
+  { where: "Sakura Mobile 신주쿠 사무소", detail: "도쿄 니시신주쿠(훗사(요코타), 이와쿠니, 사세보에도 제휴 카운터)", note: "도쿄 중심부 호텔에 머물 때, 또는 음성 통화+데이터의 대면 본인 인증" },
   { where: "호텔", detail: "Sakura Mobile이 일본 내 모든 호텔로 배송", note: "체크인 때 수령. 늦게 도착하거나 카운터가 없는 공항으로 들어올 때 좋음" },
   { where: "가까운 우체국", detail: "전국에서 이용 가능", note: "Sakura Mobile은 택배를 받기 어려운 에어비앤비 숙박에 이 방법을 권함" },
   { where: "거주지 주소", detail: "거주지 주소를 포함해 일본 전역에서 수령 가능", note: "친구나 가족 집, 장기 임대 숙소에 머물 때" },
@@ -242,24 +242,24 @@ const pickupRows = [
 
 const pros = [
   "영어 사이트, 영어 결제, 영어 고객센터",
-  "eSIM, 물리 SIM 카드, 포켓와이파이 세 가지 방법을 한 회사에서",
+  "eSIM, 실물 SIM 카드, 포켓와이파이 세 가지 방법을 한 회사에서",
   "au 무제한 5G 또는 docomo 하루 3 GB",
-  "음성+데이터 eSIM으로 일본 전화번호를 받을 수 있음",
+  "음성 통화+데이터 eSIM으로 일본 전화번호를 받을 수 있음",
   "나리타, 하네다, 간사이, 후쿠오카에서 수령하거나 호텔로 배송",
 ];
 
 const cons = [
   "데이터 전용 여행용 eSIM보다 몇 배 비쌈",
   "주력 eSIM과 SIM 카드 요금제에는 전화번호가 없음",
-  "음성+데이터는 도착 후 대면 본인 확인이 필요",
-  "중국, 홍콩, 마카오판 iPhone은 eSIM을 아예 쓸 수 없음",
+  "음성 통화+데이터는 도착 후 대면 본인 인증이 필요",
+  "중국·홍콩·마카오에서 판매된 iPhone은 eSIM을 아예 쓸 수 없음",
   "무제한 요금제의 핫스팟 데이터는 휴대폰 자체 사용과 달리 여행 전체 한도가 있음",
 ];
 
 const whoFor = [
   {
     title: "장기 체류 여행자",
-    desc: "eSIM은 최대 90일, 물리 SIM은 최대 93일까지 하루 단위로 팔기 때문에, 6주 체류도 짧은 요금제를 이어 살 필요 없이 한 번에 살 수 있습니다.",
+    desc: "eSIM은 최대 90일, 실물 SIM은 최대 93일까지 하루 단위로 팔기 때문에, 6주 체류도 짧은 요금제를 이어 살 필요 없이 한 번에 살 수 있습니다.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -271,7 +271,7 @@ const whoFor = [
   },
   {
     title: "일본 전화번호가 필요한 여행자",
-    desc: "일본 여행용 eSIM은 거의 모두 데이터 전용입니다. Sakura Mobile의 음성+데이터 eSIM은 예외로, 일본에 도착한 뒤 대면 본인 확인을 거치면 일본 전화번호, SMS, 국내 통화를 쓸 수 있습니다.",
+    desc: "일본 여행용 eSIM은 거의 모두 데이터 전용입니다. Sakura Mobile의 음성 통화+데이터 eSIM은 예외로, 일본에 도착한 뒤 대면 본인 인증을 거치면 일본 전화번호, SMS, 일본 국내 통화를 쓸 수 있습니다.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -290,7 +290,7 @@ const whoFor = [
   },
   {
     title: "휴대폰이 eSIM을 쓸 수 없는 사람",
-    desc: "잠긴 단말기, 오래된 휴대폰, 중국·홍콩·마카오판 iPhone이라면 대부분의 여행용 eSIM을 쓸 수 없습니다. Sakura Mobile에는 물리 SIM 카드와 포켓와이파이 렌털이 있어 대신 쓸 수 있습니다.",
+    desc: "SIM 잠금이 해제되지 않은 단말기, 오래된 휴대폰, 중국·홍콩·마카오에서 판매된 iPhone이라면 대부분의 여행용 eSIM을 쓸 수 없습니다. Sakura Mobile에는 실물 SIM 카드와 포켓와이파이 렌털이 있어 대신 쓸 수 있습니다.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -302,11 +302,11 @@ const whoFor = [
 const setupSteps = [
   {
     title: "휴대폰의 다른 eSIM과 SIM을 모두 끄기",
-    desc: "Sakura Mobile 설정 안내의 첫 단계입니다. 설치가 다른 회선에 잘못 들어가지 않도록, 시작하기 전에 Sakura Mobile 외의 eSIM과 물리 SIM을 모두 끄세요.",
+    desc: "Sakura Mobile 설정 안내의 첫 단계입니다. 설치가 다른 회선에 잘못 들어가지 않도록, 시작하기 전에 Sakura Mobile 외의 eSIM과 실물 SIM을 모두 끄세요.",
   },
   {
     title: "안정적인 와이파이에 연결하기",
-    desc: "프로필은 인터넷으로 내려받으므로 도중에 끊기지 않는 연결이 필요합니다. 걸어가면서 멀어지는 공항 와이파이가 아니라 호텔이나 집 와이파이를 쓰세요.",
+    desc: "프로필은 인터넷으로 내려받으므로 도중에 끊기지 않는 연결이 필요합니다. 이동 중 연결이 끊길 수 있는 공항 와이파이 대신 호텔이나 집 와이파이를 쓰세요.",
   },
   {
     title: "QR 코드를 발급해 스캔하거나 길게 누르기",
@@ -318,14 +318,14 @@ const setupSteps = [
   },
   {
     title: "요금제에 맞는 시점에 설치하기",
-    desc: "무제한은 출국 전에 설치할 수 있고, 이용 기간은 일본에 도착한 뒤 시작됩니다. 하루 3 GB 요금제는 설치하는 순간 이용 기간이 시작되므로 도착한 뒤에 설치하세요. 음성+데이터는 도착 전에는 개통할 수 없습니다.",
+    desc: "무제한은 출국 전에 설치할 수 있고, 이용 기간은 일본에 도착한 뒤 시작됩니다. 하루 3 GB 요금제는 설치하는 순간 이용 기간이 시작되므로 도착한 뒤에 설치하세요. 음성 통화+데이터는 도착 전에는 개통할 수 없습니다.",
   },
 ];
 
 const faqItems: FaqItem[] = [
   {
     q: "Sakura Mobile은 믿을 만한가요?",
-    a: `네. Sakura Mobile은 도쿄 신주쿠구 니시신주쿠 1-3-13 Zenken Plaza II의 Og inc.가 운영하며, 2014년부터 고객 50만 명 이상에게 서비스해 왔다고 밝힙니다. 가입과 지원을 영어로 받을 수 있고, docomo와 au 요금제가 있으며, 간사이와 후쿠오카 공항에 자체 카운터, 나리타와 하네다 공항에 제휴 카운터가 있습니다(sakuramobile.jp/about-us, ${R01_CHECKED_ISO} 확인). Trustpilot에서는 ${TRUSTPILOT_CHECKED} 확인 기준 리뷰 1,586건, TrustScore 4.8이었습니다. 1~2주 데이터 전용 여행이라면 저렴한 선택은 아닙니다. 7일 여행용 eSIM은 ${SAKURA_7.cap}(하루 3 GB) 또는 ${SAKURA_7.unlimited}(무제한)이며 세금 포함입니다.`,
+    a: `네. Sakura Mobile은 도쿄 신주쿠구 니시신주쿠 1-3-13 Zenken Plaza II의 Og inc.가 운영하며, 2014년부터 지금까지 50만 명 이상의 고객에게 서비스를 제공했다고 밝히고 있습니다. 영어로 가입할 수 있고 영어 고객 지원도 받을 수 있으며, docomo와 au 요금제가 있으며, 간사이와 후쿠오카 공항에 자체 카운터, 나리타와 하네다 공항에 제휴 카운터가 있습니다(sakuramobile.jp/about-us, ${R01_CHECKED_ISO} 확인). Trustpilot에서는 ${TRUSTPILOT_CHECKED} 확인 기준 리뷰 1,586건, TrustScore 4.8이었습니다. 1~2주 여행에 모바일 데이터만 필요하다면 저렴한 선택은 아닙니다. 7일 여행용 eSIM은 ${SAKURA_7.cap}(하루 3 GB) 또는 ${SAKURA_7.unlimited}(무제한)이며 세금 포함입니다.`,
   },
   {
     q: "Sakura Mobile 하루 3 GB와 무제한, 어느 쪽을 골라야 하나요?",
@@ -333,11 +333,11 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "Sakura Mobile과 Japan Wireless, 무제한 데이터는 어느 쪽이 나은가요?",
-    a: `짧은 여행이라면 Japan Wireless가 더 저렴합니다. KDDI 망의 5G 무제한 eSIM이 7일 ${yen(JW_7?.yen)}, 14일 ${yen(JW_14?.yen)}이고, Sakura Mobile 무제한은 ${SAKURA_7.unlimited}, ${SAKURA_14.unlimited}이며 둘 다 하루 데이터 제한이 없습니다. 한 달 넘게 머물거나(하루 3 GB 요금제는 최대 90일), 물리 SIM 카드나 음성+데이터 eSIM의 일본 전화번호가 필요하다면 Sakura Mobile이 낫습니다. Japan Wireless는 ${JW_ESIM_RECHECKED}, Sakura Mobile은 ${R01_CHECKED_ISO} 확인.`,
+    a: `짧은 여행이라면 Japan Wireless가 더 저렴합니다. KDDI 망의 5G 무제한 eSIM이 7일 ${yen(JW_7?.yen)}, 14일 ${yen(JW_14?.yen)}이고, Sakura Mobile 무제한은 ${SAKURA_7.unlimited}, ${SAKURA_14.unlimited}이며 둘 다 하루 데이터 제한이 없습니다. 한 달 넘게 머물거나(하루 3 GB 요금제는 최대 90일), 실물 SIM 카드나 음성 통화+데이터 eSIM의 일본 전화번호가 필요하다면 Sakura Mobile이 낫습니다. Japan Wireless는 ${JW_ESIM_RECHECKED}, Sakura Mobile은 ${R01_CHECKED_ISO} 확인.`,
   },
   {
     q: "Sakura Mobile eSIM에 일본 전화번호가 있나요?",
-    a: `데이터 eSIM에는 없습니다. 하루 3 GB와 무제한 eSIM은 데이터 전용입니다. 하루 3 GB 음성+데이터 eSIM(au)은 일본 전화번호, SMS, 국내 통화(1~10일 요금제 최대 120분, 61~90일 480분)가 포함되며 7일 ${SAKURA_7.voice}, 14일 ${SAKURA_14.voice}(세금 포함)이지만, 시작하기 전에 공항 카운터나 신주쿠 사무소에서 대면 본인 확인을 받아야 합니다. 거주자는 월정액 음성+데이터 SIM 또는 eSIM으로 070/080/090 번호를 받습니다. ${R01_CHECKED_ISO}에 sakuramobile.jp에서 확인했습니다.`,
+    a: `데이터 eSIM에는 없습니다. 하루 3 GB와 무제한 eSIM은 데이터 전용입니다. 하루 3 GB 음성 통화+데이터 eSIM(au)은 일본 전화번호, SMS, 일본 국내 통화(1~10일 요금제 최대 120분, 61~90일 480분)가 포함되며 7일 ${SAKURA_7.voice}, 14일 ${SAKURA_14.voice}(세금 포함)이지만, 시작하기 전에 공항 카운터나 신주쿠 사무소에서 대면 본인 인증을 받아야 합니다. 거주자는 월정액 음성 통화+데이터 SIM 또는 eSIM으로 070/080/090 번호를 받습니다. ${R01_CHECKED_ISO}에 sakuramobile.jp에서 확인했습니다.`,
   },
   {
     q: "Sakura Mobile SIM 카드는 어디서 받나요?",
@@ -524,7 +524,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             회사로, 나리타, 하네다, 간사이, 후쿠오카 공항에 수령 카운터가 있습니다(sakuramobile.jp, 최종 확인: {OPENING_CHECKED_ISO}).
           </p>
           <div className={styles.heroBadges}>
-            {["매일 가격 확인", "독립 리뷰", "물리 SIM과 eSIM"].map((t) => (
+            {["매일 가격 확인", "독립 리뷰", "실물 SIM과 eSIM"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -553,14 +553,14 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <a href={esimLink("simbye")} className={tools.inlineLink} target="_blank" rel="sponsored nofollow noopener">
             Simbye 일본 요금제 보기 →
           </a>{" "}
-          클룩 가격은 날짜에 따라 달라지므로 싣지 않았습니다.
+          클룩 가격은 날짜에 따라 달라지므로 별도로 표기하지 않았습니다.
         </p>
 
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <h2 className={styles.sectionTitle}>Sakura Mobile은 믿을 만한가요?</h2>
           <p className={styles.bodyText}>
             네. Sakura Mobile은 도쿄 신주쿠구 니시신주쿠의 회사 Og inc.가 운영하는 서비스이며, 2014년부터 고객 50만 명 이상에게
-            서비스해 왔다고 밝힙니다. 신뢰보다는 가격이 문제입니다. 1~2주 데이터 전용 여행이라면 데이터 전용 eSIM보다 비쌉니다.
+            서비스해 왔다고 밝힙니다. 신뢰보다는 가격이 문제입니다. 1~2주 여행에 모바일 데이터만 필요하다면 데이터 전용 eSIM보다 비쌉니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -611,8 +611,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile eSIM과 SIM 카드 중 무엇을 고를까?</h2>
           <p className={styles.bodyText}>
-            통신망과 요금제(docomo 하루 3 GB 또는 au 무제한)는 같고 받는 방법이 다릅니다. eSIM은 이메일로 받는 QR 코드로 1~90일로
-            팔고, SIM 카드는 일본에서 받는 실물 카드로 4~93일로 팝니다. 휴대폰이 eSIM을 쓸 수 없다면(중국, 홍콩, 마카오판 iPhone
+            통신망과 요금제(docomo 하루 3 GB 또는 au 무제한)는 같고 받는 방법이 다릅니다. eSIM은 이메일로 QR 코드를 받는 방식이며 이용 기간은 1~90일이고,
+            SIM 카드는 일본에서 받는 실물 카드이며 이용 기간은 4~93일입니다. 휴대폰이 eSIM을 쓸 수 없다면(중국·홍콩·마카오에서 판매된 iPhone
             포함) SIM 카드를 고르세요. 하루 3 GB를 넘기면 eSIM은 200 kbps, SIM 카드는 1 Mbps로 느려집니다.
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile 요금은 얼마인가요?</h2>
@@ -624,7 +624,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>Sakura Mobile SIM 카드를 공항에서 받을 수 있나요?</h2>
           <p className={styles.bodyText}>
             네. 수령일 최소 3일 전까지 주문하면 나리타, 하네다, 간사이, 후쿠오카 공항 네 곳의 카운터에서 받을 수 있습니다. 호텔이나
-            우체국으로 받을 수도 있고, 데이터 eSIM은 수령할 필요가 전혀 없습니다.
+            우체국에서도 수령할 수 있고, 데이터 eSIM은 수령할 필요가 전혀 없습니다.
           </p>
         </section>
 
@@ -632,9 +632,9 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
         <p className={styles.bodyText}>
           <strong>Sakura Mobile 한 줄 요약:</strong> 여행용 eSIM은 <strong>{verdictPrices.sakuraTravelFrom}부터</strong>(7일 하루
           3 GB {verdictPrices.sakuraTravel7Days3Gb}, 무제한 {verdictPrices.sakuraTravel7DaysUnlimited}), 일본 전화번호가 있는{" "}
-          <strong>월정액 음성+데이터 요금제는 월 {verdictPrices.sakuraMonthly5Gb}부터</strong>에 개통비{" "}
+          <strong>월정액 음성 통화+데이터 요금제는 월 {verdictPrices.sakuraMonthly5Gb}부터</strong>에 개통비{" "}
           {verdictPrices.sakuraActivation}이 추가되며 세금 포함입니다(sakuramobile.jp, {VERDICT_CHECKED} 확인). 신청은 Sakura
-          Mobile 사이트에서 합니다. 1~2주 데이터 전용 여행이라면 아래 표의 클룩 eSIM을 사는 편이 더 간단합니다.
+          Mobile 사이트에서 합니다. 1~2주 여행에 모바일 데이터만 필요하다면 아래 표의 클룩 eSIM을 사는 편이 더 간단합니다.
         </p>
         <p style={{ margin: "0 0 1.1rem" }}>
           <a href={SAKURA_AFFILIATE} className={styles.verdictBtn} target="_blank" rel="noopener noreferrer nofollow">
@@ -646,8 +646,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
         <p className={styles.bodyText}>
           <strong>Sakura Mobile eSIM의 데이터 요금제는 두 가지로, docomo 하루 3 GB가 7일 {SAKURA_7.cap}(14일{" "}
           {SAKURA_14.cap}), au 무제한이 7일 {SAKURA_7.unlimited}(14일 {SAKURA_14.unlimited})이며 세금 포함입니다.</strong> 짧은
-          여행에서 하루 제한 없는 데이터를 가장 싸게 쓰려면 Japan Wireless 5G 무제한 eSIM이 7일 {yen(JW_7?.yen)}이고, 일본
-          전화번호(음성+데이터 eSIM), 물리 SIM 카드, 한 달 넘는 체류(하루 3 GB는 최대 90일)가 필요하다면 Sakura Mobile을 사세요
+          여행에서 일일 데이터 사용량 제한 없이 가장 저렴하게 쓰려면 Japan Wireless 5G 무제한 eSIM이 7일 {yen(JW_7?.yen)}이고, 일본
+          전화번호(음성 통화+데이터 eSIM), 실물 SIM 카드, 한 달 넘는 체류(하루 3 GB는 최대 90일)가 필요하다면 Sakura Mobile을 사세요
           (sakuramobile.jp {R01_CHECKED_ISO}, japan-wireless.com {JW_ESIM_RECHECKED} 확인).
         </p>
         <p className={styles.bodyText}>
@@ -667,7 +667,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>요금제와 가격</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile은 무엇을 팔고, 요금제별 가격은 얼마인가요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            상품은 두 종류입니다. 하루 단위로 사는 여행용 요금제와 일본에 사는 사람을 위한 월정액 요금제입니다. 월정액 음성+데이터
+            상품은 두 종류입니다. 하루 단위로 사는 여행용 요금제와 일본에 사는 사람을 위한 월정액 요금제입니다. 월정액 음성 통화+데이터
             SIM 또는 eSIM은 일본 전화번호와 함께 <strong>월 ¥3,278</strong>부터이고, 여행용 eSIM 1주일은 <strong>¥4,620</strong>
             입니다. 모든 가격은 세금 포함입니다.
           </p>
@@ -710,7 +710,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             <a href={SAKURA_SIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>여행용 SIM 카드</a>,{" "}
             <a href={SAKURA_WIFI_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>포켓와이파이 렌털</a>,{" "}
             <a href={SAKURA_MONTHLY_PRICE_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>월정액 요금표</a>{" "}
-            페이지 기준입니다. 광회선은 건물에 따라 초기 비용 ¥3,300~¥25,300이 추가되고, 홈 와이파이는 ¥5,500입니다. 학생은 코드
+            페이지 기준입니다. 광인터넷은 건물에 따라 초기 비용 ¥3,300~¥25,300이 추가되고, 홈 와이파이는 ¥5,500입니다. 학생은 코드
             &ldquo;studentdiscount&rdquo;로 월정액 개통비가 ¥1,100 할인됩니다. 장기 체류에 맞는 월정액 요금제는{" "}
             <Link href="/guides/esim/japan-sim-card-long-term-stay" className={tools.inlineLink}>일본 장기 체류 SIM 카드(영어)</Link>,
             재류 카드를 받는 순서는{" "}
@@ -731,7 +731,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             상품은 세 가지입니다. <strong>여행용 eSIM</strong>은 QR 코드로 발급하며 1~90일입니다. <strong>여행용 SIM 카드</strong>는
-            공항에서 받거나 호텔로 배송받는 실물 SIM으로, 최대 93일까지 정해진 기간으로 팝니다. <strong>포켓와이파이</strong> 렌털은
+            공항에서 받거나 호텔로 배송받는 실물 SIM으로, 최대 93일까지 이용 기간을 선택할 수 있습니다. <strong>포켓와이파이</strong> 렌털은
             둘 다 쓸 수 없는 휴대폰을 위한 대안으로, Sakura Mobile은 하루 299엔(세금 포함 329엔)부터로 안내합니다({OFFICIAL_CHECKED}{" "}
             확인). 이 렌털을 다른 일본 포켓와이파이 업체와 비교한 내용은{" "}
             <Link href="/ko/guides/esim/best-pocket-wifi-japan" className={tools.inlineLink}>일본 포켓와이파이 대여</Link>에 있습니다.
@@ -745,7 +745,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             다른 업체와 비교하기 전에 알아 둘 점이 있습니다. 기본 eSIM과 SIM 요금제는 데이터 전용입니다. Sakura Mobile은 이 요금제를
             &ldquo;전화번호 없음, 데이터 전용&rdquo;으로 표시하며, Airalo나 Holafly와 같습니다. 다른 업체에 없는 것은 별도의{" "}
-            <strong>음성+데이터 eSIM</strong>으로, 일본 전화번호가 있지만 일본에 도착한 뒤 대면 본인 확인을 받아야 합니다.
+            <strong>음성 통화+데이터 eSIM</strong>으로, 일본 전화번호가 있지만 일본에 도착한 뒤 대면 본인 인증을 받아야 합니다.
           </p>
         </section>
 
@@ -799,7 +799,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             정리하면, 지방으로 가거나 하루 3 GB로 충분하고 docomo를 원한다면 <strong>하루 3 GB</strong>를 고르세요. 하루 종일 동영상,
             지도, 영상 통화를 쓰거나 공항에서 설치하지 않고 출국 전에 설치하고 싶다면 <strong>무제한</strong>을 고르세요. 다만 다른
-            사람과 연결을 함께 쓴다면 먼저 핫스팟 한도를 확인하세요.
+            사람과 테더링으로 데이터를 함께 쓴다면 먼저 핫스팟 한도를 확인하세요.
           </p>
         </section>
 
@@ -872,12 +872,12 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText}>
             제한은 <strong>핫스팟</strong>에 있습니다. 무제한 요금제에서도 테더링을 쓸 수 있지만, 요금제 기간에 따라 정해지고 매일
             초기화되지 않고 여행 전체에 걸쳐 쓰는 별도 한도를 씁니다. 1~3일 요금제 2 GB, 4일 3 GB, 7일 6 GB, 10일 9 GB, 15일 15 GB,
-            27~31일 요금제 30 GB입니다. 동행자나 노트북과 연결을 나눠 쓴다면 &ldquo;무제한&rdquo;이라는 말이 아니라 이 숫자를 기준으로
+            27~31일 요금제 30 GB입니다. 동행자나 노트북과 테더링으로 데이터를 공유한다면 &ldquo;무제한&rdquo;이라는 말이 아니라 이 숫자를 기준으로
             요금제를 고르세요. {OFFICIAL_CHECKED} 확인.
           </p>
           <p className={styles.bodyText}>
-            하루 3 GB 요금제는 한도를 분명히 밝힙니다. 하루 3 GB를 넘기면 끊기지는 않지만, 다음 날 사용량이 돌아올 때까지 eSIM은
-            200 kbps, 물리 SIM 카드는 1 Mbps로 속도가 떨어집니다.
+            하루 3 GB 요금제는 한도를 분명히 밝힙니다. 하루 3 GB를 넘기면 끊기지는 않지만, 다음 날 데이터 제공량이 갱신될 때까지 eSIM은
+            200 kbps, 실물 SIM 카드는 1 Mbps로 속도가 떨어집니다.
           </p>
         </section>
 
@@ -885,29 +885,29 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>통화와 SMS</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile eSIM에 일본 전화번호가 있나요?</h2>
           <p className={styles.bodyText}>
-            데이터 eSIM에는 없습니다. 번호는 여행용 하루 3 GB 음성+데이터 eSIM(7일 {SAKURA_7.voice}, 14일 {SAKURA_14.voice}, 세금
-            포함, 대면 본인 확인 필요)과 월정액 요금제에만 있습니다({R01_CHECKED_ISO} 확인).
+            데이터 eSIM에는 없습니다. 번호는 여행용 하루 3 GB 음성 통화+데이터 eSIM(7일 {SAKURA_7.voice}, 14일 {SAKURA_14.voice}, 세금
+            포함, 대면 본인 인증 필요)과 월정액 요금제에만 있습니다({R01_CHECKED_ISO} 확인).
           </p>
           <p className={styles.bodyText}>
-            번호를 받을 수 있는 상품은 두 가지입니다. 거주자용 월정액 <strong>음성+데이터 SIM 또는 eSIM</strong>과 방문객용 여행{" "}
-            <strong>하루 3 GB 음성+데이터 eSIM</strong>입니다. 월정액 요금제는 일반 070, 080, 090 번호를 주며, Sakura Mobile은 이
-            번호로 은행 계좌를 열고 집을 구할 수 있다고 안내합니다. 월 ¥3,278부터이고 국내 통화료는 30초당 16.5엔, 일본 내 수신은
+            번호를 받을 수 있는 상품은 두 가지입니다. 거주자용 월정액 <strong>음성 통화+데이터 SIM 또는 eSIM</strong>과 방문객용 여행{" "}
+            <strong>하루 3 GB 음성 통화+데이터 eSIM</strong>입니다. 월정액 요금제는 일반 070, 080, 090 번호를 주며, Sakura Mobile은 이
+            번호로 은행 계좌를 개설하고 집을 구할 수 있다고 안내합니다. 월 ¥3,278부터이고 일본 국내 통화료는 30초당 16.5엔, 일본 내 수신은
             무료입니다({PLANS_CHECKED} 확인). 일본 번호를 받는 다른 방법과의 비교는{" "}
             <Link href="/guides/esim/japan-phone-number-for-foreigners" className={tools.inlineLink}>외국인을 위한 일본 전화번호(영어)</Link>
             에 있습니다.
           </p>
           <p className={styles.bodyText}>
-            여행용 상품 중 무제한과 하루 3 GB 데이터 요금제는 eSIM과 물리 SIM 모두 &ldquo;전화번호 없음, 데이터 전용&rdquo;으로
-            표시됩니다. 번호를 주는 여행용 요금제는 <strong>하루 3 GB 음성+데이터 eSIM</strong>으로, au 5G 망을 쓰며 같은 하루 3 GB에
-            일본 전화번호, SMS, 국내 통화가 더해집니다.
+            여행용 상품 중 무제한과 하루 3 GB 데이터 요금제는 eSIM과 실물 SIM 모두 &ldquo;전화번호 없음, 데이터 전용&rdquo;으로
+            표시됩니다. 번호를 주는 여행용 요금제는 <strong>하루 3 GB 음성 통화+데이터 eSIM</strong>으로, au 5G 망을 쓰며 같은 하루 3 GB에
+            일본 전화번호, SMS, 일본 국내 통화가 더해집니다.
           </p>
           <p className={styles.bodyText}>
-            통화 시간은 요금제 기간에 따라 정해집니다. 10일 이하 요금제는 국내 통화 최대 <strong>120분</strong>, 11~30일은{" "}
+            통화 시간은 요금제 기간에 따라 정해집니다. 10일 이하 요금제는 일본 국내 통화 최대 <strong>120분</strong>, 11~30일은{" "}
             <strong>240분</strong>, 31~60일은 <strong>360분</strong>, 61~90일은 <strong>480분</strong>입니다.
           </p>
           <p className={styles.bodyText}>
-            조건이 두 가지 있으며, 둘 다 Sakura Mobile의 안내 그대로입니다. 일본 법률에 따라 음성+데이터 eSIM은 서비스 시작 전에{" "}
-            <strong>대면 본인 확인</strong>이 필요하고, <strong>일본에 도착하기 전에는 개통할 수 없습니다</strong>. 이용 기간은 도착해서
+            조건이 두 가지 있으며, 둘 다 Sakura Mobile의 안내 그대로입니다. 일본 법률에 따라 음성 통화+데이터 eSIM은 서비스 시작 전에{" "}
+            <strong>대면 본인 인증</strong>이 필요하고, <strong>일본에 도착하기 전에는 개통할 수 없습니다</strong>. 이용 기간은 도착해서
             본인 확인을 마친 뒤 시작됩니다. 미리 신청하고 입국한 뒤에 개통하는 요금제이므로 출발 전날 밤에 설정해 둘 수는 없습니다.
             {OFFICIAL_CHECKED} 확인.
           </p>
@@ -949,8 +949,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText}>
             예외는 중화권에서 판매된 Apple 기기입니다. Sakura Mobile은{" "}
-            <strong>중국, 홍콩, 마카오판 iPhone과 Apple Watch는 eSIM과 호환되지 않는다</strong>고 분명히 밝힙니다. 이 모델은 eSIM
-            없이 만들어져 어느 업체도 해결할 수 없습니다. 이런 휴대폰이라면 물리 여행용 SIM 카드를, 단말기가 잠겨 있기까지 하다면
+            <strong>중국·홍콩·마카오에서 판매된 iPhone과 Apple Watch는 eSIM과 호환되지 않는다</strong>고 분명히 밝힙니다. 이 모델은 eSIM을
+            지원하지 않아 어떤 eSIM 업체를 이용해도 사용할 수 없습니다. 이런 휴대폰이라면 실물 여행용 SIM 카드를, 단말기의 SIM 잠금까지 해제되지 않은 상태라면
             포켓와이파이를 쓰세요. Sakura Mobile 사이트에 기기 호환성 확인 도구가 있으니 결제 전에 확인하세요. {OFFICIAL_CHECKED} 확인.
           </p>
           <p className={styles.bodyText}>
@@ -966,7 +966,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             거의 모든 사람에게 eSIM이 낫습니다. 배송이 없고 준비 기간도 없으며, 출국 전에 휴대폰에 설치해 둘 수 있습니다.{" "}
             <strong>Sakura Mobile SIM 카드</strong>가 나은 경우는 세 가지입니다. 휴대폰이 eSIM을 쓸 수 없을 때, 중국·홍콩·마카오판
-            iPhone일 때, 그리고 속도 제한이 덜한 쪽을 원할 때입니다. 하루 3 GB를 넘기면 물리 SIM은 1 Mbps, eSIM은 200 kbps로
+            iPhone일 때, 그리고 속도 제한이 덜한 쪽을 원할 때입니다. 하루 3 GB를 넘기면 실물 SIM은 1 Mbps, eSIM은 200 kbps로
             떨어집니다.
           </p>
           <div className={styles.tableWrap}>
@@ -998,7 +998,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             </Link>
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.6rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            음성+데이터 상품 때문에 Sakura Mobile은 일본 번호가 결정적인 세 페이지에도 나옵니다.{" "}
+            일본 전화번호를 주는 음성 통화+데이터 상품이 있어 다음 세 가이드에서도 Sakura Mobile을 다룹니다.{" "}
             <Link href="/guides/esim/japan-esim-students" className={tools.inlineLink}>유학생과 장기 유학(영어)</Link>,{" "}
             <Link href="/guides/esim/japan-esim-business" className={tools.inlineLink}>출장(영어)</Link>,{" "}
             <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>Android 휴대폰(영어)</Link>이며, Android에서는
@@ -1010,7 +1010,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>주문 방법</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile은 어떻게 신청하고, 어떻게 받나요?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            모든 상품을 온라인에서 영어로 신청합니다. 데이터 eSIM은 이메일로 받아 수령할 것이 없고, 물리 SIM 카드는 수령일 최소 3일
+            모든 상품을 온라인에서 영어로 신청합니다. 데이터 eSIM은 이메일로 받아 수령할 것이 없고, 실물 SIM 카드는 수령일 최소 3일
             전까지 주문해야 합니다. 일본 전화번호가 있는 상품은 본인 확인이 필요합니다. 주소가 등록된 재류 카드가 있으면 온라인으로,
             여권만 있으면 카운터에서 대면으로 확인합니다.
           </p>
@@ -1049,7 +1049,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             <a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>여행용 eSIM</a>,{" "}
             <a href={SAKURA_SIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>여행용 SIM 카드</a>,{" "}
             <a href={SAKURA_WIFI_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>포켓와이파이 렌털</a>,{" "}
-            <a href={SAKURA_VOICE_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>월정액 음성+데이터</a>{" "}
+            <a href={SAKURA_VOICE_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>월정액 음성 통화+데이터</a>{" "}
             페이지 기준입니다. 유학 비자로 입국하는 학생이라면{" "}
             <Link href="/guides/esim/japan-sim-card-for-students" className={tools.inlineLink}>유학생을 위한 일본 SIM 카드(영어)</Link>{" "}
             가이드에 학기 일정에 맞춘 재류 카드 시점이 정리되어 있습니다.
@@ -1062,8 +1062,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>나리타, 하네다, 간사이, 후쿠오카</strong> 공항 카운터, Sakura Mobile 신주쿠 사무소, 호텔, 가까운 우체국, 거주지
             주소에서 받을 수 있습니다.
-            Sakura Mobile은 일본 전역에 배송합니다. <strong>수령일 최소 3일 전까지</strong> 주문하면 되고, 다 쓴 뒤 우편으로 돌려보낼
-            것도 없습니다.
+            Sakura Mobile은 일본 전역에 배송합니다. <strong>수령일 최소 3일 전까지</strong> 주문하면 되고, 사용 후 우편으로
+            반납할 필요도 없습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1142,7 +1142,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>추천 대상</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile은 살 만할까, 누구에게는 필요 없을까?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            아래 네 유형의 여행자에게는 살 만합니다. 각자 데이터 전용 eSIM 판매처에서 팔지 않는 것이 필요하기 때문입니다. 대도시를
+            아래 네 유형의 여행자에게는 살 만합니다. 데이터 전용 eSIM 업체에서는 제공하지 않는 서비스가 필요하기 때문입니다. 대도시를
             1~2주 여행하고, 휴대폰이 eSIM을 지원하며, 모바일 데이터만 필요하다면 필요 없습니다.{" "}
             <Link href="/ko/guides/esim/best-esim-japan" className={tools.inlineLink}>일본 이심 추천</Link>과{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 조언 검증(영어)</Link>에 그런
@@ -1169,7 +1169,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
             짧은 여행이라면 Japan Wireless입니다. 5G 무제한 eSIM이 7일 {yen(JW_7?.yen)}, 14일 {yen(JW_14?.yen)}로 Sakura Mobile의{" "}
             {SAKURA_7.unlimited}, {SAKURA_14.unlimited}보다 싸고, 둘 다 하루 데이터 제한이 없습니다. 한 달 넘는 체류, SIM 카드, 일본
             전화번호가 필요하다면 Sakura Mobile이고, 하루 고속 데이터 한도로 충분하다면 Simbye와 클룩이 더 저렴합니다. 클룩 가격은
-            날짜에 따라 달라지므로 싣지 않았습니다.
+            날짜에 따라 달라지므로 별도로 표기하지 않았습니다.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1199,7 +1199,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
                     <td className={styles.tdPrice}>{SAKURA_14.unlimited}</td>
                     <td className={styles.ftSim}>없음(핫스팟은 요금제별 6 GB / 13 GB). 하루 3 GB 요금제는 최대 90일</td>
                     <td className={styles.ftSim}>au(KDDI) 5G. 하루 3 GB는 docomo</td>
-                    <td className={styles.ftSim}>음성+데이터 eSIM에만 있음({SAKURA_7.voice} / {SAKURA_14.voice})</td>
+                    <td className={styles.ftSim}>음성 통화+데이터 eSIM에만 있음({SAKURA_7.voice} / {SAKURA_14.voice})</td>
                     <td className={styles.ftSim}>이메일 링크, 또는 공항·호텔·우체국에서 SIM 카드</td>
                     <td>
                       <a href={SAKURA_AFFILIATE} className={styles.tdLink} target="_blank" rel="noopener noreferrer nofollow" data-placement="sakura-review-compare-sakura">
@@ -1267,8 +1267,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.9rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             <strong>짧은 여행에 모바일 데이터만 필요하다면</strong> 하루 제한이 없는 쪽은 Japan Wireless, 하루 한도로 충분하다면
-            Simbye나 클룩 eSIM입니다. <strong>일본 전화번호, 물리 SIM이 필요하거나 일본에 한 달 이상 머문다면</strong> Sakura
-            Mobile이며, 더 내는 비용으로 다른 세 곳에서 팔지 않는 것을 삽니다. 이미 Airalo 앱을 쓴다면 Airalo는 {AIRALO_FROM}부터,
+            Simbye나 클룩 eSIM입니다. <strong>일본 전화번호, 실물 SIM이 필요하거나 일본에 한 달 이상 머문다면</strong> Sakura
+            Mobile이며, 추가 비용을 내는 대신 다른 세 업체에서는 제공하지 않는 서비스를 이용할 수 있습니다. 이미 Airalo 앱을 쓴다면 Airalo는 {AIRALO_FROM}부터,
             Sakura Mobile은 {FROM}부터입니다.
           </p>
         </section>
@@ -1277,7 +1277,7 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           <span className={styles.sectionLabel}>결론</span>
           <h2 className={styles.sectionTitle}>총평</h2>
           <p className={styles.verdictText}>
-            Sakura Mobile은 eSIM 판매처에 없는 것을 팝니다. 영어로 이용할 수 있는 일본 통신사 재판매 업체이고, 연결 방법이 세 가지
+            Sakura Mobile은 일반적인 eSIM 업체에서 제공하지 않는 서비스를 제공합니다. 영어로 이용할 수 있는 일본 통신 서비스 재판매 업체이고, 연결 방법이 세 가지
             있으며, 단기 방문객이 일본 전화번호를 받을 수 있는 사실상 유일한 방법입니다. 한 달 이상 머물거나, 대도시를 크게 벗어나거나,
             eSIM을 쓸 수 없는 휴대폰을 가지고 있다면 Sakura Mobile을 확인하세요.
           </p>
@@ -1288,8 +1288,8 @@ export default function KoSakuraMobileReviewPage({ updated }: { updated: PageUpd
           </p>
           <p className={styles.verdictText}>
             구매 전에 두 가지를 확인하세요. 업체만큼 <strong>요금제</strong>도 신중하게 고르세요. 무제한은 au이고 출국 전에 설치할 수
-            있으며, 하루 3 GB는 docomo이고 설치하는 순간 시작됩니다. 그리고 누군가 내 휴대폰으로 테더링을 한다면 &ldquo;무제한&rdquo;이라는
-            말이 아니라 핫스팟 한도를 기준으로 여행 기간을 맞추세요.
+            있으며, 하루 3 GB는 docomo이고 설치하는 순간 시작됩니다. 그리고 다른 사람이 휴대폰의 테더링으로 데이터를 함께 쓴다면 &ldquo;무제한&rdquo;이라는
+            말이 아니라 여행 기간에 맞는 핫스팟 한도를 기준으로 요금제를 고르세요.
           </p>
           <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">
             Sakura Mobile 신청 →
