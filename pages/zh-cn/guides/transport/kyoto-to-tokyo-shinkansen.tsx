@@ -1012,6 +1012,7 @@ export default function ZhCnKyotoToTokyoShinkansenPage({ updated }: { updated: P
 
         <Related
           items={[
+            { href: "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "东京到京都 新干线 订票 2026：¥13,970 票价与购票时间" },
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "东京出发京都一日游：交通、费用与行程（2026，英文）" },
             { href: "/zh-cn/guides/transport/tokyo-to-kyoto", title: "东京到京都新干线 2026：票价、车程时间与最便宜的方式" },
             { href: "/guides/transport/shinkansen-guide", title: "新干线攻略 2026：车票、周游券与新手须知（英文）" },

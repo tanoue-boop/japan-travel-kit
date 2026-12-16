@@ -1,4 +1,6 @@
+import Head from "next/head";
 import Link from "next/link";
+import { hreflangLinks } from "../../../components/Hreflang";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { checkedLabel } from "../../../lib/attraction-prices";
@@ -88,6 +90,8 @@ export default function TokyoKyotoTicketBookingPage({ updated }: { updated: Page
       faq={faq}
       related={related}
     >
+      {/* ko / zh-tw / zh-cn / th editions added 17 Dec 2026 (jtk-20261217-TR01). */}
+      <Head>{hreflangLinks(ROUTE)}</Head>
       <div className={styles.verdictBox}>
         <div className={styles.verdictHeader}>
           <span className={styles.verdictLabel}>Quick Answer</span>

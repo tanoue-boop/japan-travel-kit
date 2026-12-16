@@ -629,6 +629,7 @@ export default function ThTokyoToKyotoPage({ updated }: { updated: PageUpdated }
 
         <Related
           items={[
+            { href: "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "ชินคันเซ็น โตเกียว เกียวโต จองตั๋ว 2026: ราคา" },
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "เที่ยวเกียวโตไปกลับจากโตเกียว: รถไฟ ค่าใช้จ่าย แผนเที่ยว (2026, ภาษาอังกฤษ)" },
             { href: "/guides/attractions/japan-5-day-itinerary", title: "แผนเที่ยวญี่ปุ่น 5 วัน: โตเกียวและเกียวโตรายวัน (2026, ภาษาอังกฤษ)" },
             { href: "/th/guides/transport/tokyo-to-osaka-shinkansen", title: "ชินคันเซ็น โตเกียว โอซาก้า 2026: ราคา" },

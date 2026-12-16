@@ -964,6 +964,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ชินคันเซ็น โตเกียว เกียวโต 2026: ราคา",
     thLabel: "โตเกียว ไป เกียวโต",
   },
+  // Added 2026-12-17 (task jtk-20261217-TR01): Tokyo → Kyoto shinkansen ticket booking (Klook
+  // Tokyo → Kyoto shinkansen sale on 15 Dec, the month's largest commission). Titles lead with each
+  // market's booking query: 도쿄 교토 신칸센 예매 (Naver / Google Korea), 東京到京都 新幹線 訂票 (Taiwan /
+  // Hong Kong), 东京到京都 新干线 订票 (Singapore / Malaysia) and ชินคันเซ็น โตเกียว เกียวโต (Thailand).
+  {
+    en: "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+    zhTw: "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+    zhTitle: "東京到京都 新幹線 訂票 2026：¥13,970 票價與購票時間",
+    zhLabel: "東京到京都新幹線購票",
+    zhCn: "/zh-cn/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+    zhCnTitle: "东京到京都 新干线 订票 2026：¥13,970 票价与购票时间",
+    zhCnLabel: "东京到京都新干线订票",
+    ko: "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+    koTitle: "도쿄 교토 신칸센 예매 2026: ¥13,970·예약 방법",
+    koLabel: "도쿄 교토 신칸센 예매",
+    th: "/th/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
+    thTitle: "ชินคันเซ็น โตเกียว เกียวโต จองตั๋ว 2026: ราคา",
+    thLabel: "จองตั๋วชินคันเซ็น โตเกียว เกียวโต",
+  },
   // Added 2026-12-01 (task jtk-20261201-TR03): Kenrokuen (Klook sale on 28 Nov; winter hours and
   // free early entry), the first ProductTicketGuide (A35) page with translated editions. Titles
   // lead with the garden's name and the fee word each market's results use: 겐로쿠엔 입장료

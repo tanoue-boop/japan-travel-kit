@@ -995,6 +995,7 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
 
         <Related
           items={[
+            { href: "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "東京到京都 新幹線 訂票 2026：¥13,970 票價與購票時間" },
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "東京出發京都一日遊：交通、費用與行程（2026）（英文）" },
             { href: "/zh-tw/guides/transport/tokyo-to-kyoto", title: "東京到京都新幹線 2026：票價、車程時間與最便宜的方式" },
             { href: "/guides/transport/shinkansen-guide", title: "新幹線指南 2026：車票、周遊卡與新手須知（英文）" },

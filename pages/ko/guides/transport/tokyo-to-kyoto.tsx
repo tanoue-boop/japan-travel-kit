@@ -640,6 +640,7 @@ export default function KoTokyoToKyotoPage({ updated }: { updated: PageUpdated }
 
         <Related
           items={[
+            { href: "/ko/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "도쿄 교토 신칸센 예매 2026: ¥13,970·예약 방법" },
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "도쿄에서 교토 당일치기: 열차, 비용, 일정(2026, 영어)" },
             { href: "/guides/attractions/japan-5-day-itinerary", title: "일본 5일 일정: 도쿄와 교토, 날짜별 정리(2026, 영어)" },
             { href: "/ko/guides/transport/tokyo-to-osaka-shinkansen", title: "도쿄 오사카 신칸센 가격 2026: 14,720엔·2시간 27분" },

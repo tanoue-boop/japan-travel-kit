@@ -150,6 +150,7 @@ const groups: ZhHubGroup[] = [
       "/zh-tw/guides/transport/tokyo-to-nagoya-shinkansen",
       "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen",
       "/zh-tw/guides/transport/tokyo-to-kyoto",
+      "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking",
       "/zh-tw/guides/transport/osaka-metro-pass",
       "/zh-tw/guides/attractions/tokyo-subway-ticket",
       "/zh-tw/guides/transport/tokyo-wide-pass",
@@ -278,6 +279,8 @@ const BLURBS: Record<string, string> = {
     "京都到東京新幹線：希望號約 2 小時 12 分、每小時 8–12 班，smartEX 指定席 ¥13,970、自由席 ¥13,320，車站購票 ¥14,170。JR Pass 搭希望號另付 ¥4,960，京都車站 11、12 號月台，以及在東京、品川、新橫濱哪一站下車。",
   "/zh-tw/guides/transport/tokyo-to-kyoto":
     "東京到京都新幹線：希望號約 2 小時 15 分、smartEX 指定席 ¥13,970，夜行巴士 ¥2,500 起。JR Pass 只走一趟來回不划算，看富士山坐右側 E 座，以及抵達京都前該預訂什麼。",
+  "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking":
+    "東京到京都新幹線購票：smartEX 希望號指定席 ¥13,970，Japan Bullet Train 英文購票 ¥16,550 起。乘車日 1 個月前 10:00 開賣，每天 154 班，用 QR 碼通過東京與京都的驗票閘門。",
   "/zh-tw/guides/transport/osaka-metro-pass":
     "大阪地鐵一日券：Enjoy Eco Card 平日 ¥820、週末 ¥620、兒童 ¥310，平日搭第 4 次 ¥240 區間起就划算。26 小時券與 48 小時券已停售，兩天改用 ¥1,200 的 Yoh-okoshi 30h Pass，以及與大阪周遊卡的比較。",
   "/zh-tw/guides/attractions/tokyo-subway-ticket":

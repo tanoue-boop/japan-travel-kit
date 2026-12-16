@@ -387,6 +387,15 @@ const SEARCH_TERMS = {
     ko: "교토 도쿄 신칸센",
     th: "ชินคันเซ็น เกียวโต โตเกียว",
   },
+  // Added 2026-12-17 (TR01): Tokyo → Kyoto ticket booking as each market searches it — 도쿄 교토
+  // 신칸센 예매 (Naver / Google Korea), 東京到京都 新幹線 訂票 (Taiwan / Hong Kong), 东京到京都 新干线
+  // 订票 (Singapore / Malaysia) and ชินคันเซ็น โตเกียว เกียวโต (Thailand, with จองตั๋ว in the title).
+  "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking": {
+    "zh-tw": "東京到京都 新幹線 訂票",
+    "zh-cn": "东京到京都 新干线 订票",
+    ko: "도쿄 교토 신칸센 예매",
+    th: "ชินคันเซ็น โตเกียว เกียวโต",
+  },
   // Added 2026-11-27 (TR02): the route as Korean, Taiwan / Hong Kong, Simplified Chinese and
   // Thai results write it.
   "/guides/transport/tokyo-to-osaka-shinkansen": {
