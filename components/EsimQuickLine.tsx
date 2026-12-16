@@ -60,7 +60,7 @@ const COPY: Record<Locale, Copy> = {
   },
   th: {
     lead: "อินเทอร์เน็ตมือถือในญี่ปุ่น:",
-    line: "Simbye eSIM {plan} เริ่ม {price} (ใส่โค้ด {code} ลด {percent}% เหลือ {discounted})",
+    line: "Simbye eSIM {plan} ราคาเริ่มต้น {price} (ใส่โค้ด {code} ลด {percent}% เหลือ {discounted})",
     get: "ดู Simbye →",
     or: "หรือ",
     note: "(ลิงก์พันธมิตร)",
@@ -71,6 +71,8 @@ const COPY: Record<Locale, Copy> = {
 function localizedPlanName(name: string, locale: Locale): string {
   if (locale === "ko") return name.replace(/(\d+) days?\b/, "$1일");
   if (locale === "zh-tw" || locale === "zh-cn") return name.replace(/(\d+) days?\b/, "$1 天").replace(" / ", "／");
+  // Task jtk-20261217-T03: same for Thai — "1 GB / 7 วัน".
+  if (locale === "th") return name.replace(/(\d+) days?\b/, "$1 วัน");
   return name;
 }
 
