@@ -559,8 +559,8 @@ export default function ThIcCardsJapanPage({ updated }: { updated: PageUpdated }
           </div>
           <p className={styles.bodyText}>
             คู่มือนี้กล่าวถึง<strong>บัตร IC สำหรับการเดินทาง</strong> (Suica, PASMO, ICOCA) ส่วนบัตรเครดิตหรือบัตรเดบิตสำหรับร้านค้า โรงแรม และ ATM ดูที่{" "}
-            <Link href="/guides/money/best-travel-card-japan" style={linkStyle}>
-              คู่มือบัตรสำหรับเที่ยวญี่ปุ่น (ภาษาอังกฤษ)
+            <Link href="/th/guides/money/best-travel-card-japan" style={linkStyle}>
+              คู่มือบัตรเที่ยวญี่ปุ่น บัตรไหนดี
             </Link>{" "}
             หากต้องการถอนเงินสดสำหรับเติมเงินที่เครื่องจำหน่ายตั๋ว โปรดดู{" "}
             <Link href="/guides/money/atms-in-japan" style={linkStyle}>

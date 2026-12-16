@@ -274,7 +274,7 @@ const copy: TravelInsuranceCopy = {
         <a href={TMG_SYSTEM_URL} target="_blank" rel={PLAIN_REL}>รัฐบาลกรุงโตเกียว ระบบการแพทย์ของญี่ปุ่น</a> และ{" "}
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>จังหวัดอิบารากิ ค่าธรรมเนียมหลังเรียกรถพยาบาลในกรณีไม่ฉุกเฉิน (ภาษาญี่ปุ่น)</a>{" "}
         โรงพยาบาลแต่ละแห่งกำหนดราคาสำหรับนักท่องเที่ยวเอง จึงไม่มีค่าตรวจผู้ป่วยนอกอัตราเดียวที่ระบุได้ ถ้าคุณอาจต้องจ่ายโรงพยาบาลเองแล้วเคลมทีหลัง
-        ดูคู่มือ <Link href="/guides/money/best-travel-card-japan" hrefLang="en" style={L}>บัตรสำหรับเที่ยวญี่ปุ่น (ภาษาอังกฤษ)</Link>{" "}
+        ดูคู่มือ <Link href="/th/guides/money/best-travel-card-japan" style={L}>บัตรเที่ยวญี่ปุ่น บัตรไหนดี</Link>{" "}
         พกเงินเยนไว้บ้าง (<Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>ควรพกเงินเยนเท่าไร (ภาษาอังกฤษ)</Link>)
         และเก็บใบเสร็จทุกใบ
       </>
@@ -426,7 +426,7 @@ const copy: TravelInsuranceCopy = {
   related: [
     { href: "/th/guides/money/japan-ski-travel-insurance", title: "ประกันเดินทาง เล่นสกี ญี่ปุ่น 2026: สโนว์บอร์ด นอกเส้นทาง และทริปครอบครัวฮอกไกโด" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "SafetyWing vs Heymondo สำหรับญี่ปุ่น (ภาษาอังกฤษ)" },
-    { href: "/guides/money/best-travel-card-japan", title: "บัตรสำหรับเที่ยวญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
+    { href: "/th/guides/money/best-travel-card-japan", title: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา" },
     { href: "/guides/money/japan-travel-budget", title: "งบเที่ยวญี่ปุ่น 2026 (ภาษาอังกฤษ)" },
     { href: "/guides/money", title: "คู่มือเรื่องเงินและการจ่ายเงินในญี่ปุ่นทั้งหมด (ภาษาอังกฤษ)" },
   ],

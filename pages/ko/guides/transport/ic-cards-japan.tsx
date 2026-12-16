@@ -572,8 +572,8 @@ export default function KoIcCardsJapanPage({ updated }: { updated: PageUpdated }
           <p className={styles.bodyText}>
             이 페이지는 <strong>교통카드</strong>(Suica, PASMO, ICOCA)를 다룹니다. 매장, 호텔, ATM에서 쓸 신용카드나
             체크카드는{" "}
-            <Link href="/guides/money/best-travel-card-japan" style={linkStyle}>
-              일본 여행에 좋은 카드 가이드(영어)
+            <Link href="/ko/guides/money/best-travel-card-japan" style={linkStyle}>
+              일본 여행 카드 추천 가이드
             </Link>
             를, 발매기에서 충전할 현금은{" "}
             <Link href="/guides/money/atms-in-japan" style={linkStyle}>

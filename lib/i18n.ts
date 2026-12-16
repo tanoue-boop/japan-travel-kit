@@ -1325,6 +1325,26 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน",
     thLabel: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
   },
+  // Added 2026-12-17 (task jtk-20261217-TR02): best travel card for Japan (English page 2,778 GSC
+  // impressions and 23 clicks in 28 days, the most-shown untranslated page; Wise partner links). Titles
+  // lead with each market's search phrasing: 일본 여행 카드 추천 (Naver / Google Korea), 日本旅遊 信用卡
+  // 推薦 (Taiwan / Hong Kong), 日本旅游 银行卡 推荐 (Singapore / Malaysia) and บัตรเที่ยวญี่ปุ่น บัตรไหนดี
+  // (Thailand).
+  {
+    en: "/guides/money/best-travel-card-japan",
+    zhTw: "/zh-tw/guides/money/best-travel-card-japan",
+    zhTitle: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選",
+    zhLabel: "日本旅遊信用卡推薦",
+    zhCn: "/zh-cn/guides/money/best-travel-card-japan",
+    zhCnTitle: "日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选",
+    zhCnLabel: "日本旅游银行卡推荐",
+    ko: "/ko/guides/money/best-travel-card-japan",
+    koTitle: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리",
+    koLabel: "일본 여행 카드 추천",
+    th: "/th/guides/money/best-travel-card-japan",
+    thTitle: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา",
+    thLabel: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี",
+  },
   // Added 2026-12-16 (task jtk-20261216-TR02): best travel insurance for Japan (English page 3,113 GSC
   // impressions and 16 clicks in 28 days, one of the most-shown untranslated pages). Titles lead with each
   // market's search phrasing: 일본 여행자 보험 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong

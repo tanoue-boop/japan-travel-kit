@@ -258,7 +258,7 @@ const copy: TravelInsuranceCopy = {
         <a href={TMG_INSURANCE_URL} target="_blank" rel={PLAIN_REL}>東京都 醫療保險</a>、
         <a href={TMG_SYSTEM_URL} target="_blank" rel={PLAIN_REL}>東京都 日本的醫療制度</a>、
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>茨城縣 非緊急救護車呼叫後的費用（日文）</a>。各醫院自行為旅客定價，因此沒有單一門診費用可列。若可能需要先自行付款再申請理賠，請看
-        <Link href="/guides/money/best-travel-card-japan" hrefLang="en" style={L}>日本旅遊信用卡推薦（英文）</Link>，並帶些日圓（
+        <Link href="/zh-tw/guides/money/best-travel-card-japan" style={L}>日本旅遊信用卡推薦</Link>，並帶些日圓（
         <Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>該帶多少日圓（英文）</Link>），保留所有收據。
       </>
     ),
@@ -401,7 +401,7 @@ const copy: TravelInsuranceCopy = {
   related: [
     { href: "/zh-tw/guides/money/japan-ski-travel-insurance", title: "日本滑雪 旅遊保險推薦 2026：單板、雪道外與北海道親子滑雪" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "日本旅遊 SafetyWing vs Heymondo（英文）" },
-    { href: "/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026（英文）" },
+    { href: "/zh-tw/guides/money/best-travel-card-japan", title: "日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選" },
     { href: "/guides/money/japan-travel-budget", title: "日本旅遊預算 2026（英文）" },
     { href: "/guides/money", title: "日本金錢與付款指南一覽（英文）" },
   ],

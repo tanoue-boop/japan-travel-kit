@@ -740,6 +740,15 @@ const SEARCH_TERMS = {
   // Added 2026-12-15 (TR01): each market's phrasing for ski travel insurance — 일본 스키 여행자보험
   // (Naver / Google Korea), 日本滑雪 旅遊保險 (Taiwan / Hong Kong), 日本滑雪 旅游保险 (Singapore /
   // Malaysia) and ประกันเดินทาง เล่นสกี ญี่ปุ่น (Thailand).
+  // Added 2026-12-17 (TR02): each market's phrasing for a travel card for Japan — 일본 여행 카드 추천
+  // (Naver / Google Korea), 日本旅遊 信用卡 推薦 (Taiwan / Hong Kong), 日本旅游 银行卡 推荐 (Singapore /
+  // Malaysia) and บัตรเที่ยวญี่ปุ่น บัตรไหนดี (Thailand).
+  "/guides/money/best-travel-card-japan": {
+    "zh-tw": "日本旅遊信用卡推薦",
+    "zh-cn": "日本旅游银行卡推荐",
+    ko: "일본 여행 카드 추천",
+    th: "บัตรเที่ยวญี่ปุ่น บัตรไหนดี",
+  },
   // Added 2026-12-16 (TR02): each market's phrasing for travel insurance for Japan — 일본 여행자 보험
   // 추천 (Naver / Google Korea), 日本旅遊保險推薦 (Taiwan / Hong Kong), 日本旅游保险推荐 (Singapore /
   // Malaysia) and ประกันเดินทางญี่ปุ่น (Thailand).

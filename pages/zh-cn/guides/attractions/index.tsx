@@ -168,6 +168,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/esim/sakura-mobile-review",
       "/zh-cn/guides/money/japan-ski-travel-insurance",
       "/zh-cn/guides/money/best-travel-insurance-japan",
+      "/zh-cn/guides/money/best-travel-card-japan",
     ],
   },
 ];
@@ -310,6 +311,8 @@ const BLURBS: Record<string, string> = {
     "日本滑雪旅游保险推荐：SafetyWing Essential 4 周 US$62.72（10～39 岁），正规雪道内的双板与单板滑雪为基本保障，但不含雪道外与搜救；二世谷野雪区救援最低 ¥100,000 由本人承担。另比较 World Nomads、Heymondo 与北海道亲子滑雪的儿童条件。",
   "/zh-cn/guides/money/best-travel-insurance-japan":
     "日本旅游保险推荐：以游客身份入境不强制投保，但游客不在日本公共健康保险内。SafetyWing Essential 7 天 US$15.68、14 天 US$31.36（10～39 岁），境外医疗 US$250,000、没有免赔额；另比较 Heymondo、World Nomads 和 JNTO 公布的 ¥7.5 million／¥10 million 医疗费案例。",
+  "/zh-cn/guides/money/best-travel-card-japan":
+    "日本旅游银行卡推荐：多数游客选 Wise，按中间汇率换汇，ATM 每月免费取现澳大利亚 400 AUD、英国 250 GBP、美国 250 USD；英国选 Starling（境外消费和取现不收自家手续费），美国再加一张免境外交易手续费的信用卡。另列新加坡、马来西亚账户的额度和日本 ATM 手续费（日本邮政银行每次 ¥220）。",
   "/zh-cn/guides/esim/best-pocket-wifi-japan":
     "日本随身 WiFi 租赁，不限量上网每天 ¥830～¥1,980（含税）。Sakura Mobile 7 天 ¥8,558、Japan Wireless ¥9,960、Ninja WiFi 每天 ¥1,980，成田、羽田、关西机场柜台取件，邮筒归还。",
   "/zh-cn/guides/esim/japan-airport-sim-cards":

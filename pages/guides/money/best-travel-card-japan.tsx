@@ -10,6 +10,7 @@ import { bestTravelCardTripPrep } from "../../../lib/klook-links";
 import { wiseLink, WISE_REL, WISE_PRICING_URL, WISE_CARD_URL } from "../../../lib/wise-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import EsimQuickLine from "../../../components/EsimQuickLine";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 const WISE_FEES_URL = wiseLink("best-travel-card-japan", WISE_PRICING_URL);
 const WISE_CARD_CTA = wiseLink("best-travel-card-japan", WISE_CARD_URL);
@@ -426,6 +427,7 @@ export default function BestTravelCardJapanPage({ updated }: { updated: PageUpda
         <title>{TITLE}</title>
         <meta name="description" content={META} />
         <link rel="canonical" href="https://www.japan-travel-kit.com/guides/money/best-travel-card-japan" />
+        {hreflangLinks("/guides/money/best-travel-card-japan")}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content="https://www.japan-travel-kit.com/guides/money/best-travel-card-japan" />

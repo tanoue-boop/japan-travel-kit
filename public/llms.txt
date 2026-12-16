@@ -533,6 +533,7 @@ A trial edition of 36 guides in Taiwanese Traditional Chinese, under /zh-tw/, wi
 - [日本 eSIM 價格比較 2026：每 GB 與每天價格](https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-esim-price-tracker): 繁體中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-price-tracker
 - [日本滑雪 旅遊保險推薦 2026：單板、雪道外與北海道親子滑雪](https://www.japan-travel-kit.com/zh-tw/guides/money/japan-ski-travel-insurance): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [日本旅遊保險推薦 2026：價格與保障比較](https://www.japan-travel-kit.com/zh-tw/guides/money/best-travel-insurance-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [日本旅遊信用卡推薦 2026：澳洲、英國、美國怎麼選](https://www.japan-travel-kit.com/zh-tw/guides/money/best-travel-card-japan): 繁體中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [日本景點門票價格 2026：70 張以上門票官方票價比較](https://www.japan-travel-kit.com/zh-tw/guides/attractions/japan-attraction-ticket-prices): 繁體中文 version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [近鐵電車周遊券 2026：1、2、5 日券價格與是否划算](https://www.japan-travel-kit.com/zh-tw/guides/transport/kintetsu-rail-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR九州鐵路周遊券 2026：北部九州、全九州、南部九州價格（10/1 後不變）](https://www.japan-travel-kit.com/zh-tw/guides/transport/jr-kyushu-rail-pass): 繁體中文 version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
@@ -620,6 +621,7 @@ The same 36 guides in Simplified Chinese, under /zh-cn/, with its own entry page
 - [日本 eSIM 价格比较 2026：每 GB 和每天价格](https://www.japan-travel-kit.com/zh-cn/guides/esim/japan-esim-price-tracker): 简体中文 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-price-tracker
 - [日本滑雪 旅游保险推荐 2026：单板、雪道外与北海道亲子滑雪](https://www.japan-travel-kit.com/zh-cn/guides/money/japan-ski-travel-insurance): 简体中文 version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [日本旅游保险推荐 2026：价格与保障比较](https://www.japan-travel-kit.com/zh-cn/guides/money/best-travel-insurance-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选](https://www.japan-travel-kit.com/zh-cn/guides/money/best-travel-card-japan): 简体中文 version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [日本景点门票价格 2026：70 多张门票官方票价汇总](https://www.japan-travel-kit.com/zh-cn/guides/attractions/japan-attraction-ticket-prices): 简体中文 version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [近铁周游券 2026：1、2、5 日券价格与是否划算](https://www.japan-travel-kit.com/zh-cn/guides/transport/kintetsu-rail-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR九州铁路周游券 2026：北部九州、全九州、南部九州价格（10/1 后不变）](https://www.japan-travel-kit.com/zh-cn/guides/transport/jr-kyushu-rail-pass): 简体中文 version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
@@ -705,6 +707,7 @@ A trial edition of 32 guides in Korean, under /ko/ (hreflang ko-KR), with its ow
 - [일본 eSIM 가격 비교 2026: 1 GB당 가격과 하루 가격](https://www.japan-travel-kit.com/ko/guides/esim/japan-esim-price-tracker): 한국어 version of https://www.japan-travel-kit.com/guides/esim/japan-esim-price-tracker
 - [일본 스키 여행자보험 추천 2026: 스노보드, 오프피스트, 가족 여행](https://www.japan-travel-kit.com/ko/guides/money/japan-ski-travel-insurance): 한국어 version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [일본 여행자 보험 추천 2026: 가격·보장 비교](https://www.japan-travel-kit.com/ko/guides/money/best-travel-insurance-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [일본 여행 카드 추천 2026: 호주·영국·미국별 정리](https://www.japan-travel-kit.com/ko/guides/money/best-travel-card-japan): 한국어 version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [일본 관광지 입장료 2026: 입장권 70개 이상 가격 비교](https://www.japan-travel-kit.com/ko/guides/attractions/japan-attraction-ticket-prices): 한국어 version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [긴테쓰 레일 패스 2026: 1일, 2일, 5일권 가격과 살 만할까](https://www.japan-travel-kit.com/ko/guides/transport/kintetsu-rail-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR 큐슈 레일패스 2026: 북큐슈·전큐슈·남큐슈 가격(10월 1일 이후 동결)](https://www.japan-travel-kit.com/ko/guides/transport/jr-kyushu-rail-pass): 한국어 version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass
@@ -789,6 +792,7 @@ The same 32 guides in Thai, under /th/ (hreflang th-TH), with its own entry page
 - [eSIM ญี่ปุ่น เปรียบเทียบราคา 2026: ราคาต่อ GB และต่อวัน](https://www.japan-travel-kit.com/th/guides/esim/japan-esim-price-tracker): ไทย version of https://www.japan-travel-kit.com/guides/esim/japan-esim-price-tracker
 - [ประกันเดินทาง เล่นสกี ญี่ปุ่น 2026: สโนว์บอร์ด นอกเส้นทาง และทริปครอบครัวฮอกไกโด](https://www.japan-travel-kit.com/th/guides/money/japan-ski-travel-insurance): ไทย version of https://www.japan-travel-kit.com/guides/money/japan-ski-travel-insurance
 - [ประกันเดินทางญี่ปุ่น 2026: ที่ไหนดี เทียบราคา](https://www.japan-travel-kit.com/th/guides/money/best-travel-insurance-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/best-travel-insurance-japan
+- [บัตรเที่ยวญี่ปุ่น บัตรไหนดี 2026: ออสเตรเลีย อังกฤษ อเมริกา](https://www.japan-travel-kit.com/th/guides/money/best-travel-card-japan): ไทย version of https://www.japan-travel-kit.com/guides/money/best-travel-card-japan
 - [ราคาตั๋วสถานที่ท่องเที่ยวญี่ปุ่น 2026: เทียบตั๋ว 70+ รายการ](https://www.japan-travel-kit.com/th/guides/attractions/japan-attraction-ticket-prices): ไทย version of https://www.japan-travel-kit.com/guides/attractions/japan-attraction-ticket-prices
 - [Kintetsu Rail Pass 2026: ราคา 1, 2, 5 วัน และคุ้มไหม](https://www.japan-travel-kit.com/th/guides/transport/kintetsu-rail-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/kintetsu-rail-pass
 - [JR Kyushu Rail Pass 2026: ราคาพาสรถไฟคิวชู หลัง 1 ต.ค. (ไม่เปลี่ยน)](https://www.japan-travel-kit.com/th/guides/transport/jr-kyushu-rail-pass): ไทย version of https://www.japan-travel-kit.com/guides/transport/jr-kyushu-rail-pass

@@ -559,8 +559,8 @@ export default function ZhTwIcCardsJapanPage({ updated }: { updated: PageUpdated
           </div>
           <p className={styles.bodyText}>
             本頁介紹的是<strong>交通 IC 卡</strong>（Suica、PASMO、ICOCA）。在商店、飯店與 ATM 使用的信用卡或金融卡，請看{" "}
-            <Link href="/guides/money/best-travel-card-japan" style={linkStyle}>
-              日本旅遊信用卡推薦（英文）
+            <Link href="/zh-tw/guides/money/best-travel-card-japan" style={linkStyle}>
+              日本旅遊信用卡推薦
             </Link>
             ；在售票機儲值所需的現金，請看{" "}
             <Link href="/guides/money/atms-in-japan" style={linkStyle}>

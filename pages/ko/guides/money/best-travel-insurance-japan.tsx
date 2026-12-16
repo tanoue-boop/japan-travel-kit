@@ -275,7 +275,7 @@ const copy: TravelInsuranceCopy = {
         <a href={TMG_SYSTEM_URL} target="_blank" rel={PLAIN_REL}>도쿄도, 일본의 의료 제도</a>,{" "}
         <a href={IBARAKI_URL} target="_blank" rel={PLAIN_REL}>이바라키현, 긴급하지 않은 구급차 호출 후 비용(일본어)</a>. 병원마다
         여행자 가격을 따로 정하므로 하나의 외래 진료비를 제시할 수 없습니다. 병원에 직접 내고 나중에 청구해야 할 수도 있다면{" "}
-        <Link href="/guides/money/best-travel-card-japan" hrefLang="en" style={L}>일본 여행에 좋은 카드(영어)</Link> 가이드를 보고, 엔화
+        <Link href="/ko/guides/money/best-travel-card-japan" style={L}>일본 여행 카드 추천</Link> 가이드를 보고, 엔화
         현금도 챙기고(<Link href="/guides/money/how-much-yen-to-bring-japan" hrefLang="en" style={L}>엔화는 얼마나 가져갈까(영어)</Link>),
         영수증은 모두 보관하세요.
       </>
@@ -429,7 +429,7 @@ const copy: TravelInsuranceCopy = {
   related: [
     { href: "/ko/guides/money/japan-ski-travel-insurance", title: "일본 스키 여행자보험 추천 2026: 스노보드, 오프피스트, 가족 여행" },
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "일본 여행 SafetyWing vs Heymondo(영어)" },
-    { href: "/guides/money/best-travel-card-japan", title: "일본 여행에 좋은 카드 2026(영어)" },
+    { href: "/ko/guides/money/best-travel-card-japan", title: "일본 여행 카드 추천 2026: 호주·영국·미국별 정리" },
     { href: "/guides/money/japan-travel-budget", title: "일본 여행 경비 2026(영어)" },
     { href: "/guides/money", title: "일본 돈·결제 가이드 전체(영어)" },
   ],

@@ -520,7 +520,7 @@ const copy: SkiInsuranceCopy = {
     { href: "/guides/money/safetywing-vs-heymondo-japan", title: "日本旅行 SafetyWing 与 Heymondo 比较（英文）" },
     { href: "/guides/money/japan-travel-budget", title: "日本旅行费用 2026（英文）" },
     { href: "/guides/attractions/karuizawa-day-trip-from-tokyo", title: "东京出发轻井泽一日游（英文）" },
-    { href: "/guides/money/best-travel-card-japan", title: "日本旅行适用的银行卡 2026（英文）" },
+    { href: "/zh-cn/guides/money/best-travel-card-japan", title: "日本旅游银行卡推荐 2026：澳大利亚、英国、美国怎么选" },
     { href: "/guides/money", title: "日本货币与支付指南（英文）" },
   ],
   banner: {
