@@ -66,7 +66,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
       answer={
         <>
           <p className={styles.bodyText}>
-            JR 關西廣域鐵路周遊券<strong>成人 ¥12,000、兒童（6～11 歲）¥6,000</strong>，可<strong>連續使用 5 天</strong>（JR 西日本，{CHECKED} 確認）。範圍包含京都、大阪、神戶、奈良一帶的 JR，以及<strong>搭山陽新幹線到岡山</strong>、<strong>城崎溫泉</strong>、<strong>天橋立</strong>、鳥取、<strong>白濱</strong>與<strong>高松</strong>。請在出發前上網購買：向 Klook 等海外旅行社購買兌換券，或透過 JR-WEST ONLINE TRAIN RESERVATION 預訂，抵達後持護照在 JR 西日本車站領取周遊券。
+            JR 關西廣域鐵路周遊券<strong>成人 ¥12,000、兒童（6～11 歲）¥6,000</strong>，可<strong>連續使用 5 天</strong>（JR 西日本，{CHECKED} 確認）。範圍包含京都、大阪、神戶、奈良一帶的 JR，也可<strong>搭山陽新幹線前往岡山</strong>，並前往<strong>城崎溫泉</strong>、<strong>天橋立</strong>、鳥取、<strong>白濱</strong>與<strong>高松</strong>。請在出發前上網購買：透過 Klook 等日本境外旅行社購買兌換券，或透過 JR-WEST ONLINE TRAIN RESERVATION 預訂，抵達後持護照在 JR 西日本車站領取周遊券。
           </p>
           <p className={styles.bodyText}>
             新幹線只限新大阪–岡山的指定席（含希望號）；以 smartEX 價格來回一趟就要 ¥12,520，比周遊券還貴。東海道新幹線（京都–新大阪）與岡山以西的新幹線不在範圍內，而且只有以「短期停留」身分入境的旅客才能使用。
@@ -82,7 +82,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
       ]}
       verdict={
         <>
-          <strong>重點：</strong>5 天中只要有一天要離開關西核心區域跑長程，例如搭新幹線到岡山、搭 KONOTORI（東方白鸛號）到城崎溫泉，或搭 KUROSHIO（黑潮號）到白濱，就買廣域周遊券。只在京都、大阪、奈良、神戶之間移動的話，WEST QR 關西地區鐵路周遊券（1 天 ¥2,700 到 4 天 ¥6,700）才是合適的選擇。
+          <strong>重點：</strong>5 天中只要有一天安排前往關西主要城市以外的地區（長途移動），例如搭新幹線到岡山、搭 KONOTORI（東方白鸛號）到城崎溫泉，或搭 KUROSHIO（黑潮號）到白濱，就買廣域周遊券。只在京都、大阪、奈良、神戶之間移動的話，WEST QR 關西地區鐵路周遊券（1 天 ¥2,700 到 4 天 ¥6,700）才是合適的選擇。
         </>
       }
       sections={[
@@ -91,7 +91,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
           title: "2026 年關西廣域鐵路周遊券多少錢？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              成人 ¥12,000、6～11 歲兒童 ¥6,000，連續 5 天，沒有更短或更長的票種。年齡以兌換券開立日或購票日為準；每位周遊券持有人可帶 2 名 1～5 歲幼兒免費搭乘，但幼兒不能使用指定席座位。
+              成人 ¥12,000、6～11 歲兒童 ¥6,000，連續 5 天，沒有更短或更長的票種。年齡以兌換券發行日或購票日為準；每位周遊券持有人可帶 2 名 1～5 歲幼兒免費搭乘，但幼兒不得占用指定席座位。
             </p>
           ),
           table: {
@@ -105,7 +105,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
           },
           ctas: [
             { href: PASS_URL, label: "在 Klook 購買關西廣域鐵路周遊券 →" },
-            { href: HARUKA_URL, label: "只需要機場列車？HARUKA 車票 →" },
+            { href: HARUKA_URL, label: "只需要往返機場？HARUKA 車票 →" },
           ],
         },
         {
@@ -120,8 +120,8 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
             head: ["", "價格（成人／兒童）", "天數", "範圍", "新幹線 新大阪–岡山", "HARUKA", "適合"],
             rows: [
               ["建議", "只在關西核心區域 → 關西地區鐵路周遊券", "—", "行程有岡山、城崎、天橋立、白濱或高松 → 廣域周遊券", "—", "—", "—"],
-              ["關西廣域鐵路周遊券", "¥12,000／¥6,000", "連續 5 天", "關西加上岡山、高松、城崎溫泉、天橋立、鳥取、白濱", "可搭，指定席（含希望號）", "可搭，指定席；KUROSHIO、KONOTORI、SUPER HAKUTO 也可搭", "5 天中至少有一天離開關西跑長程"],
-              ["WEST QR 關西地區鐵路周遊券", "¥2,700／¥1,350（1 天）到 ¥6,700／¥3,350（4 天）", "1、2、3 或 4 天", "京都、大阪、奈良、神戶、姬路、和歌山", "不可 —「不能搭乘新幹線」", "自由席不限次數，指定席 2 次；不能搭其他特急", "從關西機場出發、只在關西內移動的 1～4 天"],
+              ["關西廣域鐵路周遊券", "¥12,000／¥6,000", "連續 5 天", "關西加上岡山、高松、城崎溫泉、天橋立、鳥取、白濱", "可搭，指定席（含希望號）", "可搭，指定席；KUROSHIO、KONOTORI、SUPER HAKUTO 也可搭", "5 天中至少有一天安排前往關西主要城市以外的地區（長途移動）"],
+              ["WEST QR 關西地區鐵路周遊券", "¥2,700／¥1,350（1 天）到 ¥6,700／¥3,350（4 天）", "1、2、3 或 4 天", "京都、大阪、奈良、神戶、姬路、和歌山", "不可搭乘新幹線", "自由席不限次數，指定席 2 次；不能搭其他特急", "從關西機場出發、只在關西內移動的 1～4 天"],
             ],
             note: (
               <>
@@ -150,7 +150,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
           table: {
             head: ["區域", "主要車站", "可搭乘的列車"],
             rows: [
-              ["關西核心區域", "京都、大阪、新大阪、神戶（三宮）、奈良、大津、姬路", "JR 新快速、快速與普通列車（「A Seat」需另付費）"],
+              ["關西核心區域", "京都、大阪、新大阪、神戶（三之宮）、奈良、大津、姬路", "JR 新快速、快速與普通列車（「A Seat」需另付費）"],
               ["關西機場", "關西機場、天王寺、新大阪、京都", "特急 HARUKA，指定席"],
               ["西：岡山", "新大阪、新神戶、姬路、岡山", "山陽新幹線（含希望號 NOZOMI 與瑞穗號 MIZUHO），指定席"],
               ["西：倉敷與四國", "岡山、倉敷、宇野、高松", "JR 西日本與 JR 四國的快速、普通列車"],
@@ -182,11 +182,11 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
               ["1. 大阪 → 城崎溫泉 → 大阪，來回都搭 KONOTORI", "¥6,140 + ¥6,140 = ¥12,280", "周遊券省 ¥280"],
               ["2. 新大阪 → 岡山（新幹線）→ 姬路（新幹線）→ 大阪（JR 新快速）", "¥6,260 + ¥3,930 + ¥1,460 = ¥11,650", "單獨購票便宜 ¥350"],
               ["3. 5 天環狀：關西機場 → 京都（HARUKA）→ 城崎溫泉 → 大阪 → 姬路 → 岡山 → 新大阪", "¥2,700 + ¥5,370 + ¥6,140 + ¥1,460 + ¥3,930 + ¥6,260 = ¥25,860", "周遊券省 ¥13,860"],
-              ["使用的票價", "京都 → 城崎溫泉 ¥2,640 + 特急費 ¥2,730；大阪 ⇔ 城崎溫泉 ¥3,410 + ¥2,730；大阪 ⇔ 姬路 ¥1,460", "新幹線以 smartEX 指定席價格計算（新大阪 ⇔ 岡山 ¥6,260、姬路 ⇔ 岡山 ¥3,930）；HARUKA 單程票 ¥2,700"],
+              ["使用的票價", "京都 → 城崎溫泉 ¥2,640 + 特急加價 ¥2,730；大阪 ⇔ 城崎溫泉 ¥3,410 + ¥2,730；大阪 ⇔ 姬路 ¥1,460", "新幹線以 smartEX 指定席價格計算（新大阪 ⇔ 岡山 ¥6,260、姬路 ⇔ 岡山 ¥3,930）；HARUKA 單程票 ¥2,700"],
             ],
             note: (
               <>
-                最近確認：票價 {FARES_CHECKED_ISO}，周遊券價格 {CHECKED_ISO}。以一般時期、普通車廂指定席計算；旺季的特急費高 ¥200–¥400。資料來源：{" "}
+                最近確認：票價 {FARES_CHECKED_ISO}，周遊券價格 {CHECKED_ISO}。以一般時期、普通車廂指定席計算；旺季的特急加價高 ¥200–¥400。資料來源：{" "}
                 {ext(RULES_BOOK, "JR 西日本《きっぷのルール》2026 年 12 月號票價表")}、
                 {ext(SMARTEX, "smartEX 指定席價格（PDF）")}、{ext(HARUKA_ONE_WAY, "JR 西日本 HARUKA 單程票")}、
                 {ext(OFFICIAL, "JR 西日本關西廣域鐵路周遊券")}。
@@ -197,7 +197,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
             { href: PASS_URL, label: "在 Klook 購買關西廣域鐵路周遊券 →" },
             { href: KINOSAKI_TOUR_URL, label: "城崎溫泉螃蟹午餐一日遊 →" },
             { href: AMANOHASHIDATE_TOUR_URL, label: "天橋立與伊根一日遊 →" },
-            { href: ESIM_URL, label: "旅途用的 Klook 日本 eSIM →" },
+            { href: ESIM_URL, label: "旅途上網用的 Klook 日本 eSIM →" },
           ],
         },
         {
@@ -205,13 +205,13 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
           title: "關西廣域鐵路周遊券怎麼買？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              出發前上網購買：Klook 等旅行社會寄出兌換券，請在開立後 3 個月內，持護照到 JR 西日本車站換成周遊券。
+              出發前上網購買：Klook 等旅行社會寄出兌換券，請於兌換券發行後 3 個月內，持護照到 JR 西日本車站換成周遊券。
             </p>
           ),
           table: {
             head: ["購票管道", "取得的票券", "之後"],
             rows: [
-              ["Klook 或其他日本境外的旅行社", "兌換券（MCO 或 E-TICKET）", "開立後 3 個月內，在日本的 JR 西日本兌換地點出示護照兌換"],
+              ["Klook 或其他日本境外的旅行社", "兌換券（MCO 或 E-TICKET）", "發行後 3 個月內，在日本的 JR 西日本兌換地點出示護照兌換"],
               ["JR-WEST ONLINE TRAIN RESERVATION", "在 JR 西日本官網以信用卡付款的預訂", "使用首日 1 個月前日本時間 10：00 開放購票。在售票機（IC 晶片護照）或售票櫃檯領取"],
               ["日本國內的旅行社", "周遊券", "最晚於使用首日 1 個月前販售"],
             ],
@@ -232,9 +232,9 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
             rows: [
               ["使用資格", "以「短期停留」（短期滞在）身分入境日本的外國護照持有人。日本國籍者不能使用，包括擁有海外永久居留權者"],
               ["天數", "連續天數，從第一天 0：00 到最後一天 24：00（日本時間）"],
-              ["劃位", "免費，搭車前在售票機或售票櫃檯劃位；第 7 次起只能在 JR 售票櫃檯劃位"],
-              ["幼兒", "每位周遊券持有人可帶 2 名 1～5 歲幼兒免費搭乘，但幼兒不能使用指定席座位"],
-              ["退票", "僅限使用前：售價扣除 10%（最低 ¥220）。開始使用後不能退票"],
+              ["劃位", "免費，搭車前在售票機或售票櫃檯劃位；自第 7 次劃位起，僅能至 JR 售票櫃檯辦理"],
+              ["幼兒", "每位周遊券持有人可帶 2 名 1～5 歲幼兒免費搭乘，但幼兒不得占用指定席座位"],
+              ["退票", "僅限開始使用前退票，須從售價中扣除 10% 手續費（最低 ¥220）。開始使用後不能退票"],
               ["變更", "兌換券換成周遊券後，不能變更開始日期、天數與票種"],
             ],
             note: <>最近確認：{CHECKED_ISO}。資料來源：{ext(OFFICIAL, "JR 西日本關西廣域鐵路周遊券")}。</>,
@@ -247,7 +247,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
         tours: [
           withKlookLocale(kinosakiCrabLunchDayTour, LOCALE, {
             title: "大阪出發 城崎溫泉與香住螃蟹午餐一日遊",
-            desc: "併團巴士一日遊，含螃蟹全餐午餐與城崎溫泉街自由時間；商品頁註明導遊以日語搭配翻譯機講解，溫泉入浴費另付",
+            desc: "併團巴士一日遊，含螃蟹全餐午餐與城崎溫泉街自由時間；商品頁註明導遊以日語搭配翻譯機講解，泡湯費用另付",
           }),
           withKlookLocale(amanohashidateIneFullDayTour, LOCALE, {
             title: "京都天橋立與伊根舟屋一日遊",
@@ -258,7 +258,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
             desc: "從姬路出發，由導遊帶領參觀姬路城與庭園，適合自行搭火車前往姬路的旅客",
           }),
           withKlookLocale(kobeBeefHarbourKitanoDayTour, LOCALE, {
-            title: "含神戶牛餐的神戶一日遊：港灣摩天輪、北野、有馬溫泉、六甲山",
+            title: "神戶一日遊（含神戶牛料理）：港灣摩天輪、北野、有馬溫泉、六甲山",
             desc: "費用已含神戶牛餐點的神戶環遊行程，原本需要另外預約的用餐已包含在內",
           }),
         ],
@@ -272,7 +272,7 @@ export default function ZhTwKansaiWideAreaPassPage({ updated }: { updated: PageU
           <Link href="/zh-tw/guides/attractions/kansai-area-pass" style={linkStyle}>JR 關西地區鐵路周遊券</Link>攻略；可以用這張周遊券完成的 5 天行程，請看{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>關西 5 天行程（英文）</Link>。一張周遊券搭遍 JR 西日本，則是{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 西日本全地區鐵路周遊券（英文）</Link>。要繼續環遊四國的話，{" "}
-          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass（英文）</Link>可搭 JR 四國與島上的私鐵；2026 年 12 月 1 日起售出的票價格有變。
+          <Link href="/guides/transport/all-shikoku-rail-pass" hrefLang="en" style={linkStyle}>ALL SHIKOKU Rail Pass（英文）</Link>可搭 JR 四國與四國當地的電鐵；2026 年 12 月 1 日起售出的票價格有變。
           {" "}神戶的<Link href="/guides/attractions/kobe-suma-seaworld-tickets" hrefLang="en" style={linkStyle}>神戶須磨海洋世界（英文）</Link>成人依季節 ¥2,900–3,700，通常 10：00–18：00 開放。
           {" "}從姬路可以去<Link href="/guides/attractions/himeji-central-park-tickets" hrefLang="en" style={linkStyle}>姬路中央公園（英文）</Link>，有野生動物園與遊樂設施，成人門票依日期 ¥4,200–4,600。
         </p>

@@ -144,7 +144,7 @@ const orderRows = [
   {
     product: "旅遊 eSIM（行動數據）",
     order: "出發前隨時線上訂購",
-    receive: "收到附有 eSIM 頁面連結的電子郵件，在該頁面發行 QR Code，不需領取",
+    receive: "收到附有 eSIM 頁面連結的電子郵件，在該頁面取得 QR Code，不需領取",
     starts: "每天 3 GB：安裝當天開始。吃到飽：手機在日本連上網路當天開始",
   },
   {
@@ -227,7 +227,7 @@ const simVsEsimRows = [
   { feature: "日本門號", esim: "只提供數據服務；語音＋數據 eSIM 是另一項商品", sim: "否，只提供數據服務" },
   {
     feature: "手機條件",
-    esim: "未被電信商鎖定且支援 eSIM；中國、香港、澳門版 iPhone 與 Apple Watch 不相容",
+    esim: "未被電信商鎖定且支援 eSIM；中國、香港、澳門版 iPhone 與 Apple Watch 不支援",
     sim: "未被電信商鎖定（SIM Free）",
   },
   { feature: "準備時間", esim: "不需要，直接發行，不用郵寄", sim: "最晚在領取日 3 天前訂購" },
@@ -308,15 +308,15 @@ const setupSteps = [
   },
   {
     title: "連上穩定的 WiFi",
-    desc: "設定檔透過網路下載，需要不會中途斷線的連線。請用飯店或家裡的 WiFi，不要用邊走邊斷的機場熱點。",
+    desc: "設定檔透過網路下載，需要不會中途斷線的連線。請用飯店或家裡的 WiFi，避免使用走動時容易斷線的機場 WiFi。",
   },
   {
-    title: "發行 QR Code，掃描或長按",
+    title: "取得 QR Code，並掃描或長按",
     desc: "Sakura Mobile 以 QR Code 發行 eSIM。顯示 QR Code 後，用要安裝的手機掃描；若 QR Code 就在那支手機的螢幕上，則長按。說明中沒有手動輸入 SM-DP+ 的步驟。",
   },
   {
     title: "Android 要完成 APN 設定",
-    desc: "Android 比 iPhone 多一個步驟：名稱 sakuramobile、APN vmobile.jp、使用者名稱 sakura@sakuramobile.jp、密碼 sakura、驗證類型 PAP or CHAP，全部小寫。",
+    desc: "Android 比 iPhone 多一個步驟：名稱 sakuramobile、APN vmobile.jp、使用者名稱 sakura@sakuramobile.jp、密碼 sakura、驗證類型：PAP 或 CHAP，全部小寫。",
   },
   {
     title: "依方案在正確的時間安裝",
@@ -327,11 +327,11 @@ const setupSteps = [
 const faqItems: FaqItem[] = [
   {
     q: "Sakura Mobile 可靠嗎？",
-    a: `可靠。Sakura Mobile 由 Og inc. 經營，地址為東京都新宿區西新宿 1-3-13 Zenken Plaza II，表示自 2014 年起已服務超過 50 萬名客戶；申辦與客服都使用英文，提供 docomo 與 au 方案，在關西與福岡機場設有自營櫃檯，成田與羽田則是合作櫃檯（sakuramobile.jp/about-us，${R01_CHECKED_ISO} 確認）。${TRUSTPILOT_CHECKED}確認時，Trustpilot 上有 1,586 則評論、TrustScore 4.8。若是一到兩週只需要行動數據的旅程，它不是便宜的選擇：7 天旅遊 eSIM 為 ${SAKURA_7.cap}（每天 3 GB）或 ${SAKURA_7.unlimited}（吃到飽），含稅。`,
+    a: `可靠。Sakura Mobile 由 Og inc. 經營，地址為東京都新宿區西新宿 1-3-13 Zenken Plaza II，據該公司表示，自 2014 年起已服務超過 50 萬名客戶；申辦與客服都使用英文，提供 docomo 與 au 方案，在關西與福岡機場設有自營櫃檯，成田與羽田則是合作櫃檯（sakuramobile.jp/about-us，${R01_CHECKED_ISO} 確認）。${TRUSTPILOT_CHECKED}確認時，Trustpilot 上有 1,586 則評論、TrustScore 4.8。若是一到兩週只需要行動數據的旅程，它不是便宜的選擇：7 天旅遊 eSIM 為 ${SAKURA_7.cap}（每天 3 GB）或 ${SAKURA_7.unlimited}（吃到飽），含稅。`,
   },
   {
     q: "Sakura Mobile 每天 3GB 還是吃到飽：該選哪個？",
-    a: `用量大就選吃到飽：使用 au（KDDI）5G 網路，沒有每日上限，7 天 ${SAKURA_7.unlimited}、14 天 ${SAKURA_14.unlimited}（含稅），販售 1～31 天，只有熱點有額度（7 天方案 6 GB、14 天 13 GB）。停留較久或要去鄉間就選每天 3 GB：使用 docomo 網路，7 天 ${SAKURA_7.cap}、14 天 ${SAKURA_14.cap}，最長 90 天，當天用完 3 GB 後降到 200 kbps，直到日本時間午夜。${R01_CHECKED_ISO} 於 sakuramobile.jp/travel/esim/ 確認。`,
+    a: `用量大就選吃到飽：使用 au（KDDI）5G 網路，沒有每日上限，7 天 ${SAKURA_7.unlimited}、14 天 ${SAKURA_14.unlimited}（含稅），提供 1～31 天的方案，只有熱點有額度（7 天方案 6 GB、14 天 13 GB）。停留較久或要去鄉間就選每天 3 GB：使用 docomo 網路，7 天 ${SAKURA_7.cap}、14 天 ${SAKURA_14.cap}，最長 90 天，當天用完 3 GB 後降到 200 kbps，直到日本時間午夜。${R01_CHECKED_ISO} 於 sakuramobile.jp/travel/esim/ 確認。`,
   },
   {
     q: "Sakura Mobile 和 Japan Wireless：吃到飽哪個比較好？",
@@ -520,8 +520,8 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <h1 className={styles.heroTitle}>{H1}</h1>
           <p className={styles.heroSubtitle}>
             Sakura Mobile 旅遊 eSIM {verdictPrices.sakuraTravelFrom} 起，7 天每天 3 GB（docomo）{verdictPrices.sakuraTravel7Days3Gb}、
-            吃到飽（au）{verdictPrices.sakuraTravel7DaysUnlimited}；SIM 卡 {SIM_CARD_FROM} 起，皆含稅。這是一家為訪日旅客服務的日本公司，由東京新宿的
-            Og inc. 經營，自 2014 年起服務旅客，並在成田、羽田、關西與福岡機場設有領取櫃檯（sakuramobile.jp，最近確認：{OPENING_CHECKED_ISO}）。
+            吃到飽（au）{verdictPrices.sakuraTravel7DaysUnlimited}；SIM 卡 {SIM_CARD_FROM} 起，皆含稅。這是一家為訪日旅客服務的日本公司，由位於東京新宿的
+            Og inc. 營運，自 2014 年起服務旅客，並在成田、羽田、關西與福岡機場設有領取櫃檯（sakuramobile.jp，最近確認：{OPENING_CHECKED_ISO}）。
           </p>
           <div className={styles.heroBadges}>
             {["每天確認價格", "獨立評測", "實體 SIM 與 eSIM"].map((t) => (
@@ -559,7 +559,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <h2 className={styles.sectionTitle}>Sakura Mobile 可靠嗎？</h2>
           <p className={styles.bodyText}>
-            可靠。Sakura Mobile 是東京公司的服務，由新宿區西新宿的 Og inc. 經營，表示自 2014 年起已服務超過 50 萬名客戶。問題在價格而不是可信度：一到兩週只需要行動數據的旅程，它比只提供數據服務的 eSIM 貴。
+            可靠。Sakura Mobile 是由東京的公司營運的服務，營運者為位於新宿區西新宿的 Og inc.；據該公司表示，自 2014 年起已服務超過 50 萬名客戶。需要考量的是價格，而非可信度：一到兩週只需要行動數據的旅程，它比只提供數據服務的 eSIM 貴。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -581,11 +581,11 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
                   </tr>
                   <tr>
                     <td className={styles.ftFeature}>網路</td>
-                    <td className={styles.ftSim}>旅遊方案使用 docomo 與 au（KDDI）；全部商品涵蓋 docomo、au 與 SoftBank</td>
+                    <td className={styles.ftSim}>旅遊方案使用 docomo 與 au（KDDI）；全系列產品使用 docomo、au 與 SoftBank 的網路</td>
                   </tr>
                   <tr>
                     <td className={styles.ftFeature}>客服</td>
-                    <td className={styles.ftSim}>申辦、方案管理與技術支援皆使用英文；關西與福岡機場有自營櫃檯，成田與羽田為合作櫃檯，另有新宿辦公室；接受海外發行的信用卡</td>
+                    <td className={styles.ftSim}>申辦、方案管理及技術支援皆提供英文服務；關西與福岡機場有自營櫃檯，成田與羽田為合作櫃檯，另有新宿辦公室；接受海外發行的信用卡</td>
                   </tr>
                   <tr>
                     <td className={styles.ftFeature}>評論</td>
@@ -608,8 +608,8 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile eSIM 和 SIM 卡該選哪個？</h2>
           <p className={styles.bodyText}>
-            網路與方案相同（docomo 每天 3 GB 或 au 吃到飽），取得方式不同：eSIM 是以電子郵件寄送的 QR Code，販售 1～90 天；SIM 卡是在日本領取的實體卡，
-            販售 4～93 天。如果手機無法使用 eSIM（包括中國、香港、澳門版 iPhone），請選 SIM 卡；當天用完 3 GB 後，SIM 卡降到 1 Mbps，eSIM 則是 200 kbps。
+            網路與方案相同（docomo 每天 3 GB 或 au 吃到飽），取得方式不同：eSIM 透過電子郵件以 QR Code 提供，提供 1～90 天的方案；SIM 卡為在日本領取的實體卡，
+            提供 4～93 天的方案。如果手機無法使用 eSIM（包括中國、香港、澳門版 iPhone），請選 SIM 卡；當天用完 3 GB 後，SIM 卡的網速降至 1 Mbps，eSIM 則降至 200 kbps。
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile 多少錢？</h2>
           <p className={styles.bodyText}>
@@ -642,7 +642,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
         </p>
         <p className={styles.bodyText}>
           <strong>Sakura Mobile</strong> 是同時販售短期旅遊方案（<strong>Sakura Mobile eSIM</strong> <strong>7 天 ¥4,620</strong> 起，或 SIM 卡
-          ¥3,850 起）與按月居民方案的日本業者；附 070/080/090 日本門號的 <strong>Sakura Mobile SIM 卡</strong>或 eSIM 使用 docomo 網路，
+          ¥3,850 起）與提供給在日居民的月租方案的日本業者；附 070/080/090 日本門號的 <strong>Sakura Mobile SIM 卡</strong>或 eSIM 使用 docomo 網路，
           <strong>每月 ¥3,278</strong> 起，另加開通費 ¥5,500（含稅，sakuramobile.jp，{PLANS_CHECKED}）。留學、打工度假或工作等停留三個月以上，請選月租方案；
           停留數週到一個月選旅遊 eSIM；一到兩週只需要行動數據，Simbye 或 Klook 等只提供數據服務的 eSIM 比較便宜。
         </p>
@@ -734,7 +734,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>方案類型</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile 每天 3GB 還是吃到飽：該選哪個？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            整天看影片、用導航、視訊通話，選吃到飽（7 天 {SAKURA_7.unlimited}）；停留超過 31 天或要去鄉間用 docomo 網路，選每天 3 GB（7 天 {SAKURA_7.cap}）。這是網路不同的兩項商品，不是同一商品的不同容量：吃到飽使用 au（KDDI），手機本身沒有每日上限；每天 3 GB 使用 docomo，用完 3 GB 後降到 200 kbps，直到日本時間午夜。
+            整天看影片、用導航、視訊通話，選吃到飽（7 天 {SAKURA_7.unlimited}）；停留超過 31 天或要前往非都會地區並使用 docomo 網路，選每天 3 GB（7 天 {SAKURA_7.cap}）。這是網路不同的兩項商品，不是同一商品的不同容量：吃到飽使用 au（KDDI），手機本身沒有每日上限；每天 3 GB 使用 docomo，用完 3 GB 後降到 200 kbps，直到日本時間午夜。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -750,7 +750,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
                   <tr>
                     <td className={styles.ftFeature}>適合</td>
                     <td className={styles.ftEsim}><strong>31 天以內、每天大量使用</strong></td>
-                    <td className={styles.ftEsim}><strong>用量少、要用 docomo 的鄉間涵蓋，或停留 32～90 天</strong></td>
+                    <td className={styles.ftEsim}><strong>上網用量較少，或需要 docomo 在非都會地區的網路涵蓋，或停留 32～90 天</strong></td>
                   </tr>
                   {planDiffRows.map((row) => (
                     <tr key={row.feature}>
@@ -828,8 +828,8 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             關於稅金：Sakura Mobile 的比較表每個方案只列一個日圓金額，沒有標示是否含稅；商品頁面則把主要價格以兩種方式標示：旅遊 eSIM 為
             &ldquo;from 1,250 JPY (1,375 JPY, tax incl.)&rdquo;，旅遊 SIM 卡為 &ldquo;from 3,500 JPY (3,850 JPY, tax incl.)&rdquo;。
             7、10、30 天的金額與 eSIM 方案頁面的含稅價格完全一致（稅前 ¥4,200、¥5,100、¥9,000），因此請把表中金額視為總額，並在結帳時確認。
-            15 天每天 3 GB 的金額在 {YEN_PRICES_CHECKED}的比較文章中印成 &ldquo;7,1650&rdquo;，此處以 ¥7,165 顯示，結帳時請再確認。
-            Sakura Mobile 也說明付款只以日圓處理，其他幣別的價格僅供參考。
+            15 天每天 3 GB 的金額在 {YEN_PRICES_CHECKED}的比較文章中誤植為 &ldquo;7,1650&rdquo;，此處以 ¥7,165 顯示，結帳時請再確認。
+            Sakura Mobile 也說明僅接受以日圓付款，其他幣別的價格僅供參考。
           </p>
           <div style={{ marginTop: "1.75rem" }}>
             <PlanTable />
@@ -840,7 +840,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>細節條件</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile 吃到飽真的吃到飽嗎？</h2>
           <p className={styles.bodyText}>
-            手機本身使用是的。Sakura Mobile 把吃到飽方案描述為 &ldquo;High speed: unlimited&rdquo;，沒有針對手機上使用的行動數據列出公平使用限速。
+            是的，手機直接上網確實不限流量。Sakura Mobile 把吃到飽方案描述為 &ldquo;High speed: unlimited&rdquo;，沒有針對手機上使用的行動數據列出公平使用限速。
             這並不常見，因為多數日本「吃到飽」eSIM 其實是每日額度，用完後降速。
           </p>
           <p className={styles.bodyText}>
@@ -849,7 +849,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             而不是「吃到飽」三個字來選方案。{OFFICIAL_CHECKED}確認。
           </p>
           <p className={styles.bodyText}>
-            每天 3 GB 方案清楚說明自己的限制：當天超過 3 GB 不會斷線，但 eSIM 會降到 200 kbps、實體 SIM 卡降到 1 Mbps，直到隔天額度恢復。
+            每天 3 GB 的方案已明確列出流量限制：當天超過 3 GB 不會斷線，但 eSIM 會降到 200 kbps、實體 SIM 卡降到 1 Mbps，直到隔天額度恢復。
           </p>
         </section>
 
@@ -914,7 +914,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             若要用 eSIM，手機也必須支援 eSIM。
           </p>
           <p className={styles.bodyText}>
-            例外是在大中華地區販售的 Apple 裝置。Sakura Mobile 明確表示<strong>中國、香港、澳門版 iPhone 與 Apple Watch 不相容 eSIM</strong>。
+            例外是在大中華地區販售的 Apple 裝置。Sakura Mobile 明確表示<strong>中國、香港、澳門版 iPhone 與 Apple Watch 不支援 eSIM</strong>。
             這些機型出廠就沒有 eSIM，任何業者都無法解決。若您用的是這類手機，請改用實體旅遊 SIM 卡；如果手機同時被電信商鎖定，就用 WiFi 分享器。
             Sakura Mobile 官網有手機相容性檢查工具，付款前請先確認。{OFFICIAL_CHECKED}確認。
           </p>
@@ -964,7 +964,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             因為有語音＋數據商品，Sakura Mobile 也出現在日本門號是關鍵的三個頁面：{" "}
             <Link href="/guides/esim/japan-esim-students" className={tools.inlineLink}>學生與長期留學（英文）</Link>、
             <Link href="/guides/esim/japan-esim-business" className={tools.inlineLink}>商務出差（英文）</Link>與
-            <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>Android 手機（英文）</Link>；在 Android 上，它的方案也是需要手動輸入 APN 的那一個。
+            <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>Android 手機（英文）</Link>；使用 Android 手機時，Sakura Mobile 的方案也需要手動輸入 APN。
           </p>
         </section>
 
@@ -990,7 +990,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
                   <tr>
                     <td className={styles.ftFeature}>最快的方式</td>
                     <td className={styles.ftEsim} colSpan={3}>
-                      <strong>只提供數據服務的旅遊 eSIM：訂購、打開電子郵件、發行 QR Code，不需領取也不需身分驗證。</strong>
+                      <strong>只提供數據服務的旅遊 eSIM：訂購、打開電子郵件、取得 QR Code，不需領取也不需身分驗證。</strong>
                     </td>
                   </tr>
                   {orderRows.map((row) => (
@@ -1088,7 +1088,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>口碑</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile 的評價如何？</h2>
           <p className={styles.bodyText}>
-            Sakura Mobile 在 Trustpilot 的 TrustScore 為 5 分中 4.8 分，共 1,586 則評論（{TRUSTPILOT_CHECKED}確認）。這個分數評的是服務，
+            Sakura Mobile 在 Trustpilot 的 TrustScore 為 4.8 分（滿分 5 分），共 1,586 則評論（{TRUSTPILOT_CHECKED}確認）。這個分數評的是服務，
             並不改變下方比較中它與只提供數據服務的 eSIM 之間的價格差距，而價格差距正是考慮其他業者的主要原因。{" "}
             <a href={TRUSTPILOT_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
               查看 Trustpilot 評論 →
@@ -1100,7 +1100,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>適合對象</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile 值得買嗎？哪些人不需要？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            對下面四種旅客值得，因為他們需要的東西，只提供數據服務的 eSIM 平台沒有賣。如果您的旅程是在大城市一到兩週、手機支援 eSIM、只需要行動數據，
+            對以下四類旅客而言，Sakura Mobile 值得購買，因為只提供數據服務的 eSIM 平台並未提供這些旅客所需的服務。如果您的旅程是在大城市一到兩週、手機支援 eSIM、只需要行動數據，
             就不需要它：{" "}
             <Link href="/zh-tw/guides/esim/best-esim-japan" className={tools.inlineLink}>日本網卡推薦</Link>與{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 建議查證（英文）</Link>都列出這類旅程更便宜的選擇，{" "}
@@ -1211,7 +1211,7 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
             最近確認：Sakura Mobile 為 {R01_CHECKED_ISO}（<a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>sakuramobile.jp/travel/esim/</a>，含稅）；Japan Wireless 為 {JW_ESIM_RECHECKED}（<a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>japan-wireless.com/esim/choosePlan</a>，日圓為頁面標示）；Simbye 美元價格取自其價格資料，{pricesCheckedAt}確認（Simbye 賣 15 天，沒有 14 天）；Klook 商品規格於 {KLOOK_SPECS_CHECKED}確認。完整排名請見 <Link href="/zh-tw/guides/esim/best-esim-japan" className={tools.inlineLink}>日本網卡推薦</Link>，Japan Wireless 的方案請見 <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM 評測（英文）</Link>。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.9rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>短期旅程、只需要行動數據？</strong>不要每日上限選 Japan Wireless，每日額度夠用就選 Simbye 或 Klook eSIM。<strong>需要日本門號、實體 SIM，或要在日本停留一個月以上？</strong>那就是 Sakura Mobile，多付的費用買到的是其他三家沒有賣的東西。已經在用 Airalo App 的讀者可參考：Airalo {AIRALO_FROM} 起，Sakura Mobile 則是 {FROM} 起。Klook 價格依日期變動（商品頁面 {KLOOK_CHECKED}確認）。
+            <strong>短期旅程、只需要行動數據？</strong>不要每日上限選 Japan Wireless，每日額度夠用就選 Simbye 或 Klook eSIM。<strong>需要日本門號、實體 SIM，或要在日本停留一個月以上？</strong>就選 Sakura Mobile，額外支付的費用，換來的是其他三家業者未提供的服務。已經在用 Airalo App 的讀者可參考：Airalo {AIRALO_FROM} 起，Sakura Mobile 則是 {FROM} 起。Klook 價格依日期變動（商品頁面 {KLOOK_CHECKED}確認）。
           </p>
         </section>
 
@@ -1219,15 +1219,15 @@ export default function ZhTwSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>結論</span>
           <h2 className={styles.sectionTitle}>總評</h2>
           <p className={styles.verdictText}>
-            Sakura Mobile 賣的是 eSIM 平台沒有的東西：可用英文申辦的日本電信轉售商、三種連線方式，以及短期旅客取得日本門號的幾乎唯一途徑。
-            如果您要停留一個月以上、要去大城市以外的地方，或手機無法使用 eSIM，就該看看它。
+            Sakura Mobile 提供的是一般 eSIM 平台沒有的服務：可用英文申辦的日本電信轉售商、三種連線方式，以及短期旅客取得日本門號的幾乎唯一途徑。
+            如果您要停留一個月以上、要去大城市以外的地方，或手機無法使用 eSIM，就值得考慮 Sakura Mobile。
           </p>
           <p className={styles.verdictText}>
             價差確實存在：{FROM} 起（{pricesCheckedAt}確認），是 Airalo 最便宜方案（{AIRALO_FROM}）的好幾倍。這筆錢買到的是 docomo 或 au 5G、
-            機場櫃檯、以英文回覆的客服中心，以及取得門號的選項。對合適的旅客值得付；只在東京用一週行動數據，就不值得。
+            機場櫃檯、以英文回覆的客服中心，以及取得門號的選項。對有這些需求的旅客而言，值得支付這筆費用；只在東京用一週行動數據，就不值得。
           </p>
           <p className={styles.verdictText}>
-            購買前有兩件事要做對。選<strong>方案</strong>和選業者一樣要仔細：吃到飽使用 au 網路、可在出發前安裝；每天 3 GB 使用 docomo 網路、
+            購買前有兩件事需要確認。選<strong>方案</strong>和選業者一樣要仔細：吃到飽使用 au 網路、可在出發前安裝；每天 3 GB 使用 docomo 網路、
             一安裝就開始計算。如果有人會用您的手機分享網路，請依熱點額度、而不是「吃到飽」三個字來決定天數。
           </p>
           <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">

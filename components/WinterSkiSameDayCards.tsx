@@ -78,7 +78,7 @@ const P: Record<string, Product> = {
     text: {
       en: { kind: "Bus + lift + rental", label: "Hakuba Happo-one: bus from Tokyo + lift + rental", ctaLabel: "Check the Happo-one package →", why: "The round-trip coach from Tokyo, Happo-one's lift ticket and a ski or snowboard set in one checkout." },
       ko: { kind: "버스＋리프트＋렌털", label: "하쿠바 핫포오네: 도쿄 왕복 버스＋리프트권＋렌털", ctaLabel: "핫포오네 패키지 보기 →", why: "도쿄 왕복 버스, 핫포오네 리프트권, 스키 또는 스노보드 세트를 한 번에 결제합니다." },
-      "zh-tw": { kind: "巴士＋纜車＋租借", label: "白馬八方尾根：東京來回巴士＋纜車券＋裝備租借", ctaLabel: "查看八方尾根套票 →", why: "東京來回巴士、八方尾根纜車券與滑雪或單板裝備，一次結帳。" },
+      "zh-tw": { kind: "巴士＋纜車＋租借", label: "白馬八方尾根：東京來回巴士＋纜車券＋裝備租借", ctaLabel: "查看八方尾根套票 →", why: "東京來回巴士、八方尾根纜車券與雙板或單板裝備，一次結帳。" },
       "zh-cn": { kind: "巴士＋缆车＋租赁", label: "白马八方尾根：东京往返巴士＋缆车券＋装备租赁", ctaLabel: "查看八方尾根套票 →", why: "东京往返巴士、八方尾根缆车票以及双板或单板滑雪装备，可一次性预订。" },
       th: { kind: "รถบัส + บัตรลิฟต์สกี + อุปกรณ์เช่า", label: "Hakuba Happo-one: รถบัสไปกลับจากโตเกียว + ตั๋วลิฟต์ + เช่าอุปกรณ์", ctaLabel: "ดูแพ็กเกจ Happo-one →", why: "รถบัสไปกลับจากโตเกียว ตั๋วลิฟต์ Happo-one และชุดสกีหรือสโนว์บอร์ด จองและชำระเงินได้ในครั้งเดียว" },
     },
@@ -99,7 +99,7 @@ const P: Record<string, Product> = {
       en: { kind: "Airport transfer", label: "Hakuba shuttle bus from Narita / Haneda", ctaLabel: "Check the Hakuba shuttle →", why: "A coach from Narita, Haneda or Tokyo to the main Hakuba resorts, with ski equipment and one piece of luggage per person included." },
       ko: { kind: "공항 이동", label: "나리타·하네다–하쿠바 셔틀버스", ctaLabel: "하쿠바 셔틀 보기 →", why: "나리타, 하네다 또는 도쿄에서 하쿠바 주요 스키장까지 가는 버스로, 스키 장비와 1인 1개 짐이 포함됩니다." },
       "zh-tw": { kind: "機場接送", label: "成田・羽田–白馬接駁巴士", ctaLabel: "查看白馬接駁 →", why: "從成田、羽田或東京前往白馬主要雪場的巴士，含滑雪裝備與每人 1 件行李。" },
-      "zh-cn": { kind: "机场接送", label: "成田机场／羽田机场至白马接驳巴士", ctaLabel: "查看白马接驳 →", why: "从成田、羽田或东京前往白马主要雪场的巴士，含滑雪装备与每人 1 件行李。" },
+      "zh-cn": { kind: "机场接送", label: "成田机场／羽田机场至白马接驳巴士", ctaLabel: "查看白马接驳 →", why: "从成田、羽田或东京前往白马主要雪场的巴士，可携带滑雪装备及每人 1 件行李。" },
       th: { kind: "รถรับส่งสนามบิน", label: "รถบัสรับส่งนาริตะ/ฮาเนดะ–ฮาคุบะ", ctaLabel: "ดูรถรับส่งฮาคุบะ →", why: "รถบัสจากนาริตะ ฮาเนดะ หรือโตเกียวไปลานสกีหลักของฮาคุบะ รวมอุปกรณ์สกีและกระเป๋า 1 ใบต่อคน" },
     },
   },
@@ -178,8 +178,8 @@ const P: Record<string, Product> = {
     text: {
       en: { kind: "Rental", label: "Hakuba ski & snowboard rental, 1–7 days", ctaLabel: "Check Hakuba rental →", why: "Skis or a snowboard with boots, bindings and poles, rented for one to seven days in Hakuba, with pick-up and drop-off offered." },
       ko: { kind: "렌털", label: "하쿠바 스키·스노보드 렌털(1~7일)", ctaLabel: "하쿠바 렌털 보기 →", why: "스키 또는 스노보드와 부츠, 바인딩, 폴을 하쿠바에서 1~7일 빌리며, 픽업·반납 서비스가 있습니다." },
-      "zh-tw": { kind: "裝備租借", label: "白馬滑雪・單板裝備租借（1～7 天）", ctaLabel: "查看白馬裝備租借 →", why: "在白馬租雙板或單板、雪靴、固定器與雪杖 1～7 天，提供取送服務。" },
-      "zh-cn": { kind: "装备租赁", label: "白马滑雪及单板装备租赁（1～7 天）", ctaLabel: "查看白马装备租赁 →", why: "在白马租双板或单板、雪靴、固定器与雪杖 1～7 天，提供取送服务。" },
+      "zh-tw": { kind: "裝備租借", label: "白馬雙板及單板雪具租借（1～7 天）", ctaLabel: "查看白馬裝備租借 →", why: "在白馬租雙板或單板、雪靴、固定器與雪杖 1～7 天，提供取送服務。" },
+      "zh-cn": { kind: "装备租赁", label: "白马双板及单板滑雪装备租赁（1～7 天）", ctaLabel: "查看白马装备租赁 →", why: "在白马租双板或单板、雪靴、固定器与雪杖 1～7 天，提供取送服务。" },
       th: { kind: "เช่าอุปกรณ์", label: "เช่าชุดสกีและสโนว์บอร์ดฮาคุบะ 1–7 วัน", ctaLabel: "ดูร้านเช่าที่ฮาคุบะ →", why: "เช่าสกีหรือสโนว์บอร์ดพร้อมรองเท้า บินดิง และไม้โพลที่ฮาคุบะ 1–7 วัน มีบริการรับส่งอุปกรณ์" },
     },
   },

@@ -264,11 +264,11 @@ const LOCAL_COPY: Record<TranslatedLocale, LocalCopy> = {
     sakuraCta: "申辦 Sakura →",
     klookTrip: "想用新台幣、和 Klook 訂單同帳號結帳",
     klookGet: "Klook 日本 eSIM——SoftBank 5G 或 IIJ（docomo），可分享熱點",
-    klookPrice: "依日期變動；付款前 Klook 會顯示你的價格",
+    klookPrice: "依日期變動；Klook 會在付款前顯示實際價格",
     klookCta: "查看 Klook eSIM →",
     hotspot: "，可分享熱點",
     note:
-      "以上為聯盟連結。Simbye 價格取自其價格資料（{feed} 取得，美元，折扣前）；Airalo 於 {verdict} 在 {airalo} 讀取（以日圓顯示，你的幣別可能不同），速度條件見 {fairUse}；Sakura Mobile 於 {verdict} 在 {sakura} 讀取（含稅）。Klook 的網路與熱點條件來自其 {klook} 的商品資料。",
+      "以上為聯盟連結。Simbye 價格取自其價格資料（{feed} 取得，美元，折扣前）；Airalo 於 {verdict} 在 {airalo} 確認（以日圓顯示，您看到的幣別可能不同），速度條件見 {fairUse}；Sakura Mobile 於 {verdict} 在 {sakura} 確認（含稅）。Klook 的網路與熱點條件來自其 {klook} 的商品資料。",
     days: "{n} 天",
   },
   "zh-cn": {
@@ -295,11 +295,11 @@ const LOCAL_COPY: Record<TranslatedLocale, LocalCopy> = {
     sakuraCta: "申请 Sakura →",
     klookTrip: "想用人民币、和 Klook 订单同一账号结账",
     klookGet: "Klook 日本 eSIM——SoftBank 5G 或 IIJ（docomo），可开热点",
-    klookPrice: "随日期变动；付款前 Klook 会显示你的价格",
+    klookPrice: "随日期变动；Klook 会在付款前显示实际价格",
     klookCta: "查看 Klook eSIM →",
     hotspot: "，可开热点",
     note:
-      "以上为推广联盟链接。Simbye 价格来自其价格数据（{feed} 获取，美元，优惠前）；Airalo 于 {verdict} 在 {airalo} 读取（以日元显示，你的币种可能不同），速度条件见 {fairUse}；Sakura Mobile 于 {verdict} 在 {sakura} 读取（含税）。Klook 的网络与热点条件来自其 {klook} 的商品数据。",
+      "以上为推广联盟链接。Simbye 价格来自其价格数据（{feed} 获取，美元，优惠前）；Airalo 于 {verdict} 在 {airalo} 查阅（以日元显示，你的币种可能不同），速度条件见 {fairUse}；Sakura Mobile 于 {verdict} 在 {sakura} 查阅（含税）。Klook 的网络与热点条件来自其 {klook} 的商品数据。",
     days: "{n} 天",
   },
   ko: {

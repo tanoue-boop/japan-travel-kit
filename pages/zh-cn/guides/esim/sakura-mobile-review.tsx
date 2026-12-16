@@ -139,7 +139,7 @@ const productRows = [
   { product: "月租语音＋流量 SIM／eSIM（docomo）", length: "按月", data: "每月 5–100 GB", price: "每月 ¥3,278–¥12,078＋开通费 ¥5,500", calls: "可以，070/080/090 号码，通话费每 30 秒 16.5 日元" },
   { product: "月租纯上网 SIM／eSIM（docomo）", length: "按月", data: "每月 5–100 GB", price: "每月 ¥2,728–¥11,528＋开通费 ¥5,500", calls: "不能" },
   { product: "月租随身 WiFi（SoftBank）", length: "按月", data: "100 GB 或 200 GB", price: "每月 ¥5,478 或 ¥7,128＋开通费 ¥5,500", calls: "不能" },
-  { product: "家用 WiFi／光纤", length: "无年约", data: "不限量", price: "每月 ¥7,678（家用 WiFi、1 Gbps 光纤），¥10,428（10 Gbps）", calls: "不能" },
+  { product: "家用 WiFi／光纤", length: "无最低合约期限", data: "不限量", price: "每月 ¥7,678（家用 WiFi、1 Gbps 光纤），¥10,428（10 Gbps）", calls: "不能" },
 ];
 
 const orderRows = [
@@ -171,7 +171,7 @@ const orderRows = [
     product: "月租 SIM／eSIM",
     order: "英文在线申请，不需要日本银行账户",
     receive: "持在留卡或个人编号卡（My Number）：在线核验身份后，eSIM 二维码通过邮件发送，SIM 卡邮寄。只有护照：到机场柜台或新宿办公室领取",
-    starts: "按月计费，无绑定期",
+    starts: "按月计费，无最低合约期限",
   },
 ];
 
@@ -237,7 +237,7 @@ const simVsEsimRows = [
 ];
 
 const pickupRows = [
-  { where: "机场柜台", detail: "成田、羽田、关西或福冈国际机场：关西与福冈是 Sakura Mobile 自己的柜台，成田与羽田是合作柜台", note: "最常见的方式，落地领取，搭电车前就能上网" },
+  { where: "机场柜台", detail: "成田、羽田、关西或福冈国际机场：关西与福冈是 Sakura Mobile 的自营柜台，成田与羽田是合作柜台", note: "最常见的方式，落地领取，搭电车前就能上网" },
   { where: "Sakura Mobile 新宿办公室", detail: "东京西新宿（另有福生（横田）、岩国、佐世保的合作柜台）", note: "住在东京市中心，或语音＋流量需要当面核验身份时" },
   { where: "你的酒店", detail: "Sakura Mobile 可寄送到日本任何酒店", note: "入住时领取；适合深夜抵达，或抵达的机场没有柜台" },
   { where: "附近邮局", detail: "全国都可以", note: "Sakura Mobile 建议住 Airbnb、不方便收件时使用" },
@@ -263,7 +263,7 @@ const cons = [
 const whoFor = [
   {
     title: "长期停留的旅客",
-    desc: "eSIM 最长可买 90 天，实体 SIM 最长 93 天，并按天计价，所以停留六周也只要买一次，不必接连购买多个短期套餐。",
+    desc: "eSIM 套餐有效期最长 90 天，实体 SIM 最长 93 天，并按天计价，所以停留六周也只要买一次，不必接连购买多个短期套餐。",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -310,7 +310,7 @@ const setupSteps = [
   },
   {
     title: "连上稳定的 WiFi",
-    desc: "描述文件要通过网络下载，所以需要中途不会断线的连接。请使用酒店或家里的 WiFi，不要用边走边离开的机场热点。",
+    desc: "描述文件要通过网络下载，所以需要中途不会断线的连接。请使用酒店或家里的 WiFi，不要使用走动时容易断线的机场热点。",
   },
   {
     title: "生成二维码，然后扫描或长按",
@@ -318,7 +318,7 @@ const setupSteps = [
   },
   {
     title: "Android 手机还要完成 APN 设置",
-    desc: "Android 比 iPhone 多一步：名称 sakuramobile，APN vmobile.jp，用户名 sakura@sakuramobile.jp，密码 sakura，认证类型 PAP or CHAP，全部小写。",
+    desc: "Android 比 iPhone 多一步：名称 sakuramobile，APN vmobile.jp，用户名 sakura@sakuramobile.jp，密码 sakura，认证类型：PAP 或 CHAP，全部小写。",
   },
   {
     title: "按套餐选择正确的安装时间",
@@ -329,15 +329,15 @@ const setupSteps = [
 const faqItems: FaqItem[] = [
   {
     q: "Sakura Mobile 可靠吗？",
-    a: `可靠。Sakura Mobile 由 Og inc. 运营，地址为东京都新宿区西新宿 1-3-13 Zenken Plaza II，表示自 2014 年起服务超过 50 万名客户；注册与客服都用英文，套餐使用 docomo 与 au 网络，在关西、福冈机场设有自己的柜台，在成田、羽田设有合作柜台（sakuramobile.jp/about-us，${R01_CHECKED_ISO} 查阅）。在 Trustpilot 上，${TRUSTPILOT_CHECKED}查阅时有 1,586 条评价，TrustScore 4.8。如果只是一两周、只需要上网的行程，它并不便宜：7 天旅行 eSIM 为 ${SAKURA_7.cap}（每天 3 GB）或 ${SAKURA_7.unlimited}（无限流量），含税。`,
+    a: `可靠。Sakura Mobile 由 Og inc. 运营，地址为东京都新宿区西新宿 1-3-13 Zenken Plaza II，据该公司介绍，自 2014 年起已为超过 50 万名客户提供服务；注册与客服都用英文，套餐使用 docomo 与 au 网络，在关西机场和福冈机场设有自营柜台，在成田、羽田设有合作柜台（sakuramobile.jp/about-us，${R01_CHECKED_ISO} 查阅）。在 Trustpilot 上，${TRUSTPILOT_CHECKED}查阅时有 1,586 条评价，TrustScore 4.8。如果只是一两周、只需要上网的行程，它并不便宜：7 天旅行 eSIM 为 ${SAKURA_7.cap}（每天 3 GB）或 ${SAKURA_7.unlimited}（无限流量），含税。`,
   },
   {
     q: "Sakura Mobile 每天 3GB 还是无限流量，该选哪个？",
-    a: `流量用得多就选无限流量：使用 au（KDDI）5G，没有每日上限，7 天 ${SAKURA_7.unlimited}、14 天 ${SAKURA_14.unlimited}（含税），可买 1–31 天，只有热点有额度（7 天套餐 6 GB，14 天 13 GB）。停留较久或要去乡村就选每天 3 GB：使用 docomo，7 天 ${SAKURA_7.cap}、14 天 ${SAKURA_14.cap}，最长可买 90 天，当天用满 3 GB 后降到 200 kbps，直到日本时间午夜。${R01_CHECKED_ISO} 在 sakuramobile.jp/travel/esim/ 查阅。`,
+    a: `流量用得多就选无限流量：使用 au（KDDI）5G，没有每日上限，7 天 ${SAKURA_7.unlimited}、14 天 ${SAKURA_14.unlimited}（含税），套餐有效期 1–31 天，只有热点有额度（7 天套餐 6 GB，14 天 13 GB）。停留较久或要去乡村就选每天 3 GB：使用 docomo，7 天 ${SAKURA_7.cap}、14 天 ${SAKURA_14.cap}，套餐有效期最长 90 天，当天用满 3 GB 后降到 200 kbps，直到日本时间午夜。${R01_CHECKED_ISO} 在 sakuramobile.jp/travel/esim/ 查阅。`,
   },
   {
     q: "Sakura Mobile 和 Japan Wireless，无限流量选哪个更好？",
-    a: `短途旅行选 Japan Wireless 更便宜：它的 KDDI 5G 无限流量 eSIM 7 天 ${yen(JW_7?.yen)}、14 天 ${yen(JW_14?.yen)}，Sakura Mobile 无限流量为 ${SAKURA_7.unlimited} 与 ${SAKURA_14.unlimited}，两者都没有每日流量上限。停留超过一个月（每天 3 GB 套餐最长 90 天）、需要实体 SIM 卡，或想通过语音＋流量 eSIM 取得日本手机号码，Sakura Mobile 更合适。Japan Wireless 于 ${JW_ESIM_RECHECKED}、Sakura Mobile 于 ${R01_CHECKED_ISO} 查阅。`,
+    a: `短期旅行选 Japan Wireless 更便宜：它的 KDDI 5G 无限流量 eSIM 7 天 ${yen(JW_7?.yen)}、14 天 ${yen(JW_14?.yen)}，Sakura Mobile 无限流量为 ${SAKURA_7.unlimited} 与 ${SAKURA_14.unlimited}，两者都没有每日流量上限。停留超过一个月（每天 3 GB 套餐最长 90 天）、需要实体 SIM 卡，或想通过语音＋流量 eSIM 取得日本手机号码，Sakura Mobile 更合适。Japan Wireless 于 ${JW_ESIM_RECHECKED}、Sakura Mobile 于 ${R01_CHECKED_ISO} 查阅。`,
   },
   {
     q: "Sakura Mobile eSIM 附日本手机号码吗？",
@@ -386,7 +386,7 @@ function BrandCompare() {
     <section className={blocks.block} data-placement={placement}>
       <h2 className={blocks.heading}>Sakura Mobile、Simbye 与 Klook eSIM：同样的行程天数并排比较</h2>
       <p className={blocks.intro}>
-        每一行列出该行程天数下 Sakura Mobile 最便宜的套餐，以及天数与流量至少相同的最便宜 Simbye 套餐。
+        下表按行程天数列出 Sakura Mobile 最便宜的套餐，以及天数与流量至少相同的最便宜 Simbye 套餐。
       </p>
       <table className={blocks.table}>
         <thead>
@@ -409,7 +409,7 @@ function BrandCompare() {
                 {simbye ? (
                   <>
                     <strong>{formatUsd(simbye.priceUsd)}</strong>
-                    {simbye.discountedUsd ? `（使用优惠码 ${formatUsd(simbye.discountedUsd)}）` : ""}
+                    {simbye.discountedUsd ? `（使用优惠码后：${formatUsd(simbye.discountedUsd)}）` : ""}
                     <span className={blocks.withCode}>{planName(simbye.name)}</span>
                   </>
                 ) : (
@@ -433,11 +433,11 @@ function BrandCompare() {
         </a>
       </div>
       <p className={blocks.code}>
-        优惠码 <strong className={blocks.codeValue}>{SIMBYE_DISCOUNT_CODE}</strong> 可让所有 Simbye eSIM 套餐减{" "}
-        {SIMBYE_DISCOUNT_PERCENT}%。点 Simbye 按钮会自动套用。
+        所有 Simbye eSIM 套餐均可使用优惠码 <strong className={blocks.codeValue}>{SIMBYE_DISCOUNT_CODE}</strong> 享受{" "}
+        {SIMBYE_DISCOUNT_PERCENT}% 折扣。点 Simbye 按钮会自动套用。
       </p>
       <p className={blocks.note}>
-        价格为美元，{pricesCheckedAt}核实。各家无限流量套餐的高速额度不同，只比价格之前请先看清条件。Klook 在选择天数与流量前只显示
+        价格为美元，{pricesCheckedAt}核实。各家无限流量套餐的高速额度不同，比较价格前请先确认套餐条件。Klook 在选择天数与流量前只显示
         US$1.05 起，没有说明是哪个套餐，所以不列出各套餐价格。以上为推广联盟链接。
       </p>
     </section>
@@ -544,10 +544,10 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             申请 Sakura Mobile →
           </a>
           <a href={esimLink("simbye")} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
-            短途旅行：Simbye eSIM →
+            短期旅行：Simbye eSIM →
           </a>
           <KlookLink href={KLOOK_ESIM_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
-            短途旅行：Klook eSIM →
+            短期旅行：Klook eSIM →
           </KlookLink>
         </div>
         <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", margin: "0 0 1.5rem", lineHeight: 1.6 }}>
@@ -562,7 +562,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <h2 className={styles.sectionTitle}>Sakura Mobile 可靠吗？</h2>
           <p className={styles.bodyText}>
-            可靠。Sakura Mobile 是东京公司的服务，由位于新宿区西新宿的 Og inc. 运营，表示自 2014 年起服务超过 50 万名客户。问题在价格而不在信誉：如果是一两周、只需要上网的行程，它比纯上网 eSIM 贵。
+            可靠。Sakura Mobile 是由东京企业运营的通信服务，运营公司为位于新宿区西新宿的 Og inc.，据该公司介绍，自 2014 年起已为超过 50 万名客户提供服务。问题不在于信誉，而在于价格：如果是一两周、只需要上网的行程，它比纯上网 eSIM 贵。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -588,7 +588,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
                   </tr>
                   <tr>
                     <td className={styles.ftFeature}>客服</td>
-                    <td className={styles.ftSim}>注册、套餐变更与技术支持都用英文；关西、福冈机场有自己的柜台，成田、羽田有合作柜台，另有新宿办公室；可用海外信用卡付款</td>
+                    <td className={styles.ftSim}>注册、套餐变更与技术支持都用英文；在关西机场和福冈机场设有自营柜台，成田、羽田有合作柜台，另有新宿办公室；可用海外信用卡付款</td>
                   </tr>
                   <tr>
                     <td className={styles.ftFeature}>评价</td>
@@ -605,9 +605,9 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile 的 eSIM 和 SIM 卡该选哪个？</h2>
           <p className={styles.bodyText}>
-            网络与套餐相同（docomo 每天 3 GB 或 au 无限流量），取得方式不同：eSIM 是通过邮件发送的二维码，可买 1–90 天；SIM 卡是在日本
-            领取的实体卡，可买 4–93 天。如果你的手机不能用 eSIM（包括中国大陆、香港、澳门版 iPhone），请选 SIM 卡；当天用满 3 GB 后，
-            SIM 卡降到 1 Mbps，eSIM 降到 200 kbps。
+            网络与套餐相同（docomo 每天 3 GB 或 au 无限流量），取得方式不同：eSIM 通过电子邮件以二维码形式提供，可选择 1–90 天的套餐；SIM 卡是在日本
+            领取的实体卡，可选择 4–93 天的套餐。如果你的手机不能用 eSIM（包括中国大陆、香港、澳门版 iPhone），请选 SIM 卡；当天用满 3 GB 后，
+            实体 SIM 卡的网速降至 1 Mbps，eSIM 的网速降至 200 kbps。
           </p>
           <h2 className={styles.sectionTitle}>Sakura Mobile 多少钱？</h2>
           <p className={styles.bodyText}>
@@ -638,11 +638,11 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
         <EsimVerdictBox route={ROUTE} locale="zh-cn" />
 
         <p className={styles.bodyText}>
-          <strong>Sakura Mobile eSIM 有两种上网套餐：docomo 每天 3 GB，7 天 {SAKURA_7.cap}（14 天 {SAKURA_14.cap}）；au 无限流量，7 天 {SAKURA_7.unlimited}（14 天 {SAKURA_14.unlimited}），均含税。</strong>短途旅行想要最便宜、没有每日上限的流量，Japan Wireless 的 5G 无限流量 eSIM 7 天 {yen(JW_7?.yen)}；需要日本手机号码（语音＋流量 eSIM）、实体 SIM 卡，或停留超过一个月（每天 3 GB 最长 90 天），就选 Sakura Mobile（sakuramobile.jp {R01_CHECKED_ISO}、japan-wireless.com {JW_ESIM_RECHECKED} 查阅）。
+          <strong>Sakura Mobile eSIM 有两种上网套餐：docomo 每天 3 GB，7 天 {SAKURA_7.cap}（14 天 {SAKURA_14.cap}）；au 无限流量，7 天 {SAKURA_7.unlimited}（14 天 {SAKURA_14.unlimited}），均含税。</strong>短期旅行想要最便宜、没有每日上限的流量，Japan Wireless 的 5G 无限流量 eSIM 7 天 {yen(JW_7?.yen)}；需要日本手机号码（语音＋流量 eSIM）、实体 SIM 卡，或停留超过一个月（每天 3 GB 最长 90 天），就选 Sakura Mobile（sakuramobile.jp {R01_CHECKED_ISO}、japan-wireless.com {JW_ESIM_RECHECKED} 查阅）。
         </p>
         <p className={styles.bodyText}>
           <strong>Sakura Mobile</strong> 是一家日本服务商，同时销售短期旅行套餐（<strong>Sakura Mobile eSIM</strong>{" "}
-          <strong>7 天 ¥4,620</strong> 起，SIM 卡 ¥3,850 起）和按月计费的居民套餐：附 070/080/090 日本号码的{" "}
+          <strong>7 天 ¥4,620</strong> 起，SIM 卡 ¥3,850 起）和面向在日居民的月租套餐：附 070/080/090 日本号码的{" "}
           <strong>Sakura Mobile SIM 卡</strong>或 eSIM，使用 docomo 网络，<strong>每月 ¥3,278</strong> 起，另加开通费 ¥5,500
           （含税，sakuramobile.jp，{PLANS_CHECKED}）。如果停留三个月或以上（留学、打工度假或工作），选月租套餐；几周到一个月，选旅行
           eSIM；只需要一两周上网的话，Simbye 或 Klook 这类纯上网 eSIM 更便宜。
@@ -827,7 +827,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             关于税金：Sakura Mobile 的比较表每个套餐只列一个日元金额，没有标注是否含税；产品页则把主要价格两种都列出，旅行 eSIM 为
             &ldquo;from 1,250 JPY (1,375 JPY, tax incl.)&rdquo;，旅行 SIM 卡为 &ldquo;from 3,500 JPY (3,850 JPY, tax
             incl.)&rdquo;。7 天、10 天与 30 天的金额与 eSIM 套餐页的含税价格完全一致（税前 ¥4,200、¥5,100、¥9,000），所以表中金额请视为
-            总价，并在结账时确认。15 天每天 3 GB 的金额在 {YEN_PRICES_CHECKED}的比较文章中印成 &ldquo;7,1650&rdquo;，这里显示为
+            总价，并在结账时确认。15 天每天 3 GB 的金额在 {YEN_PRICES_CHECKED}的比较文章中误写为 &ldquo;7,1650&rdquo;，这里显示为
             ¥7,165，结账时请确认。Sakura Mobile 也说明只以日元收款，其他币种显示的价格仅供参考。
           </p>
           <div style={{ marginTop: "1.75rem" }}>
@@ -848,7 +848,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             这个数字来选套餐，而不是看 &ldquo;无限流量&rdquo; 这几个字。{OFFICIAL_CHECKED}查阅。
           </p>
           <p className={styles.bodyText}>
-            每天 3 GB 套餐对自己的限制写得很清楚：当天超过 3 GB 不会断网，但 eSIM 会降到 200 kbps，实体 SIM 卡降到 1 Mbps，直到第二天
+            每天 3 GB 套餐的限制写得很清楚：当天超过 3 GB 不会断网，但 eSIM 会降到 200 kbps，实体 SIM 卡降到 1 Mbps，直到第二天
             额度恢复。
           </p>
         </section>
@@ -875,7 +875,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             <strong>240 分钟</strong>；31 到 60 天 <strong>360 分钟</strong>；61 到 90 天 <strong>480 分钟</strong>。
           </p>
           <p className={styles.bodyText}>
-            附带两个条件，都是 Sakura Mobile 自己的说法。根据日本法律，语音＋流量 eSIM 在开始服务前须<strong>当面核验身份</strong>，
+            根据 Sakura Mobile 的说明，该套餐有两个使用条件。根据日本法律，语音＋流量 eSIM 在开始服务前须<strong>当面核验身份</strong>，
             而且<strong>抵达日本前无法开通</strong>，使用期在你落地并完成核验后才开始。所以这是要提前下单、入境后才开通的套餐，不能在出发
             前一晚设置好。{OFFICIAL_CHECKED}查阅。
           </p>
@@ -915,7 +915,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             要用 eSIM，手机还必须支持 eSIM。
           </p>
           <p className={styles.bodyText}>
-            例外是在大中华地区销售的 Apple 设备。Sakura Mobile 明确表示{" "}
+            例外是在中国大陆、香港及澳门销售的 Apple 设备。Sakura Mobile 明确表示{" "}
             <strong>中国大陆、香港和澳门版 iPhone 与 Apple Watch 不兼容 eSIM</strong>。这些机型出厂就没有 eSIM，任何服务商都无法解决。
             如果你用的是这类手机，请改用实体旅行 SIM 卡；如果手机还有锁，就用随身 WiFi。Sakura Mobile 网站有设备兼容性检查工具，付款前
             请先查。{OFFICIAL_CHECKED}查阅。
@@ -967,8 +967,8 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             因为语音＋流量产品，Sakura Mobile 也出现在日本号码是关键的三个页面：{" "}
             <Link href="/guides/esim/japan-esim-students" className={tools.inlineLink}>学生与长期留学（英文）</Link>、
             <Link href="/guides/esim/japan-esim-business" className={tools.inlineLink}>商务出行（英文）</Link>与
-            <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>Android 手机（英文）</Link>；在 Android 上，
-            它的套餐也是需要手动输入 APN 的那一款。
+            <Link href="/guides/esim/japan-esim-android" className={tools.inlineLink}>Android 手机（英文）</Link>；
+            Sakura Mobile 的套餐在 Android 手机上也需要手动设置 APN。
           </p>
         </section>
 
@@ -1100,7 +1100,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>适合谁</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile 值得买吗？哪些人不需要？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            对下面四类旅客来说值得，因为他们各自需要纯上网 eSIM 平台不卖的东西。如果你的行程是在大城市玩一两周、手机支持 eSIM、只需要
+            对下面四类旅客来说值得，因为他们需要纯上网 eSIM 平台无法提供的服务。如果你的行程是在大城市玩一两周、手机支持 eSIM、只需要
             上网，就不需要它：{" "}
             <Link href="/zh-cn/guides/esim/best-esim-japan" className={tools.inlineLink}>日本eSIM推荐</Link>与{" "}
             <Link href="/guides/esim/best-esim-japan-reddit" className={tools.inlineLink}>Reddit eSIM 建议核对（英文）</Link>
@@ -1123,7 +1123,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>比较</span>
           <h2 className={styles.sectionTitle}>Sakura Mobile 和 Japan Wireless：无限流量选哪个更好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            短途旅行选 Japan Wireless：它的 5G 无限流量 eSIM 7 天 {yen(JW_7?.yen)}、14 天 {yen(JW_14?.yen)}，Sakura Mobile 为 {SAKURA_7.unlimited} 与 {SAKURA_14.unlimited}，两者都没有每日流量上限。停留一个月以上、需要 SIM 卡或日本手机号码，选 Sakura Mobile；每日高速额度够用的话，Simbye 与 Klook 更便宜。Klook 价格随日期变动，这里不列出。
+            短期旅行选 Japan Wireless：它的 5G 无限流量 eSIM 7 天 {yen(JW_7?.yen)}、14 天 {yen(JW_14?.yen)}，Sakura Mobile 为 {SAKURA_7.unlimited} 与 {SAKURA_14.unlimited}，两者都没有每日流量上限。停留一个月以上、需要 SIM 卡或日本手机号码，选 Sakura Mobile；每日高速额度够用的话，Simbye 与 Klook 更便宜。Klook 价格随日期变动，这里不列出。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -1144,7 +1144,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
                   <tr>
                     <td className={styles.ftFeature}>怎么选</td>
                     <td className={styles.ftEsim} colSpan={7}>
-                      <strong>长期停留或需要手机号码＝Sakura Mobile／短途无限流量＝Japan Wireless／最便宜＝Simbye 或 Klook。</strong>
+                      <strong>长期停留或需要手机号码＝Sakura Mobile／短期旅行无限流量＝Japan Wireless／最便宜＝Simbye 或 Klook。</strong>
                     </td>
                   </tr>
                   <tr>
@@ -1212,7 +1212,7 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
             最近核实日期：Sakura Mobile 为 {R01_CHECKED_ISO}（<a href={SAKURA_ESIM_URL} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>sakuramobile.jp/travel/esim/</a>，含税）；Japan Wireless 为 {JW_ESIM_RECHECKED}（<a href={JW_ESIM_SRC} target="_blank" rel="noopener noreferrer" className={tools.inlineLink}>japan-wireless.com/esim/choosePlan</a>，页面所列日元价格）；Simbye 美元价格来自其价格数据，{pricesCheckedAt}核实（Simbye 只卖 15 天，没有 14 天）；Klook 商品信息于 {KLOOK_SPECS_CHECKED}查阅。所有日本 eSIM 的整体排名见 <Link href="/zh-cn/guides/esim/best-esim-japan" className={tools.inlineLink}>日本eSIM推荐</Link>，Japan Wireless 的套餐详情见 <Link href="/guides/esim/japan-wireless-esim-review" className={tools.inlineLink}>Japan Wireless eSIM 评测（英文）</Link>。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.9rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-            <strong>短途、只需要上网？</strong>想要没有每日上限就选 Japan Wireless，每日额度够用就选 Simbye 或 Klook eSIM。<strong>需要日本手机号码、实体 SIM，或要在日本停留一个月以上？</strong>那就是 Sakura Mobile，多付的钱买到的是其他三家不卖的东西。已经在用 Airalo 应用的话，Airalo {AIRALO_FROM} 起，Sakura Mobile 为 {FROM} 起。Klook 商品页于 {KLOOK_CHECKED}查阅。
+            <strong>短期旅行、只需要上网？</strong>想要没有每日上限就选 Japan Wireless，每日额度够用就选 Simbye 或 Klook eSIM。<strong>需要日本手机号码、实体 SIM，或要在日本停留一个月以上？</strong>那就选 Sakura Mobile。额外的费用换来的是其他三家服务商无法提供的服务。已经在用 Airalo 应用的话，Airalo {AIRALO_FROM} 起，Sakura Mobile 为 {FROM} 起。Klook 商品页于 {KLOOK_CHECKED}查阅。
           </p>
         </section>
 
@@ -1220,15 +1220,15 @@ export default function ZhCnSakuraMobileReviewPage({ updated }: { updated: PageU
           <span className={styles.sectionLabel}>结论</span>
           <h2 className={styles.sectionTitle}>总评</h2>
           <p className={styles.verdictText}>
-            Sakura Mobile 卖的是 eSIM 平台没有的东西：一家可以用英文办理的日本运营商转售商，三种上网方式，以及短期访客取得日本手机号码的
-            几乎唯一可行途径。如果你要停留一个月以上、要去大城市以外很远的地方，或手机不能用 eSIM，就该看看它。
+            Sakura Mobile 提供的是其他 eSIM 平台所没有的服务：一家可以用英文办理的日本运营商转售商，三种上网方式，以及短期访客取得日本手机号码的
+            几乎唯一可行途径。如果你要停留一个月以上、要去大城市以外很远的地方，或手机不能用 eSIM，就值得考虑 Sakura Mobile。
           </p>
           <p className={styles.verdictText}>
             价格确实更高：{FROM} 起（{pricesCheckedAt}核实），是 Airalo 入门套餐（{AIRALO_FROM}）的好几倍。多付的钱换来 docomo 或 au
-            5G、机场柜台、用英文回答的客服中心，以及可以选择要号码。对合适的旅客值得付；如果只是在东京用一周上网，显然不值得。
+            5G、机场柜台、用英文回答的客服中心，以及可以选择要号码。对有这些需求的旅客来说，值得支付这笔额外费用；如果只是在东京用一周上网，显然不值得。
           </p>
           <p className={styles.verdictText}>
-            购买前有两件事要做对。选<strong>套餐</strong>要和选服务商一样仔细：无限流量是 au，可在出发前安装；每天 3 GB 是 docomo，
+            购买前有两点需要注意。选<strong>套餐</strong>要和选服务商一样仔细：无限流量是 au，可在出发前安装；每天 3 GB 是 docomo，
             一安装就开始计算。另外，如果有人要用你的手机热点上网，请按热点额度来选天数，而不是看 &ldquo;无限流量&rdquo; 这几个字。
           </p>
           <a href={SAKURA_AFFILIATE} className={styles.pickCta} target="_blank" rel="noopener noreferrer nofollow">

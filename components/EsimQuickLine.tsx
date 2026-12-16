@@ -46,14 +46,14 @@ const COPY: Record<Locale, Copy> = {
   },
   "zh-tw": {
     lead: "日本行動網路：",
-    line: "Simbye eSIM {plan} {price} 起（輸入折扣碼 {code} 享 {percent}% 折扣，為 {discounted}）。",
+    line: "Simbye eSIM {plan}，{price} 起（輸入折扣碼 {code} 享 {percent}% 折扣，為 {discounted}）。",
     get: "查看 Simbye →",
     or: "或",
     note: "（聯盟行銷連結）",
   },
   "zh-cn": {
     lead: "日本移动数据：",
-    line: "Simbye eSIM {plan} {price} 起（输入优惠码 {code} 可享 {percent}% 折扣，折后价为 {discounted}）。",
+    line: "Simbye eSIM {price} 起（{plan}），输入优惠码 {code} 可享 {percent}% 折扣，折后价为 {discounted}。",
     get: "查看 Simbye →",
     or: "或",
     note: "（推广联盟链接）",
@@ -66,6 +66,13 @@ const COPY: Record<Locale, Copy> = {
     note: "(ลิงก์พันธมิตร)",
   },
 };
+
+// Task jtk-20261217-T02: "1 GB / 7 days" read as English on the Chinese pages; render it as "1 GB／7 天".
+function localizedPlanName(name: string, locale: Locale): string {
+  if (locale === "ko") return name.replace(/(\d+) days?\b/, "$1일");
+  if (locale === "zh-tw" || locale === "zh-cn") return name.replace(/(\d+) days?\b/, "$1 天").replace(" / ", "／");
+  return name;
+}
 
 export default function EsimQuickLine() {
   const route = useRouter().pathname;
@@ -110,7 +117,7 @@ export default function EsimQuickLine() {
     );
   }
   const line = copy.line
-    .replace("{plan}", locale === "ko" ? plan.name.replace(/(\d+) days?\b/, "$1일") : plan.name)
+    .replace("{plan}", localizedPlanName(plan.name, locale))
     .replace("{price}", formatUsd(plan.priceUsd))
     .replace("{discounted}", formatUsd(plan.discountedUsd))
     .replace("{code}", SIMBYE_DISCOUNT_CODE)

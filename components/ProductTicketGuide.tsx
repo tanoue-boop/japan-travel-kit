@@ -131,7 +131,7 @@ const LABELS: Record<TranslatedLocale, Labels> = {
     faqHeading: "常见问题",
     relatedLabel: "延伸阅读",
     relatedTitle: "其他攻略",
-    relatedArrow: "查看旅遊指南 →",
+    relatedArrow: "查看旅游指南 →",
   },
   th: {
     updated: (m) => `อัปเดต ${m}`,

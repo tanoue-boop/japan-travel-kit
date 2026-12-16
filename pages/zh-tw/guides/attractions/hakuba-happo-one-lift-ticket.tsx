@@ -48,10 +48,10 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
       answer={
         <>
           <p className={styles.bodyText}>
-            <strong>八方尾根一日票在旺季（2026 年 12 月 19 日至 2027 年 3 月 22 日）成人（18～64 歲）為 ¥9,800</strong>，雪季初期（12 月 1～18 日）與春季為 ¥6,400。<strong>早鳥線上票於 2026 年 10 月 1 日至 11 月 30 日販售，現已停售</strong>；沒有日本個人編號卡（My Number Card）的旅客唯一能買的，是 ¥16,600 的兩日票。2026-27 雪季八方尾根沒有夜間滑雪。6～17 歲兒童半價（旺季 ¥4,900），65 歲以上 ¥9,500，5 歲以下兒童免費。
+            <strong>八方尾根一日票在旺季（2026 年 12 月 19 日至 2027 年 3 月 22 日）成人（18～64 歲）為 ¥9,800</strong>，雪季初期（12 月 1～18 日）與春季為 ¥6,400。<strong>早鳥線上票於 2026 年 10 月 1 日至 11 月 30 日販售，現已停售</strong>；沒有日本個人編號卡（My Number Card）的旅客唯一可購買的早鳥票，是 ¥16,600 的兩日票。2026-27 雪季八方尾根沒有夜間滑雪。6～17 歲兒童半價（旺季 ¥4,900），65 歲以上 ¥9,500，5 歲以下兒童免費。
           </p>
           <p className={styles.bodyText}>
-            <strong>積雪狀況：</strong>八方尾根於 2026 年 12 月 11 日因積雪不足宣布延後雪場重新營業，重新營業日將於官網公告；纜車（Adam 纜車）與 Alpen Quad 吊椅照常供觀光搭乘（
+            <strong>積雪狀況：</strong>八方尾根於 2026 年 12 月 11 日因積雪不足宣布延後雪場重新開放，重新開放日期將於官網公告；Adam 廂型纜車與 Alpen Quad 四人座吊椅照常開放觀光搭乘（
             <a href={NEWS} target="_blank" rel="noopener" style={linkStyle}>官方公告</a>）。如果也想滑白馬山谷的其他雪場，白馬山谷共通票成人一天 ¥11,100，可用於 10 個雪場，並可搭乘白馬山谷接駁巴士。Klook 販售包含東京來回巴士、纜車票與雪具租借的八方尾根套票。資料出自白馬八方尾根官方票價頁面，確認日：{CHECKED}。
           </p>
         </>
@@ -74,7 +74,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           title: "2026-27 八方尾根纜車票多少錢？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              以下為售票櫃檯價格。兒童為 6～17 歲（國中生與高中生須出示學生證）。兩日票可在不連續的兩天使用。纜車因天候停駛時，可改在其他日期使用，但不能退款。為現有的 IC 纜車票線上儲值會稍微便宜一些（旺季一天 ¥9,500）。
+              以下為售票櫃檯價格。兒童為 6～17 歲（國中生與高中生須出示學生證）。兩日票可在不連續的兩天使用。纜車因天候停駛時，可改在其他日期使用，但不能退款。為現有的 IC 纜車票卡線上加值會稍微便宜一些（旺季一天 ¥9,500）。
             </p>
           ),
           table: {
@@ -88,7 +88,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
             ],
             note: (
               <>
-                Last checked: 2026-12-11.{" "}
+                最後確認：2026-12-11。{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/en/ticket/</a>。{" "}
                 白馬山谷共通票的年齡區分不同：13 歲以上一天 ¥11,100，6～12 歲 ¥6,400。Klook 的套票採平台自訂價格。
               </>
@@ -100,7 +100,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           title: "八方尾根可以夜間滑雪嗎？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              2026-27 雪季沒有夜間滑雪：八方尾根的票價與纜車頁面都沒有夜間票或傍晚運行的纜車，主要纜車約在 15:10～15:30 收班。想在白馬山谷夜滑，可看上一季 18:00～21:30 在 Toomi 與飯森雪道開放夜間滑雪的白馬五龍（
+              2026-27 雪季沒有夜間滑雪：八方尾根官網的票價及纜車頁面，皆未列出夜間票或傍晚營運的纜車，主要纜車約於 15:10～15:30 停止營運。想在白馬山谷夜滑，可看上一季 18:00～21:30 在 Toomi 與飯森雪道開放夜間滑雪的白馬五龍（
               <Link href="/zh-tw/guides/attractions/hakuba-goryu-47-lift-ticket" style={linkStyle}>白馬五龍與 47 纜車票</Link>）。
             </p>
           ),
@@ -112,11 +112,11 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
               ["Panorama", "8:15", "15:30"],
               ["國際 3", "8:15", "15:20"],
               ["Alpen Quad", "8:30", "15:10"],
-              ["黑菱 Quad", "8:40", "15:10"],
+              ["黑菱四人座吊椅", "8:40", "15:10"],
             ],
             note: (
               <>
-                Last checked: 2026-12-11.{" "}
+                最後確認：2026-12-11。{" "}
                 <a href={LIFTS} target="_blank" rel="noopener" style={{ color: "var(--text-muted)" }}>happo-one.jp/gelande/lift</a>{" "}
                 （2026 年 12 月 8 日公布的運行時間，會隨積雪與天候變動）。
               </>
@@ -128,9 +128,9 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
           title: "雪季初期、旺季與春季是什麼時候？",
           body: (
             <p className={styles.bodyText}>
-              雪季初期為 2026 年 12 月 1 日至 18 日，旺季為 2026 年 12 月 19 日至 2027 年 3 月 22 日，春季為 2027 年 3 月 23 日至 5 月 5 日。早鳥線上票於 2026 年 10 月 1 日至 11 月 30 日販售，現已停售。持白馬山谷共通票，滑雪當天也可搭乘白馬山谷接駁巴士。交通方面，新宿出發的高速巴士與長野出發的巴士都停靠八方尾根的站牌「八方巴士總站」；冬季票價請見{" "}
+              雪季初期為 2026 年 12 月 1 日至 18 日，旺季為 2026 年 12 月 19 日至 2027 年 3 月 22 日，春季為 2027 年 3 月 23 日至 5 月 5 日。早鳥線上票於 2026 年 10 月 1 日至 11 月 30 日販售，現已停售。持白馬山谷共通票，滑雪當天也可搭乘白馬山谷接駁巴士。交通方面，新宿出發的高速巴士與長野出發的巴士皆停靠「八方巴士總站」；冬季票價請見{" "}
               <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>東京到白馬：巴士與新幹線比較（英文）</Link>。{" "}
-              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方行事曆</a>。
+              <a href={HOURS} target="_blank" rel="noopener" style={linkStyle}>官方營業日曆</a>。
             </p>
           ),
           ctas: [{ href: TICKET_URL, label: "在 Klook 購買八方尾根套票 →" }],
@@ -141,7 +141,7 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
         intro: "大多數白馬行程也需要從長野或東京出發的巴士，以及一組租借雪具。",
         tours: [
           withKlookLocale(hakubaSkiSnowboardRental, LOCALE, {
-            title: "白馬滑雪與單板裝備租借（1～7 天）",
+            title: "白馬雙板及單板雪具租借（1～7 天）",
             desc: "白馬村的雪具租借方案，依天數計價，可事先預訂，不必當天早上排隊",
           }),
           withKlookLocale(naganoHakubaShuttleBus, LOCALE, {
@@ -174,15 +174,15 @@ export default function ZhTwHakubaHappoOneLiftTicketPage({ updated }: { updated:
         },
         {
           q: "八方尾根有早鳥票嗎？",
-          a: `2026-27 雪季已經沒有了。八方尾根於 2026 年 10 月 1 日至 11 月 30 日販售早鳥線上票，現已停售。早鳥票大多限個人編號卡（My Number Card）持有者（日本居民）購買；開放所有人購買的早鳥兩日票為 ¥16,600。現在線上新購的一日票與售票櫃檯同價（旺季 ¥9,800），為現有 IC 卡儲值則為 ¥9,500。確認日：${CHECKED}。`,
+          a: `2026-27 雪季的早鳥票已停止販售。八方尾根於 2026 年 10 月 1 日至 11 月 30 日販售早鳥線上票，現已停售。早鳥票大多限個人編號卡（My Number Card）持有者（日本居民）購買；開放所有人購買的早鳥兩日票為 ¥16,600。現在線上新購的一日票與售票櫃檯同價（旺季 ¥9,800），為現有 IC 纜車票卡加值則為 ¥9,500。確認日：${CHECKED}。`,
         },
         {
-          q: "八方尾根現在有營業嗎？",
-          a: "截至 2026 年 12 月 11 日，雪場尚未開放滑雪：因積雪不足延後重新營業，日期將於官網公告；纜車與 Alpen Quad 照常供觀光搭乘。雪季分為初期（12 月 1～18 日）、旺季（2026 年 12 月 19 日至 2027 年 3 月 22 日）與春季（至 2027 年 5 月 5 日）。",
+          q: "八方尾根滑雪場現在開放了嗎？",
+          a: "截至 2026 年 12 月 11 日，雪場尚未開放滑雪：因積雪不足延後重新開放，日期將於官網公告；Adam 廂型纜車與 Alpen Quad 四人座吊椅照常開放觀光搭乘。雪季分為初期（12 月 1～18 日）、旺季（2026 年 12 月 19 日至 2027 年 3 月 22 日）與春季（至 2027 年 5 月 5 日）。",
         },
         {
           q: "八方尾根可以夜間滑雪嗎？",
-          a: "2026-27 雪季沒有夜間滑雪，纜車約在 15:10～15:30 收班。白馬五龍於 2025-26 雪季在 Toomi 與飯森雪道開放 18:00～21:30 的夜間滑雪，白馬山谷共通票不適用。",
+          a: "2026-27 雪季沒有夜間滑雪，纜車約於 15:10～15:30 停止營運。白馬五龍於 2025-26 雪季在 Toomi 與飯森雪道開放 18:00～21:30 的夜間滑雪，白馬山谷共通票不適用。",
         },
         {
           q: "白馬山谷共通票是什麼？",
