@@ -370,7 +370,12 @@ export default function KoNewChitoseAirportToSapporoPage({ updated }: { updated:
             <Link href="/ko/guides/attractions/niseko-ski-tours" style={linkStyle}>
               니세코 스키장 개장일
             </Link>
-            은 2026년 11월 28일입니다.
+            은 2026년 11월 28일입니다. 운행 중단 공지와 택시 승차장 위치를 도착 로비에서 바로 확인하려면 출국 전에 데이터를 준비하세요. 한국
+            통신사 로밍과 eSIM의 7일 비용은{" "}
+            <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>
+              일본 이심 추천
+            </Link>
+            에서 비교했습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TRANSFERS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

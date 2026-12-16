@@ -43,9 +43,31 @@ import { KLOOK_ESIM_FACTS } from "../../../../lib/klook-esim-facts";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import EsimVerdictBox from "../../../../components/EsimVerdictBox";
 import { SilkroamCompareNote, SilkroamCompareRow, SilkroamJapanOnlyCell, silkroamColumn } from "../../../../components/SilkroamCompareRow";
-import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixCompare";
+import EsimSixCompare, { sixCompareFacts, tenGbWeek } from "../../../../components/EsimSixCompare";
+import JwCouponNote from "../../../../components/JwCouponNote";
+import { EsimPartnerTrio, KoRoamingVsEsim, krwApprox, KRW_PER_USD } from "../../../../components/EsimRoamingCompare";
+import { JW_ESIM_PLANS_URL, JW_ESIM_READ_1216, JW_REL, jwEsimTripLabel } from "../../../../lib/japan-wireless";
 
 const SIX = sixCompareFacts();
+
+/**
+ * R05 (16 Dec 2026): the 7-day answer for "일본 esim 추천 / 일본 이심 추천" — Simbye's 5 GB and
+ * 10 GB prices (US$ and ₩ at the 16 Dec Wise rate) against the cheapest Korean carrier day
+ * pass for 7 days (SKT OnePass 500, ₩9,900 x 7 = ₩69,300, read on T world 16 Dec 2026).
+ */
+const SIMBYE_5 = cheapestAtLeastGb("simbye", 5);
+const SIMBYE_10W = tenGbWeek("simbye");
+const ROAMING_7D_MIN = 69300;
+const ROAMING_7D_MAX = 123200;
+const SAVE_VS_ROAMING = SIMBYE_10W ? Math.floor((ROAMING_7D_MIN - SIMBYE_10W.priceUsd * KRW_PER_USD) / 1000) * 1000 : 0;
+
+/** "US$13.09 (4G LTE 10 GB / 10 days)" -> "US$13.09(4G LTE 10 GB / 10일)" — same figures as the English row. */
+function jwKo(days: number): string {
+  return jwEsimTripLabel(days)
+    .replace(" (", "(")
+    .replace(/Unlimited/g, "무제한")
+    .replace(/(\d+) days\)/, "$1일)");
+}
 
 /**
  * Korean edition of /guides/esim/best-esim-japan. Mirrors the English page block by
@@ -316,10 +338,12 @@ const networkRows = [
     provider: "Simbye",
     carriers: getProvider("simbye").network,
     how: "Simbye 가격 정보에 표시된 통신사입니다. 일본 페이지는 “네트워크를 직접 고를 일이 없습니다”라고 밝히고, 50 GB 요금제는 NTT Docomo만 쓴다고 안내합니다. 테더링 허용. 데이터 전용.",
+    fit: "도시·지방 모두(잡히는 망에 자동 연결)",
     checked: SIMBYE_CHECKED,
   },
   {
     provider: "Airalo(Moshi Moshi Japan)",
+    fit: "도쿄·오사카·교토 등 도시 위주",
     carriers: "SoftBank(주 통신망), 그 밖에 페이지에 이름이 없는 2곳",
     how: "일본 상품 페이지는 SoftBank를 주 통신망으로 명시하고 “+2 others”를 표시하지만 그 이름은 밝히지 않습니다. 데이터 전용.",
     checked: dateLabel("2026-11-01", LOCALE),
@@ -328,24 +352,36 @@ const networkRows = [
     provider: "eSIM Go(Breeze)",
     carriers: "NTT Docomo, KDDI, Rakuten Mobile, SoftBank",
     how: "“기기가 가장 강한 신호에 자동으로 연결됩니다.” 데이터 전용 — “문자나 음성 통화는 포함되지 않습니다.”",
+    fit: "도시·지방 모두, 대용량",
     checked: SPECS_CHECKED,
   },
   {
     provider: "Sakura Mobile — 하루 3 GB 요금제",
     carriers: "Docomo 5G",
     how: "일일 한도형 요금제. 핫스팟 가능, 전화번호·음성·문자 없음.",
+    fit: "지방·산간·섬이 들어간 일정",
     checked: SPECS_CHECKED,
   },
   {
     provider: "Sakura Mobile — 무제한, 음성+데이터",
     carriers: "au(KDDI) 5G",
     how: "무제한은 데이터 전용, 음성+데이터는 일본 번호가 추가되며 대면 신분 확인이 필요합니다.",
+    fit: "장기 체류, 일본 번호가 필요할 때",
     checked: SPECS_CHECKED,
+  },
+  {
+    // R05 (16 Dec 2026): same facts as the English row (japan-wireless.com/esim/choosePlan, lib/japan-wireless.ts).
+    provider: "Japan Wireless eSIM",
+    carriers: "KDDI 5G(5G 요금제) / NTT Docomo 4G LTE(4G 요금제)",
+    how: "5G 무제한은 하루 데이터 한도 없음(극단적 사용엔 공정 사용 정책), 핫스팟은 하루 1 GB 고속. 4G LTE 무제한은 하루 3 GB 후 256 kbps. 데이터 전용, eKYC 불필요. 결제 시 JTK10 입력 시 10% 할인.",
+    fit: "5G 무제한, 노트북 테더링(5G) / 지방(4G docomo)",
+    checked: JW_ESIM_READ_1216,
   },
   {
     provider: koKlookEsim.label,
     carriers: "SoftBank 5G(1일 단위 요금제) / IIJ(Docomo) 4G LTE(총량형 요금제)",
     how: "전화번호 없음 — 데이터 전용. 테더링: 지원. 상품 페이지 자체가 아니라 클룩 자체 상품 데이터 기준입니다.",
+    fit: "클룩으로 티켓·교통을 예약하는 일정",
     checked: KLOOK_SPECS_CHECKED,
   },
 ];
@@ -447,21 +483,26 @@ const faqItems: FaqItem[] = [
     q: "일본 이심 추천: 어떤 걸 사야 하나요?",
     a: `데이터만 필요하다면 1순위는 Simbye입니다. 10 GB가 ${tenGb("simbye")}로 정가를 비교한 5개 업체 중 가장 저렴하고, NTT docomo·KDDI/au·SoftBank·Rakuten Mobile 망을 쓰며 테더링도 됩니다. 일본 전화번호가 필요하면 음성+데이터 eSIM을 파는 Sakura Mobile, 대용량은 eSIM Go, 테더링 제한 없는 무제한은 Airalo가 맞습니다. 가격 확인일 ${pricesCheckedAt}.`,
   },
+  // R05 (16 Dec 2026): the first five are the FAQPage set and match the question H2s (추천・로밍・통신사・기기・한국 SIM).
   {
-    q: "일본 eSIM 통신사(도코모·소프트뱅크·KDDI) 차이는?",
-    a: `도쿄–교토–오사카 같은 도시와 신칸센 구간에서는 체감 차이가 거의 없고, 지방과 산간에서는 도코모(Docomo) 커버리지가 가장 넓습니다. 각 사 가격 정보 기준으로 Simbye는 NTT docomo·KDDI/au·SoftBank·Rakuten Mobile, eSIM Go는 Docomo·SoftBank, Airalo는 SoftBank가 주 통신망, Holafly는 SoftBank·KDDI입니다(${pricesCheckedAt} 확인). 일정이 주요 도시를 벗어난다면 도코모를 쓰는 요금제를 고르세요.`,
+    q: "일본 여행 eSIM, 로밍보다 얼마나 저렴한가요?",
+    a: `데이터만 쓴다면 7일 기준 약 ₩${SAVE_VS_ROAMING.toLocaleString("en-US")} 이상 저렴합니다. Simbye 10GB가 ${SIMBYE_10W ? `${formatUsd(SIMBYE_10W.priceUsd)}(${krwApprox(SIMBYE_10W.priceUsd)})` : "—"}이고, 한국 통신 3사의 1일 단위 로밍을 7일 쓰면 SKT OnePass 500 ₩69,300(₩9,900/일), KT 하루종일 로밍 베이직 ₩77,000(₩11,000/일), LG U+ 제로 프리미엄 ₩92,400(₩13,200/일), SKT OnePass Data VIP ₩123,200(₩17,600/일)입니다. 30일 용량형 로밍은 SKT baro 3GB·LG U+ 로밍패스 4GB ₩29,000, KT 함께 쓰는 로밍 5GB ₩33,000입니다(2026-12-16 각 사 공식 페이지, 부가세 포함). 한국 번호로 걸고 받는 통화를 무제한으로 써야 할 때는 로밍이 맞습니다.`,
   },
   {
-    q: "eSIM이란 무엇이고 일본에서 꼭 필요한가요?",
-    a: "eSIM은 휴대폰에 내장된 디지털 SIM입니다. 물리 카드가 필요 없습니다. QR 코드로 프로필을 내려받으면 바로 쓸 수 있습니다. 일본 여행에 eSIM이 반드시 필요한 것은 아니지만 단연 가장 편한 선택입니다. 출발 전에 사서 설치하고, 착륙하면 활성화하면 됩니다.",
+    q: "일본 eSIM 통신사는 어디가 좋나요?(docomo·SoftBank·KDDI)",
+    a: `도쿄·교토·오사카 같은 도시와 신칸센 구간에서는 체감 차이가 거의 없고, 지방과 산간에서는 docomo 커버리지가 가장 넓습니다. 각 사 안내 기준으로 Simbye는 NTT docomo·KDDI/au·SoftBank·Rakuten Mobile 중 잡히는 망에 자동 연결, eSIM Go는 4개 망 자동 연결, Airalo는 SoftBank가 주 통신망, Sakura Mobile 하루 3 GB는 Docomo 5G, Japan Wireless eSIM은 5G 무제한이 KDDI 5G·4G 요금제가 NTT Docomo입니다(${pricesCheckedAt} 확인). 일정이 주요 도시를 벗어난다면 docomo를 쓰거나 여러 망에 자동 연결되는 요금제를 고르세요.`,
   },
   {
-    q: "어떤 휴대폰이 일본에서 eSIM을 지원하나요?",
-    a: "최신 휴대폰은 대부분 지원합니다. iPhone XS 이후, 구글 픽셀 3 이후, 삼성 갤럭시 S20 이후, 그 밖의 많은 안드로이드 플래그십이 해당됩니다. 설정 → 정보에서 확인하세요. 주의: 통신사 잠금이 걸린 일부 기기는 eSIM을 지원하지 않을 수 있습니다.",
+    q: "내 폰이 eSIM을 지원하나요?",
+    a: "아이폰은 iPhone XS·XS Max·XR 및 이후 모델이 지원하며, 설정 → 셀룰러에 ‘eSIM 추가’가 보이면 됩니다(Apple 지원 안내). 갤럭시는 설정 → 연결 → SIM 관리자에 ‘eSIM 추가’가 보이면 지원합니다. 삼성은 갤럭시 S20 이후 S 시리즈와 Z 폴드·플립 시리즈 등을 지원 기기로 안내하지만 국가별로 다를 수 있다고 밝히므로, 국내판은 메뉴에서 직접 확인하세요(2026-12-16 확인).",
   },
   {
     q: "일본 eSIM을 쓰는 동안 한국 SIM을 계속 켜 둘 수 있나요?",
     a: "가능합니다. eSIM의 가장 큰 장점 중 하나입니다. 듀얼 SIM 기기는 대부분 두 개의 SIM을 동시에 쓸 수 있습니다. 기존 SIM으로 전화와 문자를 계속 받고, 데이터는 일본 eSIM이 담당하게 하면 됩니다.",
+  },
+  {
+    q: "eSIM이란 무엇이고 일본에서 꼭 필요한가요?",
+    a: "eSIM은 휴대폰에 내장된 디지털 SIM입니다. 물리 카드가 필요 없습니다. QR 코드로 프로필을 내려받으면 바로 쓸 수 있습니다. 일본 여행에 eSIM이 반드시 필요한 것은 아니지만 단연 가장 편한 선택입니다. 출발 전에 사서 설치하고, 착륙하면 활성화하면 됩니다.",
   },
   {
     q: "일본 이심 추천: Airalo와 Holafly 중 어느 쪽이 나을까요?",
@@ -474,10 +515,6 @@ const faqItems: FaqItem[] = [
   {
     q: "일본 eSIM과 물리 SIM 카드는 무엇이 다른가요?",
     a: "둘 다 일본 모바일 데이터를 제공하지만, eSIM이 설정이 더 빠르고(공항 줄이 없습니다) 대체로 더 저렴하며 출발 전에 미리 살 수 있습니다. 물리 SIM 카드는 도착한 뒤 공항 카운터나 자판기에서 기다려야 합니다. 물리 SIM의 주요 장점은 eSIM을 지원하지 않는 기기에서도 쓸 수 있다는 것입니다.",
-  },
-  {
-    q: "eSIM을 사지 않고 통신사 로밍을 그냥 쓰면 안 될까요?",
-    a: "쓸 수 있지만 비쌉니다. 해외 통신사 대부분이 일본 로밍에 하루 $10~15를 받습니다. 10일 일정이면 데이터만 $100~150인데, 일본 eSIM 요금제 하나는 $9~18입니다. 통신사에 일본에서 쓸 수 있는 정액 로밍 상품이 없다면, 전용 일본 eSIM이 거의 항상 더 저렴합니다.",
   },
   {
     q: "Airalo는 일본에서 어느 통신망을 쓰나요?",
@@ -613,6 +650,15 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* The answer in two sentences, before any table. The price date lives here rather than in the hero. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
+            {/* R05 (16 Dec 2026): the 7-day answer with ₩ and US$ first. */}
+            <strong>
+              일본 eSIM 추천(일본 이심 추천) 결론: 7일 여행이면 Simbye가 5GB{" "}
+              {SIMBYE_5 ? `${formatUsd(SIMBYE_5.priceUsd)}(${krwApprox(SIMBYE_5.priceUsd)})` : "—"}~10GB{" "}
+              {SIMBYE_10W ? `${formatUsd(SIMBYE_10W.priceUsd)}(${krwApprox(SIMBYE_10W.priceUsd)})` : "—"}이고, docomo·KDDI·SoftBank·Rakuten 중
+              잡히는 망에 자동으로 연결됩니다. 한국 통신 3사의 1일 단위 로밍을 7일 쓰면 ₩{ROAMING_7D_MIN.toLocaleString("en-US")}~₩
+              {ROAMING_7D_MAX.toLocaleString("en-US")}이라, 10GB eSIM이 약 ₩{SAVE_VS_ROAMING.toLocaleString("en-US")} 이상 저렴합니다(통신사 요금
+              2026-12-16 각 사 공식 페이지 확인).
+            </strong>{" "}
             결론부터: 일본 이심 추천 1순위는 Simbye입니다.{" "}
             <strong>
               2026년 12월 기준, 일본 eSIM 7곳의 10GB / 7일 가격은 {SIX.week[0].name}의{" "}
@@ -730,6 +776,24 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
                       </KlookLink>
                     </td>
                   </tr>
+                  {/* R05 (16 Dec 2026): Japan Wireless eSIM, the English row's figures (lib/japan-wireless.ts, choosePlan read 16 Dec). */}
+                  <tr>
+                    <td className={styles.tdProvider}>Japan Wireless eSIM</td>
+                    <td className={styles.tdBestFor}>하루 한도 없는 5G 무제한(KDDI)이 필요한 사람</td>
+                    <td className={styles.tdPrice} style={{ whiteSpace: "normal", minWidth: "150px" }}>7일 {jwKo(7)}</td>
+                    <td className={styles.tdNetwork} style={{ minWidth: "170px" }}>15일 {jwKo(15)}</td>
+                    <td className={styles.tdNetwork}>KDDI 5G(5G 요금제) / NTT Docomo 4G LTE(4G 요금제)</td>
+                    <td><span className={styles.no}>✗</span></td>
+                    <td><span className={styles.no}>✗</span></td>
+                    <td className={tools.tdMuted}>순위 외</td>
+                    <SilkroamJapanOnlyCell locale="ko" />
+                    <td>
+                      <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="ko-best-esim-quick-jw">
+                        Japan Wireless eSIM 보기 →
+                      </a>
+                      <JwCouponNote locale="ko" product="esim" inline />
+                    </td>
+                  </tr>
                   <SilkroamCompareRow locale="ko" />
                 </tbody>
               </table>
@@ -739,8 +803,10 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "0.6rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             마지막 확인: {latest ? latest.slice(0, 10) : "—"}. 공식 요금 페이지: simbye.com/products/esim-japan,
             www.airalo.com/japan-esim, esim.holafly.com/esim-japan/, breezesim.com/products/esim-japan,
-            www.sakuramobile.jp/travel/esim/
+            www.sakuramobile.jp/travel/esim/ · www.japan-wireless.com/esim/choosePlan({JW_ESIM_READ_1216}, 7일·15일은 하루 1 GB 기준으로 가장 싼 요금제)
           </p>
+          {/* R05 (16 Dec 2026): Simbye (main), Klook eSIM and Japan Wireless eSIM (JTK10) right under the table. */}
+          <EsimPartnerTrio locale="ko" pageTag="ko-best-esim-japan" />
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
             클룩 행은 일부러 순위 밖에 두었습니다. 위의 다섯 곳은 매일 각 사 사이트에서 읽어 오는 가격으로 순위를
             매기는데, 클룩의 eSIM 가격은 날짜에 따라 달라지기 때문에({KLOOK_CHECKED} 확인) 다른 업체와
@@ -762,6 +828,9 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             </Link>
           </p>
         </section>
+
+        {/* R05 (16 Dec 2026): SKT / KT / LG U+ Japan roaming for 7 days vs three eSIMs, conclusion row first. */}
+        <KoRoamingVsEsim pageTag="ko-best-esim-japan" formatPlan={planName} />
 
         {/* Q: What is the best eSIM for Japan? — the pick-by-itinerary table */}
         <section className={styles.comparisonSection}>
@@ -885,8 +954,12 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* Q: Which network is best in Japan? — carrier table */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>통신망</span>
-          <h2 className={styles.sectionTitle}>일본 eSIM 통신사(도코모·소프트뱅크·KDDI) 차이는?</h2>
+          <h2 className={styles.sectionTitle}>일본 eSIM 통신사는 어디가 좋나요?(docomo·SoftBank·KDDI)</h2>
           <p className={styles.bodyText}>
+            <strong>
+              도쿄·오사카·교토 같은 도시만 다니면 docomo·SoftBank·KDDI 어느 망이든 충분하고, 지방·산간·섬이 들어가면 docomo를 쓰는 eSIM이나
+              여러 망에 자동 연결되는 eSIM(Simbye·eSIM Go)을 고르세요. 5G 무제한이 필요하면 KDDI 5G를 쓰는 Japan Wireless eSIM입니다.
+            </strong>{" "}
             <strong>도시에서는 차이가 거의 없고, 지방에서는 도코모(Docomo) 통신망이 가장 넓습니다.</strong> Simbye는 도코모·KDDI/au·SoftBank·Rakuten
             중 잡히는 망에 자동 연결되고, eSIM Go는 Docomo·SoftBank, Airalo는 SoftBank가 주 통신망, Holafly는 SoftBank·KDDI입니다
             (각 사 가격 정보 기준, {pricesCheckedAt} 확인).
@@ -906,15 +979,23 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
                   <tr>
                     <th>요금제</th>
                     <th>일본 내 통신사</th>
+                    <th>이런 일정에 추천</th>
                     <th>사업자가 밝힌 내용</th>
                     <th>확인일</th>
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>결론</td>
+                    <td className={styles.tdBestFor} colSpan={4}>
+                      도시 위주: 어느 망이든 무난 · 지방·산간·섬: docomo 또는 여러 망 자동 연결(Simbye·eSIM Go) · 5G 무제한: KDDI 5G(Japan Wireless) · 일본 번호: au(KDDI) 5G(Sakura Mobile)
+                    </td>
+                  </tr>
                   {networkRows.map((row) => (
                     <tr key={row.provider}>
                       <td className={styles.tdProvider} style={{ minWidth: "180px" }}>{row.provider}</td>
                       <td className={styles.tdNetwork} style={{ minWidth: "180px" }}>{row.carriers}</td>
+                      <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "170px" }}>{row.fit}</td>
                       <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "280px" }}>{row.how}</td>
                       <td className={tools.tdMuted} style={{ whiteSpace: "nowrap" }}>{row.checked}</td>
                     </tr>
@@ -1068,6 +1149,58 @@ export default function KoBestEsimJapanPage({ updated }: { updated: PageUpdated 
             <Link href="/guides/esim/does-esim-work-in-japan" className={tools.inlineLink}>
               내 휴대폰으로 일본에서 eSIM이 될까?(영어) →
             </Link>
+          </p>
+        </section>
+
+        {/* R05 (16 Dec 2026): device check, from Apple's and Samsung's Korean support pages read 16 Dec 2026. */}
+        <section className={styles.comparisonSection} id="esim-phone-check">
+          <span className={styles.sectionLabel}>기기 확인</span>
+          <h2 className={styles.sectionTitle}>내 폰이 eSIM을 지원하나요?</h2>
+          <p className={styles.bodyText}>
+            <strong>
+              아이폰은 iPhone XS·XS Max·XR 이후 모델이면 지원하고, 갤럭시는 설정 → 연결 → SIM 관리자에 ‘eSIM 추가’가 보이면 지원합니다.
+            </strong>{" "}
+            삼성은 갤럭시 S20 이후 S 시리즈와 Z 폴드·플립 시리즈 등을 eSIM 지원 기기로 안내하지만, 국가별로 다를 수 있다고 밝히므로 국내판은
+            메뉴에서 직접 확인하는 것이 확실합니다. 확인은 eSIM을 사기 전에 하세요.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>기기</th>
+                    <th>지원 모델(제조사 안내)</th>
+                    <th>설정에서 확인하는 방법</th>
+                    <th>일본 eSIM 설치</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>결론</td>
+                    <td className={styles.tdBestFor} colSpan={3}>
+                      ‘eSIM 추가’ 메뉴가 있으면 일본 eSIM을 쓸 수 있습니다. 없으면 유심(물리 SIM)이나 포켓 와이파이를 고르세요.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>아이폰</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "200px" }}>iPhone XS, iPhone XS Max, iPhone XR 및 이후 모델</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>설정 → 셀룰러 → ‘eSIM 추가’ 또는 ‘셀룰러 요금제 추가’가 보이는지 확인</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>카메라 앱으로 QR 코드 스캔 → ‘셀룰러 요금제가 감지됨’ 알림 탭 → 계속 → ‘셀룰러 요금제 추가’</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>갤럭시</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "200px" }}>
+                      갤럭시 S20 이후 S 시리즈, Z 폴드·플립 시리즈, S23 FE 이후 FE 등(국가별로 다를 수 있음)
+                    </td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>설정 → 연결 → SIM 관리자 → ‘eSIM 추가’가 보이는지 확인</td>
+                    <td style={{ fontSize: "0.82rem", color: "var(--text)", minWidth: "220px" }}>‘eSIM 추가’ → QR 코드 스캔(또는 활성화 코드 입력)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-16. 공식 페이지: https://support.apple.com/ko-kr/118669 · https://www.samsung.com/sec/support/newsalert/3184/
           </p>
         </section>
 

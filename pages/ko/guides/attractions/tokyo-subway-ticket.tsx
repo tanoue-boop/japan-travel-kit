@@ -799,7 +799,8 @@ export default function KoTokyoSubwayTicketPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/skyliner-vs-nex">스카이라이너와 N&apos;EX 비교(영어)</Link>에 숙소에서 가까운 역에 맞는 공항
             열차를,{" "}
             <Link href="/guides/transport/tokyo-airport-transfer">도쿄 공항 이동 가이드(영어)</Link>에 시내로 가는 경로 비교를
-            정리했습니다.
+            정리했습니다. QR 코드형 승차권을 공항에서 바로 쓰려면 데이터가 필요하며, 한국 통신사 로밍과 eSIM의 7일 비용은{" "}
+            <Link href="/ko/guides/esim/best-esim-japan">일본 eSIM 추천</Link>에서 비교했습니다.
           </p>
           <h3 style={h3Style}>도쿄 서브웨이 티켓은 누가 살 수 있나요?</h3>
           <p className={styles.bodyText}>

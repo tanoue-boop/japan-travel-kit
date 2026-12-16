@@ -398,6 +398,8 @@ export default function KoSkylinerVsNexPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             열차를 타기 전에 데이터가 필요하다면, 나리타의 모든 터미널에 SIM 자동판매기가 있고 대부분의 SIM 카운터는 07:00~21:00에 운영합니다.{" "}
             <Link href="/ko/guides/esim/japan-airport-sim-cards#narita" style={linkStyle}>나리타공항 SIM 카드</Link> 표에서 터미널별 카운터, 층, 운영 시간을 확인하세요.
+            공항에서 줄을 서지 않으려면 출국 전에 eSIM을 설치해 두면 되며, 한국 통신사 로밍과의 7일 비용 비교는{" "}
+            <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 eSIM 추천</Link>에 있습니다.
           </p>
         </section>
 

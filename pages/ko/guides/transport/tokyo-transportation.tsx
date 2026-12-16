@@ -194,6 +194,10 @@ const copy: TokyoTransportationCopy = {
         <Link href="/guides/esim/japan-esim-tokyo" hrefLang="en" style={linkStyle}>
           도쿄 eSIM 가이드(영어)
         </Link>
+        에 있습니다. 한국 통신사 로밍과 7일 비용을 비교한 표는{" "}
+        <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>
+          일본 eSIM 추천
+        </Link>
         에 있습니다.
       </>
     ),

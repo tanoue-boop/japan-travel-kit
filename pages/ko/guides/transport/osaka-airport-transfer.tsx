@@ -867,6 +867,8 @@ export default function KoOsakaAirportTransferPage({ updated }: { updated: PageU
             열차를 타기 전에 공항에서 SIM 카드가 필요한가요? 간사이 공항 제1터미널 1층에는 SIM 카드 자동판매기가 있으며 그중 2대는 24시간 운영하고, SIM 카운터는 06:00~23:00에 운영합니다.{" "}
             <Link href="/ko/guides/esim/japan-airport-sim-cards" style={linkStyle}>공항 SIM 카드 가이드</Link>에 터미널별 카운터와 자동판매기를 모두 정리했습니다(2026년 11월 20일 확인). 어떤 요금제를 살지, KDDI의 povo 오사카 eSIM, 간사이 공항과 이타미 공항의 무료 와이파이는{" "}
             <Link href="/guides/esim/japan-esim-osaka" hrefLang="en" style={linkStyle}>오사카 eSIM 가이드(영어)</Link>에 있습니다.
+            SKT·KT·LG U+ 로밍과 eSIM의 7일 비용, docomo·SoftBank·KDDI 중 어느 망을 쓰는지는{" "}
+            <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 이심 추천</Link>에서 비교했습니다.
           </p>
         </section>
 

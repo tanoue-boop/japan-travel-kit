@@ -6,6 +6,8 @@ import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from 
 import { JW_ESIM_PLANS_URL, JW_REL, jwEsim5g, jwPrice } from "../lib/japan-wireless";
 import { zhKlookEsim } from "../lib/klook-links-zh-tw";
 import { cnKlookEsim } from "../lib/klook-links-zh-cn";
+import { koKlookEsim } from "../lib/klook-links-ko";
+import { tenGbWeek } from "./EsimSixCompare";
 import styles from "../styles/BestEsimJapan.module.css";
 
 /**
@@ -22,6 +24,8 @@ import styles from "../styles/BestEsimJapan.module.css";
  */
 
 type Loc = "zh-tw" | "zh-cn";
+/** jtk-20261216-R05: the Korean edition uses the same trio and its own roaming table (KoRoamingVsEsim). */
+type TrioLoc = Loc | "ko";
 
 export const ROAMING_CHECKED = "2026-12-16";
 
@@ -46,12 +50,19 @@ const TRIO = {
     jw: "Japan Wireless eSIM（5G 无限流量）→",
     note: "Simbye 价格最低；已经在 Klook 订门票选 Klook；要 5G 无限流量、没有每日流量上限选 Japan Wireless eSIM，结账输入 JTK10。",
   },
+  ko: {
+    label: "용도별로 한 곳:",
+    simbye: "Simbye eSIM 받기(코드 {code}로 {pct}% 추가 할인) →",
+    klook: "클룩 일본 eSIM(티켓과 같은 계정으로 결제) →",
+    jw: "Japan Wireless eSIM(5G 무제한) →",
+    note: "가격은 Simbye가 가장 낮고, 이미 클룩에서 티켓을 샀다면 클룩, 하루 데이터 한도 없는 5G 무제한이 필요하면 Japan Wireless eSIM(결제 시 JTK10 입력)입니다.",
+  },
 } as const;
 
 /** Three buttons under the comparison table: Simbye first, then Klook eSIM, then Japan Wireless eSIM. */
-export function EsimPartnerTrio({ locale, pageTag }: { locale: Loc; pageTag: string }) {
+export function EsimPartnerTrio({ locale, pageTag }: { locale: TrioLoc; pageTag: string }) {
   const t = TRIO[locale];
-  const klook = locale === "zh-tw" ? zhKlookEsim : cnKlookEsim;
+  const klook = locale === "zh-tw" ? zhKlookEsim : locale === "ko" ? koKlookEsim : cnKlookEsim;
   return (
     <div style={{ marginTop: "1.25rem" }}>
       <p className={styles.bodyText} style={{ fontSize: "0.9rem" }}>
@@ -221,6 +232,147 @@ export function RoamingVsEsim({ locale, pageTag }: { locale: Loc; pageTag: strin
           data-placement="r04-roaming-simbye"
         >
           {t.simbyeCta.replace("{code}", SIMBYE_DISCOUNT_CODE)}
+        </a>
+      </p>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------
+ * jtk-20261216-R05 — Korean edition: "일본 로밍 vs 일본 eSIM: 7일 비용 비교".
+ * Every carrier figure was read on the carrier's own page on 16 Dec 2026 (Playwright render,
+ * .r05tmp/): SKT T world product pages (OnePass 500 기본형 NA00003196 ₩9,900/일, OnePass Data
+ * VIP 기본형 NA00006744 ₩17,600/일, baro NA00007668 3GB ₩29,000), KT globalroaming.kt.com 일본
+ * rate page (하루종일 로밍 베이직 ₩11,000/일 = 7일 ₩77,000, 프리미엄 ₩15,000/일 = ₩105,000, 함께 쓰는
+ * 로밍 5GB ₩33,000/30일), LG U+ term/LRZ0003094 (제로 프리미엄 ₩13,200/24시간) and all-plans
+ * (로밍패스 4GB ₩29,000). VAT included on every page. The ₩ figures for the eSIMs are the US$
+ * prices at Wise's mid-market rate of 16 Dec 2026 (US$1 = ₩1,351.65, wise.com/rates/live).
+ * ---------------------------------------------------------------------------------------- */
+
+export const KRW_PER_USD = 1351.65;
+export const KRW_RATE_CHECKED = "2026-12-16";
+/** "약 ₩13,400" for a US$ price, rounded to ₩100. */
+export const krwApprox = (usd: number): string => `약 ₩${(Math.round((usd * KRW_PER_USD) / 100) * 100).toLocaleString("en-US")}`;
+
+const SKT_ONEPASS = "https://www.tworld.co.kr/web/product/callplan/NA00003196";
+const SKT_DATAVIP = "https://www.tworld.co.kr/web/product/callplan/NA00006744";
+const SKT_BARO = "https://www.tworld.co.kr/web/product/callplan/NA00007668";
+const KT_JP = "https://globalroaming.kt.com/rate/rate?nation=%EC%9D%BC%EB%B3%B8";
+const LGU_ZERO = "https://www.lguplus.com/plan/roaming/term/LRZ0003094";
+const LGU_PASS = "https://www.lguplus.com/plan/roaming/all-plans";
+
+type KoRow = { name: string; week: string; data: string; number: string; note: string; src: string };
+
+const KO_CARRIERS: KoRow[] = [
+  { name: "SKT OnePass 500(기본형)", week: "₩69,300(₩9,900/일 × 7)", data: "1일 500MB, 다 쓰면 제한된 속도로 계속 사용", number: "한국 번호 그대로, 문자 기본 제공", note: "1일 단위 과금, 최초 1회 가입 후 출국 때마다 자동 적용", src: SKT_ONEPASS },
+  { name: "SKT OnePass Data VIP(기본형)", week: "₩123,200(₩17,600/일 × 7)", data: "일 5GB, 초과 시 최대 400kbps", number: "한국 번호 그대로", note: "데이터 무제한(속도 제어)형", src: SKT_DATAVIP },
+  { name: "KT 하루종일 로밍 베이직", week: "₩77,000(₩11,000/일 × 7)", data: "매일 1GB, 다 쓰면 카톡 가능 속도", number: "한국 번호 그대로", note: "시작 일시를 고르고 24시간 단위 청구", src: KT_JP },
+  { name: "KT 하루종일 로밍 프리미엄", week: "₩105,000(₩15,000/일 × 7)", data: "매일 5GB, 다 쓰면 카톡 가능 속도", number: "한국 번호로 통화도 마음껏", note: "24시간 단위 청구", src: KT_JP },
+  { name: "LG U+ 제로 프리미엄", week: "₩92,400(₩13,200/일 × 7)", data: "일 4GB 초과 시 400kbps, 테더링용 하루 4GB 별도", number: "걸고 받는 음성 전화 무제한(영상 통화 제외)", note: "원하는 시각부터 24시간 단위", src: LGU_ZERO },
+  {
+    name: "용량형 로밍(30일): SKT baro 3GB / LG U+ 로밍패스 4GB / KT 함께 쓰는 로밍 5GB",
+    week: "₩29,000 / ₩29,000 / ₩33,000",
+    data: "3GB+무료충전 1GB / 4GB / 5GB(1~5명 공유)",
+    number: "한국 번호 그대로(baro는 에이닷 전화 앱 통화 무료, 로밍패스는 익시오 앱 통화 무료)",
+    note: "7일이면 하루 약 0.5~0.7GB. baro 8GB ₩39,000은 프로모션 상품",
+    src: `${SKT_BARO} · ${LGU_PASS} · ${KT_JP}`,
+  },
+];
+
+/** "일본 여행 eSIM, 로밍보다 얼마나 저렴한가요?" — carriers' 7-day cost vs three eSIMs, conclusion row first. */
+export function KoRoamingVsEsim({ pageTag, formatPlan }: { pageTag: string; formatPlan: (name: string) => string }) {
+  const s = tenGbWeek("simbye");
+  const a = tenGbWeek("airalo");
+  const jw = jwEsim5g(7);
+  const sLabel = s ? `${formatUsd(s.priceUsd)}(${krwApprox(s.priceUsd)})` : "—";
+  const save = s ? `약 ₩${(Math.floor((69300 - s.priceUsd * KRW_PER_USD) / 1000) * 1000).toLocaleString("en-US")}` : "—";
+  const rows: KoRow[] = [
+    ...KO_CARRIERS,
+    {
+      name: `일본 eSIM: Simbye ${s ? formatPlan(s.name) : "10GB"}`,
+      week: sLabel,
+      data: "10GB, docomo·KDDI·SoftBank·Rakuten 중 잡히는 망에 자동 연결, 테더링 가능",
+      number: "데이터 전용. 한국 유심을 함께 켜 두면 한국 번호로 문자 수신(듀얼 SIM)",
+      note: `코드 ${SIMBYE_DISCOUNT_CODE} 입력 시 ${SIMBYE_DISCOUNT_PERCENT}% 추가 할인. 출국 전 설치, 일본에서 처음 연결될 때부터 기간 계산`,
+      src: "https://simbye.com/products/esim-japan",
+    },
+    {
+      name: `일본 eSIM: Airalo ${a ? formatPlan(a.name) : "10GB"}`,
+      week: a ? `${formatUsd(a.priceUsd)}(${krwApprox(a.priceUsd)})` : "—",
+      data: "10GB, SoftBank가 주 통신망",
+      number: "데이터 전용(듀얼 SIM으로 한국 번호 유지)",
+      note: "앱·24시간 채팅 지원",
+      src: "https://www.airalo.com/japan-esim",
+    },
+    {
+      name: "일본 eSIM: Japan Wireless 5G 무제한 7일",
+      week: jw ? `US$${jw.usd.toFixed(2)}(${krwApprox(jw.usd)})` : "—",
+      data: "5G 무제한(KDDI), 하루 데이터 한도 없음, 핫스팟은 하루 1GB 고속",
+      number: "데이터 전용(듀얼 SIM으로 한국 번호 유지)",
+      note: "결제 시 JTK10 입력 시 10% 할인, eKYC 불필요",
+      src: "https://www.japan-wireless.com/esim/choosePlan",
+    },
+  ];
+  return (
+    <section className={styles.comparisonSection} id="roaming-vs-esim">
+      <span className={styles.sectionLabel}>로밍 vs eSIM</span>
+      <h2 className={styles.sectionTitle}>일본 여행 eSIM, 로밍보다 얼마나 저렴한가요?</h2>
+      <p className={styles.bodyText}>
+        <strong>
+          데이터만 쓴다면 7일 기준 일본 eSIM이 로밍보다 {save} 이상 쌉니다. Simbye 10GB가 {sLabel}인데, 한국 통신 3사의 1일 단위 로밍을
+          7일 쓰면 ₩69,300(SKT OnePass 500)~₩123,200(SKT OnePass Data VIP)입니다.
+        </strong>{" "}
+        30일 용량형 로밍(SKT baro 3GB·LG U+ 로밍패스 4GB ₩29,000, KT 함께 쓰는 로밍 5GB ₩33,000)은 가격 차이가 줄지만 용량이 3~5GB입니다.
+        한국 번호로 걸고 받는 통화를 무제한으로 써야 하면 LG U+ 제로 프리미엄(₩13,200/일)이나 KT 하루종일 로밍 프리미엄(₩15,000/일)이
+        맞고, 문자 인증만 필요하면 한국 유심을 켜 둔 채 데이터는 eSIM으로 쓰면 됩니다.
+      </p>
+      <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+        <div className={styles.tableScroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                {["방식", "7일 비용", "데이터", "한국 번호·통화", "주의", "공식 페이지"].map((c) => (
+                  <th key={c}>{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className={styles.tdProvider}>결론</td>
+                <td className={styles.tdBestFor} colSpan={5}>
+                  데이터만: 일본 eSIM(Simbye 10GB {sLabel})이 가장 쌈 · 한국 번호로 통화 무제한: LG U+ 제로 프리미엄 7일 ₩92,400 · 문자 인증만: 한국 유심을 켜 두고 데이터는 eSIM
+                </td>
+              </tr>
+              {rows.map((r) => (
+                <tr key={r.name}>
+                  <td className={styles.tdProvider} style={{ minWidth: "170px" }}>{r.name}</td>
+                  <td className={styles.tdPrice} style={{ whiteSpace: "normal", minWidth: "140px" }}>{r.week}</td>
+                  <td style={{ ...cell, minWidth: "190px" }}>{r.data}</td>
+                  <td style={{ ...cell, minWidth: "170px" }}>{r.number}</td>
+                  <td style={{ ...cell, minWidth: "200px" }}>{r.note}</td>
+                  <td style={{ ...cell, minWidth: "200px", wordBreak: "break-all" }}>{r.src}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+        Last checked: 2026-12-16(SKT T world·KT globalroaming.kt.com·LG U+ lguplus.com 로밍 요금제 페이지, 부가세 포함). 1일 단위 상품은 1일 요금 × 7로
+        계산했습니다. eSIM은 각 사 가격 정보의 US$ 가격이고, ₩는 {KRW_RATE_CHECKED} Wise 기준 환율(US$1 = ₩{KRW_PER_USD.toLocaleString("en-US")})로
+        환산한 참고 금액입니다(카드 결제 시 환율·수수료에 따라 달라짐). Japan Wireless는 japan-wireless.com/esim/choosePlan 기준. 통신사
+        프로모션은 수시로 바뀌므로 출국 전 각 사 앱이나 홈페이지에서 다시 확인하세요.
+      </p>
+      <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.9rem" }}>
+        7일 비용을 비교했다면, 데이터만 필요할 때는 eSIM:{" "}
+        <a
+          href={simbyeTrackedUrl("roaming-table", pageTag)}
+          className={styles.tdLink}
+          target="_blank"
+          rel="sponsored nofollow noopener"
+          data-placement="r05-ko-roaming-simbye"
+        >
+          Simbye eSIM 받기(코드 {SIMBYE_DISCOUNT_CODE}) →
         </a>
       </p>
     </section>

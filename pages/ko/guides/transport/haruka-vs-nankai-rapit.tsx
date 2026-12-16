@@ -373,7 +373,9 @@ export default function KoHarukaVsNankaiRapitPage({ updated }: { updated: PageUp
               <p className={styles.bodyText}>
                 아직 숙소를 예약하지 않았다면{" "}
                 <Link href="/guides/attractions/where-to-stay-in-osaka" style={linkStyle}>오사카 숙소 지역 가이드(영어)</Link>에서 난바,
-                우메다, 덴노지와 각 지역으로 가는 공항 열차를 비교할 수 있습니다.
+                우메다, 덴노지와 각 지역으로 가는 공항 열차를 비교할 수 있습니다. 승강장 번호와 QR 티켓을 도착 직후 휴대폰으로 확인하려면,
+                한국 통신사 로밍과 eSIM의 7일 비용을 비교한{" "}
+                <Link href="/ko/guides/esim/best-esim-japan" style={linkStyle}>일본 이심 추천</Link>을 보고 출국 전에 준비하세요.
               </p>
             )}
           </section>
