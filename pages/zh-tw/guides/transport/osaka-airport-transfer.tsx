@@ -867,6 +867,8 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
             搭列車前需要在機場買 SIM 卡嗎？關西機場第 1 航廈 1 樓設有 SIM 卡自動販賣機，其中兩台 24 小時開放，SIM 卡櫃檯營業時間為 06:00–23:00；{" "}
             <Link href="/zh-tw/guides/esim/japan-airport-sim-cards" style={linkStyle}>機場 SIM 卡攻略</Link>依航廈列出所有櫃檯與販賣機（2026 年 11 月 20 日確認）。該買哪種方案、KDDI 的 povo 大阪 eSIM，以及關西機場與伊丹機場的免費 Wi-Fi，請看{" "}
             <Link href="/guides/esim/japan-esim-osaka" hrefLang="en" style={linkStyle}>大阪 eSIM 攻略（英文）</Link>。
+            開原門號漫遊還是買 eSIM 比較划算，7 天費用比較表在{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>esim 日本推薦</Link>。
           </p>
         </section>
 

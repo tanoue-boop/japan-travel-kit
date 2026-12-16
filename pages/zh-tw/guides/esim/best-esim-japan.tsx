@@ -44,6 +44,9 @@ import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixC
 
 const SIX = sixCompareFacts();
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import JwCouponNote from "../../../../components/JwCouponNote";
+import { EsimPartnerTrio, RoamingVsEsim } from "../../../../components/EsimRoamingCompare";
+import { JW_ESIM_4G_FIXED, JW_ESIM_5G_UNLIMITED, JW_ESIM_PLANS_URL, JW_ESIM_READ_1216, JW_REL } from "../../../../lib/japan-wireless";
 
 /**
  * Traditional Chinese edition of /guides/esim/best-esim-japan. Mirrors the English page
@@ -263,7 +266,7 @@ function rowLabel(p: EsimPlanRow | null): string {
 /** The days table (R02): 3 to 14 days at 1 GB a day, plus the cheapest unlimited plan of that length. */
 const DAY_ROWS = [3, 5, 7, 10, 14];
 
-/** "網卡 vs eSIM vs 漫遊": only what the pages read here say; no roaming price, because none was read. */
+/** "網卡 vs eSIM vs 漫遊": only what the pages read here say; the roaming price is the 16 Dec 2026 carrier read (RoamingVsEsim). */
 const simVsRows = [
   {
     kind: "eSIM（例：Klook 日本 eSIM、Simbye）",
@@ -287,7 +290,7 @@ const simVsRows = [
     when: "抵達日本後開啟數據漫遊即可使用",
     phone: "原本的手機與門號",
     number: "保留原本的門號，可接電話與簡訊",
-    price: () => "依原電信的漫遊方案，本頁未列價格",
+    price: () => "7 天 NT$903～NT$1,043（遠傳／台灣大哥大／中華電信，見上方漫遊表）",
   },
 ];
 
@@ -298,6 +301,21 @@ function providerTripPlan(id: EsimProviderId, days: number, gb: number): string 
     .filter((r) => r.unlimited || (r.dailyCapGb ? r.dailyCapGb * days >= gb : (r.gb ?? 0) >= gb))
     .sort((a, b) => a.priceUsd - b.priceUsd)[0];
   return p ? `${formatUsd(p.priceUsd)}（${planName(p.name)}）` : "—";
+}
+
+/**
+ * R04 (16 Dec 2026): Japan Wireless eSIM in the quick table, same rule as providerTripPlan() — the
+ * cheapest plan lasting at least `days` with at least `gb` (unlimited covers any amount, 4G LTE
+ * Unlimited counts 3 GB a day). Prices from japan-wireless.com/esim/choosePlan read 16 Dec 2026
+ * (lib/japan-wireless.ts), the same figures as the English best-esim-japan row.
+ */
+function jwTripPlan(days: number, gb: number): string {
+  const all = [
+    ...JW_ESIM_4G_FIXED.map((p) => ({ ...p, name: `4G LTE ${p.gb} GB／${p.days} 天`, cover: p.gb })),
+    ...JW_ESIM_5G_UNLIMITED.map((p) => ({ ...p, name: `5G 吃到飽／${p.days} 天`, cover: Infinity })),
+  ];
+  const best = all.filter((p) => p.days >= days && p.cover >= gb).sort((a, b) => a.usd - b.usd)[0];
+  return best ? `US$${best.usd.toFixed(2)}（${best.name}）` : "—";
 }
 
 /** The quick comparison: 7-day (5 GB) and 15-day (10 GB) prices, phone number and how it is bought. */
@@ -530,10 +548,19 @@ const timingRows = [
 ];
 
 const faqItems: FaqItem[] = [
-  // R01 (9 Dec 2026): the first five are the FAQPage set and match the question H2s (哪家好・幾 GB・線路・北海道・iPhone).
+  // R04 (16 Dec 2026): the first five are the FAQPage set and match the question H2s (哪家好・漫遊・網卡・幾 GB・線路);
+  // 北海道 and iPhone stay in the visible list below them.
   {
     q: "日本 eSIM 哪家好？",
     a: `只看價格選 Simbye：本頁比較的 7 款中，10 GB／7 天最便宜是 ${SIX.week[0].name} 的 ${formatUsd(SIX.week[0].plan.priceUsd)}（${planName(SIX.week[0].plan.name)}），吃到飽 10 天最便宜是 ${SIX.unlimited[0].name} 的 ${formatUsd(SIX.unlimited[0].plan.priceUsd)}（價格查詢日期：${pricesCheckedAt}）。已經在 Klook 訂門票或交通的人選 Klook eSIM，商品頁顯示 ${KLOOK_ESIM_FROM} 起（未選天數與流量前的起價，${KLOOK_SPECS_CHECKED} 商品頁），可同一個帳號結帳。需要日本電話號碼，只有 Sakura Mobile 的語音＋數據 eSIM。`,
+  },
+  {
+    q: "去日本用 eSIM 還是開漫遊比較划算？",
+    a: `只要上網，日本 eSIM 比較划算：Simbye 10 GB（30 天）是 ${formatUsd(cheapestAtLeastGb("simbye", 10)?.priceUsd ?? 0)}（價格查詢日期：${pricesCheckedAt}），台灣三家電信的日本漫遊 7 天是遠傳 NT$903（NT$129／天）、台灣大哥大 NT$1,043（NT$149／天）、中華電信日本日租型最高 NT$1,043（每天最高 NT$149），都是月租型用戶、優惠至 2026/12/31 的價格（2026-12-16 各電信官網）。漫遊的好處是不用安裝、台灣門號照常使用；用 eSIM 時也能讓原 SIM 開著收簡訊，只要關閉原 SIM 的數據漫遊。`,
+  },
+  {
+    q: "日本 eSIM 網卡和實體 SIM 卡差在哪？",
+    a: `差在取得方式與手機條件：eSIM 線上購買、用 QR Code 安裝，出發前就能裝好，抵達日本開啟即可上網，不用領卡或換卡；實體 SIM 卡（台灣常說的「網卡」）要到機場領取或寄送、插進手機，手機不支援 eSIM 或被電信商鎖定時才需要。本頁比較的業者中，只有 Sakura Mobile 同時販售實體 SIM 卡。Klook 日本 eSIM 按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 IIJ（Docomo）4G LTE 網路，可分享熱點，都是純數據、沒有日本號碼（Klook 商品資料，${KLOOK_SPECS_CHECKED}）。`,
   },
   {
     q: "日本 eSIM 要買幾 GB？",
@@ -570,10 +597,6 @@ const faqItems: FaqItem[] = [
   {
     q: "落地日本後 eSIM 不能用怎麼辦？",
     a: "先確認那個 eSIM 設定檔的「行動數據漫遊」有打開。還是沒訊號的話，開啟再關閉飛航模式，讓手機重新搜尋網路。這裡列的每一家都提供 24 小時真人線上客服——Airalo 與 Holafly 回應特別快。",
-  },
-  {
-    q: "可以在日本直接用原本電信的漫遊嗎？",
-    a: "可以，但漫遊很貴。多數國際電信業者的日本漫遊費用約為每天 $10～15。10 天的行程光是數據就要 $100～150——而一整個日本 eSIM 方案是 $9～18。除非你原本的電信業者提供涵蓋日本的平價漫遊加購方案，專用的日本 eSIM 幾乎都更便宜。",
   },
   {
     q: "Airalo 在日本用哪家網路？",
@@ -622,10 +645,6 @@ const faqItems: FaqItem[] = [
   {
     q: "為什麼我的日本 eSIM 速度很慢？",
     a: "幾個可能原因：你用掉了大部分流量（許多方案在門檻後降速）、你在網路涵蓋範圍不佳的地方（隧道、山區），或是在澀谷、京都車站這類擁擠觀光區遇到網路壅塞。先試著開關飛航模式。如果流量還沒用完、速度也沒改善，請聯絡業者客服。",
-  },
-  {
-    q: "日本網卡和 eSIM 哪個好？",
-    a: `手機支援 eSIM 就選 eSIM：出發前用 QR Code 安裝，抵達日本就能上網，不用到機場領卡或換卡。在台灣，「網卡」通常指插入手機的實體 SIM 卡，只有手機不支援 eSIM（或被電信商鎖定）時才需要；本頁比較的業者中，只有 Sakura Mobile 同時販售實體 SIM 卡。Klook 日本 eSIM 按天數計費的方案使用 SoftBank 5G 網路，總流量方案使用 IIJ（Docomo）4G LTE 網路，可分享熱點，都是純數據、沒有日本號碼（Klook 商品資料，${KLOOK_SPECS_CHECKED}）。`,
   },
   {
     q: "Klook 日本網卡怎麼買？",
@@ -703,6 +722,15 @@ const lineRows: { name: string; line: string; data: () => string; unlimited: () 
     unlimited: () => `可（${unlimitedDays("holafly")}）`,
     hotspot: "每購買 1 天可分享 1 GB",
     activate: "QR Code 安裝（本站沒有購買連結）",
+  },
+  {
+    // R04 (16 Dec 2026): same facts as the English row (japan-wireless.com/esim/choosePlan, lib/japan-wireless.ts).
+    name: "Japan Wireless eSIM",
+    line: "KDDI 5G（5G 方案）／NTT docomo 4G LTE（4G 方案）",
+    data: () => `4G LTE 1～${Math.max(...JW_ESIM_4G_FIXED.map((p) => p.gb))} GB`,
+    unlimited: () => `可（5G 吃到飽 ${JW_ESIM_5G_UNLIMITED[0].days}～${JW_ESIM_5G_UNLIMITED[JW_ESIM_5G_UNLIMITED.length - 1].days} 天，無每日流量上限，極端用量適用合理使用政策；4G LTE 吃到飽每天 3 GB 後 256 kbps）`,
+    hotspot: "可（5G 吃到飽每天 1 GB 高速）",
+    activate: "購買後立即取得 QR Code；抵達日本開啟數據漫遊即啟用，不需 eKYC",
   },
   {
     name: zhKlookEsim.label,
@@ -795,6 +823,12 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* The answer first (R01, 9 Dec 2026): the pick by use, then the 7- and 15-day data and prices, all from data/esim-prices.json. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
+            {/* R04 (16 Dec 2026): the answer to "esim 日本／日本esim" — price band, networks, set-up — first. */}
+            <strong>
+              esim 日本怎麼選：7 天 10 GB 左右的日本 eSIM 約 {formatUsd(SIX.week[0].plan.priceUsd)}～{formatUsd(SIX.week[2].plan.priceUsd)}（{SIX.week[0].name} {formatUsd(SIX.week[0].plan.priceUsd)}、{SIX.week[1].name}{" "}
+              {formatUsd(SIX.week[1].plan.priceUsd)}、{SIX.week[2].name} {formatUsd(SIX.week[2].plan.priceUsd)}；Japan Wireless eSIM 7 天 5 GB 是 {jwTripPlan(7, 5)}，價格查詢日期：{pricesCheckedAt}／{JW_ESIM_READ_1216}），
+              都連 docomo、SoftBank 或 KDDI（au）的全國網路；出發前在台灣用 Wi-Fi 安裝，抵達日本開啟數據漫遊就能上網。
+            </strong>{" "}
             <strong>
               日本 eSIM 推薦：短期旅行選 {SIX.week[0].name}（10 GB／7 天最便宜 {formatUsd(SIX.week[0].plan.priceUsd)}，{planName(SIX.week[0].plan.name)}），吃到飽選{" "}
               {SIX.unlimited[0].name}（10 天行程最便宜 {formatUsd(SIX.unlimited[0].plan.priceUsd)}，{planName(SIX.unlimited[0].plan.name)}），要日本電話號碼選 Sakura Mobile（7 款中唯一附號碼）。
@@ -852,7 +886,11 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Last checked: 2026-12-09（線路與熱點條件：breezesim.com、sakuramobile.jp、esim.holafly.com、airalo.com 官網；Simbye 官網當天限制讀取，Simbye 列為 {(latestCheckedAt() ?? "").slice(0, 10)} 的官方價格資料；Klook 為 {KLOOK_SPECS_CHECKED} 商品資料）。
             官方頁面：https://simbye.com/products/esim-japan · https://breezesim.com/products/esim-japan · https://www.airalo.com/japan-esim ·
-            https://www.sakuramobile.jp/travel/esim/ · https://esim.holafly.com/esim-japan/ · https://www.klook.com/zh-TW/activity/109393/
+            https://www.sakuramobile.jp/travel/esim/ · https://esim.holafly.com/esim-japan/ · https://www.klook.com/zh-TW/activity/109393/ ·
+            Japan Wireless：https://www.japan-wireless.com/esim/choosePlan（{JW_ESIM_READ_1216}）
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            速度參考（第三方測速，非本站測試）：Tokyo Cheapo 繁體中文版「去日本旅行的最佳 eSIM 卡推介」的平均下載速度為 ESIMJAPAN.com 約 191 Mbps、Airalo 與 Sakura Mobile 約 181 Mbps、Ubigi 約 147 Mbps（2026-12-16 讀取 tokyocheapo.com；數字依地點與時段而變）。
           </p>
           <div className={styles.pickCtaRow}>
             <KlookLink href={zhKlookEsim.url} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>
@@ -945,10 +983,13 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           </div>
         </section>
 
-        {/* R02: 網卡 vs eSIM vs 漫遊 — for "klook 網卡" and "日本網卡推薦". */}
+        {/* R04 (16 Dec 2026): Taiwanese carriers' Japan roaming vs eSIM vs WiFi for 7 days, conclusion row first. */}
+        <RoamingVsEsim locale="zh-tw" pageTag="zh-tw-best-esim-japan" />
+
+        {/* R02: 網卡 vs eSIM vs 漫遊 — for "klook 網卡" and "日本網卡推薦". R04: H2 is the "日本esim 網卡" question. */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>網卡 vs eSIM vs 漫遊</span>
-          <h2 className={styles.sectionTitle}>日本網卡和 eSIM 哪個好？</h2>
+          <h2 className={styles.sectionTitle}>日本 eSIM 網卡和實體 SIM 卡差在哪？</h2>
           <p className={styles.bodyText}>
             手機支援 eSIM 就選 eSIM：出發前用 QR Code 安裝，抵達日本就能上網，不用到機場領卡或換卡；手機不支援 eSIM 才買實體網卡。
             在台灣，「網卡」通常指插入手機使用的實體 SIM 卡；Klook 日本 eSIM 是透過 QR Code 電子憑證提供，並可直接安裝在手機上的 eSIM，不用領取實體卡，也不用換卡。
@@ -998,7 +1039,7 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>日本 eSIM 比較</span>
           <h2 className={styles.sectionTitle}>日本 eSIM 推薦哪一款？</h2>
           <p className={styles.bodyText}>
-            只看價格選 Simbye，和門票、交通一起結帳選 Klook 網卡，要日本電話號碼選 Sakura Mobile。7 天行程以約 5 GB、15 天以約 10 GB 計算（每天 0.5～1 GB 的一般觀光用量），各家符合上述流量需求的最低價方案如下。如果不知道該選哪一家，可以選擇第一列的 Klook 網卡；只看價格，Simbye 最便宜。
+            只看價格選 Simbye，和門票、交通一起結帳選 Klook 網卡，要 5G 吃到飽選 Japan Wireless eSIM（優惠碼 JTK10），要日本電話號碼選 Sakura Mobile。7 天行程以約 5 GB、15 天以約 10 GB 計算（每天 0.5～1 GB 的一般觀光用量），各家符合上述流量需求的最低價方案如下。如果不知道該選哪一家，可以選擇第一列的 Klook 網卡；只看價格，Simbye 最便宜。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -1051,6 +1092,21 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
                       </tr>
                     );
                   })}
+                  {/* R04 (16 Dec 2026): Japan Wireless eSIM, choosePlan prices of 16 Dec 2026. */}
+                  <tr>
+                    <td className={styles.tdProvider}>Japan Wireless eSIM</td>
+                    <td className={styles.tdBestFor}>要 5G 吃到飽、沒有每日流量上限（KDDI 5G）的人</td>
+                    <td className={styles.tdPrice} style={{ whiteSpace: "normal", minWidth: "150px" }}>{jwTripPlan(7, 5)}</td>
+                    <td className={styles.tdPrice} style={{ whiteSpace: "normal", minWidth: "150px" }}>{jwTripPlan(15, 10)}</td>
+                    <td style={{ fontSize: "0.82rem", minWidth: "140px" }}>✗（純數據）</td>
+                    <td style={{ fontSize: "0.82rem", minWidth: "180px" }}>japan-wireless.com 購買，購買後立即取得 QR Code</td>
+                    <td>
+                      <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="zh-tw-best-esim-quick-jw">
+                        查看 Japan Wireless eSIM →
+                      </a>
+                      <JwCouponNote locale="zh-tw" product="esim" inline />
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -1058,9 +1114,10 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Last checked: {(latestCheckedAt() ?? "").slice(0, 10)}（價格）／2026-11-06（Klook 商品資料）。
             官方頁面：simbye.com/products/esim-japan · airalo.com/japan-esim · breezesim.com/products/esim-japan · sakuramobile.jp/travel/esim ·
-            esim.holafly.com/esim-japan · klook.com/zh-TW/activity/109393。每日流量上限型方案（Sakura Mobile 每日 3 GB）以「每日上限 × 天數」計算。
+            esim.holafly.com/esim-japan · klook.com/zh-TW/activity/109393 · japan-wireless.com/esim/choosePlan（{JW_ESIM_READ_1216}）。每日流量上限型方案（Sakura Mobile 每日 3 GB）以「每日上限 × 天數」計算。
             Klook 的價格依日期而變，本站不列 Klook 價格。
           </p>
+          <EsimPartnerTrio locale="zh-tw" pageTag="zh-tw-best-esim-japan" />
           <SimbyeOffer copy={SIMBYE_OFFER} />
         </section>
 

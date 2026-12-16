@@ -769,6 +769,10 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
           <KlookLink href={SUBWAY_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta} style={{ marginTop: "1rem" }}>
             透過 Klook 購買東京地鐵券 →
           </KlookLink>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            QR Code 版地鐵券存在手機裡，從入境大廳就需要行動數據。出發前在台灣安裝的日本 eSIM，7 天 10 GB 的價格與 docomo、SoftBank 線路比較在{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本 eSIM 推薦</Link>。
+          </p>
         </section>
 
         <KlookTourPicks

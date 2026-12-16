@@ -550,6 +550,8 @@ export default function ZhTwTokyoToKyotoPage({ updated }: { updated: PageUpdated
               日本 5 日行程（英文）
             </Link>
             在東京住三晚後，於第 4 天搭乘新幹線前往京都。
+            查車次、出示 QR Code 電子車票都需要行動數據；7 天 10 GB 的價格與線路比較，請看{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>esim 日本推薦</Link>。
           </p>
         </section>
 

@@ -43,6 +43,9 @@ import EsimSixCompare, { sixCompareFacts } from "../../../../components/EsimSixC
 
 const SIX = sixCompareFacts();
 import BookingEsimCard from "../../../../components/BookingEsimCard";
+import JwCouponNote from "../../../../components/JwCouponNote";
+import { EsimPartnerTrio, RoamingVsEsim } from "../../../../components/EsimRoamingCompare";
+import { JW_ESIM_4G_FIXED, JW_ESIM_5G_UNLIMITED, JW_ESIM_PLANS_URL, JW_ESIM_READ_1216, JW_REL } from "../../../../lib/japan-wireless";
 
 /**
  * Simplified Chinese edition of /guides/esim/best-esim-japan. Mirrors the English page
@@ -427,7 +430,26 @@ const timingRows = [
   },
 ];
 
+/** R04 (16 Dec 2026): cheapest Japan Wireless eSIM lasting `days` with `gb` (choosePlan, read 16 Dec 2026). */
+function jwTripPlan(days: number, gb: number): string {
+  const all = [
+    ...JW_ESIM_4G_FIXED.map((p) => ({ ...p, name: `4G LTE ${p.gb} GB／${p.days} 天`, cover: p.gb })),
+    ...JW_ESIM_5G_UNLIMITED.map((p) => ({ ...p, name: `5G 无限流量／${p.days} 天`, cover: Infinity })),
+  ];
+  const best = all.filter((p) => p.days >= days && p.cover >= gb).sort((a, b) => a.usd - b.usd)[0];
+  return best ? `US$${best.usd.toFixed(2)}（${best.name}）` : "—";
+}
+
+// R04 (16 Dec 2026): FAQPage carries the first five only — roaming, SIM vs eSIM, then the basics.
 const faqItems: FaqItem[] = [
+  {
+    q: "去日本用 eSIM 还是开国际漫游更划算？",
+    a: `只要上网，日本 eSIM 更划算：Simbye 10 GB（30 天）是 ${formatUsd(cheapestAtLeastGb("simbye", 10)?.priceUsd ?? 0)}（价格核查 ${pricesCheckedAt}）。以台湾三家电信为例，日本漫游 7 天是远传 NT$903（NT$129／天）、台湾大哥大 NT$1,043（NT$149／天）、中华电信日本日租型最高 NT$1,043（每天最高 NT$149），均为月租型用户、优惠至 2026/12/31 的价格（2026-12-16 各电信官网）。漫游的好处是无需安装、原号码照常使用；用 eSIM 时也能让原 SIM 开着收短信，只要关闭原 SIM 的数据漫游。`,
+  },
+  {
+    q: "日本 eSIM 和实体 SIM 卡有什么区别？",
+    a: "区别在获取方式和手机条件：eSIM 在线购买、扫二维码安装，出发前就能装好，抵达日本开启即可上网，不用领卡或换卡；实体 SIM 卡要到机场领取或邮寄、插进手机，只有手机不支持 eSIM 或被运营商锁定时才需要。本页比较的服务商中，只有 Sakura Mobile 同时销售实体 SIM 卡。",
+  },
   {
     q: "eSIM 是什么？去日本需要吗？",
     a: "eSIM 是内置在手机里的数字 SIM——不需要实体卡片。你用二维码下载配置文件，马上就能用。去日本不一定要 eSIM，但它是目前最方便的选项：出发前买好并安装，抵达日本后启用。",
@@ -447,14 +469,6 @@ const faqItems: FaqItem[] = [
   {
     q: "抵达日本后 eSIM 不能用怎么办？",
     a: "首先确认该 eSIM 线路已开启“数据漫游”。如果仍无法连接网络，可以开启飞行模式后再关闭，强制重新搜索网络。这里列的每一家都提供 24 小时在线人工客服——Airalo 与 Holafly 响应特别快。",
-  },
-  {
-    q: "日本 eSIM 和实体 SIM 卡有什么区别？",
-    a: "两者都给你日本的移动数据，但 eSIM 设置更快（不必在机场排队）、多数情况更便宜，而且出发前就能买好。实体 SIM 卡则要在抵达后到机场柜台或自助售卡机等处购买。实体 SIM 的主要优点是：在不支持 eSIM 的手机上也能用。",
-  },
-  {
-    q: "可以在日本直接用原本运营商的漫游吗？",
-    a: "可以，但漫游很贵。多数国际运营商对日本漫游收每天约 $10～15。10 天的行程仅移动数据费用就需要 $100～150，而一份日本 eSIM 套餐的价格为 $9～18。除非你的运营商有覆盖日本的平价出境加油包，专用的日本 eSIM 几乎都更便宜。",
   },
   {
     q: "Airalo 在日本用哪家网络？",
@@ -546,7 +560,7 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
     <>
       <Head>
         {seoTags({ route: ROUTE, title: TITLE, desc: DESC })}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(faqItems.slice(0, 5)) }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -593,6 +607,11 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
         {/* The answer first: one sentence per use, with the price and the date in it (14 Nov 2026). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
+            {/* R04 (16 Dec 2026): price band, networks and set-up first, the same figures as zh-tw. */}
+            <strong>
+              日本 eSIM 怎么选：7 天 10 GB 左右的日本 eSIM 约 {formatUsd(SIX.week[0].plan.priceUsd)}～{formatUsd(SIX.week[2].plan.priceUsd)}（Japan Wireless eSIM 7 天 5 GB 是 {jwTripPlan(7, 5)}，核查 {JW_ESIM_READ_1216}），
+              都连 docomo、SoftBank 或 KDDI（au）的全国网络；出发前用 Wi-Fi 安装，抵达日本开启数据漫游就能上网。
+            </strong>{" "}
             <strong>
               截至 2026 年 12 月，本页比较的 7 款日本 eSIM，10 GB／7 天最低是 {SIX.week[0].name} 的{" "}
               {formatUsd(SIX.week[0].plan.priceUsd)}（{planName(SIX.week[0].plan.name)}）。
@@ -696,6 +715,24 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
                       </KlookLink>
                     </td>
                   </tr>
+                  {/* R04 (16 Dec 2026): Japan Wireless eSIM, choosePlan prices of 16 Dec 2026. */}
+                  <tr>
+                    <td className={styles.tdProvider}>Japan Wireless eSIM</td>
+                    <td className={styles.tdBestFor}>要 5G 无限流量、没有每日流量上限（KDDI 5G）的人</td>
+                    <td className={styles.tdPrice} style={{ whiteSpace: "normal" }}>7 天 5 GB：{jwTripPlan(7, 5)}</td>
+                    <td className={styles.tdNetwork}>15 天 10 GB：{jwTripPlan(15, 10)}；5G 无限流量 7 天 US${JW_ESIM_5G_UNLIMITED.find((p) => p.days === 7)?.usd.toFixed(2)}</td>
+                    <td className={styles.tdNetwork}>KDDI 5G（5G 套餐）／NTT docomo 4G LTE（4G 套餐）</td>
+                    <td><span className={styles.no}>✗</span></td>
+                    <td><span className={styles.no}>✗</span></td>
+                    <td className={tools.tdMuted}>未排名</td>
+                    <SilkroamJapanOnlyCell locale="zh-cn" />
+                    <td>
+                      <a href={JW_ESIM_PLANS_URL} className={styles.tdLink} target="_blank" rel={JW_REL} data-placement="zh-cn-best-esim-compare-jw">
+                        查看 Japan Wireless eSIM →
+                      </a>
+                      <JwCouponNote locale="zh-cn" product="esim" inline />
+                    </td>
+                  </tr>
                   <SilkroamCompareRow locale="zh-cn" />
                 </tbody>
               </table>
@@ -722,7 +759,59 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
             Last checked: {(latestCheckedAt() ?? "").slice(0, 10)}（价格）／2026-11-14（Sakura Mobile、Holafly 条件）。官方页面：simbye.com/products/esim-japan ·
-            airalo.com/japan-esim · breezesim.com/products/esim-japan · sakuramobile.jp/travel/esim · esim.holafly.com/esim-japan
+            airalo.com/japan-esim · breezesim.com/products/esim-japan · sakuramobile.jp/travel/esim · esim.holafly.com/esim-japan ·
+            japan-wireless.com/esim/choosePlan（{JW_ESIM_READ_1216}）
+          </p>
+          <EsimPartnerTrio locale="zh-cn" pageTag="zh-cn-best-esim-japan" />
+        </section>
+
+        {/* R04 (16 Dec 2026): roaming vs eSIM vs pocket WiFi for 7 days, the same table as zh-tw. */}
+        <RoamingVsEsim locale="zh-cn" pageTag="zh-cn-best-esim-japan" />
+
+        {/* R04: SIM card vs eSIM, conclusion row first (the same rows as the zh-tw 网卡 table). */}
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>实体 SIM vs eSIM<span className="sr-only">：</span></span>
+          <h2 className={styles.sectionTitle}>日本 eSIM 和实体 SIM 卡有什么区别？</h2>
+          <p className={styles.bodyText}>
+            手机支持 eSIM 就选 eSIM：出发前扫二维码安装，抵达日本就能上网，不用领卡或换卡；手机不支持 eSIM 才买实体 SIM 卡。想保留原号码收短信，可以让原 SIM 与 eSIM 同时开着。
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>方式</th>
+                    <th>怎么获取</th>
+                    <th>何时能用</th>
+                    <th>手机条件</th>
+                    <th>日本号码</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>结论</td>
+                    <td className={styles.tdBestFor} colSpan={4}>手机支持 eSIM 就买 eSIM（出发前装好，抵达日本即可使用）；不支持才买实体 SIM 卡</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>eSIM（例：Simbye、Klook、Japan Wireless）</td>
+                    <td style={{ fontSize: "0.82rem" }}>在线购买，收到二维码后用 Wi-Fi 安装</td>
+                    <td style={{ fontSize: "0.82rem" }}>出发前安装，抵达日本后开启即可上网</td>
+                    <td style={{ fontSize: "0.82rem" }}>需要支持 eSIM、未被运营商锁定的手机（iPhone XS 以后等）</td>
+                    <td style={{ fontSize: "0.82rem" }}>多为纯数据；附日本号码的只有 Sakura Mobile 语音＋数据 eSIM</td>
+                  </tr>
+                  <tr>
+                    <td className={styles.tdProvider}>实体 SIM 卡</td>
+                    <td style={{ fontSize: "0.82rem" }}>预订后到机场或酒店领取，或抵达后购买，插入手机</td>
+                    <td style={{ fontSize: "0.82rem" }}>拿到卡、换卡之后</td>
+                    <td style={{ fontSize: "0.82rem" }}>不支持 eSIM 的手机也能用（需有 SIM 卡槽、未被锁定）</td>
+                    <td style={{ fontSize: "0.82rem" }}>Sakura Mobile 的实体 SIM 套餐可加语音</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: 2026-12-16。官方页面：simbye.com/products/esim-japan · sakuramobile.jp/travel/esim · japan-wireless.com/esim/choosePlan · klook.com/zh-CN/activity/109393
           </p>
         </section>
 
@@ -837,6 +926,9 @@ export default function CnBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             在东京－京都－大阪－广岛路线上，实际上没有差别——三家都覆盖城市与新干线沿线。差别在离开这些地方之后：日本本地服务商的乡村套餐都建立在 Docomo 的网络上；
             而且本次查阅的服务商页面均未公布覆盖率数据，因此，选择套餐时应看实际使用哪家运营商网络，而不是看宣传。销售品牌不等于实际提供网络的运营商：
+          </p>
+          <p className={styles.bodyText} style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            速度参考（第三方测速，非本站测试）：Tokyo Cheapo 繁体中文版「去日本旅行的最佳 eSIM 卡推介」的平均下载速度为 ESIMJAPAN.com 约 191 Mbps、Airalo 与 Sakura Mobile 约 181 Mbps、Ubigi 约 147 Mbps（2026-12-16 读取 tokyocheapo.com；数字随地点与时段变化）。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

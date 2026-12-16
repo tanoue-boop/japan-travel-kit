@@ -182,6 +182,10 @@ const copy: TokyoTransportationCopy = {
         <Link href="/guides/esim/japan-esim-tokyo" hrefLang="en" style={linkStyle}>
           東京 eSIM 指南（英文）
         </Link>
+        ；台灣原門號漫遊、日本 eSIM 與 WiFi 機的 7 天費用比較，請看
+        <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>
+          日本 eSIM 推薦
+        </Link>
         。
       </>
     ),

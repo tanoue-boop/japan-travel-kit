@@ -155,7 +155,14 @@ export const JW_ESIM_4G_FIXED: (JwEsimPrice & { gb: number })[] = [
   { gb: 20, days: 30, usd: 37.43, yen: 6443 },
   { gb: 30, days: 30, usd: 38.17, yen: 6570 },
   { gb: 50, days: 30, usd: 58.14, yen: 10007 },
+  // R04 (16 Dec 2026): read on the same choosePlan?via=masaru page (.r04tmp/jw.mjs). The 5 GB / 7-day
+  // plan is the cheapest for a 7-day trip at about 5 GB (the zh-tw / zh-cn "7 天約 5 GB" column); it
+  // does not cover 7 GB, so the English 7-day column is unchanged. Every US$ price above was the
+  // same on 16 Dec (the yen figures follow the day's rate, e.g. 10 GB / 10 days ¥2,267).
+  { gb: 5, days: 7, usd: 10.3, yen: 1782 },
 ];
+/** The day the 4G LTE 5 GB / 7-day plan was added and the US$ prices above were last re-read. */
+export const JW_ESIM_READ_1216 = "2026-12-16";
 
 /**
  * Cheapest Japan Wireless eSIM lasting `days` with at least `days × gbPerDay` GB — the same rule

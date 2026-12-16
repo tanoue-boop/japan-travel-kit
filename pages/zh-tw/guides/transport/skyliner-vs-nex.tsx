@@ -398,6 +398,8 @@ export default function ZhTwSkylinerVsNexPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             上車前就需要網路？成田每座航廈都有 SIM 卡自動販賣機，大部分 SIM 卡櫃檯營業時間為 07:00–21:00：請見{" "}
             <Link href="/zh-tw/guides/esim/japan-airport-sim-cards#narita" style={linkStyle}>成田機場 SIM 卡</Link>表格中各航廈的櫃檯、樓層與營業時間。
+            出發前就在台灣安裝好的話，下飛機即可上網：7 天 10 GB 的價格與 docomo、SoftBank 線路比較，請看{" "}
+            <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本 eSIM 推薦</Link>。
           </p>
         </section>
 

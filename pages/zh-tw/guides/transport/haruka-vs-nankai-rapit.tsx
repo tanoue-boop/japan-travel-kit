@@ -354,6 +354,11 @@ export default function ZhTwHarukaVsNankaiRapitPage({ updated }: { updated: Page
           </section>
         ))}
 
+        <p className={styles.bodyText}>
+          HARUKA 與 Rapi:t 的電子車票 QR Code 都在手機上，入境大廳就需要行動數據。出發前安裝的 eSIM 價格、docomo／SoftBank 線路，以及和原門號漫遊的 7 天費用比較，請看{" "}
+          <Link href="/zh-tw/guides/esim/best-esim-japan" style={linkStyle}>日本 eSIM 推薦</Link>。
+        </p>
+
         <KlookTripPrep
           label="出發前預訂"
           heading="抵達關西機場前該預訂什麼？"
