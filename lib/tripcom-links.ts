@@ -46,6 +46,8 @@ export const TRIPCOM_CITY = {
   yamagata: 6776, // "Yamagata City", includes Zao Onsen
   shimukappu: 50387, // Hoshino Resorts Tomamu
   myoko: 50127, // Lotte Arai Resort, Akakura
+  // Checked 16 Dec 2026 with .a36tmp/verify-cities.mjs (task jtk-20261216-R01): 11 hotels, all cityId 735 "Kagoshima City".
+  kagoshima: 735,
 } as const;
 
 export type TripcomCity = keyof typeof TRIPCOM_CITY;

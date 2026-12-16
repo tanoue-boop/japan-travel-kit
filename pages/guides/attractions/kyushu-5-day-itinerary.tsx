@@ -870,7 +870,10 @@ export default function Kyushu5DayItineraryPage({ updated }: { updated: PageUpda
             <Link href="/guides/transport/jr-kyushu-rail-pass#oct-2026-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               JR Kyushu Rail Pass price after 1 October 2026
             </Link>{" "}
-            is unchanged at ¥15,000 for 3 days of Northern Kyushu. Travelling between 1 October and 24 December 2026? The ¥23,000{" "}
+            is unchanged at ¥15,000 for 3 days of the{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Northern Kyushu Pass
+            </Link>. Travelling between 1 October and 24 December 2026? The ¥23,000{" "}
             <Link href="/guides/transport/jr-kyushu-rail-pass#oct-2026-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               Kyushu de Aou 3-day pass
             </Link>{" "}

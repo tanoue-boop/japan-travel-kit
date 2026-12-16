@@ -1320,7 +1320,11 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             <Link href="/guides/transport/jr-kyushu-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
               JR Kyushu Rail Pass
             </Link>{" "}
-            is ¥15,000 for 3 days of Northern Kyushu or ¥22,000 for 3 days of All Kyushu, prices JR Kyushu has not
+            is ¥15,000 for 3 days of the{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Northern Kyushu Pass
+            </Link>{" "}
+            or ¥22,000 for 3 days of All Kyushu, prices JR Kyushu has not
             changed in 2026; the 5- and 7-day prices and the break-even against Hakata–Kagoshima-Chuo and Nagasaki
             fares are in our{" "}
             <Link href="/guides/transport/jr-kyushu-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
@@ -1567,7 +1571,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>JR Kyushu Rail Pass 2026: Prices, New Oct 1 Pass &amp; Worth It?</p>
+                <p className={styles.relatedTitle}>JR Kyushu Rail Pass 2026: All, Northern &amp; Southern Prices</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

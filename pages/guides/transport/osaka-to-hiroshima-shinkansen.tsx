@@ -636,7 +636,8 @@ export default function OsakaToHiroshimaShinkansenPage({ updated }: { updated: P
             One difference worth knowing between the regional passes and the national one. JR West&apos;s
             own page for the Sanyo-San&apos;in Area Pass lists exactly two things as unavailable — the
             Tokaido Shinkansen between Shin-Osaka and Tokyo, and the Kyushu Shinkansen between Hakata and
-            Kagoshima-Chuo — and names no train type as excluded on the Sanyo Shinkansen itself. The
+            Kagoshima-Chuo, which the{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass">JR Kyushu Rail Pass</Link> covers — and names no train type as excluded on the Sanyo Shinkansen itself. The
             nationwide JAPAN RAIL PASS does exclude train types: riding a NOZOMI or MIZUHO on it needs
             &ldquo;a special ticket issued only to JAPAN RAIL PASS holders&rdquo;. Our{" "}
             <Link href="/guides/transport/jr-pass-guide">JR Pass guide</Link> has the break-even calculator,

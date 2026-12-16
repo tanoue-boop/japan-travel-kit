@@ -35,6 +35,8 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import HotelStayBlock from "../../../../components/HotelStayBlock";
+import { agodaCityUrl } from "../../../../lib/agoda-links";
 
 // Korean edition of /guides/transport/jr-kyushu-rail-pass, as of 2026-12-06 (task
 // jtk-20261206-TR03). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -48,6 +50,8 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // publishes on the ?aid=119070 fallback.
 // Re-synced with the English page on 2026-12-09 (task jtk-20261209-R02): new title/H1, price table by
 // 3/5/7 days, area, break-even and exchange-counter tables, "which pass" H2, buying section and FAQ.
+// Re-synced on 2026-12-16 (task jtk-20261216-R01): "which pass" table (incl. Fukuoka Wide → Mobile Pass),
+// Northern pass worth-it H2, Hakata–Kokura H2, seat reservations and refunds table, FAQ, hotel block.
 
 const LOCALE = "ko" as const;
 const ROUTE = "/ko/guides/transport/jr-kyushu-rail-pass";
@@ -55,7 +59,7 @@ const TITLE = "JR 큐슈 레일패스 2026: 전큐슈·북큐슈·남큐슈 가�
 const DESC =
   "JR 큐슈 레일패스 2026: 전큐슈 3/5/7일 ¥22,000~, 북큐슈 ¥15,000/¥17,000, 남큐슈 ¥12,000. 어느 패스가 이득?";
 
-const CHECKED_ISO = "2026-12-09";
+const CHECKED_ISO = "2026-12-16";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL = "https://www.jrkyushu.co.jp/english/railpass/railpass.html";
 const GUIDEBOOK = "https://www.jrkyushu.co.jp/english/pdf/railpass_guidebook.pdf";
@@ -63,6 +67,8 @@ const REVISION_2025 = "https://www.jrkyushu.co.jp/english/pdf/price_revision2025
 const AOU_PASS = "https://www.jrkyushu.co.jp/train/kyushu-de-ao/";
 const FARE_SOURCE = "https://www.jrkyushu.co.jp/railway/kaitei/pdf/241217_unchinkaitei_guidebook.pdf";
 const JR_PASS_REVISION = "https://www.jrkyushu.co.jp/news/__icsFiles/afieldfile/2026/04/16/20260409_Price_revision_for_the_Japan_Rail_Pass.pdf";
+const MOBILE_PASS = "https://www.jrkyushu.co.jp/english/railpass/mobilepass.html";
+const NEWS = "https://www.jrkyushu.co.jp/english/news/";
 
 const PASS_URL = klookFor(jrKyushuRailPass.url, LOCALE);
 const HAKATA_HOTELS_URL = klookFor(fukuokaStayAreas[1].url, LOCALE);
@@ -241,6 +247,102 @@ const worthRows = [
   },
 ];
 
+/** 표: 어떤 패스를 살까(영어판 chooseRows와 같은 내용). 첫 줄은 결론. */
+const chooseRows = [
+  {
+    pass: "결론",
+    price: "후쿠오카·유후인·벳푸·나가사키는 북큐슈 ¥15,000(3일)",
+    days: "3일 또는 5일",
+    ends: "가고시마추오나 미야자키가 일정에 있을 때만 전큐슈",
+    seats: "무료 지정석 6회면 대부분의 3일 일정에 충분",
+    fits: "후쿠오카 와이드는 판매 종료. 후쿠오카 주변 2일은 이제 ¥3,500 모바일 패스",
+  },
+  {
+    pass: "전큐슈 레일패스",
+    price: "¥22,000 / ¥24,000 / ¥26,000",
+    days: "연속 3 / 5 / 7일",
+    ends: "시모노세키, 가고시마추오, 미야자키, 나가사키. 큐슈 신칸센 하카타–가고시마추오",
+    seats: "무제한",
+    fits: "하카타 ⇄ 가고시마추오, 또는 1주일 큐슈 일주",
+  },
+  {
+    pass: "북큐슈 레일패스",
+    price: "¥15,000 / ¥17,000",
+    days: "연속 3 / 5일",
+    ends: "남쪽은 구마모토 / 미스미, 동쪽은 오이타, 서쪽은 나가사키·사세보. 큐슈 신칸센 하카타–구마모토",
+    seats: "최대 6회",
+    fits: "후쿠오카와 나가사키·유후인·벳푸·구마모토",
+  },
+  {
+    pass: "남큐슈 레일패스",
+    price: "¥12,000",
+    days: "연속 3일",
+    ends: "북쪽은 구마모토·오이타, 가고시마추오·미야자키. 큐슈 신칸센 구마모토–가고시마추오",
+    seats: "최대 6회",
+    fits: "하카타 없이 구마모토·가고시마·미야자키",
+  },
+  {
+    pass: "JR 큐슈 레일패스(후쿠오카 와이드) → JR 큐슈 모바일 패스 후쿠오카 와이드 에어리어",
+    price: "레일패스는 2024년 3월 31일 판매 종료. 모바일 패스 ¥3,500",
+    days: "연속 2일",
+    ends: "모지코까지. 특급은 유쿠하시·도스·구루메까지. 신칸센 불가",
+    seats: "없음: 자유석만",
+    fits: "보통열차나 특급 자유석으로 다니는 후쿠오카 근교(고쿠라, 모지코) 당일치기",
+  },
+];
+
+/** 표: 지정석 예약과 환불. 첫 줄은 결론. */
+const seatRefundRows = [
+  {
+    item: "결론",
+    where: "JR 큐슈 매표소나 지정석 발매기에서 예약",
+    cost: "무료",
+    limit: "패스 환불은 이용 시작 전에만 가능: 수수료 10%",
+  },
+  {
+    item: "큐슈 현지에서 지정석 예약",
+    where: "미도리노마도구치(매표소) 또는 지정석 발매기",
+    cost: "무료",
+    limit: "전큐슈 무제한, 북큐슈·남큐슈 최대 6회(초과 시 열차마다 특급권 필요)",
+  },
+  {
+    item: "온라인 사전 지정석 예약(KRP Option Ticket)",
+    where: "JR KYUSHU RAIL PASS 온라인 예매",
+    cost: "구간당 ¥1,000(신칸센, 특급, 쾌속), D&S 관광열차 ¥1,500, 어린이 반액",
+    limit: "무료 6회에 포함되지 않음. 열차별 판매 좌석 한정",
+  },
+  {
+    item: "온라인 예매로 산 패스",
+    where: "온라인 예매 사이트에서 환불",
+    cost: "가격의 10%",
+    limit: "이용 첫날 23:00까지",
+  },
+  {
+    item: "JR 큐슈 창구에서 발권한 패스",
+    where: "발권한 창구",
+    cost: "가격의 10%",
+    limit: "이용 시작 전날까지. 첫날부터는 환불 불가",
+  },
+  {
+    item: "해외 여행사 바우처(클룩 등)",
+    where: "구매한 여행사",
+    cost: "여행사 규정",
+    limit: "JR 큐슈는 환불하지 않음",
+  },
+  {
+    item: "아직 발권하지 않은 온라인 지정석",
+    where: "온라인 예매 사이트",
+    cost: "¥340",
+    limit: "열차 출발 전까지",
+  },
+  {
+    item: "이미 발권한 지정석권",
+    where: "미도리노마도구치",
+    cost: "출발 2일 전까지 ¥340, 전날부터 30%(최소 ¥340)",
+    limit: "열차 출발 전까지",
+  },
+];
+
 /** 표 4: 패스별로 탈 수 있는 열차(JR 큐슈 기재 기준). */
 const coverageRows = [
   {
@@ -261,23 +363,23 @@ const coverageRows = [
 const faqItems: FaqItem[] = [
   {
     q: "2026년 JR 큐슈 레일패스 가격은 얼마인가요?",
-    a: "전큐슈 패스는 3일권 ¥22,000, 5일권 ¥24,000, 7일권 ¥26,000이고, 북큐슈 패스는 3일권 ¥15,000, 5일권 ¥17,000, 남큐슈 패스는 3일권 ¥12,000입니다(JR 큐슈, 2026년 12월 9일 확인. 만 6~11세 어린이 요금은 성인의 절반). 2025년 4월 1일부터 적용된 가격으로, 전국 JR 패스만 오른 2026년 10월 1일에도 바뀌지 않았습니다. JR 큐슈 공식 레일패스 온라인 예매에서는 각각 ¥1,000 저렴합니다.",
+    a: "전큐슈 패스는 3일권 ¥22,000, 5일권 ¥24,000, 7일권 ¥26,000이고, 북큐슈 패스는 3일권 ¥15,000, 5일권 ¥17,000, 남큐슈 패스는 3일권 ¥12,000입니다(JR 큐슈, 2026년 12월 16일 확인. 만 6~11세 어린이 요금은 성인의 절반이며 이용일은 연속). 2025년 4월 1일부터 적용된 가격으로, 전국 JR 패스만 오른 2026년 10월 1일에도 바뀌지 않았습니다. JR 큐슈 공식 레일패스 온라인 예매에서는 각각 ¥1,000 저렴합니다.",
   },
   {
-    q: "전큐슈 패스와 북큐슈 패스 중 어느 것을 사야 하나요?",
-    a: "하카타 ⇄ 가고시마추오 신칸센 왕복처럼 가고시마추오나 미야자키가 일정에 들어가면 전큐슈 패스(¥22,000부터)를 사세요. 후쿠오카, 벳푸, 유후인, 나가사키, 사가, 구마모토를 여행한다면 북큐슈 패스(3일권 ¥15,000)입니다. 북큐슈 패스로 탈 수 있는 큐슈 신칸센은 구마모토까지입니다.",
+    q: "JR 북큐슈 패스를 사면 이득인가요?",
+    a: "장거리 구간을 2회 왕복한다면 이득입니다. 하카타 ⇄ 나가사키와 하카타 ⇄ 유후인을 합치면 JR 큐슈 정규 요금으로 ¥25,240이고, 북큐슈 패스는 3일권 ¥15,000(5일권 ¥17,000)입니다. 나가사키나 유후인 왕복 한 번(¥12,980 또는 ¥12,260)뿐이라면 개별 승차권이 더 저렴합니다. 북큐슈 패스는 구마모토 / 미스미와 오이타 북쪽 지역, 큐슈 신칸센 하카타–구마모토, 니시큐슈 신칸센을 이용할 수 있고 무료 지정석 예약은 최대 6회입니다.",
   },
   {
-    q: "JR 큐슈 패스를 사면 이득인가요?",
-    a: "장거리 구간을 2회 왕복한다면 이득입니다. 하카타 ⇄ 나가사키와 하카타 ⇄ 유후인을 합치면 JR 큐슈 정규 요금으로 ¥25,240이고 북큐슈 3일권은 ¥15,000입니다. 하카타 ⇄ 가고시마추오 왕복(¥23,900)도 ¥22,000인 전큐슈 패스가 ¥1,900 저렴합니다. 나가사키나 유후인 왕복 한 번(¥12,980 또는 ¥12,260)뿐이라면 개별 승차권이 더 저렴합니다.",
+    q: "JR 큐슈 레일패스로 하카타–고쿠라를 탈 수 있나요?",
+    a: "신칸센으로는 탈 수 없습니다. 하카타–고쿠라 구간은 JR 서일본의 산요 신칸센이라 어떤 JR 큐슈 레일패스로도 이용할 수 없습니다. 하카타–고쿠라 사이의 JR 큐슈 재래선(특급 소닉 포함)은 전큐슈와 북큐슈 패스로 탈 수 있습니다.",
+  },
+  {
+    q: "JR 큐슈 레일패스는 환불할 수 있나요?",
+    a: "이용 시작 전에만, 10%를 제하고 환불됩니다. JR KYUSHU RAIL PASS 온라인 예매로 산 패스는 이용 첫날 23:00까지 온라인에서, JR 큐슈 창구에서 발권한 패스는 이용 시작 전날까지 발권한 창구에서 환불합니다. 해외 여행사 바우처는 구매한 여행사가 환불합니다. 이용을 시작한 뒤에는 환불되지 않습니다(JR 큐슈, 2026년 12월 16일 확인).",
   },
   {
     q: "JR 큐슈 패스로 유후인노모리를 탈 수 있나요?",
     a: "네. 전큐슈와 북큐슈 패스로 탈 수 있고 남큐슈 패스로는 탈 수 없습니다. 유후인노모리는 전 좌석 지정석이며, 전큐슈 패스는 지정석을 횟수 제한 없이 무료로 예약할 수 있고, 북큐슈 패스는 무료 지정석 예약 6회 중 1회를 사용합니다. 패스 없이 하카타에서 유후인까지는 JR 큐슈 정규 지정석 요금으로 편도 ¥6,130입니다.",
-  },
-  {
-    q: "JR 큐슈 레일패스는 어디서 사고 어디서 교환하나요?",
-    a: "JR 큐슈의 JR KYUSHU RAIL PASS 온라인 예매(¥1,000 저렴), JR 큐슈가 안내하는 해외 여행사(JTB, JALPAK, KKday, 클룩, Ctrip 등)의 바우처, 또는 도착 후 JR 큐슈 창구에서 살 수 있습니다. 어떤 방법으로 사든 패스는 여권을 지참해 지정된 JR 큐슈 창구에서 받아야 합니다. 하카타(7:00–22:00)와 후쿠오카 공항 교환 카운터(9:00–17:00)에서는 전큐슈와 북큐슈 패스를 취급합니다.",
   },
 ];
 
@@ -438,7 +540,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR 큐슈 레일패스</strong>(JR Kyushu Rail Pass)는 전큐슈 3일권 / 5일권 / 7일권 <strong>¥22,000 / ¥24,000 / ¥26,000</strong>, 북큐슈 패스 3일권 / 5일권 <strong>¥15,000 / ¥17,000</strong>, 남큐슈 3일권 <strong>¥12,000</strong>이며, 만 6~11세 어린이 요금은 성인의 절반입니다(JR 큐슈, {CHECKED} 확인). 하카타–가고시마추오를 왕복한다면(개별 승차권 ¥23,900) <strong>전큐슈 패스</strong>, 후쿠오카, 벳푸, 유후인, 나가사키를 여행한다면 <strong>북큐슈 패스</strong>를 사세요. 가격은 2025년 4월 1일 이후 변동이 없으며(2026년 10월 1일에 가격이 오른 것은 전국 JR 패스뿐), JR 큐슈 공식 온라인 예매에서는 각 패스가 ¥1,000 저렴합니다.
+              <strong>JR 큐슈 레일패스</strong>(JR Kyushu Rail Pass)는 전큐슈 3일권 / 5일권 / 7일권 <strong>¥22,000 / ¥24,000 / ¥26,000</strong>, 북큐슈 패스 3일권 / 5일권 <strong>¥15,000 / ¥17,000</strong>, 남큐슈 3일권 <strong>¥12,000</strong>이며, 이용일은 연속으로 계산되고 만 6~11세 어린이 요금은 성인의 절반입니다(JR 큐슈, {CHECKED} 확인). 하카타–가고시마추오를 왕복한다면(개별 승차권 ¥23,900) <strong>전큐슈 패스</strong>, 후쿠오카, 벳푸, 유후인, 나가사키를 여행한다면 <strong>북큐슈 패스</strong>를 사세요. 가격은 2025년 4월 1일 이후 변동이 없으며(2026년 10월 1일에 가격이 오른 것은 전국 JR 패스뿐), JR 큐슈 공식 온라인 예매에서는 각 패스가 ¥1,000 저렴합니다.
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -527,6 +629,85 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           </div>
         </section>
 
+        <section className={styles.comparisonSection} id="which-pass">
+          <span className={styles.sectionLabel}>패스 선택</span>
+          <h2 className={styles.sectionTitle}>JR 큐슈 레일패스는 어떤 것을 사야 할까요?</h2>
+          <p className={styles.bodyText}>
+            후쿠오카, 벳푸, 유후인, 나가사키라면 <strong>북큐슈 패스</strong>(3일권 ¥15,000), 가고시마추오나 미야자키가 일정에 들어가면 <strong>전큐슈 패스</strong>(3일권 ¥22,000)입니다. 하카타 ⇄ 가고시마추오 왕복만으로도 정규 요금이 ¥23,900입니다. 예전의 JR 큐슈 레일패스(후쿠오카 와이드)는 JR 큐슈가 2024년 3월 31일로 판매를 종료했고, 지금 후쿠오카 지역은 자유석 전용 2일권 ¥3,500 모바일 패스로 바뀌었습니다.
+          </p>
+          <Table head={["패스", "성인 가격", "이용 일수", "이용 구역의 끝", "무료 지정석 예약", "이런 여행에 적합"]}>
+            {chooseRows.map((row) => (
+              <tr key={row.pass}>
+                <td className={styles.tdProvider}>{row.pass}</td>
+                <td className={styles.tdPrice}>{row.price}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.ends}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.seats}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.fits}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            최종 확인: {CHECKED_ISO}.{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>JR 큐슈 레일패스 페이지</a>({OFFICIAL}),{" "}
+            <a href={MOBILE_PASS} target="_blank" rel="noopener" style={sourceLink}>JR 큐슈 모바일 패스</a>({MOBILE_PASS}),{" "}
+            <a href={NEWS} target="_blank" rel="noopener" style={sourceLink}>JR 큐슈 뉴스</a>({NEWS})의 2024년 3월 1일 판매 종료 안내 기준입니다. 만 6~11세 어린이 요금은 성인의 절반입니다. 모바일 패스는 유인 개찰구에서 스마트폰 화면을 보여 주는 방식이며, 하카타–구루메를 포함해 신칸센은 탈 수 없습니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              클룩에서 JR 큐슈 레일패스(전큐슈, 북큐슈, 남큐슈) 보기 →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>숙박 위치:</strong> JR 큐슈 레일패스 여행은 보통 하카타에서 묵고, 소닉이나 유후인노모리 노선의 벳푸, 전큐슈 패스라면 신칸센 종점인 가고시마추오에서 묵습니다.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            {(
+              [
+                ["fukuoka", "아고다 후쿠오카 호텔 →"],
+                ["beppu", "아고다 벳푸 호텔 →"],
+                ["kagoshima", "아고다 가고시마 호텔 →"],
+              ] as const
+            ).map(([city, label]) => (
+              <a
+                key={city}
+                href={agodaCityUrl(city, LOCALE, "ko-jr-kyushu-rail-pass")}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                data-partner="agoda"
+                data-product-type="hotel"
+                className={styles.pickCta}
+              >
+                {label}
+              </a>
+            ))}
+            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              클룩 일본 eSIM →
+            </KlookLink>
+          </div>
+        </section>
+
+        <HotelStayBlock
+          city="fukuoka"
+          areas={["hakata", "beppu", "kagoshima"]}
+          heading="JR 큐슈 레일패스 여행 숙소: 하카타, 벳푸, 가고시마"
+          intro="정차역마다 아고다와 클룩 호텔 검색, 그리고 같은 도시의 Trip.com 호텔 목록을 함께 실었습니다."
+          mapArea="hakata"
+        />
+
+        <section className={styles.bodySection} id="northern-kyushu-pass">
+          <span className={styles.sectionLabel}>북큐슈 패스</span>
+          <h2 className={styles.sectionTitle}>JR 북큐슈 패스를 사면 이득인가요?</h2>
+          <p className={styles.bodyText}>
+            3~5일 동안 장거리 구간을 2회 왕복한다면 이득입니다. 하카타 ⇄ 나가사키와 하카타 ⇄ 유후인을 합치면 JR 큐슈 정규 요금으로 ¥25,240이고, <strong>북큐슈 패스</strong>는 3일권 ¥15,000(5일권 ¥17,000)입니다. 나가사키나 유후인 왕복 한 번(¥12,980 또는 ¥12,260)뿐이라면 개별 승차권이 더 저렴합니다.
+          </p>
+          <p className={styles.bodyText}>
+            북큐슈 패스는 구마모토 / 미스미와 오이타 북쪽의 JR 큐슈 열차를 이용할 수 있습니다. 큐슈 신칸센 하카타–구마모토, 나가사키행 니시큐슈 신칸센, 벳푸·오이타행 소닉, 유후인노모리가 포함되며 무료 지정석 예약은 최대 6회입니다. 가고시마추오, 미야자키와 니치린, 이부스키노다마테바코, 우미사치야마사치, 기리시마 특급은 범위 밖입니다. 다른 패스와 마찬가지로 하카타–고쿠라 신칸센은 탈 수 없습니다. 북큐슈 패스 여행의 교통비는{" "}
+            <Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>큐슈 5일 일정(영어)</Link>
+            에서 날짜별로 계산했습니다.
+          </p>
+        </section>
+
         <section className={styles.comparisonSection} id="oct-2026-pass">
           <span className={styles.sectionLabel}>2025년·2026년 요금 변경</span>
           <h2 className={styles.sectionTitle}>2026년 10월 1일에 JR 큐슈 레일패스 요금이 바뀌었나요?</h2>
@@ -561,31 +742,6 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             <a href={JR_PASS_REVISION} target="_blank" rel="noopener" style={sourceLink}>JR 그룹의 재팬 레일 패스 가격 개정 안내</a>(일본어. JAPAN RAIL PASS 예약 사이트에서 파는 패스는 한동안 기존 가격 유지),{" "}
             <a href={AOU_PASS} target="_blank" rel="noopener" style={sourceLink}>JR 큐슈의 큐슈데 아오우 페이지</a>({AOU_PASS}, 일본어)를 기준으로 했습니다. 큐슈데 아오우 패스는 이용 시작일 1개월 전 5:30에 예매가 시작되며, 2026년 12월 22일까지 이용을 시작할 수 있습니다. JR 큐슈는 성인 패스 1장당 ¥1,000을 지진 복구를 위해 구마모토현에 기부합니다. 산요 신칸센 하카타–고쿠라와 하카타미나미선은 이용할 수 없습니다.
           </p>
-        </section>
-
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>패스 선택</span>
-          <h2 className={styles.sectionTitle}>전큐슈 패스와 북큐슈 패스 중 어느 것을 사야 할까요?</h2>
-          <p className={styles.bodyText}>
-            가고시마추오나 미야자키가 일정에 들어간다면 <strong>전큐슈 패스</strong>(3일권 ¥22,000)입니다. 하카타–가고시마추오 왕복만으로도 정규 요금이 ¥23,900입니다. 후쿠오카, 벳푸, 유후인, 나가사키를 여행한다면 <strong>북큐슈 패스</strong>(3일권 ¥15,000)입니다. 유후인·벳푸를 돌고 나가사키도 왕복하는 3일 여행은 정규 요금으로 ¥26,020입니다.
-          </p>
-          <p className={styles.bodyText}>
-            지역별로 보면, 후쿠오카와 함께 나가사키, 유후인, 벳푸, 사가, 구마모토를 여행한다면 <strong>북큐슈 패스</strong>, 가고시마나 미야자키가 들어가거나 7일이 필요하다면 <strong>전큐슈 패스</strong>입니다. <strong>남큐슈 패스</strong>는 구마모토나 가고시마에서 시작해 남부만 여행할 때 적합합니다. 하카타까지는 이용할 수 없고, 탈 수 있는 특급도 일부뿐입니다.
-          </p>
-          <p className={styles.bodyText}>
-            북큐슈 패스와 남큐슈 패스의 경계는 구마모토입니다. 나가사키행 가모메와 유후인노모리를 포함해 구마모토 북쪽은 북큐슈 패스 범위이고, 가고시마추오까지의 신칸센이 있는 구마모토 남쪽은 남큐슈 패스 범위입니다. 하카타에서 가고시마까지 패스로 가려면 전큐슈 패스가 필요합니다.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              JR 큐슈 레일패스(전큐슈, 북큐슈, 남큐슈) →
-            </KlookLink>
-            <KlookLink href={YUFUIN_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              후쿠오카 출발 유후인·벳푸 당일 투어 →
-            </KlookLink>
-            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              클룩 일본 eSIM →
-            </KlookLink>
-          </div>
         </section>
 
         <section className={styles.comparisonSection}>
@@ -623,7 +779,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
             에서 계산했습니다. 이 가이드북은 각 온라인 승차권 가격과 함께 통상기 성인 정규 지정석 요금 대비 할인액을 싣고 있습니다. 온라인 승차권은 판매 매수가 한정되어 있고, 일부는 이용일 3일 전 또는 7일 전까지 예매해야 합니다. 어린이 요금은 성인의 절반입니다.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>결제 전에</strong> 요금 외에 두 가지를 확인하세요. JR 큐슈는 사용하지 않은 패스에 한해 이용 시작일 전까지 10%를 제하고 환불하며, 이용 기간은 시작일부터 연속으로 계산됩니다. 따라서 장거리 이동 날짜부터 정하세요. 그리고 장거리 이동이 당일치기 한 번뿐이라면 JR 큐슈 공식 온라인 승차권(나가사키까지 ¥3,400부터)이 패스보다 확실히 저렴할 수 있습니다.
+            <strong>결제 전에</strong> 요금 외에 두 가지를 확인하세요. JR 큐슈는 이용을 시작하기 전에만 10%를 제하고 패스를 환불하며(<a href="#refunds" style={sourceLink}>환불 기한은 아래 표</a>), 이용 기간은 시작일부터 연속으로 계산됩니다. 따라서 장거리 이동 날짜부터 정하세요. 그리고 장거리 이동이 당일치기 한 번뿐이라면 JR 큐슈 공식 온라인 승차권(나가사키까지 ¥3,400부터)이 패스보다 확실히 저렴할 수 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -664,15 +820,20 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>신칸센</span>
-          <h2 className={styles.sectionTitle}>니시큐슈 신칸센도 탈 수 있나요?</h2>
+          <h2 className={styles.sectionTitle}>JR 큐슈 레일패스로 하카타–고쿠라를 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
-            네, 전큐슈와 북큐슈 패스로 탈 수 있습니다. 다케오온센–나가사키 구간의 니시큐슈 신칸센 가모메와 하카타–다케오온센 구간의 특급 릴레이 가모메가 모두 포함되며, 릴레이 가모메와 가모메를 환승으로 함께 예약하면 지정석 1회로 계산됩니다. 남큐슈 패스로는 탈 수 없습니다.
+            신칸센으로는 탈 수 없습니다. 하카타–고쿠라 구간은 JR 서일본의 산요 신칸센이라 어떤 JR 큐슈 레일패스로도 이용할 수 없습니다. 두 역 사이의 JR 큐슈 재래선(특급 소닉 포함)은 전큐슈와 북큐슈 패스로 탈 수 있고, 고쿠라역에서 두 패스 모두 교환할 수 있습니다.
+          </p>
+          <p className={styles.bodyText}>
+            니시큐슈 신칸센은 전큐슈와 북큐슈 패스로 탈 수 있습니다. 다케오온센–나가사키 구간의 니시큐슈 신칸센 가모메와 하카타–다케오온센 구간의 특급 릴레이 가모메가 모두 포함되며, 릴레이 가모메와 가모메를 환승으로 함께 예약하면 지정석 1회로 계산됩니다. 남큐슈 패스로는 탈 수 없습니다.
           </p>
           <p className={styles.bodyText}>
             큐슈 신칸센은 전큐슈 패스로 하카타–가고시마추오 전 구간, 북큐슈 패스로 하카타–구마모토, 남큐슈 패스로 구마모토–가고시마추오 구간만 이용할 수 있습니다.
           </p>
           <p className={styles.bodyText}>
-            어떤 패스로도 JR 서일본이 운영하는 <strong>산요 신칸센 하카타–고쿠라 구간</strong>은 탈 수 없습니다. 오사카나 히로시마에서 신칸센으로 이동해 온다면 하카타까지는 별도 승차권이 필요합니다. 여행 일정 대부분이 혼슈라면 7일권 ¥53,000부터인{" "}
+            <strong>산요 신칸센 하카타–고쿠라 구간</strong>은 JR 서일본 노선이므로, 오사카나 히로시마에서 신칸센으로 이동해 온다면 하카타까지는 별도 승차권이 필요합니다(이 노선의 요금은{" "}
+            <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" hrefLang="en" style={linkStyle}>오사카–히로시마 신칸센 가이드(영어)</Link>
+            참고). 여행 일정 대부분이 혼슈라면 7일권 ¥53,000부터인{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>전국 JR 패스(영어)</Link>
             와 비교해 보세요.
           </p>
@@ -699,6 +860,44 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <p className={styles.bodyText} style={muted}>
             최종 확인: {CHECKED_ISO}.{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>JR 큐슈 레일패스 페이지</a>({OFFICIAL}). 무료 지정석은 큐슈 지역의 JR 큐슈 매표소(미도리노마도구치)나 지정석 발매기에서 예약합니다. 가장 먼저 예약해야 할 열차는 유후인노모리입니다. JR 큐슈 지정석 예매는 이용일 1개월 전 10:00에 시작됩니다(큐슈 일정 가이드 작성을 위해 2026년 11월 7일 JR 큐슈 사이트에서 확인).
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="refunds">
+          <span className={styles.sectionLabel}>지정석과 환불</span>
+          <h2 className={styles.sectionTitle}>JR 큐슈 레일패스는 환불할 수 있나요?</h2>
+          <p className={styles.bodyText}>
+            이용을 시작하기 전에만, 10%를 제하고 환불됩니다. JR KYUSHU RAIL PASS 온라인 예매로 산 패스는 이용 첫날 23:00까지, JR 큐슈 창구에서 발권한 패스는 이용 시작 전날까지입니다. 지정석 예약은 JR 큐슈 매표소나 발매기에서 하면 무료이고, 온라인으로 미리 예약하면 구간당 ¥1,000, 관광열차(D&amp;S)는 ¥1,500입니다.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <caption style={{ captionSide: "top", textAlign: "left", fontWeight: 600, padding: "0.5rem 0" }}>
+                  지정석 예약과 환불
+                </caption>
+                <thead>
+                  <tr>
+                    {["", "장소", "요금·수수료", "횟수·기한"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {seatRefundRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.where}</td>
+                      <td className={styles.tdPrice}>{row.cost}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.limit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            최종 확인: {CHECKED_ISO}.{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>JR 큐슈 레일패스 페이지</a>({OFFICIAL})의 「Seat Reservations」와 「Regarding Refunds」 항목 기준입니다. 열차가 만석이라는 이유로는 환불되지 않습니다. 후쿠오카 지역 모바일 패스는 활성화 전에만 ¥440에 환불됩니다({MOBILE_PASS}).
           </p>
         </section>
 

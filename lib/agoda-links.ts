@@ -43,6 +43,8 @@ export const AGODA_CITY = {
   fukuoka: "fukuoka-jp", // 16527
   beppu: "beppu-jp", // 144
   yufu: "yufu-jp", // 106058, Yufuin (yufuin-jp redirects here)
+  // Checked 16 Dec 2026 with .a45tmp/cities.mjs in all five languages (task jtk-20261216-R01).
+  kagoshima: "kagoshima-jp", // 6263
 } as const;
 
 export type AgodaCity = keyof typeof AGODA_CITY;

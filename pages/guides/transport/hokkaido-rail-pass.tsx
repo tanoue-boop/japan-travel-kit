@@ -663,7 +663,11 @@ export default function HokkaidoRailPassPage({ updated }: { updated: PageUpdated
             Pass is {PASS_7} against <strong>¥53,000</strong> for the nationwide 7-day JAPAN RAIL PASS. The JR Pass
             earns its price only when you also travel overland from Honshu, because the Hokkaido Shinkansen leg
             (¥23,760 one way from Shin-Hakodate-Hokuto to Tokyo) is included. If you fly into New Chitose, take the
-            Hokkaido pass.
+            Hokkaido pass. The same logic holds at the other end of Japan: a Kyushu-only trip is cheaper on the{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass" style={{ color: "var(--red)", fontWeight: 600 }}>
+              JR Kyushu Rail Pass
+            </Link>{" "}
+            (from ¥15,000 for 3 days of Northern Kyushu, ¥22,000 for All Kyushu).
           </p>
         </section>
 

@@ -604,6 +604,20 @@ export const HOTEL_AREAS = {
     },
     path: "destination/p50200619-yufuin/3-hotel/",
   },
+  // ── Kagoshima (new 16 Dec 2026, task jtk-20261216-R01: c21043-kagoshima is Klook's
+  //    search-indexed Kagoshima hotel list; Klook itself answers node with 403) ─────
+  kagoshima: {
+    name: { en: "Kagoshima-Chuo", ko: "가고시마추오", "zh-tw": "鹿兒島中央", "zh-cn": "鹿儿岛中央", th: "คาโกชิมะชูโอ" },
+    station: { en: "Kagoshima-Chuo Station", ko: "가고시마추오역", "zh-tw": "鹿兒島中央站", "zh-cn": "鹿儿岛中央站", th: "สถานีคาโกชิมะชูโอ" },
+    feature: {
+      en: "The southern end of the Kyushu Shinkansen from Hakata, and a JR Kyushu Rail Pass exchange counter for All Kyushu and Southern passes.",
+      ko: "하카타에서 오는 규슈 신칸센의 남쪽 종점으로, 전 규슈・남규슈 패스를 교환하는 창구가 있습니다.",
+      "zh-tw": "九州新幹線從博多出發的南端終點，設有全九州・南九州周遊券的兌換窗口。",
+      "zh-cn": "九州新干线从博多出发的南端终点，设有全九州・南九州周游券的兑换窗口。",
+      th: "ปลายทางใต้ของคิวชูชินคันเซ็นจากฮากาตะ มีเคาน์เตอร์แลกพาส All Kyushu และ Southern Kyushu",
+    },
+    path: "destination/c21043-kagoshima/3-hotel/",
+  },
 } satisfies Record<string, HotelArea>;
 
 export type HotelAreaKey = keyof typeof HOTEL_AREAS;
@@ -659,6 +673,7 @@ export const HOTEL_AREA_MAP: Record<HotelAreaKey, string> = {
   tenjin: "Tenjin, Fukuoka, Japan",
   beppu: "Beppu, Oita, Japan",
   yufuin: "Yufuin, Oita, Japan",
+  kagoshima: "Kagoshima-Chuo Station, Kagoshima, Japan",
 };
 
 /**
@@ -710,6 +725,7 @@ export const HOTEL_AREA_TRIPCOM: Record<HotelAreaKey, TripcomCity> = {
   tenjin: "fukuoka",
   beppu: "beppu",
   yufuin: "yufu",
+  kagoshima: "kagoshima",
 };
 
 /**
@@ -762,6 +778,7 @@ export const HOTEL_AREA_AGODA: Record<HotelAreaKey, AgodaCity | null> = {
   tenjin: "fukuoka",
   beppu: "beppu",
   yufuin: "yufu",
+  kagoshima: "kagoshima",
 };
 
 // ---------------------------------------------------------------------------

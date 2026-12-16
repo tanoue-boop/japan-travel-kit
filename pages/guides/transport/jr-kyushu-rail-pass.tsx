@@ -19,6 +19,8 @@ import { checkedLabel } from "../../../lib/attraction-prices";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import { hreflangLinks } from "../../../components/Hreflang";
+import HotelStayBlock from "../../../components/HotelStayBlock";
+import { agodaCityUrl } from "../../../lib/agoda-links";
 
 /**
  * ---------------------------------------------------------------------------
@@ -110,11 +112,35 @@ import { hreflangLinks } from "../../../components/Hreflang";
  *   - 241217_unchinkaitei_guidebook.pdf — the same price + saving lines as above (Hakata–Kagoshima-Chuo
  *     ¥11,420 ▲¥530; Hakata–Nagasaki ¥4,500 ▲¥1,990; Hakata–Yufuin ¥5,600 ▲¥530).
  *
+ * Re-read on 16 December 2026 (task-jtk-20261216-R01):
+ *
+ *   - railpass.html — same prices (All 3/5/7 days ¥22,000/¥24,000/¥26,000, child ¥11,000/¥12,000/
+ *     ¥13,000; Northern 3/5 days ¥15,000/¥17,000, child ¥7,500/¥8,500; Southern 3 days ¥12,000, child
+ *     ¥6,000), consecutive days. Northern: "Kumamoto/Misumi and the area north of Oita"; Southern:
+ *     "Kumamoto and the area south of Oita"; All "including Shimonoseki". Shinkansen Kokura–Hakata not
+ *     covered by any version. Free reservations at Midori-no-madoguchi or reserved-seat machines: All
+ *     unlimited, Northern/Southern up to 6 times. KRP Option Ticket on Online Booking: ¥1,000 per section
+ *     (Shinkansen, limited express, rapid), ¥1,500 (D&S trains), child half, not counted in the 6.
+ *     Refunds: Online Booking purchases by 23:00 on the first day, 10% charge; passes issued at a JR
+ *     Kyushu counter until the day before the first day, 10%; none from the first day; overseas agency
+ *     vouchers via the agency. Option Ticket not yet received: online before departure, ¥340. Seat tickets
+ *     at the counter: until 2 days before ¥340, from the previous day to departure 30% (min ¥340).
+ *   - english/news — 2024.3.1 "Announcement: the Discontinuation of JR-KYUSHU RAIL PASS (FUKUOKA WIDE)":
+ *     sales ended after 31 March 2024.
+ *   - english/railpass/mobilepass.html — what is sold for that area now: JR KYUSHU MOBILE PASS, FUKUOKA
+ *     WIDE Area, 2 days adult ¥3,500 / child ¥1,750, area "including Mojiko"; unreserved seats on local
+ *     trains and limited expresses only (Sonic to Yukuhashi, Relay Kamome / Midori / Huis Ten Bosch /
+ *     Kasasagi to Tosu, Yufu to Kurume); no Kyushu Shinkansen Hakata–Kurume, no Sanyo Shinkansen
+ *     Kokura–Hakata; sold by LINKTIVITY and the my route app; refund before activation only, ¥440.
+ *     (english/widepass/ now returns 404.)
+ *   - english/pdf/260728_kumamotoearthquake.pdf — fee-free refunds for passes valid 28 Jul – 18 Sep 2026
+ *     only; expired, so not printed.
+ *
  * Nothing here is first-hand, and no Klook price appears.
  * ---------------------------------------------------------------------------
  */
 
-const CHECKED_ISO = "2026-12-09";
+const CHECKED_ISO = "2026-12-16";
 const CHECKED = checkedLabel(CHECKED_ISO);
 const OFFICIAL = "https://www.jrkyushu.co.jp/english/railpass/railpass.html";
 const GUIDEBOOK = "https://www.jrkyushu.co.jp/english/pdf/railpass_guidebook.pdf";
@@ -236,6 +262,105 @@ const seatRows = [
   { pass: "Seats booked ahead on JR Kyushu Rail Pass Online Booking", free: "Not counted in the 6", after: "¥1,000 per section (¥1,500 on design & story trains)", yufuin: "Paid KRP Option Ticket" },
 ];
 
+const MOBILE_PASS = "https://www.jrkyushu.co.jp/english/railpass/mobilepass.html";
+const NEWS = "https://www.jrkyushu.co.jp/english/news/";
+
+/** Table — which pass to buy, the four that rank for "kyushu rail pass". First row is the conclusion. */
+const chooseRows = [
+  {
+    pass: "Verdict",
+    price: "Northern ¥15,000 (3 days) for Fukuoka, Yufuin, Beppu, Nagasaki",
+    days: "3 or 5",
+    ends: "All Kyushu only if Kagoshima-Chuo or Miyazaki is on the route",
+    seats: "6 free seats cover most 3-day trips",
+    fits: "Fukuoka Wide is no longer sold; for 2 days round Fukuoka it is now the ¥3,500 Mobile Pass",
+  },
+  {
+    pass: "All Kyushu Rail Pass",
+    price: "¥22,000 / ¥24,000 / ¥26,000",
+    days: "3 / 5 / 7 consecutive",
+    ends: "Shimonoseki, Kagoshima-Chuo, Miyazaki, Nagasaki; Kyushu Shinkansen Hakata–Kagoshima-Chuo",
+    seats: "Unlimited",
+    fits: "Hakata ⇄ Kagoshima-Chuo, or a week round Kyushu",
+  },
+  {
+    pass: "Northern Kyushu Rail Pass",
+    price: "¥15,000 / ¥17,000",
+    days: "3 / 5 consecutive",
+    ends: "Kumamoto / Misumi in the south, Oita in the east, Nagasaki and Sasebo in the west; Kyushu Shinkansen Hakata–Kumamoto",
+    seats: "Up to 6",
+    fits: "Fukuoka with Nagasaki, Yufuin, Beppu or Kumamoto",
+  },
+  {
+    pass: "Southern Kyushu Rail Pass",
+    price: "¥12,000",
+    days: "3 consecutive",
+    ends: "Kumamoto and Oita in the north, Kagoshima-Chuo and Miyazaki; Kyushu Shinkansen Kumamoto–Kagoshima-Chuo",
+    seats: "Up to 6",
+    fits: "Kumamoto, Kagoshima and Miyazaki without Hakata",
+  },
+  {
+    pass: "JR Kyushu Rail Pass (Fukuoka Wide) → JR Kyushu Mobile Pass, Fukuoka Wide Area",
+    price: "Rail pass discontinued 31 Mar 2024; Mobile Pass ¥3,500",
+    days: "2 consecutive",
+    ends: "Mojiko; limited expresses as far as Yukuhashi, Tosu and Kurume; no shinkansen",
+    seats: "None: unreserved seats only",
+    fits: "Day trips round Fukuoka (Kokura, Mojiko) by local train or unreserved express",
+  },
+];
+
+/** Table — seat reservations and refunds. First row is the conclusion. */
+const seatRefundRows = [
+  {
+    item: "Verdict",
+    where: "Reserve at a JR Kyushu ticket office or seat machine",
+    cost: "Free",
+    limit: "Refund the pass only before you start it: 10% charge",
+  },
+  {
+    item: "Seat reservation in Kyushu",
+    where: "Midori-no-madoguchi ticket office or reserved-seat ticket machine",
+    cost: "Free",
+    limit: "All Kyushu unlimited; Northern and Southern up to 6, then an express ticket per train",
+  },
+  {
+    item: "Seat booked ahead online (KRP Option Ticket)",
+    where: "JR KYUSHU RAIL PASS Online Booking",
+    cost: "¥1,000 per section (shinkansen, limited express, rapid); ¥1,500 on D&S sightseeing trains; children half",
+    limit: "Not counted in the 6; limited seats per train",
+  },
+  {
+    item: "Pass bought on Online Booking",
+    where: "Refund on Online Booking",
+    cost: "10% of the price",
+    limit: "By 23:00 on the first day of use",
+  },
+  {
+    item: "Pass issued at a JR Kyushu counter",
+    where: "The issuing counter",
+    cost: "10% of the price",
+    limit: "Until the day before the first day; no refund from the first day",
+  },
+  {
+    item: "Overseas agency voucher (e.g. Klook)",
+    where: "The agency you bought from",
+    cost: "The agency's terms",
+    limit: "JR Kyushu does not refund these",
+  },
+  {
+    item: "Online seat not yet collected",
+    where: "Online Booking",
+    cost: "¥340",
+    limit: "Before the train departs",
+  },
+  {
+    item: "Seat ticket already collected",
+    where: "Midori-no-madoguchi",
+    cost: "¥340 until 2 days before; 30% (min ¥340) from the day before",
+    limit: "Before the train departs",
+  },
+];
+
 /** Table 2 — JR Kyushu's regular one-way fares, the pass's competition. */
 const fareRows = [
   { route: "Hakata → Kagoshima-Chuo (Kyushu Shinkansen)", regular: "¥11,950", ret: "¥23,900", online: "¥11,200 (Kyushu Net Hayatoku 7)" },
@@ -318,23 +443,23 @@ const coverageRows = [
 const faqItems = [
   {
     q: "How much is the JR Kyushu Rail Pass in 2026?",
-    a: "All Kyushu is ¥22,000 for 3 days, ¥24,000 for 5 and ¥26,000 for 7; the Northern Kyushu pass ¥15,000 for 3 days and ¥17,000 for 5; Southern Kyushu ¥12,000 for 3 days (JR Kyushu, checked 9 December 2026; children 6–11 half). These prices have applied since 1 April 2025 and did not change on 1 October 2026, when only the nationwide Japan Rail Pass rose; JR Kyushu's own Rail Pass Online Booking sells each one for ¥1,000 less.",
+    a: "All Kyushu is ¥22,000 for 3 days, ¥24,000 for 5 and ¥26,000 for 7; the Northern Kyushu pass ¥15,000 for 3 days and ¥17,000 for 5; Southern Kyushu ¥12,000 for 3 days (JR Kyushu, checked 16 December 2026; children 6–11 half; the days run consecutively). These prices have applied since 1 April 2025 and did not change on 1 October 2026, when only the nationwide Japan Rail Pass rose; JR Kyushu's own Rail Pass Online Booking sells each one for ¥1,000 less.",
   },
   {
-    q: "All Kyushu or Northern Kyushu pass — which one?",
-    a: "Buy All Kyushu (from ¥22,000) if the route includes Kagoshima-Chuo or Miyazaki, for example a Hakata ⇄ Kagoshima-Chuo shinkansen return. Buy the Northern Kyushu pass (¥15,000 for 3 days) for Fukuoka, Beppu, Yufuin, Nagasaki, Saga and Kumamoto; it covers the Kyushu Shinkansen only as far as Kumamoto.",
+    q: "Is the JR Northern Kyushu Pass worth it?",
+    a: "Yes for two long returns: Hakata ⇄ Nagasaki plus Hakata ⇄ Yufuin is ¥25,240 at JR Kyushu's regular fares against ¥15,000 for the 3-day Northern Kyushu pass (¥17,000 for 5 days). A single Nagasaki or Yufuin return (¥12,980 or ¥12,260) is cheaper on tickets. The pass covers Kumamoto / Misumi and everything north of Oita, the Kyushu Shinkansen Hakata–Kumamoto and the Nishi-Kyushu Shinkansen, with up to 6 free seat reservations.",
   },
   {
-    q: "Is the JR Kyushu Pass worth it?",
-    a: "Yes for two long returns: Hakata ⇄ Nagasaki plus Hakata ⇄ Yufuin is ¥25,240 at JR Kyushu's regular fares against ¥15,000 for the 3-day Northern pass, and a Hakata ⇄ Kagoshima-Chuo return (¥23,900) beats the ¥22,000 All Kyushu pass by ¥1,900. A single Nagasaki or Yufuin return (¥12,980 or ¥12,260) is cheaper on tickets.",
+    q: "Does the JR Kyushu Rail Pass cover Hakata to Kokura?",
+    a: "Not by shinkansen: the Hakata–Kokura stretch is JR West's Sanyo Shinkansen and no JR Kyushu Rail Pass covers it. The JR Kyushu line between Hakata and Kokura, including the Sonic limited express, is covered by the All Kyushu and Northern Kyushu passes.",
+  },
+  {
+    q: "Can I get a refund on the JR Kyushu Rail Pass?",
+    a: "Only before you start it, less 10%: a pass bought on JR KYUSHU RAIL PASS Online Booking can be refunded there until 23:00 on its first day, and a pass issued at a JR Kyushu counter at that counter until the day before its first day. Vouchers from overseas agencies are refunded by the agency. No refund applies once the pass is in use (JR Kyushu, checked 16 December 2026).",
   },
   {
     q: "Can you ride the Yufuin no Mori with the JR Kyushu Pass?",
     a: "Yes, with the All Kyushu or Northern Kyushu pass; the Southern pass does not cover it. Every seat on the Yufuin no Mori is reserved: the seat is free and unlimited on All Kyushu and uses one of the six free reservations on Northern Kyushu. Without a pass, Hakata to Yufuin costs ¥6,130 one way at JR Kyushu's regular reserved-seat fare.",
-  },
-  {
-    q: "Where do you buy and exchange the JR Kyushu Rail Pass?",
-    a: "Buy it on JR Kyushu's JR KYUSHU RAIL PASS Online Booking (¥1,000 less), as a voucher from overseas agencies JR Kyushu names (including JTB, JALPAK, KKday, Klook and Ctrip), or at a JR Kyushu counter after arrival. Every pass is collected at a designated JR Kyushu counter with the passport: Hakata (7:00–22:00) and the Fukuoka Airport exchange counter (9:00–17:00) handle All Kyushu and Northern passes.",
   },
 ];
 
@@ -482,8 +607,8 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             <p className={styles.verdictText}>
               The <strong>JR Kyushu Rail Pass</strong> costs <strong>¥22,000 / ¥24,000 / ¥26,000</strong> for 3 / 5 /
               7 days of All Kyushu, <strong>¥15,000 / ¥17,000</strong> for 3 / 5 days of the Northern Kyushu pass and{" "}
-              <strong>¥12,000</strong> for 3 days of Southern Kyushu, with children 6–11 at half price (JR Kyushu,
-              checked {CHECKED}). Buy <strong>All Kyushu</strong> if you ride Hakata ⇄ Kagoshima-Chuo and back
+              <strong>¥12,000</strong> for 3 days of Southern Kyushu; the days run consecutively and children 6–11
+              pay half (JR Kyushu, checked {CHECKED}). Buy <strong>All Kyushu</strong> if you ride Hakata ⇄ Kagoshima-Chuo and back
               (¥23,900 on tickets), and the <strong>Northern Kyushu pass</strong> for Fukuoka, Beppu, Yufuin and
               Nagasaki. The prices are unchanged since 1 April 2025 — the 1 October 2026 rise was the nationwide Japan
               Rail Pass only — and JR Kyushu&apos;s own online booking sells each pass for ¥1,000 less.
@@ -640,6 +765,123 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
           </div>
         </section>
 
+        {/* Which pass — the four that rank for "kyushu rail pass" (16 Dec 2026, task jtk-20261216-R01) */}
+        <section className={styles.comparisonSection} id="which-pass">
+          <span className={styles.sectionLabel}>Which pass</span>
+          <h2 className={styles.sectionTitle}>Which JR Kyushu Rail Pass Should I Buy?</h2>
+          <p className={styles.bodyText}>
+            The <strong>Northern Kyushu Pass</strong> (¥15,000 for 3 days) for Fukuoka, Beppu, Yufuin and Nagasaki;{" "}
+            <strong>All Kyushu</strong> (¥22,000 for 3 days) as soon as Kagoshima-Chuo or Miyazaki is on the route —
+            a Hakata ⇄ Kagoshima-Chuo return alone is ¥23,900 on regular tickets. The old JR Kyushu Rail Pass
+            (Fukuoka Wide) is no longer sold: JR Kyushu ended it on 31 March 2024, and the Fukuoka area is now a
+            2-day ¥3,500 Mobile Pass for unreserved seats.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {["Pass", "Adult price", "Days", "Where the area ends", "Free seat reservations", "Best for"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {chooseRows.map((row) => (
+                    <tr key={row.pass}>
+                      <td className={styles.tdProvider}>{row.pass}</td>
+                      <td className={styles.tdPrice}>{row.price}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.ends}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.seats}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.fits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED_ISO} on{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>
+              JR Kyushu&apos;s rail pass page
+            </a>{" "}
+            ({OFFICIAL}),{" "}
+            <a href={MOBILE_PASS} target="_blank" rel="noopener" style={sourceLink}>
+              JR Kyushu Mobile Pass
+            </a>{" "}
+            ({MOBILE_PASS}) and the 1 March 2024 discontinuation notice in{" "}
+            <a href={NEWS} target="_blank" rel="noopener" style={sourceLink}>
+              JR Kyushu news
+            </a>{" "}
+            ({NEWS}). Children 6–11 pay half. The Mobile Pass is shown on a phone at a staffed gate and covers no
+            shinkansen, including Hakata–Kurume.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={jrKyushuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
+              JR Kyushu Rail Pass (All, Northern, Southern) on Klook →
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>Where the nights fall:</strong> a JR Kyushu Rail Pass trip usually sleeps at Hakata, then Beppu
+            on the Sonic or Yufuin no Mori line, and Kagoshima-Chuo at the end of the shinkansen on All Kyushu.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            {(
+              [
+                ["fukuoka", "Fukuoka hotels on Agoda →"],
+                ["beppu", "Beppu hotels on Agoda →"],
+                ["kagoshima", "Kagoshima hotels on Agoda →"],
+              ] as const
+            ).map(([city, label]) => (
+              <a
+                key={city}
+                href={agodaCityUrl(city, "en", "jr-kyushu-rail-pass")}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                data-partner="agoda"
+                data-product-type="hotel"
+                className={styles.pickCta}
+              >
+                {label}
+              </a>
+            ))}
+            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Klook Japan eSIM →
+            </KlookLink>
+          </div>
+        </section>
+
+        <HotelStayBlock
+          city="fukuoka"
+          areas={["hakata", "beppu", "kagoshima"]}
+          heading="Where to stay with a JR Kyushu Rail Pass: Hakata, Beppu, Kagoshima"
+          intro="One Klook hotel search per stop, with Trip.com's list for the same city beside it."
+          mapArea="hakata"
+        />
+
+        {/* Northern Kyushu Pass */}
+        <section className={styles.bodySection} id="northern-kyushu-pass">
+          <span className={styles.sectionLabel}>Northern Kyushu Pass</span>
+          <h2 className={styles.sectionTitle}>Is the JR Northern Kyushu Pass Worth It?</h2>
+          <p className={styles.bodyText}>
+            Yes for two long returns in 3 to 5 days: Hakata ⇄ Nagasaki plus Hakata ⇄ Yufuin is ¥25,240 at JR
+            Kyushu&apos;s regular fares, against ¥15,000 for the 3-day <strong>Northern Kyushu Pass</strong> (¥17,000
+            for 5 days). A single Nagasaki or Yufuin return (¥12,980 or ¥12,260) is cheaper on tickets.
+          </p>
+          <p className={styles.bodyText}>
+            The pass covers JR Kyushu trains from Kumamoto / Misumi northwards and everything north of Oita: the
+            Kyushu Shinkansen Hakata–Kumamoto, the Nishi-Kyushu Shinkansen to Nagasaki, the Sonic to Beppu and Oita
+            and the Yufuin no Mori. It allows up to 6 free seat reservations; Kagoshima-Chuo, Miyazaki and the
+            Nichirin, Ibusuki no Tamatebako, Umisachi Yamasachi and Kirishima expresses are outside it. Like every
+            version it does not cover the shinkansen between Hakata and Kokura. The{" "}
+            <Link href="/guides/attractions/kyushu-5-day-itinerary" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Kyushu 5-day itinerary
+            </Link>{" "}
+            adds up a Northern pass trip day by day.
+          </p>
+        </section>
+
         {/* What changed */}
         <section className={styles.comparisonSection} id="oct-2026-pass">
           <span className={styles.sectionLabel}>2025 and 2026 changes</span>
@@ -720,40 +962,6 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
           </p>
         </section>
 
-        {/* Which pass */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Which pass</span>
-          <h2 className={styles.sectionTitle}>All Kyushu or Northern Kyushu Pass — Which One?</h2>
-          <p className={styles.bodyText}>
-            <strong>All Kyushu</strong> (¥22,000 for 3 days) as soon as Kagoshima-Chuo or Miyazaki is on the route —
-            a Hakata ⇄ Kagoshima-Chuo return alone is ¥23,900 on regular tickets. The <strong>Northern Kyushu
-            pass</strong> (¥15,000 for 3 days) for Fukuoka, Beppu, Yufuin and Nagasaki: a 3-day trip that adds a
-            Nagasaki return to Yufuin and Beppu costs ¥26,020 at regular fares.
-          </p>
-          <p className={styles.bodyText}>
-            In detail: <strong>Northern Kyushu</strong> if your trip is Fukuoka plus Nagasaki, Yufuin, Beppu, Saga or Kumamoto.{" "}
-            <strong>All Kyushu</strong> if Kagoshima or Miyazaki is on the route, or if you need 7 days.{" "}
-            <strong>Southern Kyushu</strong> only if you start in Kumamoto or Kagoshima and stay south: it does not
-            reach Hakata, and it covers only a few limited expresses.
-          </p>
-          <p className={styles.bodyText}>
-            The line between the two smaller passes is Kumamoto. North of it — including the Kamome to Nagasaki and the
-            Yufuin no Mori — is Northern. South of it — the shinkansen to Kagoshima-Chuo — is Southern. Riding Hakata
-            to Kagoshima in one go needs All Kyushu.
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={jrKyushuRailPass.url} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
-              JR Kyushu Rail Pass (All, Northern, Southern) →
-            </KlookLink>
-            <KlookLink href={yufuinBeppuNoMoriTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Yufuin &amp; Beppu day tour from Fukuoka →
-            </KlookLink>
-            <KlookLink href={klookEsim.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
-              Klook Japan eSIM →
-            </KlookLink>
-          </div>
-        </section>
-
         {/* Break-even */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Break-even</span>
@@ -822,8 +1030,9 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             pay half.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>Before you pay,</strong> check two things that are not fares. JR Kyushu refunds an unused pass
-            less 10% only before its first day, and the days run consecutively from that start — so fix the dates of
+            <strong>Before you pay,</strong> check two things that are not fares. JR Kyushu refunds a pass less 10%
+            only before you start it (<a href="#refunds" style={sourceLink}>deadlines below</a>), and the days run
+            consecutively from that start — so fix the dates of
             your long trips first. And if one leg is a single day trip, JR Kyushu&apos;s own online tickets (from
             ¥3,400 to Nagasaki) can beat the pass outright.
           </p>
@@ -888,9 +1097,14 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
         {/* Shinkansen */}
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Shinkansen</span>
-          <h2 className={styles.sectionTitle}>Does It Cover the Nishi-Kyushu Shinkansen?</h2>
+          <h2 className={styles.sectionTitle}>Does the JR Kyushu Rail Pass Cover Hakata to Kokura?</h2>
           <p className={styles.bodyText}>
-            Yes, on the All Kyushu and Northern Kyushu passes: the Nishi-Kyushu Shinkansen Kamome from Takeo-Onsen to
+            Not by shinkansen. The Hakata–Kokura stretch is JR West&apos;s Sanyo Shinkansen and no JR Kyushu Rail
+            Pass covers it; the JR Kyushu line between the two, including the Sonic limited express, is covered by
+            the All Kyushu and Northern Kyushu passes, and Kokura station exchanges both.
+          </p>
+          <p className={styles.bodyText}>
+            The Nishi-Kyushu Shinkansen is covered on the All Kyushu and Northern Kyushu passes: the Kamome from Takeo-Onsen to
             Nagasaki and the Relay Kamome limited express from Hakata to Takeo-Onsen are both covered, and a Relay
             Kamome plus Kamome booking counts as one seat reservation. The Southern pass does not cover it.
           </p>
@@ -899,8 +1113,12 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             Hakata–Kumamoto and Southern covers Kumamoto–Kagoshima-Chuo only.
           </p>
           <p className={styles.bodyText}>
-            No version covers the <strong>Sanyo Shinkansen between Hakata and Kokura</strong>, which belongs to JR
-            West, so arriving from Osaka or Hiroshima by shinkansen means a separate ticket as far as Hakata. If most
+            Because the <strong>Sanyo Shinkansen between Hakata and Kokura</strong> belongs to JR West, arriving
+            from Osaka or Hiroshima by shinkansen means a separate ticket as far as Hakata (the{" "}
+            <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Osaka to Hiroshima shinkansen
+            </Link>{" "}
+            guide has the fares on that line). If most
             of your trip is on Honshu, compare the{" "}
             <Link href="/guides/transport/jr-pass-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
               nationwide JR Pass
@@ -957,6 +1175,53 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
             reserved-seat ticket machine in Kyushu. The Yufuin no Mori is the train to book first: JR Kyushu puts its
             seats on sale one month ahead at 10:00 (read on JR Kyushu&apos;s site on 7 November 2026 for our Kyushu
             itinerary).
+          </p>
+        </section>
+
+        {/* Refunds and paid seats (16 Dec 2026, task jtk-20261216-R01) */}
+        <section className={styles.comparisonSection} id="refunds">
+          <span className={styles.sectionLabel}>Seats and refunds</span>
+          <h2 className={styles.sectionTitle}>Can I Get a Refund on the JR Kyushu Rail Pass?</h2>
+          <p className={styles.bodyText}>
+            Only before you start it, less a 10% charge: a pass bought on JR KYUSHU RAIL PASS Online Booking until
+            23:00 on its first day, a pass issued at a JR Kyushu counter until the day before its first day. Seat
+            reservations are free at a JR Kyushu ticket office or machine; booked ahead online they cost ¥1,000 per
+            section, or ¥1,500 on a sightseeing (D&amp;S) train.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <caption style={{ captionSide: "top", textAlign: "left", fontWeight: 600, padding: "0.5rem 0" }}>
+                  Seat reservations and refunds
+                </caption>
+                <thead>
+                  <tr>
+                    {["", "Where", "Cost or fee", "Limit or deadline"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {seatRefundRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.where}</td>
+                      <td className={styles.tdPrice}>{row.cost}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.limit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            Last checked: {CHECKED_ISO} on{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>
+              JR Kyushu&apos;s rail pass page
+            </a>{" "}
+            ({OFFICIAL}), sections &ldquo;Seat Reservations&rdquo; and &ldquo;Regarding Refunds&rdquo;. A full train
+            is not a reason for a refund. The Fukuoka-area Mobile Pass refunds only before it is activated, for ¥440
+            ({MOBILE_PASS}).
           </p>
         </section>
 

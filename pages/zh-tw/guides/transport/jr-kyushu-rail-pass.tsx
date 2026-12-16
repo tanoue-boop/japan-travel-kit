@@ -35,6 +35,8 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import HotelStayBlock from "../../../../components/HotelStayBlock";
+import { agodaCityUrl } from "../../../../lib/agoda-links";
 
 // Traditional Chinese edition of /guides/transport/jr-kyushu-rail-pass, as of 2026-12-06 (task
 // jtk-20261206-TR03). Same sections, tables, FAQ (5) and Klook CTAs as the English page, in the
@@ -49,6 +51,9 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 // Re-synced with the English page on 2026-12-09 (task jtk-20261209-R02): new title/H1/description,
 // price table by 3/5/7 days, area, break-even and exchange-counter tables, "which one" CTA row and
 // FAQ; prices checked 9 Dec 2026.
+// Re-synced on 2026-12-16 (task jtk-20261216-R01): "which pass" table (incl. the discontinued
+// Fukuoka Wide pass → JR Kyushu Mobile Pass), Northern pass and Hakata–Kokura question H2s,
+// seat reservations and refunds table, FAQ swapped to the same 5 questions as English.
 
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/transport/jr-kyushu-rail-pass";
@@ -56,7 +61,7 @@ const TITLE = "JR九州鐵路周遊券 2026：全九州版、北部九州版、�
 const DESC =
   "JR九州鐵路周遊券2026：全九州3/5/7天¥22,000–¥26,000、北部九州¥15,000/¥17,000、南部九州¥12,000，選哪種、划算嗎？";
 
-const CHECKED_ISO = "2026-12-09";
+const CHECKED_ISO = "2026-12-16";
 const CHECKED = dateLabel(CHECKED_ISO, LOCALE);
 const OFFICIAL = "https://www.jrkyushu.co.jp/english/railpass/railpass.html";
 const GUIDEBOOK = "https://www.jrkyushu.co.jp/english/pdf/railpass_guidebook.pdf";
@@ -183,6 +188,105 @@ const seatRows = [
   { pass: "在 JR 九州鐵路周遊券線上購票預先劃的座位", free: "不計入 6 次", after: "每區間 ¥1,000（D&S 列車 ¥1,500）", yufuin: "付費 KRP Option Ticket" },
 ];
 
+const MOBILE_PASS = "https://www.jrkyushu.co.jp/english/railpass/mobilepass.html";
+const NEWS = "https://www.jrkyushu.co.jp/english/news/";
+
+/** 表：該買哪一種（搜尋「九州周遊券」會出現的 4 種）。第一列是結論。 */
+const chooseRows = [
+  {
+    pass: "建議",
+    price: "福岡、由布院、別府、長崎買北部九州版 ¥15,000（3 天）",
+    days: "3 或 5",
+    ends: "路線有鹿兒島中央或宮崎時才需要全九州版",
+    seats: "6 次免費劃位足夠大多數 3 天行程",
+    fits: "福岡廣域版已停售；福岡周邊 2 天現在是 ¥3,500 的 Mobile Pass",
+  },
+  {
+    pass: "全九州版",
+    price: "¥22,000 / ¥24,000 / ¥26,000",
+    days: "連續 3 / 5 / 7 天",
+    ends: "下關、鹿兒島中央、宮崎、長崎；九州新幹線博多–鹿兒島中央",
+    seats: "不限次數",
+    fits: "博多 ⇄ 鹿兒島中央，或環九州一週",
+  },
+  {
+    pass: "北部九州版",
+    price: "¥15,000 / ¥17,000",
+    days: "連續 3 / 5 天",
+    ends: "南至熊本／三角，東至大分，西至長崎與佐世保；九州新幹線博多–熊本",
+    seats: "最多 6 次",
+    fits: "福岡加上長崎、由布院、別府或熊本",
+  },
+  {
+    pass: "南部九州版",
+    price: "¥12,000",
+    days: "連續 3 天",
+    ends: "北至熊本與大分，鹿兒島中央與宮崎；九州新幹線熊本–鹿兒島中央",
+    seats: "最多 6 次",
+    fits: "不經博多的熊本、鹿兒島與宮崎",
+  },
+  {
+    pass: "JR九州鐵路周遊券（福岡廣域版）→ JR KYUSHU MOBILE PASS 福岡廣域",
+    price: "周遊券 2024 年 3 月 31 日停售；Mobile Pass ¥3,500",
+    days: "連續 2 天",
+    ends: "門司港；特急可搭到行橋、鳥栖與久留米；不含新幹線",
+    seats: "無：只能坐自由席",
+    fits: "以普通列車或特急自由席遊福岡周邊（小倉、門司港）",
+  },
+];
+
+/** 表：劃位與退款。第一列是結論。 */
+const seatRefundRows = [
+  {
+    item: "建議",
+    where: "在 JR 九州售票櫃檯或售票機劃位",
+    cost: "免費",
+    limit: "周遊券只能在開始使用前退款：扣 10%",
+  },
+  {
+    item: "在九州劃位",
+    where: "Midori-no-madoguchi 售票櫃檯或指定席售票機",
+    cost: "免費",
+    limit: "全九州版不限次數；北部九州版與南部九州版最多 6 次，之後每班列車另購特急券",
+  },
+  {
+    item: "線上預先劃位（KRP Option Ticket）",
+    where: "JR KYUSHU RAIL PASS Online Booking",
+    cost: "每區間 ¥1,000（新幹線、特急、快速）；D&S 觀光列車 ¥1,500；兒童半價",
+    limit: "不計入 6 次；每班列車座位有限",
+  },
+  {
+    item: "在線上購票網站購買的周遊券",
+    where: "在線上購票網站申請退款",
+    cost: "票價的 10%",
+    limit: "使用首日 23:00 前",
+  },
+  {
+    item: "在 JR 九州櫃檯開立的周遊券",
+    where: "原開立櫃檯",
+    cost: "票價的 10%",
+    limit: "使用首日的前一天為止；首日起不退款",
+  },
+  {
+    item: "海外旅行社兌換券（例如 Klook）",
+    where: "原購買的旅行社",
+    cost: "依旅行社規定",
+    limit: "JR 九州不受理退款",
+  },
+  {
+    item: "線上劃位、尚未取票",
+    where: "線上購票網站",
+    cost: "¥340",
+    limit: "列車出發前",
+  },
+  {
+    item: "已取票的指定席券",
+    where: "Midori-no-madoguchi",
+    cost: "出發 2 天前為止 ¥340；前一天起 30%（最低 ¥340）",
+    limit: "列車出發前",
+  },
+];
+
 /** 表 2：JR 九州一般單程票價，也就是周遊券的比較對象。 */
 const fareRows = [
   { route: "博多 → 鹿兒島中央（九州新幹線）", regular: "¥11,950", ret: "¥23,900", online: "¥11,200（Kyushu Net Hayatoku 7）" },
@@ -265,23 +369,23 @@ const coverageRows = [
 const faqItems: FaqItem[] = [
   {
     q: "2026 年 JR九州鐵路周遊券多少錢？",
-    a: "全九州版 3 天 ¥22,000、5 天 ¥24,000、7 天 ¥26,000；北部九州版 3 天 ¥15,000、5 天 ¥17,000；南部九州版 3 天 ¥12,000（JR 九州，2026 年 12 月 9 日確認；6 至 11 歲兒童半價）。這些價格自 2025 年 4 月 1 日起適用，2026 年 10 月 1 日並未變動，當時調漲的只有全國版 Japan Rail Pass；JR 九州自己的鐵路周遊券線上購票每種都便宜 ¥1,000。",
+    a: "全九州版 3 天 ¥22,000、5 天 ¥24,000、7 天 ¥26,000；北部九州版 3 天 ¥15,000、5 天 ¥17,000；南部九州版 3 天 ¥12,000（JR 九州，2026 年 12 月 16 日確認；6 至 11 歲兒童半價；天數連續計算）。這些價格自 2025 年 4 月 1 日起適用，2026 年 10 月 1 日並未變動，當時調漲的只有全國版 Japan Rail Pass；JR 九州自己的鐵路周遊券線上購票每種都便宜 ¥1,000。",
   },
   {
-    q: "全九州版還是北部九州版，該選哪一種？",
-    a: "路線包含鹿兒島中央或宮崎（例如博多 ⇄ 鹿兒島中央新幹線來回）就買全九州版（¥22,000 起）。福岡、別府、由布院、長崎、佐賀與熊本買北部九州版（3 天 ¥15,000）；它的九州新幹線只到熊本。",
+    q: "JR 北部九州版周遊券划算嗎？",
+    a: "有兩趟長途往返就划算：博多 ⇄ 長崎加上博多 ⇄ 由布院，依 JR 九州一般票價為 ¥25,240，北部九州版 3 天為 ¥15,000（5 天 ¥17,000）。只有一趟長崎或由布院來回（¥12,980 或 ¥12,260）時，單獨購票比較便宜。北部九州版適用熊本／三角與大分以北的地區、九州新幹線博多–熊本與西九州新幹線，最多可免費劃位 6 次。",
   },
   {
-    q: "JR九州周遊券划算嗎？",
-    a: "有兩趟長途往返就划算：博多 ⇄ 長崎加上博多 ⇄ 由布院，依 JR 九州一般票價為 ¥25,240，北部九州版 3 天為 ¥15,000；博多 ⇄ 鹿兒島中央來回（¥23,900）也比 ¥22,000 的全九州版多 ¥1,900。只有一趟長崎或由布院來回（¥12,980 或 ¥12,260）時，單獨購票比較便宜。",
+    q: "JR九州鐵路周遊券可以搭博多到小倉嗎？",
+    a: "新幹線不行：博多–小倉是 JR 西日本的山陽新幹線，任何一種 JR九州鐵路周遊券都不適用。博多與小倉之間的 JR 九州在來線（包括音速號特急）則可用全九州版與北部九州版搭乘。",
+  },
+  {
+    q: "JR九州鐵路周遊券可以退款嗎？",
+    a: "只能在開始使用前退款，並扣除 10%：在 JR KYUSHU RAIL PASS 線上購票網站購買的周遊券，可在該網站於使用首日 23:00 前申請；在 JR 九州櫃檯開立的周遊券，須在使用首日的前一天以前到原櫃檯辦理。海外旅行社的兌換券由旅行社處理退款。開始使用後一律不退款（JR 九州，2026 年 12 月 16 日確認）。",
   },
   {
     q: "JR九州鐵路周遊券可以搭由布院之森嗎？",
     a: "可以，全九州版與北部九州版都能搭，南部九州版不適用。由布院之森全車指定席：全九州版可免費不限次數劃位，北部九州版則會使用 6 次免費劃位額度中的 1 次。不用周遊券的話，博多到由布院依 JR 九州一般指定席票價單程 ¥6,130。",
-  },
-  {
-    q: "JR九州鐵路周遊券在哪裡買、在哪裡兌換？",
-    a: "可在 JR 九州的 JR KYUSHU RAIL PASS 線上購票（便宜 ¥1,000）、向 JR 九州列出的海外旅行社購買兌換券（包括 JTB、JALPAK、KKday、Klook 與 Ctrip），或抵達後在 JR 九州櫃檯購買。每一種都要帶護照到 JR 九州指定櫃檯領取：博多（7:00–22:00）與福岡機場兌換櫃檯（9:00–17:00）可辦理全九州版與北部九州版。",
   },
 ];
 
@@ -442,7 +546,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>JR九州鐵路周遊券</strong>（JR Kyushu Rail Pass）全九州版 3 / 5 / 7 天 <strong>¥22,000 / ¥24,000 / ¥26,000</strong>，北部九州版 3 / 5 天 <strong>¥15,000 / ¥17,000</strong>，南部九州版 3 天 <strong>¥12,000</strong>，6 至 11 歲兒童半價（JR 九州，{CHECKED}確認）。搭博多 ⇄ 鹿兒島中央來回（單獨購票 ¥23,900）就買<strong>全九州版</strong>；福岡、別府、由布院與長崎則買<strong>北部九州版</strong>。價格自 2025 年 4 月 1 日起未變，2026 年 10 月 1 日調漲的只有全國版 Japan Rail Pass；透過 JR 九州官網購買，每種周遊券都便宜 ¥1,000。
+              <strong>JR九州鐵路周遊券</strong>（JR Kyushu Rail Pass）全九州版 3 / 5 / 7 天 <strong>¥22,000 / ¥24,000 / ¥26,000</strong>，北部九州版 3 / 5 天 <strong>¥15,000 / ¥17,000</strong>，南部九州版 3 天 <strong>¥12,000</strong>；天數連續計算，6 至 11 歲兒童半價（JR 九州，{CHECKED}確認）。搭博多 ⇄ 鹿兒島中央來回（單獨購票 ¥23,900）就買<strong>全九州版</strong>；福岡、別府、由布院與長崎則買<strong>北部九州版</strong>。價格自 2025 年 4 月 1 日起未變，2026 年 10 月 1 日調漲的只有全國版 Japan Rail Pass；透過 JR 九州官網購買，每種周遊券都便宜 ¥1,000。
             </p>
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
               <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn} style={{ flex: "1 1 200px" }}>
@@ -531,6 +635,81 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           </div>
         </section>
 
+        <section className={styles.comparisonSection} id="which-pass">
+          <span className={styles.sectionLabel}>選哪一種</span>
+          <h2 className={styles.sectionTitle}>JR九州鐵路周遊券該買哪一種？</h2>
+          <p className={styles.bodyText}>
+            福岡、別府、由布院與長崎買<strong>北部九州版</strong>（3 天 ¥15,000）；只要路線有鹿兒島中央或宮崎，就買<strong>全九州版</strong>（3 天 ¥22,000），光是博多 ⇄ 鹿兒島中央來回，單獨購票就要 ¥23,900。舊的 JR九州鐵路周遊券（福岡廣域版）已不再販售：JR 九州在 2024 年 3 月 31 日結束販售，福岡地區現在改為 2 天 ¥3,500、只能坐自由席的 Mobile Pass。
+          </p>
+          <Table head={["周遊券", "成人價格", "天數", "適用範圍的端點", "免費劃位", "適合"]}>
+            {chooseRows.map((row) => (
+              <tr key={row.pass}>
+                <td className={styles.tdProvider}>{row.pass}</td>
+                <td className={styles.tdPrice}>{row.price}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.days}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.ends}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.seats}</td>
+                <td style={{ fontSize: "0.85rem" }}>{row.fits}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className={styles.bodyText} style={muted}>
+            最後確認：{CHECKED_ISO}，依{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>JR 九州周遊券頁面</a>（{OFFICIAL}）、<a href={MOBILE_PASS} target="_blank" rel="noopener" style={sourceLink}>JR KYUSHU MOBILE PASS</a>（{MOBILE_PASS}）與 <a href={NEWS} target="_blank" rel="noopener" style={sourceLink}>JR 九州最新消息</a>中 2024 年 3 月 1 日的停售公告（{NEWS}）。6 至 11 歲兒童半價。Mobile Pass 須在有人剪票口出示手機畫面，不能搭任何新幹線（包括博多–久留米）。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
+              在 Klook 查看 JR九州鐵路周遊券（全九州版、北部九州版、南部九州版）→
+            </KlookLink>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>住宿安排：</strong>使用 JR九州鐵路周遊券的行程通常住博多，接著住音速號或由布院之森沿線的別府，全九州版則在新幹線終點鹿兒島中央過夜。
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.5rem" }}>
+            {(
+              [
+                ["fukuoka", "Agoda 福岡飯店 →"],
+                ["beppu", "Agoda 別府飯店 →"],
+                ["kagoshima", "Agoda 鹿兒島飯店 →"],
+              ] as const
+            ).map(([city, label]) => (
+              <a
+                key={city}
+                href={agodaCityUrl(city, LOCALE, "zh-tw-jr-kyushu-rail-pass")}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                data-partner="agoda"
+                data-product-type="hotel"
+                className={styles.pickCta}
+              >
+                {label}
+              </a>
+            ))}
+            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              Klook 日本 eSIM →
+            </KlookLink>
+          </div>
+        </section>
+
+        <HotelStayBlock
+          city="fukuoka"
+          areas={["hakata", "beppu", "kagoshima"]}
+          heading="使用 JR九州鐵路周遊券住哪裡：博多、別府、鹿兒島"
+          intro="每一站各有 Agoda 與 Klook 的飯店搜尋，旁邊附上同一城市的 Trip.com 飯店列表。"
+          mapArea="hakata"
+        />
+
+        <section className={styles.bodySection} id="northern-kyushu-pass">
+          <span className={styles.sectionLabel}>北部九州版</span>
+          <h2 className={styles.sectionTitle}>JR 北部九州版周遊券划算嗎？</h2>
+          <p className={styles.bodyText}>
+            3 至 5 天內有兩趟長途往返就划算：博多 ⇄ 長崎加上博多 ⇄ 由布院，依 JR 九州一般票價為 ¥25,240，<strong>北部九州版</strong> 3 天為 ¥15,000（5 天 ¥17,000）。只有一趟長崎或由布院來回（¥12,980 或 ¥12,260）時，單獨購票比較便宜。
+          </p>
+          <p className={styles.bodyText}>
+            北部九州版適用熊本／三角以北與大分以北的 JR 九州列車：九州新幹線博多–熊本、往長崎的西九州新幹線、往別府與大分的音速號，以及由布院之森。最多可免費劃位 6 次；鹿兒島中央、宮崎，以及日輪號、指宿之玉手箱、海幸山幸與霧島號特急都不在範圍內。和其他版本一樣，不能搭博多–小倉的新幹線。<Link href="/guides/attractions/kyushu-5-day-itinerary" hrefLang="en" style={linkStyle}>九州 5 天行程（英文）</Link>逐日試算了北部九州版的行程。
+          </p>
+        </section>
+
         <section className={styles.comparisonSection} id="oct-2026-pass">
           <span className={styles.sectionLabel}>2025 與 2026 年的變更</span>
           <h2 className={styles.sectionTitle}>JR九州鐵路周遊券在 2026 年 10 月 1 日有變動嗎？</h2>
@@ -568,31 +747,6 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           </p>
         </section>
 
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>選哪一種</span>
-          <h2 className={styles.sectionTitle}>全九州版還是北部九州版：該選哪一種？</h2>
-          <p className={styles.bodyText}>
-            只要路線有鹿兒島中央或宮崎，就選<strong>全九州版</strong>（3 天 ¥22,000），光是博多 ⇄ 鹿兒島中央來回，單獨購票就要 ¥23,900。福岡、別府、由布院與長崎選<strong>北部九州版</strong>（3 天 ¥15,000）：在由布院與別府之外再加長崎來回的 3 天行程，依一般票價為 ¥26,020。
-          </p>
-          <p className={styles.bodyText}>
-            具體來說：行程是福岡加上長崎、由布院、別府、佐賀或熊本，選<strong>北部九州版</strong>；路線有鹿兒島或宮崎，或需要 7 天，選<strong>全九州版</strong>；只有從熊本或鹿兒島出發、只在南部移動時才選<strong>南部九州版</strong>，這款周遊券不能搭到博多，可搭的特急也只有少數。
-          </p>
-          <p className={styles.bodyText}>
-            北部九州版與南部九州版以熊本為界。熊本以北，包括往長崎的海鷗號與由布院之森，屬於北部九州版；熊本以南，也就是往鹿兒島中央的新幹線，屬於南部九州版。從博多一路搭到鹿兒島需要全九州版。
-          </p>
-          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
-            <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
-              JR九州鐵路周遊券（全九州版、北部九州版、南部九州版）→
-            </KlookLink>
-            <KlookLink href={YUFUIN_TOUR_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              福岡出發由布院、別府一日遊 →
-            </KlookLink>
-            <KlookLink href={ESIM_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
-              Klook 日本 eSIM →
-            </KlookLink>
-          </div>
-        </section>
-
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>是否划算</span>
           <h2 className={styles.sectionTitle}>JR九州周遊券划算嗎？</h2>
@@ -628,7 +782,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
             計算，該指南列出每種線上車票相對於一般期間成人一般指定席票價的優惠金額。線上票價有張數限制，部分須在 3 天或 7 天前購買。兒童半價。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            <strong>付款之前，</strong>先確認兩件票價以外的事。未使用的周遊券僅能在使用首日前申請退款，JR 九州會扣除 10% 後退還，而且天數從開始日起連續計算，所以請先決定長程移動的日期。另外，如果某一段只是一趟一日遊，JR 九州官網的優惠車票（到長崎 ¥3,400 起）可能比周遊券更便宜。
+            <strong>付款之前，</strong>先確認兩件票價以外的事。周遊券只能在開始使用前退款，JR 九州會扣除 10% 後退還（<a href="#refunds" style={sourceLink}>期限見下方</a>），而且天數從開始日起連續計算，所以請先決定長程移動的日期。另外，如果某一段只是一趟一日遊，JR 九州官網的優惠車票（到長崎 ¥3,400 起）可能比周遊券更便宜。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.verdictBtn}>
@@ -669,15 +823,18 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>新幹線</span>
-          <h2 className={styles.sectionTitle}>可以搭西九州新幹線嗎？</h2>
+          <h2 className={styles.sectionTitle}>JR九州鐵路周遊券可以搭博多到小倉嗎？</h2>
           <p className={styles.bodyText}>
-            全九州版與北部九州版可以：武雄溫泉–長崎的西九州新幹線海鷗號，以及博多–武雄溫泉的接力海鷗號特急都包括在內，接力海鷗號加海鷗號一起劃位只算 1 次指定席。南部九州版不適用。
+            新幹線不行。博多–小倉是 JR 西日本的山陽新幹線，任何一種 JR九州鐵路周遊券都不適用；兩站之間的 JR 九州在來線（包括音速號特急）則可用全九州版與北部九州版搭乘，小倉站也能兌換這兩種周遊券。
+          </p>
+          <p className={styles.bodyText}>
+            西九州新幹線方面，全九州版與北部九州版可以搭：武雄溫泉–長崎的西九州新幹線海鷗號，以及博多–武雄溫泉的接力海鷗號特急都包括在內，接力海鷗號加海鷗號一起劃位只算 1 次指定席。南部九州版不適用。
           </p>
           <p className={styles.bodyText}>
             九州新幹線方面，全九州版可搭博多–鹿兒島中央全線，北部九州版限博多–熊本，南部九州版只限熊本–鹿兒島中央。
           </p>
           <p className={styles.bodyText}>
-            三種周遊券都不能搭乘 JR 西日本營運的<strong>山陽新幹線博多–小倉區間</strong>，因此從大阪或廣島搭新幹線過來，到博多為止要另外買票。如果行程大多在本州，可以比較 7 天 ¥53,000 起的{" "}
+            由於<strong>山陽新幹線博多–小倉區間</strong>屬於 JR 西日本，從大阪或廣島搭新幹線過來，到博多為止要另外買票（該路線的票價請看<Link href="/guides/transport/osaka-to-hiroshima-shinkansen" hrefLang="en" style={linkStyle}>大阪到廣島新幹線攻略（英文）</Link>）。如果行程大多在本州，可以比較 7 天 ¥53,000 起的{" "}
             <Link href="/guides/transport/jr-pass-guide" hrefLang="en" style={linkStyle}>全國版 JR Pass（英文）</Link>
             。
           </p>
@@ -704,6 +861,44 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           <p className={styles.bodyText} style={muted}>
             最後確認：{CHECKED_ISO}，依{" "}
             <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>JR 九州周遊券頁面</a>（{OFFICIAL}）。免費指定席可在九州的 JR 九州售票櫃檯（Midori-no-madoguchi）或指定席售票機劃位。最該先劃位的是由布院之森：JR 九州在 1 個月前的 10:00 開放座位購票（為撰寫九州行程攻略，於 2026 年 11 月 7 日在 JR 九州網站確認）。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection} id="refunds">
+          <span className={styles.sectionLabel}>劃位與退款</span>
+          <h2 className={styles.sectionTitle}>JR九州鐵路周遊券可以退款嗎？</h2>
+          <p className={styles.bodyText}>
+            只能在開始使用前退款，並扣除 10%：在 JR KYUSHU RAIL PASS 線上購票網站購買的周遊券可在使用首日 23:00 前申請，在 JR 九州櫃檯開立的周遊券須在使用首日的前一天以前辦理。在 JR 九州售票櫃檯或售票機劃位免費；在線上預先劃位每區間 ¥1,000，觀光列車（D&amp;S 列車）為 ¥1,500。
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <caption style={{ captionSide: "top", textAlign: "left", fontWeight: 600, padding: "0.5rem 0" }}>
+                  劃位與退款
+                </caption>
+                <thead>
+                  <tr>
+                    {["", "辦理地點", "費用／手續費", "限制／期限"].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {seatRefundRows.map((row) => (
+                    <tr key={row.item}>
+                      <td className={styles.tdProvider}>{row.item}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.where}</td>
+                      <td className={styles.tdPrice}>{row.cost}</td>
+                      <td style={{ fontSize: "0.85rem" }}>{row.limit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={muted}>
+            最後確認：{CHECKED_ISO}，依{" "}
+            <a href={OFFICIAL} target="_blank" rel="noopener" style={sourceLink}>JR 九州周遊券頁面</a>（{OFFICIAL}）的「Seat Reservations」與「Regarding Refunds」。列車客滿不構成退款理由。福岡地區的 Mobile Pass 只能在啟用前退款，手續費 ¥440（{MOBILE_PASS}）。
           </p>
         </section>
 
