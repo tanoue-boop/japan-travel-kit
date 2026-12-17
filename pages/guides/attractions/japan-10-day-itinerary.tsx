@@ -2440,6 +2440,8 @@ export default function Japan10DayItineraryPage({ updated }: { updated: PageUpda
             Shirakawa-go bus &mdash; are in our{" "}
             <Link href="/guides/attractions/kanazawa-2-day-itinerary">Kanazawa 2 day itinerary</Link>, and
             the train in our <Link href="/guides/transport/tokyo-to-kanazawa">Tokyo to Kanazawa shinkansen guide</Link>.
+            Flying in and out of Kansai instead, with Kanazawa as a side trip? Compare the 7-day{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (¥19,000).
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={kanazawaHotels.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

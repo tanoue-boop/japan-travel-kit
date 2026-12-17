@@ -563,7 +563,10 @@ export default function HokurikuWinterItineraryPage({ updated }: { updated: Page
             the airport trains — as worked through in the{" "}
             <Link href="/guides/transport/hokuriku-arch-pass">Hokuriku Arch Pass</Link> guide. A plain Tokyo ⇄ Osaka
             round trip through Kanazawa both ways is ¥42,960 on single tickets, and there the 7-day{" "}
-            <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> saves ¥7,960.
+            <Link href="/guides/transport/hokuriku-arch-pass">JR Hokuriku Arch Pass</Link> saves ¥7,960. Doing the
+            Kanazawa and Shirakawa-go days as a loop from Osaka or Kyoto instead, without Tokyo? That is the{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (¥19,000, 7
+            days; THUNDERBIRD and Hokuriku Shinkansen, not the Shirakawa-go bus).
           </p>
           <SimpleTable
             head={["Trip", "Single tickets", "With the pass", "Verdict"]}

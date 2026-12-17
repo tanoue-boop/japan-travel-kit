@@ -78,10 +78,12 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText}>
             The <strong>Hokuriku Arch Pass costs ¥35,000 for 7 days</strong> and covers Tokyo → Kanazawa → Osaka on
             the Hokuriku Shinkansen and the THUNDERBIRD, with reserved seats. The{" "}
-            <strong>Kansai-Hokuriku Area Pass costs ¥19,000 for 7 days</strong> and covers Kansai Airport, Osaka and
-            Kyoto to Kanazawa and Toyama, but not Tokyo. The{" "}
             <strong>Hokuriku Area Pass costs ¥7,000 for 4 days</strong> and covers only non-reserved seats inside
-            Fukui, Ishikawa and Toyama.
+            Fukui, Ishikawa and Toyama. Flying into Kansai and coming back to Osaka or Kyoto, without Tokyo? That
+            trip fits JR West&apos;s ¥19,000 7-day pass better: its trains, seat-reservation limit and break-even are
+            on our{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass" style={linkStyle}>Kansai Hokuriku Area Pass</Link>{" "}
+            page.
           </p>
           <p className={styles.bodyText}>
             Buy the Arch Pass if Tokyo is one end of the trip and Osaka the other. Buy the Kansai-Hokuriku Area Pass
@@ -351,7 +353,7 @@ export default function HokurikuAreaPassPage({ updated }: { updated: PageUpdated
       ]}
       related={[
         { href: "/guides/transport/hokuriku-arch-pass", title: "JR Hokuriku Arch Pass 2026: ¥35,000 Price, Route & Worth It?" },
-        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai-Hokuriku Area Pass 2026: ¥19,000 Price, Map, Worth It" },
+        { href: "/guides/transport/kansai-hokuriku-area-pass", title: "Kansai Hokuriku Area Pass 2026: ¥19,000, Trains & Worth It" },
         { href: "/guides/transport/takayama-hokuriku-area-pass", title: "Takayama-Hokuriku Area Pass 2026: Price & Shirakawa-go Buses" },
         { href: "/guides/transport/tokyo-to-kanazawa", title: "Tokyo to Kanazawa" },
       ]}

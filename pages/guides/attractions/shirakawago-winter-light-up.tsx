@@ -609,7 +609,9 @@ export default function ShirakawagoWinterLightUpPage({ updated }: { updated: Pag
             (2 h 29 min from Tokyo on the Kagayaki) and still finish in Osaka within its 7 days. Flying into Kansai
             instead, compare each{" "}
             <Link href="/guides/transport/hokuriku-area-pass">Hokuriku rail pass</Link> before booking the train to
-            Kanazawa.
+            Kanazawa; a round trip from Osaka or Kyoto is what the{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass">Kansai-Hokuriku Area Pass</Link> (¥19,000, 7
+            days) is for, though the Shirakawa-go bus is extra.
           </p>
         </section>
 

@@ -1245,7 +1245,9 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             in Kyoto and Osaka, the{" "}
             Hokuriku Arch Pass (¥35,000, 7 days) for Tokyo → Kanazawa → Osaka, where our{" "}
             <Link href="/guides/transport/hokuriku-arch-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Hokuriku Arch Pass vs JR Pass</Link>{" "}
-            sums show the regional pass is ¥15,000 cheaper than the official-site JR Pass. If the pass doesn&apos;t pay off for your route, you
+            sums show the regional pass is ¥15,000 cheaper than the official-site JR Pass, and the{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai-Hokuriku Area Pass</Link>{" "}
+            (¥19,000, 7 days) for a Kansai ⇄ Kanazawa week without Tokyo. If the pass doesn&apos;t pay off for your route, you
             have three options — often a mix is best:
           </p>
           <div className={styles.stepsList}>

@@ -1359,7 +1359,12 @@ export default function KansaiAreaPassPage({ updated }: { updated: PageUpdated }
             <Link href="/guides/transport/hokuriku-arch-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               Hokuriku Arch Pass
             </Link>{" "}
-            covers the Thunderbird and the HARUKA as well as the Hokuriku Shinkansen; for Hiroshima, which no Kansai pass reaches, the{" "}
+            covers the Thunderbird and the HARUKA as well as the Hokuriku Shinkansen; for a week from Kansai up to
+            Kanazawa and back, the{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Kansai-Hokuriku Area Pass
+            </Link>{" "}
+            (¥19,000, 7 days) adds the Thunderbird and the Hokuriku Shinkansen to the HARUKA; for Hiroshima, which no Kansai pass reaches, the{" "}
             <Link href="/guides/transport/osaka-to-hiroshima-shinkansen" style={{ color: "var(--text)", fontWeight: 600 }}>
               Osaka to Hiroshima Shinkansen guide
             </Link>{" "}

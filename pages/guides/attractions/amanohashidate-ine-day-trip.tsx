@@ -903,7 +903,9 @@ export default function AmanohashidateIneDayTripPage({ updated }: { updated: Pag
             (¥12,000 for 5 days) names Amanohashidate as a destination, and JR West&apos;s pass map draws the Kyoto Tango
             Railway to it inside the valid area. The 7-day{" "}
             <Link href="/guides/transport/jr-west-all-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>JR-WEST All Area Pass</Link>{" "}
-            (¥26,000) map draws the same Kyoto Tango Railway line to Amanohashidate.
+            (¥26,000) map draws the same Kyoto Tango Railway line to Amanohashidate, and so does the map of the 7-day{" "}
+            <Link href="/guides/transport/kansai-hokuriku-area-pass" style={{ color: "var(--red)", fontWeight: 600 }}>Kansai-Hokuriku Area Pass</Link>{" "}
+            (¥19,000), which also reaches Kanazawa (JR West, checked 17 Dec 2026).
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
