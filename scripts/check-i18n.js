@@ -751,6 +751,15 @@ const SEARCH_TERMS = {
     ko: "삿포로 스키장 당일치기",
     th: "ทัวร์สกีซัปโปโร",
   },
+  // Added 2026-12-18 (TR01): each market's phrasing for a Kumano Kodo tour — 구마노 고도 투어
+  // (Naver / Google Korea), 熊野古道 一日遊 (Taiwan / Hong Kong), 熊野古道 一日游 (Singapore /
+  // Malaysia) and คุมาโนะโคโด (Thailand).
+  "/guides/attractions/kumano-kodo-tour": {
+    "zh-tw": "熊野古道一日遊",
+    "zh-cn": "熊野古道一日游",
+    ko: "구마노 고도 투어",
+    th: "คุมาโนะโคโด",
+  },
   // Added 2026-12-17 (TR02): each market's phrasing for a travel card for Japan — 일본 여행 카드 추천
   // (Naver / Google Korea), 日本旅遊 信用卡 推薦 (Taiwan / Hong Kong), 日本旅游 银行卡 推荐 (Singapore /
   // Malaysia) and บัตรเที่ยวญี่ปุ่น บัตรไหนดี (Thailand).

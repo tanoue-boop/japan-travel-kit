@@ -1345,6 +1345,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ 40 นาที คิโรโระ รุสุทสึ",
     thLabel: "ทัวร์สกีซัปโปโร",
   },
+  // Added 2026-12-18 (task jtk-20261218-TR01): the Kumano Kodo tour (a Klook Kansai day tour with the
+  // Awaji / Koyasan / Kumano Kodo routes was booked on 16 Dec 2026). Titles lead with each market's
+  // phrasing: 구마노 고도 투어 (Naver / Google Korea), 熊野古道 一日遊 (Taiwan / Hong Kong), 熊野古道 一日游
+  // (Singapore / Malaysia) and คุมาโนะโคโด (Thailand).
+  {
+    en: "/guides/attractions/kumano-kodo-tour",
+    zhTw: "/zh-tw/guides/attractions/kumano-kodo-tour",
+    zhTitle: "熊野古道一日遊 2026：大阪出發一日遊與兩天徒步比較、價格",
+    zhLabel: "熊野古道一日遊",
+    zhCn: "/zh-cn/guides/attractions/kumano-kodo-tour",
+    zhCnTitle: "熊野古道一日游 2026：大阪出发一日游与两天徒步怎么选、价格",
+    zhCnLabel: "熊野古道一日游",
+    ko: "/ko/guides/attractions/kumano-kodo-tour",
+    koTitle: "구마노 고도 투어 2026: 오사카 출발 당일 투어와 1박 2일 도보 비교, 가격",
+    koLabel: "구마노 고도 투어",
+    th: "/th/guides/attractions/kumano-kodo-tour",
+    thTitle: "คุมาโนะโคโด 2026: ทัวร์ไปเช้าเย็นกลับจากโอซาก้า หรือเดิน 2 วัน และราคา",
+    thLabel: "คุมาโนะโคโด",
+  },
   // Added 2026-12-17 (task jtk-20261217-TR02): best travel card for Japan (English page 2,778 GSC
   // impressions and 23 clicks in 28 days, the most-shown untranslated page; Wise partner links). Titles
   // lead with each market's search phrasing: 일본 여행 카드 추천 (Naver / Google Korea), 日本旅遊 信用卡
