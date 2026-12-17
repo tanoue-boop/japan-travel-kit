@@ -1122,7 +1122,8 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
           <p className={styles.bodyText}>
             <strong>Cheapest:</strong> the best eSIM for Japan on price is <strong>Simbye</strong>, whose{" "}
             <strong>{planLabel(SHORT_TRIP_PLAN)}</strong> covers a 7-day trip at a gigabyte a day and is the
-            lowest of the seven providers compared here (prices checked {pricesCheckedAt}).{" "}
+            lowest of the seven providers compared here (prices checked {pricesCheckedAt}) — see the{" "}
+            <Link href="/guides/esim/simbye-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>Simbye review and discount code</Link>.{" "}
             <strong>Unlimited:</strong> Simbye&apos;s <strong>{planLabel(SIMBYE_UNLIMITED)}</strong> is the lowest
             unlimited price for a week, and Airalo&apos;s <strong>{planLabel(AIRALO_UNLIMITED)}</strong> is the one
             to tether a laptop to, with no tethering limit stated.{" "}

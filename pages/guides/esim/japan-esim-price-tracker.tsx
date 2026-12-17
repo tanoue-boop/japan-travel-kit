@@ -625,7 +625,9 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
             <a href={SAKURA_ESIM_URL} target="_blank" rel="nofollow noopener noreferrer" className={tools.inlineLink}>
               Sakura Mobile Travel eSIM
             </a>
-            ; every other plan links to its source in the full table below.
+            ; every other plan links to its source in the full table below. Simbye&apos;s price after the{" "}
+            <Link href="/guides/esim/simbye-japan-review" className={tools.inlineLink}>Simbye discount code</Link>{" "}
+            (15% off eSIM plans) is listed plan by plan in the review.
           </p>
         </section>
 

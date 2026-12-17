@@ -451,7 +451,9 @@ export default function JapanEsimTokyoPage({ updated }: { updated: PageUpdated }
             page lists them; povo in yen, tax included (its eSIM is sold as the Osaka eSIM and works anywhere in Japan);
             Klook prices change by date. Official pages: {ext("https://simbye.com/products/esim-japan", "Simbye Japan")} ·{" "}
             {ext(JW_ESIM_SRC, "Japan Wireless eSIM plans")} · {ext(SAKURA_ESIM_URL, "Sakura Mobile eSIM")} ·{" "}
-            {ext(POVO_URL, "povo eSIM")}.
+            {ext(POVO_URL, "povo eSIM")}. What the{" "}
+            <Link href="/guides/esim/simbye-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>Simbye discount code</Link>{" "}
+            covers, and what it does not, is in the Simbye review.
           </p>
 
           <SimbyeOffer />

@@ -654,6 +654,13 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             {klookEsim.ctaLabel}
           </KlookLink>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            The{" "}
+            <Link href="/guides/esim/simbye-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Simbye discount code
+            </Link>{" "}
+            takes 15% off every Simbye eSIM plan; the review lists what it does not cover.
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             Which one to pick is the part the table cannot settle. Simbye is the one that names
             all four Japanese networks — {getProvider("simbye").network} — and its Japan page
             says the eSIM switches to whichever is stronger by itself. Sakura Mobile is the one

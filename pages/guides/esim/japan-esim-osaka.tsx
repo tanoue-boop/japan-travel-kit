@@ -429,7 +429,9 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
             Last checked: {FACTS_CHECKED}. Simbye list prices (15% less with the code below; tracked daily, latest{" "}
             {PRICES_ISO}); Japan Wireless prices in US$ and ¥ as its plan page lists them; povo in yen, tax included;
             Klook prices change by date. Official pages: {ext("https://simbye.com/products/esim-japan", "Simbye Japan")} ·{" "}
-            {ext(JW_ESIM_SRC, "Japan Wireless eSIM plans")} · {ext(POVO_URL, "povo Osaka eSIM")}.
+            {ext(JW_ESIM_SRC, "Japan Wireless eSIM plans")} · {ext(POVO_URL, "povo Osaka eSIM")}. What the{" "}
+            <Link href="/guides/esim/simbye-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>Simbye discount code</Link>{" "}
+            covers, and what it does not, is in the Simbye review.
           </p>
 
           <SimbyeOffer />

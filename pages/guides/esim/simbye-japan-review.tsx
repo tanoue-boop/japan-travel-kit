@@ -20,7 +20,11 @@ import {
   type EsimProviderId,
 } from "../../../lib/esim-prices";
 import { esimLink, SIMBYE_SPECS_CHECKED_AT } from "../../../lib/esim-specs";
-import { simbyeLink, SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT } from "../../../lib/simbye";
+import { simbyeLink, SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, SIMBYE_JAPAN_DISCOUNT_URL } from "../../../lib/simbye";
+import { klookEsim } from "../../../lib/klook-links";
+import KlookLink from "../../../components/KlookLink";
+import JwCouponNote from "../../../components/JwCouponNote";
+import { JW_ESIM_URL, JW_REL } from "../../../lib/japan-wireless";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { esimProductJsonLd } from "../../../lib/esim-picks";
@@ -49,7 +53,53 @@ const FAIR_USE = UNLIMITED_WEEK?.note ?? "2 GB/day at full speed, then unlimited
 const NUMBERS_URL = simbyeLink("/pages/mobile-number");
 
 const priceLabel = (p: EsimPlan | null) => (p ? formatUsd(p.priceUsd) : "—");
+const codeLabel = (p: EsimPlan | null) => (p?.discountedUsd ? formatUsd(p.discountedUsd) : "—");
+const saveLabel = (p: EsimPlan | null) =>
+  p?.discountedUsd ? formatUsd(Math.round((p.priceUsd - p.discountedUsd) * 100) / 100) : "—";
 const yesNo = (v?: boolean) => (v ? "Yes" : "No");
+/** The feed's own read time, as YYYY-MM-DD, for the "Last checked" line under the price table. */
+const PRICES_ISO = (provider.fetchedAt ?? provider.updatedAt ?? "").slice(0, 10);
+
+/**
+ * R02 (17 Dec 2026): the code's conditions, from Simbye's partner terms
+ * (simbye.com/pages/partner-terms, section 2, read 17 Dec 2026): "a personal discount code that
+ * gives customers 15% off eSIM plans", "the discount value is fixed", "Discount codes apply to eSIM
+ * plans only and cannot be combined with other discounts. They do not apply to phone numbers or
+ * account credit (wallet top-ups)." Simbye states nothing on new vs existing customers, uses per
+ * account or an end date, so those rows say "Check at checkout" rather than guessing. Codes other
+ * sites list for Simbye are deliberately not named here.
+ */
+const CODE_CHECKED_ISO = "2026-12-17";
+const PARTNER_TERMS_URL = "https://simbye.com/pages/partner-terms";
+const codeRows: { label: string; value: string }[] = [
+  { label: "Simbye discount code", value: `${SIMBYE_DISCOUNT_CODE} — ${SIMBYE_DISCOUNT_PERCENT}% off every eSIM plan` },
+  { label: "Discount", value: `${SIMBYE_DISCOUNT_PERCENT}%, a fixed value` },
+  { label: "Applies to", value: "eSIM data plans on simbye.com, including every Japan plan below" },
+  { label: "Does not apply to", value: "Phone numbers, and account credit (wallet top-ups)" },
+  { label: "Combine with other discounts", value: "No — Simbye's terms say codes cannot be combined" },
+  { label: "New customers only?", value: "Not stated by Simbye — check at checkout" },
+  { label: "Once per account?", value: "Not stated by Simbye — check at checkout" },
+  { label: "End date", value: "Not stated by Simbye — check at checkout" },
+];
+
+const applySteps = [
+  {
+    title: "Open Simbye through the code link",
+    desc: `The button on this page opens simbye.com/discount/${SIMBYE_DISCOUNT_CODE}, the same link Simbye's own price feed gives for every Japan plan, and lands on the Japan eSIM page with the code already attached.`,
+  },
+  {
+    title: "Pick the plan",
+    desc: "Choose the data and the days. The Japan plans run from 1 GB / 7 days to 50 GB / 180 days, plus unlimited for 7, 15 or 30 days.",
+  },
+  {
+    title: "Check the total before you pay",
+    desc: `The order total should be ${SIMBYE_DISCOUNT_PERCENT}% below the list price — for 10 GB, ${codeLabel(TEN_GB)} instead of ${priceLabel(TEN_GB)}. If it is not, enter ${SIMBYE_DISCOUNT_CODE} as the discount code at checkout. Simbye's terms of service list card payment through Stripe, and PayPal.`,
+  },
+  {
+    title: "Install from the email",
+    desc: "Simbye's FAQ says the eSIM usually arrives by email within a few minutes of payment, and also appears in the Simbye app and on simbye.com under “My SIM”.",
+  },
+];
 
 /** The cheapest plan a provider sells that covers a seven-day trip with 5 GB or more. */
 const weekPlan = (id: EsimProviderId): EsimPlan | null =>
@@ -122,50 +172,28 @@ const suitsRows = [
   },
 ];
 
+// R02 (17 Dec 2026): five questions, all in FAQPage. The network, tethering, install, unlimited,
+// virtual-number and refund answers are in the body sections above the FAQ.
 const faqItems = [
+  {
+    q: "What is the Simbye discount code?",
+    a: `${SIMBYE_DISCOUNT_CODE}. It takes ${SIMBYE_DISCOUNT_PERCENT}% off every Simbye eSIM plan, so Simbye's 10 GB / 30-day Japan plan is ${codeLabel(TEN_GB)} instead of ${priceLabel(TEN_GB)}, and the 7-day unlimited plan ${codeLabel(UNLIMITED_WEEK)} instead of ${priceLabel(UNLIMITED_WEEK)} (Simbye's price feed, checked ${pricesCheckedAt}). The link on this page applies it before checkout.`,
+  },
+  {
+    q: "What does the Simbye discount code not cover?",
+    a: `Simbye's partner terms say discount codes apply to eSIM plans only, cannot be combined with other discounts, and do not apply to phone numbers or account credit (wallet top-ups). Simbye does not state whether a code is for new customers only, once per account, or has an end date, so check the total at checkout. Terms read ${CODE_CHECKED_ISO}.`,
+  },
+  {
+    q: "How much is Simbye's Japan eSIM?",
+    a: `From ${priceLabel(ENTRY)} for ${ENTRY?.name} (${codeLabel(ENTRY)} with the code). A 10 GB plan is ${priceAtLeastLabel("simbye", 10)}, and unlimited starts at ${unlimitedFromLabel("simbye", 7)}. List prices from Simbye's feed, checked ${pricesCheckedAt}; ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off each.`,
+  },
   {
     q: "Is Simbye good for Japan?",
     a: `Yes, if you only need data. Simbye has the lowest list prices compared here on fixed Japan plans — from ${priceLabel(ENTRY)} for ${ENTRY?.name} and ${priceLabel(TEN_GB)} for ${TEN_GB?.name} — on ${NETWORK}, with tethering allowed and validity that starts when the eSIM first connects in Japan. It is a poor fit if you need a Japanese phone number (it is data only) or more than 2 GB a day at full speed on unlimited. Prices checked ${pricesCheckedAt}; terms read ${SIMBYE_SPECS_CHECKED_AT}.`,
   },
   {
-    q: "How much is Simbye's Japan eSIM?",
-    a: `From ${priceLabel(ENTRY)} for ${ENTRY?.name}. A 10 GB plan is ${priceAtLeastLabel("simbye", 10)}, and unlimited starts at ${unlimitedFromLabel("simbye", 7)}. Those are list prices from Simbye's feed, checked ${pricesCheckedAt}; the code ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off eSIM plans.`,
-  },
-  {
-    q: "Is there a Simbye discount code?",
-    a: `Yes: ${SIMBYE_DISCOUNT_CODE} takes ${SIMBYE_DISCOUNT_PERCENT}% off every Simbye eSIM plan, so the 10 GB plan drops from ${priceLabel(TEN_GB)} to ${TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : "—"} and the cheapest plan (${ENTRY?.name}) from ${priceLabel(ENTRY)} to ${ENTRY?.discountedUsd ? formatUsd(ENTRY.discountedUsd) : "—"}. The discounted prices are the ones Simbye's own price feed prints, checked ${pricesCheckedAt}; the code does not apply to Simbye's virtual phone numbers.`,
-  },
-  {
-    q: "Which network does Simbye use in Japan?",
-    a: `Simbye's price feed lists ${NETWORK}, and its Japan page says "You never pick a network by hand." The same page says the 50 GB plan runs on NTT Docomo only, so check the plan you are buying if the carrier matters to you. Read ${SIMBYE_SPECS_CHECKED_AT}.`,
-  },
-  {
-    q: "Can you tether on a Simbye Japan eSIM?",
-    a: `Yes. Tethering is marked true on every Japan plan in its feed, and its Japan page says hotspot use is "Allowed — for a laptop, tablet or a travel companion". Read ${SIMBYE_SPECS_CHECKED_AT}.`,
-  },
-  {
-    q: "How do I install a Simbye Japan eSIM, and when does the plan start?",
-    a: `After checkout Simbye emails an installation link or QR code; install it over Wi-Fi before you fly. "Your plan only starts counting when the eSIM first connects at your destination," according to its Japan page, so installing at home does not use up days. Read ${SIMBYE_SPECS_CHECKED_AT}.`,
-  },
-  {
-    q: "Is Simbye's unlimited plan really unlimited in Japan?",
-    a: `Not at full speed. The feed states "${FAIR_USE}". You stay connected past the threshold, and Simbye's own FAQ says high-resolution streaming will not work well at that speed.`,
-  },
-  {
     q: "Does Simbye give you a Japanese phone number?",
     a: `No. The Japan eSIM is data only: its page says "Calls and texts: Not included" and that SMS verification codes will not reach it. Simbye does sell separate virtual numbers, but they are US, UK, Dutch and Australian numbers, not Japanese ones. If you need a Japanese number, Sakura Mobile's Voice + Data eSIM is the route among the providers compared here.`,
-  },
-  {
-    q: "What are Simbye's virtual phone numbers for?",
-    a: `Receiving SMS and verification codes on a US (+1), UK (+44), Dutch (+31) or Australian (+61) number. Simbye says they are "made for receiving: outgoing calls and SMS are not possible", and that compatibility may vary by service. Incoming calls are a paid add-on on the UK, Dutch and Australian numbers. The discount code does not apply to them.`,
-  },
-  {
-    q: "Can you get a refund from Simbye?",
-    a: `Its refund policy gives a full refund if the eSIM was never installed or activated and no data was used, requested within 30 days of purchase. Refunds are generally not possible once data has been used, except for a verified network failure. Top-ups are non-refundable once applied. Read ${SIMBYE_SPECS_CHECKED_AT}.`,
-  },
-  {
-    q: "Is Simbye cheaper than Airalo and eSIM Go in Japan?",
-    a: `On list price, yes at the tiers compared here: 10 GB is ${priceAtLeastLabel("simbye", 10)} on Simbye, ${priceAtLeastLabel("esimgo", 10)} on eSIM Go and ${priceAtLeastLabel("airalo", 10)} on Airalo, checked ${pricesCheckedAt}. Airalo's plans come with live chat and shorter validity options, and eSIM Go sells larger allowances.`,
   },
 ];
 
@@ -209,7 +237,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: faqItems.slice(0, 5).map((item) => ({
+              mainEntity: faqItems.map((item) => ({
                 "@type": "Question",
                 name: item.q,
                 acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -227,7 +255,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
                 { "@type": "ListItem", position: 1, name: "Home", item: "https://www.japan-travel-kit.com/" },
                 { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.japan-travel-kit.com/guides" },
                 { "@type": "ListItem", position: 3, name: "eSIM & SIM Cards", item: "https://www.japan-travel-kit.com/guides/esim" },
-                { "@type": "ListItem", position: 4, name: "Simbye Japan Review", item: "https://www.japan-travel-kit.com/guides/esim/simbye-japan-review" },
+                { "@type": "ListItem", position: 4, name: TITLE, item: "https://www.japan-travel-kit.com/guides/esim/simbye-japan-review" },
               ],
             }),
           }}
@@ -249,7 +277,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Simbye Japan Review</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -264,7 +292,7 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             The lowest list prices in this comparison for a Japan eSIM, what they buy, and what they do not.
           </p>
           <div className={styles.heroBadges}>
-            {[`From ${priceLabel(ENTRY)}`, "Prices checked daily", "Tethering allowed"].map((t) => (
+            {[`Code ${SIMBYE_DISCOUNT_CODE}: ${SIMBYE_DISCOUNT_PERCENT}% off`, `From ${priceLabel(ENTRY)}`, "Prices checked daily", "Tethering allowed"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -287,6 +315,102 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
 
         <EsimPageAnswer route="/guides/esim/simbye-japan-review" />
 
+        {/* R02 (17 Dec 2026): "simbye discount code" is the main landing query, so the code, its
+            conditions and the price with it come first, with the code button under the table. */}
+        <section className={styles.bodySection} id="discount-code">
+          <span className={styles.sectionLabel}>Discount code</span>
+          <h2 className={styles.sectionTitle}>What is the Simbye discount code for Japan?</h2>
+          <p className={styles.bodyText}>
+            <strong>
+              Simbye discount code: {SIMBYE_DISCOUNT_CODE} — {SIMBYE_DISCOUNT_PERCENT}% off every eSIM plan (not
+              phone numbers).
+            </strong>{" "}
+            With it, Simbye&apos;s {TEN_GB?.name} Japan plan — enough for a week at over a gigabyte a day — is{" "}
+            <strong>{codeLabel(TEN_GB)}</strong> instead of {priceLabel(TEN_GB)}, and the {UNLIMITED_WEEK?.name} plan
+            is {codeLabel(UNLIMITED_WEEK)} instead of {priceLabel(UNLIMITED_WEEK)}. Those are the discounted prices
+            Simbye&apos;s own price feed prints (checked {pricesCheckedAt}); the conditions below are from
+            Simbye&apos;s partner terms, read {CODE_CHECKED_ISO}.
+          </p>
+          <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Condition</th>
+                    <th>Simbye code {SIMBYE_DISCOUNT_CODE}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {codeRows.map((row, i) => (
+                    <tr key={row.label}>
+                      <td className={styles.tdProvider}>{row.label}</td>
+                      <td>{i === 0 ? <strong>{row.value}</strong> : row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.8rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
+            Last checked: {CODE_CHECKED_ISO}. Source:{" "}
+            <a href={PARTNER_TERMS_URL} className={tools.inlineLink} target="_blank" rel="nofollow noopener noreferrer">
+              simbye.com/pages/partner-terms
+            </a>{" "}
+            (section 2, &ldquo;Your link and discount code&rdquo;). As an affiliate we earn a commission on purchases
+            that use the code or the link.
+          </p>
+          <a href={SIMBYE_JAPAN_DISCOUNT_URL} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
+            Get Simbye Japan with code {SIMBYE_DISCOUNT_CODE} — {SIMBYE_DISCOUNT_PERCENT}% off →
+          </a>
+        </section>
+
+        <section className={styles.installSection} id="apply-code">
+          <span className={styles.sectionLabel}>Checkout</span>
+          <h2 className={styles.sectionTitle}>How do you apply the Simbye code at checkout?</h2>
+          <p className={styles.bodyText}>
+            <strong>Open Simbye through the code link and the code is already on the order;</strong> otherwise
+            type {SIMBYE_DISCOUNT_CODE} as the discount code before paying, and check that the total is{" "}
+            {SIMBYE_DISCOUNT_PERCENT}% below the list price.
+          </p>
+          <div className={styles.stepsList}>
+            {applySteps.map((step, i) => (
+              <div key={step.title} className={styles.stepCard}>
+                <span className={styles.stepNum}>{i + 1}</span>
+                <div className={styles.stepBody}>
+                  <p className={styles.stepTitle}>{step.title}</p>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "1.2rem" }}>
+            <strong>In the Simbye app:</strong> Simbye&apos;s FAQ and terms do not say where the app takes a
+            discount code, so check that the total shows {SIMBYE_DISCOUNT_PERCENT}% off before you pay. Buying on
+            simbye.com through the link works the same for the app: the eSIM then appears in the app under
+            &ldquo;My SIM&rdquo;. Checked {CODE_CHECKED_ISO}.
+          </p>
+        </section>
+
+        <section className={styles.bodySection} id="code-exclusions">
+          <span className={styles.sectionLabel}>Exclusions</span>
+          <h2 className={styles.sectionTitle}>What does the code not cover?</h2>
+          <p className={styles.bodyText}>
+            <strong>Phone numbers and wallet top-ups.</strong> Simbye&apos;s partner terms say discount codes
+            &ldquo;apply to eSIM plans only and cannot be combined with other discounts. They do not apply to phone
+            numbers or account credit (wallet top-ups).&rdquo; So the code takes {SIMBYE_DISCOUNT_PERCENT}% off any
+            Japan data plan, but not Simbye&apos;s US, UK, Dutch or Australian virtual numbers, and not money
+            added to a Simbye account. It also does not stack with another discount on the same order.
+          </p>
+          <p className={styles.bodyText}>
+            Simbye does not state whether the code is for new customers only, how many times one account can use
+            it, or when it ends; the total at checkout is the check. Read {CODE_CHECKED_ISO} on{" "}
+            <a href={PARTNER_TERMS_URL} className={tools.inlineLink} target="_blank" rel="nofollow noopener noreferrer">
+              Simbye&apos;s partner terms
+            </a>
+            .
+          </p>
+        </section>
+
         {/* The searcher's question, verbatim, answered at once with the button under it. */}
         <section className={styles.bodySection}>
           <h2 className={styles.sectionTitle}>Is Simbye good for Japan?</h2>
@@ -304,20 +428,6 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
           <a href={esimLink("simbye")} className={styles.verdictBtn} target="_blank" rel="sponsored nofollow noopener">
             Get Simbye Japan — from {priceLabel(ENTRY)} →
           </a>
-        </section>
-
-        {/* Discount — moved up on 1 Dec 2026 (C01): the main landing query is "simbye discount code". */}
-        <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Discount</span>
-          <h2 className={styles.sectionTitle}>Is there a Simbye discount code?</h2>
-          <p className={styles.bodyText}>
-            <strong>Yes: {SIMBYE_DISCOUNT_CODE} takes {SIMBYE_DISCOUNT_PERCENT}% off every Simbye eSIM plan</strong>,
-            so 10 GB costs {TEN_GB?.discountedUsd ? formatUsd(TEN_GB.discountedUsd) : "—"} instead of{" "}
-            {priceLabel(TEN_GB)}. The discounted prices are the ones Simbye&apos;s own feed prints (checked{" "}
-            {pricesCheckedAt}); Simbye&apos;s phone numbers are not included. As an affiliate we earn a commission
-            on purchases that use it.
-          </p>
-          <SimbyeOffer />
         </section>
 
         {/* Quick Verdict — the whole answer, first */}
@@ -367,6 +477,10 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
           <span className={styles.sectionLabel}>Pricing</span>
           <h2 className={styles.sectionTitle}>What Does Simbye Cost for Japan?</h2>
           <p className={styles.bodyText}>
+            <strong>
+              {TEN_GB?.name} is {priceLabel(TEN_GB)} list and {codeLabel(TEN_GB)} with code {SIMBYE_DISCOUNT_CODE};
+              the cheapest plan, {ENTRY?.name}, is {priceLabel(ENTRY)} → {codeLabel(ENTRY)}.
+            </strong>{" "}
             Every single-country Japan plan in Simbye&apos;s feed. &ldquo;With code&rdquo; is the feed&apos;s
             own discounted price, not our arithmetic.
           </p>
@@ -375,12 +489,21 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    {["Plan", "List price", "With code", "Price / GB", "Tethering", "Top-up", ""].map((h) => (
+                    {["Plan", "List price", `With code ${SIMBYE_DISCOUNT_CODE}`, "You save", "Price / GB", "Tethering", "Top-up", ""].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}><strong>Answer: a one-week trip</strong></td>
+                    <td colSpan={7}>
+                      <strong>
+                        {TEN_GB?.name}: {priceLabel(TEN_GB)} → {codeLabel(TEN_GB)} with the code (save {saveLabel(TEN_GB)});
+                        unlimited for 7 days {priceLabel(UNLIMITED_WEEK)} → {codeLabel(UNLIMITED_WEEK)}
+                      </strong>
+                    </td>
+                  </tr>
                   {plans.map((plan) => (
                     <tr key={plan.id}>
                       <td className={styles.tdProvider}>
@@ -388,7 +511,8 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
                         {plan.note && <span className={tools.tdNote}>{plan.note}</span>}
                       </td>
                       <td className={styles.tdPrice}>{formatUsd(plan.priceUsd)}</td>
-                      <td className={styles.tdPrice}>{plan.discountedUsd ? formatUsd(plan.discountedUsd) : "—"}</td>
+                      <td className={styles.tdPrice}>{codeLabel(plan)}</td>
+                      <td>{saveLabel(plan)}</td>
                       <td className={plan.perGb === null ? tools.tdMuted : undefined} style={{ whiteSpace: "nowrap" }}>
                         {plan.perGb === null ? "—" : `${formatUsd(plan.perGb)}/GB`}
                       </td>
@@ -406,9 +530,13 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            USD prices from Simbye&apos;s own feed, checked {pricesCheckedAt}. The &ldquo;Buy&rdquo; links open
-            Simbye&apos;s Japan page, where you choose the plan.
+            Last checked: {PRICES_ISO}. USD prices from Simbye&apos;s own price feed (read daily); official page:{" "}
+            <a href="https://simbye.com/products/esim-japan" className={tools.inlineLink} target="_blank" rel="nofollow noopener noreferrer">
+              simbye.com/products/esim-japan
+            </a>
+            . The &ldquo;Buy&rdquo; links open Simbye&apos;s Japan page with the code applied, where you choose the plan.
           </p>
+          <SimbyeOffer />
         </section>
 
         {/* Networks and terms */}
@@ -439,6 +567,12 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             <strong>Unlimited.</strong> The feed states &ldquo;{FAIR_USE}&rdquo;. Simbye&apos;s FAQ adds that
             you stay connected past the threshold but high-resolution streaming will not work well. Unlimited
             plans cannot be topped up.
+          </p>
+          <p className={styles.bodyText}>
+            <strong>Refunds.</strong> Simbye&apos;s refund policy gives a full refund if the eSIM was never
+            installed or activated and no data was used, requested within 30 days of purchase. Refunds are
+            generally not possible once data has been used, except for a verified network failure, and top-ups
+            are non-refundable once applied. Read {SIMBYE_SPECS_CHECKED_AT}.
           </p>
         </section>
 
@@ -536,8 +670,8 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             Australia</strong>, for receiving SMS and verification codes. They need no SIM or eSIM: codes
             appear in the Simbye app or on its site. Simbye says they are &ldquo;made for receiving: outgoing
             calls and SMS are not possible&rdquo;, and that compatibility may vary by service. They will not
-            give you a Japanese number, so they do not help with a form that asks for one. The discount code
-            does not apply to them.{" "}
+            give you a Japanese number, so they do not help with a form that asks for one. Incoming calls are a
+            paid add-on on the UK, Dutch and Australian numbers. The discount code does not apply to them.{" "}
             <a href={NUMBERS_URL} className={tools.inlineLink} target="_blank" rel="sponsored nofollow noopener">
               See Simbye&apos;s virtual numbers →
             </a>
@@ -572,6 +706,21 @@ export default function SimbyeJapanReviewPage({ updated }: { updated: PageUpdate
             <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>Cheapest eSIMs for Japan →</Link>{" "}
             <Link href="/guides/esim/japan-esim-data-plans" className={tools.inlineLink}>Every plan by price per GB →</Link>
           </p>
+          <p className={styles.bodyText}>
+            On list price at 10 GB: Simbye {priceAtLeastLabel("simbye", 10)}, eSIM Go {priceAtLeastLabel("esimgo", 10)},
+            Airalo {priceAtLeastLabel("airalo", 10)} (checked {pricesCheckedAt}). Want a different provider? Klook
+            sells a SoftBank 5G / IIJ (docomo) Japan eSIM, and Japan Wireless sells a 5G unlimited eSIM, with the
+            reader coupon below.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "0.8rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="simbye-review-compare">
+            <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">
+              {klookEsim.ctaLabel}
+            </KlookLink>
+            <a href={JW_ESIM_URL} className={styles.pickCta} target="_blank" rel={JW_REL}>
+              Japan Wireless eSIM →
+            </a>
+          </div>
+          <JwCouponNote product="esim" />
         </section>
 
         {/* C01 (8 Dec 2026): contextual link. */}

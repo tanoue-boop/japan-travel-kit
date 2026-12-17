@@ -424,6 +424,11 @@ export default function JapanEsim7DaysPage({ updated }: { updated: PageUpdated }
           </p>
           <BuyButtons placement="r01-7day-table" simbyeHref={simbyeTop} />
           <SimbyeOffer gb={5} />
+          <p className={styles.bodyText} style={{ marginTop: "0.8rem" }}>
+            How to apply the{" "}
+            <Link href="/guides/esim/simbye-japan-review" className={tools.inlineLink}>Simbye discount code</Link>{" "}
+            at checkout, and what it does not cover, is in the Simbye review.
+          </p>
         </section>
 
         {/* Table 2 */}

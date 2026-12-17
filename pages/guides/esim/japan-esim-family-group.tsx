@@ -627,7 +627,11 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
               Japan eSIM data plans
             </Link>{" "}
             guide answers how much data you need for Japan per person — about 1 GB a day — with the cheapest plan
-            on sale for 3 to 30 days.
+            on sale for 3 to 30 days. Buying four Simbye plans? The{" "}
+            <Link href="/guides/esim/simbye-japan-review" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Simbye discount code
+            </Link>{" "}
+            takes 15% off every eSIM plan, phone numbers and wallet top-ups excluded.
           </p>
         </section>
 
