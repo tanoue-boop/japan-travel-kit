@@ -10,6 +10,7 @@ import { klookEsim } from "../../../lib/klook-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { ORGANIZATION_ID, SITE_NAME, SITE_URL, articleJsonLd } from "../../../lib/structured-data";
 import BookingEsimCard from "../../../components/BookingEsimCard";
+import EsimCheapTables from "../../../components/EsimCheapTables";
 import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
@@ -814,6 +815,10 @@ export default function JapanEsimPriceTracker({ updated }: { updated: PageUpdate
             {klookUnpriced ? ", and Klook eSIM through the button in its row" : ""}.
           </p>
         </section>
+
+        {/* R03 (17 Dec 2026): cheapest per GB and US$10 or less, the same two tables as the four
+            editions, with Simbye / Klook eSIM / Japan Wireless eSIM directly under them. */}
+        <EsimCheapTables rows={rows} lastIso={sum.lastChecked ?? "—"} firstIso={sum.firstChecked ?? "—"} />
 
         {/* R02 (7 Dec 2026): per-day question, with the per-day table. */}
         <section className={styles.comparisonSection}>

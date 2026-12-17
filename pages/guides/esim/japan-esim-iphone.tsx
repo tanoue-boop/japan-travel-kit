@@ -497,6 +497,10 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>
               best eSIM for Japan
             </Link>
+            ; what each plan costs per GB and per day is in{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>
+              Japan eSIM cost
+            </Link>
             .
           </p>
         </section>

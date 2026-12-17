@@ -596,7 +596,9 @@ export default function HolaflyJapanReviewPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>Is Holafly worth it for Japan?</h2>
           <p className={styles.bodyText}>
             {HOLAFLY_WORTH} See the{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" style={inline}>cheapest eSIM for Japan</Link>.
+            <Link href="/guides/esim/cheapest-esim-japan" style={inline}>cheapest eSIM for Japan</Link>; Holafly&apos;s 7-day price
+            against every other plan per GB and per day is in{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={inline}>how much is an eSIM in Japan</Link>.
           </p>
           <div className={styles.pickGrid}>
             <div className={styles.pickPros}>

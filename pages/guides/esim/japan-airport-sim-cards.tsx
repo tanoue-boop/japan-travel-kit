@@ -723,7 +723,9 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
               https://www.sakuramobile.jp/travel/
             </a>
             . Every eSIM by price is in our{" "}
-            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>cheapest eSIM ranking</Link>.
+            <Link href="/guides/esim/cheapest-esim-japan" style={linkStyle}>cheapest eSIM ranking</Link>, and airport prices
+            against online prices per GB and per day in{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>how much is an eSIM in Japan</Link>.
           </p>
 
           <p className={styles.bodyText} style={noteStyle}>

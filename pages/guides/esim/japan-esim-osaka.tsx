@@ -506,7 +506,9 @@ export default function JapanEsimOsakaPage({ updated }: { updated: PageUpdated }
             {ext("https://www.docomo.ne.jp/area/", "docomo")} · {ext("https://www.au.com/mobile/area/", "au")} ·{" "}
             {ext("https://www.softbank.jp/mobile/network/area-map/", "SoftBank")}. Every provider at the same sizes is
             in the <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison;
-            daily limits in <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>unlimited data eSIM for Japan</Link>.
+            daily limits in <Link href="/guides/esim/japan-esim-unlimited" style={linkStyle}>unlimited data eSIM for Japan</Link>;
+            price per GB and per day for every plan in{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>Japan eSIM cost</Link>.
           </p>
         </section>
 

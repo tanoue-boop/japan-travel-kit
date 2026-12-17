@@ -348,6 +348,9 @@ export default function JapanSimCardVsEsim2026Page({ updated }: { updated: PageU
             guide, then compare providers in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               best Japan eSIM ranking
+            </Link>; what eSIM plans cost per GB and per day is in{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              how much is an eSIM in Japan
             </Link>.
           </p>
         </section>

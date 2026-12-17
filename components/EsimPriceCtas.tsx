@@ -1,0 +1,127 @@
+import { useRouter } from "next/router";
+import { useComponentLocale } from "./componentLocale";
+import KlookLink from "./KlookLink";
+import JwCouponNote from "./JwCouponNote";
+import { pageTag } from "../lib/esim-placement";
+import { formatUsd } from "../lib/esim-prices";
+import { JW_ESIM_PLANS_URL, JW_REL, jwEsim5g } from "../lib/japan-wireless";
+import { klookEsim } from "../lib/klook-links";
+import { klookFor } from "../lib/klook-locale";
+import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from "../lib/simbye";
+import type { Locale } from "../lib/i18n";
+import styles from "../styles/EsimBuyBlocks.module.css";
+
+/**
+ * Three buttons directly under the price tables of /guides/esim/japan-esim-price-tracker and its
+ * four editions (task jtk-20261217-R03): Simbye with the discount code first, then Klook eSIM, then
+ * Japan Wireless eSIM with the reader coupon (JwCouponNote reads it from lib/partners.ts).
+ * No Klook price: Klook's from-price names no plan. The Japan Wireless 7-day 5G unlimited price is
+ * lib/japan-wireless.ts's (choosePlan, read 10 Dec 2026).
+ */
+export const PRICE_CTA_PLACEMENT = "price-tracker-ctas";
+
+type Copy = {
+  lead: string;
+  simbye: (code: string, percent: number) => string;
+  simbyeCta: string;
+  klook: string;
+  klookCta: string;
+  jw: (price: string) => string;
+  jwCta: string;
+  note: string;
+};
+
+const COPY: Record<Locale, Copy> = {
+  en: {
+    lead: "Buy at these prices:",
+    simbye: (c, p) => `Simbye — code ${c} takes ${p}% off every eSIM plan at checkout.`,
+    simbyeCta: "Get Simbye with the code →",
+    klook: "Klook eSIM — keep it with your other Klook bookings; days and data are chosen on Klook.",
+    klookCta: "Check Klook eSIM →",
+    jw: (p) => `Japan Wireless eSIM — 5G unlimited on KDDI, 7 days ${p}.`,
+    jwCta: "Japan Wireless eSIM →",
+    note: "Affiliate links: we may earn a commission at no extra cost to you.",
+  },
+  "zh-tw": {
+    lead: "用這些價格購買：",
+    simbye: (c, p) => `Simbye：結帳時輸入折扣碼 ${c}，所有 eSIM 方案 ${p}% 折扣。`,
+    simbyeCta: "使用折扣碼購買 Simbye →",
+    klook: "Klook eSIM：可與其他 Klook 訂單一起管理，天數與流量在 Klook 選擇。",
+    klookCta: "查看 Klook eSIM →",
+    jw: (p) => `Japan Wireless eSIM：KDDI 5G 吃到飽，7 天 ${p}。`,
+    jwCta: "查看 Japan Wireless eSIM →",
+    note: "以上為聯盟連結，您支付的價格不變，我們可能獲得分潤。",
+  },
+  "zh-cn": {
+    lead: "按这些价格购买：",
+    simbye: (c, p) => `Simbye：结账时输入优惠码 ${c}，所有 eSIM 套餐 ${p}% 折扣。`,
+    simbyeCta: "使用优惠码购买 Simbye →",
+    klook: "Klook eSIM：可与其他 Klook 订单统一管理，天数和流量在 Klook 上选择。",
+    klookCta: "查看 Klook eSIM →",
+    jw: (p) => `Japan Wireless eSIM：KDDI 5G 无限流量，7 天 ${p}。`,
+    jwCta: "查看 Japan Wireless eSIM →",
+    note: "以上为推广联盟链接，你无需支付额外费用，我们可能获得佣金。",
+  },
+  ko: {
+    lead: "이 가격으로 구매하기:",
+    simbye: (c, p) => `Simbye — 결제 시 코드 ${c} 입력으로 모든 eSIM 요금제 ${p}% 할인.`,
+    simbyeCta: "코드로 Simbye 구매 →",
+    klook: "클룩 eSIM — 다른 클룩 예약과 함께 관리할 수 있으며, 일수와 데이터는 클룩에서 선택합니다.",
+    klookCta: "클룩 eSIM 보기 →",
+    jw: (p) => `Japan Wireless eSIM — KDDI 5G 무제한, 7일 ${p}.`,
+    jwCta: "Japan Wireless eSIM 보기 →",
+    note: "제휴 링크이며, 추가 비용 없이 저희가 수수료를 받을 수 있습니다.",
+  },
+  th: {
+    lead: "ซื้อในราคานี้:",
+    simbye: (c, p) => `Simbye — ใส่โค้ด ${c} ตอนชำระเงิน ลด ${p}% ทุกแพ็กเกจ eSIM`,
+    simbyeCta: "ซื้อ Simbye พร้อมโค้ด →",
+    klook: "Klook eSIM — จัดการรวมกับการจองอื่นใน Klook ได้ เลือกจำนวนวันและดาต้าบน Klook",
+    klookCta: "ดู Klook eSIM →",
+    jw: (p) => `Japan Wireless eSIM — 5G ไม่จำกัดบนเครือข่าย KDDI 7 วัน ${p}`,
+    jwCta: "ดู Japan Wireless eSIM →",
+    note: "เป็นลิงก์พันธมิตร เราอาจได้รับค่าคอมมิชชันโดยคุณไม่ต้องจ่ายเพิ่ม",
+  },
+};
+
+export default function EsimPriceCtas() {
+  const locale = useComponentLocale();
+  const route = useRouter().pathname;
+  const t = COPY[locale] ?? COPY.en;
+  const jw7 = jwEsim5g(7);
+  return (
+    <aside className={styles.card} data-placement={PRICE_CTA_PLACEMENT} data-cta="price-tracker-ctas">
+      <p className={styles.cardTitle}>{t.lead}</p>
+      <div className={styles.choices}>
+        <div className={styles.choice}>
+          <p className={styles.choiceText}>
+            <strong>{t.simbye(SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT)}</strong>
+          </p>
+          <a href={simbyeTrackedUrl(PRICE_CTA_PLACEMENT, pageTag(route))} className={styles.buy} target="_blank" rel="sponsored nofollow noopener">
+            {t.simbyeCta}
+          </a>
+        </div>
+        <div className={styles.choice}>
+          <p className={styles.choiceText}>{t.klook}</p>
+          <KlookLink
+            href={locale === "en" ? klookEsim.url : klookFor(klookEsim.url, locale)}
+            adPlacement={PRICE_CTA_PLACEMENT}
+            className={styles.buySecondary}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+          >
+            {t.klookCta}
+          </KlookLink>
+        </div>
+        <div className={styles.choice}>
+          <p className={styles.choiceText}>{t.jw(jw7 ? formatUsd(jw7.usd) : "")}</p>
+          <JwCouponNote locale={locale} product="esim" inline />
+          <a href={JW_ESIM_PLANS_URL} className={styles.buySecondary} target="_blank" rel={JW_REL}>
+            {t.jwCta}
+          </a>
+        </div>
+      </div>
+      <p className={styles.note}>{t.note}</p>
+    </aside>
+  );
+}

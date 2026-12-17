@@ -323,9 +323,11 @@ const SEARCH_TERMS = {
   // Added 2026-12-16 (TR03): the Japan eSIM price tracker as each market searches it — 일본 eSIM 가격
   // 비교 (Naver / Google Korea), 日本 eSIM 價格比較 (Taiwan / Hong Kong), 日本 eSIM 价格比较 (Singapore /
   // Malaysia) and eSIM ญี่ปุ่น เปรียบเทียบราคา (Thailand).
+  // R03 (2026-12-17): zh-tw / zh-cn move to 日本 eSIM 網卡價格 / 网卡价格, the words of the Chinese
+  // queries that landed on the English page (日本esim 網卡 價格 / cost / pricing).
   "/guides/esim/japan-esim-price-tracker": {
-    "zh-tw": "日本 eSIM 價格比較",
-    "zh-cn": "日本 eSIM 价格比较",
+    "zh-tw": "日本 eSIM 網卡價格",
+    "zh-cn": "日本 eSIM 网卡价格",
     ko: "일본 eSIM 가격 비교",
     th: "eSIM ญี่ปุ่น เปรียบเทียบราคา",
   },

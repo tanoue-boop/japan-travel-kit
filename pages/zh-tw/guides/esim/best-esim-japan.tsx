@@ -936,6 +936,8 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText}>
             以每天 1 GB 計，3 天最便宜是 {tripPlanLabel(3, 3)}，7 天是 {tripPlanLabel(7, 7)}，14 天是 {tripPlanLabel(14, 14)}（價格查詢日期：{pricesCheckedAt}）。
             下表列出各種行程天數中，流量足以每天使用 1 GB 的最便宜方案，以及同天數最便宜的吃到飽方案；Holafly 不列入，因為本站沒有它的購買連結。
+            所有業者的每 GB、每天與 US$10 以下價格，整理在{" "}
+            <Link href="/zh-tw/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>日本 eSIM 網卡價格比較</Link>。
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>
@@ -1886,7 +1888,7 @@ export default function ZhBestEsimJapanPage({ updated }: { updated: PageUpdated 
             { href: "/guides/esim/airalo-japan-review", title: "Airalo 日本評測 2026：值得買嗎？（英文）" },
             { href: "/zh-tw/guides/esim/sakura-mobile-review", title: "Sakura Mobile 評價 2026：日本 eSIM 與 SIM 卡價格、可靠嗎？" },
             { href: "/zh-tw/guides/esim/japan-esim-unlimited", title: "日本 eSIM 吃到飽推薦 2026：每天價格與實際降速門檻" },
-            { href: "/zh-tw/guides/esim/japan-esim-price-tracker", title: "日本 eSIM 價格比較 2026：每 GB 與每天價格" },
+            { href: "/zh-tw/guides/esim/japan-esim-price-tracker", title: "日本 eSIM 網卡價格 2026：每 GB 與每天比較" },
             { href: "/guides/esim/how-to-set-up-esim-japan", title: "在日本設定 eSIM 的方法（逐步教學）（英文）" },
             { href: "/guides/esim/japan-esim-iphone", title: "iPhone 用日本 eSIM 推薦（2026）：設定與推薦（英文）" },
             { href: "/guides/esim/airalo-vs-holafly-japan", title: "日本用 Airalo 還是 Holafly：哪個 eSIM 勝出？（英文）" },

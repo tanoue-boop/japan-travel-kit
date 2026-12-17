@@ -7,14 +7,15 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
  * sections, tables, FAQ and buttons as the English page, in the same order; every price, date, GB and
  * day count is computed from data/esim-prices.json by components/EsimPriceTrackerIntl.tsx exactly as
  * the English page computes it. Nothing added, no first-hand claims.
- * Title term: 日本 eSIM 價格比較 (Taiwan / Hong Kong); the everyday Taiwanese word 日本網卡 is in the body.
+ * Title term: 日本 eSIM 網卡價格 since R03 (17 Dec 2026; was 日本 eSIM 價格比較): GSC showed 日本esim 網卡
+ * 價格 / cost / pricing landing on the English page, so title = H1 = og = breadcrumb lead with it.
  * Klook ad id: spare list empty on 15 Dec 2026, publishes on the ?aid=119070 fallback.
  */
 
 const EN = "（英文）";
 
 const zhTw = (f: TrackerFigures): TrackerCopy => {
-  const intro1 = `截至 ${f.rechecked}，日本 eSIM（日本網卡）1 週 3–10 GB 的價格為 ${f.week3to10}，1 週吃到飽為 ${f.unl7}。`;
+  const intro1 = `日本 eSIM 網卡 1 週 3–10 GB 為 ${f.week3to10}，1 週吃到飽為 ${f.unl7}（截至 ${f.rechecked}）。`;
   const intro2 = `固定流量方案每 GB 價格從 ${f.perGbTop?.perGb ?? "—"} 起（${f.fixedCount} 個方案的中位數為 ${f.medianPerGb}），吃到飽方案以 7 天方案計算每天 ${f.unl7PerDay}。`;
   const intro3 = `可用 1 週以上的 10 GB 方案中，最便宜的是 ${
     f.cheap10 ? `${f.cheap10.provider} ${f.cheap10.plan}（${f.cheap10.price}）` : "—"
@@ -34,11 +35,11 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
   }（${f.last} 確認）。`;
 
   return {
-    title: "日本 eSIM 價格比較 2026：每 GB 與每天價格",
-    desc: `日本 eSIM 價格比較：1 週 3–10 GB ${f.week3to10}，1 週吃到飽 ${f.unl7}，每 GB ${f.perGbTop?.perGb ?? "—"} 起。整理 ${f.providers} 家業者 ${f.plans} 個方案的每天價格與各旅遊天數價格。`,
+    title: "日本 eSIM 網卡價格 2026：每 GB 與每天比較",
+    desc: `日本 eSIM 網卡價格：1 週 3–10 GB ${f.week3to10}，吃到飽 ${f.unl7}，每 GB ${f.perGbTop?.perGb ?? "—"} 起，附每天與 US$10 以下比較。`,
     datasetDesc: `${f.providers} 家業者共 ${f.plans} 個日本 eSIM 方案的價格，取自各業者的官方日本頁面；每個方案都列出流量、天數、原幣價格、美元換算、每 GB 美元價格、電信網路、熱點分享、電話號碼、確認日期與來源網址。`,
-    keywords: ["日本 eSIM 價格比較", "日本網卡", "日本 eSIM", "eSIM 價格", "每 GB 價格"],
-    crumbs: { best: "日本網卡推薦", current: "日本 eSIM 價格比較" },
+    keywords: ["日本 eSIM 網卡價格", "日本 eSIM 價格比較", "日本網卡", "eSIM 價格", "每 GB 價格"],
+    crumbs: { best: "日本網卡推薦", current: "日本 eSIM 網卡價格 2026：每 GB 與每天比較" },
     eyebrow: `價格確認日期 ${f.first}–${f.last}`,
     heroSubtitle: `日本 eSIM 價格追蹤：${f.providers} 家業者、${f.plans} 個方案，每一筆都在業者自己的日本頁面確認，並附上確認日期與連結。`,
     badges: [`${f.providers} 家業者價格`, `${f.plans} 個方案`, "免費下載 CSV", "每天或每月重新確認"],
@@ -286,7 +287,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
         </>
       ),
       citeLabel: "引用這份資料",
-      cite: `Japan Travel Kit，「日本 eSIM 價格比較 2026：每 GB 與每天價格」，https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-esim-price-tracker（價格確認日期 ${f.first}–${f.last}）。`,
+      cite: `Japan Travel Kit，「日本 eSIM 網卡價格 2026：每 GB 與每天比較」，https://www.japan-travel-kit.com/zh-tw/guides/esim/japan-esim-price-tracker（價格確認日期 ${f.first}–${f.last}）。`,
       short: `簡短版本：${answerShort}`,
     },
     updates: {
@@ -306,7 +307,7 @@ const zhTw = (f: TrackerFigures): TrackerCopy => {
       ),
     },
     faq: [
-      { q: "日本 eSIM 要多少錢？", a: `${intro1}${intro2}${intro3}` },
+      { q: "日本 eSIM 網卡要多少錢？", a: `${intro1}${intro2}${intro3}` },
       { q: "日本 eSIM 每天要多少錢？", a: `${perDayAnswer}${speedNote}` },
       {
         q: "在日本買吃到飽 eSIM 划算嗎？",

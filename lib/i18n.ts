@@ -1313,11 +1313,12 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/esim/japan-esim-price-tracker",
     zhTw: "/zh-tw/guides/esim/japan-esim-price-tracker",
-    zhTitle: "日本 eSIM 價格比較 2026：每 GB 與每天價格",
-    zhLabel: "日本 eSIM 價格比較",
+    // R03 (17 Dec 2026): zh-tw / zh-cn titles lead with 日本 eSIM 網卡價格 / 网卡价格.
+    zhTitle: "日本 eSIM 網卡價格 2026：每 GB 與每天比較",
+    zhLabel: "日本 eSIM 網卡價格",
     zhCn: "/zh-cn/guides/esim/japan-esim-price-tracker",
-    zhCnTitle: "日本 eSIM 价格比较 2026：每 GB 和每天价格",
-    zhCnLabel: "日本 eSIM 价格比较",
+    zhCnTitle: "日本 eSIM 网卡价格 2026：每 GB 和每天比较",
+    zhCnLabel: "日本 eSIM 网卡价格",
     ko: "/ko/guides/esim/japan-esim-price-tracker",
     koTitle: "일본 eSIM 가격 비교 2026: 1 GB당 가격과 하루 가격",
     koLabel: "일본 eSIM 가격 비교",

@@ -5,6 +5,7 @@ import styles from "../styles/BestEsimJapan.module.css";
 import tools from "../styles/Tools.module.css";
 import EsimPriceTrackerTable, { TrackerBuyButton, type BuyLink, type TrackerTableText } from "./EsimPriceTrackerTable";
 import BookingEsimCard from "./BookingEsimCard";
+import EsimCheapTables from "./EsimCheapTables";
 import { seoTags } from "./IntlSeo";
 import { Breadcrumb, FaqList, TRAIL_BASE, breadcrumbJsonLd, faqJsonLd, type Crumb, type FaqItem } from "./IntlChrome";
 import raw from "../data/esim-prices.json";
@@ -770,6 +771,9 @@ export default function EsimPriceTrackerIntl({
             {copy.unit.end}
           </p>
         </section>
+
+        {/* R03 (17 Dec 2026): cheapest per GB and US$10 or less, the English page's two tables. */}
+        <EsimCheapTables rows={rows} lastIso={sum.lastChecked ?? "—"} firstIso={sum.firstChecked ?? "—"} />
 
         {/* Per day. */}
         <section className={styles.comparisonSection}>

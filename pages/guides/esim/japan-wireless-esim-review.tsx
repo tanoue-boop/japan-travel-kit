@@ -345,7 +345,8 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           you book the rest of the trip on Klook. If maps and messaging are all you need, a fixed 5–10 GB plan costs
           less: prices in the{" "}
           <Link href="/guides/esim/cheapest-esim-japan" className={tools.inlineLink}>cheapest eSIM for Japan</Link>{" "}
-          ranking.
+          ranking, and every provider&apos;s price per GB and per day in{" "}
+          <Link href="/guides/esim/japan-esim-price-tracker" className={tools.inlineLink}>Japan eSIM cost</Link>.
         </p>
         <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }} data-placement="jw-esim-review-bottom">
           <a href={JW_ESIM_PLANS_URL} target="_blank" rel={JW_REL} className={styles.pickCta}>

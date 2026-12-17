@@ -471,7 +471,9 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
             type. Every eSIM here installs on Android by QR code; what differs is the network, whether
             hotspot is allowed, and whether you may have to enter an APN. For the full ranking across
             phones, see the{" "}
-            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison.
+            <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison, and what each plan
+            costs per GB and per day in{" "}
+            <Link href="/guides/esim/japan-esim-price-tracker" style={linkStyle}>how much is an eSIM in Japan</Link>.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
