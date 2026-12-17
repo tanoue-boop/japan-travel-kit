@@ -105,7 +105,7 @@ const areaRows: ReactNode[][] = [
 
 /** Disney Premier Access at DisneySea, per person per access. First row is the answer. */
 const dpaRows: ReactNode[][] = [
-  ["結論：先用免費的預約排隊卡（Standby Pass）或排隊；只為最想搭的一項付費", "¥0–¥2,500", "在 App 購買；每張園區門票一次只能持有一份"],
+  ["結論：先用免費的預約排隊卡（Standby Pass）或排隊；只為最想搭的一項付費", "¥0–¥2,500", "在 App 購買；每張園區門票一次只能持有一張"],
   ["安娜與艾莎的冰雪之旅", "¥2,500", "夢幻泉鄉"],
   ["翱翔：夢幻奇航", "¥2,500", "地中海港灣"],
   ["樂佩公主天燈盛會／小飛俠夢幻島歷險記", "各 ¥2,000", "夢幻泉鄉"],
@@ -125,7 +125,7 @@ const closureRows: ReactNode[][] = [
   ["辛巴達傳奇之旅", "2027 年 3 月 17 日至 4 月 16 日"],
   ["安娜與艾莎的冰雪之旅", "2027 年 4 月 7–30 日"],
   ["翱翔：夢幻奇航", "2027 年 4 月 10–11 日"],
-  ["縮短開園時間（9:00–18:30）", "2027 年 1 月 22 日、2 月 5 日、2 月 19 日、3 月 5 日（1 月 28 日至 19:00）"],
+  ["縮短開園時間（9:00–18:30）", "2027 年 1 月 22 日、2 月 5 日、2 月 19 日、3 月 5 日（1 月 28 日營業至 19:00）"],
 ];
 
 const faqItems: FaqItem[] = [
@@ -147,7 +147,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "東京迪士尼樂園和迪士尼海洋可以一天玩完嗎？",
-    a: `一張門票不行。每張一日護照都指定一座園區與一個日期，購買後無法更改園區與票種，所以兩座園區需要兩張門票，通常分兩天去。兩座園區在每個日期的票價都相同。最後確認：${LAST_CHECKED}。`,
+    a: `只買一張門票無法遊玩兩座園區。每張一日護照都指定一座園區與一個日期，購買後無法更改園區與票種，所以兩座園區需要兩張門票，通常分兩天去。兩座園區在每個日期的票價都相同。最後確認：${LAST_CHECKED}。`,
   },
 ];
 
@@ -157,13 +157,13 @@ const SAME_DAY_COPY: Partial<KlookSameDayCard>[] = [
     label: "舞濱周邊飯店",
     ctaLabel: "在 Klook 查看舞濱飯店 →",
     kind: "飯店",
-    why: "東京迪士尼海洋大部分日期開放 9:00–21:00。住在舞濱，開園時就能到入口趕往翱翔與夢幻泉鄉，夜間表演結束後也能很快回到飯店。",
+    why: "東京迪士尼海洋大部分日期開放 9:00–21:00。住在舞濱，開園時就能入園，直奔翱翔與夢幻泉鄉，夜間表演結束後也能很快回到飯店。",
   },
   {
     label: "羽田機場利木津巴士",
     ctaLabel: "查看羽田巴士 →",
     kind: "機場巴士",
-    why: "羽田的商品頁把東京迪士尼度假區列在目的地之中，抵達當天就能帶著託運行李直接到度假區。",
+    why: "羽田機場利木津巴士的商品頁將東京迪士尼度假區列為停靠地點之一，抵達當天就能帶著行李直接到度假區。",
   },
   {
     label: "Klook 日本網卡（eSIM）",
@@ -179,7 +179,7 @@ const tripPrepItems = [
   withKlookLocale(tokyoDisneyTripPrep[1], LOCALE, {
     label: "浦安／新浦安飯店",
     ctaLabel: "在 Klook 查看浦安飯店 →",
-    why: "再遠一站，但通常比度假區旁的飯店便宜，這一帶許多飯店有免費接駁車到園區入口；代價是要配合接駁車的時刻表，而不是搭單軌電車。",
+    why: "再遠一站，但通常比度假區旁的飯店便宜，這一帶許多飯店有免費接駁車到園區入口；缺點是要配合接駁車的時刻表，而不是搭單軌電車。",
   }),
   withKlookLocale(tokyoDisneyTripPrep[3], LOCALE, {
     label: "成田機場利木津巴士",
@@ -293,15 +293,15 @@ export default function ZhTwTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>東京迪士尼海洋一日護照成人 ¥8,900–¥12,400</strong>，依東京迪士尼度假區官方日曆按日期訂價：2026 年 12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900，1–3 月大部分平日 ¥9,900（青少年 ¥7,400–¥10,200，兒童 ¥5,300–¥5,900）。
-            <strong>門票只在線上販售</strong>：在官方網站或 App 於入園日 2 個月前的日本時間 14:00 起購買，或向 Klook 等官方授權的購票管道購買；入口不售票。夢幻泉鄉不需另外買票：已入園的遊客都能進入並排隊搭乘，也可以付 ¥2,000–¥2,500 購買迪士尼尊享卡。價格、開賣時間與規定皆於 {LAST_CHECKED} 在度假區官方頁面確認。
+            <strong>東京迪士尼海洋一日護照成人 ¥8,900–¥12,400</strong>，依東京迪士尼度假區官方票價日曆，票價因入園日期而異：2026 年 12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900，1–3 月大部分平日 ¥9,900（青少年 ¥7,400–¥10,200，兒童 ¥5,300–¥5,900）。
+            <strong>門票只在線上販售</strong>：在官方網站或 App 於入園日 2 個月前的日本時間 14:00 起購買，或透過 Klook 等官方授權的售票平台購票；入口不售票。夢幻泉鄉不需另外買票：所有已入園的遊客皆可進入夢幻泉鄉，並排隊搭乘遊樂設施，也可以付 ¥2,000–¥2,500 購買迪士尼尊享卡。價格、開賣時間與規定皆於 {LAST_CHECKED} 在度假區官方頁面確認。
           </p>
           <p className={styles.bodyText}>
             本頁只談東京迪士尼海洋。兩座園區共通的規定（票種、有效期限、改日期、指定日期票與未指定日期票）請看{" "}
             <Link href="/zh-tw/guides/attractions/tokyo-disney-tickets" style={linkStyle}>
               東京迪士尼門票
             </Link>
-            ，想早點入園的住宿選擇請看{" "}
+            ，想提早入園的旅客可參考的住宿選擇請看{" "}
             <Link href="/guides/attractions/tokyo-disney-hotels" hrefLang="en" style={linkStyle}>
               東京迪士尼飯店（英文）
             </Link>
@@ -362,12 +362,12 @@ export default function ZhTwTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>價格</span>
           <h2 className={styles.sectionTitle}>2026–27 年東京迪士尼海洋門票多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            成人一日護照依日期 ¥8,900–¥12,400。度假區採浮動票價，東京迪士尼樂園在每個日期的票價也相同。傍晚入園的票比較便宜：After 5 護照（平日 17:00 起）12 月平日成人 ¥6,600，After 3 護照（週末及假日 15:00 起）12 月週末 ¥9,500–¥9,900。
+            成人一日護照依日期 ¥8,900–¥12,400。度假區採浮動票價，東京迪士尼樂園在同一日期的票價也相同。傍晚入園的票比較便宜：After 5 護照（平日 17:00 起）12 月平日成人 ¥6,600，After 3 護照（週末及假日 15:00 起）12 月週末 ¥9,500–¥9,900。
           </p>
           <Table head={["日期（東京迪士尼海洋）", "成人（18 歲以上）", "青少年（12–17 歲）", "兒童（4–11 歲）", "販售狀態"]} rows={priceRows} />
           <p className={styles.bodyText} style={noteStyle}>
             <strong>最後確認：{LAST_CHECKED}</strong>。出處：<Source href={CAL_URL}>tokyodisneyresort.jp/tc/ticket/</Source>{" "}
-            以及 <Source href={CAL_DEC_URL}>/en/ticket/index/202612/</Source> 至 202703 的每月日曆（2026 年 12 月 6 日下午 2:20 的資料）。3 歲以下免費。2027 年 2 月 7 日以後的日期雖已顯示價格，但會在 2 個月前的日本時間 14:00 逐日開賣；票價由度假區訂定，可能變動。
+            以及 <Source href={CAL_DEC_URL}>/en/ticket/index/202612/</Source> 至 2027 年 3 月的每月票價日曆（2026 年 12 月 6 日下午 2:20 的資料）。3 歲以下免費。2027 年 2 月 7 日以後的日期雖已顯示價格，但會在 2 個月前的日本時間 14:00 逐日開賣；票價由度假區訂定，可能變動。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -407,7 +407,7 @@ export default function ZhTwTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>園區</span>
           <h2 className={styles.sectionTitle}>東京迪士尼海洋有哪些園區？夢幻泉鄉需要另外買票嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            共有八個主題園區，夢幻泉鄉是其中之一，不需另外買票。依東京迪士尼度假區的常見問題，凡是進入東京迪士尼海洋的遊客都能進入夢幻泉鄉，排隊即可搭乘；四項設施中有三項販售迪士尼尊享卡。東京迪士尼海洋 25 週年「Sparkling Jubilee」活動持續到 2027 年 3 月 31 日。
+            共有八個主題園區，夢幻泉鄉是其中之一，不需另外買票。依東京迪士尼度假區的常見問題，凡是進入東京迪士尼海洋的遊客都能進入夢幻泉鄉，排隊即可搭乘；四項遊樂設施中有三項可購買迪士尼尊享卡。東京迪士尼海洋 25 週年「Sparkling Jubilee」活動持續到 2027 年 3 月 31 日。
           </p>
           <Table head={["園區", "主要設施", "2026–27 年注意事項"]} rows={areaRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -421,7 +421,7 @@ export default function ZhTwTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>造訪日期</span>
           <h2 className={styles.sectionTitle}>2026–27 年哪幾天去東京迪士尼海洋最好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            以價格來看，是 2027 年 1 月 6–8 日（¥8,900），其次是 1 月至 3 月中旬 ¥9,900 的平日。度假區不公布擁擠預測，但官方日曆上 12 月的週六與聖誕節（¥12,400）、新年與春假（¥11,900）票價最高。決定冬季日期前請先確認暫停開放的設施：地心探險之旅於 2027 年 1 月 8 日至 3 月 8 日暫停開放。
+            以價格來看，是 2027 年 1 月 6–8 日（¥8,900），其次是 1 月至 3 月中旬 ¥9,900 的平日。度假區不公布人潮預測，但官方日曆上 12 月的週六與聖誕節（¥12,400）、新年與春假（¥11,900）票價最高。決定冬季日期前請先確認暫停開放的設施：地心探險之旅於 2027 年 1 月 8 日至 3 月 8 日暫停開放。
           </p>
           <Table head={["暫停開放或變更", "日期"]} rows={closureRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -443,7 +443,7 @@ export default function ZhTwTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>入園當天</span>
           <h2 className={styles.sectionTitle}>迪士尼海洋的迪士尼尊享卡多少錢？值得買嗎？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            每人每次 ¥1,500–¥2,500，門票以外另計：安娜與艾莎的冰雪之旅和翱翔：夢幻奇航 ¥2,500，樂佩公主、小飛俠、玩具總動員瘋狂遊戲屋與地心探險之旅 ¥2,000。在東京迪士尼度假區 App 購買，每張園區門票一次只能買一份（下一份可在 60 分鐘後或指定時段開始後購買，以較早者為準），數量有限，付款後無法取消或變更。
+            每人每次 ¥1,500–¥2,500，門票以外另計：安娜與艾莎的冰雪之旅和翱翔：夢幻奇航 ¥2,500，樂佩公主、小飛俠、玩具總動員瘋狂遊戲屋與地心探險之旅 ¥2,000。在東京迪士尼度假區 App 購買，每張園區門票一次只能購買一張（下一張可在 60 分鐘後或指定時段開始後購買，以較早者為準），數量有限，付款後無法取消或變更。
           </p>
           <Table head={["迪士尼尊享卡", "每次價格", "園區／備註"]} rows={dpaRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -452,7 +452,7 @@ export default function ZhTwTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           </p>
         </section>
 
-        <BookingEsimCard lead="迪士尼尊享卡、預約排隊卡與行動點餐都在園內的東京迪士尼度假區 App 使用，從入口開始就需要行動數據。" />
+        <BookingEsimCard lead="迪士尼尊享卡、預約排隊卡與行動點餐都在園內的東京迪士尼度假區 App 使用，從入園時起就需要行動數據。" />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>

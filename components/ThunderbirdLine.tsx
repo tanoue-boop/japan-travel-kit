@@ -52,7 +52,7 @@ const COPY: Record<Locale, { title: string; text: ReactNode; cta: string }> = {
     text: (
       <>
         特急雷鳥號（Thunderbird）從大阪站經京都開到敦賀，在敦賀經轉乘閘門換搭北陸新幹線前往金澤（紙本車票請全部一起投入）。JR西日本給外國旅客的
-        HOKURIKU One-way Ticket 兩段都包含：成人大阪市區出發 ¥8,000、京都市區出發 ¥6,500。Last checked: 2026-12-11，
+        HOKURIKU One-way Ticket 兩段都包含：成人大阪市區出發 ¥8,000、京都市區出發 ¥6,500。最近確認：2026-12-11，
         {ext(TSURUGA_URL, "JR西日本 敦賀轉乘")}、{ext(ONEWAY_URL, "HOKURIKU One-way Ticket")}。
       </>
     ),
@@ -63,7 +63,7 @@ const COPY: Record<Locale, { title: string; text: ReactNode; cta: string }> = {
     text: (
       <>
         特急雷鸟号（Thunderbird）从大阪站经京都开往敦贺，在敦贺经换乘闸机换乘北陆新干线前往金泽（纸质车票请全部一起投入）。JR西日本面向外国游客的
-        HOKURIKU One-way Ticket 两段都包含：成人大阪市区出发 ¥8,000、京都市区出发 ¥6,500。Last checked: 2026-12-11，
+        HOKURIKU One-way Ticket 两段都包含：成人大阪市区出发 ¥8,000、京都市区出发 ¥6,500。最近核实日期：2026-12-11，
         {ext(TSURUGA_URL, "JR西日本 敦贺换乘")}、{ext(ONEWAY_URL, "HOKURIKU One-way Ticket")}。
       </>
     ),

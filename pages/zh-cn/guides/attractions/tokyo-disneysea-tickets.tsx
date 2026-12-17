@@ -147,7 +147,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "东京迪士尼乐园和迪士尼海洋能一天玩完吗？",
-    a: `一张门票不行。每张一日护照都指定一个园区和一个日期，购买后无法更改园区和票种，所以两个园区需要两张门票，通常分两天去。两个园区在每个日期的票价都相同。最后确认：${LAST_CHECKED}。`,
+    a: `仅凭一张门票无法游玩两个园区。每张一日护照都指定一个园区和一个日期，购买后无法更改园区和票种，所以两个园区需要两张门票，通常分两天去。两个园区在每个日期的票价都相同。最后确认：${LAST_CHECKED}。`,
   },
 ];
 
@@ -157,19 +157,19 @@ const SAME_DAY_COPY: Partial<KlookSameDayCard>[] = [
     label: "舞滨周边酒店",
     ctaLabel: "在 Klook 查看舞滨酒店 →",
     kind: "酒店",
-    why: "东京迪士尼海洋大部分日期开放时间为 9:00–21:00。住在舞滨，开园时就能到入口赶去翱翔和梦幻泉乡，夜间表演结束后也能很快回到酒店。",
+    why: "东京迪士尼海洋大部分日期开放时间为 9:00–21:00。住在舞滨，开园时即可入园，直奔翱翔和梦幻泉乡，夜间表演结束后也能很快回到酒店。",
   },
   {
     label: "羽田机场利木津巴士",
     ctaLabel: "查看羽田巴士 →",
     kind: "机场巴士",
-    why: "羽田的商品页把东京迪士尼度假区列在目的地之中，抵达当天就能带着托运行李直接到度假区。",
+    why: "羽田机场巴士的商品页面将东京迪士尼度假区列为目的地之一，抵达当天就能带着行李直接到度假区。",
   },
   {
-    label: "Klook 日本流量卡（eSIM）",
-    ctaLabel: "在 Klook 查看流量卡方案 →",
+    label: "Klook 日本上网卡（eSIM）",
+    ctaLabel: "在 Klook 查看上网卡方案 →",
     kind: "eSIM",
-    why: "迪士尼尊享卡、预约排队卡和手机点餐都在园内的东京迪士尼度假区 App 使用，整天都需要流量。",
+    why: "迪士尼尊享卡、预约排队卡和手机点餐都在园内的东京迪士尼度假区 App 使用，整天都需要上网。",
   },
 ];
 const sameDayCards: KlookSameDayCard[] = tokyoDisneySeaSameDayCards.map((card, i) => withKlookLocale(card, LOCALE, SAME_DAY_COPY[i]));
@@ -179,12 +179,12 @@ const tripPrepItems = [
   withKlookLocale(tokyoDisneyTripPrep[1], LOCALE, {
     label: "浦安／新浦安酒店",
     ctaLabel: "在 Klook 查看浦安酒店 →",
-    why: "再远一站，但通常比度假区旁的酒店便宜，这一带不少酒店有免费接驳车到园区入口；代价是要配合接驳车时刻表，而不是乘坐单轨电车。",
+    why: "再远一站，但通常比度假区旁的酒店便宜，这一带不少酒店有免费接驳车到园区入口；不过需要配合接驳车时刻表，而不是乘坐单轨电车。",
   }),
   withKlookLocale(tokyoDisneyTripPrep[3], LOCALE, {
     label: "成田机场利木津巴士",
     ctaLabel: "查看利木津巴士 →",
-    why: "从成田入境的话，同一家利木津巴士公司可带着托运行李前往东京市区的酒店和车站站点；各线路目的地不同，购票前请确认所选日期的停靠站。",
+    why: "从成田入境的话，乘坐同一家公司运营的利木津巴士，可携带行李前往东京市区的酒店和车站；各线路目的地不同，购票前请确认所选日期的停靠站。",
   }),
 ];
 
@@ -293,7 +293,7 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
         {/* The answer, before anything else on the page. */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>东京迪士尼海洋一日护照成人 ¥8,900–¥12,400</strong>，按东京迪士尼度假区官方日历逐日定价：2026 年 12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900，1–3 月大部分工作日 ¥9,900（青少年 ¥7,400–¥10,200，儿童 ¥5,300–¥5,900）。
+            <strong>东京迪士尼海洋一日护照成人 ¥8,900–¥12,400</strong>，根据东京迪士尼度假区官方票价日历，票价因日期而异：2026 年 12 月 ¥10,900–¥12,400，2027 年 1 月 6–8 日 ¥8,900，1–3 月大部分工作日 ¥9,900（青少年 ¥7,400–¥10,200，儿童 ¥5,300–¥5,900）。
             <strong>门票只在网上销售</strong>：在官方网站或 App 于入园日 2 个月前的日本时间 14:00 起购买，或在 Klook 等官方授权的购票渠道购买；入口不售票。梦幻泉乡不需要另外买票：入园的游客都能进入并排队体验，也可以付 ¥2,000–¥2,500 购买迪士尼尊享卡。价格、开售时间和规定均于 {LAST_CHECKED} 在度假区官方页面确认。
           </p>
           <p className={styles.bodyText}>
@@ -362,12 +362,12 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>价格</span>
           <h2 className={styles.sectionTitle}>2026–27 年东京迪士尼海洋门票多少钱？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            成人一日护照按日期 ¥8,900–¥12,400。度假区采用浮动票价，东京迪士尼乐园在每个日期的票价也相同。傍晚入园的门票更便宜：After 5 护照（工作日 17:00 起）12 月工作日成人 ¥6,600，After 3 护照（周末及节假日 15:00 起）12 月周末 ¥9,500–¥9,900。
+            成人一日护照按日期 ¥8,900–¥12,400。度假区采用浮动票价，东京迪士尼乐园在同一日期的票价也相同。傍晚入园的门票更便宜：After 5 护照（工作日 17:00 起）12 月工作日成人 ¥6,600，After 3 护照（周末及节假日 15:00 起）12 月周末 ¥9,500–¥9,900。
           </p>
           <Table head={["日期（东京迪士尼海洋）", "成人（18 岁及以上）", "青少年（12–17 岁）", "儿童（4–11 岁）", "销售状态"]} rows={priceRows} />
           <p className={styles.bodyText} style={noteStyle}>
             <strong>最后确认：{LAST_CHECKED}</strong>。来源：<Source href={CAL_URL}>tokyodisneyresort.jp/sc/ticket/</Source>{" "}
-            以及 <Source href={CAL_DEC_URL}>/en/ticket/index/202612/</Source> 至 202703 的每月日历（2026 年 12 月 6 日下午 2:20 的数据）。3 岁及以下免费。2027 年 2 月 7 日以后的日期虽已显示价格，但会在提前 2 个月的日本时间 14:00 逐日开售；票价由度假区制定，可能调整。
+            以及 <Source href={CAL_DEC_URL}>/en/ticket/index/202612/</Source> 至 2027 年 3 月的每月票价日历（2026 年 12 月 6 日下午 2:20 的数据）。3 岁及以下免费。2027 年 2 月 7 日以后的日期虽已显示价格，但会在提前 2 个月的日本时间 14:00 逐日开售；票价由度假区制定，可能调整。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={TICKET_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -407,7 +407,7 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>园区</span>
           <h2 className={styles.sectionTitle}>东京迪士尼海洋有哪些园区？梦幻泉乡需要另外买票吗？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            共有八个主题园区，梦幻泉乡是其中之一，不需要另外买票。根据东京迪士尼度假区的常见问题，所有进入东京迪士尼海洋的游客都能进入梦幻泉乡，排队即可体验；四项设施中有三项销售迪士尼尊享卡。东京迪士尼海洋 25 周年“Sparkling Jubilee”周年庆期间持续到 2027 年 3 月 31 日。
+            共有八个主题园区，梦幻泉乡是其中之一，不需要另外买票。根据东京迪士尼度假区的常见问题，所有进入东京迪士尼海洋的游客都能进入梦幻泉乡，排队即可体验；四项游乐设施中有三项可购买迪士尼尊享卡。东京迪士尼海洋 25 周年“Sparkling Jubilee”周年庆期间持续到 2027 年 3 月 31 日。
           </p>
           <Table head={["园区", "主要设施", "2026–27 年注意事项"]} rows={areaRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -421,7 +421,7 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           <span className={styles.sectionLabel}>前往日期</span>
           <h2 className={styles.sectionTitle}>2026–27 年哪几天去东京迪士尼海洋最好？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            从价格看，是 2027 年 1 月 6–8 日（¥8,900），其次是 1 月至 3 月中旬 ¥9,900 的工作日。度假区不公布拥挤预测，但官方日历上 12 月的周六和圣诞节（¥12,400）、新年和春假（¥11,900）票价最高。确定冬季日期前请先确认暂停开放的设施：地心探险之旅于 2027 年 1 月 8 日至 3 月 8 日暂停开放。
+            从价格看，是 2027 年 1 月 6–8 日（¥8,900），其次是 1 月至 3 月中旬 ¥9,900 的工作日。度假区不公布客流量预测，但官方日历上 12 月的周六和圣诞节（¥12,400）、新年和春假（¥11,900）票价最高。确定冬季日期前请先确认暂停开放的设施：地心探险之旅于 2027 年 1 月 8 日至 3 月 8 日暂停开放。
           </p>
           <Table head={["暂停开放或变更", "日期"]} rows={closureRows} />
           <p className={styles.bodyText} style={noteStyle}>
@@ -452,7 +452,7 @@ export default function ZhCnTokyoDisneySeaTicketsPage({ updated }: { updated: Pa
           </p>
         </section>
 
-        <BookingEsimCard lead="迪士尼尊享卡、预约排队卡和手机点餐都在园内的东京迪士尼度假区 App 使用，从入口开始就需要流量。" />
+        <BookingEsimCard lead="迪士尼尊享卡、预约排队卡和手机点餐都在园内的东京迪士尼度假区 App 使用，从入园起就需要上网。" />
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>

@@ -74,8 +74,8 @@ const transportRows = [
   {
     leg: "建議：札幌 → 小樽，JR 快速 Airport（快速エアポート）",
     time: "約 35 分鐘",
-    fare: `成人單程 ${JR_FARE}（自由席）；4 號車 uシート指定席 ¥1,800`,
-    note: `最常見的方式，不需要預約：1、2、3、5、6 號車是自由席。和開往新千歲機場的是同一班車，每小時有好幾班，Kitaca、Suica、PASMO 都可以直接刷驗票閘門。票價與時間於 ${LAST_CHECKED} 在 JR 北海道官網重新查核。`,
+    fare: `成人單程 ${JR_FARE}（自由席）；4 號車 u-Seat指定席 ¥1,800`,
+    note: `最常見的方式，不需要預約：1、2、3、5、6 號車是自由席。和開往新千歲機場的是同一條快速 Airport 路線，每小時有好幾班，Kitaca、Suica、PASMO 都可以直接刷驗票閘門。票價與時間於 ${LAST_CHECKED} 在 JR 北海道官網重新查核。`,
   },
   {
     leg: "札幌 → 小樽，普通列車（普通）",
@@ -115,18 +115,18 @@ const stopRows = [
     where: "從 JR 小樽站往下坡步行約 10 分鐘",
     allow: "步行 30–45 分鐘",
     cost: "散步免費；遊船另計",
-    note: "照片裡的風景是沿著運河的倉庫建築和步道上的煤氣燈。這是一個景，不是一整個下午，所以比較實際的安排是把運河和遊船或堺町通排在一起，而不是只把它當成目的地。",
+    note: "照片裡的風景是沿著運河的倉庫建築和步道上的煤氣燈。小樽運河是一處景點，不需要安排整個下午，所以比較實際的安排是把運河和遊船或堺町通排在一起，而不是只把它當成目的地。",
   },
   {
     stop: "小樽運河遊船",
     where: "中央橋旁的售票處與碼頭，從車站走一小段路",
     allow: "40 分鐘，另加業者要求的提前 15 分鐘報到",
     cost: `成人白天 ${CRUISE_DAY}、夜間 ${CRUISE_NIGHT}；小學生（兒童）白天夜間都是 ${CRUISE_CHILD}`,
-    note: `業者官方票價與航程時間，查核日期 ${SEASON}。成人票從國中生起算。冬季船上會加裝頂篷，但仍會因天候停航，在這段海岸並非形式上的提醒。運河是點燈後才好看的景色，建議搭夜間航班。`,
+    note: `業者官方票價與航程時間，查核日期 ${SEASON}。成人票從國中生起算。冬季船上會加裝頂篷，但仍會因天候停航，在這段海岸並非形式上的提醒。運河在夜間點燈後更好看，建議搭夜間船班。`,
   },
   {
     stop: "堺町通（堺町通り）",
-    where: "從運河延伸出去的舊商人區主街",
+    where: "從運河延伸出去的昔日的商業區主街",
     allow: "1–2 小時",
     cost: "免費；但通常會在這裡花錢",
     note: "改建自舊銀行與倉庫的建築裡有玻璃工房、音樂盒店、甜點店與蒸汽時鐘。小樽一日遊的時間大多花在這裡，這也是兩小時會覺得太短的原因。",
@@ -136,7 +136,7 @@ const stopRows = [
     where: "從運河往車站方向走進去幾個街區",
     allow: "午餐 1 小時",
     cost: "依店家價格，本頁不列出",
-    note: "小樽是漁港，壽司是遊客專程來吃、而不只是拍照的東西。週末熱門的店家最好先預約，這也是這一天真正需要預約的項目。",
+    note: "小樽是漁港，壽司是遊客專程來品嚐、而不只是拍照的美食。週末熱門的店家最好先預約，這也是這一天真正需要預約的項目。",
   },
   {
     stop: "天狗山纜車",
@@ -158,7 +158,7 @@ const shapeRows = [
   {
     shape: "半天（出門到回來約 4 小時）",
     covers: "運河、堺町通、蒸汽時鐘，加上午餐",
-    verdict: "足以說自己去過小樽；如果這天其他時間要留在札幌，這是最適合的安排",
+    verdict: "足以走訪小樽的主要景點；如果這天其他時間要留在札幌，這是最適合的安排",
     note: `兩段 ${JR_FARE} 的車程，搭車時間合計約 1 小時 10 分鐘。9:00 從札幌出發，14:00 就能回來，下午完整保留。`,
   },
   {
@@ -171,7 +171,7 @@ const shapeRows = [
     shape: "加上余市的長行程（10 小時以上）",
     covers: "上午小樽，下午 Nikka 蒸餾所",
     verdict: "為了蒸餾所值得，也是這一天中參加導覽行程明顯比自己去更好的唯一安排",
-    note: `Nikka 要求預約，官方交通頁面也提醒小樽與余市之間班次很少。班次稀少的路線另一端有一個固定時間的預約，參加導覽行程就不必自己處理這個問題。查核日期 ${OWN}。`,
+    note: `Nikka 要求預約，官方交通頁面也提醒小樽與余市之間班次很少：前往余市的列車班次很少，蒸餾所參觀又須按預約的固定時段，參加導覽行程就不必自己處理這個問題。查核日期 ${OWN}。`,
   },
   {
     shape: "在小樽住一晚",
@@ -184,11 +184,11 @@ const shapeRows = [
 const faqItems = [
   {
     q: "札幌到小樽怎麼去？",
-    a: `從札幌站搭 JR 快速 Airport（快速エアポート）：${JR_FAST}，成人單程 ${JR_FARE}，依據 JR 北海道官方票價頁與模範行程（${LAST_CHECKED} 重新查核）。1、2、3、5、6 號車是自由席，Kitaca、Suica、PASMO 都能刷驗票閘門，所以不必事先買票。4 號車 uシート指定席合計 ¥1,800，只有帶著行李箱或滑雪板袋時才值得。普通列車同樣 ${JR_FARE}，約 46 分鐘（2026 年 10 月 30 日查核），只有剛好停在月台上時才搭。`,
+    a: `從札幌站搭 JR 快速 Airport（快速エアポート）：${JR_FAST}，成人單程 ${JR_FARE}，依據 JR 北海道官方票價頁與模範行程（${LAST_CHECKED} 重新查核）。1、2、3、5、6 號車是自由席，Kitaca、Suica、PASMO 都能刷驗票閘門，所以不必事先買票。4 號車 u-Seat指定席合計 ¥1,800，只有帶著行李箱或滑雪板袋時才值得。普通列車同樣 ${JR_FARE}，約 46 分鐘（2026 年 10 月 30 日查核），只有剛好停在月台上時才搭。`,
   },
   {
     q: "札幌到小樽搭火車要多久、多少錢？",
-    a: `JR 快速 Airport 約 35 分鐘，單程 ${JR_FARE}，來回 ¥1,600，為 JR 北海道官方數字，${LAST_CHECKED} 重新查核。uシート指定席單程 ¥1,800。只為了一天的小樽行程，任何鐵路周遊券都不划算。`,
+    a: `JR 快速 Airport 約 35 分鐘，單程 ${JR_FARE}，來回 ¥1,600，為 JR 北海道官方數字，${LAST_CHECKED} 重新查核。u-Seat指定席單程 ¥1,800。只為了一天的小樽行程，任何鐵路周遊券都不划算。`,
   },
   {
     q: "從札幌去小樽一日遊值得嗎？",
@@ -208,15 +208,15 @@ const faqItems = [
   },
   {
     q: "小樽冬天去比較好嗎？",
-    a: `看運河的話，是的，而且有特別推薦的一週。依小樽觀光協會官方頁面，小樽雪燈之路（小樽雪あかりの路）舉辦期間為 ${SNOW_LIGHT_PATH}（${SEASON} 重新查核）；協會公布日期後註明「詳細は決まり次第お知らせいたします」（詳細內容確定後公布），因此 2027 年確定的只有日期，本頁不列出時間與會場。這段日期幾乎與 2027 年札幌雪祭（2 月 4 日至 11 日）重疊，這是火車擁擠的原因，也是兩個活動適合排在同一趟旅行的原因。冬季有兩點要注意。依日本氣象廳 1991–2020 年札幌平年值，2 月日最高氣溫平均為 ${FEB_MAX}（查核日期 ${JMA_CHECKED}），地面是壓實的雪而不是濕雪，防滑比防水更重要。另外，業者說明運河遊船會因天候停航，冬季確實可能發生，所以不要把旅程中唯一的晚上只押在遊船上。`,
+    a: `看運河的話，是的，而且有特別推薦的一週。依小樽觀光協會官方頁面，小樽雪燈之路（小樽雪あかりの路）舉辦期間為 ${SNOW_LIGHT_PATH}（${SEASON} 重新查核）；協會公布日期後註明「詳細は決まり次第お知らせいたします」（詳細內容確定後公布），因此 2027 年確定的只有日期，本頁不列出時間與會場。這段日期幾乎與 2027 年札幌雪祭（2 月 4 日至 11 日）重疊，這是火車擁擠的原因，也是兩個活動適合排在同一趟旅行的原因。冬季有兩點要注意。依日本氣象廳 1991–2020 年札幌平年值，2 月日最高氣溫平均為 ${FEB_MAX}（查核日期 ${JMA_CHECKED}），地面是壓實的雪而不是濕雪，防滑比防水更重要。另外，業者說明運河遊船會因天候停航，冬季確實可能發生，所以不要把旅程中唯一的夜晚全部安排在運河遊船上。`,
   },
   {
     q: "小樽和余市要排在同一天嗎？",
-    a: `如果您對威士忌有興趣，是的，而且這是這一天中跟團比搭火車更好的唯一部分。Nikka 威士忌余市蒸餾所距 JR 余市站步行 5 分鐘，從小樽搭 JR 函館本線約 30 分鐘，但 Nikka 官方交通頁面有一句決定性的提醒：「小樽站與余市站之間的列車班次很少」。再加上 Nikka 官方 FAQ 的「蒸餾所參觀導覽免費」與「請事先預約」，等於是在班次稀少的路線另一端有一個固定時間的預約，正是預訂巴士行程最適合的情況。兩者查核日期皆為 ${OWN}。若沒有預約仍要前往，商店、Rita's Kitchen 與 Nikka 博物館開放所有遊客，博物館試飲吧需付費，但不能進入生產區。蒸餾所 12 月 23 日至 1 月 7 日與 6 月 11 日休館。`,
+    a: `如果您對威士忌有興趣，是的，而且這是這一天中跟團比搭火車更好的唯一部分。Nikka 威士忌余市蒸餾所距 JR 余市站步行 5 分鐘，從小樽搭 JR 函館本線約 30 分鐘，但 Nikka 官方交通頁面有一句決定性的提醒：「小樽站與余市站之間的列車班次很少」。再加上 Nikka 官方 FAQ 的「蒸餾所參觀導覽免費」與「請事先預約」，等於前往余市的列車班次很少，蒸餾所參觀又須按預約的固定時段，這正是預訂巴士行程最適合的情況。兩者查核日期皆為 ${OWN}。若沒有預約仍要前往，商店、Rita's Kitchen 與 Nikka 博物館開放所有遊客，博物館試飲吧需付費，但不能進入生產區。蒸餾所 12 月 23 日至 1 月 7 日與 6 月 11 日休館。`,
   },
   {
     q: "小樽運河遊船多少錢？需要預約嗎？",
-    a: `成人白天 ${CRUISE_DAY}、夜間 ${CRUISE_NIGHT}，小學生（兒童）白天夜間都是 ${CRUISE_CHILD}，航程 40 分鐘，為業者官方數字，查核日期 ${OWN}。成人票從國中生起算。在中央橋旁的售票處與碼頭上船，從車站走一小段路即到，業者要求出發前 15 分鐘報到。預約不是必要的，但比較穩妥：這是依固定時刻表航行的小船，小鎮又常有旅行團，2 月或 8 月下午的特定航班值得先訂，5 月平日通常可以現場搭乘。夜間航班最值得安排：運河是點燈後的景色，票價只差 ¥200。業者自己提醒的一點：會因天候停航。`,
+    a: `成人白天 ${CRUISE_DAY}、夜間 ${CRUISE_NIGHT}，小學生（兒童）白天夜間都是 ${CRUISE_CHILD}，航程 40 分鐘，為業者官方數字，查核日期 ${OWN}。成人票從國中生起算。在中央橋旁的售票處與碼頭上船，從車站走一小段路即到，業者要求出發前 15 分鐘報到。預約不是必要的，但比較穩妥：這是依固定時刻表航行的小船，小鎮又常有旅行團，2 月或 8 月下午的特定船班值得先訂，5 月平日通常可以現場搭乘。夜間船班最值得安排：運河在夜間點燈後更好看，票價只差 ¥200。業者自己提醒的一點：會因天候停航。`,
   },
   {
     q: "小樽一日遊需要買鐵路周遊券嗎？",
@@ -224,7 +224,7 @@ const faqItems = [
   },
   {
     q: "帶小孩去小樽一日遊合適嗎？",
-    a: `比北海道大部分地方合適，原因是幾乎都能步行，而且多數免費。運河散步、蒸汽時鐘、堺町通的音樂盒店與玻璃工房都在平地上步行可到，運河遊船小學生（兒童）${CRUISE_CHILD}、成人 ${CRUISE_DAY}。下雨或很冷的下午可以去室內的小樽水族館；冬季從札幌出發的雪上樂園一日遊，則是把小樽和玩雪排在一起。有兩點要注意：從車站到運河是下坡，回程就是拖著疲累的腳走上坡；運河與堺町通一帶是石板路，12 月到 3 月積雪壓實，推嬰兒車比札幌市區辛苦。`,
+    a: `比北海道大部分地方合適，原因是幾乎都能步行，而且多數免費。運河散步、蒸汽時鐘、堺町通的音樂盒店與玻璃工房都在平地上步行可到，運河遊船小學生（兒童）${CRUISE_CHILD}、成人 ${CRUISE_DAY}。下雨或很冷的下午可以去室內的小樽水族館；冬季從札幌出發的雪上樂園一日遊，則是把小樽和玩雪排在一起。有兩點要注意：從車站到運河是下坡，回程就是拖著疲憊的雙腳走上坡；運河與堺町通一帶是石板路，12 月到 3 月積雪壓實，推嬰兒車比札幌市區辛苦。`,
   },
   {
     q: "小樽下雨天可以做什麼？",
@@ -232,7 +232,7 @@ const faqItems = [
   },
   {
     q: "抵達新千歲機場當天可以去小樽嗎？",
-    a: `可以，而且是善用抵達日下午的好方法。依 JR 北海道官方機場頁面，新千歲機場到小樽最快 73 分鐘（查核日期 ${OWN}），快速 Airport 不用換車就經過札幌開到小樽，所以不必先放行李。同一頁面顯示 9:00 至 16:00 每小時有 6 班機場列車，機場到札幌的票價為 ${AIRPORT_FARE}。有兩個條件：班機要在中午前後抵達，下午才夠用；行李要有地方放。小樽站的置物櫃在活動期間會客滿，所以可以當晚住小樽，或預約接送先到札幌飯店。班機較晚抵達的話，點燈的運河夜晚依然可行：散步免費，夜間遊船在天黑後出航。`,
+    a: `可以，而且是善用抵達日下午的好方法。依 JR 北海道官方機場頁面，新千歲機場到小樽最快 73 分鐘（查核日期 ${OWN}），快速 Airport 不用換車就經過札幌開到小樽，所以不必先放行李。同一頁面顯示 9:00 至 16:00 每小時有 6 班機場列車，機場到札幌的票價為 ${AIRPORT_FARE}。有兩個條件：班機要在中午前後抵達，下午才夠用；行李要有地方放。小樽站的寄物櫃在活動期間會被用滿，所以可以當晚住小樽，或預約接送先到札幌飯店。班機較晚抵達的話，點燈的運河夜晚依然可行：散步免費，夜間遊船在天黑後出航。`,
   },
 ];
 
@@ -241,7 +241,7 @@ const otaruSameTrip: KlookTripPrepItem[] = [
     label: "Klook 日本 eSIM",
     ctaLabel: "在 Klook 查看 eSIM →",
     url: klookFor(klookEsim.url, LOCALE),
-    why: "影響小樽一日遊的是通知而不是門票：業者說明運河遊船會因天候停航，小樽到余市的列車班次少，錯過一班下午的行程就得重排。",
+    why: "小樽一日遊更需要留意即時的天氣與交通資訊，而不是事先購票：業者說明運河遊船會因天候停航，小樽到余市的列車班次少，錯過一班下午的行程就得重排。",
   },
   {
     label: "新千歲機場接送（包車與共乘）",
@@ -318,7 +318,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            <strong>從札幌出發的小樽一日遊</strong>，搭 JR 快速 Airport 單程<strong>約 35 分鐘</strong>，成人單程 <strong>{JR_FARE}</strong>，不需要劃位（JR 北海道，查核日期 {LAST_CHECKED}）。半天可以逛運河、堺町通並吃壽司午餐；一整天則能加上 40 分鐘的運河遊船。只有加上余市的 Nikka 蒸餾所、滑雪場或雪上樂園時，才需要預訂行程。
+            <strong>從札幌出發的小樽一日遊</strong>，搭 JR 快速 Airport 單程<strong>約 35 分鐘</strong>，成人單程 <strong>{JR_FARE}</strong>，不需要劃位（JR 北海道，查核日期 {LAST_CHECKED}）。半天可以逛運河、堺町通並吃壽司午餐；若安排一整天，還能搭 40 分鐘的運河遊船。只有加上余市的 Nikka 蒸餾所、滑雪場或雪上樂園時，才需要預訂行程。
           </p>
         </section>
 
@@ -379,7 +379,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
               </div>
             </div>
             <p className={styles.verdictText}>
-              <strong>從札幌出發的小樽一日遊</strong>，搭快速 Airport 單程 <strong>{JR_FARE}、{JR_FAST}</strong>，為 JR 北海道官方數字（{LAST_CHECKED} 重新查核）；每小時好幾班，驗票閘門可刷 IC 卡，所以不必預約。到了小樽：從車站往下坡步行約 10 分鐘就是有煤氣燈的<strong>運河</strong>，看完約<strong>半小時</strong>；<strong>堺町通</strong>是有玻璃工房、音樂盒店與舊銀行建築的舊商人街，一兩個小時大多花在這裡；還有漁港小鎮的<strong>壽司</strong>。主要的付費項目是<strong>運河遊船</strong>：成人白天 <strong>{CRUISE_DAY}</strong>、夜間 <strong>{CRUISE_NIGHT}</strong>、小學生（兒童）<strong>{CRUISE_CHILD}</strong>，航程 <strong>40 分鐘</strong>；運河是點燈後的景色，所以夜間航班比較好。<strong>半天</strong>可以逛完市區；大多數人適合安排<strong>一整天</strong>；只有<strong>余市的 Nikka 蒸餾所</strong>值得排到 10 小時。遊船票價查核日期 {OWN}。
+              <strong>從札幌出發的小樽一日遊</strong>，搭快速 Airport 單程 <strong>{JR_FARE}、{JR_FAST}</strong>，為 JR 北海道官方數字（{LAST_CHECKED} 重新查核）；每小時好幾班，驗票閘門可刷 IC 卡，所以不必預約。到了小樽：從車站往下坡步行約 10 分鐘就是有煤氣燈的<strong>運河</strong>，看完約<strong>半小時</strong>；<strong>堺町通</strong>是有玻璃工房、音樂盒店與舊銀行建築的保留昔日風貌的商店街，一兩個小時大多花在這裡；還有漁港小鎮的<strong>壽司</strong>。主要的付費項目是<strong>運河遊船</strong>：成人白天 <strong>{CRUISE_DAY}</strong>、夜間 <strong>{CRUISE_NIGHT}</strong>、小學生（兒童）<strong>{CRUISE_CHILD}</strong>，航程 <strong>40 分鐘</strong>；運河在夜間點燈後更好看，所以夜間船班比較好。<strong>半天</strong>可以逛完市區；大多數人適合安排<strong>一整天</strong>；只有<strong>余市的 Nikka 蒸餾所</strong>值得排到 10 小時。遊船票價查核日期 {OWN}。
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={klookFor(yoichiOtaruWalkingTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.verdictBtn}>
@@ -395,7 +395,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
         <KlookTripPrep
           label="同一趟旅行要訂的"
           heading="小樽一日遊實際要預訂什麼"
-          intro="火車不在這份清單上：車站買票 ¥800，街道散步免費。剩下的是接收天氣與時刻表通知的行動數據、在小樽過夜時的機場交通、行程比一天長時才需要的周遊券、有導覽的余市行程，以及如果您是為了夜晚的運河而來，一間住宿。"
+          intro="火車票不需要事先預訂：車站買票 ¥800，街道散步免費。剩下的是接收天氣與時刻表通知的行動數據、在小樽過夜時的機場交通、行程比一天長時才需要的周遊券、有導覽的余市行程，以及如果您是為了夜晚的運河而來，一間住宿。"
           items={otaruSameTrip}
         />
 
@@ -405,7 +405,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>交通</span>
           <h2 className={styles.sectionTitle}>札幌到小樽怎麼去？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            從札幌站搭<strong>快速 Airport（快速エアポート）</strong>，<strong>{JR_FAST}</strong>、<strong>{JR_FARE}</strong>。這是 JR 北海道官方數字，也是幾乎所有人的答案：和開往新千歲機場的是同一班車，每小時好幾班，6 節車廂中有 5 節是自由席，Kitaca、Suica、PASMO 都能刷驗票閘門。下表加上其他選擇，以及本頁唯一真正麻煩的一段：小樽到余市。
+            從札幌站搭<strong>快速 Airport（快速エアポート）</strong>，<strong>{JR_FAST}</strong>、<strong>{JR_FARE}</strong>。這是 JR 北海道官方數字，也是幾乎所有人的答案：和開往新千歲機場的是同一條快速 Airport 路線，每小時好幾班，6 節車廂中有 5 節是自由席，Kitaca、Suica、PASMO 都能刷驗票閘門。下表加上其他選擇，以及本行程中唯一交通真正不便的一段：小樽到余市。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -439,7 +439,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>有什麼</span>
           <h2 className={styles.sectionTitle}>在小樽實際要做什麼？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            走一條街、吃一頓飯，再決定要不要加上搭船或上山。小樽是從車站沿著下坡展開的港町，規劃前值得知道的是：幾乎不用花錢。下面 6 個地點中，只有 2 個要付費，其餘都能免費走進去。
+            逛逛商店街、吃頓飯，再決定要不要搭運河遊船或上天狗山。小樽是從車站沿著下坡展開的港町，規劃前值得知道的是：幾乎不用花錢。下面 6 個地點中，只有 2 個要付費，其餘都能免費走進去。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -486,7 +486,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>停留時間</span>
           <h2 className={styles.sectionTitle}>小樽需要待多久？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            <strong>市區 3 到 4 小時就夠，5 到 6 小時是很充實的一天。</strong>因為車程又短又便宜，本頁真正要決定的不是怎麼去，而是要給小樽多少時間；一旦加上余市或點燈的運河，答案就完全不同。以下是四種安排，以及各自能看到什麼。
+            <strong>市區 3 到 4 小時就夠，5 到 6 小時是很充實的一天。</strong>因為車程又短又便宜，規劃小樽一日遊時，真正要決定的不是怎麼去，而是要在小樽停留多久；一旦加上余市或點燈的運河，答案就完全不同。以下是四種安排，以及各自能看到什麼。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
@@ -523,7 +523,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             這段日期幾乎與<strong>2027 年札幌雪祭（2 月 4 日至 11 日）</strong>完全重疊（執行委員會公告，查核日期 {FESTIVAL_CHECKED}）。因此這兩週快速 Airport 很擠，札幌客滿時小樽飯店是實際可行的替代選擇；也因此兩個活動值得排在同一趟旅行。雪祭的部分請看<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭指南</Link>；<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-itinerary">札幌雪祭 3 日行程</Link>則把小樽的晚上排在第 2 天，夾在大通會場與 Tsudome 會場的兩天之間。
           </p>
           <p className={styles.bodyText}>
-            2 月去小樽有兩件實際的事。依日本氣象廳 1991–2020 年札幌平年值，這一帶 2 月的<strong>日最高氣溫平均</strong>為 <strong>{FEB_MAX}</strong>（查核日期 {JMA_CHECKED}），腳下是壓實的雪而不是濕雪，防滑比防水更重要，運河與堺町通一帶的石板路是整趟旅程最滑的地方。另外，依業者的說明，<strong>運河遊船會因天候停航</strong>，如果點燈的航班是您此行的目的，請多留一個晚上。散步則不會取消：不管船有沒有開，運河、煤氣燈與堺町通都能免費走。
+            2 月去小樽有兩件實際的事。依日本氣象廳 1991–2020 年札幌平年值，這一帶 2 月的<strong>日最高氣溫平均</strong>為 <strong>{FEB_MAX}</strong>（查核日期 {JMA_CHECKED}），腳下是壓實的雪而不是濕雪，防滑比防水更重要，運河與堺町通一帶的石板路是整趟旅程最滑的地方。另外，依業者的說明，<strong>運河遊船會因天候停航</strong>，如果您此行主要是為了搭夜間船班欣賞運河點燈，請多留一個晚上。即使遊船停航，仍可沿運河散步：不管船有沒有開，都可免費漫步運河與堺町通，欣賞煤氣路燈。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(otaruSnowParkDayTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -545,7 +545,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             如果威士忌是您來北海道的理由之一，是的，而且這是這一天中參加導覽行程明顯比自己買車票更好的唯一一段。<strong>Nikka 威士忌余市蒸餾所</strong>距 JR 余市站<strong>步行 5 分鐘</strong>，從小樽搭 JR 函館本線約 <strong>30 分鐘</strong>，或從小樽站巴士總站搭巴士約 <strong>40 分鐘</strong>。這些都是 Nikka 官方數字（查核日期 {OWN}），決定性的一句話也在同一頁：<em>「小樽站與余市站之間的列車班次很少」</em>。
           </p>
           <p className={styles.bodyText}>
-            再加上 Nikka 官方 FAQ 的另外兩點。<em>「蒸餾所參觀導覽免費」</em>：不必預留門票錢。但<em>「請事先預約」</em>：參觀時間是固定的。在班次稀少的路線另一端有一個固定時間的預約，正是導覽行程最能派上用場的情況，所以本段推薦下面兩個行程，而不是自己買車票。若自行前往又沒有預約，蒸餾所商店、Rita&apos;s Kitchen 與 Nikka 博物館開放所有遊客，博物館試飲吧需付費；沒有預約參觀則不能進入生產區。蒸餾所 <strong>12 月 23 日至 1 月 7 日</strong>與 <strong>6 月 11 日</strong>休館（{SEASON} 重新查核），所以新年期間兩個行程都去不了蒸餾所。第一個是有英語助理隨行、搭火車與巴士的小團一日遊；第二個是行程名稱也包含沿海道路神威岬的巴士一日遊，12 月到 2 月預訂前，請先在行程頁面確認冬季路線。
+            再加上 Nikka 官方 FAQ 的另外兩點。<em>「蒸餾所參觀導覽免費」</em>：不必預留門票錢。但<em>「請事先預約」</em>：參觀時間是固定的。前往余市的列車班次很少，蒸餾所參觀又須按預約的固定時段，這正是導覽行程最能派上用場的情況，所以本段推薦下面兩個行程，而不是自己買車票。若自行前往又沒有預約，蒸餾所商店、Rita&apos;s Kitchen 與 Nikka 博物館開放所有遊客，博物館試飲吧需付費；沒有預約參觀則不能進入生產區。蒸餾所 <strong>12 月 23 日至 1 月 7 日</strong>與 <strong>6 月 11 日</strong>休館（{SEASON} 重新查核），所以新年期間兩個行程都去不了蒸餾所。第一個是有英語助理隨行、搭火車與巴士的小團一日遊；第二個是行程名稱也包含海岸景點神威岬的巴士一日遊，12 月到 2 月預訂前，請先在行程頁面確認冬季路線。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={klookFor(yoichiOtaruWalkingTour.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
@@ -567,13 +567,13 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             <div className={styles.whoForCard}>
               <p className={styles.whoForTitle}>只去小樽就搭火車</p>
               <p className={styles.whoForDesc}>
-                {JR_FARE}、{JR_FAST}，每小時好幾班，不必預約，刷 IC 卡進站。運河、堺町通與壽司午餐都在步行範圍內，沒有需要導遊才能去的地方，也沒有巴士能幫您省下的時間。只逛小樽的行程，等於花錢買一台用不到的巴士。
+                {JR_FARE}、{JR_FAST}，每小時好幾班，不必預約，刷 IC 卡進站。運河、堺町通與壽司午餐都在步行範圍內，沒有需要導遊才能去的地方，也沒有巴士能幫您省下的時間。只逛小樽的行程，等於花錢購買用不到的巴士接送服務。
               </p>
             </div>
             <div className={styles.whoForCard}>
               <p className={styles.whoForTitle}>行程有余市就參加導覽團</p>
               <p className={styles.whoForDesc}>
-                這才是真正需要跟團的情況。Nikka 要求事先預約，官方交通頁面也提醒小樽與余市之間班次很少：班次稀少的路線另一端有一個固定時間。導覽行程能同時解決這兩個問題，巴士團還能加上搭大眾運輸更難到的地方。
+                這才是真正需要跟團的情況。Nikka 要求事先預約，官方交通頁面也提醒小樽與余市之間班次很少：前往余市的列車班次很少，蒸餾所參觀又須按預約的固定時段。導覽行程能同時解決這兩個問題，巴士團還能加上搭大眾運輸更難到的地方。
               </p>
             </div>
             <div className={styles.whoForCard}>
@@ -590,7 +590,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             </div>
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.25rem" }}>
-            還有一樣不是交通也不是行程的東西要準備：行動數據。運河遊船看天氣開航，小樽到余市的班次很少，而 2027 年雪燈之路的詳細內容在撰寫本頁時還沒公布，這三件事都是透過手機而不是櫃檯得知的通知。{" "}
+            還有一樣不是交通也不是行程的東西要準備：行動數據。運河遊船看天氣開航，小樽到余市的班次很少，而 2027 年雪燈之路的詳細內容在撰寫本頁時還沒公布，這三項資訊都要透過手機即時查詢，而不是到櫃檯詢問。{" "}
             <KlookLink href={klookFor(klookEsim.url, LOCALE)} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
               查看 Klook eSIM →
             </KlookLink>{" "}
@@ -602,7 +602,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>周遊券</span>
           <h2 className={styles.sectionTitle}>小樽一日遊需要買鐵路周遊券嗎？</h2>
           <p className={styles.bodyText}>
-            不需要，差距大到不用計算機。來回票價是 <strong>¥1,600</strong>。相比之下，JR 北海道官方周遊券價格（查核日期 {OWN}）：<strong>北海道鐵路周遊券</strong>連續 5 日 <strong>¥22,000</strong>、7 日 <strong>¥28,000</strong>、10 日 <strong>¥37,000</strong>（入境前購買），在車站購買貴 ¥1,000。三種都是連續使用的周遊券，沒有可自選日期的版本。
+            不需要，光看票價就能看出差距。來回票價是 <strong>¥1,600</strong>。相比之下，JR 北海道官方周遊券價格（查核日期 {OWN}）：<strong>北海道鐵路周遊券</strong>連續 5 日 <strong>¥22,000</strong>、7 日 <strong>¥28,000</strong>、10 日 <strong>¥37,000</strong>（入境前購買），在車站購買貴 ¥1,000。三種都是連續使用的周遊券，沒有可自選日期的版本。
           </p>
           <p className={styles.bodyText}>
             周遊券要到一整週的北海道行程才有意義，而且那時通常也不是全北海道周遊券最適合。JR 北海道的兩種 4 日區域周遊券都能在小樽使用：<strong>札幌–登別區域周遊券</strong>（<strong>¥10,000</strong>）可在新千歲、札幌、小樽、登別使用；<strong>札幌–富良野區域周遊券</strong>（<strong>¥11,000</strong>）可在新千歲、札幌、小樽、美瑛、富良野、旭川使用（內陸一日遊請看<Link href="/guides/attractions/furano-biei-tour" hrefLang="en">札幌出發富良野與美瑛一日遊（英文）</Link>，比較火車與巴士團）。以札幌為據點的一週，應該先比較這兩種，因為這一週實際會搭的就是這些路段。<Link href="/zh-tw/guides/attractions/hokkaido-7-day-itinerary">北海道 7 日行程</Link>用實際的 7 晚路線算過一次，<Link href="/guides/transport/jr-pass-guide" hrefLang="en">JR Pass 攻略（英文）</Link>也用同樣方法計算全國版。小樽一天的話：買 {JR_FARE} 的車票，或直接刷 IC 卡。
@@ -618,10 +618,10 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
           <span className={styles.sectionLabel}>冬季旅程的其他部分</span>
           <h2 className={styles.sectionTitle}>冬天的小樽一日遊要搭配什麼？</h2>
           <p className={styles.bodyText}>
-            小樽是一天的行程，放在更長的旅程裡效果最好。<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">札幌 3 日行程（英文）</Link>把它排在第 2 天，介於市區日與長時間巴士團之間；<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours">北海道冬季一日遊</Link>指南則把這一天和旭山動物園、美瑛青池點燈行程以及雪地行程放在一起比較。如果您來北海道是為了雪，<Link href="/zh-tw/guides/attractions/niseko-ski-tours">二世谷滑雪指南</Link>介紹島上的度假村，小樽則適合排在機場與滑雪場之間當作休息日。<Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>示範如何把北海道接上本州的路線。旭山動物園的門票與冬季開放時間，請看<Link href="/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo">旭山動物園一日遊</Link>。
+            小樽是一天的行程，放在更長的旅程裡效果最好。<Link href="/guides/attractions/sapporo-3-day-itinerary" hrefLang="en">札幌 3 日行程（英文）</Link>把它排在第 2 天，介於市區日與長時間巴士團之間；<Link href="/zh-tw/guides/attractions/hokkaido-winter-tours">北海道冬季一日遊</Link>指南則把這一天和旭山動物園、美瑛青池點燈行程以及雪地行程放在一起比較。如果您來北海道是為了雪，<Link href="/zh-tw/guides/attractions/niseko-ski-tours">二世谷滑雪指南</Link>介紹北海道的滑雪度假村，小樽則適合排在機場與滑雪場之間當作休息日。<Link href="/zh-tw/guides/attractions/japan-winter-itinerary">日本冬季行程</Link>介紹如何串聯北海道與本州的旅遊路線。旭山動物園的門票與冬季開放時間，請看<Link href="/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo">旭山動物園一日遊</Link>。
           </p>
           <p className={styles.bodyText}>
-            如果您從東京出發、覺得北海道太遠，本州也有看雪的一日遊。<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en">高山與白川鄉行程（英文）</Link>可以看雪中的老街，<Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour">地獄谷雪猴一日遊</Link>是另一個冬季限定的行程。<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">東京出發 GALA 湯澤滑雪一日遊</Link>可以取代上面的札幌滑雪日；如果是點燈的運河吸引您來，<Link href="/guides/attractions/tokyo-illumination-tours" hrefLang="en">東京燈飾（英文）</Link>介紹了航程另一端的冬季燈光。
+            如果您從東京出發、覺得北海道太遠，本州也有看雪的一日遊。<Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en">高山與白川鄉行程（英文）</Link>可以看雪中的老街，<Link href="/zh-tw/guides/attractions/jigokudani-snow-monkey-tour">地獄谷雪猴一日遊</Link>是另一個冬季限定的行程。<Link href="/zh-tw/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">東京出發 GALA 湯澤滑雪一日遊</Link>可以取代上面的札幌滑雪日；如果是點燈的運河吸引您來，<Link href="/guides/attractions/tokyo-illumination-tours" hrefLang="en">東京燈飾（英文）</Link>介紹了東京的冬季燈飾。
           </p>
         </section>
 
@@ -653,7 +653,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
           heading="把小樽和其他景點排在一起的一日遊"
           intro="四個從札幌出發的行程，各自把小樽和光靠 ¥800 火車難以到達的地方排在一起：余市蒸餾所、雪上樂園或滑雪場。如果只去小樽，這些都不必取代火車。"
           tours={[
-            withKlookLocale(yoichiOtaruWalkingTour, LOCALE, { title: "札幌出發余市與小樽步行一日遊", desc: "有英語助理隨行的小團，搭火車與巴士：Nikka 余市蒸餾所、清酒酒造與小樽運河遊船，步行約 4 公里" }),
+            withKlookLocale(yoichiOtaruWalkingTour, LOCALE, { title: "札幌出發余市與小樽步行一日遊", desc: "有英語助理隨行的小團，搭火車與巴士：Nikka 余市蒸餾所、清酒酒廠與小樽運河遊船，步行約 4 公里" }),
             withKlookLocale(otaruShakotanYoichiCoachTour, LOCALE, { title: "小樽、神威岬、島武意海岸與余市蒸餾所巴士一日遊", desc: "沿積丹半島走一整天並加上余市蒸餾所，適合只逛小樽覺得一天不夠時" }),
             withKlookLocale(sapporoKokusaiOtaruDayTour, LOCALE, { title: "札幌國際滑雪場滑雪或玩雪＋小樽觀光一日遊", desc: "含札幌來回交通的 10 小時行程，分成初學者與中高級等多種方案" }),
             withKlookLocale(otaruSnowParkDayTour, LOCALE, { title: "小樽、白色戀人公園與雪上樂園一日遊", desc: "把小樽運河與蒸汽時鐘、白色戀人公園和玩雪排在一起的北海道一日遊" }),

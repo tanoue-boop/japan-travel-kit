@@ -77,10 +77,10 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
       answer={
         <>
           <p className={styles.bodyText}>
-            关西&amp;北陆地区铁路周游券<strong>成人 ¥19,000、儿童（6～11 岁）¥9,500</strong>，可<strong>连续使用 7 天</strong>，乘坐从关西机场、大阪、京都到福井、金泽、富山的 JR 西日本列车，包括雷鸟号（THUNDERBIRD）、<strong>敦贺–上越妙高的北陆新干线</strong>和<strong>新大阪–冈山的山阳新干线</strong>指定席。只做大阪 ⇄ 金泽往返的话，用 JR 西日本的 HOKURIKU One-way Ticket 共 ¥16,000；再加上往返的 HARUKA（分别买票共 ¥19,800），或加上富山（关西机场 → 京都 → 金泽 → 富山 → 大阪共 ¥21,090），周游券就更划算。
+            关西&amp;北陆地区铁路周游券<strong>成人 ¥19,000、儿童（6～11 岁）¥9,500</strong>，可<strong>连续使用 7 天</strong>，乘坐从关西机场、大阪、京都到福井、金泽、富山的 JR 西日本列车，包括雷鸟号（THUNDERBIRD）、<strong>敦贺–上越妙高的北陆新干线</strong>和<strong>新大阪–冈山的山阳新干线</strong>指定席。如果只是往返大阪与金泽，用 JR 西日本的 HOKURIKU One-way Ticket 共 ¥16,000；再加上往返的 HARUKA（分别买票共 ¥19,800），或加上富山（关西机场 → 京都 → 金泽 → 富山 → 大阪共 ¥21,090），周游券就更划算。
           </p>
           <p className={styles.bodyText}>
-            这张周游券到不了东京（上越妙高以东的北陆新干线，以及包括京都 ⇄ 新大阪在内的东海道新干线都不在范围内），也不含前往白川乡的巴士。预约座位免费：售票机可预约 6 次，之后在 JR 售票窗口预约。仅限以“短期停留”身份入境的外国护照持有人使用。依据 JR 西日本周游券页面，{CHECKED} 核实（页面底部的信息日期仍为 2024 年 8 月 1 日）。
+            这张周游券无法用于乘车前往东京（上越妙高以东的北陆新干线，以及包括京都 ⇄ 新大阪在内的东海道新干线都不在范围内），也不含前往白川乡的巴士。预约座位免费：售票机可预约 6 次，之后在 JR 售票窗口预约。仅限以“短期停留”身份入境的外国护照持有人使用。依据 JR 西日本周游券页面，{CHECKED} 核实（页面底部的信息日期仍为 2024 年 8 月 1 日）。
           </p>
         </>
       }
@@ -118,7 +118,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
             ],
             note: (
               <>
-                最近核实日期：{CHECKED_ISO}。来源：{ext(OFFICIAL, "JR 西日本，关西&北陆地区铁路周游券")}。Klook 按自己的价格销售周游券，请选择使用日期查看价格。
+                最近核实日期：{CHECKED_ISO}。来源：{ext(OFFICIAL, "JR 西日本，关西&北陆地区铁路周游券")}。Klook 上的周游券售价由平台自行设定，请选择使用日期查看价格。
               </>
             ),
           },
@@ -144,7 +144,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
               ["山阳新干线 新大阪 ⇔ 冈山，指定席（含 NOZOMI 和 MIZUHO）", "山阳新干线 冈山 ⇔ 博多"],
               ["HARUKA、雷鸟号、KONOTORI（东方白鹳号）等特急列车，指定席", "东海道新干线，包括京都 ⇔ 新大阪（请改乘 JR 京都线）"],
               ["JR 西日本新快速、快速和普通列车", "新快速的付费“A Seat”座位（另付费）"],
-              ["范围内的 SUPER HAKUTO（超级白兔号）／SUPER INABA（超级因幡号）", "其中上郡 ⇔ 鸟取区间（另付票价）"],
+              ["范围内的 SUPER HAKUTO（超级白兔号）／SUPER INABA（超级因幡号）", "上述列车的上郡 ⇔ 鸟取区间（另付票价）"],
               ["IR 石川铁道 金泽 ⇔ 津幡、爱之风富山铁道 富山 ⇔ 高冈，仅限全程乘坐", "在这两条线的中途车站下车"],
               ["HAPI-LINE 福井 越前花堂 ⇔ 福井，普通列车", "HAPI-LINE 福井这两站以外的区间"],
               ["京都丹后铁道（福知山 ⇔ 天桥立 ⇔ 丰冈、宫津 ⇔ 西舞鹤），在路线图范围内", "路线图范围以外的线路"],
@@ -170,7 +170,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
             head: ["在哪里", "几次", "说明"],
             rows: [
               ["推荐：先用售票机，之后到 JR 售票窗口", "售票机 6 次；第 7 次起在售票窗口", "免费；乘车前预约"],
-              ["售票机", "最多 6 次", "在旅行社兑换或购买的周游券不能使用"],
+              ["售票机", "最多 6 次", "在旅行社兑换或购买的周游券不能使用售票机预约指定席"],
               ["JR 售票窗口", "不限次数", "第 7 次起只能在这里预约"],
               ["在线（JR-WEST ONLINE TRAIN RESERVATION）", "可在线预约座位", "仅限在该网站预订的周游券"],
               ["全车指定席列车", "必须预约", "这些列车没有自由席"],
@@ -187,7 +187,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
           title: "大阪到金泽用关西&北陆地区铁路周游券划算吗？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              只做大阪 ⇄ 金泽往返不划算：用 JR 西日本的 HOKURIKU One-way Ticket 共 ¥16,000。一周内再加上往返关西机场的 HARUKA、富山或冈山，周游券就更划算。下表各区间如果有 JR 西日本面向外国游客的单程票，就按该票价计算；这种单程票比普通票价便宜，所以这是对周游券最不利的比较。同一周还可以安排京都 ⇄ 天桥立一日游：JR 西日本的路线图把到天桥立的京都丹后铁道画在周游券范围内。
+              如果只是往返大阪与金泽，购买周游券并不划算：用 JR 西日本的 HOKURIKU One-way Ticket 共 ¥16,000。一周内再加上往返关西机场的 HARUKA、富山或冈山，周游券就更划算。下表各区间如果有 JR 西日本面向外国游客的单程票，就按该票价计算；这种单程票比普通票价便宜，所以这是对周游券最不利的比较。同一周还可以安排京都 ⇄ 天桥立一日游：JR 西日本的路线图把到天桥立的京都丹后铁道画在周游券范围内。
             </p>
           ),
           table: {
@@ -207,7 +207,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
               <>
                 最近核实日期：{CHECKED_ISO}。来源：{ext(HARUKA_OW, "JR 西日本，HARUKA One-way Ticket")}、
                 {ext(HOKURIKU_OW, "JR 西日本，HOKURIKU One-way Ticket")}、
-                {ext(KIPPU_RULES_P6, "JR 西日本《きっぷのルール》（2026 年 12 月号）北陆新干线票价")}（2026-12-09 查阅）。单程票不能在途中车站下车，所以无法用富山–大阪的车票在金泽停留。
+                {ext(KIPPU_RULES_P6, "JR 西日本《きっぷのルール》（2026 年 12 月号）北陆新干线票价")}（2026-12-09 查阅）。单程票不能在中途出站后继续使用，所以持富山–大阪的车票，不能在金泽中途出站后继续乘车。
               </>
             ),
           },
@@ -217,8 +217,8 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
                 city="kanazawa"
                 as="h3"
                 mapArea={false}
-                heading="周游券这一周在金泽住哪里"
-                intro="雷鸟号换乘后的新干线停靠金泽站；兼六园和东茶屋街乘巴士即可到达。"
+                heading="使用周游券期间，在金泽住哪里"
+                intro="乘坐雷鸟号并换乘北陆新干线后，可抵达金泽站；兼六园和东茶屋街乘巴士即可到达。"
               />
               <HotelStayBlock
                 city="kyoto"
@@ -301,7 +301,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
           title: "用关西&北陆地区铁路周游券可以去白川乡吗？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              只靠周游券不行。周游券可以到金泽或富山，但前往白川乡的巴士由浓飞巴士和北铁运营，不是 JR，所以从金泽出发每趟要另付 ¥2,900；时刻表请看{" "}
+              仅凭周游券无法抵达白川乡。周游券可以到金泽或富山，但前往白川乡的巴士由浓飞巴士和北铁运营，不是 JR，所以从金泽出发每趟要另付 ¥2,900；时刻表请看{" "}
               <Link href="/guides/transport/shirakawa-go-bus" hrefLang="en" style={linkStyle}>白川乡巴士攻略（英文）</Link>。
             </p>
           ),
@@ -309,7 +309,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
             head: ["前往白川乡的方式", "周游券以外的费用", "说明"],
             rows: [
               ["推荐：用关西&北陆地区铁路周游券到金泽 + 高速巴士", "单程 ¥2,900", "金泽 ⇔ 白川乡，75～85 分钟，所有班次均需预约座位"],
-              ["用关西&北陆地区铁路周游券到金泽 + 导览一日游", "行程费用", "巴士、导游和村落一次预订"],
+              ["用关西&北陆地区铁路周游券到金泽 + 导览一日游", "行程费用", "一次预订巴士、导游及村落游览"],
               ["改买高山北陆地区周游券", "周游券 ¥19,800，含巴士", "5 天，从大阪或名古屋经高山、白川乡和金泽"],
             ],
             note: (
@@ -330,7 +330,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
           title: "关西&北陆地区铁路周游券怎么买？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              在 Klook 购买会拿到兑换券；请在开具后 3 个月内在日本凭护照兑换，兑换时才会打印周游券。
+              在 Klook 购买会拿到兑换券；请在开具后 3 个月内在日本凭护照兑换，办理兑换时才会签发周游券。
             </p>
           ),
           table: {
@@ -349,13 +349,13 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
           title: "谁可以使用关西&北陆地区铁路周游券？",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              仅限以“短期停留”（短期滞在）身份入境日本的外国护照持有人；日本国籍者即使拥有海外永久居留权也不能使用。
+              仅限以“短期停留”（短期滞在）身份入境日本的外国护照持有人；日本国籍人士即使拥有海外永久居留权也不能使用。
             </p>
           ),
           table: {
             head: ["规定", "JR 西日本的说明"],
             rows: [
-              ["使用资格", "以“短期停留”（短期滞在）身份入境日本的外国护照持有人。日本国籍者不能使用，包括拥有海外永久居留权的人"],
+              ["使用资格", "以“短期停留”（短期滞在）身份入境日本的外国护照持有人。日本国籍人士不能使用，包括拥有海外永久居留权的人"],
               ["天数", "连续天数，从第一天 0:00 到最后一天 24:00（日本时间）"],
               ["预约座位", "免费，乘车前在售票机或售票窗口预约；第 7 次起只能在 JR 售票窗口预约"],
               ["幼儿", "每位周游券持有人可带 2 名 1～5 岁幼儿免费乘车，但幼儿不能占用指定席座位"],
@@ -386,9 +386,9 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
       }}
       links={
         <p className={styles.bodyText}>
-          目的地一侧的行程请看{" "}
+          抵达金泽后的行程请参考{" "}
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" hrefLang="en" style={linkStyle}>金泽 2 天行程（英文）</Link>，去山区的顺路行程请看{" "}
-          <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>高山与白川乡旅行团攻略（英文）</Link>。关西这一侧，{" "}
+          <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>高山与白川乡旅行团攻略（英文）</Link>。在关西地区，{" "}
           <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>关西 5 天行程（英文）</Link>介绍一周如何分配给京都、大阪和长途移动；只在京都、大阪、奈良移动的日子，请看{" "}
           <Link href="/zh-cn/guides/attractions/kansai-area-pass" style={linkStyle}>JR 关西地区铁路周游券</Link>攻略。从东京出发的话，请看{" "}
           <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>东京到金泽交通（英文）</Link>；要经北陆往返东京 ⇄ 大阪，{" "}
@@ -410,7 +410,7 @@ export default function ZhCnKansaiHokurikuAreaPassPage({ updated }: { updated: P
         },
         {
           q: "关西&北陆地区铁路周游券可以预约几次座位？",
-          a: "次数不限，而且免费，但售票机只能预约 6 次；第 7 次起要到 JR 售票窗口预约。在旅行社兑换或购买的周游券不能使用售票机预约。",
+          a: "次数不限，而且免费，但售票机只能预约 6 次；第 7 次起要到 JR 售票窗口预约。在旅行社兑换或购买的周游券不能使用售票机预约指定席。",
         },
         {
           q: "关西&北陆地区铁路周游券还是北陆拱型铁路周游券？",
