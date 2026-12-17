@@ -363,14 +363,14 @@ export const HOTEL_AREAS = {
 
   // ── Kanazawa (two new ids, confirmed 27 Nov 2026) ─────────────────────────
   kanazawa: {
-    name: { en: "Kanazawa Station area", ko: "가나자와역 주변", "zh-tw": "金澤站周邊", "zh-cn": "金泽站周边", th: "รอบสถานีคานาซาว่า" },
-    station: { en: "Kanazawa Station", ko: "가나자와역", "zh-tw": "金澤站", "zh-cn": "金泽站", th: "สถานีคานาซาว่า" },
+    name: { en: "Kanazawa Station area", ko: "가나자와역 주변", "zh-tw": "金澤站周邊", "zh-cn": "金泽站周边", th: "รอบสถานีคานาซาวะ" },
+    station: { en: "Kanazawa Station", ko: "가나자와역", "zh-tw": "金澤站", "zh-cn": "金泽站", th: "สถานีคานาซาวะ" },
     feature: {
       en: "Where the Hokuriku Shinkansen from Tokyo arrives and the city loop buses start (Klook's all-Kanazawa search).",
       ko: "도쿄발 호쿠리쿠 신칸센이 도착하고 시내 순환버스가 출발하는 역(클룩의 가나자와 전체 검색).",
       "zh-tw": "東京出發的北陸新幹線抵達站，市內周遊巴士也從這裡出發（Klook 金澤全區搜尋）。",
       "zh-cn": "东京出发的北陆新干线抵达站，市内周游巴士也从这里出发（Klook 金泽全区搜索）。",
-      th: "ที่ที่ชินคันเซ็น Hokuriku จากโตเกียวมาถึงและรถบัสวนรอบเมืองออกเดินทาง (หน้าค้นหาทั้งคานาซาว่าของ Klook)",
+      th: "จุดจอดของชินคันเซ็นโฮคุริคุจากโตเกียว และจุดขึ้นรถบัสวนรอบเมือง (หน้าค้นหาโรงแรมทั่วคานาซาวะบน Klook)",
     },
     path: "destination/c445-kanazawa/3-hotel/",
   },
@@ -382,7 +382,7 @@ export const HOTEL_AREAS = {
       ko: "겐로쿠엔, 가나자와성 공원, 21세기 미술관까지 모두 걸어갈 수 있습니다.",
       "zh-tw": "兼六園、金澤城公園與 21 世紀美術館都在步行範圍內。",
       "zh-cn": "兼六园、金泽城公园和 21 世纪美术馆都在步行范围内。",
-      th: "เดินไปสวนเคนโรคุเอ็น สวนปราสาทคานาซาว่า และพิพิธภัณฑ์ศตวรรษที่ 21 ได้ทั้งหมด",
+      th: "เดินไปสวนเคนโรคุเอ็น สวนปราสาทคานาซาวะ และพิพิธภัณฑ์ศิลปะร่วมสมัยศตวรรษที่ 21 ได้",
     },
     path: "destination/p50200296-kenroku-en/3-hotel/",
   },
@@ -394,7 +394,7 @@ export const HOTEL_AREAS = {
       ko: "아사노강 옆 옛 찻집 거리로, 가게가 열기 전 이른 아침에는 조용합니다.",
       "zh-tw": "淺野川旁的老茶屋街，清晨店家開門前很安靜。",
       "zh-cn": "浅野川旁的老茶屋街，清晨店铺开门前很安静。",
-      th: "ถนนโรงน้ำชาเก่าริมแม่น้ำอาซาโนะ ยามเช้าก่อนร้านเปิดจะเงียบสงบ",
+      th: "ย่านโรงน้ำชาเก่าริมแม่น้ำอาซาโนะ ยามเช้าก่อนร้านเปิดจะเงียบสงบ",
     },
     path: "destination/p50200504-higashi-chaya-district/3-hotel/",
   },
@@ -498,7 +498,7 @@ export const HOTEL_AREAS = {
       ko: "호쿠리쿠 신칸센 정차역으로 하쿠바와 스키장행 특급버스가 출발해, 여러 스키장을 한 거점에서 다닐 수 있습니다.",
       "zh-tw": "北陸新幹線停靠站，往白馬與各滑雪場的特急巴士從這裡出發，一個據點就能跑好幾個雪場。",
       "zh-cn": "北陆新干线停靠站，去白马和各滑雪场的特急巴士从这里出发，一个据点就能跑好几个雪场。",
-      th: "สถานีชินคันเซ็น Hokuriku ที่รถบัสด่วนไปฮาคุบะและลานสกีออกเดินทาง ใช้เป็นฐานเดียวไปได้หลายรีสอร์ท",
+      th: "สถานีชินคันเซ็นโฮคุริคุ ที่รถบัสด่วนไปฮาคุบะและลานสกีออกเดินทาง ใช้เป็นที่พักเดียวแล้วไปได้หลายรีสอร์ต",
     },
     path: "destination/c26277-nagano/3-hotel/",
   },
@@ -829,7 +829,7 @@ export const HOTEL_CITIES = {
     areas: ["hiroshimaStation", "peacePark", "miyajima"],
   },
   kanazawa: {
-    name: { en: "Kanazawa", ko: "가나자와", "zh-tw": "金澤", "zh-cn": "金泽", th: "คานาซาว่า" },
+    name: { en: "Kanazawa", ko: "가나자와", "zh-tw": "金澤", "zh-cn": "金泽", th: "คานาซาวะ" },
     areas: ["kanazawa", "kenrokuen", "higashiChaya"],
   },
   hakone: {

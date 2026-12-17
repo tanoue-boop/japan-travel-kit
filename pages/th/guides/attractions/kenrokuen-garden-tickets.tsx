@@ -112,7 +112,7 @@ export default function ThKenrokuenGardenTicketsPage({ updated }: { updated: Pag
           }),
           withKlookLocale(jrHokurikuAreaPass, LOCALE, {
             title: "JR Hokuriku Area Pass (4 วัน)",
-            desc: "นั่งชินคันเซ็นโฮคุริกุแบบไม่ระบุที่นั่งระหว่างสึรุงะถึงคุโรเบะอุนาซึกิออนเซ็น และรถไฟ JR ในฟุกุอิ อิชิกาวะ และโทยามะได้ 4 วัน",
+            desc: "นั่งชินคันเซ็นโฮคุริกุแบบไม่ระบุที่นั่งระหว่างสึรุกะถึงคุโรเบะอุนาซึกิออนเซ็น และรถไฟ JR ในฟุกุอิ อิชิกาวะ และโทยามะได้ 4 วัน",
           }),
         ],
       }}
