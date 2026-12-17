@@ -513,7 +513,10 @@ export default function ArashiyamaBambooForestTourPage({ updated }: { updated: P
           <p className={styles.bodyText} style={{ marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             These rows come from the listings as they appear in search results. The early walk&apos;s start time and most cancellation terms were not
             shown, and packages differ by date. The listing shows both, plus the current price. The Kyoto AVANTI
-            tour may cancel a date with fewer than 2 adults booked 4 days before.
+            tour may cancel a date with fewer than 2 adults booked 4 days before. Staying in Osaka and want the
+            deer the same day? A{" "}
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara tour from Osaka</Link>{" "}
+            pairs Arashiyama with Nara Park in about 9 to 10 hours.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={arashiyamaEarlyMorningWalk.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

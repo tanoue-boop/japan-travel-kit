@@ -383,7 +383,9 @@ export default function OsakaToKyotoPage({ updated }: { updated: PageUpdated }) 
             on JR is ¥1,160, so the one-day pass needs the HARUKA from Kansai Airport or a Nara or Himeji leg the same day
             to pay. Neither JR pass covers Kintetsu (Osaka-Namba to Kyoto via Yamato-Saidaiji, ¥1,140); the{" "}
             <Link href="/guides/transport/kintetsu-rail-pass">Kintetsu Rail Pass</Link> 1day (¥1,900) pays on an
-            Osaka–Nara–Kyoto day.
+            Osaka–Nara–Kyoto day. If you would rather not plan the trains, a{" "}
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara tour from Osaka</Link>{" "}
+            does both cities by coach in about 9 to 10 hours.
           </p>
           <div className={styles.tableWrap} style={{ marginTop: "1rem" }}>
             <div className={styles.tableScroll}>

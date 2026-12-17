@@ -8,7 +8,9 @@ import {
   arashiyamaNaraTodaijiTour,
   kyotoNaraKiyomizuTour,
   kyotoNaraUjiTour,
+  jrKansaiAreaPass3276,
 } from "../../../lib/klook-links";
+import HotelStayBlock from "../../../components/HotelStayBlock";
 import GygCompare, { GygCompareButton } from "../../../components/GygCompare";
 import { gygKyotoDayTrips, gygNaraFromOsaka } from "../../../lib/gyg-links";
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
@@ -19,9 +21,127 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 // Todai-ji fees and Great Buddha Hall hours re-read on todaiji.or.jp/en/information/haikan/ on 29 Nov 2026
 // (unchanged from 18 Nov; the page showed 8:00–17:00 for 29 Nov).
 const CHECKED = "19 October 2026";
-const TODAIJI_CHECKED = "29 November 2026";
-const TODAIJI_CHECKED_ISO = "2026-11-29";
+// Re-read again on 17 Dec 2026: unchanged (¥800 / ¥400, joint pass ¥1,200 / ¥600, 8:00–17:00 Nov–Mar).
+const TODAIJI_CHECKED = "17 December 2026";
+const TODAIJI_CHECKED_ISO = "2026-12-17";
 const TODAIJI_URL = "https://www.todaiji.or.jp/en/information/haikan/";
+
+// 17 Dec 2026 (jtk-20261217-R06), read by node fetch on the day:
+//   - VELTRA 179119 (operated by Heisei Enterprise): veltra.com/en/asia/japan/kansai/a/179119 —
+//     check-in VIP Villa Namba, 08:00 departure (check in 10 min before), Kinkaku-ji, Arashiyama,
+//     Fushimi Inari, Nara Park; Kinkaku-ji admission included, Todai-ji not; Standard package no
+//     lunch, second package adds Kobe beef shabu-shabu lunch; from USD 72.92 / USD 94.55; cancellation
+//     20% 8–11 business days before … 100% after 17:00 the day before. No duration printed.
+//   - VELTRA 190066 (operated by Tuyi Group Japan, "GOGODAY"): veltra.com/en/asia/japan/osaka/a/190066 —
+//     Nihombashi Station Exit 2 at 08:40 (or Kyoto Station Hachijo exit), Kiyomizu-dera area 10:30,
+//     Fushimi Inari 13:00, Nara Park 15:30; no meals, admissions paid on site; 50% 1–3 business days
+//     before, 100% after; latecomers not refunded; 70+ sign a waiver.
+//   - Headout 24255: headout.com/kyoto-day-tours/kyoto-and-nara-tour-from-osaka-or-kyoto-e-24255/ —
+//     8 hrs 40 mins – 10 hrs; Namba/Shinsaibashi or Kyoto Station; Kiyomizu area, Fushimi Inari,
+//     Nara Park (1.5 h), Shinsaibashi & Dotonbori (1 h); lunch and admissions excluded; free
+//     cancellation to 24 h before; not wheelchair accessible; 70+ need a medical certificate;
+//     late arrivals forfeit the booking; from ¥7,500 (shown as 25% off ¥10,000).
+//   - Kinkaku-ji ¥500 adult (shokoku-ji.jp/kinkakuji/access/, 9:00–17:00); Todai-ji re-read.
+//   - JR West "きっぷのルール" ebook p.40–41 (jr-odekake.net/ticket/guide/ebook/pages/pageindices/
+//     index40.html, index41.html): 大阪–京都 ¥580, 京都–奈良 ¥720, JR難波–奈良 ¥580.
+//   - Sunset in Kyoto, NAOJ (eco.mtk.nao.ac.jp/koyomi/dni/2026/s2712.html, 2027/s2701, s2702):
+//     16:45 on 1 Dec, 16:55 on 31 Dec, 17:24 on 31 Jan, 17:51 on 28 Feb.
+// Tour prices on this page are VELTRA's and Headout's own "from" figures. Klook prices are
+// never printed (they change by date and Klook answers automated reads with 403).
+const LAST_CHECKED = "2026-12-17";
+const VELTRA_179119 = "https://www.veltra.com/en/asia/japan/kansai/a/179119";
+const VELTRA_190066 = "https://www.veltra.com/en/asia/japan/osaka/a/190066";
+const HEADOUT_24255 = "https://www.headout.com/kyoto-day-tours/kyoto-and-nara-tour-from-osaka-or-kyoto-e-24255/";
+const KINKAKUJI_URL = "https://www.shokoku-ji.jp/kinkakuji/access/";
+const JRWEST_FARES_URL = "https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index40.html";
+const NAOJ_URL = "https://eco.mtk.nao.ac.jp/koyomi/dni/2026/s2712.html";
+
+const compareHead = ["Tour (where sold)", "Where it goes", "Leaves from, time", "Length", "Lunch", "Entry fees", "Cancellation"];
+const compareRows = [
+  {
+    tour: "Kinkaku-ji, Arashiyama, Fushimi Inari & Nara Park (VELTRA 179119)",
+    url: VELTRA_179119,
+    stops: "Kinkaku-ji, Arashiyama bamboo grove, Fushimi Inari, Nara Park; walk to Todai-ji on your own",
+    from: "VIP Villa Namba, 08:00 (check in 10 min before); ends there",
+    length: "Not printed on the listing",
+    lunch: "Standard package: no (buy in Arashiyama). Second package: Kobe beef shabu-shabu lunch",
+    fees: "Kinkaku-ji included; Todai-ji (¥800) paid by you",
+    cancel: "20% from 8–11 business days before, rising to 100% after 17:00 the day before",
+  },
+  {
+    tour: "Kiyomizu-dera, Gion, Fushimi Inari & Nara Park (VELTRA 190066)",
+    url: VELTRA_190066,
+    stops: "Kiyomizu-dera, Ninenzaka, Gion, Yasaka Shrine (10:30), Fushimi Inari (13:00), Nara Park and Todai-ji (15:30)",
+    from: "Nihombashi Station Exit 2, Osaka, 08:40 (or Kyoto Station Hachijo exit); ends at Nihombashi",
+    length: "Not printed; Nara stop starts 15:30",
+    lunch: "No meals",
+    fees: "None included; paid on site",
+    cancel: "50% 1–3 business days before; 100% after that or no-show",
+  },
+  {
+    tour: "Kyoto & Nara guided tour (Headout 24255)",
+    url: HEADOUT_24255,
+    stops: "Kiyomizu-dera area to Gion and Yasaka Shrine, Fushimi Inari, Nara Park (about 1.5 hours), then Shinsaibashi and Dotonbori (about 1 hour)",
+    from: "Namba/Shinsaibashi area or Kyoto Station; time on the voucher",
+    length: "8 hrs 40 mins – 10 hrs",
+    lunch: "Not included",
+    fees: "Not included",
+    cancel: "Free up to 24 hours before",
+  },
+];
+
+const costHead = ["Option (adult)", "Getting there and back", "Entry fees", "Total", "Time"];
+const costRows = [
+  {
+    option: "Answer: by train is cheaper; a tour buys you the logistics",
+    transport: "JR singles ¥1,880",
+    fees: "Todai-ji ¥800",
+    total: "¥2,680 by train vs USD 72.92+ or ¥7,500+ on a tour",
+    time: "About 70 min of trains out, plus the ride back",
+  },
+  {
+    option: "By train: Osaka → Kyoto → Nara → JR Namba",
+    transport: "¥580 + ¥720 + ¥580 = ¥1,880",
+    fees: "Todai-ji ¥800; Fushimi Inari and Nara Park free",
+    total: "¥2,680",
+    time: "Osaka–Kyoto about 29 min, Kyoto–Nara about 41 min",
+  },
+  {
+    option: "By train with the JR Kansai Area Pass (1 day)",
+    transport: "¥2,700, getting off at Inari included",
+    fees: "Todai-ji ¥800",
+    total: "¥3,500",
+    time: "Same trains",
+  },
+  {
+    option: "Add Kinkaku-ji to either train day",
+    transport: "Plus the city bus from Kyoto Station",
+    fees: "Kinkaku-ji ¥500 (9:00–17:00)",
+    total: "+¥500 and the bus",
+    time: "Adds a bus round trip across Kyoto",
+  },
+  {
+    option: "Tour: VELTRA 179119, Standard package",
+    transport: "From USD 72.92",
+    fees: "Kinkaku-ji included; Todai-ji ¥800 extra",
+    total: "From USD 72.92 + ¥800",
+    time: "Full day from 08:00",
+  },
+  {
+    option: "Tour: Headout 24255",
+    transport: "From ¥7,500 (shown as 25% off ¥10,000)",
+    fees: "All extra (Todai-ji ¥800 if you go in)",
+    total: "From ¥7,500 + fees",
+    time: "8 hrs 40 mins – 10 hrs",
+  },
+];
+
+const sunsetRows = [
+  { date: "1 December", sunset: "16:45" },
+  { date: "31 December", sunset: "16:55" },
+  { date: "31 January", sunset: "17:24" },
+  { date: "28 February", sunset: "17:51" },
+];
 
 const tourRows = [
   {
@@ -123,24 +243,24 @@ const steps = [
 
 const faqItems = [
   {
+    q: "Which Kyoto and Nara tour from Osaka should I book?",
+    a: "For a first visit, a Fushimi Inari plus Nara Park tour, then choose the Kyoto half: Kinkaku-ji and Arashiyama (VELTRA 179119 includes the Kinkaku-ji ticket and leaves VIP Villa Namba at 08:00) or Kiyomizu-dera and Gion (VELTRA 190066 leaves Nihombashi at 08:40; Headout's version adds an hour in Dotonbori). If plans may change, Headout's free cancellation up to 24 hours before is the most flexible of the three. Listings read on 17 December 2026.",
+  },
+  {
     q: "Can you do Kyoto and Nara in one day from Osaka?",
     a: "On a tour, yes — and that is largely what these tours exist for. Osaka sits between the two, so a coach can take in a slice of Kyoto and Nara Park in a single day of around nine hours. Doing it independently is harder than it looks: Kyoto and Nara are on different railway lines from Osaka, and you would be making two separate out-and-back trips with local buses at each end. What you cannot do in one day is see either city properly.",
   },
   {
     q: "How long is a Kyoto and Nara day tour from Osaka?",
-    a: `Expect a full day. One of the listings here is given as 8 hr 55 min to 9 hr 05 min, and the others describe a full-day itinerary departing central Osaka in the morning. Several offer a Kyoto departure as an alternative, which saves an hour or so if you are already staying in Kyoto. Durations as listed on ${CHECKED}.`,
+    a: "About 9 to 10 hours. Headout's listing gives 8 hrs 40 mins to 10 hrs, the Klook Arashiyama, Kinkaku-ji and Todai-ji tour 8 hr 55 min to 9 hr 05 min, and the VELTRA tours leave Osaka at 08:00 or 08:40. Several also board at Kyoto Station, which saves the Osaka–Kyoto leg if you are staying in Kyoto. In winter Kyoto's sunset is 16:45–17:51 (NAOJ), so the Nara stop often ends near dusk.",
   },
   {
-    q: "Which Kyoto and Nara tour package from Osaka should I pick?",
-    a: "For most first-timers, the Arashiyama, Kinkaku-ji and Nara Todai-ji tour, because it is the one of the four that goes inside the Great Buddha Hall. If you want the Sagano scenic railway through the Hozugawa valley, take the Sagano railway tour; for eastern Kyoto around Kiyomizu-dera, take the Kiyomizu-dera tour; and to add Uji with Byodo-in, take the three-city tour at the cost of less time anywhere.",
+    q: "Is a tour cheaper than doing Kyoto and Nara by train?",
+    a: "No. JR from Osaka to Kyoto (¥580), Kyoto to Nara (¥720) and Nara back to JR Namba (¥580) is ¥1,880, or ¥2,680 with Todai-ji's ¥800; the JR Kansai Area Pass (¥2,700 for a day) makes it ¥3,500 with stops included. Tours start from USD 72.92 (VELTRA) or ¥7,500 (Headout) before most entry fees. The tour buys you the coach between the sights, a guide and no planning. Fares read on JR West's official fare book on 17 December 2026.",
   },
   {
-    q: "How much is admission to Todai-ji in Nara?",
-    a: `The Great Buddha Hall (Daibutsuden) is ¥800 for an adult and ¥400 for ages 6–12, open 7:30–17:30 from April to October and 8:00–17:00 from November to March. A combined pass covering the Daibutsuden and the Todaiji Museum is ¥1,200 for an adult and ¥600 for ages 6–12. Nara Park itself, including the deer, is free to walk through. Read off Todai-ji's official site on ${TODAIJI_CHECKED}.`,
-  },
-  {
-    q: "Are temple entry fees included in these tours?",
-    a: "It varies by listing, and it is the detail most worth checking before you compare prices. Fushimi Inari and Nara Park are free, so no tour charges for them. Todai-ji's Great Buddha Hall (¥800 adult), Kinkaku-ji and Kiyomizu-dera all have their own admissions, and some tours include them while others leave you to pay at the gate. Read the inclusions on the listing rather than assuming.",
+    q: "What is not included in a Kyoto and Nara tour price?",
+    a: "Usually lunch, temple admissions and hotel pick-up. Of the three listings read on 17 December 2026, only VELTRA 179119 includes an admission (Kinkaku-ji) and a lunch package; Todai-ji's Great Buddha Hall (¥800 adult, 8:00–17:00 from November to March) is extra on all three. Fushimi Inari and Nara Park are free. Tours start from a fixed meeting point, not your hotel, and a late arrival forfeits the booking on VELTRA 190066 and Headout.",
   },
 ];
 
@@ -210,7 +330,7 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
                 {
                   "@type": "ListItem",
                   position: 4,
-                  name: "Kyoto and Nara Day Tour From Osaka",
+                  name: TITLE,
                   item: "https://www.japan-travel-kit.com/guides/attractions/kyoto-nara-day-tour-from-osaka",
                 },
               ],
@@ -234,7 +354,7 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
           <svg className={styles.breadSep} width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg><span className="sr-only"> / </span>
-          <span className={styles.breadCurrent}>Kyoto &amp; Nara Day Tour From Osaka</span>
+          <span className={styles.breadCurrent}>{TITLE}</span>
         </div>
       </div>
 
@@ -244,16 +364,13 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
           <p className={styles.eyebrow}>
             Updated {updated.label}
           </p>
-          <h1 className={styles.heroTitle}>
-            Kyoto and Nara Day Tour from Osaka (2026): <br />9-Hour Route, Stops &amp; Entry Fees
-          </h1>
+          <h1 className={styles.heroTitle}>{TITLE}</h1>
           <p className={styles.heroSubtitle}>
-            Four guided coach tours that do Kyoto and Nara in one day from Osaka, compared. A typical one leaves central Osaka in the morning, takes in Arashiyama or
-            Kiyomizu-dera in Kyoto, the deer at Nara Park and usually finishes at Fushimi Inari. Expect a full
-            day: one Klook listing gives 8 hr 55 min to 9 hr 05 min (as listed on {CHECKED}).
+            Kyoto and Nara tours from Osaka compared by route, meeting point, lunch, entry fees and cancellation,
+            with the train-only cost alongside. Tour listings read on 17 December 2026.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "Four itineraries compared", "Official Todai-ji prices"].map((t) => (
+            {[`Updated ${updated.label}`, "Tours vs trains costed", "Official fares and temple fees"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -272,28 +389,187 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
           </p>
         </div>
 
-        {/* Opening answer (18 Nov 2026; route and winter hours added 29 Nov). */}
+        {/* Opening answer (rewritten 17 Dec 2026, jtk-20261217-R06). */}
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
             <strong>
-              A Kyoto and Nara day tour from Osaka fits both cities into one day of about 9 hours: the Klook
-              Arashiyama, Kinkaku-ji and Nara Todai-ji tour is listed at 8 hr 55 min to 9 hr 05 min, leaving
-              central Osaka in the morning.
+              A Kyoto and Nara day tour from Osaka takes about 9 to 10 hours (8 hrs 40 mins to 10 hrs on
+              Headout&apos;s listing) and leaves central Osaka between 08:00 and 08:40, from Namba or Nihombashi.
             </strong>{" "}
-            The route runs Arashiyama or Kiyomizu-dera in Kyoto, the free deer park in Nara, and usually ends at
-            Fushimi Inari. Todai-ji&apos;s Great Buddha Hall costs ¥800 for an adult if the tour goes inside and
-            is open 8:00–17:00 from November to March. Tour prices change by date on Klook, so open a listing
-            for the price on yours.
+            The routes come in two main types, both with Fushimi Inari and the deer at Nara Park: Kinkaku-ji and
+            Arashiyama, or Kiyomizu-dera and Gion; a third adds Uji. Most leave lunch and Todai-ji&apos;s ¥800
+            Great Buddha Hall to you, and the same day by JR costs ¥1,880 in train fares.
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Compare</span>
+          <h2 className={styles.sectionTitle}>Which Kyoto and Nara Tour from Osaka Should You Book?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            For a first visit, the Fushimi Inari plus Nara Park type, then pick the Kyoto half you want:
+            Kinkaku-ji and Arashiyama, or Kiyomizu-dera and Gion. The table sets three listings side by side as
+            each operator&apos;s page showed them.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {compareHead.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}>
+                      <strong>Which to pick</strong>
+                    </td>
+                    <td style={{ fontSize: "0.88rem" }}>First visit: Fushimi Inari + Nara Park, plus Kinkaku-ji/Arashiyama or Kiyomizu-dera/Gion</td>
+                    <td style={{ fontSize: "0.88rem" }}>Namba or Nihombashi, 08:00–08:40</td>
+                    <td style={{ fontSize: "0.88rem" }}>9–10 hours</td>
+                    <td style={{ fontSize: "0.88rem" }}>Budget for lunch unless you book a lunch package</td>
+                    <td style={{ fontSize: "0.88rem" }}>Kinkaku-ji included only on VELTRA 179119; Todai-ji ¥800 extra on all</td>
+                    <td style={{ fontSize: "0.88rem" }}>Most flexible: Headout, free to 24 hours before</td>
+                  </tr>
+                  {compareRows.map((row) => (
+                    <tr key={row.tour}>
+                      <td className={styles.tdProvider}>
+                        <a href={row.url} target="_blank" rel="noopener noreferrer nofollow" className={styles.tdLink}>
+                          {row.tour}
+                        </a>
+                      </td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.stops}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.from}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.length}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.lunch}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.fees}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.cancel}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED}</strong>. Listings:{" "}
+            <a href={VELTRA_179119} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>VELTRA 179119</a>,{" "}
+            <a href={VELTRA_190066} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>VELTRA 190066</a>,{" "}
+            <a href={HEADOUT_24255} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>Headout 24255</a>.
+            The Fushimi Inari stop can be dropped over New Year because of traffic restrictions (VELTRA 179119).
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={kyotoNaraArashiyamaTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>
+              Kyoto &amp; Nara day tours from Osaka on Klook →
+            </KlookLink>
+            <GygCompareButton slug="kyoto-nara-day-tour-from-osaka" listing={gygNaraFromOsaka} />
+          </div>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Tour or train</span>
+          <h2 className={styles.sectionTitle}>Is a Tour Cheaper Than Doing Kyoto and Nara by Train?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            No. The same Fushimi Inari and Nara day by JR is ¥1,880 in fares, or ¥2,680 with Todai-ji; tours
+            start from USD 72.92 or ¥7,500 before most entry fees. What the tour buys is the coach between the
+            sights, a guide and no planning.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    {costHead.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {costRows.map((row, i) => (
+                    <tr key={row.option}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{row.option}</strong> : row.option}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.transport}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.fees}</td>
+                      <td className={styles.tdPrice}>{row.total}</td>
+                      <td style={{ fontSize: "0.88rem" }}>{row.time}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED}</strong>. Official pages:{" "}
+            <a href={JRWEST_FARES_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>
+              JR West fare book (Osaka–Kyoto ¥580, Kyoto–Nara ¥720, JR Namba–Nara ¥580)
+            </a>
+            ,{" "}
+            <a href={TODAIJI_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>Todai-ji</a>,{" "}
+            <a href={KINKAKUJI_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>Kinkaku-ji</a>.
+            Tour prices are the operators&apos; own &ldquo;from&rdquo; figures on the listings above and change by
+            date. On single tickets, getting off at Inari for Fushimi Inari splits the Kyoto–Nara fare into two
+            shorter ones; the Kansai Area Pass covers the stop.
+          </p>
+          <HotelStayBlock
+            city="kyoto"
+            as="h3"
+            mapArea={false}
+            heading="Staying in Kyoto instead of Osaka?"
+            intro="Kyoto Station is where the JR Nara Line to Inari and Nara leaves, and where several of these tours also pick up."
+          />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            Doing it yourself by JR?{" "}
+            <KlookLink href={jrKansaiAreaPass3276.url} target="_blank" rel="sponsored nofollow noopener" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              Get the JR Kansai Area Pass on Klook →
+            </KlookLink>{" "}
+            (¥2,700 for 1 day on JR West&apos;s site; see our{" "}
+            <Link href="/guides/attractions/kansai-area-pass">Kansai Area Pass guide</Link> for when it pays).
           </p>
         </section>
 
         <section className={styles.bodySection}>
-          <h2 className={styles.sectionTitle}>What Route Does a Kyoto and Nara Day Tour from Osaka Take?</h2>
+          <h2 className={styles.sectionTitle}>What Should You Know Before Joining?</h2>
           <p className={styles.bodyText}>
-            Osaka in the morning, a Kyoto stop (Arashiyama and Kinkaku-ji, or Kiyomizu-dera), Nara Park and
-            Todai-ji, then Fushimi Inari on the way back. Of the four tours compared here, the Arashiyama,
-            Kinkaku-ji and Nara Todai-ji itinerary is the only one that goes inside the Great Buddha Hall; pick
-            the Sagano railway or Uji tour only if those stops matter more to you.
+            Expect a lot of walking on uneven paths and a strict start. Headout&apos;s listing says the tour is not
+            wheelchair or pram accessible, guests aged 70 and over need a medical certificate, and late
+            arrivals forfeit the booking with no refund; VELTRA 190066 asks you to arrive 15 minutes early,
+            refunds no latecomers and has guests aged 70 and over sign a waiver. Bring a photo ID with the
+            voucher, money for lunch and entry fees, and shoes for the Fushimi Inari steps.
+          </p>
+          <p className={styles.bodyText}>
+            In winter the light goes early: Kyoto&apos;s sunset is 16:45 on 1 December and 17:51 on 28 February,
+            so a tour that reaches Nara Park at 15:30 (VELTRA 190066) has about an hour of daylight there.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Date (winter 2026–27)</th>
+                    <th>Sunset in Kyoto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className={styles.tdProvider}><strong>December to February</strong></td>
+                    <td className={styles.tdPrice}>16:45–17:51</td>
+                  </tr>
+                  {sunsetRows.map((row) => (
+                    <tr key={row.date}>
+                      <td className={styles.tdProvider}>{row.date}</td>
+                      <td className={styles.tdPrice}>{row.sunset}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
+            <strong>Last checked: {LAST_CHECKED}</strong>. Official source:{" "}
+            <a href={NAOJ_URL} target="_blank" rel="noopener noreferrer nofollow" style={{ color: "var(--accent)" }}>
+              National Astronomical Observatory of Japan, sunrise and sunset for Kyoto
+            </a>
+            .
           </p>
         </section>
 
@@ -310,9 +586,9 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
         <section className={styles.bodySection}>
           <h2 className={styles.sectionTitle}>How Long Is a Kyoto and Nara Day Tour from Osaka?</h2>
           <p className={styles.bodyText}>
-            A full day. One of the four listings compared here is given as 8 hr 55 min to 9 hr 05 min, and the
-            others describe a full-day itinerary leaving central Osaka in the morning (as listed on {CHECKED}).
-            From November to March, Todai-ji&apos;s Great Buddha Hall shuts at 17:00 rather than 17:30, so check
+            About 9 to 10 hours. Headout&apos;s listing gives 8 hrs 40 mins to 10 hrs (read {LAST_CHECKED}) and
+            the Klook Arashiyama, Kinkaku-ji and Todai-ji tour 8 hr 55 min to 9 hr 05 min (as listed on{" "}
+            {CHECKED}); the VELTRA tours leave Osaka at 08:00 and 08:40. From November to March, Todai-ji&apos;s Great Buddha Hall shuts at 17:00 rather than 17:30, so check
             when a winter tour reaches Nara.
           </p>
         </section>
@@ -326,7 +602,7 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Day length</p>
-                <p className={styles.verdictStatValue}>About 9 hours</p>
+                <p className={styles.verdictStatValue}>9–10 hours</p>
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>Usual finish</p>
@@ -378,7 +654,11 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
         {/* Tour comparison */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Four Kyoto &amp; Nara Itineraries</h2>
+          <h2 className={styles.sectionTitle}>Which Kyoto and Nara Tours Does Klook Sell from Osaka?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Four itineraries, and the Arashiyama, Kinkaku-ji and Todai-ji one is the only one of them that goes
+            inside the Great Buddha Hall.
+          </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>
               <table className={styles.table}>
@@ -426,10 +706,12 @@ export default function KyotoNaraDayTourFromOsakaPage({ updated }: { updated: Pa
         {/* Todai-ji admission */}
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Entry fees</span>
-          <h2 className={styles.sectionTitle}>What Todai-ji Costs if the Tour Does Not Include It</h2>
+          <h2 className={styles.sectionTitle}>What Is Not Included in the Price?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Nara Park is free and the deer cost nothing to look at, but the Great Buddha is inside a building
-            with a ticket desk. These are Todai-ji&apos;s own published rates. If Nara alone is enough, a{" "}
+            Usually lunch, temple admissions and hotel pick-up: of the three listings read on 17 December 2026,
+            only VELTRA 179119 includes an admission (Kinkaku-ji, ¥500 at the gate) and offers a lunch package,
+            and all three start from a fixed meeting point. Nara Park is free and the deer cost nothing to look
+            at, but the Great Buddha is inside a building with a ticket desk. These are Todai-ji&apos;s own published rates. If Nara alone is enough, a{" "}
             <Link href="/guides/attractions/nara-deer-park-tour">Nara deer park tour</Link> covers Todai-ji, the
             deer and Kasuga Taisha in an afternoon from Kyoto or Osaka.
           </p>

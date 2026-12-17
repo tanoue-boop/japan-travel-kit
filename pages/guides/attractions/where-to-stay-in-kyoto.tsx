@@ -472,7 +472,9 @@ export default function WhereToStayInKyotoPage({ updated }: { updated: PageUpdat
             and the Haruka and limousine bus from Kansai Airport arrive there (see{" "}
             <Link href="/guides/transport/kansai-airport-to-kyoto">Kansai Airport to Kyoto</Link>), the 100 and 101 sightseeing bus routes start
             there, and the Nara Line to Fushimi Inari and the Sagano Line to Arashiyama leave from the same
-            building. teamLab Biovortex Kyoto is a 7-minute walk from the station&apos;s Hachijo East Gate on
+            building. Several coach tours also pick up at Kyoto Station, including the{" "}
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara tour from Osaka</Link>{" "}
+            options with a Kyoto boarding point. teamLab Biovortex Kyoto is a 7-minute walk from the station&apos;s Hachijo East Gate on
             teamLab&apos;s own figure, with last entry at 19:30 — our{" "}
             <Link href="/guides/attractions/teamlab-kyoto-tickets">teamLab Biovortex Kyoto tickets</Link> guide has the
             price and hours.

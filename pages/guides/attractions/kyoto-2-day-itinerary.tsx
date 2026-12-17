@@ -654,7 +654,10 @@ export default function Kyoto2DayItineraryPage({ updated }: { updated: PageUpdat
             with three nights and a day trip to Nara or Uji, the{" "}
             <Link href="/guides/attractions/kyoto-3-day-itinerary">3-day Kyoto itinerary</Link>; and for both
             cities from one hotel, the{" "}
-            <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary">Osaka and Kyoto 3-day itinerary</Link>.
+            <Link href="/guides/attractions/osaka-kyoto-3-day-itinerary">Osaka and Kyoto 3-day itinerary</Link>. Based
+            in Osaka with a single day for both Kyoto and Nara, a{" "}
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka">Kyoto and Nara tour from Osaka</Link> is
+            the coach version.
             The <Link href="/guides/attractions/things-to-do-kyoto">things to do in Kyoto guide</Link> is the
             city-wide list, and the <Link href="/guides/transport/kyoto-transportation">Kyoto transportation
             guide</Link> covers every bus and line by sight.

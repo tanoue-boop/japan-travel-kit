@@ -915,7 +915,11 @@ export default function Osaka2DayItineraryPage({ updated }: { updated: PageUpdat
               getting around Osaka guide
             </Link>{" "}
             explains how the Midosuji Line and IC cards fit together. A Namba base also puts Kintetsu at the door
-            if you stretch the trip to a Nara day: our{" "}
+            if you stretch the trip to a Nara day (or book a{" "}
+            <Link href="/guides/attractions/kyoto-nara-day-tour-from-osaka" style={{ color: "var(--text)", fontWeight: 600 }}>
+              Kyoto and Nara tour from Osaka
+            </Link>{" "}
+            and let the coach do both): our{" "}
             <Link href="/guides/transport/kintetsu-rail-pass" style={{ color: "var(--text)", fontWeight: 600 }}>
               Kintetsu Rail Pass guide
             </Link>{" "}
