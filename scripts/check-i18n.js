@@ -751,6 +751,15 @@ const SEARCH_TERMS = {
     ko: "삿포로 스키장 당일치기",
     th: "ทัวร์สกีซัปโปโร",
   },
+  // Added 2026-12-18 (TR02): each market's phrasing for a Sapporo Snow Festival itinerary — 삿포로 눈축제
+  // 여행 코스 (Naver / Google Korea), 札幌雪祭行程 (Taiwan / Hong Kong and Singapore / Malaysia) and
+  // เทศกาลหิมะซัปโปโร แผนเที่ยว (Thailand); the tours page keeps the dates / tickets terms.
+  "/guides/attractions/sapporo-snow-festival-itinerary": {
+    "zh-tw": "札幌雪祭行程",
+    "zh-cn": "札幌雪祭行程",
+    ko: "삿포로 눈축제 여행 코스",
+    th: "เทศกาลหิมะซัปโปโร แผนเที่ยว",
+  },
   // Added 2026-12-18 (TR01): each market's phrasing for a Kumano Kodo tour — 구마노 고도 투어
   // (Naver / Google Korea), 熊野古道 一日遊 (Taiwan / Hong Kong), 熊野古道 一日游 (Singapore /
   // Malaysia) and คุมาโนะโคโด (Thailand).

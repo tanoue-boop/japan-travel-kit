@@ -412,7 +412,7 @@ export default function SapporoSkiDayTripKoPage({ updated }: { updated: PageUpda
           <span className={styles.sectionLabel}>예약</span>
           <h2 className={styles.sectionTitle}>언제 예약해야 하고, 바람이 강하면 어떻게 되나요?</h2>
           <p className={styles.bodyText}>
-            늦어도 전날까지 예약하세요. RUSUTSU EXPRESS는 전날 15:00에 예약을 마감하고, 데이네의 온라인 리프트권은 현장 매표소보다 ¥1,000 저렴합니다. 여행 날짜가 2월 눈축제와 겹친다면 삿포로 숙소를 먼저 예약하세요. 날짜는 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>에 있고, <Link href="/guides/attractions/sapporo-snow-festival-itinerary" hrefLang="en">삿포로 눈축제 3일 일정(영어)</Link>은 3일째를 스키 하는 날로 비워 둡니다. 바람이 강한 날에는 위쪽 리프트가 운행하지 않을 수 있고, 데이네는 날씨에 따라 운영 시간이 바뀐다고 안내합니다. 투어의 환불이나 일정 변경 조건은 상품마다 다르므로 날짜를 고르기 전에 취소 조건을 읽어 보세요.
+            늦어도 전날까지 예약하세요. RUSUTSU EXPRESS는 전날 15:00에 예약을 마감하고, 데이네의 온라인 리프트권은 현장 매표소보다 ¥1,000 저렴합니다. 여행 날짜가 2월 눈축제와 겹친다면 삿포로 숙소를 먼저 예약하세요. 날짜는 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>에 있고, <Link href="/ko/guides/attractions/sapporo-snow-festival-itinerary">삿포로 눈축제 3일 여행 코스</Link>은 3일째를 스키 하는 날로 비워 둡니다. 바람이 강한 날에는 위쪽 리프트가 운행하지 않을 수 있고, 데이네는 날씨에 따라 운영 시간이 바뀐다고 안내합니다. 투어의 환불이나 일정 변경 조건은 상품마다 다르므로 날짜를 고르기 전에 취소 조건을 읽어 보세요.
           </p>
           <p className={styles.bodyText}>
             <strong>보험:</strong> 일부 강습 상품은 상해보험 가입이 필요하며, 일반 여행자보험은 스키를 보장하지 않을 수 있습니다. <Link href="/ko/guides/money/japan-ski-travel-insurance">일본 스키 여행자보험</Link> 가이드에서 홋카이도 가족 스키 여행에 필요한 조건을 포함해 확인할 점을 정리했습니다.

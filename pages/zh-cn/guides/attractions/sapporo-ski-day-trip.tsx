@@ -408,7 +408,7 @@ export default function SapporoSkiDayTripZhCnPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>预订</span>
           <h2 className={styles.sectionTitle}>什么时候预订？刮大风怎么办？</h2>
           <p className={styles.bodyText}>
-            最晚在前一天预订。RUSUTSU EXPRESS 在前一天 15:00 截止预订，手稻的网上缆车票比售票处便宜 ¥1,000。如果你的日期和 2 月的札幌冰雪节重叠，请先订札幌的酒店；冰雪节日期请看<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌冰雪节指南</Link>，<Link href="/guides/attractions/sapporo-snow-festival-itinerary" hrefLang="en">札幌冰雪节 3 日行程（英文）</Link>把第 3 天留给了滑雪。刮大风的日子，山上的缆车可能停运，手稻也说明营业时间会因天气变动；行程退款或改期的规定由各商品页决定，选日期前请先看取消条款。
+            最晚在前一天预订。RUSUTSU EXPRESS 在前一天 15:00 截止预订，手稻的网上缆车票比售票处便宜 ¥1,000。如果你的日期和 2 月的札幌冰雪节重叠，请先订札幌的酒店；冰雪节日期请看<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-tours">札幌冰雪节指南</Link>，<Link href="/zh-cn/guides/attractions/sapporo-snow-festival-itinerary">札幌冰雪节 3 日行程</Link>把第 3 天留给了滑雪。刮大风的日子，山上的缆车可能停运，手稻也说明营业时间会因天气变动；行程退款或改期的规定由各商品页决定，选日期前请先看取消条款。
           </p>
           <p className={styles.bodyText}>
             <strong>保险：</strong>有些课程商品要求购买意外保险，而一般旅游保险可能不保滑雪。请看我们的<Link href="/zh-cn/guides/money/japan-ski-travel-insurance">日本滑雪旅游保险</Link>指南，了解需要确认的事项，包括全家去北海道滑雪需要的保障。

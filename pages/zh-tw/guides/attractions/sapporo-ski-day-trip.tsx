@@ -410,7 +410,7 @@ export default function SapporoSkiDayTripZhTwPage({ updated }: { updated: PageUp
           <span className={styles.sectionLabel}>預約</span>
           <h2 className={styles.sectionTitle}>什麼時候預約？遇到強風怎麼辦？</h2>
           <p className={styles.bodyText}>
-            最晚在前一天預約。RUSUTSU EXPRESS 的預約在前一天 15:00 截止，手稻的線上纜車票比售票櫃檯便宜 ¥1,000。若您的日期與 2 月的札幌雪祭重疊，請先訂好札幌的飯店；日期請看<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭指南</Link>，<Link href="/guides/attractions/sapporo-snow-festival-itinerary" hrefLang="en">札幌雪祭 3 天行程（英文）</Link>則把第 3 天留給滑雪。強風的日子，山上的纜車可能停駛，手稻也註明營運時間會因天候變動；行程是否退費或改期依各商品頁而定，選日期前請先閱讀取消條款。
+            最晚在前一天預約。RUSUTSU EXPRESS 的預約在前一天 15:00 截止，手稻的線上纜車票比售票櫃檯便宜 ¥1,000。若您的日期與 2 月的札幌雪祭重疊，請先訂好札幌的飯店；日期請看<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭指南</Link>，<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-itinerary">札幌雪祭 3 天行程</Link>則把第 3 天留給滑雪。強風的日子，山上的纜車可能停駛，手稻也註明營運時間會因天候變動；行程是否退費或改期依各商品頁而定，選日期前請先閱讀取消條款。
           </p>
           <p className={styles.bodyText}>
             <strong>保險：</strong>部分課程商品要求投保意外險，而一般旅遊保險可能不保滑雪。本站的<Link href="/zh-tw/guides/money/japan-ski-travel-insurance">日本滑雪旅遊保險</Link>指南整理了要確認的項目，也包括北海道親子滑雪需要的保障。

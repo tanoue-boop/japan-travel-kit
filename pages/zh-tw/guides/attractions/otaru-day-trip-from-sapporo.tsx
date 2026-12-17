@@ -520,7 +520,7 @@ export default function OtaruDayTripFromSapporoZhTwPage({ updated }: { updated: 
             看運河的話，是的，而且有特別推薦的一週。依小樽觀光協會官方頁面，<strong>小樽雪燈之路（小樽雪あかりの路）</strong>舉辦期間為<strong>{SNOW_LIGHT_PATH}</strong>（{SEASON} 重新查核）。協會公布日期後註明「詳細は決まり次第お知らせいたします」（詳細內容確定後公布），所以 2027 年已公布的只有日期，本頁也只寫日期，不推測時間與會場。
           </p>
           <p className={styles.bodyText}>
-            這段日期幾乎與<strong>2027 年札幌雪祭（2 月 4 日至 11 日）</strong>完全重疊（執行委員會公告，查核日期 {FESTIVAL_CHECKED}）。因此這兩週快速 Airport 很擠，札幌客滿時小樽飯店是實際可行的替代選擇；也因此兩個活動值得排在同一趟旅行。雪祭的部分請看<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭指南</Link>；<Link href="/guides/attractions/sapporo-snow-festival-itinerary" hrefLang="en">札幌雪祭 3 日行程（英文）</Link>則把小樽的晚上排在第 2 天，夾在大通會場與 Tsudome 會場的兩天之間。
+            這段日期幾乎與<strong>2027 年札幌雪祭（2 月 4 日至 11 日）</strong>完全重疊（執行委員會公告，查核日期 {FESTIVAL_CHECKED}）。因此這兩週快速 Airport 很擠，札幌客滿時小樽飯店是實際可行的替代選擇；也因此兩個活動值得排在同一趟旅行。雪祭的部分請看<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-tours">札幌雪祭指南</Link>；<Link href="/zh-tw/guides/attractions/sapporo-snow-festival-itinerary">札幌雪祭 3 日行程</Link>則把小樽的晚上排在第 2 天，夾在大通會場與 Tsudome 會場的兩天之間。
           </p>
           <p className={styles.bodyText}>
             2 月去小樽有兩件實際的事。依日本氣象廳 1991–2020 年札幌平年值，這一帶 2 月的<strong>日最高氣溫平均</strong>為 <strong>{FEB_MAX}</strong>（查核日期 {JMA_CHECKED}），腳下是壓實的雪而不是濕雪，防滑比防水更重要，運河與堺町通一帶的石板路是整趟旅程最滑的地方。另外，依業者的說明，<strong>運河遊船會因天候停航</strong>，如果點燈的航班是您此行的目的，請多留一個晚上。散步則不會取消：不管船有沒有開，運河、煤氣燈與堺町通都能免費走。

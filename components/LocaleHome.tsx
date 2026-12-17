@@ -124,6 +124,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "12 月到 2 月的雪祭、滑雪與雪猴：哪些要先訂，以及從哪裡出發。",
         routes: [
           "/zh-tw/guides/attractions/sapporo-snow-festival-tours",
+          "/zh-tw/guides/attractions/sapporo-snow-festival-itinerary",
           "/zh-tw/guides/attractions/hokkaido-winter-tours",
           "/zh-tw/guides/attractions/sapporo-ski-day-trip",
           "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo",
@@ -247,6 +248,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/zh-tw/guides/attractions/sapporo-snow-festival-tours":
         "2027 年 2 月 4 日至 11 日，三個會場都免費。真正要先訂的是住宿與周邊一日遊。",
+      "/zh-tw/guides/attractions/sapporo-snow-festival-itinerary":
+        "札幌雪祭行程攻略（2027 年 2/4–11）：3 天排好大通、電視塔與薄野冰雕，第 2 天去小樽雪燈之路（2/6–13），第 3 天 Tsudome 或滑雪。附交通、住宿區域與預訂時間。",
       "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo":
         "小樽一日遊從札幌出發：JR 快速 Airport 約 35 分鐘、單程 ¥800，不必預約。半天逛運河、堺町通與吃壽司，余市 Nikka 蒸餾所需預約，雪燈之路 2027 年 2 月 6 日至 13 日。",
       "/zh-tw/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
@@ -448,6 +451,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "12 月至 2 月的雪祭、滑雪与赏雪猴：什么要先订，以及从哪里出发。",
         routes: [
           "/zh-cn/guides/attractions/sapporo-snow-festival-tours",
+          "/zh-cn/guides/attractions/sapporo-snow-festival-itinerary",
           "/zh-cn/guides/attractions/hokkaido-winter-tours",
           "/zh-cn/guides/attractions/sapporo-ski-day-trip",
           "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo",
@@ -571,6 +575,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/zh-cn/guides/attractions/sapporo-snow-festival-tours":
         "2027 年 2 月 4–11 日，三个会场都免费。真正要先订的是住宿与周边一日游。",
+      "/zh-cn/guides/attractions/sapporo-snow-festival-itinerary":
+        "札幌雪祭行程攻略（2027 年 2/4–11）：3 天排好大通、电视塔和薄野冰雕，第 2 天去小樽雪灯之路（2/6–13），第 3 天 Tsudome 或滑雪。附交通、住宿区域和预订时间。",
       "/zh-cn/guides/attractions/otaru-day-trip-from-sapporo":
         "小樽一日游从札幌出发：JR 快速 Airport 约 35 分钟、单程 ¥800，不用预订。半天逛运河、堺町通再吃寿司，余市 Nikka 蒸馏所需预约，雪灯之路 2027 年 2 月 6 日至 13 日。",
       "/zh-cn/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
@@ -779,6 +785,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "12월부터 2월까지의 눈축제, 스키, 눈원숭이 — 무엇을 먼저 예약하고 어디서 출발할지.",
         routes: [
           "/ko/guides/attractions/sapporo-snow-festival-tours",
+          "/ko/guides/attractions/sapporo-snow-festival-itinerary",
           "/ko/guides/attractions/hokkaido-winter-tours",
           "/ko/guides/attractions/sapporo-ski-day-trip",
           "/ko/guides/attractions/otaru-day-trip-from-sapporo",
@@ -893,6 +900,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/ko/guides/attractions/sapporo-snow-festival-tours":
         "2027년 2월 4~11일, 세 회장 모두 무료. 먼저 예약할 것은 숙소와 근교 당일 투어입니다.",
+      "/ko/guides/attractions/sapporo-snow-festival-itinerary":
+        "삿포로 눈축제 여행 코스: 2027년 2월 4~11일 중 3일로 오도리·TV 타워·스스키노, 2일째 오타루 눈빛거리 축제(2월 6~13일), 3일째 쓰도무 또는 스키. 교통, 숙소 위치, 예약 시기까지 정리했습니다.",
       "/ko/guides/attractions/otaru-day-trip-from-sapporo":
         "삿포로 오타루 당일치기는 JR 쾌속 에어포트로 약 35분, 편도 ¥800이고 예약이 필요 없습니다. 운하·사카이마치·스시 반나절 코스, 요이치 닛카 증류소는 예약 필요, 눈빛거리 축제는 2027년 2월 6~13일.",
       "/ko/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":
@@ -1089,6 +1098,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         desc: "เทศกาลหิมะ สกี และลิงแช่ออนเซ็นช่วงธันวาคมถึงกุมภาพันธ์ — ควรจองอะไรก่อนและออกจากที่ไหน",
         routes: [
           "/th/guides/attractions/sapporo-snow-festival-tours",
+          "/th/guides/attractions/sapporo-snow-festival-itinerary",
           "/th/guides/attractions/hokkaido-winter-tours",
           "/th/guides/attractions/sapporo-ski-day-trip",
           "/th/guides/attractions/otaru-day-trip-from-sapporo",
@@ -1202,6 +1212,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
     blurbs: {
       "/th/guides/attractions/sapporo-snow-festival-tours":
         "4–11 กุมภาพันธ์ 2027 ทั้งสามสถานที่เข้าฟรี สิ่งที่ต้องจองก่อนคือที่พักและทริปรอบเมือง",
+      "/th/guides/attractions/sapporo-snow-festival-itinerary":
+        "เทศกาลหิมะซัปโปโร แผนเที่ยว 3 วัน (4–11 ก.พ. 2027): โอโดริ หอโทรทัศน์ ซูซูกิโนะ วันที่ 2 ไปโอตารุชม Otaru Snow Light Path (6–13 ก.พ.) วันที่ 3 สึโดมุหรือเล่นสกี พร้อมการเดินทาง ย่านที่พัก และเวลาที่ควรจอง",
       "/th/guides/attractions/otaru-day-trip-from-sapporo":
         "เที่ยวโอตารุ 1 วัน จากซัปโปโร นั่ง JR Rapid Airport ประมาณ 35 นาที เที่ยวละ ¥800 ไม่ต้องจอง ครึ่งวันพอสำหรับคลอง ซาไกมาจิ และซูชิ โรงกลั่น Nikka โยอิจิต้องจอง Snow Light Path 6–13 ก.พ. 2027",
       "/th/guides/attractions/asahiyama-zoo-day-trip-from-sapporo":

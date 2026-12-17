@@ -1345,6 +1345,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ 40 นาที คิโรโระ รุสุทสึ",
     thLabel: "ทัวร์สกีซัปโปโร",
   },
+  // Added 2026-12-18 (task jtk-20261218-TR02): the Sapporo Snow Festival itinerary (festival 4–11 Feb
+  // 2027). Titles lead with each market's itinerary phrasing, kept apart from sapporo-snow-festival-tours
+  // (dates / tickets): 삿포로 눈축제 여행 코스 (Naver / Google Korea), 札幌雪祭 行程 (Taiwan / Hong Kong and
+  // Singapore / Malaysia) and เทศกาลหิมะซัปโปโร แผนเที่ยว (Thailand).
+  {
+    en: "/guides/attractions/sapporo-snow-festival-itinerary",
+    zhTw: "/zh-tw/guides/attractions/sapporo-snow-festival-itinerary",
+    zhTitle: "札幌雪祭行程 2027：3天攻略、小樽雪燈之路",
+    zhLabel: "札幌雪祭行程",
+    zhCn: "/zh-cn/guides/attractions/sapporo-snow-festival-itinerary",
+    zhCnTitle: "札幌雪祭行程 2027：3天攻略、小樽雪灯之路",
+    zhCnLabel: "札幌雪祭行程",
+    ko: "/ko/guides/attractions/sapporo-snow-festival-itinerary",
+    koTitle: "삿포로 눈축제 여행 코스 2027: 3일 일정과 오타루",
+    koLabel: "삿포로 눈축제 여행 코스",
+    th: "/th/guides/attractions/sapporo-snow-festival-itinerary",
+    thTitle: "เทศกาลหิมะซัปโปโร แผนเที่ยว 3 วัน 2027: ซัปโปโรและโอตารุ",
+    thLabel: "แผนเที่ยวเทศกาลหิมะซัปโปโร",
+  },
   // Added 2026-12-18 (task jtk-20261218-TR01): the Kumano Kodo tour (a Klook Kansai day tour with the
   // Awaji / Koyasan / Kumano Kodo routes was booked on 16 Dec 2026). Titles lead with each market's
   // phrasing: 구마노 고도 투어 (Naver / Google Korea), 熊野古道 一日遊 (Taiwan / Hong Kong), 熊野古道 一日游

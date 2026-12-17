@@ -520,7 +520,7 @@ export default function OtaruDayTripFromSapporoKoPage({ updated }: { updated: Pa
             운하를 보려면 그렇고, 특히 추천하는 주가 있습니다. 오타루 관광협회 공식 페이지에 따르면 <strong>오타루 눈빛거리 축제(小樽雪あかりの路)</strong>는 <strong>{SNOW_LIGHT_PATH}</strong>에 열립니다({SEASON} 재확인). 협회는 날짜를 발표한 뒤 「詳細は決まり次第お知らせいたします」(자세한 내용은 정해지는 대로 알려 드립니다)라고 덧붙였으므로, 2027년 행사에서 발표된 것은 날짜뿐이고 이 페이지에도 날짜만 실었습니다. 시간과 행사장은 추정해서 싣지 않았습니다.
           </p>
           <p className={styles.bodyText}>
-            이 날짜는 <strong>2027년 삿포로 눈축제(2월 4~11일)</strong>와 거의 그대로 겹칩니다(실행위원회 발표, 확인일 {FESTIVAL_CHECKED}). 그래서 이 2주 동안 쾌속 에어포트가 붐비고, 삿포로 객실이 없을 때 오타루 호텔이 현실적인 대안이 됩니다. 또 두 행사를 따로 가기보다 한 여행으로 묶을 만한 이유이기도 합니다. 축제 쪽 일정은 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>에 자세히 정리했고, <Link href="/guides/attractions/sapporo-snow-festival-itinerary" hrefLang="en">삿포로 눈축제 3일 일정(영어)</Link>은 오도리와 쓰도무를 보는 날 사이인 2일째 저녁에 오타루를 넣었습니다.
+            이 날짜는 <strong>2027년 삿포로 눈축제(2월 4~11일)</strong>와 거의 그대로 겹칩니다(실행위원회 발표, 확인일 {FESTIVAL_CHECKED}). 그래서 이 2주 동안 쾌속 에어포트가 붐비고, 삿포로 객실이 없을 때 오타루 호텔이 현실적인 대안이 됩니다. 또 두 행사를 따로 가기보다 한 여행으로 묶을 만한 이유이기도 합니다. 축제 쪽 일정은 <Link href="/ko/guides/attractions/sapporo-snow-festival-tours">삿포로 눈축제 가이드</Link>에 자세히 정리했고, <Link href="/ko/guides/attractions/sapporo-snow-festival-itinerary">삿포로 눈축제 3일 여행 코스</Link>은 오도리와 쓰도무를 보는 날 사이인 2일째 저녁에 오타루를 넣었습니다.
           </p>
           <p className={styles.bodyText}>
             2월 오타루 하루에 알아 둘 점이 두 가지 있습니다. 일본 기상청 1991~2020년 삿포로 평년값으로 이 지역의 2월 <strong>일 최고기온 평균</strong>은 <strong>{FEB_MAX}</strong>입니다(확인일 {JMA_CHECKED}). 발밑의 눈은 젖어 있기보다 단단히 다져져 있어 방수보다 미끄럼 방지가 중요하고, 운하와 사카이마치 주변 돌길이 여행 중 가장 미끄러운 곳입니다. 또 운영사가 밝히듯 <strong>운하 크루즈는 날씨로 결항</strong>되므로, 불 켜진 운항이 여행의 목적이라면 저녁을 하루 더 확보해 두세요. 산책은 결항이 없습니다. 운하, 가스등, 사카이마치는 배가 다니지 않아도 무료로 걸을 수 있습니다.
