@@ -22,6 +22,7 @@ import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 import KlookSameDayCards from "../../../components/KlookSameDayCards";
 import { teamlabSameDayCards } from "../../../lib/teamlab-same-day-cards";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 
 // Same-day cards under the main CTA (task-jtk-20261115-P01).
 const SAME_DAY = teamlabSameDayCards("tokyo", "en");
@@ -331,6 +332,9 @@ export default function TeamLabTokyoTicketsPage({ updated }: { updated: PageUpda
             </KlookLink>
           </div>
         </section>
+
+        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="Tickets on your phone need data at the gate:" />
 
         <KlookTourPicks
           heading="Book the same day with your teamLab ticket"

@@ -40,6 +40,7 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
 
 // Korean edition of /guides/attractions/shibuya-sky-tickets. Mirrors the English page as
 // of 2026-11-01 block by block — same sections, tables, FAQ, Klook and GetYourGuide CTAs —
@@ -528,6 +529,9 @@ export default function KoShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />
 
         <EsimCtaTop />
+
+        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="휴대폰 티켓은 입장 게이트에서 데이터가 필요합니다:" />
 
         {/* Q1 — price */}
         <section className={styles.comparisonSection}>

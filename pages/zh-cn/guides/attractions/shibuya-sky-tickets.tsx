@@ -40,6 +40,8 @@ import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel, priceLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
 import HotelStayBlock from "../../../../components/HotelStayBlock";
+import ArrivalQuickBlock from "../../../../components/ArrivalQuickBlock";
+import EsimQuickLine from "../../../../components/EsimQuickLine";
 
 // Mirrors the English guide (/guides/attractions/shibuya-sky-tickets) block for block as of
 // 2026-11-01: same sections, tables, Klook and GetYourGuide CTAs in the same places. Every
@@ -529,6 +531,10 @@ export default function CnShibuyaSkyTicketsPage({ updated }: { updated: PageUpda
         <KlookSameDayCards heading="SHIBUYA SKY 同一天还能预订什么？" cards={sameDayCards} />
 
         <BookingEsimCard />
+
+        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="手机门票在入口处需要流量：" />
+        <EsimQuickLine />
 
         {/* A28: Klook hotel search by area (6.5%) — components/HotelStayBlock.tsx */}
         <HotelStayBlock city="tokyo" areas={["shibuya", "shinjuku", "tokyoStation", "ueno"]} />

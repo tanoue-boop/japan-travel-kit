@@ -17,6 +17,7 @@ import { hreflangLinks } from "../../../components/Hreflang";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 
 const DISNEY_TICKET_URL = "https://affiliate.klook.com/redirect?aid=119070&aff_adid=1304885&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F695-tokyo-disney-resort-1-day-pass-tokyo%2F";
 
@@ -765,6 +766,9 @@ export default function TokyoDisneyTicketsPage({ updated }: { updated: PageUpdat
             </Link>.
           </p>
         </section>
+
+        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="Tickets on your phone need data at the gate:" />
 
         {/* Validity and date changes — added 18 Nov 2026 (R04). First row is the answer. */}
         <section className={styles.comparisonSection}>

@@ -16,6 +16,7 @@ import { articleJsonLd, productOfferJsonLd } from "../../../lib/structured-data"
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
 import HotelStayBlock from "../../../components/HotelStayBlock";
 import { hreflangLinks } from "../../../components/Hreflang";
+import ArrivalQuickBlock from "../../../components/ArrivalQuickBlock";
 
 /**
  * Tokyo DisneySea tickets, added 6 Dec 2026 (task-jtk-20261206-02).
@@ -420,6 +421,9 @@ export default function TokyoDisneySeaTicketsPage({ updated }: { updated: PageUp
             </KlookLink>
           </div>
         </section>
+
+        {/* jtk-20261217-P01 (17 Dec 2026): Japan Wireless eSIM (JTK10) at the end of the first H2 section, below the Klook CTA. */}
+        <ArrivalQuickBlock placement="attraction-esim-h2" lead="Tickets on your phone need data at the gate:" />
 
         {/* Q2 — how to book */}
         <section className={styles.comparisonSection}>
