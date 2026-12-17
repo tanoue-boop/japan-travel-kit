@@ -798,7 +798,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             比較安靜的選擇方面，淺草的{" "}
             <Link href="/guides/attractions/kimono-rental-japan" style={linkStyle}>和服租借（英文）</Link>{" "}
             是要投入半天、有固定歸還時間的行程，而不只是借件衣服；{" "}
-            <Link href="/guides/attractions/tea-ceremony-japan" style={linkStyle}>茶道體驗（英文）</Link>{" "}
+            <Link href="/zh-tw/guides/attractions/tea-ceremony-japan" style={linkStyle}>東京茶道體驗</Link>{" "}
             不到一小時，大多數針對觀光客的方案都用英文教學；而{" "}
             <Link href="/guides/attractions/samurai-ninja-experience-tokyo" style={linkStyle}>武士與忍者體驗（英文）</Link>{" "}
             其實是用同一個名字在賣三種相當不同的東西。

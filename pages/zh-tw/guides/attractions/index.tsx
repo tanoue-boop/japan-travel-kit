@@ -134,7 +134,7 @@ const groups: ZhHubGroup[] = [
     key: "cities",
     label: "城市攻略",
     desc: "東京哪些景點需要提前買票，哪些可以直接前往，以及開街頭卡丁車需要哪些駕照。",
-    routes: ["/zh-tw/guides/attractions/things-to-do-tokyo", "/zh-tw/guides/attractions/tokyo-go-kart"],
+    routes: ["/zh-tw/guides/attractions/things-to-do-tokyo", "/zh-tw/guides/attractions/tokyo-go-kart", "/zh-tw/guides/attractions/tea-ceremony-japan"],
   },
   {
     key: "prep",
@@ -255,6 +255,8 @@ const BLURBS: Record<string, string> = {
     "真正容易售罄的景點門票只有四、五種。這份短名單說明哪些要提前多久購票，哪些可以等到當天早上再決定。",
   "/zh-tw/guides/attractions/tokyo-go-kart":
     "東京街頭卡丁車：Street Kart 官方價目表每人 ¥5,000–¥25,000，澀谷、秋葉原、東京灣等路線比較。需 1949 年日內瓦公約國際駕照、本國駕照與護照正本。",
+  "/zh-tw/guides/attractions/tea-ceremony-japan":
+    "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
   "/zh-tw/guides/transport/tokyo-airport-transfer":
     "從成田與羽田機場前往市區的各種交通方式，比較價格、所需時間與便利性，附上 2026 年車資，以及根據飯店位置提供的建議。",
   "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo":

@@ -751,6 +751,15 @@ const SEARCH_TERMS = {
     ko: "삿포로 스키장 당일치기",
     th: "ทัวร์สกีซัปโปโร",
   },
+  // Added 2026-12-18 (TR03): each market's phrasing for a Tokyo tea ceremony — 도쿄 다도 체험 (Naver /
+  // Google Korea), 東京茶道體驗 (Taiwan / Hong Kong), 东京茶道体验 (Singapore / Malaysia) and
+  // พิธีชงชาญี่ปุ่น โตเกียว (Thailand).
+  "/guides/attractions/tea-ceremony-japan": {
+    "zh-tw": "東京茶道體驗",
+    "zh-cn": "东京茶道体验",
+    ko: "도쿄 다도 체험",
+    th: "พิธีชงชาญี่ปุ่น โตเกียว",
+  },
   // Added 2026-12-18 (TR02): each market's phrasing for a Sapporo Snow Festival itinerary — 삿포로 눈축제
   // 여행 코스 (Naver / Google Korea), 札幌雪祭行程 (Taiwan / Hong Kong and Singapore / Malaysia) and
   // เทศกาลหิมะซัปโปโร แผนเที่ยว (Thailand); the tours page keeps the dates / tickets terms.

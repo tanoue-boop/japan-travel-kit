@@ -200,6 +200,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-tw/guides/attractions/things-to-do-tokyo",
           "/zh-tw/guides/attractions/tokyo-go-kart",
+          "/zh-tw/guides/attractions/tea-ceremony-japan",
           "/zh-tw/guides/attractions",
         ],
       },
@@ -344,6 +345,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "真正會售罄的門票只有四、五種。哪些要提前訂，哪些可以當天再決定。",
       "/zh-tw/guides/attractions/tokyo-go-kart":
         "官方價目表每人 ¥5,000–¥25,000。需 1949 年日內瓦公約國際駕照、本國駕照與護照正本。",
+      "/zh-tw/guides/attractions/tea-ceremony-japan":
+        "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
       "/zh-tw/guides/attractions":
         "繁體中文版的景點門票總覽：官方票價、預約方式與一日遊，依類別整理。",
       "/zh-tw/guides/transport/tokyo-airport-transfer":
@@ -527,6 +530,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
         routes: [
           "/zh-cn/guides/attractions/things-to-do-tokyo",
           "/zh-cn/guides/attractions/tokyo-go-kart",
+          "/zh-cn/guides/attractions/tea-ceremony-japan",
           "/zh-cn/guides/attractions",
         ],
       },
@@ -671,6 +675,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "真正容易售罄的只有四五个项目。哪些要提前订，哪些可以当天再决定。",
       "/zh-cn/guides/attractions/tokyo-go-kart":
         "官方价目表每人 ¥5,000–¥25,000。需要 1949 年日内瓦公约国际驾照、本国驾照和护照原件。",
+      "/zh-cn/guides/attractions/tea-ceremony-japan":
+        "东京茶道体验：浅草、银座、新宿、原宿 45–90 分钟每人 ¥3,500–¥5,720，穿和服的茶道在 Chazen ¥8,000（约 2 小时）。比较 10 个地点的时长、价格、和服与英语讲解，京都祇园也附在文中。",
       "/zh-cn/guides/attractions":
         "简体中文版的景点门票总览：官方票价、预约方式与一日游，按类别整理。",
       "/zh-cn/guides/transport/tokyo-airport-transfer":
@@ -820,6 +826,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/teamlab-tokyo-tickets",
           "/ko/guides/attractions/dotonbori-river-cruise",
           "/ko/guides/attractions/tokyo-go-kart",
+          "/ko/guides/attractions/tea-ceremony-japan",
           "/ko/guides/attractions/umeda-sky-building-tickets",
           "/ko/guides/attractions/osaka-castle-tickets",
           "/ko/guides/attractions/kenrokuen-garden-tickets",
@@ -1044,6 +1051,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "교토 아라시야마의 토롯코 열차는 1개월 전 0시에 예매가 열리고 편도 ¥880입니다. 12월 29일 이후 겨울 운휴, 2027년 신형 열차.",
       "/ko/guides/attractions/tokyo-go-kart":
         "공식 요금표 기준 1인 ¥5,000~¥25,000입니다. 1949년 제네바 협약 국제운전면허증, 본국 면허증, 여권 원본이 필요합니다.",
+      "/ko/guides/attractions/tea-ceremony-japan":
+        "도쿄 다도 체험: 아사쿠사·긴자·신주쿠·하라주쿠에서 45~90분, 1인 ¥3,500~¥5,720, 기모노 다도는 차젠 ¥8,000(약 2시간). 10곳의 소요 시간, 가격, 기모노와 영어 진행 여부를 비교하고 교토 기온도 함께 다룹니다.",
       "/ko/guides/esim/best-esim-japan":
         "클룩 일본 eSIM과 Airalo·Holafly·eSIM Go·Sakura Mobile의 요금·회선 비교.",
       "/ko/guides/esim/sakura-mobile-review":
@@ -1132,6 +1141,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/teamlab-kyoto-tickets",
           "/th/guides/attractions/dotonbori-river-cruise",
           "/th/guides/attractions/tokyo-go-kart",
+          "/th/guides/attractions/tea-ceremony-japan",
           "/th/guides/attractions/umeda-sky-building-tickets",
           "/th/guides/attractions/osaka-castle-tickets",
           "/th/guides/attractions/kenrokuen-garden-tickets",
@@ -1354,6 +1364,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "รถไฟโทรกโกะที่อาราชิยามะเปิดขาย 00:00 น. ล่วงหน้า 1 เดือน เที่ยวเดียว ¥880 หยุดหน้าหนาวหลัง 29 ธ.ค. และมีขบวนใหม่ปี 2027",
       "/th/guides/attractions/tokyo-go-kart":
         "ราคา ¥5,000–¥25,000 ต่อคนตามตารางราคาทางการ ต้องมีใบขับขี่สากลตามอนุสัญญาเจนีวา 1949 ใบขับขี่ และพาสปอร์ตตัวจริง",
+      "/th/guides/attractions/tea-ceremony-japan":
+        "พิธีชงชาญี่ปุ่นในโตเกียว 45–90 นาที คนละ ¥3,500–¥5,720 ที่อาซากุสะ กินซ่า ชินจูกุ ฮาราจูกุ ใส่กิโมโนที่ Chazen ¥8,000 (ประมาณ 2 ชม.) เทียบเวลา ราคา กิโมโน และภาษาอังกฤษ 10 แห่ง พร้อมกิออนที่เกียวโต",
       "/th/guides/esim/best-esim-japan":
         "eSIM ญี่ปุ่นของ Klook พร้อมเทียบราคาและเครือข่ายกับ Airalo, Holafly, eSIM Go และ Sakura Mobile",
       "/th/guides/esim/sakura-mobile-review":

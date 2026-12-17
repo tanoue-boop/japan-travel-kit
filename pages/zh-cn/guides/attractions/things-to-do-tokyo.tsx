@@ -768,7 +768,7 @@ export default function CnThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             比较安静的选择方面，浅草的{" "}
             <Link href="/guides/attractions/kimono-rental-japan" style={linkStyle}>和服租赁（英文）</Link>{" "}
             是要投入半天、有固定归还时间的行程，而不只是简单租一套和服；{" "}
-            <Link href="/guides/attractions/tea-ceremony-japan" style={linkStyle}>茶道体验（英文）</Link>{" "}
+            <Link href="/zh-cn/guides/attractions/tea-ceremony-japan" style={linkStyle}>东京茶道体验</Link>{" "}
             不到一小时，大多数面向游客的项目都用英文教学；而{" "}
             <Link href="/guides/attractions/samurai-ninja-experience-tokyo" style={linkStyle}>武士与忍者体验（英文）</Link>{" "}
             实际上，这个名称下包含三种差别很大的体验项目。

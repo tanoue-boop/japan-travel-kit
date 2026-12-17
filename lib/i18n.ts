@@ -1345,6 +1345,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "ทัวร์สกีซัปโปโร 2026-27: เทเนะ 40 นาที คิโรโระ รุสุทสึ",
     thLabel: "ทัวร์สกีซัปโปโร",
   },
+  // Added 2026-12-18 (task jtk-20261218-TR03): the Tokyo tea ceremony guide (a Klook Gion tea ceremony
+  // was booked on 17 Dec 2026). Titles lead with Tokyo, as the English title does: 도쿄 다도 체험 (Naver /
+  // Google Korea), 東京茶道體驗 (Taiwan / Hong Kong), 东京茶道体验 (Singapore / Malaysia) and
+  // พิธีชงชาญี่ปุ่น โตเกียว (Thailand); Kyoto (Gion) is in the body and FAQ.
+  {
+    en: "/guides/attractions/tea-ceremony-japan",
+    zhTw: "/zh-tw/guides/attractions/tea-ceremony-japan",
+    zhTitle: "東京茶道體驗 2026：10 個地點價格與時間比較",
+    zhLabel: "東京茶道體驗",
+    zhCn: "/zh-cn/guides/attractions/tea-ceremony-japan",
+    zhCnTitle: "东京茶道体验 2026：10 个地点价格与时间比较",
+    zhCnLabel: "东京茶道体验",
+    ko: "/ko/guides/attractions/tea-ceremony-japan",
+    koTitle: "도쿄 다도 체험 2026: 10곳 가격·시간 비교",
+    koLabel: "도쿄 다도 체험",
+    th: "/th/guides/attractions/tea-ceremony-japan",
+    thTitle: "พิธีชงชาญี่ปุ่น โตเกียว 2026: 10 แห่ง ราคาและเวลา",
+    thLabel: "พิธีชงชาญี่ปุ่น โตเกียว",
+  },
   // Added 2026-12-18 (task jtk-20261218-TR02): the Sapporo Snow Festival itinerary (festival 4–11 Feb
   // 2027). Titles lead with each market's itinerary phrasing, kept apart from sapporo-snow-festival-tours
   // (dates / tickets): 삿포로 눈축제 여행 코스 (Naver / Google Korea), 札幌雪祭 行程 (Taiwan / Hong Kong and
