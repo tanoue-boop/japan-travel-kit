@@ -589,7 +589,9 @@ export default function JapanFirstTimeItineraryPage({ updated }: { updated: Page
             Disney and the rest of the timed Japan attraction tickets are in{" "}
             <Link href="/guides/attractions" style={{ color: "var(--text)", fontWeight: 600 }}>
               Japan attraction tickets: what to book in advance and when
-            </Link>.
+            </Link>. For the Tokyo → Kyoto train, here is how to{" "}
+            <Link href="/guides/transport/how-to-book-shinkansen-tickets-online">book Shinkansen tickets online</Link>{" "}
+            in English before you fly.
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

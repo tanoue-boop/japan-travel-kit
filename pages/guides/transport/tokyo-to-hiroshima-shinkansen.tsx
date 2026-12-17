@@ -910,7 +910,9 @@ export default function TokyoToHiroshimaShinkansenPage({ updated }: { updated: P
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             The case for the plane is narrow: a hotel by Haneda, or an advance airfare on your date that
             beats {SMART_EX_TOKYO} plus the {AIRPORT_BUS} bus. For everything else the seat is the simpler
-            booking, and in the peak periods below it is the one to make early.
+            booking, and in the peak periods below it is the one to make early. Every way to{" "}
+            <Link href="/guides/transport/how-to-book-shinkansen-tickets-online">book Shinkansen tickets online</Link>,
+            JR&apos;s own sites and agents, is compared in our booking guide.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={shinkansenTokyoHiroshima.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

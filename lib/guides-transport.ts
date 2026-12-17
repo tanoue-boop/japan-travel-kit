@@ -294,8 +294,8 @@ export const transportArticles: GuideArticle[] = [
   {
     href: "/guides/transport/how-to-book-shinkansen-tickets-online",
     badge: "Guide",
-    title: "Book Shinkansen Tickets Online: JR Sites vs Japan Bullet Train",
-    desc: "JR's own sites sell at the JR fare (¥13,970 Tokyo–Kyoto Nozomi on smartEX) from one month ahead; Japan Bullet Train books it for you in English from a 5-month request, for a ¥1,830–¥3,430 fee per person per trip.",
+    title: "Shinkansen Tickets: Book Online in 2026",
+    desc: "Shinkansen tickets go on sale 1 month ahead (¥13,970 Tokyo–Kyoto Nozomi on smartEX): six ways to book in English compared, fares, reserved vs non-reserved and the 160 cm luggage rule; Japan Bullet Train books for a ¥1,830–¥3,430 fee.",
     group: "passes",
     city: "other",
   },

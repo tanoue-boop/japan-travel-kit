@@ -68,7 +68,7 @@ const faq: Faq[] = [
 const related: Related[] = [
   { href: "/guides/transport/tokyo-to-kyoto", title: "Tokyo to Kyoto 2026: Shinkansen Price, Time and Cheapest Way" },
   { href: "/guides/transport/kyoto-to-tokyo-shinkansen", title: "Kyoto to Tokyo Shinkansen 2026: ¥13,970, 2h12m & JR Pass" },
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "Book Shinkansen Tickets Online: JR Sites vs Japan Bullet Train" },
+  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "Shinkansen Tickets: Book Online in 2026" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "Shinkansen Oversized Baggage Reservation: Seats & ¥1,000 Rule" },
   { href: "/guides/transport/tokyo-to-osaka-shinkansen", title: "Tokyo to Osaka Shinkansen 2026: Price, Time & Tickets" },
   { href: "/guides/transport/kyoto-transportation", title: "Kyoto Bus & Subway Fares 2026: Bus ¥230, Subway ¥220–¥360" },

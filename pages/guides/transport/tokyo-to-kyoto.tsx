@@ -696,7 +696,7 @@ export default function TokyoToKyotoPage({ updated }: { updated: PageUpdated }) 
                 </svg>
               </div>
               <div className={styles.relatedMeta}>
-                <p className={styles.relatedTitle}>Book Shinkansen Tickets Online: JR Sites vs Japan Bullet Train</p>
+                <p className={styles.relatedTitle}>Shinkansen Tickets: Book Online in 2026</p>
                 <span className={styles.relatedArrow}>Read guide →</span>
               </div>
             </Link>

@@ -56,7 +56,7 @@ const faq: Faq[] = [
 ];
 
 const related: Related[] = [
-  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "Book Shinkansen Tickets Online: JR Sites vs Japan Bullet Train" },
+  { href: "/guides/transport/how-to-book-shinkansen-tickets-online", title: "Shinkansen Tickets: Book Online in 2026" },
   { href: "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "Tokyo to Kyoto Shinkansen Ticket Booking (2026)" },
   { href: "/guides/transport/japan-luggage-delivery", title: "Japan Luggage Delivery 2026: TA-Q-BIN from ¥1,600, Same-Day" },
   { href: "/guides/transport/shinkansen-guide", title: "Shinkansen Guide 2026: Tickets, Passes & Tips for First-Timers" },
