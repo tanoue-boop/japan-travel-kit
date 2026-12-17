@@ -407,7 +407,8 @@ export default function GuidesAttractionsPage({ updated, dates }: { updated: Pag
             (still choosing a deck? see the{" "}
             <Link href="/guides/attractions/tokyo-observation-decks" style={L}>best observation deck in Tokyo</Link>),{" "}
             <Link href="/guides/attractions/tokyo-disney-tickets" style={{ color: "var(--text)", fontWeight: 600 }}>Tokyo Disneyland tickets</Link>{" "}
-            (no gate sales, on sale two months ahead) and the{" "}
+            (no gate sales, on sale two months ahead; Disney Hotel rooms open four months ahead, see{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels" style={L}>Tokyo Disney hotels</Link>) and the{" "}
             <Link href="/guides/attractions/usj-tickets-express-pass" style={{ color: "var(--text)", fontWeight: 600 }}>Universal Studios Japan Express Pass</Link>; the passes
             that pay back fastest are the{" "}
             <Link href="/guides/attractions/hakone-free-pass" style={{ color: "var(--text)", fontWeight: 600 }}>Hakone Free Pass</Link> and the{" "}

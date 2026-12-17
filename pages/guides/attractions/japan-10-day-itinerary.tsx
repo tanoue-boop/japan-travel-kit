@@ -419,7 +419,9 @@ const days: Day[] = [
         <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disney tickets guide</Link>{" "}
         explains how to buy it when the official site rejects your card, and if the park day is the
         point of the trip it is worth sleeping at Maihama rather than commuting to a gate that opens
-        before the Keiyo Line gets busy. Kamakura needs nothing booked at all: Kotoku-in is{" "}
+        before the Keiyo Line gets busy (our{" "}
+        <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> guide compares
+        the 25 hotels by shuttle and early entry). Kamakura needs nothing booked at all: Kotoku-in is{" "}
         {PRICES.kotokuin.adult} for an adult and Hase-dera {PRICES.hasedera.adult}, both paid at the
         gate, and our{" "}
         <Link href="/guides/attractions/kamakura-day-trip">Kamakura day trip guide</Link> has the

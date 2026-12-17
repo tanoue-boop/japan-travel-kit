@@ -641,7 +641,9 @@ export default function Tokyo4DayItineraryPage({ updated }: { updated: PageUpdat
             Yes, for a first visit: three city days reach the clusters most visitors come for, and the fourth
             leaves the city for Mt. Fuji or Nikko. What 4 days cannot fit is a second day trip or a theme park day
             — add a day for Kamakura (the{" "}
-            <Link href="/guides/attractions/tokyo-5-day-itinerary">5-day plan</Link>) or for Tokyo Disney. With
+            <Link href="/guides/attractions/tokyo-5-day-itinerary">5-day plan</Link>) or for Tokyo Disney, with a
+            night at one of the{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels">hotels near Tokyo Disneyland</Link>. With
             only three days, drop the day trip and follow the{" "}
             <Link href="/guides/attractions/tokyo-3-day-itinerary">3-day plan</Link>.
           </p>

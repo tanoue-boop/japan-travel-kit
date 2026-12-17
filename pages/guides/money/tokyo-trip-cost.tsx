@@ -764,6 +764,9 @@ export default function TokyoTripCostPage({ updated }: { updated: PageUpdated })
             teamLab Planets sells only timed slots with nothing at the door. The airport train, the subway pass and
             an eSIM can all be bought ahead and collected or activated on arrival. There is no fixed sell-out date
             for rooms or slots, because it moves with the season and the weekday; check the listing for your date.
+            The exception is a Disney Hotel, whose rooms open at 11:00 Japan time four months ahead with a ¥15,000
+            to ¥30,000 deposit; our{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> guide has the dates.
             Which of the big tickets — Disney, Ghibli, teamLab, the decks — sell nothing at the gate is set out in
             one table on our{" "}
             <Link href="/guides/attractions/japan-attraction-ticket-prices">

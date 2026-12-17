@@ -788,7 +788,9 @@ export default function Tokyo3DayItineraryPage({ updated }: { updated: PageUpdat
             teamLab Planets and Tokyo Disney that cannot be bought at the door. If one of the three days goes to
             the park that exists only in Tokyo, our{" "}
             <Link href="/guides/attractions/tokyo-disneysea-tickets">Tokyo DisneySea tickets</Link> guide has the
-            price for each date — ¥8,900 to ¥12,400 for an adult — and the ride closures through spring 2027.
+            price for each date — ¥8,900 to ¥12,400 for an adult — and the ride closures through spring 2027, and
+            our <Link href="/guides/attractions/tokyo-disney-hotels">Tokyo Disney hotels</Link> guide lists the
+            hotels whose guests enter 15 minutes early.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={teamlabPlanetsTicketUrl} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

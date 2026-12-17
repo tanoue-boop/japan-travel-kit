@@ -1258,7 +1258,10 @@ export default function Tokyo5DayItineraryPage({ updated }: { updated: PageUpdat
             The three obvious swaps are all a straight substitution for Day 4 or Day 5.{" "}
             <Link href="/guides/attractions/tokyo-disney-tickets">Tokyo Disneyland tickets</Link>{" "}
             (and DisneySea&apos;s) are date-specified with no gate sales, so that one has to be decided
-            before you fly.{" "}
+            before you fly, and the{" "}
+            <Link href="/guides/attractions/tokyo-disney-hotels">hotels near Tokyo Disneyland</Link>{" "}
+            (6 Disney Hotels with early entry, 6 Official and 4 Partner Hotels) are worth one night if the
+            park day comes last.{" "}
             <Link href="/guides/attractions/sanrio-puroland-tickets">Sanrio Puroland</Link> at Tama
             Center is indoors and prices by date, which means choosing the day saves more than choosing
             the seller.{" "}
