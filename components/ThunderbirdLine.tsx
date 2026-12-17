@@ -41,7 +41,7 @@ const COPY: Record<Locale, { title: string; text: ReactNode; cta: string }> = {
       <>
         특급 선더버드는 오사카역에서 교토를 거쳐 쓰루가까지 운행하며, 쓰루가에서 환승 개찰구를 지나 가나자와행 호쿠리쿠 신칸센으로
         갈아탑니다(종이 승차권은 모두 함께 넣기). JR 서일본의 외국인용 HOKURIKU One-way Ticket은 두 열차를 모두 포함하며 성인
-        오사카 시내 출발 ¥8,000, 교토 시내 출발 ¥6,500입니다. Last checked: 2026-12-11, {ext(TSURUGA_URL, "JR 서일본 쓰루가 환승")}·
+        오사카 시내 출발 ¥8,000, 교토 시내 출발 ¥6,500입니다. 최종 확인: 2026-12-11, {ext(TSURUGA_URL, "JR 서일본 쓰루가 환승")}·
         {ext(ONEWAY_URL, "HOKURIKU One-way Ticket")}.
       </>
     ),

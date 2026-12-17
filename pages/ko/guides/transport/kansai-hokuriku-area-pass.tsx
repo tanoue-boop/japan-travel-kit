@@ -87,15 +87,15 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
       stats={[
         { label: "성인 / 어린이(6~11세)", value: "¥19,000 / ¥9,500" },
         { label: "이용 기간", value: "연속 7일" },
-        { label: "오사카 ⇄ 가나자와 왕복", value: "편도 승차권으로 ¥16,000, 하루카 왕복을 더하면 ¥19,800" },
-        { label: "이용 불가", value: "호쿠리쿠 신칸센 도쿄 방면, 도카이도 신칸센, 시라카와고 버스" },
+        { label: "오사카 ⇄ 가나자와 왕복", value: "편도 승차권 2장으로 ¥16,000, 하루카 왕복을 더하면 ¥19,800" },
+        { label: "이용 불가", value: "호쿠리쿠 신칸센 조에쓰묘코–도쿄 구간, 도카이도 신칸센, 시라카와고 버스" },
       ]}
       verdict={
         <>
           <strong>요약:</strong> 간사이로 입국해 가나자와와 도야마까지 다녀오는 여행에 맞는 패스입니다. 간사이–가나자와 단순 왕복이라면 JR 서일본의 편도 승차권이 더 저렴합니다. 도쿄로 입국해 오사카에서 출국한다면 아래의{" "}
-          <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>호쿠리쿠 아치 패스와 간사이 호쿠리쿠 패스 비교</Link>를 보세요. 같은 주에 히로시마나 하카타까지 간다면{" "}
+          <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>호쿠리쿠 아치 패스와 간사이 호쿠리쿠 패스 비교</Link>를 보세요. 같은 여행 기간에 히로시마나 하카타까지 간다면{" "}
           <Link href="/guides/transport/jr-west-all-area-pass" hrefLang="en" style={linkStyle}>JR 서일본 전 지역 패스(영어)</Link>
-          (¥26,000, 7일)가 ¥7,000을 더 내고 하카타까지의 산요 신칸센을 더해 줍니다.
+          (¥26,000, 7일)는 ¥7,000을 더 내면 하카타까지 산요 신칸센을 이용할 수 있습니다.
         </>
       }
       sections={[
@@ -104,20 +104,20 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           title: "간사이 호쿠리쿠 패스 가격은 얼마인가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              성인 ¥19,000, 어린이 ¥9,500이며 연속 7일 동안 이용할 수 있습니다. JR 서일본 사이트와 여행사의 가격이 같습니다. JR 서일본은 현별 관광 패스를 묶은 세트 상품 3종도 판매합니다.
+              성인 ¥19,000, 어린이 ¥9,500이며 연속 7일 동안 이용할 수 있습니다. JR 서일본 사이트와 여행사의 가격이 같습니다. JR 서일본은 각 현의 관광 패스를 묶은 세트 상품 3종도 판매합니다.
             </p>
           ),
           table: {
             head: ["상품", "성인(12세 이상)", "어린이(6~11세)", "이용 기간"],
             rows: [
               ["추천: 간사이 호쿠리쿠 패스", "¥19,000", "¥9,500", "연속 7일"],
-              ["패스 + Have Fun in Fukui Pass", "¥19,800", "안내 없음", "연속 7일"],
-              ["패스 + Have Fun in Ishikawa Pass(3개 시설)", "¥21,200", "안내 없음", "연속 7일"],
-              ["패스 + Have Fun in Toyama Pass", "¥19,800", "안내 없음", "연속 7일"],
+              ["패스 + Have Fun in Fukui Pass", "¥19,800", "요금 안내 없음", "연속 7일"],
+              ["패스 + Have Fun in Ishikawa Pass(3개 시설)", "¥21,200", "요금 안내 없음", "연속 7일"],
+              ["패스 + Have Fun in Toyama Pass", "¥19,800", "요금 안내 없음", "연속 7일"],
             ],
             note: (
               <>
-                최종 확인: {CHECKED_ISO}. 출처: {ext(OFFICIAL, "JR 서일본, 간사이 호쿠리쿠 패스")}. 클룩은 자체 판매가로 패스를 판매하므로 이용 날짜를 선택해 가격을 확인하세요.
+                최종 확인: {CHECKED_ISO}. 출처: {ext(OFFICIAL, "JR 서일본, 간사이 호쿠리쿠 패스")}. 클룩은 자체적으로 정한 가격으로 패스를 판매하므로 이용 날짜를 선택해 가격을 확인하세요.
               </>
             ),
           },
@@ -129,7 +129,7 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           body: (
             <>
               <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-                쓰루가–조에쓰묘코 구간 호쿠리쿠 신칸센(후쿠이, 가나자와, 신다카오카, 도야마), 신오사카–오카야마 구간 산요 신칸센, 하루카·썬더버드·고노토리의 지정석을 탈 수 있지만, 도카이도 신칸센이나 도쿄로 가는 열차는 탈 수 없습니다. 오사카나 교토에서는 썬더버드로 쓰루가까지 가서 신칸센으로 갈아타며, 두 열차 모두 패스로 탈 수 있습니다. 노선도는{" "}
+                쓰루가–조에쓰묘코 구간 호쿠리쿠 신칸센(후쿠이, 가나자와, 신다카오카, 도야마), 신오사카–오카야마 구간 산요 신칸센, 하루카·썬더버드·고노토리의 지정석을 이용할 수 있지만, 도카이도 신칸센과 도쿄로 들어가는 구간은 이용할 수 없습니다. 오사카나 교토에서는 썬더버드로 쓰루가까지 가서 신칸센으로 갈아타며, 두 열차 모두 패스로 탈 수 있습니다. 노선도는{" "}
                 <a href={OFFICIAL} target="_blank" rel="noopener" style={linkStyle}>JR 서일본 패스 페이지</a>에 있습니다.
               </p>
               <ThunderbirdLine locale={LOCALE} />
@@ -183,10 +183,10 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
         },
         {
           label: "살 만할까",
-          title: "오사카–가나자와라면 간사이 호쿠리쿠 패스가 이득인가요?",
+          title: "오사카–가나자와 왕복에는 간사이 호쿠리쿠 패스가 더 저렴한가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              오사카 ⇄ 가나자와 단순 왕복이라면 아닙니다. JR 서일본의 HOKURIKU One-way Ticket으로 ¥16,000입니다. 간사이 공항에서 하루카 왕복, 도야마, 오카야마 중 하나가 더해지면 패스가 이득입니다. 아래 각 구간은 JR 서일본의 외국인용 편도 승차권이 있는 경우 그 가격으로 계산했습니다. 일반 운임보다 저렴하므로 패스에 가장 불리한 조건의 비교입니다. 같은 주에 교토 ⇄ 아마노하시다테 당일 여행도 넣을 수 있습니다. JR 서일본의 노선도는 아마노하시다테까지의 교토 단고 철도를 패스 범위 안에 표시합니다.
+              오사카 ⇄ 가나자와만 왕복한다면 더 저렴하지 않습니다. JR 서일본의 HOKURIKU One-way Ticket으로 ¥16,000입니다. 간사이 공항을 오가는 하루카 왕복이나 도야마, 오카야마 방문 중 하나라도 추가하면 패스가 더 저렴합니다. 아래 각 구간은 JR 서일본의 외국인용 편도 승차권이 있는 경우 그 가격으로 계산했습니다. 일반 운임보다 저렴하므로 패스에 가장 불리한 조건으로 비교한 것입니다. 같은 여행 기간에 교토 ⇄ 아마노하시다테 당일 여행도 넣을 수 있습니다. JR 서일본의 노선도는 아마노하시다테까지의 교토 단고 철도를 패스 이용 가능 구간으로 표시합니다.
             </p>
           ),
           table: {
@@ -238,7 +238,7 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           title: "간사이 호쿠리쿠 패스, 호쿠리쿠 아치 패스, JR 패스 중 어느 쪽인가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              여행이 간사이에서 시작해 간사이에서 끝나면 간사이 호쿠리쿠 패스, 도쿄가 출발지나 도착지라면 도쿄까지의 호쿠리쿠 신칸센이 포함된 호쿠리쿠 아치 패스(¥35,000), 같은 주에 도카이도 신칸센도 탄다면 JAPAN RAIL PASS(¥50,000)입니다. 호쿠리쿠 패스를 나란히 보려면{" "}
+              여행이 간사이에서 시작해 간사이에서 끝나면 간사이 호쿠리쿠 패스, 도쿄가 출발지나 도착지라면 도쿄까지의 호쿠리쿠 신칸센이 포함된 호쿠리쿠 아치 패스(¥35,000), 같은 여행 기간에 도카이도 신칸센도 탄다면 JAPAN RAIL PASS(¥50,000)입니다. 호쿠리쿠 패스를 나란히 보려면{" "}
               <Link href="/guides/transport/hokuriku-area-pass" hrefLang="en" style={linkStyle}>호쿠리쿠 패스 비교(영어)</Link>를, 다카야마를 거치는 경로는{" "}
               <Link href="/guides/transport/takayama-hokuriku-area-pass" hrefLang="en" style={linkStyle}>다카야마 호쿠리쿠 패스와 간사이 호쿠리쿠 패스 비교(영어)</Link>를 보세요.
             </p>
@@ -249,9 +249,9 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
               ["추천: 간사이 호쿠리쿠 패스", "¥19,000 / ¥9,500", "7", "불가", "가능(썬더버드 + 호쿠리쿠 신칸센)", "간사이 ⇔ 가나자와, 도야마 왕복"],
               ["호쿠리쿠 아치 패스", "¥35,000 / ¥17,500", "7", "가능", "가능", "도쿄 ⇔ 가나자와 ⇔ 오사카를 한 방향으로"],
               ["JAPAN RAIL PASS", "온라인 ¥50,000 / 판매처 ¥53,000", "7", "가능", "가능", "도카이도 신칸센으로 도쿄 ⇔ 오사카도 이동하는 1주일"],
-              ["호쿠리쿠 지역 패스", "¥7,000 / ¥3,500", "4", "불가", "불가", "후쿠이, 이시카와, 도야마 안에서 다니는 날(자유석)"],
-              ["다카야마 호쿠리쿠 지역 관광 패스", "¥19,800 / ¥9,900", "5", "불가", "가능, 다카야마 경유", "오사카나 나고야에서 다카야마와 시라카와고 버스를 거쳐 이동"],
-              ["간사이 패스(WEST QR)", "¥2,700(1일)~¥6,700(4일)", "1~4", "불가", "불가", "간사이 안에서 다니는 날: JR 보통 열차와 하루카, 신칸센 불가"],
+              ["호쿠리쿠 지역 패스", "¥7,000 / ¥3,500", "4", "불가", "불가", "후쿠이, 이시카와, 도야마 지역 내 이동(자유석)"],
+              ["다카야마 호쿠리쿠 지역 관광 패스", "¥19,800 / ¥9,900", "5", "불가", "가능, 다카야마 경유", "오사카나 나고야에서 출발해 다카야마를 거쳐 버스로 시라카와고로 이동"],
+              ["간사이 패스(WEST QR)", "¥2,700(1일)~¥6,700(4일)", "1~4", "불가", "불가", "간사이 지역 내 이동: JR 보통 열차와 하루카, 신칸센 불가"],
             ],
             note: (
               <>
@@ -273,7 +273,7 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           title: "간사이 호쿠리쿠 패스는 환불할 수 있나요? 교환 기한은 언제까지인가요?",
           body: (
             <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-              사용 전에만 가능하며, 판매 가격에서 10%(최소 ¥220)를 뺀 금액이 환불됩니다. 일본 밖에서 산 교환권은 발행일로부터 3개월 안에 패스로 교환해야 합니다.
+              사용 전에만 가능하며, 판매 가격에서 10%(최소 ¥220)를 뺀 금액이 환불됩니다. 일본 외 국가에서 구매한 교환권은 발행일로부터 3개월 안에 패스로 교환해야 합니다.
             </p>
           ),
           table: {
@@ -281,10 +281,10 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
             rows: [
               ["추천: 사용 전 환불", "판매 가격에서 수수료 10%(패스 1장당 최소 ¥220)를 뺀 금액"],
               ["일본 밖 여행사에서 산 교환권(MCO / E-TICKET)", "발행 후 3개월 안에 일본에서 여권을 제시하고 교환"],
-              ["교환하지 않은 교환권", "판매한 해외 여행사에서 환불(여행사 자체 수수료)"],
-              ["이미 교환한 패스", "일본의 교환 장소 매표소에서만 환불, 여행사에서는 불가"],
+              ["교환하지 않은 교환권", "구매처인 해외 여행사에서 환불(여행사 자체 수수료)"],
+              ["이미 교환한 패스", "일본 내 패스 교환처 매표소에서만 환불, 여행사에서는 불가"],
               ["사용 시작 후 또는 기간 만료 후", "환불 불가"],
-              ["지연이나 운행 중지", "환불 불가, 이용 기간도 연장되지 않음"],
+              ["열차 지연이나 운행 중단", "환불 불가, 이용 기간도 연장되지 않음"],
               ["이용 시작일, 기간, 패스 종류", "교환 후에는 변경 불가"],
               ["JR-WEST ONLINE TRAIN RESERVATION", "탑승 1개월 전 일본 시간 10:00부터 예약, 신용카드만(가상 카드 불가), 별도 환불 규정"],
             ],
@@ -307,9 +307,9 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
           table: {
             head: ["시라카와고 가는 방법", "패스 외 추가 비용", "참고"],
             rows: [
-              ["추천: 간사이 호쿠리쿠 패스로 가나자와 + 고속버스", "편도 ¥2,900", "가나자와 ⇔ 시라카와고, 75~85분, 모든 버스 좌석 지정제"],
+              ["추천: 간사이 호쿠리쿠 패스로 가나자와 + 고속버스", "편도 ¥2,900", "가나자와 ⇔ 시라카와고, 75~85분, 모든 버스 지정석제"],
               ["간사이 호쿠리쿠 패스로 가나자와 + 가이드 당일 투어", "투어 요금", "버스, 가이드, 마을 관광을 한 번에 예약"],
-              ["대신 다카야마 호쿠리쿠 지역 관광 패스", "패스 ¥19,800, 버스 포함", "5일, 오사카나 나고야에서 다카야마, 시라카와고, 가나자와 경유"],
+              ["대안: 다카야마 호쿠리쿠 지역 관광 패스", "패스 ¥19,800, 버스 포함", "5일, 오사카나 나고야에서 다카야마, 시라카와고, 가나자와 경유"],
             ],
             note: (
               <>
@@ -385,10 +385,10 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
       }}
       links={
         <p className={styles.bodyText}>
-          목적지 쪽 일정은{" "}
+          가나자와 현지 일정은{" "}
           <Link href="/guides/attractions/kanazawa-2-day-itinerary" hrefLang="en" style={linkStyle}>가나자와 2일 여행 일정(영어)</Link>, 산간 지역으로 가는 일정은{" "}
-          <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>다카야마와 시라카와고 투어 가이드(영어)</Link>를 보세요. 간사이 쪽은{" "}
-          <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>간사이 5일 여행 일정(영어)</Link>에서 교토, 오사카, 장거리 여행으로 1주일을 나누는 방법을,{" "}
+          <Link href="/guides/attractions/takayama-shirakawago-tour" hrefLang="en" style={linkStyle}>다카야마와 시라카와고 투어 가이드(영어)</Link>를 보세요. 간사이 지역 일정은{" "}
+          <Link href="/guides/attractions/kansai-5-day-itinerary" hrefLang="en" style={linkStyle}>간사이 5일 여행 일정(영어)</Link>에서 1주일을 교토·오사카 관광과 장거리 여행으로 배분하는 방법을,{" "}
           <Link href="/ko/guides/attractions/kansai-area-pass" style={linkStyle}>JR 간사이 패스</Link> 가이드에서 교토, 오사카, 나라 안에서 다니는 날의 패스를 확인할 수 있습니다. 도쿄에서 출발한다면{" "}
           <Link href="/guides/transport/tokyo-to-kanazawa" hrefLang="en" style={linkStyle}>도쿄에서 가나자와 가기(영어)</Link>를 보세요. 호쿠리쿠를 거쳐 도쿄 ⇄ 오사카를 이동한다면{" "}
           <Link href="/ko/guides/transport/hokuriku-arch-pass" style={linkStyle}>호쿠리쿠 아치 패스</Link>(¥35,000, 7일)에 도쿄까지의 호쿠리쿠 신칸센과 나리타, 하네다 공항 열차가 포함됩니다.
@@ -401,11 +401,11 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
         },
         {
           q: "간사이 호쿠리쿠 패스로 탈 수 있는 열차는 무엇인가요?",
-          a: "쓰루가–조에쓰묘코 구간 호쿠리쿠 신칸센(후쿠이, 가나자와, 도야마), 신오사카–오카야마 구간 산요 신칸센, 하루카·썬더버드·고노토리 등 특급 열차의 지정석과 범위 안의 JR 서일본 보통·쾌속 열차입니다. 조에쓰묘코–도쿄 구간 호쿠리쿠 신칸센, 교토–신오사카를 포함한 도카이도 신칸센, 오카야마 서쪽의 산요 신칸센은 탈 수 없습니다.",
+          a: "쓰루가–조에쓰묘코 구간 호쿠리쿠 신칸센(후쿠이, 가나자와, 도야마), 신오사카–오카야마 구간 산요 신칸센, 하루카·썬더버드·고노토리 등 특급 열차의 지정석과 패스 이용 가능 구간 내 JR 서일본 보통·쾌속 열차입니다. 조에쓰묘코–도쿄 구간 호쿠리쿠 신칸센, 교토–신오사카를 포함한 도카이도 신칸센, 오카야마 서쪽의 산요 신칸센은 탈 수 없습니다.",
         },
         {
-          q: "오사카–가나자와라면 간사이 호쿠리쿠 패스가 이득인가요?",
-          a: "단순 왕복이라면 아닙니다. HOKURIKU One-way Ticket(오사카 ⇄ 가나자와) 2장이 ¥16,000으로 패스 ¥19,000보다 저렴합니다. 간사이 공항에서 하루카 왕복을 더하거나(승차권 ¥19,800) 도야마 구간을 넣으면(간사이 공항 → 교토 → 가나자와 → 도야마 → 오사카 ¥21,090) 패스가 더 저렴합니다.",
+          q: "오사카–가나자와 왕복에는 간사이 호쿠리쿠 패스가 더 저렴한가요?",
+          a: "오사카 ⇄ 가나자와만 왕복한다면 더 저렴하지 않습니다. HOKURIKU One-way Ticket(오사카 ⇄ 가나자와) 2장이 ¥16,000으로 패스 ¥19,000보다 저렴합니다. 간사이 공항에서 하루카 왕복을 더하거나(승차권 ¥19,800) 도야마 구간을 넣으면(간사이 공항 → 교토 → 가나자와 → 도야마 → 오사카 ¥21,090) 패스가 더 저렴합니다.",
         },
         {
           q: "간사이 호쿠리쿠 패스로 좌석 예매는 몇 번까지 할 수 있나요?",
@@ -424,7 +424,7 @@ export default function KoKansaiHokurikuAreaPassPage({ updated }: { updated: Pag
       ]}
       banner={{
         title: "간사이에서 가나자와, 도야마까지 7일",
-        desc: "출국 전에 교환권을 예매하고, 일본에서 여권을 제시해 JR 서일본 역에서 패스로 교환하세요.",
+        desc: "출국 전에 교환권을 구매하고, 일본에서 여권을 제시해 JR 서일본 역에서 패스로 교환하세요.",
         label: "간사이 호쿠리쿠 패스 보기 →",
       }}
     />
