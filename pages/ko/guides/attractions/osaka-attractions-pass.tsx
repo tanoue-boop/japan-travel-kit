@@ -803,7 +803,11 @@ export default function KoOsakaAttractionsPassPage({ updated }: { updated: PageU
               다자에몬바시 선착장의 톤보리 리버크루즈
             </Link>
             (21:00까지), 쓰텐카쿠(21:45까지), HEP FIVE 대관람차(22:45까지)이며, 이러한 시설은 관광 일정의 마지막에 배치하세요. 시간은 공식
-            시설 목록과 각 시설 기준이며 {CHECKED}에 확인했습니다.{" "}
+            시설 목록과 각 시설 기준이며 {CHECKED}에 확인했습니다. 같은 날 도톤보리와 난바를 직접 운전해 보려면{" "}
+            <Link href="/ko/guides/attractions/osaka-go-kart" style={linkStyle}>
+              오사카 고카트
+            </Link>
+            (약 1시간, 주유패스 미포함, 국제운전면허증 필요)를 패스 시설 사이에 넣을 수 있습니다.{" "}
             <Link href="/guides/attractions/osaka-2-day-itinerary" style={linkStyle}>
               오사카 2일 일정(영어)
             </Link>

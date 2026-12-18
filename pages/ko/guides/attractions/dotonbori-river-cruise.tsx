@@ -674,7 +674,8 @@ export default function KoDotonboriRiverCruisePage({ updated }: { updated: PageU
             있습니다. 조건 확인일 {CHECKED}. 유니버설 스튜디오 재팬은 주유패스에 포함되지 않아 입장권을 따로
             사야 하며, 날짜 지정 티켓과 익스프레스 패스 선택은{" "}
             <Link href="/ko/guides/attractions/usj-tickets-express-pass">유니버설 스튜디오 재팬 익스프레스 패스 가이드</Link>에
-            있습니다.
+            있습니다. 같은 도톤보리를 배가 아니라 길 위에서 보려면{" "}
+            <Link href="/ko/guides/attractions/osaka-go-kart">오사카 고카트</Link>(약 1시간, 국제운전면허증 필요)가 있습니다.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1.25rem" }}>
             <KlookLink href={PASS_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

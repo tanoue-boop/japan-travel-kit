@@ -406,10 +406,10 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
             클룩으로 예약하면 클룩의 가격이 적용되므로 상품 페이지에서 여행 날짜의 금액을 확인하세요. 비교하자면 스트리트
             카트 오사카점은 같은 달 약 1시간 코스가 ¥7,000부터이고, 오키나와에도 매장이 있습니다. 오사카에서도 같은
             서류로 운전할 수 있으며,{" "}
-            <Link href="/guides/attractions/osaka-go-kart" style={linkStyle}>
-              오사카 고카트 가이드(영어)
+            <Link href="/ko/guides/attractions/osaka-go-kart" style={linkStyle}>
+              오사카 고카트
             </Link>
-            에서 도톤보리와 난바를 지나는 코스를 비교했습니다.
+            에서 도톤보리와 난바를 지나는 코스와 한국 면허증 규정을 정리했습니다.
           </p>
         </section>
 
@@ -666,6 +666,7 @@ export default function KoTokyoGoKartPage({ updated }: { updated: PageUpdated })
         <Related
           items={[
             { href: "/guides/attractions/akihabara-anime-tour", title: "아키하바라 애니메이션 투어(2026): 가이드 투어, 상점 영업시간, 가는 방법(영어)" },
+            { href: "/ko/guides/attractions/osaka-go-kart", title: "오사카 고카트 2026: 아키바 예약·가격·국제면허" },
             { href: "/ko/guides/transport/tokyo-transportation", title: "도쿄 교통 총정리 2026: 도쿄 지하철 패스·스이카, 하루 교통비" },
             { href: "/guides/attractions/things-to-do-tokyo", title: "도쿄에서 즐길 거리(2026): 미리 예약할 곳과 바로 갈 수 있는 곳(영어)" },
             { href: "/guides/attractions/samurai-ninja-experience-tokyo", title: "도쿄 사무라이·닌자 체험(2026): 어떤 체험을 예약할까(영어)" },

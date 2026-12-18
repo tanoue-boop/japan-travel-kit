@@ -809,7 +809,11 @@ export default function KoOsakaCastleTicketsPage({ updated }: { updated: PageUpd
             <Link href="/ko/guides/attractions/dotonbori-river-cruise" style={linkStyle}>
               도톤보리 리버크루즈
             </Link>
-            도 주유패스로 탈 수 있어 하루를 마무리하기 좋습니다. 가이유칸(오사카 수족관)은 주유패스에 포함되지 않으므로 다른 날에
+            도 주유패스로 탈 수 있어 하루를 마무리하기 좋습니다. 국제운전면허증이 있다면 오후나 저녁에{" "}
+            <Link href="/ko/guides/attractions/osaka-go-kart" style={linkStyle}>
+              오사카 고카트
+            </Link>
+            로 도톤보리와 난바를 약 1시간 달릴 수도 있습니다. 가이유칸(오사카 수족관)은 주유패스에 포함되지 않으므로 다른 날에
             가는 편이 맞습니다.
           </p>
         </section>

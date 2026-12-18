@@ -826,6 +826,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/teamlab-tokyo-tickets",
           "/ko/guides/attractions/dotonbori-river-cruise",
           "/ko/guides/attractions/tokyo-go-kart",
+          "/ko/guides/attractions/osaka-go-kart",
           "/ko/guides/attractions/tea-ceremony-japan",
           "/ko/guides/attractions/umeda-sky-building-tickets",
           "/ko/guides/attractions/osaka-castle-tickets",
@@ -1051,6 +1052,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "교토 아라시야마의 토롯코 열차는 1개월 전 0시에 예매가 열리고 편도 ¥880입니다. 12월 29일 이후 겨울 운휴, 2027년 신형 열차.",
       "/ko/guides/attractions/tokyo-go-kart":
         "공식 요금표 기준 1인 ¥5,000~¥25,000입니다. 1949년 제네바 협약 국제운전면허증, 본국 면허증, 여권 원본이 필요합니다.",
+      "/ko/guides/attractions/osaka-go-kart":
+        "도톤보리·난바를 약 1시간, 1인 ¥7,000부터(정가 ¥12,000). 한국 면허증만으로는 안 되고 국제운전면허증과 여권 원본이 필요합니다.",
       "/ko/guides/attractions/tea-ceremony-japan":
         "도쿄 다도 체험: 아사쿠사·긴자·신주쿠·하라주쿠에서 45~90분, 1인 ¥3,500~¥5,720, 기모노 다도는 차젠 ¥8,000(약 2시간). 10곳의 소요 시간, 가격, 기모노와 영어 진행 여부를 비교하고 교토 기온도 함께 다룹니다.",
       "/ko/guides/esim/best-esim-japan":

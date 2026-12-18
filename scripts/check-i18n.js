@@ -210,6 +210,10 @@ const SEARCH_TERMS = {
     ko: "도쿄 고카트",
     th: "โกคาร์ทโตเกียว",
   },
+  // Added 2026-12-18 (jtk-20261218-01): Korean only; 오사카 고카트 is what the GSC queries type.
+  "/guides/attractions/osaka-go-kart": {
+    ko: "오사카 고카트",
+  },
   // Added 2026-11-25 (TR01): the building's name in Korean, Taiwan / Hong Kong and Simplified
   // Chinese guides; Thai guides keep the English name.
   "/guides/attractions/umeda-sky-building-tickets": {

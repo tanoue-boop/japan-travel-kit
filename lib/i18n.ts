@@ -168,8 +168,12 @@ export const LOCALE_HOME: Record<Locale, string> = {
 export type TranslatedPage = {
   /** English route. Unchanged by the translations. */
   en: string;
-  /** Traditional Chinese route — LOCALE_PREFIX["zh-tw"] + the English route. */
-  zhTw: string;
+  /**
+   * Traditional Chinese route — LOCALE_PREFIX["zh-tw"] + the English route. Optional since
+   * 2026-12-18 (task jtk-20261218-01), when the first Korean-only page (osaka-go-kart) was added;
+   * the six zh fields are all set or all absent.
+   */
+  zhTw?: string;
   /**
    * The 繁體中文 page's full heading — what the language entry pages print on that
    * page's card, and the <title> of the entry pages themselves.
@@ -178,15 +182,15 @@ export type TranslatedPage = {
    * a shorter string that fits the 35-character budget in scripts/check-meta-length.js.
    * Both still lead with the same search term, which scripts/check-i18n.js asserts.
    */
-  zhTitle: string;
+  zhTitle?: string;
   /** Short 繁體中文 label, for the nav, the footer and llms.txt. */
-  zhLabel: string;
+  zhLabel?: string;
   /** Simplified Chinese route — LOCALE_PREFIX["zh-cn"] + the English route. */
-  zhCn: string;
+  zhCn?: string;
   /** The 简体中文 page's full heading — see zhTitle. */
-  zhCnTitle: string;
+  zhCnTitle?: string;
   /** Short 简体中文 label. */
-  zhCnLabel: string;
+  zhCnLabel?: string;
   /** Korean route, on the pages that have one — eight of twelve since 2026-11-01. */
   ko?: string;
   koTitle?: string;
@@ -1816,6 +1820,16 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตร Suica PASMO ICOCA TOICA ต่างกันยังไง: บัตร IC ญี่ปุ่น 2026",
     thLabel: "บัตร IC ญี่ปุ่น",
   },
+  // Added 2026-12-18 (task jtk-20261218-01): Korean only. GSC 28 days (18 Nov–15 Dec) on the
+  // English page: 오사카아키바고카트예약 14 impressions, 오사카아키바고카트 10, 오사카고카트 9 and two
+  // more, 36 impressions and 0 clicks. Title leads with 오사카 고카트 and carries 아키바 예약, the
+  // words the Korean booking pages (waug, interpark) use.
+  {
+    en: "/guides/attractions/osaka-go-kart",
+    ko: "/ko/guides/attractions/osaka-go-kart",
+    koTitle: "오사카 고카트 2026: 아키바 예약·가격·국제면허",
+    koLabel: "오사카 고카트",
+  },
   {
     en: "/guides/attractions",
     zhTw: "/zh-tw/guides/attractions",
@@ -1893,9 +1907,9 @@ export function routeOf(page: TranslatedPage, locale: Locale): string | null {
     case "en":
       return page.en;
     case "zh-tw":
-      return page.zhTw;
+      return page.zhTw ?? null;
     case "zh-cn":
-      return page.zhCn;
+      return page.zhCn ?? null;
     case "ko":
       return page.ko ?? null;
     case "th":
@@ -1907,9 +1921,9 @@ export function routeOf(page: TranslatedPage, locale: Locale): string | null {
 export function titleOf(page: TranslatedPage, locale: TranslatedLocale): string | null {
   switch (locale) {
     case "zh-tw":
-      return page.zhTitle;
+      return page.zhTitle ?? null;
     case "zh-cn":
-      return page.zhCnTitle;
+      return page.zhCnTitle ?? null;
     case "ko":
       return page.koTitle ?? null;
     case "th":
@@ -1921,9 +1935,9 @@ export function titleOf(page: TranslatedPage, locale: TranslatedLocale): string 
 export function labelOf(page: TranslatedPage, locale: TranslatedLocale): string | null {
   switch (locale) {
     case "zh-tw":
-      return page.zhLabel;
+      return page.zhLabel ?? null;
     case "zh-cn":
-      return page.zhCnLabel;
+      return page.zhCnLabel ?? null;
     case "ko":
       return page.koLabel ?? null;
     case "th":

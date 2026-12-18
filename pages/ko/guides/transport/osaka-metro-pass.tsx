@@ -615,7 +615,11 @@ export default function KoOsakaMetroPassPage({ updated }: { updated: PageUpdated
             <Link href="/ko/guides/attractions/osaka-aquarium-kaiyukan-tickets" style={{ fontWeight: 600 }}>
               오사카 가이유칸 입장권 가이드
             </Link>
-            에 정리했습니다.
+            에 정리했습니다. 요쓰바시역에서 도보 4분인 매장에서 출발하는{" "}
+            <Link href="/ko/guides/attractions/osaka-go-kart" style={{ fontWeight: 600 }}>
+              오사카 고카트
+            </Link>
+            도 지하철로 가기 쉽습니다.
           </SourceNote>
         </section>
 
