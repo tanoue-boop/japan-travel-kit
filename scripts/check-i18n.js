@@ -676,6 +676,15 @@ const SEARCH_TERMS = {
     ko: "핫포오네 리프트권",
     th: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-19 (TR02): the task's market terms for Hakuba Iwatake, in the Happo-one form —
+  // 하쿠바 이와타케 리프트권 (Naver / Google Korea), 白馬岩岳纜車票 (Taiwan / Hong Kong), 白马岩岳缆车票
+  // (Singapore / Malaysia) and บัตรลิฟต์สกี Hakuba Iwatake (Thailand).
+  "/guides/attractions/hakuba-iwatake-lift-ticket": {
+    "zh-tw": "白馬岩岳纜車票",
+    "zh-cn": "白马岩岳缆车票",
+    ko: "하쿠바 이와타케 리프트권",
+    th: "บัตรลิฟต์สกี Hakuba Iwatake",
+  },
   // Added 2026-12-13 (TR03): the task's market terms — 하쿠바 고류 리프트권 (Naver / Google Korea), 白馬五龍纜車票
   // (Taiwan / Hong Kong), 白马五龙缆车票 (Singapore / Malaysia), Hakuba Goryu บัตรลิฟต์สกี (Thailand).
   "/guides/attractions/hakuba-goryu-47-lift-ticket": {

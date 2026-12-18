@@ -165,7 +165,7 @@ export default function ThHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>โตเกียวไปฮาคุบะ (ภาษาอังกฤษ)</Link> ที่เที่ยวใกล้เคียง ดู{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>เล่นสกีที่โนซาวะออนเซ็น (ภาษาอังกฤษ)</Link> และ{" "}
           <Link href="/th/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>สวนลิงจิโกกุดานิ ที่ลิงแช่ออนเซ็น</Link> รีสอร์ตถัดไปทางเหนือ ดู{" "}
-          <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" hrefLang="en" style={linkStyle}>ราคาบัตรลิฟต์สกี Hakuba Iwatake (ภาษาอังกฤษ)</Link> ก่อนเดินทาง ดู{" "}
+          <Link href="/th/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>ราคาบัตรลิฟต์สกี Hakuba Iwatake</Link> ก่อนเดินทาง ดู{" "}
           <Link href="/th/guides/money/japan-ski-travel-insurance" style={linkStyle}>ประกันการเดินทางสำหรับเล่นสกีในญี่ปุ่น</Link>
         </p>
       }

@@ -1563,6 +1563,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "บัตรลิฟต์สกี Happo-one 2026-27 วันละ ¥9,800",
     thLabel: "บัตรลิฟต์สกี Happo-one",
   },
+  // Added 2026-12-19 (task jtk-20261219-TR02): Hakuba Iwatake lift ticket 2026-27 (opened 18 Dec; English
+  // page 352 GSC impressions / 22 clicks in 28 days). Titles lead with each market's term, in the Happo-one
+  // form: 하쿠바 이와타케 리프트권 (Naver / Google Korea), 白馬岩岳纜車票 (Taiwan / Hong Kong), 白马岩岳缆车票
+  // (Singapore / Malaysia) and บัตรลิฟต์สกี Hakuba Iwatake (Thailand).
+  {
+    en: "/guides/attractions/hakuba-iwatake-lift-ticket",
+    zhTw: "/zh-tw/guides/attractions/hakuba-iwatake-lift-ticket",
+    zhTitle: "白馬岩岳纜車票 2026-27：一日 ¥7,500 與線上購票價格",
+    zhLabel: "白馬岩岳纜車票",
+    zhCn: "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket",
+    zhCnTitle: "白马岩岳缆车票 2026-27：一日 ¥7,500 与网上购票价格",
+    zhCnLabel: "白马岩岳缆车票",
+    ko: "/ko/guides/attractions/hakuba-iwatake-lift-ticket",
+    koTitle: "하쿠바 이와타케 리프트권 2026-27: 1일 ¥7,500·온라인 예매",
+    koLabel: "하쿠바 이와타케 리프트권",
+    th: "/th/guides/attractions/hakuba-iwatake-lift-ticket",
+    thTitle: "บัตรลิฟต์สกี Hakuba Iwatake 2026-27 วันละ ¥7,500",
+    thLabel: "บัตรลิฟต์สกี Hakuba Iwatake",
+  },
   // Added 2026-12-13 (task jtk-20261213-TR03): Hakuba Goryu & 47 lift ticket 2026-27 (English page 342 GSC
   // impressions in 28 days at 8.0), so the three Hakuba lift-ticket pages link each other in every language.
   // Titles lead with the task's market terms: 하쿠바 고류 리프트권 가격, 白馬五龍纜車票 價格, 白马五龙缆车票 价格 and

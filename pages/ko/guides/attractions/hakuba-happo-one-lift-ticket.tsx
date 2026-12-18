@@ -164,7 +164,7 @@ export default function KoHakubaHappoOneLiftTicketPage({ updated }: { updated: P
           <Link href="/guides/transport/tokyo-to-hakuba" hrefLang="en" style={linkStyle}>도쿄에서 하쿠바 가는 법(영어)</Link>을 참고하세요. 주변 여행지는{" "}
           <Link href="/guides/attractions/nozawa-onsen-ski" hrefLang="en" style={linkStyle}>노자와 온천 스키장 가이드(영어)</Link>와{" "}
           <Link href="/ko/guides/attractions/jigokudani-snow-monkey-tour" style={linkStyle}>지고쿠다니 원숭이 공원 투어</Link>를 보세요. 북쪽에 있는 하쿠바 이와타케 스키장의 리프트권 가격은{" "}
-          <Link href="/guides/attractions/hakuba-iwatake-lift-ticket" hrefLang="en" style={linkStyle}>해당 가이드(영어)</Link>에서 확인할 수 있습니다. 출발 전에는{" "}
+          <Link href="/ko/guides/attractions/hakuba-iwatake-lift-ticket" style={linkStyle}>하쿠바 이와타케 리프트권 가이드</Link>에서 확인할 수 있습니다. 출발 전에는{" "}
           <Link href="/ko/guides/money/japan-ski-travel-insurance" style={linkStyle}>일본 스키 여행자 보험</Link>도 확인하세요.
         </p>
       }

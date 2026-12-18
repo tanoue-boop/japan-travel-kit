@@ -90,6 +90,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/attractions/tsugaike-kogen-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket",
       "/zh-cn/guides/attractions/hakuba-goryu-47-lift-ticket",
+      "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket",
     ],
   },
   {
@@ -206,6 +207,8 @@ const BLURBS: Record<string, string> = {
     "ABLE 白马五龙滑雪场与白马47缆车票 2026-27：两区通用一日票成人售票处 ¥10,000、网上 ¥9,500，13～22 岁青少年 ¥6,500（仅限售票处）、6～12 岁 ¥4,500、65～79 岁 ¥9,500，两日票 ¥18,500、三日票 ¥26,000。12 月 15 日前网上早鸟一日票 ¥7,500，票价含 ¥500 押金；五龙上一季开放 18:00～21:30 夜间滑雪。",
   "/zh-cn/guides/attractions/hakuba-happo-one-lift-ticket":
     "白马八方尾根滑雪场缆车票 2026-27：旺季（12 月 19 日至 3 月 22 日）成人一日票 ¥9,800、6～17 岁 ¥4,900、65 岁以上 ¥9,500，雪季初期与春季 ¥6,400，两日票 ¥19,600，半日票 ¥8,100。早鸟网上票已于 11 月 30 日停售；白马山谷通用票一天 ¥11,100，可用于 10 个雪场。",
+  "/zh-cn/guides/attractions/hakuba-iwatake-lift-ticket":
+    "白马岩岳滑雪场缆车票 2026-27：成人一日票在售票处 ¥7,500、提前网上购票 ¥6,800，儿童（小学生）¥4,300、60 岁以上 ¥7,100，两日票 ¥13,200。早鸟一日票 ¥5,700 售至 12 月 13 日；雪季 12 月 18 日至 3 月 28 日，每张票押金 ¥1,000。",
   "/zh-cn/guides/attractions/tokyo-joypolis-tickets":
     "台场的世嘉室内主题乐园东京JOYPOLIS：入场券 ¥1,700、设施无限次乘坐的通票 ¥6,000（15:00 起傍晚通票 ¥5,000），玩到第 5 项就回本。21 项设施中 13 项有身高限制，以及与 teamLab Planets 排在同一天的台场行程。",
   "/zh-cn/guides/attractions/sanrio-puroland-tickets":
