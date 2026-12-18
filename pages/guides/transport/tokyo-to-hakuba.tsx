@@ -214,7 +214,7 @@ const crumbSep = (
 );
 
 const related = [
-  { href: "/guides/attractions/where-to-stay-in-hakuba", title: "Where to Stay in Hakuba 2026-27: Happo, Echoland or Goryu" },
+  { href: "/guides/attractions/where-to-stay-in-hakuba", title: "Where to Stay in Hakuba: Hakuba Accommodation 2026-27" },
   { href: "/guides/attractions/hakuba-ski-tours", title: "Hakuba Ski Tours (2026-27): Tokyo Access, Lifts & Resorts" },
   { href: "/guides/attractions/hakuba-happo-one-lift-ticket", title: "Hakuba Happo-One Lift Pass 2026-27: ¥9,800/Day & Early Bird" },
   { href: "/guides/attractions/hakuba-goryu-47-lift-ticket", title: "Hakuba Goryu & 47 Lift Pass 2026-27" },

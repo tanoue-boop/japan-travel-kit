@@ -695,7 +695,8 @@ export default function JigokudaniSnowMonkeyTourPage({ updated }: { updated: Pag
             Onsen, there is also a winter-only Klook tour that brings the monkeys and Zenko-ji to you. Skiing
             at Hakuba instead? Our 5-day{" "}
             <Link href="/guides/attractions/hakuba-5-day-ski-itinerary">Hakuba ski itinerary</Link> puts the park
-            on the last day, between the Alpico bus to Nagano and the shinkansen back to Tokyo.
+            on the last day, between the Alpico bus to Nagano and the shinkansen back to Tokyo, and{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link> compares the villages the bus leaves from.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={nozawaSnowMonkeyZenkojiTour.url} target="_blank" rel="sponsored nofollow noopener" className={styles.pickCta}>

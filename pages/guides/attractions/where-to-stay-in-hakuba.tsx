@@ -10,6 +10,8 @@ import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { checkedLabel } from "../../../lib/attraction-prices";
 import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
+import { agodaCityUrl } from "../../../lib/agoda-links";
+import Stay22Map from "../../../components/Stay22Map";
 import {
   hakubaAirportShuttleBus,
   hakubaHotelsUrl,
@@ -71,10 +73,28 @@ import WinterSkiSameDayCards from "../../../components/WinterSkiSameDayCards";
  * (hakuba-goryu-47-lift-ticket, 28 Nov).
  * No official or Klook price band by area could be confirmed: Klook's hotel search shows
  * rates only for a chosen date, so the table points to the search instead of a range.
+ *
+ * Rank pass, 18 Dec 2026 (task jtk-20261218-R05): "hakuba accommodation 2026" / "where to
+ * stay in hakuba". Title changed once (first change since creation). Read on 18 Dec:
+ *   happo-one.jp/en/ticket/ — 2026-27 seasons: early 1–18 Dec 2026, peak 19 Dec 2026 –
+ *     22 Mar 2027 (¥9,800), spring 23 Mar – 5 May 2027.
+ *   happo-one.jp/en/news/40159/ (17 Dec) — reopening 19 Dec after a pause for lack of
+ *     snow (grand opening was 22 Nov); shuttles from 18 Dec; Lines E-1–E-3 call at Happo
+ *     Gondola Station instead of Nakiyama, H-3 stops at the gondola.
+ *   happo-one.jp/en/association/accommodation/ — 121 lodgings by district, counted by
+ *     name: Happo 51, Happo foothills 8, Happo-guchi 8, Wadano 20, Mizuho 5, Echoland 7,
+ *     Misorano 18, Donguri-mura 2, other 2. Goryu, Iwatake and Hakuba Station lodgings
+ *     are not on this list, so no count is given for them.
+ *   hakubavalley.com/en/ski_resort_info_en/ — Goryu: Alps-daira open until the end of
+ *     Golden Week; Toomi and Iimori "ideal for beginners, kids and families"; Hakuba's
+ *     largest night-skiing area. Hakuba47 linked to Goryu on one pass.
+ *   26-27 timetable PDF (re-read) — Line V starts at JR Hakuba Sta. and calls at Happo
+ *     Bus Terminal; Line I (Iwatake) 18 Dec 2026 – 28 Mar 2027.
  */
 
 const CHECKED = checkedLabel("2026-11-30");
 const PRIOR = checkedLabel("2026-11-28");
+const NOW = checkedLabel("2026-12-18");
 
 const ROUTE = "/guides/attractions/where-to-stay-in-hakuba";
 const URL = `https://www.japan-travel-kit.com${ROUTE}`;
@@ -85,8 +105,13 @@ const HAPPO_STAY_URL = "https://www.happo-one.jp/en/association/accommodation/";
 const HAPPO_TRAIN_URL = "https://www.happo-one.jp/en/access/by-train/";
 const ALPICO_NAGANO_URL = "https://www.alpico.co.jp/traffic/express/nagano_hakuba/";
 const ALPICO_SHINJUKU_URL = "https://www.alpico.co.jp/traffic/express/hakuba_shinjuku/";
+const HAPPO_TICKET_URL = "https://www.happo-one.jp/en/ticket/";
+const HAPPO_REOPEN_URL = "https://www.happo-one.jp/en/news/40159/";
+const HV_RESORTS_URL = "https://www.hakubavalley.com/en/ski_resort_info_en/";
 
 const TRIPCOM = tripcomHotelListUrl("hakuba", "where-to-stay-in-hakuba");
+// Agoda city page beside Trip.com (task jtk-20261218-R05); sid = page slug.
+const AGODA = agodaCityUrl("hakuba", "en", "where-to-stay-in-hakuba");
 
 const ext = (href: string, label: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
@@ -115,7 +140,7 @@ const areaRows: AreaRow[] = [
   {
     area: "Echoland (with Mizuho and Misorano)",
     who: "Groups who go out in the evening and ski several resorts: the most free resort lines pass through",
-    lifts: "No lifts. Free Line E to Happo Nakiyama in 8 min (3 morning runs) and on to Iwatake; free lines to Tsugaike, Hakuba47 and Goryu also stop here",
+    lifts: "No lifts. Free Line E to Happo Nakiyama in 8 min (3 morning runs; from 18 Dec it calls at Happo Gondola Station instead while snow is thin) and on to Iwatake; free lines to Tsugaike, Hakuba47 and Goryu also stop here",
     arrive: "Happo Bus Terminal, then the shuttle; the paid après-ski shuttle links it with Happo 16:00–23:00",
     book: <KlookLink href={hakubaHotelsUrl} {...kBtn}>Klook (Hakuba search)</KlookLink>,
   },
@@ -128,10 +153,62 @@ const areaRows: AreaRow[] = [
   },
 ];
 
+/** "Which type of stay" table (R05): lodging counts from Happo-one's own list, by name. */
+type TypeRow = { area: string; stays: string; slopes: string; evenings: string; who: string };
+
+const typeRows: TypeRow[] = [
+  {
+    area: "Happo (with Happo foothills and Happo-guchi)",
+    stays: "67 of the 121 lodgings on Happo-one's list (Happo 51, foothills 8, Happo-guchi 8). By name, mostly hotels and ryokan / minshuku inns, plus lodges",
+    slopes: "Shuttle, not ski-in: free Line H from Happo Bus Terminal, Gondola stop 11 min; JR Hakuba Station → Happo-one 5 min by local bus",
+    evenings: "The bus terminal; the ¥500 après-ski shuttle to Echoland starts here, 16:00–23:00",
+    who: "First trip, arriving by bus, most choice of rooms",
+  },
+  {
+    area: "Wadano",
+    stays: "20 listed: hotels (6 by name, incl. large resort hotels), villas, chalets and log cottages, lodges, 2 pensions, a guesthouse",
+    slopes: "Shuttle: Line H stops at the Wadano hotels, SPICY Wadano and Sakka Slope; Lines F, G and I to Hakuba47, Goryu and Iwatake start here",
+    evenings: "On the Line H loop, which runs in the daytime only (last 16:30 from the terminal)",
+    who: "Ski-first stays on Happo-one's Sakka and Kokusai side",
+  },
+  {
+    area: "Echoland, Mizuho and Misorano",
+    stays: "30 listed (Echoland 7, Misorano 18, Mizuho 5): pensions (9 by name), petit hotels and hotels, cottages and chalets",
+    slopes: "No lifts; free shuttles: Line E to Happo-one in 8 min and on to Iwatake, plus lines to Tsugaike, Hakuba47 and Goryu",
+    evenings: "The other end of the ¥500 après-ski shuttle, about every 10 min until 23:00 (18 Dec – 28 Feb)",
+    who: "Groups skiing several resorts and going out in the evening; smaller pension-type stays",
+  },
+  {
+    area: "Goryu / Hakuba47 (Kamishiro)",
+    stays: "Not on Happo-one's list; use the map below",
+    slopes: "Free Line L triangle shuttle: Escal Plaza → Iimori 5 min → Hakuba47 10 min; Line G7 from Goryu-area lodgings",
+    evenings: "Night skiing at Goryu, Hakuba's largest night-skiing area (19 Dec – 19 Mar)",
+    who: "Families and beginners: Hakuba Valley calls Goryu's Toomi and Iimori slopes ideal for beginners, kids and families",
+  },
+  {
+    area: "Iwatake",
+    stays: "Not on Happo-one's list; use the map below",
+    slopes: "Free Line I shuttle, 18 Dec 2026 – 28 Mar 2027, from Happo, Wadano and Iwatake-area lodgings; Line E from Echoland",
+    evenings: "Away from the après-ski shuttle route",
+    who: "Iwatake skiing: a gondola to the top, wide gentle runs and a snow park",
+  },
+  {
+    area: "Around JR Hakuba Station",
+    stays: "Not on Happo-one's list; use the map below",
+    slopes: "Happo-one 5 min by local bus; the paid Line V valley bus starts here and calls at Happo Bus Terminal",
+    evenings: "Off the après-ski shuttle route (Happo ⇔ Echoland)",
+    who: "Arriving by train via Matsumoto; the Nagano bus also stops here (Nagano 7:55 → Hakuba Sta. 9:05)",
+  },
+];
+
 const faqItems = [
   {
     q: "Where is the best area to stay in Hakuba?",
-    a: `Happo, around Happo Bus Terminal, for a first trip without a car: the Nagano bus (70 minutes direct, ¥3,500) and the Shinjuku bus both end there, the free Line H shuttle runs from it to the Happo-one base every hour from 8:00, and the evening shuttle to Echoland leaves from it. Wadano suits a Happo-one stay on the Sakka and Kokusai side, Echoland a group that goes out in the evening and skis several resorts, and Goryu / Hakuba47 two linked resorts on one ticket. Checked ${CHECKED}.`,
+    a: `Happo, around Happo Bus Terminal, for a first trip without a car: the Nagano bus (70 minutes direct, ¥3,500) and the Shinjuku bus both end there, the free Line H shuttle reaches the Happo-one gondola in 11 minutes, and the evening shuttle to Echoland leaves from it. Wadano suits a Happo-one stay on the Sakka and Kokusai side, Echoland a group that goes out in the evening and skis several resorts (8 minutes to Happo-one by free shuttle), and Goryu / Hakuba47 families and two linked resorts on one ticket (5 to 10 minutes apart on the free Line L). Checked ${NOW}.`,
+  },
+  {
+    q: "Which Hakuba area has the most accommodation?",
+    a: "Happo. Of the 121 lodgings on Happo-one's own accommodation list, 67 are in Happo, the Happo foothills and Happo-guchi, 20 in Wadano and 30 in Echoland, Mizuho and Misorano. By name, Happo is mostly hotels and ryokan or minshuku inns, Wadano mixes hotels with villas and chalets, and Echoland and Misorano are mostly pensions, petit hotels and cottages. Goryu, Iwatake and Hakuba Station lodgings are not on that list. Counted 18 December 2026.",
   },
   {
     q: "Is it better to stay in Echoland or Happo?",
@@ -139,7 +216,7 @@ const faqItems = [
   },
   {
     q: "How far in advance should I book Hakuba accommodation?",
-    a: "As soon as your dates are fixed, and before the buses. No official lead time is published; what is published is the calendar: Happo-one's peak season runs 19 December 2026 to 22 March 2027, Alpico's peak bus days are 25 December – 3 January, 11–14 February and 20–23 February, and the reservation-only Nagano–Hakuba buses open two months ahead (the Shinjuku bus one month ahead). Book the room first, then the seats.",
+    a: "As soon as your dates are fixed, and before the buses. No official lead time is published; what is published is the calendar: Happo-one's 2026-27 peak season runs 19 December 2026 to 22 March 2027 and spring skiing to 5 May 2027, Alpico's peak bus days are 25 December – 3 January, 11–14 February and 20–23 February, and the reservation-only Nagano–Hakuba buses open two months ahead (the Shinjuku bus one month ahead). Book the room first for New Year and those February dates, then the seats.",
   },
   {
     q: "Do you need a car in Hakuba?",
@@ -147,10 +224,10 @@ const faqItems = [
   },
 ];
 
-// 57 characters; the brand does not fit inside 60.
-const TITLE = "Where to Stay in Hakuba 2026-27: Happo, Echoland or Goryu";
+// 53 characters; the brand does not fit inside 60. First title change (R05, 18 Dec 2026).
+const TITLE = "Where to Stay in Hakuba: Hakuba Accommodation 2026-27";
 const DESCRIPTION =
-  "Where to stay in Hakuba: Happo for the buses and the free Happo-one loop, Wadano for the Sakka side, Echoland for evenings, Goryu/47 for one lift ticket.";
+  "Where to stay in Hakuba for 2026-27: Hakuba accommodation by area (Happo, Wadano, Echoland, Goryu/47, Iwatake), shuttle minutes, a map and when to book.";
 
 export const getStaticProps = () => ({
   props: { updated: pageUpdated(ROUTE) },
@@ -273,14 +350,14 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>Updated {updated.label}</p>
           <h1 className={styles.heroTitle}>
-            Where to Stay in Hakuba 2026-27: <br />Happo, Wadano, Echoland or Goryu
+            Where to Stay in Hakuba: <br />Hakuba Accommodation 2026-27
           </h1>
           <p className={styles.heroSubtitle}>
-            The four places to sleep in the Hakuba valley, compared on the free resort shuttles, the buses in from
-            Nagano and Tokyo, and the evenings.
+            The places to sleep in the Hakuba valley, compared on the type of stay, the free resort shuttles, the
+            buses in from Nagano and Tokyo, and the evenings.
           </p>
           <div className={styles.heroBadges}>
-            {[`Updated ${updated.label}`, "4 areas compared", "2026–27 shuttle timetable"].map((t) => (
+            {[`Updated ${updated.label}`, "6 areas compared", "Hotel map", "2026–27 season dates"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -309,26 +386,28 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
             <div className={styles.verdictGrid} style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>First trip, no car</p>
-                <p className={styles.verdictStatValue}>Happo</p>
+                <p className={styles.verdictStatValue}>Happo — gondola 11 min by free bus</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Evenings out</p>
-                <p className={styles.verdictStatValue}>Echoland — 8 min shuttle to Happo-one</p>
+                <p className={styles.verdictStatLabel}>Families, two resorts</p>
+                <p className={styles.verdictStatValue}>Goryu / Hakuba47 — 5–10 min shuttle</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>Two resorts, one ticket</p>
-                <p className={styles.verdictStatValue}>Goryu / Hakuba47</p>
+                <p className={styles.verdictStatLabel}>Pensions, evenings out</p>
+                <p className={styles.verdictStatValue}>Echoland — 8 min to Happo-one</p>
               </div>
             </div>
             {/* Answer-first: the first body paragraph, not the hero line. */}
             <p className={styles.verdictText}>
-              <strong>Where to stay in Hakuba</strong>: <strong>Happo</strong> for a first trip without a car — the
-              Nagano bus (70 minutes direct, ¥3,500) ends at Happo Bus Terminal, and the free Line H shuttle runs from
-              there to the Happo-one base every hour from 8:00, reaching the gondola in 11 minutes. <strong>Wadano</strong>{" "}
-              sits on the same loop on Happo-one&apos;s Sakka and Kokusai side, <strong>Echoland</strong> has no lifts
-              but an 8-minute free shuttle to Happo-one and a ¥500 evening shuttle to Happo (16:00–23:00), and{" "}
-              <strong>Goryu / Hakuba47</strong> share a free shuttle between two linked resorts, 5 to 10 minutes apart.
-              Shuttle times are the Hakuba Valley 2026–27 timetable, checked {CHECKED}.
+              <strong>Where to stay in Hakuba</strong>: <strong>Happo</strong> for a first trip — it has 67 of the
+              121 lodgings on Happo-one&apos;s own list, the Nagano bus (70 minutes, ¥3,500) ends at its bus terminal,
+              and the free Line H shuttle reaches the Happo-one gondola in 11 minutes. <strong>Goryu / Hakuba47</strong>{" "}
+              for families and intermediates: a free shuttle links the two resorts in 5 to 10 minutes, and Goryu&apos;s
+              Toomi and Iimori slopes are the ones Hakuba Valley names for beginners and kids. <strong>Echoland</strong>{" "}
+              for pensions and cottages away from the lifts: 8 minutes to Happo-one by free shuttle, with a ¥500 evening
+              shuttle to Happo until 23:00. For 2026-27, Happo-one&apos;s peak season is 19 December 2026 to 22 March
+              2027 with spring skiing to 5 May 2027; book New Year (25 December – 3 January) and 11–14 and 20–23
+              February first, Alpico&apos;s peak bus days. Checked {NOW}.
             </p>
             <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
               <KlookLink href={hakubaHotelsUrl} {...kBtn} className={styles.verdictBtn}>
@@ -336,6 +415,9 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
               </KlookLink>
               <a href={TRIPCOM} target="_blank" rel="sponsored nofollow noopener" data-partner="tripcom" className={styles.verdictBtn}>
                 Compare Hakuba on Trip.com →
+              </a>
+              <a href={AGODA} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" className={styles.verdictBtn}>
+                Hakuba on Agoda →
               </a>
             </div>
           </div>
@@ -346,7 +428,7 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>Compare</span>
-          <h2 className={styles.sectionTitle}>Where Is the Best Area to Stay in Hakuba?</h2>
+          <h2 className={styles.sectionTitle}>Where Should You Stay in Hakuba in 2026-27?</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             <strong>Happo, unless you want Happo-one&apos;s far side, a night out or two linked resorts.</strong> Hakuba is a valley
             of separate villages, so the area decides which free shuttle passes your door. The first row is the answer;
@@ -375,14 +457,87 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
             {ext(ALPICO_NAGANO_URL, "Alpico, Nagano–Hakuba express bus")} (winter 12 Dec 2026 – 26 Mar 2027,
             reservation; ¥3,500); {ext(ALPICO_SHINJUKU_URL, "Alpico, Shinjuku–Hakuba highway bus")}. Room prices:
             neither the resorts nor Klook publish a range by area, so open the Klook or Trip.com search for your dates.
+            Shuttle change from 18 December 2026: {ext(HAPPO_REOPEN_URL, "Happo-one reopening notice")} (Lines E-1 to
+            E-3 call at Happo Gondola Station instead of Nakiyama while snow is thin; checked {NOW}).
           </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>Type of stay</span>
+          <h2 className={styles.sectionTitle}>Hakuba Accommodation by Area: Which Type of Stay?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>Happo has the most rooms and the widest mix; Echoland and Misorano are mostly pensions and
+            cottages; none of the villages is ski-in, so the free shuttle decides your morning.</strong> The counts
+            are from Happo-one&apos;s own accommodation list of 121 lodgings, grouped by its districts and by the
+            word in each name (hotel, ryokan, pension, lodge, chalet); Goryu, Iwatake and Hakuba Station lodgings are
+            not on that list.
+          </p>
+          <SimpleTable
+            head={["Area", "Type of stay", "To the slopes", "Evenings", "Best for"]}
+            rows={[
+              [
+                "Verdict",
+                <strong key="v">Most choice → Happo (67 of 121)</strong>,
+                "All by free shuttle; Happo gondola 11 min",
+                "Après-ski shuttle Happo ⇔ Echoland, 16:00–23:00",
+                "Families → Goryu / 47",
+              ],
+              ...typeRows.map((r) => [r.area, r.stays, r.slopes, r.evenings, r.who]),
+            ]}
+          />
+          <p className={styles.bodyText} style={note}>
+            Last checked: 2026-12-18. Sources: {ext(HAPPO_STAY_URL, "Happo-one, accommodation by district")} (121
+            lodgings, counted by name); {ext(HV_RESORTS_URL, "Hakuba Valley, ski resort info")} (Goryu&apos;s Toomi and
+            Iimori slopes for beginners, kids and families; largest night-skiing area; Iwatake gondola and snow park);{" "}
+            {ext(HV_TIMETABLE_URL, "Hakuba Valley shuttle bus timetable 2026–27")} (Lines H, E, I, L, V and HAS);{" "}
+            {ext(HAPPO_TRAIN_URL, "Happo-one, access by train")}.
+          </p>
+          {/* Main CTA under the area tables: Klook hotels 6.5%, Trip.com and Agoda beside it (R05). */}
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }} data-placement="hakuba-area-table" data-product-type="hotel">
+            <KlookLink href={hakubaHotelsUrl} adPlacement="hakuba-area-table" {...kBtn} className={styles.pickCta}>
+              Hakuba hotels on Klook →
+            </KlookLink>
+            <a href={TRIPCOM} target="_blank" rel="sponsored nofollow noopener" data-partner="tripcom" className={styles.pickCta}>
+              Compare on Trip.com →
+            </a>
+            <a href={AGODA} target="_blank" rel="sponsored nofollow noopener" data-partner="agoda" className={styles.pickCta}>
+              Compare on Agoda →
+            </a>
+          </div>
+        </section>
+
+        <section className={styles.bodySection}>
+          <span className={styles.sectionLabel}>Map</span>
+          <h2 className={styles.sectionTitle}>Where Are the Hakuba Hotels on a Map?</h2>
+          <p className={styles.bodyText}>
+            <strong>Along the valley floor below the resorts: Happo and Wadano at the foot of Happo-one, Echoland and
+            Misorano between Happo and Hakuba47, and Goryu&apos;s Kamishiro side to the south.</strong>{" "}
+            The map shows rooms with live prices for your dates; zoom to the area you picked in the tables above,
+            and check that the nearest free shuttle stop is on the{" "}
+            {ext(HV_TIMETABLE_URL, "Hakuba Valley 2026–27 timetable")}.
+          </p>
+          <Stay22Map address="Hakuba, Nagano, Japan" label="Hakuba" />
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            <strong>After the room:</strong> the bus in, then the lift ticket. Prices for a day on Happo-one are in{" "}
+            <Link href="/guides/attractions/hakuba-happo-one-lift-ticket">Hakuba Happo-one lift ticket</Link>, and
+            for the Goryu side in{" "}
+            <Link href="/guides/attractions/hakuba-goryu-47-lift-ticket">Hakuba Goryu &amp; 47 lift ticket</Link>.
+          </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={naganoHakubaShuttleBus.url} adPlacement="hakuba-after-room" {...kBtn} className={styles.pickCta}>
+              Nagano → Hakuba bus →
+            </KlookLink>
+            <KlookLink href={hakubaAirportShuttleBus.url} adPlacement="hakuba-after-room" {...kBtn} className={styles.pickCta}>
+              Airport → Hakuba coach →
+            </KlookLink>
+          </div>
         </section>
 
         <HotelStayBlock
           city="hakuba"
           heading="Hakuba Hotels: the Valley Search and Nagano"
           intro="Klook's Hakuba search covers the whole valley, Happo to Goryu; Nagano city is the base for a trip that mixes Hakuba with other Nagano resorts."
-          mapArea="hakuba"
+          mapArea={false}
         />
 
         <EsimCtaTop />
@@ -440,8 +595,67 @@ export default function WhereToStayInHakubaPage({ updated }: { updated: PageUpda
 
         <section className={styles.bodySection}>
           <span className={styles.sectionLabel}>Booking</span>
-          <h2 className={styles.sectionTitle}>How Far in Advance Should I Book Hakuba Accommodation?</h2>
-          <p className={styles.bodyText}>
+          <h2 className={styles.sectionTitle}>When Should You Book Hakuba Accommodation for 2026-27?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            <strong>Book New Year and the two February peak spells first, as soon as your dates are fixed; then the bus
+            seats.</strong> The table is the 2026-27 calendar from Happo-one and Alpico; neither publishes how far
+            ahead rooms sell out.
+          </p>
+          <SimpleTable
+            head={["Period", "Dates (2026-27)", "What happens", "When to book"]}
+            rows={[
+              [
+                "Verdict",
+                <strong key="v">25 Dec – 3 Jan, 11–14 Feb, 20–23 Feb</strong>,
+                "Alpico's peak bus days inside Happo-one's peak season",
+                "Room first, then the bus when it opens (2 months ahead from Nagano)",
+              ],
+              [
+                "Early season",
+                "Happo-one 1–18 Dec 2026 (grand opening 22 Nov)",
+                "Lower lift price (¥6,400); Happo-one paused for lack of snow and reopens 19 Dec",
+                "Check the snow report before you book",
+              ],
+              [
+                "Christmas and New Year",
+                "25 Dec 2026 – 3 Jan 2027",
+                "Alpico peak days; all Line V valley buses from 23 Dec",
+                "First: as soon as dates are fixed",
+              ],
+              [
+                "January",
+                "4 – 31 Jan 2027",
+                "Peak lift price (¥9,800); free resort shuttles running",
+                "Outside Alpico's peak bus days",
+              ],
+              [
+                "February",
+                "11–14 Feb and 20–23 Feb 2027",
+                "Alpico peak days; the après-ski shuttle runs to 28 Feb",
+                "First, with New Year",
+              ],
+              [
+                "March",
+                "1 – 22 Mar 2027 peak; free shuttles end 28–31 Mar",
+                "Line V all services end 8 Mar; Happo-one spring rates from 23 Mar",
+                "Check the free shuttle end dates for your stay",
+              ],
+              [
+                "Spring",
+                "23 Mar – 5 May 2027",
+                "Happo-one spring rates (¥6,400); Goryu's Alps-daira open to the end of Golden Week",
+                "Golden Week dates only",
+              ],
+            ]}
+          />
+          <p className={styles.bodyText} style={note}>
+            Last checked: 2026-12-18. Sources: {ext(HAPPO_TICKET_URL, "Happo-one, tickets and seasons 2026-27")};{" "}
+            {ext(HAPPO_REOPEN_URL, "Happo-one, reopening from 19 December")};{" "}
+            {ext(HV_TIMETABLE_URL, "Hakuba Valley shuttle timetable 2026–27")};{" "}
+            {ext(HV_RESORTS_URL, "Hakuba Valley, ski resort info")};{" "}
+            {ext(ALPICO_SHINJUKU_URL, "Alpico, Shinjuku–Hakuba")} (peak days).
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             <strong>As soon as your dates are fixed, and before the buses.</strong> Neither the resorts nor Hakuba
             Valley publish a lead time; what is published is the calendar. Happo-one&apos;s peak season runs from 19
             December 2026 to 22 March 2027 (¥9,800 a day, see{" "}

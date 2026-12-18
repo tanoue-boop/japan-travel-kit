@@ -1324,7 +1324,8 @@ export default function JapanSkiTravelInsurancePage({ updated }: { updated: Page
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link> for the four areas and the
             transfer options. For Nagano, the same applies to the{" "}
             <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link> (the valley&apos;s
-            resorts, the bus from Nagano Station) and{" "}
+            resorts, the bus from Nagano Station), the{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">Hakuba accommodation</Link> guide (which village puts you on which free shuttle) and{" "}
             <Link href="/guides/attractions/nozawa-onsen-ski">Nozawa Onsen ski</Link> (one mountain above a
             hot-spring village) guides, and the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link> shows

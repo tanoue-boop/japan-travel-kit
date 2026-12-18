@@ -1369,7 +1369,7 @@ export const attractionArticles: GuideArticle[] = [
     // Added 30 Nov 2026 (task jtk-20261130-02).
     href: "/guides/attractions/where-to-stay-in-hakuba",
     badge: "Where to stay",
-    title: "Where to Stay in Hakuba 2026-27: Happo, Echoland or Goryu",
+    title: "Where to Stay in Hakuba: Hakuba Accommodation 2026-27",
     desc: "Happo for the buses and the free Happo-one loop shuttle, Wadano on Happo-one's Sakka side, Echoland for evenings (¥500 après-ski shuttle) and Goryu / Hakuba47 for two linked resorts.",
     group: "cities",
     city: "other",

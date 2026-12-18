@@ -552,7 +552,8 @@ export default function Nagano2DayItineraryPage({ updated }: { updated: PageUpda
             Last checked: 2026-12-01 — {ext(NOZAWA_SMP_URL, "Nagaden Bus, Nozawa Onsen–Snow Monkey Park")};{" "}
             {ext(NOZAWA_LIFT_URL, "Nozawa Onsen Ski Resort lift prices")}. For Hakuba, the bus from Nagano and its fares
             are in <Link href="/guides/transport/tokyo-to-hakuba">Tokyo to Hakuba</Link>, and the packages in{" "}
-            <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>; the week-long version is the{" "}
+            <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>; for the village to sleep in, see{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link>; the week-long version is the{" "}
             <Link href="/guides/attractions/japan-ski-trip-itinerary">Japan ski trip itinerary</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>

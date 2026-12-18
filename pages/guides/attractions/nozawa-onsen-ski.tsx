@@ -639,7 +639,8 @@ export default function NozawaOnsenSkiPage({ updated }: { updated: PageUpdated }
             prices and terrain rather than snow quality, which varies by season.
           </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Details for each: <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link>,{" "}
+            Details for each: <Link href="/guides/attractions/hakuba-ski-tours">Hakuba ski tours</Link> (and{" "}
+            <Link href="/guides/attractions/where-to-stay-in-hakuba">where to stay in Hakuba</Link> for the villages),{" "}
             <Link href="/guides/attractions/niseko-ski-tours">Niseko ski tours</Link> and the{" "}
             <Link href="/guides/attractions/gala-yuzawa-ski-day-trip-from-tokyo">GALA Yuzawa day trip from Tokyo</Link>.
           </p>
