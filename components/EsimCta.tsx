@@ -107,7 +107,7 @@ const COPY: Record<Locale, Copy> = {
   },
   ko: {
     topLabel: "일본 모바일 데이터",
-    topLine: "가장 먼저 추천하는 상품은 Simbye입니다. {plan} {price}부터, 코드 {code} 입력 시 {percent}% 할인되어 {discounted}.",
+    topLine: "가장 먼저 추천하는 상품은 Simbye입니다. {plan} {price}부터, 코드 {code}를 입력하면 {percent}% 할인된 {discounted}입니다.",
     topLowest: "저희가 확인한 요금제 중 최저가입니다.",
     networks: "Simbye가 안내하는 일본 통신망: {networks}.",
     others: "그 밖의 추천 상품:",
@@ -125,7 +125,7 @@ const COPY: Record<Locale, Copy> = {
     orderNetworks: "Simbye는 일본 4개 통신사 회선을 모두 표시합니다",
     insuranceName: "여행자 보험",
     insuranceText: "SafetyWing Nomad Insurance는 출발 전은 물론 여행 중에도 가입할 수 있는 구독형 보험이며, 두 플랜 모두 자기부담금이 없습니다.",
-    insuranceSki: "헬멧을 착용하고 정규 슬로프에서 스키나 스노보드를 타는 경우에는 보장하며, 오프피스트(정규 슬로프 외 구역)는 보장하지 않습니다.",
+    insuranceSki: "헬멧을 착용하고 정규 슬로프에서 스키나 스노보드를 타는 경우에는 보장하며, 오프피스트(정규 슬로프 외 구역)에서 타는 경우는 보장하지 않습니다.",
     insuranceCta: "SafetyWing 견적 보기 →",
     insuranceMore: { href: "/ko/guides/money/best-travel-insurance-japan", label: "보험사 비교" },
     note: "제휴 링크이며, 추가 비용 없이 저희가 수수료를 받을 수 있습니다. 구매 전에 판매처 페이지에서 요금제와 조건을 확인하세요.",

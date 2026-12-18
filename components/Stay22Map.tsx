@@ -39,7 +39,7 @@ const COPY: Record<Locale, { title: (a: string) => string; caption: string }> = 
   },
   ko: {
     title: (a) => `${a} 주변 숙소 지도`,
-    caption: "지도는 Stay22 제공이며, 가격과 객실은 Booking.com・Expedia 등 제휴 사이트의 정보입니다. 지도를 통해 예약하면 추가 비용 없이 저희가 수수료를 받습니다.",
+    caption: "지도는 Stay22 제공이며, 가격과 객실은 Booking.com, Expedia 등 제휴 사이트의 정보입니다. 지도를 통해 예약하면 추가 비용 없이 저희가 수수료를 받습니다.",
   },
   th: {
     title: (a) => `แผนที่ที่พักใกล้${a}`,
