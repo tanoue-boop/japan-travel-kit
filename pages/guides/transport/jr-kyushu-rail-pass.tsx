@@ -1129,15 +1129,12 @@ export default function JrKyushuRailPassPage({ updated }: { updated: PageUpdated
 
         {/* Reservations */}
         <section className={styles.comparisonSection} id="seats">
-          <span className={styles.sectionLabel}>Yufuin no Mori &amp; seats</span>
-          <h2 className={styles.sectionTitle}>Can You Ride the Yufuin no Mori With the JR Kyushu Pass?</h2>
+          <span className={styles.sectionLabel}>Seat reservations</span>
+          <h2 className={styles.sectionTitle}>How Many Free Seat Reservations Does Each JR Kyushu Pass Include?</h2>
           <p className={styles.bodyText}>
-            Yes — the All Kyushu and Northern Kyushu passes cover the Yufuin no Mori, the Southern pass does not. Every
-            seat on it is reserved, so book one: free and unlimited on All Kyushu, one of six free reservations on
-            Northern Kyushu. Without a pass, the Yufuin no Mori from Hakata to Yufuin is ¥6,130 one way at the regular
-            reserved-seat fare, or ¥5,600 as JR Kyushu&apos;s online Kyushu Net Kippu. The ¥23,000 Kyushu de Aou pass of October–December 2026 cannot be used on the Yufuin no
-            Mori without a separate reserved-seat express ticket. Times, the operating calendar and how to book a seat
-            are in our{" "}
+            Unlimited on All Kyushu and up to six on Northern or Southern Kyushu; the all-reserved Yufuin no Mori is
+            covered by All and Northern Kyushu (one reservation per seat), not by Southern. The timetable, fares and the
+            booking steps with a pass are in the{" "}
             <Link href="/guides/transport/yufuin-no-mori-train" style={{ color: "var(--red)", fontWeight: 600 }}>
               Yufuin no Mori train
             </Link>{" "}

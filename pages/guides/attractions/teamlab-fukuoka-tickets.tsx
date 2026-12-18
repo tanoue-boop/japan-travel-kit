@@ -788,7 +788,8 @@ export default function TeamlabFukuokaTicketsPage({ updated }: { updated: PageUp
             Yufuin, Nagasaki or Kumamoto on the same trip, the{" "}
             <Link href="/guides/transport/jr-kyushu-rail-pass">JR Kyushu Rail Pass</Link> starts at ¥15,000 for 3
             days of the{" "}
-            <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass">Northern Kyushu Pass</Link> — and it does not cover the city subway to Tojinmachi. Our{" "}
+            <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass">Northern Kyushu Pass</Link>, which includes the{" "}
+            <Link href="/guides/transport/yufuin-no-mori-train">Yufuin no Mori train</Link> seat — and it does not cover the city subway to Tojinmachi. Our{" "}
             <Link href="/guides/attractions/kyushu-5-day-itinerary">Kyushu 5-day itinerary</Link> puts teamLab
             on Day 1 before those trips.
           </p>

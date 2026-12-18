@@ -165,7 +165,7 @@ export default function FukuokaTouristCityPassPage({ updated }: { updated: PageU
           and, for travel beyond the city, the{" "}
           <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link> and{" "}
           <Link href="/guides/transport/sunq-pass" style={linkStyle}>SUNQ Pass</Link>.
-          {" "}This pass stops at the city limits: for Yufuin, Beppu or Nagasaki the 3-day <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass" style={linkStyle}>Northern Kyushu Pass</Link> is ¥15,000 (JR Kyushu, checked 16 December 2026).
+          {" "}This pass stops at the city limits: for Yufuin, Beppu or Nagasaki the 3-day <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass" style={linkStyle}>Northern Kyushu Pass</Link> is ¥15,000 (JR Kyushu, checked 16 December 2026) and covers the reserved seat on the <Link href="/guides/transport/yufuin-no-mori-train" style={linkStyle}>Yufuin no Mori train</Link> to Yufuin.
           {" "}By the bay, <Link href="/guides/attractions/marine-world-uminonakamichi-tickets" style={{ color: "var(--red)", fontWeight: 600 }}>Marine World Fukuoka (Uminonakamichi) tickets</Link> are ¥2,500 for adults, open 10:00–17:00 in winter.
         </p>
       }

@@ -688,7 +688,11 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
               JR Kyushu Rail Pass
             </Link>{" "}
             (All Kyushu from ¥22,000 for 3 days); the Hakata–Kokura stretch is JR West&apos;s Sanyo Shinkansen and is
-            not. Yufuin is not on the Shinkansen at all — from Hakata it is the Yufuin no Mori limited express or a{" "}
+            not. Yufuin is not on the Shinkansen at all — from Hakata it is the{" "}
+            <Link href="/guides/transport/yufuin-no-mori-train" style={{ color: "var(--red)", fontWeight: 600 }}>
+              Yufuin no Mori train
+            </Link>{" "}
+            (a limited express, about 2 h 10–20 min) or a{" "}
             <Link href="/guides/attractions/yufuin-beppu-tour-from-fukuoka" style={{ color: "var(--red)", fontWeight: 600 }}>
               Yufuin and Beppu day tour from Fukuoka
             </Link>. At the Nagasaki end, the{" "}

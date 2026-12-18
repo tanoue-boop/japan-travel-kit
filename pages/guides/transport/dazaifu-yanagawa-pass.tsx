@@ -130,7 +130,8 @@ export default function DazaifuYanagawaPassPage({ updated }: { updated: PageUpda
           <Link href="/guides/transport/jr-kyushu-rail-pass" style={linkStyle}>JR Kyushu Rail Pass</Link> does not
           cover this day; it pays off on the Yufuin, Beppu and Nagasaki days instead, where the 3-day{" "}
           <Link href="/guides/transport/jr-kyushu-rail-pass#northern-kyushu-pass" style={linkStyle}>Northern Kyushu Pass</Link>{" "}
-          is ¥15,000.
+          is ¥15,000 and includes the seat on the{" "}
+          <Link href="/guides/transport/yufuin-no-mori-train" style={linkStyle}>Yufuin no Mori train</Link>.
         </p>
       }
       faq={[

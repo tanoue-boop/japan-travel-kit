@@ -13643,6 +13643,13 @@ export const tokyoHakubaSameDayPrep: KlookTripPrepItem[] = [
 /** Klook hotel search for Yufuin (same id as HOTEL_AREAS.yufuin in lib/hotel-stay.ts). */
 export const yufuinHotelsUrl = klookLink("https://www.klook.com/en-US/destination/p50200619-yufuin/3-hotel/");
 
+/**
+ * Klook's Yufuin no Mori seat page (japan-rail/yufuin-no-mori), used under the timetable on
+ * yufuin-no-mori-train (task-jtk-20261218-R01). The URL answered 200 to a node fetch on
+ * 18 Dec 2026; the aff_adid is the page's own (KlookLink rewrites it). No Klook price.
+ */
+export const yufuinNoMoriSeatUrl = klookLink("https://www.klook.com/en-US/japan-rail/yufuin-no-mori/");
+
 /** Same-day block under the first answer on yufuin-no-mori-train: 5% pass, 6.5% hotel and tour, 20% data. */
 export const yufuinNoMoriSameDayPrep: KlookTripPrepItem[] = [
   {
