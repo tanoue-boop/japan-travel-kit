@@ -580,7 +580,7 @@ export default function JapanEsimAndroidPage({ updated }: { updated: PageUpdated
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
             The whole flow on any phone — buy, install, switch on — is in{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>
-              how to get an eSIM in Japan
+              how to get an eSIM for Japan
             </Link>
             .
           </p>

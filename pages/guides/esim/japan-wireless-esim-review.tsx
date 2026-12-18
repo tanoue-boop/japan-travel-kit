@@ -250,7 +250,8 @@ export default function JapanWirelessEsimReviewPage({ updated }: { updated: Page
           Buy the plan, and the QR code shows on screen straight away and arrives by email. Scan it (or enter it by hand)
           before you fly; the plan activates when you land in Japan and switch on data roaming for the eSIM line. No
           identity check (eKYC) is needed, and any eSIM-capable phone works — tablets and smartwatches are not
-          guaranteed.
+          guaranteed. The checks to run before you buy (carrier unlock, EID) are in{" "}
+          <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM for Japan</Link>.
         </p>
         <p className={styles.bodyText}>
           <strong>Support and the &ldquo;Plan B&rdquo; guarantee:</strong> the support team is in Japan, 7 days a week by

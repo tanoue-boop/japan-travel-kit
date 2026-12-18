@@ -444,7 +444,7 @@ export default function GuidesEsimPage({ updated, dates }: { updated: PageUpdate
             <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
               <h2 className={styles.sectionTitle}>Where are the steps to get one before I fly?</h2>
               <p className={styles.bodyText}>
-                In <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>How to get an eSIM in Japan</Link>:
+                In <Link href="/guides/esim/how-to-set-up-esim-japan" style={inline}>how to get an eSIM for Japan</Link> (checklist, where to buy, 5 steps):
                 buy it online before you fly, scan the QR code on Wi-Fi at home, then switch the line on and turn on data
                 roaming for it when you land. Check first that your phone takes an eSIM and is carrier-unlocked; how
                 much data your days need is in{" "}

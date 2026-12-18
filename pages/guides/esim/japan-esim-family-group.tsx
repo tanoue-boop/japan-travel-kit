@@ -571,6 +571,10 @@ export default function JapanEsimFamilyGroupPage({ updated }: { updated: PageUpd
           </div>
           <p className={styles.bodyText} style={{ marginTop: "1.2rem" }}>
             Full walkthroughs:{" "}
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
+              how to get an eSIM for Japan
+            </Link>
+            ,{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
               the compatibility checks
             </Link>

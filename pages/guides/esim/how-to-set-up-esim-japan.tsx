@@ -5,6 +5,7 @@ import EsimDaysTable from "../../../components/EsimDaysTable";
 import styles from "../../../styles/BestEsimJapan.module.css";
 import {
   esimProviders,
+  findPlansForTrip,
   formatUsd,
   priceFromLabel,
   pricesCheckedLabel,
@@ -15,7 +16,7 @@ import {
 import { pageUpdated, type PageUpdated } from "../../../lib/page-dates";
 import { articleJsonLd } from "../../../lib/structured-data";
 import { EsimCtaTop } from "../../../components/EsimCta";
-import BookingEsimCard from "../../../components/BookingEsimCard";
+import EsimPriceCtas from "../../../components/EsimPriceCtas";
 
 // Prices and affiliate links come from data/esim-prices.json (refreshed daily).
 const link = (id: EsimProviderId) => esimProviders.find((p) => p.id === id)?.affiliateUrl ?? "#";
@@ -35,6 +36,103 @@ const DESCRIPTION =
   "How to get an eSIM in Japan in 5 steps: buy online before you fly, install from the QR code on Wi-Fi (2 min), then turn on data roaming when you land.";
 const CHEAPEST = siteCheapest();
 const FROM = CHEAPEST ? formatUsd(CHEAPEST.priceUsd) : null;
+
+// 18 Dec 2026 (jtk-20261218-R02): "how to get esim for japan / how to get a japanese esim" (about 56
+// impressions in 28 days, ranks 23–30). Title, H1 and description left as they are: the title line has
+// been changed more than twice already. Added what the top results have and this page lacked: a
+// before-you-fly checklist table (Apple and Google help only), a where-to-buy table (online / airport /
+// electronics store) and the Simbye + Klook eSIM + Japan Wireless eSIM buttons under both tables.
+// A week with 3–10 GB, from data/esim-prices.json: the cheapest fixed-data plan lasting at least
+// 7 days with at least 3 GB, and the same with at least 10 GB.
+const fixedFor = (gb: number) => findPlansForTrip(7, gb).find((p) => !p.unlimited && !p.dailyCapGb) ?? null;
+const WEEK_3GB = fixedFor(3);
+const WEEK_10GB = fixedFor(10);
+const WEEK_UNL = findPlansForTrip(7, 0).find((p) => p.unlimited) ?? null;
+const planText = (p: { provider: string; name: string; priceUsd: number } | null) =>
+  p ? `${formatUsd(p.priceUsd)} (${p.provider} ${p.name})` : "—";
+const WEEK_RANGE =
+  WEEK_3GB && WEEK_10GB ? `${formatUsd(WEEK_3GB.priceUsd)}–${formatUsd(WEEK_10GB.priceUsd)}` : null;
+
+/**
+ * Before-you-fly checklist. Every step is one Apple or Google states on its own help page, read with
+ * node fetch on CHECKLIST_CHECKED: Apple 118227 (carrier lock, Wi-Fi, Turn On Travel eSIM), 118669
+ * (models, Wi-Fi), 108037 (EID in Settings), 109037 (Data Roaming per line); Google 10402530 (EID under
+ * About phone → SIM status), 2926415 (Roaming in mobile network settings), 9449293 (SIMs menu).
+ * The first row is the answer.
+ */
+const CHECKLIST_CHECKED = "2026-12-18";
+const checklistRows = [
+  {
+    check: "The answer",
+    iphone: "Unlocked eSIM iPhone → install on Wi-Fi at home → after landing, line on with Data Roaming on",
+    android: "Unlocked phone with an EID → install on Wi-Fi at home → after landing, eSIM on with Roaming on",
+    when: "2 checks before you buy, install before you fly, 2 switches on arrival day",
+  },
+  {
+    check: "1. Phone is not carrier-locked",
+    iphone: "Settings → General → About: “No SIM Restrictions” next to Carrier Lock",
+    android: "Ask your home carrier to confirm the phone is unlocked",
+    when: "Before you buy",
+  },
+  {
+    check: "2. Phone takes an eSIM",
+    iphone: "iPhone XS, XS Max, XR or later; the EID number shows in Settings → General → About",
+    android: "Settings → About phone → SIM status shows an “EID” (Pixel)",
+    when: "Before you buy",
+  },
+  {
+    check: "3. Install it where there is Wi-Fi",
+    iphone: "Apple: the iPhone must be connected to a Wi-Fi network or hotspot to activate the eSIM",
+    android: "On Wi-Fi: Settings → Network & internet → SIMs → Add SIM",
+    when: "At home, before you fly",
+  },
+  {
+    check: "4. Data roaming on for the Japan line",
+    iphone: "Settings → Cellular → the Japan line → Cellular Data Options → Data Roaming on",
+    android: "Settings → Network & internet → SIMs → the Japan eSIM → Roaming on",
+    when: "After landing",
+  },
+  {
+    check: "5. Turn it on on arrival day",
+    iphone: "Tap Turn On Travel eSIM when the notification appears (iOS 26), or Settings → Cellular → the line → Turn On This Line",
+    android: "Settings → Network & internet → SIMs → the Japan eSIM → Use SIM",
+    when: "After landing",
+  },
+];
+
+/**
+ * Where to buy. Online prices from data/esim-prices.json; Sakura Mobile Voice + Data eSIM ¥10,340 / 7 days
+ * read on sakuramobile.jp/travel/esim/ on WHERE_CHECKED. Airport rows from the Narita and Haneda lists and
+ * AnyFone's price list as read for japan-airport-sim-cards on AIRPORT_CHECKED (33 Narita places, 10 Haneda
+ * places incl. the 24-hour eSIM GATE machine in T3, AnyFone 7 days unlimited ¥7,150). Electronics store:
+ * IIJ's press release of 17 Jun 2026 (Japan Travel SIM Unlimited for BIC SIM: nanoSIM, au network,
+ * 10 / 15 / 31 days, data only, "open pricing", sold at BIC Camera, Kojima and Sofmap), read on WHERE_CHECKED.
+ */
+const WHERE_CHECKED = "2026-12-18";
+const AIRPORT_CHECKED = "2026-12-14";
+const whereRows = [
+  {
+    where: "Online, before you fly (the answer)",
+    get: "An eSIM: QR code by email or in the provider's app, installed at home on Wi-Fi",
+    number: "Data only on most plans; Sakura Mobile's Voice + Data eSIM has a Japanese number (¥10,340 for 7 days, tax incl.)",
+    price: `A week with 3–10 GB ${WEEK_RANGE ?? "—"}; unlimited week from ${planText(WEEK_UNL)}`,
+    hours: "Any time",
+  },
+  {
+    where: "Airport counters and vending machines",
+    get: "Mostly physical SIM cards and pocket Wi-Fi; Haneda Terminal 3 has a 24-hour eSIM vending machine (eSIM GATE)",
+    number: "Only if pre-ordered: Sakura Mobile Voice + Data, with an ID check at its counter",
+    price: "AnyFone JAPAN SIM, 7 days unlimited ¥7,150 (tax incl.)",
+    hours: "Narita: 33 places, most counters 07:00–21:00; Haneda: 10 places, SIM machines 05:00–24:00",
+  },
+  {
+    where: "Electronics stores (BIC Camera, Kojima, Sofmap)",
+    get: "Japan Travel SIM Unlimited for BIC SIM: a physical nanoSIM on au's network, 10, 15 or 31 days",
+    number: "No: data only, no voice calls or SMS",
+    price: "Open pricing: IIJ publishes no fixed price",
+    hours: "Store hours; the phone must be SIM-lock-free and take a nanoSIM",
+  },
+];
 
 /**
  * The 5 steps, from Apple's and Google's support pages and Simbye's install guide, all read on
@@ -106,13 +204,6 @@ const mistakeRows = [
     mistake: "Data works but is slow or will not start (APN)",
     fix: "Most Japan eSIMs set the APN by themselves; if not, enter the APN from your provider's setup guide (Sakura Mobile: plus.4g)",
   },
-];
-
-const beforeYouStart = [
-  "eSIM-compatible phone",
-  "Unlocked phone (not carrier-locked)",
-  "WiFi connection",
-  "QR code from your eSIM provider",
 ];
 
 const iphoneModels = [
@@ -268,12 +359,12 @@ const esimRecommend = [
 // Simbye's install guide, checked 29 Nov 2026; airport listings as read for japan-airport-sim-cards.
 const faqItems = [
   {
-    q: "How do I get an eSIM in Japan?",
-    a: "Buy a Japan eSIM online before you fly, install it from the QR code on Wi-Fi at home, and when you land turn the line on and switch on Data Roaming for that line only. Simbye's install guide puts the install at about 2 minutes and the switch-on at about 30 seconds. The phone must take an eSIM (iPhone XS or later; Pixel 3a or later for a SIM card plus an eSIM) and be carrier-unlocked (Apple, Google and Simbye, checked 29 Nov 2026).",
+    q: "How do I get an eSIM for Japan?",
+    a: `Buy a Japan eSIM online before you fly, install it from the QR code on Wi-Fi at home, and when you land turn the line on and switch on Data Roaming for that line only. Simbye's install guide puts the install at about 2 minutes and the switch-on at about 30 seconds${WEEK_RANGE ? `, and a week with 3–10 GB costs about ${WEEK_RANGE} (prices checked ${pricesCheckedLabel()})` : ""}. The phone must take an eSIM (iPhone XS or later; Pixel 3a or later for a SIM card plus an eSIM) and be carrier-unlocked (Apple and Google help pages, checked 18 Dec 2026).`,
   },
   {
-    q: "Should I buy my Japan eSIM before I fly or at the airport?",
-    a: "Before you fly. The Narita, Haneda and Kansai airport listings cover physical SIM cards and pocket Wi-Fi rentals rather than eSIMs, and counters keep opening hours; an eSIM bought online has none. If you land without one, you can still buy a travel eSIM online and install it over airport Wi-Fi (airport listings checked 20 Nov 2026).",
+    q: "Should I buy my Japan eSIM before I fly, at the airport or in a store?",
+    a: "Before you fly, online. Narita (33 places) and Haneda (10 places) mostly sell physical SIM cards and pocket Wi-Fi, with counter hours; Haneda Terminal 3 has one 24-hour eSIM vending machine. At the airport, AnyFone's JAPAN SIM costs ¥7,150 for 7 days unlimited (checked 14 Dec 2026). BIC Camera, Kojima and Sofmap sell IIJ's Japan Travel SIM Unlimited, a data-only physical nanoSIM at open pricing (IIJ, checked 18 Dec 2026). If you land without one, you can still buy a travel eSIM online and install it over airport Wi-Fi.",
   },
   {
     q: "Do I need to turn on data roaming for a Japan eSIM?",
@@ -396,21 +487,69 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
         {/* First body paragraph: the answer with its numbers, before the step table. */}
         <section className={styles.bodySection} style={{ marginBottom: "1.5rem" }}>
           <p className={styles.bodyText}>
-            <strong>How to get an eSIM in Japan takes 5 steps: check the phone, buy a Japan eSIM online before you fly,
-            install it from the QR code on Wi-Fi at home, then after landing turn the line on and switch on Data Roaming
-            for that line only.</strong> Simbye&apos;s install guide puts the install at about 2 minutes and the switch-on
-            after landing at about 30 seconds
-            {FROM ? `, and Japan data plans start from ${FROM} (${CHEAPEST?.provider} ${CHEAPEST?.name}, prices checked ${pricesCheckedLabel()})` : ""}.
-            Your phone needs to be an eSIM model (iPhone XS or later; Pixel 3a or later) and carrier-unlocked, and the
-            5 steps below are the same on iPhone and Android. If you are already in Japan, getting an eSIM works the
-            same way: buy it online and install it over Wi-Fi, then switch it on.
+            <strong>To get an eSIM for Japan, buy one online before you fly, install it from the QR code on Wi-Fi at
+            home (about 2 minutes in Simbye&apos;s install guide), and when you land just turn on data roaming for that
+            line (about 30 seconds).</strong>{" "}
+            {WEEK_RANGE
+              ? `A week with 3–10 GB costs about ${WEEK_RANGE}: ${planText(WEEK_3GB)} to ${planText(WEEK_10GB)}, prices checked ${pricesCheckedLabel()}.`
+              : FROM
+                ? `Japan data plans start from ${FROM} (prices checked ${pricesCheckedLabel()}).`
+                : ""}{" "}
+            Your phone needs to be an eSIM model (iPhone XS or later; Pixel 3a or later) and carrier-unlocked; the
+            checklist and the 5 steps below are the same on iPhone and Android. If you are already in Japan, getting a
+            Japanese eSIM works the same way: buy it online, install it over Wi-Fi, then switch it on.
           </p>
         </section>
 
-        {/* Q: How do you get an eSIM for Japan? — 5 steps, iPhone and Android side by side */}
+        {/* Q: How do you get an eSIM for Japan before you fly? — checklist, buttons, then the 5 steps (R02, 18 Dec 2026) */}
+        <section className={styles.comparisonSection} id="before-you-fly">
+          <span className={styles.sectionLabel}>Checklist</span>
+          <h2 className={styles.sectionTitle}>How Do You Get an eSIM for Japan Before You Fly?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Check two things before you buy (the phone is unlocked and takes an eSIM), install the eSIM at home on
+            Wi-Fi, and leave two switches for arrival day: the Japan line on, and data roaming on for it.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Check</th>
+                    <th>iPhone</th>
+                    <th>Android (Google Pixel)</th>
+                    <th>When</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {checklistRows.map((r, i) => (
+                    <tr key={r.check}>
+                      <td className={styles.tdProvider}>{r.check}</td>
+                      <td>{i === 0 ? <strong>{r.iphone}</strong> : r.iphone}</td>
+                      <td>{i === 0 ? <strong>{r.android}</strong> : r.android}</td>
+                      <td>{r.when}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+            Last checked: {CHECKLIST_CHECKED} —{" "}
+            <a href="https://support.apple.com/en-us/118227" target="_blank" rel="noopener noreferrer">Apple: Use eSIM while traveling internationally</a>,{" "}
+            <a href="https://support.apple.com/en-us/118669" target="_blank" rel="noopener noreferrer">Apple: Set up eSIM on iPhone</a>,{" "}
+            <a href="https://support.apple.com/en-us/108037" target="_blank" rel="noopener noreferrer">Apple: Find the EID</a>,{" "}
+            <a href="https://support.apple.com/en-us/109037" target="_blank" rel="noopener noreferrer">Apple: Cellular data roaming options</a>,{" "}
+            <a href="https://support.google.com/pixelphone/answer/10402530?hl=en" target="_blank" rel="noopener noreferrer">Google: Find your Pixel&apos;s EID</a>,{" "}
+            <a href="https://support.google.com/pixelphone/answer/2926415?hl=en" target="_blank" rel="noopener noreferrer">Google: Mobile network settings (Roaming)</a>.
+          </p>
+        </section>
+
+        <EsimPriceCtas placement="howto-checklist-ctas" lead="Checklist done? Buy your Japan eSIM:" />
+
+        {/* The 5 steps, iPhone and Android side by side */}
         <section className={styles.comparisonSection} id="setup-at-a-glance">
           <span className={styles.sectionLabel}>5 steps</span>
-          <h2 className={styles.sectionTitle}>How Do You Get an eSIM in Japan in 5 Steps?</h2>
+          <h3 className={styles.sectionTitle} style={{ fontSize: "1.35rem" }}>The 5 Steps on iPhone and Android</h3>
           <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
             Do steps 1–3 at home and steps 4–5 after landing. Apple requires a Wi-Fi network or hotspot to activate
             an eSIM, so the install belongs on your home Wi-Fi, not in the arrivals hall.
@@ -452,9 +591,6 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
-        {/* Directly after step 1 (buy): Klook eSIM 20%, Simbye 25% */}
-        <BookingEsimCard lead="Step 1: buy your Japan eSIM before you fly" />
-
         {/* I01 (8 Dec 2026): "how to buy esim japan" — the buying part of step 1 on its own. */}
         <section className={styles.bodySection} id="how-to-buy">
           <span className={styles.sectionLabel}>Buying it</span>
@@ -473,15 +609,58 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
           </p>
         </section>
 
-        {/* Q: Buying at the airport instead */}
+        {/* Q: Where to buy — online, airport or electronics store (merges the old airport section, R02 18 Dec 2026) */}
+        <section className={styles.comparisonSection} id="where-to-buy">
+          <span className={styles.sectionLabel}>Online, airport or store</span>
+          <h2 className={styles.sectionTitle}>Where Can You Buy a Japan eSIM: Online, Airport or Store?</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
+            Online, before you fly: it is the only one of the three that sells eSIMs as a rule and keeps no opening
+            hours. Japan&apos;s airports mostly sell physical SIM cards and pocket Wi-Fi (Haneda Terminal 3 has one
+            24-hour eSIM machine), and the electronics-store tourist SIM is a physical nanoSIM.
+          </p>
+          <div className={styles.tableWrap}>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Where</th>
+                    <th>What you get</th>
+                    <th>Japanese phone number?</th>
+                    <th>Price</th>
+                    <th>Hours</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {whereRows.map((r, i) => (
+                    <tr key={r.where}>
+                      <td className={styles.tdProvider}>{i === 0 ? <strong>{r.where}</strong> : r.where}</td>
+                      <td>{r.get}</td>
+                      <td>{r.number}</td>
+                      <td>{r.price}</td>
+                      <td>{r.hours}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "var(--text-muted)" }}>
+            Last checked: {WHERE_CHECKED} (online prices {pricesCheckedLabel()}; airport lists and AnyFone {AIRPORT_CHECKED}) —{" "}
+            <a href="https://simbye.com/products/esim-japan" target="_blank" rel="noopener noreferrer">Simbye: Japan eSIM</a>,{" "}
+            <a href="https://www.sakuramobile.jp/travel/esim/" target="_blank" rel="noopener noreferrer">Sakura Mobile: Prepaid eSIM</a>,{" "}
+            <a href="https://www.narita-airport.jp/en/service/internet/rental/" target="_blank" rel="noopener noreferrer">Narita Airport: SIM and Wi-Fi rental</a>,{" "}
+            <a href="https://tokyo-haneda.com/en/service/facilities/cellular_phone_rental.html" target="_blank" rel="noopener noreferrer">Haneda Airport: mobile rental</a>,{" "}
+            <a href="https://anyfone.jp/en/pages/japan-physical-sim" target="_blank" rel="noopener noreferrer">AnyFone JAPAN SIM</a>,{" "}
+            <a href="https://www.iij.ad.jp/en/news/pressrelease/2026/0617.html" target="_blank" rel="noopener noreferrer">IIJ: Japan Travel SIM Unlimited for BIC SIM</a>.
+          </p>
+        </section>
+
+        <EsimPriceCtas placement="howto-where-ctas" lead="Buy online before you fly:" />
+
         <section className={styles.bodySection}>
-          <span className={styles.sectionLabel}>Airport or before you fly</span>
-          <h2 className={styles.sectionTitle}>Can You Get an eSIM at the Airport in Japan Instead?</h2>
           <p className={styles.bodyText}>
-            Mostly not over the counter: the Narita, Haneda and Kansai airport listings cover physical SIM cards and
-            pocket Wi-Fi rentals, and the counters keep opening hours (airport listings checked 20 Nov 2026). If you
-            land without an eSIM, you can still buy one online and install it over the airport Wi-Fi, then carry on
-            from step 3.
+            Landed without an eSIM? You can still buy one online and install it over the airport Wi-Fi, then carry on
+            from step 3 above.
           </p>
           <p className={styles.bodyText}>
             Counter by counter, with hours for each terminal, the options are in{" "}
@@ -537,24 +716,6 @@ export default function HowToSetUpEsimJapanPage({ updated }: { updated: PageUpda
             <a href="https://support.apple.com/en-us/118227" target="_blank" rel="noopener noreferrer">Apple: Use eSIM while traveling internationally</a>.
             The longer fixes are further down this page.
           </p>
-        </section>
-
-        {/* Before You Start */}
-        <section className={styles.prosConsSection}>
-          <span className={styles.sectionLabel}>Checklist</span>
-          <h2 className={styles.sectionTitle}>What Do You Need Before You Start?</h2>
-          <p className={styles.bodyText} style={{ marginBottom: "1rem" }}>
-            Make sure you have all four of the following before you begin:
-          </p>
-          <div className={styles.pickGrid}>
-            <div className={styles.pickPros}>
-              <ul className={styles.pickList}>
-                {beforeYouStart.map((item) => (
-                  <li key={item}><span className={styles.proIcon}>✓</span>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </section>
 
         {/* Device Compatibility */}

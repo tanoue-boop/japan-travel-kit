@@ -587,7 +587,8 @@ export default function JapanEsimUnlimitedPage({ updated, promoLive }: { updated
             <Link href="/guides/esim/japan-esim-10-days" style={linkStyle}>Japan eSIM for 10 days</Link> guide sets the
             cheapest unlimited plan against a 10 GB one. The{" "}
             <Link href="/guides/esim/simbye-japan-review" style={linkStyle}>Simbye discount code</Link> and its
-            plan terms are in our Simbye Japan review.
+            plan terms are in our Simbye Japan review. Buying and installing one for the first time:{" "}
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM for Japan</Link>.
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem", flexWrap: "wrap", gap: "0.6rem" }} data-placement="unlimited-answer">
             <KlookLink href={klookEsim.url} className={styles.pickCta} target="_blank" rel="sponsored nofollow noopener">

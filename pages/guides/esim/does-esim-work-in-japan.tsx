@@ -565,9 +565,9 @@ export default function DoesEsimWorkInJapanPage({ updated }: { updated: PageUpda
             </Link>{" "}
             for which plan to buy, and{" "}
             <Link href="/guides/esim/how-to-set-up-esim-japan" style={{ color: "var(--accent)", fontWeight: 600 }}>
-              how to get an eSIM in Japan
+              how to get an eSIM for Japan
             </Link>{" "}
-            for the buying and setup steps. Prices on this page checked {pricesCheckedAt}.
+            for the before-you-fly checklist, where to buy and the setup steps. Prices on this page checked {pricesCheckedAt}.
           </p>
         </section>
 

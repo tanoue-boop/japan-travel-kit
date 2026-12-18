@@ -430,7 +430,7 @@ export default function JapanEsimIphonePage({ updated }: { updated: PageUpdated 
             Simbye, for the lowest 10 GB price for a week and no APN to set. Every eSIM here installs on
             an iPhone by QR code; Airalo, Klook and Simbye can also install from their iOS apps. Whichever you
             pick,{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to set up an eSIM for Japan</Link>{" "}
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM for Japan</Link>{" "}
             puts buying, installing and switching it on in order.
           </p>
           <div className={styles.tableWrap}>

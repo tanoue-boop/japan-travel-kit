@@ -1831,8 +1831,8 @@ export default function BestEsimJapanPage({ updated }: { updated: PageUpdated })
             provider you pick should be decided by the tables above rather than by your handset. What differs
             is the check you make before buying and the menu you install from. The buy, install and switch-on
             order is the same on both:{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to set up an eSIM for Japan</Link>{" "}
-            has it in 5 steps.
+            <Link href="/guides/esim/how-to-set-up-esim-japan" className={tools.inlineLink}>how to get an eSIM for Japan</Link>{" "}
+            has it as a before-you-fly checklist and 5 steps.
           </p>
           <p className={styles.bodyText}>
             On an iPhone it is iPhone XS or later and an unlocked handset, with the profile added under

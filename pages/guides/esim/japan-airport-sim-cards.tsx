@@ -542,7 +542,7 @@ export default function JapanAirportSimCardsPage({ updated }: { updated: PageUpd
             install is in the{" "}
             <Link href="/guides/esim/best-esim-japan" style={linkStyle}>best eSIM for Japan</Link> comparison of six
             providers. Our{" "}
-            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM in Japan</Link> guide walks through
+            <Link href="/guides/esim/how-to-set-up-esim-japan" style={linkStyle}>how to get an eSIM for Japan</Link> guide walks through
             it, and{" "}
             <Link href="/guides/esim/does-esim-work-in-japan" style={linkStyle}>does eSIM work in Japan?</Link> covers
             which phones take one.

@@ -84,20 +84,24 @@ const COPY: Record<Locale, Copy> = {
   },
 };
 
-export default function EsimPriceCtas() {
+/**
+ * `placement` and `lead` let another page reuse the same three buttons under its own tables
+ * (how-to-set-up-esim-japan, task jtk-20261218-R02); the price tracker passes neither.
+ */
+export default function EsimPriceCtas({ placement = PRICE_CTA_PLACEMENT, lead }: { placement?: string; lead?: string } = {}) {
   const locale = useComponentLocale();
   const route = useRouter().pathname;
   const t = COPY[locale] ?? COPY.en;
   const jw7 = jwEsim5g(7);
   return (
-    <aside className={styles.card} data-placement={PRICE_CTA_PLACEMENT} data-cta="price-tracker-ctas">
-      <p className={styles.cardTitle}>{t.lead}</p>
+    <aside className={styles.card} data-placement={placement} data-cta={placement}>
+      <p className={styles.cardTitle}>{lead ?? t.lead}</p>
       <div className={styles.choices}>
         <div className={styles.choice}>
           <p className={styles.choiceText}>
             <strong>{t.simbye(SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT)}</strong>
           </p>
-          <a href={simbyeTrackedUrl(PRICE_CTA_PLACEMENT, pageTag(route))} className={styles.buy} target="_blank" rel="sponsored nofollow noopener">
+          <a href={simbyeTrackedUrl(placement, pageTag(route))} className={styles.buy} target="_blank" rel="sponsored nofollow noopener">
             {t.simbyeCta}
           </a>
         </div>
@@ -105,7 +109,7 @@ export default function EsimPriceCtas() {
           <p className={styles.choiceText}>{t.klook}</p>
           <KlookLink
             href={locale === "en" ? klookEsim.url : klookFor(klookEsim.url, locale)}
-            adPlacement={PRICE_CTA_PLACEMENT}
+            adPlacement={placement}
             className={styles.buySecondary}
             target="_blank"
             rel="sponsored nofollow noopener"
