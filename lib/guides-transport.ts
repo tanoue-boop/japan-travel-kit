@@ -303,7 +303,7 @@ export const transportArticles: GuideArticle[] = [
     // Added 12 Dec 2026 (task jtk-20261212-01).
     href: "/guides/transport/smartex-guide",
     badge: "Guide",
-    title: "smartEX Guide 2026: Register, Book, Board",
+    title: "SmartEX in English (2026): Foreign Cards",
     desc: "JR's own booking service for the Tokaido, Sanyo and Kyushu Shinkansen: free sign-up with an overseas Visa, Mastercard, AmEx or JCB, seats from 10:00 JST one month ahead (Tokyo–Kyoto ¥13,970), QR or IC card boarding, paper pickup ending 31 Mar 2027.",
     group: "passes",
     city: "other",

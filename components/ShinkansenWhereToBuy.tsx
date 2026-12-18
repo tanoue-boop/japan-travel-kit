@@ -25,6 +25,9 @@ import type { TranslatedLocale } from "../lib/i18n";
  */
 
 export const WHERE_TO_BUY_CHECKED = "2026-12-14";
+// smartex variant: smartEX FAQ 459/462, beginner page, JR East FAQ (JR-EAST covers JR East, JR Hokkaido and
+// the Hokuriku Shinkansen, not the Tokaido/Sanyo; no ticketing fee) and JBT terms §2 re-read 18 Dec 2026.
+const SMARTEX_VARIANT_CHECKED = "2026-12-18";
 
 type Loc = "en" | TranslatedLocale;
 export type WhereToBuyRoute =
@@ -80,6 +83,13 @@ const T = {
     guideHokurikuPre: "On the Tokaido and Sanyo lines the same choice starts with ",
     guideHokurikuLink: "smartEX",
     guideHokurikuPost: ", JR's own booking site for those trains.",
+    // smartex-guide variant (jtk-20261218-C01): JR-EAST row added, conclusion row first, no self-link.
+    sxH2: "SmartEX, Japan Bullet Train or JR-EAST: which should you use?",
+    sxLead: `Use smartEX for Tokyo–Nagoya–Kyoto–Osaka–Hiroshima–Hakata–Kagoshima, JR-EAST Train Reservation for Tohoku, Hokuriku and other JR East lines (both charge no fee), and Japan Bullet Train if you want one English order covering both, or your card fails 3-D Secure on smartEX (${JBT_FEE} per person per one-way trip).`,
+    sxVerdict: ["Verdict", "JR's own sites: no fee", "None of the three needs a paper ticket", "All three in English", "smartEX for Tokaido / Sanyo / Kyushu; JR-EAST for Tohoku / Hokuriku; Japan Bullet Train for one order across both"],
+    sxJre: ["JR-EAST Train Reservation (JR East's own site)", "None; free to join", "No with a Shinkansen e-ticket on a linked IC card (one card per person); or collect at the station", "Yes", "Tohoku, Hokkaido, Joetsu, Yamagata, Akita and Hokuriku Shinkansen (not the Tokaido or Sanyo)"],
+    sxSx: ["smartEX (JR Central / West / Kyushu site and app)", "None; no annual fee", "No: QR ticket or a linked IC card at the gate (machine pickup ends 31 Mar 2027)", "Yes, site and app", "Tokaido, Sanyo and Kyushu Shinkansen, booked yourself"],
+    sxJbt: ["Japan Bullet Train (booking agent)", `${JBT_FEE} per person, per one-way trip`, "No on Tokaido / Sanyo / Kyushu (QR at the gate); other lines exchange the QR for paper", "Yes, ordering and support", "One English order across JR East and JR Central / West / Kyushu, or a card smartEX will not register"],
   },
   ko: {
     h3: "smartEX, Japan Bullet Train, 역 중 어디서 사야 할까요?",
@@ -216,19 +226,37 @@ export function JbtButton({
   );
 }
 
-export default function ShinkansenWhereToBuy({ route, locale = "en" }: { route: WhereToBuyRoute; locale?: Loc }) {
+export default function ShinkansenWhereToBuy({
+  route,
+  locale = "en",
+  variant,
+}: {
+  route: WhereToBuyRoute;
+  locale?: Loc;
+  /** "smartex": English-only block for smartex-guide — H2, verdict row, JR-EAST row, no link back to the page. */
+  variant?: "smartex";
+}) {
   const t = T[locale];
   const r = ROUTE[route];
+  const sx = variant === "smartex" && locale === "en";
   // The Hokuriku variant exists in English only (tokyo-to-kanazawa has no translated editions).
-  const hokuriku = r.hokuriku && locale === "en";
-  const rows = hokuriku ? [T.en.jre, T.en.jbtHokuriku, T.en.st] : [t.sx, t.jbt, t.st];
+  const hokuriku = r.hokuriku && locale === "en" && !sx;
+  const rows = sx
+    ? [T.en.sxSx, T.en.sxJre, T.en.sxJbt]
+    : hokuriku
+      ? [T.en.jre, T.en.jbtHokuriku, T.en.st]
+      : [t.sx, t.jbt, t.st];
   const note = { marginTop: "0.75rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
   return (
-    <div data-placement={`r04-jbt-table-${route}`} style={{ marginTop: "1.5rem" }}>
-      <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>
-        {t.h3}
-      </h3>
-      <p className={styles.bodyText}>{hokuriku ? T.en.leadHokuriku : t.lead}</p>
+    <div data-placement={`r04-jbt-table-${sx ? "smartex" : route}`} style={{ marginTop: "1.5rem" }}>
+      {sx ? (
+        <h2 className={styles.sectionTitle}>{T.en.sxH2}</h2>
+      ) : (
+        <h3 className={styles.sectionTitle} style={{ fontSize: "1.1rem" }}>
+          {t.h3}
+        </h3>
+      )}
+      <p className={styles.bodyText}>{sx ? T.en.sxLead : hokuriku ? T.en.leadHokuriku : t.lead}</p>
       <div className={styles.tableWrap} style={{ marginTop: "0.75rem" }}>
         <div className={styles.tableScroll}>
           <table className={styles.table}>
@@ -240,6 +268,15 @@ export default function ShinkansenWhereToBuy({ route, locale = "en" }: { route: 
               </tr>
             </thead>
             <tbody>
+              {sx && (
+                <tr>
+                  {T.en.sxVerdict.map((cell, i) => (
+                    <td key={i}>
+                      <strong>{cell}</strong>
+                    </td>
+                  ))}
+                </tr>
+              )}
               {rows.map((row) => (
                 <tr key={row[0]}>
                   {row.map((cell, i) => (
@@ -257,8 +294,13 @@ export default function ShinkansenWhereToBuy({ route, locale = "en" }: { route: 
         </div>
       </div>
       <p className={styles.bodyText} style={note}>
-        {t.checked}: {WHERE_TO_BUY_CHECKED}. {t.sources}:{" "}
-        {hokuriku ? (
+        {t.checked}: {sx ? SMARTEX_VARIANT_CHECKED : WHERE_TO_BUY_CHECKED}. {t.sources}:{" "}
+        {sx ? (
+          <>
+            {ext(SX_BEGINNER, t.sxKey)}, {ext(SX_PICKUP_END, t.sxEnd)}, {ext(JRE_FAQ, T.en.jreFaq)},{" "}
+            {ext(JRE_ETICKET, T.en.jreE)}, {ext(jbtSources.terms, t.jbtTerms)}, {ext(jbtSources.faq, t.jbtFaq)}
+          </>
+        ) : hokuriku ? (
           <>
             {ext(JRE_FAQ, T.en.jreFaq)}, {ext(JRE_ETICKET, T.en.jreE)}, {ext(jbtSources.terms, t.jbtTerms)},{" "}
             {ext(jbtSources.tokyoIshikawa, T.en.jbtIshikawa)}
@@ -276,6 +318,7 @@ export default function ShinkansenWhereToBuy({ route, locale = "en" }: { route: 
           {t.btn}
         </a>
       </div>
+      {!sx && (
       <p className={styles.bodyText} style={{ marginTop: "0.75rem" }}>
         {hokuriku ? (
           <>
@@ -291,6 +334,7 @@ export default function ShinkansenWhereToBuy({ route, locale = "en" }: { route: 
           </>
         )}
       </p>
+      )}
     </div>
   );
 }

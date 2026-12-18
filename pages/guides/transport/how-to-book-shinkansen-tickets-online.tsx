@@ -106,7 +106,7 @@ const faq: Faq[] = [
 ];
 
 const related: Related[] = [
-  { href: "/guides/transport/smartex-guide", title: "smartEX Guide 2026: Register, Book, Board" },
+  { href: "/guides/transport/smartex-guide", title: "SmartEX in English (2026): Foreign Cards" },
   { href: "/guides/transport/shinkansen-seat-reservation-luggage", title: "Shinkansen Oversized Baggage Reservation: Seats & ¥1,000 Rule" },
   { href: "/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "Tokyo to Kyoto Shinkansen Ticket Booking (2026)" },
   { href: "/guides/transport/shinkansen-guide", title: "Shinkansen Guide 2026: Tickets, Passes & Tips for First-Timers" },

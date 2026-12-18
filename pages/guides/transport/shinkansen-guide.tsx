@@ -500,7 +500,7 @@ export default function ShinkansenGuidePage({ updated }: { updated: PageUpdated 
             seat and lets you change trains free until 4 minutes before departure. Buy at the station if you are
             already in Japan and flexible, and on Klook if you want the seat settled before you fly. Signing up,
             which overseas cards work and QR or IC card boarding are covered in our{" "}
-            <Link href="/guides/transport/smartex-guide">smartEX guide</Link>. All six ways to{" "}
+            <Link href="/guides/transport/smartex-guide">SmartEX in English guide</Link>. All six ways to{" "}
             <Link href="/guides/transport/how-to-book-shinkansen-tickets-online">book Shinkansen tickets online</Link>{" "}
             — the four JR sites and two agents — are compared side by side there too.
           </p>

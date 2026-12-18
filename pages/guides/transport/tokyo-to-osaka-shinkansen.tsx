@@ -762,7 +762,7 @@ export default function TokyoToOsakaShinkansenPage({ updated }: { updated: PageU
             checkout with the rest of the trip. smartEX sells from 5:30 one year before boarding to 4 minutes
             before departure, with seats confirmed after 8:00 one month ahead. Registering with an overseas card and
             boarding by QR or IC card are explained in our{" "}
-            <Link href="/guides/transport/smartex-guide">smartEX guide</Link>. To compare every way to{" "}
+            <Link href="/guides/transport/smartex-guide">SmartEX in English guide</Link>. To compare every way to{" "}
             <Link href="/guides/transport/how-to-book-shinkansen-tickets-online">book Shinkansen tickets online</Link>,
             JR sites and agents, see our booking guide.
           </p>

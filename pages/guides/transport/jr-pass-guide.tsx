@@ -1272,7 +1272,7 @@ export default function JrPassGuidePage({ updated }: { updated: PageUpdated }) {
             </Link>{" "}
             lines up all four JR sites and two agents; to book without a JR Pass on JR&apos;s own site, follow our{" "}
             <Link href="/guides/transport/smartex-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
-              smartEX guide for tourists
+              SmartEX in English guide
             </Link>
             . For a deeper look at using the Shinkansen, see our{" "}
             <Link href="/guides/transport/shinkansen-guide" style={{ color: "var(--red)", fontWeight: 600 }}>
