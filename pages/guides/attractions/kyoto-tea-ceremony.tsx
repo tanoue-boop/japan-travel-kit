@@ -24,6 +24,7 @@ import {
   ujiTeaCeremonyKyotoDayTourFromOsaka,
 } from "../../../lib/klook-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Kyoto tea ceremony, added 23 Nov 2026 (task-jtk-20261123-02).
@@ -300,6 +301,7 @@ export default function KyotoTeaCeremonyPage({ updated }: { updated: PageUpdated
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={TITLE} />
         <meta property="og:url" content={URL} />

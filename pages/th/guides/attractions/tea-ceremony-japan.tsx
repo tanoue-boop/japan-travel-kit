@@ -732,7 +732,7 @@ export default function TeaCeremonyJapanThPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>อยากร่วมพิธีชงชาที่เกียวโตแทน?</h2>
           <p className={styles.bodyText}>
             จองที่เกียวโตถ้ามีเกียวโตอยู่ในแผนเที่ยวแล้ว ห้องชงชาอยู่ในกิออน ใกล้วัดคิโยมิสึและวัดคินคะคุจิ ในย่านที่คุณตั้งใจไปเดินอยู่แล้ว และคลาสที่กิออนบน Klook มีกิโมโนให้ใส่หรือให้นั่งเก้าอี้ ห้องชงชาในเกียวโต ราคา (¥3,300 ถึง ¥7,000 สำหรับพิธีชงชาแบบรวมกลุ่มในตัวเมืองเกียวโต และ ¥1,500 สำหรับชา 1 ถ้วยที่อุจิ) และแห่งไหนรวมกิโมโน เทียบไว้ในคู่มือ{" "}
-            <Link href="/guides/attractions/kyoto-tea-ceremony" hrefLang="en" style={linkStyle}>ราคาพิธีชงชาเกียวโต (ภาษาอังกฤษ)</Link>{" "}
+            <Link href="/th/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>พิธีชงชา เกียวโต</Link>{" "}
             หน้านี้พูดถึงโตเกียวเท่านั้น เที่ยวต่อด้วย{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" hrefLang="en" style={linkStyle}>เช่ากิโมโนเกียวโต (ภาษาอังกฤษ)</Link>{" "}
             <Link href="/guides/attractions/gion-night-walking-tour" hrefLang="en" style={linkStyle}>ทัวร์เดินกิออนยามค่ำ (ภาษาอังกฤษ)</Link>{" "}

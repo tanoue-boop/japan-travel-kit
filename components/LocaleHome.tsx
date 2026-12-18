@@ -201,6 +201,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-tw/guides/attractions/things-to-do-tokyo",
           "/zh-tw/guides/attractions/tokyo-go-kart",
           "/zh-tw/guides/attractions/tea-ceremony-japan",
+          "/zh-tw/guides/attractions/kyoto-tea-ceremony",
           "/zh-tw/guides/attractions",
         ],
       },
@@ -347,6 +348,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "官方 12 月價目表每人 ¥5,000–¥25,000。需國際駕照，台灣旅客帶駕照＋日文譯本＋護照正本。",
       "/zh-tw/guides/attractions/tea-ceremony-japan":
         "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
+      "/zh-tw/guides/attractions/kyoto-tea-ceremony":
+        "京都茶道體驗：京都市區併桌 45–90 分鐘每人 ¥3,300–¥7,000（金閣寺、二年坂、祇園），包場 ¥7,700 起，和服茶道在 Maikoya 約 ¥7,000。比較 9 間茶室的時間、價格、和服與英文，另附宇治對鳳庵 ¥1,500。",
       "/zh-tw/guides/attractions":
         "繁體中文版的景點門票總覽：官方票價、預約方式與一日遊，依類別整理。",
       "/zh-tw/guides/transport/tokyo-airport-transfer":
@@ -531,6 +534,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/zh-cn/guides/attractions/things-to-do-tokyo",
           "/zh-cn/guides/attractions/tokyo-go-kart",
           "/zh-cn/guides/attractions/tea-ceremony-japan",
+          "/zh-cn/guides/attractions/kyoto-tea-ceremony",
           "/zh-cn/guides/attractions",
         ],
       },
@@ -677,6 +681,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "官方价目表每人 ¥5,000–¥25,000。需要 1949 年日内瓦公约国际驾照、本国驾照和护照原件。",
       "/zh-cn/guides/attractions/tea-ceremony-japan":
         "东京茶道体验：浅草、银座、新宿、原宿 45–90 分钟每人 ¥3,500–¥5,720，穿和服的茶道在 Chazen ¥8,000（约 2 小时）。比较 10 个地点的时长、价格、和服与英语讲解，京都祇园也附在文中。",
+      "/zh-cn/guides/attractions/kyoto-tea-ceremony":
+        "京都茶道体验：京都市区拼桌 45–90 分钟每人 ¥3,300–¥7,000（金阁寺、二年坂、祇园），包场 ¥7,700 起，和服茶道在 Maikoya 约 ¥7,000。比较 9 家茶室的时长、价格、和服与英文，另附宇治对凤庵 ¥1,500。",
       "/zh-cn/guides/attractions":
         "简体中文版的景点门票总览：官方票价、预约方式与一日游，按类别整理。",
       "/zh-cn/guides/transport/tokyo-airport-transfer":
@@ -828,6 +834,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/ko/guides/attractions/tokyo-go-kart",
           "/ko/guides/attractions/osaka-go-kart",
           "/ko/guides/attractions/tea-ceremony-japan",
+          "/ko/guides/attractions/kyoto-tea-ceremony",
           "/ko/guides/attractions/umeda-sky-building-tickets",
           "/ko/guides/attractions/osaka-castle-tickets",
           "/ko/guides/attractions/kenrokuen-garden-tickets",
@@ -1056,6 +1063,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "도톤보리·난바를 약 1시간, 1인 ¥7,000부터(정가 ¥12,000). 한국 면허증만으로는 안 되고 국제운전면허증과 여권 원본이 필요합니다.",
       "/ko/guides/attractions/tea-ceremony-japan":
         "도쿄 다도 체험: 아사쿠사·긴자·신주쿠·하라주쿠에서 45~90분, 1인 ¥3,500~¥5,720, 기모노 다도는 차젠 ¥8,000(약 2시간). 10곳의 소요 시간, 가격, 기모노와 영어 진행 여부를 비교하고 교토 기온도 함께 다룹니다.",
+      "/ko/guides/attractions/kyoto-tea-ceremony":
+        "교토 다도 체험: 교토 시내 합석 45~90분 1인 ¥3,300~¥7,000(금각사, 니넨자카, 기온), 단독 ¥7,700부터, 기모노 다도는 마이코야 약 ¥7,000. 다실 9곳의 소요 시간, 가격, 기모노와 영어 진행 여부를 비교하고 우지 다이호안 ¥1,500도 함께 다룹니다.",
       "/ko/guides/esim/best-esim-japan":
         "클룩 일본 eSIM과 Airalo·Holafly·eSIM Go·Sakura Mobile의 요금·회선 비교.",
       "/ko/guides/esim/sakura-mobile-review":
@@ -1145,6 +1154,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
           "/th/guides/attractions/dotonbori-river-cruise",
           "/th/guides/attractions/tokyo-go-kart",
           "/th/guides/attractions/tea-ceremony-japan",
+          "/th/guides/attractions/kyoto-tea-ceremony",
           "/th/guides/attractions/umeda-sky-building-tickets",
           "/th/guides/attractions/osaka-castle-tickets",
           "/th/guides/attractions/kenrokuen-garden-tickets",
@@ -1369,6 +1379,8 @@ const COPY: Record<TranslatedLocale, Copy> = {
         "ราคา ¥5,000–¥25,000 ต่อคนตามตารางราคาทางการ ต้องมีใบขับขี่สากลตามอนุสัญญาเจนีวา 1949 ใบขับขี่ และพาสปอร์ตตัวจริง",
       "/th/guides/attractions/tea-ceremony-japan":
         "พิธีชงชาญี่ปุ่นในโตเกียว 45–90 นาที คนละ ¥3,500–¥5,720 ที่อาซากุสะ กินซ่า ชินจูกุ ฮาราจูกุ ใส่กิโมโนที่ Chazen ¥8,000 (ประมาณ 2 ชม.) เทียบเวลา ราคา กิโมโน และภาษาอังกฤษ 10 แห่ง พร้อมกิออนที่เกียวโต",
+      "/th/guides/attractions/kyoto-tea-ceremony":
+        "พิธีชงชา เกียวโต รอบรวม 45–90 นาที คนละ ¥3,300–¥7,000 (คินคะคุจิ นิเนนซากะ กิออน) รอบส่วนตัวเริ่ม ¥7,700 ใส่กิโมโนที่ Maikoya ประมาณ ¥7,000 เทียบเวลา ราคา กิโมโน และภาษาอังกฤษ 9 แห่ง พร้อม Taihoan ที่อุจิ ¥1,500",
       "/th/guides/esim/best-esim-japan":
         "eSIM ญี่ปุ่นของ Klook พร้อมเทียบราคาและเครือข่ายกับ Airalo, Holafly, eSIM Go และ Sakura Mobile",
       "/th/guides/esim/sakura-mobile-review":

@@ -732,7 +732,7 @@ export default function TeaCeremonyJapanZhCnPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>改在京都体验茶道？</h2>
           <p className={styles.bodyText}>
             如果京都已经在行程中，就在京都预约：茶室就在祇园、清水寺和金阁寺附近你本来要逛的街道上，Klook 上的祇园体验含和服或坐椅子。京都茶道体验可以通过下方按钮预约。京都的茶室、价格（京都市区拼桌茶道 ¥3,300 至 ¥7,000，宇治一碗茶 ¥1,500）以及哪些含和服，都在
-            <Link href="/guides/attractions/kyoto-tea-ceremony" hrefLang="en" style={linkStyle}>京都茶道体验价格（英文）</Link>
+            <Link href="/zh-cn/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>京都茶道体验价格</Link>
             中比较；本页只介绍东京。可以搭配
             <Link href="/guides/attractions/kyoto-kimono-rental" hrefLang="en" style={linkStyle}>京都和服租赁（英文）</Link>、晚上的
             <Link href="/guides/attractions/gion-night-walking-tour" hrefLang="en" style={linkStyle}>祇园夜间徒步导览（英文）</Link>，或参考

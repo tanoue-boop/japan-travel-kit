@@ -728,7 +728,7 @@ export default function TeaCeremonyJapanKoPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>교토에서 다도 체험을 한다면?</h2>
           <p className={styles.bodyText}>
             교토가 이미 일정에 있다면 교토에서 예약하세요. 다실이 기온, 기요미즈데라와 금각사 근처 등 걸으러 간 거리 안에 있고, 클룩의 기온 세션은 기모노가 포함되거나 의자에 앉습니다. 교토 다도 체험 예약은 아래 버튼에서 할 수 있습니다. 교토의 다실, 가격(교토 시내 합석 다도 ¥3,300~¥7,000, 우지의 차 한 잔 ¥1,500), 기모노 포함 여부는{" "}
-            <Link href="/guides/attractions/kyoto-tea-ceremony" hrefLang="en" style={linkStyle}>교토 다도 체험 가격(영어)</Link> 가이드에서 비교했으며, 이 페이지는 도쿄를 다룹니다.{" "}
+            <Link href="/ko/guides/attractions/kyoto-tea-ceremony" style={linkStyle}>교토 다도 체험 가격</Link> 가이드에서 비교했으며, 이 페이지는 도쿄를 다룹니다.{" "}
             <Link href="/guides/attractions/kyoto-kimono-rental" hrefLang="en" style={linkStyle}>교토 기모노 대여(영어)</Link>, 저녁의{" "}
             <Link href="/guides/attractions/gion-night-walking-tour" hrefLang="en" style={linkStyle}>기온 야간 워킹 투어(영어)</Link>와 함께하거나,{" "}
             <Link href="/guides/attractions/kyoto-3-day-itinerary" hrefLang="en" style={linkStyle}>교토 3일 일정(영어)</Link>과{" "}

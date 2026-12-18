@@ -1368,6 +1368,24 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "พิธีชงชาญี่ปุ่น โตเกียว 2026: 10 แห่ง ราคาและเวลา",
     thLabel: "พิธีชงชาญี่ปุ่น โตเกียว",
   },
+  // Added 2026-12-19 (task jtk-20261219-TR01): the Kyoto tea ceremony guide (a Klook Kyoto tea ceremony was
+  // booked on 17 Dec 2026). Titles lead with each market's phrasing: 교토 다도 체험 (Naver / Google Korea),
+  // 京都茶道體驗 (Taiwan / Hong Kong), 京都茶道体验 (Singapore / Malaysia) and พิธีชงชา เกียวโต (Thailand).
+  {
+    en: "/guides/attractions/kyoto-tea-ceremony",
+    zhTw: "/zh-tw/guides/attractions/kyoto-tea-ceremony",
+    zhTitle: "京都茶道體驗 2026：價格 ¥3,300–¥7,000 與推薦地點",
+    zhLabel: "京都茶道體驗",
+    zhCn: "/zh-cn/guides/attractions/kyoto-tea-ceremony",
+    zhCnTitle: "京都茶道体验 2026：价格 ¥3,300–¥7,000 与地点攻略",
+    zhCnLabel: "京都茶道体验",
+    ko: "/ko/guides/attractions/kyoto-tea-ceremony",
+    koTitle: "교토 다도 체험 2026: 가격 ¥3,300~¥7,000, 추천 장소",
+    koLabel: "교토 다도 체험",
+    th: "/th/guides/attractions/kyoto-tea-ceremony",
+    thTitle: "พิธีชงชา เกียวโต 2026: ราคา ¥3,300–¥7,000 และสถานที่แนะนำ",
+    thLabel: "พิธีชงชา เกียวโต",
+  },
   // Added 2026-12-18 (task jtk-20261218-TR02): the Sapporo Snow Festival itinerary (festival 4–11 Feb
   // 2027). Titles lead with each market's itinerary phrasing, kept apart from sapporo-snow-festival-tours
   // (dates / tickets): 삿포로 눈축제 여행 코스 (Naver / Google Korea), 札幌雪祭 行程 (Taiwan / Hong Kong and

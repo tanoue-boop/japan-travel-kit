@@ -134,7 +134,7 @@ const groups: ZhHubGroup[] = [
     key: "cities",
     label: "城市攻略",
     desc: "東京哪些景點需要提前買票，哪些可以直接前往，以及開街頭卡丁車需要哪些駕照。",
-    routes: ["/zh-tw/guides/attractions/things-to-do-tokyo", "/zh-tw/guides/attractions/tokyo-go-kart", "/zh-tw/guides/attractions/tea-ceremony-japan"],
+    routes: ["/zh-tw/guides/attractions/things-to-do-tokyo", "/zh-tw/guides/attractions/tokyo-go-kart", "/zh-tw/guides/attractions/tea-ceremony-japan", "/zh-tw/guides/attractions/kyoto-tea-ceremony"],
   },
   {
     key: "prep",
@@ -257,6 +257,8 @@ const BLURBS: Record<string, string> = {
     "東京卡丁車價格：Street Kart 官方 12 月價目表每人 ¥5,000–¥25,000，澀谷、秋葉原、東京灣等路線比較，另附大阪與沖繩。需國際駕照，台灣旅客帶駕照＋日文譯本＋護照。",
   "/zh-tw/guides/attractions/tea-ceremony-japan":
     "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
+  "/zh-tw/guides/attractions/kyoto-tea-ceremony":
+    "京都茶道體驗：京都市區併桌 45–90 分鐘每人 ¥3,300–¥7,000（金閣寺、二年坂、祇園），包場 ¥7,700 起，和服茶道在 Maikoya 約 ¥7,000。比較 9 間茶室的時間、價格、和服與英文，另附宇治對鳳庵 ¥1,500。",
   "/zh-tw/guides/transport/tokyo-airport-transfer":
     "從成田與羽田機場前往市區的各種交通方式，比較價格、所需時間與便利性，附上 2026 年車資，以及根據飯店位置提供的建議。",
   "/zh-tw/guides/attractions/otaru-day-trip-from-sapporo":
