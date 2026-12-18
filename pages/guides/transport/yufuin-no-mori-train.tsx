@@ -18,6 +18,7 @@ import {
 import { tripcomHotelListUrl } from "../../../lib/tripcom-links";
 import { agodaCityUrl } from "../../../lib/agoda-links";
 import { EsimCtaBottom, EsimCtaTop } from "../../../components/EsimCta";
+import { hreflangLinks } from "../../../components/Hreflang";
 
 /**
  * Yufuin no Mori train, added 1 Dec 2026 (task-jtk-20261201-02); reworked 18 Dec 2026
@@ -243,6 +244,7 @@ export default function YufuinNoMoriTrainPage({ updated }: { updated: PageUpdate
         <title>{TITLE}</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
+        {hreflangLinks(ROUTE)}
         <meta name="robots" content="index, follow" />
         <meta property="og:title" content={HEAD} />
         <meta property="og:url" content={URL} />

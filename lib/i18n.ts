@@ -1524,6 +1524,25 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
     thTitle: "JR Kyushu Rail Pass 2026: ราคาทุกแบบ",
     thLabel: "JR Kyushu Rail Pass",
   },
+  // Added 2026-12-19 (task jtk-20261219-TR03): Yufuin no Mori train (English page reworked 18 Dec, 461 GSC
+  // impressions in 28 days), next to each language's JR Kyushu Rail Pass. Titles lead with each market's
+  // term: 유후인노모리 예약 (Naver / Google Korea), 由布院之森 預約 (Taiwan / Hong Kong), 由布院之森 预约
+  // (Singapore / Malaysia) and รถไฟยูฟุอินโนะโมริ (Thailand).
+  {
+    en: "/guides/transport/yufuin-no-mori-train",
+    zhTw: "/zh-tw/guides/transport/yufuin-no-mori-train",
+    zhTitle: "由布院之森 預約 2026：時刻表、JR Pass 訂位與票價",
+    zhLabel: "由布院之森",
+    zhCn: "/zh-cn/guides/transport/yufuin-no-mori-train",
+    zhCnTitle: "由布院之森 预约 2026：时刻表、JR Pass 订票与票价",
+    zhCnLabel: "由布院之森",
+    ko: "/ko/guides/transport/yufuin-no-mori-train",
+    koTitle: "유후인노모리 예약 2026: 시간표·JR패스·요금",
+    koLabel: "유후인노모리",
+    th: "/th/guides/transport/yufuin-no-mori-train",
+    thTitle: "รถไฟยูฟุอินโนะโมริ 2026: ตารางเวลา ราคา",
+    thLabel: "รถไฟยูฟุอินโนะโมริ",
+  },
   // Added 2026-12-05 (task jtk-20261205-TR02): Tsugaike Kogen (Hakuba) lift ticket 2026-27 (English
   // page 275 GSC impressions and 18 clicks in 28 days, the most of the lift-ticket pages). Titles lead
   // with 츠가이케 리프트권 (haveagood-holiday.com/ko "츠가이케 마운틴 리조트", matcha-jp.com/ko),

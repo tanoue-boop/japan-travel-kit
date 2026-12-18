@@ -845,7 +845,7 @@ export default function ZhTwJrKyushuRailPassPage({ updated }: { updated: PageUpd
           <h2 className={styles.sectionTitle}>JR九州鐵路周遊券可以搭由布院之森嗎？</h2>
           <p className={styles.bodyText}>
             可以，全九州版與北部九州版都能搭由布院之森，南部九州版不行。全車都是指定席，所以要先劃位：全九州版免費不限次數，北部九州版用掉 6 次免費指定席中的 1 次。不用周遊券的話，由布院之森從博多到由布院依一般指定席票價單程 ¥6,130，JR 九州的線上車票 Kyushu Net Kippu 為 ¥5,600。2026 年 10 至 12 月的 ¥23,000「九州であおう」周遊券，若沒有另購指定席特急券就不能搭由布院之森。時刻、運行日程與劃位方式請看{" "}
-            <Link href="/guides/transport/yufuin-no-mori-train" hrefLang="en" style={linkStyle}>由布院之森列車攻略（英文）</Link>
+            <Link href="/zh-tw/guides/transport/yufuin-no-mori-train" style={linkStyle}>由布院之森列車攻略</Link>
             。
           </p>
           <Table head={["周遊券", "免費指定席", "用完免費次數後", "由布院之森"]}>

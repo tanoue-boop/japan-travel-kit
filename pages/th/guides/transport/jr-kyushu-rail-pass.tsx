@@ -847,7 +847,7 @@ export default function ThJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>ใช้ JR Kyushu Rail Pass นั่ง Yufuin no Mori ได้ไหม</h2>
           <p className={styles.bodyText}>
             ได้ พาสคิวชูทั้งเกาะและคิวชูตอนเหนือใช้กับ Yufuin no Mori ได้ แต่พาสคิวชูตอนใต้ใช้ไม่ได้ รถไฟขบวนนี้ต้องจองทุกที่นั่ง จึงจำเป็นต้องจองที่นั่งก่อนโดยสาร คิวชูทั้งเกาะจองฟรีไม่จำกัด สำหรับพาสคิวชูตอนเหนือ การจองที่นั่งแต่ละครั้งจะนับรวมในโควตาจองฟรี 6 ครั้ง หากไม่ได้ใช้พาส ค่าโดยสารรถไฟ Yufuin no Mori จากฮากาตะไปยูฟุอินแบบเที่ยวเดียวอยู่ที่ ¥6,130 สำหรับตั๋วแบบระบุที่นั่งราคาปกติ หรือ ¥5,600 ถ้าซื้อ Kyushu Net Kippu ออนไลน์ของ JR Kyushu พาส Kyushu de Aou ราคา ¥23,000 ของเดือนตุลาคม–ธันวาคม 2026 ใช้นั่ง Yufuin no Mori ไม่ได้ถ้าไม่มีตั๋วด่วนพิเศษแบบระบุที่นั่งแยก เวลาเดินรถ ตารางวันเดินรถ และวิธีจองที่นั่งอยู่ใน{" "}
-            <Link href="/guides/transport/yufuin-no-mori-train" hrefLang="en" style={linkStyle}>คู่มือรถไฟ Yufuin no Mori (ภาษาอังกฤษ)</Link>
+            <Link href="/th/guides/transport/yufuin-no-mori-train" style={linkStyle}>คู่มือรถไฟ Yufuin no Mori</Link>
           </p>
           <Table head={["พาส", "จองที่นั่งฟรี", "หลังใช้สิทธิ์ฟรีครบ", "Yufuin no Mori"]}>
             {seatRows.map((row) => (

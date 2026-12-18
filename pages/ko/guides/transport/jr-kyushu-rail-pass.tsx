@@ -844,7 +844,7 @@ export default function KoJrKyushuRailPassPage({ updated }: { updated: PageUpdat
           <h2 className={styles.sectionTitle}>JR 큐슈 레일패스로 유후인노모리를 탈 수 있나요?</h2>
           <p className={styles.bodyText}>
             네. 전큐슈와 북큐슈 패스로 유후인노모리를 탈 수 있고, 남큐슈 패스로는 탈 수 없습니다. 전 좌석 지정석이므로 좌석을 예약해야 하며, 전큐슈 패스는 지정석을 횟수 제한 없이 무료로 예약할 수 있고, 북큐슈 패스는 무료 지정석 예약 6회 중 1회를 사용합니다. 패스 없이 하카타에서 유후인까지 유후인노모리를 타면 정규 지정석 요금으로 편도 ¥6,130, JR 큐슈 온라인 승차권 「큐슈 넷 킷푸」로는 ¥5,600입니다. 2026년 10~12월의 ¥23,000 큐슈데 아오우 패스로는 별도 지정석 특급권 없이 유후인노모리를 탈 수 없습니다. 운행 시간, 운행 일정표, 좌석 예약 방법은{" "}
-            <Link href="/guides/transport/yufuin-no-mori-train" hrefLang="en" style={linkStyle}>유후인노모리 열차 가이드(영어)</Link>
+            <Link href="/ko/guides/transport/yufuin-no-mori-train" style={linkStyle}>유후인노모리 열차 가이드</Link>
             에 정리했습니다.
           </p>
           <Table head={["패스", "무료 지정석", "무료 횟수 초과 시", "유후인노모리"]}>

@@ -163,6 +163,7 @@ const groups: CnHubGroup[] = [
       "/zh-cn/guides/transport/kansai-hokuriku-area-pass",
       "/zh-cn/guides/transport/kintetsu-rail-pass",
       "/zh-cn/guides/transport/jr-kyushu-rail-pass",
+      "/zh-cn/guides/transport/yufuin-no-mori-train",
       "/zh-cn/guides/transport/hokkaido-rail-pass",
       "/zh-cn/guides/transport/sapporo-furano-area-pass",
       "/zh-cn/guides/transport/ic-cards-japan",
@@ -313,6 +314,8 @@ const BLURBS: Record<string, string> = {
     "近铁周游券 1 日券 ¥1,900、2 日券 ¥3,700、5 日券 ¥4,900、5 日券 plus ¥6,700，特急券另购，仅凭 JR Pass 无法乘坐近铁。大阪–奈良往返 ¥1,360 不划算，同一天游览大阪、奈良、京都（¥2,580）可省 ¥680。",
   "/zh-cn/guides/transport/jr-kyushu-rail-pass":
     "JR九州铁路周游券北部九州版 3 天 ¥15,000、全九州版 3 天 ¥22,000、南部九州版 ¥12,000，2026 年 10 月 1 日后价格不变。从博多往返长崎与由布院单独购票 ¥25,240，两趟长途就划算。",
+  "/zh-cn/guides/transport/yufuin-no-mori-train":
+    "由布院之森全车指定席，博多 9:17、10:11、14:38 发车，到由布院约 2 小时 10～20 分钟。持 JR Pass 或北部九州、全九州版周游券可以在九州的车站免费订座；没有周游券单程 ¥6,130。",
   "/zh-cn/guides/transport/sapporo-furano-area-pass":
     "JR 札幌-富良野区域铁路周游券入境前购买连续 4 天成人 ¥11,000、儿童 ¥5,500（车站购买 ¥12,000），全年发售。可乘新千岁机场、札幌、小樽、旭川、美瑛、富良野之间的 JR 北海道列车，不含 TOMAMU。经由旭川的札幌–富良野往返普通票价 ¥13,520，冬季也更划算。",
   "/zh-cn/guides/transport/hokkaido-rail-pass":

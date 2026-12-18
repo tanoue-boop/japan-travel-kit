@@ -715,6 +715,15 @@ const SEARCH_TERMS = {
     ko: "JR 큐슈 레일패스",
     th: "JR Kyushu Rail Pass",
   },
+  // Added 2026-12-19 (TR03): the task's market terms for the Yufuin no Mori — 유후인노모리 예약 (Naver /
+  // Google Korea), 由布院之森 預約 (Taiwan / Hong Kong), 由布院之森 预约 (Singapore / Malaysia) and
+  // รถไฟยูฟุอินโนะโมริ (Thailand).
+  "/guides/transport/yufuin-no-mori-train": {
+    "zh-tw": "由布院之森 預約",
+    "zh-cn": "由布院之森 预约",
+    ko: "유후인노모리 예약",
+    th: "รถไฟยูฟุอินโนะโมริ",
+  },
   // Added 2026-12-06 (TR01): airport SIM wording as each market's guides write it — 나리타 공항 유심
   // (esim.holafly.com/ko narita-airport-sim-card, tripstore.kr), 成田機場 SIM 卡 (fun-japan.jp/tw and
   // /hk 13632, haniseoul zh-TW), 成田机场 SIM 卡 (roafly.com/zh, haniseoul zh-CN; 电话卡 in the title
