@@ -475,7 +475,7 @@ export default function ZhTwOsakaAttractionsPassPage({ updated }: { updated: Pag
         />
         {/* task-jtk-20261207-04: the USJ same-day guide, directly under the tour and USJ-hotel cards. */}
         <section className={styles.bodySection}>
-          <p className={styles.bodyText}>USJ 那一天不在周遊卡範圍內：園區門口的官方飯店比較請見 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={LINK}>USJ 飯店指南（英文）</Link>，難波、梅田等住宿區域請見 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={LINK}>大阪住宿區域（英文）</Link>。</p>
+          <p className={styles.bodyText}>USJ 那一天不在周遊卡範圍內：園區門口的官方飯店比較請見 <Link href="/guides/attractions/usj-hotels" hrefLang="en" style={LINK}>USJ 飯店指南（英文）</Link>，難波、梅田等住宿區域請見 <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={LINK}>大阪住宿區域（英文）</Link>。從東京搭新幹線抵達的那天，周遊卡從新大阪起就能用，列車票價請見 <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen" style={LINK}>東京到大阪新幹線</Link>攻略。</p>
         </section>
 
         <section className={styles.comparisonSection}>

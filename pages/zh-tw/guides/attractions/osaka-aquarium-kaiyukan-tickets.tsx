@@ -560,7 +560,9 @@ export default function ZhTwOsakaAquariumKaiyukanTicketsPage({ updated }: { upda
           cards={sameDayCards}
           footnote={
             <>
-              大阪周遊卡不包含海遊館（osaka-amazing-pass.com 設施清單，2026 年 11 月 23 日查核），但包含天保山摩天輪與聖瑪麗亞號。往返關西機場時，會前往京都、新大阪或天王寺嗎？{" "}
+              大阪周遊卡不包含海遊館（osaka-amazing-pass.com 設施清單，2026 年 11 月 23 日查核），但包含天保山摩天輪與聖瑪麗亞號。從東京搭新幹線過來的話，到新大阪的票價與車程請看{" "}
+              <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen">東京到大阪新幹線</Link>
+              攻略。往返關西機場時，會前往京都、新大阪或天王寺嗎？{" "}
               <KlookLink href={HARUKA_URL} adPlacement="same-day-cards" target="_blank" rel={KLOOK_REL}>
                 在 Klook 查看 JR HARUKA 車票 →
               </KlookLink>{" "}

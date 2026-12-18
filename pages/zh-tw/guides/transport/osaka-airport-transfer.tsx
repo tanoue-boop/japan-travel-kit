@@ -494,7 +494,9 @@ export default function ZhTwOsakaAirportTransferPage({ updated }: { updated: Pag
           </h3>
           <p className={styles.bodyText}>
             出發前要準備的是指定席車票與行動數據兩件事：HARUKA 單程票不在日本境內販售，而出發前安裝好的 eSIM 在巴士乘車處就能使用。多人同行或深夜抵達可以考慮專車。如果還沒訂飯店，請先依列車來選：{" "}
-            <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>大阪住宿地點（英文）</Link>比較了難波（Rapi:t）與梅田、新大阪（HARUKA）。
+            <Link href="/guides/attractions/where-to-stay-in-osaka" hrefLang="en" style={linkStyle}>大阪住宿地點（英文）</Link>比較了難波（Rapi:t）與梅田、新大阪（HARUKA）。大阪之後要去東京的話，從新大阪搭的{" "}
+            <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>東京到大阪新幹線</Link>
+            票價（大阪到東京同票價）請先確認。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "0.75rem" }}>
             <KlookLink href={NAMBA_HOTELS_URL} className={styles.pickCta} target="_blank" rel={KLOOK_REL}>

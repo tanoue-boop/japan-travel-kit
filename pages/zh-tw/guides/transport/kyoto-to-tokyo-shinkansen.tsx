@@ -703,10 +703,10 @@ export default function ZhTwKyotoToTokyoShinkansenPage({ updated }: { updated: P
               東京到京都交通
             </Link>
             介紹這趟路程的反方向，並比較夜行巴士與列車票價。若從大阪出發，
-            <Link href="/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
-              東京到大阪新幹線票價與車程（英文）
+            <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen" style={linkStyle}>
+              東京到大阪新幹線票價與時間
             </Link>
-            列有各座位等級的新大阪票價。
+            列有各座位等級的新大阪票價（大阪到東京同票價）。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={SHINKANSEN_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

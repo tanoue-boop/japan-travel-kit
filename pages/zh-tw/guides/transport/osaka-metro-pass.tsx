@@ -499,7 +499,9 @@ export default function ZhTwOsakaMetroPassPage({ updated }: { updated: PageUpdat
             <p className={styles.verdictText} style={{ marginTop: "0.75rem" }}>
               會搭幾次車取決於住宿地點：
               <Link href="/guides/attractions/where-to-stay-in-osaka">大阪住宿區域指南（英文）</Link>
-              比較了難波、心齋橋與梅田，三處都在御堂筋線上。
+              比較了難波、心齋橋與梅田，三處都在御堂筋線上；從東京搭{" "}
+              <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen">東京到大阪新幹線</Link>
+              抵達新大阪後，御堂筋線也是第一段要搭的地鐵。
             </p>
             <MetroCta className={styles.verdictBtn} marginTop="1rem" />
             <p className={styles.bodyText} style={{ fontSize: "0.85rem", marginTop: "0.75rem" }}>

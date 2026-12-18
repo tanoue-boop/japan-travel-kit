@@ -813,7 +813,7 @@ export default function ZhTwTokyoToNagoyaShinkansenPage({ updated }: { updated: 
         <Related
           items={[
             { href: "/guides/attractions/nagoya-2-day-itinerary", title: "名古屋兩天行程（2026）：吉卜力公園或樂高樂園（英文）" },
-            { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線 2026：票價、車程時間與購票方式" },
+            { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
             { href: "/guides/attractions/ghibli-park-tickets", title: "吉卜力公園門票 2026：購買方式、價格與開賣日（英文）" },
             { href: "/guides/attractions/legoland-japan-tickets", title: "樂高樂園門票（2026）：依日期的價格（英文）" },
             { href: "/guides/attractions/takayama-shirakawago-tour", title: "高山與白川鄉一日遊（2026）：出發班次與費用（英文）" },

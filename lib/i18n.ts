@@ -773,7 +773,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/transport/tokyo-to-osaka-shinkansen",
     zhTw: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen",
-    zhTitle: "東京到大阪新幹線 2026：票價、車程時間與購票方式",
+    zhTitle: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分",
     zhLabel: "東京到大阪新幹線",
     zhCn: "/zh-cn/guides/transport/tokyo-to-osaka-shinkansen",
     zhCnTitle: "东京到大阪新干线 2026：票价、车程时间与购票方式",

@@ -522,7 +522,9 @@ export default function ZhTwOsakaCastleTicketsPage({ updated }: { updated: PageU
               <Link href="/guides/attractions/osaka-aquarium-kaiyukan-tickets" hrefLang="en">
                 海遊館門票攻略（英文）
               </Link>
-              。從關西機場要去的是京都、新大阪或天王寺，而不是難波？{" "}
+              。從東京搭新幹線過來的話，到新大阪的票價與車程請看{" "}
+              <Link href="/zh-tw/guides/transport/tokyo-to-osaka-shinkansen">東京到大阪新幹線</Link>
+              攻略。從關西機場要去的是京都、新大阪或天王寺，而不是難波？{" "}
               <KlookLink href={klookFor(jrHarukaUrl, LOCALE)} target="_blank" rel={KLOOK_REL}>
                 在 Klook 查看 JR HARUKA 車票 →
               </KlookLink>

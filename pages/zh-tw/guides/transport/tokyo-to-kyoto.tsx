@@ -613,7 +613,7 @@ export default function ZhTwTokyoToKyotoPage({ updated }: { updated: PageUpdated
             { href: "/zh-tw/guides/transport/tokyo-to-kyoto-shinkansen-ticket-booking", title: "東京到京都 新幹線 訂票 2026：¥13,970 票價與購票時間" },
             { href: "/guides/attractions/kyoto-day-trip-from-tokyo", title: "東京出發京都一日遊：列車、費用與行程（2026，英文）" },
             { href: "/guides/attractions/japan-5-day-itinerary", title: "日本 5 日行程：東京與京都逐日安排（2026，英文）" },
-            { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線 2026：票價、車程與購票方式" },
+            { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
             { href: "/zh-tw/guides/transport/kyoto-to-tokyo-shinkansen", title: "京都到東京新幹線 2026：票價、車程與購票方式" },
             { href: "/guides/transport/tokyo-to-kanazawa", title: "東京到金澤（2026）：光輝號時刻、座位與是否划算（英文）" },
             { href: "/guides/attractions/tokyo-kyoto-osaka-7-day-itinerary", title: "東京、京都、大阪 7 日行程（2026，英文）" },

@@ -646,7 +646,7 @@ export default function ZhTwTokyoToOsakaNightBusPage({ updated }: { updated: Pag
 
         <Related
           items={[
-            { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線 2026：票價、車程時間與購票方式" },
+            { href: "/zh-tw/guides/transport/tokyo-to-osaka-shinkansen", title: "東京到大阪新幹線票價、時間 2026：¥14,720、約 2 小時 27 分" },
             { href: "/zh-tw/guides/transport/tokyo-to-kyoto", title: "東京到京都新幹線 2026：票價、車程時間與最便宜的方式" },
             { href: "/guides/transport/osaka-transportation", title: "大阪交通 2026：地鐵、JR 列車與 IC 卡（英文）" },
             { href: "/guides/transport/japan-luggage-delivery", title: "日本行李配送 2026：宅急便價格與截止時間（英文）" },
