@@ -344,7 +344,7 @@ const COPY: Record<TranslatedLocale, Copy> = {
       "/zh-tw/guides/attractions/things-to-do-tokyo":
         "真正會售罄的門票只有四、五種。哪些要提前訂，哪些可以當天再決定。",
       "/zh-tw/guides/attractions/tokyo-go-kart":
-        "官方價目表每人 ¥5,000–¥25,000。需 1949 年日內瓦公約國際駕照、本國駕照與護照正本。",
+        "官方 12 月價目表每人 ¥5,000–¥25,000。需國際駕照，台灣旅客帶駕照＋日文譯本＋護照正本。",
       "/zh-tw/guides/attractions/tea-ceremony-japan":
         "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
       "/zh-tw/guides/attractions":

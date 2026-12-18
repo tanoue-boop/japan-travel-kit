@@ -682,7 +682,11 @@ export default function ZhTwTokyoJoypolisTicketsPage({ updated }: { updated: Pag
             <Link href="/zh-tw/guides/attractions/teamlab-planets-tickets" style={linkStyle}>
               teamLab Planets 門票攻略
             </Link>
-            整理了入場時段與官方售票網站。此外，曾與 JOYPOLIS 同在 DECKS 大樓、常一起以套票販售的東京杜莎夫人蠟像館，其官網說明已於 2026 年 9 月 30 日結束營業，所以這個組合已經不存在。
+            整理了入場時段與官方售票網站。此外，曾與 JOYPOLIS 同在 DECKS 大樓、常一起以套票販售的東京杜莎夫人蠟像館，其官網說明已於 2026 年 9 月 30 日結束營業，所以這個組合已經不存在。想自己開車過彩虹大橋的話，{" "}
+            <Link href="/zh-tw/guides/attractions/tokyo-go-kart" style={linkStyle}>
+              東京卡丁車
+            </Link>{" "}
+            的東京灣路線從新木場出發，約 1.5 至 2 小時。
           </p>
           <p className={styles.bodyText}>
             如果要把 JOYPOLIS 排進較短的旅程，{" "}

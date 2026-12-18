@@ -491,7 +491,11 @@ export default function ZhTwTokyoSnowDayTripPage({ updated }: { updated: PageUpd
             <Link href="/zh-tw/guides/attractions/kawaguchiko-day-trip-from-tokyo" style={linkStyle}>
               河口湖一日遊攻略
             </Link>{" "}
-            介紹了湖畔一帶的觀光行程。
+            介紹了湖畔一帶的觀光行程。留在市區的日子，{" "}
+            <Link href="/zh-tw/guides/attractions/tokyo-go-kart" style={linkStyle}>
+              東京卡丁車
+            </Link>{" "}
+            12 月到 2 月也照常營業（每人 ¥5,000 起），卡丁車沒有車頂，要穿得比玩雪那天更保暖。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={GALA_LIFT_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>

@@ -614,7 +614,8 @@ export default function ZhTwTokyoObservationDecksPage({ updated }: { updated: Pa
           <p className={styles.bodyText}>
             第一次來或看夕陽：SHIBUYA SKY。雨天、高度或富士山：東京晴空塔。深夜或較便宜的門票：東京鐵塔。完全不想花錢：東京都廳。想從水面看城市天際線，
             <Link href={PAGES.bayCruise}>東京灣遊船（英文）</Link>從日之出棧橋到台場的水上巴士 ¥600 起，晚餐遊船 ¥13,000。在海灣同一側，
-            <Link href={PAGES.planets}>teamLab Planets 門票</Link>只依日期與時段販售，請先訂好這個時段，再決定晚上的展望台。
+            <Link href={PAGES.planets}>teamLab Planets 門票</Link>只依日期與時段販售，請先訂好這個時段，再決定晚上的展望台。想從路面仰望東京鐵塔，
+            <Link href="/zh-tw/guides/attractions/tokyo-go-kart">東京卡丁車</Link>的品川與東京灣路線會開到塔下，12 月每人 ¥14,000 起，需要國際駕照或台灣駕照日文譯本。
           </p>
           <div className={styles.tableWrap}>
             <div className={styles.tableScroll}>

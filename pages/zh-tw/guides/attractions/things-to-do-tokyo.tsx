@@ -158,7 +158,7 @@ const priceRows = [
     sameDay: "業者未說明",
     change: "7 天前可免費取消；文件不齊不退款",
     checked: TOKYO_GUIDE_PRICES.tokyoGoKart.checked,
-    href: "/guides/attractions/tokyo-go-kart",
+    href: "/zh-tw/guides/attractions/tokyo-go-kart",
     klook: shibuyaAnnexGoKartTour.url,
   },
   {
@@ -578,7 +578,7 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
             <li><strong>數位藝術：</strong><Link href="/zh-tw/guides/attractions/teamlab-planets-tickets" style={linkStyle}>teamLab Planets</Link> 或 <Link href="/zh-tw/guides/attractions/teamlab-borderless-tickets" style={linkStyle}>teamLab 無界</Link>。</li>
             <li><strong>一天樂園：</strong><Link href="/zh-tw/guides/attractions/tokyo-disney-tickets" style={linkStyle}>東京迪士尼門票</Link>（一日護照依日期定價）、<Link href="/zh-tw/guides/attractions/sanrio-puroland-tickets" style={linkStyle}>三麗鷗彩虹樂園</Link>或室內的<Link href="/guides/attractions/tokyo-joypolis-tickets" style={linkStyle}>東京 Joypolis（英文）</Link>。</li>
             <li><strong>夜晚：</strong>走回憶橫丁與黃金街的<Link href="/guides/attractions/tokyo-night-food-tour" style={linkStyle}>夜間美食導覽（英文）</Link>。</li>
-            <li><strong>動手體驗：</strong>持有合格駕照文件的話，可以參加<Link href="/guides/attractions/tokyo-go-kart" style={linkStyle}>東京卡丁車（英文）</Link>。</li>
+            <li><strong>動手體驗：</strong>持有合格駕照文件的話，可以參加<Link href="/zh-tw/guides/attractions/tokyo-go-kart" style={linkStyle}>東京卡丁車</Link>。</li>
           </ul>
         </section>
 
@@ -789,8 +789,8 @@ export default function ZhThingsToDoTokyoPage({ updated }: { updated: PageUpdate
           <p className={styles.bodyText}>
             動手型的體驗大多可以很晚才訂，只有一個例外。<strong>街道卡丁車</strong>讓你穿著裝扮開上東京的一般道路，
             但它需要國際駕照，而國際駕照必須在出國前、在你自己的國家申請——我們的{" "}
-            <Link href="/guides/attractions/tokyo-go-kart" style={linkStyle}>卡丁車攻略（英文）</Link>{" "}
-            說明誰能申請、誰不能。想看日本的國技，我們的{" "}
+            <Link href="/zh-tw/guides/attractions/tokyo-go-kart" style={linkStyle}>東京卡丁車</Link>{" "}
+            攻略說明誰能申請、誰不能，也列出各店價格與台灣駕照日文譯本的辦法。想看日本的國技，我們的{" "}
             <Link href="/guides/attractions/sumo-tokyo-tickets" style={linkStyle}>東京相撲攻略（英文）</Link>{" "}
             比較了賽事門票（東京只在 1 月、5 月與 9 月有）與全年都有的晨間朝練參觀行程。
           </p>

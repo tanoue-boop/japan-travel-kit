@@ -254,7 +254,7 @@ const BLURBS: Record<string, string> = {
   "/zh-tw/guides/attractions/things-to-do-tokyo":
     "真正容易售罄的景點門票只有四、五種。這份短名單說明哪些要提前多久購票，哪些可以等到當天早上再決定。",
   "/zh-tw/guides/attractions/tokyo-go-kart":
-    "東京街頭卡丁車：Street Kart 官方價目表每人 ¥5,000–¥25,000，澀谷、秋葉原、東京灣等路線比較。需 1949 年日內瓦公約國際駕照、本國駕照與護照正本。",
+    "東京卡丁車價格：Street Kart 官方 12 月價目表每人 ¥5,000–¥25,000，澀谷、秋葉原、東京灣等路線比較，另附大阪與沖繩。需國際駕照，台灣旅客帶駕照＋日文譯本＋護照。",
   "/zh-tw/guides/attractions/tea-ceremony-japan":
     "東京茶道體驗：淺草、銀座、新宿、原宿 45–90 分鐘每人 ¥3,500–¥5,720，和服茶道在 Chazen ¥8,000（約 2 小時）。比較 10 個地點的時間、價格、和服與英語導覽，京都祇園也附在文中。",
   "/zh-tw/guides/transport/tokyo-airport-transfer":

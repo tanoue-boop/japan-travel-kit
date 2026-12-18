@@ -892,7 +892,7 @@ export default function ZhTwTokyoSubwayTicketPage({ updated }: { updated: PageUp
             { href: "/guides/transport/tokyo-airport-limousine-bus", title: "東京機場利木津巴士 2026：票價、時刻與預訂（英文）" },
             { href: "/guides/attractions/tokyo-3-day-itinerary", title: "東京 3 天行程（2026）：該預訂什麼、依什麼順序（英文）" },
             { href: "/zh-tw/guides/attractions/things-to-do-tokyo", title: "東京自由行景點（2026）：必去景點哪些要先訂票、哪些可以現場去" },
-            { href: "/zh-tw/guides/attractions/tokyo-go-kart", title: "東京卡丁車 2026：價格、國際駕照與路線" },
+            { href: "/zh-tw/guides/attractions/tokyo-go-kart", title: "東京卡丁車價格 2026：各店費用與台灣駕照譯本" },
             { href: "/zh-tw/guides/transport/tokyo-transportation", title: "東京交通攻略 2026：地鐵、JR、交通卡與東京地鐵券，每天交通費比較" },
             { href: "/zh-tw/guides/attractions/tokyo-skytree-tickets", title: "東京晴空塔門票（2026）：票價、350 公尺與 450 公尺觀景台怎麼選" },
             { href: "/zh-tw/guides/transport/ic-cards-japan", title: "日本交通卡 2026：西瓜卡 Suica、PASMO、ICOCA、TOICA 差別與推薦" },

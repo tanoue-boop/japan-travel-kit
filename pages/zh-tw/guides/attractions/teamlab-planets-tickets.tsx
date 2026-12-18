@@ -296,7 +296,9 @@ export default function ZhTeamLabPlanetsPage({ updated }: { updated: PageUpdated
 
         <p className={styles.bodyText}>
           還在兩間東京美術館之間猶豫？兩館的票價、地點與怎麼選，請看{" "}
-          <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link> 比較。
+          <Link href="/zh-tw/guides/attractions/teamlab-tokyo-tickets">Planets vs Borderless</Link> 比較。從豐洲搭有樂町線兩站到新木場，有{" "}
+          <Link href="/zh-tw/guides/attractions/tokyo-go-kart">東京卡丁車</Link>{" "}
+          的東京灣門市，1.5 至 2 小時路線會開過彩虹大橋。
         </p>
 
         {/* C01 (30 Nov 2026): same question H2 as the English page. */}

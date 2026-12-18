@@ -34,22 +34,42 @@ import { pageUpdated, type PageUpdated } from "../../../../lib/page-dates";
 import { articleJsonLd } from "../../../../lib/structured-data";
 import { JSONLD_LANG, dateLabel, monthLabel } from "../../../../lib/i18n";
 import { EsimCtaBottom, EsimCtaTop } from "../../../../components/EsimCta";
+import { GygCompareButton } from "../../../../components/GygCompare";
+import type { GygListing } from "../../../../lib/gyg-links";
+import { HOTEL_AREAS, hotelAreaUrl } from "../../../../lib/hotel-stay";
+import { SIMBYE_DISCOUNT_CODE, SIMBYE_DISCOUNT_PERCENT, simbyeTrackedUrl } from "../../../../lib/simbye";
 
 // Mirrors the English page (/guides/attractions/tokyo-go-kart) section by section as of
 // 2026-11-24 (task-jtk-20261124-TR03): same sections, tables, FAQ and Klook CTAs in the same
 // places. Every figure, date and source is the English page's; nothing is added. Title term:
 // 東京卡丁車 — the name Klook zh-TW and Taiwan/Hong Kong travel guides use, with 國際駕照.
 
+// R06 (18 Dec 2026, task jtk-20261218-R06): zh-tw only, for 東京卡丁車 / 日本卡丁車 / 東京卡丁車價格.
+// Price table re-read from every Street Kart shop page on 18 Dec (December and January columns),
+// Osaka and Okinawa shops added for 日本卡丁車, and a Taiwan-licence section from the
+// Japan–Taiwan Exchange Association (koryu.or.jp): Taiwan-issued IDPs are not valid in Japan,
+// a Taiwan licence plus the Japanese translation is. Title changed for the first time.
 const LOCALE = "zh-tw" as const;
 const ROUTE = "/zh-tw/guides/attractions/tokyo-go-kart";
-const TITLE = "東京卡丁車 2026：價格、國際駕照與路線";
-const H1 = "東京卡丁車 2026：街頭卡丁車價格、國際駕照與路線";
+const TITLE = "東京卡丁車價格 2026：各店費用與台灣駕照譯本";
+const H1 = "東京卡丁車價格 2026：各店費用與台灣駕照譯本";
 const DESC =
-  "東京街頭卡丁車依官方價目表每人 ¥5,000–¥25,000。需備妥 1949 年日內瓦公約國際駕照、本國駕照與護照正本，可在 Klook 預訂。";
+  "東京卡丁車價格 ¥5,000–¥25,000（官方 12 月），約 1–2 小時導遊帶隊。台灣旅客帶駕照＋日文譯本＋護照，日本卡丁車大阪店 ¥7,000 起。";
 
-const LAST_CHECKED = "2026-11-15";
+const LAST_CHECKED = "2026-12-18";
 const CHECKED = dateLabel(LAST_CHECKED, LOCALE);
 const NPA_CHECKED = dateLabel("2026-11-07", LOCALE);
+const KORYU_URL = "https://www.koryu.or.jp/consul/drivers/detail3/";
+
+// GetYourGuide (8%+) beside the Klook button. Street Kart's own Shibuya listing on GetYourGuide,
+// confirmed in the search index on 18 Dec 2026 (GetYourGuide answers automated reads with 403,
+// so no price is quoted). Kept on this page because lib/gyg-links.ts has no go-kart entry yet.
+const GYG_SLUG = "zh-tw-tokyo-go-kart";
+const gygTokyoGoKart: GygListing = {
+  title: "Street Kart Shibuya",
+  what: "Street Kart's Shibuya go-kart experience on GetYourGuide",
+  url: "https://www.getyourguide.com/tokyo-l193/shibuya-tokyo-street-go-kart-experience-by-street-kart-t540102/",
+};
 
 // The English page's Akiba Kart Shibuya listing (its GOKART_URL), on Klook's zh-TW path.
 const GOKART_URL = klookFor(
@@ -70,22 +90,47 @@ const linkStyle = { color: "var(--red)", fontWeight: 600 } as const;
 const srcStyle = { color: "var(--text-muted)" } as const;
 const noteStyle = { marginTop: "1rem", fontSize: "0.82rem", color: "var(--text-muted)" } as const;
 
+// Street Kart shop pages, price lists read 18 Dec 2026: December column (day / evening lowest),
+// January column (lowest of the day) and the regular price. All Tokyo shops need the same
+// documents, so the documents column is the same on every row.
+const DOCS = "國際駕照（台灣：駕照＋日文譯本）＋本國駕照＋護照";
 const priceRows = [
-  { shop: "不知道怎麼選？推薦這條路線：澀谷 Annex 店（H2-S）", route: "道玄坂、澀谷全向十字路口、表參道、原宿", time: "約 1 小時", day: "¥16,000", evening: "¥18,000", regular: "¥20,000", book: ANNEX_URL, bookLabel: "Klook 澀谷 Annex 店" },
-  { shop: "澀谷店（H-S）", route: "澀谷全向十字路口、原宿、表參道", time: "約 1 小時", day: "¥16,000", evening: "¥18,000", regular: "¥20,000", book: GOKART_URL, bookLabel: "Klook 澀谷店" },
-  { shop: "秋葉原 1 號店（A1-S）", route: "秋葉原主要街道", time: "約 1 小時", day: "¥9,000", evening: "¥12,000", regular: "¥15,000", book: AKIHABARA_URL, bookLabel: "Klook 秋葉原店" },
-  { shop: "秋葉原 2 號店（A2-S）", route: "秋葉原、東京車站、銀座", time: "約 1 小時", day: "¥9,000", evening: "未列出", regular: "¥15,000", book: AKIHABARA_URL, bookLabel: "Klook 秋葉原店" },
-  { shop: "秋葉原 2 號店（A2-M）", route: "皇居周邊、原宿、澀谷全向十字路口", time: "1.5 至 2 小時", day: "¥12,000", evening: "¥17,500", regular: "¥20,000", book: AKIHABARA_URL, bookLabel: "Klook 秋葉原店" },
-  { shop: "東京灣店（K-M）", route: "彩虹大橋與東京鐵塔", time: "1.5 至 2 小時", day: "¥14,000", evening: "¥22,000", regular: "¥25,000", book: BAY_URL, bookLabel: "Klook 東京灣店" },
-  { shop: "品川店（S-S）", route: "從品川到東京鐵塔", time: "約 1 小時", day: "¥14,000", evening: "¥16,000", regular: "¥20,000", book: LIST_URL, bookLabel: "Klook 東京卡丁車列表" },
-  { shop: "淺草店（Samurai-S）", route: "淺草周邊", time: "45 分鐘至 1 小時", day: "¥5,000", evening: "¥6,000", regular: "¥12,000", book: ASAKUSA_URL, bookLabel: "Klook 淺草店" },
+  { shop: "結論（12 月）", route: "最便宜選淺草；要開過澀谷全向十字路口選澀谷 Annex；要過彩虹大橋選東京灣", time: "45 分鐘至 2 小時", day: "¥5,000 起", evening: "¥6,000 起", jan: "¥5,000 起", regular: "¥12,000–¥25,000", book: LIST_URL, bookLabel: "Klook 東京卡丁車" },
+  { shop: "澀谷 Annex 店（H2-S）", route: "道玄坂、澀谷全向十字路口、表參道、原宿", time: "約 1 小時", day: "¥12,000", evening: "¥18,000", jan: "¥8,000", regular: "¥20,000", book: ANNEX_URL, bookLabel: "Klook 澀谷 Annex 店" },
+  { shop: "澀谷店（H-S）", route: "澀谷全向十字路口、原宿、表參道", time: "約 1 小時", day: "¥14,000", evening: "¥18,000", jan: "¥9,000", regular: "¥20,000", book: GOKART_URL, bookLabel: "Klook 澀谷店" },
+  { shop: "秋葉原 1 號店（A1-S）", route: "秋葉原主要街道", time: "約 1 小時", day: "¥9,000", evening: "¥12,000", jan: "¥7,000", regular: "¥15,000", book: AKIHABARA_URL, bookLabel: "Klook 秋葉原店" },
+  { shop: "秋葉原 2 號店（A2-S）", route: "秋葉原、東京車站、銀座", time: "約 1 小時", day: "¥9,000（16:00）", evening: "未列出", jan: "¥7,000", regular: "¥15,000", book: AKIHABARA_URL, bookLabel: "Klook 秋葉原店" },
+  { shop: "秋葉原 2 號店（A2-M）", route: "皇居周邊、原宿、澀谷全向十字路口", time: "1.5 至 2 小時", day: "¥12,000", evening: "¥17,500", jan: "¥10,000", regular: "¥20,000", book: AKIHABARA_URL, bookLabel: "Klook 秋葉原店" },
+  { shop: "東京灣店（K-M）", route: "彩虹大橋與東京鐵塔", time: "1.5 至 2 小時", day: "¥14,000", evening: "¥19,500", jan: "¥15,000", regular: "¥25,000", book: BAY_URL, bookLabel: "Klook 東京灣店" },
+  { shop: "品川店（S-S）", route: "從品川到東京鐵塔", time: "約 1 小時", day: "¥14,000", evening: "¥16,000", jan: "¥14,000", regular: "¥20,000", book: LIST_URL, bookLabel: "Klook 東京卡丁車列表" },
+  { shop: "淺草店（Samurai-S）", route: "淺草周邊", time: "45 分鐘至 1 小時", day: "¥5,000", evening: "¥6,000", jan: "¥5,000", regular: "¥12,000", book: ASAKUSA_URL, bookLabel: "Klook 淺草店" },
+];
+
+// 日本卡丁車: the Street Kart shops outside Tokyo, read 18 Dec 2026.
+const japanRows = [
+  { place: "結論", shop: "東京 7 家門市最多；大阪與沖繩各有門市", time: "約 1 至 2 小時", dec: "東京 ¥5,000 起、大阪 ¥7,000 起、沖繩 ¥9,000 起", regular: "¥11,000–¥25,000" },
+  { place: "東京", shop: "澀谷 2 店、秋葉原 2 店、品川、淺草、東京灣（新木場）", time: "45 分鐘至 2 小時", dec: "¥5,000–¥14,000（白天）", regular: "¥12,000–¥25,000" },
+  { place: "大阪", shop: "大阪店（西區南堀江 1-14-19，四橋站 6 號出口步行 4 分鐘）", time: "約 1 小時", dec: "¥7,000（白天）、¥7,800 起（傍晚）", regular: "¥12,000" },
+  { place: "沖繩（O-S）", shop: "沖繩店，行經那霸機場周邊與國際通", time: "約 1 小時", dec: "¥9,000", regular: "¥11,000" },
+  { place: "沖繩（O-M）", shop: "沖繩店，加上瀨長島沿岸道路", time: "約 2 小時", dec: "¥12,000", regular: "¥14,000" },
+];
+
+// Japan–Taiwan Exchange Association page, read 18 Dec 2026.
+const taiwanRows = [
+  { item: "結論", value: "可以：台灣駕照正本＋日文譯本＋護照。台灣核發的國際駕照在日本不能使用" },
+  { item: "日文譯本在台灣申辦", value: "台灣各地交通部公路局監理機關（臺北市區監理所網頁：規費新臺幣 100 元，臨櫃約 1 小時，也可線上申辦郵寄）" },
+  { item: "日文譯本在日本申辦", value: "台北駐日經濟文化代表處各辦事處、JAF（線上申請 ¥6,000）、ZIPLUS 公司、訪日駕駛者支援協會" },
+  { item: "可以開車的期間", value: "入境日本後 1 年內，且在台灣駕照有效期限內；出境後再入境，從再入境日重新計算" },
+  { item: "需要重辦譯本的情況", value: "台灣駕照換發或記載事項變更時；內容沒變就不必每次入境重辦" },
 ];
 
 const licenceRows = [
   { doc: "多數旅客適用：1949 年日內瓦公約紙本國際駕照 + 本國駕照 + 護照", drive: "可以", note: "限出發前在本國申辦的紙本冊式。卡片式、電子版、單頁式國際駕照及影本均無效" },
+  { doc: "台灣駕照 + 日文譯本 + 護照", drive: "可以", note: "日本台灣交流協會：台灣核發的國際駕照在日本不被承認，台灣旅客改用日文譯本。譯本可出發前在台灣的監理機關辦好" },
+  { doc: "台灣核發的國際駕照", drive: "不可以", note: "日本台灣交流協會明載日本不承認台灣的國際駕照，請改辦日文譯本" },
   { doc: "只有 1968 年維也納公約國際駕照", drive: "不可以", note: "JAF：在日本只有 1949 年日內瓦公約國際駕照有效。若封面標示 1968，Street Kart 建議您先與門市聯繫" },
   { doc: "日本駕照", drive: "可以", note: "Street Kart 的駕照說明頁面將日本駕照列為第一項。輕型機車及機車駕照皆不適用" },
-  { doc: "瑞士、德國、法國、台灣、比利時或摩納哥駕照 + 認可的日文譯本", drive: "可以", note: "譯本可取代國際駕照。JAF 只受理在日本境內提出的線上申請" },
+  { doc: "瑞士、德國、法國、比利時或摩納哥駕照 + 認可的日文譯本", drive: "可以", note: "譯本可取代國際駕照。JAF 只受理在日本境內提出的線上申請" },
   { doc: "SOFA 駕照（駐日美軍）", drive: "可以", note: "列於 Street Kart 駕照說明頁面" },
   { doc: "沒有駕照，或持有非 1949 年日內瓦公約締約國核發的駕照", drive: "不可以", note: "沒有乘客座位，店家當天也無法核發任何證件" },
 ];
@@ -157,7 +202,7 @@ const whoFor = [
 const steps = [
   {
     title: "出國前先在本國申辦國際駕照",
-    desc: "1949 年日內瓦公約國際駕照只能在本國申辦，無法在日本辦理。必須是紙本冊式，卡片式、電子版與單頁式國際駕照均無效，網路上也有販售假國際駕照的業者。若您的駕照是由瑞士、德國、法國、台灣、比利時或摩納哥核發，則需改用認可的日文譯本。JAF 只受理在日本境內提出的線上申請，平均需要 2 至 3 個工作天，請在旅程初期預留申請時間，或洽詢駕照核發國家或地區的駐日代表機構。",
+    desc: "1949 年日內瓦公約國際駕照只能在本國申辦，無法在日本辦理。必須是紙本冊式，卡片式、電子版與單頁式國際駕照均無效，網路上也有販售假國際駕照的業者。台灣旅客不用國際駕照（台灣核發的國際駕照在日本無效），改在出發前到台灣各地監理機關辦日文譯本。瑞士、德國、法國、比利時或摩納哥的駕照也需改用認可的日文譯本；JAF 只受理在日本境內提出的線上申請，平均需要 2 至 3 個工作天，請在旅程初期預留申請時間，或洽詢駕照核發國家或地區的駐日代表機構。",
   },
   {
     title: "帶齊三項證件正本：國際駕照、本國駕照與護照",
@@ -175,24 +220,24 @@ const steps = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "東京卡丁車多少錢？",
+    a: `依 Street Kart 各店 12 月的官方價目表，每人最低為淺草 ¥5,000（45 分鐘至 1 小時）、秋葉原 ¥9,000、澀谷 ¥12,000（Annex 店），1.5 至 2 小時的秋葉原 A2-M 與東京灣路線 ¥12,000 至 ¥14,000，原價最高 ¥25,000。1 月白天更便宜，澀谷 Annex 店 ¥8,000 起。查核日期：${CHECKED}。`,
+  },
+  {
+    q: "台灣駕照可以在東京開卡丁車嗎？",
+    a: "可以，但要帶台灣駕照正本、日文譯本與護照。日本台灣交流協會說明日本不承認台灣核發的國際駕照，台灣旅客請改辦日文譯本；譯本可出發前在台灣各地監理機關申辦，入境日本後 1 年內、且在駕照有效期限內可以駕駛。",
+  },
+  {
     q: "在東京開卡丁車需要駕照嗎？",
-    a: "需要。東京的街頭卡丁車行駛在一般道路上，因此您需要日本駕照，或本國駕照加上依 1949 年日內瓦公約核發的紙本國際駕照與護照，而且全部都要是正本。瑞士、德國、法國、台灣、比利時與摩納哥的駕照則以認可的日文譯本取代國際駕照。國際駕照只能在出發前於本國申辦。",
+    a: "需要。東京的街頭卡丁車行駛在一般道路上，因此您需要日本駕照，或本國駕照加上依 1949 年日內瓦公約核發的紙本國際駕照與護照，而且全部都要是正本。1968 年維也納公約的國際駕照在日本無效。瑞士、德國、法國、台灣、比利時與摩納哥的駕照則以認可的日文譯本取代國際駕照。",
   },
   {
-    q: "東京街頭卡丁車多少錢？",
-    a: `Street Kart 2026 年 11 月的官方價目表中，每人最低價格為淺草 45 分鐘至 1 小時路線 ¥5,000、秋葉原 ¥9,000、澀谷 ¥16,000，1.5 至 2 小時的秋葉原與東京灣路線為 ¥12,000 至 ¥14,000。原價最高 ¥25,000。查核日期：${CHECKED}。`,
-  },
-  {
-    q: "依 1968 年維也納公約核發的國際駕照可以在日本使用嗎？",
-    a: "不可以。JAF 表示在日本只有依 1949 年日內瓦公約核發的國際駕照有效，依 1968 年維也納公約等其他公約核發的國際駕照無效。Street Kart 也補充，多數有效國際駕照的封面皆印有 1949，若您的封面印的是 1968，請先與門市聯繫。",
+    q: "日本哪裡可以開卡丁車？",
+    a: `Street Kart 在東京有 7 家門市（澀谷 2 家、秋葉原 2 家、品川、淺草、東京灣），另外在大阪（南堀江，12 月 ¥7,000 起）與沖繩（那霸周邊，¥9,000 起）也有門市，需要的證件與東京相同。查核日期：${CHECKED}。`,
   },
   {
     q: "下雨天或冬天可以在東京開卡丁車嗎？",
     a: "原則上可以。Street Kart 表示，通常不受天氣影響，行程照常進行，不確定時請聯絡店家；東京各門市的價目表皆列有全年 12 個月的預訂時段，包括 12 月至 2 月。不過依使用條款，店家仍可暫停、取消或變更行程。",
-  },
-  {
-    q: "東京街頭卡丁車安全合法嗎？",
-    a: "只要持有在日本有效的駕照就是合法的：Street Kart 的卡丁車是專為日本一般道路設計，業者也會拒絕未攜帶符合規定證件的駕駛者。您是在靠左通行的實際道路上與一般車輛同行，由導遊帶領，每位導遊最多帶領 6 位駕駛者，包含基本保險，路線不走高速公路。",
   },
 ];
 
@@ -280,7 +325,7 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
             親自駕駛可合法上路的卡丁車穿梭東京市中心，行經東京鐵塔、彩虹大橋等地標周邊。特別需要注意的是駕照及相關證件：國際駕照只能在出發前於本國申辦。
           </p>
           <div className={styles.heroBadges}>
-            {[`${updatedLabel}更新`, "須持國際駕照", "18 歲以上"].map((t) => (
+            {[`${updatedLabel}更新`, "國際駕照或台灣駕照譯本", "18 歲以上"].map((t) => (
               <span key={t} className={styles.heroBadge}>
                 <span className={styles.heroBadgeCheck}>✓</span> {t}
               </span>
@@ -294,7 +339,7 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
 
         <section className={styles.bodySection}>
           <p className={styles.bodyText}>
-            要在東京駕駛卡丁車，您需要日本駕照，或本國駕照加上依<strong>1949 年日內瓦公約</strong>核發的紙本國際駕照與護照；僅持有依 1968 年維也納公約核發的國際駕照不被接受。Street Kart 2026 年 11 月的官方價目表中，1 小時路線每人最低 <strong>¥5,000</strong>（淺草）、<strong>¥9,000</strong>（秋葉原）或 <strong>¥16,000</strong>（澀谷），1.5 至 2 小時路線最低 <strong>¥12,000</strong>（秋葉原）或 <strong>¥14,000</strong>（東京灣，行經彩虹大橋），原價最高 ¥25,000。行程從澀谷、秋葉原、淺草、品川與東京灣（新木場）的門市出發，未攜帶證件正本的駕駛者無法參加，且不予退費。查核日期：{CHECKED}。
+            東京卡丁車是約 <strong>1 至 2 小時</strong>、由導遊帶隊在一般道路上行駛的行程（淺草最短 45 分鐘），依 Street Kart 各店 12 月的官方價目表，每人 <strong>¥5,000</strong>（淺草）至 <strong>¥25,000</strong>（東京灣原價），澀谷 ¥12,000 起、秋葉原 ¥9,000 起。駕駛需要 1949 年日內瓦公約的<strong>國際駕照</strong>，台灣旅客則是<strong>台灣駕照正本＋日文譯本＋護照</strong>（譯本可在台灣各地監理機關申辦；台灣核發的國際駕照在日本不能用）。行程從澀谷、秋葉原、淺草、品川與東京灣（新木場）的門市出發，未攜帶證件正本者無法參加且不退費。查核日期：{CHECKED}。
           </p>
           <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
             <KlookLink href={ANNEX_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
@@ -319,11 +364,11 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
               </div>
               <div className={styles.verdictStat}>
                 <p className={styles.verdictStatLabel}>所需證件</p>
-                <p className={styles.verdictStatValue}>國際駕照 + 本國駕照 + 護照</p>
+                <p className={styles.verdictStatValue}>國際駕照（台灣：駕照 + 日文譯本）+ 護照</p>
               </div>
               <div className={styles.verdictStat}>
-                <p className={styles.verdictStatLabel}>國際駕照申辦</p>
-                <p className={styles.verdictStatValue}>出發前在本國辦好</p>
+                <p className={styles.verdictStatLabel}>國際駕照／譯本申辦</p>
+                <p className={styles.verdictStatValue}>出發前在本國辦好（台灣：監理機關）</p>
               </div>
             </div>
             <p className={styles.verdictText}>
@@ -350,26 +395,28 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
 
         <section className={styles.comparisonSection}>
           <span className={styles.sectionLabel}>價格</span>
-          <h2 className={styles.sectionTitle}>東京街頭卡丁車多少錢？</h2>
+          <h2 className={styles.sectionTitle}>東京卡丁車多少錢？</h2>
           <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
-            依 Street Kart 2026 年 11 月的價目表，東京街頭卡丁車的每人費用約為 ¥5,000 至 ¥25,000，費用依出發門市、路線及時段而定。若您還沒決定，請預訂澀谷 Annex 店的 1 小時路線，它會經過澀谷全向十字路口、表參道與原宿。下表中同時列出白天與傍晚時段的門市，傍晚時段都比白天貴。
+            依 Street Kart 各店 12 月的官方價目表，東京卡丁車每人 ¥5,000 至 ¥25,000：淺草 ¥5,000 起最便宜，澀谷 ¥12,000 起，行經彩虹大橋的東京灣 2 小時路線 ¥14,000 起。費用依出發門市、路線、月份及時段而定，傍晚都比白天貴，1 月白天比 12 月便宜（澀谷 Annex 店 ¥8,000 起）。還沒決定的話，澀谷 Annex 店的 1 小時路線會經過澀谷全向十字路口、表參道與原宿。
           </p>
           <Table
-            head={["出發門市與路線", "路線主要景點", "行程時間", "白天最低價", "傍晚最低價", "原價（最低）", "預訂"]}
+            head={["出發門市與路線", "路線主要景點", "行程時間", "12 月白天最低", "12 月傍晚最低", "1 月最低", "原價（最低）", "必要證件", "預訂"]}
             rows={priceRows.map((row) => [
               row.shop,
               row.route,
               row.time,
               row.day,
               row.evening,
+              row.jan,
               row.regular,
+              DOCS,
               <KlookLink key="b" href={row.book} target="_blank" rel={KLOOK_REL} style={{ color: "var(--red)", fontWeight: 600 }}>
                 {row.bookLabel} →
               </KlookLink>,
             ])}
           />
           <p className={styles.bodyText} style={noteStyle}>
-            各門市官方價目表中 2026 年 11 月所列的每人最低費用，查核日期：{CHECKED}。價格依月份與時段而變，所選日期的實際費用，請以業者的預訂日曆為準。白天與傍晚欄位所列的是「評論優惠價」，線上預訂時會自動套用；依業者條款，無論是否留下評論，皆適用此價格，原價則適用於不希望公開到訪資訊的旅客。預訂欄位會開啟該出發門市的 Klook 商品頁面，Klook 的售價另計；品川門市沒有獨立的預訂商品頁面，因此連結開啟的是 Klook 的東京卡丁車列表。
+            各門市官方價目表中 2026 年 12 月與 1 月所列的每人最低費用，查核日期：{CHECKED}。價格依月份與時段而變，所選日期的實際費用，請以業者的預訂日曆為準。白天與傍晚欄位所列的是「評論優惠價」，線上預訂時會自動套用；依業者條款，無論是否留下評論，皆適用此價格，原價則適用於不希望公開到訪資訊的旅客。預訂欄位會開啟該出發門市的 Klook 商品頁面，Klook 的售價另計；品川門市沒有獨立的預訂商品頁面，因此連結開啟的是 Klook 的東京卡丁車列表。東京也有其他業者在旅遊平台上販售卡丁車行程，但沒有可查核的官方價目表，因此表中只列 Street Kart。
           </p>
           <p className={styles.bodyText} style={{ marginTop: "0.5rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
             最後確認：{LAST_CHECKED}。官方資料來源：<Src href="https://akiba-kart.com/en/shibuya2.html">澀谷 Annex 店</Src>、
@@ -380,12 +427,47 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
             <Src href="https://streetkart.com/en/shinagawa.html">品川店</Src>、
             <Src href="https://streetkart.com/en/asakusa.html">淺草店</Src>。
           </p>
+          <div className={styles.pickCtaRow} style={{ marginTop: "1rem" }}>
+            <KlookLink href={LIST_URL} target="_blank" rel={KLOOK_REL} className={styles.pickCta}>
+              在 Klook 查看東京卡丁車 →
+            </KlookLink>
+            <GygCompareButton slug={GYG_SLUG} listing={gygTokyoGoKart} />
+          </div>
+          <p className={styles.bodyText} style={{ marginTop: "0.75rem", fontSize: "0.9rem" }}>
+            住宿：卡丁車門市沒有停車場，住在澀谷走路或搭一站就到門市——
+            <KlookLink href={hotelAreaUrl(HOTEL_AREAS.shibuya, LOCALE)} target="_blank" rel={KLOOK_REL} style={linkStyle}>
+              在 Klook 查看澀谷周邊飯店 →
+            </KlookLink>
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "0.25rem", fontSize: "0.9rem" }}>
+            上網：集合地點與導遊的聯絡都靠手機地圖與通訊軟體，落地就能用的日本 eSIM——
+            <a href={simbyeTrackedUrl("tokyo-go-kart-price-table", "zh-tw-tokyo-go-kart")} target="_blank" rel="sponsored nofollow noopener" style={linkStyle}>
+              查看 Simbye 日本 eSIM（折扣碼 {SIMBYE_DISCOUNT_CODE} 折 {SIMBYE_DISCOUNT_PERCENT}%）→
+            </a>
+          </p>
           <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
-            Klook 的預訂價格另計，請至商品頁面查詢所選日期的費用。作為比較，Street Kart 大阪店同月約 1 小時路線為 ¥7,000 起，沖繩也有門市。在大阪也可以使用相同的證件駕駛卡丁車，
+            Klook 與 GetYourGuide 的預訂價格另計，請至商品頁面查詢所選日期的費用。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>日本卡丁車</span>
+          <h2 className={styles.sectionTitle}>日本哪裡可以開卡丁車？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+            Street Kart 的門市以東京最多（7 家），日本國內另外在大阪與沖繩各有門市。大阪店 12 月白天 ¥7,000 起、沖繩 1 小時路線 ¥9,000 起，都比東京澀谷便宜，需要的證件與東京相同（國際駕照，或台灣駕照＋日文譯本＋護照）。
+          </p>
+          <Table head={["地點", "門市與路線", "行程時間", "12 月最低價", "原價（最低）"]} rows={japanRows.map((r) => [r.place, r.shop, r.time, r.dec, r.regular])} />
+          <p className={styles.bodyText} style={noteStyle}>
+            最後確認：{LAST_CHECKED}。官方資料來源：
+            <Src href="https://streetkart.com/en/osaka.html">Street Kart 大阪店</Src>、
+            <Src href="https://streetkart.com/en/okinawa.html">Street Kart 沖繩店</Src>，東京各店見上表。
+          </p>
+          <p className={styles.bodyText} style={{ marginTop: "1rem" }}>
+            大阪的路線會經過道頓堀與難波一帶，
             <Link href="/guides/attractions/osaka-go-kart" style={linkStyle}>
               大阪卡丁車指南（英文）
             </Link>
-            整理並比較了行經道頓堀與難波的路線。
+            比較了各路線與集合地點（目前只有英文版）。
           </p>
         </section>
 
@@ -405,7 +487,7 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
           <span className={styles.sectionLabel}>路線選擇</span>
           <h2 className={styles.sectionTitle}>東京卡丁車哪條路線最好（澀谷、秋葉原或東京灣）？</h2>
           <p className={styles.bodyText}>
-            想開過澀谷全向十字路口就選澀谷，想省錢就選秋葉原，想看彩虹大橋且有 1.5 至 2 小時就選東京灣。根據 11 月的價目表，澀谷路線 ¥16,000 起，秋葉原 1 小時路線則是 ¥9,000 起。秋葉原 2 號店的 1 小時路線也會經過東京車站與銀座。
+            想開過澀谷全向十字路口就選澀谷，想省錢就選秋葉原，想看彩虹大橋且有 1.5 至 2 小時就選東京灣。根據 12 月的價目表，澀谷路線 ¥12,000 起，秋葉原 1 小時路線則是 ¥9,000 起。秋葉原 2 號店的 1 小時路線也會經過東京車站與銀座。
             澀谷路線開完後，想從十字路口正上方的屋頂看夕陽，請看
             <Link href="/zh-tw/guides/attractions/shibuya-sky-tickets" style={linkStyle}>
               澀谷 SKY 門票
@@ -442,7 +524,22 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
           <p className={styles.bodyText} style={noteStyle}>
             最後確認：{LAST_CHECKED}（Street Kart 駕照說明頁面與 JAF）。國際駕照或外國駕照在日本的有效期間為入境日起 1 年內或駕照有效期限內，以較早屆滿者為準；國際駕照本身的效期為核發起 1 年（日本警察廳；查核日期：{NPA_CHECKED}）。官方資料來源：
             <Src href="https://akiba-kart.com/en/license_shibuya.html">Street Kart 駕照說明頁面</Src>、
-            <Src href="https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license">JAF</Src>。規定可能變動，預訂前請向業者確認您的國籍是否適用。行程當天須攜帶所有證件正本。
+            <Src href="https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license">JAF</Src>、
+            <Src href={KORYU_URL}>日本台灣交流協會</Src>。規定可能變動，預訂前請向業者確認您的國籍是否適用。行程當天須攜帶所有證件正本。
+          </p>
+        </section>
+
+        <section className={styles.comparisonSection}>
+          <span className={styles.sectionLabel}>台灣駕照</span>
+          <h2 className={styles.sectionTitle}>台灣駕照可以在東京開卡丁車嗎？</h2>
+          <p className={styles.bodyText} style={{ marginBottom: "1.25rem" }}>
+            可以，但不是用國際駕照：日本台灣交流協會說明，日本不承認台灣核發的國際駕照，台灣旅客要帶<strong>台灣駕照正本＋日文譯本＋護照</strong>，入境日本後 1 年內可以駕駛。Street Kart 的駕照說明頁面也把台灣列在「駕照＋官方日文譯本」的國家中。
+          </p>
+          <Table head={["項目", "內容"]} rows={taiwanRows.map((r) => [r.item, r.value])} />
+          <p className={styles.bodyText} style={noteStyle}>
+            最後確認：{LAST_CHECKED}。官方資料來源：
+            <Src href={KORYU_URL}>日本台灣交流協會「台灣駕照持有者在日本駕駛的制度」</Src>、
+            <Src href="https://akiba-kart.com/en/license_shibuya.html">Street Kart 駕照說明頁面</Src>；規費與臨櫃時間依交通部公路局臺北市區監理所「申請日文譯本」網頁。譯本只限上述機關核發，自行翻譯無效。
           </p>
         </section>
 
@@ -453,7 +550,7 @@ export default function ZhTwTokyoGoKartPage({ updated }: { updated: PageUpdated 
             只有在您持有其他可在日本合法駕駛的證件時才可以：日本駕照、SOFA 駕照，或上述六個國家與地區之一的駕照加上認可的日文譯本。若未持有上述任一種證件，就無法駕駛，店家當天無法處理，也不會退費。
           </p>
           <p className={styles.bodyText}>
-            最容易出問題的是譯本，因為 JAF 不受理日本境外的申請。JAF 只受理在日本境內提出的線上申請，費用為 ¥6,000，另加每頁 ¥20 的列印費，這六個國家與地區的駕照平均需要 2 至 3 個工作天。若透過 JAF 申請日文譯本，行程前一天才抵達會來不及，建議將卡丁車安排在旅程後段。
+            最容易出問題的是譯本，因為 JAF 不受理日本境外的申請。JAF 只受理在日本境內提出的線上申請，費用為 ¥6,000，另加每頁 ¥20 的列印費，這六個國家與地區的駕照平均需要 2 至 3 個工作天。若透過 JAF 申請日文譯本，行程前一天才抵達會來不及，建議將卡丁車安排在旅程後段。台灣旅客則可以出發前在台灣的監理機關辦好譯本，不受這個限制。
           </p>
           <div className={styles.verdictBox} style={{ marginTop: "1.25rem" }}>
             <div className={styles.verdictBody}>

@@ -529,7 +529,9 @@ export default function ZhTokyoSkytreePage({ updated }: { updated: PageUpdated }
         <p className={styles.bodyText}>
           還不確定要不要選晴空塔？
           <Link href="/zh-tw/guides/attractions/tokyo-observation-decks">澀谷SKY 與晴空塔比較</Link>
-          把它和澀谷SKY 的露天屋頂、東京鐵塔與新宿的免費展望台並排比較。
+          把它和澀谷SKY 的露天屋頂、東京鐵塔與新宿的免費展望台並排比較。晴空塔附近的淺草也有
+          <Link href="/zh-tw/guides/attractions/tokyo-go-kart">東京卡丁車</Link>
+          門市，45 分鐘至 1 小時的路線每人 ¥5,000 起，是東京最便宜的卡丁車路線。
         </p>
 
         {/* Quick Answer Box */}

@@ -601,7 +601,7 @@ export const TRANSLATED_PAGES: TranslatedPage[] = [
   {
     en: "/guides/attractions/tokyo-go-kart",
     zhTw: "/zh-tw/guides/attractions/tokyo-go-kart",
-    zhTitle: "東京卡丁車 2026：價格、國際駕照與路線",
+    zhTitle: "東京卡丁車價格 2026：各店費用與台灣駕照譯本",
     zhLabel: "東京卡丁車",
     zhCn: "/zh-cn/guides/attractions/tokyo-go-kart",
     zhCnTitle: "东京卡丁车 2026：价格、国际驾照与路线",
